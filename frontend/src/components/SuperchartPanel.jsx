@@ -2759,18 +2759,28 @@ export default function SuperchartPanel({
                       <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                      text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
                           style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12, lineHeight: 1 }}
-                          title="💥15m — ორი ციფრი: დახურვა · დღის შუა. დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
+                          title="💥15m — სამი ციფრი: C = დახურვა · M = დღის შუა · Δ = C − M (მცირე/უარყოფითი Δ ხშირად შემობრუნების ბარია, იისფრად). დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
                       {bars.map((b, i) => (
                         <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
                             style={{ width: CELL_W, minWidth: CELL_W }}>
-                          {b.vol_close_x != null && (
-                            <span className="font-mono leading-none text-md-on-surface-var/80" style={{ fontSize: 10 }}
-                                  title={`დახურვა ${b.vol_close_x.toFixed(1)}× — ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (ტიპური ~5.7×)\nდღის შუა ${b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}× — შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ტიპური ~2.8×)\nძველი max÷avg ${b.vol_evt_x != null ? b.vol_evt_x.toFixed(1) : '—'}×\nაღწერითია — ცალკე ყიდვა/გაყიდვის სიგნალი არ არის.`}>
-                              <span className={b.vol_close_x >= 8 ? 'text-amber-300' : ''}>{b.vol_close_x.toFixed(1)}</span>
-                              <span className="opacity-50"> · </span>
-                              <span className={b.vol_mid_x != null && b.vol_mid_x >= 3.5 ? 'text-sky-300' : ''}>{b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}</span>
-                            </span>
-                          )}
+                          {b.vol_close_x != null && (() => {
+                            const dl = b.vol_mid_x != null ? b.vol_close_x - b.vol_mid_x : null
+                            const tip = `დახურვა ${b.vol_close_x.toFixed(1)}× — ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (ტიპური ~5.7×)\n` +
+                              `დღის შუა ${b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}× — შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ტიპური ~2.8×)\n` +
+                              `Δ ${dl != null ? dl.toFixed(1) : '—'} = დახურვა − დღის შუა (ტიპური ~3.3). მცირე/უარყოფითი Δ ≈ შემობრუნების ბარი: ` +
+                              `|Δ|<0.5 → პივოტი ×1.18, Δ≤−2 → პივოტ-მაქსიმუმი ×1.4 (6/6 წელი, აღწერითი — პივოტი 3 ბარის მერე დასტურდება).`
+                            return (
+                              <div className="flex flex-col items-center gap-px font-mono leading-none" style={{ fontSize: 12 }} title={tip}>
+                                <span className={b.vol_close_x >= 8 ? 'text-amber-300 font-semibold' : 'text-md-on-surface-var'}>
+                                  <span className="opacity-40" style={{ fontSize: 9 }}>C </span>{b.vol_close_x.toFixed(1)}</span>
+                                <span className={b.vol_mid_x != null && b.vol_mid_x >= 3.5 ? 'text-sky-300 font-semibold' : 'text-md-on-surface-var'}>
+                                  <span className="opacity-40" style={{ fontSize: 9 }}>M </span>{b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}</span>
+                                <span className={dl == null ? 'text-md-on-surface-var' : dl <= -2 ? 'text-fuchsia-300 font-bold'
+                                                : Math.abs(dl) < 0.5 ? 'text-fuchsia-400 font-semibold' : 'text-md-on-surface-var'}>
+                                  <span className="opacity-40" style={{ fontSize: 9 }}>Δ </span>{dl != null ? dl.toFixed(1) : '—'}</span>
+                              </div>
+                            )
+                          })()}
                         </td>
                       ))}
                     </tr>
