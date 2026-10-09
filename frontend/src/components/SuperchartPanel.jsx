@@ -233,8 +233,9 @@ function VrpRow({ bars, ticker }) {
   const label = hist
     ? `⚖️ VRP — ATM IV ÷ ATR-realized vol. ${captured} day${captured === 1 ? '' : 's'} captured ` +
       `for ${ticker}, out of ${hist.log_days ?? 0} the log has been running (${hist.log_from} → ${hist.log_to}). ` +
-      `A day is recorded only when this ticker fired an edge, so an empty cell means NOTHING FIRED — ` +
-      `not missing data. Options history cannot be bought, only accumulated forward. ` +
+      `A day is recorded when this ticker fired an edge, and — from 2026-10-09 — every session for ` +
+      `liquid names ($20M+ 20-day dollar volume, the daily snapshot). An empty cell before that, or on an ` +
+      `illiquid name, means nothing fired. Options history cannot be bought, only accumulated forward. ` +
       `Amber = EVENT-PRICED (≥1.35) · violet = COMPLACENT (≤0.65). Descriptive, not a signal.`
     : '⚖️ VRP — loading captured history…'
 

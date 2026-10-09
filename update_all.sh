@@ -275,6 +275,19 @@ else
   FAILED=1
 fi
 
+# ── 💠 daily options snapshot, every liquid ticker (2026-10-09) ─────────────────────
+# The edge log above only records tickers that fired an edge, so the Superchart ⚖️ VRP row was mostly
+# empty. This snapshots every name with a $20M+ 20-day dollar volume (~2,000, ~12 min) whatever fired.
+# Same no-history rule — a missed night is gone — but the edge log stays the primary, so a failure here
+# marks the night DEGRADED, not FAILED.
+echo "──── 💠 GEX daily snapshot, liquid names  ($(date '+%T')) ────"
+if ( cd "$ROOT/backend" && set -o pipefail && .venv/bin/python gex_daily_logger.py | tail -8 ); then
+  :
+else
+  echo "  ⚠ GEX daily snapshot failed (non-fatal; the edge log above is unaffected)"
+  DEGRADED=1
+fi
+
 # ── [2/2] intraday + weekly DBs ────────────────────────────────────────────────
 # NOTE (2026-07-24): evaluated deriving 1h/4h from the 15m base (single source) instead of the
 # separate MASSIVE fetch below. Validation: OHLC came out bit-identical (1h & 4h, AAPL+NVDA,

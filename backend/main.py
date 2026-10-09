@@ -535,11 +535,19 @@ def api_gex_history(ticker: str, days: int = 400):
 
     ticker = ticker.upper().strip()
     path = os.path.join(PROJECT_ROOT, "data", "gex_edge_log.parquet")
-    if not os.path.exists(path):
+    # 2026-10-09: + gex_daily_log.parquet — every liquid ticker ($20M+ 20d dollar volume) every
+    # session, whatever fired (gex_daily_logger.py). Merged per date; the edge log's rows keep
+    # their edge names, daily-only rows carry edges=[].
+    dpath = os.path.join(PROJECT_ROOT, "data", "gex_daily_log.parquet")
+    if not os.path.exists(path) and not os.path.exists(dpath):
         return {"ticker": ticker, "available": False,
                 "reason": "no gex_edge_log yet — nothing has been captured"}
     try:
-        df = pd.read_parquet(path)
+        parts = [pd.read_parquet(x) for x in (path, dpath) if os.path.exists(x)]
+        df = pd.concat(parts, ignore_index=True)
+        df["date"] = df["date"].astype(str).str[:10]
+        if "edge" not in df.columns:
+            df["edge"] = None
         log_from, log_to = str(df["date"].min()), str(df["date"].max())
         total_days = int(df["date"].nunique())
         d = df[df["ticker"] == ticker]
@@ -566,8 +574,8 @@ def api_gex_history(ticker: str, days: int = 400):
         return {"ticker": ticker, "available": True, "rows": rows[-days:],
                 "captured_days": len(rows), "log_from": log_from, "log_to": log_to,
                 "log_days": total_days,
-                "note": "a day is present only if this ticker fired an edge that day — "
-                        "a gap means nothing fired, not missing data"}
+                "note": "a day is present if this ticker fired an edge that day, or (from "
+                        "2026-10-09) it was liquid enough ($20M+) for the daily snapshot"}
     except Exception as exc:                                          # noqa: BLE001
         log.warning("api_gex_history %s failed: %s", ticker, exc)
         return {"ticker": ticker, "available": False, "reason": str(exc)}

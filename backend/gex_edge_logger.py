@@ -22,6 +22,22 @@ _LOG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
                          "data", "gex_edge_log.parquet")
 
 
+def session_date(now=None) -> str:
+    """The US session a post-close snapshot describes. The nightly runs at 03:00 Tbilisi, which is
+    the PREVIOUS evening in New York — stamping date.today() (the Tbilisi date) filed every row one
+    day late: Friday's session landed on a Saturday that has no bar, Monday's never existed.
+    After 16:00 ET on a weekday → that ET date; otherwise the previous weekday."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    et = (now or datetime.now(ZoneInfo("America/New_York")))
+    d = et.date()
+    if et.weekday() >= 5 or et.hour < 16:
+        d -= timedelta(days=1)
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+    return d.isoformat()
+
+
 def _dist(spot, level):
     if spot and level and spot > 0:
         return round((level - spot) / spot * 100, 2)   # % of spot; +above / −below
@@ -38,7 +54,7 @@ def capture(as_of: str | None = None, max_dte: int = 45, source: str = "massive"
     from gex_engine import gex_for_ticker
 
     log_path = out_path or _LOG_PATH
-    today = as_of or str(date.today())
+    today = as_of or session_date()
     edges = latest_edges_map(lookback=1, build=True) or {}   # {ticker: [codes]} fired ≤1 bar
     if not edges:
         return {"date": today, "edge_tickers": 0, "logged": 0, "note": "no edge fires today"}
