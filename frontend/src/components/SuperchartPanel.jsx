@@ -2730,12 +2730,7 @@ export default function SuperchartPanel({
                         className="font-normal px-0 py-0 text-center border-r border-white/[0.05]">
                       <div className="flex flex-col items-center gap-px pb-0.5">
                         <span className="text-md-on-surface-var/70 font-mono" style={{ fontSize: 13 }}>
-                          {/* ⛔ no intraday volume EVENT that day (biggest 15m bar < 4× the session
-                              average). Validated across all 29 TZ/L codes: median drops 4-8pts. */}
-                          {b.no_vol_event ? (
-                            <span className="text-red-400/90" style={{ marginRight: 2 }}
-                              title="⛔ NO intraday volume event — the biggest 15m bar never reached 2.5× that session's own average. Validated across ALL 29 TZ/L signal codes ($21-377): on such a day EVERY signal's median falls 4-8 points (Z9 −8.0, T1 −7.1, L5 −6.7; only Z11 resists at −0.8). Rare (~3% of days) but severe → treat any signal on this bar as untrustworthy.">⛔</span>
-                          ) : null}
+                          {/* ⛔ removed from the date header 2026-10-09 (user) — the 💥15m row carries it (red < 2.5×). */}
                           {fmtDate(b.date, isIntraday)}
                         </span>
                         <div className="rounded-sm"
