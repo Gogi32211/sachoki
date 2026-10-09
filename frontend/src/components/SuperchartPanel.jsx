@@ -2738,6 +2738,17 @@ export default function SuperchartPanel({
                           ) : null}
                           {fmtDate(b.date, isIntraday)}
                         </span>
+                        {/* 💥 intraday volume event on EVERY bar (user 2026-10-09): biggest 15m bar ÷ the
+                            session's 15m average. The ⛔ above is only the bottom cell of this ladder. */}
+                        {b.vol_evt_x != null && (
+                          <span className={`font-mono leading-none ${
+                                  b.vol_evt_x < 2.5 ? 'text-red-400' : b.vol_evt_x < 4 ? 'text-md-on-surface-var/50'
+                                  : b.vol_evt_x < 6 ? 'text-emerald-400' : 'text-emerald-300 font-bold'}`}
+                                style={{ fontSize: 10 }}
+                                title={`💥 ინტრადღიური მოცულობის მოვლენა: დღის ყველაზე დიდი 15m ბარი = ${b.vol_evt_x.toFixed(1)}× ამ დღის საშუალო 15m მოცულობის.\n< 2.5× ⛔ მოვლენა არ ყოფილა — ყველა სიგნალი უარესდება (L46 მედიანა −5.85%)\n2.5–4× საშუალო\n≥ 4× 💥 ნამდვილი მოვლენა — EDGE-ები უმჯობესდება\n≥ 6× ძლიერი (L46 მედიანა +0.36%, win 51%)`}>
+                            {b.vol_evt_x.toFixed(1)}×
+                          </span>
+                        )}
                         <div className="rounded-sm"
                           style={{ width: 28, height: 2, backgroundColor: BUCKET_HEX[b.vol_bucket] ?? '#374151' }} />
                       </div>

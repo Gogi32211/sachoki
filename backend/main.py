@@ -5931,6 +5931,24 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 _b["no_vol_event"] = (f"{_tku}|{str(_b.get('date'))[:10]}" in _dry)
         except Exception:
             log.debug("vol-event flag skipped", exc_info=True)
+        # 💥 the same quantity on EVERY bar (user 2026-10-09): the session's biggest 15m bar ÷ that
+        # session's own 15m average. ⛔ above only marks the bottom cell (<2.5×); the Superchart date
+        # header now prints the ratio itself, coloured by the validated ladder (<2.5 ⛔ · 2.5-4 mediocre ·
+        # ≥4 volume event · ≥6 strong). None = no 15m bars for that day.
+        if tf == "1d":
+            try:
+                import duckdb as _dkv
+                from studio.db import tf_db_path as _tfp
+                _cv = _dkv.connect(_tfp("15m"), read_only=True)
+                _vr = dict(_cv.execute(
+                    "SELECT substr(CAST(date AS VARCHAR),1,10) d, max(volume) / nullif(avg(volume),0) "
+                    "FROM bars WHERE ticker = ? AND volume > 0 GROUP BY d", [ticker.upper()]).fetchall())
+                _cv.close()
+                for _b in result:
+                    _x = _vr.get(str(_b.get("date"))[:10])
+                    _b["vol_evt_x"] = round(float(_x), 1) if _x is not None else None
+            except Exception:
+                log.debug("vol-event ratio skipped", exc_info=True)
         # 📐 divergence per bar (2026-07-28) — the same edge_replay masks the backtest uses,
         # so the chart row and the Replay numbers can never drift apart.
         try:
