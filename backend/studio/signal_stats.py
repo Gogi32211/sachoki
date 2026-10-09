@@ -695,8 +695,18 @@ def _sql_cond(col_alias: str, value: str) -> str:
 # 'P89' = "the bar has P89", 'P*' = "the bar has any P", '!D89' = "the bar has no D89". A single
 # priority code used to hide the slower crosses (P89 was invisible on 68% of its own bars).
 _PD_CODES = ("P2", "P3", "P50", "P55", "P66", "P89", "D2", "D3", "D50", "D55", "D66", "D89")
-EMA_SET_SQL = ("' ' || concat_ws(' ', " +
-               ", ".join(f"CASE WHEN sig_{c.lower()}=1 THEN '{c}' END" for c in _PD_CODES) + ") || ' '")
+# U1–U9 / DN1–DN9 (ema_ub.py, bars.u_sig / bars.dn_sig) join the same set when the DB has them, so the
+# EMA line also takes 'U7', 'U*', 'DN8', '!DN*'. Intraday studio DBs lack the columns → P/D only.
+
+
+def ema_set_sql(cols=()) -> str:
+    parts = [f"CASE WHEN sig_{c.lower()}=1 THEN '{c}' END" for c in _PD_CODES]
+    if {"u_sig", "dn_sig"} <= set(cols):
+        parts += ["NULLIF(u_sig, '')", "NULLIF(dn_sig, '')"]
+    return "' ' || concat_ws(' ', " + ", ".join(parts) + ") || ' '"
+
+
+EMA_SET_SQL = ema_set_sql()
 
 
 def _ema_multi_cond(col_alias: str, value: str):
@@ -961,7 +971,7 @@ def query_exact_sequence(
         # but '*'-free inputs) rather than erroring.
         _pd_cols = [f"sig_{c.lower()}" for c in _PD_CODES]
         if all(c in available for c in _pd_cols):
-            ema_case = EMA_SET_SQL
+            ema_case = ema_set_sql(available)
         else:
             ema_case = "''"
 

@@ -592,6 +592,31 @@ export const SIG_GROUPS = [
   { key: 'tz_z10',   label: 'Z10',   cls: 'text-red-300'                },
   { key: 'tz_z11',   label: 'Z11',   cls: 'text-rose-300'               },
   { key: 'tz_z12',   label: 'Z12',   cls: 'text-pink-400'               },
+  // ── U1–U9 / DN1–DN9 (2026-10-09, ema_ub.py) — EMA cross graded by the EMA stack. Higher number =
+  //    stronger context in that direction (U7-9 = up-cross in an uptrend pullback, DN7-9 = down-cross in a
+  //    failed downtrend bounce). noV4: filter chips only — kept out of V4_ALL_GROUPS (score / ⟲ROW untouched).
+  { divider: true, label: 'U · EMA↑ × წყობა' },
+  { key: '_u_any', label: 'ANY U', cls: 'text-emerald-200 font-semibold', noV4: true, custom: r => !!r.u_sig },
+  { key: '_u1', label: 'U1', cls: 'text-emerald-600', noV4: true, custom: r => r.u_sig === 'U1' },
+  { key: '_u2', label: 'U2', cls: 'text-emerald-600', noV4: true, custom: r => r.u_sig === 'U2' },
+  { key: '_u3', label: 'U3', cls: 'text-emerald-600', noV4: true, custom: r => r.u_sig === 'U3' },
+  { key: '_u4', label: 'U4', cls: 'text-emerald-400', noV4: true, custom: r => r.u_sig === 'U4' },
+  { key: '_u5', label: 'U5', cls: 'text-emerald-400', noV4: true, custom: r => r.u_sig === 'U5' },
+  { key: '_u6', label: 'U6', cls: 'text-emerald-400', noV4: true, custom: r => r.u_sig === 'U6' },
+  { key: '_u7', label: 'U7', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => r.u_sig === 'U7' },
+  { key: '_u8', label: 'U8', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => r.u_sig === 'U8' },
+  { key: '_u9', label: 'U9', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => r.u_sig === 'U9' },
+  { divider: true, label: 'DN · EMA↓ × წყობა' },
+  { key: '_dn_any', label: 'ANY DN', cls: 'text-red-200 font-semibold', noV4: true, custom: r => !!r.dn_sig },
+  { key: '_dn1', label: 'DN1', cls: 'text-red-600', noV4: true, custom: r => r.dn_sig === 'DN1' },
+  { key: '_dn2', label: 'DN2', cls: 'text-red-600', noV4: true, custom: r => r.dn_sig === 'DN2' },
+  { key: '_dn3', label: 'DN3', cls: 'text-red-600', noV4: true, custom: r => r.dn_sig === 'DN3' },
+  { key: '_dn4', label: 'DN4', cls: 'text-red-400', noV4: true, custom: r => r.dn_sig === 'DN4' },
+  { key: '_dn5', label: 'DN5', cls: 'text-red-400', noV4: true, custom: r => r.dn_sig === 'DN5' },
+  { key: '_dn6', label: 'DN6', cls: 'text-red-400', noV4: true, custom: r => r.dn_sig === 'DN6' },
+  { key: '_dn7', label: 'DN7', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN7' },
+  { key: '_dn8', label: 'DN8', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN8' },
+  { key: '_dn9', label: 'DN9', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN9' },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.
@@ -1054,7 +1079,8 @@ export const SIG_GROUPS = [
 // fields on the row that never became SIG_GROUPS filter chips). V4 scoring uses this merged
 // catalog on BOTH surfaces so Ultra and Superchart score from the exact same signal list;
 // SIG_GROUPS itself is untouched (still drives the filter-chip UI as before).
-export const V4_ALL_GROUPS = [...SIG_GROUPS, ...V4_EXTRA_GROUPS]
+// noV4 chips (U/DN) are filters only: they never enter the V4 score, V4_N or the ⟲ROW catalog.
+export const V4_ALL_GROUPS = [...SIG_GROUPS.filter(s => !s.noV4), ...V4_EXTRA_GROUPS]
 
 // ── Live-only signal keys (no Studio-DB column) ──────────────────────────────
 // These are computed only in the live scan path (turbo_engine / gog_engine) and
@@ -1487,6 +1513,7 @@ const KEEP_ALWAYS = new Set([
   // composite chips (T5L46ED / Z2GL46ED / Z9L46NUR, 2026-09-28) read these strings — kept so they survive a cache reload
   'tz_wlnbb_l_signal','tz_wlnbb_full_suffix',
   'vol_bucket','data_source',
+  'u_sig','dn_sig',
   'ema20','ema50','ema89','ema200',
   'sector',
   // ULTRA / Beta / Bull scores — non-1 numeric values that the slimmer would
@@ -2571,7 +2598,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rsi', 'cci', 'last_price', 'change_pct',
       // RT% (today's real-time regular-session move) + PM% — from Massive snapshot
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
-      'avg_vol', 'vol_bucket',
+      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
       'sector', 'data_source',

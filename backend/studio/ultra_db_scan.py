@@ -68,6 +68,9 @@ _DB_TO_UI_COL_MAP = {
     "tz_bull":           "tz_bull",
     # L signal (chart-format) and TZ/WLNBB strings
     "l_sig":             "tz_wlnbb_l_signal",
+    # U1–U9 / DN1–DN9 (ema_ub.py) — passed through as-is
+    "u_sig":             "u_sig",
+    "dn_sig":            "dn_sig",
     "full_suffix":       "tz_wlnbb_ne_suffix",  # approximation
     "ne_suffix":         "tz_wlnbb_ne_suffix",
     "wick_suffix":       "tz_wlnbb_wick_suffix",

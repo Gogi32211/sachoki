@@ -4856,6 +4856,18 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         _d66_ser = _d55_ser = _d89_ser = _d3_ser = _d2_ser = _d50_ser = \
         _p66_ser = _p55_ser = pd.Series(False, index=df.index)
 
+    # ── U1–U9 / DN1–DN9 (2026-10-09) — EMA cross graded by the EMA stack, ema_ub.py. Additive to the
+    # P/D family above; the DB copy is bars.u_sig / bars.dn_sig (studio/ub_backfill.py, full history).
+    try:
+        from ema_ub import ub_codes as _ub_codes, WARMUP as _UB_WARM
+        _u_arr, _dn_arr = _ub_codes(
+            df["open"].to_numpy(float), df["close"].to_numpy(float),
+            {9: _ema9.to_numpy(), 20: _ema20.to_numpy(), 50: _ema50.to_numpy(),
+             89: _ema89.to_numpy(), 200: _ema200.to_numpy()},
+            np.arange(len(df)) >= _UB_WARM)
+    except Exception:
+        _u_arr = _dn_arr = np.full(len(df), "", dtype=object)
+
     # ── CISD engine ───────────────────────────────────────────────────────────
     try:
         from cisd_engine import compute_cisd as _compute_cisd
@@ -5578,6 +5590,8 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             "sig_p55": int(bool(_p55_ser.iloc[i])),
             # ── D-family (PREDN EMA cross-down) ───────────────────────────────
             "sig_d66": int(bool(_d66_ser.iloc[i])),
+            "u_sig":   str(_u_arr[i]),
+            "dn_sig":  str(_dn_arr[i]),
             "sig_d55": int(bool(_d55_ser.iloc[i])),
             "sig_d89": int(bool(_d89_ser.iloc[i])),
             "sig_d50": int(bool(_d50_ser.iloc[i])),

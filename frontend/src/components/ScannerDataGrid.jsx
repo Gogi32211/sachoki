@@ -581,7 +581,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 30 : 16) + 1  // +1 for V4 (2026-09-23)
+  const baseColCount = (variant === 'ultra' ? 30 : 16) + 1 + 1  // +1 for V4 (2026-09-23), +1 for U/DN (2026-10-09)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const SortTh = ({ col, children, cls = '' }) => (
@@ -655,6 +655,8 @@ export default function ScannerDataGrid({
             <SortTh col="rtb_total" cls="text-center min-w-[40px]">RTB</SortTh>
             {/* T/Z */}
             <SortTh col="tz_sig" cls="text-center min-w-[44px]">T/Z</SortTh>
+            {/* U/DN — EMA cross × EMA stack (ema_ub.py, 2026-10-09) */}
+            <SortTh col="u_sig" cls="text-center min-w-[44px]" title="U1–U9 / DN1–DN9 — სხეულმა EMA გადაჭრა (1 = EMA9+20 · 2 = EMA50 · 3 = EMA89/200 ფარგლებში), დახარისხებული EMA-წყობით. U: 1-3 ტრენდი ქვემოთ · 4-6 ზემოთ, მთლიანი · 7-9 ზემოთ, უკუსვლაში. DN: 1-3 ტრენდი ზემოთ · 4-6 ქვემოთ, მთლიანი · 7-9 ქვემოთ, ასხლეტაში. მეტი ციფრი = ამ მიმართულების უფრო ძლიერი კონტექსტი.">U/DN</SortTh>
             {/* 📐 divergence × RS — Ultra has no L column (L lives in the Signals chips), so this
                 sits right after T/Z, the closest analogue of the Superchart TZ/L block */}
             <SortTh col="div_sort" cls="text-center min-w-[46px]" title="📐 DIVERGENCE × 🏆RS (validated 2026-07-28) — the last 5 bars. 🟢 = price made a LOWER low while RSI made a HIGHER low, with relative strength still INTACT and RSI<45: absorbed selling in a name whose leadership never broke → +2.58%/win56/PF1.65, 5/5yr, worst year +1.4. 🟢⁺ = the deep tier (RSI<40) → +3.34%/win58/PF1.75. Monotone across five oversold cuts (35/40/45/50/55), TRAIN 2022-23 +2.84 ≈ TEST 2024-26 +2.26 (no era tilt), DSR 1.000 vs a 32-variant family, only 17% overlap with edges we already own — and it REPLICATES on CCI, so it is momentum exhaustion rather than an RSI artifact. 🔻 = the MIRROR and a SUPPRESSOR, never a short: price made a HIGHER high while RSI made a LOWER high and RS is BROKEN (RSI>65). Holding a long through it returns −2.94%/win43/PF0.85, positive in only 2 of 6 years — do not open a long, consider exiting. NOTE naked divergence WITHOUT the 🏆RS gate is worthless (−0.64, worse than its own opposite cell) and deeper oversold makes it WORSE — the RS side is what separates a quality dip from a falling knife. '·2d' = fired 2 bars ago.">📐</SortTh>
@@ -1084,6 +1086,17 @@ export default function ScannerDataGrid({
                       📈T12·Vol{r.vol3t12_tier === 'premium' ? '★' : r.vol3t12_tier === 'hi-rsi' ? '·R' : r.vol3t12_tier === 'hi-2bar' ? '·2↓' : ''}
                     </div>
                   )}
+                </td>
+
+                {/* U/DN */}
+                <td className="px-2 py-1 text-center whitespace-nowrap">
+                  {r.u_sig || r.dn_sig ? [r.u_sig, r.dn_sig].filter(Boolean).map(c => {
+                    const n = Number(c.replace(/\D/g, ''))
+                    const cls = c.startsWith('U')
+                      ? (n >= 7 ? 'bg-emerald-700 text-emerald-50 font-bold' : n >= 4 ? 'bg-emerald-900 text-emerald-300' : 'bg-gray-800 text-emerald-500')
+                      : (n >= 7 ? 'bg-red-700 text-red-50 font-bold' : n >= 4 ? 'bg-red-900 text-red-300' : 'bg-gray-800 text-red-400')
+                    return <span key={c} className={`text-[10px] px-1 rounded ${cls}`}>{c}</span>
+                  }) : <span className="text-gray-700">—</span>}
                 </td>
 
                 {/* 📐 divergence × RS */}

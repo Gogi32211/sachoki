@@ -46,6 +46,19 @@ def main():
     except Exception as e:
         res["forward_backfill"] = {"error": str(e)[:200]}
 
+    # U1–U9 / DN1–DN9 from the DB's own full history (the delta's 200-bar fetch is too short for
+    # EMA200). Recent window only — older rows were written by the one-off ub_backfill --swap.
+    try:
+        from datetime import date, timedelta
+        from studio.ub_backfill import fill_ub
+        c = get_conn(read_only=False)
+        try:
+            res["ub_sig"] = fill_ub(c, since=(date.today() - timedelta(days=45)).isoformat())
+        finally:
+            c.close()
+    except Exception as e:
+        res["ub_sig"] = {"error": str(e)[:200]}
+
     # force a checkpoint so the staging .duckdb is self-contained (no lingering .wal)
     # before the parent swaps it over the live DB.
     try:

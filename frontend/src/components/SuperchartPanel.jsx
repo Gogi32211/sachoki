@@ -360,6 +360,19 @@ const HIDDEN_L_SIGS = new Set(['CCI', 'CCI0R', 'BX↑', 'BX↓', 'BO↑', 'BO↓
 //       Replay board. SVS stays visible: empty, but rare (12 bars) and therefore harmless.
 const HIDDEN_I_SIGS = new Set(['UM', 'BB↑', 'CONSO'])
 
+// U/DN row tooltips (ema_ub.py). Depth: short = EMA9+20, mid = EMA50, long = EMA89/200.
+const _UB_DEPTH = ['EMA9+20', 'EMA50', 'EMA89/200']
+const _U_CTX = ['ტრენდი ქვემოთ (EMA50<EMA89)', 'ტრენდი ზემოთ, მთლიანი (EMA50>EMA89, EMA20>EMA50)',
+                'ტრენდი ზემოთ, უკუსვლაში (EMA50>EMA89, EMA20<EMA50)']
+const _DN_CTX = ['ტრენდი ზემოთ (EMA50>EMA89)', 'ტრენდი ქვემოთ, მთლიანი (EMA50<EMA89, EMA20<EMA50)',
+                 'ტრენდი ქვემოთ, ასხლეტაში (EMA50<EMA89, EMA20>EMA50)']
+const UB_TITLES = Object.fromEntries([
+  ...Array.from({ length: 9 }, (_, i) => [`U${i + 1}`,
+    `U${i + 1} — სხეულმა ზემოთ გადაჭრა ${_UB_DEPTH[i % 3]}\n${_U_CTX[Math.floor(i / 3)]}`]),
+  ...Array.from({ length: 9 }, (_, i) => [`DN${i + 1}`,
+    `DN${i + 1} — სხეულმა ქვემოთ გადაჭრა ${_UB_DEPTH[i % 3]}\n${_DN_CTX[Math.floor(i / 3)]}`]),
+])
+
 const MAX_ROW_SIGS = 2
 const DP_RANK = ['D66', 'D55', 'D89', 'D50', 'D3', 'D2',
                  'P66', 'P55', 'P89', 'P50', 'P3', 'P2']
@@ -471,6 +484,23 @@ const ROWS = [
       if (s.includes('↑'))                       return 'bg-lime-900 text-lime-300'
       if (s.includes('↓'))                       return 'bg-red-900 text-red-400'
       return 'bg-blue-900 text-blue-300'
+    },
+  },
+  {
+    // ── U1–U9 / DN1–DN9 (2026-10-09, user design; backend ema_ub.py) ─────────────
+    // EMA cross graded by the EMA stack — additive, the P/D codes in the Z and T/D rows are untouched.
+    // Depth = the longest EMA the body crossed (1 short 9+20 · 2 mid 50 · 3 long 89/200), context =
+    // the stack; code = context×3 + depth, so a higher number is the stronger context in that direction.
+    key: 'ub',
+    label: 'U/DN',
+    getSigs: (b) => [b.u_sig, b.dn_sig].filter(Boolean),
+    sigTitle: (s) => UB_TITLES[s],
+    chipCls: (s) => {
+      const n = Number(s.replace(/\D/g, ''))
+      if (s.startsWith('U')) return n >= 7 ? 'bg-emerald-700 text-emerald-50 font-bold'
+        : n >= 4 ? 'bg-emerald-900 text-emerald-300' : 'bg-slate-800 text-emerald-400/70'
+      return n >= 7 ? 'bg-red-700 text-red-50 font-bold'
+        : n >= 4 ? 'bg-red-900 text-red-300' : 'bg-slate-800 text-red-400/70'
     },
   },
   {
@@ -2017,6 +2047,7 @@ export default function SuperchartPanel({
       'SIG_P66','SIG_P55',
       // ── D-family PREDN
       'SIG_D66','SIG_D55','SIG_D89','SIG_D50','SIG_D3','SIG_D2',
+      'U_SIG','DN_SIG',
       // ── Delta extras
       'SIG_FLP_UP','SIG_ORG_UP','SIG_DD_UP_RED','SIG_D_UP_RED',
       'SIG_D_DN_GREEN','SIG_DD_DN_GREEN',
@@ -2253,6 +2284,7 @@ export default function SuperchartPanel({
       // ── D-family
       s(b,'sig_d66'), s(b,'sig_d55'), s(b,'sig_d89'),
       s(b,'sig_d50'), s(b,'sig_d3'),  s(b,'sig_d2'),
+      b.u_sig ?? '', b.dn_sig ?? '',
       // ── Delta extras
       s(b,'sig_flp_up'),    s(b,'sig_org_up'),
       s(b,'sig_dd_up_red'), s(b,'sig_d_up_red'),

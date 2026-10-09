@@ -30,7 +30,7 @@ from __future__ import annotations
 import logging
 
 from studio.db import get_conn, UNIVERSE_PRIORITY_SQL
-from studio.signal_stats import _safe_universe, _multi_cond, _ema_multi_cond, EMA_SET_SQL
+from studio.signal_stats import _safe_universe, _multi_cond, _ema_multi_cond, ema_set_sql
 
 log = logging.getLogger(__name__)
 
@@ -83,7 +83,7 @@ _GAP = ("CASE WHEN bar_gap_range LIKE 'G%' AND COALESCE(phys_gap_true, '') <> ''
         "ELSE COALESCE(bar_gap_range, '') END")
 
 
-def _base_sql(universe: str | None, ticker: str | None = None) -> str:
+def _base_sql(universe: str | None, ticker: str | None = None, cols=()) -> str:
     """One row per (ticker, date) with the Pine-only tokens (q_tok, v_tok) computed."""
     _uni = _safe_universe(universe)
     _w = ([f"universe = '{_uni}'"] if _uni else []) + \
@@ -127,7 +127,7 @@ def _base_sql(universe: str | None, ticker: str | None = None) -> str:
                   WHEN qcode IS NOT NULL AND pvlev = vlev AND volume < pvol THEN '↓v' ELSE '' END
         END AS v_tok,
         {_EMA} AS ema_code,
-        {EMA_SET_SQL} AS ema_set,
+        {ema_set_sql(cols)} AS ema_set,
         {_GAP} AS gap_tok
       FROM d3
     )"""
@@ -281,7 +281,7 @@ def query_q_sequence(
 
         # one materialised pass: the windowed frame is built once, every read below reuses it
         conn.execute(f"""CREATE OR REPLACE TEMP TABLE _qseq AS
-            WITH {_base_sql(universe).strip()},
+            WITH {_base_sql(universe, cols=available).strip()},
             lagged AS (SELECT {", ".join(select_cols)} FROM base
                        WINDOW w AS (PARTITION BY ticker ORDER BY date))
             SELECT * FROM lagged {where}""")

@@ -232,6 +232,8 @@ CREATE TABLE IF NOT EXISTS bars (
     fly_sig             VARCHAR,   -- from 'FLY' column
     g_sig               VARCHAR,   -- from 'G' column
     b_sig               VARCHAR,   -- from 'B' column
+    u_sig               VARCHAR,   -- U1–U9 EMA-cross up × EMA stack (ema_ub.py, studio/ub_backfill.py)
+    dn_sig              VARCHAR,   -- DN1–DN9 EMA-cross down × EMA stack
     combo_sig           VARCHAR,   -- from 'Combo' column
     ult_sig             VARCHAR,   -- from 'ULT' column
     vol_sig             VARCHAR,   -- from 'VOL' column
@@ -650,6 +652,8 @@ def ensure_schema() -> None:
         "prebreak_v3_reasons",
         # composite + volume bucket combined string (e.g. Z2L46NBO·VB)
         "composite_vol",
+        # U1–U9 / DN1–DN9 (ema_ub.py) — filled by studio/ub_backfill.py from full history
+        "u_sig", "dn_sig",
         # Enrichment metadata
         "enrich_version",
     ]
