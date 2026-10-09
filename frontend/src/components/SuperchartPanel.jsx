@@ -2626,7 +2626,8 @@ export default function SuperchartPanel({
                 {/* ▭ sits directly under L, where it was asked for. Reads bars, not
                     barsPhys — bar_body_wick comes from /api/bar_signals already. */}
                 {ROWS.filter(r => r.key === 'bodywick').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-                {ROWS.filter(r => r.key === 'cisd').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
+                {/* VOL7 directly under ▭, in ⟂ CISD's old place (user 2026-10-09) */}
+                {tf === '1d' && ROWS.filter(r => r.key === 'vol7').map(row => <ChipRow key={row.key} row={row} bars={barsVol7} />)}
                 {tf === '1d' && ROWS.filter(r => r.key === 'phys').map(row => (
                   <ChipRow key={row.key} bars={barsPhys}
                            row={{ ...row,
@@ -2724,7 +2725,6 @@ export default function SuperchartPanel({
                 {/* OVD daily map — opening / closing 15m volume logics, above SCORE (user, 2026-09-06). 1d only. */}
                 {tf === '1d' && ROWS.filter(r => r.key === 'ovd').map(row => <ChipRow key={row.key} row={row} bars={barsOvd} />)}
                 {/* VOL7 — 7-level volume regime (M·σ, jumps, VB2, SHIFT), above SCORE (user, 2026-09-07). 1d only. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'vol7').map(row => <ChipRow key={row.key} row={row} bars={barsVol7} />)}
                 {/* V4 — flat baseline score, directly after VOL7 (user, 2026-09-23). 1d only. FIRST
                     PASS / UNMEASURED — see the caveat on barsV4 above and in v4Score.js. */}
                 {tf === '1d' && ROWS.filter(r => r.key === 'v4').map(row => <ChipRow key={row.key} row={row} bars={barsV4} />)}
@@ -3103,6 +3103,9 @@ export default function SuperchartPanel({
                 {/* CCI row */}
 
                 {/* Pf Score row */}
+
+                {/* ⟂ CISD moved to the very bottom (user 2026-10-09) */}
+                {ROWS.filter(r => r.key === 'cisd').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
 
 
 
