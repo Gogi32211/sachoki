@@ -73,6 +73,7 @@ _DB_TO_UI_COL_MAP = {
     "dn_sig":            "dn_sig",
     "u_n":               "u_n",
     "dn_n":              "dn_n",
+    "ub_early":          "ub_early",
     "full_suffix":       "tz_wlnbb_ne_suffix",  # approximation
     "ne_suffix":         "tz_wlnbb_ne_suffix",
     "wick_suffix":       "tz_wlnbb_wick_suffix",

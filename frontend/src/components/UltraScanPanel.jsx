@@ -1513,7 +1513,7 @@ const KEEP_ALWAYS = new Set([
   // composite chips (T5L46ED / Z2GL46ED / Z9L46NUR, 2026-09-28) read these strings — kept so they survive a cache reload
   'tz_wlnbb_l_signal','tz_wlnbb_full_suffix',
   'vol_bucket','data_source',
-  'u_sig','dn_sig','u_n','dn_n',
+  'u_sig','dn_sig','u_n','dn_n','ub_early',
   'ema20','ema50','ema89','ema200',
   'sector',
   // ULTRA / Beta / Bull scores — non-1 numeric values that the slimmer would
@@ -2598,7 +2598,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rsi', 'cci', 'last_price', 'change_pct',
       // RT% (today's real-time regular-session move) + PM% — from Massive snapshot
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
-      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n',
+      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
       'sector', 'data_source',

@@ -1090,8 +1090,8 @@ export default function ScannerDataGrid({
 
                 {/* U/DN */}
                 <td className="px-2 py-1 text-center whitespace-nowrap">
-                  {r.u_sig || r.dn_sig ? [r.u_sig && (r.u_n ? `${r.u_sig}/${r.u_n}` : r.u_sig),
-                                          r.dn_sig && (r.dn_n ? `${r.dn_sig}/${r.dn_n}` : r.dn_sig)].filter(Boolean).map(c => {
+                  {r.u_sig || r.dn_sig ? [r.u_sig && (r.u_n ? `${r.u_sig}/${r.u_n}` : r.u_sig) + (r.ub_early ? '~' : ''),
+                                          r.dn_sig && (r.dn_n ? `${r.dn_sig}/${r.dn_n}` : r.dn_sig) + (r.ub_early ? '~' : '')].filter(Boolean).map(c => {
                     const n = Number(c.split('/')[0].replace(/\D/g, ''))
                     const cls = c.startsWith('U')
                       ? (n >= 7 ? 'bg-emerald-700 text-emerald-50 font-bold' : n >= 4 ? 'bg-emerald-900 text-emerald-300' : 'bg-gray-800 text-emerald-500')

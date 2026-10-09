@@ -236,6 +236,7 @@ CREATE TABLE IF NOT EXISTS bars (
     dn_sig              VARCHAR,   -- DN1–DN9 EMA-cross down × EMA stack
     u_n                 SMALLINT,  -- # of the 5 EMAs the U bar's body crossed (U3/4)
     dn_n                SMALLINT,  -- # of the 5 EMAs the DN bar's body crossed
+    ub_early            SMALLINT,  -- 1 = U/DN code from a not-yet-warmed EMA89 (bar 90-149), shown with ~
     combo_sig           VARCHAR,   -- from 'Combo' column
     ult_sig             VARCHAR,   -- from 'ULT' column
     vol_sig             VARCHAR,   -- from 'VOL' column
@@ -661,7 +662,7 @@ def ensure_schema() -> None:
     ]
     _ENRICHMENT_SMALLINT_COLS = [
         # U/DN cross counts (studio/ub_backfill.py)
-        "u_n", "dn_n",
+        "u_n", "dn_n", "ub_early",
         # Line 5 bool flags (parsed from bar_line5)
         "wvf_spike", "vix_range", "psar_bull", "psar_bear",
         # Williams 3-3 pivots
