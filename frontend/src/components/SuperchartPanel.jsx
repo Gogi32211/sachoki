@@ -2759,17 +2759,16 @@ export default function SuperchartPanel({
                       <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                      text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
                           style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12, lineHeight: 1 }}
-                          title="💥 ინტრადღიური მოცულობის მოვლენა — დღის ყველაზე დიდი 15m ბარი ÷ ამ დღის საშუალო 15m მოცულობა. < 2.5× ⛔ (სიგნალები უარესდება) · 2.5–4× საშუალო · ≥ 4× 💥 ნამდვილი მოვლენა · ≥ 6× ძლიერი. ცარიელი = 15m მონაცემი არ არის.">💥15m</td>
+                          title="💥15m — ორი ციფრი: დახურვა · დღის შუა. დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
                       {bars.map((b, i) => (
                         <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
                             style={{ width: CELL_W, minWidth: CELL_W }}>
-                          {b.vol_evt_x != null && (
-                            <span className={`font-mono leading-none ${
-                                    b.vol_evt_x < 2.5 ? 'text-red-400 font-semibold' : b.vol_evt_x < 4 ? 'text-md-on-surface-var/60'
-                                    : b.vol_evt_x < 6 ? 'text-emerald-400 font-semibold' : 'text-emerald-300 font-bold'}`}
-                                  style={{ fontSize: 11 }}
-                                  title={`💥 დღის ყველაზე დიდი 15m ბარი = ${b.vol_evt_x.toFixed(1)}× ამ დღის საშუალო 15m მოცულობის.\n< 2.5× ⛔ მოვლენა არ ყოფილა — ყველა სიგნალი უარესდება (L46 მედიანა −5.85%)\n2.5–4× საშუალო\n≥ 4× 💥 ნამდვილი მოვლენა — EDGE-ები უმჯობესდება\n≥ 6× ძლიერი (L46 მედიანა +0.36%, win 51%)`}>
-                              {b.vol_evt_x.toFixed(1)}×
+                          {b.vol_close_x != null && (
+                            <span className="font-mono leading-none text-md-on-surface-var/80" style={{ fontSize: 10 }}
+                                  title={`დახურვა ${b.vol_close_x.toFixed(1)}× — ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (ტიპური ~5.7×)\nდღის შუა ${b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}× — შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ტიპური ~2.8×)\nძველი max÷avg ${b.vol_evt_x != null ? b.vol_evt_x.toFixed(1) : '—'}×\nაღწერითია — ცალკე ყიდვა/გაყიდვის სიგნალი არ არის.`}>
+                              <span className={b.vol_close_x >= 8 ? 'text-amber-300' : ''}>{b.vol_close_x.toFixed(1)}</span>
+                              <span className="opacity-50"> · </span>
+                              <span className={b.vol_mid_x != null && b.vol_mid_x >= 3.5 ? 'text-sky-300' : ''}>{b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}</span>
                             </span>
                           )}
                         </td>

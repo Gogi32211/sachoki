@@ -5940,13 +5940,28 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 import duckdb as _dkv
                 from studio.db import tf_db_path as _tfp
                 _cv = _dkv.connect(_tfp("15m"), read_only=True)
-                _vr = dict(_cv.execute(
-                    "SELECT substr(CAST(date AS VARCHAR),1,10) d, max(volume) / nullif(avg(volume),0) "
-                    "FROM bars WHERE ticker = ? AND volume > 0 GROUP BY d", [ticker.upper()]).fetchall())
+                # VOL15_SPLIT_V1 (2026-10-09): the biggest 15m bar is the CLOSING bar on 81.5% of days, so
+                # max/avg mostly measured the closing auction. Split it: close_x = last bar ÷ middle-bar mean,
+                # mid_x = biggest middle bar ÷ middle-bar mean (first & last bars excluded). Measured on
+                # 2.4M bars: neither is a clean signal (close_x Q5−Q1 −0.64 but flips by year; mid_x +0.14),
+                # so the row shows them as plain context, without a good/bad colour.
+                _rows = _cv.execute("""
+                    WITH b AS (SELECT CAST(date AS DATE) d, date t, volume v FROM bars WHERE ticker = ? AND volume > 0),
+                    g AS (SELECT d, min(t) tf, max(t) tl, count(*) n, sum(v) sv, max(v) mx, avg(v) av,
+                                 arg_min(v, t) vf, arg_max(v, t) vl FROM b GROUP BY d HAVING count(*) >= 3),
+                    mm AS (SELECT b.d, max(b.v) midmax FROM b JOIN g USING (d) WHERE b.t > g.tf AND b.t < g.tl GROUP BY b.d)
+                    SELECT CAST(g.d AS VARCHAR), g.mx / nullif(g.av, 0),
+                           g.vl / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0),
+                           mm.midmax / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0)
+                    FROM g LEFT JOIN mm USING (d)""", [ticker.upper()]).fetchall()
                 _cv.close()
+                _vr = {r[0][:10]: r[1:] for r in _rows}
+                _r1 = lambda x: round(float(x), 1) if x is not None else None
                 for _b in result:
                     _x = _vr.get(str(_b.get("date"))[:10])
-                    _b["vol_evt_x"] = round(float(_x), 1) if _x is not None else None
+                    _b["vol_evt_x"] = _r1(_x[0]) if _x else None
+                    _b["vol_close_x"] = _r1(_x[1]) if _x else None
+                    _b["vol_mid_x"] = _r1(_x[2]) if _x else None
             except Exception:
                 log.debug("vol-event ratio skipped", exc_info=True)
         # 📐 divergence per bar (2026-07-28) — the same edge_replay masks the backtest uses,
