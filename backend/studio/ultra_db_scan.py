@@ -71,6 +71,8 @@ _DB_TO_UI_COL_MAP = {
     # U1–U9 / DN1–DN9 (ema_ub.py) — passed through as-is
     "u_sig":             "u_sig",
     "dn_sig":            "dn_sig",
+    "u_n":               "u_n",
+    "dn_n":              "dn_n",
     "full_suffix":       "tz_wlnbb_ne_suffix",  # approximation
     "ne_suffix":         "tz_wlnbb_ne_suffix",
     "wick_suffix":       "tz_wlnbb_wick_suffix",

@@ -4860,13 +4860,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     # P/D family above; the DB copy is bars.u_sig / bars.dn_sig (studio/ub_backfill.py, full history).
     try:
         from ema_ub import ub_codes as _ub_codes, WARMUP as _UB_WARM
-        _u_arr, _dn_arr = _ub_codes(
+        _u_arr, _dn_arr, _un_arr, _dnn_arr = _ub_codes(
             df["open"].to_numpy(float), df["close"].to_numpy(float),
             {9: _ema9.to_numpy(), 20: _ema20.to_numpy(), 50: _ema50.to_numpy(),
              89: _ema89.to_numpy(), 200: _ema200.to_numpy()},
-            np.arange(len(df)) >= _UB_WARM)
+            np.arange(len(df)) >= _UB_WARM, counts=True)
     except Exception:
         _u_arr = _dn_arr = np.full(len(df), "", dtype=object)
+        _un_arr = _dnn_arr = np.zeros(len(df), dtype=int)
 
     # ── CISD engine ───────────────────────────────────────────────────────────
     try:
@@ -5592,6 +5593,8 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             "sig_d66": int(bool(_d66_ser.iloc[i])),
             "u_sig":   str(_u_arr[i]),
             "dn_sig":  str(_dn_arr[i]),
+            "u_n":     int(_un_arr[i]),
+            "dn_n":    int(_dnn_arr[i]),
             "sig_d55": int(bool(_d55_ser.iloc[i])),
             "sig_d89": int(bool(_d89_ser.iloc[i])),
             "sig_d50": int(bool(_d50_ser.iloc[i])),

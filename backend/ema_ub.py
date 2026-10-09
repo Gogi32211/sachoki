@@ -16,6 +16,7 @@ A bar's BODY crosses an EMA when open and close sit on opposite sides of it.
                                             2 trend down, bounce  EMA50 <= EMA89, EMA20 >= EMA50 → DN7 DN8 DN9
 
 code = context*3 + depth + 1, so a higher number is the stronger context in that direction.
+The display adds the number of the 5 EMAs the body crossed: U3/4 = U3 that crossed 4 EMAs (u_n / dn_n).
 Measured 2022-26 (research only, PD_EMA_STACK_V1): U1-3 −0.5…−0.8, U4-6 +0.2…+0.9, U7-9 +1.0…+1.7;
 DN1-3 +0.3…+0.8, DN4-6 −0.3…−1.0, DN7-9 −0.6…−1.3 (book60 excess vs same day × ATR).
 Bars with fewer than WARMUP bars of the ticker's history get '' (EMA89/200 not converged).
@@ -34,9 +35,10 @@ def ema_frame(close: pd.Series) -> dict:
     return {s: close.ewm(span=s, adjust=False).mean() for s in SPANS}
 
 
-def ub_codes(o, c, e: dict, valid=None) -> tuple[np.ndarray, np.ndarray]:
+def ub_codes(o, c, e: dict, valid=None, counts: bool = False):
     """Vectorised U/DN codes. o, c: arrays; e: {span: array}; valid: bool array (warm-up ok).
-    Returns (u, dn) object arrays of 'U1'…'U9' / 'DN1'…'DN9' / ''."""
+    Returns (u, dn) object arrays of 'U1'…'U9' / 'DN1'…'DN9' / ''. With counts=True also returns
+    (u_n, dn_n): how many of the 5 EMAs the body crossed (shown as U3/4; 0 where the code is '')."""
     o = np.asarray(o, float); c = np.asarray(c, float)
     E = {s: np.asarray(e[s], float) for s in SPANS}
     up = {s: (o < E[s]) & (c > E[s]) for s in SPANS}
@@ -58,7 +60,11 @@ def ub_codes(o, c, e: dict, valid=None) -> tuple[np.ndarray, np.ndarray]:
     ok &= np.isfinite(o) & np.isfinite(c) & np.isfinite(E[200])
     u = np.where(ok & (du >= 0), np.char.add("U", (ctx_u * 3 + du + 1).astype(str)), "")
     d = np.where(ok & (dd >= 0), np.char.add("DN", (ctx_d * 3 + dd + 1).astype(str)), "")
-    return u.astype(object), d.astype(object)
+    if not counts:
+        return u.astype(object), d.astype(object)
+    nu = np.where(u != "", sum(up[s].astype(int) for s in SPANS), 0)
+    nd = np.where(d != "", sum(dn[s].astype(int) for s in SPANS), 0)
+    return u.astype(object), d.astype(object), nu.astype(int), nd.astype(int)
 
 
 def ub_for_frame(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:

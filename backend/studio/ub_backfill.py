@@ -21,7 +21,7 @@ from ema_ub import SPANS, WARMUP, ub_codes
 from studio.db import UNIVERSE_PRIORITY_SQL
 
 log = logging.getLogger(__name__)
-COLS = ("u_sig", "dn_sig")
+COLS = ("u_sig", "dn_sig", "u_n", "dn_n")
 
 
 def fill_ub(conn, since: str | None = None, log_fn=print) -> dict:
@@ -29,7 +29,7 @@ def fill_ub(conn, since: str | None = None, log_fn=print) -> dict:
     have = set(conn.execute("DESCRIBE bars").fetchdf()["column_name"])
     for c in COLS:
         if c not in have:
-            conn.execute(f"ALTER TABLE bars ADD COLUMN {c} VARCHAR")
+            conn.execute(f"ALTER TABLE bars ADD COLUMN {c} {'SMALLINT' if c.endswith('_n') else 'VARCHAR'}")
     df = conn.execute(f"""SELECT ticker, CAST(date AS DATE) d, open, close FROM bars WHERE universe <> 'index'
         QUALIFY ROW_NUMBER() OVER (PARTITION BY ticker, date ORDER BY {UNIVERSE_PRIORITY_SQL}) = 1
         ORDER BY ticker, date""").fetchdf()
@@ -38,12 +38,13 @@ def fill_ub(conn, since: str | None = None, log_fn=print) -> dict:
     tk = df.ticker.to_numpy(); n = len(df)
     starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]
     pos = np.arange(n) - np.repeat(starts, np.diff(np.r_[starts, n]))
-    u, dn = ub_codes(df.open.to_numpy(float), df.close.to_numpy(float), e, pos >= WARMUP)
-    out = pd.DataFrame({"ticker": df.ticker, "d": df.d, "u_sig": u, "dn_sig": dn})
+    u, dn, nu, nd = ub_codes(df.open.to_numpy(float), df.close.to_numpy(float), e, pos >= WARMUP, counts=True)
+    out = pd.DataFrame({"ticker": df.ticker, "d": df.d, "u_sig": u, "dn_sig": dn, "u_n": nu, "dn_n": nd})
     if since:
         out = out[out.d >= pd.Timestamp(since).date()]
     conn.register("ub_tmp", out)
-    conn.execute("""UPDATE bars SET u_sig = ub_tmp.u_sig, dn_sig = ub_tmp.dn_sig FROM ub_tmp
+    conn.execute("""UPDATE bars SET u_sig = ub_tmp.u_sig, dn_sig = ub_tmp.dn_sig,
+                    u_n = ub_tmp.u_n, dn_n = ub_tmp.dn_n FROM ub_tmp
                     WHERE bars.ticker = ub_tmp.ticker AND CAST(bars.date AS DATE) = ub_tmp.d""")
     conn.unregister("ub_tmp")
     res = {"rows": len(out), "u": int((out.u_sig != "").sum()), "dn": int((out.dn_sig != "").sum()),

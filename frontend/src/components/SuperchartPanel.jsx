@@ -493,10 +493,15 @@ const ROWS = [
     // the stack; code = context×3 + depth, so a higher number is the stronger context in that direction.
     key: 'ub',
     label: 'U/DN',
-    getSigs: (b) => [b.u_sig, b.dn_sig].filter(Boolean),
-    sigTitle: (s) => UB_TITLES[s],
+    // chip = code/count, e.g. U3/4 = U3 whose body crossed 4 of the 5 EMAs (9/20/50/89/200)
+    getSigs: (b) => [b.u_sig && (b.u_n ? `${b.u_sig}/${b.u_n}` : b.u_sig),
+                     b.dn_sig && (b.dn_n ? `${b.dn_sig}/${b.dn_n}` : b.dn_sig)].filter(Boolean),
+    sigTitle: (s) => {
+      const [code, n] = s.split('/')
+      return UB_TITLES[code] + (n ? `\nსხეულმა ${n} EMA გადაჭრა (9/20/50/89/200-დან)` : '')
+    },
     chipCls: (s) => {
-      const n = Number(s.replace(/\D/g, ''))
+      const n = Number(s.split('/')[0].replace(/\D/g, ''))
       if (s.startsWith('U')) return n >= 7 ? 'bg-emerald-700 text-emerald-50 font-bold'
         : n >= 4 ? 'bg-emerald-900 text-emerald-300' : 'bg-slate-800 text-emerald-400/70'
       return n >= 7 ? 'bg-red-700 text-red-50 font-bold'
@@ -2047,7 +2052,7 @@ export default function SuperchartPanel({
       'SIG_P66','SIG_P55',
       // ── D-family PREDN
       'SIG_D66','SIG_D55','SIG_D89','SIG_D50','SIG_D3','SIG_D2',
-      'U_SIG','DN_SIG',
+      'U_SIG','DN_SIG','U_N','DN_N',
       // ── Delta extras
       'SIG_FLP_UP','SIG_ORG_UP','SIG_DD_UP_RED','SIG_D_UP_RED',
       'SIG_D_DN_GREEN','SIG_DD_DN_GREEN',
@@ -2284,7 +2289,7 @@ export default function SuperchartPanel({
       // ── D-family
       s(b,'sig_d66'), s(b,'sig_d55'), s(b,'sig_d89'),
       s(b,'sig_d50'), s(b,'sig_d3'),  s(b,'sig_d2'),
-      b.u_sig ?? '', b.dn_sig ?? '',
+      b.u_sig ?? '', b.dn_sig ?? '', b.u_n || '', b.dn_n || '',
       // ── Delta extras
       s(b,'sig_flp_up'),    s(b,'sig_org_up'),
       s(b,'sig_dd_up_red'), s(b,'sig_d_up_red'),
