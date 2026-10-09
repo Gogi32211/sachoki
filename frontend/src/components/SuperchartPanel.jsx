@@ -1613,6 +1613,118 @@ function MiniCandle({ b, globalMin, globalRange, h = MINI_H }) {
   )
 }
 
+
+// ── Superchart row layouts (user 2026-10-09) ────────────────────────────────────────────────
+// The matrix rows are a list of blocks (id, label, node). A layout = { order: [ids], hidden: [ids] }.
+// Saved per browser in localStorage under SC_LAYOUT_KEY as { default: name|null, layouts: {name: layout} }.
+// Rows that a saved layout does not know yet (added to the app later) keep their default place,
+// right after the row that precedes them in the app's own order.
+const SC_LAYOUT_KEY = 'sc_row_layouts_v1'
+function loadRowLayouts() {
+  try {
+    const x = JSON.parse(localStorage.getItem(SC_LAYOUT_KEY) || 'null')
+    if (x && typeof x === 'object' && x.layouts) return x
+  } catch { /* storage blocked or corrupt — fall back to the app default */ }
+  return { default: null, layouts: {} }
+}
+function saveRowLayouts(store) {
+  try { localStorage.setItem(SC_LAYOUT_KEY, JSON.stringify(store)) } catch { /* ignore */ }
+}
+function applyRowLayout(blocks, layout) {
+  if (!layout || !Array.isArray(layout.order)) return blocks
+  const pos = new Map(layout.order.map((id, i) => [id, i]))
+  const hidden = new Set(layout.hidden || [])
+  let last = -1
+  return blocks
+    .map((b, i) => {
+      let p
+      if (pos.has(b.id)) { p = pos.get(b.id); last = p } else { p = last + 0.0001 * (i + 1) }
+      return [p, i, b]
+    })
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .map(x => x[2])
+    .filter(b => !hidden.has(b.id))
+}
+
+function RowLayoutEditor({ blocks, layout, store, onLayout, onStore, onClose }) {
+  const ordered = applyRowLayout(blocks, layout ? { ...layout, hidden: [] } : null)
+  const hidden = new Set(layout?.hidden || [])
+  const [drag, setDrag] = useState(null)
+  const [name, setName] = useState('')
+  const [pick, setPick] = useState(store.default || Object.keys(store.layouts)[0] || '')
+  const commit = (ids, hid) => onLayout({ order: ids, hidden: [...hid] })
+  const ids = ordered.map(b => b.id)
+  const move = (from, to) => {
+    if (to < 0 || to >= ids.length || from === to) return
+    const a = ids.slice(); const [x] = a.splice(from, 1); a.splice(to, 0, x); commit(a, hidden)
+  }
+  const toggle = (id) => { const h = new Set(hidden); h.has(id) ? h.delete(id) : h.add(id); commit(ids, h) }
+  const names = Object.keys(store.layouts)
+  const saveAs = () => {
+    const n = name.trim(); if (!n) return
+    const st = { ...store, layouts: { ...store.layouts, [n]: { order: ids, hidden: [...hidden] } } }
+    onStore(st); setPick(n); setName('')
+  }
+  const btn = 'px-2 py-0.5 rounded border border-white/15 bg-md-surface-high hover:bg-white/10 text-xs'
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 pt-16" onClick={onClose}>
+      <div className="w-[420px] max-h-[80vh] flex flex-col rounded-lg border border-white/15 bg-md-surface-con shadow-2xl"
+           onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-3 py-2 border-b border-white/10">
+          <span className="text-sm font-semibold">☰ ცხრილის რიგები</span>
+          <button className={btn} onClick={onClose}>✕</button>
+        </div>
+        <div className="px-3 py-1 text-[11px] text-md-on-surface-var">
+          გადაათრიე ან ↑↓ — თანმიმდევრობა · ☑ — ჩვენება/დამალვა. ცვლილება მაშინვე ჩანს.
+        </div>
+        <div className="overflow-y-auto px-2 pb-2 flex-1">
+          {ordered.map((b, i) => (
+            <div key={b.id} draggable
+                 onDragStart={() => setDrag(i)} onDragOver={e => e.preventDefault()}
+                 onDrop={() => { if (drag != null) move(drag, i); setDrag(null) }}
+                 className={`flex items-center gap-2 px-2 py-0.5 rounded cursor-move hover:bg-white/5
+                             ${drag === i ? 'opacity-40' : ''} ${hidden.has(b.id) ? 'text-md-on-surface-var/50' : ''}`}>
+              <span className="text-md-on-surface-var/60 w-5 text-right text-[11px]">{i + 1}</span>
+              <input type="checkbox" checked={!hidden.has(b.id)} onChange={() => toggle(b.id)} />
+              <span className="flex-1 font-mono text-xs">{b.label}</span>
+              <button className={btn} onClick={() => move(i, i - 1)} disabled={i === 0}>↑</button>
+              <button className={btn} onClick={() => move(i, i + 1)} disabled={i === ordered.length - 1}>↓</button>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-white/10 px-3 py-2 flex flex-col gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <input value={name} onChange={e => setName(e.target.value)} placeholder="სახელი (მაგ. ჩემი)"
+                   className="flex-1 px-2 py-0.5 rounded bg-md-surface border border-white/15" />
+            <button className={btn} onClick={saveAs} disabled={!name.trim()}>💾 შენახვა</button>
+          </div>
+          {names.length > 0 && (
+            <div className="flex items-center gap-2 flex-wrap">
+              <select value={pick} onChange={e => setPick(e.target.value)}
+                      className="px-1 py-0.5 rounded bg-md-surface border border-white/15">
+                {names.map(n => <option key={n} value={n}>{n}{store.default === n ? ' ★' : ''}</option>)}
+              </select>
+              <button className={btn} onClick={() => pick && onLayout(store.layouts[pick])}>ჩატვირთვა</button>
+              <button className={btn} onClick={() => pick && onStore({ ...store, default: pick })}>★ ნაგულისხმევად</button>
+              <button className={btn} onClick={() => {
+                if (!pick) return
+                const { [pick]: _, ...rest } = store.layouts
+                onStore({ default: store.default === pick ? null : store.default, layouts: rest })
+                setPick(Object.keys(rest)[0] || '')
+              }}>🗑</button>
+            </div>
+          )}
+          <div className="flex items-center gap-2">
+            <button className={btn} onClick={() => onLayout(null)}>↺ აპის საწყისი რიგი</button>
+            {store.default && <span className="text-md-on-surface-var">ნაგულისხმევი: ★ {store.default}</span>}
+            {store.default && <button className={btn} onClick={() => onStore({ ...store, default: null })}>★ მოხსნა</button>}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function SuperchartPanel({
   initialTicker = 'AAPL', initialTf = '1d', initialTrade = null,
   onTickerChange, with1H = false,
@@ -1648,6 +1760,15 @@ export default function SuperchartPanel({
   // nothing at all for exactly the person who had asked for the change, which is the worst
   // possible audience for a no-op. Bumping the key retires those saved values once; every
   // choice made from here is kept.
+  // ☰ row layout (user 2026-10-09): the active layout starts from the saved default, if any
+  const [rowStore, setRowStoreState] = useState(loadRowLayouts)
+  const [rowLayout, setRowLayout] = useState(() => {
+    const st = loadRowLayouts()
+    return st.default ? (st.layouts[st.default] ?? null) : null
+  })
+  const [rowEditorOpen, setRowEditorOpen] = useState(false)
+  const rowBlocksRef = useRef([])
+  const setRowStore = (st) => { setRowStoreState(st); saveRowLayouts(st) }
   const [physRowMode, setPhysRowMode] = useState(() => {
     try { return localStorage.getItem('sc_phys_mode_v2') || 'all' } catch { return 'all' }
   })
@@ -2594,7 +2715,16 @@ export default function SuperchartPanel({
                 {/* Date + vol bucket row */}
                 <tr className="bg-md-surface">
                   <th style={{ width: HDR_W, minWidth: HDR_W }}
-                      className="sticky left-0 z-10 bg-md-surface border-r border-white/[0.08]" />
+                      className="sticky left-0 z-10 bg-md-surface border-r border-white/[0.08]">
+                    <button onClick={() => setRowEditorOpen(true)}
+                            className="px-1 rounded text-md-on-surface-var hover:text-white hover:bg-white/10"
+                            title="☰ რიგების თანმიმდევრობა / დამალვა / შენახვა">☰</button>
+                    {rowEditorOpen && (
+                      <RowLayoutEditor blocks={rowBlocksRef.current} layout={rowLayout} store={rowStore}
+                                       onLayout={setRowLayout} onStore={setRowStore}
+                                       onClose={() => setRowEditorOpen(false)} />
+                    )}
+                  </th>
                   {bars.map((b, i) => (
                     <th key={i} style={{ width: CELL_W, minWidth: CELL_W }}
                         className="font-normal px-0 py-0 text-center border-r border-white/[0.05]">
@@ -2617,19 +2747,26 @@ export default function SuperchartPanel({
               </thead>
 
               <tbody>
-                {/* z / T-D / L — then ALL score rows (screener column order), then the rest */}
-                {/* ⚛ density. The default marks only rare events, which is why a bar can look
-                    empty: the DB holds every physics field on EVERY bar, and "all" prints the
-                    full per-bar state the Pine pane shows. Nothing is missing — it is filtered. */}
-                {/* U/DN on top, right above Z (user 2026-10-09) */}
-                {ROWS.filter(r => r.key === 'ub').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-                {ROWS.filter(r => ['z', 'td', 'l'].includes(r.key)).map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-                {/* ▭ sits directly under L, where it was asked for. Reads bars, not
-                    barsPhys — bar_body_wick comes from /api/bar_signals already. */}
-                {ROWS.filter(r => r.key === 'bodywick').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-                {/* VOL7 directly under ▭, in ⟂ CISD's old place (user 2026-10-09) */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'vol7').map(row => <ChipRow key={row.key} row={row} bars={barsVol7} />)}
-                {tf === '1d' && ROWS.filter(r => r.key === 'phys').map(row => (
+                {/* Rows are built as a list of blocks so the user can reorder / hide them and save named layouts
+                   (☰ in the top-left corner, user 2026-10-09). The default order below is the app's own. */}
+                {(() => {
+                  const B = []
+                  const add = (id, label, node) => B.push({ id, label, node })
+                  /* z / T-D / L — then ALL score rows (screener column order), then the rest */
+                  /* ⚛ density. The default marks only rare events, which is why a bar can look
+                     empty: the DB holds every physics field on EVERY bar, and "all" prints the
+                     full per-bar state the Pine pane shows. Nothing is missing — it is filtered. */
+                  /* U/DN on top, right above Z (user 2026-10-09) */
+                  add('ub', 'U/DN', (ROWS.filter(r => r.key === 'ub').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('z', 'Z', ROWS.filter(r => r.key === 'z').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
+                  add('td', 'T/D', ROWS.filter(r => r.key === 'td').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
+                  add('l', 'L', ROWS.filter(r => r.key === 'l').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
+                  /* ▭ sits directly under L, where it was asked for. Reads bars, not
+                     barsPhys — bar_body_wick comes from /api/bar_signals already. */
+                  add('bodywick', '▭ body/wick', (ROWS.filter(r => r.key === 'bodywick').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  /* VOL7 directly under ▭, in ⟂ CISD's old place (user 2026-10-09) */
+                  add('vol7', 'VOL7', (tf === '1d' && ROWS.filter(r => r.key === 'vol7').map(row => <ChipRow key={row.key} row={row} bars={barsVol7} />)))
+                  add('phys', '⚛ physics', (tf === '1d' && ROWS.filter(r => r.key === 'phys').map(row => (
                   <ChipRow key={row.key} bars={barsPhys}
                            row={{ ...row,
                                   // The control sits ON the row it governs. It was only in the
@@ -2658,25 +2795,25 @@ export default function SuperchartPanel({
                                     </span>
                                   ),
                                   getSigs: (b, prev) => row.getSigs(b, prev, physRowMode) }} />
-                ))}
-                {/* ⏱ TtRow removed 2026-07-26 (user: adds nothing) — within ONE ticker the ATR%
-                    bucket is stable, so the per-bar row is ~constant (AMD +108% breakout sat at
-                    "13d" throughout). The forecast's value is CROSS-SECTIONAL (Ultra ⏱ column,
-                    fast vs slow names) + the current-state header line — those stay. */}
-                {/* 📐 DivFunnelRow and ⛔ VolRow removed from the matrix 2026-07-29 (user).
-                    Both components are kept intact — restoring either is one line. Nothing
-                    is lost analytically: the divergence masks still drive the Ultra 📐
-                    column, the Superchart CSV (DIV_BUY / DIV_R_BULL_STAGE / …) and the
-                    Replay board, and the no-volume-event flag still renders as the ⛔ badge
-                    on the candle itself plus the ⛔ vol-adjacency veto in the edge gates. */}
-                <VrpRow bars={bars} ticker={ticker} />
-                <AnatRow bars={bars} hoursMap={day1hMap} />
-                {with1H && <Row1H bars={bars} hoursMap={day1hMap} />}
-                {/* PV — the nine ordinal price×volume shapes, directly ABOVE UDN★ (user,
-                    2026-09-22). 1d only. Two rows for the two price sources, which agree on only
-                    52.7% of firing sessions. Descriptive: PV_MULTI_V1 k = 9 → 0 BUILD / 4 VETO /
-                    5 NULL, every cell negative in MINE; the four VETOes are recorded, not applied. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'pv').map(row => (
+                ))))
+                  /* ⏱ TtRow removed 2026-07-26 (user: adds nothing) — within ONE ticker the ATR%
+                     bucket is stable, so the per-bar row is ~constant (AMD +108% breakout sat at
+                     "13d" throughout). The forecast's value is CROSS-SECTIONAL (Ultra ⏱ column,
+                     fast vs slow names) + the current-state header line — those stay. */
+                  /* 📐 DivFunnelRow and ⛔ VolRow removed from the matrix 2026-07-29 (user).
+                     Both components are kept intact — restoring either is one line. Nothing
+                     is lost analytically: the divergence masks still drive the Ultra 📐
+                     column, the Superchart CSV (DIV_BUY / DIV_R_BULL_STAGE / …) and the
+                     Replay board, and the no-volume-event flag still renders as the ⛔ badge
+                     on the candle itself plus the ⛔ vol-adjacency veto in the edge gates. */
+                  add('vrp', '⚖️ VRP', <VrpRow bars={bars} ticker={ticker} />)
+                  add('anat', '▽△ anatomy', <AnatRow bars={bars} hoursMap={day1hMap} />)
+                  add('h1', '1H', (with1H && <Row1H bars={bars} hoursMap={day1hMap} />))
+                  /* PV — the nine ordinal price×volume shapes, directly ABOVE UDN★ (user,
+                     2026-09-22). 1d only. Two rows for the two price sources, which agree on only
+                     52.7% of firing sessions. Descriptive: PV_MULTI_V1 k = 9 → 0 BUILD / 4 VETO /
+                     5 NULL, every cell negative in MINE; the four VETOes are recorded, not applied. */
+                  add('pv', 'PV·C / PV·O', (tf === '1d' && ROWS.filter(r => r.key === 'pv').map(row => (
                   ['c', 'o'].map(src => (
                     <ChipRow key={`${row.key}-${src}`} bars={barsPv}
                              row={{ ...row,
@@ -2690,15 +2827,15 @@ export default function SuperchartPanel({
                                     getSigs: (b, prev) => row.getSigs(b, prev, src),
                                     sigTitle: (sig, b) => row.sigTitle(sig, b, src) }} />
                   ))
-                ))}
-                {/* ECHO — VOL_ECHO marks, directly below the PV rows. 1d only. Descriptive; the
-                    ⛔QR▲ chip is the one confirmed VETO (QR_REL_V1), recorded, not applied. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 've').map(row => (
+                ))))
+                  /* ECHO — VOL_ECHO marks, directly below the PV rows. 1d only. Descriptive; the
+                     ⛔QR▲ chip is the one confirmed VETO (QR_REL_V1), recorded, not applied. */
+                  add('ve', 'ECHO', (tf === '1d' && ROWS.filter(r => r.key === 've').map(row => (
                   <ChipRow key={row.key} row={row} bars={barsVe} />
-                ))}
-                {/* UDN★ — L-BAL agreement marks, directly above SCORE (user, 2026-09-06). 1d only:
-                    the row is a per-SESSION decomposition of the daily bar into its 15m bars. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'lbal').map(row => (
+                ))))
+                  /* UDN★ — L-BAL agreement marks, directly above SCORE (user, 2026-09-06). 1d only:
+                     the row is a per-SESSION decomposition of the daily bar into its 15m bars. */
+                  add('lbal', 'UDN★ V / all', (tf === '1d' && ROWS.filter(r => r.key === 'lbal').map(row => (
                   // Both counting modes side by side rather than one behind a switch: they
                   // disagree bar by bar, and seeing the disagreement is the point (user,
                   // 2026-09-10). The shared V/all toggle still lives on the chart line and the
@@ -2716,26 +2853,26 @@ export default function SuperchartPanel({
                                     getSigs: (b, prev) => row.getSigs(b, prev, m),
                                     sigTitle: (sig, b) => row.sigTitle(sig, b, m) }} />
                   ))
-                ))}
-                {/* SHAPE × CONTEXT — the body-nest shape + its context legs + the two cluster
-                    axes, directly under UDN★ (user, 2026-09-10). 1d only. Descriptive: 4 sealed
-                    families, k = 21, 0 BUILD; ⛔LST↑ is the one chip with two-window evidence. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'shape').map(row => <ChipRow key={row.key} row={row} bars={barsShape} />)}
-                {/* L-VX — graded daily L34/L46, between UDN★ and SCORE (user, 2026-09-06). 1d only. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'lvx').map(row => <ChipRow key={row.key} row={row} bars={barsLvx} />)}
-                {/* OVD daily map — opening / closing 15m volume logics, above SCORE (user, 2026-09-06). 1d only. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'ovd').map(row => <ChipRow key={row.key} row={row} bars={barsOvd} />)}
-                {/* VOL7 — 7-level volume regime (M·σ, jumps, VB2, SHIFT), above SCORE (user, 2026-09-07). 1d only. */}
-                {/* V4 — flat baseline score, directly after VOL7 (user, 2026-09-23). 1d only. FIRST
-                    PASS / UNMEASURED — see the caveat on barsV4 above and in v4Score.js. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'v4').map(row => <ChipRow key={row.key} row={row} bars={barsV4} />)}
-                {tf === '1d' && ROWS.filter(r => r.key === 'turn').map(row => <ChipRow key={row.key} row={row} bars={barsTurn} />)}
-                {tf === '1d' && ROWS.filter(r => r.key === 'rowseq').map(row => <ChipRow key={row.key} row={row} bars={barsRowSeq} />)}
-                {tf === '1d' && ROWS.filter(r => r.key === 'top58').map(row => <ChipRow key={row.key} row={row} bars={barsTop58} />)}
-                {/* 🏅 RANK_V1 — percentile of that day's edge fires (sealed A table), above SCORE (user, 2026-09-07). 1d only. */}
-                {tf === '1d' && ROWS.filter(r => r.key === 'rank').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-                {ROWS.filter(r => r.key === 'score').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-
+                ))))
+                  /* SHAPE × CONTEXT — the body-nest shape + its context legs + the two cluster
+                     axes, directly under UDN★ (user, 2026-09-10). 1d only. Descriptive: 4 sealed
+                     families, k = 21, 0 BUILD; ⛔LST↑ is the one chip with two-window evidence. */
+                  add('shape', 'SHAPE', (tf === '1d' && ROWS.filter(r => r.key === 'shape').map(row => <ChipRow key={row.key} row={row} bars={barsShape} />)))
+                  /* L-VX — graded daily L34/L46, between UDN★ and SCORE (user, 2026-09-06). 1d only. */
+                  add('lvx', 'L-VX', (tf === '1d' && ROWS.filter(r => r.key === 'lvx').map(row => <ChipRow key={row.key} row={row} bars={barsLvx} />)))
+                  /* OVD daily map — opening / closing 15m volume logics, above SCORE (user, 2026-09-06). 1d only. */
+                  add('ovd', 'OVD', (tf === '1d' && ROWS.filter(r => r.key === 'ovd').map(row => <ChipRow key={row.key} row={row} bars={barsOvd} />)))
+                  /* VOL7 — 7-level volume regime (M·σ, jumps, VB2, SHIFT), above SCORE (user, 2026-09-07). 1d only. */
+                  /* V4 — flat baseline score, directly after VOL7 (user, 2026-09-23). 1d only. FIRST
+                     PASS / UNMEASURED — see the caveat on barsV4 above and in v4Score.js. */
+                  add('v4', 'V4', (tf === '1d' && ROWS.filter(r => r.key === 'v4').map(row => <ChipRow key={row.key} row={row} bars={barsV4} />)))
+                  add('turn', 'TURN·58', (tf === '1d' && ROWS.filter(r => r.key === 'turn').map(row => <ChipRow key={row.key} row={row} bars={barsTurn} />)))
+                  add('rowseq', '⟲ROW', (tf === '1d' && ROWS.filter(r => r.key === 'rowseq').map(row => <ChipRow key={row.key} row={row} bars={barsRowSeq} />)))
+                  add('top58', 'TOP·58', (tf === '1d' && ROWS.filter(r => r.key === 'top58').map(row => <ChipRow key={row.key} row={row} bars={barsTop58} />)))
+                  /* 🏅 RANK_V1 — percentile of that day's edge fires (sealed A table), above SCORE (user, 2026-09-07). 1d only. */
+                  add('rank', '🏅 RANK', (tf === '1d' && ROWS.filter(r => r.key === 'rank').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('score', 'SCORE', (ROWS.filter(r => r.key === 'score').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('ultra_score', 'ULTRA', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -2759,7 +2896,8 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
+                  ))
+                  add('uv3', 'UV3', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-cyan-300/90 px-1
                                  text-right border-r border-white/[0.08] font-mono font-semibold"
@@ -2785,7 +2923,8 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
+                  ))
+                  add('buy', 'BUY', (
                                 <tr className="border-t border-white/[0.12]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono font-semibold"
@@ -2827,8 +2966,9 @@ export default function SuperchartPanel({
                     </td>
                   ))}
                 </tr>
-
-                {/* 4H intraday-leads row — the early-entry trigger existed inside this daily bar */}
+                  ))
+                  /* 4H intraday-leads row — the early-entry trigger existed inside this daily bar */
+                  add('h4', '4H⏱', (
                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-cyan-400/90 px-1
                                  text-right border-r border-white/[0.08] font-mono font-semibold"
@@ -2847,7 +2987,8 @@ export default function SuperchartPanel({
                     </td>
                   ))}
                 </tr>
-
+                  ))
+                  add('beta', 'β', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -2875,7 +3016,8 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
+                  ))
+                  add('v2', 'v2', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -2908,9 +3050,9 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
-                {ROWS.filter(r => r.key === 'prebreak_v3').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-
+                  ))
+                  add('prebreak_v3', 'V3', (ROWS.filter(r => r.key === 'prebreak_v3').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('rtb', 'rtb', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -2947,7 +3089,8 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
+                  ))
+                  add('close', 'close', (
                                 <tr className="border-t border-white/[0.08]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -2969,7 +3112,8 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
+                  ))
+                  add('rsi', 'RSI', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -2989,7 +3133,8 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
+                  ))
+                  add('cci', 'CCI', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -3009,7 +3154,8 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
+                  ))
+                  add('pf', 'Pf', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -3029,7 +3175,8 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
+                  ))
+                  add('cat', 'Cat', (
                                 <tr className="border-t border-white/[0.08]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -3078,38 +3225,28 @@ export default function SuperchartPanel({
                     )
                   })}
                 </tr>
-
-                {/* the remaining signal families */}
-                {/* Every row rendered explicitly ABOVE this line must also be excluded HERE, or
-                    this catch-all silently draws it a second time at the bottom — it already did
-                    that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
-                    (2026-09-23) were both added with their own dedicated render line and BOTH
-                    were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */}
-                {ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'turn', 'rowseq', 'top58'].includes(r.key)).map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-
-                {/* ULTRA row — computed per-bar (independent confluence ranking) */}
-
-                {/* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */}
-
-
-
-                {/* RTB v4 phase row */}
-
-                {/* BETA Score row */}
-
-                {/* Close price row */}
-
-                {/* RSI row */}
-
-                {/* CCI row */}
-
-                {/* Pf Score row */}
-
-                {/* ⟂ CISD moved to the very bottom (user 2026-10-09) */}
-                {ROWS.filter(r => r.key === 'cisd').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
-
-
-
+                  ))
+                  /* the remaining signal families */
+                  /* Every row rendered explicitly ABOVE this line must also be excluded HERE, or
+                     this catch-all silently draws it a second time at the bottom — it already did
+                     that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
+                     (2026-09-23) were both added with their own dedicated render line and BOTH
+                     were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                    add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} />)
+                  /* ULTRA row — computed per-bar (independent confluence ranking) */
+                  /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */
+                  /* RTB v4 phase row */
+                  /* BETA Score row */
+                  /* Close price row */
+                  /* RSI row */
+                  /* CCI row */
+                  /* Pf Score row */
+                  /* ⟂ CISD moved to the very bottom (user 2026-10-09) */
+                  add('cisd', '⟂ CISD', (ROWS.filter(r => r.key === 'cisd').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  rowBlocksRef.current = B.map(b => ({ id: b.id, label: b.label }))
+                  return applyRowLayout(B, rowLayout).map(b => <Fragment key={b.id}>{b.node}</Fragment>)
+                })()}
               </tbody>
             </table>
           </div>
