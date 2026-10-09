@@ -4614,6 +4614,9 @@ def api_atr_forecast(ticker: str):
         return {"error": str(e)}
 
 
+_BAR_SIGNALS_WARMUP = 600   # extra history bars computed but not returned (EMA200 weight of seed ≈ e^-6)
+
+
 @app.get("/api/bar_signals/{ticker}")
 def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str = "sp500",
                     _df=None, _last_only=False):
@@ -4639,8 +4642,15 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     except Exception:
         _pf_ok = False
 
+    # Warm-up (2026-10-09): the engines are recursive/rolling (EMA200 → P66/D66, EMA89 → P89/D89,
+    # Wilder RSI, volume buckets, line5…), so computing on exactly the `bars` shown left the oldest
+    # displayed bars un-converged — on a 300-bar Superchart RSI was wrong on all of the first 60 bars
+    # and P/D codes differed from `bars` until the very end (AMD 2026-03-20: EMA200 203.38 vs 193.66
+    # → a phantom D66). Fetch _BAR_SIGNALS_WARMUP extra bars, compute on all, return the last `bars`.
+    # Not applied to a caller-supplied _df or the _last_only Preview scan (they own their window).
+    _warm = 0 if (_df is not None or _last_only) else _BAR_SIGNALS_WARMUP
     try:
-        df = _df if _df is not None else fetch_ohlcv(ticker, interval=tf, bars=bars)
+        df = _df if _df is not None else fetch_ohlcv(ticker, interval=tf, bars=bars + _warm)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -6303,6 +6313,8 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         except Exception:
             log.debug("studio-DB field merge skipped", exc_info=True)
 
+    if _warm and len(result) > bars:
+        result = result[-bars:]
     return result
 
 
