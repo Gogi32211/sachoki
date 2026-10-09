@@ -2589,6 +2589,8 @@ export default function SuperchartPanel({
                 {/* ⚛ density. The default marks only rare events, which is why a bar can look
                     empty: the DB holds every physics field on EVERY bar, and "all" prints the
                     full per-bar state the Pine pane shows. Nothing is missing — it is filtered. */}
+                {/* U/DN on top, right above Z (user 2026-10-09) */}
+                {ROWS.filter(r => r.key === 'ub').map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
                 {ROWS.filter(r => ['z', 'td', 'l'].includes(r.key)).map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
                 {/* ▭ sits directly under L, where it was asked for. Reads bars, not
                     barsPhys — bar_body_wick comes from /api/bar_signals already. */}
@@ -3051,7 +3053,7 @@ export default function SuperchartPanel({
                     that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                     (2026-09-23) were both added with their own dedicated render line and BOTH
                     were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */}
-                {ROWS.filter(r => !['z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'turn', 'rowseq', 'top58'].includes(r.key)).map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
+                {ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'turn', 'rowseq', 'top58'].includes(r.key)).map(row => <ChipRow key={row.key} row={row} bars={bars} />)}
 
                 {/* ULTRA row — computed per-bar (independent confluence ranking) */}
 
