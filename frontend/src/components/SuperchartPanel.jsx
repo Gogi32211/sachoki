@@ -2738,17 +2738,6 @@ export default function SuperchartPanel({
                           ) : null}
                           {fmtDate(b.date, isIntraday)}
                         </span>
-                        {/* 💥 intraday volume event on EVERY bar (user 2026-10-09): biggest 15m bar ÷ the
-                            session's 15m average. The ⛔ above is only the bottom cell of this ladder. */}
-                        {b.vol_evt_x != null && (
-                          <span className={`font-mono leading-none ${
-                                  b.vol_evt_x < 2.5 ? 'text-red-400' : b.vol_evt_x < 4 ? 'text-md-on-surface-var/50'
-                                  : b.vol_evt_x < 6 ? 'text-emerald-400' : 'text-emerald-300 font-bold'}`}
-                                style={{ fontSize: 10 }}
-                                title={`💥 ინტრადღიური მოცულობის მოვლენა: დღის ყველაზე დიდი 15m ბარი = ${b.vol_evt_x.toFixed(1)}× ამ დღის საშუალო 15m მოცულობის.\n< 2.5× ⛔ მოვლენა არ ყოფილა — ყველა სიგნალი უარესდება (L46 მედიანა −5.85%)\n2.5–4× საშუალო\n≥ 4× 💥 ნამდვილი მოვლენა — EDGE-ები უმჯობესდება\n≥ 6× ძლიერი (L46 მედიანა +0.36%, win 51%)`}>
-                            {b.vol_evt_x.toFixed(1)}×
-                          </span>
-                        )}
                         <div className="rounded-sm"
                           style={{ width: 28, height: 2, backgroundColor: BUCKET_HEX[b.vol_bucket] ?? '#374151' }} />
                       </div>
@@ -2768,6 +2757,30 @@ export default function SuperchartPanel({
                      empty: the DB holds every physics field on EVERY bar, and "all" prints the
                      full per-bar state the Pine pane shows. Nothing is missing — it is filtered. */
                   /* U/DN on top, right above Z (user 2026-10-09) */
+                  /* 💥 intraday volume event on EVERY bar (user 2026-10-09; own row so it can be moved): biggest
+                     15m bar ÷ the session's 15m average. The ⛔ in the date header is only the bottom cell. */
+                  add('volevt', '💥 15m vol', (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
+                                     text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12, lineHeight: 1 }}
+                          title="💥 ინტრადღიური მოცულობის მოვლენა — დღის ყველაზე დიდი 15m ბარი ÷ ამ დღის საშუალო 15m მოცულობა. < 2.5× ⛔ (სიგნალები უარესდება) · 2.5–4× საშუალო · ≥ 4× 💥 ნამდვილი მოვლენა · ≥ 6× ძლიერი. ცარიელი = 15m მონაცემი არ არის.">💥15m</td>
+                      {bars.map((b, i) => (
+                        <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
+                            style={{ width: CELL_W, minWidth: CELL_W }}>
+                          {b.vol_evt_x != null && (
+                            <span className={`font-mono leading-none ${
+                                    b.vol_evt_x < 2.5 ? 'text-red-400 font-semibold' : b.vol_evt_x < 4 ? 'text-md-on-surface-var/60'
+                                    : b.vol_evt_x < 6 ? 'text-emerald-400 font-semibold' : 'text-emerald-300 font-bold'}`}
+                                  style={{ fontSize: 11 }}
+                                  title={`💥 დღის ყველაზე დიდი 15m ბარი = ${b.vol_evt_x.toFixed(1)}× ამ დღის საშუალო 15m მოცულობის.\n< 2.5× ⛔ მოვლენა არ ყოფილა — ყველა სიგნალი უარესდება (L46 მედიანა −5.85%)\n2.5–4× საშუალო\n≥ 4× 💥 ნამდვილი მოვლენა — EDGE-ები უმჯობესდება\n≥ 6× ძლიერი (L46 მედიანა +0.36%, win 51%)`}>
+                              {b.vol_evt_x.toFixed(1)}×
+                            </span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))
                   add('ub', 'U/DN', (ROWS.filter(r => r.key === 'ub').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('z', 'Z', ROWS.filter(r => r.key === 'z').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
                   add('td', 'T/D', ROWS.filter(r => r.key === 'td').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
