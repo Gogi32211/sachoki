@@ -373,6 +373,9 @@ const UB_TITLES = Object.fromEntries([
     `DN${i + 1} — სხეულმა ქვემოთ გადაჭრა ${_UB_DEPTH[i % 3]}\n${_DN_CTX[Math.floor(i / 3)]}`]),
 ])
 
+// ⚛ row 'all' mode keeps one line per field; a missing field is this invisible placeholder + slot letter.
+const PHYS_GAP = '\u00a0'
+
 const MAX_ROW_SIGS = 2
 const DP_RANK = ['D66', 'D55', 'D89', 'D50', 'D3', 'D2',
                  'P66', 'P55', 'P89', 'P50', 'P3', 'P2']
@@ -615,6 +618,22 @@ const ROWS = [
     // filtered. The DB carries every field on every bar.
     getSigs: (b, prev, mode = 'rare') => {
       const all = mode === 'all'
+      if (all) {
+        // 'all' = fixed lines, one type per line, so the same field sits on the same line in every
+        // column (user 2026-10-09): R·regime · M · E · K · C · H. A missing field keeps its line as an
+        // invisible placeholder (PHYS_GAP + slot). The events that only SOMETIMES fire — AD ★, the
+        // Wyckoff marks, an S transition, the true-gap class — go underneath, after the six lines.
+        const slot = (v, k) => v || PHYS_GAP + k
+        const p = [
+          slot(b.phys_r ? b.phys_r + (b.phys_regime ? '·' + b.phys_regime : '') : '', 'r'),
+          slot(b.phys_m, 'm'), slot(b.phys_e, 'e'), slot(b.phys_k, 'k'), slot(b.phys_c, 'c'), slot(b.phys_h, 'h'),
+        ]
+        if (b.phys_ad) p.push(b.phys_ad)
+        if (['SPRING', 'SPRING★', 'UTAD', 'SOS★'].includes(b.phys_wyc)) p.push(b.phys_wyc)
+        if (b.phys_s && (!prev || b.phys_s !== prev.phys_s)) p.push(b.phys_s)
+        if (b.phys_gap_true) p.push('g' + b.phys_gap_true)
+        return p
+      }
       const p = []
       if ((b.phys_e || '').includes('★')) p.push(b.phys_e)
       if ((b.phys_k || '').startsWith('K2')) p.push(b.phys_k)
@@ -658,6 +677,7 @@ const ROWS = [
       return undefined
     },
     chipCls: (s) => {
+      if (s.startsWith(PHYS_GAP))               return 'invisible'
       if (s.includes('★') && s.startsWith('E')) return 'bg-violet-900 text-violet-300 font-semibold'
       if (s.startsWith('K2'))                   return 'bg-red-900 text-red-300 font-bold'
       if (s === 'SPRING★' || s === 'SOS★')      return 'bg-lime-900 text-lime-300 font-bold'
