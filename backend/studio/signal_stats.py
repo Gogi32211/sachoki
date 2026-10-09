@@ -690,6 +690,31 @@ def _sql_cond(col_alias: str, value: str) -> str:
     return f"{col_alias} = '{safe}'"
 
 
+# EMA-cross line: a bar can carry several P/D codes at once (04-01 AMD = P50 P55 P89). The line
+# is matched against the bar's FULL set, stored space-padded (' P50 P55 P89 ', '  ' when none), so
+# 'P89' = "the bar has P89", 'P*' = "the bar has any P", '!D89' = "the bar has no D89". A single
+# priority code used to hide the slower crosses (P89 was invisible on 68% of its own bars).
+_PD_CODES = ("P2", "P3", "P50", "P55", "P66", "P89", "D2", "D3", "D50", "D55", "D66", "D89")
+EMA_SET_SQL = ("' ' || concat_ws(' ', " +
+               ", ".join(f"CASE WHEN sig_{c.lower()}=1 THEN '{c}' END" for c in _PD_CODES) + ") || ' '")
+
+
+def _ema_multi_cond(col_alias: str, value: str):
+    """_multi_cond for the padded EMA code set: every token is a whole-code LIKE ('P89' →
+    LIKE '% P89 %', 'P%' → LIKE '% P% %'); positives OR'd, '!' negatives AND'd."""
+    if not value:
+        return None
+    pos, neg = [], []
+    for tok in value.split():
+        is_neg = tok.startswith('!')
+        t = tok[1:] if is_neg else tok
+        if t:
+            (neg if is_neg else pos).append(f"{col_alias} LIKE '% {_q(t)} %'")
+    parts = ["(" + " OR ".join(pos) + ")"] if pos else []
+    parts.extend(f"NOT ({c})" for c in neg)
+    return " AND ".join(parts) if parts else None
+
+
 def _multi_cond(col_alias: str, value: str):
     """Build a per-field condition that supports space-separated tokens and a '!'
     NOT prefix. Positives are OR'd (a "one of" set), negatives AND'd:
@@ -931,19 +956,12 @@ def query_exact_sequence(
             return {"matches": 0, "sequence_label": "", "outcomes": {},
                     "error": f"Enrichment columns missing: {sorted(missing)} — run /api/studio/enrich"}
 
-        # line8 = EMA-cross. Derive a single code from the per-bar P/D boolean
-        # flags (priority: fast cross first). 'P*'/'D*'/'*' wildcards handle "any".
-        # If the columns aren't enriched yet, ema_code degrades to '' (line8 is a
-        # no-op) rather than erroring.
-        _pd_cols = ["sig_p2", "sig_p3", "sig_p50", "sig_p55", "sig_p66", "sig_p89",
-                    "sig_d2", "sig_d3", "sig_d50", "sig_d55", "sig_d66", "sig_d89"]
+        # line8 = EMA-cross: the bar's full P/D code set (EMA_SET_SQL, matched by _ema_multi_cond).
+        # If the columns aren't enriched yet, ema_code degrades to '' (line8 then matches nothing
+        # but '*'-free inputs) rather than erroring.
+        _pd_cols = [f"sig_{c.lower()}" for c in _PD_CODES]
         if all(c in available for c in _pd_cols):
-            ema_case = (
-                "CASE WHEN sig_p2=1 THEN 'P2' WHEN sig_p3=1 THEN 'P3' WHEN sig_p50=1 THEN 'P50' "
-                "WHEN sig_p55=1 THEN 'P55' WHEN sig_p66=1 THEN 'P66' WHEN sig_p89=1 THEN 'P89' "
-                "WHEN sig_d2=1 THEN 'D2' WHEN sig_d3=1 THEN 'D3' WHEN sig_d50=1 THEN 'D50' "
-                "WHEN sig_d55=1 THEN 'D55' WHEN sig_d66=1 THEN 'D66' WHEN sig_d89=1 THEN 'D89' "
-                "ELSE '' END")
+            ema_case = EMA_SET_SQL
         else:
             ema_case = "''"
 
@@ -1058,7 +1076,7 @@ def query_exact_sequence(
                 c = _multi_cond(f"vb_{lag}", p["vol"]);       conds.append(c) if c else None
             # line8 = EMA-cross code (P2..P89 / D2..D89; 'P*'/'D*'/'*' wildcards, '!' NOT)
             if strict.get("line8") and p["ema"]:
-                c = _multi_cond(f"em_{lag}", p["ema"]);       conds.append(c) if c else None
+                c = _ema_multi_cond(f"em_{lag}", p["ema"]);   conds.append(c) if c else None
             # line9 = rsi_14 numeric range (lo/hi are validated floats — injection-safe)
             if strict.get("line9"):
                 _lo, _hi = p["rsi_rng"]

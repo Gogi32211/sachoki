@@ -14,7 +14,8 @@ the ones that script prints on a bar:
     gap_range bar_gap_range + TRUE-gap "→"     (Pine line4: "G2→G1-N" when the true gap class differs)
     line5    bar_line5                         VIX / PSAR / RSI2
     line6    phys_line6                        R-OHM · regime · C · H
-    ema      PREUP / PREDN                     P66 > P55 > P89 > P3 > P2 > P50 (Pine priority)
+    ema      PREUP / PREDN                     matched on the bar's FULL P/D set (ema_set);
+                                              ema_code (Pine priority P66>P55>P89>P3>P2>P50) only fills the builder
     wyc      phys_wyc                          Wyckoff lane 2
     rsi      rsi_14 numeric range
 
@@ -29,7 +30,7 @@ from __future__ import annotations
 import logging
 
 from studio.db import get_conn, UNIVERSE_PRIORITY_SQL
-from studio.signal_stats import _safe_universe, _multi_cond
+from studio.signal_stats import _safe_universe, _multi_cond, _ema_multi_cond, EMA_SET_SQL
 
 log = logging.getLogger(__name__)
 
@@ -126,6 +127,7 @@ def _base_sql(universe: str | None, ticker: str | None = None) -> str:
                   WHEN qcode IS NOT NULL AND pvlev = vlev AND volume < pvol THEN '↓v' ELSE '' END
         END AS v_tok,
         {_EMA} AS ema_code,
+        {EMA_SET_SQL} AS ema_set,
         {_GAP} AS gap_tok
       FROM d3
     )"""
@@ -134,7 +136,7 @@ def _base_sql(universe: str | None, ticker: str | None = None) -> str:
 # DB column / expression feeding each LAG alias
 _COL = {"q": "q_tok", "ls": "l_sig", "vt": "v_tok", "sx": "composite_full_suffix",
         "bw": "bar_body_wick", "gr": "gap_tok", "l5": "bar_line5", "l6": "phys_line6",
-        "em": "ema_code", "wy": "phys_wyc", "rsi": "rsi_14"}
+        "em": "ema_set", "wy": "phys_wyc", "rsi": "rsi_14"}
 
 
 def _parse_range(v: str):
@@ -236,7 +238,8 @@ def query_q_sequence(
             lag = n - 1 - i
             for line, field, alias, _lab in Q_LINES:
                 if strict.get(line) and p[field]:
-                    c = _multi_cond(f"{alias}_{lag}", p[field])
+                    mc = _ema_multi_cond if alias == "em" else _multi_cond
+                    c = mc(f"{alias}_{lag}", p[field])
                     if c:
                         conds.append(c)
             if strict.get(RSI_LINE):
