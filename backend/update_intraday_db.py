@@ -148,6 +148,8 @@ PARITY_GATE_MAX = 0.5
 # which is salted per process. ~1 in 100 gives ~32 tickers a night, the same ones every night.
 PARITY_SAMPLE_MOD = 100
 PARITY_TAIL_BARS = 8
+PARITY_STALE_DAYS = 5     # a sampled frame whose last bar is older than the run's newest by more than this is stale
+PARITY_MIN_BARS = 81      # Wilder-14 seed length the warm-up study found; shorter frames cannot be a reference
 # A bar-to-bar close ratio outside this band is a corporate-action BASIS SEAM, not a price move.
 SEAM_LO, SEAM_HI = 0.625, 1.6
 
@@ -290,9 +292,22 @@ def fresh_frame_parity(con, frames: dict):
         print(f"   ⚠ fresh-frame parity: cannot import the reference implementation ({e})")
         return None
     d, tested = [], 0
+    # STALE / SHORT frames do not test this run (2026-10-10). ISSC stopped trading on 2026-08-13; the
+    # vendor still returns its 90-day window, now only 52 4H bars, all from August. Its "tail" is rows
+    # written two months ago from a longer frame, while the reference is a Wilder seeded on 52 bars
+    # (< the ~81 the seed needs) — a 0.8 gap that failed the gate on 2026-10-09 and 10-10 although
+    # nothing was wrong with what this run wrote. A frame is measured only if it reaches the newest
+    # bar of the run (within PARITY_STALE_DAYS) and is long enough for the seed (PARITY_MIN_BARS).
+    newest = max((_pd.to_datetime(en["date"]).max() for en in frames.values()
+                  if en is not None and "date" in en.columns and len(en)), default=None)
+    skipped = {"stale": [], "short": []}
     for tk, en in frames.items():
         if en is None or "close" not in en.columns or "rsi_14" not in en.columns or len(en) < 20:
             continue
+        if newest is not None and _pd.to_datetime(en["date"]).max() < newest - _pd.Timedelta(days=PARITY_STALE_DAYS):
+            skipped["stale"].append(tk); continue
+        if len(en) < PARITY_MIN_BARS:
+            skipped["short"].append(tk); continue
         g = en.sort_values("date")
         ref = wilder_rsi14(g["close"].astype(float).reset_index(drop=True)).to_numpy()
         tail = g.iloc[-PARITY_TAIL_BARS:]
@@ -310,12 +325,15 @@ def fresh_frame_parity(con, frames: dict):
             if v is None or not _np.isfinite(v) or not _np.isfinite(ref[i]):
                 continue
             d.append(round(abs(float(ref[i]) - float(v)), 6))
+    if skipped["stale"] or skipped["short"]:
+        print(f"     (parity sample: skipped {len(skipped['stale'])} stale frame(s) {skipped['stale'][:5]}"
+              f" and {len(skipped['short'])} too-short frame(s) {skipped['short'][:5]} — they test nothing this run)")
     if not d:
         return None
     a = _np.asarray(d)
     return dict(n=int(a.size), tickers=tested, median=float(_np.median(a)),
                 p95=float(_np.percentile(a, 95)), mx=float(a.max()),
-                within_quantum=float((a <= 0.1 + 1e-9).mean()))
+                within_quantum=float((a <= 0.1 + 1e-9).mean()), skipped=skipped)
 
 
 def store_history_parity(con, tickers, n_tickers: int = 25, n_bars: int = 8):

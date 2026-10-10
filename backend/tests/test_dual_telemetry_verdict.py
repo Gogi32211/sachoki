@@ -263,3 +263,30 @@ def test_missing_inactive_list_is_fail_closed(uid, monkeypatch, tmp_path):
     monkeypatch.setattr(uid, "INACTIVE_PATH", str(tmp_path / "nope.json"))
     s, man = uid.load_inactive()
     assert s == set() and man == {}
+
+
+def test_stale_or_short_frame_is_not_measured():
+    """2026-10-10: a delisted ticker (ISSC) kept returning an old 52-bar frame; its stored tail came from
+    a longer frame written months ago, so it 'failed' parity although this run wrote nothing for it."""
+    import duckdb
+    import numpy as np
+    import pandas as pd
+    import update_intraday_db as U
+    from mtf_rev_build import wilder_rsi14
+    con = duckdb.connect()
+    rows, frames = [], {}
+    rng = np.random.default_rng(0)
+    for tk, n, end in (("FRESH", 130, "2026-10-09"), ("STALE", 130, "2026-08-13"), ("SHORT", 50, "2026-10-09")):
+        dates = pd.date_range(end=end, periods=n, freq="4h")
+        close = pd.Series(100 + np.cumsum(rng.normal(0, 1, n)))
+        rsi = wilder_rsi14(close).round(1)
+        if tk != "FRESH":
+            rsi = rsi + 0.8            # what a frame from another write would store
+        frames[tk] = pd.DataFrame({"date": dates, "close": close, "rsi_14": rsi})
+        rows += [(tk, str(d), float(r)) for d, r in zip(dates, rsi)]
+    con.execute("CREATE TABLE bars (ticker VARCHAR, date TIMESTAMP, rsi_14 DOUBLE)")
+    con.executemany("INSERT INTO bars VALUES (?, ?, ?)", rows)
+    r = U.fresh_frame_parity(con, frames)
+    assert r is not None and r["tickers"] == 1
+    assert r["mx"] <= 0.1 + 1e-9
+    assert r["skipped"]["stale"] == ["STALE"] and r["skipped"]["short"] == ["SHORT"]
