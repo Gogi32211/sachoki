@@ -8316,6 +8316,12 @@ def api_ultra_scan_results(
             _attach_ultra_v3(results)   # reweighted ranker — fill on serve for pre-change caches
             _enrich_edges(results, tf)  # attach TODAY's Edge-board fires → EDGE column + edge filters
             _enrich_rank(results, tf)   # 🏅 RANK_V1 percentile of today's fires (sealed A table)
+            if tf == "1d":              # 💥15m O / C / M of the latest session → 🟦/🟧/🟪 filters
+                try:
+                    from vol15_latest import attach as _v15
+                    _v15(results)
+                except Exception:
+                    log.debug("ultra vol15 attach skipped", exc_info=True)
             resp["results"] = results
             if warnings_260523:
                 existing = list(resp.get("warnings") or [])

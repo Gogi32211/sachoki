@@ -7,6 +7,7 @@ import CodeCandleChart from './CodeCandleChart'
 import { gexSortVal, vrpSortVal, requestGexBulk, subscribeGex } from '../gexStore'
 import { anatSortVal, anatomyReady, getAnatomy, requestAnatomy, subscribeAnatomy } from '../anatomyStore'
 import { atrForecast } from '../atrForecast'
+import { vol15Row } from '../lib/vol15'
 import { v4Score, v4FiredLabels, v4FromKeys } from '../lib/v4Score'
 import { V4_WEIGHTS } from '../lib/v4Weights'
 import { V4_EXTRA_GROUPS } from '../lib/v4ExtraGroups'
@@ -617,6 +618,13 @@ export const SIG_GROUPS = [
   { key: '_dn7', label: 'DN7', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN7' },
   { key: '_dn8', label: 'DN8', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN8' },
   { key: '_dn9', label: 'DN9', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN9' },
+  // 💥15m zones of the latest session (2026-10-10) — same definition as the Superchart cell (lib/vol15.js).
+  // Filters only (noV4). 🟦 = heavy open + intraday event + not-heavy close: 3-bar pivot ~33 % vs ~20 %,
+  // descriptive, no direction. 🟧/🟪 = the user's |Δ| ≤ 0.3 display zones.
+  { divider: true, label: '💥15m · O/C/M' },
+  { key: '_v15_b', label: '🟦 O≥4.5·M≥3·C<4', cls: 'text-blue-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'b' },
+  { key: '_v15_o', label: '🟧 |Δ|,|ΔO|≤0.3', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'o' },
+  { key: '_v15_f', label: '🟪 |Δ|≤0.3', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.
@@ -1514,6 +1522,7 @@ const KEEP_ALWAYS = new Set([
   'tz_wlnbb_l_signal','tz_wlnbb_full_suffix',
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
+  'vol_open_x','vol_close_x','vol_mid_x','vol15_date',
   'ema20','ema50','ema89','ema200',
   'sector',
   // ULTRA / Beta / Bull scores — non-1 numeric values that the slimmer would
@@ -2574,6 +2583,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
 
     // Display columns — one per visible badge group, joined by " | "
     const DISPLAY_FIELDS = [
+      'vol15_zone', 'vol15_d', 'vol15_do',
       'turbo_rtb_display', 'turbo_tz_display', 'turbo_gog_display',
       'turbo_vabs_display', 'turbo_wyck_display', 'turbo_combo_display',
       'turbo_lsig_ultra_display',
@@ -2598,7 +2608,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rsi', 'cci', 'last_price', 'change_pct',
       // RT% (today's real-time regular-session move) + PM% — from Massive snapshot
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
-      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early',
+      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
       'sector', 'data_source',
@@ -2845,6 +2855,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       flat.conf_top = r.conf_top ?? ''
       flat.conf_ext = r.conf_ext ?? ''
       flat.conf_ext_top = r.conf_ext_top ?? ''
+      { const v = vol15Row(r); flat.vol15_zone = ({ b: 'BLUE', o: 'ORANGE', f: 'FUCHSIA' })[v.zone] ?? ''; flat.vol15_d = v.dl ?? ''; flat.vol15_do = v.dlo ?? '' }
       flat.pullback_display_compact      = pullbackCompact(r.pullback)
       flat.rare_reversal_display_compact = rareCompact(r.rare_reversal)
 

@@ -915,6 +915,12 @@ def ultra_from_db(req: UltraDBScanRequest):
                         _r["div_rsi_hi"] = _d.get("rsi_hi")
         except Exception:
             log.debug("ultra-from-db divergence attach skipped", exc_info=True)
+        # 💥15m O / C / M of the latest session (2026-10-10) → the Ultra 🟦/🟧/🟪 filters
+        try:
+            from vol15_latest import attach as _v15
+            _v15(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db vol15 attach skipped", exc_info=True)
         return _sanitize_for_json(result)
     except Exception as exc:
         log.exception("ultra_from_db failed")
@@ -960,6 +966,11 @@ def ultra_preview(req: UltraDBScanRequest):
             ),
             ttl=45,
         )
+        try:
+            from vol15_latest import attach as _v15     # attaches only where the 15m session = scan_date
+            _v15(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-preview vol15 attach skipped", exc_info=True)
         return _sanitize_for_json(result)
     except Exception as exc:
         log.exception("ultra_preview failed")

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback, useMemo, useReducer, Fragment } from 'react'
+import { vol15Row, VOL15_ZONE_NAME } from '../lib/vol15'
 import { api } from '../api'
 import CodeCandleChart from './CodeCandleChart'
 import { lbalPick } from '../lbalMode'
@@ -2223,6 +2224,8 @@ export default function SuperchartPanel({
       // ── ATR time-to-target forecast (2026-07-26): per-bar historical forecast for review
       ...FORECAST_CSV_HEADERS,
       'NO_VOL_EVENT',
+      // 💥15m cell (2026-10-10): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
+      'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
       // accumulates in these exports. DIV_BUY/DIV_DEEP = the validated long tiers
       // (+2.58 / +3.34, 5/5yr); DIV_TOP = the suppressor (−2.94/pf0.85, "do not open a
@@ -2509,6 +2512,7 @@ export default function SuperchartPanel({
       b.seq_ens ? b.seq_ens.detail.map(v => `${v.layer}:${v.kind === 'tail' ? '~' : v.dir === 'up' ? '+' : '-'}${Math.round(v.up)}`).join('|') : '',
       ...forecastCsvCells(b.close > 0 ? _atrArr[_bi] / b.close : 0),
       b.no_vol_event ? 1 : 0,
+      ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? ''] })(),
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
       b.div_top ? 1 : 0,
@@ -2764,28 +2768,14 @@ export default function SuperchartPanel({
                         <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
                             style={{ width: CELL_W, minWidth: CELL_W }}>
                           {b.vol_close_x != null && (() => {
-                            // Δ = M − C since 2026-10-10 (user); the zone thresholds below were kept exactly as they were
-                            // C and M arrive rounded to 0.1, so round Δ too: 2.9 − 3.1 is −0.20000000000000018 in floating
-                            // point and fell just outside −0.2 ≤ Δ (user caught it on 09-02, 2026-10-10)
-                            const dl = b.vol_mid_x != null ? Math.round((b.vol_mid_x - b.vol_close_x) * 10) / 10 : null
-                            const dlo = b.vol_mid_x != null && b.vol_open_x != null ? Math.round((b.vol_open_x - b.vol_mid_x) * 10) / 10 : null
+                            // Δ = M − C, ΔO = O − M and the 🟦/🟧/🟪 zone come from lib/vol15.js — the same
+                            // definition the CSV and the Ultra filters use
+                            const { dl, dlo, zone } = vol15Row(b)
                             const tip = (b.vol_open_x != null ? `გახსნა ${b.vol_open_x.toFixed(1)}× — პირველი 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო\n` : '') +
                               `დახურვა ${b.vol_close_x.toFixed(1)}× — ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (ტიპური ~5.7×)\n` +
                               `დღის შუა ${b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}× — შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ტიპური ~2.8×)\n` +
                               `Δ ${dl != null ? dl.toFixed(1) : '—'} = დღის შუა − დახურვა (ტიპური ~−3.3). მცირე/დადებითი Δ ≈ შემობრუნების ბარი: ` +
                               `|Δ|<0.5 → პივოტი ×1.18, Δ≥2 → პივოტ-მაქსიმუმი ×1.4 (6/6 წელი, აღწერითი — პივოტი 3 ბარის მერე დასტურდება).`
-                            // 🟪 user zone (2026-10-10, final): −0.3 <= Δ <= 0.3 (Δ = M − C) → whole cell FUCHSIA,
-                            // digits white; no C/M range. Green/red zones removed by the user. Display only, not tested.
-                            // 🟧 (user 2026-10-10): when ΔO = O − M is ALSO within ±0.3, the cell is ORANGE instead
-                            const inD = dl != null && dl >= -0.3 && dl <= 0.3
-                            const inDO = dlo != null && dlo >= -0.3 && dlo <= 0.3
-                            // 🟦 (user 2026-10-10, OCM_PIVOT_V1 + descriptive band follow-up): heavy open + strong
-                            // intraday event + not-heavy close (O ≥ 4.5, M ≥ 3, C < 4) — ~0.9 % of bars, pivot 33 %
-                            // vs ~20 % (×1.39 location-controlled, weakest year ×1.31). Thresholds picked on the same
-                            // data (descriptive). Takes precedence over 🟪/🟧.
-                            const blue = b.vol_open_x != null && b.vol_mid_x != null
-                              && b.vol_open_x >= 4.5 && b.vol_mid_x >= 3 && b.vol_close_x < 4
-                            const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : null
                             const ZBG = { f: 'bg-fuchsia-600', o: 'bg-orange-500', b: 'bg-blue-600' }
                             const ZTIP = { f: '🟪 −0.3 ≤ Δ ≤ 0.3', o: '🟧 −0.3 ≤ Δ ≤ 0.3 და −0.3 ≤ ΔO ≤ 0.3',
                                            b: '🟦 მძიმე გახსნა + ძლიერი დღის შუა + არამძიმე დახურვა (O ≥ 4.5, M ≥ 3, C < 4): პივოტი ~33% vs ~20% (×1.39, ყველაზე სუსტი წელი ×1.31; მიმართულებას არ ამბობს)' }

@@ -1,0 +1,88 @@
+"""💥15m O / C / M for every ticker's latest session — the Ultra-screener side of the Superchart cell.
+
+The Superchart computes these per ticker inside /api/bar_signals; a screener row needs the same three
+numbers for thousands of tickers at once, so they are read here in ONE query over the last few days of
+the 15m DB and cached until that file changes.
+
+  O = first 15m bar ÷ middle-bar mean   (opening 15 min)
+  C = last 15m bar  ÷ middle-bar mean   (closing auction)
+  M = biggest middle bar ÷ middle-bar mean
+  middle bars = every bar of the session except the first and the last (same SQL as main.api_bar_signals)
+
+Values are rounded to 0.1 exactly as the Superchart receives them, so the zone a screener filter
+selects is the zone the Superchart cell paints.
+"""
+from __future__ import annotations
+
+import logging
+import os
+import threading
+
+log = logging.getLogger(__name__)
+_LOCK = threading.Lock()
+_CACHE: dict = {"key": None, "map": {}}
+LOOKBACK_DAYS = 10
+
+
+def _r1(x):
+    return round(float(x), 1) if x is not None else None
+
+
+def latest_vol15_map() -> dict:
+    """{TICKER: {"date": 'YYYY-MM-DD', "o": O, "c": C, "m": M}} for each ticker's newest 15m session."""
+    import duckdb
+    from studio.db import tf_db_path
+    path = tf_db_path("15m")
+    try:
+        key = (path, os.path.getmtime(path))
+    except OSError:
+        return {}
+    with _LOCK:
+        if _CACHE["key"] == key:
+            return _CACHE["map"]
+        con = duckdb.connect(path, read_only=True)
+        try:
+            rows = con.execute(f"""
+                WITH b AS (SELECT ticker, CAST(date AS DATE) d, date t, volume v FROM bars
+                           WHERE volume > 0 AND date >= current_date - INTERVAL {LOOKBACK_DAYS} DAY),
+                last AS (SELECT ticker, max(d) d FROM b GROUP BY ticker),
+                bb AS (SELECT b.* FROM b JOIN last USING (ticker, d)),
+                g AS (SELECT ticker, d, min(t) tf, max(t) tl, count(*) n, sum(v) sv,
+                             arg_min(v, t) vf, arg_max(v, t) vl FROM bb GROUP BY ticker, d HAVING count(*) >= 3),
+                mm AS (SELECT bb.ticker, max(bb.v) midmax FROM bb JOIN g USING (ticker, d)
+                       WHERE bb.t > g.tf AND bb.t < g.tl GROUP BY bb.ticker)
+                SELECT g.ticker, CAST(g.d AS VARCHAR),
+                       g.vf / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0),
+                       g.vl / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0),
+                       mm.midmax / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0)
+                FROM g LEFT JOIN mm USING (ticker)""").fetchall()
+        finally:
+            con.close()
+        m = {str(t).upper(): {"date": d[:10], "o": _r1(o), "c": _r1(c), "m": _r1(mx)}
+             for t, d, o, c, mx in rows}
+        _CACHE.update(key=key, map=m)
+        log.info("vol15_latest: %d tickers", len(m))
+        return m
+
+
+def attach(results: list) -> list:
+    """Add vol_open_x / vol_close_x / vol_mid_x / vol15_date to screener rows — only when the 15m
+    session is the row's own bar date (scan_date), so a ticker whose 15m feed lags never shows
+    yesterday's numbers as today's."""
+    try:
+        vm = latest_vol15_map()
+    except Exception:
+        log.debug("vol15_latest unavailable", exc_info=True)
+        return results
+    if not vm:
+        return results
+    for r in results:
+        v = vm.get((r.get("ticker") or "").upper())
+        if not v:
+            continue
+        sd = str(r.get("scan_date") or r.get("date") or "")[:10]
+        if sd and sd != v["date"]:
+            continue
+        r["vol_open_x"], r["vol_close_x"], r["vol_mid_x"] = v["o"], v["c"], v["m"]
+        r["vol15_date"] = v["date"]
+    return results
