@@ -168,6 +168,9 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     else
       echo "  ⏭  skipping ★ L-BAL / L-VX / OVD — lbal_build reads studio_1h"
       SKIPPED="$SKIPPED lbal"
+      # VOL7 is daily-only: build it on its own so an untrusted 1H night does not freeze its row (2026-10-10)
+      echo "──── VOL7 standalone (daily-only)  ($(date '+%T')) ────"
+      nice -n 10 .venv/bin/python vol7_build.py || { echo "  ⚠ VOL7 standalone failed"; DEGRADED=1; }
     fi
 
     # ▽△ BOTTOM-ANATOMY history (2026-09-11): the per-session verdict + 0-8 score that /api/day1h

@@ -171,3 +171,34 @@ def build(daily: pd.DataFrame, log=print) -> pd.DataFrame:
     log(f"  VOL7: {len(out):,} bars · M6 {int((out.mr == 6).sum()):,} · VB2 {int(out.vb2.sum()):,} · "
         f"SHIFT↑ {int(out.shift_up.sum()):,} · SHIFT↓ {int(out.shift_dn.sum()):,}")
     return out
+
+
+def build_standalone(log=print) -> dict:
+    """VOL7 alone, from the 1D analytics store only (2026-10-10). VOL7 is daily-only, but it used to be
+    built inside lbal_build, which reads studio_1h — so every night the 1H/4H trust gate failed, the
+    Superchart VOL7 row stopped at the last good night (10-08 and 10-09 went missing). The nightly now
+    calls this when lbal_build is skipped. Same input as lbal_build's d1src (deduped, universe-priority)."""
+    import time
+    import duckdb
+    from studio.paths import ANALYTICS_DB
+    t0 = time.time()
+    con = duckdb.connect(ANALYTICS_DB, read_only=True)
+    try:
+        daily = con.execute("""SELECT ticker, strftime(CAST(date AS DATE), '%Y-%m-%d') AS date,
+                                      open, high, low, close, volume
+                               FROM bars WHERE universe <> 'index'
+                               QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe) = 1
+                               ORDER BY ticker, date""").df()
+    finally:
+        con.close()
+    out = build(daily, log)
+    tmp = OUT + ".tmp"
+    out.to_parquet(tmp, index=False)
+    os.replace(tmp, OUT)
+    return {"rows": len(out), "max_date": str(out["date"].max()), "seconds": round(time.time() - t0, 1)}
+
+
+if __name__ == "__main__":
+    from studio.mount_guard import require_external_volume
+    require_external_volume(purpose=os.path.basename(__file__))
+    print(build_standalone())
