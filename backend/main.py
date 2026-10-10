@@ -5952,7 +5952,8 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     mm AS (SELECT b.d, max(b.v) midmax FROM b JOIN g USING (d) WHERE b.t > g.tf AND b.t < g.tl GROUP BY b.d)
                     SELECT CAST(g.d AS VARCHAR), g.mx / nullif(g.av, 0),
                            g.vl / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0),
-                           mm.midmax / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0)
+                           mm.midmax / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0),
+                           g.vf / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0)
                     FROM g LEFT JOIN mm USING (d)""", [ticker.upper()]).fetchall()
                 _cv.close()
                 _vr = {r[0][:10]: r[1:] for r in _rows}
@@ -5962,6 +5963,9 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     _b["vol_evt_x"] = _r1(_x[0]) if _x else None
                     _b["vol_close_x"] = _r1(_x[1]) if _x else None
                     _b["vol_mid_x"] = _r1(_x[2]) if _x else None
+                    # O (user 2026-10-10): the FIRST 15m bar ÷ middle-bar mean — the opening
+                    # counterpart of close_x, same denominator
+                    _b["vol_open_x"] = _r1(_x[3]) if _x else None
             except Exception:
                 log.debug("vol-event ratio skipped", exc_info=True)
         # 📐 divergence per bar (2026-07-28) — the same edge_replay masks the backtest uses,

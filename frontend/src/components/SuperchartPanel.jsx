@@ -2759,25 +2759,58 @@ export default function SuperchartPanel({
                       <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                      text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
                           style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12, lineHeight: 1 }}
-                          title="💥15m — სამი ციფრი: C = დახურვა · M = დღის შუა · Δ = C − M (მცირე/უარყოფითი Δ ხშირად შემობრუნების ბარია, იისფრად). დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
+                          title="💥15m — ხუთი ციფრი: O = გახსნა (პირველი 15 წთ ÷ შუა ბარების საშუალო) · C = დახურვა · M = დღის შუა · ΔO = O − M · Δ = M − C (2026-10-10-დან; მცირე/დადებითი Δ ხშირად შემობრუნების ბარია, იისფრად). დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
                       {bars.map((b, i) => (
                         <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
                             style={{ width: CELL_W, minWidth: CELL_W }}>
                           {b.vol_close_x != null && (() => {
-                            const dl = b.vol_mid_x != null ? b.vol_close_x - b.vol_mid_x : null
-                            const tip = `დახურვა ${b.vol_close_x.toFixed(1)}× — ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (ტიპური ~5.7×)\n` +
+                            // Δ = M − C since 2026-10-10 (user); the zone thresholds below were kept exactly as they were
+                            // C and M arrive rounded to 0.1, so round Δ too: 2.9 − 3.1 is −0.20000000000000018 in floating
+                            // point and fell just outside −0.2 ≤ Δ (user caught it on 09-02, 2026-10-10)
+                            const dl = b.vol_mid_x != null ? Math.round((b.vol_mid_x - b.vol_close_x) * 10) / 10 : null
+                            const dlo = b.vol_mid_x != null && b.vol_open_x != null ? Math.round((b.vol_open_x - b.vol_mid_x) * 10) / 10 : null
+                            const tip = (b.vol_open_x != null ? `გახსნა ${b.vol_open_x.toFixed(1)}× — პირველი 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო\n` : '') +
+                              `დახურვა ${b.vol_close_x.toFixed(1)}× — ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (ტიპური ~5.7×)\n` +
                               `დღის შუა ${b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}× — შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ტიპური ~2.8×)\n` +
-                              `Δ ${dl != null ? dl.toFixed(1) : '—'} = დახურვა − დღის შუა (ტიპური ~3.3). მცირე/უარყოფითი Δ ≈ შემობრუნების ბარი: ` +
-                              `|Δ|<0.5 → პივოტი ×1.18, Δ≤−2 → პივოტ-მაქსიმუმი ×1.4 (6/6 წელი, აღწერითი — პივოტი 3 ბარის მერე დასტურდება).`
+                              `Δ ${dl != null ? dl.toFixed(1) : '—'} = დღის შუა − დახურვა (ტიპური ~−3.3). მცირე/დადებითი Δ ≈ შემობრუნების ბარი: ` +
+                              `|Δ|<0.5 → პივოტი ×1.18, Δ≥2 → პივოტ-მაქსიმუმი ×1.4 (6/6 წელი, აღწერითი — პივოტი 3 ბარის მერე დასტურდება).`
+                            // 🟪 user zone (2026-10-10, final): −0.3 <= Δ <= 0.3 (Δ = M − C) → whole cell FUCHSIA,
+                            // digits white; no C/M range. Green/red zones removed by the user. Display only, not tested.
+                            // 🟧 (user 2026-10-10): when ΔO = O − M is ALSO within ±0.3, the cell is ORANGE instead
+                            const inD = dl != null && dl >= -0.3 && dl <= 0.3
+                            const inDO = dlo != null && dlo >= -0.3 && dlo <= 0.3
+                            // 🟦 (user 2026-10-10, OCM_PIVOT_V1 + descriptive band follow-up): heavy open + strong
+                            // intraday event + not-heavy close (O ≥ 4.5, M ≥ 3, C < 4) — ~0.9 % of bars, pivot 33 %
+                            // vs ~20 % (×1.39 location-controlled, weakest year ×1.31). Thresholds picked on the same
+                            // data (descriptive). Takes precedence over 🟪/🟧.
+                            const blue = b.vol_open_x != null && b.vol_mid_x != null
+                              && b.vol_open_x >= 4.5 && b.vol_mid_x >= 3 && b.vol_close_x < 4
+                            const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : null
+                            const ZBG = { f: 'bg-fuchsia-600', o: 'bg-orange-500', b: 'bg-blue-600' }
+                            const ZTIP = { f: '🟪 −0.3 ≤ Δ ≤ 0.3', o: '🟧 −0.3 ≤ Δ ≤ 0.3 და −0.3 ≤ ΔO ≤ 0.3',
+                                           b: '🟦 მძიმე გახსნა + ძლიერი დღის შუა + არამძიმე დახურვა (O ≥ 4.5, M ≥ 3, C < 4): პივოტი ~33% vs ~20% (×1.39, ყველაზე სუსტი წელი ×1.31; მიმართულებას არ ამბობს)' }
                             return (
-                              <div className="flex flex-col items-center gap-px font-mono leading-none" style={{ fontSize: 12 }} title={tip}>
-                                <span className={b.vol_close_x >= 8 ? 'text-amber-300 font-semibold' : 'text-md-on-surface-var'}>
+                              <div className={`flex flex-col items-center gap-px font-mono leading-none ${zone ? ZBG[zone] + ' rounded py-0.5' : ''}`}
+                                   style={{ fontSize: 12 }}
+                                   title={zone ? `${ZTIP[zone]}${zone === 'b' ? ' — აღწერითი (პივოტი 3 ბარის მერე დასტურდება), ტრეიდის სიგნალი არ არის' : ' (ჩვენება, ტესტირებული სიგნალი არ არის)'}\n` + tip : tip}>
+                                {b.vol_open_x != null && (
+                                  <span className={zone ? 'text-white font-semibold' : 'text-md-on-surface-var'}>
+                                    <span className="opacity-40" style={{ fontSize: 9 }}>O </span>{b.vol_open_x.toFixed(1)}</span>
+                                )}
+                                <span className={zone ? 'text-white font-semibold' : b.vol_close_x >= 8 ? 'text-amber-300 font-semibold' : 'text-md-on-surface-var'}>
                                   <span className="opacity-40" style={{ fontSize: 9 }}>C </span>{b.vol_close_x.toFixed(1)}</span>
-                                <span className={b.vol_mid_x != null && b.vol_mid_x >= 3.5 ? 'text-sky-300 font-semibold' : 'text-md-on-surface-var'}>
+                                <span className={zone ? 'text-white font-semibold' : b.vol_mid_x != null && b.vol_mid_x >= 3.5 ? 'text-sky-300 font-semibold' : 'text-md-on-surface-var'}>
                                   <span className="opacity-40" style={{ fontSize: 9 }}>M </span>{b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}</span>
-                                <span className={dl == null ? 'text-md-on-surface-var' : dl <= -2 ? 'text-fuchsia-300 font-bold'
+                                <span className={zone ? 'text-white font-semibold' : dl == null ? 'text-md-on-surface-var' : dl >= 2 ? 'text-fuchsia-300 font-bold'
                                                 : Math.abs(dl) < 0.5 ? 'text-fuchsia-400 font-semibold' : 'text-md-on-surface-var'}>
                                   <span className="opacity-40" style={{ fontSize: 9 }}>Δ </span>{dl != null ? dl.toFixed(1) : '—'}</span>
+                                {/* ΔO = O − M (user 2026-10-10, flipped from M − O the same day): the opening 15 min vs the day's biggest middle bar,
+                                    rounded like Δ. Display only, no colour, not tested. */}
+                                {dlo != null && (
+                                  <span className={zone ? 'text-white font-semibold' : 'text-md-on-surface-var'}
+                                        title="ΔO = O − M: გახსნა მინუს დღის შუა მოვლენა">
+                                    <span className="opacity-40" style={{ fontSize: 9 }}>ΔO </span>{dlo.toFixed(1)}</span>
+                                )}
                               </div>
                             )
                           })()}
