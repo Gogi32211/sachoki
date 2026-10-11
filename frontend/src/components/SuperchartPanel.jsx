@@ -2224,7 +2224,7 @@ export default function SuperchartPanel({
       // ── ATR time-to-target forecast (2026-07-26): per-bar historical forecast for review
       ...FORECAST_CSV_HEADERS,
       'NO_VOL_EVENT',
-      // 💥15m cell (2026-10-10; digit colours O>3 lime · C>5 amber · M>3.3 sky, user): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
+      // 💥15m cell (2026-10-10; digit colours O>3 lime · C>1.3× own norm amber (C>5 without a norm) · M>3.3 sky, user): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
       'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
       // accumulates in these exports. DIV_BUY/DIV_DEEP = the validated long tiers
@@ -2789,7 +2789,7 @@ export default function SuperchartPanel({
                                 )}
                                 <span className={zone ? 'text-white font-semibold' : b.vol_mid_x != null && b.vol_mid_x > 3.3 ? 'text-sky-300 font-semibold' : 'text-md-on-surface-var'}>
                                   <span className="opacity-40" style={{ fontSize: 9 }}>M </span>{b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}</span>
-                                <span className={zone ? 'text-white font-semibold' : b.vol_close_x > 5 ? 'text-amber-300 font-semibold' : 'text-md-on-surface-var'}>
+                                <span className={zone ? 'text-white font-semibold' : (b.vol_close_rel != null ? b.vol_close_rel > 1.3 : b.vol_close_x > 5) ? 'text-amber-300 font-semibold' : 'text-md-on-surface-var'}>
                                   <span className="opacity-40" style={{ fontSize: 9 }}>C </span>{b.vol_close_x.toFixed(1)}</span>
                                 <span className={zone ? 'text-white font-semibold' : dl == null ? 'text-md-on-surface-var' : dl >= 2 ? 'text-fuchsia-300 font-bold'
                                                 : Math.abs(dl) < 0.5 ? 'text-fuchsia-400 font-semibold' : 'text-md-on-surface-var'}>
