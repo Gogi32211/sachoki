@@ -102,6 +102,15 @@ const fitContentPadded = (chart) => {
   if (r) ts.setVisibleLogicalRange({ from: r.from, to: r.to + RIGHT_PAD_BARS })
 }
 
+// The app scales everything with CSS `zoom` on <body> (index.css, 1.15). lightweight-charts maps the mouse
+// with clientX − getBoundingClientRect(), which under CSS zoom lands ~15 % right of the pointer, growing with
+// distance from the chart's left edge (user 2026-10-11: "cursor does not match the click"). The chart
+// layers therefore sit in a wrapper zoomed back to 1 and are sized ×Z, so they look the same and the
+// crosshair / clicks land exactly under the pointer.
+const bodyZoom = () => {
+  try { return parseFloat(getComputedStyle(document.body).zoom) || 1 } catch { return 1 }
+}
+
 // lightweight-charts requires STRICTLY ascending, unique timestamps — drop any
 // adjacent duplicate (intraday feeds occasionally repeat a bar's timestamp).
 const dedupeByTime = (arr) => {
@@ -418,6 +427,7 @@ export default function CodeCandleChart({
     ov.innerHTML = ''
     if (!showCodesRef.current && !showPhysRef.current && !showLbalRef.current && !showLvxRef.current && !showOvdRef.current && !showVol7Ref.current) return
     const ts = chart.timeScale()
+    const fz = Math.round(12 * bodyZoom())
     for (const s of signalsRef.current) {
       const x = ts.timeToCoordinate(s.time)
       if (x == null) continue
@@ -427,7 +437,7 @@ export default function CodeCandleChart({
       const el = document.createElement('div')
       el.style.cssText =
         'position:absolute;text-align:center;line-height:1.1;font-family:ui-monospace,monospace;'
-        + 'font-size:12px;white-space:nowrap;pointer-events:none;padding:1px 3px;border-radius:3px;'
+        + `font-size:${fz}px;white-space:nowrap;pointer-events:none;padding:1px 3px;border-radius:3px;`
         + 'background:rgba(3,7,18,0.55);color:#ffffff;'
       el.style.left = x + 'px'
       el.style.top  = y + 'px'
@@ -496,7 +506,7 @@ export default function CodeCandleChart({
     if (!containerRef.current) return
     const chart = createChart(containerRef.current, {
       autoSize: true,
-      layout: { background: { color: '#030712' }, textColor: '#9ca3af' },
+      layout: { background: { color: '#030712' }, textColor: '#9ca3af', fontSize: Math.round(12 * bodyZoom()) },
       grid: { vertLines: { visible: false }, horzLines: { visible: false } },
       crosshair: { mode: 1 },
       rightPriceScale: { borderColor: '#374151' },
@@ -538,6 +548,8 @@ export default function CodeCandleChart({
   const hlTimeRef = useRef(null)
   const onBarClickRef = useRef(onBarClick)
   onBarClickRef.current = onBarClick
+  const intradayRef = useRef(intraday)
+  intradayRef.current = intraday
   const renderHighlight = useCallback(() => {
     const el = hlRef.current, chart = chartRef.current
     if (!el) return
@@ -582,9 +594,14 @@ export default function CodeCandleChart({
     const ts = chart.timeScale()
     const onRange = () => renderHighlight()
     const onClick = (p) => {
+      // lightweight-charts hands the time back as a string, a {year,month,day} or a unix number depending
+      // on what the series held first (a 1h → 1d switch on the same chart returns numbers) — normalise to
+      // the chart's own tf: 'YYYY-MM-DD' on daily+, unix seconds intraday.
       const t = p?.time
-      const k = typeof t === 'number' ? t : typeof t === 'string' ? t.slice(0, 10)
+      let k = typeof t === 'number' ? t : typeof t === 'string' ? t.slice(0, 10)
         : t && t.year ? `${t.year}-${String(t.month).padStart(2, '0')}-${String(t.day).padStart(2, '0')}` : null
+      if (k != null && !intradayRef.current && typeof k === 'number') k = new Date(k * 1000).toISOString().slice(0, 10)
+      if (k != null && intradayRef.current && typeof k === 'string') k = Math.floor(Date.parse(k + 'T00:00:00Z') / 1000)
       if (k != null) onBarClickRef.current?.(k)
     }
     ts.subscribeVisibleLogicalRangeChange(onRange)
@@ -1572,13 +1589,15 @@ export default function CodeCandleChart({
           </div>
         </div>
       )}
-      <div ref={containerRef}
-           className={fullscreen ? 'w-full h-full' : 'w-full'}
-           style={fullscreen ? undefined : { height }} />
-      <div ref={hlRef} className="absolute top-0 bottom-0 pointer-events-none"
-           style={{ display: 'none', zIndex: 3, background: 'rgba(250,204,21,0.16)',
-                    borderLeft: '1px solid rgba(250,204,21,0.75)', borderRight: '1px solid rgba(250,204,21,0.75)' }} />
-      <div ref={overlayRef} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 4 }} />
+      <div className={fullscreen ? 'relative w-full h-full' : 'relative w-full'} style={{ zoom: 1 / bodyZoom() }}>
+        <div ref={containerRef}
+             className={fullscreen ? 'w-full h-full' : 'w-full'}
+             style={fullscreen ? undefined : { height: Math.round(height * bodyZoom()) }} />
+        <div ref={hlRef} className="absolute top-0 bottom-0 pointer-events-none"
+             style={{ display: 'none', zIndex: 3, background: 'rgba(250,204,21,0.16)',
+                      borderLeft: '1px solid rgba(250,204,21,0.75)', borderRight: '1px solid rgba(250,204,21,0.75)' }} />
+        <div ref={overlayRef} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 4 }} />
+      </div>
       {loading && !meta && (
         <div className="absolute inset-0 flex items-center justify-center text-md-on-surface-var text-xs animate-pulse pointer-events-none">
           loading…
