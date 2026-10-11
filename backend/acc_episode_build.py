@@ -1,6 +1,6 @@
 """ACC_EPISODE_V1 — accumulation / breakout episode table, stage 1 (descriptive, NO outcomes).
 
-Implements the user's schema the user's accumulation/breakout schema v1 (2026-10-12; summarised in research_out/ACC_EPISODE_V1_STAGE1.md) on the whole universe:
+Implements the user's accumulation/breakout schema v1 (2026-10-12; summarised in research_out/ACC_EPISODE_V1_STAGE1.md) on the whole universe:
   data/acc_zones_v1.parquet   one row per swing zone (HH → next low pivot), incl. zones where nothing happened
   data/acc_events_v1.parquet  one row per zone × level event inside the tracking window, with the memory and the
                               context that were KNOWN at that bar's close
