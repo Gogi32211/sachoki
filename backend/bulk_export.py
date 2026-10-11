@@ -148,6 +148,7 @@ HEADERS = [
     'SIG_D_DN_GREEN','SIG_DD_DN_GREEN',
     # CISD
     'SIG_CISD_CPLUS','SIG_CISD_CPLUS_MINUS','SIG_CISD_CPLUS_MM',
+    'SIG_CISD_PLUS_STRUCT','SIG_CISD_MINUS_STRUCT','SIG_CISD_SEQ','SIG_CISD_MPM',
     # PARA context
     'SIG_PARA_PREP','SIG_PARA_START','SIG_PARA_PLUS','SIG_PARA_RETEST',
     # 260523 / ULTRA signals (sync with ULTRA screener)
@@ -406,6 +407,9 @@ def bar_to_row(ticker: str, b: dict) -> list:
         _s(b, "sig_d_dn_green"), _s(b, "sig_dd_dn_green"),
         # CISD
         _s(b, "sig_cisd_cplus"), _s(b, "sig_cisd_cplus_minus"), _s(b, "sig_cisd_cplus_mm"),
+        # 2026-10-11 lookahead/staleness audit: these four were emitted by api_bar_signals but never
+        # serialised, so every row the nightly wrote (1d since 08-14, 1h/4h since 06-26) stored NULL
+        _s(b, "sig_cisd_plus_struct"), _s(b, "sig_cisd_minus_struct"), _s(b, "sig_cisd_seq"), _s(b, "sig_cisd_mpm"),
         # PARA context
         _s(b, "sig_para_prep"), _s(b, "sig_para_start"),
         _s(b, "sig_para_plus"), _s(b, "sig_para_retest"),

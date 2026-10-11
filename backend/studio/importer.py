@@ -76,6 +76,7 @@ _COL_MAP: dict[str, str] = {
         "VA","VOL_5X","VOL_10X","VOL_20X",
         "FLP_UP","ORG_UP","DD_UP_RED","D_UP_RED","D_DN_GREEN","DD_DN_GREEN",
         "CISD_CPLUS","CISD_CPLUS_MINUS","CISD_CPLUS_MM",
+        "CISD_PLUS_STRUCT","CISD_MINUS_STRUCT","CISD_SEQ","CISD_MPM",
         "PARA_PREP","PARA_START","PARA_PLUS","PARA_RETEST",
         "NOT_EXT","BE_ANY","L_ANY",
         "4BF_DN",

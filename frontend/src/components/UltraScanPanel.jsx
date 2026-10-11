@@ -3631,7 +3631,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
               { label: 'Any pivot',     value: 'pivot', cls: 'bg-blue-900/60 text-blue-200' },
             ].map(opt => (
               <button key={opt.value || 'all'} onClick={() => setSwingTypeFilter(opt.value)}
-                title={`Empirical SP500 1D: HL win 77%, LL win 76%, HH win 25%, LH win 27%`}
+                title={`CONFIRMED Williams 3-3 pivot within the last N bars. A pivot is only known 3 bars after it, so it is never on today's bar — use N ≥ 4. (The old 'HL win 77% / HH win 25%' figures came from stamping the pivot bar with hindsight — lookahead audit 2026-10-11.)`}
                 className={`px-2 py-0.5 rounded text-xs shrink-0 transition-colors ${
                   swingTypeFilter === opt.value
                     ? `${opt.cls} font-semibold`

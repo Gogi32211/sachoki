@@ -760,11 +760,9 @@ def _calc_turbo_score(r: dict, profile: str = "sp500") -> float:
     # HH/LH pivot highs → -2.3% avg 5d (win 25-26%). Apply ±15% modifier on
     # the bull score so a Z-signal at a pivot HL ranks higher than the same
     # signal at a pivot HH.
-    swing_type = r.get("swing_type", "") or ""
-    if swing_type in ("HL", "LL"):
-        s = s * 1.15
-    elif swing_type in ("HH", "LH"):
-        s = s * 0.85
+    # REMOVED 2026-10-11 (lookahead audit): the ×1.15 / ×0.85 swing modifier read swing_type, a
+    # Williams 3-3 pivot label that only exists 3 bars after the pivot — never on the live bar, so it
+    # only ever coloured historical / n3-n10 scores with hindsight.
 
     # ── 260523 v3.5: PREBREAK + WYC additional contributions ───────────────
     if r.get("pb_lvbo"):         s += 8   # LRC→LVBO breakout (compression→expansion)

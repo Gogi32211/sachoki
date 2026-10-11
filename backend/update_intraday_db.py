@@ -30,6 +30,10 @@ FETCH_DAYS = 15   # legacy single-TF path only — see FETCH_DAYS_DUAL
 # off by a median of 9.6 RSI points (p95 18.5, max 27.8) and 1H by 0.8.
 FETCH_DAYS_DUAL = 90
 OVERLAP    = 3    # re-fetch/re-insert last N days to capture corrections
+# 1w: a Williams 3-3 pivot (and everything stamped from it — swing labels, PP+RTV) is only known 3 WEEKS
+# after the bar, so a 3-day overlap froze every weekly pivot at insert time: the 1w DB had no pivot after
+# 2026-05-17 (lookahead/staleness audit 2026-10-11). Re-write the last 5 weekly bars every run.
+OVERLAP_1W = 35
 
 # ── THE OVERLAP INVARIANT ─────────────────────────────────────────────────────────────────────
 # The range DELETE removes must be EXACTLY the range INSERT puts back. Until 2026-09-13 it was not:
@@ -600,7 +604,7 @@ def write_ticker(con, tk, universe, en, max_dates, db_cols, acc) -> str:
     # cutoff: re-insert from (old_max - OVERLAP days)
     import pandas as _pd
     en["_dt_key"] = _pd.to_datetime(en["date"]).dt.normalize()
-    cutoff = overlap_cutoff(old_max, OVERLAP, fetch_min=en["_dt_key"].min())
+    cutoff = overlap_cutoff(old_max, OVERLAP_1W if _WEEKLY else OVERLAP, fetch_min=en["_dt_key"].min())
     fresh = en[en["_dt_key"] >= cutoff].drop(columns=["_dt_key"])
 
     if fresh.empty:

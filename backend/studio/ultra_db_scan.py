@@ -1706,6 +1706,28 @@ def run_ultra_db_scan(
                 if ages:
                     sig_ages_by_id[(ticker, universe)] = ages
 
+        # ── Confirmed swing label (lookahead audit, 2026-10-11) ───────────────
+        # swing_type_3 is a Williams 3-3 pivot label that only exists 3 bars AFTER the pivot, so the
+        # latest bar never carries one and the Ultra Swing filter matched nothing. Serve instead the
+        # most recent CONFIRMED pivot within the age lookback (its age is the bars since the pivot,
+        # always >= 3 on live data) — honest, and usable with N >= 4.
+        swing_by_id: dict = {}
+        if "swing_type_3" in avail_cols:
+            try:
+                _sw = conn.execute(f"""
+                    WITH ranked AS (
+                      SELECT ticker, universe, swing_type_3,
+                             ROW_NUMBER() OVER (PARTITION BY ticker, universe ORDER BY date DESC) AS rn
+                      FROM bars WHERE universe IN ({placeholders})
+                    )
+                    SELECT ticker, universe, arg_min(swing_type_3, rn) st, MIN(rn) rn
+                    FROM ranked WHERE rn <= ? AND coalesce(swing_type_3, '') <> ''
+                    GROUP BY ticker, universe
+                """, [*universes, age_lookback]).fetchall()
+                swing_by_id = {(t, u): (str(st), int(rn) - 1) for t, u, st, rn in _sw}
+            except Exception:
+                swing_by_id = {}
+
         # ── Build row dicts ───────────────────────────────────────────────────
         # Subset of age-tracked cols that the JS `evHit(col)` helper looks up
         # via r.<col>_age (rather than via sig_ages JSON). These need direct
@@ -1716,7 +1738,6 @@ def run_ultra_db_scan(
             "pb_lvbo", "pb_stop_cause", "pb_wvf_confirm", "pb_macro_penalty",
             "pb_pp_rtv", "pb_fly_cd_c", "pb_follow_confirm", "seq_l34_eb",
             "wyc_spring", "wyc_sos", "wyc_in_tr", "wyc_sow",
-            "swing_type",
         }
 
         results = []
@@ -1730,6 +1751,9 @@ def run_ultra_db_scan(
             row = _Row(zip(_cols, _vals[_i]))
             d = _row_to_dict(row)
             key = (d.get("ticker"), d.get("universe"))
+            _sw = swing_by_id.get(key)
+            if _sw:
+                d["swing_type"], d["swing_type_age"] = _sw
             ages = sig_ages_by_id.get(key) or {}
             if ages:
                 d["sig_ages"] = json.dumps(ages)

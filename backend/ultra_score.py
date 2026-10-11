@@ -468,17 +468,10 @@ def compute_ultra_score(row: dict) -> dict:
     elif abr_cat == "A":  d += 3
     elif abr_cat == "R":  d -= 4
 
-    # 260523 v3.1: swing context (HH/LH/HL/LL). Empirical SP500 1D shows
-    # HL is the strongest entry context (win 77%, +3% avg 5d).
-    swing_type = (row.get("swing_type") or "").strip()
-    if swing_type == "HL":
-        d += 8; reasons.append("SWING:HL")
-    elif swing_type == "LL":
-        d += 5; reasons.append("SWING:LL")
-    elif swing_type == "LH":
-        d -= 8; reasons.append("SWING:LH")
-    elif swing_type == "HH":
-        d -= 5; reasons.append("SWING:HH")
+    # 260523 v3.1 swing context (HL +8 / LL +5 / LH −8 / HH −5) REMOVED 2026-10-11 (lookahead audit):
+    # swing_type is a Williams 3-3 pivot label, stamped on the pivot bar and only knowable 3 bars
+    # later. It never exists on the live bar, so the live score never got it — but every HISTORICAL
+    # ULTRA score did, which made the score look better in hindsight than it can be in real time.
 
     # 260523 v3.5: PREBREAK + WYC additional context
     if "PB_LVBO" in sigs:
