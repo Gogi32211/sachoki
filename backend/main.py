@@ -6067,6 +6067,22 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     for _b, _v, _vx, _h in zip(result, _pp, _px, _have):
                         if _v == _v and _h:
                             _b["turn_plus"] = int(_v); _b["turn_plus_x"] = float(_vx)
+                    # 🔄30m / 🔄1H (TURN_TF_V1): the same TURN% on the 💥30m / 💥1H cells
+                    for _tag, _ttf in (("vol30", "30m"), ("vol60", "1h")):
+                        if _tag not in _vtf:
+                            continue
+                        _out2, _rel2 = _vtf[_tag]
+                        _dsort = sorted(_out2)
+                        _prev2 = {d: (_out2[_dsort[i - 1]][1] if i > 0 else None) for i, d in enumerate(_dsort)}
+                        _g2 = lambda d, j: (_out2.get(d) or (None,) * 3)[j]
+                        _sx = _tp.tf_state_codes([_f(_g2(d, 0)) for d in _ds], [_f(_g2(d, 1)) for d in _ds],
+                                                 [_f(_g2(d, 2)) for d in _ds], [_f(_rel2.get(d)) for d in _ds],
+                                                 [_f(_prev2.get(d)) for d in _ds], _ttf)
+                        _p2, _b2, _m2 = _tp.tf_turn_pct(_st, _sx, _ttf)
+                        _pre = "turn30" if _ttf == "30m" else "turn60"
+                        for _b, _p, _bs, _mu in zip(result, _p2, _b2, _m2):
+                            if _p == _p:
+                                _b[f"{_pre}_pct"] = int(_p); _b[f"{_pre}_x"] = float(_mu)
                 except Exception:
                     log.debug("turn_pct skipped", exc_info=True)
             except Exception:

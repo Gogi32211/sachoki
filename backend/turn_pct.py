@@ -176,3 +176,51 @@ def turn_plus(st, p0, F: pd.DataFrame):
     pct = np.where(ok, np.round(p * 100, 0), np.nan)
     mult = np.where(ok & (p0 > 0), np.round(p / p0, 2), np.nan)
     return pct, mult
+
+
+# ═══ 🔄30m / 🔄1H (TURN_TF_V1, spec df08e8e3, 2026-10-11) ═══════════════════════════════════════════
+# The same TURN% built on the 💥30m / 💥1H cells (the 15m bars grouped into 30 / 60-minute blocks; 2-decimal
+# ratios, frequency-matched thresholds from lib/vol15.js VOL_TH). VERIFY 2024-26 vs location only:
+# 30m +8.4e-4, 1H +7.7e-4 (15m +8.5e-4), every year and $21-89, top decile ~47 %, calibration ≤ 1.2 pp.
+# All three together add only +0.95e-4 over 15m alone — same volume, regrouped. Never a direction.
+_TF: list = [None]
+
+
+def tf_model() -> dict:
+    if _TF[0] is None:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "turn_tf_model.json")) as f:
+            _TF[0] = json.load(f)
+    return _TF[0]
+
+
+def tf_state_codes(o, c, m, crel, cprev, tf: str) -> np.ndarray:
+    """zone|O|Crel|Cchg for a 30m / 1h cell: raw ratios rounded to 2 decimals, the TF's own thresholds."""
+    M = tf_model()[tf]; T = M["th"]; e1, e2 = M["o_edges"]
+    r2 = lambda x: np.round(np.asarray(x, float), 2)
+    o, c, m, cp = r2(o), r2(c), r2(m), r2(cprev)
+    crel = np.asarray(crel, float)
+    dl = np.round(m - c, 2); do = np.round(o - m, 2)
+    light = np.where(np.isfinite(crel), crel < 0.8, c < T["C_fb"])
+    blue = (o >= T["O_blue"]) & (m >= T["M_blue"]) & light
+    in_d = np.abs(dl) <= T["dl"]; in_do = np.abs(do) <= T["dlo"]
+    zone = np.select([blue, in_d & in_do, in_d], ["B", "O", "F"], "N")
+    ob = np.select([o < e1, o < e2], ["o0", "o1"], "o2")
+    cb = np.select([~np.isfinite(crel), crel < 0.8, crel <= 1.3], ["cNA", "c0", "c1"], "c2")
+    chg = np.select([~np.isfinite(cp), c < cp], ["gNA", "gD"], "gU")
+    out = np.char.add(np.char.add(np.char.add(np.char.add(np.char.add(np.char.add(zone, "|"), ob), "|"), cb), "|"), chg)
+    return np.where(np.isfinite(o) & np.isfinite(c) & np.isfinite(m), out, "")
+
+
+def tf_turn_pct(st, state, tf: str):
+    """→ (pct 0-100 rounded or NaN, location base pct, multiplier) for the 30m / 1h cell."""
+    M = tf_model(); loc, cells = M["loc"], M[tf]["cells"]
+    pct = np.full(len(st), np.nan); base = np.full(len(st), np.nan)
+    for i, (s, z) in enumerate(zip(st, state)):
+        if s < 0 or not z:
+            continue
+        b = loc.get(str(int(s)))
+        if b is None:
+            continue
+        pct[i] = cells.get(f"{int(s)}#{z}", b) * 100; base[i] = b * 100
+    mult = np.where(base > 0, pct / base, np.nan)
+    return np.round(pct, 0), np.round(base, 0), np.round(mult, 2)

@@ -2937,6 +2937,28 @@ export default function SuperchartPanel({
                       })}
                     </tr>
                   )))
+                  /* 🔄30m / 🔄1H (TURN_TF_V1, 2026-10-11): TURN% on the 💥30m / 💥1H cells — location × that cell's state,
+                     backend/turn_pct.py tf_turn_pct. VERIFY 2024-26: about as good as 🔄 (15m); all three together add
+                     only a little. Turn chance only, never a direction. */
+                  ;[['turn30', '🔄30m', 'turn30'], ['turn60', '🔄1H', 'turn60']].forEach(([rid, rlab, fk]) => add(rid, rlab, (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title={`${rlab} — იგივე 🔄 TURN%, ოღონდ ${rlab === '🔄30m' ? '💥30m' : '💥1H'} სტრიქონის მდგომარეობით (15m-ის ნაცვლად). შემოწმებული 2024-26-ზე: მარტო თითქმის ისეთივეა, როგორც 🔄 (ზედა 10% → ~47% vs საშუალო 20%); სამივე ერთად 15m-ს მხოლოდ ცოტას ამატებს. მიმართულებას არ ამბობს.`}>{rlab}</td>
+                      {bars.map((b, i) => {
+                        const v = b[`${fk}_pct`]
+                        const cls = v == null ? '' : v >= 40 ? 'text-orange-300 font-bold' : v >= 30 ? 'text-amber-300 font-semibold'
+                                  : v >= 20 ? 'text-md-on-surface' : 'text-md-on-surface-var/60'
+                        return (
+                          <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
+                              title={v == null ? '' : `${rlab} ${v}% — location ${b.turn_base ?? '–'}% · ${rlab.slice(2)} ×${b[`${fk}_x`]} (🔄 15m: ${b.turn_pct ?? '–'}%)\nchance this bar is a 3-bar pivot (high OR low) — no direction`}>
+                            {v == null ? '' : `${v}%`}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  ))))
                   add('ub', 'U/DN', (ROWS.filter(r => r.key === 'ub').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('z', 'Z', ROWS.filter(r => r.key === 'z').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
                   add('td', 'T/D', ROWS.filter(r => r.key === 'td').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
