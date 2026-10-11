@@ -16,11 +16,12 @@
 //   🟦/🟧/🟪 zones built on it) can differ from the app, and the 15m multiplier with it. Location, the bar,
 //   RSI/CCI and 1H/4H match.
 // ═══════════════════════════════════════════════════════════════════════════════════════════════════
-indicator("🔄 TURN% · 🔄+ TURN%+", shorttitle="TURN%", overlay=false, precision=0)
+indicator("🔄 TURN% · 🔄+ TURN%+", shorttitle="TURN%", overlay=false, precision=0, max_labels_count=500)
 
 showT  = input.bool(true,  "Show 🔄 TURN%")
 showP  = input.bool(true,  "Show 🔄+ TURN%+")
 showTb = input.bool(true,  "Show breakdown table (last bar)")
+lblMode = input.string("off", "% written on every bar", options=["off", "🔄+ only", "both"])
 hot    = input.int(50, "🔄+ hot level", minval=1, maxval=99)
 warm   = input.int(35, "🔄+ warm level", minval=1, maxval=99)
 
@@ -197,8 +198,15 @@ if not na(p0)
 turnPct  = na(p0)    ? na : math.round(p0 * 100)
 turnPlus = na(pPlus) ? na : math.round(pPlus * 100)
 colP = turnPlus >= hot ? color.new(#fb923c, 0) : turnPlus >= warm ? color.new(#fbbf24, 0) : turnPlus >= 20 ? color.new(#e5e7eb, 30) : color.new(#6b7280, 40)
-plot(showP ? turnPlus : na, "🔄+ TURN%+", colP, style=plot.style_columns)
-plot(showT ? turnPct : na, "🔄 TURN%", color.new(#38bdf8, 0), 2)
+plot(showP ? turnPlus : na, "🔄+ TURN%+", colP, 2)
+plot(showT ? turnPct : na, "🔄 TURN%", color.new(#38bdf8, 0), 1)
+// % on every bar (newest ~500 labels / ~250 bars with "both" — TradingView's label cap)
+if lblMode != "off" and showP and not na(turnPlus)
+    label.new(bar_index, turnPlus, str.tostring(turnPlus), style=label.style_label_down, color=color(na),
+              textcolor=colP, size=size.tiny)
+if lblMode == "both" and showT and not na(turnPct)
+    label.new(bar_index, turnPct, str.tostring(turnPct), style=label.style_label_up, color=color(na),
+              textcolor=color.new(#38bdf8, 0), size=size.tiny)
 plot(na(base) ? na : math.round(base * 100), "location base %", display=display.data_window)
 plot(na(p0) or na(base) or base == 0 ? na : p0 / base, "15m ×", display=display.data_window)
 plot(na(pPlus) or na(p0) ? na : pPlus / p0, "bar/RSI/1H ×", display=display.data_window)
