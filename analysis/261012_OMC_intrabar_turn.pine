@@ -1,0 +1,174 @@
+//@version=6
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════
+// 💥 O·M·C + 🔄 turn% — the app's 15m-in-a-day cell, one level down: 5m bars inside each 1H bar (any TF works:
+// set the intrabar timeframe). EXPLORATORY — the app has no 5m data, so nothing here is validated:
+//
+//  O = first intrabar ÷ middle-intrabar mean · C = last ÷ mean · M = biggest middle ÷ mean · Δ = M − C · ΔO = O − M
+//  Zones (same logic as the app): 🟦 heavy O + strong M + light C (C < 0.8× its own norm) · 🟧 |Δ| and |ΔO| small ·
+//  🟪 |Δ| small. Thresholds are SELF-CALIBRATED on the last N bars of THIS chart so each colour fires as often as
+//  the app's 15m colours do (2021-23): O top 6.3 %, M top 44 %, |Δ| bottom 6.2 %, |ΔO| bottom 11.8 %; digit
+//  colours O top 16.7 %, M top 34.7 %, C > 1.3× its norm.
+//  🔄 turn% = how often, on THIS chart's own history, a bar in the same location (20-bar range quintile × new
+//  10-bar low/high) and the same zone became a 3-bar pivot (high OR low), shrunk to the location rate (K).
+//  A pivot is only counted 3 bars later, so the number never sees the future. It is a turn chance, not a direction.
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════
+indicator("💥 O·M·C + 🔄 turn% (intrabar)", shorttitle="OMC·turn", overlay=false, precision=2, max_labels_count=500)
+
+itf     = input.timeframe("5", "Intrabar timeframe (5 for a 1H chart)")
+N       = input.int(500, "Calibration window (bars)", minval=100, maxval=5000)
+K       = input.int(50, "Turn% shrinkage K (bigger = closer to the location rate)", minval=1)
+minN    = input.int(20, "Min samples before a location rate is shown", minval=5)
+showLbl = input.string("off", "Written on every bar", options=["off", "turn%", "O·M·C", "both"])
+lblSz   = input.string("normal", "Text size", options=["small", "normal", "large"])
+lblSize = lblSz == "small" ? size.small : lblSz == "large" ? size.large : size.normal
+
+// ── intrabar O / M / C (regular session) ──────────────────────────────────────────────────────────
+rth = ticker.new(syminfo.prefix, syminfo.ticker, session.regular)
+vv = request.security_lower_tf(rth, itf, volume)
+nv = array.size(vv)
+float oX = na
+float cX = na
+float mX = na
+if nv >= 3
+    vf = array.get(vv, 0)
+    vl = array.get(vv, nv - 1)
+    mid = (array.sum(vv) - vf - vl) / (nv - 2)
+    mm = 0.0
+    for i = 1 to nv - 2
+        mm := math.max(mm, array.get(vv, i))
+    if mid > 0
+        oX := math.round(vf / mid, 2)
+        cX := math.round(vl / mid, 2)
+        mX := math.round(mm / mid, 2)
+dl = na(mX) or na(cX) ? na : math.round(mX - cX, 2)
+dO = na(oX) or na(mX) ? na : math.round(oX - mX, 2)
+
+// C vs its own norm: median C of the previous 60 bars (min 40)
+var float[] cHist = array.new_float()
+float crel = na
+if not na(cX)
+    k = array.size(cHist)
+    if k >= 40
+        crel := cX / array.median(array.slice(cHist, math.max(0, k - 60), k))
+
+// ── self-calibrated thresholds (past N bars only) ────────────────────────────────────────────────
+var float[] aO = array.new_float()
+var float[] aM = array.new_float()
+var float[] aC = array.new_float()
+var float[] aD = array.new_float()
+var float[] aDO = array.new_float()
+ready = array.size(aO) >= 100
+pr(a, p) => array.percentile_nearest_rank(a, p)
+thOblue = ready ? pr(aO, 93.7) : na
+thMblue = ready ? pr(aM, 56.0) : na
+thCfb   = ready ? pr(aC, 31.6) : na
+thD     = ready ? pr(aD, 6.2) : na
+thDO    = ready ? pr(aDO, 11.8) : na
+thOlime = ready ? pr(aO, 83.3) : na
+thMsky  = ready ? pr(aM, 65.3) : na
+thCamb  = ready ? pr(aC, 45.5) : na
+
+// zone: 0 🟦 · 1 🟧 · 2 🟪 · 3 none · -1 unknown
+int zone = -1
+if ready and not na(cX) and not na(mX) and not na(oX)
+    light = not na(crel) ? crel < 0.8 : cX < thCfb
+    blue = oX >= thOblue and mX >= thMblue and light
+    inD = math.abs(dl) <= thD
+    inDO = math.abs(dO) <= thDO
+    zone := blue ? 0 : inD and inDO ? 1 : inD ? 2 : 3
+
+// update the calibration windows AFTER this bar was classified (past-only thresholds)
+if barstate.isconfirmed and not na(cX) and not na(mX) and not na(oX)
+    array.push(cHist, cX)
+    array.push(aO, oX)
+    array.push(aM, mX)
+    array.push(aC, cX)
+    array.push(aD, math.abs(dl))
+    array.push(aDO, math.abs(dO))
+    if array.size(aO) > N
+        array.shift(aO)
+        array.shift(aM)
+        array.shift(aC)
+        array.shift(aD)
+        array.shift(aDO)
+
+// ── location (same cells as the app: 20-bar range quintile × new 10-bar low × new 10-bar high) ─────
+hi20 = ta.highest(high, 20)
+lo20 = ta.lowest(low, 20)
+pos = hi20 > lo20 ? (close - lo20) / (hi20 - lo20) : na
+nl = low <= ta.lowest(low, 10) ? 1 : 0
+nh = high >= ta.highest(high, 10) ? 1 : 0
+pq = na(pos) ? -1 : pos < 0.1795 ? 0 : pos < 0.3961 ? 1 : pos < 0.6321 ? 2 : pos < 0.8365 ? 3 : 4
+st = pq < 0 ? -1 : pq * 4 + nl * 2 + nh
+
+// ── online turn statistics: the bar 3 back is now known to be a 3-bar pivot or not ──────────────────
+var float[] locN = array.new_float(20, 0)
+var float[] locY = array.new_float(20, 0)
+var float[] celN = array.new_float(80, 0)
+var float[] celY = array.new_float(80, 0)
+piv3 = (high[3] == ta.highest(high, 7)) or (low[3] == ta.lowest(low, 7))
+if barstate.isconfirmed and bar_index >= 6 and nz(st[3], -1) >= 0
+    s3 = st[3]
+    y = piv3 ? 1.0 : 0.0
+    array.set(locN, s3, array.get(locN, s3) + 1)
+    array.set(locY, s3, array.get(locY, s3) + y)
+    z3 = nz(zone[3], -1)
+    if z3 >= 0
+        c3 = s3 * 4 + z3
+        array.set(celN, c3, array.get(celN, c3) + 1)
+        array.set(celY, c3, array.get(celY, c3) + y)
+
+float base = na
+float turn = na
+float cellN = na
+if st >= 0 and array.get(locN, st) >= minN
+    base := array.get(locY, st) / array.get(locN, st)
+    if zone >= 0
+        ci = st * 4 + zone
+        cellN := array.get(celN, ci)
+        turn := (array.get(celY, ci) + K * base) / (cellN + K)
+turnPct = na(turn) ? na : math.round(turn * 100)
+
+// ── display ──────────────────────────────────────────────────────────────────────────────────────
+zcol = zone == 0 ? color.new(#2563eb, 70) : zone == 1 ? color.new(#f97316, 70) : zone == 2 ? color.new(#c026d3, 70) : na
+bgcolor(zcol, title="zone 🟦🟧🟪")
+tcol = turnPct >= 40 ? color.new(#fb923c, 0) : turnPct >= 30 ? color.new(#fbbf24, 0) : turnPct >= 20 ? color.new(#e5e7eb, 20) : color.new(#6b7280, 30)
+plot(turnPct, "🔄 turn%", tcol, 2)
+plot(na(base) ? na : math.round(base * 100), "location rate %", color.new(#38bdf8, 40), 1)
+hline(40, "40", color.new(#fb923c, 60), hline.style_dotted)
+hline(20, "20", color.new(#6b7280, 70), hline.style_dotted)
+plot(oX, "O", display=display.data_window)
+plot(mX, "M", display=display.data_window)
+plot(cX, "C", display=display.data_window)
+plot(dl, "Δ = M − C", display=display.data_window)
+plot(dO, "ΔO = O − M", display=display.data_window)
+plot(crel, "C ÷ own norm", display=display.data_window)
+plot(cellN, "turn% samples (cell)", display=display.data_window)
+
+if showLbl != "off" and not na(cX)
+    oC = not na(thOlime) and oX > thOlime ? "▲" : ""
+    mC = not na(thMsky) and mX > thMsky ? "▲" : ""
+    cC = (not na(crel) ? crel > 1.3 : (not na(thCamb) and cX > thCamb)) ? "▲" : ""
+    txtO = "O " + str.tostring(oX, "#.##") + oC + "\nM " + str.tostring(mX, "#.##") + mC + "\nC " + str.tostring(cX, "#.##") + cC
+    txtT = na(turnPct) ? "" : str.tostring(turnPct) + "%"
+    txt = showLbl == "turn%" ? txtT : showLbl == "O·M·C" ? txtO : txtT + "\n" + txtO
+    if txt != ""
+        label.new(bar_index, na(turnPct) ? 0 : turnPct, txt, style=label.style_label_down, color=color(na),
+                  textcolor=zone == 0 ? #60a5fa : zone == 1 ? #fb923c : zone == 2 ? #e879f9 : tcol, size=lblSize)
+
+var table tb = table.new(position.top_right, 2, 7, bgcolor=color.new(#030712, 15), border_width=1)
+if barstate.islast
+    zname = zone == 0 ? "🟦" : zone == 1 ? "🟧" : zone == 2 ? "🟪" : zone == 3 ? "—" : "calibrating"
+    table.cell(tb, 0, 0, "O · M · C", text_color=#9ca3af, text_size=size.small)
+    table.cell(tb, 1, 0, na(cX) ? "—" : str.tostring(oX, "#.##") + " · " + str.tostring(mX, "#.##") + " · " + str.tostring(cX, "#.##"), text_color=#e5e7eb, text_size=size.small)
+    table.cell(tb, 0, 1, "Δ · ΔO", text_color=#9ca3af, text_size=size.small)
+    table.cell(tb, 1, 1, na(dl) ? "—" : str.tostring(dl, "#.##") + " · " + str.tostring(dO, "#.##"), text_color=#e5e7eb, text_size=size.small)
+    table.cell(tb, 0, 2, "zone", text_color=#9ca3af, text_size=size.small)
+    table.cell(tb, 1, 2, zname, text_color=#e5e7eb, text_size=size.small)
+    table.cell(tb, 0, 3, "🔄 turn%", text_color=tcol, text_size=size.small)
+    table.cell(tb, 1, 3, na(turnPct) ? "—" : str.tostring(turnPct) + "%", text_color=tcol, text_size=size.small)
+    table.cell(tb, 0, 4, "location rate", text_color=#38bdf8, text_size=size.small)
+    table.cell(tb, 1, 4, na(base) ? "—" : str.tostring(math.round(base * 100)) + "%", text_color=#38bdf8, text_size=size.small)
+    table.cell(tb, 0, 5, "samples (cell · location)", text_color=#9ca3af, text_size=size.small)
+    table.cell(tb, 1, 5, (na(cellN) ? "—" : str.tostring(cellN, "#")) + " · " + (st >= 0 ? str.tostring(array.get(locN, st), "#") : "—"), text_color=#9ca3af, text_size=size.small)
+    table.cell(tb, 0, 6, "exploratory · own-chart stats · no direction", text_color=#6b7280, text_size=size.tiny)
