@@ -105,18 +105,53 @@ def latest_location_map() -> dict:
     con = duckdb.connect(ANALYTICS_DB, read_only=True)
     try:
         df = con.execute(f"""
-            WITH r AS (SELECT ticker, date, high, low, close,
+            WITH r AS (SELECT ticker, date, open, high, low, close, atr_14, rsi_14, coalesce(rsi2_state, '') rsi2, cci_20,
                               row_number() OVER (PARTITION BY ticker, date ORDER BY {UNIVERSE_PRIORITY_SQL}) rn
                        FROM bars WHERE universe <> 'index' AND date >= current_date - INTERVAL 60 DAY),
             q AS (SELECT *, row_number() OVER (PARTITION BY ticker ORDER BY date DESC) rk FROM r WHERE rn = 1)
-            SELECT ticker, CAST(date AS VARCHAR) d, high, low, close FROM q WHERE rk <= 25 ORDER BY ticker, date""").fetchdf()
+            SELECT ticker, CAST(date AS VARCHAR) d, open, high, low, close, atr_14, rsi_14, rsi2, cci_20
+            FROM q WHERE rk <= 25 ORDER BY ticker, date""").fetchdf()
     finally:
         con.close()
     m = {}
     for t, g in df.groupby("ticker", sort=False):
         st = tp.location_codes(g.high.to_numpy(), g.low.to_numpy(), g.close.to_numpy())
-        m[str(t).upper()] = (str(g.d.iloc[-1])[:10], int(st[-1]))
+        x = g.iloc[-1]
+        bar = {"o": x.open, "h": x.high, "l": x.low, "c": x.close, "pc": g.close.iloc[-2] if len(g) > 1 else None,
+               "atr": x.atr_14, "rsi": x.rsi_14, "rsi2": x.rsi2, "cci": x.cci_20}
+        m[str(t).upper()] = (str(g.d.iloc[-1])[:10], int(st[-1]), bar)
     _LOC.update(key=key, map=m)
+    return m
+
+
+_MTF: dict = {"key": None, "map": {}}
+
+
+def latest_intraday_map() -> dict:
+    """{(TICKER, 'YYYY-MM-DD'): {rsi_last_1h, green_last_1h, rsi_min_1h, rev_1h, rsi_last_4h, …}} for the
+    last few sessions of the 1H / 4H DBs — TURN%+ F5 inputs (turn_pct.INTRADAY_DAY_SQL), cached on mtime."""
+    import duckdb
+    import turn_pct as tp
+    from studio.db import tf_db_path
+    paths = {tf: tf_db_path(tf) for tf in ("1h", "4h")}
+    try:
+        key = tuple(os.path.getmtime(p) for p in paths.values())
+    except OSError:
+        return {}
+    if _MTF["key"] == key:
+        return _MTF["map"]
+    m: dict = {}
+    for tf, p in paths.items():
+        con = duckdb.connect(p, read_only=True)
+        try:
+            df = con.execute(tp.INTRADAY_DAY_SQL.format(where="date >= current_date - INTERVAL 20 DAY")).fetchdf()
+        finally:
+            con.close()
+        for r in df.itertuples(index=False):
+            e = m.setdefault((str(r.ticker).upper(), r.d[:10]), {})
+            e.update({f"rsi_last_{tf}": r.rsi_last, f"green_last_{tf}": r.green_last,
+                      f"rsi_min_{tf}": r.rsi_min, f"rev_{tf}": r.rev})
+    _MTF.update(key=key, map=m)
     return m
 
 
@@ -155,6 +190,20 @@ def attach(results: list) -> list:
             pct, base, mult = tp.turn_pct(np.array([lc[1]]), st)
             if pct[0] == pct[0]:
                 r["turn_pct"], r["turn_base"], r["turn_x"] = int(pct[0]), int(base[0]), float(mult[0])
+                # 🔄+ TURN%+ (TURN_BOOST_V1) — + bar anatomy, RSI/CCI and the 1H/4H state of the same session
+                try:
+                    bar = lc[2]; mt = latest_intraday_map().get((t, v["date"]), {})
+                    g = lambda k: mt.get(k)
+                    F = tp.plus_features([bar["o"]], [bar["h"]], [bar["l"]], [bar["c"]], [bar["pc"]], [bar["atr"]],
+                                         [bar["rsi"]], [bar["rsi2"] or ""], [bar["cci"]], [g("rsi_last_1h")],
+                                         [g("rsi_last_4h")], [g("rsi_min_1h")], [g("rev_1h")], [g("rev_4h")],
+                                         [g("green_last_1h")])
+                    p0, _ = tp.turn_p(np.array([lc[1]]), st)
+                    pp, px = tp.turn_plus(np.array([lc[1]]), p0, F)
+                    if pp[0] == pp[0]:
+                        r["turn_plus"], r["turn_plus_x"] = int(pp[0]), float(px[0])
+                except Exception:
+                    log.debug("turn_plus attach skipped", exc_info=True)
     except Exception:
         log.debug("turn_pct attach skipped", exc_info=True)
     return results

@@ -68,17 +68,111 @@ def location_codes(high, low, close) -> np.ndarray:
     return np.where(np.isfinite(pos), st, -1)
 
 
-def turn_pct(st: np.ndarray, state: np.ndarray):
-    """→ (pct 0-100 or NaN, location base pct, 15m multiplier)."""
+def turn_p(st, state):
+    """→ (p, location base p), both 0..1 and unrounded; NaN where there is no location or 15m state."""
     M = model(); loc, cells = M["loc"], M["cells"]
-    pct = np.full(len(st), np.nan); base = np.full(len(st), np.nan)
+    p = np.full(len(st), np.nan); base = np.full(len(st), np.nan)
     for i, (s, z) in enumerate(zip(st, state)):
         if s < 0 or not z:
             continue
         b = loc.get(str(int(s)))
         if b is None:
             continue
-        p = cells.get(f"{int(s)}#{z}", b)
-        pct[i] = p * 100; base[i] = b * 100
+        p[i] = cells.get(f"{int(s)}#{z}", b); base[i] = b
+    return p, base
+
+
+def turn_pct(st: np.ndarray, state: np.ndarray):
+    """→ (pct 0-100 or NaN, location base pct, 15m multiplier)."""
+    p, b = turn_p(st, state)
+    pct = p * 100; base = b * 100
     mult = np.where(base > 0, pct / base, np.nan)
     return np.round(pct, 0), np.round(base, 0), np.round(mult, 2)
+
+
+# ═══ 🔄+ TURN%+ (TURN_BOOST_V1, spec 68c6cd3b, 2026-10-11) ═══════════════════════════════════════════
+# TURN% plus three families that passed out of sample (fit 2021-08..2023-12, scored 2024-01..2026-09):
+#   bar anatomy (close position in the range, range/ATR, gap, wicks, colour)   — most of the gain
+#   RSI14 / RSI2 state / CCI20,   and the 1H / 4H state at the daily close.
+# Each family category is crossed with the location side (new 10-day high / low / both / neither),
+# because a weak close means a top on a new-high bar and a bottom never does.
+# VERIFY: Brier −0.0118 vs TURN% (CI > 0 in 2024, 2025, 2026 and $21-89), calibration ≤ 0.8 pp,
+# top decile 58.7 % against TURN%'s 46.9 %. Still a TURN chance, never a direction.
+# Shipped coefficients: same design refitted on 2021-08..2026-09 (data/turn_plus_model.json).
+_PLUS: list = [None]
+PLUS_FEATS = ["a_clv", "a_rng", "a_gap", "a_green", "a_uw", "a_lw", "o_rsi", "o_rsi2", "o_cci",
+              "m_rsi1h", "m_rsi4h", "m_min1h30", "m_rev1h", "m_rev4h", "m_green1h"]
+_RSI_BINS = [30, 40, 50, 60, 70]
+
+# 1H / 4H state of one session, evaluated at that session's close. {where} filters the bar rows (ticker,
+# date range — start ≥ 10 days before the first session wanted, so the 5-bar REV window is warm).
+INTRADAY_DAY_SQL = """WITH r AS (SELECT ticker, date, close, open, rsi_14,
+      MIN(rsi_14) OVER w5 m5, LAG(close) OVER w cp, LAG(rsi_14) OVER w rp
+      FROM bars WHERE {where} WINDOW w AS (PARTITION BY ticker ORDER BY date),
+                       w5 AS (PARTITION BY ticker ORDER BY date ROWS BETWEEN 5 PRECEDING AND 1 PRECEDING))
+    SELECT ticker, CAST(CAST(date AS DATE) AS VARCHAR) d,
+      arg_max(rsi_14, date) rsi_last, arg_max(CAST(close > open AS INT), date) green_last,
+      min(rsi_14) rsi_min,
+      max(CAST(close >= 5 AND m5 < 38 AND rsi_14 BETWEEN 30 AND 55 AND close > cp AND rsi_14 > rp AS INT)) rev
+    FROM r GROUP BY 1, 2"""
+
+
+def plus_model() -> dict:
+    if _PLUS[0] is None:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "turn_plus_model.json")) as f:
+            _PLUS[0] = json.load(f)
+    return _PLUS[0]
+
+
+def _num(x):
+    return pd.to_numeric(pd.Series(x), errors="coerce").reset_index(drop=True).astype(float)
+
+
+def plus_features(o, h, l, c, pc, atr, rsi, rsi2, cci, rsi1h, rsi4h, rmin1h, rev1h, rev4h, green1h) -> pd.DataFrame:
+    """Category codes exactly as TURN_BOOST_V1 built them (research features.py). Every argument is one
+    value per bar; pc = previous daily close; missing = NaN / None."""
+    o, h, l, c, pc, atr, rsi, cci = (_num(v) for v in (o, h, l, c, pc, atr, rsi, cci))
+    rng = (h - l).replace(0, np.nan)
+    F = pd.DataFrame(index=o.index)
+    F["a_clv"] = np.digitize(((c - l) / rng).fillna(0.5), [.2, .4, .6, .8])
+    F["a_rng"] = np.where(atr > 0, np.digitize((rng.fillna(0) / atr).fillna(0), [0.7, 1.2, 2]), -1)
+    F["a_gap"] = np.where((atr > 0) & pc.notna(), np.digitize(((o - pc) / atr).fillna(0), [-1, -0.3, 0.3, 1]), -1)
+    F["a_green"] = (c > o).astype(int)
+    F["a_uw"] = np.digitize(((h - np.maximum(o, c)) / rng).fillna(0), [.15, .4])
+    F["a_lw"] = np.digitize(((np.minimum(o, c) - l) / rng).fillna(0), [.15, .4])
+    F["o_rsi"] = np.where(rsi.notna(), np.digitize(rsi.fillna(50), _RSI_BINS), -1)
+    F["o_rsi2"] = [str(v) if isinstance(v, str) and v else "NA" for v in rsi2]
+    F["o_cci"] = np.where(cci.notna(), np.digitize(cci.fillna(0), [-200, -100, 100, 200]), -1)
+    r1, r4, mn = _num(rsi1h), _num(rsi4h), _num(rmin1h)
+    F["m_rsi1h"] = np.where(r1.notna(), np.digitize(r1.fillna(50), _RSI_BINS), -1)
+    F["m_rsi4h"] = np.where(r4.notna(), np.digitize(r4.fillna(50), _RSI_BINS), -1)
+    F["m_min1h30"] = np.where(mn.notna(), (mn < 30).astype(int), -1)
+    F["m_rev1h"] = _num(rev1h).fillna(-1).astype(int)
+    F["m_rev4h"] = _num(rev4h).fillna(-1).astype(int)
+    F["m_green1h"] = _num(green1h).fillna(-1).astype(int)
+    return F
+
+
+def plus_keys(F: pd.DataFrame, side) -> dict:
+    """{feature: array of 'value@side'} — the coefficient keys of the logistic layer."""
+    sd = np.asarray(side).astype(int).astype(str)
+    return {f: np.char.add(np.char.add(F[f].astype(str).to_numpy().astype(str), "@"), sd) for f in PLUS_FEATS}
+
+
+def turn_plus(st, p0, F: pd.DataFrame):
+    """→ (TURN%+ 0-100 rounded, ×multiplier over TURN%). st = location code, p0 = turn_p() (0..1)."""
+    M = plus_model()
+    st = np.asarray(st, float); p0 = np.asarray(p0, float)
+    ok = (st >= 0) & np.isfinite(p0)
+    sti = np.where(ok, st, 0).astype(int)
+    side, pq = sti % 4, sti // 4
+    q = np.clip(p0, 1e-4, 1 - 1e-4)
+    z = M["intercept"] + M["lp0"] * np.log(q / (1 - q))
+    z = z + np.array([M["side"].get(str(s), 0.0) for s in side]) + np.array([M["pq"].get(str(s), 0.0) for s in pq])
+    for f, keys in plus_keys(F, side).items():
+        cf = M["cells"].get(f, {})
+        z = z + np.array([cf.get(k, 0.0) for k in keys])
+    p = 1 / (1 + np.exp(-z))
+    pct = np.where(ok, np.round(p * 100, 0), np.nan)
+    mult = np.where(ok & (p0 > 0), np.round(p / p0, 2), np.nan)
+    return pct, mult

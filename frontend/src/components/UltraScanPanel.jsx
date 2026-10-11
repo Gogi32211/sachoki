@@ -628,6 +628,9 @@ export const SIG_GROUPS = [
   // 🔄 TURN% (TURN_PCT_V1) — chance the latest bar is a 3-bar pivot (high OR low); never a direction
   { key: '_turn30', label: '🔄 ≥30%', cls: 'text-amber-300 font-semibold', noV4: true, custom: r => (r.turn_pct ?? -1) >= 30 },
   { key: '_turn40', label: '🔄 ≥40%', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => (r.turn_pct ?? -1) >= 40 },
+  // 🔄+ TURN%+ (TURN_BOOST_V1) — TURN% + bar anatomy + RSI/CCI + 1H/4H; still never a direction
+  { key: '_turnp35', label: '🔄+ ≥35%', cls: 'text-amber-300 font-semibold', noV4: true, custom: r => (r.turn_plus ?? -1) >= 35 },
+  { key: '_turnp50', label: '🔄+ ≥50%', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => (r.turn_plus ?? -1) >= 50 },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.
@@ -1525,7 +1528,7 @@ const KEEP_ALWAYS = new Set([
   'tz_wlnbb_l_signal','tz_wlnbb_full_suffix',
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
-  'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','turn_pct','turn_base','turn_x',
+  'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
   'ema20','ema50','ema89','ema200',
   'sector',
   // ULTRA / Beta / Bull scores — non-1 numeric values that the slimmer would
@@ -2611,7 +2614,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rsi', 'cci', 'last_price', 'change_pct',
       // RT% (today's real-time regular-session move) + PM% — from Massive snapshot
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
-      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'turn_pct', 'turn_base', 'turn_x',
+      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
       'sector', 'data_source',

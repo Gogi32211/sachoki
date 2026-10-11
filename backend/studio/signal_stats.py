@@ -890,7 +890,7 @@ def query_exact_sequence(
 
     strict = {**{"line1": True, "line2": True, "line3": False,
                  "line4": False, "line5": False, "line6": False, "line7": False,
-                 "line8": False, "line9": False, "line10": False},
+                 "line8": False, "line9": False, "line10": False, "line11": False},
               **(strictness or {})}
     pivot_lr = 3 if pivot_lr not in (3, 5) else pivot_lr
     P = str(pivot_lr)
@@ -953,6 +953,7 @@ def query_exact_sequence(
             "ema":       _wild((b.get("ema") or "").strip().upper()),   # line8 = EMA-cross P/D code (P2..P89/D2..D89, P*/D*/*)
             "rsi_rng":   _parse_range(b.get("rsi") or ""),              # line9 = rsi_14 numeric range (lo, hi)
             "turn_rng":  _parse_range(b.get("turn") or ""),             # line10 = 🔄 TURN% numeric range (lo, hi)
+            "turnp_rng": _parse_range(b.get("turnp") or ""),            # line11 = 🔄+ TURN%+ numeric range (lo, hi)
         })
 
     _own_conn = conn is None
@@ -994,10 +995,10 @@ def query_exact_sequence(
         _tp_path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
                                  "data", "turn_pct.parquet")
         if tf == "1d" and _os.path.exists(_tp_path):
-            base_cte = (f"SELECT b0.*, tp.turn_pct FROM ({base_cte}) b0 LEFT JOIN read_parquet('{_tp_path}') tp "
+            base_cte = (f"SELECT b0.*, tp.turn_pct, tp.turn_plus FROM ({base_cte}) b0 LEFT JOIN read_parquet('{_tp_path}') tp "
                         f"ON tp.ticker = b0.ticker AND tp.date = CAST(b0.date AS DATE)")
         else:
-            base_cte = f"SELECT *, CAST(NULL AS SMALLINT) AS turn_pct FROM ({base_cte}) b0"
+            base_cte = f"SELECT *, CAST(NULL AS SMALLINT) AS turn_pct, CAST(NULL AS SMALLINT) AS turn_plus FROM ({base_cte}) b0"
 
         # ── Build LAG SELECT clause ─────────────────────────────────────────
         # current bar = lag 0, oldest = lag n-1
@@ -1011,11 +1012,11 @@ def query_exact_sequence(
         for lag in range(n):
             base_cols = ["t_sig", "z_sig", "l_sig", "composite_full_suffix",
                          "bar_body_wick", "bar_gap_range", "bar_line5", "vol_bucket",
-                         "ema_code", "rsi_14", "turn_pct"]
+                         "ema_code", "rsi_14", "turn_pct", "turn_plus"]
             short_map = {"t_sig":"t","z_sig":"z","l_sig":"lsig",
                          "composite_full_suffix":"s","bar_body_wick":"bw",
                          "bar_gap_range":"gr","bar_line5":"l5","vol_bucket":"vb",
-                         "ema_code":"em","rsi_14":"rsi","turn_pct":"tp"}
+                         "ema_code":"em","rsi_14":"rsi","turn_pct":"tp","turn_plus":"tq"}
             for col in base_cols:
                 short = short_map[col]
                 if lag == 0:
@@ -1113,6 +1114,13 @@ def query_exact_sequence(
                     conds.append(f"tp_{lag} >= {_lo}")
                 if _hi is not None:
                     conds.append(f"tp_{lag} <= {_hi}")
+            # line11 = 🔄+ TURN%+ numeric range (TURN_BOOST_V1, same store)
+            if strict.get("line11"):
+                _lo, _hi = p["turnp_rng"]
+                if _lo is not None:
+                    conds.append(f"tq_{lag} >= {_lo}")
+                if _hi is not None:
+                    conds.append(f"tq_{lag} <= {_hi}")
 
         # ── price band on the current (entry) bar — validated floats, injection-safe ──
         try:
@@ -1312,6 +1320,9 @@ def query_exact_sequence(
             _lo, _hi = p.get("turn_rng", (None, None))
             if _lo is not None or _hi is not None:
                 parts.append(f"🔄{_lo if _lo is not None else ''}-{_hi if _hi is not None else ''}%")
+            _lo, _hi = p.get("turnp_rng", (None, None))
+            if _lo is not None or _hi is not None:
+                parts.append(f"🔄+{_lo if _lo is not None else ''}-{_hi if _hi is not None else ''}%")
             return " / ".join(parts)
         seq_label = "  ➜  ".join(_bar_label(p) for p in parsed)
 

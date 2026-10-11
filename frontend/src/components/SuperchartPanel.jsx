@@ -2227,7 +2227,7 @@ export default function SuperchartPanel({
       'NO_VOL_EVENT',
       // 💥15m cell (2026-10-10; digit colours O>3 lime · C>1.3× own norm amber (C>5 without a norm) · M>3.3 sky, user): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
       'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
-      'TURN_PCT','TURN_BASE','TURN_X',
+      'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
       // accumulates in these exports. DIV_BUY/DIV_DEEP = the validated long tiers
       // (+2.58 / +3.34, 5/5yr); DIV_TOP = the suppressor (−2.94/pf0.85, "do not open a
@@ -2515,7 +2515,7 @@ export default function SuperchartPanel({
       ...forecastCsvCells(b.close > 0 ? _atrArr[_bi] / b.close : 0),
       b.no_vol_event ? 1 : 0,
       ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
-      b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '',
+      b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
       b.div_top ? 1 : 0,
@@ -2826,6 +2826,28 @@ export default function SuperchartPanel({
                           <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
                               title={v == null ? '' : `🔄 TURN ${v}% — location base ${b.turn_base}% · 15m ×${b.turn_x}\nchance this bar is a 3-bar pivot (high OR low) — no direction`}>
+                            {v == null ? '' : `${v}%`}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
+                  /* 🔄+ TURN%+ (TURN_BOOST_V1, 2026-10-11): TURN% + bar anatomy (close position in the range, range/ATR,
+                     gap, wicks) + RSI/CCI + the 1H/4H state at the close, each crossed with the new-high/new-low side.
+                     Same backend/turn_pct.py. Out of sample: top decile 58.7 % vs TURN%'s 46.9 %. Never a direction. */
+                  add('turnplus', '🔄+ TURN%+', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="🔄+ TURN%+ — the same turn chance as 🔄, sharpened by the bar itself: where it closed in its range (a new high closing weak = top, a new low closing strong = bottom), its size vs ATR, gap and wicks, plus RSI/CCI and the 1H/4H state at the close. Validated 2024-26: calibrated within ~1 pp, top decile turned 58.7 % (🔄: 46.9 %), bottom decile 3.8 %. ×N in the tooltip = what these add over 🔄. It never says which way.">🔄+</td>
+                      {bars.map((b, i) => {
+                        const v = b.turn_plus
+                        const cls = v == null ? '' : v >= 50 ? 'text-orange-300 font-bold' : v >= 35 ? 'text-amber-300 font-semibold'
+                                  : v >= 20 ? 'text-md-on-surface' : 'text-md-on-surface-var/60'
+                        return (
+                          <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
+                              title={v == null ? '' : `🔄+ TURN ${v}% — 🔄 ${b.turn_pct ?? '–'}% × bar/RSI/1H ×${b.turn_plus_x}\n(location ${b.turn_base}% · 15m ×${b.turn_x})\nchance this bar is a 3-bar pivot (high OR low) — no direction`}>
                             {v == null ? '' : `${v}%`}
                           </td>
                         )

@@ -5998,6 +5998,34 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     for _b, _p, _bs, _mu in zip(result, _pct, _base, _mult):
                         if _p == _p:
                             _b["turn_pct"] = int(_p); _b["turn_base"] = int(_bs); _b["turn_x"] = float(_mu)
+                    # 🔄+ TURN%+ (TURN_BOOST_V1): TURN% + bar anatomy + RSI/CCI + 1H/4H state, same module.
+                    # Inputs read from the same DB rows the nightly store reads, never from the display bars.
+                    _p0, _ = _tp.turn_p(_st, _tp.state_codes(_o, _c, _m, _cr, _cp))
+                    import pandas as _pdt
+                    from studio.paths import ANALYTICS_DB as _ADB
+                    from studio.db import UNIVERSE_PRIORITY_SQL as _UPS
+                    _ca = _dkv.connect(_ADB, read_only=True)
+                    _dd = _ca.execute(f"""SELECT CAST(date AS VARCHAR)[:10] d, open, high, low, close, atr_14, rsi_14,
+                            coalesce(rsi2_state, '') rsi2, cci_20 FROM bars WHERE ticker = ? AND universe <> 'index'
+                            QUALIFY row_number() OVER (PARTITION BY date ORDER BY {_UPS}) = 1 ORDER BY date""",
+                                      [ticker.upper()]).fetchdf()
+                    _ca.close()
+                    _dd["pc"] = _dd.close.shift(1)
+                    for _tfi in ("1h", "4h"):
+                        _ci = _dkv.connect(_tfp(_tfi), read_only=True)
+                        _ii = _ci.execute(_tp.INTRADAY_DAY_SQL.format(where="ticker = ?"), [ticker.upper()]).fetchdf()
+                        _ci.close()
+                        _dd = _dd.merge(_ii.drop(columns=["ticker"]).rename(columns=lambda k: k if k == "d" else f"{k}_{_tfi}"),
+                                        on="d", how="left")
+                    _dd = _pdt.DataFrame({"d": _ds}).merge(_dd, on="d", how="left")
+                    _F = _tp.plus_features(_dd.open, _dd.high, _dd.low, _dd.close, _dd.pc, _dd.atr_14, _dd.rsi_14,
+                                           _dd.rsi2.fillna(""), _dd.cci_20, _dd.rsi_last_1h, _dd.rsi_last_4h,
+                                           _dd.rsi_min_1h, _dd.rev_1h, _dd.rev_4h, _dd.green_last_1h)
+                    _pp, _px = _tp.turn_plus(_st, _p0, _F)
+                    _have = _dd.close.notna().to_numpy()
+                    for _b, _v, _vx, _h in zip(result, _pp, _px, _have):
+                        if _v == _v and _h:
+                            _b["turn_plus"] = int(_v); _b["turn_plus_x"] = float(_vx)
                 except Exception:
                     log.debug("turn_pct skipped", exc_info=True)
             except Exception:
