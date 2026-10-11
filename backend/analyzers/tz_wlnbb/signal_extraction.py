@@ -410,7 +410,9 @@ def compute_prebreak_signals(df: pd.DataFrame, cfg: dict = None) -> pd.DataFrame
         is_pivot |= df["is_pivot_high"].astype(bool).values
     if "is_pivot_low" in df.columns:
         is_pivot |= df["is_pivot_low"].astype(bool).values
-    df["pb_pp_rtv"] = (is_pivot & near_ema20)
+    # LOOKAHEAD FIX (2026-10-11): the 3-3 pivot is only known 3 bars later — emit there (see
+    # studio/enricher._compute_prebreak_extra).
+    df["pb_pp_rtv"] = pd.Series(is_pivot & near_ema20, index=df.index).shift(3, fill_value=False).values
 
     # ── pb_fly_cd_c: lowest of 8 bars 3 bars ago + close > EMA9 + bull bar ──
     ema9 = df["close"].ewm(span=9, adjust=False).mean()

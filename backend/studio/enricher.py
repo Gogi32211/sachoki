@@ -582,14 +582,21 @@ def _compute_prebreak_extra(df: pd.DataFrame) -> pd.DataFrame:
     is_bull   = (close > openp).values
     breakout  = (close > high.shift(1)).fillna(False).values
 
-    # pb_pp_rtv — Williams pivot near EMA20
+    # pb_pp_rtv — Williams pivot near EMA20, emitted on the bar that CONFIRMS the pivot.
+    # LOOKAHEAD FIX (2026-10-11): a 3-3 Williams pivot needs the 3 bars AFTER it, so marking the
+    # pivot bar itself used t+1..t+3 — every historical PP+RTV was a pivot by construction (100 %),
+    # and anything built on it (edge ppr×NS, 85 CONF cells, the PreBreak +10) saw the future.
+    # The signal now fires 3 bars later, when the pivot is known: pivot at t-3 that sat within
+    # 1.5 % of EMA20 at t-3. Same events, live-safe timing.
     ema20 = close.ewm(span=20, adjust=False).mean()
     near20 = ((close - ema20).abs() / close.replace(0, np.nan) < 0.015).fillna(False).values
     piv = np.zeros(n, dtype=bool)
     for c in ("is_pivot_high_3", "is_pivot_low_3"):
         if c in df.columns:
             piv |= df[c].fillna(0).astype(bool).values
-    df["pb_pp_rtv"] = (piv & near20).astype("int8")
+    PP_RTV_CONFIRM_LAG = 3
+    df["pb_pp_rtv"] = (pd.Series(piv & near20, index=df.index)
+                       .shift(PP_RTV_CONFIRM_LAG, fill_value=False).astype("int8"))
 
     # pb_fly_cd_c — FLY-CD confirmed
     ema9 = close.ewm(span=9, adjust=False).mean()
