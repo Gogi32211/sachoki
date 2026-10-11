@@ -5962,11 +5962,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 # previous 60 15m sessions (min 40, today excluded). Relative C ranked pivots better than
                 # absolute C (×1.34 vs ×1.25, 5/5 yrs); O and M stay absolute (relative was equal / worse).
                 _crel = {}
+                _crel_raw = {}
                 try:
                     import pandas as _pdv
                     _cs = _pdv.Series({r[0][:10]: r[2] for r in _rows if r[2] is not None}).sort_index().astype(float)
                     _cm = _cs.shift(1).rolling(60, min_periods=40).median()
                     _crel = {d: round(float(v), 2) for d, v in (_cs / _cm).items() if v == v and _cm[d] > 0}
+                    _crel_raw = {d: float(v) for d, v in (_cs / _cm).items() if v == v and _cm[d] > 0}  # TURN% buckets need it unrounded
                 except Exception:
                     log.debug("vol15 C-norm skipped", exc_info=True)
                 for _b in result:
@@ -5978,6 +5980,26 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     # counterpart of close_x, same denominator
                     _b["vol_open_x"] = _r1(_x[3]) if _x else None
                     _b["vol_close_rel"] = _crel.get(str(_b.get("date"))[:10])
+                # 🔄 TURN% (TURN_PCT_V1, 2026-10-11): chance the bar is a 3-bar pivot (high or low),
+                # location × 15m state — turn_pct.py is the single implementation for every surface.
+                try:
+                    import numpy as _npt
+                    import turn_pct as _tp
+                    _rs = sorted(_rows, key=lambda r: r[0])
+                    _cprev = {r[0][:10]: (_rs[i - 1][2] if i > 0 else None) for i, r in enumerate(_rs)}
+                    _ds = [str(_b.get("date"))[:10] for _b in result]
+                    _get = lambda d, j: (_vr.get(d) or (None,) * 4)[j]
+                    _f = lambda v: float(v) if v is not None else _npt.nan
+                    _o = [_f(_get(d, 3)) for d in _ds]; _c = [_f(_get(d, 1)) for d in _ds]; _m = [_f(_get(d, 2)) for d in _ds]
+                    _cr = [_f(_crel_raw.get(d)) for d in _ds]; _cp = [_f(_cprev.get(d)) for d in _ds]
+                    _st = _tp.location_codes([_b.get("high") for _b in result], [_b.get("low") for _b in result],
+                                             [_b.get("close") for _b in result])
+                    _pct, _base, _mult = _tp.turn_pct(_st, _tp.state_codes(_o, _c, _m, _cr, _cp))
+                    for _b, _p, _bs, _mu in zip(result, _pct, _base, _mult):
+                        if _p == _p:
+                            _b["turn_pct"] = int(_p); _b["turn_base"] = int(_bs); _b["turn_x"] = float(_mu)
+                except Exception:
+                    log.debug("turn_pct skipped", exc_info=True)
             except Exception:
                 log.debug("vol-event ratio skipped", exc_info=True)
         # 📐 divergence per bar (2026-07-28) — the same edge_replay masks the backtest uses,

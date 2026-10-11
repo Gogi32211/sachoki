@@ -143,6 +143,7 @@ HEADERS = [
     'SIG_D66','SIG_D55','SIG_D89','SIG_D50','SIG_D3','SIG_D2',
     'U_SIG','DN_SIG','U_N','DN_N','UB_EARLY',
     'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
+    'TURN_PCT','TURN_BASE','TURN_X',
     # Delta extras
     'SIG_FLP_UP','SIG_ORG_UP','SIG_DD_UP_RED','SIG_D_UP_RED',
     'SIG_D_DN_GREEN','SIG_DD_DN_GREEN',
@@ -401,6 +402,7 @@ def bar_to_row(ticker: str, b: dict) -> list:
         _s(b, "sig_d50"), _s(b, "sig_d3"),  _s(b, "sig_d2"),
         b.get("u_sig") or "", b.get("dn_sig") or "", b.get("u_n") or "", b.get("dn_n") or "", b.get("ub_early") or "",
         *_vol15_cells(b),
+        b.get("turn_pct", ""), b.get("turn_base", ""), b.get("turn_x", ""),
         # Delta extras
         _s(b, "sig_flp_up"),    _s(b, "sig_org_up"),
         _s(b, "sig_dd_up_red"), _s(b, "sig_d_up_red"),

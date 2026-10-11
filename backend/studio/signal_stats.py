@@ -853,6 +853,7 @@ def query_exact_sequence(
     max_price: float | None = None,     # Lets you restrict matches to a price zone (e.g. $21-89).
     years:  list | None = None,         # ADDITIVE: restrict entry bar to these calendar years
     months: list | None = None,         # ADDITIVE: restrict entry bar to these months (1-12)
+    tf: str = "1d",                     # line10 (🔄 TURN%) exists only for the 1D store
 ) -> dict:
     """
     Exact-match N-bar sequence query with HL/HH outcome statistics.
@@ -889,7 +890,7 @@ def query_exact_sequence(
 
     strict = {**{"line1": True, "line2": True, "line3": False,
                  "line4": False, "line5": False, "line6": False, "line7": False,
-                 "line8": False, "line9": False},
+                 "line8": False, "line9": False, "line10": False},
               **(strictness or {})}
     pivot_lr = 3 if pivot_lr not in (3, 5) else pivot_lr
     P = str(pivot_lr)
@@ -951,6 +952,7 @@ def query_exact_sequence(
             "vol":       _wild((b.get("vol") or "").strip().upper()),   # line7 = volume bucket (W/L/N/B/VB)
             "ema":       _wild((b.get("ema") or "").strip().upper()),   # line8 = EMA-cross P/D code (P2..P89/D2..D89, P*/D*/*)
             "rsi_rng":   _parse_range(b.get("rsi") or ""),              # line9 = rsi_14 numeric range (lo, hi)
+            "turn_rng":  _parse_range(b.get("turn") or ""),             # line10 = 🔄 TURN% numeric range (lo, hi)
         })
 
     _own_conn = conn is None
@@ -986,6 +988,16 @@ def query_exact_sequence(
         base_cte = (f"SELECT *, {ema_case} AS ema_code FROM bars {base_where} "
                     f"QUALIFY ROW_NUMBER() OVER "
                     f"(PARTITION BY ticker, date ORDER BY {UNIVERSE_PRIORITY_SQL}) = 1")
+        # line10 = 🔄 TURN% (TURN_PCT_V1) from the nightly 1D store data/turn_pct.parquet — joined only on
+        # 1D (an intraday bar would otherwise inherit its day's value) and only when the file exists.
+        import os as _os
+        _tp_path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
+                                 "data", "turn_pct.parquet")
+        if tf == "1d" and _os.path.exists(_tp_path):
+            base_cte = (f"SELECT b0.*, tp.turn_pct FROM ({base_cte}) b0 LEFT JOIN read_parquet('{_tp_path}') tp "
+                        f"ON tp.ticker = b0.ticker AND tp.date = CAST(b0.date AS DATE)")
+        else:
+            base_cte = f"SELECT *, CAST(NULL AS SMALLINT) AS turn_pct FROM ({base_cte}) b0"
 
         # ── Build LAG SELECT clause ─────────────────────────────────────────
         # current bar = lag 0, oldest = lag n-1
@@ -999,11 +1011,11 @@ def query_exact_sequence(
         for lag in range(n):
             base_cols = ["t_sig", "z_sig", "l_sig", "composite_full_suffix",
                          "bar_body_wick", "bar_gap_range", "bar_line5", "vol_bucket",
-                         "ema_code", "rsi_14"]
+                         "ema_code", "rsi_14", "turn_pct"]
             short_map = {"t_sig":"t","z_sig":"z","l_sig":"lsig",
                          "composite_full_suffix":"s","bar_body_wick":"bw",
                          "bar_gap_range":"gr","bar_line5":"l5","vol_bucket":"vb",
-                         "ema_code":"em","rsi_14":"rsi"}
+                         "ema_code":"em","rsi_14":"rsi","turn_pct":"tp"}
             for col in base_cols:
                 short = short_map[col]
                 if lag == 0:
@@ -1094,6 +1106,13 @@ def query_exact_sequence(
                     conds.append(f"rsi_{lag} >= {_lo}")
                 if _hi is not None:
                     conds.append(f"rsi_{lag} <= {_hi}")
+            # line10 = 🔄 TURN% numeric range (validated floats)
+            if strict.get("line10"):
+                _lo, _hi = p["turn_rng"]
+                if _lo is not None:
+                    conds.append(f"tp_{lag} >= {_lo}")
+                if _hi is not None:
+                    conds.append(f"tp_{lag} <= {_hi}")
 
         # ── price band on the current (entry) bar — validated floats, injection-safe ──
         try:
@@ -1290,6 +1309,9 @@ def query_exact_sequence(
             _lo, _hi = p.get("rsi_rng", (None, None))
             if _lo is not None or _hi is not None:
                 parts.append(f"RSI{_lo if _lo is not None else ''}-{_hi if _hi is not None else ''}")
+            _lo, _hi = p.get("turn_rng", (None, None))
+            if _lo is not None or _hi is not None:
+                parts.append(f"🔄{_lo if _lo is not None else ''}-{_hi if _hi is not None else ''}%")
             return " / ".join(parts)
         seq_label = "  ➜  ".join(_bar_label(p) for p in parsed)
 

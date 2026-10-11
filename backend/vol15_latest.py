@@ -68,16 +68,56 @@ def latest_vol15_map() -> dict:
                               row_number() OVER (PARTITION BY ticker ORDER BY d DESC) rk FROM g)
                 SELECT ticker, CASE WHEN count(*) >= {NORM_MIN} THEN median(c) END
                 FROM cx WHERE rk BETWEEN 2 AND {NORM_N + 1} GROUP BY ticker""").fetchall())
+            # previous session's C (raw) — the TURN% state needs "C vs yesterday"
+            cprev = dict(con.execute(f"""
+                WITH b AS (SELECT ticker, CAST(date AS DATE) d, date t, volume v FROM bars
+                           WHERE volume > 0 AND date >= current_date - INTERVAL {LOOKBACK_DAYS + 10} DAY),
+                g AS (SELECT ticker, d, count(*) n, sum(v) sv, arg_min(v, t) vf, arg_max(v, t) vl
+                      FROM b GROUP BY ticker, d HAVING count(*) >= 3),
+                cx AS (SELECT ticker, vl / nullif((sv - vf - vl) / (n - 2), 0) c,
+                              row_number() OVER (PARTITION BY ticker ORDER BY d DESC) rk FROM g)
+                SELECT ticker, c FROM cx WHERE rk = 2""").fetchall())
         finally:
             con.close()
         m = {}
         for t, d, o, c, mx in rows:
             nm = norm.get(t)
             m[str(t).upper()] = {"date": d[:10], "o": _r1(o), "c": _r1(c), "m": _r1(mx),
-                                 "crel": round(c / nm, 2) if (c is not None and nm) else None}
+                                 "crel": round(c / nm, 2) if (c is not None and nm) else None,
+                                 "raw": (o, c, mx, (c / nm) if (c is not None and nm) else None, cprev.get(t))}
         _CACHE.update(key=key, map=m)
         log.info("vol15_latest: %d tickers", len(m))
         return m
+
+
+_LOC: dict = {"key": None, "map": {}}
+
+
+def latest_location_map() -> dict:
+    """{TICKER: (date, st)} — TURN% location code for each ticker's latest daily bar (1d DB, cached on mtime)."""
+    import duckdb
+    import turn_pct as tp
+    from studio.paths import ANALYTICS_DB
+    from studio.db import UNIVERSE_PRIORITY_SQL
+    key = os.path.getmtime(ANALYTICS_DB)
+    if _LOC["key"] == key:
+        return _LOC["map"]
+    con = duckdb.connect(ANALYTICS_DB, read_only=True)
+    try:
+        df = con.execute(f"""
+            WITH r AS (SELECT ticker, date, high, low, close,
+                              row_number() OVER (PARTITION BY ticker, date ORDER BY {UNIVERSE_PRIORITY_SQL}) rn
+                       FROM bars WHERE universe <> 'index' AND date >= current_date - INTERVAL 60 DAY),
+            q AS (SELECT *, row_number() OVER (PARTITION BY ticker ORDER BY date DESC) rk FROM r WHERE rn = 1)
+            SELECT ticker, CAST(date AS VARCHAR) d, high, low, close FROM q WHERE rk <= 25 ORDER BY ticker, date""").fetchdf()
+    finally:
+        con.close()
+    m = {}
+    for t, g in df.groupby("ticker", sort=False):
+        st = tp.location_codes(g.high.to_numpy(), g.low.to_numpy(), g.close.to_numpy())
+        m[str(t).upper()] = (str(g.d.iloc[-1])[:10], int(st[-1]))
+    _LOC.update(key=key, map=m)
+    return m
 
 
 def attach(results: list) -> list:
@@ -101,4 +141,20 @@ def attach(results: list) -> list:
         r["vol_open_x"], r["vol_close_x"], r["vol_mid_x"] = v["o"], v["c"], v["m"]
         r["vol_close_rel"] = v["crel"]
         r["vol15_date"] = v["date"]
+    # 🔄 TURN% for the latest bar (same turn_pct module as the Superchart)
+    try:
+        import numpy as np
+        import turn_pct as tp
+        loc = latest_location_map()
+        for r in results:
+            t = (r.get("ticker") or "").upper(); v = vm.get(t); lc = loc.get(t)
+            if not v or not lc or r.get("vol15_date") != v["date"] or lc[0] != v["date"]:
+                continue
+            o, c, mx, cr, cp = (np.nan if x is None else float(x) for x in v["raw"])
+            st = tp.state_codes([o], [c], [mx], [cr], [cp])
+            pct, base, mult = tp.turn_pct(np.array([lc[1]]), st)
+            if pct[0] == pct[0]:
+                r["turn_pct"], r["turn_base"], r["turn_x"] = int(pct[0]), int(base[0]), float(mult[0])
+    except Exception:
+        log.debug("turn_pct attach skipped", exc_info=True)
     return results

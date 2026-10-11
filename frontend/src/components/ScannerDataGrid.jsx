@@ -581,7 +581,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 30 : 16) + 1 + 1  // +1 for V4 (2026-09-23), +1 for U/DN (2026-10-09)
+  const baseColCount = (variant === 'ultra' ? 30 : 16) + 1 + 1 + 1  // +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const SortTh = ({ col, children, cls = '' }) => (
@@ -655,6 +655,8 @@ export default function ScannerDataGrid({
             <SortTh col="rtb_total" cls="text-center min-w-[40px]">RTB</SortTh>
             {/* T/Z */}
             <SortTh col="tz_sig" cls="text-center min-w-[44px]">T/Z</SortTh>
+            {/* 🔄 TURN% — chance the latest bar is a 3-bar pivot (TURN_PCT_V1, 2026-10-11) */}
+            <SortTh col="turn_pct" cls="text-center min-w-[40px]" title="🔄 TURN% — შანსი, რომ დღევანდელი ბარი შემობრუნების წერტილია (3-ბარიანი პივოტი, ძირი ან მწვერვალი). ადგილმდებარეობა × 15m მდგომარეობა; შემოწმებული 2024-26-ზე (ზედა 10% → 47% vs საშუალო 20%). მიმართულებას არ ამბობს.">🔄</SortTh>
             {/* U/DN — EMA cross × EMA stack (ema_ub.py, 2026-10-09) */}
             <SortTh col="u_sig" cls="text-center min-w-[44px]" title="U1–U9 / DN1–DN9 — სხეულმა EMA გადაჭრა (1 = EMA9+20 · 2 = EMA50 · 3 = EMA89/200 ფარგლებში), დახარისხებული EMA-წყობით. U: 1-3 ტრენდი ქვემოთ · 4-6 ზემოთ, მთლიანი · 7-9 ზემოთ, უკუსვლაში. DN: 1-3 ტრენდი ზემოთ · 4-6 ქვემოთ, მთლიანი · 7-9 ქვემოთ, ასხლეტაში. მეტი ციფრი = ამ მიმართულების უფრო ძლიერი კონტექსტი.">U/DN</SortTh>
             {/* 📐 divergence × RS — Ultra has no L column (L lives in the Signals chips), so this
@@ -1086,6 +1088,14 @@ export default function ScannerDataGrid({
                       📈T12·Vol{r.vol3t12_tier === 'premium' ? '★' : r.vol3t12_tier === 'hi-rsi' ? '·R' : r.vol3t12_tier === 'hi-2bar' ? '·2↓' : ''}
                     </div>
                   )}
+                </td>
+
+                {/* 🔄 TURN% */}
+                <td className="px-1 py-1 text-center whitespace-nowrap font-mono text-[11px]"
+                    title={r.turn_pct != null ? `🔄 ${r.turn_pct}% — location ${r.turn_base}% · 15m ×${r.turn_x} · no direction` : ''}>
+                  {r.turn_pct != null
+                    ? <span className={r.turn_pct >= 40 ? 'text-orange-300 font-bold' : r.turn_pct >= 30 ? 'text-amber-300 font-semibold' : r.turn_pct >= 20 ? 'text-md-on-surface' : 'text-gray-500'}>{r.turn_pct}%</span>
+                    : <span className="text-gray-700">—</span>}
                 </td>
 
                 {/* U/DN */}

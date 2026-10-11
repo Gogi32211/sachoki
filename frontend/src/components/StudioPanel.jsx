@@ -949,9 +949,10 @@ const EXACT_LINE_LABELS = {
   line7: 'L7 — volume (W/L/N/B/VB)',
   line8: 'L8 — EMA cross (P/D)',
   line9: 'L9 — RSI range (e.g. 20-35)',
+  line10: 'L10 — 🔄 TURN% range (e.g. 30- or 20-40)',
 }
 
-const EXACT_EMPTY_BAR = { tz: '', l: '', suffix: '', body_wick: '', gap_range: '', line5: '', vol: '', ema: '', rsi: '' }
+const EXACT_EMPTY_BAR = { tz: '', l: '', suffix: '', body_wick: '', gap_range: '', line5: '', vol: '', ema: '', rsi: '', turn: '' }
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Column breakdown — what the alphabet actually contains.
@@ -1151,6 +1152,7 @@ function ExactBarSlot({ idx, isLast, bar, onChange, totalBars }) {
         ['vol',       'volume',  'W/L/N/B/VB or *'],
         ['ema',       'EMA P/D', 'P2 D50 P* D* or *'],
         ['rsi',       'RSI rng', 'e.g. 20-35'],
+        ['turn',      '🔄 TURN%', 'e.g. 30- (1D only)'],
       ].map(([k, lab, ph]) => (
         <div key={k} className="flex items-center gap-1 mb-1">
           <span className="text-[9px] text-md-on-surface-var/60 font-mono w-12">{lab}</span>
@@ -1470,7 +1472,7 @@ export function ExactSequenceTab({ tf: tfProp = '1d' } = {}) {
   const [years,    setYears]    = useState([])   // [] = all years; else subset e.g. [2023,2024]
   const [months,   setMonths]   = useState([])   // [] = all months; else subset 1-12
   const [strict,   setStrict]   = useState({
-    line1: true, line2: true, line3: false, line4: false, line5: false, line6: false, line7: false, line8: false, line9: false,
+    line1: true, line2: true, line3: false, line4: false, line5: false, line6: false, line7: false, line8: false, line9: false, line10: false,
   })
   const [result,   setResult]   = useState(null)
   const [loading,  setLoading]  = useState(false)

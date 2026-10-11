@@ -173,6 +173,12 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
       nice -n 10 .venv/bin/python vol7_build.py || { echo "  ⚠ VOL7 standalone failed"; DEGRADED=1; }
     fi
 
+    # 🔄 TURN% history store (TURN_PCT_V1, 2026-10-11) → data/turn_pct.parquet, read by sequence-search
+    # line 10. 1D + 15m only (no 1H) so it runs regardless of the intraday trust gate. Read-only,
+    # atomic replace, ~2 min. Superchart / Ultra compute the same number live through turn_pct.py.
+    echo "──── 🔄 TURN% store  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python turn_pct_build.py || { echo "  ⚠ TURN% store failed"; DEGRADED=1; }
+
     # ▽△ BOTTOM-ANATOMY history (2026-09-11): the per-session verdict + 0-8 score that /api/day1h
     # draws on the chart, for the whole universe and the whole history → data/anatomy_signals.parquet.
     # The endpoint computes it live one ticker at a time, so without this there is nothing to measure

@@ -2227,6 +2227,7 @@ export default function SuperchartPanel({
       'NO_VOL_EVENT',
       // 💥15m cell (2026-10-10; digit colours O>3 lime · C>1.3× own norm amber (C>5 without a norm) · M>3.3 sky, user): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
       'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
+      'TURN_PCT','TURN_BASE','TURN_X',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
       // accumulates in these exports. DIV_BUY/DIV_DEEP = the validated long tiers
       // (+2.58 / +3.34, 5/5yr); DIV_TOP = the suppressor (−2.94/pf0.85, "do not open a
@@ -2514,6 +2515,7 @@ export default function SuperchartPanel({
       ...forecastCsvCells(b.close > 0 ? _atrArr[_bi] / b.close : 0),
       b.no_vol_event ? 1 : 0,
       ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
+      b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '',
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
       b.div_top ? 1 : 0,
@@ -2809,6 +2811,27 @@ export default function SuperchartPanel({
                       ))}
                     </tr>
                   ))
+                  /* 🔄 TURN% (TURN_PCT_V1, 2026-10-11): chance the bar is a 3-bar pivot, high OR low. Location × 15m
+                     state, one implementation (backend/turn_pct.py). Turn chance only — never a direction. */
+                  add('turnpct', '🔄 TURN%', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="🔄 TURN% — chance this bar is a 3-bar turn point (pivot high OR low), at the close. Validated out of sample (2024-26): calibrated within ~1 pp, top decile turned 47 % vs a 20 % base. Most of the number is LOCATION (a new 10-day low/high already meets half of the pivot definition); ×N in the tooltip is what the 15m state adds. It never says which way.">🔄</td>
+                      {bars.map((b, i) => {
+                        const v = b.turn_pct
+                        const cls = v == null ? '' : v >= 40 ? 'text-orange-300 font-bold' : v >= 30 ? 'text-amber-300 font-semibold'
+                                  : v >= 20 ? 'text-md-on-surface' : 'text-md-on-surface-var/60'
+                        return (
+                          <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
+                              title={v == null ? '' : `🔄 TURN ${v}% — location base ${b.turn_base}% · 15m ×${b.turn_x}\nchance this bar is a 3-bar pivot (high OR low) — no direction`}>
+                            {v == null ? '' : `${v}%`}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
                   add('ub', 'U/DN', (ROWS.filter(r => r.key === 'ub').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('z', 'Z', ROWS.filter(r => r.key === 'z').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
                   add('td', 'T/D', ROWS.filter(r => r.key === 'td').map(row => <ChipRow key={row.key} row={row} bars={bars} />))

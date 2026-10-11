@@ -1846,7 +1846,7 @@ def exact_sequence(req: ExactSequenceRequest):
                     strictness=req.strictness, pivot_lr=req.pivot_lr, conn=ctf,
                     match_rows=req.match_rows,
                     min_price=req.min_price, max_price=req.max_price,
-                    years=req.years, months=req.months,
+                    years=req.years, months=req.months, tf=tf,
                 )
             finally:
                 ctf.close()
