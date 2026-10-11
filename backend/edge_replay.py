@@ -548,7 +548,9 @@ def _prep(df: pd.DataFrame) -> pd.DataFrame:
     df["E_g3g3"] = _g3p1 & _g3bar & (df["vspk"] == 0) & (_vspk_p1 == 0)
     df["E_g3g3rl"] = _g3p2 & _g3p1 & (df["rlv"] == 1)
     # ppr×NS (2026-07-21, confluence sweeps → magnet_val.py): prebreak PP/RTV component
-    # + VABS no-supply on the same bar. Path-sim +2.21%/PF1.41/+6.4σ vs random, 5/6yr,
+    # + VABS no-supply on the same bar. ⚠️ The stats below were measured with the LOOKAHEAD PP+RTV
+    # (fixed 2026-10-11) — live-safe they are excess +0.42, median 0.0 → WATCH. Original note:
+    # Path-sim +2.21%/PF1.41/+6.4σ vs random, 5/6yr,
     # both quality price zones positive — but REGIME-TILTED (TRAIN +0.09 / TEST +3.94):
     # a 2024-26-era edge, NOT era-independent like GEM1. Label carries the warning.
     df["E_ppr_ns"] = (df["ppr"] == 1) & (df["nsv"] == 1)
@@ -1599,7 +1601,10 @@ SETUPS = [
     # 🎋 THREE-LINE-STRIKE entry gate (edge fired ≤5 bars before, enter after the TLS completes)
     ("QZ-Capit🎋TLS", "E_qzcapit_tls"), ("G3-Abs🎋TLS", "E_g3abs_tls"),
     # 🌀 SC-SUPER variants — the 6 setups gated to the Wyckoff SC zone (±5% support)
-    ("ppr×NS 🕐24-26", "E_ppr_ns"),
+    # 🟡 ppr×NS demoted to WATCH (2026-10-11, user "gaakete"): its PP+RTV leg read the future (pivot
+    # stamped on the pivot bar). With the live-safe PP+RTV: book60 mean +2.21 → +1.28, median 0.0,
+    # excess +1.15 → +0.42 (years +0.2/+0.8/+0.1/0.0/+0.2/+2.0). family_of() still maps it to 'ppr×NS'.
+    ("ppr×NS 🕐24-26 🟡watch", "E_ppr_ns"),
     ("G3+RL", "E_g3rl"), ("G3→G3", "E_g3g3"), ("G3→G3→RL", "E_g3g3rl"),
     ("L34camp→REV", "E_l34camp_rev"),
     ("ND→SC→L46 🕐", "E_ndscl46"), ("NS→SC", "E_nssc"), ("G3→L46 🕐", "E_g3l46"),

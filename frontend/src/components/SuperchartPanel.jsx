@@ -804,7 +804,8 @@ const ROWS = [
     },
   },
   {
-    // CONF row (2026-07-21): the all-vs-all confluence score — 812 dual-gate-qualified
+    // CONF row (2026-07-21; bands recalibrated 2026-10-11 after 85 lookahead PP+RTV cells were dropped:
+    // ≥10 / ≥6 / ≥2 / ≤−7 / ≤−17 keep the old colour shares): the all-vs-all confluence score — dual-gate-qualified
     // signal pairs per bar (validated monotone: D0 −3.07% → D9 +3.63%, tails 6/6yr).
     // Bands from the decile ladder: ≥12 = D9 (bright), ≥8 D8, ≤−16 = D0 (bright red).
     key: 'conf',
@@ -813,7 +814,7 @@ const ROWS = [
     getSigs: (b) => b.conf != null ? [String(b.conf)]
       : b.conf_ext != null ? ['·' + b.conf_ext] : [],
     sigTitle: (s, b) => b.conf != null
-      ? `CONF ${b.conf} — all-vs-all confluence, 718 deduped cells (D9≥10 → ps +4.01%/med+1.51/6-6yr · D0≤−15 → −3.04%/0-6yr; both 5% tails era-robust). Top cells: ${b.conf_top ?? '—'}`
+      ? `CONF ${b.conf} — all-vs-all confluence, 889 cells after the 2026-10-11 PP+RTV lookahead fix (bands recalibrated to the same shares: ≥10 top ~10 % · ≤−17 bottom ~11 %; original ladder D9 +4.01 / D0 −3.04 was in-sample; CONF_OOS_V1: bottom tail holds out of sample, top tail does not). Top cells: ${b.conf_top ?? '—'}`
       : b.conf_ext != null
         ? `CONF~ ${b.conf_ext} (ნაცრისფერი info-ტიერი — sub-threshold უჯრები, არავალიდირებული; მხოლოდ საორიენტაციო). Top cells: ${b.conf_ext_top ?? '—'}`
         : undefined,
@@ -821,9 +822,9 @@ const ROWS = [
       if (s.startsWith('·')) return 'bg-md-surface-high text-zinc-500'
       const v = Number(s)
       if (v >= 10) return 'bg-emerald-500 text-emerald-950 font-bold ring-2 ring-emerald-200'
-      if (v >= 7)  return 'bg-emerald-800 text-emerald-100 font-semibold'
-      if (v >= 3)  return 'bg-teal-900 text-teal-300'
-      if (v <= -15) return 'bg-red-600 text-red-50 font-bold ring-2 ring-red-200'
+      if (v >= 6)  return 'bg-emerald-800 text-emerald-100 font-semibold'
+      if (v >= 2)  return 'bg-teal-900 text-teal-300'
+      if (v <= -17) return 'bg-red-600 text-red-50 font-bold ring-2 ring-red-200'
       if (v <= -7)  return 'bg-rose-900 text-rose-200 font-semibold'
       return 'bg-md-surface-high text-md-on-surface-var'
     },
