@@ -12,19 +12,44 @@
 //   'o' 🟧 |Δ| ≤ 0.3 and |ΔO| ≤ 0.3 (user display zone)
 //   'f' 🟪 |Δ| ≤ 0.3 (user display zone; |Δ| small ≈ turn zone, VOL15_SPLIT_V1)
 const r1 = x => Math.round(x * 10) / 10
+const r2 = x => Math.round(x * 100) / 100
 
-export function vol15(o, c, m, crel) {
+// 💥30m / 💥1H (user 2026-10-11): the same cell built from the same 15m bars grouped into 30 / 60-minute blocks
+// (backend main.api_bar_signals, 2 decimals). Coarser blocks compress every ratio, so each threshold is
+// FREQUENCY-MATCHED to 15m on 2021-08..2023-12 (every 15m ticker-day): the 30m/1H value that fires as often
+// as the 15m one. Resulting zone shares 🟦 1.6/1.8/1.6 % · 🟧 0.7/0.6/0.8 % · 🟪 5.3/5.4/5.9 % (15m/30m/1H).
+// The relative-C rules (C < 0.8× / > 1.3× own norm) are scale-free and stay as they are.
+// Display only: nothing about 30m/1H has been tested against turns or returns.
+export const VOL_TH = {
+  '15m': { O_blue: 4.5, M_blue: 3.0, C_blue_fallback: 4.0, dl_zone: 0.3, dlo_zone: 0.3,
+           O_lime: 3.0, M_sky: 3.3, C_amber_fallback: 5.0, dl_hot: 2.0, dl_near: 0.5, dp: 1 },
+  '30m': { O_blue: 3.81, M_blue: 2.07, C_blue_fallback: 2.99, dl_zone: 0.25, dlo_zone: 0.2,
+           O_lime: 2.62, M_sky: 2.25, C_amber_fallback: 3.6, dl_hot: 1.08, dl_near: 0.39, dp: 2 },
+  '1h':  { O_blue: 3.29, M_blue: 1.55, C_blue_fallback: 1.57, dl_zone: 0.09, dlo_zone: 0.13,
+           O_lime: 2.35, M_sky: 1.64, C_amber_fallback: 1.88, dl_hot: 0.95, dl_near: 0.14, dp: 2 },
+}
+
+export function vol15(o, c, m, crel, tf = '15m') {
   if (c == null) return { dl: null, dlo: null, zone: null }
-  const dl = m != null ? r1(m - c) : null
-  const dlo = m != null && o != null ? r1(o - m) : null
-  const inD = dl != null && dl >= -0.3 && dl <= 0.3
-  const inDO = dlo != null && dlo >= -0.3 && dlo <= 0.3
-  const lightClose = crel != null ? crel < 0.8 : c < 4
-  const blue = o != null && m != null && o >= 4.5 && m >= 3 && lightClose
+  const T = VOL_TH[tf], rr = T.dp === 1 ? r1 : r2
+  const dl = m != null ? rr(m - c) : null
+  const dlo = m != null && o != null ? rr(o - m) : null
+  const inD = dl != null && dl >= -T.dl_zone && dl <= T.dl_zone
+  const inDO = dlo != null && dlo >= -T.dlo_zone && dlo <= T.dlo_zone
+  const lightClose = crel != null ? crel < 0.8 : c < T.C_blue_fallback
+  const blue = o != null && m != null && o >= T.O_blue && m >= T.M_blue && lightClose
   const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : null
   return { dl, dlo, zone }
 }
 
 export const vol15Row = b => vol15(b?.vol_open_x, b?.vol_close_x, b?.vol_mid_x, b?.vol_close_rel)
+
+// the four numbers of one TF from a Superchart bar
+export const VOL_TF_FIELDS = {
+  '15m': b => [b?.vol_open_x, b?.vol_close_x, b?.vol_mid_x, b?.vol_close_rel],
+  '30m': b => [b?.vol30_o, b?.vol30_c, b?.vol30_m, b?.vol30_crel],
+  '1h':  b => [b?.vol60_o, b?.vol60_c, b?.vol60_m, b?.vol60_crel],
+}
+export const volTfRow = (b, tf) => { const [o, c, m, cr] = VOL_TF_FIELDS[tf](b); return { o, c, m, crel: cr, ...vol15(o, c, m, cr, tf) } }
 
 export const VOL15_ZONE_NAME = { b: 'BLUE', o: 'ORANGE', f: 'FUCHSIA' }

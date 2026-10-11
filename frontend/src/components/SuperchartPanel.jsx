@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback, useMemo, useReducer, Fragment } from 'react'
-import { vol15Row, VOL15_ZONE_NAME } from '../lib/vol15'
+import { vol15Row, VOL15_ZONE_NAME, volTfRow, VOL_TH } from '../lib/vol15'
 import { api } from '../api'
 import CodeCandleChart from './CodeCandleChart'
 import { lbalPick } from '../lbalMode'
@@ -2856,6 +2856,44 @@ export default function SuperchartPanel({
                       ))}
                     </tr>
                   ))
+                  /* 💥30m / 💥1H (user 2026-10-11): the 💥15m cell rebuilt from the same 15m bars grouped into 30 / 60-minute
+                     blocks. Same five lines and colour logic; thresholds frequency-matched to 15m (lib/vol15.js VOL_TH).
+                     Display only — not tested against turns or returns. */
+                  ;[['vol30', '💥30m', '30m', '30 წთ'], ['vol60', '💥1H', '1h', '1 სთ']].forEach(([rid, rlab, vtf, unit]) => add(rid, rlab, (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
+                                     text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12, lineHeight: 1 }}
+                          title={`${rlab} — 💥15m-ის იგივე ხუთი ციფრი (O · M · C · Δ · ΔO), ოღონდ იგივე 15m ბარები ${unit}-იან ბლოკებად დაჯგუფებული (სესიის პირველი ბარიდან; 1 სთ-ის ბოლო ბლოკი 15:30–16:00 ნახევარი საათია, ამიტომ C ბუნებრივად პატარაა). ზღვრები 15m-ის სიხშირეზეა მორგებული (2021-23): 🟦 O ≥ ${VOL_TH[vtf].O_blue}, M ≥ ${VOL_TH[vtf].M_blue}, C < 0.8× ნორმის · 🟧/🟪 |Δ| ≤ ${VOL_TH[vtf].dl_zone}${''} (🟧 + |ΔO| ≤ ${VOL_TH[vtf].dlo_zone}). მხოლოდ ჩვენება — შემობრუნებაზე/მოგებაზე არ შემოწმებულა.`}>{rlab}</td>
+                      {bars.map((b, i) => {
+                        const v = volTfRow(b, vtf), T = VOL_TH[vtf]
+                        if (v.c == null) return <td key={i} className="border-r border-white/[0.05]" style={{ width: CELL_W, minWidth: CELL_W }} />
+                        const ZBG = { f: 'bg-fuchsia-600', o: 'bg-orange-500', b: 'bg-blue-600' }
+                        const zc = v.zone ? 'text-white font-semibold' : null
+                        const f2 = x => (x == null ? '—' : x.toFixed(2))
+                        return (
+                          <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]" style={{ width: CELL_W, minWidth: CELL_W }}>
+                            <div className={`flex flex-col items-center gap-px font-mono leading-none ${v.zone ? ZBG[v.zone] + ' rounded py-0.5' : ''}`}
+                                 style={{ fontSize: 11 }}
+                                 title={`${rlab}: O ${f2(v.o)} · M ${f2(v.m)} · C ${f2(v.c)}${v.crel != null ? ` (ნორმის ${v.crel}×)` : ''} · Δ ${f2(v.dl)} · ΔO ${f2(v.dlo)}` +
+                                        (v.zone ? `\n${({ b: '🟦', o: '🟧', f: '🟪' })[v.zone]} — ჩვენება, ტესტირებული სიგნალი არ არის` : '')}>
+                              {v.o != null && <span className={zc || (v.o > T.O_lime ? 'text-lime-300 font-semibold' : 'text-md-on-surface-var')}>
+                                <span className="opacity-40" style={{ fontSize: 9 }}>O </span>{f2(v.o)}</span>}
+                              <span className={zc || (v.m != null && v.m > T.M_sky ? 'text-sky-300 font-semibold' : 'text-md-on-surface-var')}>
+                                <span className="opacity-40" style={{ fontSize: 9 }}>M </span>{f2(v.m)}</span>
+                              <span className={zc || ((v.crel != null ? v.crel > 1.3 : v.c > T.C_amber_fallback) ? 'text-amber-300 font-semibold' : 'text-md-on-surface-var')}>
+                                <span className="opacity-40" style={{ fontSize: 9 }}>C </span>{f2(v.c)}</span>
+                              <span className={zc || (v.dl == null ? 'text-md-on-surface-var' : v.dl >= T.dl_hot ? 'text-fuchsia-300 font-bold'
+                                              : Math.abs(v.dl) < T.dl_near ? 'text-fuchsia-400 font-semibold' : 'text-md-on-surface-var')}>
+                                <span className="opacity-40" style={{ fontSize: 9 }}>Δ </span>{f2(v.dl)}</span>
+                              {v.dlo != null && <span className={zc || 'text-md-on-surface-var'}>
+                                <span className="opacity-40" style={{ fontSize: 9 }}>ΔO </span>{f2(v.dlo)}</span>}
+                            </div>
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  ))))
                   /* 🔄 TURN% (TURN_PCT_V1, 2026-10-11): chance the bar is a 3-bar pivot, high OR low. Location × 15m
                      state, one implementation (backend/turn_pct.py). Turn chance only — never a direction. */
                   add('turnpct', '🔄 TURN%', (tf === '1d' && (

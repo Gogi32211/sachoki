@@ -5971,8 +5971,49 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     _crel_raw = {d: float(v) for d, v in (_cs / _cm).items() if v == v and _cm[d] > 0}  # TURN% buckets need it unrounded
                 except Exception:
                     log.debug("vol15 C-norm skipped", exc_info=True)
+                # 💥30m / 💥1H (user 2026-10-11): the same O / C / M built from the SAME 15m bars, grouped into
+                # 30- and 60-minute blocks counted from the session's first bar (so the 1H last block is the
+                # 15:30-16:00 half hour). 2 decimals — the coarser blocks compress the ratios. C also vs its own
+                # 60-session norm. Thresholds live in frontend lib/vol15.js (frequency-matched to 15m).
+                _vtf = {}
+                try:
+                    import pandas as _pdv2
+                    import numpy as _npv2
+                    _cv2 = _dkv.connect(_tfp("15m"), read_only=True)
+                    _q = _cv2.execute("""
+                        WITH b AS (SELECT CAST(date AS DATE) d, date t, volume v FROM bars WHERE ticker = ? AND volume > 0),
+                        f AS (SELECT d, min(t) t0 FROM b GROUP BY d)
+                        SELECT CAST(b.d AS VARCHAR) d, date_diff('minute', f.t0, b.t) mn, b.v
+                        FROM b JOIN f USING (d) ORDER BY b.t""", [ticker.upper()]).fetchdf()
+                    _cv2.close()
+                    for _mins, _tag in ((30, "vol30"), (60, "vol60")):
+                        _q["k"] = (_q.mn // _mins).astype(int)
+                        _kb = _q.groupby(["d", "k"], sort=True).v.sum().reset_index()
+                        _out = {}
+                        for _d, _g in _kb.groupby("d", sort=True):
+                            _v = _g.v.to_numpy(float)
+                            if len(_v) < 3:
+                                continue
+                            _mid = (_v.sum() - _v[0] - _v[-1]) / (len(_v) - 2)
+                            if _mid <= 0:
+                                continue
+                            _out[_d[:10]] = (_v[0] / _mid, _v[-1] / _mid, _v[1:-1].max() / _mid)
+                        _cs2 = _pdv2.Series({d: x[1] for d, x in _out.items()}).sort_index()
+                        _cm2 = _cs2.shift(1).rolling(60, min_periods=40).median()
+                        _rel = {d: float(v) for d, v in (_cs2 / _cm2).items() if v == v and _cm2[d] > 0}
+                        _vtf[_tag] = (_out, _rel)
+                except Exception:
+                    log.debug("vol30/vol60 skipped", exc_info=True)
+                _r2 = lambda x: round(float(x), 2) if x is not None else None
                 for _b in result:
                     _x = _vr.get(str(_b.get("date"))[:10])
+                    for _tag, (_out, _rel) in _vtf.items():
+                        _y = _out.get(str(_b.get("date"))[:10])
+                        _b[f"{_tag}_o"] = _r2(_y[0]) if _y else None
+                        _b[f"{_tag}_c"] = _r2(_y[1]) if _y else None
+                        _b[f"{_tag}_m"] = _r2(_y[2]) if _y else None
+                        _cr2 = _rel.get(str(_b.get("date"))[:10])
+                        _b[f"{_tag}_crel"] = round(_cr2, 2) if _cr2 is not None else None
                     _b["vol_evt_x"] = _r1(_x[0]) if _x else None
                     _b["vol_close_x"] = _r1(_x[1]) if _x else None
                     _b["vol_mid_x"] = _r1(_x[2]) if _x else None
