@@ -1,0 +1,9 @@
+{"study":"TURN_PLUS_TF_V1","approved":"user 'ki' 2026-10-11 (5-line plan)",
+ "question":"Do 🔄+30m / 🔄+1H (the TURN%+ layer on top of 🔄30m / 🔄1H instead of 🔄15m) pass the TURN_BOOST checks?",
+ "base":"p30 / p60 = TURN_TF_V1 cells fitted on MINE only (turn_tf/run.py)",
+ "layer":"TURN_BOOST_V1 shipped design F2+F4+F5 (turn_pct.PLUS_FEATS crossed with side) on logit(base); control = logistic(logit(base) + side + pq); L2 C=1; MINE 2021-08-02..2023-12-31",
+ "H1":"🔄+30m vs its control","H2":"🔄+1H vs its control",
+ "PASS (each)":["dBrier CI > 0 (Bonferroni k=2, two-sided 98.75 %, day-clustered, 1000)","> 0 in 2024, 2025, 2026","> 0 in $21-89","calibration <= 1.5 pp every decile","top-decile observed > the base's top decile (VERIFY)"],
+ "descriptive":"Brier vs 🔄+15m built the same way on MINE (not decision-bearing)",
+ "VERIFY":"2024-01-01..2026-09-30 once",
+ "if PASS":"refit on 2021-08..2026-09, Superchart rows 🔄+30m / 🔄+1H under 🔄30m / 🔄1H","if FAIL":"nothing built"}

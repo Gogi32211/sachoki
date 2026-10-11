@@ -6083,6 +6083,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                         for _b, _p, _bs, _mu in zip(result, _p2, _b2, _m2):
                             if _p == _p:
                                 _b[f"{_pre}_pct"] = int(_p); _b[f"{_pre}_x"] = float(_mu)
+                        # 🔄+30m / 🔄+1H (TURN_PLUS_TF_V1): the 🔄+ layer on this TF's base, same bar features _F
+                        _pt = _tp.tf_turn_p(_st, _sx, _ttf)
+                        _pp2, _px2 = _tp.turn_plus(_st, _pt, _F, model=_tp.plus_tf_model()[_ttf])
+                        for _b, _v, _vx, _h in zip(result, _pp2, _px2, _have):
+                            if _v == _v and _h:
+                                _b[f"{_pre}_plus"] = int(_v); _b[f"{_pre}_plus_x"] = float(_vx)
                 except Exception:
                     log.debug("turn_pct skipped", exc_info=True)
             except Exception:

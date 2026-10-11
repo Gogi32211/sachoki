@@ -159,9 +159,10 @@ def plus_keys(F: pd.DataFrame, side) -> dict:
     return {f: np.char.add(np.char.add(F[f].astype(str).to_numpy().astype(str), "@"), sd) for f in PLUS_FEATS}
 
 
-def turn_plus(st, p0, F: pd.DataFrame):
-    """→ (TURN%+ 0-100 rounded, ×multiplier over TURN%). st = location code, p0 = turn_p() (0..1)."""
-    M = plus_model()
+def turn_plus(st, p0, F: pd.DataFrame, model: dict | None = None):
+    """→ (TURN%+ 0-100 rounded, ×multiplier over TURN%). st = location code, p0 = turn_p() (0..1).
+    `model` = another fitted layer of the same shape (🔄+30m / 🔄+1H, plus_tf_model()); default = 🔄+ (15m)."""
+    M = model or plus_model()
     st = np.asarray(st, float); p0 = np.asarray(p0, float)
     ok = (st >= 0) & np.isfinite(p0)
     sti = np.where(ok, st, 0).astype(int)
@@ -224,3 +225,27 @@ def tf_turn_pct(st, state, tf: str):
         pct[i] = cells.get(f"{int(s)}#{z}", b) * 100; base[i] = b * 100
     mult = np.where(base > 0, pct / base, np.nan)
     return np.round(pct, 0), np.round(base, 0), np.round(mult, 2)
+
+
+# 🔄+30m / 🔄+1H (TURN_PLUS_TF_V1, spec efcf55b5): the same TURN%+ layer refitted on 🔄30m / 🔄1H as its base.
+# VERIFY 2024-26: both pass (+117.9 / +118.5e-4, top decile 58.7 %) — and they are almost the same number as 🔄+
+# (corr 0.998, median |diff| ~0.3 pp): the bar / RSI / 1H layer carries it, whichever volume cell is underneath.
+_PLUS_TF: list = [None]
+
+
+def plus_tf_model() -> dict:
+    if _PLUS_TF[0] is None:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "turn_plus_tf_model.json")) as f:
+            _PLUS_TF[0] = json.load(f)
+    return _PLUS_TF[0]
+
+
+def tf_turn_p(st, state, tf: str) -> np.ndarray:
+    """Unrounded 0..1 🔄30m / 🔄1H (NaN where there is no location or state)."""
+    M = tf_model(); loc, cells = M["loc"], M[tf]["cells"]
+    p = np.full(len(st), np.nan)
+    for i, (s, z) in enumerate(zip(st, state)):
+        if s < 0 or not z or str(int(s)) not in loc:
+            continue
+        p[i] = cells.get(f"{int(s)}#{z}", loc[str(int(s))])
+    return p

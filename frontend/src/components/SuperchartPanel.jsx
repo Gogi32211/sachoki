@@ -2940,19 +2940,23 @@ export default function SuperchartPanel({
                   /* 🔄30m / 🔄1H (TURN_TF_V1, 2026-10-11): TURN% on the 💥30m / 💥1H cells — location × that cell's state,
                      backend/turn_pct.py tf_turn_pct. VERIFY 2024-26: about as good as 🔄 (15m); all three together add
                      only a little. Turn chance only, never a direction. */
-                  ;[['turn30', '🔄30m', 'turn30'], ['turn60', '🔄1H', 'turn60']].forEach(([rid, rlab, fk]) => add(rid, rlab, (tf === '1d' && (
+                  ;[['turn30', '🔄30m', 'turn30', false], ['turn30p', '🔄+30m', 'turn30', true], ['turn60', '🔄1H', 'turn60', false], ['turn60p', '🔄+1H', 'turn60', true]].forEach(([rid, rlab, fk, isP]) => add(rid, rlab, (tf === '1d' && (
                     <tr className="border-t border-white/[0.06]">
                       <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
                           style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
-                          title={`${rlab} — იგივე 🔄 TURN%, ოღონდ ${rlab === '🔄30m' ? '💥30m' : '💥1H'} სტრიქონის მდგომარეობით (15m-ის ნაცვლად). შემოწმებული 2024-26-ზე: მარტო თითქმის ისეთივეა, როგორც 🔄 (ზედა 10% → ~47% vs საშუალო 20%); სამივე ერთად 15m-ს მხოლოდ ცოტას ამატებს. მიმართულებას არ ამბობს.`}>{rlab}</td>
+                          title={isP
+                            ? `${rlab} — იგივე 🔄+ TURN%+ (ბარის ანატომია + RSI/CCI + 1H/4H), ოღონდ საფუძვლად ${fk === 'turn30' ? '🔄30m' : '🔄1H'} უდევს. შემოწმებული 2024-26-ზე: ზედა 10% → 58.7% — და თითქმის იგივე რიცხვია, რაც 🔄+ (კორელაცია 0.998, საშუალოდ ~0.3 pp სხვაობა). მიმართულებას არ ამბობს.`
+                            : `${rlab} — იგივე 🔄 TURN%, ოღონდ ${rlab === '🔄30m' ? '💥30m' : '💥1H'} სტრიქონის მდგომარეობით (15m-ის ნაცვლად). შემოწმებული 2024-26-ზე: მარტო თითქმის ისეთივეა, როგორც 🔄 (ზედა 10% → ~47% vs საშუალო 20%); სამივე ერთად 15m-ს მხოლოდ ცოტას ამატებს. მიმართულებას არ ამბობს.`}>{rlab}</td>
                       {bars.map((b, i) => {
-                        const v = b[`${fk}_pct`]
-                        const cls = v == null ? '' : v >= 40 ? 'text-orange-300 font-bold' : v >= 30 ? 'text-amber-300 font-semibold'
+                        const v = b[isP ? `${fk}_plus` : `${fk}_pct`]
+                        const cls = v == null ? '' : v >= (isP ? 50 : 40) ? 'text-orange-300 font-bold' : v >= (isP ? 35 : 30) ? 'text-amber-300 font-semibold'
                                   : v >= 20 ? 'text-md-on-surface' : 'text-md-on-surface-var/60'
                         return (
                           <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
-                              title={v == null ? '' : `${rlab} ${v}% — location ${b.turn_base ?? '–'}% · ${rlab.slice(2)} ×${b[`${fk}_x`]} (🔄 15m: ${b.turn_pct ?? '–'}%)\nchance this bar is a 3-bar pivot (high OR low) — no direction`}>
+                              title={v == null ? '' : isP
+                                ? `${rlab} ${v}% — ${fk === 'turn30' ? '🔄30m' : '🔄1H'} ${b[`${fk}_pct`] ?? '–'}% × bar/RSI/1H ×${b[`${fk}_plus_x`]} (🔄+ 15m: ${b.turn_plus ?? '–'}%)\nchance this bar is a 3-bar pivot (high OR low) — no direction`
+                                : `${rlab} ${v}% — location ${b.turn_base ?? '–'}% · ${rlab.slice(2)} ×${b[`${fk}_x`]} (🔄 15m: ${b.turn_pct ?? '–'}%)\nchance this bar is a 3-bar pivot (high OR low) — no direction`}>
                             {v == null ? '' : `${v}%`}
                           </td>
                         )
