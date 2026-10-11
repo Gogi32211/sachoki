@@ -5958,6 +5958,17 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 _cv.close()
                 _vr = {r[0][:10]: r[1:] for r in _rows}
                 _r1 = lambda x: round(float(x), 1) if x is not None else None
+                # C relative to the ticker's OWN closing norm (REL_OCM_V1, 2026-10-11): C ÷ median C of the
+                # previous 60 15m sessions (min 40, today excluded). Relative C ranked pivots better than
+                # absolute C (×1.34 vs ×1.25, 5/5 yrs); O and M stay absolute (relative was equal / worse).
+                _crel = {}
+                try:
+                    import pandas as _pdv
+                    _cs = _pdv.Series({r[0][:10]: r[2] for r in _rows if r[2] is not None}).sort_index().astype(float)
+                    _cm = _cs.shift(1).rolling(60, min_periods=40).median()
+                    _crel = {d: round(float(v), 2) for d, v in (_cs / _cm).items() if v == v and _cm[d] > 0}
+                except Exception:
+                    log.debug("vol15 C-norm skipped", exc_info=True)
                 for _b in result:
                     _x = _vr.get(str(_b.get("date"))[:10])
                     _b["vol_evt_x"] = _r1(_x[0]) if _x else None
@@ -5966,6 +5977,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     # O (user 2026-10-10): the FIRST 15m bar ÷ middle-bar mean — the opening
                     # counterpart of close_x, same denominator
                     _b["vol_open_x"] = _r1(_x[3]) if _x else None
+                    _b["vol_close_rel"] = _crel.get(str(_b.get("date"))[:10])
             except Exception:
                 log.debug("vol-event ratio skipped", exc_info=True)
         # 📐 divergence per bar (2026-07-28) — the same edge_replay masks the backtest uses,

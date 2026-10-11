@@ -142,7 +142,7 @@ HEADERS = [
     # D-family PREDN
     'SIG_D66','SIG_D55','SIG_D89','SIG_D50','SIG_D3','SIG_D2',
     'U_SIG','DN_SIG','U_N','DN_N','UB_EARLY',
-    'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE',
+    'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
     # Delta extras
     'SIG_FLP_UP','SIG_ORG_UP','SIG_DD_UP_RED','SIG_D_UP_RED',
     'SIG_D_DN_GREEN','SIG_DD_DN_GREEN',
@@ -184,14 +184,17 @@ def _vol15_cells(b):
     """💥15m O / C / M + Δ = M − C, ΔO = O − M and the zone — mirrors frontend/src/lib/vol15.js."""
     o, c, m = b.get("vol_open_x"), b.get("vol_close_x"), b.get("vol_mid_x")
     if c is None:
-        return ["", "", "", "", "", ""]
+        return ["", "", "", "", "", "", ""]
     dl = round(m - c, 1) if m is not None else None
     dlo = round(o - m, 1) if (m is not None and o is not None) else None
     in_d = dl is not None and -0.3 <= dl <= 0.3
     in_do = dlo is not None and -0.3 <= dlo <= 0.3
-    blue = o is not None and m is not None and o >= 4.5 and m >= 3 and c < 4
+    crel = b.get("vol_close_rel")
+    light = (crel < 0.8) if crel is not None else (c < 4)   # REL_OCM_V1 — mirrors lib/vol15.js
+    blue = o is not None and m is not None and o >= 4.5 and m >= 3 and light
     zone = "BLUE" if blue else "ORANGE" if (in_d and in_do) else "FUCHSIA" if in_d else ""
-    return [o if o is not None else "", c, m if m is not None else "", "" if dl is None else dl, "" if dlo is None else dlo, zone]
+    return [o if o is not None else "", c, m if m is not None else "", "" if dl is None else dl, "" if dlo is None else dlo, zone,
+            "" if crel is None else crel]
 
 def bar_to_row(ticker: str, b: dict) -> list:
     """Convert one bar dict from api_bar_signals() to a CSV row matching HEADERS."""

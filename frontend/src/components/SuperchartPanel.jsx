@@ -2224,8 +2224,8 @@ export default function SuperchartPanel({
       // ── ATR time-to-target forecast (2026-07-26): per-bar historical forecast for review
       ...FORECAST_CSV_HEADERS,
       'NO_VOL_EVENT',
-      // 💥15m cell (2026-10-10): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
-      'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE',
+      // 💥15m cell (2026-10-10; digit colours O>3 lime · C>5 amber · M>3.3 sky, user): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
+      'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
       // accumulates in these exports. DIV_BUY/DIV_DEEP = the validated long tiers
       // (+2.58 / +3.34, 5/5yr); DIV_TOP = the suppressor (−2.94/pf0.85, "do not open a
@@ -2512,7 +2512,7 @@ export default function SuperchartPanel({
       b.seq_ens ? b.seq_ens.detail.map(v => `${v.layer}:${v.kind === 'tail' ? '~' : v.dir === 'up' ? '+' : '-'}${Math.round(v.up)}`).join('|') : '',
       ...forecastCsvCells(b.close > 0 ? _atrArr[_bi] / b.close : 0),
       b.no_vol_event ? 1 : 0,
-      ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? ''] })(),
+      ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
       b.div_top ? 1 : 0,
@@ -2763,7 +2763,7 @@ export default function SuperchartPanel({
                       <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                      text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
                           style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12, lineHeight: 1 }}
-                          title="💥15m — ხუთი ციფრი: O = გახსნა (პირველი 15 წთ ÷ შუა ბარების საშუალო) · C = დახურვა · M = დღის შუა · ΔO = O − M · Δ = M − C (2026-10-10-დან; მცირე/დადებითი Δ ხშირად შემობრუნების ბარია, იისფრად). დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
+                          title="💥15m — ხუთი ციფრი (თანმიმდევრობა O · M · C · Δ · ΔO): O = გახსნა (პირველი 15 წთ ÷ შუა ბარების საშუალო) · M = დღის შუა · C = დახურვა · ΔO = O − M · Δ = M − C (2026-10-10-დან; მცირე/დადებითი Δ ხშირად შემობრუნების ბარია, იისფრად). დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
                       {bars.map((b, i) => (
                         <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
                             style={{ width: CELL_W, minWidth: CELL_W }}>
@@ -2772,25 +2772,25 @@ export default function SuperchartPanel({
                             // definition the CSV and the Ultra filters use
                             const { dl, dlo, zone } = vol15Row(b)
                             const tip = (b.vol_open_x != null ? `გახსნა ${b.vol_open_x.toFixed(1)}× — პირველი 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო\n` : '') +
-                              `დახურვა ${b.vol_close_x.toFixed(1)}× — ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (ტიპური ~5.7×)\n` +
+                              `დახურვა ${b.vol_close_x.toFixed(1)}× — ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (ტიპური ~5.7×)${b.vol_close_rel != null ? ` · ამ აქციის ნორმის ${b.vol_close_rel}×` : ''}\n` +
                               `დღის შუა ${b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}× — შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ტიპური ~2.8×)\n` +
                               `Δ ${dl != null ? dl.toFixed(1) : '—'} = დღის შუა − დახურვა (ტიპური ~−3.3). მცირე/დადებითი Δ ≈ შემობრუნების ბარი: ` +
                               `|Δ|<0.5 → პივოტი ×1.18, Δ≥2 → პივოტ-მაქსიმუმი ×1.4 (6/6 წელი, აღწერითი — პივოტი 3 ბარის მერე დასტურდება).`
                             const ZBG = { f: 'bg-fuchsia-600', o: 'bg-orange-500', b: 'bg-blue-600' }
                             const ZTIP = { f: '🟪 −0.3 ≤ Δ ≤ 0.3', o: '🟧 −0.3 ≤ Δ ≤ 0.3 და −0.3 ≤ ΔO ≤ 0.3',
-                                           b: '🟦 მძიმე გახსნა + ძლიერი დღის შუა + არამძიმე დახურვა (O ≥ 4.5, M ≥ 3, C < 4): პივოტი ~33% vs ~20% (×1.39, ყველაზე სუსტი წელი ×1.31; მიმართულებას არ ამბობს)' }
+                                           b: b.vol_close_rel != null ? `🟦 მძიმე გახსნა + ძლიერი დღის შუა + ჩვეულებრივზე მსუბუქი დახურვა (O ≥ 4.5, M ≥ 3, C = ${b.vol_close_rel}× ამ აქციის ნორმის < 0.8): პივოტი ×1.47 (ყველაზე სუსტი წელი ×1.42; მიმართულებას არ ამბობს)` : '🟦 მძიმე გახსნა + ძლიერი დღის შუა + არამძიმე დახურვა (O ≥ 4.5, M ≥ 3, C < 4 — ნორმა ჯერ არ არის, < 40 სესია): პივოტი ×1.40 (მიმართულებას არ ამბობს)' }
                             return (
                               <div className={`flex flex-col items-center gap-px font-mono leading-none ${zone ? ZBG[zone] + ' rounded py-0.5' : ''}`}
                                    style={{ fontSize: 12 }}
                                    title={zone ? `${ZTIP[zone]}${zone === 'b' ? ' — აღწერითი (პივოტი 3 ბარის მერე დასტურდება), ტრეიდის სიგნალი არ არის' : ' (ჩვენება, ტესტირებული სიგნალი არ არის)'}\n` + tip : tip}>
                                 {b.vol_open_x != null && (
-                                  <span className={zone ? 'text-white font-semibold' : 'text-md-on-surface-var'}>
+                                  <span className={zone ? 'text-white font-semibold' : b.vol_open_x > 3 ? 'text-lime-300 font-semibold' : 'text-md-on-surface-var'}>
                                     <span className="opacity-40" style={{ fontSize: 9 }}>O </span>{b.vol_open_x.toFixed(1)}</span>
                                 )}
-                                <span className={zone ? 'text-white font-semibold' : b.vol_close_x >= 8 ? 'text-amber-300 font-semibold' : 'text-md-on-surface-var'}>
-                                  <span className="opacity-40" style={{ fontSize: 9 }}>C </span>{b.vol_close_x.toFixed(1)}</span>
-                                <span className={zone ? 'text-white font-semibold' : b.vol_mid_x != null && b.vol_mid_x >= 3.5 ? 'text-sky-300 font-semibold' : 'text-md-on-surface-var'}>
+                                <span className={zone ? 'text-white font-semibold' : b.vol_mid_x != null && b.vol_mid_x > 3.3 ? 'text-sky-300 font-semibold' : 'text-md-on-surface-var'}>
                                   <span className="opacity-40" style={{ fontSize: 9 }}>M </span>{b.vol_mid_x != null ? b.vol_mid_x.toFixed(1) : '—'}</span>
+                                <span className={zone ? 'text-white font-semibold' : b.vol_close_x > 5 ? 'text-amber-300 font-semibold' : 'text-md-on-surface-var'}>
+                                  <span className="opacity-40" style={{ fontSize: 9 }}>C </span>{b.vol_close_x.toFixed(1)}</span>
                                 <span className={zone ? 'text-white font-semibold' : dl == null ? 'text-md-on-surface-var' : dl >= 2 ? 'text-fuchsia-300 font-bold'
                                                 : Math.abs(dl) < 0.5 ? 'text-fuchsia-400 font-semibold' : 'text-md-on-surface-var'}>
                                   <span className="opacity-40" style={{ fontSize: 9 }}>Δ </span>{dl != null ? dl.toFixed(1) : '—'}</span>

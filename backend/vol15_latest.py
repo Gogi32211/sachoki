@@ -22,6 +22,8 @@ log = logging.getLogger(__name__)
 _LOCK = threading.Lock()
 _CACHE: dict = {"key": None, "map": {}}
 LOOKBACK_DAYS = 10
+NORM_DAYS = 120       # calendar days read for the C norm (≥ 60 sessions)
+NORM_N, NORM_MIN = 60, 40
 
 
 def _r1(x):
@@ -56,10 +58,23 @@ def latest_vol15_map() -> dict:
                        g.vl / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0),
                        mm.midmax / nullif((g.sv - g.vf - g.vl) / (g.n - 2), 0)
                 FROM g LEFT JOIN mm USING (ticker)""").fetchall()
+            # C norm (REL_OCM_V1): median close_x of the previous 60 sessions (min 40), per ticker
+            norm = dict(con.execute(f"""
+                WITH b AS (SELECT ticker, CAST(date AS DATE) d, date t, volume v FROM bars
+                           WHERE volume > 0 AND date >= current_date - INTERVAL {NORM_DAYS} DAY),
+                g AS (SELECT ticker, d, count(*) n, sum(v) sv, arg_min(v, t) vf, arg_max(v, t) vl
+                      FROM b GROUP BY ticker, d HAVING count(*) >= 3),
+                cx AS (SELECT ticker, d, vl / nullif((sv - vf - vl) / (n - 2), 0) c,
+                              row_number() OVER (PARTITION BY ticker ORDER BY d DESC) rk FROM g)
+                SELECT ticker, CASE WHEN count(*) >= {NORM_MIN} THEN median(c) END
+                FROM cx WHERE rk BETWEEN 2 AND {NORM_N + 1} GROUP BY ticker""").fetchall())
         finally:
             con.close()
-        m = {str(t).upper(): {"date": d[:10], "o": _r1(o), "c": _r1(c), "m": _r1(mx)}
-             for t, d, o, c, mx in rows}
+        m = {}
+        for t, d, o, c, mx in rows:
+            nm = norm.get(t)
+            m[str(t).upper()] = {"date": d[:10], "o": _r1(o), "c": _r1(c), "m": _r1(mx),
+                                 "crel": round(c / nm, 2) if (c is not None and nm) else None}
         _CACHE.update(key=key, map=m)
         log.info("vol15_latest: %d tickers", len(m))
         return m
@@ -84,5 +99,6 @@ def attach(results: list) -> list:
         if sd and sd != v["date"]:
             continue
         r["vol_open_x"], r["vol_close_x"], r["vol_mid_x"] = v["o"], v["c"], v["m"]
+        r["vol_close_rel"] = v["crel"]
         r["vol15_date"] = v["date"]
     return results

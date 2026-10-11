@@ -622,7 +622,7 @@ export const SIG_GROUPS = [
   // Filters only (noV4). 🟦 = heavy open + intraday event + not-heavy close: 3-bar pivot ~33 % vs ~20 %,
   // descriptive, no direction. 🟧/🟪 = the user's |Δ| ≤ 0.3 display zones.
   { divider: true, label: '💥15m · O/C/M' },
-  { key: '_v15_b', label: '🟦 O≥4.5·M≥3·C<4', cls: 'text-blue-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'b' },
+  { key: '_v15_b', label: '🟦 O≥4.5·M≥3·C<0.8×', cls: 'text-blue-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'b' },
   { key: '_v15_o', label: '🟧 |Δ|,|ΔO|≤0.3', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'o' },
   { key: '_v15_f', label: '🟪 |Δ|≤0.3', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
   { divider: true, label: 'L1 · L code' },
@@ -1522,7 +1522,7 @@ const KEEP_ALWAYS = new Set([
   'tz_wlnbb_l_signal','tz_wlnbb_full_suffix',
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
-  'vol_open_x','vol_close_x','vol_mid_x','vol15_date',
+  'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel',
   'ema20','ema50','ema89','ema200',
   'sector',
   // ULTRA / Beta / Bull scores — non-1 numeric values that the slimmer would
@@ -2608,7 +2608,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rsi', 'cci', 'last_price', 'change_pct',
       // RT% (today's real-time regular-session move) + PM% — from Massive snapshot
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
-      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date',
+      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
       'sector', 'data_source',
