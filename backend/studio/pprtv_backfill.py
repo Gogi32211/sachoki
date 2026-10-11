@@ -5,9 +5,15 @@ every historical PP+RTV was therefore a pivot by construction. studio.enricher n
 This rewrites the whole history the same way, from the stored pivot flags — idempotent, because it
 derives the value from is_pivot_high_3 / is_pivot_low_3 and close, never from the old column.
 
-  python -m studio.pprtv_backfill --swap     copy live → staging, rewrite, checkpoint, atomic replace
-                                             (the live backend keeps serving; refuses if the live
-                                             file changed meanwhile)
+  python -m studio.pprtv_backfill --swap               1d analytics DB (recomputed from pivots + close)
+  python -m studio.pprtv_backfill --swap --tf 1h       intraday / weekly DBs: the stored column is shifted
+                                                       3 bars with LAG() in SQL (93M rows on 15m — too big
+                                                       for a pandas EMA pass). Guarded: runs only while the
+                                                       column still carries the lookahead signature (>= 99 %
+                                                       of PP+RTV bars are pivot bars), so it can never
+                                                       double-shift.
+  Both: copy live → staging, rewrite, checkpoint, atomic replace (the live backend keeps serving;
+  refuses if the live file changed meanwhile).
 """
 from __future__ import annotations
 import os, sys, time, shutil, argparse
@@ -47,10 +53,39 @@ def rewrite(conn, log_fn=print) -> dict:
     return res
 
 
-def swap_full() -> dict:
+def rewrite_by_lag(conn, log_fn=print) -> dict:
+    t0 = time.time()
+    n1, sig = conn.execute("""SELECT sum(CAST(pb_pp_rtv AS INT)),
+        avg(CASE WHEN pb_pp_rtv = 1 THEN CAST(coalesce(is_pivot_high_3,0) + coalesce(is_pivot_low_3,0) > 0 AS INT) END)
+        FROM bars""").fetchone()
+    if not n1 or sig is None or sig < 0.99:
+        raise RuntimeError(f"no lookahead signature (pivot share {sig}) — already fixed? refusing to shift again")
+    conn.execute(f"""CREATE TEMP TABLE pprtv_new AS
+        SELECT ticker, universe, date,
+               CAST(coalesce(lag(CAST(pb_pp_rtv AS TINYINT), {LAG}) OVER (PARTITION BY ticker, universe ORDER BY date), 0) AS TINYINT) v
+        FROM bars""")
+    conn.execute("""UPDATE bars SET pb_pp_rtv = pprtv_new.v FROM pprtv_new
+                    WHERE bars.ticker = pprtv_new.ticker AND bars.universe = pprtv_new.universe
+                      AND bars.date = pprtv_new.date""")
+    after = conn.execute("""SELECT sum(CAST(pb_pp_rtv AS INT)),
+        avg(CASE WHEN pb_pp_rtv = 1 THEN CAST(coalesce(is_pivot_high_3,0) + coalesce(is_pivot_low_3,0) > 0 AS INT) END)
+        FROM bars""").fetchone()
+    res = {"before_ones": int(n1), "before_pivot_share": round(sig, 4), "after_ones": int(after[0] or 0),
+           "after_pivot_share": round(after[1], 4) if after[1] is not None else None,
+           "seconds": round(time.time() - t0, 1)}
+    log_fn(f"[pprtv_backfill lag] {res}")
+    return res
+
+
+def swap_full(tf: str = "1d") -> dict:
     import duckdb
     from studio.paths import ANALYTICS_DB
-    live, staging = ANALYTICS_DB, ANALYTICS_DB + ".pprtvstaging"
+    if tf == "1d":
+        live = ANALYTICS_DB
+    else:
+        from studio.db import tf_db_path
+        live = tf_db_path(tf)
+    staging = live + ".pprtvstaging"
     for p in (staging, staging + ".wal"):
         if os.path.exists(p):
             os.remove(p)
@@ -58,7 +93,7 @@ def swap_full() -> dict:
     shutil.copy2(live, staging)
     conn = duckdb.connect(staging)
     try:
-        res = rewrite(conn)
+        res = rewrite(conn) if tf == "1d" else rewrite_by_lag(conn)
         conn.execute("CHECKPOINT")
     finally:
         conn.close()
@@ -75,7 +110,8 @@ def swap_full() -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--swap", action="store_true")
+    ap.add_argument("--tf", default="1d", choices=["1d", "1w", "4h", "1h", "15m"])
     a = ap.parse_args()
     if not a.swap:
         sys.exit("use --swap (staging copy + atomic replace)")
-    print(swap_full())
+    print(swap_full(a.tf))
