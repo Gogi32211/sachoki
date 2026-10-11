@@ -1,6 +1,6 @@
 """ACC_EPISODE_V1 — accumulation / breakout episode table, stage 1 (descriptive, NO outcomes).
 
-Implements the user's schema research_out/ACC_EPISODE_SCHEMA_V1.md (2026-10-12) on the whole universe:
+Implements the user's schema the user's accumulation/breakout schema v1 (2026-10-12; summarised in research_out/ACC_EPISODE_V1_STAGE1.md) on the whole universe:
   data/acc_zones_v1.parquet   one row per swing zone (HH → next low pivot), incl. zones where nothing happened
   data/acc_events_v1.parquet  one row per zone × level event inside the tracking window, with the memory and the
                               context that were KNOWN at that bar's close
@@ -181,7 +181,7 @@ def build(tickers: list[str] | None = None) -> dict:
         df_.to_parquet(out + ".tmp", index=False); os.replace(out + ".tmp", out)
     meta = {"built_at": time.strftime("%Y-%m-%d %H:%M:%S"), "max_date": max_date, "zones": len(Zdf), "events": len(Edf),
             "tickers": int(Zdf.ticker.nunique()) if len(Zdf) else 0, "track_bars": TRACK, "pivot_lr": LR, "touch_atr": TOUCH_ATR,
-            "schema": "research_out/ACC_EPISODE_SCHEMA_V1.md", "note": "descriptive only — no outcome columns",
+            "schema": "research_out/ACC_EPISODE_V1_STAGE1.md", "note": "descriptive only — no outcome columns",
             "seconds": round(time.time() - t0, 1)}
     if not tickers:
         json.dump(meta, open(META, "w"), indent=1)
