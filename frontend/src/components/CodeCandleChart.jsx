@@ -155,6 +155,8 @@ export default function CodeCandleChart({
   zoneSource = 'hv',     // 'hv' (cyan) | 'gann' (amber) — which zone overlay to draw
   sidePanelExtras = null,// optional JSX rendered in the fullscreen side panel
                          // (parent supplies its own settings/controls)
+  highlightTime = null,  // Superchart date link: a bar's date ('YYYY-MM-DD' / intraday stamp) → yellow column
+  onBarClick,            // (key) => … — a click on a candle reports its time ('YYYY-MM-DD' or unix seconds)
 }) {
   const containerRef = useRef(null)
   const overlayRef   = useRef(null)
@@ -528,6 +530,72 @@ export default function CodeCandleChart({
     return () => { ro.disconnect(); chart.remove(); onChartReady?.(null) }
     // height / interactive are fixed per mount; tf-driven options are applied below
   }, [])  // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 🟨 Superchart date link (user 2026-10-11): `highlightTime` paints a translucent yellow column over that
+  // bar and scrolls it into view (zoom kept); a click on a candle reports its time through `onBarClick`.
+  // Hosts that pass neither (scanner thumbnails, popups) are unaffected.
+  const hlRef = useRef(null)
+  const hlTimeRef = useRef(null)
+  const onBarClickRef = useRef(onBarClick)
+  onBarClickRef.current = onBarClick
+  const renderHighlight = useCallback(() => {
+    const el = hlRef.current, chart = chartRef.current
+    if (!el) return
+    const t = hlTimeRef.current
+    const x = (t != null && chart) ? chart.timeScale().timeToCoordinate(t) : null
+    if (x == null) { el.style.display = 'none'; return }
+    const w = Math.max(6, chart.timeScale().options().barSpacing || 6)
+    el.style.display = 'block'; el.style.left = (x - w / 2) + 'px'; el.style.width = w + 'px'
+  }, [])
+  useEffect(() => {
+    // resolve the requested date to a candle of THIS chart — intraday takes the nearest bar, because the
+    // chart feed and the Superchart rows can stamp the same bar differently
+    const cs = candlesRef.current
+    let t = null
+    if (highlightTime != null && cs.length) {
+      if (intraday) {
+        const want = typeof highlightTime === 'number' ? highlightTime
+          : Math.floor(new Date(String(highlightTime).replace(' ', 'T')).getTime() / 1000)
+        let best = null, bd = Infinity
+        for (const c of cs) { const d = Math.abs(c.time - want); if (d < bd) { bd = d; best = c.time } }
+        t = bd <= 6 * 3600 ? best : null
+      } else {
+        const want = String(highlightTime).slice(0, 10)
+        t = cs.some(c => c.time === want) ? want : null
+      }
+    }
+    hlTimeRef.current = t
+    const chart = chartRef.current
+    if (chart && t != null) {
+      const ts = chart.timeScale(), r = ts.getVisibleLogicalRange()
+      const i = cs.findIndex(c => c.time === t)
+      if (r && i >= 0 && (i < r.from + 1 || i > r.to - 1)) {
+        const half = (r.to - r.from) / 2
+        ts.setVisibleLogicalRange({ from: i - half, to: i + half })
+      }
+    }
+    renderHighlight()
+  }, [highlightTime, dataTick, intraday, renderHighlight])
+  useEffect(() => {
+    const chart = chartRef.current
+    if (!chart) return
+    const ts = chart.timeScale()
+    const onRange = () => renderHighlight()
+    const onClick = (p) => {
+      const t = p?.time
+      const k = typeof t === 'number' ? t : typeof t === 'string' ? t.slice(0, 10)
+        : t && t.year ? `${t.year}-${String(t.month).padStart(2, '0')}-${String(t.day).padStart(2, '0')}` : null
+      if (k != null) onBarClickRef.current?.(k)
+    }
+    ts.subscribeVisibleLogicalRangeChange(onRange)
+    chart.subscribeClick(onClick)
+    const ro = new ResizeObserver(() => requestAnimationFrame(renderHighlight))
+    if (containerRef.current) ro.observe(containerRef.current)
+    return () => {
+      try { ts.unsubscribeVisibleLogicalRangeChange(onRange); chart.unsubscribeClick(onClick) } catch {}
+      ro.disconnect()
+    }
+  }, [renderHighlight])
 
   // load data when ticker / tf / limit changes
   useEffect(() => {
@@ -1507,6 +1575,9 @@ export default function CodeCandleChart({
       <div ref={containerRef}
            className={fullscreen ? 'w-full h-full' : 'w-full'}
            style={fullscreen ? undefined : { height }} />
+      <div ref={hlRef} className="absolute top-0 bottom-0 pointer-events-none"
+           style={{ display: 'none', zIndex: 3, background: 'rgba(250,204,21,0.16)',
+                    borderLeft: '1px solid rgba(250,204,21,0.75)', borderRight: '1px solid rgba(250,204,21,0.75)' }} />
       <div ref={overlayRef} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 4 }} />
       {loading && !meta && (
         <div className="absolute inset-0 flex items-center justify-center text-md-on-surface-var text-xs animate-pulse pointer-events-none">

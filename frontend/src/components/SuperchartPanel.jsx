@@ -1803,6 +1803,43 @@ export default function SuperchartPanel({
   const matrixRef  = useRef(null)
   const isIntraday = ['4h', '1h', '30m', '15m'].includes(tf)
 
+  // 🟨 date link (user 2026-10-11): ONE selected bar shared by the matrix date header and the chart above.
+  // Click a date → yellow column on the chart (scrolled into view); click a candle → that date's column is
+  // outlined here (scrolled into view). Same date again or Esc clears it.
+  const [selKey, setSelKey] = useState(null)
+  const [selRect, setSelRect] = useState(null)
+  const barKey = useCallback(d => (isIntraday
+    ? (typeof d === 'number' ? d : Math.floor(new Date(String(d).replace(' ', 'T')).getTime() / 1000))
+    : String(d).slice(0, 10)), [isIntraday])
+  const selIdx = useMemo(() => (selKey == null ? -1 : bars.findIndex(b => barKey(b.date) === selKey)), [bars, selKey, barKey])
+  useEffect(() => { setSelKey(null) }, [ticker, tf])
+  useEffect(() => {
+    if (selKey == null) return
+    const h = e => { if (e.key === 'Escape') setSelKey(null) }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [selKey])
+  const toggleSel = useCallback(key => setSelKey(prev => (prev === key ? null : key)), [])
+  const onChartBarClick = useCallback(k => {
+    let i = bars.findIndex(b => barKey(b.date) === k)
+    if (i < 0 && isIntraday && typeof k === 'number') {          // the two feeds may stamp a bar differently
+      let bd = Infinity
+      bars.forEach((b, j) => { const d = Math.abs(barKey(b.date) - k); if (d < bd) { bd = d; i = j } })
+      if (bd > 6 * 3600) i = -1
+    }
+    if (i >= 0) toggleSel(barKey(bars[i].date))
+  }, [bars, barKey, isIntraday, toggleSel])
+  useEffect(() => {
+    const sc = matrixRef.current
+    const th = selIdx >= 0 && sc ? sc.querySelector('thead tr')?.children[selIdx + 1] : null
+    if (!th) { setSelRect(null); return }
+    const left = th.offsetLeft, width = th.offsetWidth
+    setSelRect({ left, width })
+    const viewL = sc.scrollLeft + HDR_W, viewR = sc.scrollLeft + sc.clientWidth
+    if (left < viewL || left + width > viewR)
+      sc.scrollLeft = Math.max(0, left - HDR_W - (sc.clientWidth - HDR_W - width) / 2)
+  }, [selIdx, bars])
+
   // Stats rows sorted by selected column
   const sortedStats = useMemo(() => {
     if (!statsData?.results) return []
@@ -2702,6 +2739,7 @@ export default function SuperchartPanel({
           CodeCandleChart's own default would also hit every scanner thumbnail and the
           MiniChartPopup, which only need a few hundred bars. */}
       <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
+        highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick}
         tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} />
 
       {/* Matrix */}
@@ -2709,8 +2747,13 @@ export default function SuperchartPanel({
         <div className="bg-md-surface-con rounded-md-md border border-white/[0.08] overflow-hidden">
           <div
             ref={matrixRef}
-            className="overflow-x-auto overflow-y-hidden"
+            className="relative overflow-x-auto overflow-y-hidden"
           >
+            {selRect && (
+              <div className="absolute top-0 bottom-0 pointer-events-none"
+                   style={{ left: selRect.left, width: selRect.width, zIndex: 5, background: 'rgba(250,204,21,0.10)',
+                            borderLeft: '2px solid rgba(250,204,21,0.8)', borderRight: '2px solid rgba(250,204,21,0.8)' }} />
+            )}
             <table className="text-xs border-collapse" style={{ tableLayout: 'fixed' }}>
               <thead>
                 {/* Mini-candle row removed 2026-07-29 (user). It scaled every bar to the
@@ -2734,9 +2777,11 @@ export default function SuperchartPanel({
                   </th>
                   {bars.map((b, i) => (
                     <th key={i} style={{ width: CELL_W, minWidth: CELL_W }}
-                        className="font-normal px-0 py-0 text-center border-r border-white/[0.05]">
+                        onClick={() => toggleSel(barKey(b.date))}
+                        title="დააჭირე — ეს დღე მოინიშნება გრაფიკზე (ისევ დაჭერა ან Esc — მოხსნა)"
+                        className="font-normal px-0 py-0 text-center border-r border-white/[0.05] cursor-pointer hover:bg-white/[0.06]">
                       <div className="flex flex-col items-center gap-px pb-0.5">
-                        <span className="text-md-on-surface-var/70 font-mono" style={{ fontSize: 13 }}>
+                        <span className={i === selIdx ? 'text-yellow-300 font-bold font-mono' : 'text-md-on-surface-var/70 font-mono'} style={{ fontSize: 13 }}>
                           {/* ⛔ removed from the date header 2026-10-09 (user) — the 💥15m row carries it (red < 2.5×). */}
                           {fmtDate(b.date, isIntraday)}
                         </span>
