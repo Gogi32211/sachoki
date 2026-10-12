@@ -55,6 +55,24 @@ export function vol15(o, c, m, crel, tf = '15m', oq = null, mq = null) {
   return { dl, dlo, zone }
 }
 
+// Every 15m colour a bar satisfies, WITHOUT priority (user 2026-10-12: the colours overlap — size 🟦/🩵 and shape
+// 🟧/🟪/🟩 measure different things). Same thresholds as vol15(); order 🟦 🩵 🟧 🟪 🟩.
+export function vol15Flags(b) {
+  const o = b?.vol_open_x, c = b?.vol_close_x, m = b?.vol_mid_x, crel = b?.vol_close_rel
+  if (c == null || m == null || o == null) return null
+  const T = VOL_TH['15m']
+  const dl = r1(m - c), dlo = r1(o - m)
+  const light = crel != null ? crel < 0.8 : c < T.C_blue_fallback
+  const band = (x) => Math.abs(x) >= 0.3 && Math.abs(x) <= 0.8
+  return {
+    b: o >= T.O_blue && m >= T.M_blue && light,
+    r: b?.vol_open_qrel != null && b?.vol_mid_qrel != null && crel != null && o >= b.vol_open_qrel && m >= b.vol_mid_qrel && crel < 0.8,
+    o: Math.abs(dlo) < T.dlo_zone,
+    f: Math.abs(dl) < T.dl_zone,
+    g: band(dl) && band(dlo),
+  }
+}
+
 export const vol15Row = b => vol15(b?.vol_open_x, b?.vol_close_x, b?.vol_mid_x, b?.vol_close_rel, '15m', b?.vol_open_qrel, b?.vol_mid_qrel)
 
 // the four numbers of one TF from a Superchart bar

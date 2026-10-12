@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback, useMemo, useReducer, Fragment } from 'react'
-import { vol15Row, VOL15_ZONE_NAME, volTfRow, VOL_TH } from '../lib/vol15'
+import { vol15Row, VOL15_ZONE_NAME, volTfRow, VOL_TH, vol15Flags } from '../lib/vol15'
 import { api } from '../api'
 import CodeCandleChart from './CodeCandleChart'
 import { lbalPick } from '../lbalMode'
@@ -2871,6 +2871,28 @@ export default function SuperchartPanel({
                       ))}
                     </tr>
                   ))
+                  /* 🎨 every 15m colour the bar satisfies, side by side, no priority (user 2026-10-12): the 💥15m cell shows ONE
+                     colour by priority; size (🟦 🩵) and shape (🟧 🟪 🟩) overlap, so this row shows all of them. Order 🟦 🩵 🟧 🟪 🟩. */
+                  add('v15all', '🎨 15m ფერები', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="🎨 ამ ბარზე შესრულებული ყველა 15m ფერი, პრიორიტეტის გარეშე, თანმიმდევრობით 🟦 🩵 🟧 🟪 🟩. 💥15m უჯრა ერთ ფერს აჩვენებს (პრიორიტეტით); აქ ჩანს, რომელი ფერები ემთხვევა ერთმანეთს.">🎨</td>
+                      {bars.map((b, i) => {
+                        const fl = vol15Flags(b)
+                        const SQ = [['b', '#2563eb', '🟦'], ['r', '#0891b2', '🩵'], ['o', '#f97316', '🟧'], ['f', '#c026d3', '🟪'], ['g', '#16a34a', '🟩']]
+                        const on = fl ? SQ.filter(([k]) => fl[k]) : []
+                        return (
+                          <td key={i} className="px-0 py-0.5 text-center border-r border-white/[0.05]" style={{ width: CELL_W, minWidth: CELL_W }}
+                              title={on.length ? on.map(x => x[2]).join(' ') : ''}>
+                            <div className="flex items-center justify-center gap-[2px]">
+                              {on.map(([k, col]) => <span key={k} className="inline-block rounded-[2px]" style={{ width: 10, height: 10, background: col }} />)}
+                            </div>
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
                   /* 🟨 |Δ|,|ΔO| ≤ 0.8 (user 2026-10-12): a plain gold square on every bar where BOTH 15m deltas are within ±0.8,
                      whatever its colour zone — so runs of such bars read as a ZONE. Display only, untested. */
                   add('v15gold', '🟨 |Δ|,|ΔO|≤0.8', (tf === '1d' && (
