@@ -1,0 +1,10 @@
+{"study":"OC_EQ_V1","approved":"user 'modi Seamowme' 2026-10-12 to the proposal: O ≈ C (|O − C| ≤ 0.2) vs ordinary bars, turn and return, VERIFY 2024-26 once",
+ "values":"15m O, C, M rounded 0.1 (ocm_pivot rows: c>=5, dv20>=5M, 15m day present)",
+ "EQ":"|O − C| <= 0.2  (equivalently Δ ≈ −ΔO)",
+ "control":"bars with |O − C| > 0.2; strata = location st (20) × O quintile × C quintile (quintile edges on MINE 2021-08..2023-12)",
+ "H1":"turn: piv3 lift = Σ piv3(EQ) / Σ stratum rate of control (stratum rates from the same period's controls); two-sided",
+ "H2":"return: xbook (book60 vs same-day × ATR bucket, conf_oos 'hav' rows, ends 2026-07-16) EQ − control, stratified as above, weight nA*nB/(nA+nB); two-sided",
+ "multiplicity":"k=2 Bonferroni → two-sided 97.5 % day-clustered bootstrap CI (1000)",
+ "VERIFY":"2024-01-01..2026-09-30 (H2 to 2026-07-16), read once",
+ "PASS (each)":["VERIFY CI excludes 1 (H1) / 0 (H2)","same direction in >= 4 of 5 years 2022..2026","same direction in $21-89"],
+ "if PASS":"report; any display (tooltip / mark) only after asking","if FAIL":"nothing built"}
