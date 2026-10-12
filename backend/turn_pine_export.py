@@ -138,8 +138,8 @@ if not na(oX) and not na(cX) and not na(mX)
     dO = math.round(o - m, 1)
     light = not na(crel) ? crel < 0.8 : c < 4
     blue = o >= 4.5 and m >= 3 and light
-    inD = math.abs(dl) <= 0.3
-    inDO = math.abs(dO) <= 0.3
+    inD = math.abs(dl) < 0.3          // V2: 0.3 belongs to 🟩
+    inDO = math.abs(dO) < 0.3
     zone = blue ? 0 : inD and inDO ? 1 : inD ? 2 : 3
     ob = o < 1.5 ? 0 : o < 3.5 ? 1 : 2
     cb = na(crel) ? 0 : crel < 0.8 ? 1 : crel <= 1.3 ? 2 : 3

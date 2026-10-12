@@ -6045,8 +6045,18 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     _f = lambda v: float(v) if v is not None else _npt.nan
                     _o = [_f(_get(d, 3)) for d in _ds]; _c = [_f(_get(d, 1)) for d in _ds]; _m = [_f(_get(d, 2)) for d in _ds]
                     _cr = [_f(_crel_raw.get(d)) for d in _ds]; _cp = [_f(_cprev.get(d)) for d in _ds]
-                    _st = _tp.location_codes([_b.get("high") for _b in result], [_b.get("low") for _b in result],
-                                             [_b.get("close") for _b in result])
+                    # location from the SAME daily rows the nightly store uses (the display bars carry unrounded highs such as
+                    # 53.995 vs the DB's 53.99, which flipped a 'new 10-day high' tie on BAC 2025-11-10); a bar the DB
+                    # does not have yet (today's live bar) falls back to the display values.
+                    from studio.paths import ANALYTICS_DB as _ADB0
+                    from studio.db import UNIVERSE_PRIORITY_SQL as _UPS0
+                    _ca0 = _dkv.connect(_ADB0, read_only=True)
+                    _hlc = {r[0]: r[1:] for r in _ca0.execute(f"""SELECT CAST(date AS VARCHAR)[:10] d, high, low, close FROM bars
+                            WHERE ticker = ? AND universe <> 'index'
+                            QUALIFY row_number() OVER (PARTITION BY date ORDER BY {_UPS0}) = 1""", [ticker.upper()]).fetchall()}
+                    _ca0.close()
+                    _hl = [(_hlc.get(d) or (_b.get("high"), _b.get("low"), _b.get("close"))) for d, _b in zip(_ds, result)]
+                    _st = _tp.location_codes([x[0] for x in _hl], [x[1] for x in _hl], [x[2] for x in _hl])
                     _pct, _base, _mult = _tp.turn_pct(_st, _tp.state_codes(_o, _c, _m, _cr, _cp))
                     for _b, _p, _bs, _mu in zip(result, _pct, _base, _mult):
                         if _p == _p:

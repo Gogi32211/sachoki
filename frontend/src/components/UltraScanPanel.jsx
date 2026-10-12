@@ -620,14 +620,14 @@ export const SIG_GROUPS = [
   { key: '_dn9', label: 'DN9', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN9' },
   // 💥15m zones of the latest session (2026-10-10) — same definition as the Superchart cell (lib/vol15.js).
   // Filters only (noV4). 🟦 = heavy open + intraday event + not-heavy close: 3-bar pivot ~33 % vs ~20 %,
-  // descriptive, no direction. 🟧/🟪 = the user's |Δ| ≤ 0.3 zones (the ones 🔄 TURN% was tested on),
-  // 🟩 = 0.3 < |Δ|,|ΔO| ≤ 0.8 (2026-10-12, display only, untested).
+  // descriptive, no direction. 🟧/🟪 = |Δ| < 0.3 (TURN_PCT_V2 zones, 2026-10-12), 🟩 = 0.3 ≤ |Δ|,|ΔO| ≤ 0.8
+  // (turn ×1.10, no stable return).
   { divider: true, label: '💥15m · O/C/M' },
   { key: '_v15_b', label: '🟦 O≥4.5·M≥3·C<0.8×', cls: 'text-blue-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'b' },
   { key: '_v15_r', label: '🩵 O,M≥own p70·C<0.8×', cls: 'text-cyan-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'r' },
-  { key: '_v15_o', label: '🟧 |Δ|,|ΔO|≤0.3', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'o' },
-  { key: '_v15_f', label: '🟪 |Δ|≤0.3', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
-  { key: '_v15_g', label: '🟩 0.3<|Δ|,|ΔO|≤0.8', cls: 'text-green-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'g' },
+  { key: '_v15_o', label: '🟧 |Δ|,|ΔO|<0.3', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'o' },
+  { key: '_v15_f', label: '🟪 |Δ|<0.3', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
+  { key: '_v15_g', label: '🟩 0.3≤|Δ|,|ΔO|≤0.8', cls: 'text-green-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'g' },
   // 🔄 TURN% (TURN_PCT_V1) — chance the latest bar is a 3-bar pivot (high OR low); never a direction
   { key: '_turn30', label: '🔄 ≥30%', cls: 'text-amber-300 font-semibold', noV4: true, custom: r => (r.turn_pct ?? -1) >= 30 },
   { key: '_turn40', label: '🔄 ≥40%', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => (r.turn_pct ?? -1) >= 40 },

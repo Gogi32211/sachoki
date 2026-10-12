@@ -1,0 +1,8 @@
+{"study":"ZONE_BOUNDARY_V2","approved":"user 2026-10-12 'mokled 0.3 minda rom gadavides narinjisfridan da fursiidan mwvaneSi ... tavidan gazome yvelaferi'",
+ "change":"🟧 / 🟪 use |Δ| < 0.3 (and |ΔO| < 0.3 for 🟧) instead of <= 0.3; 🟩 = 0.3 <= |Δ| <= 0.8 AND 0.3 <= |ΔO| <= 0.8. 🟦, 🩵, 30m/1H unchanged. The boundary was moved by the user, not chosen on outcomes.",
+ "disclosure":"the VERIFY window 2024-26 was already read for TURN_PCT_V1, TURN_BOOST_V1 and GREEN_ZONE_V1; this is a re-read under a user-made definition change",
+ "R1 TURN_PCT_V2":"TURN_PCT_V1 design and its five checks, zones recomputed with the new boundary",
+ "R2 TURN_BOOST_V2":"the shipped F2+F4+F5 layer on the V2 base, TURN_BOOST five checks",
+ "R3 GREEN_ZONE_V2":"GREEN_ZONE_V1 H1/H2/H3 with the new 🟩 definition, same tests",
+ "R4":"descriptive turn lifts of 🟧 / 🟪 / 🟩 / none under the new boundary",
+ "ship if R1 and R2 PASS":"refit on 2021-08..2026-09, update turn_pct.py (strict zone), model JSONs (V1 copies kept), nightly store, Pine export, frontend zones; else keep V1 models and only move the display boundary after asking"}

@@ -11,7 +11,7 @@
 //          (the earlier absolute rule, ×1.40). Thresholds chosen on the same data — descriptive, no direction.
 //   'o' 🟧 |Δ| ≤ 0.3 and |ΔO| ≤ 0.3 (user display zone)
 //   'f' 🟪 |Δ| ≤ 0.3 (user display zone; |Δ| small ≈ turn zone, VOL15_SPLIT_V1)
-//   'g' 🟩 0.3 < |Δ| ≤ 0.8 and 0.3 < |ΔO| ≤ 0.8 (user 2026-10-12, display only, 15m only; untested; the
+//   'g' 🟩 0.3 ≤ |Δ| ≤ 0.8 and 0.3 ≤ |ΔO| ≤ 0.8 (user 2026-10-12, display only, 15m only; untested; the
 //          TURN% model still reads these bars as 'no zone', so the percentages do not change)
 const r1 = x => Math.round(x * 10) / 10
 const r2 = x => Math.round(x * 100) / 100
@@ -38,13 +38,14 @@ export function vol15(o, c, m, crel, tf = '15m', oq = null, mq = null) {
   const T = VOL_TH[tf], rr = T.dp === 1 ? r1 : r2
   const dl = m != null ? rr(m - c) : null
   const dlo = m != null && o != null ? rr(o - m) : null
-  // ≤ bounds — the same zones the 🔄 TURN% model was tested on (backend turn_pct.state_codes); user 2026-10-12
-  // briefly made 🟪/🟧 strict, then restored ≤ 0.3 so display and model agree.
-  const inD = dl != null && Math.abs(dl) <= T.dl_zone
-  const inDO = dlo != null && Math.abs(dlo) <= T.dlo_zone
+  // 15m: |Δ| < 0.3 — 0.3 itself belongs to 🟩 (user 2026-10-12, ZONE_BOUNDARY_V2). The 🔄 TURN% model was
+  // refitted on the same strict zones (TURN_PCT_V2), so display and model agree. 30m / 1H keep their ≤.
+  const strict = tf === '15m'
+  const inD = dl != null && (strict ? Math.abs(dl) < T.dl_zone : Math.abs(dl) <= T.dl_zone)
+  const inDO = dlo != null && (strict ? Math.abs(dlo) < T.dlo_zone : Math.abs(dlo) <= T.dlo_zone)
   const lightClose = crel != null ? crel < 0.8 : c < T.C_blue_fallback
   const blue = o != null && m != null && o >= T.O_blue && m >= T.M_blue && lightClose
-  const band = (x) => x != null && Math.abs(x) > 0.3 && Math.abs(x) <= 0.8
+  const band = (x) => x != null && Math.abs(x) >= 0.3 && Math.abs(x) <= 0.8
   const green = tf === '15m' && band(dl) && band(dlo)
   const relBlue = tf === '15m' && o != null && m != null && oq != null && mq != null && crel != null
     && o >= oq && m >= mq && crel < 0.8
