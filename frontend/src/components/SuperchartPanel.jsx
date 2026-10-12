@@ -1632,10 +1632,19 @@ function loadRowLayouts() {
 function saveRowLayouts(store) {
   try { localStorage.setItem(SC_LAYOUT_KEY, JSON.stringify(store)) } catch { /* ignore */ }
 }
+// Rows that start HIDDEN unless a layout opts them in (user 2026-10-12: 30m / 1H duplicate the 15m rows —
+// TURN_TF_V1 / TURN_PLUS_TF_V1 / TURN_FINE_V1). A layout shows them only via its `shown` list, so a layout
+// saved before this change keeps them off too. ☑ in ☰ turns them on.
+const DEFAULT_HIDDEN_ROWS = new Set(['vol30', 'vol60', 'turn30', 'turn30p', 'turn60', 'turn60p'])
+const rowHiddenSet = (layout) => {
+  const h = new Set(layout?.hidden || []); const shown = new Set(layout?.shown || [])
+  DEFAULT_HIDDEN_ROWS.forEach(id => { if (!shown.has(id)) h.add(id) })
+  return h
+}
 function applyRowLayout(blocks, layout) {
-  if (!layout || !Array.isArray(layout.order)) return blocks
+  if (!layout || !Array.isArray(layout.order)) return blocks.filter(b => !rowHiddenSet(layout).has(b.id))
   const pos = new Map(layout.order.map((id, i) => [id, i]))
-  const hidden = new Set(layout.hidden || [])
+  const hidden = rowHiddenSet(layout)
   let last = -1
   return blocks
     .map((b, i) => {
@@ -1649,22 +1658,26 @@ function applyRowLayout(blocks, layout) {
 }
 
 function RowLayoutEditor({ blocks, layout, store, onLayout, onStore, onClose }) {
-  const ordered = applyRowLayout(blocks, layout ? { ...layout, hidden: [] } : null)
-  const hidden = new Set(layout?.hidden || [])
+  const ordered = applyRowLayout(blocks, { order: layout?.order || blocks.map(b => b.id), hidden: [], shown: [...DEFAULT_HIDDEN_ROWS] })
+  const hidden = rowHiddenSet(layout)
+  const shown = new Set(layout?.shown || [])
   const [drag, setDrag] = useState(null)
   const [name, setName] = useState('')
   const [pick, setPick] = useState(store.default || Object.keys(store.layouts)[0] || '')
-  const commit = (ids, hid) => onLayout({ order: ids, hidden: [...hid] })
+  const commit = (ids, hid, sh = shown) => onLayout({ order: ids, hidden: [...hid].filter(id => !DEFAULT_HIDDEN_ROWS.has(id)), shown: [...sh] })
   const ids = ordered.map(b => b.id)
   const move = (from, to) => {
     if (to < 0 || to >= ids.length || from === to) return
     const a = ids.slice(); const [x] = a.splice(from, 1); a.splice(to, 0, x); commit(a, hidden)
   }
-  const toggle = (id) => { const h = new Set(hidden); h.has(id) ? h.delete(id) : h.add(id); commit(ids, h) }
+  const toggle = (id) => {
+    if (DEFAULT_HIDDEN_ROWS.has(id)) { const sh = new Set(shown); sh.has(id) ? sh.delete(id) : sh.add(id); commit(ids, hidden, sh); return }
+    const h = new Set(hidden); h.has(id) ? h.delete(id) : h.add(id); commit(ids, h)
+  }
   const names = Object.keys(store.layouts)
   const saveAs = () => {
     const n = name.trim(); if (!n) return
-    const st = { ...store, layouts: { ...store.layouts, [n]: { order: ids, hidden: [...hidden] } } }
+    const st = { ...store, layouts: { ...store.layouts, [n]: { order: ids, hidden: [...hidden].filter(id => !DEFAULT_HIDDEN_ROWS.has(id)), shown: [...shown] } } }
     onStore(st); setPick(n); setName('')
   }
   const btn = 'px-2 py-0.5 rounded border border-white/15 bg-md-surface-high hover:bg-white/10 text-xs'
