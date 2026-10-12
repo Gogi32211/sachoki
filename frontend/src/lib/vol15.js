@@ -10,7 +10,7 @@
 //          (weakest year ×1.42). Without a norm (< 40 sessions of 15m history) it falls back to C < 4
 //          (the earlier absolute rule, ×1.40). Thresholds chosen on the same data — descriptive, no direction.
 //   15m display V4 (ZONE_V4, user 2026-10-12; VERIFY 2024-26 turn lift vs location in brackets, k=10):
-//   'b' 🟦 ×1.45 · 'r' 🩵 ×1.28 · 'f' 🟪 Δ ≥ 0 outside 🟨 ×1.12 (backgrounds); 🟨 |Δ|,|ΔO| ≤ 0.8 ×1.06 is shown
+//   'b' 🟦 ×1.45 · 'r' 🩵 ×1.28 · 'f' 🟪 Δ ≥ 0 & C < 0.8× own norm, outside 🟨 ×1.17 (backgrounds); 🟨 |Δ|,|ΔO| ≤ 0.8 ×1.06 is shown
 //   only in the 🟨 / 🎨 rows (vol15Flags), not as a background.
 //   🟧 / 🟩 backgrounds were removed on 15m (🟧 Δ ≤ −2 is the ordinary day, 69 %, ×0.955). No colour has a return
 //   edge. The 🔄 TURN% model keeps its V3 zones (a V4 refit was weaker), so display ≠ model zones on purpose.
@@ -51,7 +51,9 @@ export function vol15(o, c, m, crel, tf = '15m', oq = null, mq = null) {
     && o >= oq && m >= mq && crel < 0.8
   if (tf === '15m') {
     const gold = dl != null && dlo != null && Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8
-    const purple = dl != null && dl >= 0 && !gold
+    // PURPLE_V5 (2026-10-12): Δ ≥ 0 AND a close lighter than the ticker's own norm, outside 🟨. VERIFY 2024-26 ×1.17
+    // (CI 1.14..1.21, every year, $21-89), no flooding. Plain Δ ≥ 0 flooded thin names (149 tickers > 50 % of days).
+    const purple = dl != null && dl >= 0 && !gold && crel != null && crel < 0.8
     // 🟨 is NOT a background any more (user 2026-10-12: weakest colour ×1.06 and it floods evenly-traded names —
     // PLTR 27 % of days); it lives in the 🟨 row and the 🎨 row only
     return { dl, dlo, zone: blue ? 'b' : relBlue ? 'r' : purple ? 'f' : null }
@@ -71,7 +73,7 @@ export function vol15Flags(b) {
   return {
     b: o >= T.O_blue && m >= T.M_blue && light,
     r: b?.vol_open_qrel != null && b?.vol_mid_qrel != null && crel != null && o >= b.vol_open_qrel && m >= b.vol_mid_qrel && crel < 0.8,
-    f: dl >= 0 && !(Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8),
+    f: dl >= 0 && !(Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8) && crel != null && crel < 0.8,
     y: Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8,
   }
 }

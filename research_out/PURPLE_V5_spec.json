@@ -1,0 +1,6 @@
+{"study":"PURPLE_V5","approved":"user 'ki sheamowme' 2026-10-12, after the full Δ-band scan on MINE 2021-23",
+ "candidates (both outside 🟨 = |Δ|,|ΔO| <= 0.8, and not 🟦):":{"narrow":"Δ >= +0.9","wide":"Δ >= 0 AND C < 0.8 × own norm (median C of prev 60 sessions, min 40)"},
+ "metric":"turn lift = Σ piv3 / Σ location-stratum rate (st), VERIFY rates","multiplicity":"k=2 → two-sided 98.75 % day-clustered bootstrap CI (1000)",
+ "VERIFY":"2024-01-01..2026-09-30 read once",
+ "PASS":["CI lower bound > 1","lift > 1 in 2024, 2025 and 2026","lift > 1 in $21-89","flooding: no ticker with the colour on > 50 % of its days (full history)"],
+ "ship":"the passing candidate with the higher VERIFY lift becomes 🟪 (display only); the 🔄 model stays V3"}
