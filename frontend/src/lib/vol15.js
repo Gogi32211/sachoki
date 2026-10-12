@@ -11,6 +11,8 @@
 //          (the earlier absolute rule, ×1.40). Thresholds chosen on the same data — descriptive, no direction.
 //   'o' 🟧 |Δ| ≤ 0.3 and |ΔO| ≤ 0.3 (user display zone)
 //   'f' 🟪 |Δ| ≤ 0.3 (user display zone; |Δ| small ≈ turn zone, VOL15_SPLIT_V1)
+//   'g' 🟩 0.3 < |Δ| ≤ 0.6 and 0.3 < |ΔO| ≤ 0.6 (user 2026-10-12, display only, 15m only; untested; the
+//          TURN% model still reads these bars as 'no zone', so the percentages do not change)
 const r1 = x => Math.round(x * 10) / 10
 const r2 = x => Math.round(x * 100) / 100
 
@@ -38,7 +40,9 @@ export function vol15(o, c, m, crel, tf = '15m') {
   const inDO = dlo != null && dlo >= -T.dlo_zone && dlo <= T.dlo_zone
   const lightClose = crel != null ? crel < 0.8 : c < T.C_blue_fallback
   const blue = o != null && m != null && o >= T.O_blue && m >= T.M_blue && lightClose
-  const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : null
+  const band = (x) => x != null && Math.abs(x) > 0.3 && Math.abs(x) <= 0.6
+  const green = tf === '15m' && band(dl) && band(dlo)
+  const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : green ? 'g' : null
   return { dl, dlo, zone }
 }
 
@@ -52,4 +56,4 @@ export const VOL_TF_FIELDS = {
 }
 export const volTfRow = (b, tf) => { const [o, c, m, cr] = VOL_TF_FIELDS[tf](b); return { o, c, m, crel: cr, ...vol15(o, c, m, cr, tf) } }
 
-export const VOL15_ZONE_NAME = { b: 'BLUE', o: 'ORANGE', f: 'FUCHSIA' }
+export const VOL15_ZONE_NAME = { b: 'BLUE', o: 'ORANGE', f: 'FUCHSIA', g: 'GREEN' }

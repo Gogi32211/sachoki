@@ -2861,7 +2861,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       flat.conf_top = r.conf_top ?? ''
       flat.conf_ext = r.conf_ext ?? ''
       flat.conf_ext_top = r.conf_ext_top ?? ''
-      { const v = vol15Row(r); flat.vol15_zone = ({ b: 'BLUE', o: 'ORANGE', f: 'FUCHSIA' })[v.zone] ?? ''; flat.vol15_d = v.dl ?? ''; flat.vol15_do = v.dlo ?? '' }
+      { const v = vol15Row(r); flat.vol15_zone = ({ b: 'BLUE', o: 'ORANGE', f: 'FUCHSIA', g: 'GREEN' })[v.zone] ?? ''; flat.vol15_d = v.dl ?? ''; flat.vol15_do = v.dlo ?? '' }
       flat.pullback_display_compact      = pullbackCompact(r.pullback)
       flat.rare_reversal_display_compact = rareCompact(r.rare_reversal)
 
