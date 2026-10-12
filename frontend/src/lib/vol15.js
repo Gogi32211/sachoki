@@ -9,10 +9,11 @@
 //          heavy open + intraday event + a close lighter than usual for THIS stock: pivot lift ×1.47
 //          (weakest year ×1.42). Without a norm (< 40 sessions of 15m history) it falls back to C < 4
 //          (the earlier absolute rule, ×1.40). Thresholds chosen on the same data — descriptive, no direction.
-//   'o' 🟧 15m: |ΔO| < 0.3, Δ any (V3, user 2026-10-12 — the mirror of 🟪; turn lift ×1.00, i.e. no turn info)
-//   'f' 🟪 |Δ| ≤ 0.3 (user display zone; |Δ| small ≈ turn zone, VOL15_SPLIT_V1)
-//   'g' 🟩 0.3 ≤ |Δ| ≤ 0.8 and 0.3 ≤ |ΔO| ≤ 0.8 (user 2026-10-12, display only, 15m only; untested; the
-//          TURN% model still reads these bars as 'no zone', so the percentages do not change)
+//   15m display V4 (ZONE_V4, user 2026-10-12; VERIFY 2024-26 turn lift vs location in brackets, k=10):
+//   'b' 🟦 ×1.45 · 'r' 🩵 ×1.28 · 'f' 🟪 Δ ≥ 0 outside 🟨 ×1.12 · 'y' 🟨 |Δ| ≤ 0.8 and |ΔO| ≤ 0.8 ×1.06.
+//   🟧 / 🟩 backgrounds were removed on 15m (🟧 Δ ≤ −2 is the ordinary day, 69 %, ×0.955). No colour has a return
+//   edge. The 🔄 TURN% model keeps its V3 zones (a V4 refit was weaker), so display ≠ model zones on purpose.
+//   30m / 1H keep the old 🟦 / 🟧 (both small) / 🟪 (|Δ| small) logic.
 const r1 = x => Math.round(x * 10) / 10
 const r2 = x => Math.round(x * 100) / 100
 
@@ -45,31 +46,30 @@ export function vol15(o, c, m, crel, tf = '15m', oq = null, mq = null) {
   const inDO = dlo != null && (strict ? Math.abs(dlo) < T.dlo_zone : Math.abs(dlo) <= T.dlo_zone)
   const lightClose = crel != null ? crel < 0.8 : c < T.C_blue_fallback
   const blue = o != null && m != null && o >= T.O_blue && m >= T.M_blue && lightClose
-  const band = (x) => x != null && Math.abs(x) >= 0.3 && Math.abs(x) <= 0.8
-  const green = tf === '15m' && band(dl) && band(dlo)
   const relBlue = tf === '15m' && o != null && m != null && oq != null && mq != null && crel != null
     && o >= oq && m >= mq && crel < 0.8
-  // V3 (user 2026-10-12): on 15m 🟧 = small ΔO (Δ any) — the mirror of 🟪; 30m / 1H keep 🟧 = both small
-  const orange = strict ? inDO : inD && inDO
-  const zone = blue ? 'b' : relBlue ? 'r' : orange ? 'o' : inD ? 'f' : green ? 'g' : null
+  if (tf === '15m') {
+    const gold = dl != null && dlo != null && Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8
+    const purple = dl != null && dl >= 0 && !gold
+    return { dl, dlo, zone: blue ? 'b' : relBlue ? 'r' : purple ? 'f' : gold ? 'y' : null }
+  }
+  const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : null
   return { dl, dlo, zone }
 }
 
-// Every 15m colour a bar satisfies, WITHOUT priority (user 2026-10-12: the colours overlap — size 🟦/🩵 and shape
-// 🟧/🟪/🟩 measure different things). Same thresholds as vol15(); order 🟦 🩵 🟧 🟪 🟩.
+// Every 15m colour a bar satisfies, WITHOUT priority (user 2026-10-12: size 🟦/🩵 and shape 🟪/🟨 overlap).
+// Same thresholds as vol15(); order 🟦 🩵 🟪 🟨.
 export function vol15Flags(b) {
   const o = b?.vol_open_x, c = b?.vol_close_x, m = b?.vol_mid_x, crel = b?.vol_close_rel
   if (c == null || m == null || o == null) return null
   const T = VOL_TH['15m']
   const dl = r1(m - c), dlo = r1(o - m)
   const light = crel != null ? crel < 0.8 : c < T.C_blue_fallback
-  const band = (x) => Math.abs(x) >= 0.3 && Math.abs(x) <= 0.8
   return {
     b: o >= T.O_blue && m >= T.M_blue && light,
     r: b?.vol_open_qrel != null && b?.vol_mid_qrel != null && crel != null && o >= b.vol_open_qrel && m >= b.vol_mid_qrel && crel < 0.8,
-    o: Math.abs(dlo) < T.dlo_zone,
-    f: Math.abs(dl) < T.dl_zone,
-    g: band(dl) && band(dlo),
+    f: dl >= 0 && !(Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8),
+    y: Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8,
   }
 }
 
@@ -83,4 +83,4 @@ export const VOL_TF_FIELDS = {
 }
 export const volTfRow = (b, tf) => { const [o, c, m, cr] = VOL_TF_FIELDS[tf](b); return { o, c, m, crel: cr, ...vol15(o, c, m, cr, tf) } }
 
-export const VOL15_ZONE_NAME = { b: 'BLUE', r: 'CYAN', o: 'ORANGE', f: 'FUCHSIA', g: 'GREEN' }
+export const VOL15_ZONE_NAME = { b: 'BLUE', r: 'CYAN', f: 'FUCHSIA', y: 'GOLD', o: 'ORANGE' }

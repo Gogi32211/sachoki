@@ -620,14 +620,13 @@ export const SIG_GROUPS = [
   { key: '_dn9', label: 'DN9', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN9' },
   // 💥15m zones of the latest session (2026-10-10) — same definition as the Superchart cell (lib/vol15.js).
   // Filters only (noV4). 🟦 = heavy open + intraday event + not-heavy close: 3-bar pivot ~33 % vs ~20 %,
-  // descriptive, no direction. V3 zones (2026-10-12): 🟧 = |ΔO| < 0.3 (turn ×1.00), 🟪 = |Δ| < 0.3 (×1.11),
-  // 🟩 = 0.3 ≤ |Δ|,|ΔO| ≤ 0.8 (×1.09, no stable return).
+  // descriptive, no direction. V4 (ZONE_V4 2026-10-12, VERIFY 2024-26): 🩵 ×1.28 · 🟪 Δ≥0 out of 🟨 ×1.12 ·
+  // 🟨 |Δ|,|ΔO|≤0.8 ×1.06; no colour has a return edge.
   { divider: true, label: '💥15m · O/C/M' },
   { key: '_v15_b', label: '🟦 O≥4.5·M≥3·C<0.8×', cls: 'text-blue-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'b' },
   { key: '_v15_r', label: '🩵 O,M≥own p70·C<0.8×', cls: 'text-cyan-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'r' },
-  { key: '_v15_o', label: '🟧 |ΔO|<0.3', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'o' },
-  { key: '_v15_f', label: '🟪 |Δ|<0.3', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
-  { key: '_v15_g', label: '🟩 0.3≤|Δ|,|ΔO|≤0.8', cls: 'text-green-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'g' },
+  { key: '_v15_f', label: '🟪 Δ≥0 (out of 🟨)', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
+  { key: '_v15_y', label: '🟨 |Δ|,|ΔO|≤0.8', cls: 'text-yellow-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'y' },
   // 🔄 TURN% (TURN_PCT_V1) — chance the latest bar is a 3-bar pivot (high OR low); never a direction
   { key: '_turn30', label: '🔄 ≥30%', cls: 'text-amber-300 font-semibold', noV4: true, custom: r => (r.turn_pct ?? -1) >= 30 },
   { key: '_turn40', label: '🔄 ≥40%', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => (r.turn_pct ?? -1) >= 40 },
@@ -2864,7 +2863,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       flat.conf_top = r.conf_top ?? ''
       flat.conf_ext = r.conf_ext ?? ''
       flat.conf_ext_top = r.conf_ext_top ?? ''
-      { const v = vol15Row(r); flat.vol15_zone = ({ b: 'BLUE', r: 'CYAN', o: 'ORANGE', f: 'FUCHSIA', g: 'GREEN' })[v.zone] ?? ''; flat.vol15_d = v.dl ?? ''; flat.vol15_do = v.dlo ?? '' }
+      { const v = vol15Row(r); flat.vol15_zone = ({ b: 'BLUE', r: 'CYAN', f: 'FUCHSIA', y: 'GOLD' })[v.zone] ?? ''; flat.vol15_d = v.dl ?? ''; flat.vol15_do = v.dlo ?? '' }
       flat.pullback_display_compact      = pullbackCompact(r.pullback)
       flat.rare_reversal_display_compact = rareCompact(r.rare_reversal)
 

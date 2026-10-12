@@ -1,0 +1,9 @@
+{"study":"ZONE_V4","approved":"user 2026-10-12 'Seamowme jer yvelaferi' — colours chosen on MINE 2021-23 (GOLD_GRID_V1 + the Δ-band scan), VERIFY untouched until now",
+ "colours (display priority, mutually exclusive)":{"🟦":"O>=4.5 & M>=3 & C<0.8×norm (no norm: C<4)","🩵":"O>=own p70 & M>=own p70 (prev 120 sessions, min 60) & C<0.8×norm","🟨":"|Δ|<=0.8 & |ΔO|<=0.8","🟪":"Δ>=0 and outside 🟨","🟧":"Δ<=−2","none":"everything else"},
+ "values":"15m O,C,M rounded 0.1, Δ=M−C, ΔO=O−M rounded 0.1; ocm_pivot rows (c>=5, dv20>=5M)",
+ "turn tests T1..T5":"lift = Σ piv3 / Σ location-stratum rate (st, rates from all bars of the same period) for 🟦, 🩵, 🟨, 🟪 (expected >1) and 🟧 (expected <1)",
+ "return tests R1..R5":"xbook (book60 vs same-day × ATR bucket; conf_oos hav rows, ends 2026-07-16) of each colour minus 'none', stratified by st; two-sided",
+ "multiplicity":"k=10 Bonferroni → two-sided 99.5 % day-clustered bootstrap CI (1000)",
+ "PASS (each)":["VERIFY 2024-01..2026-09 CI excludes 1 (turn) / 0 (return) on the stated side (turn) or either side (return)","same side in 2024, 2025 and 2026","same side in $21-89"],
+ "M1 TURN_PCT_V4":"TURN_PCT_V1 design with zones {B,R,Y,P,K,N} from the colours above; five checks; compared with V3 (8.43e-4) — ship V4 only if it passes AND is not worse than V3",
+ "VERIFY":"read once"}

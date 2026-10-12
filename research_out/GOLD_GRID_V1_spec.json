@@ -1,0 +1,7 @@
+{"study":"GOLD_GRID_V1","approved":"user 'kargi gazome' 2026-10-12 to the plan: grid the 🟨 square, measure on 2021-23 only, user names/merges colours, then VERIFY 2024-26 once",
+ "values":"15m O, C, M rounded 0.1; Δ = M − C, ΔO = O − M rounded 0.1; ocm_pivot rows (c>=5, dv20>=5M); 🟦 bars excluded",
+ "grid":{"Δ":{"A":"-0.8..-0.5","B":"-0.4..-0.3","C":"-0.2..+0.2","D":"+0.3..+0.4","E":"+0.5..+0.8"},"ΔO":{"lo":"|ΔO| <= 0.2","hi":"0.3 <= |ΔO| <= 0.8"}},
+ "outside":"bars outside the 🟨 square (|Δ| > 0.8 or |ΔO| > 0.8) = reference",
+ "metric":"turn lift = Σ piv3 / Σ location-stratum rate (st, 20 cells, rates from all MINE bars); also pivot-high and pivot-low lifts separately; day-clustered 95 % CI; 2022 and 2023 separately",
+ "stage 1 (this run)":"MINE 2021-08-02..2023-12-31 ONLY — VERIFY untouched",
+ "stage 2 (after the user merges cells into colours)":"the merged colours are frozen, then VERIFY 2024-01..2026-09 read once: lift CI excludes 1, same side in 2024/2025/2026, same side in $21-89"}
