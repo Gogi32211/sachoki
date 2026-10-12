@@ -11,7 +11,7 @@
 //          (the earlier absolute rule, ×1.40). Thresholds chosen on the same data — descriptive, no direction.
 //   'o' 🟧 |Δ| ≤ 0.3 and |ΔO| ≤ 0.3 (user display zone)
 //   'f' 🟪 |Δ| ≤ 0.3 (user display zone; |Δ| small ≈ turn zone, VOL15_SPLIT_V1)
-//   'g' 🟩 0.3 < |Δ| ≤ 0.6 and 0.3 < |ΔO| ≤ 0.6 (user 2026-10-12, display only, 15m only; untested; the
+//   'g' 🟩 0.3 ≤ |Δ| ≤ 0.8 and 0.3 ≤ |ΔO| ≤ 0.8 (user 2026-10-12, display only, 15m only; untested; the
 //          TURN% model still reads these bars as 'no zone', so the percentages do not change)
 const r1 = x => Math.round(x * 10) / 10
 const r2 = x => Math.round(x * 100) / 100
@@ -36,11 +36,15 @@ export function vol15(o, c, m, crel, tf = '15m') {
   const T = VOL_TH[tf], rr = T.dp === 1 ? r1 : r2
   const dl = m != null ? rr(m - c) : null
   const dlo = m != null && o != null ? rr(o - m) : null
-  const inD = dl != null && dl >= -T.dl_zone && dl <= T.dl_zone
-  const inDO = dlo != null && dlo >= -T.dlo_zone && dlo <= T.dlo_zone
+  // 15m: STRICT bounds (user 2026-10-12: −0.3 < Δ < 0.3, −0.3 < ΔO < 0.3). 30m / 1H keep their frequency-matched ≤.
+  // The 🔄 TURN% model keeps its own tested ≤ 0.3 zones (backend turn_pct.state_codes) — display ≠ model at exactly ±0.3.
+  const strict = tf === '15m'
+  const within = (x, lim) => x != null && (strict ? Math.abs(x) < lim : Math.abs(x) <= lim)
+  const inD = within(dl, T.dl_zone)
+  const inDO = within(dlo, T.dlo_zone)
   const lightClose = crel != null ? crel < 0.8 : c < T.C_blue_fallback
   const blue = o != null && m != null && o >= T.O_blue && m >= T.M_blue && lightClose
-  const band = (x) => x != null && Math.abs(x) > 0.3 && Math.abs(x) <= 0.6
+  const band = (x) => x != null && Math.abs(x) >= 0.3 && Math.abs(x) <= 0.8
   const green = tf === '15m' && band(dl) && band(dlo)
   const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : green ? 'g' : null
   return { dl, dlo, zone }
