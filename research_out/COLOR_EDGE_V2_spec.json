@@ -1,0 +1,9 @@
+{"study":"COLOR_EDGE_V2","approved":"user 'ki' 2026-10-12 (5-line plan)",
+ "fires":"data/opportunities_pprtv_fixed_2026-10-11.parquet — every edge-book fire (73 families); fire bar = sig_date; a fire needs a colour-evaluable 15m day (ocm_pivot rows) and an xbook (conf_oos 'hav' rows, ends 2026-07-16)",
+ "colour flags on the fire bar (no priority, as the 🎨 row)":{"🟦":"O>=4.5 & M>=3 & C<0.8×norm (no norm: C<4)","🩵":"O>=own p70 & M>=own p70 (prev 120 sessions, min 60) & C<0.8×norm, not 🟦","🟪":"Δ>=0 & C<0.8×norm & not gold","🟨":"|Δ|<=0.8 & |ΔO|<=0.8","any":"any of the four"},
+ "metric":"xbook (book60 minus same-day × ATR bucket) of coloured fires minus uncoloured fires WITHIN FAMILY; stratum weight nA*nB/(nA+nB); day-clustered bootstrap (1000)",
+ "primary (k=5, two-sided 99.5 %)":"pooled over all families, one test per flag (🟦 🩵 🟪 🟨 any): VERIFY CI excludes 0, same sign in 2024/2025/2026, same sign in $21-89, nA >= 300",
+ "search":"family × flag cells (73 × 4) on MINE 2021-08-02..2023-12-31 only: eligible if nA >= 200, same sign in 2022 and 2023, same sign in $21-89; top-10 by day-clustered t frozen to selected.json before VERIFY",
+ "verify of the top-10 (k=10, two-sided 99.75 %)":"VERIFY 2024-01-01..2026-07-16 CI excludes 0, same sign in >= 2 of 2024/2025/2026 and all with data, same sign in $21-89, nA >= 300",
+ "prior":"COLOR_X (2026-10-11, old colours) and TURN_SIG_MINE_V1 (🔄+ spikes × 257 signals) were NULL; expectation NULL",
+ "if PASS":"pooled → colour mark on the edge chip; family cell → booster mark for that family (ask first)","if FAIL":"line closed, memory note"}
