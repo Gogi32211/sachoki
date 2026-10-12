@@ -2880,7 +2880,7 @@ export default function SuperchartPanel({
                           title="🎨 ამ ბარზე შესრულებული ყველა 15m ფერი, პრიორიტეტის გარეშე, თანმიმდევრობით 🟦 🩵 🟪 🟨. 💥15m უჯრა ერთ ფერს აჩვენებს (პრიორიტეტით); აქ ჩანს, რომელი ფერები ემთხვევა ერთმანეთს.">🎨</td>
                       {bars.map((b, i) => {
                         const fl = vol15Flags(b)
-                        const SQ = [['b', '#2563eb', '🟦'], ['r', '#0891b2', '🩵'], ['f', '#c026d3', '🟪'], ['y', '#ca8a04', '🟨']]
+                        const SQ = [['b', '#2563eb', '🟦'], ['r', '#0891b2', '🩵'], ['f', '#c026d3', '🟪'], ['y', '#f5b301', '🟨']]
                         const on = fl ? SQ.filter(([k]) => fl[k]) : []
                         return (
                           <td key={i} className="px-0 py-0.5 text-center border-r border-white/[0.05]" style={{ width: CELL_W, minWidth: CELL_W }}
@@ -2888,25 +2888,6 @@ export default function SuperchartPanel({
                             <div className="flex items-center justify-center gap-[2px]">
                               {on.map(([k, col]) => <span key={k} className="inline-block rounded-[2px]" style={{ width: 10, height: 10, background: col }} />)}
                             </div>
-                          </td>
-                        )
-                      })}
-                    </tr>
-                  )))
-                  /* 🟨 |Δ|,|ΔO| ≤ 0.8 (user 2026-10-12): a plain gold square on every bar where BOTH 15m deltas are within ±0.8,
-                     whatever its colour zone — so runs of such bars read as a ZONE. Display only, untested. */
-                  add('v15gold', '🟨 |Δ|,|ΔO|≤0.8', (tf === '1d' && (
-                    <tr className="border-t border-white/[0.06]">
-                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
-                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
-                          title="🟨 ოქროსფერი კვადრატი = ამ დღეს 15m-ის ორივე დელტა ±0.8-ის ფარგლებშია: |Δ| = |M − C| ≤ 0.8 და |ΔO| = |O − M| ≤ 0.8 (ფერის ზონის მიუხედავად). ზედიზედ კვადრატები = ზონა. მხოლოდ ჩვენება — შეუმოწმებელი.">🟨≤0.8</td>
-                      {bars.map((b, i) => {
-                        const { dl, dlo } = vol15Row(b)
-                        const on = dl != null && dlo != null && Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8
-                        return (
-                          <td key={i} className="px-0 py-0.5 text-center border-r border-white/[0.05]" style={{ width: CELL_W, minWidth: CELL_W }}
-                              title={dl == null ? '' : `Δ ${dl.toFixed(1)} · ΔO ${dlo != null ? dlo.toFixed(1) : '—'}${on ? ' — ორივე ≤ 0.8' : ''}`}>
-                            {on && <span className="inline-block rounded-sm align-middle" style={{ width: 14, height: 14, background: '#f5b301' }} />}
                           </td>
                         )
                       })}
