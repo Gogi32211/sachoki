@@ -1,0 +1,16 @@
+{
+ "study": "PIVOT_POINTS_V1",
+ "date": "2026-10-12",
+ "question": "At an S&P 500 new 10-day low, does the bar's relation to classic floor-pivot levels (prior day / week / month) or to the swing-pivot structure mark the bars that become confirmed bottoms?",
+ "base": "BOTTOM_FINGERPRINT_V1 AMENDMENT_1 frame (frame_a1.parquet): sp500, close>=21, new 10d low, 2021-10-01..2026-10-09, censored rows dropped; label y2 = min(low[t+1..t+5])>low[t] AND max(close[t+1..t+20])>=close[t]+2*atr; strata pos20 quintile x atr% tercile x (close-low)/atr quartile x year (MINE cuts)",
+ "levels": "floor pivots from the PRIOR completed period P in {D: previous session, W: previous ISO week, M: previous calendar month}: PP=(H+L+C)/3, S1=2PP-H, S2=PP-(H-L), S3=L-2(H-PP), R1=2PP-L, R2=PP+(H-L), R3=H+2(PP-L)",
+ "cells_levels": "per (P, level): TOUCH |low-L|<=0.25*atr; RECLAIM low<L and close>L; FAIL high>=L and close<L. 63 cells",
+ "cells_confluence": "CONF2_TOUCH: >=2 S-levels from different periods within 0.5*atr of low; CONF3_TOUCH: >=3; CONF2_RECLAIM: >=2 S-levels (different periods) in [low, close]; ANY_S_RECLAIM: any S-level of any period in (low, close). 4 cells",
+ "cells_structure": "last CONFIRMED 3-3 pivot low (pivot at i usable from i+3<=t-1... stamped at i+3, must be <= t): HL low[t]>plow+0.5atr; LL low[t]<plow-0.5atr; NEAR otherwise; TESTS = number of confirmed pivot lows in the prior 120 bars within +-0.5*atr of low[t]: 0 / 1 / >=2. 6 cells",
+ "k": 73,
+ "statistic": "lift = sum(y2|cell)/sum(stratum base|cell), day-clustered bootstrap 1000, alpha 0.05/73/2; xbook same-stratum diff descriptive",
+ "pass": "VERIFY lift CI lo>1 AND >=4 of 2022..2026 AND >=200 VERIFY fires AND max ticker share<=20%; ANTI mirrored",
+ "windows": "MINE 2021-10-01..2023-12-31 (ordering), VERIFY 2024-01-01..2026-10-09 read ONCE",
+ "prediction": "weekly/monthly S2-S3 RECLAIM and HL with TESTS>=2 are the only plausible survivors; daily levels are noise",
+ "seed": 1014
+}
