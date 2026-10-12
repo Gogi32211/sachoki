@@ -1,0 +1,28 @@
+{
+ "study": "ACC_STATE_V1",
+ "date": "2026-10-12",
+ "question": "At an S&P 500 new 10-day low, does the STATE of the base (Wyckoff accumulation descriptors measured up to t) mark the bars that become confirmed bottoms?",
+ "base": "BOTTOM_FINGERPRINT_V1 AMENDMENT_1 frame: sp500, close>=21, new 10d low, 2021-10-01..2026-10-09, censored dropped; label y2; strata pos20 quintile x atr% tercile x (close-low)/atr quartile x year (MINE cuts)",
+ "descriptors_PIT": {
+  "age": "bars since the 60-bar high (argmax high over t-60..t)",
+  "width": "(max high - min low over t-25..t-1) / atr",
+  "depth": "(min low over t-60..t-1 - low[t]) / atr  (>0 = undercut of the 60-bar floor, <0 = new 10d low still above the floor)",
+  "tests": "count of new-10d-low bars in t-60..t-1",
+  "voldry": "mean volume t-20..t-1 / mean volume t-80..t-21",
+  "ad20": "(AD[t-1] - AD[t-21]) / mean volume t-21..t-1, Chaikin A/D line = cumsum(((C-L)-(H-C))/(H-L) * V)",
+  "rs20": "(close/SPY)[t-1] / (close/SPY)[t-21] - 1"
+ },
+ "cells_quartiles": "each descriptor in quartiles by MINE cuts: 7 x 4 = 28 cells; ladder (Spearman over quartile lifts, span Q4-Q1) reported descriptively",
+ "composites_prereg": {
+  "WYCKOFF": "SPRING (0<=depth<=0.5) & DRY (voldry < MINE median) & ADUP (ad20 > 0)",
+  "WYCKOFF_RS": "WYCKOFF & rs20 > 0",
+  "ANTI": "DEEP (depth > 1.5) & VOLUP (voldry > MINE p75) & ADDN (ad20 < 0)",
+  "COIL_SPRING": "NARROW (width < MINE p25) & SPRING"
+ },
+ "k": 32,
+ "statistic": "lift = sum(y2|cell)/sum(stratum base|cell); day-clustered bootstrap 1000; alpha 0.05/32/2; xbook same-stratum diff descriptive",
+ "pass": "VERIFY lift CI lo>1 AND >=4 of 2022..2026 AND >=200 VERIFY fires AND max ticker share<=20%; ANTI mirrored",
+ "windows": "MINE 2021-10-01..2023-12-31 (cuts, ordering); VERIFY 2024-01-01..2026-10-09 read ONCE",
+ "prediction": "depth (spring vs collapse) and width (coil) carry it; voldry and ad20 are null",
+ "seed": 1015
+}
