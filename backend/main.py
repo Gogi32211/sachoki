@@ -179,6 +179,19 @@ async def lifespan(app: FastAPI):
                     log.info("edge frame warmed %s", _key)
                 except Exception as _e:
                     log.warning("edge frame warmup %s failed: %s", _key, _e)
+            # ── GC freeze (2026-10-12): the warm frames (3M + 5M rows as per-ticker DataFrames), the 2.1M-entry
+            # h1_quiet map and friends are ~1.3 GB of long-lived Python containers. Every full collection walked
+            # all of them while holding the GIL, and during those walks every request stalled (/api/health took
+            # 5-15+ s, Superchart 50-175 s; a process sample showed the main thread in set_traverse). Moving the
+            # warm graph to the permanent generation takes it out of every later collection. Anything built
+            # afterwards (rank_map, per-ticker edge maps) is still collected normally.
+            try:
+                import gc as _gc
+                _gc.collect()
+                _gc.freeze()
+                log.info("gc.freeze after warm-up: %d objects frozen", _gc.get_freeze_count())
+            except Exception:
+                log.exception("gc.freeze skipped (non-fatal)")
         threading.Thread(target=_warm_edge_frames, daemon=True, name="edge-warmup").start()
         scheduler = BackgroundScheduler(timezone="America/New_York")
         def _scheduled_scan():

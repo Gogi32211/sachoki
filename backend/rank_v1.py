@@ -9,7 +9,7 @@ scan; the startup warmer fills it). TTL 1h, keyed on the frame's as_of.
 RANK_V1 verdict to keep in mind: adding the display layers (B) or the score layers (C) LOWERED the top-10 head in both
 windows — this column is the plain state table on purpose."""
 from __future__ import annotations
-import os, json, time, logging
+import os, json, time, logging, threading
 import numpy as np
 import pandas as pd
 
@@ -22,6 +22,7 @@ PX_BANDS = ((0.0, 21.0, "<21"), (21.0, 89.0, "21-89"), (89.0, 377.0, "89-377"), 
 _MODEL: dict = {}
 _MODEL_MTIME: list = [0.0]
 _MAP: list = [0.0, "", {}]                  # [built_at, as_of, {(ticker, date): row}]
+_BUILD_LOCK = threading.Lock()
 _FAM: dict = {}
 
 
@@ -112,6 +113,17 @@ def rank_map(build: bool = False) -> dict:
         return {}
     if _MAP[2] and _MAP[1] == str(as_of) and (time.time() - _MAP[0]) < 3600:
         return _MAP[2]
+    # SINGLE-FLIGHT (2026-10-12): without this every concurrent Superchart request rebuilt the 205k-row map in
+    # parallel when the hour expired (7 rebuilds of 18-70 s in 2.4 h, each holding the GIL). The first caller
+    # builds; the others wait on the lock and reuse its result.
+    with _BUILD_LOCK:
+        if _MAP[2] and _MAP[1] == str(as_of) and (time.time() - _MAP[0]) < 3600:
+            return _MAP[2]
+        return _build_rank_map(model, grp, as_of)
+
+
+def _build_rank_map(model, grp, as_of) -> dict:
+    import edge_replay as E
     t0 = time.time(); rows = []
     setups = [(name, col, _family(name)) for name, col in E.SETUPS]
     for tk, g in grp.items():

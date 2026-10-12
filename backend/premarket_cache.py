@@ -55,6 +55,7 @@ _REQUEST_TIMEOUT = (5, 20)
 
 # ── Cache state ──────────────────────────────────────────────────────────────
 _lock:        threading.Lock = threading.Lock()
+_refresh_lock: threading.Lock = threading.Lock()   # single-flight for the vendor refresh (see get_premarket)
 _data:        dict[str, dict] = {}   # ticker → {pm_price, pm_chg_pct, fetched_at}
 _fetched_at:  dict[str, float] = {}  # ticker → unix timestamp of last successful fetch
 
@@ -218,29 +219,34 @@ def get_premarket(tickers: list[str]) -> dict[str, dict]:
     if not tickers:
         return {}
 
-    now = time.time()
     tickers_upper = [t.upper() for t in tickers if t]
 
-    # Split into stale vs fresh
-    stale = [t for t in tickers_upper
-             if now - _fetched_at.get(t, 0) > _CACHE_TTL]
-
-    if stale:
-        log.info("premarket_cache: refreshing %d stale tickers", len(stale))
-        raw_snaps: dict[str, dict] = {}
-        for i in range(0, len(stale), _BATCH_SIZE):
-            batch = stale[i : i + _BATCH_SIZE]
-            raw_snaps.update(_fetch_batch(batch))
-
+    # SINGLE-FLIGHT refresh (2026-10-12). The stale set used to be computed outside any lock, so every
+    # concurrent caller (3 open tabs × 3 chunks of 200) saw the same stale tickers and each hit the vendor
+    # for them before anyone recorded the fetch: 264 /api/premarket calls produced 79 vendor refreshes in
+    # ~10 minutes against a 15-minute TTL, each ~1.3 s on a server thread. Now one caller refreshes while
+    # the others wait on _refresh_lock and then find the entries fresh.
+    with _refresh_lock:
+        now = time.time()
         with _lock:
-            for ticker in stale:
-                snap = raw_snaps.get(ticker)
-                if snap:
-                    _data[ticker]       = _parse_snapshot(snap)
-                    _fetched_at[ticker] = now
-                else:
-                    # Mark attempted so we don't spam the API for missing tickers
-                    _fetched_at[ticker] = now
+            stale = [t for t in tickers_upper
+                     if now - _fetched_at.get(t, 0) > _CACHE_TTL]
+        if stale:
+            log.info("premarket_cache: refreshing %d stale tickers", len(stale))
+            raw_snaps: dict[str, dict] = {}
+            for i in range(0, len(stale), _BATCH_SIZE):
+                batch = stale[i : i + _BATCH_SIZE]
+                raw_snaps.update(_fetch_batch(batch))
+
+            with _lock:
+                for ticker in stale:
+                    snap = raw_snaps.get(ticker)
+                    if snap:
+                        _data[ticker]       = _parse_snapshot(snap)
+                        _fetched_at[ticker] = now
+                    else:
+                        # Mark attempted so we don't spam the API for missing tickers
+                        _fetched_at[ticker] = now
 
     with _lock:
         out = {t: dict(_data[t]) for t in tickers_upper if t in _data}
