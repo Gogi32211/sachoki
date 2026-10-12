@@ -10,7 +10,8 @@
 //          (weakest year ×1.42). Without a norm (< 40 sessions of 15m history) it falls back to C < 4
 //          (the earlier absolute rule, ×1.40). Thresholds chosen on the same data — descriptive, no direction.
 //   15m display V4 (ZONE_V4, user 2026-10-12; VERIFY 2024-26 turn lift vs location in brackets, k=10):
-//   'b' 🟦 ×1.45 · 'r' 🩵 ×1.28 · 'f' 🟪 Δ ≥ 0 outside 🟨 ×1.12 · 'y' 🟨 |Δ| ≤ 0.8 and |ΔO| ≤ 0.8 ×1.06.
+//   'b' 🟦 ×1.45 · 'r' 🩵 ×1.28 · 'f' 🟪 Δ ≥ 0 outside 🟨 ×1.12 (backgrounds); 🟨 |Δ|,|ΔO| ≤ 0.8 ×1.06 is shown
+//   only in the 🟨 / 🎨 rows (vol15Flags), not as a background.
 //   🟧 / 🟩 backgrounds were removed on 15m (🟧 Δ ≤ −2 is the ordinary day, 69 %, ×0.955). No colour has a return
 //   edge. The 🔄 TURN% model keeps its V3 zones (a V4 refit was weaker), so display ≠ model zones on purpose.
 //   30m / 1H keep the old 🟦 / 🟧 (both small) / 🟪 (|Δ| small) logic.
@@ -51,7 +52,9 @@ export function vol15(o, c, m, crel, tf = '15m', oq = null, mq = null) {
   if (tf === '15m') {
     const gold = dl != null && dlo != null && Math.abs(dl) <= 0.8 && Math.abs(dlo) <= 0.8
     const purple = dl != null && dl >= 0 && !gold
-    return { dl, dlo, zone: blue ? 'b' : relBlue ? 'r' : purple ? 'f' : gold ? 'y' : null }
+    // 🟨 is NOT a background any more (user 2026-10-12: weakest colour ×1.06 and it floods evenly-traded names —
+    // PLTR 27 % of days); it lives in the 🟨 row and the 🎨 row only
+    return { dl, dlo, zone: blue ? 'b' : relBlue ? 'r' : purple ? 'f' : null }
   }
   const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : null
   return { dl, dlo, zone }

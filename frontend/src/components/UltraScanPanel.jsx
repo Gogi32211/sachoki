@@ -7,7 +7,7 @@ import CodeCandleChart from './CodeCandleChart'
 import { gexSortVal, vrpSortVal, requestGexBulk, subscribeGex } from '../gexStore'
 import { anatSortVal, anatomyReady, getAnatomy, requestAnatomy, subscribeAnatomy } from '../anatomyStore'
 import { atrForecast } from '../atrForecast'
-import { vol15Row } from '../lib/vol15'
+import { vol15Row, vol15Flags } from '../lib/vol15'
 import { v4Score, v4FiredLabels, v4FromKeys } from '../lib/v4Score'
 import { V4_WEIGHTS } from '../lib/v4Weights'
 import { V4_EXTRA_GROUPS } from '../lib/v4ExtraGroups'
@@ -626,7 +626,7 @@ export const SIG_GROUPS = [
   { key: '_v15_b', label: '🟦 O≥4.5·M≥3·C<0.8×', cls: 'text-blue-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'b' },
   { key: '_v15_r', label: '🩵 O,M≥own p70·C<0.8×', cls: 'text-cyan-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'r' },
   { key: '_v15_f', label: '🟪 Δ≥0 (out of 🟨)', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
-  { key: '_v15_y', label: '🟨 |Δ|,|ΔO|≤0.8', cls: 'text-yellow-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'y' },
+  { key: '_v15_y', label: '🟨 |Δ|,|ΔO|≤0.8', cls: 'text-yellow-300 font-semibold', noV4: true, custom: r => !!vol15Flags(r)?.y },
   // 🔄 TURN% (TURN_PCT_V1) — chance the latest bar is a 3-bar pivot (high OR low); never a direction
   { key: '_turn30', label: '🔄 ≥30%', cls: 'text-amber-300 font-semibold', noV4: true, custom: r => (r.turn_pct ?? -1) >= 30 },
   { key: '_turn40', label: '🔄 ≥40%', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => (r.turn_pct ?? -1) >= 40 },
