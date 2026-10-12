@@ -1,0 +1,13 @@
+{"study":"GREEN_ZONE_V1","approved":"user 'ki' 2026-10-12 (5-line plan)",
+ "zone":"🟩 = NOT 🟦 AND 0.3 < |Δ| <= 0.8 AND 0.3 < |ΔO| <= 0.8, Δ = M − C and ΔO = O − M from the 15m O/C/M rounded to 0.1 (user-set, nothing fitted)",
+ "rows":"ocm_pivot rows (c>=5, dv20>=5M, 15m day present), label piv3; uncoloured = TURN_PCT_V1 zone N and not 🟩",
+ "H1":"turn: pivot-rate lift of 🟩 over uncoloured bars in the same location stratum (20 st cells) — lift = Σ piv3(🟩) / Σ uncoloured-rate(st); two-sided",
+ "H2":"🔄 improvement: TURN_PCT_V1 cell model with 🟩 as its own zone (zone G) vs V1, both fitted on MINE 2021-08..2023-12 (K=200); dBrier > 0",
+ "H3":"return: xbook (book60 vs same-day x ATR bucket; conf_oos, ends 2026-07-16) of 🟩 minus uncoloured, stratified by pos20 band (low pq 0-1 / mid pq 2 / high pq 3-4), stratum weight nA*nB/(nA+nB); two-sided",
+ "multiplicity":"k=3 Bonferroni → two-sided 98.33 % day-clustered bootstrap CI (1000)",
+ "VERIFY":"2024-01-01..2026-09-30 (H3 to 2026-07-16), read once",
+ "PASS":{"H1":["VERIFY CI of lift excludes 1","same side of 1 in >= 4 of 5 years 2022..2026","same side in $21-89"],
+         "H2":["dBrier CI > 0","> 0 in 2024, 2025 and 2026","> 0 in $21-89"],
+         "H3":["VERIFY CI excludes 0","same sign in >= 4 of 5 years","same sign in $21-89"]},
+ "if PASS":"H2 → propose a TURN% refit with the 🟩 zone (ask first); H3 → propose a Superchart mark (ask first); H1 alone → tooltip note only",
+ "if FAIL":"🟩 stays display only"}
