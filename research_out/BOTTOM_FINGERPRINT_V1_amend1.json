@@ -1,0 +1,13 @@
+{
+ "study": "BOTTOM_FINGERPRINT_V1 AMENDMENT_1",
+ "date": "2026-10-12",
+ "parent_seal": "5c5f3f2e7ac824a3",
+ "reason": "V1 read showed the bottom label is coupled to the bar's own close position: P(bottom) by (close-low)/ATR quartile = 0.09/0.14/0.23/0.44. Top V1 cells (best_long, bo_up, vbo_up) sit at 1.3-1.7 ATR above the low. Declared AFTER the V1 read; V1 result.parquet is kept unchanged.",
+ "changes": [
+  "strata add (close-low)/atr_14 quartile (MINE cuts) -> pos20 quintile x atr% tercile x clv quartile x year",
+  "label y2 (close-relative): min(low[t+1..t+5]) > low[t] AND max(close[t+1..t+20]) >= close[t] + 2*atr_14[t]; y1 kept and reported with the new strata",
+  "CONF>=10 -> CONF>0 (conf_mine scale max 8.12; >=10 never fires); composites use Zone-Retest instead of ZRT (ZRT family = T5/R2L bars, zero overlap with R2X by construction): V1 ZR&R2X, V2 T3RS&ZR, V3 R2X&CONF>0, V4 ECHO&ZR, V5 CONF>0&EDGE, V6 ZR&ECHO&CONF>0"
+ ],
+ "pass": "unchanged: VERIFY lift CI lo > 1 at alpha 0.05/k/2, >=4 of 5 years, >=200 VERIFY fires, max ticker share <= 20%",
+ "seed": 1013
+}

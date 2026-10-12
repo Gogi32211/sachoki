@@ -1,0 +1,15 @@
+{
+ "study": "BOTTOM_FINGERPRINT_V1",
+ "date": "2026-10-12",
+ "question": "Among S&P 500 bars that print a NEW 10-day low (the V 2026-10-02 situation), which app signals are concentrated on the bars that become CONFIRMED bottoms? Descriptive enrichment; return read alongside.",
+ "universe": "bars.universe='sp500' ticker list (622 incl. historical members); AMD excluded (absent from the signal frame); close>=21 at t",
+ "period": "2021-10-01..2026-10-09; MINE 2021-10-01..2023-12-31 sets the order; VERIFY 2024-01-01..2026-10-09 read ONCE",
+ "candidate": "low[t] < min(low[t-10..t-1]) (10 prior bars required)",
+ "label_bottom": "min(low[t+1..t+5]) > low[t] AND max(close[t+1..t+20]) >= low[t] + 2*atr_14[t]; rows with <20 forward bars are CENSORED (dropped), never carried forward",
+ "strata": "pos20 quintile (MINE quantiles within candidates) x atr%/close tercile (MINE quantiles) x calendar year",
+ "cells": "every binary column of turn_sig/frame.parquet (sig_*, T=/Z=/L=/VOL=/U=/DN= codes, EDGE=family) with >=300 MINE candidate fires, plus: CONF>=10 (conf_mine), TURNP>=50 (turn_plus store), R2X (bar_line5 contains R2X), REV_ECHO (rev_4h & rev_1h, mature), V1 ZRT&R2X, V2 T3RS&ZRT, V3 R2X&CONF>=10, V4 REV_ECHO&ZRT, V5 CONF>=10&any EDGE, V6 ZRT&REV_ECHO&CONF>=10. 🕐DR has no history store and is NOT testable here.",
+ "statistic": "lift = sum(y|cell)/sum(stratum base rate|cell), base rate from the SAME window; day-clustered bootstrap (1000) CI at alpha=0.05/k/2 two-sided; xbook stratified same-stratum diff (point + CI) is DESCRIPTIVE only",
+ "pass": "VERIFY lift CI lo > 1 (Bonferroni, k = number of cells) AND lift > 1 in >=4 of 2022..2026 AND >=200 VERIFY fires AND max single-ticker share of VERIFY fires <= 20%",
+ "also_report": "cells with lift CI hi < 1 (anti-bottom = continuation markers) under the same rule; the 'finds bottoms but does not pay' set = PASS and xbook diff CI hi < 0 or point <= 0",
+ "seed": 1012
+}
