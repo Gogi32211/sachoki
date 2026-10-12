@@ -1,0 +1,13 @@
+{"study":"TURN_SIG_MINE_V1","approved":"user 'ki' 2026-10-12 (5-line plan)",
+ "turn_plus":"p+ fitted on MINE only (TURN_GAP_V1 construction); rows = ticker-days with p+ AND an xbook (conf_oos 'hav' universe: close>=5, 20d $vol>=3M); AMD excluded",
+ "spike":"p+ >= 0.25. LOW side: pos20 <= 0.40. HIGH side: pos20 >= 0.60",
+ "signals":"every app 1D signal: binary sig_* columns + the EXTRA list of conf_oos/run.py (bo/bx/be/vbo, fbo, load, bf, rocket, hilo, best_long, tz_bull, w2_*, wt_*, ad_*, prebreak_*, pb_*, wyc_*), one-hot of t_sig / z_sig / l_sig / vol_bucket / u_sig / dn_sig values, and every edge-book family fire (opportunities_pprtv_fixed sig_date). A candidate needs >= 500 MINE occurrences to enter.",
+ "windows":{"same":"signal at t AND spike at t vs signal at t AND no spike at t (event t)",
+            "signal_then_spike":"signal in t-5..t-1 AND spike at t vs signal in t-5..t-1 AND no spike at t (event t)",
+            "spike_then_signal":"signal at s AND a spike in s-3..s-1 vs signal at s AND no spike in s-3..s-1 (event s)"},
+ "metric":"diff = mean xbook(A) − mean xbook(B); xbook = book60 path-sim from the next open minus the same-day x ATR-bucket mean; one ticker-day once",
+ "MINE selection (2021-08-02..2023-12-31)":"cell eligible if nA >= 200, diff > 0 in 2022 AND 2023, diff > 0 in $21-89; ranked by day-clustered t of diff; TOP 20 frozen (written to selected.json with its sha) before VERIFY is read",
+ "VERIFY (2024-01-01..2026-07-16, read once, top-20 only)":["day-clustered bootstrap CI (1000) of diff excludes 0 at Bonferroni k=20 (two-sided 99.75 %)","diff > 0 in >= 2 of 2024 / 2025 / 2026","diff > 0 in $21-89"],
+ "search burden":"report the number of cells screened and the null expectation of the max MINE t for that many cells",
+ "if PASS":"overlap check with existing edges; new → propose a Superchart mark / edge family (ask first)",
+ "if FAIL":"line closed, recorded in memory"}
