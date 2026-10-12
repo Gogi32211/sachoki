@@ -24,6 +24,7 @@ _CACHE: dict = {"key": None, "map": {}}
 LOOKBACK_DAYS = 10
 NORM_DAYS = 120       # calendar days read for the C norm (≥ 60 sessions)
 NORM_N, NORM_MIN = 60, 40
+REL_Q = 0.70          # 🩵 relative blue: O and M at/above this percentile of the ticker's own previous 120 sessions (user 2026-10-12)
 
 
 def _r1(x):
@@ -68,6 +69,18 @@ def latest_vol15_map() -> dict:
                               row_number() OVER (PARTITION BY ticker ORDER BY d DESC) rk FROM g)
                 SELECT ticker, CASE WHEN count(*) >= {NORM_MIN} THEN median(c) END
                 FROM cx WHERE rk BETWEEN 2 AND {NORM_N + 1} GROUP BY ticker""").fetchall())
+            # 🩵 relative blue: this ticker's own REL_Q percentile of O and of M over the previous 120 sessions (min 60)
+            q90 = {r[0]: (r[1], r[2]) for r in con.execute(f"""
+                WITH b AS (SELECT ticker, CAST(date AS DATE) d, date t, volume v FROM bars
+                           WHERE volume > 0 AND date >= current_date - INTERVAL 200 DAY),
+                g AS (SELECT ticker, d, min(t) tf, max(t) tl, count(*) n, sum(v) sv, arg_min(v, t) vf, arg_max(v, t) vl
+                      FROM b GROUP BY ticker, d HAVING count(*) >= 3),
+                mm AS (SELECT b.ticker, b.d, max(b.v) mx FROM b JOIN g USING (ticker, d) WHERE b.t > g.tf AND b.t < g.tl GROUP BY 1, 2),
+                x AS (SELECT g.ticker, vf / nullif((sv - vf - vl) / (n - 2), 0) o, mx / nullif((sv - vf - vl) / (n - 2), 0) m,
+                             row_number() OVER (PARTITION BY g.ticker ORDER BY g.d DESC) rk FROM g JOIN mm USING (ticker, d))
+                SELECT ticker, CASE WHEN count(*) >= 60 THEN quantile_cont(o, {REL_Q}) END,
+                               CASE WHEN count(*) >= 60 THEN quantile_cont(m, {REL_Q}) END
+                FROM x WHERE rk BETWEEN 2 AND 121 GROUP BY ticker""").fetchall()}
             # previous session's C (raw) — the TURN% state needs "C vs yesterday"
             cprev = dict(con.execute(f"""
                 WITH b AS (SELECT ticker, CAST(date AS DATE) d, date t, volume v FROM bars
@@ -82,7 +95,10 @@ def latest_vol15_map() -> dict:
         m = {}
         for t, d, o, c, mx in rows:
             nm = norm.get(t)
+            qq = q90.get(t, (None, None))
             m[str(t).upper()] = {"date": d[:10], "o": _r1(o), "c": _r1(c), "m": _r1(mx),
+                                 "oqrel": round(qq[0], 2) if qq[0] is not None else None,
+                                 "mqrel": round(qq[1], 2) if qq[1] is not None else None,
                                  "crel": round(c / nm, 2) if (c is not None and nm) else None,
                                  "raw": (o, c, mx, (c / nm) if (c is not None and nm) else None, cprev.get(t))}
         _CACHE.update(key=key, map=m)
@@ -175,6 +191,7 @@ def attach(results: list) -> list:
             continue
         r["vol_open_x"], r["vol_close_x"], r["vol_mid_x"] = v["o"], v["c"], v["m"]
         r["vol_close_rel"] = v["crel"]
+        r["vol_open_qrel"], r["vol_mid_qrel"] = v.get("oqrel"), v.get("mqrel")
         r["vol15_date"] = v["date"]
     # 🔄 TURN% for the latest bar (same turn_pct module as the Superchart)
     try:

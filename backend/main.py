@@ -5963,12 +5963,22 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 # absolute C (×1.34 vs ×1.25, 5/5 yrs); O and M stay absolute (relative was equal / worse).
                 _crel = {}
                 _crel_raw = {}
+                _oqr, _mqr = {}, {}
                 try:
                     import pandas as _pdv
                     _cs = _pdv.Series({r[0][:10]: r[2] for r in _rows if r[2] is not None}).sort_index().astype(float)
                     _cm = _cs.shift(1).rolling(60, min_periods=40).median()
                     _crel = {d: round(float(v), 2) for d, v in (_cs / _cm).items() if v == v and _cm[d] > 0}
                     _crel_raw = {d: float(v) for d, v in (_cs / _cm).items() if v == v and _cm[d] > 0}  # TURN% buckets need it unrounded
+                    # 🩵 relative-blue inputs (user 2026-10-12): this ticker's own REL_Q percentile (vol15_latest.REL_Q, 70th)
+                    # of O and of M over the previous 120 15m sessions (min 60, today excluded) — lib/vol15.js compares to them
+                    _os = _pdv.Series({r[0][:10]: r[4] for r in _rows if r[4] is not None}).sort_index().astype(float)
+                    _ms = _pdv.Series({r[0][:10]: r[3] for r in _rows if r[3] is not None}).sort_index().astype(float)
+                    from vol15_latest import REL_Q as _RQ
+                    _oq = _os.shift(1).rolling(120, min_periods=60).quantile(_RQ)
+                    _mq = _ms.shift(1).rolling(120, min_periods=60).quantile(_RQ)
+                    _oqr = {d: round(float(v), 2) for d, v in _oq.items() if v == v}
+                    _mqr = {d: round(float(v), 2) for d, v in _mq.items() if v == v}
                 except Exception:
                     log.debug("vol15 C-norm skipped", exc_info=True)
                 # 💥30m / 💥1H (user 2026-10-11): the same O / C / M built from the SAME 15m bars, grouped into
@@ -6021,6 +6031,8 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     # counterpart of close_x, same denominator
                     _b["vol_open_x"] = _r1(_x[3]) if _x else None
                     _b["vol_close_rel"] = _crel.get(str(_b.get("date"))[:10])
+                    _b["vol_open_qrel"] = _oqr.get(str(_b.get("date"))[:10])
+                    _b["vol_mid_qrel"] = _mqr.get(str(_b.get("date"))[:10])
                 # 🔄 TURN% (TURN_PCT_V1, 2026-10-11): chance the bar is a 3-bar pivot (high or low),
                 # location × 15m state — turn_pct.py is the single implementation for every surface.
                 try:

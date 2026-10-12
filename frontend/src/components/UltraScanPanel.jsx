@@ -624,6 +624,7 @@ export const SIG_GROUPS = [
   // 🟩 = 0.3 < |Δ|,|ΔO| ≤ 0.8 (2026-10-12, display only, untested).
   { divider: true, label: '💥15m · O/C/M' },
   { key: '_v15_b', label: '🟦 O≥4.5·M≥3·C<0.8×', cls: 'text-blue-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'b' },
+  { key: '_v15_r', label: '🩵 O,M≥own p70·C<0.8×', cls: 'text-cyan-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'r' },
   { key: '_v15_o', label: '🟧 |Δ|,|ΔO|≤0.3', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'o' },
   { key: '_v15_f', label: '🟪 |Δ|≤0.3', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
   { key: '_v15_g', label: '🟩 0.3<|Δ|,|ΔO|≤0.8', cls: 'text-green-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'g' },
@@ -1530,7 +1531,7 @@ const KEEP_ALWAYS = new Set([
   'tz_wlnbb_l_signal','tz_wlnbb_full_suffix',
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
-  'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
+  'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
   'ema20','ema50','ema89','ema200',
   'sector',
   // ULTRA / Beta / Bull scores — non-1 numeric values that the slimmer would
@@ -2616,7 +2617,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rsi', 'cci', 'last_price', 'change_pct',
       // RT% (today's real-time regular-session move) + PM% — from Massive snapshot
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
-      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
+      'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
       'sector', 'data_source',
@@ -2863,7 +2864,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       flat.conf_top = r.conf_top ?? ''
       flat.conf_ext = r.conf_ext ?? ''
       flat.conf_ext_top = r.conf_ext_top ?? ''
-      { const v = vol15Row(r); flat.vol15_zone = ({ b: 'BLUE', o: 'ORANGE', f: 'FUCHSIA', g: 'GREEN' })[v.zone] ?? ''; flat.vol15_d = v.dl ?? ''; flat.vol15_do = v.dlo ?? '' }
+      { const v = vol15Row(r); flat.vol15_zone = ({ b: 'BLUE', r: 'CYAN', o: 'ORANGE', f: 'FUCHSIA', g: 'GREEN' })[v.zone] ?? ''; flat.vol15_d = v.dl ?? ''; flat.vol15_do = v.dlo ?? '' }
       flat.pullback_display_compact      = pullbackCompact(r.pullback)
       flat.rare_reversal_display_compact = rareCompact(r.rare_reversal)
 

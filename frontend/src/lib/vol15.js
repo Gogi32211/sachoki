@@ -31,7 +31,9 @@ export const VOL_TH = {
            O_lime: 2.35, M_sky: 1.64, C_amber_fallback: 1.88, dl_hot: 0.95, dl_near: 0.14, dp: 2 },
 }
 
-export function vol15(o, c, m, crel, tf = '15m') {
+// 'r' 🩵 relative blue (user 2026-10-12, display only, untested): O and M at/above the ticker's OWN 70th percentile of
+//        its previous 120 sessions (backend vol_open_qrel / vol_mid_qrel) AND C < 0.8× its own norm. 🟦 keeps priority.
+export function vol15(o, c, m, crel, tf = '15m', oq = null, mq = null) {
   if (c == null) return { dl: null, dlo: null, zone: null }
   const T = VOL_TH[tf], rr = T.dp === 1 ? r1 : r2
   const dl = m != null ? rr(m - c) : null
@@ -44,11 +46,13 @@ export function vol15(o, c, m, crel, tf = '15m') {
   const blue = o != null && m != null && o >= T.O_blue && m >= T.M_blue && lightClose
   const band = (x) => x != null && Math.abs(x) > 0.3 && Math.abs(x) <= 0.8
   const green = tf === '15m' && band(dl) && band(dlo)
-  const zone = blue ? 'b' : inD && inDO ? 'o' : inD ? 'f' : green ? 'g' : null
+  const relBlue = tf === '15m' && o != null && m != null && oq != null && mq != null && crel != null
+    && o >= oq && m >= mq && crel < 0.8
+  const zone = blue ? 'b' : relBlue ? 'r' : inD && inDO ? 'o' : inD ? 'f' : green ? 'g' : null
   return { dl, dlo, zone }
 }
 
-export const vol15Row = b => vol15(b?.vol_open_x, b?.vol_close_x, b?.vol_mid_x, b?.vol_close_rel)
+export const vol15Row = b => vol15(b?.vol_open_x, b?.vol_close_x, b?.vol_mid_x, b?.vol_close_rel, '15m', b?.vol_open_qrel, b?.vol_mid_qrel)
 
 // the four numbers of one TF from a Superchart bar
 export const VOL_TF_FIELDS = {
@@ -58,4 +62,4 @@ export const VOL_TF_FIELDS = {
 }
 export const volTfRow = (b, tf) => { const [o, c, m, cr] = VOL_TF_FIELDS[tf](b); return { o, c, m, crel: cr, ...vol15(o, c, m, cr, tf) } }
 
-export const VOL15_ZONE_NAME = { b: 'BLUE', o: 'ORANGE', f: 'FUCHSIA', g: 'GREEN' }
+export const VOL15_ZONE_NAME = { b: 'BLUE', r: 'CYAN', o: 'ORANGE', f: 'FUCHSIA', g: 'GREEN' }
