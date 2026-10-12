@@ -1,0 +1,7 @@
+{"study":"ZONE_V3","approved":"user 2026-10-12: 🟧 = |ΔO| < 0.3 with Δ any (the mirror of 🟪); follows the user's standing instruction to re-measure everything a boundary change touches",
+ "zones":"priority 🟦 > (🩵 display only) > 🟧 |ΔO| < 0.3 > 🟪 |Δ| < 0.3 > 🟩 0.3 ≤ |Δ|,|ΔO| ≤ 0.8. Model zones: B, O (|ΔO| < 0.3), F (|Δ| < 0.3 and not O), N",
+ "disclosure":"VERIFY 2024-26 re-read again under a user-made definition change (V1 → V2 → V3)",
+ "R1 TURN_PCT_V3":"TURN_PCT_V1 design, five checks, V3 zones",
+ "R2 TURN_BOOST_V3":"shipped F2+F4+F5 layer on the V3 base, five checks",
+ "R3":"descriptive turn lifts of every display zone under V3",
+ "ship if R1 and R2 PASS":"refit on 2021-08..2026-09 (V2 JSONs kept), turn_pct.py zones, store, Pine, frontend"}

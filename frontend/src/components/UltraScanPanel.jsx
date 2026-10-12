@@ -620,12 +620,12 @@ export const SIG_GROUPS = [
   { key: '_dn9', label: 'DN9', cls: 'text-red-300 font-semibold', noV4: true, custom: r => r.dn_sig === 'DN9' },
   // 💥15m zones of the latest session (2026-10-10) — same definition as the Superchart cell (lib/vol15.js).
   // Filters only (noV4). 🟦 = heavy open + intraday event + not-heavy close: 3-bar pivot ~33 % vs ~20 %,
-  // descriptive, no direction. 🟧/🟪 = |Δ| < 0.3 (TURN_PCT_V2 zones, 2026-10-12), 🟩 = 0.3 ≤ |Δ|,|ΔO| ≤ 0.8
-  // (turn ×1.10, no stable return).
+  // descriptive, no direction. V3 zones (2026-10-12): 🟧 = |ΔO| < 0.3 (turn ×1.00), 🟪 = |Δ| < 0.3 (×1.11),
+  // 🟩 = 0.3 ≤ |Δ|,|ΔO| ≤ 0.8 (×1.09, no stable return).
   { divider: true, label: '💥15m · O/C/M' },
   { key: '_v15_b', label: '🟦 O≥4.5·M≥3·C<0.8×', cls: 'text-blue-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'b' },
   { key: '_v15_r', label: '🩵 O,M≥own p70·C<0.8×', cls: 'text-cyan-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'r' },
-  { key: '_v15_o', label: '🟧 |Δ|,|ΔO|<0.3', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'o' },
+  { key: '_v15_o', label: '🟧 |ΔO|<0.3', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'o' },
   { key: '_v15_f', label: '🟪 |Δ|<0.3', cls: 'text-fuchsia-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'f' },
   { key: '_v15_g', label: '🟩 0.3≤|Δ|,|ΔO|≤0.8', cls: 'text-green-300 font-semibold', noV4: true, custom: r => vol15Row(r).zone === 'g' },
   // 🔄 TURN% (TURN_PCT_V1) — chance the latest bar is a 3-bar pivot (high OR low); never a direction

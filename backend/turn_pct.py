@@ -48,7 +48,7 @@ def state_codes(o, c, m, crel, cprev) -> np.ndarray:
     light = np.where(np.isfinite(crel), crel < 0.8, c < 4)
     blue = (o >= 4.5) & (m >= 3) & light
     in_d = np.abs(dl) < 0.3 - 1e-9; in_do = np.abs(do) < 0.3 - 1e-9          # V2: 0.3 belongs to 🟩 (user 2026-10-12)
-    zone = np.select([blue, in_d & in_do, in_d], ["B", "O", "F"], "N")
+    zone = np.select([blue, in_do, in_d], ["B", "O", "F"], "N")          # V3: O = |ΔO| < 0.3 (Δ any), F = |Δ| < 0.3
     ob = np.select([o < 1.5, o < 3.5], ["o0", "o1"], "o2")
     cb = np.select([~np.isfinite(crel), crel < 0.8, crel <= 1.3], ["cNA", "c0", "c1"], "c2")
     chg = np.select([~np.isfinite(cp), c < cp], ["gNA", "gD"], "gU")

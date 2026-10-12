@@ -9,7 +9,7 @@
 //          heavy open + intraday event + a close lighter than usual for THIS stock: pivot lift ×1.47
 //          (weakest year ×1.42). Without a norm (< 40 sessions of 15m history) it falls back to C < 4
 //          (the earlier absolute rule, ×1.40). Thresholds chosen on the same data — descriptive, no direction.
-//   'o' 🟧 |Δ| ≤ 0.3 and |ΔO| ≤ 0.3 (user display zone)
+//   'o' 🟧 15m: |ΔO| < 0.3, Δ any (V3, user 2026-10-12 — the mirror of 🟪; turn lift ×1.00, i.e. no turn info)
 //   'f' 🟪 |Δ| ≤ 0.3 (user display zone; |Δ| small ≈ turn zone, VOL15_SPLIT_V1)
 //   'g' 🟩 0.3 ≤ |Δ| ≤ 0.8 and 0.3 ≤ |ΔO| ≤ 0.8 (user 2026-10-12, display only, 15m only; untested; the
 //          TURN% model still reads these bars as 'no zone', so the percentages do not change)
@@ -49,7 +49,9 @@ export function vol15(o, c, m, crel, tf = '15m', oq = null, mq = null) {
   const green = tf === '15m' && band(dl) && band(dlo)
   const relBlue = tf === '15m' && o != null && m != null && oq != null && mq != null && crel != null
     && o >= oq && m >= mq && crel < 0.8
-  const zone = blue ? 'b' : relBlue ? 'r' : inD && inDO ? 'o' : inD ? 'f' : green ? 'g' : null
+  // V3 (user 2026-10-12): on 15m 🟧 = small ΔO (Δ any) — the mirror of 🟪; 30m / 1H keep 🟧 = both small
+  const orange = strict ? inDO : inD && inDO
+  const zone = blue ? 'b' : relBlue ? 'r' : orange ? 'o' : inD ? 'f' : green ? 'g' : null
   return { dl, dlo, zone }
 }
 
