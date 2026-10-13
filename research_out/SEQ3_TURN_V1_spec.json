@@ -1,0 +1,18 @@
+{
+ "study": "SEQ3_TURN_V1",
+ "date": "2026-10-13",
+ "question": "Do 3-bar token sequences anchored at a new 10-day low (or high) tell reversal from continuation, beyond what the last bar alone says?",
+ "universe": "all tickers, universe<>'index', close[t]>=21, 2021-10-01..2026-10-09; rows without 20 forward bars censored",
+ "token": "dir {T if t_sig else Z if z_sig else skip} x rsi2_state {R2L,R2X,R2H,R2D,-} x gap {G if bar_gap_range starts with G2/G3 else -}; sequence = tok[t-2]|tok[t-1]|tok[t] (same ticker, consecutive)",
+ "blocks": "BOTTOM: any of bars t-2..t is a new 10-day low (low < min low of its prior 10); TOP: any is a new 10-day high",
+ "label": "from close[t]: first touch within t+1..t+20 of high>=close+2*atr_14 (UP) vs low<=close-2*atr_14 (DOWN); same bar -> DOWN (stop-first); neither -> NEUTRAL (y=0). y = UP",
+ "strata": "pos20 quintile (MINE cuts) x nl10_3 x nh10_3 x atr%/close tercile x year",
+ "statistic": "lift = sum(y|seq)/sum(stratum base P(UP)|seq) per window; day-clustered bootstrap 1000; alpha = 0.05/k/2 two-sided",
+ "cells": "every sequence with >=300 MINE fires in its block; k = total over both blocks",
+ "pass": "VERIFY CI excludes 1 (either side: >1 reversal-up / <1 continuation-down in BOTTOM; mirrored meaning in TOP) AND same side in >=4 of 2022..2026 AND >=200 VERIFY fires AND max ticker share <=20%",
+ "last_bar_control": "for every PASS cell: lift of the sequence vs the base of (stratum x same LAST token) in the same block; ADDS = CI excludes 1 at the same alpha",
+ "xbook": "same-stratum diff vs rest, descriptive",
+ "windows": "MINE 2021-10-01..2023-12-31 orders; VERIFY 2024-01-01..2026-10-09 read ONCE",
+ "prediction": "Z.R2L|Z.R2L|T.R2X at BOTTOM lifts x1.2-1.3; Z.R2L x3 = continuation; most PASS cells will NOT survive the last-bar control",
+ "seed": 1017
+}

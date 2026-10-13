@@ -1,0 +1,6 @@
+[    2s] rows 1563790 MINE 699337 VER 864453 P(UP) MINE 0.421 VER 0.456
+[    2s] k = 424 {'BOTTOM': 211, 'TOP': 213}
+Empty DataFrame
+Columns: [block, seq, nM, nV, pM, liftM, pV, liftV, lo, hi, 2022, 2023, 2024, 2025, 2026, flood, PASS]
+Index: []
+k 424 PASS 0 ADDS 0
