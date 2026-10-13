@@ -1,0 +1,27 @@
+{
+ "study": "BOTTOM_EVIDENCE_V1",
+ "date": "2026-10-13",
+ "question": "Does the WHOLE picture (count of independent validated axes agreeing on/around a bar) identify bottoms beyond location and the candle, and does a model over all signals find structure the parts do not show?",
+ "universe": "sp500 + nasdaq tickers (bars.universe), close>=21, 2021-10-01..2026-09-10 (end = opportunities coverage); AMD absent from the signal frame",
+ "anchor": "NEWLOW: low[t] < min(low[t-10..t-1]); RETEST: |low[t] - min(low[t-60..t-1])| <= 1*atr AND >=2 bars in t-60..t-1 with low within 0.5*atr of that minimum, and not NEWLOW",
+ "label": "y = min(low[t+1..t+5]) > low[t] AND max(close[t+1..t+20]) >= close[t] + 2*atr_14[t]; rows with <20 forward bars censored",
+ "axes_any_in_t-2..t": {
+  "1_EDGE": "any book family fired (opportunities_pprtv_fixed_2026-10-11.parquet, ticker x sig_date)",
+  "2_CONF": "conf_mine >= 80th percentile of MINE candidates (conf_oos/scored_tk.parquet = conf_oos/run.py re-run unchanged on the 2026-10-12 DB with a ticker column, because the row-index join to the original scored.parquet broke after the nightly rewrite; declared before any VERIFY read)",
+  "3_ANATOMY": "anatomy_signals v=='rev' AND rs",
+  "4_ECHO": "mtf_rev_signals rev_4h AND rev_1h, both mature",
+  "5_TURNP": "turn_plus >= 50 OR turn_plus - turn_plus[t-1] >= 25 (bar t only)",
+  "6_VOLCLIMAX": "volume >= 2 x mean(volume[t-20..t-1])",
+  "7_STRUCTURE": "w2_sc OR w2_spring OR wyc_spring OR wt_spring OR (max(high[t-25..t-1]) - min(low[t-25..t-1]))/min(low) <= 0.35",
+  "8_QUALITY": "close > EMA200(close) AND close/SPY > EMA200(close/SPY)"
+ },
+ "count": "N = number of axes present, 0..8",
+ "strata": "WITH candle: pos20 quintile x anchor type x (close-low)/atr quartile x atr% tercile x year; NO candle: same without the clv quartile. MINE cuts.",
+ "test_A_ladder": "VERIFY: per-rung lift (rungs 0,1,2,3,4,5+; rung reported if nV>=200), Spearman over reported rungs, and R = lift(N>=4)/lift(N<=1) with day-clustered bootstrap CI at alpha=0.05/2/2. PASS = Spearman>=0.8 AND R CI lo>1 AND R>1 in >=4 of 2022..2026. Reported for both strata sets; the WITH-candle set is the registered one.",
+ "test_B_model": "LightGBM (num_leaves 31, lr 0.05, 400 rounds, feature_fraction 0.5, min_data_in_leaf 500) on all turn_sig frame signal columns + 8 axes + baseline; baseline model = pos20, clv, atrp, anchor flags, rsi_14 only. Train MINE, predict VERIFY once. Statistic = AUC(full) - AUC(baseline), day-clustered bootstrap CI at alpha 0.05/2/2. PASS = diff >= 0.02 AND CI lo > 0. If PASS: report gain importance top 25 and AUC of axes-only model.",
+ "k": 2,
+ "xbook": "same-stratum diff per rung, descriptive",
+ "windows": "MINE 2021-10-01..2023-12-31; VERIFY 2024-01-01..2026-09-10 read ONCE",
+ "failure_declared": "ladder flat WITH candle but monotone NO candle => the picture is the candle; model <= baseline => no whole beyond the parts at this anchor",
+ "seed": 1018
+}

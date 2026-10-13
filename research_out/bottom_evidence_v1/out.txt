@@ -1,0 +1,57 @@
+[    4s] db 3955418
+[   22s] conf joined 1803770
+[   44s] frame (482186, 26) newlow 288086 retest 194100
+conf cut 0.0 | axis prevalence VERIFY %: {'edge3': 49.9, 'confhi': 64.2, 'anat3': 10.8, 'echo3': 37.4, 'turnp': 17.7, 'volclimax3': 17.7, 'structure3': 76.4, 'quality': 16.3}
+N distribution VERIFY: {0: 23671, 1: 30622, 2: 38594, 3: 53680, 4: 54831, 5: 25277, 6: 9430, 7: 3069, 8: 402}
+[   45s] rows 482186 MINE 242610 VER 239576 base y MINE 0.140 VER 0.163
+=== LADDER WITH_candle: rho +1.00 | R(≥4/≤1) 1.256 CI [1.174, 1.349] | years {'2022': 1.39, '2023': 1.18, '2024': 1.21, '2025': 1.34, '2026': 1.23} | PASS True
+   N=0  n= 23671 raw 0.062 lift 0.765 xbook -15.85
+   N=1  n= 30622 raw 0.116 lift 0.888 xbook -6.24
+   N=2  n= 38594 raw 0.143 lift 0.970 xbook -1.74
+   N=3  n= 53680 raw 0.160 lift 0.984 xbook -0.74
+   N=4  n= 54831 raw 0.189 lift 1.029 xbook -0.29
+   N=5+ n= 38178 raw 0.250 lift 1.106 xbook 0.57
+=== LADDER NO_candle: rho +1.00 | R(≥4/≤1) 1.549 CI [1.438, 1.670] | years {'2022': 1.7, '2023': 1.38, '2024': 1.49, '2025': 1.64, '2026': 1.53} | PASS True
+   N=0  n= 23671 raw 0.062 lift 0.676 xbook -15.85
+   N=1  n= 30622 raw 0.116 lift 0.811 xbook -6.24
+   N=2  n= 38594 raw 0.143 lift 0.843 xbook -1.74
+   N=3  n= 53680 raw 0.160 lift 0.937 xbook -0.74
+   N=4  n= 54831 raw 0.189 lift 1.092 xbook -0.29
+   N=5+ n= 38178 raw 0.250 lift 1.309 xbook 0.57
+--- per-axis lift (VERIFY, with-candle strata, present vs absent):
+   edge3        present 1.055 (n=119582) | absent 0.929
+   confhi       present 1.039 (n=153867) | absent 0.913
+   anat3        present 1.091 (n=25852) | absent 0.986
+   echo3        present 1.048 (n=89524) | absent 0.965
+   turnp        present 1.065 (n=42507) | absent 0.975
+   volclimax3   present 1.041 (n=42446) | absent 0.991
+   structure3   present 1.009 (n=183108) | absent 0.952
+   quality      present 1.043 (n=38952) | absent 0.990
+=== MODEL: AUC baseline 0.6696 | axes-only 0.6721 | full 0.6868 | diff full-base +0.0171 CI [+0.0141, +0.0205] | PASS False
+--- gain top 25:
+clv                25.74
+atrp                9.41
+pos20               6.92
+sig_t               6.07
+rsi                 4.85
+tz_bull             4.13
+AX_turnp            3.90
+AX_confhi           3.09
+EDGE=coil_floor     2.98
+prebreak_watch      2.05
+AX_edge3            1.99
+AX_echo3            1.50
+pb_wvf_confirm      1.26
+EDGE=🎯Cluster       1.16
+AX_anat3            0.95
+AX_structure3       0.90
+VOL=L               0.76
+sig_eb_dn           0.60
+sig_nd_vabs         0.58
+sig_conso           0.57
+sig_l5              0.54
+AX_volclimax3       0.53
+bf_sell             0.46
+AX_quality          0.43
+EDGE=RTB-Base       0.42
+--- full-model VERIFY decile bottom rate: [0.044, 0.077, 0.089, 0.108, 0.13, 0.156, 0.184, 0.22, 0.269, 0.351]
