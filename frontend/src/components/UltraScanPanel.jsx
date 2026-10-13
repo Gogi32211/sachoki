@@ -637,7 +637,8 @@ export const SIG_GROUPS = [
   //    Screener rows evaluate the last bar (edges within 2 bars), so ev_n here can run a little below the Superchart's.
   { key: '_ev4', label: '⚖️ ≥4 axes', cls: 'text-amber-300 font-semibold', noV4: true, custom: r => (r.ev_n ?? -1) >= 4 },
   { key: '_ev5', label: '⚖️ ≥5 axes', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => (r.ev_n ?? -1) >= 5 },
-  { key: '_ev01', label: '⚖️ ≤1 (veto)', cls: 'text-rose-300 font-semibold', noV4: true, custom: r => r.ev_n != null && r.ev_n <= 1 },
+  //    ≤1 is a VETO only when every axis was readable (ev_partial false) — a floor of 1 says nothing.
+  { key: '_ev01', label: '⚖️ ≤1 (veto)', cls: 'text-rose-300 font-semibold', noV4: true, custom: r => r.ev_n != null && !r.ev_partial && r.ev_n <= 1 },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.

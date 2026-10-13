@@ -1112,9 +1112,9 @@ export default function ScannerDataGrid({
 
                 {/* ⚖️ EVIDENCE */}
                 <td className="px-1 py-1 text-center whitespace-nowrap font-mono text-[11px]"
-                    title={r.ev_n != null ? `⚖️ ${r.ev_n}/8 axes agree${r.ev_ax ? ': ' + r.ev_ax : ''} · 0 → 6 % bottoms, 5+ → 25 % · identification/veto, not direction (last bar; edges within 2 bars)` : ''}>
+                    title={r.ev_n != null ? `⚖️ ${r.ev_partial ? 'at least ' : ''}${r.ev_n}/8 axes agree${r.ev_ax ? ': ' + r.ev_ax : ''} · 0 → 6 % bottoms, 5+ → 25 % · identification/veto, not direction${r.ev_partial ? '\n≥ = a FLOOR: the screener row cannot read CONF / 1H echo / volume until enriched — open the Superchart for the exact count' : ' (last bar; edges within 2 bars)'}` : ''}>
                   {r.ev_n != null
-                    ? <span className={r.ev_n >= 5 ? 'text-emerald-300 font-bold' : r.ev_n === 4 ? 'text-amber-300 font-semibold' : r.ev_n >= 2 ? 'text-md-on-surface' : 'text-rose-400/80'}>{r.ev_n}</span>
+                    ? <span className={r.ev_n >= 5 ? 'text-emerald-300 font-bold' : r.ev_n === 4 ? 'text-amber-300 font-semibold' : r.ev_n >= 2 ? 'text-md-on-surface' : r.ev_partial ? 'text-gray-500' : 'text-rose-400/80'}>{r.ev_partial ? `≥${r.ev_n}` : r.ev_n}</span>
                     : <span className="text-gray-700">—</span>}
                 </td>
 
