@@ -2278,6 +2278,8 @@ export default function SuperchartPanel({
       // 💥15m cell (2026-10-10; digit colours O>3 lime · C>1.3× own norm amber (C>5 without a norm) · M>3.3 sky, user): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
       'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
       'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
+      // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
+      'EV_N','EV_AX',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
       // accumulates in these exports. DIV_BUY/DIV_DEEP = the validated long tiers
       // (+2.58 / +3.34, 5/5yr); DIV_TOP = the suppressor (−2.94/pf0.85, "do not open a
@@ -2566,6 +2568,7 @@ export default function SuperchartPanel({
       b.no_vol_event ? 1 : 0,
       ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
+      b.ev_n ?? '', b.ev_ax ?? '',
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
       b.div_top ? 1 : 0,
@@ -2969,6 +2972,32 @@ export default function SuperchartPanel({
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
                               title={v == null ? '' : `🔄+ TURN ${v}% — 🔄 ${b.turn_pct ?? '–'}% × bar/RSI/1H ×${b.turn_plus_x}\n(location ${b.turn_base}% · 15m ×${b.turn_x})\nchance this bar is a 3-bar pivot (high OR low) — no direction`}>
                             {v == null ? '' : `${v}%`}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
+                  /* ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): how many independent, separately validated axes agree in
+                     t-2..t — E edge · C CONF>0 · A ▽△ 🔻💪 · M 4H∧1H echo · T 🔄+ (this bar) · V volume ≥2× · S spring/coil ·
+                     Q EMA200+RS. On 482k new-low/retest bars (2024-26, read once) the count is a monotone bottom ladder:
+                     0 → 6 % confirmed bottoms, 5+ → 25 %, ×1.26 [1.17, 1.35] with the candle held fixed, 5/5 years. Each axis
+                     alone is ×1.01-1.09. Identification + veto, not alpha (xbook −16 pp at 0 → ≈0 at 5+). backend/evidence.py */
+                  add('evidence', '⚖️ EVIDENCE', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="⚖️ EVIDENCE — how many independent validated axes agree in the last 3 bars (0-8): E edge fired · C CONF>0 · A ▽△ reversal+RS (🔻💪) · M 4H and 1H REV echo · T 🔄+ ≥50 or +25 jump (this bar only) · V volume ≥2× avg20 · S Wyckoff SPRING or 25-bar coil · Q above EMA200 with RS intact. BOTTOM_EVIDENCE_V1 (482k new-low/retest bars, 2024-26, read once): 0 axes → 6 % confirmed bottoms, 5+ → 25 %; ×1.26 [1.17, 1.35] with the candle held fixed, 5/5 years; each axis alone only ×1.01-1.09. It identifies and vetoes (0-1 = money lost), it is not alpha and never a direction.">⚖️</td>
+                      {bars.map((b, i) => {
+                        const v = b.ev_n
+                        const cls = v == null ? '' : v >= 5 ? 'text-emerald-300 font-bold' : v === 4 ? 'text-amber-300 font-semibold'
+                                  : v >= 2 ? 'text-md-on-surface-var' : 'text-rose-400/80'
+                        const names = { E: 'EDGE', C: 'CONF>0', A: '▽△ 🔻💪', M: '4H∧1H echo', T: '🔄+', V: 'vol ≥2×', S: 'spring/coil', Q: 'EMA200+RS' }
+                        const ax = (b.ev_ax || '').split('').map(k => names[k] || k).join(' · ')
+                        return (
+                          <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
+                              title={v == null ? '' : `⚖️ ${v}/8 axes agree (t-2..t)${ax ? ': ' + ax : ''}\n0 → 6 % bottoms · 5+ → 25 % (BOTTOM_EVIDENCE_V1) · identification/veto, not direction`}>
+                            {v == null ? '' : v}
                           </td>
                         )
                       })}

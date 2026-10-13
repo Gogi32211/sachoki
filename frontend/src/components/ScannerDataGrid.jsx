@@ -581,7 +581,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 30 : 16) + 1 + 1 + 1 + 1  // +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+
+  const baseColCount = (variant === 'ultra' ? 30 : 16) + 1 + 1 + 1 + 1 + 1  // +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const SortTh = ({ col, children, cls = '' }) => (
@@ -659,6 +659,8 @@ export default function ScannerDataGrid({
             <SortTh col="turn_pct" cls="text-center min-w-[40px]" title="🔄 TURN% — შანსი, რომ დღევანდელი ბარი შემობრუნების წერტილია (3-ბარიანი პივოტი, ძირი ან მწვერვალი). ადგილმდებარეობა × 15m მდგომარეობა; შემოწმებული 2024-26-ზე (ზედა 10% → 47% vs საშუალო 20%). მიმართულებას არ ამბობს.">🔄</SortTh>
             {/* 🔄+ TURN%+ — TURN% + bar anatomy + RSI/CCI + 1H/4H (TURN_BOOST_V1, 2026-10-11) */}
             <SortTh col="turn_plus" cls="text-center min-w-[40px]" title="🔄+ TURN%+ — იგივე შემობრუნების შანსი, დაზუსტებული თვითონ ბარით: სად დაიხურა დიაპაზონში (ახალი მაქსიმუმი სუსტი დახურვით = მწვერვალი, ახალი მინიმუმი ძლიერი დახურვით = ძირი), ზომა ATR-თან, გეპი, ჩრდილები + RSI/CCI + 1H/4H მდგომარეობა დახურვისას. შემოწმებული 2024-26-ზე: ზედა 10% → 58.7% (🔄-ს 46.9%), ქვედა 10% → 3.8%. მიმართულებას არ ამბობს.">🔄+</SortTh>
+            {/* ⚖️ EVIDENCE — agreeing validated axes (BOTTOM_EVIDENCE_V1, 2026-10-13) */}
+            <SortTh col="ev_n" cls="text-center min-w-[36px]" title="⚖️ EVIDENCE — რამდენი დამოუკიდებელი, ცალკე ვალიდირებული ღერძი ეთანხმება ბოლო ბარს (0-8): E edge · C CONF>0 · A ▽△ 🔻💪 · M 4H∧1H echo · T 🔄+ ≥50 · V მოცულობა ≥2× · S spring · Q EMA200+RS. 482k ახალი-მინიმუმის/retest ბარზე (2024-26, ერთხელ წაკითხული): 0 ღერძი → 6 % ფსკერი, 5+ → 25 %; ×1.26 სანთლის ფიქსაციით, 5/5 წელი; ცალკე თითო მხოლოდ ×1.01-1.09. ცნობა და ვეტო (0-1 = ფული იკარგება), არა ალფა, არა მიმართულება. სკრინერში ბოლო ბარით ითვლება (edge 2 ბარამდე), ამიტომ Superchart-ზე ოდნავ მეტი შეიძლება იყოს.">⚖️</SortTh>
             {/* U/DN — EMA cross × EMA stack (ema_ub.py, 2026-10-09) */}
             <SortTh col="u_sig" cls="text-center min-w-[44px]" title="U1–U9 / DN1–DN9 — სხეულმა EMA გადაჭრა (1 = EMA9+20 · 2 = EMA50 · 3 = EMA89/200 ფარგლებში), დახარისხებული EMA-წყობით. U: 1-3 ტრენდი ქვემოთ · 4-6 ზემოთ, მთლიანი · 7-9 ზემოთ, უკუსვლაში. DN: 1-3 ტრენდი ზემოთ · 4-6 ქვემოთ, მთლიანი · 7-9 ქვემოთ, ასხლეტაში. მეტი ციფრი = ამ მიმართულების უფრო ძლიერი კონტექსტი.">U/DN</SortTh>
             {/* 📐 divergence × RS — Ultra has no L column (L lives in the Signals chips), so this
@@ -1105,6 +1107,14 @@ export default function ScannerDataGrid({
                     title={r.turn_plus != null ? `🔄+ ${r.turn_plus}% — 🔄 ${r.turn_pct}% × bar/RSI/1H ×${r.turn_plus_x} · no direction` : ''}>
                   {r.turn_plus != null
                     ? <span className={r.turn_plus >= 50 ? 'text-orange-300 font-bold' : r.turn_plus >= 35 ? 'text-amber-300 font-semibold' : r.turn_plus >= 20 ? 'text-md-on-surface' : 'text-gray-500'}>{r.turn_plus}%</span>
+                    : <span className="text-gray-700">—</span>}
+                </td>
+
+                {/* ⚖️ EVIDENCE */}
+                <td className="px-1 py-1 text-center whitespace-nowrap font-mono text-[11px]"
+                    title={r.ev_n != null ? `⚖️ ${r.ev_n}/8 axes agree${r.ev_ax ? ': ' + r.ev_ax : ''} · 0 → 6 % bottoms, 5+ → 25 % · identification/veto, not direction (last bar; edges within 2 bars)` : ''}>
+                  {r.ev_n != null
+                    ? <span className={r.ev_n >= 5 ? 'text-emerald-300 font-bold' : r.ev_n === 4 ? 'text-amber-300 font-semibold' : r.ev_n >= 2 ? 'text-md-on-surface' : 'text-rose-400/80'}>{r.ev_n}</span>
                     : <span className="text-gray-700">—</span>}
                 </td>
 

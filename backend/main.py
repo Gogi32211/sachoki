@@ -6536,6 +6536,15 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         except Exception:
             log.debug("studio-DB field merge skipped", exc_info=True)
 
+    # ⚖️ evidence count (BOTTOM_EVIDENCE_V1, 2026-10-13): how many independent validated axes agree in
+    # t-2..t — edges, CONF, ▽△ 🔻💪, 4H∧1H echo, 🔄+, volume climax, structure, quality. Reads the
+    # fields this endpoint already computed, so it runs last and never changes any of them.
+    if tf == "1d" and result:
+        try:
+            from evidence import attach_bars as _ev_attach
+            _ev_attach(result, ticker)
+        except Exception:
+            log.debug("evidence attach skipped", exc_info=True)
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result
@@ -8482,6 +8491,11 @@ def api_ultra_scan_results(
                     _v15(results)
                 except Exception:
                     log.debug("ultra vol15 attach skipped", exc_info=True)
+                try:                    # ⚖️ evidence count (BOTTOM_EVIDENCE_V1) — after edges + 🔄+ are on the row
+                    from evidence import attach_latest as _evl
+                    _evl(results)
+                except Exception:
+                    log.debug("ultra evidence attach skipped", exc_info=True)
             resp["results"] = results
             if warnings_260523:
                 existing = list(resp.get("warnings") or [])
