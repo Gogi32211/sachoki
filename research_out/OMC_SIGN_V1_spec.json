@@ -1,0 +1,21 @@
+{
+ "study": "OMC_SIGN_V1",
+ "date": "2026-10-13",
+ "question": "15m O/M/C volume profile by the daily bar's SIGN and SIZE: does the dominant segment (open / mid / close) on green vs red bars carry forward return or turn information?",
+ "base": "ocm_pivot/rows.parquet (O, C, M = 15m open/mid/close relative volumes; piv3; st location strata) joined to DB daily open/close/atr_14 (dedup by UNIVERSE_PRIORITY), close>=21, 2021-10-01..2026-10-09; rows missing 5 forward bars are censored",
+ "sign": "GREEN close>open, RED close<open (doji excluded)",
+ "size": "|close-open|/atr_14 tercile, MINE cuts",
+ "dominant": "share = X/(O+M+C); DOM = O / M / C if its share >= 0.45 else BAL",
+ "cells": "sign(2) x size(3) x dom(4) = 24",
+ "outcomes": {
+  "r5": "(close[t+5]-close[t])/atr_14 contrast of the cell vs the rest of its (sign, size, atr% tercile, year) stratum, weighted stratified estimator, day-clustered bootstrap",
+  "turn": "piv3 lift vs the location stratum (st) base rate of the same window, day-clustered bootstrap"
+ },
+ "k": 48,
+ "alpha": "0.05/48/2",
+ "hypotheses": "H1 GREEN&C-dom -> r5>0; H2 RED&C-dom -> r5<0; H3 RED&O-dom -> r5>0 and turn>1; H4 GREEN-big&O-dom -> r5<0",
+ "pass": "VERIFY CI excludes 0 (r5) / 1 (turn) AND same sign in >=4 of 2022..2026 AND >=500 VERIFY fires AND max ticker share <= 20%",
+ "windows": "MINE 2021-10-01..2023-12-31 (cuts, ordering); VERIFY 2024-01-01..2026-10-09 read ONCE",
+ "descriptive": "mean O/M/C shares by sign x size (no inference)",
+ "seed": 1016
+}
