@@ -179,6 +179,19 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     echo "──── 🔄 TURN% store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python turn_pct_build.py || { echo "  ⚠ TURN% store failed"; DEGRADED=1; }
 
+    # ⚖️ EVIDENCE history store (BOTTOM_EVIDENCE_V1, 2026-10-14) → data/evidence.parquet: the count of
+    # agreeing validated axes per bar, same definition as the Superchart row (backend/evidence.py), so
+    # the Ultra column reads an exact 3-bar count for the latest bar. Its ECHO axis reads
+    # data/mtf_rev_signals.parquet, which mtf_rev_build.py refreshes from the 1H/4H stores — so that
+    # runs first, only on a trusted intraday night. Read-only inputs, atomic replace, ~10 min
+    # (the edge frame build dominates). Descriptive: identification + veto, never a direction.
+    if [ "$INTRADAY_TRUSTED" = "1" ]; then
+      echo "──── 🕰️ MTF-REV store  ($(date '+%T')) ────"
+      nice -n 10 .venv/bin/python mtf_rev_build.py || echo "  ⚠ MTF-REV store failed (ECHO axis stays on the old store)"
+    fi
+    echo "──── ⚖️ EVIDENCE store  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python evidence_build.py || { echo "  ⚠ EVIDENCE store failed"; DEGRADED=1; }
+
     # ▽△ BOTTOM-ANATOMY history (2026-09-11): the per-session verdict + 0-8 score that /api/day1h
     # draws on the chart, for the whole universe and the whole history → data/anatomy_signals.parquet.
     # The endpoint computes it live one ticker at a time, so without this there is nothing to measure

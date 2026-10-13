@@ -141,6 +141,29 @@ def _latest_vol_map(ttl: int = 3600) -> dict:
     return _VOL[1]
 
 
+_STORE: list = [0.0, {}]      # [ts, {ticker: (date, ev_n, ev_ax)}]
+
+
+def latest_map(ttl: int = 1800) -> dict:
+    """{ticker: (date, ev_n, ev_ax)} — the last row per ticker of data/evidence.parquet (evidence_build.py,
+    nightly). The exact Superchart definition (3-bar window on every axis), so the screener can print the
+    real count instead of a floor whenever the store's last date is the row's bar date."""
+    if _STORE[1] and time.time() - _STORE[0] < ttl:
+        return _STORE[1]
+    out: dict = {}
+    try:
+        path = os.path.join(_ROOT, "data", "evidence.parquet")
+        if os.path.exists(path):
+            import duckdb
+            rows = duckdb.sql(f"""SELECT ticker, arg_max(date, date), arg_max(ev_n, date), arg_max(ev_ax, date)
+                                  FROM '{path}' GROUP BY 1""").fetchall()
+            out = {str(t).upper(): (str(d)[:10], int(n), str(a or "")) for t, d, n, a in rows}
+    except Exception:
+        log.debug("evidence: store unavailable", exc_info=True)
+    _STORE[0], _STORE[1] = time.time(), out
+    return out
+
+
 def attach_latest(results: list) -> list:
     """⚖️ for screener rows (latest bar). EDGE honours the 3-bar window (latest_edges_map ages ≤ 2); the
     other axes read the ticker's last bar, and CONF is only evaluable on enriched rows (conf_ext /
@@ -161,10 +184,14 @@ def attach_latest(results: list) -> list:
         imap = latest_intraday_map()
     except Exception:
         imap = {}
-    vmap = _latest_vol_map()
+    vmap = _latest_vol_map(); smap = latest_map()
     for r in results:
         tk = (r.get("ticker") or "").upper(); ax = []; partial = False
         vd = vmap.get(tk); sd = str(r.get("scan_date") or r.get("vol15_date") or (vd[0] if vd else "") or "")[:10]
+        st = smap.get(tk)
+        if st and sd and st[0] == sd:            # nightly store covers this bar → the exact Superchart count
+            r["ev_n"], r["ev_ax"], r["ev_partial"] = st[1], st[2], False
+            continue
         if emap.get(tk) or r.get("edges"):
             ax.append("E")
         cf = r.get("conf_ext"); cf = r.get("conf_score") if cf is None else cf; cf = r.get("conf") if cf is None else cf
