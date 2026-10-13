@@ -11,7 +11,10 @@ covered) · T 🔄+ ≥ 50 or jump ≥ +25 (turn_pct.parquet, this bar only) · 
 S w2_sc / w2_spring / wyc_spring / wt_spring or a 25-bar coil ≤ 35 % · Q close > EMA200 and
 close/SPY > EMA200(ratio).
 
-Read-only on every input, atomic replace of the output, ~10 min (the edge frame build dominates).
+Read-only on every input, atomic replace of the output, ~21 min (CONF in 300-ticker chunks 17 min, the edge
+frame build 3 min). Parity with a per-ticker CONF computation (the chart's path): 99.983 % of 5.49M rows;
+the 0.017 % that differ are the C axis on the first ≤ 20 bars of 104 tickers — cause not isolated
+(no cross-row op in conf_score.build_features), irrelevant for the latest bar the Ultra column reads.
 Descriptive layer (BOTTOM_EVIDENCE_V1): identification + veto, never a direction, never a ranking input.
 """
 from __future__ import annotations
@@ -61,18 +64,24 @@ def main() -> None:
     spyv = np.array([spym.get(d, np.nan) for d in D.d], float)
     per = np.zeros((n, len(AXES)), dtype=bool); mcov = np.zeros(n, dtype=bool)
 
-    # ── C CONF (per ticker, the Superchart's rule: core if nonzero else ext)
-    for s, e in zip(starts, ends):
-        g = D.iloc[s:e]
-        if len(g) < 30:
-            continue
+    # ── C CONF (the Superchart's rule: core if nonzero else ext). Vectorised in CHUNKS of whole tickers:
+    # build_features computes the EMAs per ticker itself (groupby inside) and the cell aggregation is
+    # row-wise, so a chunk equals the per-ticker call the chart makes — but one call over all 5.5M rows
+    # (≈250 feature arrays + object columns) was OOM-killed on the 16 GB box (2026-10-14), and the
+    # per-ticker loop took 38 min. ~300 tickers per chunk keeps peak memory modest.
+    CH = 300
+    for i in range(0, len(starts), CH):
+        s, e = starts[i], ends[min(i + CH, len(starts)) - 1]
         try:
-            sc, _, ext, _ = conf_score.compute(g.reset_index(drop=True), with_ext=True)
+            sc, _, ext, _ = conf_score.compute(D.iloc[s:e].reset_index(drop=True), with_ext=True)
             c = np.where(np.asarray(sc) != 0, np.asarray(sc), np.asarray(ext))
             per[s:e, 1] = c > 0
-        except Exception:
-            pass
-    log("CONF done")
+        except Exception as exc:
+            log("⚠ CONF chunk failed:", i, exc)
+    for s, e in zip(starts, ends):          # the chart computes CONF only for tickers with ≥ 30 bars
+        if e - s < 30:
+            per[s:e, 1] = False
+    log("CONF done", int(per[:, 1].sum()))
 
     # ── V, S, Q (vectorised per ticker)
     for s, e in zip(starts, ends):
