@@ -1,0 +1,16 @@
+{
+ "study": "DUP_EXIT_V1",
+ "date": "2026-10-14",
+ "question": "On the book's edge fires, does exiting at the next open after a DUP (reversal failed) or DUU (DU close broken) beat the book's trail exit, paired trade by trade?",
+ "trades": "opportunities_pprtv_fixed_2026-10-11.parquet rows, deduplicated to one entry per (ticker, sig_date), sig_close>=21, sig_date 2021-10-01..2026-09-10; entry at the next session's open",
+ "exit_A": "book rule: 15% hard stop, trail = clip(12*atr_pct_at_signal, 15, 60)% from the running high (checked on the open first, then intrabar), 60-bar timer, 15 bps each way",
+ "exit_B": "exit_A plus: if a DUP (variant 1) / DUU (variant 2) / either (variant 3) prints on a bar strictly after the entry bar and before exit_A fires, exit at the NEXT bar's open",
+ "statistic": "delta = ret_B - ret_A per trade; mean with day-clustered bootstrap (sig_date), reported on all trades and on the AFFECTED subset (delta != 0); median, PF of both arms",
+ "k": 3,
+ "alpha": "0.05/3/2",
+ "pass": "VERIFY delta CI lo > 0 on the affected subset AND delta > 0 in >= 4 of 2022..2026 AND >= 500 affected VERIFY trades AND max ticker share <= 20%",
+ "windows": "MINE 2021-10-01..2023-12-31 / VERIFY 2024-01-01..2026-09-10 read ONCE",
+ "cuts": "descriptive: bars from entry to the structural exit, share of trades affected, delta by evidence count at the signal bar and by regime (EMA50 vs EMA200)",
+ "prediction": "DUU ~0 or negative (an early exit like TURN_USE); DUP small positive at best",
+ "seed": 1021
+}
