@@ -189,6 +189,11 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
       echo "──── 🕰️ MTF-REV store  ($(date '+%T')) ────"
       nice -n 10 .venv/bin/python mtf_rev_build.py || echo "  ⚠ MTF-REV store failed (ECHO axis stays on the old store)"
     fi
+    # DU/PU/PUP/PUU/DUU/DUP store (user's Pine, 2026-10-14) → data/pd_seq.parquet: the P/D EMA-cross
+    # family with RSI + follow-through context, same pd_seq.compute as the Superchart; the Ultra rows
+    # read the latest bar from it. 1D only, read-only, atomic replace, ~2 min. Display layer, unvalidated.
+    echo "──── P/D sequence store  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python pd_seq_build.py || echo "  ⚠ P/D sequence store failed"
     echo "──── ⚖️ EVIDENCE store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python evidence_build.py || { echo "  ⚠ EVIDENCE store failed"; DEGRADED=1; }
 

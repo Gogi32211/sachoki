@@ -6536,6 +6536,31 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         except Exception:
             log.debug("studio-DB field merge skipped", exc_info=True)
 
+    # DU/PU/PUP/PUU/DUU/DUP (user's Pine, 2026-10-14): the P/D EMA-cross family with RSI + follow-through
+    # context, computed live on the ticker's FULL daily history (the sequences carry unbounded memory,
+    # a DU arms them until a PU), same pd_seq.compute as the nightly store the Ultra rows read.
+    if tf == "1d" and result:
+        try:
+            import duckdb as _dkp
+            import pd_seq as _pds
+            _cp = _dkp.connect(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                            "data", "studio_analytics.duckdb"), read_only=True)
+            _pdf = _cp.execute("""WITH r AS (SELECT date, open, close, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
+                FROM bars WHERE ticker = ?) SELECT date, open, close FROM r WHERE rn = 1 ORDER BY date""", [ticker.upper()]).fetchdf()
+            _cp.close()
+            if len(_pdf) >= 30:
+                _fl = _pds.compute(_pdf["open"].to_numpy(float), _pdf["close"].to_numpy(float))
+                _bl, _br = _pds.labels(_fl)
+                _pmap = {str(d)[:10]: (bl_, br_) for d, bl_, br_ in zip(_pdf["date"], _bl, _br)}
+                for _b in result:
+                    _v = _pmap.get(str(_b.get("date"))[:10])
+                    if _v and (_v[0] or _v[1]):
+                        if _v[0]:
+                            _b["pd_bull"] = _v[0]
+                        if _v[1]:
+                            _b["pd_bear"] = _v[1]
+        except Exception:
+            log.debug("pd_seq attach skipped", exc_info=True)
     # ⚖️ evidence count (BOTTOM_EVIDENCE_V1, 2026-10-13): how many independent validated axes agree in
     # t-2..t — edges, CONF, ▽△ 🔻💪, 4H∧1H echo, 🔄+, volume climax, structure, quality. Reads the
     # fields this endpoint already computed, so it runs last and never changes any of them.
@@ -8496,6 +8521,11 @@ def api_ultra_scan_results(
                     _evl(results)
                 except Exception:
                     log.debug("ultra evidence attach skipped", exc_info=True)
+                try:                    # DU/PU/PUP/PUU/DUU/DUP for the latest bar (data/pd_seq.parquet, nightly)
+                    from pd_seq import attach_latest as _pdl
+                    _pdl(results)
+                except Exception:
+                    log.debug("ultra pd_seq attach skipped", exc_info=True)
             resp["results"] = results
             if warnings_260523:
                 existing = list(resp.get("warnings") or [])

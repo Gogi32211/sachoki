@@ -392,16 +392,32 @@ const capRow = (tz, dp) => {
   const keep = ranked.slice(0, Math.max(0, MAX_ROW_SIGS - tz.length))
   return [[...tz, ...keep], ranked.slice(keep.length)]
 }
+// DU/PU/PUP/PUU/DUU/DUP (user's Pine 260829 "NEW SIGNAL CONDITIONS", ported 2026-10-14, backend/pd_seq.py):
+// the P/D EMA-cross family with RSI14 and follow-through context. Bull codes ride with the P codes (Z row,
+// the Pine's +150 lane), bear codes with the D codes (T/D row, the −150 lane). Display only — unvalidated.
+const PD_SEQ_TITLE = {
+  DU:  'DU — any D* (body EMA-drop) with RSI14 < 50. Arms / refreshes every sequence (PU, PUP, PUU, DUU).',
+  PU:  'PU — first P* (body EMA-cross ↑) with RSI14 ≥ 50 after a DU. Arms DUP.',
+  PUP: 'PUP — follow-through: a later close ABOVE the close of the first P* after a DU (within 10 bars).',
+  PUU: 'PUU — after a DU: open > EMA9 and close > EMA9 > EMA20 > EMA50 > EMA200 (ordered stack, price above it).',
+  DUU: 'DUU — follow-through: a later close BELOW the DU bar\'s close (within 10 bars).',
+  DUP: 'DUP — after a PU: the first D* is the anchor; a later close BELOW that anchor close (within 10 bars).',
+}
+const PD_SEQ_CLS = {
+  PU: 'bg-lime-700 text-lime-50 font-semibold', PUP: 'bg-cyan-700 text-cyan-50 font-semibold', PUU: 'bg-yellow-600 text-yellow-50 font-bold',
+  DU: 'bg-red-800 text-red-100 font-semibold', DUU: 'bg-rose-950 text-rose-200 font-semibold', DUP: 'bg-orange-700 text-orange-50 font-semibold',
+}
 const zAll = (b) => [
   b.tz?.startsWith('Z') ? [b.tz] : [],
-  (b.combo ?? []).filter(s => PREUP_SET.has(s)),
+  [...(b.combo ?? []).filter(s => PREUP_SET.has(s)), ...(b.pd_bull ?? [])],
 ]
 const tdAll = (b) => [
   b.tz?.startsWith('T') ? [b.tz] : [],
   [b.sig_d66 && 'D66', b.sig_d55 && 'D55', b.sig_d89 && 'D89',
-   b.sig_d50 && 'D50', b.sig_d3 && 'D3', b.sig_d2 && 'D2'].filter(Boolean),
+   b.sig_d50 && 'D50', b.sig_d3 && 'D3', b.sig_d2 && 'D2', ...(b.pd_bear ?? [])].filter(Boolean),
 ]
 const cappedTitle = (all) => (s, b) => {
+  if (PD_SEQ_TITLE[s]) return PD_SEQ_TITLE[s]
   const hidden = capRow(...all(b))[1]
   return hidden.length ? `${s}\nასევე: ${hidden.join(' · ')}` : undefined
 }
@@ -413,7 +429,7 @@ const ROWS = [
     label: 'Z',
     getSigs: (b) => capRow(...zAll(b))[0],
     sigTitle: cappedTitle(zAll),
-    chipCls: (s) => PREUP_SET.has(s)
+    chipCls: (s) => PD_SEQ_CLS[s] ? PD_SEQ_CLS[s] : PREUP_SET.has(s)
       ? 'bg-gray-700 text-white'
       : 'bg-red-900 text-red-300',
   },
@@ -425,6 +441,7 @@ const ROWS = [
     getSigs: (b) => capRow(...tdAll(b))[0],
     sigTitle: cappedTitle(tdAll),
     chipCls: (s) => {
+      if (PD_SEQ_CLS[s])              return PD_SEQ_CLS[s]
       if (s === 'D66' || s === 'D55') return 'bg-rose-900 text-rose-300 font-bold'
       if (s === 'D89')                return 'bg-red-900 text-red-300 font-semibold'
       if (s.startsWith('D'))          return 'bg-orange-900 text-orange-300'
@@ -2280,6 +2297,8 @@ export default function SuperchartPanel({
       'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
       'EV_N','EV_AX',
+      // DU/PU/PUP/PUU/DUU/DUP (2026-10-14): the P/D EMA-cross family with RSI + follow-through context (backend/pd_seq.py)
+      'PD_BULL','PD_BEAR',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
       // accumulates in these exports. DIV_BUY/DIV_DEEP = the validated long tiers
       // (+2.58 / +3.34, 5/5yr); DIV_TOP = the suppressor (−2.94/pf0.85, "do not open a
@@ -2569,6 +2588,7 @@ export default function SuperchartPanel({
       ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
+      (b.pd_bull ?? []).join(' '), (b.pd_bear ?? []).join(' '),
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
       b.div_top ? 1 : 0,

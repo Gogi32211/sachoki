@@ -639,6 +639,14 @@ export const SIG_GROUPS = [
   { key: '_ev5', label: '⚖️ ≥5 axes', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => (r.ev_n ?? -1) >= 5 },
   //    ≤1 is a VETO only when every axis was readable (ev_partial false) — a floor of 1 says nothing.
   { key: '_ev01', label: '⚖️ ≤1 (veto)', cls: 'text-rose-300 font-semibold', noV4: true, custom: r => r.ev_n != null && !r.ev_partial && r.ev_n <= 1 },
+  // DU/PU/PUP/PUU/DUU/DUP (user's Pine, 2026-10-14; backend/pd_seq.py, nightly data/pd_seq.parquet) — the P/D EMA-cross
+  //    family with RSI14 + follow-through context, latest bar. Display only, unvalidated.
+  { key: '_pd_pu',  label: 'PU — first P* RSI≥50 after DU', cls: 'text-lime-300 font-semibold',  noV4: true, custom: r => (r.pd_bull ?? []).includes('PU') },
+  { key: '_pd_pup', label: 'PUP — close > first-P* close',   cls: 'text-cyan-300 font-semibold',  noV4: true, custom: r => (r.pd_bull ?? []).includes('PUP') },
+  { key: '_pd_puu', label: 'PUU — above ordered EMA stack',  cls: 'text-yellow-300 font-bold',    noV4: true, custom: r => (r.pd_bull ?? []).includes('PUU') },
+  { key: '_pd_du',  label: 'DU — D* with RSI<50',            cls: 'text-red-300 font-semibold',   noV4: true, custom: r => (r.pd_bear ?? []).includes('DU') },
+  { key: '_pd_duu', label: 'DUU — close < DU close',         cls: 'text-rose-300 font-semibold',  noV4: true, custom: r => (r.pd_bear ?? []).includes('DUU') },
+  { key: '_pd_dup', label: 'DUP — close < first-D* close after PU', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => (r.pd_bear ?? []).includes('DUP') },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.
@@ -1537,7 +1545,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date',
   'ema20','ema50','ema89','ema200',
   'sector',
   // ULTRA / Beta / Bull scores — non-1 numeric values that the slimmer would
@@ -2624,7 +2632,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       // RT% (today's real-time regular-session move) + PM% — from Massive snapshot
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
-      'ev_n', 'ev_ax',
+      'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
       'sector', 'data_source',
