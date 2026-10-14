@@ -1,0 +1,17 @@
+{
+ "study": "BOOK_AUDIT_V2",
+ "date": "2026-10-14",
+ "question": "Re-score every book family under the three controls this week added — a regime baseline, a 7-axis evidence-count x candle baseline — and re-measure the book's IDENTIFICATION layers with a candle x location stratum. Labels only; no family score changes.",
+ "trades": "opportunities_pprtv_fixed_2026-10-11.parquet, families with >=200 VERIFY fires, sig_close>=21, one row per (ticker, sig_date, family); return = the same long path-sim on every DB bar (entry next open, 15% hard stop, trail clip(12*atr%,15,60), 60 bars, 15 bps), so fires and baselines share one simulator",
+ "baselines": {
+  "a": "ret - mean(ret | same day, ATR%-bin) — the book's xbook convention (ATR_CUTS from bottom_cluster_forward)",
+  "b": "a - mean(a | regime EMA50>EMA200 of the stock, year) — the regime's own excess removed",
+  "c": "b - mean(b | regime, 7-axis evidence count bin 0-1/2-3/4+ (ev_ax without E), (close-low)/atr quartile, year) — the layers' and the candle's excess removed"
+ },
+ "statistic": "VERIFY mean excess per family under a, b, c with day-clustered bootstrap CI; alpha = 0.05/(2*F)/2 for b and c (F = families tested); years 2022..2026",
+ "labels": "ROBUST = c CI>0; REGIME-CARRIED = a CI>0 but b CI not >0; CLUSTER-CARRIED = b CI>0 but c CI not >0; UNDERRATED = c point > a point + 0.5 pp; WEAK = a CI not >0",
+ "identification_block": "piv3 (3-bar pivot, ocm_pivot rows) lift vs stratum st x (close-low)/atr quartile x year, VERIFY, for: TURN%+ top decile, anatomy rev+RS, U7-9, U1-3, DN7-9, DN1-3, colours BLUE/CYAN/FUCHSIA (vol15 zones) — k = 9, alpha 0.05/9/2, label CANDLE-CARRIED if the candle-stratified lift CI includes 1",
+ "windows": "VERIFY 2024-01-01..2026-09-10 read once (the book's fires are already out of sample for the families; no MINE selection here)",
+ "no_changes": "no family score, tier or display changes follow from this run automatically; the output is a table for the user",
+ "seed": 1022
+}
