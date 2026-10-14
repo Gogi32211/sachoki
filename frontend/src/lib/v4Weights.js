@@ -488,6 +488,8 @@ export const V4_WEIGHTS = {
   x_edge_fbt: 0,  // ⚔️FBT fail-bear trap
   x_edge_zat: 0,  // 💤ZAT Z-Absorb-Turn
   x_edge_cf: 0,  // 🧊CF Coil-floor absorption
+  // DU/PU/PUP/PUU/DUU/DUP (2026-10-14) — display / filter only, unvalidated: weight 0
+  x_pd_pu: 0,  x_pd_pup: 0,  x_pd_puu: 0,  x_pd_du: 0,  x_pd_duu: 0,  x_pd_dup: 0,
   x_edge_ear: 0,  // 🌀EAR Engulf-Absorb-Reversal
   x_edge_t1rs: 0,  // 🎯T1RS T1 + RS dip
   x_edge_t3rs: 0,  // 🎯T3RS T3 + RS dip

@@ -125,6 +125,14 @@ export const V4_EXTRA_GROUPS = [
     custom: b => (b.edges ?? []).includes('💤ZAT') },
   { key: 'x_edge_cf', label: '🧊CF Coil-floor absorption', cls: 'text-sky-300',
     custom: b => (b.edges ?? []).includes('🧊CF') },
+  // DU/PU/PUP/PUU/DUU/DUP (user's Pine, 2026-10-14; backend/pd_seq.py) — the P/D EMA-cross family with
+  // RSI14 + follow-through context. Weight 0 in v4Weights.js: display / filter only, unvalidated.
+  { key: 'x_pd_pu',  label: 'PU — first P* RSI≥50 after DU',         cls: 'text-lime-300',   custom: b => (b.pd_bull ?? []).includes('PU') },
+  { key: 'x_pd_pup', label: 'PUP — close > first-P* close after DU',  cls: 'text-cyan-300',   custom: b => (b.pd_bull ?? []).includes('PUP') },
+  { key: 'x_pd_puu', label: 'PUU — above ordered EMA stack after DU', cls: 'text-yellow-300', custom: b => (b.pd_bull ?? []).includes('PUU') },
+  { key: 'x_pd_du',  label: 'DU — D* with RSI<50',                     cls: 'text-red-300',    custom: b => (b.pd_bear ?? []).includes('DU') },
+  { key: 'x_pd_duu', label: 'DUU — close < DU close',                  cls: 'text-rose-300',   custom: b => (b.pd_bear ?? []).includes('DUU') },
+  { key: 'x_pd_dup', label: 'DUP — close < first-D* close after PU',  cls: 'text-orange-300', custom: b => (b.pd_bear ?? []).includes('DUP') },
   { key: 'x_edge_ear', label: '🌀EAR Engulf-Absorb-Reversal', cls: 'text-violet-300',
     custom: b => (b.edges ?? []).includes('🌀EAR') },
   { key: 'x_edge_t1rs', label: '🎯T1RS T1 + RS dip', cls: 'text-amber-300',
