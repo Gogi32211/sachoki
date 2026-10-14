@@ -1,0 +1,13 @@
+{
+ "study": "REGIME_SPLIT_V1",
+ "date": "2026-10-14",
+ "question": "Do the six P/D sequence codes add anything INSIDE a price-defined regime (stock EMA50 > EMA200 = UP, else DOWN), over a baseline of same-regime, same-location, same-candle bars — and does the increment differ between regimes?",
+ "base": "PD_SEQ_V1 frame (universe-wide, close>=21, 2021-10..2026-09-10, 2.56M bars); regime from the stock's own closes, ex-ante: UP if EMA50 > EMA200 at t, DOWN otherwise; SPY regime (same rule) reported descriptively",
+ "outcome": "r20/ATR (20-bar close change in ATR) — signed; weighted same-stratum diff code vs rest, strata = regime x pos20 quintile x body quartile x atr% tercile x year. P(+2ATR first) lift and xbook reported descriptively",
+ "cells": "6 codes x 2 regimes = 12 increments; 6 interaction contrasts (increment UP minus increment DOWN) = 18 tests",
+ "alpha": "0.05/18/2",
+ "pass": "increment: CI excludes 0 on the code's expected side (bull >0, bear <0) AND same side in >=4 of 2022..2026 within that regime AND >=500 VERIFY fires in the regime; interaction: CI excludes 0",
+ "windows": "MINE 2021-10..2023 (cuts) / VERIFY 2024..2026-09-10 read ONCE",
+ "prediction": "PUU's +0.3 disappears inside the UP regime (it is the regime); bear codes' veto deepens in DOWN; most increments ~0 in both regimes",
+ "seed": 1020
+}

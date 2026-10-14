@@ -1,0 +1,30 @@
+[   13s] rows 2558777 UP share VERIFY 0.634 | fires VERIFY UP/DOWN {'PU': (70100, 32427), 'PUP': (30064, 16257), 'PUU': (23605, 0), 'DU': (101152, 47655), 'DUU': (46940, 20477), 'DUP': (21355, 12889)}
+  "P(UP)lift": lift(mm & VER, eV), "xbook": np.nanmean(xb[mm & VER]) * 100,
+code  regime       nV   MINE  VERIFY     lo    hi   2022   2023   2024   2025   2026  P(UP)lift  xbook  PASS
+  PU      UP  70100.0 -0.144   0.136  0.053 0.231  0.242  0.106  0.182  0.025  0.202      1.017  0.580  True
+  PU    DOWN  32427.0  0.145   0.032 -0.092 0.172  0.138  0.169  0.098  0.013 -0.015      1.012 -1.370 False
+  PU UP−DOWN      NaN    NaN   0.104 -0.033 0.279    NaN    NaN    NaN    NaN    NaN        NaN    NaN False
+ PUP      UP  30064.0  0.159   0.117 -0.037 0.233  0.263  0.070  0.136  0.015  0.204      1.018  0.687 False
+ PUP    DOWN  16257.0  0.127   0.064 -0.088 0.286  0.164  0.087  0.126 -0.007  0.104      1.015 -1.408 False
+ PUP UP−DOWN      NaN    NaN   0.053 -0.169 0.229    NaN    NaN    NaN    NaN    NaN        NaN    NaN False
+ PUU      UP  23605.0 -0.039   0.118 -0.027 0.219  0.111  0.089  0.185 -0.013  0.178      1.010  0.318 False
+ PUU    DOWN      0.0  0.000   0.000  0.000 0.000  0.000  0.000  0.000  0.000  0.000      0.000    NaN False
+ PUU UP−DOWN      NaN    NaN   0.118 -0.027 0.219    NaN    NaN    NaN    NaN    NaN        NaN    NaN False
+  DU      UP 101152.0  0.991  -0.005 -0.088 0.072 -0.028  0.006  0.068 -0.043 -0.054      0.995  0.426 False
+  DU    DOWN  47655.0 -0.140   0.063 -0.066 0.229 -0.230 -0.040  0.018 -0.061  0.357      0.995 -1.615 False
+  DU UP−DOWN      NaN    NaN  -0.069 -0.233 0.095    NaN    NaN    NaN    NaN    NaN        NaN    NaN False
+ DUU      UP  46940.0  0.566  -0.025 -0.135 0.076 -0.079  0.069  0.039 -0.023 -0.109      0.983  0.400 False
+ DUU    DOWN  20477.0 -0.188  -0.008 -0.146 0.165 -0.292 -0.065 -0.034 -0.067  0.138      0.987 -1.728 False
+ DUU UP−DOWN      NaN    NaN  -0.017 -0.220 0.160    NaN    NaN    NaN    NaN    NaN        NaN    NaN False
+ DUP      UP  21355.0  0.163  -0.019 -0.151 0.104 -0.116 -0.042 -0.003 -0.053 -0.001      0.990  0.514 False
+ DUP    DOWN  12889.0 -0.101  -0.063 -0.197 0.069 -0.223  0.076  0.048 -0.040 -0.258      1.016 -1.385 False
+ DUP UP−DOWN      NaN    NaN   0.044 -0.157 0.231    NaN    NaN    NaN    NaN    NaN        NaN    NaN False
+PASS 1 / 18
+--- SPY-regime split (descriptive, VERIFY r20 increment, strata by stock regime):
+PU   SPY-UP +0.117 [98791] | SPY-DOWN -0.133 [3736]
+PUP  SPY-UP +0.114 [44656] | SPY-DOWN -0.155 [1665]
+PUU  SPY-UP +0.125 [22876] | SPY-DOWN -0.159 [729]
+DU   SPY-UP +0.032 [145988] | SPY-DOWN -0.227 [2819]
+DUU  SPY-UP -0.007 [66360] | SPY-DOWN -0.291 [1057]
+DUP  SPY-UP -0.025 [33501] | SPY-DOWN -0.162 [743]
+regime alone (all bars, VERIFY): r20/ATR UP 0.268 DOWN 0.130 | P(UP first) UP 0.461 DOWN 0.441
