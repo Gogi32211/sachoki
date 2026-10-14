@@ -1,0 +1,44 @@
+[    2s] db 5493923
+  c20 = sh(c, 20, np.nan); r20 = (c20 - c) / atr
+  c20 = sh(c, 20, np.nan); r20 = (c20 - c) / atr
+  atrp = atr / c
+  atrp = atr / c
+[    8s] path-sims done
+  "pos20": (c - lo20) / (hi20 - lo20), "atrp": atrp, "body": (c - o) / atr, "ctx": ctx})
+[   23s] frame (2558777, 21)
+[   29s] rows 2558777 fires VERIFY {'PU': 102527, 'PUP': 46321, 'PUU': 23605, 'DU': 148807, 'DUU': 67417, 'DUP': 34244} P(UP) base MINE 0.415 VER 0.453
+  pd.set_option("display.width", 260); pd.set_option("display.max_rows", 200); print(T.round(3).to_string(index=False)); print("PASS", int(T.PASS.fillna(False).sum()), "/", K)
+code                            test       nM     nV  rawV   MINE  VERIFY     lo    hi   2022   2023  2024   2025   2026  flood  PASS   win%
+  PU                P(UP first) lift  78557.0 102527 0.461  1.015   1.015  0.969 1.067  1.019  0.995 1.009  0.999  1.041  0.001 False    NaN
+  PU                    r20/ATR diff  78557.0 102527 0.270  0.037   0.104  0.013 0.192  0.166  0.116 0.159  0.020  0.142  0.001  True    NaN
+  PU            xbook LONG pp (desc)      NaN  79635   NaN -0.778  -0.032    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN    NaN
+  PU SHORT path-sim excess pp (desc)      NaN 102527   NaN  0.658   2.219    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN 48.687
+ PUP                P(UP first) lift  36508.0  46321 0.462  1.016   1.016  0.959 1.076  1.021  0.993 1.011  0.999  1.045  0.001 False    NaN
+ PUP                    r20/ATR diff  36508.0  46321 0.282  0.190   0.099 -0.029 0.207  0.199  0.076 0.122 -0.000  0.198  0.001 False    NaN
+ PUP            xbook LONG pp (desc)      NaN  36039   NaN -0.850  -0.045    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN    NaN
+ PUP SHORT path-sim excess pp (desc)      NaN  46321   NaN  0.698   2.231    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN 48.721
+ PUU                P(UP first) lift  13209.0  23605 0.459  0.976   1.015  0.967 1.068  0.986  0.938 1.025  1.007  1.011  0.001 False    NaN
+ PUU                    r20/ATR diff  13209.0  23605 0.286 -0.090   0.132  0.031 0.241 -0.013 -0.038 0.267  0.038  0.072  0.001 False    NaN
+ PUU            xbook LONG pp (desc)      NaN  18402   NaN -0.396   0.318    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN    NaN
+ PUU SHORT path-sim excess pp (desc)      NaN  23605   NaN  0.234   2.188    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN 49.862
+  DU                P(UP first) lift 118072.0 148807 0.465  0.982   0.998  0.942 1.043  0.958  0.992 1.007  0.988  0.998  0.001 False    NaN
+  DU                    r20/ATR diff 118072.0 148807 0.350  0.356   0.047 -0.028 0.127 -0.145  0.010 0.079 -0.035  0.115  0.001 False    NaN
+  DU            xbook LONG pp (desc)      NaN 111207   NaN -0.322  -0.196    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN    NaN
+  DU SHORT path-sim excess pp (desc)      NaN 148807   NaN  0.556   2.072    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN 48.235
+ DUU                P(UP first) lift  54068.0  67417 0.460  0.973   0.988  0.935 1.047  0.935  0.995 1.003  0.976  0.983  0.001 False    NaN
+ DUU                    r20/ATR diff  54068.0  67417 0.343  0.201   0.006 -0.101 0.120 -0.199  0.030 0.050 -0.022 -0.015  0.001 False    NaN
+ DUU            xbook LONG pp (desc)      NaN  50370   NaN -0.301  -0.209    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN    NaN
+ DUU SHORT path-sim excess pp (desc)      NaN  67417   NaN  0.540   2.027    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN 48.077
+ DUP                P(UP first) lift  28723.0  34244 0.466  0.981   1.002  0.950 1.051  0.946  1.008 1.007  0.987  1.014  0.001 False    NaN
+ DUP                    r20/ATR diff  28723.0  34244 0.289 -0.001  -0.018 -0.127 0.080 -0.178  0.048 0.024 -0.042 -0.041  0.001 False    NaN
+ DUP            xbook LONG pp (desc)      NaN  26043   NaN -0.468  -0.178    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN    NaN
+ DUP SHORT path-sim excess pp (desc)      NaN  34244   NaN  0.615   2.073    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN 47.512
+PASS 1 / 12
+--- VERIFY lift by cut (n in brackets)
+PU   | ctx: dn=1.01[37350] up=1.01[52429] pb=1.02[12748] | rsi: <35=0.79[128] 35-50=1.02[7864] 50-65=1.02[88458] >65=0.97[6077] | ev: 0-1=0.86[3680] 2-3=0.99[57968] 4+=1.06[40879]
+PUP  | ctx: dn=1.01[17621] up=1.02[21074] pb=1.02[7626] | rsi: <35=0.82[103] 35-50=1.02[7819] 50-65=1.02[36785] >65=0.98[1614] | ev: 0-1=0.86[1711] 2-3=0.99[25710] 4+=1.06[18900]
+PUU  | ctx: dn=1.04[2119] up=1.01[21486] pb=0.00[0] | rsi: <35=0.68[35] 35-50=1.18[69] 50-65=1.02[19181] >65=0.98[4320] | ev: 0-1=0.91[337] 2-3=0.97[12045] 4+=1.06[11223]
+DU   | ctx: dn=0.99[49401] up=1.00[79061] pb=1.01[20345] | rsi: <35=0.97[9044] 35-50=1.00[135245] 50-65=1.04[4501] >65=0.67[17] | ev: 0-1=0.82[7518] 2-3=1.00[86993] 4+=1.01[54296]
+DUU  | ctx: dn=0.98[21088] up=0.99[35863] pb=0.99[10466] | rsi: <35=0.97[6449] 35-50=0.99[60964] 50-65=2.28[1] >65=1.51[3] | ev: 0-1=0.80[3273] 2-3=0.99[38003] 4+=1.01[26141]
+DUP  | ctx: dn=1.01[13445] up=1.00[17057] pb=0.98[3742] | rsi: <35=0.92[1156] 35-50=1.00[29100] 50-65=1.04[3974] >65=0.66[14] | ev: 0-1=0.84[1510] 2-3=1.01[22340] 4+=1.00[10394]
+PU after DU: n 101135 delay bars median 3.0 q25/q75 [2.0, 7.0] | travel from the lowest low since DU to the PU close, ATR: median 1.85 q25 1.28 q75 2.69

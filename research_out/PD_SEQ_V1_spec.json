@@ -1,0 +1,19 @@
+{
+ "study": "PD_SEQ_V1",
+ "date": "2026-10-14",
+ "question": "Do the six P/D sequence codes (DU PU PUP PUU DUU DUP, user's Pine, data/pd_seq.parquet) carry direction — long for the bull codes, short for the bear codes — beyond location, the candle body, volatility and year?",
+ "universe": "all tickers, universe<>'index', close>=21, 2021-10-01..2026-09-10; rows needing 20 forward bars (60 for the path-sims) censored",
+ "outcomes": {
+  "pup": "first touch within t+1..t+20 of high>=close+2*atr (UP) vs low<=close-2*atr (DOWN), same bar -> DOWN; y=UP; statistic = lift vs stratum base P(UP). Bull codes PASS if lift CI>1, bear codes if CI<1",
+  "r20": "(close[t+20]-close[t])/atr_14; statistic = weighted same-stratum diff code vs rest; bull PASS if CI>0, bear if CI<0",
+  "descriptive": "xbook (book long path-sim excess, conf_oos/scored_tk.parquet, hav rows) for every code; a mirrored SHORT path-sim (entry next open, 15% hard stop, trail clip(12*atr%,15,60)%, 60 bars, 15 bps) minus the same-day mean, for every code"
+ },
+ "strata": "pos20 quintile x body (close-open)/atr quartile x atr%/close tercile x year, MINE cuts",
+ "k": 12,
+ "alpha": "0.05/12/2",
+ "pass": "VERIFY CI on the expected side AND same side in >=4 of 2022..2026 AND >=500 VERIFY fires AND max ticker share<=20%",
+ "descriptive_cuts": "per code: U/DN stack context (down / up-intact / up-pullback from EMA20/50/89), RSI14 band (<35, 35-50, 50-65, >65), evidence count ev_n (0-1 / 2-3 / 4+); PU: bars since DU and (PU close - min low since DU)/atr",
+ "windows": "MINE 2021-10-01..2023-12-31 (cuts), VERIFY 2024-01-01..2026-09-10 read ONCE",
+ "prediction": "bull codes ~1.0 after the body stratum; DUU/DUP mildly <1 (continuation); if bear codes pass they become VETO/EXIT, not short entries (book policy)",
+ "seed": 1019
+}
