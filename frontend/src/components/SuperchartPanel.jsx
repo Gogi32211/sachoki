@@ -387,10 +387,12 @@ const dpOrder = (a, b) => {
 }
 // tz (at most one, from b.tz) always survives; the rest of the budget goes to the
 // highest-ranked EMA-cross codes. Returns [shown, hiddenCount] so the tooltip can own up.
-const capRow = (tz, dp) => {
+// `extra` (the DU/PU… sequence codes, 2026-10-14) is never capped: on AMD 2026-04-01 the Z cell already
+// held P89 + P50, so PU + PUP fell into the hidden tail and the chart showed nothing the Pine showed.
+const capRow = (tz, dp, extra = []) => {
   const ranked = dp.slice().sort(dpOrder)
   const keep = ranked.slice(0, Math.max(0, MAX_ROW_SIGS - tz.length))
-  return [[...tz, ...keep], ranked.slice(keep.length)]
+  return [[...tz, ...keep, ...extra], ranked.slice(keep.length)]
 }
 // DU/PU/PUP/PUU/DUU/DUP (user's Pine 260829 "NEW SIGNAL CONDITIONS", ported 2026-10-14, backend/pd_seq.py):
 // the P/D EMA-cross family with RSI14 and follow-through context. Bull codes ride with the P codes (Z row,
@@ -409,12 +411,14 @@ const PD_SEQ_CLS = {
 }
 const zAll = (b) => [
   b.tz?.startsWith('Z') ? [b.tz] : [],
-  [...(b.combo ?? []).filter(s => PREUP_SET.has(s)), ...(b.pd_bull ?? [])],
+  (b.combo ?? []).filter(s => PREUP_SET.has(s)),
+  b.pd_bull ?? [],
 ]
 const tdAll = (b) => [
   b.tz?.startsWith('T') ? [b.tz] : [],
   [b.sig_d66 && 'D66', b.sig_d55 && 'D55', b.sig_d89 && 'D89',
-   b.sig_d50 && 'D50', b.sig_d3 && 'D3', b.sig_d2 && 'D2', ...(b.pd_bear ?? [])].filter(Boolean),
+   b.sig_d50 && 'D50', b.sig_d3 && 'D3', b.sig_d2 && 'D2'].filter(Boolean),
+  b.pd_bear ?? [],
 ]
 const cappedTitle = (all) => (s, b) => {
   if (PD_SEQ_TITLE[s]) return PD_SEQ_TITLE[s]
