@@ -8384,7 +8384,7 @@ def _enrich_edges(results: list, tf: str = "1d") -> list:
         from edge_replay import latest_edges_map, latest_atr_map
         emap = latest_edges_map(lookback=2, build=False)   # {ticker: [(code, age_bars)]}
         amap = latest_atr_map()                            # {ticker: atr_pct} for the time-to-target forecast
-        _REV = ("QZC", "D+L1", "RTB", "P55")               # location-reversal edges (per EDGE🟢 combo)
+        _REV = ("QZC", "D+L1", "RTB", "RTB🟡", "P55")               # location-reversal edges (per EDGE🟢 combo)
         for r in results:
             tk = (r.get("ticker") or "").upper()
             fires = emap.get(tk) or []

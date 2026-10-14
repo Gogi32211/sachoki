@@ -1588,7 +1588,10 @@ SETUPS = [
     ("Engulf-Abs-Lⁿ", "E_engulfabs_Lheavy"),
     ("Zone-Retest", "E_zoneretest"), ("Zone-Retest-E", "E_zoneretest_E"),
     ("Zone-Retest-DiT", "E_zoneretest_dit"), ("HighBase-15mDip", "E_highbase15"),
-    ("RTB-Base", "E_rtb_base"), ("QZ-Capit-Rev", "E_qzcapit"),
+    # RTB-Base → 🟡watch by FLAT6_REVALIDATION_V1 (2026-10-14, user "gaaswore"): on 2024-26 under this engine
+    # the base family is −0.15 pp vs its same-day × ATR control (day-median −0.74, day-win 40 %); the 🧱OB/🏆RS/
+    # 🕐DR/🧊CONSO gated variants keep their own labels. Mask column unchanged — Replay resolves by column.
+    ("RTB-Base 🟡watch", "E_rtb_base"), ("QZ-Capit-Rev", "E_qzcapit"),
     ("🎯Confluence≥3", "E_confluence"), ("🎯Confluence≥4", "E_confluence_p"),
     ("🎯Confluence💎89+", "E_confluence_hi"), ("⚡G3-Abs", "E_g3abs"),
     # 🏆 RS-gated variants (rs=close/sector-ETF above its EMA200; ETF data starts 2021-07)
@@ -1668,7 +1671,7 @@ DISPLAY_SETUPS = [
     ("ATMR", "E_atomicR"),     ("SPR", "E_spring"),   ("Z11",  "E_z11t11"),
     ("L43",  "E_l43triple"), ("L43🔇", "E_l43triple_quiet"),   ("WSH", "E_washout"),  ("H1B",  "E_h1bottom"),
     ("ENG",  "E_engulfabs"),   ("EL46", "E_engulfL46"), ("ZRT", "E_zoneretest"),
-    ("HB15", "E_highbase15"),  ("RTB", "E_rtb_base"), ("P55",  "E_p55"),
+    ("HB15", "E_highbase15"),  ("RTB🟡", "E_rtb_base"), ("P55",  "E_p55"),
     ("PAR",  "E_parabola"),    ("🎯3", "E_confluence"), ("🎯4", "E_confluence_p"),
     # 🟡 G3²RL demoted to WATCH by the 2026-09-03 research audit: its H=60 stats are
     # trade-level +7.80 / 67.8% but DAY-clustered +0.51 / 50.8% over 368 days — the

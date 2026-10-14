@@ -749,7 +749,7 @@ const ROWS = [
               + '+40% day 9.4× and still loses money (−1.65 median at ≥10×), because a '
               + 'volume event predicts volatility, not direction. Quiet helped 10 of 10 '
               + 'setups; only this one also survived deflation.')
-      return (b?.rev_buy && b?.mtf_echo !== false && ['QZC', 'D+L1', 'RTB', 'P55'].includes(s))
+      return (b?.rev_buy && b?.mtf_echo !== false && ['QZC', 'D+L1', 'RTB', 'RTB🟡', 'P55'].includes(s))
         ? `EDGE🟢 premium combo: ${s} + same-bar 🟢REV (validated 2026-07-20 — QZC +2.69% med+ · D+L1 +3.46% TRAIN+ · RTB +2.04% 6/6yr · P55 +1.89%)`
         : `Edge-board setup fired on this bar: ${s} (edge_replay mask — identical to the backtest)`
     },
@@ -757,7 +757,7 @@ const ROWS = [
       ? 'bg-purple-600 text-purple-50 font-bold ring-1 ring-purple-300'
       : s.startsWith('FLY')
       ? 'bg-purple-900 text-purple-200'
-      : (b?.rev_buy && b?.mtf_echo !== false && ['QZC', 'D+L1', 'RTB', 'P55'].includes(s))
+      : (b?.rev_buy && b?.mtf_echo !== false && ['QZC', 'D+L1', 'RTB', 'RTB🟡', 'P55'].includes(s))
       ? 'bg-amber-600 text-amber-50 font-bold ring-1 ring-amber-300'
       : s.startsWith('🎯')
       ? 'bg-emerald-600 text-emerald-50 font-bold ring-1 ring-emerald-300'
@@ -2580,7 +2580,7 @@ export default function SuperchartPanel({
       b.cci ?? b.CCI ?? '',
       b.profile_score ?? '',
       b.profile_category ?? '',
-      (b.rev_buy && b.mtf_echo !== false && (b.edges ?? []).some(e => ['QZC', 'D+L1', 'RTB', 'P55'].includes(e))) ? 1 : 0,
+      (b.rev_buy && b.mtf_echo !== false && (b.edges ?? []).some(e => ['QZC', 'D+L1', 'RTB', 'RTB🟡', 'P55'].includes(e))) ? 1 : 0,
       b.seq_ctx?.layer ?? '',
       b.seq_ctx?.kind ?? '',
       b.seq_ctx?.mean ?? '',
