@@ -885,9 +885,18 @@ def acc_exit_hunter(
         conn.close()
 
 
+_ULTRA_DB_LOCK = __import__("threading").Lock()   # single-flight (2026-10-14): three concurrent DB scans took the
+                                                   # process to 14 GB and the whole server into swap; serialise them.
+
+
 @router.post("/ultra-from-db")
 def ultra_from_db(req: UltraDBScanRequest):
-    """Run DB-backed ULTRA scan. Returns ~1-2 sec for 3700+ tickers."""
+    """Run DB-backed ULTRA scan. Returns ~1-2 sec for 3700+ tickers. Serialised — see _ULTRA_DB_LOCK."""
+    with _ULTRA_DB_LOCK:
+        return _ultra_from_db(req)
+
+
+def _ultra_from_db(req: UltraDBScanRequest):
     try:
         result = _run_ultra_db_scan(
             universes    = req.universes,
@@ -921,6 +930,19 @@ def ultra_from_db(req: UltraDBScanRequest):
             _v15(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db vol15 attach skipped", exc_info=True)
+        # ⚖️ evidence count + DU/PU/PUP/PUU/DUU/DUP (2026-10-14) — the same trap as the edges above: these were
+        # attached only on /api/ultra-scan/results, so the DB-instant path (Ultra's default) never saw them and
+        # the ⚖️ / PU… filter chips matched nothing. Both read nightly stores keyed by the row's bar date.
+        try:
+            from evidence import attach_latest as _evl
+            _evl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db evidence attach skipped", exc_info=True)
+        try:
+            from pd_seq import attach_latest as _pdl
+            _pdl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db pd_seq attach skipped", exc_info=True)
         return _sanitize_for_json(result)
     except Exception as exc:
         log.exception("ultra_from_db failed")
