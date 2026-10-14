@@ -387,16 +387,14 @@ const dpOrder = (a, b) => {
 }
 // tz (at most one, from b.tz) always survives; the rest of the budget goes to the
 // highest-ranked EMA-cross codes. Returns [shown, hiddenCount] so the tooltip can own up.
-// `extra` (the DU/PU… sequence codes, 2026-10-14) is never capped: on AMD 2026-04-01 the Z cell already
-// held P89 + P50, so PU + PUP fell into the hidden tail and the chart showed nothing the Pine showed.
-const capRow = (tz, dp, extra = []) => {
+const capRow = (tz, dp) => {
   const ranked = dp.slice().sort(dpOrder)
   const keep = ranked.slice(0, Math.max(0, MAX_ROW_SIGS - tz.length))
-  return [[...tz, ...keep, ...extra], ranked.slice(keep.length)]
+  return [[...tz, ...keep], ranked.slice(keep.length)]
 }
 // DU/PU/PUP/PUU/DUU/DUP (user's Pine 260829 "NEW SIGNAL CONDITIONS", ported 2026-10-14, backend/pd_seq.py):
-// the P/D EMA-cross family with RSI14 and follow-through context. Bull codes ride with the P codes (Z row,
-// the Pine's +150 lane), bear codes with the D codes (T/D row, the −150 lane). Display only — unvalidated.
+// the P/D EMA-cross family with RSI14 and follow-through context. Shown in the U/DN row (no per-cell cap;
+// the Z / T/D rows cap at 2 chips and hid PU+PUP behind P89+P50 on AMD 2026-04-01). Display only — unvalidated.
 const PD_SEQ_TITLE = {
   DU:  'DU — any D* (body EMA-drop) with RSI14 < 50. Arms / refreshes every sequence (PU, PUP, PUU, DUU).',
   PU:  'PU — first P* (body EMA-cross ↑) with RSI14 ≥ 50 after a DU. Arms DUP.',
@@ -412,16 +410,13 @@ const PD_SEQ_CLS = {
 const zAll = (b) => [
   b.tz?.startsWith('Z') ? [b.tz] : [],
   (b.combo ?? []).filter(s => PREUP_SET.has(s)),
-  b.pd_bull ?? [],
 ]
 const tdAll = (b) => [
   b.tz?.startsWith('T') ? [b.tz] : [],
   [b.sig_d66 && 'D66', b.sig_d55 && 'D55', b.sig_d89 && 'D89',
    b.sig_d50 && 'D50', b.sig_d3 && 'D3', b.sig_d2 && 'D2'].filter(Boolean),
-  b.pd_bear ?? [],
 ]
 const cappedTitle = (all) => (s, b) => {
-  if (PD_SEQ_TITLE[s]) return PD_SEQ_TITLE[s]
   const hidden = capRow(...all(b))[1]
   return hidden.length ? `${s}\nასევე: ${hidden.join(' · ')}` : undefined
 }
@@ -433,7 +428,7 @@ const ROWS = [
     label: 'Z',
     getSigs: (b) => capRow(...zAll(b))[0],
     sigTitle: cappedTitle(zAll),
-    chipCls: (s) => PD_SEQ_CLS[s] ? PD_SEQ_CLS[s] : PREUP_SET.has(s)
+    chipCls: (s) => PREUP_SET.has(s)
       ? 'bg-gray-700 text-white'
       : 'bg-red-900 text-red-300',
   },
@@ -445,7 +440,6 @@ const ROWS = [
     getSigs: (b) => capRow(...tdAll(b))[0],
     sigTitle: cappedTitle(tdAll),
     chipCls: (s) => {
-      if (PD_SEQ_CLS[s])              return PD_SEQ_CLS[s]
       if (s === 'D66' || s === 'D55') return 'bg-rose-900 text-rose-300 font-bold'
       if (s === 'D89')                return 'bg-red-900 text-red-300 font-semibold'
       if (s.startsWith('D'))          return 'bg-orange-900 text-orange-300'
@@ -521,18 +515,23 @@ const ROWS = [
     label: 'U/DN',
     // chip = code/count, e.g. U3/4 = U3 whose body crossed 4 of the 5 EMAs (9/20/50/89/200)
     // '~' = early code (bar 90-149 of the ticker's history: EMA89 not fully warmed up)
+    // + DU/PU/PUP/PUU/DUU/DUP (user's Pine, 2026-10-14) — the P/D sequence codes live here, not in the
+    // Z / T/D rows: those cap a cell at 2 chips and hid PU+PUP behind P89+P50 (AMD 04-01). No cap here.
     getSigs: (b) => {
       const t = b.ub_early ? '~' : ''
       return [b.u_sig && (b.u_n ? `${b.u_sig}/${b.u_n}` : b.u_sig) + t,
-              b.dn_sig && (b.dn_n ? `${b.dn_sig}/${b.dn_n}` : b.dn_sig) + t].filter(Boolean)
+              b.dn_sig && (b.dn_n ? `${b.dn_sig}/${b.dn_n}` : b.dn_sig) + t,
+              ...(b.pd_bull ?? []), ...(b.pd_bear ?? [])].filter(Boolean)
     },
     sigTitle: (s) => {
+      if (PD_SEQ_TITLE[s]) return PD_SEQ_TITLE[s]
       const early = s.endsWith('~')
       const [code, n] = s.replace('~', '').split('/')
       return UB_TITLES[code] + (n ? `\nსხეულმა ${n} EMA გადაჭრა (9/20/50/89/200-დან)` : '')
         + (early ? '\n~ ადრეული: ტიკერის ისტორიის 90-149-ე ბარი — EMA89 ჯერ ბოლომდე არ არის „გახურებული“' : '')
     },
     chipCls: (s) => {
+      if (PD_SEQ_CLS[s]) return PD_SEQ_CLS[s]
       const n = Number(s.split('/')[0].replace(/\D/g, ''))
       if (s.startsWith('U')) return n >= 7 ? 'bg-emerald-700 text-emerald-50 font-bold'
         : n >= 4 ? 'bg-emerald-900 text-emerald-300' : 'bg-slate-800 text-emerald-400/70'
