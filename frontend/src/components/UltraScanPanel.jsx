@@ -1493,7 +1493,7 @@ function MiniChartPopup({ row, tf, pos, onClose }) {
 // Cache version bump invalidates ALL cached entries that pre-date the bump.
 // Increment this when row schema changes (new enrichment columns added) so
 // stale caches without the new fields don't survive a redeploy.
-const _CACHE_VERSION = '260622_v4.6'  // bumped: vol3rise T5/T9/T12 enrichment filters added
+const _CACHE_VERSION = '261014_v4.7'  // bumped: ⚖️ ev_n + DU/PU… codes on rows — cached rows without them matched no chip (2026-10-14)
 
 const _tsKey  = (tf, uni) => `sachoki_ultra_${tf}_${uni}`
 const _tsGet  = (tf, uni) => {
