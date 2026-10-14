@@ -1,0 +1,11 @@
+{
+ "study": "FLAT6_REVALIDATION_V1",
+ "date": "2026-10-14",
+ "question": "Six large book families that were flat on 2024-26 under the audit's uniform simulator — are they flat under the BOOK's own engine and gates (edge_replay, trail mode, atr_k=12, dv_floor 3M)?",
+ "families": ["Zone-Retest", "Washout", "RTB-Base", "P55", "QZ-Capit-Rev", "Parabola"],
+ "engine": "edge_replay._frame(60, 3e6) + edge_replay._pathsim(mode='trail', stop=0.10, target=0.25, trail=0.25, maxh=60, atr_k=12), the Replay tab's path; windows by date_in: VERIFY >= 2024-01-01 (read once), context < 2024-01-01",
+ "statistics": "per family and window: n, raw mean %, median %, win %, PF; the book's ATR-matched day edge (trade ret minus the same-day x ATR-quintile control median, control = every-10th bar >= $21 with the phase fix) as a per-trade diff, day-clustered bootstrap CI at alpha = 0.05/12",
+ "k": 6,
+ "rule": "CI of the ATR-matched edge > 0 on VERIFY -> family stands (the audit's WEAK was the uniform simulator); CI includes or below 0 -> PROPOSE 🟡 WATCH (display demotion only, no deletion, user decides)",
+ "seed": 1023
+}
