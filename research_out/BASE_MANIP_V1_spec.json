@@ -1,0 +1,15 @@
+{
+ "study": "BASE_MANIP_V1",
+ "date": "2026-10-15",
+ "question": "In a base anchored by a 🧊Coil-Floor (or 🎯≥3 cluster) fire: do springs / upthrusts ('manipulations') carry information about the breakout, and where is the right entry / add relative to them?",
+ "episodes": "anchor = fire of 🧊Coil-Floor+coil_floor (A) or 🎯Confluence≥3 (B), one per ticker x date, sig_close>=21; base = min low / max high over t0-25..t0; episode scans t0+1..t0+60 and ends at BREAKOUT (close > ceiling + 0.5 atr), BREAKDOWN (close < floor - 1 atr and no close >= floor within the next 3 bars) or TIMEOUT (60 bars)",
+ "events": "SPRING = low < floor and close >= floor on that bar or within 3 bars (recovery bar = first close >= floor); UPTHRUST = high > ceiling and close <= ceiling; counted until the episode ends",
+ "entries_paired": "A anchor next open; B next open after the first spring's recovery bar; C next open after the first upthrust bar; D next open after the breakout bar. Exit for all: 15% hard stop, trail clip(12*atr%,15,60) from the running high, 60 bars from entry, 15 bps each way",
+ "strategies_Q3": "FULL_A; HALF = 0.5*A + 0.5*B (B missing -> 0.5*A only); STOP_REENTER = A with a floor stop (exit at the first close < floor - 1 atr, filled at that close), then B if a spring recovery comes later; all on the same episodes",
+ "tests_k5": "Q1 P(BREAKOUT) ladder by n_springs (0/1/2+) and by n_upthrusts (0/1/2+), VERIFY; Q2 paired mean return B-A, C-A, D-A on episodes where the entry exists; Q3 HALF-FULL_A and STOP_REENTER-FULL_A; Q5 P(BREAKOUT) by evidence count at the first spring bar (0-1/2-3/4+). Q4 descriptive timing.",
+ "alpha": "0.05/5/2; episode-level bootstrap clustered by anchor date",
+ "pass": "CI excludes 0 (or ladder monotone with top-vs-bottom CI excluding 1) in VERIFY, same sign in >=4 of 2022..2026, >=300 episodes per cell, no ticker >20%",
+ "windows": "MINE 2021-10..2023 (ordering), VERIFY 2024..2026-09-10 read ONCE",
+ "prediction": "spring entry ~ CF entry at a better price; upthrust return ~0; n_springs weakly or not predictive; STOP_REENTER the realistic variant",
+ "seed": 1024
+}
