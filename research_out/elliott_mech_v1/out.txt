@@ -1,0 +1,21 @@
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+[    2s] bars 5509425 pivots 282243 highs 141748 lows 140495
+[    6s] pivot rows 191169 | LONG_53 937 TOP_5 4647 | share of lows 0.98% / highs 4.87%
+LONG_53  21-89  MINE   n    142 (dropped 2) | signal +2.21 control +1.23 | Δ +0.98 [-2.73, +4.60] | win sig 49.3% ctl 47.2% | years {'2021': '-5.10[7]', '2022': '+1.03[45]', '2023': '+1.43[90]'}
+LONG_53  21-89  VERIFY n    274 (dropped 3) | signal +1.75 control +1.15 | Δ +0.60 [-2.98, +5.13] | win sig 46.7% ctl 49.6% | years {'2024': '-0.35[102]', '2025': '+1.41[126]', '2026': '+0.46[46]'}
+LONG_53  8-21   MINE   n     57 (dropped 1) | signal -2.01 control -0.75 | Δ -1.26 [-7.49, +5.34] | win sig 36.8% ctl 42.1% | years {'2021': '+0.00[1]', '2022': '-9.04[23]', '2023': '+4.12[33]'}
+LONG_53  8-21   VERIFY n    167 (dropped 4) | signal -0.16 control +1.57 | Δ -1.73 [-6.22, +3.81] | win sig 41.9% ctl 52.1% | years {'2024': '-1.45[54]', '2025': '-0.29[65]', '2026': '-4.00[48]'}
+  LONG_53 ⚖️0-1: n 8 thin
+  LONG_53 ⚖️2-3  VERIFY n   189 | signal +1.28 control +0.47 | Δ +0.81 [-3.98, +6.52]
+  LONG_53 ⚖️4+   VERIFY n   209 | signal +1.35 control +1.25 | Δ +0.10 [-3.70, +4.21]
+TOP_5    21-89  MINE   n    566 (dropped 13) | signal -2.97 control -3.88 | Δ +0.91 [-0.97, +2.59] | win sig 35.3% ctl 31.1% | years {'2021': '-3.73[75]', '2022': '+1.28[177]', '2023': '+1.81[314]'}
+TOP_5    21-89  VERIFY n   1415 (dropped 14) | signal +1.16 control +0.23 | Δ +0.93 [-0.73, +2.52] | win sig 43.8% ctl 47.6% | years {'2024': '+0.38[673]', '2025': '+3.42[399]', '2026': '-0.90[343]'}
+TOP_5    8-21   MINE   n    310 (dropped 8) | signal -2.59 control -3.33 | Δ +0.74 [-2.15, +4.27] | win sig 31.3% ctl 34.5% | years {'2021': '+6.11[33]', '2022': '-2.25[93]', '2023': '+1.29[184]'}
+TOP_5    8-21   VERIFY n    880 (dropped 17) | signal -1.14 control +0.50 | Δ -1.64 [-3.81, +0.87] | win sig 35.8% ctl 46.7% | years {'2024': '-2.21[362]', '2025': '-0.15[282]', '2026': '-2.56[236]'}
+  TOP_5 ⚖️0-1  VERIFY n    31 | signal -6.37 control -7.47 | Δ +1.10 [-10.89, +19.42]
+  TOP_5 ⚖️2-3  VERIFY n  1057 | signal -0.16 control -0.72 | Δ +0.56 [-1.52, +2.88]
+  TOP_5 ⚖️4+   VERIFY n  1056 | signal +1.42 control +1.56 | Δ -0.14 [-2.46, +1.87]
+
+context VERIFY: low-pivot entries mean +0.93 (n 54020) | high-pivot entries +1.20 (n 54804) | median swing bars low 5 high 4
+[    6s] done

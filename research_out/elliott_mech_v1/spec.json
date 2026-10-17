@@ -1,0 +1,23 @@
+{
+  "name": "ELLIOTT_MECH_V1",
+  "sealed": "2026-10-17",
+  "question": "Does a MECHANICAL Elliott count (ZigZag pivots, 3xATR reversal threshold, no human input) add anything to the plain 'down-swing ended' pullback entry, or to the EVIDENCE bottom ladder?",
+  "data": "1D bars, universe<>'index', close >= 8 at the signal bar; ATR = atr_14. MINE 2021-10-01..2023-12-31 (sanity only), VERIFY 2024-01-01..2026-07-20 read once (60 bars before the 2026-10-16 data edge, so every path is resolved).",
+  "zigzag": "Pivot confirmed at bar t when price has moved >= 3 x ATR(extreme bar) against the running extreme; the pivot is stamped at the CONFIRMATION bar t (no lookahead), its price/bar is the extreme. Alternating H/L pivots.",
+  "cells": {
+    "LONG_53": "At the confirmation bar of a LOW pivot Lc, the previous pivots read L0<H1>L2<H3>L4<H5>La<Hb>Lc with L2>L0, H3>H1, L4>H1 (no overlap), H5>H3, La<H5, Hb<H5, Lc<La, Lc>L0 (impulse 1-5 then ABC holding above the impulse start). Entry next open.",
+    "TOP_5": "At the confirmation bar of a HIGH pivot H5 with L0<H1>L2<H3>L4<H5, L2>L0, H3>H1, L4>H1, H5>H3 (impulse completed). Long entry next open — Elliott predicts the ABC correction, so this cell is expected NEGATIVE vs its control (veto/exit cell)."
+  },
+  "controls": {
+    "LONG_53": "every confirmed LOW pivot (down-swing ended by the same 3xATR rule) that is NOT a LONG_53 bar",
+    "TOP_5": "every confirmed HIGH pivot that is NOT a TOP_5 bar"
+  },
+  "matching": "strata = signal date x price band x ATR% quintile; contrast = signal mean - control mean inside each stratum, weighted by signal count (strata without a control dropped and counted). Secondary: inside EVIDENCE strata ev_n<=1 / 2-3 / >=4 at the signal bar.",
+  "outcome": "book exit: entry open[t+1]+15bp, 15% hard stop, trail clip(12 x ATR%, 15%, 60%), 60 bars max; return in %.",
+  "price_bands": ["21-89", "8-21"],
+  "k": 4,
+  "alpha": "0.05 / 4 two-sided, CI = day-clustered bootstrap (1000)",
+  "pass": "VERIFY delta CI excludes 0 at the Bonferroni level, same sign in 3/3 VERIFY years and >= 4/6 years overall, signal share of all pivots <= 20%",
+  "expectation": "NULL: LONG_53 = control +-0.3 pp; TOP_5 = control (the 'ABC follows 5' claim is the shape claim already refuted by fractal/cup/harmonic work). If LONG_53 adds nothing inside ev_n>=4 the line closes.",
+  "builds": "none regardless of result (display-only would be a separate decision)"
+}
