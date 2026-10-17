@@ -1,0 +1,46 @@
+  clv = (c - l) / atr
+[    2s] bars 5509425 rtv 206231 ppr 300090 zigzag lows 140495 | rtv∧conf≤3 8869 rtv∧newlow 64727
+  q = np.full(n, -1); q[m] = pd.qcut(clv[m], 4, labels=False, duplicates="drop")
+DESC Williams 3-3 pivot low: raw P(bottom) rtv 0.208 vs all 0.099 (ratio 2.11) | candle-stratified ratio 0.972 | n rtv 94629
+   newlow=0 clv-q0: rtv 0.014 base 0.031 n 2217
+   newlow=0 clv-q1: rtv 0.012 base 0.043 n 10591
+   newlow=0 clv-q2: rtv 0.023 base 0.058 n 22012
+   newlow=0 clv-q3: rtv 0.051 base 0.082 n 30635
+   newlow=1 clv-q0: rtv 0.419 base 0.146 n 155
+   newlow=1 clv-q1: rtv 0.355 base 0.244 n 1277
+   newlow=1 clv-q2: rtv 0.439 base 0.384 n 6850
+   newlow=1 clv-q3: rtv 0.669 base 0.623 n 20892
+DESC ZigZag 3ATR low: raw P(bottom) rtv 0.093 vs all 0.025 (ratio 3.67) | candle-stratified ratio 1.168 | n rtv 94629
+   newlow=0 clv-q0: rtv 0.000 base 0.001 n 2217
+   newlow=0 clv-q1: rtv 0.001 base 0.002 n 10591
+   newlow=0 clv-q2: rtv 0.002 base 0.002 n 22012
+   newlow=0 clv-q3: rtv 0.014 base 0.011 n 30635
+   newlow=1 clv-q0: rtv 0.026 base 0.054 n 155
+   newlow=1 clv-q1: rtv 0.096 base 0.087 n 1277
+   newlow=1 clv-q2: rtv 0.167 base 0.143 n 6850
+   newlow=1 clv-q3: rtv 0.339 base 0.291 n 20892
+
+shares of rtv bars: A 4.3%  B 31.1%  C(ppr∧rtv) 3.1% | ppr bars carrying rtv 2.0%
+A 21-89  MINE   n   1026 (dropped 30) | signal -1.89 med -6.77 control -0.42 | Δ -1.47 [-3.12, +0.17] | win 37.9% vs 44.5% | years {'2021': '+0.71[121]', '2022': '-0.04[395]', '2023': '-3.09[510]'}
+A 21-89  VERIFY n   1535 (dropped 28) | signal +3.04 med +0.72 control +3.23 | Δ -0.19 [-1.93, +1.48] | win 52.0% vs 62.5% | years {'2024': '-0.04[498]', '2025': '-0.10[744]', '2026': '-0.65[293]'}
+A 8-21   MINE   n    783 (dropped 36) | signal -2.20 med -15.15 control -0.05 | Δ -2.16 [-4.28, +0.02] | win 36.8% vs 46.6% | years {'2021': '+0.55[76]', '2022': '-1.87[277]', '2023': '-2.82[430]'}
+A 8-21   VERIFY n   1156 (dropped 30) | signal +1.16 med -3.55 control +2.28 | Δ -1.12 [-3.50, +1.33] | win 44.6% vs 54.7% | years {'2024': '-0.48[411]', '2025': '-1.05[528]', '2026': '-2.50[217]'}
+B 21-89  MINE   n   9457 (dropped 300) | signal -2.23 med -8.73 control -2.81 | Δ +0.58 [-0.66, +2.01] | win 36.9% vs 33.4% | years {'2021': '-0.03[1271]', '2022': '+0.84[4837]', '2023': '+0.44[3349]'}
+B 21-89  VERIFY n   9134 (dropped 220) | signal +1.43 med -1.96 control +1.83 | Δ -0.41 [-1.35, +0.57] | win 45.7% vs 53.7% | years {'2024': '-0.70[3331]', '2025': '-0.59[3617]', '2026': '+0.34[2186]'}
+B 8-21   MINE   n   5650 (dropped 396) | signal -2.37 med -15.15 control -1.98 | Δ -0.39 [-1.40, +0.64] | win 33.3% vs 34.3% | years {'2021': '-1.19[717]', '2022': '-0.36[2617]', '2023': '-0.18[2316]'}
+B 8-21   VERIFY n   6570 (dropped 321) | signal +1.15 med -8.03 control +1.06 | Δ +0.09 [-1.63, +1.94] | win 39.2% vs 47.6% | years {'2024': '+1.37[2362]', '2025': '-0.29[2753]', '2026': '-1.28[1455]'}
+C 21-89  MINE   n  35328 (dropped 5576) | signal -1.75 med -3.83 control -1.13 | Δ -0.62 [-1.25, +0.03] | win 39.5% vs 39.7% | years {'2021': '-0.03[5026]', '2022': '-1.20[14844]', '2023': '-0.26[15458]'}
+C 21-89  VERIFY n  47565 (dropped 5283) | signal +1.75 med -0.01 control +1.75 | Δ +0.00 [-0.88, +0.79] | win 50.0% vs 55.0% | years {'2024': '-0.03[17676]', '2025': '+0.02[18279]', '2026': '+0.02[11610]'}
+C 8-21   MINE   n  19645 (dropped 6761) | signal -1.54 med -5.35 control -1.90 | Δ +0.36 [-0.42, +1.06] | win 39.6% vs 37.9% | years {'2021': '+0.82[2286]', '2022': '+0.46[7912]', '2023': '+0.17[9447]'}
+C 8-21   VERIFY n  39023 (dropped 9378) | signal +1.51 med +0.58 control +0.32 | Δ +1.19 [+0.30, +2.01] | win 56.9% vs 48.4% | years {'2024': '+0.58[11458]', '2025': '+1.38[14124]', '2026': '+1.52[13441]'}
+
+context VERIFY rtv raw: mean +1.14 med -3.11 win 43.8% n 72763 | by band: {'21-89': {'mean': 1.6, 'median': -1.39, 'size': 31947}, '8-21': {'mean': 0.98, 'median': -8.08, 'size': 22792}, '89+': {'mean': 0.53, 'median': -2.4, 'size': 18024}}
+[    4s] done
+  o,h,l,c,atr=(B[x].to_numpy(float) for x in ("o","h","l","c","atr")); atrp=atr/c; D=B.d.to_numpy()
+  o,h,l,c,atr=(B[x].to_numpy(float) for x in ("o","h","l","c","atr")); atrp=atr/c; D=B.d.to_numpy()
+CONTEXT random-phase every-40th control VERIFY 8-21: mean +0.72 med -5.06 win 41.6% n 16207
+CONTEXT random-phase every-40th control VERIFY 21-89: mean +1.70 med -1.10 win 46.5% n 21657
+PP+RTV raw VERIFY 8-21: mean +1.57 med +0.67 win 58.8% n 48401
+RTV    raw VERIFY 8-21: mean +0.98 med -8.08 win 38.9% n 22792
+PP+RTV raw VERIFY 21-89: mean +1.74 med +0.02 win 50.2% n 52848
+RTV    raw VERIFY 21-89: mean +1.60 med -1.39 win 46.6% n 31947

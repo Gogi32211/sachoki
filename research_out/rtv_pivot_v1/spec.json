@@ -1,0 +1,20 @@
+{
+  "name": "RTV_PIVOT_V1",
+  "sealed": "2026-10-17",
+  "question": "User: 'RTV signalebs minda daakvirde da pivotebs'. (1) Does an RTV bar identify a bottom (becomes a confirmed pivot low) beyond its own reversal candle? (2) Is RTV better when it comes AFTER a confirmed pivot (A), ON a new 10-bar low (B), or as the existing PP+RTV (C)?",
+  "data": "1D bars, universe<>'index', close>=8 at the signal bar; ATR = atr_14; DB columns rtv, pb_pp_rtv, is_pivot_low_3. ZigZag = ELLIOTT_MECH_V1 mechanics (3 x ATR(extreme) reversal, stamped at confirmation). MINE 2021-10-01..2023-12-31 (sanity), VERIFY 2024-01-01..2026-07-20 read once.",
+  "descriptive": "P(bar becomes a confirmed pivot low) for RTV bars vs all bars, inside strata new-10d-low (bar low <= min low of prior 10) x clv quartile ((close-low)/ATR) x year; two pivot definitions: Williams 3-3 (is_pivot_low_3, known at t+3) and ZigZag low whose extreme bar == t (known at confirmation). Reported as RTV rate / base rate ratio per stratum, weighted by RTV count. No k.",
+  "cells": {
+    "A_CONFIRMED": "rtv at bar t and a ZigZag LOW pivot confirmed at t-3..t (price already >= 3 ATR off the low)",
+    "B_NEWLOW": "rtv at bar t and low[t] <= min(low[t-10..t-1]) (first bounce off a fresh low; pivot candidate, unconfirmed)",
+    "C_PPRTV": "pb_pp_rtv == 1 at bar t (existing PP+RTV, lookahead-fixed 2026-10-11)"
+  },
+  "controls": "the other rtv bars (A: rtv without a confirmation in t-3..t; B: rtv not on a new 10-bar low; C: rtv with pb_pp_rtv == 0 — C's signal need not carry rtv itself, its control is all rtv bars without pb_pp_rtv), stratified by signal date x price band x ATR% quintile, weighted by signal count.",
+  "price_bands": ["21-89", "8-21"],
+  "k": 6,
+  "outcome": "book exit: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars; % return",
+  "alpha": "0.05/6 two-sided; CI = day-clustered bootstrap (1000)",
+  "pass": "VERIFY delta CI excludes 0 at the Bonferroni level, same sign 3/3 VERIFY years and >= 4/6 overall, cell share of rtv bars <= 20% (A and B are subsets of rtv; share reported, flood rule applied to the universe-wide fire rate)",
+  "expectation": "descriptive ratio ~ 1.0 inside candle strata (RTV's close>open is the whole bottom signal); A ~ 0 or negative (confirmation costs); B NEGATIVE (knife law, RTV|RSI35 -2.27 repeat); C ~ +0.4 / median 0 as the yellow-watch demotion measured. Nothing built whatever the result.",
+  "builds": "none"
+}
