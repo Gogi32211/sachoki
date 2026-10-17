@@ -1,0 +1,14 @@
+{
+  "name": "WAVE_POS_V1",
+  "sealed": "2026-10-17",
+  "question": "User: 'sainteresoa 1 tu 3-s shemdegi pullback-ia' — is the pullback after the FIRST up-swing off a low (wave-2 analogue) better than the one after the second (wave-4) or later?",
+  "data": "ZigZag 3 x ATR(extreme) pivots on 1D bars (ELLIOTT_MECH_V1 mechanics), universe<>'index', close>=8; entry rows = CONFIRMED LOW pivots stamped at the confirmation bar. MINE 2021-10-01..2023-12-31 (sanity), VERIFY 2024-01-01..2026-07-20 read once.",
+  "signal": "At a confirmed low Lc: HL pullback if Lc > previous low AND the high between them > the high before that (HH). Order n = number of consecutive completed HH->HL cycles ending at Lc (n=1 first pullback off the trough, n=2 second, n>=3 later). Lookback stops at the first non-HH/HL pivot pair. Secondary axis: deep trough = the sequence's starting low L0 was a 60-bar low at its extreme bar (yes/no).",
+  "cells": "n=1 / n=2 / n>=3, x price band 21-89 / 8-21 = k 6",
+  "control": "all HL pullbacks pooled (any n), stratified by signal date x band x ATR% quintile, weighted by cell count; contrast = cell - pooled-control mean. Ladder test: n=1 > n=2 > n>=3 monotone in VERIFY, both bands.",
+  "outcome": "book exit: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars; % return; mean, median, win",
+  "alpha": "0.05/6 two-sided; CI = day-clustered bootstrap (1000)",
+  "pass": "ladder monotone in VERIFY in both bands AND n=1 - n>=3 CI excludes 0 at alpha/6 AND same sign 3/3 VERIFY years; cells are mutually exclusive partitions of HL pullbacks so no flood rule",
+  "expectation": "n=1 better than n>=3 by ~+0.5..1 pp; CI likely crosses 0 at alpha/6; the deep-trough axis carries most of what n=1 has (capitulation-bounce territory). Nothing built.",
+  "builds": "none"
+}
