@@ -1,0 +1,22 @@
+{
+  "name": "ZRT_RUN_V1",
+  "sealed": "2026-10-18",
+  "question": "User: 'sami bari miyolebit ZRT edge roca gvaqvs, amis mere tu aris shemobruneba' — when the Zone-Retest edge fires on three consecutive bars, does a reversal follow, and is that better or worse than a single ZRT fire?",
+  "data": "1D bars, universe<>'index'; the edge_replay frame's dollar-volume floor reproduced (days with close*volume < 3M dropped per ticker BEFORE rolling features, as ER._frame(60, 3M) does); close >= 8 at the signal bar. MINE 2021-10-01..2023-12-31 (sanity), VERIFY 2024-01-01..2026-07-20 read once.",
+  "zrt": "edge_replay.py:560-570 verbatim: ref = rolling 25-bar min low (min_periods 15) shifted 3; touch = low in [0.90, 1.03] x ref; entry = touch & close >= ref & close > open & ref notna & prior touches in the last 15 bars >= 1.",
+  "cells": {
+    "RUN3": "ZRT at t-2, t-1 and t (signal on the third bar; runs of 4+ counted separately as descriptive)",
+    "SINGLE (control)": "ZRT at t and not at t-1"
+  },
+  "descriptive": "RUN2 (ZRT at t-1 and t, not t-2) and RUN4+; volume shape over the run (vol_t < vol_{t-2} = drying); EVIDENCE strata <=3 / >=4 at t.",
+  "labels": {
+    "return": "book exit: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars; %",
+    "turn": "close >= close_t + 2 x ATR_t within 20 bars BEFORE any low < low_t - 1 x ATR_t; reported inside (close-low)/ATR quartile strata"
+  },
+  "matching": "signal date x price band (21-89 / 8-21) x ATR% quintile, weighted by RUN3 count; contrast RUN3 - SINGLE; turn-label contrast additionally stratified by candle quartile",
+  "k": 4,
+  "alpha": "0.05/4 two-sided; CI = day-clustered bootstrap (1000)",
+  "pass": "VERIFY return delta CI excludes 0 at alpha/4, same sign 3/3 VERIFY years and >= 4/6 overall; turn-label ratio reported with the same gate",
+  "expectation": "RUN3 ~ SINGLE +-0.5 pp on return; P(turn) RUN3 equal or slightly LOWER (more tests = weakening, the BASE_MANIP spring law); EVIDENCE >= 4 carries whatever difference exists. Drying volume over the run is the only candidate for a positive. Nothing built.",
+  "builds": "none"
+}
