@@ -1,0 +1,52 @@
+{
+ "CALL_CALENDAR_DELTA": {
+  "2026-08-20": {
+   "V121": "2026-12-19",
+   "V151": "2027-01-18",
+   "V181": "2027-02-17",
+   "V211": "2027-03-19",
+   "V61": "2026-10-20",
+   "V91": "2026-11-19"
+  }
+ },
+ "CHANGE": {
+  "PASS_RULE": "unchanged \u2014 I_s == (0,0,0) exactly for all three sessions, no tolerance",
+  "later_rungs_for_2026-08-20": "V91, V121, V151, V181, V211 (each +1 d vs the parent calendar); paired within the session only",
+  "rung_M60_for_2026-08-20": "tested as R(V61 -> V91) with V91 captured 2026-11-19 (session + 91 d); the 30-calendar-day verification horizon is unchanged, the estimand is the same ('no revision over the following 30 days') shifted by one day",
+  "rung_M60_for_2026-08-21_and_2026-08-24": "unchanged: R(V60 -> V90)",
+  "session_2026-08-20": "its first available vintage is V61, NOT V60; it is never to be labelled V60"
+ },
+ "FACT": {
+  "actual_lag_days": 61,
+  "capture_date": "2026-10-20 (UTC)",
+  "what": "V60 for 2026-08-20 was due 2026-10-19 and was not captured that day (not run by hand; the assistant failed to raise the dated reminder)"
+ },
+ "FORBIDDEN": [
+  "labelling the 2026-10-20 capture of 2026-08-20 as V60",
+  "computing any revision statistic at this capture",
+  "treating the one-day shift as a tolerance for any other session"
+ ],
+ "FORWARD_EVIDENCE": "CLOSED",
+ "FORWARD_Y": "UNEXPOSED",
+ "UNCHANGED": [
+  "the 3 registered sessions",
+  "the 30-day verification horizon",
+  "the exact-zero pass rule",
+  "EXHAUSTION rule",
+  "FORWARD_EVIDENTIARY_START definition",
+  "every paid call needs separate explicit authorization on the day"
+ ],
+ "Y_EXPOSED": 0,
+ "amends": {
+  "parent": "MASSIVE_1M_SETTLEMENT_INCREMENTAL_STABILITY_V1_AMENDMENT_1",
+  "parent_digest": "5922c691bf2f6757",
+  "parent_not_rewritten": true
+ },
+ "artifact": "MASSIVE_1M_SETTLEMENT_INCREMENTAL_STABILITY_V1_AMENDMENT_2",
+ "capture_tool": "backend/massive_vintage_capture.py \u2014 computes the lag from the UTC date and refuses a label that does not match it",
+ "class": "OPERATIONAL LATENESS RECORD \u2014 recorded BEFORE the late capture is made",
+ "decided_by": "user, 2026-10-20 ('gaakete orive': capture 08-21 as V60 on time AND capture 08-20 one day late, labelled V61)",
+ "digest_of_body_without_this_field": "1c92f0188345e266",
+ "recorded": "2026-10-20",
+ "status": "FROZEN"
+}
