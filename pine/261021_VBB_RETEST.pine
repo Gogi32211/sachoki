@@ -14,6 +14,11 @@
 //   • peakMode "local max ±N": higher than every bar `peakLen` to the left AND to the right — this is only
 //     knowable `peakLen` bars later, so the zone is drawn with that LAG (box starts at the peak bar, but
 //     it appears `peakLen` bars after it). Honest, not a repaint: nothing is drawn before it is known.
+// POST-FLIP RETEST (user, 2026-10-21): the sequences that matter are
+//   BREAKDOWN → retest from below → reject   = "▼ BD·retest" (short-side setup to be TESTED, not a signal)
+//   BREAKOUT  → retest from above → hold     = "▲ BO·retest" (AMD 2026-04-07)
+//   A zone remembers the direction of its last ⇅ flip; a hold/reject that follows a flip in the matching
+//   direction gets the stronger label. `onlyPostFlip` hides the plain hold/reject marks.
 // SUPERSEDE (user, 2026-10-21): when a new peak zone opens within `supersede` bars of the previous one, the
 //   previous zone is removed (drawings deleted, tracking stopped) — a bigger volume bar a few bars later
 //   is the real level; the earlier one was its prelude.
@@ -44,6 +49,7 @@ peakLen   = input.int(20,  "Peak window N (bars)",                   minval=2,  
 supersede = input.int(5,   "A new peak within K bars REPLACES the previous zone (0 = keep both)", minval=0, maxval=60)
 drawMode  = input.string("lines", "Draw zones as",                  options=["lines", "box", "lines + box"])
 markB     = input.bool(true, "Mark hold / reject on B zones too (off = B zones drawn only)")
+onlyPostFlip = input.bool(false, "Show ONLY post-flip retests (▲ BO·retest / ▼ BD·retest)")
 volLen    = input.int(20,  "Volume BB length (app: 20)",            minval=5)
 volK      = input.float(1.0, "Volume BB stdev mult (app: 1.0)",    minval=0.1, step=0.1)
 zoneLife  = input.int(90,  "Zone life (bars)",                      minval=5,  maxval=500)
@@ -107,6 +113,7 @@ type Zone
     bool  prevHold1   // hold-1 condition on the previous bar (history refs are not allowed inside the loop)
     int   side        // +1 last outside close was ABOVE the zone, -1 BELOW, 0 unknown
     int   away        // consecutive bars with no touch of the zone (episode separator)
+    int   lastFlip    // +1 last ⇅ was a breakout above, -1 a breakdown below, 0 none yet
 
 var Zone[] zones = array.new<Zone>()
 
@@ -140,13 +147,15 @@ if isSrc and bar_index > volLen + 2 * peakLen
                 if not na(zz.lt)
                     line.delete(zz.lt)
                     line.delete(zz.lb)
-    array.unshift(zones, Zone.new(bx, wk, lt, lb, zBodyHi, zBodyLo, zIdx, zBull, bOnly, false, false, false, false, 0, 0))
+    array.unshift(zones, Zone.new(bx, wk, lt, lb, zBodyHi, zBodyLo, zIdx, zBull, bOnly, false, false, false, false, 0, 0, 0))
     if array.size(zones) > maxZones
         array.pop(zones)          // stop TRACKING the oldest zone; its drawings stay (TradingView recycles beyond max_*_count)
 
 // ── walk live zones ───────────────────────────────────────────────────────────────────────────────
 bool holdNow   = false
 bool rejectNow = false
+bool boRetestNow = false
+bool bdRetestNow = false
 if array.size(zones) > 0
     for i = 0 to array.size(zones) - 1
         z = array.get(zones, i)
@@ -189,23 +198,32 @@ if array.size(zones) > 0
         hold1 = sideBefore == 1 and low <= tolUp and close >= z.top and (not needColour or close > open)
         hold2 = needHold2 ? (z.prevHold1 and close >= z.top) : hold1
         z.prevHold1 := hold1
-        if hold2 and (not onlyFresh or not z.held) and (markB or not z.isBigOnly)
+        postBO = z.lastFlip == 1
+        if hold2 and (not onlyFresh or not z.held) and (markB or not z.isBigOnly) and (postBO or not onlyPostFlip)
             z.held := true
             holdNow := true
-            label.new(bar_index, low, "▲ hold", style=label.style_label_up, color=color.new(color.teal, 20),
-                      textcolor=color.white, size=size.tiny, tooltip="retest from ABOVE held the VBb top " + str.tostring(z.top, format.mintick) + (z.bullBar ? " (green " : " (red ") + (z.isBigOnly ? "B bar)" : "VB bar)"))
+            if postBO
+                boRetestNow := true
+            label.new(bar_index, low, postBO ? "▲ BO·retest" : "▲ hold", style=label.style_label_up,
+                      color=postBO ? color.new(color.lime, 10) : color.new(color.teal, 20), textcolor=postBO ? color.black : color.white, size=size.tiny,
+                      tooltip=(postBO ? "BREAKOUT above the zone, then retest from ABOVE held the top " : "retest from ABOVE held the VBb top ") + str.tostring(z.top, format.mintick) + (z.bullBar ? " (green " : " (red ") + (z.isBigOnly ? "B bar)" : "VB bar)"))
         // REJECT — retest from below (side was below, high reached the bottom, close stayed below it, red)
         rej = sideBefore == -1 and high >= tolDn and close <= z.bot and (not needColour or close < open)
-        if rej and (not onlyFresh or not z.rejected) and (markB or not z.isBigOnly)
+        postBD = z.lastFlip == -1
+        if rej and (not onlyFresh or not z.rejected) and (markB or not z.isBigOnly) and (postBD or not onlyPostFlip)
             z.rejected := true
             rejectNow := true
-            label.new(bar_index, high, "▼ reject", style=label.style_label_down, color=color.new(color.maroon, 20),
-                      textcolor=color.white, size=size.tiny, tooltip="retest from BELOW rejected at the VBb bottom " + str.tostring(z.bot, format.mintick) + (z.bullBar ? " (green " : " (red ") + (z.isBigOnly ? "B bar)" : "VB bar)"))
+            if postBD
+                bdRetestNow := true
+            label.new(bar_index, high, postBD ? "▼ BD·retest" : "▼ reject", style=label.style_label_down,
+                      color=postBD ? color.new(color.red, 0) : color.new(color.maroon, 20), textcolor=color.white, size=size.tiny,
+                      tooltip=(postBD ? "BREAKDOWN below the zone, then retest from BELOW rejected at the bottom " : "retest from BELOW rejected at the VBb bottom ") + str.tostring(z.bot, format.mintick) + (z.bullBar ? " (green " : " (red ") + (z.isBigOnly ? "B bar)" : "VB bar)"))
         // FLIP — the side changed (above↔below): keep the zone, reset the first-mark flags, mark ⇅
         if sideBefore != 0 and newSide != 0 and newSide != sideBefore
             z.held := false
             z.rejected := false
             z.prevHold1 := false
+            z.lastFlip := newSide
             if showFlip and (markB or not z.isBigOnly)
                 label.new(bar_index, newSide == 1 ? z.bot : z.top, "⇅", style=newSide == 1 ? label.style_label_up : label.style_label_down,
                           color=color.new(color.gray, 40), textcolor=color.white, size=size.tiny,
@@ -217,3 +235,5 @@ plotshape(isSrc and not zIsB and bar_index > volLen + 2 * peakLen, title="VB zon
 plotshape(isSrc and zIsB and bar_index > volLen + 2 * peakLen, title="B zone bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 60), size=size.tiny, offset=-lagK)
 alertcondition(holdNow,   "VBb retest HOLD (from above)",   "VBb zone retested from above and held")
 alertcondition(rejectNow, "VBb retest REJECT (from below)", "VBb zone retested from below and rejected")
+alertcondition(boRetestNow, "VBb BREAKOUT retest held",   "breakout above a VBb zone, retest from above held")
+alertcondition(bdRetestNow, "VBb BREAKDOWN retest rejected", "breakdown below a VBb zone, retest from below rejected")
