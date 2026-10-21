@@ -27,14 +27,16 @@
 //          "first mark" flags reset, so the next test from the NEW side is marked again. Only age
 //          (`zoneLife`) retires a zone.
 //@version=6
-indicator("261021_VBB_RETEST", shorttitle="VBb RETEST", overlay=true, max_boxes_count=200, max_labels_count=500, max_lines_count=100)
+indicator("261021_VBB_RETEST", shorttitle="VBb RETEST", overlay=true, max_boxes_count=500, max_labels_count=500, max_lines_count=500)
 
 // ── inputs ────────────────────────────────────────────────────────────────────────────────────────
 zoneSource= input.string("VB", "Zone source volume bucket",       options=["VB", "B", "B + VB"])
+drawMode  = input.string("lines", "Draw zones as",                  options=["lines", "box", "lines + box"])
+markB     = input.bool(true, "Mark hold / reject on B zones too (off = B zones drawn only)")
 volLen    = input.int(20,  "Volume BB length (app: 20)",            minval=5)
 volK      = input.float(1.0, "Volume BB stdev mult (app: 1.0)",    minval=0.1, step=0.1)
 zoneLife  = input.int(90,  "Zone life (bars)",                      minval=5,  maxval=500)
-maxZones  = input.int(12,  "Max live zones",                        minval=1,  maxval=60)
+maxZones  = input.int(20,  "Max TRACKED zones (older ones stop updating but stay drawn)", minval=1, maxval=60)
 showWick  = input.bool(false, "Also outline the wick range (the app's VB lines)")
 touchTol  = input.float(0.5, "Touch tolerance (% of the level)",   minval=0.0, maxval=5.0, step=0.1)
 tolATR    = input.float(0.0, "Touch tolerance (× ATR14, 0 = off)",  minval=0.0, maxval=3.0, step=0.1)
@@ -45,6 +47,10 @@ onlyFresh = input.bool(true,  "Mark only the FIRST hold / reject per retest epis
 showFlip  = input.bool(true,  "Mark ⇅ when a close crosses to the other side of the zone")
 colBull   = input.color(color.new(color.orange, 70), "Zone fill (green VB bar)")
 colBear   = input.color(color.new(color.red,    75), "Zone fill (red VB bar)")
+lnVBg     = input.color(color.orange,  "Line colour — VB, green bar")
+lnVBr     = input.color(color.red,     "Line colour — VB, red bar")
+lnBg      = input.color(color.new(color.yellow, 30), "Line colour — B, green bar")
+lnBr      = input.color(color.new(color.fuchsia, 30), "Line colour — B, red bar")
 
 // ── VB detection (same arithmetic as backend/wlnbb_engine.py) ─────────────────────────────────────
 vMid   = ta.sma(volume, volLen)
@@ -63,6 +69,8 @@ bodyLo = math.min(open, close)
 type Zone
     box   b
     box   w
+    line  lt
+    line  lb
     float top
     float bot
     int   born
@@ -81,16 +89,19 @@ var Zone[] zones = array.new<Zone>()
 if isSrc and bar_index > volLen
     bOnly = isB
     fill = bOnly ? (close >= open ? color.new(color.orange, 85) : color.new(color.red, 88)) : (close >= open ? colBull : colBear)
-    bx = box.new(bar_index, bodyHi, bar_index + 1, bodyLo, border_color=bOnly ? color.new(color.orange, 55) : color.new(color.orange, 20),
-                 border_style=bOnly ? line.style_dotted : line.style_dashed, bgcolor=fill, extend=extend.none)
+    wantBox = drawMode != "lines"
+    wantLn  = drawMode != "box"
+    bx = wantBox ? box.new(bar_index, bodyHi, bar_index + 1, bodyLo, border_color=bOnly ? color.new(color.orange, 55) : color.new(color.orange, 20),
+                 border_style=bOnly ? line.style_dotted : line.style_dashed, bgcolor=fill, extend=extend.none) : box(na)
     wk = showWick ? box.new(bar_index, high, bar_index + 1, low, border_color=color.new(color.red, 40),
                             bgcolor=color.new(color.red, 95), border_style=line.style_solid) : box(na)
-    array.unshift(zones, Zone.new(bx, wk, bodyHi, bodyLo, bar_index, close >= open, bOnly, false, false, false, false, 0, 0))
+    lc = bOnly ? (close >= open ? lnBg : lnBr) : (close >= open ? lnVBg : lnVBr)
+    ls = bOnly ? line.style_dotted : line.style_solid
+    lt = wantLn ? line.new(bar_index, bodyHi, bar_index + 1, bodyHi, color=lc, style=ls, width=bOnly ? 1 : 2) : line(na)
+    lb = wantLn ? line.new(bar_index, bodyLo, bar_index + 1, bodyLo, color=lc, style=ls, width=bOnly ? 1 : 2) : line(na)
+    array.unshift(zones, Zone.new(bx, wk, lt, lb, bodyHi, bodyLo, bar_index, close >= open, bOnly, false, false, false, false, 0, 0))
     if array.size(zones) > maxZones
-        old = array.pop(zones)
-        box.delete(old.b)
-        if not na(old.w)
-            box.delete(old.w)
+        array.pop(zones)          // stop TRACKING the oldest zone; its drawings stay (TradingView recycles beyond max_*_count)
 
 // ── walk live zones ───────────────────────────────────────────────────────────────────────────────
 bool holdNow   = false
@@ -100,18 +111,26 @@ if array.size(zones) > 0
         z = array.get(zones, i)
         if z.dead or bar_index == z.born
             continue
-        // extend the box to this bar
-        box.set_right(z.b, bar_index)
+        // extend the drawings to this bar
+        if not na(z.b)
+            box.set_right(z.b, bar_index)
         if not na(z.w)
             box.set_right(z.w, bar_index)
+        if not na(z.lt)
+            line.set_x2(z.lt, bar_index)
+            line.set_x2(z.lb, bar_index)
         age = bar_index - z.born
         // side BEFORE this bar, then retire on age
         sideBefore = z.side
         newSide = close > z.top ? 1 : close < z.bot ? -1 : sideBefore
         if age > zoneLife
             z.dead := true
-            box.set_border_color(z.b, color.new(color.gray, 50))
-            box.set_bgcolor(z.b, color.new(color.gray, 90))
+            if not na(z.b)
+                box.set_border_color(z.b, color.new(color.gray, 50))
+                box.set_bgcolor(z.b, color.new(color.gray, 90))
+            if not na(z.lt)
+                line.set_color(z.lt, color.new(color.gray, 40))
+                line.set_color(z.lb, color.new(color.gray, 40))
             continue
         tolAbs = math.max(z.top * touchTol / 100, tolATR * atr14)
         tolUp = z.top + tolAbs
@@ -129,14 +148,14 @@ if array.size(zones) > 0
         hold1 = sideBefore == 1 and low <= tolUp and close >= z.top and (not needColour or close > open)
         hold2 = needHold2 ? (z.prevHold1 and close >= z.top) : hold1
         z.prevHold1 := hold1
-        if hold2 and (not onlyFresh or not z.held)
+        if hold2 and (not onlyFresh or not z.held) and (markB or not z.isBigOnly)
             z.held := true
             holdNow := true
             label.new(bar_index, low, "▲ hold", style=label.style_label_up, color=color.new(color.teal, 20),
                       textcolor=color.white, size=size.tiny, tooltip="retest from ABOVE held the VBb top " + str.tostring(z.top, format.mintick) + (z.bullBar ? " (green " : " (red ") + (z.isBigOnly ? "B bar)" : "VB bar)"))
         // REJECT — retest from below (side was below, high reached the bottom, close stayed below it, red)
         rej = sideBefore == -1 and high >= tolDn and close <= z.bot and (not needColour or close < open)
-        if rej and (not onlyFresh or not z.rejected)
+        if rej and (not onlyFresh or not z.rejected) and (markB or not z.isBigOnly)
             z.rejected := true
             rejectNow := true
             label.new(bar_index, high, "▼ reject", style=label.style_label_down, color=color.new(color.maroon, 20),
@@ -146,7 +165,7 @@ if array.size(zones) > 0
             z.held := false
             z.rejected := false
             z.prevHold1 := false
-            if showFlip
+            if showFlip and (markB or not z.isBigOnly)
                 label.new(bar_index, newSide == 1 ? z.bot : z.top, "⇅", style=newSide == 1 ? label.style_label_up : label.style_label_down,
                           color=color.new(color.gray, 40), textcolor=color.white, size=size.tiny,
                           tooltip="close moved to the " + (newSide == 1 ? "UPPER" : "LOWER") + " side of the VBb zone " + str.tostring(z.bot, format.mintick) + "–" + str.tostring(z.top, format.mintick))
