@@ -13,18 +13,22 @@
 //          at/above the top and green  → retest from above held.   (hold-2 = the next close also >= top)
 // REJECT▼: previous close BELOW the zone bottom, this bar's high pokes INTO the zone (high >= bottom),
 //          close at/below the bottom and red → retest from below rejected.
-// FLIP   : a close through the opposite side retires the zone (grey outline, no more marks).
+// FLIP ⇅ : a close through the opposite side does NOT retire the zone (user, AMD 2026-04-07: price went
+//          back inside and later retested from the other side) — it is marked ⇅ and the hold/reject
+//          "first mark" flags reset, so the next test from the NEW side is marked again. Only age
+//          (`zoneLife`) retires a zone.
 //@version=6
 indicator("261021_VBB_RETEST", shorttitle="VBb RETEST", overlay=true, max_boxes_count=200, max_labels_count=500, max_lines_count=100)
 
 // ── inputs ────────────────────────────────────────────────────────────────────────────────────────
 volLen    = input.int(20,  "Volume BB length (app: 20)",            minval=5)
 volK      = input.float(1.0, "Volume BB stdev mult (app: 1.0)",    minval=0.1, step=0.1)
-zoneLife  = input.int(60,  "Zone life (bars)",                      minval=5,  maxval=500)
+zoneLife  = input.int(90,  "Zone life (bars)",                      minval=5,  maxval=500)
 maxZones  = input.int(12,  "Max live zones",                        minval=1,  maxval=60)
 showWick  = input.bool(false, "Also outline the wick range (the app's VB lines)")
 needHold2 = input.bool(false, "HOLD needs a 2nd close above the top (confirmation)")
-onlyFresh = input.bool(true,  "Mark only the FIRST hold / reject per zone")
+onlyFresh = input.bool(true,  "Mark only the FIRST hold / reject per zone side (resets on ⇅ flip)")
+showFlip  = input.bool(true,  "Mark ⇅ when a close crosses to the other side of the zone")
 colBull   = input.color(color.new(color.orange, 70), "Zone fill (green VB bar)")
 colBear   = input.color(color.new(color.red,    75), "Zone fill (red VB bar)")
 
@@ -82,10 +86,20 @@ if array.size(zones) > 0
         prevAbove = close[1] > z.top
         prevBelow = close[1] < z.bot
         flipped = (prevAbove and close < z.bot) or (prevBelow and close > z.top)
-        if flipped or age > zoneLife
+        if age > zoneLife
             z.dead := true
             box.set_border_color(z.b, color.new(color.gray, 50))
             box.set_bgcolor(z.b, color.new(color.gray, 90))
+            continue
+        if flipped
+            // the zone changed sides: keep it alive, reset the first-mark flags, mark the crossing
+            z.held := false
+            z.rejected := false
+            z.prevHold1 := false
+            if showFlip
+                label.new(bar_index, close > z.top ? z.bot : z.top, "⇅", style=close > z.top ? label.style_label_up : label.style_label_down,
+                          color=color.new(color.gray, 40), textcolor=color.white, size=size.tiny,
+                          tooltip="close crossed to the " + (close > z.top ? "UPPER" : "LOWER") + " side of the VBb zone " + str.tostring(z.bot, format.mintick) + "–" + str.tostring(z.top, format.mintick))
             continue
         // HOLD — retest from above
         hold1 = prevAbove and low <= z.top and close >= z.top and close > open
