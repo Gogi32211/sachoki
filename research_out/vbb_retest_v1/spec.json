@@ -1,0 +1,25 @@
+{
+  "name": "VBB_RETEST_V1",
+  "sealed": "2026-10-21",
+  "question": "User's Pine 261021_VBB_RETEST (v9): volume-peak bar BODY zones; does BREAKOUT -> retest-from-above -> hold pay (long), and does BREAKDOWN -> retest-from-below -> reject predict weakness (short-side / veto)? Plus the plain hold / reject marks.",
+  "data": "1D bars, universe<>'index', all tickers; close >= 8 at the event bar. MINE 2021-10-01..2023-12-31 (sanity), VERIFY 2024-01-01..2026-07-20 read once.",
+  "zone_definition": "Pine defaults as the user runs them: source bars = TZ_WLNBB VB (vol >= 2*SMA20 + 1*sigma20, population) OR B (>= SMA20 + sigma20) that are ALSO the 20-bar volume high (peak filter 'N-bar high', N=20); zone = [min(o,c), max(o,c)]; life 90 bars; max 20 tracked; a new zone within 5 bars supersedes (retires) the previous; side = last close outside the zone (+1 above / -1 below); touch tolerance 0.5% of the level; colour NOT required; first mark per touch episode (2 bars away = new episode); flip = side change (recorded as lastFlip).",
+  "events": {
+    "BO_RETEST": "side=+1, lastFlip=+1 (price broke out above the zone earlier), low <= top*1.005, close >= top",
+    "HOLD": "same without a prior breakout flip (lastFlip != +1)",
+    "BD_RETEST": "side=-1, lastFlip=-1 (price broke down below the zone earlier), high >= bot*0.995, close <= bot",
+    "REJECT": "same without a prior breakdown flip (lastFlip != -1)"
+  },
+  "outcomes": {
+    "long": "book exit: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars; % return (for ALL four events — for BD_RETEST/REJECT a negative value is the VETO value)",
+    "fwd20": "close[t+20]/close[t]-1 (%), unmanaged, for the short-side reading",
+    "short_sim": "BD_RETEST only, informational: short at open[t+1]-15bp, stop at top + 0.5*ATR, trail 12*ATR% from the running low, 60 bars"
+  },
+  "controls": "random-phase every-40th-bar control (signal-free), matched by date x price band x ATR% quintile; contrast = event - control; secondary contrast vs the plain-event sibling (BO_RETEST - HOLD, BD_RETEST - REJECT)",
+  "price_bands": ["21-89", "8-21"],
+  "k": 8,
+  "alpha": "0.05/8 two-sided; CI = day-clustered bootstrap (1000)",
+  "pass": "VERIFY delta CI excludes 0 at alpha/8, same sign 3/3 VERIFY years and >= 4/6 overall, event share <= 20% of bars",
+  "expectation": "BO_RETEST ~ Zone-Retest (+0.5..+1 pp over control), HOLD slightly less; BD_RETEST fwd20 mildly negative and long-return negative (veto candidate), REJECT ~ 0; nothing reaches the short-side gate (the book's UP-mirror of ZRT failed). Nothing built; the Pine stays visual.",
+  "builds": "none"
+}
