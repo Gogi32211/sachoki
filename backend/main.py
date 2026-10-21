@@ -118,10 +118,12 @@ async def lifespan(app: FastAPI):
     scheduler = None
     # Sync endpoints share anyio's worker pool (default 40). One page load fires ~200 requests, and a few
     # slow vendor calls used to pin all 40 → every endpoint (even /api/health) queued for minutes after a
-    # restart. 120 keeps cheap endpoints flowing while slow ones wait. (2026-10-21, user "ki")
+    # restart. More tokens keep cheap endpoints flowing while slow VENDOR calls wait — but every extra
+    # CPU-bound worker (bar_signals, scans) also competes for the GIL with the event loop, and at 120 a
+    # page flood pushed /api/health past 40 s. 64 is the compromise (2026-10-22). (2026-10-21, user "ki")
     try:
         import anyio
-        anyio.to_thread.current_default_thread_limiter().total_tokens = 120
+        anyio.to_thread.current_default_thread_limiter().total_tokens = 64
     except Exception as _exc:
         log.warning("thread limiter not raised: %s", _exc)
     try:
