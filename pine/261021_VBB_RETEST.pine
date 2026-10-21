@@ -9,6 +9,11 @@
 // B  definition = the bucket one step below: volume >= SMA(volume, 20) + 1 * STDEV(volume, 20) and < VB.
 // `zoneSource` picks which bars open a zone: VB only (default), B only, or both — B zones are drawn
 // lighter (dotted border, hollow small diamond) so the two are never confused. (user, 2026-10-21)
+// PEAK filter (user: "boxes only on the PEAK B volumes"): a bucket bar opens a zone only if its volume is
+//   • peakMode "N-bar high": the highest volume of the last `peakLen` bars (known on the bar, no lag), or
+//   • peakMode "local max ±N": higher than every bar `peakLen` to the left AND to the right — this is only
+//     knowable `peakLen` bars later, so the zone is drawn with that LAG (box starts at the peak bar, but
+//     it appears `peakLen` bars after it). Honest, not a repaint: nothing is drawn before it is known.
 //
 // Zone   : [min(open,close), max(open,close)] of the VB bar; lives `zoneLife` bars or until a CLOSE
 //          passes through the far side (the zone "flips" and is retired).
@@ -31,6 +36,8 @@ indicator("261021_VBB_RETEST", shorttitle="VBb RETEST", overlay=true, max_boxes_
 
 // ── inputs ────────────────────────────────────────────────────────────────────────────────────────
 zoneSource= input.string("VB", "Zone source volume bucket",       options=["VB", "B", "B + VB"])
+peakMode  = input.string("N-bar high", "Peak filter",                options=["off", "N-bar high", "local max ±N (lagged)"])
+peakLen   = input.int(20,  "Peak window N (bars)",                   minval=2,  maxval=120)
 drawMode  = input.string("lines", "Draw zones as",                  options=["lines", "box", "lines + box"])
 markB     = input.bool(true, "Mark hold / reject on B zones too (off = B zones drawn only)")
 volLen    = input.int(20,  "Volume BB length (app: 20)",            minval=5)
@@ -60,7 +67,21 @@ isVB   = volume >= vUpper + vMid          // bucket 4 = "VB"
 isB    = volume >= vUpper and not isVB    // bucket 3 = "B"
 useVB  = zoneSource != "B"
 useB   = zoneSource != "VB"
-isSrc  = (useVB and isVB) or (useB and isB)
+isBkt  = (useVB and isVB) or (useB and isB)
+// peak filters
+hiN    = ta.highest(volume, peakLen)
+isPeakN = volume >= hiN
+// local max ±N: evaluate the bar `peakLen` bars back against its full window (lag = peakLen bars)
+lagK   = peakMode == "local max ±N (lagged)" ? peakLen : 0
+isPeakL = volume[lagK] >= ta.highest(volume, 2 * peakLen + 1)
+isSrc  = peakMode == "off" ? isBkt : peakMode == "N-bar high" ? (isBkt and isPeakN) : (isBkt[lagK] and isPeakL)
+// the bar that opens the zone (current bar, or the lagged peak bar)
+zO = open[lagK]
+zC = close[lagK]
+zH = high[lagK]
+zL = low[lagK]
+zIdx = bar_index - lagK
+zIsB = isB[lagK]
 atr14  = ta.atr(14)
 bodyHi = math.max(open, close)
 bodyLo = math.min(open, close)
@@ -86,20 +107,23 @@ type Zone
 var Zone[] zones = array.new<Zone>()
 
 // new zone on a VB bar (never on the first bars of history)
-if isSrc and bar_index > volLen
-    bOnly = isB
-    fill = bOnly ? (close >= open ? color.new(color.orange, 85) : color.new(color.red, 88)) : (close >= open ? colBull : colBear)
+if isSrc and bar_index > volLen + 2 * peakLen
+    bOnly = zIsB
+    zBodyHi = math.max(zO, zC)
+    zBodyLo = math.min(zO, zC)
+    zBull = zC >= zO
+    fill = bOnly ? (zBull ? color.new(color.orange, 85) : color.new(color.red, 88)) : (zBull ? colBull : colBear)
     wantBox = drawMode != "lines"
     wantLn  = drawMode != "box"
-    bx = wantBox ? box.new(bar_index, bodyHi, bar_index + 1, bodyLo, border_color=bOnly ? color.new(color.orange, 55) : color.new(color.orange, 20),
+    bx = wantBox ? box.new(zIdx, zBodyHi, bar_index + 1, zBodyLo, border_color=bOnly ? color.new(color.orange, 55) : color.new(color.orange, 20),
                  border_style=bOnly ? line.style_dotted : line.style_dashed, bgcolor=fill, extend=extend.none) : box(na)
-    wk = showWick ? box.new(bar_index, high, bar_index + 1, low, border_color=color.new(color.red, 40),
+    wk = showWick ? box.new(zIdx, zH, bar_index + 1, zL, border_color=color.new(color.red, 40),
                             bgcolor=color.new(color.red, 95), border_style=line.style_solid) : box(na)
-    lc = bOnly ? (close >= open ? lnBg : lnBr) : (close >= open ? lnVBg : lnVBr)
+    lc = bOnly ? (zBull ? lnBg : lnBr) : (zBull ? lnVBg : lnVBr)
     ls = bOnly ? line.style_dotted : line.style_solid
-    lt = wantLn ? line.new(bar_index, bodyHi, bar_index + 1, bodyHi, color=lc, style=ls, width=bOnly ? 1 : 2) : line(na)
-    lb = wantLn ? line.new(bar_index, bodyLo, bar_index + 1, bodyLo, color=lc, style=ls, width=bOnly ? 1 : 2) : line(na)
-    array.unshift(zones, Zone.new(bx, wk, lt, lb, bodyHi, bodyLo, bar_index, close >= open, bOnly, false, false, false, false, 0, 0))
+    lt = wantLn ? line.new(zIdx, zBodyHi, bar_index + 1, zBodyHi, color=lc, style=ls, width=bOnly ? 1 : 2) : line(na)
+    lb = wantLn ? line.new(zIdx, zBodyLo, bar_index + 1, zBodyLo, color=lc, style=ls, width=bOnly ? 1 : 2) : line(na)
+    array.unshift(zones, Zone.new(bx, wk, lt, lb, zBodyHi, zBodyLo, zIdx, zBull, bOnly, false, false, false, false, 0, 0))
     if array.size(zones) > maxZones
         array.pop(zones)          // stop TRACKING the oldest zone; its drawings stay (TradingView recycles beyond max_*_count)
 
@@ -172,7 +196,7 @@ if array.size(zones) > 0
         z.side := newSide
 
 // ── VB bar marker + alerts ────────────────────────────────────────────────────────────────────────
-plotshape(useVB and isVB and bar_index > volLen, title="VB bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 0), size=size.tiny)
-plotshape(useB and isB and bar_index > volLen, title="B bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 60), size=size.tiny)
+plotshape(isSrc and not zIsB and bar_index > volLen + 2 * peakLen, title="VB zone bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 0), size=size.tiny, offset=-lagK)
+plotshape(isSrc and zIsB and bar_index > volLen + 2 * peakLen, title="B zone bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 60), size=size.tiny, offset=-lagK)
 alertcondition(holdNow,   "VBb retest HOLD (from above)",   "VBb zone retested from above and held")
 alertcondition(rejectNow, "VBb retest REJECT (from below)", "VBb zone retested from below and rejected")
