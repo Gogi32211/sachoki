@@ -10,12 +10,15 @@
 // Zone   : [min(open,close), max(open,close)] of the VB bar; lives `zoneLife` bars or until a CLOSE
 //          passes through the far side (the zone "flips" and is retired).
 // SIDE   : where the LAST close outside the zone was (above / below); closes inside the zone keep the side.
-// HOLD ▲ : side = above, this bar's low dips to the top (low <= top * (1 + tol)), close back at/above the
-//          top and green  → retest from above held.   (hold-2 = the next close also >= top)
-// REJECT▼: side = below, this bar's high pokes up to the bottom (high >= bottom * (1 - tol)), close
-//          at/below the bottom and red → retest from below rejected.
-// tol    : `touchTol` % of the level — AMD 2026-04-07 missed the 215.00 top by 0.38 (0.18 %), so the
-//          default 0.5 % counts it as a touch.
+// HOLD ▲ : side = above, this bar's low dips to the top (low <= top + tol), close back at/above the top
+//          → retest from above held. Candle colour is NOT required (AMD 2025-06-17/18/23 held on RED
+//          bars); `needColour` turns the green/red requirement back on. (hold-2 = next close also >= top)
+// REJECT▼: side = below, this bar's high pokes up to the bottom (high >= bottom - tol), close at/below
+//          the bottom → retest from below rejected.
+// EPISODE: marks are per TOUCH EPISODE — after `awayBars` bars without a touch the next touch is a new
+//          retest and is marked again (AMD 2025-06: +1/+2 first episode, +4 second, both marked).
+// tol    : `touchTol` % of the level (AMD 2026-04-07 missed the 215.00 top by 0.38 = 0.18 %) and/or
+//          `tolATR` × ATR(14) — the larger of the two is used; tolATR = 0 switches the ATR part off.
 // FLIP ⇅ : the side changing (above↔below, also via bars inside) does NOT retire the zone (user, AMD 2026-04-07: price went
 //          back inside and later retested from the other side) — it is marked ⇅ and the hold/reject
 //          "first mark" flags reset, so the next test from the NEW side is marked again. Only age
@@ -30,8 +33,11 @@ zoneLife  = input.int(90,  "Zone life (bars)",                      minval=5,  m
 maxZones  = input.int(12,  "Max live zones",                        minval=1,  maxval=60)
 showWick  = input.bool(false, "Also outline the wick range (the app's VB lines)")
 touchTol  = input.float(0.5, "Touch tolerance (% of the level)",   minval=0.0, maxval=5.0, step=0.1)
+tolATR    = input.float(0.0, "Touch tolerance (× ATR14, 0 = off)",  minval=0.0, maxval=3.0, step=0.1)
+needColour= input.bool(false, "HOLD needs a green bar / REJECT a red bar")
+awayBars  = input.int(2,   "Bars away from the zone that start a NEW retest episode", minval=1, maxval=20)
 needHold2 = input.bool(false, "HOLD needs a 2nd close above the top (confirmation)")
-onlyFresh = input.bool(true,  "Mark only the FIRST hold / reject per zone side (resets on ⇅ flip)")
+onlyFresh = input.bool(true,  "Mark only the FIRST hold / reject per retest episode")
 showFlip  = input.bool(true,  "Mark ⇅ when a close crosses to the other side of the zone")
 colBull   = input.color(color.new(color.orange, 70), "Zone fill (green VB bar)")
 colBear   = input.color(color.new(color.red,    75), "Zone fill (red VB bar)")
@@ -41,6 +47,7 @@ vMid   = ta.sma(volume, volLen)
 vStd   = ta.stdev(volume, volLen)
 vUpper = vMid + volK * vStd
 isVB   = volume >= vUpper + vMid          // bucket 4 = "VB"
+atr14  = ta.atr(14)
 bodyHi = math.max(open, close)
 bodyLo = math.min(open, close)
 
@@ -57,6 +64,7 @@ type Zone
     bool  dead
     bool  prevHold1   // hold-1 condition on the previous bar (history refs are not allowed inside the loop)
     int   side        // +1 last outside close was ABOVE the zone, -1 BELOW, 0 unknown
+    int   away        // consecutive bars with no touch of the zone (episode separator)
 
 var Zone[] zones = array.new<Zone>()
 
@@ -67,7 +75,7 @@ if isVB and bar_index > volLen
                  border_style=line.style_dashed, bgcolor=fill, extend=extend.none)
     wk = showWick ? box.new(bar_index, high, bar_index + 1, low, border_color=color.new(color.red, 40),
                             bgcolor=color.new(color.red, 95), border_style=line.style_solid) : box(na)
-    array.unshift(zones, Zone.new(bx, wk, bodyHi, bodyLo, bar_index, close >= open, false, false, false, false, 0))
+    array.unshift(zones, Zone.new(bx, wk, bodyHi, bodyLo, bar_index, close >= open, false, false, false, false, 0, 0))
     if array.size(zones) > maxZones
         old = array.pop(zones)
         box.delete(old.b)
@@ -95,10 +103,20 @@ if array.size(zones) > 0
             box.set_border_color(z.b, color.new(color.gray, 50))
             box.set_bgcolor(z.b, color.new(color.gray, 90))
             continue
-        tolUp = z.top * (1 + touchTol / 100)
-        tolDn = z.bot * (1 - touchTol / 100)
-        // HOLD — retest from above (side was above, low reached the top, close held above it, green)
-        hold1 = sideBefore == 1 and low <= tolUp and close >= z.top and close > open
+        tolAbs = math.max(z.top * touchTol / 100, tolATR * atr14)
+        tolUp = z.top + tolAbs
+        tolDn = z.bot - tolAbs
+        // touch episode: a bar that reaches the zone (from either side) resets the away counter
+        touched = (sideBefore == 1 and low <= tolUp) or (sideBefore == -1 and high >= tolDn)
+        if not touched
+            z.away += 1
+            if z.away >= awayBars
+                z.held := false
+                z.rejected := false
+        else
+            z.away := 0
+        // HOLD — retest from above (side was above, low reached the top, close held above it)
+        hold1 = sideBefore == 1 and low <= tolUp and close >= z.top and (not needColour or close > open)
         hold2 = needHold2 ? (z.prevHold1 and close >= z.top) : hold1
         z.prevHold1 := hold1
         if hold2 and (not onlyFresh or not z.held)
@@ -107,7 +125,7 @@ if array.size(zones) > 0
             label.new(bar_index, low, "▲ hold", style=label.style_label_up, color=color.new(color.teal, 20),
                       textcolor=color.white, size=size.tiny, tooltip="retest from ABOVE held the VBb top " + str.tostring(z.top, format.mintick) + (z.bullBar ? " (green VB bar)" : " (red VB bar)"))
         // REJECT — retest from below (side was below, high reached the bottom, close stayed below it, red)
-        rej = sideBefore == -1 and high >= tolDn and close <= z.bot and close < open
+        rej = sideBefore == -1 and high >= tolDn and close <= z.bot and (not needColour or close < open)
         if rej and (not onlyFresh or not z.rejected)
             z.rejected := true
             rejectNow := true
