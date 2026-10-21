@@ -14,6 +14,9 @@
 //   • peakMode "local max ±N": higher than every bar `peakLen` to the left AND to the right — this is only
 //     knowable `peakLen` bars later, so the zone is drawn with that LAG (box starts at the peak bar, but
 //     it appears `peakLen` bars after it). Honest, not a repaint: nothing is drawn before it is known.
+// SUPERSEDE (user, 2026-10-21): when a new peak zone opens within `supersede` bars of the previous one, the
+//   previous zone is removed (drawings deleted, tracking stopped) — a bigger volume bar a few bars later
+//   is the real level; the earlier one was its prelude.
 //
 // Zone   : [min(open,close), max(open,close)] of the VB bar; lives `zoneLife` bars or until a CLOSE
 //          passes through the far side (the zone "flips" and is retired).
@@ -38,6 +41,7 @@ indicator("261021_VBB_RETEST", shorttitle="VBb RETEST", overlay=true, max_boxes_
 zoneSource= input.string("VB", "Zone source volume bucket",       options=["VB", "B", "B + VB"])
 peakMode  = input.string("N-bar high", "Peak filter",                options=["off", "N-bar high", "local max ±N (lagged)"])
 peakLen   = input.int(20,  "Peak window N (bars)",                   minval=2,  maxval=120)
+supersede = input.int(5,   "A new peak within K bars REPLACES the previous zone (0 = keep both)", minval=0, maxval=60)
 drawMode  = input.string("lines", "Draw zones as",                  options=["lines", "box", "lines + box"])
 markB     = input.bool(true, "Mark hold / reject on B zones too (off = B zones drawn only)")
 volLen    = input.int(20,  "Volume BB length (app: 20)",            minval=5)
@@ -123,6 +127,19 @@ if isSrc and bar_index > volLen + 2 * peakLen
     ls = bOnly ? line.style_dotted : line.style_solid
     lt = wantLn ? line.new(zIdx, zBodyHi, bar_index + 1, zBodyHi, color=lc, style=ls, width=bOnly ? 1 : 2) : line(na)
     lb = wantLn ? line.new(zIdx, zBodyLo, bar_index + 1, zBodyLo, color=lc, style=ls, width=bOnly ? 1 : 2) : line(na)
+    // supersede: retire tracked zones born within the last `supersede` bars (the new peak replaces them)
+    if supersede > 0 and array.size(zones) > 0
+        for j = array.size(zones) - 1 to 0
+            zz = array.get(zones, j)
+            if not zz.dead and zIdx - zz.born <= supersede and zIdx > zz.born
+                zz.dead := true
+                if not na(zz.b)
+                    box.delete(zz.b)
+                if not na(zz.w)
+                    box.delete(zz.w)
+                if not na(zz.lt)
+                    line.delete(zz.lt)
+                    line.delete(zz.lb)
     array.unshift(zones, Zone.new(bx, wk, lt, lb, zBodyHi, zBodyLo, zIdx, zBull, bOnly, false, false, false, false, 0, 0))
     if array.size(zones) > maxZones
         array.pop(zones)          // stop TRACKING the oldest zone; its drawings stay (TradingView recycles beyond max_*_count)
