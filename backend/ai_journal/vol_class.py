@@ -46,7 +46,7 @@ def history_vol_class(ticker: str, cls: str = "VB",
             params.append(from_date)
         params.append(limit)
         rows = a.execute(f"""
-            SELECT date, universe, low, high,
+            SELECT date, universe, low, high, open, close,
                    CASE WHEN close > open THEN 'bull' ELSE 'bear' END AS direction,
                    volume / NULLIF(avg_vol_20d, 0) AS vol_mult
             FROM bars
@@ -62,7 +62,7 @@ def history_vol_class(ticker: str, cls: str = "VB",
     # bars in sp500 & nasdaq — collapse to one line per (date, low, high)).
     seen = set()
     zones = []
-    for d, _u, lo, hi, dr, vm in rows:
+    for d, _u, lo, hi, op, cl, dr, vm in rows:
         key = (str(d)[:10], round(float(lo), 4), round(float(hi), 4))
         if key in seen:
             continue
@@ -71,6 +71,10 @@ def history_vol_class(ticker: str, cls: str = "VB",
             "trigger_date": str(d)[:10],
             "zone_low":     round(float(lo), 4),
             "zone_high":    round(float(hi), 4),
+            # body edges (2026-10-21, user "daamate"): the chart's VBb mode draws these
+            # instead of the wick-to-wick [low, high]. Additive — the fields above are unchanged.
+            "body_low":     round(float(min(op, cl)), 4) if op is not None and cl is not None else None,
+            "body_high":    round(float(max(op, cl)), 4) if op is not None and cl is not None else None,
             "direction":    dr,
             "vol_mult":     round(float(vm), 1) if vm is not None else None,
         })

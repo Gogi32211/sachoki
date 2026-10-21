@@ -22,11 +22,91 @@ _BASE        = os.environ.get("MASSIVE_BASE", "https://api.massive.com")
 _API_KEY     = os.environ.get("MASSIVE_API_KEY", "")
 _ALLOW_YF    = os.environ.get("ALLOW_YFINANCE_FALLBACK", "0").strip() in ("1", "true", "True")
 
-_INFO_TTL    = 86_400   # 24h  — company metadata rarely changes
+_INFO_TTL    = 7 * 86_400   # 7d — company metadata rarely changes (was 24h, in-process only)
 _SNAP_TTL    = 60       # 60s  — price snapshot
+_NEG_TTL     = 600      # 10 min — a vendor timeout is remembered briefly, never retried in a tight loop
 
 _info_cache: Dict[str, tuple[Dict[str, Any], float]] = {}
 _snap_cache: Dict[str, tuple[Dict[str, Any], float]] = {}
+
+# ── RESTART STORM FIX (2026-10-21, user "ki") ────────────────────────────────────────────────────
+# The info cache lived only in memory, so every backend restart began with an empty cache and the first
+# Superchart/Ultra page fired /api/ticker-info-batch for hundreds of tickers → hundreds of synchronous
+# Massive /v3/reference calls (a fresh connection each, 8 per batch, several batches at once), most of
+# them ending in ConnectTimeout after 5 s, each failure then falling through to a yfinance call. The
+# server's request thread pool was consumed by this for 10-20 minutes after every restart ("loading…",
+# bar_signals > 60 s). Now: (1) the cache is PERSISTED to data/ticker_info_cache.json and loaded on first
+# use, so a restart re-fetches nothing; (2) all reference calls share one requests.Session and a
+# 4-slot semaphore; (3) a transient failure (timeout / connection error) is negative-cached for 10 min
+# and does NOT trigger the yfinance fallback — the UI gets a stub instantly and retries later.
+import json as _json
+import threading as _threading
+_DATA_DIR    = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+_INFO_PATH   = os.path.join(_DATA_DIR, "ticker_info_cache.json")
+_info_lock   = _threading.Lock()
+_info_loaded = False
+_info_dirty  = False
+_info_last_flush = 0.0
+_info_file_mtime = 0.0
+_ref_sem     = _threading.Semaphore(4)
+_ref_session = None
+
+
+def _info_load(force: bool = False) -> None:
+    """Load the disk cache once; with force=True re-read it when another process (the pre-warm
+    script, ticker_info_prewarm.py) has written a newer file — only called on a cache MISS."""
+    global _info_loaded, _info_file_mtime
+    if _info_loaded and not force:
+        return
+    with _info_lock:
+        if _info_loaded and not force:
+            return
+        try:
+            if os.path.exists(_INFO_PATH):
+                mt = os.path.getmtime(_INFO_PATH)
+                if force and mt <= _info_file_mtime:
+                    return
+                _info_file_mtime = mt
+                raw = _json.load(open(_INFO_PATH))
+                now = time.time()
+                for k, (val, ts) in raw.items():
+                    if isinstance(val, dict) and val.get("source") in ("massive", "yfinance") and now - ts < _INFO_TTL:
+                        _info_cache[k] = (val, ts)
+                log.info("ticker-info cache loaded: %d entries from %s", len(_info_cache), _INFO_PATH)
+        except Exception as exc:
+            log.warning("ticker-info cache load failed (%s) — starting empty", exc)
+        _info_loaded = True
+
+
+def _info_flush(force: bool = False) -> None:
+    """Write successful entries to disk — at most every 10 s unless forced (atomic replace)."""
+    global _info_dirty, _info_last_flush
+    if not _info_dirty or (not force and time.time() - _info_last_flush < 10):
+        return
+    with _info_lock:
+        try:
+            keep = {k: v for k, v in _info_cache.items() if v[0].get("source") in ("massive", "yfinance")}
+            tmp = _INFO_PATH + ".tmp"
+            os.makedirs(_DATA_DIR, exist_ok=True)
+            with open(tmp, "w") as f:
+                _json.dump(keep, f, separators=(",", ":"))
+            os.replace(tmp, _INFO_PATH)
+            _info_dirty = False; _info_last_flush = time.time()
+        except Exception as exc:
+            log.warning("ticker-info cache flush failed: %s", exc)
+
+
+def _session():
+    global _ref_session
+    if _ref_session is None:
+        import requests
+        s = requests.Session()
+        from urllib3.util.retry import Retry
+        a = requests.adapters.HTTPAdapter(pool_connections=4, pool_maxsize=8,
+                                          max_retries=Retry(total=1, connect=1, read=0, backoff_factor=0.5))
+        s.mount("https://", a)
+        _ref_session = s
+    return _ref_session
 
 # Sentinel cached for tickers the snapshot endpoint returned no data for (delisted,
 # halted, not found). Lets the cache "warm" on misses so we don't re-request the
@@ -110,9 +190,9 @@ def _massive_reference(ticker: str) -> Optional[Dict[str, Any]]:
     if not _API_KEY:
         return None
     try:
-        import requests
         url = f"{_BASE}/v3/reference/tickers/{ticker}"
-        r = requests.get(url, params={"apiKey": _API_KEY}, timeout=5)
+        with _ref_sem:
+            r = _session().get(url, params={"apiKey": _API_KEY}, timeout=(6, 6))   # vendor TCP connect is often 2-5 s
         if r.status_code != 200:
             log.debug("Massive reference %s → %d", ticker, r.status_code)
             return None
@@ -148,8 +228,12 @@ def _massive_reference(ticker: str) -> Optional[Dict[str, Any]]:
             "source":       "massive",
         }
     except Exception as exc:
-        log.warning("Massive reference failed for %s: %s", ticker, exc)
-        return None
+        # transient (timeout / connection) → the caller negative-caches and skips the yfinance fallback
+        log.warning("Massive reference failed for %s: %s", ticker, str(exc)[:120])
+        return _TRANSIENT
+
+
+_TRANSIENT: Dict[str, Any] = {"source": "transient"}
 
 
 def _yfinance_info(ticker: str) -> Dict[str, Any]:
@@ -190,12 +274,28 @@ def get_ticker_info(ticker: str) -> Dict[str, Any]:
     if not ticker:
         return {"ticker": "", "source": "error"}
 
+    _info_load()
     cached = _cget(_info_cache, ticker, _INFO_TTL)
+    if cached is None:
+        _info_load(force=True)                     # a newer disk file (pre-warm) may hold it
+        cached = _cget(_info_cache, ticker, _INFO_TTL)
     if cached is not None:
-        return cached
+        if cached.get("source") != "transient" or (time.time() - _info_cache[ticker][1]) < _NEG_TTL:
+            return cached
 
-    result = _massive_reference(ticker) or _yfinance_info(ticker)
+    ref = _massive_reference(ticker)
+    global _info_dirty
+    if ref is _TRANSIENT:
+        stub = {"ticker": ticker, "name": ticker, "sector": "", "industry": "", "market_cap": None,
+                "float_shares": None, "total_employees": None, "list_date": "", "exchange": "",
+                "description": "", "logo_url": "", "homepage_url": "", "source": "transient"}
+        _cset(_info_cache, ticker, stub)          # negative cache, _NEG_TTL, never persisted
+        return stub
+    result = ref or _yfinance_info(ticker)
     _cset(_info_cache, ticker, result)
+    if result.get("source") in ("massive", "yfinance"):
+        _info_dirty = True
+        _info_flush()
     return result
 
 

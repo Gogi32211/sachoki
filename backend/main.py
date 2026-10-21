@@ -116,6 +116,14 @@ from apscheduler.triggers.cron import CronTrigger
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     scheduler = None
+    # Sync endpoints share anyio's worker pool (default 40). One page load fires ~200 requests, and a few
+    # slow vendor calls used to pin all 40 → every endpoint (even /api/health) queued for minutes after a
+    # restart. 120 keeps cheap endpoints flowing while slow ones wait. (2026-10-21, user "ki")
+    try:
+        import anyio
+        anyio.to_thread.current_default_thread_limiter().total_tokens = 120
+    except Exception as _exc:
+        log.warning("thread limiter not raised: %s", _exc)
     try:
         ensure_paper_portfolio_tables()
         ensure_chart_obs_tables()
@@ -320,6 +328,24 @@ async def lifespan(app: FastAPI):
                  "paper_journals_daily @ 18:45 ET Mon-Fri)")
     except Exception as exc:
         log.warning("Scheduler failed to start: %s", exc)
+
+    # ── Edge-frame PRE-BUILD (2026-10-21, user "ki") ─────────────────────────────────────────────
+    # The warm (60 months, $3M dv) edge_replay frame is in-memory only, so after every restart the
+    # FIRST Superchart/Edge page paid its multi-minute build while every other request queued behind
+    # _FRAME_LOCK ("Backend unreachable", "loading…"). Build it once at startup in a daemon thread
+    # instead; a page opened before it finishes still waits on the lock exactly as before, but a page
+    # opened after a few minutes finds it warm. SACHOKI_NO_PREBUILD=1 skips it (dev / tests).
+    if os.environ.get("SACHOKI_NO_PREBUILD") != "1":
+        def _prebuild_edge_frame():
+            import time as _t
+            try:
+                import edge_replay as _er
+                t0 = _t.time()
+                grp, as_of = _er._frame(60, 3_000_000)
+                log.info("edge frame pre-built: %d tickers, as_of %s, %.0f s", len(grp), as_of, _t.time() - t0)
+            except Exception as exc:
+                log.warning("edge frame pre-build failed: %s", exc)
+        threading.Thread(target=_prebuild_edge_frame, name="edge-frame-prebuild", daemon=True).start()
 
     yield
 
@@ -2245,6 +2271,7 @@ def zone_events_combos(event_type: str = "retest", vol_min: float = 5.0,
 
 
 _ticker_info_cache: dict = {}
+_TICKER_INFO_POOL = concurrent.futures.ThreadPoolExecutor(max_workers=4, thread_name_prefix="ticker-info")
 
 @app.get("/api/ticker-info/{ticker}")
 def api_ticker_info(ticker: str):
@@ -2295,10 +2322,17 @@ def api_ticker_info_batch(body: dict):
             _ticker_info_cache[t] = r
             return t, r
 
-        pool = concurrent.futures.ThreadPoolExecutor(max_workers=min(8, len(need_fetch)))
-        futures = {pool.submit(_fetch_one, t): t for t in need_fetch}
+        # One SHARED 4-worker pool for every batch request (2026-10-21): a fresh 8-worker pool per
+        # request let several concurrent batches open 24+ vendor connections after a restart and
+        # choke the server thread pool. The vendor call itself is also gated by a 4-slot semaphore
+        # and persisted in data/ticker_info_cache.json, so after the first warm-up nothing is fetched.
+        futures = {_TICKER_INFO_POOL.submit(_fetch_one, t): t for t in need_fetch}
         done, _ = concurrent.futures.wait(futures, timeout=15)
-        pool.shutdown(wait=False)
+        try:
+            from data_massive import _info_flush
+            _info_flush(force=True)
+        except Exception:
+            pass
 
         for fut in done:
             try:

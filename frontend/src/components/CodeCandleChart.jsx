@@ -213,6 +213,8 @@ export default function CodeCandleChart({
   const [showVB, setShowVB] = useState(false)
   const [showW,  setShowW]  = useState(false)
   const [vbCount, setVbCount] = useState(0)
+  const [showVBb, setShowVBb] = useState(false)   // VB bars, BODY edges (open/close) instead of wicks — additive mode (2026-10-21)
+  const [vbbCount, setVbbCount] = useState(0)
   const [wCount,  setWCount]  = useState(0)
   // "Recent N" limiter — draw only the most recent N occurrences of EACH
   // overlay signal (HV / Gann / VB / W). 0 = show all (default).
@@ -920,14 +922,14 @@ export default function CodeCandleChart({
     if (!series) return
     for (const ln of volClassLinesRef.current) { try { series.removePriceLine(ln) } catch {} }
     volClassLinesRef.current = []
-    setVbCount(0); setWCount(0)
+    setVbCount(0); setWCount(0); setVbbCount(0)
     if (!ticker || tf !== '1d') return
-    if (!showVB && !showW) return
+    if (!showVB && !showW && !showVBb) return
     let dead = false
     const firstDate = candlesRef.current?.[0]?.time
     const fromQ = firstDate ? `&from_date=${firstDate}` : ''
     const fetches = []
-    if (showVB) fetches.push(
+    if (showVB || showVBb) fetches.push(
       fetch(`/api/vol-class/history/${ticker}?cls=VB&limit=5000${fromQ}`)
         .then(r => r.json()).then(d => ({ cls: 'VB', zones: d?.zones || [] })))
     if (showW)  fetches.push(
@@ -939,18 +941,17 @@ export default function CodeCandleChart({
       // sparse-dotted (legend grey, but a 4th line-style so it never reads as
       // an HV/Gann grey line).
       const STYLE = {
-        VB: { color: '#f87171', lineStyle: 0, lineWidth: 1 },
-        W:  { color: '#9ca3af', lineStyle: 4, lineWidth: 1 },
+        VB:  { color: '#f87171', lineStyle: 0, lineWidth: 1 },
+        VBb: { color: '#fb923c', lineStyle: 2, lineWidth: 1 },   // body edges: orange dashed, so wick and body lines never read as one
+        W:   { color: '#9ca3af', lineStyle: 4, lineWidth: 1 },
       }
       const recent = (arr) => recentN > 0
         ? [...arr].sort((a, b) => String(a.trigger_date).localeCompare(String(b.trigger_date))).slice(-recentN)
         : arr
-      for (const r of results) {
-        const zs = recent(r.zones)
-        if (r.cls === 'VB') setVbCount(zs.length); else setWCount(zs.length)
-        const s = STYLE[r.cls]
+      const draw = (zs, s, hiKey, loKey) => {
         for (const z of zs) {
-          for (const p of [z.zone_high, z.zone_low]) {
+          for (const p of [z[hiKey], z[loKey]]) {
+            if (p == null) continue
             volClassLinesRef.current.push(series.createPriceLine({
               price: p, color: s.color, lineWidth: s.lineWidth,
               lineStyle: s.lineStyle, axisLabelVisible: false,
@@ -958,9 +959,18 @@ export default function CodeCandleChart({
           }
         }
       }
+      for (const r of results) {
+        const zs = recent(r.zones)
+        if (r.cls === 'VB') {
+          if (showVB)  { setVbCount(zs.length);  draw(zs, STYLE.VB,  'zone_high', 'zone_low') }
+          if (showVBb) { setVbbCount(zs.length); draw(zs, STYLE.VBb, 'body_high', 'body_low') }
+        } else {
+          setWCount(zs.length); draw(zs, STYLE.W, 'zone_high', 'zone_low')
+        }
+      }
     }).catch(() => {})
     return () => { dead = true }
-  }, [ticker, tf, showVB, showW, limit, recentN])
+  }, [ticker, tf, showVB, showVBb, showW, limit, recentN])
 
   // Pump setup fetch — historical bars where pre-pump score >= 4.
   useEffect(() => {
@@ -1787,7 +1797,7 @@ export default function CodeCandleChart({
             )}
             {/* Volume-class picker — VB (red) / W (grey) bar high+low levels */}
             <div className="flex items-center gap-0.5 text-[10px]"
-                 title="Draw horizontal lines at the high AND low of every VB (Very Big volume — red) and W (Weak/dried-up volume — grey) bar over the chart range.">
+                 title="Draw horizontal lines at the high AND low of every VB (Very Big volume — red) and W (Weak/dried-up volume — grey) bar over the chart range. VBb = the same VB bars at their BODY edges (open/close, orange dashed).">
               <span className="mr-0.5" style={{ color: '#f87171' }}>🔊</span>
               <button onClick={() => setShowVB(v => !v)}
                 className={`px-1.5 py-0.5 rounded font-mono border ${
@@ -1797,6 +1807,15 @@ export default function CodeCandleChart({
                 VB
               </button>
               {showVB && vbCount > 0 && <span className="text-red-300">{vbCount}</span>}
+              <button onClick={() => setShowVBb(v => !v)}
+                title="VB bars, BODY edges: lines at max(open,close) and min(open,close) of every VB bar (orange dashed). The VB button draws the wick-to-wick high/low; this one is additive and can be on together with it."
+                className={`px-1.5 py-0.5 rounded font-mono border ${
+                  showVBb
+                    ? 'bg-orange-900/50 text-orange-200 border-orange-500'
+                    : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+                VBb
+              </button>
+              {showVBb && vbbCount > 0 && <span className="text-orange-300">{vbbCount}</span>}
               <button onClick={() => setShowW(v => !v)}
                 className={`px-1.5 py-0.5 rounded font-mono border ${
                   showW
