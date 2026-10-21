@@ -237,6 +237,13 @@ if array.size(zones) > 0
 // ── VB bar marker + alerts ────────────────────────────────────────────────────────────────────────
 plotshape(isSrc and not zIsB and bar_index > volLen + 2 * peakLen, title="VB zone bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 0), size=size.tiny, offset=-lagK)
 plotshape(isSrc and zIsB and bar_index > volLen + 2 * peakLen, title="B zone bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 60), size=size.tiny, offset=-lagK)
+// ── Pine Screener hooks (TradingView Premium "Pine Screener" scans a watchlist with these) ────────
+plot(isVB ? 1 : 0,            "VB bar (screener)",        display=display.none)
+plot(isB ? 1 : 0,             "B bar (screener)",         display=display.none)
+plot(isSrc ? 1 : 0,           "Peak zone bar (screener)", display=display.none)
+plot(volume / vMid,           "Vol / SMA20 (screener)",   display=display.none)
+alertcondition(isVB,      "VB bar",                         "VB volume bar (>= 2*SMA20 + 1*stdev20)")
+alertcondition(isSrc,     "Peak zone bar",                  "new VBb zone opened (peak bucket bar)")
 alertcondition(holdNow,   "VBb retest HOLD (from above)",   "VBb zone retested from above and held")
 alertcondition(rejectNow, "VBb retest REJECT (from below)", "VBb zone retested from below and rejected")
 alertcondition(boRetestNow, "VBb BREAKOUT retest held",   "breakout above a VBb zone, retest from above held")
