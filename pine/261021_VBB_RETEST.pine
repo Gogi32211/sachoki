@@ -6,6 +6,9 @@
 //
 // VB definition = the app's TZ_WLNBB bucket: volume >= 2 * SMA(volume, 20) + 1 * STDEV(volume, 20)
 // (population stdev, ddof=0 — Pine's ta.stdev is population too).
+// B  definition = the bucket one step below: volume >= SMA(volume, 20) + 1 * STDEV(volume, 20) and < VB.
+// `zoneSource` picks which bars open a zone: VB only (default), B only, or both — B zones are drawn
+// lighter (dotted border, hollow small diamond) so the two are never confused. (user, 2026-10-21)
 //
 // Zone   : [min(open,close), max(open,close)] of the VB bar; lives `zoneLife` bars or until a CLOSE
 //          passes through the far side (the zone "flips" and is retired).
@@ -27,6 +30,7 @@
 indicator("261021_VBB_RETEST", shorttitle="VBb RETEST", overlay=true, max_boxes_count=200, max_labels_count=500, max_lines_count=100)
 
 // ── inputs ────────────────────────────────────────────────────────────────────────────────────────
+zoneSource= input.string("VB", "Zone source volume bucket",       options=["VB", "B", "B + VB"])
 volLen    = input.int(20,  "Volume BB length (app: 20)",            minval=5)
 volK      = input.float(1.0, "Volume BB stdev mult (app: 1.0)",    minval=0.1, step=0.1)
 zoneLife  = input.int(90,  "Zone life (bars)",                      minval=5,  maxval=500)
@@ -47,6 +51,10 @@ vMid   = ta.sma(volume, volLen)
 vStd   = ta.stdev(volume, volLen)
 vUpper = vMid + volK * vStd
 isVB   = volume >= vUpper + vMid          // bucket 4 = "VB"
+isB    = volume >= vUpper and not isVB    // bucket 3 = "B"
+useVB  = zoneSource != "B"
+useB   = zoneSource != "VB"
+isSrc  = (useVB and isVB) or (useB and isB)
 atr14  = ta.atr(14)
 bodyHi = math.max(open, close)
 bodyLo = math.min(open, close)
@@ -59,6 +67,7 @@ type Zone
     float bot
     int   born
     bool  bullBar
+    bool  isBigOnly   // zone from a B (not VB) bar
     bool  held
     bool  rejected
     bool  dead
@@ -69,13 +78,14 @@ type Zone
 var Zone[] zones = array.new<Zone>()
 
 // new zone on a VB bar (never on the first bars of history)
-if isVB and bar_index > volLen
-    fill = close >= open ? colBull : colBear
-    bx = box.new(bar_index, bodyHi, bar_index + 1, bodyLo, border_color=color.new(color.orange, 20),
-                 border_style=line.style_dashed, bgcolor=fill, extend=extend.none)
+if isSrc and bar_index > volLen
+    bOnly = isB
+    fill = bOnly ? (close >= open ? color.new(color.orange, 85) : color.new(color.red, 88)) : (close >= open ? colBull : colBear)
+    bx = box.new(bar_index, bodyHi, bar_index + 1, bodyLo, border_color=bOnly ? color.new(color.orange, 55) : color.new(color.orange, 20),
+                 border_style=bOnly ? line.style_dotted : line.style_dashed, bgcolor=fill, extend=extend.none)
     wk = showWick ? box.new(bar_index, high, bar_index + 1, low, border_color=color.new(color.red, 40),
                             bgcolor=color.new(color.red, 95), border_style=line.style_solid) : box(na)
-    array.unshift(zones, Zone.new(bx, wk, bodyHi, bodyLo, bar_index, close >= open, false, false, false, false, 0, 0))
+    array.unshift(zones, Zone.new(bx, wk, bodyHi, bodyLo, bar_index, close >= open, bOnly, false, false, false, false, 0, 0))
     if array.size(zones) > maxZones
         old = array.pop(zones)
         box.delete(old.b)
@@ -123,14 +133,14 @@ if array.size(zones) > 0
             z.held := true
             holdNow := true
             label.new(bar_index, low, "▲ hold", style=label.style_label_up, color=color.new(color.teal, 20),
-                      textcolor=color.white, size=size.tiny, tooltip="retest from ABOVE held the VBb top " + str.tostring(z.top, format.mintick) + (z.bullBar ? " (green VB bar)" : " (red VB bar)"))
+                      textcolor=color.white, size=size.tiny, tooltip="retest from ABOVE held the VBb top " + str.tostring(z.top, format.mintick) + (z.bullBar ? " (green " : " (red ") + (z.isBigOnly ? "B bar)" : "VB bar)"))
         // REJECT — retest from below (side was below, high reached the bottom, close stayed below it, red)
         rej = sideBefore == -1 and high >= tolDn and close <= z.bot and (not needColour or close < open)
         if rej and (not onlyFresh or not z.rejected)
             z.rejected := true
             rejectNow := true
             label.new(bar_index, high, "▼ reject", style=label.style_label_down, color=color.new(color.maroon, 20),
-                      textcolor=color.white, size=size.tiny, tooltip="retest from BELOW rejected at the VBb bottom " + str.tostring(z.bot, format.mintick) + (z.bullBar ? " (green VB bar)" : " (red VB bar)"))
+                      textcolor=color.white, size=size.tiny, tooltip="retest from BELOW rejected at the VBb bottom " + str.tostring(z.bot, format.mintick) + (z.bullBar ? " (green " : " (red ") + (z.isBigOnly ? "B bar)" : "VB bar)"))
         // FLIP — the side changed (above↔below): keep the zone, reset the first-mark flags, mark ⇅
         if sideBefore != 0 and newSide != 0 and newSide != sideBefore
             z.held := false
@@ -143,6 +153,7 @@ if array.size(zones) > 0
         z.side := newSide
 
 // ── VB bar marker + alerts ────────────────────────────────────────────────────────────────────────
-plotshape(isVB and bar_index > volLen, title="VB bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 0), size=size.tiny)
+plotshape(useVB and isVB and bar_index > volLen, title="VB bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 0), size=size.tiny)
+plotshape(useB and isB and bar_index > volLen, title="B bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 60), size=size.tiny)
 alertcondition(holdNow,   "VBb retest HOLD (from above)",   "VBb zone retested from above and held")
 alertcondition(rejectNow, "VBb retest REJECT (from below)", "VBb zone retested from below and rejected")
