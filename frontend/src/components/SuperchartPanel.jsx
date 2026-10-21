@@ -2300,6 +2300,8 @@ export default function SuperchartPanel({
       'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
       'EV_N','EV_AX',
+      // ⛰ VBZ (2026-10-22): state vs the latest volume-peak body zone (A above · I inside · B below), flip ↑/↓, zone top/bot — descriptive (VBB_RETEST_V1 0/8)
+      'VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT',
       // DU/PU/PUP/PUU/DUU/DUP (2026-10-14): the P/D EMA-cross family with RSI + follow-through context (backend/pd_seq.py)
       'PD_BULL','PD_BEAR',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
@@ -2591,6 +2593,7 @@ export default function SuperchartPanel({
       ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
+      b.vbz_state ?? '', b.vbz_flip ?? '', b.vbz_top ?? '', b.vbz_bot ?? '',
       (b.pd_bull ?? []).join(' '), (b.pd_bear ?? []).join(' '),
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
@@ -3021,6 +3024,31 @@ export default function SuperchartPanel({
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
                               title={v == null ? '' : `⚖️ ${v}/8 axes agree (t-2..t)${ax ? ': ' + ax : ''}\n0 → 6 % bottoms · 5+ → 25 % (BOTTOM_EVIDENCE_V1) · identification/veto, not direction`}>
                             {v == null ? '' : v}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
+                  /* ⛰ VBZ (2026-10-22, user "samive gaakete"): where the close sits vs the latest volume-PEAK body zone
+                     (VB/B bucket bar that is the 20-bar volume high; zone = its body; life 90; a new peak within 5 bars
+                     replaces it) — ▲ above · ■ inside · ▼ below, ⇅ on the bar the side changed. Port of the Pine
+                     261021_VBB_RETEST. VBB_RETEST_V1 (sealed, 0/8): retests/flips carry no edge, the short side loses —
+                     context only, never a score or veto input. backend/vbz.py */
+                  add('vbz', '⛰ VBZ', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="⛰ VBZ — close vs the latest volume-PEAK body zone (a VB/B-volume bar that is the 20-bar volume high; zone = that bar's open-close body; life 90 bars; a new peak within 5 bars replaces it). ▲ above · ■ inside · ▼ below; ⇅ = the side changed on this bar (breakout / breakdown). Descriptive context only: VBB_RETEST_V1 (sealed) found no edge in retests or flips and the short side loses.">⛰</td>
+                      {bars.map((b, i) => {
+                        const st = b.vbz_state
+                        const sym = st === 'A' ? '▲' : st === 'B' ? '▼' : st === 'I' ? '■' : ''
+                        const cls = st === 'A' ? 'text-emerald-300' : st === 'B' ? 'text-rose-400' : st === 'I' ? 'text-amber-300' : ''
+                        const fl = b.vbz_flip ? ' ⇅' : ''
+                        return (
+                          <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 11 }}
+                              title={st ? `⛰ ${st === 'A' ? 'above' : st === 'B' ? 'below' : 'inside'} the latest peak zone ${b.vbz_bot ?? ''}–${b.vbz_top ?? ''}${b.vbz_flip ? ` · side changed ${b.vbz_flip} on this bar` : ''}` : ''}>
+                            {sym}{fl}
                           </td>
                         )
                       })}

@@ -25,12 +25,16 @@ VALID_CLASSES = {"W", "L", "N", "B", "VB"}
 
 
 def history_vol_class(ticker: str, cls: str = "VB",
-                      from_date: str | None = None, limit: int = 500) -> dict:
+                      from_date: str | None = None, limit: int = 500,
+                      peak: int = 0, supersede: int = 0) -> dict:
     """ALL bars of volume-class `cls` for this ticker — chart overlay source.
 
     cls: one of W / L / N / B / VB (case-insensitive). Defaults to VB.
     from_date: optional lower bound (matches the chart's earliest visible bar
     so we don't draw lines off-screen). Capped at `limit` newest bars.
+    peak (2026-10-22, "peak only"): keep only bars whose volume is the highest of the last `peak` bars
+    (the Pine 261021_VBB_RETEST 'N-bar high' filter); supersede: drop a zone when the next one comes
+    within `supersede` bars (a bigger volume bar a few bars later is the real level).
     """
     cls = (cls or "VB").upper()
     if cls not in VALID_CLASSES:
@@ -45,16 +49,35 @@ def history_vol_class(ticker: str, cls: str = "VB",
             where_date = " AND date >= ?"
             params.append(from_date)
         params.append(limit)
-        rows = a.execute(f"""
-            SELECT date, universe, low, high, open, close,
-                   CASE WHEN close > open THEN 'bull' ELSE 'bear' END AS direction,
-                   volume / NULLIF(avg_vol_20d, 0) AS vol_mult
-            FROM bars
-            WHERE ticker = ? AND vol_bucket = ?
-              AND high > low{where_date}
-            ORDER BY date DESC
-            LIMIT ?
-        """, params).fetchall()
+        peak = int(peak or 0)
+        if peak > 0:
+            # window over ALL of the ticker's bars (per universe), then filter the bucket + peak
+            params = [ticker.upper(), cls] + params[2:]
+            rows = a.execute(f"""
+                WITH w AS (
+                    SELECT date, universe, low, high, open, close, volume, avg_vol_20d, vol_bucket,
+                           max(volume) OVER (PARTITION BY universe ORDER BY date ROWS BETWEEN {peak - 1} PRECEDING AND CURRENT ROW) AS vol_hi,
+                           row_number() OVER (PARTITION BY universe ORDER BY date) AS rn
+                    FROM bars WHERE ticker = ?)
+                SELECT date, universe, low, high, open, close,
+                       CASE WHEN close > open THEN 'bull' ELSE 'bear' END AS direction,
+                       volume / NULLIF(avg_vol_20d, 0) AS vol_mult, rn
+                FROM w
+                WHERE vol_bucket = ? AND volume >= vol_hi AND rn > ? AND high > low{where_date}
+                ORDER BY date DESC
+                LIMIT ?
+            """, [params[0], params[1], peak] + params[2:]).fetchall()
+        else:
+            rows = a.execute(f"""
+                SELECT date, universe, low, high, open, close,
+                       CASE WHEN close > open THEN 'bull' ELSE 'bear' END AS direction,
+                       volume / NULLIF(avg_vol_20d, 0) AS vol_mult, 0 AS rn
+                FROM bars
+                WHERE ticker = ? AND vol_bucket = ?
+                  AND high > low{where_date}
+                ORDER BY date DESC
+                LIMIT ?
+            """, params).fetchall()
     finally:
         a.close()
 
@@ -62,7 +85,7 @@ def history_vol_class(ticker: str, cls: str = "VB",
     # bars in sp500 & nasdaq — collapse to one line per (date, low, high)).
     seen = set()
     zones = []
-    for d, _u, lo, hi, op, cl, dr, vm in rows:
+    for d, _u, lo, hi, op, cl, dr, vm, rn in rows:
         key = (str(d)[:10], round(float(lo), 4), round(float(hi), 4))
         if key in seen:
             continue
@@ -77,8 +100,20 @@ def history_vol_class(ticker: str, cls: str = "VB",
             "body_high":    round(float(max(op, cl)), 4) if op is not None and cl is not None else None,
             "direction":    dr,
             "vol_mult":     round(float(vm), 1) if vm is not None else None,
+            "_rn":          int(rn),
         })
     zones.sort(key=lambda z: z["trigger_date"])  # chronological for the chart
+    sup = int(supersede or 0)
+    if sup > 0 and peak > 0 and len(zones) > 1:
+        keep = []
+        for i, z in enumerate(zones):
+            nxt = zones[i + 1] if i + 1 < len(zones) else None
+            if nxt is not None and 0 < nxt["_rn"] - z["_rn"] <= sup:
+                continue                      # superseded by the next peak
+            keep.append(z)
+        zones = keep
+    for z in zones:
+        z.pop("_rn", None)
     return {"ticker": ticker.upper(), "cls": cls,
             "from_date": from_date, "count": len(zones), "zones": zones}
 

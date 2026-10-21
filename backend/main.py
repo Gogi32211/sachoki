@@ -762,13 +762,14 @@ def gann_zones_tickers(lookback: int = 90, zone_kind: str = "any"):
 
 @app.get("/api/vol-class/history/{ticker}")
 def vol_class_history(ticker: str, cls: str = "VB",
-                      from_date: str | None = None, limit: int = 500):
+                      from_date: str | None = None, limit: int = 500,
+                      peak: int = 0, supersede: int = 0):
     """All historical bars of a given volume-class (VB/W/...) for a ticker —
     chart overlay drawing S/R lines at each bar's [low, high]. `cls` is the
     TZ_WLNBB volume bucket (W/L/N/B/VB)."""
     from ai_journal.vol_class import history_vol_class
     try:
-        return history_vol_class(ticker, cls=cls, from_date=from_date, limit=limit)
+        return history_vol_class(ticker, cls=cls, from_date=from_date, limit=limit, peak=peak, supersede=supersede)
     except Exception as e:
         log.warning("vol-class history for %s (%s) failed: %s", ticker, cls, e)
         return {"ticker": ticker.upper(), "cls": cls, "zones": [], "error": str(e)}
@@ -6604,6 +6605,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _ev_attach(result, ticker)
         except Exception:
             log.debug("evidence attach skipped", exc_info=True)
+        # ⛰ VBZ (2026-10-22): volume-peak body-zone state per bar — descriptive only (VBB_RETEST_V1 0/8), backend/vbz.py
+        try:
+            from vbz import attach_bars as _vbz_attach
+            _vbz_attach(result, ticker)
+        except Exception:
+            log.debug("vbz attach skipped", exc_info=True)
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result

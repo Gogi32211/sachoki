@@ -215,6 +215,9 @@ export default function CodeCandleChart({
   const [vbCount, setVbCount] = useState(0)
   const [showVBb, setShowVBb] = useState(false)   // VB bars, BODY edges (open/close) instead of wicks — additive mode (2026-10-21)
   const [vbbCount, setVbbCount] = useState(0)
+  const [showB, setShowB] = useState(false)       // B-bucket (SMA20+σ) BODY zones, lighter (2026-10-22)
+  const [bCount, setBCount] = useState(0)
+  const [peakOnly, setPeakOnly] = useState(false) // only bars that are the 20-bar volume high, a new peak within 5 bars replaces the previous (Pine 261021_VBB_RETEST)
   const [wCount,  setWCount]  = useState(0)
   // "Recent N" limiter — draw only the most recent N occurrences of EACH
   // overlay signal (HV / Gann / VB / W). 0 = show all (default).
@@ -922,16 +925,20 @@ export default function CodeCandleChart({
     if (!series) return
     for (const ln of volClassLinesRef.current) { try { series.removePriceLine(ln) } catch {} }
     volClassLinesRef.current = []
-    setVbCount(0); setWCount(0); setVbbCount(0)
+    setVbCount(0); setWCount(0); setVbbCount(0); setBCount(0)
     if (!ticker || tf !== '1d') return
-    if (!showVB && !showW && !showVBb) return
+    if (!showVB && !showW && !showVBb && !showB) return
     let dead = false
     const firstDate = candlesRef.current?.[0]?.time
     const fromQ = firstDate ? `&from_date=${firstDate}` : ''
     const fetches = []
+    const peakQ = peakOnly ? '&peak=20&supersede=5' : ''
     if (showVB || showVBb) fetches.push(
-      fetch(`/api/vol-class/history/${ticker}?cls=VB&limit=5000${fromQ}`)
+      fetch(`/api/vol-class/history/${ticker}?cls=VB&limit=5000${fromQ}${peakQ}`)
         .then(r => r.json()).then(d => ({ cls: 'VB', zones: d?.zones || [] })))
+    if (showB) fetches.push(
+      fetch(`/api/vol-class/history/${ticker}?cls=B&limit=5000${fromQ}${peakQ}`)
+        .then(r => r.json()).then(d => ({ cls: 'B', zones: d?.zones || [] })))
     if (showW)  fetches.push(
       fetch(`/api/vol-class/history/${ticker}?cls=W&limit=5000${fromQ}`)
         .then(r => r.json()).then(d => ({ cls: 'W', zones: d?.zones || [] })))
@@ -943,6 +950,7 @@ export default function CodeCandleChart({
       const STYLE = {
         VB:  { color: '#f87171', lineStyle: 0, lineWidth: 1 },
         VBb: { color: '#fb923c', lineStyle: 2, lineWidth: 1 },   // body edges: orange dashed, so wick and body lines never read as one
+        B:   { color: '#facc15', lineStyle: 1, lineWidth: 1 },   // B-bucket body edges: yellow dotted, lighter than VB
         W:   { color: '#9ca3af', lineStyle: 4, lineWidth: 1 },
       }
       const recent = (arr) => recentN > 0
@@ -964,13 +972,15 @@ export default function CodeCandleChart({
         if (r.cls === 'VB') {
           if (showVB)  { setVbCount(zs.length);  draw(zs, STYLE.VB,  'zone_high', 'zone_low') }
           if (showVBb) { setVbbCount(zs.length); draw(zs, STYLE.VBb, 'body_high', 'body_low') }
+        } else if (r.cls === 'B') {
+          setBCount(zs.length); draw(zs, STYLE.B, 'body_high', 'body_low')
         } else {
           setWCount(zs.length); draw(zs, STYLE.W, 'zone_high', 'zone_low')
         }
       }
     }).catch(() => {})
     return () => { dead = true }
-  }, [ticker, tf, showVB, showVBb, showW, limit, recentN])
+  }, [ticker, tf, showVB, showVBb, showB, showW, peakOnly, limit, recentN])
 
   // Pump setup fetch — historical bars where pre-pump score >= 4.
   useEffect(() => {
@@ -1816,6 +1826,23 @@ export default function CodeCandleChart({
                 VBb
               </button>
               {showVBb && vbbCount > 0 && <span className="text-orange-300">{vbbCount}</span>}
+              <button onClick={() => setShowB(v => !v)}
+                title="B-volume bars (one bucket below VB: volume ≥ SMA20 + 1σ), BODY edges — yellow dotted. Additive; combine with 'peak' to keep only the real volume peaks."
+                className={`px-1.5 py-0.5 rounded font-mono border ${
+                  showB
+                    ? 'bg-yellow-900/50 text-yellow-200 border-yellow-500'
+                    : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+                B
+              </button>
+              {showB && bCount > 0 && <span className="text-yellow-300">{bCount}</span>}
+              <button onClick={() => setPeakOnly(v => !v)}
+                title="PEAK only: keep VB / VBb / B lines only for bars whose volume is the highest of the last 20 bars, and let a new peak within 5 bars replace the previous one (the Pine 261021_VBB_RETEST filter) — a few real levels instead of every big-volume bar. Descriptive: VBB_RETEST_V1 found no edge in retests of these zones."
+                className={`px-1.5 py-0.5 rounded font-mono border ${
+                  peakOnly
+                    ? 'bg-sky-900/50 text-sky-200 border-sky-500'
+                    : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+                ⛰
+              </button>
               <button onClick={() => setShowW(v => !v)}
                 className={`px-1.5 py-0.5 rounded font-mono border ${
                   showW
