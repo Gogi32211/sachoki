@@ -219,6 +219,10 @@ if array.size(zones) > 0
                       color=postBD ? color.new(color.red, 0) : color.new(color.maroon, 20), textcolor=color.white, size=size.tiny,
                       tooltip=(postBD ? "BREAKDOWN below the zone, then retest from BELOW rejected at the bottom " : "retest from BELOW rejected at the VBb bottom ") + str.tostring(z.bot, format.mintick) + (z.bullBar ? " (green " : " (red ") + (z.isBigOnly ? "B bar)" : "VB bar)"))
         // FLIP — the side changed (above↔below): keep the zone, reset the first-mark flags, mark ⇅
+        // the FIRST close outside the zone also counts as its breakout/breakdown (user, AMD 2025-08-06 zone:
+        // the ⇅ on the bar after the VB bar must make the later holds BO·retests), it is just not drawn as ⇅
+        if sideBefore == 0 and newSide != 0
+            z.lastFlip := newSide
         if sideBefore != 0 and newSide != 0 and newSide != sideBefore
             z.held := false
             z.rejected := false
