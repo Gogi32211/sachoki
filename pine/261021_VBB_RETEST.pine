@@ -9,11 +9,14 @@
 //
 // Zone   : [min(open,close), max(open,close)] of the VB bar; lives `zoneLife` bars or until a CLOSE
 //          passes through the far side (the zone "flips" and is retired).
-// HOLD ▲ : previous close ABOVE the zone top, this bar's low dips INTO the zone (low <= top), close back
-//          at/above the top and green  → retest from above held.   (hold-2 = the next close also >= top)
-// REJECT▼: previous close BELOW the zone bottom, this bar's high pokes INTO the zone (high >= bottom),
-//          close at/below the bottom and red → retest from below rejected.
-// FLIP ⇅ : a close through the opposite side does NOT retire the zone (user, AMD 2026-04-07: price went
+// SIDE   : where the LAST close outside the zone was (above / below); closes inside the zone keep the side.
+// HOLD ▲ : side = above, this bar's low dips to the top (low <= top * (1 + tol)), close back at/above the
+//          top and green  → retest from above held.   (hold-2 = the next close also >= top)
+// REJECT▼: side = below, this bar's high pokes up to the bottom (high >= bottom * (1 - tol)), close
+//          at/below the bottom and red → retest from below rejected.
+// tol    : `touchTol` % of the level — AMD 2026-04-07 missed the 215.00 top by 0.38 (0.18 %), so the
+//          default 0.5 % counts it as a touch.
+// FLIP ⇅ : the side changing (above↔below, also via bars inside) does NOT retire the zone (user, AMD 2026-04-07: price went
 //          back inside and later retested from the other side) — it is marked ⇅ and the hold/reject
 //          "first mark" flags reset, so the next test from the NEW side is marked again. Only age
 //          (`zoneLife`) retires a zone.
@@ -26,6 +29,7 @@ volK      = input.float(1.0, "Volume BB stdev mult (app: 1.0)",    minval=0.1, s
 zoneLife  = input.int(90,  "Zone life (bars)",                      minval=5,  maxval=500)
 maxZones  = input.int(12,  "Max live zones",                        minval=1,  maxval=60)
 showWick  = input.bool(false, "Also outline the wick range (the app's VB lines)")
+touchTol  = input.float(0.5, "Touch tolerance (% of the level)",   minval=0.0, maxval=5.0, step=0.1)
 needHold2 = input.bool(false, "HOLD needs a 2nd close above the top (confirmation)")
 onlyFresh = input.bool(true,  "Mark only the FIRST hold / reject per zone side (resets on ⇅ flip)")
 showFlip  = input.bool(true,  "Mark ⇅ when a close crosses to the other side of the zone")
@@ -52,6 +56,7 @@ type Zone
     bool  rejected
     bool  dead
     bool  prevHold1   // hold-1 condition on the previous bar (history refs are not allowed inside the loop)
+    int   side        // +1 last outside close was ABOVE the zone, -1 BELOW, 0 unknown
 
 var Zone[] zones = array.new<Zone>()
 
@@ -62,7 +67,7 @@ if isVB and bar_index > volLen
                  border_style=line.style_dashed, bgcolor=fill, extend=extend.none)
     wk = showWick ? box.new(bar_index, high, bar_index + 1, low, border_color=color.new(color.red, 40),
                             bgcolor=color.new(color.red, 95), border_style=line.style_solid) : box(na)
-    array.unshift(zones, Zone.new(bx, wk, bodyHi, bodyLo, bar_index, close >= open, false, false, false, false))
+    array.unshift(zones, Zone.new(bx, wk, bodyHi, bodyLo, bar_index, close >= open, false, false, false, false, 0))
     if array.size(zones) > maxZones
         old = array.pop(zones)
         box.delete(old.b)
@@ -82,27 +87,18 @@ if array.size(zones) > 0
         if not na(z.w)
             box.set_right(z.w, bar_index)
         age = bar_index - z.born
-        // FLIP / retire: a close through the far side, or old age
-        prevAbove = close[1] > z.top
-        prevBelow = close[1] < z.bot
-        flipped = (prevAbove and close < z.bot) or (prevBelow and close > z.top)
+        // side BEFORE this bar, then retire on age
+        sideBefore = z.side
+        newSide = close > z.top ? 1 : close < z.bot ? -1 : sideBefore
         if age > zoneLife
             z.dead := true
             box.set_border_color(z.b, color.new(color.gray, 50))
             box.set_bgcolor(z.b, color.new(color.gray, 90))
             continue
-        if flipped
-            // the zone changed sides: keep it alive, reset the first-mark flags, mark the crossing
-            z.held := false
-            z.rejected := false
-            z.prevHold1 := false
-            if showFlip
-                label.new(bar_index, close > z.top ? z.bot : z.top, "⇅", style=close > z.top ? label.style_label_up : label.style_label_down,
-                          color=color.new(color.gray, 40), textcolor=color.white, size=size.tiny,
-                          tooltip="close crossed to the " + (close > z.top ? "UPPER" : "LOWER") + " side of the VBb zone " + str.tostring(z.bot, format.mintick) + "–" + str.tostring(z.top, format.mintick))
-            continue
-        // HOLD — retest from above
-        hold1 = prevAbove and low <= z.top and close >= z.top and close > open
+        tolUp = z.top * (1 + touchTol / 100)
+        tolDn = z.bot * (1 - touchTol / 100)
+        // HOLD — retest from above (side was above, low reached the top, close held above it, green)
+        hold1 = sideBefore == 1 and low <= tolUp and close >= z.top and close > open
         hold2 = needHold2 ? (z.prevHold1 and close >= z.top) : hold1
         z.prevHold1 := hold1
         if hold2 and (not onlyFresh or not z.held)
@@ -110,13 +106,23 @@ if array.size(zones) > 0
             holdNow := true
             label.new(bar_index, low, "▲ hold", style=label.style_label_up, color=color.new(color.teal, 20),
                       textcolor=color.white, size=size.tiny, tooltip="retest from ABOVE held the VBb top " + str.tostring(z.top, format.mintick) + (z.bullBar ? " (green VB bar)" : " (red VB bar)"))
-        // REJECT — retest from below
-        rej = prevBelow and high >= z.bot and close <= z.bot and close < open
+        // REJECT — retest from below (side was below, high reached the bottom, close stayed below it, red)
+        rej = sideBefore == -1 and high >= tolDn and close <= z.bot and close < open
         if rej and (not onlyFresh or not z.rejected)
             z.rejected := true
             rejectNow := true
             label.new(bar_index, high, "▼ reject", style=label.style_label_down, color=color.new(color.maroon, 20),
                       textcolor=color.white, size=size.tiny, tooltip="retest from BELOW rejected at the VBb bottom " + str.tostring(z.bot, format.mintick) + (z.bullBar ? " (green VB bar)" : " (red VB bar)"))
+        // FLIP — the side changed (above↔below): keep the zone, reset the first-mark flags, mark ⇅
+        if sideBefore != 0 and newSide != 0 and newSide != sideBefore
+            z.held := false
+            z.rejected := false
+            z.prevHold1 := false
+            if showFlip
+                label.new(bar_index, newSide == 1 ? z.bot : z.top, "⇅", style=newSide == 1 ? label.style_label_up : label.style_label_down,
+                          color=color.new(color.gray, 40), textcolor=color.white, size=size.tiny,
+                          tooltip="close moved to the " + (newSide == 1 ? "UPPER" : "LOWER") + " side of the VBb zone " + str.tostring(z.bot, format.mintick) + "–" + str.tostring(z.top, format.mintick))
+        z.side := newSide
 
 // ── VB bar marker + alerts ────────────────────────────────────────────────────────────────────────
 plotshape(isVB and bar_index > volLen, title="VB bar", style=shape.diamond, location=location.belowbar, color=color.new(color.orange, 0), size=size.tiny)
