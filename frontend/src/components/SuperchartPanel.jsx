@@ -3108,7 +3108,8 @@ export default function SuperchartPanel({
                           title="📶 TC — the Webull / Trading Central Technical Signals panel rebuilt from OHLC with Trading Central's own definitions (texts in research_out/webull_tc). Green = bullish, red = bearish; classic patterns carry qN = how many of TC's Criteria-that-Support are met. INDICATORS: MACD · MOM(10) · CCI±100 (CCIx = end of trend) · STO fast / SST slow (3 crossovers in 5 bars) · WPR · RSI 30/70 exit · KST short / MKST medium · MA21/50/200 cross (MA✓ = confirmed) · DMA 50×200 · DMA21 21×50 · TMA 4/9/18 · BB >2SD close · GAP. CANDLES: 2BR two-bar reversal · KRB key reversal · ISL island · EXH exhaustion · HAM hammer · SS shooting star · IHM inverted hammer · HGM hanging man · GRV gravestone · IB inside · OB outside · ENG engulfing. CLASSIC: DBT/DTP double · TBT/TTP triple · HSB/HST head&shoulders · ACT/DCT asc/desc triangle · SCT symmetrical · BTW/TTW bottom/top triangle-wedge · CWB/CWS continuation wedge · RBT/RTP rounded · UBO/DBO breakout · MGB/MGT megaphone · DMB/DMT diamond · CDM continuation diamond · FLG flag · PNT pennant. Descriptive mirror: TC_EVENTS_V1 found no edge in the indicator events, their count, or in waiting for them (−2.4 pp after an ⚖️≥4 bottom)">📶</td>
                       {bars.map((b, i) => {
                         const bl = b.tc_bull ?? [], br = b.tc_bear ?? []
-                        const show = (arr, n) => arr.length > n ? arr.slice(0, n).join(' ') + ` +${arr.length - n}` : arr.join(' ')
+                        // every token shown, wrapping inside the cell (user 2026-10-22: "+N"-is magivrad yvela signali chandes)
+                        const show = (arr) => arr.join(' ')
                         return (
                           <td key={i} className="px-0 py-0.5 text-center border-r border-white/[0.05] font-mono leading-tight"
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 9 }}
@@ -3129,7 +3130,8 @@ export default function SuperchartPanel({
                           title="📶 TC·W — WEEKLY Webull / Trading Central events: the same indicator, candlestick and classic-pattern definitions as the 📶 TC row, computed on weekly bars and stamped on the week's last trading day (Webull's 'Weekly' entries). The current, unfinished week is not shown.">📶W</td>
                       {bars.map((b, i) => {
                         const bl = b.tc_bull_w ?? [], br = b.tc_bear_w ?? []
-                        const show = (arr, n) => arr.length > n ? arr.slice(0, n).join(' ') + ` +${arr.length - n}` : arr.join(' ')
+                        // every token shown, wrapping inside the cell (user 2026-10-22: "+N"-is magivrad yvela signali chandes)
+                        const show = (arr) => arr.join(' ')
                         return (
                           <td key={i} className="px-0 py-0.5 text-center border-r border-white/[0.05] font-mono leading-tight"
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 9 }}
