@@ -145,7 +145,7 @@ HEADERS = [
     'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
     'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
     # ⚖️ EVIDENCE count (BOTTOM_EVIDENCE_V1, 2026-10-13) + DU/PU/PUP/PUU/DUU/DUP (pd_seq, 2026-10-14)
-    'EV_N','EV_AX','PD_BULL','PD_BEAR','VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT',
+    'EV_N','EV_AX','PD_BULL','PD_BEAR','VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT','TC_BULL','TC_BEAR',
     # Delta extras
     'SIG_FLP_UP','SIG_ORG_UP','SIG_DD_UP_RED','SIG_D_UP_RED',
     'SIG_D_DN_GREEN','SIG_DD_DN_GREEN',
@@ -407,6 +407,7 @@ def bar_to_row(ticker: str, b: dict) -> list:
         b.get("turn_pct", ""), b.get("turn_base", ""), b.get("turn_x", ""), b.get("turn_plus", ""), b.get("turn_plus_x", ""),
         b.get("ev_n", ""), b.get("ev_ax", ""), " ".join(b.get("pd_bull") or []), " ".join(b.get("pd_bear") or []),
         b.get("vbz_state", ""), b.get("vbz_flip", ""), b.get("vbz_top", ""), b.get("vbz_bot", ""),
+        " ".join(b.get("tc_bull") or []), " ".join(b.get("tc_bear") or []),
         # Delta extras
         _s(b, "sig_flp_up"),    _s(b, "sig_org_up"),
         _s(b, "sig_dd_up_red"), _s(b, "sig_d_up_red"),

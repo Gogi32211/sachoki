@@ -1,0 +1,332 @@
+"""📶 TC — Webull / Trading Central "Technical Signals", reconstructed from OHLC (DESCRIPTIVE layer, 2026-10-22).
+
+User: "webullidan yvela signali ra parametrebitac iq aris camoigo da analogiurebi avawyot — calke webull
+signalebis zoli — da mere shevisvavlot korelacia an divergencia chvens signalebtan". Webull has no API for the
+Trading Central panel; the events are rebuilt here from Trading Central's published definitions (same
+parameters the panel shows). Everything is point-in-time: an event is stamped on the bar where its condition
+becomes true (crosses need the previous bar only; the island / key-reversal / two-bar patterns need the
+bars already closed).
+
+TC_EVENTS_V1 (sealed, k=26, 2026-10-22): 0/24 events carry an edge alone, the count ladder is flat, the OOS
+model adds −0.002 AUC, and waiting for a TC cluster after an ⚖️≥4 bottom costs −2.4/−3.4 pp. This layer
+is a MIRROR of the Webull panel for co-occurrence / divergence study — never a score, edge or veto input.
+
+Groups (bull / bear codes):
+  TECHNICAL INDICATOR
+    MACD↑/↓   MACD(12,26,9) line crosses its signal line
+    MOM↑/↓    Momentum(12) = close − close[12] crosses 0
+    CCI↑/↓    CCI(20) crosses up through −100 or +100 (↑) / down through +100 or −100 (↓)
+    STO↑/↓    Fast Stochastic(14,3): %K crosses %D with %K < 20 / > 80
+    WPR↑/↓    Williams %R(14) crosses −50 after ≤ −80 (↑) / ≥ −20 (↓) within 14 bars
+    RSI↑/↓    RSI(14) rises back above 30 (↑) / falls back below 70 (↓) — TC's oversold/overbought exit
+    KST↑/↓    Short-term KST (ROC 10/15/20/30, SMA 10/10/10/15, weights 1-4) crosses its 9-SMA signal
+    MA21/50/200↑/↓  close crosses the SMA (TC "Price Crosses Moving Average")
+    DMA↑/↓    Double MA crossover: SMA50 crosses SMA200
+    TMA↑/↓    Triple MA crossover: SMA4 > SMA9 > SMA18 becomes true (↑) / SMA4 < SMA9 < SMA18 (↓)
+    BB↑/↓     close re-enters the Bollinger(20,2) band from below (↑) / from above (↓)
+    GAP↑/↓    gap up (low > high[1]) / gap down (high < low[1])
+  CANDLESTICK
+    2BR↑/↓    Two-Bar Reversal: bar1 closes near its low after a decline, bar2 opens near bar1 low and closes near its high (↑); mirror (↓)
+    KRB↑/↓    Key Reversal Bar: new 20-bar low and close above the prior close (↑) / new 20-bar high and close below (↓)
+    ISL↑/↓    Island Bottom (gap down, ≥1 bar, gap up leaving the island) / Island Top
+    EXH↑/↓    Exhaustion Bar: after ≥ 5 bars down, a wide-range (≥ 1.5 ATR) bar with volume ≥ 1.5× avg20 that closes in its upper third (↑) / mirror
+    HAM↑ / SS↓  Hammer: lower shadow ≥ 2× body, upper ≤ 0.2× range, after a decline / Shooting Star: mirror after an advance
+    IB↑/↓     Inside Bar after a decline (bullish) / after an advance (bearish)
+    OB↑/↓     Outside Bar closing up (↑) / down (↓)
+    ENG↑/↓    Engulfing Line: body engulfs the prior opposite-colour body
+    DOJI      Doji (body ≤ 10 % of range); DJG = Gravestone (long upper shadow), DJD = Dragonfly (long lower)
+  CLASSIC PATTERN
+    DBT / DTP Double Bottom / Double Top: two confirmed 5-5 pivot lows (highs) within 2 % of each other, 10–60 bars apart, confirmed by a close above (below) the middle swing high (low)
+"""
+from __future__ import annotations
+import numpy as np
+from numba import njit
+
+NEED = 220  # bars of warm-up for SMA200 / KST
+
+
+@njit(cache=True)
+def _run(o, h, l, c, v, bull, bear, ex):
+    """bull/bear: int32 bitmasks per bar; ex: extra codes (DOJI family / double top-bottom) bitmask."""
+    n = len(c)
+    if n < 60:
+        return
+    ema12 = c[0]; ema26 = c[0]; sig = 0.0
+    g = 0.0; ls_ = 0.0
+    rsi = np.full(n, np.nan); macdh = np.full(n, np.nan); mom = np.full(n, np.nan); cci = np.full(n, np.nan)
+    sk = np.full(n, np.nan); sd = np.full(n, np.nan); wpr = np.full(n, np.nan)
+    s4 = np.full(n, np.nan); s9 = np.full(n, np.nan); s18 = np.full(n, np.nan); s21 = np.full(n, np.nan); s50 = np.full(n, np.nan); s200 = np.full(n, np.nan)
+    bbl = np.full(n, np.nan); bbh = np.full(n, np.nan); kst = np.full(n, np.nan); ksts = np.full(n, np.nan)
+    atr = np.full(n, np.nan); vol20 = np.full(n, np.nan)
+    # rolling helpers
+    for t in range(n):
+        ema12 = c[t] * (2 / 13) + ema12 * (11 / 13); ema26 = c[t] * (2 / 27) + ema26 * (25 / 27)
+        m = ema12 - ema26; sig = m if t == 0 else m * 0.2 + sig * 0.8; macdh[t] = m - sig
+        if t >= 12: mom[t] = c[t] - c[t - 12]
+        if t >= 3:
+            s = 0.0
+            for j in range(t - 3, t + 1): s += c[j]
+            s4[t] = s / 4
+        if t >= 8:
+            s = 0.0
+            for j in range(t - 8, t + 1): s += c[j]
+            s9[t] = s / 9
+        if t >= 17:
+            s = 0.0
+            for j in range(t - 17, t + 1): s += c[j]
+            s18[t] = s / 18
+        if t >= 20:
+            s = 0.0
+            for j in range(t - 20, t + 1): s += c[j]
+            s21[t] = s / 21
+        if t >= 49:
+            s = 0.0
+            for j in range(t - 49, t + 1): s += c[j]
+            s50[t] = s / 50
+        if t >= 199:
+            s = 0.0
+            for j in range(t - 199, t + 1): s += c[j]
+            s200[t] = s / 200
+        if t >= 19:
+            tp = 0.0
+            for j in range(t - 19, t + 1): tp += (h[j] + l[j] + c[j]) / 3
+            mtp = tp / 20; md = 0.0
+            for j in range(t - 19, t + 1): md += abs((h[j] + l[j] + c[j]) / 3 - mtp)
+            md /= 20; cci[t] = ((h[t] + l[t] + c[t]) / 3 - mtp) / (0.015 * md) if md > 0 else 0.0
+            sm = 0.0
+            for j in range(t - 19, t + 1): sm += c[j]
+            sm /= 20; ss = 0.0
+            for j in range(t - 19, t + 1): ss += (c[j] - sm) ** 2
+            sdv = (ss / 20) ** 0.5; bbl[t] = sm - 2 * sdv; bbh[t] = sm + 2 * sdv
+            vs = 0.0
+            for j in range(t - 19, t + 1): vs += v[j]
+            vol20[t] = vs / 20
+        if t >= 13:
+            hh = h[t]; ll = l[t]
+            for j in range(t - 13, t + 1):
+                if h[j] > hh: hh = h[j]
+                if l[j] < ll: ll = l[j]
+            rng = hh - ll
+            sk[t] = 100 * (c[t] - ll) / rng if rng > 0 else 50.0
+            wpr[t] = -100 * (hh - c[t]) / rng if rng > 0 else -50.0
+            if t >= 15: sd[t] = (sk[t] + sk[t - 1] + sk[t - 2]) / 3
+        if t == 14:
+            g = 0.0; ls_ = 0.0
+            for j in range(1, 15):
+                d = c[j] - c[j - 1]
+                if d > 0: g += d
+                else: ls_ -= d
+            g /= 14; ls_ /= 14; rsi[t] = 100 - 100 / (1 + g / ls_) if ls_ > 0 else 100.0
+        elif t > 14:
+            d = c[t] - c[t - 1]
+            g = (g * 13 + (d if d > 0 else 0.0)) / 14; ls_ = (ls_ * 13 + (-d if d < 0 else 0.0)) / 14
+            rsi[t] = 100 - 100 / (1 + g / ls_) if ls_ > 0 else 100.0
+        # ATR14 (simple TR mean)
+        if t >= 14:
+            s = 0.0
+            for j in range(t - 13, t + 1):
+                tr = max(h[j] - l[j], abs(h[j] - c[j - 1]), abs(l[j] - c[j - 1])); s += tr
+            atr[t] = s / 14
+    # KST: ROC(10) sma10 *1 + ROC(15) sma10 *2 + ROC(20) sma10 *3 + ROC(30) sma15 *4 ; signal sma9
+    for t in range(45, n):
+        tot = 0.0
+        for (rl, sl, w) in ((10, 10, 1.0), (15, 10, 2.0), (20, 10, 3.0), (30, 15, 4.0)):
+            s = 0.0
+            for j in range(t - sl + 1, t + 1): s += (c[j] / c[j - rl] - 1) * 100
+            tot += w * s / sl
+        kst[t] = tot
+    for t in range(54, n):
+        s = 0.0
+        for j in range(t - 8, t + 1): s += kst[j]
+        ksts[t] = s / 9
+    # pivots for double top / bottom (5-5, confirmed at t+5)
+    for t in range(1, n):
+        b = 0; r = 0; e = 0
+        def_ = 0
+        # ---- technical indicator crosses ----
+        if macdh[t] == macdh[t] and macdh[t - 1] == macdh[t - 1]:
+            if macdh[t] > 0 and macdh[t - 1] <= 0: b |= 1 << 0
+            if macdh[t] < 0 and macdh[t - 1] >= 0: r |= 1 << 0
+        if mom[t] == mom[t] and mom[t - 1] == mom[t - 1]:
+            if mom[t] > 0 and mom[t - 1] <= 0: b |= 1 << 1
+            if mom[t] < 0 and mom[t - 1] >= 0: r |= 1 << 1
+        if cci[t] == cci[t] and cci[t - 1] == cci[t - 1]:
+            # TC: either ±100 line crossed upward = bullish (CRL 10-20 fired with CCI 334), downward = bearish
+            if (cci[t] > -100 and cci[t - 1] <= -100) or (cci[t] > 100 and cci[t - 1] <= 100): b |= 1 << 2
+            if (cci[t] < 100 and cci[t - 1] >= 100) or (cci[t] < -100 and cci[t - 1] >= -100): r |= 1 << 2
+        if sd[t] == sd[t] and sd[t - 1] == sd[t - 1]:
+            if sk[t] > sd[t] and sk[t - 1] <= sd[t - 1] and sk[t] < 20: b |= 1 << 3
+            if sk[t] < sd[t] and sk[t - 1] >= sd[t - 1] and sk[t] > 80: r |= 1 << 3
+        if wpr[t] == wpr[t] and wpr[t - 1] == wpr[t - 1] and t >= 14:
+            mn = 0.0; mx = -100.0
+            for j in range(t - 13, t + 1):
+                if wpr[j] < mn: mn = wpr[j]
+                if wpr[j] > mx: mx = wpr[j]
+            if wpr[t] > -50 and wpr[t - 1] <= -50 and mn <= -80: b |= 1 << 4
+            if wpr[t] < -50 and wpr[t - 1] >= -50 and mx >= -20: r |= 1 << 4
+        if rsi[t] == rsi[t] and rsi[t - 1] == rsi[t - 1]:
+            # TC RSI event = leaving the oversold / overbought zone (RGTI 10-21 fired at RSI 33 rising from 28)
+            if rsi[t] > 30 and rsi[t - 1] <= 30: b |= 1 << 5
+            if rsi[t] < 70 and rsi[t - 1] >= 70: r |= 1 << 5
+        if ksts[t] == ksts[t] and ksts[t - 1] == ksts[t - 1]:
+            if kst[t] > ksts[t] and kst[t - 1] <= ksts[t - 1]: b |= 1 << 6
+            if kst[t] < ksts[t] and kst[t - 1] >= ksts[t - 1]: r |= 1 << 6
+        for (arr, bit) in ((s21, 7), (s50, 8), (s200, 9)):
+            if arr[t] == arr[t] and arr[t - 1] == arr[t - 1]:
+                if c[t] > arr[t] and c[t - 1] <= arr[t - 1]: b |= 1 << bit
+                if c[t] < arr[t] and c[t - 1] >= arr[t - 1]: r |= 1 << bit
+        if s200[t] == s200[t] and s200[t - 1] == s200[t - 1]:
+            if s50[t] > s200[t] and s50[t - 1] <= s200[t - 1]: b |= 1 << 10
+            if s50[t] < s200[t] and s50[t - 1] >= s200[t - 1]: r |= 1 << 10
+        if s18[t] == s18[t] and s18[t - 1] == s18[t - 1]:
+            up = s4[t] > s9[t] and s9[t] > s18[t]; upp = s4[t - 1] > s9[t - 1] and s9[t - 1] > s18[t - 1]
+            dn = s4[t] < s9[t] and s9[t] < s18[t]; dnp = s4[t - 1] < s9[t - 1] and s9[t - 1] < s18[t - 1]
+            if up and not upp: b |= 1 << 11
+            if dn and not dnp: r |= 1 << 11
+        if bbl[t] == bbl[t] and bbl[t - 1] == bbl[t - 1]:
+            if c[t] > bbl[t] and c[t - 1] <= bbl[t - 1]: b |= 1 << 12
+            if c[t] < bbh[t] and c[t - 1] >= bbh[t - 1]: r |= 1 << 12
+        if l[t] > h[t - 1]: b |= 1 << 13
+        if h[t] < l[t - 1]: r |= 1 << 13
+        # ---- candlesticks ----
+        rng_t = h[t] - l[t]; body = abs(c[t] - o[t]); up_sh = h[t] - max(o[t], c[t]); lo_sh = min(o[t], c[t]) - l[t]
+        decl = t >= 5 and c[t - 1] < c[t - 5]; adv = t >= 5 and c[t - 1] > c[t - 5]
+        rng_p = h[t - 1] - l[t - 1]
+        # two-bar reversal
+        if rng_p > 0 and rng_t > 0:
+            if decl and (c[t - 1] - l[t - 1]) / rng_p <= 0.25 and abs(o[t] - l[t - 1]) / rng_p <= 0.25 and (c[t] - l[t]) / rng_t >= 0.75 and c[t] > o[t]: b |= 1 << 14
+            if adv and (h[t - 1] - c[t - 1]) / rng_p <= 0.25 and abs(o[t] - h[t - 1]) / rng_p <= 0.25 and (h[t] - c[t]) / rng_t >= 0.75 and c[t] < o[t]: r |= 1 << 14
+        # key reversal bar (20-bar extreme + close beyond prior close)
+        if t >= 20:
+            lo20 = l[t - 1]; hi20 = h[t - 1]
+            for j in range(t - 20, t):
+                if l[j] < lo20: lo20 = l[j]
+                if h[j] > hi20: hi20 = h[j]
+            if l[t] < lo20 and c[t] > c[t - 1]: b |= 1 << 15
+            if h[t] > hi20 and c[t] < c[t - 1]: r |= 1 << 15
+        # island bottom: gap DOWN into the island at t-k (h[t-k] < l[t-k-1]), island bars t-k..t-1 all below both gap edges,
+        # gap UP out of it today (l[t] > h[t-1]); island top = mirror. 1..10 island bars.
+        if t >= 3 and l[t] > h[t - 1]:
+            for k in range(1, 11):
+                if t - k - 1 < 0: break
+                if h[t - k] < l[t - k - 1]:
+                    mx = h[t - k]
+                    for j in range(t - k, t): 
+                        if h[j] > mx: mx = h[j]
+                    if mx < l[t - k - 1] and mx < l[t]: b |= 1 << 16
+                    break
+        if t >= 3 and h[t] < l[t - 1]:
+            for k in range(1, 11):
+                if t - k - 1 < 0: break
+                if l[t - k] > h[t - k - 1]:
+                    mn = l[t - k]
+                    for j in range(t - k, t):
+                        if l[j] < mn: mn = l[j]
+                    if mn > h[t - k - 1] and mn > h[t]: r |= 1 << 16
+                    break
+        # exhaustion bar
+        if atr[t] == atr[t] and vol20[t] == vol20[t] and rng_t > 0 and t >= 6:
+            dn5 = True; up5 = True
+            for j in range(t - 5, t):
+                if c[j] >= c[j - 1]: dn5 = False
+                if c[j] <= c[j - 1]: up5 = False
+            if dn5 and rng_t >= 1.5 * atr[t] and v[t] >= 1.5 * vol20[t] and (c[t] - l[t]) / rng_t >= 0.67: b |= 1 << 17
+            if up5 and rng_t >= 1.5 * atr[t] and v[t] >= 1.5 * vol20[t] and (h[t] - c[t]) / rng_t >= 0.67: r |= 1 << 17
+        # hammer / shooting star
+        if rng_t > 0 and body > 0:
+            if decl and lo_sh >= 2 * body and up_sh <= 0.2 * rng_t: b |= 1 << 18
+            if adv and up_sh >= 2 * body and lo_sh <= 0.2 * rng_t: r |= 1 << 18
+        # inside / outside bar
+        if h[t] < h[t - 1] and l[t] > l[t - 1]:
+            if decl: b |= 1 << 19
+            if adv: r |= 1 << 19
+        if h[t] > h[t - 1] and l[t] < l[t - 1]:
+            if c[t] > o[t]: b |= 1 << 20
+            if c[t] < o[t]: r |= 1 << 20
+        # engulfing
+        if c[t] > o[t] and c[t - 1] < o[t - 1] and c[t] >= o[t - 1] and o[t] <= c[t - 1]: b |= 1 << 21
+        if c[t] < o[t] and c[t - 1] > o[t - 1] and c[t] <= o[t - 1] and o[t] >= c[t - 1]: r |= 1 << 21
+        # doji family (extra)
+        if rng_t > 0 and body <= 0.1 * rng_t:
+            e |= 1
+            if up_sh >= 0.6 * rng_t: e |= 2   # gravestone
+            if lo_sh >= 0.6 * rng_t: e |= 4   # dragonfly
+        bull[t] = b; bear[t] = r; ex[t] = e
+    # double top / bottom via 5-5 pivots, confirmed at t+5; pattern confirmed when close breaks the middle extreme
+    piv_hi = np.zeros(n, np.bool_); piv_lo = np.zeros(n, np.bool_)
+    for t in range(5, n - 5):
+        ph = True; pl = True
+        for j in range(t - 5, t + 6):
+            if j != t:
+                if h[j] >= h[t]: ph = False
+                if l[j] <= l[t]: pl = False
+        piv_hi[t] = ph; piv_lo[t] = pl
+    last_lo = -1; prev_lo = -1; last_hi = -1; prev_hi = -1
+    for t in range(10, n):
+        p = t - 5                      # pivot at p becomes known at t
+        if p >= 0 and piv_lo[p]:
+            prev_lo = last_lo; last_lo = p
+        if p >= 0 and piv_hi[p]:
+            prev_hi = last_hi; last_hi = p
+        if prev_lo >= 0 and last_lo >= 0 and 10 <= last_lo - prev_lo <= 60 and abs(l[last_lo] - l[prev_lo]) / l[prev_lo] <= 0.02:
+            mid = h[prev_lo]
+            for j in range(prev_lo, last_lo + 1):
+                if h[j] > mid: mid = h[j]
+            if c[t] > mid and c[t - 1] <= mid: ex[t] |= 8          # double bottom confirmed
+        if prev_hi >= 0 and last_hi >= 0 and 10 <= last_hi - prev_hi <= 60 and abs(h[last_hi] - h[prev_hi]) / h[prev_hi] <= 0.02:
+            mid = l[prev_hi]
+            for j in range(prev_hi, last_hi + 1):
+                if l[j] < mid: mid = l[j]
+            if c[t] < mid and c[t - 1] >= mid: ex[t] |= 16         # double top confirmed
+
+
+BULL_CODES = ["MACD↑", "MOM↑", "CCI↑", "STO↑", "WPR↑", "RSI↑", "KST↑", "MA21↑", "MA50↑", "MA200↑", "DMA↑", "TMA↑", "BB↑", "GAP↑",
+              "2BR↑", "KRB↑", "ISL↑", "EXH↑", "HAM↑", "IB↑", "OB↑", "ENG↑"]
+BEAR_CODES = ["MACD↓", "MOM↓", "CCI↓", "STO↓", "WPR↓", "RSI↓", "KST↓", "MA21↓", "MA50↓", "MA200↓", "DMA↓", "TMA↓", "BB↓", "GAP↓",
+              "2BR↓", "KRB↓", "ISL↓", "EXH↓", "SS↓", "IB↓", "OB↓", "ENG↓"]
+EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD"), (8, "DBT↑"), (16, "DTP↓")]
+GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14]}, **{k: "candle" for k in BULL_CODES[14:] + BEAR_CODES[14:]},
+         "DOJI": "candle", "DJG": "candle", "DJD": "candle", "DBT↑": "classic", "DTP↓": "classic"}
+
+
+def compute(o, h, l, c, v):
+    n = len(c); bull = np.zeros(n, np.int32); bear = np.zeros(n, np.int32); ex = np.zeros(n, np.int32)
+    _run(np.asarray(o, float), np.asarray(h, float), np.asarray(l, float), np.asarray(c, float), np.asarray(v, float), bull, bear, ex)
+    return bull, bear, ex
+
+
+def labels(bull, bear, ex):
+    out_b, out_r = [], []
+    for b, r, e in zip(bull, bear, ex):
+        lb = [code for i, code in enumerate(BULL_CODES) if b & (1 << i)]
+        lr = [code for i, code in enumerate(BEAR_CODES) if r & (1 << i)]
+        for bit, code in EX_CODES:
+            if e & bit:
+                (lb if code.endswith("↑") or code in ("DJD",) else lr if code.endswith("↓") or code == "DJG" else lb).append(code)
+        out_b.append(lb); out_r.append(lr)
+    return out_b, out_r
+
+
+def attach_bars(result: list, ticker: str) -> None:
+    """tc_bull / tc_bear lists per bar dict of api_bar_signals (1d), from the ticker's full history."""
+    import os, duckdb
+    db = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "studio_analytics.duckdb")
+    con = duckdb.connect(db, read_only=True)
+    try:
+        df = con.execute("""WITH r AS (SELECT date, open, high, low, close, volume, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
+            FROM bars WHERE ticker = ?) SELECT date, open, high, low, close, volume FROM r WHERE rn = 1 ORDER BY date""", [ticker.upper()]).fetchdf()
+    finally:
+        con.close()
+    if len(df) < 60:
+        return
+    bull, bear, ex = compute(df.open.to_numpy(), df.high.to_numpy(), df.low.to_numpy(), df.close.to_numpy(), df.volume.to_numpy())
+    lb, lr = labels(bull, bear, ex)
+    m = {str(d)[:10]: (a, b) for d, a, b in zip(df.date, lb, lr)}
+    for bar in result:
+        r = m.get(str(bar.get("date"))[:10])
+        if not r:
+            continue
+        if r[0]:
+            bar["tc_bull"] = r[0]
+        if r[1]:
+            bar["tc_bear"] = r[1]

@@ -6613,6 +6613,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _vbz_attach(result, ticker)
         except Exception:
             log.debug("vbz attach skipped", exc_info=True)
+        # 📶 TC (2026-10-22): Webull / Trading Central technical-signal mirror — descriptive (TC_EVENTS_V1 0/24), backend/tc_events.py
+        try:
+            from tc_events import attach_bars as _tc_attach
+            _tc_attach(result, ticker)
+        except Exception:
+            log.debug("tc attach skipped", exc_info=True)
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result
