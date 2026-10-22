@@ -1,0 +1,24 @@
+{
+  "name": "RS_TURN_SEQ3_V1",
+  "sealed": "2026-10-22",
+  "question": "User (▽△ row: 🔻💪5 → 🔺 → 🔺): is the three-bar sequence — an RS-qualified bottom followed by TWO markup bars — worth anything? Follows RS_TURN_ADJ_V1 (two-bar 🔻💪→🔺: NULL vs plain 🔺; waiting for 🔺 cost ~0.4 pp PIT).",
+  "data": "data/anatomy_signals.parquet (v, rs), 1D bars (universe<>'index', priority dedup); liquid = close*avg_vol_20d >= 3M and close >= 8 at the signal bar. MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "cells": {
+    "SEQ3": "bar t: v[t]='cont', v[t-1]='cont', v[t-2]='rev' with rs[t-2]=true (same ticker, consecutive bars)",
+    "NO_BOTTOM": "bar t: v[t]='cont' with no 'rev' or 'shake' in t-10..t-1",
+    "STOP": "bar t: v[t-1]='cont', v[t-2]='rev' with rs[t-2]=true, and v[t] != 'cont' (the two-bar episode did not get its second 🔺)"
+  },
+  "outcome": "long book exit from the signal bar t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp",
+  "control": "random-phase every-40th liquid bar per ticker; strata date x band x ATR% quintile; adj = ret - control stratum mean (per window)",
+  "test_A": "Δ_A = mean(adj | SEQ3) - mean(adj | NO_BOTTOM), $21-89. Registered direction SEQ3 > NO_BOTTOM. Size-matched placebo: labels shuffled within window across the two cells, 500 times.",
+  "test_B": "Δ_B = mean(adj | SEQ3) - mean(adj | STOP), $21-89 — both entered at open[t+1], fully PIT: at bar t's close you know the bottom and the first 🔺 happened and whether t is a second 🔺. Two-sided. Same placebo.",
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": {
+    "A": "Δ_A > 0 in MINE and VERIFY, placebo p < 0.05 in both, VERIFY CI excludes 0, positive in >= 2 of 3 VERIFY years",
+    "B": "VERIFY CI excludes 0 and placebo p < 0.05 in VERIFY, same sign in MINE, same sign in >= 2 of 3 VERIFY years"
+  },
+  "descriptive": "PIT cost of waiting: all 🔻💪 bars entered at their next open vs SEQ3 entered at open[t+1]; $8-21 and $89+ for both tests; SEQ3 without RS for comparison.",
+  "expectation": "A NULL or negative (two markup bars = extended; strength chase loses). B NULL. Waiting for two 🔺 costs more than the two-bar wait: all-🔻💪 beats SEQ3 by >= 0.6 pp in $21-89.",
+  "builds": "none by default; an A pass → proposal of a Superchart chip for the user to decide."
+}

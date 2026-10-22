@@ -1,0 +1,36 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/rs_turn_seq3_v1/run.py:36: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/rs_turn_seq3_v1/run.py:36: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+[    1s] bars 5515436 eligible 2584796
+[    3s] census (eligible): SEQ3 4054 STOP 6375 SEQ3_noRS 6180 NO_BOTTOM 242774 all 🔻💪 173828
+[    3s] control 64641
+[    4s] scored 415731
+
+===== TEST A · SEQ3 (🔻💪→🔺→🔺) − 🔺 with no bottom in 10 bars (long book exit, pp) =====
+$21-89  | MINE N   964 vs  53402 raw -1.75/-2.93 Δ +0.08 [-1.39,+1.69] placebo p 0.902 sd 0.53 22:+0.44 23:-0.72 | VERIFY N   986 vs  64710 raw +2.51/+2.43 Δ +0.80 [-0.94,+2.44] placebo p 0.292 sd 0.77 24:+0.63 25:+0.35 26:+1.72
+$8-21   | MINE N   148 vs  18444 raw -2.97/-2.28 Δ -1.43 [-5.63,+3.87] placebo p 0.438 sd 1.95 22:-1.12 23:-1.93 | VERIFY N   211 vs  26575 raw +0.36/+2.10 Δ -1.93 [-6.16,+2.57] placebo p 0.356 sd 2.08 24:-0.28 25:+2.09 26:-8.85
+$89+    | MINE N   675 vs  28080 raw -1.43/-2.46 Δ -0.77 [-2.27,+0.71] placebo p 0.142 sd 0.55 22:-1.46 23:-0.29 | VERIFY N   908 vs  42631 raw +0.63/+1.62 Δ -1.12 [-2.93,+0.47] placebo p 0.124 sd 0.71 24:-0.93 25:-2.96 26:+1.45
+
+===== TEST B · SEQ3 − STOP (🔻💪→🔺 then NOT 🔺), both entered at open[t+1], PIT (long book exit, pp) =====
+$21-89  | MINE N   964 vs   1417 raw -1.75/-1.39 Δ -0.07 [-1.73,+1.80] placebo p 0.920 sd 0.67 22:+0.46 23:-0.72 | VERIFY N   986 vs   1667 raw +2.51/+1.34 Δ +1.78 [-0.24,+3.68] placebo p 0.026 sd 0.83 24:+0.79 25:+3.21 26:+1.50
+$8-21   | MINE N   148 vs    225 raw -2.97/-0.74 Δ -2.63 [-7.63,+3.21] placebo p 0.206 sd 2.07 22:-2.01 23:-3.24 | VERIFY N   211 vs    355 raw +0.36/+2.06 Δ -3.10 [-8.41,+2.18] placebo p 0.188 sd 2.42 24:+0.14 25:-0.88 26:-9.93
+$89+    | MINE N   675 vs    951 raw -1.43/+0.35 Δ -0.94 [-2.77,+0.97] placebo p 0.162 sd 0.69 22:-2.92 23:+0.62 | VERIFY N   908 vs   1490 raw +0.63/+0.93 Δ -0.62 [-2.54,+1.19] placebo p 0.434 sd 0.75 24:-1.19 25:-1.26 26:+1.45
+
+===== descriptive · SEQ3 without RS − 🔺 no bottom (long book exit, pp) =====
+$21-89  | MINE N  1351 vs  53402 raw -2.44/-2.93 Δ -0.61 [-1.56,+0.45] placebo p 0.146 sd 0.43 21:+2.66 22:-0.06 23:-2.05 | VERIFY N  1728 vs  64710 raw +0.52/+2.43 Δ -2.17 [-3.28,-1.10] placebo p 0.000 sd 0.56 24:-1.37 25:-3.83 26:-0.87
+$8-21   | MINE N   399 vs  18444 raw -2.84/-2.28 Δ -1.46 [-3.69,+1.04] placebo p 0.264 sd 1.23 21:+0.39 22:-1.28 23:-1.83 | VERIFY N   689 vs  26575 raw +0.38/+2.10 Δ -1.35 [-3.89,+1.61] placebo p 0.270 sd 1.24 24:-0.51 25:-6.43 26:+6.40
+$89+    | MINE N   768 vs  28080 raw -3.26/-2.46 Δ +0.17 [-1.17,+1.44] placebo p 0.740 sd 0.52 21:-0.47 22:-0.01 23:+1.39 | VERIFY N  1031 vs  42631 raw +0.25/+1.62 Δ -1.03 [-2.38,+0.40] placebo p 0.096 sd 0.63 24:+0.37 25:-2.68 26:-0.82
+
+===== descriptive · PIT cost of waiting: all 🔻💪 entered at their next open vs SEQ3 entered after the 2nd 🔺 =====
+$21-89  MINE   all 🔻💪 N  43985 adj +0.49 | SEQ3 N   964 adj +0.20 | waiting costs -0.29
+$21-89  VERIFY all 🔻💪 N  40713 adj +0.86 | SEQ3 N   986 adj +1.45 | waiting costs +0.60
+$8-21   MINE   all 🔻💪 N   8991 adj +0.87 | SEQ3 N   148 adj -0.60 | waiting costs -1.47
+$8-21   VERIFY all 🔻💪 N  11940 adj +1.82 | SEQ3 N   211 adj -0.79 | waiting costs -2.61
+$89+    MINE   all 🔻💪 N  26775 adj +0.32 | SEQ3 N   675 adj -1.39 | waiting costs -1.71
+$89+    VERIFY all 🔻💪 N  33522 adj +0.94 | SEQ3 N   908 adj -0.33 | waiting costs -1.27
+
+===== VERDICT ($21-89, k=2) =====
+A  MINE Δ +0.08 p 0.902 · VERIFY Δ +0.80 [-0.94,+2.44] p 0.292 · yrs>0 3/3 → NULL
+B  MINE Δ -0.07 · VERIFY Δ +1.78 [-0.24,+3.68] p 0.026 · yrs same sign 3/3 → NULL
+[    7s] done
