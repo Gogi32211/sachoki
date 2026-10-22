@@ -266,18 +266,42 @@ def _run(o, h, l, c, v, bull, bear, ex):
         rng_t = h[t] - l[t]; body = abs(c[t] - o[t]); up_sh = h[t] - max(o[t], c[t]); lo_sh = min(o[t], c[t]) - l[t]
         decl = t >= 5 and c[t - 1] < c[t - 5]; adv = t >= 5 and c[t - 1] > c[t - 5]
         rng_p = h[t - 1] - l[t - 1]
-        # two-bar reversal
-        if rng_p > 0 and rng_t > 0:
-            if decl and (c[t - 1] - l[t - 1]) / rng_p <= 0.25 and abs(o[t] - l[t - 1]) / rng_p <= 0.25 and (c[t] - l[t]) / rng_t >= 0.75 and c[t] > o[t]: b |= 1 << 14
-            if adv and (h[t - 1] - c[t - 1]) / rng_p <= 0.25 and abs(o[t] - h[t - 1]) / rng_p <= 0.25 and (h[t] - c[t]) / rng_t >= 0.75 and c[t] < o[t]: r |= 1 << 14
-        # key reversal bar (20-bar extreme + close beyond prior close)
-        if t >= 20:
-            lo20 = l[t - 1]; hi20 = h[t - 1]
-            for j in range(t - 20, t):
-                if l[j] < lo20: lo20 = l[j]
-                if h[j] > hi20: hi20 = h[j]
-            if l[t] < lo20 and c[t] > c[t - 1]: b |= 1 << 15
-            if h[t] > hi20 and c[t] < c[t - 1]: r |= 1 << 15
+        # average range of the 10 bars before t (TC: "wide relative to the previous bars")
+        ar10 = 0.0
+        if t >= 11:
+            for j in range(t - 10, t): ar10 += h[j] - l[j]
+            ar10 /= 10
+        down5 = t >= 7 and c[t - 1] < c[t - 6]; up5_ = t >= 7 and c[t - 1] > c[t - 6]
+        # Two Bar Reversal (TC): after a persistent inbound trend, bar 1 continues it dramatically (opens near one
+        # extreme, closes near the other); bar 2 completely negates it — opens near bar 1's close, closes near bar 1's
+        # open, again with open/close near its extremes. Wide ranges on both bars = more climactic (not required).
+        ar10p = 0.0
+        if t >= 12:
+            for j in range(t - 11, t - 1): ar10p += h[j] - l[j]
+            ar10p /= 10
+        wide2 = ar10p > 0 and rng_p >= 1.25 * ar10p and rng_t >= 1.25 * ar10p
+        if rng_p > 0 and rng_t > 0 and t >= 12 and wide2:
+            if (down5 and c[t - 1] < o[t - 1] and (c[t - 1] - l[t - 1]) / rng_p <= 0.3 and (h[t - 1] - o[t - 1]) / rng_p <= 0.3
+                    and o[t] <= c[t - 1] + 0.3 * rng_p and o[t] >= c[t - 1] - 0.6 * rng_p and c[t] >= o[t - 1] - 0.3 * rng_p and c[t] > o[t]
+                    and (o[t] - l[t]) / rng_t <= 0.3 and (h[t] - c[t]) / rng_t <= 0.3):
+                b |= 1 << 14
+            if (up5_ and c[t - 1] > o[t - 1] and (h[t - 1] - c[t - 1]) / rng_p <= 0.3 and (o[t - 1] - l[t - 1]) / rng_p <= 0.3
+                    and o[t] >= c[t - 1] - 0.3 * rng_p and o[t] <= c[t - 1] + 0.6 * rng_p and c[t] <= o[t - 1] + 0.3 * rng_p and c[t] < o[t]
+                    and (h[t] - o[t]) / rng_t <= 0.3 and (c[t] - l[t]) / rng_t <= 0.3):
+                r |= 1 << 14
+        # Key Reversal Bar (TC): after a prolonged reaction the bar opens strongly in the trend direction, its range is
+        # very wide relative to the preceding bars, and it closes near or above the previous close (mirror in uptrends).
+        if t >= 11 and ar10 > 0 and rng_t > 0:
+            lo10 = l[t - 1]; hi10 = h[t - 1]
+            for j in range(t - 10, t):
+                if l[j] < lo10: lo10 = l[j]
+                if h[j] > hi10: hi10 = h[j]
+            if (c[t - 1] < c[t - 11] and o[t] < l[t - 1] - 0.5 * ar10 and l[t] < lo10 and rng_t >= 1.5 * ar10
+                    and c[t] >= c[t - 1] - 0.1 * rng_t and vol20[t] == vol20[t] and v[t] >= 1.5 * vol20[t]):
+                b |= 1 << 15
+            if (c[t - 1] > c[t - 11] and o[t] > h[t - 1] + 0.5 * ar10 and h[t] > hi10 and rng_t >= 1.5 * ar10
+                    and c[t] <= c[t - 1] + 0.1 * rng_t and vol20[t] == vol20[t] and v[t] >= 1.5 * vol20[t]):
+                r |= 1 << 15
         # island bottom: gap DOWN into the island at t-k (h[t-k] < l[t-k-1]), island bars t-k..t-1 all below both gap edges,
         # gap UP out of it today (l[t] > h[t-1]); island top = mirror. 1..10 island bars.
         if t >= 3 and l[t] > h[t - 1]:
@@ -287,7 +311,7 @@ def _run(o, h, l, c, v, bull, bear, ex):
                     mx = h[t - k]
                     for j in range(t - k, t): 
                         if h[j] > mx: mx = h[j]
-                    if mx < l[t - k - 1] and mx < l[t]: b |= 1 << 16
+                    if mx < l[t - k - 1] and mx < l[t] and l[t] > l[t - k - 1]: b |= 1 << 16
                     break
         if t >= 3 and h[t] < l[t - 1]:
             for k in range(1, 11):
@@ -296,20 +320,24 @@ def _run(o, h, l, c, v, bull, bear, ex):
                     mn = l[t - k]
                     for j in range(t - k, t):
                         if l[j] < mn: mn = l[j]
-                    if mn > h[t - k - 1] and mn > h[t]: r |= 1 << 16
+                    if mn > h[t - k - 1] and mn > h[t] and h[t] < h[t - k - 1]: r |= 1 << 16
                     break
-        # exhaustion bar
-        if atr[t] == atr[t] and vol20[t] == vol20[t] and rng_t > 0 and t >= 6:
-            dn5 = True; up5 = True
-            for j in range(t - 5, t):
-                if c[j] >= c[j - 1]: dn5 = False
-                if c[j] <= c[j - 1]: up5 = False
-            if dn5 and rng_t >= 1.5 * atr[t] and v[t] >= 1.5 * vol20[t] and (c[t] - l[t]) / rng_t >= 0.67: b |= 1 << 17
-            if up5 and rng_t >= 1.5 * atr[t] and v[t] >= 1.5 * vol20[t] and (h[t] - c[t]) / rng_t >= 0.67: r |= 1 << 17
-        # hammer / shooting star
-        if rng_t > 0 and body > 0:
-            if decl and lo_sh >= 2 * body and up_sh <= 0.2 * rng_t: b |= 1 << 18
-            if adv and up_sh >= 2 * body and lo_sh <= 0.2 * rng_t: r |= 1 << 18
+        # Exhaustion Bar (TC): after a rapid move the bar opens with a large gap in the trend direction, is extremely
+        # wide relative to the previous bars, opens in the lower half (downtrend) and closes above the open in the top
+        # half, and completes with the gap to the left still in place (mirror for the bearish bar). Heavy volume supports.
+        if t >= 11 and ar10 > 0 and rng_t > 0:
+            if (down5 and o[t] < l[t - 1] and h[t] < l[t - 1] and rng_t >= 1.5 * ar10
+                    and (o[t] - l[t]) / rng_t <= 0.5 and c[t] > o[t] and (c[t] - l[t]) / rng_t >= 0.5):
+                b |= 1 << 17
+            if (up5_ and o[t] > h[t - 1] and l[t] > h[t - 1] and rng_t >= 1.5 * ar10
+                    and (h[t] - o[t]) / rng_t <= 0.5 and c[t] < o[t] and (h[t] - c[t]) / rng_t >= 0.5):
+                r |= 1 << 17
+        # Hammer (TC): after a downtrend, a small real body near the TOP of the range (white preferable, black allowed),
+        # a long lower shadow and an upper shadow that is very small or non-existent.
+        # (Shooting Star keeps its mirror rule until its own TC text arrives.)
+        if rng_t > 0:
+            if down5 and body <= 0.35 * rng_t and lo_sh >= 2 * max(body, 1e-9) and up_sh <= 0.1 * rng_t: b |= 1 << 18
+            if up5_ and body > 0 and up_sh >= 2 * body and lo_sh <= 0.2 * rng_t: r |= 1 << 18
         # inside / outside bar
         if h[t] < h[t - 1] and l[t] > l[t - 1]:
             if decl: b |= 1 << 19
