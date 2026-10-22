@@ -115,8 +115,47 @@ _MISS: Dict[str, Any] = {"__miss__": True}
 
 
 # ── SIC code → GICS-like sector ──────────────────────────────────────────────
+# SIC families the original ranges below left unmapped (2026-10-22, sector_map_fill.py): 1,759 of
+# 4,956 tickers had sector "" — REITs, medical devices, construction, wholesale trade, advertising,
+# royalty trusts — so 🏆RS silently fell back to SPY for them. Applied ONLY where the original ranges
+# return "", so no existing mapping changes. Same choices as sector_map_fill.INDUSTRY_TO_SECTOR.
+_SIC_GAP = [
+    ((6798, 6798), "Real Estate"),
+    ((3841, 3845), "Healthcare"), ((3851, 3851), "Healthcare"), ((3821, 3821), "Healthcare"),
+    ((5122, 5122), "Healthcare"),
+    ((8200, 8299), "Consumer Discretionary"), ((8351, 8351), "Consumer Discretionary"),
+    ((7500, 7509), "Consumer Discretionary"), ((1520, 1531), "Consumer Discretionary"),
+    ((3940, 3949), "Consumer Discretionary"), ((3910, 3915), "Consumer Discretionary"),
+    ((3873, 3873), "Consumer Discretionary"), ((3861, 3861), "Consumer Discretionary"),
+    ((5010, 5015), "Consumer Discretionary"), ((5094, 5094), "Consumer Discretionary"),
+    ((5130, 5139), "Consumer Discretionary"),
+    ((5140, 5159), "Consumer Staples"), ((5180, 5182), "Consumer Staples"), ((5190, 5199), "Consumer Staples"),
+    ((3823, 3824), "Technology"), ((3829, 3829), "Technology"), ((5045, 5045), "Technology"),
+    ((5065, 5065), "Technology"),
+    ((7310, 7319), "Communication Services"), ((7331, 7331), "Communication Services"),
+    ((7830, 7841), "Communication Services"),
+    ((6792, 6792), "Energy"), ((6795, 6795), "Energy"), ((2990, 2999), "Energy"), ((5170, 5172), "Energy"),
+    ((5050, 5052), "Materials"), ((5160, 5169), "Materials"),
+    ((6799, 6799), "Financials"),
+    ((7361, 7363), "Industrials"), ((1540, 1799), "Industrials"), ((3822, 3822), "Industrials"),
+    ((7340, 7359), "Industrials"), ((7320, 7330), "Industrials"), ((8111, 8111), "Industrials"),
+    ((3990, 3999), "Industrials"), ((5000, 5099), "Industrials"),
+]
+
+
 def _sic_to_sector(sic: int) -> str:
-    """Map SIC code to a broad sector label."""
+    """Map SIC code to a broad sector label (original ranges first, then the _SIC_GAP fill)."""
+    s = _sic_to_sector_base(sic)
+    if s or not sic:
+        return s
+    for (lo, hi), sec in _SIC_GAP:
+        if lo <= sic <= hi:
+            return sec
+    return ""
+
+
+def _sic_to_sector_base(sic: int) -> str:
+    """Map SIC code to a broad sector label (the original 2026-07 ranges)."""
     if not sic:
         return ""
     # Healthcare
