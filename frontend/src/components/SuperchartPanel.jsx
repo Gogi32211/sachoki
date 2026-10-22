@@ -37,12 +37,24 @@ function AnatRow({ bars, hoursMap }) {
       {bars.map((b, i) => {
         const a = hoursMap[String(b.date).slice(0, 10)]?.anat
         let el = null
-        if (a?.v === 'rev')
+        if (a?.v === 'rev') {
+          // 🏆 sector RS beside 💪 (2026-10-22, ANAT_RS_QUAD_V1, user "ki daamate") — additive. On ▽△ 🔻 bars,
+          // VERIFY 2024-26 (adj book-exit pp): 🏆 only (leader in a weak sector) +1.76 · 💪🏆 +1.17 · neither −0.41 ·
+          // 💪 only (laggard carried by a hot sector) −1.05 = the worst cell, hence ⚠. 2022-23 the split was weak.
+          const sec = a.rs_sec === true, hasSec = typeof a.rs_sec === 'boolean'
+          const bench = a.rs_bench || 'SPY'
+          const quad = !hasSec ? '' : (a.rs && sec) ? 'BOTH — strong vs SPY and vs its sector (VERIFY +1.17 pp)'
+            : sec ? 'LEADER — strong inside its sector while weak vs SPY: the best cell (VERIFY +1.76 pp)'
+            : a.rs ? 'LAGGARD — 💪 comes only from a hot sector, weak inside it: the WORST cell (VERIFY −1.05 pp) ⚠'
+            : 'NONE — weak vs both (VERIFY −0.41 pp)'
+          const secLine = hasSec ? `\n🏆 sector RS vs ${bench}: ${sec ? 'intact' : 'broken'} → ${quad}\n(ANAT_RS_QUAD_V1: LEADER−LAGGARD VERIFY +2.80 pp, 3/3 yrs; 2022-23 only +0.39 — context, not a rule)` : ''
+          const tail = `${sec ? '🏆' : ''}${a.rs && hasSec && !sec ? '⚠' : ''}`
           el = a.rs
             ? <span className="rounded px-1 font-bold" style={{ fontSize: 11, background: '#b45309', color: '#fff7ed', boxShadow: '0 0 0 1px #fbbf24' }}
-                title={`🔻💪 PRECISE bottom — anatomy REVERSAL + RS-intact (close/SPY > EMA200). score ${a.s}/8 (loc ${a.loc}, abs ${a.abs}, rev ${a.rev}). RS is the discriminator that separates a durable bottom from a mid-range absorption pause (🧊 coil-floor logic).`}>🔻💪{a.s}</span>
+                title={`🔻💪 PRECISE bottom — anatomy REVERSAL + RS-intact (close/SPY > EMA200). score ${a.s}/8 (loc ${a.loc}, abs ${a.abs}, rev ${a.rev}). RS is the discriminator that separates a durable bottom from a mid-range absorption pause (🧊 coil-floor logic).${secLine}`}>🔻💪{tail}{a.s}</span>
             : <span className="rounded px-1 font-bold" style={{ fontSize: 11, background: '#7c2d12', color: '#fdba74' }}
-                title={`🔻 STRUCTURAL bottom-anatomy · score ${a.s}/8 (loc ${a.loc}, abs ${a.abs}, rev ${a.rev}). Structure only (~1.37× enriched for real lows) — NO RS gate, so lower precision. 🔻💪 (with RS) = the precise version.`}>🔻{a.s}</span>
+                title={`🔻 STRUCTURAL bottom-anatomy · score ${a.s}/8 (loc ${a.loc}, abs ${a.abs}, rev ${a.rev}). Structure only (~1.37× enriched for real lows) — NO RS gate, so lower precision. 🔻💪 (with RS) = the precise version.${secLine}`}>🔻{tail}{a.s}</span>
+        }
         else if (a?.v === 'shake')
           el = <span className="rounded px-1 font-bold" style={{ fontSize: 11, background: '#4c1d95', color: '#ddd6fe' }}
             title={`🌀 SHAKEOUT / spring — bearish-engulf at a held floor, weak close, but a LATE hi-vol T-reversal at the close (the tell the daily bar hides). The 🔻 detector misses this (low-late/weak-close). Intraday-only signal (base −1.57 → +1H-tell −0.48 vs random −2.52). score ${a.s}`}>🌀{a.s}</span>

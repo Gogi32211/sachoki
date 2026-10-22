@@ -4556,9 +4556,42 @@ def api_day1h(ticker: str, days: int = 45):
                         _rsf[i] = True
         except Exception:
             pass
+        # 🏆 sector RS (2026-10-22, ANAT_RS_QUAD_V1, user "ki daamate"): close / sector ETF above its
+        # EWM-200 — the edges' 🏆RS formula, SPY fallback when the ticker has no sector. Shown beside
+        # 💪 on the ▽△ chip: on ▽△ 🔻 bars VERIFY 2024-26 LEADER (🏆 only) +1.76 · BOTH +1.17 ·
+        # NONE −0.41 · LAGGARD (💪 only) −1.05 pp; 2022-23 the split was weak (+0.39). Display only.
+        _rss = [False] * len(_dd); _rs_bench = "SPY"
+        try:
+            import pandas as _pd2
+            import numpy as np
+            _et = _RS_S2E.get(_rs_sector_map().get(tk, ""), None)
+            _bench = _rs_bench_series()
+            _px_hist = None
+            try:
+                _px_hist = _pd2.read_parquet(os.path.join(os.path.dirname(__file__), "..", "data", "etf_px.parquet"))
+                _px_hist.index = _px_hist.index.astype(str).str[:10]
+            except Exception:
+                pass
+            _col = _et if (_et and ((_px_hist is not None and _et in _px_hist.columns) or _et in _bench)) else "SPY"
+            _ser = _pd2.Series(dtype=float)
+            if _px_hist is not None and _col in _px_hist.columns:
+                _ser = _px_hist[_col].dropna()
+            if _col in _bench:
+                _live = _bench[_col]
+                _ser = _pd2.concat([_ser[~_ser.index.isin(_live.index)], _live]).sort_index()
+            _b = _pd2.Series(_dd).map(_ser).to_numpy(float)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                _ratio = _dc / _b
+            _ema = _pd2.Series(_ratio).ewm(span=200, adjust=False, min_periods=120).mean().to_numpy()
+            _rss = [bool(_ratio[i] > _ema[i]) if (_ema[i] == _ema[i] and _ratio[i] == _ratio[i]) else False
+                    for i in range(len(_dd))]
+            _rs_bench = _col
+        except Exception:
+            pass
         for i in range(len(ddf)):
             if i < 25:
                 dmap[_dd[i]] = {"held": False, "key": False, "rs": bool(_rsf[i]),
+                                "rs_sec": bool(_rss[i]), "rs_bench": _rs_bench,
                                 "up": bool(_dc[i] >= _do[i])}
                 continue
             w_hi = float(_dh[i - 25:i].max()); w_lo = float(_dl[i - 25:i].min())
@@ -4567,7 +4600,8 @@ def api_day1h(ticker: str, days: int = 45):
             key = sum(1 for x in _dl[i - 25:i] if x <= w_lo * 1.01) >= 2
             pos = (_dc[i] - w_lo) / (w_hi - w_lo) if w_hi > w_lo else 0.5   # 0=low 1=high of 25b range
             dmap[_dd[i]] = {"held": bool(held), "key": bool(key), "pos": float(pos),
-                            "rs": bool(_rsf[i]), "up": bool(_dc[i] >= _do[i])}
+                            "rs": bool(_rsf[i]), "rs_sec": bool(_rss[i]), "rs_bench": _rs_bench,
+                            "up": bool(_dc[i] >= _do[i])}
     except Exception:
         dmap = {}
     # ABSORPTION (fine layer) — 15m Z-code count per day.
@@ -4653,7 +4687,8 @@ def api_day1h(ticker: str, days: int = 45):
             "hours": hours,
             "anat": {"v": verdict, "s": a_loc + a_abs + a_rev,
                      "loc": a_loc, "abs": a_abs, "rev": a_rev,
-                     "rs": bool(loc.get("rs", False))},
+                     "rs": bool(loc.get("rs", False)),
+                     "rs_sec": bool(loc.get("rs_sec", False)), "rs_bench": loc.get("rs_bench", "SPY")},
         })
     return {"ticker": tk, "days": out[-int(days):]}
 
