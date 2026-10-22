@@ -1395,6 +1395,32 @@ const ROWS = [
         : 'bg-md-surface-high text-md-on-surface-var font-mono'),
   },
   {
+    // V5 — TC score (user, 2026-10-22: "V4 zolis qvemodan V5 … TC da TC-W signalebis score, dadebitebs
+    // yvels 5 punqti, uaryofitebs −5"). Flat: +5 per bullish token in 📶 TC and 📶 TC·W on this bar,
+    // −5 per bearish one. Weekly tokens count only on the week's stamp bar, exactly where 📶W shows them.
+    // UNMEASURED display score — TC_CONVERGENCE_V1 found no outcome effect from TC agreement (0/4).
+    key: 'v5',
+    label: 'V5',
+    getSigs: (b) => {
+      const n = (b.tc_bull?.length ?? 0) + (b.tc_bull_w?.length ?? 0) + (b.tc_bear?.length ?? 0) + (b.tc_bear_w?.length ?? 0)
+      if (!n) return []
+      const s = 5 * ((b.tc_bull?.length ?? 0) + (b.tc_bull_w?.length ?? 0) - (b.tc_bear?.length ?? 0) - (b.tc_bear_w?.length ?? 0))
+      return [s > 0 ? `+${s}` : String(s)]
+    },
+    sigTitle: (sig, b) => {
+      const f = (a) => (a?.length ? a.join(', ') : '—')
+      return `V5 = ${sig}  (TC score: +5 per bullish, −5 per bearish 📶 TC / 📶 TC·W token on this bar)\n`
+           + `daily  ↑ ${f(b.tc_bull)}\ndaily  ↓ ${f(b.tc_bear)}\nweekly ↑ ${f(b.tc_bull_w)}\nweekly ↓ ${f(b.tc_bear_w)}\n\n`
+           + 'Unmeasured display score: TC_CONVERGENCE_V1 found no outcome effect from TC agreement (0/4).'
+    },
+    chipCls: (sig) => {
+      const v = Number(sig)
+      return v > 0 ? 'bg-green-900 text-green-300 font-mono font-bold'
+           : v < 0 ? 'bg-red-950 text-red-300 font-mono font-bold'
+           : 'bg-md-surface-high text-md-on-surface-var font-mono'
+    },
+  },
+  {
     // TURN·58 — descriptive turn-likelihood gauge (research_out/TURN_SET_V1.md, user "gaakete"
     // 2026-09-27). Only on a 10-bar low. Shown as "n/58": how many of the 58 keys that were
     // enriched at turns in MINE 2021-23 fired in the last 3 bars. Turn likelihood rises with n and
@@ -3238,6 +3264,8 @@ export default function SuperchartPanel({
                   /* V4 — flat baseline score, directly after VOL7 (user, 2026-09-23). 1d only. FIRST
                      PASS / UNMEASURED — see the caveat on barsV4 above and in v4Score.js. */
                   add('v4', 'V4', (tf === '1d' && ROWS.filter(r => r.key === 'v4').map(row => <ChipRow key={row.key} row={row} bars={barsV4} />)))
+                  /* V5 — TC score directly under V4 (user, 2026-10-22): +5 per bullish, −5 per bearish 📶 TC / 📶 TC·W token. 1d only. */
+                  add('v5', 'V5', (tf === '1d' && ROWS.filter(r => r.key === 'v5').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('turn', 'TURN·58', (tf === '1d' && ROWS.filter(r => r.key === 'turn').map(row => <ChipRow key={row.key} row={row} bars={barsTurn} />)))
                   add('rowseq', '⟲ROW', (tf === '1d' && ROWS.filter(r => r.key === 'rowseq').map(row => <ChipRow key={row.key} row={row} bars={barsRowSeq} />)))
                   add('top58', 'TOP·58', (tf === '1d' && ROWS.filter(r => r.key === 'top58').map(row => <ChipRow key={row.key} row={row} bars={barsTop58} />)))
@@ -3604,7 +3632,7 @@ export default function SuperchartPanel({
                      that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                      (2026-09-23) were both added with their own dedicated render line and BOTH
                      were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
-                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v5', 'turn', 'rowseq', 'top58'].includes(r.key)))
                     add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} />)
                   /* ULTRA row — computed per-bar (independent confluence ranking) */
                   /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */
