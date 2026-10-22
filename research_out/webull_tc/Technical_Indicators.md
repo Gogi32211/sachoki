@@ -1,0 +1,14 @@
+# Technical Indicator group — Webull / Trading Central (pasted 2026-10-22), as ported into backend/tc_events.py
+- Momentum: (Close − Close 10 periods ago) / Close; bullish when it rises above 0, bearish when it falls below 0 → MOM↑/↓ (period 10).
+- MACD: EMA12 − EMA26 vs 9-EMA signal; bullish cross above, bearish below → MACD↑/↓.
+- RSI (14, Wilder): bullish when it rises above 30 after an oversold 0-30 condition; bearish when it falls out of the 70-100 zone → RSI↑/↓.
+- Bollinger Bands (20, 2): bullish when the price CLOSES more than 2 SD below the 20-SMA; bearish when more than 2 SD above (over-extension → reversal expectation) → BB↑/↓ on the first such close.
+- Fast Stochastic (%K 14, %D = SMA3): bullish when %K and %D fall below then rise above 20 and %K crosses above %D, the three crossovers within a 5-day period; bearish mirror at 80 → STO↑/↓.
+- Slow Stochastic (%K slow = SMA3 of fast %K, %D slow = SMA3 of slow %K): same rule → SST↑/↓.
+- CCI (20): bullish when CCI rises above +100; end of that bullish trend when it falls below +100; bearish when it falls below −100; end of that bearish trend when it rises above −100 → CCI↑, CCIx↓, CCI↓, CCIx↑.
+- Short-term KST (Pring: ROC 10/15/20/30, SMA 10/10/10/15, weights 1-4, signal SMA 9): crosses above / below its MA → KST↑/↓.
+- Medium-term KST (Pring intermediate, weekly ROC 10/13/15/20, SMA 10/13/15/20, signal 9): TC stamps it on the week's last day; ported on daily bars ×5 (ROC 50/65/75/100, SMA 50/65/75/100, signal 45), stamped on the cross bar → MKST↑/↓.
+- Price Crosses Moving Average (SMA 21 / 50 / 200): event on the cross; TC "confirms" it when the SMA turns in the cross direction within X bars (X = period), else "never confirmed" → MA21/50/200↑/↓ on the cross, MA21/50/200✓↑/↓ on the confirmation bar.
+- Double Moving Average Crossover (SMA 21×50 and 50×200) → DMA21↑/↓, DMA↑/↓.
+- Triple Moving Average Crossover (SMA 4/9/18): "started" when 4 crosses 9, "confirmed" when 9 crosses 18 in the same direction → TMA↑/↓ on the confirmation (9×18 with 4 already beyond 9).
+- Williams %R (14): (HH14 − Close) / (HH14 − LL14) × −100; TC event = cross of −50 after −80 (bull) / −20 (bear) within 14 bars → WPR↑/↓ (unchanged).

@@ -14,16 +14,16 @@ is a MIRROR of the Webull panel for co-occurrence / divergence study — never a
 Groups (bull / bear codes):
   TECHNICAL INDICATOR
     MACD↑/↓   MACD(12,26,9) line crosses its signal line
-    MOM↑/↓    Momentum(12) = close − close[12] crosses 0
-    CCI↑/↓    CCI(20) crosses up through −100 or +100 (↑) / down through +100 or −100 (↓)
-    STO↑/↓    Fast Stochastic(14,3): %K crosses %D with %K < 20 / > 80
+    MOM↑/↓    Momentum(10) = (close − close[10]) / close crosses 0 (TC)
+    CCI↑/↓    CCI(20) rises above +100 (↑) / falls below −100 (↓); CCIx↓ / CCIx↑ = end of that trend (back below +100 / above −100)
+    STO↑/↓    Fast Stochastic(14,3) and SST↑/↓ Slow Stochastic(14,3,3): %K and %D both cross back above 20 and %K crosses above %D, all within 5 bars (mirror at 80) — TC rule
     WPR↑/↓    Williams %R(14) crosses −50 after ≤ −80 (↑) / ≥ −20 (↓) within 14 bars
     RSI↑/↓    RSI(14) rises back above 30 (↑) / falls back below 70 (↓) — TC's oversold/overbought exit
-    KST↑/↓    Short-term KST (ROC 10/15/20/30, SMA 10/10/10/15, weights 1-4) crosses its 9-SMA signal
-    MA21/50/200↑/↓  close crosses the SMA (TC "Price Crosses Moving Average")
-    DMA↑/↓    Double MA crossover: SMA50 crosses SMA200
-    TMA↑/↓    Triple MA crossover: SMA4 > SMA9 > SMA18 becomes true (↑) / SMA4 < SMA9 < SMA18 (↓)
-    BB↑/↓     close re-enters the Bollinger(20,2) band from below (↑) / from above (↓)
+    KST↑/↓    Short-term KST (ROC 10/15/20/30, SMA 10/10/10/15, weights 1-4) crosses its 9-SMA signal; MKST↑/↓ medium-term KST (Pring intermediate, daily ≈ weekly ×5)
+    MA21/50/200↑/↓  close crosses the SMA (TC "Price Crosses Moving Average"); MAx✓ = TC confirmation: the SMA turns in the cross direction within X bars
+    DMA↑/↓    Double MA crossover SMA50 × SMA200; DMA21↑/↓ = SMA21 × SMA50
+    TMA↑/↓    Triple MA crossover: SMA9 crosses SMA18 with SMA4 already beyond SMA9 (TC: started 4×9, confirmed 9×18)
+    BB↑/↓     close moves more than 2 SD below (↑, over-extension → reversal) / above (↓) the 20-SMA (TC)
     GAP↑/↓    gap up (low > high[1]) / gap down (high < low[1])
   CANDLESTICK
     2BR↑/↓    Two-Bar Reversal: bar1 closes near its low after a decline, bar2 opens near bar1 low and closes near its high (↑); mirror (↓)
@@ -62,7 +62,7 @@ def _run(o, h, l, c, v, bull, bear, ex):
     for t in range(n):
         ema12 = c[t] * (2 / 13) + ema12 * (11 / 13); ema26 = c[t] * (2 / 27) + ema26 * (25 / 27)
         m = ema12 - ema26; sig = m if t == 0 else m * 0.2 + sig * 0.8; macdh[t] = m - sig
-        if t >= 12: mom[t] = c[t] - c[t - 12]
+        if t >= 10: mom[t] = (c[t] - c[t - 10]) / c[t]
         if t >= 3:
             s = 0.0
             for j in range(t - 3, t + 1): s += c[j]
@@ -139,6 +139,53 @@ def _run(o, h, l, c, v, bull, bear, ex):
         s = 0.0
         for j in range(t - 8, t + 1): s += kst[j]
         ksts[t] = s / 9
+    # Medium-term KST (Pring's intermediate weekly KST: ROC 10/13/15/20 smoothed 10/13/15/20, signal 9 weeks),
+    # on daily bars ×5 (ROC 50/65/75/100, SMA 50/65/75/100, signal 45). TC stamps it at week-end; we stamp the cross bar.
+    mkst = np.full(n, np.nan); mksts = np.full(n, np.nan)
+    rocs = np.full((4, n), np.nan)
+    RL = (50, 65, 75, 100)
+    for i in range(4):
+        for t in range(RL[i], n): rocs[i, t] = (c[t] / c[t - RL[i]] - 1) * 100
+    for t in range(200, n):
+        tot = 0.0
+        for i in range(4):
+            sl = RL[i]; s = 0.0
+            for j in range(t - sl + 1, t + 1): s += rocs[i, j]
+            tot += (i + 1) * s / sl
+        mkst[t] = tot
+    for t in range(245, n):
+        s = 0.0
+        for j in range(t - 44, t + 1): s += mkst[j]
+        mksts[t] = s / 45
+    # Slow stochastic: %K slow = SMA3(%K fast), %D slow = SMA3(%K slow)
+    ssk = np.full(n, np.nan); ssd = np.full(n, np.nan)
+    for t in range(15, n): ssk[t] = (sk[t] + sk[t - 1] + sk[t - 2]) / 3
+    for t in range(17, n): ssd[t] = (ssk[t] + ssk[t - 1] + ssk[t - 2]) / 3
+    # TC stochastic event: %K and %D both cross back above 20 and %K crosses above %D, all three within 5 bars (mirror at 80)
+    stb = np.zeros(n, np.bool_); sts = np.zeros(n, np.bool_); slb = np.zeros(n, np.bool_); sls = np.zeros(n, np.bool_)
+    for pass_ in range(2):
+        K = sk if pass_ == 0 else ssk; D = sd if pass_ == 0 else ssd
+        ku = np.zeros(n, np.bool_); du = np.zeros(n, np.bool_); kdu = np.zeros(n, np.bool_)
+        kd_ = np.zeros(n, np.bool_); dd_ = np.zeros(n, np.bool_); kdd = np.zeros(n, np.bool_)
+        for t in range(1, n):
+            if K[t] == K[t] and K[t - 1] == K[t - 1] and D[t] == D[t] and D[t - 1] == D[t - 1]:
+                ku[t] = K[t] > 20 and K[t - 1] <= 20; du[t] = D[t] > 20 and D[t - 1] <= 20; kdu[t] = K[t] > D[t] and K[t - 1] <= D[t - 1]
+                kd_[t] = K[t] < 80 and K[t - 1] >= 80; dd_[t] = D[t] < 80 and D[t - 1] >= 80; kdd[t] = K[t] < D[t] and K[t - 1] >= D[t - 1]
+        for t in range(6, n):
+            a1 = False; a2 = False; a3 = False; b1 = False; b2 = False; b3 = False
+            p1 = False; p2 = False; p3 = False; q1 = False; q2 = False; q3 = False
+            for j in range(t - 4, t + 1):
+                a1 = a1 or ku[j]; a2 = a2 or du[j]; a3 = a3 or kdu[j]; b1 = b1 or kd_[j]; b2 = b2 or dd_[j]; b3 = b3 or kdd[j]
+            for j in range(t - 5, t):
+                p1 = p1 or ku[j]; p2 = p2 or du[j]; p3 = p3 or kdu[j]; q1 = q1 or kd_[j]; q2 = q2 or dd_[j]; q3 = q3 or kdd[j]
+            bull_now = a1 and a2 and a3 and not (p1 and p2 and p3)
+            bear_now = b1 and b2 and b3 and not (q1 and q2 and q3)
+            if pass_ == 0:
+                stb[t] = bull_now; sts[t] = bear_now
+            else:
+                slb[t] = bull_now; sls[t] = bear_now
+    # Price-crosses-MA confirmation (TC: confirmed when the MA turns in the cross direction within X bars, X = MA period)
+    pend_dir = np.zeros(3, np.int64); pend_until = np.zeros(3, np.int64)
     # pivots for double top / bottom (5-5, confirmed at t+5)
     for t in range(1, n):
         b = 0; r = 0; e = 0
@@ -152,11 +199,21 @@ def _run(o, h, l, c, v, bull, bear, ex):
             if mom[t] < 0 and mom[t - 1] >= 0: r |= 1 << 1
         if cci[t] == cci[t] and cci[t - 1] == cci[t - 1]:
             # TC: either ±100 line crossed upward = bullish (CRL 10-20 fired with CCI 334), downward = bearish
-            if (cci[t] > -100 and cci[t - 1] <= -100) or (cci[t] > 100 and cci[t - 1] <= 100): b |= 1 << 2
-            if (cci[t] < 100 and cci[t - 1] >= 100) or (cci[t] < -100 and cci[t - 1] >= -100): r |= 1 << 2
+            # TC: bullish when CCI rises above +100; end of that bullish trend when it falls back below +100;
+            # bearish when it falls below −100; end of that bearish trend when it rises back above −100.
+            if cci[t] > 100 and cci[t - 1] <= 100: b |= 1 << 2
+            if cci[t] < -100 and cci[t - 1] >= -100: r |= 1 << 2
+            if cci[t] > -100 and cci[t - 1] <= -100: b |= 1 << 23       # CCIx↑ — end of the bearish trend
+            if cci[t] < 100 and cci[t - 1] >= 100: r |= 1 << 23         # CCIx↓ — end of the bullish trend
         if sd[t] == sd[t] and sd[t - 1] == sd[t - 1]:
-            if sk[t] > sd[t] and sk[t - 1] <= sd[t - 1] and sk[t] < 20: b |= 1 << 3
-            if sk[t] < sd[t] and sk[t - 1] >= sd[t - 1] and sk[t] > 80: r |= 1 << 3
+            pass
+        if stb[t]: b |= 1 << 3
+        if sts[t]: r |= 1 << 3
+        if slb[t]: b |= 1 << 22
+        if sls[t]: r |= 1 << 22
+        if mksts[t] == mksts[t] and mksts[t - 1] == mksts[t - 1]:
+            if mkst[t] > mksts[t] and mkst[t - 1] <= mksts[t - 1]: b |= 1 << 24
+            if mkst[t] < mksts[t] and mkst[t - 1] >= mksts[t - 1]: r |= 1 << 24
         if wpr[t] == wpr[t] and wpr[t - 1] == wpr[t - 1] and t >= 14:
             mn = 0.0; mx = -100.0
             for j in range(t - 13, t + 1):
@@ -171,21 +228,38 @@ def _run(o, h, l, c, v, bull, bear, ex):
         if ksts[t] == ksts[t] and ksts[t - 1] == ksts[t - 1]:
             if kst[t] > ksts[t] and kst[t - 1] <= ksts[t - 1]: b |= 1 << 6
             if kst[t] < ksts[t] and kst[t - 1] >= ksts[t - 1]: r |= 1 << 6
-        for (arr, bit) in ((s21, 7), (s50, 8), (s200, 9)):
+        mi = 0
+        for (arr, bit, per) in ((s21, 7, 21), (s50, 8, 50), (s200, 9, 200)):
             if arr[t] == arr[t] and arr[t - 1] == arr[t - 1]:
-                if c[t] > arr[t] and c[t - 1] <= arr[t - 1]: b |= 1 << bit
-                if c[t] < arr[t] and c[t - 1] >= arr[t - 1]: r |= 1 << bit
+                if c[t] > arr[t] and c[t - 1] <= arr[t - 1]:
+                    b |= 1 << bit; pend_dir[mi] = 1; pend_until[mi] = t + per
+                if c[t] < arr[t] and c[t - 1] >= arr[t - 1]:
+                    r |= 1 << bit; pend_dir[mi] = -1; pend_until[mi] = t + per
+                # confirmation: the MA turns in the cross direction within X bars (first such bar)
+                if pend_dir[mi] != 0 and t <= pend_until[mi] and t >= 2 and arr[t - 2] == arr[t - 2]:
+                    slope = arr[t] - arr[t - 1]
+                    if pend_dir[mi] == 1 and slope > 0:
+                        b |= 1 << (25 + mi); pend_dir[mi] = 0
+                    elif pend_dir[mi] == -1 and slope < 0:
+                        r |= 1 << (25 + mi); pend_dir[mi] = 0
+                if t > pend_until[mi]: pend_dir[mi] = 0
+            mi += 1
         if s200[t] == s200[t] and s200[t - 1] == s200[t - 1]:
             if s50[t] > s200[t] and s50[t - 1] <= s200[t - 1]: b |= 1 << 10
             if s50[t] < s200[t] and s50[t - 1] >= s200[t - 1]: r |= 1 << 10
+        if s50[t] == s50[t] and s50[t - 1] == s50[t - 1]:
+            if s21[t] > s50[t] and s21[t - 1] <= s50[t - 1]: b |= 1 << 28     # DMA21↑ (21 × 50, shorter-term)
+            if s21[t] < s50[t] and s21[t - 1] >= s50[t - 1]: r |= 1 << 28
         if s18[t] == s18[t] and s18[t - 1] == s18[t - 1]:
-            up = s4[t] > s9[t] and s9[t] > s18[t]; upp = s4[t - 1] > s9[t - 1] and s9[t - 1] > s18[t - 1]
-            dn = s4[t] < s9[t] and s9[t] < s18[t]; dnp = s4[t - 1] < s9[t - 1] and s9[t - 1] < s18[t - 1]
-            if up and not upp: b |= 1 << 11
-            if dn and not dnp: r |= 1 << 11
+            # TC: started when 4 crosses 9, CONFIRMED when 9 crosses 18 in the same direction (event = confirmation)
+            if s9[t] > s18[t] and s9[t - 1] <= s18[t - 1] and s4[t] > s9[t]: b |= 1 << 11
+            if s9[t] < s18[t] and s9[t - 1] >= s18[t - 1] and s4[t] < s9[t]: r |= 1 << 11
         if bbl[t] == bbl[t] and bbl[t - 1] == bbl[t - 1]:
-            if c[t] > bbl[t] and c[t - 1] <= bbl[t - 1]: b |= 1 << 12
-            if c[t] < bbh[t] and c[t - 1] >= bbh[t - 1]: r |= 1 << 12
+            # TC: bullish when the price CLOSES more than 2 SD below the 20-SMA, bearish when more than 2 SD above
+            # + Farley's over-extension that TC implements: more than 50 % of the bar lies beyond the band
+            rg = h[t] - l[t]
+            if rg > 0 and c[t] < bbl[t] and (bbl[t] - l[t]) / rg > 0.5 and not (c[t - 1] < bbl[t - 1]): b |= 1 << 12
+            if rg > 0 and c[t] > bbh[t] and (h[t] - bbh[t]) / rg > 0.5 and not (c[t - 1] > bbh[t - 1]): r |= 1 << 12
         if l[t] > h[t - 1]: b |= 1 << 13
         if h[t] < l[t - 1]: r |= 1 << 13
         # ---- candlesticks ----
@@ -527,9 +601,11 @@ def _run(o, h, l, c, v, bull, bear, ex):
 
 
 BULL_CODES = ["MACD↑", "MOM↑", "CCI↑", "STO↑", "WPR↑", "RSI↑", "KST↑", "MA21↑", "MA50↑", "MA200↑", "DMA↑", "TMA↑", "BB↑", "GAP↑",
-              "2BR↑", "KRB↑", "ISL↑", "EXH↑", "HAM↑", "IB↑", "OB↑", "ENG↑"]
+              "2BR↑", "KRB↑", "ISL↑", "EXH↑", "HAM↑", "IB↑", "OB↑", "ENG↑",
+              "SST↑", "CCIx↑", "MKST↑", "MA21✓↑", "MA50✓↑", "MA200✓↑", "DMA21↑"]
 BEAR_CODES = ["MACD↓", "MOM↓", "CCI↓", "STO↓", "WPR↓", "RSI↓", "KST↓", "MA21↓", "MA50↓", "MA200↓", "DMA↓", "TMA↓", "BB↓", "GAP↓",
-              "2BR↓", "KRB↓", "ISL↓", "EXH↓", "SS↓", "IB↓", "OB↓", "ENG↓"]
+              "2BR↓", "KRB↓", "ISL↓", "EXH↓", "SS↓", "IB↓", "OB↓", "ENG↓",
+              "SST↓", "CCIx↓", "MKST↓", "MA21✓↓", "MA50✓↓", "MA200✓↓", "DMA21↓"]
 # ══ second pass: Rounded Bottom/Top, Up/Down-side Breakout, Symmetrical Triangle, Megaphone, Continuation Wedge ══
 # ex2 layout: pattern k (0..9) → base bit 4k, quality count (0..4) in bits 4k+1..4k+3. Definitions: research_out/webull_tc/*.md
 EX2_CODES = [("RBT↑", True), ("RTP↓", False), ("UBO↑", True), ("DBO↓", False), ("SCT↑", True), ("SCT↓", False),
@@ -958,7 +1034,7 @@ EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD")]
 # classic patterns with a quality count: (base bit, first quality bit, code, bullish?)
 EX_Q = [(8, 32, "DBT↑", True), (16, 512, "DTP↓", False), (1 << 14, 1 << 15, "TBT↑", True), (1 << 19, 1 << 20, "TTP↓", False),
         (1 << 24, 1 << 25, "HSB↑", True), (1 << 29, 1 << 30, "HST↓", False), (1 << 34, 1 << 35, "ACT↑", True), (1 << 39, 1 << 40, "DCT↓", False)]
-GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14]}, **{k: "candle" for k in BULL_CODES[14:] + BEAR_CODES[14:]},
+GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14] + BULL_CODES[22:] + BEAR_CODES[22:]}, **{k: "candle" for k in BULL_CODES[14:22] + BEAR_CODES[14:22]},
          "DOJI": "candle", "DJG": "candle", "DJD": "candle", **{c: "classic" for _, _, c, _ in EX_Q}, **{c: "classic" for c, _ in EX2_CODES}, **{c: "classic" for c, _ in EX3_CODES}}
 
 
