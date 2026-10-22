@@ -1,0 +1,101 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/base_build_v1/run.py:45: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/base_build_v1/run.py:45: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+[    4s] joined stores
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/base_build_v1/run.py:93: RuntimeWarning: divide by zero encountered in divide
+  A6 = (hh - ll) / ll <= 0.20
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/base_build_v1/run.py:93: RuntimeWarning: invalid value encountered in divide
+  A6 = (hh - ll) / ll <= 0.20
+[    6s] axes built; eligible 1935747
+[    6s] control 48413
+[    8s] scored 1879190
+
+===== axis base rates and single-axis lift (all windows, descriptive) =====
+A1_spring     share  29.1%  | with: adj +0.24 move 21.2%  · without: adj +0.07 move 18.5%
+A2_floor_rs   share  19.6%  | with: adj +0.70 move 19.9%  · without: adj -0.02 move 19.1%
+A3_edge_fam   share  27.9%  | with: adj +0.49 move 19.4%  · without: adj -0.03 move 19.2%
+A4_evidence   share  36.2%  | with: adj +0.60 move 19.3%  · without: adj -0.15 move 19.2%
+A5_absorb     share  81.9%  | with: adj +0.20 move 19.2%  · without: adj -0.26 move 19.5%
+A6_base       share  67.5%  | with: adj +0.11 move 20.5%  · without: adj +0.14 move 16.6%
+A7_rs_now     share  39.8%  | with: adj +0.62 move 19.5%  · without: adj -0.21 move 19.1%
+
+TOP rung = 5+  (VERIFY bars at score>=5: 170774)
+
+===== BASE 0..7 (registered) · A money: adj book-exit pp =====
+$ALL   
+   MINE   1≤:-0.97(n132510) 2:-0.10(n213141) 3:+0.26(n193014) 4:+0.46(n132833) 5+:+0.51(n159629) | top−bottom +1.48 [+0.98,+1.96] ρ +1.00 yrs 21:+4.99 22:+1.19 23:+1.61
+   VERIFY 1≤:-0.85(n135991) 2:+0.08(n283226) 3:+0.14(n275924) 4:+0.41(n182148) 5+:+0.94(n170774) | top−bottom +1.79 [+1.24,+2.36] ρ +1.00 yrs 24:+2.03 25:+2.13 26:+0.97
+$21-89 
+   MINE   1≤:-0.96(n92897) 2:-0.06(n141649) 3:+0.24(n127608) 4:+0.45(n86839) 5+:+0.47(n99895) | top−bottom +1.44 [+0.83,+2.09] ρ +1.00 yrs 21:+6.46 22:+0.87 23:+1.65
+   VERIFY 1≤:-1.20(n94594) 2:-0.01(n176426) 3:+0.24(n167111) 4:+0.57(n110093) 5+:+1.08(n95316) | top−bottom +2.28 [+1.57,+2.99] ρ +1.00 yrs 24:+2.59 25:+2.37 26:+1.64
+$89+   
+   MINE   1≤:-0.97(n39613) 2:-0.17(n71492) 3:+0.29(n65406) 4:+0.49(n45994) 5+:+0.57(n59734) | top−bottom +1.54 [+0.90,+2.24] ρ +1.00 yrs 21:+1.62 22:+1.87 23:+1.63
+   VERIFY 1≤:-0.06(n41397) 2:+0.21(n106800) 3:-0.00(n108813) 4:+0.17(n72055) 5+:+0.75(n75458) | top−bottom +0.82 [+0.08,+1.58] ρ +0.70 yrs 24:+0.89 25:+1.65 26:-0.28
+
+===== BASE 0..7 (registered) · B move: adj P(+4ATR before −2ATR, 20b) pp =====
+$ALL   
+   MINE   1≤:-0.13(n132510) 2:+0.00(n213141) 3:+0.11(n193014) 4:-0.14(n132833) 5+:+0.01(n159629) | top−bottom +0.15 [-1.08,+1.35] ρ +0.20 yrs 21:+5.04 22:+0.25 23:-0.85
+   VERIFY 1≤:-1.09(n135991) 2:+0.02(n283226) 3:+0.05(n275924) 4:+0.00(n182148) 5+:+1.68(n170774) | top−bottom +2.77 [+1.68,+3.80] ρ +0.70 yrs 24:+4.00 25:+3.55 26:-0.32
+$21-89 
+   MINE   1≤:-0.05(n92897) 2:+0.19(n141649) 3:+0.17(n127608) 4:+0.02(n86839) 5+:-0.25(n99895) | top−bottom -0.20 [-1.66,+1.13] ρ -0.40 yrs 21:+5.74 22:-0.26 23:-1.19
+   VERIFY 1≤:-1.39(n94594) 2:+0.35(n176426) 3:+0.18(n167111) 4:-0.06(n110093) 5+:+1.46(n95316) | top−bottom +2.84 [+1.58,+4.10] ρ +0.60 yrs 24:+3.65 25:+3.71 26:+0.12
+$89+   
+   MINE   1≤:-0.34(n39613) 2:-0.36(n71492) 3:-0.01(n65406) 4:-0.46(n45994) 5+:+0.45(n59734) | top−bottom +0.78 [-1.06,+2.50] ρ +0.30 yrs 21:+3.59 22:+1.31 23:-0.02
+   VERIFY 1≤:-0.41(n41397) 2:-0.53(n106800) 3:-0.14(n108813) 4:+0.09(n72055) 5+:+1.97(n75458) | top−bottom +2.38 [+1.05,+3.86] ρ +0.90 yrs 24:+4.36 25:+2.64 26:-1.02
+
+===== BASE without A3 0..6 (descriptive) · A money: adj book-exit pp =====
+$ALL   
+   MINE   1≤:-0.70(n170368) 2:+0.14(n245502) 3:+0.16(n182539) 4:+0.49(n107046) 5+:+0.38(n125672) | top−bottom +1.08 [+0.55,+1.59] ρ +0.90 yrs 22:+0.63 23:+1.52
+   VERIFY 1≤:-0.75(n171057) 2:+0.10(n330532) 3:+0.20(n269714) 4:+0.68(n145376) 5+:+0.93(n131384) | top−bottom +1.68 [+1.10,+2.24] ρ +1.00 yrs 24:+1.92 25:+1.83 26:+1.17
+$21-89 
+   MINE   1≤:-0.70(n122200) 2:+0.19(n166016) 3:+0.12(n119321) 4:+0.57(n66974) 5+:+0.28(n74377) | top−bottom +0.97 [+0.30,+1.65] ρ +0.80 yrs 22:+0.30 23:+1.56
+   VERIFY 1≤:-1.10(n120957) 2:+0.08(n210031) 3:+0.34(n162322) 4:+0.96(n82476) 5+:+1.09(n67754) | top−bottom +2.19 [+1.48,+2.89] ρ +1.00 yrs 24:+2.47 25:+1.93 26:+2.09
+$89+   
+   MINE   1≤:-0.70(n48168) 2:+0.04(n79486) 3:+0.23(n63218) 4:+0.35(n40072) 5+:+0.54(n51295) | top−bottom +1.24 [+0.51,+2.00] ρ +1.00 yrs 22:+1.29 23:+1.64
+   VERIFY 1≤:+0.11(n50100) 2:+0.14(n120501) 3:-0.02(n107392) 4:+0.32(n62900) 5+:+0.76(n63630) | top−bottom +0.64 [-0.09,+1.42] ρ +0.70 yrs 24:+0.75 25:+1.55 26:-0.53
+
+===== BASE without A3 0..6 (descriptive) · B move: adj P(+4ATR before −2ATR, 20b) pp =====
+$ALL   
+   MINE   1≤:-0.25(n170368) 2:+0.18(n245502) 3:-0.13(n182539) 4:+0.10(n107046) 5+:-0.01(n125672) | top−bottom +0.24 [-0.98,+1.37] ρ +0.30 yrs 22:+0.04 23:-0.17
+   VERIFY 1≤:-1.29(n171057) 2:-0.02(n330532) 3:+0.10(n269714) 4:+0.51(n145376) 5+:+2.17(n131384) | top−bottom +3.47 [+2.47,+4.46] ρ +1.00 yrs 24:+4.62 25:+4.27 26:+0.37
+$21-89 
+   MINE   1≤:-0.12(n122200) 2:+0.36(n166016) 3:-0.20(n119321) 4:+0.31(n66974) 5+:-0.29(n74377) | top−bottom -0.17 [-1.56,+1.27] ρ -0.50 yrs 22:-0.57 23:-0.47
+   VERIFY 1≤:-1.65(n120957) 2:+0.37(n210031) 3:+0.22(n162322) 4:+0.41(n82476) 5+:+2.14(n67754) | top−bottom +3.80 [+2.58,+5.13] ρ +0.90 yrs 24:+4.56 25:+4.63 26:+1.13
+$89+   
+   MINE   1≤:-0.56(n48168) 2:-0.21(n79486) 3:-0.02(n63218) 4:-0.24(n40072) 5+:+0.40(n51295) | top−bottom +0.96 [-0.88,+2.67] ρ +0.70 yrs 22:+1.24 23:+0.68
+   VERIFY 1≤:-0.43(n50100) 2:-0.71(n120501) 3:-0.08(n107392) 4:+0.64(n62900) 5+:+2.20(n63630) | top−bottom +2.63 [+1.26,+4.14] ρ +0.90 yrs 24:+4.56 25:+2.91 26:-0.80
+
+===== VERDICT ($21+, k=2) =====
+A money: MINE +1.48 ρ +1.00 · VERIFY +1.79 [+1.24,+2.36] ρ +1.00 · yrs>0 3/3 → PASS
+B move: MINE +0.15 ρ +0.20 · VERIFY +2.77 [+1.68,+3.80] ρ +0.70 · yrs>0 2/3 → PASS
+
+===== AMD 2026-03-02..04-08 — the motivating case (illustration only) =====
+2026-03-02  198.62  BASE 3/7  [·●●●···]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-03  190.95  BASE 3/7  [·●●●···]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-04  202.07  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-05  199.45  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-06  192.43  BASE 4/7  [·●●●·●·]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-09  202.68  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-10  203.23  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-11  204.83  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-12  197.74  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-13  193.39  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-16  196.58  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-17  196.31  BASE 5/7  [·●●●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-18  199.46  BASE 4/7  [·●·●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-19  205.27  BASE 4/7  [·●·●·●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-20  201.33  BASE 5/7  [·●·●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-23  202.68  BASE 5/7  [·●·●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-24  205.37  BASE 6/7  [●●·●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-25  220.27  BASE 6/7  [●●·●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-26  203.77  BASE 6/7  [●●·●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-27  201.99  BASE 7/7  [●●●●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-30  196.04  BASE 7/7  [●●●●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-03-31  203.43  BASE 7/7  [●●●●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-04-01  210.21  BASE 7/7  [●●●●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-04-02  217.50  BASE 6/7  [●●·●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-04-06  220.18  BASE 6/7  [●●·●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-04-07  221.53  BASE 6/7  [●●·●●●●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+2026-04-08  231.82  BASE 5/7  [●●·●●·●]  (A1 spring · A2 floor💪 · A3 edges · A4 ⚖️ · A5 absorb · A6 base · A7 RS)
+[   18s] done

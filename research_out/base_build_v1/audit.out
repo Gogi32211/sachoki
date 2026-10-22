@@ -1,0 +1,18 @@
+
+── MINE
+  ⚖️ EVIDENCE alone ladder (rungs ≤1..5+)  top−bottom: +1.68 [+1.05,+2.31] (top n 136244)
+  RS alone (A7) with − without: +0.44
+  BASE within RS=true : +0.65 [-0.03,+1.31] (top n 135563)
+  BASE within RS=false: +1.79 [+1.19,+2.43] (top n 24066)
+  BASE within ⚖️ 0-1: +7.65 [+2.63,+13.17] (top n 69)
+  BASE within ⚖️ 2-3: +1.66 [+1.13,+2.23] (top n 27908)
+  BASE within ⚖️ 4-9: +0.59 [-0.02,+1.20] (top n 131652)
+
+── VERIFY
+  ⚖️ EVIDENCE alone ladder (rungs ≤1..5+)  top−bottom: +2.19 [+1.16,+3.14] (top n 168477)
+  RS alone (A7) with − without: +1.13
+  BASE within RS=true : +0.28 [-0.54,+1.10] (top n 140865)
+  BASE within RS=false: +1.58 [+0.92,+2.31] (top n 29909)
+  BASE within ⚖️ 0-1: +4.70 [-6.11,+15.43] (top n 22)
+  BASE within ⚖️ 2-3: +1.31 [+0.71,+1.92] (top n 29464)
+  BASE within ⚖️ 4-9: +1.31 [+0.61,+2.04] (top n 141288)

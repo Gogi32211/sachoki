@@ -1,0 +1,31 @@
+{
+  "name": "BASE_BUILD_V1",
+  "sealed": "2026-10-22",
+  "question": "User (AMD 2026-03-09..04-01, before +165%): over 7-10 days, signals ACCUMULATE across layers that together say a move is coming. Measure the whole picture as ONE axes ladder (feedback-whole-picture-method), not by mining combinations.",
+  "data": "1D bars (universe<>'index', priority dedup): phys_e, vol_bucket, OHLC, atr_14, avg_vol_20d; data/anatomy_signals.parquet (v, rs); data/evidence.parquet (ev_n); data/lvx_signals.parquet (tier); data/edge_votes_v1.parquet (conf_n = distinct edge families in trailing 10 bars). Liquid: close >= 21 and close*avg_vol_20d >= 3M at bar t. MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "axes_trailing_10_bars_t-9..t": {
+    "A1_spring": "phys_e in (E2, E2★) on >= 7 of the 10 bars",
+    "A2_floor_rs": "▽△ v in (rev, shake) with rs=true on >= 2 of the 10 bars",
+    "A3_edge_families": "conf_n >= 2 at t (edge_votes_v1)",
+    "A4_evidence": "ev_n >= 4 on >= 6 of the 10 bars",
+    "A5_absorption": "any of the 10 bars has L-VX tier >= 3, OR vol_bucket in (B, VB) with close < open",
+    "A6_base": "(max high - min low) / min low over t-19..t <= 0.20",
+    "A7_rs_now": "▽△ rs=true at t"
+  },
+  "score": "BASE = number of axes true at t (0..7); rungs 0, 1, 2, 3, 4, 5+",
+  "outcomes": {
+    "A_money": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp; adj = ret - control mean (date x band x ATR% quintile; random-phase every-40th liquid bar per ticker)",
+    "B_move": "label = high reaches close[t] + 4*ATR before low reaches close[t] - 2*ATR within 20 bars (same bar both → stop first); adj = label - control mean in the same strata"
+  },
+  "tests": {
+    "A": "VERIFY: mean adj ret of rung 5+ minus rung 0-1 (pooled 0 and 1), CI day-clustered; Spearman rho(rung 0..5+, rung mean adj)",
+    "B": "VERIFY: same on the B label (percentage points of probability)"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": "top-minus-bottom > 0 with VERIFY CI excluding 0, rho > 0.6 (6 rungs), same sign in MINE, top-minus-bottom > 0 in >= 2 of 3 VERIFY years. If rung 5+ has < 300 VERIFY bars, the top rung becomes 4+ (declared now, applied mechanically).",
+  "contamination": "A3 uses conf_n, whose 🎯 Cluster-Bottom ladder was validated on all years (2021-2026-07) in July 2026, so A3 is partly in-sample. Reported: the same ladder WITHOUT A3 (0..6), descriptive. CONF is NOT used (fully in-sample).",
+  "descriptive": "per-axis base rates and single-axis lifts; ladder without A3; bands $21-89 and $89+; per-year rung tables; AMD 2026-03-09..04-08 day-by-day axes (the motivating case — illustration, not evidence).",
+  "expectation": "B rises with the score (energy: CHARGED / V3-A). A rises weakly, carried by A2/A3/A7 (floor, cluster, RS); A1 spring and A6 base add size not direction (4th law). Top rung is rare (5+ maybe ~1 % of bars).",
+  "builds": "none by default; a PASS on A → proposal of a Superchart 'BASE n/7' row for the user to decide."
+}
