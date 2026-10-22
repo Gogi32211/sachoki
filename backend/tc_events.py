@@ -36,7 +36,7 @@ Groups (bull / bear codes):
     ENG↑/↓    Engulfing Line: body engulfs the prior opposite-colour body
     DOJI      Doji (body ≤ 10 % of range); DJG = Gravestone (long upper shadow), DJD = Dragonfly (long lower)
   CLASSIC PATTERN
-    DBT / DTP Double Bottom / Double Top: two confirmed 5-5 pivot lows (highs) within 2 % of each other, 10–60 bars apart, confirmed by a close above (below) the middle swing high (low)
+    DBT↑qN / DTP↓qN  Double Bottom / Top per the Webull/TC text (research_out/webull_tc/Double_Bottom.md): two 5-5 pivot lows within ±3 %, rise ≥ 10 % between, 15–250 bars apart, preceding downtrend, confirmed by the first close above the highest high between the lows; qN = quality flags met (vol L2<L1 · confirmation volume spike · below SMA50/200 · inbound ≥ 2× pattern)
 """
 from __future__ import annotations
 import numpy as np
@@ -252,7 +252,11 @@ def _run(o, h, l, c, v, bull, bear, ex):
             if up_sh >= 0.6 * rng_t: e |= 2   # gravestone
             if lo_sh >= 0.6 * rng_t: e |= 4   # dragonfly
         bull[t] = b; bear[t] = r; ex[t] = e
-    # double top / bottom via 5-5 pivots, confirmed at t+5; pattern confirmed when close breaks the middle extreme
+    # ── Double Bottom / Double Top per the Webull/TC description (research_out/webull_tc/Double_Bottom.md) ──
+    # CORE: two confirmed 5-5 pivot lows within ±3 %, rise ≥ 10 % between them, 15..250 bars apart, preceding
+    # downtrend (close at L1 < close 20 bars earlier), confirmation = first close above the highest high between
+    # the lows within 60 bars of L2. QUALITY (ex bits 32/64/128/256 = count 1..4): vol L2 < vol L1 · confirmation
+    # volume ≥ 1.5× pattern average · lows below SMA50 (≤40-bar pattern) / SMA200 · inbound decline ≥ 2× pattern.
     piv_hi = np.zeros(n, np.bool_); piv_lo = np.zeros(n, np.bool_)
     for t in range(5, n - 5):
         ph = True; pl = True
@@ -261,23 +265,62 @@ def _run(o, h, l, c, v, bull, bear, ex):
                 if h[j] >= h[t]: ph = False
                 if l[j] <= l[t]: pl = False
         piv_hi[t] = ph; piv_lo[t] = pl
-    last_lo = -1; prev_lo = -1; last_hi = -1; prev_hi = -1
+    # bottoms
+    last_lo = -1; prev_lo = -1; armed_lo = False; conf_lvl = 0.0; q_lo = 0
+    last_hi = -1; prev_hi = -1; armed_hi = False; conf_lvl_h = 0.0; q_hi = 0
     for t in range(10, n):
-        p = t - 5                      # pivot at p becomes known at t
-        if p >= 0 and piv_lo[p]:
-            prev_lo = last_lo; last_lo = p
-        if p >= 0 and piv_hi[p]:
-            prev_hi = last_hi; last_hi = p
-        if prev_lo >= 0 and last_lo >= 0 and 10 <= last_lo - prev_lo <= 60 and abs(l[last_lo] - l[prev_lo]) / l[prev_lo] <= 0.02:
-            mid = h[prev_lo]
-            for j in range(prev_lo, last_lo + 1):
-                if h[j] > mid: mid = h[j]
-            if c[t] > mid and c[t - 1] <= mid: ex[t] |= 8          # double bottom confirmed
-        if prev_hi >= 0 and last_hi >= 0 and 10 <= last_hi - prev_hi <= 60 and abs(h[last_hi] - h[prev_hi]) / h[prev_hi] <= 0.02:
-            mid = l[prev_hi]
-            for j in range(prev_hi, last_hi + 1):
-                if l[j] < mid: mid = l[j]
-            if c[t] < mid and c[t - 1] >= mid: ex[t] |= 16         # double top confirmed
+        p = t - 5
+        if piv_lo[p]:
+            prev_lo = last_lo; last_lo = p; armed_lo = False
+            if prev_lo >= 0 and 15 <= last_lo - prev_lo <= 250 and abs(l[last_lo] - l[prev_lo]) / l[prev_lo] <= 0.03 and prev_lo >= 20 and c[prev_lo] < c[prev_lo - 20]:
+                mid = h[prev_lo]
+                for j in range(prev_lo, last_lo + 1):
+                    if h[j] > mid: mid = h[j]
+                if mid / l[prev_lo] - 1 >= 0.10:
+                    armed_lo = True; conf_lvl = mid
+                    # quality flags that are known at L2
+                    q_lo = 0
+                    if v[last_lo] < v[prev_lo]: q_lo += 1
+                    span = last_lo - prev_lo
+                    ma = s50[last_lo] if span <= 40 else s200[last_lo]
+                    if ma == ma and l[last_lo] < ma and l[prev_lo] < ma: q_lo += 1
+                    # inbound decline length before L1: bars since the last close above c[prev_lo]*1.10 going back
+                    k = 0
+                    while prev_lo - k - 1 >= 0 and k < 3 * span and c[prev_lo - k - 1] >= c[prev_lo]: k += 1
+                    if k >= 2 * span: q_lo += 1
+        if armed_lo and t - last_lo <= 60 and c[t] > conf_lvl and c[t - 1] <= conf_lvl:
+            q = q_lo
+            vs = 0.0
+            for j in range(prev_lo, last_lo + 1): vs += v[j]
+            if v[t] >= 1.5 * vs / (last_lo - prev_lo + 1): q += 1
+            ex[t] |= 8; ex[t] |= (32 << min(q, 4) - 1) if q > 0 else 0
+            armed_lo = False
+        if armed_lo and t - last_lo > 60: armed_lo = False
+        # tops (mirror)
+        if piv_hi[p]:
+            prev_hi = last_hi; last_hi = p; armed_hi = False
+            if prev_hi >= 0 and 15 <= last_hi - prev_hi <= 250 and abs(h[last_hi] - h[prev_hi]) / h[prev_hi] <= 0.03 and prev_hi >= 20 and c[prev_hi] > c[prev_hi - 20]:
+                mid = l[prev_hi]
+                for j in range(prev_hi, last_hi + 1):
+                    if l[j] < mid: mid = l[j]
+                if 1 - mid / h[prev_hi] >= 0.10:
+                    armed_hi = True; conf_lvl_h = mid
+                    q_hi = 0
+                    if v[last_hi] < v[prev_hi]: q_hi += 1
+                    span = last_hi - prev_hi
+                    ma = s50[last_hi] if span <= 40 else s200[last_hi]
+                    if ma == ma and h[last_hi] > ma and h[prev_hi] > ma: q_hi += 1
+                    k = 0
+                    while prev_hi - k - 1 >= 0 and k < 3 * span and c[prev_hi - k - 1] <= c[prev_hi]: k += 1
+                    if k >= 2 * span: q_hi += 1
+        if armed_hi and t - last_hi <= 60 and c[t] < conf_lvl_h and c[t - 1] >= conf_lvl_h:
+            q = q_hi
+            vs = 0.0
+            for j in range(prev_hi, last_hi + 1): vs += v[j]
+            if v[t] >= 1.5 * vs / (last_hi - prev_hi + 1): q += 1
+            ex[t] |= 16; ex[t] |= (512 << min(q, 4) - 1) if q > 0 else 0
+            armed_hi = False
+        if armed_hi and t - last_hi > 60: armed_hi = False
 
 
 BULL_CODES = ["MACD↑", "MOM↑", "CCI↑", "STO↑", "WPR↑", "RSI↑", "KST↑", "MA21↑", "MA50↑", "MA200↑", "DMA↑", "TMA↑", "BB↑", "GAP↑",
@@ -302,7 +345,11 @@ def labels(bull, bear, ex):
         lr = [code for i, code in enumerate(BEAR_CODES) if r & (1 << i)]
         for bit, code in EX_CODES:
             if e & bit:
-                (lb if code.endswith("↑") or code in ("DJD",) else lr if code.endswith("↓") or code == "DJG" else lb).append(code)
+                if code == "DBT↑":
+                    q = sum(1 for i in range(4) if e & (32 << i)); code = f"DBT↑q{q}"
+                if code == "DTP↓":
+                    q = sum(1 for i in range(4) if e & (512 << i)); code = f"DTP↓q{q}"
+                (lb if code.startswith(("DBT", "DJD")) or code.endswith("↑") else lr if code.startswith(("DTP", "DJG")) or code.endswith("↓") else lb).append(code)
         out_b.append(lb); out_r.append(lr)
     return out_b, out_r
 
