@@ -322,14 +322,71 @@ def _run(o, h, l, c, v, bull, bear, ex):
             armed_hi = False
         if armed_hi and t - last_hi > 60: armed_hi = False
 
+    # ── Triple Bottom / Triple Top per the Webull/TC text (research_out/webull_tc/Triple_Bottom.md) ──
+    # three 5-5 pivot lows within ±3 % of the first, gaps ≥ 10 bars, span 20..300, gap ratio in [0.5, 2],
+    # preceding downtrend, confirmation = first close above the highest high L1..L3 within 60 bars of L3.
+    # quality (ex bits 1<<15..18): v3<v2<v1 · confirmation volume ≥ 1.5× pattern avg · below SMA50/200 · inbound ≥ 2× span.
+    lows3 = np.full(3, -1, np.int64); highs3 = np.full(3, -1, np.int64)
+    armed_tb = False; conf_tb = 0.0; q_tb = 0; l1 = -1; l3 = -1
+    armed_tt = False; conf_tt = 0.0; q_tt = 0; h1 = -1; h3 = -1
+    for t in range(10, n):
+        p = t - 5
+        if piv_lo[p]:
+            lows3[0] = lows3[1]; lows3[1] = lows3[2]; lows3[2] = p; armed_tb = False
+            a = lows3[0]; b_ = lows3[1]; cc = lows3[2]
+            if a >= 20:
+                g1 = b_ - a; g2 = cc - b_; span = cc - a
+                if g1 >= 10 and g2 >= 10 and 20 <= span <= 300 and 0.5 <= g1 / g2 <= 2.0 and abs(l[b_] - l[a]) / l[a] <= 0.03 and abs(l[cc] - l[a]) / l[a] <= 0.03 and c[a] < c[a - 20]:
+                    mid = h[a]
+                    for j in range(a, cc + 1):
+                        if h[j] > mid: mid = h[j]
+                    armed_tb = True; conf_tb = mid; l1 = a; l3 = cc; q_tb = 0
+                    if v[cc] < v[b_] and v[b_] < v[a]: q_tb += 1
+                    ma = s50[cc] if span <= 40 else s200[cc]
+                    if ma == ma and l[a] < ma and l[b_] < ma and l[cc] < ma: q_tb += 1
+                    k = 0
+                    while a - k - 1 >= 0 and k < 3 * span and c[a - k - 1] >= c[a]: k += 1
+                    if k >= 2 * span: q_tb += 1
+        if armed_tb and t - l3 <= 60 and c[t] > conf_tb and c[t - 1] <= conf_tb:
+            q = q_tb; vs = 0.0
+            for j in range(l1, l3 + 1): vs += v[j]
+            if v[t] >= 1.5 * vs / (l3 - l1 + 1): q += 1
+            ex[t] |= 1 << 14; ex[t] |= ((1 << 15) << (min(q, 4) - 1)) if q > 0 else 0
+            armed_tb = False
+        if armed_tb and t - l3 > 60: armed_tb = False
+        if piv_hi[p]:
+            highs3[0] = highs3[1]; highs3[1] = highs3[2]; highs3[2] = p; armed_tt = False
+            a = highs3[0]; b_ = highs3[1]; cc = highs3[2]
+            if a >= 20:
+                g1 = b_ - a; g2 = cc - b_; span = cc - a
+                # TC Triple Top: the three highs do NOT need to be equally spaced — no gap-ratio test here
+                if g1 >= 10 and g2 >= 10 and 20 <= span <= 300 and abs(h[b_] - h[a]) / h[a] <= 0.03 and abs(h[cc] - h[a]) / h[a] <= 0.03 and c[a] > c[a - 20]:
+                    mid = l[a]
+                    for j in range(a, cc + 1):
+                        if l[j] < mid: mid = l[j]
+                    armed_tt = True; conf_tt = mid; h1 = a; h3 = cc; q_tt = 0
+                    if v[cc] < v[b_] and v[b_] < v[a]: q_tt += 1
+                    ma = s50[cc] if span <= 40 else s200[cc]
+                    if ma == ma and h[a] > ma and h[b_] > ma and h[cc] > ma: q_tt += 1
+                    k = 0
+                    while a - k - 1 >= 0 and k < 3 * span and c[a - k - 1] <= c[a]: k += 1
+                    if k >= 2 * span: q_tt += 1
+        if armed_tt and t - h3 <= 60 and c[t] < conf_tt and c[t - 1] >= conf_tt:
+            q = q_tt; vs = 0.0
+            for j in range(h1, h3 + 1): vs += v[j]
+            if v[t] >= 1.5 * vs / (h3 - h1 + 1): q += 1
+            ex[t] |= 1 << 19; ex[t] |= ((1 << 20) << (min(q, 4) - 1)) if q > 0 else 0
+            armed_tt = False
+        if armed_tt and t - h3 > 60: armed_tt = False
+
 
 BULL_CODES = ["MACD↑", "MOM↑", "CCI↑", "STO↑", "WPR↑", "RSI↑", "KST↑", "MA21↑", "MA50↑", "MA200↑", "DMA↑", "TMA↑", "BB↑", "GAP↑",
               "2BR↑", "KRB↑", "ISL↑", "EXH↑", "HAM↑", "IB↑", "OB↑", "ENG↑"]
 BEAR_CODES = ["MACD↓", "MOM↓", "CCI↓", "STO↓", "WPR↓", "RSI↓", "KST↓", "MA21↓", "MA50↓", "MA200↓", "DMA↓", "TMA↓", "BB↓", "GAP↓",
               "2BR↓", "KRB↓", "ISL↓", "EXH↓", "SS↓", "IB↓", "OB↓", "ENG↓"]
-EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD"), (8, "DBT↑"), (16, "DTP↓")]
+EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD"), (8, "DBT↑"), (16, "DTP↓"), (1 << 14, "TBT↑"), (1 << 19, "TTP↓")]
 GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14]}, **{k: "candle" for k in BULL_CODES[14:] + BEAR_CODES[14:]},
-         "DOJI": "candle", "DJG": "candle", "DJD": "candle", "DBT↑": "classic", "DTP↓": "classic"}
+         "DOJI": "candle", "DJG": "candle", "DJD": "candle", "DBT↑": "classic", "DTP↓": "classic", "TBT↑": "classic", "TTP↓": "classic"}
 
 
 def compute(o, h, l, c, v):
@@ -349,7 +406,11 @@ def labels(bull, bear, ex):
                     q = sum(1 for i in range(4) if e & (32 << i)); code = f"DBT↑q{q}"
                 if code == "DTP↓":
                     q = sum(1 for i in range(4) if e & (512 << i)); code = f"DTP↓q{q}"
-                (lb if code.startswith(("DBT", "DJD")) or code.endswith("↑") else lr if code.startswith(("DTP", "DJG")) or code.endswith("↓") else lb).append(code)
+                if code == "TBT↑":
+                    q = sum(1 for i in range(4) if e & ((1 << 15) << i)); code = f"TBT↑q{q}"
+                if code == "TTP↓":
+                    q = sum(1 for i in range(4) if e & ((1 << 20) << i)); code = f"TTP↓q{q}"
+                (lb if code.startswith(("DBT", "TBT", "DJD")) or code.endswith("↑") else lr if code.startswith(("DTP", "TTP", "DJG")) or code.endswith("↓") else lb).append(code)
         out_b.append(lb); out_r.append(lr)
     return out_b, out_r
 
