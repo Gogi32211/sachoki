@@ -379,18 +379,167 @@ def _run(o, h, l, c, v, bull, bear, ex):
             armed_tt = False
         if armed_tt and t - h3 > 60: armed_tt = False
 
+    # ── Head & Shoulders Bottom / Top per the Webull/TC text (research_out/webull_tc/Head_and_Shoulders_*.md) ──
+    # HSB (ex bit 24, quality 25..28): pivot lows LS, H, RS with H lowest, shoulders within ±8 %, gaps ≥ 5 bars with ratio
+    # in [0.5, 2], span 20..300, downtrend before LS (close < close 40 bars earlier), neckline through the two highs,
+    # confirmation = first close above the neckline within 60 bars of RS. HST (bit 29, quality 30..33) = mirror.
+    hs_lo = np.full(3, -1, np.int64); hs_hi = np.full(3, -1, np.int64)
+    armed_hb = False; nb_x1 = 0; nb_y1 = 0.0; nb_sl = 0.0; q_hb = 0; hb_a = -1; hb_c = -1
+    armed_ht = False; nt_x1 = 0; nt_y1 = 0.0; nt_sl = 0.0; q_ht = 0; ht_a = -1; ht_c = -1
+    for t in range(10, n):
+        p = t - 5
+        if piv_lo[p]:
+            hs_lo[0] = hs_lo[1]; hs_lo[1] = hs_lo[2]; hs_lo[2] = p; armed_hb = False
+            a = hs_lo[0]; b_ = hs_lo[1]; cc = hs_lo[2]
+            if a >= 40:
+                g1 = b_ - a; g2 = cc - b_; span = cc - a
+                if g1 >= 5 and g2 >= 5 and 20 <= span <= 300 and 0.5 <= g1 / g2 <= 2.0 and l[b_] < l[a] and l[b_] < l[cc] and abs(l[cc] - l[a]) / l[a] <= 0.08 and c[a] < c[a - 40]:
+                    n1 = a; n2 = b_
+                    for j in range(a, b_ + 1):
+                        if h[j] > h[n1]: n1 = j
+                    for j in range(b_, cc + 1):
+                        if h[j] > h[n2]: n2 = j
+                    if n2 > n1:
+                        armed_hb = True; nb_x1 = n1; nb_y1 = h[n1]; nb_sl = (h[n2] - h[n1]) / (n2 - n1); hb_a = a; hb_c = cc; q_hb = 0
+                        if v[a] > v[cc]: q_hb += 1
+                        ma = s50[cc] if span <= 40 else s200[cc]
+                        if ma == ma and l[a] < ma and l[b_] < ma and l[cc] < ma: q_hb += 1
+                        k = 0
+                        while a - k - 1 >= 0 and k < 3 * span and c[a - k - 1] >= c[a]: k += 1
+                        if k >= 2 * span: q_hb += 1
+        if armed_hb and t - hb_c <= 60:
+            neck = nb_y1 + nb_sl * (t - nb_x1); neck_p = nb_y1 + nb_sl * (t - 1 - nb_x1)
+            if c[t] > neck and c[t - 1] <= neck_p:
+                q = q_hb; vs = 0.0
+                for j in range(hb_a, hb_c + 1): vs += v[j]
+                if v[t] >= 1.5 * vs / (hb_c - hb_a + 1): q += 1
+                ex[t] |= 1 << 24; ex[t] |= ((1 << 25) << (min(q, 4) - 1)) if q > 0 else 0
+                armed_hb = False
+        elif armed_hb: armed_hb = False
+        if piv_hi[p]:
+            hs_hi[0] = hs_hi[1]; hs_hi[1] = hs_hi[2]; hs_hi[2] = p; armed_ht = False
+            a = hs_hi[0]; b_ = hs_hi[1]; cc = hs_hi[2]
+            if a >= 40:
+                g1 = b_ - a; g2 = cc - b_; span = cc - a
+                if g1 >= 5 and g2 >= 5 and 20 <= span <= 300 and 0.5 <= g1 / g2 <= 2.0 and h[b_] > h[a] and h[b_] > h[cc] and abs(h[cc] - h[a]) / h[a] <= 0.08 and c[a] > c[a - 40]:
+                    n1 = a; n2 = b_
+                    for j in range(a, b_ + 1):
+                        if l[j] < l[n1]: n1 = j
+                    for j in range(b_, cc + 1):
+                        if l[j] < l[n2]: n2 = j
+                    if n2 > n1:
+                        armed_ht = True; nt_x1 = n1; nt_y1 = l[n1]; nt_sl = (l[n2] - l[n1]) / (n2 - n1); ht_a = a; ht_c = cc; q_ht = 0
+                        if v[a] > v[cc]: q_ht += 1
+                        ma = s50[cc] if span <= 40 else s200[cc]
+                        if ma == ma and h[a] > ma and h[b_] > ma and h[cc] > ma: q_ht += 1
+                        k = 0
+                        while a - k - 1 >= 0 and k < 3 * span and c[a - k - 1] <= c[a]: k += 1
+                        if k >= 2 * span: q_ht += 1
+        if armed_ht and t - ht_c <= 60:
+            neck = nt_y1 + nt_sl * (t - nt_x1); neck_p = nt_y1 + nt_sl * (t - 1 - nt_x1)
+            if c[t] < neck and c[t - 1] >= neck_p:
+                q = q_ht; vs = 0.0
+                for j in range(ht_a, ht_c + 1): vs += v[j]
+                if v[t] >= 1.5 * vs / (ht_c - ht_a + 1): q += 1
+                ex[t] |= 1 << 29; ex[t] |= ((1 << 30) << (min(q, 4) - 1)) if q > 0 else 0
+                armed_ht = False
+        elif armed_ht: armed_ht = False
+    # ── Ascending / Descending Continuation Triangle per the Webull/TC text ──
+    # ACT (bit 34, q 35..38): in the last 65 bars ≥ 2 pivot highs within ±2 % (flat R) and ≥ 2 rising pivot lows (last ≥ first×1.02),
+    # lows below R, uptrend before the start (close > close 40 bars earlier), confirmation = first close above R before 80 % of the
+    # way to the apex. DCT (bit 39, q 40..43) = mirror. Quality: 2nd-half volume < 1st half · confirmation ≥ 1.5× avg ·
+    # close within 3 % of SMA200 · inbound ≥ 2× span.
+    at_armed = False; at_R = 0.0; at_start = 0; at_apex = 0.0; at_q = 0
+    dt_armed = False; dt_S = 0.0; dt_start = 0; dt_apex = 0.0; dt_q = 0
+    for t in range(70, n):
+        p = t - 5
+        if piv_hi[p] or piv_lo[p]:
+            # collect pivots in the window [t-65, p]
+            hi_idx = np.empty(16, np.int64); lo_idx = np.empty(16, np.int64); nh = 0; nl = 0
+            for j in range(max(5, t - 65), p + 1):
+                if piv_hi[j] and nh < 16: hi_idx[nh] = j; nh += 1
+                if piv_lo[j] and nl < 16: lo_idx[nl] = j; nl += 1
+            if nh >= 2 and nl >= 2:
+                # ascending: last two+ highs flat, lows rising
+                hmax = h[hi_idx[0]]; hmin = h[hi_idx[0]]
+                for j in range(nh):
+                    if h[hi_idx[j]] > hmax: hmax = h[hi_idx[j]]
+                    if h[hi_idx[j]] < hmin: hmin = h[hi_idx[j]]
+                R = (hmax + hmin) / 2
+                first_lo = lo_idx[0]; last_lo = lo_idx[nl - 1]
+                rising = l[last_lo] >= l[first_lo] * 1.02 and last_lo > first_lo
+                for j in range(1, nl):
+                    if l[lo_idx[j]] < l[lo_idx[j - 1]] * 0.99: rising = False
+                start = min(hi_idx[0], first_lo); span = p - start
+                if (hmax - hmin) / R <= 0.02 and rising and l[last_lo] < R and span >= 20 and start >= 40 and c[start] > c[start - 40]:
+                    slope = (l[last_lo] - l[first_lo]) / (last_lo - first_lo)
+                    apex = first_lo + (R - l[first_lo]) / slope if slope > 0 else p + 1000
+                    at_armed = True; at_R = R; at_start = start; at_apex = apex; at_q = 0
+                    v1 = 0.0; v2 = 0.0; mid = (start + p) // 2
+                    for j in range(start, mid + 1): v1 += v[j]
+                    for j in range(mid + 1, p + 1): v2 += v[j]
+                    if v2 / max(p - mid, 1) < v1 / max(mid - start + 1, 1): at_q += 1
+                    k = 0
+                    while start - k - 1 >= 0 and k < 3 * span and c[start - k - 1] <= c[start]: k += 1
+                    if k >= 2 * span: at_q += 1
+                # descending: lows flat, highs falling
+                lmax = l[lo_idx[0]]; lmin = l[lo_idx[0]]
+                for j in range(nl):
+                    if l[lo_idx[j]] > lmax: lmax = l[lo_idx[j]]
+                    if l[lo_idx[j]] < lmin: lmin = l[lo_idx[j]]
+                S = (lmax + lmin) / 2
+                first_hi = hi_idx[0]; last_hi = hi_idx[nh - 1]
+                falling = h[last_hi] <= h[first_hi] * 0.98 and last_hi > first_hi
+                for j in range(1, nh):
+                    if h[hi_idx[j]] > h[hi_idx[j - 1]] * 1.01: falling = False
+                start2 = min(lo_idx[0], first_hi); span2 = p - start2
+                if (lmax - lmin) / S <= 0.02 and falling and h[last_hi] > S and span2 >= 20 and start2 >= 40 and c[start2] < c[start2 - 40]:
+                    slope = (h[last_hi] - h[first_hi]) / (last_hi - first_hi)
+                    apex = first_hi + (S - h[first_hi]) / slope if slope < 0 else p + 1000
+                    dt_armed = True; dt_S = S; dt_start = start2; dt_apex = apex; dt_q = 0
+                    v1 = 0.0; v2 = 0.0; mid = (start2 + p) // 2
+                    for j in range(start2, mid + 1): v1 += v[j]
+                    for j in range(mid + 1, p + 1): v2 += v[j]
+                    if v2 / max(p - mid, 1) < v1 / max(mid - start2 + 1, 1): dt_q += 1
+                    k = 0
+                    while start2 - k - 1 >= 0 and k < 3 * span2 and c[start2 - k - 1] >= c[start2]: k += 1
+                    if k >= 2 * span2: dt_q += 1
+        if at_armed:
+            if t > at_apex or t - at_start > 90: at_armed = False
+            elif c[t] > at_R and c[t - 1] <= at_R:
+                if (t - at_start) <= 0.8 * (at_apex - at_start):
+                    q = at_q; vs = 0.0
+                    for j in range(at_start, t): vs += v[j]
+                    if v[t] >= 1.5 * vs / max(t - at_start, 1): q += 1
+                    if s200[t] == s200[t] and abs(c[t] - s200[t]) / c[t] <= 0.03: q += 1
+                    ex[t] |= 1 << 34; ex[t] |= ((1 << 35) << (min(q, 4) - 1)) if q > 0 else 0
+                at_armed = False
+        if dt_armed:
+            if t > dt_apex or t - dt_start > 90: dt_armed = False
+            elif c[t] < dt_S and c[t - 1] >= dt_S:
+                if (t - dt_start) <= 0.8 * (dt_apex - dt_start):
+                    q = dt_q; vs = 0.0
+                    for j in range(dt_start, t): vs += v[j]
+                    if v[t] >= 1.5 * vs / max(t - dt_start, 1): q += 1
+                    if s200[t] == s200[t] and abs(c[t] - s200[t]) / c[t] <= 0.03: q += 1
+                    ex[t] |= 1 << 39; ex[t] |= ((1 << 40) << (min(q, 4) - 1)) if q > 0 else 0
+                dt_armed = False
+
 
 BULL_CODES = ["MACD↑", "MOM↑", "CCI↑", "STO↑", "WPR↑", "RSI↑", "KST↑", "MA21↑", "MA50↑", "MA200↑", "DMA↑", "TMA↑", "BB↑", "GAP↑",
               "2BR↑", "KRB↑", "ISL↑", "EXH↑", "HAM↑", "IB↑", "OB↑", "ENG↑"]
 BEAR_CODES = ["MACD↓", "MOM↓", "CCI↓", "STO↓", "WPR↓", "RSI↓", "KST↓", "MA21↓", "MA50↓", "MA200↓", "DMA↓", "TMA↓", "BB↓", "GAP↓",
               "2BR↓", "KRB↓", "ISL↓", "EXH↓", "SS↓", "IB↓", "OB↓", "ENG↓"]
-EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD"), (8, "DBT↑"), (16, "DTP↓"), (1 << 14, "TBT↑"), (1 << 19, "TTP↓")]
+EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD")]
+# classic patterns with a quality count: (base bit, first quality bit, code, bullish?)
+EX_Q = [(8, 32, "DBT↑", True), (16, 512, "DTP↓", False), (1 << 14, 1 << 15, "TBT↑", True), (1 << 19, 1 << 20, "TTP↓", False),
+        (1 << 24, 1 << 25, "HSB↑", True), (1 << 29, 1 << 30, "HST↓", False), (1 << 34, 1 << 35, "ACT↑", True), (1 << 39, 1 << 40, "DCT↓", False)]
 GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14]}, **{k: "candle" for k in BULL_CODES[14:] + BEAR_CODES[14:]},
-         "DOJI": "candle", "DJG": "candle", "DJD": "candle", "DBT↑": "classic", "DTP↓": "classic", "TBT↑": "classic", "TTP↓": "classic"}
+         "DOJI": "candle", "DJG": "candle", "DJD": "candle", **{c: "classic" for _, _, c, _ in EX_Q}}
 
 
 def compute(o, h, l, c, v):
-    n = len(c); bull = np.zeros(n, np.int32); bear = np.zeros(n, np.int32); ex = np.zeros(n, np.int32)
+    n = len(c); bull = np.zeros(n, np.int32); bear = np.zeros(n, np.int32); ex = np.zeros(n, np.int64)
     _run(np.asarray(o, float), np.asarray(h, float), np.asarray(l, float), np.asarray(c, float), np.asarray(v, float), bull, bear, ex)
     return bull, bear, ex
 
@@ -398,19 +547,15 @@ def compute(o, h, l, c, v):
 def labels(bull, bear, ex):
     out_b, out_r = [], []
     for b, r, e in zip(bull, bear, ex):
+        e = int(e)
         lb = [code for i, code in enumerate(BULL_CODES) if b & (1 << i)]
         lr = [code for i, code in enumerate(BEAR_CODES) if r & (1 << i)]
-        for bit, code in EX_CODES:
-            if e & bit:
-                if code == "DBT↑":
-                    q = sum(1 for i in range(4) if e & (32 << i)); code = f"DBT↑q{q}"
-                if code == "DTP↓":
-                    q = sum(1 for i in range(4) if e & (512 << i)); code = f"DTP↓q{q}"
-                if code == "TBT↑":
-                    q = sum(1 for i in range(4) if e & ((1 << 15) << i)); code = f"TBT↑q{q}"
-                if code == "TTP↓":
-                    q = sum(1 for i in range(4) if e & ((1 << 20) << i)); code = f"TTP↓q{q}"
-                (lb if code.startswith(("DBT", "TBT", "DJD")) or code.endswith("↑") else lr if code.startswith(("DTP", "TTP", "DJG")) or code.endswith("↓") else lb).append(code)
+        if e & 1:
+            (lr if e & 2 else lb).append("DJG" if e & 2 else "DJD" if e & 4 else "DOJI")
+        for base, qb, code, isbull in EX_Q:
+            if e & base:
+                q = sum(1 for i in range(4) if e & (qb << i))
+                (lb if isbull else lr).append(f"{code}q{q}")
         out_b.append(lb); out_r.append(lr)
     return out_b, out_r
 
