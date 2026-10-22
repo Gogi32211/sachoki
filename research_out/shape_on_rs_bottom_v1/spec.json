@@ -1,0 +1,22 @@
+{
+  "name": "SHAPE_ON_RS_BOTTOM_V1",
+  "sealed": "2026-10-23",
+  "question": "User (AMD 2026-03-31: ▽△ 🔻💪🏆 HL+4% with SHAPE MID 🧱🏆🎯🔁): read the SHAPE layer in the new context — on ▽△ bottoms with 💪 AND 🏆. SHAPE alone was NULL universe-wide (k=21, 0 BUILD) except LST|UP = veto candidate (−0.63 MINE / −0.47 VERIFY).",
+  "third_look": "The 💪🏆-bottom population was read in ANAT_RS_QUAD_V1 (BOTH) and HL_RS_V1; the SHAPE split on it was never read. A PASS here is a forward-test candidate only.",
+  "population": "identical to HL_RS_V1: BOTTOM = ▽△ v in (rev, shake) with rs (SPY) AND sector-RS (sector_map as filled 2026-10-22), liquid close >= 8 and close*avg_vol_20d >= 3M; every bar an event; CI clusters by day.",
+  "shape": "data/shapectx_signals.parquet on the SAME bar: code in (MTH, CL4, MID, EXP, CON, LST, WRP) or ''; arrow ↑/↓ for EXP/LST/WRP; legs; marks 🎯/🔁.",
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp; adj = ret − control (random-phase every-40th liquid bar, date x band x ATR% quintile, per window)",
+  "tests": {
+    "A": "mean adj(BOTTOM with any SHAPE code) − mean adj(BOTTOM with no SHAPE code); two-sided",
+    "B": "mean adj(BOTTOM with LST↑) − mean adj(other BOTTOMS); registered direction NEGATIVE (veto replication)"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": {
+    "A": "VERIFY CI excludes 0, same sign in MINE, same sign in >= 2 of 3 VERIFY years",
+    "B": "VERIFY < 0 with CI excluding 0, MINE < 0, < 0 in >= 2 of 3 VERIFY years"
+  },
+  "descriptive": "each shape code (and LST/EXP/WRP by arrow) vs no-shape; legs 📍/🧱/⛔ present; marks 🎯 / 🔁; shape × LL/HL; bands.",
+  "expectation": "A NULL (SHAPE carried ~0 alone; 💪🏆 already carries the bottom). B negative ~ −0.5 (green swallow at a bottom = strength chase).",
+  "builds": "none by default; results go into the SHAPE / ▽△ tooltips; a PASS → forward candidate, user decides."
+}

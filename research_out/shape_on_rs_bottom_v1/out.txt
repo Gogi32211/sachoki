@@ -1,0 +1,36 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/shape_on_rs_bottom_v1/run.py:53: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/shape_on_rs_bottom_v1/run.py:53: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+sanity SNDK 2026-03-30: [(True, 1, 8.04)]
+[    5s] 💪🏆 bottoms 197568 · with SHAPE 31274 · LST↑ 4066
+A MINE   n  14606 vs  78995 · Δ -0.04 [-0.52,+0.42] yrs 22:-0.07 23:-0.02
+A VERIFY n  16668 vs  87299 · Δ -0.13 [-0.76,+0.49] yrs 24:-0.50 25:+0.11 26:-0.03
+B MINE   n   2010 vs  91591 · Δ -0.36 [-1.30,+0.65] yrs 22:+0.03 23:-0.87
+B VERIFY n   2056 vs 101911 · Δ -0.67 [-2.05,+0.64] yrs 24:-0.97 25:-0.55 26:-0.60
+
+===== descriptive: each shape vs no-shape (adj Δ), MINE / VERIFY =====
+CL4   | MINE n  1732 Δ +0.32 | VERIFY n  2070 Δ -0.14
+CON   | MINE n   622 Δ -2.15 | VERIFY n   727 Δ -0.30
+EXP↑  | MINE n   303 Δ -0.13 | VERIFY n   326 Δ -1.52
+EXP↓  | MINE n   304 Δ -1.69 | VERIFY n   386 Δ +0.79
+LST↑  | MINE n  2010 Δ -0.35 | VERIFY n  2056 Δ -0.68
+LST↓  | MINE n  1561 Δ +0.22 | VERIFY n  1920 Δ +1.45
+MID   | MINE n  2281 Δ +0.54 | VERIFY n  2689 Δ +0.21
+MTH   | MINE n  1085 Δ -0.10 | VERIFY n  1224 Δ -1.23
+WRP↑  | MINE n  2318 Δ +0.09 | VERIFY n  2735 Δ -0.68
+WRP↓  | MINE n  2390 Δ -0.10 | VERIFY n  2535 Δ -0.02
+📍 floor leg  | MINE with +0.81 (n 39736) without +0.26 | VERIFY with +1.76 (n 42163) without +1.07
+⛔ knife leg  | MINE with +0.60 (n 15209) without +0.47 | VERIFY with +1.36 (n 18806) without +1.35
+🎯 mark       | MINE with +0.11 (n 7655) without +0.53 | VERIFY with +1.83 (n 9100) without +1.30
+🔁 mark       | MINE with +0.12 (n 4428) without +0.51 | VERIFY with +0.86 (n 5657) without +1.38
+
+shape × LL/HL (VERIFY adj):
+  HL       with SHAPE +1.12 (n 7474) · without +0.95
+  LL       with SHAPE +1.98 (n 3534) · without +1.99
+  no-prior with SHAPE +0.94 (n 5660) · without +1.51
+
+===== VERDICT (k=2) =====
+A  MINE -0.04 · VERIFY -0.13 [-0.76,+0.49] · yrs same sign 2/3 → NULL
+B  MINE -0.36 · VERIFY -0.67 [-2.05,+0.64] · yrs<0 3/3 → NULL
+[    6s] done
