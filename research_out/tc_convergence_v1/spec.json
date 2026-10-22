@@ -1,0 +1,21 @@
+{
+  "name": "TC_CONVERGENCE_V1",
+  "sealed": "2026-10-22",
+  "question": "User: run convergence/divergence between the Webull/Trading Central layer (📶 TC daily, 📶 TC·W weekly — the exact TC definitions now in tc_events.py) and every signal in our CSV. Part 1 is a descriptive map (no k). Part 2 asks one thing with money on it: does TC agreeing (bull) or disagreeing (bear) with a BOOK EDGE fire change that fire's outcome?",
+  "part1_map": "build_map.py — DESCRIPTIVE ONLY, no forward return, spends no k: same-bar lift, TC-before (t-3..t-1) and TC-after (t+1..t+3) lift for every CSV flag in bars, the display layers, the 107 EDGE masks, VOL bucket and EVIDENCE vs every TC token and TC group×direction, daily and weekly-active; per-mark align = log2(lift with TC any-up / lift with TC any-down).",
+  "data": "liquid 1D spine = edge_replay frame (60 months, DV >= 3M); OHLC from bars (universe<>'index', priority dedup); TC from data/tc_signals.parquet (as_of 2026-10-21). MINE 2021-10-01..2023-12-31 (sanity + sign), VERIFY 2024-01-01..2026-07-20 read once.",
+  "population": "BOOK EDGE fires: E_any = OR of all E_* masks on the bar, close in band, finite ATR, t+1 exists; per-ticker 5-bar cooldown on E_any (a fire blocks the next 5 bars).",
+  "groups": {
+    "daily": "bull = any TC bullish token in t-2..t; bear = any TC bearish token in t-2..t. CONV_D = bull and not bear; DIV_D = bear and not bull; NONE_D = neither; MIXED_D reported only.",
+    "weekly": "TCW active = the last completed week (stamp bar = week's last trading day, active stamp..stamp+4 bars) printed a token. CONV_W = any-up active and not any-down; DIV_W = any-down and not any-up; NONE_W = neither; MIXED_W reported only."
+  },
+  "outcome": "book exit: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp (same trail_ret as TC_EVENTS_V1).",
+  "control": "random-phase every-40th spine bar per ticker (random offset per ticker), same band rules; strata = date x band x ATR% quintile (quintile edges from the whole control); adj = ret - control stratum mean, per window.",
+  "contrast": "delta = mean(adj | X) - mean(adj | NONE) within the same timeframe (daily or weekly); CI = day-clustered bootstrap (2000 resamples of days, both groups recomputed).",
+  "cells": "CONV_D, DIV_D, CONV_W, DIV_W on $21-89 = k 4. $8-21 and $89+ printed descriptively, no verdict.",
+  "alpha": "two-sided 0.05/4",
+  "pass": "VERIFY CI excludes 0 at alpha/4, same sign in each VERIFY year (2024, 2025, 2026) and in >= 4 of 6 calendar years overall, N >= 300 in both X and NONE in VERIFY (else THIN, no verdict).",
+  "reading": "CONV > 0 = TC bull confirmation boosts the edge; CONV < 0 = TC bull is a suppressor (confirmation costs). DIV < 0 = TC bear is a veto; DIV > 0 = TC bear marks the weakness the edges buy (booster).",
+  "expectation": "4/4 NULL most likely. If anything: CONV_D <= 0 and DIV_D >= 0 (our edges buy absorbed weakness, TC bull tokens are mostly momentum-up crosses = strength chase; confirmation-costs law); weekly ~0. Map: cross lifts mostly 0.8-1.25; candle tokens near 1, momentum tokens (MA/MACD/MOM crosses) aligned with our momentum flags, weekly lifts closer to 1 than daily.",
+  "builds": "none by default; any PASS becomes a proposal (display chip or gate) for the user to decide."
+}

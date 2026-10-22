@@ -1,0 +1,14 @@
+{
+ "spine_rows": 2921536,
+ "tickers": 5241,
+ "window": [
+  "2021-08-09",
+  "2026-10-21"
+ ],
+ "as_of": "2026-10-21",
+ "ours": 462,
+ "tc": 196,
+ "lag": 3,
+ "min_events": 200,
+ "note": "DESCRIPTIVE ONLY \u2014 no forward return read; spends no multiplicity budget"
+}
