@@ -1,0 +1,23 @@
+{
+  "name": "PHYS_WHOLE_V1",
+  "sealed": "2026-10-23",
+  "question": "User: the ⚛ physics row is under-analysed. PHYS_LINES_V1 (2026-09-28) only searched 1-3-bar sequences per line (gG gap line pays, ACC-TR veto, M/K/C/H nothing). Never tested: the RAW values behind the chips, and the physics layer as a WHOLE (one model, feedback-whole-picture-method), nor physics on ▽△ 💪🏆 bottoms.",
+  "data": "1D bars (universe<>'index', priority dedup), liquid: close >= 8 and close*avg_vol_20d >= 3M. MINE 2021-10-01..2023-12-31 (train), VERIFY 2024-01-01..2026-07-20 (test, read once).",
+  "features": {
+    "baseline": "ATR% (cross-sectional pct rank per date), log(close), rsi_14",
+    "physics": "per-date cross-sectional pct ranks of phys_r_raw, phys_c_raw, phys_h_raw, phys_m_raw, phys_e_raw, phys_k_x, phys_s_net; phys_e_release; label-encoded categories phys_r, phys_regime, phys_m, phys_e, phys_k, phys_c, phys_h, phys_s, phys_gap_true, phys_wyc",
+    "full": "baseline + physics"
+  },
+  "label": "adj = long book-exit return (entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars) minus the control mean of its date x band x ATR% quintile stratum (random-phase every-40th liquid bar), clipped to [-30, +100]",
+  "model": "LightGBM regressor (300 trees, lr 0.05, 31 leaves, min_child_samples 2000, subsample 0.8, colsample 0.8, seed 7), trained on MINE (a fixed 50 % random sample of MINE rows, seed 7); the SAME settings for baseline and full",
+  "tests": {
+    "T1_all": "VERIFY: spread = mean adj(top quintile of predictions) − mean adj(bottom quintile), quintiles per date; Δ = spread(full) − spread(baseline)",
+    "T2_bottoms": "the same, models trained and scored only on ▽△ 💪🏆 bottom bars (v in rev/shake, rs, sector-RS; definition of HL_RS_V1)"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (1000) of Δ",
+  "pass": "Δ >= +1.0 pp AND its CI excludes 0 AND Δ > 0 in >= 2 of 3 VERIFY years",
+  "descriptive": "per-feature VERIFY and MINE adj ladders by raw quintile (M, E, K, C, H, R, S) — where the information is and whether the Pine thresholds sit where it changes; model feature importance (gain); full-model spread level.",
+  "expectation": "Δ small: +0.3..+0.8 pp on all bars (NULL by the +1 pp rule); the information, if any, from E (energy) and R/regime/wyc; M, K, C, H ~flat. On 💪🏆 bottoms Δ ~0.",
+  "builds": "none by default; a PASS → inspect what the model uses and validate that structure separately (whole-picture method way 2); threshold proposals go to the user, chips unchanged."
+}

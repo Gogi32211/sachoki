@@ -1,0 +1,35 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_whole_v1/run.py:38: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_whole_v1/run.py:38: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+[   10s] bars 5515436 eligible 2584796
+[   14s] labelled 2472226 · bottoms 197544
+[   20s] features built
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_whole_v1/run.py:132: RuntimeWarning: invalid value encountered in cast
+  qb = np.minimum((r_ * 5).astype(int), 4); ok_ = np.isfinite(r_)
+
+===== T1_all · VERIFY n 1395501 =====
+quintile ladder FULL : -0.90 -0.10 +0.05 +0.23 +0.70  spread +1.59
+quintile ladder BASE : -0.78 +0.06 +0.14 +0.17 +0.39  spread +1.17
+Δ (full − base) +0.42 [+0.12,+0.70] · years 24:+0.63 25:+1.26 26:-1.21
+gain share % (full): {'phys_s_net_r': 18.3, 'atr_r': 15.6, 'logc': 13.9, 'phys_e_raw_r': 8.8, 'phys_h_raw_r': 8.2, 'phys_m_raw_r': 6.6, 'rsi': 5.7, 'phys_k_x_r': 5.1, 'phys_m': 3.9, 'phys_c_raw_r': 3.5}
+
+===== T2_bottoms · VERIFY n 103921 =====
+quintile ladder FULL : +0.69 +1.10 +1.67 +1.42 +1.57  spread +0.87
+quintile ladder BASE : +0.77 +1.63 +1.59 +1.76 +0.71  spread -0.06
+Δ (full − base) +0.93 [+0.27,+1.55] · years 24:-0.01 25:+1.85 26:+0.89
+gain share % (full): {'logc': 18.8, 'atr_r': 14.7, 'phys_s_net_r': 13.3, 'phys_e_raw_r': 10.6, 'phys_h_raw_r': 6.7, 'phys_k_x_r': 6.6, 'phys_c_raw_r': 6.0, 'rsi': 5.8, 'phys_m_raw_r': 4.7, 'phys_r_raw_r': 3.5}
+
+===== descriptive: raw-value quintile ladders (adj, all eligible bars) =====
+phys_r_raw   | MINE -0.14 +0.12 +0.10 +0.09 +0.02 | VERIFY -0.25 +0.10 +0.12 +0.06 -0.05
+phys_c_raw   | MINE +0.06 +0.07 +0.02 +0.04 -0.01 | VERIFY -0.51 -0.04 +0.15 +0.25 +0.13
+phys_h_raw   | MINE +0.01 +0.26 +0.03 +0.00 -0.12 | VERIFY -0.27 +0.10 +0.21 +0.02 +0.07
+phys_m_raw   | MINE -0.17 +0.13 +0.13 +0.18 -0.02 | VERIFY +0.20 +0.29 +0.03 -0.05 -0.37
+phys_e_raw   | MINE -0.02 +0.11 +0.21 +0.23 -0.35 | VERIFY +0.24 +0.13 +0.02 -0.06 -0.26
+phys_k_x     | MINE +0.28 +0.46 +0.16 -0.23 -0.47 | VERIFY -0.63 +0.00 +0.27 +0.23 +0.11
+phys_s_net   | MINE +0.09 +0.04 +0.26 +0.09 -0.25 | VERIFY -0.99 -0.21 +0.40 +0.74 -0.15
+
+===== VERDICT (k=2) =====
+T1_all: Δ +0.42 [+0.12,+0.70] · years>0 2/3 → NULL
+T2_bottoms: Δ +0.93 [+0.27,+1.55] · years>0 2/3 → NULL
+[   36s] done
