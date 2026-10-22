@@ -67,7 +67,7 @@ function AnatRow({ bars, hoursMap }) {
         const hl = b.anat_hl ? (
           <div className="mt-px">
             <span className="rounded px-1 font-bold" style={{ fontSize: 9, background: '#0e7490', color: '#ecfeff' }}
-              title={`HL💪🏆 — higher low with relative strength: this ▽△ ${b.anat_v === 'shake' ? '🌀' : '🔻'} bottom (💪 vs SPY and 🏆 vs ${b.anat_rs_bench || 'sector'}) holds ${b.anat_hl_pct != null ? '+' + b.anat_hl_pct + '%' : ''} above the 💪🏆 bottom of ${b.anat_hl_ref || '10-30 bars earlier'}.\nDisplay only — unmeasured (no edge claimed). CSV: ANAT_HL / ANAT_HL_REF / ANAT_HL_PCT.`}>HL{b.anat_hl_pct != null ? ` +${Math.round(b.anat_hl_pct)}%` : ''}</span>
+              title={`HL💪🏆 — higher low with relative strength: this ▽△ ${b.anat_v === 'shake' ? '🌀' : '🔻'} bottom (💪 vs SPY and 🏆 vs ${b.anat_rs_bench || 'sector'}) holds ${b.anat_hl_pct != null ? '+' + b.anat_hl_pct + '%' : ''} above the 💪🏆 bottom of ${b.anat_hl_ref || '10-30 bars earlier'}.\nMeasured (HL_RS_V1, adj book exit): vs a random entry +1.03 pp VERIFY / +0.45 MINE (PASS) — a good bottom like any 💪🏆 bottom; but vs OTHER 💪🏆 bottoms −0.59 VERIFY: an UNDERCUT (lower low with 💪🏆) did better (+1.92 / +1.00), and the higher the HL the weaker (+8%+ only +0.22). CSV: ANAT_HL / ANAT_HL_REF / ANAT_HL_PCT.`}>HL{b.anat_hl_pct != null ? ` +${Math.round(b.anat_hl_pct)}%` : ''}</span>
           </div>) : null
         return (
           <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"

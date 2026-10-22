@@ -1,0 +1,29 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/hl_rs_v1/run.py:53: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/hl_rs_v1/run.py:53: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+sanity SNDK 2026-03-30: [(True, 1, 8.04)]
+[    6s] 💪🏆 bottoms 197728 · HL 84472 · lower-low 48696 · no-prior 64560
+
+===== levels (adj vs control, pp) =====
+MINE   HL n 39213 adj +0.45 · NONHL n  54416 adj +0.58 (lower-low +1.00 n 26400 · no-prior +0.18 n 28016)
+VERIFY HL n 45259 adj +1.03 · NONHL n  58840 adj +1.62 (lower-low +1.92 n 22296 · no-prior +1.43 n 36544)
+
+===== TEST A · HL vs control | TEST B · HL − NONHL =====
+MINE   A +0.45 [+0.02,+0.87] yrs 22:+0.10 23:+0.78
+MINE   B -0.13 [-0.63,+0.39] yrs 22:-0.13 23:-0.37
+VERIFY A +1.03 [+0.55,+1.54] yrs 24:+0.83 25:+0.85 26:+1.52
+VERIFY B -0.59 [-1.04,-0.09] yrs 24:-0.34 25:-1.22 26:-0.06
+
+===== descriptive (VERIFY) =====
+$8-21   HL n  5753 adj +1.52 · NONHL adj +2.73 · Δ -1.21
+$21-89  HL n 20921 adj +0.78 · NONHL adj +1.37 · Δ -0.58
+$89+    HL n 18585 adj +1.16 · NONHL adj +1.46 · Δ -0.30
+HL +0-3%  n 17717 adj +1.33
+HL +3-8%  n 21656 adj +1.02
+HL +8%+   n  5886 adj +0.22
+
+===== VERDICT ($8+, k=2) =====
+A: MINE +0.45 · VERIFY +1.03 [+0.55,+1.54] · VERIFY yrs>0 3/3 → PASS
+B: MINE -0.13 · VERIFY -0.59 [-1.04,-0.09] · VERIFY yrs>0 0/3 → NULL
+[    7s] done

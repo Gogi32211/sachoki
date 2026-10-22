@@ -1,0 +1,24 @@
+{
+  "name": "HL_RS_V1",
+  "sealed": "2026-10-22",
+  "question": "User (SNDK 2026-03-09 → 03-30): HL💪🏆 — a ▽△ bottom (🔻 rev / 🌀 shake) with 💪 (SPY-RS) AND 🏆 (sector-RS) whose low is ABOVE the lowest 💪🏆 bottom of 10-30 bars earlier. Does it pay, and does the higher-low structure add anything over any 💪🏆 bottom?",
+  "second_look": "▽△ bottoms were read before (ANAT_RS_QUAD_V1: BOTH 💪🏆 VERIFY +1.17). The HL split was never read.",
+  "data": "1D bars (universe<>'index', priority dedup): OHLC, atr_14, avg_vol_20d; data/anatomy_signals.parquet (v, rs); sector RS = close / sector ETF (data/etf_px.parquet, data/sector_map.json AS FILLED 2026-10-22, SPY fallback) > EWM span 200 (min 120). Liquid: close >= 8 and close*avg_vol_20d >= 3M at t. MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "definitions": {
+    "BOTTOM": "v in (rev, shake) AND rs AND sector-RS at t",
+    "HL": "BOTTOM at t AND >= 1 BOTTOM in t-30 .. t-10 AND low[t] > min(low of those bars) — identical to backend/anat_hl.py",
+    "NONHL": "BOTTOM at t and not HL (no BOTTOM in the window, or a lower low)"
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp. Every qualifying bar is an event (as displayed); CI clusters by day.",
+  "control": "random-phase every-40th liquid bar per ticker; strata date x band ($8-21 / $21-89 / $89+) x ATR% quintile; adj = ret - control stratum mean (per window)",
+  "tests": {
+    "A": "mean adj(HL), $8+ pooled (band-matched control)",
+    "B": "mean adj(HL) - mean adj(NONHL), $8+ pooled"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": "VERIFY > 0 with CI excluding 0, MINE > 0, > 0 in >= 2 of 3 VERIFY years; HL >= 300 events per window else THIN",
+  "descriptive": "bands; HL size 0-3 / 3-8 / 8+ %; NONHL split into no-prior vs lower-low; per-year levels; SNDK 2026-03-30 sanity.",
+  "expectation": "A positive (💪🏆 bottoms are positive in VERIFY). B NULL or small positive — 💪🏆 already carries most of it.",
+  "builds": "chip already on the Superchart (display); a PASS on A and B → forward-test candidate, user decides."
+}
