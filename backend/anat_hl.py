@@ -11,7 +11,13 @@ DEFINITION (display / export only — UNMEASURED, no edge claimed)
               the lowest low of those earlier bottom bars. anat_hl_ref = that earlier bar's date,
               anat_hl_pct = low[t] / low[ref] - 1 (%).
 
-Fields set on each bar dict: anat_v, anat_s, anat_rs, anat_rs_sec, anat_hl (bool), anat_hl_ref, anat_hl_pct.
+  LL💪🏆 at t  (2026-10-22, after HL_RS_V1) t is a bottom bar AND at least one bottom bar exists in t-30 .. t-10, and
+              low[t] is AT OR BELOW the lowest of them — an undercut of the earlier 💪🏆 bottom with RS still intact.
+              anat_ll_ref / anat_ll_pct (≤ 0 %). In HL_RS_V1 this comparison arm scored +1.92 VERIFY / +1.00 MINE vs
+              control (HL +1.03 / +0.45) — a lead, confirmed only by the sealed forward test LL_RS_FWD_V1.
+
+Fields set on each bar dict: anat_v, anat_s, anat_rs, anat_rs_sec, anat_hl (bool), anat_hl_ref, anat_hl_pct,
+anat_ll (bool), anat_ll_ref, anat_ll_pct.
 One source for the ▽△ chip, the Superchart CSV and bulk_export.
 """
 from __future__ import annotations
@@ -77,6 +83,7 @@ def compute(ticker: str) -> dict:
     out = {}
     for i in range(len(B)):
         hl, ref, pct = False, "", None
+        ll, lref, lpct = False, "", None
         if bottom[i]:
             lo_j = max(0, i - WIN_HI); hi_j = i - WIN_LO
             if hi_j >= lo_j:
@@ -85,8 +92,11 @@ def compute(ticker: str) -> dict:
                     j = min(cand, key=lambda q: low[q])
                     if low[i] > low[j]:
                         hl, ref, pct = True, D[j], round(100 * (low[i] / low[j] - 1), 2)
+                    else:
+                        ll, lref, lpct = True, D[j], round(100 * (low[i] / low[j] - 1), 2)
         out[D[i]] = {"anat_v": v[i] or None, "anat_s": (None if s[i] != s[i] else int(s[i])), "anat_rs": bool(rs[i]),
-                     "anat_rs_sec": bool(sec[i]), "anat_rs_bench": col, "anat_hl": hl, "anat_hl_ref": ref or None, "anat_hl_pct": pct}
+                     "anat_rs_sec": bool(sec[i]), "anat_rs_bench": col, "anat_hl": hl, "anat_hl_ref": ref or None, "anat_hl_pct": pct,
+                     "anat_ll": ll, "anat_ll_ref": lref or None, "anat_ll_pct": lpct}
     return out
 
 

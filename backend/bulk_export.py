@@ -147,6 +147,7 @@ HEADERS = [
     # ⚖️ EVIDENCE count (BOTTOM_EVIDENCE_V1, 2026-10-13) + DU/PU/PUP/PUU/DUU/DUP (pd_seq, 2026-10-14)
     'EV_N','EV_AX','PD_BULL','PD_BEAR','VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT','TC_BULL','TC_BEAR','TC_BULL_W','TC_BEAR_W',
     'ANAT_V','ANAT_S','ANAT_RS','ANAT_RS_SEC','ANAT_RS_BENCH','ANAT_HL','ANAT_HL_REF','ANAT_HL_PCT',
+    'ANAT_LL','ANAT_LL_REF','ANAT_LL_PCT',
     # Delta extras
     'SIG_FLP_UP','SIG_ORG_UP','SIG_DD_UP_RED','SIG_D_UP_RED',
     'SIG_D_DN_GREEN','SIG_DD_DN_GREEN',
@@ -412,6 +413,7 @@ def bar_to_row(ticker: str, b: dict) -> list:
         b.get("anat_v") or "", "" if b.get("anat_s") is None else b.get("anat_s"),
         "" if b.get("anat_rs") is None else int(bool(b.get("anat_rs"))), "" if b.get("anat_rs_sec") is None else int(bool(b.get("anat_rs_sec"))),
         b.get("anat_rs_bench") or "", 1 if b.get("anat_hl") else 0, b.get("anat_hl_ref") or "", "" if b.get("anat_hl_pct") is None else b.get("anat_hl_pct"),
+        1 if b.get("anat_ll") else 0, b.get("anat_ll_ref") or "", "" if b.get("anat_ll_pct") is None else b.get("anat_ll_pct"),
         # Delta extras
         _s(b, "sig_flp_up"),    _s(b, "sig_org_up"),
         _s(b, "sig_dd_up_red"), _s(b, "sig_d_up_red"),

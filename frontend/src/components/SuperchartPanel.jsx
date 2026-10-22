@@ -69,9 +69,17 @@ function AnatRow({ bars, hoursMap }) {
             <span className="rounded px-1 font-bold" style={{ fontSize: 9, background: '#0e7490', color: '#ecfeff' }}
               title={`HL💪🏆 — higher low with relative strength: this ▽△ ${b.anat_v === 'shake' ? '🌀' : '🔻'} bottom (💪 vs SPY and 🏆 vs ${b.anat_rs_bench || 'sector'}) holds ${b.anat_hl_pct != null ? '+' + b.anat_hl_pct + '%' : ''} above the 💪🏆 bottom of ${b.anat_hl_ref || '10-30 bars earlier'}.\nMeasured (HL_RS_V1, adj book exit): vs a random entry +1.03 pp VERIFY / +0.45 MINE (PASS) — a good bottom like any 💪🏆 bottom; but vs OTHER 💪🏆 bottoms −0.59 VERIFY: an UNDERCUT (lower low with 💪🏆) did better (+1.92 / +1.00), and the higher the HL the weaker (+8%+ only +0.22). CSV: ANAT_HL / ANAT_HL_REF / ANAT_HL_PCT.`}>HL{b.anat_hl_pct != null ? ` +${Math.round(b.anat_hl_pct)}%` : ''}</span>
           </div>) : null
+        // LL💪🏆 (2026-10-22, after HL_RS_V1, user "daamate"): the undercut — this 💪🏆 bottom's low is AT/BELOW the lowest
+        // 💪🏆 bottom of 10-30 bars earlier, RS still intact. HL_RS_V1 comparison arm: +1.92 VERIFY / +1.00 MINE vs control
+        // (HL +1.03 / +0.45). A lead, not yet a validated edge: sealed forward test LL_RS_FWD_V1.
+        const ll = b.anat_ll ? (
+          <div className="mt-px">
+            <span className="rounded px-1 font-bold" style={{ fontSize: 9, background: '#15803d', color: '#f0fdf4' }}
+              title={`LL💪🏆 — undercut with relative strength: this ▽△ ${b.anat_v === 'shake' ? '🌀' : '🔻'} bottom (💪 vs SPY and 🏆 vs ${b.anat_rs_bench || 'sector'}) went ${b.anat_ll_pct != null ? b.anat_ll_pct + '%' : ''} vs the 💪🏆 bottom of ${b.anat_ll_ref || '10-30 bars earlier'} — a spring-type retest while RS holds.\nHL_RS_V1 (comparison arm, adj book exit): +1.92 pp VERIFY / +1.00 MINE vs a random entry, better than HL💪🏆 (+1.03 / +0.45). A LEAD, not yet validated — forward test LL_RS_FWD_V1 (read ≥ 2027-04-01). CSV: ANAT_LL / ANAT_LL_REF / ANAT_LL_PCT.`}>LL{b.anat_ll_pct != null ? ` ${Math.round(b.anat_ll_pct)}%` : ''}</span>
+          </div>) : null
         return (
           <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
-              style={{ width: CELL_W, minWidth: CELL_W }}>{el}{hl}</td>
+              style={{ width: CELL_W, minWidth: CELL_W }}>{el}{hl}{ll}</td>
         )
       })}
     </tr>
@@ -2352,6 +2360,7 @@ export default function SuperchartPanel({
       'TC_BULL','TC_BEAR','TC_BULL_W','TC_BEAR_W',
       // ▽△ + HL💪🏆 (2026-10-22, backend/anat_hl.py): verdict, score, 💪 SPY-RS, 🏆 sector-RS (+bench), higher-low-with-RS flag, its reference bottom and % above — display only, unmeasured
       'ANAT_V','ANAT_S','ANAT_RS','ANAT_RS_SEC','ANAT_RS_BENCH','ANAT_HL','ANAT_HL_REF','ANAT_HL_PCT',
+      'ANAT_LL','ANAT_LL_REF','ANAT_LL_PCT',
       // DU/PU/PUP/PUU/DUU/DUP (2026-10-14): the P/D EMA-cross family with RSI + follow-through context (backend/pd_seq.py)
       'PD_BULL','PD_BEAR',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
@@ -2647,6 +2656,7 @@ export default function SuperchartPanel({
       (b.tc_bull ?? []).join(' '), (b.tc_bear ?? []).join(' '), (b.tc_bull_w ?? []).join(' '), (b.tc_bear_w ?? []).join(' '),
       b.anat_v ?? '', b.anat_s ?? '', b.anat_rs == null ? '' : (b.anat_rs ? 1 : 0), b.anat_rs_sec == null ? '' : (b.anat_rs_sec ? 1 : 0),
       b.anat_rs_bench ?? '', b.anat_hl ? 1 : 0, b.anat_hl_ref ?? '', b.anat_hl_pct ?? '',
+      b.anat_ll ? 1 : 0, b.anat_ll_ref ?? '', b.anat_ll_pct ?? '',
       (b.pd_bull ?? []).join(' '), (b.pd_bear ?? []).join(' '),
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
