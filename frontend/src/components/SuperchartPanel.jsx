@@ -61,9 +61,17 @@ function AnatRow({ bars, hoursMap }) {
         else if (a?.v === 'cont')
           el = <span className="rounded px-1 font-bold" style={{ fontSize: 11, background: '#14532d', color: '#86efac' }}
             title={`🔺 CONTINUATION (markup) · score ${a.s}`}>🔺</span>
+        // HL💪🏆 (2026-10-22, user, SNDK 03-09 → 03-30): this 🔻/🌀 bottom has 💪 AND 🏆 and its low is ABOVE the lowest
+        // 💪🏆 bottom of 10-30 bars earlier — a higher low held with relative strength (not a TC Double Bottom: TC needs
+        // equal lows and fires only on the middle-peak break). From bar_signals (backend/anat_hl.py). UNMEASURED.
+        const hl = b.anat_hl ? (
+          <div className="mt-px">
+            <span className="rounded px-1 font-bold" style={{ fontSize: 9, background: '#0e7490', color: '#ecfeff' }}
+              title={`HL💪🏆 — higher low with relative strength: this ▽△ ${b.anat_v === 'shake' ? '🌀' : '🔻'} bottom (💪 vs SPY and 🏆 vs ${b.anat_rs_bench || 'sector'}) holds ${b.anat_hl_pct != null ? '+' + b.anat_hl_pct + '%' : ''} above the 💪🏆 bottom of ${b.anat_hl_ref || '10-30 bars earlier'}.\nDisplay only — unmeasured (no edge claimed). CSV: ANAT_HL / ANAT_HL_REF / ANAT_HL_PCT.`}>HL{b.anat_hl_pct != null ? ` +${Math.round(b.anat_hl_pct)}%` : ''}</span>
+          </div>) : null
         return (
           <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
-              style={{ width: CELL_W, minWidth: CELL_W }}>{el}</td>
+              style={{ width: CELL_W, minWidth: CELL_W }}>{el}{hl}</td>
         )
       })}
     </tr>
@@ -2342,6 +2350,8 @@ export default function SuperchartPanel({
       'VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT',
       // 📶 TC (2026-10-22): Webull / Trading Central technical-signal mirror (backend/tc_events.py) — descriptive, TC_EVENTS_V1 0/24
       'TC_BULL','TC_BEAR','TC_BULL_W','TC_BEAR_W',
+      // ▽△ + HL💪🏆 (2026-10-22, backend/anat_hl.py): verdict, score, 💪 SPY-RS, 🏆 sector-RS (+bench), higher-low-with-RS flag, its reference bottom and % above — display only, unmeasured
+      'ANAT_V','ANAT_S','ANAT_RS','ANAT_RS_SEC','ANAT_RS_BENCH','ANAT_HL','ANAT_HL_REF','ANAT_HL_PCT',
       // DU/PU/PUP/PUU/DUU/DUP (2026-10-14): the P/D EMA-cross family with RSI + follow-through context (backend/pd_seq.py)
       'PD_BULL','PD_BEAR',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
@@ -2635,6 +2645,8 @@ export default function SuperchartPanel({
       b.ev_n ?? '', b.ev_ax ?? '',
       b.vbz_state ?? '', b.vbz_flip ?? '', b.vbz_top ?? '', b.vbz_bot ?? '',
       (b.tc_bull ?? []).join(' '), (b.tc_bear ?? []).join(' '), (b.tc_bull_w ?? []).join(' '), (b.tc_bear_w ?? []).join(' '),
+      b.anat_v ?? '', b.anat_s ?? '', b.anat_rs == null ? '' : (b.anat_rs ? 1 : 0), b.anat_rs_sec == null ? '' : (b.anat_rs_sec ? 1 : 0),
+      b.anat_rs_bench ?? '', b.anat_hl ? 1 : 0, b.anat_hl_ref ?? '', b.anat_hl_pct ?? '',
       (b.pd_bull ?? []).join(' '), (b.pd_bear ?? []).join(' '),
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,

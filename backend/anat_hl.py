@@ -1,0 +1,103 @@
+"""anat_hl.py — ▽△ fields + HL💪🏆 (higher low with RS) on every bar of /api/bar_signals (2026-10-22).
+
+User (SNDK 2026-03-09 → 03-30): the second bottom was 8 % ABOVE the first, both with 💪🏆 — not a TC
+Double Bottom (TC needs the two lows within ~3 % and only fires on the break of the middle peak), but in
+an uptrend a higher low held with relative strength is the stronger picture. "csv-shic chavcero".
+
+DEFINITION (display / export only — UNMEASURED, no edge claimed)
+  bottom bar  ▽△ v in (rev, shake) on the nightly anatomy store, with 💪 (close/SPY > EMA200, store `rs`)
+              AND 🏆 (close / sector ETF > EWM span 200, min 120 — the edges' 🏆RS formula, SPY fallback)
+  HL💪🏆 at t  t is a bottom bar AND at least one bottom bar exists in t-30 .. t-10, and low[t] is ABOVE
+              the lowest low of those earlier bottom bars. anat_hl_ref = that earlier bar's date,
+              anat_hl_pct = low[t] / low[ref] - 1 (%).
+
+Fields set on each bar dict: anat_v, anat_s, anat_rs, anat_rs_sec, anat_hl (bool), anat_hl_ref, anat_hl_pct.
+One source for the ▽△ chip, the Superchart CSV and bulk_export.
+"""
+from __future__ import annotations
+import os
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_S2E = {"Technology": "XLK", "Healthcare": "XLV", "Financials": "XLF", "Industrials": "XLI", "Materials": "XLB",
+        "Consumer Discretionary": "XLY", "Consumer Staples": "XLP", "Energy": "XLE", "Utilities": "XLU",
+        "Communication Services": "XLC", "Real Estate": "XLRE"}
+WIN_LO, WIN_HI = 10, 30
+
+
+def _bench():
+    """(etf price DataFrame indexed by date-str, sector map) — edge_replay's loader (auto-extends a stale parquet)."""
+    try:
+        import edge_replay as ER
+        px, smap = ER._load_rs_ref()
+        if px is not None:
+            px = px.copy(); px.index = px.index.astype(str).str[:10]
+            return px, smap or {}
+    except Exception:
+        pass
+    import json
+    px = pd.read_parquet(os.path.join(HERE, "..", "data", "etf_px.parquet")); px.index = px.index.astype(str).str[:10]
+    return px, json.load(open(os.path.join(HERE, "..", "data", "sector_map.json")))
+
+
+def compute(ticker: str) -> dict:
+    """{date: {anat_v, anat_s, anat_rs, anat_rs_sec, anat_hl, anat_hl_ref, anat_hl_pct}} over the ticker's full history."""
+    import duckdb
+    import pyarrow.parquet as pq
+    from studio.paths import DATA_DIR, db_path
+    from studio.db import UNIVERSE_PRIORITY_SQL as U
+    tk = ticker.upper().strip()
+    con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+    try:
+        B = con.execute(f"""SELECT CAST(date AS VARCHAR)[:10] d, low, close FROM bars WHERE ticker = ? AND universe <> 'index'
+            QUALIFY row_number() OVER (PARTITION BY date ORDER BY {U}) = 1 ORDER BY date""", [tk]).fetchdf()
+    finally:
+        con.close()
+    if B.empty:
+        return {}
+    path = os.path.join(DATA_DIR, "anatomy_signals.parquet")
+    A = pq.read_table(path, columns=["date", "v", "s", "rs"], filters=[("ticker", "==", tk)]).to_pandas() if os.path.exists(path) else pd.DataFrame(columns=["date", "v", "s", "rs"])
+    A["date"] = A["date"].astype(str).str[:10]
+    A = A.drop_duplicates("date").set_index("date").reindex(B.d)
+    v = A["v"].fillna("").astype(str).to_numpy()
+    s = pd.to_numeric(A["s"], errors="coerce").to_numpy()
+    rs = A["rs"].fillna(False).astype(bool).to_numpy()
+    px, smap = _bench()
+    et = _S2E.get(smap.get(tk, ""), None)
+    col = et if (et and et in px.columns) else "SPY"
+    b = pd.Series(B.d.to_numpy()).map(px[col]).to_numpy(float)
+    cl = B["close"].to_numpy(float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ratio = cl / b
+    ema = pd.Series(ratio).ewm(span=200, adjust=False, min_periods=120).mean().to_numpy()
+    sec = (ratio > ema) & ~np.isnan(ema) & ~np.isnan(ratio)
+    low = B["low"].to_numpy(float); D = B.d.to_numpy()
+    bottom = np.isin(v, ["rev", "shake"]) & rs & sec
+    out = {}
+    for i in range(len(B)):
+        hl, ref, pct = False, "", None
+        if bottom[i]:
+            lo_j = max(0, i - WIN_HI); hi_j = i - WIN_LO
+            if hi_j >= lo_j:
+                cand = [j for j in range(lo_j, hi_j + 1) if bottom[j]]
+                if cand:
+                    j = min(cand, key=lambda q: low[q])
+                    if low[i] > low[j]:
+                        hl, ref, pct = True, D[j], round(100 * (low[i] / low[j] - 1), 2)
+        out[D[i]] = {"anat_v": v[i] or None, "anat_s": (None if s[i] != s[i] else int(s[i])), "anat_rs": bool(rs[i]),
+                     "anat_rs_sec": bool(sec[i]), "anat_rs_bench": col, "anat_hl": hl, "anat_hl_ref": ref or None, "anat_hl_pct": pct}
+    return out
+
+
+def attach_bars(result, ticker: str):
+    """Set the ▽△ / HL fields on each bar dict in `result` (a list of bar dicts with 'date'). Never raises."""
+    try:
+        m = compute(ticker)
+        for bar in result:
+            f = m.get(str(bar.get("date"))[:10])
+            if f:
+                bar.update(f)
+    except Exception:
+        pass
+    return result

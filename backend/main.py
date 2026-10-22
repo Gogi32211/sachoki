@@ -6654,6 +6654,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _tc_attach(result, ticker)
         except Exception:
             log.debug("tc attach skipped", exc_info=True)
+        # ▽△ + HL💪🏆 (2026-10-22, user "csv-shic chavcero"): anatomy verdict, 💪 / 🏆 RS and the higher-low-with-RS
+        # flag on every bar — one source for the ▽△ chip, the Superchart CSV and bulk_export. Display only, unmeasured.
+        try:
+            from anat_hl import attach_bars as _hl_attach
+            _hl_attach(result, ticker)
+        except Exception:
+            log.debug("anat_hl attach skipped", exc_info=True)
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result
