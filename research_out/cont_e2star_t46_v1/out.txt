@@ -1,0 +1,33 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/cont_e2star_t46_v1/run.py:37: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/cont_e2star_t46_v1/run.py:37: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+[    3s] census (eligible): {'CE_T4': 1698, 'CE_T6': 651, 'C_T4_noE': 38190, 'C_T6_noE': 18952}
+[    4s] control 64641
+
+===== absolute: mean(adj) vs matched control, long book exit, pp =====
+CE_T4     $21-89  | MINE N    328 raw -1.37 adj +3.45 [+1.05,+6.35] 21:-0.86 22:+5.85 23:+1.99 | VERIFY N    507 raw +4.97 adj +2.56 [-1.08,+7.06] 24:-2.60 25:+4.75 26:+3.43
+CE_T4     $8-21   | MINE N    108 raw -1.58 adj +0.73 [-4.88,+8.76] 22:+10.02 23:-3.21 | VERIFY N    235 raw +5.94 adj +5.63 [-0.18,+13.13] 24:+13.39 25:+3.74 26:+3.93
+CE_T4     $89+    | MINE N    176 raw -1.98 adj +0.36 [-2.37,+3.20] 21:+2.21 22:+0.11 23:-0.02 | VERIFY N    271 raw +1.43 adj +1.20 [-2.19,+4.69] 24:-5.76 25:+4.51 26:+2.24
+CE_T6     $21-89  | MINE N    145 raw -2.18 adj +1.86 [-1.08,+4.60] 22:+4.05 23:-0.46 | VERIFY N    183 raw +1.04 adj -0.19 [-4.20,+3.79] 24:-0.71 25:-1.86 26:+1.50
+CE_T6     $8-21   | MINE THIN (n 35, raw -3.62 adj +0.95) | VERIFY THIN (n 80, raw +0.13 adj +0.07)
+CE_T6     $89+    | MINE THIN (n 56, raw -4.29 adj -1.86) | VERIFY N    125 raw +0.00 adj -1.00 [-6.35,+3.63] 24:-1.64 25:-1.26 26:-0.16
+C_T4_noE  $21-89  | MINE N   8792 raw -2.59 adj +0.39 [-0.15,+0.96] 21:-0.26 22:+0.29 23:+0.62 | VERIFY N  10119 raw +2.48 adj +0.59 [-0.20,+1.42] 24:+0.44 25:+0.80 26:+0.50
+C_T4_noE  $8-21   | MINE N   3277 raw -2.36 adj -0.73 [-2.30,+0.87] 21:-0.59 22:+0.75 23:-1.71 | VERIFY N   4466 raw +1.78 adj +0.16 [-1.34,+1.66] 24:+0.35 25:+0.34 26:-0.28
+C_T4_noE  $89+    | MINE N   4323 raw -2.43 adj -0.26 [-0.99,+0.40] 21:+0.09 22:-0.22 23:-0.39 | VERIFY N   5807 raw +2.01 adj +1.27 [+0.38,+2.11] 24:+0.98 25:+2.08 26:+0.38
+C_T6_noE  $21-89  | MINE N   4442 raw -2.71 adj +0.45 [-0.35,+1.22] 21:-0.30 22:-0.31 23:+1.30 | VERIFY N   4761 raw +2.68 adj +0.40 [-0.77,+1.48] 24:-0.51 25:+1.00 26:+0.56
+C_T6_noE  $8-21   | MINE N   1406 raw -2.14 adj +0.65 [-1.17,+2.27] 21:+1.76 22:+1.44 23:-0.05 | VERIFY N   1957 raw +3.64 adj +2.83 [+0.73,+4.88] 24:+2.42 25:+1.75 26:+4.90
+C_T6_noE  $89+    | MINE N   2476 raw -2.74 adj -0.92 [-1.98,+0.12] 21:-1.15 22:-1.12 23:-0.69 | VERIFY N   3222 raw +2.11 adj +1.20 [+0.05,+2.32] 24:+0.13 25:+2.08 26:+0.91
+
+===== descriptive: does E2★ add to the T?  CE_Tx − C_Tx_noE (adj) =====
+T4 $21-89  | MINE n 328/8792 Δ +3.06 | VERIFY n 507/10119 Δ +1.97
+T4 $8-21   | MINE n 108/3277 Δ +1.46 | VERIFY n 235/4466 Δ +5.46
+T4 $89+    | MINE n 176/4323 Δ +0.62 | VERIFY n 271/5807 Δ -0.06
+T6 $21-89  | MINE n 145/4442 Δ +1.41 | VERIFY n 183/4761 Δ -0.59
+T6 $8-21   | MINE n 35/1406 Δ +0.30 | VERIFY n 80/1957 Δ -2.76
+T6 $89+    | MINE n 56/2476 Δ -0.94 | VERIFY n 125/3222 Δ -2.20
+
+===== VERDICT ($21-89, k=2) =====
+CE_T4: MINE +3.45 · VERIFY +2.56 [-1.08,+7.06] · yrs same sign 2/3 → NULL
+CE_T6: MINE +1.86 · VERIFY -0.19 [-4.20,+3.79] · yrs same sign 2/3 → NULL
+[    4s] done

@@ -1,0 +1,25 @@
+{
+  "name": "CONT_E2STAR_T46_V1",
+  "sealed": "2026-10-22",
+  "question": "User: split ▽△ 🔺 + E2★ (same bar) by its T signal — study 🔺+E2★+T4 and 🔺+E2★+T6.",
+  "second_look": "YES — the parent cell 🔺+E2★ was read once in CONT_E2STAR_V1 (NULL in $21-89). The T4/T6 sub-cells' outcomes were NOT seen; the choice of T4/T6 came from a composition table (T4 1.45x enriched, T6 1.10x) with no outcome. Splitting a NULL parent risks finding a chance winner; a PASS here is a forward-test candidate only.",
+  "data": "1D bars (universe<>'index', priority dedup): t_sig, phys_e from bars; v from data/anatomy_signals.parquet. Liquid: close >= 8 and close*avg_vol_20d >= 3M at the signal bar. MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "cells": {
+    "CE_T4": "v='cont' AND phys_e='E2★' AND t_sig='T4' on bar t",
+    "CE_T6": "v='cont' AND phys_e='E2★' AND t_sig='T6' on bar t",
+    "C_T4_noE": "v='cont' AND t_sig='T4' AND phys_e != 'E2★' (descriptive comparator)",
+    "C_T6_noE": "v='cont' AND t_sig='T6' AND phys_e != 'E2★' (descriptive comparator)"
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp",
+  "control": "random-phase every-40th liquid bar per ticker; strata date x band x ATR% quintile; adj = ret - control stratum mean (per window)",
+  "tests": {
+    "T4": "mean(adj | CE_T4), $21-89, two-sided",
+    "T6": "mean(adj | CE_T6), $21-89, two-sided"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": "VERIFY CI excludes 0, same sign in MINE, same sign in >= 2 of 3 VERIFY years; N >= 100 in each window else THIN (no verdict)",
+  "descriptive": "CE_Tx - C_Tx_noE (does E2★ add to the T), $8-21 and $89+ bands, per-year table.",
+  "expectation": "Both NULL. T4 may look positive in 2025 (the known T4 2025 artifact) but not in MINE; T6 THIN or NULL.",
+  "builds": "none; a PASS is a forward-test candidate, not a chip."
+}
