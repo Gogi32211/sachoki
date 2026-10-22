@@ -1,0 +1,46 @@
+/Users/sachoki/Desktop/sachoki-desktop/research_out/base_build_v1/run.py:45: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/research_out/base_build_v1/run.py:45: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/research_out/base_build_v1/run.py:93: RuntimeWarning: divide by zero encountered in divide
+  A6 = (hh - ll) / ll <= 0.20
+/Users/sachoki/Desktop/sachoki-desktop/research_out/base_build_v1/run.py:93: RuntimeWarning: invalid value encountered in divide
+  A6 = (hh - ll) / ll <= 0.20
+
+===== TEST A · ▽△ 🔻 bars, RS at the bar · quadrant levels (adj pp) and LEADER − LAGGARD =====
+all $21+ 
+   MINE   LEADER:+0.32(n13076) BOTH:+0.39(n59136) NONE:+0.59(n150375) LAGGARD:-0.07(n9778) | LEADER−LAGGARD +0.39 [-0.37,+1.13] 22:+0.22 23:+0.70
+   VERIFY LEADER:+1.76(n20168) BOTH:+1.17(n65965) NONE:-0.41(n201152) LAGGARD:-1.05(n6886) | LEADER−LAGGARD +2.80 [+2.08,+3.53] 24:+0.80 25:+4.36 26:+3.33
+$21-89   
+   MINE   LEADER:+0.59(n8110) BOTH:+0.48(n36121) NONE:+0.46(n102703) LAGGARD:-0.35(n6396) | LEADER−LAGGARD +0.94 [-0.03,+1.88] 22:-0.10 23:+2.71
+   VERIFY LEADER:+2.13(n11574) BOTH:+1.16(n35882) NONE:-0.42(n126892) LAGGARD:-0.72(n3593) | LEADER−LAGGARD +2.85 [+1.76,+3.92] 24:+1.13 25:+5.24 26:+2.02
+$89+     
+   MINE   LEADER:-0.11(n4966) BOTH:+0.27(n23015) NONE:+0.87(n47672) LAGGARD:+0.46(n3382) | LEADER−LAGGARD -0.57 [-1.58,+0.37] 22:+1.01 23:-1.83
+   VERIFY LEADER:+1.26(n8594) BOTH:+1.17(n30083) NONE:-0.39(n74260) LAGGARD:-1.40(n3293) | LEADER−LAGGARD +2.65 [+1.73,+3.61] 24:+0.43 25:+3.37 26:+4.39
+NASDAQ   
+   MINE   LEADER:+0.32(n4541) BOTH:+0.52(n22766) NONE:+0.29(n61022) LAGGARD:+0.84(n3802) | LEADER−LAGGARD -0.52 [-1.62,+0.45] 22:-0.79 23:-0.22
+   VERIFY LEADER:+2.31(n7062) BOTH:+1.77(n26772) NONE:-0.71(n77507) LAGGARD:-0.87(n2877) | LEADER−LAGGARD +3.18 [+1.94,+4.46] 24:+0.90 25:+4.40 26:+4.18
+other    
+   MINE   LEADER:+0.32(n8535) BOTH:+0.32(n36370) NONE:+0.79(n89353) LAGGARD:-0.65(n5976) | LEADER−LAGGARD +0.97 [+0.10,+1.86] 22:+0.67 23:+1.64
+   VERIFY LEADER:+1.46(n13106) BOTH:+0.75(n39193) NONE:-0.22(n123645) LAGGARD:-1.17(n4009) | LEADER−LAGGARD +2.63 [+1.84,+3.37] 24:+0.52 25:+4.51 26:+2.68
+
+===== TEST B · 🔻→🔺 trap events, RS at the 🔻 bar · quadrant levels (adj pp) and LEADER − LAGGARD =====
+all $21+ 
+   MINE   LEADER:+0.46(n542) BOTH:+0.08(n3418) NONE:-0.15(n4789) LAGGARD:-1.31(n499) | 🔺no-bottom -0.13 | LEADER−LAGGARD +1.77 [-0.34,+3.66] 22:+1.77 23:+2.10
+   VERIFY LEADER:+1.45(n925) BOTH:+0.48(n4572) NONE:-0.55(n6477) LAGGARD:+0.25(n415) | 🔺no-bottom +0.72 | LEADER−LAGGARD +1.20 [-1.48,+3.52] 24:+1.47 25:+0.95 26:+1.40
+$21-89   
+   MINE   LEADER:+1.11(n341) BOTH:+0.04(n1998) NONE:-0.32(n3089) LAGGARD:-1.58(n324) | 🔺no-bottom +0.03 | LEADER−LAGGARD +2.69 [+0.19,+5.11] 22:+1.58 23:+4.33
+   VERIFY LEADER:+2.08(n531) BOTH:+0.56(n2390) NONE:-0.62(n4020) LAGGARD:-0.09(n220) | 🔺no-bottom +0.87 | THIN
+$89+     
+   MINE   LEADER:-0.65(n201) BOTH:+0.13(n1420) NONE:+0.17(n1700) LAGGARD:-0.80(n175) | 🔺no-bottom -0.42 | THIN
+   VERIFY LEADER:+0.60(n394) BOTH:+0.40(n2182) NONE:-0.43(n2457) LAGGARD:+0.63(n195) | 🔺no-bottom +0.51 | THIN
+NASDAQ   
+   MINE   LEADER:+0.68(n199) BOTH:+0.23(n1378) NONE:-0.12(n1871) LAGGARD:-0.62(n193) | 🔺no-bottom -0.66 | THIN
+   VERIFY LEADER:+1.73(n355) BOTH:+0.59(n1759) NONE:-0.91(n2410) LAGGARD:+0.88(n171) | 🔺no-bottom +1.06 | THIN
+other    
+   MINE   LEADER:+0.33(n343) BOTH:-0.02(n2040) NONE:-0.16(n2918) LAGGARD:-1.74(n306) | 🔺no-bottom +0.25 | LEADER−LAGGARD +2.07 [-0.12,+4.31] 22:+2.56 23:+2.31
+   VERIFY LEADER:+1.27(n570) BOTH:+0.41(n2813) NONE:-0.33(n4067) LAGGARD:-0.20(n244) | 🔺no-bottom +0.45 | THIN
+
+===== VERDICT ($21+, k=2) =====
+A: MINE +0.39 · VERIFY +2.80 [+2.08,+3.53] · VERIFY yrs>0 3/3 → PASS
+B: MINE +1.77 · VERIFY +1.20 [-1.48,+3.52] · VERIFY yrs>0 3/3 → NULL

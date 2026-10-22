@@ -1,0 +1,26 @@
+{
+  "name": "ANAT_RS_QUAD_V1",
+  "sealed": "2026-10-22",
+  "question": "User: ▽△ 💪 (RS vs SPY) and 🏆RS (RS vs sector ETF) together — compare. Book prior on cluster edges: 'only sector intact' (leader in a beaten sector) = sniper, 'only SPY intact' (laggard carried by a hot sector) = trap. Does the same split hold on ▽△ bottoms and on the 🔻→🔺 trap?",
+  "second_look": "▽△ 🔻 outcomes were read before (TURN_V1 family, BOTTOM_EVIDENCE, RS_TURN_ADJ_V1, BASE audit); the four-quadrant split on ▽△ was never read.",
+  "data": "Population and outcomes exactly as BASE_BUILD_V1 (run.py imported, same seed): liquid $21+ bars, adj = long book-exit return minus control (date x band x ATR% quintile). MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20.",
+  "rs": {
+    "SPY": "▽△ 💪 as displayed: anatomy_signals.rs (close/SPY above its EMA200, alpha 2/201, warmup 120)",
+    "SEC": "🏆RS as the edges compute it: close/sector ETF (XL*, data/sector_map.json) > EWM span 200 (min 120); SPY fallback when no sector"
+  },
+  "cells": {
+    "LEADER": "SEC ✓ and SPY ✗",
+    "LAGGARD": "SEC ✗ and SPY ✓",
+    "BOTH": "SEC ✓ and SPY ✓",
+    "NONE": "SEC ✗ and SPY ✗"
+  },
+  "test_A": "▽△ 🔻 bars (v='rev') at t, RS at t: Δ_A = mean adj(LEADER) - mean adj(LAGGARD), $21+",
+  "test_B": "🔻→🔺 events (v[t-1]='rev', v[t]='cont', entry from t), RS at t-1: Δ_B = mean adj(LEADER) - mean adj(LAGGARD), $21+",
+  "k": 2,
+  "registered_direction": "Δ > 0 (leader beats laggard) for both",
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": "VERIFY CI excludes 0 with Δ > 0, Δ > 0 in MINE, Δ > 0 in >= 2 of 3 VERIFY years; both cells >= 300 in each window else THIN",
+  "descriptive": "all four quadrants' levels; each quadrant vs 🔺-no-bottom for the trap; bands $21-89 / $89+; NASDAQ-listed vs other.",
+  "expectation": "A PASS-leaning (the edge-level finding should carry to ▽△ bottoms): LEADER > LAGGARD by ~1-2 pp. B direction the same but THIN or wide (off-diagonal trap events are few).",
+  "builds": "none by default; an A pass → proposal to show 🏆 beside 💪 on the ▽△ chip (additive, user decides)."
+}
