@@ -1,0 +1,19 @@
+{
+  "name": "OBIB_QUALITY_V1",
+  "sealed": "2026-10-23",
+  "question": "User: does TC's Criteria-that-Support count on Outside / Inside Bars (OB↑q0-5, IB↑q0-4, added 2026-10-22) order outcomes? OB↑ and IB↑ alone were ~0 in TC_TOKEN_LEAGUE_V1; the q ladder was never read.",
+  "data": "data/tc_signals.parquet (rebuilt 2026-10-22 with OB/IB q; daily tc_bull / tc_bear), 1D bars (universe<>'index', priority dedup). close >= 8 at t. MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "quality": "OB q0-5: wider 2nd bar (range >= 1.5x previous) · sharp 5-bar inbound trend (|c[t-1]/c[t-6]-1| >= 2 ATR%) · also covers bar t-2 · higher volume than t-1 · close in the third away from the prior trend. IB q0-4: sharp inbound trend · wide 1st bar (>= 1.5 ATR) · 2nd bar <= 50 % of the 1st · lower volume (backend/tc_events.obib_quality).",
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp",
+  "control": "random-phase every-40th bar per ticker (close >= 8); strata date x band x ATR% quintile; adj = ret - control stratum mean (per window)",
+  "tests": {
+    "OB": "$21-89 OB↑: mean adj(q >= 4) - mean adj(q <= 1)",
+    "IB": "$21-89 IB↑: mean adj(q >= 3) - mean adj(q <= 1)"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": "VERIFY top - bottom > 0 with CI excluding 0, > 0 in MINE, > 0 in >= 2 of 3 VERIFY years, and Spearman rho(q, rung mean adj) > 0 in VERIFY; top and bottom >= 300 events each in VERIFY else THIN",
+  "descriptive": "every q rung level; $8-21 and $89+; OB↓ / IB↓ q ladders as long-veto reads; each criterion alone (OB: 5, IB: 4) with/without.",
+  "expectation": "Both NULL (TC candle tokens carry ~0 alone; the q mostly measures bar size and volume = energy, not direction). If anything OB↑ high q slightly better (absorbed effort).",
+  "builds": "none by default; a PASS → the measured q meaning goes into the 📶 tooltip, user decides."
+}
