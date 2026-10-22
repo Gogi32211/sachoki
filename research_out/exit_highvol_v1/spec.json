@@ -1,0 +1,20 @@
+{
+  "name": "EXIT_HIGHVOL_V1",
+  "sealed": "2026-10-22",
+  "question": "User: the book exit (trail clip(12 x ATR%, 15%, 60%), 60 bars) fits poorly on very volatile names — RDW (ATR ~10%) gave back most of +190%, RGTI/QBTS were cut early. Does a different exit capture more on high-ATR book entries? Peak signals (🔄+) as exits were already measured HARMFUL (TURN_USE_V1: −2.2 pp full, −0.5 pp half) and are NOT re-tested.",
+  "population": "BOOK edge fires: E_any (OR of all E_* masks, edge_replay frame 60 months DV >= 3M; MASSIVE_DATA/TC_CONVERGENCE_V1/spine_tc.parquet built 2026-10-22), per-ticker 5-bar cooldown, close >= 8, ATR14/close >= 6% at the fire bar.",
+  "data": "OHLC from bars (universe<>'index', priority dedup). MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "exits": {
+    "BOOK": "entry open[t+1]+15bp; stop -15%; trail = clip(12 x ATR%, 15%, 60%) from the running high; 60 bars; exit-15bp (stop-first inside a bar)",
+    "A_CAP35": "as BOOK but trail clip(12 x ATR%, 15%, 35%)",
+    "B_HALF_10ATR": "as BOOK; half the position is sold at entry x (1 + 10 x ATR%) when reached (gap-through → that bar's open); the other half keeps the BOOK trail; a stop/trail hit before the target exits everything; stop-first when both in one bar",
+    "C_HALF_50": "as B but the target is a fixed +50%"
+  },
+  "contrast": "paired per trade: Δ = variant return − BOOK return (same entry); CI = day-clustered bootstrap (2000)",
+  "k": 3,
+  "alpha": "two-sided 0.05/3",
+  "pass": "VERIFY Δ > 0 with CI excluding 0, Δ > 0 in MINE, and the variant's worst calendar year (mean return, years with >= 100 trades) >= BOOK's worst year",
+  "descriptive": "ATR bands 6-8 / 8-12 / 12+ %; price bands; ATR < 6% book fires as a sanity contrast (not tested); win rate, mean, median, 5 % tails; the share of trades that reach each target.",
+  "expectation": "A ≈ 0 or slightly positive (protects RDW-type give-backs, cuts RGTI-type tails). B/C most promising: small positive Δ (+0.3..+1 pp) with a better worst year; C fires rarely at ATR 6-8 %.",
+  "builds": "none by default; a PASS → proposal of a high-ATR exit rule (edge_replay._pathsim option + Replay/Superchart display) for the user to decide; ATR < 6 % names keep the ATR law."
+}
