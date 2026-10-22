@@ -196,6 +196,9 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     nice -n 10 .venv/bin/python pd_seq_build.py || echo "  ⚠ P/D sequence store failed"
     echo "──── ⚖️ EVIDENCE store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python evidence_build.py || { echo "  ⚠ EVIDENCE store failed"; DEGRADED=1; }
+    # 📶 TC store (2026-10-22): Webull / Trading Central events, daily + weekly → data/tc_signals.parquet
+    echo "──── 📶 TC store  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python tc_build.py || { echo "  ⚠ TC store failed (Superchart falls back to live compute)"; DEGRADED=1; }
 
     # ▽△ BOTTOM-ANATOMY history (2026-09-11): the per-session verdict + 0-8 score that /api/day1h
     # draws on the chart, for the whole universe and the whole history → data/anatomy_signals.parquet.

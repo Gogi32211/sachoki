@@ -2303,7 +2303,7 @@ export default function SuperchartPanel({
       // ⛰ VBZ (2026-10-22): state vs the latest volume-peak body zone (A above · I inside · B below), flip ↑/↓, zone top/bot — descriptive (VBB_RETEST_V1 0/8)
       'VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT',
       // 📶 TC (2026-10-22): Webull / Trading Central technical-signal mirror (backend/tc_events.py) — descriptive, TC_EVENTS_V1 0/24
-      'TC_BULL','TC_BEAR',
+      'TC_BULL','TC_BEAR','TC_BULL_W','TC_BEAR_W',
       // DU/PU/PUP/PUU/DUU/DUP (2026-10-14): the P/D EMA-cross family with RSI + follow-through context (backend/pd_seq.py)
       'PD_BULL','PD_BEAR',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
@@ -2596,7 +2596,7 @@ export default function SuperchartPanel({
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.vbz_state ?? '', b.vbz_flip ?? '', b.vbz_top ?? '', b.vbz_bot ?? '',
-      (b.tc_bull ?? []).join(' '), (b.tc_bear ?? []).join(' '),
+      (b.tc_bull ?? []).join(' '), (b.tc_bear ?? []).join(' '), (b.tc_bull_w ?? []).join(' '), (b.tc_bear_w ?? []).join(' '),
       (b.pd_bull ?? []).join(' '), (b.pd_bear ?? []).join(' '),
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,
@@ -3075,6 +3075,27 @@ export default function SuperchartPanel({
                           <td key={i} className="px-0 py-0.5 text-center border-r border-white/[0.05] font-mono leading-tight"
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 9 }}
                               title={(bl.length || br.length) ? `📶 TC\nbull: ${bl.join(', ') || '—'}\nbear: ${br.join(', ') || '—'}` : ''}>
+                            {bl.length > 0 && <div className="text-emerald-300">{show(bl, 2)}</div>}
+                            {br.length > 0 && <div className="text-rose-400">{show(br, 2)}</div>}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
+                  /* 📶 TC·W (2026-10-22): the WEEKLY Webull / Trading Central events (same definitions on ISO-week bars),
+                     shown on the week's last trading day; an unfinished week is never shown (it would repaint). */
+                  add('tcw', '📶 TC·W', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="📶 TC·W — WEEKLY Webull / Trading Central events: the same indicator, candlestick and classic-pattern definitions as the 📶 TC row, computed on weekly bars and stamped on the week's last trading day (Webull's 'Weekly' entries). The current, unfinished week is not shown.">📶W</td>
+                      {bars.map((b, i) => {
+                        const bl = b.tc_bull_w ?? [], br = b.tc_bear_w ?? []
+                        const show = (arr, n) => arr.length > n ? arr.slice(0, n).join(' ') + ` +${arr.length - n}` : arr.join(' ')
+                        return (
+                          <td key={i} className="px-0 py-0.5 text-center border-r border-white/[0.05] font-mono leading-tight"
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 9 }}
+                              title={(bl.length || br.length) ? `📶 TC weekly\nbull: ${bl.join(', ') || '—'}\nbear: ${br.join(', ') || '—'}` : ''}>
                             {bl.length > 0 && <div className="text-emerald-300">{show(bl, 2)}</div>}
                             {br.length > 0 && <div className="text-rose-400">{show(br, 2)}</div>}
                           </td>

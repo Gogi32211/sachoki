@@ -1107,26 +1107,86 @@ def labels(bull, bear, ex, ex2=None, ex3=None):
     return out_b, out_r
 
 
-def attach_bars(result: list, ticker: str) -> None:
-    """tc_bull / tc_bear lists per bar dict of api_bar_signals (1d), from the ticker's full history."""
-    import os, duckdb
-    db = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "studio_analytics.duckdb")
-    con = duckdb.connect(db, read_only=True)
+def weekly_bars(dates, o, h, l, c, v):
+    """Daily → weekly (ISO week): o first, h max, l min, c last, v sum; stamped on the week's LAST trading date.
+    The final week is dropped unless it ended on a Friday (an unfinished week would repaint its events)."""
+    import pandas as pd
+    d = pd.to_datetime(pd.Series([str(x)[:10] for x in dates]))
+    iso = d.dt.isocalendar(); key = (iso["year"].astype(int) * 100 + iso["week"].astype(int)).to_numpy()
+    df = pd.DataFrame({"k": key, "d": d.dt.strftime("%Y-%m-%d"), "wd": d.dt.weekday, "o": o, "h": h, "l": l, "c": c, "v": v})
+    g = df.groupby("k", sort=True)
+    w = pd.DataFrame({"d": g.d.last(), "wd": g.wd.last(), "o": g.o.first(), "h": g.h.max(), "l": g.l.min(), "c": g.c.last(), "v": g.v.sum()})
+    if len(w) and w.wd.iloc[-1] != 4:
+        w = w.iloc[:-1]
+    return w.reset_index(drop=True)
+
+
+def events_frame(dates, o, h, l, c, v):
+    """{date: (bull list, bear list, weekly bull list, weekly bear list)} for one ticker's full daily history."""
+    o, h, l, c, v = (np.asarray(x, float) for x in (o, h, l, c, v))
+    out = {}
+    if len(c) >= 60:
+        lb, lr = labels(*compute(o, h, l, c, v))
+        for d, a, b in zip(dates, lb, lr):
+            if a or b:
+                out[str(d)[:10]] = [a, b, [], []]
+    w = weekly_bars(dates, o, h, l, c, v)
+    if len(w) >= 60:
+        wb, wr = labels(*compute(w.o.to_numpy(), w.h.to_numpy(), w.l.to_numpy(), w.c.to_numpy(), w.v.to_numpy()))
+        for d, a, b in zip(w.d, wb, wr):
+            if a or b:
+                r = out.setdefault(str(d)[:10], [[], [], [], []]); r[2] = a; r[3] = b
+    return out
+
+
+STORE = None   # data/tc_signals.parquet (nightly, backend/tc_build.py)
+
+
+def _store_rows(ticker: str):
+    """Rows of the nightly store for one ticker if the store is at least as fresh as the ticker's last bar."""
+    import os, json, duckdb
+    data = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+    pq = os.path.join(data, "tc_signals.parquet"); meta = os.path.join(data, "tc_signals.meta.json")
+    if not (os.path.exists(pq) and os.path.exists(meta)):
+        return None, None
+    as_of = json.load(open(meta)).get("as_of")
+    con = duckdb.connect()
     try:
-        df = con.execute("""WITH r AS (SELECT date, open, high, low, close, volume, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
-            FROM bars WHERE ticker = ?) SELECT date, open, high, low, close, volume FROM r WHERE rn = 1 ORDER BY date""", [ticker.upper()]).fetchdf()
+        rows = con.execute("SELECT date, tc_bull, tc_bear, tc_bull_w, tc_bear_w FROM read_parquet(?) WHERE ticker = ?", [pq, ticker.upper()]).fetchall()
     finally:
         con.close()
-    if len(df) < 60:
+    return as_of, rows
+
+
+def attach_bars(result: list, ticker: str) -> None:
+    """tc_bull / tc_bear (daily events) and tc_bull_w / tc_bear_w (WEEKLY events, on the week's last trading day)
+    per bar dict of api_bar_signals (1d). Reads the nightly store when it covers the ticker's last bar, else computes live."""
+    import os, duckdb
+    if not result:
         return
-    bull, bear, ex, ex2, ex3 = compute(df.open.to_numpy(), df.high.to_numpy(), df.low.to_numpy(), df.close.to_numpy(), df.volume.to_numpy())
-    lb, lr = labels(bull, bear, ex, ex2, ex3)
-    m = {str(d)[:10]: (a, b) for d, a, b in zip(df.date, lb, lr)}
+    last_bar = max(str(b.get("date"))[:10] for b in result)
+    m = None
+    try:
+        as_of, rows = _store_rows(ticker)
+        if as_of and rows is not None and as_of >= last_bar:
+            m = {str(d)[:10]: [(a or "").split(), (b or "").split(), (cw or "").split(), (dw or "").split()] for d, a, b, cw, dw in rows}
+    except Exception:
+        m = None
+    if m is None:
+        db = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "studio_analytics.duckdb")
+        con = duckdb.connect(db, read_only=True)
+        try:
+            df = con.execute("""WITH r AS (SELECT date, open, high, low, close, volume, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
+                FROM bars WHERE ticker = ?) SELECT date, open, high, low, close, volume FROM r WHERE rn = 1 ORDER BY date""", [ticker.upper()]).fetchdf()
+        finally:
+            con.close()
+        if len(df) < 60:
+            return
+        m = events_frame(df.date.to_numpy(), df.open.to_numpy(), df.high.to_numpy(), df.low.to_numpy(), df.close.to_numpy(), df.volume.to_numpy())
     for bar in result:
         r = m.get(str(bar.get("date"))[:10])
         if not r:
             continue
-        if r[0]:
-            bar["tc_bull"] = r[0]
-        if r[1]:
-            bar["tc_bear"] = r[1]
+        for key, val in zip(("tc_bull", "tc_bear", "tc_bull_w", "tc_bear_w"), r):
+            if val:
+                bar[key] = val
