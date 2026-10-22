@@ -1,0 +1,17 @@
+{
+  "name": "PHYS_VOL_TZL_V1",
+  "sealed": "2026-10-23",
+  "question": "User: physics + VOL7 + UDN★V + L-VX + OVD + T/Z/L (the bar-description language) — the last one is likely important. PHYS_VOL_V1: physics+volume spread +2.29 vs physics +1.59 vs ATR/price/RSI +1.17 (all bars); nothing added on 💪🏆 bottoms.",
+  "data": "same bars, label, windows, model settings and volume features as PHYS_VOL_V1.",
+  "tzl_features": "t_sig, z_sig, l_sig codes; ne_suffix, wick_suffix, penetration_suffix, close_suffix, full_suffix; bar_body_wick, bar_gap_range, bar_line5; vol_bucket; and the same T/Z code and L code on t-1 and t-2 (3-bar sequence). All label-encoded categories.",
+  "tests": {
+    "A_all": "VERIFY prediction-quintile spread (per date) of PHYS+VOL+TZL minus PHYS+VOL, all bars",
+    "B_bottoms": "the same on ▽△ 💪🏆 bottoms"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (1000) of Δ",
+  "pass": "Δ >= +1.0 pp AND CI excludes 0 AND Δ > 0 in >= 2 of 3 VERIFY years",
+  "descriptive": "total ladder of the full model vs ATR/price/RSI; gain shares of the TZL features; spread of a TZL-only model (with the baseline) for reference.",
+  "expectation": "A +0.2..+0.5 (NULL), mostly from suffixes and L-lines; B larger (the book's bottom edges speak T/Z/L) but < +1 pp.",
+  "builds": "none by default; a PASS → inspect the interactions used and validate that structure separately; no UI change without the user."
+}

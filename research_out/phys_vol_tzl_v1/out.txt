@@ -1,0 +1,34 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_vol_tzl_v1/run.py:40: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_vol_tzl_v1/run.py:40: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+[   18s] bars 5515436 eligible 2584796
+[   22s] labelled 2472226 · bottoms 197544
+[   29s] features built
+coverage VOL7   MINE  99.6% · VERIFY  99.2%
+coverage UDN★V  MINE  95.2% · VERIFY  97.0%
+coverage L-VX   MINE  33.2% · VERIFY  32.9%
+coverage OVD    MINE  39.2% · VERIFY  39.1%
+[   36s] volume features 46
+[   39s] TZL features 16
+
+===== A_all · VERIFY n 1395501 =====
+ladder PHYS+VOL+TZL: -1.41 -0.01 +0.07 +0.32 +1.02  spread +2.43
+ladder PHYS+VOL    : -1.34 -0.00 +0.00 +0.38 +0.95  spread +2.29
+Δ (full − base) +0.14 [+0.03,+0.26] · years 24:+0.08 25:+0.14 26:+0.24
+gain share % (full): {'phys_s_net_r': 13.6, 'atr_r': 11.9, 'logc': 10.5, 'phys_e_raw_r': 5.6, 'phys_h_raw_r': 5.3, 'phys_m_raw_r': 5.2, 'lb_nv_l34': 3.9, 'phys_k_x_r': 3.6, 'phys_m': 3.5, 'rsi': 3.1, 'v7_prior': 2.7, 'lb_nv_neg_c': 2.4, 'phys_c_raw_r': 2.4, 'phys_e': 1.9}
+reference spreads: ATR/price/RSI +1.17 · +TZL only +1.15 · PHYS+VOL +2.29 · PHYS+VOL+TZL +2.43
+TZL gain share % (full): {'tzl_bar_line5': 1.2, 'tzl_tz_2': 0.7, 'tzl_tz_1': 0.5, 'tzl_z_sig': 0.4, 'tzl_full_suffix': 0.4, 'tzl_bar_gap_range': 0.3, 'tzl_bar_body_wick': 0.3, 'tzl_l_2': 0.3, 'tzl_l_1': 0.3, 'tzl_close_suffix': 0.2, 'tzl_t_sig': 0.2, 'tzl_l_sig': 0.1, 'tzl_wick_suffix': 0.1, 'tzl_vol_bucket': 0.1, 'tzl_penetration_suffix': 0.1, 'tzl_ne_suffix': 0.0}
+
+===== B_bottoms · VERIFY n 103921 =====
+ladder PHYS+VOL+TZL: +0.73 +1.28 +1.27 +1.44 +1.74  spread +1.01
+ladder PHYS+VOL    : +0.69 +1.18 +1.37 +1.75 +1.47  spread +0.78
+Δ (full − base) +0.23 [-0.13,+0.58] · years 24:+0.25 25:+0.01 26:+0.48
+gain share % (full): {'logc': 11.9, 'atr_r': 11.7, 'phys_s_net_r': 8.3, 'phys_e_raw_r': 6.4, 'phys_c_raw_r': 4.5, 'phys_h_raw_r': 4.5, 'v7_prior': 4.1, 'phys_k_x_r': 4.1, 'rsi': 4.1, 'phys_m_raw_r': 3.8, 'v7_ratio': 2.7, 'phys_r_raw_r': 2.4, 'ov_handoff60': 1.9, 'tzl_tz_1': 1.8}
+reference spreads: ATR/price/RSI -0.06 · +TZL only +0.47 · PHYS+VOL +0.78 · PHYS+VOL+TZL +1.01
+TZL gain share % (full): {'tzl_tz_1': 1.8, 'tzl_bar_line5': 1.6, 'tzl_full_suffix': 1.5, 'tzl_tz_2': 1.3, 'tzl_bar_body_wick': 1.1, 'tzl_l_2': 1.0, 'tzl_l_1': 0.6, 'tzl_vol_bucket': 0.6, 'tzl_t_sig': 0.4, 'tzl_z_sig': 0.4, 'tzl_l_sig': 0.3, 'tzl_bar_gap_range': 0.3, 'tzl_penetration_suffix': 0.2, 'tzl_close_suffix': 0.2, 'tzl_wick_suffix': 0.2, 'tzl_ne_suffix': 0.1}
+
+===== VERDICT (k=2) =====
+A_all: Δ +0.14 [+0.03,+0.26] · years>0 3/3 → NULL
+B_bottoms: Δ +0.23 [-0.13,+0.58] · years>0 3/3 → NULL
+[   74s] done
