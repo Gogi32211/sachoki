@@ -1086,14 +1086,52 @@ def compute(o, h, l, c, v):
     return bull, bear, ex, ex2, ex3
 
 
-def labels(bull, bear, ex, ex2=None, ex3=None):
+def obib_quality(o, h, l, c, v):
+    """TC 'Criteria that Support' counts for Outside / Inside Bars (2026-10-22, user: "OB da IB-s xarisxi").
+    Returns q arrays (ints): ob_b / ob_r (0-5) and ib_b / ib_r (0-4); direction-specific only through the close.
+      OB: (1) wider second bar: range >= 1.5 x previous range · (2) sharper inbound trend: |close[t-1]/close[t-6]-1| >= 2 x ATR%
+          · (3) more bars encompassed: also covers bar t-2 · (4) higher volume than the previous bar
+          · (5) close near the extreme AWAY from the prior trend: bullish close in the top third, bearish in the bottom third
+      IB: (1) sharper inbound trend (as OB 2) · (2) wide first bar: previous range >= 1.5 x ATR · (3) small second bar:
+          range <= 50 % of the previous range · (4) lower volume on the inside bar than on the previous bar"""
+    o, h, l, c, v = (np.asarray(x, float) for x in (o, h, l, c, v))
+    n = len(c)
+    pc = np.r_[np.nan, c[:-1]]
+    tr = np.nanmax(np.vstack([h - l, np.abs(h - pc), np.abs(l - pc)]), axis=0)
+    atr = np.full(n, np.nan)
+    if n >= 15:
+        atr[14] = np.nanmean(tr[1:15])
+        for t in range(15, n):
+            atr[t] = (atr[t - 1] * 13 + tr[t]) / 14
+    rng = h - l
+    prev = lambda x, k=1: np.r_[np.full(k, np.nan), x[:-k]]
+    rng1 = prev(rng); h2 = prev(h, 2); l2 = prev(l, 2); v1 = prev(v); atr1 = prev(atr)
+    c1 = prev(c); c6 = prev(c, 6)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        sharp = np.abs(c1 / c6 - 1) >= 2 * (atr1 / c1)
+        cp = (c - l) / rng
+    wider = rng >= 1.5 * rng1
+    more = (h > h2) & (l < l2)
+    volup = v > v1
+    ob_base = wider.astype(int) + sharp.astype(int) + more.astype(int) + volup.astype(int)
+    ob_b = ob_base + (cp >= 2 / 3).astype(int)
+    ob_r = ob_base + (cp <= 1 / 3).astype(int)
+    ib = sharp.astype(int) + (rng1 >= 1.5 * atr1).astype(int) + (rng <= 0.5 * rng1).astype(int) + (v < v1).astype(int)
+    return {"ob_b": ob_b, "ob_r": ob_r, "ib_b": ib, "ib_r": ib}
+
+
+def labels(bull, bear, ex, ex2=None, ex3=None, qual=None):
+    """qual (optional, from obib_quality): OB/IB tokens get the TC support count, e.g. OB↑q3 / IB↓q2."""
     out_b, out_r = [], []
     if ex2 is None: ex2 = np.zeros(len(bull), np.int64)
     if ex3 is None: ex3 = np.zeros(len(bull), np.int64)
-    for b, r, e, e2, e3 in zip(bull, bear, ex, ex2, ex3):
+    for t, (b, r, e, e2, e3) in enumerate(zip(bull, bear, ex, ex2, ex3)):
         e = int(e); e2 = int(e2); e3 = int(e3)
         lb = [code for i, code in enumerate(BULL_CODES) if b & (1 << i)]
         lr = [code for i, code in enumerate(BEAR_CODES) if r & (1 << i)]
+        if qual is not None:
+            lb = [f"{x}q{int(qual['ob_b'][t])}" if x == "OB↑" else f"{x}q{int(qual['ib_b'][t])}" if x == "IB↑" else x for x in lb]
+            lr = [f"{x}q{int(qual['ob_r'][t])}" if x == "OB↓" else f"{x}q{int(qual['ib_r'][t])}" if x == "IB↓" else x for x in lr]
         for base, qb, code, isbull in EX_Q:
             if e & base:
                 q = sum(1 for i in range(4) if e & (qb << i))
@@ -1126,13 +1164,14 @@ def events_frame(dates, o, h, l, c, v):
     o, h, l, c, v = (np.asarray(x, float) for x in (o, h, l, c, v))
     out = {}
     if len(c) >= 60:
-        lb, lr = labels(*compute(o, h, l, c, v))
+        lb, lr = labels(*compute(o, h, l, c, v), qual=obib_quality(o, h, l, c, v))
         for d, a, b in zip(dates, lb, lr):
             if a or b:
                 out[str(d)[:10]] = [a, b, [], []]
     w = weekly_bars(dates, o, h, l, c, v)
     if len(w) >= 60:
-        wb, wr = labels(*compute(w.o.to_numpy(), w.h.to_numpy(), w.l.to_numpy(), w.c.to_numpy(), w.v.to_numpy()))
+        _wa = (w.o.to_numpy(), w.h.to_numpy(), w.l.to_numpy(), w.c.to_numpy(), w.v.to_numpy())
+        wb, wr = labels(*compute(*_wa), qual=obib_quality(*_wa))
         for d, a, b in zip(w.d, wb, wr):
             if a or b:
                 r = out.setdefault(str(d)[:10], [[], [], [], []]); r[2] = a; r[3] = b
