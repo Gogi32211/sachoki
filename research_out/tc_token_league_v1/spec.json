@@ -1,0 +1,20 @@
+{
+  "name": "TC_TOKEN_LEAGUE_V1",
+  "sealed": "2026-10-22",
+  "question": "User: which TC / TC-W signals are stronger and which weaker? Every exact-Webull TC token (daily and weekly) is ranked on MINE; VERIFY tests ONE thing per timeframe — does the MINE ranking carry over (ladder), not which single token wins.",
+  "data": "1D bars, universe<>'index', priority dedup, close >= 8 at the event bar; TC tokens from data/tc_signals.parquet (as_of 2026-10-21), quality suffix qN stripped. Daily token = fired on bar t. Weekly token = fired on its stamp bar (week's last trading day). MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "outcome": "LONG book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp. Bearish tokens are scored with the same long exit (strength for a long = how good it is to be long after the token; short side closed).",
+  "control": "random-phase every-40th bar per ticker (random offset per ticker), close >= 8, in window; strata = date x band x ATR% quintile; adj = ret - control stratum mean (per window).",
+  "eligible": "token x timeframe with N >= 300 events in $21-89 in MINE and in VERIFY.",
+  "ranking": "MINE, $21-89: t = mean(adj) / day-clustered SE; tokens sorted by t within each timeframe (bull and bear tokens together) and cut into 5 equal-count groups G1 (weakest) .. G5 (strongest).",
+  "tests": {
+    "ladder_D": "daily: VERIFY token-equal-weighted mean adj of G5 minus G1 (each event weighted 1/N_token), CI by day-clustered bootstrap (2000)",
+    "ladder_W": "weekly: same"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2",
+  "pass": "G5-G1 CI excludes 0 with G5 > G1, same sign in >= 2 of 3 VERIFY years (2024, 2025, 2026), AND Spearman rho(MINE t, VERIFY mean adj) over eligible tokens > 0 (one-sided permutation p < 0.025). Reported also: the five group means (monotone or not).",
+  "descriptive": "VERIFY mean adj with CI for the four named candidates EXH↑, ISL↑, KRB↑, 2BR↑ (daily); every token's MINE and VERIFY numbers in token_table.csv; $8-21 band ranked and tested the same way but reported only (no verdict).",
+  "expectation": "Both ladders NULL most likely: TC_EVENTS_V1 indicator events all sat within ±0.5 pp. Indicator crosses (MOM, MA21, MACD, STO, WPR) near 0 in both windows. If any token stands out it is a rare reversal candle (EXH↑, ISL↑, KRB↑, 2BR↑) — but with N small its CI will be wide. Rho near 0 (< 0.2).",
+  "builds": "none by default; a PASS on a ladder allows proposing measured V5 weights to the user (user decides)."
+}
