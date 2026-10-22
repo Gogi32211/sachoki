@@ -1,0 +1,30 @@
+{
+  "name": "LL_RS_FWD_V1",
+  "sealed": "2026-10-22",
+  "type": "FORWARD — prospective, sealed before any event in the window has an outcome read",
+  "question": "User ('daamate da testic gaakete'): LL💪🏆 — a ▽△ bottom (🔻 rev / 🌀 shake) with 💪 (SPY-RS) and 🏆 (sector-RS) whose low is AT OR BELOW the lowest 💪🏆 bottom of 10-30 bars earlier (an undercut while RS holds). HL_RS_V1 read this arm on 2021-10..2026-07-20 as a comparison group (+1.92 VERIFY / +1.00 MINE vs control; HL +1.03 / +0.45), so a historical test would be circular; only events after 2026-07-20 are clean.",
+  "provenance": "user 2026-10-22; hypothesis generated on the HL_RS_V1 read",
+  "data": "identical to HL_RS_V1 / backend/anat_hl.py: 1D bars (universe<>'index', priority dedup), data/anatomy_signals.parquet (v, rs), sector RS = close / sector ETF (data/etf_px.parquet, data/sector_map.json AS FILLED 2026-10-22, SPY fallback) > EWM span 200 (min 120). Liquid: close >= 8 and close*avg_vol_20d >= 3M at t.",
+  "definitions": {
+    "BOTTOM": "v in (rev, shake) AND rs AND sector-RS at t",
+    "LL": "BOTTOM at t AND >= 1 BOTTOM in t-30 .. t-10 AND low[t] <= min(low of those bars)",
+    "HL": "BOTTOM at t AND >= 1 BOTTOM in t-30 .. t-10 AND low[t] > min(low of those bars)"
+  },
+  "window": {
+    "events": "2026-07-21 .. 2026-12-31 (signal bar date)",
+    "read_not_before": "2027-04-01 (60-bar horizon complete)",
+    "reads": "ONCE. run_forward.py refuses before the date and writes READ_LEDGER.json."
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp. Every qualifying bar is an event (as displayed); CI clusters by day.",
+  "control": "random-phase every-40th liquid bar per ticker inside the window; strata date x band ($8-21 / $21-89 / $89+) x ATR% quintile; adj = ret - control stratum mean",
+  "tests": {
+    "A": "mean adj(LL) > 0, $8+ pooled",
+    "B": "mean adj(LL) - mean adj(HL) > 0, $8+ pooled"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": "each test: mean > 0 with CI excluding 0; LL >= 1,000 events (else THIN → ONE pre-registered extension: events to 2027-06-30, read not before 2027-10-01)",
+  "descriptive": "bands; undercut depth 0-3 / 3-10 / 10 %+; HL and no-prior levels; per-month table.",
+  "expectation": "A positive but smaller than +1.92 (winner's curse + regime); B small positive or NULL. A forward window of ~5 months is one regime — a PASS here is regime-conditional evidence, not a law.",
+  "builds": "chip already displayed; a PASS on A and B → LL💪🏆 joins the book as a candidate edge (edge_replay mask) for the user to decide; NULL → the chip stays as description only."
+}
