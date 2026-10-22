@@ -1,0 +1,24 @@
+{
+  "name": "CONT_E2STAR_V1",
+  "sealed": "2026-10-22",
+  "question": "User: ▽△ 🔺 (markup / continuation) and E2★ (PHYS spring energy released: 15-bar ATR compression > 1.6x its median, previous bar loaded, today's range > 1.5 x EMA50(ATR)) on the SAME bar — a squeeze release with a strong close in the upper range. Does it pay, and does the release add anything to a plain 🔺?",
+  "data": "1D bars (universe<>'index', priority dedup): phys_e from bars, v from data/anatomy_signals.parquet. Liquid: close >= 8 and close*avg_vol_20d >= 3M at the signal bar. MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "cells": {
+    "CE": "v='cont' AND phys_e='E2★' on bar t",
+    "CONT_ONLY": "v='cont' AND phys_e != 'E2★' on bar t",
+    "E2S_ONLY": "phys_e='E2★' AND v != 'cont' (descriptive)"
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp",
+  "control": "random-phase every-40th liquid bar per ticker; strata date x band x ATR% quintile; adj = ret - control stratum mean (per window)",
+  "test_A": "absolute: mean(adj | CE), $21-89, two-sided; CI day-clustered",
+  "test_B": "incremental: mean(adj | CE) - mean(adj | CONT_ONLY), $21-89, two-sided; size-matched placebo 500 shuffles",
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": {
+    "A": "VERIFY CI excludes 0, same sign in MINE, same sign in >= 2 of 3 VERIFY years",
+    "B": "VERIFY CI excludes 0 and placebo p < 0.05 in VERIFY and MINE, same sign in MINE, same sign in >= 2 of 3 VERIFY years"
+  },
+  "descriptive": "E2S_ONLY absolute and vs CONT_ONLY; $8-21 and $89+ bands; mean |ret| (energy) of CE vs CONT_ONLY to separate size from direction.",
+  "expectation": "A NULL or negative (a breakout/continuation bar; the book's breakouts are 0 or negative). B NULL. CE moves are larger in size (energy) but not better in mean.",
+  "builds": "none by default; an A and B pass → proposal of a Superchart chip for the user to decide."
+}
