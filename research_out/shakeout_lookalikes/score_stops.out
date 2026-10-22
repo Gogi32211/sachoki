@@ -1,0 +1,28 @@
+events with a full 60-bar path: 3756 · median structural risk to the stop 12.6%
+RAW 40-day close (no stop)        : n  3756 mean  +1.04 med  -0.36 win 48.9% PF 1.18 · worst5%  -25.0 · best5%  +29.3
+BOOK exit                         : n  3756 mean  +1.00 med  -2.07 win 45.4% PF 1.15 · worst5%  -15.2 · best5%  +34.2
+   control (same day/band/ATR)    : n 61117 mean  +0.48 med  -3.28 win 43.7% PF 1.07 · worst5%  -15.4 · best5%  +34.2
+   event − control                : n  3608 mean  +0.49 med  -0.76 win 44.8% PF 1.07 · worst5%  -27.1 · best5%  +34.0
+STRUCT stop under the floor       : n  3750 mean  +0.87 med  -4.17 win 43.0% PF 1.13 · worst5%  -22.0 · best5%  +35.7
+   control                        : n 60717 mean  -0.21 med  -4.14 win 27.7% PF 0.96 · worst5%  -18.1 · best5%  +30.6
+   event − control                : n  3598 mean  +0.84 med  -2.56 win 42.5% PF 1.12 · worst5%  -26.1 · best5%  +34.8
+
+by year, mean adj (book, struct, n): {'2022': (0.11, 0.11, 815), '2023': (0.63, 1.23, 721), '2024': (1.21, 1.38, 853), '2025': (1.19, 0.61, 790), '2026': (-1.21, 0.88, 577)}
+by band ($8-21 / $21-89 / $89+), mean adj: {'8-21': (-1.6, 0.1, 492), '21-89': (1.86, 1.74, 1811), '89+': (-0.6, -0.07, 1453)}
+
+failures, under the stops:
+  TSLA 2022-09-14: raw40 -41% → book -16.0% · struct -16.0% (risk 13.9%)
+  IRTC 2022-09-09: raw40 -36% → book -15.2% · struct -14.8% (risk 14.5%)
+  SYM 2023-07-31: raw40 -48% → book -15.2% · struct -45.7% (risk 45.4%)
+  KROS 2024-11-06: raw40 -76% → book -15.2% · struct -15.4% (risk 15.1%)
+  BYRN 2025-02-10: raw40 -56% → book -15.2% · struct -28.5% (risk 28.2%)
+  RDW 2025-07-17: raw40 -55% → book -15.2% · struct -27.6% (risk 27.4%)
+  MAZE 2026-03-12: raw40 -50% → book -23.0% · struct -23.0% (risk 20.2%)
+winners, under the stops:
+  MSTR 2024-02-08: max40 +219% → book +101.8% · struct +101.8%
+  RGTI 2025-09-12: max40 +205% → book +21.6% · struct +21.6%
+  VSH 2026-04-09: max40 +201% → book +194.5% · struct +194.5%
+  INTC 2026-04-01: max40 +188% → book +185.4% · struct +185.4%
+  QBTS 2025-09-12: max40 +164% → book +5.3% · struct +5.3%
+  DAVE 2025-04-09: max40 +161% → book +207.7% · struct +207.7%
+  DOCN 2026-03-11: max40 +137% → book +147.7% · struct +147.7%
