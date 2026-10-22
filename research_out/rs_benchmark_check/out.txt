@@ -1,0 +1,25 @@
+bars 1,879,190 · NASDAQ-listed share 42% · RS-intact share  SPY 40%  SEC 42%  QQQ 39%
+agreement with SPY-RS:  SEC 91%  QQQ (NASDAQ names only) 92%
+
+===== (1) 🔻 → 🔺 next bar, split by RS at the 🔻 bar, Δ vs 🔺 with no bottom (adj book-exit pp, 95% CI) =====
+all $21+       SPY | MINE: noRS +0.07 [-0.56,+0.79] n5316  RS -0.01 [-0.71,+0.68] n3932 | VERIFY: noRS -1.02 [-1.62,-0.44] n7402  RS -0.26 [-0.93,+0.45] n4987
+all $21+       SEC | MINE: noRS -0.13 [-0.74,+0.51] n5288  RS +0.26 [-0.39,+0.92] n3960 | VERIFY: noRS -1.22 [-1.79,-0.60] n6892  RS -0.08 [-0.74,+0.57] n5497
+all $21+       QQQ | MINE: noRS +0.01 [-0.65,+0.64] n5339  RS +0.08 [-0.59,+0.81] n3909 | VERIFY: noRS -1.04 [-1.64,-0.51] n7716  RS -0.17 [-0.86,+0.56] n4673
+NASDAQ-listed  SPY | MINE: noRS +0.63 [-0.21,+1.47] n2065  RS +0.77 [-0.15,+1.73] n1576 | VERIFY: noRS -1.63 [-2.53,-0.71] n2765  RS -0.44 [-1.57,+0.65] n1930
+NASDAQ-listed  SEC | MINE: noRS +0.49 [-0.34,+1.29] n2064  RS +0.95 [+0.00,+1.88] n1577 | VERIFY: noRS -1.85 [-2.77,-0.94] n2581  RS -0.28 [-1.37,+0.73] n2114
+NASDAQ-listed  QQQ | MINE: noRS +0.46 [-0.33,+1.31] n2088  RS +1.00 [+0.11,+1.89] n1553 | VERIFY: noRS -1.67 [-2.47,-0.86] n3079  RS -0.15 [-1.42,+1.07] n1616
+other          SPY | MINE: noRS -0.32 [-1.08,+0.46] n3251  RS -0.55 [-1.44,+0.40] n2356 | VERIFY: noRS -0.58 [-1.22,+0.02] n4637  RS -0.08 [-0.80,+0.71] n3057
+other          SEC | MINE: noRS -0.56 [-1.33,+0.26] n3224  RS -0.22 [-1.13,+0.61] n2383 | VERIFY: noRS -0.77 [-1.34,-0.10] n4311  RS +0.11 [-0.59,+0.83] n3383
+
+===== (2) BASE (A1-A6) top 5+ − bottom ≤1, inside RS-intact vs RS-broken (adj book-exit pp, 95% CI) =====
+all $21+       SPY | MINE: RS✓ +0.68 [+0.15,+1.23]  RS✗ +1.64 [+1.14,+2.13] (top n 24293) | VERIFY: RS✓ +0.40 [-0.24,+1.07]  RS✗ +1.30 [+0.63,+1.88] (top n 29897)
+all $21+       SEC | MINE: RS✓ +1.00 [+0.45,+1.52]  RS✗ +0.99 [+0.41,+1.55] (top n 29115) | VERIFY: RS✓ +0.67 [+0.04,+1.37]  RS✗ +0.79 [+0.18,+1.41] (top n 29667)
+all $21+       QQQ | MINE: RS✓ +0.59 [+0.06,+1.08]  RS✗ +1.65 [+1.12,+2.17] (top n 25533) | VERIFY: RS✓ +0.42 [-0.30,+1.06]  RS✗ +1.27 [+0.73,+1.85] (top n 32647)
+   level, SPY: RS✓ mean adj +0.51 · RS✗ -0.15 · gap +0.66
+   level, SEC: RS✓ mean adj +0.67 · RS✗ -0.28 · gap +0.95
+   level, QQQ: RS✓ mean adj +0.55 · RS✗ -0.17 · gap +0.72
+NASDAQ-listed  SPY | MINE: RS✓ +1.69 [+1.12,+2.24]  RS✗ +1.90 [+1.24,+2.56] (top n 8555) | VERIFY: RS✓ +0.37 [-0.51,+1.23]  RS✗ +1.31 [+0.58,+2.06] (top n 10427)
+NASDAQ-listed  SEC | MINE: RS✓ +1.89 [+1.37,+2.44]  RS✗ +1.44 [+0.79,+2.07] (top n 10413) | VERIFY: RS✓ +0.56 [-0.27,+1.41]  RS✗ +0.86 [+0.12,+1.61] (top n 10713)
+NASDAQ-listed  QQQ | MINE: RS✓ +1.53 [+1.00,+2.08]  RS✗ +1.91 [+1.26,+2.58] (top n 9795) | VERIFY: RS✓ +0.46 [-0.45,+1.37]  RS✗ +1.28 [+0.61,+1.99] (top n 13177)
+other          SPY | MINE: RS✓ -0.21 [-0.83,+0.40]  RS✗ +1.23 [+0.66,+1.75] (top n 15738) | VERIFY: RS✓ +0.59 [+0.01,+1.19]  RS✗ +1.21 [+0.67,+1.76] (top n 19470)
+other          SEC | MINE: RS✓ +0.20 [-0.36,+0.77]  RS✗ +0.46 [-0.05,+0.93] (top n 18702) | VERIFY: RS✓ +1.01 [+0.50,+1.61]  RS✗ +0.60 [+0.02,+1.17] (top n 18954)
