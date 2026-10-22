@@ -780,12 +780,186 @@ def _run2(o, h, l, c, v, ex2):
                 _mark(ex2, t, 9, q); cws_arm = False
 
 
+# ══ third pass: Flags, Pennants, Diamonds (reversal + continuation), Bottom/Top Triangle-Wedge ══
+EX3_CODES = [("FLG↑", True), ("FLG↓", False), ("PNT↑", True), ("PNT↓", False), ("DMB↑", True), ("DMT↓", False),
+             ("CDM↑", True), ("CDM↓", False), ("BTW↑", True), ("TTW↓", False)]
+
+
+@njit(cache=True)
+def _linreg(y, s, e):
+    """least squares y = a + b (x - s) over s..e; returns (a, b)."""
+    m = e - s + 1
+    if m < 2: return y[s], 0.0
+    sx = 0.0; sy = 0.0; sxx = 0.0; sxy = 0.0
+    for j in range(s, e + 1):
+        x = j - s; sx += x; sy += y[j]; sxx += x * x; sxy += x * y[j]
+    den = m * sxx - sx * sx
+    b = (m * sxy - sx * sy) / den if den != 0 else 0.0
+    return (sy - b * sx) / m, b
+
+
+@njit(cache=True)
+def _run3(o, h, l, c, v, ex3):
+    n = len(c)
+    if n < 80: return
+    s50 = _sma(c, 50); s200 = _sma(c, 200)
+    piv_hi = np.zeros(n, np.bool_); piv_lo = np.zeros(n, np.bool_)
+    for t in range(5, n - 5):
+        ph = True; pl = True
+        for j in range(t - 5, t + 6):
+            if j != t:
+                if h[j] >= h[t]: ph = False
+                if l[j] <= l[t]: pl = False
+        piv_hi[t] = ph; piv_lo[t] = pl
+    last_fb = -1000; last_fs = -1000; last_pb = -1000; last_ps = -1000
+    alt_i = np.full(8, -1, np.int64); alt_t = np.zeros(8, np.int64); na = 0
+    dm_arm = False; dm_ux = 0; dm_uy = 0.0; dm_us = 0.0; dm_lx = 0; dm_ly = 0.0; dm_ls = 0.0; dm_end = 0; dm_s = 0; dm_prior = 0; dm_q = 0
+    bt_arm = False; bt_x = 0; bt_y = 0.0; bt_sl = 0.0; bt_start = 0; bt_apex = 0.0; bt_q = 0
+    tt_arm = False; tt_x = 0; tt_y = 0.0; tt_sl = 0.0; tt_start = 0; tt_apex = 0.0; tt_q = 0
+    for t in range(60, n):
+        # ── flags & pennants: mast ending at m = t - L, consolidation m+1..t-1 ──
+        done_b = False; done_s = False
+        for L in range(5, 26):
+            m = t - L
+            if m - 10 < 0: break
+            fs = m + 1; fe = t - 1
+            if fe - fs < 3: continue
+            fhi = h[fs]; flo = l[fs]
+            for j in range(fs, fe + 1):
+                if h[j] > fhi: fhi = h[j]
+                if l[j] < flo: flo = l[j]
+            au, bu = _linreg(h, fs, fe); al, bl = _linreg(l, fs, fe)
+            nbu = bu / c[m]; nbl = bl / c[m]
+            up_line = au + bu * (t - fs); up_line_p = au + bu * (t - 1 - fs)
+            lo_line = al + bl * (t - fs); lo_line_p = al + bl * (t - 1 - fs)
+            vflag = _vavg(v, fs, fe)
+            vdecl = _vavg(v, (fs + fe) // 2 + 1, fe) < _vavg(v, fs, (fs + fe) // 2)
+            for k in range(3, 11):
+                s = m - k
+                # bullish mast
+                if not done_b and c[m] / c[s] - 1 >= 0.10:
+                    half = c[s] + 0.5 * (c[m] - c[s])
+                    if fhi <= h[m] * 1.02 and flo > half and c[t] > up_line and c[t - 1] <= up_line_p:
+                        vmast = _vavg(v, s + 1, m)
+                        if abs(nbu - nbl) <= 0.002 and nbu <= 0.002 and t - last_fb >= 10:
+                            q = (1 if vdecl else 0) + (1 if vflag < vmast else 0) + (1 if v[t] >= 1.5 * vflag else 0) + (1 if L - 1 <= 20 else 0)
+                            _mark(ex3, t, 0, q); last_fb = t; done_b = True
+                        elif nbu < 0 and nbl > 0 and abs(nbu + nbl) / 2 <= 0.002 and L - 1 <= 20 and t - last_pb >= 10:
+                            q = (1 if vdecl else 0) + (1 if vflag < vmast else 0) + (1 if v[t] >= 1.5 * vflag else 0) + (1 if L - 1 <= 15 else 0)
+                            _mark(ex3, t, 2, q); last_pb = t; done_b = True
+                # bearish mast
+                if not done_s and 1 - c[m] / c[s] >= 0.10:
+                    half = c[s] - 0.5 * (c[s] - c[m])
+                    if flo >= l[m] * 0.98 and fhi < half and c[t] < lo_line and c[t - 1] >= lo_line_p:
+                        vmast = _vavg(v, s + 1, m)
+                        if abs(nbu - nbl) <= 0.002 and nbl >= -0.002 and t - last_fs >= 10:
+                            q = (1 if vdecl else 0) + (1 if vflag < vmast else 0) + (1 if v[t] >= 1.5 * vflag else 0) + (1 if L - 1 <= 20 else 0)
+                            _mark(ex3, t, 1, q); last_fs = t; done_s = True
+                        elif nbu < 0 and nbl > 0 and abs(nbu + nbl) / 2 <= 0.002 and L - 1 <= 20 and t - last_ps >= 10:
+                            q = (1 if vdecl else 0) + (1 if vflag < vmast else 0) + (1 if v[t] >= 1.5 * vflag else 0) + (1 if L - 1 <= 15 else 0)
+                            _mark(ex3, t, 3, q); last_ps = t; done_s = True
+            if done_b and done_s: break
+        p = t - 5
+        newpiv = piv_hi[p] or piv_lo[p]
+        # ── diamonds on alternating pivots ──
+        if newpiv:
+            for typ in (1, -1):
+                if (typ == 1 and piv_hi[p]) or (typ == -1 and piv_lo[p]):
+                    if na > 0 and alt_t[na - 1] == typ:
+                        j0 = alt_i[na - 1]
+                        if (typ == 1 and h[p] > h[j0]) or (typ == -1 and l[p] < l[j0]): alt_i[na - 1] = p
+                    else:
+                        if na == 8:
+                            for k in range(7): alt_i[k] = alt_i[k + 1]; alt_t[k] = alt_t[k + 1]
+                            na = 7
+                        alt_i[na] = p; alt_t[na] = typ; na += 1
+            if na >= 6:
+                hs = np.empty(3, np.int64); ls = np.empty(3, np.int64); nh = 0; nl = 0
+                for k in range(na - 6, na):
+                    if alt_t[k] == 1: hs[nh] = alt_i[k]; nh += 1
+                    else: ls[nl] = alt_i[k]; nl += 1
+                first = alt_i[na - 6]; lastp = alt_i[na - 1]; span = lastp - first
+                if nh == 3 and nl == 3 and 30 <= span <= 200 and first >= 40:
+                    if h[hs[1]] > h[hs[0]] and h[hs[1]] > h[hs[2]] and l[ls[1]] < l[ls[0]] and l[ls[1]] < l[ls[2]]:
+                        dm_arm = True; dm_ux = hs[1]; dm_uy = h[hs[1]]; dm_us = (h[hs[2]] - h[hs[1]]) / (hs[2] - hs[1])
+                        dm_lx = ls[1]; dm_ly = l[ls[1]]; dm_ls = (l[ls[2]] - l[ls[1]]) / (ls[2] - ls[1])
+                        dm_end = lastp; dm_s = first; dm_prior = 1 if c[first] > c[first - 40] else -1
+                        q = 1 if _vavg(v, first, lastp) >= _vavg(v, first - 40, first - 1) else 0
+                        k = 0
+                        if dm_prior == 1:
+                            while first - k - 1 >= 0 and k < 3 * span and c[first - k - 1] <= c[first]: k += 1
+                        else:
+                            while first - k - 1 >= 0 and k < 3 * span and c[first - k - 1] >= c[first]: k += 1
+                        dm_q = q + (1 if k >= 2 * span else 0)
+        if dm_arm:
+            if t - dm_end > 40: dm_arm = False
+            else:
+                ul = dm_uy + dm_us * (t - dm_ux); ulp = dm_uy + dm_us * (t - 1 - dm_ux)
+                ll_ = dm_ly + dm_ls * (t - dm_lx); llp = dm_ly + dm_ls * (t - 1 - dm_lx)
+                if c[t] > ul and c[t - 1] <= ulp:
+                    q = dm_q
+                    if dm_prior == -1:
+                        crossed = False
+                        for j in range(max(dm_s, 1), t + 1):
+                            if s200[j] == s200[j] and s50[j] > s200[j] and s50[j - 1] <= s200[j - 1]: crossed = True
+                        if crossed: q += 1
+                    _mark(ex3, t, 4 if dm_prior == -1 else 6, q); dm_arm = False
+                elif c[t] < ll_ and c[t - 1] >= llp:
+                    q = dm_q
+                    if dm_prior == 1:
+                        crossed = False
+                        for j in range(max(dm_s, 1), t + 1):
+                            if s200[j] == s200[j] and s50[j] < s200[j] and s50[j - 1] >= s200[j - 1]: crossed = True
+                        if crossed: q += 1
+                    _mark(ex3, t, 5 if dm_prior == 1 else 7, q); dm_arm = False
+        # ── bottom / top triangle-wedge (reversal) ──
+        if newpiv:
+            hi_idx = np.empty(16, np.int64); lo_idx = np.empty(16, np.int64); nh = 0; nl = 0
+            for j in range(max(5, t - 65), p + 1):
+                if piv_hi[j] and nh < 16: hi_idx[nh] = j; nh += 1
+                if piv_lo[j] and nl < 16: lo_idx[nl] = j; nl += 1
+            if nh >= 2 and nl >= 2:
+                fh = hi_idx[0]; lh = hi_idx[nh - 1]; fl = lo_idx[0]; ll = lo_idx[nl - 1]
+                if lh != fh and ll != fl:
+                    su = (h[lh] - h[fh]) / (lh - fh); sl_ = (l[ll] - l[fl]) / (ll - fl)
+                    start = min(fh, fl); span = p - start
+                    ub = h[fh] + su * (p - fh); lb_ = l[fl] + sl_ * (p - fl)
+                    if span >= 20 and start >= 40 and su < sl_ and ub > lb_:
+                        apex = fh + (l[fl] + sl_ * (fh - fl) - h[fh]) / (su - sl_)
+                        vdecl = _vavg(v, (start + p) // 2 + 1, p) < _vavg(v, start, (start + p) // 2)
+                        k = 0
+                        if c[start] < c[start - 40]:
+                            while start - k - 1 >= 0 and k < 3 * span and c[start - k - 1] >= c[start]: k += 1
+                            bt_arm = True; bt_x = fh; bt_y = h[fh]; bt_sl = su; bt_start = start; bt_apex = apex
+                            bt_q = (1 if vdecl else 0) + (1 if k >= 2 * span else 0)
+                        elif c[start] > c[start - 40]:
+                            while start - k - 1 >= 0 and k < 3 * span and c[start - k - 1] <= c[start]: k += 1
+                            tt_arm = True; tt_x = fl; tt_y = l[fl]; tt_sl = sl_; tt_start = start; tt_apex = apex
+                            tt_q = (1 if vdecl else 0) + (1 if k >= 2 * span else 0)
+        if bt_arm:
+            line = bt_y + bt_sl * (t - bt_x); linep = bt_y + bt_sl * (t - 1 - bt_x)
+            if t > bt_apex or t - bt_start > 90: bt_arm = False
+            elif c[t] > line and c[t - 1] <= linep:
+                if (t - bt_start) <= 0.8 * (bt_apex - bt_start):
+                    q = bt_q + (1 if v[t] >= 1.5 * _vavg(v, bt_start, t - 1) else 0) + (1 if s200[t] == s200[t] and c[t] > s200[t] else 0)
+                    _mark(ex3, t, 8, q)
+                bt_arm = False
+        if tt_arm:
+            line = tt_y + tt_sl * (t - tt_x); linep = tt_y + tt_sl * (t - 1 - tt_x)
+            if t > tt_apex or t - tt_start > 90: tt_arm = False
+            elif c[t] < line and c[t - 1] >= linep:
+                if (t - tt_start) <= 0.8 * (tt_apex - tt_start):
+                    q = tt_q + (1 if v[t] >= 1.5 * _vavg(v, tt_start, t - 1) else 0) + (1 if s200[t] == s200[t] and c[t] < s200[t] else 0)
+                    _mark(ex3, t, 9, q)
+                tt_arm = False
+
+
 EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD")]
 # classic patterns with a quality count: (base bit, first quality bit, code, bullish?)
 EX_Q = [(8, 32, "DBT↑", True), (16, 512, "DTP↓", False), (1 << 14, 1 << 15, "TBT↑", True), (1 << 19, 1 << 20, "TTP↓", False),
         (1 << 24, 1 << 25, "HSB↑", True), (1 << 29, 1 << 30, "HST↓", False), (1 << 34, 1 << 35, "ACT↑", True), (1 << 39, 1 << 40, "DCT↓", False)]
 GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14]}, **{k: "candle" for k in BULL_CODES[14:] + BEAR_CODES[14:]},
-         "DOJI": "candle", "DJG": "candle", "DJD": "candle", **{c: "classic" for _, _, c, _ in EX_Q}, **{c: "classic" for c, _ in EX2_CODES}}
+         "DOJI": "candle", "DJG": "candle", "DJD": "candle", **{c: "classic" for _, _, c, _ in EX_Q}, **{c: "classic" for c, _ in EX2_CODES}, **{c: "classic" for c, _ in EX3_CODES}}
 
 
 def compute(o, h, l, c, v):
@@ -794,14 +968,17 @@ def compute(o, h, l, c, v):
     _run(o_, h_, l_, c_, v_, bull, bear, ex)
     ex2 = np.zeros(n, np.int64)
     _run2(o_, h_, l_, c_, v_, ex2)
-    return bull, bear, ex, ex2
+    ex3 = np.zeros(n, np.int64)
+    _run3(o_, h_, l_, c_, v_, ex3)
+    return bull, bear, ex, ex2, ex3
 
 
-def labels(bull, bear, ex, ex2=None):
+def labels(bull, bear, ex, ex2=None, ex3=None):
     out_b, out_r = [], []
     if ex2 is None: ex2 = np.zeros(len(bull), np.int64)
-    for b, r, e, e2 in zip(bull, bear, ex, ex2):
-        e = int(e); e2 = int(e2)
+    if ex3 is None: ex3 = np.zeros(len(bull), np.int64)
+    for b, r, e, e2, e3 in zip(bull, bear, ex, ex2, ex3):
+        e = int(e); e2 = int(e2); e3 = int(e3)
         lb = [code for i, code in enumerate(BULL_CODES) if b & (1 << i)]
         lr = [code for i, code in enumerate(BEAR_CODES) if r & (1 << i)]
         if e & 1:
@@ -810,10 +987,11 @@ def labels(bull, bear, ex, ex2=None):
             if e & base:
                 q = sum(1 for i in range(4) if e & (qb << i))
                 (lb if isbull else lr).append(f"{code}q{q}")
-        for k, (code, isbull) in enumerate(EX2_CODES):
-            if e2 & (1 << (4 * k)):
-                q = (e2 >> (4 * k + 1)) & 7
-                (lb if isbull else lr).append(f"{code}q{q}")
+        for arr_e, table in ((e2, EX2_CODES), (e3, EX3_CODES)):
+            for k, (code, isbull) in enumerate(table):
+                if arr_e & (1 << (4 * k)):
+                    q = (arr_e >> (4 * k + 1)) & 7
+                    (lb if isbull else lr).append(f"{code}q{q}")
         out_b.append(lb); out_r.append(lr)
     return out_b, out_r
 
@@ -830,8 +1008,8 @@ def attach_bars(result: list, ticker: str) -> None:
         con.close()
     if len(df) < 60:
         return
-    bull, bear, ex, ex2 = compute(df.open.to_numpy(), df.high.to_numpy(), df.low.to_numpy(), df.close.to_numpy(), df.volume.to_numpy())
-    lb, lr = labels(bull, bear, ex, ex2)
+    bull, bear, ex, ex2, ex3 = compute(df.open.to_numpy(), df.high.to_numpy(), df.low.to_numpy(), df.close.to_numpy(), df.volume.to_numpy())
+    lb, lr = labels(bull, bear, ex, ex2, ex3)
     m = {str(d)[:10]: (a, b) for d, a, b in zip(df.date, lb, lr)}
     for bar in result:
         r = m.get(str(bar.get("date"))[:10])
