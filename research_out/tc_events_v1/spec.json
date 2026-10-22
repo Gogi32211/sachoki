@@ -1,0 +1,33 @@
+{
+  "name": "TC_EVENTS_V1",
+  "sealed": "2026-10-22",
+  "question": "User (Webull/Trading Central panels on CRL, ALLE, NDSN, RGTI, KMI): do the standard TC indicator events add anything — individually, as a COUNT (concurrence), or as CONFIRMATION after an EVIDENCE bottom cluster? Bearish events are measured as long-veto value only (short side closed).",
+  "data": "1D bars, universe<>'index', close >= 8 at the event bar; EVIDENCE count ev_n from data/evidence.parquet (nightly store). MINE 2021-10-01..2023-12-31 (sanity), VERIFY 2024-01-01..2026-07-20 read once.",
+  "events_1d_PIT": {
+    "MACD": "MACD(12,26,9) line crosses its signal line up (bull) / down (bear)",
+    "MOM": "Momentum(12) = close - close[12] crosses zero up / down",
+    "CCI": "CCI(20) crosses up through -100 (bull) / down through +100 (bear)",
+    "STOCH": "Fast Stochastic(14,3): %K crosses above %D with %K < 20 (bull) / below %D with %K > 80 (bear)",
+    "WPR": "Williams %R(14) crosses up through -50 having been <= -80 within the last 14 bars (bull) / down through -50 having been >= -20 within 14 bars (bear) — the Trading Central rule",
+    "RSI50": "RSI(14) crosses 50 up / down",
+    "MA21": "close crosses SMA21 up / down",
+    "MA50": "close crosses SMA50 up / down",
+    "MA200": "close crosses SMA200 up / down",
+    "BB": "close crosses back above the lower Bollinger(20,2) band (bull) / back below the upper band (bear)",
+    "INSIDE": "inside bar (high < high[1], low > low[1]); bull if the prior 5-bar return < 0, bear if > 0",
+    "ENGULF": "bull: green bar whose body engulfs a red prior bar's body; bear: the mirror"
+  },
+  "cells": {
+    "individual": "12 bull + 12 bear events, $21-89 band = k 24 (the $8-21 band reported descriptively)",
+    "ladder": "NB = number of DISTINCT bullish events in t-2..t (0/1/2/3+): monotone test of the matched long return and of P(turn) inside candle-quartile strata = k 1",
+    "confirmation": "EVIDENCE >= 4 bars: entry at the evidence bar (A) vs entry at the first bar within 6 bars where >= 3 bullish TC events fire (B), paired on the same episode; and A-bars WITH a later cluster vs WITHOUT (does the cluster's existence predict anything, non-PIT, descriptive) = k 1",
+    "model": "LightGBM OOS (train MINE, test VERIFY) on label turn (+2 ATR before -1 ATR in 20 bars): AUC(ev_n alone) vs AUC(ev_n + 24 event flags + NB + NBear); registered threshold +0.02 AUC"
+  },
+  "controls": "random-phase every-40th-bar control, matched by date x band x ATR% quintile; contrast = event - control (long book-exit return) and fwd20",
+  "outcomes": "book exit (open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars); fwd20; turn label",
+  "k": 26,
+  "alpha": "0.05/26 two-sided; CI = day-clustered bootstrap (1000)",
+  "pass": "VERIFY CI excludes 0 at alpha/26, same sign 3/3 VERIFY years and >= 4/6 overall; ladder monotone 3/3 years; model +0.02 AUC over ev_n alone",
+  "expectation": "individual bull events ~ control (0-2 of 24 pass, most likely MA200-up / BB-lower as weak positives, RSI50 ~0); bear events: small negative long value (veto-class, like DU/DUU); NB ladder weakly positive but NOT monotone on P(turn) once the candle is fixed (all events are one momentum axis); confirmation B costs vs A (confirmation-costs law, KMI: +4-5 % later); model < +0.02 AUC. Nothing built unless the ladder or the model clears its gate.",
+  "builds": "none by default"
+}
