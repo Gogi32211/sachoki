@@ -530,24 +530,278 @@ BULL_CODES = ["MACD↑", "MOM↑", "CCI↑", "STO↑", "WPR↑", "RSI↑", "KST�
               "2BR↑", "KRB↑", "ISL↑", "EXH↑", "HAM↑", "IB↑", "OB↑", "ENG↑"]
 BEAR_CODES = ["MACD↓", "MOM↓", "CCI↓", "STO↓", "WPR↓", "RSI↓", "KST↓", "MA21↓", "MA50↓", "MA200↓", "DMA↓", "TMA↓", "BB↓", "GAP↓",
               "2BR↓", "KRB↓", "ISL↓", "EXH↓", "SS↓", "IB↓", "OB↓", "ENG↓"]
+# ══ second pass: Rounded Bottom/Top, Up/Down-side Breakout, Symmetrical Triangle, Megaphone, Continuation Wedge ══
+# ex2 layout: pattern k (0..9) → base bit 4k, quality count (0..4) in bits 4k+1..4k+3. Definitions: research_out/webull_tc/*.md
+EX2_CODES = [("RBT↑", True), ("RTP↓", False), ("UBO↑", True), ("DBO↓", False), ("SCT↑", True), ("SCT↓", False),
+             ("MGB↑", True), ("MGT↓", False), ("CWB↑", True), ("CWS↓", False)]
+
+
+@njit(cache=True)
+def _mark(ex2, t, k, q):
+    if q > 4: q = 4
+    ex2[t] |= (np.int64(1) << (4 * k)) | (np.int64(q) << (4 * k + 1))
+
+
+@njit(cache=True)
+def _sma(c, w):
+    n = len(c); out = np.full(n, np.nan); s = 0.0
+    for t in range(n):
+        s += c[t]
+        if t >= w: s -= c[t - w]
+        if t >= w - 1: out[t] = s / w
+    return out
+
+
+@njit(cache=True)
+def _vavg(v, a, b):
+    s = 0.0
+    for j in range(a, b + 1): s += v[j]
+    return s / max(b - a + 1, 1)
+
+
+@njit(cache=True)
+def _bowl(c, s, e, up):
+    """quadratic fit of c[s..e] vs x in [0,1]; returns (curvature a, R²)."""
+    W = e - s
+    S0 = 0.0; S1 = 0.0; S2 = 0.0; S3 = 0.0; S4 = 0.0; Y = 0.0; XY = 0.0; X2Y = 0.0
+    for j in range(s, e + 1):
+        x = (j - s) / W; y = c[j]
+        S0 += 1; S1 += x; S2 += x * x; S3 += x ** 3; S4 += x ** 4; Y += y; XY += x * y; X2Y += x * x * y
+    # normal equations for y = a x² + b x + d
+    m00 = S4; m01 = S3; m02 = S2; m10 = S3; m11 = S2; m12 = S1; m20 = S2; m21 = S1; m22 = S0
+    det = m00 * (m11 * m22 - m12 * m21) - m01 * (m10 * m22 - m12 * m20) + m02 * (m10 * m21 - m11 * m20)
+    if det == 0: return 0.0, 0.0
+    da = X2Y * (m11 * m22 - m12 * m21) - m01 * (XY * m22 - m12 * Y) + m02 * (XY * m21 - m11 * Y)
+    db = m00 * (XY * m22 - m12 * Y) - X2Y * (m10 * m22 - m12 * m20) + m02 * (m10 * Y - XY * m20)
+    dd = m00 * (m11 * Y - XY * m21) - m01 * (m10 * Y - XY * m20) + X2Y * (m10 * m21 - m11 * m20)
+    a = da / det; b = db / det; d = dd / det
+    mean = Y / S0; sse = 0.0; sst = 0.0
+    for j in range(s, e + 1):
+        x = (j - s) / W; f = a * x * x + b * x + d
+        sse += (c[j] - f) ** 2; sst += (c[j] - mean) ** 2
+    return a, (1 - sse / sst if sst > 0 else 0.0)
+
+
+@njit(cache=True)
+def _run2(o, h, l, c, v, ex2):
+    n = len(c)
+    if n < 80: return
+    s50 = _sma(c, 50); s200 = _sma(c, 200)
+    piv_hi = np.zeros(n, np.bool_); piv_lo = np.zeros(n, np.bool_)
+    for t in range(5, n - 5):
+        ph = True; pl = True
+        for j in range(t - 5, t + 6):
+            if j != t:
+                if h[j] >= h[t]: ph = False
+                if l[j] <= l[t]: pl = False
+        piv_hi[t] = ph; piv_lo[t] = pl
+    WS = np.array([20, 40, 60, 90, 120, 180, 250])
+    last_ubo = -1000; last_dbo = -1000; last_rbt = -1000; last_rtp = -1000
+    # alternating pivot list (chronological) for megaphones: type +1 high / -1 low
+    alt_i = np.full(8, -1, np.int64); alt_t = np.zeros(8, np.int64); na = 0
+    mgb_arm = False; mgb_lvl = 0.0; mgb_end = 0; mgb_s = 0
+    mgt_arm = False; mgt_lvl = 0.0; mgt_end = 0; mgt_s = 0
+    sct_b_arm = False; sct_s_arm = False; sb_x = 0; sb_y = 0.0; sb_sl = 0.0; sb_start = 0; sb_apex = 0.0; sb_q = 0
+    ss_x = 0; ss_y = 0.0; ss_sl = 0.0; ss_start = 0; ss_apex = 0.0; ss_q = 0
+    cwb_arm = False; cw_x = 0; cw_y = 0.0; cw_sl = 0.0; cw_start = 0; cw_last = 0; cw_q = 0
+    cws_arm = False; cs_x = 0; cs_y = 0.0; cs_sl = 0.0; cs_start = 0; cs_last = 0; cs_q = 0
+    for t in range(60, n):
+        # ── rounded bottom / top (on the MA cross bar) ──
+        for wi in range(len(WS)):
+            W = WS[wi]
+            if t - W < 1: break
+            ma = s50 if W <= 60 else s200
+            if not (ma[t] == ma[t] and ma[t - 1] == ma[t - 1]): continue
+            up = c[t] > ma[t] and c[t - 1] <= ma[t - 1] and t - last_rbt >= 20; dn = c[t] < ma[t] and c[t - 1] >= ma[t - 1] and t - last_rtp >= 20
+            if not (up or dn): continue
+            s = t - W
+            imin = s; imax = s; mad = 0.0
+            for j in range(s, t + 1):
+                if c[j] < c[imin]: imin = j
+                if c[j] > c[imax]: imax = j
+                if j > s: mad += abs(c[j] - c[j - 1])
+            mad /= W
+            spike = False
+            for j in range(s + 1, t + 1):
+                if abs(c[j] - c[j - 1]) > 4 * mad: spike = True
+            if spike: continue
+            a, r2 = _bowl(c, s, t, up)
+            if up:
+                fr = (imin - s) / W
+                if 0.25 <= fr <= 0.75 and a > 0 and r2 >= 0.6 and c[s] >= c[imin] * 1.10:
+                    cnt = 0
+                    for j in range(s, t + 1):
+                        if c[j] <= c[imin] * 1.10: cnt += 1
+                    if cnt >= max(5, W // 6):
+                        q = 0; t1 = s + W // 3; t2 = s + 2 * W // 3
+                        vm = _vavg(v, t1, t2)
+                        if vm < _vavg(v, s, t1): q += 1
+                        if _vavg(v, t2, t) > vm: q += 1
+                        if v[t] >= 1.5 * _vavg(v, s, t - 1): q += 1
+                        if W >= 60: q += 1
+                        _mark(ex2, t, 0, q); last_rbt = t; break
+            if dn:
+                fr = (imax - s) / W
+                if 0.25 <= fr <= 0.75 and a < 0 and r2 >= 0.6 and c[s] <= c[imax] * 0.90:
+                    cnt = 0
+                    for j in range(s, t + 1):
+                        if c[j] >= c[imax] * 0.90: cnt += 1
+                    if cnt >= max(5, W // 6):
+                        q = 0; t1 = s + W // 3; t2 = s + 2 * W // 3
+                        vm = _vavg(v, t1, t2)
+                        if vm < _vavg(v, s, t1): q += 1
+                        if _vavg(v, t2, t) > vm: q += 1
+                        if v[t] >= 1.5 * _vavg(v, s, t - 1): q += 1
+                        if W >= 60: q += 1
+                        _mark(ex2, t, 1, q); last_rtp = t; break
+        # ── upside / downside breakout from a trading range ──
+        for N in (120, 90, 60, 40, 25, 15):
+            if t - N < 0: continue
+            hi = h[t - N]; lo = l[t - N]
+            for j in range(t - N, t):
+                if h[j] > hi: hi = h[j]
+                if l[j] < lo: lo = l[j]
+            width = (hi - lo) / lo
+            if width > 0.15: continue
+            if c[t] > hi and t - last_ubo >= 10:
+                q = 0
+                if N >= 40: q += 1
+                if width <= 0.08: q += 1
+                if v[t] >= 1.5 * _vavg(v, t - N, t - 1): q += 1
+                if _vavg(v, t - N // 2, t - 1) < _vavg(v, t - N, t - N // 2 - 1): q += 1
+                _mark(ex2, t, 2, q); last_ubo = t; break
+            if c[t] < lo and t - last_dbo >= 10:
+                q = 0
+                if N >= 40: q += 1
+                if width <= 0.08: q += 1
+                if v[t] >= 1.5 * _vavg(v, t - N, t - 1): q += 1
+                if _vavg(v, t - N // 2, t - 1) < _vavg(v, t - N, t - N // 2 - 1): q += 1
+                _mark(ex2, t, 3, q); last_dbo = t; break
+        p = t - 5
+        newpiv = piv_hi[p] or piv_lo[p]
+        # ── alternating pivots for megaphones ──
+        if newpiv:
+            for typ in (1, -1):
+                if (typ == 1 and piv_hi[p]) or (typ == -1 and piv_lo[p]):
+                    if na > 0 and alt_t[na - 1] == typ:
+                        j0 = alt_i[na - 1]
+                        if (typ == 1 and h[p] > h[j0]) or (typ == -1 and l[p] < l[j0]): alt_i[na - 1] = p
+                    else:
+                        if na == 8:
+                            for k in range(7): alt_i[k] = alt_i[k + 1]; alt_t[k] = alt_t[k + 1]
+                            na = 7
+                        alt_i[na] = p; alt_t[na] = typ; na += 1
+            if na >= 5:
+                i1 = alt_i[na - 5]; i2 = alt_i[na - 4]; i3 = alt_i[na - 3]; i4 = alt_i[na - 2]; i5 = alt_i[na - 1]
+                if alt_t[na - 1] == -1 and i5 - i1 <= 160 and i1 >= 40:
+                    if l[i1] > l[i3] and l[i3] > l[i5] and h[i2] < h[i4] and c[i1] < c[i1 - 40]:
+                        mgb_arm = True; mgb_lvl = h[i4]; mgb_end = i5; mgb_s = i1
+                if alt_t[na - 1] == 1 and i5 - i1 <= 160 and i1 >= 40:
+                    if h[i1] < h[i3] and h[i3] < h[i5] and l[i2] > l[i4] and c[i1] > c[i1 - 40]:
+                        mgt_arm = True; mgt_lvl = l[i4]; mgt_end = i5; mgt_s = i1
+        if mgb_arm:
+            if t - mgb_end > 40: mgb_arm = False
+            elif c[t] > mgb_lvl and c[t - 1] <= mgb_lvl:
+                q = 0
+                if v[t] >= 1.5 * _vavg(v, mgb_s, t - 1): q += 1
+                if mgb_s >= 40 and _vavg(v, mgb_s, mgb_end) >= _vavg(v, mgb_s - 40, mgb_s - 1): q += 1
+                _mark(ex2, t, 6, q); mgb_arm = False
+        if mgt_arm:
+            if t - mgt_end > 40: mgt_arm = False
+            elif c[t] < mgt_lvl and c[t - 1] >= mgt_lvl:
+                q = 0
+                if v[t] >= 1.5 * _vavg(v, mgt_s, t - 1): q += 1
+                if mgt_s >= 40 and _vavg(v, mgt_s, mgt_end) >= _vavg(v, mgt_s - 40, mgt_s - 1): q += 1
+                _mark(ex2, t, 7, q); mgt_arm = False
+        # ── symmetrical triangle + continuation wedge (re-evaluated at each new pivot) ──
+        if newpiv:
+            for win in (65, 90):
+                hi_idx = np.empty(16, np.int64); lo_idx = np.empty(16, np.int64); nh = 0; nl = 0
+                for j in range(max(5, t - win), p + 1):
+                    if piv_hi[j] and nh < 16: hi_idx[nh] = j; nh += 1
+                    if piv_lo[j] and nl < 16: lo_idx[nl] = j; nl += 1
+                if nh < 2 or nl < 2: continue
+                fh = hi_idx[0]; lh = hi_idx[nh - 1]; fl = lo_idx[0]; ll = lo_idx[nl - 1]
+                if lh == fh or ll == fl: continue
+                su = (h[lh] - h[fh]) / (lh - fh); sl_ = (l[ll] - l[fl]) / (ll - fl)
+                start = min(fh, fl); span = p - start
+                if span < 20 or start < 60: continue
+                ub = h[fh] + su * (p - fh); lb_ = l[fl] + sl_ * (p - fl)
+                if ub <= lb_: continue
+                vdecl = _vavg(v, (start + p) // 2 + 1, p) < _vavg(v, start, (start + p) // 2)
+                if win == 65 and su < 0 and sl_ > 0:
+                    apex = fh + (l[fl] + sl_ * (fh - fl) - h[fh]) / (su - sl_)
+                    k = 0
+                    if c[start] > c[start - 40]:
+                        while start - k - 1 >= 0 and k < 3 * span and c[start - k - 1] <= c[start]: k += 1
+                        sct_b_arm = True; sb_x = fh; sb_y = h[fh]; sb_sl = su; sb_start = start; sb_apex = apex
+                        sb_q = (1 if vdecl else 0) + (1 if k >= 2 * span else 0)
+                    elif c[start] < c[start - 40]:
+                        while start - k - 1 >= 0 and k < 3 * span and c[start - k - 1] >= c[start]: k += 1
+                        sct_s_arm = True; ss_x = fl; ss_y = l[fl]; ss_sl = sl_; ss_start = start; ss_apex = apex
+                        ss_q = (1 if vdecl else 0) + (1 if k >= 2 * span else 0)
+                if win == 90:
+                    k = 0
+                    if su < 0 and sl_ < 0 and su < sl_ and c[start] > c[start - 60]:
+                        while start - k - 1 >= 0 and k < 3 * span and c[start - k - 1] <= c[start]: k += 1
+                        cwb_arm = True; cw_x = fh; cw_y = h[fh]; cw_sl = su; cw_start = start; cw_last = p
+                        cw_q = (1 if vdecl else 0) + (1 if k >= 2 * span else 0)
+                    if su > 0 and sl_ > 0 and sl_ > su and c[start] < c[start - 60]:
+                        while start - k - 1 >= 0 and k < 3 * span and c[start - k - 1] >= c[start]: k += 1
+                        cws_arm = True; cs_x = fl; cs_y = l[fl]; cs_sl = sl_; cs_start = start; cs_last = p
+                        cs_q = (1 if vdecl else 0) + (1 if k >= 2 * span else 0)
+        if sct_b_arm:
+            line = sb_y + sb_sl * (t - sb_x); linep = sb_y + sb_sl * (t - 1 - sb_x)
+            if t > sb_apex or t - sb_start > 90: sct_b_arm = False
+            elif c[t] > line and c[t - 1] <= linep:
+                if (t - sb_start) <= 0.8 * (sb_apex - sb_start):
+                    q = sb_q + (1 if v[t] >= 1.5 * _vavg(v, sb_start, t - 1) else 0) + (1 if s200[t] == s200[t] and c[t] > s200[t] else 0)
+                    _mark(ex2, t, 4, q)
+                sct_b_arm = False
+        if sct_s_arm:
+            line = ss_y + ss_sl * (t - ss_x); linep = ss_y + ss_sl * (t - 1 - ss_x)
+            if t > ss_apex or t - ss_start > 90: sct_s_arm = False
+            elif c[t] < line and c[t - 1] >= linep:
+                if (t - ss_start) <= 0.8 * (ss_apex - ss_start):
+                    q = ss_q + (1 if v[t] >= 1.5 * _vavg(v, ss_start, t - 1) else 0) + (1 if s200[t] == s200[t] and c[t] < s200[t] else 0)
+                    _mark(ex2, t, 5, q)
+                sct_s_arm = False
+        if cwb_arm:
+            line = cw_y + cw_sl * (t - cw_x); linep = cw_y + cw_sl * (t - 1 - cw_x)
+            if t - cw_last > 60: cwb_arm = False
+            elif c[t] > line and c[t - 1] <= linep:
+                q = cw_q + (1 if v[t] >= 1.5 * _vavg(v, cw_start, t - 1) else 0) + (1 if s200[t] == s200[t] and c[t] > s200[t] else 0)
+                _mark(ex2, t, 8, q); cwb_arm = False
+        if cws_arm:
+            line = cs_y + cs_sl * (t - cs_x); linep = cs_y + cs_sl * (t - 1 - cs_x)
+            if t - cs_last > 60: cws_arm = False
+            elif c[t] < line and c[t - 1] >= linep:
+                q = cs_q + (1 if v[t] >= 1.5 * _vavg(v, cs_start, t - 1) else 0) + (1 if s200[t] == s200[t] and c[t] < s200[t] else 0)
+                _mark(ex2, t, 9, q); cws_arm = False
+
+
 EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD")]
 # classic patterns with a quality count: (base bit, first quality bit, code, bullish?)
 EX_Q = [(8, 32, "DBT↑", True), (16, 512, "DTP↓", False), (1 << 14, 1 << 15, "TBT↑", True), (1 << 19, 1 << 20, "TTP↓", False),
         (1 << 24, 1 << 25, "HSB↑", True), (1 << 29, 1 << 30, "HST↓", False), (1 << 34, 1 << 35, "ACT↑", True), (1 << 39, 1 << 40, "DCT↓", False)]
 GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14]}, **{k: "candle" for k in BULL_CODES[14:] + BEAR_CODES[14:]},
-         "DOJI": "candle", "DJG": "candle", "DJD": "candle", **{c: "classic" for _, _, c, _ in EX_Q}}
+         "DOJI": "candle", "DJG": "candle", "DJD": "candle", **{c: "classic" for _, _, c, _ in EX_Q}, **{c: "classic" for c, _ in EX2_CODES}}
 
 
 def compute(o, h, l, c, v):
     n = len(c); bull = np.zeros(n, np.int32); bear = np.zeros(n, np.int32); ex = np.zeros(n, np.int64)
-    _run(np.asarray(o, float), np.asarray(h, float), np.asarray(l, float), np.asarray(c, float), np.asarray(v, float), bull, bear, ex)
-    return bull, bear, ex
+    o_, h_, l_, c_, v_ = (np.asarray(x, float) for x in (o, h, l, c, v))
+    _run(o_, h_, l_, c_, v_, bull, bear, ex)
+    ex2 = np.zeros(n, np.int64)
+    _run2(o_, h_, l_, c_, v_, ex2)
+    return bull, bear, ex, ex2
 
 
-def labels(bull, bear, ex):
+def labels(bull, bear, ex, ex2=None):
     out_b, out_r = [], []
-    for b, r, e in zip(bull, bear, ex):
-        e = int(e)
+    if ex2 is None: ex2 = np.zeros(len(bull), np.int64)
+    for b, r, e, e2 in zip(bull, bear, ex, ex2):
+        e = int(e); e2 = int(e2)
         lb = [code for i, code in enumerate(BULL_CODES) if b & (1 << i)]
         lr = [code for i, code in enumerate(BEAR_CODES) if r & (1 << i)]
         if e & 1:
@@ -555,6 +809,10 @@ def labels(bull, bear, ex):
         for base, qb, code, isbull in EX_Q:
             if e & base:
                 q = sum(1 for i in range(4) if e & (qb << i))
+                (lb if isbull else lr).append(f"{code}q{q}")
+        for k, (code, isbull) in enumerate(EX2_CODES):
+            if e2 & (1 << (4 * k)):
+                q = (e2 >> (4 * k + 1)) & 7
                 (lb if isbull else lr).append(f"{code}q{q}")
         out_b.append(lb); out_r.append(lr)
     return out_b, out_r
@@ -572,8 +830,8 @@ def attach_bars(result: list, ticker: str) -> None:
         con.close()
     if len(df) < 60:
         return
-    bull, bear, ex = compute(df.open.to_numpy(), df.high.to_numpy(), df.low.to_numpy(), df.close.to_numpy(), df.volume.to_numpy())
-    lb, lr = labels(bull, bear, ex)
+    bull, bear, ex, ex2 = compute(df.open.to_numpy(), df.high.to_numpy(), df.low.to_numpy(), df.close.to_numpy(), df.volume.to_numpy())
+    lb, lr = labels(bull, bear, ex, ex2)
     m = {str(d)[:10]: (a, b) for d, a, b in zip(df.date, lb, lr)}
     for bar in result:
         r = m.get(str(bar.get("date"))[:10])
