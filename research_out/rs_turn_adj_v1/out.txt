@@ -1,0 +1,26 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/rs_turn_adj_v1/run.py:36: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/rs_turn_adj_v1/run.py:36: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+[    1s] bars 5515436 eligible 2584796
+[    3s] census (eligible): ADJ_RS 10424 ADJ_any 26873 NO_BOTTOM 242774
+[    3s] control 64641
+[    4s] scored 259707
+
+===== TEST A · Δ = mean(adj | 🔻💪→🔺) − mean(adj | 🔺 with no bottom in 10 bars), long book exit, pp =====
+ADJ_RS    $21-89  | MINE N  2384 vs  53402 raw -1.33/-2.93 Δ -0.08 [-1.03,+0.94] placebo p 0.834 sd 0.34 22:-0.58 23:+0.19 | VERIFY N  2659 vs  64710 raw +1.94/+2.43 Δ -0.17 [-1.17,+0.85] placebo p 0.748 sd 0.50 24:-0.18 25:-0.62 26:+0.58
+ADJ_noRS  $21-89  | MINE N  3494 vs  53402 raw -1.41/-2.93 Δ -0.47 [-1.32,+0.36] placebo p 0.102 sd 0.29 21:+2.17 22:+0.43 23:-1.73 | VERIFY N  4626 vs  64710 raw +1.02/+2.43 Δ -1.16 [-2.02,-0.28] placebo p 0.002 sd 0.38 24:-0.27 25:-2.13 26:-0.98
+ADJ_RS    $8-21   | MINE N   382 vs  18444 raw -1.59/-2.28 Δ +0.26 [-2.35,+3.20] placebo p 0.872 sd 1.30 22:+1.47 23:-0.93 | VERIFY N   575 vs  26575 raw +1.43/+2.10 Δ -0.52 [-3.18,+1.91] placebo p 0.692 sd 1.34 24:+0.57 25:-0.55 26:-1.22
+ADJ_noRS  $8-21   | MINE N  1059 vs  18444 raw -1.59/-2.28 Δ -0.28 [-2.02,+1.40] placebo p 0.706 sd 0.76 21:+0.70 22:+0.73 23:-0.92 | VERIFY N  1886 vs  26575 raw +0.81/+2.10 Δ -0.56 [-2.08,+1.03] placebo p 0.456 sd 0.75 24:+0.08 25:-2.53 26:+2.10
+ADJ_RS    $89+    | MINE N  1638 vs  28080 raw -0.35/-2.46 Δ +0.53 [-0.56,+1.68] placebo p 0.134 sd 0.35 22:+0.77 23:+0.17 | VERIFY N  2403 vs  42631 raw +0.85/+1.62 Δ -0.46 [-1.54,+0.58] placebo p 0.298 sd 0.45 24:-0.39 25:-1.78 26:+1.43
+ADJ_noRS  $89+    | MINE N  1895 vs  28080 raw -2.23/-2.46 Δ +0.44 [-0.61,+1.52] placebo p 0.192 sd 0.34 21:+0.38 22:+0.74 23:+0.63 | VERIFY N  2864 vs  42631 raw +0.31/+1.62 Δ -0.99 [-1.88,-0.08] placebo p 0.008 sd 0.38 24:-0.26 25:-1.75 26:-1.13
+
+===== TEST B · paired: entry after the 🔺 bar (t) − entry after the 🔻💪 bar (t−1), same episode =====
+$21-89  | MINE N  2384 at🔻💪 +0.67 at🔺 -1.33 Δ -2.00 [-2.40,-1.59] 22:-1.85 23:-2.19 | VERIFY N  2659 at🔻💪 +4.30 at🔺 +1.94 Δ -2.36 [-2.76,-1.99] 24:-2.35 25:-2.03 26:-2.74
+$8-21   | MINE N   382 at🔻💪 +1.07 at🔺 -1.59 Δ -2.66 [-3.62,-1.87] 22:-3.19 23:-2.19 | VERIFY N   575 at🔻💪 +4.89 at🔺 +1.43 Δ -3.46 [-4.43,-2.60] 24:-3.95 25:-3.55 26:-2.87
+$89+    | MINE N  1638 at🔻💪 +1.29 at🔺 -0.35 Δ -1.64 [-1.96,-1.35] 22:-1.64 23:-1.64 | VERIFY N  2403 at🔻💪 +2.97 at🔺 +0.85 Δ -2.12 [-2.39,-1.86] 24:-2.14 25:-1.90 26:-2.46
+
+===== VERDICT ($21-89, k=2) =====
+A  MINE Δ -0.08 p 0.834 · VERIFY Δ -0.17 [-1.17,+0.85] p 0.748 · VERIFY yrs>0 1/3 → NULL
+B  MINE Δ -2.00 · VERIFY Δ -2.36 [-2.76,-1.99] · VERIFY yrs same sign 3/3 → PASS — entering at 🔻💪 is better
+[    6s] done

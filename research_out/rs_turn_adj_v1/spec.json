@@ -1,0 +1,23 @@
+{
+  "name": "RS_TURN_ADJ_V1",
+  "sealed": "2026-10-22",
+  "question": "User (▽△ row: 🔻💪5 then 🔺 on the next bar): is a markup bar that IMMEDIATELY follows an RS-qualified bottom bar worth anything? ADJACENT_TURN_V1 (any 🔻 run, no RS) failed in VERIFY (MINE +0.93, VERIFY −0.08); the RS gate is the one untested ingredient.",
+  "data": "data/anatomy_signals.parquet (v, s, rs per ticker-session, nightly), 1D bars (universe<>'index', priority dedup). Liquid: close*avg_vol_20d >= 3M at the event bar. MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "cells": {
+    "ADJ_RS": "bar t with v='cont' whose previous bar t-1 has v='rev' AND rs=true (🔻💪 → 🔺)",
+    "NO_BOTTOM": "bar t with v='cont' and NO 'rev' or 'shake' anywhere in t-10..t-1"
+  },
+  "outcome": "long book exit from the signal bar: entry open[next]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp",
+  "control": "random-phase every-40th liquid bar per ticker; strata date x band x ATR% quintile; adj = ret - control stratum mean (per window)",
+  "test_A": "Δ_A = mean(adj | ADJ_RS) - mean(adj | NO_BOTTOM), $21-89. Registered direction ADJ_RS > NO_BOTTOM. Size-matched placebo: cell labels shuffled within window across ADJ_RS ∪ NO_BOTTOM, 500 times; p = share |placebo| >= |real|.",
+  "test_B": "paired on each ADJ_RS episode, $21-89: Δ_B = ret(entry after the 🔺 bar t) - ret(entry after the 🔻💪 bar t-1); does waiting for 🔺 pay? Two-sided.",
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": {
+    "A": "Δ_A > 0 in MINE and VERIFY, placebo p < 0.05 in BOTH windows, VERIFY CI excludes 0, positive in >= 2 of 3 VERIFY years",
+    "B": "VERIFY CI excludes 0, same sign in MINE, same sign in >= 2 of 3 VERIFY years (sign tells which entry is better)"
+  },
+  "descriptive": "$8-21 and $89+ for both tests; the plain ADJ (any 🔻, no RS) cell for comparison with ADJACENT_TURN_V1; census.",
+  "expectation": "A NULL (the no-RS version already failed VERIFY; markup bars sit below control — strength chase). B <= 0: entering at the 🔻💪 bar is as good or better than waiting for 🔺 (confirmation-costs law).",
+  "builds": "none by default; an A pass → proposal of a Superchart chip for the user to decide."
+}
