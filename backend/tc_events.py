@@ -32,9 +32,9 @@ Groups (bull / bear codes):
     EXH↑/↓    Exhaustion Bar: after ≥ 5 bars down, a wide-range (≥ 1.5 ATR) bar with volume ≥ 1.5× avg20 that closes in its upper third (↑) / mirror
     HAM↑ / SS↓  Hammer: lower shadow ≥ 2× body, upper ≤ 0.2× range, after a decline / Shooting Star: mirror after an advance
     IB↑/↓     Inside Bar after a decline (bullish) / after an advance (bearish)
-    OB↑/↓     Outside Bar closing up (↑) / down (↓)
-    ENG↑/↓    Engulfing Line: body engulfs the prior opposite-colour body
-    DOJI      Doji (body ≤ 10 % of range); DJG = Gravestone (long upper shadow), DJD = Dragonfly (long lower)
+    OB↑/↓     Outside Bar after a downtrend (↑) / uptrend (↓) — TC uses the inbound trend, not the bar colour
+    ENG↑/↓    Engulfing Line (TC): real body larger than the previous opposite-colour body, against the inbound trend
+    IHM↑ Inverted Hammer · HGM↓ Hanging Man · GRV↑/↓ Gravestone (bullish after a downtrend / bearish after an uptrend)
   CLASSIC PATTERN
     DBT↑qN / DTP↓qN  Double Bottom / Top per the Webull/TC text (research_out/webull_tc/Double_Bottom.md): two 5-5 pivot lows within ±3 %, rise ≥ 10 % between, 15–250 bars apart, preceding downtrend, confirmed by the first close above the highest high between the lows; qN = quality flags met (vol L2<L1 · confirmation volume spike · below SMA50/200 · inbound ≥ 2× pattern)
 """
@@ -334,25 +334,34 @@ def _run(o, h, l, c, v, bull, bear, ex):
                 r |= 1 << 17
         # Hammer (TC): after a downtrend, a small real body near the TOP of the range (white preferable, black allowed),
         # a long lower shadow and an upper shadow that is very small or non-existent.
-        # (Shooting Star keeps its mirror rule until its own TC text arrives.)
+        # Shooting Star (no TC text pasted): the mirror shape after an uptrend — kept as before.
         if rng_t > 0:
             if down5 and body <= 0.35 * rng_t and lo_sh >= 2 * max(body, 1e-9) and up_sh <= 0.1 * rng_t: b |= 1 << 18
             if up5_ and body > 0 and up_sh >= 2 * body and lo_sh <= 0.2 * rng_t: r |= 1 << 18
-        # inside / outside bar
+            # Inverted Hammer (TC): after a downtrend, upper shadow LONGER than the real body, lower shadow small or
+            # non-existent (≤ 10 % of the range); body gap-away from the previous body and a long upper shadow support it.
+            if down5 and up_sh > body and up_sh >= 0.5 * rng_t and lo_sh <= 0.1 * rng_t: b |= 1 << 29
+            # Hanging Man (TC): after an uptrend, small real body near the top, lower shadow ≥ 2 × body, upper shadow very
+            # small or non-existent (black body preferable, white allowed).
+            if up5_ and body <= 0.35 * rng_t and lo_sh >= 2 * max(body, 1e-9) and up_sh <= 0.1 * rng_t: r |= 1 << 29
+            # Gravestone (TC, bullish after a downtrend / bearish after an uptrend): long upper shadow, no (or a small)
+            # real body and no (or a small) lower shadow.
+            if body <= 0.1 * rng_t and up_sh >= 0.7 * rng_t and lo_sh <= 0.1 * rng_t:
+                if down5: b |= 1 << 30
+                if up5_: r |= 1 << 30
+        # Inside Bar (TC): a bar totally within the previous bar's range; bullish after a downtrend, bearish after an uptrend
         if h[t] < h[t - 1] and l[t] > l[t - 1]:
             if decl: b |= 1 << 19
             if adv: r |= 1 << 19
+        # Outside Bar (TC): range fully encompasses the previous bar; bullish after a DOWNtrend, bearish after an UPtrend
+        # (direction from the inbound trend, not from the bar's colour)
         if h[t] > h[t - 1] and l[t] < l[t - 1]:
-            if c[t] > o[t]: b |= 1 << 20
-            if c[t] < o[t]: r |= 1 << 20
-        # engulfing
-        if c[t] > o[t] and c[t - 1] < o[t - 1] and c[t] >= o[t - 1] and o[t] <= c[t - 1]: b |= 1 << 21
-        if c[t] < o[t] and c[t - 1] > o[t - 1] and c[t] <= o[t - 1] and o[t] >= c[t - 1]: r |= 1 << 21
-        # doji family (extra)
-        if rng_t > 0 and body <= 0.1 * rng_t:
-            e |= 1
-            if up_sh >= 0.6 * rng_t: e |= 2   # gravestone
-            if lo_sh >= 0.6 * rng_t: e |= 4   # dragonfly
+            if decl: b |= 1 << 20
+            if adv: r |= 1 << 20
+        # Engulfing Line (TC): the real body is LARGER than the previous real body, previous black + current white
+        # (bullish, reversal of a downtrend) / previous white + current black (bearish, after an uptrend)
+        if c[t] > o[t] and c[t - 1] < o[t - 1] and (c[t] - o[t]) > (o[t - 1] - c[t - 1]) and decl: b |= 1 << 21
+        if c[t] < o[t] and c[t - 1] > o[t - 1] and (o[t] - c[t]) > (c[t - 1] - o[t - 1]) and adv: r |= 1 << 21
         bull[t] = b; bear[t] = r; ex[t] = e
     # ── Double Bottom / Double Top per the Webull/TC description (research_out/webull_tc/Double_Bottom.md) ──
     # CORE: two confirmed 5-5 pivot lows within ±3 %, rise ≥ 10 % between them, 15..250 bars apart, preceding
@@ -630,10 +639,10 @@ def _run(o, h, l, c, v, bull, bear, ex):
 
 BULL_CODES = ["MACD↑", "MOM↑", "CCI↑", "STO↑", "WPR↑", "RSI↑", "KST↑", "MA21↑", "MA50↑", "MA200↑", "DMA↑", "TMA↑", "BB↑", "GAP↑",
               "2BR↑", "KRB↑", "ISL↑", "EXH↑", "HAM↑", "IB↑", "OB↑", "ENG↑",
-              "SST↑", "CCIx↑", "MKST↑", "MA21✓↑", "MA50✓↑", "MA200✓↑", "DMA21↑"]
+              "SST↑", "CCIx↑", "MKST↑", "MA21✓↑", "MA50✓↑", "MA200✓↑", "DMA21↑", "IHM↑", "GRV↑"]
 BEAR_CODES = ["MACD↓", "MOM↓", "CCI↓", "STO↓", "WPR↓", "RSI↓", "KST↓", "MA21↓", "MA50↓", "MA200↓", "DMA↓", "TMA↓", "BB↓", "GAP↓",
               "2BR↓", "KRB↓", "ISL↓", "EXH↓", "SS↓", "IB↓", "OB↓", "ENG↓",
-              "SST↓", "CCIx↓", "MKST↓", "MA21✓↓", "MA50✓↓", "MA200✓↓", "DMA21↓"]
+              "SST↓", "CCIx↓", "MKST↓", "MA21✓↓", "MA50✓↓", "MA200✓↓", "DMA21↓", "HGM↓", "GRV↓"]
 # ══ second pass: Rounded Bottom/Top, Up/Down-side Breakout, Symmetrical Triangle, Megaphone, Continuation Wedge ══
 # ex2 layout: pattern k (0..9) → base bit 4k, quality count (0..4) in bits 4k+1..4k+3. Definitions: research_out/webull_tc/*.md
 EX2_CODES = [("RBT↑", True), ("RTP↓", False), ("UBO↑", True), ("DBO↓", False), ("SCT↑", True), ("SCT↓", False),
@@ -1062,8 +1071,8 @@ EX_CODES = [(1, "DOJI"), (2, "DJG"), (4, "DJD")]
 # classic patterns with a quality count: (base bit, first quality bit, code, bullish?)
 EX_Q = [(8, 32, "DBT↑", True), (16, 512, "DTP↓", False), (1 << 14, 1 << 15, "TBT↑", True), (1 << 19, 1 << 20, "TTP↓", False),
         (1 << 24, 1 << 25, "HSB↑", True), (1 << 29, 1 << 30, "HST↓", False), (1 << 34, 1 << 35, "ACT↑", True), (1 << 39, 1 << 40, "DCT↓", False)]
-GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14] + BULL_CODES[22:] + BEAR_CODES[22:]}, **{k: "candle" for k in BULL_CODES[14:22] + BEAR_CODES[14:22]},
-         "DOJI": "candle", "DJG": "candle", "DJD": "candle", **{c: "classic" for _, _, c, _ in EX_Q}, **{c: "classic" for c, _ in EX2_CODES}, **{c: "classic" for c, _ in EX3_CODES}}
+GROUP = {**{k: "indicator" for k in BULL_CODES[:14] + BEAR_CODES[:14] + BULL_CODES[22:29] + BEAR_CODES[22:29]}, **{k: "candle" for k in BULL_CODES[14:22] + BEAR_CODES[14:22] + BULL_CODES[29:] + BEAR_CODES[29:]},
+         **{c: "classic" for _, _, c, _ in EX_Q}, **{c: "classic" for c, _ in EX2_CODES}, **{c: "classic" for c, _ in EX3_CODES}}
 
 
 def compute(o, h, l, c, v):
@@ -1085,8 +1094,6 @@ def labels(bull, bear, ex, ex2=None, ex3=None):
         e = int(e); e2 = int(e2); e3 = int(e3)
         lb = [code for i, code in enumerate(BULL_CODES) if b & (1 << i)]
         lr = [code for i, code in enumerate(BEAR_CODES) if r & (1 << i)]
-        if e & 1:
-            (lr if e & 2 else lb).append("DJG" if e & 2 else "DJD" if e & 4 else "DOJI")
         for base, qb, code, isbull in EX_Q:
             if e & base:
                 q = sum(1 for i in range(4) if e & (qb << i))
