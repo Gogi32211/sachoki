@@ -1,0 +1,23 @@
+{
+  "name": "PHYS_VOL_V1",
+  "sealed": "2026-10-23",
+  "question": "User: read physics TOGETHER with VOL7 + UDN★V + L-VX + OVD — correlation and divergence. PHYS_WHOLE_V1: physics adds +0.42 (all bars) / +0.93 (💪🏆 bottoms) over ATR/price/RSI, below the +1 pp bar. The Sept co-occurrence map found the volume layers mutually independent but never included physics.",
+  "data": "same bars, label and windows as PHYS_WHOLE_V1 (liquid $8+, MINE 2021-10..2023 train, VERIFY 2024-01..2026-07-20 test once). Volume layers joined by (ticker, date) from data/vol7_signals, lbal_signals (UDN★ V-mode), lvx_signals, ovdmap_signals parquet; missing = NaN (coverage reported per window).",
+  "volume_features": {
+    "VOL7": "ratio (per-date rank), mr, sg, diff, trans, vb2, shift_up, shift_dn, prior_move (rank), cons code",
+    "UDN★V": "udn and udn_c codes, star, conflict, half_up, half_dn, nn, nv_pos, nv_neg, nv_pos_c, nv_neg_c, nv_l34, nv_l46, nv_l3",
+    "L-VX": "fam code, tier, lv_15, lv_1h, nv_15, nv_1h",
+    "OVD": "ob30, ob60, rc30, rc60, cd30, cd60, ho30, ho60, nm, full, hv_event, event_k, rv_o60, rv_c60, reclaim60, handoff60"
+  },
+  "part1_map": "DESCRIPTIVE (no k): Spearman correlation of physics raw ranks (R, C, H, M, E, K, S) with VOL7 ratio/mr/sg, UDN nv_pos−nv_neg, L-VX tier/lv_15, OVD rv_o60/rv_c60; divergence cells: (a) ABSORPTION = |close/prev−1| < 0.5 ATR AND VOL7 mr >= 4; (b) EMPTY MOVE = |close/prev−1| > 1 ATR AND VOL7 mr <= 1; each crossed with E-raw top quintile and M-raw top quintile — adj levels MINE / VERIFY.",
+  "tests": {
+    "A_all": "VERIFY prediction-quintile spread (per date) of model PHYS+VOL minus model PHYS (= PHYS_WHOLE_V1 full feature set), all bars",
+    "B_bottoms": "the same on ▽△ 💪🏆 bottoms"
+  },
+  "model": "identical LightGBM settings and 50 % MINE training sample (seed 7) as PHYS_WHOLE_V1",
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (1000) of Δ",
+  "pass": "Δ >= +1.0 pp AND CI excludes 0 AND Δ > 0 in >= 2 of 3 VERIFY years",
+  "expectation": "map: E and M correlate moderately with VOL7 (both measure activity); UDN and OVD near-independent. A: +0.2..+0.5 (NULL). B: a bit more on bottoms (absorption matters there), still < +1 pp.",
+  "builds": "none by default; a PASS → inspect the interactions used and validate that structure separately; no UI change without the user."
+}

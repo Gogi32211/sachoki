@@ -1,0 +1,52 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_vol_v1/run.py:38: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_vol_v1/run.py:38: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+[   10s] bars 5515436 eligible 2584796
+[   14s] labelled 2472226 · bottoms 197544
+[   20s] features built
+coverage VOL7   MINE  99.6% · VERIFY  99.2%
+coverage UDN★V  MINE  95.2% · VERIFY  97.0%
+coverage L-VX   MINE  33.2% · VERIFY  32.9%
+coverage OVD    MINE  39.2% · VERIFY  39.1%
+[   28s] volume features 46
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_vol_v1/run.py:121: RuntimeWarning: divide by zero encountered in divide
+  dret = np.abs(c[ii] / np.r_[np.nan, c[:-1]][ii] - 1) / atrp[np.maximum(ii - 1, 0)]
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/phys_vol_v1/run.py:121: RuntimeWarning: invalid value encountered in divide
+  dret = np.abs(c[ii] / np.r_[np.nan, c[:-1]][ii] - 1) / atrp[np.maximum(ii - 1, 0)]
+
+===== MAP: Spearman ρ between physics raw ranks and volume measures (all eligible bars) =====
+      phys  VOL7 ratio  VOL7 mr  VOL7 sg  UDN nv_pos−nv_neg  L-VX tier  L-VX lv_15  OVD rv_o60  OVD rv_c60
+phys_r_raw       0.145    0.124    0.104             -0.005      0.079      -0.085       0.063       0.049
+phys_c_raw      -0.052   -0.048   -0.042             -0.012      0.002       0.024      -0.081      -0.065
+phys_h_raw       0.015    0.012    0.009             -0.003      0.013       0.013       0.012       0.021
+phys_m_raw       0.008    0.008    0.004              0.004     -0.036      -0.018       0.032       0.016
+phys_e_raw       0.077    0.068    0.063              0.002      0.061      -0.033       0.037       0.050
+  phys_k_x      -0.004   -0.001   -0.006              0.150     -0.112      -0.050       0.065      -0.106
+phys_s_net      -0.009   -0.007   -0.008              0.017     -0.012       0.021       0.010      -0.034
+
+===== DIVERGENCE cells (adj, MINE / VERIFY) =====
+ABSORPTION (small move, VOL7 mr≥4)     | MINE n   70545 adj -0.13 | VERIFY n   93943 adj -0.83
+EMPTY MOVE (>1 ATR, VOL7 mr≤1)         | MINE n    3560 adj -0.40 | VERIFY n    3851 adj -0.56
+E-top & ABSORPTION                     | MINE n   16294 adj -0.51 | VERIFY n   22586 adj -1.83
+E-top no absorption                    | MINE n  198710 adj -0.33 | VERIFY n  255248 adj -0.12
+M-top & ABSORPTION                     | MINE n   16364 adj -0.26 | VERIFY n   21894 adj -1.45
+M-top & EMPTY MOVE                     | MINE n     657 adj -2.10 | VERIFY n     766 adj -0.87
+M-top other                            | MINE n  190578 adj +0.01 | VERIFY n  248059 adj -0.27
+
+===== A_all · VERIFY n 1395501 =====
+quintile ladder PHYS+VOL: -1.34 -0.00 +0.00 +0.38 +0.95  spread +2.29
+quintile ladder PHYS    : -0.90 -0.10 +0.05 +0.23 +0.70  spread +1.59
+Δ (full − base) +0.69 [+0.52,+0.89] · years 24:+0.80 25:+1.06 26:-0.05
+gain share % (full): {'phys_s_net_r': 13.2, 'atr_r': 12.3, 'logc': 11.7, 'phys_e_raw_r': 6.4, 'phys_h_raw_r': 5.6, 'phys_m_raw_r': 5.5, 'lb_nv_l34': 4.1, 'rsi': 3.9, 'phys_m': 3.6, 'phys_k_x_r': 3.5, 'v7_prior': 2.8, 'phys_c_raw_r': 2.6, 'lb_nv_neg_c': 2.3, 'phys_e': 2.2}
+
+===== B_bottoms · VERIFY n 103921 =====
+quintile ladder PHYS+VOL: +0.69 +1.18 +1.37 +1.75 +1.47  spread +0.78
+quintile ladder PHYS    : +0.69 +1.10 +1.67 +1.42 +1.57  spread +0.87
+Δ (full − base) -0.09 [-0.59,+0.47] · years 24:-0.07 25:-0.47 26:+0.38
+gain share % (full): {'logc': 13.8, 'atr_r': 12.3, 'phys_s_net_r': 9.7, 'phys_e_raw_r': 7.9, 'phys_k_x_r': 4.7, 'phys_h_raw_r': 4.7, 'phys_c_raw_r': 4.7, 'rsi': 4.5, 'v7_prior': 4.1, 'phys_m_raw_r': 3.9, 'v7_ratio': 3.2, 'phys_r_raw_r': 3.0, 'ov_handoff60': 2.3, 'ov_rv_c60': 1.6}
+
+===== VERDICT (k=2) =====
+A_all: Δ +0.69 [+0.52,+0.89] · years>0 2/3 → NULL
+B_bottoms: Δ -0.09 [-0.59,+0.47] · years>0 1/3 → NULL
+[   70s] done
