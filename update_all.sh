@@ -272,6 +272,13 @@ echo "──── 📣 VOL ECHO rebuild  ($(date '+%T')) ────"
 echo "──── ⟲ TURN·58 / ⟲ROW rebuild  ($(date '+%T')) ────"
 ( cd "$ROOT/backend" && nice -n 10 .venv/bin/python turn_rowseq_build.py ) || { echo "  ⚠ TURN/ROW rebuild failed"; DEGRADED=1; }
 
+# ── 🧩 LS layer score (2026-10-23, user "kai") ─────────────────────────────────────
+# One frozen LightGBM over physics + VOL7 + UDN★V + L-VX + OVD + T/Z/L scores the last 12 sessions
+# → data/layer_score.parquet (ls, ls_base, per-date ls_pct), read by the Ultra 🧩LS column. Runs AFTER
+# the volume stores it reads. Scoring only — the model is NEVER refit here (LAYER_SCORE_FWD_V1, read ≥ 2027-04-01).
+echo "──── 🧩 LS layer score  ($(date '+%T')) ────"
+( cd "$ROOT/backend" && nice -n 10 .venv/bin/python layer_score.py score ) || { echo "  ⚠ LS score failed"; DEGRADED=1; }
+
 # ── V4 history increment (2026-10-05, user: "V4 mtlian DB bazashi" + "ki daamate gamis damatebebi") ──
 # The Superchart V4 per bar (fired catalog keys) for every ticker → data/v4_signals.parquet, read by
 # /api/studio/v4-marks (score re-summed with the CURRENT v4Weights.js). Recomputes the last 14 calendar

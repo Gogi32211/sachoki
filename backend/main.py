@@ -4461,7 +4461,23 @@ def api_anatomy_latest():
             m[t] = {**(base or {"v": "", "s": None, "rs": None}), **rec}
     except Exception:
         log.debug("anat_hl latest_map skipped", exc_info=True)
+    # 🧩 LS layer score (2026-10-23): additive ls / ls_pct / ls_date for the Ultra 🧩LS column.
+    try:
+        from layer_score import latest_map as _ls_latest
+        for t, rec in _ls_latest().items():
+            base = m.get(t)
+            m[t] = {**(base or {"v": "", "s": None, "rs": None}), "ls": rec["ls"], "ls_pct": rec["ls_pct"], "ls_date": rec["date"]}
+    except Exception:
+        log.debug("layer_score latest_map skipped", exc_info=True)
     return m
+
+
+@app.get("/api/layer-score-latest")
+def api_layer_score_latest():
+    """🧩 LS — {ticker: {ls, ls_pct, date}} for the latest scored session (Ultra column, 2026-10-23).
+    One frozen model over physics + volume + T/Z/L layers; a RANKER under forward test LAYER_SCORE_FWD_V1."""
+    from layer_score import latest_map
+    return latest_map()
 
 
 @app.get("/api/day1h/{ticker}")

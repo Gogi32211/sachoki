@@ -1,0 +1,29 @@
+{
+  "name": "LAYER_SCORE_FWD_V1",
+  "sealed": "2026-10-23",
+  "type": "FORWARD — prospective, sealed before any outcome of the window is read for this model",
+  "question": "User ('kai'): one combined ranking score over every display layer — physics ⚛ + VOL7 + UDN★V + L-VX + OVD + T/Z/L — one model, sealed forward. Research chain PHYS_WHOLE_V1 → PHYS_VOL_V1 → PHYS_VOL_TZL_V1: VERIFY quintile spread +2.43 (all layers) vs +1.17 (ATR/price/RSI), Δ ≈ +1.3 pp; no single layer passed +1 pp alone.",
+  "provenance": "user 2026-10-23; displayed as Ultra column 🧩LS",
+  "model": {
+    "full": "layer_score_model.txt (sha256[:16] eceae5afceb8957e) — LightGBM, 83 features from frozen_layer_score.build_features (sha256[:16] 8c29ef1e4e62ce01) with the vocabularies in layer_score_model.meta.json",
+    "baseline": "layer_score_baseline.txt (sha256[:16] 54f4cc3de22d0a04) — same params, features atr_r (per-date rank), log close, RSI14",
+    "training": "liquid bars 2021-10-01.. whose whole 60-bar exit horizon closes on or before 2026-07-20; label = ATR-matched adj book-exit return clipped [-30, 100]; 50 % sample seed 7. Both models are FROZEN; nothing is refit for the read."
+  },
+  "data": "1D bars (universe<>'index', priority dedup) and the volume-layer parquets (vol7/lbal/lvx/ovdmap) as they stand at read time. Liquid: close >= 8 and close*avg_vol_20d >= 3M at t.",
+  "window": {
+    "events": "every liquid bar dated 2026-07-21 .. 2026-12-31",
+    "read_not_before": "2027-04-01 (60-bar horizon complete)",
+    "reads": "ONCE. run_forward.py refuses before the date and writes READ_LEDGER.json. --census (counts and feature coverage, no outcomes) any time."
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp.",
+  "control": "random-phase every-40th liquid bar per ticker inside the window; strata date x band ($8-21 / $21-89 / $89+) x ATR% quintile; adj = ret - control stratum mean",
+  "test": {
+    "A": "Δ = spread(full) − spread(baseline); spread = mean adj of the per-date top prediction quintile − mean adj of the per-date bottom quintile, pooled over the window"
+  },
+  "k": 1,
+  "alpha": "two-sided 0.05; CI = day-clustered bootstrap (2000) of Δ",
+  "pass": "Δ > 0 with CI excluding 0",
+  "descriptive": "spread(full) and spread(baseline) each with CI; quintile ladder of the full model; top-quintile adj vs control; per-band and per-month Δ; ls_pct decile ladder (the displayed number).",
+  "expectation": "Δ ≈ +1 pp (VERIFY +1.26, shrunk for winner's curse); 2026 was the layers' weakest VERIFY year, so NULL is a real possibility. A ~5-month window is one regime: a PASS is regime-conditional evidence, not a law.",
+  "builds": "🧩LS column already displayed as a ranking aid; PASS → keep and consider it as an ensemble member (user decides); NULL → the column is labelled unvalidated or removed (user decides). No retraining on the forward window before the read."
+}

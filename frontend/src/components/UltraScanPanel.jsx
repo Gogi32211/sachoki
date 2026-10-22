@@ -2295,6 +2295,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
         const getVal = (r) => (col === 'pm_chg_pct' || col === 'rt_chg_pct')
           ? (pmData[r.ticker]?.[col] ?? -Infinity)
           : col === 'anat' ? anatSortVal(r.ticker)
+          : col === 'ls' ? (getAnatomy(r.ticker)?.ls_pct ?? -1)
           : col === 'gex' ? gexSortVal(r.ticker)
           : col === 'vrp' ? vrpSortVal(r.ticker)
           : (r[col] ?? 0)

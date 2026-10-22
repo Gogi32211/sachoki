@@ -40,6 +40,16 @@ function AnatScanCell({ ticker }) {
   return tag || <span className="text-gray-700">·</span>
 }
 
+// ── 🧩 LS cell — combined layer-score percentile (backend/layer_score.py), carried in the ▽△ map.
+function LsScanCell({ ticker }) {
+  const a = getAnatomy(ticker)
+  if (!a || a.ls_pct == null) return <span className="text-gray-700">·</span>
+  const p = a.ls_pct
+  const col = p >= 80 ? '#34d399' : p >= 60 ? '#a7f3d0' : p <= 20 ? '#fca5a5' : '#9ca3af'
+  return <span className="font-mono text-[10px] font-bold" style={{ color: col }}
+    title={`🧩 LS ${p}/100 on ${a.ls_date} (model output ${a.ls >= 0 ? '+' : ''}${a.ls} pp adj). Physics + VOL7 + UDN★V + L-VX + OVD + T/Z/L in one frozen model — a ranking aid under forward test (LAYER_SCORE_FWD_V1, read ≥ 2027-04-01), not a buy signal.`}>{p}</span>
+}
+
 // ── 💠 GEX cell — options context per row: regime + directional LEAN (from
 // max-pain/wall location, NOT gamma — gamma is regime) + IV. Shared lazy store
 // (../gexStore) so the SORT comparator reads the same cache. Blank on non-optionable.
@@ -594,7 +604,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 30 : 16) + 1 + 1 + 1 + 1 + 1  // +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
+  const baseColCount = (variant === 'ultra' ? 31 : 16) + 1 + 1 + 1 + 1 + 1  // ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const SortTh = ({ col, children, cls = '' }) => (
@@ -655,6 +665,7 @@ export default function ScannerDataGrid({
               <SortTh col="conf_score" cls="text-center min-w-[46px]" title="CONF — all-vs-all confluence score: 889 dual-gate-qualified signal pairs on the LATEST bar (85 lookahead PP+RTV cells dropped 2026-10-11; bands ≥10 / ≤−17 keep the old top/bottom shares). Original ladder D9 +4.01 / D0 −3.04 was in-sample; CONF_OOS_V1: the bottom tail (VETO) holds out of sample, the top tail does not. Hover a value for the driving cells.">CONF</SortTh>
               <SortTh col="gex" cls="text-center min-w-[52px]" title="💠 GEX — options dealer context (liquid names only; lazy-loaded). ⚡=negative gamma (dealers amplify = trend/volatile) · 🛡=positive gamma (dampen = range/pin). Arrow = LOCATION lean from max-pain + walls (↑ support/put-wall · ↓ resistance/call-wall/below-max-pain · → flat). Number = ATM IV%. SORT groups by lean_score (↑ up-lean first desc); sorting fetches GEX for all shown rows. UNVALIDATED context, not a buy signal.">💠GEX</SortTh>
               <SortTh col="anat" cls="text-center min-w-[48px]" title="▽△ Bottom-Anatomy (nested 1D→1H→15m) — LATEST bar. 🔻 = structural bottom (held/tested floor + multi-TF Z-absorption + intraday reversal; 1.37× lift / 76% recall vs random swing-lows). 🔻💪 = + RS-intact = the durable/tradeable subset (path-sim +). 🔺 = continuation/markup. Number = anatomy score /8. A DETECTOR, not a trade signal (necessary-not-sufficient). Sort groups 🔻💪 → 🔻 → 🔺.">▽△</SortTh>
+              <SortTh col="ls" cls="text-center min-w-[40px]" title="🧩 LS — layer score (2026-10-23): ONE frozen LightGBM over every display layer — physics ⚛ + VOL7 + UDN★V + L-VX + OVD + T/Z/L (incl. the 2 previous bars) — predicting the ATR-matched book-exit return. Cell = today's PERCENTILE among liquid ($8+, $3M/day) names (100 = best). Research (VERIFY 2024-26): top-minus-bottom quintile +2.43 pp vs +1.17 for ATR/price/RSI alone. A RANKING AID, not a buy signal; no single layer passed alone. Forward test LAYER_SCORE_FWD_V1 reads ≥ 2027-04-01. Blank = illiquid or not scored.">🧩LS</SortTh>
               <SortTh col="atr_pct" cls="text-center min-w-[50px]" title="⏱ ATR time-to-target forecast (OOS-calibrated, TRAIN 2021-23 ≈ TEST 2024-26): typical (median) days for THIS stock to move +10%, given its current ATR% (stored bars.atr_14, nightly-enriched). Cell = 'days · hit%' (hit = % that reach +10% within 90 bars). Hover shows −10% stop-timing too. days ≈ (10/ATR%)^0.67 — pure volatility law. TIMING/expectation context, NOT a buy signal (targets hit at ~base-rate; the edge lives in downside). Sort (desc) = fastest movers first.">⏱+10%</SortTh>
               <SortTh col="vrp" cls="text-center min-w-[46px]" title="⚖️ VRP — options implied vol (ATM IV) ÷ ATR-realized vol. Calibrated on the live cross-section of 40 liquid names (p25 0.77 · MEDIAN 0.81 · p75 1.31) — note ATR is range-based so 'fair' sits near 0.8, not 1.0. ≥1.35 EVENT-PRICED (amber): options expensive, a move is already priced in (earnings/news); if nothing happens IV deflates. ≤0.65 COMPLACENT (violet): the stock moves far MORE than options price in — often precedes a volatility expansion. In between = the normal state, no signal. Lazy-loaded with 💠GEX (liquid names only); sorting fetches all shown rows — desc = most EVENT-PRICED first, asc = most COMPLACENT first. DESCRIPTIVE + forward-only (no IV history; accumulating in gex_edge_log) — NOT a validated signal.">⚖️VRP</SortTh>
             </>)}
@@ -990,6 +1001,8 @@ export default function ScannerDataGrid({
                   <td className="px-2 py-1 text-center"><GexScanCell ticker={r.ticker} /></td>
                   {/* ▽△ Bottom-Anatomy verdict (latest bar, shared universe map) */}
                   <td className="px-2 py-1 text-center"><AnatScanCell ticker={r.ticker} /></td>
+                  {/* 🧩 LS layer score — today's percentile (rides the ▽△ map) */}
+                  <td className="px-2 py-1 text-center"><LsScanCell ticker={r.ticker} /></td>
                   {/* ⏱ ATR time-to-target forecast — computed in-cell from r.atr_pct (bars.atr_14) */}
                   {(() => {
                     const _f = r.atr_pct > 0 ? atrForecast(r.atr_pct) : null
