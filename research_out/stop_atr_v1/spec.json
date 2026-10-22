@@ -1,0 +1,21 @@
+{
+  "name": "STOP_ATR_V1",
+  "sealed": "2026-10-22",
+  "question": "EXIT_HIGHVOL_V1 found the real problem on high-ATR book entries is the ENTRY stop: a fixed −15 % is only 1.5-2.5 ATR, the median trade is −15.15 % and only 22-32 % win. Does an ATR-scaled initial stop do better?",
+  "population": "identical to EXIT_HIGHVOL_V1: book edge fires (E_any, 5-bar cooldown, close >= 8) with ATR14/close >= 6 %, spine MASSIVE_DATA/TC_CONVERGENCE_V1/spine_tc.parquet.",
+  "data": "OHLC from bars (universe<>'index', priority dedup). MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "exits": {
+    "BOOK": "entry open[t+1]+15bp; initial stop −15 %; trail clip(12 x ATR%, 15 %, 60 %) from the running high; 60 bars; exit −15bp; stop-first inside a bar (same engine as EXIT_HIGHVOL_V1)",
+    "S2": "as BOOK but the initial stop = clip(2 x ATR%, 15 %, 45 %)",
+    "S3": "as BOOK but the initial stop = clip(3 x ATR%, 15 %, 45 %)",
+    "S4": "as BOOK but the initial stop = clip(4 x ATR%, 15 %, 45 %)"
+  },
+  "primary": "paired per trade, same position size: Δ = variant return − BOOK return; CI = day-clustered bootstrap (2000)",
+  "secondary_descriptive": "R = return / initial-stop distance (equal-risk sizing) — Δ R vs BOOK; share of trades stopped at the initial stop; worst calendar year; 5 % tails",
+  "k": 3,
+  "alpha": "two-sided 0.05/3",
+  "pass": "VERIFY Δ > 0 with CI excluding 0, Δ > 0 in MINE, and the variant's worst calendar year (mean return, years with >= 100 trades) >= BOOK's worst year",
+  "descriptive": "ATR bands 6-8 / 8-12 / 12+ %; price bands $8-21 / $21-89 / $89+.",
+  "expectation": "VERIFY Δ slightly positive (fewer premature stop-outs, tail kept); MINE / 2022 worse (wide stops let bear-market losses run) → most likely NULL on the worst-year rule. In R (equal risk) the wider stops are no better than −15 %.",
+  "builds": "none by default; a PASS → proposal of an ATR-scaled entry stop for ATR >= 6 % names (edge_replay._pathsim option + Replay display), user decides; ATR < 6 % unchanged."
+}
