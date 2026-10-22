@@ -1,0 +1,39 @@
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/failed_ignition_v1/run.py:53: RuntimeWarning: divide by zero encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/failed_ignition_v1/run.py:53: RuntimeWarning: invalid value encountered in divide
+  o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/failed_ignition_v1/run.py:57: RuntimeWarning: divide by zero encountered in divide
+  ret = c / prev_c - 1
+/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/failed_ignition_v1/run.py:57: RuntimeWarning: invalid value encountered in divide
+  ret = c / prev_c - 1
+motivating episodes that fire (sanity): [('AMD', '2026-04-16'), ('RDW', '2026-05-14')]
+[    3s] SEQ 55 · PLAIN 28810
+[    4s] scored 27518
+
+===== levels (raw book exit) =====
+MINE   SEQ   n     12 raw mean  -5.50 med -15.15 win 33.3% · adj -10.58
+MINE   PLAIN n  10815 raw mean  -1.62 med  -7.08 win 39.1% · adj -0.06
+VERIFY SEQ   n     41 raw mean  +0.32 med -15.15 win 34.1% · adj -2.08
+VERIFY PLAIN n  16650 raw mean  +1.45 med  -3.86 win 43.7% · adj +0.25
+
+===== TEST A · mean adj(SEQ) vs matched control  |  TEST B · SEQ − PLAIN =====
+MINE: THIN (12)
+VERIFY: THIN (41)
+
+===== descriptive (VERIFY, SEQ adj / SEQ−PLAIN) =====
+$8-21    SEQ n    7 adj +2.03 · PLAIN n   4266 adj -0.01 · Δ +2.04
+$21-89   SEQ n   29 adj -2.57 · PLAIN n   7700 adj +0.25 · Δ -2.82
+$89+     SEQ n    5 adj -4.96 · PLAIN n   4684 adj +0.47 · Δ -5.43
+ATR<4%   SEQ n   12 adj -5.19 · PLAIN n   9775 adj +0.16 · Δ -5.35
+ATR 4-7% SEQ n   21 adj +1.95 · PLAIN n   5006 adj +1.44 · Δ +0.51
+ATR 7%+  SEQ n    8 adj -7.96 · PLAIN n   1869 adj -2.50 · Δ -5.46
+base 3-5   n   12 adj MINE -2.36 VERIFY +17.93
+base 6-10  n   25 adj MINE -19.76 VERIFY -14.09
+base 11-15 n   16 adj MINE +0.52 VERIFY +2.80
+events per year (SEQ): {'2022': 4, '2023': 8, '2024': 11, '2025': 16, '2026': 14}
+worst SEQ failures (VERIFY, raw): [['MEOH', '2026-03-27', -16.3], ['XPEV', '2025-08-21', -15.4], ['AEHR', '2026-02-24', -15.2], ['AI', '2024-02-29', -15.2], ['ARM', '2026-05-20', -15.2], ['ASTI', '2024-05-23', -15.2], ['BWXT', '2026-04-08', -15.2], ['BYRN', '2024-12-10', -15.2]]
+
+===== VERDICT ($8+, k=2) =====
+A THIN — no verdict
+B THIN — no verdict
+[    4s] done

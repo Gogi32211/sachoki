@@ -1,0 +1,28 @@
+{
+  "name": "FAILED_IGNITION_V1",
+  "sealed": "2026-10-22",
+  "question": "User (AMD 2026-03/04, RGTI 2025-09, RKLB 2026-03/04, OKLO 2025-09, RDW 2026-04/05): a first ignition that fails the next day on volume (absorbed), a base that holds, then a second ignition. Does the second ignition pay, and does the failed first one add anything over a plain ignition?",
+  "data": "1D bars (universe<>'index', priority dedup): OHLC, atr_14, vol_bucket, avg_vol_20d. Liquid: close >= 8 and close*avg_vol_20d >= 3M at t. MINE 2021-10-01..2023-12-31, VERIFY 2024-01-01..2026-07-20 read once.",
+  "definitions": {
+    "atrp_prev": "atr_14[i-1] / close[i-1]",
+    "IGN(i)": "close[i]/close[i-1] - 1 >= 1.5 x atrp_prev AND vol_bucket[i] in (B, VB)",
+    "FAIL(f+1)": "close[f+1]/close[f] - 1 <= -1.5 x atr_14[f]/close[f] AND vol_bucket[f+1] in (B, VB) AND close[f] - close[f+1] >= 0.75 x (close[f] - close[f-1])",
+    "BASE": "min(low[f+1 .. t-1]) >= min(low[f-20 .. f-1]) - 0.5 x atr_14[f], with 3..15 bars between f+1 and t (t in f+5 .. f+17)",
+    "SEQ(t)": "IGN(f) AND FAIL(f+1) AND BASE AND IGN(t) AND close[t] >= close[f]; the FIRST qualifying t per f",
+    "PLAIN(t)": "IGN(t) with no FAIL episode (IGN(j) AND FAIL(j+1)) for any j in t-20 .. t-1",
+    "dedup": "per ticker, one event per 10 bars in each cell (first wins)",
+    "exclusions": "the five motivating episodes: AMD 2026-03/04, RGTI 2025-08/09, RKLB 2026-03/04, OKLO 2025-08/09, RDW 2026-04/05 (any event of that ticker in those months)"
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp",
+  "control": "random-phase every-40th liquid bar per ticker; strata date x band ($8-21 / $21-89 / $89+) x ATR% quintile; adj = ret - control stratum mean (per window)",
+  "tests": {
+    "A": "mean adj(SEQ), $8+ pooled (band-matched control)",
+    "B": "mean adj(SEQ) - mean adj(PLAIN), $8+ pooled"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000)",
+  "pass": "VERIFY > 0 with CI excluding 0, MINE > 0, > 0 in >= 2 of 3 VERIFY years; SEQ >= 200 events in each window else THIN",
+  "descriptive": "bands $8-21 / $21-89 / $89+; ATR bands; base length 3-5 / 6-10 / 11-15; events per year; worst failures list; the five motivating episodes (should fire — sanity).",
+  "expectation": "A small positive or NULL (second ignition = strength, but preceded by absorption). B decides whether the failed first ignition is information (absorption) or noise: most likely NULL, a positive B would be new.",
+  "builds": "none by default; A and B PASS → forward-test candidate + chip proposal for the user to decide."
+}
