@@ -1,0 +1,30 @@
+{
+  "name": "NORS_TURN_TRAP_FWD_V1",
+  "sealed": "2026-10-22",
+  "type": "FORWARD — prospective, sealed before any event in the window has an outcome read",
+  "question": "Is a bottom WITHOUT relative strength that turns straight into markup a trap for longs? Seen twice, unregistered, on VERIFY 2024-01..2026-07-20: two-bar 🔻(no RS)→🔺 $21-89 −1.16 pp (placebo p 0.002; $89+ −0.99, p 0.008) in RS_TURN_ADJ_V1, three-bar 🔻(no RS)→🔺→🔺 −2.17 pp (p 0.000) in RS_TURN_SEQ3_V1. Those reads cannot confirm themselves; this family reads only events no study has scored.",
+  "provenance": "user 'ki' 2026-10-22; hypothesis generated on VERIFY data, so ONLY forward data can confirm it",
+  "data": "data/anatomy_signals.parquet (v, rs — nightly, stamped per session, PIT), 1D bars (universe<>'index', priority dedup). Liquid: close >= 21 and close*avg_vol_20d >= 3M at the signal bar.",
+  "window": {
+    "events": "2026-07-21 .. 2027-06-30 (signal bar date)",
+    "read_not_before": "2027-10-01 (60-bar horizon complete for the last event)",
+    "reads": "ONCE. run_forward.py refuses before the date and writes a ledger; a second read is a protocol breach."
+  },
+  "cells": {
+    "TRAP2": "bar t: v[t]='cont', v[t-1]='rev' with rs[t-1]=false (🔻 without RS → 🔺)",
+    "TRAP3": "bar t: v[t]='cont', v[t-1]='cont', v[t-2]='rev' with rs[t-2]=false (🔻 without RS → 🔺 → 🔺)",
+    "NO_BOTTOM": "bar t: v[t]='cont' with no 'rev' or 'shake' in t-10..t-1"
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp",
+  "control": "random-phase every-40th liquid bar per ticker in the forward window; strata date x band ($21-89 / $89+) x ATR% quintile; adj = ret - control stratum mean",
+  "tests": {
+    "T2": "Δ = mean(adj | TRAP2) - mean(adj | NO_BOTTOM), $21+ pooled (band-matched control)",
+    "T3": "Δ = mean(adj | TRAP3) - mean(adj | NO_BOTTOM), $21+ pooled"
+  },
+  "k": 2,
+  "registered_direction": "Δ < 0 (trap)",
+  "alpha": "two-sided 0.05/2; CI = day-clustered bootstrap (2000); size-matched placebo 500 shuffles",
+  "pass": "Δ < 0, CI upper < 0, placebo p < 0.05, and Δ < 0 in BOTH bands ($21-89 and $89+) separately. Minimum N: TRAP2 >= 1,500 and TRAP3 >= 500, else THIN (no verdict) and ONE pre-registered extension: events to 2027-12-31, read not before 2028-04-01.",
+  "expectation": "T2 negative around −1 pp, T3 more negative around −1.5..−2 pp; both shrink toward 0 vs the VERIFY sightings (winner's curse).",
+  "builds": "a PASS allows proposing a ⚠️ veto chip on ▽△ (🔻 without 💪 followed by 🔺) for the user to decide; NULL closes the hypothesis."
+}
