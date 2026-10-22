@@ -14,17 +14,30 @@ import { atrForecast } from '../atrForecast'
 function AnatScanCell({ ticker }) {
   const a = getAnatomy(ticker)
   if (!a) return <span className="text-gray-700">·</span>
+  // LL💪🏆 / HL💪🏆 (2026-10-22): undercut / higher low of the earlier 💪🏆 bottom with RS intact (backend/anat_hl.py).
+  const llTip = a.ll_age != null
+    ? `LL💪🏆 ${a.ll_age === 0 ? 'today' : a.ll_age + ' bar(s) ago (' + a.ll_date + ')'} — the 💪🏆 bottom undercut the earlier 💪🏆 bottom of ${a.ll_ref} (${a.ll_pct}%) with RS still intact. HL_RS_V1 comparison arm: +1.92 VERIFY / +1.00 MINE vs a random entry — a LEAD; forward test LL_RS_FWD_V1 (read ≥ 2027-04-01).`
+    : ''
+  const llTag = a.ll_age != null
+    ? <span className="ml-0.5 px-0.5 rounded text-[9px] font-bold" style={{ background: '#15803d', color: '#f0fdf4' }} title={llTip}>LL{a.ll_age ? `·${a.ll_age}d` : ''}</span>
+    : null
+  const hlTag = a.hl
+    ? <span className="ml-0.5 px-0.5 rounded text-[9px] font-bold" style={{ background: '#0e7490', color: '#ecfeff' }}
+        title={`HL💪🏆 today — higher low (+${a.hl_pct}%) above the 💪🏆 bottom of ${a.hl_ref}. HL_RS_V1: +1.03 VERIFY / +0.45 MINE vs random (PASS), but weaker than an undercut (LL); the higher the HL the weaker.`}>HL</span>
+    : null
+  const tag = (llTag || hlTag) ? <>{hlTag}{llTag}</> : null
+  if (!a.v) return tag || <span className="text-gray-700">·</span>
   if (a.v === 'rev')
-    return <span className="font-mono text-[10px] font-bold whitespace-nowrap"
+    return <>{<span className="font-mono text-[10px] font-bold whitespace-nowrap"
       title={`🔻${a.rs ? '💪 durable (RS-intact)' : ' structural'} bottom-anatomy · score ${a.s}/8${a.rs ? ' — RS separates the tradeable subset' : ' — structure only, lower precision'}`}
-      style={{ color: a.rs ? '#fbbf24' : '#fdba74' }}>{a.rs ? '🔻💪' : '🔻'}{a.s}</span>
+      style={{ color: a.rs ? '#fbbf24' : '#fdba74' }}>{a.rs ? '🔻💪' : '🔻'}{a.s}</span>}{tag}</>
   if (a.v === 'shake')
-    return <span className="font-mono text-[10px] font-bold whitespace-nowrap" style={{ color: '#c4b5fd' }}
-      title={`🌀 shakeout/spring — bearish-engulf at held floor + late hi-vol T-reversal at the close (the tell 🔻 misses). Intraday-only signal. score ${a.s}`}>🌀{a.s}</span>
+    return <>{<span className="font-mono text-[10px] font-bold whitespace-nowrap" style={{ color: '#c4b5fd' }}
+      title={`🌀 shakeout/spring — bearish-engulf at held floor + late hi-vol T-reversal at the close (the tell 🔻 misses). Intraday-only signal. score ${a.s}`}>🌀{a.s}</span>}{tag}</>
   if (a.v === 'cont')
-    return <span className="font-mono text-[10px] font-bold text-emerald-300 whitespace-nowrap"
-      title={`🔺 continuation / markup · score ${a.s}`}>🔺</span>
-  return <span className="text-gray-700">·</span>
+    return <>{<span className="font-mono text-[10px] font-bold text-emerald-300 whitespace-nowrap"
+      title={`🔺 continuation / markup · score ${a.s}`}>🔺</span>}{tag}</>
+  return tag || <span className="text-gray-700">·</span>
 }
 
 // ── 💠 GEX cell — options context per row: regime + directional LEAN (from

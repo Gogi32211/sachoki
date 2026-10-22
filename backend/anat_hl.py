@@ -68,7 +68,7 @@ def compute(ticker: str) -> dict:
     A = A.drop_duplicates("date").set_index("date").reindex(B.d)
     v = A["v"].fillna("").astype(str).to_numpy()
     s = pd.to_numeric(A["s"], errors="coerce").to_numpy()
-    rs = A["rs"].fillna(False).astype(bool).to_numpy()
+    rs = A["rs"].astype("boolean").fillna(False).to_numpy(dtype=bool)
     px, smap = _bench()
     et = _S2E.get(smap.get(tk, ""), None)
     col = et if (et and et in px.columns) else "SPY"
@@ -111,3 +111,65 @@ def attach_bars(result, ticker: str):
     except Exception:
         pass
     return result
+
+
+_LATEST: list = [0.0, {}]
+
+
+def latest_map(ttl: int = 3600, max_age: int = 5) -> dict:
+    """Whole-universe HL / LL state on each ticker's LAST bar, for the Ultra screener (2026-10-22, user "LL💪🏆 daamate
+    ultra screenershi"). Same definitions as compute(); vectorised over the universe, cached `ttl` seconds.
+    {ticker: {ll, ll_pct, ll_ref, ll_age, hl, hl_pct, hl_ref, rs_sec}} — ll_age = bars since the most recent LL💪🏆
+    within the last `max_age` bars (0 = today), None if none. Only tickers with something to show are returned."""
+    import time, duckdb
+    from studio.paths import DATA_DIR, db_path
+    from studio.db import UNIVERSE_PRIORITY_SQL as U
+    if _LATEST[1] and time.time() - _LATEST[0] < ttl:
+        return _LATEST[1]
+    con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+    try:
+        B = con.execute(f"""SELECT ticker, CAST(date AS VARCHAR)[:10] d, low, close FROM bars
+            WHERE universe <> 'index' AND date >= (SELECT max(date) FROM bars) - INTERVAL 560 DAY
+            QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY {U}) = 1 ORDER BY ticker, date""").fetchdf()
+    finally:
+        con.close()
+    path = os.path.join(DATA_DIR, "anatomy_signals.parquet")
+    A = pd.read_parquet(path, columns=["ticker", "date", "v", "rs"])
+    A["date"] = A["date"].astype(str).str[:10]
+    A = A.drop_duplicates(["ticker", "date"]).set_index(["ticker", "date"]).reindex(pd.MultiIndex.from_arrays([B.ticker, B.d]))
+    v = A["v"].fillna("").astype(str).to_numpy(); rs = A["rs"].astype("boolean").fillna(False).to_numpy(dtype=bool)
+    px, smap = _bench()
+    tk = B.ticker.to_numpy(); D = B.d.to_numpy(); low = B["low"].to_numpy(float); cl = B["close"].to_numpy(float)
+    starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; ends = np.r_[starts[1:], len(B)]
+    out = {}
+    for s0, e0 in zip(starts, ends):
+        t = tk[s0]
+        et = _S2E.get(smap.get(t, ""), None); col = et if (et and et in px.columns) else "SPY"
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ratio = cl[s0:e0] / pd.Series(D[s0:e0]).map(px[col]).to_numpy(float)
+        ema = pd.Series(ratio).ewm(span=200, adjust=False, min_periods=120).mean().to_numpy()
+        sec = (ratio > ema) & ~np.isnan(ema) & ~np.isnan(ratio)
+        bottom = np.isin(v[s0:e0], ["rev", "shake"]) & rs[s0:e0] & sec
+        lo = low[s0:e0]; n = e0 - s0
+        rec = {"rs_sec": bool(sec[-1]) if n else False, "ll": False, "hl": False, "ll_age": None}
+        for age in range(0, max_age + 1):
+            i = n - 1 - age
+            if i < WIN_HI or not bottom[i]:
+                continue
+            cand = [j for j in range(i - WIN_HI, i - WIN_LO + 1) if bottom[j]]
+            if not cand:
+                continue
+            j = min(cand, key=lambda q: lo[q])
+            pct = round(100 * (lo[i] / lo[j] - 1), 2)
+            if lo[i] > lo[j]:
+                if age == 0:
+                    rec.update(hl=True, hl_pct=pct, hl_ref=D[s0 + j])
+            else:
+                if age == 0:
+                    rec.update(ll=True)
+                if rec["ll_age"] is None:
+                    rec.update(ll_age=age, ll_pct=pct, ll_ref=D[s0 + j], ll_date=D[s0 + i])
+        if rec["ll"] or rec["hl"] or rec["ll_age"] is not None or rec["rs_sec"]:
+            out[t] = rec
+    _LATEST[0] = time.time(); _LATEST[1] = out
+    return out

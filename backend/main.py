@@ -4451,7 +4451,17 @@ def api_anatomy_latest():
     """Whole-universe latest-bar Bottom-Anatomy verdict for the Ultra screener ▽△ column:
     {ticker: {v:'rev'|'cont', s:score, rs:bool}}. Server-cached 1h (batch ~2s)."""
     from bottom_anatomy import latest_anatomy_map
-    return latest_anatomy_map()
+    m = dict(latest_anatomy_map())
+    # LL💪🏆 / HL💪🏆 on the latest bar + LL within the last 5 bars (2026-10-22, user "LL💪🏆 daamate ultra screenershi").
+    # Additive fields; tickers with an LL in the last 5 bars but no verdict today get an entry with v ''.
+    try:
+        from anat_hl import latest_map as _ll_latest
+        for t, rec in _ll_latest().items():
+            base = m.get(t)
+            m[t] = {**(base or {"v": "", "s": None, "rs": None}), **rec}
+    except Exception:
+        log.debug("anat_hl latest_map skipped", exc_info=True)
+    return m
 
 
 @app.get("/api/day1h/{ticker}")

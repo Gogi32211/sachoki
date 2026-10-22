@@ -2212,6 +2212,10 @@ export default function UltraScanPanel({ onSelectTicker }) {
           if (!hit) return false
         }
         if (anatFilter.has('s5') && !(a && (a.s ?? 0) >= 5)) return false
+        // LL💪🏆 (2026-10-22): undercut of the earlier 💪🏆 bottom with RS intact — today / within the last 5 bars (backend/anat_hl.latest_map)
+        if (anatFilter.has('ll') && !(a && a.ll)) return false
+        if (anatFilter.has('ll5') && !(a && a.ll_age != null)) return false
+        if (anatFilter.has('hl') && !(a && a.hl)) return false
       }
       if (sweetSpotFilter && !(r.sweet_spot_active && !r.late_warning)) return false
       if (buildingFilter && r.profile_category !== 'BUILDING') return false
@@ -3860,7 +3864,13 @@ export default function UltraScanPanel({ onSelectTicker }) {
           ['cont', '🔺 markup', 'bg-green-900/70 text-green-300 border-green-600 ring-1 ring-green-500',
            '🔺 = CONTINUATION / markup: upper-range close, momentum, higher-low, not at a floor. Context for "this is already running", the opposite pole from 🔻.'],
           ['s5', '≥5 score', 'bg-cyan-900/60 text-cyan-200 border-cyan-600 ring-1 ring-cyan-500',
-           'anatomy score ≥5 of 8 (location 0-2 + absorption 0-3 + reversal 0-3). ANDs with the verdict chips — a deeper-evidence subset of whichever verdict you picked.']].map(([k, label, on, title]) => (
+           'anatomy score ≥5 of 8 (location 0-2 + absorption 0-3 + reversal 0-3). ANDs with the verdict chips — a deeper-evidence subset of whichever verdict you picked.'],
+          ['ll', 'LL💪🏆 today', 'bg-green-800/70 text-green-100 border-green-500 ring-1 ring-green-400',
+           'LL💪🏆 on the latest bar: a ▽△ 🔻/🌀 bottom with 💪 (SPY-RS) AND 🏆 (sector-RS) whose low undercuts the lowest 💪🏆 bottom of 10-30 bars earlier — a spring-type retest while RS holds. HL_RS_V1 comparison arm: +1.92 VERIFY / +1.00 MINE vs a random entry (HL only +1.03 / +0.45). A LEAD — forward test LL_RS_FWD_V1 reads ≥ 2027-04-01. ANDs with the other chips.'],
+          ['ll5', 'LL💪🏆 ≤5d', 'bg-green-900/60 text-green-200 border-green-600 ring-1 ring-green-500',
+           'an LL💪🏆 on any of the last 5 bars (the cell shows LL·Nd = N bars ago). Same definition and caveat as "LL💪🏆 today". ANDs with the other chips.'],
+          ['hl', 'HL💪🏆 today', 'bg-cyan-800/70 text-cyan-100 border-cyan-500 ring-1 ring-cyan-400',
+           'HL💪🏆 on the latest bar: a ▽△ 🔻/🌀 bottom with 💪 AND 🏆 whose low holds ABOVE the lowest 💪🏆 bottom of 10-30 bars earlier (higher low with RS). HL_RS_V1: +1.03 VERIFY / +0.45 MINE vs a random entry (PASS) — but weaker than an undercut (LL), and the higher the HL the weaker (+8%+ only +0.22). ANDs with the other chips.']].map(([k, label, on, title]) => (
           <button key={k}
             onClick={() => setAnatFilter(f => { const x = new Set(f); x.has(k) ? x.delete(k) : x.add(k); return x })}
             title={title}
