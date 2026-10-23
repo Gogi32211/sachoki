@@ -134,6 +134,8 @@ BARS = Contract(
          "5-10%, so 367-719 names are missing and every worst-year reads high.")
 
 _CACHE: dict = {}
+_CACHE_TS: dict = {}   # 2026-10-23 stale-data audit: 1 h TTL — the frame used to live for the process lifetime,
+                       # so the live /api/studio/landscape view never saw bars added after the backend started
 
 # primitives that are NOT columns of the bars table and arrive by join
 _JOINED = ("land_token",)
@@ -165,7 +167,8 @@ def bars(tf: str = "1d", *, columns: tuple = (), start: str | None = None,
     """
     BARS.check(tuple(columns))
     key = (tf, tuple(columns), start, end, min_price, min_dollar_vol, universe)
-    if key in _CACHE:
+    import time as _time
+    if key in _CACHE and _time.time() - _CACHE_TS.get(key, 0) < 3600:
         return _CACHE[key].copy()
     if tf not in DB:
         raise ContractError(f"unknown timeframe {tf!r} — have {list(DB)}")
@@ -215,6 +218,7 @@ def bars(tf: str = "1d", *, columns: tuple = (), start: str | None = None,
     assert_contract(df, name=f"bars[{tf}]", require_adjacency=require_adjacency,
                     verbose=verbose)
     _CACHE[key] = df
+    _CACHE_TS[key] = _time.time()
     return df.copy()
 
 

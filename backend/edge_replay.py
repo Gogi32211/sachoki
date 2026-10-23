@@ -42,6 +42,46 @@ _CONF = ("T3", "T5")
 _RES = ("T11", "T12")
 
 
+# ── source-aware freshness for the whole-universe intraday loaders (2026-10-23 stale-data audit) ──
+# The six loaders below used to cache their result for the PROCESS LIFETIME. The backend runs for days
+# under launchd while the nightly appends new 1h / 15m bars and rebuilds m15_dayrsi.duckdb, so every
+# session after the backend's start read "no intraday data": 🕐DR, QZC, HB15, L43🔇, 🌀EAR, WSH🔎/💥 and
+# the ⛔ dry-session veto silently stopped firing on new bars. Now a loader reloads when its source file
+# changed (≥ 15 min after the last load, so a DB being written does not thrash) or after 6 h, and a
+# failed reload keeps the previous copy instead of caching an empty one.
+_LOADER_META: dict = {}
+
+
+def _reload_due(name: str, path: str, min_age: float = 900, max_age: float = 6 * 3600) -> bool:
+    import time as _time
+    m = _LOADER_META.get(name)
+    if m is None:
+        return True
+    mt0, ts = m
+    age = _time.time() - ts
+    try:
+        mt = os.path.getmtime(path)
+    except OSError:
+        mt = mt0
+    return age >= max_age or (mt != mt0 and age >= min_age)
+
+
+def _mark_loaded(name: str, path: str) -> None:
+    import time as _time
+    try:
+        mt = os.path.getmtime(path)
+    except OSError:
+        mt = None
+    _LOADER_META[name] = (mt, _time.time())
+
+
+def reset_intraday_caches() -> None:
+    """Drop every intraday loader copy so the next frame build re-reads the 1h / 15m DBs (nightly refresh)."""
+    global _M15RSI, _QZCAP, _M15_ZDOM, _IV_LINES, _H1_QUIET, _H1_DR
+    _M15RSI = _QZCAP = _M15_ZDOM = _IV_LINES = _H1_QUIET = _H1_DR = None
+    _LOADER_META.clear()
+
+
 def _load_h1() -> dict:
     path = os.path.join(os.path.dirname(__file__), "onehour_capit.json")
     try:
@@ -58,18 +98,20 @@ def _load_m15rsi() -> pd.Series:
     """(ticker|day) -> day's MIN 15m RSI, from the m15_dayrsi.duckdb cache (built off the
     enriched studio_15m DB; refresh: rebuild cache after a 15m re-enrich). Empty on miss."""
     global _M15RSI
-    if _M15RSI is None:
+    from studio.paths import db_path
+    p = os.path.join(os.path.dirname(db_path("studio_15m.duckdb")), "m15_dayrsi.duckdb")
+    if _M15RSI is None or _reload_due("m15rsi", p):
         try:
             import duckdb
-            from studio.paths import db_path
-            p = os.path.join(os.path.dirname(db_path("studio_15m.duckdb")), "m15_dayrsi.duckdb")
             c = duckdb.connect(p, read_only=True)
             t = c.execute("SELECT ticker, d, rsi15 FROM day_rsi").fetchdf()
             c.close()
             _M15RSI = pd.Series(t["rsi15"].to_numpy(),
                                 index=(t["ticker"] + "|" + t["d"]).to_numpy())
+            _mark_loaded("m15rsi", p)
         except Exception:
-            _M15RSI = pd.Series(dtype=float)
+            log.exception("m15 day-RSI load failed — keeping the previous copy, retry on next call")
+            return _M15RSI if _M15RSI is not None else pd.Series(dtype=float)
     return _M15RSI
 
 
@@ -82,19 +124,22 @@ def _load_qzcap():
     be ~interchangeable; T1G alone was a mild overfit, the cluster is 5× broader & more robust).
     One-time DB load, cached."""
     global _QZCAP
-    if _QZCAP is None:
+    from studio.paths import db_path
+    _p = db_path("studio_1h.duckdb")
+    if _QZCAP is None or _reload_due("qzcap", _p):
         try:
             import duckdb
-            from studio.paths import db_path
-            c = duckdb.connect(db_path("studio_1h.duckdb"), read_only=True)
+            c = duckdb.connect(_p, read_only=True)
             q = ("SELECT DISTINCT ticker || '|' || "
                  "CAST(CAST(date - INTERVAL 5 HOUR AS DATE) AS VARCHAR) k FROM bars WHERE ")
             cap = c.execute(q + "z_sig IN ('Z2G','Z1G')").fetchdf()
             rev = c.execute(q + "t_sig IN ('T1G','T5','T11') OR z_sig IN ('Z11','Z1G')").fetchdf()
             c.close()
             _QZCAP = (frozenset(cap["k"].to_numpy()), frozenset(rev["k"].to_numpy()))
+            _mark_loaded("qzcap", _p)
         except Exception:
-            _QZCAP = (frozenset(), frozenset())
+            log.exception("1h capit/reversal load failed — keeping the previous copy, retry on next call")
+            return _QZCAP if _QZCAP is not None else (frozenset(), frozenset())
     return _QZCAP
 
 
@@ -106,11 +151,12 @@ def _load_m15_zdom():
     intraday absorption still outweighs clean demand. The novel ingredient of the watch-tier
     Engulf-Absorb-Reversal setup. One-time whole-universe 15m aggregate (~7s), cached."""
     global _M15_ZDOM
-    if _M15_ZDOM is None:
+    from studio.db import tf_db_path
+    _p = tf_db_path("15m")
+    if _M15_ZDOM is None or _reload_due("m15_zdom", _p):
         try:
             import duckdb
-            from studio.db import tf_db_path
-            c = duckdb.connect(tf_db_path("15m"), read_only=True)
+            c = duckdb.connect(_p, read_only=True)
             mr = c.execute(
                 "SELECT ticker || '|' || substr(CAST(date AS VARCHAR),1,10) k, "
                 "sum(CASE WHEN coalesce(t_sig,'') LIKE 'T%' THEN 1 ELSE 0 END) tc, "
@@ -119,9 +165,10 @@ def _load_m15_zdom():
             c.close()
             _M15_ZDOM = frozenset(
                 r.k for r in mr.itertuples() if (r.tc + r.zc) > 0 and r.tc / (r.tc + r.zc) < 0.50)
+            _mark_loaded("m15_zdom", _p)
         except Exception:
             log.exception("m15_zdom load failed — retrying on next call")
-            return frozenset()      # never cache a failure — see _load_h1_dr
+            return _M15_ZDOM if _M15_ZDOM is not None else frozenset()   # never cache a failure
     return _M15_ZDOM
 
 
@@ -146,11 +193,12 @@ def _load_h1_quiet():
     not. 1D averages the event away. 1H is where it is legible.
     """
     global _H1_QUIET
-    if _H1_QUIET is None:
+    from studio.db import tf_db_path
+    _p = tf_db_path("1h")
+    if _H1_QUIET is None or _reload_due("h1_quiet", _p):
         try:
             import duckdb
-            from studio.db import tf_db_path
-            c = duckdb.connect(tf_db_path("1h"), read_only=True)
+            c = duckdb.connect(_p, read_only=True)
             df = c.execute("""
                 WITH day AS (
                   SELECT ticker, CAST(date AS DATE) d,
@@ -171,11 +219,12 @@ def _load_h1_quiet():
             """).fetchdf()
             c.close()
             _H1_QUIET = frozenset(df["ticker"] + "|" + df["dt"].str[:10])
+            _mark_loaded("h1_quiet", _p)
             log.info("h1_quiet map: %s ticker-days", len(_H1_QUIET))
         except Exception:
             # never cache a failure — see _load_h1_dr
             log.exception("h1_quiet load failed — retrying on next call")
-            return frozenset()
+            return _H1_QUIET if _H1_QUIET is not None else frozenset()
     return _H1_QUIET
 
 
@@ -204,11 +253,12 @@ def _load_h1_dr():
     Same lazy whole-universe aggregate as _load_intraday_lines; the 1h DB is refreshed nightly.
     """
     global _H1_DR
-    if _H1_DR is None:
+    from studio.db import tf_db_path
+    _p = tf_db_path("1h")
+    if _H1_DR is None or _reload_due("h1_dr", _p):
         try:
             import duckdb
-            from studio.db import tf_db_path
-            c = duckdb.connect(tf_db_path("1h"), read_only=True)
+            c = duckdb.connect(_p, read_only=True)
             df = c.execute(
                 "SELECT ticker, CAST(date AS VARCHAR) dt, rsi_14, cci_20 FROM bars "
                 "WHERE rsi_14 IS NOT NULL AND cci_20 IS NOT NULL ORDER BY ticker, date").fetchdf()
@@ -229,6 +279,7 @@ def _load_h1_dr():
                 for d in day[hit]:
                     keys.add(f"{tk}|{d}")
             _H1_DR = frozenset(keys)
+            _mark_loaded("h1_dr", _p)
             log.info("h1_dr map: %s ticker-days", len(_H1_DR))
         except Exception:
             # Do NOT cache the failure. The commonest cause is the nightly holding the 1h DB
@@ -236,8 +287,8 @@ def _load_h1_dr():
             # silently dead for the life of the process — every gated setup would stop firing
             # with nothing in the UI to say so. Returning empty for THIS call degrades the gate
             # to never-fires only until the next call, which will retry.
-            log.exception("h1_dr load failed — retrying on next call (gate empty meanwhile)")
-            return frozenset()
+            log.exception("h1_dr load failed — retrying on next call (previous copy kept)")
+            return _H1_DR if _H1_DR is not None else frozenset()
     return _H1_DR
 
 
@@ -256,11 +307,12 @@ def _load_intraday_lines():
     edge-specific, like every gate). Same lazy whole-universe aggregate as _load_m15_zdom (~7s,
     cached per process); the 15m DB is refreshed by the nightly, so no extra job is needed."""
     global _IV_LINES
-    if _IV_LINES is None:
+    from studio.db import tf_db_path
+    _p = tf_db_path("15m")
+    if _IV_LINES is None or _reload_due("iv_lines", _p):
         try:
             import duckdb
-            from studio.db import tf_db_path
-            c = duckdb.connect(tf_db_path("15m"), read_only=True)
+            c = duckdb.connect(_p, read_only=True)
             mr = c.execute(
                 "SELECT ticker || '|' || substr(CAST(date AS VARCHAR),1,10) k, "
                 "sum(CASE WHEN coalesce(l_sig,'')='L34' AND close>open THEN 1 ELSE 0 END) g34, "
@@ -277,10 +329,11 @@ def _load_intraday_lines():
                          # separate from the ≥4× positive gate on purpose: the 2.5-4× middle band
                          # is merely mediocre, so flagging it as ⛔ would cry wolf on 28% of days.
                          frozenset(r.k for r in mr.itertuples() if r.vsp < 2.5))
+            _mark_loaded("iv_lines", _p)
         except Exception:
             log.exception("intraday line map failed — retrying on next call")
-            # never cache a failure — see _load_h1_dr
-            return (frozenset(), frozenset(), frozenset(), frozenset(), frozenset())
+            # never cache a failure — see _load_h1_dr; keep the previous copy if there is one
+            return _IV_LINES if _IV_LINES is not None else (frozenset(), frozenset(), frozenset(), frozenset(), frozenset())
     return _IV_LINES
 
 
@@ -2278,6 +2331,26 @@ def _load_ob_days():
     except Exception:
         _OB_DAYS["s"] = frozenset()
     return _OB_DAYS["s"]
+
+
+def refresh_after_intraday() -> dict:
+    """Nightly, AFTER the 1h / 15m / m15_dayrsi stage (2026-10-23 stale-data audit). The 1D step rebuilds the
+    hot frames (refresh_ob_days) BEFORE the intraday DBs receive the new session, so every intraday-derived
+    flag on the newest bar (🕐DR, QZC, HB15, L43🔇, 🌀EAR, WSH🔎/💥, ⛔ dry veto) was missing until the next
+    night. This drops the intraday loader copies and the derived 1 h map caches, then rebuilds the frames."""
+    import time as _time
+    t0 = _time.time()
+    reset_intraday_caches()
+    for c_ in (_EDGE_TK_CACHE,):
+        c_.clear()
+    for c_ in (_EDGE_MAP_CACHE, _ATR_MAP_CACHE, _DIV_MAP_CACHE, _H1DR_DAYS_CACHE):
+        c_[0] = 0.0
+    n = refresh_ob_days()
+    out = {"ob_day_flags": n, "frames": [list(k) for k in _CACHE.keys()],
+           "as_of": [v[1] for v in _CACHE.values()], "seconds": round(_time.time() - t0, 1),
+           "h1_dr_days": len(_H1_DR or ()), "qzcap": [len(x) for x in (_QZCAP or ((), ()))]}
+    log.info("refresh_after_intraday: %s", out)
+    return out
 
 
 def refresh_ob_days():

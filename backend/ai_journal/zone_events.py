@@ -200,15 +200,19 @@ def _events_sql(vol_min: float, lb_max: int, ticker: str | None = None) -> str:
 
 import threading as _threading
 _EVENTS_CACHE: dict = {}
+_EVENTS_TS: dict = {}
 _EVENTS_LOCK = _threading.Lock()
 
 
 def _load_events(vol_min: float, lb_max: int, ticker: str | None = None):
     """Build (or reuse) the labelled event log. Cached + serialised so the panel's
     several concurrent endpoints share ONE scan instead of recomputing it each."""
+    import time as _time
     key = (float(vol_min), int(lb_max), ticker)
     with _EVENTS_LOCK:                       # first caller computes; the rest hit cache
-        if key in _EVENTS_CACHE:
+        # 2026-10-23 stale-data audit: 1 h TTL (was the process lifetime — live_setups filters by a FRESH
+        # max(date) minus max_age_days, so frozen events made the live list shrink to empty within days).
+        if key in _EVENTS_CACHE and _time.time() - _EVENTS_TS.get(key, 0) < 3600:
             return _EVENTS_CACHE[key]
         a = get_analytics_conn()
         try:
@@ -230,6 +234,7 @@ def _load_events(vol_min: float, lb_max: int, ticker: str | None = None):
             if bcols:
                 df[bcols] = df[bcols].fillna(0).astype("int8")
         _EVENTS_CACHE[key] = df
+        _EVENTS_TS[key] = _time.time()
         if len(_EVENTS_CACHE) > 4:               # each frame is ~0.5GB — cap tight
             _EVENTS_CACHE.pop(next(iter(_EVENTS_CACHE)))
         return df

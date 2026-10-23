@@ -214,6 +214,11 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     if [ "$INTRADAY_TRUSTED" = "1" ]; then
       echo "──── ▽△ BOTTOM-ANATOMY rebuild  ($(date '+%T')) ────"
       nice -n 10 .venv/bin/python anatomy_build.py || echo "  ⚠ anatomy rebuild failed"
+      # MT5+ (1D T5 echoed by 1H AND 15m T5 the same session) → data/mt5_signals.parquet, read by the Ultra
+      # MT5+ chip. 2026-10-23 audit: it was never in the nightly, so the store stopped at 09-01 and the chip
+      # could not fire on any newer bar. ~2 s. Search-exposed candidate, display only (mt5_build.py docstring).
+      echo "──── MT5+ store  ($(date '+%T')) ────"
+      nice -n 10 .venv/bin/python mt5_build.py || { echo "  ⚠ MT5 store failed"; DEGRADED=1; }
     else
       echo "  ⏭  skipping ▽△ BOTTOM-ANATOMY — anatomy_build reads studio_1h"
       SKIPPED="$SKIPPED anatomy"
@@ -222,6 +227,17 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
 else
   echo "  (intraday skipped — NO_INTRADAY=1)"
 fi
+
+# ── 🔁 EDGE frames re-warm AFTER the intraday stage (2026-10-23 stale-data audit) ─────────────────
+# The 1D step (update_db.sh → /incremental-update → edge_replay.refresh_ob_days) rebuilds the backend's hot
+# edge frames BEFORE the 1h / 15m DBs and m15_dayrsi receive the new session, and the intraday loaders were
+# cached for the process lifetime — so 🕐DR, QZC, HB15, L43🔇, 🌀EAR, WSH🔎/💥 and the ⛔ dry-session veto
+# never saw the newest bar. This drops the loader copies and rebuilds the frames (~3-5 min) in the running
+# backend, and re-warms the 📐 MTF-EMA JSON on the fresh intraday data. Non-fatal.
+echo "──── 🔁 EDGE frames re-warm after intraday  ($(date '+%T')) ────"
+curl -sf -X POST --max-time 1500 "http://127.0.0.1:$PORT/api/studio/edge-refresh-intraday" \
+  || { echo "  ⚠ edge re-warm failed (intraday flags on the newest bar stay missing until the next night)"; DEGRADED=1; }
+echo
 
 # ── 🔷 SHAPE × CONTEXT (2026-09-10) ───────────────────────────────────────────
 # The TradingView "260910_SHAPE_CTX" script ported for display: the seven body-nest shapes under

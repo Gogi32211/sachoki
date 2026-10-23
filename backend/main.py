@@ -1454,8 +1454,10 @@ def _mtf_recovery_sets() -> tuple:
     try:
         import json as _json, time as _t
         p = os.path.join(os.path.dirname(__file__), "mtf_ema_scan.json")
-        if not os.path.exists(p) or (_t.time() - os.stat(p).st_mtime) > 6 * 3600:
-            return set(), set()          # missing or >6h stale → no badges, never block
+        # 2026-10-23: 6 h → 30 h. The JSON is warmed once a night (and again after the intraday stage), so a
+        # 6 h limit blanked the 📐 badge every afternoon although the file was that night's.
+        if not os.path.exists(p) or (_t.time() - os.stat(p).st_mtime) > 30 * 3600:
+            return set(), set()          # missing or >30h stale → no badges, never block
         with open(p) as f:
             d = _json.load(f)
         rows = d.get("rows", []) if isinstance(d, dict) else []
@@ -1467,7 +1469,9 @@ def _mtf_recovery_sets() -> tuple:
 
 
 def _rs_sector_map() -> dict:
-    if "smap" not in _RS_CACHE:
+    import time as _t
+    if "smap" not in _RS_CACHE or _t.time() - _RS_CACHE.get("smap_ts", 0) > 3600:   # 1 h (was process lifetime)
+        _RS_CACHE["smap_ts"] = _t.time()
         try:
             import json as _json
             with open(os.path.join(os.path.dirname(__file__), "..", "data", "sector_map.json")) as f:
@@ -1500,7 +1504,10 @@ def _rs_bench_series() -> dict:
         pass
     if len(out) < 6:                       # live fetch failed — fall back to the saved parquet
         try:
-            px = _pd.read_parquet(os.path.join(os.path.dirname(__file__), "..", "data", "etf_px.parquet"))
+            # 2026-10-23: through edge_replay._load_rs_ref, which tops the parquet up from the bars table —
+            # the raw parquet lags 1-5 sessions, which left 🏆 RS False on the newest bars.
+            from edge_replay import _load_rs_ref
+            px, _ = _load_rs_ref()
             out = {c: px[c].dropna() for c in px.columns}
         except Exception:
             pass
@@ -4471,6 +4478,27 @@ def api_anatomy_latest():
     except Exception:
         log.debug("layer_score latest_map skipped", exc_info=True)
     return m
+
+
+@app.post("/api/studio/edge-refresh-intraday")
+def api_edge_refresh_intraday():
+    """Nightly, after the 1h / 15m stage (update_all.sh): drop the intraday loader copies, rebuild the hot
+    edge frames and re-warm the 📐 MTF-EMA JSON, so intraday-derived flags exist on the newest bar
+    (2026-10-23 stale-data audit). Synchronous, ~3-5 min."""
+    import edge_replay as _ER
+    out = _ER.refresh_after_intraday()
+    try:
+        from scan_cache import invalidate as _inv
+        _inv()
+    except Exception:
+        pass
+    try:
+        from mtf_ema_scan import scan as _mtf_scan
+        _m = _mtf_scan(use_cache_sec=0)
+        out["mtf_ema_rows"] = _m.get("count") if isinstance(_m, dict) else None
+    except Exception:
+        log.exception("mtf_ema warm after intraday failed (non-fatal)")
+    return out
 
 
 @app.get("/api/layer-score-latest")
