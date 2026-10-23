@@ -6,13 +6,19 @@ WHAT IT IS
   PHYS_WHOLE_V1 → PHYS_VOL_V1 → PHYS_VOL_TZL_V1 chain (2026-10-23): the full set ranked bars by a VERIFY
   top-minus-bottom quintile spread of +2.43 pp vs +1.17 for ATR/price/RSI alone (all bars), +1.01 vs −0.06 on
   ▽△ 💪🏆 bottoms. No single layer passed +1 pp on its own; the whole does about +1.1-1.3 pp. It is a RANKER,
-  not a rule — the forward test LAYER_SCORE_FWD_V1 (read ≥ 2027-04-01) decides whether it holds.
+  not a rule — the forward test LAYER_SCORE_FWD_V2 (read ≥ 2027-04-01) decides whether it holds.
+
+TRAINING WINDOW = 2021-10 .. 2023-12 ONLY (switched 2026-10-23, user "ki kargi azria"). The first production model was
+trained on labels to 2026-07-20 and INVERTED in its first clean window (COMPARE_V4_V5_LS_V1: −3.16 pp; in-sample +8..+10 =
+regime overfit; LAYER_SCORE_EX26_V1: dropping 2026 alone did not help). The same configuration trained on 2021-23 only was
+positive out of sample in 26 of 31 months 2024-01..2026-07 (+2.05 / month, ≈ +1.1 over its ATR baseline — LAYER_REGIME_V1),
+though not better than ATR/price/RSI within 2026. Do NOT extend the window to recent data without a fresh OOS check.
 
 ONE FEATURE BUILDER for training and live scoring (parity by construction); category vocabularies are saved
 with the model so codes cannot drift. Cross-sectional ranks are computed per date among liquid bars
 (close >= 8, close*avg_vol_20d >= 3M) — the same population at training and scoring time.
 
-  python layer_score.py train     # fit on 2021-10-01 .. 2026-07-20 labels → data/layer_score_model.txt (+ baseline, meta)
+  python layer_score.py train     # fit on 2021-10-01 .. 2023-12-31 labels → data/layer_score_model.txt (+ baseline, meta)
   python layer_score.py score     # nightly: score the last 12 sessions → data/layer_score.parquet (+ .meta.json), upsert into history
   python layer_score.py history   # one-off: score every liquid bar since 2021-10-01 → data/layer_score_hist.parquet
 """
@@ -29,7 +35,7 @@ BASE_MODEL = os.path.join(DATA, "layer_score_baseline.txt")
 META = os.path.join(DATA, "layer_score_model.meta.json")
 OUT = os.path.join(DATA, "layer_score.parquet")
 HIST = os.path.join(DATA, "layer_score_hist.parquet")   # every liquid bar since 2021-10-01, for the Superchart 🧩LS row
-TRAIN = ("2021-10-01", "2026-07-20")
+TRAIN = ("2021-10-01", "2023-12-31")
 S_ = 0.0015
 RAW = ["phys_r_raw", "phys_c_raw", "phys_h_raw", "phys_m_raw", "phys_e_raw", "phys_k_x", "phys_s_net"]
 CAT = ["phys_r", "phys_regime", "phys_m", "phys_e", "phys_k", "phys_c", "phys_h", "phys_s", "phys_gap_true", "phys_wyc"]
@@ -153,7 +159,7 @@ def train():
     tk = B.ticker.to_numpy(); D = B.d.to_numpy()
     starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; ends = np.r_[starts[1:], n]; ends_of = np.repeat(ends, ends - starts)
     o, h, l, c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); atrp = atr / c
-    # the whole 60-bar exit horizon must close inside the train window (no label reads post-2026-07-20 prices)
+    # the whole 60-bar exit horizon must close inside the train window (no label reads prices after TRAIN[1])
     hz = np.minimum(np.arange(n) + 61, ends_of) - 1
     liq = liquid_mask(B) & (D >= TRAIN[0]) & (D[hz] <= TRAIN[1]) & (np.arange(n) + 2 < ends_of)
     rows = np.flatnonzero(liq)
@@ -178,7 +184,7 @@ def train():
                 base_features=BASE, vocab=vocab, params=PARAMS,
                 model_sha256_16=hashlib.sha256(open(MODEL, "rb").read()).hexdigest()[:16],
                 baseline_sha256_16=hashlib.sha256(open(BASE_MODEL, "rb").read()).hexdigest()[:16],
-                note="RANKER over all display layers (research: PHYS_VOL_TZL_V1). Forward test LAYER_SCORE_FWD_V1.")
+                note="RANKER over all display layers (research: PHYS_VOL_TZL_V1). Trained 2021-10..2023-12 only. Forward test LAYER_SCORE_FWD_V2.")
     json.dump(meta, open(META, "w"), indent=1, ensure_ascii=False)
     _log("saved model", meta["model_sha256_16"], "baseline", meta["baseline_sha256_16"], "features", len(feats))
 

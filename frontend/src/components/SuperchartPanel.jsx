@@ -1451,7 +1451,7 @@ const ROWS = [
   {
     // 🧩 LS — combined layer score under V5 (user, 2026-10-23: "LS superchartzec damimate V5 scores mere").
     // Per-bar percentile (0-100, that day among liquid names) of ONE frozen LightGBM over physics + VOL7 +
-    // UDN★V + L-VX + OVD + T/Z/L (backend/layer_score.py, data/layer_score_hist.parquet). Bars up to ~2026-04
+    // UDN★V + L-VX + OVD + T/Z/L (backend/layer_score.py, data/layer_score_hist.parquet). Model trained on 2021-10..2023-12 only (2026-10-23); bars up to ~2023-10
     // were in the TRAINING window (ls_ins) → shown dimmed/italic: those values are in-sample, not evidence.
     key: 'ls',
     label: '🧩LS',
@@ -1459,7 +1459,7 @@ const ROWS = [
     sigTitle: (sig, b) => `🧩 LS ${sig}/100 — percentile among liquid names that day (model ${b.ls >= 0 ? '+' : ''}${b.ls} pp adj)\n`
       + 'One frozen model over physics ⚛ + VOL7 + UDN★V + L-VX + OVD + T/Z/L — a RANKING AID, not a buy signal.\n'
       + (b.ls_ins ? '⚠ IN-SAMPLE: this bar was inside the training window — the value is a fit, not evidence.'
-                  : 'Out-of-sample bar (after the training window). Forward test LAYER_SCORE_FWD_V1 reads ≥ 2027-04-01.'),
+                  : 'Out-of-sample bar (model trained on 2021-23 only; OOS 2024-26 spread +1.56 pp, mostly from avoiding the bottom quintile). Forward test LAYER_SCORE_FWD_V2 reads ≥ 2027-04-01.'),
     chipCls: (sig, b) => {
       const v = Number(sig)
       const base = v >= 80 ? 'bg-green-900 text-green-300 font-bold' : v >= 60 ? 'bg-emerald-950 text-emerald-300'

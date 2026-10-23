@@ -1,0 +1,26 @@
+{
+  "name": "LAYER_SCORE_FWD_V2",
+  "sealed": "2026-10-23",
+  "type": "FORWARD — prospective; the model never saw a label after 2023-12-31",
+  "question": "User ('ki kargi azria'): replace the displayed 🧩LS model with the same configuration trained on 2021-10..2023-12 only. LAYER_REGIME_V1: that configuration was positive OOS in 26/31 months 2024-01..2026-07 (+2.05/month, ≈ +1.1 over its ATR baseline) but not better than ATR/price/RSI within 2026 (≈ +0.85 vs +0.95). The V1 production model (labels to 2026-07-20) inverted OOS (−3.16) — its own seal LAYER_SCORE_FWD_V1 stays and is read separately.",
+  "model": {
+    "full": "layer_score_model.txt (sha256[:16] 00cf3b441237873a) — LightGBM, 83 features from frozen_layer_score.build_features (sha256[:16] 8fb082a2ce349081) with the vocabularies in layer_score_model.meta.json",
+    "baseline": "layer_score_baseline.txt (sha256[:16] a9aa68f75f5dc79c) — same params, atr_r (per-date rank), log close, RSI14",
+    "training": "liquid bars 2021-10-01.. whose 60-bar horizon closes on or before 2023-12-31; label = ATR-matched adj book-exit return clipped [-30, 100]; 50 % sample seed 7. FROZEN."
+  },
+  "data": "1D bars (universe<>'index', priority dedup) and the volume-layer parquets as they stand at read time. Liquid: close >= 8 and close*avg_vol_20d >= 3M at t.",
+  "window": {
+    "events": "every liquid bar dated 2026-07-21 .. 2026-12-31",
+    "read_not_before": "2027-04-01",
+    "reads": "ONCE; run_forward.py refuses before the date and writes READ_LEDGER.json; --census any time (counts and coverage, no outcomes)."
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp.",
+  "control": "random-phase every-40th liquid bar per ticker inside the window; strata date x band ($8-21 / $21-89 / $89+) x ATR% quintile; adj = ret - control stratum mean",
+  "test": {"A": "Δ = spread(full) − spread(baseline); spread = pooled mean adj of the per-date top prediction quintile − bottom quintile"},
+  "k": 1,
+  "alpha": "two-sided 0.05; CI = day-clustered bootstrap (2000) of Δ",
+  "pass": "Δ > 0 with CI excluding 0",
+  "descriptive": "spread(full), spread(baseline) with CI; quintile ladder; per-band and per-month Δ; ls_pct decile ladder.",
+  "expectation": "Δ ≈ 0 .. +1 pp. 2024-25 OOS supports ≈ +1.1, 2026 Jan-Jul showed ≈ 0; NULL is a real possibility. One ~5-month regime.",
+  "builds": "🧩LS display already switched to this model; PASS → keep; NULL → the user decides whether to hide or label it. No retraining before the read."
+}
