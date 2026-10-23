@@ -42,7 +42,8 @@ HIST = os.path.join(DATA, "layer_score_hist.parquet")   # every liquid bar since
 # E, K, M, S + AD-FRESH ★ + gap class + Wyckoff UTAD/SPRING, and the full T/Z/L set. Same 2021-10..2023-12 window.
 G_MODEL = os.path.join(DATA, "layer_score_g_model.txt")
 G_META = os.path.join(DATA, "layer_score_g_model.meta.json")
-G_FEATURES = (["lb_star", "lb_conflict", "lb_half_up", "lb_half_dn",
+G_FEATURES = (["atr_r", "logc", "rsi",            # ATR rank · log price · RSI14 (user 2026-10-23 "LSG shi davamatot esec")
+               "lb_star", "lb_conflict", "lb_half_up", "lb_half_dn",
                "v7_mr", "v7_sg", "v7_cons", "v7_trans",
                "g_l34vx", "g_l46vx",
                "ov_ob30", "ov_ob60", "ov_rc30", "ov_rc60", "ov_nm",

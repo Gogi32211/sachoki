@@ -1472,16 +1472,17 @@ const ROWS = [
     // striqoni gavaketot LSG sadac mxolod is signalebi Seva LS dan romlebsac getyvi"). UDN★V ★/★★/★★★/○○○ · VOL7
     // M·σ level, Σ+/MR+/=, ▲▼◆ · L34VX/L46VX · OVD OB·30/60, RC·30/60, NM? · physics TRANSITIONS prev→today on
     // R·regime, E, K, M, S + AD-FRESH ★ + gG1-3 + UTAD/SPRING · full T/Z/L. Trained 2021-10..2023-12 only
-    // (backend/layer_score.py train-g). OOS 2024-01..2026-07: spread +0.90 [+0.69,+1.13], every year > 0, 23/31 months.
+    // (backend/layer_score.py train-g). + ATR rank · log price · RSI (user, same day). OOS 2024-01..2026-07: spread
+    // +1.72 [+1.37,+2.08] (without ATR/price/RSI it was +0.90), every year > 0, 28/31 months.
     key: 'lsg',
     label: '🧩LSG',
     getSigs: (b) => (b.lsg_pct == null ? [] : [String(b.lsg_pct)]),
     sigTitle: (sig, b) => `🧩 LSG ${sig}/100 — percentile among liquid names that day (model ${b.lsg >= 0 ? '+' : ''}${b.lsg} pp adj)\n`
-      + 'Only the signals you picked: UDN★V ★/★★/★★★/○○○ · VOL7 M·σ, Σ+/MR+, ▲▼◆ · L34VX/L46VX · OVD OB/RC/NM? · '
+      + 'Only the signals you picked: ATR rank · price · RSI · UDN★V ★/★★/★★★/○○○ · VOL7 M·σ, Σ+/MR+, ▲▼◆ · L34VX/L46VX · OVD OB/RC/NM? · '
       + 'physics transitions (R·regime, E, K, M, S) + AD ★ + gG + UTAD/SPRING · T/Z/L. A RANKING AID, not a buy signal.\n'
       + (b.ls_ins ? '⚠ IN-SAMPLE: this bar was inside the training window (2021-10..2023-12) — the value is a fit, not evidence.'
-                  : 'Out-of-sample bar. OOS 2024-26: top-minus-bottom quintile +0.90 pp (2024 +1.0 · 2025 +1.2 · 2026 +0.4), '
-                    + 'mostly from AVOIDING the bottom quintile (−0.67); the top quintile is not better than the middle. Unsealed.'),
+                  : 'Out-of-sample bar. OOS 2024-26: top-minus-bottom quintile +1.72 pp (2024 +1.5 · 2025 +2.9 · 2026 +0.2), 28/31 months > 0; '
+                    + 'quintiles −1.01 / +0.23 / +0.32 / +0.31 / +0.71 — the bottom is the strongest part. 2026 Mar −4.0. Unsealed.'),
     chipCls: (sig, b) => {
       const v = Number(sig)
       const base = v >= 80 ? 'bg-green-900 text-green-300 font-bold' : v >= 60 ? 'bg-emerald-950 text-emerald-300'
