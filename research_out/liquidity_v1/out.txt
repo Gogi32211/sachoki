@@ -1,0 +1,35 @@
+[    1s] state thresholds: BAA 20d Δ p90 0.27 pp · USD 20d p90 2.28 %
+[    2s] control bars 64502 · days 1203
+[  128s] edge fire-days 614678 · days 1203 · frame as_of 2026-10-22
+
+A1 NL_UP on random long r_d → NULL
+  MINE   Δ +3.26 [-1.79,+8.10] · state +0.30 (n 233, 12 spells, 41%) vs other -2.96 · years {'2021': 2.54, '2022': -1.87, '2023': 7.61}
+  VERIFY Δ +0.80 [-2.02,+3.82] · state +2.02 (n 300, 20 spells, 47%) vs other +1.22 · years {'2024': 0.24, '2025': -0.36, '2026': 2.96}
+
+A2 NL_DROP on random long r_d → NULL
+  MINE   Δ +0.54 [-4.66,+6.57] · state -1.15 (n 73, 6 spells, 13%) vs other -1.68 · years {'2021': None, '2022': 1.21, '2023': 2.67}
+  VERIFY Δ +0.66 [-5.58,+5.89] · state +2.21 (n 49, 4 spells, 8%) vs other +1.55 · years {'2024': -2.66, '2025': 2.22, '2026': None}
+
+B1 NL_UP on EDGE adj e_d → NULL
+  MINE   Δ -0.29 [-0.86,+0.26] · state +0.28 (n 233, 12 spells, 41%) vs other +0.56 · years {'2021': -1.26, '2022': -0.13, '2023': -0.35}
+  VERIFY Δ +0.13 [-0.50,+0.83] · state +0.28 (n 300, 20 spells, 47%) vs other +0.15 · years {'2024': 0.0, '2025': 0.36, '2026': -0.09}
+
+B2 CREDIT_WIDEN on random long r_d → PASS
+  MINE   Δ +0.22 [-5.01,+5.46] · state -1.42 (n 57, 12 spells, 10%) vs other -1.64 · years {'2021': None, '2022': -0.13, '2023': 2.29}
+  VERIFY Δ +13.83 [+1.43,+19.95] · state +15.14 (n 13, 3 spells, 2%) vs other +1.31 · years {'2024': 2.93, '2025': 15.58, '2026': None}
+
+dUSD USD_UP on random long r_d → descriptive
+  MINE   Δ +2.57 [-1.26,+7.08] · state +0.70 (n 57, 13 spells, 10%) vs other -1.88 · years {'2021': -1.0, '2022': 5.34, '2023': 0.74}
+  VERIFY Δ -0.39 [-7.65,+7.88] · state +1.22 (n 22, 10 spells, 3%) vs other +1.61 · years {'2024': -1.35, '2025': -10.01, '2026': 8.98}
+
+dCURVE CURVE_INV on random long r_d → descriptive
+  MINE   Δ +6.22 [+1.80,+10.74] · state +0.46 (n 376, 2 spells, 66%) vs other -5.75 · years {'2021': None, '2022': 4.61, '2023': None}
+  VERIFY Δ +0.60 [-3.04,+3.93] · state +2.04 (n 167, 3 spells, 26%) vs other +1.44 · years {'2024': 2.22, '2025': None, '2026': None}
+
+dUSD_e USD_UP on EDGE adj e_d → descriptive
+  MINE   Δ -0.09 [-1.36,+1.09] · state +0.36 (n 57, 13 spells, 10%) vs other +0.45 · years {'2021': 1.29, '2022': -0.21, '2023': -0.81}
+  VERIFY Δ -0.81 [-3.76,+2.21] · state -0.57 (n 22, 10 spells, 3%) vs other +0.24 · years {'2024': -0.84, '2025': -1.84, '2026': 0.85}
+
+dCREDIT_e CREDIT_WIDEN on EDGE adj e_d → descriptive
+  MINE   Δ +0.52 [-0.39,+2.21] · state +0.91 (n 57, 12 spells, 10%) vs other +0.39 · years {'2021': None, '2022': 0.93, '2023': -0.39}
+  VERIFY Δ +1.02 [-3.36,+4.23] · state +1.21 (n 13, 3 spells, 2%) vs other +0.19 · years {'2024': 4.11, '2025': 0.55, '2026': None}

@@ -1,0 +1,317 @@
+{
+ "seal": "f7de59424a795339",
+ "results": {
+  "A1": {
+   "MINE": {
+    "diff": 3.258,
+    "ci": [
+     -1.793,
+     8.101
+    ],
+    "n_state": 233,
+    "n_other": 332,
+    "spells": 12,
+    "share": 0.412,
+    "years": {
+     "2021": 2.54,
+     "2022": -1.87,
+     "2023": 7.61
+    },
+    "mean_state": 0.3,
+    "mean_other": -2.96
+   },
+   "VERIFY": {
+    "diff": 0.802,
+    "ci": [
+     -2.022,
+     3.818
+    ],
+    "n_state": 300,
+    "n_other": 338,
+    "spells": 20,
+    "share": 0.47,
+    "years": {
+     "2024": 0.24,
+     "2025": -0.36,
+     "2026": 2.96
+    },
+    "mean_state": 2.02,
+    "mean_other": 1.22
+   },
+   "verdict": "NULL"
+  },
+  "A2": {
+   "MINE": {
+    "diff": 0.539,
+    "ci": [
+     -4.659,
+     6.568
+    ],
+    "n_state": 73,
+    "n_other": 492,
+    "spells": 6,
+    "share": 0.129,
+    "years": {
+     "2021": null,
+     "2022": 1.21,
+     "2023": 2.67
+    },
+    "mean_state": -1.15,
+    "mean_other": -1.68
+   },
+   "VERIFY": {
+    "diff": 0.661,
+    "ci": [
+     -5.582,
+     5.887
+    ],
+    "n_state": 49,
+    "n_other": 589,
+    "spells": 4,
+    "share": 0.077,
+    "years": {
+     "2024": -2.66,
+     "2025": 2.22,
+     "2026": null
+    },
+    "mean_state": 2.21,
+    "mean_other": 1.55
+   },
+   "verdict": "NULL"
+  },
+  "B1": {
+   "MINE": {
+    "diff": -0.29,
+    "ci": [
+     -0.86,
+     0.264
+    ],
+    "n_state": 233,
+    "n_other": 332,
+    "spells": 12,
+    "share": 0.412,
+    "years": {
+     "2021": -1.26,
+     "2022": -0.13,
+     "2023": -0.35
+    },
+    "mean_state": 0.28,
+    "mean_other": 0.56
+   },
+   "VERIFY": {
+    "diff": 0.131,
+    "ci": [
+     -0.502,
+     0.826
+    ],
+    "n_state": 300,
+    "n_other": 338,
+    "spells": 20,
+    "share": 0.47,
+    "years": {
+     "2024": 0.0,
+     "2025": 0.36,
+     "2026": -0.09
+    },
+    "mean_state": 0.28,
+    "mean_other": 0.15
+   },
+   "verdict": "NULL"
+  },
+  "B2": {
+   "MINE": {
+    "diff": 0.219,
+    "ci": [
+     -5.014,
+     5.455
+    ],
+    "n_state": 57,
+    "n_other": 508,
+    "spells": 12,
+    "share": 0.101,
+    "years": {
+     "2021": null,
+     "2022": -0.13,
+     "2023": 2.29
+    },
+    "mean_state": -1.42,
+    "mean_other": -1.64
+   },
+   "VERIFY": {
+    "diff": 13.829,
+    "ci": [
+     1.429,
+     19.948
+    ],
+    "n_state": 13,
+    "n_other": 625,
+    "spells": 3,
+    "share": 0.02,
+    "years": {
+     "2024": 2.93,
+     "2025": 15.58,
+     "2026": null
+    },
+    "mean_state": 15.14,
+    "mean_other": 1.31
+   },
+   "verdict": "PASS"
+  },
+  "dUSD": {
+   "MINE": {
+    "diff": 2.574,
+    "ci": [
+     -1.265,
+     7.082
+    ],
+    "n_state": 57,
+    "n_other": 508,
+    "spells": 13,
+    "share": 0.101,
+    "years": {
+     "2021": -1.0,
+     "2022": 5.34,
+     "2023": 0.74
+    },
+    "mean_state": 0.7,
+    "mean_other": -1.88
+   },
+   "VERIFY": {
+    "diff": -0.391,
+    "ci": [
+     -7.65,
+     7.879
+    ],
+    "n_state": 22,
+    "n_other": 616,
+    "spells": 10,
+    "share": 0.034,
+    "years": {
+     "2024": -1.35,
+     "2025": -10.01,
+     "2026": 8.98
+    },
+    "mean_state": 1.22,
+    "mean_other": 1.61
+   },
+   "verdict": "descriptive"
+  },
+  "dCURVE": {
+   "MINE": {
+    "diff": 6.217,
+    "ci": [
+     1.801,
+     10.744
+    ],
+    "n_state": 376,
+    "n_other": 189,
+    "spells": 2,
+    "share": 0.665,
+    "years": {
+     "2021": null,
+     "2022": 4.61,
+     "2023": null
+    },
+    "mean_state": 0.46,
+    "mean_other": -5.75
+   },
+   "VERIFY": {
+    "diff": 0.605,
+    "ci": [
+     -3.035,
+     3.931
+    ],
+    "n_state": 167,
+    "n_other": 471,
+    "spells": 3,
+    "share": 0.262,
+    "years": {
+     "2024": 2.22,
+     "2025": null,
+     "2026": null
+    },
+    "mean_state": 2.04,
+    "mean_other": 1.44
+   },
+   "verdict": "descriptive"
+  },
+  "dUSD_e": {
+   "MINE": {
+    "diff": -0.092,
+    "ci": [
+     -1.365,
+     1.094
+    ],
+    "n_state": 57,
+    "n_other": 508,
+    "spells": 13,
+    "share": 0.101,
+    "years": {
+     "2021": 1.29,
+     "2022": -0.21,
+     "2023": -0.81
+    },
+    "mean_state": 0.36,
+    "mean_other": 0.45
+   },
+   "VERIFY": {
+    "diff": -0.807,
+    "ci": [
+     -3.759,
+     2.215
+    ],
+    "n_state": 22,
+    "n_other": 616,
+    "spells": 10,
+    "share": 0.034,
+    "years": {
+     "2024": -0.84,
+     "2025": -1.84,
+     "2026": 0.85
+    },
+    "mean_state": -0.57,
+    "mean_other": 0.24
+   },
+   "verdict": "descriptive"
+  },
+  "dCREDIT_e": {
+   "MINE": {
+    "diff": 0.518,
+    "ci": [
+     -0.393,
+     2.205
+    ],
+    "n_state": 57,
+    "n_other": 508,
+    "spells": 12,
+    "share": 0.101,
+    "years": {
+     "2021": null,
+     "2022": 0.93,
+     "2023": -0.39
+    },
+    "mean_state": 0.91,
+    "mean_other": 0.39
+   },
+   "VERIFY": {
+    "diff": 1.02,
+    "ci": [
+     -3.362,
+     4.234
+    ],
+    "n_state": 13,
+    "n_other": 625,
+    "spells": 3,
+    "share": 0.02,
+    "years": {
+     "2024": 4.11,
+     "2025": 0.55,
+     "2026": null
+    },
+    "mean_state": 1.21,
+    "mean_other": 0.19
+   },
+   "verdict": "descriptive"
+  }
+ }
+}

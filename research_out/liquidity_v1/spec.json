@@ -1,0 +1,37 @@
+{
+  "name": "LIQUIDITY_V1",
+  "sealed": "2026-10-23",
+  "question": "User: something like M2 but usable on the daily timeframe. M2 itself flipped YoY sign only twice since 2021 (untestable); Fed Net Liquidity flipped its 13-week trend 65 times.",
+  "data": {
+    "net_liquidity": "NL = WALCL − WTREGEN − 1000·RRPONTSYD ($M, FRED; weekly Wednesday levels; RRP = last daily value of that week). Point-in-time: a Wednesday value is usable from the Friday (obs + 2 days, H.4.1 is released Thursday 16:30 ET).",
+    "credit": "BAA10Y (Moody's Baa − 10Y, daily, FRED) — HY OAS (BAMLH0A0HYM2) is only on FRED from 2023-10. Usable obs + 1 day.",
+    "usd": "DTWEXBGS (broad dollar, daily, FRED H.10 weekly release) — usable obs + 8 days.",
+    "curve": "T10Y2Y daily, usable obs + 1 day (descriptive only)",
+    "files": "data/macro/*.csv downloaded 2026-10-23"
+  },
+  "states_per_trading_day": {
+    "NL_UP": "latest usable NL > mean of the latest 13 usable weekly NL values",
+    "NL_DROP": "latest usable NL 4-week % change < −3 %",
+    "CREDIT_WIDEN": "20-trading-day change of usable BAA10Y > its MINE-window 90th percentile",
+    "USD_UP": "20-trading-day % change of usable DTWEXBGS > its MINE-window 90th percentile (descriptive)",
+    "CURVE_INV": "usable T10Y2Y < 0 (descriptive)"
+  },
+  "universe": "1D bars, universe<>'index', priority dedup; liquid close >= 8 and close*avg_vol_20d >= 3M; signal dates 2021-10-01 .. 2026-07-20 (complete 60-bar horizon)",
+  "outcomes": {
+    "random_long": "book exit (open[t+1]+15bp, 15% stop, trail clip(12xATR%,15,60), 60 bars) of the random-phase every-40th liquid bar per ticker; daily mean = r_d",
+    "edge": "every (ticker, date) with ≥ 1 Edge-board fire (edge_replay _frame(60, 3M) + _edges_from_group, the Superchart/evidence source), adj = book exit − control mean of its date × band × ATR quintile stratum; daily mean = e_d"
+  },
+  "tests": {
+    "A1": "mean r_d on NL_UP days − mean r_d on other days",
+    "A2": "mean r_d on NL_DROP days − mean r_d on other days",
+    "B1": "mean e_d on NL_UP days − mean e_d on other days",
+    "B2": "mean r_d on CREDIT_WIDEN days − mean r_d on other days"
+  },
+  "windows": {"MINE": "2021-10-01 .. 2023-12-31", "VERIFY": "2024-01-01 .. 2026-07-20 (read once)"},
+  "k": 4,
+  "alpha": "two-sided 0.05/4; CI = moving-block bootstrap of trading days (block 20, 2000 reps) within the window",
+  "pass": "same sign in MINE and VERIFY, VERIFY CI excludes 0, and the VERIFY sign holds in >= 2 of 3 years (2024, 2025, 2026)",
+  "descriptive": "USD_UP and CURVE_INV the same way; per-year table; number of state spells per window; coverage of each state.",
+  "expectation": "A1 weak + (regime-unstable); A2 weak −; B1 ≈ 0 (control removes the day's market); B2 − (credit widening hurts longs) — the most likely survivor, as a veto like 🌡️ VIX-up.",
+  "builds": "none by default; PASS → a context band or a veto chip, with the user's OK."
+}
