@@ -1,0 +1,22 @@
+[  108s] frame 5264 as_of 2026-10-22
+[  113s] liquid bars with outcome 2578151 · bottom fires 172057
+
+q=0.98: 105 episodes, 8 sector-specific (market breadth < 15 %)
+{'Energy': 2, 'Financials': 1, 'Technology': 1, 'Utilities': 4}
+date       sector                   days  share   mkt    n      A      B
+2023-02-28 Utilities                   1  44.1% 11.8%   68  +1.05  -2.15
+2023-03-09 Financials                  4  45.2% 14.3%  252  -8.53  -0.94
+2023-09-05 Utilities                   1  44.9%  9.9%   69  +8.72  -3.99
+2023-12-12 Energy                      1  43.9%  3.5%   57  -1.28  -4.30
+2024-01-18 Utilities                   1  46.6%  9.1%   73  +1.64  -6.97
+2026-02-04 Technology                  1  27.8%  8.6%  334 +16.33 -18.45
+2026-06-01 Utilities                   1  43.7%  8.4%   87  -0.09  -3.24
+2026-06-15 Energy                      2  41.7%  4.1%   72 +15.90  -7.92
+specific A: [4.22, -1.9, 10.43] · MINE -0.01 (n 4) / VERIFY 8.44 (n 4) → NULL
+specific B: [-6.0, -11.12, -2.81] · MINE -2.84 (n 4) / VERIFY -9.15 (n 4) → PASS
+all      A: [0.71, -0.81, 2.16] · MINE 0.45 (n 68) / VERIFY 1.19 (n 37) → descriptive
+all      B: [-0.24, -1.47, 0.89] · MINE 0.35 (n 68) / VERIFY -1.31 (n 37) → descriptive
+
+stability:
+  q0.95: specific n 39 · A [0.59, -1.78, 3.07] · B [-0.73, -2.97, 1.39] | all n 186 · A [0.03, -0.91, 0.97]
+  q0.99: specific n 3 · A [9.8, 8.28, 11.22] · B [6.42, 1.45, 11.99] | all n 61 · A [-0.34, -2.16, 1.36]

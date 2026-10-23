@@ -1,0 +1,59 @@
+{
+ "seal": "d1d0cf2a9d730359",
+ "main": {
+  "specific": {
+   "n": 8,
+   "A": {
+    "est": [
+     4.22,
+     -1.9,
+     10.43
+    ],
+    "mine": -0.01,
+    "verify": 8.44,
+    "n_mine": 4,
+    "n_verify": 4,
+    "verdict": "NULL"
+   },
+   "B": {
+    "est": [
+     -6.0,
+     -11.12,
+     -2.81
+    ],
+    "mine": -2.84,
+    "verify": -9.15,
+    "n_mine": 4,
+    "n_verify": 4,
+    "verdict": "PASS"
+   }
+  },
+  "all": {
+   "n": 105,
+   "A": {
+    "est": [
+     0.71,
+     -0.81,
+     2.16
+    ],
+    "mine": 0.45,
+    "verify": 1.19,
+    "n_mine": 68,
+    "n_verify": 37,
+    "verdict": "NULL"
+   },
+   "B": {
+    "est": [
+     -0.24,
+     -1.47,
+     0.89
+    ],
+    "mine": 0.35,
+    "verify": -1.31,
+    "n_mine": 68,
+    "n_verify": 37,
+    "verdict": "NULL"
+   }
+  }
+ }
+}

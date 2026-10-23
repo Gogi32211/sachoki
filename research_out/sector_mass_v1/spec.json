@@ -1,0 +1,21 @@
+{
+  "name": "SECTOR_MASS_V1",
+  "sealed": "2026-10-23",
+  "question": "User: do the same as 🌊 inside a sector — when the stocks of one sector capitulate together, mark it. 🌊 (market level) is very rare (10 days in 5 years).",
+  "frame": "edge_replay._frame(64, 3M); bottom family = the 🌊 set (E_qzcapit, E_washout, E_dl1, E_t1capbounce, E_h1bottom, E_z1gcrown, E_z9hl, E_z1gt36, E_z1gt4, E_zabsorb, E_coilfloor, E_spring, E_confluence)",
+  "sector": "data/sector_map.json (11 GICS sectors; unmapped names excluded)",
+  "breadth": "per (day, sector): share of the sector's liquid names (close>=8, close*avg_vol_20d>=3M, complete 60-bar horizon) firing a bottom setup; a (day, sector) needs >= 15 liquid names",
+  "mass": "share > that sector's MINE-window (2021-10-01..2023-12-31) 98th percentile; same-sector mass days within 5 trading days merge into one EPISODE anchored on its first day",
+  "sector_specific": "PRIMARY = episodes whose anchor day has MARKET bottom breadth < 15 % (not a market-wide 🌊 / near-🌊 day); all episodes reported descriptively",
+  "outcome": "adj = book exit (open[t+1]+15bp, 15% stop, trail clip(12xATR%,15,60), 60 bars) − mean of the date × band × ATR-quintile stratum of a market-wide random-phase every-40th liquid control",
+  "tests": {
+    "A": "sector rebound: mean over sector-specific episodes of the anchor-day mean adj of ALL the sector's liquid names − the mean adj of that sector's names on non-mass days (pooled)",
+    "B": "selection inside the sector: mean over sector-specific episodes of (adj of firing names − adj of non-firing names of the same sector, anchor day)"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = bootstrap over episodes (2000)",
+  "pass": "CI excludes 0 AND the same sign in MINE and VERIFY episodes",
+  "descriptive": "every episode (sector, date, breadth, market breadth, n names, mean adj, fire-vs-rest); per-sector counts; all-episode version; thresholds p95 / p99.",
+  "expectation": "~30-80 sector-specific episodes; A weakly positive (some sectors keep falling, e.g. regional banks 2023); B ≈ 0.",
+  "builds": "A PASS → a 🌊S chip in the CTX row for names of that sector on such days + CSV, with the user's OK; NULL → optional descriptive chip only if the user wants it."
+}
