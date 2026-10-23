@@ -205,6 +205,23 @@ def _bar_states(tickers: list[str]) -> dict:
             out[t].update(gx)
     except Exception:
         pass
+    # ⚖️ BOTTOM_EVIDENCE axis count on the signal bar (2026-10-23, from data/evidence.parquet, nightly store):
+    # report-only gate_evidence. Tickers without a row on the latest bar stay unset → the gate abstains.
+    try:
+        import os as _os
+        import pandas as _pd
+        _p = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "..", "data", "evidence.parquet")
+        _ev = _pd.read_parquet(_p, columns=["ticker", "date", "ev_n"], filters=[("ticker", "in", list(out))])
+        _ev["date"] = _ev["date"].astype(str).str[:10]
+        _evm = {(t_, d_): int(n_) for t_, d_, n_ in zip(_ev.ticker, _ev.date, _ev.ev_n)}
+        for t, st in out.items():
+            g = grp.get(t)
+            if g is not None and len(g):
+                v = _evm.get((t, str(g["date"].iloc[-1])[:10]))
+                if v is not None:
+                    st["ev_n"] = v
+    except Exception:
+        pass
     # 🕐 cross-TF echo (2026-08-03): tickers with intraday data get mtf_echo; the rest stay
     # unset so gate_mtf abstains for them instead of vetoing on missing data.
     try:

@@ -250,6 +250,21 @@ def _adx_trend(st):
     return False, 1.0, "not in an ADX strong-uptrend regime"
 
 
+def _evidence(st):
+    # ⚖️ BOTTOM_EVIDENCE_V1 (2026-10-13, sealed k=2, A PASS): the number of independent validated axes agreeing in
+    # t-2..t is a monotone bottom ladder (0 → 6 %, 5+ → 25 % real bottoms, ×1.26 candle-fixed, 5/5 years) and the
+    # book trade at N = 0 / 1 lost −15.9 / −6.2 pp vs its day (thin cells); N ≥ 5 ≈ an ordinary trade. Measured on
+    # new-low / retest anchors, not on every edge fire, so REPORT-ONLY here (no veto, no resize) until a sealed test on
+    # edge fires (routine backlog). The ⚖️ row / Ultra column show the same count.
+    n = st["ev_n"]
+    if n <= 1:
+        return False, 1.0, (f"⚠ ⚖️ EVIDENCE {n}/8 axes — the bottom ladder's weakest rung (book −15.9 / −6.2 pp at "
+                            "0 / 1 on new-low anchors) — REPORTED ONLY")
+    if n >= 5:
+        return False, 1.0, f"✔ ⚖️ EVIDENCE {n}/8 axes — many independent layers agree (25 % real-bottom rate) — REPORTED ONLY"
+    return False, 1.0, f"⚖️ EVIDENCE {n}/8 axes — middle of the ladder"
+
+
 GATES: list[Gate] = [
     Gate("gate_season_decmar", "🗓️ Dec-Mar season suppressor", ("month",), _season),
     Gate("gate_sub200", "⛔ Sub-200 bear-rally", ("close", "e200", "e9", "e20", "e50"), _sub200),
@@ -267,6 +282,7 @@ GATES: list[Gate] = [
     Gate("gate_sector_lag", "🥇 Leader-in-laggard", ("lead_in_lag",), _sector_lag),
     Gate("gate_macro_vix", "🌡️ Macro VIX-up", ("macro_vix_up",), _macro_vix),
     Gate("gate_adx_trend", "📐 ADX trend-up regime", ("adx_trend_up",), _adx_trend),
+    Gate("gate_evidence", "⚖️ Bottom evidence (axes agreeing)", ("ev_n",), _evidence),
 ]
 
 # Setups whose own definition REQUIRES range expansion — the compression gate measured
