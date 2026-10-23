@@ -1,0 +1,23 @@
+physics features 18 ['phys_r_raw_r', 'phys_c_raw_r', 'phys_h_raw_r', 'phys_m_raw_r', 'phys_e_raw_r', 'phys_k_x_r', 'phys_s_net_r', 'phys_e_release', 'phys_r', 'phys_regime', 'phys_m', 'phys_e', 'phys_k', 'phys_c', 'phys_h', 'phys_s', 'phys_gap_true', 'phys_wyc']
+[   36s] features (2579273, 84)
+[   43s] EX26 trained on 990313
+[   50s] PROD-phys trained on 1157861
+[   52s] test bars 340424 · dates 136
+
+A  Δ EX26 full − base -0.13 [-1.47,+1.20] · full -0.30 [-1.05,+0.45] · base -0.17 [-1.16,+0.82]
+quintiles EX26 full: {1.0: -0.01, 2.0: -0.2, 3.0: -0.03, 4.0: 0.18, 5.0: -0.31}
+
+month      n          ex_full     ex_base    prodphys    prod_old   (prodphys / prod_old in-sample before 04-23)
+2026-01   50133       +3.83       -1.10       +8.71       +7.71
+2026-02   47777       +2.93       -0.73       +7.22       +6.28
+2026-03   53814       +1.43       -2.56      +15.22      +10.20
+2026-04   51808       +0.48       +1.08       +5.07       +4.55
+2026-05   50603       -5.55       +1.04       -7.53       -2.69
+2026-06   52805       -4.01       +0.57       -7.37       -4.12
+2026-07   33484       -1.29       +0.94       -2.21       -1.79
+$8-21   n  79802  Δ EX26 -1.18 · full -0.10 · base +1.08
+$21-89  n 161674  Δ EX26 +0.67 · full -0.18 · base -0.85
+$89+    n  98948  Δ EX26 -0.17 · full -0.35 · base -0.18
+W_LS 04-23..07-20 (prod OOS): phys-only -5.76 [-6.67,-4.87] · Δ vs EX26 base -6.17 [-7.96,-4.36] · old LS -2.92 [-4.21,-1.66]
+median daily ρ phys-only~old LS: 0.54
+VERDICT: NULL
