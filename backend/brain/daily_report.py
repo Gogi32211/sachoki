@@ -119,6 +119,10 @@ def health_rows(dmax: str) -> list:
             add("Brain learn", "FAIL", f"{when}: backend was down — skipped")
         elif "FAILED" in blk or '"error"' in blk:
             add("Brain learn", "FAIL", f"{when}: a step failed (see sachoki_brainlearn.log)")
+        elif "revalidate curl failed" in blk or any(
+                "revalidate:" in bl[i] and (i + 1 >= len(bl) or not bl[i + 1].strip())
+                for i in range(ls, len(bl))):
+            add("Brain learn", "WARN", f"{when}: revalidate returned nothing (curl timeout)")
         else:
             add("Brain learn", "OK", f"last run {when}")
     # data freshness
