@@ -33,18 +33,40 @@ WIN_LO, WIN_HI = 10, 30
 
 
 def _bench():
-    """(etf price DataFrame indexed by date-str, sector map) — edge_replay's loader (auto-extends a stale parquet)."""
+    """(etf price DataFrame indexed by date-str, sector map) — edge_replay's loader, then topped up from the DB.
+    2026-10-23: edge_replay only extends etf_px.parquet when it is > 5 days stale (and caches it for the process
+    lifetime), so the LAST 1-5 sessions had no ETF price → 🏆 sector-RS read False on exactly the bars the Ultra
+    'today' / '≤5d' chips look at (10-22: 17 🔻🏆 'today' vs 313 the day before). SPY + the XL* ETFs are in the
+    bars table (universe 'index') up to the latest session, so every missing date is filled from there."""
+    px, smap = None, {}
     try:
         import edge_replay as ER
         px, smap = ER._load_rs_ref()
         if px is not None:
             px = px.copy(); px.index = px.index.astype(str).str[:10]
-            return px, smap or {}
+    except Exception:
+        px = None
+    if px is None:
+        import json
+        px = pd.read_parquet(os.path.join(HERE, "..", "data", "etf_px.parquet")); px.index = px.index.astype(str).str[:10]
+        smap = json.load(open(os.path.join(HERE, "..", "data", "sector_map.json")))
+    try:
+        import duckdb
+        from studio.paths import db_path
+        cols = [c for c in px.columns]
+        con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+        try:
+            Z = con.execute(f"""SELECT ticker, CAST(date AS VARCHAR)[:10] d, any_value(close) c FROM bars
+                WHERE universe = 'index' AND ticker IN ({','.join("'" + c + "'" for c in cols)}) AND date > DATE '{px.index.max()}'
+                GROUP BY 1, 2""").fetchdf()
+        finally:
+            con.close()
+        if len(Z):
+            fx = Z.pivot(index="d", columns="ticker", values="c").reindex(columns=cols)
+            px = pd.concat([px, fx[~fx.index.isin(px.index)]]).sort_index()
     except Exception:
         pass
-    import json
-    px = pd.read_parquet(os.path.join(HERE, "..", "data", "etf_px.parquet")); px.index = px.index.astype(str).str[:10]
-    return px, json.load(open(os.path.join(HERE, "..", "data", "sector_map.json")))
+    return px, smap or {}
 
 
 def compute(ticker: str) -> dict:
@@ -119,8 +141,10 @@ _LATEST: list = [0.0, {}]
 def latest_map(ttl: int = 3600, max_age: int = 5) -> dict:
     """Whole-universe HL / LL state on each ticker's LAST bar, for the Ultra screener (2026-10-22, user "LL💪🏆 daamate
     ultra screenershi"). Same definitions as compute(); vectorised over the universe, cached `ttl` seconds.
-    {ticker: {ll, ll_pct, ll_ref, ll_age, hl, hl_pct, hl_ref, rs_sec}} — ll_age = bars since the most recent LL💪🏆
-    within the last `max_age` bars (0 = today), None if none. Only tickers with something to show are returned."""
+    {ticker: {ll, ll_pct, ll_ref, ll_age, hl, hl_pct, hl_ref, hl_age, rs_sec, sec_b, sec_age}} — ll_age / hl_age = bars
+    since the most recent LL💪🏆 / HL💪🏆 within the last `max_age` bars (0 = today), None if none.
+    sec_b / sec_age (2026-10-23, user "calke marto seqtoruli RS mxardachera rogorc Today, aseve bolo 5 dgeshi"):
+    a ▽△ 🔻/🌀 bottom with 🏆 sector-RS — 💪 SPY-RS NOT required. Only tickers with something to show are returned."""
     import time, duckdb
     from studio.paths import DATA_DIR, db_path
     from studio.db import UNIVERSE_PRIORITY_SQL as U
@@ -149,9 +173,15 @@ def latest_map(ttl: int = 3600, max_age: int = 5) -> dict:
             ratio = cl[s0:e0] / pd.Series(D[s0:e0]).map(px[col]).to_numpy(float)
         ema = pd.Series(ratio).ewm(span=200, adjust=False, min_periods=120).mean().to_numpy()
         sec = (ratio > ema) & ~np.isnan(ema) & ~np.isnan(ratio)
-        bottom = np.isin(v[s0:e0], ["rev", "shake"]) & rs[s0:e0] & sec
+        anat_b = np.isin(v[s0:e0], ["rev", "shake"])
+        bottom = anat_b & rs[s0:e0] & sec
+        secb = anat_b & sec
         lo = low[s0:e0]; n = e0 - s0
-        rec = {"rs_sec": bool(sec[-1]) if n else False, "ll": False, "hl": False, "ll_age": None}
+        rec = {"rs_sec": bool(sec[-1]) if n else False, "ll": False, "hl": False, "ll_age": None, "hl_age": None,
+               "sec_b": bool(secb[-1]) if n else False, "sec_age": None}
+        for age in range(0, max_age + 1):
+            if n - 1 - age >= 0 and secb[n - 1 - age]:
+                rec.update(sec_age=age, sec_date=D[s0 + n - 1 - age]); break
         for age in range(0, max_age + 1):
             i = n - 1 - age
             if i < WIN_HI or not bottom[i]:
@@ -164,12 +194,14 @@ def latest_map(ttl: int = 3600, max_age: int = 5) -> dict:
             if lo[i] > lo[j]:
                 if age == 0:
                     rec.update(hl=True, hl_pct=pct, hl_ref=D[s0 + j])
+                if rec["hl_age"] is None:
+                    rec.update(hl_age=age, hl5_pct=pct, hl5_ref=D[s0 + j], hl_date=D[s0 + i])
             else:
                 if age == 0:
                     rec.update(ll=True)
                 if rec["ll_age"] is None:
                     rec.update(ll_age=age, ll_pct=pct, ll_ref=D[s0 + j], ll_date=D[s0 + i])
-        if rec["ll"] or rec["hl"] or rec["ll_age"] is not None or rec["rs_sec"]:
+        if rec["ll"] or rec["hl"] or rec["ll_age"] is not None or rec["hl_age"] is not None or rec["rs_sec"] or rec["sec_age"] is not None:
             out[t] = rec
     _LATEST[0] = time.time(); _LATEST[1] = out
     return out

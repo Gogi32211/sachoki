@@ -2216,6 +2216,10 @@ export default function UltraScanPanel({ onSelectTicker }) {
         if (anatFilter.has('ll') && !(a && a.ll)) return false
         if (anatFilter.has('ll5') && !(a && a.ll_age != null)) return false
         if (anatFilter.has('hl') && !(a && a.hl)) return false
+        // HL💪🏆 ≤5d + 🔻🏆 sector-RS bottom today / ≤5d (2026-10-23, user) — backend/anat_hl.latest_map hl_age / sec_b / sec_age
+        if (anatFilter.has('hl5') && !(a && a.hl_age != null)) return false
+        if (anatFilter.has('sec') && !(a && a.sec_b)) return false
+        if (anatFilter.has('sec5') && !(a && a.sec_age != null)) return false
       }
       if (sweetSpotFilter && !(r.sweet_spot_active && !r.late_warning)) return false
       if (buildingFilter && r.profile_category !== 'BUILDING') return false
@@ -3872,7 +3876,13 @@ export default function UltraScanPanel({ onSelectTicker }) {
           ['ll5', 'LL💪🏆 ≤5d', 'bg-green-900/60 text-green-200 border-green-600 ring-1 ring-green-500',
            'an LL💪🏆 on any of the last 5 bars (the cell shows LL·Nd = N bars ago). Same definition and caveat as "LL💪🏆 today". ANDs with the other chips.'],
           ['hl', 'HL💪🏆 today', 'bg-cyan-800/70 text-cyan-100 border-cyan-500 ring-1 ring-cyan-400',
-           'HL💪🏆 on the latest bar: a ▽△ 🔻/🌀 bottom with 💪 AND 🏆 whose low holds ABOVE the lowest 💪🏆 bottom of 10-30 bars earlier (higher low with RS). HL_RS_V1: +1.03 VERIFY / +0.45 MINE vs a random entry (PASS) — but weaker than an undercut (LL), and the higher the HL the weaker (+8%+ only +0.22). ANDs with the other chips.']].map(([k, label, on, title]) => (
+           'HL💪🏆 on the latest bar: a ▽△ 🔻/🌀 bottom with 💪 AND 🏆 whose low holds ABOVE the lowest 💪🏆 bottom of 10-30 bars earlier (higher low with RS). HL_RS_V1: +1.03 VERIFY / +0.45 MINE vs a random entry (PASS) — but weaker than an undercut (LL), and the higher the HL the weaker (+8%+ only +0.22). ANDs with the other chips.'],
+          ['hl5', 'HL💪🏆 ≤5d', 'bg-cyan-900/60 text-cyan-200 border-cyan-600 ring-1 ring-cyan-500',
+           'an HL💪🏆 on any of the last 5 bars (the cell shows HL·Nd = N bars ago). Same definition and caveat as "HL💪🏆 today". ANDs with the other chips.'],
+          ['sec', '🔻🏆 today', 'bg-yellow-900/60 text-yellow-100 border-yellow-600 ring-1 ring-yellow-500',
+           '🔻🏆 on the latest bar: a ▽△ 🔻/🌀 bottom with 🏆 SECTOR-RS support (close ÷ its sector ETF above its EWM-200; SPY fallback) — 💪 SPY-RS is NOT required, so it includes 🔻💪🏆 and the sector-only 🔻🏆. Display filter, not separately tested as an entry. ANDs with the other chips.'],
+          ['sec5', '🔻🏆 ≤5d', 'bg-yellow-950/60 text-yellow-200 border-yellow-700 ring-1 ring-yellow-600',
+           'a 🔻🏆 sector-RS bottom on any of the last 5 bars. Same definition as "🔻🏆 today". ANDs with the other chips.']].map(([k, label, on, title]) => (
           <button key={k}
             onClick={() => setAnatFilter(f => { const x = new Set(f); x.has(k) ? x.delete(k) : x.add(k); return x })}
             title={title}

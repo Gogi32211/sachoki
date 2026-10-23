@@ -24,7 +24,10 @@ function AnatScanCell({ ticker }) {
   const hlTag = a.hl
     ? <span className="ml-0.5 px-0.5 rounded text-[9px] font-bold" style={{ background: '#0e7490', color: '#ecfeff' }}
         title={`HL💪🏆 today — higher low (+${a.hl_pct}%) above the 💪🏆 bottom of ${a.hl_ref}. HL_RS_V1: +1.03 VERIFY / +0.45 MINE vs random (PASS), but weaker than an undercut (LL); the higher the HL the weaker.`}>HL</span>
-    : null
+    : a.hl_age != null   // HL💪🏆 within the last 5 bars (2026-10-23)
+      ? <span className="ml-0.5 px-0.5 rounded text-[9px] font-bold" style={{ background: '#155e75', color: '#cffafe' }}
+          title={`HL💪🏆 ${a.hl_age} bar(s) ago (${a.hl_date}) — higher low (+${a.hl5_pct}%) above the 💪🏆 bottom of ${a.hl5_ref}.`}>HL·{a.hl_age}d</span>
+      : null
   const tag = (llTag || hlTag) ? <>{hlTag}{llTag}</> : null
   if (!a.v) return tag || <span className="text-gray-700">·</span>
   if (a.v === 'rev')
