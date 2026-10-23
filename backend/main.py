@@ -4466,7 +4466,8 @@ def api_anatomy_latest():
         from layer_score import latest_map as _ls_latest
         for t, rec in _ls_latest().items():
             base = m.get(t)
-            m[t] = {**(base or {"v": "", "s": None, "rs": None}), "ls": rec["ls"], "ls_pct": rec["ls_pct"], "ls_date": rec["date"]}
+            m[t] = {**(base or {"v": "", "s": None, "rs": None}), "ls": rec["ls"], "ls_pct": rec["ls_pct"], "ls_date": rec["date"],
+                    **({"lsg": rec["lsg"], "lsg_pct": rec["lsg_pct"]} if "lsg" in rec else {})}
     except Exception:
         log.debug("layer_score latest_map skipped", exc_info=True)
     return m

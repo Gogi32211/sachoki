@@ -53,6 +53,16 @@ function LsScanCell({ ticker }) {
     title={`🧩 LS ${p}/100 on ${a.ls_date} (model output ${a.ls >= 0 ? '+' : ''}${a.ls} pp adj). Physics + VOL7 + UDN★V + L-VX + OVD + T/Z/L in one frozen model trained on 2021-23 only — a ranking aid under forward test (LAYER_SCORE_FWD_V2, read ≥ 2027-04-01), not a buy signal.`}>{p}</span>
 }
 
+// ── 🧩 LSG cell — the user's picked-signal score percentile (backend/layer_score.py train-g), carried in the ▽△ map.
+function LsgScanCell({ ticker }) {
+  const a = getAnatomy(ticker)
+  if (!a || a.lsg_pct == null) return <span className="text-gray-700">·</span>
+  const p = a.lsg_pct
+  const col = p >= 80 ? '#34d399' : p >= 60 ? '#a7f3d0' : p <= 20 ? '#fca5a5' : '#9ca3af'
+  return <span className="font-mono text-[10px] font-bold" style={{ color: col }}
+    title={`🧩 LSG ${p}/100 on ${a.ls_date} (model output ${a.lsg >= 0 ? '+' : ''}${a.lsg} pp adj). Your picked signals in one model trained on 2021-23 only — a ranking aid under forward test (LSG_FWD_V1, read ≥ 2027-04-01), not a buy signal. Low (≤ 20) is the strongest reading out of sample.`}>{p}</span>
+}
+
 // ── 💠 GEX cell — options context per row: regime + directional LEAN (from
 // max-pain/wall location, NOT gamma — gamma is regime) + IV. Shared lazy store
 // (../gexStore) so the SORT comparator reads the same cache. Blank on non-optionable.
@@ -607,7 +617,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 30 + (SHOW_LS ? 1 : 0) : 16) + 1 + 1 + 1 + 1 + 1  // ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
+  const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) + 1 + 1 + 1 + 1 + 1  // ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const SortTh = ({ col, children, cls = '' }) => (
@@ -669,6 +679,7 @@ export default function ScannerDataGrid({
               <SortTh col="gex" cls="text-center min-w-[52px]" title="💠 GEX — options dealer context (liquid names only; lazy-loaded). ⚡=negative gamma (dealers amplify = trend/volatile) · 🛡=positive gamma (dampen = range/pin). Arrow = LOCATION lean from max-pain + walls (↑ support/put-wall · ↓ resistance/call-wall/below-max-pain · → flat). Number = ATM IV%. SORT groups by lean_score (↑ up-lean first desc); sorting fetches GEX for all shown rows. UNVALIDATED context, not a buy signal.">💠GEX</SortTh>
               <SortTh col="anat" cls="text-center min-w-[48px]" title="▽△ Bottom-Anatomy (nested 1D→1H→15m) — LATEST bar. 🔻 = structural bottom (held/tested floor + multi-TF Z-absorption + intraday reversal; 1.37× lift / 76% recall vs random swing-lows). 🔻💪 = + RS-intact = the durable/tradeable subset (path-sim +). 🔺 = continuation/markup. Number = anatomy score /8. A DETECTOR, not a trade signal (necessary-not-sufficient). Sort groups 🔻💪 → 🔻 → 🔺.">▽△</SortTh>
               {SHOW_LS && <SortTh col="ls" cls="text-center min-w-[40px]" title="🧩 LS — layer score (2026-10-23): ONE frozen LightGBM over every display layer — physics ⚛ + VOL7 + UDN★V + L-VX + OVD + T/Z/L (incl. the 2 previous bars) — predicting the ATR-matched book-exit return. Cell = today's PERCENTILE among liquid ($8+, $3M/day) names (100 = best). Trained on 2021-10..2023-12 ONLY (2026-10-23: a model trained to 2026-07 inverted out of sample, −3.2 pp). Out of sample 2024-01..2026-07 this model's top-minus-bottom quintile was +1.56 pp (2024 +1.1 · 2025 +2.7 · 2026 +0.4); most of it is AVOIDING the bottom quintile (−1.06), the top is only mildly better. A RANKING AID, not a buy signal. Forward test LAYER_SCORE_FWD_V2 reads ≥ 2027-04-01. Blank = illiquid or not scored.">🧩LS</SortTh>}
+              <SortTh col="lsg" cls="text-center min-w-[40px]" title="🧩 LSG — the user's own picked signals in ONE model (2026-10-23): ATR rank · price · RSI · UDN★V ★/★★/★★★/○○○ · VOL7 M·σ level, Σ+/MR+, ▲▼◆ · L34VX/L46VX · OVD OB/RC/NM? · physics transitions (R·regime, E, K, M, S) + AD ★ + gG + UTAD/SPRING · T/Z/L. Cell = today's PERCENTILE among liquid ($8+, $3M/day) names (100 = best). Trained on 2021-10..2023-12 only. Out of sample 2024-01..2026-07 top-minus-bottom quintile +1.72 pp (2024 +1.5 · 2025 +2.9 · 2026 +0.2) — selection-inflated, the signal list was picked after seeing it; the bottom quintile (−1.0) is the strongest part. A RANKING AID, not a buy signal. Forward test LSG_FWD_V1 reads ≥ 2027-04-01.">🧩LSG</SortTh>
               <SortTh col="atr_pct" cls="text-center min-w-[50px]" title="⏱ ATR time-to-target forecast (OOS-calibrated, TRAIN 2021-23 ≈ TEST 2024-26): typical (median) days for THIS stock to move +10%, given its current ATR% (stored bars.atr_14, nightly-enriched). Cell = 'days · hit%' (hit = % that reach +10% within 90 bars). Hover shows −10% stop-timing too. days ≈ (10/ATR%)^0.67 — pure volatility law. TIMING/expectation context, NOT a buy signal (targets hit at ~base-rate; the edge lives in downside). Sort (desc) = fastest movers first.">⏱+10%</SortTh>
               <SortTh col="vrp" cls="text-center min-w-[46px]" title="⚖️ VRP — options implied vol (ATM IV) ÷ ATR-realized vol. Calibrated on the live cross-section of 40 liquid names (p25 0.77 · MEDIAN 0.81 · p75 1.31) — note ATR is range-based so 'fair' sits near 0.8, not 1.0. ≥1.35 EVENT-PRICED (amber): options expensive, a move is already priced in (earnings/news); if nothing happens IV deflates. ≤0.65 COMPLACENT (violet): the stock moves far MORE than options price in — often precedes a volatility expansion. In between = the normal state, no signal. Lazy-loaded with 💠GEX (liquid names only); sorting fetches all shown rows — desc = most EVENT-PRICED first, asc = most COMPLACENT first. DESCRIPTIVE + forward-only (no IV history; accumulating in gex_edge_log) — NOT a validated signal.">⚖️VRP</SortTh>
             </>)}
@@ -1006,6 +1017,8 @@ export default function ScannerDataGrid({
                   <td className="px-2 py-1 text-center"><AnatScanCell ticker={r.ticker} /></td>
                   {/* 🧩 LS layer score — today's percentile (rides the ▽△ map) */}
                   {SHOW_LS && <td className="px-2 py-1 text-center"><LsScanCell ticker={r.ticker} /></td>}
+                  {/* 🧩 LSG — the user's picked-signal score, today's percentile (rides the ▽△ map) */}
+                  <td className="px-2 py-1 text-center"><LsgScanCell ticker={r.ticker} /></td>
                   {/* ⏱ ATR time-to-target forecast — computed in-cell from r.atr_pct (bars.atr_14) */}
                   {(() => {
                     const _f = r.atr_pct > 0 ? atrForecast(r.atr_pct) : null

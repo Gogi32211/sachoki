@@ -333,7 +333,7 @@ _LATEST = [0.0, {}]
 
 
 def latest_map(ttl: int = 900) -> dict:
-    """{ticker: {ls, ls_pct, date}} for the latest scored session (Ultra column)."""
+    """{ticker: {ls, ls_pct, date (+ lsg, lsg_pct)}} for the latest scored session (Ultra column)."""
     if _LATEST[1] and time.time() - _LATEST[0] < ttl:
         return _LATEST[1]
     if not os.path.exists(OUT):
@@ -341,6 +341,10 @@ def latest_map(ttl: int = 900) -> dict:
     Z = pd.read_parquet(OUT)
     d = Z.date.max(); Z = Z[Z.date == d]
     m = {t: {"ls": float(s), "ls_pct": int(p), "date": d} for t, s, p in zip(Z.ticker, Z.ls, Z.ls_pct)}
+    if "lsg" in Z.columns:
+        for t, g, gp in zip(Z.ticker, Z.lsg, Z.lsg_pct):
+            if g == g:
+                m[t]["lsg"] = float(g); m[t]["lsg_pct"] = int(gp)
     _LATEST[0] = time.time(); _LATEST[1] = m
     return m
 
