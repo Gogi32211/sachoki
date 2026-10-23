@@ -966,8 +966,16 @@ const ROWS = [
   {
     key: 'context',
     label: 'CTX',
-    getSigs: (b) => b.context ?? [],
+    // 🌡️ macro VIX-up appended here (2026-10-23, user: no separate row — keep it compact). Date-level, report-only.
+    getSigs: (b) => [...(b.context ?? []), ...(b.macro_vix_up ? ['🌡️'] : [])],
+    sigTitle: (s) => (s === '🌡️'
+      ? '🌡️ macro VIX-up — VIXY rose > +3 % over 5 days but this is NOT a panic-spike day (1-day > +5 % or VIXY above the 80th pct of its year). '
+        + 'Same for every ticker on this date. Brain gate_macro_vix (2026-08-06): no Sharpe gain (DSR 0/7), but on QZC / G3 / WSH / G3-Abs it turned '
+        + '5/6 → 6/6 positive years with a positive worst year — a stabiliser for REVERSAL edges, not a buy signal. ⚠ hurt L43 (worst +2.27 → −5.71). '
+        + 'Not forward-tested. CSV: MACRO_VIX_UP.'
+      : `CTX: ${s}`),
     chipCls: (s) => {
+      if (s === '🌡️') return 'bg-orange-950 text-orange-200 ring-1 ring-orange-500/60'
       if (s === 'LDP' || s === 'LRP') return 'bg-green-900 text-green-200 font-semibold'
       if (s === 'LDC' || s === 'LRC') return 'bg-teal-900 text-teal-200'
       if (s === 'LDS' || s === 'LD')  return 'bg-cyan-900 text-cyan-300'
@@ -2406,6 +2414,8 @@ export default function SuperchartPanel({
       // ▽△ + HL💪🏆 (2026-10-22, backend/anat_hl.py): verdict, score, 💪 SPY-RS, 🏆 sector-RS (+bench), higher-low-with-RS flag, its reference bottom and % above — display only, unmeasured
       'ANAT_V','ANAT_S','ANAT_RS','ANAT_RS_SEC','ANAT_RS_BENCH','ANAT_HL','ANAT_HL_REF','ANAT_HL_PCT',
       'ANAT_LL','ANAT_LL_REF','ANAT_LL_PCT',
+      // 🌡️ macro VIX-up (2026-10-23): date-level report-only context (edge_replay.macro_vix_flags)
+      'MACRO_VIX_UP',
       // DU/PU/PUP/PUU/DUU/DUP (2026-10-14): the P/D EMA-cross family with RSI + follow-through context (backend/pd_seq.py)
       'PD_BULL','PD_BEAR',
       // ── 📐 oscillator divergence × 🏆RS (2026-07-28) — stored per bar so the history
@@ -2702,6 +2712,7 @@ export default function SuperchartPanel({
       b.anat_v ?? '', b.anat_s ?? '', b.anat_rs == null ? '' : (b.anat_rs ? 1 : 0), b.anat_rs_sec == null ? '' : (b.anat_rs_sec ? 1 : 0),
       b.anat_rs_bench ?? '', b.anat_hl ? 1 : 0, b.anat_hl_ref ?? '', b.anat_hl_pct ?? '',
       b.anat_ll ? 1 : 0, b.anat_ll_ref ?? '', b.anat_ll_pct ?? '',
+      b.macro_vix_up ? 1 : 0,
       (b.pd_bull ?? []).join(' '), (b.pd_bear ?? []).join(' '),
       b.div_buy ? 1 : 0,
       b.div_deep ? 1 : 0,

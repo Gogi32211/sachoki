@@ -6688,6 +6688,15 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _hl_attach(result, ticker)
         except Exception:
             log.debug("anat_hl attach skipped", exc_info=True)
+        # 🌡️ macro VIX-up (2026-10-23, user "gamoitane da csv shic chacere"): date-level flag from edge_replay —
+        # shown as a chip in the CTX row, CSV MACRO_VIX_UP. Report-only context (brain gate_macro_vix).
+        try:
+            from edge_replay import macro_vix_flags as _mvx
+            _mv = _mvx()
+            for _b in result:
+                _b["macro_vix_up"] = bool(_mv.get(str(_b.get("date"))[:10], False))
+        except Exception:
+            log.debug("macro_vix attach skipped", exc_info=True)
         # 🧩 LS (2026-10-23): combined layer-score percentile per bar (Superchart row under V5), backend/layer_score.py
         try:
             from layer_score import attach_bars as _ls_attach

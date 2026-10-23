@@ -2159,9 +2159,12 @@ _VIX_REF = {}
 def _load_vix_ref():
     """VIXY daily closes (date-str index) for the 🌡️ macro-VIX flag. Read from the analytics
     DB — VIXY sits below the frame's dollar-volume floor so it never appears in the frame
-    itself. Cached for the process lifetime."""
-    if "s" in _VIX_REF:
+    itself. Cached 1 h (2026-10-23: was the process lifetime, so a long-running backend never saw the
+    nightly sessions and 🌡️ read False on every new day — same defect as _load_rs_ref)."""
+    import time as _time
+    if "s" in _VIX_REF and _time.time() - _VIX_REF.get("ts", 0) < 3600:
         return _VIX_REF["s"]
+    _VIX_REF["ts"] = _time.time()
     try:
         import duckdb
         from studio.paths import ANALYTICS_DB
@@ -2173,6 +2176,19 @@ def _load_vix_ref():
     except Exception:
         _VIX_REF["s"] = None
     return _VIX_REF["s"]
+
+
+def macro_vix_flags():
+    """{date: bool} — the 🌡️ macro VIX-up state per session (same rule as the _prep column macro_vix_up):
+    VIXY 5-day change > +3 % AND NOT a VIXY spike day (1-day > +5 % or above the 80th pct of its trailing
+    252 days). Date-level — identical for every ticker. Report-only context (brain gate_macro_vix)."""
+    vx = _load_vix_ref()
+    if vx is None:
+        return {}
+    c5 = vx.pct_change(5, fill_method=None)
+    sp = (vx.pct_change(fill_method=None) > 0.05) | (vx.rolling(252).apply(lambda x: (x[-1] > x[:-1]).mean(), raw=True) > 0.80)
+    f = (c5 > 0.03) & ~sp.fillna(False)
+    return {str(d)[:10]: bool(v) for d, v in f.items()}
 
 
 def _rs_ref_db_topup(px):
