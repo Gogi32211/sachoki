@@ -1712,7 +1712,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
   const [rtbPhase,    setRtbPhase]    = useState('')      // '' = all phases
   const [exported,   setExported]   = useState(false)
   const [tvExported, setTvExported] = useState(false)
-  const [sortBy,     setSortBy]     = useState('turbo_score')
+  // default sort = UV3 (ULTRA Score v3) since 2026-10-23 — the Score / ULTRA columns were removed (user: "UV3 amiti davaxarisxot")
+  const [sortBy,     setSortBy]     = useState('ultra_score_v3')
   const [sortDir,    setSortDir]    = useState('desc')
   const [gexTick,    setGexTick]    = useState(0)   // bumps as 💠 GEX data streams in → re-sorts
   useEffect(() => subscribeGex(() => setGexTick(t => t + 1)), [])
@@ -2284,12 +2285,12 @@ export default function UltraScanPanel({ onSelectTicker }) {
       }
       return true
     })
-    // sort: when any profile filter active, sort by profile_score then turbo_score
+    // sort: when any profile filter active, sort by profile_score then UV3 (was the hidden Score)
     const mul = sortDir === 'asc' ? 1 : -1
     if (sweetSpotFilter || buildingFilter || watchFilter) {
       filtered.sort((a, b) =>
         (b.profile_score ?? 0) - (a.profile_score ?? 0) ||
-        (b[effectiveScoreCol] ?? b.turbo_score ?? 0) - (a[effectiveScoreCol] ?? a.turbo_score ?? 0)
+        (Number(b.ultra_score_v3) || 0) - (Number(a.ultra_score_v3) || 0)
       )
     } else {
       filtered.sort((a, b) => {
