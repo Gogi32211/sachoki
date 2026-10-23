@@ -1,0 +1,34 @@
+[  104s] frame 5264 as_of 2026-10-22
+[  107s] BOTTOM fire-days 201758 · ANY 747013
+[  111s] days 1203 · BOTTOM fires with outcome 167175
+
+threshold sb > 0.3235: 5 episodes, 10 mass days
+anchor     days  share  r_rand  SPY+20  SPY+60  fires    adj
+2022-01-28    1  33.3%   -7.32   -1.04   -5.70    651  +3.17
+2022-06-16    1  34.4%   +7.93   +4.50   +7.55    636  -1.86
+2022-09-23    2  38.3%   +4.80   +2.15   +3.71   1322  -0.60
+2023-03-13    2  38.2%   +0.67   +4.92   +9.23   1338  +0.05
+2025-04-04    4  61.4%  +26.09  +15.19  +26.83   3749  +1.76
+non-mass days: random long r +0.01 · BOTTOM fires adj +0.55
+
+A (random long after a mass day − other days): [6.42, -3.31, 18.19] · MINE 3.18 / VERIFY 24.6 → NULL
+B (BOTTOM fires on mass days − on other days, adj): [-0.05, -1.78, 1.77] · MINE -0.39 / VERIFY 1.24 → NULL
+
+stability (BOTTOM breadth):
+  p95: 18 episodes · A [0.04, -4.06, 4.29] · B [1.06, -0.16, 2.34]
+  p98: 9 episodes · A [3.9, -1.15, 8.56] · B [0.79, -1.12, 2.93]
+  p99.5: 4 episodes · A [10.86, 4.68, 21.54] · B [-0.66, -2.09, 0.82]
+
+ANY-edge breadth p99 (descriptive):
+
+threshold sa > 0.6413: 7 episodes, 10 mass days
+anchor     days  share  r_rand  SPY+20  SPY+60  fires    adj
+2022-01-24    1  69.4%   -1.06   -0.81   +2.69    586  -0.55
+2022-02-24    1  67.4%   -8.56   +4.86   -9.31    395  -0.87
+2022-09-28    1  70.1%   +1.90   +4.15   +3.79    490  +2.40
+2022-10-13    1  65.1%   +4.92   +7.09   +5.98    310  +1.53
+2023-03-13    2  71.4%   +0.67   +4.92   +9.23   1338  +0.05
+2024-08-05    1  78.3%   +8.47   +6.33  +12.05    609  +4.63
+2025-04-04    3  85.0%  +26.09  +15.19  +26.83   2979  -0.10
+non-mass days: random long r +0.03 · BOTTOM fires adj +0.57
+  A [4.6, -2.45, 13.69] · B [0.44, -0.93, 2.13]

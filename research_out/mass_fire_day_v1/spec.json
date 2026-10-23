@@ -1,0 +1,25 @@
+{
+  "name": "MASS_FIRE_DAY_V1",
+  "sealed": "2026-10-23",
+  "question": "User: what if these results coincide on one day on many stocks? MINED_COMBO_AUDIT_V1 found the miner's combos were one day (2025-04-08: 557 simultaneous z1gcrown fires). Is a day when bottom setups fire on MANY names a market-level signal, and on such a day do the firing names beat other names?",
+  "frame": "edge_replay._frame(64, 3M) (rebuilt after the 2026-10-23 loader fix)",
+  "breadth": {
+    "BOTTOM": "share of liquid names (close>=8, close*avg_vol_20d>=3M) firing any of E_qzcapit, E_washout, E_dl1, E_t1capbounce, E_h1bottom, E_z1gcrown, E_z9hl, E_z1gt36, E_z1gt4, E_zabsorb, E_coilfloor, E_spring, E_confluence that day",
+    "ANY": "share firing any DISPLAY_SETUPS edge (descriptive)"
+  },
+  "mass_day": "BOTTOM share > its MINE-window (2021-10-01..2023-12-31) 99th percentile; mass days within 5 trading days of each other merge into one EPISODE, anchored on its first day",
+  "outcomes": {
+    "market": "r_d = mean book exit (open[t+1]+15bp, 15% stop, trail clip(12xATR%,15,60), 60 bars) of the random-phase every-40th liquid bar per ticker on day d; SPY close-to-close 20 / 60 sessions from the next open (descriptive)",
+    "selection": "adj = book exit of a BOTTOM fire − mean of its date × band × ATR-quintile control stratum"
+  },
+  "tests": {
+    "A": "mean r over EPISODE anchor days − mean r over all non-mass days",
+    "B": "mean adj of BOTTOM fires on mass days (episode-clustered) − mean adj of BOTTOM fires on other days (day-clustered)"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI by bootstrap over episodes (2000)",
+  "pass": "pooled CI excludes 0 AND the same sign in MINE and VERIFY episodes",
+  "descriptive": "every episode listed with date, breadth, r, SPY +20/+60, mean adj of its fires; ANY breadth the same way; thresholds p95 / p98 / p99.5 for stability.",
+  "expectation": "mass days = known lows (2022-01/05/06/10, 2023-03/10, 2024-08, 2025-04, 2026-03?); A positive but only ~8-15 episodes → wide CI; B ≈ 0 (on such days everything rebounds — timing, not selection).",
+  "builds": "none by default; A PASS → a market-level 'capitulation breadth' line (same for every ticker), with the user's OK"
+}
