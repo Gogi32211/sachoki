@@ -6725,6 +6725,19 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 _b["macro_vix_up"] = bool(_mv.get(str(_b.get("date"))[:10], False))
         except Exception:
             log.debug("macro_vix attach skipped", exc_info=True)
+        # 🌊 MASS-BOTTOM day (2026-10-23, MASS_FIRE_DAY_V1): bottom setups fired on > 32.35 % of liquid names that
+        # day — date-level, CTX-row chip + CSV MASS_BOTTOM / MASS_BOTTOM_SHARE. Display only.
+        try:
+            from edge_replay import mass_bottom_map as _mbm, MASS_BOTTOM_THR as _MBT
+            _mb = _mbm()
+            if _mb:
+                for _b in result:
+                    _sh = _mb.get(str(_b.get("date"))[:10])
+                    if _sh is not None:
+                        _b["mass_bottom_share"] = _sh
+                        _b["mass_bottom"] = bool(_sh >= _MBT)
+        except Exception:
+            log.debug("mass_bottom attach skipped", exc_info=True)
         # 🧩 LS (2026-10-23): combined layer-score percentile per bar (Superchart row under V5), backend/layer_score.py
         try:
             from layer_score import attach_bars as _ls_attach

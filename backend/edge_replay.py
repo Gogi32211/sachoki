@@ -2333,6 +2333,69 @@ def _load_ob_days():
     return _OB_DAYS["s"]
 
 
+# ── 🌊 MASS-BOTTOM day (2026-10-23, user "es kargi azria damimate") ───────────────────────────────────────────
+# MASS_FIRE_DAY_V1: on a day when the bottom-setup family fires on > 32.35 % of liquid names (the MINE-window 99th
+# percentile, frozen here) the market sat near a real low: 10 such days 2021-10..2026-07, SPY +60 sessions positive
+# on 9 of 10 (mean +12.3); but they are only 5 independent events, the effect vanishes at a broader threshold
+# (p95, 18 episodes ≈ 0), and the firing names did NOT beat other names that day (timing, not selection).
+# Date-level, identical for every ticker. Display + CSV only — never a score, filter or entry rule.
+MASS_BOTTOM_COLS = ["E_qzcapit", "E_washout", "E_dl1", "E_t1capbounce", "E_h1bottom", "E_z1gcrown", "E_z9hl",
+                    "E_z1gt36", "E_z1gt4", "E_zabsorb", "E_coilfloor", "E_spring", "E_confluence"]
+MASS_BOTTOM_THR = 0.3235
+_MASS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "mass_bottom.json")
+_MASS_CACHE: list = [None, {}]          # [file mtime, {date: share}]
+
+
+def build_mass_bottom(write: bool = True) -> dict:
+    """{date: share} from the warm (60, 3M) frame + the DB liquid set (close ≥ 8, close·avg_vol_20d ≥ 3M), the
+    MASS_FIRE_DAY_V1 definition. Written to data/mass_bottom.json (nightly, after the frame re-warm)."""
+    import duckdb
+    from studio.paths import db_path
+    from studio.db import UNIVERSE_PRIORITY_SQL as _U
+    grp, as_of = _frame(60, 3_000_000)
+    fires = set()
+    for tk, g in grp.items():
+        cols = [x for x in MASS_BOTTOM_COLS if x in g]
+        if not cols:
+            continue
+        m = g[cols].fillna(False).astype(bool).any(axis=1).to_numpy()
+        if m.any():
+            for d in g["date"].astype(str).str[:10].to_numpy()[m]:
+                fires.add((tk, d))
+    con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+    try:
+        L = con.execute(f"""SELECT ticker, CAST(date AS VARCHAR)[:10] d FROM bars
+            WHERE universe <> 'index' AND date >= DATE '2021-10-01' AND close >= 8 AND close * avg_vol_20d >= 3000000
+            QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY {_U}) = 1""").fetchdf()
+    finally:
+        con.close()
+    L["f"] = pd.MultiIndex.from_arrays([L.ticker, L.d]).isin(list(fires))
+    share = L.groupby("d").f.mean().round(4).to_dict()
+    if write:
+        tmp = _MASS_PATH + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump({"as_of": as_of, "threshold": MASS_BOTTOM_THR, "share": share}, f)
+        os.replace(tmp, _MASS_PATH)
+    log.info("mass_bottom: %s days, %s ≥ %.4f", len(share), sum(v >= MASS_BOTTOM_THR for v in share.values()), MASS_BOTTOM_THR)
+    return share
+
+
+def mass_bottom_map() -> dict:
+    """{date: share} from data/mass_bottom.json (mtime-cached). Empty until the nightly has built it."""
+    try:
+        mt = os.path.getmtime(_MASS_PATH)
+    except OSError:
+        return {}
+    if _MASS_CACHE[0] != mt:
+        try:
+            with open(_MASS_PATH) as f:
+                _MASS_CACHE[1] = json.load(f).get("share", {})
+            _MASS_CACHE[0] = mt
+        except Exception:
+            return _MASS_CACHE[1]
+    return _MASS_CACHE[1]
+
+
 def refresh_after_intraday() -> dict:
     """Nightly, AFTER the 1h / 15m / m15_dayrsi stage (2026-10-23 stale-data audit). The 1D step rebuilds the
     hot frames (refresh_ob_days) BEFORE the intraday DBs receive the new session, so every intraday-derived
@@ -2346,7 +2409,13 @@ def refresh_after_intraday() -> dict:
     for c_ in (_EDGE_MAP_CACHE, _ATR_MAP_CACHE, _DIV_MAP_CACHE, _H1DR_DAYS_CACHE):
         c_[0] = 0.0
     n = refresh_ob_days()
-    out = {"ob_day_flags": n, "frames": [list(k) for k in _CACHE.keys()],
+    try:
+        _ms = build_mass_bottom()
+        _mass_n = sum(v >= MASS_BOTTOM_THR for v in _ms.values())
+    except Exception:
+        log.exception("mass_bottom build failed (non-fatal)")
+        _mass_n = None
+    out = {"ob_day_flags": n, "mass_bottom_days": _mass_n, "frames": [list(k) for k in _CACHE.keys()],
            "as_of": [v[1] for v in _CACHE.values()], "seconds": round(_time.time() - t0, 1),
            "h1_dr_days": len(_H1_DR or ()), "qzcap": [len(x) for x in (_QZCAP or ((), ()))]}
     log.info("refresh_after_intraday: %s", out)

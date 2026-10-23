@@ -149,6 +149,7 @@ HEADERS = [
     'ANAT_V','ANAT_S','ANAT_RS','ANAT_RS_SEC','ANAT_RS_BENCH','ANAT_HL','ANAT_HL_REF','ANAT_HL_PCT',
     'ANAT_LL','ANAT_LL_REF','ANAT_LL_PCT',
     'MACRO_VIX_UP',   # 🌡️ (2026-10-23) date-level report-only context
+    'MASS_BOTTOM','MASS_BOTTOM_SHARE',   # 🌊 (2026-10-23) bottom-setup breadth day, MASS_FIRE_DAY_V1 — display only
     # Delta extras
     'SIG_FLP_UP','SIG_ORG_UP','SIG_DD_UP_RED','SIG_D_UP_RED',
     'SIG_D_DN_GREEN','SIG_DD_DN_GREEN',
@@ -416,6 +417,7 @@ def bar_to_row(ticker: str, b: dict) -> list:
         b.get("anat_rs_bench") or "", 1 if b.get("anat_hl") else 0, b.get("anat_hl_ref") or "", "" if b.get("anat_hl_pct") is None else b.get("anat_hl_pct"),
         1 if b.get("anat_ll") else 0, b.get("anat_ll_ref") or "", "" if b.get("anat_ll_pct") is None else b.get("anat_ll_pct"),
         1 if b.get("macro_vix_up") else 0,
+        1 if b.get("mass_bottom") else 0, "" if b.get("mass_bottom_share") is None else b.get("mass_bottom_share"),
         # Delta extras
         _s(b, "sig_flp_up"),    _s(b, "sig_org_up"),
         _s(b, "sig_dd_up_red"), _s(b, "sig_d_up_red"),
