@@ -1,0 +1,15 @@
+{
+  "name": "LAYER_SCORE_EX26_V1",
+  "sealed": "2026-10-23",
+  "question": "User: train 🧩LS without 2026 and score that way. COMPARE_V4_V5_LS_V1: the production model (labels to 2026-07-20) inverted OOS 2026-04-23..07-20 (−3.16), in-sample +8..+10 = regime overfit.",
+  "model": "identical to backend/layer_score.py (83 features via build_features with the production vocab, same LightGBM PARAMS, 50% sample seed 7, label = ATR-matched adj book-exit clipped [-30,100]) but trained only on liquid bars 2021-10-01.. whose 60-bar horizon closes on or before 2025-12-31; baseline (atr_r, logc, rsi) trained on the same rows.",
+  "test_window": "2026-01-01 .. 2026-07-20 signal dates (complete 60-bar horizons), out-of-sample for both models",
+  "test": {"A": "Δ = spread(full) − spread(baseline); spread = pooled mean adj of per-date top prediction quintile − bottom quintile"},
+  "k": 1,
+  "alpha": "two-sided 0.05; day-clustered bootstrap (2000)",
+  "pass": "Δ > 0 with CI excluding 0",
+  "descriptive": "full and baseline spreads with CI; by month Jan..Jul; by band $8-21/$21-89/$89+; same months for the MINE-only model (2021-10..2023-12 horizon) and the production model (in-sample before 2026-04-23, flagged).",
+  "caveat": "2026 was partly seen in COMPARE_V4_V5_LS_V1 / its diagnostic (MINE model −1.13 Jan-Apr, +4.3/+4.5 May/Jun; production inverted). This is a second look, not a clean confirmation; the forward test decides.",
+  "expectation": "Δ ≈ 0 .. +1 pp, noisy; some months negative; most likely NULL or weak PASS.",
+  "builds": "PASS → with the user's OK the EX26 model replaces the displayed one and a new forward seal LAYER_SCORE_FWD_V2 (events 2026-07-21..2026-12-31, read >= 2027-04-01) is registered; the V1 seal stays. NULL → recommend hiding 🧩LS until the V1 forward read."
+}
