@@ -1449,6 +1449,25 @@ const ROWS = [
     },
   },
   {
+    // 🧩 LS — combined layer score under V5 (user, 2026-10-23: "LS superchartzec damimate V5 scores mere").
+    // Per-bar percentile (0-100, that day among liquid names) of ONE frozen LightGBM over physics + VOL7 +
+    // UDN★V + L-VX + OVD + T/Z/L (backend/layer_score.py, data/layer_score_hist.parquet). Bars up to ~2026-04
+    // were in the TRAINING window (ls_ins) → shown dimmed/italic: those values are in-sample, not evidence.
+    key: 'ls',
+    label: '🧩LS',
+    getSigs: (b) => (b.ls_pct == null ? [] : [String(b.ls_pct)]),
+    sigTitle: (sig, b) => `🧩 LS ${sig}/100 — percentile among liquid names that day (model ${b.ls >= 0 ? '+' : ''}${b.ls} pp adj)\n`
+      + 'One frozen model over physics ⚛ + VOL7 + UDN★V + L-VX + OVD + T/Z/L — a RANKING AID, not a buy signal.\n'
+      + (b.ls_ins ? '⚠ IN-SAMPLE: this bar was inside the training window — the value is a fit, not evidence.'
+                  : 'Out-of-sample bar (after the training window). Forward test LAYER_SCORE_FWD_V1 reads ≥ 2027-04-01.'),
+    chipCls: (sig, b) => {
+      const v = Number(sig)
+      const base = v >= 80 ? 'bg-green-900 text-green-300 font-bold' : v >= 60 ? 'bg-emerald-950 text-emerald-300'
+                 : v <= 20 ? 'bg-red-950 text-red-300' : 'bg-md-surface-high text-md-on-surface-var'
+      return `${base} font-mono${b?.ls_ins ? ' italic opacity-60' : ' ring-1 ring-sky-500/50'}`
+    },
+  },
+  {
     // TURN·58 — descriptive turn-likelihood gauge (research_out/TURN_SET_V1.md, user "gaakete"
     // 2026-09-27). Only on a 10-bar low. Shown as "n/58": how many of the 58 keys that were
     // enriched at turns in MINE 2021-23 fired in the last 3 bars. Turn likelihood rises with n and
@@ -3302,6 +3321,8 @@ export default function SuperchartPanel({
                   add('v4', 'V4', (tf === '1d' && ROWS.filter(r => r.key === 'v4').map(row => <ChipRow key={row.key} row={row} bars={barsV4} />)))
                   /* V5 — TC score directly under V4 (user, 2026-10-22): +5 per bullish, −5 per bearish 📶 TC / 📶 TC·W token. 1d only. */
                   add('v5', 'V5', (tf === '1d' && ROWS.filter(r => r.key === 'v5').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  /* 🧩 LS — combined layer-score percentile, directly under V5 (user, 2026-10-23). 1d only. */
+                  add('ls', '🧩LS', (tf === '1d' && ROWS.filter(r => r.key === 'ls').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('turn', 'TURN·58', (tf === '1d' && ROWS.filter(r => r.key === 'turn').map(row => <ChipRow key={row.key} row={row} bars={barsTurn} />)))
                   add('rowseq', '⟲ROW', (tf === '1d' && ROWS.filter(r => r.key === 'rowseq').map(row => <ChipRow key={row.key} row={row} bars={barsRowSeq} />)))
                   add('top58', 'TOP·58', (tf === '1d' && ROWS.filter(r => r.key === 'top58').map(row => <ChipRow key={row.key} row={row} bars={barsTop58} />)))
@@ -3668,7 +3689,7 @@ export default function SuperchartPanel({
                      that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                      (2026-09-23) were both added with their own dedicated render line and BOTH
                      were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
-                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v5', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v5', 'ls', 'turn', 'rowseq', 'top58'].includes(r.key)))
                     add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} />)
                   /* ULTRA row — computed per-bar (independent confluence ranking) */
                   /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */

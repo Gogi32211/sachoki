@@ -13,7 +13,8 @@ with the model so codes cannot drift. Cross-sectional ranks are computed per dat
 (close >= 8, close*avg_vol_20d >= 3M) — the same population at training and scoring time.
 
   python layer_score.py train     # fit on 2021-10-01 .. 2026-07-20 labels → data/layer_score_model.txt (+ baseline, meta)
-  python layer_score.py score     # nightly: score the last 12 sessions → data/layer_score.parquet (+ .meta.json)
+  python layer_score.py score     # nightly: score the last 12 sessions → data/layer_score.parquet (+ .meta.json), upsert into history
+  python layer_score.py history   # one-off: score every liquid bar since 2021-10-01 → data/layer_score_hist.parquet
 """
 from __future__ import annotations
 import os, sys, json, time
@@ -27,6 +28,7 @@ MODEL = os.path.join(DATA, "layer_score_model.txt")
 BASE_MODEL = os.path.join(DATA, "layer_score_baseline.txt")
 META = os.path.join(DATA, "layer_score_model.meta.json")
 OUT = os.path.join(DATA, "layer_score.parquet")
+HIST = os.path.join(DATA, "layer_score_hist.parquet")   # every liquid bar since 2021-10-01, for the Superchart 🧩LS row
 TRAIN = ("2021-10-01", "2026-07-20")
 S_ = 0.0015
 RAW = ["phys_r_raw", "phys_c_raw", "phys_h_raw", "phys_m_raw", "phys_e_raw", "phys_k_x", "phys_s_net"]
@@ -189,6 +191,16 @@ def predict_rows(B, rows):
     return F, m.predict(F[meta["features"]]), mb.predict(F[meta["base_features"]])
 
 
+def layers_ready_through() -> str:
+    """Last date the dense volume stores (VOL7, UDN★V) cover. A bar newer than this would be scored with every
+    volume feature missing (seen 2026-10-23: the 10-22 bars were in the DB before the stores → whole day ≈ −4.9)."""
+    ds = []
+    for f in ("vol7_signals", "lbal_signals"):
+        z = pd.read_parquet(os.path.join(DATA, f + ".parquet"), columns=["date"])
+        ds.append(str(z.date.max())[:10])
+    return min(ds)
+
+
 def score(sessions: int = 12):
     import duckdb
     from studio.paths import db_path
@@ -199,16 +211,55 @@ def score(sessions: int = 12):
         con.close()
     d_from = str(pd.Timestamp(dmax) - pd.Timedelta(days=int(sessions * 1.6) + 10))[:10]
     B = load_bars(d_from)
-    D = B.d.to_numpy()
-    last = sorted(set(D))[-sessions:]
+    D = B.d.to_numpy(); ready = layers_ready_through()
+    last = sorted(x for x in set(D) if x <= ready)[-sessions:]
     rows = np.flatnonzero(liquid_mask(B) & np.isin(D, last))
     F, pred, predb = predict_rows(B, rows)
     out = pd.DataFrame({"ticker": B.ticker.to_numpy()[rows], "date": D[rows], "ls": np.round(pred, 3), "ls_base": np.round(predb, 3)})
     out["ls_pct"] = (out.groupby("date").ls.rank(pct=True) * 100).round(0).astype(int)
     tmp = OUT + ".tmp"; out.to_parquet(tmp, index=False); os.replace(tmp, OUT)
+    if os.path.exists(HIST):   # upsert the scored sessions into the Superchart history (bars here are out-of-sample)
+        Hh = pd.read_parquet(HIST); Hh = Hh[~Hh.date.isin(last)]
+        _write_hist(pd.concat([Hh, out.assign(ins=False)[Hh.columns]], ignore_index=True))
     json.dump(dict(as_of=str(max(last)), sessions=len(last), rows=int(len(out)), built_at=time.strftime("%Y-%m-%d %H:%M:%S"),
                    model_sha256_16=json.load(open(META))["model_sha256_16"]), open(OUT.replace(".parquet", ".meta.json"), "w"), indent=1)
     _log(f"scored {len(out)} rows · {len(last)} sessions · as_of {max(last)} → {OUT}")
+
+
+def _write_hist(Hh):
+    Hh = Hh.sort_values(["ticker", "date"]).reset_index(drop=True)
+    tmp = HIST + ".tmp"; Hh.to_parquet(tmp, index=False, row_group_size=50000); os.replace(tmp, HIST)
+
+
+def history():
+    """Score every liquid bar since TRAIN[0]. ins = the bar was eligible for training (its 60-bar horizon closes by
+    TRAIN[1]; the model saw a 50 % sample of those) — the Superchart flags those values IN-SAMPLE."""
+    B = load_bars("2021-06-01"); n = len(B); D = B.d.to_numpy(); tk = B.ticker.to_numpy()
+    starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; ends = np.r_[starts[1:], n]; ends_of = np.repeat(ends, ends - starts)
+    hz = np.minimum(np.arange(n) + 61, ends_of) - 1
+    rows = np.flatnonzero(liquid_mask(B) & (D >= TRAIN[0]) & (D <= layers_ready_through()))
+    F, pred, predb = predict_rows(B, rows)
+    out = pd.DataFrame({"ticker": tk[rows], "date": D[rows], "ls": np.round(pred, 3), "ls_base": np.round(predb, 3)})
+    out["ls_pct"] = (out.groupby("date").ls.rank(pct=True) * 100).round(0).astype(int)
+    out["ins"] = D[hz][rows] <= TRAIN[1]
+    _write_hist(out)
+    _log(f"history {len(out)} rows · {out.date.nunique()} sessions · in-sample-eligible {int(out.ins.sum())} → {HIST}")
+
+
+def attach_bars(result, ticker: str):
+    """Set ls / ls_pct / ls_ins on each bar dict (Superchart 🧩LS row). Never raises."""
+    try:
+        if not os.path.exists(HIST):
+            return result
+        Z = pd.read_parquet(HIST, columns=["date", "ls", "ls_pct", "ins"], filters=[("ticker", "==", ticker.upper())])
+        m = {d: (float(a), int(p), bool(i)) for d, a, p, i in zip(Z.date, Z.ls, Z.ls_pct, Z.ins)}
+        for bar in result:
+            f = m.get(str(bar.get("date"))[:10])
+            if f:
+                bar["ls"], bar["ls_pct"], bar["ls_ins"] = f
+    except Exception:
+        pass
+    return result
 
 
 _LATEST = [0.0, {}]
@@ -228,4 +279,4 @@ def latest_map(ttl: int = 900) -> dict:
 
 
 if __name__ == "__main__":
-    {"train": train, "score": score}[sys.argv[1] if len(sys.argv) > 1 else "score"]()
+    {"train": train, "score": score, "history": history}[sys.argv[1] if len(sys.argv) > 1 else "score"]()

@@ -6687,6 +6687,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _hl_attach(result, ticker)
         except Exception:
             log.debug("anat_hl attach skipped", exc_info=True)
+        # 🧩 LS (2026-10-23): combined layer-score percentile per bar (Superchart row under V5), backend/layer_score.py
+        try:
+            from layer_score import attach_bars as _ls_attach
+            _ls_attach(result, ticker)
+        except Exception:
+            log.debug("layer_score attach skipped", exc_info=True)
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result
