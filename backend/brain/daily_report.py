@@ -1,0 +1,222 @@
+"""brain/daily_report.py — the data behind the "Brain Daily" dashboard (2026-10-23, user: a daily Claude routine
+that runs the brain, fixes what it needs and reports as an artifact).
+
+READ-ONLY on the app: reads brain/book.json, brain/learning.json, the launchd logs, the DuckDB and data/ stores, and
+writes ONLY reports/brain_daily/*.json (one JSON array of row objects per dashboard dataset):
+
+  summary.json     one row: as_of, status, equity, realized, unrealized, open positions, candidates, taken today …
+  history.json     one row per report day (appended / replaced for today) — the equity line
+  health.json      check · status (OK / WARN / FAIL) · detail — nightly update, paper loop, brain learn, data freshness
+  positions.json   open paper positions with the latest close and unrealized %
+  decisions.json   the latest paper-loop auto-take result: taken / placed pullback orders / skipped
+  closed.json      every closed paper trade (archive + current book)
+  notes.json       the routine's own notes for today (reports/brain_daily/notes_today.json, written by the routine)
+                   + brain learning-log entries of the last 7 days
+
+Usage:  backend/.venv/bin/python backend/brain/daily_report.py
+"""
+from __future__ import annotations
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BACKEND = os.path.dirname(HERE)
+ROOT = os.path.dirname(BACKEND)
+sys.path.insert(0, BACKEND)
+OUT = os.path.join(ROOT, "reports", "brain_daily")
+LOGS = os.path.expanduser("~/Library/Logs")
+DATA = os.path.join(ROOT, "data")
+
+
+def _j(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def _tail(path, n=400):
+    try:
+        with open(path, errors="replace") as f:
+            return f.readlines()[-n:]
+    except Exception:
+        return []
+
+
+def _db_max_and_closes(tickers):
+    import duckdb
+    from studio.paths import db_path
+    con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+    try:
+        dmax = str(con.execute("SELECT max(date) FROM bars WHERE universe <> 'index'").fetchone()[0])[:10]
+        closes = {}
+        if tickers:
+            ph = ",".join("?" * len(tickers))
+            for t, c, d in con.execute(f"""SELECT ticker, close, CAST(date AS VARCHAR)[:10] FROM bars WHERE ticker IN ({ph})
+                    QUALIFY row_number() OVER (PARTITION BY ticker ORDER BY date DESC) = 1""", tickers).fetchall():
+                closes[t] = (float(c), d)
+    finally:
+        con.close()
+    return dmax, closes
+
+
+def _store_max(path, col="date"):
+    try:
+        import pyarrow.parquet as pq
+        import pandas as pd
+        s = pd.read_parquet(path, columns=[col])[col]
+        return str(s.max())[:10]
+    except Exception:
+        return None
+
+
+def health_rows(dmax: str) -> list:
+    rows = []
+    add = lambda check, status, detail: rows.append({"check": check, "status": status, "detail": detail})
+    # nightly update
+    lines = _tail(os.path.join(LOGS, "sachoki_update.log"), 3000)
+    starts = [i for i, l in enumerate(lines) if "START full daily update" in l]
+    if starts:
+        block = lines[starts[-1]:]
+        done = [l for l in block if "DONE — STATUS" in l]
+        warns = [l.strip() for l in block if l.strip().startswith("⚠") or "  ⚠" in l or "FAILED" in l][:6]
+        started = re.findall(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2})", block[0])
+        if done:
+            st = "OK" if "PASS" in done[-1] else "WARN"
+            add("Nightly update", st, done[-1].strip(" ═\n") + (" · " + " | ".join(warns) if warns else ""))
+        else:
+            add("Nightly update", "WARN", f"started {started[0] if started else '?'} — no DONE line yet" + (" · " + " | ".join(warns) if warns else ""))
+    else:
+        add("Nightly update", "FAIL", "no START line found in sachoki_update.log")
+    # paper loop
+    pl = _tail(os.path.join(LOGS, "sachoki_paperloop.log"), 60)
+    last_start = max((i for i, l in enumerate(pl) if "paper_loop start" in l), default=None)
+    if last_start is None:
+        add("Paper loop", "FAIL", "no run in sachoki_paperloop.log")
+    else:
+        blk = "".join(pl[last_start:])
+        when = pl[last_start][1:20]
+        if "down — skip" in blk:
+            add("Paper loop", "FAIL", f"{when}: backend was down — skipped")
+        elif '"error"' in blk:
+            err = re.findall(r'\{"error":\s*"([^"]+)"', blk)
+            add("Paper loop", "FAIL", f"{when}: {err[0] if err else 'error'}")
+        else:
+            add("Paper loop", "OK", f"last run {when}")
+    # brain learn
+    bl = _tail(os.path.join(LOGS, "sachoki_brainlearn.log"), 80)
+    ls = max((i for i, l in enumerate(bl) if "brain_learn start" in l), default=None)
+    if ls is None:
+        add("Brain learn", "WARN", "no run in sachoki_brainlearn.log")
+    else:
+        blk = "".join(bl[ls:]); when = bl[ls][1:20]
+        if "down — skip" in blk:
+            add("Brain learn", "FAIL", f"{when}: backend was down — skipped")
+        elif "FAILED" in blk or '"error"' in blk:
+            add("Brain learn", "FAIL", f"{when}: a step failed (see sachoki_brainlearn.log)")
+        else:
+            add("Brain learn", "OK", f"last run {when}")
+    # data freshness
+    stores = {"anatomy_signals": "anatomy_signals.parquet", "evidence": "evidence.parquet", "lbal (UDN★/L-VX/OVD)": "lbal_signals.parquet",
+              "vol7": "vol7_signals.parquet", "tc": "tc_signals.parquet", "layer_score (LSG)": "layer_score.parquet", "mt5": "mt5_signals.parquet"}
+    stale = []
+    for name, f in stores.items():
+        m = _store_max(os.path.join(DATA, f))
+        if m is None or m < dmax:
+            stale.append(f"{name} {m or 'missing'}")
+    cap = _j(os.path.join(BACKEND, "onehour_capit.json"), {}).get("as_of")
+    if not cap or cap < dmax:
+        stale.append(f"onehour_capit {cap or 'missing'}")
+    mb = _j(os.path.join(DATA, "mass_bottom.json"), {}).get("as_of")
+    if not mb or mb < dmax:
+        stale.append(f"mass_bottom {mb or 'missing'}")
+    add("Data freshness", "OK" if not stale else "WARN", f"DB last session {dmax}" + (" · behind: " + ", ".join(stale) if stale else " · all live stores current"))
+    return rows
+
+
+def main() -> None:
+    os.makedirs(OUT, exist_ok=True)
+    today = dt.date.today().isoformat()
+    book = _j(os.path.join(HERE, "book.json"), {"starting_capital": 10000.0, "positions": [], "closed": []})
+    arch = []
+    for f in sorted(glob.glob(os.path.join(HERE, "book_archive_*.json"))):
+        arch += _j(f, {}).get("closed", [])
+    pos = book.get("positions", [])
+    dmax, closes = _db_max_and_closes([p["ticker"] for p in pos])
+    start = float(book.get("starting_capital", 10000.0))
+    realized = round(sum(float(t.get("pnl") or 0) for t in book.get("closed", [])), 2)
+    prow, unreal = [], 0.0
+    for p in pos:
+        c, d = closes.get(p["ticker"], (None, None))
+        u = (c - p["entry"]) * p["shares"] if c else 0.0
+        unreal += u
+        prow.append({"ticker": p["ticker"], "edge": p.get("edge_title") or p.get("edge"), "opened": p.get("opened"),
+                     "entry": p["entry"], "stop": p.get("stop"), "shares": p["shares"], "last": c, "last_date": d,
+                     "unrealized": round(u, 2), "unrealized_pct": round((c / p["entry"] - 1) * 100, 2) if c else None})
+    closed = [{"ticker": t.get("ticker"), "edge": t.get("edge"), "opened": t.get("opened"), "closed": t.get("closed"),
+               "pnl": round(float(t.get("pnl") or 0), 2), "reason": t.get("exit_reason") or t.get("verdict") or "",
+               "book": "archive" if t in arch else "current"} for t in arch + book.get("closed", [])]
+    # latest auto-take
+    pl = _tail(os.path.join(LOGS, "sachoki_paperloop.log"), 60)
+    take = {}
+    for i, l in enumerate(pl):
+        if "auto-take:" in l and i + 1 < len(pl):
+            try:
+                take = json.loads(pl[i + 1])
+            except Exception:
+                take = {"error": pl[i + 1].strip()[:200]}
+    dec = []
+    for k, label in (("taken", "taken"), ("placed", "pullback order"), ("skipped", "skipped"), ("expired", "expired")):
+        for x in take.get(k, []) or []:
+            dec.append({"ticker": x.get("ticker"), "action": label, "edge": x.get("edge"),
+                        "level": x.get("below") or x.get("entry"), "shares": x.get("shares"),
+                        "why": x.get("why") or x.get("reason") or ""})
+    health = health_rows(dmax)
+    status = "FAIL" if any(h["status"] == "FAIL" for h in health) else ("WARN" if any(h["status"] == "WARN" for h in health) else "OK")
+    equity = round(start + realized + unreal, 2)
+    summary = [{"as_of": today, "db_session": dmax, "status": status, "equity": equity, "start_capital": start,
+                "realized": realized, "unrealized": round(unreal, 2), "open_positions": len(pos), "closed_trades": len(closed),
+                "wins": sum(1 for t in closed if t["pnl"] > 0), "candidates": take.get("n_allocated"),
+                "taken_today": len(take.get("taken", []) or []), "orders_placed": len(take.get("placed", []) or [])}]
+    hist = [h for h in _j(os.path.join(OUT, "history.json"), []) if h.get("date") != today]
+    hist.append({"date": today, "equity": equity, "realized": realized, "unrealized": round(unreal, 2), "open_positions": len(pos)})
+    hist.sort(key=lambda r: r["date"])
+    notes = [dict(n, source="routine") for n in _j(os.path.join(OUT, "notes_today.json"), [])]
+    cut = (dt.date.today() - dt.timedelta(days=7)).isoformat()
+    for e in _j(os.path.join(HERE, "learning.json"), []):
+        if str(e.get("date", "")) >= cut:
+            notes.append({"date": e.get("date"), "kind": e.get("kind"), "text": (e.get("observation") or "") + (" → " + e["action"] if e.get("action") else ""),
+                          "source": "brain log"})
+    # the dashboard's file datasets refuse an empty array ("no rows") — an empty table is one placeholder row
+    if not dec:
+        dec = [{"ticker": "—", "action": "none", "edge": "", "level": None, "shares": None,
+                "why": take.get("error") or "no candidates in the last paper-loop run"}]
+    if not prow:
+        prow = [{"ticker": "—", "edge": "no open positions", "opened": None, "entry": None, "stop": None, "shares": None,
+                 "last": None, "last_date": None, "unrealized": None, "unrealized_pct": None}]
+    if not closed:
+        closed = [{"ticker": "—", "edge": "no closed trades", "opened": None, "closed": None, "pnl": None, "reason": "", "book": ""}]
+    if not notes:
+        notes = [{"date": today, "kind": "observation", "text": "no notes", "source": "routine"}]
+    for i, r in enumerate(notes):
+        r["id"] = f"n{i + 1}"
+    for i, r in enumerate(dec):
+        r["id"] = f"d{i + 1}"
+    for i, r in enumerate(closed):
+        r["id"] = f"c{i + 1}"
+    for name, rows in (("summary", summary), ("history", hist), ("health", health), ("positions", prow), ("decisions", dec),
+                       ("closed", closed), ("notes", notes)):
+        tmp = os.path.join(OUT, name + ".json.tmp")
+        with open(tmp, "w") as f:
+            json.dump(rows, f, ensure_ascii=False, default=str)
+        os.replace(tmp, os.path.join(OUT, name + ".json"))
+    print(json.dumps({"status": status, "equity": equity, "health": health, "decisions": len(dec), "notes": len(notes)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

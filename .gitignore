@@ -49,3 +49,6 @@ backend/.test_look_*
 /.codex/
 /research_out/breakout_system_events.csv
 /research_out/breakout_system_by_ticker.csv
+
+# Brain Daily dashboard data (written by backend/brain/daily_report.py, uploaded to the artifact)
+reports/brain_daily/

@@ -1,0 +1,29 @@
+# Brain routine backlog — one item per run, top first (2026-10-23)
+
+Each item: what, why (evidence), done-when. The routine marks an item `[x] YYYY-MM-DD — what changed (commit)`.
+The user approved the direction on 2026-10-23 ("do everything needed for the Brain"); items marked (ASK) still need
+the user's explicit yes — put the question in the notes and skip to the next item.
+
+- [ ] **Miner gate counts days, not trades.** brain/miner.py promotes combos on trade counts; MINED_COMBO_AUDIT_V1
+  (research_out/MINED_COMBO_AUDIT_V1.md) showed all four promoted combos are one day (2025-04-08: 557 of 877 fires).
+  Add to the gate: ≥ 30 distinct signal days, and reject when the best single day carries > 25 % of the combo's
+  summed return; compute train/verify means and lift on day-clustered means (mean of per-day means).
+  Done when a dry run `mine(apply=False)` rejects M_z1gcrown_key_level / M_z1gcrown_m15_zdom / M_z9hl_conf_anyfam /
+  M_z1gt36_m15_zdom with the reason, and the code is committed.
+- [ ] **(ASK) Retire the four single-event M_* combos** from the registry (tier → retired, note "single event
+  2025-04, MINED_COMBO_AUDIT_V1"). Needs the user's yes; ask in the notes.
+- [ ] **revalidate() cannot flag decay.** brain/learn.py compares calendar-year medians 2025–2026 with history; 2025
+  was strong, so 64 weekly runs all said "healthy". Change it to: trailing 12 months vs the edge's own full history,
+  on day-clustered means, flag "weakened" when trailing < 40 % of history or < 0 with ≥ 20 distinct days.
+  Done when `revalidate(apply=False)` runs and lists per-edge trailing vs history; committed.
+- [ ] **Registry is two months behind.** findings.json has nothing from September–October. Register as laws/nulls
+  (type law/null, action context, status live) the sealed results the Brain should know — read each report's verdict
+  table, one finding per report, no new edges: BOTTOM_EVIDENCE_V1 (⚖️ veto at 0–1 axes), RANK_V1, AUDIT_ATR_V1,
+  MASS_FIRE_DAY_V1 (timing not selection), MINED_COMBO_AUDIT_V1, LIQUIDITY_V1 (NULL), SECTOR_MASS_V1 (NULL),
+  LAYER_REGIME_V1 (no layer momentum). Done when brain.registry lists them and the spine still runs (dry auto_take).
+- [ ] **Exit geometry mismatch.** The paper book exits on a structural 4–10 % stop + fixed 25 % trail while every
+  validated edge was measured on the book exit (15 % stop, trail clip(12×ATR%, 15 %, 60 %), 60 bars;
+  law_exit_geometry). Make auto_close use the ATR trail for new positions (keep open positions on their own rule),
+  dry-run auto_close(apply=False), commit, note it.
+- [ ] **(ASK) Paper loop timing.** auto-take runs at 17:30 Tbilisi (US open) on the previous day's fires; confirm
+  with the user whether pullback orders should expire after 3 sessions (current code) or 5.
