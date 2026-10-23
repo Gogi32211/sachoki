@@ -121,7 +121,11 @@ def load_pnl_edges(horizon: int = 10) -> dict:
 
 def load_passed_combos(horizon: int = 10) -> list[dict]:
     """Greedy-validated P&L-passing combos at the given horizon. Used by the
-    journal to flag candidates whose signal set matches a known edge."""
+    journal to flag candidates whose signal set matches a known edge.
+    2026-10-23: returns [] while qlib_lab.combo_lab.COMBO_LAB_TRUSTED is False (selection used OOS)."""
+    from qlib_lab.combo_lab import COMBO_LAB_TRUSTED
+    if not COMBO_LAB_TRUSTED:
+        return []
     j = get_journal_conn()
     try:
         try:
@@ -141,7 +145,11 @@ def load_rejected_combos(horizon: int = 10, top_n: int = 200) -> list[dict]:
     The journal uses these as anti-evidence: a candidate that satisfies a
     rejected combo whose reason is 'oos edge collapsed' should NOT be reasoned
     as if the setup were sound. Filtered to combos with size ≥ 2 (singles
-    rejected by Bonferroni alone aren't actionable warnings)."""
+    rejected by Bonferroni alone aren't actionable warnings).
+    2026-10-23: returns [] while COMBO_LAB_TRUSTED is False — same pipeline, same flaws."""
+    from qlib_lab.combo_lab import COMBO_LAB_TRUSTED
+    if not COMBO_LAB_TRUSTED:
+        return []
     j = get_journal_conn()
     try:
         try:

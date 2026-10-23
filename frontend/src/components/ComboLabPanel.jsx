@@ -15,6 +15,14 @@ export default function ComboLabPanel() {
         <div className="text-lg font-bold">🧬 Combo Lab</div>
         <div className="text-xs text-md-on-surface-var">walk-forward · Bonferroni · realized P&L</div>
       </div>
+      {/* 2026-10-23 audit — the catalogs are UNVERIFIED (backend qlib_lab/combo_lab/__init__.py) */}
+      <div className="mb-3 rounded border border-amber-600/60 bg-amber-950/40 px-3 py-2 text-xs text-amber-200 leading-relaxed">
+        ⚠️ <b>UNVERIFIED (2026-10-23 audit).</b> These "passed" combos are not out-of-sample results: the search ranked and
+        grew combos by their OOS edge (and let negative-train combos through), p-values count trades not days and double-count
+        tickers listed in two universes, HH-passed combos lose money on their own exits (≈ −2.3 % avg), and vol_10x combos peak
+        on the Russell reconstitution day. They are labelled <i>unverified</i> and no longer feed the AI Journal or PreBreak v4
+        until the search is rebuilt (train-only selection, one OOS read, day-clustered stats).
+      </div>
       <div className="flex gap-1 mb-3">
         <SubTab id="pnl" cur={tab} onClick={setTab}>💰 P&L (greedy, horizon)</SubTab>
         <SubTab id="hh" cur={tab} onClick={setTab}>🏗 HH walk-forward (structural)</SubTab>

@@ -34,9 +34,8 @@ do NOT override with intuition):
   predicates: blue +0.13%, squeeze +0.10%, clm +0.09%, fri34 +0.09%, best +0.07%
   (per-trade after asymmetric exit, vs baseline +0.95% on H=10d). Building blocks:
   L-codes (blue/fri34) and VABS (clm/best/squeeze).
-- Multi-predicate combos can stack P&L edge to +0.5%..+0.9% on H=10 (greedy beam,
-  see combo_catalog_pnl). Examples: blue+cci0r+conso+fly_abcd (n=772, +0.66%),
-  clm+squeeze (n=11715, +0.14% most-stable).
+- Combo Lab multi-predicate combos are UNVERIFIED (2026-10-23 audit: the greedy search selected on its
+  OOS window and counted trades, not days). Give them NO weight; matched/anti-matched combo lists are empty.
 - V3 is an HH-predictor, NOT a P&L-predictor (v3_ge40 edge -0.16%). Do NOT raise
   conviction just because V3 is high. Look at the candidate's `pnl_evidence` and
   `matched_combos` first.

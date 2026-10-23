@@ -228,8 +228,13 @@ def combo_catalog_pnl(horizon: int = 10, status: str | None = None, limit: int =
         cols = ["combo_id", "predicates", "size", "horizon", "n_train", "train_avg",
                 "train_win", "train_edge", "n_oos", "oos_avg", "oos_win", "oos_edge",
                 "p_value", "bonferroni_p", "status", "pass_reason", "grown_from"]
-        return {"rows": [dict(zip(cols, r)) for r in rows], "count": len(rows),
-                "horizon": horizon}
+        out = [dict(zip(cols, r)) for r in rows]
+        from .combo_lab import COMBO_LAB_TRUSTED
+        if not COMBO_LAB_TRUSTED:            # 2026-10-23 audit — see combo_lab/__init__.py
+            for r in out:
+                if r["status"] == "passed":
+                    r["status"] = "unverified"
+        return {"rows": out, "count": len(rows), "horizon": horizon, "trusted": COMBO_LAB_TRUSTED}
     finally:
         c.close()
 
@@ -302,7 +307,13 @@ def combo_pnl_summary():
                             FROM combo_catalog_pnl GROUP BY 1,2,3 ORDER BY 1,2,3""").fetchall()
     finally:
         c.close()
-    return {"breakdown": [dict(zip(["horizon", "size", "status", "n"], r)) for r in rows]}
+    from .combo_lab import COMBO_LAB_TRUSTED
+    out = [dict(zip(["horizon", "size", "status", "n"], r)) for r in rows]
+    if not COMBO_LAB_TRUSTED:                # 2026-10-23 audit
+        for r in out:
+            if r["status"] == "passed":
+                r["status"] = "unverified"
+    return {"breakdown": out, "trusted": COMBO_LAB_TRUSTED}
 
 
 @router.get("/combo/catalog")
@@ -329,6 +340,12 @@ def combo_catalog(status: str | None = None, limit: int = 200):
                 "p_value", "bonferroni_p", "status", "pass_reason",
                 "best_stop_atr", "best_target_atr", "best_hold_days",
                 "realized_win", "realized_avg"]
-        return {"rows": [dict(zip(cols, r)) for r in rows], "count": len(rows)}
+        out = [dict(zip(cols, r)) for r in rows]
+        from .combo_lab import COMBO_LAB_TRUSTED
+        if not COMBO_LAB_TRUSTED:            # 2026-10-23 audit — see combo_lab/__init__.py
+            for r in out:
+                if r["status"] == "passed":
+                    r["status"] = "unverified"
+        return {"rows": out, "count": len(rows), "trusted": COMBO_LAB_TRUSTED}
     finally:
         c.close()

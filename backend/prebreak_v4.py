@@ -67,7 +67,10 @@ def load_weights(horizon: int = 10) -> tuple[dict[str, int], list[dict]]:
         except Exception as e:
             log.warning("no signal_outcomes_pnl yet: %s", e)
         combos = []
+        from qlib_lab.combo_lab import COMBO_LAB_TRUSTED
         try:
+            if not COMBO_LAB_TRUSTED:      # 2026-10-23 audit: no combo bonus from an unverified catalog
+                raise RuntimeError("combo catalog unverified (qlib_lab.combo_lab.COMBO_LAB_TRUSTED = False)")
             for preds, edge, n in j.execute(
                 """SELECT predicates, oos_edge_avg, n_oos FROM combo_catalog_pnl
                    WHERE horizon = ? AND status = 'passed'""", [horizon],
