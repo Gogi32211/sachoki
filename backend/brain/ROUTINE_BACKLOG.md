@@ -4,7 +4,8 @@ Each item: what, why (evidence), done-when. The routine marks an item `[x] YYYY-
 The user approved the direction on 2026-10-23 ("do everything needed for the Brain"); items marked (ASK) still need
 the user's explicit yes — put the question in the notes and skip to the next item.
 
-- [ ] **Miner gate counts days, not trades.** brain/miner.py promotes combos on trade counts; MINED_COMBO_AUDIT_V1
+- [x] 2026-10-23 — day-gated miner committed (routine wrote it, main session verified: the four combos rejected with reasons).
+  ~~**Miner gate counts days, not trades.**~~ brain/miner.py promotes combos on trade counts; MINED_COMBO_AUDIT_V1
   (research_out/MINED_COMBO_AUDIT_V1.md) showed all four promoted combos are one day (2025-04-08: 557 of 877 fires).
   Add to the gate: ≥ 30 distinct signal days, and reject when the best single day carries > 25 % of the combo's
   summed return; compute train/verify means and lift on day-clustered means (mean of per-day means).
