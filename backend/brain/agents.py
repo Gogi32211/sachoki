@@ -147,12 +147,17 @@ def final_decider(allocated: list, regime: dict | None = None, account: dict | N
     laws = [f"{l['id']}: {l.get('definition', '')[:120]}" for l in registry.laws()][:12]
     cands = []
     for d in allocated:
-        g = d.get("gates") or {}
-        notes = [f"{c['title']}: {c['note'][:80]}" for c in g.get("checks", [])
-                 if c.get("applicable") and (c.get("mult", 1) != 1 or "⚠" in c.get("note", ""))]
+        # spine.decide() stores `gates` as the CHECKS LIST (gres["checks"]) and the multiplier separately as
+        # `gate_mult`; this code expected the whole gres dict → AttributeError on every candidate, so
+        # /api/brain/auto-take failed on every day with a candidate from 2026-08-11 to 2026-10-23 and the paper
+        # loop took no trades. Accept both shapes.
+        g = d.get("gates") or []
+        checks = g.get("checks", []) if isinstance(g, dict) else g
+        notes = [f"{c.get('title')}: {str(c.get('note', ''))[:80]}" for c in checks
+                 if c.get("applicable") and (c.get("mult", 1) != 1 or "⚠" in str(c.get("note", "")))]
         cands.append({k: d.get(k) for k in ("ticker", "edge", "edge_title", "tier", "entry",
                                             "stop", "target", "shares", "risk_dollars", "sector")}
-                     | {"gate_mult": g.get("mult"), "gate_notes": notes,
+                     | {"gate_mult": d.get("gate_mult", g.get("mult") if isinstance(g, dict) else None), "gate_notes": notes,
                         "pullback_order": d.get("pullback")})
     prompt = (
         f"Candidates (validated+sized, pullback orders ready): {json.dumps(cands)}\n"
