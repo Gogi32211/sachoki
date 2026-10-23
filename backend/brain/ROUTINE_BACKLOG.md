@@ -21,7 +21,7 @@ the user's explicit yes — put the question in the notes and skip to the next i
   Done when `revalidate(apply=False)` runs and lists per-edge trailing vs history; committed.
 - [x] 2026-10-23 — registry catch-up done in the main session (161 → 309: 12 Edge-board setups, 136 sealed results;
   report-only gate_evidence). Remaining part of the old item below is closed.
-- [ ] ~~**Registry is two months behind.**~~ findings.json has nothing from September–October. Register as laws/nulls
+- [x] (superseded by the line above) ~~**Registry is two months behind.**~~ findings.json has nothing from September–October. Register as laws/nulls
   (type law/null, action context, status live) the sealed results the Brain should know — read each report's verdict
   table, one finding per report, no new edges: BOTTOM_EVIDENCE_V1 (⚖️ veto at 0–1 axes), RANK_V1, AUDIT_ATR_V1,
   MASS_FIRE_DAY_V1 (timing not selection), MINED_COMBO_AUDIT_V1, LIQUIDITY_V1 (NULL), SECTOR_MASS_V1 (NULL),
