@@ -1,0 +1,25 @@
+{
+  "name": "COMPARE_V4_V5_LS_V1",
+  "sealed": "2026-10-23",
+  "type": "DESCRIPTIVE head-to-head, k=0 — no verdict, no build",
+  "question": "User: compare V4, V5 and 🧩LS with each other.",
+  "scores": {
+    "V4": "sum of CURRENT frontend/src/lib/v4Weights.js weights over data/v4_signals.parquet v4_keys (studio.v4_history_store.score)",
+    "V5": "5 x (bull − bear) TC tokens: tc_bull + tc_bull_w − tc_bear − tc_bear_w (weekly stamped on the week's last trading day) from data/tc_signals.parquet; no tokens = 0",
+    "LS": "data/layer_score_hist.parquet ls (frozen model eceae5afceb8957e); OOS only where ins = False"
+  },
+  "data": "1D liquid bars (close >= 8, close*avg_vol_20d >= 3M), outcome = book exit (open[t+1]+15bp, 15% stop, trail clip(12xATR%,15,60), 60 bars) minus control mean (every-40th random-phase, date x band x ATR quintile).",
+  "windows": {
+    "W_LS": "2026-04-23 .. 2026-07-20 — bars with LS out-of-sample (ins False) and a complete 60-bar horizon; all three compared here",
+    "W_ALL": "2021-10-01 .. 2026-07-20 — V4 and V5 only (LS in-sample there, shown only as a flagged reference)"
+  },
+  "measures": {
+    "a_agreement": "per-date Spearman between scores (median over dates); top-20% overlap share",
+    "b_ranking": "per-date quintile spread (top − bottom, pooled) and mean daily rank-IC, day-clustered bootstrap 95% CI; V5 also as groups + / 0 / −",
+    "c_addition": "within LS top-20%: V4 top-half vs bottom-half, V5 + vs − ; within V4 top-20%: LS top-half vs bottom-half",
+    "bands": "every ranking measure also by $8-21 / $21-89 / $89+"
+  },
+  "caveats": "W_LS is ~60 sessions, one regime, and lies inside the VERIFY window on which the LS feature set was chosen. LS's real verdict is LAYER_SCORE_FWD_V1 (read >= 2027-04-01).",
+  "expectation": "V4 ~0 or weak +; V5 ~0 (TC_CONVERGENCE_V1 0/4); LS positive but noisy (~+1-2 pp spread); pairwise |rho| < 0.2.",
+  "builds": "none"
+}
