@@ -2175,20 +2175,51 @@ def _load_vix_ref():
     return _VIX_REF["s"]
 
 
+def _rs_ref_db_topup(px):
+    """Append every session after px's last date from the bars table — SPY and the XL* ETFs are stored there with
+    universe 'index' up to the latest session. No vendor call. Returns px unchanged on any failure."""
+    try:
+        import duckdb
+        from studio.paths import db_path
+        cols = list(px.columns)
+        con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+        try:
+            Z = con.execute(f"""SELECT ticker, CAST(date AS VARCHAR)[:10] d, any_value(close) c FROM bars
+                WHERE universe = 'index' AND ticker IN ({','.join("'" + c + "'" for c in cols)})
+                  AND date > DATE '{str(px.index.max())[:10]}' GROUP BY 1, 2""").fetchdf()
+        finally:
+            con.close()
+        if len(Z):
+            fx = Z.pivot(index="d", columns="ticker", values="c").reindex(columns=cols)
+            px = pd.concat([px, fx[~fx.index.isin(px.index)]]).sort_index()
+    except Exception:
+        pass
+    return px
+
+
+_RS_REF_TTL = 3600
+
+
 def _load_rs_ref():
     """(etf_price_df, sector_map) for the 🏆RS flag. Loads data/etf_px.parquet (SPY + 11 XL*
-    sector ETFs, date-str index) + data/sector_map.json. If the parquet is >5 days stale and a
-    Massive key is available, auto-extends it in place (best-effort; falls back to stale data).
-    Cached for the process lifetime — frames are rebuilt often enough."""
-    if "px" in _RS_REF:
+    sector ETFs, date-str index) + data/sector_map.json, then tops it up from the bars table.
+    If it is still >5 days stale and a Massive key is available, auto-extends it in place
+    (best-effort; falls back to stale data).
+    2026-10-23 FIX: the parquet used to be extended ONLY when > 5 days stale and the frame was cached for the
+    process lifetime, so the newest 1-5 sessions had no ETF price → 🏆 rs_intact / sector_lag read False on
+    exactly the bars the live EDGE display shows. Now: DB top-up on every load + a 1 h cache (_RS_REF_TTL)."""
+    import time as _time
+    if "px" in _RS_REF and _time.time() - _RS_REF.get("ts", 0) < _RS_REF_TTL:
         return _RS_REF["px"], _RS_REF["smap"]
     import json as _json
     _dd = os.path.join(os.path.dirname(__file__), "..", "data")
     px, smap = None, {}
     try:
         px = pd.read_parquet(os.path.join(_dd, "etf_px.parquet"))
+        px.index = px.index.astype(str).str[:10]
         with open(os.path.join(_dd, "sector_map.json")) as f:
             smap = _json.load(f)
+        px = _rs_ref_db_topup(px)
         last = str(px.index[-1])
         if (pd.Timestamp.now() - pd.Timestamp(last)).days > 5:
             try:                                  # stale — extend via Massive (never yfinance)
@@ -2209,7 +2240,7 @@ def _load_rs_ref():
                 pass                              # keep the stale parquet
     except Exception:
         px = None
-    _RS_REF["px"], _RS_REF["smap"] = px, smap
+    _RS_REF["px"], _RS_REF["smap"], _RS_REF["ts"] = px, smap, _time.time()
     return px, smap
 
 
