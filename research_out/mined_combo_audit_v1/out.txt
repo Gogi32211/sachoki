@@ -1,0 +1,88 @@
+[  113s] frame 5264 tickers, as_of 2026-10-22
+[  114s] base fire rows 1788
+[  148s] reproduction (miner exit): {'M_z9hl_conf_anyfam': {'n': 41, 'median': 0.17, 'mean': 0.18}, 'E_z9hl': {'n': 278, 'median': 0.13, 'mean': 0.14}, 'M_z1gt36_m15_zdom': {'n': 45, 'median': 0.2, 'mean': 0.24}, 'E_z1gt36': {'n': 193, 'median': 0.15, 'mean': 0.17}, 'M_z1gcrown_key_level': {'n': 899, 'median': 0.17, 'mean': 0.19}, 'E_z1gcrown': {'n': 1123, 'median': 0.14, 'mean': 0.16}, 'M_z1gcrown_m15_zdom': {'n': 1004, 'median': 0.16, 'mean': 0.18}}
+[  150s] fires with outcome 1669
+
+### M_z9hl_conf_anyfam  (E_z9hl ∧ conf_anyfam)
+  n                  39
+  days               14
+  base_n             327
+  raw_book_median    16.75
+  raw_book_mean      17.53
+  adj_mean           [8.66, 1.37, 17.84]
+  base_adj_mean      4.87
+  lift_vs_rest       [4.31, -2.99, 19.46]
+  placebo_pct        0.914
+  placebo_mean       4.81
+  top2_day_share     0.795
+  mine_adj           -1.8
+  mine_n             5
+  verify_adj         10.2
+  verify_n           34
+  share_2025         0.769
+  per_year           {'2022': '+9.34 (n 3)', '2023': '-18.52 (n 2)', '2024': '+10.20 (n 2)', '2025': '+9.77 (n 30)', '2026': '+16.76 (n 2)'}
+  miner_exit_combo   {'n': 41, 'median': 0.17, 'mean': 0.18}
+  miner_exit_base    {'n': 278, 'median': 0.13, 'mean': 0.14}
+
+### M_z1gt36_m15_zdom  (E_z1gt36 ∧ m15_zdom)
+  n                  43
+  days               14
+  base_n             180
+  raw_book_median    20.05
+  raw_book_mean      21.88
+  adj_mean           [10.81, 1.77, 14.7]
+  base_adj_mean      7.05
+  lift_vs_rest       [4.94, 0.66, 15.17]
+  placebo_pct        0.912
+  placebo_mean       7.03
+  top2_day_share     0.836
+  mine_adj           7.59
+  mine_n             9
+  verify_adj         11.66
+  verify_n           34
+  share_2025         0.698
+  per_year           {'2021': '+8.39 (n 1)', '2022': '+12.85 (n 3)', '2023': '+4.28 (n 5)', '2024': '+3.36 (n 1)', '2025': '+11.20 (n 30)', '2026': '+19.04 (n 3)'}
+  miner_exit_combo   {'n': 45, 'median': 0.2, 'mean': 0.24}
+  miner_exit_base    {'n': 193, 'median': 0.15, 'mean': 0.17}
+
+### M_z1gcrown_key_level  (E_z1gcrown ∧ key_level)
+  n                  877
+  days               146
+  base_n             1162
+  raw_book_median    19.92
+  raw_book_mean      21.18
+  adj_mean           [7.01, -1.78, 9.49]
+  base_adj_mean      4.89
+  lift_vs_rest       [8.65, -0.16, 13.23]
+  placebo_pct        1.0
+  placebo_mean       4.91
+  top2_day_share     1.02
+  mine_adj           1.14
+  mine_n             128
+  verify_adj         8.01
+  verify_n           749
+  share_2025         0.734
+  per_year           {'2021': '+7.57 (n 10)', '2022': '+1.89 (n 63)', '2023': '-0.88 (n 55)', '2024': '-0.21 (n 70)', '2025': '+9.29 (n 644)', '2026': '+1.04 (n 35)'}
+  miner_exit_combo   {'n': 899, 'median': 0.17, 'mean': 0.19}
+  miner_exit_base    {'n': 1123, 'median': 0.14, 'mean': 0.16}
+
+### M_z1gcrown_m15_zdom  (E_z1gcrown ∧ m15_zdom)
+  n                  1040
+  days               192
+  base_n             1162
+  raw_book_median    18.64
+  raw_book_mean      19.78
+  adj_mean           [5.8, -2.01, 8.98]
+  base_adj_mean      4.89
+  lift_vs_rest       [8.69, -1.27, 14.31]
+  placebo_pct        1.0
+  placebo_mean       4.88
+  top2_day_share     1.028
+  mine_adj           0.99
+  mine_n             180
+  verify_adj         6.81
+  verify_n           860
+  share_2025         0.712
+  per_year           {'2021': '+8.14 (n 15)', '2022': '+1.65 (n 87)', '2023': '-1.13 (n 78)', '2024': '-4.15 (n 72)', '2025': '+8.33 (n 740)', '2026': '-0.24 (n 48)'}
+  miner_exit_combo   {'n': 1004, 'median': 0.16, 'mean': 0.18}
+  miner_exit_base    {'n': 1123, 'median': 0.14, 'mean': 0.16}

@@ -1,0 +1,18 @@
+{
+  "name": "MINED_COMBO_AUDIT_V1",
+  "sealed": "2026-10-23",
+  "type": "DESCRIPTIVE audit, k=0 — recommendation for the brain registry only",
+  "question": "User ('ki'): audit the brain miner's four stable combos — z9hl·CONF, z1gt36·15mZ, z1gcrown·🔑KEY, z1gcrown·15mZ (registry stats: medians +16..+20 %, n 41 / 45 / 898 / 1002).",
+  "combos": {"M_z9hl_conf_anyfam": ["E_z9hl", "conf_anyfam"], "M_z1gt36_m15_zdom": ["E_z1gt36", "m15_zdom"],
+             "M_z1gcrown_key_level": ["E_z1gcrown", "key_level"], "M_z1gcrown_m15_zdom": ["E_z1gcrown", "m15_zdom"]},
+  "frame": "edge_replay._frame(64, 3M) as the miner uses, rebuilt today after the intraday-loader fix",
+  "steps": {
+    "1_reproduce": "miner exit = _pathsim trail mode, stop 10 %, trail 25 %, 60 bars: n, raw median vs registry",
+    "2_magnitude": "book exit (open[t+1]+15bp, 15 % stop, trail clip(12xATR%,15,60), 60 bars, −15bp) minus ATR-matched control (date × band $8-21/$21-89/$89+ × ATR% quintile, every-40th random-phase liquid bar); mean adj with day-clustered 95 % CI; distinct days; share of the summed adj carried by the best 2 days",
+    "3_selection": "lift = combo adj − base-without-conditioner adj (day-clustered CI); placebo = 500 random subsets of the base's fires of the combo's size → percentile of the combo's mean adj",
+    "4_era": "MINE 2021-10..2023-12 vs VERIFY 2024-01..2026-07-20 adj means; per-year adj; 2025 share"
+  },
+  "universe": "frame fires with a complete 60-bar horizon (signal date ≤ 2026-07-20)",
+  "expectation": "medians fall sharply (adj ~+2..+5); the two small-n combos' CIs include 0; z1gcrown pairs lean on 2025; conditioners add ≈ nothing over placebo.",
+  "builds": "none; registry demotion only with the user's OK"
+}
