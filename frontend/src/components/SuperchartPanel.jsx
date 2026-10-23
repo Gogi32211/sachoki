@@ -1468,6 +1468,28 @@ const ROWS = [
     },
   },
   {
+    // 🧩 LSG — the user's own pick of display signals, one model (user, 2026-10-23: "LS davtovot rogorca da axali
+    // striqoni gavaketot LSG sadac mxolod is signalebi Seva LS dan romlebsac getyvi"). UDN★V ★/★★/★★★/○○○ · VOL7
+    // M·σ level, Σ+/MR+/=, ▲▼◆ · L34VX/L46VX · OVD OB·30/60, RC·30/60, NM? · physics TRANSITIONS prev→today on
+    // R·regime, E, K, M, S + AD-FRESH ★ + gG1-3 + UTAD/SPRING · full T/Z/L. Trained 2021-10..2023-12 only
+    // (backend/layer_score.py train-g). OOS 2024-01..2026-07: spread +0.90 [+0.69,+1.13], every year > 0, 23/31 months.
+    key: 'lsg',
+    label: '🧩LSG',
+    getSigs: (b) => (b.lsg_pct == null ? [] : [String(b.lsg_pct)]),
+    sigTitle: (sig, b) => `🧩 LSG ${sig}/100 — percentile among liquid names that day (model ${b.lsg >= 0 ? '+' : ''}${b.lsg} pp adj)\n`
+      + 'Only the signals you picked: UDN★V ★/★★/★★★/○○○ · VOL7 M·σ, Σ+/MR+, ▲▼◆ · L34VX/L46VX · OVD OB/RC/NM? · '
+      + 'physics transitions (R·regime, E, K, M, S) + AD ★ + gG + UTAD/SPRING · T/Z/L. A RANKING AID, not a buy signal.\n'
+      + (b.ls_ins ? '⚠ IN-SAMPLE: this bar was inside the training window (2021-10..2023-12) — the value is a fit, not evidence.'
+                  : 'Out-of-sample bar. OOS 2024-26: top-minus-bottom quintile +0.90 pp (2024 +1.0 · 2025 +1.2 · 2026 +0.4), '
+                    + 'mostly from AVOIDING the bottom quintile (−0.67); the top quintile is not better than the middle. Unsealed.'),
+    chipCls: (sig, b) => {
+      const v = Number(sig)
+      const base = v >= 80 ? 'bg-green-900 text-green-300 font-bold' : v >= 60 ? 'bg-emerald-950 text-emerald-300'
+                 : v <= 20 ? 'bg-red-950 text-red-300' : 'bg-md-surface-high text-md-on-surface-var'
+      return `${base} font-mono${b?.ls_ins ? ' italic opacity-60' : ' ring-1 ring-violet-500/50'}`
+    },
+  },
+  {
     // TURN·58 — descriptive turn-likelihood gauge (research_out/TURN_SET_V1.md, user "gaakete"
     // 2026-09-27). Only on a 10-bar low. Shown as "n/58": how many of the 58 keys that were
     // enriched at turns in MINE 2021-23 fired in the last 3 bars. Turn likelihood rises with n and
@@ -3323,6 +3345,8 @@ export default function SuperchartPanel({
                   add('v5', 'V5', (tf === '1d' && ROWS.filter(r => r.key === 'v5').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   /* 🧩 LS — combined layer-score percentile, directly under V5 (user, 2026-10-23). 1d only. */
                   add('ls', '🧩LS', (tf === '1d' && ROWS.filter(r => r.key === 'ls').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  /* 🧩 LSG — the user's own picked-signal score, directly under LS (user, 2026-10-23). 1d only. */
+                  add('lsg', '🧩LSG', (tf === '1d' && ROWS.filter(r => r.key === 'lsg').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('turn', 'TURN·58', (tf === '1d' && ROWS.filter(r => r.key === 'turn').map(row => <ChipRow key={row.key} row={row} bars={barsTurn} />)))
                   add('rowseq', '⟲ROW', (tf === '1d' && ROWS.filter(r => r.key === 'rowseq').map(row => <ChipRow key={row.key} row={row} bars={barsRowSeq} />)))
                   add('top58', 'TOP·58', (tf === '1d' && ROWS.filter(r => r.key === 'top58').map(row => <ChipRow key={row.key} row={row} bars={barsTop58} />)))
@@ -3689,7 +3713,7 @@ export default function SuperchartPanel({
                      that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                      (2026-09-23) were both added with their own dedicated render line and BOTH
                      were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
-                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v5', 'ls', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
                     add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} />)
                   /* ULTRA row — computed per-bar (independent confluence ranking) */
                   /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */

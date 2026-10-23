@@ -20,6 +20,7 @@ with the model so codes cannot drift. Cross-sectional ranks are computed per dat
 
   python layer_score.py train     # fit on 2021-10-01 .. 2023-12-31 labels → data/layer_score_model.txt (+ baseline, meta)
   python layer_score.py score     # nightly: score the last 12 sessions → data/layer_score.parquet (+ .meta.json), upsert into history
+  python layer_score.py train-g   # 🧩LSG: fit the user-picked signal set on the same window → data/layer_score_g_model.txt
   python layer_score.py history   # one-off: score every liquid bar since 2021-10-01 → data/layer_score_hist.parquet
 """
 from __future__ import annotations
@@ -35,6 +36,20 @@ BASE_MODEL = os.path.join(DATA, "layer_score_baseline.txt")
 META = os.path.join(DATA, "layer_score_model.meta.json")
 OUT = os.path.join(DATA, "layer_score.parquet")
 HIST = os.path.join(DATA, "layer_score_hist.parquet")   # every liquid bar since 2021-10-01, for the Superchart 🧩LS row
+# 🧩 LSG (2026-10-23, user "LS davtovot rogorca da axali striqoni gavaketot LSG sadac mxolod is signalebi Seva LS dan
+# romlebsac getyvi"): the same model type over ONLY the signals the user picked from the display rows — UDN★V marks,
+# VOL7 levels/consensus/transition, L34VX/L46VX, OVD OB/RC/NM?, physics state TRANSITIONS (prev → today) on R·regime,
+# E, K, M, S + AD-FRESH ★ + gap class + Wyckoff UTAD/SPRING, and the full T/Z/L set. Same 2021-10..2023-12 window.
+G_MODEL = os.path.join(DATA, "layer_score_g_model.txt")
+G_META = os.path.join(DATA, "layer_score_g_model.meta.json")
+G_FEATURES = (["lb_star", "lb_conflict", "lb_half_up", "lb_half_dn",
+               "v7_mr", "v7_sg", "v7_cons", "v7_trans",
+               "g_l34vx", "g_l46vx",
+               "ov_ob30", "ov_ob60", "ov_rc30", "ov_rc60", "ov_nm",
+               "g_tr_r", "g_tr_e", "g_tr_k", "g_tr_m", "g_tr_s", "g_ad", "phys_gap_true", "g_wyc_ev"]
+              + ["tzl_" + x for x in ["t_sig", "z_sig", "l_sig", "ne_suffix", "wick_suffix", "penetration_suffix", "close_suffix",
+                                       "full_suffix", "bar_body_wick", "bar_gap_range", "bar_line5", "vol_bucket"]]
+              + ["tzl_tz_1", "tzl_tz_2", "tzl_l_1", "tzl_l_2"])
 TRAIN = ("2021-10-01", "2023-12-31")
 S_ = 0.0015
 RAW = ["phys_r_raw", "phys_c_raw", "phys_h_raw", "phys_m_raw", "phys_e_raw", "phys_k_x", "phys_s_net"]
@@ -57,16 +72,17 @@ def load_bars(d_from: str):
     con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
     try:
         return con.execute(f"""SELECT ticker, CAST(date AS VARCHAR)[:10] d, open o, high h, low l, close c, atr_14 atr, avg_vol_20d av, rsi_14,
-            {', '.join(RAW)}, phys_e_release, {', '.join(f"coalesce({x},'') {x}" for x in CAT + TZL_COLS)}
+            {', '.join(RAW)}, phys_e_release, {', '.join(f"coalesce({x},'') {x}" for x in CAT + TZL_COLS + ["phys_ad"])}
             FROM bars WHERE universe <> 'index' AND date >= DATE '{d_from}'
             QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY {U}) = 1 ORDER BY ticker, date""").fetchdf()
     finally:
         con.close()
 
 
-def build_features(B: pd.DataFrame, rows: np.ndarray, vocab: dict | None = None):
+def build_features(B: pd.DataFrame, rows: np.ndarray, vocab: dict | None = None, extra: bool = False):
     """Feature frame for the bar positions `rows` of B (B sorted by ticker, date). Returns (F, vocab).
-    vocab None → learn category vocabularies (training); else map with the saved ones (unknown → -1)."""
+    vocab None → learn category vocabularies (training); else map with the saved ones (unknown → -1).
+    extra → also the LSG-only features (g_*); off for LS so its feature set never changes."""
     tk = B.ticker.to_numpy(); D = B.d.to_numpy(); c = B.c.to_numpy(float); atrp = B.atr.to_numpy(float) / c
     learn = vocab is None
     vocab = {} if learn else vocab
@@ -123,6 +139,17 @@ def build_features(B: pd.DataFrame, rows: np.ndarray, vocab: dict | None = None)
     for x in TZL_COLS:
         cat("tzl_" + x, B[x].to_numpy()[rows])
     cat("tzl_tz_1", p1(tz)[rows]); cat("tzl_tz_2", p2(tz)[rows]); cat("tzl_l_1", p1(ls)[rows]); cat("tzl_l_2", p2(ls)[rows])
+    if extra:
+        # physics state transitions: "previous bar's state → today's" (same ticker), e.g. "RA·D→RF·U", "E1→E2★", "M0→M1"
+        rr = (B.phys_r.astype(str) + "·" + B.phys_regime.astype(str)).to_numpy().astype(object)
+        for name, arr in (("g_tr_r", rr), ("g_tr_e", B.phys_e.to_numpy().astype(object)), ("g_tr_k", B.phys_k.to_numpy().astype(object)),
+                          ("g_tr_m", B.phys_m.to_numpy().astype(object)), ("g_tr_s", B.phys_s.to_numpy().astype(object))):
+            cat(name, (pd.Series(p1(arr)).astype(str) + "→" + pd.Series(arr).astype(str)).to_numpy()[rows])
+        cat("g_ad", B.phys_ad.to_numpy()[rows])
+        w = B.phys_wyc.to_numpy()[rows]
+        cat("g_wyc_ev", np.where(np.isin(w, ["UTAD", "SPRING", "SPRING★"]), w, ""))
+        lab = join("lvx_signals", ["label"])["label"].to_numpy()
+        num("g_l34vx", (lab == "L34VX").astype(float)); num("g_l46vx", (lab == "L46VX").astype(float))
     return F, vocab
 
 
@@ -135,7 +162,8 @@ def liquid_mask(B):
     return (c >= 8) & (c * B.av.to_numpy(float) >= 3e6) & np.isfinite(B.atr.to_numpy(float) / c)
 
 
-def train():
+def train(kind: str = "ls"):
+    """kind 'ls' = 🧩LS (all 83 layer features + ATR/price/RSI baseline) · 'lsg' = 🧩LSG (G_FEATURES only)."""
     from numba import njit
     import lightgbm as lgb
     import hashlib
@@ -173,11 +201,20 @@ def train():
     ret = np.array([trail_ret(o, h, l, c, atrp, int(i), int(ends_of[i])) for i in rows]) * 100
     adj = ret - cm.reindex(pd.MultiIndex.from_arrays([D[rows], band[rows], np.searchsorted(qs, atrp[rows])])).to_numpy()
     _log("labels", len(rows))
-    F, vocab = build_features(B, rows)
-    feats = feature_list(F)
+    F, vocab = build_features(B, rows, extra=(kind == "lsg"))
+    feats = G_FEATURES if kind == "lsg" else [x for x in feature_list(F) if not x.startswith("g_")]
     keep = np.isfinite(adj); tr = np.flatnonzero(keep); tr = tr[np.random.default_rng(7).random(len(tr)) < 0.5]
     y = np.clip(adj, -30, 100)
     m = lgb.LGBMRegressor(**PARAMS); m.fit(F.iloc[tr][feats], y[tr])
+    if kind == "lsg":
+        m.booster_.save_model(G_MODEL)
+        meta = dict(trained_at=time.strftime("%Y-%m-%d %H:%M:%S"), train_window=list(TRAIN), n_train=int(len(tr)), features=feats,
+                    vocab={k: v for k, v in vocab.items() if k in feats}, params=PARAMS,
+                    model_sha256_16=hashlib.sha256(open(G_MODEL, "rb").read()).hexdigest()[:16],
+                    note="🧩LSG — user-picked display signals only. Trained 2021-10..2023-12 only.")
+        json.dump(meta, open(G_META, "w"), indent=1, ensure_ascii=False)
+        _log("saved LSG model", meta["model_sha256_16"], "features", len(feats))
+        return
     mb = lgb.LGBMRegressor(**PARAMS); mb.fit(F.iloc[tr][BASE], y[tr])
     m.booster_.save_model(MODEL); mb.booster_.save_model(BASE_MODEL)
     meta = dict(trained_at=time.strftime("%Y-%m-%d %H:%M:%S"), train_window=list(TRAIN), n_train=int(len(tr)), features=feats,
@@ -195,6 +232,24 @@ def predict_rows(B, rows):
     F, _ = build_features(B, rows, vocab=meta["vocab"])
     m = lgb.Booster(model_file=MODEL); mb = lgb.Booster(model_file=BASE_MODEL)
     return F, m.predict(F[meta["features"]]), mb.predict(F[meta["base_features"]])
+
+
+def predict_g(B, rows):
+    """🧩LSG prediction for `rows` (None when no LSG model has been trained)."""
+    import lightgbm as lgb
+    if not os.path.exists(G_MODEL):
+        return None
+    meta = json.load(open(G_META))
+    F, _ = build_features(B, rows, vocab=meta["vocab"], extra=True)
+    return lgb.Booster(model_file=G_MODEL).predict(F[meta["features"]])
+
+
+def _add_g(out, B, rows):
+    g = predict_g(B, rows)
+    if g is not None:
+        out["lsg"] = np.round(g, 3)
+        out["lsg_pct"] = (out.groupby("date").lsg.rank(pct=True) * 100).round(0).astype(int)
+    return out
 
 
 def layers_ready_through() -> str:
@@ -223,10 +278,11 @@ def score(sessions: int = 12):
     F, pred, predb = predict_rows(B, rows)
     out = pd.DataFrame({"ticker": B.ticker.to_numpy()[rows], "date": D[rows], "ls": np.round(pred, 3), "ls_base": np.round(predb, 3)})
     out["ls_pct"] = (out.groupby("date").ls.rank(pct=True) * 100).round(0).astype(int)
+    out = _add_g(out, B, rows)
     tmp = OUT + ".tmp"; out.to_parquet(tmp, index=False); os.replace(tmp, OUT)
     if os.path.exists(HIST):   # upsert the scored sessions into the Superchart history (bars here are out-of-sample)
         Hh = pd.read_parquet(HIST); Hh = Hh[~Hh.date.isin(last)]
-        _write_hist(pd.concat([Hh, out.assign(ins=False)[Hh.columns]], ignore_index=True))
+        _write_hist(pd.concat([Hh, out.assign(ins=False)[[c for c in Hh.columns if c in out.columns or c == "ins"]]], ignore_index=True))
     json.dump(dict(as_of=str(max(last)), sessions=len(last), rows=int(len(out)), built_at=time.strftime("%Y-%m-%d %H:%M:%S"),
                    model_sha256_16=json.load(open(META))["model_sha256_16"]), open(OUT.replace(".parquet", ".meta.json"), "w"), indent=1)
     _log(f"scored {len(out)} rows · {len(last)} sessions · as_of {max(last)} → {OUT}")
@@ -247,22 +303,26 @@ def history():
     F, pred, predb = predict_rows(B, rows)
     out = pd.DataFrame({"ticker": tk[rows], "date": D[rows], "ls": np.round(pred, 3), "ls_base": np.round(predb, 3)})
     out["ls_pct"] = (out.groupby("date").ls.rank(pct=True) * 100).round(0).astype(int)
+    out = _add_g(out, B, rows)
     out["ins"] = D[hz][rows] <= TRAIN[1]
     _write_hist(out)
     _log(f"history {len(out)} rows · {out.date.nunique()} sessions · in-sample-eligible {int(out.ins.sum())} → {HIST}")
 
 
 def attach_bars(result, ticker: str):
-    """Set ls / ls_pct / ls_ins on each bar dict (Superchart 🧩LS row). Never raises."""
+    """Set ls / ls_pct / ls_ins (+ lsg / lsg_pct when the LSG model exists) on each bar dict (Superchart 🧩LS / 🧩LSG rows). Never raises."""
     try:
         if not os.path.exists(HIST):
             return result
-        Z = pd.read_parquet(HIST, columns=["date", "ls", "ls_pct", "ins"], filters=[("ticker", "==", ticker.upper())])
-        m = {d: (float(a), int(p), bool(i)) for d, a, p, i in zip(Z.date, Z.ls, Z.ls_pct, Z.ins)}
+        Z = pd.read_parquet(HIST, filters=[("ticker", "==", ticker.upper())])
+        g = "lsg" in Z.columns
+        m = {r.date: r for r in Z.itertuples(index=False)}
         for bar in result:
-            f = m.get(str(bar.get("date"))[:10])
-            if f:
-                bar["ls"], bar["ls_pct"], bar["ls_ins"] = f
+            r = m.get(str(bar.get("date"))[:10])
+            if r is not None:
+                bar["ls"], bar["ls_pct"], bar["ls_ins"] = float(r.ls), int(r.ls_pct), bool(r.ins)
+                if g and r.lsg == r.lsg:
+                    bar["lsg"], bar["lsg_pct"] = float(r.lsg), int(r.lsg_pct)
     except Exception:
         pass
     return result
@@ -285,4 +345,8 @@ def latest_map(ttl: int = 900) -> dict:
 
 
 if __name__ == "__main__":
-    {"train": train, "score": score, "history": history}[sys.argv[1] if len(sys.argv) > 1 else "score"]()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "score"
+    if cmd == "train-g":
+        train("lsg")
+    else:
+        {"train": train, "score": score, "history": history}[cmd]()
