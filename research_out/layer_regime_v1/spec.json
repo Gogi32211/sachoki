@@ -1,0 +1,22 @@
+{
+  "name": "LAYER_REGIME_V1",
+  "sealed": "2026-10-23",
+  "question": "User ('ki'): LS_LAYER_MONTHS showed layer 'camps' moving in anti-phase in 2026 (physics ↔ ATR/price/RSI monthly ρ −0.65; ATR~VOL7 +0.94; UDN★V~OVD +0.81; T/Z/L ↔ L-VX −0.78; 7 months only). Is the divergence persistent, and does the recently-winning camp keep winning?",
+  "models": "each LS layer ALONE (ATR/price/RSI, physics, VOL7, UDN★V, L-VX, OVD, T/Z/L) + ALL 83 features; backend/layer_score.py build_features + PARAMS, 50% sample seed 7; trained on liquid bars 2021-10-01.. whose 60-bar horizon closes by 2023-12-31; scored OOS 2024-01-01 .. 2026-07-20 (31 months).",
+  "outcomes": {
+    "book": "ATR-matched adj book exit (open[t+1]+15bp, 15% stop, trail clip(12xATR%,15,60), 60 bars); control every-40th random-phase, date x band x ATR quintile",
+    "r10": "ATR-matched adj 10-bar return: close[t+10]*(1-15bp) / (open[t+1]*(1+15bp)) - 1, same control scheme (used ONLY for the regime read; matured at close t+10)"
+  },
+  "daily_spread": "per date and model: mean outcome of the top prediction 20% minus bottom 20%",
+  "A_descriptive": "monthly spread table (31 months x 8 models); correlation of monthly spreads between layers (all, and per year 2024/2025/2026); physics~ATR sign per year.",
+  "regime_read": "R_L(i) = mean daily r10-spread of model L over sessions i-29 .. i-10 (20 sessions, all matured before the decision at the close of i)",
+  "tests": {
+    "B1": "mean over days i of sign(R_phys(i) - R_atr(i)) x (book_spread_phys(i) - book_spread_atr(i)) > 0",
+    "B2": "mean over days of book_spread(L*(i)) - book_spread_ALL(i) > 0, L*(i) = argmax over {physics, ATR/price/RSI, ALL} of R_L(i)"
+  },
+  "k": 2,
+  "alpha": "two-sided 0.05/2; CI = moving-block bootstrap of days (block 20 sessions, 2000 reps) — more conservative than plain day-clustering because daily spreads with 60-bar outcomes are serially correlated",
+  "pass": "each: mean > 0, CI excludes 0, and > 0 in >= 2 of 3 years (2024, 2025, 2026)",
+  "expectation": "A: physics~ATR negative but not every year. B1: weak positive. B2: likely NULL (factor momentum lags turns).",
+  "builds": "none by default; PASS → discuss a regime-aware LS with a new forward seal (user decides); NULL → divergence stays descriptive, LS unchanged."
+}
