@@ -219,6 +219,11 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
       # could not fire on any newer bar. ~2 s. Search-exposed candidate, display only (mt5_build.py docstring).
       echo "──── MT5+ store  ($(date '+%T')) ────"
       nice -n 10 .venv/bin/python mt5_build.py || { echo "  ⚠ MT5 store failed"; DEGRADED=1; }
+      # 🕐 H1B source (2026-10-23 audit): backend/onehour_capit.json — 1H VX-climax → R2X reclaim days. Its original
+      # builder was never committed and the JSON was gone, so E_h1bottom / /api/h1-bottom-scan / the 🕐 badges were
+      # dead. ~3 s, atomic replace. Read by edge_replay._load_h1 (per frame build) and the three scans.
+      echo "──── 🕐 1H capit events  ($(date '+%T')) ────"
+      nice -n 10 .venv/bin/python h1_capit_build.py || { echo "  ⚠ 1H capit events failed"; DEGRADED=1; }
     else
       echo "  ⏭  skipping ▽△ BOTTOM-ANATOMY — anatomy_build reads studio_1h"
       SKIPPED="$SKIPPED anatomy"
