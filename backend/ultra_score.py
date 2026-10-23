@@ -312,7 +312,10 @@ _REGIME_BONUS = {
     # 260523 — Wyckoff phase regime bonuses
     "SPRING_CONFIRMED":  (12, "REGIME:SPRING"),
     "SOS_CONFIRMED":     ( 8, "REGIME:SOS"),
-    "ACC_TR_CONTEXT":    ( 4, "REGIME:ACC_TR"),
+    # 2026-10-23 (user: "da, ubери"): +4 → 0. Three sealed studies measured ACC_TR as a strong NEGATIVE, not a bonus —
+    # TZPKG_REVISIT_V1 previous-bar wyc_phase ACC_TR −9.32 [−10.4, −8.1] MINE / −13.94 [−15.5, −12.4] VERIFY, 6/6 years
+    # (an AVOID rule), PHYS_LINES_V1 and TZ_BOOSTERS_V1 the same sign. The regime stays recognised, it just adds nothing.
+    "ACC_TR_CONTEXT":    ( 0, ""),
 }
 
 _BEARISH_REGIMES = frozenset({"BEARISH_PHASE", "BEARISH_CONTEXT"})

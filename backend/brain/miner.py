@@ -182,6 +182,11 @@ def mine(apply: bool = False, months: int = 64, dv_floor: float = 3_000_000,
         existing = json.load(open(_MINED)) if os.path.exists(_MINED) else []
         by_id = {m["id"]: m for m in existing}
         for s in survivors:
+            # never re-promote a combo the user/brain RETIRED (2026-10-23: the four single-event combos of
+            # MINED_COMBO_AUDIT_V1 kept re-passing every Saturday because the gate counts trades, not days)
+            _prev = registry.get(s["id"])
+            if _prev and _prev.get("status") == "retired":
+                continue
             rec = {"id": s["id"], "display": s["display"], "base_col": s["base_col"],
                    "cond_col": s["cond"], "base": s["base"], "promoted": date,
                    "stats": {"median": s["median"], "lift": s["lift"], "win": s["stats"].get("win"),

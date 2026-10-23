@@ -10,13 +10,18 @@ the user's explicit yes — put the question in the notes and skip to the next i
   summed return; compute train/verify means and lift on day-clustered means (mean of per-day means).
   Done when a dry run `mine(apply=False)` rejects M_z1gcrown_key_level / M_z1gcrown_m15_zdom / M_z9hl_conf_anyfam /
   M_z1gt36_m15_zdom with the reason, and the code is committed.
-- [ ] **(ASK) Retire the four single-event M_* combos** from the registry (tier → retired, note "single event
-  2025-04, MINED_COMBO_AUDIT_V1"). Needs the user's yes; ask in the notes.
+- [x] 2026-10-23 — **Retire the four single-event M_* combos**: user said yes; status retired, tier null, note added;
+  miner.py now never re-promotes a retired id (done in the main session).
+- [ ] **⚖️ EVIDENCE on edge fires.** gate_evidence is report-only because BOTTOM_EVIDENCE_V1 measured new-low /
+  retest anchors, not edge fires. Write a 5-line plan in the notes (edge fires × ev_n bucket 0-1 / 2-3 / 4 / 5+, book
+  exit vs ATR-matched control, day-clustered CI, MINE / VERIFY) and WAIT for the user's yes before running it.
 - [ ] **revalidate() cannot flag decay.** brain/learn.py compares calendar-year medians 2025–2026 with history; 2025
   was strong, so 64 weekly runs all said "healthy". Change it to: trailing 12 months vs the edge's own full history,
   on day-clustered means, flag "weakened" when trailing < 40 % of history or < 0 with ≥ 20 distinct days.
   Done when `revalidate(apply=False)` runs and lists per-edge trailing vs history; committed.
-- [ ] **Registry is two months behind.** findings.json has nothing from September–October. Register as laws/nulls
+- [x] 2026-10-23 — registry catch-up done in the main session (161 → 309: 12 Edge-board setups, 136 sealed results;
+  report-only gate_evidence). Remaining part of the old item below is closed.
+- [ ] ~~**Registry is two months behind.**~~ findings.json has nothing from September–October. Register as laws/nulls
   (type law/null, action context, status live) the sealed results the Brain should know — read each report's verdict
   table, one finding per report, no new edges: BOTTOM_EVIDENCE_V1 (⚖️ veto at 0–1 axes), RANK_V1, AUDIT_ATR_V1,
   MASS_FIRE_DAY_V1 (timing not selection), MINED_COMBO_AUDIT_V1, LIQUIDITY_V1 (NULL), SECTOR_MASS_V1 (NULL),
