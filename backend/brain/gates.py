@@ -252,16 +252,18 @@ def _adx_trend(st):
 
 def _evidence(st):
     # ⚖️ BOTTOM_EVIDENCE_V1 (2026-10-13, sealed k=2, A PASS): the number of independent validated axes agreeing in
-    # t-2..t is a monotone bottom ladder (0 → 6 %, 5+ → 25 % real bottoms, ×1.26 candle-fixed, 5/5 years) and the
-    # book trade at N = 0 / 1 lost −15.9 / −6.2 pp vs its day (thin cells); N ≥ 5 ≈ an ordinary trade. Measured on
-    # new-low / retest anchors, not on every edge fire, so REPORT-ONLY here (no veto, no resize) until a sealed test on
-    # edge fires (routine backlog). The ⚖️ row / Ultra column show the same count.
+    # t-2..t is a monotone bottom ladder (0 → 6 %, 5+ → 25 % real bottoms) on new-low / retest anchors.
+    # EVIDENCE_EDGE_V1 (2026-10-23, sealed 061057fae1359d73, k=1, PASS) measured it on EDGE fires (book exit vs
+    # ATR-matched control, day-clustered): ev_n ≤ 1 (no axis besides the edge itself) −4.08 pp [−6.57, −1.49] in
+    # VERIFY 2024-26, −4.37 vs the rest, every year (−4.0 / −4.9 / −3.6), MINE −1.13 → VETO. It is rare (0.23 % of
+    # fires). Ladder on fires, VERIFY: 2-3 −0.02 · 4 +0.17 · 5+ +0.80 (Spearman 1.0) — descriptive, so 5+ stays
+    # report-only (no size bonus without its own sealed test).
     n = st["ev_n"]
     if n <= 1:
-        return False, 1.0, (f"⚠ ⚖️ EVIDENCE {n}/8 axes — the bottom ladder's weakest rung (book −15.9 / −6.2 pp at "
-                            "0 / 1 on new-low anchors) — REPORTED ONLY")
+        return True, 0.0, (f"⛔ ⚖️ EVIDENCE {n}/8 axes — no layer besides the edge agrees; such fires lost −4.1 pp vs "
+                           "control in 2024-26 (EVIDENCE_EDGE_V1)")
     if n >= 5:
-        return False, 1.0, f"✔ ⚖️ EVIDENCE {n}/8 axes — many independent layers agree (25 % real-bottom rate) — REPORTED ONLY"
+        return False, 1.0, f"✔ ⚖️ EVIDENCE {n}/8 axes — many layers agree (+0.8 pp vs control on fires, descriptive) — REPORTED ONLY"
     return False, 1.0, f"⚖️ EVIDENCE {n}/8 axes — middle of the ladder"
 
 
@@ -282,7 +284,7 @@ GATES: list[Gate] = [
     Gate("gate_sector_lag", "🥇 Leader-in-laggard", ("lead_in_lag",), _sector_lag),
     Gate("gate_macro_vix", "🌡️ Macro VIX-up", ("macro_vix_up",), _macro_vix),
     Gate("gate_adx_trend", "📐 ADX trend-up regime", ("adx_trend_up",), _adx_trend),
-    Gate("gate_evidence", "⚖️ Bottom evidence (axes agreeing)", ("ev_n",), _evidence),
+    Gate("gate_evidence", "⚖️ Evidence veto (≤ 1 axis)", ("ev_n",), _evidence),
 ]
 
 # Setups whose own definition REQUIRES range expansion — the compression gate measured

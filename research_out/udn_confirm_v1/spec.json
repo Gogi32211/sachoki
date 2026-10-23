@@ -1,0 +1,22 @@
+{
+ "study": "UDN_CONFIRM_V1",
+ "question": "Do the U1-U9 / DN1-DN9 EMA-cross marks confirm (U) or veto (DN) long entries on EDGE fires and on the ▽△ rev+RS bottom?",
+ "approved": "user 2026-10-23 ('orive' on the 5-line plan of 11:01Z)",
+ "universe": "one row per ticker-day (universe priority, no 'index'); liquid close>=8 and close*avg_vol_20d>=3e6; finite ATR; signal date 2021-10-04..2026-07-20 with >=61 future bars; Russell reconstitution day excluded",
+ "windows": {"MINE": ["2021-10-04", "2023-12-31"], "VERIFY": ["2024-01-01", "2026-07-20"]},
+ "fires": "EDGE = any Edge-board code from edge_replay._edges_from_group on the 60-month warm frame (ticker-day); ANAT = anatomy_signals v=='rev' AND rs",
+ "marks": "U present = u_sig non-empty in t-2..t; DN present = dn_sig non-empty in t-2..t (same ticker, consecutive rows)",
+ "exit": "book: entry open[t+1]+15bp, 15% stop, trail clip(12*ATR%,15,60), 60 bars, 15bp out",
+ "adjust": "adj = ret - mean of every-40th-bar random-phase controls on liquid rows in the same date x band(8-21/21-89/89+) x ATR% quintile; seed 20261023",
+ "tests": {
+  "A1": "EDGE with U vs EDGE without U: difference of adj means",
+  "A2": "EDGE, wait for first U in t+1..t+5 and enter open[q+1] vs immediate entry, paired on fires where U arrives: mean of adj(wait)-adj(now), each adj on its own signal date",
+  "A3": "as A2 on ANAT anchors",
+  "B1": "EDGE with DN vs EDGE without DN: difference of adj means"
+ },
+ "stats": "day-clustered bootstrap 2000; CI level 1-0.05/4 (98.75%)",
+ "pass": "per test: same sign in MINE and VERIFY; VERIFY CI excludes 0; same sign in >=2 of 3 VERIFY years (2024/2025/2026). Direction is reported, not assumed.",
+ "descriptive": "per code U1..U9 / DN1..DN9 and u_n / dn_n on all liquid bars: adj book return and ATR-matched 20-bar return (close[t+20]/open[t+1]); A1/B1 by price band; share of EDGE fires that see a U within 5 bars",
+ "expectation": "A1 ~0 or small +; A2/A3 negative (waiting costs); B1 small negative",
+ "k": 4
+}

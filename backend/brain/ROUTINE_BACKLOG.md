@@ -13,9 +13,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   M_z1gt36_m15_zdom with the reason, and the code is committed.
 - [x] 2026-10-23 — **Retire the four single-event M_* combos**: user said yes; status retired, tier null, note added;
   miner.py now never re-promotes a retired id (done in the main session).
-- [ ] **⚖️ EVIDENCE on edge fires.** gate_evidence is report-only because BOTTOM_EVIDENCE_V1 measured new-low /
-  retest anchors, not edge fires. Write a 5-line plan in the notes (edge fires × ev_n bucket 0-1 / 2-3 / 4 / 5+, book
-  exit vs ATR-matched control, day-clustered CI, MINE / VERIFY) and WAIT for the user's yes before running it.
+- [x] 2026-10-23 — **⚖️ EVIDENCE on edge fires** run in the main session (user yes): EVIDENCE_EDGE_V1 PASS (ev_n ≤ 1
+  −4.37 pp vs rest, VERIFY, every year; 0.23 % of fires) → gate_evidence now VETOES at ev_n ≤ 1; 5+ stays report-only.
+  research_out/EVIDENCE_EDGE_V1.md.
 - [ ] **revalidate() cannot flag decay.** brain/learn.py compares calendar-year medians 2025–2026 with history; 2025
   was strong, so 64 weekly runs all said "healthy". Change it to: trailing 12 months vs the edge's own full history,
   on day-clustered means, flag "weakened" when trailing < 40 % of history or < 0 with ≥ 20 distinct days.

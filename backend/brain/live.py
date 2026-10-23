@@ -206,7 +206,7 @@ def _bar_states(tickers: list[str]) -> dict:
     except Exception:
         pass
     # ⚖️ BOTTOM_EVIDENCE axis count on the signal bar (2026-10-23, from data/evidence.parquet, nightly store):
-    # report-only gate_evidence. Tickers without a row on the latest bar stay unset → the gate abstains.
+    # gate_evidence (veto at ev_n ≤ 1 since EVIDENCE_EDGE_V1). Tickers without a row on the latest bar stay unset → the gate abstains.
     try:
         import os as _os
         import pandas as _pd

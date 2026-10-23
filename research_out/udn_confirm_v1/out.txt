@@ -1,0 +1,92 @@
+[    3s] book ready 5520714 rows, 2564918 eligible, 64163 controls
+[  107s] edge frame 5243 tickers, as_of 2026-10-22
+[  117s] edge fire-days 717006
+[  118s] EDGE fires 612315 · ANAT anchors 172677
+[  122s] tests done
+
+## A1  verdict {'PASS': False, 'direction': '+', 'mine_same_sign': False, 'verify_ci_excludes_0': True, 'years_same_sign': 2}
+   MINE: {'diff_ci': [-0.273, -0.521, -0.033], 'with_': [0.161, -0.123, 0.432], 'without': [0.434, 0.172, 0.689], 'n_with': 55974, 'n_without': 218618}
+   VERIFY: {'diff_ci': [0.399, 0.031, 0.735], 'with_': [0.587, 0.228, 0.907], 'without': [0.188, -0.094, 0.456], 'n_with': 80064, 'n_without': 257659}
+   VERIFY_years: {'2024': -0.056, '2025': 0.501, '2026': 0.939}
+   VERIFY_bands: {'$8-21': [0.947, 0.308, 1.663], '$21-89': [0.377, 0.012, 0.759], '$89+': [0.16, -0.219, 0.535]}
+
+## A2  verdict {'PASS': True, 'direction': '−', 'mine_same_sign': True, 'verify_ci_excludes_0': True, 'years_same_sign': 3}
+   share_u_within_5: 0.323
+   MINE: {'paired_ci': [-1.67, -1.945, -1.391], 'wait': [0.196, 0.007, 0.38], 'now_same': [1.863, 1.594, 2.126], 'now_no_u': [-0.283, -0.549, -0.039], 'n': 84799}
+   VERIFY: {'paired_ci': [-1.555, -1.928, -1.144], 'wait': [0.566, 0.322, 0.813], 'now_same': [2.163, 1.852, 2.47], 'now_no_u': [-0.666, -0.937, -0.392], 'n': 113174}
+   VERIFY_years: {'2024': -1.695, '2025': -1.313, '2026': -1.743}
+
+## A3  verdict {'PASS': True, 'direction': '−', 'mine_same_sign': True, 'verify_ci_excludes_0': True, 'years_same_sign': 3}
+   share_u_within_5: 0.49
+   MINE: {'paired_ci': [-1.258, -1.608, -0.914], 'wait': [-0.009, -0.305, 0.288], 'now_same': [1.256, 0.863, 1.654], 'now_no_u': [-0.398, -0.727, -0.069], 'n': 42461}
+   VERIFY: {'paired_ci': [-0.916, -1.44, -0.394], 'wait': [1.322, 0.953, 1.705], 'now_same': [2.223, 1.754, 2.711], 'now_no_u': [-0.043, -0.413, 0.322], 'n': 42070}
+   VERIFY_years: {'2024': -0.996, '2025': -0.868, '2026': -0.896}
+
+## B1  verdict {'PASS': False, 'direction': '+', 'mine_same_sign': False, 'verify_ci_excludes_0': False, 'years_same_sign': 3}
+   MINE: {'diff_ci': [-0.085, -0.341, 0.175], 'with_': [0.312, 0.013, 0.6], 'without': [0.398, 0.15, 0.632], 'n_with': 61580, 'n_without': 213012}
+   VERIFY: {'diff_ci': [0.325, -0.028, 0.667], 'with_': [0.526, 0.215, 0.854], 'without': [0.201, -0.073, 0.471], 'n_with': 84299, 'n_without': 253424}
+   VERIFY_years: {'2024': 0.079, '2025': 0.396, '2026': 0.633}
+   VERIFY_bands: {'$8-21': [0.4, -0.344, 1.125], '$21-89': [0.429, 0.094, 0.762], '$89+': [0.143, -0.24, 0.519]}
+
+## codes (book_adj / a20 by window)
+   u   U1|MINE      n   17239  book -0.12  a20 +0.17
+   u   U1|VER       n   15124  book -0.73  a20 -0.47
+   u   U2|MINE      n   18456  book -0.17  a20 -0.05
+   u   U2|VER       n   15180  book -0.59  a20 -0.57
+   u   U3|MINE      n   26919  book -0.21  a20 -0.11
+   u   U3|VER       n   28072  book -0.04  a20 -0.18
+   u   U4|MINE      n   10543  book -0.33  a20 -0.20
+   u   U4|VER       n   20043  book +0.15  a20 +0.30
+   u   U5|MINE      n    8787  book +0.14  a20 +0.03
+   u   U5|VER       n   15931  book +0.99  a20 +0.35
+   u   U6|MINE      n   10662  book -0.14  a20 -0.10
+   u   U6|VER       n   14170  book +0.10  a20 +0.06
+   u   U7|MINE      n     689  book +1.24  a20 +0.90
+   u   U7|VER       n    1193  book +2.13  a20 +0.56
+   u   U8|MINE      n    2236  book +1.20  a20 +0.43
+   u   U8|VER       n    3640  book +1.13  a20 +0.66
+   u   U9|MINE      n    8388  book -0.01  a20 +0.07
+   u   U9|VER       n   13778  book +1.55  a20 +0.74
+   dn  DN1|MINE     n   13090  book +0.12  a20 +0.29
+   dn  DN1|VER      n   24266  book +0.55  a20 +0.23
+   dn  DN2|MINE     n   13633  book +0.37  a20 +0.24
+   dn  DN2|VER      n   23706  book +0.93  a20 +0.40
+   dn  DN3|MINE     n   24797  book +0.11  a20 +0.12
+   dn  DN3|VER      n   35421  book +0.50  a20 +0.30
+   dn  DN4|MINE     n   14750  book +0.40  a20 +0.37
+   dn  DN4|VER      n   13174  book -0.41  a20 -0.44
+   dn  DN5|MINE     n   11964  book -0.00  a20 +0.24
+   dn  DN5|VER      n   10637  book -0.54  a20 -0.72
+   dn  DN6|MINE     n   10650  book -0.03  a20 +0.05
+   dn  DN6|VER      n   12373  book +0.06  a20 -0.33
+   dn  DN7|MINE     n     934  book +0.25  a20 -0.34
+   dn  DN7|VER      n    1026  book -0.51  a20 +0.04
+   dn  DN8|MINE     n    2743  book -0.78  a20 -0.58
+   dn  DN8|VER      n    2634  book -0.32  a20 -0.17
+   dn  DN9|MINE     n    9501  book -0.56  a20 -0.46
+   dn  DN9|VER      n   10555  book -0.20  a20 -0.10
+   un  0|MINE       n 1021370  book +0.11  a20 +0.00
+   un  0|VER        n 1312498  book +0.10  a20 -0.00
+   un  1|MINE       n   37147  book -0.06  a20 -0.04
+   un  1|VER        n   42026  book +0.43  a20 +0.08
+   un  2|MINE       n   45927  book -0.10  a20 -0.00
+   un  2|VER        n   57879  book +0.03  a20 -0.01
+   un  3|MINE       n   13797  book -0.29  a20 -0.06
+   un  3|VER        n   17821  book +0.28  a20 +0.04
+   un  4|MINE       n    5827  book +0.12  a20 +0.20
+   un  4|VER        n    7254  book +0.49  a20 +0.23
+   un  5|MINE       n    1221  book -0.84  a20 -0.29
+   un  5|VER        n    2151  book -0.59  a20 -0.16
+   dnn 0|MINE       n 1023227  book +0.09  a20 -0.01
+   dnn 0|VER        n 1305837  book +0.10  a20 -0.01
+   dnn 1|MINE       n   33946  book -0.00  a20 +0.12
+   dnn 1|VER        n   45375  book +0.29  a20 +0.07
+   dnn 2|MINE       n   45985  book +0.16  a20 +0.17
+   dnn 2|VER        n   60041  book +0.20  a20 +0.04
+   dnn 3|MINE       n   14225  book +0.19  a20 +0.01
+   dnn 3|VER        n   18536  book +0.57  a20 +0.14
+   dnn 4|MINE       n    6361  book -0.10  a20 +0.14
+   dnn 4|VER        n    7450  book +0.48  a20 -0.04
+   dnn 5|MINE       n    1545  book -0.98  a20 -0.10
+   dnn 5|VER        n    2390  book +0.12  a20 -0.46
+EXIT 0

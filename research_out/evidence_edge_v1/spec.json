@@ -1,0 +1,13 @@
+{
+ "study": "EVIDENCE_EDGE_V1",
+ "question": "On EDGE fires, does the ⚖️ evidence count ev_n separate outcomes — is ev_n<=1 (no axis besides the edge itself) a veto?",
+ "approved": "user 2026-10-23 ('orive'); plan = ROUTINE_BACKLOG item 'EVIDENCE on edge fires'",
+ "universe": "same rows, fires, exit, control and windows as UDN_CONFIRM_V1 (shared code research_out/udn_confirm_v1/common.py)",
+ "ev_n": "data/evidence.parquet ev_n (0..8, axes in t-2..t, includes E so >=1 on every EDGE fire); buckets 0-1 / 2-3 / 4 / 5+",
+ "primary": "VETO = adj mean(ev_n<=1) - adj mean(ev_n>=2) on EDGE fires",
+ "stats": "day-clustered bootstrap 2000, 95% CI",
+ "pass": "VETO VERIFY CI < 0; MINE point < 0; negative in >=2 of 3 VERIFY years",
+ "descriptive": "adj mean and CI per bucket per window (ladder, Spearman of bucket means); per price band; per family for the 10 largest families; axis-present vs absent on fires",
+ "caveat": "the C (CONF) axis uses conf_score whose weights may have been fit on data overlapping VERIFY",
+ "k": 1
+}
