@@ -12,6 +12,9 @@ import { withRowSeq, ROW_ORDER, ROW_SHORT, ROW_LIFT, ROW_LIFT_OLD, PAIR_LIFT, PA
 import { withTopPairs, TOP_SINGLES, TOP_PAIRS } from '../lib/topPairs'
 import { V4_WEIGHTS } from '../lib/v4Weights'
 
+// 🧩 LS display switch (2026-10-23, user: hide LS everywhere, keep only 🧩LSG). Scoring + forward test continue.
+const SHOW_LS = false
+
 const TF_OPTIONS = ['1w', '1d', '4h', '1h', '30m', '15m']
 const CELL_W  = 64   // px per bar column
 const HDR_W   = 46   // px for the sticky label column
@@ -3344,8 +3347,9 @@ export default function SuperchartPanel({
                   add('v4', 'V4', (tf === '1d' && ROWS.filter(r => r.key === 'v4').map(row => <ChipRow key={row.key} row={row} bars={barsV4} />)))
                   /* V5 — TC score directly under V4 (user, 2026-10-22): +5 per bullish, −5 per bearish 📶 TC / 📶 TC·W token. 1d only. */
                   add('v5', 'V5', (tf === '1d' && ROWS.filter(r => r.key === 'v5').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
-                  /* 🧩 LS — combined layer-score percentile, directly under V5 (user, 2026-10-23). 1d only. */
-                  add('ls', '🧩LS', (tf === '1d' && ROWS.filter(r => r.key === 'ls').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  /* 🧩 LS — HIDDEN 2026-10-23 (user: "LS daahaide yvelgan marto LSG datove"). The row definition, the
+                     backend scoring and its forward seal (LAYER_SCORE_FWD_V2) stay; set SHOW_LS = true to bring it back. */
+                  add('ls', '🧩LS', (SHOW_LS && tf === '1d' && ROWS.filter(r => r.key === 'ls').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   /* 🧩 LSG — the user's own picked-signal score, directly under LS (user, 2026-10-23). 1d only. */
                   add('lsg', '🧩LSG', (tf === '1d' && ROWS.filter(r => r.key === 'lsg').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('turn', 'TURN·58', (tf === '1d' && ROWS.filter(r => r.key === 'turn').map(row => <ChipRow key={row.key} row={row} bars={barsTurn} />)))
