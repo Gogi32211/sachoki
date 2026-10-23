@@ -31,5 +31,5 @@ the user's explicit yes — put the question in the notes and skip to the next i
   validated edge was measured on the book exit (15 % stop, trail clip(12×ATR%, 15 %, 60 %), 60 bars;
   law_exit_geometry). Make auto_close use the ATR trail for new positions (keep open positions on their own rule),
   dry-run auto_close(apply=False), commit, note it.
-- [ ] **(ASK) Paper loop timing.** auto-take runs at 17:30 Tbilisi (US open) on the previous day's fires; confirm
-  with the user whether pullback orders should expire after 3 sessions (current code) or 5.
+- [x] 2026-10-23 — **Paper loop timing** answered: pullback orders expire after **5** sessions (user: "modi 5 iyos").
+  The code already had it (brain/pending.py EXPIRE_BARS = 5, live.py expire_bars 5); the "3 sessions" in this item was wrong.
