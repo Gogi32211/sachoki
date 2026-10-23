@@ -1,0 +1,27 @@
+{
+  "name": "LSG_FWD_V1",
+  "sealed": "2026-10-23",
+  "type": "FORWARD — prospective; the model never saw a label after 2023-12-31",
+  "question": "User ('ki'): seal 🧩LSG — one model over the user-picked display signals: ATR rank · log price · RSI · UDN★V ★/★★/★★★/○○○ · VOL7 M·σ level, Σ+/MR+/=, ▲▼◆ · L34VX/L46VX · OVD OB·30/60, RC·30/60, NM? · physics transitions prev→today on R·regime, E, K, M, S + AD-FRESH ★ + gG1-3 + UTAD/SPRING · full T/Z/L (42 features).",
+  "selection_caveat": "The signal list and the ATR/price/RSI addition were chosen AFTER seeing 2024-26 OOS (+0.90 → +1.72), so that figure is selection-inflated. Only this forward read is clean.",
+  "model": {
+    "full": "layer_score_g_model.txt (sha256[:16] e01b66c8b6ad1ed4) — LightGBM over G_FEATURES from frozen_layer_score.build_features(extra=True) (sha256[:16] 00399b20a26a193e) with the vocabularies in layer_score_g_model.meta.json",
+    "baseline": "layer_score_baseline.txt (sha256[:16] a9aa68f75f5dc79c) — the LS V2 baseline: atr_r (per-date rank), log close, RSI14, same 2021-23 window",
+    "training": "liquid bars 2021-10-01.. whose 60-bar horizon closes on or before 2023-12-31; label = ATR-matched adj book-exit return clipped [-30, 100]; 50 % sample seed 7. FROZEN."
+  },
+  "data": "1D bars (universe<>'index', priority dedup) and the vol7/lbal/lvx/ovdmap parquets as they stand at read time. Liquid: close >= 8 and close*avg_vol_20d >= 3M at t.",
+  "window": {
+    "events": "every liquid bar dated 2026-07-21 .. 2026-12-31",
+    "read_not_before": "2027-04-01",
+    "reads": "ONCE; run_forward.py refuses before the date and writes READ_LEDGER.json; --census any time (counts and coverage, no outcomes)."
+  },
+  "outcome": "long book exit from t: entry open[t+1]+15bp, 15% stop, trail clip(12 x ATR%, 15%, 60%), 60 bars, exit-15bp.",
+  "control": "random-phase every-40th liquid bar per ticker inside the window; strata date x band ($8-21 / $21-89 / $89+) x ATR% quintile; adj = ret - control stratum mean",
+  "test": {"A": "Δ = spread(LSG) − spread(baseline); spread = pooled mean adj of the per-date top prediction quintile − bottom quintile"},
+  "k": 1,
+  "alpha": "two-sided 0.05; CI = day-clustered bootstrap (2000) of Δ",
+  "pass": "Δ > 0 with CI excluding 0",
+  "descriptive": "spread(LSG), spread(baseline) with CI; quintile ladder (incl. bottom quintile vs control — the part that carried OOS); per-band and per-month Δ; lsg_pct decile ladder.",
+  "expectation": "Δ ≈ 0 .. +1 pp (2024-26 selection-inflated; 2026 Jan-Jul LSG +0.21 total); NULL is a real possibility. One ~5-month regime.",
+  "builds": "🧩LSG row already displayed; PASS → keep; NULL → the user decides whether to hide or label it. No retraining before the read."
+}
