@@ -14,6 +14,9 @@ import { V4_WEIGHTS } from '../lib/v4Weights'
 
 // 🧩 LS display switch (2026-10-23, user: hide LS everywhere, keep only 🧩LSG). Scoring + forward test continue.
 const SHOW_LS = false
+// SCORE · ULTRA · v2 · V3 rows and their CSV columns REMOVED 2026-10-23 (user). Values are still on the bars; true restores the rows.
+const SHOW_OLD_SCORES = false
+const OLD_SCORE_CSV_COLS = new Set(['turbo_score', 'ultra_score', 'ultra_score_band', 'prebreak_v2', 'prebreak_v3'])
 
 const TF_OPTIONS = ['1w', '1d', '4h', '1h', '30m', '15m']
 const CELL_W  = 64   // px per bar column
@@ -2797,7 +2800,9 @@ export default function SuperchartPanel({
       setCsvBusy(false)
       return
     }
-    const csv = [headers, ...rows]
+    // drop the removed score columns by NAME after the count check, so header and cells stay aligned
+    const keep = headers.map(h => SHOW_OLD_SCORES || !OLD_SCORE_CSV_COLS.has(h))
+    const csv = [headers, ...rows].map(r => r.filter((_, j) => keep[j]))
       .map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
       .join('\n')
     const blob = new Blob([csv], { type: 'text/csv' })
@@ -3374,8 +3379,8 @@ export default function SuperchartPanel({
                   add('top58', 'TOP·58', (tf === '1d' && ROWS.filter(r => r.key === 'top58').map(row => <ChipRow key={row.key} row={row} bars={barsTop58} />)))
                   /* 🏅 RANK_V1 — percentile of that day's edge fires (sealed A table), above SCORE (user, 2026-09-07). 1d only. */
                   add('rank', '🏅 RANK', (tf === '1d' && ROWS.filter(r => r.key === 'rank').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
-                  add('score', 'SCORE', (ROWS.filter(r => r.key === 'score').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
-                  add('ultra_score', 'ULTRA', (
+                  add('score', 'SCORE', SHOW_OLD_SCORES && (ROWS.filter(r => r.key === 'score').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('ultra_score', 'ULTRA', SHOW_OLD_SCORES && (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -3520,7 +3525,7 @@ export default function SuperchartPanel({
                   })}
                 </tr>
                   ))
-                  add('v2', 'v2', (
+                  add('v2', 'v2', SHOW_OLD_SCORES && (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                  text-right border-r border-white/[0.08] font-mono"
@@ -3554,7 +3559,7 @@ export default function SuperchartPanel({
                   })}
                 </tr>
                   ))
-                  add('prebreak_v3', 'V3', (ROWS.filter(r => r.key === 'prebreak_v3').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('prebreak_v3', 'V3', SHOW_OLD_SCORES && (ROWS.filter(r => r.key === 'prebreak_v3').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('rtb', 'rtb', (
                                 <tr className="border-t border-white/[0.06]">
                   <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1

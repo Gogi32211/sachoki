@@ -36,6 +36,8 @@ _PROGRESS_FILE = "/tmp/bulk_export_progress.json"
 _PREUP_SET = {"P2", "P3", "P50", "P89"}
 
 # ── Column spec — mirrors SuperchartPanel.jsx exportCsv() exactly ─────────────
+REMOVED_COLS = {"turbo_score"}   # 2026-10-23 (user): Score / ULTRA / V2 / V3 out of every CSV — only turbo_score is in this file
+
 HEADERS = [
     'ticker',
     'date','open','high','low','close','volume','vol_bucket','turbo_score',
@@ -495,7 +497,7 @@ def main():
     tickers = get_universe_tickers(universe)
     total   = len(tickers)
     print(f"Found {total} tickers → {out_path}")
-    print(f"Column count: {len(HEADERS)}")
+    print(f"Column count: {len(HEADERS) - len(REMOVED_COLS)}")
 
     errors    = []
     t0        = time.time()
@@ -505,7 +507,10 @@ def main():
 
     with open(out_path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh)
-        writer.writerow(HEADERS)
+        # Score / ULTRA / V2 / V3 removed from the exports 2026-10-23 (user); bar_to_row keeps its full layout
+        # (the count check in tests pins it) and the dropped columns are filtered here by NAME.
+        _keep = [h not in REMOVED_COLS for h in HEADERS]
+        writer.writerow([h for h, k in zip(HEADERS, _keep) if k])
 
         for idx, ticker in enumerate(tickers, 1):
             try:
@@ -517,7 +522,7 @@ def main():
 
                 for b in bars_data:
                     row = bar_to_row(ticker, b)
-                    writer.writerow(row)
+                    writer.writerow([v for v, k in zip(row, _keep) if k])
                     row_count += 1
 
             except Exception as e:
@@ -553,7 +558,7 @@ def main():
     _save_progress(total, total, "DONE", errors, out_path, t0)
     print(f"\n✅ Done in {elapsed:.0f}s")
     print(f"   CSV:     {out_path}  ({sz:.1f} MB)")
-    print(f"   Rows:    {row_count:,}  |  Cols: {len(HEADERS)}")
+    print(f"   Rows:    {row_count:,}  |  Cols: {len(HEADERS) - len(REMOVED_COLS)}")
     print(f"   Tickers: {total - len(errors)} OK  |  {len(errors)} errors")
     if errors:
         print("   First errors:", errors[:5])

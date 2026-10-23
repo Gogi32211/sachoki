@@ -45,6 +45,9 @@ function AnatScanCell({ ticker }) {
 
 // 🧩 LS Ultra column HIDDEN 2026-10-23 (user: "LS daahaide yvelgan marto LSG datove"); set true to restore.
 const SHOW_LS = false
+// Score · ULTRA · V2 · V3 columns REMOVED 2026-10-23 (user: "ultra screeneridan da superchartidan aseve csv failidan minda
+// amiRo saertod es monacemebi"). The values are still computed (sorting / BUY mode / filters read them); set true to restore.
+const SHOW_OLD_SCORES = false
 
 // ── 🧩 LS cell — combined layer-score percentile (backend/layer_score.py), carried in the ▽△ map.
 function LsScanCell({ ticker }) {
@@ -461,7 +464,7 @@ function ExpandedRow({ r, colSpan }) {
               {r.turbo_score != null && (
                 <div>Turbo: <span className={scoreColor(r.turbo_score)}>{fmt(r.turbo_score, 1)}</span></div>
               )}
-              {r.ultra_score != null && (
+              {SHOW_OLD_SCORES && r.ultra_score != null && (
                 <div>Ultra: <span className={ultraScoreCls(r.ultra_score)}>{r.ultra_score}</span>
                   {' '}<span className="text-md-on-surface-var/60 text-[9px]">
                     {r.ultra_score_band_v2 || ultraBandV2Label(r.ultra_score, r.ultra_score_band) || ''}
@@ -620,7 +623,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) + 1 + 1 + 1 + 1 + 1  // ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
+  const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) - (SHOW_OLD_SCORES ? 0 : (variant === 'ultra' ? 4 : 3)) + 1 + 1 + 1 + 1 + 1  // ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const SortTh = ({ col, children, cls = '' }) => (
@@ -649,9 +652,9 @@ export default function ScannerDataGrid({
             {/* Ticker */}
             <SortTh col="ticker" cls="sticky left-[52px] z-20 bg-md-surface-con min-w-[72px] max-w-[100px]">Ticker</SortTh>
             {/* Score */}
-            <SortTh col="turbo_score" cls="text-right min-w-[50px]">Score</SortTh>
+            {SHOW_OLD_SCORES && <SortTh col="turbo_score" cls="text-right min-w-[50px]">Score</SortTh>}
             {/* ULTRA Score — only in ultra variant */}
-            {variant === 'ultra' && (
+            {SHOW_OLD_SCORES && variant === 'ultra' && (
               <SortTh col="ultra_score" cls="text-right min-w-[50px]" title="ULTRA Score — independent confluence ranking">ULTRA</SortTh>
             )}
             {/* UV3 — ULTRA Score v3, the reweighted ranker (NOT the PreBreakout V3 column) */}
@@ -689,9 +692,9 @@ export default function ScannerDataGrid({
             {/* BETA */}
             <SortTh col="beta_score" cls="text-center min-w-[60px]" title="BETA Score — non-linear quality rank">BETA</SortTh>
             {/* V2 — PreBreakout v2 (data-derived, OOS-validated) */}
-            <SortTh col="prebreak_v2" cls="text-center min-w-[52px]" title="PreBreakout v2 — data-derived, OOS-validated breakout-probability. BUY=sweet spot, HOT=overbought/lottery, WATCH=avoid">V2</SortTh>
+            {SHOW_OLD_SCORES && <SortTh col="prebreak_v2" cls="text-center min-w-[52px]" title="PreBreakout v2 — data-derived, OOS-validated breakout-probability. BUY=sweet spot, HOT=overbought/lottery, WATCH=avoid">V2</SortTh>}
             {/* V3 — simple additive pre-breakout cluster (0..50, heuristic) */}
-            <SortTh col="prebreak_v3" cls="text-center min-w-[44px]" title="PreBreakout v3 — additive signal cluster 0..50 (FLY/ULT/ABS+BC/SVS/CONSO/PhaseD/WICK/LOAD/SQ). Hover a value for the reasons. Heuristic, not OOS-validated.">V3</SortTh>
+            {SHOW_OLD_SCORES && <SortTh col="prebreak_v3" cls="text-center min-w-[44px]" title="PreBreakout v3 — additive signal cluster 0..50 (FLY/ULT/ABS+BC/SVS/CONSO/PhaseD/WICK/LOAD/SQ). Hover a value for the reasons. Heuristic, not OOS-validated.">V3</SortTh>}
             {/* RTB */}
             <SortTh col="rtb_total" cls="text-center min-w-[40px]">RTB</SortTh>
             {/* T/Z */}
@@ -824,7 +827,7 @@ export default function ScannerDataGrid({
                 </td>
 
                 {/* Score (BUY score when effectiveScoreCol='buy_score': V2+RSI+volB, two-sided veto) */}
-                <td className="px-2 py-1 text-right"
+                {SHOW_OLD_SCORES && <td className="px-2 py-1 text-right"
                   title={r.buy_tag === 'EXTENDED' ? 'RSI≥60 — overextended, worst forward zone (veto-capped)'
                        : r.buy_tag === 'KNIFE' ? 'RSI<28 — falling-knife zone (guard-capped)'
                        : `Score: ${sc}`}>
@@ -835,10 +838,10 @@ export default function ScannerDataGrid({
                       {r.buy_tag === 'EXTENDED' ? '🔴EXT' : '🔪KNIFE'}
                     </div>
                   )}
-                </td>
+                </td>}
 
                 {/* ULTRA Score */}
-                {variant === 'ultra' && (
+                {SHOW_OLD_SCORES && variant === 'ultra' && (
                   <td className="px-2 py-1 text-right"
                     title={r.ultra_score_reasons || (r.ultra_score != null ? `ULTRA ${r.ultra_score}` : '')}>
                     {r.ultra_score != null ? (
@@ -1059,7 +1062,7 @@ export default function ScannerDataGrid({
                 </td>
 
                 {/* V2 — PreBreakout v2 (same size as Score/ULTRA) */}
-                <td className="px-2 py-1 text-center"
+                {SHOW_OLD_SCORES && <td className="px-2 py-1 text-center"
                   title={r.prebreak_v2 != null ? `PreBreakout v2 = ${r.prebreak_v2} (≈breakout probability) · ${r.prebreak_v2_band}` : 'No v2 data'}>
                   {r.prebreak_v2 != null ? (
                     <div className="leading-none">
@@ -1071,15 +1074,15 @@ export default function ScannerDataGrid({
                       )}
                     </div>
                   ) : <span className="text-gray-700">—</span>}
-                </td>
+                </td>}
 
                 {/* V3 — additive pre-breakout cluster (0..50) + reasons on hover */}
-                <td className="px-2 py-1 text-center"
+                {SHOW_OLD_SCORES && <td className="px-2 py-1 text-center"
                   title={r.prebreak_v3 ? `PreBreakout v3 = ${r.prebreak_v3}/50 · ${r.prebreak_v3_reasons || ''}` : 'No v3 signals'}>
                   {r.prebreak_v3 ? (
                     <span className={`font-mono text-xs font-semibold ${zoneCls(r.prebreak_v3, ZONES.v3)}`}>{r.prebreak_v3}</span>
                   ) : <span className="text-gray-700">—</span>}
-                </td>
+                </td>}
 
                 {/* RTB — now carries the Wyckoff-faithful phase (w2_state) with the event mark.
                     A=SC/AR · B=ST · C=SPRING (money, green) · D=SOS/LPS (markup/breakout, muted). */}

@@ -2753,7 +2753,9 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rare_is_currently_active', 'rare_current_pattern_completion',
     ]
 
-    const COLS = [...DISPLAY_FIELDS, ...CORE_FIELDS, ...RAW_TURBO_FIELDS, ...ULTRA_FIELDS]
+    // Score · ULTRA · V2 · V3 removed from the CSV 2026-10-23 (user) — together with the grid columns
+    const _REMOVED = /^(turbo_score(_n\d+)?|ultra_score(?!_v3)(_.*)?|prebreak_v2(_.*)?|prebreak_v3(_.*)?|prebreak_score)$/
+    const COLS = [...DISPLAY_FIELDS, ...CORE_FIELDS, ...RAW_TURBO_FIELDS, ...ULTRA_FIELDS].filter(c => !_REMOVED.test(c))
 
     const flatten = (r) => {
       const u = r.ultra_sources || {}
