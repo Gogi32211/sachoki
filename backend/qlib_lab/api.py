@@ -181,7 +181,9 @@ class ComboPnlDiscoverRequest(BaseModel):
 
 @router.post("/combo/discover-pnl")
 def combo_discover_pnl(req: ComboPnlDiscoverRequest, background_tasks: BackgroundTasks):
-    """Greedy beam search on realized P&L edge for a given horizon (H=1/3/5/10)."""
+    """Greedy beam search on realized P&L edge for a given horizon (H=1/3/5/10).
+    2026-10-23: disabled — it selects on OOS (see combo_lab/__init__.py). Use /combo/discover-v2."""
+    raise HTTPException(410, "the old greedy search selects on OOS; use /api/qlib/combo/discover-v2")
     from .combo_lab.enumerate_greedy import run_greedy
     job_id = jobs.create_job(f"combo_pnl_h{req.horizon}", req.dict())
     def _run():
@@ -192,6 +194,51 @@ def combo_discover_pnl(req: ComboPnlDiscoverRequest, background_tasks: Backgroun
             jobs.fail_job(job_id, str(e))
     background_tasks.add_task(_run)
     return {"job_id": job_id, "status": "queued"}
+
+
+class ComboV2DiscoverRequest(BaseModel):
+    horizon: int = 10
+
+
+@router.post("/combo/discover-v2")
+def combo_discover_v2(req: ComboV2DiscoverRequest, background_tasks: BackgroundTasks):
+    """Combo Lab v2 search (train-only beam, one OOS read, day-clustered) → combo_catalog_v2."""
+    from .combo_lab.search_v2 import run
+    job_id = jobs.create_job(f"combo_v2_h{req.horizon}", req.dict())
+    def _run():
+        try:
+            res = run(req.horizon, persist=True)
+            jobs.finish_job(job_id, result={k: v for k, v in res.items() if k != "finals"})
+        except Exception as e:
+            jobs.fail_job(job_id, str(e))
+    background_tasks.add_task(_run)
+    return {"job_id": job_id, "status": "queued"}
+
+
+@router.get("/combo/catalog-v2")
+def combo_catalog_v2(horizon: int = 10, status: str | None = None, limit: int = 400):
+    """Combo Lab v2 catalog for one horizon, plus the passed/total breakdown for every horizon."""
+    from ai_journal.db import get_journal_conn
+    c = get_journal_conn()
+    try:
+        if not c.execute("SELECT count(*) FROM information_schema.tables WHERE table_name = 'combo_catalog_v2'").fetchone()[0]:
+            return {"rows": [], "count": 0, "horizon": horizon, "breakdown": []}
+        where, params = ["horizon = ?"], [horizon]
+        if status:
+            where.append("status = ?"); params.append(status)
+        cur = c.execute(f"""SELECT * FROM combo_catalog_v2 WHERE {' AND '.join(where)}
+            ORDER BY (CASE status WHEN 'passed' THEN 0 WHEN 'book_fail' THEN 1 ELSE 2 END), oos_edge DESC NULLS LAST
+            LIMIT ?""", params + [limit])
+        cols = [d[0] for d in cur.description]
+        import math
+        rows = [{k: (None if isinstance(v, float) and not math.isfinite(v) else v) for k, v in zip(cols, r)}
+                for r in cur.fetchall()]           # best-day share is inf when the summed excess ≤ 0
+        bd = c.execute("""SELECT horizon, status, count(*), max(k_tests), max(discovered_at)
+                          FROM combo_catalog_v2 GROUP BY 1, 2 ORDER BY 1, 2""").fetchall()
+    finally:
+        c.close()
+    return {"rows": rows, "count": len(rows), "horizon": horizon,
+            "breakdown": [dict(zip(["horizon", "status", "n", "k", "at"], r)) for r in bd]}
 
 
 @router.get("/combo/catalog-pnl")

@@ -54,3 +54,18 @@ Rebuilt honestly, the 35 atoms give one weak h=10 combo and no h=3/5/20 combos. 
 Caveats:
 - The OOS window 2025-01..2026-06 was seen by earlier Combo Lab runs. The fresh window is the clean read.
 - The clip is a proxy, not a stop-first path.
+
+## Book-exit check of the survivor — COMBO_V2_BOOK_V1 (seal 68fca3a74450e26c, k=1): **FAIL**
+
+`blue ∧ cci0r ∧ phase_D` on the book exit (open[t+1] + 15 bp, 15 % stop, ATR×12 trail, 60 bars) against the ATR-matched control (date × band × ATR quintile).
+
+**Headline:** n 1,051 over 575 days.
+- Raw median −4.73 %; win 42 %.
+- Adjusted mean **−0.68 [−2.30, +0.90]**.
+- MINE +0.13; VERIFY **−1.32**.
+- 2025 −1.46; 2026 **−3.94**.
+- Placebo percentile vs phase_D fires: 0.16.
+
+The catalog stores it as `book_fail`. The Brain registry has `null_combo_lab_v2`.
+
+**Final:** Combo Lab produces no usable combo. The app's Combo Lab tab now shows the v2 catalog. The old greedy Discover endpoint returns 410.

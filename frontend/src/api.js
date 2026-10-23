@@ -442,6 +442,8 @@ export const api = {
   qlibComboOptimizeExits: (limit=30) => post(`/api/qlib/combo/optimize-exits?limit=${limit}`, {}),
   qlibComboCatalog:       (status)  => get(`/api/qlib/combo/catalog${status?`?status=${status}`:''}`),
   qlibComboDiscoverPnl:   (body)    => post('/api/qlib/combo/discover-pnl', body || {}),
+  qlibComboDiscoverV2:    (body)    => post('/api/qlib/combo/discover-v2', body || {}),
+  qlibComboCatalogV2:     (horizon=10, status) => get(`/api/qlib/combo/catalog-v2?horizon=${horizon}${status?`&status=${status}`:''}`),
   qlibComboCatalogPnl:    (horizon=10, status) => get(`/api/qlib/combo/catalog-pnl?horizon=${horizon}${status?`&status=${status}`:''}`),
   qlibComboPnlSummary:    ()        => get('/api/qlib/combo/pnl-summary'),
   qlibComboActive: (predicates, asOf) => get(`/api/qlib/combo/active?predicates=${encodeURIComponent(predicates)}${asOf?`&as_of=${asOf}`:''}`),

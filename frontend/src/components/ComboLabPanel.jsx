@@ -7,7 +7,7 @@ const fmtPp = (v) => v == null ? '—' : `${v >= 0 ? '+' : ''}${Number(v).toFixe
 const fmtEdge = (v) => v == null ? '—' : `${v >= 0 ? '+' : ''}${Number(v).toFixed(3)}%`
 
 export default function ComboLabPanel() {
-  const [tab, setTab] = useState('pnl')  // pnl | hh
+  const [tab, setTab] = useState('v2')  // v2 | pnl | hh
 
   return (
     <div className="p-4 text-md-on-surface">
@@ -15,18 +15,19 @@ export default function ComboLabPanel() {
         <div className="text-lg font-bold">🧬 Combo Lab</div>
         <div className="text-xs text-md-on-surface-var">walk-forward · Bonferroni · realized P&L</div>
       </div>
-      {/* 2026-10-23 audit — the catalogs are UNVERIFIED (backend qlib_lab/combo_lab/__init__.py) */}
+      {/* 2026-10-23 audit + rebuild — backend qlib_lab/combo_lab/search_v2.py, research_out/COMBO_LAB_V2.md */}
       <div className="mb-3 rounded border border-amber-600/60 bg-amber-950/40 px-3 py-2 text-xs text-amber-200 leading-relaxed">
-        ⚠️ <b>UNVERIFIED (2026-10-23 audit).</b> These "passed" combos are not out-of-sample results: the search ranked and
-        grew combos by their OOS edge (and let negative-train combos through), p-values count trades not days and double-count
-        tickers listed in two universes, HH-passed combos lose money on their own exits (≈ −2.3 % avg), and vol_10x combos peak
-        on the Russell reconstitution day. They are labelled <i>unverified</i> and no longer feed the AI Journal or PreBreak v4
-        until the search is rebuilt (train-only selection, one OOS read, day-clustered stats).
+        ⚠️ <b>Combo Lab = no edge (2026-10-23).</b> The old catalog's 504 "passed" combos were an artefact (beam ranked on OOS,
+        tickers counted once per universe, trade-level p-values, Russell reconstitution day). The rebuilt search (v2: train-only
+        beam, one OOS read, day-clustered, ATR-matched) leaves 2 h=1 singles worth ≈ 0 and one h=10 combo that <b>fails the book
+        exit</b> (−0.68 % vs control). Nothing here feeds the AI Journal or PreBreak v4.
       </div>
       <div className="flex gap-1 mb-3">
-        <SubTab id="pnl" cur={tab} onClick={setTab}>💰 P&L (greedy, horizon)</SubTab>
+        <SubTab id="v2" cur={tab} onClick={setTab}>💰 P&L v2 (honest search)</SubTab>
+        <SubTab id="pnl" cur={tab} onClick={setTab}>🗄 old P&L (unverified)</SubTab>
         <SubTab id="hh" cur={tab} onClick={setTab}>🏗 HH walk-forward (structural)</SubTab>
       </div>
+      {tab === 'v2' && <V2Panel />}
       {tab === 'pnl' && <PnLPanel />}
       {tab === 'hh' && <HHPanel />}
     </div>
@@ -36,6 +37,124 @@ export default function ComboLabPanel() {
 function SubTab({ id, cur, onClick, children }) {
   return <button onClick={() => onClick(id)}
     className={`px-3 py-1.5 rounded text-sm ${cur===id?'bg-violet-700 text-white font-semibold':'bg-md-surface-high text-md-on-surface-var hover:bg-white/10'}`}>{children}</button>
+}
+
+// ───── P&L v2 (search_v2) ─────────────────────────────────────────────────
+const V2_STATUS_CLS = { passed: 'text-emerald-300 font-bold', book_fail: 'text-orange-300 font-bold', rejected: 'text-rose-400' }
+const sgn = (v, d=2) => v == null ? '—' : `${v >= 0 ? '+' : ''}${Number(v).toFixed(d)}`
+
+function V2Panel() {
+  const [horizon, setHorizon] = useState(10)
+  const [filter, setFilter] = useState('all')
+  const [data, setData] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [job, setJob] = useState(null)
+  const [err, setErr] = useState(null)
+  const [drawerCombo, setDrawerCombo] = useState(null)
+  const [drawerEdge, setDrawerEdge] = useState(null)
+
+  const load = () => api.qlibComboCatalogV2(horizon, filter === 'all' ? null : filter).then(setData).catch(e => setErr(String(e)))
+  useEffect(() => { load() }, [horizon, filter])
+
+  const discover = async () => {
+    setErr(null); setBusy(true)
+    try {
+      const r = await api.qlibComboDiscoverV2({ horizon }); setJob({ id: r.job_id })
+      while (true) {
+        await new Promise(res => setTimeout(res, 2500))
+        const j = await api.qlibJob(r.job_id); setJob(j)
+        if (j.status === 'done' || j.status === 'error') break
+      }
+    } catch (e) { setErr(String(e)) }
+    setBusy(false); load()
+  }
+
+  const bd = {}
+  ;(data?.breakdown || []).forEach(b => { bd[b.horizon] = bd[b.horizon] || { total: 0, k: b.k }; bd[b.horizon][b.status] = b.n; bd[b.horizon].total += b.n })
+  const rows = data?.rows
+
+  return (
+    <div>
+      <div className="flex items-center gap-3 mb-3 flex-wrap">
+        <div className="text-xs text-md-on-surface-var">Horizon:</div>
+        {[1, 3, 5, 10, 20].map(h => (
+          <button key={h} onClick={() => setHorizon(h)}
+            className={`px-3 py-1 rounded text-sm font-mono ${horizon===h?'bg-violet-700 text-white':'bg-md-surface-high text-md-on-surface-var hover:bg-white/10'}`}>{h}d</button>
+        ))}
+        <div className="flex-1" />
+        <button onClick={discover} disabled={busy}
+          className="px-3 py-1.5 rounded bg-violet-700 hover:bg-violet-600 text-white text-sm font-semibold disabled:opacity-50">
+          {busy ? '⏳ Searching…' : `▶ Re-run v2 @H=${horizon}d`}</button>
+      </div>
+      {job?.status && job.status !== 'done' && <div className="mb-2 text-xs text-amber-300">job {job.id?.slice(0,8)} · {job.status}</div>}
+      {job?.status === 'done' && job?.result && <div className="mb-2 text-xs text-emerald-300">done — explored {job.result.explored}, OOS-tested K={job.result.K}, passed {job.result.passed}, {job.result.secs}s</div>}
+      {err && <div className="mb-2 p-2 rounded bg-rose-900/40 text-rose-200 text-xs font-mono">{err}</div>}
+
+      <div className="mb-3 p-2 rounded bg-md-surface-high border border-white/10 text-xs">
+        <div className="font-semibold mb-1 text-md-on-surface-var">OOS-tested combos per horizon (beam members only; K = Bonferroni count)</div>
+        <table><thead><tr className="text-md-on-surface-var"><th className="px-2 text-left">H</th><th className="px-2">K</th><th className="px-2">passed</th><th className="px-2">book fail</th><th className="px-2">rejected</th></tr></thead>
+          <tbody>{[1,3,5,10,20].map(h => { const b = bd[h] || {}; return (
+            <tr key={h}><td className="px-2 font-mono font-bold">{h}d</td><td className="px-2 text-center font-mono">{b.total || '·'}</td>
+              <td className={`px-2 text-center font-mono ${b.passed ? 'text-emerald-300' : 'text-gray-600'}`}>{b.passed || '·'}</td>
+              <td className={`px-2 text-center font-mono ${b.book_fail ? 'text-orange-300' : 'text-gray-600'}`}>{b.book_fail || '·'}</td>
+              <td className="px-2 text-center font-mono text-md-on-surface-var">{b.rejected || '·'}</td></tr>) })}
+          </tbody></table>
+      </div>
+
+      <div className="flex gap-1 mb-2">
+        {['all','passed','book_fail','rejected'].map(f => (
+          <button key={f} onClick={() => setFilter(f)}
+            className={`px-3 py-1 rounded text-xs ${filter===f?'bg-violet-700 text-white':'bg-md-surface-high text-md-on-surface-var hover:bg-white/10'}`}>{f.replace('_', ' ')}</button>
+        ))}
+        <span className="ml-3 text-xs text-md-on-surface-var self-center">{rows?.length || 0} rows · edge = mean of per-day mean excess vs same-day ATR-quintile, % over {horizon}d (clip {capsFor(horizon)})</span>
+      </div>
+
+      {!rows ? <div className="text-sm text-md-on-surface-var">Loading…</div> :
+       !rows.length ? <div className="text-sm text-md-on-surface-var italic">No v2 catalog for H={horizon}d yet — press ▶ Re-run v2 (~10 s).</div> :
+      <div className="overflow-x-auto">
+      <table className="text-xs w-full whitespace-nowrap">
+        <thead><tr className="border-b border-white/10 text-md-on-surface-var">
+          <th className="text-left px-2 py-1">Predicates</th>
+          <th className="text-center px-2 py-1">Size</th>
+          <th className="text-right px-2 py-1">train edge ± se</th>
+          <th className="text-right px-2 py-1">train n / days</th>
+          <th className="text-right px-2 py-1">OOS edge ± se</th>
+          <th className="text-right px-2 py-1">OOS n / days</th>
+          <th className="text-right px-2 py-1">OOS best day</th>
+          <th className="text-right px-2 py-1">bonf-p</th>
+          <th className="text-right px-2 py-1">fresh edge / days</th>
+          <th className="text-left px-2 py-1">status</th>
+          <th className="text-left px-2 py-1">reason</th>
+        </tr></thead>
+        <tbody>{rows.map(r => (
+          <tr key={r.combo_id} className="border-b border-white/5 hover:bg-violet-900/20 cursor-pointer"
+              onClick={() => { setDrawerCombo(r.predicates); setDrawerEdge({ edge: r.oos_edge, n_oos: r.n_oos, horizon, bonf: r.bonferroni_p }) }}
+              title="Click → tickers currently matching this combo">
+            <td className="px-2 py-1 font-mono">{r.predicates} <span className="text-md-on-surface-var">▸</span></td>
+            <td className="px-2 py-1 text-center font-mono">{r.size}</td>
+            <td className={`px-2 py-1 text-right font-mono ${r.train_edge>=0?'text-emerald-400':'text-rose-400'}`}>{sgn(r.train_edge)} ± {fmt(r.train_se)}</td>
+            <td className="px-2 py-1 text-right text-md-on-surface-var">{r.n_train} / {r.days_train}</td>
+            <td className={`px-2 py-1 text-right font-mono font-bold ${r.oos_edge>=0?'text-emerald-300':'text-rose-400'}`}>{sgn(r.oos_edge)} ± {fmt(r.oos_se)}</td>
+            <td className="px-2 py-1 text-right text-md-on-surface-var">{r.n_oos} / {r.days_oos}</td>
+            <td className="px-2 py-1 text-right font-mono">{r.oos_best_day_share == null || !isFinite(r.oos_best_day_share) ? '—' : `${(r.oos_best_day_share*100).toFixed(0)}%`}</td>
+            <td className="px-2 py-1 text-right font-mono text-md-on-surface-var">{r.bonferroni_p != null ? Number(r.bonferroni_p).toPrecision(2) : '—'}</td>
+            <td className={`px-2 py-1 text-right font-mono ${r.fresh_edge>=0?'text-emerald-400':'text-rose-400'}`}>{sgn(r.fresh_edge)} / {r.days_fresh}</td>
+            <td className={`px-2 py-1 ${V2_STATUS_CLS[r.status] || 'text-amber-300'}`}>{r.status.replace('_', ' ')}</td>
+            <td className="px-2 py-1 text-md-on-surface-var text-[11px] max-w-[320px] truncate" title={r.reason || ''}>{r.reason || '—'}</td>
+          </tr>))}
+        </tbody>
+      </table>
+      </div>}
+
+      <ComboDrawer combo={drawerCombo} edgeInfo={drawerEdge} onClose={() => { setDrawerCombo(null); setDrawerEdge(null) }} />
+
+      <div className="mt-3 text-xs text-md-on-surface-var italic">
+        v2: beam (top 40) ranked and grown on TRAIN 2021-06..2024-12 only (edge − se); OOS 2025-01..2026-06-04 read once for every beam member;
+        pass = OOS edge {'>'} 0 and ≥ ½ train, Bonferroni p {'<'} 0.05 over K, ≥ 20 OOS days, best day ≤ 25 %. Fresh = 2026-06-05 → latest, report-only.
+        One row per ticker-day; entry open[t+1] + 15 bp; Russell reconstitution day excluded. "book fail" = passed here but lost to the ATR-matched control on the book exit.
+      </div>
+    </div>
+  )
 }
 
 // ───── P&L (greedy) ────────────────────────────────────────────────────────
@@ -92,7 +211,7 @@ function PnLPanel() {
             className={`px-3 py-1 rounded text-sm font-mono ${horizon===h?'bg-violet-700 text-white':'bg-md-surface-high text-md-on-surface-var hover:bg-white/10'}`}>{h}d</button>
         ))}
         <div className="flex-1" />
-        <button onClick={discover} disabled={busy}
+        <button onClick={discover} disabled title="disabled 2026-10-23 — the old search selects on OOS; use the v2 tab"
           className="px-3 py-1.5 rounded bg-violet-700 hover:bg-violet-600 text-white text-sm font-semibold disabled:opacity-50">
           {busy ? '⏳ Discovering…' : `▶ Discover @H=${horizon}d`}</button>
       </div>

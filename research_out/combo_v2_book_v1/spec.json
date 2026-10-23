@@ -1,0 +1,11 @@
+{
+ "study": "COMBO_V2_BOOK_V1",
+ "question": "Does the one Combo Lab v2 h=10 survivor (blue AND cci0r AND phase_D) hold on the book exit against an ATR-matched control?",
+ "fire": "bars: sig_blue=1 AND sig_cci0r=1 AND rtb_phase='D'; one row per ticker-day (universe priority), universe<>'index'; Russell reconstitution day excluded",
+ "exit": "entry open[t+1]+15bp; 15% stop; trail clip(12*ATR%,15,60); 60 bars; exit cost 15bp",
+ "population": "close>=5, finite ATR, 2021-10-01..2026-07-20, >=61 bars of future data",
+ "control": "date x price band (5-21/21-89/89+) x ATR% quintile mean of every-40th-bar random-phase controls on liquid names (close>=8, $vol>=3M)",
+ "stats": "day-clustered bootstrap 2000, seed 20261023; MINE 2021-10..2023-12, VERIFY 2024-01..2026-07-20",
+ "pass": "ALL of: full-window adj mean CI low > 0; VERIFY adj mean > 0; MINE adj mean > 0; top-2-day share < 0.25; adj mean beats >=95% of 500 size-matched placebos drawn from phase_D fires",
+ "k": 1
+}

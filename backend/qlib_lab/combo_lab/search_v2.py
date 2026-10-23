@@ -44,6 +44,11 @@ MAX_DAY_SHARE = 0.25
 BEAM, DEPTH_MAX = 40, 5
 OOS_LIFT_RATIO = 0.5
 ALPHA = 0.05
+# Sealed book-exit checks of v2 survivors (entry open[t+1], 15 % stop, ATR×12 trail, 60 bars, ATR-matched control).
+# A survivor that failed keeps its row but is stored as 'book_fail'.
+BOOK_CHECKED = {
+    "blue,cci0r,phase_D": ("FAIL", -0.68, "research_out/combo_v2_book_v1 seal 68fca3a74450e26c: VERIFY −1.32, 2026 −3.94, placebo pct 0.16"),
+}
 PRIORITY = "CASE universe WHEN 'sp500' THEN 0 WHEN 'nasdaq' THEN 1 ELSE 2 END"
 
 
@@ -272,6 +277,10 @@ def _persist(finals: list[dict], h: int, K: int):
         j.execute("DELETE FROM combo_catalog_v2 WHERE horizon = ?", [h])
         for r in finals:
             t, o, f = r["train"], r["oos"], r["fresh"]
+            bc = BOOK_CHECKED.get(",".join(r["predicates"]))
+            if bc and r["status"] == "passed" and bc[0] != "PASS":
+                r["status"] = "book_fail"
+                r["reason"] = f"book exit {bc[0]}: adj {bc[1]:+.2f} % ({bc[2]})"
             j.execute("INSERT INTO combo_catalog_v2 VALUES (?,?,?,?, ?,?,?,?, ?,?,?,?,?, ?,?,?, ?,?,?, ?,?, current_timestamp)",
                       [r["combo_id"], ",".join(r["predicates"]), r["size"], h,
                        t["n"], t["days"], t["edge"], t["se"],
