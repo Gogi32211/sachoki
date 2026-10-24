@@ -35,7 +35,10 @@ class PortfolioConfig:
     max_sector_pct: float = 0.40        # <= 40% of capital in one sector
     cash_reserve_pct: float = 0.10      # keep >= 10% cash
     # drawdown-based size throttle: {drawdown_fraction: size_multiplier} (0.0 = full stop)
-    dd_cut: dict = field(default_factory=lambda: {0.05: 0.75, 0.10: 0.50, 0.15: 0.0})
+    # 2026-10-24 (user "ki, gauSvi"): 15 % was a FULL halt (x0.0). Drawdown is measured on booked equity, which only
+    # moves when trades close, so a halted book with nothing open can never recover — EXIT_COMPARE_V1's account sim froze
+    # 45/50 runs before 2023. From 15 % the book now keeps trading at quarter size (x0.25, the gates' MIN_MULT).
+    dd_cut: dict = field(default_factory=lambda: {0.05: 0.75, 0.10: 0.50, 0.15: 0.25})
 
 
 def portfolio_check(candidate: dict, open_positions: list[dict], *,
