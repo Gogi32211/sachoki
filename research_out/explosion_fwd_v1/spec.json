@@ -1,0 +1,23 @@
+{
+ "name": "EXPLOSION_FWD_V1",
+ "sealed": "2026-10-24",
+ "type": "FORWARD — prospective; three 'an explosion is not a trend' veto candidates found 2026-10-24, every threshold frozen here",
+ "question": "User ('ki gaaerTiane forward-seal-shi'): do the three candidates hold on data nobody has seen? Only a PASS here may turn one into a Brain veto (user decides).",
+ "candidates": {
+  "V1 fast run (HUMP_V1)": "one row per v>0 run (v = slope at the last bar of a 20-bar least-squares quadratic of log close), at its first close >= +30 % above the run's first close; FAST = days <= 10, SLOW = days >= 17 (HUMP_V1 MINE terciles). Test: book adj FAST - SLOW < 0. Descriptive: round trip (close <= run start within 120 sessions) FAST vs SLOW.",
+  "V2 post-parabolic-peak dip-buy (POSTRUN_V1 H2)": "Edge-board fires with max ext over t-40..t-1 >= 6 (ext = (close-EMA50)/ATR14 Wilder) and close_t <= 0.70 x max high over t-40..t-1. Test: adj(flagged) - adj(other fires) < 0.",
+  "V3 flat after a volume spike (CURVE_V1 D)": "all eligible bars with mf20 >= 0.34973948091799056 (CURVE_V1 MINE p80; mf20 = sum(v*dlogC)/sum(v*|dlogC|) over 20 bars) and |ln(close/close_20)| / ATR% <= 1. Test: adj mean < 0."
+ },
+ "frozen_code": "frozen_common.py (sha256[:16] in seal check) = research_out/udn_confirm_v1/common.py as of 2026-10-24: book exit, ATR-matched control, liquid filter, Russell day excluded. Edge fires come from the live edge_replay frame at read time.",
+ "window": {
+  "events": "signal dates 2026-10-26 .. 2027-03-31",
+  "read_not_before": "2027-10-01 (60 book bars + 120-session round trip after the last event)",
+  "reads": "ONCE; run_forward.py refuses before the date and writes READ_LEDGER.json; --census any time (counts only, no outcomes)"
+ },
+ "outcome": "book exit from t: entry open[t+1]+15bp, 15 % stop, trail clip(12 x ATR%, 15 %, 60 %), 60 bars; adj = ret - date x band x ATR-quintile control mean (control = every-40th random-phase liquid bar inside the window)",
+ "k": 3,
+ "alpha": "0.05/3 per test; day-clustered bootstrap (2000) CI at 98.33 %",
+ "pass": "per candidate: CI entirely below 0",
+ "expectation": "V1 and V3 have the samples (VERIFY ran ~570 FAST runs and ~5,000 V3 bars a year); V2 is rare (~0.3 % of fires) and may be underpowered — NULL is likely for V2 on 5 months.",
+ "builds": "nothing before the read. PASS → the user decides whether it becomes a Brain veto / Superchart warning; NULL → stays research."
+}
