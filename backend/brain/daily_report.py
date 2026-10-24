@@ -194,6 +194,19 @@ def main() -> None:
         dec.append({"ticker": e.get("ticker"), "action": f"FULL {e.get('action')} ×{e.get('size') or ''}".strip(),
                     "edge": e.get("edge"), "level": None, "shares": None,
                     "why": f"{e.get('result', '')} — {e.get('reason', '')}"[:300]})
+    # 📘 STRICT vs 📗 FULL — one row per book, same accounting (realized + open positions at the latest DB close)
+    def _book_row(name, doc, decisions_today):
+        ps = doc.get("positions", []); cl = doc.get("closed", [])
+        _, cc = _db_max_and_closes([q["ticker"] for q in ps])
+        un = sum(((cc.get(q["ticker"], (None, None))[0] or q["entry"]) - q["entry"]) * q["shares"] for q in ps)
+        rz = sum(float(t.get("pnl") or 0) for t in cl); st = float(doc.get("starting_capital", 10000.0))
+        w = sum(1 for t in cl if float(t.get("pnl") or 0) > 0)
+        return {"book": name, "equity": round(st + rz + un, 2), "return_pct": round((rz + un) / st * 100, 2),
+                "realized": round(rz, 2), "unrealized": round(un, 2), "open_positions": len(ps), "closed_trades": len(cl),
+                "wins": w, "win_rate": round(w / len(cl) * 100, 1) if cl else None, "decisions_today": decisions_today}
+    compare = [_book_row("📘 STRICT", book, len(take.get("placed", []) or []) + len(take.get("skipped", []) or [])),
+               _book_row("📗 FULL", _j(os.path.join(HERE, "book_full.json"), {"starting_capital": 10000.0, "positions": [], "closed": []}),
+                         len(full_today))]
     health = health_rows(dmax)
     status = "FAIL" if any(h["status"] == "FAIL" for h in health) else ("WARN" if any(h["status"] == "WARN" for h in health) else "OK")
     equity = round(start + realized + unreal, 2)
@@ -205,7 +218,20 @@ def main() -> None:
                 "full_closed": full_acct.get("n_closed"), "full_realized": full_acct.get("realized_pnl"),
                 "full_decisions_today": len(full_today)}]
     hist = [h for h in _j(os.path.join(OUT, "history.json"), []) if h.get("date") != today]
-    hist.append({"date": today, "equity": equity, "realized": realized, "unrealized": round(unreal, 2), "open_positions": len(pos)})
+    # both books measured from the same day: STRICT's equity on the last report before FULL started vs FULL's $10k
+    try:
+        from brain.fullbook import FULL_START
+    except Exception:
+        FULL_START = "2026-10-26"
+    _pre = [h for h in hist if h.get("date", "") < FULL_START]
+    _base = {"📘 STRICT": (_pre[-1]["equity"] if _pre else compare[0]["equity"]), "📗 FULL": 10000.0}
+    for r in compare:
+        b0 = _base[r["book"]] if today >= FULL_START else r["equity"]       # before the start both read 0
+        r["since_full_start"] = round(r["equity"] - b0, 2)
+        r["since_full_start_pct"] = round((r["equity"] / b0 - 1) * 100, 2) if b0 else None
+        r["full_start"] = FULL_START
+    hist.append({"date": today, "equity": equity, "realized": realized, "unrealized": round(unreal, 2), "open_positions": len(pos),
+                 "equity_full": compare[1]["equity"]})
     hist.sort(key=lambda r: r["date"])
     notes = [dict(n, source="routine") for n in _j(os.path.join(OUT, "notes_today.json"), [])]
     cut = (dt.date.today() - dt.timedelta(days=7)).isoformat()
@@ -231,7 +257,7 @@ def main() -> None:
     for i, r in enumerate(closed):
         r["id"] = f"c{i + 1}"
     for name, rows in (("summary", summary), ("history", hist), ("health", health), ("positions", prow), ("decisions", dec),
-                       ("closed", closed), ("notes", notes)):
+                       ("closed", closed), ("notes", notes), ("compare", compare)):
         tmp = os.path.join(OUT, name + ".json.tmp")
         with open(tmp, "w") as f:
             json.dump(rows, f, ensure_ascii=False, default=str)

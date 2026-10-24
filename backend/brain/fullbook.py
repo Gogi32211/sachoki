@@ -37,6 +37,7 @@ FULL_LOG = os.path.join(_DIR, "full_log.json")
 REPORTS = os.path.join(_ROOT, "reports", "brain_daily")
 CANDS = os.path.join(REPORTS, "full_candidates.json")
 DECS = os.path.join(REPORTS, "full_decisions_today.json")
+FULL_START = "2026-10-26"               # first FULL decision day — both books are compared from here
 SIZE_MIN, SIZE_MAX = 0.5, 1.5
 MAX_SLOTS = 10                         # open + pending (the portfolio layer's 8-10 slot finding)
 MAX_CANDS = 20                         # dossiers built per day (allocated first, then by the rule book's rank)
