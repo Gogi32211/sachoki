@@ -1926,6 +1926,9 @@ export default function SuperchartPanel({
   const [ticker, setTicker]       = useState(initialTicker)
   const [inputVal, setInputVal]   = useState(initialTicker)
   const [tf, setTf]               = useState(initialTf)
+  // 📜 table history depth (user 2026-10-24: "konkretul tikerze mere Semezlos gazrda … 500, 1000, an 2000"). Remembered for
+  // the ticker it was picked on only — another ticker opens at the fast default again.
+  const [depthPick, setDepthPick] = useState({ ticker: null, n: null })
   const [bars, setBars]           = useState([])
   const [v2Map, setV2Map]         = useState({})   // date(YYYY-MM-DD) → {v2, band} from DB (daily only)
   // date → the bar's physics fields. Merged from the studio DB rather than recomputed in
@@ -2123,10 +2126,10 @@ export default function SuperchartPanel({
   // TOP·58 (2026-09-28, research_out/TURN58_TOP_V1.md) — best singles/pairs of the 58 turn keys, t-2..t.
   const barsTop58 = useMemo(() => withTopPairs(barsV4), [barsV4])
 
-  const load = useCallback((t, f) => {
+  const load = useCallback((t, f, n = barsForTf(f)) => {
     setLoading(true)
     setError(null)
-    api.barSignals(t, f, barsForTf(f))
+    api.barSignals(t, f, n)
       .then(data => {
         setBars(data)
         setTimeout(() => {
@@ -2138,7 +2141,7 @@ export default function SuperchartPanel({
       .finally(() => setLoading(false))
     // PreBreakout v2 is a DB enrichment (daily only) — fetch + merge by date.
     if (f === '1d') {
-      api.studioBars(t, 400)
+      api.studioBars(t, Math.max(400, n + 100))
         .then(rows => {
           const m = {}
           const ph = {}
@@ -2167,49 +2170,49 @@ export default function SuperchartPanel({
     }
     // L-BAL (UDN / UDN+ / ★ marks) + L-VX (graded daily L34/L46) — 1d only, merged by date.
     if (f === '1d') {
-      api.lbalMarks(t, barsForTf(f) + 20)
+      api.lbalMarks(t, n + 20)
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setLbalMap(m)
         })
         .catch(() => setLbalMap({}))
-      api.lvxMarks(t, barsForTf(f) + 20)
+      api.lvxMarks(t, n + 20)
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setLvxMap(m)
         })
         .catch(() => setLvxMap({}))
-      api.ovdmapMarks(t, barsForTf(f) + 20)
+      api.ovdmapMarks(t, n + 20)
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setOvdMap(m)
         })
         .catch(() => setOvdMap({}))
-      api.vol7Marks(t, barsForTf(f) + 20)
+      api.vol7Marks(t, n + 20)
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setVol7Map(m)
         })
         .catch(() => setVol7Map({}))
-      api.shapectxMarks(t, barsForTf(f) + 20)
+      api.shapectxMarks(t, n + 20)
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setShapeMap(m)
         })
         .catch(() => setShapeMap({}))
-      api.pvMultiMarks(t, barsForTf(f) + 20)
+      api.pvMultiMarks(t, n + 20)
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setPvMap(m)
         })
         .catch(() => setPvMap({}))
-      api.volEchoMarks(t, barsForTf(f) + 20)
+      api.volEchoMarks(t, n + 20)
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
@@ -2222,7 +2225,7 @@ export default function SuperchartPanel({
     // Stored V4 fired keys (2026-10-07, user: "ertnairad iyos") — the bar's V4 is scored from the nightly store when
     // it holds the date, so this row, the CSV and Ultra read the same keys. Live bars fall back to live evaluation.
     if (f === '1d') {
-      api.v4Marks(t, barsForTf(f) + 20)
+      api.v4Marks(t, n + 20)
         .then(d => { const m = {}; for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r.v4_keys; setV4StoreMap(m) })
         .catch(() => setV4StoreMap({}))
     } else {
@@ -2232,7 +2235,7 @@ export default function SuperchartPanel({
     // verdict. Fetched on EVERY daily load so the ▽△ anatomy row shows on the main
     // Superchart too; the 1H-decomposition row itself renders only when with1H.
     if (f === '1d') {
-      api.day1h(t, 300)
+      api.day1h(t, Math.max(300, n))
         .then(d => {
           const m = {}
           for (const day of (d?.days ?? [])) m[day.date] = day
@@ -2866,7 +2869,8 @@ export default function SuperchartPanel({
     } finally { setCsvBusy(false) }
   }, [bars, barsPhys, ticker, tf, v2Map, csvBusy])
 
-  useEffect(() => { load(ticker, tf) }, [ticker, tf, load])
+  const depth = depthPick.ticker === ticker && depthPick.n ? depthPick.n : barsForTf(tf)
+  useEffect(() => { load(ticker, tf, depth) }, [ticker, tf, depth, load])
 
   useEffect(() => {
     if (showStats) { setStatsData(null); loadStats(ticker, tf) }
@@ -2902,6 +2906,13 @@ export default function SuperchartPanel({
             </button>
           ))}
         </div>
+        <select value={depth} onChange={e => setDepthPick({ ticker, n: +e.target.value })}
+          title="📜 how many bars of history the signal table shows for THIS ticker (300 is the fast default; 1000 / 2000 load slower — every layer is fetched to the same depth). Another ticker opens at the default again."
+          className="text-xs px-1.5 py-1 rounded border border-white/[0.10] bg-md-surface-con text-md-on-surface-var hover:text-md-on-surface">
+          {[...new Set([barsForTf(tf), 300, 500, 1000, 2000])].sort((a, b) => a - b).map(v => (
+            <option key={v} value={v}>📜 {v}{v === barsForTf(tf) ? ' (default)' : ''}</option>
+          ))}
+        </select>
         <button
           onClick={() => {
             const next = !showStats
