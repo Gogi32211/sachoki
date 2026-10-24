@@ -6721,6 +6721,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     _b["turnw_rank"] = int(_x[0]); _b["turnw_plus_rank"] = int(_x[1])
         except Exception:
             log.debug("turn-w attach skipped", exc_info=True)
+        # ⚡/🌱 run speed (HUMP_V1, 2026-10-24): days a rising run needed to reach +30 %, on that bar — display only.
+        try:
+            from run_speed import attach_bars as _rs_attach
+            _rs_attach(result, ticker)
+        except Exception:
+            log.debug("run-speed attach skipped", exc_info=True)
         # ⛰ VBZ (2026-10-22): volume-peak body-zone state per bar — descriptive only (VBB_RETEST_V1 0/8), backend/vbz.py
         try:
             from vbz import attach_bars as _vbz_attach

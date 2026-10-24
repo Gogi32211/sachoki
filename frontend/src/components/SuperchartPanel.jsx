@@ -977,8 +977,17 @@ const ROWS = [
     key: 'context',
     label: 'CTX',
     // 🌡️ macro VIX-up appended here (2026-10-23, user: no separate row — keep it compact). Date-level, report-only.
-    getSigs: (b) => [...(b.context ?? []), ...(b.macro_vix_up ? ['🌡️'] : []), ...(b.mass_bottom ? ['🌊'] : [])],
-    sigTitle: (s, b) => (s === '🌊'
+    // ⚡/🌱 run speed (HUMP_V1, 2026-10-24, user "gaakete"): on the bar where a rising run first closes +30 % above its
+    // start, how many days it took. ⚡ ≤ 10 d = explosion, 🌱 ≥ 17 d = trend, plain 11-16 d. Display only, no veto.
+    getSigs: (b) => [...(b.context ?? []), ...(b.macro_vix_up ? ['🌡️'] : []), ...(b.mass_bottom ? ['🌊'] : []),
+                     ...(b.run30_days != null ? [`${b.run30_days <= 10 ? '⚡' : b.run30_days >= 17 ? '🌱' : ''}30%·${b.run30_days}d`] : [])],
+    sigTitle: (s, b) => (s.includes('30%·')
+      ? (b?.run30_days <= 10
+        ? `⚡ +30 % in ${b.run30_days} days — an EXPLOSION, not a trend. HUMP_V1 (2024-26, every year): runs that reach +30 % in ≤ 10 days did −5.8 pp vs the slow ones from here and fell back below where the run started within 120 sessions 67 % of the time (2-4 days: −9 pp, 77 %). Chasing here is the worst entry; an open position here carries round-trip risk. Display only — forward read EXPLOSION_FWD_V1 ≥ 2027-10-01.`
+        : b?.run30_days >= 17
+        ? `🌱 +30 % in ${b.run30_days} days — a TREND, not an explosion. HUMP_V1 (2024-26): runs that took 18-24 days did +3.3..+3.5 pp vs control from here and round-tripped only 33 % of the time (≥ 25 days ≈ flat again). Not tested on its own as a buy signal. Display only.`
+        : `+30 % in ${b.run30_days} days — between an explosion (≤ 10 d) and a trend (≥ 17 d). HUMP_V1: about flat vs control, ~50 % round trip within 120 sessions. Display only.`)
+      : s === '🌊'
       ? `🌊 MASS-BOTTOM day — bottom setups (WSH, QZC, 🧊CF, 🎯3, H1B, …) fired on ${Math.round((b?.mass_bottom_share ?? 0) * 100)} % of liquid names (threshold 32 %). `
         + 'Same for every ticker on this date. MASS_FIRE_DAY_V1: 10 such days 2021-26, SPY +60 sessions positive on 9 of 10 (mean +12 %) — but only 5 independent events, '
         + 'nothing at a broader threshold, and the firing names did not beat other names that day: it marks the MARKET near a low (timing), not a stock pick. '
@@ -990,6 +999,9 @@ const ROWS = [
         + 'Not forward-tested. CSV: MACRO_VIX_UP.'
       : `CTX: ${s}`),
     chipCls: (s) => {
+      if (s.startsWith('⚡')) return 'bg-red-800 text-red-50 font-bold ring-1 ring-red-300'
+      if (s.startsWith('🌱')) return 'bg-emerald-800 text-emerald-50 font-semibold ring-1 ring-emerald-300'
+      if (s.includes('30%·')) return 'bg-slate-700 text-slate-100'
       if (s === '🌡️') return 'bg-orange-950 text-orange-200 ring-1 ring-orange-500/60'
       if (s === '🌊') return 'bg-blue-900 text-blue-100 font-bold ring-1 ring-blue-400'
       if (s === 'LDP' || s === 'LRP') return 'bg-green-900 text-green-200 font-semibold'
@@ -2447,6 +2459,8 @@ export default function SuperchartPanel({
       'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
       // 🔄W / 🔄+W (TURN_W_V1, 2026-10-24): weekly turn-chance RANK 1-10, on the week's last trading day only
       'TURN_W_RANK','TURN_PLUS_W_RANK',
+      // ⚡/🌱 (HUMP_V1, 2026-10-24): days a rising run needed to reach +30 %, on that bar only
+      'RUN30_DAYS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
       'EV_N','EV_AX',
       // ⚖️W (2026-10-24): weekly count — axes present on ANY day of the ISO week, on the week's last trading day only
@@ -2751,6 +2765,7 @@ export default function SuperchartPanel({
       ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.turnw_rank ?? '', b.turnw_plus_rank ?? '',
+      b.run30_days ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
       b.vbz_state ?? '', b.vbz_flip ?? '', b.vbz_top ?? '', b.vbz_bot ?? '',
