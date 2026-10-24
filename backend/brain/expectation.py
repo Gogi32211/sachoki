@@ -299,7 +299,15 @@ def fire_index(F, codes: list) -> tuple:
     if not codes:
         return np.array([], dtype=object), np.array([], dtype=object)
     cs = set(codes)
-    m = np.fromiter((bool(cs & set(s.split())) for s in F.codes.to_numpy()), bool, len(F))
+
+    def _toks(s):                     # "WSH🔎💥" (edge_replay._collapse_codes) -> WSH, WSH🔎, WSH💥
+        out = set()
+        for c in s.split():
+            out.add(c)
+            if c.startswith("WSH") and c != "WSH":
+                out.update(["WSH"] + [f"WSH{q}" for q in ("🔎", "💥") if q in c])
+        return out
+    m = np.fromiter((bool(cs & _toks(s)) for s in F.codes.to_numpy()), bool, len(F))
     return F.ticker.to_numpy()[m], F.d.to_numpy()[m].astype(str)
 
 

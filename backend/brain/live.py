@@ -299,7 +299,14 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     reg_cols = {e["col"] for e in er_registry_cols()}
 
     fired, fire_age = {}, {}
+    def _expand(c):
+        # 2026-10-24: edge_replay._collapse_codes folds WSH / WSH🔎 / WSH💥 into ONE chip ("WSH🔎💥"), which has no
+        # code2col entry — washout fires carrying both qualifiers never reached the Brain. Expand back to the parts.
+        if c.startswith("WSH") and c != "WSH" and c not in code2col:
+            return ["WSH"] + [f"WSH{q}" for q in ("🔎", "💥") if q in c]
+        return [c]
     for t, fires in emap.items():
+        fires = [(c2, age) for c, age in fires for c2 in _expand(c)]
         pairs = [(code2col.get(c), age) for c, age in fires if age <= max_age]
         pairs = [(c, age) for c, age in pairs if c and c in reg_cols]
         if pairs:
@@ -390,8 +397,28 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
         cand = {"sector": d.get("sector", "?"), "risk_dollars": d["risk_dollars"],
                 "position_value": d["position_value"]}
         pf = portfolio.portfolio_check(cand, book, drawdown=drawdown)
-        if not pf["ok"] or pf["allowed_fraction"] < 1.0:
+        if not pf["ok"]:
+            continue
+        frac = float(pf["allowed_fraction"])
+        if frac < 1.0 and pf.get("binding") != "drawdown":
             continue                                    # no full slot -> skip (another may fit)
+        if frac < 1.0:
+            # the throttle shrinks the WHOLE book, not only each order: total open risk <= dd_mult x the risk cap
+            pcfg = portfolio.PortfolioConfig()
+            budget = frac * pcfg.max_total_risk_pct * pcfg.capital
+            gross_budget = frac * min(pcfg.max_gross_pct, 1 - pcfg.cash_reserve_pct) * pcfg.capital
+            if (sum(float(b.get("risk_dollars", 0)) for b in book) + d["risk_dollars"] * frac > budget or
+                    sum(float(b.get("position_value", 0)) for b in book) + d["position_value"] * frac > gross_budget):
+                continue
+            # 2026-10-24 (EXIT_COMPARE_V1 audit): the drawdown throttle {5 %: x0.75, 10 %: x0.50} is a SIZE multiplier.
+            # Skipping every candidate with allowed_fraction < 1 turned it into a full trading halt at -5 %.
+            sh = int(int(d.get("shares") or 0) * frac)
+            if sh < 1:
+                continue
+            k_ = sh / max(1, int(d.get("shares") or 1))
+            d = {**d, "shares": sh, "risk_dollars": round(d["risk_dollars"] * k_, 2),
+                 "position_value": round(d["position_value"] * k_, 2), "dd_throttle": frac}
+            cand = {**cand, "risk_dollars": d["risk_dollars"], "position_value": d["position_value"]}
         book.append(cand)
         allocated.append(d)
 
