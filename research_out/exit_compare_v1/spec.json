@@ -1,0 +1,38 @@
+{
+ "name": "EXIT_COMPARE_V1",
+ "sealed": "2026-10-24",
+ "question": "The live Brain exits on a tight STRUCTURAL stop; every validated number in the book used the research Book exit (15 % stop). On the SAME fires with the SAME pullback entry, which exit gives the better trades and the better ACCOUNT under the Brain's own sizing and envelope?",
+ "user_decision": "user 2026-10-24: 'ki, 3 gaakete — gamosvlebis shedareba' (sealed comparison before any change)",
+
+ "fires": {
+  "source": "brain.expectation.fires() (Edge-board fire-days) restricted to the Brain's live setups brain.expectation.setup_codes() (registry edges with display codes)",
+  "setup_attribution": "a fire-day matching several live setups is ONE candidate; its setup = the first match with tier core before others, registry order inside a tier",
+  "liquid": "close >= 5 and close * avg_vol_20d >= 3e6 and finite ATR% (expectation.build's filter); Russell reconstitution days excluded",
+  "window": "fire dates 2021-10-04 .. 2026-07-20 (every fire has its 5-bar fill window + 60 bars observable)"
+ },
+ "entry_both": "PULLBACK exactly as brain/pending.py now: first bar q in D+1..D+5 with low[q] <= low[D] and close[q] > open[q] -> buy close[q] + 15 bp; none -> no trade. A fill whose close is at/below the STRUCTURAL stop is no trade (pending fix 43123ce) — applied to BOTH exits so the trade set is identical.",
+ "structural_stop": "spine.decide: P = close[D]; swing = min(low[D-14..D]); stop = max(min(swing*0.995, P*0.96), P*0.85) if 0 < swing < P else P*0.85",
+ "exits": {
+  "L_live": "structural stop (price above) checked first; trail = clip(12 x ATR14/close on bar q, 15 %, 60 %) from the peak high; 60th bar -> close; gap-aware (a bar opening through a level exits at the open); 15 bp out",
+  "B_book": "stop = entry x 0.85 (15 % hard stop) checked first; the same trail, 60 bars, gap-aware, 15 bp out",
+  "kernel": "brain.expectation.brain_sim(mode=0, gap_aware=True, cost=0.0015); L with stop_in = NaN (structural), B with stop_in = entry_L x 0.85 from the L pass (identical fills)"
+ },
+
+ "tests": {
+  "family": "k = 3, two-sided, alpha 0.05/3 -> 98.33 % intervals; day-clustered bootstrap (entry days), 2000 draws, seed 20261026",
+  "X1_per_trade": "paired mean (ret_B - ret_L) in % over all filled trades; also each calendar year and MINE (..2023-12-31) / VERIFY (2024-01-01..) halves (descriptive)",
+  "X2_account_brain_sizing": "account simulation with the Brain envelope: risk 1 % of CURRENT equity per trade (shares = risk / (entry - stop)), position <= 12 % of equity, sum of open risk <= 10 %, gross <= 90 % (10 % cash reserve), one sector <= 40 % (data/sector_map.json, unknown sector = its own bucket), one position per ticker, drawdown throttle {5 %: x0.75, 10 %: x0.50, 15 %: no new trades} exactly as brain/portfolio.py; daily close-to-close mark-to-market; candidates of a day ordered tier core first then a seeded random tie-break; 50 runs = 10 tie-break seeds x 5 start offsets (0,5,10,15,20 sessions); L and B run on identical seeds/offsets (paired)",
+  "X3_account_equal_weight": "same as X2 but 10 equal-weight slots (equity/10 each, no risk sizing, no throttle) — separates the exit from the sizing geometry",
+  "account_metrics": "CAGR, maxDD (daily MTM), Sharpe (daily, annualized, rf 0), 2022 return, mean gross exposure, trades",
+  "decision_rule_X2_X3": "B BETTER if paired Sharpe(B) > Sharpe(L) in >= 40 of 50 runs AND the median paired maxDD change is not worse than -5 pp; L BETTER symmetric; otherwise NO CLEAR DIFFERENCE",
+  "decision_rule_X1": "difference whose 98.33 % day-clustered CI excludes 0"
+ },
+ "descriptive": ["stop-out share, trail share, time share, median hold, win rate per exit", "per-setup paired difference (setups with >= 200 trades)", "price bands $5-21 / $21-89 / $89+", "the X2 run without the drawdown throttle (the 15 % halt can freeze an account)", "R-multiple view: ret / stop distance"],
+ "verdict": {
+  "SWITCH_CANDIDATE": "B better in X2 (the live account geometry) -> recommend switching the live exit to B; the user decides",
+  "KEEP_LIVE": "L better in X2 -> keep the structural stop; record that it beat the Book exit for the live account",
+  "NO_CLEAR_DIFFERENCE": "neither -> no change (status quo), both documented",
+  "note": "X1 and X3 explain WHY; only X2 maps to the live book"
+ },
+ "stop_rules": ["spec sealed before any number; no parameter changes after", "no extra exits or variants", "nothing changes in the Brain from this run; the user decides on the verdict"]
+}
