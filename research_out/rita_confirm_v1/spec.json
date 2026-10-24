@@ -1,0 +1,20 @@
+{
+ "name": "RITA_CONFIRM_V1",
+ "sealed": "2026-10-25",
+ "type": "RETROSPECTIVE on explored data: 'BR with an Edge fire +1.17' was SEEN in RITA_V1 (as RITA-with-edge vs RITA-without-edge); a PASS licenses only a forward seal",
+ "question": "Does a same-day RITA entry code CONFIRM an Edge-board fire — is an Edge fire WITH a RITA entry code better than an Edge fire WITHOUT one, inside the same setup?",
+ "user_decision": "user 2026-10-25: 'BR da Edge ertad gamiteste da saertod RITA + EDGE … damatebiti konfirmacia', plan approved 'ki'",
+ "fires": "Edge-board fires (research_out/udn_confirm_v1/edge_fires.parquet) inside Book.ok (common.py), one per (ticker, date); setup = the first code of the fire's codes",
+ "rita": "data/rita_signals.parquet; a fire is RITA-confirmed when the SAME (ticker, date) carries the code(s) below",
+ "outcome": "Book.adj (entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus the date x band x ATR-quintile control mean)",
+ "statistic": "within-setup contrast: adj demeaned inside each setup (setup fixed effect, demeaning inside each window separately), then mean(confirmed) - mean(not confirmed) of the demeaned values; day-clustered bootstrap (common.ci_diff, 2000 draws, seed 20261025)",
+ "tests": {
+  "family": "k = 2, one-sided, alpha 0.025 -> lower bound = 2.5th percentile (ci_diff at lvl 95)",
+  "T1": "confirmed = any of LBR BRK BCONT TCE TCBR PCONT BR on the fire's day; all Edge fires",
+  "T2": "confirmed = BR on the fire's day; fires restricted to tickers present in the 4H database (BR needs 4H / 1H), both groups",
+  "pass": "VERIFY (2024-01-01..2026-07-20) difference >= +1.0 pp AND lower bound > 0 AND MINE (2021-10-04..2023-12-31) difference > 0 AND >= 2 of 2024/2025/2026 positive"
+ },
+ "descriptive": ["each entry code alone as the confirmer", "RITA code anywhere in t-2..t", "price bands", "share of Edge fires confirmed", "raw (not demeaned) means of both groups"],
+ "verdict": {"FORWARD_CANDIDATE": "a test passes -> forward seal + an optional ⚠️/✓ chip by the user's decision; nothing into the Brain", "NULL": "no test passes"},
+ "stop_rules": ["spec sealed before any number of this contrast", "no other codes, windows or confirm definitions in the verdict"]
+}
