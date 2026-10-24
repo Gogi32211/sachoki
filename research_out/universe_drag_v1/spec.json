@@ -1,0 +1,30 @@
+{
+ "name": "UNIVERSE_DRAG_V1",
+ "sealed": "2026-10-24",
+ "question": "BRAIN_ACCOUNT_WATERFALL_V1: random entries in the Brain's liquid universe lose ~3 %/yr (SPY +11.8 %), and the live Brain account is ~0. (A) Where does the universe drag come from? (B) Does restricting the Brain's candidates to a better universe fix the ACCOUNT — beyond just playing on a better field?",
+ "user_decision": "user 2026-10-24: 'ki, b gaakete', plan approved 'ki'",
+ "reuse": "research_out/brain_account_waterfall_v1 (run.py, account2.py: S1..S6 pipelines, C2 random entries, 50 paired runs = tie seeds 20261026..35 x offsets 0,5,10,15,20) and research_out/exit_compare_v1/trades.parquet",
+
+ "filters_at_fire_bar_D": {
+  "SIZE": "dollar volume close_D x avg_vol_20d_D in the TOP TERCILE of that date's liquid rows (cross-sectional rank pct >= 2/3; liquid as expectation.build: close >= 5, close*avg_vol_20d >= 3e6, finite ATR%)",
+  "RS": "ratio = close / SPY close; RS-intact if ratio_D > EMA200(ratio) (ewm span 200, adjust=False, ticker's own history, needs >= 150 bars) — the 🏆 RS gate definition",
+  "BOTH": "SIZE and RS",
+  "note": "all inputs known at the close of D; the sp500/nasdaq/russell2k labels are CURRENT memberships (look-ahead) and are used only descriptively"
+ },
+
+ "part_A_diagnosis_descriptive": "random entries (C2: every-40th liquid bar, seeded phase) under S1 mechanics (next-open entry, Book exit, 10 equal-weight slots) split by: dollar-volume quintile (that date), price band $5-21/$21-89/$89+, sector (data/sector_map.json), RS-intact yes/no, universe label (descriptive only); report CAGR, Sharpe, maxDD, mean per-trade raw return, 2022",
+
+ "part_B_tests": {
+  "pipeline": "the LIVE pipeline = S6 with the live-like allocator (the throttle shrinks the book's risk and gross budgets, as brain/live.py run_universe does since 2026-10-24): pullback entry, structural-stop exit L, Brain sizing + envelope, dd_cut {0.05:0.75, 0.10:0.50, 0.15:0.25}",
+  "family": "k = 3 (SIZE, RS, BOTH)",
+  "rule": "a filter HELPS if (1) paired Sharpe(filtered) > Sharpe(unfiltered) in >= 40 of 50 runs AND (2) the median paired maxDD change is not worse than -5 pp AND (3) inside the filtered universe the signals beat random entries put through the same filtered pipeline (C2 restricted by the same filter) on Sharpe in >= 35 of 50 paired runs",
+  "metrics": "CAGR, Sharpe, maxDD (daily MTM), 2022, mean gross, trades; medians over 50 runs and paired win counts"
+ },
+ "descriptive": ["the same three filters on S3 (pullback + Book exit, 10 equal slots)", "SPY over the same calendar", "per-year returns of the filtered live account", "share of candidates removed by each filter"],
+ "verdict": {
+  "FILTER_CANDIDATE": "one or more filters HELP -> recommend the best one as a Brain universe restriction; the user decides; a forward check of the live book follows",
+  "FIELD_ONLY": "a filter improves the account (1)+(2) but fails (3) -> the gain is the field, not the signals: consider the index instead",
+  "NULL": "no filter improves the account"
+ },
+ "stop_rules": ["spec sealed before any number", "no other filters, thresholds or pipelines", "nothing changes in the Brain"]
+}
