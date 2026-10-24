@@ -771,7 +771,12 @@ const ROWS = [
       const fly = b.fly_fresh && f.length ? [`✦${f[0]}`, ...f.slice(1)] : f
       return [...fly, ...(b.edges ?? [])]   // FLY leads whenever the bar has one
     },
+    // ↺ (WEEKLY_CTX_V1 C, 2026-10-24): this setup ALREADY fired on the previous week's WEEKLY bar → the daily fire is
+    // late: −0.67 pp vs other fires (VERIFY 2024-26, every year); the Brain sizes it ×0.8 (gate_wk_repeat).
+    chipSuffix: (s, b) => (b?.edges_wrep ?? []).includes(s) ? '↺' : null,
     sigTitle: (s, b) => {
+      if ((b?.edges_wrep ?? []).includes(s))
+        return `↺ ${s} already fired on LAST WEEK's weekly bar — this daily fire comes late: −0.67 pp vs other fires (WEEKLY_CTX_V1, 2024-26, every year). The Brain sizes it ×0.8.`
       if (s.startsWith('✦'))
         return '✦ FLY-fresh — first FLY after ≥15 bars of silence: +0.84%/PF1.13/+4.3σ, 5-6yr, TRAIN & TEST positive. (2nd-appearance waiting tested: edge gone — act on the first.)'
       if (s.startsWith('FLY')) return `FLY signal: ${s}`
@@ -1682,9 +1687,11 @@ function ChipRow({ row, bars }) {
                   // lay out differently), and anything wider than 3 glyphs.
                   // [...s].length, not s.length — an emoji is two UTF-16 units.
                   className={`px-1 py-px rounded border border-white/10 font-mono leading-none
-                              ${row.chipCols === 2 && (si === 0 || [...s].length > 3) ? 'col-span-2' : ''} ${row.chipCls(s, b)}`}
+                              ${row.chipCols === 2 && (si === 0 || [...s].length > 3) ? 'col-span-2' : ''} ${row.chipCls(s, b)}
+                              ${row.chipSuffix?.(s, b) ? 'outline outline-1 outline-dashed outline-orange-400' : ''}`}
                   style={{ fontSize: row.chipCols === 2 ? 11 : 12 }}>
                   {s}
+                  {row.chipSuffix?.(s, b) && <sup className="ml-px text-orange-300 font-bold" style={{ fontSize: 11 }}>{row.chipSuffix(s, b)}</sup>}
                 </span>
               ))}
             </div>

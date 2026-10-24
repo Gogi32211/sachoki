@@ -6032,6 +6032,24 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                     _b["edges"] = _e
         except Exception:
             log.warning("edge attach skipped", exc_info=True)
+        # 🗓 ↺W (WEEKLY_CTX_V1 C, 2026-10-24): which of the bar's Edge codes ALREADY fired on the previous complete
+        # week's WEEKLY bar (data/weekly_ctx.parquet, nightly) — a late daily fire, −0.67 pp; the Brain sizes it ×0.8.
+        try:
+            import datetime as _dtx
+            import pyarrow.parquet as _pqx
+            _wpath = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "weekly_ctx.parquet")
+            _wt = _pqx.read_table(_wpath, columns=["k", "w_codes"], filters=[("ticker", "==", ticker.upper())]).to_pandas()
+            _wk = {int(k): set(str(c).split()) for k, c in zip(_wt.k, _wt.w_codes) if c}
+            for _b in result:
+                if not _b.get("edges"):
+                    continue
+                _d0 = _dtx.date.fromisoformat(str(_b.get("date"))[:10])
+                _y, _w, _ = (_d0 - _dtx.timedelta(days=_d0.weekday() + 7)).isocalendar()
+                _hit = [c for c in _b["edges"] if c in _wk.get(_y * 100 + _w, ())]
+                if _hit:
+                    _b["edges_wrep"] = _hit
+        except Exception:
+            log.debug("weekly-repeat attach skipped", exc_info=True)
         # 🏅 RANK_V1 per bar (2026-09-07): the fire's expected edge (sealed A table) as a percentile of that
         # day's fires across the frame — same warm frame, last 270 sessions; cold frame → row stays empty.
         try:
