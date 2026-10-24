@@ -1,0 +1,25 @@
+{
+ "name": "RITA_PAIR_V1",
+ "sealed": "2026-10-25",
+ "question": "User: 'iqneb RITA shesabamis signalebs avsebs gansxvavebuli logikebit igive adgili' — inside an Edge family, is a fire WITH a RITA code of the SAME logic in t-2..t better than a fire of that family WITHOUT it (strengthen / filter)?",
+ "user_decision": "user 2026-10-25, plan approved 'ki'",
+ "pair_choice": "by logic and by RITA_OVERLAP_V1 co-occurrence lift (no outcome was used to choose)",
+ "pairs": {
+  "P1": {"edge_codes": ["HB15"], "rita": ["TCPB", "PB"]},
+  "P2": {"edge_codes": ["ATM"], "rita": ["TCPB", "PB"]},
+  "P3": {"edge_codes": ["🧊CF"], "rita": ["CMP", "BASE"]},
+  "P4": {"edge_codes": ["G3", "G3L46", "G3²", "G3RL", "G3²RL🟡"], "rita": ["PB", "TCPB"]},
+  "P5": {"edge_codes": ["PAR"], "rita": ["BRK"]}
+ },
+ "fires": "Edge-board fires (research_out/udn_confirm_v1/edge_fires.parquet) inside Book.ok, one per (ticker, date); a fire belongs to a pair's family when any of its codes is in edge_codes",
+ "with_rita": "the same ticker has any of the pair's RITA codes on t, t-1 or t-2 (data/rita_signals.parquet)",
+ "outcome": "Book.adj (entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus the date x band x ATR-quintile control mean)",
+ "tests": {
+  "family": "k = 5, one-sided, alpha 0.01 each -> lower bound = 1st percentile of 2000 day-clustered draws (common.ci_diff at lvl 98, seed 20261025)",
+  "statistic": "mean adj(with) - mean adj(without) inside the family",
+  "pass": "VERIFY (2024-01-01..2026-07-20) difference >= +1.0 pp AND lower bound > 0 AND MINE (2021-10-04..2023-12-31) difference > 0 AND >= 2 of 2024/2025/2026 positive AND n(with) >= 300 in VERIFY"
+ },
+ "descriptive": ["both group means (strengthen vs filter reading)", "same-day-only variant", "price bands"],
+ "verdict": {"BOOSTER_CANDIDATE": "a pair passes -> forward seal; the user decides on a Brain gate after it", "NULL": "no pair passes"},
+ "stop_rules": ["sealed before any number of these pairs", "no other pairs / windows in the verdict"]
+}
