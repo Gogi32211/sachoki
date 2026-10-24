@@ -2416,6 +2416,8 @@ export default function SuperchartPanel({
       'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
       'EV_N','EV_AX',
+      // ⚖️W (2026-10-24): weekly count — axes present on ANY day of the ISO week, on the week's last trading day only
+      'EV_W_N','EV_W_AX',
       // ⛰ VBZ (2026-10-22): state vs the latest volume-peak body zone (A above · I inside · B below), flip ↑/↓, zone top/bot — descriptive (VBB_RETEST_V1 0/8)
       'VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT',
       // 📶 TC (2026-10-22): Webull / Trading Central technical-signal mirror (backend/tc_events.py) — descriptive, TC_EVENTS_V1 0/24
@@ -2716,6 +2718,7 @@ export default function SuperchartPanel({
       ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
+      b.evw_n ?? '', b.evw_ax ?? '',
       b.vbz_state ?? '', b.vbz_flip ?? '', b.vbz_top ?? '', b.vbz_bot ?? '',
       (b.tc_bull ?? []).join(' '), (b.tc_bear ?? []).join(' '), (b.tc_bull_w ?? []).join(' '), (b.tc_bear_w ?? []).join(' '),
       b.anat_v ?? '', b.anat_s ?? '', b.anat_rs == null ? '' : (b.anat_rs ? 1 : 0), b.anat_rs_sec == null ? '' : (b.anat_rs_sec ? 1 : 0),
@@ -3153,6 +3156,30 @@ export default function SuperchartPanel({
                           <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
                               title={v == null ? '' : `⚖️ ${v}/8 axes agree (t-2..t)${ax ? ': ' + ax : ''}\n0 → 6 % bottoms · 5+ → 25 % (BOTTOM_EVIDENCE_V1) · identification/veto, not direction`}>
+                            {v == null ? '' : v}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
+                  /* ⚖️W (2026-10-24, user "kviris chartidan … rogorc gvaqvs eseni"): the WEEKLY evidence count — an axis counts
+                     if it was present on ANY day of the ISO week, stamped on the week's last trading day (like 📶W); the
+                     unfinished week is not shown. Same 8 axes as ⚖️. Descriptive: never measured on weekly. backend/evidence.py */
+                  add('evidencew', '⚖️ EVIDENCE·W', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="⚖️W — WEEKLY evidence: how many of the same 8 axes (E edge · C CONF>0 · A ▽△ 🔻💪 · M 4H∧1H echo · T 🔄+ · V volume ≥2× · S spring/coil · Q EMA200+RS) were present on at least one day of the week. Shown on the week's last trading day; the current, unfinished week is not shown. Descriptive only — the ⚖️ ladder was measured on daily bars, never on weekly.">⚖️W</td>
+                      {bars.map((b, i) => {
+                        const v = b.evw_n
+                        const cls = v == null ? '' : v >= 6 ? 'text-emerald-300 font-bold' : v >= 4 ? 'text-amber-300 font-semibold'
+                                  : v >= 2 ? 'text-md-on-surface-var' : 'text-rose-400/80'
+                        const names = { E: 'EDGE', C: 'CONF>0', A: '▽△ 🔻💪', M: '4H∧1H echo', T: '🔄+', V: 'vol ≥2×', S: 'spring/coil', Q: 'EMA200+RS' }
+                        const ax = (b.evw_ax || '').split('').map(k => names[k] || k).join(' · ')
+                        return (
+                          <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
+                              title={v == null ? '' : `⚖️W ${v}/8 axes present during this week${ax ? ': ' + ax : ''}\nweekly union of the daily axes · descriptive, unmeasured`}>
                             {v == null ? '' : v}
                           </td>
                         )

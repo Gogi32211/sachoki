@@ -120,6 +120,21 @@ def attach_bars(result: list, ticker: str) -> None:
         win = per[max(0, i - 2):i + 1].any(axis=0); win[4] = per[i, 4]          # 🔄+ counts on this bar only
         b["ev_n"] = int(win.sum())
         b["ev_ax"] = "".join(code for (code, _), on in zip(AXES, win) if on)
+    # ⚖️W (2026-10-24, user): the WEEKLY count — an axis counts if it was present on ANY day of the ISO week (the
+    # per-day flags, not the 3-bar window), stamped on the week's last trading day like 📶 TC·W. The final week is
+    # left out unless it ended on a Friday (an unfinished week would repaint). Descriptive, never measured.
+    import datetime as _dt
+    wk = [_dt.date.fromisoformat(d).isocalendar()[:2] for d in dates]
+    j = 0
+    while j < n:
+        k = j
+        while k + 1 < n and wk[k + 1] == wk[j]:
+            k += 1
+        if k + 1 < n or _dt.date.fromisoformat(dates[k]).weekday() == 4:
+            u = per[j:k + 1].any(axis=0)
+            result[k]["evw_n"] = int(u.sum())
+            result[k]["evw_ax"] = "".join(code for (code, _), on in zip(AXES, u) if on)
+        j = k + 1
 
 
 _VOL: list = [0.0, {}]        # [ts, {ticker: (date, volume)}]
