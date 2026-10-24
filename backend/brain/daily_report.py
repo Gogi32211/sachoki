@@ -180,13 +180,30 @@ def main() -> None:
             dec.append({"ticker": x.get("ticker"), "action": label, "edge": x.get("edge"),
                         "level": x.get("below") or x.get("entry"), "shares": x.get("shares"),
                         "why": x.get("why") or x.get("reason") or ""})
+    # 📗 Brain-FULL (2026-10-24): the second paper book — its account and today's decisions
+    full_acct, full_today = {}, []
+    try:
+        from brain.fullbook import full_book, FULL_LOG
+        from brain import journal as _jr
+        with full_book():
+            full_acct = _jr.account_state()
+        full_today = [e for e in _j(FULL_LOG, []) if e.get("date") == today]
+    except Exception as e:
+        full_acct = {"error": str(e)[:120]}
+    for e in full_today:
+        dec.append({"ticker": e.get("ticker"), "action": f"FULL {e.get('action')} ×{e.get('size') or ''}".strip(),
+                    "edge": e.get("edge"), "level": None, "shares": None,
+                    "why": f"{e.get('result', '')} — {e.get('reason', '')}"[:300]})
     health = health_rows(dmax)
     status = "FAIL" if any(h["status"] == "FAIL" for h in health) else ("WARN" if any(h["status"] == "WARN" for h in health) else "OK")
     equity = round(start + realized + unreal, 2)
     summary = [{"as_of": today, "db_session": dmax, "status": status, "equity": equity, "start_capital": start,
                 "realized": realized, "unrealized": round(unreal, 2), "open_positions": len(pos), "closed_trades": len(closed),
                 "wins": sum(1 for t in closed if t["pnl"] > 0), "candidates": take.get("n_allocated"),
-                "taken_today": len(take.get("taken", []) or []), "orders_placed": len(take.get("placed", []) or [])}]
+                "taken_today": len(take.get("taken", []) or []), "orders_placed": len(take.get("placed", []) or []),
+                "full_equity": full_acct.get("equity"), "full_open": full_acct.get("open_positions"),
+                "full_closed": full_acct.get("n_closed"), "full_realized": full_acct.get("realized_pnl"),
+                "full_decisions_today": len(full_today)}]
     hist = [h for h in _j(os.path.join(OUT, "history.json"), []) if h.get("date") != today]
     hist.append({"date": today, "equity": equity, "realized": realized, "unrealized": round(unreal, 2), "open_positions": len(pos)})
     hist.sort(key=lambda r: r["date"])

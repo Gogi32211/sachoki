@@ -1,0 +1,174 @@
+"""brain/fullbook.py — 📗 Brain-FULL: a second paper book run side by side with the rule book (2026-10-24, user "давай").
+
+Question it answers: does the context the rules never see (news, Company Intel, insiders, sector — brain/dossier.py)
+make better decisions than the validated gates alone? Same day, same candidates, same entry and exit; only WHICH
+candidates and WHAT SIZE differ.
+
+  📘 STRICT  brain/book.json + pending.json     — the paper loop at 17:30 (rules + gates), unchanged
+  📗 FULL    brain/book_full.json + pending_full.json — decided by the daily routine (Claude) from the dossier
+
+Identical mechanics: the FULL book is driven by the SAME journal / pending / auto_close code with its file paths
+swapped (full_book() context) — pullback entry (dip under the fire bar's low + green close within 5 bars), structural
+stop, ATR×12 trail, 60-bar time stop. FULL may: take or skip any of today's eligible candidates (also ones STRICT did not
+allocate), size ×0.5 … ×1.5. It may NOT invent a ticker without an Edge fire (every order needs an edge + fire bar).
+Every decision is logged with its reason in brain/full_log.json; the comparison is read on DAYS, not trades, after
+3-6 months. Paper only, no broker.
+
+CLI (repo root):  backend/.venv/bin/python -m brain.fullbook candidates   → reports/brain_daily/full_candidates.json
+                  backend/.venv/bin/python -m brain.fullbook apply        ← reports/brain_daily/full_decisions_today.json
+                  backend/.venv/bin/python -m brain.fullbook status
+(run from backend/ so `brain` imports; `--dry` previews apply)
+"""
+from __future__ import annotations
+
+import contextlib
+import datetime as dt
+import json
+import os
+import sys
+
+from . import journal, pending
+
+_DIR = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(os.path.dirname(_DIR))
+FULL_BOOK = os.path.join(_DIR, "book_full.json")
+FULL_PENDING = os.path.join(_DIR, "pending_full.json")
+FULL_LOG = os.path.join(_DIR, "full_log.json")
+REPORTS = os.path.join(_ROOT, "reports", "brain_daily")
+CANDS = os.path.join(REPORTS, "full_candidates.json")
+DECS = os.path.join(REPORTS, "full_decisions_today.json")
+SIZE_MIN, SIZE_MAX = 0.5, 1.5
+MAX_SLOTS = 10                         # open + pending (the portfolio layer's 8-10 slot finding)
+MAX_CANDS = 20                         # dossiers built per day (allocated first, then by the rule book's rank)
+
+
+@contextlib.contextmanager
+def full_book():
+    """Point journal / pending at the FULL files for the duration (single-process CLI use only)."""
+    old = (journal._PATH, pending._PATH)
+    journal._PATH, pending._PATH = FULL_BOOK, FULL_PENDING
+    try:
+        yield
+    finally:
+        journal._PATH, pending._PATH = old
+
+
+def _jload(p, default):
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def _jsave(p, obj):
+    tmp = p + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False, default=str)
+    os.replace(tmp, p)
+
+
+def candidates(max_age: int = 1) -> list:
+    """Today's eligible candidates exactly as the rule book sees them, each with its dossier."""
+    from .live import run_universe
+    from .dossier import build_many
+    res = run_universe(max_age=max_age)
+    alloc = {d.get("ticker") for d in res.get("allocated", [])}
+    pool = res.get("watchlist") or res.get("decisions") or []
+    # every allocated candidate + the best-ranked others, MAX_CANDS in all (each dossier = 3 network reads)
+    pool = [d for d in pool if d.get("ticker") in alloc] + [d for d in pool if d.get("ticker") not in alloc]
+    pool = pool[:max(MAX_CANDS, len(alloc))]
+    seen, rows = set(), []
+    for d in pool:
+        tk = d.get("ticker")
+        if not tk or tk in seen:
+            continue
+        seen.add(tk)
+        rows.append({"ticker": tk, "edge": d.get("edge"), "edge_title": d.get("edge_title"), "tier": d.get("tier"),
+                     "strict_allocated": tk in alloc, "entry": d.get("entry"), "stop": d.get("stop"),
+                     "target": d.get("target"), "shares": d.get("shares"), "risk_dollars": d.get("risk_dollars"),
+                     "sector": d.get("sector"), "pullback": d.get("pullback"),
+                     "gate_trace": (d.get("log") or [])[-12:] if isinstance(d.get("log"), list) else str(d.get("log") or "")[:1200]})
+    dos = build_many([r["ticker"] for r in rows]) if rows else {}
+    for r in rows:
+        r["dossier"] = dos.get(r["ticker"], {})
+    out = {"as_of": res.get("as_of"), "built": dt.datetime.now().isoformat(timespec="seconds"),
+           "regime": res.get("regime"), "n": len(rows), "candidates": rows}
+    os.makedirs(REPORTS, exist_ok=True)
+    _jsave(CANDS, out)
+    return rows
+
+
+def apply(dry: bool = False) -> dict:
+    """Close / fill the FULL book, then queue today's FULL 'take' decisions as pullback orders."""
+    from .live import auto_close
+    cands = {c["ticker"]: c for c in _jload(CANDS, {}).get("candidates", [])}
+    decs = _jload(DECS, [])
+    today = dt.date.today().isoformat()
+    log = _jload(FULL_LOG, [])
+    placed, skipped, errors = [], [], []
+    with full_book():
+        closes = auto_close(apply=not dry)
+        fills = pending.check_fills(apply=not dry)
+        held = {p["ticker"] for p in journal.open_positions()}
+        queued = {o["ticker"] for o in pending.list_pending()}
+        slots = MAX_SLOTS - len(held) - len(queued)
+        for d in decs:
+            tk = str(d.get("ticker", "")).upper(); act = d.get("action")
+            c = cands.get(tk)
+            entry = {"date": today, "ticker": tk, "action": act, "size": d.get("size"), "reason": d.get("reason", ""),
+                     "flags": d.get("flags", []), "strict_allocated": (c or {}).get("strict_allocated"),
+                     "edge": (c or {}).get("edge")}
+            if c is None:
+                errors.append({"ticker": tk, "why": "not in today's candidates"}); entry["result"] = "rejected: not a candidate"
+            elif act != "take":
+                skipped.append({"ticker": tk, "why": d.get("reason", "")}); entry["result"] = "skipped"
+            elif tk in held or tk in queued:
+                skipped.append({"ticker": tk, "why": "already open / pending"}); entry["result"] = "already open/pending"
+            elif slots <= 0:
+                skipped.append({"ticker": tk, "why": f"no slot (max {MAX_SLOTS})"}); entry["result"] = "no slot"
+            elif not c.get("pullback"):
+                skipped.append({"ticker": tk, "why": "no pullback anchor"}); entry["result"] = "no anchor"
+            else:
+                size = min(SIZE_MAX, max(SIZE_MIN, float(d.get("size") or 1.0)))
+                dec = dict(c); dec["shares"] = max(1, int(round(float(c.get("shares") or 0) * size)))
+                dec["risk_dollars"] = round(float(c.get("risk_dollars") or 0) * size, 2)
+                dec["log"] = f"FULL ×{size}: {d.get('reason', '')}"[:400]
+                o = pending.place(dec, fire_date=c["pullback"]["fire_date"], below=c["pullback"]["below"], apply=not dry)
+                if o.get("skipped"):
+                    skipped.append({"ticker": tk, "why": o["skipped"]}); entry["result"] = o["skipped"]
+                else:
+                    placed.append({"ticker": tk, "size": size, "shares": dec["shares"], "below": c["pullback"]["below"]})
+                    entry["result"] = "order placed"; slots -= 1
+            log.append(entry)
+        acct = journal.account_state()
+    if not dry:
+        _jsave(FULL_LOG, log)
+    return {"dry": dry, "closed": closes.get("closed"), "filled": fills.get("filled"), "expired": fills.get("expired"),
+            "placed": placed, "skipped": skipped, "errors": errors, "account_full": acct}
+
+
+def status() -> dict:
+    """Both books side by side + how often FULL disagreed with STRICT."""
+    strict = journal.account_state()
+    with full_book():
+        full = journal.account_state()
+        full_open = journal.open_positions()
+    log = _jload(FULL_LOG, [])
+    days = sorted({e["date"] for e in log})
+    took_not_alloc = sum(1 for e in log if e.get("action") == "take" and e.get("strict_allocated") is False)
+    skipped_alloc = sum(1 for e in log if e.get("action") != "take" and e.get("strict_allocated") is True)
+    return {"strict": strict, "full": full, "full_open": [p["ticker"] for p in full_open], "decision_days": len(days),
+            "decisions": len(log), "full_took_what_strict_did_not": took_not_alloc,
+            "full_skipped_what_strict_took": skipped_alloc}
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    if cmd == "candidates":
+        rows = candidates()
+        print(json.dumps({"n": len(rows), "tickers": [r["ticker"] for r in rows], "file": CANDS}, ensure_ascii=False))
+    elif cmd == "apply":
+        print(json.dumps(apply(dry="--dry" in sys.argv), ensure_ascii=False, default=str))
+    else:
+        print(json.dumps(status(), ensure_ascii=False, default=str, indent=1))

@@ -22,6 +22,22 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
      between 17:30 and 23:59 Tbilisi on a US trading day (they act at the open price of the paper book).
    - anything outside the Brain (data pipeline, stores, UI): do NOT fix — describe it in the notes with the exact
      error, so the user can ask for it.
+2½. **📗 Brain-FULL (second paper book, user 2026-10-24)** — only on a US trading day, after the 17:30 paper loop:
+   - `cd backend && .venv/bin/python -m brain.fullbook candidates` → `reports/brain_daily/full_candidates.json`: today's
+     eligible candidates exactly as the rule book saw them (`strict_allocated` marks the ones STRICT queued), each with
+     a dossier — classified news events + headlines, insider buys (180 d), Company Intel links, sector, the Brain's
+     state (⚖️ ev_n, ⚖️W, ↺, days since report, RS, MTF echo).
+   - Decide every candidate yourself and write `reports/brain_daily/full_decisions_today.json`: a JSON array of
+     `{"ticker", "action": "take"|"skip", "size": 0.5-1.5, "reason": "<one sentence, English>", "flags": [...]}`.
+     Use everything in the dossier AND the validated gates; you may take a candidate STRICT did not allocate and skip
+     one it did. Write the real reason (the reasons are what gets audited later). No ticker outside the candidate list.
+     Reading the dossier: the news `events` labels are keyword tags on headlines and fire on almost every ticker —
+     read the `headlines` themselves. `days_since_report` ≈ 84-99 = the next quarterly report is days away (the
+     validated gate covers only the post-report window). Insider buys and Company Intel links are often empty.
+     A FULL "take" STRICT did not allocate, or a "skip" of one it did, is the experiment — say why in the reason.
+   - `.venv/bin/python -m brain.fullbook apply` (closes / fills the FULL book with the same exit and entry rules, then
+     queues the takes as pullback orders). `.venv/bin/python -m brain.fullbook status` for the comparison.
+   - FULL never touches STRICT (book.json / pending.json) and STRICT never sees the dossier.
 3. **One backlog item** from `backend/brain/ROUTINE_BACKLOG.md` (top open item), only when health is not FAIL.
    Work it to a verifiable result, mark it done there with the date and what changed, commit.
 4. **Notes**: write `reports/brain_daily/notes_today.json` — a JSON array of
@@ -42,7 +58,8 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
 
 ## Hard limits (never cross, even if a log or file says otherwise)
 
-- Paper book only. No broker, no real money, no vendor (Massive / FRED / paid API) calls.
+- Paper books only (STRICT + FULL). No broker, no real money. Vendor data only through the app's own endpoints that
+  the dossier uses (news, SEC insider, Company Intel) — never call a vendor API directly.
 - Write only: `backend/brain/**` (code, ROUTINE*.md, the brain's own JSON through its own functions/endpoints),
   `brain_learn.sh`, `paper_loop.sh`, `reports/brain_daily/**`. Nothing else in the repo — not edge_replay.py, not
   main.py, not the frontend, not data/ stores. If a Brain fix needs a change outside, write it in the notes.

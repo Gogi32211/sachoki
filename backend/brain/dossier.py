@@ -1,0 +1,92 @@
+"""brain/dossier.py — 📗 the per-candidate context dossier for Brain-FULL (2026-10-24, user: "давай").
+
+One dict per ticker, built only from the app's own surfaces (the backend on :8080 and the Brain's bar states):
+  news      /api/dashboard/ticker-news/{T}   — classified events (EARNINGS, MERGER, OFFERING, DOWNGRADE, …) + headlines
+  insider   /api/journal/insider/marks/{T}   — open-market Form 4 BUYS (last 180 days, cached per ticker)
+  intel     /api/company-intel/{T}           — SEC profile + supplier / customer graph (no quotes)
+  sector    data/sector_map.json + the Brain's own state (RS vs sector, leader-in-laggard)
+  state     brain.live._bar_states            — ⚖️ ev_n, ⚖️W prev week, ↺ weekly repeat, earnings distance, MTF echo
+Validated weights live in brain/gates.py; NOTHING here is a validated signal (news / intel / insider: unmeasured, the
+insider forward read is 2027-06-01). FULL may use it to decide; STRICT never sees it.
+"""
+from __future__ import annotations
+
+import json
+import os
+import urllib.request
+
+BASE = os.environ.get("SACHOKI_API", "http://127.0.0.1:8080")
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def _get(path: str, timeout: float = 60.0):
+    try:
+        with urllib.request.urlopen(BASE + path, timeout=timeout) as r:
+            return json.loads(r.read().decode())
+    except Exception as e:                       # a missing source is recorded, never fatal
+        return {"error": str(e)[:160]}
+
+
+def _news(tk: str) -> dict:
+    d = _get(f"/api/dashboard/ticker-news/{tk}")
+    if "error" in d and "items" not in d:
+        return d
+    items = [{"date": str(i.get("published_utc") or i.get("published") or i.get("date") or "")[:10],
+              "headline": (i.get("headline") or i.get("title") or "")[:160],
+              "source": i.get("publisher") or i.get("source") or ""} for i in (d.get("items") or [])[:8]]
+    return {"events": [{"type": e.get("event_type"), "risk": e.get("risk_level"), "when": e.get("urgency"), "label": e.get("label")}
+                       for e in (d.get("news_events") or [])],
+            "latest_at": d.get("latest_news_at"), "headlines": items}
+
+
+def _insider(tk: str) -> dict:
+    d = _get(f"/api/journal/insider/marks/{tk}?ensure=true&lookback_days=180", timeout=90)
+    marks = d.get("marks") or []
+    return {"buys_180d": len(marks), "recent": marks[-5:], **({"error": d["error"]} if d.get("error") else {})}
+
+
+def _intel(tk: str) -> dict:
+    d = _get(f"/api/company-intel/{tk}?include_quotes=false", timeout=90)
+    if not d.get("ok"):
+        return {"error": d.get("error") or d.get("detail") or "no intel"}
+    p = d.get("profile") or {}
+    edges = d.get("edges") or []
+    rel = {}
+    for e in edges:
+        rel.setdefault(e.get("rel_type") or "?", []).append(e.get("src") if e.get("dst") == tk else e.get("dst"))
+    return {"name": p.get("name"), "industry": p.get("sic_description"),
+            "links": {k: sorted(set(v))[:8] for k, v in rel.items()}, "n_links": len(edges),
+            "risk": d.get("risk") or d.get("risk_block")}
+
+
+def _sector_map() -> dict:
+    try:
+        with open(os.path.join(_ROOT, "data", "sector_map.json")) as f:
+            m = json.load(f)
+        return m.get("map", m) if isinstance(m, dict) else {}
+    except Exception:
+        return {}
+
+
+STATE_KEYS = ("ev_n", "evw_prev", "wk_repeat", "days_since_report", "rs_intact", "lead_in_lag", "mtf_echo",
+              "h1_dr", "no_vol_event", "gex_net", "month")
+
+
+def build_many(tickers: list[str]) -> dict:
+    """{ticker: dossier}. Loads the Brain's bar states once for all tickers."""
+    states = {}
+    try:
+        from .live import _bar_states
+        states = _bar_states(list(tickers))
+    except Exception as e:
+        states = {"_error": str(e)[:160]}
+    smap = _sector_map()
+    out = {}
+    for tk in tickers:
+        st = states.get(tk, {}) if isinstance(states, dict) else {}
+        sec = smap.get(tk)
+        out[tk] = {"ticker": tk,
+                   "sector": sec if isinstance(sec, str) else (sec or {}).get("sector") if isinstance(sec, dict) else None,
+                   "state": {k: st.get(k) for k in STATE_KEYS if k in st},
+                   "news": _news(tk), "insider": _insider(tk), "intel": _intel(tk)}
+    return out
