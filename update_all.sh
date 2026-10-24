@@ -203,6 +203,18 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     # read by the Brain's gate_wk_evidence (×1.1) / gate_wk_repeat (×0.8). Needs the EVIDENCE store above. ~1.5 min.
     echo "──── 🗓 weekly context store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python weekly_ctx_build.py || { echo "  ⚠ weekly context store failed (Brain weekly gates abstain)"; DEGRADED=1; }
+    # 📈 Brain reality check (2026-10-24): backtest expectations under the Brain's OWN exit, the sealed drift detector
+    # (research_out/brain_drift_v1, seal 3c7e793e3d92ba0c — replaces revalidate's calendar-year rule) and the
+    # execution audit (fill rate, unfilled-order shadow outcomes). Read-only for trading; reports only.
+    echo "──── 📈 Brain expectations / drift / execution audit  ($(date '+%T')) ────"
+    nice -n 15 .venv/bin/python -m brain.expectation build || echo "  ⚠ brain expectations failed"
+    nice -n 15 .venv/bin/python -m brain.drift || echo "  ⚠ brain drift failed"
+    nice -n 15 .venv/bin/python -m brain.execution_audit || echo "  ⚠ execution audit failed"
+    # 🧭 STRUCTURAL_KNN_V1 forward log (sealed 8478fc6cb015d6c8, 2026-10-24): the frozen kNN/ridge model's predictions
+    # for the session's Edge fires → data/knn_fwd/preds_<date>.parquet, written ONCE, read not before 2027-10-01.
+    # Needs the EVIDENCE store above (ev_n). Builds the edge frame (~3 min). Research only, nothing reads it.
+    echo "──── 🧭 kNN forward log  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python knn_fwd_log.py || echo "  ⚠ kNN forward log failed (that session stays unlogged)"
     # 🚀 pump analogs (2026-10-24): the session's pumps (≥+15 %, ≥$2, ≥$10M) + their 40 nearest historical analogs and
     # what those did next → data/pumps/latest.json, read by /api/pumps/latest and the Übersicht desktop widget. ~10 s.
     echo "──── 🚀 pump analogs  ($(date '+%T')) ────"

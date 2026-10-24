@@ -87,6 +87,11 @@ def check_fills(apply: bool = False) -> dict:
     from studio.db import tf_db_path
     from . import journal
     orders = _load()
+    try:                                     # 📒 keep every order in the execution-audit ledger (pending drops expired ones)
+        from . import execution_audit
+        execution_audit.snapshot()
+    except Exception:
+        pass
     if not orders:
         return {"applied": apply, "filled": [], "expired": [], "waiting": []}
     held = {p["ticker"] for p in journal.open_positions()}
@@ -121,6 +126,12 @@ def check_fills(apply: bool = False) -> dict:
                 break
             if float(lo) <= below and float(cl) > float(op):     # dip-and-reclaim
                 fill = (str(d)[:10], round(float(cl), 4));  break
+        # 2026-10-24 (execution audit): a reclaim that still CLOSES at/below the structural stop opened a position
+        # already under its stop, and auto_close then "exited" at the stop price ABOVE the entry — a fake gain on
+        # ~15 % of pullback fills. Such a fill means the plan's own invalidation level is broken: no trade.
+        if fill and o.get("stop") and fill[1] <= float(o["stop"]):
+            expired.append({**o, "why": f"reclaim close {fill[1]} at/below the stop {o['stop']} — plan invalidated"})
+            continue
         if fill:
             rec = {**{k: o[k] for k in ("ticker", "edge", "edge_title", "tier", "shares",
                                         "stop", "target", "sector", "risk_dollars", "log",

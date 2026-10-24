@@ -140,6 +140,21 @@ def health_rows(dmax: str) -> list:
     if not mb or mb < dmax:
         stale.append(f"mass_bottom {mb or 'missing'}")
     add("Data freshness", "OK" if not stale else "WARN", f"DB last session {dmax}" + (" · behind: " + ", ".join(stale) if stale else " · all live stores current"))
+    # 🫀 heartbeat (brain/heartbeat.py, launchd 11:30 / 19:45)
+    hb = _j(os.path.join(OUT, "heartbeat.json"), {})
+    if hb:
+        lvl = {"green": "OK", "yellow": "WARN", "red": "FAIL"}.get(hb.get("status"), "WARN")
+        add("Heartbeat", lvl, f"{hb.get('at', '?')[:16]} {hb.get('mode', '')}: " +
+            ("; ".join(p_["msg"] for p_ in hb.get("problems", [])) or "all checks green"))
+    else:
+        add("Heartbeat", "WARN", "no heartbeat yet")
+    # 📈 drift detector (brain/drift.py, sealed 3c7e793e3d92ba0c)
+    dr = _j(os.path.join(OUT, "drift.json"), [])
+    if isinstance(dr, list) and dr:
+        red = [r["setup"] for r in dr if r.get("status_code") == "broken"]
+        yel = [r["setup"] for r in dr if r.get("status_code") == "weakening"]
+        add("Setup drift", "FAIL" if red else ("WARN" if yel else "OK"),
+            f"🔴 {len(red)} broken {red[:5]} · 🟡 {len(yel)} weakening {yel[:7]} (built {dr[0].get('built')})")
     return rows
 
 
@@ -216,7 +231,11 @@ def main() -> None:
                 "taken_today": len(take.get("taken", []) or []), "orders_placed": len(take.get("placed", []) or []),
                 "full_equity": full_acct.get("equity"), "full_open": full_acct.get("open_positions"),
                 "full_closed": full_acct.get("n_closed"), "full_realized": full_acct.get("realized_pnl"),
-                "full_decisions_today": len(full_today)}]
+                "full_decisions_today": len(full_today),
+                "expected_wins": round(sum((t.get("expected") or {}).get("win", 0) or 0 for t in closed), 1),
+                "mean_pctile": (round(sum(t["pctile"] for t in closed if t.get("pctile") is not None) /
+                                      max(1, sum(1 for t in closed if t.get("pctile") is not None)), 1)
+                                if any(t.get("pctile") is not None for t in closed) else None)}]
     hist = [h for h in _j(os.path.join(OUT, "history.json"), []) if h.get("date") != today]
     # both books measured from the same day: STRICT's equity on the last report before FULL started vs FULL's $10k
     try:

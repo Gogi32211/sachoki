@@ -1,0 +1,24 @@
+{
+ "study": "BRAIN_DRIFT_V1",
+ "question": "For each setup the Brain trades, have the fires AFTER the setup was registered decayed relative to its own pre-registration (validated) distribution, measured on the research Book exit against ATR-matched controls?",
+ "written": "2026-10-24, before any post-registration number of this study was computed. Replaces brain.learn.revalidate (calendar 2025-26 vs all history includes the window being judged, so it cannot flag decay).",
+ "setups": "brain.live.er_registry_cols() (live, long, action=signal, with an edge_replay col). id -> col -> Edge-board display code(s) via edge_replay.DISPLAY_SETUPS + MINED_DISPLAY. A fire = ticker-day whose Edge-board code list contains one of those codes.",
+ "fires_source": "Edge-board fire-days (edge_replay._edges_from_group on the 60-month warm frame): research_out/udn_confirm_v1/edge_fires.parquet, or data/brain_edge_fires.parquet when brain.expectation rebuilt it.",
+ "universe": "bars from studio_analytics.duckdb: one row per ticker-day by universe priority, universe<>'index', from 2021-06-01; liquid = close>=8 AND close*avg_vol_20d>=3e6 AND finite ATR14; Russell reconstitution days excluded; signal date >= 2021-10-04; mature at horizon H = at least H+1 bars after the signal bar.",
+ "metric": "adj_H = Book exit truncated at H bars (entry open[t+1]*(1+15bp); 15% hard stop from entry; trailing stop clip(12*ATR14%/close at t, 15%, 60%) from the running high; gap-aware (an open through a level exits at the open); exit close[t+H] if nothing hit; 15bp out) MINUS the mean of every-40th-bar random-phase controls (per-ticker phase, seed 20261024) on liquid mature rows in the same signal date x price band (8-21 / 21-89 / 89+) x ATR% quintile cell. H=20 is the status horizon (it matures within a quarter); H=60 (= research Book exactly) is reported wherever mature and does not set status.",
+ "anchor_date": "the registry record's 'date' (the day the finding was established/registered). Fallback when missing or unparseable: 2026-07-20 (research LAST in research_out/udn_confirm_v1/common.py), flagged date_source='fallback'.",
+ "reference": "fires with signal date in [2021-10-04, anchor). Pooled day-clustered mean + 95% CI. Quarterly day-clustered means over calendar quarters with >= min_days distinct fire-days; ref_q25 = 25th percentile of those quarterly means when >= 4 eligible quarters exist, else ref_q25 = the pooled reference 95% CI lower bound (flagged ref_q25_source).",
+ "post": "fires with signal date >= anchor and mature at H. Quarters = calendar quarters (the anchor's quarter is partial).",
+ "ci": "day-clustered bootstrap (resample distinct signal days with replacement, mean = sum/count over resampled days), 2000 reps, 95%, seed 20261024.",
+ "min_days": 10,
+ "status_rules_in_order": {
+  "no_fires": "⚫ the setup has no display-code mapping, or < min_days reference fire-days",
+  "insufficient": "⚪ the pooled post sample has < min_days distinct fire-days (status not assignable; n reported)",
+  "broken": "🔴 >= 2 CONSECUTIVE post-anchor calendar quarters, each with >= min_days fire-days, each with day-clustered 95% CI upper bound < 0",
+  "weakening": "🟡 not broken AND (pooled post mean < ref_q25 OR pooled post 95% CI upper < 0 OR the latest eligible post quarter's 95% CI upper < 0)",
+  "healthy": "🟢 none of the above"
+ },
+ "reported_not_status": ["ref_positive: reference pooled CI lower > 0 (did the setup ever beat ATR-matched controls on the Book exit at H?)", "raw (unadjusted) post mean", "H=60 post mean/CI where mature", "n fires and n distinct days for every number"],
+ "honesty": ["~50 setups are judged at once: a 🟡 is an alert, not a verdict; under no decay the p25 rule alone can fire on roughly a quarter of setups with a short post window.", "🔴 needs two full eligible quarters after the anchor; with anchors in Jul-Oct 2026 and H=20, 🔴 is mechanically impossible before ~2027Q1 data matures.", "The Book exit is NOT the Brain's live exit (pullback close entry, structural stop, no costs, gap-blind); drift measures whether the SETUP decayed, brain.expectation measures what the Brain's own exit should produce.", "Gates (brain.gates) are not applied: drift judges the raw setup, not the gated subset."],
+ "k": "one status per setup; no pass/fail claim is made"
+}

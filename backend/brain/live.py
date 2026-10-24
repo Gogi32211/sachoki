@@ -510,20 +510,23 @@ def auto_close(apply: bool = False, trail: float = 0.25, maxhold: int = 60,
         # GROUP BY date — multi-universe tickers duplicate each bar ×3, which made the 60-BAR
         # time stop fire after 60 ROWS (= 20 days for a triple-listed name)
         bars = con.execute(
-            "SELECT date, any_value(high) h, any_value(low) l, any_value(close) c FROM bars "
+            "SELECT date, any_value(high) h, any_value(low) l, any_value(close) c, any_value(open) o FROM bars "
             "WHERE ticker=? AND substr(CAST(date AS VARCHAR),1,10) > ? "
             "GROUP BY date ORDER BY date", [tk, opened]).fetchall()
         if not bars:
             kept.append({"ticker": tk, "why": "no bars since open (opened today)"}); continue
         peak = entry; ex_px = ex_why = ex_date = None
-        for i, (d, hi, lo, cl) in enumerate(bars):
+        for i, (d, hi, lo, cl, op) in enumerate(bars):
             hi, lo, cl = float(hi), float(lo), float(cl)
+            op = float(op) if op is not None else cl
+            # 2026-10-24 (execution audit): a bar that OPENS through a stop fills at the open, not at the stop —
+            # booking the stop price on a gap-down overstated every gapped exit.
             if stop and lo <= stop:                       # structural stop first
-                ex_px, ex_why, ex_date = stop, "structural stop", d; break
+                ex_px, ex_why, ex_date = round(min(stop, op), 4), "structural stop" + (" (gap)" if op < stop else ""), d; break
             peak = max(peak, hi)
             tstop = peak * (1 - pos_trail)
             if lo <= tstop:                               # ATR-adaptive (or fixed) trailing
-                ex_px, ex_why, ex_date = round(tstop, 4), f"trail-{pos_trail*100:.0f}%", d; break
+                ex_px, ex_why, ex_date = round(min(tstop, op), 4), f"trail-{pos_trail*100:.0f}%" + (" (gap)" if op < tstop else ""), d; break
             if i + 1 >= maxhold:                          # 60-bar time stop
                 ex_px, ex_why, ex_date = cl, "60-bar time", d; break
         if ex_px is None:

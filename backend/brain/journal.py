@@ -41,6 +41,11 @@ def open_position(pos: dict) -> dict:
         from datetime import date
         rec["opened"] = date.today().isoformat()
     rec["position_value"] = round(rec.get("shares", 0) * rec.get("entry", 0), 2)
+    try:                                     # 📈 what the backtest expects of this setup under the Brain's own exit
+        from . import expectation
+        rec["expected"] = expectation.expect(rec.get("edge") or "")
+    except Exception:
+        pass
     if "fingerprint" not in rec:             # snapshot which signals were active at entry
         try:
             from . import fingerprint
@@ -67,6 +72,14 @@ def close_position(ticker: str, exit_price: float, reason: str = "") -> dict:
     from datetime import date
     rec = {**p, "exit": round(exit_price, 4), "pnl": pnl, "closed": date.today().isoformat(),
            "reason": reason}
+    try:                                     # 📈 where the realized result falls in the backtest's distribution
+        from . import expectation
+        r = (exit_price / p["entry"] - 1) * 100
+        rec["ret_pct"] = round(r, 3)
+        rec["pctile"] = expectation.pctile(p.get("edge") or "", r,
+                                           entry="pullback" if p.get("below") is not None else "close_D")
+    except Exception:
+        pass
     # ── autopsy: dissect the trade against its edge's base-rate, store + log the lesson ──
     try:
         from . import autopsy
