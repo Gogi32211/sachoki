@@ -4206,6 +4206,16 @@ def api_pumps_latest(date: str = ""):
         return {"error": f"no pump file for {d}", "pumps": []}
 
 
+@app.get("/api/brain/heartbeat")
+def api_brain_heartbeat(mode: str = "auto", dry: bool = False):
+    """🫀 Is the Brain alive? Concrete checks on logs / files / DB (brain/heartbeat.py), green · yellow · red."""
+    try:
+        from brain.heartbeat import run as _hb
+        return _hb(mode if mode in ("auto", "morning", "evening") else "auto", write=not dry)
+    except Exception as e:
+        return {"status": "red", "problems": [{"check": "heartbeat", "level": "red", "msg": f"heartbeat crashed: {e}"}]}
+
+
 @app.get("/api/brain/regime")
 def api_brain_regime():
     """🧠 Current market regime permission verdict (layer 2)."""
