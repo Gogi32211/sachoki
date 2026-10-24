@@ -1,0 +1,16 @@
+{
+ "study": "TRIM_V1",
+ "question": "For a position already open (a book trade on an Edge fire): when the stock prints ⚡ (a rising run reached +30 % in <= 10 days) during the hold, does reacting beat holding on the book exit?",
+ "approved": "user 2026-10-24 ('kargi gaakete' on: chip first, then the open-position test) — research only",
+ "harness": "research_out/udn_confirm_v1/common.py (liquid, 2021-10-04..2026-07-20, Russell day excluded); trades = book trades on udn_confirm_v1/edge_fires.parquet",
+ "mark": "⚡ on bar q = backend/run_speed.run30_days(close)[q] <= 10 (per ticker, on the full daily history, known at q's close); it counts if entry bar b < q and the book trade is still open at q's close",
+ "variants": {
+  "A1 exit": "sell everything at open[q+1] after the first ⚡ in the hold",
+  "A2 tighten": "from the first ⚡ on, the trail becomes clip(6 x ATR%_b, 8 %, 30 %) (half the book's) — stop and 60-bar timer unchanged"
+ },
+ "test": "per variant, on the trades where ⚡ fires during the hold: paired ret(variant) - ret(book) > 0",
+ "stats": "day-clustered (entry day) bootstrap 2000, CI 97.5 % (k=2); MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..2026-07-20",
+ "pass": "VERIFY CI > 0; MINE point > 0; > 0 in >= 2 of 3 VERIFY years",
+ "descriptive": "share of trades affected, book ret of affected trades from q (what the hold earned after ⚡), the same rule on 🌱 marks (>= 17 d) as a placebo, effect over ALL trades",
+ "k": 2
+}

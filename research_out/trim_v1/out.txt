@@ -1,0 +1,83 @@
+[    5s] book ready 5525768 rows, 2564925 eligible, 64217 controls
+[    9s] marks 7740 fast 2872 slow
+{
+ "seal": "7c87f67f3ce2c803",
+ "n_trades": 612316,
+ "affected": 5056,
+ "affected_share": 0.0083,
+ "A1_exit": {
+  "MINE": [
+   7.294,
+   4.621,
+   10.12,
+   1445
+  ],
+  "VERIFY": [
+   -0.552,
+   -3.157,
+   1.768,
+   3611
+  ],
+  "VERIFY_years": {
+   "2024": 3.675,
+   "2025": 0.696,
+   "2026": -5.092
+  },
+  "verdict": {
+   "PASS": false,
+   "side": ">"
+  }
+ },
+ "A2_tighten": {
+  "MINE": [
+   2.093,
+   0.77,
+   3.456,
+   1445
+  ],
+  "VERIFY": [
+   0.957,
+   -0.229,
+   2.158,
+   3611
+  ],
+  "VERIFY_years": {
+   "2024": 1.031,
+   "2025": 2.104,
+   "2026": -0.23
+  },
+  "verdict": {
+   "PASS": false,
+   "side": ">"
+  }
+ },
+ "descr_verify": {
+  "book_ret_affected": 48.9,
+  "exit_ret_affected": 48.35,
+  "tighten_ret_affected": 49.85,
+  "win_book_exit_tighten": [
+   0.841,
+   0.997,
+   0.917
+  ],
+  "all_trades_mean_book_exit_tighten": [
+   2.073,
+   2.067,
+   2.083
+  ]
+ },
+ "placebo_slow_verify": {
+  "n": 7492,
+  "exit_minus_book": [
+   -5.227,
+   -6.614,
+   -3.767
+  ],
+  "tighten_minus_book": [
+   -0.822,
+   -1.14,
+   -0.521
+  ]
+ }
+}
+EXIT 0
