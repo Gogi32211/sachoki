@@ -1,0 +1,25 @@
+{
+ "name": "EDGE_RITA_SEQ_V1",
+ "sealed": "2026-10-25",
+ "type": "RETROSPECTIVE; Edge/RITA co-occurrence was partly seen in RITA_V1 / RITA_CONFIRM_V1 — a PASS licenses only a forward seal",
+ "question": "User: 'EDGE aris ziri, RITA ziridan amosvla' — an Edge fire (the bottom) followed within a few bars by a RITA entry code (the exit from the bottom). Entered at the RITA bar, does the sequence pay (T1), does the prior Edge add to RITA (T2), and is waiting for RITA better than buying the Edge fire itself (T3)?",
+ "user_decision": "user 2026-10-25: 'EDGE signalebi da Semdeg ramodenime barze RITA es unda gamoikvlio', plan approved 'ki'",
+ "definitions": {
+  "edge": "Edge-board fire (research_out/udn_confirm_v1/edge_fires.parquet) on bar i (Book index), any setup",
+  "rita_entry": "any of LBR BRK BCONT TCE TCBR PCONT BR on bar j (data/rita_signals.parquet)",
+  "sequence": "for each Edge fire i, the FIRST bar j in i+1..i+10 (same ticker) with a RITA entry code; one event per j (several Edge fires mapping to one j count once)",
+  "entry": "at the RITA bar j: Book exit from j (open[j+1]+15bp, 15 % stop, ATR x12 trail, 60 bars); j must be Book.ok",
+  "no_lookahead": "nothing is decided on bar i using the future; the trade is opened only when the RITA bar has closed"
+ },
+ "outcome": "Book.adj (minus the date x band x ATR-quintile control mean)",
+ "tests": {
+  "family": "k = 3, one-sided, alpha 0.05/3 -> lower bound = 1.667th percentile of 2000 day-clustered draws (seed 20261025)",
+  "T1": "sequence events: mean adj (vs the ATR-matched control, i.e. adj > 0)",
+  "T2": "RITA entry bars WITH an Edge fire on i in j-10..j-1 vs RITA entry bars with NO Edge fire in j-10..j; adj demeaned within the bar's first RITA entry code (canonical order LBR BRK BCONT TCE TCBR PCONT BR); difference with vs without",
+  "T3": "paired per Edge fire that has a sequence: adj(entry at j) - adj(entry at i), clustered on the Edge fire's date",
+  "pass": "VERIFY (2024-01-01..2026-07-20) statistic >= +1.0 pp AND lower bound > 0 AND MINE (2021-10-04..2023-12-31) statistic > 0 AND >= 2 of 2024/2025/2026 positive"
+ },
+ "descriptive": ["windows 5 and 20 bars", "each RITA code as the follow-up", "bars from Edge to RITA (k) distribution and adj by k", "price bands", "share of Edge fires followed by RITA within 10"],
+ "verdict": {"FORWARD_CANDIDATE": "any test passes -> forward seal; the user decides on a chip / Brain use later", "NULL": "none passes"},
+ "stop_rules": ["sealed before any number", "no other windows / codes / entries in the verdict"]
+}
