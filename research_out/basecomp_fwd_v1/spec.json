@@ -1,0 +1,18 @@
+{
+ "name": "BASECOMP_FWD_V1",
+ "sealed": "2026-10-25",
+ "type": "FORWARD — prospective; the candidate was FOUND descriptively in RITA_STACK_V1 (best of the 10 most frequent combinations), so only data nobody has seen can confirm it",
+ "question": "User ('ki, BASE+COMP es kargia?'): does a bar whose ONLY RITA codes are BASE and COMP (the start of a base cycle in the user's 261025_BASE_TC_EARLY_V8: base range + D EMA9/20/50 compression + price > EMA200, no breakout code on the bar) pay under the Book exit against the ATR-matched control, on future data?",
+ "seen_in_sample": "RITA_STACK_V1 descriptive: VERIFY 2024-26 +1.12 pp [+0.58, +1.65] n 6,955, years +0.91 / +0.95 / +1.85, MINE +0.44 [−0.13, +1.05]; without a same-day Edge fire +1.18 — expect shrinkage",
+ "event": "a (ticker, day) whose RITA codes are exactly {BASE, COMP} (frozen_rita.py, sha256[:16] ca8571efbda472bf = backend/rita.py of 2026-10-25), inside frozen_common.Book.ok (close >= 8, close*avg_vol_20d >= 3e6, finite ATR%, not a Russell recon day, 61 bars of future)",
+ "window": {
+  "events": "signal dates 2026-10-26 .. 2027-03-31",
+  "read_not_before": "2027-10-01 (60 book bars after the last event)",
+  "reads": "ONCE; run_forward.py refuses before the date and writes READ_LEDGER.json; --census any time (counts only); --selftest runs the identical pipeline on an OLD window (2025-01-02..2025-06-30) to prove the code"
+ },
+ "outcome": "frozen_common Book.adj: entry open[t+1]+15bp, 15 % stop, trail clip(12 x ATR%, 15, 60), 60 bars, 15bp out, minus the date x band x ATR-quintile control mean",
+ "k": 1,
+ "test": "mean adj; one-sided day-clustered bootstrap (2000 draws, seed 20261027) lower bound at the 5th percentile",
+ "pass": "lower bound > 0 AND mean >= +0.5 pp (the in-sample +1.12 halved for shrinkage) AND n >= 300 events; n < 300 -> THIN, no verdict, one pre-registered extension read >= 2028-04-01 over events 2026-10-26 .. 2027-09-30",
+ "builds": "nothing before the read. PASS -> the user decides on a Superchart chip / Brain registry; FAIL -> closed"
+}
