@@ -1,0 +1,20 @@
+{
+ "study": "POSTRUN_V1",
+ "question": "Three hypotheses from the CAR / MXL / SNDK case study, tested on ALL Edge fires (no hand-picked winners).",
+ "approved": "user 2026-10-24 ('ki gauSvi, magram vetod arsad ar chasva jer') — research only, nothing goes into the Brain whatever the result",
+ "harness": "research_out/udn_confirm_v1/common.py (book exit, ATR-matched control, liquid rows, 2021-10-04..2026-07-20, Russell day excluded); fires = udn_confirm_v1/edge_fires.parquet",
+ "definitions": {
+  "momentum fire": "the fire's codes include PAR, P55 or G3²",
+  "rs": "anatomy_signals.rs (close/SPY above EMA200 of the ratio) — the 🏆 RS flag",
+  "lsg_pct": "data/layer_score_hist.parquet (trained 2021-23: in-sample in MINE, out of sample in VERIFY)",
+  "ext": "(close - EMA50) / ATR14 (Wilder)"
+ },
+ "tests": {
+  "H1 first impulse": "momentum fires: rs on at t AND rs off on >=1 of the previous 10 sessions AND lsg_pct >= 90 at t, vs the other momentum fires → adj diff > 0. Descriptive: P(book ret >= +50 %) and >= +100 % for flagged / other momentum / all fires.",
+  "H2 post-peak": "all fires: max ext over t-40..t-1 >= 6 AND close_t <= 0.70 x max high over t-40..t-1, vs other fires → adj diff < 0",
+  "H3 ride": "momentum fires with rs on at t: RIDE exit = book stop + book ATR trail, no 60-bar timer (cap 250 bars or the last bar, marked to market), plus exit at open[q+1] when q >= t+5 and (ext_q < 0 or rs_q off); paired ret(RIDE) - ret(book) > 0"
+ },
+ "stats": "day-clustered bootstrap 2000, CI 1-0.05/3 (98.33 %); MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..2026-07-20",
+ "pass": "VERIFY CI on the registered side of 0; MINE point same sign; same sign in >=2 of 3 VERIFY years",
+ "k": 3
+}
