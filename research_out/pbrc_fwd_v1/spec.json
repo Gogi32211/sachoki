@@ -1,0 +1,18 @@
+{
+ "name": "PBRC_FWD_V1",
+ "sealed": "2026-10-25",
+ "type": "FORWARD — prospective; the candidate was FOUND descriptively in RITA_STACK_V1 (one of the 10 most frequent combinations), so only data nobody has seen can confirm it",
+ "question": "User ('exla PB+RC-sac igive gaukete'): does a bar whose ONLY RITA codes are PB and RC (the user's 261024_PB_CONT: a >= 20 % run-up, a 6-30 % pullback above EMA200 near EMA50, and a reclaim of EMA9/20 with EMA9 rising on the same bar) pay under the Book exit against the ATR-matched control, on future data?",
+ "seen_in_sample": "RITA_STACK_V1 descriptive: VERIFY 2024-26 +0.65 pp [−0.57, +1.92] n 2,769 (CI crosses 0), years −0.33 / +0.63 / +1.74, MINE +0.94 [−0.13, +2.04] — weaker than BASE+COMP; expect shrinkage",
+ "event": "a (ticker, day) whose RITA codes are exactly {PB, RC} (frozen_rita.py, sha256[:16] ca8571efbda472bf), inside frozen_common.Book.ok",
+ "window": {
+  "events": "signal dates 2026-10-26 .. 2027-03-31",
+  "read_not_before": "2027-10-01 (60 book bars after the last event)",
+  "reads": "ONCE; run_forward.py refuses before the date and writes READ_LEDGER.json; --census any time (counts only); --selftest runs the identical pipeline on an OLD window (2025-01-02..2025-06-30) to prove the code"
+ },
+ "outcome": "frozen_common Book.adj: entry open[t+1]+15bp, 15 % stop, trail clip(12 x ATR%, 15, 60), 60 bars, 15bp out, minus the date x band x ATR-quintile control mean",
+ "k": 1,
+ "test": "mean adj; one-sided day-clustered bootstrap (2000 draws, seed 20261027) lower bound at the 5th percentile",
+ "pass": "lower bound > 0 AND mean >= +0.3 pp (the in-sample +0.65 halved) AND n >= 300 events; n < 300 -> THIN, no verdict, one pre-registered extension read >= 2028-04-01 over events 2026-10-26 .. 2027-09-30",
+ "builds": "nothing before the read. PASS -> the user decides on a Superchart chip / Brain registry; FAIL -> closed"
+}
