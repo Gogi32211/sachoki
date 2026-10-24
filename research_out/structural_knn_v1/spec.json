@@ -1,0 +1,100 @@
+{
+ "name": "STRUCTURAL_KNN_V1",
+ "sealed": "2026-10-24",
+ "type": "RETROSPECTIVE on an already-explored window (2024-2026 is NOT a clean holdout) + FORWARD log from the seal date",
+ "question": "Does a search for historically similar market states on STRUCTURAL features carry predictive information that the existing Edge setups, the evidence count ev_n and the market regime do not already carry - for the return (T1-T4, R) and for the stop-out risk (T5)?",
+ "user_decisions": "user 2026-10-24: 'da, orivezed da daiwye' = ridge baseline inside the family (k=6) and T5 baseline = setup x ATR quintile",
+
+ "reused_modules": {
+  "book_exit_and_control": "research_out/udn_confirm_v1/common.py: Book (dedup bars, liquid filter close>=8 and close*avg_vol_20d>=3e6, Russell recon days excluded, 61 bars ahead), Book.ret (entry open[t+1]+15bp, 15 % stop, trail clip(12 x ATR%,15 %,60 %), 60 bars), Book.adj (minus the date x band x ATR-quintile control mean, control = every-40th random-phase liquid bar), ci_mean/ci_diff style day-clustered bootstrap",
+  "edge_fires": "common.edge_fires() (Edge-board fires, research_out/udn_confirm_v1/edge_fires.parquet)",
+  "evidence": "data/evidence.parquet ev_n, ev_ax (axes E C A M T V S Q)",
+  "earnings": "backend/earnings_feed.load() SEC report dates",
+  "not_used": "DSR/PBO: not applicable (one pre-registered configuration, no selection among configurations; the statistic is a ranking coefficient, not a strategy Sharpe). Research-tab ComboLab/plan_hash: synthetic fixture, not used."
+ },
+
+ "universe": "Book.ok rows (liquid, 2021-10-04..2026-07-20, >= 61 bars of future, not a Russell recon day)",
+ "decision_window": {"from": "2022-07-01", "to": "2026-07-20",
+  "MINE_sign_check": ["2022-07-01", "2023-12-31"],
+  "MAIN_explored": ["2024-01-01", "2026-07-20"],
+  "note": "Edge setups were partly mined on 2021-23, so MINE is a sign check only. MAIN is explored data, not independent confirmation."},
+
+ "features_8_continuous": {
+  "rsi": "rsi_14 at t (DB column)",
+  "ret5": "close_t / close_{t-5} - 1",
+  "ret20": "close_t / close_{t-20} - 1",
+  "dist_hi": "close_t / max(high_{t-251..t}) - 1, needs >= 120 bars",
+  "close_pos": "(close-low)/(high-low) at t, 0.5 if high==low",
+  "lvrel": "ln(volume_t / mean(volume_{t-20..t-1})), needs >= 10 bars",
+  "atrp": "atr_14_t / close_t",
+  "ext200": "ln(close_t / EMA200_t), EMA ewm(span=200, adjust=False) over the ticker's own history, needs >= 150 bars",
+  "normalization": "each feature -> percentile rank (0..1, average ties) among Book.liq rows of the SAME date. Uses only data <= t.",
+  "missing": "any feature NaN -> row is NO_PREDICTION and is not a pool member"
+ },
+ "features_16_for_T3_T4": "the 8 percentiles + 8 binary evidence axes E C A M T V S Q from ev_ax (1 if the letter is present)",
+
+ "distance": "Euclidean on the feature vector, all weights 1",
+ "K": 100,
+ "prediction": "return: mean Book.adj of the K neighbours; risk: share of the K neighbours that were stopped out",
+ "stop_out_definition": "Book.ret <= -15.149 % (the hard 15 % stop incl. 15 bp, or a gap open below it); trail exits are NOT stop-outs",
+
+ "pools": {
+  "admissibility_all_pools": "neighbour date index <= decision date index - 61 sessions (its 60-bar outcome fully closed before the decision); same earnings partition (earn = an SEC report dated t-3..t); the same ticker within +-60 bars is excluded (automatically satisfied by the 61-session lag)",
+  "P_EDGE": "Edge-board fires (Book.ok, complete features), all setups together, one row per (ticker,date) - used by T1, T5, R",
+  "P_EDGE_REGIME": "P_EDGE restricted to the decision's regime (SPY close vs its EMA200(span 200, adjust=False) at t: ABOVE / BELOW) - used by T2",
+  "P_CTRL": "every-40th Book.ok bar, phase drawn with seed 7101 per ticker - used by T3 (+ regime restriction for T4)",
+  "NO_PREDICTION": "fewer than 100 admissible neighbours -> NO_PREDICTION (logged, K never shrinks)"
+ },
+ "decision_sets": {
+  "S_EDGE": "Edge-board fires in the decision window (Book.ok, complete features, one per (ticker,date)); T1, T2, R, T5 are all evaluated on the INTERSECTION where kNN-B, kNN-C and ridge all have a prediction",
+  "S_CTRL2": "a second every-40th sample, phase seed 7102, rows not in P_CTRL; T3/T4 on the intersection where B-ctrl and C-ctrl both predict"
+ },
+ "setup": "first code of the fire's codes string (edge board order)",
+ "ev_bucket": "ev_n <= 2 / 3-4 / >= 5 (data/evidence.parquet on t)",
+
+ "ridge_R": "sklearn Ridge(alpha=1.0) on the 8 percentiles, target Book.adj, separate fit per earnings partition, refit at the start of each calendar month on P_EDGE rows with date index <= (first session of the month) - 61 (stricter than the kNN cutoff); months with < 100 training rows -> NO_PREDICTION",
+
+ "placebo": {
+  "protocol": "200 repetitions, numpy default_rng(20261024). For each decision: 100 neighbours drawn uniformly without replacement from that decision's admissible pool (same lag, earnings partition, and regime for T2/T4). The placebo prediction is then pushed through the identical test statistic.",
+  "use": "the real statistic must exceed the 99th percentile of its 200 placebo statistics; R uses the kNN-B (P_EDGE) placebo predictions as its null (an uninformative prediction from the same admissible history)"
+ },
+
+ "tests": {
+  "family": "Bonferroni k = 6, every test one-sided, alpha = 0.05/6 = 0.00833 -> lower bound = 0.833rd percentile of 2000 day-clustered bootstrap draws (seed 20261025)",
+  "T1": {"what": "kNN-B (P_EDGE) return prediction adds information beyond setup and ev_n",
+         "metric": "beta of adj on z(pred) after demeaning both inside cells setup x ev_bucket (fixed effects); z standardized over the evaluated set; bootstrap = resample DAYS",
+         "alternative": "beta > 0",
+         "pass": "MAIN lower bound > 0 AND economic beta x (mean z of top third - mean z of bottom third) >= +1.0 pp AND MINE beta > 0 AND >= 2 of the years 2024/2025/2026 beta > 0 AND beta > placebo p99 AND beta > 0 after dropping the 10 tickers with the largest contribution sum(z~ * adj~)"},
+  "T2": {"what": "same as T1 for kNN-C (P_EDGE_REGIME)", "metric": "as T1", "alternative": "beta > 0", "pass": "as T1"},
+  "T3": {"what": "kNN-B on all bars (P_CTRL, 16 features) picks good bars on its own",
+         "metric": "mean adj of the top 10 % of predictions (top decile inside each calendar month) on S_CTRL2",
+         "alternative": "mean > 0",
+         "pass": "MAIN lower bound > 0 AND point >= mean adj of S_EDGE fires in MAIN AND MINE mean > 0 AND >= 2 of 3 years > 0 AND > placebo p99 AND > 0 after dropping the 10 largest-contribution tickers"},
+  "T4": {"what": "same as T3 with the regime restriction", "metric": "as T3", "alternative": "mean > 0", "pass": "as T3"},
+  "T5": {"what": "kNN-B (P_EDGE) predicts stop-out better than the risk baseline",
+         "baseline": "stop-out frequency in the cell setup x ATR quintile (Book.aq) over the same admissible pool (same lag, earnings partition); cell with < 30 rows -> setup-level rate; < 30 -> pool rate",
+         "metric": "mean(Brier_baseline - Brier_kNN) per fire, day-clustered bootstrap",
+         "alternative": "difference > 0",
+         "pass": "MAIN lower bound > 0 AND Brier skill 1 - BS_kNN/BS_base >= 0.02 AND MINE difference > 0 AND >= 2 of 3 years > 0 AND > placebo p99 AND > 0 after dropping the 10 largest-contribution tickers"},
+  "R": {"what": "ridge on the same 8 features adds information beyond setup and ev_n (is the information in the FEATURES, whatever the method?)", "metric": "as T1 with the ridge prediction", "alternative": "beta > 0", "pass": "as T1"}
+ },
+ "descriptive_not_in_k": ["top-third minus bottom-third adj per test (diagnostic)", "calibration: deciles of prediction vs realized adj / stop rate", "MAE over the first 20 bars by prediction tercile", "price bands $8-21 / $21-89 / $89+", "coverage and NO_PREDICTION share by year and regime", "K = 50 and K = 200 sensitivity (no re-selection)", "one fire per ticker per 10 bars robustness", "kNN-B vs ridge head to head"],
+
+ "verdict_rules": {
+  "PROMISING": "T1 or T2 passes -> forward read >= 2027-10-01 decides; never an edge before that",
+  "RISK_PROMISING": "T5 passes (alone or with others) -> a risk-prediction candidate, trading usefulness NOT claimed without a separate test",
+  "FEATURES_NOT_KNN": "R passes and T1 fails -> the information is in the features, the similarity search adds nothing",
+  "INCONCLUSIVE": "only T3/T4 pass, or point estimates meet the economic bar but the CI crosses 0",
+  "REJECTED": "T1, T2, T5 and R all fail -> NULL recorded for THIS implementation and target; no parameter rescue"
+ },
+ "stop_rules": ["spec sealed once; no parameter changes after any number is seen", "no unlisted tests", "nothing enters the app, the Brain or any UI whatever the result", "a NULL is written to memory as is"],
+
+ "forward_log": {
+  "from": "the day after the seal, every night after the evidence store",
+  "frozen_model": "the P_EDGE pool (features + adj + stop) as of this run, saved as pool_frozen.parquet with its sha256 in FORWARD_MANIFEST.json; the pool does not grow",
+  "rows": "per Edge-board fire of the session: ticker, date, setup, codes, ev_n, earn, regime, the 8 raw + percentile features, n admissible neighbours, kNN-B pred adj + pred stop, kNN-C pred adj, ridge pred, or NO_PREDICTION; spec seal + model hash",
+  "storage": "data/knn_fwd/preds_<date>.parquet written once (never overwritten); outcomes joined later into a separate file",
+  "read_not_before": "2027-10-01 (events 2026-10-26 .. 2027-03-31), ONCE, READ_LEDGER"
+ },
+ "expectation_before_run": "PROMISING on return ~20 %; T5 risk ~50-60 % (volatility is predictable, but the baseline already holds ATR quintile); R vs kNN unknown"
+}
