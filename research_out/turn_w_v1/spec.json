@@ -1,0 +1,24 @@
+{
+ "study": "TURN_W_V1",
+ "question": "Can the 🔄 TURN% / 🔄+ design forecast a WEEKLY turn (3-3 Williams pivot week, high OR low) at the week's close?",
+ "approved": "user 2026-10-24 (chose 'real weekly model')",
+ "rows": "DB 1D bars, one row per ticker-day (universe priority, no 'index') → ISO weeks via tc_events.weekly_bars (o first, h max, l min, c last, v sum; stamped on the last trading day). Week kept when close>=5 and mean daily dollar volume in the week >=5M.",
+ "label": "piv3w = h_t > max(h_{t-3..t-1}) and h_t > max(h_{t+1..t+3}), OR the same strictly for lows; needs 3 later weeks",
+ "features": "past-only, backend/turn_pct.py weekly functions: location st = 20-week pos quintile (edges = MINE quintiles) x new 10-week low x new 10-week high; state = weekly volume / prior-10-week mean (<0.8 / <=1.3 / >1.3 / NA) | up/down vs last week; 🔄+ categories via plus_features on weekly bars (anatomy, RSI14w, CCI20w; RSI2 and 1H/4H empty)",
+ "models": {
+  "LOC": "P(piv3w | st) on MINE, shrunk to the MINE base with K=200",
+  "W1 (🔄W)": "P(piv3w | st, state) on MINE, shrunk to LOC with K=200",
+  "CTRL": "logistic: logit(W1) + side + pos quintile (side = st%4)",
+  "W2 (🔄+W)": "CTRL + every plus_features category crossed with side (one-hot, L2 C=1)"
+ },
+ "windows": {"MINE": ["2021-10-01", "2023-12-31"], "VERIFY": ["2024-01-01", "2026-09-30"]},
+ "tests": {
+  "W1": "dBrier = Brier(LOC) - Brier(W1) on VERIFY",
+  "W2": "dBrier = Brier(CTRL) - Brier(W2) on VERIFY"
+ },
+ "stats": "week-clustered bootstrap 2000 (cluster = week-end date), CI 97.5 % (k=2); calibration = max |mean p - rate| over VERIFY deciles",
+ "pass": "per test: CI low > 0; dBrier > 0 in 2024, 2025 and 2026 each; calibration error <= 2.0 pp",
+ "ship": "if W1 passes 🔄W = W1 else LOC; if W2 passes 🔄+W = W2 (on the shipped 🔄W) else no 🔄+W row. Shipped coefficients refitted on 2021-10..2026-09 with the same design; data/turn_w_model.json",
+ "descriptive": "base rate, LOC vs constant Brier, top-decile observed rate, by price band $5-21/$21-89/$89+",
+ "k": 2
+}

@@ -249,3 +249,101 @@ def tf_turn_p(st, state, tf: str) -> np.ndarray:
             continue
         p[i] = cells.get(f"{int(s)}#{z}", loc[str(int(s))])
     return p
+
+
+# ═══ 🔄W / 🔄+W (TURN_W_V1, 2026-10-24, user "esenic damimate W monacemebad") ═══════════════════════════════════
+# The same idea on WEEKLY bars (ISO week, tc_events.weekly_bars: stamped on the week's last trading day, the
+# unfinished week dropped): the chance that THIS week is a 3-3 Williams pivot week (high OR low), known at the
+# week's close. 🔄W = weekly location (20-week pos quintile × new 10-week low × new 10-week high) × weekly volume
+# state (week volume ÷ prior-10-week mean: <0.8 / ≤1.3 / >1.3, and up/down vs last week). 🔄+W = the 🔄+ logistic
+# layer on top of 🔄W with weekly bar anatomy + RSI14 / CCI20 of the weekly bars (no RSI2, no 1H/4H on weekly).
+# Turn chance only, never a direction. Model: data/turn_w_model.json (research_out/turn_w_v1).
+_W: list = [None]
+
+
+def w_model() -> dict:
+    if _W[0] is None:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "turn_w_model.json")) as f:
+            _W[0] = json.load(f)
+    return _W[0]
+
+
+def _wilder(x: np.ndarray, n: int) -> np.ndarray:
+    out = np.full(len(x), np.nan); s = np.nan; k = 0
+    for i, v in enumerate(x):
+        if not np.isfinite(v):
+            out[i] = s; continue
+        if k < n:
+            s = v if k == 0 else s + v; k += 1
+            if k == n:
+                s = s / n; out[i] = s
+            continue
+        s = (s * (n - 1) + v) / n; out[i] = s
+    return out
+
+
+def weekly_inputs(w: pd.DataFrame) -> pd.DataFrame:
+    """Weekly bars (columns d, o, h, l, c, v from tc_events.weekly_bars) → the inputs both weekly models need."""
+    o, h, l, c, v = (w[k].to_numpy(float) for k in ("o", "h", "l", "c", "v"))
+    pc = np.r_[np.nan, c[:-1]]
+    tr = np.nanmax(np.vstack([h - l, np.abs(h - pc), np.abs(l - pc)]), axis=0)
+    atr = _wilder(tr, 14)
+    ch = np.r_[np.nan, np.diff(c)]
+    up = _wilder(np.where(np.isfinite(ch), np.maximum(ch, 0), np.nan), 14)
+    dn = _wilder(np.where(np.isfinite(ch), np.maximum(-ch, 0), np.nan), 14)
+    rsi = np.where(dn > 0, 100 - 100 / (1 + up / np.where(dn > 0, dn, 1)), np.where(up > 0, 100, 50))
+    tp = pd.Series((h + l + c) / 3); ma = tp.rolling(20, min_periods=20).mean()
+    md = tp.rolling(20, min_periods=20).apply(lambda x: np.mean(np.abs(x - x.mean())), raw=True)
+    cci = ((tp - ma) / (0.015 * md)).to_numpy()
+    vm = pd.Series(v).shift(1).rolling(10, min_periods=10).mean().to_numpy()
+    out = pd.DataFrame({"d": w["d"].to_numpy(), "o": o, "h": h, "l": l, "c": c, "v": v, "pc": pc, "atr": atr,
+                        "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+    return out
+
+
+def w_location_codes(h, l, c, edges) -> np.ndarray:
+    """st = 20-week pos quintile × new 10-week low × new 10-week high (past-only). -1 = warm-up."""
+    hs = pd.Series(np.asarray(h, float)); ls = pd.Series(np.asarray(l, float)); cs = pd.Series(np.asarray(c, float))
+    hi20 = hs.rolling(20, min_periods=20).max(); lo20 = ls.rolling(20, min_periods=20).min()
+    pos = ((cs - lo20) / (hi20 - lo20)).to_numpy()
+    nl = (ls <= ls.rolling(10, min_periods=10).min()).to_numpy()
+    nh = (hs >= hs.rolling(10, min_periods=10).max()).to_numpy()
+    st = np.digitize(pos, edges, right=False) * 4 + nl.astype(int) * 2 + nh.astype(int)
+    return np.where(np.isfinite(pos), st, -1)
+
+
+def w_state_codes(vrel, v, vprev) -> np.ndarray:
+    vrel = np.asarray(vrel, float); v = np.asarray(v, float); vp = np.asarray(vprev, float)
+    vb = np.select([~np.isfinite(vrel), vrel < 0.8, vrel <= 1.3], ["vNA", "v0", "v1"], "v2")
+    chg = np.select([~np.isfinite(vp), v < vp], ["gNA", "gD"], "gU")
+    return np.char.add(np.char.add(vb, "|"), chg)
+
+
+def w_features(X: pd.DataFrame) -> pd.DataFrame:
+    """🔄+ feature categories on weekly bars: anatomy + RSI14 / CCI20; RSI2 and the 1H/4H columns stay empty."""
+    nan = np.full(len(X), np.nan)
+    return plus_features(X.o, X.h, X.l, X.c, X.pc, X.atr, X.rsi, [""] * len(X), X.cci, nan, nan, nan, nan, nan, nan)
+
+
+def w_turn_p(st, state, M: dict | None = None) -> np.ndarray:
+    M = M or w_model(); loc, cells = M["loc"], M["cells"]
+    p = np.full(len(st), np.nan)
+    for i, (s, z) in enumerate(zip(st, state)):
+        if s < 0 or str(int(s)) not in loc:
+            continue
+        p[i] = cells.get(f"{int(s)}#{z}", loc[str(int(s))])
+    return p
+
+
+def weekly_turn(dates, o, h, l, c, v) -> pd.DataFrame:
+    """Daily history of one ticker → one row per FINISHED week: d (last trading day), turnw (🔄W %), turnw_plus (🔄+W %)."""
+    from tc_events import weekly_bars
+    M = w_model()
+    w = weekly_bars(dates, o, h, l, c, v)
+    if len(w) == 0:
+        return pd.DataFrame(columns=["d", "turnw", "turnw_plus"])
+    X = weekly_inputs(w)
+    st = w_location_codes(X.h, X.l, X.c, M["pos20_edges"])
+    p0 = w_turn_p(st, w_state_codes(X.vrel, X.v, X.vprev), M)
+    pp, _ = turn_plus(st, p0, w_features(X), model=M["plus"])
+    return pd.DataFrame({"d": X.d, "turnw": np.round(p0 * 100, 0), "turnw_plus": pp})
