@@ -351,6 +351,16 @@ def build(verbose: bool = True, refresh_fires: bool = False) -> dict:
         nan = np.full(len(ix), np.nan)
         fl, qb, en, st, rl, hl, wl = brain_sim(Bk.o, Bk.h, Bk.l, Bk.c, Bk.atrp, Bk.starts_of, Bk.ends_of, ix, nan, nan, 0, False, 0.0)
         _, _, _, _, rc, hc, wc = brain_sim(Bk.o, Bk.h, Bk.l, Bk.c, Bk.atrp, Bk.starts_of, Bk.ends_of, ix, nan, nan, 0, True, S_)
+        from . import policy
+        if policy.book_equal():
+            # 📏 live policy since 2026-10-26 (brain/policy.py): a reclaim closing at/below the structural stop is no trade;
+            # the exit is a hard 15 % stop from the fill (+ the same trail / 60 bars), gap-aware like auto_close now is
+            inval = (fl == 1) & (en <= st)
+            fl = np.where(inval, 0, fl)
+            stB = np.where(np.isfinite(en), en * (1 - policy.HARD_STOP), np.nan)
+            _, _, _, _, rl, hl, wl = brain_sim(Bk.o, Bk.h, Bk.l, Bk.c, Bk.atrp, Bk.starts_of, Bk.ends_of, ix, nan, stB, 0, True, 0.0)
+            _, _, _, _, rc, hc, wc = brain_sim(Bk.o, Bk.h, Bk.l, Bk.c, Bk.atrp, Bk.starts_of, Bk.ends_of, ix, nan, stB, 0, True, S_)
+            st = stB
         _, _, en1, _, r1, h1, w1 = brain_sim(Bk.o, Bk.h, Bk.l, Bk.c, Bk.atrp, Bk.starts_of, Bk.ends_of, ix, nan, nan, 1, False, 0.0)
         bk = book_ret(Bk.o, Bk.h, Bk.l, Bk.c, Bk.atrp, ix, Bk.ends_of, 60)
         resolved = fl >= 0
@@ -390,7 +400,8 @@ def build(verbose: bool = True, refresh_fires: bool = False) -> dict:
                 f"stop={rec.get('stop_prob')} book={rec['book_mean']}")
     doc = {"built": dt.datetime.now().isoformat(timespec="seconds"), "bars_max_date": Bk.max_date,
            "fires_source": os.path.relpath(fsrc, ROOT), "fires_max_date": str(F.d.max()),
-           "exit": "brain-literal: pullback close entry (low<=low[D] & green within D+1..D+5), structural stop "
+           "policy": __import__("brain.policy", fromlist=["MODE"]).MODE,
+           "exit": "brain-literal (see policy; book_equal = hard 15 % stop from the fill): pullback close entry (low<=low[D] & green within D+1..D+5), structural stop "
                    "max(min(swing15*0.995,P*0.96),P*0.85) from close[D], trail clip(12*ATR%[entry],15,60) from peak, 60 bars, "
                    "gap-blind, no costs (= journal mechanics)",
            "costed": "same rules, gap-aware, 15bp each side",

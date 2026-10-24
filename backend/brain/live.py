@@ -269,7 +269,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     import duckdb
     import edge_replay as er
     from studio.db import tf_db_path
-    from . import spine, regime as regime_mod, journal
+    from . import spine, regime as regime_mod, journal, policy
 
     reg = regime or regime_mod.current_regime()
     # 🤖 regime-synth agent (advisory, may only reduce risk) — optional
@@ -371,7 +371,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
         d = spine.decide(t, cols, p, sector=smap.get(t, "?"), adv_dollars=adv, swing_low=swing,
                          bar_state=bar_state.get(t),
                          open_positions=open_positions, drawdown=drawdown,
-                         losing_streak=losing_streak, regime=reg)
+                         losing_streak=losing_streak, regime=reg, equity=acct.get("equity"))
         if d.get("decision") == "BUY":
             # 🎯 pullback entry policy (project_entry_timing, +0.74..+1.89pp matched, 6/6yr):
             # don't chase the fire — queue a dip-and-reclaim order under the fire bar's low.
@@ -396,7 +396,9 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     for d in decisions:
         cand = {"sector": d.get("sector", "?"), "risk_dollars": d["risk_dollars"],
                 "position_value": d["position_value"]}
-        pf = portfolio.portfolio_check(cand, book, drawdown=drawdown)
+        if policy.book_equal() and len(allocated) >= policy.MAX_ORDERS:
+            break                                       # book_equal: at most MAX_ORDERS orders; slots bind at fill
+        pf = portfolio.portfolio_check(cand, book, drawdown=drawdown, cfg=policy.portfolio_cfg())
         if not pf["ok"]:
             continue
         frac = float(pf["allowed_fraction"])
@@ -404,7 +406,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
             continue                                    # no full slot -> skip (another may fit)
         if frac < 1.0:
             # the throttle shrinks the WHOLE book, not only each order: total open risk <= dd_mult x the risk cap
-            pcfg = portfolio.PortfolioConfig()
+            pcfg = policy.portfolio_cfg()
             budget = frac * pcfg.max_total_risk_pct * pcfg.capital
             gross_budget = frac * min(pcfg.max_gross_pct, 1 - pcfg.cash_reserve_pct) * pcfg.capital
             if (sum(float(b.get("risk_dollars", 0)) for b in book) + d["risk_dollars"] * frac > budget or

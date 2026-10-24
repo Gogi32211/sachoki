@@ -21,7 +21,7 @@ def decide(ticker: str, fired_edges: list[str], price: float, *,
            swing_low: float | None = None,
            open_positions: list[dict] | None = None, losing_streak: int = 0, drawdown: float = 0.0,
            regime: dict | None = None, bar_state: dict | None = None,
-           cfg_sizing=None, cfg_pf=None) -> dict:
+           cfg_sizing=None, cfg_pf=None, equity: float | None = None) -> dict:
     """fired_edges: registry ids or edge_replay cols that fired on this ticker's latest bar.
     price: current/entry price. Returns {decision: BUY|NO, ...full plan..., log:[...]}."""
     log: list[str] = []
@@ -82,20 +82,36 @@ def decide(ticker: str, fired_edges: list[str], price: float, *,
     else:
         stop = round(entry * (1 - HARD_STOP), 2)
         stop_kind = "fallback -15%"
-    target = round(entry + 2.0 * (entry - stop), 2)     # R:R 2.0 notional (real exit = trail25)
-    size = sizing.size_trade(entry, stop, target, tier=best.get("tier", "core"),
-                             losing_streak=losing_streak, atr_pct=atr_pct,
-                             adv_dollars=adv_dollars, cfg=cfg_sizing)
-    if not size["ok"]:
-        return {"decision": "NO", "ticker": ticker, "reason": f"sizing: {size['reason']}", "log": log}
-    reg_shares = int(size["shares"] * reg["risk_mult"] * gate_mult)
-    if reg_shares < 1:
-        return {"decision": "NO", "ticker": ticker, "reason": "regime risk-mult -> size < 1 share", "log": log}
-    log.append(f"sizing: {size['shares']}sh (stop {stop_kind} {size['stop_pct']:.0%}, risk {size['risk_pct_actual']:.1%}, R:R {size['rr']}, x{size['size_mult']}) -> regime x{reg['risk_mult']} · gates x{gate_mult} = {reg_shares}sh")
+    from . import policy
+    struct_stop = stop
+    if policy.book_equal():
+        # 📏 policy book_equal (2026-10-26, brain/policy.py): Book exit — hard 15 % stop (re-set on the fill price by
+        # pending.check_fills) — and equal-weight slots; the structural stop stays only as the plan's invalidation level.
+        stop = round(entry * (1 - policy.HARD_STOP), 2)
+        target = round(entry + 2.0 * (entry - stop), 2)
+        size_mult = reg["risk_mult"] * gate_mult
+        eq = float(equity) if equity else (cfg_sizing.capital if cfg_sizing else sizing.SizingConfig().capital)
+        reg_shares = policy.equal_shares(eq, entry, size_mult, adv_dollars)
+        if reg_shares < 1:
+            return {"decision": "NO", "ticker": ticker, "reason": "equal-weight slot -> size < 1 share", "log": log}
+        log.append(f"sizing (book_equal): equity {eq:.0f}/{policy.SLOTS} x regime {reg['risk_mult']} x gates {gate_mult} = "
+                   f"{reg_shares}sh · stop -15 % (structural {stop_kind} {struct_stop} kept as invalidation)")
+    else:
+        size_mult = 1.0
+        target = round(entry + 2.0 * (entry - stop), 2)     # R:R 2.0 notional (real exit = trail25)
+        size = sizing.size_trade(entry, stop, target, tier=best.get("tier", "core"),
+                                 losing_streak=losing_streak, atr_pct=atr_pct,
+                                 adv_dollars=adv_dollars, cfg=cfg_sizing)
+        if not size["ok"]:
+            return {"decision": "NO", "ticker": ticker, "reason": f"sizing: {size['reason']}", "log": log}
+        reg_shares = int(size["shares"] * reg["risk_mult"] * gate_mult)
+        if reg_shares < 1:
+            return {"decision": "NO", "ticker": ticker, "reason": "regime risk-mult -> size < 1 share", "log": log}
+        log.append(f"sizing: {size['shares']}sh (stop {stop_kind} {size['stop_pct']:.0%}, risk {size['risk_pct_actual']:.1%}, R:R {size['rr']}, x{size['size_mult']}) -> regime x{reg['risk_mult']} · gates x{gate_mult} = {reg_shares}sh")
 
     # ── L8 portfolio envelope ─────────────────────────────────────────────────
     cand = {"sector": sector, "risk_dollars": reg_shares * (entry - stop), "position_value": reg_shares * entry}
-    pf = portfolio.portfolio_check(cand, openp, drawdown=drawdown, cfg=cfg_pf)
+    pf = portfolio.portfolio_check(cand, openp, drawdown=drawdown, cfg=cfg_pf or policy.portfolio_cfg())
     if not pf["ok"]:
         return {"decision": "NO", "ticker": ticker, "reason": f"portfolio: {pf['reason']}", "log": log}
     final_shares = int(reg_shares * pf["allowed_fraction"])
@@ -114,6 +130,9 @@ def decide(ticker: str, fired_edges: list[str], price: float, *,
         "shares": final_shares,
         "entry": round(entry, 2),
         "stop": stop,
+        "struct_stop": struct_stop,
+        "size_mult": round(size_mult, 4),
+        "policy": policy.MODE,
         "target": target,
         "risk_dollars": round(final_shares * (entry - stop), 2),
         "position_value": round(final_shares * entry, 2),

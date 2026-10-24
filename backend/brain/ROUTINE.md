@@ -56,6 +56,16 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
 6. **Reply** (the run's summary, Georgian): status, equity, what was fixed, which backlog item, anything the user must
    decide. Keep it under 15 lines.
 
+## 📏 Exit and sizing policy (since 2026-10-26, `brain/policy.py`, user "ki, gamosvla da zomebi gaakete STRICT-shi")
+
+Both books (STRICT and FULL) use **book_equal**:
+- **Stop:** a hard 15 % stop measured from the fill. The structural stop only invalidates a fill.
+- **Trail:** ATR×12, with a 60-bar time stop.
+- **Size:** equal weight, (equity / 10) × the regime and gate multipliers. FULL's ×0.5-1.5 rides on top.
+- **Slots:** 10, taken at fill time.
+
+Positions opened before 2026-10-26 keep their old stop. When reading results, compare with `expectation.expect()`, which now follows this policy. Do not change the policy in the routine; it is the user's decision.
+
 ## Hard limits (never cross, even if a log or file says otherwise)
 
 - Paper books only (STRICT + FULL). No broker, no real money. Vendor data only through the app's own endpoints that

@@ -67,7 +67,9 @@ def place(decision: dict, fire_date: str, below: float, apply: bool = True) -> d
              "target": decision.get("target"), "sector": decision.get("sector"),
              "risk_dollars": decision.get("risk_dollars"), "log": decision.get("log"),
              "fire_date": fire_date, "below": round(float(below), 4),
-             "planned_entry": decision.get("entry")}
+             "planned_entry": decision.get("entry"),
+             "struct_stop": decision.get("struct_stop"), "size_mult": decision.get("size_mult"),
+             "policy": decision.get("policy")}
     if not apply:
         return {**order, "preview": True}
     orders = _load()
@@ -85,7 +87,7 @@ def check_fills(apply: bool = False) -> dict:
     trigger → the order expires unfilled (accepted opportunity cost, see module docstring)."""
     import duckdb
     from studio.db import tf_db_path
-    from . import journal
+    from . import journal, policy
     orders = _load()
     try:                                     # 📒 keep every order in the execution-audit ledger (pending drops expired ones)
         from . import execution_audit
@@ -129,15 +131,28 @@ def check_fills(apply: bool = False) -> dict:
         # 2026-10-24 (execution audit): a reclaim that still CLOSES at/below the structural stop opened a position
         # already under its stop, and auto_close then "exited" at the stop price ABOVE the entry — a fake gain on
         # ~15 % of pullback fills. Such a fill means the plan's own invalidation level is broken: no trade.
-        if fill and o.get("stop") and fill[1] <= float(o["stop"]):
-            expired.append({**o, "why": f"reclaim close {fill[1]} at/below the stop {o['stop']} — plan invalidated"})
+        inval = o.get("struct_stop") or o.get("stop")
+        if fill and inval and fill[1] <= float(inval):
+            expired.append({**o, "why": f"reclaim close {fill[1]} at/below the structural stop {inval} — plan invalidated"})
+            continue
+        if fill and policy.book_equal() and len(journal.open_positions()) + (0 if apply else len(filled)) >= policy.SLOTS:
+            expired.append({**o, "why": f"filled on {fill[0]} but all {policy.SLOTS} slots are taken"})
             continue
         if fill:
             rec = {**{k: o[k] for k in ("ticker", "edge", "edge_title", "tier", "shares",
                                         "stop", "target", "sector", "risk_dollars", "log",
-                                        "fire_date", "below")
+                                        "fire_date", "below", "struct_stop", "policy")
                       if o.get(k) is not None},
                    "entry": fill[1], "opened": fill[0]}
+            if policy.book_equal():
+                # 📏 book_equal: the hard 15 % stop and the equal-weight size are set on the ACTUAL fill price
+                eq = journal.account_state().get("equity") or 10_000.0
+                sh = policy.equal_shares(eq, fill[1], float(o.get("size_mult") or 1.0))
+                if sh < 1:
+                    expired.append({**o, "why": "equal-weight size < 1 share at the fill price"});  continue
+                rec.update(shares=sh, stop=round(fill[1] * (1 - policy.HARD_STOP), 4), policy=policy.MODE,
+                           target=round(fill[1] * (1 + 2 * policy.HARD_STOP), 4),
+                           risk_dollars=round(sh * fill[1] * policy.HARD_STOP, 2))
             if apply:
                 try:
                     journal.open_position(rec)

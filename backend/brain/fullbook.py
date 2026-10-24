@@ -110,6 +110,7 @@ def candidates(max_age: int = 1) -> list:
                      "strict_allocated": tk in alloc, "entry": d.get("entry"), "stop": d.get("stop"),
                      "target": d.get("target"), "shares": d.get("shares"), "risk_dollars": d.get("risk_dollars"),
                      "sector": d.get("sector"), "pullback": d.get("pullback"),
+                     "size_mult": d.get("size_mult"), "struct_stop": d.get("struct_stop"), "policy": d.get("policy"),
                      "gate_trace": (d.get("log") or [])[-12:] if isinstance(d.get("log"), list) else str(d.get("log") or "")[:1200]})
     dos = build_many([r["ticker"] for r in rows]) if rows else {}
     for r in rows:
@@ -155,6 +156,7 @@ def apply(dry: bool = False) -> dict:
                 size = min(SIZE_MAX, max(SIZE_MIN, float(d.get("size") or 1.0)))
                 dec = dict(c); dec["shares"] = max(1, int(round(float(c.get("shares") or 0) * size)))
                 dec["risk_dollars"] = round(float(c.get("risk_dollars") or 0) * size, 2)
+                dec["size_mult"] = round(float(c.get("size_mult") or 1.0) * size, 4)   # 📏 book_equal re-sizes at the fill
                 dec["log"] = f"FULL ×{size}: {d.get('reason', '')}"[:400]
                 o = pending.place(dec, fire_date=c["pullback"]["fire_date"], below=c["pullback"]["below"], apply=not dry)
                 if o.get("skipped"):
