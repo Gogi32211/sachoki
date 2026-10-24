@@ -1,0 +1,201 @@
+{
+ "seal": "9cd901447826e9fd",
+ "R": {
+  "n_groups": 29584,
+  "MINE": [
+   -0.325,
+   -0.652,
+   0.01,
+   11827
+  ],
+  "VERIFY": [
+   0.496,
+   0.075,
+   0.924,
+   17757
+  ],
+  "VERIFY_years": {
+   "2024": 0.472,
+   "2025": 0.864,
+   "2026": -0.043
+  },
+  "verdict": {
+   "PASS": false
+  }
+ },
+ "E": {
+  "n_groups": 29176,
+  "MINE": [
+   0.18,
+   -0.273,
+   0.614,
+   12410
+  ],
+  "VERIFY": [
+   0.866,
+   0.376,
+   1.334,
+   16766
+  ],
+  "VERIFY_years": {
+   "2024": 1.005,
+   "2025": 0.659,
+   "2026": 0.976
+  },
+  "verdict": {
+   "PASS": true
+  }
+ },
+ "R_minus_E_verify": [
+  -0.433,
+  -0.926,
+  0.06
+ ],
+ "R_minus_E_mine": [
+  -0.594,
+  -1.171,
+  -0.047
+ ],
+ "verify_both_top_vs_both_bottom": {
+  "both_top": 1.4,
+  "both_bottom": 0.11,
+  "all": 0.75
+ },
+ "per_setup_verify": {
+  "Atomic": {
+   "groups": 601,
+   "R": 0.36,
+   "E": 1.53
+  },
+  "Atomic\ud83c\udf00SC": {
+   "groups": 347,
+   "R": 0.31,
+   "E": 2.68
+  },
+  "G3-gap": {
+   "groups": 384,
+   "R": 0.27,
+   "E": 2.16
+  },
+  "G3\u2192G3": {
+   "groups": 448,
+   "R": -1.69,
+   "E": -0.71
+  },
+  "G3\u2192L46 \ud83d\udd50": {
+   "groups": 550,
+   "R": 0.22,
+   "E": 1.81
+  },
+  "HighBase-15mDip": {
+   "groups": 544,
+   "R": 1.85,
+   "E": -1.1
+  },
+  "P55": {
+   "groups": 606,
+   "R": 0.84,
+   "E": 1.03
+  },
+  "Parabola": {
+   "groups": 630,
+   "R": 0.17,
+   "E": 0.62
+  },
+  "QZ-Capit-Rev": {
+   "groups": 465,
+   "R": 3.42,
+   "E": 1.37
+  },
+  "QZ-Capit\ud83d\udd11": {
+   "groups": 373,
+   "R": 2.15,
+   "E": 1.11
+  },
+  "QZ-Capit\ud83d\udd35dwell": {
+   "groups": 561,
+   "R": 1.47,
+   "E": 1.04
+  },
+  "RTB-Base": {
+   "groups": 589,
+   "R": 0.68,
+   "E": 1.31
+  },
+  "RTB-Base\ud83e\uddcaCONSO": {
+   "groups": 547,
+   "R": 0.52,
+   "E": 1.19
+  },
+  "Washout": {
+   "groups": 505,
+   "R": 0.36,
+   "E": 1.3
+  },
+  "Washout\ud83d\udca5vol": {
+   "groups": 452,
+   "R": -0.71,
+   "E": 0.73
+  },
+  "Washout\ud83d\udd0eiv": {
+   "groups": 496,
+   "R": -0.47,
+   "E": 0.81
+  },
+  "Washout\ud83e\uddcaCONSO": {
+   "groups": 303,
+   "R": 0.06,
+   "E": 0.87
+  },
+  "ZRT\ud83d\udfe2L46": {
+   "groups": 347,
+   "R": 2.82,
+   "E": 0.47
+  },
+  "ZRT\ud83d\udfe2\ud83d\udd0eiv": {
+   "groups": 332,
+   "R": 2.93,
+   "E": 1.21
+  },
+  "Zone-Retest": {
+   "groups": 631,
+   "R": 0.47,
+   "E": 1.21
+  },
+  "Zone-Retest-DiT": {
+   "groups": 568,
+   "R": 0.7,
+   "E": 0.57
+  },
+  "Zone-Retest-E": {
+   "groups": 613,
+   "R": 0.69,
+   "E": 1.81
+  },
+  "Zone-Retest\ud83d\udd50DR": {
+   "groups": 386,
+   "R": 0.38,
+   "E": 0.03
+  },
+  "\ud83c\udfafConfluence\u22653": {
+   "groups": 551,
+   "R": -0.65,
+   "E": 0.52
+  },
+  "\ud83c\udfafConfluence\u22654": {
+   "groups": 321,
+   "R": 1.33,
+   "E": 0.3
+  },
+  "\ud83c\udfafConfluence\ud83d\udc8e89+": {
+   "groups": 300,
+   "R": -1.05,
+   "E": -0.08
+  },
+  "\ud83e\uddcaCoil-Floor": {
+   "groups": 348,
+   "R": -0.2,
+   "E": 0.19
+  }
+ }
+}

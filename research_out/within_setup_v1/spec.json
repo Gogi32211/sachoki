@@ -1,0 +1,14 @@
+{
+ "study": "WITHIN_SETUP_V1",
+ "question": "Inside one setup on one day, which score orders the fires better: 🏅 RANK (RANK_V1 A table) or ⚖️ ev_n? (today the rule book's order inside a setup is arbitrary)",
+ "approved": "user 2026-10-24 ('shеamowme' typed in the Russian layout) — research only; nothing changes STRICT",
+ "rows": "RANK_V1 walk-forward predictions (/Users/sachoki/MASSIVE_DATA/RANK_V1/runs/OUT_20260907T174837Z/predictions.parquet): each year scored by a table fitted only on earlier years → pred_A is out-of-sample 2022-01..2026-08. One row per (ticker, sig_date, setup), joined to the harness (udn_confirm_v1/common.py: liquid, Russell day excluded, >= 61 future bars) → adj = book exit minus the date x band x ATR-quintile control mean",
+ "ev_n": "data/evidence.parquet ev_n on (ticker, sig_date). Caveat: its CONF axis may be partly in-sample.",
+ "groups": "(sig_date, setup) with >= 4 eligible fires",
+ "statistic": "per group: mean adj of fires with score > group median minus mean adj of fires with score < group median (ties at the median dropped; groups lacking either side dropped); the test value = mean over groups",
+ "tests": {"R": "pred_A statistic > 0", "E": "ev_n statistic > 0"},
+ "stats": "day-clustered bootstrap 2000 (resample sig_dates), CI 97.5 % (k=2); MINE 2022-01-01..2023-12-31 / VERIFY 2024-01-01..2026-07-20",
+ "pass": "VERIFY CI > 0; MINE point > 0; > 0 in >= 2 of 3 VERIFY years",
+ "descriptive": "R - E paired on groups where both are defined; both above median vs both below; per setup (>= 300 VERIFY groups); number of groups / fires",
+ "k": 2
+}

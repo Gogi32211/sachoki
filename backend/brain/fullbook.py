@@ -68,6 +68,18 @@ def _jsave(p, obj):
     os.replace(tmp, p)
 
 
+def _latest_ev_n(tickers: list) -> dict:
+    """⚖️ ev_n on each ticker's latest stored bar (data/evidence.parquet)."""
+    try:
+        import pandas as pd
+        ev = pd.read_parquet(os.path.join(_ROOT, "data", "evidence.parquet"), columns=["ticker", "date", "ev_n"],
+                             filters=[("ticker", "in", [t for t in tickers if t])])
+        ev = ev.sort_values("date").groupby("ticker").tail(1)
+        return dict(zip(ev.ticker, ev.ev_n.astype(int)))
+    except Exception:
+        return {}
+
+
 def candidates(max_age: int = 1) -> list:
     """Today's eligible candidates exactly as the rule book sees them, each with its dossier."""
     from .live import run_universe
@@ -75,8 +87,17 @@ def candidates(max_age: int = 1) -> list:
     res = run_universe(max_age=max_age)
     alloc = {d.get("ticker") for d in res.get("allocated", [])}
     pool = res.get("watchlist") or res.get("decisions") or []
-    # every allocated candidate + the best-ranked others, MAX_CANDS in all (each dossier = 3 network reads)
-    pool = [d for d in pool if d.get("ticker") in alloc] + [d for d in pool if d.get("ticker") not in alloc]
+    # Inside one setup the rule book's order is arbitrary. WITHIN_SETUP_V1 (sealed 9cd90144, PASS): ⚖️ ev_n orders fires
+    # of the same setup on the same day (+0.87 pp top-half vs bottom-half, every year 2024-26; 🏅 RANK failed MINE). So the
+    # non-allocated pool keeps the rule book's setup order but sorts each setup's fires by ev_n, highest first.
+    evm = _latest_ev_n([d.get("ticker") for d in pool])
+    rest = [d for d in pool if d.get("ticker") not in alloc]
+    first_pos = {}
+    for k, d in enumerate(rest):
+        first_pos.setdefault(d.get("edge"), k)
+    rest.sort(key=lambda d: (first_pos[d.get("edge")], -(evm.get(d.get("ticker")) or 0)))
+    # every allocated candidate + the best of the rest, MAX_CANDS in all (each dossier = 3 network reads)
+    pool = [d for d in pool if d.get("ticker") in alloc] + rest
     pool = pool[:max(MAX_CANDS, len(alloc))]
     seen, rows = set(), []
     for d in pool:
