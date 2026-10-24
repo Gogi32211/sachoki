@@ -1,0 +1,31 @@
+{
+ "name": "MASSDAY_V1",
+ "sealed": "2026-10-24",
+ "question": "BRAIN_ACCOUNT_WATERFALL_V1 found the per-trade Edge average lives on mass-fire days (43 % of trades on 10 % of days). Is a mass-fire day a MARKET-timing signal - does buying the index (or the day's fire basket) after it pay, beyond simply buying after a big down day?",
+ "user_decision": "user 2026-10-24: '(a) gaakete', plan approved 'ki'",
+ "power_note": "137 mass days but only 28 independent episodes 2021-26 (counted before any outcome was looked at): expect WATCH/NULL; a positive result goes to a forward seal, never straight to BUILD",
+
+ "fire_count": "N(d) = distinct tickers with an Edge-board fire on d (research_out/udn_confirm_v1/edge_fires.parquet) that are Book.liq on d (close >= 8, close*avg_vol_20d >= 3e6, finite ATR%)",
+ "mass_day": "N(d) >= the 90th percentile of N over the previous 250 sessions (min 120 sessions of history; d itself excluded)",
+ "big_down_day": "SPY close-to-close return on d <= the 10th percentile of SPY daily returns over the previous 250 sessions (min 120)",
+ "episode": "consecutive qualifying days separated by <= 10 sessions form one episode; inference resamples EPISODES",
+ "window": "signal days from the first day with a threshold through 2026-07-20 (so 60 sessions of outcome exist); years 2022-2026 for the stability check (2021 has no thresholds before mid-November)",
+
+ "outcomes": {
+  "index": "IWM and SPY: open[d+1] -> close[d+h], h in 5/10/20/60 sessions; primary h = 20 on IWM",
+  "basket": "the day's fire basket: equal-weight mean of Book.ret (entry open[d+1]+15bp, 15 % stop, ATR x12 trail, 60 bars) over that day's Book.ok fires; RAW return (the account earns absolute returns), one value per day"
+ },
+ "tests": {
+  "family": "k = 3, one-sided, alpha 0.05/3 -> lower bound = 1.667th percentile of 5000 bootstrap draws (seed 20261027). Qualifying days are resampled as whole episodes; comparison sets of ordinary days are resampled as 20-session moving blocks; the two bootstraps are independent and their means differenced.",
+  "T1": "IWM 20-session return after mass days minus after ALL days of the window. PASS: lower bound > 0 AND point >= +1.0 pp AND mass-day mean > p99 of 2000 placebo sets (same number of days drawn at random from the same calendar years, seed 20261028) AND >= 4 of 5 years (2022-26) positive differences AND still > 0 after dropping the best episode",
+  "T2": "IWM 20-session return after mass days minus after big-down days that are NOT mass days (does the fire count add to 'buy after a big down day'?). PASS: lower bound > 0 AND point >= +1.0 pp AND still > 0 after dropping the best mass episode (years: descriptive, the comparison set is sparse)",
+  "T3": "fire-basket raw return on mass days minus on non-mass days (day-weighted). PASS: lower bound > 0 AND point >= +1.0 pp AND >= 4 of 5 years positive AND still > 0 after dropping the best episode"
+ },
+ "descriptive": ["SPY and other horizons", "overlap of mass and big-down days", "every episode listed with its date, N, IWM/SPY 20-day return", "mass days split by SPY above/below EMA200", "fire count as a continuous decile curve (IWM 20d by N-percentile decile)"],
+ "verdict": {
+  "FORWARD_CANDIDATE": "T1 and T2 pass -> seal a forward read; nothing is built before it",
+  "WATCH": "T1 or T3 passes but not T2 (timing that is just 'buy the dip'), or point estimates meet the bar with a CI crossing 0",
+  "NULL": "no test passes"
+ },
+ "stop_rules": ["spec sealed before any outcome is computed", "no other thresholds, horizons or vehicles tried", "nothing enters the Brain or the app"]
+}
