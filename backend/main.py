@@ -6677,7 +6677,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _cp = _dkp.connect(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                             "data", "studio_analytics.duckdb"), read_only=True)
             _pdf = _cp.execute("""WITH r AS (SELECT date, open, close, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
-                FROM bars WHERE ticker = ?) SELECT date, open, close FROM r WHERE rn = 1 ORDER BY date""", [ticker.upper()]).fetchdf()
+                FROM bars WHERE ticker = ?) SELECT CAST(date AS VARCHAR) date, open, close FROM r WHERE rn = 1 ORDER BY 1""", [ticker.upper()]).fetchdf()
             _cp.close()
             if len(_pdf) >= 30:
                 _fl = _pds.compute(_pdf["open"].to_numpy(float), _pdf["close"].to_numpy(float))

@@ -163,8 +163,10 @@ def _load_m15_zdom():
                 "sum(CASE WHEN coalesce(z_sig,'')<>'' THEN 1 ELSE 0 END) zc "
                 "FROM bars GROUP BY k").fetchdf()
             c.close()
-            _M15_ZDOM = frozenset(
-                r.k for r in mr.itertuples() if (r.tc + r.zc) > 0 and r.tc / (r.tc + r.zc) < 0.50)
+            _tc = mr["tc"].to_numpy(float); _zc = mr["zc"].to_numpy(float)    # vectorised (2026-10-24)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                _m = ((_tc + _zc) > 0) & (_tc / (_tc + _zc) < 0.50)
+            _M15_ZDOM = frozenset(mr["k"].to_numpy()[_m])
             _mark_loaded("m15_zdom", _p)
         except Exception:
             log.exception("m15_zdom load failed — retrying on next call")
@@ -259,26 +261,22 @@ def _load_h1_dr():
         try:
             import duckdb
             c = duckdb.connect(_p, read_only=True)
-            df = c.execute(
-                "SELECT ticker, CAST(date AS VARCHAR) dt, rsi_14, cci_20 FROM bars "
-                "WHERE rsi_14 IS NOT NULL AND cci_20 IS NOT NULL ORDER BY ticker, date").fetchdf()
+            # All in DuckDB (2026-10-24; was a per-ticker python loop over 24.5M rows, ~38 s): rx = RSI crosses up
+            # through 35, cx = CCI reclaims −100, nx = a cx within ±14 bars of the same ticker; only hits come back.
+            hits = c.execute("""
+                WITH b AS (SELECT ticker, date, rsi_14 r, cci_20 cc,
+                                  lag(rsi_14) OVER w pr, lag(cci_20) OVER w pc
+                           FROM bars WHERE rsi_14 IS NOT NULL AND cci_20 IS NOT NULL
+                           WINDOW w AS (PARTITION BY ticker ORDER BY date)),
+                     f AS (SELECT ticker, date, (pr < 35 AND r >= 35) rx,
+                                  CAST(coalesce(pc < -100 AND cc >= -100, false) AS INT) cx FROM b),
+                     g AS (SELECT ticker, date, rx,
+                                  max(cx) OVER (PARTITION BY ticker ORDER BY date
+                                                ROWS BETWEEN 14 PRECEDING AND 14 FOLLOWING) nx FROM f)
+                SELECT ticker || '|' || substr(CAST(date AS VARCHAR), 1, 10) k FROM g WHERE rx AND nx = 1
+            """).fetchall()
             c.close()
-            keys = set()
-            for tk, g in df.groupby("ticker", sort=False):
-                r = g["rsi_14"].to_numpy(float); cc = g["cci_20"].to_numpy(float)
-                pr = np.concatenate([[np.nan], r[:-1]])[:len(r)]
-                pc = np.concatenate([[np.nan], cc[:-1]])[:len(cc)]
-                rx = (pr < 35) & (r >= 35)
-                cx = (pc < -100) & (cc >= -100)
-                nx = cx.copy()
-                for k in range(1, 15):                      # ±14 bars ≈ ±2 calendar days
-                    nx |= np.concatenate([cx[k:], np.zeros(k, bool)])[:len(cx)]
-                    nx |= np.concatenate([np.zeros(k, bool), cx[:-k]])[:len(cx)]
-                hit = rx & nx
-                day = g["dt"].str[:10].to_numpy()
-                for d in day[hit]:
-                    keys.add(f"{tk}|{d}")
-            _H1_DR = frozenset(keys)
+            _H1_DR = frozenset(h[0] for h in hits)
             _mark_loaded("h1_dr", _p)
             log.info("h1_dr map: %s ticker-days", len(_H1_DR))
         except Exception:
@@ -321,14 +319,17 @@ def _load_intraday_lines():
                 "max(volume) / nullif(avg(volume),0) vsp "
                 "FROM bars WHERE volume > 0 GROUP BY k").fetchdf()
             c.close()
-            _IV_LINES = (frozenset(r.k for r in mr.itertuples() if r.g34 >= 1),
-                         frozenset(r.k for r in mr.itertuples() if r.a34 >= 1),
-                         frozenset(r.k for r in mr.itertuples() if r.r46 >= 1),
-                         frozenset(r.k for r in mr.itertuples() if r.vsp >= 4),
+            # vectorised (2026-10-24): itertuples over ~3M rows ×5 cost ~30 s per (re)load
+            _k = mr["k"].to_numpy()
+            _vsp = mr["vsp"].to_numpy(float)
+            _IV_LINES = (frozenset(_k[mr["g34"].to_numpy() >= 1]),
+                         frozenset(_k[mr["a34"].to_numpy() >= 1]),
+                         frozenset(_k[mr["r46"].to_numpy() >= 1]),
+                         frozenset(_k[_vsp >= 4]),
                          # DRY session = the severe veto cell (<2.5×, only ~3% of days). Kept
                          # separate from the ≥4× positive gate on purpose: the 2.5-4× middle band
                          # is merely mediocre, so flagging it as ⛔ would cry wolf on 28% of days.
-                         frozenset(r.k for r in mr.itertuples() if r.vsp < 2.5))
+                         frozenset(_k[_vsp < 2.5]))
             _mark_loaded("iv_lines", _p)
         except Exception:
             log.exception("intraday line map failed — retrying on next call")
