@@ -6,9 +6,43 @@ export const command = `curl -s -m 8 http://127.0.0.1:8080/api/pumps/latest || c
 
 export const refreshFrequency = 10 * 60 * 1000;
 
+// Drag the header to move the card; the position is remembered (localStorage of the Übersicht view).
+const POS_KEY = "sachoki_pumps_pos";
+const DEFAULT_POS = { x: 12, y: 36 };
+const loadPos = () => {
+  try {
+    const p = JSON.parse(localStorage.getItem(POS_KEY));
+    return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? p : DEFAULT_POS;
+  } catch (e) {
+    return DEFAULT_POS;
+  }
+};
+const startDrag = (e) => {
+  const card = e.currentTarget.closest(".card");
+  if (!card) return;
+  e.preventDefault();
+  const sx = e.clientX - card.offsetLeft, sy = e.clientY - card.offsetTop;
+  const move = (m) => {
+    card.style.left = `${Math.max(0, m.clientX - sx)}px`;
+    card.style.top = `${Math.max(0, m.clientY - sy)}px`;
+  };
+  const up = () => {
+    window.removeEventListener("mousemove", move);
+    window.removeEventListener("mouseup", up);
+    try {
+      localStorage.setItem(POS_KEY, JSON.stringify({ x: card.offsetLeft, y: card.offsetTop }));
+    } catch (err) {}
+  };
+  window.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", up);
+};
+
 export const className = `
-  top: 36px;
-  left: 12px;
+  top: 0;
+  left: 0;
+
+  .card {
+  position: absolute;
   width: 330px;
   font-family: -apple-system, "SF Pro Text", sans-serif;
   font-size: 11.5px;
@@ -19,8 +53,9 @@ export const className = `
   border-radius: 12px;
   padding: 12px 14px 10px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  }
 
-  .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .hd { display: flex; cursor: grab; user-select: none; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
   .hd b { font-size: 13px; letter-spacing: 0.2px; }
   .mut { color: #9a9aa2; }
   .row { padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
@@ -46,12 +81,14 @@ export const render = ({ output, error }) => {
   try {
     d = JSON.parse(output);
   } catch (e) {
-    return <div><div className="hd"><b>🚀 Пампы</b></div><div className="mut">нет данных {error ? String(error).slice(0, 80) : ""}</div></div>;
+    const pos = loadPos();
+    return <div className="card" style={{ left: pos.x, top: pos.y }}><div className="hd" onMouseDown={startDrag}><b>🚀 Пампы</b></div><div className="mut">нет данных {error ? String(error).slice(0, 80) : ""}</div></div>;
   }
   const P = d.pumps || [];
+  const pos = loadPos();
   return (
-    <div>
-      <div className="hd">
+    <div className="card" style={{ left: pos.x, top: pos.y }}>
+      <div className="hd" onMouseDown={startDrag} title="перетащите, чтобы передвинуть">
         <b>🚀 Пампы · {d.date}</b>
         <span className="mut">{P.length} шт · база {d.history_pumps}</span>
       </div>
@@ -64,7 +101,7 @@ export const render = ({ output, error }) => {
             <div className="l1">
               <span className="tk">{p.ticker}</span>
               <span className="up">{pct(p.ret)}</span>
-              <span className="mut">gap {pct(p.gap)} · vol×{p.vol_x}{p.earnings ? "" : ""}</span>
+              <span className="mut">gap {pct(p.gap)} · vol×{p.vol_x}</span>
               {p.earnings && <span className="earn" title="памп на отчёте">📅</span>}
               <span className={`tag ${cls}`}>{word}</span>
             </div>
