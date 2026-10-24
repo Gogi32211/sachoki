@@ -215,7 +215,8 @@ def script_c(days, c, h4_br, h1_conf):
     cmax = np.maximum(e9, np.maximum(e20, e50)); cmin = np.minimum(e9, np.minimum(e20, e50))
     cpct = np.where(c != 0, (cmax - cmin) / c * 100.0, np.nan)
     comp = _b(cpct <= 5.0)
-    pv50 = np.where(e50 != 0, (c / e50 - 1.0) * 100.0, np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        pv50 = np.where(e50 != 0, (c / e50 - 1.0) * 100.0, np.nan)
     near50 = _b(pv50 <= 5.0)
     d9r = _b(e9 > _prev(e9))
     reclaim = _b(c > cmax) & _b(_prev(c) <= _prev(cmax))
@@ -301,6 +302,42 @@ def attach_bars(result: list, ticker: str) -> None:
         e = m.get(str(b.get("date"))[:10])
         if e:
             b["rita"] = e
+
+
+_STORE: list = [0.0, {}]
+
+
+def latest_map(ttl: int = 1800) -> dict:
+    """{ticker: (date, codes str)} — the LATEST day with RITA codes per ticker (data/rita_signals.parquet, nightly)."""
+    import os
+    import time
+    if _STORE[1] and time.time() - _STORE[0] < ttl:
+        return _STORE[1]
+    out: dict = {}
+    try:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "rita_signals.parquet")
+        if os.path.exists(path):
+            import duckdb
+            rows = duckdb.sql(f"SELECT ticker, max(date), arg_max(rita, date) FROM '{path}' GROUP BY 1").fetchall()
+            out = {str(t).upper(): (str(d)[:10], str(r or "")) for t, d, r in rows}
+    except Exception:
+        pass
+    _STORE[0], _STORE[1] = time.time(), out
+    return out
+
+
+def attach_latest(results: list) -> list:
+    """Ultra rows: `rita` = codes of the row's own scan date only (a code from an older day is not today's signal)."""
+    m = latest_map()
+    for r in results:
+        st = m.get((r.get("ticker") or "").upper())
+        if not st:
+            continue
+        sd = str(r.get("scan_date") or r.get("vol15_date") or "")[:10]
+        if sd and sd != st[0]:
+            continue
+        r["rita"] = st[1].split(); r["rita_date"] = st[0]
+    return results
 
 
 if __name__ == "__main__":

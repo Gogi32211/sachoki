@@ -197,6 +197,10 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     # read the latest bar from it. 1D only, read-only, atomic replace, ~2 min. Display layer, unvalidated.
     echo "──── P/D sequence store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python pd_seq_build.py || echo "  ⚠ P/D sequence store failed"
+    # 🅡 RITA store (2026-10-25): the user's three Pine indicators (backend/rita.py) for every ticker and day →
+    # data/rita_signals.parquet, read by the Ultra rows / filters / CSV and the RITA study. ~1 min, display layer.
+    echo "──── 🅡 RITA store  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python rita_build.py || echo "  ⚠ RITA store failed (Ultra RITA filters show the previous day)"
     echo "──── ⚖️ EVIDENCE store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python evidence_build.py || { echo "  ⚠ EVIDENCE store failed"; DEGRADED=1; }
     # 🗓 weekly context (WEEKLY_CTX_V1, 2026-10-24): previous-week ⚖️W + weekly-bar Edge codes → data/weekly_ctx.parquet,

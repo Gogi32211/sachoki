@@ -8760,6 +8760,11 @@ def api_ultra_scan_results(
                     _pdl(results)
                 except Exception:
                     log.debug("ultra pd_seq attach skipped", exc_info=True)
+                try:                    # 🅡 RITA codes of the latest bar (data/rita_signals.parquet, nightly)
+                    from rita import attach_latest as _ritl
+                    _ritl(results)
+                except Exception:
+                    log.debug("ultra rita attach skipped", exc_info=True)
             resp["results"] = results
             if warnings_260523:
                 existing = list(resp.get("warnings") or [])
