@@ -373,10 +373,13 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
                 d["pullback"] = {"below": round(fb[0], 4), "fire_date": fb[1],
                                  "expire_bars": 5}
             decisions.append(d)
-    # rank by edge quality (core first, then by historical median)
+    # rank by edge quality (core first, then by historical median), and inside one setup by ⚖️ ev_n — WITHIN_SETUP_V1
+    # (sealed 9cd90144, PASS, user "ki, STRICT-shic chartე" 2026-10-24): top-half vs bottom-half of a (day, setup) group
+    # +0.87 pp in 2024-26, every year (🏅 RANK failed MINE). Before this the order inside a setup was arbitrary.
     from . import registry, portfolio
     med = {e["id"]: e.get("stats", {}).get("median", 0) for e in registry.live_edges()}
-    decisions.sort(key=lambda d: (d.get("tier") == "core", med.get(d.get("edge"), 0)), reverse=True)
+    decisions.sort(key=lambda d: (d.get("tier") == "core", med.get(d.get("edge"), 0),
+                                  (bar_state.get(d.get("ticker")) or {}).get("ev_n") or 0), reverse=True)
 
     # sequential portfolio allocation: what actually fits TODAY within the 6% risk envelope.
     # Walk ranked decisions, add each to the running book if the portfolio still has room —
