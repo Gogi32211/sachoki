@@ -4193,6 +4193,19 @@ def api_brain_decisions(max_age: int = 0, drawdown: float = 0.0, losing_streak: 
         return {"error": str(e), "decisions": []}
 
 
+@app.get("/api/pumps/latest")
+def api_pumps_latest(date: str = ""):
+    """🚀 The session's pumps + their nearest historical analogs (backend/pump_analog.py, built nightly → data/pumps/)."""
+    import json, re
+    d = date if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or "") else "latest"
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "pumps", f"{d}.json")
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"error": f"no pump file for {d}", "pumps": []}
+
+
 @app.get("/api/brain/regime")
 def api_brain_regime():
     """🧠 Current market regime permission verdict (layer 2)."""

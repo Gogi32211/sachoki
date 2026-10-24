@@ -203,6 +203,10 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     # read by the Brain's gate_wk_evidence (×1.1) / gate_wk_repeat (×0.8). Needs the EVIDENCE store above. ~1.5 min.
     echo "──── 🗓 weekly context store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python weekly_ctx_build.py || { echo "  ⚠ weekly context store failed (Brain weekly gates abstain)"; DEGRADED=1; }
+    # 🚀 pump analogs (2026-10-24): the session's pumps (≥+15 %, ≥$2, ≥$10M) + their 40 nearest historical analogs and
+    # what those did next → data/pumps/latest.json, read by /api/pumps/latest and the Übersicht desktop widget. ~10 s.
+    echo "──── 🚀 pump analogs  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python pump_analog.py || echo "  ⚠ pump analogs failed (widget shows the previous day)"
     # 📶 TC store (2026-10-22): Webull / Trading Central events, daily + weekly → data/tc_signals.parquet
     echo "──── 📶 TC store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python tc_build.py || { echo "  ⚠ TC store failed (Superchart falls back to live compute)"; DEGRADED=1; }
