@@ -7,9 +7,9 @@ export const command = `curl -s -m 8 http://127.0.0.1:8080/api/pumps/latest || c
 export const refreshFrequency = 10 * 60 * 1000;
 
 export const className = `
-  top: 40px;
-  right: 24px;
-  width: 400px;
+  top: 36px;
+  left: 12px;
+  width: 330px;
   font-family: -apple-system, "SF Pro Text", sans-serif;
   font-size: 11.5px;
   color: #e8e8ea;
@@ -24,7 +24,7 @@ export const className = `
   .hd b { font-size: 13px; letter-spacing: 0.2px; }
   .mut { color: #9a9aa2; }
   .row { padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
-  .l1 { display: flex; align-items: baseline; gap: 8px; }
+  .l1 { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
   .tk { font-weight: 700; font-size: 12.5px; width: 52px; }
   .up { color: #5fd38d; font-weight: 600; width: 58px; }
   .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: auto; }
@@ -65,12 +65,12 @@ export const render = ({ output, error }) => {
               <span className="tk">{p.ticker}</span>
               <span className="up">{pct(p.ret)}</span>
               <span className="mut">gap {pct(p.gap)} · vol×{p.vol_x}{p.earnings ? "" : ""}</span>
-              {p.earnings && <span className="earn">📅 отчёт</span>}
+              {p.earnings && <span className="earn" title="памп на отчёте">📅</span>}
               <span className={`tag ${cls}`}>{word}</span>
             </div>
             <div className="l2">
               аналоги ({a.n}): 20д {pct(a.r20_med)} · отдали ½ {a.p_giveback_half_20}% · ещё +30% {a.p_more30_60}%
-              {!p.reliable && <span className="earn"> · на отчётах аналоги не ранжируют</span>}
+              {!p.reliable && <span className="earn"> · 📅 отчёт: аналоги не ранжируют</span>}
             </div>
             {p.headlines && p.headlines[0] && <div className="l3">📰 {p.headlines[0]}</div>}
           </div>
