@@ -1,0 +1,18 @@
+{
+ "name": "RITA_EMA50_V1",
+ "sealed": "2026-10-25",
+ "question": "User: 'RITA signalebi kargad muSaobs EMA 50-s siaxloves' — are RITA entry signals near the daily EMA50 better (T1 vs the ATR-matched control; T2 vs far signals of the same code)?",
+ "user_decision": "user 2026-10-25, plan approved 'ki'",
+ "distance": "dist = (close - EMA50) / ATR14 on the signal bar (EMA50 = ewm(span 50, adjust=False) of the ticker's closes in the Book frame; ATR14 = the DB atr_14), known at the close; near = |dist| <= 1.0; far = |dist| > 2.0",
+ "events": "RITA rows (data/rita_signals.parquet) with at least one entry code LBR BRK BCONT TCE TCBR PCONT BR, inside Book.ok (research_out/udn_confirm_v1/common.py), 2021-10-04 .. 2026-07-20; code of a bar = its first entry code in that order",
+ "outcome": "Book.adj (entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus the date x band x ATR-quintile control mean)",
+ "tests": {
+  "family": "k = 2, one-sided, alpha 0.025 -> lower bound = 2.5th percentile of 2000 day-clustered draws (seed 20261025)",
+  "T1": "near entry signals: mean adj",
+  "T2": "near minus far, adj demeaned within the bar's entry code",
+  "pass": "VERIFY (2024-01-01..2026-07-20) statistic >= +1.0 pp AND lower bound > 0 AND MINE statistic > 0 AND >= 2 of 2024/2025/2026 positive AND the |dist| ladder 0-0.5 / 0.5-1 / 1-2 / 2-4 / 4+ is non-increasing from the nearest to the farthest bucket in VERIFY (one violation allowed)"
+ },
+ "descriptive": ["the ladder per entry code", "above vs below EMA50", "the 10 setup codes", "Edge-board fires by the same ladder (is it RITA-specific or general?)"],
+ "verdict": {"FORWARD_CANDIDATE": "a test passes -> forward seal + an optional 'near EMA50' marker on the RITA row, user decides", "NULL": "none passes"},
+ "stop_rules": ["sealed before any number", "no other distance thresholds / EMAs in the verdict"]
+}
