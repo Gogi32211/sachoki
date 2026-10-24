@@ -6683,6 +6683,26 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _ev_attach(result, ticker)
         except Exception:
             log.debug("evidence attach skipped", exc_info=True)
+        # 🔄W / 🔄+W (TURN_W_V1, 2026-10-24): weekly turn-chance RANK 1-10 on the week's last trading day, from the DB's
+        # daily rows (same weekly bars as 📶W; the unfinished week is not shown). Ranks, not %, by the user's choice.
+        try:
+            import turn_pct as _tpw
+            import duckdb as _dkw
+            from studio.paths import ANALYTICS_DB as _ADBW
+            from studio.db import UNIVERSE_PRIORITY_SQL as _UPSW
+            _cw = _dkw.connect(_ADBW, read_only=True)
+            _wd = _cw.execute(f"""SELECT CAST(date AS VARCHAR)[:10] d, open, high, low, close, volume FROM bars
+                    WHERE ticker = ? AND universe <> 'index'
+                    QUALIFY row_number() OVER (PARTITION BY date ORDER BY {_UPSW}) = 1 ORDER BY date""", [ticker.upper()]).fetchnumpy()
+            _cw.close()
+            _tw = _tpw.weekly_turn(_wd["d"], _wd["open"], _wd["high"], _wd["low"], _wd["close"], _wd["volume"])
+            _twm = {d: (r0, r1) for d, r0, r1 in zip(_tw.d, _tw.turnw_rank, _tw.turnw_plus_rank)}
+            for _b in result:
+                _x = _twm.get(str(_b.get("date"))[:10])
+                if _x and _x[0] == _x[0]:
+                    _b["turnw_rank"] = int(_x[0]); _b["turnw_plus_rank"] = int(_x[1])
+        except Exception:
+            log.debug("turn-w attach skipped", exc_info=True)
         # ⛰ VBZ (2026-10-22): volume-peak body-zone state per bar — descriptive only (VBB_RETEST_V1 0/8), backend/vbz.py
         try:
             from vbz import attach_bars as _vbz_attach

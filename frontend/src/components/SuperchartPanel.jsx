@@ -2414,6 +2414,8 @@ export default function SuperchartPanel({
       // 💥15m cell (2026-10-10; digit colours O>3 lime · C>1.3× own norm amber (C>5 without a norm) · M>3.3 sky, user): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
       'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
       'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
+      // 🔄W / 🔄+W (TURN_W_V1, 2026-10-24): weekly turn-chance RANK 1-10, on the week's last trading day only
+      'TURN_W_RANK','TURN_PLUS_W_RANK',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
       'EV_N','EV_AX',
       // ⚖️W (2026-10-24): weekly count — axes present on ANY day of the ISO week, on the week's last trading day only
@@ -2717,6 +2719,7 @@ export default function SuperchartPanel({
       b.no_vol_event ? 1 : 0,
       ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
+      b.turnw_rank ?? '', b.turnw_plus_rank ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
       b.vbz_state ?? '', b.vbz_flip ?? '', b.vbz_top ?? '', b.vbz_bot ?? '',
@@ -3131,6 +3134,49 @@ export default function SuperchartPanel({
                               style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
                               title={v == null ? '' : `🔄+ TURN ${v}% — 🔄 ${b.turn_pct ?? '–'}% × bar/RSI/1H ×${b.turn_plus_x}\n(location ${b.turn_base}% · 15m ×${b.turn_x})\nchance this bar is a 3-bar pivot (high OR low) — no direction`}>
                             {v == null ? '' : `${v}%`}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
+                  /* 🔄W / 🔄+W (TURN_W_V1, 2026-10-24, user "esenic damimate W monacemebad … rangi 1-10"): the 🔄 / 🔄+ design on
+                     WEEKLY bars — the chance this WEEK is a 3-3 Williams pivot week (high OR low), shown as a RANK 1-10 on
+                     the week's last trading day (unfinished week hidden). Both beat their controls on Brier in 2024, 2025
+                     and 2026 but missed the 2 pp calibration bar (sealed FAIL), so only the ordering is shown. Observed
+                     2024-26 rate per rank from research_out/turn_w_v1/RANKS.json. backend/turn_pct.py::weekly_turn */
+                  add('turnw', '🔄 TURN W', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="🔄W — WEEKLY turn chance as a rank 1-10: how likely this week is a 3-week pivot (high OR low), from the weekly location (20-week range position, new 10-week low/high) and the week's volume vs its 10-week mean. On the week's last trading day; the current week is not shown. 2024-26: rank 1 → 5.1 % of weeks turned, rank 10 → 50.1 % (all weeks 19.4 %). A rank, not a probability (calibration missed by 3 pp). Never a direction.">🔄W</td>
+                      {bars.map((b, i) => {
+                        const v = b.turnw_rank
+                        const cls = v == null ? '' : v >= 10 ? 'text-orange-300 font-bold' : v >= 8 ? 'text-amber-300 font-semibold'
+                                  : v >= 5 ? 'text-md-on-surface' : 'text-md-on-surface-var/60'
+                        return (
+                          <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
+                              title={v == null ? '' : `🔄W rank ${v}/10 — in 2024-26 weeks of this rank were a 3-week pivot ${[5.1, 8.7, 9.6, 10.4, 14.9, 18.1, 21.9, 23.0, 30.1, 50.1][v - 1]}% of the time (all weeks 19.4%)\nweekly turn chance, ordering only — no direction`}>
+                            {v == null ? '' : v}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )))
+                  add('turnplusw', '🔄+ TURN W', (tf === '1d' && (
+                    <tr className="border-t border-white/[0.06]">
+                      <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1 text-right border-r border-white/[0.08] font-mono"
+                          style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12 }}
+                          title="🔄+W — 🔄W sharpened by the weekly bar itself (close position in the week's range, range vs weekly ATR, gap, wicks) and weekly RSI14 / CCI20, rank 1-10. 2024-26: rank 1 → 3.0 % of weeks turned, rank 10 → 62.4 % (all weeks 19.4 %). A rank, not a probability (calibration missed by 4 pp). Never a direction.">🔄+W</td>
+                      {bars.map((b, i) => {
+                        const v = b.turnw_plus_rank
+                        const cls = v == null ? '' : v >= 10 ? 'text-orange-300 font-bold' : v >= 8 ? 'text-amber-300 font-semibold'
+                                  : v >= 5 ? 'text-md-on-surface' : 'text-md-on-surface-var/60'
+                        return (
+                          <td key={i} className={`px-0 py-0.5 text-center border-r border-white/[0.05] font-mono ${cls}`}
+                              style={{ width: CELL_W, minWidth: CELL_W, fontSize: 12 }}
+                              title={v == null ? '' : `🔄+W rank ${v}/10 — in 2024-26 weeks of this rank were a 3-week pivot ${[3.0, 5.8, 7.3, 10.4, 12.0, 14.8, 18.7, 24.1, 35.2, 62.4][v - 1]}% of the time (all weeks 19.4%)\nweekly turn chance, ordering only — no direction`}>
+                            {v == null ? '' : v}
                           </td>
                         )
                       })}

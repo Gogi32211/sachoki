@@ -159,21 +159,28 @@ def plus_keys(F: pd.DataFrame, side) -> dict:
     return {f: np.char.add(np.char.add(F[f].astype(str).to_numpy().astype(str), "@"), sd) for f in PLUS_FEATS}
 
 
+def plus_p(st, p0, F: pd.DataFrame, M: dict) -> np.ndarray:
+    """Unrounded 0..1 output of a 🔄+-shaped logistic layer (the rows without a location get a dummy value)."""
+    st = np.asarray(st, float); p0 = np.asarray(p0, float)
+    ok = (st >= 0) & np.isfinite(p0)
+    sti = np.where(ok, st, 0).astype(int)
+    side, pq = sti % 4, sti // 4
+    q = np.clip(np.where(np.isfinite(p0), p0, 0.5), 1e-4, 1 - 1e-4)
+    z = M["intercept"] + M["lp0"] * np.log(q / (1 - q))
+    z = z + np.array([M["side"].get(str(s), 0.0) for s in side]) + np.array([M["pq"].get(str(s), 0.0) for s in pq])
+    for f, keys in plus_keys(F, side).items():
+        cf = M["cells"].get(f, {})
+        z = z + np.array([cf.get(k, 0.0) for k in keys])
+    return 1 / (1 + np.exp(-z))
+
+
 def turn_plus(st, p0, F: pd.DataFrame, model: dict | None = None):
     """→ (TURN%+ 0-100 rounded, ×multiplier over TURN%). st = location code, p0 = turn_p() (0..1).
     `model` = another fitted layer of the same shape (🔄+30m / 🔄+1H, plus_tf_model()); default = 🔄+ (15m)."""
     M = model or plus_model()
     st = np.asarray(st, float); p0 = np.asarray(p0, float)
     ok = (st >= 0) & np.isfinite(p0)
-    sti = np.where(ok, st, 0).astype(int)
-    side, pq = sti % 4, sti // 4
-    q = np.clip(p0, 1e-4, 1 - 1e-4)
-    z = M["intercept"] + M["lp0"] * np.log(q / (1 - q))
-    z = z + np.array([M["side"].get(str(s), 0.0) for s in side]) + np.array([M["pq"].get(str(s), 0.0) for s in pq])
-    for f, keys in plus_keys(F, side).items():
-        cf = M["cells"].get(f, {})
-        z = z + np.array([cf.get(k, 0.0) for k in keys])
-    p = 1 / (1 + np.exp(-z))
+    p = plus_p(st, p0, F, M)
     pct = np.where(ok, np.round(p * 100, 0), np.nan)
     mult = np.where(ok & (p0 > 0), np.round(p / p0, 2), np.nan)
     return pct, mult
@@ -336,14 +343,20 @@ def w_turn_p(st, state, M: dict | None = None) -> np.ndarray:
 
 
 def weekly_turn(dates, o, h, l, c, v) -> pd.DataFrame:
-    """Daily history of one ticker → one row per FINISHED week: d (last trading day), turnw (🔄W %), turnw_plus (🔄+W %)."""
+    """Daily history of one ticker → one row per FINISHED week: d (last trading day), turnw_rank (🔄W 1-10) and
+    turnw_plus_rank (🔄+W 1-10). RANKS, not %: TURN_W_V1 passed on Brier in every year but missed the 2 pp
+    calibration bar (top decile predicted 67 / observed 62), so the user chose deciles (2026-10-24). 10 = the
+    weeks most likely to be a 3-3 pivot week; the model file carries the observed VERIFY rate per rank."""
     from tc_events import weekly_bars
     M = w_model()
     w = weekly_bars(dates, o, h, l, c, v)
     if len(w) == 0:
-        return pd.DataFrame(columns=["d", "turnw", "turnw_plus"])
+        return pd.DataFrame(columns=["d", "turnw_rank", "turnw_plus_rank"])
     X = weekly_inputs(w)
     st = w_location_codes(X.h, X.l, X.c, M["pos20_edges"])
     p0 = w_turn_p(st, w_state_codes(X.vrel, X.v, X.vprev), M)
-    pp, _ = turn_plus(st, p0, w_features(X), model=M["plus"])
-    return pd.DataFrame({"d": X.d, "turnw": np.round(p0 * 100, 0), "turnw_plus": pp})
+    p1 = plus_p(st, p0, w_features(X), M["plus"])
+    ok = (st >= 0) & np.isfinite(p0)
+    r0 = np.where(ok, np.digitize(p0, M["w1_rank_edges"]) + 1, np.nan)
+    r1 = np.where(ok, np.digitize(p1, M["w2_rank_edges"]) + 1, np.nan)
+    return pd.DataFrame({"d": X.d, "turnw_rank": r0, "turnw_plus_rank": r1})
