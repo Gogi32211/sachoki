@@ -1,0 +1,16 @@
+{
+ "study": "FLY_ZRT_V1",
+ "question": "User (screenshot 05-15: FLY + ZRT on the same bar): does a FLY on the bar add anything to a ZRT (Zone-Retest) fire?",
+ "approved": "user 2026-10-24 ('es Semimowme am ori signalis tanxvedra barze') — research only",
+ "harness": "research_out/udn_confirm_v1/common.py (liquid, 2021-10-04..2026-07-20, Russell day excluded, book exit, ATR-matched control); fires = udn_confirm_v1/edge_fires.parquet",
+ "fly": "FLY on bar t = any of bars.fly_abcd / fly_cd / fly_bd / fly_ad (the Superchart FLY chip); FLY-fresh = FLY on t and no FLY on the previous 15 bars of the ticker (the chip's ✦ rule)",
+ "tests": {
+  "A": "ZRT fire-days (codes contain ZRT): adj(FLY on t) - adj(no FLY on t) > 0",
+  "B": "ZRT fire-days: adj(FLY-fresh on t) - adj(not FLY-fresh) > 0"
+ },
+ "stats": "day-clustered bootstrap 2000, CI 97.5 % (k=2); MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..2026-07-20",
+ "pass": "VERIFY CI > 0; MINE point > 0; > 0 in >= 2 of 3 VERIFY years",
+ "descriptive": "FLY share on ZRT fires vs on all bars; the same FLY contrast on every Edge family with >= 2,000 VERIFY fires; by FLY type; price bands",
+ "expectation": "near 0 — FLY is on ~20 % of all bars; the layer-independence law (CROSS_STAR, co-occurrence map) says coincidence is not confirmation",
+ "k": 2
+}
