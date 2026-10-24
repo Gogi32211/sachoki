@@ -1,0 +1,20 @@
+{
+ "name": "RITA_V1",
+ "sealed": "2026-10-25",
+ "question": "Do the ENTRY codes of the user's three Pine indicators (RITA row, backend/rita.py) pay under the Book exit, against an ATR-matched control — and do they add anything where no Edge-board fire is present?",
+ "user_decision": "user 2026-10-25: 'ki, RITA kodebs daluquli testi gauketa', plan approved 'ki'",
+ "events": "data/rita_signals.parquet (rita_build.py, same compute as the Superchart): a code on (ticker, date). Each code prints once per Pine cycle, so no extra cooldown.",
+ "universe": "research_out/udn_confirm_v1/common.py Book.ok (close >= 8, close*avg_vol_20d >= 3e6, finite ATR%, 61 bars of future, Russell recon days excluded), 2021-10-04 .. 2026-07-20",
+ "outcome": "Book.adj: entry open[t+1]+15bp, 15 % stop, trail clip(12 x ATR%, 15, 60), 60 bars, 15bp out, minus the date x band x ATR-quintile control mean (every-40th random-phase liquid bar)",
+ "tests": {
+  "codes": ["LBR", "BRK", "BCONT", "TCE", "TCBR", "PCONT", "BR"],
+  "family": "k = 7, one-sided, alpha 0.05/7 -> lower bound = 0.714th percentile of 2000 day-clustered bootstrap draws (seed 20261025), i.e. common.ci_mean at lvl 98.571",
+  "pass_per_code": "VERIFY (2024-01-01..2026-07-20) mean adj >= +1.0 pp AND its lower bound > 0 AND MINE (2021-10-04..2023-12-31) mean adj > 0 AND >= 2 of the years 2024/2025/2026 with mean adj > 0"
+ },
+ "descriptive": ["the ten setup codes BASE COMP TEST TCPB TCR PB RC CMP DCL 4BR, same statistics", "each entry code split by Edge-board fire on the same (ticker, date): with / without (research_out/udn_confirm_v1/edge_fires.parquet)", "price bands $8-21 / $21-89 / $89+", "raw Book return and stop-out share", "n per year"],
+ "verdict": {
+  "per code": "BUILD-candidate (all pass) / WATCH (point >= +1 pp but a gate fails, or n < 80 per year) / NULL",
+  "consequence": "nothing enters the Brain from this run; a BUILD-candidate goes to the user, who decides on a registry entry or a forward seal"
+ },
+ "stop_rules": ["spec sealed before any outcome", "no other codes, exits, windows or thresholds", "the Pine parameters stay at their defaults"]
+}
