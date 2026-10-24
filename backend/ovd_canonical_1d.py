@@ -35,10 +35,9 @@ class HardStop(RuntimeError):
 
 
 def _env():
-    from dotenv import load_dotenv
-    load_dotenv(os.path.join(HERE, ".env"))
+    from secrets_env import massive_key
     base = os.environ.get("MASSIVE_BASE", "https://api.massive.com")
-    key = os.environ.get("MASSIVE_API_KEY") or os.environ.get("POLYGON_API_KEY") or ""
+    key = massive_key()
     if not key:
         raise HardStop("no vendor key in environment (MASSIVE_API_KEY / POLYGON_API_KEY)")
     return base, key

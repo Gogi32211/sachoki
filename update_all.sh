@@ -23,7 +23,10 @@ PORT="${BACKEND_PORT:-8080}"
 LOG="$HOME/Library/Logs/sachoki_update.log"
 LOCK="/tmp/sachoki_update.lock"
 mkdir -p "$(dirname "$LOG")"
-exec >> "$LOG" 2>&1
+# All output goes through a secret scrubber (2026-10-24): requests errors print the full Massive URL incl.
+# apiKey=…, and the nightly's python steps are separate processes, so redact at the stream (covers print()
+# and tracebacks too). Same pattern as backend/secrets_env.py.
+exec > >(sed -l -E "s/([Aa][Pp][Ii][_-]?[Kk][Ee][Yy]|[Aa][Pp][Ii][_-]?[Tt][Oo][Kk][Ee][Nn]|[Tt][Oo][Kk][Ee][Nn])=[^&[:space:]'\")]+/\\1=<redacted>/g" >> "$LOG") 2>&1
 
 # ── single-instance guard (skip if a prior run is still going) ─────────────────
 if [ -e "$LOCK" ] && kill -0 "$(cat "$LOCK" 2>/dev/null)" 2>/dev/null; then

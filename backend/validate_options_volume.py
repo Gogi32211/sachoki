@@ -31,19 +31,8 @@ _PRANGE = {}         # ticker → (lo, hi) close over the window; strike-band fi
 
 
 def _key():
-    k = os.environ.get("MASSIVE_API_KEY", "")
-    if k:
-        return k
-    for p in glob.glob(os.path.expanduser("~/Library/LaunchAgents/com.sachoki.backend*.plist")):
-        k = plistlib.load(open(p, "rb")).get("EnvironmentVariables", {}).get("MASSIVE_API_KEY", "") or k
-    if k:
-        return k
-    for envp in (".env", "../.env"):
-        if os.path.exists(envp):
-            for line in open(envp):
-                if line.startswith("MASSIVE_API_KEY"):
-                    return line.split("=", 1)[1].strip().strip('"').strip("'")
-    return ""
+    from secrets_env import massive_key
+    return massive_key()
 
 
 KEY = _key()

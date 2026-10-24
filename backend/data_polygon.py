@@ -75,11 +75,8 @@ def _reset_fetch_stats(ticker: str, interval: str) -> None:
 
 def _key() -> str:
     # check both env var names
-    k = (os.environ.get("MASSIVE_API_KEY") or
-         os.environ.get("POLYGON_API_KEY") or "")
-    if not k:
-        raise EnvironmentError("MASSIVE_API_KEY not set")
-    return k
+    from secrets_env import massive_key
+    return massive_key(required=True)
 
 
 def fetch_bars(
@@ -220,8 +217,8 @@ def fetch_snapshot(tickers: list[str]) -> dict:
 
 def polygon_available() -> bool:
     """True if MASSIVE_API_KEY (or POLYGON_API_KEY) is set in environment."""
-    return bool(os.environ.get("MASSIVE_API_KEY") or
-                os.environ.get("POLYGON_API_KEY"))
+    from secrets_env import massive_key
+    return bool(massive_key())
 
 
 def _fetch_ticker_page(url: str, params: dict, timeout: int = 15) -> dict:

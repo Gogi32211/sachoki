@@ -79,14 +79,8 @@ def _get(url: str, params: dict, timeout=_TIMEOUT):
 
 
 def _key() -> str:
-    k = os.environ.get("MASSIVE_API_KEY", "")
-    if not k:
-        for p in (".env", "../.env"):
-            if os.path.exists(p):
-                for line in open(p):
-                    if line.startswith("MASSIVE_API_KEY"):
-                        return line.split("=", 1)[1].strip().strip('"').strip("'")
-    return k
+    from secrets_env import massive_key
+    return massive_key()
 
 
 def options_available() -> bool:

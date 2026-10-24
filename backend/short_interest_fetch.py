@@ -19,7 +19,8 @@ from dotenv import load_dotenv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(HERE, ".env"))
-KEY = os.environ.get("MASSIVE_API_KEY", "")
+from secrets_env import massive_key  # noqa: E402 — the one key reader
+KEY = massive_key()
 BASE = os.environ.get("MASSIVE_BASE", "https://api.massive.com")
 OUT = os.path.join(os.path.dirname(HERE), "data", "short_interest.parquet")
 START = "2020-06-01"

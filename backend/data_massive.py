@@ -17,9 +17,9 @@ import time
 from typing import Any, Dict, List, Optional
 
 log = logging.getLogger(__name__)
+from secrets_env import massive_key   # noqa: E402 — the one key reader
 
 _BASE        = os.environ.get("MASSIVE_BASE", "https://api.massive.com")
-_API_KEY     = os.environ.get("MASSIVE_API_KEY", "")
 _ALLOW_YF    = os.environ.get("ALLOW_YFINANCE_FALLBACK", "0").strip() in ("1", "true", "True")
 
 _INFO_TTL    = 7 * 86_400   # 7d — company metadata rarely changes (was 24h, in-process only)
@@ -226,12 +226,12 @@ def _cset(cache: dict, key: str, val: Dict) -> None:
 # ── Massive reference fetch ───────────────────────────────────────────────────
 def _massive_reference(ticker: str) -> Optional[Dict[str, Any]]:
     """Fetch ticker reference from Massive /v3/reference/tickers/{ticker}."""
-    if not _API_KEY:
+    if not massive_key():
         return None
     try:
         url = f"{_BASE}/v3/reference/tickers/{ticker}"
         with _ref_sem:
-            r = _session().get(url, params={"apiKey": _API_KEY}, timeout=(6, 6))   # vendor TCP connect is often 2-5 s
+            r = _session().get(url, params={"apiKey": massive_key()}, timeout=(6, 6))   # vendor TCP connect is often 2-5 s
         if r.status_code != 200:
             log.debug("Massive reference %s → %d", ticker, r.status_code)
             return None
@@ -348,7 +348,7 @@ def get_snapshot(ticker: str) -> Optional[Dict[str, Any]]:
     Returns: price, change_pct, prev_close, volume, vwap, open, high, low
     """
     ticker = (ticker or "").upper().strip()
-    if not ticker or not _API_KEY:
+    if not ticker or not massive_key():
         return None
 
     cached = _cget(_snap_cache, ticker, _SNAP_TTL)
@@ -358,7 +358,7 @@ def get_snapshot(ticker: str) -> Optional[Dict[str, Any]]:
     try:
         import requests
         url = f"{_BASE}/v2/snapshot/locale/us/markets/stocks/tickers/{ticker}"
-        r = requests.get(url, params={"apiKey": _API_KEY}, timeout=5)
+        r = requests.get(url, params={"apiKey": massive_key()}, timeout=5)
         if r.status_code != 200:
             return None
         t = (r.json().get("ticker") or {})
@@ -387,7 +387,7 @@ def get_snapshot(ticker: str) -> Optional[Dict[str, Any]]:
 def get_snapshot_batch(tickers: List[str]) -> Dict[str, Dict[str, Any]]:
     """Batch snapshot via Massive /v2/snapshot/locale/us/markets/stocks/tickers."""
     tickers = [t.upper().strip() for t in tickers if t]
-    if not tickers or not _API_KEY:
+    if not tickers or not massive_key():
         return {}
 
     # Check what's already cached
@@ -409,7 +409,7 @@ def get_snapshot_batch(tickers: List[str]) -> Dict[str, Dict[str, Any]]:
         import requests
         joined = ",".join(need)
         url = f"{_BASE}/v2/snapshot/locale/us/markets/stocks/tickers"
-        r = requests.get(url, params={"tickers": joined, "apiKey": _API_KEY}, timeout=10)
+        r = requests.get(url, params={"tickers": joined, "apiKey": massive_key()}, timeout=10)
         if r.status_code == 200:
             for snap in (r.json().get("tickers") or []):
                 t    = snap.get("ticker", "")

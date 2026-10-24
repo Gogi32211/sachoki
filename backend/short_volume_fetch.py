@@ -25,7 +25,8 @@ from dotenv import load_dotenv
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 load_dotenv(os.path.join(HERE, ".env"))
-KEY = os.environ.get("MASSIVE_API_KEY", "")
+from secrets_env import massive_key  # noqa: E402 — the one key reader
+KEY = massive_key()
 BASE = os.environ.get("MASSIVE_BASE", "https://api.massive.com")
 OUT = os.path.join(ROOT, "data", "short_volume.parquet")
 START, WORKERS = "2020-11-01", 6          # 2 months of warmup before the 2021 test window

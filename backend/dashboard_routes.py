@@ -1006,8 +1006,8 @@ def _fetch_massive_news(symbol: str, limit: int = 10) -> tuple[bool, list[dict],
     import os, requests as _requests
     from data_polygon import _BASE
 
-    key = (os.environ.get("MASSIVE_API_KEY") or
-           os.environ.get("POLYGON_API_KEY") or "")
+    from secrets_env import massive_key
+    key = massive_key()
     if not key:
         return False, [], "Massive API is not configured."
 
@@ -1645,7 +1645,8 @@ def _fetch_snapshot_batch(symbols: list[str]) -> dict[str, dict]:
     import requests as _requests
     from data_polygon import _BASE
 
-    key = (os.environ.get("MASSIVE_API_KEY") or os.environ.get("POLYGON_API_KEY") or "")
+    from secrets_env import massive_key
+    key = massive_key()
     if not key or not symbols:
         return {}
 

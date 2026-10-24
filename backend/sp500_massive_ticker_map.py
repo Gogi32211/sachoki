@@ -42,11 +42,8 @@ BASE = os.environ.get("MASSIVE_BASE", "https://api.massive.com")
 
 def api_key() -> str:
     """Read the key from .env. Never printed, never stored in any artifact."""
-    for line in open(".env"):
-        line = line.strip()
-        if line.startswith("MASSIVE_API_KEY="):
-            return line.split("=", 1)[1].strip()
-    raise RuntimeError("MASSIVE_API_KEY not found in backend/.env")
+    from secrets_env import massive_key
+    return massive_key(required=True)
 
 
 def frozen_set():

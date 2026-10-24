@@ -62,8 +62,8 @@ _fetched_at:  dict[str, float] = {}  # ticker → unix timestamp of last success
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
 def _api_key() -> str:
-    return (os.environ.get("MASSIVE_API_KEY") or
-            os.environ.get("POLYGON_API_KEY") or "")
+    from secrets_env import massive_key
+    return massive_key()
 
 
 def _base_url() -> str:

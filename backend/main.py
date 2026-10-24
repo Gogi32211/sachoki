@@ -34,24 +34,10 @@ logging.basicConfig(level=logging.INFO)
 # Polygon calls carries `apiKey=<secret>`. A single root-logger filter guarantees
 # NO log line (from any module, including 3rd-party) can ever emit the key, no
 # matter how the message was formatted. Redacts apiKey / api_key / token / apitoken.
-import re as _re
-_SECRET_RE = _re.compile(r"(?i)(api[_-]?key|api[_-]?token|token)=[^&\s'\")]+")
-
-
-class _RedactSecretsFilter(logging.Filter):
-    def filter(self, record: logging.LogRecord) -> bool:
-        try:
-            msg = record.getMessage()
-            if "=" in msg and _SECRET_RE.search(msg):
-                record.msg = _SECRET_RE.sub(r"\1=<redacted>", msg)
-                record.args = ()
-        except Exception:
-            pass
-        return True
-
-
-for _h in logging.getLogger().handlers:
-    _h.addFilter(_RedactSecretsFilter())
+# 2026-10-24: moved to secrets_env.install_redaction() — scrubs at LogRecord creation, so handlers added later
+# (uvicorn's) and formatted tracebacks are covered too; the nightly scripts use the same function.
+from secrets_env import install_redaction as _install_redaction
+_install_redaction()
 
 log = logging.getLogger(__name__)
 

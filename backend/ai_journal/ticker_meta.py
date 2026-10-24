@@ -29,7 +29,8 @@ from data_massive import _sic_to_sector, _BASE       # noqa: E402
 from .db import get_analytics_conn, get_journal_conn, ensure_schema  # noqa: E402
 
 log = logging.getLogger(__name__)
-_KEY = os.environ.get("MASSIVE_API_KEY") or os.environ.get("POLYGON_API_KEY") or ""
+from secrets_env import massive_key  # noqa: E402 — the one key reader
+_KEY = massive_key()
 
 
 def _mcap_bucket(mc: float | None) -> str:

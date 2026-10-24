@@ -44,10 +44,8 @@ _log: list = []
 
 
 def api_key():
-    for line in open(".env"):
-        if line.strip().startswith("MASSIVE_API_KEY="):
-            return line.strip().split("=", 1)[1].strip()
-    raise RuntimeError("MASSIVE_API_KEY not found")
+    from secrets_env import massive_key
+    return massive_key(required=True)
 
 
 def get_archived(url, params, tag, key):
