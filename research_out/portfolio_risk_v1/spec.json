@@ -1,0 +1,56 @@
+{
+ "name": "PORTFOLIO_RISK_V1",
+ "sealed": "2026-10-24",
+ "type": "RETROSPECTIVE account-level simulation on the full explored window (no holdout exists for this question). Research only: nothing reaches the app, the Brain or update_all.sh.",
+ "question": "Do four portfolio-level risk rules (sector cap, correlation filter, regime exposure, drawdown governor) reduce the account's maximum drawdown and its 2022 loss at an acceptable CAGR cost, versus the 10-slot best-edge-first baseline of backend/portfolio_sim2.py?",
+
+ "candidate_stream": "build.py: verbatim replica of portfolio_sim2.py candidate construction (edge_replay._frame(60, 3e6); registry.live_edges(direction='long') with col and action=='signal'; _pathsim trail mode atr_k=12, 60 bars, SLIP 15bp each way; dedup by (d_in, ticker) keeping the highest edge median). Frozen to candidates.parquet; every arm and every run reads the SAME file. Note: the registry and the bar data have moved since 2026-08-07, so the stream is not the one the memory numbers were produced on.",
+ "grid": "DAYS = unique entry dates of the stream; i_in, i_out exactly as portfolio_sim2.py (i_out = first grid day >= d_out, clipped, >= i_in+1).",
+
+ "engines": {
+  "PRIMARY (used for every verdict)": "sim.Sim.run(mtm=True): portfolio_sim2 logic (close-what-is-due -> enter in order while open<slots -> one position per ticker -> size = booked equity / slots -> book the trade's own path-sim return at i_out) PLUS a real daily mark-to-market: curve[i] = booked equity + sum over open positions of size x (close_i / entry_price - 1), entry_price = open[d_in] x 1.0015, close_i = DB close forward-filled onto the grid.",
+  "SECONDARY (reported, not used for verdicts)": "same engine with mtm=False = booked-equity curve, which is what portfolio_sim2.simulate actually produces (its MTM term evaluates to zero for every open position).",
+  "REPRODUCTION": "sim.simulate_original = verbatim copy of portfolio_sim2.simulate, run at 3, 8 and 10 slots rule=best, compared to the memory values; and Sim.run(mtm=False, seed=None, offset=0) must equal simulate_original at 10 slots to the trade."
+ },
+
+ "baseline": {"slots": 10, "order": "d_in asc, edge_med desc (best-edge-first, as portfolio_sim2 rule='best')", "sizing": "equal weight, booked equity / 10", "one_per_ticker": true},
+
+ "runs": {
+  "why": "rule='best' in portfolio_sim2 is DETERMINISTIC (its rng is never used for 'best'), so seeds there produce identical runs. Hidden path dependence lives in (a) the order of candidates that tie on (d_in, edge_med) -- many same-edge fires per day, only 10 slots -- and (b) the start date.",
+  "tie_break_seeds": ["orig", 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "tie_break_rule": "'orig' = the original's row order (orig_ord); integer k = numpy default_rng(k).random() permutation inside each (d_in, edge_med) tie",
+  "start_offsets_grid_days": [0, 15, 30, 45, 60],
+  "n_runs_per_arm": 50,
+  "pairing": "every variant run is paired with the baseline run of the same (seed, offset); deltas are variant minus baseline"
+ },
+
+ "variants": {
+  "V1_sector_cap": "skip a candidate if the open book already holds 2 positions in its sector (data/sector_map.json). Tickers with an empty/missing sector are 'Unknown' and are NOT capped.",
+  "V2_corr_filter": "skip a candidate whose Pearson correlation of simple daily close-to-close returns over the 60 DB sessions ending at the last session before d_in (decision close) with ANY open position is > 0.7. A pair with < 40 paired observations is treated as not correlated (allowed).",
+  "V3_regime_exposure": "when SPY close < EMA200(SPY close, span 200, adjust=False) at the decision close (last session before d_in), no new entry while open positions >= 5 (max slots halved 10 -> 5). Existing positions are never force-sold; position size stays booked equity / 10.",
+  "V4_dd_governor": "when the PRIMARY mark-to-market equity at the previous grid close is <= 0.85 x its running peak (>= 15 % below peak), new positions are sized at 0.5 x (booked equity / 10). Slot count unchanged. (In the SECONDARY engine the same rule reads the booked curve.)"
+ },
+ "k": 4,
+
+ "metrics": {
+  "CAGR": "final booked equity (all positions closed at their own return) ^ (1/years) - 1; years = (last grid day - first simulated day)/365.25",
+  "maxDD": "min over days of curve/cummax(curve) - 1, PRIMARY = mark-to-market curve",
+  "Sharpe": "mean/std of daily curve pct-change x sqrt(252), no risk-free",
+  "ret2022": "curve at last grid day <= 2022-12-31 / curve at last grid day <= 2021-12-31 - 1 (1.0 if the run starts in 2022)",
+  "trades": "number of positions opened"
+ },
+
+ "pass_rule": {
+  "per_variant": "PASS iff ALL three hold, on the PRIMARY engine: (a) dMaxDD = maxDD_var - maxDD_base >= +5.0 pp (drawdown less deep by >= 5 pp); (b) dCAGR = CAGR_var - CAGR_base >= -2.0 pp; (c) d2022 = ret2022_var - ret2022_base > 0.",
+  "consistency": "'consistently across seeds' = each of (a), (b), (c) holds on the MEAN of the 50 paired deltas AND in >= 40 of 50 paired runs (80 %).",
+  "multiplicity": "k=4 deterministic threshold rules; no p-values are claimed. A PASS is a description of this sample, not a forward guarantee.",
+  "no_changes": "no parameter changes after seeing results; no extra variants; combined variants are NOT tested."
+ },
+
+ "phase_A_descriptive": {
+  "on": "PRIMARY baseline, seed 'orig', offset 0 (the reproduction run), plus the 50-run distribution of its metrics",
+  "correlation": "every 5th grid day: mean pairwise Pearson correlation of 60-session trailing daily returns (window ending that day's close, >= 40 paired obs) across all simultaneously open positions (>= 2). Placebo: same number of tickers drawn at random (20 draws) from that day's candidate fires. Also realized co-movement during the hold: correlation of daily returns over the overlap of every pair of positions open together >= 20 sessions. Split by year and by SPY regime.",
+  "sector": "per grid day: max positions sharing one known sector; share of days with >= 3; mean daily book return and annualized return on those days vs the rest, split by regime; sectors involved.",
+  "drawdowns": "the 5 deepest non-overlapping peak-to-trough episodes of the PRIMARY curve: peak/trough/recovery dates, depth, SPY return peak->trough, share of days SPY<EMA200, positions held, top sectors, mean pairwise corr, trades closed inside the episode."
+ }
+}

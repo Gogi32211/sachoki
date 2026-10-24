@@ -1,0 +1,467 @@
+{
+ "stream": {
+  "n": 230955,
+  "first": "2021-08-11",
+  "last": "2026-10-23",
+  "n_days": 1307,
+  "fires_per_day_mean": 176.7061973986228,
+  "ret_med": 1.5640955233815756,
+  "ret_mean": 2.8626300960655064,
+  "hold_med": 60.0,
+  "n_edges": 51,
+  "sector_unknown_share": 0.10844969799311555
+ },
+ "reproduction": {
+  "3": {
+   "cagr": 16.121459905168845,
+   "maxdd": -34.213960260441446,
+   "sharpe": 0.7255023729170498,
+   "taken": 70,
+   "capture": 0.03030893464094737,
+   "max_abs_mtm_term": 0.0,
+   "yearly": {
+    "2021": -3.487755646137025,
+    "2022": -31.71926822354597,
+    "2023": 62.506771665619155,
+    "2024": 37.89098290879052,
+    "2025": -19.633981082220565,
+    "2026": 82.86923301195017
+   }
+  },
+  "8": {
+   "cagr": 12.417528411581301,
+   "maxdd": -32.0857885841804,
+   "sharpe": 0.8162628713954265,
+   "taken": 182,
+   "capture": 0.07880323006646317,
+   "max_abs_mtm_term": 0.0,
+   "yearly": {
+    "2021": -2.618316040415547,
+    "2022": -29.98340361198496,
+    "2023": 67.05953904434814,
+    "2024": 23.26982122290735,
+    "2025": 0.0811474639291987,
+    "2026": 30.864327665679035
+   }
+  },
+  "10": {
+   "cagr": 10.53875541094178,
+   "maxdd": -30.272737039522944,
+   "sharpe": 0.7683606251787082,
+   "taken": 227,
+   "capture": 0.09828754519278647,
+   "max_abs_mtm_term": 0.0,
+   "yearly": {
+    "2021": 0.5626618044905829,
+    "2022": -28.60055056512468,
+    "2023": 52.88490593658861,
+    "2024": 24.57734410185426,
+    "2025": -6.302871260230214,
+    "2026": 31.52221915603719
+   }
+  },
+  "best_seed_invariant": true,
+  "engine_matches_original": true
+ },
+ "baseline_mtm": {
+  "cagr": 10.53875541094178,
+  "maxdd": -34.243942557563756,
+  "sharpe": 0.5152071009867808,
+  "ret2022": -19.51574811692729,
+  "taken": 227,
+  "yearly": {
+   "2021": -6.801764018258227,
+   "2022": -19.51574811692729,
+   "2023": 53.742496459230395,
+   "2024": 18.780795442737407,
+   "2025": -3.336614199835908,
+   "2026": 27.341758931127067
+  },
+  "mean_open": 10.0,
+  "mean_gross": 0.967110257006299
+ },
+ "baseline_trades": {
+  "n": 227,
+  "ret_mean": 2.7437271782512944,
+  "ret_med": 2.837976136354131,
+  "win": 59.03083700440529,
+  "core_share": 0.3744493392070485,
+  "top_edges": {
+   "M_coil_floor_ob_retest": 36,
+   "g3abs": 30,
+   "z1gcrown": 27,
+   "M_g3g3rl_m15_zdom": 24,
+   "z11t11": 17,
+   "rtb_base": 16,
+   "z1gt36": 13,
+   "M_g3rl_ob_retest": 11
+  },
+  "sector_mix": {
+   "Healthcare": 0.163,
+   "Materials": 0.128,
+   "Industrials": 0.119,
+   "Technology": 0.115,
+   "Unknown": 0.11,
+   "Financials": 0.106,
+   "Consumer Discretionary": 0.084,
+   "Utilities": 0.053,
+   "Communication Services": 0.044,
+   "Consumer Staples": 0.031,
+   "Real Estate": 0.031,
+   "Energy": 0.018
+  }
+ },
+ "correlation": {
+  "all": {
+   "n_obs": 250,
+   "corr": 0.212,
+   "placebo": 0.254,
+   "share_pairs_gt07": 0.012,
+   "p90": 0.359
+  },
+  "by_year": {
+   "2021": {
+    "n_obs": 8,
+    "corr": 0.261,
+    "placebo": 0.239,
+    "share_pairs_gt07": 0.0,
+    "p90": 0.294
+   },
+   "2022": {
+    "n_obs": 51,
+    "corr": 0.341,
+    "placebo": 0.379,
+    "share_pairs_gt07": 0.03,
+    "p90": 0.433
+   },
+   "2023": {
+    "n_obs": 50,
+    "corr": 0.221,
+    "placebo": 0.25,
+    "share_pairs_gt07": 0.0,
+    "p90": 0.301
+   },
+   "2024": {
+    "n_obs": 50,
+    "corr": 0.18,
+    "placebo": 0.234,
+    "share_pairs_gt07": 0.001,
+    "p90": 0.272
+   },
+   "2025": {
+    "n_obs": 50,
+    "corr": 0.18,
+    "placebo": 0.248,
+    "share_pairs_gt07": 0.018,
+    "p90": 0.334
+   },
+   "2026": {
+    "n_obs": 41,
+    "corr": 0.11,
+    "placebo": 0.138,
+    "share_pairs_gt07": 0.015,
+    "p90": 0.182
+   }
+  },
+  "by_regime": {
+   "bull": {
+    "n_obs": 187,
+    "corr": 0.177,
+    "placebo": 0.218,
+    "share_pairs_gt07": 0.008,
+    "p90": 0.297
+   },
+   "bear": {
+    "n_obs": 63,
+    "corr": 0.316,
+    "placebo": 0.36,
+    "share_pairs_gt07": 0.026,
+    "p90": 0.429
+   }
+  },
+  "max": {
+   "d": "2022-07-26",
+   "corr": 0.48496654810833706
+  },
+  "during_hold": {
+   "pairs": 1106,
+   "mean": 0.237,
+   "med": 0.231,
+   "share_gt07": 0.028,
+   "same_sector_mean": 0.318,
+   "diff_sector_mean": 0.226,
+   "n_same_sector": 132
+  }
+ },
+ "sector": {
+  "share_days_ge3": 0.745,
+  "max_same_sector": 7,
+  "flagged": {
+   "days": 973,
+   "mean_daily_pct": 0.0369,
+   "ann_pct": 9.3,
+   "vol_ann_pct": 26.7,
+   "worst_day_pct": -8.77
+  },
+  "rest": {
+   "days": 333,
+   "mean_daily_pct": 0.1041,
+   "ann_pct": 26.2,
+   "vol_ann_pct": 25.7,
+   "worst_day_pct": -6.99
+  },
+  "flagged_bull": {
+   "days": 709,
+   "mean_daily_pct": 0.0946,
+   "ann_pct": 23.8,
+   "vol_ann_pct": 21.8,
+   "worst_day_pct": -4.82
+  },
+  "rest_bull": {
+   "days": 265,
+   "mean_daily_pct": 0.1335,
+   "ann_pct": 33.6,
+   "vol_ann_pct": 26.8,
+   "worst_day_pct": -6.99
+  },
+  "flagged_bear": {
+   "days": 264,
+   "mean_daily_pct": -0.1183,
+   "ann_pct": -29.8,
+   "vol_ann_pct": 36.5,
+   "worst_day_pct": -8.77
+  },
+  "rest_bear": {
+   "days": 68,
+   "mean_daily_pct": -0.0104,
+   "ann_pct": -2.6,
+   "vol_ann_pct": 21.1,
+   "worst_day_pct": -3.41
+  },
+  "sectors_when_ge3": {
+   "Healthcare": 372,
+   "Technology": 226,
+   "Industrials": 117,
+   "Materials": 101,
+   "Financials": 63,
+   "Communication Services": 54,
+   "Consumer Discretionary": 30,
+   "Utilities": 10
+  },
+  "dist_max_same_sector": {
+   "2": 334,
+   "3": 744,
+   "4": 139,
+   "5": 45,
+   "6": 4,
+   "7": 41
+  },
+  "episodes_ge3": [
+   {
+    "start": "2021-08-12",
+    "end": "2022-01-28",
+    "days": 118,
+    "ret_pct": NaN,
+    "sector": "Healthcare"
+   },
+   {
+    "start": "2022-04-26",
+    "end": "2023-01-30",
+    "days": 192,
+    "ret_pct": -6.97,
+    "sector": "Technology"
+   },
+   {
+    "start": "2023-03-27",
+    "end": "2023-09-21",
+    "days": 124,
+    "ret_pct": 13.3,
+    "sector": "Healthcare"
+   },
+   {
+    "start": "2023-09-25",
+    "end": "2023-10-04",
+    "days": 8,
+    "ret_pct": -1.16,
+    "sector": "Technology"
+   },
+   {
+    "start": "2023-10-12",
+    "end": "2023-12-11",
+    "days": 42,
+    "ret_pct": 14.38,
+    "sector": "Technology"
+   },
+   {
+    "start": "2024-01-08",
+    "end": "2024-03-25",
+    "days": 54,
+    "ret_pct": 4.26,
+    "sector": "Materials"
+   },
+   {
+    "start": "2024-05-15",
+    "end": "2024-06-18",
+    "days": 24,
+    "ret_pct": -2.44,
+    "sector": "Industrials"
+   },
+   {
+    "start": "2024-06-27",
+    "end": "2024-06-28",
+    "days": 2,
+    "ret_pct": 2.93,
+    "sector": "Industrials"
+   },
+   {
+    "start": "2024-08-08",
+    "end": "2024-12-16",
+    "days": 91,
+    "ret_pct": 15.89,
+    "sector": "Healthcare"
+   },
+   {
+    "start": "2025-01-29",
+    "end": "2025-08-12",
+    "days": 135,
+    "ret_pct": -6.22,
+    "sector": "Healthcare"
+   },
+   {
+    "start": "2025-08-20",
+    "end": "2025-09-03",
+    "days": 10,
+    "ret_pct": -1.23,
+    "sector": "Utilities"
+   },
+   {
+    "start": "2025-09-05",
+    "end": "2025-11-26",
+    "days": 59,
+    "ret_pct": -1.48,
+    "sector": "Industrials"
+   },
+   {
+    "start": "2026-02-10",
+    "end": "2026-05-05",
+    "days": 59,
+    "ret_pct": 5.37,
+    "sector": "Financials"
+   },
+   {
+    "start": "2026-07-30",
+    "end": "2026-10-15",
+    "days": 55,
+    "ret_pct": 2.64,
+    "sector": "Technology"
+   }
+  ]
+ },
+ "drawdowns": [
+  {
+   "peak": "2021-09-03",
+   "trough": "2022-11-09",
+   "recovered": "2023-06-13",
+   "depth_pct": -34.2,
+   "days_peak_to_trough": 298,
+   "spy_ret_pct": -17.4,
+   "share_days_spy_below_ema200": 0.67,
+   "regime_at_peak": "bull",
+   "mean_positions": 10.0,
+   "max_same_sector": 7,
+   "top_sectors": {
+    "Healthcare": 0.2,
+    "Materials": 0.19,
+    "Industrials": 0.14
+   },
+   "mean_pair_corr": 0.316,
+   "trades_closed": 52,
+   "closed_mean_ret_pct": -5.6,
+   "closed_losers": 31
+  },
+  {
+   "peak": "2025-02-19",
+   "trough": "2025-05-07",
+   "recovered": "2026-01-08",
+   "depth_pct": -22.0,
+   "days_peak_to_trough": 54,
+   "spy_ret_pct": -8.4,
+   "share_days_spy_below_ema200": 0.69,
+   "regime_at_peak": "bull",
+   "mean_positions": 10.0,
+   "max_same_sector": 5,
+   "top_sectors": {
+    "Healthcare": 0.45,
+    "Financials": 0.24,
+    "Industrials": 0.1
+   },
+   "mean_pair_corr": 0.283,
+   "trades_closed": 7,
+   "closed_mean_ret_pct": -9.9,
+   "closed_losers": 4
+  },
+  {
+   "peak": "2023-07-18",
+   "trough": "2023-10-27",
+   "recovered": "2023-12-11",
+   "depth_pct": -18.5,
+   "days_peak_to_trough": 72,
+   "spy_ret_pct": -9.6,
+   "share_days_spy_below_ema200": 0.12,
+   "regime_at_peak": "bull",
+   "mean_positions": 10.0,
+   "max_same_sector": 4,
+   "top_sectors": {
+    "Technology": 0.29,
+    "Unknown": 0.15,
+    "Industrials": 0.13
+   },
+   "mean_pair_corr": 0.16,
+   "trades_closed": 12,
+   "closed_mean_ret_pct": -2.2,
+   "closed_losers": 5
+  },
+  {
+   "peak": "2026-01-28",
+   "trough": "2026-03-30",
+   "recovered": "2026-05-05",
+   "depth_pct": -14.1,
+   "days_peak_to_trough": 42,
+   "spy_ret_pct": -9.1,
+   "share_days_spy_below_ema200": 0.16,
+   "regime_at_peak": "bull",
+   "mean_positions": 10.0,
+   "max_same_sector": 3,
+   "top_sectors": {
+    "Financials": 0.28,
+    "Unknown": 0.28,
+    "Materials": 0.2
+   },
+   "mean_pair_corr": 0.162,
+   "trades_closed": 6,
+   "closed_mean_ret_pct": 23.2,
+   "closed_losers": 1
+  },
+  {
+   "peak": "2024-07-16",
+   "trough": "2024-08-07",
+   "recovered": "2024-09-19",
+   "depth_pct": -10.5,
+   "days_peak_to_trough": 16,
+   "spy_ret_pct": -8.2,
+   "share_days_spy_below_ema200": 0.0,
+   "regime_at_peak": "bull",
+   "mean_positions": 10.0,
+   "max_same_sector": 3,
+   "top_sectors": {
+    "Industrials": 0.21,
+    "Materials": 0.2,
+    "Unknown": 0.19
+   },
+   "mean_pair_corr": 0.176,
+   "trades_closed": 1,
+   "closed_mean_ret_pct": -7.5,
+   "closed_losers": 1
+  }
+ ]
+}

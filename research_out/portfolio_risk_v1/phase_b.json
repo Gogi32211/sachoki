@@ -1,0 +1,683 @@
+{
+ "seal": "f4ae7bce3650ceaa",
+ "spec": "spec.json",
+ "n_runs_per_arm": 50,
+ "engines": {
+  "PRIMARY": {
+   "BASE": {
+    "cagr": {
+     "mean": 9.12,
+     "sd": 4.73,
+     "min": -0.15,
+     "max": 20.07
+    },
+    "maxdd": {
+     "mean": -34.92,
+     "sd": 5.08,
+     "min": -51.35,
+     "max": -26.61
+    },
+    "sharpe": {
+     "mean": 0.48,
+     "sd": 0.18,
+     "min": 0.12,
+     "max": 0.88
+    },
+    "ret2022": {
+     "mean": -22.65,
+     "sd": 4.93,
+     "min": -31.29,
+     "max": -12.62
+    },
+    "taken": {
+     "mean": 205.52,
+     "sd": 13.06,
+     "min": 175.0,
+     "max": 227.0
+    }
+   },
+   "V1_sector_cap": {
+    "metrics": {
+     "cagr": {
+      "mean": 11.0,
+      "sd": 5.28
+     },
+     "maxdd": {
+      "mean": -32.96,
+      "sd": 5.79
+     },
+     "sharpe": {
+      "mean": 0.57,
+      "sd": 0.21
+     },
+     "ret2022": {
+      "mean": -16.6,
+      "sd": 6.97
+     },
+     "taken": {
+      "mean": 207.92,
+      "sd": 8.49
+     }
+    },
+    "delta": {
+     "cagr": {
+      "mean": 1.88,
+      "min": -7.33,
+      "max": 15.52
+     },
+     "maxdd": {
+      "mean": 1.96,
+      "min": -11.14,
+      "max": 14.12
+     },
+     "sharpe": {
+      "mean": 0.08,
+      "min": -0.28,
+      "max": 0.61
+     },
+     "ret2022": {
+      "mean": 6.05,
+      "min": -11.22,
+      "max": 24.72
+     },
+     "taken": {
+      "mean": 2.4,
+      "min": -17.0,
+      "max": 22.0
+     }
+    },
+    "criteria": {
+     "maxdd": {
+      "mean_delta": 1.96,
+      "runs_ok": 13,
+      "ok": false
+     },
+     "cagr": {
+      "mean_delta": 1.88,
+      "runs_ok": 39,
+      "ok": false
+     },
+     "ret2022": {
+      "mean_delta": 6.05,
+      "runs_ok": 44,
+      "ok": true
+     }
+    },
+    "runs_all_three": 10,
+    "verdict": "FAIL",
+    "skips_mean": {
+     "sector": 52.1,
+     "corr": 0.0,
+     "bear": 0.0,
+     "dd_half": 0.0
+    }
+   },
+   "V2_corr_filter": {
+    "metrics": {
+     "cagr": {
+      "mean": 10.33,
+      "sd": 5.1
+     },
+     "maxdd": {
+      "mean": -35.93,
+      "sd": 5.48
+     },
+     "sharpe": {
+      "mean": 0.53,
+      "sd": 0.2
+     },
+     "ret2022": {
+      "mean": -22.62,
+      "sd": 7.62
+     },
+     "taken": {
+      "mean": 202.7,
+      "sd": 15.55
+     }
+    },
+    "delta": {
+     "cagr": {
+      "mean": 1.22,
+      "min": -6.15,
+      "max": 7.15
+     },
+     "maxdd": {
+      "mean": -1.01,
+      "min": -7.8,
+      "max": 5.8
+     },
+     "sharpe": {
+      "mean": 0.05,
+      "min": -0.22,
+      "max": 0.3
+     },
+     "ret2022": {
+      "mean": 0.03,
+      "min": -9.66,
+      "max": 14.46
+     },
+     "taken": {
+      "mean": -2.82,
+      "min": -12.0,
+      "max": 9.0
+     }
+    },
+    "criteria": {
+     "maxdd": {
+      "mean_delta": -1.01,
+      "runs_ok": 2,
+      "ok": false
+     },
+     "cagr": {
+      "mean_delta": 1.22,
+      "runs_ok": 41,
+      "ok": true
+     },
+     "ret2022": {
+      "mean_delta": 0.03,
+      "runs_ok": 20,
+      "ok": false
+     }
+    },
+    "runs_all_three": 1,
+    "verdict": "FAIL",
+    "skips_mean": {
+     "sector": 0.0,
+     "corr": 14.7,
+     "bear": 0.0,
+     "dd_half": 0.0
+    }
+   },
+   "V3_regime_exposure": {
+    "metrics": {
+     "cagr": {
+      "mean": 7.19,
+      "sd": 4.64
+     },
+     "maxdd": {
+      "mean": -32.45,
+      "sd": 7.41
+     },
+     "sharpe": {
+      "mean": 0.42,
+      "sd": 0.19
+     },
+     "ret2022": {
+      "mean": -23.5,
+      "sd": 7.52
+     },
+     "taken": {
+      "mean": 196.22,
+      "sd": 8.32
+     }
+    },
+    "delta": {
+     "cagr": {
+      "mean": -1.92,
+      "min": -16.28,
+      "max": 9.99
+     },
+     "maxdd": {
+      "mean": 2.47,
+      "min": -13.0,
+      "max": 15.74
+     },
+     "sharpe": {
+      "mean": -0.06,
+      "min": -0.7,
+      "max": 0.42
+     },
+     "ret2022": {
+      "mean": -0.85,
+      "min": -14.45,
+      "max": 15.97
+     },
+     "taken": {
+      "mean": -9.3,
+      "min": -31.0,
+      "max": 18.0
+     }
+    },
+    "criteria": {
+     "maxdd": {
+      "mean_delta": 2.47,
+      "runs_ok": 20,
+      "ok": false
+     },
+     "cagr": {
+      "mean_delta": -1.92,
+      "runs_ok": 28,
+      "ok": false
+     },
+     "ret2022": {
+      "mean_delta": -0.85,
+      "runs_ok": 24,
+      "ok": false
+     }
+    },
+    "runs_all_three": 16,
+    "verdict": "FAIL",
+    "skips_mean": {
+     "sector": 0.0,
+     "corr": 0.0,
+     "bear": 323.6,
+     "dd_half": 0.0
+    }
+   },
+   "V4_dd_governor": {
+    "metrics": {
+     "cagr": {
+      "mean": 5.84,
+      "sd": 4.55
+     },
+     "maxdd": {
+      "mean": -28.87,
+      "sd": 2.93
+     },
+     "sharpe": {
+      "mean": 0.38,
+      "sd": 0.21
+     },
+     "ret2022": {
+      "mean": -18.68,
+      "sd": 3.64
+     },
+     "taken": {
+      "mean": 205.52,
+      "sd": 13.06
+     }
+    },
+    "delta": {
+     "cagr": {
+      "mean": -3.28,
+      "min": -7.6,
+      "max": -0.03
+     },
+     "maxdd": {
+      "mean": 6.06,
+      "min": 0.33,
+      "max": 14.74
+     },
+     "sharpe": {
+      "mean": -0.1,
+      "min": -0.26,
+      "max": 0.05
+     },
+     "ret2022": {
+      "mean": 3.97,
+      "min": -3.87,
+      "max": 10.99
+     },
+     "taken": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "criteria": {
+     "maxdd": {
+      "mean_delta": 6.06,
+      "runs_ok": 29,
+      "ok": false
+     },
+     "cagr": {
+      "mean_delta": -3.28,
+      "runs_ok": 14,
+      "ok": false
+     },
+     "ret2022": {
+      "mean_delta": 3.97,
+      "runs_ok": 39,
+      "ok": false
+     }
+    },
+    "runs_all_three": 13,
+    "verdict": "FAIL",
+    "skips_mean": {
+     "sector": 0.0,
+     "corr": 0.0,
+     "bear": 0.0,
+     "dd_half": 98.0
+    }
+   }
+  },
+  "SECONDARY": {
+   "BASE": {
+    "cagr": {
+     "mean": 9.12,
+     "sd": 4.73,
+     "min": -0.15,
+     "max": 20.07
+    },
+    "maxdd": {
+     "mean": -29.03,
+     "sd": 6.99,
+     "min": -45.55,
+     "max": -16.64
+    },
+    "sharpe": {
+     "mean": 0.65,
+     "sd": 0.27,
+     "min": 0.07,
+     "max": 1.33
+    },
+    "ret2022": {
+     "mean": -22.53,
+     "sd": 5.65,
+     "min": -37.85,
+     "max": -11.75
+    },
+    "taken": {
+     "mean": 205.52,
+     "sd": 13.06,
+     "min": 175.0,
+     "max": 227.0
+    }
+   },
+   "V1_sector_cap": {
+    "metrics": {
+     "cagr": {
+      "mean": 11.0,
+      "sd": 5.28
+     },
+     "maxdd": {
+      "mean": -26.32,
+      "sd": 5.85
+     },
+     "sharpe": {
+      "mean": 0.77,
+      "sd": 0.33
+     },
+     "ret2022": {
+      "mean": -18.91,
+      "sd": 6.41
+     },
+     "taken": {
+      "mean": 207.92,
+      "sd": 8.49
+     }
+    },
+    "delta": {
+     "cagr": {
+      "mean": 1.88,
+      "min": -7.33,
+      "max": 15.52
+     },
+     "maxdd": {
+      "mean": 2.72,
+      "min": -7.75,
+      "max": 17.85
+     },
+     "sharpe": {
+      "mean": 0.12,
+      "min": -0.43,
+      "max": 1.13
+     },
+     "ret2022": {
+      "mean": 3.63,
+      "min": -7.44,
+      "max": 20.45
+     },
+     "taken": {
+      "mean": 2.4,
+      "min": -17.0,
+      "max": 22.0
+     }
+    },
+    "criteria": {
+     "maxdd": {
+      "mean_delta": 2.72,
+      "runs_ok": 15,
+      "ok": false
+     },
+     "cagr": {
+      "mean_delta": 1.88,
+      "runs_ok": 39,
+      "ok": false
+     },
+     "ret2022": {
+      "mean_delta": 3.63,
+      "runs_ok": 37,
+      "ok": false
+     }
+    },
+    "runs_all_three": 12,
+    "verdict": "n/a (secondary)",
+    "skips_mean": {
+     "sector": 52.1,
+     "corr": 0.0,
+     "bear": 0.0,
+     "dd_half": 0.0
+    }
+   },
+   "V2_corr_filter": {
+    "metrics": {
+     "cagr": {
+      "mean": 10.33,
+      "sd": 5.1
+     },
+     "maxdd": {
+      "mean": -30.13,
+      "sd": 7.6
+     },
+     "sharpe": {
+      "mean": 0.71,
+      "sd": 0.29
+     },
+     "ret2022": {
+      "mean": -23.85,
+      "sd": 5.95
+     },
+     "taken": {
+      "mean": 202.7,
+      "sd": 15.55
+     }
+    },
+    "delta": {
+     "cagr": {
+      "mean": 1.22,
+      "min": -6.15,
+      "max": 7.15
+     },
+     "maxdd": {
+      "mean": -1.09,
+      "min": -10.73,
+      "max": 7.58
+     },
+     "sharpe": {
+      "mean": 0.05,
+      "min": -0.41,
+      "max": 0.41
+     },
+     "ret2022": {
+      "mean": -1.32,
+      "min": -7.77,
+      "max": 6.54
+     },
+     "taken": {
+      "mean": -2.82,
+      "min": -12.0,
+      "max": 9.0
+     }
+    },
+    "criteria": {
+     "maxdd": {
+      "mean_delta": -1.09,
+      "runs_ok": 2,
+      "ok": false
+     },
+     "cagr": {
+      "mean_delta": 1.22,
+      "runs_ok": 41,
+      "ok": true
+     },
+     "ret2022": {
+      "mean_delta": -1.32,
+      "runs_ok": 17,
+      "ok": false
+     }
+    },
+    "runs_all_three": 2,
+    "verdict": "n/a (secondary)",
+    "skips_mean": {
+     "sector": 0.0,
+     "corr": 14.7,
+     "bear": 0.0,
+     "dd_half": 0.0
+    }
+   },
+   "V3_regime_exposure": {
+    "metrics": {
+     "cagr": {
+      "mean": 7.19,
+      "sd": 4.64
+     },
+     "maxdd": {
+      "mean": -27.03,
+      "sd": 9.48
+     },
+     "sharpe": {
+      "mean": 0.6,
+      "sd": 0.34
+     },
+     "ret2022": {
+      "mean": -22.58,
+      "sd": 7.18
+     },
+     "taken": {
+      "mean": 196.22,
+      "sd": 8.32
+     }
+    },
+    "delta": {
+     "cagr": {
+      "mean": -1.92,
+      "min": -16.28,
+      "max": 9.99
+     },
+     "maxdd": {
+      "mean": 2.0,
+      "min": -18.47,
+      "max": 16.88
+     },
+     "sharpe": {
+      "mean": -0.06,
+      "min": -0.86,
+      "max": 0.75
+     },
+     "ret2022": {
+      "mean": -0.04,
+      "min": -18.28,
+      "max": 16.22
+     },
+     "taken": {
+      "mean": -9.3,
+      "min": -31.0,
+      "max": 18.0
+     }
+    },
+    "criteria": {
+     "maxdd": {
+      "mean_delta": 2.0,
+      "runs_ok": 18,
+      "ok": false
+     },
+     "cagr": {
+      "mean_delta": -1.92,
+      "runs_ok": 28,
+      "ok": false
+     },
+     "ret2022": {
+      "mean_delta": -0.04,
+      "runs_ok": 26,
+      "ok": false
+     }
+    },
+    "runs_all_three": 15,
+    "verdict": "n/a (secondary)",
+    "skips_mean": {
+     "sector": 0.0,
+     "corr": 0.0,
+     "bear": 323.6,
+     "dd_half": 0.0
+    }
+   },
+   "V4_dd_governor": {
+    "metrics": {
+     "cagr": {
+      "mean": 5.75,
+      "sd": 5.46
+     },
+     "maxdd": {
+      "mean": -26.67,
+      "sd": 5.03
+     },
+     "sharpe": {
+      "mean": 0.47,
+      "sd": 0.36
+     },
+     "ret2022": {
+      "mean": -20.44,
+      "sd": 5.21
+     },
+     "taken": {
+      "mean": 205.52,
+      "sd": 13.06
+     }
+    },
+    "delta": {
+     "cagr": {
+      "mean": -3.37,
+      "min": -9.4,
+      "max": 0.27
+     },
+     "maxdd": {
+      "mean": 2.37,
+      "min": -4.61,
+      "max": 10.26
+     },
+     "sharpe": {
+      "mean": -0.18,
+      "min": -0.6,
+      "max": 0.06
+     },
+     "ret2022": {
+      "mean": 2.09,
+      "min": -1.48,
+      "max": 9.48
+     },
+     "taken": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "criteria": {
+     "maxdd": {
+      "mean_delta": 2.37,
+      "runs_ok": 12,
+      "ok": false
+     },
+     "cagr": {
+      "mean_delta": -3.37,
+      "runs_ok": 18,
+      "ok": false
+     },
+     "ret2022": {
+      "mean_delta": 2.09,
+      "runs_ok": 36,
+      "ok": false
+     }
+    },
+    "runs_all_three": 5,
+    "verdict": "n/a (secondary)",
+    "skips_mean": {
+     "sector": 0.0,
+     "corr": 0.0,
+     "bear": 0.0,
+     "dd_half": 80.1
+    }
+   }
+  }
+ }
+}
