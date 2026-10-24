@@ -199,6 +199,10 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     nice -n 10 .venv/bin/python pd_seq_build.py || echo "  ⚠ P/D sequence store failed"
     echo "──── ⚖️ EVIDENCE store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python evidence_build.py || { echo "  ⚠ EVIDENCE store failed"; DEGRADED=1; }
+    # 🗓 weekly context (WEEKLY_CTX_V1, 2026-10-24): previous-week ⚖️W + weekly-bar Edge codes → data/weekly_ctx.parquet,
+    # read by the Brain's gate_wk_evidence (×1.1) / gate_wk_repeat (×0.8). Needs the EVIDENCE store above. ~1.5 min.
+    echo "──── 🗓 weekly context store  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python weekly_ctx_build.py || { echo "  ⚠ weekly context store failed (Brain weekly gates abstain)"; DEGRADED=1; }
     # 📶 TC store (2026-10-22): Webull / Trading Central events, daily + weekly → data/tc_signals.parquet
     echo "──── 📶 TC store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python tc_build.py || { echo "  ⚠ TC store failed (Superchart falls back to live compute)"; DEGRADED=1; }

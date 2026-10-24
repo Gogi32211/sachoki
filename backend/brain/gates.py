@@ -267,6 +267,23 @@ def _evidence(st):
     return False, 1.0, f"⚖️ EVIDENCE {n}/8 axes — middle of the ladder"
 
 
+def _wk_evidence(st):
+    # 🗓 WEEKLY_CTX_V1 B (2026-10-24, sealed aef89346, k=3): a fire whose PREVIOUS week had ⚖️W ≥ 5 beat the rest by
+    # +0.51 pp [+0.16, +0.84] in VERIFY 2024-26 (every year; MINE +0.65), still +0.3..+0.7 inside the daily ⚖️ buckets.
+    # Booster only, ×1.1 like 🕐 1H-DR (boosters lift modestly; MAX_MULT caps the stack).
+    if st["evw_prev"] >= 5:
+        return False, 1.1, f"previous week ⚖️W {st['evw_prev']}/8 — many layers agreed last week (+0.51 pp, WEEKLY_CTX_V1)"
+    return False, 1.0, f"previous week ⚖️W {st['evw_prev']}/8"
+
+
+def _wk_repeat(st):
+    # 🗓 WEEKLY_CTX_V1 C: the same Edge code already fired on LAST week's weekly bar → the daily fire is late:
+    # −0.67 pp [−1.19, −0.15] vs the rest in VERIFY, every year (MINE −0.25). A −1 pp-class effect → haircut, not veto.
+    if st["wk_repeat"]:
+        return False, 0.8, "⚠ this setup already fired on last week's WEEKLY bar — the daily fire is late (−0.67 pp, WEEKLY_CTX_V1)"
+    return False, 1.0, "setup not already on last week's weekly bar"
+
+
 GATES: list[Gate] = [
     Gate("gate_season_decmar", "🗓️ Dec-Mar season suppressor", ("month",), _season),
     Gate("gate_sub200", "⛔ Sub-200 bear-rally", ("close", "e200", "e9", "e20", "e50"), _sub200),
@@ -285,6 +302,8 @@ GATES: list[Gate] = [
     Gate("gate_macro_vix", "🌡️ Macro VIX-up", ("macro_vix_up",), _macro_vix),
     Gate("gate_adx_trend", "📐 ADX trend-up regime", ("adx_trend_up",), _adx_trend),
     Gate("gate_evidence", "⚖️ Evidence veto (≤ 1 axis)", ("ev_n",), _evidence),
+    Gate("gate_wk_evidence", "🗓 Previous-week ⚖️W ≥ 5 booster", ("evw_prev",), _wk_evidence),
+    Gate("gate_wk_repeat", "🗓 Already fired on last week's weekly bar", ("wk_repeat",), _wk_repeat),
 ]
 
 # Setups whose own definition REQUIRES range expansion — the compression gate measured

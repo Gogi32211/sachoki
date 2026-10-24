@@ -1,0 +1,16 @@
+{
+ "study": "WEEKLY_CTX_V1",
+ "question": "Does the PREVIOUS week's context change the outcome of a daily EDGE fire?",
+ "approved": "user 2026-10-24 ('ki' on the A/B/C plan)",
+ "fires": "daily Edge-board fire-days (research_out/udn_confirm_v1/edge_fires.parquet), harness research_out/udn_confirm_v1/common.py: liquid close>=8 & $vol>=3M, 2021-10-04..2026-07-20, book exit (open[t+1]+15bp, 15% stop, ATR x12 trail, 60 bars) minus the date x band x ATR-quintile control mean",
+ "context_week": "the last COMPLETE ISO week before the fire's own week (known before the fire's week opens)",
+ "tests": {
+  "A": "🔄+W rank of the context week >= 8 vs < 8. Rank from the TURN_W_V1 MINE-only fit (no VERIFY data in the model) and MINE decile edges (c>=5, dv>=5M MINE weeks).",
+  "B": "⚖️W of the context week >= 5 vs < 5. Approximation (stated in advance): union of the stored 3-bar-window ev_ax letters over the context week's trading days (can include up to 2 sessions before that week).",
+  "C": "any of the fire's own Edge codes also fired on the context week's WEEKLY bar (studio_1w, edge_replay._prep on the same query as _pull; masks frozen in weekly_edge_masks.parquet) vs not. Population: fires with >=1 code that fires on weekly at all."
+ },
+ "stats": "day-clustered bootstrap 2000, CI 1-0.05/3 (98.33 %); windows MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..2026-07-20",
+ "pass": "per test: VERIFY CI excludes 0; MINE point same sign; same sign in >=2 of 3 VERIFY years. Direction reported (positive = booster, negative = veto).",
+ "descriptive": "A ladder by rank 1-10, B ladder by ⚖️W 0..8, C by the 10 largest families, price bands",
+ "k": 3
+}

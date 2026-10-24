@@ -222,6 +222,30 @@ def _bar_states(tickers: list[str]) -> dict:
                     st["ev_n"] = v
     except Exception:
         pass
+    # 🗓 previous-week context (WEEKLY_CTX_V1, 2026-10-24, data/weekly_ctx.parquet, nightly): evw_prev = ⚖️W of the
+    # last complete ISO week before the signal bar; wk_repeat = one of today's Edge codes already fired on that week's
+    # WEEKLY bar. No row → unset → the gates abstain.
+    try:
+        import datetime as _dtw
+        import edge_replay as _ERw
+        _wp = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "..", "data", "weekly_ctx.parquet")
+        _wc = _pd.read_parquet(_wp, filters=[("ticker", "in", list(out))])
+        _wcm = {(t_, int(k_)): (e_, c_) for t_, k_, e_, c_ in zip(_wc.ticker, _wc.k, _wc.evw, _wc.w_codes)}
+        for t, st in out.items():
+            g = grp.get(t)
+            if g is None or not len(g):
+                continue
+            d0 = _dtw.date.fromisoformat(str(g["date"].iloc[-1])[:10])
+            y_, w_, _ = (d0 - _dtw.timedelta(days=d0.weekday() + 7)).isocalendar()
+            row = _wcm.get((t, y_ * 100 + w_))
+            if row is None:
+                continue
+            if row[0] == row[0]:
+                st["evw_prev"] = int(row[0])
+            today = set(_ERw._edges_from_group(g.iloc[-1:]).get(str(g["date"].iloc[-1])[:10], []))
+            st["wk_repeat"] = bool(today & set(str(row[1]).split()))
+    except Exception:
+        pass
     # 🕐 cross-TF echo (2026-08-03): tickers with intraday data get mtf_echo; the rest stay
     # unset so gate_mtf abstains for them instead of vetoing on missing data.
     try:
