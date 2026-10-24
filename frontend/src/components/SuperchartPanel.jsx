@@ -1766,12 +1766,35 @@ function MiniCandle({ b, globalMin, globalRange, h = MINI_H }) {
 // Rows that a saved layout does not know yet (added to the app later) keep their default place,
 // right after the row that precedes them in the app's own order.
 const SC_LAYOUT_KEY = 'sc_row_layouts_v1'
+// Built-in presets (user 2026-10-24: "shen rasac fiqrob im tanmimdevrobit damilage … clode 261024"). Offered in every
+// browser next to the user's own layouts; a saved layout with the same name always wins, nothing is overwritten.
+// Order = what the sealed studies say matters, top first:
+//   validated + acted on by the Brain: EDGE (↺) · ⚖️ (veto ≤1) · ⚖️W (booster ≥5) · BUY (🟢/⚠️ MTF echo) · 4H⏱ · 🏅
+//   calibrated turn chance: 🔄+ · 🔄 · 🔄+W rank · 💥15m vol (no-vol-event veto) · CTX · ▽△ · UV3 · 🧩LSG
+//   raw signal families after them; hidden = rows measured NULL (TC/TC·W 0/24, VBZ 0/8, U/DN as confirm, 15m colours,
+//   PV multi, SHAPE, TURN·58/TOP·58/⟲ROW, V4/V5, RTB) or duplicates (🔄W under 🔄+W, 30m/1H copies) or retired scores.
+const BUILTIN_LAYOUTS = {
+  'Claude 261024': {
+    order: ['edges', 'evidence', 'evidencew', 'buy', 'h4', 'rank', 'turnplus', 'turnpct', 'turnplusw', 'volevt',
+            'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'h1', 'wyck', '523', 'g', 'vabs', 'lbal', 'lvx',
+            'ovd', 'vol7', 'phys', 'cisd', 'close', 'rsi', 'cci',
+            'v15all', 'vol30', 'vol60', 'turnw', 'vbz', 'tc', 'tcw', 'turn30', 'turn30p', 'turn60', 'turn60p', 'ub',
+            'bodywick', 'vrp', 'pv', 've', 'shape', 'v4', 'v5', 'ls', 'turn', 'rowseq', 'top58', 'score',
+            'ultra_score', 'beta', 'v2', 'prebreak_v3', 'rtb', 'pf', 'cat', 'seq', 'ens', 'combo', 'ultra', 'vol',
+            'wick', 'gog'],
+    hidden: ['v15all', 'turnw', 'vbz', 'tc', 'tcw', 'ub', 'bodywick', 'vrp', 'pv', 've', 'shape', 'v4', 'v5', 'ls',
+             'turn', 'rowseq', 'top58', 'score', 'ultra_score', 'beta', 'v2', 'prebreak_v3', 'rtb', 'pf', 'cat', 'seq',
+             'ens', 'combo', 'ultra', 'vol', 'wick', 'gog'],
+    shown: [],
+  },
+}
 function loadRowLayouts() {
+  let x = null
   try {
-    const x = JSON.parse(localStorage.getItem(SC_LAYOUT_KEY) || 'null')
-    if (x && typeof x === 'object' && x.layouts) return x
+    x = JSON.parse(localStorage.getItem(SC_LAYOUT_KEY) || 'null')
   } catch { /* storage blocked or corrupt — fall back to the app default */ }
-  return { default: null, layouts: {} }
+  const st = (x && typeof x === 'object' && x.layouts) ? x : { default: null, layouts: {} }
+  return { ...st, layouts: { ...BUILTIN_LAYOUTS, ...st.layouts } }
 }
 function saveRowLayouts(store) {
   try { localStorage.setItem(SC_LAYOUT_KEY, JSON.stringify(store)) } catch { /* ignore */ }
