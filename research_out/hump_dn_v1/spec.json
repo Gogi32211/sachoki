@@ -1,0 +1,18 @@
+{
+ "study": "HUMP_DN_V1",
+ "question": "Mirror of HUMP_V1: does a fast fall (-30 % in few days) behave differently from a slow one (long entry from there)?",
+ "approved": "user 2026-10-24 ('ki') — research only, nothing goes into the Brain",
+ "harness": "research_out/udn_confirm_v1/common.py (liquid close>=8 & $vol>=3M, Russell day excluded, book exit long, ATR-matched control)",
+ "velocity": "v(t) = slope at the last bar of a least-squares quadratic of log close over the last 20 bars (same as HUMP_V1 / backend/run_speed.py)",
+ "episode": "a maximal run of consecutive bars with v < 0; start s = its first bar",
+ "sample": "ONE row per episode: the first bar t with ln(close_t/close_s) <= ln(0.7) and Bk.ok[t]; days = t - s + 1",
+ "groups": "FAST = days <= MINE p33 of days; SLOW = days >= MINE p67",
+ "tests": {
+  "H1": "long book adj mean FAST - SLOW > 0 (buying after a fast fall pays more than after a slow one)",
+  "H2": "recovery: close >= close_s within 120 sessions after t (rows with >=120 future bars); P(FAST) - P(SLOW) > 0 as the mean of within-ATR%-quintile differences"
+ },
+ "stats": "day-clustered bootstrap 2000, CI 97.5 % (k=2); MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..end",
+ "pass": "VERIFY CI on the registered side of 0; MINE point same sign; same sign in >=2 of the VERIFY years",
+ "descriptive": "adj / recovery / median raw ret by days decile; FAST split by the max 20-bar volume ratio (capitulation volume >= 3x vs not); price bands; delisting caveat (tickers whose data ends within 60 bars are excluded by the harness — survivorship noted)",
+ "k": 2
+}

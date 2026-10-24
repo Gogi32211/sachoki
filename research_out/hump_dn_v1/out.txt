@@ -1,0 +1,30 @@
+[    3s] book ready 5525768 rows, 2564925 eligible, 64217 controls
+[    3s] velocity done
+[    3s] episodes 2597
+[    8s] H1 H2 done
+## FAST by capitulation volume {'vol>=3x': {'n': 464, 'adj': -7.25, 'recovery': 0.302, 'median_ret': -15.15}, 'vol<3x': {'n': 114, 'adj': -1.36, 'recovery': 0.525, 'median_ret': -15.15}}
+{"n_episodes": 2597, "days_p33": 12.0, "days_p67": 19.0}
+
+## H1 {'PASS': False, 'side': '>'}
+   MINE: {'diff_ci': [-0.9, -4.674, 3.032], 'fast': [0.068, -2.752, 2.648, 449], 'slow': [0.968, -2.316, 4.021, 457]}
+   VERIFY: {'diff_ci': [-6.774, -11.791, -1.586], 'fast': [-6.051, -8.873, -3.355, 578], 'slow': [0.723, -2.578, 4.261, 334]}
+   VERIFY_years: {'2024': -9.354, '2025': -3.835, '2026': -9.495}
+
+## H2 {'PASS': False, 'side': '>'}
+   MINE: {'strat_diff_ci': [-0.003, -0.0559, 0.054], 'raw': {'FAST': [0.2227, 449], 'MID': [0.2671, 438], 'SLOW': [0.2144, 457]}}
+   VERIFY: {'strat_diff_ci': [0.0715, -0.0024, 0.1502], 'raw': {'FAST': [0.3433, 536], 'MID': [0.3725, 306], 'SLOW': [0.262, 313]}}
+   VERIFY_years: {'2024': 0.1014, '2025': 0.0744, '2026': 0.054}
+
+## by days-to-+30% decile (VERIFY)
+   1 {'days': '2-6', 'n': 183, 'adj': -6.5, 'median_ret': -15.15, 'round_trip': 0.262}
+   2 {'days': '7-9', 'n': 194, 'adj': -5.5, 'median_ret': -15.15, 'round_trip': 0.367}
+   3 {'days': '10-11', 'n': 132, 'adj': -5.93, 'median_ret': -15.15, 'round_trip': 0.388}
+   4 {'days': '12-13', 'n': 147, 'adj': -6.75, 'median_ret': -15.15, 'round_trip': 0.396}
+   5 {'days': '14-14', 'n': 60, 'adj': -2.99, 'median_ret': -15.15, 'round_trip': 0.423}
+   6 {'days': '15-16', 'n': 122, 'adj': -2.5, 'median_ret': -15.15, 'round_trip': 0.327}
+   7 {'days': '17-19', 'n': 123, 'adj': 1.52, 'median_ret': -15.15, 'round_trip': 0.374}
+   8 {'days': '20-21', 'n': 59, 'adj': 2.53, 'median_ret': -15.15, 'round_trip': 0.298}
+   9 {'days': '22-25', 'n': 113, 'adj': 0.42, 'median_ret': -15.15, 'round_trip': 0.294}
+   10 {'days': '26-50', 'n': 120, 'adj': -0.66, 'median_ret': -15.15, 'round_trip': 0.191}
+## H1 bands FAST/SLOW {'$8-21': [-5.42, 3.13], '$21-89': [-6.1, -2.32], '$89+': [-8.32, 1.86]}
+EXIT 0
