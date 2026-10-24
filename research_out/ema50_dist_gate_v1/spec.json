@@ -1,0 +1,23 @@
+{
+ "name": "EMA50_DIST_GATE_V1",
+ "sealed": "2026-10-25",
+ "question": "Is an Edge-board fire EXTENDED ABOVE its daily EMA50 (in ATR units) worse than a fire close to EMA50, inside the same setup — a candidate Brain gate ('do not buy extended')?",
+ "user_decision": "user 2026-10-25: 'ki, gaakete Edge-ze daluquli testi'",
+ "data_status": "VERIFY 2024-26 was SEEN descriptively in RITA_EMA50_V1 as an ABSOLUTE-distance ladder (<=2 ATR +0.57, 2-4 ATR −0.03, 4+ ATR −0.68); MINE 2021-23 is unseen and is the PRIMARY gate; the signed split has not been looked at",
+ "distance": "dist = (close - EMA50) / ATR14 on the fire bar (EMA50 = ewm(span 50, adjust=False) of the ticker's Book-frame closes; ATR14 = DB atr_14); near = |dist| <= 2; EXT2 = dist > +2; EXT4 = dist > +4; DEEP = dist < -2 (descriptive)",
+ "fires": "Edge-board fires (research_out/udn_confirm_v1/edge_fires.parquet) inside Book.ok (common.py), one per (ticker, date), setup = first code",
+ "outcome": "Book.adj (entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus the date x band x ATR-quintile control mean)",
+ "tests": {
+  "family": "k = 2, one-sided (harm), alpha 0.025 -> the UPPER bound = 97.5th percentile of 2000 day-clustered draws (common.ci_diff lvl 95, seed 20261025)",
+  "statistic": "adj demeaned within setup; mean(group) - mean(near)",
+  "G1": "EXT2 vs near",
+  "G2": "EXT4 vs near",
+  "pass": "MINE (2021-10-04..2023-12-31, unseen) difference <= -1.0 pp AND its upper bound < 0 AND VERIFY difference < 0 AND >= 2 of 2024/2025/2026 negative"
+ },
+ "descriptive": ["DEEP (dist < -2) vs near", "per setup family (n >= 2000)", "price bands", "share of fires in each group", "raw means"],
+ "verdict": {
+  "GATE_CANDIDATE": "G1 or G2 passes -> a forward seal; the user decides on a Brain gate after the read (rule: no vetoes before a forward read)",
+  "NULL": "neither passes"
+ },
+ "stop_rules": ["sealed before the signed split or MINE was looked at", "no other thresholds in the verdict"]
+}
