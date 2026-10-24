@@ -1,0 +1,18 @@
+{
+ "study": "HUMP_V1",
+ "question": "From the CAR/MXL/SNDK calculus view: is a tall, narrow velocity hump (explosion) different from a low, wide one (trend)? Measured in real time as the number of days a run needed to reach +30 %.",
+ "approved": "user 2026-10-24 ('ki gauSvi') — research only, nothing goes into the Brain",
+ "harness": "research_out/udn_confirm_v1/common.py (liquid close>=8 & $vol>=3M, Russell day excluded, book exit, ATR-matched control)",
+ "velocity": "v(t) = slope at the last bar of a least-squares quadratic of log close over the last 20 bars (per ticker, past only)",
+ "episode": "a maximal run of consecutive bars with v > 0; start s = its first bar; gain g(t) = ln(close_t / close_s)",
+ "sample": "ONE row per episode: the first bar t in the episode with g(t) >= ln(1.3) and Bk.ok[t]; days = t - s + 1",
+ "groups": "FAST = days <= MINE p33 of days; SLOW = days >= MINE p67",
+ "tests": {
+  "H1": "book adj mean FAST - SLOW < 0 (explosions pay less from here than trends)",
+  "H2": "round trip: close falls back to <= close_s within 120 sessions after t (only rows with >=120 future bars); P(FAST) - P(SLOW) > 0, reported raw and as the mean of within-ATR%-quintile differences; the ATR-stratified difference is the tested one"
+ },
+ "stats": "day-clustered bootstrap 2000, CI 97.5 % (k=2); MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..end (H1 to 2026-07-20, H2 to the last date with 120 future sessions)",
+ "pass": "VERIFY CI on the registered side of 0; MINE point same sign; same sign in >=2 of the VERIFY years",
+ "descriptive": "adj and round-trip rate by days decile; middle group; price bands",
+ "k": 2
+}

@@ -1,0 +1,29 @@
+[    3s] book ready 5525768 rows, 2564925 eligible, 64217 controls
+[    3s] velocity done
+[    3s] episodes 5571
+[    9s] H1 H2 done
+{"n_episodes": 5571, "days_p33": 10.0, "days_p67": 17.0}
+
+## H1 {'PASS': True, 'side': '<'}
+   MINE: {'diff_ci': [-2.538, -6.087, 1.169], 'fast': [-2.319, -5.079, 0.49, 725], 'slow': [0.219, -1.763, 2.259, 694]}
+   VERIFY: {'diff_ci': [-5.826, -10.049, -1.564], 'fast': [-3.71, -6.647, -0.951, 1424], 'slow': [2.117, -0.243, 4.527, 1073]}
+   VERIFY_years: {'2024': -1.319, '2025': -9.194, '2026': -5.848}
+
+## H2 {'PASS': True, 'side': '>'}
+   MINE: {'strat_diff_ci': [0.0519, -0.0247, 0.1801], 'raw': {'FAST': [0.7338, 725], 'MID': [0.5931, 612], 'SLOW': [0.4496, 694]}}
+   VERIFY: {'strat_diff_ci': [0.1956, 0.0771, 0.3075], 'raw': {'FAST': [0.6747, 1245], 'MID': [0.4708, 924], 'SLOW': [0.3074, 950]}}
+   VERIFY_years: {'2024': 0.0857, '2025': 0.2316, '2026': 0.1254}
+
+## by days-to-+30% decile (VERIFY)
+   1 {'days': '2-4', 'n': 402, 'adj': -9.0, 'median_ret': -15.15, 'round_trip': 0.773}
+   2 {'days': '5-6', 'n': 349, 'adj': -3.22, 'median_ret': -15.15, 'round_trip': 0.66}
+   3 {'days': '7-8', 'n': 322, 'adj': -2.28, 'median_ret': -15.15, 'round_trip': 0.641}
+   4 {'days': '9-10', 'n': 351, 'adj': 0.44, 'median_ret': -15.15, 'round_trip': 0.603}
+   5 {'days': '11-12', 'n': 343, 'adj': 0.36, 'median_ret': -15.15, 'round_trip': 0.52}
+   6 {'days': '13-14', 'n': 360, 'adj': 0.45, 'median_ret': -15.15, 'round_trip': 0.463}
+   7 {'days': '15-17', 'n': 492, 'adj': 1.87, 'median_ret': -15.15, 'round_trip': 0.404}
+   8 {'days': '18-20', 'n': 329, 'adj': 3.33, 'median_ret': -13.24, 'round_trip': 0.33}
+   9 {'days': '21-24', 'n': 293, 'adj': 3.47, 'median_ret': -10.68, 'round_trip': 0.327}
+   10 {'days': '25-58', 'n': 299, 'adj': -0.72, 'median_ret': -6.86, 'round_trip': 0.242}
+## H1 bands FAST/SLOW {'$8-21': [-4.56, 0.16], '$21-89': [-2.07, 5.08], '$89+': [-4.83, -0.15]}
+EXIT 0
