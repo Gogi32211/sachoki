@@ -1,0 +1,23 @@
+{
+ "name": "RITA_STACK_V1",
+ "sealed": "2026-10-25",
+ "question": "Do several RITA signals on ONE bar pay where single ones do not — (T1) >= 2 RITA entry codes on the bar, (T2) >= 2 different RITA scripts (A / B / C) with any code on the bar?",
+ "user_decision": "user 2026-10-25: 'da RITA-s ramodenime signali tu emtxveva ert barze?', plan approved 'ki'",
+ "codes": {
+  "entry": ["LBR", "BRK", "BCONT", "TCE", "TCBR", "PCONT", "BR"],
+  "script_A": ["BASE", "COMP", "TEST", "LBR", "BRK", "BCONT", "TCPB", "TCR", "TCE", "TCBR"],
+  "script_B": ["PB", "RC", "PCONT"],
+  "script_C": ["CMP", "DCL", "4BR", "BR"]
+ },
+ "events": "data/rita_signals.parquet rows inside research_out/udn_confirm_v1/common.py Book.ok, 2021-10-04 .. 2026-07-20",
+ "outcome": "Book.adj (entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus the date x band x ATR-quintile control mean)",
+ "tests": {
+  "family": "k = 2, one-sided, alpha 0.025 -> lower bound = 2.5th percentile of 2000 day-clustered draws (common.ci_mean lvl 95, seed 20261025)",
+  "T1": "bars with >= 2 entry codes: mean adj",
+  "T2": "bars with codes from >= 2 different scripts: mean adj",
+  "pass": "VERIFY (2024-01-01..2026-07-20) mean >= +1.0 pp AND lower bound > 0 AND MINE (2021-10-04..2023-12-31) mean > 0 AND >= 2 of 2024/2025/2026 positive"
+ },
+ "descriptive": ["ladders 1 / 2 / 3+ entry codes and 1 / 2 / 3 scripts", ">= 2 vs exactly 1 (difference)", "the 10 most frequent multi-code combinations", "with / without a same-day Edge-board fire", "price bands", "mechanically linked pairs flagged: TCE+TCBR, 4BR+BR, CMP+DCL, BASE+COMP"],
+ "verdict": {"FORWARD_CANDIDATE": "a test passes -> forward seal; the user decides on any chip", "NULL": "none passes"},
+ "stop_rules": ["sealed before any number of these stacks", "no other count thresholds in the verdict"]
+}
