@@ -1,0 +1,15 @@
+{
+ "study": "FLY_BD_V1",
+ "question": "User ('ki' after the FLY-BD explanation): is the FLY-BD chip (bearish Z bar → strong bullish T today, EMA reclaim context, no full ABCD / CD) worth anything on its own or on an Edge fire?",
+ "approved": "user 2026-10-24 — research only",
+ "harness": "research_out/udn_confirm_v1/common.py (liquid, 2021-10-04..2026-07-20, Russell day excluded, book exit, ATR-matched control); fires = udn_confirm_v1/edge_fires.parquet",
+ "chip": "FLY-BD chip on t = bars.fly_bd AND NOT fly_abcd AND NOT fly_cd (what the Superchart shows)",
+ "tests": {
+  "A": "all eligible bars with the FLY-BD chip: adj mean > 0",
+  "B": "Edge fire-days with the FLY-BD chip vs Edge fire-days with no FLY of any kind: adj diff > 0"
+ },
+ "stats": "day-clustered bootstrap 2000, CI 97.5 % (k=2); MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..2026-07-20",
+ "pass": "VERIFY CI > 0; MINE point > 0; > 0 in >= 2 of 3 VERIFY years",
+ "descriptive": "every FLY chip type standalone (FLY, FLY-CD, FLY-BD, FLY-AD) and raw fly_bd; FLY-BD fresh (no FLY in the previous 15 bars); per family with >= 200 FLY-BD fires; price bands",
+ "k": 2
+}
