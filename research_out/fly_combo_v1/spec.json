@@ -1,0 +1,16 @@
+{
+ "study": "FLY_COMBO_V1",
+ "question": "User (three screenshots): FLY + PAR on one bar, FLY + G3² on one bar, and HB15 followed by FLY on the NEXT bar — do they add anything?",
+ "approved": "user 2026-10-24 ('es ori signali gamiteste roca ert barze xvdeba da mesame SemTxveva roca momdevno barzea') — research only",
+ "disclosure": "PAR and G3² FLY vs no-FLY VERIFY numbers were already printed descriptively in FLY_ZRT_V1 (PAR +0.04, G3² +1.82) — T1/T2 are a second look at VERIFY; MINE is fresh. T3 is new.",
+ "harness": "research_out/udn_confirm_v1/common.py (liquid, 2021-10-04..2026-07-20, Russell day excluded, book exit, ATR-matched control); fires = udn_confirm_v1/edge_fires.parquet; FLY = any of fly_abcd/cd/bd/ad (the chip)",
+ "tests": {
+  "T1": "PAR fire-days: adj(FLY on t) - adj(no FLY on t) > 0",
+  "T2": "G3² fire-days: adj(FLY on t) - adj(no FLY on t) > 0",
+  "T3": "HB15 fire-days at t with t+1 on the same ticker and eligible: the trade is taken at t+1 (entry open[t+2]) in BOTH groups; adj_from_t+1(FLY on t+1) - adj_from_t+1(no FLY on t+1) > 0"
+ },
+ "stats": "day-clustered bootstrap 2000, CI 1-0.05/3 (98.33 %); MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..2026-07-20",
+ "pass": "VERIFY CI > 0; MINE point > 0; > 0 in >= 2 of 3 VERIFY years",
+ "descriptive": "by FLY type; price bands; T3 also vs entering HB15 at t (the normal entry)",
+ "k": 3
+}
