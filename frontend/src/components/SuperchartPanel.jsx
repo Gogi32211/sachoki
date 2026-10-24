@@ -456,6 +456,36 @@ const cappedTitle = (all) => (s, b) => {
 }
 
 // Row definitions — getSigs(bar) returns array of signal labels
+// 🅡 RITA chip titles / colours (backend/rita.py). A = base + trend continuation, B = run-up pullback, C = MTF cycle.
+const RITA_TITLE = {
+  BASE: 'A · BASE — ფასი ვიწრო დიაპაზონშია (30 ბარი, ≤18 %, ≥10 ბარი შიგნით); ციკლის დასაწყისი',
+  COMP: 'A · COMP — D EMA9/20/50 შეკუმშულია (≤6 %) ბაზაში და ფასი > EMA200',
+  TEST: 'A · TEST — ფასი ბაზის მაღალთან ≤3 %-ით',
+  LBR: 'A · LBR — ლოკალური გარღვევა: close > წინა 5 close-ის მაქსიმუმი, EMA9 იზრდება, ფასი > EMA20',
+  BRK: 'A · BRK — ძირითადი გარღვევა: close > ბაზის მაღალი +0.3 % (ციკლი იხურება)',
+  BCONT: 'A · CONT — გარღვევიდან ≤10 ბარში 4H და 1H ორივე bullish (EMA9>20, ფასი > EMA50/EMA9, წინა 6-ბარიანი მაღალის გარღვევა)',
+  TCPB: 'A · TCPB — ტრენდის გაგრძელების pullback: EMA50>200 და იზრდება, ფასი ≥8 % EMA200-ზე, EMA20/50-თან ახლოს, close < EMA9',
+  TCR: 'A · TCR — დაბრუნება: close > EMA20 და EMA9 იზრდება',
+  TCE: 'A · TCE — ადრეული გაგრძელება: close > წინა 4 close-ის მაქსიმუმი (EMA9>EMA20 არ მოითხოვება)',
+  TCBR: 'A · TCBR — დადასტურებული გაგრძელება: EMA9>EMA20 და close > წინა 6 close-ის მაქსიმუმი',
+  PB: 'B · PB — ≥20 %-იანი აწევის (40 ბარი) შემდეგ 6-30 %-იანი უკან დახევა, EMA200-ზე ზემოთ, EMA50-თან ≤10 %',
+  RC: 'B · RC — დაბრუნება: ფასი > EMA9 და EMA20, EMA9 იზრდება',
+  PCONT: 'B · CONT — გაგრძელების გარღვევა: EMA9>EMA20 და close > წინა 8 ბარის მაღალი',
+  CMP: 'C · CMP — კვირის რეჟიმი (W EMA9>20) + D EMA9/20/50 შეკუმშული (≤5 %), ფასი ≤ EMA50 +5 %',
+  DCL: 'C · DCL — ფასი ავიდა მთელი D EMA9/20/50 კლასტერის ზემოთ',
+  '4BR': 'C · 4BR — 4H გარღვევა (ბოლო 8 4H ბარში) + 4H bullish მდგომარეობა',
+  BR: 'C · BR — საბოლოო: 1H დადასტურება (ბოლო 12 1H ბარში) + D EMA9 იზრდება (ციკლი იხურება)',
+}
+const RITA_CLS = {
+  BASE: 'bg-slate-700 text-cyan-200', COMP: 'bg-blue-900 text-blue-200', TEST: 'bg-amber-900 text-amber-200',
+  LBR: 'bg-yellow-700 text-yellow-50', BRK: 'bg-lime-700 text-lime-50 font-bold', BCONT: 'bg-fuchsia-700 text-fuchsia-50 font-bold',
+  TCPB: 'bg-blue-900 text-blue-200', TCR: 'bg-orange-900 text-orange-200', TCE: 'bg-yellow-700 text-yellow-50',
+  TCBR: 'bg-green-700 text-green-50 font-bold',
+  PB: 'bg-cyan-900 text-cyan-200', RC: 'bg-orange-900 text-orange-200', PCONT: 'bg-lime-700 text-lime-50 font-bold',
+  CMP: 'bg-sky-900 text-sky-200', DCL: 'bg-orange-800 text-orange-100', '4BR': 'bg-yellow-700 text-yellow-50',
+  BR: 'bg-lime-600 text-lime-50 font-bold',
+}
+
 const ROWS = [
   {
     key: 'z',
@@ -572,6 +602,16 @@ const ROWS = [
       return n >= 7 ? 'bg-red-700 text-red-50 font-bold'
         : n >= 4 ? 'bg-red-900 text-red-300' : 'bg-slate-800 text-red-400/70'
     },
+  },
+  {
+    // 🅡 RITA (2026-10-25, user: "am sami kodi … ert axal xazad … davarqvat RITA") — three of the user's Pine
+    // indicators ported bar for bar (backend/rita.py): A 261025_BASE_TC_EARLY_V8 · B 261024_PB_CONT ·
+    // C 261024_MTF_BR_CYCLE. Pine "CONT" exists in A and B → BCONT / PCONT here. Display layer, unmeasured.
+    key: 'rita',
+    label: 'RITA',
+    getSigs: (b) => b.rita ?? [],
+    sigTitle: (s) => RITA_TITLE[s] || s,
+    chipCls: (s) => RITA_CLS[s] || 'bg-slate-800 text-slate-300',
   },
   {
     // ── ▭ body + wick shape, straight from bar_body_wick ──────────────────────
@@ -1787,7 +1827,7 @@ const SC_LAYOUT_KEY = 'sc_row_layouts_v1'
 //   PV multi, SHAPE, TURN·58/TOP·58/⟲ROW, V4/V5, RTB) or duplicates (🔄W under 🔄+W, 30m/1H copies) or retired scores.
 const BUILTIN_LAYOUTS = {
   'Claude 261024': {
-    order: ['edges', 'evidence', 'evidencew', 'buy', 'h4', 'rank', 'turnplus', 'turnpct', 'turnplusw', 'volevt',
+    order: ['edges', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'rank', 'turnplus', 'turnpct', 'turnplusw', 'volevt',
             'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'h1', 'wyck', '523', 'g', 'vabs', 'lbal', 'lvx',
             'ovd', 'vol7', 'phys', 'cisd', 'close', 'rsi', 'cci',
             'v15all', 'vol30', 'vol60', 'turnw', 'vbz', 'tc', 'tcw', 'turn30', 'turn30p', 'turn60', 'turn60p', 'ub',
@@ -2464,6 +2504,8 @@ export default function SuperchartPanel({
       'TURN_W_RANK','TURN_PLUS_W_RANK',
       // ⚡/🌱 (HUMP_V1, 2026-10-24): days a rising run needed to reach +30 %, on that bar only
       'RUN30_DAYS',
+      // 🅡 RITA (2026-10-25): the user's three Pine indicators, space-separated codes (backend/rita.py)
+      'RITA',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
       'EV_N','EV_AX',
       // ⚖️W (2026-10-24): weekly count — axes present on ANY day of the ISO week, on the week's last trading day only
@@ -2769,6 +2811,7 @@ export default function SuperchartPanel({
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.turnw_rank ?? '', b.turnw_plus_rank ?? '',
       b.run30_days ?? '',
+      (b.rita ?? []).join(' '),
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
       b.vbz_state ?? '', b.vbz_flip ?? '', b.vbz_top ?? '', b.vbz_bot ?? '',

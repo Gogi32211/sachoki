@@ -147,7 +147,7 @@ HEADERS = [
     'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
     'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
     # ⚖️ EVIDENCE count (BOTTOM_EVIDENCE_V1, 2026-10-13) + DU/PU/PUP/PUU/DUU/DUP (pd_seq, 2026-10-14)
-    'EV_N','EV_AX','EV_W_N','EV_W_AX','TURN_W_RANK','TURN_PLUS_W_RANK','RUN30_DAYS','PD_BULL','PD_BEAR','VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT','TC_BULL','TC_BEAR','TC_BULL_W','TC_BEAR_W',
+    'EV_N','EV_AX','EV_W_N','EV_W_AX','TURN_W_RANK','TURN_PLUS_W_RANK','RUN30_DAYS','RITA','PD_BULL','PD_BEAR','VBZ_STATE','VBZ_FLIP','VBZ_TOP','VBZ_BOT','TC_BULL','TC_BEAR','TC_BULL_W','TC_BEAR_W',
     'ANAT_V','ANAT_S','ANAT_RS','ANAT_RS_SEC','ANAT_RS_BENCH','ANAT_HL','ANAT_HL_REF','ANAT_HL_PCT',
     'ANAT_LL','ANAT_LL_REF','ANAT_LL_PCT',
     'MACRO_VIX_UP',   # 🌡️ (2026-10-23) date-level report-only context
@@ -411,7 +411,7 @@ def bar_to_row(ticker: str, b: dict) -> list:
         b.get("u_sig") or "", b.get("dn_sig") or "", b.get("u_n") or "", b.get("dn_n") or "", b.get("ub_early") or "",
         *_vol15_cells(b),
         b.get("turn_pct", ""), b.get("turn_base", ""), b.get("turn_x", ""), b.get("turn_plus", ""), b.get("turn_plus_x", ""),
-        b.get("ev_n", ""), b.get("ev_ax", ""), b.get("evw_n", ""), b.get("evw_ax", ""), b.get("turnw_rank", ""), b.get("turnw_plus_rank", ""), b.get("run30_days", ""), " ".join(b.get("pd_bull") or []), " ".join(b.get("pd_bear") or []),
+        b.get("ev_n", ""), b.get("ev_ax", ""), b.get("evw_n", ""), b.get("evw_ax", ""), b.get("turnw_rank", ""), b.get("turnw_plus_rank", ""), b.get("run30_days", ""), " ".join(b.get("rita") or []), " ".join(b.get("pd_bull") or []), " ".join(b.get("pd_bear") or []),
         b.get("vbz_state", ""), b.get("vbz_flip", ""), b.get("vbz_top", ""), b.get("vbz_bot", ""),
         " ".join(b.get("tc_bull") or []), " ".join(b.get("tc_bear") or []), " ".join(b.get("tc_bull_w") or []), " ".join(b.get("tc_bear_w") or []),
         b.get("anat_v") or "", "" if b.get("anat_s") is None else b.get("anat_s"),

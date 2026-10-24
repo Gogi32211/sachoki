@@ -6750,6 +6750,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _rs_attach(result, ticker)
         except Exception:
             log.debug("run-speed attach skipped", exc_info=True)
+        # 🅡 RITA (2026-10-25, user): three Pine indicators (BASE/TC early v8 · run-up PB continuation · MTF breakout
+        # cycle) ported bar for bar into one row — backend/rita.py. Display layer, unmeasured.
+        try:
+            from rita import attach_bars as _rita_attach
+            _rita_attach(result, ticker)
+        except Exception:
+            log.debug("rita attach skipped", exc_info=True)
         # ⛰ VBZ (2026-10-22): volume-peak body-zone state per bar — descriptive only (VBB_RETEST_V1 0/8), backend/vbz.py
         try:
             from vbz import attach_bars as _vbz_attach
