@@ -1,0 +1,16 @@
+{
+ "study": "FLY_HB15_V1",
+ "question": "User (screenshot: FLY + HB15 on one bar): does a FLY on the bar add anything to an HB15 (High-Base 15m-Dip) fire? NOTE: the VERIFY FLY vs no-FLY number for HB15 was already printed descriptively in FLY_ZRT_V1 (-0.63, CI spans 0) — this is a second look at VERIFY, MINE is fresh.",
+ "approved": "user 2026-10-24 ('es kombinaciac gamiteste') — research only",
+ "harness": "research_out/udn_confirm_v1/common.py (liquid, 2021-10-04..2026-07-20, Russell day excluded, book exit, ATR-matched control); fires = udn_confirm_v1/edge_fires.parquet",
+ "fly": "FLY on bar t = any of bars.fly_abcd / fly_cd / fly_bd / fly_ad (the Superchart FLY chip); FLY-fresh = FLY on t and no FLY on the previous 15 bars of the ticker (the chip's ✦ rule)",
+ "tests": {
+  "A": "HB15 fire-days (codes contain HB15): adj(FLY on t) - adj(no FLY on t) > 0",
+  "B": "HB15 fire-days: adj(FLY-fresh on t) - adj(not FLY-fresh) > 0"
+ },
+ "stats": "day-clustered bootstrap 2000, CI 97.5 % (k=2); MINE 2021-10-04..2023-12-31 / VERIFY 2024-01-01..2026-07-20",
+ "pass": "VERIFY CI > 0; MINE point > 0; > 0 in >= 2 of 3 VERIFY years",
+ "descriptive": "FLY share on ZRT fires vs on all bars; the same FLY contrast on every Edge family with >= 2,000 VERIFY fires; by FLY type; price bands",
+ "expectation": "near 0 — FLY is on ~20 % of all bars; the layer-independence law (CROSS_STAR, co-occurrence map) says coincidence is not confirmation",
+ "k": 2
+}
