@@ -1,0 +1,30 @@
+{
+ "name": "QUALITY_BOOK_V1",
+ "sealed": "2026-10-25",
+ "type": "RETROSPECTIVE on EXPLORED data (the configuration was FOUND descriptively in UNIVERSE_DRAG_V1 on the same 2021-26 window); a PASS only licenses a forward paper book, never a live claim",
+ "question": "Does the 'quality book' — Brain live setups, pullback entry, Book exit (15 % stop), 10 equal-weight slots, candidates restricted to SIZE (dollar-volume top tercile) AND RS-intact at the fire bar — beat (Q1) random entries put through the identical pipeline in the identical field, (Q2) SPY, (Q3) the live Brain pipeline?",
+ "user_decision": "user 2026-10-25: 'ki, ორივე გააკეთე' (sealed test first, then a forward paper book if it passes)",
+ "reuse": "research_out/universe_drag_v1 (filters, C2 random stream, S3/S6 live-like pipelines, 50 paired runs = tie seeds 20261026..35 x offsets 0,5,10,15,20) and research_out/brain_account_waterfall_v1 / exit_compare_v1 engines",
+
+ "window": "fire dates and the account calendar from 2022-02-25 (first date the RS filter is defined; removes the RS warm-up confound found in UNIVERSE_DRAG_V1) through the end of the trade set",
+ "arms": {
+  "Q": "signals: Brain live setups, filter SIZE AND RS at D, pullback entry (fill at/below the structural stop = no trade), Book exit B, 10 equal-weight slots (X3 / S3 engine), core first then seeded tie-break",
+  "R": "random control: the C2 random stream (every-40th liquid bar, seeded) with the SAME filter and the SAME pipeline",
+  "U": "the same pipeline without the filter (S3)",
+  "L": "the live pipeline (S6 live-like: pullback, structural stop, Brain sizing + envelope, budget-shrinking throttle), unfiltered",
+  "SPY": "buy-and-hold over the same calendar (price only)"
+ },
+ "tests": {
+  "family": "k = 3",
+  "Q1_signals_vs_random_same_field": "Sharpe(Q) > Sharpe(R) in >= 40 of 50 paired runs",
+  "Q2_vs_SPY": "Sharpe(Q) > Sharpe(SPY) in >= 40 of 50 runs",
+  "Q3_vs_live": "Sharpe(Q) > Sharpe(L) in >= 40 of 50 paired runs AND median paired maxDD change not worse than -5 pp"
+ },
+ "descriptive": ["medians of CAGR / Sharpe / maxDD / 2022..2026 per arm", "Q vs U (does the filter help with the Book exit)", "trades and mean gross per arm", "per-year paired win counts for Q1"],
+ "verdict": {
+  "PAPER_BOOK": "Q1 and Q3 pass -> start a third paper book (📙 QUALITY) next to STRICT and FULL, same days, forward; nothing changes in STRICT",
+  "FIELD_ONLY": "Q3 passes but Q1 fails -> the gain is the field; the next question is the index, not signals",
+  "NULL": "Q3 fails"
+ },
+ "stop_rules": ["spec sealed before any number", "no other filters, exits, slot counts or windows", "Q2 is informational for the decision, not a gate"]
+}
