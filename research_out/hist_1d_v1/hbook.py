@@ -44,8 +44,17 @@ class HBook:
         self.o, self.h, self.l, self.c = (B[x].to_numpy(float) for x in ("open", "high", "low", "close"))
         self.atrp = B.atr_14.to_numpy(float) / self.c; self.rsi = B.rsi_14.to_numpy(float)
         recon = np.isin(D, [str(x) for x in russell_recon_days(2003, 2021)])
+        # DATA QUALITY (2026-10-26, EDGE_HIST_V1 amendment A1): single bad prints in the grouped-daily store (e.g. ASEI
+        # 2007-08-09 open $0.01 at a $62 stock → a +356,184 % "trade"). A bar is a bad print when open < 0.5 x
+        # min(prev close, close) or open > 2 x max(…), or low < 0.5 x min(…), or high > 2 x max(…) (1,069 of 25 M bars).
+        # Any event whose bars t .. t+61 contain one is not eligible — controls included.
+        same = np.r_[False, tk[1:] == tk[:-1]]; pc = np.r_[np.nan, self.c[:-1]]; pc[~same] = np.nan
+        lo_ref = np.fmin(pc, self.c); hi_ref = np.fmax(pc, self.c)
+        bad = same & ((self.o < 0.5 * lo_ref) | (self.o > 2 * hi_ref) | (self.l < 0.5 * lo_ref) | (self.h > 2 * hi_ref))
+        cs = np.r_[0, np.cumsum(bad)]; j1 = np.minimum(np.arange(n) + 62, self.ends_of)
+        self.bad_window = (cs[j1] - cs[np.arange(n)]) > 0; self.n_bad = int(bad.sum())
         self.liq = (self.c >= 8) & (self.c * B.avg_vol_20d.to_numpy(float) >= 3e6) & np.isfinite(self.atrp)
-        self.ok = self.liq & (D >= first) & (D <= last) & (np.arange(n) + 61 < self.ends_of) & ~recon
+        self.ok = self.liq & (D >= first) & (D <= last) & (np.arange(n) + 61 < self.ends_of) & ~recon & ~self.bad_window
         self.band = np.where(self.c >= 89, 2, np.where(self.c >= 21, 1, 0))
         ctrl = np.concatenate([np.arange(s + self.rng.integers(40), e, 40) for s, e in zip(starts, ends)]); self.ctrl = ctrl[self.ok[ctrl]]
         self.qs = np.quantile(self.atrp[self.ctrl], [0.2, 0.4, 0.6, 0.8])
