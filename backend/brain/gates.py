@@ -284,6 +284,19 @@ def _wk_repeat(st):
     return False, 1.0, "setup not already on last week's weekly bar"
 
 
+def _pinned(st):
+    # 📌 PINNED (2026-10-25). The USER chose to veto NOW instead of after the forward read: "mikruloba vetoshi exlave
+    # shevitanot, iyos forward testi chawerili tu sawinaagmdego gvichvena mere movxsnit".
+    # Evidence: PINNED_NOTE_V1, descriptive and post hoc — Edge fires on pinned bars (0.5 % of fires) lost −3.8 pp (MINE)
+    # and −3.5 pp [−4.3, −2.7] (VERIFY) vs about +0.3 elsewhere. Typical names: deal-pending GTLS, K, EA, DBRG, TXNM; also
+    # SPACs and preferreds. The structural reason: the upside is capped at the deal price.
+    # Forward check: PINNED_FWD_V1 (seal d96b5424d7068094), read >= 2027-10-01. If it does NOT confirm, REMOVE this gate.
+    if st["pinned"]:
+        return True, 0.0, ("⛔ 📌 PINNED — the last 20 closes span ≤ 3 % and ATR ≤ 1.5 %: a stock stuck to one price "
+                           "(pending deal / SPAC / preferred); Edge fires here lost −3.5 pp (PINNED_NOTE_V1, forward PINNED_FWD_V1)")
+    return False, 1.0, "not pinned"
+
+
 GATES: list[Gate] = [
     Gate("gate_season_decmar", "🗓️ Dec-Mar season suppressor", ("month",), _season),
     Gate("gate_sub200", "⛔ Sub-200 bear-rally", ("close", "e200", "e9", "e20", "e50"), _sub200),
@@ -304,6 +317,7 @@ GATES: list[Gate] = [
     Gate("gate_evidence", "⚖️ Evidence veto (≤ 1 axis)", ("ev_n",), _evidence),
     Gate("gate_wk_evidence", "🗓 Previous-week ⚖️W ≥ 5 booster", ("evw_prev",), _wk_evidence),
     Gate("gate_wk_repeat", "🗓 Already fired on last week's weekly bar", ("wk_repeat",), _wk_repeat),
+    Gate("gate_pinned", "📌 Pinned-stock veto", ("pinned",), _pinned),
 ]
 
 # Setups whose own definition REQUIRES range expansion — the compression gate measured

@@ -142,6 +142,15 @@ def _bar_states(tickers: list[str]) -> dict:
                 v = g[col].iloc[-1]
                 if v == v:                       # not NaN
                     st[key] = bool(v)
+        # 📌 PINNED (2026-10-25, user "mikruloba vetoshi exlave shevitanot"): last 20 closes span <= 3 % and ATR14 <= 1.5 %
+        # of the close — a stock stuck to a deal price. Same definition as run_speed.pinned / the Superchart 📌 chip.
+        try:
+            if len(c) >= 20 and "atr_14" in g.columns:
+                last20 = c.iloc[-20:]; cl = float(c.iloc[-1]); at = float(g["atr_14"].iloc[-1])
+                if cl > 0 and at == at:
+                    st["pinned"] = bool((float(last20.max()) - float(last20.min())) / cl <= 0.03 and at / cl <= 0.015)
+        except Exception:
+            pass
         # Hurst, variance-ratio over the trailing 60 bars
         try:
             lp = np.log(c.replace(0, np.nan))
