@@ -2450,8 +2450,13 @@ def refresh_ob_days():
         recent = []; days = []
         for i in range(n):
             recent = [(hh, ll, a + 1) for (hh, ll, a) in recent if a + 1 <= W]
-            if ob[i]:
-                recent.append((max(o[i], cl[i]), min(o[i], cl[i]), 0))
+            # CAUSAL (2026-10-26, OB_LOOKAHEAD_V1): an OB at j is DEFINED by close[j+3], so it may join the
+            # 'recent' list only at i = j+3 (age 3). The old code appended it at j itself → the OB bar and the two
+            # bars after it were flagged with future information (57 % of all OB days; QZ-Capit🧱OB VERIFY
+            # +3.89 → −1.19 causal, RTB-Base🧱OB +2.55 → −5.06). Live last-bar flags are unchanged.
+            if i >= 3 and ob[i - 3]:
+                j = i - 3
+                recent.append((max(o[j], cl[j]), min(o[j], cl[j]), 3))
             for (hh, ll, a) in recent:
                 if lo[i] <= hh and cl[i] >= ll:
                     days.append(ds[i]); break
