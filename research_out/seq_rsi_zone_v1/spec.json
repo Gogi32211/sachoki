@@ -1,0 +1,33 @@
+{
+ "name": "SEQ_RSI_ZONE_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('rsi zonebad unda davyot … ertnairi seqvensebi zemotac da qvemotac sxvadasxva shedegs gvazlevdnen, magitomac gadis yvelaferi 0-shi'; plan approved 'ki'): does a sequence's effect flip with the RSI zone (cancelling when pooled), and do zone-conditioned sequences replicate out of sample?",
+ "zones": {"Z0": "rsi_14 < 35", "Z1": "35 <= rsi_14 < 50", "Z2": "50 <= rsi_14 < 65", "Z3": "rsi_14 >= 65", "bar": "rsi_14 of the sequence's last bar t (known at its close; entry is open[t+1])"},
+ "outcome": {
+  "zadj": "Book.adj (common.py: entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus same date x band x ATR-quintile control) MINUS the mean Book.adj of ALL eligible bars in the same RSI zone and the same window (MINE or VERIFY) — so 'low RSI pays' is not credited to the sequence",
+  "zbar": "barrier_adj (+3 ATR before -3 ATR in 20 bars, stop-first, minus same-cell mean; as SEQ_TARGET_MINE_V1) minus its own zone x window mean"
+ },
+ "families": {
+  "TZ2": "TZ[t-1] > TZ[t]", "TZ3": "TZ[t-2] > TZ[t-1] > TZ[t]", "TZL2": "TZ+L[t-1] > TZ+L[t]",
+  "C2": "TZ+L X at some bar in t-4..t-1, then TZ+L Y at t",
+  "tokens": "TZ = t_sig else z_sig; L = l_sig; same ticker for all bars"
+ },
+ "events": "eligible bars (common.py Book.ok) carrying the key; repeat (same key, same ticker, within 5 bars) dropped — as SEQ_TARGET_MINE_V1 / SEQ_LONG_V1; pattern end bars on Book.liq",
+ "test_1_interaction_deciding": {
+  "units": "sequences (family, key) with n >= 150 and >= 50 days in BOTH Z0 and Z3 in MINE, and n >= 30 in both in VERIFY",
+  "statistic": "delta = mean zadj(Z0) - mean zadj(Z3) per sequence; Spearman rho(delta_MINE, delta_VERIFY)",
+  "null": "1000 permutations of delta_VERIFY across the units (seed 20261101)",
+  "rule": "PASS if rho >= 0.10 AND permutation p < 0.05 -> run test 2; otherwise INTERACTION_NULL and STOP (test 2 not run)"
+ },
+ "test_2_zone_cells": {
+  "cell": "(family, key, zone)",
+  "eligible": "n_MINE >= 200 and >= 80 days",
+  "score": "day-clustered t-stat of zadj in MINE",
+  "sets": "top / bottom 1 % of eligible cells pooled (at least 10)",
+  "deciding": "VERIFY mean zadj over the set's UNIQUE event bars vs 1000 random same-size sets of eligible cells (seed 20261101): top > p95 and > 0; bottom < p5 and < 0; else MINING_NULL for that side",
+  "per_cell": "VERIFY n >= 80, >= 40 days; mean zadj >= +1.0 (<= -1.0); one-sided bound alpha 0.05/m (5000 day-clustered draws) beyond 0; >= 2 of 2024/2025/2026 same sign; vs the same sequence in the OTHER zones (zadj): diff >= +0.5 (<= -0.5) with one-sided 95 % bound beyond 0; zbar same sign",
+  "outcome": "CANDIDATE -> forward seal before any Brain use; else NOT_CONFIRMED"
+ },
+ "descriptive": ["zone baselines per window", "rank IC MINE vs VERIFY of zone cells, per zone", "share of the top set per zone"],
+ "stop_rules": ["sealed before any number", "no other zone cut-points, families, thresholds", "VERIFY read once"]
+}
