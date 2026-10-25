@@ -1,0 +1,53 @@
+{
+ "seal": "6518be8e0afa4985",
+ "window": [
+  "2021-10-04",
+  "2023-12-31"
+ ],
+ "tests": {
+  "PEN_in_edge": {
+   "est": -0.172,
+   "lb": -0.734,
+   "n_chip_rows": 19240,
+   "n_setups": 32,
+   "years": {
+    "2022": -0.699,
+    "2023": 0.139
+   },
+   "pooled_raw_diff": 0.054,
+   "verdict": "NOT_CONFIRMED"
+  },
+  "PEN_8_21": {
+   "est": -0.182,
+   "lb": -1.301,
+   "n": 7151,
+   "years": {
+    "2022": -0.758,
+    "2023": 0.093
+   },
+   "verdict": "NOT_CONFIRMED"
+  },
+  "WVF_in_edge": {
+   "est": -0.369,
+   "lb": -0.902,
+   "n_chip_rows": 23137,
+   "n_setups": 31,
+   "years": {
+    "2022": -0.554,
+    "2023": -0.219
+   },
+   "pooled_raw_diff": -0.216,
+   "verdict": "NOT_CONFIRMED"
+  },
+  "WVF_8_21": {
+   "est": -0.045,
+   "lb": -1.278,
+   "n": 6599,
+   "years": {
+    "2022": 0.337,
+    "2023": -0.463
+   },
+   "verdict": "NOT_CONFIRMED"
+  }
+ }
+}
