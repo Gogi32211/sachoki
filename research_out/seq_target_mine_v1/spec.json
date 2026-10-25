@@ -1,0 +1,46 @@
+{
+ "name": "SEQ_TARGET_MINE_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('kargi seqvensebi cudisgan ver vansxvavebt … ar vicit ras vzomavt'; plan approved 'ki'): is there a 2-3 bar code sequence whose outcome — measured with a DEFINED target (Book.adj; ATR barrier) — beats random in MINE AND keeps doing so in VERIFY?",
+ "targets": {
+  "primary_book_adj": "common.py Book.adj: entry open[t+1]+15bp, 15 % stop, trail clip(12xATR%,15,60) %, 60 bars, minus the date x band x ATR-quintile control mean (pp)",
+  "secondary_barrier": "entry e = open[t+1]; up = e*(1+3*ATR%[t]), dn = e*(1-3*ATR%[t]); bars t+1..t+20; first touch decides (low<=dn checked before high>=up in the same bar = stop-first); label 100 if up first else 0 (none = 0); barrier_adj = label - mean label of ALL eligible bars in the same date x band x ATR-quintile cell (pp of probability)"
+ },
+ "universe": "common.py Book.ok (close >= 8, close*avg_vol_20d >= 3e6, finite ATR%, 61 bars of future, Russell recon days excluded), 2021-10-04..2026-07-20; MINE 2021-10-04..2023-12-31, VERIFY 2024-01-01..2026-07-20",
+ "tokens": {
+  "TZ": "t_sig if set else z_sig (every bar has exactly one)",
+  "L": "l_sig", "VOL": "vol_bucket", "GAP": "bar_gap_range", "BODY": "bar_body_wick", "SFX": "composite_full_suffix",
+  "lags": "previous bars of the SAME ticker (t-1, t-2); a sequence needs those bars to exist"
+ },
+ "families": {
+  "TZ2":      {"key": "TZ[t-1] > TZ[t]",                 "last_bar_control": "TZ[t]"},
+  "TZ3":      {"key": "TZ[t-2] > TZ[t-1] > TZ[t]",       "last_bar_control": "TZ[t]"},
+  "TZ2_VOL":  {"key": "TZ[t-1] > TZ[t] + VOL[t]",        "last_bar_control": "TZ[t] + VOL[t]"},
+  "TZ2_L":    {"key": "TZ[t-1] > TZ[t] + L[t]",          "last_bar_control": "TZ[t] + L[t]"},
+  "TZL2":     {"key": "TZ+L[t-1] > TZ+L[t]",             "last_bar_control": "TZ+L[t]"},
+  "TZ2_GAP":  {"key": "TZ[t-1] > TZ[t] + GAP[t]",        "last_bar_control": "TZ[t] + GAP[t]"},
+  "TZ2_BODY": {"key": "TZ[t-1] > TZ[t] + BODY[t]",       "last_bar_control": "TZ[t] + BODY[t]"},
+  "TZ2_SFX":  {"key": "TZ[t-1] > TZ[t] + SFX[t]",        "last_bar_control": "TZ[t] + SFX[t]"}
+ },
+ "events": "every eligible bar whose key equals the sequence; a repeat (same key on the same ticker within the previous 5 bars) is dropped",
+ "mining": {
+  "window": "MINE only",
+  "eligible_sequence": "n_MINE >= 300 events AND >= 100 distinct days",
+  "score": "day-clustered t-stat of Book.adj in MINE (day sums; se = sqrt(sum_d (s_d - mean*w_d)^2) / W)",
+  "top_set": "top 1 % of eligible sequences by score (pooled over families, at least 10)",
+  "bottom_set": "bottom 1 % (veto side), same rule"
+ },
+ "deciding_test": {
+  "statistic": "VERIFY mean Book.adj over the UNIQUE event bars of the set",
+  "placebo": "1000 draws of the same number of sequences at random from the eligible list (seed 20261029), same statistic",
+  "rule": "BUY side continues only if top-set statistic > placebo 95th percentile AND > 0; VETO side only if bottom-set statistic < placebo 5th percentile AND < 0; otherwise that side = MINING_NULL and no per-sequence candidates are reported"
+ },
+ "per_sequence_verdict": {
+  "m": "number of sequences in the sets that passed the deciding test",
+  "buy": "VERIFY n >= 100 and >= 50 days; mean >= +1.0; one-sided lower bound (alpha 0.05/m, 5000 day-clustered draws, seed 20261029) > 0; >= 2 of 2024/2025/2026 > 0; last-bar control: VERIFY diff (sequence events vs last-bar-control events NOT in the sequence) >= +0.5 with one-sided 95 % lower bound > 0; barrier_adj VERIFY mean > 0",
+  "veto": "mirror: mean <= -1.0, upper bound < 0, >= 2 of 3 years < 0, diff <= -0.5 with upper bound < 0, barrier_adj < 0",
+  "outcome": "SEQ_CANDIDATE -> forward seal (2026-10-26..2027-03-31, read >= 2027-10-01) before any Brain use; otherwise NOT_CONFIRMED"
+ },
+ "descriptive": ["per family: n eligible sequences, MINE/VERIFY rank IC of the score (Spearman of MINE t-stat vs VERIFY mean over eligible sequences)", "price bands for candidates", "barrier hit-rate raw and adj"],
+ "stop_rules": ["sealed before any number", "no other families, tokens, thresholds, horizons or barrier widths", "VERIFY is read once"]
+}
