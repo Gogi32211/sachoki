@@ -31,7 +31,8 @@ def _rm(*paths):
             pass
 
 
-def run_swap(universes: list[str], refetch_from: str | None = None) -> dict:
+def run_swap(universes: list[str], refetch_from: str | None = None, only_tickers: list | None = None,
+             warmup_bars: int | None = None) -> dict:
     t0 = time.time()
     live, staging = ANALYTICS_DB, _STAGING
     if not os.path.exists(live):
@@ -45,7 +46,8 @@ def run_swap(universes: list[str], refetch_from: str | None = None) -> dict:
     try:
         proc = subprocess.run(
             [sys.executable, "-m", "studio._delta_worker", json.dumps(universes),
-             refetch_from or ""],
+             refetch_from or "",
+             json.dumps({"only_tickers": list(only_tickers or []), "warmup_bars": warmup_bars}) if (only_tickers or warmup_bars) else ""],
             cwd=BACKEND_DIR, env=env, capture_output=True, text=True, timeout=_TIMEOUT)
     except subprocess.TimeoutExpired:
         _rm(staging, staging + ".wal")
@@ -86,5 +88,9 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--universes", default="sp500,nasdaq,russell2k")
+    ap.add_argument("--only", default="", help="comma tickers: one-time load of these names only")
+    ap.add_argument("--warmup", type=int, default=0, help="bars to fetch per ticker (full history for a new name)")
     a = ap.parse_args()
-    print(json.dumps(run_swap([u.strip() for u in a.universes.split(",") if u.strip()]), indent=2)[:1500])
+    only = [t.strip().upper() for t in a.only.split(",") if t.strip()] or None
+    print(json.dumps(run_swap([u.strip() for u in a.universes.split(",") if u.strip()], only_tickers=only,
+                              warmup_bars=a.warmup or None), indent=2)[:1500])

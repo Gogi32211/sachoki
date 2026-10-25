@@ -237,7 +237,9 @@ def incremental_delta_refresh(
             # Explicit subset (one-time divergent-ticker re-fetch). Restrict to
             # tickers that actually have bars in THIS universe — the canonical
             # scanner list may not include them (e.g. micro-caps like CYCU).
-            tickers = sorted(set(only_tickers) & set(ticker_last.keys()))
+            # 2026-10-25: also allow tickers that are in this universe's canonical list but have NO bars yet (a one-time
+            # full-history load of a newly added name, e.g. NVO via scanner.EXTRA_TICKERS).
+            tickers = sorted(set(only_tickers) & (set(ticker_last.keys()) | set(_get_universe_tickers(universe))))
         else:
             tickers = _get_universe_tickers(universe)
         if not tickers:

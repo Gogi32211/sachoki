@@ -39,7 +39,16 @@ def main():
     from studio.db import ensure_schema, get_conn
     from studio.incremental_delta import incremental_delta_refresh
     ensure_schema()
-    res = incremental_delta_refresh(universes=universes, refetch_from=refetch_from)
+    # optional argv[3]: JSON {"only_tickers": [...], "warmup_bars": N} — a one-time full-history load of new names
+    opts = json.loads(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else {}
+    kw = {}
+    if opts.get("only_tickers"):
+        kw["only_tickers"] = set(opts["only_tickers"])
+    if opts.get("warmup_bars"):
+        kw["warmup_bars"] = int(opts["warmup_bars"])
+    if kw:
+        print(f"[delta_worker] subset load {kw}", flush=True)
+    res = incremental_delta_refresh(universes=universes, refetch_from=refetch_from, **kw)
     try:
         from studio.backfill_fwd import backfill_forward_returns
         res["forward_backfill"] = backfill_forward_returns()

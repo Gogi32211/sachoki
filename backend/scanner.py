@@ -376,7 +376,19 @@ def _cached_massive_tickers(cache_key: str, fetcher, fallback, limit: int) -> li
     return fallback()
 
 
+# Explicit extras the canonical fetches miss (2026-10-25, user "NVO universshi damamate"): the all-US fetch takes only
+# type=CS, so ADRs such as NVO (Novo Nordisk, type ADRC) never entered. They ride the russell2k bucket (the all-US list).
+EXTRA_TICKERS = {"russell2k": ["NVO"]}
+
+
 def get_universe_tickers(universe: str = "sp500", limit: int = 10_000) -> list[str]:
+    """Return ticker list for the given universe key (+ EXTRA_TICKERS)."""
+    base = _get_universe_tickers_base(universe, limit)
+    extra = [t for t in EXTRA_TICKERS.get(universe, []) if t not in base]
+    return base + extra
+
+
+def _get_universe_tickers_base(universe: str = "sp500", limit: int = 10_000) -> list[str]:
     """Return ticker list for the given universe key."""
     # 'index' = the fixed ETF set (2026-07-21). MUST be handled before the config
     # lookup — the silent sp500 fallback below once inserted 600 sp500 tickers

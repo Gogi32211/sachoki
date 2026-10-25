@@ -42,7 +42,9 @@ def fill_ub(conn, since: str | None = None, log_fn=print) -> dict:
     out = pd.DataFrame({"ticker": df.ticker, "d": df.d, "u_sig": u, "dn_sig": dn, "u_n": nu, "dn_n": nd,
                         "ub_early": early})
     if since:
-        out = out[out.d >= pd.Timestamp(since).date()]
+        # 2026-10-25: `d` arrives as datetime64 under the current pandas — comparing it to a python date raised
+        # "Invalid comparison between dtype=datetime64[us] and date" and the nightly U/DN repair silently skipped.
+        out = out[pd.to_datetime(out.d) >= pd.Timestamp(since)]
     conn.register("ub_tmp", out)
     conn.execute("""UPDATE bars SET u_sig = ub_tmp.u_sig, dn_sig = ub_tmp.dn_sig,
                     u_n = ub_tmp.u_n, dn_n = ub_tmp.dn_n, ub_early = ub_tmp.ub_early FROM ub_tmp
