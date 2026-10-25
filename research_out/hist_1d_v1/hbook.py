@@ -1,0 +1,63 @@
+"""HBook — the research Book (research_out/udn_confirm_v1/common.py) on the 20-year hist frame (bars_hist.parquet).
+Same exit (trail_many: entry open[t+1]+15bp, 15 % stop, trail clip(12 x ATR%, 15, 60) %, 60 bars), same liquidity
+(close >= 8, close x avg_vol_20d >= 3e6, finite ATR%), 61 bars of future, Russell recon days excluded, same control
+(random-phase every-40th eligible bar per series; cell = date x band x ATR quintile). Plus ret_fixed() = the legacy
+fixed-trail exit for exit comparisons."""
+import os, sys
+import numpy as np, pandas as pd
+from numba import njit
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "udn_confirm_v1"))
+from common import trail_many, S_                                   # noqa: E402
+from qlib_lab.combo_lab.search_v2 import russell_recon_days          # noqa: E402
+
+HIST = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist.parquet"
+
+
+@njit(cache=False)
+def trail_fixed(o, h, l, c, idx, ends_of, tr):
+    out = np.full(len(idx), np.nan)
+    for k in range(len(idx)):
+        b = idx[k]; jend = ends_of[b]
+        if b + 1 >= jend: continue
+        e = o[b + 1] * (1 + S_)
+        if not (e > 0): continue
+        pk = e; hd = e * 0.85; end = min(b + 61, jend); r = np.nan
+        for q in range(b + 1, end):
+            if q > b + 1 and o[q] <= hd: r = o[q] / e - 1 - S_; break
+            if l[q] <= hd: r = -0.15 - S_; break
+            pk = max(pk, h[q]); ts = pk * (1 - tr)
+            if q > b + 1 and o[q] <= ts: r = o[q] / e - 1 - S_; break
+            if l[q] <= ts: r = ts / e - 1 - S_; break
+        if r != r: r = c[end - 1] / e - 1 - S_
+        out[k] = r
+    return out
+
+
+class HBook:
+    def __init__(self, seed, first="2003-09-01", last="2021-12-31", cols=()):
+        self.rng = np.random.default_rng(seed)
+        B = pd.read_parquet(HIST, columns=["ticker", "sym", "d", "open", "high", "low", "close", "volume", "atr_14", "rsi_14", "avg_vol_20d", *cols])
+        B = B.sort_values(["ticker", "d"]).reset_index(drop=True); self.B = B
+        n = self.n = len(B); tk = self.tk = B.ticker.to_numpy(); D = self.D = B.d.to_numpy()
+        starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; ends = np.r_[starts[1:], n]; self.starts = starts
+        self.ends_of = np.repeat(ends, ends - starts).astype(np.int64)
+        self.o, self.h, self.l, self.c = (B[x].to_numpy(float) for x in ("open", "high", "low", "close"))
+        self.atrp = B.atr_14.to_numpy(float) / self.c; self.rsi = B.rsi_14.to_numpy(float)
+        recon = np.isin(D, [str(x) for x in russell_recon_days(2003, 2021)])
+        self.liq = (self.c >= 8) & (self.c * B.avg_vol_20d.to_numpy(float) >= 3e6) & np.isfinite(self.atrp)
+        self.ok = self.liq & (D >= first) & (D <= last) & (np.arange(n) + 61 < self.ends_of) & ~recon
+        self.band = np.where(self.c >= 89, 2, np.where(self.c >= 21, 1, 0))
+        ctrl = np.concatenate([np.arange(s + self.rng.integers(40), e, 40) for s, e in zip(starts, ends)]); self.ctrl = ctrl[self.ok[ctrl]]
+        self.qs = np.quantile(self.atrp[self.ctrl], [0.2, 0.4, 0.6, 0.8])
+        C = pd.DataFrame({"d": D[self.ctrl], "b": self.band[self.ctrl], "q": self.aq(self.ctrl), "r": self.ret(self.ctrl)}).dropna()
+        self.cm = C.groupby(["d", "b", "q"]).r.mean()
+
+    def aq(self, ix): return np.searchsorted(self.qs, self.atrp[ix])
+
+    def ret(self, ix): return trail_many(self.o, self.h, self.l, self.c, self.atrp, np.asarray(ix, np.int64), self.ends_of) * 100
+
+    def ret_fixed(self, ix, tr=0.25): return trail_fixed(self.o, self.h, self.l, self.c, np.asarray(ix, np.int64), self.ends_of, tr) * 100
+
+    def adj(self, ix):
+        ix = np.asarray(ix, np.int64)
+        return self.ret(ix) - self.cm.reindex(pd.MultiIndex.from_arrays([self.D[ix], self.band[ix], self.aq(ix)])).to_numpy()

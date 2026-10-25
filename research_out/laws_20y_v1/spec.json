@@ -1,0 +1,38 @@
+{
+ "name": "LAWS_20Y_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('jer a gavaketot da mere b'): do four of our price/volume laws, all found on 2021-26 data, hold on the 18 NEW years 2004-2021 (incl. 2008, 2011, 2015-16, 2018, 2020)?",
+ "data": "hist frame research_out/hist_1d_v1 (bars_hist.parquet, 2003-09..2021-12, CS + ADRC + name-classified delisted, symbol reuse split); engine research_out/hist_1d_v1/hbook.py (identical Book exit / liquidity / control to common.py; seed 20261108)",
+ "window": "event days 2004-01-02 .. 2021-09-30; years 2004..2021 (18; 2021 partial)",
+ "laws": {
+  "L1_SEASON": {
+   "source": "project_season_gate: Dec-Mar BAD, Apr-Jun + Sep-Nov GOOD, universe-wide",
+   "population": "all eligible bars; outcome RAW Book.ret (not control-adjusted, because the control is same-date and would remove the season)",
+   "stat": "per year: mean ret entered in GOOD months (4,5,6,9,10,11) minus mean ret entered in BAD months (12,1,2,3); pooled = mean of yearly diffs",
+   "pass": "pooled >= +1.0 pp AND yearly diff > 0 in >= 12 of 18 years",
+   "descriptive": "same on the RSI<35 subset (dip-buy proxy); month-by-month means"
+  },
+  "L2_PRICE_ZONE": {
+   "source": "project_fib_price_zones: $21-89 quality, $8-21 dead zone",
+   "population": "all eligible bars; outcome RAW Book.ret",
+   "stat": "cells date x ATR quintile: mean ret band $21-89 minus band $8-21, weighted by min(n) of the two bands; pooled and per year",
+   "pass": "pooled >= +0.5 pp AND > 0 in >= 12 of 18 years AND stop-out share (ret <= -15 %) of $8-21 > that of $21-89",
+   "descriptive": "win %, median, stop-out share per band incl. $89+"
+  },
+  "L3_ATR_EXIT": {
+   "source": "project_atr_exit_law: trail clip(12 x ATR%, 15, 60) beats fixed trail 25 %",
+   "population": "eligible bars with RSI14 < 35 (reversal proxy — the setups are not on this frame yet); also all eligible bars descriptive",
+   "stat": "paired per trade: ret(ATRx12) - ret(fixed 25 %), same entry; pooled and per year",
+   "pass": "pooled >= +0.3 pp AND > 0 in >= 12 of 18 years"
+  },
+  "L4_DIP_VS_STRENGTH": {
+   "source": "REGIME_TIMING_V1/V2",
+   "descriptive": "F(d) = mean Book.adj RSI<35 minus RSI>=65 per day (>= 20 each side); F by year 2004..2021",
+   "test": "I1 SPY<EMA200 → DIP on window 2004-01-02 .. 2016-10-31 (independent of V1 and V2); T = mean s*F; PASS = T >= +1.0 AND one-sided 95 % circular block bootstrap (60-day blocks, 5000 draws) lower bound > 0 AND separation F_in_DIP - F_in_MOM >= +1.0",
+   "spy": "SPY closes from the raw grouped-daily store (SPY is an ETF, not in the stock frame)"
+  },
+  "k": 4
+ },
+ "consequence": "each law: PASS → the law is confirmed on 20 years (document; no Brain change needed — they are already used); FAIL → the law is a 2021-26 regime artefact: the user decides whether the Brain/board uses of it (season banner, price-band filters, ATR exit) are revisited",
+ "stop_rules": ["sealed before any outcome on the 2004-2021 frame", "no other months, bands, trails, windows", "read once"]
+}
