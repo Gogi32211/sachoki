@@ -1,0 +1,19 @@
+{
+ "name": "REGIME_TIMING_V2",
+ "sealed": "2026-10-25",
+ "question": "User (Developer plan for 10-year history, 'daiwye'): REGIME_TIMING_V1 found I1 (SPY < EMA200 → buy dips, else buy strength) right in both 2021-26 windows but untestable (≈ 1 bear regime). Does it hold on the INDEPENDENT 2017-2021 history, which contains the 2018-Q4 and 2020 bear episodes?",
+ "data": "research_out/hist_1d_v1/build.py → /Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist.parquet (Massive grouped daily, split-adjusted, CS + ADRC incl. delisted, 2016-10-27..2021-12-31; ATR14 / RSI14 / avg_vol_20d with the studio/enricher.py formulas)",
+ "data_contract_first": "before any outcome: compare close / rsi_14 / atr_14 of the hist frame with studio_analytics.duckdb on the overlap 2021-07-01..2021-12-31 for tickers in both; report median abs differences; a material mismatch (median |close diff| > 0.5 % or median |rsi diff| > 2 after warm-up) stops the study",
+ "book": "same Book exit as research_out/udn_confirm_v1/common.py (trail_many: entry open[t+1]+15bp, 15 % stop, trail clip(12 x ATR%, 15, 60) %, 60 bars), same liquidity (close >= 8, close x avg_vol_20d >= 3e6, finite ATR%), 61 bars of future, Russell recon days excluded (common russell_recon_days), control = random-phase every-40th eligible bar per ticker (seed 20261107), cell = date x price band (8-21 / 21-89 / 89+) x ATR-quintile",
+ "window_OLD": "event days 2017-04-03 .. 2021-09-30 (SPY EMA200 warm-up 120 bars before)",
+ "factor": "F(d) = mean Book.adj RSI14 < 35 minus RSI14 >= 65 on day d, >= 20 bars each side (identical to V1)",
+ "primary": {
+  "I1": "SPY close < EMA200(SPY, span 200, adjust False, min 120) on d → DIP, else MOMENTUM; SPY from the same hist frame",
+  "statistic": "T = mean s(d) * F(d)",
+  "pass": "T >= +1.0 pp AND one-sided 95 % lower bound (circular block bootstrap, 60-day blocks, 5000 draws, seed 20261107) > 0 AND the state SEPARATES within the window: F_in_DIP - F_in_MOM >= +1.0 pp (V1's caveat: a rule that is right only because one state dominates the window does not count)",
+  "k": 1
+ },
+ "descriptive": ["I2 VIXY > SMA50 and I3 factor momentum with V1 rules (no verdict)", "F mean and RSI-zone main effect in OLD", "T by year 2017..2021", "number of DIP days and of distinct DIP episodes (runs >= 5 days)"],
+ "consequence": "PASS → combined with V1 (2 independent histories) the user may decide a forward seal for a Brain regime multiplier (dip-buy setups in DIP regime, momentum otherwise); FAIL → closed",
+ "stop_rules": ["sealed before any outcome on the hist frame", "no other indicators, thresholds, windows", "read once"]
+}
