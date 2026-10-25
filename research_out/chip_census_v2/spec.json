@@ -1,0 +1,27 @@
+{
+ "name": "CHIP_CENSUS_V2",
+ "sealed": "2026-10-25",
+ "question": "User ('ki' to: 'WVF da PEN cenzusshi ar shevida — gavuketo igive daluquli testi?'): do the two 523-row chips left out of CHIP_CENSUS_V1 — WVF (pb_wvf_confirm) and PEN (pb_macro_penalty) — taken as an EVENT, pay (buy candidate) or hurt (veto candidate) under the book exit vs the ATR-matched control?",
+ "user_decision": "user 2026-10-25 'ki'; protocol identical to CHIP_CENSUS_V1 (6b40da66c2da97b0), only the chip list and k change",
+ "chips": {
+  "beta_zone": [], "rtb_phase": [], "profile_category": [], "wyc_phase": [], "swing_confirmed": [],
+  "flags": ["pb_wvf_confirm", "pb_macro_penalty"],
+  "definitions": {
+   "pb_wvf_confirm": "WVF: bar_line5 contains the 'VX' (Williams VIX-Fix spike) token — computed from data up to the bar",
+   "pb_macro_penalty": "PEN: EMA20 below its value 10 bars ago AND close < EMA50 x 0.97 — computed from data up to the bar"
+  },
+  "k": 2
+ },
+ "lookahead_rules": {"others": "DB columns as stored (computed from data up to the bar)"},
+ "event": "ONSET: the chip is present on bar i and was not present on bar i-1 (same ticker)",
+ "universe": "research_out/udn_confirm_v1/common.py Book.ok (close >= 8, close*avg_vol_20d >= 3e6, finite ATR%, 61 bars of future, Russell recon days excluded), 2021-10-04 .. 2026-07-20",
+ "outcome": "Book.adj (entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus the date x band x ATR-quintile control mean)",
+ "tests": {
+  "family": "k = 2, one-sided per direction, alpha 0.05/2 -> bound = 2.5th (buy: lower) / 97.5th (veto: upper) percentile of 5000 day-clustered draws (seed 20261026)",
+  "buy_candidate": "VERIFY (2024-01-01..2026-07-20) mean >= +1.0 pp AND lower bound > 0 AND MINE (2021-10-04..2023-12-31) mean > 0 AND >= 2 of 2024/2025/2026 positive AND n_VERIFY >= 300",
+  "veto_candidate": "VERIFY mean <= -1.0 pp AND upper bound < 0 AND MINE mean < 0 AND >= 2 of 2024/2025/2026 negative AND n_VERIFY >= 300"
+ },
+ "descriptive": ["inside Edge-board fires: fires with the chip's onset on the same day vs fires without (VERIFY difference)", "price bands", "n per window"],
+ "verdict": {"per chip": "BUY_CANDIDATE / VETO_CANDIDATE / NEUTRAL", "consequence": "candidates go to a forward seal or to the user for a Brain decision; nothing changes in the Brain or the Superchart from this run"},
+ "stop_rules": ["sealed before any number", "no other chips, onset definitions or thresholds in the verdict"]
+}
