@@ -1,0 +1,16 @@
+{
+ "name": "PINNED_FWD_V1",
+ "sealed": "2026-10-25",
+ "type": "FORWARD — prospective; the 'pinned' proxy was defined AFTER seeing deal-pending tickers (PINNED_NOTE_V1), so only unseen data can confirm it",
+ "question": "User ('forward bechedi mikruli aqciebis filtristvis yvela Edge signalze — gaakete'): is an Edge-board fire on a PINNED bar (a deal-pending / dead stock) a losing trade under the Book exit, on future data — i.e. a candidate Brain veto?",
+ "seen_in_sample": "PINNED_NOTE_V1: all Edge fires on pinned bars (0.5 % of fires) MINE −3.8 [−7.5, +0.0] n 789, VERIFY −3.5 [−4.3, −2.7] n 2,274; not pinned +0.35 / +0.29",
+ "pinned": "known at the close of the fire bar t: (max - min of the last 20 closes incl. t) / close_t <= 0.03 AND ATR14 / close_t <= 0.015 (frozen_common Book frame, deduped DB bars)",
+ "fires": "Edge-board fires rebuilt at read time from the live edge_replay frame by frozen_common.edge_fires() (cache in this folder), inside frozen_common.Book.ok, one per (ticker, date)",
+ "outcome": "frozen_common Book.adj (sha256[:16] ccad8aaa93cb4d5b): entry open[t+1]+15bp, 15 % stop, trail clip(12 x ATR%, 15, 60), 60 bars, minus the date x band x ATR-quintile control mean",
+ "window": {"events": "fire dates 2026-10-26 .. 2027-03-31", "read_not_before": "2027-10-01", "reads": "ONCE (READ_LEDGER); --census any time (counts only); --selftest on 2025-01-02..2025-06-30 (already seen)"},
+ "k": 1,
+ "test": "pinned fires: mean adj; day-clustered bootstrap (2000 draws, seed 20261028), one-sided UPPER bound = 95th percentile",
+ "pass": "upper bound < 0 AND mean <= -1.0 pp AND n >= 150 pinned fires; n < 150 -> THIN, no verdict, one pre-registered extension read >= 2028-04-01 over fires 2026-10-26 .. 2027-09-30",
+ "descriptive": ["not-pinned fires mean (the reference)", "pinned share", "pinned by setup", "the pinned tickers (deal check by hand)"],
+ "builds": "nothing before the read. PASS -> the user decides on a Brain veto 'no trade on a pinned bar' and a 📌 Superchart chip; FAIL -> closed"
+}
