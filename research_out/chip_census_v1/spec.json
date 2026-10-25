@@ -1,0 +1,33 @@
+{
+ "name": "CHIP_CENSUS_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('superchartshi tyuilad ar sheviyvandi'): does any individual chip of the β / rtb / Cat / 523 / WYCK rows, taken as an EVENT, pay (buy candidate) or hurt (veto candidate) under the book exit vs the ATR-matched control?",
+ "user_decision": "user 2026-10-25, plan approved 'ki'",
+ "chips": {
+  "beta_zone": ["ELITE", "OPTIMAL", "BUY", "WATCH", "BUILDING", "SHORT_WATCH"],
+  "rtb_phase": ["A", "B", "C", "D"],
+  "profile_category": ["SWEET_SPOT", "BUILDING", "WATCH"],
+  "wyc_phase": ["MARKUP", "MKDN", "ACC_TR", "DIST_TR", "SOS", "UTAD", "SPRING"],
+  "flags": ["ad_fresh", "ad_cluster", "prebreak_prime", "prebreak_ready", "prebreak_watch", "pb_pp_rtv",
+            "w2_spring", "w2_sos", "w2_lps", "w2_evr", "w2_jac", "wt_spring", "wt_sos", "wt_lps", "wt_evr"],
+  "swing_confirmed": ["HL", "LL", "HH", "LH"],
+  "excluded": "profile_category LATE and beta EXTENDED do not occur in the DB; wyc_sow is never set",
+  "k": 39
+ },
+ "lookahead_rules": {
+  "swing": "swing_type_3 is stamped on the Williams-pivot bar but exists only 3 bars later (audit 2026-10-11) -> the event is placed on bar i+3 (the confirmation bar), never on the pivot bar",
+  "wyckoff_v2": "w2_* / wt_* are stamped on the confirmation bar by wyckoff_v2_engine (pivotLen bars after the pivot) -> used as stored",
+  "others": "DB columns as stored (computed from data up to the bar)"
+ },
+ "event": "ONSET: the chip is present on bar i and was not present on bar i-1 (same ticker); swing: on i+3",
+ "universe": "research_out/udn_confirm_v1/common.py Book.ok (close >= 8, close*avg_vol_20d >= 3e6, finite ATR%, 61 bars of future, Russell recon days excluded), 2021-10-04 .. 2026-07-20",
+ "outcome": "Book.adj (entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus the date x band x ATR-quintile control mean)",
+ "tests": {
+  "family": "k = 39, one-sided per direction, alpha 0.05/39 -> bound = 0.128th (buy: lower) / 99.872nd (veto: upper) percentile of 5000 day-clustered draws (seed 20261025)",
+  "buy_candidate": "VERIFY (2024-01-01..2026-07-20) mean >= +1.0 pp AND lower bound > 0 AND MINE (2021-10-04..2023-12-31) mean > 0 AND >= 2 of 2024/2025/2026 positive AND n_VERIFY >= 300",
+  "veto_candidate": "VERIFY mean <= -1.0 pp AND upper bound < 0 AND MINE mean < 0 AND >= 2 of 2024/2025/2026 negative AND n_VERIFY >= 300"
+ },
+ "descriptive": ["inside Edge-board fires: fires with the chip's onset on the same day vs fires without (VERIFY difference)", "price bands", "n per window"],
+ "verdict": {"per chip": "BUY_CANDIDATE / VETO_CANDIDATE / NEUTRAL", "consequence": "candidates go to a forward seal or to the user for a Brain decision; nothing changes in the Brain or the Superchart from this run"},
+ "stop_rules": ["sealed before any number", "no other chips, onset definitions or thresholds in the verdict"]
+}
