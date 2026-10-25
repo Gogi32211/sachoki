@@ -1,0 +1,27 @@
+{
+ "name": "PEN_WVF_CONFIRM_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('gaakete da WVF zec igive gaakete'): the CHIP_CENSUS_V2 descriptive hints — PEN onset inside Edge fires +0.67 pp, PEN onset in $8-21 +1.06 pp (both seen on VERIFY 2024-26) — and the same two questions for WVF: do they hold on data where they were NOT seen?",
+ "hint_source": "CHIP_CENSUS_V2 (e0573e49676dc4d9) RESULT.json, VERIFY window only; the hints were generated there, so VERIFY cannot confirm them",
+ "contamination_note": "the pooled MINE onset means were already printed in CHIP_CENSUS_V2 (WVF +0.19, PEN +0.44); the within-Edge and per-band MINE numbers were never computed",
+ "window": "MINE 2021-10-04..2023-12-31 only (research_out/udn_confirm_v1/common.py MINE)",
+ "events": {
+  "PEN": "pb_macro_penalty onset (present on i, absent on i-1, same ticker) — identical to CHIP_CENSUS_V2",
+  "WVF": "pb_wvf_confirm onset — identical to CHIP_CENSUS_V2"
+ },
+ "universe": "common.py Book.ok; outcome Book.adj (entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus the date x band x ATR-quintile control mean)",
+ "tests": {
+  "T1_PEN_in_edge": "Edge-board fires (common.edge_fires, Book.ok, one row per bar) in MINE; codes exploded into setups; WITHIN-SETUP difference = sum over setups of n_chip(s) * (mean adj fires-with-chip-onset(s) - mean adj fires-without(s)) / sum n_chip(s), only setups with >= 10 chip fires and >= 10 non-chip fires",
+  "T2_WVF_in_edge": "same as T1 with WVF",
+  "T3_PEN_8_21": "PEN onset events with band == $8-21 (close < 21) in MINE: mean Book.adj vs 0",
+  "T4_WVF_8_21": "same as T3 with WVF",
+  "k": 4,
+  "bootstrap": "5000 day-clustered draws (days resampled with replacement, the whole statistic recomputed per draw), seed 20261027",
+  "pass": "estimate >= +0.5 pp AND one-sided lower bound at alpha 0.05/4 (1.25th percentile) > 0 AND 2022 and 2023 each > 0 (same statistic per year)"
+ },
+ "verdict": {
+  "CONFIRMED": "pass on MINE -> a forward seal with identical definitions on 2026-10-26..2027-03-31, read >= 2027-10-01; no Brain change before that read",
+  "NOT_CONFIRMED": "fail -> the VERIFY hint was noise / window-specific; closed"
+ },
+ "stop_rules": ["sealed before any number", "no other bands, setups, onset definitions or thresholds", "VERIFY numbers are not recomputed or reported as evidence"]
+}
