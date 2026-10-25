@@ -1,0 +1,1084 @@
+{
+ "seal": "d9104cd99e3866b9",
+ "n_eligible": 5686,
+ "set_size": 57,
+ "base_barrier_hit": 31.79,
+ "deciding": {
+  "top_V": -0.015,
+  "top_unique_bars": 53727,
+  "bottom_V": 0.052,
+  "bottom_unique_bars": 60710,
+  "placebo_p5": -0.15,
+  "placebo_p50": 0.04,
+  "placebo_p95": 0.234,
+  "buy_side": "MINING_NULL",
+  "veto_side": "MINING_NULL"
+ },
+ "rank_ic_all": 0.035,
+ "rank_ic_by_family": {
+  "TZ2": {
+   "n_seq": 273,
+   "rank_ic": 0.067
+  },
+  "TZ2_BODY": {
+   "n_seq": 832,
+   "rank_ic": 0.017
+  },
+  "TZ2_GAP": {
+   "n_seq": 575,
+   "rank_ic": 0.058
+  },
+  "TZ2_L": {
+   "n_seq": 581,
+   "rank_ic": 0.071
+  },
+  "TZ2_SFX": {
+   "n_seq": 769,
+   "rank_ic": 0.042
+  },
+  "TZ2_VOL": {
+   "n_seq": 719,
+   "rank_ic": 0.081
+  },
+  "TZ3": {
+   "n_seq": 1045,
+   "rank_ic": -0.012
+  },
+  "TZL2": {
+   "n_seq": 892,
+   "rank_ic": 0.011
+  }
+ },
+ "buy": [],
+ "veto": [],
+ "top_set_descriptive": [
+  {
+   "fam": "TZL2",
+   "label": "Z2GL46 > Z6L5",
+   "n_M": 793,
+   "mean_M": 3.554,
+   "t_M": 4.697,
+   "n_V": 752,
+   "mean_V": 0.174
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "Z6 > T5 L25",
+   "n_M": 501,
+   "mean_M": 3.933,
+   "t_M": 4.282,
+   "n_V": 600,
+   "mean_V": 0.845
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "Z11 > Z2G body=XF",
+   "n_M": 1280,
+   "mean_M": 3.303,
+   "t_M": 3.86,
+   "n_V": 1532,
+   "mean_V": 0.42
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "Z2G > Z11 sfx=EU",
+   "n_M": 625,
+   "mean_M": 2.728,
+   "t_M": 3.563,
+   "n_V": 874,
+   "mean_V": -0.485
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "Z11 > T3 L34",
+   "n_M": 357,
+   "mean_M": 3.633,
+   "t_M": 3.556,
+   "n_V": 476,
+   "mean_V": -0.421
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "Z11 > Z2G vol=L",
+   "n_M": 1934,
+   "mean_M": 2.331,
+   "t_M": 3.489,
+   "n_V": 2869,
+   "mean_V": -0.08
+  },
+  {
+   "fam": "TZ2",
+   "label": "T5 > Z4",
+   "n_M": 5210,
+   "mean_M": 1.403,
+   "t_M": 3.476,
+   "n_V": 6261,
+   "mean_V": 0.209
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "T1G > T6 sfx=EUR",
+   "n_M": 475,
+   "mean_M": 2.834,
+   "t_M": 3.336,
+   "n_V": 551,
+   "mean_V": 0.642
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z2G > T3 > Z9",
+   "n_M": 943,
+   "mean_M": 1.899,
+   "t_M": 3.301,
+   "n_V": 1004,
+   "mean_V": -1.045
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "Z2G > Z6 body=X",
+   "n_M": 1749,
+   "mean_M": 1.96,
+   "t_M": 3.286,
+   "n_V": 1857,
+   "mean_V": -0.385
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z5 > Z2G > Z2G",
+   "n_M": 2349,
+   "mean_M": 2.309,
+   "t_M": 3.268,
+   "n_V": 2552,
+   "mean_V": -1.313
+  },
+  {
+   "fam": "TZL2",
+   "label": "T1GL12 > Z1L46",
+   "n_M": 799,
+   "mean_M": 2.253,
+   "t_M": 3.233,
+   "n_V": 961,
+   "mean_V": 0.412
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T12 > T2G L12",
+   "n_M": 1119,
+   "mean_M": 1.678,
+   "t_M": 3.226,
+   "n_V": 1963,
+   "mean_V": 0.171
+  },
+  {
+   "fam": "TZ2",
+   "label": "Z11 > Z2G",
+   "n_M": 4168,
+   "mean_M": 2.0,
+   "t_M": 3.211,
+   "n_V": 5611,
+   "mean_V": -0.118
+  },
+  {
+   "fam": "TZL2",
+   "label": "Z2GL5 > Z11L12",
+   "n_M": 565,
+   "mean_M": 2.723,
+   "t_M": 3.2,
+   "n_V": 707,
+   "mean_V": 0.314
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "Z11 > Z2G body=MJ",
+   "n_M": 528,
+   "mean_M": 3.046,
+   "t_M": 3.164,
+   "n_V": 745,
+   "mean_V": -1.016
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "Z6 > T5 sfx=NDO",
+   "n_M": 690,
+   "mean_M": 2.44,
+   "t_M": 3.152,
+   "n_V": 805,
+   "mean_V": 1.01
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "Z2G > Z6 L5",
+   "n_M": 1274,
+   "mean_M": 2.323,
+   "t_M": 3.137,
+   "n_V": 1285,
+   "mean_V": 0.111
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "T3 > Z4 vol=N",
+   "n_M": 917,
+   "mean_M": 2.592,
+   "t_M": 3.105,
+   "n_V": 1196,
+   "mean_V": 0.858
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T5 > Z4 L25",
+   "n_M": 1517,
+   "mean_M": 1.719,
+   "t_M": 3.084,
+   "n_V": 1938,
+   "mean_V": -0.157
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "Z11 > Z2G sfx=ED",
+   "n_M": 2821,
+   "mean_M": 2.25,
+   "t_M": 3.047,
+   "n_V": 3567,
+   "mean_V": 0.096
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "Z3 > T3 vol=N",
+   "n_M": 840,
+   "mean_M": 1.899,
+   "t_M": 3.045,
+   "n_V": 1137,
+   "mean_V": -0.46
+  },
+  {
+   "fam": "TZL2",
+   "label": "Z5L34 > Z2GL5",
+   "n_M": 929,
+   "mean_M": 2.176,
+   "t_M": 3.019,
+   "n_V": 1115,
+   "mean_V": 1.186
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z5 > Z11 > Z2G",
+   "n_M": 467,
+   "mean_M": 2.781,
+   "t_M": 3.013,
+   "n_V": 699,
+   "mean_V": -0.752
+  },
+  {
+   "fam": "TZ3",
+   "label": "T6 > T2G > Z4",
+   "n_M": 542,
+   "mean_M": 2.326,
+   "t_M": 3.003,
+   "n_V": 639,
+   "mean_V": -0.126
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "T1G > Z1G sfx=ED",
+   "n_M": 1772,
+   "mean_M": 1.986,
+   "t_M": 3.0,
+   "n_V": 1776,
+   "mean_V": -0.229
+  },
+  {
+   "fam": "TZL2",
+   "label": "T3L34 > Z4L25",
+   "n_M": 508,
+   "mean_M": 2.559,
+   "t_M": 2.996,
+   "n_V": 589,
+   "mean_V": -0.845
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z3 > Z2G > Z11",
+   "n_M": 330,
+   "mean_M": 3.511,
+   "t_M": 2.969,
+   "n_V": 479,
+   "mean_V": -0.097
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "T1G > T6 gap=N",
+   "n_M": 1025,
+   "mean_M": 1.763,
+   "t_M": 2.963,
+   "n_V": 1196,
+   "mean_V": 0.696
+  },
+  {
+   "fam": "TZL2",
+   "label": "T5L25 > Z4L25",
+   "n_M": 371,
+   "mean_M": 2.679,
+   "t_M": 2.951,
+   "n_V": 530,
+   "mean_V": -1.341
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "T5 > Z4 body=XF",
+   "n_M": 2915,
+   "mean_M": 1.517,
+   "t_M": 2.94,
+   "n_V": 3424,
+   "mean_V": 0.504
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "T5 > Z4 sfx=NBO",
+   "n_M": 602,
+   "mean_M": 2.046,
+   "t_M": 2.936,
+   "n_V": 682,
+   "mean_V": -0.576
+  },
+  {
+   "fam": "TZ2",
+   "label": "T5 > Z1",
+   "n_M": 2237,
+   "mean_M": 1.221,
+   "t_M": 2.903,
+   "n_V": 2905,
+   "mean_V": 0.077
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "Z11 > T3 gap=N",
+   "n_M": 548,
+   "mean_M": 2.771,
+   "t_M": 2.895,
+   "n_V": 783,
+   "mean_V": -0.446
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "Z11 > Z2G gap=G2-N",
+   "n_M": 730,
+   "mean_M": 3.176,
+   "t_M": 2.894,
+   "n_V": 838,
+   "mean_V": 0.037
+  },
+  {
+   "fam": "TZ3",
+   "label": "T1G > T2 > Z3",
+   "n_M": 548,
+   "mean_M": 2.616,
+   "t_M": 2.892,
+   "n_V": 808,
+   "mean_V": 0.925
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z4 > T5 > Z4",
+   "n_M": 508,
+   "mean_M": 2.368,
+   "t_M": 2.885,
+   "n_V": 473,
+   "mean_V": -1.07
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T3 > Z5 L3",
+   "n_M": 729,
+   "mean_M": 2.127,
+   "t_M": 2.869,
+   "n_V": 870,
+   "mean_V": 0.654
+  },
+  {
+   "fam": "TZ2",
+   "label": "Z2G > Z6",
+   "n_M": 5538,
+   "mean_M": 1.287,
+   "t_M": 2.867,
+   "n_V": 6218,
+   "mean_V": -0.023
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "T5 > Z4 gap=N",
+   "n_M": 3465,
+   "mean_M": 1.274,
+   "t_M": 2.863,
+   "n_V": 4082,
+   "mean_V": -0.18
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "T5 > Z4 sfx=NDPO",
+   "n_M": 525,
+   "mean_M": 3.765,
+   "t_M": 2.861,
+   "n_V": 731,
+   "mean_V": -0.14
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z9 > Z11 > Z2G",
+   "n_M": 597,
+   "mean_M": 3.68,
+   "t_M": 2.855,
+   "n_V": 637,
+   "mean_V": 1.494
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T1G > Z1G L46",
+   "n_M": 1627,
+   "mean_M": 1.813,
+   "t_M": 2.833,
+   "n_V": 1750,
+   "mean_V": -0.206
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T3 > Z3 L25",
+   "n_M": 2655,
+   "mean_M": 1.551,
+   "t_M": 2.82,
+   "n_V": 3502,
+   "mean_V": 0.159
+  },
+  {
+   "fam": "TZL2",
+   "label": "T3L12 > Z5L3",
+   "n_M": 473,
+   "mean_M": 2.39,
+   "t_M": 2.814,
+   "n_V": 577,
+   "mean_V": 0.729
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T5 > Z3 L46",
+   "n_M": 718,
+   "mean_M": 1.768,
+   "t_M": 2.801,
+   "n_V": 828,
+   "mean_V": 1.33
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "Z11 > Z2G L5",
+   "n_M": 1522,
+   "mean_M": 1.982,
+   "t_M": 2.798,
+   "n_V": 1985,
+   "mean_V": -0.065
+  },
+  {
+   "fam": "TZL2",
+   "label": "Z11L12 > Z2GL46",
+   "n_M": 1311,
+   "mean_M": 2.365,
+   "t_M": 2.796,
+   "n_V": 1777,
+   "mean_V": 0.06
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z2G > Z6 > T5",
+   "n_M": 383,
+   "mean_M": 3.05,
+   "t_M": 2.789,
+   "n_V": 357,
+   "mean_V": 1.828
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "T2 > Z3 body=SF",
+   "n_M": 1916,
+   "mean_M": 1.419,
+   "t_M": 2.757,
+   "n_V": 2340,
+   "mean_V": 0.28
+  },
+  {
+   "fam": "TZ2",
+   "label": "T1G > Z1G",
+   "n_M": 2755,
+   "mean_M": 1.606,
+   "t_M": 2.75,
+   "n_V": 3144,
+   "mean_V": -0.192
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "Z5 > T5 body=MJ",
+   "n_M": 860,
+   "mean_M": 1.52,
+   "t_M": 2.743,
+   "n_V": 1053,
+   "mean_V": -0.599
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z9 > Z2G > T5",
+   "n_M": 607,
+   "mean_M": 2.045,
+   "t_M": 2.741,
+   "n_V": 879,
+   "mean_V": -0.101
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T5 > Z1G L25",
+   "n_M": 699,
+   "mean_M": 1.932,
+   "t_M": 2.736,
+   "n_V": 757,
+   "mean_V": 0.469
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "T1G > Z1G vol=N",
+   "n_M": 678,
+   "mean_M": 2.071,
+   "t_M": 2.722,
+   "n_V": 714,
+   "mean_V": -0.563
+  },
+  {
+   "fam": "TZ2",
+   "label": "Z6 > T5",
+   "n_M": 1769,
+   "mean_M": 1.438,
+   "t_M": 2.713,
+   "n_V": 2036,
+   "mean_V": 0.322
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T2 > T2G L34",
+   "n_M": 833,
+   "mean_M": 1.533,
+   "t_M": 2.703,
+   "n_V": 1272,
+   "mean_V": -1.223
+  }
+ ],
+ "bottom_set_descriptive": [
+  {
+   "fam": "TZ3",
+   "label": "Z2 > T1G > T2G",
+   "n_M": 777,
+   "mean_M": -1.495,
+   "t_M": -2.328,
+   "n_V": 1219,
+   "mean_V": 0.561
+  },
+  {
+   "fam": "TZL2",
+   "label": "T2GL12 > T6L34",
+   "n_M": 646,
+   "mean_M": -1.583,
+   "t_M": -2.334,
+   "n_V": 791,
+   "mean_V": 2.107
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "T2 > Z7 vol=L",
+   "n_M": 316,
+   "mean_M": -2.396,
+   "t_M": -2.357,
+   "n_V": 423,
+   "mean_V": -1.754
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "T3 > T11 vol=L",
+   "n_M": 403,
+   "mean_M": -2.359,
+   "t_M": -2.361,
+   "n_V": 591,
+   "mean_V": 1.791
+  },
+  {
+   "fam": "TZL2",
+   "label": "T9L34 > T2GL3",
+   "n_M": 1445,
+   "mean_M": -1.326,
+   "t_M": -2.4,
+   "n_V": 2122,
+   "mean_V": 0.907
+  },
+  {
+   "fam": "TZ3",
+   "label": "T3 > T2 > Z1",
+   "n_M": 619,
+   "mean_M": -1.778,
+   "t_M": -2.408,
+   "n_V": 717,
+   "mean_V": -1.016
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "Z1 > Z2 body=S",
+   "n_M": 1606,
+   "mean_M": -1.234,
+   "t_M": -2.416,
+   "n_V": 1688,
+   "mean_V": 0.378
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "T9 > T2G gap=G2-N",
+   "n_M": 2336,
+   "mean_M": -1.286,
+   "t_M": -2.417,
+   "n_V": 2753,
+   "mean_V": 1.015
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "T2 > T2 body=SBB",
+   "n_M": 382,
+   "mean_M": -2.444,
+   "t_M": -2.424,
+   "n_V": 541,
+   "mean_V": 1.991
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "Z2G > T4 gap=G1-N",
+   "n_M": 932,
+   "mean_M": -1.35,
+   "t_M": -2.426,
+   "n_V": 1088,
+   "mean_V": -1.392
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T1 > T2G L12",
+   "n_M": 5524,
+   "mean_M": -0.809,
+   "t_M": -2.454,
+   "n_V": 6980,
+   "mean_V": -0.001
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "Z1 > Z2 body=MJ",
+   "n_M": 579,
+   "mean_M": -1.999,
+   "t_M": -2.474,
+   "n_V": 785,
+   "mean_V": 2.486
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "T1 > T2G gap=N",
+   "n_M": 4758,
+   "mean_M": -0.823,
+   "t_M": -2.487,
+   "n_V": 6574,
+   "mean_V": -0.078
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T4 > T2 L34",
+   "n_M": 743,
+   "mean_M": -1.609,
+   "t_M": -2.492,
+   "n_V": 1097,
+   "mean_V": -1.153
+  },
+  {
+   "fam": "TZL2",
+   "label": "T1L12 > T2GL3",
+   "n_M": 3288,
+   "mean_M": -1.073,
+   "t_M": -2.513,
+   "n_V": 4235,
+   "mean_V": 0.03
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z7 > Z2G > Z2G",
+   "n_M": 345,
+   "mean_M": -2.587,
+   "t_M": -2.513,
+   "n_V": 400,
+   "mean_V": -1.639
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "Z2 > T1G L34",
+   "n_M": 307,
+   "mean_M": -2.694,
+   "t_M": -2.515,
+   "n_V": 454,
+   "mean_V": -3.886
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "T2G > T2G body=MBB",
+   "n_M": 806,
+   "mean_M": -1.77,
+   "t_M": -2.523,
+   "n_V": 977,
+   "mean_V": -0.162
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "T1G > Z5 vol=L",
+   "n_M": 1499,
+   "mean_M": -1.557,
+   "t_M": -2.532,
+   "n_V": 2296,
+   "mean_V": 0.013
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "T1G > T2G body=SF",
+   "n_M": 1192,
+   "mean_M": -1.223,
+   "t_M": -2.541,
+   "n_V": 1274,
+   "mean_V": 0.242
+  },
+  {
+   "fam": "TZ2",
+   "label": "T2G > Z12",
+   "n_M": 359,
+   "mean_M": -2.225,
+   "t_M": -2.553,
+   "n_V": 453,
+   "mean_V": -0.13
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "T1 > Z3 sfx=NBI",
+   "n_M": 375,
+   "mean_M": -2.233,
+   "t_M": -2.597,
+   "n_V": 559,
+   "mean_V": -0.057
+  },
+  {
+   "fam": "TZ3",
+   "label": "T1G > Z4 > Z2",
+   "n_M": 498,
+   "mean_M": -1.591,
+   "t_M": -2.614,
+   "n_V": 890,
+   "mean_V": -0.742
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "T1 > T2G body=MJ",
+   "n_M": 2208,
+   "mean_M": -1.246,
+   "t_M": -2.624,
+   "n_V": 3095,
+   "mean_V": 0.251
+  },
+  {
+   "fam": "TZ3",
+   "label": "T1 > T2G > T2G",
+   "n_M": 2577,
+   "mean_M": -1.103,
+   "t_M": -2.643,
+   "n_V": 3540,
+   "mean_V": 0.593
+  },
+  {
+   "fam": "TZL2",
+   "label": "Z11L34 > T1GL3",
+   "n_M": 301,
+   "mean_M": -2.695,
+   "t_M": -2.649,
+   "n_V": 508,
+   "mean_V": -0.85
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "Z7 > T4 vol=L",
+   "n_M": 847,
+   "mean_M": -1.922,
+   "t_M": -2.654,
+   "n_V": 1165,
+   "mean_V": -0.781
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "Z2 > Z10 sfx=NDPI",
+   "n_M": 330,
+   "mean_M": -2.129,
+   "t_M": -2.681,
+   "n_V": 515,
+   "mean_V": -0.304
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "T1 > T2G gap=G2-N",
+   "n_M": 2723,
+   "mean_M": -1.186,
+   "t_M": -2.687,
+   "n_V": 3329,
+   "mean_V": 0.525
+  },
+  {
+   "fam": "TZ3",
+   "label": "T6 > Z1 > Z2",
+   "n_M": 468,
+   "mean_M": -2.477,
+   "t_M": -2.707,
+   "n_V": 401,
+   "mean_V": 0.621
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z2 > T3 > Z1G",
+   "n_M": 445,
+   "mean_M": -2.565,
+   "t_M": -2.719,
+   "n_V": 519,
+   "mean_V": -1.832
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "Z2 > T3 sfx=NURI",
+   "n_M": 490,
+   "mean_M": -2.461,
+   "t_M": -2.738,
+   "n_V": 595,
+   "mean_V": -0.497
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "Z2 > T3 gap=N",
+   "n_M": 4248,
+   "mean_M": -1.107,
+   "t_M": -2.751,
+   "n_V": 5016,
+   "mean_V": 0.051
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "T1G > T2G gap=G1-N",
+   "n_M": 1152,
+   "mean_M": -1.418,
+   "t_M": -2.788,
+   "n_V": 1332,
+   "mean_V": -0.579
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z3 > T4 > T2",
+   "n_M": 712,
+   "mean_M": -1.72,
+   "t_M": -2.801,
+   "n_V": 923,
+   "mean_V": -0.557
+  },
+  {
+   "fam": "TZL2",
+   "label": "T1L3 > T2GL3",
+   "n_M": 1807,
+   "mean_M": -1.274,
+   "t_M": -2.811,
+   "n_V": 2499,
+   "mean_V": 0.23
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T1G > T2G L12",
+   "n_M": 4722,
+   "mean_M": -1.148,
+   "t_M": -2.826,
+   "n_V": 5877,
+   "mean_V": 0.003
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z4 > T3 > Z1",
+   "n_M": 616,
+   "mean_M": -2.326,
+   "t_M": -2.842,
+   "n_V": 658,
+   "mean_V": -0.152
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z3 > T1 > T2G",
+   "n_M": 1386,
+   "mean_M": -1.618,
+   "t_M": -2.88,
+   "n_V": 1698,
+   "mean_V": -0.169
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "T2G > Z12 gap=N",
+   "n_M": 312,
+   "mean_M": -2.604,
+   "t_M": -2.91,
+   "n_V": 395,
+   "mean_V": -0.622
+  },
+  {
+   "fam": "TZL2",
+   "label": "T1L12 > T2GL12",
+   "n_M": 2134,
+   "mean_M": -1.259,
+   "t_M": -2.936,
+   "n_V": 2569,
+   "mean_V": 0.197
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "Z9 > Z2 gap=C",
+   "n_M": 312,
+   "mean_M": -3.271,
+   "t_M": -2.949,
+   "n_V": 501,
+   "mean_V": 0.646
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "Z9 > T1 sfx=NURA",
+   "n_M": 371,
+   "mean_M": -2.641,
+   "t_M": -2.955,
+   "n_V": 540,
+   "mean_V": 0.672
+  },
+  {
+   "fam": "TZ3",
+   "label": "T3 > Z1 > T1",
+   "n_M": 494,
+   "mean_M": -2.463,
+   "t_M": -3.015,
+   "n_V": 523,
+   "mean_V": -0.74
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "T4 > T2 vol=B",
+   "n_M": 911,
+   "mean_M": -1.684,
+   "t_M": -3.128,
+   "n_V": 1102,
+   "mean_V": -1.463
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "T1 > T2G body=M",
+   "n_M": 1154,
+   "mean_M": -1.862,
+   "t_M": -3.132,
+   "n_V": 1534,
+   "mean_V": 0.202
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z9 > Z2 > T1",
+   "n_M": 612,
+   "mean_M": -2.284,
+   "t_M": -3.224,
+   "n_V": 745,
+   "mean_V": 1.489
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "Z2 > T1 vol=W",
+   "n_M": 657,
+   "mean_M": -2.331,
+   "t_M": -3.423,
+   "n_V": 803,
+   "mean_V": -0.992
+  },
+  {
+   "fam": "TZL2",
+   "label": "T1GL3 > T2GL12",
+   "n_M": 2780,
+   "mean_M": -1.632,
+   "t_M": -3.472,
+   "n_V": 3572,
+   "mean_V": 0.239
+  },
+  {
+   "fam": "TZ2",
+   "label": "T1 > T2G",
+   "n_M": 11568,
+   "mean_M": -0.992,
+   "t_M": -3.524,
+   "n_V": 15032,
+   "mean_V": 0.07
+  },
+  {
+   "fam": "TZ2_SFX",
+   "label": "T1 > T2G sfx=EU",
+   "n_M": 9862,
+   "mean_M": -1.058,
+   "t_M": -3.53,
+   "n_V": 12578,
+   "mean_V": 0.063
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z3 > T9 > Z5",
+   "n_M": 489,
+   "mean_M": -2.125,
+   "t_M": -3.603,
+   "n_V": 437,
+   "mean_V": -0.571
+  },
+  {
+   "fam": "TZ2_L",
+   "label": "T1 > T2G L3",
+   "n_M": 5803,
+   "mean_M": -1.199,
+   "t_M": -3.635,
+   "n_V": 7659,
+   "mean_V": 0.203
+  },
+  {
+   "fam": "TZ2_GAP",
+   "label": "Z2 > Z2 gap=V",
+   "n_M": 756,
+   "mean_M": -2.429,
+   "t_M": -3.636,
+   "n_V": 1294,
+   "mean_V": 0.072
+  },
+  {
+   "fam": "TZ2_BODY",
+   "label": "Z2G > T4 body=SF",
+   "n_M": 679,
+   "mean_M": -2.753,
+   "t_M": -3.68,
+   "n_V": 773,
+   "mean_V": -1.203
+  },
+  {
+   "fam": "TZ2_VOL",
+   "label": "T1 > T2G vol=L",
+   "n_M": 5616,
+   "mean_M": -1.278,
+   "t_M": -3.97,
+   "n_V": 7226,
+   "mean_V": -0.142
+  },
+  {
+   "fam": "TZ3",
+   "label": "Z2 > T1 > T2G",
+   "n_M": 1860,
+   "mean_M": -2.085,
+   "t_M": -4.339,
+   "n_V": 2682,
+   "mean_V": 0.596
+  }
+ ]
+}
