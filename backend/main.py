@@ -4193,6 +4193,16 @@ def api_brain_decisions(max_age: int = 0, drawdown: float = 0.0, losing_streak: 
         return {"error": str(e), "decisions": []}
 
 
+@app.get("/api/acc-steps/{ticker}")
+def api_acc_steps(ticker: str):
+    """⬇ ACC_TR steps with their zone segments for the chart (backend/acc_steps.py). Display only."""
+    try:
+        from acc_steps import steps_for
+        return steps_for(ticker)
+    except Exception as e:
+        return {"ticker": ticker.upper(), "steps": [], "error": str(e)[:200]}
+
+
 @app.get("/api/pumps/latest")
 def api_pumps_latest(date: str = ""):
     """🚀 The session's pumps + their nearest historical analogs (backend/pump_analog.py, built nightly → data/pumps/)."""
@@ -6750,6 +6760,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _rs_attach(result, ticker)
         except Exception:
             log.debug("run-speed attach skipped", exc_info=True)
+        # ⬇ ACC_TR steps (2026-10-25, user "ACC#1 ACC#2 da zolis xazic"): numbered ACC_TR onsets + their zone (onset low)
+        try:
+            from acc_steps import attach_bars as _acc_attach
+            _acc_attach(result, ticker)
+        except Exception:
+            log.debug("acc-steps attach skipped", exc_info=True)
         # 🅡 RITA (2026-10-25, user): three Pine indicators (BASE/TC early v8 · run-up PB continuation · MTF breakout
         # cycle) ported bar for bar into one row — backend/rita.py. Display layer, unmeasured.
         try:

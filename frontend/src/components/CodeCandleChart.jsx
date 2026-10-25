@@ -291,6 +291,9 @@ export default function CodeCandleChart({
   const [tlLoading, setTlLoading] = useState(false)
   const [tlHeadline, setTlHeadline] = useState(null)
   const tlSeriesRef = useRef([])
+  // ⬇ ACC_TR step zones (2026-10-25): dashed segment at each ACC_TR onset's low, until the next step (or 60 bars)
+  const [showAcc, setShowAcc] = useState(false)
+  const accSeriesRef = useRef([])
 
   // Fullscreen toggle — wraps chart + side data panel.
   const [fullscreen, setFullscreen] = useState(false)
@@ -1296,6 +1299,32 @@ export default function CodeCandleChart({
     return () => { dead = true }
   }, [ticker, tf, showTrendlines, limit])
 
+  // ⬇ ACC_TR step zones — /api/acc-steps: #1 orange, #2+ red; dashed (a zone that usually breaks, not a support).
+  useEffect(() => {
+    const chart = chartRef.current
+    for (const s of accSeriesRef.current) { try { chart.removeSeries(s) } catch {} }
+    accSeriesRef.current = []
+    if (!chart || !showAcc || !ticker || tf !== '1d') return
+    let dead = false
+    fetch(`/api/acc-steps/${ticker}`)
+      .then(r => r.json())
+      .then(d => {
+        if (dead) return
+        for (const st of (d.steps || [])) {
+          if (!st.points || st.points.length < 2 || st.points[0].time === st.points[1].time) continue
+          const s = chart.addLineSeries({
+            color: st.step === 1 ? 'rgba(251,146,60,0.9)' : 'rgba(239,68,68,0.9)', lineWidth: 2, lineStyle: 2,
+            priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
+            title: `ACC#${st.step}`,
+          })
+          s.setData(st.points)
+          accSeriesRef.current.push(s)
+        }
+      })
+      .catch(() => {})
+    return () => { dead = true }
+  }, [ticker, tf, showAcc, limit])
+
   // Zone-events overlay — fetch EXIT/RETEST events for this ticker (Zone Edge).
   useEffect(() => {
     if (!showZoneEvents || !ticker || tf !== '1d') { setZoneEvents([]); return }
@@ -2108,6 +2137,15 @@ export default function CodeCandleChart({
                   ? 'bg-rose-900/40 text-rose-300 border-rose-500'
                   : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
               {tlLoading ? '⏳' : '📉'} TL
+            </button>
+            {/* ⬇ ACC_TR step zones (dashed; #1 orange, #2+ red) — display only, veto candidate */}
+            <button onClick={() => setShowAcc(v => !v)}
+              title="ACC_TR steps: a dashed line at each Wyckoff ACC_TR onset's low (#1 orange, #2+ red), until the next step or 60 bars. Research: 93 % close below it within 60 bars and fall a further −30 % (median) — a zone that usually breaks, not a support. 1d only."
+              className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${
+                showAcc
+                  ? 'bg-red-900/40 text-red-300 border-red-500'
+                  : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+              ⬇ ACC
             </button>
             {showTrendlines && tlHeadline && (
               <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${

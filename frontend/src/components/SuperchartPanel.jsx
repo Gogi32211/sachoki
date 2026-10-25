@@ -1065,8 +1065,18 @@ const ROWS = [
     // ULTRA tab's Signals column and Superchart show the same event surface.
     key: '523',
     label: '523',
-    getSigs: (b) => b.wy523 ?? [],
+    // ⬇ ACC#n (2026-10-25, user "ACC#1 ACC#2 da zolis xazic"): numbered ACC_TR onsets (backend/acc_steps.py); the zone
+    // line (onset low) is the chart's ⬇ ACC toggle. Display only — CHIP_CENSUS_V1 veto candidate, forward ACCTR_FWD_V1.
+    getSigs: (b) => [...(b.acc_step ? [`ACC#${b.acc_step}`] : []), ...(b.wy523 ?? [])],
+    sigTitle: (s, b) => s.startsWith('ACC#')
+      ? `⬇ ${s} — ACC_TR step ${b?.acc_step} (zone = this bar's low ${b?.acc_zone}). Research (descriptive): onsets did −2.9 (#1) / `
+        + `−4.1 (#2) / −5.4 (#3+) pp vs control, ~70 % stopped out at −15 %; 93 % closed below the zone within 60 bars and fell a further `
+        + `−30 % (median). Steps sit ~9 bars apart, a down-step ≈ −9 %; the big fall usually comes AFTER the last step. `
+        + `A repeat is NOT a bottom. Veto candidate, forward read ACCTR_FWD_V1 ≥ 2027-10-01. CSV: ACC_STEP.`
+      : s,
     chipCls: (s) => {
+      if (s.startsWith('ACC#')) return s === 'ACC#1' ? 'bg-orange-800 text-orange-50 font-bold ring-1 ring-orange-300'
+        : 'bg-red-800 text-red-50 font-bold ring-1 ring-red-300'
       // AD / WYC bullish
       if (s === 'AD-CLU')   return 'bg-orange-800/80 text-orange-100 ring-1 ring-orange-400 font-bold'
       if (s === 'AD-FR')    return 'bg-orange-900 text-orange-300 font-semibold'
@@ -2513,6 +2523,8 @@ export default function SuperchartPanel({
       'RUN30_DAYS',
       // 📌 PINNED (PINNED_NOTE_V1, 2026-10-25): 20-close range ≤ 3 % and ATR ≤ 1.5 % — a stock stuck to one price (pending deal)
       'PINNED',
+      // ⬇ ACC_STEP (2026-10-25): ACC_TR step number on its onset bar (1, 2, 3 …)
+      'ACC_STEP',
       // 🅡 RITA (2026-10-25): the user's three Pine indicators, space-separated codes (backend/rita.py)
       'RITA',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -2821,6 +2833,7 @@ export default function SuperchartPanel({
       b.turnw_rank ?? '', b.turnw_plus_rank ?? '',
       b.run30_days ?? '',
       b.pinned ? 1 : 0,
+      b.acc_step ?? '',
       (b.rita ?? []).join(' '),
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
