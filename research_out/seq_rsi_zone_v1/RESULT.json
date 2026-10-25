@@ -1,0 +1,73 @@
+{
+ "seal": "abda9ccb6e7fb3ff",
+ "zone_baselines": {
+  "MINE Z0 <35": [
+   0.309,
+   -2.39,
+   121616
+  ],
+  "MINE Z1 35-50": [
+   0.2,
+   -0.27,
+   426774
+  ],
+  "MINE Z2 50-65": [
+   -0.255,
+   0.97,
+   395841
+  ],
+  "MINE Z3 >=65": [
+   -0.211,
+   0.16,
+   128651
+  ],
+  "VERIFY Z0 <35": [
+   -0.911,
+   -4.91,
+   126097
+  ],
+  "VERIFY Z1 35-50": [
+   0.127,
+   -0.91,
+   503971
+  ],
+  "VERIFY Z2 50-65": [
+   0.078,
+   1.13,
+   551573
+  ],
+  "VERIFY Z3 >=65": [
+   0.262,
+   2.23,
+   205666
+  ]
+ },
+ "test_1": {
+  "units": 240,
+  "rho": 0.044,
+  "perm_p": 0.2438,
+  "perm_p95": 0.105,
+  "by_family": {
+   "C2": {
+    "units": 136,
+    "rho": -0.049
+   },
+   "TZ2": {
+    "units": 89,
+    "rho": 0.194
+   },
+   "TZL2": {
+    "units": 15,
+    "rho": 0.007
+   }
+  },
+  "mean_abs_delta_MINE": 1.452,
+  "mean_abs_delta_VERIFY": 1.479,
+  "top20pct_|dM|_sign_kept": 0.667,
+  "top20pct_n": 48,
+  "top20pct_mean_dM": 3.123,
+  "top20pct_mean_dV_signed": 0.405,
+  "verdict": "INTERACTION_NULL"
+ },
+ "test_2": "NOT RUN \u2014 test 1 INTERACTION_NULL (spec)"
+}
