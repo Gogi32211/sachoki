@@ -1,0 +1,40 @@
+{
+ "name": "SEQ_LONG_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('TZL logikebis ertad ganxilva … 4-5 barianebic unda iyos'; plan approved 'ki', options A + C): do 3-5 bar TZ+L patterns add what 2-bar sequences did not — standalone, and inside Edge fires within the same setup — out of sample, and beyond their own last 2 bars?",
+ "why_not_exact": "exact TZ+L tokens (187 values) give 0 sequences with n >= 300 at 4 and 5 bars in MINE (counted before this seal, no outcomes looked at)",
+ "tokens": {
+  "TZL": "TZ (t_sig else z_sig) + l_sig, e.g. Z2GL46",
+  "DL": "direction (T or Z, from TZ) + l_sig, e.g. Z|L46 (38 values)"
+ },
+ "families": {
+  "A3": {"key": "DL[t-2] DL[t-1] DL[t] exact order", "last2_control": "DL[t-1] DL[t]"},
+  "A4": {"key": "DL[t-3..t] exact order",            "last2_control": "DL[t-1] DL[t]"},
+  "A5": {"key": "DL[t-4..t] exact order",            "last2_control": "DL[t-1] DL[t]"},
+  "C2": {"key": "TZL X at some bar in t-4..t-1, then TZL Y at t (gaps allowed)", "last2_control": "TZL Y at t alone"},
+  "C3": {"key": "TZL X then TZL Y at bars t-4..t-1 (X strictly before Y), then TZL Z at t", "last2_control": "C2 key (Y in t-4..t-1, Z at t)"},
+  "same_ticker": "all bars of a pattern belong to the same ticker; a bar can carry several C keys (deduplicated per bar)"
+ },
+ "targets": "identical to SEQ_TARGET_MINE_V1: primary Book.adj, secondary barrier_adj (+3 ATR before -3 ATR within 20 bars, stop-first, minus same-cell mean)",
+ "universe": "common.py Book.ok; MINE 2021-10-04..2023-12-31, VERIFY 2024-01-01..2026-07-20",
+ "part_1_standalone": {
+  "events": "every eligible bar carrying the key; a repeat (same key, same ticker, within the previous 5 bars) is dropped",
+  "eligible": "n_MINE >= 300 and >= 100 days",
+  "score": "day-clustered t-stat of Book.adj in MINE",
+  "sets": "top / bottom 1 % of eligible keys pooled over families (at least 10 each)",
+  "deciding": "VERIFY mean Book.adj over the set's UNIQUE event bars vs 1000 random same-size sets of eligible keys (seed 20261031): top must be > placebo p95 and > 0; bottom < p5 and < 0; else MINING_NULL for that side",
+  "per_key": "VERIFY n >= 100, >= 50 days; mean >= +1.0 (<= -1.0); one-sided bound at alpha 0.05/m (5000 day-clustered draws) beyond 0; >= 2 of 2024/2025/2026 same sign; vs last2_control events not in the pattern: diff >= +0.5 (<= -0.5) with one-sided 95 % bound beyond 0; barrier_adj same sign"
+ },
+ "part_2_edge": {
+  "population": "Edge-board fires (common.edge_fires), Book.ok, one row per bar, codes exploded into setups; no repeat drop",
+  "cell": "(setup, family, key): in = fires of the setup carrying the key, out = fires of the same setup without it",
+  "eligible": "n_in_MINE >= 100, >= 50 days, n_out_MINE >= 100",
+  "score": "(mean_in - mean_out) / day-clustered se_in, MINE",
+  "sets": "top / bottom 1 % of eligible cells (at least 10)",
+  "deciding": "VERIFY n_in-weighted mean of (mean_in - mean_out) over the set (cells with n_in_V < 10 weigh 0) vs 1000 random same-size sets (seed 20261031); same rule",
+  "per_cell": "VERIFY n_in >= 50, >= 30 days; diff >= +1.0 (<= -1.0); one-sided bound at alpha 0.05/m beyond 0; >= 2 of 3 years same sign; vs last2_control inside the same setup (fires with the control key but not the pattern): diff >= +0.5 with one-sided 95 % bound beyond 0; barrier diff same sign"
+ },
+ "outcome": "candidates -> forward seal (2026-10-26..2027-03-31, read >= 2027-10-01) before any Brain use; else NOT_CONFIRMED",
+ "descriptive": ["rank IC MINE score vs VERIFY per family", "for each family the share of the set it supplies", "best family by VERIFY of its own top 1 %"],
+ "stop_rules": ["sealed before any number", "no other alphabets, window lengths, families or thresholds", "VERIFY read once", "option B (user-defined TZ groups) is a separate future study"]
+}
