@@ -1,0 +1,30 @@
+{
+ "name": "EDGE_HIST_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, gaushvi' / 'ki gaakete samive'): (A) is the Brain's Dec-Mar season veto justified for our Edge setups over 2004-2021? (B) do the Edge setups themselves pay on 2004-2021 — 18 years none of them was built on?",
+ "data": "20-year studio DB /Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb (exact production signal path; contract vs production on 2021-Q4: T/Z 100 %, L 99.8 %, close/RSI/ATR 0.00 %); outcomes from research_out/hist_1d_v1/hbook.py (same Book exit / liquidity / control as common.py), window 2004-01-02 .. 2021-09-30, seed 20261109",
+ "engine": "backend/edge_replay.py _pull/_prep unchanged, run on the hist DB in 4 time chunks with all tickers (cross-sectional breadth intact): load 2003-09-10..2008-12-31 keep 2004-01-02..2008-12-31; load 2008-01-02..2012-12-31 keep 2009-..2012-; load 2012-01-03..2016-12-30 keep 2013-..2016-; load 2016-01-04..2021-12-31 keep 2017-01-03..2021-09-30",
+ "external_inputs": {
+  "intraday loaders (1H/15m)": "empty — setups needing them are NOT tested (31, research_out/edge_hist_v1/testable.json 'not_testable_intraday')",
+  "RS sector ETF": "SPY + XL* closes 2003-2021 from the grouped-daily store; sector map = production data/sector_map.json by symbol (delisted names → '' → SPY fallback, as in production); Real Estate and Communication Services map to SPY for the whole run (XLRE starts 2015-11, XLC 2018-06)",
+  "OB days": "CAUSAL rule (fix 3df5c3e): OB at j joins the retest list at j+3",
+  "VIX": "empty (report-only flag, no mask depends on it — audit)"
+ },
+ "testable": "76 setups = 48 independent + 24 RS-only + 4 OB-only (testable.json), frozen before any outcome",
+ "A_season": {
+  "population": "unique (ticker, day) fires of the 76 testable setups",
+  "stat": "raw Book.ret by entry month group: BAD = Dec-Mar, GOOD = Apr-Jun + Sep-Nov; per year BAD mean and BAD - GOOD",
+  "veto_confirmed_if": "pooled BAD mean raw Book.ret < 0 AND BAD < GOOD in >= 12 of 18 years",
+  "otherwise": "VETO_NOT_SUPPORTED — evidence for the user to turn gate_season_decmar into a report-only chip",
+  "descriptive": "the same per setup; Book.adj version; month-by-month"
+ },
+ "B_setups": {
+  "per_setup": "Book.adj of fires in window (one per ticker-day per setup)",
+  "HOLDS": "n >= 100 AND mean >= +1.0 pp AND day-clustered one-sided lower bound at alpha 0.05/76 (5000 draws) > 0 AND >= 12 of the years with >= 10 fires positive (and >= 10 such years)",
+  "WEAK": "mean > 0 AND 95 % one-sided lower bound > 0 but not HOLDS",
+  "FAILS": "otherwise (incl. n < 100 → reported as THIN)",
+  "descriptive": "MINE/VERIFY (2021-26 production) numbers side by side where available; price bands; by year"
+ },
+ "consequence": "nothing is changed automatically; results go to the user: season veto keep/convert, and per-setup standing",
+ "stop_rules": ["sealed before any outcome on the hist DB", "no change of setup definitions, windows or thresholds", "read once"]
+}

@@ -1,0 +1,200 @@
+{
+ "need": {
+  "\ud83e\uddcaCoil-Floor": [
+   "RS_sectorETF"
+  ],
+  "\ud83c\udf00Engulf-AbsRev\ud83d\udfe1": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "\ud83e\udd47G3\u00b7LEAD-in-LAG": [
+   "RS_sectorETF"
+  ],
+  "\ud83e\udd47G3A\u00b7LEAD-in-LAG": [
+   "RS_sectorETF"
+  ],
+  "\ud83e\udd47L43\u00b7LEAD-in-LAG": [
+   "RS_sectorETF"
+  ],
+  "\ud83c\udfafCluster\ud83c\udfc6RS": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "QZ-Capit\ud83c\udfc6RS": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "\u26a1G3-Abs\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "RTB-Base\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "Z11-T11\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "Washout\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "D+L1\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "Spring\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "Engulf-Abs\ud83c\udfc6RS": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "L43-TRIPLE\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "Atomic\ud83c\udfc6RS\ud83d\udc8e": [
+   "RS_sectorETF"
+  ],
+  "\ud83c\udfafT1-RS-Dip": [
+   "RS_sectorETF"
+  ],
+  "\ud83c\udfafT3-RS-Dip": [
+   "RS_sectorETF"
+  ],
+  "\ud83c\udfc6L34\u2192L34+RS": [
+   "RS_sectorETF"
+  ],
+  "\ud83c\udfacStopVol-Confirm": [
+   "RS_sectorETF"
+  ],
+  "\ud83c\udfacStopVol-Deep": [
+   "RS_sectorETF"
+  ],
+  "\ud83d\udcd0RSI-Div\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "\ud83d\udcd0RSI-Div\ud83c\udfc6RS deep": [
+   "RS_sectorETF"
+  ],
+  "Washout\ud83d\udd50DR": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "Zone-Retest\ud83d\udd50DR": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "L43-TRIPLE\ud83d\udd50DR": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "RTB-Base\ud83d\udd50DR": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "G3\u2192G3\ud83d\udd50DR": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "QZ-Capit\ud83d\udd50DR": [
+   "RS_sectorETF",
+   "INTRADAY_1H_15m"
+  ],
+  "\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "\ud83e\udea8T1G-NB\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "\ud83e\udea8+ T1G-NB\u00b7L34pre": [
+   "RS_sectorETF"
+  ],
+  "\ud83d\udd04DualReclaim\ud83c\udfc6RS": [
+   "RS_sectorETF"
+  ],
+  "\ud83d\udd04DualReclaim deep": [
+   "RS_sectorETF"
+  ],
+  "QZ-Capit\ud83e\uddf1OB": [
+   "OB_days",
+   "INTRADAY_1H_15m"
+  ],
+  "\ud83c\udfafCluster\ud83e\uddf1OB": [
+   "OB_days",
+   "INTRADAY_1H_15m"
+  ],
+  "D+L1\ud83e\uddf1OB": [
+   "OB_days"
+  ],
+  "RTB-Base\ud83e\uddf1OB": [
+   "OB_days"
+  ],
+  "FailedBear\ud83e\uddf1OB": [
+   "OB_days"
+  ],
+  "G3\u2192G3\u2192RL\ud83e\uddf1OB": [
+   "OB_days"
+  ],
+  "H1-bottom": [
+   "INTRADAY_1H_15m"
+  ],
+  "Engulf-Abs": [
+   "INTRADAY_1H_15m"
+  ],
+  "Engulf-L46": [
+   "INTRADAY_1H_15m"
+  ],
+  "Engulf-Abs-L\u207f": [
+   "INTRADAY_1H_15m"
+  ],
+  "Zone-Retest-E": [
+   "INTRADAY_1H_15m"
+  ],
+  "HighBase-15mDip": [
+   "INTRADAY_1H_15m"
+  ],
+  "QZ-Capit-Rev": [
+   "INTRADAY_1H_15m"
+  ],
+  "H1-bottom\ud83c\udf00SC": [
+   "INTRADAY_1H_15m"
+  ],
+  "\ud83c\udfafConfluence\u22653": [
+   "INTRADAY_1H_15m"
+  ],
+  "\ud83c\udfafConfluence\u22654": [
+   "INTRADAY_1H_15m"
+  ],
+  "\ud83c\udfafConfluence\ud83d\udc8e89+": [
+   "INTRADAY_1H_15m"
+  ],
+  "QZ-Capit\ud83d\udd11": [
+   "INTRADAY_1H_15m"
+  ],
+  "QZ-Capit\ud83c\udfdb\ufe0fBOS": [
+   "INTRADAY_1H_15m"
+  ],
+  "QZ-Capit\ud83d\udd35dwell": [
+   "INTRADAY_1H_15m"
+  ],
+  "Washout\ud83d\udd0eiv": [
+   "INTRADAY_1H_15m"
+  ],
+  "ZRT\ud83d\udfe2\ud83d\udd0eiv": [
+   "INTRADAY_1H_15m"
+  ],
+  "Washout\ud83d\udca5vol": [
+   "INTRADAY_1H_15m"
+  ],
+  "L43-TRIPLE\ud83d\udd07QUIET": [
+   "INTRADAY_1H_15m"
+  ],
+  "QZ-Capit\ud83c\udf8bTLS": [
+   "INTRADAY_1H_15m"
+  ]
+ },
+ "combos": {
+  "RS_sectorETF": 24,
+  "INTRADAY_1H_15m+RS_sectorETF": 10,
+  "INTRADAY_1H_15m+OB_days": 2,
+  "OB_days": 4,
+  "INTRADAY_1H_15m": 19
+ }
+}
