@@ -24,6 +24,8 @@ def main():
     print(f"{now:%Y-%m-%d %H:%M} night window until {end:%Y-%m-%d %H:%M}", flush=True)
     if os.path.exists(DONE) or not os.path.isdir(HD):
         print("nothing to do (done or SSD missing)"); return
+    if subprocess.run(["pgrep", "-f", "hist_db_build.py compute"], capture_output=True).stdout.strip():
+        print("a compute run is already active — not starting a second one"); return
     p = subprocess.Popen(["nice", "-n", "10", f"{B}/.venv/bin/python", f"{B}/hist_db_build.py", "compute", "--workers", "5"],
                          cwd=B, stdout=sys.stdout, stderr=sys.stderr, start_new_session=True)
     while p.poll() is None and datetime.now() < end:
