@@ -1,4 +1,8 @@
-"""HIST_1D_V1 — research bar frame 2016-10-27 .. 2021-12-31 from the grouped-daily store (backend/hist_backfill_fetch.py).
+"""HIST_1D_V1 — research bar frame 2003-09 .. 2021-12-31 from the grouped-daily store (backend/hist_backfill_fetch.py;
+Developer plan 2016-10.., Advanced plan 2003-09..; ticker types = current CS/ADRC lists + historical snapshots per half-year).
+A symbol whose consecutive sessions are > 10 sessions apart starts a NEW series ("SYM~1", …) — over 20 years symbols get
+reused by different companies, and a series must never run across such a gap. coverage.json reports, per year, the share
+of liquid traded volume whose symbol is typed CS/ADRC and the largest untyped liquid symbols.
 
 Output /Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist.parquet: ticker, d, open, high, low, close, volume,
 atr_14, rsi_14, avg_vol_20d — the SAME formulas as studio/enricher.py (Wilder ATR/RSI via ewm alpha 1/14, adjust=False;
@@ -33,13 +37,32 @@ def fetch_types():
 def main():
     t0 = time.time()
     types = fetch_types() if ("--types" in sys.argv or not os.path.exists(TYPES)) else json.load(open(TYPES))
-    rows = []
+    # old delisted names carry type=None in the reference API (RIMM, BRCM, NXTL …) → classified by name
+    # (scratch classify step, saved as untyped_classified.json): 'stock' / 'stock_by_name' join the universe as 'CS*'
+    CL = f"{OUTD}/untyped_classified.json"
+    if os.path.exists(CL):
+        for t, c in json.load(open(CL))["class"].items():
+            if c in ("stock", "stock_by_name"): types.setdefault(t, "CS*")
+    rows, cov = [], {}
     for p in sorted(glob.glob(f"{SRC}/*.json.gz")):
         d = os.path.basename(p)[:10]
         df = pd.DataFrame(json.load(gzip.open(p)))[["T", "o", "h", "l", "c", "v"]]
-        df = df[df["T"].isin(types)]; df.insert(1, "d", d); rows.append(df)
+        dv = df.c * df.v; liq = (df.c >= 8) & (dv >= 3e6); typed = df["T"].isin(types)
+        y = cov.setdefault(d[:4], {"liq_dv": 0.0, "typed_dv": 0.0, "untyped": {}})
+        y["liq_dv"] += float(dv[liq].sum()); y["typed_dv"] += float(dv[liq & typed].sum())
+        for t, v in zip(df["T"][liq & ~typed], dv[liq & ~typed]):
+            y["untyped"][t] = y["untyped"].get(t, 0.0) + float(v)
+        df = df[typed]; df.insert(1, "d", d); rows.append(df)
+    json.dump({yy: {"typed_share_of_liquid_dollar_volume": round(v["typed_dv"] / v["liq_dv"], 3),
+                    "top_untyped": [k for k, _ in sorted(v["untyped"].items(), key=lambda kv: -kv[1])[:15]]}
+               for yy, v in cov.items()}, open(f"{OUTD}/coverage.json", "w"), indent=1)
     B = pd.concat(rows, ignore_index=True).rename(columns={"T": "ticker", "o": "open", "h": "high", "l": "low", "c": "close", "v": "volume"})
     B = B.dropna(subset=["open", "high", "low", "close"]).sort_values(["ticker", "d"]).reset_index(drop=True)
+    sess = {d: k for k, d in enumerate(sorted(B.d.unique()))}; si = B.d.map(sess).to_numpy()
+    new_seg = np.r_[True, (B.ticker.to_numpy()[1:] != B.ticker.to_numpy()[:-1]) | (np.diff(si) > 10)]
+    seg = pd.Series(new_seg.astype(int)).groupby(B.ticker).cumsum().to_numpy() - 1
+    B["sym"] = B.ticker; B["ticker"] = np.where(seg > 0, B.ticker + "~" + seg.astype(str), B.ticker)
+    B = B.sort_values(["ticker", "d"]).reset_index(drop=True)
     print("rows", len(B), "tickers", B.ticker.nunique(), "sessions", B.d.nunique(), f"{time.time()-t0:.0f}s", flush=True)
     g = B.groupby("ticker", sort=False)
     pc = g.close.shift(1)
@@ -50,7 +73,7 @@ def main():
     rd = dn.groupby(B.ticker, sort=False).transform(lambda s: s.ewm(alpha=1 / 14, adjust=False, min_periods=1).mean())
     B["rsi_14"] = (100 - 100 / (1 + ru / rd.replace(0, 1e-10))).round(1)
     B["avg_vol_20d"] = g.volume.transform(lambda s: s.rolling(20, min_periods=1).mean())
-    B["type"] = B.ticker.map(types)
+    B["type"] = B.sym.map(types)
     B.to_parquet(f"{OUTD}/bars_hist.parquet", index=False)
     print("written", f"{OUTD}/bars_hist.parquet", f"{time.time()-t0:.0f}s")
 
