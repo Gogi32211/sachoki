@@ -1,0 +1,18 @@
+{
+ "name": "ACCTR_FWD_V1",
+ "sealed": "2026-10-25",
+ "type": "FORWARD — prospective; ACC_TR onset was the one VETO candidate of CHIP_CENSUS_V1 (k=39), so only unseen data can confirm it",
+ "question": "Is the first bar of a Wyckoff accumulation trading range (DB wyc_phase turns 'ACC_TR') a losing long under the book exit vs the ATR-matched control on future data — a candidate Brain veto / ⚠ chip?",
+ "seen_in_sample": "CHIP_CENSUS_V1: VERIFY −4.36 [−7.11, −1.26] n 979, MINE −2.85, years −2.8 / −3.7 / −7.8; median ATR 8.1 %, 69 % stop out at −15 %",
+ "event": "onset: wyc_phase == 'ACC_TR' on bar t and != 'ACC_TR' on t-1 (same ticker), deduped DB bars, inside frozen_common.Book.ok; the DB column is the nightly enricher's wyc_phase (code as of 2026-10-25)",
+ "window": {
+  "events": "2026-10-26 .. 2027-03-31",
+  "read_not_before": "2027-10-01",
+  "reads": "ONCE (READ_LEDGER); --census any time; --selftest on 2025-01-02..2025-06-30"
+ },
+ "outcome": "frozen_common Book.adj (sha256[:16] ccad8aaa93cb4d5b)",
+ "k": 1,
+ "test": "mean adj; day-clustered bootstrap 2000 draws seed 20261029; one-sided UPPER bound = 95th percentile",
+ "pass": "upper bound < 0 AND mean <= -1.0 pp AND n >= 150; n < 150 -> THIN, extension read >= 2028-04-01 over events 2026-10-26 .. 2027-09-30",
+ "builds": "nothing before the read. PASS -> the user decides on a Brain veto and a ⚠ chip on the 523 row; FAIL -> closed"
+}
