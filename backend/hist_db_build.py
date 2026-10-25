@@ -135,9 +135,11 @@ def enrich():
     env = dict(os.environ, STUDIO_DB_PATH=TARGET)
     code = ("import logging; logging.basicConfig(level=logging.INFO);"
             "from studio.enricher import enrich_universe; print(enrich_universe(universe='hist', max_workers=1));"
-            "from prebreak_v2 import apply_prebreak_v2; apply_prebreak_v2('hist');"
-            "from prebreak_v3 import apply_prebreak_v3; apply_prebreak_v3('hist');"
-            "from studio.composite_vol import apply_composite_vol; apply_composite_vol('hist'); print('enrich done')")
+            "from prebreak_v2 import apply_prebreak_v2; apply_prebreak_v2(None);"
+            "from prebreak_v3 import apply_prebreak_v3; apply_prebreak_v3(None);"
+            "from studio.composite_vol import apply_composite_vol; apply_composite_vol(None); print('enrich done')")
+    # universe=None = the whole table: every row of the hist DB is 'hist', and these helpers whitelist only the
+    # three production universes
     subprocess.run([sys.executable, "-c", code], env=env, cwd=os.path.dirname(os.path.abspath(__file__)), check=True)
 
 
