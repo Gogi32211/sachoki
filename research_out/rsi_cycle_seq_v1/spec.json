@@ -1,0 +1,38 @@
+{
+ "name": "RSI_CYCLE_SEQ_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('chven seqvensebi amis mixedvit unda gavzomot …'; plan approved 'ki'): at the three RSI-cycle decision points, each with its OWN target, does the code sequence ending on the point bar raise the odds above the point's base rate, out of sample?",
+ "cycle_definitions": "research_out/rsi_cycle_desc_v1/run.py (oversold < 30, level 50, phase-1 fail < 30, phase-2 fail < 40); canonical 1D bars; point bar must be common.py Book.ok",
+ "points": {
+  "W1": {"bar": "oversold exit e (first bar RSI >= 30 after a cross below 30, within 30 bars); excluded if RSI[e] >= 50",
+         "y": "100 if RSI >= 50 on some bar in e+1..e+40 before any bar with RSI < 30, else 0",
+         "strata": "min RSI of the oversold run: < 20 / 20-25 / >= 25"},
+  "W2": {"bar": "phase-1 reclaim r (RSI back >= 50 after the post-touch pullback)",
+         "y": "100 if close > H1 (max high from the first 50 touch to the bar before the pullback) on some bar in r+1..r+20 before any bar with RSI < 40, else 0",
+         "strata": "retest min RSI (>= 45 / 40-45 / < 40) x higher-low vs the oversold low (yes / no)"},
+  "W3": {"bar": "phase-2 hold r (RSI back >= 50 after a cross above 60 and a drop below 50, before RSI < 40)",
+         "y": "100 if close > H (max high from the 60-cross to the bar before the test) on some bar in r+1..r+20 before any bar with RSI < 40, else 0",
+         "strata": "test min RSI: < 45 / >= 45"},
+  "forward_only": "y uses only bars AFTER the point bar; entry is open[point+1]"
+ },
+ "outcomes": {
+  "y_adj": "y minus the base rate of that point type in the same window (MINE / VERIFY), pp",
+  "b_adj": "Book.adj at the point bar (entry open+1, 15 % stop, ATR x12 trail, 60 bars, minus same-day/band/ATR control) minus the mean Book.adj of that point type in the same window, pp"
+ },
+ "sequences": "keys on the point bar: TZ2 (TZ[t-1] > TZ[t]), TZL2 (TZ+L[t-1] > TZ+L[t]), C2 (TZ+L X in t-4..t-1, then TZ+L Y at t); same ticker; TZ = t_sig else z_sig",
+ "mining": {
+  "per_point_type": true,
+  "eligible": "n_MINE >= 100 points and >= 50 days",
+  "underpowered": "a point type with < 30 eligible keys is reported UNDERPOWERED and not tested",
+  "score": "day-clustered t-stat of y_adj in MINE",
+  "set": "top 1 % of eligible keys of that point type (at least 10); BUY side only (as planned)"
+ },
+ "deciding": "per point type: VERIFY mean y_adj over the set's UNIQUE points vs 1000 random same-size sets of eligible keys (seed 20261102); continue only if > placebo p95 and > 0, else MINING_NULL",
+ "per_key": {
+  "m": "total number of keys in the sets of the point types that passed",
+  "rules": "VERIFY n >= 50 and >= 30 days; y_adj >= +5 pp with one-sided lower bound (alpha 0.05/m, 5000 day-clustered draws) > 0; b_adj >= +1.0 pp with one-sided lower bound (alpha 0.05/m) > 0; >= 2 of 2024/2025/2026 y_adj > 0; strata control: the VERIFY y_adj re-weighted within the point's strata (sequence points vs non-sequence points of the same stratum, weighted by sequence n) > 0 and >= 60 % of the raw y_adj",
+  "outcome": "CANDIDATE -> forward seal before any Brain use; else NOT_CONFIRMED"
+ },
+ "descriptive": ["base rates per point type and window", "rank IC MINE score vs VERIFY y_adj per point type", "strata base rates"],
+ "stop_rules": ["sealed before any number", "no other points, thresholds, targets, families", "VERIFY read once"]
+}
