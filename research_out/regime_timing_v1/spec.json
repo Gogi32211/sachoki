@@ -1,0 +1,20 @@
+{
+ "name": "REGIME_TIMING_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('gaagrzele zebna' → plan B 'ki'): SEQ_RSI_ZONE_V1 showed the oversold-vs-strength spread flips sign between 2021-23 and 2024-26. Can an indicator known on day d tell which side to buy over the next 60 bars, in BOTH windows?",
+ "factor": "F(d) = mean Book.adj of eligible bars with RSI14 < 35 on day d minus mean Book.adj of eligible bars with RSI14 >= 65 on day d (common.py Book: entry open[t+1]+15bp, 15 % stop, ATR x12 trail, 60 bars, minus same date x band x ATR-quintile control); days with >= 20 bars on each side",
+ "indicators": {
+  "I1": {"rule": "SPY close < EMA200(SPY) (min 120 bars) on d → DIP regime, else MOMENTUM", "source": "bars table, ticker SPY"},
+  "I2": {"rule": "VIXY close > SMA50(VIXY) on d → DIP regime (fear), else MOMENTUM", "source": "bars table, ticker VIXY"},
+  "I3": {"rule": "factor momentum: mean F over trading days d-120 .. d-61 > 0 → DIP regime, else MOMENTUM (those outcomes are complete by d-1; >= 40 valid days required)"},
+  "k": 3
+ },
+ "statistic": "timed spread T = mean over days of s(d) * F(d), s = +1 in DIP regime, -1 in MOMENTUM regime (buy the side the indicator names, minus the other side); also reported: mean F in each regime",
+ "windows": "MINE 2021-10-04..2023-12-31, VERIFY 2024-01-01..2026-07-20 (by day d)",
+ "inference": "circular moving-block bootstrap over days, block 60 trading days, 5000 draws (seed 20261106) — 60-bar outcomes overlap, so effective sample is ~20 blocks per window; low power is accepted and stated",
+ "pass": "per indicator: T >= +1.0 pp in MINE AND in VERIFY, AND VERIFY one-sided lower bound at alpha 0.05/3 (1.67th percentile) > 0",
+ "deciding": "the both-windows requirement IS the deciding test; an indicator right in one window only = FAIL",
+ "descriptive": ["share of days in DIP regime per window", "F mean per window (the unconditional flip)", "T per calendar year"],
+ "consequence": "PASS → forward seal of the indicator before any Brain use (regime multiplier on dip-buy vs momentum setups); FAIL → the flip is not forecastable with these three",
+ "stop_rules": ["sealed before any number", "no other indicators, thresholds or lags", "VERIFY read once"]
+}
