@@ -1020,13 +1020,19 @@ const ROWS = [
     // ⚡/🌱 run speed (HUMP_V1, 2026-10-24, user "gaakete"): on the bar where a rising run first closes +30 % above its
     // start, how many days it took. ⚡ ≤ 10 d = explosion, 🌱 ≥ 17 d = trend, plain 11-16 d. Display only, no veto.
     getSigs: (b) => [...(b.context ?? []), ...(b.macro_vix_up ? ['🌡️'] : []), ...(b.mass_bottom ? ['🌊'] : []),
-                     ...(b.run30_days != null ? [`${b.run30_days <= 10 ? '⚡' : b.run30_days >= 17 ? '🌱' : ''}30%·${b.run30_days}d`] : [])],
+                     ...(b.run30_days != null ? [`${b.run30_days <= 10 ? '⚡' : b.run30_days >= 17 ? '🌱' : ''}30%·${b.run30_days}d`] : []),
+                     ...(b.pinned ? ['📌'] : [])],
     sigTitle: (s, b) => (s.includes('30%·')
       ? (b?.run30_days <= 10
         ? `⚡ +30 % in ${b.run30_days} days — an EXPLOSION, not a trend. HUMP_V1 (2024-26, every year): runs that reach +30 % in ≤ 10 days did −5.8 pp vs the slow ones from here and fell back below where the run started within 120 sessions 67 % of the time (2-4 days: −9 pp, 77 %). Chasing here is the worst entry; an open position here carries round-trip risk. Display only — forward read EXPLOSION_FWD_V1 ≥ 2027-10-01.`
         : b?.run30_days >= 17
         ? `🌱 +30 % in ${b.run30_days} days — a TREND, not an explosion. HUMP_V1 (2024-26): runs that took 18-24 days did +3.3..+3.5 pp vs control from here and round-tripped only 33 % of the time (≥ 25 days ≈ flat again). Not tested on its own as a buy signal. Display only.`
         : `+30 % in ${b.run30_days} days — between an explosion (≤ 10 d) and a trend (≥ 17 d). HUMP_V1: about flat vs control, ~50 % round trip within 120 sessions. Display only.`)
+      : s === '📌'
+      ? '📌 PINNED — the last 20 closes span ≤ 3 % and ATR ≤ 1.5 % of the price: a stock stuck to one price, typically a pending '
+        + 'takeover (GTLS, K/Kellanova, EA, DBRG, BHVN…). PINNED_NOTE_V1 (descriptive, post hoc): Edge fires on such bars lost '
+        + '−3.8 pp (2021-23) / −3.5 pp (2024-26) vs +0.3 on other bars — a dead stock has no edge to give. Forward read '
+        + 'PINNED_FWD_V1 ≥ 2027-10-01 (likely the extension ≥ 2028-04-01); no veto before it. CSV: PINNED.'
       : s === '🌊'
       ? `🌊 MASS-BOTTOM day — bottom setups (WSH, QZC, 🧊CF, 🎯3, H1B, …) fired on ${Math.round((b?.mass_bottom_share ?? 0) * 100)} % of liquid names (threshold 32 %). `
         + 'Same for every ticker on this date. MASS_FIRE_DAY_V1: 10 such days 2021-26, SPY +60 sessions positive on 9 of 10 (mean +12 %) — but only 5 independent events, '
@@ -1039,6 +1045,7 @@ const ROWS = [
         + 'Not forward-tested. CSV: MACRO_VIX_UP.'
       : `CTX: ${s}`),
     chipCls: (s) => {
+      if (s === '📌') return 'bg-zinc-600 text-zinc-50 font-bold ring-1 ring-zinc-300'
       if (s.startsWith('⚡')) return 'bg-red-800 text-red-50 font-bold ring-1 ring-red-300'
       if (s.startsWith('🌱')) return 'bg-emerald-800 text-emerald-50 font-semibold ring-1 ring-emerald-300'
       if (s.includes('30%·')) return 'bg-slate-700 text-slate-100'
@@ -2504,6 +2511,8 @@ export default function SuperchartPanel({
       'TURN_W_RANK','TURN_PLUS_W_RANK',
       // ⚡/🌱 (HUMP_V1, 2026-10-24): days a rising run needed to reach +30 %, on that bar only
       'RUN30_DAYS',
+      // 📌 PINNED (PINNED_NOTE_V1, 2026-10-25): 20-close range ≤ 3 % and ATR ≤ 1.5 % — a stock stuck to one price (pending deal)
+      'PINNED',
       // 🅡 RITA (2026-10-25): the user's three Pine indicators, space-separated codes (backend/rita.py)
       'RITA',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -2811,6 +2820,7 @@ export default function SuperchartPanel({
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.turnw_rank ?? '', b.turnw_plus_rank ?? '',
       b.run30_days ?? '',
+      b.pinned ? 1 : 0,
       (b.rita ?? []).join(' '),
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
