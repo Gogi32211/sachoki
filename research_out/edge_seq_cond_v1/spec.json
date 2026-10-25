@@ -1,0 +1,32 @@
+{
+ "name": "EDGE_SEQ_COND_V1",
+ "sealed": "2026-10-25",
+ "question": "User ('ki, Edge-is shignit seqvensebi gamiteste'): after SEQ_TARGET_MINE_V1 (sequences alone = MINING_NULL), does the 2-3 bar code sequence ending on an Edge-board fire bar separate better from worse fires OF THE SAME SETUP, out of sample?",
+ "population": "Edge-board fires (research_out/udn_confirm_v1/common.py edge_fires), Book.ok, one row per (ticker, bar); fire codes exploded into setups (a bar with 2 codes counts in both setups)",
+ "targets": {
+  "primary": "Book.adj (entry open[t+1]+15bp, 15 % stop, trail clip(12xATR%,15,60) %, 60 bars, minus the date x band x ATR-quintile control mean)",
+  "secondary": "barrier_adj: +3 ATR before -3 ATR within 20 bars from open[t+1] (stop-first) minus the same-cell mean of all eligible bars — definition identical to SEQ_TARGET_MINE_V1"
+ },
+ "conditioners": "the 8 SEQ_TARGET_MINE_V1 family keys evaluated ON the fire bar (TZ2, TZ3, TZ2_VOL, TZ2_L, TZL2, TZ2_GAP, TZ2_BODY, TZ2_SFX); no repeat-drop (the fire is the event)",
+ "cell": "(setup, family, key); in = fires of that setup whose bar has the key; out = fires of the same setup without it",
+ "mining": {
+  "window": "MINE 2021-10-04..2023-12-31 only",
+  "eligible_cell": "n_in_MINE >= 100 AND >= 50 distinct days AND n_out_MINE >= 100",
+  "score": "(mean_in - mean_out) / se_in, se_in = day-clustered standard error of the cell (day sums)",
+  "top_set": "top 1 % of eligible cells by score (at least 10)",
+  "bottom_set": "bottom 1 % (at least 10)"
+ },
+ "deciding_test": {
+  "statistic": "VERIFY n_in-weighted mean over the set's cells of (mean_in_V - mean_out_V); cells with n_in_V < 10 carry weight 0",
+  "placebo": "1000 random sets of the same size from the eligible cells (seed 20261030), same statistic",
+  "rule": "BOOSTER side continues only if top statistic > placebo 95th pct AND > 0; DAMPER side only if bottom statistic < placebo 5th pct AND < 0; otherwise that side = MINING_NULL and no per-cell candidates are reported"
+ },
+ "per_cell_verdict": {
+  "m": "number of cells in the sets that passed",
+  "booster": "VERIFY n_in >= 50 and >= 30 days; diff >= +1.0 pp; one-sided lower bound (alpha 0.05/m, 5000 day-clustered draws of ci_diff) > 0; >= 2 of 2024/2025/2026 diff > 0; barrier_adj diff > 0",
+  "damper": "mirror (<= -1.0, upper bound < 0, >= 2 of 3 years < 0, barrier diff < 0)",
+  "outcome": "CELL_CANDIDATE -> forward seal before any Brain use; else NOT_CONFIRMED"
+ },
+ "descriptive": ["rank IC (Spearman) MINE score vs VERIFY diff over eligible cells with n_in_V >= 20, overall and per family", "per setup: number of eligible cells"],
+ "stop_rules": ["sealed before any number", "no other families, setups, thresholds or targets", "VERIFY read once"]
+}
