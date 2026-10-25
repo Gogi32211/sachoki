@@ -999,6 +999,16 @@ def query_exact_sequence(
                         f"ON tp.ticker = b0.ticker AND tp.date = CAST(b0.date AS DATE)")
         else:
             base_cte = f"SELECT *, CAST(NULL AS SMALLINT) AS turn_pct, CAST(NULL AS SMALLINT) AS turn_plus FROM ({base_cte}) b0"
+        # 🎯 defined targets (2026-10-25, seq_outcome_labels.py → data/seq_outcomes.parquet): book_adj = the BOOK exit minus
+        # the same-day/band/ATR control; bar_hit/bar_adj = +3 ATR before −3 ATR in 20 bars (raw / minus its control). 1D only.
+        _so_path = _os.path.join(_os.path.dirname(_tp_path), "seq_outcomes.parquet")
+        _has_so = tf == "1d" and _os.path.exists(_so_path)
+        if _has_so:
+            base_cte = (f"SELECT b1.*, so.book_adj, so.bar_hit, so.bar_adj FROM ({base_cte}) b1 LEFT JOIN read_parquet('{_so_path}') so "
+                        f"ON so.ticker = b1.ticker AND so.date = CAST(b1.date AS DATE)")
+        else:
+            base_cte = (f"SELECT *, CAST(NULL AS FLOAT) AS book_adj, CAST(NULL AS FLOAT) AS bar_hit, "
+                        f"CAST(NULL AS FLOAT) AS bar_adj FROM ({base_cte}) b1")
 
         # ── Build LAG SELECT clause ─────────────────────────────────────────
         # current bar = lag 0, oldest = lag n-1
@@ -1058,6 +1068,7 @@ def query_exact_sequence(
         select_cols.append("(LEAD(close, 5)  OVER w / close - 1) * 100 AS lf_5d")
         select_cols.append("(LEAD(close, 10) OVER w / close - 1) * 100 AS lf_10d")
         select_cols.append("(LEAD(close, 20) OVER w / close - 1) * 100 AS lf_20d")
+        select_cols += ["book_adj AS ba_0", "bar_hit AS bh_0", "bar_adj AS bj_0"]
 
         # ── Build WHERE conditions per bar ────────────────────────────────────
         # Every categorical line goes through _multi_cond, which supports '%'
@@ -1229,6 +1240,48 @@ def query_exact_sequence(
                 for r in conn.execute(rows_sql).fetchall()
             ]
 
+        # ── 🎯 defined targets: per-day sums → mean + day-clustered 95 % interval ──
+        targets = None
+        if matches > 0 and _has_so:
+            tg_sql = f"""
+            WITH base AS (
+              {base_cte}
+            ),
+            lagged AS (
+              SELECT {", ".join(select_cols)}
+              FROM base
+              WINDOW w AS (PARTITION BY ticker ORDER BY date)
+            )
+            SELECT CAST(date AS DATE) d, SUM(ba_0), COUNT(ba_0), SUM(bj_0), SUM(bh_0), COUNT(bj_0)
+            FROM lagged
+            WHERE {" AND ".join(conds + ["ba_0 IS NOT NULL"])}
+            GROUP BY 1
+            """
+            _td = conn.execute(tg_sql).fetchall()
+
+            def _clustered(si, wi):
+                import math
+                W = sum(wi)
+                if W < 2:
+                    return None, None, None
+                m = sum(si) / W
+                se = math.sqrt(sum((s - m * w) ** 2 for s, w in zip(si, wi))) / W
+                return round(m, 2), round(m - 1.96 * se, 2), round(m + 1.96 * se, 2)
+            if _td:
+                ba = _clustered([r[1] for r in _td], [r[2] for r in _td])
+                bj = _clustered([r[3] for r in _td], [r[5] for r in _td])
+                nb_ = sum(r[5] for r in _td)
+                targets = {"n": int(sum(r[2] for r in _td)), "days": len(_td),
+                           "book_adj": ba[0], "book_adj_lo": ba[1], "book_adj_hi": ba[2],
+                           "bar_hit": round(sum(r[4] for r in _td) / nb_, 1) if nb_ else None,
+                           "bar_adj": bj[0], "bar_adj_lo": bj[1], "bar_adj_hi": bj[2]}
+                # the two study windows — a real effect shows in BOTH (mined sequences keep ~0 % of their MINE edge)
+                for lab, lo_, hi_ in (("21-23", "0000", "2023-12-31"), ("24-26", "2024-01-01", "9999")):
+                    sub = [r for r in _td if lo_ <= str(r[0]) <= hi_]
+                    w_ = sum(r[2] for r in sub)
+                    targets[f"book_adj_{lab}"] = _clustered([r[1] for r in sub], [r[2] for r in sub]) if w_ >= 2 else (None, None, None)
+                    targets[f"n_{lab}"] = int(w_)
+
         # ── Next-bar signal distribution — what T/Z fires on the bar AFTER the
         # matched sequence. Excludes end-of-data rows (no next bar exists). ──────
         next_bar, next_bar_total = [], 0
@@ -1333,6 +1386,7 @@ def query_exact_sequence(
             "outcomes":        outcomes,
             "next_bar":        next_bar,
             "next_bar_total":  next_bar_total,
+            "targets":         targets,
             "pivot_lr":        pivot_lr,
             "n_bars":          n,
             "strictness":      strict,

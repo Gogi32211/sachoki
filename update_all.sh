@@ -201,6 +201,10 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     # data/rita_signals.parquet, read by the Ultra rows / filters / CSV and the RITA study. ~1 min, display layer.
     echo "──── 🅡 RITA store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python rita_build.py || echo "  ⚠ RITA store failed (Ultra RITA filters show the previous day)"
+    # 🎯 defined targets for the Exact Sequence tab (2026-10-25): book exit vs control + ±3 ATR barrier per bar →
+    # data/seq_outcomes.parquet. ~10 s.
+    echo "──── 🎯 sequence targets  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python seq_outcome_labels.py || echo "  ⚠ sequence targets failed (Exact Sequence shows the previous day)"
     echo "──── ⚖️ EVIDENCE store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python evidence_build.py || { echo "  ⚠ EVIDENCE store failed"; DEGRADED=1; }
     # 🗓 weekly context (WEEKLY_CTX_V1, 2026-10-24): previous-week ⚖️W + weekly-bar Edge codes → data/weekly_ctx.parquet,

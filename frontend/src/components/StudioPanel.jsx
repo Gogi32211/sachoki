@@ -1173,6 +1173,67 @@ function ExactBarSlot({ idx, isLast, bar, onChange, totalBars }) {
   )
 }
 
+// 🎯 Defined targets (2026-10-25, user "ar vicit ras vzomavt, sadamde unda mivides fasi"): every match is measured like the
+// sealed studies — the BOOK exit vs a same-day/band/ATR control, and +3 ATR before −3 ATR. Backend: seq_outcome_labels.py.
+function TargetBand({ t }) {
+  if (!t) return null
+  const pp = v => v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(2)}`
+  const tone = (lo, hi) => lo > 0 ? 'text-lime-300' : hi < 0 ? 'text-red-300' : 'text-md-on-surface-var'
+  const a = t['book_adj_21-23'] || [], b = t['book_adj_24-26'] || []
+  const both = a[1] > 0 && b[1] > 0, bothNeg = a[2] < 0 && b[2] < 0
+  const Win = ({ lab, w, n }) => (
+    <span className="font-mono">
+      <span className="text-md-on-surface-var/50">{lab}</span>{' '}
+      <span className={tone(w[1], w[2])}>{pp(w[0])}</span>
+      <span className="text-md-on-surface-var/40"> [{pp(w[1])}, {pp(w[2])}] n {fmtNum(n)}</span>
+    </span>
+  )
+  return (
+    <div className="rounded border border-cyan-700/40 bg-cyan-900/10 p-2">
+      <div className="text-[10px] font-semibold mb-1.5 flex flex-wrap items-baseline gap-x-2">
+        <span className="text-cyan-300">🎯 Defined target · 1D</span>
+        <span className="font-mono text-md-on-surface-var/60">{fmtNum(t.n)} labelled · {fmtNum(t.days)} days</span>
+        <span className="font-normal text-md-on-surface-var/45">· liquid bars (close ≥ $8, ≥ $3M/day) with 60 bars of future</span>
+      </div>
+      <div className="flex gap-2 flex-wrap items-stretch">
+        <div className="rounded border border-cyan-700/30 bg-md-surface-high/30 px-3 py-2 flex-1 min-w-[260px]"
+             title="Entry next open +15bp, 15 % stop, trail clip(12×ATR%, 15, 60) %, max 60 bars — minus a random stock's result on the same day, in the same price band and ATR quintile. 0 = no better than random. [ ] = 95 % interval, clustered by day.">
+          <div className="text-[11px] text-cyan-300 font-semibold mb-0.5">Book result vs control</div>
+          <div className="flex items-baseline gap-2">
+            <span className={cls('text-2xl font-mono font-bold', tone(t.book_adj_lo, t.book_adj_hi))}>{pp(t.book_adj)}</span>
+            <span className="text-[10px] font-mono text-md-on-surface-var/60">pp [{pp(t.book_adj_lo)}, {pp(t.book_adj_hi)}]</span>
+          </div>
+          <div className="text-[10px] mt-1 flex flex-col gap-0.5">
+            <Win lab="2021-23" w={a} n={t['n_21-23']} />
+            <Win lab="2024-26" w={b} n={t['n_24-26']} />
+          </div>
+          <div className={cls('text-[10px] mt-1 font-semibold',
+            both ? 'text-lime-300' : bothNeg ? 'text-red-300' : 'text-amber-300/80')}>
+            {both ? '✓ above 0 in BOTH windows' : bothNeg ? '✗ below 0 in BOTH windows' : '⚠ not in both windows — treat as noise'}
+          </div>
+        </div>
+        <div className="rounded border border-cyan-700/30 bg-md-surface-high/30 px-3 py-2 flex-1 min-w-[220px]"
+             title="From the next open: does price touch +3 ATR before −3 ATR within 20 bars? (both in one bar = down first). Unconditional rate ≈ 32 %. 'vs control' subtracts the rate of all bars on the same day, price band and ATR quintile.">
+          <div className="text-[11px] text-cyan-300 font-semibold mb-0.5">+3 ATR before −3 ATR · 20 bars</div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-2xl font-mono font-bold text-md-on-surface">{t.bar_hit ?? '—'}%</span>
+            <span className="text-[10px] text-md-on-surface-var/50">base ≈ 32 %</span>
+          </div>
+          <div className="text-[10px] font-mono mt-1">
+            <span className="text-md-on-surface-var/50">vs control </span>
+            <span className={tone(t.bar_adj_lo, t.bar_adj_hi)}>{pp(t.bar_adj)}</span>
+            <span className="text-md-on-surface-var/40"> pp [{pp(t.bar_adj_lo)}, {pp(t.bar_adj_hi)}]</span>
+          </div>
+        </div>
+      </div>
+      <div className="text-[9px] text-md-on-surface-var/45 mt-1.5">
+        One lookup among many: SEQ_TARGET_MINE_V1 mined 5,686 sequences — the best 1 % (2021-23: +2.30 pp) gave −0.02 pp in 2024-26.
+        A single good-looking result is expected by chance; trust only what holds in both windows, then seal it.
+      </div>
+    </div>
+  )
+}
+
 // One compact outcomes band: HH / HL pivot boxes + 5/10/20 forward-return cells,
 // all in a single row. Reused for 1D and 1H so the two timeframes line up.
 function SeqBand({ o, label, fwdUnits, matches, baseline, hint, accent, labelColor, onTickerClick }) {
@@ -1760,6 +1821,8 @@ export function ExactSequenceTab({ tf: tfProp = '1d' } = {}) {
                 </span>
               </div>
 
+              <TargetBand t={result.targets} />
+
               {/* 1D band — HH/HL pivots + 5/10/20d forward returns, one row */}
               <SeqBand o={o} label="1D" labelColor="text-emerald-300"
                        fwdUnits={['5d', '10d', '20d']}
@@ -2253,6 +2316,7 @@ export function QSequenceTab({ tf: tfProp = '1d' } = {}) {
                 </span>
               </div>
 
+              <TargetBand t={result.targets} />
               <SeqBand o={o} label={tfProp.toUpperCase()} labelColor="text-sky-300" fwdUnits={fwdMain}
                        accent="border-sky-700/30 bg-sky-900/10" matches={result.matches}
                        onTickerClick={() => openTickerModal(tfProp)} />
