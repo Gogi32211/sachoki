@@ -1,0 +1,24 @@
+{
+ "name": "SEQ_GROUPS_V1",
+ "sealed": "2026-10-25",
+ "question": "User (option B, groups proposed and approved 'ki, gaakete'): do 3-5 bar sequences of SEMANTIC TZ groups add what exact codes did not — standalone, and inside Edge fires within the same setup — out of sample and beyond their own last 2 bars?",
+ "groups": {
+  "B_REV": ["T1G", "T1", "T4"], "B_REVw": ["T3", "T5"], "B_PAUSE": ["T9", "T10"], "B_CONT+": ["T2G", "T6"], "B_CONT": ["T2"], "B_FADE": ["T11", "T12"],
+  "S_REV": ["Z1G", "Z1", "Z4"], "S_REVw": ["Z3", "Z5", "Z12"], "S_PAUSE": ["Z9", "Z10"], "S_CONT+": ["Z2G", "Z6"], "S_CONT": ["Z2"], "S_ABSORB": ["Z11", "Z7"],
+  "source": "signal_engine.py bar formulas (reversal vs continuation vs pause vs absorption, strong vs weak); defined before any outcome",
+  "token": "group of TZ = t_sig else z_sig"
+ },
+ "families": {
+  "G3": {"key": "group[t-2] > group[t-1] > group[t]", "last2_control": "group[t-1] > group[t]"},
+  "G4": {"key": "group[t-3..t]", "last2_control": "group[t-1] > group[t]"},
+  "G5": {"key": "group[t-4..t]", "last2_control": "group[t-1] > group[t]"},
+  "same_ticker": "all bars of a sequence belong to the same ticker"
+ },
+ "targets": "identical to SEQ_LONG_V1: primary Book.adj, secondary barrier_adj (+3 ATR before -3 ATR within 20 bars, stop-first, minus same-cell mean)",
+ "universe": "common.py Book.ok; MINE 2021-10-04..2023-12-31, VERIFY 2024-01-01..2026-07-20; sequence end bars on Book.liq",
+ "part_1_standalone": "identical rules to SEQ_LONG_V1 part_1 (events with 5-bar repeat drop; eligible n_MINE >= 300 and >= 100 days; day-clustered t; top/bottom 1 % (>= 10); deciding vs 1000 random same-size sets, seed 20261104; per-key: VERIFY n >= 100, >= 50 days, mean >= +1.0 (<= -1.0), one-sided bound alpha 0.05/m beyond 0, >= 2 of 3 years, vs last-2 control diff >= +0.5 (<= -0.5) with one-sided 95 % bound beyond 0, barrier same sign)",
+ "part_2_edge": "identical rules to SEQ_LONG_V1 part_2 (Edge fires exploded by setup; cell = setup x family x key; eligible n_in_MINE >= 100, >= 50 days, n_out >= 100; score (mean_in - mean_out)/se_in; top/bottom 1 % (>= 10); deciding vs 1000 random sets; per-cell: VERIFY n_in >= 50, >= 30 days, diff >= +1.0, bound alpha 0.05/m, 2 of 3 years, vs last-2 control in the same setup >= +0.5 with 95 % bound, barrier same sign)",
+ "outcome": "candidates -> forward seal (2026-10-26..2027-03-31, read >= 2027-10-01) before any Brain use; else NOT_CONFIRMED",
+ "descriptive": ["rank IC MINE vs VERIFY per family", "set share per family", "group base rates"],
+ "stop_rules": ["sealed before any number", "no regrouping, other lengths or thresholds after seeing results", "VERIFY read once"]
+}
