@@ -1,0 +1,17 @@
+{
+ "name": "CYCLE_Z2T1_FWD_V1",
+ "sealed": "2026-10-25",
+ "type": "FORWARD — prospective; the theme was read off RSI_CYCLE_SEQ_V1's selected keys (MINE + VERIFY seen), so only unseen data can confirm it",
+ "question": "User ('ki' to: W3, equalised for RSI and distance to the high, Book target, forward seal on the Z2/Z2G → T1/T1G theme): at a phase-2 hold point, does a heavy-bear → reversal sequence make MONEY versus other hold points at the same RSI and the same distance to the prior high?",
+ "seen_in_sample": "RSI_CYCLE_SEQ_V1 (ebcece1c33b9d0a9): W3 top-10 keys (mostly Z2/Z2G-L46 → T1/T1G-L3) breakout odds +6.1 pp VERIFY (+3.0 / +4.0 within RSI / distance quintiles) but Book.adj only +0.22 pp",
+ "point_W3": "phase-2 hold r: RSI14 crosses above 60 at u; RSI < 50 at some bar p in u..u+40 (H = max high u..p-1); r = first bar in p..p+30 with RSI >= 50 before any bar with RSI < 40 (identical to RSI_CYCLE_SEQ_V1); canonical 1D bars, frozen_common Book.ok at r",
+ "theme": "TZ[r] in {T1, T1G} AND TZ of at least one of bars r-1..r-4 (same ticker) in {Z2, Z2G}; TZ = t_sig else z_sig; any L",
+ "strata": "RSI14 at r quintile x distance quintile, distance = (max high of the 40 bars before r / close[r] - 1) / ATR%[r]; quintile cut points from ALL W3 points of the read window (outcome-free)",
+ "outcome": "frozen_common Book.adj at r (sha256[:16] ccad8aaa93cb4d5b): entry open[r+1]+15bp, 15 % stop, trail clip(12 x ATR%, 15, 60), 60 bars, minus the date x band x ATR-quintile control mean",
+ "test": "stratified difference = sum over strata of n_theme(s) * (mean adj theme(s) - mean adj non-theme(s)) / sum n_theme(s) (strata with >= 1 of each); day-clustered bootstrap 2000 draws (seed 20261103), whole statistic per draw; one-sided LOWER bound = 5th percentile",
+ "k": 1,
+ "pass": "lower bound > 0 AND estimate >= +1.0 pp AND n_theme >= 100; n_theme < 100 -> THIN, no verdict, one pre-registered extension read >= 2028-04-01 over points 2026-10-26 .. 2027-09-30",
+ "window": {"events": "point dates 2026-10-26 .. 2027-03-31", "read_not_before": "2027-10-01", "reads": "ONCE (READ_LEDGER); --census any time (counts only); --selftest on 2025-01-02..2025-06-30 (already seen)"},
+ "descriptive": ["breakout odds (close > H in r+1..r+20 before RSI < 40) theme vs non-theme, raw and stratified", "raw Book.adj both groups", "theme tickers"],
+ "builds": "nothing before the read. PASS -> the user decides on a Brain booster / Superchart marker; FAIL -> closed"
+}
