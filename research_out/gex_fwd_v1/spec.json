@@ -1,0 +1,22 @@
+{
+ "name": "GEX_FWD_V1",
+ "sealed": "2026-10-25",
+ "type": "FORWARD — the GEX log (data/gex_edge_log.parquet) has been written nightly since 2026-07-21 but no outcome was ever joined to it; this seal is set before any outcome is looked at",
+ "question": "User ('gaagrzele zebna' → plan A 'ki'): among Edge fires of the SAME setup, does the options state on the log day change the Book outcome?",
+ "data": "data/gex_edge_log.parquet rows (date, ticker, edge, regime, dist_putwall, dist_flip, vrp …); date = NY session the snapshot belongs to (post-close); edge = base Edge code active on that session (may carry an age, i.e. fired up to a few sessions earlier)",
+ "event": "a (ticker, edge) row whose (ticker, edge) did not appear on any of the previous 5 log dates (first appearance of an active Edge code); one row per (date, ticker, edge)",
+ "hypotheses": {
+  "H1": "regime == 'negative' (dealers short gamma, amplify) vs 'positive'",
+  "H2": "put wall within 2 % below spot: -2 <= dist_putwall <= 0 vs other rows with a put wall",
+  "H3": "spot below the gamma flip: dist_flip > 0 vs dist_flip <= 0 (rows with a flip)",
+  "H4": "options cheap vs realised move: 0 < vrp <= 0.65 vs vrp > 0.65",
+  "k": 4
+ },
+ "outcome": "frozen_common Book.adj (sha256[:16] ccad8aaa93cb4d5b) at the log-date bar: entry open[next]+15bp, 15 % stop, trail clip(12 x ATR%, 15, 60), 60 bars, minus the date x band x ATR-quintile control mean; rows outside frozen_common Book.ok are dropped",
+ "statistic": "within-setup difference = sum over edge codes of n_flag(e) * (mean adj flagged(e) - mean adj unflagged(e)) / sum n_flag(e), codes with >= 5 rows on each side; day-clustered bootstrap 2000 draws (seed 20261105), whole statistic per draw",
+ "pass": "per hypothesis: estimate >= +1.0 pp AND one-sided lower bound at alpha 0.05/4 (1.25th percentile) > 0 AND n_flag >= 300 events on >= 40 days; a NEGATIVE mirror (estimate <= -1.0, upper bound at 98.75th < 0) is reported as VETO_SIGNAL; n_flag < 300 -> THIN",
+ "window": {"events": "log dates 2026-07-21 .. 2026-12-31", "read_not_before": "2027-04-01", "reads": "ONCE (READ_LEDGER); --census any time (counts only, no outcomes)"},
+ "extension": "THIN hypotheses get ONE pre-registered extension read >= 2027-10-01 over log dates 2026-07-21 .. 2027-06-30",
+ "descriptive": ["raw Book.adj per group", "per-setup differences for setups with >= 50 flagged events", "optionable share of Edge fires"],
+ "builds": "nothing before the read; PASS -> the user decides on a 💠 booster/veto in the Brain (like 🥇lead-in-lag)"
+}
