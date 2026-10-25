@@ -1,0 +1,84 @@
+[   42s] refs ready; ETF rows 4611
+[  110s] chunk 2004-01-02..2008-12-31: rows 3,089,528, OB days 243,619, fires 1,125,063
+[  174s] chunk 2009-01-01..2012-12-31: rows 2,757,448, OB days 271,074, fires 783,629
+[  243s] chunk 2013-01-01..2016-12-31: rows 3,110,906, OB days 163,519, fires 1,069,272
+[  336s] chunk 2017-01-03..2021-09-30: rows 4,132,421, OB days 311,117, fires 1,211,861
+[  353s] fires with outcomes 3718637 unique ticker-days 2249638
+[  355s] A {'pooled_GOOD_ret': 1.084, 'pooled_BAD_ret': 1.379, 'years_BAD_below_GOOD': '8/18', 'pooled_adj_GOOD': 0.055, 'pooled_adj_BAD': 0.093, 'verdict': 'VETO_NOT_SUPPORTED'}
+[  368s] B summary {'FAILS': 56, 'WEAK': 18, 'THIN': 2}
+  FAILS  🧲Z9-HL 🟡watch                n    406 adj 1.117 lb -2.171 yrs 11/18
+  FAILS  🌉Z1G→T4 🟡watch               n    322 adj 1.089 lb -1.887 yrs 9/17
+  FAILS  🪨+ T1G-NB·L34pre             n    556 adj 1.0 lb -0.824 yrs 9/18
+  FAILS  T1-CapBounce🌀SC              n    443 adj 0.969 lb -1.14 yrs 10/18
+  WEAK   🥇G3·LEAD-in-LAG              n   4682 adj 0.811 lb -0.588 yrs 12/18
+  FAILS  🏆L34→L34+RS                  n    749 adj 0.793 lb -0.895 yrs 10/18
+  WEAK   🪨T1G-NB🏆RS                   n   1964 adj 0.662 lb -0.485 yrs 12/18
+  WEAK   🎯T3-RS-Dip                   n  22065 adj 0.654 lb 0.11 yrs 13/18
+  WEAK   Atomic-R                     n  12775 adj 0.652 lb -0.176 yrs 14/18
+  WEAK   🧊Coil-Floor                  n 122424 adj 0.629 lb 0.279 yrs 14/18
+  WEAK   RTB-Base🏆RS                  n  39772 adj 0.619 lb 0.244 yrs 15/18
+  WEAK   ⚡G3-Abs🏆RS                   n  10421 adj 0.605 lb -0.326 yrs 15/18
+  WEAK   Washout🏆RS                   n  16794 adj 0.602 lb -0.155 yrs 12/18
+  FAILS  🏆L34→L34                     n   1490 adj 0.564 lb -0.871 yrs 11/18
+  WEAK   D+L1🏆RS                      n   7624 adj 0.546 lb -0.171 yrs 11/18
+  WEAK   🎬StopVol-Deep                n   5162 adj 0.539 lb -0.408 yrs 13/18
+  WEAK   G3-Abs🕯️mid                  n  10792 adj 0.465 lb -0.423 yrs 9/18
+  FAILS  🥇G3A·LEAD-in-LAG             n   2763 adj 0.437 lb -1.025 yrs 11/18
+  WEAK   Atomic🏆RS💎                   n  59127 adj 0.393 lb 0.021 yrs 14/18
+  FAILS  🥪T2G-Sandwich🏆RS             n   1176 adj 0.393 lb -1.098 yrs 10/18
+  WEAK   ⚡G3-Abs                      n  36883 adj 0.36 lb -0.234 yrs 12/18
+  FAILS  🎯T1-RS-Dip                   n  11259 adj 0.359 lb -0.317 yrs 11/18
+  FAILS  Spring🌀SC                    n   4797 adj 0.323 lb -0.467 yrs 9/18
+  WEAK   🎬StopVol-Confirm             n  18173 adj 0.319 lb -0.172 yrs 12/18
+  FAILS  FailedBear-Turn              n   4109 adj 0.302 lb -0.457 yrs 11/18
+  FAILS  L43-TRIPLE🕯️mid              n   1130 adj 0.293 lb -1.266 yrs 12/18
+  FAILS  L43-TRIPLE🏆RS                n   1353 adj 0.274 lb -1.497 yrs 9/18
+  WEAK   Zone-Retest-DiT              n 197465 adj 0.256 lb 0.057 yrs 11/18
+  FAILS  G3+RL                        n  14608 adj 0.233 lb -0.655 yrs 7/18
+  FAILS  📐RSI-Div🏆RS                  n   7227 adj 0.2 lb -0.796 yrs 12/18
+  WEAK   Atomic🌀SC                    n  54945 adj 0.195 lb -0.148 yrs 11/18
+  FAILS  Spring🔑                      n   5202 adj 0.195 lb -0.583 yrs 9/18
+  FAILS  🥇L43·LEAD-in-LAG             n    383 adj 0.169 lb -4.424 yrs 8/11
+  FAILS  👑Z1G-CROWN 🟡watch            n   1906 adj 0.153 lb -2.222 yrs 10/18
+  FAILS  G3-gap                       n  74474 adj 0.139 lb -0.373 yrs 9/18
+  FAILS  Spring                       n   9767 adj 0.139 lb -0.515 yrs 11/18
+  FAILS  🧺SEQ-20 🟡watch               n   1548 adj 0.132 lb -1.089 yrs 12/18
+  FAILS  ZRT🟢L46                      n  46859 adj 0.13 lb -0.146 yrs 11/18
+  FAILS  L43-TRIPLE                   n   6815 adj 0.129 lb -0.632 yrs 9/18
+  WEAK   P55                          n 122753 adj 0.127 lb -0.11 yrs 11/18
+  WEAK   Parabola                     n 429315 adj 0.124 lb -0.024 yrs 12/18
+  FAILS  ZRT🟢L46🔵dw                   n  37097 adj 0.116 lb -0.192 yrs 10/18
+  FAILS  Washout                      n 126634 adj 0.114 lb -0.28 yrs 9/18
+  FAILS  L43🔵dwell                    n   5418 adj 0.111 lb -0.804 yrs 10/18
+  FAILS  Atomic                       n 205510 adj 0.099 lb -0.198 yrs 10/18
+  FAILS  Zone-Retest                  n 908994 adj 0.064 lb -0.091 yrs 10/18
+  FAILS  ppr×NS 🕐24-26 🟡watch         n  25886 adj 0.05 lb -0.295 yrs 10/18
+  FAILS  🔄DualReclaim🏆RS              n  11661 adj 0.049 lb -0.645 yrs 8/18
+  FAILS  T1-CapBounce                 n   1076 adj 0.017 lb -1.701 yrs 9/18
+  FAILS  D+L1🔵dwell                   n   8366 adj -0.03 lb -0.599 yrs 10/18
+  FAILS  G3→L46 🕐                     n 121454 adj -0.055 lb -0.378 yrs 9/18
+  FAILS  Z11-T11🏆RS                   n    346 adj -0.061 lb -3.242 yrs 7/14
+  FAILS  D+L1                         n  20470 adj -0.067 lb -0.549 yrs 8/18
+  FAILS  Washout🌀SC                   n  26722 adj -0.094 lb -0.453 yrs 7/18
+  FAILS  D+L1🌀SC                      n   8778 adj -0.118 lb -0.696 yrs 9/18
+  FAILS  G3-Abs🎋TLS                   n   2583 adj -0.124 lb -1.53 yrs 9/18
+  FAILS  Washout🧊CONSO                n  54648 adj -0.13 lb -0.457 yrs 7/18
+  FAILS  NS→SC                        n   2973 adj -0.132 lb -1.523 yrs 9/18
+  FAILS  D+L1🔑                        n   9565 adj -0.153 lb -0.652 yrs 9/18
+  FAILS  RTB-Base 🟡watch              n 339456 adj -0.21 lb -0.413 yrs 10/18
+  FAILS  ND→SC→L46 🕐                  n    832 adj -0.229 lb -2.298 yrs 9/17
+  FAILS  RTB-Base🧊CONSO               n 311873 adj -0.24 lb -0.435 yrs 9/18
+  FAILS  📐RSI-Div🏆RS deep             n   3798 adj -0.284 lb -1.711 yrs 9/18
+  FAILS  D+L1🧱OB                      n    867 adj -0.314 lb -2.981 yrs 7/18
+  FAILS  Spring🏆RS                    n   1432 adj -0.314 lb -1.993 yrs 8/16
+  FAILS  G3→G3→RL                     n   4346 adj -0.361 lb -1.323 yrs 5/18
+  FAILS  L34camp→REV                  n   1764 adj -0.37 lb -1.603 yrs 8/18
+  FAILS  🔄DualReclaim deep            n   3106 adj -0.577 lb -1.644 yrs 8/18
+  FAILS  G3→G3                        n  94410 adj -0.609 lb -0.938 yrs 4/18
+  FAILS  Z11-T11                      n   1632 adj -0.639 lb -2.004 yrs 9/18
+  FAILS  Z-Absorb💎$21-89              n    253 adj -0.645 lb -3.462 yrs 7/16
+  FAILS  RTB-Base🧱OB                  n   3476 adj -0.887 lb -2.171 yrs 5/18
+  FAILS  Z-Absorb-Turn                n    407 adj -1.393 lb -3.908 yrs 7/17
+  FAILS  🌉v2 Z1G→T3/T6 🟡watch         n    244 adj -1.518 lb -4.026 yrs 3/12
+  THIN   FailedBear🧱OB                n     72 adj None lb None yrs None
+  THIN   G3→G3→RL🧱OB                  n     10 adj None lb None yrs None
