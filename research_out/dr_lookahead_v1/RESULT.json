@@ -1,0 +1,162 @@
+{
+ "dr_days_prod": 571663,
+ "dr_days_causal": 504346,
+ "setups": {
+  "Washout\ud83d\udd50DR": {
+   "production_MINE": [
+    1.383,
+    0.087,
+    2.711,
+    1433
+   ],
+   "production_VERIFY": [
+    1.441,
+    -0.379,
+    3.192,
+    1349
+   ],
+   "causal_MINE": [
+    1.507,
+    0.23,
+    2.875,
+    1387
+   ],
+   "causal_VERIFY": [
+    1.515,
+    -0.369,
+    3.316,
+    1303
+   ]
+  },
+  "Zone-Retest\ud83d\udd50DR": {
+   "production_MINE": [
+    0.802,
+    0.225,
+    1.361,
+    10754
+   ],
+   "production_VERIFY": [
+    1.823,
+    1.132,
+    2.58,
+    11212
+   ],
+   "causal_MINE": [
+    0.776,
+    0.209,
+    1.355,
+    10342
+   ],
+   "causal_VERIFY": [
+    1.801,
+    1.073,
+    2.592,
+    10830
+   ]
+  },
+  "L43-TRIPLE\ud83d\udd50DR": {
+   "production_MINE": [
+    7.973,
+    3.536,
+    11.463,
+    90
+   ],
+   "production_VERIFY": [
+    1.83,
+    -2.16,
+    5.825,
+    150
+   ],
+   "causal_MINE": [
+    8.161,
+    3.784,
+    11.807,
+    89
+   ],
+   "causal_VERIFY": [
+    1.96,
+    -1.645,
+    5.539,
+    146
+   ]
+  },
+  "RTB-Base\ud83d\udd50DR": {
+   "production_MINE": [
+    1.558,
+    0.536,
+    2.576,
+    3656
+   ],
+   "production_VERIFY": [
+    1.028,
+    0.085,
+    1.98,
+    2577
+   ],
+   "causal_MINE": [
+    1.53,
+    0.46,
+    2.6,
+    3296
+   ],
+   "causal_VERIFY": [
+    1.073,
+    0.039,
+    2.144,
+    2354
+   ]
+  },
+  "G3\u2192G3\ud83d\udd50DR": {
+   "production_MINE": [
+    -0.218,
+    -2.232,
+    2.034,
+    1185
+   ],
+   "production_VERIFY": [
+    2.09,
+    0.109,
+    4.572,
+    2120
+   ],
+   "causal_MINE": [
+    -0.19,
+    -2.22,
+    2.214,
+    1089
+   ],
+   "causal_VERIFY": [
+    2.122,
+    -0.019,
+    4.627,
+    1963
+   ]
+  },
+  "QZ-Capit\ud83d\udd50DR": {
+   "production_MINE": [
+    1.133,
+    0.248,
+    2.036,
+    3020
+   ],
+   "production_VERIFY": [
+    1.36,
+    0.055,
+    2.592,
+    2722
+   ],
+   "causal_MINE": [
+    1.184,
+    0.257,
+    2.124,
+    2557
+   ],
+   "causal_VERIFY": [
+    1.561,
+    0.231,
+    3.017,
+    2293
+   ]
+  }
+ }
+}

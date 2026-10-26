@@ -272,8 +272,13 @@ def _load_h1_dr():
                                   CAST(coalesce(pc < -100 AND cc >= -100, false) AS INT) cx FROM b),
                      g AS (SELECT ticker, date, rx,
                                   max(cx) OVER (PARTITION BY ticker ORDER BY date
-                                                ROWS BETWEEN 14 PRECEDING AND 14 FOLLOWING) nx FROM f)
-                SELECT ticker || '|' || substr(CAST(date AS VARCHAR), 1, 10) k FROM g WHERE rx AND nx = 1
+                                                ROWS BETWEEN 14 PRECEDING AND CURRENT ROW) np,
+                                  max(cx) OVER (PARTITION BY ticker, substr(CAST(date AS VARCHAR), 1, 10) ORDER BY date
+                                                ROWS BETWEEN CURRENT ROW AND 14 FOLLOWING) nf FROM f)
+                -- CAUSAL (2026-10-26, DR_LOOKAHEAD_V1): the CCI reclaim may follow the RSI cross only WITHIN the same
+                -- session (known by its close); the old ±14 window reached into the next 1-2 sessions (12 % of DR days).
+                -- Measured impact on the six 🕐DR setups ≈ 0 (QZ-Capit🕐DR VERIFY +1.36 → +1.56).
+                SELECT ticker || '|' || substr(CAST(date AS VARCHAR), 1, 10) k FROM g WHERE rx AND (np = 1 OR nf = 1)
             """).fetchall()
             c.close()
             _H1_DR = frozenset(h[0] for h in hits)
