@@ -1,0 +1,17 @@
+{
+ "name": "EDGE_HIST_V2",
+ "sealed": "2026-10-26",
+ "question": "User ('es gavaketot pirvel rigshi'): the 31 Edge setups that need 1H / 15m inputs — do they pay on 2004-2021?",
+ "data": "20-year 1D studio DB (as EDGE_HIST_V1) + 20-year 1H / 15m feature DBs (backend/hist_intraday_features.py: production engines on raw API RTH bars; contract on the 2021-Q4 overlap T/Z/L/vol 100 %, RSI 99.97 %, line5 99 %, CCI 97-99.6 %)",
+ "setups": "research_out/edge_hist_v2/setups.json (the 31 'not_testable_intraday' of EDGE_HIST_V1), frozen before any outcome",
+ "loaders": "edge_replay intraday loaders unchanged in logic, pointed at the hist 1H / 15m DBs (tf_db_path / db_path patched); m15 day-RSI = build_m15_dayrsi.py SQL on hist 15m; 1H capit = h1_capit_build.build() on hist 1H; DR = the CAUSAL version (fix 217ba7a); OB = CAUSAL (fix 3df5c3e); RS = grouped-daily ETFs as EDGE_HIST_V1",
+ "engine_windows_outcome": "identical to EDGE_HIST_V1 incl. amendment A1 (bad-print exclusion): 4 time chunks, hbook Book.adj 2004-01-02..2021-09-30, seed 20261110",
+ "per_setup": {
+  "HOLDS": "n >= 100 AND mean >= +1.0 pp AND day-clustered one-sided lower bound at alpha 0.05/31 > 0 AND >= 12 of the years with >= 10 fires positive (>= 10 such years)",
+  "WEAK": "mean > 0 AND 95 % one-sided lower bound > 0 but not HOLDS",
+  "FAILS": "otherwise; n < 100 → THIN"
+ },
+ "season_descriptive": "Dec-Mar vs Apr-Jun+Sep-Nov raw Book.ret for these setups (no verdict — the veto verdict was EDGE_HIST_V1 A)",
+ "consequence": "nothing changes automatically; per-setup standing goes to the user",
+ "stop_rules": ["sealed before any outcome", "no definition, window or threshold changes", "read once"]
+}
