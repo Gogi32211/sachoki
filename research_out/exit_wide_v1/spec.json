@@ -1,0 +1,21 @@
+{
+ "name": "EXIT_WIDE_V1",
+ "sealed": "2026-10-26",
+ "protocol": "Protocol v2 (book2 bars; prev-peak trail; full-opportunity-set control re-fitted for EVERY exit; stationary block bootstrap mean 20 days, 5,000 draws, seed 20261129); ledger freeze 12b5bc255df0632a",
+ "question": "User ('ki, gaakete Book exit-is farto variantebis testi'): after the fixed R:R exits failed, does a WIDER Book exit (looser trail or longer horizon) catch more of the right tail than the canonical Book exit on the same signals?",
+ "base": "canonical Book exit (trail_v2): entry open[t+1] + 15 bp, 15 % hard stop, trail clip(12 x ATR%, 15 %, 60 %) from the peak of earlier bars, 60 bars",
+ "variants": {"V1_trail15": "trail clip(15 x ATR%, 15, 60), 60 bars", "V2_trail18": "trail clip(18 x ATR%, 15, 60), 60 bars",
+              "V3_h90": "trail 12x, 90 bars", "V4_h120": "trail 12x, 120 bars", "V5_trail15_h90": "trail 15x, 90 bars"},
+ "signals (unique ticker-days)": {"COIL": "setup == '🧊Coil-Floor'", "DR": "label contains '🕐DR'", "RS": "label contains '🏆RS'", "PBX_H1": "PB_EXHAUST_RECLAIM_V1 H1", "ALL": "every Edge fire"},
+ "k": 25,
+ "eligibility": "events need 121 bars of future (so every variant sees the same events); purge: the 121-bar horizon must end inside the window",
+ "statistic": "paired per event: A(variant) − A(base), each A = return minus the mean return of ALL eligible bars in the same date x band x ATR-quintile cell under THAT exit",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2020-12-31"]},
+ "verdict (per signal x variant)": {
+  "PASS": "VERIFY mean paired diff >= +0.3 pp AND block one-sided bound at alpha 0.05/25 > 0 AND MINE mean diff > 0 AND >= 12 of 17 years > 0 AND >= 200 VERIFY days AND >= 100 tickers AND no VERIFY year > 25 % of the summed positive yearly diff",
+  "WEAK": "VERIFY mean >= +0.15 and the 95 % block bound > 0", "FAIL": "otherwise"
+ },
+ "descriptive": ["mean holding bars per exit and the diff per holding day (a longer hold ties up a slot longer)", "base A and variant A levels", "confirmatory / global ledger alphas"],
+ "consequence": "results go to the user; the canonical Book exit changes only by the user's decision and only after a forward check",
+ "stop_rules": ["sealed before any outcome", "no other multipliers, horizons or signals", "read once"]
+}
