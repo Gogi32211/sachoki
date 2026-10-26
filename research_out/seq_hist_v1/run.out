@@ -1,0 +1,33 @@
+[   14s] tokens hist 18069514 prod 5703064
+[   34s] vocab {'TZ': 26, 'L': 21, 'VOL': 5, 'GAP': 13, 'BODY': 16, 'SFX': 28, 'GRP': 13}
+[   65s] hist outcomes on token rows 10317254 base barrier 31.55
+[   75s] TZ2       eligible   307
+[   78s] TZ3       eligible  1620
+[   82s] TZ2_VOL   eligible   945
+[   86s] TZ2_L     eligible   698
+[   89s] TZ2_GAP   eligible   885
+[   93s] TZ2_BODY  eligible  1329
+[   97s] TZ2_SFX   eligible  1219
+[  101s] TZL2      eligible  1262
+[  104s] G3        eligible   535
+[  108s] G4        eligible  1658
+[  113s] G5        eligible  1706
+[  128s] PART1 eligible 12164 set 122 | top +0.130 bottom -0.091 | placebo p5 -0.044 p50 +0.015 p95 +0.074 → buy True veto True
+[  152s] PART1 rank IC 0.064 {'G3': {'n': 535, 'rank_ic': 0.061}, 'G4': {'n': 1658, 'rank_ic': 0.039}, 'G5': {'n': 1706, 'rank_ic': 0.032}, 'TZ2': {'n': 307, 'rank_ic': 0.126}, 'TZ2_BODY': {'n': 1329, 'rank_ic': 0.029}, 'TZ2_GAP': {'n': 885, 'rank_ic': 0.087}, 'TZ2_L': {'n': 698, 'rank_ic': 0.099}, 'TZ2_SFX': {'n': 1219, 'rank_ic': 0.047}, 'TZ2_VOL': {'n': 945, 'rank_ic': 0.11}, 'TZ3': {'n': 1620, 'rank_ic': 0.073}, 'TZL2': {'n': 1262, 'rank_ic': 0.119}}
+[  157s] edge fires 5484066
+[  214s] edge TZ2       eligible cells  2052
+[  281s] edge TZ3       eligible cells  2356
+[  358s] edge TZ2_VOL   eligible cells  2743
+[  435s] edge TZ2_L     eligible cells  2614
+[  505s] edge TZ2_GAP   eligible cells  2353
+[  574s] edge TZ2_BODY  eligible cells  2402
+[  641s] edge TZ2_SFX   eligible cells  2170
+[  721s] edge TZL2      eligible cells  2654
+[  789s] edge G3        eligible cells  2596
+[  849s] edge G4        eligible cells  2264
+[  865s] edge G5        eligible cells   513
+[  865s] PART2 cells 24717 set 247 | top +0.056 bottom -0.189 | placebo p5 -0.075 p95 +0.107 → buy False veto True
+[  904s] PART2 rank IC 0.017 {'G3': {'n': 2596, 'rank_ic': 0.06}, 'G4': {'n': 2264, 'rank_ic': 0.01}, 'G5': {'n': 513, 'rank_ic': 0.092}, 'TZ2': {'n': 2052, 'rank_ic': 0.058}, 'TZ2_BODY': {'n': 2402, 'rank_ic': 0.012}, 'TZ2_GAP': {'n': 2353, 'rank_ic': 0.015}, 'TZ2_L': {'n': 2614, 'rank_ic': 0.007}, 'TZ2_SFX': {'n': 2170, 'rank_ic': -0.034}, 'TZ2_VOL': {'n': 2743, 'rank_ic': 0.007}, 'TZ3': {'n': 2356, 'rank_ic': 0.04}, 'TZL2': {'n': 2654, 'rank_ic': -0.016}}
+[  908s] book ready 5703064 rows, 2688468 eligible, 67220 controls
+[  917s] HOLDOUT {'top_set': {'mean': -0.047, 'bars': 199292}, 'bottom_set': {'mean': 0.124, 'bars': 130638}, 'all_eligible_mean': 0.015}
+[  917s] done
