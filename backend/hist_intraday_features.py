@@ -12,8 +12,8 @@ Session = regular hours 09:30-16:00 ET (the production 1h/15m DBs hold RTH only)
 bins anchored at 09:30 ET (production 1H bars start at :30). `date` = bar start in UTC, naive (production convention).
 
 Input: /Volumes/QUANT_RESEARCH/source_data/massive/intraday_hist/15m/<series>.parquet (hist_intraday_fetch.py)
-Output: /Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/{1h,15m}/<series>.parquet, then `load` → hist_1h.duckdb /
-hist_15m.duckdb (table bars: ticker = series id, date, features). Resumable.
+Output: /Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/{1h,15m,4h}/<series>.parquet, then `load` → hist_1h / hist_15m /
+hist_4h.duckdb (4h = session-anchored 2 bars/day like production; v2 2026-10-26 adds high/low + 4h for phase 1b) (table bars: ticker = series id, date, features). Resumable.
 usage: .venv/bin/python hist_intraday_features.py [compute|load|all] [--workers 4]
 """
 from __future__ import annotations
@@ -39,10 +39,11 @@ def rth_15m(raw: pd.DataFrame) -> pd.DataFrame:
     df.index = ts[m]; df["_et"] = et[m].to_numpy(); return df
 
 
-def to_1h(df15: pd.DataFrame) -> pd.DataFrame:
+def to_tf(df15: pd.DataFrame, minutes: int) -> pd.DataFrame:
+    """Session-anchored bins from 09:30 ET (60 → 7 bars/day like the production 1h DB; 240 → 2 bars/day like 4h)."""
     et = pd.DatetimeIndex(df15["_et"])
     mins = et.hour * 60 + et.minute
-    b = (mins - 570) // 60
+    b = (mins - 570) // minutes
     key = pd.Series(et.normalize().strftime("%Y-%m-%d")).to_numpy() + "|" + b.astype(str)
     g = df15.groupby(key, sort=False)
     out = pd.DataFrame({"open": g.open.first(), "high": g.high.max(), "low": g.low.min(), "close": g.close.last(),
@@ -51,6 +52,10 @@ def to_1h(df15: pd.DataFrame) -> pd.DataFrame:
     out.index = pd.DatetimeIndex(start.reindex(out.index).to_numpy())
     if out.index.tz is None: out.index = out.index.tz_localize("UTC")
     return out.sort_index()
+
+
+def to_1h(df15: pd.DataFrame) -> pd.DataFrame:
+    return to_tf(df15, 60)
 
 
 def rsi_cci(df):
@@ -86,10 +91,11 @@ def features(df: pd.DataFrame, sym: str, tf: str) -> pd.DataFrame:
     else:
         lsig = np.full(len(o), ""); vb = np.full(len(o), "")
     rsi, cci = rsi_cci(o)
-    out = pd.DataFrame({"date": o.index.tz_convert("UTC").tz_localize(None), "open": o.open.to_numpy(), "close": o.close.to_numpy(),
+    out = pd.DataFrame({"date": o.index.tz_convert("UTC").tz_localize(None), "open": o.open.to_numpy(), "high": o.high.to_numpy(),
+                        "low": o.low.to_numpy(), "close": o.close.to_numpy(),
                         "volume": o.volume.to_numpy(), "t_sig": t_sig, "z_sig": z_sig, "l_sig": lsig, "vol_bucket": vb,
                         "rsi_14": rsi.to_numpy(), "cci_20": cci.to_numpy()})
-    if tf == "1h":
+    if tf in ("1h", "4h"):
         from analyzers.tz_wlnbb.signal_extraction import compute_line5
         l5 = o.copy(); compute_line5(l5); out["bar_line5"] = l5["bar_line5"].astype(str).to_numpy()
     return out
@@ -103,8 +109,8 @@ def _init():
 
 def _one(path):
     series = os.path.basename(path)[:-8]
-    o15, o1 = f"{OUT}/15m/{series}.parquet", f"{OUT}/1h/{series}.parquet"
-    if os.path.exists(o15) and os.path.exists(o1):
+    o15, o1, o4 = f"{OUT}/15m/{series}.parquet", f"{OUT}/1h/{series}.parquet", f"{OUT}/4h/{series}.parquet"
+    if os.path.exists(o15) and os.path.exists(o1) and os.path.exists(o4):
         return series, "skip", 0
     try:
         raw = pd.read_parquet(path)
@@ -116,15 +122,17 @@ def _one(path):
             return series, "short", 0
         f15 = features(d15, sym, "15m"); f15.insert(0, "ticker", series)
         f1 = features(to_1h(d15), sym, "1h"); f1.insert(0, "ticker", series)
+        f4 = features(to_tf(d15, 240), sym, "4h"); f4.insert(0, "ticker", series)
         f15.to_parquet(o15 + ".tmp", index=False); os.replace(o15 + ".tmp", o15)
         f1.to_parquet(o1 + ".tmp", index=False); os.replace(o1 + ".tmp", o1)
+        f4.to_parquet(o4 + ".tmp", index=False); os.replace(o4 + ".tmp", o4)
         return series, "ok", len(f15)
     except Exception as e:
         return series, f"ERR {type(e).__name__}: {str(e)[:100]}", 0
 
 
 def compute(workers=4):
-    os.makedirs(f"{OUT}/15m", exist_ok=True); os.makedirs(f"{OUT}/1h", exist_ok=True)
+    for tf in ("15m", "1h", "4h"): os.makedirs(f"{OUT}/{tf}", exist_ok=True)
     files = sorted(glob.glob(f"{SRC}/*.parquet"), key=os.path.getsize, reverse=True)
     t0 = time.time(); st = {}
     with Pool(workers, initializer=_init) as pool:
@@ -138,11 +146,11 @@ def compute(workers=4):
 
 def load():
     import duckdb
-    for tf in ("1h", "15m"):
+    for tf in ("1h", "15m", "4h"):
         tgt = f"{OUT}/hist_{tf}.duckdb"
         if os.path.exists(tgt): os.remove(tgt)
         c = duckdb.connect(tgt)
-        c.execute(f"CREATE TABLE bars AS SELECT * FROM read_parquet('{OUT}/{tf}/*.parquet', union_by_name=true)")
+        c.execute(f"CREATE TABLE bars AS SELECT *, 'hist' AS universe FROM read_parquet('{OUT}/{tf}/*.parquet', union_by_name=true)")
         print(tf, c.execute("SELECT count(*), count(DISTINCT ticker), min(date), max(date) FROM bars").fetchone(), flush=True)
         c.close()
 
