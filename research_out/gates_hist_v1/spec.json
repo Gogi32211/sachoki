@@ -1,0 +1,33 @@
+{
+ "name": "GATES_HIST_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, samive gaakete da mere faza 1'): do the Brain's gates — the ones that veto or resize live trades, and the report-only ones with a stated sign — hold on 2004-2021, data none of them was built on?",
+ "scope_1a": "gates whose input is computed on the edge_replay frame (the same columns brain/live._bar_states reads); evidence (ev_n), weekly context, MTF echo and earnings need their own hist stores → phase 1b",
+ "data": "20-year 1D studio DB + hist 1H/15m feature DBs (EDGE_HIST_V2 loaders: causal DR, causal OB, grouped-daily RS); hbook Book.adj with amendment A1; window 2004-01-02..2021-09-30; 4 time chunks as EDGE_HIST_V1",
+ "population": "Edge-board fires of all setups in edge_replay.SETUPS at seal time (one row per ticker-day-setup)",
+ "gate_inputs": "exactly as brain/live._bar_states: e9/e20/e50/e200 = ewm(span, adjust False) of the frame close per ticker; pinned = last-20 close range / close <= 0.03 AND atr_14 / close <= 0.015; hurst = variance-ratio slope over lags (1,2,4,8), rolling 60 (min 30) std of k-step log returns; t1_nb = t == 'T1' AND full_suffix == 'NB'; frame columns iv_dry, supp, h1_dr, lead_in_lag, iv_vspike, conso, rs_intact, adx_trend_up (if present)",
+ "gates": {
+  "G1_sub200": {"on": "close < e200 AND e9 > e20 > e50", "live": "VETO", "claim": "on is worse"},
+  "G2_no_vol_event": {"on": "iv_dry", "live": "VETO", "claim": "on is worse"},
+  "G3_vol_extreme": {"on": "supp", "live": "VETO", "claim": "on is worse"},
+  "G4_hurst_smooth": {"on": "hurst > 0.65", "live": "VETO", "claim": "on is worse"},
+  "G5_pinned": {"on": "pinned", "live": "VETO", "claim": "on is worse"},
+  "G6_h1_dr": {"on": "h1_dr", "live": "x1.1", "claim": "on is better"},
+  "G7_lead_in_lag": {"on": "lead_in_lag", "live": "x1.15", "claim": "on is better"},
+  "G8_vspike": {"on": "iv_vspike", "live": "report", "claim": "on is better"},
+  "G9_not_conso": {"on": "NOT conso", "live": "report", "claim": "on is worse"},
+  "G10_rs_broken": {"on": "NOT rs_intact", "live": "report", "claim": "on is worse"},
+  "G11_t1_nb": {"on": "t1_nb", "live": "report", "claim": "on is worse"},
+  "G12_adx_trend_up": {"on": "adx_trend_up", "live": "report", "claim": "on is worse"},
+  "k": 12
+ },
+ "statistic": "within-setup difference = sum over setups of n_on(s) * (mean Book.adj on(s) - mean off(s)) / sum n_on(s), setups with >= 20 on and >= 20 off fires; day-clustered bootstrap 2000 draws (seed 20261111), whole statistic per draw; per-year same statistic",
+ "verdict": {
+  "SUPPORTED": "claimed sign, |diff| >= 0.5 pp, one-sided bound at alpha 0.05/12 beyond 0, and the claimed sign in >= 12 of the years with data (>= 10 years)",
+  "WEAK": "claimed sign and the 95 % one-sided bound beyond 0, but not SUPPORTED",
+  "NOT_SUPPORTED": "otherwise (incl. the opposite sign)"
+ },
+ "descriptive": ["the same statistic on the production frame 2021-10..2026-07 (common.py Book)", "share of fires the gate turns on"],
+ "consequence": "results go to the user; a live veto that is NOT_SUPPORTED is a candidate to become report-only, as the season gate did",
+ "stop_rules": ["sealed before any outcome", "no change of gate definitions, windows, thresholds", "read once"]
+}
