@@ -1,0 +1,17 @@
+{
+ "name": "RESET_ZONE_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('RESET zonad gamoiyene da testi gaakete'): used as an entry ZONE rather than a confirmed trigger, does the MTF v14 daily RESET (a pullback inside an uptrend) give better entries than simply holding any bar of the same uptrend context, on 2004-2021?",
+ "reset": "MTF_MFZ_V14 daily part verbatim (daily bars, EMAs 9/20/50/200 per ticker, >= 200 bars of history): raw = EMA50 > EMA200 AND close > EMA200 AND (close < EMA20 OR |close − EMA50| / EMA50 <= 6 % OR (max−min of EMA9/20/50) / close <= 6 %); RESET = raw AND NOT raw[1]",
+ "entries": {
+  "Z1_reset_bar": "the RESET bar itself (Book entry next open)",
+  "Z2_dip_reclaim": "first bar in RESET+1 .. RESET+5 with low <= low[RESET] AND close > open (the Brain's pullback-fill rule); Book entry next open after that bar",
+  "Z3_ema20_reclaim": "first bar in RESET+1 .. RESET+10 with close > EMA20 AND close[1] <= EMA20[1]; Book entry next open"
+ },
+ "context": "every bar with EMA50 > EMA200 AND close > EMA200 (>= 200 bars) — the script's own trend context",
+ "statistic": "per event: Book.adj (hbook, amendment A1) minus the mean Book.adj of all context bars on the same date; mean over events",
+ "tests": {"per_entry": "PASS if mean >= +0.5 pp AND day-clustered one-sided bound at alpha 0.05/3 > 0 AND > 0 in >= 12 of 18 years AND > 0 in both halves (2004-12, 2013-21)", "k": 3},
+ "descriptive": ["raw Book.adj of each entry and of the context", "fill rates of Z2 / Z3", "price bands", "holdout 2021-10..2026-07 on the production frame (survivorship-biased)"],
+ "consequence": "results go to the user; a PASS goes to a forward seal before any Brain use",
+ "stop_rules": ["sealed before any outcome", "no change of windows (5 / 10 bars), thresholds or definitions", "read once"]
+}
