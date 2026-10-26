@@ -1,0 +1,461 @@
+{
+ "seal": "c97625bee289b135",
+ "A": {
+  "ALL": {
+   "cagr": 2.0,
+   "max_dd": -60.31,
+   "sharpe": 0.2,
+   "n_trades": 468,
+   "mean_trade": 0.59,
+   "win": 48.1,
+   "avg_open": 9.72,
+   "years": {
+    "2004": [
+     27.1,
+     8.7
+    ],
+    "2005": [
+     -6.5,
+     3.0
+    ],
+    "2006": [
+     25.9,
+     13.7
+    ],
+    "2007": [
+     5.7,
+     3.2
+    ],
+    "2008": [
+     -44.4,
+     -38.3
+    ],
+    "2009": [
+     26.9,
+     23.5
+    ],
+    "2010": [
+     21.9,
+     12.8
+    ],
+    "2011": [
+     -20.1,
+     -0.2
+    ],
+    "2012": [
+     10.0,
+     13.5
+    ]
+   },
+   "spy_cagr": 2.79,
+   "spy_max_dd": -56.47
+  },
+  "OOS_SEL": {
+   "cagr": -3.55,
+   "max_dd": -66.76,
+   "sharpe": -0.04,
+   "n_trades": 466,
+   "mean_trade": -0.38,
+   "win": 46.8,
+   "avg_open": 9.7,
+   "years": {
+    "2004": [
+     24.1,
+     8.7
+    ],
+    "2005": [
+     6.7,
+     3.0
+    ],
+    "2006": [
+     -2.2,
+     13.7
+    ],
+    "2007": [
+     12.4,
+     3.2
+    ],
+    "2008": [
+     -50.0,
+     -38.3
+    ],
+    "2009": [
+     13.3,
+     23.5
+    ],
+    "2010": [
+     -4.0,
+     12.8
+    ],
+    "2011": [
+     -8.2,
+     -0.2
+    ],
+    "2012": [
+     -0.5,
+     13.5
+    ]
+   },
+   "spy_cagr": 2.79,
+   "spy_max_dd": -56.47
+  },
+  "CORE_NAMED": {
+   "cagr": 1.19,
+   "max_dd": -65.08,
+   "sharpe": 0.16,
+   "n_trades": 443,
+   "mean_trade": 0.57,
+   "win": 49.9,
+   "avg_open": 9.56,
+   "years": {
+    "2004": [
+     19.5,
+     8.7
+    ],
+    "2005": [
+     31.8,
+     3.0
+    ],
+    "2006": [
+     8.3,
+     13.7
+    ],
+    "2007": [
+     0.3,
+     3.2
+    ],
+    "2008": [
+     -47.8,
+     -38.3
+    ],
+    "2009": [
+     21.8,
+     23.5
+    ],
+    "2010": [
+     4.2,
+     12.8
+    ],
+    "2011": [
+     -2.6,
+     -0.2
+    ],
+    "2012": [
+     0.5,
+     13.5
+    ]
+   },
+   "spy_cagr": 2.79,
+   "spy_max_dd": -56.47
+  },
+  "OOS_SEL_placebo": {
+   "p10": -4.06,
+   "median": -0.38,
+   "p90": 3.45
+  },
+  "selected_setups": [
+   "D+L1\ud83c\udfc6RS",
+   "D+L1\ud83e\uddf1OB \ud83d\udfe1watch",
+   "Engulf-Abs\ud83c\udfc6RS",
+   "G3-Abs\ud83c\udf8bTLS",
+   "G3\u2192G3\ud83d\udd50DR",
+   "HighBase-15mDip",
+   "QZ-Capit\ud83c\udfc6RS",
+   "QZ-Capit\ud83d\udd50DR",
+   "QZ-Capit\ud83e\uddf1OB \ud83d\udfe1watch",
+   "RTB-Base\ud83c\udfc6RS",
+   "T1-CapBounce",
+   "T1-CapBounce\ud83c\udf00SC",
+   "Washout\ud83c\udfc6RS",
+   "Zone-Retest\ud83d\udd50DR",
+   "coil_floor\u00b7\ud83e\uddf1OB",
+   "g3g3rl\u00b7\ud83c\udfc6RS",
+   "gem1_capbounce\u00b715mZ",
+   "\ud83c\udf00Engulf-AbsRev\ud83d\udfe1",
+   "\ud83c\udfacStopVol-Confirm",
+   "\ud83c\udfacStopVol-Deep",
+   "\ud83c\udfafCluster\ud83e\uddf1OB \ud83d\udfe1watch",
+   "\ud83c\udfafT1-RS-Dip",
+   "\ud83c\udfafT3-RS-Dip",
+   "\ud83c\udfc6L34\u2192L34+RS",
+   "\ud83d\udcd0RSI-Div\ud83c\udfc6RS",
+   "\ud83e\udd47G3\u00b7LEAD-in-LAG",
+   "\ud83e\uddcaCoil-Floor",
+   "\ud83e\uddfaSEQ-20 \ud83d\udfe1watch",
+   "\ud83e\udea8+ T1G-NB\u00b7L34pre",
+   "\ud83e\udea8T1G-NB\ud83c\udfc6RS"
+  ],
+  "n_selected": 30,
+  "core_named": [
+   "Atomic\ud83c\udfc6RS\ud83d\udc8e",
+   "D+L1\ud83c\udfc6RS",
+   "Engulf-Abs\ud83c\udfc6RS",
+   "G3\u2192G3\ud83d\udd50DR",
+   "L43-TRIPLE\ud83c\udfc6RS",
+   "L43-TRIPLE\ud83d\udd50DR",
+   "QZ-Capit\ud83c\udfc6RS",
+   "QZ-Capit\ud83d\udd50DR",
+   "RTB-Base\ud83c\udfc6RS",
+   "RTB-Base\ud83d\udd50DR",
+   "Spring\ud83c\udfc6RS",
+   "Washout\ud83c\udfc6RS",
+   "Washout\ud83d\udd50DR",
+   "Z11-T11\ud83c\udfc6RS",
+   "Zone-Retest\ud83d\udd50DR",
+   "g3g3rl\u00b7\ud83c\udfc6RS",
+   "gem1_capbounce\u00b7\ud83c\udfc6RS",
+   "\u26a1G3-Abs\ud83c\udfc6RS",
+   "\ud83c\udfafCluster\ud83c\udfc6RS",
+   "\ud83d\udcd0RSI-Div\ud83c\udfc6RS",
+   "\ud83d\udcd0RSI-Div\ud83c\udfc6RS deep",
+   "\ud83d\udd04DualReclaim\ud83c\udfc6RS",
+   "\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS",
+   "\ud83e\uddcaCoil-Floor",
+   "\ud83e\udea8T1G-NB\ud83c\udfc6RS"
+  ]
+ },
+ "B": {
+  "ALL": {
+   "cagr": 0.74,
+   "max_dd": -48.43,
+   "sharpe": 0.14,
+   "n_trades": 429,
+   "mean_trade": 0.35,
+   "win": 48.0,
+   "avg_open": 9.73,
+   "years": {
+    "2013": [
+     5.9,
+     26.4
+    ],
+    "2014": [
+     -8.3,
+     11.3
+    ],
+    "2015": [
+     -5.1,
+     -0.8
+    ],
+    "2016": [
+     -9.6,
+     9.6
+    ],
+    "2017": [
+     -3.5,
+     19.4
+    ],
+    "2018": [
+     -1.4,
+     -6.3
+    ],
+    "2019": [
+     18.3,
+     28.8
+    ],
+    "2020": [
+     -7.1,
+     16.2
+    ],
+    "2021": [
+     22.5,
+     14.8
+    ]
+   },
+   "spy_cagr": 13.12,
+   "spy_max_dd": -34.1
+  },
+  "OOS_SEL": {
+   "cagr": 2.4,
+   "max_dd": -50.85,
+   "sharpe": 0.22,
+   "n_trades": 435,
+   "mean_trade": 0.8,
+   "win": 49.2,
+   "avg_open": 9.73,
+   "years": {
+    "2013": [
+     17.6,
+     26.4
+    ],
+    "2014": [
+     -6.2,
+     11.3
+    ],
+    "2015": [
+     -15.6,
+     -0.8
+    ],
+    "2016": [
+     1.4,
+     9.6
+    ],
+    "2017": [
+     34.0,
+     19.4
+    ],
+    "2018": [
+     -26.5,
+     -6.3
+    ],
+    "2019": [
+     6.4,
+     28.8
+    ],
+    "2020": [
+     6.8,
+     16.2
+    ],
+    "2021": [
+     16.3,
+     14.8
+    ]
+   },
+   "spy_cagr": 13.12,
+   "spy_max_dd": -34.1
+  },
+  "CORE_NAMED": {
+   "cagr": 4.53,
+   "max_dd": -49.24,
+   "sharpe": 0.33,
+   "n_trades": 427,
+   "mean_trade": 1.4,
+   "win": 48.7,
+   "avg_open": 9.73,
+   "years": {
+    "2013": [
+     33.7,
+     26.4
+    ],
+    "2014": [
+     -8.9,
+     11.3
+    ],
+    "2015": [
+     -7.6,
+     -0.8
+    ],
+    "2016": [
+     10.5,
+     9.6
+    ],
+    "2017": [
+     8.0,
+     19.4
+    ],
+    "2018": [
+     -8.9,
+     -6.3
+    ],
+    "2019": [
+     1.1,
+     28.8
+    ],
+    "2020": [
+     18.4,
+     16.2
+    ],
+    "2021": [
+     0.5,
+     14.8
+    ]
+   },
+   "spy_cagr": 13.12,
+   "spy_max_dd": -34.1
+  },
+  "OOS_SEL_placebo": {
+   "p10": -1.89,
+   "median": 3.92,
+   "p90": 6.98
+  },
+  "selected_setups": [
+   "Atomic-R",
+   "Atomic\ud83c\udf00SC",
+   "D+L1\ud83c\udfc6RS",
+   "D+L1\ud83d\udd35dwell",
+   "G3-Abs\ud83d\udd6f\ufe0fmid",
+   "G3-gap",
+   "G3\u2192G3\ud83d\udd50DR",
+   "H1-bottom",
+   "L43-TRIPLE",
+   "L43-TRIPLE\ud83c\udfc6RS",
+   "L43-TRIPLE\ud83d\udd07QUIET",
+   "L43-TRIPLE\ud83d\udd50DR",
+   "L43-TRIPLE\ud83d\udd6f\ufe0fmid",
+   "L43\ud83d\udd35dwell",
+   "QZ-Capit-Rev",
+   "QZ-Capit\ud83c\udf8bTLS",
+   "QZ-Capit\ud83c\udfc6RS",
+   "QZ-Capit\ud83c\udfdb\ufe0fBOS",
+   "QZ-Capit\ud83d\udd11",
+   "QZ-Capit\ud83d\udd35dwell",
+   "QZ-Capit\ud83d\udd50DR",
+   "QZ-Capit\ud83e\uddf1OB \ud83d\udfe1watch",
+   "RTB-Base\ud83c\udfc6RS",
+   "RTB-Base\ud83d\udd50DR",
+   "Spring\ud83c\udf00SC",
+   "Spring\ud83c\udfc6RS",
+   "Spring\ud83d\udd11",
+   "T1-CapBounce",
+   "Washout\ud83c\udfc6RS",
+   "Washout\ud83d\udd0eiv",
+   "Washout\ud83d\udd50DR",
+   "ZRT\ud83d\udfe2L46",
+   "ZRT\ud83d\udfe2L46\ud83d\udd35dw",
+   "ZRT\ud83d\udfe2\ud83d\udd0eiv",
+   "Zone-Retest-DiT",
+   "Zone-Retest\ud83d\udd50DR",
+   "coil_floor\u00b7\ud83e\uddf1OB",
+   "z11t11\u00b715mZ",
+   "z1gcrown\u00b715mZ",
+   "z1gcrown\u00b7\ud83d\udd11KEY",
+   "\u26a1G3-Abs",
+   "\u26a1G3-Abs\ud83c\udfc6RS",
+   "\ud83c\udfacStopVol-Confirm",
+   "\ud83c\udfacStopVol-Deep",
+   "\ud83c\udfafConfluence\ud83d\udc8e89+",
+   "\ud83c\udfafT1-RS-Dip",
+   "\ud83c\udfafT3-RS-Dip",
+   "\ud83c\udfc6L34\u2192L34",
+   "\ud83c\udfc6L34\u2192L34+RS",
+   "\ud83d\udc51Z1G-CROWN \ud83d\udfe1watch",
+   "\ud83d\udcd0RSI-Div\ud83c\udfc6RS",
+   "\ud83e\udd47G3A\u00b7LEAD-in-LAG",
+   "\ud83e\udd47G3\u00b7LEAD-in-LAG",
+   "\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS",
+   "\ud83e\uddcaCoil-Floor"
+  ],
+  "n_selected": 55,
+  "core_named": [
+   "Atomic\ud83c\udfc6RS\ud83d\udc8e",
+   "D+L1\ud83c\udfc6RS",
+   "Engulf-Abs\ud83c\udfc6RS",
+   "G3\u2192G3\ud83d\udd50DR",
+   "L43-TRIPLE\ud83c\udfc6RS",
+   "L43-TRIPLE\ud83d\udd50DR",
+   "QZ-Capit\ud83c\udfc6RS",
+   "QZ-Capit\ud83d\udd50DR",
+   "RTB-Base\ud83c\udfc6RS",
+   "RTB-Base\ud83d\udd50DR",
+   "Spring\ud83c\udfc6RS",
+   "Washout\ud83c\udfc6RS",
+   "Washout\ud83d\udd50DR",
+   "Z11-T11\ud83c\udfc6RS",
+   "Zone-Retest\ud83d\udd50DR",
+   "g3g3rl\u00b7\ud83c\udfc6RS",
+   "gem1_capbounce\u00b7\ud83c\udfc6RS",
+   "\u26a1G3-Abs\ud83c\udfc6RS",
+   "\ud83c\udfafCluster\ud83c\udfc6RS",
+   "\ud83d\udcd0RSI-Div\ud83c\udfc6RS",
+   "\ud83d\udcd0RSI-Div\ud83c\udfc6RS deep",
+   "\ud83d\udd04DualReclaim\ud83c\udfc6RS",
+   "\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS",
+   "\ud83e\uddcaCoil-Floor",
+   "\ud83e\udea8T1G-NB\ud83c\udfc6RS"
+  ]
+ },
+ "tests": {
+  "T1_oos_vs_all": "FAIL",
+  "T2_oos_vs_spy": "FAIL",
+  "T3_ordering": "FAIL"
+ }
+}

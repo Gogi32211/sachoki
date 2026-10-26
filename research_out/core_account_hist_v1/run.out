@@ -1,0 +1,10 @@
+[   40s] fires 5628009 after vetoes 5031085
+[   48s] A ALL {'cagr': 2.0, 'max_dd': -60.31, 'sharpe': 0.2, 'n_trades': 468, 'mean_trade': 0.59, 'win': 48.1, 'avg_open': 9.72, 'spy_cagr': 2.79, 'spy_max_dd': -56.47}
+[   49s] A OOS_SEL {'cagr': -3.55, 'max_dd': -66.76, 'sharpe': -0.04, 'n_trades': 466, 'mean_trade': -0.38, 'win': 46.8, 'avg_open': 9.7, 'spy_cagr': 2.79, 'spy_max_dd': -56.47}
+[   49s] A CORE_NAMED {'cagr': 1.19, 'max_dd': -65.08, 'sharpe': 0.16, 'n_trades': 443, 'mean_trade': 0.57, 'win': 49.9, 'avg_open': 9.56, 'spy_cagr': 2.79, 'spy_max_dd': -56.47}
+[   68s] A placebo {'p10': -4.06, 'median': -0.38, 'p90': 3.45}
+[   69s] B ALL {'cagr': 0.74, 'max_dd': -48.43, 'sharpe': 0.14, 'n_trades': 429, 'mean_trade': 0.35, 'win': 48.0, 'avg_open': 9.73, 'spy_cagr': 13.12, 'spy_max_dd': -34.1}
+[   69s] B OOS_SEL {'cagr': 2.4, 'max_dd': -50.85, 'sharpe': 0.22, 'n_trades': 435, 'mean_trade': 0.8, 'win': 49.2, 'avg_open': 9.73, 'spy_cagr': 13.12, 'spy_max_dd': -34.1}
+[   70s] B CORE_NAMED {'cagr': 4.53, 'max_dd': -49.24, 'sharpe': 0.33, 'n_trades': 427, 'mean_trade': 1.4, 'win': 48.7, 'avg_open': 9.73, 'spy_cagr': 13.12, 'spy_max_dd': -34.1}
+[  104s] B placebo {'p10': -1.89, 'median': 3.92, 'p90': 6.98}
+[  104s] tests {'T1_oos_vs_all': 'FAIL', 'T2_oos_vs_spy': 'FAIL', 'T3_ordering': 'FAIL'}
