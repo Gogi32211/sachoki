@@ -1,0 +1,35 @@
+{
+ "name": "PHASE2_HIST_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, daluqe faza 2 ase'): do the Brain's selection, entry and sizing choices hold on 2004-2021 — the registry-median ordering, ⚖️ ev_n inside a setup, the 🎯 pullback entry, the BUY-score vetoes — and what would the book_equal account have done over 18 years?",
+ "data": "20-year 1D DB + hist stores (phase 1b: evidence ev_n, MTF REV), EDGE_HIST_V1+V2 fires (setup, ticker, day), hbook Book (amendment A1), window 2004-01-02..2021-09-30; production 2021-26 numbers alongside where a test has a production counterpart",
+ "tests": {
+  "P2_1_median_ordering": {
+   "units": "registry live edges with a `col` that is an Edge-board setup and >= 100 hist fires",
+   "statistic": "Spearman rho between registry stats.median (2021-26) and the setup's 2004-21 mean Book.adj",
+   "pass": "rho >= 0.30 AND one-sided permutation p < 0.05/5 (10,000 permutations, seed 20261113)"
+  },
+  "P2_2_ev_n_within_setup": {
+   "definition": "WITHIN_SETUP_V1 verbatim: groups (day, setup) with >= 4 eligible fires; per group mean Book.adj of fires with ev_n > group median minus fires with ev_n < group median (ties dropped; groups lacking a side dropped); statistic = mean over groups",
+   "pass": "statistic >= +0.5 pp AND one-sided day-clustered bound at alpha 0.05/5 > 0 AND > 0 in >= 12 of the years with >= 50 groups (>= 10 such years)"
+  },
+  "P2_3_pullback_entry": {
+   "definition": "brain/pending.py verbatim: within bars D+1..D+5 the first bar with low <= low[D] AND close > open fills at that bar's close (+15 bp); exit = Book rules from the fill (15 % stop, trail clip(12 x ATR%[D], 15, 60) %, 60 bars after the fill); compared per fire with the Book entry at open[D+1]; unfilled fires reported as the fill rate",
+   "statistic": "mean over FILLED fires of (pullback return − next-open return), raw (same ticker and dates, control cancels)",
+   "pass": ">= +0.5 pp AND one-sided day-clustered bound at alpha 0.05/5 > 0 AND > 0 in >= 12 of 18 years; the fill rate and the next-open return of the UNFILLED fires are reported (the cost of waiting)"
+  },
+  "P2_5_buy_veto": {
+   "EXTENDED": "RSI14 >= 60 on the fire bar (buy_score EXTENDED cap) — within-setup on − off Book.adj, claim on is worse",
+   "KNIFE": "RSI14 < 28 (KNIFE cap) — within-setup on − off, claim on is worse",
+   "pass": "GATES_HIST_V1 rules (|diff| >= 0.5, bound at alpha 0.05/5 beyond 0, >= 12 years with the claimed sign)"
+  },
+  "P2_4_account": {
+   "descriptive": true,
+   "simulation": "equity starts 100k, 10 equal slots (equity/10 at fill), MAX_ORDERS 20 per day, candidates = fires of registry live edges, ordered like brain/live.py (core first, registry median, ev_n), live vetoes applied (sub-200, vol-extreme, Hurst > 0.65, no MTF echo, ev_n <= 1, pinned), entry = the pullback fill, exit = Book rules, sizing multipliers h1_dr x1.1, lead_in_lag x1.15, mtf echo x1.1 capped at one slot; costs 15 bp per side",
+   "report": "CAGR, max drawdown, Sharpe (daily), per-year return, exposure, vs SPY total return per year"
+  },
+  "k": 5
+ },
+ "consequence": "results go to the user; nothing in the Brain changes automatically",
+ "stop_rules": ["sealed before any outcome", "no definition, window or threshold changes", "read once"]
+}
