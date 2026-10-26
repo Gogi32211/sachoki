@@ -14,35 +14,46 @@ t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:5.0f}s]", *a, flush=
 
 import anatomy_build
 assert anatomy_build.OUT.startswith(HDATA), anatomy_build.OUT
-anatomy_build.build(log=log); log("anatomy done")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fast_hourly import make_hourly          # vectorised, ticker-chunked _hourly (100 % parity on production)
+anatomy_build._hourly = make_hourly(f"{HDATA}/studio_1h.duckdb", anatomy_build.ABSZ)
+if not os.path.exists(anatomy_build.OUT):
+    anatomy_build.build(log=log)
+log("anatomy done")
 
 import turn_pct_build
 turn_pct_build.OUT = f"{HDATA}/turn_pct.parquet"
 from studio.paths import ANALYTICS_DB; assert ANALYTICS_DB.startswith(HDATA), ANALYTICS_DB
-turn_pct_build.build() if not hasattr(turn_pct_build, "main") else turn_pct_build.main()
+if not os.path.exists(turn_pct_build.OUT):
+    turn_pct_build.build()
 log("turn_pct done")
 
 REV_MIN = 30
 def rev_days(tf):
     con = duckdb.connect(f"{HDATA}/studio_{tf}.duckdb", read_only=True)
-    df = con.execute("SELECT ticker, date, close FROM bars ORDER BY ticker, date").fetchdf(); con.close()
+    tks = [r[0] for r in con.execute("SELECT DISTINCT ticker FROM bars ORDER BY 1").fetchall()]
     out = []
-    for tk, g in df.groupby("ticker", sort=False):
-        c_all = g["close"].astype(float).reset_index(drop=True)
-        d = c_all.diff(); up = d.clip(lower=0); dn = (-d).clip(lower=0)
-        ru = up.ewm(alpha=1 / 14, adjust=False, min_periods=1).mean(); rd = dn.ewm(alpha=1 / 14, adjust=False, min_periods=1).mean()
-        rsi_all = (100 - 100 / (1 + ru / rd.replace(0, 1e-10))).round(1)
-        keep = (c_all >= 5).to_numpy(); idx = np.flatnonzero(keep)
-        rev = np.zeros(len(g), bool); mature = np.arange(len(g)) >= REV_MIN
-        if len(idx) >= 6:
-            c = c_all.to_numpy()[keep]; r = rsi_all.to_numpy()[keep]
-            m5 = pd.Series(r).rolling(5, min_periods=2).min().shift(1).to_numpy()
-            upc = np.r_[False, c[1:] > c[:-1]]; ri = np.r_[False, r[1:] > r[:-1]]
-            mm = (m5 < 38) & (r >= 30) & (r <= 55) & upc & ri; mm[np.isnan(m5)] = False
-            rev[idx] = mm
-        day = pd.to_datetime(g["date"]).dt.date.to_numpy()
-        t = pd.DataFrame({"day": day, "rev": rev, "mature": mature}).groupby("day").agg(rev=("rev", "max"), mature=("mature", "max"))
-        t["ticker"] = tk; out.append(t.reset_index())
+    for i0 in range(0, len(tks), 300):
+        sub = tks[i0:i0 + 300]; ph = ",".join("?" * len(sub))
+        df = con.execute(f"SELECT ticker, date, close FROM bars WHERE ticker IN ({ph}) ORDER BY ticker, date", sub).fetchdf()
+        for tk, g in df.groupby("ticker", sort=False):
+            c_all = g["close"].astype(float).reset_index(drop=True)
+            d = c_all.diff(); up = d.clip(lower=0); dn = (-d).clip(lower=0)
+            ru = up.ewm(alpha=1 / 14, adjust=False, min_periods=1).mean(); rd = dn.ewm(alpha=1 / 14, adjust=False, min_periods=1).mean()
+            rsi_all = (100 - 100 / (1 + ru / rd.replace(0, 1e-10))).round(1)
+            keep = (c_all >= 5).to_numpy(); idx = np.flatnonzero(keep)
+            rev = np.zeros(len(g), bool); mature = np.arange(len(g)) >= REV_MIN
+            if len(idx) >= 6:
+                c = c_all.to_numpy()[keep]; r = rsi_all.to_numpy()[keep]
+                m5 = pd.Series(r).rolling(5, min_periods=2).min().shift(1).to_numpy()
+                upc = np.r_[False, c[1:] > c[:-1]]; ri = np.r_[False, r[1:] > r[:-1]]
+                mm = (m5 < 38) & (r >= 30) & (r <= 55) & upc & ri; mm[np.isnan(m5)] = False
+                rev[idx] = mm
+            day = pd.to_datetime(g["date"]).dt.date.to_numpy()
+            t = pd.DataFrame({"day": day, "rev": rev, "mature": mature}).groupby("day").agg(rev=("rev", "max"), mature=("mature", "max"))
+            t["ticker"] = tk; out.append(t.reset_index())
+        log(f"  rev {tf} {min(i0 + 300, len(tks))}/{len(tks)}")
+    con.close()
     R = pd.concat(out, ignore_index=True); R[f"covered_{tf}"] = True
     return R.rename(columns={"rev": f"rev_{tf}", "mature": f"mature_{tf}"})
 F = {tf: rev_days(tf) for tf in ("4h", "1h", "15m")}
