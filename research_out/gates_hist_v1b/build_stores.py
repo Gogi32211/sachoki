@@ -56,20 +56,48 @@ def rev_days(tf):
     con.close()
     R = pd.concat(out, ignore_index=True); R[f"covered_{tf}"] = True
     return R.rename(columns={"rev": f"rev_{tf}", "mature": f"mature_{tf}"})
-F = {tf: rev_days(tf) for tf in ("4h", "1h", "15m")}
-M = F["4h"].merge(F["1h"], on=["ticker", "day"], how="outer")
-for tf in ("4h", "1h"):
-    for col in (f"covered_{tf}", f"mature_{tf}"): M[col] = M[col].fillna(False).astype(bool)
-    M[f"rev_{tf}"] = M[f"rev_{tf}"].where(M[f"covered_{tf}"] & M[f"mature_{tf}"], other=pd.NA).astype("boolean")
-M = M.rename(columns={"day": "date"})[["ticker", "date", "rev_4h", "rev_1h", "covered_4h", "covered_1h", "mature_4h", "mature_1h"]]
-M.to_parquet(f"{HDATA}/mtf_rev_signals.parquet", index=False)
-E15 = F["15m"].rename(columns={"day": "date"})[["ticker", "date", "rev_15m", "mature_15m"]]
-E15.to_parquet(f"{HDATA}/rev_15m.parquet", index=False)
-log("mtf rev done", len(M))
+F = {} if os.path.exists(f"{HDATA}/mtf_rev_signals.parquet") else {tf: rev_days(tf) for tf in ("4h", "1h", "15m")}
+if F:
+  M = F["4h"].merge(F["1h"], on=["ticker", "day"], how="outer")
+  for tf in ("4h", "1h"):
+      for col in (f"covered_{tf}", f"mature_{tf}"): M[col] = M[col].fillna(False).astype(bool)
+      M[f"rev_{tf}"] = M[f"rev_{tf}"].where(M[f"covered_{tf}"] & M[f"mature_{tf}"], other=pd.NA).astype("boolean")
+  M = M.rename(columns={"day": "date"})[["ticker", "date", "rev_4h", "rev_1h", "covered_4h", "covered_1h", "mature_4h", "mature_1h"]]
+  M.to_parquet(f"{HDATA}/mtf_rev_signals.parquet", index=False)
+  E15 = F["15m"].rename(columns={"day": "date"})[["ticker", "date", "rev_15m", "mature_15m"]]
+  E15.to_parquet(f"{HDATA}/rev_15m.parquet", index=False)
+  log("mtf rev done", len(M))
 
 import evidence_build
 evidence_build.DATA = HDATA; evidence_build.OUT = f"{HDATA}/evidence.parquet"
 FI = pd.concat([pd.read_parquet(f"/Users/sachoki/Desktop/sachoki-desktop/research_out/{v}/fires.parquet", columns=["ticker", "d"])
                 for v in ("edge_hist_v1", "edge_hist_v2")]).drop_duplicates()
 evidence_build._edge_hits = lambda: pd.MultiIndex.from_arrays([FI.ticker.to_numpy(), FI.d.to_numpy()])
-evidence_build.main(); log("evidence done")
+# evidence — same as evidence_build.main() but each 150-ticker chunk is written to disk (the in-memory concat of all
+# chunks was killed on the 20-year table); identical per-chunk computation (_chunk is the production function).
+import conf_score, glob as _g
+raw = conf_score.needed_raw_columns()
+rawsel = ", ".join(f'coalesce(CAST("{c}" AS TINYINT),0) AS "{c}"' for c in raw)
+EH = evidence_build._edge_hits()
+con = duckdb.connect(f"{HDATA}/studio_analytics.duckdb", read_only=True)
+spy = con.execute("SELECT CAST(date AS VARCHAR)[:10] d, close FROM bars WHERE universe='index' AND ticker='SPY'").fetchdf()
+spym = dict(zip(spy.d, spy.close.astype(float)))
+tickers = [r[0] for r in con.execute("SELECT DISTINCT ticker FROM bars WHERE universe<>'index' ORDER BY 1").fetchall()]
+A_ = pd.read_parquet(f"{HDATA}/anatomy_signals.parquet", columns=["ticker", "date", "v", "rs"])
+A_ = A_[(A_.v == "rev") & A_.rs.fillna(False).astype(bool)]; AN = pd.MultiIndex.from_arrays([A_.ticker, A_.date.astype(str).str[:10]]); del A_
+M_ = pd.read_parquet(f"{HDATA}/mtf_rev_signals.parquet"); M_["d"] = M_.date.astype(str).str[:10]
+cov = M_[M_.mature_4h & M_.mature_1h & M_.rev_4h.notna() & M_.rev_1h.notna()]
+MCOV = pd.MultiIndex.from_arrays([cov.ticker, cov.d]); both = cov[cov.rev_4h.astype(bool) & cov.rev_1h.astype(bool)]
+MBOTH = pd.MultiIndex.from_arrays([both.ticker, both.d]); del M_, cov, both
+T_ = pd.read_parquet(f"{HDATA}/turn_pct.parquet", columns=["ticker", "date", "turn_plus"])
+TP = pd.Series(T_.turn_plus.to_numpy(float), index=pd.MultiIndex.from_arrays([T_.ticker, T_.date.astype(str).str[:10]])); del T_
+TP = TP[~TP.index.duplicated()]
+PD = f"{HDATA}/evidence_parts"; os.makedirs(PD, exist_ok=True)
+for i in range(0, len(tickers), 150):
+    pth = f"{PD}/part_{i // 150:04d}.parquet"
+    if os.path.exists(pth): continue
+    evidence_build._chunk(con, tickers[i:i + 150], rawsel, spym, EH, AN, MCOV, MBOTH, TP).to_parquet(pth, index=False)
+    if (i // 150) % 10 == 0: log("evidence chunk", i // 150 + 1)
+con.close()
+duckdb.connect().execute(f"COPY (SELECT * FROM read_parquet('{PD}/*.parquet')) TO '{HDATA}/evidence.parquet' (FORMAT PARQUET)")
+log("evidence done")

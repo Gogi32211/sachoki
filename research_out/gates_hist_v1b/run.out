@@ -1,0 +1,18 @@
+[   24s] fires 5611808
+Traceback (most recent call last):
+  File "/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/gates_hist_v1b/run.py", line 23, in <module>
+    EV = pd.read_parquet(f"{HDATA}/evidence.parquet", columns=["ticker", "date", "ev_n"]); EV["d"] = EV.date.astype(str).str[:10]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 667, in read_parquet
+    return impl.read(
+           ^^^^^^^^^^
+  File "/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 267, in read
+    path_or_handle, handles, filesystem = _get_path_or_handle(
+                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 140, in _get_path_or_handle
+    handles = get_handle(
+              ^^^^^^^^^^^
+  File "/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/io/common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/QUANT_RESEARCH/source_data/hist_1d/hist_data/evidence.parquet'
