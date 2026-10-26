@@ -378,7 +378,18 @@ def _cached_massive_tickers(cache_key: str, fetcher, fallback, limit: int) -> li
 
 # Explicit extras the canonical fetches miss (2026-10-25, user "NVO universshi damamate"): the all-US fetch takes only
 # type=CS, so ADRs such as NVO (Novo Nordisk, type ADRC) never entered. They ride the russell2k bucket (the all-US list).
-EXTRA_TICKERS = {"russell2k": ["NVO"]}
+def _load_extra_tickers() -> dict:
+    """ADRs and other names outside the CS-only all-US fetch (NVO 2026-10-25; 140 liquid ADRs 2026-10-26).
+    Frozen list in backend/extra_tickers.json — edit there, not here."""
+    import json as _json
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra_tickers.json")) as _f:
+            return {k: v for k, v in _json.load(_f).items() if not k.startswith("_")}
+    except Exception:
+        return {"russell2k": ["NVO"]}
+
+
+EXTRA_TICKERS = _load_extra_tickers()
 
 
 def get_universe_tickers(universe: str = "sp500", limit: int = 10_000) -> list[str]:
