@@ -1,0 +1,9 @@
+[  112s] book ready 5703064 rows, 2688468 eligible, 67209 controls
+[  113s] production fires 1490761
+[  460s] hist loaders ready
+[ 1528s] chunk 2004-01-02..2008-12-31 fires 1,667,659
+[ 2288s] chunk 2009-01-01..2012-12-31 fires 1,154,381
+[ 2818s] chunk 2013-01-01..2016-12-31 fires 1,605,957
+[ 3407s] chunk 2017-01-03..2021-09-30 fires 1,830,687
+[ 3424s] hist fires with outcomes 5628009
+[ 3428s] stored 5628009 1490761

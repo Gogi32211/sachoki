@@ -117,7 +117,7 @@ def simulate(use_mult=True, live_like=False):
                     val = min(val, cash); e = c[q] * (1 + S_)
                     if val > 0:
                         xq, r = exit_path(q, b); sh = val / e; cash -= val
-                        openp[tk] = {"tk": tk, "sh": sh, "e": e, "xq": xq, "xd": Bk.D[xq], "r": r, "val": val, "d0": t}
+                        openp[tk] = {"tk": tk, "sh": sh, "e": e, "xq": xq, "xd": Bk.D[xq], "r": r, "val": val, "d0": t, "j": q}
                 continue                                           # filled or slot-blocked → order done
             if k < 5: keep.append((tk, b, k + 1, mult, rank))
         pend = keep
@@ -125,10 +125,10 @@ def simulate(use_mult=True, live_like=False):
         for tk in [k_ for k_, p in openp.items() if p["xd"] == t]:
             p = openp.pop(tk); cash += p["val"] * (1 + p["r"]); trades.append((p["d0"], t, p["r"] * 100, p["val"]))
         # 3) mark to market (close of today where the ticker traded)
-        if t in CLOSE_TODAY:
-            ct = CLOSE_TODAY[t]
-            for tk in openp:
-                if tk in ct: last_px[tk] = ct[tk]
+        for tk, p in openp.items():                             # per-position bar pointer (series is date-sorted)
+            j = p["j"]
+            while j + 1 <= p["xq"] and Bk.D[j + 1] <= t: j += 1
+            p["j"] = j; last_px[tk] = c[j]
         eq = cash + sum(p["sh"] * last_px.get(p["tk"], p["e"]) for p in openp.values()); peak_eq = max(peak_eq, eq)
         eq_curve.append((t, eq, len(openp)))
         # 4) today's fires become orders for the next 5 bars (MAX_ORDERS live orders)
@@ -141,11 +141,6 @@ def simulate(use_mult=True, live_like=False):
     return pd.DataFrame(eq_curve, columns=["d", "eq", "n_open"]), pd.DataFrame(trades, columns=["d0", "d1", "ret", "val"])
 
 
-# closes of held tickers by day: build lazily over the tickers that ever appear as candidates
-ctk = set(GF.ticker); mk = np.isin(Bk.tk, list(ctk)) & (Bk.D >= "2004-01-02")
-CB = pd.DataFrame({"d": Bk.D[mk], "tk": Bk.tk[mk], "c": c[mk]})
-CLOSE_TODAY = {d: dict(zip(g.tk, g.c)) for d, g in CB.groupby("d", sort=False)}; del CB
-log("close map ready")
 
 spy = duckdb.connect("/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb", read_only=True).execute(
     "SELECT CAST(date AS VARCHAR)[:10] d, any_value(close) c FROM bars WHERE ticker='SPY' GROUP BY 1 ORDER BY 1").fetchdf()
@@ -153,7 +148,7 @@ spy = spy[(spy.d >= "2004-01-02") & (spy.d <= "2021-12-31")].set_index("d").c
 
 
 def summary(eqc, tr):
-    s = eqc.set_index("d").eq; r = s.pct_change().dropna(); yrs = len(s) / 252
+    s = eqc.set_index("d")["eq"]; r = s.pct_change().dropna(); yrs = len(s) / 252
     dd = float((s / s.cummax() - 1).min() * 100); cagr = float(((s.iloc[-1] / s.iloc[0]) ** (1 / yrs) - 1) * 100)
     yr = s.groupby(s.index.str[:4]).agg(lambda x: x.iloc[-1]); yr = (yr / yr.shift(1).fillna(s.iloc[0]) - 1) * 100
     sy = spy.groupby(spy.index.str[:4]).agg(lambda x: x.iloc[-1]); sy = (sy / sy.shift(1).fillna(spy.iloc[0]) - 1) * 100

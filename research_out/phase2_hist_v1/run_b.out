@@ -1,0 +1,8 @@
+[    4s] P2_2 {'statistic': 0.219, 'bound_corr': 0.087, 'bound_95': 0.123, 'n_groups': 124251, 'n_fires_used': 3265507, 'evn_coverage_of_fires': 1.0, 'years_pos': '10/18', 'production_2024_26_reference': 0.87, 'verdict': 'FAIL'}
+[    7s] book ready 5703064 rows, 2688468 eligible, 67201 controls
+[    7s] P2_3 production {'delta_per_filled': 1.463, 'fill_rate': 0.5306, 'years': {'2021': 0.86, '2022': 1.32, '2023': 1.47, '2024': 1.22, '2025': 1.8, '2026': 1.67}, 'ret_nextopen_unfilled': 3.089, 'n_filled': 790938}
+[   36s] candidates after vetoes 964686 days 4450
+[   44s] P2_4 spec_mult {'cagr': 2.37, 'max_dd': -57.55, 'sharpe': 0.22, 'final_equity': 152327, 'n_trades': 905, 'mean_trade_ret': 0.82, 'win': 49.1, 'avg_open_slots': 9.6, 'years_beat_spy': '6/18', 'spy_cagr_price': 8.41, 'spy_max_dd': -56.47}
+[   44s] P2_4 equal_no_mult {'cagr': 3.39, 'max_dd': -60.29, 'sharpe': 0.26, 'final_equity': 182286, 'n_trades': 912, 'mean_trade_ret': 1.01, 'win': 49.0, 'avg_open_slots': 9.65, 'years_beat_spy': '8/18', 'spy_cagr_price': 8.41, 'spy_max_dd': -56.47}
+[   44s] P2_4 live_like_throttle_adv {'cagr': 2.07, 'max_dd': -33.29, 'sharpe': 0.24, 'final_equity': 144455, 'n_trades': 912, 'mean_trade_ret': 1.01, 'win': 49.0, 'avg_open_slots': 9.65, 'years_beat_spy': '5/18', 'spy_cagr_price': 8.41, 'spy_max_dd': -56.47}
+[   44s] done
