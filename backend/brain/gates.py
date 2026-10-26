@@ -80,10 +80,12 @@ def _sub200(st):
 
 
 def _vol_event(st):
+    # REPORT-ONLY since 2026-10-26 (user "ki, gaakete 1 da 5"): GATES_HIST_V1 — Edge fires on a no-volume-event day were
+    # BETTER, not worse, within setup: +0.12 pp on 2004-2021 (9/18 years) and +0.90 on 2021-26; the veto blocked ~12 %
+    # of fires. The note stays.
     if st["no_vol_event"]:
-        return True, 0.0, ("no intraday volume EVENT: the day's biggest 15m bar never reached "
-                           "2.5× the session average — every one of the 29 TZ/L codes loses "
-                           "4-8 points on such a bar")
+        return False, 1.0, ("no intraday volume event (biggest 15m bar < 2.5× session average) — REPORT ONLY: "
+                            "not a negative over 20 years (GATES_HIST_V1 +0.12 / +0.90)")
     return False, 1.0, "session had a real intraday volume event"
 
 
@@ -101,10 +103,9 @@ def _vspike(st):
     # covers the 2.5-4× MIDDLE band, whose per-edge size effect is NOT calibrated, so it
     # REPORTS and does not resize (the gates' own no-invented-numbers rule).
     if st["iv_vspike"]:
-        return False, 1.0, ("≥4× 15m volume event — the precondition the whole TZ/L system "
-                            "needs (universal, 29/29 codes)")
-    return False, 1.0, ("⚠ no ≥4× 15m event (middle band 2.5-4×): every code measured weaker "
-                        "without it — REPORTED ONLY, size effect not yet calibrated")
+        return False, 1.0, ("≥4× 15m volume event — REPORT ONLY; ≈ 0 within setup on 2004-21 and 2021-26 "
+                            "(+0.04 / +0.01, GATES_HIST_V1)")
+    return False, 1.0, "no ≥4× 15m volume event — REPORT ONLY (no measured effect, GATES_HIST_V1)"
 
 
 # ── UNCALIBRATED states (2026-07-30) ───────────────────────────────────────────────────
@@ -117,8 +118,8 @@ def _vspike(st):
 # counterfactual: what actually happened to the trades each state would have shrunk.
 def _conso(st):
     if not st["conso"]:
-        return False, 1.0, ("⚠ expansion state (NOT-CONSO): measured −3.67 / win 43.6 vs +0.03 "
-                            "in compression — REPORTED ONLY, size effect not yet calibrated")
+        return False, 1.0, ("expansion state (NOT-CONSO) — REPORT ONLY; the old −3.67 claim did not hold: "
+                            "+0.26 on 2004-21 / +0.17 on 2021-26 within setup (GATES_HIST_V1)")
     return False, 1.0, "compression state"
 
 
@@ -158,8 +159,8 @@ def _t1nb(st):
     # bars, not on edge fires — the transfer is informational until measured on fires.
     # (Mirror: the SAME suffix on a gap bar, T1G+NB, is a POSITIVE — absorbed-and-held gap.)
     if st["t1_nb"]:
-        return False, 1.0, ("⚠ today's bar is T1+NB (no-effort indecision): −1.24pp vs other "
-                            "T1, 6/6 years — REPORTED ONLY")
+        return False, 1.0, ("today's bar is T1+NB — REPORT ONLY; the −1.24pp claim did not hold on 2004-21 "
+                            "(+0.49, 7/18 years; GATES_HIST_V1)")
     return False, 1.0, "no T1+NB indecision state"
 
 
@@ -248,8 +249,8 @@ def _adx_trend(st):
     # context for the Opus decider — "the fire is in the one regime our book dislikes".
     # NOT a duplicate of gate_hurst_rough: agreement only 63.5%, corr(adx,hurst) +0.20.
     if st["adx_trend_up"]:
-        return False, 1.0, ("⚠ ADX TREND-UP (ADX≥25, DI+>DI−): the book's WEAKEST regime — "
-                            "reversal −2.7pp / momentum −1.9pp vs their own base — REPORTED ONLY")
+        return False, 1.0, ("ADX trend-up (ADX≥25, DI+>DI−) — REPORT ONLY; ≈ 0 within setup on 2004-21 "
+                            "(+0.03, 8/18) and −0.38 on 2021-26 (GATES_HIST_V1)")
     return False, 1.0, "not in an ADX strong-uptrend regime"
 
 
