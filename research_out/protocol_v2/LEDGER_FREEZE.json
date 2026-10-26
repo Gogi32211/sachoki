@@ -1,0 +1,603 @@
+{
+ "frozen_at": "2026-10-26T22:23:32",
+ "CONFIRMATORY_LEDGER_K": 556,
+ "n_confirmatory_families": 131,
+ "SEARCH_LEDGER_K": 142631,
+ "n_search_families": 8,
+ "GLOBAL_LEDGER_K": 143187,
+ "note": "families with k > 100 are exploratory search families whose multiplicity is handled inside them (placebo / funnel / FDR); the confirmatory count is the one a new sealed claim is read against; the global count is printed as the extreme bound. Studies run before seals existed (2026-06 \u2026 2026-08 exploratory scans, the _TZ packages, Combo Lab v1) are not countable and are not included.",
+ "search_families": {
+  "T9|k36676": {
+   "k": 36676,
+   "src": [
+    "backend/T9_15M_CLAIM_ORDER_V1.json",
+    "backend/T9_15M_CAPABILITY_RESULT_V1.json",
+    "backend/T9_15M_PRE_Y_GATES_V1.json",
+    "backend/T9_15M_ENGINE_STATE_V1.json"
+   ]
+  },
+  "T5|k31583": {
+   "k": 31583,
+   "src": [
+    "backend/T5_15M_RANK_ENGINE_QUALIFICATION_V1.json",
+    "backend/T5_15M_HISTORICAL_SPEC.json",
+    "backend/T5_15M_PRODUCTION_SE_GATE.json"
+   ]
+  },
+  "T5|k840": {
+   "k": 840,
+   "src": [
+    "backend/T5_1H_HISTORICAL_V2_EXPOSED.json",
+    "backend/T5_CAPABILITY_RANK_V2.json",
+    "backend/T5_NULL_GEOMETRY_DIAGNOSTIC_V1.json",
+    "backend/T5_CAPABILITY_Q50_RESULT_V1.json",
+    "backend/T5_NULL_VARIANCE_DECOMPOSITION_V1.json",
+    "backend/T5_RANK_NULL_GEOMETRY_DIAGNOSTIC_V1.json",
+    "backend/T5_NULL_SHAPE_DIAGNOSTIC_V1.json"
+   ]
+  },
+  "T1|k35587": {
+   "k": 35587,
+   "src": [
+    "backend/T1_15M_PRE_Y_GATES_V1.json",
+    "backend/T1_15M_CAPABILITY_RESULT_V1.json",
+    "backend/T1_15M_CLAIM_ORDER_V1.json",
+    "backend/T1_15M_ENGINE_STATE_V1.json"
+   ]
+  },
+  "T3|k35291": {
+   "k": 35291,
+   "src": [
+    "backend/T3_15M_HISTORICAL_SPEC_V1.json",
+    "backend/T3_15M_ENGINE_STATE_V1.json",
+    "backend/T3_15M_CLAIM_ORDER_V1.json",
+    "backend/T3_15M_PRE_Y_GATES_V1.json"
+   ]
+  },
+  "T1|k911": {
+   "k": 911,
+   "src": [
+    "backend/T1_HISTORICAL_EXPOSED_V1.json"
+   ]
+  },
+  "T9|k890": {
+   "k": 890,
+   "src": [
+    "backend/T9_HISTORICAL_SPEC_V1.json"
+   ]
+  },
+  "T3|k853": {
+   "k": 853,
+   "src": [
+    "backend/T3_CAPABILITY_RESULT_V1.json"
+   ]
+  }
+ },
+ "confirmatory_families": {
+  "RO:ACCTR_FWD_V1": {
+   "k": 1,
+   "src": "research_out/acctr_fwd_v1"
+  },
+  "RO:ANAT_RS_QUAD_V1": {
+   "k": 2,
+   "src": "research_out/anat_rs_quad_v1"
+  },
+  "RO:BASE_BUILD_V1": {
+   "k": 2,
+   "src": "research_out/base_build_v1"
+  },
+  "RO:BASECOMP_FWD_V1": {
+   "k": 1,
+   "src": "research_out/basecomp_fwd_v1"
+  },
+  "RO:brain_drift_v1": {
+   "k": 1,
+   "src": "research_out/brain_drift_v1"
+  },
+  "RO:CHIP_CENSUS_V1": {
+   "k": 3,
+   "src": "research_out/chip_census_v1"
+  },
+  "RO:CHIP_CENSUS_V2": {
+   "k": 3,
+   "src": "research_out/chip_census_v2"
+  },
+  "RO:COIL_W_V1": {
+   "k": 14,
+   "src": "research_out/coil_w_v1"
+  },
+  "RO:combo_v2_book_v1": {
+   "k": 1,
+   "src": "research_out/combo_v2_book_v1"
+  },
+  "RO:COMPARE_V4_V5_LS_V1": {
+   "k": 1,
+   "src": "research_out/compare_v4_v5_ls_v1"
+  },
+  "RO:CONT_E2STAR_T46_V1": {
+   "k": 2,
+   "src": "research_out/cont_e2star_t46_v1"
+  },
+  "RO:CONT_E2STAR_V1": {
+   "k": 2,
+   "src": "research_out/cont_e2star_v1"
+  },
+  "RO:CORE_ACCOUNT_HIST_V1": {
+   "k": 3,
+   "src": "research_out/core_account_hist_v1"
+  },
+  "RO:CORE_SATELLITE_HIST_V1": {
+   "k": 2,
+   "src": "research_out/core_satellite_hist_v1"
+  },
+  "RO:curve_v1": {
+   "k": 5,
+   "src": "research_out/curve_v1"
+  },
+  "RO:CYCLE_Z2T1_FWD_V1": {
+   "k": 1,
+   "src": "research_out/cycle_z2t1_fwd_v1"
+  },
+  "RO:EDGE_HIST_V1": {
+   "k": 77,
+   "src": "research_out/edge_hist_v1"
+  },
+  "RO:EDGE_HIST_V2": {
+   "k": 32,
+   "src": "research_out/edge_hist_v2"
+  },
+  "RO:EDGE_RITA_SEQ_V1": {
+   "k": 5,
+   "src": "research_out/edge_rita_seq_v1"
+  },
+  "RO:EDGE_SEQ_COND_V1": {
+   "k": 1,
+   "src": "research_out/edge_seq_cond_v1"
+  },
+  "RO:ELLIOTT_MECH_V1": {
+   "k": 4,
+   "src": "research_out/elliott_mech_v1"
+  },
+  "RO:EMA50_DIST_GATE_V1": {
+   "k": 5,
+   "src": "research_out/ema50_dist_gate_v1"
+  },
+  "RO:evidence_edge_v1": {
+   "k": 1,
+   "src": "research_out/evidence_edge_v1"
+  },
+  "RO:EXIT_COMPARE_V1": {
+   "k": 7,
+   "src": "research_out/exit_compare_v1"
+  },
+  "RO:EXIT_HIGHVOL_V1": {
+   "k": 3,
+   "src": "research_out/exit_highvol_v1"
+  },
+  "RO:EXPLOSION_FWD_V1": {
+   "k": 3,
+   "src": "research_out/explosion_fwd_v1"
+  },
+  "RO:FAILED_IGNITION_V1": {
+   "k": 2,
+   "src": "research_out/failed_ignition_v1"
+  },
+  "RO:fly_bd_v1": {
+   "k": 2,
+   "src": "research_out/fly_bd_v1"
+  },
+  "RO:fly_combo_v1": {
+   "k": 3,
+   "src": "research_out/fly_combo_v1"
+  },
+  "RO:fly_hb15_v1": {
+   "k": 2,
+   "src": "research_out/fly_hb15_v1"
+  },
+  "RO:fly_zrt_v1": {
+   "k": 2,
+   "src": "research_out/fly_zrt_v1"
+  },
+  "RO:GATES_HIST_V1": {
+   "k": 12,
+   "src": "research_out/gates_hist_v1"
+  },
+  "RO:GATES_HIST_V1b": {
+   "k": 4,
+   "src": "research_out/gates_hist_v1b"
+  },
+  "RO:GEX_FWD_V1": {
+   "k": 1,
+   "src": "research_out/gex_fwd_v1"
+  },
+  "RO:ACCUM_HJW_V1": {
+   "k": 2,
+   "src": "research_out/hjw_ref_v1"
+  },
+  "RO:HL_RS_V1": {
+   "k": 2,
+   "src": "research_out/hl_rs_v1"
+  },
+  "RO:hump_dn_v1": {
+   "k": 2,
+   "src": "research_out/hump_dn_v1"
+  },
+  "RO:hump_v1": {
+   "k": 2,
+   "src": "research_out/hump_v1"
+  },
+  "RO:IWM_NEUTRAL_HIST_V1": {
+   "k": 2,
+   "src": "research_out/iwm_neutral_hist_v1"
+  },
+  "RO:LARGECAP_HIST_V1": {
+   "k": 3,
+   "src": "research_out/largecap_hist_v1"
+  },
+  "RO:LAWS_20Y_V1": {
+   "k": 4,
+   "src": "research_out/laws_20y_v1"
+  },
+  "RO:LAYER_REGIME_V1": {
+   "k": 2,
+   "src": "research_out/layer_regime_v1"
+  },
+  "RO:LAYER_SCORE_EX26_V1": {
+   "k": 1,
+   "src": "research_out/layer_score_ex26_v1"
+  },
+  "RO:LAYER_SCORE_FWD_V1": {
+   "k": 1,
+   "src": "research_out/layer_score_fwd_v1"
+  },
+  "RO:LAYER_SCORE_FWD_V2": {
+   "k": 1,
+   "src": "research_out/layer_score_fwd_v2"
+  },
+  "RO:LIQUIDITY_V1": {
+   "k": 4,
+   "src": "research_out/liquidity_v1"
+  },
+  "RO:LL_RS_FWD_V1": {
+   "k": 2,
+   "src": "research_out/ll_rs_fwd_v1"
+  },
+  "RO:LSG_FWD_V1": {
+   "k": 1,
+   "src": "research_out/lsg_fwd_v1"
+  },
+  "RO:MARKET_NEUTRAL_HIST_V1": {
+   "k": 2,
+   "src": "research_out/market_neutral_hist_v1"
+  },
+  "RO:MASS_FIRE_DAY_V1": {
+   "k": 2,
+   "src": "research_out/mass_fire_day_v1"
+  },
+  "RO:MASSDAY_V1": {
+   "k": 4,
+   "src": "research_out/massday_v1"
+  },
+  "RO:MINED_COMBO_AUDIT_V1": {
+   "k": 1,
+   "src": "research_out/mined_combo_audit_v1"
+  },
+  "RO:NORS_TURN_TRAP_FWD_V1": {
+   "k": 2,
+   "src": "research_out/norss_turn_trap_fwd_v1"
+  },
+  "RO:OBIB_QUALITY_V1": {
+   "k": 2,
+   "src": "research_out/obib_quality_v1"
+  },
+  "RO:PBRC_FWD_V1": {
+   "k": 1,
+   "src": "research_out/pbrc_fwd_v1"
+  },
+  "RO:PEN_WVF_CONFIRM_V1": {
+   "k": 4,
+   "src": "research_out/pen_wvf_confirm_v1"
+  },
+  "RO:PHASE2_HIST_V1": {
+   "k": 5,
+   "src": "research_out/phase2_hist_v1"
+  },
+  "RO:PHYS_VOL_TZL_V1": {
+   "k": 2,
+   "src": "research_out/phys_vol_tzl_v1"
+  },
+  "RO:PHYS_VOL_V1": {
+   "k": 2,
+   "src": "research_out/phys_vol_v1"
+  },
+  "RO:PHYS_WHOLE_V1": {
+   "k": 2,
+   "src": "research_out/phys_whole_v1"
+  },
+  "RO:PINNED_FWD_V1": {
+   "k": 1,
+   "src": "research_out/pinned_fwd_v1"
+  },
+  "RO:PORTFOLIO_RISK_V1": {
+   "k": 4,
+   "src": "research_out/portfolio_risk_v1"
+  },
+  "RO:postrun_v1": {
+   "k": 3,
+   "src": "research_out/postrun_v1"
+  },
+  "RO:QUALITY_BOOK_V1": {
+   "k": 4,
+   "src": "research_out/quality_book_v1"
+  },
+  "RO:REGIME_TIMING_V1": {
+   "k": 3,
+   "src": "research_out/regime_timing_v1"
+  },
+  "RO:REGIME_TIMING_V2": {
+   "k": 1,
+   "src": "research_out/regime_timing_v2"
+  },
+  "RO:RESET_ZONE_V1": {
+   "k": 3,
+   "src": "research_out/reset_zone_v1"
+  },
+  "RO:RISK_TIMING_V1": {
+   "k": 5,
+   "src": "research_out/risk_timing_v1"
+  },
+  "RO:RITA_CONFIRM_V1": {
+   "k": 4,
+   "src": "research_out/rita_confirm_v1"
+  },
+  "RO:RITA_EMA50_V1": {
+   "k": 4,
+   "src": "research_out/rita_ema50_v1"
+  },
+  "RO:RITA_PAIR_V1": {
+   "k": 3,
+   "src": "research_out/rita_pair_v1"
+  },
+  "RO:RITA_STACK_V1": {
+   "k": 4,
+   "src": "research_out/rita_stack_v1"
+  },
+  "RO:RITA_V1": {
+   "k": 3,
+   "src": "research_out/rita_v1"
+  },
+  "RO:RS_TURN_ADJ_V1": {
+   "k": 2,
+   "src": "research_out/rs_turn_adj_v1"
+  },
+  "RO:RS_TURN_SEQ3_V1": {
+   "k": 2,
+   "src": "research_out/rs_turn_seq3_v1"
+  },
+  "RO:RSI_CYCLE_SEQ_V1": {
+   "k": 1,
+   "src": "research_out/rsi_cycle_seq_v1"
+  },
+  "RO:RTV_PIVOT_V1": {
+   "k": 6,
+   "src": "research_out/rtv_pivot_v1"
+  },
+  "RO:SECTOR_MASS_V1": {
+   "k": 2,
+   "src": "research_out/sector_mass_v1"
+  },
+  "RO:SEQ_GROUPS_V1": {
+   "k": 1,
+   "src": "research_out/seq_groups_v1"
+  },
+  "RO:SEQ_HIST_V1": {
+   "k": 1,
+   "src": "research_out/seq_hist_v1"
+  },
+  "RO:SEQ_LONG_V1": {
+   "k": 1,
+   "src": "research_out/seq_long_v1"
+  },
+  "RO:SEQ_RSI_ZONE_V1": {
+   "k": 1,
+   "src": "research_out/seq_rsi_zone_v1"
+  },
+  "RO:SEQ_TARGET_MINE_V1": {
+   "k": 1,
+   "src": "research_out/seq_target_mine_v1"
+  },
+  "RO:SHAKEOUT_IGNITION_FWD_V1": {
+   "k": 1,
+   "src": "research_out/shakeout_ignition_fwd_v1"
+  },
+  "RO:SHAPE_ON_RS_BOTTOM_V1": {
+   "k": 2,
+   "src": "research_out/shape_on_rs_bottom_v1"
+  },
+  "RO:STOP_ATR_V1": {
+   "k": 3,
+   "src": "research_out/stop_atr_v1"
+  },
+  "RO:STRUCTURAL_KNN_V1": {
+   "k": 7,
+   "src": "research_out/structural_knn_v1"
+  },
+  "RO:TC_CONVERGENCE_V1": {
+   "k": 1,
+   "src": "research_out/tc_convergence_v1"
+  },
+  "RO:TC_EVENTS_V1": {
+   "k": 26,
+   "src": "research_out/tc_events_v1"
+  },
+  "RO:TC_TOKEN_LEAGUE_V1": {
+   "k": 2,
+   "src": "research_out/tc_token_league_v1"
+  },
+  "RO:trim_v1": {
+   "k": 2,
+   "src": "research_out/trim_v1"
+  },
+  "RO:turn_w_v1": {
+   "k": 2,
+   "src": "research_out/turn_w_v1"
+  },
+  "RO:udn_confirm_v1": {
+   "k": 4,
+   "src": "research_out/udn_confirm_v1"
+  },
+  "RO:UNIVERSE_DRAG_V1": {
+   "k": 1,
+   "src": "research_out/universe_drag_v1"
+  },
+  "RO:VBB_RETEST_V1": {
+   "k": 8,
+   "src": "research_out/vbb_retest_v1"
+  },
+  "RO:WAVE_POS_V1": {
+   "k": 1,
+   "src": "research_out/wave_pos_v1"
+  },
+  "RO:weekly_ctx_v1": {
+   "k": 3,
+   "src": "research_out/weekly_ctx_v1"
+  },
+  "RO:within_setup_v1": {
+   "k": 2,
+   "src": "research_out/within_setup_v1"
+  },
+  "RO:ZRT_RUN_V1": {
+   "k": 4,
+   "src": "research_out/zrt_run_v1"
+  },
+  "MD:L34_GREEN_V1": {
+   "k": 1,
+   "src": "MASSIVE_DATA/L34_GREEN_V1"
+  },
+  "MD:ADJACENT_TURN_R2_KEYFIX": {
+   "k": 1,
+   "src": "MASSIVE_DATA/ADJACENT_TURN_R2_KEYFIX"
+  },
+  "MD:SHAPE_CLUSTER_V1": {
+   "k": 5,
+   "src": "MASSIVE_DATA/SHAPE_CLUSTER_V1"
+  },
+  "MD:OPENING_VOLUME_DYNAMICS_V1": {
+   "k": 1,
+   "src": "MASSIVE_DATA/OPENING_VOLUME_DYNAMICS_V1"
+  },
+  "MD:RANK_V1": {
+   "k": 3,
+   "src": "MASSIVE_DATA/RANK_V1"
+  },
+  "MD:LADDER_V1": {
+   "k": 7,
+   "src": "MASSIVE_DATA/LADDER_V1"
+  },
+  "MD:RS_TURN_R2_KEYFIX": {
+   "k": 2,
+   "src": "MASSIVE_DATA/RS_TURN_R2_KEYFIX"
+  },
+  "MD:SWALLOW_DIR_V1": {
+   "k": 6,
+   "src": "MASSIVE_DATA/SWALLOW_DIR_V1"
+  },
+  "MD:INTRADAY_EFFORT_BALANCE_V1": {
+   "k": 16,
+   "src": "MASSIVE_DATA/INTRADAY_EFFORT_BALANCE_V1"
+  },
+  "MD:ANATOMY_LADDER_R2_KEYFIX": {
+   "k": 3,
+   "src": "MASSIVE_DATA/ANATOMY_LADDER_R2_KEYFIX"
+  },
+  "MD:UDN_CONFLICT_V1": {
+   "k": 5,
+   "src": "MASSIVE_DATA/UDN_CONFLICT_V1"
+  },
+  "MD:JOINT_STACK_V2": {
+   "k": 2,
+   "src": "MASSIVE_DATA/JOINT_STACK_V2"
+  },
+  "MD:GATE_QUIET_GEM1_V1": {
+   "k": 2,
+   "src": "MASSIVE_DATA/GATE_QUIET_GEM1_V1"
+  },
+  "MD:INTRADAY_BREADTH_TRANSITION_V1": {
+   "k": 12,
+   "src": "MASSIVE_DATA/INTRADAY_BREADTH_TRANSITION_V1"
+  },
+  "MD:SHAPE_GATE_V1": {
+   "k": 5,
+   "src": "MASSIVE_DATA/SHAPE_GATE_V1"
+  },
+  "MD:LSTUP_GATE_V1": {
+   "k": 4,
+   "src": "MASSIVE_DATA/LSTUP_GATE_V1"
+  },
+  "MD:ADJACENT_TURN_V1": {
+   "k": 1,
+   "src": "MASSIVE_DATA/ADJACENT_TURN_V1"
+  },
+  "MD:TURN_R2_KEYFIX": {
+   "k": 3,
+   "src": "MASSIVE_DATA/TURN_R2_KEYFIX"
+  },
+  "MD:TURN_V1": {
+   "k": 3,
+   "src": "MASSIVE_DATA/TURN_V1"
+  },
+  "MD:BQB_V1": {
+   "k": 6,
+   "src": "MASSIVE_DATA/BQB_V1"
+  },
+  "MD:RTV_V1": {
+   "k": 4,
+   "src": "MASSIVE_DATA/RTV_V1"
+  },
+  "MD:ANATOMY_LADDER_V1": {
+   "k": 3,
+   "src": "MASSIVE_DATA/ANATOMY_LADDER_V1"
+  },
+  "MD:MOTHER_V1": {
+   "k": 5,
+   "src": "MASSIVE_DATA/MOTHER_V1"
+  },
+  "MD:PV_MULTI_V1": {
+   "k": 9,
+   "src": "MASSIVE_DATA/PV_MULTI_V1"
+  },
+  "MD:JOINT_STACK_V1": {
+   "k": 2,
+   "src": "MASSIVE_DATA/JOINT_STACK_V1"
+  },
+  "MD:SCORE_AUDIT_V1": {
+   "k": 20,
+   "src": "MASSIVE_DATA/SCORE_AUDIT_V1"
+  },
+  "MD:PAIR_CONFLUENCE_V1": {
+   "k": 3,
+   "src": "MASSIVE_DATA/PAIR_CONFLUENCE_V1"
+  },
+  "MD:RS_TURN_V1": {
+   "k": 2,
+   "src": "MASSIVE_DATA/RS_TURN_V1"
+  },
+  "BE:GANN": {
+   "k": 3,
+   "src": "backend/GANN_ESTIMAND_V1.json"
+  },
+  "BE:T9_FORWARD_1H": {
+   "k": 4,
+   "src": "backend/T9_FORWARD_1H_V1.json"
+  },
+  "BE:T1_FORWARD_1H": {
+   "k": 9,
+   "src": "backend/T1_FORWARD_1H_V1.json"
+  },
+  "BE:T3_FORWARD_1H": {
+   "k": 7,
+   "src": "backend/T3_FORWARD_1H_V1.json"
+  }
+ },
+ "sha256_16": "12b5bc255df0632a"
+}
