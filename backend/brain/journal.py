@@ -35,7 +35,8 @@ def open_position(pos: dict) -> dict:
         raise ValueError(f"{pos['ticker']} already open")
     keep = ("ticker", "edge", "edge_title", "tier", "shares", "entry", "stop", "target", "sector",
             "risk_dollars", "opened", "log", "regime_risk_mult", "opened_regime",
-            "fire_date", "below")   # 🎯 signal-bar date + pullback trigger — the chart's markers
+            "fire_date", "below",   # 🎯 signal-bar date + pullback trigger — the chart's markers
+            "policy", "struct_stop")  # 📏 which exit/sizing policy opened it + the plan's invalidation level (audit)
     rec = {k: pos.get(k) for k in keep if pos.get(k) is not None}
     if "opened" not in rec:
         from datetime import date
