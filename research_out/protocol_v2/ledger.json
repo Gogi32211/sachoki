@@ -1,0 +1,1406 @@
+[
+ {
+  "dir": "acctr_fwd_v1",
+  "name": "ACCTR_FWD_V1",
+  "sealed": "2026-10-25",
+  "seal": "9a4937a4a68c2404",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "anat_rs_quad_v1",
+  "name": "ANAT_RS_QUAD_V1",
+  "sealed": "2026-10-22",
+  "seal": "85dff92f3f560b43",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "base_build_v1",
+  "name": "BASE_BUILD_V1",
+  "sealed": "2026-10-22",
+  "seal": "1402aed86db7a6fb",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "basecomp_fwd_v1",
+  "name": "BASECOMP_FWD_V1",
+  "sealed": "2026-10-25",
+  "seal": "bd2394a05d914581",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "brain_drift_v1",
+  "name": "brain_drift_v1",
+  "sealed": "",
+  "seal": "3c7e793e3d92ba0c",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "chip_census_v1",
+  "name": "CHIP_CENSUS_V1",
+  "sealed": "2026-10-25",
+  "seal": "6b40da66c2da97b0",
+  "k": 3,
+  "n_verdicts": 39,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "chips.beta_zone=ELITE.": "NEUTRAL",
+   "chips.beta_zone=OPTIMAL.": "NEUTRAL",
+   "chips.beta_zone=BUY.": "NEUTRAL",
+   "chips.beta_zone=WATCH.": "NEUTRAL",
+   "chips.beta_zone=BUILDING.": "NEUTRAL",
+   "chips.beta_zone=SHORT_WATCH.": "NEUTRAL",
+   "chips.rtb_phase=A.": "NEUTRAL",
+   "chips.rtb_phase=B.": "NEUTRAL",
+   "chips.rtb_phase=C.": "NEUTRAL",
+   "chips.rtb_phase=D.": "NEUTRAL",
+   "chips.profile_category=SWEET_SPOT.": "NEUTRAL",
+   "chips.profile_category=BUILDING.": "NEUTRAL",
+   "chips.profile_category=WATCH.": "NEUTRAL",
+   "chips.wyc_phase=MARKUP.": "NEUTRAL",
+   "chips.wyc_phase=MKDN.": "NEUTRAL",
+   "chips.wyc_phase=ACC_TR.": "VETO_CANDIDATE",
+   "chips.wyc_phase=DIST_TR.": "NEUTRAL",
+   "chips.wyc_phase=SOS.": "NEUTRAL",
+   "chips.wyc_phase=UTAD.": "NEUTRAL",
+   "chips.wyc_phase=SPRING.": "NEUTRAL",
+   "chips.ad_fresh.": "NEUTRAL",
+   "chips.ad_cluster.": "NEUTRAL",
+   "chips.prebreak_prime.": "NEUTRAL",
+   "chips.prebreak_ready.": "NEUTRAL",
+   "chips.prebreak_watch.": "NEUTRAL",
+   "chips.pb_pp_rtv.": "NEUTRAL",
+   "chips.w2_spring.": "NEUTRAL",
+   "chips.w2_sos.": "NEUTRAL",
+   "chips.w2_lps.": "NEUTRAL",
+   "chips.w2_evr.": "NEUTRAL",
+   "chips.w2_jac.": "NEUTRAL",
+   "chips.wt_spring.": "NEUTRAL",
+   "chips.wt_sos.": "NEUTRAL",
+   "chips.wt_lps.": "NEUTRAL",
+   "chips.wt_evr.": "NEUTRAL",
+   "chips.swing=HL@t+3.": "NEUTRAL",
+   "chips.swing=LL@t+3.": "NEUTRAL",
+   "chips.swing=HH@t+3.": "NEUTRAL",
+   "chips.swing=LH@t+3.": "NEUTRAL"
+  }
+ },
+ {
+  "dir": "chip_census_v2",
+  "name": "CHIP_CENSUS_V2",
+  "sealed": "2026-10-25",
+  "seal": "e0573e49676dc4d9",
+  "k": 3,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "chips.pb_wvf_confirm.": "NEUTRAL",
+   "chips.pb_macro_penalty.": "NEUTRAL"
+  }
+ },
+ {
+  "dir": "coil_w_v1",
+  "name": "COIL_W_V1",
+  "sealed": "2026-10-26",
+  "seal": "3206a8ab570ffc21",
+  "k": 14,
+  "n_verdicts": 20,
+  "pass": 0,
+  "weak": 3,
+  "verdicts": {
+   "cells.W2_1.": "NULL",
+   "cells.W2_2.": "NULL",
+   "cells.W2_3.": "NULL",
+   "cells.W2_4.": "NULL",
+   "cells.W2_5.": "NULL",
+   "cells.W2_6.": "NULL",
+   "cells.SIG2.": "NULL",
+   "cells.W3_1.": "NULL",
+   "cells.W3_2.": "NULL",
+   "cells.W3_3.": "NULL",
+   "cells.W3_4.": "WEAK",
+   "cells.W3_5.": "WEAK",
+   "cells.W3_6.": "WEAK",
+   "cells.SIG3.": "NULL",
+   "cells.L1_1.": "CONTROL",
+   "cells.L1_2.": "CONTROL",
+   "cells.L1_3.": "CONTROL",
+   "cells.L1_4.": "CONTROL",
+   "cells.L1_5.": "CONTROL",
+   "cells.L1_6.": "CONTROL"
+  }
+ },
+ {
+  "dir": "combo_v2_book_v1",
+  "name": "combo_v2_book_v1",
+  "sealed": "",
+  "seal": "68fca3a74450e26c",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "results.": "FAIL"
+  }
+ },
+ {
+  "dir": "compare_v4_v5_ls_v1",
+  "name": "COMPARE_V4_V5_LS_V1",
+  "sealed": "2026-10-23",
+  "seal": "7ec088c0807dce63",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "cont_e2star_t46_v1",
+  "name": "CONT_E2STAR_T46_V1",
+  "sealed": "2026-10-22",
+  "seal": "0d8341ec213628c2",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "cont_e2star_v1",
+  "name": "CONT_E2STAR_V1",
+  "sealed": "2026-10-22",
+  "seal": "46988392e53f9662",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "core_account_hist_v1",
+  "name": "CORE_ACCOUNT_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "c97625bee289b135",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "T1_oos_vs_all": "FAIL",
+   "T2_oos_vs_spy": "FAIL",
+   "T3_ordering": "FAIL"
+  }
+ },
+ {
+  "dir": "core_satellite_hist_v1",
+  "name": "CORE_SATELLITE_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "0d60677795b65dd5",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "T1_sharpe": "FAIL",
+   "T2_drawdown": "PASS"
+  }
+ },
+ {
+  "dir": "curve_v1",
+  "name": "curve_v1",
+  "sealed": "",
+  "seal": "516eb6e76569150a",
+  "k": 5,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "cycle_z2t1_fwd_v1",
+  "name": "CYCLE_Z2T1_FWD_V1",
+  "sealed": "2026-10-25",
+  "seal": "ecec140cf084af15",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "edge_hist_v1",
+  "name": "EDGE_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "17fafe40b292e1d1",
+  "k": null,
+  "n_verdicts": 77,
+  "pass": 0,
+  "weak": 18,
+  "verdicts": {
+   "A_season.": "VETO_NOT_SUPPORTED",
+   "B_setups.Atomic.": "FAILS",
+   "B_setups.Atomic-R.": "WEAK",
+   "B_setups.Atomic\ud83c\udf00SC.": "WEAK",
+   "B_setups.Atomic\ud83c\udfc6RS\ud83d\udc8e.": "WEAK",
+   "B_setups.D+L1.": "FAILS",
+   "B_setups.D+L1\ud83c\udf00SC.": "FAILS",
+   "B_setups.D+L1\ud83c\udfc6RS.": "WEAK",
+   "B_setups.D+L1\ud83d\udd11.": "FAILS",
+   "B_setups.D+L1\ud83d\udd35dwell.": "FAILS",
+   "B_setups.D+L1\ud83e\uddf1OB.": "FAILS",
+   "B_setups.FailedBear-Turn.": "FAILS",
+   "B_setups.FailedBear\ud83e\uddf1OB.": "THIN",
+   "B_setups.G3+RL.": "FAILS",
+   "B_setups.G3-Abs\ud83c\udf8bTLS.": "FAILS",
+   "B_setups.G3-Abs\ud83d\udd6f\ufe0fmid.": "WEAK",
+   "B_setups.G3-gap.": "FAILS",
+   "B_setups.G3\u2192G3.": "FAILS",
+   "B_setups.G3\u2192G3\u2192RL.": "FAILS",
+   "B_setups.G3\u2192G3\u2192RL\ud83e\uddf1OB.": "THIN",
+   "B_setups.G3\u2192L46 \ud83d\udd50.": "FAILS",
+   "B_setups.L34camp\u2192REV.": "FAILS",
+   "B_setups.L43-TRIPLE.": "FAILS",
+   "B_setups.L43-TRIPLE\ud83c\udfc6RS.": "FAILS",
+   "B_setups.L43-TRIPLE\ud83d\udd6f\ufe0fmid.": "FAILS",
+   "B_setups.L43\ud83d\udd35dwell.": "FAILS",
+   "B_setups.ND\u2192SC\u2192L46 \ud83d\udd50.": "FAILS",
+   "B_setups.NS\u2192SC.": "FAILS",
+   "B_setups.P55.": "WEAK",
+   "B_setups.Parabola.": "WEAK",
+   "B_setups.RTB-Base \ud83d\udfe1watch.": "FAILS",
+   "B_setups.RTB-Base\ud83c\udfc6RS.": "WEAK",
+   "B_setups.RTB-Base\ud83e\uddcaCONSO.": "FAILS",
+   "B_setups.RTB-Base\ud83e\uddf1OB.": "FAILS",
+   "B_setups.Spring.": "FAILS",
+   "B_setups.Spring\ud83c\udf00SC.": "FAILS",
+   "B_setups.Spring\ud83c\udfc6RS.": "FAILS",
+   "B_setups.Spring\ud83d\udd11.": "FAILS",
+   "B_setups.T1-CapBounce.": "FAILS",
+   "B_setups.T1-CapBounce\ud83c\udf00SC.": "FAILS",
+   "B_setups.Washout.": "FAILS",
+   "B_setups.Washout\ud83c\udf00SC.": "FAILS",
+   "B_setups.Washout\ud83c\udfc6RS.": "WEAK",
+   "B_setups.Washout\ud83e\uddcaCONSO.": "FAILS",
+   "B_setups.Z-Absorb-Turn.": "FAILS",
+   "B_setups.Z-Absorb\ud83d\udc8e$21-89.": "FAILS",
+   "B_setups.Z11-T11.": "FAILS",
+   "B_setups.Z11-T11\ud83c\udfc6RS.": "FAILS",
+   "B_setups.ZRT\ud83d\udfe2L46.": "FAILS",
+   "B_setups.ZRT\ud83d\udfe2L46\ud83d\udd35dw.": "FAILS",
+   "B_setups.Zone-Retest.": "FAILS",
+   "B_setups.Zone-Retest-DiT.": "WEAK",
+   "B_setups.ppr\u00d7NS \ud83d\udd5024-26 \ud83d\udfe1watch.": "FAILS",
+   "B_setups.\u26a1G3-Abs.": "WEAK",
+   "B_setups.\u26a1G3-Abs\ud83c\udfc6RS.": "WEAK",
+   "B_setups.\ud83c\udf09Z1G\u2192T4 \ud83d\udfe1watch.": "FAILS",
+   "B_setups.\ud83c\udf09v2 Z1G\u2192T3/T6 \ud83d\udfe1watch.": "FAILS",
+   "B_setups.\ud83c\udfacStopVol-Confirm.": "WEAK",
+   "B_setups.\ud83c\udfacStopVol-Deep.": "WEAK",
+   "B_setups.\ud83c\udfafT1-RS-Dip.": "FAILS",
+   "B_setups.\ud83c\udfafT3-RS-Dip.": "WEAK",
+   "B_setups.\ud83c\udfc6L34\u2192L34.": "FAILS",
+   "B_setups.\ud83c\udfc6L34\u2192L34+RS.": "FAILS",
+   "B_setups.\ud83d\udc51Z1G-CROWN \ud83d\udfe1watch.": "FAILS",
+   "B_setups.\ud83d\udcd0RSI-Div\ud83c\udfc6RS.": "FAILS",
+   "B_setups.\ud83d\udcd0RSI-Div\ud83c\udfc6RS deep.": "FAILS",
+   "B_setups.\ud83d\udd04DualReclaim deep.": "FAILS",
+   "B_setups.\ud83d\udd04DualReclaim\ud83c\udfc6RS.": "FAILS",
+   "B_setups.\ud83e\udd47G3A\u00b7LEAD-in-LAG.": "FAILS",
+   "B_setups.\ud83e\udd47G3\u00b7LEAD-in-LAG.": "WEAK",
+   "B_setups.\ud83e\udd47L43\u00b7LEAD-in-LAG.": "FAILS",
+   "B_setups.\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS.": "FAILS",
+   "B_setups.\ud83e\uddcaCoil-Floor.": "WEAK",
+   "B_setups.\ud83e\uddf2Z9-HL \ud83d\udfe1watch.": "FAILS",
+   "B_setups.\ud83e\uddfaSEQ-20 \ud83d\udfe1watch.": "FAILS",
+   "B_setups.\ud83e\udea8+ T1G-NB\u00b7L34pre.": "FAILS",
+   "B_setups.\ud83e\udea8T1G-NB\ud83c\udfc6RS.": "WEAK"
+  }
+ },
+ {
+  "dir": "edge_hist_v2",
+  "name": "EDGE_HIST_V2",
+  "sealed": "2026-10-26",
+  "seal": "535503eb34805d30",
+  "k": null,
+  "n_verdicts": 32,
+  "pass": 0,
+  "weak": 11,
+  "verdicts": {
+   "A_season.": "descriptive only (veto verdict = EDGE_HIST_V1 A)",
+   "B_setups.Engulf-Abs.": "FAILS",
+   "B_setups.Engulf-Abs-L\u207f.": "FAILS",
+   "B_setups.Engulf-Abs\ud83c\udfc6RS.": "FAILS",
+   "B_setups.Engulf-L46.": "FAILS",
+   "B_setups.G3\u2192G3\ud83d\udd50DR.": "WEAK",
+   "B_setups.H1-bottom.": "FAILS",
+   "B_setups.H1-bottom\ud83c\udf00SC.": "FAILS",
+   "B_setups.HighBase-15mDip.": "WEAK",
+   "B_setups.L43-TRIPLE\ud83d\udd07QUIET.": "WEAK",
+   "B_setups.L43-TRIPLE\ud83d\udd50DR.": "WEAK",
+   "B_setups.QZ-Capit-Rev.": "FAILS",
+   "B_setups.QZ-Capit\ud83c\udf8bTLS.": "FAILS",
+   "B_setups.QZ-Capit\ud83c\udfc6RS.": "WEAK",
+   "B_setups.QZ-Capit\ud83c\udfdb\ufe0fBOS.": "FAILS",
+   "B_setups.QZ-Capit\ud83d\udd11.": "FAILS",
+   "B_setups.QZ-Capit\ud83d\udd35dwell.": "WEAK",
+   "B_setups.QZ-Capit\ud83d\udd50DR.": "WEAK",
+   "B_setups.QZ-Capit\ud83e\uddf1OB.": "FAILS",
+   "B_setups.RTB-Base\ud83d\udd50DR.": "WEAK",
+   "B_setups.Washout\ud83d\udca5vol.": "FAILS",
+   "B_setups.Washout\ud83d\udd0eiv.": "FAILS",
+   "B_setups.Washout\ud83d\udd50DR.": "WEAK",
+   "B_setups.ZRT\ud83d\udfe2\ud83d\udd0eiv.": "FAILS",
+   "B_setups.Zone-Retest-E.": "FAILS",
+   "B_setups.Zone-Retest\ud83d\udd50DR.": "WEAK",
+   "B_setups.\ud83c\udf00Engulf-AbsRev\ud83d\udfe1.": "FAILS",
+   "B_setups.\ud83c\udfafCluster\ud83c\udfc6RS.": "WEAK",
+   "B_setups.\ud83c\udfafCluster\ud83e\uddf1OB.": "FAILS",
+   "B_setups.\ud83c\udfafConfluence\u22653.": "FAILS",
+   "B_setups.\ud83c\udfafConfluence\u22654.": "FAILS",
+   "B_setups.\ud83c\udfafConfluence\ud83d\udc8e89+.": "FAILS"
+  }
+ },
+ {
+  "dir": "edge_rita_seq_v1",
+  "name": "EDGE_RITA_SEQ_V1",
+  "sealed": "2026-10-25",
+  "seal": "5da76c392a1f9482",
+  "k": 5,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "edge_seq_cond_v1",
+  "name": "EDGE_SEQ_COND_V1",
+  "sealed": "2026-10-25",
+  "seal": "ba857f7513bd7f9b",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "elliott_mech_v1",
+  "name": "ELLIOTT_MECH_V1",
+  "sealed": "2026-10-17",
+  "seal": "e188c77bf383115a",
+  "k": 4,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "ema50_dist_gate_v1",
+  "name": "EMA50_DIST_GATE_V1",
+  "sealed": "2026-10-25",
+  "seal": "cdd3acb383d1b8c7",
+  "k": 5,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "evidence_edge_v1",
+  "name": "evidence_edge_v1",
+  "sealed": "",
+  "seal": "061057fae1359d73",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "PASS"
+  }
+ },
+ {
+  "dir": "exit_compare_v1",
+  "name": "EXIT_COMPARE_V1",
+  "sealed": "2026-10-24",
+  "seal": "d2957b12d633d7fc",
+  "k": 7,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "X1.": "B better per trade",
+   "X2.": "NO CLEAR DIFFERENCE",
+   "X3.": "NO CLEAR DIFFERENCE",
+   "verdict": "NO_CLEAR_DIFFERENCE"
+  }
+ },
+ {
+  "dir": "exit_highvol_v1",
+  "name": "EXIT_HIGHVOL_V1",
+  "sealed": "2026-10-22",
+  "seal": "94861b59dd19b647",
+  "k": 3,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "explosion_fwd_v1",
+  "name": "EXPLOSION_FWD_V1",
+  "sealed": "2026-10-24",
+  "seal": "4dd046cfc6671320",
+  "k": 3,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "failed_ignition_v1",
+  "name": "FAILED_IGNITION_V1",
+  "sealed": "2026-10-22",
+  "seal": "5b6a619b866f6ff3",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "fly_bd_v1",
+  "name": "fly_bd_v1",
+  "sealed": "",
+  "seal": "252e93bdf116bf3b",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "fly_combo_v1",
+  "name": "fly_combo_v1",
+  "sealed": "",
+  "seal": "80a7d620f23ca6c9",
+  "k": 3,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "fly_hb15_v1",
+  "name": "fly_hb15_v1",
+  "sealed": "",
+  "seal": "e380519dc9fdfc61",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "fly_zrt_v1",
+  "name": "fly_zrt_v1",
+  "sealed": "",
+  "seal": "a6008de387ddaf52",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "gates_hist_v1",
+  "name": "GATES_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "ff2aae76d8fda5c4",
+  "k": 12,
+  "n_verdicts": 12,
+  "pass": 2,
+  "weak": 4,
+  "verdicts": {
+   "hist_2004_2021.G1_sub200.": "WEAK",
+   "hist_2004_2021.G2_no_vol_event.": "NOT_SUPPORTED",
+   "hist_2004_2021.G3_vol_extreme.": "NOT_SUPPORTED",
+   "hist_2004_2021.G4_hurst_smooth.": "SUPPORTED",
+   "hist_2004_2021.G5_pinned.": "WEAK",
+   "hist_2004_2021.G6_h1_dr.": "WEAK",
+   "hist_2004_2021.G7_lead_in_lag.": "SUPPORTED",
+   "hist_2004_2021.G8_vspike.": "NOT_SUPPORTED",
+   "hist_2004_2021.G9_not_conso.": "NOT_SUPPORTED",
+   "hist_2004_2021.G10_rs_broken.": "WEAK",
+   "hist_2004_2021.G11_t1_nb.": "NOT_SUPPORTED",
+   "hist_2004_2021.G12_adx_trend_up.": "NOT_SUPPORTED"
+  }
+ },
+ {
+  "dir": "gates_hist_v1b",
+  "name": "GATES_HIST_V1b",
+  "sealed": "2026-10-26",
+  "seal": "182ed98ac22223e6",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "gates.G13_evidence_le1.": "NOT_SUPPORTED",
+   "gates.G14_no_mtf_echo.": "NOT_SUPPORTED",
+   "gates.G15_post_report.": "NOT_SUPPORTED",
+   "gates.G16_evidence_ge5.": "WEAK"
+  }
+ },
+ {
+  "dir": "gex_fwd_v1",
+  "name": "GEX_FWD_V1",
+  "sealed": "2026-10-25",
+  "seal": "d332e662b22bdde5",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "hjw_ref_v1",
+  "name": "ACCUM_HJW_V1",
+  "sealed": "2026-10-26",
+  "seal": "fe283669809a6fc6",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "T1_signature_lift": "FAIL",
+   "T2_beats_one_bar": "FAIL"
+  }
+ },
+ {
+  "dir": "hl_rs_v1",
+  "name": "HL_RS_V1",
+  "sealed": "2026-10-22",
+  "seal": "8c547b4bed523d13",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "hump_dn_v1",
+  "name": "hump_dn_v1",
+  "sealed": "",
+  "seal": "c770f499ec61a125",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "hump_v1",
+  "name": "hump_v1",
+  "sealed": "",
+  "seal": "7cf3f176735c039e",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "iwm_neutral_hist_v1",
+  "name": "IWM_NEUTRAL_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "40aeea1c06e41d55",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "T1_series": "FAIL",
+   "T2_trade": "FAIL"
+  }
+ },
+ {
+  "dir": "largecap_hist_v1",
+  "name": "LARGECAP_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "93fa4af37733038d",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "T1_trade_vs_control": "FAIL",
+   "T2_neutral_book": "FAIL",
+   "T3_account": "FAIL"
+  }
+ },
+ {
+  "dir": "laws_20y_v1",
+  "name": "LAWS_20Y_V1",
+  "sealed": "2026-10-25",
+  "seal": "adb1c66e6d137184",
+  "k": null,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "L1_SEASON.": "FAIL",
+   "L2_PRICE_ZONE.": "FAIL",
+   "L3_ATR_EXIT.": "FAIL",
+   "L4_DIP_VS_STRENGTH.I1.": "FAIL"
+  }
+ },
+ {
+  "dir": "layer_regime_v1",
+  "name": "LAYER_REGIME_V1",
+  "sealed": "2026-10-23",
+  "seal": "62e5a9e39b621d25",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "results.B1.": "NULL",
+   "results.B2.": "NULL"
+  }
+ },
+ {
+  "dir": "layer_score_ex26_v1",
+  "name": "LAYER_SCORE_EX26_V1",
+  "sealed": "2026-10-23",
+  "seal": "b6f2503823e48c24",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "layer_score_fwd_v1",
+  "name": "LAYER_SCORE_FWD_V1",
+  "sealed": "2026-10-23",
+  "seal": "e0f365b5385e9bd1",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "layer_score_fwd_v2",
+  "name": "LAYER_SCORE_FWD_V2",
+  "sealed": "2026-10-23",
+  "seal": "b15b1ad633c79922",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "liquidity_v1",
+  "name": "LIQUIDITY_V1",
+  "sealed": "2026-10-23",
+  "seal": "f7de59424a795339",
+  "k": 4,
+  "n_verdicts": 8,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "results.A1.": "NULL",
+   "results.A2.": "NULL",
+   "results.B1.": "NULL",
+   "results.B2.": "PASS",
+   "results.dUSD.": "descriptive",
+   "results.dCURVE.": "descriptive",
+   "results.dUSD_e.": "descriptive",
+   "results.dCREDIT_e.": "descriptive"
+  }
+ },
+ {
+  "dir": "ll_rs_fwd_v1",
+  "name": "LL_RS_FWD_V1",
+  "sealed": "2026-10-22",
+  "seal": "009c9bebe6325141",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "lsg_fwd_v1",
+  "name": "LSG_FWD_V1",
+  "sealed": "2026-10-23",
+  "seal": "b62f993a61289502",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "market_neutral_hist_v1",
+  "name": "MARKET_NEUTRAL_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "0e7a056bc750033a",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "T1_series": "FAIL",
+   "T2_trade": "FAIL"
+  }
+ },
+ {
+  "dir": "mass_fire_day_v1",
+  "name": "MASS_FIRE_DAY_V1",
+  "sealed": "2026-10-23",
+  "seal": "4e3449e87f105da9",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "massday_v1",
+  "name": "MASSDAY_V1",
+  "sealed": "2026-10-24",
+  "seal": "e3b32a0e5026fe9d",
+  "k": 4,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "WATCH"
+  }
+ },
+ {
+  "dir": "mined_combo_audit_v1",
+  "name": "MINED_COMBO_AUDIT_V1",
+  "sealed": "2026-10-23",
+  "seal": "00b8bf299a86c777",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "norss_turn_trap_fwd_v1",
+  "name": "NORS_TURN_TRAP_FWD_V1",
+  "sealed": "2026-10-22",
+  "seal": "1a82405e465dd444",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "obib_quality_v1",
+  "name": "OBIB_QUALITY_V1",
+  "sealed": "2026-10-23",
+  "seal": "841a007510dd6b74",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "pbrc_fwd_v1",
+  "name": "PBRC_FWD_V1",
+  "sealed": "2026-10-25",
+  "seal": "77ebefb1cc30dd08",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "pen_wvf_confirm_v1",
+  "name": "PEN_WVF_CONFIRM_V1",
+  "sealed": "2026-10-25",
+  "seal": "6518be8e0afa4985",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.PEN_in_edge.": "NOT_CONFIRMED",
+   "tests.PEN_8_21.": "NOT_CONFIRMED",
+   "tests.WVF_in_edge.": "NOT_CONFIRMED",
+   "tests.WVF_8_21.": "NOT_CONFIRMED"
+  }
+ },
+ {
+  "dir": "phase2_hist_v1",
+  "name": "PHASE2_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "280ae11da183d5ae",
+  "k": 5,
+  "n_verdicts": 5,
+  "pass": 1,
+  "weak": 1,
+  "verdicts": {
+   "P2_1.": "FAIL",
+   "P2_3.": "PASS",
+   "P2_5_EXTENDED.": "NOT_SUPPORTED",
+   "P2_5_KNIFE.": "WEAK",
+   "P2_2.": "FAIL"
+  }
+ },
+ {
+  "dir": "phys_vol_tzl_v1",
+  "name": "PHYS_VOL_TZL_V1",
+  "sealed": "2026-10-23",
+  "seal": "2cce021682413a4e",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "phys_vol_v1",
+  "name": "PHYS_VOL_V1",
+  "sealed": "2026-10-23",
+  "seal": "a50e964d7a220733",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "phys_whole_v1",
+  "name": "PHYS_WHOLE_V1",
+  "sealed": "2026-10-23",
+  "seal": "2465904926ce899a",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "pinned_fwd_v1",
+  "name": "PINNED_FWD_V1",
+  "sealed": "2026-10-25",
+  "seal": "d96b5424d7068094",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "portfolio_risk_v1",
+  "name": "PORTFOLIO_RISK_V1",
+  "sealed": "2026-10-24",
+  "seal": "f4ae7bce3650ceaa",
+  "k": 4,
+  "n_verdicts": 8,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "phase_b.variants.V1_sector_cap.": "FAIL",
+   "phase_b.variants.V2_corr_filter.": "FAIL",
+   "phase_b.variants.V3_regime_exposure.": "FAIL",
+   "phase_b.variants.V4_dd_governor.": "FAIL",
+   "phase_b.secondary_booked_engine.V1_sector_cap.": "n/a (secondary)",
+   "phase_b.secondary_booked_engine.V2_corr_filter.": "n/a (secondary)",
+   "phase_b.secondary_booked_engine.V3_regime_exposure.": "n/a (secondary)",
+   "phase_b.secondary_booked_engine.V4_dd_governor.": "n/a (secondary)"
+  }
+ },
+ {
+  "dir": "postrun_v1",
+  "name": "postrun_v1",
+  "sealed": "",
+  "seal": "0b6def2bfdfdcd32",
+  "k": 3,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "quality_book_v1",
+  "name": "QUALITY_BOOK_V1",
+  "sealed": "2026-10-25",
+  "seal": "baad4e40f962bc47",
+  "k": 4,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "regime_timing_v1",
+  "name": "REGIME_TIMING_V1",
+  "sealed": "2026-10-25",
+  "seal": "76b23ec876da9464",
+  "k": null,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "indicators.I1.": "FAIL",
+   "indicators.I2.": "FAIL",
+   "indicators.I3.": "FAIL"
+  }
+ },
+ {
+  "dir": "regime_timing_v2",
+  "name": "REGIME_TIMING_V2",
+  "sealed": "2026-10-25",
+  "seal": "386938d10a3953ce",
+  "k": null,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "I1.": "FAIL"
+  }
+ },
+ {
+  "dir": "reset_zone_v1",
+  "name": "RESET_ZONE_V1",
+  "sealed": "2026-10-26",
+  "seal": "e3fdf83a9909640e",
+  "k": 3,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "hist.Z1_reset_bar.": "FAIL",
+   "hist.Z2_dip_reclaim.": "FAIL",
+   "hist.Z3_ema20_reclaim.": "FAIL",
+   "Z1_reset_bar": "FAIL",
+   "Z2_dip_reclaim": "FAIL",
+   "Z3_ema20_reclaim": "FAIL"
+  }
+ },
+ {
+  "dir": "risk_timing_v1",
+  "name": "RISK_TIMING_V1",
+  "sealed": "2026-10-26",
+  "seal": "ac6b6a80266eba0b",
+  "k": 5,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "rules.R1_sma200.": "FAIL",
+   "rules.R2_ema200.": "FAIL",
+   "rules.R3_faber10m.": "FAIL",
+   "rules.R4_breadth.": "FAIL",
+   "rules.R5_voltarget.": "FAIL"
+  }
+ },
+ {
+  "dir": "rita_confirm_v1",
+  "name": "RITA_CONFIRM_V1",
+  "sealed": "2026-10-25",
+  "seal": "826b64fe2bd3cee3",
+  "k": 4,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "rita_ema50_v1",
+  "name": "RITA_EMA50_V1",
+  "sealed": "2026-10-25",
+  "seal": "814477e8d0577ba0",
+  "k": 4,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "rita_pair_v1",
+  "name": "RITA_PAIR_V1",
+  "sealed": "2026-10-25",
+  "seal": "395da300c096dfac",
+  "k": 3,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "rita_stack_v1",
+  "name": "RITA_STACK_V1",
+  "sealed": "2026-10-25",
+  "seal": "c9ca81e50d6d94ae",
+  "k": 4,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "rita_v1",
+  "name": "RITA_V1",
+  "sealed": "2026-10-25",
+  "seal": "f2e48361f6d97195",
+  "k": 3,
+  "n_verdicts": 7,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "entry.LBR.": "NULL",
+   "entry.BRK.": "NULL",
+   "entry.BCONT.": "NULL",
+   "entry.TCE.": "NULL",
+   "entry.TCBR.": "NULL",
+   "entry.PCONT.": "NULL",
+   "entry.BR.": "NULL"
+  }
+ },
+ {
+  "dir": "rs_turn_adj_v1",
+  "name": "RS_TURN_ADJ_V1",
+  "sealed": "2026-10-22",
+  "seal": "4d1afa89c1aaabb8",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "rs_turn_seq3_v1",
+  "name": "RS_TURN_SEQ3_V1",
+  "sealed": "2026-10-22",
+  "seal": "5b7245657913625e",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "rsi_cycle_seq_v1",
+  "name": "RSI_CYCLE_SEQ_V1",
+  "sealed": "2026-10-25",
+  "seal": "ebcece1c33b9d0a9",
+  "k": null,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "points.W2.": "UNDERPOWERED"
+  }
+ },
+ {
+  "dir": "rtv_pivot_v1",
+  "name": "RTV_PIVOT_V1",
+  "sealed": "2026-10-17",
+  "seal": "9621458a72a021a0",
+  "k": 6,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "sector_mass_v1",
+  "name": "SECTOR_MASS_V1",
+  "sealed": "2026-10-23",
+  "seal": "d1d0cf2a9d730359",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "main.specific.A.": "NULL",
+   "main.specific.B.": "PASS",
+   "main.all.A.": "NULL",
+   "main.all.B.": "NULL"
+  }
+ },
+ {
+  "dir": "seq_groups_v1",
+  "name": "SEQ_GROUPS_V1",
+  "sealed": "2026-10-25",
+  "seal": "982b8a8d7da2ad26",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "seq_hist_v1",
+  "name": "SEQ_HIST_V1",
+  "sealed": "2026-10-26",
+  "seal": "377c30b46f1fc1e8",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "seq_long_v1",
+  "name": "SEQ_LONG_V1",
+  "sealed": "2026-10-25",
+  "seal": "f50adbcacb285aa5",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "seq_rsi_zone_v1",
+  "name": "SEQ_RSI_ZONE_V1",
+  "sealed": "2026-10-25",
+  "seal": "abda9ccb6e7fb3ff",
+  "k": null,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "test_1.": "INTERACTION_NULL"
+  }
+ },
+ {
+  "dir": "seq_target_mine_v1",
+  "name": "SEQ_TARGET_MINE_V1",
+  "sealed": "2026-10-25",
+  "seal": "d9104cd99e3866b9",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "shakeout_ignition_fwd_v1",
+  "name": "SHAKEOUT_IGNITION_FWD_V1",
+  "sealed": "2026-10-22",
+  "seal": "c1a6bf2cd98535e3",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "shape_on_rs_bottom_v1",
+  "name": "SHAPE_ON_RS_BOTTOM_V1",
+  "sealed": "2026-10-23",
+  "seal": "74691783fcafdea4",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "stop_atr_v1",
+  "name": "STOP_ATR_V1",
+  "sealed": "2026-10-22",
+  "seal": "3aeb7f165aa4486b",
+  "k": 3,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "structural_knn_v1",
+  "name": "STRUCTURAL_KNN_V1",
+  "sealed": "2026-10-24",
+  "seal": "8478fc6cb015d6c8",
+  "k": 7,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "tc_convergence_v1",
+  "name": "TC_CONVERGENCE_V1",
+  "sealed": "2026-10-22",
+  "seal": "310848ee2adebc0f",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "tc_events_v1",
+  "name": "TC_EVENTS_V1",
+  "sealed": "2026-10-22",
+  "seal": "e47dfb35492ec23c",
+  "k": 26,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "tc_token_league_v1",
+  "name": "TC_TOKEN_LEAGUE_V1",
+  "sealed": "2026-10-22",
+  "seal": "40394153c3fe8e22",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "trim_v1",
+  "name": "trim_v1",
+  "sealed": "",
+  "seal": "7c87f67f3ce2c803",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "turn_w_v1",
+  "name": "turn_w_v1",
+  "sealed": "",
+  "seal": "0f555ee59c7a9208",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "udn_confirm_v1",
+  "name": "udn_confirm_v1",
+  "sealed": "",
+  "seal": "b12ef07fa9e0db4a",
+  "k": 4,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "universe_drag_v1",
+  "name": "UNIVERSE_DRAG_V1",
+  "sealed": "2026-10-24",
+  "seal": "24aa127eb73c8686",
+  "k": null,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict.": "FIELD_ONLY"
+  }
+ },
+ {
+  "dir": "vbb_retest_v1",
+  "name": "VBB_RETEST_V1",
+  "sealed": "2026-10-21",
+  "seal": "0b767f6b28f88a98",
+  "k": 8,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "wave_pos_v1",
+  "name": "WAVE_POS_V1",
+  "sealed": "2026-10-17",
+  "seal": "c99baa21e9e212b7",
+  "k": null,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "weekly_ctx_v1",
+  "name": "weekly_ctx_v1",
+  "sealed": "",
+  "seal": "aef893466f9bfea2",
+  "k": 3,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "within_setup_v1",
+  "name": "within_setup_v1",
+  "sealed": "",
+  "seal": "9cd901447826e9fd",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "zrt_run_v1",
+  "name": "ZRT_RUN_V1",
+  "sealed": "2026-10-18",
+  "seal": "d11125962fb0cac8",
+  "k": 4,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ }
+]

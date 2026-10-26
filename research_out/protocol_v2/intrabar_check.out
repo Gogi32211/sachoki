@@ -1,0 +1,26 @@
+all trades: ambiguous bars changed the exit in 0.04 % of trades; mean ret +1.021 → +1.026
+
+per-setup Book.adj (n ≥ 1000): mean |delta| 0.003, max |delta| 0.020, sign flips 0/97
+                   adj0   adj1       n  delta
+setup                                        
+L43-TRIPLE🏆RS     0.983  0.981    1335 -0.003
+🎬StopVol-Deep     0.816  0.814    5168 -0.002
+🪨T1G-NB🏆RS        0.736  0.732    1962 -0.004
+g3g3rl·🏆RS        0.653  0.653    1278 -0.000
+D+L1🏆RS           0.652  0.652    7614 -0.001
+QZ-Capit🏆RS       0.640  0.635   59620 -0.005
+🎯T3-RS-Dip        0.637  0.635   22020 -0.001
+coil_floor·🧱OB    0.631  0.631    2255  0.000
+🧊Coil-Floor       0.622  0.620  122290 -0.002
+🎬StopVol-Confirm  0.618  0.613   18183 -0.004
+z1gcrown·🔑KEY     0.617  0.618    1281  0.001
+T1-CapBounce      0.589  0.569    1076 -0.020
+                     adj0   adj1      n  delta
+setup                                         
+Z11-T11            -0.618 -0.620   1620 -0.002
+RTB-Base🧱OB 🟡watch -0.658 -0.669   3474 -0.011
+G3→G3              -0.671 -0.676  94670 -0.005
+g3g3rl·🔑KEY        -0.822 -0.823   3535 -0.000
+g3g3rl·CONF        -0.930 -0.930   1198 -0.000
+
+controls 269,349; per cell: median 4, p10 1, share of cells with < 5: 59.5 %
