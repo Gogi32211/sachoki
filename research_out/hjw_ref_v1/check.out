@@ -1,0 +1,12 @@
+parity k=1: TZ 97.96 % of 2,843,280 bars | L 96.29 % of 2,847,790
+top TZ disagreements (db → port): {('T12', 'T11'): 28323, ('T2G', 'T2'): 1841, ('Z2G', 'Z2'): 1761, ('Z2G', 'Z7'): 1015, ('T2G', 'Z7'): 925, ('T1', 'T4'): 897, ('Z5', 'Z7'): 892, ('T5', 'Z7'): 888}
+top L disagreements (db → port): {('L46', ''): 23712, ('L12', ''): 21780, ('L25', ''): 14842, ('L3', ''): 12015, ('L5', ''): 9256, ('L34', ''): 8665, ('L12', 'L2'): 2594, ('L25', 'L2'): 2519}
+HJ (k=2) | TZ[t]                 H 4.29 bits → left given 2.52 bits = 58.7 % new
+HJ (k=2) | TZ[t-1]>TZ[t]         H 4.29 bits → left given 0.95 bits = 22.1 % new
+HJ (k=2) | TZ[t-2..t]            H 4.29 bits → left given 0.90 bits = 21.0 % new
+K3 (k=3) | TZ[t-2..t]            H 4.18 bits → left given 1.10 bits = 26.2 % new
+K3 (k=3) | TZ[t-2..t] + HJ       H 4.18 bits → left given 0.83 bits = 19.8 % new
+W (k=2) | L[t]                   H 2.67 bits → left given 2.24 bits = 83.6 % new
+W (k=2) | L[t-1]>L[t]            H 2.67 bits → left given 1.55 bits = 57.8 % new
+
+HJ (k=2) code shares: {'J2G': 0.116, 'H2G': 0.116, 'H1G': 0.073, 'J5': 0.07, 'H5': 0.068, 'J1G': 0.061, 'J11': 0.055, 'H11': 0.046, 'J2': 0.035, 'H2': 0.035, 'H1': 0.03, 'H4': 0.028}
