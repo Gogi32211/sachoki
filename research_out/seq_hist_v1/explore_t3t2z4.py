@@ -59,3 +59,18 @@ for col in ("tz", "grp"):
     print(f"\n=== 4th bar by {col} (Book.adj pp; vs_ctrl = same 4th bar without T3>T2>Z4)"); print(t.to_string())
     out[col] = t.reset_index().to_dict("records")
 json.dump({"bar3_reference": base3.reset_index().to_dict("records"), **out}, open(f"{H}/explore_t3t2z4.json", "w"), indent=1, default=str)
+
+# ── per-year view (user follow-up: "modi amisi analizi wlebis mixedvit") ──
+F["y"] = F.d.str[:4]; F.to_parquet(f"{H}/explore_t3t2z4_frame.parquet", index=False)
+SHOW = ["T1", "T9", "Z2", "T3", "Z2G", "Z10", "T5", "Z7", "Z11"]
+ref = F[F.seq3].groupby("y").adj.agg(["mean", "size"])
+tab = {"bar3 (T3>T2>Z4)": ref}
+for x in SHOW:
+    tab[x] = F[F.seq & (F.tz == x)].groupby("y").adj.agg(["mean", "size"])
+Y = sorted(F.y.unique())
+M = pd.DataFrame({k: [f"{v.loc[y,'mean']:+.1f} ({int(v.loc[y,'size'])})" if y in v.index else "·" for y in Y] for k, v in tab.items()}, index=Y)
+pd.set_option("display.width", 250); print("\n=== per year: mean Book.adj pp (n)"); print(M.to_string())
+pos = {k: f"{int((v['mean'] > 0).sum())}/{len(v)}" for k, v in tab.items()}
+tot = {k: f"{(v['mean'] * v['size']).sum() / v['size'].sum():+.2f}" for k, v in tab.items()}
+print("\nyears > 0:", pos); print("all years:", tot)
+json.dump({"per_year": M.to_dict(), "years_pos": pos, "all": tot}, open(f"{H}/explore_t3t2z4_years.json", "w"), indent=1)
