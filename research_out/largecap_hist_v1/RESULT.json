@@ -1,0 +1,417 @@
+{
+ "seal": "93fa4af37733038d",
+ "base": {
+  "control_trades": 53938,
+  "control_mean_ret": 1.316,
+  "control_minus_spy": -0.529
+ },
+ "halves": {
+  "A": {
+   "n_selected": 11,
+   "selected": [
+    "G3-Abs\ud83c\udf8bTLS",
+    "G3\u2192G3\ud83d\udd50DR",
+    "L34camp\u2192REV",
+    "QZ-Capit\ud83c\udfdb\ufe0fBOS",
+    "coil_floor\u00b7\ud83e\uddf1OB",
+    "g3g3rl\u00b715mZ",
+    "ppr\u00d7NS \ud83d\udd5024-26 \ud83d\udfe1watch",
+    "z1gcrown\u00b7\ud83d\udd11KEY",
+    "\ud83c\udfafT1-RS-Dip",
+    "\ud83e\uddfaSEQ-20 \ud83d\udfe1watch",
+    "\ud83e\udea8T1G-NB\ud83c\udfc6RS"
+   ],
+   "OOS_SEL": {
+    "n_fires": 8511,
+    "mean_adj_lc": 0.108,
+    "mean_ret": 0.621,
+    "mean_ctrl": 0.514,
+    "years_adj_lc": {
+     "2004": 0.36,
+     "2005": 0.13,
+     "2006": 1.64,
+     "2007": 0.42,
+     "2008": -0.57,
+     "2009": -1.7,
+     "2010": 0.71,
+     "2011": 0.3,
+     "2012": -0.77
+    },
+    "neutral_spy": {
+     "cagr": -3.95,
+     "sharpe": -0.594,
+     "max_dd": -39.59,
+     "corr_spy": -0.072
+    },
+    "unhedged": {
+     "cagr": -1.52,
+     "sharpe": 0.035,
+     "max_dd": -67.69,
+     "corr_spy": 0.951
+    },
+    "mean_trade_spy_hedged": -0.5,
+    "positions_per_day": 184.8,
+    "account": {
+     "cagr": -3.27,
+     "max_dd": -69.92,
+     "sharpe": -0.034,
+     "n_trades": 446,
+     "mean_trade": -0.36,
+     "spy_cagr": 2.79
+    },
+    "T1_bound": -0.409,
+    "T2_bound": -0.0003738943668734939
+   },
+   "CORE_NAMED": {
+    "n_fires": 50374,
+    "mean_adj_lc": 0.138,
+    "mean_ret": 1.35,
+    "mean_ctrl": 1.212,
+    "years_adj_lc": {
+     "2004": 0.46,
+     "2005": 1.01,
+     "2006": 0.94,
+     "2007": 1.57,
+     "2008": 0.17,
+     "2009": -2.27,
+     "2010": 0.18,
+     "2011": -0.57,
+     "2012": -0.66
+    },
+    "neutral_spy": {
+     "cagr": -2.12,
+     "sharpe": -0.293,
+     "max_dd": -32.31,
+     "corr_spy": -0.139
+    },
+    "unhedged": {
+     "cagr": -0.32,
+     "sharpe": 0.089,
+     "max_dd": -62.58,
+     "corr_spy": 0.943
+    },
+    "mean_trade_spy_hedged": -0.337,
+    "positions_per_day": 1094.0,
+    "account": {
+     "cagr": 0.77,
+     "max_dd": -66.35,
+     "sharpe": 0.145,
+     "n_trades": 443,
+     "mean_trade": 0.27,
+     "spy_cagr": 2.79
+    }
+   },
+   "ALL_UNIVERSE": {
+    "n_fires": 249457,
+    "mean_adj_lc": 0.219,
+    "mean_ret": 1.016,
+    "mean_ctrl": 0.797,
+    "years_adj_lc": {
+     "2004": 0.14,
+     "2005": 0.3,
+     "2006": 0.66,
+     "2007": 0.43,
+     "2008": 0.41,
+     "2009": -0.1,
+     "2010": 0.17,
+     "2011": -0.06,
+     "2012": -0.06
+    },
+    "neutral_spy": {
+     "cagr": -2.18,
+     "sharpe": -0.405,
+     "max_dd": -26.49,
+     "corr_spy": -0.013
+    },
+    "unhedged": {
+     "cagr": -0.06,
+     "sharpe": 0.104,
+     "max_dd": -64.84,
+     "corr_spy": 0.965
+    },
+    "mean_trade_spy_hedged": -0.224,
+    "positions_per_day": 5514.9,
+    "account": {
+     "cagr": 3.53,
+     "max_dd": -58.24,
+     "sharpe": 0.269,
+     "n_trades": 438,
+     "mean_trade": 1.07,
+     "spy_cagr": 2.79
+    }
+   }
+  },
+  "B": {
+   "n_selected": 27,
+   "selected": [
+    "Atomic-R",
+    "G3-Abs\ud83d\udd6f\ufe0fmid",
+    "G3\u2192G3\ud83d\udd50DR",
+    "L43-TRIPLE\ud83c\udfc6RS",
+    "QZ-Capit\ud83c\udf8bTLS",
+    "QZ-Capit\ud83e\uddf1OB \ud83d\udfe1watch",
+    "RTB-Base \ud83d\udfe1watch",
+    "RTB-Base\ud83c\udfc6RS",
+    "RTB-Base\ud83d\udd50DR",
+    "RTB-Base\ud83e\uddcaCONSO",
+    "RTB-Base\ud83e\uddf1OB \ud83d\udfe1watch",
+    "Spring",
+    "Spring\ud83c\udf00SC",
+    "Spring\ud83c\udfc6RS",
+    "Spring\ud83d\udd11",
+    "Zone-Retest",
+    "Zone-Retest-DiT",
+    "coil_floor\u00b7\ud83e\uddf1OB",
+    "g3g3rl\u00b7\ud83c\udfc6RS",
+    "z1gcrown\u00b7\ud83d\udd11KEY",
+    "\u26a1G3-Abs\ud83c\udfc6RS",
+    "\ud83c\udfacStopVol-Confirm",
+    "\ud83c\udfacStopVol-Deep",
+    "\ud83c\udfc6L34\u2192L34",
+    "\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS",
+    "\ud83e\uddcaCoil-Floor",
+    "\ud83e\uddfaSEQ-20 \ud83d\udfe1watch"
+   ],
+   "OOS_SEL": {
+    "n_fires": 147283,
+    "mean_adj_lc": -0.172,
+    "mean_ret": 1.612,
+    "mean_ctrl": 1.784,
+    "years_adj_lc": {
+     "2013": -0.59,
+     "2014": -0.46,
+     "2015": 0.4,
+     "2016": 0.13,
+     "2017": -0.9,
+     "2018": -0.11,
+     "2019": 0.24,
+     "2020": -1.34,
+     "2021": 1.18
+    },
+    "neutral_spy": {
+     "cagr": -4.11,
+     "sharpe": -0.976,
+     "max_dd": -33.65,
+     "corr_spy": -0.364
+    },
+    "unhedged": {
+     "cagr": 8.7,
+     "sharpe": 0.627,
+     "max_dd": -33.31,
+     "corr_spy": 0.964
+    },
+    "mean_trade_spy_hedged": -0.931,
+    "positions_per_day": 3495.1,
+    "account": {
+     "cagr": 6.54,
+     "max_dd": -43.62,
+     "sharpe": 0.472,
+     "n_trades": 411,
+     "mean_trade": 1.84,
+     "spy_cagr": 13.12
+    },
+    "T1_bound": -0.437,
+    "T2_bound": -0.00026965888071712573
+   },
+   "CORE_NAMED": {
+    "n_fires": 43949,
+    "mean_adj_lc": -0.083,
+    "mean_ret": 2.723,
+    "mean_ctrl": 2.806,
+    "years_adj_lc": {
+     "2013": 0.15,
+     "2014": -0.42,
+     "2015": 0.33,
+     "2016": -0.71,
+     "2017": 0.95,
+     "2018": -0.35,
+     "2019": -0.31,
+     "2020": -1.38,
+     "2021": 2.17
+    },
+    "neutral_spy": {
+     "cagr": -2.96,
+     "sharpe": -0.501,
+     "max_dd": -30.87,
+     "corr_spy": -0.063
+    },
+    "unhedged": {
+     "cagr": 9.7,
+     "sharpe": 0.639,
+     "max_dd": -35.76,
+     "corr_spy": 0.938
+    },
+    "mean_trade_spy_hedged": -0.582,
+    "positions_per_day": 1033.1,
+    "account": {
+     "cagr": 8.16,
+     "max_dd": -38.72,
+     "sharpe": 0.527,
+     "n_trades": 411,
+     "mean_trade": 2.36,
+     "spy_cagr": 13.12
+    }
+   },
+   "ALL_UNIVERSE": {
+    "n_fires": 258383,
+    "mean_adj_lc": -0.092,
+    "mean_ret": 1.805,
+    "mean_ctrl": 1.897,
+    "years_adj_lc": {
+     "2013": -0.41,
+     "2014": -0.3,
+     "2015": 0.22,
+     "2016": 0.14,
+     "2017": -0.4,
+     "2018": -0.06,
+     "2019": 0.04,
+     "2020": -0.67,
+     "2021": 0.82
+    },
+    "neutral_spy": {
+     "cagr": -3.71,
+     "sharpe": -1.022,
+     "max_dd": -31.16,
+     "corr_spy": -0.224
+    },
+    "unhedged": {
+     "cagr": 9.05,
+     "sharpe": 0.63,
+     "max_dd": -33.67,
+     "corr_spy": 0.972
+    },
+    "mean_trade_spy_hedged": -0.785,
+    "positions_per_day": 6117.0,
+    "account": {
+     "cagr": 9.12,
+     "max_dd": -36.82,
+     "sharpe": 0.624,
+     "n_trades": 407,
+     "mean_trade": 2.39,
+     "spy_cagr": 13.12
+    }
+   }
+  }
+ },
+ "T1_detail": {
+  "mean": -0.157,
+  "bound": -0.417,
+  "years_pos": "10/18"
+ },
+ "tests": {
+  "T1_trade_vs_control": "FAIL",
+  "T2_neutral_book": "FAIL",
+  "T3_account": "FAIL"
+ },
+ "holdout": {
+  "n_selected_full": 11,
+  "controls": 17593,
+  "SEL_FULL": {
+   "n_fires": 13432,
+   "mean_adj_lc": 1.443,
+   "mean_ret": 4.694,
+   "mean_ctrl": 3.251,
+   "years_adj_lc": {
+    "2021": 2.65,
+    "2022": 0.7,
+    "2023": 0.85,
+    "2024": 0.42,
+    "2025": 2.82,
+    "2026": 4.17
+   },
+   "neutral_spy": {
+    "cagr": -0.81,
+    "sharpe": -0.063,
+    "max_dd": -19.15,
+    "corr_spy": -0.417
+   },
+   "unhedged": {
+    "cagr": 11.72,
+    "sharpe": 0.783,
+    "max_dd": -20.1,
+    "corr_spy": 0.889
+   },
+   "mean_trade_spy_hedged": -0.177,
+   "positions_per_day": 598.5,
+   "account": {
+    "cagr": 10.11,
+    "max_dd": -22.12,
+    "sharpe": 0.656,
+    "n_trades": 215,
+    "mean_trade": 2.29,
+    "spy_cagr": 12.19
+   }
+  },
+  "CORE_NAMED": {
+   "n_fires": 28129,
+   "mean_adj_lc": 1.522,
+   "mean_ret": 3.68,
+   "mean_ctrl": 2.158,
+   "years_adj_lc": {
+    "2022": 0.73,
+    "2023": 1.04,
+    "2024": 0.96,
+    "2025": 2.47,
+    "2026": 4.27
+   },
+   "neutral_spy": {
+    "cagr": -0.82,
+    "sharpe": -0.07,
+    "max_dd": -17.91,
+    "corr_spy": -0.428
+   },
+   "unhedged": {
+    "cagr": 11.14,
+    "sharpe": 0.774,
+    "max_dd": -19.1,
+    "corr_spy": 0.869
+   },
+   "mean_trade_spy_hedged": -0.178,
+   "positions_per_day": 1241.5,
+   "account": {
+    "cagr": 11.04,
+    "max_dd": -24.94,
+    "sharpe": 0.679,
+    "n_trades": 206,
+    "mean_trade": 2.5,
+    "spy_cagr": 12.19
+   }
+  },
+  "ALL_UNIVERSE": {
+   "n_fires": 180242,
+   "mean_adj_lc": 0.428,
+   "mean_ret": 1.862,
+   "mean_ctrl": 1.434,
+   "years_adj_lc": {
+    "2021": 1.65,
+    "2022": 0.71,
+    "2023": 0.19,
+    "2024": -0.23,
+    "2025": 0.73,
+    "2026": 0.54
+   },
+   "neutral_spy": {
+    "cagr": -4.15,
+    "sharpe": -0.534,
+    "max_dd": -26.65,
+    "corr_spy": -0.422
+   },
+   "unhedged": {
+    "cagr": 7.92,
+    "sharpe": 0.565,
+    "max_dd": -22.12,
+    "corr_spy": 0.902
+   },
+   "mean_trade_spy_hedged": -0.648,
+   "positions_per_day": 7682.6,
+   "account": {
+    "cagr": 13.8,
+    "max_dd": -25.94,
+    "sharpe": 0.815,
+    "n_trades": 214,
+    "mean_trade": 3.04,
+    "spy_cagr": 12.19
+   }
+  }
+ }
+}
