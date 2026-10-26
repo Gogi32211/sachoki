@@ -841,6 +841,21 @@
   "verdicts": {}
  },
  {
+  "dir": "pb_exhaust_v1",
+  "name": "PB_EXHAUST_RECLAIM_V1",
+  "sealed": "2026-10-26",
+  "seal": "a7718a59442f93ce",
+  "k": null,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 2,
+  "verdicts": {
+   "variants.H1.": "WEAK",
+   "variants.H2.": "WEAK",
+   "variants.H3.": "FAIL"
+  }
+ },
+ {
   "dir": "pbrc_fwd_v1",
   "name": "PBRC_FWD_V1",
   "sealed": "2026-10-25",
