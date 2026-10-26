@@ -3,8 +3,8 @@
   1. its OWN mistakes  — closed trades in journal.py: realized win/PnL per edge, blended with the
      historical prior (Bayesian shrinkage). As real trades accumulate they pull confidence toward
      what ACTUALLY happened; a decayed edge is demoted (core->watch->retired), a proven one promoted.
-  2. the DATA          — a live edge whose recent-window path-sim goes negative while its history was
-     positive is flagged as decayed (edge-decay), independent of whether we traded it.
+  2. the DATA          — a live edge whose trailing-12-month path-sim (day-clustered) falls below 40 % of its
+     own history, or below 0, is flagged as weakened, independent of whether we traded it.
 
 Everything is written ONLY to the brain's own files (registry findings.json + learning.json) — it
 reads market data and its own history, and touches nothing in the live app. Its growing memory is
@@ -121,87 +121,89 @@ def calibrate(apply: bool = False, date: str | None = None) -> dict:
     return {"applied": apply, "summary": summary, "realized": realized, "changes": changes}
 
 
-def revalidate(apply: bool = False, recent_years=("2025", "2026"), date: str | None = None) -> dict:
-    """DATA-learning: re-path-sim every live edge on today's frame and compare its RECENT years to
-    its full history. An edge that has gone negative recently while its history was positive is
-    flagged as DECAYED — independent of whether we traded it. This is 'learns from the data that
-    exists and will exist'. apply=True demotes decayed edges + writes recent stats + logs lessons.
-    Reads market data + brain files only; touches nothing external."""
+def revalidate(apply: bool = False, date: str | None = None, months: int = 64,
+               trail_months: int = 12, settle_days: int = 90, min_days: int = 20) -> dict:
+    """DATA-learning: re-path-sim every live edge and compare its TRAILING 12 months with its OWN
+    full history, both day-clustered (mean of per-entry-day mean returns — a mass-fire day counts
+    once, feedback-day-clustered-accounting).
+
+    Rewritten 2026-10-26 (ROUTINE_BACKLOG "revalidate() cannot flag decay"): the old version compared
+    calendar 2025-26 medians with history; 2025 was strong, so 64 weekly runs all said "healthy", and
+    it ran a full edge_replay (+ control run) per edge, which outgrew the 1800 s curl limit. Now one
+    cached frame + one _pathsim per edge (edge_replay's book exit: trail, ATR×12, 60 bars).
+
+    Right-edge censoring: trades entered in the last `settle_days` calendar days are still open (their
+    60-bar exit hasn't happened), so both windows end at as_of − settle_days; trailing = the
+    `trail_months` before that cut, history = everything before the cut (trailing included).
+
+    Verdict (flag only — tiers are NOT changed here; a demotion is the user's call):
+      weakened  history > +0.3 % and ≥ `min_days` trailing days and (trailing < 0 or trailing < 40 % of history)
+      thin      fewer than `min_days` distinct trailing days
+      ok        otherwise
+    apply=True records trailing stats on the finding + logs lessons to learning.json.
+    Reads market data + brain files only. The sealed per-setup detector is brain/drift.py."""
+    import pandas as pd
     if date is None:
         from datetime import date as _d
         date = _d.today().isoformat()
     try:
         import edge_replay as er
+        grp, as_of = er._frame(int(months), 3_000_000)
     except Exception as e:
-        return {"error": f"edge_replay import failed: {e}", "changes": []}
-    col2name = {col: name for name, col in er.SETUPS}
+        return {"error": f"edge_replay frame failed: {e}", "edges": []}
+    cut = pd.Timestamp(as_of) - pd.Timedelta(days=settle_days)
+    t0 = cut - pd.DateOffset(months=trail_months)
 
-    def _find_row(o, name, d=0):
-        if d > 4:
-            return None
-        if isinstance(o, dict):
-            if o.get("setup") == name and "per_year" in o:
-                return o
-            for v in o.values():
-                r = _find_row(v, name, d + 1)
-                if r:
-                    return r
-        elif isinstance(o, list):
-            for v in o:
-                r = _find_row(v, name, d + 1)
-                if r:
-                    return r
-        return None
+    def _daymean(tr):
+        if not len(tr):
+            return pd.Series(dtype=float)
+        return (tr["ret"] * 100).groupby(tr["d"]).mean()
 
     changes = []
     for e in registry.live_edges():
-        name = col2name.get(e.get("col"))
-        if not name:
+        col = e.get("col")
+        if not col:
             continue
         try:
-            res = er.edge_replay(setup=name, months=64, dv_floor=3_000_000)
+            tr = er._pathsim(grp, col, "trail", 0.10, 0.25, 0.25, 60, atr_k=12.0)
         except Exception:
             continue
-        row = _find_row(res, name)
-        if not row:
+        if not len(tr):
             continue
-        py = row.get("per_year", {}) or {}
-        recent_vals = [py[y] for y in recent_years if y in py]
-        if not recent_vals:
+        tr["d"] = pd.to_datetime(tr["date_in"])
+        tr = tr[tr["d"] <= cut]
+        hist = _daymean(tr)
+        trail = hist[hist.index > t0]
+        if not len(hist):
             continue
-        recent_med = sum(recent_vals) / len(recent_vals)
-        hist_med = row.get("median", 0)
-        rec = {"edge": e["id"], "hist_median": hist_med, "recent_median": round(recent_med, 2),
-               "recent_years": recent_years, "worst_year": row.get("worst_year"),
-               "pos_years": f"{row.get('pos_years')}/{row.get('total_years')}"}
-        decayed = hist_med > 0.3 and recent_med < 0
-        weakened = hist_med > 0.3 and 0 <= recent_med < hist_med * 0.4
-        if decayed and e.get("tier") in TIER_DOWN:
-            rec["verdict"] = "decayed"
-            rec["action"] = f"demote {e['tier']}->{TIER_DOWN[e['tier']]}"
-            if apply:
-                registry.register({"id": e["id"], "tier": TIER_DOWN[e["tier"]],
-                                   "stats": {**e.get("stats", {}), "recent_median": round(recent_med, 2)}})
-                _log_append({"date": date, "kind": "data_decay", "edge": e["id"],
-                             "observation": f"recent {recent_years} median {recent_med:+.2f} vs historical {hist_med:+.2f}",
-                             "action": rec["action"]})
-        elif weakened:
+        h, t = float(hist.mean()), (float(trail.mean()) if len(trail) else None)
+        rec = {"edge": e["id"], "tier": e.get("tier"),
+               "hist_daymean": round(h, 2), "hist_days": int(len(hist)),
+               "trail_daymean": (round(t, 2) if t is not None else None), "trail_days": int(len(trail)),
+               "window": f"{t0.date()}..{cut.date()}"}
+        if len(trail) < min_days:
+            rec["verdict"] = "thin"
+        elif h > 0.3 and (t < 0 or t < 0.4 * h):
             rec["verdict"] = "weakened"
+            rec["why"] = ("trailing negative" if t < 0 else "trailing < 40 % of history")
             if apply:
-                registry.register({"id": e["id"],
-                                   "stats": {**e.get("stats", {}), "recent_median": round(recent_med, 2)}})
+                registry.register({"id": e["id"], "stats": {**e.get("stats", {}),
+                                   "trail_daymean": rec["trail_daymean"], "trail_days": rec["trail_days"],
+                                   "trail_window": rec["window"]}})
                 _log_append({"date": date, "kind": "data_weakened", "edge": e["id"],
-                             "observation": f"recent {recent_med:+.2f} < 40% of historical {hist_med:+.2f}",
-                             "action": "flag (kept tier), recent stats recorded"})
+                             "observation": f"trailing {rec['window']} day-mean {t:+.2f} ({len(trail)} d) "
+                                            f"vs history {h:+.2f} ({len(hist)} d) — {rec['why']}",
+                             "action": "flag (kept tier), trailing stats recorded"})
         else:
             rec["verdict"] = "ok"
         changes.append(rec)
-    flagged = [c for c in changes if c.get("verdict") in ("decayed", "weakened")]
-    summary = (f"{len(flagged)} decayed/weakened of {len(changes)} live edges"
-               if flagged else f"all {len(changes)} live edges healthy on recent data")
+    flagged = [c for c in changes if c["verdict"] == "weakened"]
+    thin = sum(1 for c in changes if c["verdict"] == "thin")
+    summary = (f"{len(flagged)} weakened, {thin} thin, of {len(changes)} live edges "
+               f"(trailing {t0.date()}..{cut.date()} vs own history, day-clustered)")
     if apply:
         _log_append({"date": date, "kind": "revalidate_run", "observation": summary})
-    return {"applied": apply, "summary": summary, "edges": changes}
+    return {"applied": apply, "as_of": as_of, "summary": summary, "edges": changes}
 
 
 if __name__ == "__main__":
