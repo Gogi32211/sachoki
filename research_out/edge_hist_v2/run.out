@@ -1,0 +1,45 @@
+[   27s] _load_qzcap size 2 [8507306, 7390967]
+[   36s] _load_m15_zdom size 11845761 
+[   44s] _load_h1_quiet size 8736326 
+[   90s] _load_h1_dr size 2253004 
+[  107s] _load_intraday_lines size 5 [14187057, 15400557, 17585973, 8878488, 1738438]
+[  107s] m15rsi 18066278 h1 capit tickers 8573
+[  153s] refs ready; ETF rows 4611
+[  547s] chunk 2004-01-02..2008-12-31: rows 3,089,528, OB days 243,619, fires 538,152
+[  926s] chunk 2009-01-01..2012-12-31: rows 2,757,448, OB days 271,074, fires 366,968
+[ 1301s] chunk 2013-01-01..2016-12-31: rows 3,110,906, OB days 163,519, fires 530,771
+[ 1770s] chunk 2017-01-03..2021-09-30: rows 4,132,421, OB days 311,117, fires 614,344
+[ 1803s] fires with outcomes 1892967 unique ticker-days 939810
+[ 1804s] A {'pooled_GOOD_ret': 0.726, 'pooled_BAD_ret': 1.728, 'years_BAD_below_GOOD': '7/18', 'pooled_adj_GOOD': 0.007, 'pooled_adj_BAD': 0.306, 'verdict': 'descriptive only (veto verdict = EDGE_HIST_V1 A)'}
+[ 1809s] B summary {'FAILS': 20, 'WEAK': 11}
+  WEAK   L43-TRIPLE🕐DR                n    879 adj 1.406 lb -0.379 yrs 11/17
+  WEAK   Washout🕐DR                   n  12157 adj 0.682 lb -0.078 yrs 15/18
+  WEAK   L43-TRIPLE🔇QUIET             n   4549 adj 0.588 lb -0.427 yrs 11/18
+  WEAK   RTB-Base🕐DR                  n  20878 adj 0.564 lb 0.152 yrs 15/18
+  WEAK   G3→G3🕐DR                     n  11957 adj 0.559 lb -0.234 yrs 9/18
+  WEAK   QZ-Capit🏆RS                  n  59584 adj 0.503 lb 0.163 yrs 13/18
+  WEAK   Zone-Retest🕐DR               n  98057 adj 0.445 lb 0.194 yrs 14/18
+  WEAK   QZ-Capit🕐DR                  n  23384 adj 0.377 lb -0.045 yrs 12/18
+  WEAK   🎯Cluster🏆RS                  n  57977 adj 0.295 lb -0.024 yrs 12/18
+  FAILS  QZ-Capit🧱OB                  n   3405 adj 0.26 lb -0.612 yrs 10/18
+  FAILS  H1-bottom                    n  39635 adj 0.253 lb -0.282 yrs 11/18
+  WEAK   HighBase-15mDip              n 140444 adj 0.212 lb -0.012 yrs 12/18
+  WEAK   QZ-Capit🔵dwell               n 160886 adj 0.173 lb -0.094 yrs 11/18
+  FAILS  🎯Confluence≥4                n  94499 adj 0.156 lb -0.214 yrs 10/18
+  FAILS  Washout💥vol                  n  45151 adj 0.13 lb -0.279 yrs 9/18
+  FAILS  Washout🔎iv                   n 120003 adj 0.123 lb -0.226 yrs 9/18
+  FAILS  🌀Engulf-AbsRev🟡              n  17837 adj 0.106 lb -0.244 yrs 11/18
+  FAILS  🎯Confluence≥3                n 231387 adj 0.104 lb -0.133 yrs 10/18
+  FAILS  QZ-Capit🏛️BOS                n   7106 adj 0.103 lb -0.524 yrs 9/18
+  FAILS  QZ-Capit-Rev                 n 201682 adj 0.096 lb -0.159 yrs 9/18
+  FAILS  QZ-Capit🎋TLS                 n   8565 adj 0.092 lb -0.469 yrs 9/18
+  FAILS  QZ-Capit🔑                    n 152919 adj 0.084 lb -0.178 yrs 9/18
+  FAILS  🎯Confluence💎89+              n  22036 adj 0.073 lb -0.722 yrs 12/18
+  FAILS  ZRT🟢🔎iv                      n  43223 adj 0.063 lb -0.201 yrs 11/18
+  FAILS  Zone-Retest-E                n 290175 adj 0.039 lb -0.128 yrs 9/18
+  FAILS  H1-bottom🌀SC                 n   7515 adj -0.076 lb -0.644 yrs 7/18
+  FAILS  🎯Cluster🧱OB                  n  11292 adj -0.161 lb -1.024 yrs 10/18
+  FAILS  Engulf-Abs🏆RS                n    524 adj -0.222 lb -2.68 yrs 9/15
+  FAILS  Engulf-Abs-Lⁿ                n   1903 adj -0.467 lb -1.639 yrs 6/18
+  FAILS  Engulf-Abs                   n   2606 adj -0.481 lb -1.523 yrs 4/18
+  FAILS  Engulf-L46                   n    752 adj -1.771 lb -3.556 yrs 6/18
