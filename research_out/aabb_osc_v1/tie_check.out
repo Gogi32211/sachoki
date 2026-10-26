@@ -1,0 +1,32 @@
+
+=== c_eq_prev_open
+                mean           size         
+half               A     B        A        B
+c_eq_prev_open                              
+False           0.05  0.03  4710948  5513270
+True           -0.04 -0.30    43295    50927
+within-TZ tie − no-tie (codes with ≥300 ties): both halves > 0 in 4/12; median A -0.08 B -0.30
+
+=== o_eq_prev_close
+                 mean           size         
+half                A     B        A        B
+o_eq_prev_close                              
+False            0.04  0.04  4432731  5287779
+True             0.17 -0.21   321512   276418
+within-TZ tie − no-tie (codes with ≥300 ties): both halves > 0 in 6/14; median A +0.17 B -0.01
+
+=== c_eq_prev_close
+                 mean           size         
+half                A     B        A        B
+c_eq_prev_close                              
+False            0.05  0.03  4691440  5490083
+True            -0.01 -0.09    62803    74114
+within-TZ tie − no-tie (codes with ≥300 ties): both halves > 0 in 6/14; median A +0.04 B +0.09
+
+=== o_eq_prev_open
+                mean           size         
+half               A     B        A        B
+o_eq_prev_open                              
+False           0.05  0.03  4689347  5492437
+True            0.17 -0.21    64896    71760
+within-TZ tie − no-tie (codes with ≥300 ties): both halves > 0 in 6/12; median A +0.21 B +0.28
