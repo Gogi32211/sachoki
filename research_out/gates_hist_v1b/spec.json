@@ -1,0 +1,18 @@
+{
+ "name": "GATES_HIST_V1b",
+ "sealed": "2026-10-26",
+ "question": "User ('mere faza 1b'): the Brain gates that need their own stores — ⚖️ evidence veto (ev_n <= 1), 🕐 MTF echo (veto when absent, x1.1 when present), 📅 post-report window — do they hold on 2004-2021?",
+ "stores": "built outcome-free by research_out/gates_hist_v1b/build_stores.py in an isolated data dir: anatomy / turn_pct / evidence with the production builders (paths patched), MTF REV with the production REV definition on the hist 4H/1H/15m DBs (v2: high/low + session-anchored 4H), Edge hits = EDGE_HIST_V1+V2 fires; earnings = 10-Q/10-K filing dates from the Massive statements (2010+; production also uses 8-K 2.02, which the history lacks)",
+ "population": "EDGE_HIST_V1 + V2 fires (setup, ticker, day), hbook Book.adj with amendment A1, 2004-01-02..2021-09-30",
+ "gates": {
+  "G13_evidence_le1": {"on": "ev_n <= 1 on the fire bar (hist evidence store)", "live": "VETO", "claim": "on is worse"},
+  "G14_no_mtf_echo": {"on": "no strict REV-turn on 4H, 1H or 15m on the fire day or the ticker's previous daily bar; fires of tickers without intraday rows abstain", "live": "VETO (and x1.1 when echo present)", "claim": "on is worse"},
+  "G15_post_report": {"on": "1 <= days since the last 10-Q/10-K filing <= 5 (calendar); fires before 2010-02 or without a prior filing abstain", "live": "report", "claim": "on is worse"},
+  "G16_evidence_ge5": {"on": "ev_n >= 5", "live": "report", "claim": "on is better"},
+  "k": 4
+ },
+ "statistic": "identical to GATES_HIST_V1: within-setup on-minus-off Book.adj, setups with >= 20 on and >= 20 off, day-clustered bootstrap 2000 draws (seed 20261112), per-year",
+ "verdict": "identical rules to GATES_HIST_V1 with alpha 0.05/4",
+ "consequence": "results go to the user; an unsupported live veto is a candidate for report-only",
+ "stop_rules": ["sealed before any outcome", "no definition changes", "read once"]
+}

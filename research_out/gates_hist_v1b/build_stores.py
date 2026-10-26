@@ -1,0 +1,64 @@
+"""GATES_HIST_V1b — build the phase-1b stores for 2003-2021 in an ISOLATED data dir (never touches production data/):
+  hist_data/ = symlinks studio_analytics.duckdb → 20-year 1D DB (now with SPY/ETF 'index' rows), studio_{1h,15m,4h}.duckdb →
+  hist intraday v2 DBs; anatomy_build (DATA_DIR env) → hist_data/anatomy_signals.parquet; turn_pct_build (OUT patched) →
+  hist_data/turn_pct.parquet; MTF REV store (same REV definition as mtf_rev_build/_mtf_echo_map, full history, no gaps
+  in the hist DBs → covered = mature after REV_MIN bars) → hist_data/mtf_rev_signals.parquet; evidence_build (DATA/OUT
+  patched, Edge hits = EDGE_HIST_V1+V2 fires) → hist_data/evidence.parquet. Outcome-free.
+usage (from backend/): SACHOKI_DATA_DIR=<hist_data> STUDIO_DB_PATH=<hist DB> .venv/bin/python ../research_out/gates_hist_v1b/build_stores.py"""
+import os, sys, time, shutil
+HD = "/Volumes/QUANT_RESEARCH/source_data/hist_1d"; HDATA = f"{HD}/hist_data"
+assert os.environ.get("SACHOKI_DATA_DIR") == HDATA, "run with SACHOKI_DATA_DIR=hist_data"
+B = "/Users/sachoki/Desktop/sachoki-desktop/backend"; sys.path.insert(0, B); os.chdir(B)
+import numpy as np, pandas as pd, duckdb
+t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:5.0f}s]", *a, flush=True)
+
+import anatomy_build
+assert anatomy_build.OUT.startswith(HDATA), anatomy_build.OUT
+anatomy_build.build(log=log); log("anatomy done")
+
+import turn_pct_build
+turn_pct_build.OUT = f"{HDATA}/turn_pct.parquet"
+from studio.paths import ANALYTICS_DB; assert ANALYTICS_DB.startswith(HDATA), ANALYTICS_DB
+turn_pct_build.build() if not hasattr(turn_pct_build, "main") else turn_pct_build.main()
+log("turn_pct done")
+
+REV_MIN = 30
+def rev_days(tf):
+    con = duckdb.connect(f"{HDATA}/studio_{tf}.duckdb", read_only=True)
+    df = con.execute("SELECT ticker, date, close FROM bars ORDER BY ticker, date").fetchdf(); con.close()
+    out = []
+    for tk, g in df.groupby("ticker", sort=False):
+        c_all = g["close"].astype(float).reset_index(drop=True)
+        d = c_all.diff(); up = d.clip(lower=0); dn = (-d).clip(lower=0)
+        ru = up.ewm(alpha=1 / 14, adjust=False, min_periods=1).mean(); rd = dn.ewm(alpha=1 / 14, adjust=False, min_periods=1).mean()
+        rsi_all = (100 - 100 / (1 + ru / rd.replace(0, 1e-10))).round(1)
+        keep = (c_all >= 5).to_numpy(); idx = np.flatnonzero(keep)
+        rev = np.zeros(len(g), bool); mature = np.arange(len(g)) >= REV_MIN
+        if len(idx) >= 6:
+            c = c_all.to_numpy()[keep]; r = rsi_all.to_numpy()[keep]
+            m5 = pd.Series(r).rolling(5, min_periods=2).min().shift(1).to_numpy()
+            upc = np.r_[False, c[1:] > c[:-1]]; ri = np.r_[False, r[1:] > r[:-1]]
+            mm = (m5 < 38) & (r >= 30) & (r <= 55) & upc & ri; mm[np.isnan(m5)] = False
+            rev[idx] = mm
+        day = pd.to_datetime(g["date"]).dt.date.to_numpy()
+        t = pd.DataFrame({"day": day, "rev": rev, "mature": mature}).groupby("day").agg(rev=("rev", "max"), mature=("mature", "max"))
+        t["ticker"] = tk; out.append(t.reset_index())
+    R = pd.concat(out, ignore_index=True); R[f"covered_{tf}"] = True
+    return R.rename(columns={"rev": f"rev_{tf}", "mature": f"mature_{tf}"})
+F = {tf: rev_days(tf) for tf in ("4h", "1h", "15m")}
+M = F["4h"].merge(F["1h"], on=["ticker", "day"], how="outer")
+for tf in ("4h", "1h"):
+    for col in (f"covered_{tf}", f"mature_{tf}"): M[col] = M[col].fillna(False).astype(bool)
+    M[f"rev_{tf}"] = M[f"rev_{tf}"].where(M[f"covered_{tf}"] & M[f"mature_{tf}"], other=pd.NA).astype("boolean")
+M = M.rename(columns={"day": "date"})[["ticker", "date", "rev_4h", "rev_1h", "covered_4h", "covered_1h", "mature_4h", "mature_1h"]]
+M.to_parquet(f"{HDATA}/mtf_rev_signals.parquet", index=False)
+E15 = F["15m"].rename(columns={"day": "date"})[["ticker", "date", "rev_15m", "mature_15m"]]
+E15.to_parquet(f"{HDATA}/rev_15m.parquet", index=False)
+log("mtf rev done", len(M))
+
+import evidence_build
+evidence_build.DATA = HDATA; evidence_build.OUT = f"{HDATA}/evidence.parquet"
+FI = pd.concat([pd.read_parquet(f"/Users/sachoki/Desktop/sachoki-desktop/research_out/{v}/fires.parquet", columns=["ticker", "d"])
+                for v in ("edge_hist_v1", "edge_hist_v2")]).drop_duplicates()
+evidence_build._edge_hits = lambda: pd.MultiIndex.from_arrays([FI.ticker.to_numpy(), FI.d.to_numpy()])
+evidence_build.main(); log("evidence done")
