@@ -146,10 +146,13 @@ def _rs(st):
 
 
 def _mtf(st):
+    # REPORT-ONLY since 2026-10-26 (user "ki, gaakete 1"): GATES_HIST_V1b (182ed98ac22223e6) on 2004-2021 — within setup,
+    # fires WITHOUT a 4H/1H/15m REV echo were −0.07 pp vs echoed fires (10/18 years), NOT_SUPPORTED; neither the veto nor
+    # the x1.1 echo bonus holds on 20 years (PHASE2 P2-4: the size multipliers did not help the account). Note stays.
     if not st["mtf_echo"]:
-        return True, 0.0, ("no 4H/1H/15m echo: a 1D-only signal is negative in 0 of 6 years — "
-                           "the daily alone is the picture the crowd already has")
-    return False, 1.1, "confirmed on a lower timeframe"
+        return False, 1.0, ("no 4H/1H/15m echo — REPORT ONLY: not a negative over 20 years "
+                            "(GATES_HIST_V1b −0.07 pp, 10/18 years)")
+    return False, 1.0, "confirmed on a lower timeframe (report only)"
 
 
 def _t1nb(st):
@@ -262,10 +265,13 @@ def _evidence(st):
     # VERIFY 2024-26, −4.37 vs the rest, every year (−4.0 / −4.9 / −3.6), MINE −1.13 → VETO. It is rare (0.23 % of
     # fires). Ladder on fires, VERIFY: 2-3 −0.02 · 4 +0.17 · 5+ +0.80 (Spearman 1.0) — descriptive, so 5+ stays
     # report-only (no size bonus without its own sealed test).
+    # REPORT-ONLY since 2026-10-26 (user "ki, gaakete 1"): GATES_HIST_V1b (182ed98ac22223e6) on 2004-2021 — ev_n ≤ 1
+    # fires were +1.60 pp BETTER within setup (worse in only 6/18 years; 0.12 % of fires) → the 2024-26 veto does not
+    # hold. ev_n ≥ 5: +0.25, 15/18 years, WEAK — still report-only.
     n = st["ev_n"]
     if n <= 1:
-        return True, 0.0, (f"⛔ ⚖️ EVIDENCE {n}/8 axes — no layer besides the edge agrees; such fires lost −4.1 pp vs "
-                           "control in 2024-26 (EVIDENCE_EDGE_V1)")
+        return False, 1.0, (f"⚖️ EVIDENCE {n}/8 axes — REPORT ONLY: −4.1 pp in 2024-26 but +1.6 on 2004-2021 "
+                            "(GATES_HIST_V1b)")
     if n >= 5:
         return False, 1.0, f"✔ ⚖️ EVIDENCE {n}/8 axes — many layers agree (+0.8 pp vs control on fires, descriptive) — REPORTED ONLY"
     return False, 1.0, f"⚖️ EVIDENCE {n}/8 axes — middle of the ladder"
