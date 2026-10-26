@@ -1,0 +1,23 @@
+{
+ "name": "MARKET_NEUTRAL_HIST_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, gaakete signali + SPY hedge testi'): with the market risk removed (long the fire, short SPY) and every fire taken in equal slices instead of 10 slots, do the Edge signals earn a positive, stable return on 2004-2021?",
+ "positions": "every fire of the set (one per ticker-day, its best setup), Book path unchanged: entry open[t+1] x (1 + 15 bp), 15 % stop, trail clip(12 x ATR%, 15, 60) %, 60 bars, gap-aware, exit price x (1 − 15 bp); live vetoes as of 2026-10-26: sub-200, vol-extreme, Hurst > 0.65, pinned (MTF-echo and ev_n <= 1 are report-only now)",
+ "hedge": {"primary": "beta 1: short SPY over the same days (entry day SPY open→close, then close→close, exit day close→close)",
+           "secondary": "beta = rolling 252-day OLS beta of the stock's daily close returns on SPY's up to the fire bar, clipped to [0, 3] (descriptive)"},
+ "series": "calendar-time portfolio: each trading day's return = mean of the hedged daily returns of all positions open that day (0 when none); SPY short financing / borrow ignored (~0.1-0.3 %/yr)",
+ "sets": {
+  "OOS_SEL": "CORE_ACCOUNT_HIST_V1 rule: setups with >= 200 fires and mean Book.adj >= +0.30 on the OTHER half (A 2004-2012 / B 2013-2021), traded on this half",
+  "CORE_NAMED": "label contains '🏆RS' or '🕐DR' or == '🧊Coil-Floor' (in-sample, descriptive)",
+  "ALL": "the pre-cleanup P2-4 signal setups (descriptive)",
+  "HOLDOUT": "production 2021-10-04..2026-07-20 (gates_prod frame, common.Book): setups selected on the FULL 2004-21 hist (>= 200 fires, mean adj >= +0.30); survivorship-biased universe, descriptive"
+ },
+ "tests": {
+  "T1_series": "PASS if the OOS_SEL beta-1 hedged calendar-time series has annualised Sharpe >= 0.5 in BOTH halves AND its mean daily return has a stationary-block-bootstrap (mean block 20, 5,000 draws, seed 20261115) one-sided lower bound > 0 at alpha 0.05/2 in BOTH halves",
+  "T2_trade": "PASS if the OOS_SEL mean beta-1 hedged trade return (trade-level: stock return − SPY return over entry open → exit day close) is >= +0.5 pp with a day-clustered one-sided bound at alpha 0.05/2 > 0, and > 0 in >= 12 of the 18 years",
+  "k": 2
+ },
+ "report": "per set and half: CAGR, Sharpe, max DD, correlation with SPY of the hedged and unhedged series, mean trade (raw / hedged), positions per day, per-year hedged returns",
+ "consequence": "results go to the user, who decides",
+ "stop_rules": ["sealed before any outcome", "no change of rules, halves, thresholds", "read once"]
+}
