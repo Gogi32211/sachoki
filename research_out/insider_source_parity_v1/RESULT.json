@@ -1,0 +1,23 @@
+{
+ "F1": {
+  "sec": 1440,
+  "massive": 1388,
+  "both": 1293,
+  "recall_of_sec": 0.8979,
+  "precision_vs_sec": 0.9316
+ },
+ "F2": {
+  "sec": 1466,
+  "massive": 1474,
+  "both": 1315,
+  "recall_of_sec": 0.897,
+  "precision_vs_sec": 0.8921
+ },
+ "F3": {
+  "sec": 7004,
+  "massive": 6872,
+  "both": 6302,
+  "recall_of_sec": 0.8998,
+  "precision_vs_sec": 0.9171
+ }
+}

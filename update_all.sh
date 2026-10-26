@@ -227,6 +227,10 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     # what those did next → data/pumps/latest.json, read by /api/pumps/latest and the Übersicht desktop widget. ~10 s.
     echo "──── 🚀 pump analogs  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python pump_analog.py || echo "  ⚠ pump analogs failed (widget shows the previous day)"
+    # SEC insider quarterly archives for the sealed INSIDER_BUY forward read (2026-10-26): downloads a quarter once
+    # SEC publishes it; one HEAD per missing quarter otherwise. Replaces the manual download step.
+    echo "──── 🕴 SEC insider archives  ($(date '+%T')) ────"
+    .venv/bin/python insider_sec_fetch.py || echo "  ⚠ SEC insider archive check failed (retried tomorrow)"
     # 📶 TC store (2026-10-22): Webull / Trading Central events, daily + weekly → data/tc_signals.parquet
     echo "──── 📶 TC store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python tc_build.py || { echo "  ⚠ TC store failed (Superchart falls back to live compute)"; DEGRADED=1; }

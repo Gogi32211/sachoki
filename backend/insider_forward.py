@@ -73,6 +73,42 @@ def load_purchases() -> pd.DataFrame:
     return P
 
 
+MASSIVE_FORM4 = "/Volumes/QUANT_RESEARCH/source_data/massive/form4"
+
+
+def load_purchases_massive() -> pd.DataFrame:
+    """Same rows and columns as load_purchases(), from the Massive Form 4 store (massive_bulk_fetch.py + the nightly
+    insider_form4_update.py). Added 2026-10-26 (user "gaakete 2") so the forward read no longer needs manual SEC
+    downloads; parity vs the SEC archives on a seen window is research_out/insider_source_parity_v1."""
+    import gzip, json
+    try:      # issuer CIK → ticker (Massive reference, active first); the Form 4 'tickers' field is empty on ~12 %
+        CIK = json.load(open("/Volumes/QUANT_RESEARCH/source_data/massive/cik_ticker.json"))
+    except Exception:
+        CIK = {}
+    rows = []
+    for f in sorted(glob.glob(os.path.join(MASSIVE_FORM4, "*.jsonl.gz"))):
+        for line in gzip.open(f, "rt"):
+            r = json.loads(line)
+            if (r.get("transaction_code") != "P" or r.get("transaction_acquired_disposed") != "A"
+                    or r.get("security_type") != "non_derivative" or r.get("form_type") not in ("4", "4/A")):
+                continue
+            rel = ("Director " if r.get("is_director") else "") + ("Officer" if r.get("is_officer") else "")
+            tk = (r.get("tickers") or [""])[0] or CIK.get(str(r.get("issuer_cik") or "").lstrip("0"), "")
+            rows.append((r.get("accession_number"), r.get("filing_date"), tk, r.get("owner_cik"),
+                         rel, r.get("officer_title") or "", r.get("transaction_date"), r.get("transaction_shares"),
+                         r.get("transaction_price_per_share")))
+    P = pd.DataFrame(rows, columns=["ACCESSION_NUMBER", "fd", "ticker", "RPTOWNERCIK", "RPTOWNER_RELATIONSHIP", "RPTOWNER_TITLE",
+                                    "TRANS_DATE", "TRANS_SHARES", "TRANS_PRICEPERSHARE"])
+    for c_ in ("TRANS_SHARES", "TRANS_PRICEPERSHARE"):
+        P[c_] = pd.to_numeric(P[c_], errors="coerce")
+    P["value"] = P.TRANS_SHARES * P.TRANS_PRICEPERSHARE
+    P["fdt"] = pd.to_datetime(P.fd, errors="coerce"); P["ticker"] = P.ticker.str.upper().str.strip()
+    P = P.drop_duplicates(["ACCESSION_NUMBER", "TRANS_DATE", "TRANS_SHARES", "TRANS_PRICEPERSHARE"])
+    P = P[P.RPTOWNER_RELATIONSHIP.str.contains("Director|Officer") & (P.value > 0)].copy()
+    P["ceo"] = P.RPTOWNER_TITLE.fillna("").str.contains(CEO_RE, flags=re.I)
+    return P
+
+
 def events(P: pd.DataFrame, d0: str, d1: str) -> dict:
     P = P[(P.fd >= d0) & (P.fd <= d1)]
     day = P.groupby(["ticker", "fd"]).agg(val=("value", "sum")).reset_index()
