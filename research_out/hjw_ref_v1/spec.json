@@ -1,0 +1,22 @@
+{
+ "name": "ACCUM_HJW_V1",
+ "sealed": "2026-10-26",
+ "question": "User (plan approved 'ki, daluqe da daiwye'): does an accumulation signature built from the H/J/W 2-bar reference (Pine 261026_HJ_W2, ported in port.py, parity k=1 98.0 % / 96.3 %) inside a tight base make the following breakout pay better — and better than the same signature built from our 1-bar TZ/L — on 2004-2021?",
+ "data": "20-year DB (studio_analytics_hist.duckdb, one row per ticker-day) for prices, volume, atr_14, t_sig/z_sig/l_sig; outcome hbook Book.adj (amendment A1) at the breakout bar (entry next open); holdout 2021-10..2026-07 on the production frame (descriptive, survivorship-biased)",
+ "base": "bars t-15 .. t-1 of the same ticker (all present): max(high) − min(low) <= 2.5 x atr_14[t-1]",
+ "breakout": "close[t] > max(high[t-15 .. t-1]); event must be HBook.ok; a breakout within 5 bars after another breakout of the same ticker is dropped",
+ "signature": {
+  "good_bar": "bull code with volume up — 2-bar: H code AND W digits contain '3' (vol up vs bar[2] and close > close[2]); down bar on low volume — J code AND W digits contain '5' or '2'",
+  "bad_bar": "H code AND W contains '1' (up close on falling volume) OR J code AND W contains '6' (down close on rising volume)",
+  "SIG": "over the 15 base bars: good >= 3 AND good >= bad",
+  "SIG2": "built with port(k=2)", "SIG1": "built with our DB t_sig/z_sig (T = bull, Z = bear) and l_sig digits (the 1-bar control)", "SIG3": "built with port(k=3) (descriptive)"
+ },
+ "tests": {
+  "T1_signature_lift": "among breakouts: mean Book.adj(SIG2) − mean Book.adj(no SIG2) >= +0.5 pp, day-clustered one-sided bound at alpha 0.05/2 > 0, > 0 in >= 12 of 18 years",
+  "T2_beats_one_bar": "lift(SIG2) − lift(SIG1) >= +0.3 pp with a day-clustered one-sided bound at alpha 0.05/2 > 0 (paired on the same breakouts)",
+  "k": 2
+ },
+ "descriptive": ["base rate: all breakouts' Book.adj and per year", "SIG3 lift", "inside-base alternative: the bar where a base with SIG2 is complete and close is in the lower half of the base range (floor) — Book.adj vs bases without SIG2", "price bands", "holdout 2021-26 lifts"],
+ "consequence": "results go to the user; a PASS goes to a forward seal before any Brain use",
+ "stop_rules": ["sealed before any outcome", "no change of 15 bars, 2.5 ATR, the signature or thresholds", "read once"]
+}
