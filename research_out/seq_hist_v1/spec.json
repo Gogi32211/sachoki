@@ -1,0 +1,37 @@
+{
+ "name": "SEQ_HIST_V1",
+ "sealed": "2026-10-26",
+ "question": "User (plan approved 'ki, daluqe da daiwye'): with 20 years of bars (n >= 700 per key, 9 independent MINE years), do TZL bar-code sequences mined on 2004-2012 predict Book.adj on 2013-2021 and the 2021-26 holdout — standalone and inside Edge fires?",
+ "data": "tokens from the 20-year DB (studio_analytics_hist.duckdb, universe <> 'index', one row per ticker-day, lags within the ticker's own consecutive bars); outcomes on hbook HBook (bars_hist.parquet, amendment A1) joined by (ticker, day); holdout tokens + outcomes from the production DB / common.Book",
+ "targets": {
+  "primary": "Book.adj (hbook): entry open[t+1] + 15 bp, 15 % stop, trail clip(12 x ATR%, 15, 60) %, 60 bars, minus the date x band x ATR-quintile control mean",
+  "secondary": "barrier_adj: +3 ATR before −3 ATR within 20 bars from open[t+1] (stop-first), 100/0, minus the same-cell mean of all eligible bars"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-01", "2021-09-30"], "HOLDOUT": ["2021-10-04", "2026-07-20"]},
+ "tokens": "TZ = t_sig if set else z_sig; L = l_sig; VOL = vol_bucket; GAP = bar_gap_range; BODY = bar_body_wick; SFX = composite_full_suffix; GRP = SEQ_GROUPS_V1 semantic group of TZ (12 groups, verbatim)",
+ "families": {
+  "TZ2": "TZ[t-1] > TZ[t]", "TZ3": "TZ[t-2] > TZ[t-1] > TZ[t]", "TZ2_VOL": "TZ[t-1] > TZ[t] + VOL[t]", "TZ2_L": "TZ[t-1] > TZ[t] + L[t]",
+  "TZL2": "TZ+L[t-1] > TZ+L[t]", "TZ2_GAP": "TZ[t-1] > TZ[t] + GAP[t]", "TZ2_BODY": "TZ[t-1] > TZ[t] + BODY[t]", "TZ2_SFX": "TZ[t-1] > TZ[t] + SFX[t]",
+  "G3": "GRP[t-2..t]", "G4": "GRP[t-3..t]", "G5": "GRP[t-4..t]",
+  "last_bar_control": "TZ families: the key's last-bar part (TZ[t] (+ its descriptor)); G families: GRP[t-1] > GRP[t]"
+ },
+ "events": "eligible bar (HBook.ok) whose key equals the sequence; a repeat of the same key on the same ticker within the previous 5 bars is dropped",
+ "part_1_standalone": {
+  "eligible": "n_MINE >= 700 events and >= 200 distinct days",
+  "score": "day-clustered t-stat of Book.adj in MINE",
+  "sets": "top 1 % and bottom 1 % of eligible keys by score (pooled over families, >= 10 each)",
+  "deciding": "VERIFY mean Book.adj over the unique event bars of the set vs 1,000 random same-size sets of eligible keys (seed 20261117): BUY continues only if > placebo p95 and > 0; VETO only if < p5 and < 0; else MINING_NULL",
+  "per_key": "VERIFY n >= 300 and >= 100 days; mean >= +0.5 (<= −0.5); one-sided day-clustered bound (5,000 draws) at alpha 0.05/m beyond 0; >= 7 of the 9 VERIFY years with the claimed sign; vs last-bar control (control events not in the key) diff >= +0.3 (<= −0.3) with one-sided 95 % bound beyond 0; barrier_adj same sign"
+ },
+ "part_2_edge": {
+  "fires": "PHASE2 gates_hist frame fires (setup, ticker, day), one row per setup",
+  "cell": "setup x family x key of the fire bar; in = fires with the key, out = the setup's other fires",
+  "eligible": "n_in_MINE >= 200, >= 80 days, n_out_MINE >= 200",
+  "score": "(mean_in − mean_out) / se_in (day-clustered) in MINE",
+  "deciding": "top / bottom 1 % (>= 10) cells: mean over cells of the VERIFY (in − out) difference vs 1,000 random same-size sets of eligible cells; continue only beyond p95 / p5 with the claimed sign",
+  "per_cell": "VERIFY n_in >= 100, >= 50 days; diff >= +0.5 (<= −0.5); one-sided bound at alpha 0.05/m beyond 0; >= 6 of 9 VERIFY years with the claimed sign"
+ },
+ "descriptive": ["rank IC (Spearman) of MINE score vs VERIFY mean per family and pooled, standalone and Edge", "HOLDOUT 2021-26 means for the top/bottom sets and any candidate (production frame, survivorship-biased)", "price bands of candidates"],
+ "outcome": "candidates -> a forward seal (2026-10-27..2027-04-30, read >= 2027-11-01) before any Brain use; else NOT_CONFIRMED",
+ "stop_rules": ["sealed before any outcome", "no other families, tokens, thresholds, windows", "VERIFY read once"]
+}
