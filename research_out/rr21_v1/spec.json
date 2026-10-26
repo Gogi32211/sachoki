@@ -1,0 +1,27 @@
+{
+ "name": "RR21_V1",
+ "sealed": "2026-10-26",
+ "protocol": "Protocol v2 (book2.py bars, full-opportunity-set control, purged windows, stationary block bootstrap mean 20 days, 5,000 draws, seed 20261127); ledger freeze 12b5bc255df0632a",
+ "question": "User ('signalebis mogeba ubralod 2:1 proporciit rom gavtestot', plan approved): with a fixed 2:1 reward:risk exit, do the signals have positive expectancy in R beyond the matched opportunity set?",
+ "exit_rule": {
+  "entry": "e0 = open[t+1]",
+  "R": "k x ATR14[t] / close[t] (fraction of price), k in {1, 2}",
+  "stop": "e0 x (1 − R)", "target": "e0 x (1 + 2R)",
+  "path": "bars t+1 .. t+20: from bar t+2 an open at/below the stop (above the target) exits at that open; then low <= stop exits at the stop (checked FIRST), else high >= target exits at the target; no exit by bar t+20 → its close",
+  "outcome": "r = exit / e0 − 1 − 0.0030 (15 bp each side); outcome in R = r / R"
+ },
+ "control": "the same rule on every eligible bar (Book2.ok); excess_R = event R − mean R of all eligible bars in the same date x band x ATR-quintile cell",
+ "signals (unique ticker-days)": {
+  "COIL": "setup == '🧊Coil-Floor' (gates_hist frame)", "DR": "label contains '🕐DR'", "RS": "label contains '🏆RS'",
+  "PBX_H1": "PB_EXHAUST_RECLAIM_V1 H1 (compression + reclaim), its own definition and episode rule", "ALL": "every Edge fire in the gates_hist frame"
+ },
+ "k": 10,
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2020-12-31"], "HOLDOUT": "not used (production bars lack a matched full-set intraday-free control here; descriptive omitted)"},
+ "verdict (per signal x k)": {
+  "PASS": "VERIFY mean excess_R >= +0.10 AND block one-sided bound at alpha 0.05/10 > 0 AND MINE mean > 0 AND >= 12 of 17 years (2004-2020) > 0 AND >= 200 VERIFY days AND >= 100 tickers AND no VERIFY year > 25 % of the summed positive yearly edge",
+  "WEAK": "VERIFY mean >= +0.05 R and the 95 % block bound > 0", "FAIL": "otherwise"
+ },
+ "descriptive": ["raw expectancy in R, target / stop / time-exit shares, break-even win rate", "the same events' Book exit (trail_v2) converted to R and its excess, for the 'which exit' comparison", "confirmatory and global ledger alphas"],
+ "consequence": "results go to the user; Book.adj stays the canonical scale",
+ "stop_rules": ["sealed before any outcome", "no change of k, 2:1, 20 bars, costs or signals", "read once"]
+}
