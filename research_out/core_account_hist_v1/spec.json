@@ -1,0 +1,22 @@
+{
+ "name": "CORE_ACCOUNT_HIST_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, jer testi gaakete da mere gadavwyvet'): does a 10-slot book_equal account restricted to the durable edges make money on 2004-2021 — out of sample, against the all-setup account, a random-order placebo and SPY?",
+ "frame": "PHASE2_HIST_V1 P2-4 machinery unchanged (gates_hist.parquet fires, hbook amendment A1, pullback fill within 5 bars, Book exit, 10 equal slots, 20 live orders, same vetoes: sub-200, vol-extreme, Hurst>0.65, pinned, no MTF echo, ev_n<=1), sizing = equal, no multipliers, no throttle; 15 bp per side; each half starts at 100,000 and marks open positions at its last day",
+ "halves": {"A": ["2004-01-02", "2012-12-31"], "B": ["2013-01-01", "2021-09-30"]},
+ "sets": {
+  "ALL": "every setup in the gates frame whose label is a registry live signal edge (= P2-4 candidates)",
+  "OOS_SEL": "selected on the OTHER half: setups (any of the frame's setups) with >= 200 fires there and mean Book.adj >= +0.30 on that half; traded on this half; ordering within a day by that other-half mean adj (desc), then ev_n (desc)",
+  "CORE_NAMED": "label contains '🏆RS' or '🕐DR', or label == '🧊Coil-Floor' — named after seeing 2004-21 per-setup results, so IN-SAMPLE, descriptive only; ordering = OOS_SEL ordering"
+ },
+ "placebo": "same candidate set and fills, ordering within a day random (50 seeds 1..50) — measures whether the ordering adds anything",
+ "tests": {
+  "T1_oos_vs_all": "PASS if in BOTH halves CAGR(OOS_SEL) >= CAGR(ALL) + 3.0 pp/yr",
+  "T2_oos_vs_spy": "PASS if in BOTH halves CAGR(OOS_SEL) > SPY price CAGR of that half",
+  "T3_ordering": "PASS if in BOTH halves CAGR(OOS_SEL ranked) > 90th percentile of its 50 random-order placebos",
+  "k": 3
+ },
+ "report": "CAGR, max DD, Sharpe, trades, mean trade, per-year vs SPY for ALL / OOS_SEL / CORE_NAMED per half; the selected setup lists",
+ "consequence": "results go to the user, who decides about the live Brain",
+ "stop_rules": ["sealed before any outcome", "no change of threshold (+0.30, 200), halves or rules", "read once"]
+}
