@@ -1,0 +1,21 @@
+{
+ "name": "CORE_SATELLITE_HIST_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('mere 2 testi'): does SPY as the core plus the Brain's 10-slot account as a satellite beat SPY alone on 2004-2021 on risk-adjusted terms?",
+ "core": "SPY buy-and-hold, close prices from the hist DB (price only; the satellite stocks are price-only too)",
+ "satellites": {
+  "OOS_SEL": "CORE_ACCOUNT_HIST_V1 OOS_SEL equity curves, half A then half B chained (B's daily returns applied from A's end value) — the out-of-sample satellite",
+  "ALL_CLEAN": "the live Brain after the 2026-10-26 cleanup: P2-4 candidates minus z11t11 / z_absorb_turn / z1gt36 / z1gcrown / g3abs_lead / engulfabs, same CORE_ACCOUNT machinery (equal slots, no multipliers, P2-4 vetoes), one run 2004-01-02..2021-09-30 — the setups were removed after seeing 2004-21, so this one is IN-SAMPLE, descriptive",
+  "ALL": "P2-4 candidates, same machinery, one run 2004-01-02..2021-09-30 (descriptive)"
+ },
+ "mix": "weights SPY/satellite 100/0, 90/10, 80/20 (primary), 70/30, 0/100; rebalanced to target on the first trading day of each calendar year; daily returns, Sharpe = mean/sd x sqrt(252), rf = 0",
+ "window": "2004-01-02..2021-09-30, and halves A 2004-2012 / B 2013-2021 for the tests",
+ "tests": {
+  "T1_sharpe": "PASS if Sharpe(80/20 OOS_SEL) > Sharpe(SPY) in BOTH halves",
+  "T2_drawdown": "PASS if maxDD(80/20 OOS_SEL) is not deeper than maxDD(SPY) + 2 pp in BOTH halves",
+  "k": 2
+ },
+ "report": "CAGR, max DD, Sharpe, correlation of satellite vs SPY daily returns, per weight and satellite, full window and halves",
+ "consequence": "results go to the user, who decides",
+ "stop_rules": ["sealed before any outcome", "no weight / rebalance / window changes", "read once"]
+}
