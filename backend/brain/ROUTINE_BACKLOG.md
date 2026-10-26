@@ -16,7 +16,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
 - [x] 2026-10-23 — **⚖️ EVIDENCE on edge fires** run in the main session (user yes): EVIDENCE_EDGE_V1 PASS (ev_n ≤ 1
   −4.37 pp vs rest, VERIFY, every year; 0.23 % of fires) → gate_evidence now VETOES at ev_n ≤ 1; 5+ stays report-only.
   research_out/EVIDENCE_EDGE_V1.md.
-- [ ] **revalidate() cannot flag decay.** brain/learn.py compares calendar-year medians 2025–2026 with history; 2025
+- [x] 2026-10-26 — revalidate() rewritten (9a268a2): trailing 12 m vs own history, day-clustered, windows end 90 d
+  before as_of (censoring), one frame + one _pathsim per edge (old one timed out at 1800 s), flag-only. Dry run: 0 weakened,
+  4 thin of 57 live edges. Backend restart needed for the API to use it. ~~**revalidate() cannot flag decay.**~~ brain/learn.py compares calendar-year medians 2025–2026 with history; 2025
   was strong, so 64 weekly runs all said "healthy". Change it to: trailing 12 months vs the edge's own full history,
   on day-clustered means, flag "weakened" when trailing < 40 % of history or < 0 with ≥ 20 distinct days.
   Done when `revalidate(apply=False)` runs and lists per-edge trailing vs history; committed.
