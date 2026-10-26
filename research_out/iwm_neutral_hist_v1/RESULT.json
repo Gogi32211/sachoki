@@ -1,0 +1,309 @@
+{
+ "seal": "40aeea1c06e41d55",
+ "share_beta_fallback": 0.0686,
+ "halves": {
+  "A": {
+   "n_selected": 30,
+   "OOS_SEL": {
+    "hedged": {
+     "cagr": -5.28,
+     "sharpe": -0.526,
+     "max_dd": -44.12,
+     "corr_hedge": -0.748
+    },
+    "unhedged": {
+     "cagr": 0.42,
+     "sharpe": 0.123,
+     "max_dd": -63.05,
+     "corr_hedge": 0.954
+    },
+    "positions_per_day": 5056.7,
+    "n_trades": 237729,
+    "mean_trade_raw": 0.862,
+    "mean_trade_hedged": -0.813,
+    "years_hedged": {
+     "2004": -1.7,
+     "2005": 6.1,
+     "2006": -4.0,
+     "2007": 5.8,
+     "2008": -22.4,
+     "2009": -11.9,
+     "2010": -10.1,
+     "2011": -1.0,
+     "2012": -4.7
+    },
+    "series_mean_bound": -0.00039178671042316597,
+    "beta_est": {
+     "cagr": -3.67,
+     "sharpe": -0.556,
+     "max_dd": -39.72,
+     "corr_hedge": -0.223,
+     "mean_trade_hedged": -0.49
+    }
+   },
+   "CORE_NAMED": {
+    "hedged": {
+     "cagr": -4.96,
+     "sharpe": -0.476,
+     "max_dd": -43.37,
+     "corr_hedge": -0.742
+    },
+    "unhedged": {
+     "cagr": 0.37,
+     "sharpe": 0.12,
+     "max_dd": -62.1,
+     "corr_hedge": 0.947
+    },
+    "positions_per_day": 3957.4,
+    "n_trades": 186580,
+    "mean_trade_raw": 0.936,
+    "mean_trade_hedged": -0.916,
+    "years_hedged": {
+     "2004": -3.7,
+     "2005": 6.7,
+     "2006": -2.7,
+     "2007": 7.1,
+     "2008": -21.6,
+     "2009": -11.0,
+     "2010": -10.6,
+     "2011": -0.7,
+     "2012": -4.7
+    }
+   },
+   "ALL": {
+    "hedged": {
+     "cagr": -5.29,
+     "sharpe": -0.58,
+     "max_dd": -42.12,
+     "corr_hedge": -0.726
+    },
+    "unhedged": {
+     "cagr": 0.27,
+     "sharpe": 0.119,
+     "max_dd": -65.06,
+     "corr_hedge": 0.961
+    },
+    "positions_per_day": 9511.8,
+    "n_trades": 450380,
+    "mean_trade_raw": 0.63,
+    "mean_trade_hedged": -0.844,
+    "years_hedged": {
+     "2004": -1.7,
+     "2005": 2.5,
+     "2006": -3.9,
+     "2007": -1.5,
+     "2008": -20.8,
+     "2009": -4.9,
+     "2010": -8.7,
+     "2011": -3.4,
+     "2012": -3.2
+    }
+   }
+  },
+  "B": {
+   "n_selected": 55,
+   "OOS_SEL": {
+    "hedged": {
+     "cagr": -4.19,
+     "sharpe": -0.681,
+     "max_dd": -35.53,
+     "corr_hedge": -0.673
+    },
+    "unhedged": {
+     "cagr": 7.27,
+     "sharpe": 0.501,
+     "max_dd": -37.44,
+     "corr_hedge": 0.965
+    },
+    "positions_per_day": 10555.7,
+    "n_trades": 472806,
+    "mean_trade_raw": 1.494,
+    "mean_trade_hedged": -0.769,
+    "years_hedged": {
+     "2013": -8.2,
+     "2014": -1.6,
+     "2015": -3.2,
+     "2016": -8.7,
+     "2017": 1.0,
+     "2018": -2.1,
+     "2019": -1.0,
+     "2020": -10.1,
+     "2021": -2.0
+    },
+    "series_mean_bound": -0.0003075632825080268,
+    "beta_est": {
+     "cagr": -2.55,
+     "sharpe": -0.528,
+     "max_dd": -24.91,
+     "corr_hedge": -0.228,
+     "mean_trade_hedged": -0.443
+    }
+   },
+   "CORE_NAMED": {
+    "hedged": {
+     "cagr": -2.48,
+     "sharpe": -0.295,
+     "max_dd": -24.92,
+     "corr_hedge": -0.575
+    },
+    "unhedged": {
+     "cagr": 9.14,
+     "sharpe": 0.596,
+     "max_dd": -37.37,
+     "corr_hedge": 0.934
+    },
+    "positions_per_day": 4041.8,
+    "n_trades": 177268,
+    "mean_trade_raw": 2.347,
+    "mean_trade_hedged": -0.481,
+    "years_hedged": {
+     "2013": -3.6,
+     "2014": -3.3,
+     "2015": 1.4,
+     "2016": -9.3,
+     "2017": 2.6,
+     "2018": 1.5,
+     "2019": -1.9,
+     "2020": -10.4,
+     "2021": 2.4
+    }
+   },
+   "ALL": {
+    "hedged": {
+     "cagr": -4.39,
+     "sharpe": -0.741,
+     "max_dd": -35.89,
+     "corr_hedge": -0.673
+    },
+    "unhedged": {
+     "cagr": 6.98,
+     "sharpe": 0.483,
+     "max_dd": -38.39,
+     "corr_hedge": 0.967
+    },
+    "positions_per_day": 11832.9,
+    "n_trades": 534029,
+    "mean_trade_raw": 1.266,
+    "mean_trade_hedged": -0.849,
+    "years_hedged": {
+     "2013": -9.2,
+     "2014": -1.7,
+     "2015": -5.0,
+     "2016": -7.7,
+     "2017": -0.0,
+     "2018": -3.0,
+     "2019": -1.2,
+     "2020": -8.5,
+     "2021": -1.6
+    }
+   }
+  }
+ },
+ "T2_detail": {
+  "mean": -0.784,
+  "bound": -0.903,
+  "years_pos": "5/18",
+  "years": {
+   "2004": 0.32,
+   "2005": 0.4,
+   "2006": -0.36,
+   "2007": 0.76,
+   "2008": -2.72,
+   "2009": -3.59,
+   "2010": -1.41,
+   "2011": -0.31,
+   "2012": -0.86,
+   "2013": -1.7,
+   "2014": -0.46,
+   "2015": -0.43,
+   "2016": -2.28,
+   "2017": -0.3,
+   "2018": -0.77,
+   "2019": 0.49,
+   "2020": -2.63,
+   "2021": 1.09
+  }
+ },
+ "tests": {
+  "T1_series": "FAIL",
+  "T2_trade": "FAIL"
+ },
+ "holdout": {
+  "n_selected_full": 36,
+  "SEL_FULL": {
+   "hedged": {
+    "cagr": 0.82,
+    "sharpe": 0.139,
+    "max_dd": -9.53,
+    "corr_hedge": -0.73
+   },
+   "unhedged": {
+    "cagr": 8.34,
+    "sharpe": 0.548,
+    "max_dd": -28.04,
+    "corr_hedge": 0.945
+   },
+   "positions_per_day": 3461.5,
+   "mean_trade_raw": 3.425,
+   "mean_trade_hedged": -0.031,
+   "years_hedged": {
+    "2021": -4.0,
+    "2022": 6.8,
+    "2023": -2.6,
+    "2024": 3.7,
+    "2025": -0.0,
+    "2026": 0.5
+   }
+  },
+  "CORE_NAMED": {
+   "hedged": {
+    "cagr": 0.19,
+    "sharpe": 0.064,
+    "max_dd": -10.39,
+    "corr_hedge": -0.715
+   },
+   "unhedged": {
+    "cagr": 10.67,
+    "sharpe": 0.696,
+    "max_dd": -23.93,
+    "corr_hedge": 0.911
+   },
+   "positions_per_day": 3701.7,
+   "mean_trade_raw": 3.183,
+   "mean_trade_hedged": -0.034,
+   "years_hedged": {
+    "2021": 0.0,
+    "2022": 1.2,
+    "2023": -2.9,
+    "2024": 3.5,
+    "2025": -1.5,
+    "2026": 0.8
+   }
+  },
+  "ALL": {
+   "hedged": {
+    "cagr": -1.84,
+    "sharpe": -0.215,
+    "max_dd": -21.73,
+    "corr_hedge": -0.741
+   },
+   "unhedged": {
+    "cagr": 5.24,
+    "sharpe": 0.377,
+    "max_dd": -27.0,
+    "corr_hedge": 0.96
+   },
+   "positions_per_day": 10238.9,
+   "mean_trade_raw": 1.868,
+   "mean_trade_hedged": -0.344,
+   "years_hedged": {
+    "2021": 2.6,
+    "2022": 5.1,
+    "2023": -1.9,
+    "2024": -2.5,
+    "2025": -5.6,
+    "2026": -6.0
+   }
+  }
+ }
+}
