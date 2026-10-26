@@ -29,7 +29,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   table, one finding per report, no new edges: BOTTOM_EVIDENCE_V1 (⚖️ veto at 0–1 axes), RANK_V1, AUDIT_ATR_V1,
   MASS_FIRE_DAY_V1 (timing not selection), MINED_COMBO_AUDIT_V1, LIQUIDITY_V1 (NULL), SECTOR_MASS_V1 (NULL),
   LAYER_REGIME_V1 (no layer momentum). Done when brain.registry lists them and the spine still runs (dry auto_take).
-- [ ] **Exit geometry mismatch.** The paper book exits on a structural 4–10 % stop + fixed 25 % trail while every
+- [x] 2026-10-26 — already covered: auto_close has used the ATR trail clip(12×ATR%,15,60)+60 bars since 08-06 and policy
+  book_equal (26d0271) sets a hard 15 % stop from the fill; dry auto_close(apply=False): FLR/ETN/KEYS/TPC/BABA stop = 0.85×fill,
+  CCSI (opened 08-07) keeps its old stop. No code change. ~~**Exit geometry mismatch.**~~ The paper book exits on a structural 4–10 % stop + fixed 25 % trail while every
   validated edge was measured on the book exit (15 % stop, trail clip(12×ATR%, 15 %, 60 %), 60 bars;
   law_exit_geometry). Make auto_close use the ATR trail for new positions (keep open positions on their own rule),
   dry-run auto_close(apply=False), commit, note it.
