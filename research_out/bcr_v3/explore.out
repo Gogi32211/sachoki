@@ -1,0 +1,31 @@
+
+=== HIST 2004-2021
+  BCR all                                          {'n': 328536, 'mean': 0.141, 'A': -0.085, 'B': 0.336, 'years_pos': '11/18'}
+  BCR-OUT                                          {'n': 119924, 'mean': 0.241, 'A': -0.04, 'B': 0.482, 'years_pos': '13/18'}
+  BCR-BRK                                          {'n': 214720, 'mean': 0.089, 'A': -0.111, 'B': 0.26, 'years_pos': '9/18'}
+  BCR-ENG                                          {'n': 21164, 'mean': 0.116, 'A': 0.003, 'B': 0.241, 'years_pos': '11/18'}
+  BCZ start (buy the compression)                  {'n': 524814, 'mean': 0.167, 'A': -0.014, 'B': 0.321, 'years_pos': '12/18'}
+  BODY OUT anywhere                                {'n': 534339, 'mean': 0.014, 'A': -0.004, 'B': 0.03, 'years_pos': '9/18'}
+  BODY OUT, bull ctx, no BCZ in last 6 bars        {'n': 72709, 'mean': 0.152, 'A': -0.009, 'B': 0.288, 'years_pos': '12/18'}
+  BRK raw, bull ctx, no BCZ in last 6 bars         {'n': 255393, 'mean': -0.186, 'A': -0.217, 'B': -0.16, 'years_pos': '8/18'}
+  BCR by setup score                               {'55-65': 0.175, '70-80': 0.093, '85-100': 0.214}
+  BCR TZ codes                                     {'T4': 0.302, 'T2G': 0.289, 'T6': 0.125, 'T2': 0.117, 'T1G': 0.098, 'T1': 0.069}
+  BCR bands                                        {'$8-21': 0.341, '$21-89': 0.067, '$89+': 0.123}
+
+=== HOLDOUT 2021-26 (survivorship-biased)
+  BCR all                                          {'n': 70022, 'mean': 0.176, 'B': 0.176}
+  BCR-OUT                                          {'n': 27053, 'mean': 0.241, 'B': 0.241}
+  BCR-BRK                                          {'n': 45302, 'mean': 0.087, 'B': 0.087}
+  BCR-ENG                                          {'n': 2859, 'mean': 0.765, 'B': 0.765}
+  BCZ start (buy the compression)                  {'n': 114990, 'mean': 0.1, 'B': 0.1}
+  BODY OUT anywhere                                {'n': 142412, 'mean': 0.054, 'B': 0.054}
+  BODY OUT, bull ctx, no BCZ in last 6 bars        {'n': 19168, 'mean': -0.046, 'B': -0.046}
+  BRK raw, bull ctx, no BCZ in last 6 bars         {'n': 65060, 'mean': 0.066, 'B': 0.066}
+  BCR by setup score                               {'55-65': 0.381, '70-80': -0.0, '85-100': -0.573}
+  BCR TZ codes                                     {'T2G': 0.301, 'T4': 0.292, 'T6': 0.135, 'T2': 0.111, 'T1G': 0.098, 'T1': 0.064}
+  BCR bands                                        {'$8-21': 0.676, '$21-89': -0.051, '$89+': 0.246}
+
+=== BCZ diagnostics (hist)
+  share of bars with BCZ raw: 21.82 % | BCZ starts: 858156
+  BCZ starts with NO compression item (score from bull + HH + LH/HL alone): 6.5 %
+  BCR per BCZ start: 0.62
