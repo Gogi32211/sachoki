@@ -1,0 +1,44 @@
+[   89s] book ready 5527022 rows, 2564501 eligible, 64069 controls
+[   90s] production fires 1408058
+[  241s] hist loaders ready
+[  727s] chunk 2004-01-02..2008-12-31 fires 1,667,659
+[ 1188s] chunk 2009-01-01..2012-12-31 fires 1,154,381
+[ 1681s] chunk 2013-01-01..2016-12-31 fires 1,605,957
+[ 2339s] chunk 2017-01-03..2021-09-30 fires 1,830,687
+[ 2372s] hist fires with outcomes 5628009
+[ 2385s] G1_sub200 -0.496 WEAK
+[ 2405s] G2_no_vol_event 0.116 NOT_SUPPORTED
+[ 2410s] G3_vol_extreme -0.081 NOT_SUPPORTED
+[ 2422s] G4_hurst_smooth -0.63 SUPPORTED
+[ 2434s] G5_pinned -0.397 WEAK
+[ 2450s] G6_h1_dr 0.262 WEAK
+[ 2465s] G7_lead_in_lag 0.515 SUPPORTED
+[ 2481s] G8_vspike 0.04 NOT_SUPPORTED
+[ 2496s] G9_not_conso 0.261 NOT_SUPPORTED
+[ 2508s] G10_rs_broken -0.467 WEAK
+[ 2513s] G11_t1_nb 0.486 NOT_SUPPORTED
+[ 2523s] G12_adx_trend_up 0.033 NOT_SUPPORTED
+[ 2525s] G1_sub200 -0.63 None
+[ 2526s] G2_no_vol_event 0.901 None
+[ 2526s] G3_vol_extreme -2.75 None
+[ 2527s] G4_hurst_smooth -0.744 None
+[ 2528s] G5_pinned -2.092 None
+[ 2529s] G6_h1_dr 0.538 None
+[ 2531s] G7_lead_in_lag 0.671 None
+[ 2532s] G8_vspike 0.012 None
+[ 2534s] G9_not_conso 0.166 None
+[ 2535s] G10_rs_broken -1.056 None
+[ 2535s] G11_t1_nb -0.156 None
+[ 2536s] G12_adx_trend_up -0.381 None
+G1_sub200          hist -0.496 [-0.225] yrs 13/18 WEAK | prod -0.63 | on 0.0153
+G2_no_vol_event    hist 0.116 [0.343] yrs 9/18 NOT_SUPPORTED | prod 0.901 | on 0.1188
+G3_vol_extreme     hist -0.081 [0.622] yrs 8/18 NOT_SUPPORTED | prod -2.75 | on 0.0027
+G4_hurst_smooth    hist -0.63 [-0.303] yrs 13/18 SUPPORTED | prod -0.744 | on 0.0118
+G5_pinned          hist -0.397 [-0.208] yrs 9/18 WEAK | prod -2.092 | on 0.0202
+G6_h1_dr           hist 0.262 [0.062] yrs 14/18 WEAK | prod 0.538 | on 0.1776
+G7_lead_in_lag     hist 0.515 [0.286] yrs 14/18 SUPPORTED | prod 0.671 | on 0.0902
+G8_vspike          hist 0.04 [-0.079] yrs 9/18 NOT_SUPPORTED | prod 0.012 | on 0.4294
+G9_not_conso       hist 0.261 [0.61] yrs 7/18 NOT_SUPPORTED | prod 0.166 | on 0.2034
+G10_rs_broken      hist -0.467 [-0.279] yrs 12/18 WEAK | prod -1.056 | on 0.609
+G11_t1_nb          hist 0.486 [1.242] yrs 7/18 NOT_SUPPORTED | prod -0.156 | on 0.0027
+G12_adx_trend_up   hist 0.033 [0.166] yrs 8/18 NOT_SUPPORTED | prod -0.381 | on 0.0628
