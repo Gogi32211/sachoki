@@ -1,0 +1,13 @@
+{
+ "name": "IWM_NEUTRAL_HIST_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, gaakete IWM hedge testi'): the fired stocks are small/mid caps, so hedge them with the small-cap index — long every fire, short IWM (Russell 2000): is the spread positive and stable on 2004-2021?",
+ "identical_to": "MARKET_NEUTRAL_HIST_V1 (0e7a056bc750033a) in every rule — positions, Book path, live vetoes, calendar-time series, sets OOS_SEL / CORE_NAMED / ALL, HOLDOUT, statistics, seeds — with the hedge instrument IWM instead of SPY (split-adjusted Massive closes, hist DB 2003-09..2021-12, production DB 2021-07..2026-10); estimated beta = rolling 252-day beta on IWM",
+ "tests": {
+  "T1_series": "PASS if the OOS_SEL beta-1 IWM-hedged calendar-time series has annualised Sharpe >= 0.5 in BOTH halves AND a stationary-block-bootstrap (mean block 20, 5,000 draws) one-sided lower bound of its mean daily return > 0 at alpha 0.05/2 in BOTH halves",
+  "T2_trade": "PASS if the OOS_SEL mean beta-1 IWM-hedged trade return >= +0.5 pp with a day-clustered one-sided bound at alpha 0.05/2 > 0 and > 0 in >= 12 of 18 years",
+  "k": 2
+ },
+ "consequence": "results go to the user; if both FAIL the stock-signal account line is closed as non-tradable vs index alternatives",
+ "stop_rules": ["sealed before any outcome", "no change of rules", "read once"]
+}
