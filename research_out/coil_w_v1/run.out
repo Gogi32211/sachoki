@@ -1,0 +1,24 @@
+[  102s] W frame 18069514
+[  105s] coil-floor fires 122290 mean 0.622
+[  106s] W2_1    share 0.027 diff -0.446 bound +0.662 yrs 11/18 → NULL
+[  106s] W2_2    share 0.099 diff -0.283 bound +0.322 yrs 11/18 → NULL
+[  106s] W2_3    share 0.014 diff -0.352 bound +0.898 yrs 8/18 → NULL
+[  106s] W2_4    share 0.626 diff +0.155 bound -0.232 yrs 12/18 → NULL
+[  106s] W2_5    share 0.344 diff -0.129 bound +0.241 yrs 12/18 → NULL
+[  106s] W2_6    share 0.613 diff +0.180 bound -0.204 yrs 11/18 → NULL
+[  107s] SIG2    share 0.549 diff -0.009 bound +0.297 yrs 7/18 → NULL
+[  107s] W3_1    share 0.029 diff -0.141 bound +0.712 yrs 12/18 → NULL
+[  107s] W3_2    share 0.080 diff -0.297 bound +0.289 yrs 12/18 → NULL
+[  107s] W3_3    share 0.012 diff -0.032 bound +1.189 yrs 10/18 → NULL
+[  107s] W3_4    share 0.636 diff +0.375 bound +0.005 yrs 13/18 → WEAK
+[  107s] W3_5    share 0.331 diff -0.360 bound +0.004 yrs 12/18 → WEAK
+[  107s] W3_6    share 0.626 diff +0.369 bound +0.001 yrs 13/18 → WEAK
+[  107s] SIG3    share 0.551 diff -0.005 bound +0.292 yrs 10/18 → NULL
+[  108s] L1_1    share 0.053 diff -0.329 bound +0.371 yrs 12/18 → CONTROL
+[  108s] L1_2    share 0.158 diff -0.254 bound +0.322 yrs 11/18 → CONTROL
+[  108s] L1_3    share 0.033 diff -0.686 bound +0.143 yrs 14/18 → CONTROL
+[  108s] L1_4    share 0.593 diff +0.171 bound -0.217 yrs 13/18 → CONTROL
+[  108s] L1_5    share 0.347 diff -0.055 bound +0.338 yrs 10/18 → CONTROL
+[  108s] L1_6    share 0.561 diff +0.235 bound -0.142 yrs 11/18 → CONTROL
+[  142s] HOLDOUT {'n_fires': 30140, 'mean_all': 1.258, 'W2_1': 0.401, 'W2_2': 0.183, 'W2_3': 1.853, 'W2_4': -0.225, 'W2_5': 0.161, 'W2_6': -0.324, 'SIG2': 0.119, 'W3_1': 0.613, 'W3_2': 0.5, 'W3_3': 1.153, 'W3_4': -0.501, 'W3_5': 0.372, 'W3_6': -0.516, 'SIG3': -0.076, 'L1_1': 0.22, 'L1_2': 0.042, 'L1_3': 0.284, 'L1_4': -0.278, 'L1_5': 0.198, 'L1_6': -0.3}
+[  142s] done
