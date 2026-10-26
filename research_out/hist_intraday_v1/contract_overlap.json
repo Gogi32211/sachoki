@@ -1,0 +1,24 @@
+{
+ "15m": {
+  "rows_matched_on_date": 18183,
+  "prod_rows": 18183,
+  "t_sig": 100.0,
+  "z_sig": 100.0,
+  "l_sig": 100.0,
+  "vol_bucket": 100.0,
+  "rsi_14": 99.97,
+  "cci_20": 97.42,
+  "volume": 100.0
+ },
+ "1h": {
+  "rows_matched_on_date": 4895,
+  "prod_rows": 4895,
+  "t_sig": 100.0,
+  "z_sig": 100.0,
+  "bar_line5": 98.96,
+  "vol_bucket": 100.0,
+  "rsi_14": 100.0,
+  "cci_20": 99.59,
+  "volume": 100.0
+ }
+}
