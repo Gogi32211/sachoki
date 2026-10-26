@@ -1659,7 +1659,7 @@ SETUPS = [
     # 🔑 KEY-LEVEL variants (support tested ≥2× = real level, not a knife)
     ("Spring🔑", "E_spring_key"), ("QZ-Capit🔑", "E_qzcapit_key"), ("D+L1🔑", "E_dl1_key"),
     ("QZ-Capit🏛️BOS", "E_qzcapit_bos"),
-    ("QZ-Capit🧱OB", "E_qzcapit_ob"), ("🎯Cluster🧱OB", "E_confluence_ob"), ("D+L1🧱OB", "E_dl1_ob"),
+    ("QZ-Capit🧱OB 🟡watch", "E_qzcapit_ob"), ("🎯Cluster🧱OB 🟡watch", "E_confluence_ob"), ("D+L1🧱OB 🟡watch", "E_dl1_ob"),
     # 🎋 THREE-LINE-STRIKE entry gate (edge fired ≤5 bars before, enter after the TLS completes)
     ("QZ-Capit🎋TLS", "E_qzcapit_tls"), ("G3-Abs🎋TLS", "E_g3abs_tls"),
     # 🌀 SC-SUPER variants — the 6 setups gated to the Wyckoff SC zone (±5% support)
@@ -1676,8 +1676,11 @@ SETUPS = [
     ("Spring🌀SC", "E_spring_SC"), ("Atomic🌀SC", "E_atomic_SC"),
     ("H1-bottom🌀SC", "E_h1bottom_SC"), ("Washout🌀SC", "E_washout_SC"),
     # 🔑 Gate-strengthened variants (2026-07-22 sweep — era-balanced, worst-year improved):
-    ("RTB-Base🧱OB", "E_rtb_base_ob"), ("FailedBear🧱OB", "E_failbear_ob"),
-    ("G3→G3→RL🧱OB", "E_g3g3rl_ob"),
+    # 🧱OB variants → 🟡watch / removed (2026-10-26, user "ki, samive gaakete"): the OB day set had a 3-bar lookahead
+    # (OB_LOOKAHEAD_V1, fix 3df5c3e). Causal 2024-26 / 2004-21: QZ-Capit🧱OB −1.19 / +0.26 · RTB-Base🧱OB −5.06 / −0.89 ·
+    # 🎯Cluster🧱OB +3.24 / −0.16 · D+L1🧱OB +2.50 (CI spans 0) / −0.31. FailedBear🧱OB / G3→G3→RL🧱OB vanish causally
+    # (n 12 / 3) → removed from the board; their masks stay computed.
+    ("RTB-Base🧱OB 🟡watch", "E_rtb_base_ob"),
     ("RTB-Base🏆RS", "E_rtb_base_rs"), ("Z11-T11🏆RS", "E_z11t11_rs"),
     ("Washout🏆RS", "E_washout_rs"), ("D+L1🏆RS", "E_dl1_rs"), ("Spring🏆RS", "E_spring_rs"),
     ("Engulf-Abs🏆RS", "E_engulfabs_rs"), ("L43-TRIPLE🏆RS", "E_l43triple_rs"),

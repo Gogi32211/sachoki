@@ -64,7 +64,16 @@ class Book:
         self.o, self.h, self.l, self.c, atr = (B[x].to_numpy(float) for x in ("o", "h", "l", "c", "atr")); self.atrp = atr / self.c
         recon = np.isin(D, [str(x) for x in russell_recon_days()])
         self.liq = (self.c >= 8) & (self.c * B.av.to_numpy(float) >= 3e6) & np.isfinite(self.atrp)
-        self.ok = self.liq & (D >= FIRST) & (D <= LAST) & (np.arange(n) + 61 < self.ends_of) & ~recon
+        # bad prints (2026-10-26, BADPRINT_AUDIT_V1 — same rule as hist_1d_v1/hbook.py amendment A1): open < 0.5·min(prev
+        # close, close) or > 2·max(…), or low < 0.5·min(…), or high > 2·max(…). 581 bars in this frame; events whose bars
+        # t..t+61 contain one are not eligible (1,605 of 2.57 M events; board setups move ≤ 0.16 pp). Forward seals use
+        # their own frozen_common copies and are unaffected.
+        _same = np.r_[False, tk[1:] == tk[:-1]]; _pc = np.r_[np.nan, self.c[:-1]]; _pc[~_same] = np.nan
+        _lo, _hi = np.fmin(_pc, self.c), np.fmax(_pc, self.c)
+        _bad = _same & ((self.o < 0.5 * _lo) | (self.o > 2 * _hi) | (self.l < 0.5 * _lo) | (self.h > 2 * _hi))
+        _cs = np.r_[0, np.cumsum(_bad)]; _j1 = np.minimum(np.arange(n) + 62, self.ends_of)
+        self.bad_window = (_cs[_j1] - _cs[np.arange(n)]) > 0
+        self.ok = self.liq & (D >= FIRST) & (D <= LAST) & (np.arange(n) + 61 < self.ends_of) & ~recon & ~self.bad_window
         self.band = np.where(self.c >= 89, 2, np.where(self.c >= 21, 1, 0))
         ctrl = np.concatenate([np.arange(s + self.rng.integers(40), e, 40) for s, e in zip(starts, ends)]); ctrl = ctrl[self.ok[ctrl]]
         self.qs = np.quantile(self.atrp[ctrl], [0.2, 0.4, 0.6, 0.8])

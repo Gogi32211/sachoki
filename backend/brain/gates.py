@@ -62,11 +62,14 @@ class Gate:
 # without it — it is the tail that degrades.
 
 def _season(st):
+    # REPORT-ONLY since 2026-10-26 (user "ki, samive gaakete"): the Dec-Mar suppressor was found on the 2021-26 seasons
+    # only. EDGE_HIST_V1/V2 on 2004-2021 (107 setups, survivorship-free): Dec-Mar raw Book.ret +1.38 / +1.73 vs the good
+    # months +1.08 / +0.73, Dec-Mar worse in only 7-8 of 18 years → not supported. It no longer vetoes; the note stays.
     m = int(st["month"])
     if m in (12, 1, 2, 3):
-        return True, 0.0, ("Dec-Mar: every one of the 14 setups is suppressed in this window, "
-                           "in bull years too (only Z11 and GEM1 tolerate it)")
-    return False, 1.0, "month outside the Dec-Mar suppression window"
+        return False, 1.0, ("Dec-Mar (report only): weak in 2021-26, NOT supported on 2004-2021 "
+                            "(EDGE_HIST_V1: Dec-Mar +1.38 vs +1.08, worse in 8/18 years)")
+    return False, 1.0, "month outside the Dec-Mar window"
 
 
 def _sub200(st):
