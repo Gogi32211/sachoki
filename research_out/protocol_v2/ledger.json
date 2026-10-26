@@ -1349,6 +1349,24 @@
   }
  },
  {
+  "dir": "v2_reaudit_v1",
+  "name": "V2_REAUDIT_V1",
+  "sealed": "2026-10-26",
+  "seal": "1a6b5c94ae40d644",
+  "k": null,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "items.H1_coil_floor.": "V2-WEAK",
+   "items.H2_rs_family.": "V2-FAIL",
+   "items.H3_dr_family.": "V2-WEAK",
+   "items.H4_hurst_veto.": "V2-WEAK",
+   "items.H5_lead_in_lag.": "V2-WEAK",
+   "items.H6_pullback_price.": "V2-WEAK"
+  }
+ },
+ {
   "dir": "vbb_retest_v1",
   "name": "VBB_RETEST_V1",
   "sealed": "2026-10-21",
