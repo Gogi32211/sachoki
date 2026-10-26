@@ -1,18 +1,6 @@
-[   24s] fires 5611808
-Traceback (most recent call last):
-  File "/Users/sachoki/Desktop/sachoki-desktop/backend/../research_out/gates_hist_v1b/run.py", line 23, in <module>
-    EV = pd.read_parquet(f"{HDATA}/evidence.parquet", columns=["ticker", "date", "ev_n"]); EV["d"] = EV.date.astype(str).str[:10]
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 667, in read_parquet
-    return impl.read(
-           ^^^^^^^^^^
-  File "/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 267, in read
-    path_or_handle, handles, filesystem = _get_path_or_handle(
-                                          ^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 140, in _get_path_or_handle
-    handles = get_handle(
-              ^^^^^^^^^^^
-  File "/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/io/common.py", line 882, in get_handle
-    handle = open(handle, ioargs.mode)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/QUANT_RESEARCH/source_data/hist_1d/hist_data/evidence.parquet'
+[   16s] fires 5611808
+[   44s] gate inputs ready {'G13_evidence_le1': 0.001182328404678136, 'G14_no_mtf_echo': 0.0641361772011461, 'G15_post_report': 0.049398273791918274, 'G16_evidence_ge5': 0.42005392914369133}
+[   48s] G13_evidence_le1 {'diff': 1.603, 'bound_corr': 2.626, 'bound_95': 2.364, 'years_claimed_sign': '6/18', 'share_on': 0.0012, 'n_evaluated': 5611808, 'verdict': 'NOT_SUPPORTED'}
+[   56s] G14_no_mtf_echo {'diff': -0.068, 'bound_corr': 0.046, 'bound_95': 0.015, 'years_claimed_sign': '10/18', 'share_on': 0.0641, 'n_evaluated': 5611747, 'verdict': 'NOT_SUPPORTED'}
+[   61s] G15_post_report {'diff': 0.064, 'bound_corr': 0.397, 'bound_95': 0.305, 'years_claimed_sign': '5/12', 'share_on': 0.0494, 'n_evaluated': 2386966, 'verdict': 'NOT_SUPPORTED'}
+[   71s] G16_evidence_ge5 {'diff': 0.246, 'bound_corr': 0.126, 'bound_95': 0.156, 'years_claimed_sign': '15/18', 'share_on': 0.4201, 'n_evaluated': 5611808, 'verdict': 'WEAK'}

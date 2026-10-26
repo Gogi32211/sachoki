@@ -49,7 +49,7 @@ OUT["P2_3_production"] = {"delta_per_filled": round(float((fl.pb - fl.ret).mean(
 log("P2_3 production", OUT["P2_3_production"]); del BkP, PF, fl
 
 # ═════ P2-4 book_equal account 2004-21 (descriptive) ═════
-Bk = HBook(seed=20261113, first="2004-01-02", last="2021-09-30", cols=("avg_vol_20d",))
+Bk = HBook(seed=20261113, first="2004-01-02", last="2021-09-30")
 pos = pd.Series(np.arange(Bk.n), index=pd.MultiIndex.from_arrays([Bk.tk, Bk.D]))
 GF = pd.read_parquet(f"{H}/gates_hist.parquet")
 lab = {col: nm for nm, col in er.SETUPS}; sig = {}
