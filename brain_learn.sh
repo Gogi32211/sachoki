@@ -22,8 +22,9 @@ curl -s --max-time 120 "$BASE/learn?apply=true" >> "$LOG" 2>&1; echo "" >> "$LOG
 
 # 2) data-learning (re-path-sim every live edge) — warms the frame, ~2min
 # max-time 1800: since 2026-09-04 the run outgrew the old 400s and curl cut it off silently every day.
+# max-time 3000 (2026-10-26): the rewritten revalidate took 24 min on a cold frame while the app was in use.
 echo "[$(ts)] revalidate:" >> "$LOG"
-curl -s --max-time 1800 "$BASE/revalidate?apply=true" >> "$LOG" 2>&1
+curl -s --max-time 3000 "$BASE/revalidate?apply=true" >> "$LOG" 2>&1
 RC=$?; echo "" >> "$LOG"
 [ "$RC" -ne 0 ] && echo "[$(ts)] revalidate curl failed rc=$RC (28 = timeout)" >> "$LOG"
 
