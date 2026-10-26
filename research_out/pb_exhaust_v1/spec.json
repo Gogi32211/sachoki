@@ -1,0 +1,30 @@
+{
+ "name": "PB_EXHAUST_RECLAIM_V1",
+ "sealed": "2026-10-26",
+ "protocol": "Protocol v2 (research_out/protocol_v2/book2.py): A2 = excess vs matched opportunity set, trail_v2, purged windows, stationary block bootstrap (mean 20 days, 5,000 draws, seed 20261126); ledger LEDGER_FREEZE 12b5bc255df0632a (confirmatory 556)",
+ "question": "User (pasted proposal 'PULLBACK EXHAUSTION RECLAIM v1'): inside an uptrend pullback, does volatility contraction and/or volume dry-up followed by the first reclaim bar give an entry that beats the matched opportunity set — and beats the same day's uptrend context and the same pullback-reclaim without exhaustion?",
+ "definitions (all on bars <= t, entry next open)": {
+  "context": "EMA50[t] > EMA200[t] AND close[t] > EMA200[t] (EMAs on daily close, adjust=False, >= 200 bars of history)",
+  "pullback": "peak = highest high over bars t-15 .. t-1, at bar p; 5 <= t − p <= 15; (peak − lowest low over p .. t-1) / peak >= 8 %; every close over p .. t-1 > EMA200 of that bar",
+  "compression": "mean true range over t-3 .. t-1 < 0.70 x median true range over t-23 .. t-4",
+  "dry_up": "mean volume over t-3 .. t-1 < 0.80 x median volume over t-23 .. t-4",
+  "reclaim_trigger": "close[t] > max(open[t-1], close[t-1]) AND (close[t] > high[t-1] OR close[t] > max(bodyTop[t-1], bodyTop[t-2]))",
+  "episode": "a trigger within 10 bars after an earlier counted trigger of the same ticker is dropped (first reclaim only), separately per variant"
+ },
+ "variants": {
+  "H1": "context + pullback + compression + reclaim_trigger",
+  "H2": "context + pullback + dry_up + reclaim_trigger",
+  "H3": "context + pullback + compression + dry_up + reclaim_trigger",
+  "H0 (control, not tested)": "context + pullback + reclaim_trigger, no exhaustion condition"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2020-12-31"], "HOLDOUT": ["2021-10-04", "2026-07-20"]},
+ "verdict (per variant, k = 3)": {
+  "PASS": "VERIFY mean A2 >= +0.5 pp AND block one-sided bound at alpha 0.05/3 > 0 AND MINE mean > 0 AND >= 12 of the 17 years 2004-2020 > 0 AND VERIFY >= 200 unique days AND >= 100 tickers AND no VERIFY year > 25 % of the summed positive yearly edge",
+  "WEAK": "VERIFY mean >= +0.3 and the 95 % block bound > 0",
+  "FAIL": "otherwise",
+  "incremental (reported with every verdict, required for calling it a NEW signal)": "VERIFY mean of (A2 − same-day mean A2 of all context bars) and VERIFY mean A2 minus H0's VERIFY mean, each with a 95 % block bound; a PASS whose incremental bounds are not > 0 is reported as 'context-only'"
+ },
+ "also_reported": ["confirmatory-ledger alpha 0.05/(556+3) and global alpha 0.05/(143187+3)", "median / worst year, worst 3-year block", "price bands", "fire counts per year", "holdout 2021-26 (survivorship-biased, descriptive)"],
+ "consequence": "results go to the user; a PASS that is not context-only goes to a forward seal before any Brain use",
+ "stop_rules": ["sealed before any outcome", "no change of 5-15 bars, 8 %, 0.70, 0.80, the trigger or windows", "read once"]
+}
