@@ -1,0 +1,18 @@
+{
+ "name": "COIL_W_V1",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, gaakete Coil-Floor-is shignit W testi da bar[3] ic daamate'): inside 🧊 Coil-Floor fires (the durable +0.56 edge), does the W volume family measured against bar[2] or bar[3] (Pine 261026_HJ_W2 logic, port.py) separate better fires from worse ones on 2004-2021?",
+ "population": "PHASE2 gates_hist frame rows with setup == '🧊Coil-Floor' (EDGE_HIST fires, hbook Book.adj with amendment A1, column adj); all live-veto states kept (descriptive of the setup itself)",
+ "conditioners": {
+  "W2_d": "digit d (1..6) present in the fire bar's W string at k = 2",
+  "W3_d": "digit d (1..6) present at k = 3",
+  "SIG2 / SIG3": "ACCUM_HJW_V1 signature over the 15 bars ending at the fire bar (good >= 3 and good >= bad) at k = 2 / k = 3",
+  "count": 14,
+  "control_L1_d": "the same digit in our 1-bar l_sig (descriptive — the incremental question)"
+ },
+ "statistic": "on − off mean Book.adj within Coil-Floor fires; day-clustered bootstrap 5,000 draws, seed 20261120",
+ "verdict": "SUPPORTED (booster or veto, sign as observed) if |diff| >= 0.5 pp AND the one-sided bound in that direction at alpha 0.05/28 (14 cells x 2 directions) is beyond 0 AND >= 12 of 18 years share the sign AND on-share between 5 % and 95 %; WEAK if |diff| >= 0.3 and the 95 % bound is beyond 0; else NULL",
+ "descriptive": ["the matching L1 digit diff (does k=2/3 add to our 1-bar L?)", "holdout 2021-10..2026-07 diffs on the production frame (survivorship-biased)", "price bands for SUPPORTED cells"],
+ "consequence": "results go to the user; a SUPPORTED cell goes to a forward seal before any Brain use",
+ "stop_rules": ["sealed before any outcome", "no other digits, k, windows or thresholds", "read once"]
+}
