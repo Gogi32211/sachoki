@@ -1,0 +1,6 @@
+[   43s] fires 5607926 unique ticker-days 2570309
+[   46s] P2_1 {'n_setups': 38, 'rho': -0.151, 'perm_p_one_sided': 0.8203, 'verdict': 'FAIL', 'tier_hist_mean': {'core': {'mean': 0.02, 'size': 27}, 'watch': {'mean': 0.088, 'size': 11}}}
+[   51s] P2_3 {'delta_per_filled': 1.286, 'bound_corr': 1.116, 'bound_95': 1.159, 'years_pos': '18/18', 'fill_rate': 0.521, 'ret_nextopen_filled': -0.412, 'ret_pullback_filled': 0.874, 'ret_nextopen_unfilled': 2.346, 'ret_nextopen_all': 0.909, 'per_fire_policy_pullback': 0.455, 'fill_bar_dist': {1: 0.236, 2: 0.273, 3: 0.216, 4: 0.158, 5: 0.117}, 'unique_ticker_day': {'n': 1324755, 'delta': 1.288}, 'verdict': 'PASS'}
+[   61s] EXTENDED {'diff': -0.043, 'bound_corr': 0.089, 'bound_95': 0.048, 'years_claimed_sign': '7/18', 'share_on': 0.0794, 'n_setups': 45, 'verdict': 'NOT_SUPPORTED'}
+[   74s] KNIFE {'diff': -0.273, 'bound_corr': 0.051, 'bound_95': -0.066, 'years_claimed_sign': '12/18', 'share_on': 0.0875, 'n_setups': 73, 'verdict': 'WEAK'}
+[   76s] done
