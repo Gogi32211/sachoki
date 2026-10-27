@@ -1,0 +1,27 @@
+{
+ "name": "PHYS_VOL7_LADDERS_V1",
+ "sealed": "2026-10-27",
+ "protocol": "Protocol v2 (book2: A2 excess vs matched opportunity set, trail_v2, purged windows, stationary block bootstrap mean 20 days, 5,000 draws, seed 20261202); ledger freeze 12b5bc255df0632a",
+ "question": "User ('ki, gaakete srulad VOL7 da fizikis kibeebi'): on 20 years, does each Superchart physics row and the VOL7 row order outcomes along its own strong ↔ weak axis?",
+ "features": "computed outcome-free on the 20-year DB (studio_analytics_hist.duckdb) with the PRODUCTION code unchanged: studio/bar_physics.compute (Pine 260814_TZ_RC / 260814_PHYS ports; inputs open/high/low/close/volume/atr_14/sig_l3/sig_l4/wvf_spike) and vol7_build.compute_ticker (Pine 260829); stored by build_features.py as small codes",
+ "population": "every eligible bar (Book2.ok) with the field defined; outcome A2 at that bar (entry next open)",
+ "ladders (contrast = top rung − bottom rung unless stated; levels as the production classes)": {
+  "V1_mr_top": "VOL7 mr: M6 − pooled M2..M4 (claimed NEGATIVE, a veto)",
+  "V2_mr_bottom": "VOL7 mr: M0 − pooled M2..M4 (claimed NEGATIVE)",
+  "V3_sigma": "VOL7 sg: σ6 − σ0 (no claimed sign)",
+  "V4_consensus": "VOL7: Σ+ (sg − mr >= 2) − MR+ (mr − sg >= 2) (no claimed sign)",
+  "P1_R": "R (Ohm): RA − RF", "P2_C": "C (Coulomb): C2 − C0", "P3_H": "H (entropy): H2 − H0", "P4_M": "M (momentum): M2 − M0",
+  "P5_E": "E (spring energy, ★ folded into its level): E2 − E0", "P6_E_release": "E★ (any star) − no star",
+  "P7_K": "K signed stretch K2D < K1D < K0 < K1U < K2U: K2U − K2D", "P8_S": "S signed resonance S3D < S2D < S2U < S3U: S3U − S3D",
+  "P9_regime": "U − D", "P10_AD": "AD-FRESH any of ★ / ★★ / ★A − none", "P11_gap": "TRUE gap G3 − no gap"
+ },
+ "k": 15,
+ "verdict (per ladder)": {
+  "SUPPORTED": "VERIFY |contrast| >= 0.5 pp in the claimed sign (V1, V2) or either sign (others) AND the block one-sided bound in that direction beyond 0 at alpha 0.05/15 for claimed ladders, 0.05/30 for unclaimed AND MINE same sign AND >= 12 of 17 years (2004-2020) with that sign AND >= 200 VERIFY days on both rungs AND >= 100 tickers AND no VERIFY year > 25 % of the summed same-sign yearly contrast",
+  "WEAK": "|contrast| >= 0.25 with the 95 % block bound beyond 0", "NULL": "otherwise"
+ },
+ "descriptive": ["mean A2 per rung (MINE / VERIFY) and Spearman over the rung order", "share of bars per rung", "for V1 the data-quality split (20-day median volume < 1,000 shares or ratio > 100x) — eligible bars already need close >= 8 and $3M ADV"],
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2020-12-31"]},
+ "consequence": "results go to the user; a SUPPORTED veto (V1 / V2) is a candidate Brain avoid-rule only by the user's decision",
+ "stop_rules": ["sealed before any outcome", "no change of rung order, contrasts or thresholds", "read once"]
+}
