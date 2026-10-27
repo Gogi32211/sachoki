@@ -813,6 +813,21 @@
   "verdicts": {}
  },
  {
+  "dir": "ll_undercut_v1",
+  "name": "LL_UNDERCUT_V1",
+  "sealed": "2026-10-27",
+  "seal": "e879d04823e17db3",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.S1.": "FAIL",
+   "tests.S2.": "FAIL",
+   "tests.S3.": "FAIL"
+  }
+ },
+ {
   "dir": "lsg_fwd_v1",
   "name": "LSG_FWD_V1",
   "sealed": "2026-10-23",
