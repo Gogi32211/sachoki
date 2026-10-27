@@ -1,0 +1,34 @@
+{
+ "name": "LL_HL_WAVE2_V1",
+ "sealed": "2026-10-27",
+ "protocol": "Protocol v2 (Book2 frame, trail_v2 logic, purged windows, stationary block bootstrap mean 20 days, 5,000 draws, seed 20261207); ledger freeze 12b5bc255df0632a",
+ "question": "User (Elliott 1-2 idea): after a confirmed 3-3 LL (wave-1 start) and a confirmed first pivot high (wave-1 top), buy EARLY inside the pullback (wave 2) on the first bar that makes a new pullback low still above the LL, with the stop under the LL — does it pay vs the same trade with the same stop distance on matched random bars, and do atlas quality (HL bar, LL bar, top bar) and the top type (HH vs LH) sort it?",
+ "data": "20-year DB studio_analytics_hist.duckdb (codes t_sig/z_sig, swing_type_3, is_pivot_high_3; one row per ticker-day) mapped onto the Book2 frame bars_hist.parquet (prices, eligibility, cells)",
+ "definitions": {
+  "code": "t_sig if set else z_sig (25 codes); left-4 key = codes of bars p-3, p-2, p-1, p within the ticker",
+  "atlas scores (fitted on MINE bars only: date <= 2012-12-31, liquid, keys with n >= 200; other keys = NaN)": {
+   "pHL(p)": "P(swing_type_3 == HL | left-4 key at p)",
+   "pLL(a)": "P(swing_type_3 == LL | left-4 key at a)",
+   "pTop(hh)": "P(is_pivot_high_3 | left-4 key at hh)"
+  },
+  "setup": "a = a bar with swing_type_3 LL; hh = the first is_pivot_high_3 bar after a, with swing_type_3 HH or LH (H1 type); setup ends at the first pivot low after hh",
+  "candidate bar p (all causal at the close of p)": "p >= hh + 3 (H1 confirmed; LL confirmed since a < hh); low[p] <= min(low[hh+1 .. p-1]) (new pullback low); low[p] > low[a]; max(high[hh+1 .. p]) < high[hh]; no pivot low after hh confirmed by p (pivot index <= p-3); liquid at p",
+  "trade": "entry open[p+1] x (1 + 15 bp); skipped if open[p+1] <= low[a]; stop level = max(low[a], entry x 0.85) i.e. under the LL, never more than 15 %; gap open below the stop exits at the open, otherwise a low below the stop exits at the stop; trail clip(12 x ATR%, 15 %, 60 %) from the peak of bars BEFORE the current one (trail_v2); 60 bars; exit cost 15 bp",
+  "eligibility": "Book2.ok at p (liquid, 61 bars of future, no bad print in the window, not a Russell recon day)",
+  "same-stop control": "for each event: every Book2-eligible bar in the same cell (date x price band x ATR% quintile) traded with the identical rule and the identical stop distance (risk = 1 - stop/entry of the event); A_s = event return - mean control return (pp)",
+  "first candidate": "the first candidate bar of each setup (one trade per setup)"
+ },
+ "tests": {
+  "H1": "first candidate of every setup: VERIFY mean A_s >= +0.5 pp",
+  "H2": "HL quality: per setup the first candidate with pHL >= upper MINE tercile vs the first candidate with pHL <= lower MINE tercile (cuts = terciles of pHL over all MINE candidate bars): VERIFY mean A_s(top) - mean A_s(bottom) >= +0.5 pp",
+  "H3": "LL quality: first candidates, pLL(a) upper vs lower MINE tercile (cuts over MINE setups): difference >= +0.5 pp",
+  "H4": "top type: first candidates after HH vs after LH: difference >= +0.5 pp",
+  "H5": "top quality: first candidates, pTop(hh) upper vs lower MINE tercile (cuts over MINE setups): difference >= +0.5 pp",
+  "k": 5,
+  "each PASS also needs": "block one-sided bound at alpha 0.05/5 > 0, MINE same sign, >= 12 of 17 years (2004-2020) > 0, >= 200 VERIFY days, >= 100 tickers, no VERIFY year > 25 % of the summed positive yearly edge; WEAK = estimate >= +0.25 with the 95 % block bound > 0; the confirmatory-ledger bound (alpha 0.05/561) is reported"
+ },
+ "descriptive": ["stop-hit %, % reaching above the wave-1 top within 60 bars of entry, R multiple (return / risk), raw return", "H1-type x price band cells", "risk buckets", "per-year A_s"],
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2020-12-31"]},
+ "consequence": "results go to the user; nothing changes in the Brain or the app",
+ "stop_rules": ["sealed before any outcome", "no change of the setup, the stop, the scores, the cuts or the exit", "read once"]
+}
