@@ -1,0 +1,5 @@
+[  127s] series 3000
+[  274s] series 6000
+[  533s] series 9000
+[  545s] series 12000
+[  554s] confidence {('hist', 'HIGH'): 7979, ('hist', 'MEDIUM'): 154, ('hist', 'NONE'): 191, ('hist', 'SPLIT'): 261, ('prod', 'HIGH'): 5455, ('prod', 'MEDIUM'): 253, ('prod', 'NONE'): 83, ('prod', 'SPLIT'): 136} intervals 14651 distinct CIKs 10032

@@ -1,0 +1,24 @@
+[    1s] series {'hist': 8585, 'prod': 5927}
+[    1s] lookups todo 43515 cached 0
+[  147s] lookups 2000
+[  196s] lookups 4000
+[  389s] lookups 6000
+[  471s] lookups 8000
+[  519s] lookups 10000
+[  599s] lookups 12000
+[  683s] lookups 14000
+[  731s] lookups 16000
+[  812s] lookups 18000
+[  924s] lookups 20000
+[  997s] lookups 22000
+[ 1254s] lookups 24000
+[ 1410s] lookups 26000
+[ 1592s] lookups 28000
+[ 1780s] lookups 30000
+[ 1881s] lookups 32000
+[ 1968s] lookups 34000
+[ 2154s] lookups 36000
+[ 2247s] lookups 38000
+[ 2364s] lookups 40000
+[ 2424s] lookups 42000
+[ 2481s] mapping confidence {('hist', 'HIGH'): 10785, ('hist', 'MEDIUM'): 119, ('hist', 'NONE'): 166, ('hist', 'SPLIT'): 368, ('prod', 'HIGH'): 8187, ('prod', 'MEDIUM'): 247, ('prod', 'NONE'): 78, ('prod', 'SPLIT'): 268}
