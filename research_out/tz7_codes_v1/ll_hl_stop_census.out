@@ -1,0 +1,10 @@
+LL → next pivot low HL (3-3), liquid, 2004-2021: 232,873 setups · 8,358 tickers
+  bars_LL_to_HL    p25 7.00 · median 10.00 · p75 14.00
+  w1_%             p25 7.48 · median 11.86 · p75 19.46
+  retrace_%        p25 44.50 · median 62.14 · p75 79.80
+  atr_%            p25 2.10 · median 2.92 · p75 4.22
+  risk_HL_%        p25 2.12 · median 3.82 · p75 6.54
+  risk_HL_atr      p25 0.78 · median 1.29 · p75 1.92
+  risk_LL_%        p25 5.26 · median 9.07 · p75 15.57
+  entry already above the wave-1 high: 21.6 %
+  risk to HL stop, share of setups: {2: 23.2, 3: 38.7, 5: 63.1, 8: 82.4}
