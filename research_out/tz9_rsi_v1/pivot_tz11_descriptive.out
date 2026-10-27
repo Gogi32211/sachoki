@@ -1,0 +1,35 @@
+swing_type_5 labels: {'': 15683171, 'LH': 615377, 'LL': 603514, 'HL': 602188, 'HH': 565264}
+
+=== LL (5-5): 327,068 liquid pivots · 2,048 possible orders · distinct seen 2048 · top-10 cover 3.5 % · top-50 14.1 %
+                         share_%  base_%  lift
+Z Z Z Z Z [Z] T T T T Z     0.38   0.044   8.6
+Z Z Z Z Z [T] T T Z T T     0.38   0.048   7.9
+Z Z Z Z Z [Z] T T T Z T     0.37   0.047   7.9
+Z Z Z Z Z [Z] T T T Z Z     0.37   0.049   7.6
+Z Z Z Z Z [Z] T T T T T     0.36   0.044   8.2
+Z Z Z Z Z [Z] T T Z T T     0.35   0.047   7.4
+Z Z Z Z Z [T] T T T T Z     0.32   0.046   7.0
+Z Z Z Z Z [Z] T T Z T Z     0.32   0.048   6.7
+T Z Z Z Z [Z] T T T T Z     0.32   0.045   7.1
+Z Z Z Z Z [T] T Z T T Z     0.32   0.051   6.3
+Z Z Z Z Z [T] T T T T T     0.31   0.045   6.9
+Z Z Z Z Z [T] T T Z T Z     0.31   0.048   6.5
+T share by position %: {'p-5': 40.0, 'p-4': 37.4, 'p-3': 34.7, 'p-2': 31.1, 'p-1': 19.7, 'p+0': 46.0, 'p+1': 73.1, 'p+2': 62.3, 'p+3': 58.4, 'p+4': 55.9, 'p+5': 52.1}
+left half incl. pivot (p-5..p), top-5: {'Z Z Z Z Z [T]': '6.0 % (base 1.6 %)', 'Z Z Z Z Z [Z]': '5.5 % (base 1.6 %)', 'T Z Z Z Z [T]': '4.5 % (base 1.6 %)', 'T Z Z Z Z [Z]': '4.3 % (base 1.6 %)', 'Z T Z Z Z [T]': '4.3 % (base 1.6 %)'}
+
+=== HH (5-5): 375,817 liquid pivots · 2,048 possible orders · distinct seen 2047 · top-10 cover 3.3 % · top-50 13.6 %
+                         share_%  base_%  lift
+T T T T T [T] Z Z Z Z T     0.37   0.048   7.7
+T T T T T [T] Z Z Z Z Z     0.34   0.047   7.2
+T T T T T [T] Z Z Z T Z     0.33   0.047   7.0
+T Z T T T [T] Z Z Z Z T     0.33   0.051   6.5
+T T T T T [T] Z Z T Z Z     0.33   0.048   6.9
+T T T T T [Z] Z Z Z Z T     0.32   0.047   6.8
+Z T T T T [T] Z Z Z Z Z     0.32   0.048   6.7
+T T T T T [Z] Z Z Z Z Z     0.32   0.048   6.7
+T T T T T [Z] Z Z T Z Z     0.31   0.049   6.3
+Z T T T T [T] Z Z Z Z T     0.31   0.047   6.6
+T Z T T T [T] Z Z Z Z Z     0.31   0.049   6.3
+T T T T T [Z] Z Z Z T Z     0.30   0.048   6.2
+T share by position %: {'p-5': 58.2, 'p-4': 59.8, 'p-3': 63.2, 'p-2': 66.5, 'p-1': 77.6, 'p+0': 53.3, 'p+1': 23.5, 'p+2': 34.1, 'p+3': 39.6, 'p+4': 42.2, 'p+5': 46.5}
+left half incl. pivot (p-5..p), top-5: {'T T T T T [Z]': '5.1 % (base 1.5 %)', 'T T T T T [T]': '4.5 % (base 1.6 %)', 'T Z T T T [Z]': '4.1 % (base 1.5 %)', 'Z T T T T [Z]': '4.1 % (base 1.5 %)', 'Z T T T T [T]': '3.8 % (base 1.5 %)'}
