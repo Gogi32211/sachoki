@@ -43,7 +43,8 @@ def _j(path, default):
 def _tail(path, n=400):
     try:
         with open(path, errors="replace") as f:
-            return f.readlines()[-n:]
+            lines = f.readlines()
+            return lines if n is None else lines[-n:]
     except Exception:
         return []
 
@@ -79,7 +80,8 @@ def health_rows(dmax: str) -> list:
     rows = []
     add = lambda check, status, detail: rows.append({"check": check, "status": status, "detail": detail})
     # nightly update
-    lines = _tail(os.path.join(LOGS, "sachoki_update.log"), 3000)
+    # whole file: one run can log >5k lines (options-vendor warnings), a fixed tail missed the START line (10-27)
+    lines = _tail(os.path.join(LOGS, "sachoki_update.log"), None)
     starts = [i for i, l in enumerate(lines) if "START full daily update" in l]
     if starts:
         block = lines[starts[-1]:]
