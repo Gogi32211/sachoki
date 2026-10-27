@@ -233,6 +233,10 @@ def run(mode: str = "auto", now: dt.datetime | None = None, write: bool = True) 
         mode = "evening" if now.hour >= 15 else "morning"
     C = _Checks()
     if mode == "morning":
+        if now.hour * 60 + now.minute < 11 * 60 + 30:
+            # before the 11:30 slot today's nightly (03:00) and brain_learn (11:00) are not due yet — judge the last
+            # slot that was (10-28 02:25 routine run showed red "did not run today" for jobs hours away)
+            today = today - dt.timedelta(days=1)
         if today.weekday() in (1, 2, 3, 4, 5):          # Tue-Sat: a nightly run follows each session
             _nightly(C, today)
             mx = _data_fresh(C, today)

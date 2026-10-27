@@ -37,3 +37,7 @@ the user's explicit yes — put the question in the notes and skip to the next i
   dry-run auto_close(apply=False), commit, note it.
 - [x] 2026-10-23 — **Paper loop timing** answered: pullback orders expire after **5** sessions (user: "modi 5 iyos").
   The code already had it (brain/pending.py EXPIRE_BARS = 5, live.py expire_bars 5); the "3 sessions" in this item was wrong.
+- [x] 2026-10-28 — **Live heartbeat red before the morning slot** (found by the routine). Evidence: the 02:25 run's
+  daily_report called heartbeat.run("morning") at 02:25, which judged today's 03:00 nightly and 11:00 brain_learn as
+  "did not run today" → Heartbeat FAIL for jobs hours away. Fix: a morning check before 11:30 judges the previous
+  day's slot. Dry run: 02:25 → yellow (only the real 10-27 DEGRADED nightly), simulated 12:00 → red as before.
