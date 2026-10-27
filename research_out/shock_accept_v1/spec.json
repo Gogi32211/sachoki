@@ -1,0 +1,28 @@
+{
+ "name": "SHOCK_ACCEPT_V1",
+ "sealed": "2026-10-27",
+ "protocol": "Protocol v2 (Book2 A2 = excess vs matched opportunity set, trail_v2, purged windows, stationary block bootstrap mean 20 days, 5,000 draws, seed 20261211); ledger freeze 12b5bc255df0632a",
+ "question": "User-pasted proposal after the bottom-identification nulls: move the target from 'is this a low?' to 'does the event carry drift?'. Does a positive daily shock that is ACCEPTED the next day drift up (long), does acceptance / prior compression add, and does a FAILED shock drift down?",
+ "data": "Book2 frame bars_hist.parquet (open, high, low, close, volume, atr_14, avg_vol_20d), 2004-2020",
+ "definitions": {
+  "shock day t": "close[t] - close[t-1] >= 1.5 x atr_14[t-1]; (close[t] - low[t]) / (high[t] - low[t]) >= 0.75; volume[t] >= 2 x avg_vol_20d[t-1]; t-1, t, t+1 in the same ticker",
+  "mid": "(high[t] + low[t]) / 2",
+  "ACC (accepted)": "close[t+1] >= mid; event bar t+1 → Book2 A2 there (entry open[t+2])",
+  "NOACC": "close[t+1] < mid; event bar t+1",
+  "FAIL (failed shock)": "close[t+1] <= low[t] + 0.25 x (high[t] - low[t]); event bar t+1",
+  "compression": "ratio = (max high[t-20 .. t-1] - min low[t-20 .. t-1]) / atr_14[t-1]; COMP = ratio <= the 20th percentile of ratio over MINE ACC events (cut frozen from MINE)",
+  "eligibility": "Book2.ok at the event bar t+1"
+ },
+ "tests": {
+  "A": "VERIFY mean A2(ACC) >= +0.5 pp",
+  "B": "VERIFY mean A2(ACC) - mean A2(NOACC) >= +0.5 pp (acceptance adds)",
+  "C": "VERIFY mean A2(ACC & COMP) - mean A2(ACC & not COMP) >= +0.5 pp (compression adds)",
+  "D": "short side: VERIFY mean A2(FAIL) <= -0.5 pp (one-sided, negative claim; evaluated on -A2 with the same rules)",
+  "k": 4,
+  "each PASS also needs": "block one-sided bound at alpha 0.05/4 on the claimed side, MINE same sign, >= 12 of 17 years (2004-2020) with the claimed sign, >= 200 VERIFY days, >= 100 tickers, no VERIFY year > 25 % of the summed yearly edge; WEAK = estimate >= 0.25 on the claimed side with the 95 % block bound on that side; confirmatory-ledger bound (alpha 0.05/560) reported"
+ },
+ "descriptive": ["shock size buckets (1.5-2, 2-3, >= 3 ATR)", "price bands", "raw return, win %, median", "per-year"],
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2020-12-31"]},
+ "consequence": "results go to the user; nothing changes in the Brain or the app",
+ "stop_rules": ["sealed before any outcome", "no change of the shock, acceptance, failure or compression thresholds", "read once"]
+}
