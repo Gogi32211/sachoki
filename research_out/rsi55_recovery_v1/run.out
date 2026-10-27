@@ -1,0 +1,7 @@
+[   21s] fires {'V': 2808917, 'M': 2420183} groups {'': 4504532, 'R2': 347742, 'FLAT': 272360, 'R1': 104466}
+[   22s] group means {'M': {'': 0.222, 'FLAT': -0.081, 'R1': 0.159, 'R2': 0.052, 'ALL': 0.193}, 'V': {'': -0.114, 'FLAT': 0.132, 'R1': -0.028, 'R2': 0.213, 'ALL': -0.079}}
+[   25s] T1 {'verify': -0.008, 'mine': 0.257, 'block_bound_family': -0.491, 'block_bound_95': -0.388, 'clears_confirmatory': False, 'years_pos_2004_2020': '10/17', 'worst_year': -1.192, 'max_verify_year_share': 0.395, 'on_days_V': 1878, 'on_tickers_V': 3861, 'n_on_V': 51892, 'n_off_V': 136801, 'setups': 36, 'verdict': 'NULL'}
+[   28s] T2 {'verify': 0.117, 'mine': 0.137, 'block_bound_family': -0.147, 'block_bound_95': -0.095, 'clears_confirmatory': False, 'years_pos_2004_2020': '8/17', 'worst_year': -0.575, 'max_verify_year_share': 0.808, 'on_days_V': 1945, 'on_tickers_V': 4392, 'n_on_V': 186325, 'n_off_V': 137348, 'setups': 44, 'verdict': 'NULL'}
+[   37s] T3 {'verify': 0.028, 'mine': -0.011, 'block_bound_family': -0.303, 'block_bound_95': -0.215, 'clears_confirmatory': False, 'years_pos_2004_2020': '10/17', 'worst_year': -1.42, 'max_verify_year_share': 0.297, 'on_days_V': 1881, 'on_tickers_V': 3880, 'n_on_V': 54778, 'n_off_V': 1640940, 'setups': 49, 'verdict': 'NULL'}
+[   38s] R1 by days ago {'1-2': {'mean': -0.133, 'size': 15682}, '3-5': {'mean': 0.014, 'size': 39115}} bands {0: -0.094, 1: 0.079, 2: -0.42}
+[   38s] done {'T1': 'NULL', 'T2': 'NULL', 'T3': 'NULL'}
