@@ -1252,6 +1252,21 @@
   "verdicts": {}
  },
  {
+  "dir": "rsi55_recovery_v1",
+  "name": "RSI55_RECOVERY_V1",
+  "sealed": "2026-10-27",
+  "seal": "973614ea90ae2af5",
+  "k": null,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.T1.": "NULL",
+   "tests.T2.": "NULL",
+   "tests.T3.": "NULL"
+  }
+ },
+ {
   "dir": "rsi_cycle_seq_v1",
   "name": "RSI_CYCLE_SEQ_V1",
   "sealed": "2026-10-25",
