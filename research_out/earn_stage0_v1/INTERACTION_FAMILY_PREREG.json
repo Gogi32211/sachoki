@@ -1,0 +1,34 @@
+{
+ "name": "EARN_STATE_INTERACTION_FAMILY_V1 (pre-registration of structure only)",
+ "registered": "2026-10-28",
+ "registered_before": "any earnings outcome (E1-E3 not sealed, not run); stage-0 data only",
+ "instrument": "STATE_ENGINE_V1 frozen (research_out/state_engine_v1/FREEZE.json); timing per STATE_TIMING.md",
+ "applies_to": "each earnings edge among E1 / E2 / E3 that reaches SUPPORTED (or WEAK) in its own sealed test; nothing is run for an edge that fails",
+ "state_times": {
+  "PRE": "causal — usable as a filter for an entry at the open after the reaction session",
+  "REACTION": "causal — usable as a filter for an entry at the open after the reaction session",
+  "POST-1": "NOT usable as a filter for that entry (it is later than the entry); only for (a) a separate later-entry strategy, (b) description, (c) a separately sealed exit / hold test"
+ },
+ "dimensions_and_contrasts (per state time)": {
+  "D1 LL-likeness": "LL_given_low = p_LL / (p_LL + p_HL): top tercile vs bottom tercile; tercile cuts frozen on MINE events of the edge",
+  "D2 stress": "HIGH vs not HIGH",
+  "D3a regime": "OVERSOLD vs NEUTRAL",
+  "D3b regime": "STRONG + OVERBOUGHT vs NEUTRAL",
+  "D4 participation": "VERY HIGH + HIGH vs NORMAL + LOW",
+  "D5 volatility": "EXPANDED vs not",
+  "D6 reclaim": "ACTIVE vs NONE",
+  "D7 trend damage": "HIGH vs LOW"
+ },
+ "family": {
+  "contrasts_per_state_time": 8,
+  "state_times_tested": ["PRE", "REACTION"],
+  "k_per_surviving_edge": 16,
+  "k_total": "16 x number of surviving earnings edges (fixed once E1-E3 verdicts are in, before any interaction is computed)",
+  "sides": "two-sided (no direction pre-registered); bound at alpha 0.05 / (2 x k_total)"
+ },
+ "estimand": "within-edge contrast: mean Book2 A2 (state on) - mean A2 (state off) among the edge's events; stationary block bootstrap over event days (mean block 20)",
+ "windows": {"MINE": "2004-01-02 .. 2012-12-31", "VERIFY": "2013-01-02 .. 2020-12-31", "HOLDOUT": "2021-10 .. 2026-07 descriptive only (survivorship universe)"},
+ "verdict": "SUPPORTED needs |delta| >= 0.5 pp, block bound beyond 0 on the observed side at the family alpha, MINE same sign, >= 12 of 17 years same sign, >= 200 event days and >= 100 tickers in each arm, no year > 25 % of the summed yearly delta; anything else exploratory",
+ "forbidden": ["fingerprint / cell mining on outcomes", "changing dimension definitions or cuts after outcomes", "using POST-1 as an entry filter", "re-testing an interaction chosen after E1-E3 results on the same VERIFY window as confirmatory"],
+ "consequence": "a SUPPORTED interaction may become a provisional sizing / veto rule only by the user's decision; UI only after that"
+}
