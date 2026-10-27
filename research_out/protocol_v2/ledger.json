@@ -937,6 +937,33 @@
   }
  },
  {
+  "dir": "phys_vol7_ladders_v1",
+  "name": "PHYS_VOL7_LADDERS_V1",
+  "sealed": "2026-10-27",
+  "seal": "b160db168c334e68",
+  "k": 15,
+  "n_verdicts": 15,
+  "pass": 0,
+  "weak": 3,
+  "verdicts": {
+   "ladders.V1_mr_top.": "NULL",
+   "ladders.V2_mr_bottom.": "NULL",
+   "ladders.V3_sigma.": "NULL",
+   "ladders.V4_consensus.": "NULL",
+   "ladders.P1_R.": "NULL",
+   "ladders.P2_C.": "NULL",
+   "ladders.P3_H.": "NULL",
+   "ladders.P4_M.": "NULL",
+   "ladders.P5_E.": "NULL",
+   "ladders.P6_E_release.": "NULL",
+   "ladders.P7_K.": "NULL",
+   "ladders.P8_S.": "WEAK",
+   "ladders.P9_regime.": "NULL",
+   "ladders.P10_AD.": "WEAK",
+   "ladders.P11_gap.": "WEAK"
+  }
+ },
+ {
   "dir": "phys_vol_tzl_v1",
   "name": "PHYS_VOL_TZL_V1",
   "sealed": "2026-10-23",
