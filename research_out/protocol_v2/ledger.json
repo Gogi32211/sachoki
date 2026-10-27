@@ -1589,6 +1589,20 @@
   "verdicts": {}
  },
  {
+  "dir": "zztt_pivot_v1",
+  "name": "ZZTT_PIVOT_V1",
+  "sealed": "2026-10-27",
+  "seal": "5dd9e8d5ef4cbb34",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.T1_V1.": "FAIL",
+   "tests.T2_V2.": "FAIL"
+  }
+ },
+ {
   "dir": "zzz_first_t_v1",
   "name": "ZZZ_FIRST_T_V1",
   "sealed": "2026-10-27",
