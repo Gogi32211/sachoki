@@ -1,0 +1,28 @@
+{
+ "name": "LL_UNDERCUT_V1",
+ "sealed": "2026-10-27",
+ "protocol": "Protocol v2 (Book2 frame, trail_v2 logic, purged windows, stationary block bootstrap mean 20 days, 5,000 draws, seed 20261208); ledger freeze 12b5bc255df0632a",
+ "question": "User ('viyidot LL-s Semdeg LL ze'), after LL_HL_WAVE2_V1 0/5 (stop under the LL hit 66 % while 79 % reach above the wave-1 top): after a confirmed 3-3 LL and a confirmed wave-1 top, buy the UNDERCUT of the LL once price closes back above it (spring), stop under the undercut low — does it pay vs the same trade with the same stop distance on matched random bars, and does it beat the early wave-2 entry?",
+ "data": "20-year DB studio_analytics_hist.duckdb (swing_type_3, is_pivot_high_3) mapped onto the Book2 frame bars_hist.parquet (prices, eligibility, cells)",
+ "definitions": {
+  "setup": "a = swing_type_3 LL bar; hh = first is_pivot_high_3 bar after a with swing_type_3 HH or LH (wave-1 top, confirmed at hh+3)",
+  "undercut bar u (causal at the close of u)": "the first bar u in [hh+3, hh+60] with low[u] < low[a], provided max(high[hh+1 .. u]) < high[hh] (wave-1 top not exceeded first)",
+  "S1 same-bar reclaim": "close[u] > low[a]; event bar u; entry open[u+1]; stop level = low[u]",
+  "S2 reclaim in 1-3 bars": "close[u] <= low[a] and the first r in u+1 .. u+3 with close[r] > low[a]; event bar r; entry open[r+1]; stop level = min(low[u .. r])",
+  "trade": "entry open[event+1] x (1 + 15 bp); skipped if that open <= the stop level; stop = max(stop level, entry x 0.85) (never more than 15 %); gap open below the stop exits at the open, otherwise a low below the stop exits at the stop; trail clip(12 x ATR%, 15 %, 60 %) from the peak of bars BEFORE the current one; 60 bars; exit cost 15 bp (identical engine to LL_HL_WAVE2_V1)",
+  "eligibility": "Book2.ok at the event bar (liquid, 61 bars of future, no bad print, not a Russell recon day)",
+  "same-stop control": "every Book2-eligible bar in the same cell (date x price band x ATR% quintile) traded with the identical rule and the identical stop distance; A_s = event return - mean control return (pp)",
+  "wave-2 comparison set (S3)": "the LL_HL_WAVE2_V1 first-candidate events (events.parquet, first == 1, its A_s)"
+ },
+ "tests": {
+  "S1": "VERIFY mean A_s of S1 >= +0.5 pp",
+  "S2": "VERIFY mean A_s of S2 >= +0.5 pp",
+  "S3": "VERIFY mean A_s(S1 + S2 pooled) - mean A_s(LL_HL_WAVE2 first candidates) >= +0.5 pp",
+  "k": 3,
+  "each PASS also needs": "block one-sided bound at alpha 0.05/3 > 0, MINE same sign, >= 12 of 17 years (2004-2020) > 0, >= 200 VERIFY days, >= 100 tickers, no VERIFY year > 25 % of the summed positive yearly edge; WEAK = estimate >= +0.25 with the 95 % block bound > 0; the confirmatory-ledger bound (alpha 0.05/559) is reported"
+ },
+ "descriptive": ["stop-hit %, % reaching above the wave-1 top within 60 bars, R multiple, raw return, win %", "HH vs LH top", "price bands", "undercut depth in ATR (<0.5, 0.5-1, >1)", "per-year A_s"],
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2020-12-31"]},
+ "consequence": "results go to the user; nothing changes in the Brain or the app",
+ "stop_rules": ["sealed before any outcome", "no change of the setup, the reclaim rule, the stop or the exit", "read once"]
+}
