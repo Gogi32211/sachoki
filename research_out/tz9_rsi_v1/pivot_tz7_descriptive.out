@@ -1,0 +1,81 @@
+bars 18069514 | swing labels: {'': 14328338, 'LH': 965015, 'LL': 956385, 'HL': 943339, 'HH': 876437}
+
+=== LL: 523,687 liquid pivots · 128 possible orders · top-10 cover 28.8 % · pivot bar T share 45.3 %
+order = bars p-3 p-2 p-1 [p] p+1 p+2 p+3
+         share_%  base_%  lift
+ZZZZTTT     3.82    0.74  5.16
+ZZZZTTZ     3.63    0.78  4.65
+ZZZZTZT     2.99    0.80  3.74
+ZZZTTTZ     2.97    0.75  3.96
+ZZZTTTT     2.92    0.74  3.95
+ZZZTTZT     2.73    0.77  3.55
+TZZZTTT     2.67    0.74  3.61
+TZZZTTZ     2.43    0.78  3.12
+ZTZZTTT     2.37    0.75  3.16
+ZZZZTZZ     2.24    0.83  2.70
+ZZZTTZZ     2.23    0.80  2.79
+ZTZZTTZ     2.18    0.78  2.79
+TZZZTZT     1.96    0.78  2.51
+ZZZTZTT     1.92    0.80  2.40
+TZZTTTT     1.85    0.74  2.50
+T share by position %: {'p-3': 36.7, 'p-2': 32.0, 'p-1': 20.2, 'p+0': 45.3, 'p+1': 72.5, 'p+2': 60.2, 'p+3': 54.2} | base T share %: 49.7
+
+=== HH: 577,052 liquid pivots · 128 possible orders · top-10 cover 29.0 % · pivot bar T share 54.0 %
+order = bars p-3 p-2 p-1 [p] p+1 p+2 p+3
+         share_%  base_%  lift
+TTTTZZZ     3.84    0.77  4.99
+TTTTZZT     3.48    0.77  4.52
+TTTZZZZ     3.21    0.79  4.06
+TTTZZZT     3.09    0.78  3.96
+ZTTTZZZ     2.86    0.80  3.58
+TZTTZZZ     2.64    0.81  3.26
+TTTTZTZ     2.60    0.77  3.38
+TTTZZTZ     2.53    0.78  3.24
+ZTTTZZT     2.53    0.77  3.29
+TZTTZZT     2.24    0.78  2.87
+ZTTZZZZ     2.19    0.82  2.67
+ZTTZZZT     2.08    0.80  2.60
+TTTZZTT     1.89    0.75  2.52
+ZTTTZTZ     1.85    0.77  2.40
+TZTZZZZ     1.82    0.79  2.30
+T share by position %: {'p-3': 61.6, 'p-2': 66.1, 'p-1': 77.7, 'p+0': 54.0, 'p+1': 24.2, 'p+2': 36.5, 'p+3': 44.4} | base T share %: 49.7
+
+=== HL: 588,830 liquid pivots · 128 possible orders · top-10 cover 22.5 % · pivot bar T share 47.9 %
+order = bars p-3 p-2 p-1 [p] p+1 p+2 p+3
+         share_%  base_%  lift
+TZZZTTT     2.73    0.74  3.69
+TZZZTTZ     2.51    0.78  3.22
+TZZTTTT     2.44    0.74  3.30
+TZZTTTZ     2.33    0.76  3.07
+ZTZZTTT     2.18    0.75  2.91
+ZZZZTTT     2.15    0.74  2.91
+TTZZTTT     2.10    0.74  2.84
+ZTZZTTZ     2.06    0.78  2.64
+ZZZZTTZ     2.02    0.78  2.59
+ZZZTTTT     2.02    0.74  2.73
+TZZTTZT     1.99    0.76  2.62
+TZZZTZT     1.96    0.78  2.51
+ZZZTTTZ     1.91    0.75  2.55
+TTZZTTZ     1.86    0.77  2.42
+ZZZTTZT     1.75    0.77  2.27
+T share by position %: {'p-3': 51.0, 'p-2': 41.0, 'p-1': 24.8, 'p+0': 47.9, 'p+1': 73.9, 'p+2': 61.1, 'p+3': 54.6} | base T share %: 49.7
+
+=== LH: 550,505 liquid pivots · 128 possible orders · top-10 cover 24.4 % · pivot bar T share 47.5 %
+order = bars p-3 p-2 p-1 [p] p+1 p+2 p+3
+         share_%  base_%  lift
+ZTTZZZZ     3.10    0.82  3.78
+ZTTZZZT     2.76    0.80  3.45
+ZTTTZZZ     2.72    0.80  3.40
+TTTZZZZ     2.41    0.79  3.05
+ZZTTZZZ     2.35    0.82  2.87
+ZTTTZZT     2.33    0.77  3.03
+ZTTZZTZ     2.27    0.79  2.87
+TZTTZZZ     2.23    0.81  2.75
+TTTZZZT     2.14    0.78  2.74
+TZTZZZZ     2.09    0.79  2.65
+ZZTZZZZ     2.05    0.84  2.44
+ZZTTZZT     1.92    0.80  2.40
+TTTTZZZ     1.91    0.77  2.48
+TZTTZZT     1.84    0.78  2.36
+TZTZZZT     1.76    0.76  2.32
+T share by position %: {'p-3': 47.3, 'p-2': 57.5, 'p-1': 73.1, 'p+0': 47.5, 'p+1': 22.7, 'p+2': 35.4, 'p+3': 43.3} | base T share %: 49.7
