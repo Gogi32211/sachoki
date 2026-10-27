@@ -1,0 +1,5 @@
+[   28s] events {'EV': 1416, 'CTRL': 1373076, 'STRICT': 489, 'PATTERN_ONLY': 18716}
+[   30s] T1 {'n_verify': 735, 'n_mine': 681, 'verify': -0.706, 'mine': 0.239, 'block_bound_family': -1.772, 'block_bound_95': -1.601, 'clears_confirmatory': False, 'years_pos_2004_2020': '8/17', 'worst_year': -4.427, 'max_verify_year_share': 0.638, 'verify_days': 409, 'verify_tickers': 673, 'verdict': 'FAIL'}
+[   35s] T2 {'n_verify': 735, 'n_mine': 681, 'verify': -0.286, 'mine': 0.234, 'block_bound_family': -1.427, 'block_bound_95': -1.242, 'clears_confirmatory': False, 'years_pos_2004_2020': '7/17', 'worst_year': -4.118, 'max_verify_year_share': 0.504, 'verify_days': 409, 'verify_tickers': 673, 'verdict': 'FAIL'}
+[   35s] descriptive {'control_same_rsi_path': {'mine': 0.004, 'verify': -0.42, 'n': 1373076}, 'strict_all9_rsi_lt40': {'mine': -0.715, 'verify': -2.015, 'n': 489}, 'pattern_only': {'mine': -0.316, 'verify': -0.105, 'n': 18716}, 'bands_verify': {'$8-21': -1.613, '$21-89': -0.5, '$89+': 0.665}}
+[   35s] done {'T1': 'FAIL', 'T2': 'FAIL'}
