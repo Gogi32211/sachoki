@@ -131,12 +131,32 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 </section>
 
 <section>
-  <h2>8 · შრეების მნიშვნელობები</h2>
+  <h2>8 · როგორ იცვლება თითოეული შრე 7 ბარზე</h2>
+  <p class="muted">შემადგენლობა: არჩეული ტიპის რამდენ %-ს აქვს ეს მნიშვნელობა თითოეულ პოზიციაზე (ფერი = ლიფტი ჩვეულებრივ ბართან). ქვემოთ გადასვლები ერთი ბარიდან მეორეზე. 8 ველი: TZ, suffix, body/wk, gap/rng, l5, volume, RSI, L.</p>
+  <div class="controls"><label for="clField">ველი<select id="clField"></select></label>
+    <label for="clFrom">გადასვლა<select id="clFrom"><option value="0">p-3 → p-2</option><option value="1">p-2 → p-1</option><option value="2" selected>p-1 → [p]</option><option value="3">[p] → p+1</option><option value="4">p+1 → p+2</option><option value="5">p+2 → p+3</option></select></label></div>
+  <div class="panel scroll"><table id="tcomp"></table></div>
+  <div class="panel scroll"><table id="ttrans"></table></div>
+</section>
+
+<section>
+  <h2>9 · მსგავსების ძებნა: 7 ბარი × 8 ველი</h2>
+  <p class="muted">აირჩიე ნებისმიერი უჯრები (დანარჩენი „*“). „მინიმუმ დამთხვევა“ = რამდენი არჩეული უჯრა უნდა ემთხვეოდეს, სრული დამთხვევა საჭირო არ არის. ძებნა მიმდინარეობს 70,000 შემთხვევით LL-ზე და 70,000 ჩვეულებრივ ბარზე, ამიტომ P(LL) შეფასებაა. შედეგი: ნაპოვნი LL-ების საერთო სურათი, ანუ ყველაზე ხშირი მნიშვნელობა თითოეულ უჯრაში, და მაგალითები.</p>
+  <div class="panel scroll"><table id="simgrid"></table></div>
+  <div class="controls"><label for="simK">მინიმუმ დამთხვევა<input id="simK" type="number" value="0" min="0" step="1" style="width:80px"></label>
+    <button id="simGo" type="button" class="seg" style="padding:6px 14px;font:600 13px var(--f-mono);background:var(--sel);color:var(--bg);border:0;border-radius:6px;cursor:pointer">ძებნა</button>
+    <button id="simClear" type="button" style="padding:6px 14px;font:600 13px var(--f-mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer">გასუფთავება</button>
+    <span class="muted" id="simStatus" style="font-size:12.5px">ნიმუში იტვირთება…</span></div>
+  <div class="panel" id="simOut"><p class="muted">აირჩიე უჯრები და დააჭირე „ძებნა“.</p></div>
+</section>
+
+<section>
+  <h2>10 · შრეების მნიშვნელობები</h2>
   <div class="panel" id="legendLayers" style="display:flex;flex-direction:column;gap:8px;font-size:13px"></div>
 </section>
 
 <section>
-  <h2>9 · რას ნიშნავს თითოეული კოდი (სანთლის გეომეტრია)</h2>
+  <h2>11 · რას ნიშნავს თითოეული კოდი (სანთლის გეომეტრია)</h2>
   <p class="muted">T = მწვანე სანთელი, Z = წითელი. კოდი კი უფრო მეტს გვეუბნება: იყო თუ არა გეპი (gap), დაიხურა თუ არა წინა დახურვაზე მაღლა, ჩავიდა თუ არა low წინა low-ზე დაბლა. ამიტომ ბევრი ლიფტი თვითონ ძირის განმარტებიდან გამომდინარეობს.</p>
   <div class="panel scroll"><table id="geo"></table></div>
 </section>
@@ -173,6 +193,7 @@ function header(){
   $("typeSeg").innerHTML=A.types.map((t,i)=>`<button id="ty${t}" aria-pressed="${i===type}" data-i="${i}">${t}</button>`).join("");
   $("typeSeg").onclick=e=>{const b=e.target.closest("button"); if(!b)return; type=+b.dataset.i; try{localStorage.setItem("tz7type",type)}catch(_){} renderAll()};
   $("files").innerHTML=["research_out/tz7_codes_v1/data/pivots_7bar.parquet  (+ .csv.gz, 180 MB): ყველა ძირი და მწვერვალი, 4.8 მლნ სტრიქონი, 7 კოდით",
+    "research_out/tz7_codes_v1/data/pivots_7x8.parquet (+ .csv.gz): ყველა ძირი და მწვერვალი (2.78 მლნ), 7 ბარი × 8 ველი ტექსტად, ticker / თარიღით",
     "research_out/tz7_codes_v1/data/catalog_seq7.parquet: სრული კატალოგი, 7.85 მლნ სხვადასხვა რიგი, ითვლება n_all / n_LL / n_HL / n_HH / n_LH, ასევე ეპოქების მიხედვით",
     "research_out/tz7_codes_v1/data/catalog_seq7_n20.csv.gz: რიგები, რომლებიც ≥20-ჯერ გვხვდება",
     "research_out/tz7_codes_v1/data/B_left4_codes.csv.gz · C_core3_codes.csv · A_position_code_lift.csv · E_order_top_variants.csv · code_geometry.csv"].map(s=>`<div>${s}</div>`).join("");
@@ -221,6 +242,47 @@ function groupLookup(id, rows, dims, pivDim, defaults){
   return draw;
 }
 let drawF, drawP, drawS;
+// ── 8 · layer change across the seven bars ──
+function renderChange(){
+  const f=$("clField").value, FL=A.full_layers[f], t=type, comp=FL.comp[t], base=FL.base, cats=FL.cats, K=cats.length;
+  const order=[...Array(K).keys()].sort((a,b)=>comp.reduce((s,c)=>s+c[b],0)-comp.reduce((s,c)=>s+c[a],0)).slice(0,14);
+  let h=`<thead><tr><th class="l">${f}</th>${POS.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`;
+  for(const c of order){h+=`<tr><td class="l mono">${cats[c]}</td>`+POS.map((p,j)=>{const s=comp[j][c], b=base[j][c], l=b>0?s/b:NaN;
+    return `<td class="cell mono" style="background:${heatBg(l)}" data-tip="${cats[c]} @ ${p} · ${A.types[t]}-ში ${fmt(s*100,2)} % · ბაზა ${fmt(b*100,2)} % · ×${fmt(l,2)}">${fmt(s*100,1)}</td>`}).join("")+"</tr>"}
+  $("tcomp").innerHTML=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">${A.types[t]}-ების წილი % თითოეულ პოზიციაზე (ყველაზე ხშირი ${order.length}; ფერი = ლიფტი)</caption>`+h+"</tbody>";
+  const j=+$("clFrom").value, tr=FL.trans[t][j], NT=A.full_meta.n_type[A.types[t]], NB=A.full_meta.n_base;
+  const rows=tr.map(([a,b,nt,nb])=>({a,b,nt,nb,sh:nt/NT,bs:nb/NB})).sort((x,y)=>y.sh-x.sh).slice(0,20);
+  const lab=["p-3","p-2","p-1","[p]","p+1","p+2","p+3"];
+  let g=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">გადასვლა ${lab[j]} → ${lab[j+1]}: ყველაზე ხშირი 20</caption><thead><tr><th class="l">${lab[j]}</th><th class="l">${lab[j+1]}</th><th>წილი ${A.types[t]}-ებში %</th><th>ბაზა %</th><th>ლიფტი</th><th>P(${A.types[t]}) %</th></tr></thead><tbody>`;
+  for(const r of rows){const l=r.bs>0?r.sh/r.bs:NaN; g+=`<tr><td class="l mono">${cats[r.a]}</td><td class="l mono">${cats[r.b]}</td><td class="mono">${fmt(r.sh*100,2)}</td><td class="mono">${fmt(r.bs*100,2)}</td><td class="mono" style="background:${heatBg(l)}">×${fmt(l,2)}</td><td class="mono">${r.nb?fmt(r.nt/r.nb*100,1):"–"}</td></tr>`}
+  $("ttrans").innerHTML=g+"</tbody>";
+}
+// ── 9 · similarity search ──
+let SB=null; const SF=()=>A.sample_meta.fields;
+function buildSimGrid(){
+  const F=SF(); let h=`<thead><tr><th class="l">ველი</th>${POS.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`;
+  F.forEach((f,fi)=>{h+=`<tr><td class="l mono">${f}</td>`+POS.map((p,j)=>`<td><select id="sg_${j}_${fi}" aria-label="${f} ${p}" style="width:84px"><option value="">*</option>${A.full_layers[f].cats.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}</select></td>`).join("")+"</tr>"});
+  $("simgrid").innerHTML=h+"</tbody>";
+}
+function simRun(){
+  if(!SB){$("simStatus").textContent="ნიმუში ჯერ არ ჩატვირთულა";return}
+  const F=SF(), NF=F.length, M=A.sample_meta, sel=[];
+  for(let j=0;j<7;j++)for(let fi=0;fi<NF;fi++){const v=$(`sg_${j}_${fi}`).value; if(v!=="")sel.push([j*NF+fi,+v])}
+  let k=+$("simK").value; if(!(k>0)||k>sel.length)k=sel.length; $("simK").value=k;
+  const RB=M.row_bytes, N=M.n_ll+M.n_base, hit=[]; let nL=0,nB=0;
+  for(let r=0;r<N;r++){let c=0; const o=r*RB; for(const [q,v] of sel){if(SB[o+q]===v)c++} if(c>=k){if(r<M.n_ll){nL++;hit.push(r)}else nB++}}
+  const pL=nL/M.n_ll, pB=nB/M.n_base, estLL=pL*M.ll_total, estB=pB*M.base_total;
+  let h=`<p class="mono" style="margin-bottom:8px">არჩეული უჯრები ${sel.length}, მინიმუმ ${k} დამთხვევა · LL ნიმუშიდან ${intf(nL)} (${fmt(pL*100,2)} %) · ჩვეულებრივიდან ${intf(nB)} (${fmt(pB*100,2)} %) · ლიფტი ×${pB>0?fmt(pL/pB,2):"–"} · P(LL) ≈ ${estB>0?fmt(Math.min(100,estLL/estB*100),1):"–"} %</p>`;
+  if(!nL){$("simOut").innerHTML=h;return}
+  h+=`<div class="scroll"><table><caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">ნაპოვნი LL-ების საერთო სურათი: ყველაზე ხშირი მნიშვნელობა და მისი წილი თითოეულ უჯრაში</caption><thead><tr><th class="l">ველი</th>${POS.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`;
+  F.forEach((f,fi)=>{const cats=A.full_layers[f].cats; h+=`<tr><td class="l mono">${f}</td>`;
+    for(let j=0;j<7;j++){const cnt=new Uint32Array(256); for(const r of hit)cnt[SB[r*RB+j*NF+fi]]++; let best=0; for(let v=1;v<256;v++)if(cnt[v]>cnt[best])best=v;
+      const sh=cnt[best]/hit.length, isSel=sel.some(([q])=>q===j*NF+fi); h+=`<td class="mono" style="background:color-mix(in oklab, var(--hi) ${Math.round(sh*70)}%, var(--surface));${isSel?"outline:2px solid var(--sel);outline-offset:-2px":""}">${best<255?cats[best]:"·"}<small style="display:block;color:var(--muted);font-size:10.5px">${fmt(sh*100,0)} %</small></td>`}
+    h+="</tr>"});
+  h+=`</tbody></table></div><p class="muted" style="margin-top:8px">მაგალითები (პირველი 24): ${hit.slice(0,24).map(r=>`<span class="mono">${M.ll_ticker[r]} ${M.ll_date[r]}</span>`).join(" · ")}</p>`;
+  $("simOut").innerHTML=h;
+}
+
 function renderLegend(){
   const items=[["suffix (full_suffix)","პირველი ასო: <b>E</b> = დახურვამ წინა ბარის high/low გაარღვია, <b>N</b> = არა. მეორე: ფითილი წინა ბართან. <b>U</b> = high წინა high-ზე მაღლა, <b>D</b> = low წინა low-ზე დაბლა, <b>B</b> = ორივე. მესამე: პენეტრაცია. <b>P</b> = high შევიდა წინა სხეულის ზედა ნაწილში, <b>R</b> = low შევიდა წინა სხეულის ქვედა ნაწილში, <b>H</b> = ორივე."],
     ["body/wk","სხეული წინა სხეულთან. <b>X</b> ≥ 1.5×, <b>S</b> შუაში, <b>M</b> ≤ 0.5×. ფითილი: <b>J</b> = doji (სხეული ≤20 % დიაპაზონის), <b>TB</b> = ზედა ფითილი ≥50 %, <b>BB</b> = ქვედა ფითილი ≥50 %, <b>F</b> = ორივე ფითილი <30 %."],
@@ -288,7 +350,7 @@ function renderGeo(){
 function renderAll(){
   A.types.forEach((t,i)=>$("ty"+t).setAttribute("aria-pressed",i===type));
   $("typeNote").textContent=["LL = ძირი წინა ძირზე დაბლა","HL = ძირი წინა ძირზე მაღლა","HH = მწვერვალი წინაზე მაღლა","LH = მწვერვალი წინაზე დაბლა"][type];
-  renderHeat(); selOrder=null; renderGrid(); draw4(); draw3(); drawF(); drawP(); drawS();
+  renderHeat(); selOrder=null; renderGrid(); draw4(); draw3(); drawF(); drawP(); drawS(); renderChange();
 }
 fetch("atlas.json").then(r=>r.json()).then(j=>{A=j; NC=A.codes.length;
   try{const s=localStorage.getItem("tz7type"); if(s!==null&&+s>=0&&+s<4)type=+s}catch(_){}
@@ -301,6 +363,9 @@ fetch("atlas.json").then(r=>r.json()).then(j=>{A=j; NC=A.codes.length;
     drawS=groupLookup("s",A.seq3[L][sd],labs.map(x=>({label:x,layer:L})),-1,["split","split","split"]); drawS()};
   $("slayer").onchange=buildSeq; $("sside").onchange=buildSeq; buildSeq();
   $("pfcov").textContent=A.pfull_cover_pct; $("pacov").textContent=A.pair_cover_pct;
+  $("clField").innerHTML=Object.keys(A.full_layers).map(f=>`<option value="${f}">${f}</option>`).join(""); $("clField").onchange=renderChange; $("clFrom").onchange=renderChange; bindTip($("tcomp"),0);
+  buildSimGrid(); $("simGo").onclick=simRun; $("simClear").onclick=()=>{document.querySelectorAll('[id^="sg_"]').forEach(e=>e.value=""); $("simK").value=0};
   renderGeo(); renderLegend(); renderAll();
+  fetch("sample.txt").then(r=>r.text()).then(t=>{const b=atob(t.trim()); SB=new Uint8Array(b.length); for(let i=0;i<b.length;i++)SB[i]=b.charCodeAt(i); $("simStatus").textContent=`ნიმუში მზადაა (${intf(A.sample_meta.n_ll)} LL + ${intf(A.sample_meta.n_base)} ჩვეულებრივი)`}).catch(e=>{$("simStatus").textContent="ნიმუში ვერ ჩაიტვირთა: "+e});
 }).catch(e=>{document.querySelector(".wrap").insertAdjacentHTML("beforeend",`<p style="color:var(--z)">მონაცემები ვერ ჩაიტვირთა: ${e}</p>`)});
 </script>
