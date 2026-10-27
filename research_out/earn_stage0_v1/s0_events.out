@@ -1,0 +1,8 @@
+[    0s] mapped CIKs 10032
+[    6s] CIKs read 2000 filings 496049
+[    9s] CIKs read 4000 filings 1007797
+[   11s] CIKs read 6000 filings 1366510
+[   12s] CIKs read 8000 filings 1593818
+[   12s] CIKs read 10000 filings 1682708
+[   13s] 8-K/6-K filings 1682792 {'8-K': 1229379, '6-K': 411153, '8-K/A': 37011, '6-K/A': 5249}
+[   18s] events attached 313792 primary 304462 series with events 8620

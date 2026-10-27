@@ -10,7 +10,7 @@ import numpy as np, pandas as pd, requests
 H = os.path.dirname(os.path.abspath(__file__)); OUT = f"{H}/data"; RAW = f"{OUT}/release_raw.parquet"
 UA = {"User-Agent": "sachoki-desktop research demetrashviligoga@gmail.com", "Accept-Encoding": "gzip, deflate"}
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
-RATE = 7.0; _lock = threading.Lock(); _next = [time.time()]
+RATE = 8.0; _lock = threading.Lock(); _next = [time.time()]
 
 
 def throttle():
@@ -37,7 +37,8 @@ def get(url):
 
 MON = r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?"
 DATE = rf"{MON}\s+(\d{{1,2}})\s*,?\s*(\d{{4}})"
-P1 = re.compile(rf"\bOn\s+{DATE}\s*,?[^.]{{0,250}}?\b(issu|releas|announc|report|publish|disseminat|distribut)", re.I)
+P1 = re.compile(rf"\bOn\s+{DATE}\s*,?.{{0,250}}?\b(issu|releas|announc|report|publish|disseminat|distribut)", re.I)
+P1b = re.compile(rf"\b(?:issued|released|announced|dated|disseminated|reported)\s+(?:on\s+)?{DATE}", re.I)
 P2 = re.compile(rf"press\s+release\s+(?:dated|issued(?:\s+on)?|of)\s+{DATE}", re.I)
 P3 = re.compile(DATE, re.I)
 AMC = re.compile(r"after\s+(?:the\s+)?(?:market|markets|stock\s+market|nasdaq|nyse)?\s*clos|after\s+(?:the\s+)?close\s+of\s+(?:the\s+)?(?:market|trading)|after\s+market\s+hours|after\s+the\s+bell", re.I)
@@ -67,7 +68,7 @@ def parse(acc_date, body, ex):
     out = {"release_date": None, "date_source": None, "time_cue": None, "cue_source": None}
     lo = (pd.Timestamp(acc_date) - pd.Timedelta(days=45)).strftime("%Y-%m-%d"); ok = lambda d: d is not None and lo <= d <= acc_date
     it = item_text(body) if body else ""
-    for pat, src, off in ((P1, "item_on_date", 0), (P2, "press_release_dated", 0)):
+    for pat, src, off in ((P1, "item_on_date", 0), (P1b, "item_verb_date", 0), (P2, "press_release_dated", 0)):
         for m in pat.finditer(it):
             d = dt(m, off)
             if ok(d): out.update(release_date=d, date_source=src); break
@@ -122,7 +123,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1: todo = todo.sample(int(sys.argv[1]), random_state=1)          # pilot
     log("filings to fetch", len(todo), "done", len(done))
     rows = []; jobs = list(todo[["cik", "accessionNumber", "primaryDocument", "acc_date"]].itertuples(index=False, name=None))
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(8) as ex:
         for i, r in enumerate(ex.map(fetch, jobs)):
             rows.append(r)
             if (i + 1) % 1000 == 0 or i + 1 == len(jobs):
