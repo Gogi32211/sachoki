@@ -144,6 +144,14 @@ def health_rows(dmax: str) -> list:
     add("Data freshness", "OK" if not stale else "WARN", f"DB last session {dmax}" + (" · behind: " + ", ".join(stale) if stale else " · all live stores current"))
     # 🫀 heartbeat (brain/heartbeat.py, launchd 11:30 / 19:45)
     hb = _j(os.path.join(OUT, "heartbeat.json"), {})
+    try:
+        # the stored result is a snapshot (11:30 / 19:45); show the nightly + data checks as they are NOW
+        from brain.heartbeat import run as _hb
+        live = _hb("morning", write=False)
+        if hb.get("at", "")[:10] != dt.date.today().isoformat() or hb.get("mode") == "morning":
+            hb = dict(live, at=live["at"], mode="live")
+    except Exception:
+        pass
     if hb:
         lvl = {"green": "OK", "yellow": "WARN", "red": "FAIL"}.get(hb.get("status"), "WARN")
         add("Heartbeat", lvl, f"{hb.get('at', '?')[:16]} {hb.get('mode', '')}: " +

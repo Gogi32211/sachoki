@@ -40,6 +40,11 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
    - FULL never touches STRICT (book.json / pending.json) and STRICT never sees the dossier.
 3. **One backlog item** from `backend/brain/ROUTINE_BACKLOG.md` (top open item), only when health is not FAIL.
    Work it to a verifiable result, mark it done there with the date and what changed, commit.
+   **Backlog empty → find the work yourself, do not ask** (user 2026-10-27: "I need it automatically"). Pick the
+   most useful Brain-scope problem you can see — a WARN/FAIL whose cause is in Brain code, a check that reported
+   wrong, a crash or timeout in the brain logs, a fills/execution_audit mismatch, a stale Brain file — write it
+   into the backlog as an item (what, evidence, done-when), work it, mark it done. If nothing is broken, write
+   "no Brain work found" in the notes; that is a valid result.
 4. **Notes**: write `reports/brain_daily/notes_today.json` — a JSON array of
    `{"date": "<today>", "kind": "<health|fix|backlog|observation>", "text": "<one sentence, Georgian>"}`
    for everything you checked, fixed or found. Then re-run step 1 so the notes are in notes.json.
@@ -53,8 +58,12 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
      goes into the notes, do not loop on it.
    - delete the previous day's superseded blobs of those 8 files (Artifact `delete`, `url` + `path` = old asset id)
      only after the new ones are referenced.
-6. **Reply** (the run's summary, Georgian): status, equity, what was fixed, which backlog item, anything the user must
-   decide. Keep it under 15 lines.
+6. **Reply** (the run's summary, Georgian): status, equity, what was fixed, which backlog item. Keep it under
+   15 lines. **No questions by default.** Ask only when a Hard limit below requires the user's yes (exit or sizing
+   policy, promoting or retiring an edge, anything outside the Brain). Write those as one-line proposals in the notes.
+   Never ask "what next?" — step 3 decides that.
+   If the run fires before the 17:30 paper loop (a catch-up or "Run now"), skip 2½. Say so in one line; the 18:15 run
+   does it.
 
 ## 📏 Exit and sizing policy (since 2026-10-26, `brain/policy.py`, user "ki, gamosvla da zomebi gaakete STRICT-shi")
 

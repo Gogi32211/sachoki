@@ -88,6 +88,14 @@ class _Checks:
         self.rows.append({"check": name, "level": level, "msg": msg})
 
 
+def _update_running() -> bool:
+    import subprocess
+    try:
+        return subprocess.run(["pgrep", "-f", "update_all.sh"], capture_output=True).returncode == 0
+    except Exception:
+        return False
+
+
 # ── morning ───────────────────────────────────────────────────────────────────────────────────────────────────
 def _nightly(C: _Checks, today: dt.date):
     txt = _tail(os.path.join(LOGS, "sachoki_update.log"))
@@ -95,7 +103,10 @@ def _nightly(C: _Checks, today: dt.date):
     if not m:
         C.add("nightly", "red", "no 'DONE — STATUS' line in sachoki_update.log"); return
     d, st = m[-1].group(1), m[-1].group(2)
-    if d != today.isoformat():
+    if d != today.isoformat() and _update_running():
+        # a long nightly (10-27: 03:00 → 13:20) is still working at 11:30 — late, not dead
+        C.add("nightly", "yellow", f"nightly update still running (last DONE {d}, {st}); re-checked at 19:45")
+    elif d != today.isoformat():
         C.add("nightly", "red", f"nightly update did not finish today (last DONE {d}, {st})")
     elif st == "PASS":
         C.add("nightly", "green", f"nightly PASS {d}")
@@ -230,6 +241,8 @@ def run(mode: str = "auto", now: dt.datetime | None = None, write: bool = True) 
         else:
             C.add("schedule", "green", "no nightly expected today")
     else:
+        if today.weekday() in (1, 2, 3, 4):              # re-check a nightly that was late or failed at 11:30
+            _nightly(C, today)
         if is_session(today):
             _paper_loop(C, today)
             _fills(C, today)
