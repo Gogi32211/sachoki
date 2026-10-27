@@ -785,6 +785,20 @@
   }
  },
  {
+  "dir": "ll_depth_v1",
+  "name": "LL_DEPTH_V1",
+  "sealed": "2026-10-27",
+  "seal": "5edd2706628a8ffb",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.T1.": "FAIL",
+   "tests.T2.": "NULL (no MINE threshold reaches +0.5)"
+  }
+ },
+ {
   "dir": "ll_hl_wave2_v1",
   "name": "LL_HL_WAVE2_V1",
   "sealed": "2026-10-27",
