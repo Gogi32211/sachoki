@@ -1,0 +1,25 @@
+{
+ "name": "ZZZ_FIRST_T_V1",
+ "sealed": "2026-10-27",
+ "protocol": "Protocol v2 (book2 A2, trail_v2, purged windows, stationary block bootstrap mean 20 days, 5,000 draws, seed 20261205); ledger freeze 12b5bc255df0632a",
+ "question": "User ('exla gaakete es testi'): after a run of Z bars, the FIRST T bar is known at its close (no pivot lookahead). How often does that mark a real 3-3 pivot low, and does entering after it pay?",
+ "definitions": {
+  "direction": "T if t_sig else Z if z_sig (20-year DB, one row per ticker-day, lags within the ticker)",
+  "E3": "bar e is T AND bars e-3, e-2, e-1 are Z (a run of >= 3 Z ends with the first T)",
+  "E5": "bar e is T AND bars e-5 .. e-1 are Z (run of >= 5 Z)",
+  "other_T": "bar e is T AND NOT (bars e-3 .. e-1 all Z)",
+  "entry": "outcome A2 at bar e (entry open[e+1]); every qualifying bar is an event (the run ends there, so one per run by construction)"
+ },
+ "tests": {
+  "T1": "VERIFY mean A2 of E3 >= +0.5 pp",
+  "T2": "VERIFY mean A2 of E5 >= +0.5 pp",
+  "T3": "VERIFY mean A2(E3) − mean A2(other_T) >= +0.5 pp",
+  "k": 3,
+  "each PASS also needs": "block one-sided bound at alpha 0.05/3 > 0, MINE same sign, >= 12 of 17 years (2004-2020) > 0, >= 200 VERIFY days, >= 100 tickers, no VERIFY year > 25 % of the summed positive yearly edge; WEAK = half the threshold with the 95 % block bound > 0"
+ },
+ "identification (descriptive, uses the pivot only AFTER its confirmation)": "share of E3 / E5 events where one of bars e-3 .. e-1 is a 3-3 pivot low (is_pivot_low_3), split LL / HL, vs the share of all bars that are pivot lows; the A2 of events that later proved a pivot vs those that did not is HINDSIGHT and reported only as such",
+ "descriptive": ["RSI14 band at e (<30, 30-40, 40-50, >=50)", "price bands", "per-year means"],
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2020-12-31"]},
+ "consequence": "results go to the user; nothing changes in the Brain or the app",
+ "stop_rules": ["sealed before any outcome", "no change of 3 / 5, the definitions or thresholds", "read once"]
+}
