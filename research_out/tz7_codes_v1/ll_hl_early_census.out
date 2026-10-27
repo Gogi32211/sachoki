@@ -1,0 +1,20 @@
+<stdin>:40: RuntimeWarning: divide by zero encountered in scalar divide
+<stdin>:52: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+<stdin>:52: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+candidate bars 629,325 in 289,313 LL→pullback setups (2004-2021, liquid) · per setup median 2
+  base: candidate bar turns out to be THE wave-2 low (and it is an HL): 30.1 %
+  risk to LL stop: median 5.5 % · 1.70 ATR · p25 2.8 % · p75 10.3 %
+
+MINE: atlas P(HL|left-4) terciles (cut points from MINE [0.07  0.106])
+          bars  share_%  P(is wave-2 HL) %  risk_LL median %
+tert                                                       
+low   62920.0     33.4               25.1               5.2
+mid   62667.0     33.3               25.5               5.3
+high  62763.0     33.3               34.7               6.2
+
+VERIFY: atlas P(HL|left-4) terciles (cut points from MINE [0.07  0.106])
+          bars  share_%  P(is wave-2 HL) %  risk_LL median %
+tert                                                       
+low   73373.0     35.2               28.4               5.3
+mid   68569.0     32.9               26.1               5.1
+high  66661.0     32.0               33.7               5.9
