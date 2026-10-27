@@ -785,6 +785,23 @@
   }
  },
  {
+  "dir": "ll_hl_wave2_v1",
+  "name": "LL_HL_WAVE2_V1",
+  "sealed": "2026-10-27",
+  "seal": "f727978f5b146c6e",
+  "k": 5,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.": "FAIL",
+   "tests.H2.": "FAIL",
+   "tests.H3.": "FAIL",
+   "tests.H4.": "FAIL",
+   "tests.H5.": "WEAK"
+  }
+ },
+ {
   "dir": "ll_rs_fwd_v1",
   "name": "LL_RS_FWD_V1",
   "sealed": "2026-10-22",

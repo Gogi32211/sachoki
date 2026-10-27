@@ -1,0 +1,48 @@
+[   14s] bars 18,069,514 · atlas keys fitted on MINE 6,807
+[   16s] candidates 549,428 · setups 257,087
+[   32s] price agreement Book vs DB at the LL bar 86.644 %
+[   33s] eligible candidates {'M': 244927, 'V': 227742} first candidates {'M': 113936, 'V': 107696}
+[   36s] events simulated
+[   50s] same-stop controls done
+[   53s] H1 first candidate {'n_verify': 107696, 'n_verify_lo': None, 'verify': -0.017, 'mine': 0.158, 'block_bound_family': -0.149, 'block_bound_95': -0.107, 'clears_confirmatory': False, 'years_pos_2004_2020': '11/17', 'worst_year': -0.279, 'max_verify_year_share': 0.48, 'verify_days': 1939, 'verify_tickers': 5075, 'verdict': 'FAIL'}
+[   54s] H2 HL quality top-bottom {'n_verify': 40045, 'n_verify_lo': 36232, 'verify': -0.294, 'mine': 0.042, 'block_bound_family': -0.886, 'block_bound_95': -0.691, 'clears_confirmatory': False, 'years_pos_2004_2020': '8/17', 'worst_year': -2.471, 'max_verify_year_share': 0.718, 'verify_days': 1886, 'verify_tickers': 4566, 'verdict': 'FAIL'}
+[   55s] H3 LL quality top-bottom {'n_verify': 22205, 'n_verify_lo': 26662, 'verify': 0.088, 'mine': 0.003, 'block_bound_family': -0.257, 'block_bound_95': -0.159, 'clears_confirmatory': False, 'years_pos_2004_2020': '9/17', 'worst_year': -1.349, 'max_verify_year_share': 0.402, 'verify_days': 1855, 'verify_tickers': 4270, 'verdict': 'FAIL'}
+[   57s] H4 HH - LH {'n_verify': 49756, 'n_verify_lo': 57940, 'verify': 0.046, 'mine': -0.181, 'block_bound_family': -0.233, 'block_bound_95': -0.15, 'clears_confirmatory': False, 'years_pos_2004_2020': '6/17', 'worst_year': -1.01, 'max_verify_year_share': 0.41, 'verify_days': 1929, 'verify_tickers': 4713, 'verdict': 'FAIL'}
+[   58s] H5 top quality strong-weak {'n_verify': 26249, 'n_verify_lo': 25917, 'verify': 0.275, 'mine': -0.223, 'block_bound_family': -0.077, 'block_bound_95': 0.025, 'clears_confirmatory': False, 'years_pos_2004_2020': '10/17', 'worst_year': -1.22, 'max_verify_year_share': 0.378, 'verify_days': 1834, 'verify_tickers': 4250, 'verdict': 'WEAK'}
+
+── descriptive MINE
+                        n    A_s  ret_mean  ret_median  ctrl_mean  stop_hit_%  broke_w1_top_60b_%  R_mean  risk_median_%  win_%
+first_candidate  113936.0  0.158     0.074      -3.151     -0.085        67.5                77.2   0.035           5.75   28.3
+HL_top            44895.0  0.153     0.033      -3.365     -0.120        66.9                75.8   0.056           6.05   28.9
+HL_bottom         37244.0  0.112    -0.038      -3.081     -0.150        69.9                70.7   0.031           5.35   26.4
+H1_HH             52213.0  0.060     0.165      -3.459      0.105        59.5                75.2   0.030           7.70   34.2
+H1_LH             61723.0  0.241    -0.003      -3.000     -0.245        74.4                78.8   0.039           4.45   23.3
+HH_$8-21          17044.0  0.125     0.955      -3.653      0.830        59.6                74.5   0.115           8.63   34.8
+HH_$21-89         31263.0  0.008    -0.077      -3.277     -0.085        58.9                76.2   0.001           7.19   34.4
+HH_$89+            3906.0  0.200    -1.342      -4.491     -1.542        63.5                70.2  -0.112           8.23   30.3
+LH_$8-21          22380.0  0.357     0.483      -3.366      0.125        73.5                78.5   0.157           5.11   24.1
+LH_$21-89         34794.0  0.157    -0.184      -2.770     -0.340        74.4                79.6  -0.011           4.06   23.2
+LH_$89+            4549.0  0.317    -1.017      -3.330     -1.334        78.1                74.5  -0.156           4.57   19.9
+risk_<3%          26803.0  0.223     0.138      -1.851     -0.085        86.1                76.3   0.051           1.90   13.5
+risk_3-5%         22935.0  0.173     0.286      -3.796      0.113        74.5                78.0   0.073           3.95   24.2
+risk_5-8%         24887.0  0.330     0.507      -5.734      0.177        64.1                78.1   0.079           6.34   32.4
+risk_8-15%        39311.0 -0.003    -0.368      -8.653     -0.365        53.0                76.7  -0.026          12.27   38.2
+
+── descriptive VERIFY
+                        n    A_s  ret_mean  ret_median  ctrl_mean  stop_hit_%  broke_w1_top_60b_%  R_mean  risk_median_%  win_%
+first_candidate  107696.0 -0.017     0.615      -2.816      0.632        66.4                78.7   0.055           5.24   29.3
+HL_top            40045.0 -0.016     0.501      -2.989      0.517        66.1                76.7   0.042           5.53   29.7
+HL_bottom         36232.0  0.278     0.809      -2.819      0.531        67.9                73.1   0.066           5.12   28.2
+H1_HH             49756.0  0.008     0.403      -3.093      0.395        58.7                76.4   0.043           6.99   34.7
+H1_LH             57940.0 -0.038     0.798      -2.694      0.836        73.1                80.6   0.064           4.07   24.7
+HH_$8-21          12414.0  0.028     0.737      -3.462      0.708        60.5                74.8   0.060           7.87   33.4
+HH_$21-89         29856.0  0.005     0.426      -2.915      0.421        57.7                77.3   0.051           6.80   35.5
+HH_$89+            7486.0 -0.012    -0.241      -3.205     -0.229        59.6                75.7  -0.013           6.61   33.8
+LH_$8-21          16148.0 -0.143     1.264      -2.972      1.407        73.0                79.6   0.110           4.64   24.6
+LH_$21-89         33591.0  0.022     0.719      -2.592      0.697        73.0                81.1   0.068           3.87   24.9
+LH_$89+            8201.0 -0.078     0.201      -2.641      0.279        73.6                80.5  -0.037           3.94   24.3
+risk_<3%          28473.0  0.155     0.077      -1.824     -0.079        85.0                77.0  -0.020           1.90   14.5
+risk_3-5%         22985.0  0.070     0.223      -3.771      0.153        73.3                79.2   0.055           3.94   25.2
+risk_5-8%         22982.0  0.030     0.415      -5.684      0.385        63.1                79.9   0.068           6.28   33.0
+risk_8-15%        33256.0 -0.256     1.486      -7.162      1.742        48.1                78.9   0.109          12.24   42.4
+[   59s] done {'H1': 'FAIL', 'H2': 'FAIL', 'H3': 'FAIL', 'H4': 'FAIL', 'H5': 'WEAK'}
