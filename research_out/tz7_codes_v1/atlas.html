@@ -106,8 +106,10 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 </section>
 
 <section>
-  <h2>5 · [p] ბარის სრული აღწერა: TZ · suffix · body/wk · l5 · volume</h2>
+  <h2>5 · სრული აღწერა ნებისმიერ პოზიციაზე: TZ · suffix · body/wk · l5 · volume</h2>
   <p class="muted">თითოეულ ველზე: კონკრეტული მნიშვნელობა, „ცალ-ცალკე“ (ცხრილში ცალკე სტრიქონებად) ან „გაერთიანება“ (არ ითვალისწინებს). [p] ბარის ყველა ველი ცნობილია მისი დახურვისას. ცხრილი აგებულია უჯრებით, რომლებიც ≥20-ჯერ გვხვდება (<span id="pfcov"></span> % ბარისა).</p>
+  <div class="controls"><label for="fpos">პოზიცია<select id="fpos"><option value="-3">p-3</option><option value="-2">p-2</option><option value="-1">p-1</option><option value="0" selected>[p]</option><option value="1">p+1</option><option value="2">p+2</option><option value="3">p+3</option></select></label></div>
+  <p class="muted" style="font-size:12.5px">P(ტიპი) ყოველთვის ცენტრალურ ბარს, [p]-ს, ეხება. „წილი“ = არჩეული ტიპის რამდენ %-ს აქვს ეს აღწერა ამ პოზიციაზე, „ლიფტი“ = წილი ÷ ჩვეულებრივი სიხშირე. [p]-ზე უჯრები ≥20-ჯერ, სხვა პოზიციებზე ≥50-ჯერ (~93.5 % ბარისა).</p>
   <div class="controls" id="cf"></div>
   <div class="panel scroll"><table id="tf"></table></div>
 </section>
@@ -120,12 +122,21 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 </section>
 
 <section>
-  <h2>7 · შრეების მნიშვნელობები</h2>
+  <h2>7 · ჩამოსვლა და ასვლა: 3-ბარიანი რიგი ნებისმიერი შრით</h2>
+  <p class="muted">ჩამოსვლა = p-3 p-2 p-1 (ცნობილია [p]-მდე), ასვლა = p+1 p+2 p+3 (მომავალი, ანუ აღწერა). აირჩიე შრე და მხარე. ყოველ ბარზე: მნიშვნელობა, „ცალ-ცალკე“ ან „გაერთიანება“. უჯრები ≥30-ჯერ.</p>
+  <div class="controls"><label for="slayer">შრე<select id="slayer"><option value="code">TZ</option><option value="suffix">suffix</option><option value="body/wk">body/wk</option><option value="l5">l5</option><option value="volume">volume</option></select></label>
+    <label for="sside">მხარე<select id="sside"><option value="down">ჩამოსვლა (p-3…p-1)</option><option value="up">ასვლა (p+1…p+3)</option></select></label></div>
+  <div class="controls" id="cs"></div>
+  <div class="panel scroll"><table id="ts"></table></div>
+</section>
+
+<section>
+  <h2>8 · შრეების მნიშვნელობები</h2>
   <div class="panel" id="legendLayers" style="display:flex;flex-direction:column;gap:8px;font-size:13px"></div>
 </section>
 
 <section>
-  <h2>8 · რას ნიშნავს თითოეული კოდი (სანთლის გეომეტრია)</h2>
+  <h2>9 · რას ნიშნავს თითოეული კოდი (სანთლის გეომეტრია)</h2>
   <p class="muted">T = მწვანე სანთელი, Z = წითელი. კოდი კი უფრო მეტს გვეუბნება: იყო თუ არა გეპი (gap), დაიხურა თუ არა წინა დახურვაზე მაღლა, ჩავიდა თუ არა low წინა low-ზე დაბლა. ამიტომ ბევრი ლიფტი თვითონ ძირის განმარტებიდან გამომდინარეობს.</p>
   <div class="panel scroll"><table id="geo"></table></div>
 </section>
@@ -184,7 +195,7 @@ $("layerSeg").addEventListener("click",e=>{const b=e.target.closest("button"); i
 
 // generic grouped lookup over count cells: dims = [{label, layer}], rows = [idx..., n, LL, HL, HH, LH]
 function groupLookup(id, rows, dims, pivDim, defaults){
-  const box=$("c"+id), nd=dims.length;
+  const box=$("c"+id), nd=dims.length, getRows=typeof rows==="function"?rows:()=>rows;
   box.innerHTML=dims.map((d,j)=>{const cats=A.layers[d.layer].cats;
     return `<label for="g${id}_${j}">${d.label}<select id="g${id}_${j}"><option value="split">ცალ-ცალკე</option><option value="any">გაერთიანება</option>${cats.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}${d.layer==="code"?'<option value="T">ნებისმიერი T</option><option value="Z">ნებისმიერი Z</option>':""}</select></label>`}).join("")+
     `<label for="gn${id}">მინ. n<input id="gn${id}" type="number" value="1000" min="20" step="100" style="width:90px"></label>`+
@@ -194,21 +205,22 @@ function groupLookup(id, rows, dims, pivDim, defaults){
     const sel=dims.map((_,j)=>$(`g${id}_${j}`).value), mn=+$("gn"+id).value||20, ord=$("go"+id).value, t=type;
     const match=r=>sel.every((v,j)=>v==="split"||v==="any"||(v==="T"||v==="Z"?tzOf(r[j])===v:+v===r[j]));
     const keyDims=sel.map((v,j)=>v==="any"?-1:j).filter(j=>j>=0), G=new Map();
-    for(const r of rows){ if(!match(r))continue; const k=keyDims.map(j=>r[j]).join(",");
+    for(const r of getRows()){ if(!match(r))continue; const k=keyDims.map(j=>r[j]).join(",");
       let g=G.get(k); if(!g){g={key:keyDims.map(j=>r[j]),n:0,c:[0,0,0,0]};G.set(k,g)} g.n+=r[nd]; for(let q=0;q<4;q++)g.c[q]+=r[nd+1+q]}
     let out=[...G.values()].filter(g=>g.n>=mn); const P=g=>g.c[t]/g.n;
     out.sort(ord==="n"?(a,b)=>b.n-a.n:ord==="pa"?(a,b)=>P(a)-P(b):(a,b)=>P(b)-P(a));
     const tot=out.reduce((s,g)=>s+g.n,0), totT=out.reduce((s,g)=>s+g.c[t],0);
     let h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">${intf(out.length)} კომბინაცია · ${intf(tot)} ბარი · აქედან ${A.types[t]} ${fmt(totT/tot*100,1)} % (ბაზა ${fmt(A.meta.n_type[A.types[t]]/A.meta.liquid*100,1)} %) · ნაჩვენებია პირველი 150</caption>`;
-    h+=`<thead><tr>${keyDims.map(j=>`<th class="l">${dims[j].label}</th>`).join("")}<th>n</th>${A.types.map(x=>`<th>P(${x}) %</th>`).join("")}</tr></thead><tbody>`;
+    h+=`<thead><tr>${keyDims.map(j=>`<th class="l">${dims[j].label}</th>`).join("")}<th>n</th><th>წილი ${A.types[t]}-ებში %</th><th>ლიფტი</th>${A.types.map(x=>`<th>P(${x}) %</th>`).join("")}</tr></thead><tbody>`;
+    const NT=A.meta.n_type[A.types[t]], NB=A.meta.liquid;
     for(const g of out.slice(0,150)){
-      h+=`<tr>${g.key.map((x,q)=>`<td class="l mono">${valSpan(dims[keyDims[q]].layer,x,keyDims[q]===pivDim)}</td>`).join("")}<td class="mono">${intf(g.n)}</td>`+
+      h+=`<tr>${g.key.map((x,q)=>`<td class="l mono">${valSpan(dims[keyDims[q]].layer,x,keyDims[q]===pivDim)}</td>`).join("")}<td class="mono">${intf(g.n)}</td><td class="mono">${fmt(g.c[t]/NT*100,2)}</td><td class="mono" style="background:${heatBg((g.c[t]/NT)/(g.n/NB))}">×${fmt((g.c[t]/NT)/(g.n/NB),2)}</td>`+
         A.types.map((x,i)=>`<td class="mono"${i===t?' style="font-weight:600"':""}>${i===t?`<span class="pbar" style="width:${Math.min(50,g.c[i]/g.n*100)}px"></span>`:""}${fmt(g.c[i]/g.n*100,1)}</td>`).join("")+"</tr>"}
     $("t"+id).innerHTML=h+"</tbody>";
   }
   return draw;
 }
-let drawF, drawP;
+let drawF, drawP, drawS;
 function renderLegend(){
   const items=[["suffix (full_suffix)","პირველი ასო: <b>E</b> = დახურვამ წინა ბარის high/low გაარღვია, <b>N</b> = არა. მეორე: ფითილი წინა ბართან. <b>U</b> = high წინა high-ზე მაღლა, <b>D</b> = low წინა low-ზე დაბლა, <b>B</b> = ორივე. მესამე: პენეტრაცია. <b>P</b> = high შევიდა წინა სხეულის ზედა ნაწილში, <b>R</b> = low შევიდა წინა სხეულის ქვედა ნაწილში, <b>H</b> = ორივე."],
     ["body/wk","სხეული წინა სხეულთან. <b>X</b> ≥ 1.5×, <b>S</b> შუაში, <b>M</b> ≤ 0.5×. ფითილი: <b>J</b> = doji (სხეული ≤20 % დიაპაზონის), <b>TB</b> = ზედა ფითილი ≥50 %, <b>BB</b> = ქვედა ფითილი ≥50 %, <b>F</b> = ორივე ფითილი <30 %."],
@@ -276,14 +288,18 @@ function renderGeo(){
 function renderAll(){
   A.types.forEach((t,i)=>$("ty"+t).setAttribute("aria-pressed",i===type));
   $("typeNote").textContent=["LL = ძირი წინა ძირზე დაბლა","HL = ძირი წინა ძირზე მაღლა","HH = მწვერვალი წინაზე მაღლა","LH = მწვერვალი წინაზე დაბლა"][type];
-  renderHeat(); selOrder=null; renderGrid(); draw4(); draw3(); drawF(); drawP();
+  renderHeat(); selOrder=null; renderGrid(); draw4(); draw3(); drawF(); drawP(); drawS();
 }
 fetch("atlas.json").then(r=>r.json()).then(j=>{A=j; NC=A.codes.length;
   try{const s=localStorage.getItem("tz7type"); if(s!==null&&+s>=0&&+s<4)type=+s}catch(_){}
   header(); bindTip($("heat"),0); bindTip($("grid"),0);
   draw4=lookup("4",A.left4,4,["p-3","p-2","p-1","[p]"],3); draw3=lookup("3",A.core3,3,["p-1","[p]","p+1"],1);
-  drawF=groupLookup("f",A.pfull,[{label:"TZ",layer:"code"},{label:"suffix",layer:"suffix"},{label:"body/wk",layer:"body/wk"},{label:"l5",layer:"l5"},{label:"volume",layer:"volume"}],0,["split","split","any","any","any"]);
+  drawF=groupLookup("f",()=>{const k=$("fpos").value;return k==="0"?A.pfull:A.pfull7[k]},[{label:"TZ",layer:"code"},{label:"suffix",layer:"suffix"},{label:"body/wk",layer:"body/wk"},{label:"l5",layer:"l5"},{label:"volume",layer:"volume"}],0,["split","split","any","any","any"]);
   drawP=groupLookup("p",A.pair,[{label:"p-1 TZ",layer:"code"},{label:"p-1 suffix",layer:"suffix"},{label:"[p] TZ",layer:"code"},{label:"[p] suffix",layer:"suffix"}],2,["split","split","split","split"]);
+  $("fpos").onchange=()=>drawF();
+  const buildSeq=()=>{const L=$("slayer").value, sd=$("sside").value, labs=sd==="down"?["p-3","p-2","p-1"]:["p+1","p+2","p+3"];
+    drawS=groupLookup("s",A.seq3[L][sd],labs.map(x=>({label:x,layer:L})),-1,["split","split","split"]); drawS()};
+  $("slayer").onchange=buildSeq; $("sside").onchange=buildSeq; buildSeq();
   $("pfcov").textContent=A.pfull_cover_pct; $("pacov").textContent=A.pair_cover_pct;
   renderGeo(); renderLegend(); renderAll();
 }).catch(e=>{document.querySelector(".wrap").insertAdjacentHTML("beforeend",`<p style="color:var(--z)">მონაცემები ვერ ჩაიტვირთა: ${e}</p>`)});
