@@ -1478,6 +1478,20 @@
   "verdicts": {}
  },
  {
+  "dir": "tz9_rsi_v1",
+  "name": "TZ9_RSI_V1",
+  "sealed": "2026-10-27",
+  "seal": "12968db8e2dbebb6",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.T1.": "FAIL",
+   "tests.T2.": "FAIL"
+  }
+ },
+ {
   "dir": "udn_confirm_v1",
   "name": "udn_confirm_v1",
   "sealed": "",
