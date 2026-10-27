@@ -1,0 +1,27 @@
+LL → first pivot high (wave-1 top), liquid 2004-21: 526,243 · HH 36.6 % / LH 63.4 % · top-quality cuts (MINE P(pivot high|left-4)) [0.172 0.232]
+
+MINE
+                          n  wave1_med_pct  next_low_is_HL_pct  retrace_med_pct  share_%
+H1_type top_quality                                                                    
+HH      weak         17345           12.4                70.0             67.6      7.1
+        mid          24504           13.5                76.8             60.6     10.1
+        strong       22909           13.8                76.4             62.4      9.4
+        rare         23972           12.1                70.5             66.7      9.8
+LH      weak         38617            7.1                42.9            110.7     15.8
+        mid          31689            8.7                53.7             95.3     13.0
+        strong       32718            9.0                52.9             97.1     13.4
+        rare         51916            6.8                41.5            113.1     21.3
+
+VERIFY
+                          n  wave1_med_pct  next_low_is_HL_pct  retrace_med_pct  share_%
+H1_type top_quality                                                                    
+HH      weak         20236           11.6                70.4             66.8      7.2
+        mid          27227           12.5                76.7             60.1      9.6
+        strong       27881           12.9                76.9             60.3      9.9
+        rare         28731           10.9                70.5             67.4     10.2
+LH      weak         44576            6.7                44.0            108.6     15.8
+        mid          36945            7.9                55.7             92.4     13.1
+        strong       36226            7.7                54.4             94.3     12.8
+        rare         60751            6.0                42.7            110.2     21.5
+
+HH: how far above the previous pivot high (median %): 3.39  · LH: how far below: -4.48
