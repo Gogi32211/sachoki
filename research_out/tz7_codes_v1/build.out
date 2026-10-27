@@ -1,0 +1,9 @@
+[   19s] bars 23,270,009 · tickers 11,658 · 2003-09-10..2026-10-26 · src {'H': 18069514, 'P': 5200495}
+[   20s] bars without a code 14234
+[   25s] pivot check LL H: agree with stored swing_type_3 99.97 %
+[   25s] pivot check LL P: agree with stored swing_type_3 99.66 %
+[   26s] pivot check HH H: agree with stored swing_type_3 98.12 %
+[   26s] pivot check HH P: agree with stored swing_type_3 97.20 %
+[   62s] windows ok 23161606 liquid 14005463
+[  149s] pivots 4835175 {'': 2371471, 'LL': 1263618, 'HL': 1200086} {'': 2396719, 'LH': 1305003, 'HH': 1133453}
+[  180s] catalog: 7,847,795 distinct sequences (of 6,103,515,625 possible) · seen once 5,409,345 · n≥20 16,584 covering 3.4 % of bars

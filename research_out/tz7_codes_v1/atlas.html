@@ -1,0 +1,226 @@
+<title>TZ კოდების ატლასი</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap">
+<style>
+/* layout: one reading column of instrument panels; a type switch rides on top and recolours every panel */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1d2321; --muted:#5f6a66; --line:#dde2df;
+  --t:#178a5b; --z:#c2413b; --hi:#d9761c; --lo:#3a6fb0; --sel:#1d2321;
+  --f-body:"Noto Sans Georgian",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121614; --surface:#1a1f1d; --ink:#e4e9e6; --muted:#97a39e; --line:#2c3431;
+  --t:#3fbf86; --z:#ec6a63; --hi:#f0a050; --lo:#6c9fe0; --sel:#e4e9e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121614; --surface:#1a1f1d; --ink:#e4e9e6; --muted:#97a39e; --line:#2c3431;
+  --t:#3fbf86; --z:#ec6a63; --hi:#f0a050; --lo:#6c9fe0; --sel:#e4e9e6; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:26px;margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h2{font-size:17px;margin:0;font-weight:600;text-wrap:balance}
+p{margin:0;max-width:70ch}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header{display:flex;flex-direction:column;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px}
+.facts b{font-family:var(--f-mono);font-weight:600}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:600 13px var(--f-mono);padding:6px 14px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,td.cell:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+section{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px}
+th,td{padding:4px 8px;text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:11.5px;letter-spacing:.02em}
+td.l,th.l{text-align:left}
+tbody tr+tr td{border-top:1px solid var(--line)}
+.T{color:var(--t);font-weight:600}.Z{color:var(--z);font-weight:600}
+.piv{text-decoration:underline;text-underline-offset:3px}
+.heat td.cell{min-width:58px;font-family:var(--f-mono);font-variant-numeric:tabular-nums;border:2px solid var(--surface);border-radius:4px}
+.grid td.cell{cursor:pointer;font-family:var(--f-mono);font-variant-numeric:tabular-nums;border:2px solid var(--surface);border-radius:4px;line-height:1.2}
+.grid td.cell small{display:block;color:var(--muted);font-size:10.5px}
+.grid td.cell[aria-selected="true"]{outline:2px solid var(--sel);outline-offset:-2px}
+.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.ramp{width:180px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--lo),var(--surface),var(--hi));border:1px solid var(--line)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end}
+.controls label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink)}
+.pbar{display:inline-block;height:8px;border-radius:2px;background:var(--hi);vertical-align:middle;margin-right:6px}
+.note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.drill h3{font-size:14px;margin:0 0 6px}
+.files{font-family:var(--f-mono);font-size:12px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:12px var(--f-mono);padding:6px 8px;border-radius:5px;z-index:20;max-width:260px}
+@media (prefers-reduced-motion:no-preference){.grid td.cell{transition:outline-color .15s}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>TZ კოდების ატლასი</h1>
+  <p class="muted">7 ბარი ძირის ან მწვერვალის გარშემო (p-3 … [p] … p+3): რომელი T/Z კოდები გვხვდება, რამდენად ხშირად და ჩვეულებრივ ბართან შედარებით რამდენჯერ მეტად ან ნაკლებად. მხოლოდ აღწერაა, მოგების (outcome) სვეტი არ არის.</p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<div class="bar">
+  <span class="muted" style="font-size:12px">ტიპი</span>
+  <div class="seg" id="typeSeg" role="group" aria-label="pivot type"></div>
+  <span class="muted" style="font-size:12px" id="typeNote"></span>
+</div>
+
+<section>
+  <h2>1 · პოზიცია × კოდი: ლიფტი</h2>
+  <p class="muted">ლიფტი = რამდენჯერ ხშირია ეს კოდი ამ პოზიციაზე არჩეული ტიპის გარშემო, ვიდრე ნებისმიერ ბარზე. 1 = ჩვეულებრივი სიხშირე.</p>
+  <div class="legend"><span>×0.25</span><span class="ramp"></span><span>×4</span><span>· უჯრაზე მიიტანე მაუსი წილის და ბაზის სანახავად</span></div>
+  <div class="panel scroll"><table class="heat" id="heat"></table></div>
+</section>
+
+<section>
+  <h2>2 · 128 T/Z რიგი</h2>
+  <p class="muted">სტრიქონი = p-3 p-2 p-1 [p], სვეტი = p+1 p+2 p+3. ზედა რიცხვი = არჩეული ტიპის წილი %, ქვედა = ლიფტი. დააჭირე უჯრას და ქვემოთ გამოჩნდება მისი სრული კოდით ვარიანტები.</p>
+  <div class="panel scroll"><table class="grid" id="grid"></table></div>
+  <div class="panel drill" id="drill"></div>
+</section>
+
+<section>
+  <h2>3 · მარცხენა 4 ბარი (p-3 p-2 p-1 [p]): რამდენად ხშირად არის [p] ბარი ძირი ან მწვერვალი</h2>
+  <p class="muted">ეს მხარე ცნობილია p ბარის დახურვისას. თვითონ ტიპი (LL და სხვ.) 3 ბარის შემდეგ დასტურდება. ნაჩვენებია კომბინაციები, რომლებიც ≥100-ჯერ გვხვდება (ყველა ბარის 93.5 %).</p>
+  <div class="controls" id="c4"></div>
+  <div class="panel scroll"><table id="t4"></table></div>
+</section>
+
+<section>
+  <h2>4 · ცენტრი (p-1 [p] p+1)</h2>
+  <p class="muted">p+1 მომავალი ბარია, ამიტომ ეს ცხრილი ძირის აღწერაა და არა წინასწარ ცნობილი სიგნალი.</p>
+  <div class="controls" id="c3"></div>
+  <div class="panel scroll"><table id="t3"></table></div>
+</section>
+
+<section>
+  <h2>5 · რას ნიშნავს თითოეული კოდი (სანთლის გეომეტრია)</h2>
+  <p class="muted">T = მწვანე სანთელი, Z = წითელი. კოდი კი უფრო მეტს გვეუბნება: იყო თუ არა გეპი (gap), დაიხურა თუ არა წინა დახურვაზე მაღლა, ჩავიდა თუ არა low წინა low-ზე დაბლა. ამიტომ ბევრი ლიფტი თვითონ ძირის განმარტებიდან გამომდინარეობს.</p>
+  <div class="panel scroll"><table id="geo"></table></div>
+</section>
+
+<section>
+  <h2>ფაილები და შეზღუდვები</h2>
+  <div class="note">
+    <p>E1 = 2003-2012, E2 = 2013-2021 (ისტორიული ბაზა, გაკოტრებული და დელისტინგული აქციებითაც). E3 = 2022-2026 (პროდუქციის ბაზა, მხოლოდ დღეს არსებული აქციები, ანუ survivorship). ძირები და მწვერვალები ხელახლა არის დათვლილი გაერთიანებულ სერიაზე, Williams 3-3 წესით. ლიკვიდური ბარი = close ≥ $8 და 20-დღიანი $ ბრუნვა ≥ 3 მლნ. სრული 7-კოდიანი რიგის 25⁷ შესაძლო ვარიანტიდან 7.85 მლნ გვხვდება, 5.4 მლნ მათგანი მხოლოდ ერთხელ. ამიტომ ატლასი დონეებად არის აგებული.</p>
+  </div>
+  <div class="panel files" id="files"></div>
+</section>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const POS=["p-3","p-2","p-1","[p]","p+1","p+2","p+3"];
+let A, NC, type=0;
+const $=id=>document.getElementById(id);
+const fmt=(x,d=1)=>x==null||!isFinite(x)?"–":x.toFixed(d);
+const intf=x=>x.toLocaleString("en-US");
+const tzOf=c=>A.codes[c].startsWith("T")?"T":"Z";
+const codeSpan=(c,piv)=>`<span class="${tzOf(c)}${piv?" piv":""}">${piv?"["+A.codes[c]+"]":A.codes[c]}</span>`;
+function heatBg(lift){ if(!(lift>0))return "transparent"; const v=Math.max(-2,Math.min(2,Math.log2(lift)))/2;
+  const pct=Math.round(Math.abs(v)*78); return `color-mix(in oklab, var(${v>=0?"--hi":"--lo"}) ${pct}%, var(--surface))`; }
+const tip=$("tip");
+function bindTip(el,fn){ el.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]"); if(!t){tip.hidden=true;return}
+  tip.textContent=t.dataset.tip; tip.hidden=false; tip.style.left=Math.min(e.clientX+14,innerWidth-270)+"px"; tip.style.top=(e.clientY+14)+"px"});
+  el.addEventListener("mouseleave",()=>tip.hidden=true); }
+
+function header(){
+  const m=A.meta;
+  $("facts").innerHTML=[["ბარი",intf(m.bars)],["ლიკვიდური 7-ბარიანი ფანჯარა",intf(m.liquid)],["აქცია",intf(m.tickers)],["პერიოდი",m.first+" → "+m.last],
+    ...A.types.map(t=>[t,intf(m.n_type[t])])].map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join("");
+  $("typeSeg").innerHTML=A.types.map((t,i)=>`<button id="ty${t}" aria-pressed="${i===type}" data-i="${i}">${t}</button>`).join("");
+  $("typeSeg").onclick=e=>{const b=e.target.closest("button"); if(!b)return; type=+b.dataset.i; try{localStorage.setItem("tz7type",type)}catch(_){} renderAll()};
+  $("files").innerHTML=["research_out/tz7_codes_v1/data/pivots_7bar.parquet  (+ .csv.gz, 180 MB): ყველა ძირი და მწვერვალი, 4.8 მლნ სტრიქონი, 7 კოდით",
+    "research_out/tz7_codes_v1/data/catalog_seq7.parquet: სრული კატალოგი, 7.85 მლნ სხვადასხვა რიგი, ითვლება n_all / n_LL / n_HL / n_HH / n_LH, ასევე ეპოქების მიხედვით",
+    "research_out/tz7_codes_v1/data/catalog_seq7_n20.csv.gz: რიგები, რომლებიც ≥20-ჯერ გვხვდება",
+    "research_out/tz7_codes_v1/data/B_left4_codes.csv.gz · C_core3_codes.csv · A_position_code_lift.csv · E_order_top_variants.csv · code_geometry.csv"].map(s=>`<div>${s}</div>`).join("");
+}
+
+function renderHeat(){
+  const sh=A.pos_share[type], base=A.pos_base;
+  let h=`<thead><tr><th class="l">კოდი</th>${POS.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`;
+  for(let c=0;c<NC;c++){ h+=`<tr><td class="l mono">${codeSpan(c)}</td>`;
+    for(let j=0;j<7;j++){const s=sh[j][c], b=base[j][c], l=b>0?s/b:NaN;
+      h+=`<td class="cell" style="background:${heatBg(l)}" data-tip="${A.codes[c]} @ ${POS[j]} · ${A.types[type]}-ში ${fmt(s*100,2)} % · ბაზა ${fmt(b*100,2)} % · ×${fmt(l,2)}">${fmt(l,2)}</td>`}
+    h+="</tr>"}
+  $("heat").innerHTML=h+"</tbody>";
+}
+
+const tzStr=i=>{let s="";for(let j=6;j>=0;j--)s+=(i>>j)&1?"Z":"T";return s};
+let selOrder=null;
+function renderGrid(){
+  const C=A.tz_counts, nt=A.meta.n_type[A.types[type]], NB=A.meta.liquid;
+  if(selOrder==null){let best=0;for(let i=0;i<128;i++)if(C[i][1+type]>C[best][1+type])best=i;selOrder=best}
+  const right=[0,1,2,3,4,5,6,7], lefts=[...Array(16).keys()];
+  let h=`<thead><tr><th class="l">p-3 p-2 p-1 [p]</th>${right.map(r=>`<th class="mono">${tzStr(r).slice(4)}</th>`).join("")}<th>ჯამი</th></tr></thead><tbody>`;
+  for(const L of lefts){const ls=tzStr(L<<3).slice(0,4); let row=0;
+    h+=`<tr><td class="l mono">${ls.slice(0,3).split("").map(x=>`<span class="${x}">${x}</span>`).join(" ")} <span class="${ls[3]} piv">[${ls[3]}]</span></td>`;
+    for(const R of right){const i=(L<<3)|R, s=C[i][1+type]/nt, l=s/(C[i][0]/NB); row+=s;
+      h+=`<td class="cell" tabindex="0" role="button" aria-selected="${i===selOrder}" data-i="${i}" style="background:${heatBg(l)}" data-tip="${tzStr(i)} · n ${intf(C[i][1+type])} · ყველა ბარი ${intf(C[i][0])} · P(${A.types[type]}) ${fmt(C[i][1+type]/C[i][0]*100,1)} %">${fmt(s*100,2)}<small>×${fmt(l,2)}</small></td>`}
+    h+=`<td class="mono">${fmt(row*100,2)}</td></tr>`}
+  $("grid").innerHTML=h+"</tbody>"; renderDrill();
+}
+function renderDrill(){
+  const t=A.types[type], rows=(A.variants[t]||{})[selOrder]||[], C=A.tz_counts[selOrder], s=tzStr(selOrder);
+  let h=`<h3 class="mono">${s.slice(0,3)} [${s[3]}] ${s.slice(4)} · ${t} n=${intf(C[1+type])} · ამ რიგის ბარებიდან ${t} არის ${fmt(C[1+type]/C[0]*100,1)} %</h3>`;
+  if(!rows.length){$("drill").innerHTML=h+`<p class="muted">ამ რიგს ≥3-ჯერ გამეორებული სრული კოდით ვარიანტი არ აქვს.</p>`;return}
+  h+=`<p class="muted" style="margin-bottom:6px">ყველაზე ხშირი სრული 7-კოდიანი ვარიანტები. „რიგში %“ = ამ T/Z რიგის ${t}-ების წილი. „P(${t})“ = ამ კონკრეტული კოდით რიგის ყველა შემთხვევიდან რამდენი % არის ${t}.</p>`;
+  h+=`<div class="scroll"><table><thead><tr><th class="l">7 კოდი</th><th>${t} n</th><th>რიგში %</th><th>ყველა ბარი</th><th>P(${t}) %</th></tr></thead><tbody>`;
+  for(const [si,c,b] of rows){const q=A.seq7[si];
+    h+=`<tr><td class="l mono">${q.map((x,j)=>codeSpan(x,j===3)).join(" ")}</td><td class="mono">${intf(c)}</td><td class="mono">${fmt(c/C[1+type]*100,2)}</td><td class="mono">${intf(b)}</td><td class="mono"><span class="pbar" style="width:${Math.min(60,c/b*100*0.6)}px"></span>${fmt(c/b*100,1)}</td></tr>`}
+  $("drill").innerHTML=h+"</tbody></table></div>";
+}
+$("grid").addEventListener("click",e=>{const c=e.target.closest("td.cell"); if(!c)return; selOrder=+c.dataset.i; renderGrid()});
+$("grid").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest("td.cell"); if(c){e.preventDefault(); selOrder=+c.dataset.i; renderGrid(); $("grid").querySelector(`td[data-i="${selOrder}"]`)?.focus()}}});
+
+function lookup(id, data, k, labels, pivIdx){
+  const box=$("c"+id), opts=`<option value="">ნებისმიერი</option>`+A.codes.map((c,i)=>`<option value="${i}">${c}</option>`).join("")+`<option value="T">ნებისმიერი T</option><option value="Z">ნებისმიერი Z</option>`;
+  box.innerHTML=labels.map((l,j)=>`<label for="s${id}_${j}">${l}<select id="s${id}_${j}">${opts}</select></label>`).join("")+
+    `<label for="n${id}">მინ. n<input id="n${id}" type="number" value="500" min="100" step="100" style="width:90px"></label>`+
+    `<label for="o${id}">დალაგება<select id="o${id}"><option value="p">P(ტიპი) ↓</option><option value="pa">P(ტიპი) ↑</option><option value="n">n ↓</option></select></label>`;
+  box.oninput=()=>draw(); const digits=key=>{const d=[];for(let j=k-1;j>=0;j--)d.push(Math.floor(key/NC**j)%NC);return d};
+  data.forEach(r=>r.d=digits(r[0]));
+  function draw(){
+    const sel=labels.map((_,j)=>$(`s${id}_${j}`).value), mn=+$("n"+id).value||100, ord=$("o"+id).value, t=1+type+1;
+    let rows=data.filter(r=>r[1]>=mn&&sel.every((v,j)=>v===""||(v==="T"||v==="Z"?tzOf(r.d[j])===v:+v===r.d[j])));
+    const P=r=>r[t]/r[1]; rows.sort(ord==="n"?(a,b)=>b[1]-a[1]:ord==="pa"?(a,b)=>P(a)-P(b):(a,b)=>P(b)-P(a));
+    const tot=rows.reduce((s,r)=>s+r[1],0), totT=rows.reduce((s,r)=>s+r[t],0), isLL=type===0;
+    let h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">${intf(rows.length)} კომბინაცია · ${intf(tot)} ბარი · აქედან ${A.types[type]} ${fmt(totT/tot*100,1)} % (ბაზა ${fmt(A.meta.n_type[A.types[type]]/A.meta.liquid*100,1)} %) · ნაჩვენებია პირველი 150</caption>`;
+    h+=`<thead><tr><th class="l">${labels.join(" ")}</th><th>n</th>${A.types.map((x,i)=>`<th>P(${x}) %</th>`).join("")}${isLL?"<th>LL E1</th><th>LL E2</th><th>LL E3</th>":""}</tr></thead><tbody>`;
+    for(const r of rows.slice(0,150)){
+      h+=`<tr><td class="l mono">${r.d.map((x,j)=>codeSpan(x,j===pivIdx)).join(" ")}</td><td class="mono">${intf(r[1])}</td>`+
+        A.types.map((x,i)=>`<td class="mono"${i===type?' style="font-weight:600"':""}>${i===type?`<span class="pbar" style="width:${Math.min(50,r[2+i]/r[1]*100)}px"></span>`:""}${fmt(r[2+i]/r[1]*100,1)}</td>`).join("")+
+        (isLL?[0,1,2].map(e=>`<td class="mono muted">${r[6+e]>=30?fmt(r[9+e]/r[6+e]*100,1):"–"}</td>`).join(""):"")+"</tr>"}
+    $("t"+id).innerHTML=h+"</tbody>";
+  }
+  return draw;
+}
+let draw4, draw3;
+function renderGeo(){
+  const g=[...A.geometry];
+  $("geo").innerHTML=`<thead><tr><th class="l">კოდი</th><th>n</th><th>მწვანე %</th><th>low &lt; წინა low %</th><th>high &gt; წინა high %</th><th>გეპი ზემოთ %</th><th>გეპი ქვემოთ %</th><th>close &gt; წინა close %</th><th>შიდა ბარი %</th><th>LL %</th></tr></thead><tbody>`+
+    g.map(r=>`<tr><td class="l mono">${codeSpan(A.codes.indexOf(r.code))}</td>${["n","green %","low<prev low %","high>prev high %","gap up %","gap down %","close>prev close %","inside bar %","is LL %"].map(k=>`<td class="mono">${k==="n"?intf(r[k]):fmt(r[k],1)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+}
+function renderAll(){
+  A.types.forEach((t,i)=>$("ty"+t).setAttribute("aria-pressed",i===type));
+  $("typeNote").textContent=["LL = ძირი წინა ძირზე დაბლა","HL = ძირი წინა ძირზე მაღლა","HH = მწვერვალი წინაზე მაღლა","LH = მწვერვალი წინაზე დაბლა"][type];
+  renderHeat(); selOrder=null; renderGrid(); draw4(); draw3();
+}
+fetch("atlas.json").then(r=>r.json()).then(j=>{A=j; NC=A.codes.length;
+  try{const s=localStorage.getItem("tz7type"); if(s!==null&&+s>=0&&+s<4)type=+s}catch(_){}
+  header(); bindTip($("heat"),0); bindTip($("grid"),0);
+  draw4=lookup("4",A.left4,4,["p-3","p-2","p-1","[p]"],3); draw3=lookup("3",A.core3,3,["p-1","[p]","p+1"],1);
+  renderGeo(); renderAll();
+}).catch(e=>{document.querySelector(".wrap").insertAdjacentHTML("beforeend",`<p style="color:var(--z)">მონაცემები ვერ ჩაიტვირთა: ${e}</p>`)});
+</script>
