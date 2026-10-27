@@ -1,0 +1,205 @@
+{
+ "seal": "2030f33bbdb8e90c",
+ "label": "OUT-OF-ERA REPLICATION, not independent confirmation: 2021-10-04 .. 2026-07-20 production universe (survivorship-biased, already used by HUMP_V1 / POSTRUN_V1 / PB_EXHAUST and others)",
+ "tests": {
+  "H1": {
+   "estimate": -0.161,
+   "side": -1,
+   "block_bound_family": 0.941,
+   "block_bound_95": 0.675,
+   "years_claimed_sign_2022_2026": "2/5",
+   "max_year_share": 0.506,
+   "event_days": 776,
+   "tickers": 1614,
+   "years": {
+    "2021": -0.51,
+    "2022": 0.11,
+    "2023": -2.36,
+    "2024": 0.55,
+    "2025": 1.65,
+    "2026": -2.3
+   },
+   "n": 2371,
+   "verdict": "FAIL"
+  },
+  "H2": {
+   "estimate": -0.143,
+   "side": 1,
+   "block_bound_family": -1.199,
+   "block_bound_95": -0.978,
+   "years_claimed_sign_2022_2026": "2/5",
+   "max_year_share": 0.578,
+   "event_days": 942,
+   "tickers": 1976,
+   "years": {
+    "2021": 0.36,
+    "2022": 0.99,
+    "2023": -0.35,
+    "2024": 1.36,
+    "2025": -1.21,
+    "2026": -2.19
+   },
+   "n": 3668,
+   "verdict": "FAIL"
+  },
+  "H3": {
+   "estimate": 1.059,
+   "side": -1,
+   "block_bound_family": 3.301,
+   "block_bound_95": 2.749,
+   "years_claimed_sign_2022_2026": "2/5",
+   "max_year_share": 0.523,
+   "event_days": 650,
+   "tickers": 827,
+   "years": {
+    "2021": -1.38,
+    "2022": -1.38,
+    "2023": 0.49,
+    "2024": 0.89,
+    "2025": 3.72,
+    "2026": -1.26
+   },
+   "fires_on": 2408,
+   "fires_off": 1239045,
+   "setups": 28,
+   "verdict": "FAIL"
+  }
+ },
+ "descriptive": {
+  "groups": {
+   "REJ": {
+    "n": 2371,
+    "A2": -0.161,
+    "ret": 0.579,
+    "median": -7.272,
+    "win_%": 39.6
+   },
+   "HARD": {
+    "n": 980,
+    "A2": -0.626,
+    "ret": -1.041,
+    "median": -15.15,
+    "win_%": 35.9
+   },
+   "ACC": {
+    "n": 10954,
+    "A2": 0.048,
+    "ret": 0.157,
+    "median": -7.325,
+    "win_%": 39.8
+   },
+   "XACC": {
+    "n": 3668,
+    "A2": -0.143,
+    "ret": 0.0,
+    "median": -6.656,
+    "win_%": 39.9
+   }
+  },
+  "rej_by_band": {
+   "$21-89": {
+    "size": 1117,
+    "mean": 0.372
+   },
+   "$8-21": {
+    "size": 697,
+    "mean": -0.763
+   },
+   "$89+": {
+    "size": 557,
+    "mean": -0.477
+   }
+  },
+  "xacc_by_band": {
+   "$21-89": {
+    "size": 1672,
+    "mean": 0.234
+   },
+   "$8-21": {
+    "size": 957,
+    "mean": -0.06
+   },
+   "$89+": {
+    "size": 1039,
+    "mean": -0.826
+   }
+  },
+  "h3_top_setups": {
+   "Parabola": {
+    "off": 0.166,
+    "on": 0.21,
+    "n_on": 345
+   },
+   "Zone-Retest": {
+    "off": 0.139,
+    "on": 2.796,
+    "n_on": 284
+   },
+   "Atomic": {
+    "off": 0.627,
+    "on": 5.037,
+    "n_on": 256
+   },
+   "G3\u2192L46 \ud83d\udd50": {
+    "off": 0.625,
+    "on": -1.542,
+    "n_on": 187
+   },
+   "G3\u2192G3": {
+    "off": 1.295,
+    "on": -3.257,
+    "n_on": 184
+   },
+   "\ud83c\udfafConfluence\u22653": {
+    "off": 0.652,
+    "on": 3.102,
+    "n_on": 114
+   },
+   "HighBase-15mDip": {
+    "off": 0.915,
+    "on": -1.873,
+    "n_on": 95
+   },
+   "Zone-Retest-E": {
+    "off": 0.181,
+    "on": 6.682,
+    "n_on": 92
+   },
+   "QZ-Capit-Rev": {
+    "off": 0.395,
+    "on": -0.317,
+    "n_on": 77
+   },
+   "P55": {
+    "off": 0.045,
+    "on": -1.662,
+    "n_on": 72
+   },
+   "QZ-Capit\ud83d\udd35dwell": {
+    "off": 0.443,
+    "on": 3.348,
+    "n_on": 65
+   },
+   "QZ-Capit\ud83d\udd11": {
+    "off": 0.299,
+    "on": 1.551,
+    "n_on": 62
+   },
+   "Atomic\ud83c\udfc6RS\ud83d\udc8e": {
+    "off": 0.972,
+    "on": 1.132,
+    "n_on": 58
+   },
+   "\ud83c\udfafConfluence\u22654": {
+    "off": 0.961,
+    "on": 3.587,
+    "n_on": 53
+   },
+   "\ud83c\udfafCluster\ud83e\uddf1OB \ud83d\udfe1watch": {
+    "off": 1.068,
+    "on": 8.339,
+    "n_on": 50
+   }
+  }
+ }
+}
