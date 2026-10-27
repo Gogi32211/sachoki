@@ -1,0 +1,57 @@
+[   55s] events {('EV', 'M'): 138573, ('EV', 'V'): 138725, ('NO_PRE', 'M'): 221332, ('NO_PRE', 'V'): 226349, ('NO_TRANS', 'M'): 772191, ('NO_TRANS', 'V'): 756513}
+[   57s] A EV {'n_verify': 138725, 'n_verify_lo': None, 'verify': 0.062, 'mine': 0.249, 'block_bound_family': -0.088, 'block_bound_95': -0.056, 'clears_confirmatory': False, 'years_pos_2004_2020': '11/17', 'worst_year': -0.143, 'max_verify_year_share': 0.482, 'verify_days': 1936, 'verify_tickers': 5164, 'verdict': 'FAIL'}
+[   60s] B EV - NO_PRE {'n_verify': 138725, 'n_verify_lo': 226349, 'verify': -0.009, 'mine': 0.225, 'block_bound_family': -0.172, 'block_bound_95': -0.139, 'clears_confirmatory': False, 'years_pos_2004_2020': '10/17', 'worst_year': -0.212, 'max_verify_year_share': 0.656, 'verify_days': 1936, 'verify_tickers': 5164, 'verdict': 'FAIL'}
+[   65s] C EV - NO_TRANS {'n_verify': 138725, 'n_verify_lo': 756513, 'verify': 0.025, 'mine': 0.162, 'block_bound_family': -0.09, 'block_bound_95': -0.061, 'clears_confirmatory': False, 'years_pos_2004_2020': '11/17', 'worst_year': -0.182, 'max_verify_year_share': 0.47, 'verify_days': 1936, 'verify_tickers': 5164, 'verdict': 'FAIL'}
+
+groups M
+                  n     A2  LL_pct
+EV        138573.0  0.249  19.125
+NO_PRE    221332.0  0.024   9.567
+NO_TRANS  772191.0  0.087  10.077
+
+groups V
+                  n     A2  LL_pct
+EV        138725.0  0.062  19.846
+NO_PRE    226349.0  0.072   9.633
+NO_TRANS  756513.0  0.037   9.441
+
+pairs M
+               n     A2  LL_pct
+Z2G→T3  41836.0  0.164  20.203
+Z2G→T5  33293.0  0.231  20.695
+Z2→T3   38080.0  0.329  17.274
+Z2→T5   25364.0  0.292  18.065
+
+pairs V
+               n     A2  LL_pct
+Z2G→T3  44803.0  0.198  20.396
+Z2G→T5  32939.0 -0.232  21.686
+Z2→T3   37440.0  0.206  17.866
+Z2→T5   23543.0 -0.011  19.373
+
+bands M
+               n     A2  LL_pct
+$21-89  81012.0  0.152  18.697
+$8-21   47186.0  0.453  19.997
+$89+    10375.0  0.081  18.496
+
+bands V
+               n     A2  LL_pct
+$21-89  82771.0  0.079  19.677
+$8-21   35005.0  0.004  20.983
+$89+    20949.0  0.094  18.612
+
+rsi M
+              n     A2  LL_pct
+<30    11708.0  0.339  34.540
+30-40  34571.0  0.415  30.497
+40-50  48038.0  0.292  19.164
+>=50   44256.0  0.049   6.121
+
+rsi V
+              n     A2  LL_pct
+<30    14523.0 -0.280  37.465
+30-40  32645.0 -0.069  31.248
+40-50  45060.0  0.103  20.113
+>=50   46497.0  0.222   6.078
+[   70s] done {'A': 'FAIL', 'B': 'FAIL', 'C': 'FAIL'}
