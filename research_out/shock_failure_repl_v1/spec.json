@@ -1,0 +1,27 @@
+{
+ "name": "SHOCK_FAILURE_REPLICATION_V1",
+ "sealed": "2026-10-27",
+ "protocol": "Protocol v2 measuring unit on the production frame (udn_confirm_v1 Book bars, trail_v2 exit, full-opportunity A2 = event minus the date x band x ATR-quintile cell mean over every eligible bar, stationary block bootstrap mean 20 days, 5,000 draws, seed 20261212); ledger freeze 12b5bc255df0632a",
+ "status_label": "OUT-OF-ERA REPLICATION, not independent confirmation: 2021-10-04 .. 2026-07-20 production universe (survivorship-biased, already used by HUMP_V1 / POSTRUN_V1 / PB_EXHAUST and others)",
+ "question": "Do the SHOCK_ACCEPT_V1 findings repeat on 2021-26: (H1) a rejected positive shock under-performs; (H2) the post-hoc ≥ 3 ATR accepted shock out-performs; (H3) Edge-board BUY fires in the days after a rejected shock under-perform the same setups without it?",
+ "provenance": {"H1": "SHOCK_ACCEPT_V1 test B's rejected side (registered there)", "H2": "POST-HOC candidate generated from SHOCK_ACCEPT_V1 descriptive size buckets", "H3": "new; the Brain-relevant veto question"},
+ "definitions": {
+  "shock day t (unchanged from SHOCK_ACCEPT_V1)": "close[t] - close[t-1] >= 1.5 x atr_14[t-1]; (close[t] - low[t]) / (high[t] - low[t]) >= 0.75; volume[t] >= 2 x avg_vol_20d[t-1]; t-1, t, t+1 same ticker",
+  "REJ (primary failure definition)": "close[t+1] < (high[t] + low[t]) / 2; event bar t+1 (entry open[t+2])",
+  "HARD (severity subgroup, descriptive only)": "close[t+1] <= low[t] + 0.25 x (high[t] - low[t])",
+  "XACC": "shock with close[t] - close[t-1] >= 3 x atr_14[t-1] and close[t+1] >= the midpoint; event bar t+1",
+  "BUY basket (frozen)": "every (setup, ticker, d) row of research_out/phase2_hist_v1/gates_prod.parquet (sha256[:16] b42671e0bc031384; 120 Edge-board setups, 2021-10-04 .. 2026-07-20), A2 at d",
+  "failed-shock context for a fire": "a REJ event of the same ticker whose rejection bar r satisfies r <= fire day <= r + 4 trading bars",
+  "eligibility / window": "Book.ok at the event bar; event date in 2021-10-04 .. 2026-07-20"
+ },
+ "tests": {
+  "H1": "mean A2(REJ) <= -0.5 pp (claimed side negative)",
+  "H2": "mean A2(XACC) >= +0.5 pp",
+  "H3": "within-setup contrast (setups with >= 20 fires on and >= 20 off; weight = fires on) mean A2(fires in context) - mean A2(same setup fires without) <= -0.5 pp",
+  "k": 3,
+  "each PASS also needs": "block one-sided bound at alpha 0.05/3 on the claimed side; >= 4 of 5 full years 2022-2026 with the claimed sign; >= 200 event days; >= 100 tickers; no year > 40 % of the summed yearly edge on the claimed side; WEAK = >= 0.25 on the claimed side with the 95 % block bound on that side"
+ },
+ "descriptive": ["HARD subgroup", "price bands", "H3 by top setups", "raw return / win %"],
+ "consequence": "results go to the user. If H1 repeats AND H3 shows BUY degradation, the user may decide on a PROVISIONAL risk veto (report-only first); 'confirmed' status needs a point-in-time universe or untouched forward data",
+ "stop_rules": ["sealed before any outcome", "no change of thresholds, the context window or the basket", "read once"]
+}
