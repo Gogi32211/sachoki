@@ -8,3 +8,6 @@ atlas_pf_*.json
 atlas_1h_pf_*.json
 data/windows/
 data/windows_cats.json
+atlas_1w.json
+sample_1w.txt
+atlas_1w_pf_*.json

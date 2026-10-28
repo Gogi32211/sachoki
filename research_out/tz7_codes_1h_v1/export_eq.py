@@ -4,12 +4,13 @@ on 1H 85-98 % of the 'LL' after L2 / L4 runs are such equal lows (L-layer review
   section 6  pair                                                         section 7 seq3 (every layer, down / into / up)
 so the page can show strict LL = LL − LL_eq, strict LH = LH − LH_eq and the EQ share. Only windows with an equal pivot are aggregated
 (a few % of all), keyed exactly like the published rows (categories mapped by name). Checks: LL_eq ≤ LL and LH_eq ≤ LH in every row.
-usage: python export_eq.py 1D | 1H        (descriptive only; needs low_eq / high_eq in the windows parquet)"""
+usage: python export_eq.py 1D | 1H | 1W        (descriptive only; needs low_eq / high_eq in the windows parquet)"""
 import sys, json, time
 import numpy as np, pandas as pd, duckdb
 TF = sys.argv[1]; RO = "/Users/sachoki/Desktop/sachoki-desktop/research_out"
 CFG = {"1D": dict(dir=f"{RO}/tz7_codes_v1", win=f"{RO}/tz7_codes_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_v1/data/windows_cats.json", atlas="atlas.json"),
-       "1H": dict(dir=f"{RO}/tz7_codes_1h_v1", win=f"{RO}/tz7_codes_1h_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_1h_v1/data/cats.json", atlas="atlas_1h.json")}[TF]
+       "1H": dict(dir=f"{RO}/tz7_codes_1h_v1", win=f"{RO}/tz7_codes_1h_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_1h_v1/data/cats.json", atlas="atlas_1h.json"),
+       "1W": dict(dir=f"{RO}/tz7_codes_1w_v1", win=f"{RO}/tz7_codes_1w_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_1w_v1/data/cats.json", atlas="atlas_1w.json")}[TF]
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
 A = json.load(open(f"{CFG['dir']}/{CFG['atlas']}"))
 if "eq_meta" in A: raise SystemExit("atlas already carries eq columns — re-run export_L.py first")

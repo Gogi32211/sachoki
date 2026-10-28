@@ -1,0 +1,7 @@
+atlas_1w.json
+sample_1w.txt
+atlas_1w_pf_*.json
+atlas_1w_pf7_*.json
+data/windows/
+data/duck_tmp/
+data/*.parquet

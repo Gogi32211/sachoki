@@ -3,12 +3,13 @@
   seq3[layer][down | into | up]            3-bar sequences p-3..p-1 · p-2..[p] (known at the close of p) · p+1..p+3, n >= 30 (section 7)
   pfull per position (dims + L)            written as <prefix>_pf_<k>.json, loaded lazily by the page (section 5); min n raised per
                                            position only if a file would exceed 14 MB (reported as pfull_min_n)
-usage: python export_L.py 1D | 1H        (reads the windows parquet of that timeframe; descriptive only)"""
+usage: python export_L.py 1D | 1H | 1W        (reads the windows parquet of that timeframe; descriptive only)"""
 import os, sys, json, time
 import numpy as np, duckdb
 TF = sys.argv[1]; RO = "/Users/sachoki/Desktop/sachoki-desktop/research_out"
 CFG = {"1D": dict(dir=f"{RO}/tz7_codes_v1", win=f"{RO}/tz7_codes_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_v1/data/windows_cats.json", atlas="atlas.json", prefix="atlas"),
-       "1H": dict(dir=f"{RO}/tz7_codes_1h_v1", win=f"{RO}/tz7_codes_1h_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_1h_v1/data/cats.json", atlas="atlas_1h.json", prefix="atlas_1h")}[TF]
+       "1H": dict(dir=f"{RO}/tz7_codes_1h_v1", win=f"{RO}/tz7_codes_1h_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_1h_v1/data/cats.json", atlas="atlas_1h.json", prefix="atlas_1h"),
+       "1W": dict(dir=f"{RO}/tz7_codes_1w_v1", win=f"{RO}/tz7_codes_1w_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_1w_v1/data/cats.json", atlas="atlas_1w.json", prefix="atlas_1w")}[TF]
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
 A = json.load(open(f"{CFG['dir']}/{CFG['atlas']}")); CJ = json.load(open(CFG["cats"])); RAW = CJ["cats"]; CODES = A["codes"]; POS = ["m3", "m2", "m1", "p0", "p1", "p2", "p3"]
 FL = A["full_layers"]; FIELD_OF = {"code": "TZ", "suffix": "suffix", "body/wk": "body/wk", "l5": "l5", "volume": "volume", "hour": "hour", "L": "L"}

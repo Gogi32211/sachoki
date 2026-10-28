@@ -74,7 +74,7 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 
 <div class="bar">
   <span class="muted" style="font-size:12px">TF</span>
-  <div class="seg" id="tfSeg" role="group" aria-label="timeframe"><button data-tf="1D" aria-pressed="true">1D</button><button data-tf="1H" aria-pressed="false">1H</button></div>
+  <div class="seg" id="tfSeg" role="group" aria-label="timeframe"><button data-tf="1D" aria-pressed="true">1D</button><button data-tf="1H" aria-pressed="false">1H</button><button data-tf="1W" aria-pressed="false">1W</button></div>
   <span class="muted" style="font-size:12px">ტიპი</span>
   <div class="seg" id="typeSeg" role="group" aria-label="pivot type"></div>
   <span class="muted" style="font-size:12px" id="typeNote"></span>
@@ -91,7 +91,7 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 
 <section>
   <h2>1 · პოზიცია × აღწერა: ლიფტი</h2>
-  <p class="muted">ლიფტი = რამდენჯერ ხშირია ეს მნიშვნელობა ამ პოზიციაზე არჩეული ტიპის გარშემო, ვიდრე ნებისმიერ ბარზე. 1 = ჩვეულებრივი სიხშირე. შრე აირჩიე: TZ კოდი, suffix, body/wk, l5, volume, L, L·vol (1H-ზე hour-იც).</p>
+  <p class="muted">ლიფტი = რამდენჯერ ხშირია ეს მნიშვნელობა ამ პოზიციაზე არჩეული ტიპის გარშემო, ვიდრე ნებისმიერ ბარზე. 1 = ჩვეულებრივი სიხშირე. შრე აირჩიე: TZ კოდი, suffix, body/wk, l5, volume, L, L·vol (1H-ზე hour-იც). 1W = კვირის ბარები: პივოტი 3 კვირაში დასტურდება, 7 ბარი ≈ 7 კვირა.</p>
   <div class="seg" id="layerSeg" role="group" aria-label="layer"></div>
   <div class="legend"><span>×0.25</span><span class="ramp"></span><span>×4</span><span>· უჯრაზე მიიტანე მაუსი წილის და ბაზის სანახავად</span></div>
   <div class="panel scroll"><table class="heat" id="heat"></table></div>
@@ -232,7 +232,7 @@ function header(){
   $("l4cov").textContent=A.left4_cover??93.5; $("pf7cov").textContent=A.pfull7_cover?A.pfull7_cover["-1"]:93.5;
   const F=A.sample_meta.fields; $("nfields").textContent=F.length; $("nfields2").textContent=`${F.length} ველი: ${F.join(", ")}`;
   $("pfdims").textContent=(A.pfull_dims||["code","suffix","body/wk","l5","volume"]).map(k=>LNAMES[k]).join(" · ");
-  if(A.notes) $("notesP").textContent=`E1 = 2003-2012, E2 = 2013-2021 (ისტორიული ბაზა, გაკოტრებული და დელისტინგული აქციებითაც). E3 = 2022-2026 (პროდუქციის ბაზა, მხოლოდ დღეს არსებული აქციები, ანუ survivorship). ${A.notes.pivot}. ლიკვიდური ბარი = ${A.notes.liquid}. ${A.notes.catalog}. ${A.notes.equal||""}. საათები ნიუ-იორკის დროით (H1 = 09:30-10:30 … H7 = 15:30-16:00).`; else $("notesP").textContent=NOTES1D;
+  if(A.notes) $("notesP").textContent=`E1 = 2003-2012, E2 = 2013-2021 (ისტორიული ბაზა, გაკოტრებული და დელისტინგული აქციებითაც). E3 = 2022-2026 (პროდუქციის ბაზა, მხოლოდ დღეს არსებული აქციები, ანუ survivorship). ${A.notes.pivot}. ლიკვიდური ბარი = ${A.notes.liquid}. ${A.notes.catalog}. ${A.notes.equal||""}.${A.tf==="1H"?" საათები ნიუ-იორკის დროით (H1 = 09:30-10:30 … H7 = 15:30-16:00).":""}`; else $("notesP").textContent=NOTES1D;
 }
 
 let layer="code";
@@ -432,7 +432,7 @@ function load(tf){
   TF=tf; [...$("tfSeg").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.tf===tf)); SB=null; selOrder=null; layer="code";
   $("simStatus").textContent="ნიმუში იტვირთება…"; $("simOut").innerHTML=`<p class="muted">აირჩიე უჯრები და დააჭირე „ძებნა“.</p>`;
   if(NOTES1D==null)NOTES1D=$("notesP").textContent;
-  fetch(tf==="1H"?"atlas_1h.json":"atlas.json").then(r=>r.json()).then(j=>{A=j; NC=A.codes.length;
+  fetch({"1H":"atlas_1h.json","1W":"atlas_1w.json"}[tf]||"atlas.json").then(r=>r.json()).then(j=>{A=j; NC=A.codes.length;
   try{const s=localStorage.getItem("tz7type"); if(s!==null&&+s>=0&&+s<4)type=+s}catch(_){}
   header(); if(!TIPS){bindTip($("heat"),0); bindTip($("grid"),0); bindTip($("tcomp"),0); TIPS=true}
   $("slayer").innerHTML=Object.keys(A.seq3).map(k=>`<option value="${k}">${LNAMES[k]||k}</option>`).join("");
@@ -456,7 +456,7 @@ function load(tf){
   buildSimGrid(); $("simAvail").onchange=buildSimGrid; $("simGo").onclick=simRun; $("simClear").onclick=()=>{document.querySelectorAll('[id^="sg_"]').forEach(e=>e.value=""); $("simK").value=0};
   $("cmpSeg").onclick=e=>{const b=e.target.closest("button"); if(!b)return; CONTRAST=+b.dataset.c; [...$("cmpSeg").children].forEach(x=>x.setAttribute("aria-pressed",x===b)); renderAll()};
   renderInfo(); renderGeo(); renderLegend(); renderAll();
-  fetch(tf==="1H"?"sample_1h.txt":"sample.txt").then(r=>r.text()).then(t=>{const b=atob(t.trim()); SB=new Uint8Array(b.length); for(let i=0;i<b.length;i++)SB[i]=b.charCodeAt(i); $("simStatus").textContent=`ნიმუში მზადაა (${intf(A.sample_meta.n_ll)} LL + ${intf(A.sample_meta.n_hl)} HL + ${intf(A.sample_meta.n_base)} ჩვეულებრივი)`}).catch(e=>{$("simStatus").textContent="ნიმუში ვერ ჩაიტვირთა: "+e});
+  fetch({"1H":"sample_1h.txt","1W":"sample_1w.txt"}[tf]||"sample.txt").then(r=>r.text()).then(t=>{const b=atob(t.trim()); SB=new Uint8Array(b.length); for(let i=0;i<b.length;i++)SB[i]=b.charCodeAt(i); $("simStatus").textContent=`ნიმუში მზადაა (${intf(A.sample_meta.n_ll)} LL + ${intf(A.sample_meta.n_hl)} HL + ${intf(A.sample_meta.n_base)} ჩვეულებრივი)`}).catch(e=>{$("simStatus").textContent="ნიმუში ვერ ჩაიტვირთა: "+e});
 }).catch(e=>{document.querySelector(".wrap").insertAdjacentHTML("beforeend",`<p style="color:var(--z)">მონაცემები ვერ ჩაიტვირთა: ${e}</p>`)});
 }
 // ── 12 · 1D ↔ 1H link (own data file, independent of the TF switch) ──
@@ -500,6 +500,6 @@ fetch("link.json").then(r=>r.json()).then(j=>{LK=j; $("lkField").innerHTML=Objec
   ["lkEra","lkSide"].forEach(id=>$(id).onchange=renderLink); ["lkField","lkGrp","lkVs"].forEach(id=>$(id).onchange=renderLinkProfile); bindTip($("lkProf"),0); renderLink()})
   .catch(e=>{$("lkContract").textContent="1D↔1H მონაცემი ვერ ჩაიტვირთა: "+e});
 $("tfSeg").onclick=e=>{const b=e.target.closest("button"); if(!b||b.dataset.tf===TF)return; try{localStorage.setItem("tz7tf",b.dataset.tf)}catch(_){} load(b.dataset.tf)};
-let tf0="1D"; try{const s=localStorage.getItem("tz7tf"); if(s==="1H")tf0="1H"}catch(_){}
+let tf0="1D"; try{const s=localStorage.getItem("tz7tf"); if(s==="1H"||s==="1W")tf0=s}catch(_){}
 load(tf0);
 </script>
