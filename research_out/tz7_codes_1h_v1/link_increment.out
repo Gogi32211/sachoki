@@ -1,0 +1,15 @@
+[  173s] bars 23,275,222 · tickers 11,661 · 2003-09-10..2026-10-27 · src {'H': 18069514, 'P': 5205708}
+[  175s] bars without a code 14331
+[  185s] pivot check LL H: agree with stored swing_type_3 99.97 %
+[  186s] pivot check LL P: agree with stored swing_type_3 99.66 %
+[  187s] pivot check HH H: agree with stored swing_type_3 98.12 %
+[  188s] pivot check HH P: agree with stored swing_type_3 97.18 %
+[  244s] windows ok 23166150 liquid 14007902
+[  307s] fields {'TZ': 25, 'suffix': 15, 'body/wk': 15, 'gap/rng': 12, 'l5': 30, 'volume': 5, 'RSI': 9, 'L': 10}
+[  324s] rows 8458460
+[  521s] engine scored
+[  527s] 1H fields joined 96.3 %
+[  595s] a_low_pivot {"2017_21": {"engine_raw": 0.9105, "engine_refit": 0.9106, "engine+S1": 0.9187, "engine+S2": 0.9217, "S2_only": 0.9008, "n": 3436668}, "2022_26": {"engine_raw": 0.9083, "engine_refit": 0.9083, "engine+S1": 0.9154, "engine+S2": 0.9181, "S2_only": 0.8951, "n": 2485439}, "verdict_S1": {"d_2017_21": 0.0081, "d_2022_26": 0.0071, "years_positive": 1.0, "adds": false}, "verdict_S2": {"d_2017_21": 0.0111, "d_2022_26": 0.0098, "years_positive": 1.0, "adds": false}}
+[  606s] b_LL_vs_HL {"2017_21": {"engine_raw": 0.9142, "engine_refit": 0.9145, "engine+S1": 0.9145, "engine+S2": 0.9164, "S2_only": 0.7591, "n": 337862}, "2022_26": {"engine_raw": 0.9218, "engine_refit": 0.922, "engine+S1": 0.9222, "engine+S2": 0.9239, "S2_only": 0.7655, "n": 244676}, "verdict_S1": {"d_2017_21": 0.0, "d_2022_26": 0.0002, "years_positive": 0.9, "adds": false}, "verdict_S2": {"d_2017_21": 0.0019, "d_2022_26": 0.0019, "years_positive": 1.0, "adds": false}}
+[  672s] c_LL_vs_rest {"2017_21": {"engine_raw": 0.9365, "engine_refit": 0.9364, "engine+S1": 0.9441, "engine+S2": 0.9459, "S2_only": 0.9125, "n": 3436668}, "2022_26": {"engine_raw": 0.9371, "engine_refit": 0.9371, "engine+S1": 0.9433, "engine+S2": 0.9449, "S2_only": 0.9097, "n": 2485439}, "verdict_S1": {"d_2017_21": 0.0077, "d_2022_26": 0.0062, "years_positive": 1.0, "adds": false}, "verdict_S2": {"d_2017_21": 0.0095, "d_2022_26": 0.0078, "years_positive": 1.0, "adds": false}}
+[  672s] done
