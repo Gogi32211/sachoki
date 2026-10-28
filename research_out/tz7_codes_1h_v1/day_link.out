@@ -1,0 +1,83 @@
+[     5s] 1H days chunk 1/32 · days 654,731
+[     9s] 1H days chunk 2/32 · days 1,332,561
+[    12s] 1H days chunk 3/32 · days 1,910,194
+[    17s] 1H days chunk 4/32 · days 2,609,485
+[    21s] 1H days chunk 5/32 · days 3,229,612
+[    25s] 1H days chunk 6/32 · days 3,910,131
+[    30s] 1H days chunk 7/32 · days 4,622,893
+[    35s] 1H days chunk 8/32 · days 5,384,435
+[    39s] 1H days chunk 9/32 · days 6,039,790
+[    45s] 1H days chunk 10/32 · days 6,761,679
+[    51s] 1H days chunk 11/32 · days 7,554,052
+[    56s] 1H days chunk 12/32 · days 8,176,109
+[    62s] 1H days chunk 13/32 · days 8,833,816
+[    67s] 1H days chunk 14/32 · days 9,569,640
+[    73s] 1H days chunk 15/32 · days 10,259,421
+[    79s] 1H days chunk 16/32 · days 10,953,730
+[    84s] 1H days chunk 17/32 · days 11,612,655
+[    91s] 1H days chunk 18/32 · days 12,335,115
+[    96s] 1H days chunk 19/32 · days 13,026,557
+[   102s] 1H days chunk 20/32 · days 13,716,422
+[   108s] 1H days chunk 21/32 · days 14,404,077
+[   114s] 1H days chunk 22/32 · days 15,030,430
+[   120s] 1H days chunk 23/32 · days 15,737,649
+[   127s] 1H days chunk 24/32 · days 16,339,779
+[   132s] 1H days chunk 25/32 · days 17,017,834
+[   140s] 1H days chunk 26/32 · days 17,675,599
+[   147s] 1H days chunk 27/32 · days 18,310,963
+[   154s] 1H days chunk 28/32 · days 18,984,630
+[   161s] 1H days chunk 29/32 · days 19,625,627
+[   169s] 1H days chunk 30/32 · days 20,376,409
+[   177s] 1H days chunk 31/32 · days 21,012,528
+[   185s] 1H days chunk 32/32 · days 21,614,298
+[   206s] 1H days 21614298
+[   237s] 1D liquid days 13999979 {'': 12621549, 'HL': 725603, 'LL': 652827}
+[   268s] contract {'days_1d_liquid': 13999979, 'days_joined': 13651366, 'join_share_%': 97.5, 'low_match_%': 99.8, 'high_match_%': 99.8, 'low_match_%_by_era': {'E1': 99.8, 'E2': 99.9, 'E3': 99.6}}
+[   430s] tables done
+[   531s] profile {'LL': 618326, 'HL': 687023, 'none': 6292033}
+
+hour of the daily LOW (share %, matched days):
+  LL    [45.4 13.5  9.   7.2  7.6  8.8  8.4] n 636429
+  HL    [47.7 13.7  9.1  6.7  7.   7.7  8.2] n 709877
+  none  [49.6 10.3  6.8  5.4  6.4  8.3 13.1] n 12277364
+hour of the daily HIGH:
+  HH    [47.4 13.1  8.7  6.9  7.1  8.1  8.6] n 700028
+  LH    [51.4 12.5  7.9  6.2  6.5  7.4  8.1] n 674595
+  none  [49.3  9.7  6.5  5.4  6.3  8.7 14.1] n 12249428
+
+1H label of the daily-low bar  [1H LL, 1H HL, not pivot, edge] %:
+  1D LL    [99.6  0.2  0.2  0. ] n 636429
+  1D HL    [99.   0.9  0.1  0. ] n 709877
+  1D none  [25.  28.1 46.9  0. ] n 12277364
+
+P(1D LL / HL) by low hour × 1H label of the low bar (all eras; confirmed before close only for hour <= 4):
+ hour h_lab     LL     HL    none       n  P_LL_%  P_HL_%
+    1    HL    649   3625 1761403 1765677    0.04    0.21
+    1    LL 287696 334912 1245799 1868407   15.40   17.93
+    1  none    615    141 3083502 3084258    0.02    0.00
+    2    HL    140   1092  496522  497754    0.03    0.22
+    2    LL  85622  96135  468318  650075   13.17   14.79
+    2  none     60      7  297779  297846    0.02    0.00
+    3    HL    104    522  353888  354514    0.03    0.15
+    3    LL  57191  64104  364639  485934   11.77   13.19
+    3  none     20      3  122034  122057    0.02    0.00
+    4    HL     84    314  347985  348383    0.02    0.09
+    4    LL  46004  47122  320267  413393   11.13   11.40
+    4  none      0      0     781     781    0.00    0.00
+    5    HL     78    310  191982  192370    0.04    0.16
+    5    LL  48422  49043  207373  304838   15.88   16.09
+    5  none     61     58  385812  385931    0.02    0.02
+    6    HL     74    220  158473  158767    0.05    0.14
+    6    LL  55819  54205  224632  334656   16.68   16.20
+    6  none    111    129  635466  635706    0.02    0.02
+    7    HL     67    232  140214  140513    0.05    0.17
+    7    LL  53349  57371  239493  350213   15.23   16.38
+    7  none    261    329 1227456 1228046    0.02    0.03
+base P(1D LL) % on matched days 4.67 HL 5.21
+  E1 P(1D LL | 1H LL at hour h) %: {1: 15.0, 2: 12.9, 3: 11.8, 4: 11.5, 5: 16.6, 6: 17.1, 7: 14.7}
+  E2 P(1D LL | 1H LL at hour h) %: {1: 15.6, 2: 13.2, 3: 11.6, 4: 11.0, 5: 15.4, 6: 15.9, 7: 15.5}
+  E3 P(1D LL | 1H LL at hour h) %: {1: 15.8, 2: 13.6, 3: 12.2, 4: 10.7, 5: 15.6, 6: 17.3, 7: 15.7}
+
+1H pivot lows per day (0,1,2,3,4+) %: {'LL': [0.1, 76.7, 21.1, 1.6, 0.5], 'HL': [0.1, 76.7, 21.3, 1.6, 0.3], 'none': [37.3, 53.4, 8.4, 0.7, 0.2]}
+reverse (1D type of the day) [LL, HL, none] %: {'LL': {'day_low_bar': [14.4, 15.9, 69.7], 'days_with_one': [12.8, 14.2, 73.0]}, 'HL': {'day_low_bar': [0.0, 0.2, 99.8], 'days_with_one': [1.8, 2.2, 96.1]}}
+[   532s] done

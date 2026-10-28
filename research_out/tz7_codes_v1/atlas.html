@@ -175,6 +175,24 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 </section>
 
 <section>
+  <h2>12 · 1D ↔ 1H: რა ხდება საათობრივზე იმ დღეს, როცა დღიური ძირი ან მწვერვალი ფორმირდება</h2>
+  <p class="muted">თითოეული ლიკვიდური დღე (1D) დაკავშირებულია იმავე დღის 1H ბარებთან. „დღის low-ის საათი“ = რომელმა 1H ბარმა გააკეთა დღის მინიმუმი. 1H ძირი 3 საათში დასტურდება, ამიტომ H1-H4-ზე გაკეთებული ძირი დღის დახურვამდე უკვე ჩანს (✓), H5-H7-ზე კი მხოლოდ მეორე დღეს (⏩). ეს სექცია TF გადამრთველზე არ არის დამოკიდებული. მხოლოდ აღწერაა.</p>
+  <div class="controls"><label for="lkEra">ეპოქა<select id="lkEra"><option value="all">ყველა</option><option value="E1">E1 2003-12</option><option value="E2">E2 2013-21</option><option value="E3">E3 2022-26</option></select></label>
+    <label for="lkSide">მხარე<select id="lkSide"><option value="low">ძირი (LL / HL)</option><option value="high">მწვერვალი (HH / LH)</option></select></label></div>
+  <p class="mono muted" id="lkContract" style="font-size:12px"></p>
+  <div class="panel scroll"><table id="lkHour"></table></div>
+  <div class="panel scroll"><table id="lkLab"></table></div>
+  <div class="panel scroll"><table id="lkP"></table></div>
+  <div class="panel scroll"><table id="lkN"></table></div>
+  <h3 style="font-size:14px;margin:6px 0 0">1H 7-ბარიანი პროფილი იმ ბარის გარშემო, რომელმაც დღის low გააკეთა (როცა ის 1H ძირია)</h3>
+  <p class="muted">ჯგუფები: 1D LL დღე · 1D HL დღე · „მხოლოდ შიდადღიური“ = 1H ძირი იმ დღეს, რომელიც 1D-ზე ძირი არ გახდა. ფერი = ლიფტი შედარების ჯგუფთან.</p>
+  <div class="controls"><label for="lkField">ველი<select id="lkField"></select></label>
+    <label for="lkGrp">ჯგუფი<select id="lkGrp"><option value="LL">1D LL</option><option value="HL">1D HL</option><option value="none">მხოლოდ შიდადღიური</option></select></label>
+    <label for="lkVs">შედარება<select id="lkVs"><option value="none">მხოლოდ შიდადღიურთან</option><option value="HL">1D HL-თან</option><option value="LL">1D LL-თან</option></select></label></div>
+  <div class="panel scroll"><table id="lkProf"></table></div>
+</section>
+
+<section>
   <h2>ფაილები და შეზღუდვები</h2>
   <div class="note">
     <p id="notesP">E1 = 2003-2012, E2 = 2013-2021 (ისტორიული ბაზა, გაკოტრებული და დელისტინგული აქციებითაც). E3 = 2022-2026 (პროდუქციის ბაზა, მხოლოდ დღეს არსებული აქციები, ანუ survivorship). ძირები და მწვერვალები ხელახლა არის დათვლილი გაერთიანებულ სერიაზე, Williams 3-3 წესით. ლიკვიდური ბარი = close ≥ $8 და 20-დღიანი $ ბრუნვა ≥ 3 მლნ. სრული 7-კოდიანი რიგის 25⁷ შესაძლო ვარიანტიდან 7.85 მლნ გვხვდება, 5.4 მლნ მათგანი მხოლოდ ერთხელ. ამიტომ ატლასი დონეებად არის აგებული.</p>
@@ -429,6 +447,45 @@ function load(tf){
   fetch(tf==="1H"?"sample_1h.txt":"sample.txt").then(r=>r.text()).then(t=>{const b=atob(t.trim()); SB=new Uint8Array(b.length); for(let i=0;i<b.length;i++)SB[i]=b.charCodeAt(i); $("simStatus").textContent=`ნიმუში მზადაა (${intf(A.sample_meta.n_ll)} LL + ${intf(A.sample_meta.n_hl)} HL + ${intf(A.sample_meta.n_base)} ჩვეულებრივი)`}).catch(e=>{$("simStatus").textContent="ნიმუში ვერ ჩაიტვირთა: "+e});
 }).catch(e=>{document.querySelector(".wrap").insertAdjacentHTML("beforeend",`<p style="color:var(--z)">მონაცემები ვერ ჩაიტვირთა: ${e}</p>`)});
 }
+// ── 12 · 1D ↔ 1H link (own data file, independent of the TF switch) ──
+let LK=null;
+const pcts=v=>{const t=v.reduce((a,b)=>a+b,0); return v.map(x=>t?x/t*100:NaN)};
+function renderLink(){
+  if(!LK)return; const e=$("lkEra").value, side=$("lkSide").value, C=LK.contract;
+  $("lkContract").textContent=`ლიკვიდური 1D დღე ${intf(C.days_1d_liquid)} · 1H მონაცემით ${intf(C.days_joined)} (${C["join_share_%"]} %) · 1H სესიის low = დღიური low ${C["low_match_%"]} % შემთხვევაში (E1 ${C["low_match_%_by_era"].E1} · E2 ${C["low_match_%_by_era"].E2} · E3 ${C["low_match_%_by_era"].E3} %), ცხრილები მხოლოდ ამ დღეებზეა`;
+  const HT=LK["hour_"+side][e], tys=Object.keys(HT), ref=HT.none, refP=pcts(ref), hrs=[1,2,3,4,5,6,7];
+  let h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">დღის ${side==="low"?"low":"high"}-ის საათი: წილი % (ფერი = ლიფტი ჩვეულებრივ დღესთან)</caption><thead><tr><th class="l">1D ტიპი</th>${hrs.map(x=>`<th>H${x}${x<=4?" ✓":" ⏩"}</th>`).join("")}<th>n</th></tr></thead><tbody>`;
+  for(const ty of tys){const P=pcts(HT[ty]); h+=`<tr><td class="l mono">${ty==="none"?"ჩვეულებრივი":ty}</td>${P.map((x,i)=>`<td class="mono" style="background:${ty==="none"?"transparent":heatBg(x/refP[i])}">${fmt(x,1)}</td>`).join("")}<td class="mono muted">${intf(HT[ty].reduce((a,b)=>a+b,0))}</td></tr>`}
+  $("lkHour").innerHTML=h+"</tbody>";
+  const LB=LK[side==="low"?"h_lab_low":"h_lab_high"][e], lab=side==="low"?["1H LL","1H HL"]:["1H HH","1H LH"];
+  h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">იმ 1H ბარის ტიპი, რომელმაც დღის ${side==="low"?"low":"high"} გააკეთა, %</caption><thead><tr><th class="l">1D ტიპი</th><th>${lab[0]}</th><th>${lab[1]}</th><th>არ არის 1H პივოტი</th><th>კიდე (უცნობი)</th><th>n</th></tr></thead><tbody>`;
+  for(const [ty,v] of Object.entries(LB)){h+=`<tr><td class="l mono">${ty==="none"?"ჩვეულებრივი":ty}</td>${pcts(v).map(x=>`<td class="mono">${fmt(x,1)}</td>`).join("")}<td class="mono muted">${intf(v.reduce((a,b)=>a+b,0))}</td></tr>`}
+  $("lkLab").innerHTML=h+"</tbody>";
+  if(side==="low"){
+    const rows=LK.p_by_hour_piv[e].filter(r=>r[1]!=="edge"), tot=rows.reduce((s,r)=>s+r[2]+r[3]+r[4],0), bLL=rows.reduce((s,r)=>s+r[2],0)/tot, bHL=rows.reduce((s,r)=>s+r[3],0)/tot;
+    h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">P(1D ძირი | დღის low-ის საათი × ეს ბარი 1H-ზე რა არის) · ბაზა: LL ${fmt(bLL*100,1)} %, HL ${fmt(bHL*100,1)} %. ✓ = 1H ძირი დღის დახურვამდე დასტურდება</caption><thead><tr><th class="l">საათი</th><th class="l">1H ბარი</th><th>n</th><th>P(1D LL) %</th><th>ლიფტი</th><th>P(1D HL) %</th><th>LL/(LL+HL) %</th></tr></thead><tbody>`;
+    for(const [hr,hl,ll,hlv,no] of rows){const n=ll+hlv+no, p=ll/n; h+=`<tr><td class="l mono">H${hr} ${hr<=4?"✓":"⏩"}</td><td class="l mono">${hl==="none"?"არ არის პივოტი":"1H "+hl}</td><td class="mono">${intf(n)}</td><td class="mono"><span class="pbar" style="width:${Math.min(50,p*100)}px"></span>${fmt(p*100,1)}</td><td class="mono" style="background:${heatBg(p/bLL)}">×${fmt(p/bLL,2)}</td><td class="mono">${fmt(hlv/n*100,1)}</td><td class="mono">${ll+hlv?fmt(ll/(ll+hlv)*100,1):"–"}</td></tr>`}
+    $("lkP").innerHTML=h+"</tbody>";
+    const N=LK.n1h_low; h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">რამდენი 1H ძირი (LL+HL) ფორმირდება დღეში, % (ყველა ეპოქა)</caption><thead><tr><th class="l">1D ტიპი</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4+</th></tr></thead><tbody>`;
+    for(const [ty,v] of Object.entries(N))h+=`<tr><td class="l mono">${ty==="none"?"ჩვეულებრივი":ty}</td>${pcts(v).map(x=>`<td class="mono">${fmt(x,1)}</td>`).join("")}</tr>`;
+    const RV=LK.reverse; h+=`</tbody></table><table style="margin-top:10px"><caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">პირიქით: 1H ძირი → რა დღე აღმოჩნდა 1D-ზე, % (ყველა ეპოქა)</caption><thead><tr><th class="l">1H</th><th class="l">რომელი ბარი</th><th>1D LL</th><th>1D HL</th><th>ჩვეულებრივი</th></tr></thead><tbody>`;
+    for(const [ty,d] of Object.entries(RV))for(const [k,v] of Object.entries(d))h+=`<tr><td class="l mono">1H ${ty}</td><td class="l">${k==="day_low_bar"?"დღის low-ის ბარი":"დღე, სადაც ≥1 ასეთია"}</td>${pcts(v).map(x=>`<td class="mono">${fmt(x,1)}</td>`).join("")}</tr>`;
+    $("lkN").innerHTML=h+"</tbody>";
+  } else {$("lkP").innerHTML=`<caption class="muted" style="caption-side:top;text-align:left">P(1D) საათის მიხედვით ძირის მხარისთვისაა აგებული.</caption>`; $("lkN").innerHTML=""}
+  renderLinkProfile();
+}
+function renderLinkProfile(){
+  if(!LK)return; const f=$("lkField").value, P=LK.profile.fields[f], g=$("lkGrp").value, vs=$("lkVs").value, cats=P.cats;
+  const tot=(G,j)=>P.comp[G][j].reduce((a,b)=>a+b,0);
+  const order=[...cats.keys()].sort((a,b)=>P.comp[g][3][b]-P.comp[g][3][a]).slice(0,14);
+  let h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">${g==="none"?"მხოლოდ შიდადღიური":"1D "+g} (n ${intf(LK.profile.n[g]||0)}) · წილი % თითოეულ 1H პოზიციაზე · ფერი = ლიფტი ${vs==="none"?"მხოლოდ შიდადღიურთან":"1D "+vs+"-თან"}</caption><thead><tr><th class="l">${f}</th>${POS.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`;
+  for(const c of order){h+=`<tr><td class="l mono">${cats[c]}</td>`+POS.map((p,j)=>{const s=P.comp[g][j][c]/Math.max(1,tot(g,j)), b=P.comp[vs][j][c]/Math.max(1,tot(vs,j)), l=b>0?s/b:NaN;
+    return `<td class="cell mono" style="background:${g===vs?"transparent":heatBg(l)}" data-tip="${cats[c]} @ ${p} · ${fmt(s*100,2)} % vs ${fmt(b*100,2)} % · ×${fmt(l,2)}">${fmt(s*100,1)}</td>`}).join("")+"</tr>"}
+  $("lkProf").innerHTML=h+"</tbody>";
+}
+fetch("link.json").then(r=>r.json()).then(j=>{LK=j; $("lkField").innerHTML=Object.keys(LK.profile.fields).map(f=>`<option value="${f}">${f}</option>`).join("");
+  ["lkEra","lkSide"].forEach(id=>$(id).onchange=renderLink); ["lkField","lkGrp","lkVs"].forEach(id=>$(id).onchange=renderLinkProfile); bindTip($("lkProf"),0); renderLink()})
+  .catch(e=>{$("lkContract").textContent="1D↔1H მონაცემი ვერ ჩაიტვირთა: "+e});
 $("tfSeg").onclick=e=>{const b=e.target.closest("button"); if(!b||b.dataset.tf===TF)return; try{localStorage.setItem("tz7tf",b.dataset.tf)}catch(_){} load(b.dataset.tf)};
 let tf0="1D"; try{const s=localStorage.getItem("tz7tf"); if(s==="1H")tf0="1H"}catch(_){}
 load(tf0);

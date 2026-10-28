@@ -1,0 +1,19 @@
+{
+ "contract": {
+  "days_1d_liquid": 13999979,
+  "days_joined": 13651366,
+  "join_share_%": 97.5,
+  "low_match_%": 99.8,
+  "high_match_%": 99.8,
+  "low_match_%_by_era": {
+   "E1": 99.8,
+   "E2": 99.9,
+   "E3": 99.6
+  }
+ },
+ "profile_n": {
+  "LL": 618326,
+  "HL": 687023,
+  "none": 6292033
+ }
+}
