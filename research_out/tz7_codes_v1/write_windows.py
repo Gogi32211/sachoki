@@ -4,8 +4,10 @@ ticker, era (0/1/2), low_lab (1 LL, 2 HL), high_lab (1 HH, 2 LH), low_eq / high_
 import json, os
 H = "/Users/sachoki/Desktop/sachoki-desktop/research_out/tz7_codes_v1"
 exec(open(f"{H}/export_full.py").read().split("# 1. full pivot table")[0])
-POS = ["m3", "m2", "m1", "p0", "p1", "p2", "p3"]; mi = np.flatnonzero(m)
+POS = ["m3", "m2", "m1", "p0", "p1", "p2", "p3"]
 A = json.load(open(f"{H}/atlas.json"))
+# the DB grows daily: keep only windows whose p+3 bar is inside the published atlas frame (meta.last), so the rows match its counts
+D3 = np.r_[D[3:], np.full(3, "9999", dtype=D.dtype)]; mi = np.flatnonzero(m & (D3 <= A["meta"]["last"]))
 REM = {}
 for f in FN:                                    # map by NAME onto the published atlas order (the DB has grown since; value_counts order may drift)
     ac = A["full_layers"][f]["cats"]; r_ = np.full(256, 255, np.uint8)

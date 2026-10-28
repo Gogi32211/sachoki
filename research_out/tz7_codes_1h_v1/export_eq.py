@@ -4,10 +4,12 @@ on 1H 85-98 % of the 'LL' after L2 / L4 runs are such equal lows (L-layer review
   section 6  pair                                                         section 7 seq3 (every layer, down / into / up)
 so the page can show strict LL = LL − LL_eq, strict LH = LH − LH_eq and the EQ share. Only windows with an equal pivot are aggregated
 (a few % of all), keyed exactly like the published rows (categories mapped by name). Checks: LL_eq ≤ LL and LH_eq ≤ LH in every row.
-usage: python export_eq.py 1D | 1H | 1W        (descriptive only; needs low_eq / high_eq in the windows parquet)"""
+usage: python export_eq.py 1D | 1H | 1W [--clip]   (descriptive only; needs low_eq / high_eq in the windows parquet)
+--clip: when the windows were rebuilt from a DB that has drifted slightly since the atlas export (1D: rows revised / removed), an
+        eq count above its row's type count is clipped to that count instead of aborting; the clipped rows are listed in eq_meta."""
 import sys, json, time
 import numpy as np, pandas as pd, duckdb
-TF = sys.argv[1]; RO = "/Users/sachoki/Desktop/sachoki-desktop/research_out"
+TF = sys.argv[1]; CLIP = "--clip" in sys.argv; RO = "/Users/sachoki/Desktop/sachoki-desktop/research_out"
 CFG = {"1D": dict(dir=f"{RO}/tz7_codes_v1", win=f"{RO}/tz7_codes_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_v1/data/windows_cats.json", atlas="atlas.json"),
        "1H": dict(dir=f"{RO}/tz7_codes_1h_v1", win=f"{RO}/tz7_codes_1h_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_1h_v1/data/cats.json", atlas="atlas_1h.json"),
        "1W": dict(dir=f"{RO}/tz7_codes_1w_v1", win=f"{RO}/tz7_codes_1w_v1/data/windows/*.parquet", cats=f"{RO}/tz7_codes_1w_v1/data/cats.json", atlas="atlas_1w.json")}[TF]
@@ -51,7 +53,9 @@ def attach(rows, kd, D, name, ill, ilh):
     lut = {tuple(k): (le, he) for *k, le, he in D.itertuples(index=False, name=None)}; hit = 0; seen = 0
     for r in rows:
         le, he = lut.get(tuple(r[:kd]), (0, 0)); r += [int(le), int(he)]; hit += le + he > 0; seen += le + he
-        if le > r[ill] or he > r[ilh]: BAD.append((name, r[:kd], le, r[ill], he, r[ilh]))
+        if le > r[ill] or he > r[ilh]:
+            BAD.append((name, r[:kd], le, r[ill], he, r[ilh]))
+            if CLIP: r[-2], r[-1] = min(le, r[ill]), min(he, r[ilh])
     tot = int(D.LE.sum() + D.HE.sum()); log(name, "rows", len(rows), "with eq", hit, "eq covered", f"{seen / max(1, tot) * 100:.1f} %")
 
 def key_codes(D, n):                                 # code-index columns 0..n-1 → base-NC key (as left4 / core3)
@@ -62,7 +66,9 @@ D = geq([("code", p) for p in POS]); tzk = sum((D[j] >= 12).astype(np.int64) * 2
 g = pd.DataFrame({"k": tzk, "LE": D.LE, "HE": D.HE}).groupby("k").sum()
 for k, r in enumerate(A["tz_counts"]):
     le, he = (int(g.LE.get(k, 0)), int(g.HE.get(k, 0))); r += [le, he]
-    if le > r[1] or he > r[4]: BAD.append(("tz_counts", k, le, r[1], he, r[4]))
+    if le > r[1] or he > r[4]:
+        BAD.append(("tz_counts", k, le, r[1], he, r[4]))
+        if CLIP: r[-2], r[-1] = min(le, r[1]), min(he, r[4])
 lut7 = {tuple(k): (le, he) for *k, le, he in D.itertuples(index=False, name=None)}
 A["seq7_eq"] = [list(map(int, lut7.get(tuple(s), (0, 0)))) for s in A["seq7"]]; log("tz_counts + seq7_eq", len(A["seq7_eq"]))
 # sections 3 / 4: left-4 and core-3 code keys
@@ -81,8 +87,10 @@ DIMS = A["pfull_dims"]; nd = len(DIMS); PF = {}
 for k, fn in A["pfull_files"].items():
     rows = json.load(open(f"{CFG['dir']}/{fn}")); p = POS[int(k) + 3]
     attach(rows, nd, geq([(d, p) for d in DIMS]), f"pfull {k}", nd + 1, nd + 4); PF[fn] = rows
-if BAD: raise SystemExit(f"eq > type count in {len(BAD)} rows, first {BAD[:5]} — nothing written")
+if BAD and CLIP: log(f"clipped {len(BAD)} rows", BAD[:10])
+elif BAD: raise SystemExit(f"eq > type count in {len(BAD)} rows, first {BAD[:5]} — nothing written")
 for fn, rows in PF.items(): open(f"{CFG['dir']}/{fn}", "w").write(json.dumps(rows, separators=(",", ":")))
 A["eq_meta"] = {"LL_eq": int(NE[0]), "LH_eq": int(NE[1]), "row_tail": "[…, LL_eq, LH_eq] appended to tz_counts, left4, core3, pair, seq3, pfull rows; seq7_eq aligned with seq7",
-                "rule": "equal = the pivot price equals the previous pivot of that side (app: counted as LL / LH)"}
+                "rule": "equal = the pivot price equals the previous pivot of that side (app: counted as LL / LH)",
+                "clipped_rows": [list(map(str, b)) for b in BAD]}
 s = json.dumps(A, separators=(",", ":"), ensure_ascii=False); open(f"{CFG['dir']}/{CFG['atlas']}", "w").write(s); log(f"{CFG['atlas']} {len(s)/1e6:.2f} MB")

@@ -1,0 +1,34 @@
+[     0s] equal LL 3600 equal LH 4365 of LL 118654 LH 126763
+[     0s] tz_counts + seq7_eq 2360
+[     0s] left4 rows 5869 with eq 2820 eq covered 78.1 %
+[     0s] core3 rows 1964 with eq 1280 eq covered 96.3 %
+[     0s] pair rows 8291 with eq 2709 eq covered 95.4 %
+[     0s] seq3 code down rows 2740 with eq 1544 eq covered 99.1 %
+[     0s] seq3 code into rows 2742 with eq 1524 eq covered 99.0 %
+[     0s] seq3 code up rows 2752 with eq 1563 eq covered 99.2 %
+[     0s] seq3 suffix down rows 2553 with eq 1697 eq covered 99.9 %
+[     0s] seq3 suffix into rows 2553 with eq 1448 eq covered 100.0 %
+[     0s] seq3 suffix up rows 2555 with eq 1506 eq covered 99.9 %
+[     0s] seq3 body/wk down rows 2007 with eq 1105 eq covered 99.7 %
+[     0s] seq3 body/wk into rows 1997 with eq 1107 eq covered 99.8 %
+[     0s] seq3 body/wk up rows 1995 with eq 1140 eq covered 99.6 %
+[     0s] seq3 l5 down rows 1547 with eq 693 eq covered 99.1 %
+[     0s] seq3 l5 into rows 1532 with eq 647 eq covered 99.2 %
+[     0s] seq3 l5 up rows 1510 with eq 645 eq covered 99.5 %
+[     0s] seq3 volume down rows 116 with eq 107 eq covered 100.0 %
+[     0s] seq3 volume into rows 116 with eq 109 eq covered 100.0 %
+[     0s] seq3 volume up rows 116 with eq 109 eq covered 100.0 %
+[     0s] seq3 L down rows 427 with eq 356 eq covered 99.6 %
+[     0s] seq3 L into rows 428 with eq 346 eq covered 99.6 %
+[     0s] seq3 L up rows 429 with eq 344 eq covered 99.6 %
+[     0s] seq3 L·vol down rows 5854 with eq 2656 eq covered 96.1 %
+[     0s] seq3 L·vol into rows 5806 with eq 2475 eq covered 96.3 %
+[     0s] seq3 L·vol up rows 5747 with eq 2581 eq covered 96.4 %
+[     0s] pfull -3 rows 10292 with eq 3417 eq covered 72.3 %
+[     0s] pfull -2 rows 10303 with eq 3365 eq covered 72.7 %
+[     0s] pfull -1 rows 10291 with eq 3160 eq covered 77.5 %
+[     0s] pfull 0 rows 20624 with eq 3831 eq covered 81.9 %
+[     0s] pfull 1 rows 10303 with eq 3065 eq covered 74.8 %
+[     0s] pfull 2 rows 10330 with eq 3355 eq covered 73.0 %
+[     0s] pfull 3 rows 10316 with eq 3454 eq covered 71.3 %
+[     0s] atlas_1w.json 4.71 MB

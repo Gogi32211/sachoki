@@ -1,0 +1,21 @@
+[     0s] windows 2861626
+[     0s] full_layer TZ 25
+[     0s] full_layer suffix 14
+[     1s] full_layer body/wk 15
+[     1s] full_layer gap/rng 12
+[     1s] full_layer l5 30
+[     1s] full_layer volume 5
+[     1s] full_layer RSI 8
+[     1s] full_layer L 10
+[     1s] tz grid
+[     2s] catalog distinct 1667515 seen once 1189317
+[     2s] variants 2360
+[     2s] left4 5869 82.7 core3 1964
+[     2s] pfull 16800 91.5 {'-3': 9250, '-2': 9256, '-1': 9243, '0': 9241, '1': 9248, '2': 9237, '3': 9248}
+[     2s] pair / seq3
+[     3s] pivots_7x8 written
+[     4s] sample 10080000
+[    37s] LL_vs_ordinary {"availability_all_layers": {"PRE": 0.8402, "THRU_p": 0.9268, "THRU_p1": 0.9577, "FULL": 0.9641}, "single_layer_thru_p": {"TZ": 0.8184, "suffix": 0.8825, "body/wk": 0.6402, "gap/rng": 0.6325, "l5": 0.8777, "volume": 0.6812, "RSI": 0.8214, "L": 0.8084}, "all_thru_p": 0.9268, "leave_one_out_drop_thru_p": {"TZ": -0.0001, "suffix": 0.0188, "body/wk": 0.0028, "gap/rng": 0.0016, "l5": 0.0099, "volume": 0.0005, "RSI": 0.0032, "L": -0.0001}, "cumulative_thru_p": [["TZ", 0.8184], ["TZ + suffix", 0.8854], ["TZ + suffix + l5", 0.9159], ["TZ + suffix + l5 + RSI", 0.9194], ["TZ + suffix + l5 + RSI + gap/rng", 0.9227], ["TZ + suffix + l5 + RSI + gap/rng + body/wk", 0.9262], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume", 0.9269], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L", 0.9268]]}
+[    72s] LL_vs_HL {"availability_all_layers": {"PRE": 0.879, "THRU_p": 0.9196, "THRU_p1": 0.9197, "FULL": 0.9196}, "single_layer_thru_p": {"TZ": 0.7164, "suffix": 0.7381, "body/wk": 0.585, "gap/rng": 0.5918, "l5": 0.8799, "volume": 0.6602, "RSI": 0.832, "L": 0.6896}, "all_thru_p": 0.9196, "leave_one_out_drop_thru_p": {"TZ": -0.0002, "suffix": 0.0055, "body/wk": 0.0002, "gap/rng": 0.0021, "l5": 0.0439, "volume": 0.0009, "RSI": 0.0234, "L": 0.0}, "cumulative_thru_p": [["TZ", 0.7164], ["TZ + suffix", 0.7464], ["TZ + suffix + l5", 0.8878], ["TZ + suffix + l5 + RSI", 0.9149], ["TZ + suffix + l5 + RSI + gap/rng", 0.9183], ["TZ + suffix + l5 + RSI + gap/rng + body/wk", 0.9185], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume", 0.9196], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L", 0.9196]]}
+[    72s] atlas_1w.json 4.21 MB
+[    72s] RESULT {'windows': 2861626, 'base_rate_%': {'LL': 4.15, 'HL': 5.23, 'HH': 5.15, 'LH': 4.43}, 'era_corr_left4_pctLL': {'E1-E2': 0.913, 'E2-E3': 0.897, 'E1-E3': 0.893}}

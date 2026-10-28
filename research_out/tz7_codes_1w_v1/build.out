@@ -1,0 +1,10 @@
+[     0s] tickers 11060
+[     1s] chunk 1/8 · bars 588,924 · liquid windows 347,041 · LL 14,341 HL 18,170
+[     3s] chunk 2/8 · bars 681,425 · liquid windows 400,068 · LL 30,909 HL 39,140
+[     5s] chunk 3/8 · bars 690,674 · liquid windows 402,644 · LL 47,617 HL 60,192
+[     6s] chunk 4/8 · bars 675,232 · liquid windows 396,448 · LL 64,144 HL 80,971
+[     8s] chunk 5/8 · bars 668,458 · liquid windows 388,703 · LL 80,220 HL 101,293
+[     9s] chunk 6/8 · bars 655,319 · liquid windows 393,950 · LL 96,749 HL 121,793
+[    11s] chunk 7/8 · bars 644,442 · liquid windows 382,281 · LL 112,417 HL 141,725
+[    11s] chunk 8/8 · bars 233,547 · liquid windows 150,491 · LL 118,654 HL 149,524
+[    11s] done {'bars': 4838021, 'liquid_windows': 2861626, 'LL': 118654, 'HL': 149524, 'HH': 147300, 'LH': 126763, 'LL_equal': 3600, 'LH_equal': 4365, 'first': '2003-09-07', 'last': '2026-10-18'}
