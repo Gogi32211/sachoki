@@ -25,6 +25,7 @@ h1{font-size:26px;margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.01
 h2{font-size:17px;margin:0;font-weight:600;text-wrap:balance}
 p{margin:0;max-width:70ch}
 .muted{color:var(--muted)}
+.eqhi{color:var(--z);font-weight:600}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 header{display:flex;flex-direction:column;gap:10px}
 .facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px}
@@ -255,29 +256,33 @@ function groupLookup(id, rows, dims, pivDim, defaults){
   box.innerHTML=dims.map((d,j)=>{const cats=A.layers[d.layer].cats;
     return `<label for="g${id}_${j}">${d.label}<select id="g${id}_${j}"><option value="split">ცალ-ცალკე</option><option value="any">გაერთიანება</option>${cats.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}${d.layer==="code"?'<option value="T">ნებისმიერი T</option><option value="Z">ნებისმიერი Z</option>':""}</select></label>`}).join("")+
     `<label for="gn${id}">მინ. n<input id="gn${id}" type="number" value="1000" min="20" step="100" style="width:90px"></label>`+
-    `<label for="go${id}">დალაგება<select id="go${id}"><option value="p">P(ტიპი) ↓</option><option value="pa">P(ტიპი) ↑</option><option value="n">n ↓</option></select></label>`;
+    `<label for="go${id}">დალაგება<select id="go${id}"><option value="p">P(ტიპი) ↓</option><option value="pa">P(ტიპი) ↑</option><option value="ps">მკაცრი P ↓ (LL / LH)</option><option value="n">n ↓</option></select></label>`;
   defaults.forEach((v,j)=>{$(`g${id}_${j}`).value=v}); box.oninput=()=>draw();
   function draw(){
     const sel=dims.map((_,j)=>$(`g${id}_${j}`).value), mn=+$("gn"+id).value||20, ord=$("go"+id).value, t=type;
     const match=r=>sel.every((v,j)=>v==="split"||v==="any"||(v==="T"||v==="Z"?tzOf(r[j])===v:+v===r[j]));
-    const keyDims=sel.map((v,j)=>v==="any"?-1:j).filter(j=>j>=0), G=new Map();
+    const keyDims=sel.map((v,j)=>v==="any"?-1:j).filter(j=>j>=0), G=new Map(); let hasEq=false;
     for(const r of getRows()){ if(!match(r))continue; const k=keyDims.map(j=>r[j]).join(",");
-      let g=G.get(k); if(!g){g={key:keyDims.map(j=>r[j]),n:0,c:[0,0,0,0]};G.set(k,g)} g.n+=r[nd]; for(let q=0;q<4;q++)g.c[q]+=r[nd+1+q]}
-    let out=[...G.values()].filter(g=>g.n>=mn); const P=g=>g.c[t]/g.n;
-    out.sort(ord==="n"?(a,b)=>b.n-a.n:ord==="pa"?(a,b)=>P(a)-P(b):(a,b)=>P(b)-P(a));
+      let g=G.get(k); if(!g){g={key:keyDims.map(j=>r[j]),n:0,c:[0,0,0,0],e:[0,0]};G.set(k,g)} g.n+=r[nd]; for(let q=0;q<4;q++)g.c[q]+=r[nd+1+q];
+      if(r.length>=nd+7){g.e[0]+=r[nd+5]; g.e[1]+=r[nd+6]; hasEq=true}}
+    let out=[...G.values()].filter(g=>g.n>=mn); const ei=hasEq?EQI(t):-1, P=g=>g.c[t]/g.n, PS=g=>(g.c[t]-(ei<0?0:g.e[ei]))/g.n;
+    out.sort(ord==="n"?(a,b)=>b.n-a.n:ord==="pa"?(a,b)=>P(a)-P(b):ord==="ps"?(a,b)=>PS(b)-PS(a):(a,b)=>P(b)-P(a));
     const tot=out.reduce((s,g)=>s+g.n,0), totT=out.reduce((s,g)=>s+g.c[t],0);
     let h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">${intf(out.length)} კომბინაცია · ${intf(tot)} ბარი · აქედან ${A.types[t]} ${fmt(totT/tot*100,1)} % (ბაზა ${fmt(A.meta.n_type[A.types[t]]/A.meta.liquid*100,1)} %) · ნაჩვენებია პირველი 150</caption>`;
-    h+=`<thead><tr>${keyDims.map(j=>`<th class="l">${dims[j].label}</th>`).join("")}<th>n</th><th>წილი ${A.types[t]}-ებში %</th><th>ლიფტი</th><th>${A.types[t]}/(${A.types[t]}+${A.types[SIB(t)]}) %</th>${A.types.map(x=>`<th>P(${x}) %</th>`).join("")}</tr></thead><tbody>`;
+    h+=`<thead><tr>${keyDims.map(j=>`<th class="l">${dims[j].label}</th>`).join("")}<th>n</th><th>წილი ${A.types[t]}-ებში %</th><th>ლიფტი</th><th>${A.types[t]}/(${A.types[t]}+${A.types[SIB(t)]}) %</th>${A.types.map(x=>`<th>P(${x}) %</th>`).join("")}${ei<0?"":EQH(t)}</tr></thead><tbody>`;
     const NT=A.meta.n_type[A.types[t]], NB=A.meta.liquid;
     for(const g of out.slice(0,150)){
       h+=`<tr>${g.key.map((x,q)=>`<td class="l mono">${valSpan(dims[keyDims[q]].layer,x,keyDims[q]===pivDim)}</td>`).join("")}<td class="mono">${intf(g.n)}</td><td class="mono">${fmt(g.c[t]/NT*100,2)}</td><td class="mono" style="background:${heatBg((g.c[t]/NT)/(g.n/NB))}">×${fmt((g.c[t]/NT)/(g.n/NB),2)}</td><td class="mono">${fmt(pivP(g.c,t),1)}</td>`+
-        A.types.map((x,i)=>`<td class="mono"${i===t?' style="font-weight:600"':""}>${i===t?`<span class="pbar" style="width:${Math.min(50,g.c[i]/g.n*100)}px"></span>`:""}${fmt(g.c[i]/g.n*100,1)}</td>`).join("")+"</tr>"}
+        A.types.map((x,i)=>`<td class="mono"${i===t?' style="font-weight:600"':""}>${i===t?`<span class="pbar" style="width:${Math.min(50,g.c[i]/g.n*100)}px"></span>`:""}${fmt(g.c[i]/g.n*100,1)}</td>`).join("")+(ei<0?"":EQC(g.n,g.c[t],g.e[ei]))+"</tr>"}
     $("t"+id).innerHTML=h+"</tbody>";
   }
   return draw;
 }
 
 let CONTRAST=0; const SIB=t=>t^1;
+// equal pivots: the app counts a low equal to the previous pivot low as LL (and an equal high as LH); EQI = index of the eq count for the type
+const EQI=t=>t===0?0:t===3?1:-1, EQH=t=>EQI(t)<0?"":`<th title="${A.types[t]} without equal pivots (strictly ${t===0?"lower low":"lower high"})">მკაცრი ${A.types[t]} %</th><th title="share of the ${A.types[t]} cases that are equal to the previous pivot">EQ ${A.types[t]}-ში %</th>`;
+const EQC=(n,ct,e)=>`<td class="mono">${fmt((ct-e)/n*100,1)}</td><td class="mono${e/ct>=0.5?" eqhi":" muted"}">${ct?fmt(e/ct*100,0):"–"}</td>`;
 function renderInfo(){
   const I=A.info, F=A.sample_meta.fields, a=I.LL_vs_ordinary, b=I.LL_vs_HL;
   const role={"TZ":"ძირითადი სტრუქტურა (ადამიანის ენა)","suffix":"ძირითადი სტრუქტურა","l5":"რეჟიმი / სტრესი","RSI":"რეჟიმი / სტრესი","gap/rng":"სიმძიმე","volume":"სიმძიმე","body/wk":"ფორმის დეტალი","L":"წარმოებული / მეორეხარისხოვანი","hour":"სესიის საათი"};
@@ -370,18 +375,19 @@ function renderGrid(){
   for(const L of lefts){const ls=tzStr(L<<3).slice(0,4); let row=0;
     h+=`<tr><td class="l mono">${ls.slice(0,3).split("").map(x=>`<span class="${x}">${x}</span>`).join(" ")} <span class="${ls[3]} piv">[${ls[3]}]</span></td>`;
     for(const R of right){const i=(L<<3)|R, s=C[i][1+type]/nt, l=CONTRAST?s/(C[i][1+SIB(type)]/A.meta.n_type[A.types[SIB(type)]]):s/(C[i][0]/NB); row+=s;
-      h+=`<td class="cell" tabindex="0" role="button" aria-selected="${i===selOrder}" data-i="${i}" style="background:${heatBg(l)}" data-tip="${tzStr(i)} · n ${intf(C[i][1+type])} · ყველა ბარი ${intf(C[i][0])} · P(${A.types[type]}) ${fmt(C[i][1+type]/C[i][0]*100,1)} %">${fmt(s*100,2)}<small>×${fmt(l,2)}</small></td>`}
+      h+=`<td class="cell" tabindex="0" role="button" aria-selected="${i===selOrder}" data-i="${i}" style="background:${heatBg(l)}" data-tip="${tzStr(i)} · n ${intf(C[i][1+type])} · ყველა ბარი ${intf(C[i][0])} · P(${A.types[type]}) ${fmt(C[i][1+type]/C[i][0]*100,1)} %${EQI(type)>=0&&C[i].length>=13?` · მკაცრი ${fmt((C[i][1+type]-C[i][11+EQI(type)])/C[i][0]*100,1)} % · EQ ${fmt(C[i][11+EQI(type)]/C[i][1+type]*100,0)} %`:""}">${fmt(s*100,2)}<small>×${fmt(l,2)}</small></td>`}
     h+=`<td class="mono">${fmt(row*100,2)}</td></tr>`}
   $("grid").innerHTML=h+"</tbody>"; renderDrill();
 }
 function renderDrill(){
   const t=A.types[type], rows=(A.variants[t]||{})[selOrder]||[], C=A.tz_counts[selOrder], s=tzStr(selOrder);
   let h=`<h3 class="mono">${s.slice(0,3)} [${s[3]}] ${s.slice(4)} · ${t} n=${intf(C[1+type])} · ამ რიგის ბარებიდან ${t} არის ${fmt(C[1+type]/C[0]*100,1)} %</h3>`;
+  const ei=A.seq7_eq?EQI(type):-1;
   if(!rows.length){$("drill").innerHTML=h+`<p class="muted">ამ რიგს ≥3-ჯერ გამეორებული სრული კოდით ვარიანტი არ აქვს.</p>`;return}
   h+=`<p class="muted" style="margin-bottom:6px">ყველაზე ხშირი სრული 7-კოდიანი ვარიანტები. „რიგში %“ = ამ T/Z რიგის ${t}-ების წილი. „P(${t})“ = ამ კონკრეტული კოდით რიგის ყველა შემთხვევიდან რამდენი % არის ${t}.</p>`;
-  h+=`<div class="scroll"><table><thead><tr><th class="l">7 კოდი</th><th>${t} n</th><th>რიგში %</th><th>ყველა ბარი</th><th>P(${t}) %</th></tr></thead><tbody>`;
+  h+=`<div class="scroll"><table><thead><tr><th class="l">7 კოდი</th><th>${t} n</th><th>რიგში %</th><th>ყველა ბარი</th><th>P(${t}) %</th>${ei<0?"":EQH(type)}</tr></thead><tbody>`;
   for(const [si,c,b] of rows){const q=A.seq7[si];
-    h+=`<tr><td class="l mono">${q.map((x,j)=>codeSpan(x,j===3)).join(" ")}</td><td class="mono">${intf(c)}</td><td class="mono">${fmt(c/C[1+type]*100,2)}</td><td class="mono">${intf(b)}</td><td class="mono"><span class="pbar" style="width:${Math.min(60,c/b*100*0.6)}px"></span>${fmt(c/b*100,1)}</td></tr>`}
+    h+=`<tr><td class="l mono">${q.map((x,j)=>codeSpan(x,j===3)).join(" ")}</td><td class="mono">${intf(c)}</td><td class="mono">${fmt(c/C[1+type]*100,2)}</td><td class="mono">${intf(b)}</td><td class="mono"><span class="pbar" style="width:${Math.min(60,c/b*100*0.6)}px"></span>${fmt(c/b*100,1)}</td>${ei<0?"":EQC(b,c,A.seq7_eq[si][ei])}</tr>`}
   $("drill").innerHTML=h+"</tbody></table></div>";
 }
 $("grid").addEventListener("click",e=>{const c=e.target.closest("td.cell"); if(!c)return; selOrder=+c.dataset.i; renderGrid()});
@@ -391,20 +397,21 @@ function lookup(id, data, k, labels, pivIdx){
   const box=$("c"+id), opts=`<option value="">ნებისმიერი</option>`+A.codes.map((c,i)=>`<option value="${i}">${c}</option>`).join("")+`<option value="T">ნებისმიერი T</option><option value="Z">ნებისმიერი Z</option>`;
   box.innerHTML=labels.map((l,j)=>`<label for="s${id}_${j}">${l}<select id="s${id}_${j}">${opts}</select></label>`).join("")+
     `<label for="n${id}">მინ. n<input id="n${id}" type="number" value="500" min="100" step="100" style="width:90px"></label>`+
-    `<label for="o${id}">დალაგება<select id="o${id}"><option value="p">P(ტიპი) ↓</option><option value="pa">P(ტიპი) ↑</option><option value="n">n ↓</option></select></label>`;
+    `<label for="o${id}">დალაგება<select id="o${id}"><option value="p">P(ტიპი) ↓</option><option value="pa">P(ტიპი) ↑</option><option value="ps">მკაცრი P ↓ (LL / LH)</option><option value="n">n ↓</option></select></label>`;
   box.oninput=()=>draw(); const digits=key=>{const d=[];for(let j=k-1;j>=0;j--)d.push(Math.floor(key/NC**j)%NC);return d};
   data.forEach(r=>r.d=digits(r[0]));
   function draw(){
     const sel=labels.map((_,j)=>$(`s${id}_${j}`).value), mn=+$("n"+id).value||100, ord=$("o"+id).value, t=1+type+1;
     let rows=data.filter(r=>r[1]>=mn&&sel.every((v,j)=>v===""||(v==="T"||v==="Z"?tzOf(r.d[j])===v:+v===r.d[j])));
-    const P=r=>r[t]/r[1]; rows.sort(ord==="n"?(a,b)=>b[1]-a[1]:ord==="pa"?(a,b)=>P(a)-P(b):(a,b)=>P(b)-P(a));
+    const ei=data.length&&data[0].length>=14?EQI(type):-1, P=r=>r[t]/r[1], PS=r=>(r[t]-(ei<0?0:r[12+ei]))/r[1];
+    rows.sort(ord==="n"?(a,b)=>b[1]-a[1]:ord==="pa"?(a,b)=>P(a)-P(b):ord==="ps"?(a,b)=>PS(b)-PS(a):(a,b)=>P(b)-P(a));
     const tot=rows.reduce((s,r)=>s+r[1],0), totT=rows.reduce((s,r)=>s+r[t],0), isLL=type===0;
     let h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">${intf(rows.length)} კომბინაცია · ${intf(tot)} ბარი · აქედან ${A.types[type]} ${fmt(totT/tot*100,1)} % (ბაზა ${fmt(A.meta.n_type[A.types[type]]/A.meta.liquid*100,1)} %) · ნაჩვენებია პირველი 150</caption>`;
-    h+=`<thead><tr><th class="l">${labels.join(" ")}</th><th>n</th><th>${A.types[type]}/(${A.types[type]}+${A.types[SIB(type)]}) %</th>${A.types.map((x,i)=>`<th>P(${x}) %</th>`).join("")}${isLL?"<th>LL E1</th><th>LL E2</th><th>LL E3</th>":""}</tr></thead><tbody>`;
+    h+=`<thead><tr><th class="l">${labels.join(" ")}</th><th>n</th><th>${A.types[type]}/(${A.types[type]}+${A.types[SIB(type)]}) %</th>${A.types.map((x,i)=>`<th>P(${x}) %</th>`).join("")}${ei<0?"":EQH(type)}${isLL?"<th>LL E1</th><th>LL E2</th><th>LL E3</th>":""}</tr></thead><tbody>`;
     for(const r of rows.slice(0,150)){
       h+=`<tr><td class="l mono">${r.d.map((x,j)=>codeSpan(x,j===pivIdx)).join(" ")}</td><td class="mono">${intf(r[1])}</td><td class="mono">${fmt(pivP([r[2],r[3],r[4],r[5]],type),1)}</td>`+
         A.types.map((x,i)=>`<td class="mono"${i===type?' style="font-weight:600"':""}>${i===type?`<span class="pbar" style="width:${Math.min(50,r[2+i]/r[1]*100)}px"></span>`:""}${fmt(r[2+i]/r[1]*100,1)}</td>`).join("")+
-        (isLL?[0,1,2].map(e=>`<td class="mono muted">${r[6+e]>=30?fmt(r[9+e]/r[6+e]*100,1):"–"}</td>`).join(""):"")+"</tr>"}
+        (ei<0?"":EQC(r[1],r[2+type],r[12+ei]))+(isLL?[0,1,2].map(e=>`<td class="mono muted">${r[6+e]>=30?fmt(r[9+e]/r[6+e]*100,1):"–"}</td>`).join(""):"")+"</tr>"}
     $("t"+id).innerHTML=h+"</tbody>";
   }
   return draw;
@@ -417,7 +424,7 @@ function renderGeo(){
 }
 function renderAll(){
   A.types.forEach((t,i)=>$("ty"+t).setAttribute("aria-pressed",i===type));
-  $("typeNote").textContent=["LL = ძირი წინა ძირზე დაბლა","HL = ძირი წინა ძირზე მაღლა","HH = მწვერვალი წინაზე მაღლა","LH = მწვერვალი წინაზე დაბლა"][type];
+  $("typeNote").textContent=["LL = ძირი წინა ძირზე დაბლა","HL = ძირი წინა ძირზე მაღლა","HH = მწვერვალი წინაზე მაღლა","LH = მწვერვალი წინაზე დაბლა"][type]+(EQI(type)>=0?` · აპის წესით ${A.types[type]}-ში წინა პივოტის ტოლიც შედის (EQ). „მკაცრი“ სვეტი მას გამორიცხავს; EQ ≥ 50 % წითლადაა — ასეთი ${A.types[type]} ორმაგი ${type===0?"ძირია":"მწვერვალია"}, არა ახალი ${type===0?"დაბალი":"მაღალი"} წერტილი`:"");
   renderHeat(); selOrder=null; renderGrid(); draw4(); draw3(); drawF(); drawP(); drawS(); renderChange();
 }
 let NOTES1D=null, TIPS=false, TF="1D", PF={};
