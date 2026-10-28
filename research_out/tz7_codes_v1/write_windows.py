@@ -13,7 +13,7 @@ for f in FN:                                    # map by NAME onto the published
     ac = A["full_layers"][f]["cats"]; r_ = np.full(256, 255, np.uint8)
     for i, c_ in enumerate(CATS[f]): r_[i] = ac.index(c_) if c_ in ac else 255
     REM[f] = r_
-out = {"ticker": tk[mi], "era": np.select([era[mi] == "E1", era[mi] == "E2"], [0, 1], 2).astype(np.int8),
+out = {"ticker": tk[mi], "date": D[mi], "era": np.select([era[mi] == "E1", era[mi] == "E2"], [0, 1], 2).astype(np.int8),
        "low_lab": np.select([labs[0][mi], labs[1][mi]], [1, 2], 0).astype(np.int8), "high_lab": np.select([labs[2][mi], labs[3][mi]], [1, 2], 0).astype(np.int8)}
 def eqf(mask, val):                             # pivot price equal to the previous pivot of that side (same ticker) — app counts it as LL / LH
     idx = np.flatnonzero(mask); v = val[idx]; t = tk[idx]; prev = np.r_[np.nan, v[:-1]]; prev[np.r_[True, t[1:] != t[:-1]]] = np.nan
