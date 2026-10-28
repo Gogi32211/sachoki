@@ -1,0 +1,23 @@
+[     1s] 1H tickers with both windows 2058
+[     5s] chunk 1/21 · bars 2,076,677
+[     8s] chunk 2/21 · bars 2,045,359
+[    12s] chunk 3/21 · bars 2,059,818
+[    15s] chunk 4/21 · bars 2,128,346
+[    18s] chunk 5/21 · bars 2,103,889
+[    22s] chunk 6/21 · bars 2,039,797
+[    25s] chunk 7/21 · bars 2,117,769
+[    29s] chunk 8/21 · bars 2,030,567
+[    32s] chunk 9/21 · bars 2,116,797
+[    35s] chunk 10/21 · bars 2,046,457
+[    39s] chunk 11/21 · bars 2,029,572
+[    42s] chunk 12/21 · bars 2,141,939
+[    46s] chunk 13/21 · bars 2,162,532
+[    49s] chunk 14/21 · bars 2,112,081
+[    52s] chunk 15/21 · bars 1,970,375
+[    56s] chunk 16/21 · bars 1,987,570
+[    59s] chunk 17/21 · bars 2,016,303
+[    62s] chunk 18/21 · bars 1,943,963
+[    66s] chunk 19/21 · bars 2,141,057
+[    69s] chunk 20/21 · bars 2,079,431
+[    71s] chunk 21/21 · bars 1,206,884
+[    72s] {"tf": "1H", "tickers": 2058, "min_intervals": 20, "partial": {"stocks": 2058, "rho_real": 0.145, "rho_real_ci": [0.102, 0.185], "rho_null": 0.082, "null_stocks": [2057, 2057, 2057], "delta": 0.063, "delta_ci": [0.013, 0.113]}, "probe": {"stocks": 2058, "rho_real": 0.114, "rho_real_ci": [0.072, 0.155], "rho_null": 0.086, "null_stocks": [2057, 2057, 2057], "delta": 0.028, "delta_ci": [-0.021, 0.076]}, "raw_spearman_real": 0.58, "raw_spearman_null0": 0.169, "tau_median": {"real": 7.952, "null0": 8.791}, "tau_iqr_real": [7.214, 8.332], "tau_iqr_null0": [8.687, 8.894], "verdict": "STOP"}

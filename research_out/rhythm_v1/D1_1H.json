@@ -1,0 +1,58 @@
+{
+ "tf": "1H",
+ "tickers": 2058,
+ "min_intervals": 20,
+ "partial": {
+  "stocks": 2058,
+  "rho_real": 0.145,
+  "rho_real_ci": [
+   0.102,
+   0.185
+  ],
+  "rho_null": 0.082,
+  "null_stocks": [
+   2057,
+   2057,
+   2057
+  ],
+  "delta": 0.063,
+  "delta_ci": [
+   0.013,
+   0.113
+  ]
+ },
+ "probe": {
+  "stocks": 2058,
+  "rho_real": 0.114,
+  "rho_real_ci": [
+   0.072,
+   0.155
+  ],
+  "rho_null": 0.086,
+  "null_stocks": [
+   2057,
+   2057,
+   2057
+  ],
+  "delta": 0.028,
+  "delta_ci": [
+   -0.021,
+   0.076
+  ]
+ },
+ "raw_spearman_real": 0.58,
+ "raw_spearman_null0": 0.169,
+ "tau_median": {
+  "real": 7.952,
+  "null0": 8.791
+ },
+ "tau_iqr_real": [
+  7.214,
+  8.332
+ ],
+ "tau_iqr_null0": [
+  8.687,
+  8.894
+ ],
+ "verdict": "STOP"
+}

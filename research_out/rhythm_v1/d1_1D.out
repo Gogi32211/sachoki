@@ -1,0 +1,4 @@
+[     0s] 1D tickers with both windows 2611
+[     7s] chunk 1/2 · bars 4,291,122
+[    12s] chunk 2/2 · bars 3,105,826
+[    13s] {"tf": "1D", "tickers": 2611, "min_intervals": 20, "partial": {"stocks": 2546, "rho_real": 0.056, "rho_real_ci": [0.021, 0.094], "rho_null": 0.057, "null_stocks": [2537, 2537, 2546], "delta": -0.001, "delta_ci": [-0.042, 0.043]}, "probe": {"stocks": 2546, "rho_real": 0.025, "rho_real_ci": [-0.009, 0.064], "rho_null": 0.07, "null_stocks": [2537, 2537, 2546], "delta": -0.045, "delta_ci": [-0.087, -0.004]}, "raw_spearman_real": 0.43, "raw_spearman_null0": 0.137, "tau_median": {"real": 8.655, "null0": 9.005}, "tau_iqr_real": [8.056, 9.02], "tau_iqr_null0": [8.769, 9.248], "verdict": "STOP"}

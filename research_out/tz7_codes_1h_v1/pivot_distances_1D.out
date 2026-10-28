@@ -1,0 +1,15 @@
+[     0s] 1D tickers 11661
+[     2s] chunk 1/8 · bars 2,612,598 · pivots 546,664
+[     3s] chunk 2/8 · bars 3,050,335 · pivots 1,183,766
+[     5s] chunk 3/8 · bars 3,198,912 · pivots 1,853,682
+[     7s] chunk 4/8 · bars 3,135,230 · pivots 2,512,715
+[     8s] chunk 5/8 · bars 3,092,153 · pivots 3,160,217
+[    10s] chunk 6/8 · bars 2,963,990 · pivots 3,781,422
+[    12s] chunk 7/8 · bars 2,887,649 · pivots 4,384,200
+[    13s] chunk 8/8 · bars 2,334,355 · pivots 4,867,692
+[    15s] pivot_distances 4867692 /Users/sachoki/Desktop/sachoki-desktop/research_out/tz7_codes_v1/data/pivot_distances.parquet
+[    19s] 1D rows 2779659 joined 2779659 distinct 2779659 no match 0 type agreement 100.000 %
+  low_type       n  med_bars_prev_low  med_bars_prev_high  med_swing_dn
+0       HL  726903                9.0                 4.0     -5.679513
+1       LL  654280                8.0                 6.0     -9.923274
+[    52s] written
