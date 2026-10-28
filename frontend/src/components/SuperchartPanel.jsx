@@ -1109,6 +1109,8 @@ const ROWS = [
       if (s === 'LL')       return 'bg-sky-900/60 text-sky-300'
       if (s === 'HH')       return 'bg-lime-900/40 text-lime-200'
       if (s === 'LH')       return 'bg-red-900/60 text-red-300 font-semibold'
+      // equal pivot: same price as the previous pivot (counted as LL / LH) — double bottom / top, not a new extreme
+      if (s === 'EQL' || s === 'EQH') return 'bg-slate-800 text-slate-300 ring-1 ring-slate-500'
       return 'bg-md-surface-high text-md-on-surface'
     },
   },

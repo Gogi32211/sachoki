@@ -4895,6 +4895,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     _pb_stop_cause_arr   = _wy523_arr("pb_stop_cause", False)
     _pb_macro_pen_arr    = _wy523_arr("pb_macro_penalty", False)
     _swing_type_arr      = _wy523_arr("swing_type", "")
+    _swing_prev_arr      = _wy523_arr("swing_ret_from_prev", None)
 
     # GOG engine — provides SETUP, GOG_TIER, CONTEXT, GOG_SCORE per bar
     try:
@@ -5458,6 +5459,10 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         if _pb_follow_arr[i]:      wy523_list.append("FOLLOW")
         _st = _swing_type_arr[i] or ""
         if _st: wy523_list.append(_st)    # HL / LL / HH / LH
+        # equal pivot (same price as the previous pivot of that side): the app counts it as LL / LH,
+        # but on 1H 85-98 % of the "LL" after L2/L4 runs are these (TZ7 atlas review 2026-10-28) — shown, not scored
+        if _st in ("LL", "LH") and _swing_prev_arr[i] is not None and _swing_prev_arr[i] == 0.0:
+            wy523_list.append("EQL" if _st == "LL" else "EQH")
 
         # 260529 Wyckoff V2 (w2) + structure triggers (wt) — WYCK row
         wyck_list: list = []

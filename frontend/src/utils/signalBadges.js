@@ -78,7 +78,7 @@ export function getSignalFamily(raw) {
   // 260523 family (AD / WYC / PREBREAK / Pullback events / Swing)
   if (['AD-FR','AD-CLU','SPRING','SOS','UTAD','SOW','MARKUP','MKDN',
        'ACC_TR','DIST_TR','INTR','PRIME★','READY','WATCH',
-       'LVBO','WVF','W-PH','PEN','HL','LL','HH','LH'].includes(u)) return 'WY523'
+       'LVBO','WVF','W-PH','PEN','HL','LL','HH','LH','EQL','EQH'].includes(u)) return 'WY523'
 
   return 'UNKNOWN'
 }
@@ -284,6 +284,8 @@ export function getSignalBadgeClass(raw) {
       if (u === 'LL')       return 'bg-sky-900/60 text-sky-300'
       if (u === 'HH')       return 'bg-lime-900/40 text-lime-200'
       if (u === 'LH')       return 'bg-red-900/60 text-red-300 font-semibold'
+      // equal pivot: same price as the previous pivot (counted as LL / LH) — double bottom / top, not a new extreme
+      if (u === 'EQL' || u === 'EQH') return 'bg-slate-800 text-slate-300 ring-1 ring-slate-500'
       return NEUTRAL_CLS
     }
 
