@@ -1,22 +1,22 @@
 [     0s] windows 94637614
 [     6s] full_layer TZ 25
-[    12s] full_layer suffix 15
-[    18s] full_layer body/wk 15
-[    24s] full_layer gap/rng 12
-[    31s] full_layer l5 30
-[    37s] full_layer volume 5
-[    44s] full_layer RSI 9
-[    49s] full_layer L 10
-[    55s] full_layer hour 7
-[    57s] tz grid
-[    76s] catalog distinct 15929188 seen once 7502859
-[    80s] variants 4991
-[    84s] left4 32267 99.3 core3 3907
-[   102s] pfull 224237 97.8 {'-3': 147520, '-2': 147513, '-1': 147511, '0': 147460, '1': 147450, '2': 147451, '3': 147456}
-[   112s] pair / seq3
-[   154s] pivots_7x9 written
-[   200s] sample 11340000
-[   256s] LL_vs_ordinary {"availability_all_layers": {"PRE": 0.8349, "THRU_p": 0.9025, "THRU_p1": 0.9412, "FULL": 0.9497}, "single_layer_thru_p": {"TZ": 0.782, "suffix": 0.8351, "body/wk": 0.6524, "gap/rng": 0.6966, "l5": 0.8393, "volume": 0.6355, "RSI": 0.7741, "L": 0.7557, "hour": 0.6683}, "all_thru_p": 0.9025, "leave_one_out_drop_thru_p": {"TZ": 0.0008, "suffix": 0.0157, "body/wk": 0.0038, "gap/rng": 0.0021, "l5": 0.0092, "volume": -0.0004, "RSI": 0.002, "L": -0.0003, "hour": 0.0019}, "cumulative_thru_p": [["TZ", 0.782], ["TZ + suffix", 0.8498], ["TZ + suffix + l5", 0.8854], ["TZ + suffix + l5 + RSI", 0.8888], ["TZ + suffix + l5 + RSI + gap/rng", 0.8962], ["TZ + suffix + l5 + RSI + gap/rng + body/wk", 0.9008], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume", 0.901], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L", 0.9006], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L + hour", 0.9025]]}
-[   316s] LL_vs_HL {"availability_all_layers": {"PRE": 0.8573, "THRU_p": 0.9164, "THRU_p1": 0.9165, "FULL": 0.9164}, "single_layer_thru_p": {"TZ": 0.6985, "suffix": 0.7286, "body/wk": 0.5561, "gap/rng": 0.6197, "l5": 0.86, "volume": 0.5913, "RSI": 0.8116, "L": 0.663, "hour": 0.5707}, "all_thru_p": 0.9164, "leave_one_out_drop_thru_p": {"TZ": -0.0003, "suffix": 0.0187, "body/wk": -0.0002, "gap/rng": 0.0024, "l5": 0.0426, "volume": 0.0002, "RSI": 0.0197, "L": -0.0002, "hour": 0.0006}, "cumulative_thru_p": [["TZ", 0.6985], ["TZ + suffix", 0.7408], ["TZ + suffix + l5", 0.8851], ["TZ + suffix + l5 + RSI", 0.9102], ["TZ + suffix + l5 + RSI + gap/rng", 0.9154], ["TZ + suffix + l5 + RSI + gap/rng + body/wk", 0.9153], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume", 0.9156], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L", 0.9158], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L + hour", 0.9164]]}
-[   317s] atlas_1h.json 42.88 MB
-[   317s] RESULT {'windows': 94637614, 'base_rate_%': {'LL': 5.81, 'HL': 5.4, 'HH': 6.09, 'LH': 5.21}, 'era_corr_left4_pctLL': {'E1-E2': 0.969, 'E2-E3': 0.944, 'E1-E3': 0.942}}
+[    10s] full_layer suffix 15
+[    14s] full_layer body/wk 15
+[    19s] full_layer gap/rng 12
+[    24s] full_layer l5 30
+[    29s] full_layer volume 5
+[    35s] full_layer RSI 9
+[    40s] full_layer L 10
+[    45s] full_layer hour 7
+[    47s] tz grid
+[    70s] catalog distinct 15929188 seen once 7502859
+[    77s] variants 4995
+[    80s] left4 32267 99.3 core3 3907
+[   100s] pfull 224237 97.8 {'-3': 147520, '-2': 147513, '-1': 147511, '0': 147460, '1': 147450, '2': 147451, '3': 147456}
+[   110s] pair / seq3
+[   158s] pivots_7x9 written
+[   228s] sample 11340000
+[   327s] LL_vs_ordinary {"availability_all_layers": {"PRE": 0.8349, "THRU_p": 0.9025, "THRU_p1": 0.9412, "FULL": 0.9497}, "single_layer_thru_p": {"TZ": 0.782, "suffix": 0.8351, "body/wk": 0.6524, "gap/rng": 0.6966, "l5": 0.8393, "volume": 0.6355, "RSI": 0.7741, "L": 0.7557, "hour": 0.6683}, "all_thru_p": 0.9025, "leave_one_out_drop_thru_p": {"TZ": 0.0008, "suffix": 0.0157, "body/wk": 0.0038, "gap/rng": 0.0021, "l5": 0.0092, "volume": -0.0004, "RSI": 0.002, "L": -0.0003, "hour": 0.0019}, "cumulative_thru_p": [["TZ", 0.782], ["TZ + suffix", 0.8498], ["TZ + suffix + l5", 0.8854], ["TZ + suffix + l5 + RSI", 0.8888], ["TZ + suffix + l5 + RSI + gap/rng", 0.8962], ["TZ + suffix + l5 + RSI + gap/rng + body/wk", 0.9008], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume", 0.901], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L", 0.9006], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L + hour", 0.9025]]}
+[   460s] LL_vs_HL {"availability_all_layers": {"PRE": 0.8573, "THRU_p": 0.9164, "THRU_p1": 0.9165, "FULL": 0.9164}, "single_layer_thru_p": {"TZ": 0.6985, "suffix": 0.7286, "body/wk": 0.5561, "gap/rng": 0.6197, "l5": 0.86, "volume": 0.5913, "RSI": 0.8116, "L": 0.663, "hour": 0.5707}, "all_thru_p": 0.9164, "leave_one_out_drop_thru_p": {"TZ": -0.0003, "suffix": 0.0187, "body/wk": -0.0002, "gap/rng": 0.0024, "l5": 0.0426, "volume": 0.0002, "RSI": 0.0197, "L": -0.0002, "hour": 0.0006}, "cumulative_thru_p": [["TZ", 0.6985], ["TZ + suffix", 0.7408], ["TZ + suffix + l5", 0.8851], ["TZ + suffix + l5 + RSI", 0.9102], ["TZ + suffix + l5 + RSI + gap/rng", 0.9154], ["TZ + suffix + l5 + RSI + gap/rng + body/wk", 0.9153], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume", 0.9156], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L", 0.9158], ["TZ + suffix + l5 + RSI + gap/rng + body/wk + volume + L + hour", 0.9164]]}
+[   462s] atlas_1h.json 13.20 MB
+[   462s] RESULT {'windows': 94637614, 'base_rate_%': {'LL': 5.81, 'HL': 5.4, 'HH': 5.21, 'LH': 6.09}, 'era_corr_left4_pctLL': {'E1-E2': 0.969, 'E2-E3': 0.944, 'E1-E3': 0.942}}

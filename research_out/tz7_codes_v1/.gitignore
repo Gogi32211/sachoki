@@ -4,3 +4,7 @@ atlas_1h.json
 sample_1h.txt
 atlas_1h_pf7_*.json
 link.json
+atlas_pf_*.json
+atlas_1h_pf_*.json
+data/windows/
+data/windows_cats.json

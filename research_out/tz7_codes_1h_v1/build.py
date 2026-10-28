@@ -81,11 +81,15 @@ for ci0 in range(0, len(TICKERS), CHUNK):
     for k in (-3, -2, -1, 1, 2, 3):
         full7 &= same(k); wmin = np.fmin(wmin, shift(lo, k, np.nan)); wmax = np.fmax(wmax, shift(hi, k, np.nan))
     isPL = full7 & (lo == wmin); isPH = full7 & (hi == wmax)
-    def classify(mask, val):
+    def classify(mask, val, high):
+        # same convention as the 1D build / swing_classifier: low > prev → HL else LL (equal → LL); high > prev → HH else LH (equal → LH)
+        # 2026-10-28 fix: highs used the low rule (v > prev → code 2 = "LH"), i.e. HH and LH were swapped in the first 1H run
         idx = np.flatnonzero(mask); v = val[idx]; t = tk[idx]
         prev = np.r_[np.nan, v[:-1]]; prev[np.r_[True, t[1:] != t[:-1]]] = np.nan
-        lab = np.where(np.isnan(prev) | ~(prev > 0), 0, np.where(v > prev, 2, 1)).astype(np.int8); out = np.zeros(n, np.int8); out[idx] = lab; return out
-    low_lab = classify(isPL, lo); high_lab = classify(isPH, hi)          # 1 = LL / HH, 2 = HL / LH
+        up = np.where(v > prev, 1, 2) if high else np.where(v > prev, 2, 1)
+        lab = np.where(np.isnan(prev) | ~(prev > 0), 0, up).astype(np.int8); out = np.zeros(n, np.int8); out[idx] = lab
+        eq = np.zeros(n, bool); eq[idx] = v == prev; return out, eq
+    (low_lab, low_eq), (high_lab, high_eq) = classify(isPL, lo, False), classify(isPH, hi, True)   # 1 = LL / HH, 2 = HL / LH
     # liquidity (causal): previous 140 hourly bars' mean close·volume × 7 ≈ daily dollar volume
     dv = np.nan_to_num(cl * vo); cs = np.r_[0.0, np.cumsum(dv)]; gid = np.r_[0, np.cumsum(tk[1:] != tk[:-1])]
     first = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1][gid]; i = np.arange(n); lo_i = np.maximum(first, i - 140)
@@ -107,7 +111,8 @@ for ci0 in range(0, len(TICKERS), CHUNK):
     ok7 = full7.copy()
     for k in (-3, -2, -1, 0, 1, 2, 3): ok7 &= (code if k == 0 else shift(code, k, np.int16(-1))) >= 0
     m = ok7 & liq; mi = np.flatnonzero(m)
-    out = {"ticker": tk[mi], "ts": ts[mi], "era": era[mi], "band": band[mi], "low_lab": low_lab[mi], "high_lab": high_lab[mi]}
+    out = {"ticker": tk[mi], "ts": ts[mi], "era": era[mi], "band": band[mi], "low_lab": low_lab[mi], "high_lab": high_lab[mi],
+           "low_eq": low_eq[mi], "high_eq": high_eq[mi]}                 # exact tie with the previous pivot (counted as LL / LH)
     for k, pn in zip(range(-3, 4), POS):
         for f in FN:
             a = IX[f] if k == 0 else shift(IX[f], k, np.uint8(255)); out[f"f{pn}_{f}"] = a[mi]
@@ -121,6 +126,7 @@ for ci0 in range(0, len(TICKERS), CHUNK):
         GEO[nm] += np.bincount(cg[cond[g]], minlength=NC)
     TOT["bars"] += n; TOT["liquid_windows"] += int(m.sum()); TOT["tickers_with_bars"] += len(set(tk))
     for nm, arr, v in (("LL", low_lab, 1), ("HL", low_lab, 2), ("HH", high_lab, 1), ("LH", high_lab, 2)): TOT[nm] += int(((arr == v) & m).sum())
+    TOT["LL_equal"] = TOT.get("LL_equal", 0) + int((low_eq & (low_lab == 1) & m).sum()); TOT["LH_equal"] = TOT.get("LH_equal", 0) + int((high_eq & (high_lab == 2) & m).sum())
     TOT["first"] = min(TOT["first"], D.min()); TOT["last"] = max(TOT["last"], D.max())
     log(f"chunk {ci0 // CHUNK + 1}/{(len(TICKERS) + CHUNK - 1) // CHUNK} · bars {n:,} · liquid windows {int(m.sum()):,} · total {TOT['liquid_windows']:,}"
         f" · LL {TOT['LL']:,} HL {TOT['HL']:,}")

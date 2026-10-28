@@ -185,6 +185,7 @@ INFO["js_HH_LH"] = {f: [round(js(A["full_layers"][f]["comp"][2][j], A["full_laye
 A["info"] = INFO
 A["notes"] = {"liquid": "close ≥ $8 და დღიური ეკვივალენტი $ ბრუნვა (წინა 140 საათობრივი ბარის საშუალო × 7) ≥ 3 მლნ",
               "catalog": f"სრული 7-კოდიანი რიგის 25⁷ შესაძლო ვარიანტიდან {ncat/1e6:.2f} მლნ გვხვდება, {once/1e6:.2f} მლნ მხოლოდ ერთხელ",
+              "equal": f"ტოლი პივოტები (ზუსტად წინა ძირის / მწვერვალის ფასზე) აპის წესით LL-ად და LH-ად ითვლება: LL-ში {META.get('LL_equal', 0)/max(1, NT['LL'])*100:.1f} %, LH-ში {META.get('LH_equal', 0)/max(1, NT['LH'])*100:.1f} %",
               "pivot": "Williams 3-3 საათობრივ ბარებზე: პივოტი 3 საათის შემდეგ დასტურდება; 7-ბარიანი ფანჯარა ≈ ერთი სავაჭრო დღე და ხშირად ღამის გეპზე გადადის (იხ. hour ველი)"}
 A["files"] = [f"research_out/tz7_codes_1h_v1/data/pivots_7x9.parquet: ყველა ლიკვიდური 1H ძირი და მწვერვალი ({sum(NT.values())/1e6:.1f} მლნ ტიპი), 7 ბარი × 9 ველი ტექსტად, ticker / ts (UTC) / ts_et",
               f"research_out/tz7_codes_1h_v1/data/catalog_seq7.parquet: სრული კატალოგი, {ncat/1e6:.2f} მლნ სხვადასხვა რიგი, n_all / n_LL / n_HL / n_HH / n_LH, ეპოქების მიხედვით",

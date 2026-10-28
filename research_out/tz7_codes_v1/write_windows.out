@@ -1,0 +1,9 @@
+[   41s] bars 23,275,222 · tickers 11,661 · 2003-09-10..2026-10-27 · src {'H': 18069514, 'P': 5205708}
+[   42s] bars without a code 14413
+[   48s] pivot check LL H: agree with stored swing_type_3 99.97 %
+[   48s] pivot check LL P: agree with stored swing_type_3 99.65 %
+[   49s] pivot check HH H: agree with stored swing_type_3 98.12 %
+[   49s] pivot check HH P: agree with stored swing_type_3 97.15 %
+[   86s] windows ok 23165582 liquid 14007476
+[  119s] fields {'TZ': 25, 'suffix': 15, 'body/wk': 15, 'gap/rng': 12, 'l5': 30, 'volume': 5, 'RSI': 9, 'L': 10}
+[  130s] 1D windows 14007476

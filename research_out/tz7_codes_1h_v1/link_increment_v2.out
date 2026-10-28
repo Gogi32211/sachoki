@@ -1,0 +1,16 @@
+[   41s] bars 23,275,222 · tickers 11,661 · 2003-09-10..2026-10-27 · src {'H': 18069514, 'P': 5205708}
+[   42s] bars without a code 14500
+[   47s] pivot check LL H: agree with stored swing_type_3 99.97 %
+[   48s] pivot check LL P: agree with stored swing_type_3 99.64 %
+[   48s] pivot check HH H: agree with stored swing_type_3 98.12 %
+[   49s] pivot check HH P: agree with stored swing_type_3 97.12 %
+[   86s] windows ok 23164987 liquid 14007161
+[  119s] fields {'TZ': 25, 'suffix': 15, 'body/wk': 15, 'gap/rng': 12, 'l5': 30, 'volume': 5, 'RSI': 9, 'L': 10}
+[  127s] rows 7618127
+[  218s] engine scored
+[  219s] 1H low-bar fields present 99.98 % · confirmed by close 73.0 %
+[  315s] a_low_pivot {"2017_21": {"engine_raw": 0.9096, "engine_refit": 0.9097, "engine+S1": 0.9181, "engine+S2": 0.9213, "S2_only": 0.9015, "n": 2940075, "boot_dS1_95": [0.0076, 0.009], "boot_dS2_95": [0.0108, 0.0123]}, "2022_26": {"engine_raw": 0.9088, "engine_refit": 0.9088, "engine+S1": 0.9157, "engine+S2": 0.9186, "S2_only": 0.8965, "n": 2510344, "boot_dS1_95": [0.0062, 0.0077], "boot_dS2_95": [0.0092, 0.0107]}, "verdict_S1": {"d_2017_21": 0.0084, "d_2022_26": 0.0069, "years_positive": 1.0, "adds": false}, "verdict_S2": {"d_2017_21": 0.0116, "d_2022_26": 0.0098, "years_positive": 1.0, "adds": false}}
+[  325s] b_LL_vs_HL {"2017_21": {"engine_raw": 0.9141, "engine_refit": 0.9143, "engine+S1": 0.9144, "engine+S2": 0.9163, "S2_only": 0.762, "n": 288388, "boot_dS1_95": [0.0, 0.0002], "boot_dS2_95": [0.0018, 0.0023]}, "2022_26": {"engine_raw": 0.9216, "engine_refit": 0.9217, "engine+S1": 0.9219, "engine+S2": 0.9237, "S2_only": 0.7699, "n": 245863, "boot_dS1_95": [0.0001, 0.0003], "boot_dS2_95": [0.0017, 0.0024]}, "verdict_S1": {"d_2017_21": 0.0001, "d_2022_26": 0.0002, "years_positive": 0.9, "adds": false}, "verdict_S2": {"d_2017_21": 0.002, "d_2022_26": 0.002, "years_positive": 1.0, "adds": false}}
+[  412s] c_LL_vs_rest {"2017_21": {"engine_raw": 0.9355, "engine_refit": 0.9354, "engine+S1": 0.9438, "engine+S2": 0.9457, "S2_only": 0.914, "n": 2940075, "boot_dS1_95": [0.0076, 0.009], "boot_dS2_95": [0.0095, 0.0109]}, "2022_26": {"engine_raw": 0.9375, "engine_refit": 0.9375, "engine+S1": 0.9436, "engine+S2": 0.9452, "S2_only": 0.9118, "n": 2510344, "boot_dS1_95": [0.0056, 0.0068], "boot_dS2_95": [0.0072, 0.0084]}, "verdict_S1": {"d_2017_21": 0.0084, "d_2022_26": 0.0061, "years_positive": 1.0, "adds": false}, "verdict_S2": {"d_2017_21": 0.0103, "d_2022_26": 0.0077, "years_positive": 1.0, "adds": false}}
+[  421s] b2_strictLL_vs_HL {"2017_21": {"engine_raw": 0.9167, "engine_refit": 0.918, "engine+S1": 0.9183, "engine+S2": 0.9213, "S2_only": 0.7808, "n": 278067, "boot_dS1_95": [0.0002, 0.0004], "boot_dS2_95": [0.003, 0.0037]}, "2022_26": {"engine_raw": 0.9227, "engine_refit": 0.9231, "engine+S1": 0.9233, "engine+S2": 0.9255, "S2_only": 0.7766, "n": 241666, "boot_dS1_95": [0.0001, 0.0003], "boot_dS2_95": [0.002, 0.0028]}, "verdict_S1": {"d_2017_21": 0.0003, "d_2022_26": 0.0002, "years_positive": 1.0, "adds": false}, "verdict_S2": {"d_2017_21": 0.0033, "d_2022_26": 0.0024, "years_positive": 1.0, "adds": false}}
+[  421s] done

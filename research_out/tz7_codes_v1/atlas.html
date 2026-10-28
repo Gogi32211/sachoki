@@ -90,7 +90,7 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 
 <section>
   <h2>1 · პოზიცია × აღწერა: ლიფტი</h2>
-  <p class="muted">ლიფტი = რამდენჯერ ხშირია ეს მნიშვნელობა ამ პოზიციაზე არჩეული ტიპის გარშემო, ვიდრე ნებისმიერ ბარზე. 1 = ჩვეულებრივი სიხშირე. შრე აირჩიე: TZ კოდი, suffix, body/wk, l5 ან volume.</p>
+  <p class="muted">ლიფტი = რამდენჯერ ხშირია ეს მნიშვნელობა ამ პოზიციაზე არჩეული ტიპის გარშემო, ვიდრე ნებისმიერ ბარზე. 1 = ჩვეულებრივი სიხშირე. შრე აირჩიე: TZ კოდი, suffix, body/wk, l5, volume, L, L·vol (1H-ზე hour-იც).</p>
   <div class="seg" id="layerSeg" role="group" aria-label="layer"></div>
   <div class="legend"><span>×0.25</span><span class="ramp"></span><span>×4</span><span>· უჯრაზე მიიტანე მაუსი წილის და ბაზის სანახავად</span></div>
   <div class="panel scroll"><table class="heat" id="heat"></table></div>
@@ -119,7 +119,7 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 
 <section>
   <h2>5 · სრული აღწერა ნებისმიერ პოზიციაზე: <span id="pfdims">TZ · suffix · body/wk · l5 · volume</span></h2>
-  <p class="muted">თითოეულ ველზე: კონკრეტული მნიშვნელობა, „ცალ-ცალკე“ (ცხრილში ცალკე სტრიქონებად) ან „გაერთიანება“ (არ ითვალისწინებს). [p] ბარის ყველა ველი ცნობილია მისი დახურვისას. ცხრილი აგებულია უჯრებით, რომლებიც ≥20-ჯერ გვხვდება (<span id="pfcov"></span> % ბარისა).</p>
+  <p class="muted">თითოეულ ველზე: კონკრეტული მნიშვნელობა, „ცალ-ცალკე“ (ცხრილში ცალკე სტრიქონებად) ან „გაერთიანება“ (არ ითვალისწინებს). [p] ბარის ყველა ველი ცნობილია მისი დახურვისას. ცხრილი აგებულია უჯრებით, რომლებიც ≥<span id="pfmin">20</span>-ჯერ გვხვდება (<span id="pfcov"></span> % ბარისა).</p>
   <div class="controls"><span id="fwarn" class="mono" style="color:var(--z);font-size:12px" hidden>⚠ მომავალი ბარი: ეს აღწერაა, [p]-ის დახურვისას ჯერ არ ჩანს</span><label for="fpos">პოზიცია<select id="fpos"><option value="-3">p-3</option><option value="-2">p-2</option><option value="-1">p-1</option><option value="0" selected>[p]</option><option value="1">p+1</option><option value="2">p+2</option><option value="3">p+3</option></select></label></div>
   <p class="muted" style="font-size:12.5px">P(ტიპი) ყოველთვის ცენტრალურ ბარს, [p]-ს, ეხება. „წილი“ = არჩეული ტიპის რამდენ %-ს აქვს ეს აღწერა ამ პოზიციაზე, „ლიფტი“ = წილი ÷ ჩვეულებრივი სიხშირე. [p]-ზე უჯრები ≥20-ჯერ, სხვა პოზიციებზე ≥50-ჯერ (~<span id="pf7cov">93.5</span> % ბარისა).</p>
   <div class="controls" id="cf"></div>
@@ -137,7 +137,7 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
   <h2>7 · ჩამოსვლა და ასვლა: 3-ბარიანი რიგი ნებისმიერი შრით</h2>
   <p class="muted">ჩამოსვლა = p-3 p-2 p-1 (ცნობილია [p]-მდე), ასვლა = p+1 p+2 p+3 (მომავალი, ანუ აღწერა). აირჩიე შრე და მხარე. ყოველ ბარზე: მნიშვნელობა, „ცალ-ცალკე“ ან „გაერთიანება“. უჯრები ≥30-ჯერ.</p>
   <div class="controls"><label for="slayer">შრე<select id="slayer"></select></label>
-    <label for="sside">მხარე<select id="sside"><option value="down">ჩამოსვლა (p-3…p-1)</option><option value="up">ასვლა (p+1…p+3)</option></select></label></div>
+    <label for="sside">მხარე<select id="sside"><option value="down">ჩამოსვლა (p-3…p-1)</option><option value="into">p-2 → p-1 → [p] (ცნობილია [p]-ის დახურვისას)</option><option value="up">ასვლა (p+1…p+3)</option></select></label></div>
   <div class="controls" id="cs"></div>
   <div class="panel scroll"><table id="ts"></table></div>
 </section>
@@ -176,7 +176,7 @@ select,input{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--
 
 <section>
   <h2>12 · 1D ↔ 1H: რა ხდება საათობრივზე იმ დღეს, როცა დღიური ძირი ან მწვერვალი ფორმირდება</h2>
-  <p class="muted">თითოეული ლიკვიდური დღე (1D) დაკავშირებულია იმავე დღის 1H ბარებთან. „დღის low-ის საათი“ = რომელმა 1H ბარმა გააკეთა დღის მინიმუმი. 1H ძირი 3 საათში დასტურდება, ამიტომ H1-H4-ზე გაკეთებული ძირი დღის დახურვამდე უკვე ჩანს (✓), H5-H7-ზე კი მხოლოდ მეორე დღეს (⏩). ეს სექცია TF გადამრთველზე არ არის დამოკიდებული. მხოლოდ აღწერაა.</p>
+  <p class="muted">თითოეული ლიკვიდური დღე (1D) დაკავშირებულია იმავე დღის 1H ბარებთან. „დღის low-ის საათი“ = რომელმა 1H ბარმა გააკეთა დღის მინიმუმი. 1H ძირი 3 მომდევნო ბარში დასტურდება: თუ მესამე მომდევნო ბარი იმავე სესიაშია, ძირი დღის დახურვამდე უკვე ჩანს (✓), თუ არა, მხოლოდ მეორე დღეს (⏩). ჩვეულებრივ დღეს (7 ბარი) ეს H1-H4-ია, მოკლე დღეს ნაკლები. ეს სექცია TF გადამრთველზე არ არის დამოკიდებული. მხოლოდ აღწერაა.</p>
   <div class="controls"><label for="lkEra">ეპოქა<select id="lkEra"><option value="all">ყველა</option><option value="E1">E1 2003-12</option><option value="E2">E2 2013-21</option><option value="E3">E3 2022-26</option></select></label>
     <label for="lkSide">მხარე<select id="lkSide"><option value="low">ძირი (LL / HL)</option><option value="high">მწვერვალი (HH / LH)</option></select></label></div>
   <p class="mono muted" id="lkContract" style="font-size:12px"></p>
@@ -231,11 +231,11 @@ function header(){
   $("l4cov").textContent=A.left4_cover??93.5; $("pf7cov").textContent=A.pfull7_cover?A.pfull7_cover["-1"]:93.5;
   const F=A.sample_meta.fields; $("nfields").textContent=F.length; $("nfields2").textContent=`${F.length} ველი: ${F.join(", ")}`;
   $("pfdims").textContent=(A.pfull_dims||["code","suffix","body/wk","l5","volume"]).map(k=>LNAMES[k]).join(" · ");
-  if(A.notes) $("notesP").textContent=`E1 = 2003-2012, E2 = 2013-2021 (ისტორიული ბაზა, გაკოტრებული და დელისტინგული აქციებითაც). E3 = 2022-2026 (პროდუქციის ბაზა, მხოლოდ დღეს არსებული აქციები, ანუ survivorship). ${A.notes.pivot}. ლიკვიდური ბარი = ${A.notes.liquid}. ${A.notes.catalog}. საათები ნიუ-იორკის დროით (H1 = 09:30-10:30 … H7 = 15:30-16:00).`; else $("notesP").textContent=NOTES1D;
+  if(A.notes) $("notesP").textContent=`E1 = 2003-2012, E2 = 2013-2021 (ისტორიული ბაზა, გაკოტრებული და დელისტინგული აქციებითაც). E3 = 2022-2026 (პროდუქციის ბაზა, მხოლოდ დღეს არსებული აქციები, ანუ survivorship). ${A.notes.pivot}. ლიკვიდური ბარი = ${A.notes.liquid}. ${A.notes.catalog}. ${A.notes.equal||""}. საათები ნიუ-იორკის დროით (H1 = 09:30-10:30 … H7 = 15:30-16:00).`; else $("notesP").textContent=NOTES1D;
 }
 
 let layer="code";
-const LNAMES={"code":"TZ","suffix":"suffix","body/wk":"body/wk","l5":"l5","volume":"volume","hour":"hour"};
+const LNAMES={"code":"TZ","suffix":"suffix","body/wk":"body/wk","l5":"l5","volume":"volume","hour":"hour","L":"L","L·vol":"L·vol"};
 const valSpan=(lay,i,piv)=>lay==="code"?codeSpan(i,piv):`<span class="mono${piv?" piv":""}">${piv?"["+A.layers[lay].cats[i]+"]":A.layers[lay].cats[i]}</span>`;
 function renderHeat(){
   const L=A.layers[layer], sh=L.pos_share[type], base=CONTRAST?L.pos_share[SIB(type)]:L.pos_base, K=L.cats.length;
@@ -353,6 +353,8 @@ function renderLegend(){
     ["body/wk","სხეული წინა სხეულთან. <b>X</b> ≥ 1.5×, <b>S</b> შუაში, <b>M</b> ≤ 0.5×. ფითილი: <b>J</b> = doji (სხეული ≤20 % დიაპაზონის), <b>TB</b> = ზედა ფითილი ≥50 %, <b>BB</b> = ქვედა ფითილი ≥50 %, <b>F</b> = ორივე ფითილი <30 %."],
     ["l5","<b>PB/PS</b> = ფასი PSAR-ის ზემოთ ან ქვემოთ. <b>VX/VR</b> = Williams VIX-Fix-ის ნახტომი (low-დან, შიშის ზონა). <b>R2L/R2H</b> = RSI(2) &lt;20 ან &gt;80. <b>R2X/R2D</b> = RSI(2)-მა 20 ზემოთ ან 80 ქვემოთ გადაკვეთა."],
     ["volume","<b>VB</b> ძალიან მაღალი · <b>B</b> მაღალი · <b>N</b> ნორმალური · <b>L</b> დაბალი · <b>W</b> სუსტი (WLNBB volume bucket)."],
+    ["L (WLNBB l_sig)","VSA ხაზები: მოცულობა წინა ბართან (↑/↓) × დახურვა. <b>L1</b> vol↓ + close↑ · <b>L2</b> vol↓ + close ≥ წინა low · <b>L3</b> vol↑ + close↑ · <b>L4</b> vol↑ + close ≤ წინა high · <b>L5</b> vol↓ + close↓ · <b>L6</b> vol↑ + close↓. კომბინაციები: <b>L12</b> = vol↓ ზემოთ (მიწოდება არ არის) · <b>L25</b> = vol↓ ქვემოთ, მაგრამ წინა low-ის ზემოთ · <b>L46</b> = vol↑ ქვემოთ (effort ქვემოთ) · <b>L34</b> = vol↑ ზემოთ, მაგრამ წინა high-ს ვერ ასცდა (effort შედეგის გარეშე) · <b>L3</b> = vol↑ ზემოთ ახალი high-ით · <b>L5</b> = vol↓ ქვემოთ წინა low-ის ქვემოთ. <b>other</b> = იშვიათი ჩანაწერები (&lt;0.2 %)."],
+    ["L·vol","L და volume bucket ერთ ტოკენად, მაგ. <b>L46·VB</b> = vol↑ ქვემოთ დახურვით ძალიან მაღალ მოცულობაზე (effort + მისი სიძლიერე)."],
     ["hour (მხოლოდ 1H)","სესიის რომელი საათობრივი ბარია, ნიუ-იორკის დროით: <b>H1</b> = 09:30-10:30 (ღამის გეპის შემდეგ პირველი) … <b>H7</b> = 15:30-16:00 (ნახევარსაათიანი, დახურვა)."],
     ["·","ცარიელი მნიშვნელობა (მაგ. suffix-ში ფითილი წინა დიაპაზონს არ გასცდა)."]];
   $("legendLayers").innerHTML=items.map(([k,v])=>`<div><span class="mono" style="font-weight:600">${k}</span> — ${v}</div>`).join("");
@@ -418,7 +420,7 @@ function renderAll(){
   $("typeNote").textContent=["LL = ძირი წინა ძირზე დაბლა","HL = ძირი წინა ძირზე მაღლა","HH = მწვერვალი წინაზე მაღლა","LH = მწვერვალი წინაზე დაბლა"][type];
   renderHeat(); selOrder=null; renderGrid(); draw4(); draw3(); drawF(); drawP(); drawS(); renderChange();
 }
-let NOTES1D=null, TIPS=false, TF="1D";
+let NOTES1D=null, TIPS=false, TF="1D", PF={};
 function load(tf){
   TF=tf; [...$("tfSeg").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.tf===tf)); SB=null; selOrder=null; layer="code";
   $("simStatus").textContent="ნიმუში იტვირთება…"; $("simOut").innerHTML=`<p class="muted">აირჩიე უჯრები და დააჭირე „ძებნა“.</p>`;
@@ -430,16 +432,19 @@ function load(tf){
   draw4=lookup("4",A.left4,4,["p-3","p-2","p-1","[p]"],3); draw3=lookup("3",A.core3,3,["p-1","[p]","p+1"],1);
   const PD=A.pfull_dims||["code","suffix","body/wk","l5","volume"];
   $("fpos").value="0"; $("fwarn").hidden=true;
-  drawF=groupLookup("f",()=>{const k=$("fpos").value;return k==="0"?A.pfull:(A.pfull7[k]||[])},PD.map(k=>({label:LNAMES[k],layer:k})),0,PD.map((k,i)=>i<2?"split":"any"));
+  PF={}; drawF=groupLookup("f",()=>{const k=$("fpos").value; return PF[k]||(k==="0"?A.pfull:(A.pfull7[k]||[]))},PD.map(k=>({label:LNAMES[k],layer:k})),0,PD.map((k,i)=>i<2?"split":"any"));
   drawP=groupLookup("p",A.pair,[{label:"p-1 TZ",layer:"code"},{label:"p-1 suffix",layer:"suffix"},{label:"[p] TZ",layer:"code"},{label:"[p] suffix",layer:"suffix"}],2,["split","split","split","split"]);
+  const pfFile=k=>A.pfull_files?A.pfull_files[k]:(k!=="0"&&A.pfull7_files?A.pfull7_files[k]:null);
   $("fpos").onchange=()=>{const k=$("fpos").value; $("fwarn").hidden=+k<=0;
-    if(k!=="0"&&!A.pfull7[k]&&A.pfull7_files){const a0=A; $("tf").innerHTML=`<caption class="muted">იტვირთება ${POS[+k+3]}…</caption>`;
-      fetch(A.pfull7_files[k]).then(r=>r.json()).then(rows=>{if(A!==a0)return; A.pfull7[k]=rows; if($("fpos").value===k)drawF()}).catch(e=>{$("tf").innerHTML=`<caption style="color:var(--z)">ვერ ჩაიტვირთა: ${e}</caption>`}); return}
+    if(pfFile(k)&&!PF[k]){const a0=A; $("tf").innerHTML=`<caption class="muted">იტვირთება ${POS[+k+3]}…</caption>`;
+      fetch(pfFile(k)).then(r=>r.json()).then(rows=>{if(A!==a0)return; PF[k]=rows; if($("fpos").value===k)drawF()}).catch(e=>{$("tf").innerHTML=`<caption style="color:var(--z)">ვერ ჩაიტვირთა: ${e}</caption>`}); return}
     drawF()};
-  const buildSeq=()=>{const L=$("slayer").value, sd=$("sside").value, labs=sd==="down"?["p-3","p-2","p-1"]:["p+1","p+2","p+3"];
-    drawS=groupLookup("s",A.seq3[L][sd],labs.map(x=>({label:x,layer:L})),-1,["split","split","split"]); drawS()};
+  if(pfFile("0"))$("fpos").onchange();
+  const buildSeq=()=>{const L=$("slayer").value, sd=$("sside").value, labs=sd==="down"?["p-3","p-2","p-1"]:sd==="into"?["p-2","p-1","[p]"]:["p+1","p+2","p+3"];
+    if(!A.seq3[L][sd]){$("cs").innerHTML="";$("ts").innerHTML=`<caption class="muted">ეს ფანჯარა ამ TF-ისთვის ჯერ არ არის აგებული</caption>`;drawS=()=>{};return}
+    drawS=groupLookup("s",A.seq3[L][sd],labs.map(x=>({label:x,layer:L})),sd==="into"?2:-1,["split","split","split"]); drawS()};
   $("slayer").onchange=buildSeq; $("sside").onchange=buildSeq; buildSeq();
-  $("pfcov").textContent=A.pfull_cover_pct; $("pacov").textContent=A.pair_cover_pct;
+  $("pfcov").textContent=A.pfull_cover_pct; $("pfmin").textContent=A.pfull_min_n?A.pfull_min_n["0"]:20; $("pacov").textContent=A.pair_cover_pct;
   $("clField").innerHTML=Object.keys(A.full_layers).map(f=>`<option value="${f}">${f}</option>`).join(""); $("clField").onchange=renderChange; $("clFrom").onchange=renderChange;
   buildSimGrid(); $("simAvail").onchange=buildSimGrid; $("simGo").onclick=simRun; $("simClear").onclick=()=>{document.querySelectorAll('[id^="sg_"]').forEach(e=>e.value=""); $("simK").value=0};
   $("cmpSeg").onclick=e=>{const b=e.target.closest("button"); if(!b)return; CONTRAST=+b.dataset.c; [...$("cmpSeg").children].forEach(x=>x.setAttribute("aria-pressed",x===b)); renderAll()};
@@ -452,19 +457,20 @@ let LK=null;
 const pcts=v=>{const t=v.reduce((a,b)=>a+b,0); return v.map(x=>t?x/t*100:NaN)};
 function renderLink(){
   if(!LK)return; const e=$("lkEra").value, side=$("lkSide").value, C=LK.contract;
-  $("lkContract").textContent=`ლიკვიდური 1D დღე ${intf(C.days_1d_liquid)} · 1H მონაცემით ${intf(C.days_joined)} (${C["join_share_%"]} %) · 1H სესიის low = დღიური low ${C["low_match_%"]} % შემთხვევაში (E1 ${C["low_match_%_by_era"].E1} · E2 ${C["low_match_%_by_era"].E2} · E3 ${C["low_match_%_by_era"].E3} %), ცხრილები მხოლოდ ამ დღეებზეა`;
+  const W_=C["low_within_%"]||{};
+  $("lkContract").textContent=`ლიკვიდური 1D დღე ${intf(C.days_1d_liquid)} · 1H მონაცემით ${intf(C.days_joined)} (${C["join_share_%"]} %) · 1H სესიის low = დღიური low ზუსტად (≤1e-6) ${C["low_match_%"]} % დღეში (E1 ${C["low_match_%_by_era"].E1} · E2 ${C["low_match_%_by_era"].E2} · E3 ${C["low_match_%_by_era"].E3} %; ≤0.01 % ${W_["1e-4"]} %, ≤0.2 % ${W_["2e-3"]} %), ცხრილები მხოლოდ ზუსტად დამთხვეულ დღეებზეა. 1D ტოლი ძირები (წინა ძირის ფასზე) აპის წესით LL-ად ითვლება: ${C["1d_equal_share_%"]?.LL} % LL-ისა.`;
   const HT=LK["hour_"+side][e], tys=Object.keys(HT), ref=HT.none, refP=pcts(ref), hrs=[1,2,3,4,5,6,7];
-  let h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">დღის ${side==="low"?"low":"high"}-ის საათი: წილი % (ფერი = ლიფტი ჩვეულებრივ დღესთან)</caption><thead><tr><th class="l">1D ტიპი</th>${hrs.map(x=>`<th>H${x}${x<=4?" ✓":" ⏩"}</th>`).join("")}<th>n</th></tr></thead><tbody>`;
+  let h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">დღის ${side==="low"?"low":"high"}-ის საათი: წილი % (ფერი = ლიფტი ჩვეულებრივ დღესთან)</caption><thead><tr><th class="l">1D ტიპი</th>${hrs.map(x=>`<th>H${x}</th>`).join("")}<th>n</th></tr></thead><tbody>`;
   for(const ty of tys){const P=pcts(HT[ty]); h+=`<tr><td class="l mono">${ty==="none"?"ჩვეულებრივი":ty}</td>${P.map((x,i)=>`<td class="mono" style="background:${ty==="none"?"transparent":heatBg(x/refP[i])}">${fmt(x,1)}</td>`).join("")}<td class="mono muted">${intf(HT[ty].reduce((a,b)=>a+b,0))}</td></tr>`}
   $("lkHour").innerHTML=h+"</tbody>";
-  const LB=LK[side==="low"?"h_lab_low":"h_lab_high"][e], lab=side==="low"?["1H LL","1H HL"]:["1H HH","1H LH"];
-  h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">იმ 1H ბარის ტიპი, რომელმაც დღის ${side==="low"?"low":"high"} გააკეთა, %</caption><thead><tr><th class="l">1D ტიპი</th><th>${lab[0]}</th><th>${lab[1]}</th><th>არ არის 1H პივოტი</th><th>კიდე (უცნობი)</th><th>n</th></tr></thead><tbody>`;
+  const LB=LK[side==="low"?"h_lab_low":"h_lab_high"][e], lab=side==="low"?["1H LL","1H LL (ტოლი)","1H HL"]:["1H HH","1H LH","1H LH (ტოლი)"];
+  h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">იმ 1H ბარის ტიპი, რომელმაც დღის ${side==="low"?"low":"high"} გააკეთა, % · „ტოლი“ = ზუსტად წინა 1H პივოტის ფასზე (აპის წესით ${side==="low"?"LL":"LH"})</caption><thead><tr><th class="l">1D ტიპი</th>${lab.map(x=>`<th>${x}</th>`).join("")}<th>არ არის 1H პივოტი</th><th>კიდე (უცნობი)</th><th>n</th></tr></thead><tbody>`;
   for(const [ty,v] of Object.entries(LB)){h+=`<tr><td class="l mono">${ty==="none"?"ჩვეულებრივი":ty}</td>${pcts(v).map(x=>`<td class="mono">${fmt(x,1)}</td>`).join("")}<td class="mono muted">${intf(v.reduce((a,b)=>a+b,0))}</td></tr>`}
   $("lkLab").innerHTML=h+"</tbody>";
   if(side==="low"){
-    const rows=LK.p_by_hour_piv[e].filter(r=>r[1]!=="edge"), tot=rows.reduce((s,r)=>s+r[2]+r[3]+r[4],0), bLL=rows.reduce((s,r)=>s+r[2],0)/tot, bHL=rows.reduce((s,r)=>s+r[3],0)/tot;
-    h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">P(1D ძირი | დღის low-ის საათი × ეს ბარი 1H-ზე რა არის) · ბაზა: LL ${fmt(bLL*100,1)} %, HL ${fmt(bHL*100,1)} %. ✓ = 1H ძირი დღის დახურვამდე დასტურდება</caption><thead><tr><th class="l">საათი</th><th class="l">1H ბარი</th><th>n</th><th>P(1D LL) %</th><th>ლიფტი</th><th>P(1D HL) %</th><th>LL/(LL+HL) %</th></tr></thead><tbody>`;
-    for(const [hr,hl,ll,hlv,no] of rows){const n=ll+hlv+no, p=ll/n; h+=`<tr><td class="l mono">H${hr} ${hr<=4?"✓":"⏩"}</td><td class="l mono">${hl==="none"?"არ არის პივოტი":"1H "+hl}</td><td class="mono">${intf(n)}</td><td class="mono"><span class="pbar" style="width:${Math.min(50,p*100)}px"></span>${fmt(p*100,1)}</td><td class="mono" style="background:${heatBg(p/bLL)}">×${fmt(p/bLL,2)}</td><td class="mono">${fmt(hlv/n*100,1)}</td><td class="mono">${ll+hlv?fmt(ll/(ll+hlv)*100,1):"–"}</td></tr>`}
+    const rows=LK.p_by_hour_piv[e].filter(r=>r[1]!=="edge"&&r[3]+r[4]+r[5]>=200), tot=rows.reduce((s,r)=>s+r[3]+r[4]+r[5],0), bLL=rows.reduce((s,r)=>s+r[3],0)/tot, bHL=rows.reduce((s,r)=>s+r[4],0)/tot;
+    h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">P(1D ძირი | დღის low-ის საათი × ეს ბარი 1H-ზე რა არის) · ბაზა: LL ${fmt(bLL*100,1)} %, HL ${fmt(bHL*100,1)} %. ✓ = მესამე მომდევნო 1H ბარი იმავე სესიაშია, ანუ 1H ძირი დღის დახურვამდე დასტურდება (ფაქტობრივი ბარების რაოდენობით); ⏩ = მხოლოდ შემდეგ დღეს · n ≥ 200</caption><thead><tr><th class="l">საათი</th><th class="l">1H ბარი</th><th>n</th><th>P(1D LL) %</th><th>ლიფტი</th><th>P(1D HL) %</th><th>LL/(LL+HL) %</th></tr></thead><tbody>`;
+    for(const [hr,hl,cf,ll,hlv,no] of rows){const n=ll+hlv+no, p=ll/n; h+=`<tr><td class="l mono">H${hr} ${cf?"✓":"⏩"}</td><td class="l mono">${hl==="none"?"არ არის პივოტი":"1H "+hl}</td><td class="mono">${intf(n)}</td><td class="mono"><span class="pbar" style="width:${Math.min(50,p*100)}px"></span>${fmt(p*100,1)}</td><td class="mono" style="background:${heatBg(p/bLL)}">×${fmt(p/bLL,2)}</td><td class="mono">${fmt(hlv/n*100,1)}</td><td class="mono">${ll+hlv?fmt(ll/(ll+hlv)*100,1):"–"}</td></tr>`}
     $("lkP").innerHTML=h+"</tbody>";
     const N=LK.n1h_low; h=`<caption class="muted" style="caption-side:top;text-align:left;padding-bottom:6px">რამდენი 1H ძირი (LL+HL) ფორმირდება დღეში, % (ყველა ეპოქა)</caption><thead><tr><th class="l">1D ტიპი</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4+</th></tr></thead><tbody>`;
     for(const [ty,v] of Object.entries(N))h+=`<tr><td class="l mono">${ty==="none"?"ჩვეულებრივი":ty}</td>${pcts(v).map(x=>`<td class="mono">${fmt(x,1)}</td>`).join("")}</tr>`;

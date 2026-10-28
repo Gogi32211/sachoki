@@ -1,0 +1,16 @@
+[     1s] layers L, L·vol 49
+[     1s] seq3 code {'down': 3957, 'into': 3958, 'up': 3959}
+[     1s] seq3 suffix {'down': 2716, 'into': 2716, 'up': 2715}
+[     2s] seq3 body/wk {'down': 2562, 'into': 2561, 'up': 2549}
+[     2s] seq3 l5 {'down': 2467, 'into': 2460, 'up': 2422}
+[     2s] seq3 volume {'down': 122, 'into': 123, 'up': 122}
+[     2s] seq3 L {'down': 515, 'into': 514, 'up': 514}
+[     3s] seq3 L·vol {'down': 10381, 'into': 10362, 'up': 10274}
+[     3s] pfull -3 35970 min n 50 cover 88.9 1.0 MB
+[     3s] pfull -2 35940 min n 50 cover 88.9 1.0 MB
+[     4s] pfull -1 35931 min n 50 cover 89.0 1.0 MB
+[     4s] pfull 0 61501 min n 20 cover 94.7 1.7 MB
+[     4s] pfull 1 35870 min n 50 cover 89.0 1.0 MB
+[     5s] pfull 2 35868 min n 50 cover 89.0 1.0 MB
+[     5s] pfull 3 35860 min n 50 cover 89.0 1.0 MB
+[     5s] atlas.json 6.26 MB
