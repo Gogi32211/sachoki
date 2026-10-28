@@ -5458,11 +5458,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         if _pb_fly_cd_c_arr[i]:    wy523_list.append("FLY-C")
         if _pb_follow_arr[i]:      wy523_list.append("FOLLOW")
         _st = _swing_type_arr[i] or ""
-        if _st: wy523_list.append(_st)    # HL / LL / HH / LH
-        # equal pivot (same price as the previous pivot of that side): the app counts it as LL / LH,
-        # but on 1H 85-98 % of the "LL" after L2/L4 runs are these (TZ7 atlas review 2026-10-28) — shown, not scored
+        # swing chip with the strict logic (user 2026-10-28): LL / HH = strictly lower low / higher high; a pivot at exactly the
+        # previous pivot's price shows as EQL / EQH instead of LL / LH (on 1H 85-98 % of the "LL" after L2/L4 runs are these —
+        # TZ7 atlas review). Display only: swing_type in the data, filters and research keep the app convention (equal → LL / LH).
         if _st in ("LL", "LH") and _swing_prev_arr[i] is not None and _swing_prev_arr[i] == 0.0:
             wy523_list.append("EQL" if _st == "LL" else "EQH")
+        elif _st:
+            wy523_list.append(_st)        # HL / LL / HH / LH
 
         # 260529 Wyckoff V2 (w2) + structure triggers (wt) — WYCK row
         wyck_list: list = []
