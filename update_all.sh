@@ -283,6 +283,18 @@ curl -sf -X POST --max-time 1500 "http://127.0.0.1:$PORT/api/studio/edge-refresh
   || { echo "  ⚠ edge re-warm failed (intraday flags on the newest bar stay missing until the next night)"; DEGRADED=1; }
 echo
 
+# ── 🗄️ research archives top-up (2026-10-29, user: "1m ukve gamis ganaxlebashi") ─────────────────────────────
+# grouped daily + 1-minute (intraday_1m/B prod tickers + ETFs, live C census names) through yesterday, on the research
+# SSD; split tickers are re-fetched whole (no basis seam). ~4 min, runs last so it never overlaps the intraday writer.
+# Non-fatal: a failure only leaves the archive one night behind (the next run catches up from the last stored day).
+if [ -d /Volumes/QUANT_RESEARCH/source_data/massive/intraday_1m ]; then
+  echo "──── 🗄️ 1m + grouped-daily archive top-up  ($(date '+%T')) ────"
+  ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && nice -n 10 .venv/bin/python m1_daily_update.py --threads 16 ) \
+    || echo "  ⚠ archive top-up failed (1m / grouped daily stay one night behind)"
+else
+  echo "  (archive top-up skipped — QUANT_RESEARCH volume not mounted)"
+fi
+
 # ── 🔷 SHAPE × CONTEXT (2026-09-10) ───────────────────────────────────────────
 # The TradingView "260910_SHAPE_CTX" script ported for display: the seven body-nest shapes under
 # the Pine display priority (MTH > CL4 > MID > EXP > CON > LST > WRP), the ↑↓ arrow on the swallow
