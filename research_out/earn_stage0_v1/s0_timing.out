@@ -1,0 +1,14 @@
+[    0s] primary events 304462 with fetched release text 304446
+[    1s] calibration: cued 8-K lag-0 AMC-accepted 6958 BMO-cued share 5.7 % → uncued AMC HIGH
+[    2s] timing table 304462 {'HIGH': 172870, 'MEDIUM': 120995, 'LOW': 10597}
+[    5s] bars hist 14728812
+[   37s] bars prod 4573728
+/Users/sachoki/Desktop/sachoki-desktop/research_out/earn_stage0_v1/s0_timing.py:140: RuntimeWarning: divide by zero encountered in divide
+  ar = np.abs(np.r_[np.nan, cl[1:] / cl[:-1] - 1])
+/Users/sachoki/Desktop/sachoki-desktop/research_out/earn_stage0_v1/s0_timing.py:140: RuntimeWarning: invalid value encountered in divide
+  ar = np.abs(np.r_[np.nan, cl[1:] / cl[:-1] - 1])
+/Users/sachoki/Desktop/sachoki-desktop/research_out/earn_stage0_v1/s0_timing.py:140: RuntimeWarning: divide by zero encountered in divide
+  ar = np.abs(np.r_[np.nan, cl[1:] / cl[:-1] - 1])
+/Users/sachoki/Desktop/sachoki-desktop/research_out/earn_stage0_v1/s0_timing.py:140: RuntimeWarning: invalid value encountered in divide
+  ar = np.abs(np.r_[np.nan, cl[1:] / cl[:-1] - 1])
+[   45s] QC written

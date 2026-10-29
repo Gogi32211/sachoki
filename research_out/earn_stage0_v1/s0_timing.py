@@ -128,7 +128,9 @@ if not NO_QC:
         sub = E[(E.db == db) & (E.timing_class != "LOW")]
         if sub.empty: continue
         c = duckdb.connect(path, read_only=True); c.execute("SET memory_limit='4GB'")
-        B = c.execute("SELECT ticker, CAST(date AS VARCHAR)[:10] d, close, volume FROM bars WHERE ticker IN (SELECT UNNEST(?)) ORDER BY ticker, date",
+        # data contract: prod repeats a ticker-day once per universe (~40 % dup rows) → one row per ticker-day, as the atlas builds
+        B = c.execute("SELECT ticker, CAST(date AS VARCHAR)[:10] d, close, volume FROM bars WHERE ticker IN (SELECT UNNEST(?)) "
+                      "QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY ticker) = 1 ORDER BY ticker, date",
                       [sorted(set(sub.series))]).fetchdf()
         log("bars", db, len(B))
         for tk, g in B.groupby("ticker", sort=False):

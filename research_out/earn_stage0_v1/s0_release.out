@@ -1,0 +1,300 @@
+[     1s] filings to fetch 298175 done 300
+[   376s] fetched 1000 release_date found 88.5 % time cue 7.8 %
+[   784s] fetched 2000 release_date found 91.5 % time cue 5.8 %
+[  1253s] fetched 3000 release_date found 90.2 % time cue 5.1 %
+[  1720s] fetched 4000 release_date found 90.6 % time cue 6.7 %
+[  2179s] fetched 5000 release_date found 91.6 % time cue 6.2 %
+[  2621s] fetched 6000 release_date found 92.4 % time cue 6.2 %
+[  3407s] fetched 7000 release_date found 92.0 % time cue 5.7 %
+[  3712s] fetched 8000 release_date found 90.5 % time cue 5.4 %
+[  4044s] fetched 9000 release_date found 90.2 % time cue 5.4 %
+[  4379s] fetched 10000 release_date found 89.8 % time cue 5.3 %
+[  4720s] fetched 11000 release_date found 90.1 % time cue 5.8 %
+[  5039s] fetched 12000 release_date found 89.9 % time cue 5.7 %
+[  5475s] fetched 13000 release_date found 90.2 % time cue 5.8 %
+[  5854s] fetched 14000 release_date found 90.4 % time cue 6.0 %
+[  6181s] fetched 15000 release_date found 90.6 % time cue 5.9 %
+[  6531s] fetched 16000 release_date found 90.6 % time cue 6.0 %
+[  6865s] fetched 17000 release_date found 90.3 % time cue 5.8 %
+[  7201s] fetched 18000 release_date found 90.3 % time cue 5.7 %
+[  7536s] fetched 19000 release_date found 90.2 % time cue 5.6 %
+[  7855s] fetched 20000 release_date found 90.3 % time cue 5.5 %
+[  8201s] fetched 21000 release_date found 90.5 % time cue 5.7 %
+[  8550s] fetched 22000 release_date found 90.7 % time cue 5.7 %
+[  8889s] fetched 23000 release_date found 90.6 % time cue 5.7 %
+[  9237s] fetched 24000 release_date found 90.8 % time cue 5.7 %
+[  9586s] fetched 25000 release_date found 90.8 % time cue 5.7 %
+[  9917s] fetched 26000 release_date found 90.7 % time cue 5.9 %
+[ 10254s] fetched 27000 release_date found 91.0 % time cue 5.8 %
+[ 10602s] fetched 28000 release_date found 91.1 % time cue 6.0 %
+[ 10938s] fetched 29000 release_date found 91.2 % time cue 6.1 %
+[ 11275s] fetched 30000 release_date found 91.2 % time cue 6.0 %
+[ 11604s] fetched 31000 release_date found 91.2 % time cue 5.8 %
+[ 11952s] fetched 32000 release_date found 91.4 % time cue 5.8 %
+[ 12379s] fetched 33000 release_date found 91.5 % time cue 6.0 %
+[ 12719s] fetched 34000 release_date found 91.4 % time cue 6.0 %
+[ 13061s] fetched 35000 release_date found 91.5 % time cue 6.1 %
+[ 13393s] fetched 36000 release_date found 91.5 % time cue 6.2 %
+[ 13760s] fetched 37000 release_date found 91.6 % time cue 6.1 %
+[ 14088s] fetched 38000 release_date found 91.6 % time cue 6.1 %
+[ 14436s] fetched 39000 release_date found 91.6 % time cue 6.0 %
+[ 14769s] fetched 40000 release_date found 91.6 % time cue 5.9 %
+[ 15111s] fetched 41000 release_date found 91.6 % time cue 6.0 %
+[ 15441s] fetched 42000 release_date found 91.5 % time cue 6.2 %
+[ 15783s] fetched 43000 release_date found 91.6 % time cue 6.3 %
+[ 16108s] fetched 44000 release_date found 91.4 % time cue 6.2 %
+[ 16458s] fetched 45000 release_date found 91.4 % time cue 6.2 %
+[ 16799s] fetched 46000 release_date found 91.5 % time cue 6.2 %
+[ 17143s] fetched 47000 release_date found 91.5 % time cue 6.3 %
+[ 17465s] fetched 48000 release_date found 91.5 % time cue 6.2 %
+[ 17802s] fetched 49000 release_date found 91.5 % time cue 6.3 %
+[ 18141s] fetched 50000 release_date found 91.6 % time cue 6.2 %
+[ 18487s] fetched 51000 release_date found 91.7 % time cue 6.4 %
+[ 18815s] fetched 52000 release_date found 91.6 % time cue 6.4 %
+[ 19164s] fetched 53000 release_date found 91.7 % time cue 6.5 %
+[ 19696s] fetched 54000 release_date found 91.7 % time cue 6.4 %
+[ 20029s] fetched 55000 release_date found 91.7 % time cue 6.4 %
+[ 20363s] fetched 56000 release_date found 91.8 % time cue 6.4 %
+[ 20700s] fetched 57000 release_date found 91.7 % time cue 6.5 %
+[ 21057s] fetched 58000 release_date found 91.7 % time cue 6.6 %
+[ 21403s] fetched 59000 release_date found 91.7 % time cue 6.7 %
+[ 21721s] fetched 60000 release_date found 91.5 % time cue 6.6 %
+[ 22061s] fetched 61000 release_date found 91.4 % time cue 6.6 %
+[ 22410s] fetched 62000 release_date found 91.5 % time cue 6.6 %
+[ 22764s] fetched 63000 release_date found 91.5 % time cue 6.6 %
+[ 23086s] fetched 64000 release_date found 91.5 % time cue 6.6 %
+[ 23438s] fetched 65000 release_date found 91.5 % time cue 6.6 %
+[ 23795s] fetched 66000 release_date found 91.5 % time cue 6.6 %
+[ 24124s] fetched 67000 release_date found 91.5 % time cue 6.6 %
+[ 24472s] fetched 68000 release_date found 91.5 % time cue 6.6 %
+[ 24798s] fetched 69000 release_date found 91.5 % time cue 6.6 %
+[ 25123s] fetched 70000 release_date found 91.4 % time cue 6.7 %
+[ 25452s] fetched 71000 release_date found 91.3 % time cue 6.7 %
+[ 25787s] fetched 72000 release_date found 91.2 % time cue 6.7 %
+[ 26122s] fetched 73000 release_date found 91.3 % time cue 6.7 %
+[ 26596s] fetched 74000 release_date found 91.2 % time cue 6.7 %
+[ 26930s] fetched 75000 release_date found 91.3 % time cue 6.7 %
+[ 27282s] fetched 76000 release_date found 91.3 % time cue 6.7 %
+[ 27620s] fetched 77000 release_date found 91.3 % time cue 6.8 %
+[ 27937s] fetched 78000 release_date found 91.2 % time cue 6.7 %
+[ 28270s] fetched 79000 release_date found 91.1 % time cue 6.8 %
+[ 28731s] fetched 80000 release_date found 91.1 % time cue 6.8 %
+[ 29062s] fetched 81000 release_date found 91.0 % time cue 6.8 %
+[ 29396s] fetched 82000 release_date found 91.0 % time cue 6.8 %
+[ 29738s] fetched 83000 release_date found 91.0 % time cue 6.8 %
+[ 30070s] fetched 84000 release_date found 91.0 % time cue 6.9 %
+[ 30409s] fetched 85000 release_date found 90.9 % time cue 6.9 %
+[ 30762s] fetched 86000 release_date found 91.0 % time cue 6.9 %
+[ 31098s] fetched 87000 release_date found 91.0 % time cue 6.9 %
+[ 31440s] fetched 88000 release_date found 91.1 % time cue 6.9 %
+[ 31788s] fetched 89000 release_date found 91.1 % time cue 6.9 %
+[ 32122s] fetched 90000 release_date found 91.1 % time cue 6.9 %
+[ 32468s] fetched 91000 release_date found 91.1 % time cue 6.8 %
+[ 32813s] fetched 92000 release_date found 91.2 % time cue 6.8 %
+[ 33304s] fetched 93000 release_date found 91.2 % time cue 6.8 %
+[ 33663s] fetched 94000 release_date found 91.2 % time cue 6.8 %
+[ 34256s] fetched 95000 release_date found 91.2 % time cue 6.8 %
+[ 34679s] fetched 96000 release_date found 91.2 % time cue 6.8 %
+[ 35118s] fetched 97000 release_date found 91.3 % time cue 6.8 %
+[ 35560s] fetched 98000 release_date found 91.3 % time cue 6.8 %
+[ 36009s] fetched 99000 release_date found 91.3 % time cue 6.8 %
+[ 36386s] fetched 100000 release_date found 91.3 % time cue 6.8 %
+[ 37376s] fetched 101000 release_date found 91.4 % time cue 6.8 %
+[ 37924s] fetched 102000 release_date found 91.2 % time cue 6.8 %
+[ 38293s] fetched 103000 release_date found 91.2 % time cue 6.7 %
+[ 38780s] fetched 104000 release_date found 91.2 % time cue 6.7 %
+[ 39254s] fetched 105000 release_date found 91.3 % time cue 6.8 %
+[ 39933s] fetched 106000 release_date found 91.3 % time cue 6.8 %
+[ 40549s] fetched 107000 release_date found 91.2 % time cue 6.8 %
+[ 41021s] fetched 108000 release_date found 91.3 % time cue 6.8 %
+[ 41422s] fetched 109000 release_date found 91.3 % time cue 6.8 %
+[ 41832s] fetched 110000 release_date found 91.2 % time cue 6.8 %
+[ 42549s] fetched 111000 release_date found 91.2 % time cue 6.8 %
+[ 42933s] fetched 112000 release_date found 91.2 % time cue 6.8 %
+[ 43335s] fetched 113000 release_date found 91.2 % time cue 6.8 %
+[ 43691s] fetched 114000 release_date found 91.1 % time cue 6.7 %
+[ 44064s] fetched 115000 release_date found 91.1 % time cue 6.7 %
+[ 44879s] fetched 116000 release_date found 91.1 % time cue 6.7 %
+[ 45618s] fetched 117000 release_date found 91.1 % time cue 6.7 %
+[ 46309s] fetched 118000 release_date found 91.1 % time cue 6.7 %
+[ 46782s] fetched 119000 release_date found 91.1 % time cue 6.7 %
+[ 47172s] fetched 120000 release_date found 91.1 % time cue 6.6 %
+[ 47827s] fetched 121000 release_date found 91.1 % time cue 6.6 %
+[ 48240s] fetched 122000 release_date found 91.1 % time cue 6.7 %
+[ 48613s] fetched 123000 release_date found 91.1 % time cue 6.7 %
+[ 48972s] fetched 124000 release_date found 91.0 % time cue 6.7 %
+[ 49669s] fetched 125000 release_date found 91.0 % time cue 6.7 %
+[ 50157s] fetched 126000 release_date found 91.0 % time cue 6.7 %
+[ 50541s] fetched 127000 release_date found 91.0 % time cue 6.7 %
+[ 51070s] fetched 128000 release_date found 91.0 % time cue 6.7 %
+[ 51615s] fetched 129000 release_date found 91.0 % time cue 6.7 %
+[ 52101s] fetched 130000 release_date found 91.0 % time cue 6.7 %
+[ 52744s] fetched 131000 release_date found 91.0 % time cue 6.7 %
+[ 53403s] fetched 132000 release_date found 91.0 % time cue 6.7 %
+[ 53869s] fetched 133000 release_date found 91.0 % time cue 6.7 %
+[ 54274s] fetched 134000 release_date found 91.0 % time cue 6.7 %
+[ 54783s] fetched 135000 release_date found 91.0 % time cue 6.7 %
+[ 55579s] fetched 136000 release_date found 91.0 % time cue 6.6 %
+[ 56455s] fetched 137000 release_date found 91.0 % time cue 6.6 %
+[ 57733s] fetched 138000 release_date found 91.0 % time cue 6.7 %
+[ 58582s] fetched 139000 release_date found 91.0 % time cue 6.7 %
+[ 59070s] fetched 140000 release_date found 90.9 % time cue 6.7 %
+[ 59787s] fetched 141000 release_date found 90.7 % time cue 6.7 %
+[ 60335s] fetched 142000 release_date found 90.7 % time cue 6.8 %
+[ 61099s] fetched 143000 release_date found 90.8 % time cue 6.8 %
+[ 62478s] fetched 144000 release_date found 90.8 % time cue 6.8 %
+[ 63039s] fetched 145000 release_date found 90.7 % time cue 6.8 %
+[ 63437s] fetched 146000 release_date found 90.7 % time cue 6.8 %
+[ 63862s] fetched 147000 release_date found 90.7 % time cue 6.8 %
+[ 64677s] fetched 148000 release_date found 90.7 % time cue 6.8 %
+[ 65671s] fetched 149000 release_date found 90.7 % time cue 6.8 %
+[ 66011s] fetched 150000 release_date found 90.7 % time cue 6.8 %
+[ 66718s] fetched 151000 release_date found 90.7 % time cue 6.7 %
+[ 67113s] fetched 152000 release_date found 90.7 % time cue 6.8 %
+[ 67621s] fetched 153000 release_date found 90.6 % time cue 6.8 %
+[ 68140s] fetched 154000 release_date found 90.7 % time cue 6.7 %
+[ 68491s] fetched 155000 release_date found 90.7 % time cue 6.7 %
+[ 69280s] fetched 156000 release_date found 90.7 % time cue 6.7 %
+[ 69627s] fetched 157000 release_date found 90.6 % time cue 6.7 %
+[ 69933s] fetched 158000 release_date found 90.7 % time cue 6.7 %
+[ 70269s] fetched 159000 release_date found 90.6 % time cue 6.7 %
+[ 70605s] fetched 160000 release_date found 90.7 % time cue 6.7 %
+[ 70952s] fetched 161000 release_date found 90.7 % time cue 6.7 %
+[ 71300s] fetched 162000 release_date found 90.7 % time cue 6.7 %
+[ 71638s] fetched 163000 release_date found 90.6 % time cue 6.7 %
+[ 71960s] fetched 164000 release_date found 90.6 % time cue 6.7 %
+[ 72288s] fetched 165000 release_date found 90.6 % time cue 6.6 %
+[ 72635s] fetched 166000 release_date found 90.7 % time cue 6.6 %
+[ 72981s] fetched 167000 release_date found 90.7 % time cue 6.6 %
+[ 73304s] fetched 168000 release_date found 90.6 % time cue 6.6 %
+[ 73635s] fetched 169000 release_date found 90.7 % time cue 6.6 %
+[ 73969s] fetched 170000 release_date found 90.6 % time cue 6.6 %
+[ 74303s] fetched 171000 release_date found 90.6 % time cue 6.6 %
+[ 74671s] fetched 172000 release_date found 90.7 % time cue 6.6 %
+[ 75008s] fetched 173000 release_date found 90.6 % time cue 6.6 %
+[ 75345s] fetched 174000 release_date found 90.6 % time cue 6.6 %
+[ 75980s] fetched 175000 release_date found 90.6 % time cue 6.6 %
+[ 76301s] fetched 176000 release_date found 90.7 % time cue 6.7 %
+[ 76645s] fetched 177000 release_date found 90.7 % time cue 6.7 %
+[ 76994s] fetched 178000 release_date found 90.7 % time cue 6.7 %
+[ 77330s] fetched 179000 release_date found 90.7 % time cue 6.7 %
+[ 77675s] fetched 180000 release_date found 90.7 % time cue 6.6 %
+[ 78015s] fetched 181000 release_date found 90.7 % time cue 6.6 %
+[ 78353s] fetched 182000 release_date found 90.7 % time cue 6.6 %
+[ 78691s] fetched 183000 release_date found 90.7 % time cue 6.6 %
+[ 79034s] fetched 184000 release_date found 90.6 % time cue 6.6 %
+[ 79354s] fetched 185000 release_date found 90.6 % time cue 6.6 %
+[ 79699s] fetched 186000 release_date found 90.6 % time cue 6.6 %
+[ 80030s] fetched 187000 release_date found 90.6 % time cue 6.6 %
+[ 80360s] fetched 188000 release_date found 90.6 % time cue 6.6 %
+[ 80707s] fetched 189000 release_date found 90.6 % time cue 6.7 %
+[ 81037s] fetched 190000 release_date found 90.6 % time cue 6.7 %
+[ 81368s] fetched 191000 release_date found 90.6 % time cue 6.7 %
+[ 81698s] fetched 192000 release_date found 90.5 % time cue 6.7 %
+[ 82039s] fetched 193000 release_date found 90.5 % time cue 6.6 %
+[ 82394s] fetched 194000 release_date found 90.6 % time cue 6.6 %
+[ 82736s] fetched 195000 release_date found 90.6 % time cue 6.6 %
+[ 83072s] fetched 196000 release_date found 90.6 % time cue 6.6 %
+[ 83417s] fetched 197000 release_date found 90.6 % time cue 6.6 %
+[ 83760s] fetched 198000 release_date found 90.6 % time cue 6.6 %
+[ 84108s] fetched 199000 release_date found 90.6 % time cue 6.6 %
+[ 84451s] fetched 200000 release_date found 90.6 % time cue 6.7 %
+[ 84795s] fetched 201000 release_date found 90.6 % time cue 6.7 %
+[ 85143s] fetched 202000 release_date found 90.6 % time cue 6.7 %
+[ 85490s] fetched 203000 release_date found 90.7 % time cue 6.7 %
+[ 85820s] fetched 204000 release_date found 90.6 % time cue 6.7 %
+[ 86151s] fetched 205000 release_date found 90.6 % time cue 6.7 %
+[ 86487s] fetched 206000 release_date found 90.6 % time cue 6.7 %
+[ 86820s] fetched 207000 release_date found 90.6 % time cue 6.7 %
+[ 87163s] fetched 208000 release_date found 90.6 % time cue 6.7 %
+[ 87495s] fetched 209000 release_date found 90.6 % time cue 6.7 %
+[ 87826s] fetched 210000 release_date found 90.6 % time cue 6.7 %
+[ 88173s] fetched 211000 release_date found 90.6 % time cue 6.7 %
+[ 88504s] fetched 212000 release_date found 90.5 % time cue 6.7 %
+[ 88832s] fetched 213000 release_date found 90.5 % time cue 6.7 %
+[ 89160s] fetched 214000 release_date found 90.5 % time cue 6.7 %
+[ 89497s] fetched 215000 release_date found 90.5 % time cue 6.7 %
+[ 89840s] fetched 216000 release_date found 90.5 % time cue 6.6 %
+[ 90191s] fetched 217000 release_date found 90.5 % time cue 6.7 %
+[ 90508s] fetched 218000 release_date found 90.4 % time cue 6.7 %
+[ 90850s] fetched 219000 release_date found 90.5 % time cue 6.7 %
+[ 91194s] fetched 220000 release_date found 90.5 % time cue 6.7 %
+[ 91549s] fetched 221000 release_date found 90.5 % time cue 6.7 %
+[ 91887s] fetched 222000 release_date found 90.5 % time cue 6.7 %
+[ 92214s] fetched 223000 release_date found 90.4 % time cue 6.7 %
+[ 92544s] fetched 224000 release_date found 90.4 % time cue 6.7 %
+[ 92872s] fetched 225000 release_date found 90.4 % time cue 6.7 %
+[ 93215s] fetched 226000 release_date found 90.4 % time cue 6.7 %
+[ 93549s] fetched 227000 release_date found 90.5 % time cue 6.8 %
+[ 93889s] fetched 228000 release_date found 90.5 % time cue 6.8 %
+[ 94226s] fetched 229000 release_date found 90.5 % time cue 6.8 %
+[ 94559s] fetched 230000 release_date found 90.5 % time cue 6.8 %
+[ 94883s] fetched 231000 release_date found 90.4 % time cue 6.8 %
+[ 95234s] fetched 232000 release_date found 90.4 % time cue 6.8 %
+[ 95574s] fetched 233000 release_date found 90.5 % time cue 6.8 %
+[ 95904s] fetched 234000 release_date found 90.5 % time cue 6.7 %
+[ 96250s] fetched 235000 release_date found 90.5 % time cue 6.8 %
+[ 96586s] fetched 236000 release_date found 90.5 % time cue 6.8 %
+[ 96917s] fetched 237000 release_date found 90.5 % time cue 6.7 %
+[ 97253s] fetched 238000 release_date found 90.6 % time cue 6.7 %
+[ 97599s] fetched 239000 release_date found 90.6 % time cue 6.7 %
+[ 97941s] fetched 240000 release_date found 90.6 % time cue 6.7 %
+[ 98277s] fetched 241000 release_date found 90.6 % time cue 6.8 %
+[ 98601s] fetched 242000 release_date found 90.6 % time cue 6.8 %
+[ 98932s] fetched 243000 release_date found 90.6 % time cue 6.8 %
+[ 99269s] fetched 244000 release_date found 90.7 % time cue 6.8 %
+[ 99597s] fetched 245000 release_date found 90.7 % time cue 6.8 %
+[ 99940s] fetched 246000 release_date found 90.7 % time cue 6.8 %
+[100285s] fetched 247000 release_date found 90.7 % time cue 6.8 %
+[100634s] fetched 248000 release_date found 90.7 % time cue 6.8 %
+[100969s] fetched 249000 release_date found 90.8 % time cue 6.8 %
+[101319s] fetched 250000 release_date found 90.8 % time cue 6.8 %
+[101659s] fetched 251000 release_date found 90.8 % time cue 6.8 %
+[102000s] fetched 252000 release_date found 90.8 % time cue 6.8 %
+[102330s] fetched 253000 release_date found 90.8 % time cue 6.8 %
+[102658s] fetched 254000 release_date found 90.9 % time cue 6.8 %
+[103020s] fetched 255000 release_date found 90.9 % time cue 6.8 %
+[103371s] fetched 256000 release_date found 90.9 % time cue 6.8 %
+[103710s] fetched 257000 release_date found 90.9 % time cue 6.8 %
+[104055s] fetched 258000 release_date found 90.9 % time cue 6.8 %
+[104403s] fetched 259000 release_date found 91.0 % time cue 6.8 %
+[104737s] fetched 260000 release_date found 91.0 % time cue 6.8 %
+[105072s] fetched 261000 release_date found 91.0 % time cue 6.8 %
+[105393s] fetched 262000 release_date found 91.0 % time cue 6.8 %
+[105722s] fetched 263000 release_date found 91.0 % time cue 6.8 %
+[106062s] fetched 264000 release_date found 91.0 % time cue 6.8 %
+[106402s] fetched 265000 release_date found 91.0 % time cue 6.8 %
+[106731s] fetched 266000 release_date found 91.1 % time cue 6.8 %
+[107082s] fetched 267000 release_date found 91.1 % time cue 6.8 %
+[107419s] fetched 268000 release_date found 91.1 % time cue 6.8 %
+[107756s] fetched 269000 release_date found 91.1 % time cue 6.8 %
+[108095s] fetched 270000 release_date found 91.1 % time cue 6.9 %
+[108425s] fetched 271000 release_date found 91.1 % time cue 6.9 %
+[108765s] fetched 272000 release_date found 91.1 % time cue 6.9 %
+[109117s] fetched 273000 release_date found 91.2 % time cue 6.9 %
+[109463s] fetched 274000 release_date found 91.2 % time cue 6.9 %
+[109811s] fetched 275000 release_date found 91.2 % time cue 6.9 %
+[110145s] fetched 276000 release_date found 91.2 % time cue 6.9 %
+[110482s] fetched 277000 release_date found 91.2 % time cue 6.9 %
+[110818s] fetched 278000 release_date found 91.2 % time cue 6.9 %
+[111204s] fetched 279000 release_date found 91.3 % time cue 6.9 %
+[111543s] fetched 280000 release_date found 91.3 % time cue 6.9 %
+[111885s] fetched 281000 release_date found 91.3 % time cue 6.9 %
+[112232s] fetched 282000 release_date found 91.3 % time cue 6.9 %
+[112582s] fetched 283000 release_date found 91.3 % time cue 6.9 %
+[112923s] fetched 284000 release_date found 91.3 % time cue 6.9 %
+[113258s] fetched 285000 release_date found 91.3 % time cue 6.9 %
+[113620s] fetched 286000 release_date found 91.4 % time cue 6.9 %
+[113971s] fetched 287000 release_date found 91.4 % time cue 6.9 %
+[114315s] fetched 288000 release_date found 91.4 % time cue 6.9 %
+[114666s] fetched 289000 release_date found 91.4 % time cue 6.9 %
+[115009s] fetched 290000 release_date found 91.4 % time cue 6.9 %
+[115342s] fetched 291000 release_date found 91.4 % time cue 6.9 %
+[115681s] fetched 292000 release_date found 91.4 % time cue 6.9 %
+[116026s] fetched 293000 release_date found 91.5 % time cue 6.9 %
+[116356s] fetched 294000 release_date found 91.4 % time cue 6.9 %
+[116693s] fetched 295000 release_date found 91.4 % time cue 6.9 %
+[117025s] fetched 296000 release_date found 91.4 % time cue 6.9 %
+[117902s] fetched 297000 release_date found 91.4 % time cue 6.9 %
+[118755s] fetched 298000 release_date found 91.5 % time cue 6.9 %
+[118922s] fetched 298175 release_date found 91.5 % time cue 6.9 %
