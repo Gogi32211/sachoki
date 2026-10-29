@@ -1,0 +1,9 @@
+{
+ "name": "EARN_E123_V1",
+ "sealed": "2026-10-29",
+ "protocol": "Protocol v2 Book2 (trail_v2, full-opportunity A2, stationary block bootstrap mean 20) on bars_hist_2026.parquet; SPEC.md sealed d4bbd04",
+ "question": "Do earnings reactions carry an edge: reaction drift (E1), earnings-specific beyond a same-size shock (E1s), holding the reaction bar (E2), unpriced good news (E3a), ignored bad news lags (E3b)?",
+ "tests": {"E1": "mean A2, AR >= MINE p90, + side", "E1s": "A2(E1) - A2(non-earnings shock), + side", "E2": "A2(held) - A2(not held) within E1, entry R+2, + side",
+           "E3a": "mean A2, SUE >= MINE p80 and AR <= 0, + side", "E3b": "mean A2, SUE <= MINE p20 and AR >= 0, - side", "k": 5},
+ "windows": {"MINE": "2013-01-02..2018-12-31", "VERIFY": "2019-01-02..2023-12-29", "HOLDOUT": "2024-01-02..2026-10-28 descriptive"}
+}

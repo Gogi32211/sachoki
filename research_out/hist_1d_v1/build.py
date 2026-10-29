@@ -17,6 +17,8 @@ R = "/Users/sachoki/Desktop/sachoki-desktop"; load_dotenv(f"{R}/backend/.env"); 
 SRC = "/Volumes/QUANT_RESEARCH/source_data/massive/grouped_daily_1d"
 OUTD = "/Volumes/QUANT_RESEARCH/source_data/hist_1d"; os.makedirs(OUTD, exist_ok=True)
 TYPES = f"{OUTD}/ticker_types.json"
+# EARN_E123_V1 stage 1 (2026-10-29): HIST_OUT / HIST_COV write an extended frame beside the old one (bars_hist.parquet is never overwritten)
+OUT = os.environ.get("HIST_OUT", f"{OUTD}/bars_hist.parquet"); COV = os.environ.get("HIST_COV", f"{OUTD}/coverage.json")
 
 
 def fetch_types():
@@ -55,7 +57,7 @@ def main():
         df = df[typed]; df.insert(1, "d", d); rows.append(df)
     json.dump({yy: {"typed_share_of_liquid_dollar_volume": round(v["typed_dv"] / v["liq_dv"], 3),
                     "top_untyped": [k for k, _ in sorted(v["untyped"].items(), key=lambda kv: -kv[1])[:15]]}
-               for yy, v in cov.items()}, open(f"{OUTD}/coverage.json", "w"), indent=1)
+               for yy, v in cov.items()}, open(COV, "w"), indent=1)
     B = pd.concat(rows, ignore_index=True).rename(columns={"T": "ticker", "o": "open", "h": "high", "l": "low", "c": "close", "v": "volume"})
     B = B.dropna(subset=["open", "high", "low", "close"]).sort_values(["ticker", "d"]).reset_index(drop=True)
     sess = {d: k for k, d in enumerate(sorted(B.d.unique()))}; si = B.d.map(sess).to_numpy()
@@ -74,8 +76,8 @@ def main():
     B["rsi_14"] = (100 - 100 / (1 + ru / rd.replace(0, 1e-10))).round(1)
     B["avg_vol_20d"] = g.volume.transform(lambda s: s.rolling(20, min_periods=1).mean())
     B["type"] = B.sym.map(types)
-    B.to_parquet(f"{OUTD}/bars_hist.parquet", index=False)
-    print("written", f"{OUTD}/bars_hist.parquet", f"{time.time()-t0:.0f}s")
+    B.to_parquet(OUT, index=False)
+    print("written", OUT, f"{time.time()-t0:.0f}s")
 
 
 if __name__ == "__main__":

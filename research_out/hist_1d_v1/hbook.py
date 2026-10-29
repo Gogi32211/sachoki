@@ -34,16 +34,16 @@ def trail_fixed(o, h, l, c, idx, ends_of, tr):
 
 
 class HBook:
-    def __init__(self, seed, first="2003-09-01", last="2021-12-31", cols=()):
+    def __init__(self, seed, first="2003-09-01", last="2021-12-31", cols=(), hist=HIST):
         self.rng = np.random.default_rng(seed)
-        B = pd.read_parquet(HIST, columns=["ticker", "sym", "d", "open", "high", "low", "close", "volume", "atr_14", "rsi_14", "avg_vol_20d", *cols])
+        B = pd.read_parquet(hist, columns=["ticker", "sym", "d", "open", "high", "low", "close", "volume", "atr_14", "rsi_14", "avg_vol_20d", *cols])
         B = B.sort_values(["ticker", "d"]).reset_index(drop=True); self.B = B
         n = self.n = len(B); tk = self.tk = B.ticker.to_numpy(); D = self.D = B.d.to_numpy()
         starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; ends = np.r_[starts[1:], n]; self.starts = starts
         self.ends_of = np.repeat(ends, ends - starts).astype(np.int64)
         self.o, self.h, self.l, self.c = (B[x].to_numpy(float) for x in ("open", "high", "low", "close"))
         self.atrp = B.atr_14.to_numpy(float) / self.c; self.rsi = B.rsi_14.to_numpy(float)
-        recon = np.isin(D, [str(x) for x in russell_recon_days(2003, 2021)])
+        recon = np.isin(D, [str(x) for x in russell_recon_days(2003, max(2021, int(last[:4])))])
         # DATA QUALITY (2026-10-26, EDGE_HIST_V1 amendment A1): single bad prints in the grouped-daily store (e.g. ASEI
         # 2007-08-09 open $0.01 at a $62 stock → a +356,184 % "trade"). A bar is a bad print when open < 0.5 x
         # min(prev close, close) or open > 2 x max(…), or low < 0.5 x min(…), or high > 2 x max(…) (1,069 of 25 M bars).

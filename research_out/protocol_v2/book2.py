@@ -43,8 +43,8 @@ def trail_v2(o, h, l, c, atrp, idx, ends_of, S):
 
 
 class Book2(HBook):
-    def __init__(self, seed=20261124, first="2004-01-02", last="2021-09-30"):
-        super().__init__(seed=seed, first=first, last=last)
+    def __init__(self, seed=20261124, first="2004-01-02", last="2021-09-30", **kw):
+        super().__init__(seed=seed, first=first, last=last, **kw)
         el = np.flatnonzero(self.ok); r, _ = trail_v2(self.o, self.h, self.l, self.c, self.atrp, el.astype(np.int64), self.ends_of, S_)
         self.R2 = np.full(self.n, np.nan); self.R2[el] = r * 100
         C = pd.DataFrame({"d": self.D[el], "b": self.band[el], "q": self.aq(el), "r": self.R2[el]})
