@@ -1,0 +1,3 @@
+{"name": "V15_DU_V1", "sealed": "2026-10-29", "protocol": "Protocol v2 Book2 on bars_hist_2026, shape-controlled A2r decides; SPEC.md",
+ "question": "Does 15m Δu = C − O (closing minus opening 15-min volume multiple) on day t change the next-open Book A2?",
+ "tests": {"H1": "Δu >= MINE p90 vs middle, two-sided", "H2": "Δu <= MINE p10 vs middle, two-sided", "k": 2}}
