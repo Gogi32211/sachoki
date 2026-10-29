@@ -24,11 +24,14 @@ from multiprocessing import Pool
 import numpy as np
 import pandas as pd
 
-HD = "/Volumes/QUANT_RESEARCH/source_data/hist_1d"
-HIST = f"{HD}/bars_hist.parquet"
+# env overrides (2026-10-29): the same build for the 2022-26 survivor DB —
+#   HDB_DIR=/Volumes/QUANT_RESEARCH/source_data/surv_1d HDB_INPUT=bars_surv.parquet HDB_TARGET=studio_analytics_surv.duckdb HDB_UNIVERSE=surv
+HD = os.environ.get("HDB_DIR", "/Volumes/QUANT_RESEARCH/source_data/hist_1d")
+HIST = f"{HD}/{os.environ.get('HDB_INPUT', 'bars_hist.parquet')}"
 STAGE = f"{HD}/stage"
-TARGET = f"{HD}/studio_analytics_hist.duckdb"
+TARGET = f"{HD}/{os.environ.get('HDB_TARGET', 'studio_analytics_hist.duckdb')}"
 LOG = f"{HD}/build_log.jsonl"
+UNI = os.environ.get("HDB_UNIVERSE", "hist")
 
 
 def _schema():
@@ -64,8 +67,8 @@ def _one(task):
         from studio.incremental_delta import _bar_to_db_row
         df = pd.DataFrame({"open": o, "high": h, "low": l, "close": c, "volume": v},
                           index=pd.to_datetime(d).tz_localize("UTC"))
-        bars = _W["main"].api_bar_signals(sym, tf="1d", bars=len(df), universe="hist", _df=df)
-        rows = [_bar_to_db_row(series, b, "hist", _W["db_cols"]) for b in bars]
+        bars = _W["main"].api_bar_signals(sym, tf="1d", bars=len(df), universe=UNI, _df=df)
+        rows = [_bar_to_db_row(series, b, UNI, _W["db_cols"]) for b in bars]
         R = pd.DataFrame(rows)
         R["date"] = pd.to_datetime(R["date"]).dt.date
         for col in R.columns:
@@ -134,7 +137,7 @@ def load():
 def enrich():
     env = dict(os.environ, STUDIO_DB_PATH=TARGET)
     code = ("import logging; logging.basicConfig(level=logging.INFO);"
-            "from studio.enricher import enrich_universe; print(enrich_universe(universe='hist', max_workers=1));"
+            "from studio.enricher import enrich_universe; print(enrich_universe(universe='" + UNI + "', max_workers=1));"
             "from prebreak_v2 import apply_prebreak_v2; apply_prebreak_v2(None);"
             "from prebreak_v3 import apply_prebreak_v3; apply_prebreak_v3(None);"
             "from studio.composite_vol import apply_composite_vol; apply_composite_vol(None); print('enrich done')")
