@@ -1,0 +1,953 @@
+{
+ "spec": "SPEC.md (V15_TURN20_V1)",
+ "base_turn_share": {
+  "MINE": {
+   "all": 0.1858,
+   "low": 0.0929,
+   "high": 0.094,
+   "bars": 4834733
+  },
+  "VERIFY": {
+   "all": 0.1855,
+   "low": 0.0922,
+   "high": 0.0945,
+   "bars": 5280496
+  },
+  "HOLDOUT": {
+   "all": 0.1895,
+   "low": 0.094,
+   "high": 0.0968,
+   "bars": 3255286
+  }
+ },
+ "tests": {
+  "🟦 blue": {
+   "MINE": {
+    "share_of_days": 0.0093,
+    "n": 45077,
+    "turn_share": 0.3037,
+    "raw_lift": 1.635,
+    "in_cell_lift": 1.283,
+    "in_cell_low": 1.151,
+    "in_cell_high": 1.407,
+    "in_cell_plus_location": 1.132
+   },
+   "VERIFY": {
+    "share_of_days": 0.0096,
+    "n": 50707,
+    "turn_share": 0.3259,
+    "raw_lift": 1.757,
+    "in_cell_lift": 1.29,
+    "in_cell_low": 1.177,
+    "in_cell_high": 1.386,
+    "in_cell_plus_location": 1.133
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.009,
+    "n": 29403,
+    "turn_share": 0.3313,
+    "raw_lift": 1.748,
+    "in_cell_lift": 1.273,
+    "in_cell_low": 1.145,
+    "in_cell_high": 1.363,
+    "in_cell_plus_location": 1.122
+   },
+   "yearly_in_cell": {
+    "2004": 1.29,
+    "2005": 1.269,
+    "2006": 1.23,
+    "2007": 1.324,
+    "2008": 1.362,
+    "2009": 1.325,
+    "2010": 1.244,
+    "2011": 1.255,
+    "2012": 1.218,
+    "2013": 1.247,
+    "2014": 1.307,
+    "2015": 1.341,
+    "2016": 1.312,
+    "2017": 1.251,
+    "2018": 1.331,
+    "2019": 1.213,
+    "2020": 1.301,
+    "2021": 1.278
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.271,
+    1.306
+   ],
+   "verdict": "PASS"
+  },
+  "🩵 rel-blue": {
+   "MINE": {
+    "share_of_days": 0.0285,
+    "n": 137752,
+    "turn_share": 0.2627,
+    "raw_lift": 1.414,
+    "in_cell_lift": 1.211,
+    "in_cell_low": 1.122,
+    "in_cell_high": 1.303,
+    "in_cell_plus_location": 1.107
+   },
+   "VERIFY": {
+    "share_of_days": 0.0267,
+    "n": 141092,
+    "turn_share": 0.2777,
+    "raw_lift": 1.497,
+    "in_cell_lift": 1.221,
+    "in_cell_low": 1.135,
+    "in_cell_high": 1.307,
+    "in_cell_plus_location": 1.107
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.0251,
+    "n": 81724,
+    "turn_share": 0.2903,
+    "raw_lift": 1.531,
+    "in_cell_lift": 1.205,
+    "in_cell_low": 1.149,
+    "in_cell_high": 1.256,
+    "in_cell_plus_location": 1.093
+   },
+   "yearly_in_cell": {
+    "2004": 1.188,
+    "2005": 1.19,
+    "2006": 1.221,
+    "2007": 1.245,
+    "2008": 1.257,
+    "2009": 1.222,
+    "2010": 1.195,
+    "2011": 1.156,
+    "2012": 1.178,
+    "2013": 1.166,
+    "2014": 1.234,
+    "2015": 1.193,
+    "2016": 1.229,
+    "2017": 1.216,
+    "2018": 1.27,
+    "2019": 1.169,
+    "2020": 1.25,
+    "2021": 1.218
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.202,
+    1.229
+   ],
+   "verdict": "PASS"
+  },
+  "🟪 purple": {
+   "MINE": {
+    "share_of_days": 0.2442,
+    "n": 1180547,
+    "turn_share": 0.2122,
+    "raw_lift": 1.142,
+    "in_cell_lift": 1.075,
+    "in_cell_low": 1.051,
+    "in_cell_high": 1.101,
+    "in_cell_plus_location": 1.045
+   },
+   "VERIFY": {
+    "share_of_days": 0.1507,
+    "n": 795808,
+    "turn_share": 0.2215,
+    "raw_lift": 1.194,
+    "in_cell_lift": 1.088,
+    "in_cell_low": 1.038,
+    "in_cell_high": 1.14,
+    "in_cell_plus_location": 1.054
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.0886,
+    "n": 288401,
+    "turn_share": 0.2339,
+    "raw_lift": 1.234,
+    "in_cell_lift": 1.095,
+    "in_cell_low": 1.013,
+    "in_cell_high": 1.174,
+    "in_cell_plus_location": 1.062
+   },
+   "yearly_in_cell": {
+    "2004": 1.055,
+    "2005": 1.072,
+    "2006": 1.083,
+    "2007": 1.081,
+    "2008": 1.076,
+    "2009": 1.065,
+    "2010": 1.074,
+    "2011": 1.086,
+    "2012": 1.093,
+    "2013": 1.076,
+    "2014": 1.105,
+    "2015": 1.077,
+    "2016": 1.112,
+    "2017": 1.088,
+    "2018": 1.108,
+    "2019": 1.076,
+    "2020": 1.074,
+    "2021": 1.076
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.067,
+    1.095
+   ],
+   "verdict": "FAIL"
+  },
+  "🟨 gold": {
+   "MINE": {
+    "share_of_days": 0.1311,
+    "n": 633933,
+    "turn_share": 0.1871,
+    "raw_lift": 1.007,
+    "in_cell_lift": 1.002,
+    "in_cell_low": 1.012,
+    "in_cell_high": 0.991,
+    "in_cell_plus_location": 0.987
+   },
+   "VERIFY": {
+    "share_of_days": 0.0575,
+    "n": 303694,
+    "turn_share": 0.2062,
+    "raw_lift": 1.112,
+    "in_cell_lift": 1.057,
+    "in_cell_low": 1.057,
+    "in_cell_high": 1.058,
+    "in_cell_plus_location": 1.024
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.0307,
+    "n": 100064,
+    "turn_share": 0.2173,
+    "raw_lift": 1.146,
+    "in_cell_lift": 1.066,
+    "in_cell_low": 1.079,
+    "in_cell_high": 1.053,
+    "in_cell_plus_location": 1.029
+   },
+   "yearly_in_cell": {
+    "2004": 0.986,
+    "2005": 0.967,
+    "2006": 0.978,
+    "2007": 0.99,
+    "2008": 1.024,
+    "2009": 1.031,
+    "2010": 1.024,
+    "2011": 1.015,
+    "2012": 1.078,
+    "2013": 1.054,
+    "2014": 1.066,
+    "2015": 1.069,
+    "2016": 1.095,
+    "2017": 1.095,
+    "2018": 1.076,
+    "2019": 1.064,
+    "2020": 1.003,
+    "2021": 0.998
+   },
+   "years_above_1": "13/18",
+   "MV_in_cell_CI95": [
+    1.003,
+    1.038
+   ],
+   "verdict": "FAIL"
+  },
+  "O ≥p90 (3.4)": {
+   "MINE": {
+    "share_of_days": 0.1007,
+    "n": 486738,
+    "turn_share": 0.2347,
+    "raw_lift": 1.263,
+    "in_cell_lift": 1.154,
+    "in_cell_low": 1.061,
+    "in_cell_high": 1.239,
+    "in_cell_plus_location": 1.072
+   },
+   "VERIFY": {
+    "share_of_days": 0.1195,
+    "n": 631125,
+    "turn_share": 0.2329,
+    "raw_lift": 1.256,
+    "in_cell_lift": 1.154,
+    "in_cell_low": 1.083,
+    "in_cell_high": 1.221,
+    "in_cell_plus_location": 1.072
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.1204,
+    "n": 391787,
+    "turn_share": 0.2371,
+    "raw_lift": 1.251,
+    "in_cell_lift": 1.145,
+    "in_cell_low": 1.121,
+    "in_cell_high": 1.166,
+    "in_cell_plus_location": 1.067
+   },
+   "yearly_in_cell": {
+    "2004": 1.184,
+    "2005": 1.127,
+    "2006": 1.147,
+    "2007": 1.153,
+    "2008": 1.246,
+    "2009": 1.236,
+    "2010": 1.092,
+    "2011": 1.114,
+    "2012": 1.096,
+    "2013": 1.105,
+    "2014": 1.174,
+    "2015": 1.156,
+    "2016": 1.173,
+    "2017": 1.151,
+    "2018": 1.189,
+    "2019": 1.139,
+    "2020": 1.136,
+    "2021": 1.15
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.136,
+    1.171
+   ],
+   "verdict": "PASS"
+  },
+  "O ≤p10 (0.6)": {
+   "MINE": {
+    "share_of_days": 0.1411,
+    "n": 682211,
+    "turn_share": 0.1804,
+    "raw_lift": 0.971,
+    "in_cell_lift": 0.945,
+    "in_cell_low": 0.973,
+    "in_cell_high": 0.92,
+    "in_cell_plus_location": 0.989
+   },
+   "VERIFY": {
+    "share_of_days": 0.155,
+    "n": 818449,
+    "turn_share": 0.1751,
+    "raw_lift": 0.944,
+    "in_cell_lift": 0.939,
+    "in_cell_low": 0.959,
+    "in_cell_high": 0.922,
+    "in_cell_plus_location": 0.982
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.1457,
+    "n": 474231,
+    "turn_share": 0.1787,
+    "raw_lift": 0.943,
+    "in_cell_lift": 0.938,
+    "in_cell_low": 0.94,
+    "in_cell_high": 0.94,
+    "in_cell_plus_location": 0.983
+   },
+   "yearly_in_cell": {
+    "2004": 0.944,
+    "2005": 0.981,
+    "2006": 0.956,
+    "2007": 0.961,
+    "2008": 0.91,
+    "2009": 0.899,
+    "2010": 0.954,
+    "2011": 0.952,
+    "2012": 0.942,
+    "2013": 0.941,
+    "2014": 0.943,
+    "2015": 0.961,
+    "2016": 0.947,
+    "2017": 0.926,
+    "2018": 0.926,
+    "2019": 0.943,
+    "2020": 0.928,
+    "2021": 0.939
+   },
+   "years_above_1": "0/18",
+   "MV_in_cell_CI95": [
+    0.928,
+    0.957
+   ],
+   "verdict": "FAIL"
+  },
+  "M ≥p90 (4.9)": {
+   "MINE": {
+    "share_of_days": 0.1007,
+    "n": 486940,
+    "turn_share": 0.1898,
+    "raw_lift": 1.022,
+    "in_cell_lift": 1.027,
+    "in_cell_low": 1.002,
+    "in_cell_high": 1.063,
+    "in_cell_plus_location": 1.042
+   },
+   "VERIFY": {
+    "share_of_days": 0.1057,
+    "n": 557928,
+    "turn_share": 0.1916,
+    "raw_lift": 1.033,
+    "in_cell_lift": 1.031,
+    "in_cell_low": 0.992,
+    "in_cell_high": 1.076,
+    "in_cell_plus_location": 1.038
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.0922,
+    "n": 300074,
+    "turn_share": 0.1986,
+    "raw_lift": 1.048,
+    "in_cell_lift": 1.03,
+    "in_cell_low": 1.004,
+    "in_cell_high": 1.065,
+    "in_cell_plus_location": 1.041
+   },
+   "yearly_in_cell": {
+    "2004": 1.013,
+    "2005": 1.027,
+    "2006": 1.03,
+    "2007": 1.054,
+    "2008": 1.032,
+    "2009": 1.023,
+    "2010": 1.04,
+    "2011": 1.011,
+    "2012": 1.018,
+    "2013": 1.02,
+    "2014": 1.037,
+    "2015": 1.02,
+    "2016": 1.051,
+    "2017": 1.018,
+    "2018": 1.021,
+    "2019": 1.031,
+    "2020": 1.045,
+    "2021": 1.045
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.018,
+    1.04
+   ],
+   "verdict": "FAIL"
+  },
+  "M ≤p10 (2.0)": {
+   "MINE": {
+    "share_of_days": 0.1334,
+    "n": 645193,
+    "turn_share": 0.1817,
+    "raw_lift": 0.978,
+    "in_cell_lift": 0.974,
+    "in_cell_low": 1.007,
+    "in_cell_high": 0.937,
+    "in_cell_plus_location": 0.974
+   },
+   "VERIFY": {
+    "share_of_days": 0.127,
+    "n": 670650,
+    "turn_share": 0.1818,
+    "raw_lift": 0.98,
+    "in_cell_lift": 0.986,
+    "in_cell_low": 1.018,
+    "in_cell_high": 0.952,
+    "in_cell_plus_location": 0.987
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.1505,
+    "n": 490033,
+    "turn_share": 0.1835,
+    "raw_lift": 0.968,
+    "in_cell_lift": 0.98,
+    "in_cell_low": 1.006,
+    "in_cell_high": 0.951,
+    "in_cell_plus_location": 0.98
+   },
+   "yearly_in_cell": {
+    "2004": 0.976,
+    "2005": 0.971,
+    "2006": 0.97,
+    "2007": 0.965,
+    "2008": 0.97,
+    "2009": 0.976,
+    "2010": 0.965,
+    "2011": 0.986,
+    "2012": 1.013,
+    "2013": 0.985,
+    "2014": 0.975,
+    "2015": 0.987,
+    "2016": 0.984,
+    "2017": 0.982,
+    "2018": 0.999,
+    "2019": 0.989,
+    "2020": 0.987,
+    "2021": 0.983
+   },
+   "years_above_1": "1/18",
+   "MV_in_cell_CI95": [
+    0.961,
+    0.999
+   ],
+   "verdict": "FAIL"
+  },
+  "C ≥p90 (5.5)": {
+   "MINE": {
+    "share_of_days": 0.1037,
+    "n": 501279,
+    "turn_share": 0.1653,
+    "raw_lift": 0.89,
+    "in_cell_lift": 0.946,
+    "in_cell_low": 0.957,
+    "in_cell_high": 0.939,
+    "in_cell_plus_location": 0.978
+   },
+   "VERIFY": {
+    "share_of_days": 0.3351,
+    "n": 1769578,
+    "turn_share": 0.1677,
+    "raw_lift": 0.904,
+    "in_cell_lift": 0.952,
+    "in_cell_low": 0.961,
+    "in_cell_high": 0.943,
+    "in_cell_plus_location": 0.975
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.5669,
+    "n": 1845377,
+    "turn_share": 0.1749,
+    "raw_lift": 0.923,
+    "in_cell_lift": 0.965,
+    "in_cell_low": 0.977,
+    "in_cell_high": 0.952,
+    "in_cell_plus_location": 0.982
+   },
+   "yearly_in_cell": {
+    "2004": 0.974,
+    "2005": 0.915,
+    "2006": 0.933,
+    "2007": 0.929,
+    "2008": 0.947,
+    "2009": 0.965,
+    "2010": 0.939,
+    "2011": 0.963,
+    "2012": 0.898,
+    "2013": 0.928,
+    "2014": 0.93,
+    "2015": 0.948,
+    "2016": 0.934,
+    "2017": 0.949,
+    "2018": 0.937,
+    "2019": 0.962,
+    "2020": 0.969,
+    "2021": 0.974
+   },
+   "years_above_1": "0/18",
+   "MV_in_cell_CI95": [
+    0.932,
+    0.967
+   ],
+   "verdict": "FAIL"
+  },
+  "C ≤p10 (1.2)": {
+   "MINE": {
+    "share_of_days": 0.1033,
+    "n": 499545,
+    "turn_share": 0.215,
+    "raw_lift": 1.157,
+    "in_cell_lift": 1.106,
+    "in_cell_low": 1.09,
+    "in_cell_high": 1.125,
+    "in_cell_plus_location": 1.065
+   },
+   "VERIFY": {
+    "share_of_days": 0.0261,
+    "n": 137639,
+    "turn_share": 0.2193,
+    "raw_lift": 1.182,
+    "in_cell_lift": 1.116,
+    "in_cell_low": 1.009,
+    "in_cell_high": 1.216,
+    "in_cell_plus_location": 1.065
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.0175,
+    "n": 56919,
+    "turn_share": 0.2262,
+    "raw_lift": 1.194,
+    "in_cell_lift": 1.12,
+    "in_cell_low": 0.868,
+    "in_cell_high": 1.332,
+    "in_cell_plus_location": 1.076
+   },
+   "yearly_in_cell": {
+    "2004": 1.089,
+    "2005": 1.105,
+    "2006": 1.101,
+    "2007": 1.115,
+    "2008": 1.104,
+    "2009": 1.144,
+    "2010": 1.077,
+    "2011": 1.271,
+    "2012": 1.155,
+    "2013": 1.127,
+    "2014": 1.132,
+    "2015": 1.188,
+    "2016": 1.158,
+    "2017": 1.165,
+    "2018": 1.172,
+    "2019": 1.049,
+    "2020": 1.091,
+    "2021": 1.083
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.086,
+    1.132
+   ],
+   "verdict": "PASS"
+  },
+  "Δ=M−C ≥p90 (2.7)": {
+   "MINE": {
+    "share_of_days": 0.1045,
+    "n": 505309,
+    "turn_share": 0.2031,
+    "raw_lift": 1.094,
+    "in_cell_lift": 1.073,
+    "in_cell_low": 1.044,
+    "in_cell_high": 1.11,
+    "in_cell_plus_location": 1.063
+   },
+   "VERIFY": {
+    "share_of_days": 0.0579,
+    "n": 305960,
+    "turn_share": 0.2128,
+    "raw_lift": 1.147,
+    "in_cell_lift": 1.093,
+    "in_cell_low": 1.021,
+    "in_cell_high": 1.17,
+    "in_cell_plus_location": 1.077
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.0375,
+    "n": 121992,
+    "turn_share": 0.2244,
+    "raw_lift": 1.184,
+    "in_cell_lift": 1.106,
+    "in_cell_low": 1.004,
+    "in_cell_high": 1.214,
+    "in_cell_plus_location": 1.09
+   },
+   "yearly_in_cell": {
+    "2004": 1.041,
+    "2005": 1.071,
+    "2006": 1.075,
+    "2007": 1.102,
+    "2008": 1.078,
+    "2009": 1.076,
+    "2010": 1.094,
+    "2011": 1.073,
+    "2012": 1.086,
+    "2013": 1.078,
+    "2014": 1.083,
+    "2015": 1.083,
+    "2016": 1.12,
+    "2017": 1.098,
+    "2018": 1.095,
+    "2019": 1.081,
+    "2020": 1.111,
+    "2021": 1.108
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.068,
+    1.093
+   ],
+   "verdict": "FAIL"
+  },
+  "Δ=M−C ≤p10 (-2.6)": {
+   "MINE": {
+    "share_of_days": 0.1039,
+    "n": 502177,
+    "turn_share": 0.1654,
+    "raw_lift": 0.891,
+    "in_cell_lift": 0.948,
+    "in_cell_low": 0.961,
+    "in_cell_high": 0.938,
+    "in_cell_plus_location": 0.975
+   },
+   "VERIFY": {
+    "share_of_days": 0.3441,
+    "n": 1817212,
+    "turn_share": 0.1684,
+    "raw_lift": 0.908,
+    "in_cell_lift": 0.953,
+    "in_cell_low": 0.967,
+    "in_cell_high": 0.94,
+    "in_cell_plus_location": 0.974
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.5771,
+    "n": 1878545,
+    "turn_share": 0.1757,
+    "raw_lift": 0.927,
+    "in_cell_lift": 0.965,
+    "in_cell_low": 0.98,
+    "in_cell_high": 0.95,
+    "in_cell_plus_location": 0.98
+   },
+   "yearly_in_cell": {
+    "2004": 0.964,
+    "2005": 0.889,
+    "2006": 0.927,
+    "2007": 0.93,
+    "2008": 0.942,
+    "2009": 0.971,
+    "2010": 0.943,
+    "2011": 0.966,
+    "2012": 0.907,
+    "2013": 0.93,
+    "2014": 0.929,
+    "2015": 0.95,
+    "2016": 0.93,
+    "2017": 0.95,
+    "2018": 0.942,
+    "2019": 0.963,
+    "2020": 0.973,
+    "2021": 0.976
+   },
+   "years_above_1": "0/18",
+   "MV_in_cell_CI95": [
+    0.934,
+    0.971
+   ],
+   "verdict": "FAIL"
+  },
+  "ΔO=O−M ≥p90 (0.7)": {
+   "MINE": {
+    "share_of_days": 0.1001,
+    "n": 484140,
+    "turn_share": 0.2276,
+    "raw_lift": 1.225,
+    "in_cell_lift": 1.135,
+    "in_cell_low": 1.052,
+    "in_cell_high": 1.209,
+    "in_cell_plus_location": 1.058
+   },
+   "VERIFY": {
+    "share_of_days": 0.1218,
+    "n": 642967,
+    "turn_share": 0.2258,
+    "raw_lift": 1.217,
+    "in_cell_lift": 1.136,
+    "in_cell_low": 1.076,
+    "in_cell_high": 1.191,
+    "in_cell_plus_location": 1.062
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.1314,
+    "n": 427704,
+    "turn_share": 0.2285,
+    "raw_lift": 1.206,
+    "in_cell_lift": 1.125,
+    "in_cell_low": 1.109,
+    "in_cell_high": 1.138,
+    "in_cell_plus_location": 1.055
+   },
+   "yearly_in_cell": {
+    "2004": 1.165,
+    "2005": 1.103,
+    "2006": 1.128,
+    "2007": 1.129,
+    "2008": 1.211,
+    "2009": 1.213,
+    "2010": 1.076,
+    "2011": 1.101,
+    "2012": 1.083,
+    "2013": 1.083,
+    "2014": 1.154,
+    "2015": 1.14,
+    "2016": 1.151,
+    "2017": 1.14,
+    "2018": 1.17,
+    "2019": 1.128,
+    "2020": 1.116,
+    "2021": 1.126
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.117,
+    1.156
+   ],
+   "verdict": "PASS"
+  },
+  "ΔO=O−M ≤p10 (-3.7)": {
+   "MINE": {
+    "share_of_days": 0.102,
+    "n": 493024,
+    "turn_share": 0.183,
+    "raw_lift": 0.985,
+    "in_cell_lift": 0.996,
+    "in_cell_low": 0.985,
+    "in_cell_high": 1.016,
+    "in_cell_plus_location": 1.026
+   },
+   "VERIFY": {
+    "share_of_days": 0.1076,
+    "n": 568431,
+    "turn_share": 0.1827,
+    "raw_lift": 0.985,
+    "in_cell_lift": 0.991,
+    "in_cell_low": 0.968,
+    "in_cell_high": 1.021,
+    "in_cell_plus_location": 1.017
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.0939,
+    "n": 305664,
+    "turn_share": 0.1897,
+    "raw_lift": 1.001,
+    "in_cell_lift": 0.992,
+    "in_cell_low": 0.976,
+    "in_cell_high": 1.017,
+    "in_cell_plus_location": 1.02
+   },
+   "yearly_in_cell": {
+    "2004": 0.976,
+    "2005": 0.997,
+    "2006": 1.006,
+    "2007": 1.03,
+    "2008": 0.991,
+    "2009": 0.973,
+    "2010": 1.015,
+    "2011": 0.982,
+    "2012": 0.984,
+    "2013": 0.986,
+    "2014": 0.992,
+    "2015": 0.997,
+    "2016": 1.005,
+    "2017": 0.98,
+    "2018": 0.975,
+    "2019": 0.995,
+    "2020": 1.0,
+    "2021": 1.0
+   },
+   "years_above_1": "4/18",
+   "MV_in_cell_CI95": [
+    0.981,
+    1.004
+   ],
+   "verdict": "FAIL"
+  },
+  "Δu=C−O ≥p90 (4.1)": {
+   "MINE": {
+    "share_of_days": 0.103,
+    "n": 497963,
+    "turn_share": 0.162,
+    "raw_lift": 0.872,
+    "in_cell_lift": 0.924,
+    "in_cell_low": 0.943,
+    "in_cell_high": 0.908,
+    "in_cell_plus_location": 0.967
+   },
+   "VERIFY": {
+    "share_of_days": 0.3235,
+    "n": 1708111,
+    "turn_share": 0.1635,
+    "raw_lift": 0.881,
+    "in_cell_lift": 0.928,
+    "in_cell_low": 0.953,
+    "in_cell_high": 0.904,
+    "in_cell_plus_location": 0.962
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.5298,
+    "n": 1724582,
+    "turn_share": 0.171,
+    "raw_lift": 0.902,
+    "in_cell_lift": 0.945,
+    "in_cell_low": 0.958,
+    "in_cell_high": 0.932,
+    "in_cell_plus_location": 0.971
+   },
+   "yearly_in_cell": {
+    "2004": 0.937,
+    "2005": 0.91,
+    "2006": 0.916,
+    "2007": 0.918,
+    "2008": 0.908,
+    "2009": 0.911,
+    "2010": 0.923,
+    "2011": 0.948,
+    "2012": 0.887,
+    "2013": 0.921,
+    "2014": 0.904,
+    "2015": 0.932,
+    "2016": 0.908,
+    "2017": 0.925,
+    "2018": 0.916,
+    "2019": 0.94,
+    "2020": 0.944,
+    "2021": 0.945
+   },
+   "years_above_1": "0/18",
+   "MV_in_cell_CI95": [
+    0.908,
+    0.942
+   ],
+   "verdict": "FAIL"
+  },
+  "Δu=C−O ≤p10 (-1.1)": {
+   "MINE": {
+    "share_of_days": 0.1074,
+    "n": 519322,
+    "turn_share": 0.2402,
+    "raw_lift": 1.293,
+    "in_cell_lift": 1.165,
+    "in_cell_low": 1.072,
+    "in_cell_high": 1.251,
+    "in_cell_plus_location": 1.076
+   },
+   "VERIFY": {
+    "share_of_days": 0.0664,
+    "n": 350591,
+    "turn_share": 0.2508,
+    "raw_lift": 1.352,
+    "in_cell_lift": 1.178,
+    "in_cell_low": 1.105,
+    "in_cell_high": 1.244,
+    "in_cell_plus_location": 1.081
+   },
+   "HOLDOUT": {
+    "share_of_days": 0.0495,
+    "n": 160984,
+    "turn_share": 0.2534,
+    "raw_lift": 1.337,
+    "in_cell_lift": 1.16,
+    "in_cell_low": 1.096,
+    "in_cell_high": 1.209,
+    "in_cell_plus_location": 1.069
+   },
+   "yearly_in_cell": {
+    "2004": 1.168,
+    "2005": 1.14,
+    "2006": 1.153,
+    "2007": 1.161,
+    "2008": 1.24,
+    "2009": 1.253,
+    "2010": 1.11,
+    "2011": 1.152,
+    "2012": 1.128,
+    "2013": 1.149,
+    "2014": 1.23,
+    "2015": 1.22,
+    "2016": 1.218,
+    "2017": 1.18,
+    "2018": 1.243,
+    "2019": 1.167,
+    "2020": 1.133,
+    "2021": 1.126
+   },
+   "years_above_1": "18/18",
+   "MV_in_cell_CI95": [
+    1.153,
+    1.188
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

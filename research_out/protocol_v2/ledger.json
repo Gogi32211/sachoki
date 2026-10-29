@@ -1662,6 +1662,34 @@
   }
  },
  {
+  "dir": "v15_turn20_v1",
+  "name": "V15_TURN20_V1",
+  "sealed": "2026-10-29",
+  "seal": "2dcac7cc3654efba",
+  "k": 16,
+  "n_verdicts": 16,
+  "pass": 6,
+  "weak": 0,
+  "verdicts": {
+   "tests.\ud83d\udfe6 blue.": "PASS",
+   "tests.\ud83e\ude75 rel-blue.": "PASS",
+   "tests.\ud83d\udfea purple.": "FAIL",
+   "tests.\ud83d\udfe8 gold.": "FAIL",
+   "tests.O \u2265p90 (3.4).": "PASS",
+   "tests.O \u2264p10 (0.6).": "FAIL",
+   "tests.M \u2265p90 (4.9).": "FAIL",
+   "tests.M \u2264p10 (2.0).": "FAIL",
+   "tests.C \u2265p90 (5.5).": "FAIL",
+   "tests.C \u2264p10 (1.2).": "PASS",
+   "tests.\u0394=M\u2212C \u2265p90 (2.7).": "FAIL",
+   "tests.\u0394=M\u2212C \u2264p10 (-2.6).": "FAIL",
+   "tests.\u0394O=O\u2212M \u2265p90 (0.7).": "PASS",
+   "tests.\u0394O=O\u2212M \u2264p10 (-3.7).": "FAIL",
+   "tests.\u0394u=C\u2212O \u2265p90 (4.1).": "FAIL",
+   "tests.\u0394u=C\u2212O \u2264p10 (-1.1).": "PASS"
+  }
+ },
+ {
   "dir": "v2_reaudit_v1",
   "name": "V2_REAUDIT_V1",
   "sealed": "2026-10-26",
