@@ -126,8 +126,12 @@ def apply(dry: bool = False) -> dict:
     """Close / fill the FULL book, then queue today's FULL 'take' decisions as pullback orders."""
     from .live import auto_close
     cands = {c["ticker"]: c for c in _jload(CANDS, {}).get("candidates", [])}
-    decs = _jload(DECS, [])
     today = dt.date.today().isoformat()
+    # 2026-10-29: a decisions file not written today is a past day's decisions (10-26's file was still on disk on 10-29,
+    # after two catch-up runs skipped the FULL step). Re-reading it would log old reasons against new candidates. Stale
+    # file → no decisions; apply then only maintains the book (closes + fills), which is safe on any catch-up run.
+    fresh = os.path.exists(DECS) and dt.date.fromtimestamp(os.path.getmtime(DECS)).isoformat() == today
+    decs = _jload(DECS, []) if fresh else []
     log = _jload(FULL_LOG, [])
     placed, skipped, errors = [], [], []
     with full_book():
@@ -169,7 +173,8 @@ def apply(dry: bool = False) -> dict:
     if not dry:
         _jsave(FULL_LOG, log)
     return {"dry": dry, "closed": closes.get("closed"), "filled": fills.get("filled"), "expired": fills.get("expired"),
-            "placed": placed, "skipped": skipped, "errors": errors, "account_full": acct}
+            "placed": placed, "skipped": skipped, "errors": errors, "account_full": acct,
+            "decisions": "today" if fresh else "none (decisions file not written today — maintenance only)"}
 
 
 def status() -> dict:

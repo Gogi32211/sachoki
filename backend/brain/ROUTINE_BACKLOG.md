@@ -41,3 +41,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   daily_report called heartbeat.run("morning") at 02:25, which judged today's 03:00 nightly and 11:00 brain_learn as
   "did not run today" → Heartbeat FAIL for jobs hours away. Fix: a morning check before 11:30 judges the previous
   day's slot. Dry run: 02:25 → yellow (only the real 10-27 DEGRADED nightly), simulated 12:00 → red as before.
+- [x] 2026-10-29 — **FULL apply re-read a past day's decisions** (found by the routine). Evidence: on 10-29 07:15 the
+  decisions file on disk was 10-26's (the 10-27 and 10-28 runs skipped 2½ as catch-ups); `fullbook apply` reads it
+  without a date check, so a catch-up apply would have logged 10-26's reasons against 10-28's candidates (STT, PLPC …
+  "not a candidate" errors). Fix: apply uses the decisions file only when it was written today, otherwise it only
+  maintains the book (closes + fills) and says so (`decisions`). Dry run 10-29: no decisions, NEM fill (10-26) pending
+  the next in-window apply. Fills/closes catch up over missed days because check_fills walks bars from the fire date.

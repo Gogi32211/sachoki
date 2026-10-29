@@ -38,6 +38,8 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
    - `.venv/bin/python -m brain.fullbook apply` (closes / fills the FULL book with the same exit and entry rules, then
      queues the takes as pullback orders). `.venv/bin/python -m brain.fullbook status` for the comparison.
    - FULL never touches STRICT (book.json / pending.json) and STRICT never sees the dossier.
+   - Catch-up run (outside 17:30-23:59): no decisions; the next in-window `apply` catches fills / closes up from the bars
+     (it ignores a decisions file not written today, so stale decisions are never re-applied).
 3. **One backlog item** from `backend/brain/ROUTINE_BACKLOG.md` (top open item), only when health is not FAIL.
    Work it to a verifiable result, mark it done there with the date and what changed, commit.
    **Backlog empty → find the work yourself, do not ask** (user 2026-10-27: "I need it automatically"). Pick the
