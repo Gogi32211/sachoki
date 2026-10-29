@@ -456,6 +456,17 @@ const cappedTitle = (all) => (s, b) => {
 }
 
 // Row definitions — getSigs(bar) returns array of signal labels
+// 📈 E1 (EARN_E123_V1, 2026-10-29, backend/earn_e1.py): earnings reaction ≥ 2.95 ATR over SPY on a liquid bar.
+const E1_TITLE = (s, b) => {
+  const ar = b?.e1_ar != null ? `${b.e1_ar > 0 ? '+' : ''}${b.e1_ar.toFixed(2)}` : '—'
+  const ses = b?.e1_sess === 'AMC' ? 'ანგარიში წინა საღამოს (AMC)' : b?.e1_sess === 'BMO' ? 'ანგარიში დილით (BMO)' : 'ანგარიშის რეაქციის დღე'
+  return s === 'E1'
+    ? `E1 — ანგარიშის რეაქცია ${ar} ATR SPY-ზე ზევით (≥ 2.95), ${ses}.\nმოქმედება კვლევაში: ყიდვა ხვალ გახსნაზე, Book გასვლა (15 % სტოპი, ATR×12 ტრეილი, 60 ბარი).\n` +
+      `EARN_E123_V1: +1.46 pp მსგავს აქციებთან შედარებით, 11/11 წელი (2013-23); HOLDOUT 2024-26 +0.41 (შეკუმშული). ` +
+      `ანგარიშის გარეშე იგივე ზომის ამოსვლა −0.66. მედიანა უარყოფითია — მოგება დიდ მოძრაობებზეა. state (0/16) არ აძლიერებს. Brain-ში არ არის.`
+    : `ER — ანგარიშის რეაქციის დღე, ${ar} ATR SPY-ზე ზევით, ${ses}. E1-ის ზღვარს (2.95) ქვემოთ ან არალიკვიდური — ცალკე ეჯი არ აქვს.`
+}
+
 // 🅡 RITA chip titles / colours (backend/rita.py). A = base + trend continuation, B = run-up pullback, C = MTF cycle.
 const RITA_TITLE = {
   BASE: 'A · BASE — ფასი ვიწრო დიაპაზონშია (30 ბარი, ≤18 %, ≥10 ბარი შიგნით); ციკლის დასაწყისი',
@@ -612,6 +623,15 @@ const ROWS = [
     getSigs: (b) => b.rita ?? [],
     sigTitle: (s) => RITA_TITLE[s] || s,
     chipCls: (s) => RITA_CLS[s] || 'bg-slate-800 text-slate-300',
+  },
+  {
+    // 📈 E1 (EARN_E123_V1, 2026-10-29, user: "E1 chamatebi superchart-shi rogorc rigi") — earnings reaction drift, sealed
+    // SUPPORTED (+1.46 pp, 11/11 years; HOLDOUT +0.41). ER = any other earnings reaction day (context). Display only.
+    key: 'e1',
+    label: '📈E1',
+    getSigs: (b) => b.e1 ?? [],
+    sigTitle: (s, b) => E1_TITLE(s, b),
+    chipCls: (s) => (s === 'E1' ? 'bg-emerald-600 text-emerald-50 font-bold' : 'bg-slate-800 text-slate-400'),
   },
   {
     // ── ▭ body + wick shape, straight from bar_body_wick ──────────────────────
@@ -1846,7 +1866,7 @@ const SC_LAYOUT_KEY = 'sc_row_layouts_v1'
 //   PV multi, SHAPE, TURN·58/TOP·58/⟲ROW, V4/V5, RTB) or duplicates (🔄W under 🔄+W, 30m/1H copies) or retired scores.
 const BUILTIN_LAYOUTS = {
   'Claude 261024': {
-    order: ['edges', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'rank', 'turnplus', 'turnpct', 'turnplusw', 'volevt',
+    order: ['edges', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'e1', 'rank', 'turnplus', 'turnpct', 'turnplusw', 'volevt',
             'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'h1', 'wyck', '523', 'g', 'vabs', 'lbal', 'lvx',
             'ovd', 'vol7', 'phys', 'cisd', 'close', 'rsi', 'cci',
             'v15all', 'vol30', 'vol60', 'turnw', 'vbz', 'tc', 'tcw', 'turn30', 'turn30p', 'turn60', 'turn60p', 'ub',
@@ -2517,7 +2537,7 @@ export default function SuperchartPanel({
       ...FORECAST_CSV_HEADERS,
       'NO_VOL_EVENT',
       // 💥15m cell (2026-10-10; digit colours O>3 lime · C>1.3× own norm amber (C>5 without a norm) · M>3.3 sky, user): O / C / M ratios, Δ = M − C, ΔO = O − M, zone BLUE/ORANGE/FUCHSIA (lib/vol15.js)
-      'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL',
+      'VOL15_O','VOL15_C','VOL15_M','VOL15_D','VOL15_DO','VOL15_ZONE','VOL15_C_REL','VOL15_DU',
       'TURN_PCT','TURN_BASE','TURN_X','TURN_PLUS','TURN_PLUS_X',
       // 🔄W / 🔄+W (TURN_W_V1, 2026-10-24): weekly turn-chance RANK 1-10, on the week's last trading day only
       'TURN_W_RANK','TURN_PLUS_W_RANK',
@@ -2529,6 +2549,8 @@ export default function SuperchartPanel({
       'ACC_STEP',
       // 🅡 RITA (2026-10-25): the user's three Pine indicators, space-separated codes (backend/rita.py)
       'RITA',
+      // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
+      'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
       'EV_N','EV_AX',
       // ⚖️W (2026-10-24): weekly count — axes present on ANY day of the ISO week, on the week's last trading day only
@@ -2830,13 +2852,14 @@ export default function SuperchartPanel({
       b.seq_ens ? b.seq_ens.detail.map(v => `${v.layer}:${v.kind === 'tail' ? '~' : v.dir === 'up' ? '+' : '-'}${Math.round(v.up)}`).join('|') : '',
       ...forecastCsvCells(b.close > 0 ? _atrArr[_bi] / b.close : 0),
       b.no_vol_event ? 1 : 0,
-      ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? ''] })(),
+      ...(() => { const v = vol15Row(b); return [b.vol_open_x ?? '', b.vol_close_x ?? '', b.vol_mid_x ?? '', v.dl ?? '', v.dlo ?? '', VOL15_ZONE_NAME[v.zone] ?? '', b.vol_close_rel ?? '', b.vol_open_x != null && b.vol_close_x != null ? +(b.vol_close_x - b.vol_open_x).toFixed(2) : ''] })(),
       b.turn_pct ?? '', b.turn_base ?? '', b.turn_x ?? '', b.turn_plus ?? '', b.turn_plus_x ?? '',
       b.turnw_rank ?? '', b.turnw_plus_rank ?? '',
       b.run30_days ?? '',
       b.pinned ? 1 : 0,
       b.acc_step ?? '',
       (b.rita ?? []).join(' '),
+      (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
       b.vbz_state ?? '', b.vbz_flip ?? '', b.vbz_top ?? '', b.vbz_bot ?? '',
@@ -3114,7 +3137,7 @@ export default function SuperchartPanel({
                       <td className="sticky left-0 z-10 bg-md-surface-con text-md-on-surface-var px-1
                                      text-right border-r border-white/[0.08] font-mono whitespace-nowrap"
                           style={{ width: HDR_W, minWidth: HDR_W, fontSize: 12, lineHeight: 1 }}
-                          title="💥15m — ხუთი ციფრი (თანმიმდევრობა O · M · C · Δ · ΔO): O = გახსნა (პირველი 15 წთ ÷ შუა ბარების საშუალო) · M = დღის შუა · C = დახურვა · ΔO = O − M · Δ = M − C (2026-10-10-დან; მცირე/დადებითი Δ ხშირად შემობრუნების ბარია, იისფრად). დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
+                          title="💥15m — ექვსი ციფრი (თანმიმდევრობა O · M · C · Δ · ΔO · Δu): O = გახსნა (პირველი 15 წთ ÷ შუა ბარების საშუალო) · M = დღის შუა · C = დახურვა · ΔO = O − M · Δu = C − O · Δ = M − C (2026-10-10-დან; მცირე/დადებითი Δ ხშირად შემობრუნების ბარია, იისფრად). დახურვა = ბოლო 15 წუთის მოცულობა ÷ დღის შუა ბარების საშუალო (დახურვის აუქციონი). დღის შუა = შუა ბარებიდან ყველაზე დიდი ÷ მათი საშუალო (ნამდვილი შიდადღიური მოვლენა). ძველი ერთი ციფრი (max ÷ avg) 81.5% დღეს უბრალოდ დახურვას ზომავდა. VOL15_SPLIT_V1: ორივე აღწერითია, ცალკე სიგნალი არ არის (2.4M ბარი).">💥15m</td>
                       {bars.map((b, i) => (
                         <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]"
                             style={{ width: CELL_W, minWidth: CELL_W }}>
@@ -3153,6 +3176,12 @@ export default function SuperchartPanel({
                                   <span className={zone ? 'text-white font-semibold' : 'text-md-on-surface-var'}
                                         title="ΔO = O − M: გახსნა მინუს დღის შუა მოვლენა">
                                     <span className="opacity-40" style={{ fontSize: 9 }}>ΔO </span>{dlo.toFixed(1)}</span>
+                                )}
+                                {/* Δu = C − O (user 2026-10-29, "kide Δu=C-O"): the closing 15 min vs the opening 15 min. Display only, no colour, not tested. */}
+                                {b.vol_open_x != null && (
+                                  <span className={zone ? 'text-white font-semibold' : 'text-md-on-surface-var'}
+                                        title="Δu = C − O: დახურვა მინუს გახსნა">
+                                    <span className="opacity-40" style={{ fontSize: 9 }}>Δu </span>{(b.vol_close_x - b.vol_open_x).toFixed(1)}</span>
                                 )}
                               </div>
                             )
@@ -3202,7 +3231,7 @@ export default function SuperchartPanel({
                           <td key={i} className="px-0 py-px text-center border-r border-white/[0.05]" style={{ width: CELL_W, minWidth: CELL_W }}>
                             <div className={`flex flex-col items-center gap-px font-mono leading-none ${v.zone ? ZBG[v.zone] + ' rounded py-0.5' : ''}`}
                                  style={{ fontSize: 11 }}
-                                 title={`${rlab}: O ${f2(v.o)} · M ${f2(v.m)} · C ${f2(v.c)}${v.crel != null ? ` (ნორმის ${v.crel}×)` : ''} · Δ ${f2(v.dl)} · ΔO ${f2(v.dlo)}` +
+                                 title={`${rlab}: O ${f2(v.o)} · M ${f2(v.m)} · C ${f2(v.c)}${v.crel != null ? ` (ნორმის ${v.crel}×)` : ''} · Δ ${f2(v.dl)} · ΔO ${f2(v.dlo)} · Δu ${f2(v.o != null ? v.c - v.o : null)}` +
                                         (v.zone ? `\n${({ b: '🟦', o: '🟧', f: '🟪' })[v.zone]} — ჩვენება, ტესტირებული სიგნალი არ არის` : '')}>
                               {v.o != null && <span className={zc || (v.o > T.O_lime ? 'text-lime-300 font-semibold' : 'text-md-on-surface-var')}>
                                 <span className="opacity-40" style={{ fontSize: 9 }}>O </span>{f2(v.o)}</span>}
@@ -3215,6 +3244,8 @@ export default function SuperchartPanel({
                                 <span className="opacity-40" style={{ fontSize: 9 }}>Δ </span>{f2(v.dl)}</span>
                               {v.dlo != null && <span className={zc || 'text-md-on-surface-var'}>
                                 <span className="opacity-40" style={{ fontSize: 9 }}>ΔO </span>{f2(v.dlo)}</span>}
+                              {v.o != null && <span className={zc || 'text-md-on-surface-var'} title="Δu = C − O: დახურვა მინუს გახსნა">
+                                <span className="opacity-40" style={{ fontSize: 9 }}>Δu </span>{f2(v.c - v.o)}</span>}
                             </div>
                           </td>
                         )

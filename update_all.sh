@@ -201,6 +201,10 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     # data/rita_signals.parquet, read by the Ultra rows / filters / CSV and the RITA study. ~1 min, display layer.
     echo "──── 🅡 RITA store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python rita_build.py || echo "  ⚠ RITA store failed (Ultra RITA filters show the previous day)"
+    # 📈 E1 store (EARN_E123_V1, 2026-10-29): earnings reaction days from the research table + live SEC 8-K item 2.02
+    # (EDGAR daily index → submissions, last 12 days) → data/e1_events.parquet for the Superchart E1 row. ~10 min (SEC rate).
+    echo "──── 📈 E1 earnings store  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python earn_e1.py || echo "  ⚠ E1 store failed (E1 row shows the previous day)"
     # 🎯 defined targets for the Exact Sequence tab (2026-10-25): book exit vs control + ±3 ATR barrier per bar →
     # data/seq_outcomes.parquet. ~10 s.
     echo "──── 🎯 sequence targets  ($(date '+%T')) ────"
