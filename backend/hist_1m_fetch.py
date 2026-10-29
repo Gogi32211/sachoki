@@ -6,7 +6,8 @@ B  every ticker of the production DB (data/studio_analytics.duckdb), 2022-01-01 
 All sessions as returned (pre/post-market included — filter at build time), split-adjusted. One parquet per series per
 calendar year (keeps memory per task small): /Volumes/QUANT_RESEARCH/source_data/massive/intraday_1m/{A,B}/<series>/<year>.parquet
 (t = UTC ms, o h l c v vw n; zstd). Resumable: existing year files are skipped; an empty year is written as an empty file.
-usage: .venv/bin/python hist_1m_fetch.py [A|B|AB] [--threads 16]
+C  liquid 2022-26 symbols missing from the production DB (research_out/survivor_2022_26_v1/census.csv)
+usage: .venv/bin/python hist_1m_fetch.py [A|B|AB|C] [--threads 16]
 """
 from __future__ import annotations
 
@@ -90,6 +91,18 @@ def tasks_B():
     return T
 
 
+CENSUS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research_out", "survivor_2022_26_v1", "census.csv")
+
+
+def tasks_C():
+    """C (2026-10-29, user "chamovwerot egec"): liquid CS/ADRC symbols of 2022-26 absent from the production DB (census.csv
+    status MISSING: delisted / renamed / acquired names + live mid-caps outside the prod universe), each over its own grouped-daily span."""
+    K = pd.read_csv(CENSUS, index_col=0); K = K[K.status == "MISSING"]; T = []
+    for t, r in K.iterrows():
+        T += year_tasks("C", t, t, r["first"], r["last"])
+    return T
+
+
 def run(tasks, threads, tag):
     t0 = time.time(); st = {}; bars = 0
     with ThreadPoolExecutor(threads) as ex:
@@ -108,3 +121,5 @@ if __name__ == "__main__":
         run(tasks_A(), thr, "A")
     if "B" in which:
         run(tasks_B(), thr, "B")
+    if "C" in which:
+        run(tasks_C(), thr, "C")
