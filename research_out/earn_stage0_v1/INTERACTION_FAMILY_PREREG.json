@@ -21,14 +21,35 @@
  },
  "family": {
   "contrasts_per_state_time": 8,
-  "state_times_tested": ["PRE", "REACTION"],
+  "state_times_tested": [
+   "PRE",
+   "REACTION"
+  ],
   "k_per_surviving_edge": 16,
   "k_total": "16 x number of surviving earnings edges (fixed once E1-E3 verdicts are in, before any interaction is computed)",
   "sides": "two-sided (no direction pre-registered); bound at alpha 0.05 / (2 x k_total)"
  },
  "estimand": "within-edge contrast: mean Book2 A2 (state on) - mean A2 (state off) among the edge's events; stationary block bootstrap over event days (mean block 20)",
- "windows": {"MINE": "2004-01-02 .. 2012-12-31", "VERIFY": "2013-01-02 .. 2020-12-31", "HOLDOUT": "2021-10 .. 2026-07 descriptive only (survivorship universe)"},
+ "windows": {
+  "MINE": "2004-01-02 .. 2012-12-31",
+  "VERIFY": "2013-01-02 .. 2020-12-31",
+  "HOLDOUT": "2021-10 .. 2026-07 descriptive only (survivorship universe)"
+ },
  "verdict": "SUPPORTED needs |delta| >= 0.5 pp, block bound beyond 0 on the observed side at the family alpha, MINE same sign, >= 12 of 17 years same sign, >= 200 event days and >= 100 tickers in each arm, no year > 25 % of the summed yearly delta; anything else exploratory",
- "forbidden": ["fingerprint / cell mining on outcomes", "changing dimension definitions or cuts after outcomes", "using POST-1 as an entry filter", "re-testing an interaction chosen after E1-E3 results on the same VERIFY window as confirmatory"],
- "consequence": "a SUPPORTED interaction may become a provisional sizing / veto rule only by the user's decision; UI only after that"
+ "forbidden": [
+  "fingerprint / cell mining on outcomes",
+  "changing dimension definitions or cuts after outcomes",
+  "using POST-1 as an entry filter",
+  "re-testing an interaction chosen after E1-E3 results on the same VERIFY window as confirmatory"
+ ],
+ "consequence": "a SUPPORTED interaction may become a provisional sizing / veto rule only by the user's decision; UI only after that",
+ "amendments": [
+  {
+   "date": "2026-10-29",
+   "before": "any earnings outcome",
+   "change": "windows for every E-edge replaced by EARN_E123_V1 SPEC: MINE 2013-01-02..2018-12-31, VERIFY 2019-01-02..2023-12-29, HOLDOUT 2024-01-02..2026-10-28 (descriptive). Reason: XBRL SUE exists only from ~2012 (8-quarter sd), so the 2004-12 MINE window has no E3 data.",
+   "years_rule": "'>= 12 of 17 years' scaled to '>= 8 of 11 years' (MINE+VERIFY 2013-2023)",
+   "frame": "Book2 on bars_hist_2026.parquet (grouped daily 2003-09..2026-10-28, survivorship-free)"
+  }
+ ]
 }
