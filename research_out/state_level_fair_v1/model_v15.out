@@ -1,0 +1,34 @@
+[      5s] fit v15 coverage 1.000
+[      5s] test1 v15 coverage 1.000
+[      5s] test2 v15 coverage 1.000
+[     16s] strict_LL D
+[     28s] strict_LL DV
+[     37s] strict_LL DL
+[     47s] strict_LL DLV
+[     57s] strict_LL DONE orig +0.00005/+0.00007 fair +0.00021/-0.00003 level +0.02840/+0.02770
+[     67s] HL D
+[     80s] HL DV
+[     89s] HL DL
+[    100s] HL DLV
+[    110s] HL DONE orig -0.00013/-0.00015 fair +0.00003/+0.00009 level +0.04707/+0.04632
+[    121s] EQ_LOW D
+[    134s] EQ_LOW DV
+[    145s] EQ_LOW DL
+[    158s] EQ_LOW DLV
+[    168s] EQ_LOW DONE orig +0.00155/-0.00135 fair -0.00003/-0.00002 level +0.09993/+0.12465
+[    181s] strict_HH D
+[    195s] strict_HH DV
+[    205s] strict_HH DL
+[    216s] strict_HH DLV
+[    226s] strict_HH DONE orig +0.00030/+0.00025 fair +0.00003/+0.00017 level +0.03093/+0.03094
+[    237s] LH D
+[    249s] LH DV
+[    259s] LH DL
+[    270s] LH DLV
+[    279s] LH DONE orig +0.00058/-0.00012 fair +0.00028/-0.00006 level +0.05379/+0.04932
+[    289s] EQ_HIGH D
+[    300s] EQ_HIGH DV
+[    311s] EQ_HIGH DL
+[    321s] EQ_HIGH DLV
+[    331s] EQ_HIGH DONE orig +0.00259/+0.00237 fair -0.00001/+0.00001 level +0.10896/+0.11846
+[    331s] ALL COMPLETE

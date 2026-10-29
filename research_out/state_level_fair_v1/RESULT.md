@@ -17,3 +17,21 @@ the close from 1D alone) in the baseline, the EQ candidates vanish (EQ_LOW turns
 level already identifies at AUC 0.998), and the strict-class 1H gains shrink to +0.001 (10-25 % of the reported size) — positive
 every year, but a tenth of the +0.01 bar. The cheap 1D level feature alone adds +0.03…+0.12 AUC, 5-20× what 1H ever added.
 Recognition only; no trading claim; V1 untouched; nothing written into the external folder.
+
+## Addendum V15 — 💥15m (SPEC_V15.md, sealed 7809c1e)
+Source: Massive 1m → 15m blocks; matches the app's 15m DB on 43,961 cohort rows (O/M/C within ±0.1: 99.99 / 99.97 / 99.90 %, ρ 1.000);
+coverage 100 % in fit / test1 / test2. Features O, M, C, Δ, ΔO, crel, zone (🟦/🩵/🟪), gold.
+
+| target | 15m gain on D (t1 / t2) | **15m gain on D+level** (t1 / t2) | bar |
+|---|---|---|---|
+| strict LL | +.00005 / +.00007 | **+.00021 / −.00003** | FAIL |
+| HL | −.00013 / −.00015 | **+.00003 / +.00009** | FAIL |
+| EQ_LOW | +.00155 / −.00135 | **−.00003 / −.00002** | FAIL |
+| strict HH | +.00030 / +.00025 | **+.00003 / +.00017** | FAIL |
+| LH | +.00058 / −.00012 | **+.00028 / −.00006** | FAIL |
+| EQ_HIGH | +.00259 / +.00237 | **−.00001 / +.00001** | FAIL |
+
+**Verdict 0/6, and stronger than for 1H:** 💥15m adds ≈ 0 even over the plain 32-field daily baseline (all |Δ| ≤ 0.003, most CIs
+cross 0), i.e. the intraday volume distribution carries no pivot information beyond the daily candle + volume fields. The 15m zone
+"turn lifts" (🟦 ×1.45, 🩵 ×1.28, 🟪 ×1.17, measured vs location alone) are therefore already contained in the daily bar.
+Display stays as it is (descriptive); nothing in the app changed.
