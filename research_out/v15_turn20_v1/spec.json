@@ -1,0 +1,3 @@
+{"name": "V15_TURN20_V1", "sealed": "2026-10-29", "protocol": "turn identification (3-3 pivot either side), in-cell O/E vs daily-bar shape cell; SPEC.md",
+ "question": "Do the 15m colours 🟦🩵🟪🟨 and digit tails mark turn bars beyond the daily bar's own shape, over 20 years?",
+ "tests": {"k": 16}}
