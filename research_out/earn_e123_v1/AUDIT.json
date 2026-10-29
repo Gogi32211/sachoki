@@ -1,0 +1,170 @@
+{
+ "E1": {
+  "n": 5196,
+  "mean": 1.463,
+  "median": -0.246,
+  "trim1_99": 1.194,
+  "win_A2_pos": 0.49,
+  "raw_R2_mean": 1.36,
+  "raw_R2_median": 0.4,
+  "drop_top10_tickers": 1.103,
+  "drop_top20_tickers": 0.897,
+  "cost_plus50bp": 0.963,
+  "top10": [
+   "NVAX",
+   "FSLY",
+   "RH",
+   "CWH~1",
+   "NKTR",
+   "AAOI",
+   "HEAR",
+   "TWLO",
+   "BTAI",
+   "VRTV"
+  ],
+  "by_session": {
+   "BMO": {
+    "n": 1427,
+    "mean": 0.494
+   },
+   "AMC": {
+    "n": 3103,
+    "mean": 1.784
+   }
+  }
+ },
+ "E3a": {
+  "n": 3720,
+  "mean": 0.749,
+  "median": -1.005,
+  "trim1_99": 0.547,
+  "win_A2_pos": 0.453,
+  "raw_R2_mean": 1.0,
+  "raw_R2_median": -0.669,
+  "drop_top10_tickers": 0.384,
+  "drop_top20_tickers": 0.132,
+  "cost_plus50bp": 0.249,
+  "top10": [
+   "KOD",
+   "MEDP",
+   "RH",
+   "TTOO",
+   "CAR",
+   "ZUMZ",
+   "WRLD",
+   "CCRN",
+   "FIVE",
+   "AMKR"
+  ],
+  "by_session": {
+   "BMO": {
+    "n": 1134,
+    "mean": 0.554
+   },
+   "AMC": {
+    "n": 2154,
+    "mean": 0.784
+   }
+  }
+ },
+ "E3b": {
+  "n": 4226,
+  "mean": 0.626,
+  "median": -1.545,
+  "trim1_99": 0.252,
+  "win_A2_pos": 0.445,
+  "raw_R2_mean": 1.501,
+  "raw_R2_median": -0.76,
+  "drop_top10_tickers": 0.109,
+  "drop_top20_tickers": -0.128,
+  "cost_plus50bp": 0.126,
+  "top10": [
+   "AMRN~1",
+   "SRPT",
+   "WTW",
+   "SAGE",
+   "ETSY",
+   "BEEM",
+   "MNTA",
+   "AVAV",
+   "CARA",
+   "CWEI"
+  ],
+  "by_session": {
+   "BMO": {
+    "n": 1343,
+    "mean": 0.752
+   },
+   "AMC": {
+    "n": 2386,
+    "mean": 0.26
+   }
+  }
+ },
+ "E1_cut_plateau": {
+  "0.8": {
+   "cut": 1.73,
+   "n": 10668,
+   "mean": 1.086,
+   "years_pos": "11/11"
+  },
+  "0.85": {
+   "cut": 2.22,
+   "n": 7941,
+   "mean": 1.181,
+   "years_pos": "10/11"
+  },
+  "0.9": {
+   "cut": 2.95,
+   "n": 5196,
+   "mean": 1.463,
+   "years_pos": "11/11"
+  },
+  "0.95": {
+   "cut": 4.19,
+   "n": 2500,
+   "mean": 1.554,
+   "years_pos": "11/11"
+  },
+  "0.975": {
+   "cut": 5.34,
+   "n": 1276,
+   "mean": 2.174,
+   "years_pos": "11/11"
+  }
+ },
+ "AR_bands_all_HIGH": {
+  "(-inf, -3.0]": {
+   "n": 4720,
+   "mean": 0.161
+  },
+  "(-3.0, -1.5]": {
+   "n": 6560,
+   "mean": 0.505
+  },
+  "(-1.5, -0.5]": {
+   "n": 9782,
+   "mean": 0.376
+  },
+  "(-0.5, 0.5]": {
+   "n": 14577,
+   "mean": 0.101
+  },
+  "(0.5, 1.5]": {
+   "n": 10246,
+   "mean": 0.685
+  },
+  "(1.5, 3.0]": {
+   "n": 7173,
+   "mean": 0.7
+  },
+  "(3.0, 5.0]": {
+   "n": 3477,
+   "mean": 1.053
+  },
+  "(5.0, inf]": {
+   "n": 1566,
+   "mean": 2.197
+  }
+ }
+}
