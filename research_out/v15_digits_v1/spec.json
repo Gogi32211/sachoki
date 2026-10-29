@@ -1,0 +1,3 @@
+{"name": "V15_DIGITS_V1", "sealed": "2026-10-29", "protocol": "V15_DU_V1 design per digit; SPEC.md",
+ "question": "Do the 15m digits O, M, C, Δ = M − C, ΔO = O − M (tails vs middle) change the next-open Book A2 beyond the daily bar shape?",
+ "tests": {"O_HI": "", "O_LO": "", "M_HI": "", "M_LO": "", "C_HI": "", "C_LO": "", "D_HI": "", "D_LO": "", "DO_HI": "", "DO_LO": "", "k": 10}}
