@@ -1,0 +1,385 @@
+{
+ "spec": "SPEC_INTERACTION.md (b3abbf8)",
+ "alpha_per_side": 0.0015625,
+ "events": {
+  "MINE": 2999,
+  "VERIFY": 2197,
+  "HOLDOUT": 1929
+ },
+ "events_with_state": 7124,
+ "share_with_state_by_window": {
+  "MINE": 1.0,
+  "VERIFY": 1.0,
+  "HOLDOUT": 1.0
+ },
+ "contrasts": {
+  "PRE.D1_LL_likeness": {
+   "n_on": 1640,
+   "n_off": 1762,
+   "on_mean": 0.991,
+   "off_mean": 1.778,
+   "delta": -0.787,
+   "bound_observed_side": 0.441,
+   "mine_delta": -1.088,
+   "years_same_sign": "9/11",
+   "max_year_share": 0.302,
+   "days": [
+    801,
+    769
+   ],
+   "tickers": [
+    1030,
+    1061
+   ],
+   "HOLDOUT_delta": -1.433,
+   "HOLDOUT_n": [
+    609,
+    628
+   ],
+   "verdict": "exploratory"
+  },
+  "PRE.D2_stress": {
+   "n_on": 430,
+   "n_off": 4765,
+   "on_mean": 1.315,
+   "off_mean": 1.477,
+   "delta": -0.163,
+   "bound_observed_side": 2.02,
+   "mine_delta": -0.247,
+   "years_same_sign": "5/11",
+   "max_year_share": 0.466,
+   "days": [
+    285,
+    1340
+   ],
+   "tickers": [
+    360,
+    1775
+   ],
+   "HOLDOUT_delta": -1.609,
+   "HOLDOUT_n": [
+    115,
+    1814
+   ],
+   "verdict": "exploratory"
+  },
+  "PRE.D3a_oversold": {
+   "n_on": 133,
+   "n_off": 2964,
+   "on_mean": 1.004,
+   "off_mean": 1.376,
+   "delta": -0.372,
+   "bound_observed_side": 4.413,
+   "mine_delta": -1.071,
+   "years_same_sign": "5/11",
+   "max_year_share": 0.542,
+   "days": [
+    103,
+    1118
+   ],
+   "tickers": [
+    127,
+    1411
+   ],
+   "HOLDOUT_delta": -8.143,
+   "HOLDOUT_n": [
+    34,
+    1164
+   ],
+   "verdict": "exploratory"
+  },
+  "PRE.D3b_strong": {
+   "n_on": 1587,
+   "n_off": 2964,
+   "on_mean": 1.645,
+   "off_mean": 1.376,
+   "delta": 0.269,
+   "bound_observed_side": -1.375,
+   "mine_delta": 1.019,
+   "years_same_sign": "6/11",
+   "max_year_share": 0.383,
+   "days": [
+    730,
+    1118
+   ],
+   "tickers": [
+    973,
+    1411
+   ],
+   "HOLDOUT_delta": 0.812,
+   "HOLDOUT_n": [
+    562,
+    1164
+   ],
+   "verdict": "exploratory"
+  },
+  "PRE.D4_participation": {
+   "n_on": 3005,
+   "n_off": 2190,
+   "on_mean": 1.519,
+   "off_mean": 1.388,
+   "delta": 0.132,
+   "bound_observed_side": -1.254,
+   "mine_delta": 0.133,
+   "years_same_sign": "6/11",
+   "max_year_share": 0.417,
+   "days": [
+    1128,
+    889
+   ],
+   "tickers": [
+    1274,
+    1270
+   ],
+   "HOLDOUT_delta": 1.113,
+   "HOLDOUT_n": [
+    1320,
+    609
+   ],
+   "verdict": "exploratory"
+  },
+  "PRE.D5_volatility": {
+   "n_on": 779,
+   "n_off": 4416,
+   "on_mean": 1.646,
+   "off_mean": 1.432,
+   "delta": 0.215,
+   "bound_observed_side": -1.387,
+   "mine_delta": 0.729,
+   "years_same_sign": "4/11",
+   "max_year_share": 0.485,
+   "days": [
+    464,
+    1303
+   ],
+   "tickers": [
+    591,
+    1713
+   ],
+   "HOLDOUT_delta": 1.654,
+   "HOLDOUT_n": [
+    214,
+    1715
+   ],
+   "verdict": "exploratory"
+  },
+  "PRE.D6_reclaim": {
+   "n_on": 788,
+   "n_off": 4407,
+   "on_mean": 1.482,
+   "off_mean": 1.46,
+   "delta": 0.022,
+   "bound_observed_side": -1.438,
+   "mine_delta": -0.291,
+   "years_same_sign": "6/11",
+   "max_year_share": 0.342,
+   "days": [
+    473,
+    1298
+   ],
+   "tickers": [
+    600,
+    1705
+   ],
+   "HOLDOUT_delta": -0.641,
+   "HOLDOUT_n": [
+    340,
+    1589
+   ],
+   "verdict": "exploratory"
+  },
+  "PRE.D7_trend_damage": {
+   "n_on": 602,
+   "n_off": 2928,
+   "on_mean": 1.749,
+   "off_mean": 1.629,
+   "delta": 0.12,
+   "bound_observed_side": -2.252,
+   "mine_delta": -0.789,
+   "years_same_sign": "6/11",
+   "max_year_share": 0.512,
+   "days": [
+    372,
+    1064
+   ],
+   "tickers": [
+    492,
+    1404
+   ],
+   "HOLDOUT_delta": -3.218,
+   "HOLDOUT_n": [
+    186,
+    1075
+   ],
+   "verdict": "exploratory"
+  },
+  "REACTION.D1_LL_likeness": {
+   "n_on": 1713,
+   "n_off": 1703,
+   "on_mean": 1.174,
+   "off_mean": 1.276,
+   "delta": -0.102,
+   "bound_observed_side": 1.705,
+   "mine_delta": -0.886,
+   "years_same_sign": "6/11",
+   "max_year_share": 0.317,
+   "days": [
+    779,
+    783
+   ],
+   "tickers": [
+    1062,
+    1042
+   ],
+   "HOLDOUT_delta": 4.106,
+   "HOLDOUT_n": [
+    553,
+    659
+   ],
+   "verdict": "exploratory"
+  },
+  "REACTION.D2_stress": {
+   "n_on": 1265,
+   "n_off": 3930,
+   "on_mean": 1.121,
+   "off_mean": 1.574,
+   "delta": -0.452,
+   "bound_observed_side": 1.031,
+   "mine_delta": -0.311,
+   "years_same_sign": "7/11",
+   "max_year_share": 0.363,
+   "days": [
+    632,
+    1267
+   ],
+   "tickers": [
+    837,
+    1633
+   ],
+   "HOLDOUT_delta": -1.05,
+   "HOLDOUT_n": [
+    374,
+    1555
+   ],
+   "verdict": "exploratory"
+  },
+  "REACTION.D3a_oversold": {
+   "n_on": 0,
+   "n_off": 356,
+   "verdict": "exploratory (arm < 30)"
+  },
+  "REACTION.D3b_strong": {
+   "n_on": 4836,
+   "n_off": 356,
+   "on_mean": 1.474,
+   "off_mean": 1.556,
+   "delta": -0.082,
+   "bound_observed_side": 2.585,
+   "mine_delta": 0.479,
+   "years_same_sign": "5/11",
+   "max_year_share": 0.56,
+   "days": [
+    1352,
+    230
+   ],
+   "tickers": [
+    1765,
+    321
+   ],
+   "HOLDOUT_delta": 2.786,
+   "HOLDOUT_n": [
+    1817,
+    110
+   ],
+   "verdict": "exploratory"
+  },
+  "REACTION.D4_participation": {
+   "n_on": 5145,
+   "n_off": 50,
+   "on_mean": 1.483,
+   "off_mean": -0.517,
+   "delta": 2.0,
+   "bound_observed_side": -3.023,
+   "mine_delta": 2.365,
+   "years_same_sign": "8/11",
+   "max_year_share": 0.191,
+   "days": [
+    1384,
+    48
+   ],
+   "tickers": [
+    1812,
+    48
+   ],
+   "HOLDOUT_delta": null,
+   "HOLDOUT_n": [
+    1918,
+    11
+   ],
+   "verdict": "exploratory"
+  },
+  "REACTION.D5_volatility": {
+   "n_on": 4824,
+   "n_off": 371,
+   "on_mean": 1.355,
+   "off_mean": 2.872,
+   "delta": -1.517,
+   "bound_observed_side": 0.656,
+   "mine_delta": -1.248,
+   "years_same_sign": "8/11",
+   "max_year_share": 0.337,
+   "days": [
+    1324,
+    309
+   ],
+   "tickers": [
+    1770,
+    276
+   ],
+   "HOLDOUT_delta": 1.519,
+   "HOLDOUT_n": [
+    1798,
+    131
+   ],
+   "verdict": "exploratory"
+  },
+  "REACTION.D6_reclaim": {
+   "n_on": 1470,
+   "n_off": 3725,
+   "on_mean": 1.887,
+   "off_mean": 1.297,
+   "delta": 0.591,
+   "bound_observed_side": -1.023,
+   "mine_delta": 0.126,
+   "years_same_sign": "7/11",
+   "max_year_share": 0.364,
+   "days": [
+    667,
+    1213
+   ],
+   "tickers": [
+    942,
+    1589
+   ],
+   "HOLDOUT_delta": -0.194,
+   "HOLDOUT_n": [
+    498,
+    1431
+   ],
+   "verdict": "exploratory"
+  },
+  "REACTION.D7_trend_damage": {
+   "n_on": 1,
+   "n_off": 5174,
+   "verdict": "exploratory (arm < 30)"
+  }
+ },
+ "D1_cuts_PRE": [
+  0.4046,
+  0.7346
+ ],
+ "D1_cuts_REACTION": [
+  0.6643,
+  0.7295
+ ]
+}
