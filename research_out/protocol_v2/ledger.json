@@ -1346,6 +1346,24 @@
   }
  },
  {
+  "dir": "rsi_cci_div_v1",
+  "name": "RSI_CCI_DIV_V1",
+  "sealed": "2026-10-30",
+  "seal": "3177a8905d05db7d",
+  "k": 6,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.LL_CCI_ONLY.": "NULL",
+   "tests.LL_RSI_ONLY.": "NULL",
+   "tests.LL_BOTH.": "NULL",
+   "tests.HH_CCI_ONLY.": "NULL",
+   "tests.HH_RSI_ONLY.": "NULL",
+   "tests.HH_BOTH.": "NULL"
+  }
+ },
+ {
   "dir": "rsi_cycle_seq_v1",
   "name": "RSI_CYCLE_SEQ_V1",
   "sealed": "2026-10-25",

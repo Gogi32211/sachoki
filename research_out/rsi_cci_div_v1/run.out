@@ -1,0 +1,14 @@
+[   18s] frame 32689523 eligible 14114915
+[   22s] db rows 23285658
+[   23s] LL pivots with a previous same-side pivot and a confirmation bar 1262775
+[   23s] HH pivots with a previous same-side pivot and a confirmation bar 1107967
+[   51s] LL {'pivots': 1262775, 'joined_share': 0.9524, 'shape_ok_share': 0.9054, 'events_eligible': 616248, 'arm_share': {'CCI_ONLY': 0.103, 'RSI_ONLY': 0.0713, 'BOTH': 0.1642, 'NONE': 0.6615}}
+[   52s] HH {'pivots': 1107967, 'joined_share': 0.9617, 'shape_ok_share': 0.9382, 'events_eligible': 656320, 'arm_share': {'CCI_ONLY': 0.1242, 'RSI_ONLY': 0.0704, 'BOTH': 0.1761, 'NONE': 0.6293}}
+[   52s] first test {'MINE_delta_vs_NONE': {'LL_CCI_ONLY': -0.012, 'LL_RSI_ONLY': -0.155, 'LL_BOTH': -0.062, 'HH_CCI_ONLY': -0.021, 'HH_RSI_ONLY': 0.022, 'HH_BOTH': 0.079}, 'STOP': True}
+[   55s] LL_CCI_ONLY NULL Δ -0.278 M/V/H -0.012 -0.518 -0.075 bound -0.603 yrs 5/18 n [49862, 330678]
+[   58s] LL_RSI_ONLY NULL Δ -0.29 M/V/H -0.155 -0.407 -0.327 bound -0.547 yrs 6/18 n [35572, 330678]
+[   60s] LL_BOTH NULL Δ -0.237 M/V/H -0.062 -0.398 -0.104 bound -0.524 yrs 8/18 n [81171, 330678]
+[   63s] HH_CCI_ONLY NULL Δ 0.149 M/V/H -0.021 0.287 0.255 bound 0.408 yrs 7/18 n [67493, 334905]
+[   66s] HH_RSI_ONLY NULL Δ 0.223 M/V/H 0.022 0.381 0.037 bound 0.461 yrs 4/18 n [38108, 334905]
+[   69s] HH_BOTH NULL Δ 0.213 M/V/H 0.079 0.325 0.31 bound 0.446 yrs 7/18 n [95288, 334905]
+[   71s] written RESULT.json
