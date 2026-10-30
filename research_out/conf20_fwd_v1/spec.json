@@ -1,0 +1,16 @@
+{
+ "name": "CONF20_FWD_V1",
+ "sealed": "2026-10-30",
+ "type": "FORWARD — prospective read of the frozen CONF20 veto on unseen data",
+ "question": "User ('orive' = forward seal + display): does the frozen CONF20 bottom decile (score <= TRAIN p10) under-perform the market on future bars by more than noise-trained placebo models do?",
+ "seen_in_sample": "CONF20_V1 (seal c56b838, result b8127c8): TEST 2013-21 bottom decile −0.83 (9/9 yrs), HOLDOUT 2022-26 −0.44; post-hoc placebo models −0.29..−0.47 (TEST), −0.08..−0.46 (HOLDOUT)",
+ "model": "conf20_model.json (sha256[:16] df1bdcaca72f1203): 20 features of backend/conf_score.build_features with frozen betas, TRAIN p10 -0.9366 / p90 0.0390; plus 5 frozen placebo models with their own TRAIN cut points",
+ "score_inputs": "production DB bars deduped by UNIVERSE_PRIORITY_SQL, the same columns and coalescing as main.py's CONF path (EMAs over the ticker's DB history)",
+ "outcome": "A2: entry open[t+1]+15bp, 15 % hard stop, trail clip(12 x ATR%, 15, 60) from the peak of earlier bars (Protocol v2 trail_v2), 60 bars, minus the mean of ALL eligible bars in the same date x price band x ATR-quintile cell; eligible = close >= 8, close x avg_vol_20d >= 3e6, 61 bars of future in the series, not a Russell reconstitution day",
+ "window": {"events": "signal dates 2026-11-02 .. 2027-03-31", "read_not_before": "2027-07-01", "reads": "ONCE"},
+ "k": 1,
+ "test": "D = mean A2[bottom decile] − mean A2[all eligible], same window; stationary block bootstrap over signal days (mean block 20, 5000 draws, seed 20261124), one-sided 95 % UPPER bound",
+ "pass": "D <= −0.5 AND upper bound < 0 AND D below (more negative than) every frozen placebo model's bottom-decile D on the same bars",
+ "descriptive": ["top decile − all", "daily rank IC vs placebo ICs", "decile ladder", "price bands", "share of bars in the bottom decile"],
+ "builds": "the 📉CONF20 Superchart row is display-only from 2026-10-30; PASS -> the user decides on a Brain / Edge veto; FAIL -> row marked failed or removed"
+}
