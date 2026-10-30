@@ -1,0 +1,17 @@
+[   15s] frame 32689523 eligible 9115431
+div ex-dates not on a SPY session: 2
+[   33s] AR cut 2.9523097420032913
+[   33s] E1 events 7371
+[   34s] trail_kind vs Book2 R2 max abs diff 0.0
+[   34s] labels {'XLK': 0.2514, 'XLI': 0.2054, 'XLY': 0.1563, 'XLV': 0.1357, 'XLF': 0.084, 'XLB': 0.0524, 'XLP': 0.044, 'COMM': 0.0354, 'REIT': 0.0167, 'XLE': 0.0121, 'SPY': 0.0035, 'XLU': 0.0033}
+[   34s] missing legs {'h_sec': 0, 'h_iwm': 0, 'h_spy': 0}
+[   34s] first test {'MINE_sector_hedged_mean': -0.589, 'STOP': True}
+[   36s] H1 {'n': 5442, 'mean': -0.954, 'median': -2.767, 'block_bound': -1.889, 'day_bound': -1.461, 'MINE': -0.589, 'VERIFY': -1.439, 'HOLDOUT': -0.973, 'years_pos': '4/11', 'days': 1446, 'tickers': 1869, 'verdict': 'FAIL'}
+[   36s] H2 {'n': 5442, 'mean': 0.398, 'median': -1.512, 'block_bound': -0.251, 'day_bound': -0.068, 'MINE': 0.346, 'VERIFY': 0.467, 'HOLDOUT': -0.962, 'years_pos': '7/11', 'days': 1446, 'tickers': 1869, 'verdict': 'FAIL'}
+[   36s] ref_SPY_hedge {'n': 5442, 'mean': -0.695, 'median': -2.498, 'block_bound': -1.73, 'day_bound': -1.219, 'MINE': -0.159, 'VERIFY': -1.408, 'HOLDOUT': -1.412, 'years_pos': '5/11', 'days': 1446, 'tickers': 1869}
+[   74s] H3 MINE {'median': {'cagr': -0.68, 'sharpe': -0.02, 'max_dd': -29.65}, 'cagr_p10_p90': [-3.2, 2.43], 'share_cagr_pos': 0.37, 'n_runs': 200}
+[  101s] H3 VERIFY {'median': {'cagr': -5.86, 'sharpe': -0.34, 'max_dd': -38.17}, 'cagr_p10_p90': [-9.49, -1.81], 'share_cagr_pos': 0.045, 'n_runs': 200}
+[  105s] H3 HOLDOUT {'median': {'cagr': -8.23, 'sharpe': -0.47, 'max_dd': -35.05}, 'cagr_p10_p90': [-13.56, -1.02], 'share_cagr_pos': 0.1, 'n_runs': 50}
+[  126s] H3 FULL {'median': {'cagr': -4.21, 'sharpe': -0.24, 'max_dd': -63.17}, 'cagr_p10_p90': [-6.61, -1.62], 'share_cagr_pos': 0.0, 'n_runs': 50}
+[  126s] verdicts {'first_test': 'STOP', 'H1_sector_hedged': 'FAIL', 'H2_iwm_hedged': 'FAIL', 'H3_hedged_account': 'FAIL'}
+[  126s] written RESULT.json
