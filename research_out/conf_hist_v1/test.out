@@ -1,0 +1,8 @@
+[   59s] CONF on frame 21676964 shape ok 0.9309
+[   62s] dist {'MINE': {'n': 4852387, 'zero': 0.891, 'le_m17': 0.0106, 'ge_10': 0.0107, 'p10_p50_p90': [0.0, 0.0, 0.0]}, 'VERIFY': {'n': 5763713, 'zero': 0.8863, 'le_m17': 0.0132, 'ge_10': 0.0126, 'p10_p50_p90': [0.0, 0.0, 0.0]}, 'HOLDOUT': {'n': 2162193, 'zero': 0.8863, 'le_m17': 0.0107, 'ge_10': 0.0131, 'p10_p50_p90': [0.0, 0.0, 0.0]}}
+[   62s] first test {'LO_minus_U': 0.412, 'HI_minus_U': 0.18, 'STOP': True}
+[   75s] H1_veto_bottom NULL Δ -0.051 M/V/H 0.412 -0.365 -4.51 bound 0.416 yrs 5/18 n 127594
+[   88s] H2_booster_top NULL Δ 0.048 M/V/H 0.18 -0.047 0.98 bound -0.239 yrs 9/18 n 124576
+[   95s] H3 {'cuts': [0.0], 'ladder': {'MINE': {0: 0.184, 1: 0.006}, 'VERIFY': {0: -0.026, 1: 0.035}, 'HOLDOUT': {0: -1.405, 1: 0.154}}, 'spearman': {'MINE': -1.0, 'VERIFY': 1.0}, 'top_minus_bottom': {'MINE': -0.178, 'VERIFY': 0.061, 'HOLDOUT': 1.559}, 'block_bound': -0.195, 'verdict': 'NULL'}
+[  101s] edge fires {'all_setups': {'n': 3805391, 'share_vetoed': 0.0067, 'A2_vetoed': -0.329, 'A2_kept': 0.042, 'A2_all': 0.04, 'by_window_vetoed_minus_kept': {'MINE': 0.135, 'VERIFY': -0.679}}, 'core_RS_DR_Coil': {'n': 291382, 'share_vetoed': 0.0016, 'A2_vetoed': 0.584, 'A2_kept': 0.446, 'A2_all': 0.446, 'by_window_vetoed_minus_kept': {'MINE': 0.437, 'VERIFY': -0.192}}}
+[  101s] written RESULT.json

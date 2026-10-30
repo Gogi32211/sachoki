@@ -176,6 +176,21 @@
   "verdicts": {}
  },
  {
+  "dir": "conf_hist_v1",
+  "name": "CONF_HIST_V1",
+  "sealed": "2026-10-30",
+  "seal": "4c3850ae05f074c0",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_veto_bottom.": "NULL",
+   "tests.H2_booster_top.": "NULL",
+   "tests.H3_ranking.": "NULL"
+  }
+ },
+ {
   "dir": "cont_e2star_t46_v1",
   "name": "CONT_E2STAR_T46_V1",
   "sealed": "2026-10-22",

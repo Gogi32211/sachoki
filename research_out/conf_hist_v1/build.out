@@ -1,0 +1,8 @@
+[    0s] tickers 11664 cells 798 features 217 raw cols 174
+[    7s] chunk 1/30 666580
+[   37s] chunk 6/30 842869
+[   74s] chunk 11/30 798345
+[  107s] chunk 16/30 805525
+[  142s] chunk 21/30 862691
+[  174s] chunk 26/30 798110
+[  201s] written 23285658 rows; share conf!=0 0.1415
