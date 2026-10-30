@@ -537,13 +537,13 @@ const ROWS = [
       if (!s.startsWith('·L34') || !b) return undefined
       const red = Number(b.close) < Number(b.open)
       if (red && b.rev_buy && b.h4_rev_today)
-        return '💠 TRIPLE — red-L34 + 🟢REV + ▲4H on ONE bar: +2.05%/win47/PF1.29, TRAIN +1.98 ≈ TEST +1.80 (the most era-balanced enhancement). If a same-level red-L34 visited within the prior 20 bars this is also the L34camp→REV shape (+3.26%/med+2.27/PF1.62, both bear years positive).'
+        return '💠 TRIPLE — წითელი L34 + 🟢REV + ▲4H ერთ ბარზე. 20 წელზე (2004-21, TRIPLE_HIST_V1): +0.17 % ერთ ვაჭრობაზე (2004-12 +0.33 / 2013-21 +0.04), მედიანა −2.07; მარტო REV-ზე +0.24 pp, 14/18 წელი — სუსტი უპირატესობა, არა ყიდვის სიგნალი. ძველი +2.05 % / PF 1.29 მხოლოდ 2021-26-ის ციფრი იყო. (L34camp→REV ფორმა, +3.26 %, მხოლოდ 2021-26-ზეა ნანახი, 20 წელზე შემოწმებული არ არის.)'
       if (red && (b.l34_grade ?? 0) > 0) return `red L34, grade +${b.l34_grade}/3 (axes: near-25bar-low / RSI<40 / same-level campaign — validated ladder: grade5 ps +3.46% vs grade0 −0.48%). Institutional absorption line.`
       if (red) return 'red L34 — institutional absorption line (heavy volume, pressed down intraday, held above prior close). The type that carries the edge; green L34 on reversal bars is the trap.'
       return undefined
     },
     chipCls: (s, b) => {
-      // heavy institutional L (triple-confluence leg: 🟢REV + red-L34 + ▲4H, era-balanced).
+      // heavy institutional L (triple-confluence leg: 🟢REV + red-L34 + ▲4H). 20 y: +0.17 / +0.24 over REV (TRIPLE_HIST_V1).
       // Only the RED type (close<open, absorbed weakness) lights up — green L34 on a
       // reversal bar is the trap type (−1.01%, PF 0.87), so it stays muted.
       // 💠 (2026-07-21): when the SAME bar also has 🟢REV + ▲4H, the chip goes full-bright.
@@ -3954,7 +3954,7 @@ export default function SuperchartPanel({
                     if (triple) return (
                       <td key={i} style={{ width: CELL_W, minWidth: CELL_W }}
                         className="border-r border-white/[0.05] text-center"
-                        title="💠 TRIPLE — red-L34 + 🟢REV + ▲4H same bar: +2.05%/win47/PF1.29, TRAIN +1.98 ≈ TEST +1.80 (the era-balanced triple confluence)">
+                        title="💠 TRIPLE — წითელი L34 + 🟢REV + ▲4H ერთ ბარზე: 20 წელზე +0.17 % (მარტო REV-ზე +0.24 pp, 14/18 წელი, მედიანა −2.07) — სუსტი უპირატესობა; ძველი +2.05 % მხოლოდ 2021-26-ის ციფრი იყო (TRIPLE_HIST_V1)">
                         <span style={{ fontSize: 14 }}>💠</span>
                       </td>
                     )
