@@ -1,0 +1,280 @@
+{
+ "spec": "SPEC.md (c56b838)",
+ "model": [
+  {
+   "feature": "wyc=MKDN",
+   "beta": -0.768,
+   "folds": 9,
+   "train_prevalence": 0.3753
+  },
+  {
+   "feature": "conso",
+   "beta": 0.4059,
+   "folds": 9,
+   "train_prevalence": 0.7442
+  },
+  {
+   "feature": "dip c<e20 up",
+   "beta": -0.4925,
+   "folds": 9,
+   "train_prevalence": 0.2458
+  },
+  {
+   "feature": "CCI<-100",
+   "beta": 0.253,
+   "folds": 9,
+   "train_prevalence": 0.1091
+  },
+  {
+   "feature": "RSI60+",
+   "beta": -0.3415,
+   "folds": 8,
+   "train_prevalence": 0.2573
+  },
+  {
+   "feature": "RSI50-60",
+   "beta": -0.3358,
+   "folds": 9,
+   "train_prevalence": 0.2992
+  },
+  {
+   "feature": "CCI-100..0",
+   "beta": 0.1031,
+   "folds": 9,
+   "train_prevalence": 0.3433
+  },
+  {
+   "feature": "L=L3",
+   "beta": -0.2214,
+   "folds": 9,
+   "train_prevalence": 0.1521
+  },
+  {
+   "feature": "CCI>100",
+   "beta": -0.1882,
+   "folds": 9,
+   "train_prevalence": 0.1409
+  },
+  {
+   "feature": "CCI0..100",
+   "beta": -0.1679,
+   "folds": 9,
+   "train_prevalence": 0.4066
+  },
+  {
+   "feature": "cci",
+   "beta": 0.3278,
+   "folds": 9,
+   "train_prevalence": 0.0228
+  },
+  {
+   "feature": "fbo_bear",
+   "beta": -0.1777,
+   "folds": 9,
+   "train_prevalence": 0.0436
+  },
+  {
+   "feature": "gap=G3",
+   "beta": -0.1292,
+   "folds": 8,
+   "train_prevalence": 0.0718
+  },
+  {
+   "feature": "fly_abcd",
+   "beta": 0.1135,
+   "folds": 9,
+   "train_prevalence": 0.2274
+  },
+  {
+   "feature": "w2_accum",
+   "beta": 0.0876,
+   "folds": 9,
+   "train_prevalence": 0.4131
+  },
+  {
+   "feature": "z",
+   "beta": -0.0652,
+   "folds": 9,
+   "train_prevalence": 0.5047
+  },
+  {
+   "feature": "RSI30-40",
+   "beta": 0.0216,
+   "folds": 8,
+   "train_prevalence": 0.1359
+  },
+  {
+   "feature": "l2",
+   "beta": -0.0924,
+   "folds": 9,
+   "train_prevalence": 0.4203
+  },
+  {
+   "feature": "bf_buy",
+   "beta": -0.0577,
+   "folds": 8,
+   "train_prevalence": 0.1878
+  },
+  {
+   "feature": "vol=N",
+   "beta": 0.0416,
+   "folds": 7,
+   "train_prevalence": 0.2362
+  }
+ ],
+ "n_usable_features": 206,
+ "cuts_train": {
+  "p10": -0.9366,
+  "p90": 0.039
+ },
+ "shares": {
+  "TRAIN": {
+   "top": 0.1097,
+   "bottom": 0.1003
+  },
+  "TEST": {
+   "top": 0.1181,
+   "bottom": 0.0927
+  },
+  "HOLDOUT": {
+   "top": 0.1007,
+   "bottom": 0.1209
+  }
+ },
+ "first_test": {
+  "TRAIN_top_minus_bottom": 1.171,
+  "STOP": false
+ },
+ "tests": {
+  "H1_IC": {
+   "TEST_mean_IC": 0.0482,
+   "block_bound": 0.0371,
+   "years_pos": "9/9",
+   "yearly": {
+    "2013": 0.0606,
+    "2014": 0.0525,
+    "2015": 0.0439,
+    "2016": 0.0302,
+    "2017": 0.0528,
+    "2018": 0.0172,
+    "2019": 0.0719,
+    "2020": 0.0231,
+    "2021": 0.0917
+   },
+   "placebo_TEST_IC": [
+    0.0346,
+    0.0246,
+    0.0282,
+    0.0343,
+    0.0201
+   ],
+   "TRAIN_IC": 0.0351,
+   "HOLDOUT_IC": 0.0454,
+   "verdict": "PASS"
+  },
+  "H2_top_decile": {
+   "n": 680706,
+   "TEST_delta": 0.244,
+   "block_bound": 0.051,
+   "years_claimed": "6/9",
+   "TRAIN_delta": 0.331,
+   "HOLDOUT_delta": 0.238,
+   "yearly": {
+    "2013": 0.37,
+    "2014": 0.28,
+    "2015": 0.56,
+    "2016": -0.25,
+    "2017": 0.18,
+    "2018": -0.12,
+    "2019": 0.72,
+    "2020": -0.47,
+    "2021": 0.69
+   },
+   "verdict": "FAIL"
+  },
+  "H3_bottom_decile": {
+   "n": 534553,
+   "TEST_delta": -0.832,
+   "block_bound": -0.522,
+   "years_claimed": "9/9",
+   "TRAIN_delta": -0.841,
+   "HOLDOUT_delta": -0.44,
+   "yearly": {
+    "2013": -1.42,
+    "2014": -0.89,
+    "2015": -1.39,
+    "2016": -0.48,
+    "2017": -1.04,
+    "2018": -0.5,
+    "2019": -1.05,
+    "2020": -0.42,
+    "2021": -1.29
+   },
+   "verdict": "PASS"
+  }
+ },
+ "ladder": {
+  "TRAIN": {
+   "0": -0.825,
+   "1": -0.31,
+   "2": 0.068,
+   "3": 0.116,
+   "4": 0.132,
+   "5": 0.094,
+   "6": 0.134,
+   "7": 0.197,
+   "8": 0.197,
+   "9": 0.348
+  },
+  "TEST": {
+   "0": -0.801,
+   "1": -0.479,
+   "2": 0.079,
+   "3": 0.144,
+   "4": 0.073,
+   "5": 0.092,
+   "6": 0.258,
+   "7": 0.258,
+   "8": 0.284,
+   "9": 0.275
+  },
+  "HOLDOUT": {
+   "0": -0.377,
+   "1": -0.371,
+   "2": 0.084,
+   "3": 0.208,
+   "4": 0.145,
+   "5": 0.065,
+   "6": 0.177,
+   "7": 0.327,
+   "8": 0.315,
+   "9": 0.297
+  }
+ },
+ "price_bands_TEST": {
+  "$8-21": {
+   "top": 0.206,
+   "bottom": -0.652
+  },
+  "$21-89": {
+   "top": 0.241,
+   "bottom": -0.863
+  },
+  ">=$89": {
+   "top": 0.314,
+   "bottom": -1.213
+  }
+ },
+ "old_CONF_IC": {
+  "TRAIN": 0.0008,
+  "TEST": 0.0067,
+  "HOLDOUT": 0.0234
+ },
+ "corr_new_old_TEST": 0.019,
+ "verdict_summary": {
+  "H1_IC": "PASS",
+  "H2_top_decile": "FAIL",
+  "H3_bottom_decile": "PASS",
+  "first_test": "pass"
+ }
+}

@@ -176,6 +176,21 @@
   "verdicts": {}
  },
  {
+  "dir": "conf20_v1",
+  "name": "CONF20_V1",
+  "sealed": "2026-10-30",
+  "seal": "ee8c39ea035c5c29",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 2,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_IC.": "PASS",
+   "tests.H2_top_decile.": "FAIL",
+   "tests.H3_bottom_decile.": "PASS"
+  }
+ },
+ {
   "dir": "conf_hist_v1",
   "name": "CONF_HIST_V1",
   "sealed": "2026-10-30",

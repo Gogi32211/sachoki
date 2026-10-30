@@ -1,0 +1,381 @@
+{
+ "note": "post-hoc diagnostic after RESULT.json; placebo models trained on within-date-permuted TRAIN targets",
+ "MODEL": {
+  "TRAIN": {
+   "top": 0.331,
+   "bottom": -0.841,
+   "top_share": 0.11,
+   "bottom_share": 0.1
+  },
+  "TEST": {
+   "top": 0.244,
+   "bottom": -0.832,
+   "top_share": 0.118,
+   "bottom_share": 0.093
+  },
+  "HOLDOUT": {
+   "top": 0.238,
+   "bottom": -0.44,
+   "top_share": 0.101,
+   "bottom_share": 0.121
+  }
+ },
+ "PLACEBO0": {
+  "TRAIN": {
+   "top": 0.185,
+   "bottom": -0.047,
+   "top_share": 0.1,
+   "bottom_share": 0.101
+  },
+  "TEST": {
+   "top": 0.184,
+   "bottom": -0.304,
+   "top_share": 0.127,
+   "bottom_share": 0.086
+  },
+  "HOLDOUT": {
+   "top": 0.179,
+   "bottom": -0.458,
+   "top_share": 0.135,
+   "bottom_share": 0.112
+  }
+ },
+ "PLACEBO1": {
+  "TRAIN": {
+   "top": 0.103,
+   "bottom": -0.259,
+   "top_share": 0.1,
+   "bottom_share": 0.102
+  },
+  "TEST": {
+   "top": 0.084,
+   "bottom": -0.291,
+   "top_share": 0.105,
+   "bottom_share": 0.095
+  },
+  "HOLDOUT": {
+   "top": 0.153,
+   "bottom": -0.08,
+   "top_share": 0.097,
+   "bottom_share": 0.11
+  }
+ },
+ "PLACEBO2": {
+  "TRAIN": {
+   "top": 0.083,
+   "bottom": -0.176,
+   "top_share": 0.1,
+   "bottom_share": 0.1
+  },
+  "TEST": {
+   "top": 0.208,
+   "bottom": -0.365,
+   "top_share": 0.107,
+   "bottom_share": 0.096
+  },
+  "HOLDOUT": {
+   "top": 0.282,
+   "bottom": -0.269,
+   "top_share": 0.092,
+   "bottom_share": 0.112
+  }
+ },
+ "PLACEBO3": {
+  "TRAIN": {
+   "top": 0.178,
+   "bottom": -0.046,
+   "top_share": 0.101,
+   "bottom_share": 0.102
+  },
+  "TEST": {
+   "top": 0.259,
+   "bottom": -0.467,
+   "top_share": 0.108,
+   "bottom_share": 0.091
+  },
+  "HOLDOUT": {
+   "top": 0.281,
+   "bottom": -0.215,
+   "top_share": 0.089,
+   "bottom_share": 0.112
+  }
+ },
+ "PLACEBO4": {
+  "TRAIN": {
+   "top": 0.134,
+   "bottom": -0.036,
+   "top_share": 0.1,
+   "bottom_share": 0.101
+  },
+  "TEST": {
+   "top": 0.204,
+   "bottom": -0.359,
+   "top_share": 0.131,
+   "bottom_share": 0.092
+  },
+  "HOLDOUT": {
+   "top": 0.088,
+   "bottom": -0.216,
+   "top_share": 0.153,
+   "bottom_share": 0.095
+  }
+ },
+ "BASELINE_minus_ATRpct": {
+  "TRAIN": {
+   "top": -0.219,
+   "bottom": -0.444,
+   "top_share": 0.1,
+   "bottom_share": 0.1
+  },
+  "TEST": {
+   "top": -0.018,
+   "bottom": -0.474,
+   "top_share": 0.137,
+   "bottom_share": 0.104
+  },
+  "HOLDOUT": {
+   "top": -0.089,
+   "bottom": -1.104,
+   "top_share": 0.056,
+   "bottom_share": 0.147
+  }
+ },
+ "BASELINE_minus_RSI": {
+  "TRAIN": {
+   "top": 0.17,
+   "bottom": -0.034,
+   "top_share": 0.101,
+   "bottom_share": 0.101
+  },
+  "TEST": {
+   "top": -0.186,
+   "bottom": 0.15,
+   "top_share": 0.103,
+   "bottom_share": 0.112
+  },
+  "HOLDOUT": {
+   "top": -0.34,
+   "bottom": 0.282,
+   "top_share": 0.114,
+   "bottom_share": 0.095
+  }
+ },
+ "placebo_features": [
+  [
+   "dip c<e20 up",
+   "conso",
+   "b7",
+   "L=L5",
+   "c<e200",
+   "bf_sell",
+   "w2_accum",
+   "px89+",
+   "ns_vabs",
+   "b2",
+   "gap=G2",
+   "vol=N",
+   "vol=B",
+   "vol=L",
+   "L=L34",
+   "fly_ad",
+   "tz3",
+   "RSI50-60"
+  ],
+  [
+   "CCI>100",
+   "conso",
+   "vbo_dn",
+   "z6",
+   "any_d",
+   "wt_lps",
+   "gap=G1",
+   "fbo_dn",
+   "cx=WRC",
+   "RSI50-60",
+   "fbo_bull",
+   "L=L25",
+   "vol=B",
+   "ev_l64",
+   "cci0r",
+   "L=L34",
+   "c<e200",
+   "z2g",
+   "gap=G2",
+   "vol=L"
+  ],
+  [
+   "CCI>100",
+   "wt_lps",
+   "su=A",
+   "pb_follow_confirm",
+   "fbo_bull",
+   "conso",
+   "c<e200",
+   "vol=B",
+   "bf_sell",
+   "z4",
+   "l3",
+   "cw",
+   "gap=G1",
+   "nd_vabs",
+   "any_d",
+   "su=SM",
+   "CCI0..100",
+   "gap=G3",
+   "RSI40-50",
+   "RSI30-40"
+  ],
+  [
+   "dip c<e20 up",
+   "abs",
+   "any_p",
+   "blue",
+   "z",
+   "wyc=MKDN",
+   "L=L12",
+   "pb_wvf_confirm",
+   "c<e200",
+   "bo_up",
+   "conso",
+   "CCI>100",
+   "gap=G1",
+   "RSI<30",
+   "CCI-100..0",
+   "t2",
+   "vol=L",
+   "gap=G3",
+   "tz3",
+   "l1"
+  ],
+  [
+   "c<e200",
+   "pb_wvf_confirm",
+   "px89+",
+   "cci",
+   "b8",
+   "bx_dn",
+   "su=SM",
+   "z2g",
+   "bf_buy",
+   "fly_abcd",
+   "t9",
+   "vbo_dn",
+   "z1",
+   "z6",
+   "L=L25",
+   "RSI40-50",
+   "dip c<e20 up",
+   "cx=WRC",
+   "su=N"
+  ]
+ ],
+ "placebo_betas": [
+  [
+   0.092,
+   0.069,
+   0.133,
+   -0.074,
+   -0.054,
+   -0.053,
+   0.053,
+   0.079,
+   0.101,
+   -0.086,
+   -0.057,
+   -0.053,
+   0.018,
+   -0.045,
+   0.06,
+   -0.044,
+   0.066,
+   -0.023
+  ],
+  [
+   -0.129,
+   0.084,
+   0.084,
+   0.169,
+   -0.109,
+   0.066,
+   0.076,
+   0.108,
+   -0.084,
+   -0.052,
+   -0.111,
+   0.046,
+   -0.053,
+   0.022,
+   -0.087,
+   -0.043,
+   -0.033,
+   0.042,
+   -0.042,
+   0.002
+  ],
+  [
+   -0.111,
+   0.09,
+   0.17,
+   -0.115,
+   -0.184,
+   0.057,
+   -0.07,
+   0.087,
+   -0.075,
+   -0.108,
+   -0.059,
+   -0.195,
+   0.082,
+   0.093,
+   -0.068,
+   -0.121,
+   0.008,
+   -0.054,
+   -0.014,
+   0.051
+  ],
+  [
+   0.087,
+   -0.075,
+   -0.102,
+   -0.119,
+   -0.057,
+   -0.027,
+   0.023,
+   0.078,
+   -0.042,
+   0.085,
+   0.054,
+   0.068,
+   0.078,
+   0.123,
+   -0.035,
+   0.053,
+   0.024,
+   -0.051,
+   -0.087,
+   0.023
+  ],
+  [
+   -0.073,
+   -0.116,
+   0.089,
+   0.182,
+   0.212,
+   -0.119,
+   -0.07,
+   0.098,
+   -0.065,
+   0.105,
+   0.082,
+   -0.071,
+   0.133,
+   -0.13,
+   0.053,
+   -0.045,
+   0.044,
+   -0.07,
+   -0.028
+  ]
+ ]
+}

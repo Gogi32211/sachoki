@@ -1,0 +1,20 @@
+[   42s] frame 32689523 eligible in eras 13795426
+[   49s] pass1 chunk 0 rows kept 365027
+[   87s] pass1 chunk 6 rows kept 492119
+[  130s] pass1 chunk 12 rows kept 510905
+[  171s] pass1 chunk 18 rows kept 448537
+[  209s] pass1 chunk 24 rows kept 390597
+[  237s] pass1 files 30
+[  242s] TRAIN sample (1454394, 217) usable features 206
+[  245s] MODEL selected 20 stable 20
+[  246s] PLACEBO0 selected 18 stable 18
+[  248s] PLACEBO1 selected 20 stable 22
+[  249s] PLACEBO2 selected 20 stable 21
+[  251s] PLACEBO3 selected 20 stable 20
+[  252s] PLACEBO4 selected 19 stable 19
+[  254s] scored 12778293
+[  254s] first test {'TRAIN_top_minus_bottom': 1.171, 'STOP': False}
+[  286s] H1 {'TEST_mean_IC': 0.0482, 'block_bound': 0.0371, 'years_pos': '9/9', 'yearly': {'2013': 0.0606, '2014': 0.0525, '2015': 0.0439, '2016': 0.0302, '2017': 0.0528, '2018': 0.0172, '2019': 0.0719, '2020': 0.0231, '2021': 0.0917}, 'placebo_TEST_IC': [0.0346, 0.0246, 0.0282, 0.0343, 0.0201], 'TRAIN_IC': 0.0351, 'HOLDOUT_IC': 0.0454, 'verdict': 'PASS'}
+[  292s] H2_top_decile {'n': 680706, 'TEST_delta': 0.244, 'block_bound': 0.051, 'years_claimed': '6/9', 'TRAIN_delta': 0.331, 'HOLDOUT_delta': 0.238, 'verdict': 'FAIL'}
+[  296s] H3_bottom_decile {'n': 534553, 'TEST_delta': -0.832, 'block_bound': -0.522, 'years_claimed': '9/9', 'TRAIN_delta': -0.841, 'HOLDOUT_delta': -0.44, 'verdict': 'PASS'}
+[  320s] written RESULT.json
