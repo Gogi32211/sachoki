@@ -1,0 +1,3 @@
+{"name": "T12_RETEST_V1", "sealed": "2026-10-30", "protocol": "Protocol v2 Book2 trail_v2; SPEC.md",
+ "question": "Do T12 alone (vs matched set and vs T5) and the old 2021-26 T11/T12 findings (oversold-reversal family, +L5 entry, T12/T11·L46·PS-R2L, T12·L46 zone breakout) hold on 2004-2021 under Protocol v2?",
+ "tests": {"R1_family": "", "R2_family_L5": "", "R3_T12L46_PS_R2L": "", "R4_T11L46_PS_R2L": "", "R5_T12L46_zoneBO_vs_ctrl": "", "S1_T12": "", "S2_T12_vs_T5": "", "k": 7}}
