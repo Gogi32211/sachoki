@@ -58,4 +58,4 @@ the user's explicit yes — put the question in the notes and skip to the next i
   Cause (outside the Brain): update_db.sh refreshes it only when `date +%u` = 7, and the nightly never runs on Sunday.
   Fix: live.py leaves days_since_report unset when the feed is older than FEED_MAX_AGE_D = 10 → gate_earnings abstains;
   daily_report Data freshness WARNs "earnings_dates refreshed N d ago". Dry run: TT/NET/VTR have no key, auto_take(apply=False)
-  allocates 2, no error. Still needed (user): move the EDGAR refresh to a day the nightly runs (update_db.sh).
+  allocates 2, no error. User said yes (10-30): update_db.sh now refreshes on Saturday (`date +%u` = 6); first run 10-31 03:00.

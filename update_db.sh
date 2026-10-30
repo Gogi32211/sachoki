@@ -165,9 +165,9 @@ if [ "${NO_RESCAN:-0}" != "1" ]; then
 else
   echo "  (ULTRA re-scan გამოტოვდა — NO_RESCAN=1)"
 fi
-# 📅 weekly EDGAR report-dates refresh (Sundays; feeds the brain's post-report gate).
+# 📅 weekly EDGAR report-dates refresh (Saturdays — the nightly runs Tue-Sat, never Sunday; feeds the brain's post-report gate).
 # Non-fatal by design — a failed refresh only ages earnings_dates.json by a week.
-if [ "$(date +%u)" = "7" ]; then
+if [ "$(date +%u)" = "6" ]; then
   echo "📅 EDGAR earnings-dates weekly refresh…"
   rm -f /Users/sachoki/Desktop/sachoki-desktop/data/earnings_dates.json
   /Users/sachoki/Desktop/sachoki-desktop/backend/.venv/bin/python \
