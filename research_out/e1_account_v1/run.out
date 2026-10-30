@@ -1,0 +1,18 @@
+[   18s] frame 32689523 eligible 9115431
+div ex-dates not on a SPY session: 2
+[   36s] AR cut 2.9523097420032913
+[   36s] E1 events 7371
+[   37s] trail_kind vs Book2 R2 max abs diff 0.0
+[   37s] trades {'MINE': 3107, 'VERIFY': 2335, 'HOLDOUT': 1929}
+[   37s] first test {'MINE_hedged_mean': -0.159, 'STOP': True}
+[   38s] T1 {'n': 5442, 'mean': -0.695, 'median': -2.498, 'block_bound': -1.73, 'day_bound': -1.219, 'MINE': -0.159, 'VERIFY': -1.408, 'HOLDOUT': -1.412, 'years_pos': '5/11', 'days': 1446, 'tickers': 1869, 'raw_ret_mean': 1.496, 'spy_same_window_mean': 2.191, 'verdict': 'FAIL'}
+[   39s] SPY {'MINE': {'cagr': 11.7, 'max_dd': -19.34, 'sharpe': 0.92}, 'VERIFY': {'cagr': 16.0, 'max_dd': -33.7, 'sharpe': 0.8}, 'HOLDOUT': {'cagr': 20.48, 'max_dd': -18.76, 'sharpe': 1.28}, 'FULL': {'cagr': 14.81, 'max_dd': -33.7, 'sharpe': 0.91}}
+[   68s] MINE K10 {'median': {'cagr': 13.21, 'max_dd': -23.94, 'sharpe': 0.82, 'avg_open': 9.37}, 'cagr_p10_p90': [10.74, 16.49], 'skipped_share': 0.913, 'n_runs': 200, 'share_orders_beat_spy_cagr': 0.72}
+[  103s] MINE placebo {'p10': -2.45, 'median': 2.19, 'p90': 7.59}
+[  147s] VERIFY K10 {'median': {'cagr': 10.64, 'max_dd': -42.63, 'sharpe': 0.51, 'avg_open': 9.04}, 'cagr_p10_p90': [6.56, 15.24], 'skipped_share': 0.891, 'n_runs': 200, 'share_orders_beat_spy_cagr': 0.07}
+[  176s] VERIFY placebo {'p10': -1.34, 'median': 5.22, 'p90': 11.73}
+[  203s] HOLDOUT K10 {'median': {'cagr': 4.87, 'max_dd': -26.25, 'sharpe': 0.33, 'avg_open': 8.87}, 'cagr_p10_p90': [-0.26, 11.35], 'skipped_share': 0.926, 'n_runs': 50}
+[  252s] FULL K10 {'median': {'cagr': 10.33, 'max_dd': -45.13, 'sharpe': 0.57, 'avg_open': 9.21}, 'cagr_p10_p90': [7.69, 13.3], 'skipped_share': 0.91, 'n_runs': 50}
+[  252s] sleeve {'MINE': {'cagr': 10.65, 'max_dd': -26.8, 'sharpe': 0.74, 'share_days_in_E1': 0.999}, 'VERIFY': {'cagr': 8.5, 'max_dd': -48.63, 'sharpe': 0.46, 'share_days_in_E1': 0.979}, 'HOLDOUT': {'cagr': 8.5, 'max_dd': -23.72, 'sharpe': 0.56, 'share_days_in_E1': 0.992}, 'FULL': {'cagr': 8.67, 'max_dd': -53.44, 'sharpe': 0.53, 'share_days_in_E1': 0.993}}
+[  252s] verdicts {'first_test': 'STOP', 'T1_hedged_trade': 'FAIL', 'T2_account_vs_SPY': 'FAIL', 'T3_vs_placebo': 'FAIL'}
+[  252s] written RESULT.json
