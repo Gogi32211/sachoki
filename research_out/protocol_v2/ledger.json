@@ -1610,6 +1610,25 @@
   }
  },
  {
+  "dir": "t12_retest_v1",
+  "name": "T12_RETEST_V1",
+  "sealed": "2026-10-30",
+  "seal": "f56db7c890f940e0",
+  "k": 7,
+  "n_verdicts": 7,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.R1_family.": "NULL",
+   "tests.R2_family_L5.": "NULL",
+   "tests.R3_T12L46_PS_R2L.": "NULL",
+   "tests.R4_T11L46_PS_R2L.": "NULL",
+   "tests.S1_T12.": "NULL",
+   "tests.R5_T12L46_zoneBO_vs_ctrl.": "NULL",
+   "tests.S2_T12_vs_T5.": "NULL"
+  }
+ },
+ {
   "dir": "tc_convergence_v1",
   "name": "TC_CONVERGENCE_V1",
   "sealed": "2026-10-22",

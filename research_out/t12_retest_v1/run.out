@@ -1,0 +1,12 @@
+[   19s] frame 32689523 eligible 14114915
+[   93s] codes joined 21666031 shape ok 0.9704
+[  114s] R5 anchors 103566 events 37273 broken down first 45633 | control anchors 650948 events 333114
+[  117s] first test {'MINE': {'R1_family': -0.203, 'R2_family_L5': -3.619, 'R3_T12L46_PS_R2L': 0.258, 'R4_T11L46_PS_R2L': -0.372, 'S1_T12': 0.163, 'R5_T12L46_zoneBO_vs_ctrl': 0.169, 'S2_T12_vs_T5': 0.052}, 'STOP': True}
+[  118s] R1_family NULL n 1891 mean -0.413 M/V/H -0.203 -0.596 1.488 bound -1.259 yrs 7/18
+[  118s] R2_family_L5 NULL n 164 mean -1.911 M/V/H -3.619 -0.817 0.235 bound -3.942 yrs 6/18
+[  119s] R3_T12L46_PS_R2L NULL n 7490 mean 0.017 M/V/H 0.258 -0.203 -0.172 bound -0.454 yrs 9/18
+[  120s] R4_T11L46_PS_R2L NULL n 1387 mean -0.086 M/V/H -0.372 0.204 0.519 bound -1.187 yrs 10/18
+[  122s] S1_T12 NULL n 92756 mean 0.1 M/V/H 0.163 0.044 0.067 bound -0.098 yrs 12/18
+[  125s] R5_T12L46_zoneBO_vs_ctrl NULL Δ 0.124 [0.053, -0.071] M/V/H 0.169 0.088 0.562 bound -0.19 yrs 11/18
+[  128s] S2_T12_vs_T5 NULL Δ 0.084 [0.1, 0.016] M/V/H 0.052 0.111 -0.246 bound -0.101 yrs 11/18
+[  133s] written RESULT.json
