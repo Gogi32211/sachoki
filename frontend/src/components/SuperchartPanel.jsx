@@ -956,12 +956,12 @@ const ROWS = [
     // WEAK veto candidate, display only, forward-sealed CONF20_FWD_V1 (read ≥ 2027-07-01). Chips only in the tails.
     key: 'conf20',
     label: '📉CONF20',
-    // only the bottom tail is shown — the top tail failed as a booster (+0.24 < 0.5) and would just add noise
-    getSigs: (b) => b.conf20_tail === 'LO' ? ['▼' + b.conf20] : [],
-    sigTitle: (s, b) => `CONF20 ${b.conf20} — ქვედა 10 % (≤ −0.94): სუსტი veto-კანდიდატი. `
+    // user 2026-10-30: show every value — bottom tail (the weak-veto candidate) in rose, all other values gray '·'
+    getSigs: (b) => b.conf20 == null ? [] : b.conf20_tail === 'LO' ? ['▼' + b.conf20] : ['·' + b.conf20],
+    sigTitle: (s, b) => `CONF20 ${b.conf20} — ${s.startsWith('▼') ? 'ქვედა 10 % (≤ −0.94): სუსტი veto-კანდიდატი' : 'ნაცრისფერი = ქვედა 10 %-ს ზემოთ; 2013-21-ის კიბე: 2-10 მეათედი +0.07…+0.28 pp, ანუ ≈ ნეიტრალური, ზედა 10 % (≥ 0.04) ბუსტერად ვერ გავიდა'}. `
       + `20 ნიშანი, ნასწავლი მხოლოდ 2004-12-ზე; 2013-21-ზე ქვედა 10 % −0.83 pp (9/9 წელი), მაგრამ შემთხვევითი (placebo) მოდელებიც −0.3…−0.5-ს იძლევიან → საკუთარი წვლილი ≈ −0.4…−0.5. `
       + `მხოლოდ საჩვენებელია, Brain არ იყენებს; forward წაკითხვა ≥ 2027-07-01. მთავარი წვლილი: ${b.conf20_top ?? '—'}`,
-    chipCls: () => 'bg-rose-950 text-rose-300 ring-1 ring-rose-500/50',
+    chipCls: (s) => s.startsWith('▼') ? 'bg-rose-950 text-rose-300 ring-1 ring-rose-500/50' : 'bg-md-surface-high text-zinc-500',
   },
   {
     key: 'g',

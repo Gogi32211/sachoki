@@ -6415,6 +6415,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                         _b["conf20"] = round(float(_s20[_i2]), 2)
                         if _t20[_i2]:
                             _b["conf20_tail"] = str(_t20[_i2])
+                        if _top20[_i2]:
                             _b["conf20_top"] = _top20[_i2]
                 except Exception:
                     log.debug("conf20 attach skipped", exc_info=True)
