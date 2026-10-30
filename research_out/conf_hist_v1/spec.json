@@ -1,0 +1,3 @@
+{"name": "CONF_HIST_V1", "sealed": "2026-10-30", "protocol": "Protocol v2 Book2 trail_v2; frozen conf_score.py on the stitched 20-year DB; SPEC.md",
+ "question": "Does the CONF score (798 frozen 2021-26 cells) work out of sample on 2004-2021: bottom tail <= -17 as a veto, top tail >= 10 as a booster, decile ranking?",
+ "tests": {"H1_veto_bottom": "", "H2_booster_top": "", "H3_ranking": "", "k": 3}}
