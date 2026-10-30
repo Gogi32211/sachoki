@@ -1,0 +1,3 @@
+{"name": "CONF20_V1", "sealed": "2026-10-30", "protocol": "TRAIN 2004-12 stability-selected L1 (20 of 217 CONF features) + OLS weights; judged on TEST 2013-21; Book2 A2; SPEC.md",
+ "question": "Can a 20-feature CONF score fit only on 2004-12 rank next-open Book A2 out of sample on 2013-21 (daily IC, top-decile booster, bottom-decile veto), beyond within-date-permuted placebo models?",
+ "tests": {"H1_IC": "", "H2_top_decile": "", "H3_bottom_decile": "", "k": 3}}
