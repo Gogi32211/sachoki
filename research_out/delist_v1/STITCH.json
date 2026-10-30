@@ -1,0 +1,18 @@
+{
+ "links_total": 1692,
+ "links_within_10pct": 1069,
+ "stitched_links": 1056,
+ "chains": 994,
+ "rows_recomputed": 2564980,
+ "series_before": 22325,
+ "series_after": 21269,
+ "formula_parity": {
+  "atr_max_rel": 0.0,
+  "rsi_max_abs": 0.0,
+  "avgvol_max_rel": 0.0
+ },
+ "FB_chain": {
+  "FB": "FB",
+  "META~1": "FB"
+ }
+}

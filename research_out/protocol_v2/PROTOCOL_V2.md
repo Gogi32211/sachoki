@@ -21,4 +21,9 @@ median year, worst year and worst 3-year block. Book.adj stays the canonical sca
 - **Use:** `from book2 import Book21` for every new study.
 - `Book2` (or `Book2(..., ended_ok=False)`) stays for reproducing studies sealed before 2026-10-30.
 - Common bars have identical R2. Only the eligible set and the cell means change: the edge core is +0.45 → +0.47.
-- Known gap: series are built by symbol, so a rename (FB → META~1) starts a new series and its indicators warm up again. The rename map is in delist_v1/data/series_audit.parquet.
+- **Renames stitched (2026-10-30, user "unda gadavabat"):** Book21 reads `bars_hist_2026_stitched.parquet` (delist_v1/stitch.py).
+  - 1,056 rename links are joined into 994 chains. The links come from the SEC CIK or from price continuity; a link is stitched only if the price gap at the rename is ≤ 10 %.
+  - The other 636 links had a price jump (likely a reverse split or a false price match) and stay as separate series.
+  - ATR, RSI and avg-vol are recomputed with build.py's formulas (parity 0.0 on unstitched series).
+  - Columns: `ticker` = chain id, `series` = original series id, `sym` = the raw symbol of the day. Join external data with `Book21.rows_of("sym", syms, dates)`.
+  - Effect: +688 eligible bars; edge core 2004-12 +0.466 → +0.470, 2013-21 +0.470 → +0.472. META on 2022-06-09 continues FB's RSI (42.4) instead of restarting.

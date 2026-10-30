@@ -108,8 +108,22 @@ def verdict_v2(x, d, tk, alpha, mine_sign=None, side=+1):
     return rec
 
 
+STITCHED = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet"
+
+
 class Book21(Book2):
-    """Protocol v2.1 measuring unit (from 2026-10-30, user-approved after DELIST_V1): Book2 + ended-series signals with last-quote exit.
+    """Protocol v2.1 measuring unit (from 2026-10-30, user-approved after DELIST_V1): Book2 on the RENAME-STITCHED frame
+    (delist_v1/stitch.py: 1,056 renames joined, e.g. FB → META~1, indicators recomputed) + ended-series signals with last-quote exit.
+    `ticker` is the chain id (the root series), `series` the original series id, `sym` the raw symbol of the day.
+    Join external data on (sym, d) with `rows_of("sym", ...)` — a raw symbol is unique per day.
     Use this for every NEW study; Book2 stays for reproducing studies sealed before 2026-10-30."""
-    def __init__(self, *a, **kw):
-        super().__init__(*a, ended_ok=True, **kw)
+    def __init__(self, *a, hist=STITCHED, cols=(), **kw):
+        super().__init__(*a, ended_ok=True, hist=hist, cols=tuple(cols) + (("series",) if hist == STITCHED else ()), **kw)
+
+    def rows_of(self, by, keys, dates):
+        """frame row index for (key, date) pairs; by = 'sym' | 'series' | 'ticker'; −1 where absent."""
+        col = self.B[by].to_numpy() if by != "ticker" else self.tk
+        pos = pd.Series(np.arange(self.n), index=pd.MultiIndex.from_arrays([col, self.D]))
+        pos = pos[~pos.index.duplicated()]
+        v = pos.reindex(pd.MultiIndex.from_arrays([np.asarray(keys), np.asarray(dates).astype(str)])).to_numpy()
+        return np.where(np.isfinite(v), v, -1).astype(np.int64)
