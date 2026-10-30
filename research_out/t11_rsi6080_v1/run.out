@@ -1,0 +1,8 @@
+[   20s] frame 32689523 eligible 14114915
+[   28s] db bars with code 23004525
+[  104s] coverage {'MINE': {'eligible': 4873019, 'with_code': 4850844}, 'VERIFY': {'eligible': 5791600, 'with_code': 5761640}, 'HOLDOUT': {'eligible': 3130807, 'with_code': 2161283}, 'shape_check_pass_share': 0.9705}
+[  105s] first test {'MINE_E_A2': 0.303, 'MINE_zone_A2': -0.169, 'delta': 0.473, 'n_E': 8946, 'STOP': True}
+[  108s] H1_A2 NULL mean 0.261 bound -0.034 M/V/H 0.303 0.223 0.117 yrs 12/18
+[  110s] H3_A2r NULL mean 0.24 bound -0.056 M/V/H 0.262 0.22 -0.003 yrs 12/18
+[  113s] H2_vs_T10 NULL 0.173 -0.117 13/18 H 0.059
+[  332s] written RESULT.json

@@ -1533,6 +1533,21 @@
   "verdicts": {}
  },
  {
+  "dir": "t11_rsi6080_v1",
+  "name": "T11_RSI6080_V1",
+  "sealed": "2026-10-30",
+  "seal": "d4809313ffab8ced",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_A2.": "NULL",
+   "tests.H3_A2r.": "NULL",
+   "tests.H2_vs_T10.": "NULL"
+  }
+ },
+ {
   "dir": "tc_convergence_v1",
   "name": "TC_CONVERGENCE_V1",
   "sealed": "2026-10-22",
