@@ -1,0 +1,150 @@
+{
+ "eligible": {
+  "old": 14114915,
+  "new": 14330216,
+  "added": 215301,
+  "added_share": 0.0153
+ },
+ "added_by_end_cat": {
+  "rename": {
+   "n": 31410,
+   "R2_mean": 1.539,
+   "R2_median": -0.174,
+   "A2_new_mean": 0.638,
+   "open_at_end_share": 0.769
+  },
+  "pinned (deal-like)": {
+   "n": 81031,
+   "R2_mean": 4.071,
+   "R2_median": 0.316,
+   "A2_new_mean": 3.178,
+   "open_at_end_share": 0.978
+  },
+  "distress-like": {
+   "n": 1832,
+   "R2_mean": -25.104,
+   "R2_median": -15.15,
+   "A2_new_mean": -22.693,
+   "open_at_end_share": 0.105
+  },
+  "other end": {
+   "n": 101028,
+   "R2_mean": 1.425,
+   "R2_median": 0.598,
+   "A2_new_mean": 0.896,
+   "open_at_end_share": 0.837
+  }
+ },
+ "haircut_trades": 193,
+ "opportunity_set_mean_R2": {
+  "2004-12": {
+   "old": 0.517,
+   "new": 0.542,
+   "new_haircut": 0.542
+  },
+  "2013-21": {
+   "old": 1.127,
+   "new": 1.15,
+   "new_haircut": 1.149
+  },
+  "2022-26": {
+   "old": 0.089,
+   "new": 0.111,
+   "new_haircut": 0.11
+  }
+ },
+ "signal_sets": {
+  "edge core (RS/DR/Coil) 2004-21": {
+   "2004-12": {
+    "n_old": 131710,
+    "n_new": 133741,
+    "A2_old": 0.408,
+    "A2_new": 0.429,
+    "A2_new_hc": 0.429
+   },
+   "2013-21": {
+    "n_old": 111364,
+    "n_new": 112902,
+    "A2_old": 0.472,
+    "A2_new": 0.492,
+    "A2_new_hc": 0.492
+   },
+   "2022-26": {
+    "n_old": 0,
+    "n_new": 0,
+    "A2_old": null,
+    "A2_new": null,
+    "A2_new_hc": null
+   }
+  },
+  "edge book all setups 2004-21": {
+   "2004-12": {
+    "n_old": 1066059,
+    "n_new": 1084242,
+    "A2_old": 0.118,
+    "A2_new": 0.115,
+    "A2_new_hc": 0.115
+   },
+   "2013-21": {
+    "n_old": 1269654,
+    "n_new": 1288969,
+    "A2_old": -0.015,
+    "A2_new": -0.014,
+    "A2_new_hc": -0.014
+   },
+   "2022-26": {
+    "n_old": 0,
+    "n_new": 0,
+    "A2_old": null,
+    "A2_new": null,
+    "A2_new_hc": null
+   }
+  },
+  "E1 (audit events, old-eligible only)": {
+   "2004-12": {
+    "n_old": 0,
+    "n_new": 0,
+    "A2_old": null,
+    "A2_new": null,
+    "A2_new_hc": null
+   },
+   "2013-21": {
+    "n_old": 4462,
+    "n_new": 4462,
+    "A2_old": 1.454,
+    "A2_new": 1.418,
+    "A2_new_hc": 1.418
+   },
+   "2022-26": {
+    "n_old": 734,
+    "n_new": 734,
+    "A2_old": 1.444,
+    "A2_new": 1.425,
+    "A2_new_hc": 1.428
+   }
+  },
+  "CONF20 bottom decile (old rows)": {
+   "2004-12": {
+    "n_old": 486564,
+    "n_new": 486564,
+    "A2_old": -0.823,
+    "A2_new": -0.854,
+    "A2_new_hc": -0.854
+   },
+   "2013-21": {
+    "n_old": 534553,
+    "n_new": 534553,
+    "A2_old": -0.801,
+    "A2_new": -0.834,
+    "A2_new_hc": -0.833
+   },
+   "2022-26": {
+    "n_old": 261323,
+    "n_new": 261323,
+    "A2_old": -0.38,
+    "A2_new": -0.413,
+    "A2_new_hc": -0.412
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "price_links": 629,
+ "false_match_control_links": 100,
+ "cik_links": 1270,
+ "agree_when_both": 192,
+ "both": 207,
+ "union_links": 1692,
+ "FB": [
+  [
+   "2022-06-08",
+   null,
+   "META~1"
+  ]
+ ],
+ "end_categories_after": {
+  "other end": 8262,
+  "active": 6280,
+  "pinned (deal-like)": 4292,
+  "distress-like": 1799,
+  "rename": 1692
+ }
+}
