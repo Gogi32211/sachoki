@@ -1,0 +1,3 @@
+{"name": "RSI_CCI_DIV_V1", "sealed": "2026-10-30", "protocol": "Protocol v2 Book2 trail_v2; SPEC.md",
+ "question": "At confirmed LL / HH pivots, does RSI-14 vs CCI-20 divergence (CCI only, RSI only, both) vs no divergence change the next-open Book A2?",
+ "tests": {"LL_CCI_ONLY": "", "LL_RSI_ONLY": "", "LL_BOTH": "", "HH_CCI_ONLY": "", "HH_RSI_ONLY": "", "HH_BOTH": "", "k": 6}}
