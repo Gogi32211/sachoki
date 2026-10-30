@@ -1,0 +1,3 @@
+{"name": "ZONE1011_BREAK_V1", "sealed": "2026-10-30", "protocol": "Protocol v2 Book2 trail_v2 + measured-move barrier vs matched-range control; SPEC.md",
+ "question": "When >=3 Z10/Z11/T10/T11 bars in 14 form a zone, does a close-breakout of that zone follow through (measured move before the opposite side) more than an equal-height ordinary range breakout, and does it pay (A2 UP > 0, DOWN < 0)?",
+ "tests": {"H1_FT_up": "", "H2_FT_down": "", "H3_A2_up": "", "H4_A2_down": "", "k": 4}}
