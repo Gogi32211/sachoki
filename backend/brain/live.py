@@ -6,6 +6,7 @@ spine.decide() for a BUY/NO with its full chain. Read-only; isolated from the li
 """
 from __future__ import annotations
 
+FEED_MAX_AGE_D = 10   # 📅 earnings_dates.json refreshes weekly; older than this = stale → gate_earnings abstains
 
 
 def _mtf_echo_map(tickers: list[str], last2: dict) -> dict:
@@ -190,10 +191,16 @@ def _bar_states(tickers: list[str]) -> dict:
     # 📅 days since last SEC report event (2026-08-03 EDGAR study): the CAUSAL side of the
     # earnings-proximity finding — filings are public the moment they exist. Closes the
     # brain-map L0 "can't see earnings" gap.
+    # A stale feed (2026-10-30: last refresh 08-03 — the Sunday refresh in update_db.sh never runs because the
+    # nightly skips Sundays) misses every new report and reads ~90 d for stocks that reported this week, so past
+    # FEED_MAX_AGE_D the key stays unset and gate_earnings abstains instead of reporting a wrong window.
     try:
+        import os as _os
+        import time as _time
         from datetime import date as _date
-        from earnings_feed import load as _eload
-        _ed = _eload()
+        from earnings_feed import load as _eload, OUT as _eout
+        _fresh = (_time.time() - _os.path.getmtime(_eout)) / 86400 <= FEED_MAX_AGE_D
+        _ed = _eload() if _fresh else {}
         for t, st in out.items():
             ds = _ed.get(t) or []
             if not ds:

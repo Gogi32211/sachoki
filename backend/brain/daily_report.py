@@ -141,6 +141,15 @@ def health_rows(dmax: str) -> list:
     mb = _j(os.path.join(DATA, "mass_bottom.json"), {}).get("as_of")
     if not mb or mb < dmax:
         stale.append(f"mass_bottom {mb or 'missing'}")
+    # 📅 earnings_dates.json (weekly EDGAR refresh) — past live.FEED_MAX_AGE_D the post-report gate abstains
+    try:
+        from brain.live import FEED_MAX_AGE_D
+        ef = os.path.join(DATA, "earnings_dates.json")
+        age = (dt.datetime.now() - dt.datetime.fromtimestamp(os.path.getmtime(ef))).days
+        if age > FEED_MAX_AGE_D:
+            stale.append(f"earnings_dates refreshed {age} d ago (📅 gate abstains)")
+    except OSError:
+        stale.append("earnings_dates missing")
     add("Data freshness", "OK" if not stale else "WARN", f"DB last session {dmax}" + (" · behind: " + ", ".join(stale) if stale else " · all live stores current"))
     # 🫀 heartbeat (brain/heartbeat.py, launchd 11:30 / 19:45)
     hb = _j(os.path.join(OUT, "heartbeat.json"), {})

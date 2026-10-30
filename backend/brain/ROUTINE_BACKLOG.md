@@ -53,3 +53,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   `exit_reason`, the journal writes `reason`). Fix: daily_report joins execution_audit per trade (ticker, opened, closed),
   reads `reason`, adds `closed_current` (6 — the trades `realized` counts; `closed_trades` 11 includes the 08-03 archive).
   Re-run: expected_wins 2.2, mean_pctile 38.3, reasons "structural stop".
+- [x] 2026-10-30 — **📅 post-report gate read a frozen earnings feed** (found by the routine). Evidence: data/earnings_dates.json
+  last written 2026-08-03 (max date 08-03); TT/VTR/HSY/HOOD reported Q3 this week (headlines) but days_since_report said 91.
+  Cause (outside the Brain): update_db.sh refreshes it only when `date +%u` = 7, and the nightly never runs on Sunday.
+  Fix: live.py leaves days_since_report unset when the feed is older than FEED_MAX_AGE_D = 10 → gate_earnings abstains;
+  daily_report Data freshness WARNs "earnings_dates refreshed N d ago". Dry run: TT/NET/VTR have no key, auto_take(apply=False)
+  allocates 2, no error. Still needed (user): move the EDGAR refresh to a day the nightly runs (update_db.sh).
