@@ -43,8 +43,22 @@ def trail_v2(o, h, l, c, atrp, idx, ends_of, S):
 
 
 class Book2(HBook):
-    def __init__(self, seed=20261124, first="2004-01-02", last="2021-09-30", **kw):
+    def __init__(self, seed=20261124, first="2004-01-02", last="2021-09-30", ended_ok=False, **kw):
         super().__init__(seed=seed, first=first, last=last, **kw)
+        if ended_ok:
+            # Protocol v2.1 (DELIST_V1, 2026-10-30): a series that ENDS more than 10 sessions before the frame's last date (delisting,
+            # rename, deal) keeps its last-60-bar signals; the trade exits at the last known close (trail_v2 already does that).
+            # Series still trading at the data end stay right-censored (61 bars ahead required).
+            from hbook import russell_recon_days
+            n = self.n; idx = np.arange(n); days = np.unique(self.D)
+            last_i = self.ends_of - 1; gap = len(days) - 1 - np.searchsorted(days, self.D[last_i])
+            ended = gap > 10
+            recon = np.isin(self.D, [str(x) for x in russell_recon_days(2003, max(2021, int(last[:4])))])
+            self.ok = self.liq & (self.D >= first) & (self.D <= last) & ~recon & ~self.bad_window & \
+                      ((idx + 61 < self.ends_of) | (ended & (idx + 1 < self.ends_of)))
+            self.protocol = "v2.1"
+        else:
+            self.protocol = "v2"
         el = np.flatnonzero(self.ok); r, _ = trail_v2(self.o, self.h, self.l, self.c, self.atrp, el.astype(np.int64), self.ends_of, S_)
         self.R2 = np.full(self.n, np.nan); self.R2[el] = r * 100
         C = pd.DataFrame({"d": self.D[el], "b": self.band[el], "q": self.aq(el), "r": self.R2[el]})
@@ -92,3 +106,10 @@ def verdict_v2(x, d, tk, alpha, mine_sign=None, side=+1):
           and (mine_sign is None or np.sign(mine_sign) == side))
     rec["verdict"] = "SUPPORTED" if ok else ("WEAK" if (side * mean >= 0.3 and side * db > 0) else "NULL")
     return rec
+
+
+class Book21(Book2):
+    """Protocol v2.1 measuring unit (from 2026-10-30, user-approved after DELIST_V1): Book2 + ended-series signals with last-quote exit.
+    Use this for every NEW study; Book2 stays for reproducing studies sealed before 2026-10-30."""
+    def __init__(self, *a, **kw):
+        super().__init__(*a, ended_ok=True, **kw)

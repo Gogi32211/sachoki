@@ -11,3 +11,14 @@
 **Verdict v2 (`verdict_v2`)** — SUPPORTED requires mean ≥ +0.5 pp, block bound > 0 at the corrected α, ≥ 12 / 18 years with the sign,
 VERIFY sign = MINE sign, ≥ 200 unique days, ≥ 100 tickers, no single year > 25 % of the summed yearly edge; reported with
 median year, worst year and worst 3-year block. Book.adj stays the canonical scale; 5 / 10 / 20-bar adj are separate sealed estimands.
+
+## v2.1 — ended series (2026-10-30, user-approved after DELIST_V1)
+
+| # | issue | v2 | measured (research_out/delist_v1) | v2.1 |
+|---|---|---|---|---|
+| 6 | signals in the last 60 bars of a series that ends (delisting, rename, deal) | not eligible (61 bars ahead required) | 1.5 % of liquid bars dropped; mostly deal-like (A2 +3.2), other ends (+0.9) and renames (+0.6); distress only 1,832 bars; every result moves ≤ 0.03 pp | **eligible**, with exit at the last known close. A series still trading at the data end (last bar within 10 sessions of the frame's last date) stays right-censored. |
+
+- **Use:** `from book2 import Book21` for every new study.
+- `Book2` (or `Book2(..., ended_ok=False)`) stays for reproducing studies sealed before 2026-10-30.
+- Common bars have identical R2. Only the eligible set and the cell means change: the edge core is +0.45 → +0.47.
+- Known gap: series are built by symbol, so a rename (FB → META~1) starts a new series and its indicators warm up again. The rename map is in delist_v1/data/series_audit.parquet.
