@@ -1,0 +1,606 @@
+{
+ "spec": "SPEC.md (d4145f1)",
+ "n_events": 182119,
+ "n_control_sample": 1342958,
+ "event_breakout_share": {
+  "UP": 0.4705,
+  "DOWN": 0.4123,
+  "none": 0.1172
+ },
+ "control_breakout_share": {
+  "UP": 0.4437,
+  "DOWN": 0.4197,
+  "none": 0.1367
+ },
+ "Hatr_quintile_cuts": [
+  2.043,
+  2.599,
+  3.149,
+  3.884
+ ],
+ "span_median": 11.0,
+ "first_test": {
+  "UP_xFT": 1.567,
+  "DOWN_xFT": 1.78,
+  "UP_A2": -0.161,
+  "DOWN_A2": 0.032,
+  "STOP": true
+ },
+ "tests": {
+  "H1_FT_up": {
+   "n": 40701,
+   "mean_pp": 1.733,
+   "event_FT": 43.34,
+   "control_FT_cellmatched": 41.61,
+   "block_bound": -0.137,
+   "MINE": 1.567,
+   "VERIFY": 1.876,
+   "HOLDOUT": 2.097,
+   "years_pos": "13/18",
+   "yearly": {
+    "2004": 2.33,
+    "2005": 3.59,
+    "2006": 5.7,
+    "2007": 1.5,
+    "2008": -11.29,
+    "2009": 3.02,
+    "2010": 5.61,
+    "2011": -3.3,
+    "2012": 2.27,
+    "2013": 5.36,
+    "2014": -2.01,
+    "2015": -5.7,
+    "2016": 0.11,
+    "2017": 6.15,
+    "2018": -2.56,
+    "2019": 3.6,
+    "2020": 4.34,
+    "2021": 4.48
+   },
+   "days": 4113,
+   "tickers": 6219,
+   "verdict": "NULL"
+  },
+  "H2_FT_down": {
+   "n": 30294,
+   "mean_pp": 0.885,
+   "event_FT": 40.31,
+   "control_FT_cellmatched": 39.42,
+   "block_bound": -2.408,
+   "MINE": 1.78,
+   "VERIFY": 0.094,
+   "HOLDOUT": -1.018,
+   "years_pos": "10/18",
+   "yearly": {
+    "2004": 0.61,
+    "2005": 1.86,
+    "2006": -5.26,
+    "2007": 6.3,
+    "2008": 17.47,
+    "2009": -13.78,
+    "2010": -4.1,
+    "2011": 0.87,
+    "2012": 1.65,
+    "2013": -1.05,
+    "2014": 5.04,
+    "2015": 5.88,
+    "2016": 0.5,
+    "2017": -2.4,
+    "2018": 4.59,
+    "2019": -4.23,
+    "2020": -1.54,
+    "2021": -9.39
+   },
+   "days": 3972,
+   "tickers": 5818,
+   "verdict": "NULL"
+  },
+  "H3_A2_up": {
+   "n": 40701,
+   "mean": -0.114,
+   "block_bound": -0.323,
+   "day_bound": -0.293,
+   "years_sign": "7/18",
+   "median_year": -0.077,
+   "worst_year": -0.999,
+   "worst_3yr_block": -0.435,
+   "max_year_share": 0.459,
+   "unique_days": 4113,
+   "tickers": 6219,
+   "verdict": "NULL",
+   "MINE": -0.161,
+   "VERIFY": -0.073,
+   "HOLDOUT": 0.188,
+   "control_breakout_A2_MV": -0.179
+  },
+  "H4_A2_down": {
+   "n": 30294,
+   "mean": 0.007,
+   "block_bound": 0.26,
+   "day_bound": 0.224,
+   "years_sign": "10/18",
+   "median_year": -0.029,
+   "worst_year": 0.933,
+   "worst_3yr_block": 0.325,
+   "max_year_share": 0.233,
+   "unique_days": 3972,
+   "tickers": 5818,
+   "verdict": "NULL",
+   "MINE": 0.032,
+   "VERIFY": -0.015,
+   "HOLDOUT": 0.21,
+   "control_breakout_A2_MV": 0.224
+  }
+ },
+ "descriptive": {
+  "MINE": {
+   "events": {
+    "UP": {
+     "n": 18900,
+     "FT": 43.09,
+     "fail": 22.02,
+     "timeout": 34.89,
+     "false_break_5": 55.19,
+     "A2": -0.161
+    },
+    "DOWN": {
+     "n": 14210,
+     "FT": 40.59,
+     "fail": 24.9,
+     "timeout": 34.5,
+     "false_break_5": 58.66,
+     "A2": 0.032
+    }
+   },
+   "control": {
+    "UP": {
+     "n": 92770,
+     "FT": 39.29,
+     "fail": 22.16,
+     "timeout": 38.54,
+     "false_break_5": 57.12,
+     "A2": -0.215
+    },
+    "DOWN": {
+     "n": 72769,
+     "FT": 36.32,
+     "fail": 24.25,
+     "timeout": 39.43,
+     "false_break_5": 59.9,
+     "A2": 0.383
+    }
+   },
+   "spring_events": {
+    "n": 8167,
+    "share_of_down": 0.58,
+    "A2_at_reclaim": 0.207
+   },
+   "spring_control": {
+    "n": 42732,
+    "share_of_down": 0.593,
+    "A2_at_reclaim": 0.22
+   }
+  },
+  "VERIFY": {
+   "events": {
+    "UP": {
+     "n": 21801,
+     "FT": 43.55,
+     "fail": 22.33,
+     "timeout": 34.12,
+     "false_break_5": 55.86,
+     "A2": -0.073
+    },
+    "DOWN": {
+     "n": 16084,
+     "FT": 40.06,
+     "fail": 27.35,
+     "timeout": 32.59,
+     "false_break_5": 58.81,
+     "A2": -0.015
+    }
+   },
+   "control": {
+    "UP": {
+     "n": 112465,
+     "FT": 39.82,
+     "fail": 22.03,
+     "timeout": 38.15,
+     "false_break_5": 55.92,
+     "A2": -0.149
+    },
+    "DOWN": {
+     "n": 85556,
+     "FT": 37.97,
+     "fail": 24.49,
+     "timeout": 37.54,
+     "false_break_5": 58.68,
+     "A2": 0.089
+    }
+   },
+   "spring_events": {
+    "n": 9283,
+    "share_of_down": 0.582,
+    "A2_at_reclaim": -0.205
+   },
+   "spring_control": {
+    "n": 49291,
+    "share_of_down": 0.581,
+    "A2_at_reclaim": -0.036
+   }
+  },
+  "HOLDOUT": {
+   "events": {
+    "UP": {
+     "n": 8956,
+     "FT": 44.84,
+     "fail": 23.31,
+     "timeout": 31.84,
+     "false_break_5": 54.89,
+     "A2": 0.188
+    },
+    "DOWN": {
+     "n": 7580,
+     "FT": 37.12,
+     "fail": 26.93,
+     "timeout": 35.95,
+     "false_break_5": 58.54,
+     "A2": 0.21
+    }
+   },
+   "control": {
+    "UP": {
+     "n": 60331,
+     "FT": 41.06,
+     "fail": 23.78,
+     "timeout": 35.17,
+     "false_break_5": 57.09,
+     "A2": -0.041
+    },
+    "DOWN": {
+     "n": 54670,
+     "FT": 36.11,
+     "fail": 22.83,
+     "timeout": 41.07,
+     "false_break_5": 57.13,
+     "A2": -0.049
+    }
+   },
+   "spring_events": {
+    "n": 4364,
+    "share_of_down": 0.582,
+    "A2_at_reclaim": 0.095
+   },
+   "spring_control": {
+    "n": 30690,
+    "share_of_down": 0.568,
+    "A2_at_reclaim": -0.051
+   }
+  }
+ },
+ "bands_MV_[n,xFT_pp,A2]": {
+  "UP": {
+   "Hatr_q": {
+    "0": [
+     7972,
+     1.73,
+     -0.308
+    ],
+    "1": [
+     8085,
+     3.38,
+     0.084
+    ],
+    "2": [
+     7921,
+     2.55,
+     0.015
+    ],
+    "3": [
+     8068,
+     0.74,
+     -0.25
+    ],
+    "4": [
+     8655,
+     0.37,
+     -0.111
+    ]
+   },
+   "rsi_t": {
+    "<30": [
+     420,
+     1.03,
+     -0.678
+    ],
+    "30-50": [
+     11501,
+     2.26,
+     -0.244
+    ],
+    "50-70": [
+     25010,
+     1.77,
+     -0.114
+    ],
+    ">=70": [
+     3770,
+     -0.04,
+     0.349
+    ]
+   },
+   "vol_ratio_b": {
+    "<1": [
+     18155,
+     -3.47,
+     -0.07
+    ],
+    "1-2": [
+     17196,
+     2.75,
+     -0.157
+    ],
+    ">=2": [
+     5350,
+     16.13,
+     -0.123
+    ]
+   },
+   "price_band": {
+    "$8-21": [
+     10331,
+     3.14,
+     -0.011
+    ],
+    "$21-89": [
+     24720,
+     1.1,
+     -0.149
+    ],
+    ">=$89": [
+     5650,
+     1.94,
+     -0.149
+    ]
+   }
+  },
+  "DOWN": {
+   "Hatr_q": {
+    "0": [
+     6451,
+     2.09,
+     -0.098
+    ],
+    "1": [
+     6095,
+     0.13,
+     0.003
+    ],
+    "2": [
+     6045,
+     0.52,
+     -0.154
+    ],
+    "3": [
+     5713,
+     0.32,
+     0.363
+    ],
+    "4": [
+     5990,
+     1.25,
+     -0.052
+    ]
+   },
+   "rsi_t": {
+    "<30": [
+     1430,
+     -2.71,
+     -0.361
+    ],
+    "30-50": [
+     15643,
+     0.47,
+     -0.047
+    ],
+    "50-70": [
+     12420,
+     1.72,
+     0.067
+    ],
+    ">=70": [
+     801,
+     2.53,
+     0.802
+    ]
+   },
+   "vol_ratio_b": {
+    "<1": [
+     12245,
+     -4.88,
+     0.145
+    ],
+    "1-2": [
+     14024,
+     2.09,
+     -0.092
+    ],
+    ">=2": [
+     4025,
+     14.21,
+     -0.07
+    ]
+   },
+   "price_band": {
+    "$8-21": [
+     8910,
+     -0.29,
+     0.019
+    ],
+    "$21-89": [
+     17567,
+     1.56,
+     -0.004
+    ],
+    ">=$89": [
+     3817,
+     0.53,
+     0.03
+    ]
+   }
+  }
+ },
+ "examples_2026": [
+  {
+   "ticker": "MU",
+   "zone_end": "2026-06-25",
+   "top": 1255.0,
+   "bottom": 960.19,
+   "span": 9,
+   "breakout": "DOWN",
+   "b_date": "2026-07-07",
+   "outcome": "timeout",
+   "false_break_5": 1,
+   "A2": -10.56
+  },
+  {
+   "ticker": "NVDA",
+   "zone_end": "2026-05-04",
+   "top": 216.82,
+   "bottom": 194.74,
+   "span": 13,
+   "breakout": "UP",
+   "b_date": "2026-05-11",
+   "outcome": "timeout",
+   "false_break_5": 0,
+   "A2": -5.05
+  },
+  {
+   "ticker": "MU",
+   "zone_end": "2026-04-07",
+   "top": 385.08,
+   "bottom": 311.49,
+   "span": 7,
+   "breakout": "UP",
+   "b_date": "2026-04-08",
+   "outcome": "measured move",
+   "false_break_5": 0,
+   "A2": 128.86
+  },
+  {
+   "ticker": "MRVL",
+   "zone_end": "2026-06-25",
+   "top": 329.88,
+   "bottom": 263.66,
+   "span": 9,
+   "breakout": "DOWN",
+   "b_date": "2026-07-02",
+   "outcome": "measured move",
+   "false_break_5": 0,
+   "A2": -7.86
+  },
+  {
+   "ticker": "AAPL",
+   "zone_end": "2026-01-22",
+   "top": 261.82,
+   "bottom": 243.42,
+   "span": 6,
+   "breakout": "UP",
+   "b_date": "2026-02-02",
+   "outcome": "measured move",
+   "false_break_5": 0,
+   "A2": 2.53
+  },
+  {
+   "ticker": "GOOGL",
+   "zone_end": "2026-06-09",
+   "top": 393.88,
+   "bottom": 357.3,
+   "span": 10,
+   "breakout": "DOWN",
+   "b_date": "2026-06-10",
+   "outcome": "timeout",
+   "false_break_5": 1,
+   "A2": -10.42
+  },
+  {
+   "ticker": "INTC",
+   "zone_end": "2026-06-25",
+   "top": 141.45,
+   "bottom": 99.46,
+   "span": 13,
+   "breakout": "DOWN",
+   "b_date": "2026-07-16",
+   "outcome": "timeout",
+   "false_break_5": 1,
+   "A2": 12.13
+  },
+  {
+   "ticker": "GOOGL",
+   "zone_end": "2026-01-14",
+   "top": 340.49,
+   "bottom": 310.33,
+   "span": 10,
+   "breakout": "UP",
+   "b_date": "2026-02-02",
+   "outcome": "failed",
+   "false_break_5": 1,
+   "A2": -12.68
+  },
+  {
+   "ticker": "MSFT",
+   "zone_end": "2026-01-12",
+   "top": 489.7,
+   "bottom": 469.5,
+   "span": 11,
+   "breakout": "DOWN",
+   "b_date": "2026-01-14",
+   "outcome": "measured move",
+   "false_break_5": 0,
+   "A2": -14.54
+  },
+  {
+   "ticker": "GOOGL",
+   "zone_end": "2026-04-02",
+   "top": 305.98,
+   "bottom": 272.11,
+   "span": 9,
+   "breakout": "UP",
+   "b_date": "2026-04-08",
+   "outcome": "measured move",
+   "false_break_5": 0,
+   "A2": 10.74
+  },
+  {
+   "ticker": "AVGO",
+   "zone_end": "2026-03-06",
+   "top": 343.51,
+   "bottom": 307.2,
+   "span": 5,
+   "breakout": "UP",
+   "b_date": "2026-03-09",
+   "outcome": "failed",
+   "false_break_5": 1,
+   "A2": -18.28
+  },
+  {
+   "ticker": "GOOGL",
+   "zone_end": "2026-03-03",
+   "top": 319.51,
+   "bottom": 296.71,
+   "span": 9,
+   "breakout": "DOWN",
+   "b_date": "2026-03-24",
+   "outcome": "measured move",
+   "false_break_5": 0,
+   "A2": 19.04
+  }
+ ],
+ "verdict_summary": {
+  "H1_FT_up": "NULL",
+  "H2_FT_down": "NULL",
+  "H3_A2_up": "NULL",
+  "H4_A2_down": "NULL",
+  "first_test": "STOP"
+ }
+}

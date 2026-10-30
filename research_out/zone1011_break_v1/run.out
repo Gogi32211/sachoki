@@ -1,0 +1,12 @@
+[   18s] frame 32689523 eligible 14114915
+[   46s] Q bars on frame 1477349 of DB Q rows 1607368 shape ok 0.9633
+[   47s] zone events 182119
+[   47s] events: dir share {1: 0.4705, -1: 0.4123, 0: 0.1172}
+[   48s] control: n 1342958 dir share {1: 0.4437, -1: 0.4197, 0: 0.1367}
+[   48s] breakout shares {'UP': 0.4705, 'DOWN': 0.4123, 'none': 0.1172} {'UP': 0.4437, 'DOWN': 0.4197, 'none': 0.1367}
+[   48s] first test {'UP_xFT': 1.567, 'DOWN_xFT': 1.78, 'UP_A2': -0.161, 'DOWN_A2': 0.032, 'STOP': True}
+[   51s] H1_FT_up {'n': 40701, 'mean_pp': 1.733, 'event_FT': 43.34, 'control_FT_cellmatched': 41.61, 'block_bound': -0.137, 'MINE': 1.567, 'VERIFY': 1.876, 'HOLDOUT': 2.097, 'years_pos': '13/18', 'days': 4113, 'tickers': 6219, 'verdict': 'NULL'}
+[   52s] H2_FT_down {'n': 30294, 'mean_pp': 0.885, 'event_FT': 40.31, 'control_FT_cellmatched': 39.42, 'block_bound': -2.408, 'MINE': 1.78, 'VERIFY': 0.094, 'HOLDOUT': -1.018, 'years_pos': '10/18', 'days': 3972, 'tickers': 5818, 'verdict': 'NULL'}
+[   55s] H3_A2_up NULL mean -0.114 M/V/H -0.161 -0.073 0.188 bound -0.323 ctrl -0.179
+[   57s] H4_A2_down NULL mean 0.007 M/V/H 0.032 -0.015 0.21 bound 0.26 ctrl 0.224
+[   57s] written RESULT.json

@@ -1859,6 +1859,22 @@
   }
  },
  {
+  "dir": "zone1011_break_v1",
+  "name": "ZONE1011_BREAK_V1",
+  "sealed": "2026-10-30",
+  "seal": "a6dfdf64a4687732",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_FT_up.": "NULL",
+   "tests.H2_FT_down.": "NULL",
+   "tests.H3_A2_up.": "NULL",
+   "tests.H4_A2_down.": "NULL"
+  }
+ },
+ {
   "dir": "zrt_run_v1",
   "name": "ZRT_RUN_V1",
   "sealed": "2026-10-18",
