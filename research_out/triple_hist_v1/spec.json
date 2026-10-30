@@ -1,0 +1,3 @@
+{"name": "TRIPLE_HIST_V1", "sealed": "2026-10-30", "protocol": "Protocol v2 Book2 trail_v2; legs from the hist DB + mtf_rev_signals (mature 4H only); SPEC.md",
+ "question": "Does the 💠 TRIPLE (red L34 + 🟢REV + ▲4H on one daily bar, +1.89 % on 2021-26) pay on 2004-2021, on its own and over REV alone?",
+ "tests": {"H1_TRIPLE": "", "H2_TRIPLE_vs_REV": "", "H3_REV": "", "k": 3}}
