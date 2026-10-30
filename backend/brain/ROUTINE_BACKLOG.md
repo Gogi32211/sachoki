@@ -47,3 +47,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   "not a candidate" errors). Fix: apply uses the decisions file only when it was written today, otherwise it only
   maintains the book (closes + fills) and says so (`decisions`). Dry run 10-29: no decisions, NEM fill (10-26) pending
   the next in-window apply. Fills/closes catch up over missed days because check_fills walks bars from the fire date.
+- [x] 2026-10-30 — **Daily report dropped the Brain's own trade metrics** (found by the routine). Evidence: summary.json
+  had `expected_wins 0` and `mean_pctile null` every day while execution_audit.json said 2.2 / 38.3 over the same 11
+  closed trades (the closed rows were rebuilt without `expected`/`pctile`), and every closed.json `reason` was "" (read
+  `exit_reason`, the journal writes `reason`). Fix: daily_report joins execution_audit per trade (ticker, opened, closed),
+  reads `reason`, adds `closed_current` (6 — the trades `realized` counts; `closed_trades` 11 includes the 08-03 archive).
+  Re-run: expected_wins 2.2, mean_pctile 38.3, reasons "structural stop".

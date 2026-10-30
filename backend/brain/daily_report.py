@@ -187,9 +187,20 @@ def main() -> None:
         prow.append({"ticker": p["ticker"], "edge": p.get("edge_title") or p.get("edge"), "opened": p.get("opened"),
                      "entry": p["entry"], "stop": p.get("stop"), "shares": p["shares"], "last": c, "last_date": d,
                      "unrealized": round(u, 2), "unrealized_pct": round((c / p["entry"] - 1) * 100, 2) if c else None})
-    closed = [{"ticker": t.get("ticker"), "edge": t.get("edge"), "opened": t.get("opened"), "closed": t.get("closed"),
-               "pnl": round(float(t.get("pnl") or 0), 2), "reason": t.get("exit_reason") or t.get("verdict") or "",
-               "book": "archive" if t in arch else "current"} for t in arch + book.get("closed", [])]
+    # 📈 per-trade backtest win-rate + realized percentile come from execution_audit (built nightly); the journal only
+    # stamps them on trades closed after 2026-10, so reading them off the book left expected_wins 0 / mean_pctile None
+    aud = {(r.get("ticker"), r.get("opened"), r.get("closed")): r
+           for r in (_j(os.path.join(OUT, "execution_audit.json"), {}) or {}).get("trades", [])
+           if r.get("book") == "STRICT" and r.get("state") == "closed"}
+    closed = []
+    for t in arch + book.get("closed", []):
+        a = aud.get((t.get("ticker"), t.get("opened"), t.get("closed")), {})
+        closed.append({"ticker": t.get("ticker"), "edge": t.get("edge"), "opened": t.get("opened"), "closed": t.get("closed"),
+                       "pnl": round(float(t.get("pnl") or 0), 2),
+                       "reason": t.get("reason") or t.get("exit_reason") or t.get("verdict") or "",
+                       "book": "archive" if t in arch else "current",
+                       "hist_win": (t.get("expected") or {}).get("win", a.get("hist_win")),
+                       "pctile": t.get("pctile", a.get("pctile"))})
     # latest auto-take
     pl = _tail(os.path.join(LOGS, "sachoki_paperloop.log"), 60)
     take = {}
@@ -242,7 +253,8 @@ def main() -> None:
                 "full_equity": full_acct.get("equity"), "full_open": full_acct.get("open_positions"),
                 "full_closed": full_acct.get("n_closed"), "full_realized": full_acct.get("realized_pnl"),
                 "full_decisions_today": len(full_today),
-                "expected_wins": round(sum((t.get("expected") or {}).get("win", 0) or 0 for t in closed), 1),
+                "closed_current": sum(1 for t in closed if t["book"] == "current"),   # realized counts these only
+                "expected_wins": round(sum(t.get("hist_win") or 0 for t in closed), 1),
                 "mean_pctile": (round(sum(t["pctile"] for t in closed if t.get("pctile") is not None) /
                                       max(1, sum(1 for t in closed if t.get("pctile") is not None)), 1)
                                 if any(t.get("pctile") is not None for t in closed) else None)}]
