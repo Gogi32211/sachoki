@@ -1,0 +1,3 @@
+{"name": "Z11_RSI6080_V1", "sealed": "2026-10-30", "protocol": "Protocol v2 Book2 trail_v2; SPEC.md; mirror of T11_RSI6080_V1",
+ "question": "Is a Z11 bar at RSI 60-80 (red, gap up, new high, close above prev close) a sell / do-not-buy signal: worse than the matched set, worse than Z10 in the same zone, and worse beyond its candle shape?",
+ "tests": {"H1_A2_neg": "", "H2_vs_Z10_neg": "", "H3_A2r_neg": "", "k": 3}}
