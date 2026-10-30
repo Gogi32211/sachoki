@@ -2218,10 +2218,17 @@ export default function SuperchartPanel({
   // TOP·58 (2026-09-28, research_out/TURN58_TOP_V1.md) — best singles/pairs of the 58 turn keys, t-2..t.
   const barsTop58 = useMemo(() => withTopPairs(barsV4), [barsV4])
 
+  const loadSeq = useRef(0)
   const load = useCallback((t, f, n = barsForTf(f)) => {
+    // Drop answers that arrive after a newer load (user 2026-10-30: a slow CAT-era response for the previous
+    // ticker overwrote the table while the chart already showed the new one). A stale promise never settles,
+    // so none of its setters run.
+    const my = ++loadSeq.current
+    const g = p => p.then(v => (my === loadSeq.current ? v : new Promise(() => {})),
+                          e => (my === loadSeq.current ? Promise.reject(e) : new Promise(() => {})))
     setLoading(true)
     setError(null)
-    api.barSignals(t, f, n)
+    g(api.barSignals(t, f, n))
       .then(data => {
         setBars(data)
         setTimeout(() => {
@@ -2233,7 +2240,7 @@ export default function SuperchartPanel({
       .finally(() => setLoading(false))
     // PreBreakout v2 is a DB enrichment (daily only) — fetch + merge by date.
     if (f === '1d') {
-      api.studioBars(t, Math.max(400, n + 100))
+      g(api.studioBars(t, Math.max(400, n + 100)))
         .then(rows => {
           const m = {}
           const ph = {}
@@ -2262,49 +2269,49 @@ export default function SuperchartPanel({
     }
     // L-BAL (UDN / UDN+ / ★ marks) + L-VX (graded daily L34/L46) — 1d only, merged by date.
     if (f === '1d') {
-      api.lbalMarks(t, n + 20)
+      g(api.lbalMarks(t, n + 20))
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setLbalMap(m)
         })
         .catch(() => setLbalMap({}))
-      api.lvxMarks(t, n + 20)
+      g(api.lvxMarks(t, n + 20))
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setLvxMap(m)
         })
         .catch(() => setLvxMap({}))
-      api.ovdmapMarks(t, n + 20)
+      g(api.ovdmapMarks(t, n + 20))
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setOvdMap(m)
         })
         .catch(() => setOvdMap({}))
-      api.vol7Marks(t, n + 20)
+      g(api.vol7Marks(t, n + 20))
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setVol7Map(m)
         })
         .catch(() => setVol7Map({}))
-      api.shapectxMarks(t, n + 20)
+      g(api.shapectxMarks(t, n + 20))
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setShapeMap(m)
         })
         .catch(() => setShapeMap({}))
-      api.pvMultiMarks(t, n + 20)
+      g(api.pvMultiMarks(t, n + 20))
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
           setPvMap(m)
         })
         .catch(() => setPvMap({}))
-      api.volEchoMarks(t, n + 20)
+      g(api.volEchoMarks(t, n + 20))
         .then(d => {
           const m = {}
           for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r
@@ -2317,7 +2324,7 @@ export default function SuperchartPanel({
     // Stored V4 fired keys (2026-10-07, user: "ertnairad iyos") — the bar's V4 is scored from the nightly store when
     // it holds the date, so this row, the CSV and Ultra read the same keys. Live bars fall back to live evaluation.
     if (f === '1d') {
-      api.v4Marks(t, n + 20)
+      g(api.v4Marks(t, n + 20))
         .then(d => { const m = {}; for (const r of (d?.marks ?? [])) if (r?.date) m[String(r.date).slice(0, 10)] = r.v4_keys; setV4StoreMap(m) })
         .catch(() => setV4StoreMap({}))
     } else {
@@ -2327,7 +2334,7 @@ export default function SuperchartPanel({
     // verdict. Fetched on EVERY daily load so the ▽△ anatomy row shows on the main
     // Superchart too; the 1H-decomposition row itself renders only when with1H.
     if (f === '1d') {
-      api.day1h(t, Math.max(300, n))
+      g(api.day1h(t, Math.max(300, n)))
         .then(d => {
           const m = {}
           for (const day of (d?.days ?? [])) m[day.date] = day
@@ -2339,9 +2346,12 @@ export default function SuperchartPanel({
     }
   }, [with1H])
 
+  const statsSeq = useRef(0)
   const loadStats = useCallback((t, f) => {
+    const my = ++statsSeq.current
     setStatsLoading(true)
-    api.signalStats(t, f, [], false, 3)
+    api.signalStats(t, f, [], false, 3).then(d => (my === statsSeq.current ? d : new Promise(() => {})),
+                                                e => (my === statsSeq.current ? Promise.reject(e) : new Promise(() => {})))
       .then(d => setStatsData(d))
       .catch(() => setStatsData(null))
       .finally(() => setStatsLoading(false))
