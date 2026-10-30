@@ -176,6 +176,17 @@
   "verdicts": {}
  },
  {
+  "dir": "conf20_fwd_v1",
+  "name": "CONF20_FWD_V1",
+  "sealed": "2026-10-30",
+  "seal": "48f196ff62a942c0",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "conf20_v1",
   "name": "CONF20_V1",
   "sealed": "2026-10-30",
@@ -1701,6 +1712,21 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "triple_hist_v1",
+  "name": "TRIPLE_HIST_V1",
+  "sealed": "2026-10-30",
+  "seal": "a35d5f6df10b87fd",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_TRIPLE.": "NULL",
+   "tests.H3_REV.": "NULL",
+   "tests.H2_TRIPLE_vs_REV.": "NULL"
+  }
  },
  {
   "dir": "turn_w_v1",

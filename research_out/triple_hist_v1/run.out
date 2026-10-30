@@ -1,0 +1,8 @@
+[   20s] db rows 17799396 rev 331291 mature 4h share 0.9954
+[  146s] eligible joined rows 10616100 shape ok share 0.9812
+[  147s] first test {'TRIPLE': 0.328, 'TRIPLE_minus_REV': 0.303, 'n_MINE': 9679, 'STOP': True}
+[  152s] H1_TRIPLE NULL n 21125 mean 0.169 M/V 0.328 0.035 bound -0.156 yrs 11/18
+[  159s] H3_REV NULL n 178397 mean -0.043 M/V 0.061 -0.135 bound -0.263 yrs 9/18
+[  167s] H2 {'n': [21125, 157272], 'delta': 0.241, 'MINE': 0.303, 'VERIFY': 0.193, 'block_bound': -0.052, 'day_bound': -0.038, 'years_pos': '14/18', 'max_year_share': 0.159, 'days': (3464, 4375), 'tickers': (5334, 7631), 'verdict': 'NULL'}
+[  168s] written RESULT.json
+[  168s] ladder {'MINE': {'REV': [83685, 0.061], 'REV+redL34': [13366, 0.287], 'REV+4H': [63795, 0.116], 'TRIPLE': [9679, 0.328], 'REV+greenL34+4H': [257, 0.55], 'REV+redL34+echo': [11516, 0.257], 'REV no L34 no 4H': [16203, -0.185]}, 'VERIFY': {'REV': [94712, -0.135], 'REV+redL34': [15800, -0.092], 'REV+4H': [71371, -0.094], 'TRIPLE': [11446, 0.035], 'REV+greenL34+4H': [241, 0.703], 'REV+redL34+echo': [13549, -0.011], 'REV no L34 no 4H': [18987, -0.219]}}
