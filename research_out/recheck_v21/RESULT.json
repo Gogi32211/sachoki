@@ -1,0 +1,88 @@
+{
+ "edge_core": {
+  "MINE": {
+   "n": 130513,
+   "A2": 0.437
+  },
+  "VERIFY": {
+   "n": 112905,
+   "A2": 0.494
+  },
+  "MV_verdict": {
+   "n": 243418,
+   "mean": 0.463,
+   "block_bound": 0.255,
+   "years_sign": "14/18",
+   "verdict": "WEAK"
+  }
+ },
+ "edge_all": {
+  "MINE": {
+   "n": 1053490,
+   "A2": 0.121
+  },
+  "VERIFY": {
+   "n": 1289011,
+   "A2": -0.013
+  }
+ },
+ "E1": {
+  "MINE": {
+   "n": 2999,
+   "A2": 1.651
+  },
+  "VERIFY": {
+   "n": 2197,
+   "A2": 1.106
+  },
+  "HOLDOUT": {
+   "n": 0,
+   "A2": null
+  },
+  "MV_verdict": {
+   "n": 5196,
+   "mean": 1.421,
+   "block_bound": 0.696,
+   "years_sign": "11/11",
+   "verdict": "WEAK"
+  }
+ },
+ "CONF20": {
+  "TRAIN": {
+   "n_bottom": 486564,
+   "bottom_minus_all": -0.844,
+   "top_minus_all": 0.331
+  },
+  "TEST": {
+   "n_bottom": 534553,
+   "bottom_minus_all": -0.844,
+   "top_minus_all": 0.249
+  },
+  "HOLDOUT": {
+   "n_bottom": 261321,
+   "bottom_minus_all": -0.45,
+   "top_minus_all": 0.245
+  }
+ },
+ "T11_RSI6080": {
+  "MINE": {
+   "T11_A2": 0.268,
+   "zone_A2": -0.185,
+   "T10_A2": -0.165,
+   "n_T11": 8854
+  },
+  "VERIFY": {
+   "T11_A2": 0.185,
+   "zone_A2": 0.124,
+   "T10_A2": 0.338,
+   "n_T11": 9086
+  },
+  "HOLDOUT": {
+   "T11_A2": 0.16,
+   "zone_A2": 0.194,
+   "T10_A2": 0.119,
+   "n_T11": 4588
+  },
+  "first_test_delta_MINE": 0.453
+ }
+}
