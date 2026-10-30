@@ -1,0 +1,10 @@
+[   26s] db rows 23285658 tickers 11664
+[   28s] features done
+[   33s] stage A {'share_H1 n4>=4': {'2004-12': 0.0135, '2013-21': 0.0125, '2022-26': 0.0146}, 'share_H1 n4>=4_by_zone': {'<30': 0.009, '30-50': 0.0122, '50-70': 0.0141, '>=70': 0.0162}, 'share_H2 rep>=3': {'2004-12': 0.0113, '2013-21': 0.0111, '2022-26': 0.0111}, 'share_H2 rep>=3_by_zone': {'<30': 0.0093, '30-50': 0.0102, '50-70': 0.0116, '>=70': 0.0149}, 'share_H3 sw>=3': {'2004-12': 0.0006, '2013-21': 0.0006, '2022-26': 0.0007}, 'share_H3 sw>=3_by_zone': {'<30': 0.0003, '30-50': 0.0005, '50-70': 0.0007, '>=70': 0.0007}}
+[   97s] joined eligible rows 13034937 shape-ok share of DB rows 0.9309
+[   99s] first test {'MINE_mean_x': {'H1_density': -0.026, 'H2_repetition': -0.111, 'H3_alternation': -0.505}, 'n_MINE': {'H1_density': 11020, 'H2_repetition': 8534, 'H3_alternation': 856}, 'STOP': False}
+[  103s] H1_density NULL mean -0.042 M/V/H -0.026 -0.056 0.154 bound 0.217 yrs 11/18 n 23313
+[  105s] H2_repetition NULL mean -0.138 M/V/H -0.111 -0.161 -0.458 bound 0.185 yrs 12/18 n 18306
+[  106s] H3_alternation NULL mean -0.45 M/V/H -0.505 -0.397 -0.007 bound 0.281 yrs 13/18 n 1748
+[  113s] descriptive arrays done
+[  121s] written RESULT.json

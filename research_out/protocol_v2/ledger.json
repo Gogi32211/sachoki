@@ -1448,6 +1448,21 @@
   }
  },
  {
+  "dir": "seq14_zt1011_v1",
+  "name": "SEQ14_ZT1011_V1",
+  "sealed": "2026-10-30",
+  "seal": "b285c9ab8ae819c3",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_density.": "NULL",
+   "tests.H2_repetition.": "NULL",
+   "tests.H3_alternation.": "NULL"
+  }
+ },
+ {
   "dir": "seq_groups_v1",
   "name": "SEQ_GROUPS_V1",
   "sealed": "2026-10-25",
