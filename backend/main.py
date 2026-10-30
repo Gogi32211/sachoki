@@ -6402,6 +6402,22 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                         _b["conf_ext"] = round(_v[2], 1)
                         if _v[3]:
                             _b["conf_ext_top"] = _v[3]
+                # 📉CONF20 (2026-10-30): 20-feature score fit on 2004-12 only — display only,
+                # weak veto candidate, forward-sealed CONF20_FWD_V1 (see conf20.py)
+                try:
+                    from conf20 import compute as _c20
+                    _s20, _t20, _top20 = _c20(_cdf)
+                    _m20 = {str(_d2)[:10]: _i2 for _i2, _d2 in enumerate(_cdf["date"])}
+                    for _b in result:
+                        _i2 = _m20.get(str(_b.get("date"))[:10])
+                        if _i2 is None:
+                            continue
+                        _b["conf20"] = round(float(_s20[_i2]), 2)
+                        if _t20[_i2]:
+                            _b["conf20_tail"] = str(_t20[_i2])
+                            _b["conf20_top"] = _top20[_i2]
+                except Exception:
+                    log.debug("conf20 attach skipped", exc_info=True)
         except Exception:
             log.debug("conf attach skipped", exc_info=True)
 
