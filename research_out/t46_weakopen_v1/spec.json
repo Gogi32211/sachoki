@@ -1,0 +1,3 @@
+{"name": "T46_WEAKOPEN_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Do Z*->T4 and T*->T6 days that open deeper below the previous close (GAP/ATR) or dip further after the open (DIP) pay more than shallow ones?",
+ "tests": {"H1_T4_GAP": "", "H2_T4_DIP": "", "H3_T6_GAP": "", "H4_T6_DIP": "", "k": 4}}
