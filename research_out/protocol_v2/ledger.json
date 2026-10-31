@@ -1685,6 +1685,21 @@
   }
  },
  {
+  "dir": "t6_h1rs_v1",
+  "name": "T6_H1RS_V1",
+  "sealed": "2026-10-31",
+  "seal": "faa28fbbab8d010c",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_first1H_T6.": "NULL",
+   "tests.H2_last1H_Z.": "NULL",
+   "tests.H3_RS.": "NULL"
+  }
+ },
+ {
   "dir": "t6_rsicci_v1",
   "name": "T6_RSICCI_V1",
   "sealed": "2026-10-31",

@@ -1,0 +1,7 @@
+[   39s] Book21 eligible 14331216
+[   71s] E 242058
+[   77s] 1H days 3784776
+[   89s] H1_first1H_T6 NULL Δ -0.326 M/V -0.371 -0.331 bound -0.801 yrs 0/6 n [10465, 37843]
+[   98s] H2_last1H_Z NULL Δ 0.086 M/V 0.449 -0.175 bound 0.534 yrs 1/6 n [19214, 29094]
+[  105s] H3_RS NULL Δ 0.373 M/V -0.134 0.841 bound -0.046 yrs 11/18 n [97611, 82448]
+[  108s] written RESULT.json
