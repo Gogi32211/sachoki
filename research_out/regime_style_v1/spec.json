@@ -1,0 +1,3 @@
+{"name": "REGIME_STYLE_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Across market-state episodes 2004-2026 (SPY trend x vol, known at t-1), does oversold beat strength in bear episodes, strength beat oversold in calm bull episodes, and does a trend switch beat always-strength?",
+ "tests": {"H1_bear_OS_gt_MOM": "", "H2_calm_bull_MOM_gt_OS": "", "H3_switch_vs_MOM": "", "k": 3}}
