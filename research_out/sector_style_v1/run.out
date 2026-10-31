@@ -1,0 +1,13 @@
+[   71s] coverage {'eligible': 14331216, 'with_sector': 12613171, 'share': 0.88, 'by_sector': {'XLK': 2210831, 'XLF': 2571727, 'XLE': 832711, 'XLV': 1474106, 'XLI': 2280488, 'XLY': 1492848, 'XLP': 512007, 'XLB': 877287, 'XLU': 361166}, 'conflict_tickers': 0}
+[   71s] H1 WEAK MV 1.191 0.623 0.026 M {'n_ep': 81, 'mean_s': 1.763, 'share_right': 0.679} V {'n_ep': 65, 'mean_s': 0.478, 'share_right': 0.554} H {'n_ep': 45, 'mean_s': -0.299, 'share_right': 0.511}
+[   72s] H2 NULL MV -0.234 0.527 0.289 M {'n_ep': 148, 'mean_s': -0.35, 'share_right': 0.514} V {'n_ep': 216, 'mean_s': -0.155, 'share_right': 0.537} H {'n_ep': 71, 'mean_s': -0.82, 'share_right': 0.521}
+[  975s] H3 {'MINE': {'days': 521, 'mean': 1.054}, 'VERIFY': {'days': 740, 'mean': -0.563}, 'HOLDOUT': {'days': 473, 'mean': -1.62}, 'MV_mean': 0.105, 'MV_block_bound': -1.003, 'MV_plain_bound': -0.346, 'STOP': False, 'cells_MV': {'OS_sector_bear': -0.219, 'MOM_sector_bear': 0.358, 'OS_sector_bull': -0.131, 'MOM_sector_bull': 0.256}, 'verdict': 'NULL'}
+[  984s] H4 NULL MV -0.085 -0.871 M {'n_ep': 57, 'mean': -0.205} V {'n_ep': 50, 'mean': 0.051} H {'n_ep': 46, 'mean': 1.103}
+[ 1001s] breakdown NULL MV 0.279 -0.295 M {'n_ep': 108, 'mean': 0.53} V {'n_ep': 107, 'mean': 0.026} H {'n_ep': 70, 'mean': 0.644}
+[ 1004s] pooled OS/MOM SECTOR bear_hi {'MINE': [0.732, -0.948], 'VERIFY': [0.421, 1.007], 'HOLDOUT': [-0.034, 0.68]}
+[ 1004s] pooled OS/MOM SECTOR bull_lo {'MINE': [-0.153, -0.01], 'VERIFY': [-0.449, 0.347], 'HOLDOUT': [-0.891, 0.593]}
+[ 1004s] pooled OS/MOM SPY bear_hi {'MINE': [0.513, -0.476], 'VERIFY': [1.13, 0.246], 'HOLDOUT': [0.151, -0.643]}
+[ 1004s] pooled OS/MOM SPY bull_lo {'MINE': [0.1, -0.061], 'VERIFY': [-0.414, 0.35], 'HOLDOUT': [-0.889, 0.836]}
+[ 1004s] pooled OS/MOM SPY bull & SECTOR bear {'MINE': [0.717, -0.154], 'VERIFY': [-0.94, 0.937], 'HOLDOUT': [0.268, 2.118]}
+[ 1005s] pooled OS/MOM SPY bull & SECTOR bull {'MINE': [-0.241, 0.125], 'VERIFY': [-0.317, 0.456], 'HOLDOUT': [-1.053, 0.707]}
+[ 1005s] written RESULT.json

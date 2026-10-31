@@ -1519,6 +1519,22 @@
   }
  },
  {
+  "dir": "sector_style_v1",
+  "name": "SECTOR_STYLE_V1",
+  "sealed": "2026-10-31",
+  "seal": "9bb382265a2f567e",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1_sector_bear_hi_OS.": "WEAK",
+   "tests.H2_sector_bull_lo_MOM.": "NULL",
+   "tests.H3_sector_beyond_SPY.": "NULL",
+   "tests.H4_sector_breakout.": "NULL"
+  }
+ },
+ {
   "dir": "seq14_zt1011_v1",
   "name": "SEQ14_ZT1011_V1",
   "sealed": "2026-10-30",
