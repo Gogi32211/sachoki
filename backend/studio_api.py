@@ -1848,6 +1848,25 @@ def exact_sequence(req: ExactSequenceRequest):
     """
     try:
         tf = (req.tf or "1d").lower()
+        if tf == "20y":
+            # same 1D sequence on the 20-year store (hist ≤ 2021 + prod ≥ 2022, studio/seq20y.py).
+            # Universe is dropped: hist rows carry no index membership, so a universe filter
+            # would silently cut the window back to 2022+.
+            from studio import seq20y
+            c20 = seq20y.connect()
+            try:
+                r = query_exact_sequence(
+                    bars=req.bars, universe=None,
+                    strictness=req.strictness, pivot_lr=req.pivot_lr, conn=c20,
+                    match_rows=req.match_rows,
+                    min_price=req.min_price, max_price=req.max_price,
+                    years=req.years, months=req.months, tf="1d",
+                )
+                r["span"] = [str(x) for x in c20.execute("SELECT MIN(date), MAX(date) FROM bars").fetchone()]
+            finally:
+                c20.close()
+            r["tf"] = tf
+            return _with_search_accounting(req, r)
         if tf in ("1w", "1h", "4h", "30m", "15m"):
             # query a separate intraday DB (slow — tens of M bars; UI loads it async)
             import os as _os

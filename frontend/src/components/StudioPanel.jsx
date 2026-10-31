@@ -1331,6 +1331,14 @@ const SEQ_INTRADAY = [
   { tf: '1h', label: '⏱ 1H · same sequence on hourly bars', units: ['5 bars', '10 bars', '20 bars'],
     hint: 'fwd = N bars (≈ hours), not days', accent: 'border-sky-700/40 bg-sky-900/15', color: 'text-sky-300' },
 ]
+// Exact Sequence only: the same 1D sequence on the 20-year store (hist 2003-21 + prod 2022+,
+// all listed stocks incl. delisted; universe filter ignored). Q Sequence keeps SEQ_INTRADAY.
+const SEQ_EXACT_TFS = [
+  { tf: '20y', label: '📜 1D · 20 years (2003 → today)', units: ['5d', '10d', '20d'],
+    hint: 'all stocks incl. delisted · universe ignored · TURN%/🎯 lines only 2021+ · 20-60 s',
+    accent: 'border-amber-700/40 bg-amber-900/15', color: 'text-amber-300' },
+  ...SEQ_INTRADAY,
+]
 
 // ADDITIVE — 1H confirmation re-aggregated on THIS sequence's REAL matches, on the
 // SAME Next-pivot-HH% metric the 1D band shows. Answers "does +1H actually add edge
@@ -1832,7 +1840,7 @@ export function ExactSequenceTab({ tf: tfProp = '1d' } = {}) {
 
               {/* Multi-TF bands — lazy toggle: + to open, × to close */}
               <div className="flex flex-wrap gap-1.5 mt-1">
-                {SEQ_INTRADAY.map(({ tf, accent, color }) => {
+                {SEQ_EXACT_TFS.map(({ tf, accent, color }) => {
                   const open = tfOpen[tf]
                   if (tfLoading[tf]) return (
                     <div key={tf} className={cls('rounded border px-2 py-1 text-[10px] animate-pulse', accent, color)}>
@@ -1865,7 +1873,7 @@ export function ExactSequenceTab({ tf: tfProp = '1d' } = {}) {
                 )}
               </div>
 
-              {SEQ_INTRADAY.map(({ tf, label, units, hint, accent, color }) => {
+              {SEQ_EXACT_TFS.map(({ tf, label, units, hint, accent, color }) => {
                 if (!tfOpen[tf] || tfLoading[tf]) return null
                 const d = tfData[tf]
                 if (!d) return null

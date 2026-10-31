@@ -994,7 +994,9 @@ def query_exact_sequence(
         import os as _os
         _tp_path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
                                  "data", "turn_pct.parquet")
-        if tf == "1d" and _os.path.exists(_tp_path):
+        if {"turn_pct", "turn_plus"} <= available:
+            pass   # store already carries the columns (studio/seq20y.py joins them at build)
+        elif tf == "1d" and _os.path.exists(_tp_path):
             base_cte = (f"SELECT b0.*, tp.turn_pct, tp.turn_plus FROM ({base_cte}) b0 LEFT JOIN read_parquet('{_tp_path}') tp "
                         f"ON tp.ticker = b0.ticker AND tp.date = CAST(b0.date AS DATE)")
         else:
@@ -1002,8 +1004,11 @@ def query_exact_sequence(
         # 🎯 defined targets (2026-10-25, seq_outcome_labels.py → data/seq_outcomes.parquet): book_adj = the BOOK exit minus
         # the same-day/band/ATR control; bar_hit/bar_adj = +3 ATR before −3 ATR in 20 bars (raw / minus its control). 1D only.
         _so_path = _os.path.join(_os.path.dirname(_tp_path), "seq_outcomes.parquet")
-        _has_so = tf == "1d" and _os.path.exists(_so_path)
-        if _has_so:
+        _so_in = {"book_adj", "bar_hit", "bar_adj"} <= available
+        _has_so = _so_in or (tf == "1d" and _os.path.exists(_so_path))
+        if _so_in:
+            pass
+        elif _has_so:
             base_cte = (f"SELECT b1.*, so.book_adj, so.bar_hit, so.bar_adj FROM ({base_cte}) b1 LEFT JOIN read_parquet('{_so_path}') so "
                         f"ON so.ticker = b1.ticker AND so.date = CAST(b1.date AS DATE)")
         else:
