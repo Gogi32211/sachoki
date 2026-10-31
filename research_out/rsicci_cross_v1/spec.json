@@ -1,0 +1,3 @@
+{"name": "RSICCI_CROSS_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Does the bar where RSI(14)>50 and CCI(20)>0 first hold jointly pay as a next-open buy: alone, on a T6 bar, and after a deep-oversold dip (RSI<40 & CCI<-100 within 20 bars)?",
+ "tests": {"H1_X": "", "H2_X_T6": "", "H3_X_after_oversold": "", "k": 3}}
