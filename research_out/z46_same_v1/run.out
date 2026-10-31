@@ -1,0 +1,14 @@
+[   37s] Book21 eligible 14331216
+[   74s] === family Z4
+[   84s] E {'MINE': 216318, 'VERIFY': 240017, 'HOLDOUT': 112130} {'MINE': 0.068, 'VERIFY': 0.057, 'HOLDOUT': 0.112}
+[   86s] H1 {'first_test_spread': 1.148, 'STOP': False, 'cell': 'R40-50|C<-100', 'worst_cell': 'R40-50|C0..100', 'MINE': {'n': 3021, 'A2': 0.854, 'zone_A2': 0.438}, 'n': 3397, 'mean': 0.21, 'block_bound': -0.64, 'day_bound': -0.557, 'years': '7/9', 'zone_A2': 0.217, 'lift_over_zone': -0.007, 'HOLDOUT': {'n': 1624, 'A2': 1.107, 'zone_A2': 0.636}, 'verdict': 'NULL'}
+[   90s] H2 {'MINE': 0.341, 'VERIFY': -0.004, 'HOLDOUT': -0.035, 'mean': 0.162, 'block_bound': -0.187, 'years_sign': '11/18', 'lift_over_zone_MV': 0.032, 'verdict': 'NULL'}
+[   92s] H3 NULL Δ 0.047 M/V -0.049 0.118 bound -0.355 yrs 4/6 H None
+[   97s] H4 NULL Δ 0.557 M/V 0.254 0.838 bound 0.113 yrs 12/18 H 1.08
+[   98s] === family Z6
+[  106s] E {'MINE': 111938, 'VERIFY': 124298, 'HOLDOUT': 59435} {'MINE': -0.037, 'VERIFY': -0.083, 'HOLDOUT': 0.049}
+[  108s] H1 {'first_test_spread': 1.166, 'STOP': False, 'cell': 'R40-50|C<-100', 'worst_cell': 'R60-70|C>=100', 'MINE': {'n': 1695, 'A2': 0.521, 'zone_A2': 0.438}, 'n': 1935, 'mean': 0.533, 'block_bound': -0.484, 'day_bound': -0.401, 'years': '5/9', 'zone_A2': 0.217, 'lift_over_zone': 0.316, 'HOLDOUT': {'n': 949, 'A2': -0.276, 'zone_A2': 0.636}, 'verdict': 'NULL'}
+[  112s] H2 {'MINE': 0.206, 'VERIFY': 0.128, 'HOLDOUT': 0.167, 'mean': 0.165, 'block_bound': -0.182, 'years_sign': '12/18', 'lift_over_zone_MV': 0.036, 'verdict': 'NULL'}
+[  115s] H3 NULL Δ 0.117 M/V -0.027 0.221 bound -0.395 yrs 5/6 H None
+[  120s] H4 NULL Δ 0.423 M/V -0.011 0.815 bound -0.059 yrs 10/18 H 0.81
+[  120s] written RESULT.json

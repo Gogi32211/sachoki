@@ -2011,6 +2011,26 @@
   }
  },
  {
+  "dir": "z46_same_v1",
+  "name": "Z46_SAME_V1",
+  "sealed": "2026-10-31",
+  "seal": "983802b2e1c44604",
+  "k": 8,
+  "n_verdicts": 8,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "Z4.tests.H1_grid.": "NULL",
+   "Z4.tests.H2_deep_oversold.": "NULL",
+   "Z4.tests.H3_first1H.": "NULL",
+   "Z4.tests.H4_RS.": "NULL",
+   "Z6.tests.H1_grid.": "NULL",
+   "Z6.tests.H2_deep_oversold.": "NULL",
+   "Z6.tests.H3_first1H.": "NULL",
+   "Z6.tests.H4_RS.": "NULL"
+  }
+ },
+ {
   "dir": "zone1011_break_v1",
   "name": "ZONE1011_BREAK_V1",
   "sealed": "2026-10-30",
