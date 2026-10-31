@@ -1,0 +1,3 @@
+{"name": "Z46_SAME_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "T*->Z4 and Z*->Z6 as next-open buys: does a MINE-picked RSI x CCI cell, deep oversold, a first-hour 1H bar of the same code, or SPY-RS lift the payoff beyond the matched set?",
+ "tests": {"Z4_H1_grid": "", "Z4_H2_deep_oversold": "", "Z4_H3_first1H": "", "Z4_H4_RS": "", "Z6_H1_grid": "", "Z6_H2_deep_oversold": "", "Z6_H3_first1H": "", "Z6_H4_RS": "", "k": 8}}
