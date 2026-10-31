@@ -1,0 +1,7 @@
+[   73s] n {'T4': {'MINE': 217010, 'VERIFY': 221821, 'HOLDOUT': 109435}, 'T6': {'MINE': 90380, 'VERIFY': 95300, 'HOLDOUT': 52013}} {'T4': {'MINE': -0.032, 'VERIFY': -0.013, 'HOLDOUT': 0.085}, 'T6': {'MINE': 0.163, 'VERIFY': 0.145, 'HOLDOUT': 0.304}}
+[   77s] H1_T4_GAP NULL M/V/H 0.047 0.227 0.642 MV 0.135 bound -0.025 yrs 12/18
+[   81s] H2_T4_DIP NULL M/V/H -0.134 0.017 0.022 MV -0.059 bound -0.208 yrs 7/18
+[   85s] H3_T6_GAP NULL M/V/H -0.214 -0.266 0.599 MV -0.24 bound -0.471 yrs 4/18
+[   89s] H4_T6_DIP NULL M/V/H -0.044 -0.028 -0.059 MV -0.034 bound -0.242 yrs 6/18
+[   99s] 1H agreement (% weak first-1H code by tercile) {'T4_GAP': [5.3, 13.6, 33.2], 'T4_DIP': [8.6, 18.3, 27.8], 'T6_GAP': [19.9, 35.5, 55.4], 'T6_DIP': [22.4, 38.7, 49.9]}
+[   99s] written RESULT.json

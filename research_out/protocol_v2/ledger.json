@@ -1685,6 +1685,22 @@
   }
  },
  {
+  "dir": "t46_weakopen_v1",
+  "name": "T46_WEAKOPEN_V1",
+  "sealed": "2026-10-31",
+  "seal": "15531b0aaf0a1531",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_T4_GAP.": "NULL",
+   "tests.H2_T4_DIP.": "NULL",
+   "tests.H3_T6_GAP.": "NULL",
+   "tests.H4_T6_DIP.": "NULL"
+  }
+ },
+ {
   "dir": "t4_same_v1",
   "name": "T4_SAME_V1",
   "sealed": "2026-10-31",
