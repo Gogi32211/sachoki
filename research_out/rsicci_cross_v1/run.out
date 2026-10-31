@@ -1,0 +1,8 @@
+[   37s] Book21 eligible 14331216
+[   59s] codes 20576942
+[   65s] events {'H1_X': {'MINE': 261708, 'VERIFY': 308993, 'HOLDOUT': 169386}, 'H2_X_T6': {'MINE': 6057, 'VERIFY': 5969, 'HOLDOUT': 3458}, 'H3_X_after_oversold': {'MINE': 111677, 'VERIFY': 127725, 'HOLDOUT': 75296}}
+[   65s] first test {'MINE_A2': {'H1_X': -0.052, 'H2_X_T6': -0.181, 'H3_X_after_oversold': -0.009}, 'STOP': True}
+[   70s] H1_X NULL mean -0.074 bound -0.176 M/V/H -0.052 -0.093 0.036 yrs 6/18
+[   72s] H2_X_T6 NULL mean -0.024 bound -0.316 M/V/H -0.181 0.135 -0.029 yrs 9/18
+[   74s] H3_X_after_oversold NULL mean -0.141 bound -0.322 M/V/H -0.009 -0.257 0.037 yrs 9/18
+[   75s] written RESULT.json
