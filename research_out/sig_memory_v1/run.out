@@ -1,0 +1,6 @@
+[   36s] Book21 eligible 14331216
+[   66s] features done
+[  145s] monthly table (52, 274) events per signal (median) 603305.5
+[  146s] H1_L6 WEAK IC 0.0586 lb 0.0088 eras {'2004-12': 0.0602, '2013-21': 0.0053, '2022-26': 0.1603} spread 0.072 p95 0.027
+[  147s] H2_L12 NULL IC 0.0597 lb -0.0015 eras {'2004-12': -0.0026, '2013-21': 0.039, '2022-26': 0.2057} spread 0.096 p95 0.029
+[  147s] written RESULT.json

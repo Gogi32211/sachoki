@@ -1629,6 +1629,20 @@
   }
  },
  {
+  "dir": "sig_memory_v1",
+  "name": "SIG_MEMORY_V1",
+  "sealed": "2026-10-31",
+  "seal": "a5c2cb79c028e63f",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1_L6.": "WEAK",
+   "tests.H2_L12.": "NULL"
+  }
+ },
+ {
   "dir": "stop_atr_v1",
   "name": "STOP_ATR_V1",
   "sealed": "2026-10-22",
