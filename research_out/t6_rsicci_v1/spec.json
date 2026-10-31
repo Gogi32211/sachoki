@@ -1,0 +1,4 @@
+{"name": "T6_RSICCI_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Does a joint RSI(14) x CCI(20) zone select T*->T6 / T5->T6 / T9->T6 bars that pay as a next-open buy beyond the matched set and beyond the zone itself?",
+ "grid": {"rsi": [40, 50, 60, 70], "cci": [-100, 0, 100]}, "min_n_mine": {"all": 300, "T5": 100, "T9": 100},
+ "tests": {"H_all": "", "H_T5": "", "H_T9": "", "k": 3}}
