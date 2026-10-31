@@ -1,0 +1,3 @@
+{"name": "SECTOR_STYLE_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Does the own-sector state (SPDR ETF trend x vol, t-1) pick the paying style (oversold vs strength) per sector episode, add beyond the SPY state, and do sector EWM200 break-outs lift the sector's stocks?",
+ "tests": {"H1_sector_bear_hi_OS": "", "H2_sector_bull_lo_MOM": "", "H3_sector_beyond_SPY": "", "H4_sector_breakout": "", "k": 4}}
