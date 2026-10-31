@@ -1,0 +1,3 @@
+{"name": "T4_SAME_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Z*->T4: does a MINE-picked RSI x CCI cell, deep oversold (RSI<40 & CCI<-100), a first-hour 1H T4 (veto side) or SPY-RS change the payoff beyond the matched set?",
+ "tests": {"H1_grid": "", "H2_deep_oversold": "", "H3_first1H_T4_veto": "", "H4_RS": "", "k": 4}}
