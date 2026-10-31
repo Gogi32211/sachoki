@@ -1,0 +1,3 @@
+{"name": "T6_H1RS_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Does T*->T6 pay better when the first 1H bar of the day is T6 (H1), worse when the last 1H bar is a Z code (H2, veto), better with SPY-RS > its EMA200 (H3)?",
+ "tests": {"H1_first1H_T6": "", "H2_last1H_Z": "", "H3_RS": "", "k": 3}}
