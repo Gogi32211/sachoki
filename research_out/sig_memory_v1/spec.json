@@ -1,0 +1,3 @@
+{"name": "SIG_MEMORY_V1", "sealed": "2026-10-31", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Across 52 fixed signals 2004-2026, does a signal's trailing 6/12-month A2 (3-month embargo) rank-predict its next-3-month A2?",
+ "tests": {"H1_L6": "", "H2_L12": "", "k": 2}}
