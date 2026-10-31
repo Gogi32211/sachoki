@@ -1670,6 +1670,21 @@
   }
  },
  {
+  "dir": "t6_rsicci_v1",
+  "name": "T6_RSICCI_V1",
+  "sealed": "2026-10-31",
+  "seal": "69adfe9d963a5666",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H_all.": "NULL",
+   "tests.H_T5.": "NULL",
+   "tests.H_T9.": "NULL"
+  }
+ },
+ {
   "dir": "tc_convergence_v1",
   "name": "TC_CONVERGENCE_V1",
   "sealed": "2026-10-22",

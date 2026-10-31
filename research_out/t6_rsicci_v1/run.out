@@ -1,0 +1,9 @@
+[   37s] Book21 eligible 14331216
+[   45s] db bars with code 23085742
+[   64s] cci done 31989321
+[   76s] coverage {'MINE': {'eligible': 4954513, 'U': 4660462, 'n_all': 89595, 'n_T5': 12309, 'n_T9': 14703}, 'VERIFY': {'eligible': 5878831, 'U': 5059306, 'n_all': 94437, 'n_T5': 12866, 'n_T9': 15486}, 'HOLDOUT': {'eligible': 3175705, 'U': 2565249, 'n_all': 51599, 'n_T5': 7903, 'n_T9': 7617}}
+[   81s] first test {'cells_n_ge_300': 12, 'max': 'R<40|C-100..0', 'min': 'R50-60|C>=100', 'spread': 1.032, 'STOP': False}
+[   83s] H_all NULL R<40|C-100..0 V mean -0.796 bound -1.53 lift -0.492
+[   84s] H_T5 NULL R50-60|C-100..0 V mean 0.872 bound -0.015 lift 0.456
+[   84s] H_T9 NULL R40-50|C<-100 V mean -0.254 bound -1.658 lift -0.472
+[   84s] written RESULT.json
