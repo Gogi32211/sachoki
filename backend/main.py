@@ -4388,6 +4388,7 @@ def api_brain_overview():
     out["drift"] = [{k: r.get(k) for k in _keep} for r in (out["drift"] or []) if isinstance(r, dict)]
     out["answer_quality"], out["answer_quality_at"] = rd("answer_quality", {})
     out["proposals"], out["proposals_at"] = rd("proposals", {})
+    out["stories"], out["stories_at"] = rd("stories_quality", {})
     try:
         _wr = os.path.join(base, "weekly_review.md")
         with open(_wr) as f:

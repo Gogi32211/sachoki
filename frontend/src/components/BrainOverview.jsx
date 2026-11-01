@@ -344,6 +344,66 @@ function Holdings({ dv, onOpenChart, pendingNode }) {
   )
 }
 
+
+const PRED_KA = p => {
+  if (!p) return ''
+  const lv = { signal_low: 'ბარის მინიმუმი', signal_high: 'ბარის მაქსიმუმი', signal_open: 'გახსნა', signal_close: 'დახურვა' }[p.level] || (p.level != null ? `$${p.level}` : '')
+  const val = p.level_value != null ? ` ($${Number(p.level_value).toFixed(2)})` : ''
+  return { close_below: `${p.bars} ბარში დახურვა ${lv}${val}-ის ქვემოთ`, close_above: `${p.bars} ბარში დახურვა ${lv}${val}-ის ზემოთ`,
+    low_holds: `${p.bars} ბარში ${lv}${val} გაძლებს`, return_over: `${p.bars} ბარში ≥ +${p.pct}%`, return_under: `${p.bars} ბარში ≤ −${p.pct}%` }[p.kind] || p.kind
+}
+
+// 🎭 two stories per candidate (brain/stories.py): ours vs the contrarian reading, each settled by the bars later
+function Stories({ ov, onOpenChart }) {
+  const q = ov?.stories || {}
+  const rec = [...(q.recent || [])].reverse()
+  const last = rec[0]?.signal_date
+  const rows = rec.filter(e => e.signal_date === last)
+  const [open, setOpen] = useState({})
+  if (!rec.length) return null
+  const mark = v => (v === true ? '✓' : v === false ? '✗' : '…')
+  return (
+    <div className="rounded-lg border border-fuchsia-900/60 bg-fuchsia-950/10 px-4 py-3">
+      <div className="flex items-center gap-3 flex-wrap mb-2">
+        <span className="text-sm font-semibold text-slate-100">🎭 ორი ისტორია — ჩვენი და საწინააღმდეგო</span>
+        <span className="text-[11px] text-slate-400">ბარი {last} · სულ {q.stories} · შეფასდა {q.scored}
+          {q.scored ? ` · ჩვენი მართალი ${q.ours_true_pct}% · საწინააღმდეგო ${q.contra_true_pct}% · lean ${q.lean_right_pct ?? '—'}%` : ' · შეფასება 1-10 ბარში'}</span>
+      </div>
+      <div className="space-y-1.5">
+        {rows.map(e => {
+          const k = e.ticker + e.signal_date, sc = e.scored
+          return (
+            <div key={k} className="rounded bg-slate-900/50">
+              <button onClick={() => setOpen(o => ({ ...o, [k]: !o[k] }))} className="w-full text-left px-3 py-1.5 flex items-center gap-2 text-[12px]">
+                <span className="font-bold text-sky-300 w-14">{e.ticker}</span>
+                <span className="text-slate-500 truncate max-w-[180px]">{e.setup}</span>
+                <span className={`px-1.5 rounded ${e.lean === 'contra' ? 'bg-red-900/70 text-red-200' : 'bg-emerald-900 text-emerald-200'}`}>{e.lean === 'contra' ? '🔴 საწინააღმდეგოს ენდობა' : '🟢 ჩვენსას ენდობა'} · {Math.round((e.confidence || 0) * 100)}%</span>
+                {sc && <span className="text-slate-300">ჩვენი {mark(sc.ours_true)} · საწინ. {mark(sc.contra_true)}</span>}
+                <span className="ml-auto text-slate-500">{open[k] ? '▾' : '▸'}</span>
+              </button>
+              {open[k] && (
+                <div className="px-3 pb-2 grid md:grid-cols-2 gap-3 text-[13px] leading-relaxed">
+                  <div className="rounded border border-emerald-900/60 px-2 py-1.5">
+                    <div className="text-[11px] text-emerald-300 mb-0.5">🟢 ჩვენი ისტორია {sc && mark(sc.ours_true)}</div>
+                    <div className="text-slate-200">{e.ours?.story}</div>
+                    <div className="text-[11px] text-slate-400 mt-1">→ {PRED_KA(e.ours?.prediction)}</div>
+                  </div>
+                  <div className="rounded border border-red-900/60 px-2 py-1.5">
+                    <div className="text-[11px] text-red-300 mb-0.5">🔴 საწინააღმდეგო ისტორია {sc && mark(sc.contra_true)}</div>
+                    <div className="text-slate-200">{e.contra?.story}</div>
+                    <div className="text-[11px] text-slate-400 mt-1">→ {PRED_KA(e.contra?.prediction)}</div>
+                  </div>
+                  <div className="md:col-span-2 text-[11px] text-slate-500">რატომ: {e.why} · {e.by} · <button className="text-sky-400 hover:underline" onClick={() => onOpenChart?.({ ticker: e.ticker })}>ჩარტი</button></div>
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 function SystemDetail({ ov, dv, onRebuild, rebuilding }) {
   const st = ST[dv.sysStatus], hb = ov?.heartbeat || {}, s = (ov?.summary || [])[0]
   return (
@@ -407,6 +467,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
         <LastRun ov={ov} onOpenChart={onOpenChart} />
         <Holdings dv={dv} onOpenChart={onOpenChart} pendingNode={pendingNode} />
       </div>
+      <Stories ov={ov} onOpenChart={onOpenChart} />
       <Weekly ov={ov} />
     </div>
   )

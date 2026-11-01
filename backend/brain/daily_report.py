@@ -328,6 +328,12 @@ def main() -> None:
         _ans_score()
     except Exception as e:
         print(f"answer score failed: {e}"[:200])
+    # 🎭 settle the storyteller's predictions (brain/stories.py)
+    try:
+        from brain.stories import score as _st_score
+        _st_score()
+    except Exception as e:
+        print(f"stories score failed: {e}"[:200])
     # 🔁 proposals from the monitors (brain/loopclose.py) — refreshed with every report, applied only after the user's yes
     try:
         from brain.loopclose import refresh as _lc

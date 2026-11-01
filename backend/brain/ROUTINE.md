@@ -54,6 +54,9 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
    - FULL never touches STRICT (book.json / pending.json) and STRICT never sees the dossier.
    - Catch-up run (outside 17:30-23:59): no decisions; the next in-window `apply` catches fills / closes up from the bars
      (it ignores a decisions file not written today, so stale decisions are never re-applied).
+2⅔. **🎭 Two stories per candidate** (skill `brain-storyteller`, playbook `backend/brain/STORIES.md`, user 2026-11-01):
+   `python -m brain.stories pack` → write reports/brain_daily/stories_today.json (≤ 20 candidates, ours + contra in Georgian,
+   one checkable prediction each) → `python -m brain.stories record`. Report-only; scored automatically.
 2¾. **📰 Fridays only — weekly review** (skill `brain-weekly-review`, playbook `backend/brain/WEEKLY.md`):
    `python -m brain.weekly` → write `reports/brain_daily/weekly_review.md` in Georgian.
 3. **One backlog item** from `backend/brain/ROUTINE_BACKLOG.md` (top open item), only when health is not FAIL.
