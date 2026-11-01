@@ -1,0 +1,6 @@
+{"name": "RANK_POOL_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Inside each day's pool of fired registry setups, which pre-specified ranker picks a better top-K than the pool, than random K and than the live order?",
+ "tests": {"T0_feature_IC_MINE": "", "a_CURRENT": "", "b_EV": "", "c_RS": "", "d_PRICE": "", "e_CLEAN": "", "f_COMBO": "", "k": 6},
+ "thresholds": {"T0_abs_ic": 0.03, "T0_years": "7/9", "alpha": "0.05/6", "K": [2, 5, 10], "primary_K": 5, "supported": 0.5, "weak": 0.3,
+                "better_than_current": 0.3, "years": "12/18", "max_year_share": 0.25, "placebo_draws": 500, "min_pool": 10},
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"], "HOLDOUT": "none (fires end 2021-09-30); live day_trace = forward"}}
