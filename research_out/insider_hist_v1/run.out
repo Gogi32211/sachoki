@@ -1,0 +1,12 @@
+[   59s] frame + size-matched control
+[   67s] purchase filings 309792 sale filings 777173
+[   76s] purchase filings on frame 234298
+[   92s] {'I1_CLUSTER': 10560, 'I2_CEO_CFO': 12659, 'I3_BIG': 30976, 'I4_DIP_BUY': 10527}
+[   92s] T0 {'I1_CLUSTER': {'n': 3343, 'SX': 0.402}, 'I2_CEO_CFO': {'n': 3687, 'SX': 0.158}, 'I3_BIG': {'n': 11080, 'SX': 0.139}, 'I4_DIP_BUY': {'n': 3271, 'SX': -0.253}, 'STOP': False}
+[   94s] I1_CLUSTER NULL M/V/H 0.402 -0.151 -0.387 MV 0.073 bb -0.574 yrs 10/16 n 8244
+[   96s] I2_CEO_CFO NULL M/V/H 0.158 -0.31 -0.784 MV -0.131 bb -0.754 yrs 10/16 n 9637
+[   98s] I3_BIG NULL M/V/H 0.139 -0.248 -0.489 MV -0.074 bb -0.642 yrs 8/16 n 24598
+[   99s] I4_DIP_BUY NULL M/V/H -0.253 -1.028 -0.806 MV -0.703 bb -1.575 yrs 5/16 n 7799
+[  108s] H5 {'days_with_both': 3541, 'flagged_events': 22735, 'MV': -0.32, 'MINE': -0.283, 'VERIFY': -0.347, 'block_bound': -0.942, 'verdict': 'NULL'}
+[  108s] sells {'MINE': 0.051, 'VERIFY': 0.945, 'HOLDOUT': 0.507}
+[  108s] written
