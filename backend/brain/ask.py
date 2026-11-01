@@ -175,24 +175,8 @@ def explain(ticker: str, use_llm: bool = True) -> dict:
             from claude_client import ask as _ask
             txt = _ask(json.dumps({"ticker": t, "verdict": verdict, "reason": reason, "steps": steps, "facts": out["facts"]},
                                   ensure_ascii=False, default=str)[:12000], system=SYSTEM, max_tokens=600, model=MODEL)
-            if txt:
+            if txt:                                       # claude_client: the local Claude CLI (subscription) by default
                 out["explanation_ka"], out["llm"] = txt.strip(), True
-        except Exception:
-            pass
-    if use_llm and not out["explanation_ka"]:
-        # no API key? the Claude Code CLI on this Mac (your Claude subscription, `claude -p`) — used only if it is
-        # installed and logged in (env CLAUDE_CLI or `claude` on PATH); otherwise the Georgian template below
-        try:
-            import shutil, subprocess
-            cli = os.environ.get("CLAUDE_CLI") or shutil.which("claude")
-            if cli:
-                facts = json.dumps({"ticker": t, "verdict": verdict, "reason": reason, "steps": steps, "facts": out["facts"]},
-                                   ensure_ascii=False, default=str)[:12000]
-                r = subprocess.run([cli, "-p", SYSTEM + "\n\nFACTS:\n" + facts, "--output-format", "text"],
-                                   capture_output=True, text=True, timeout=90, cwd="/tmp")
-                txt = (r.stdout or "").strip()
-                if r.returncode == 0 and txt and "Not logged in" not in txt:
-                    out["explanation_ka"], out["llm"] = txt, "cli"
         except Exception:
             pass
     if not out["explanation_ka"]:

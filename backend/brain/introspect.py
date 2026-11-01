@@ -59,8 +59,8 @@ def _llm_on() -> bool:
     except Exception:
         pass
     try:
-        from claude_client import _client
-        return _client() is not None
+        from claude_client import available
+        return available()
     except Exception:
         return False
 
@@ -107,10 +107,10 @@ def gaps() -> list:
     if not _llm_on():
         g.append({"id": "llm_off", "severity": "warn", "area": "agents",
                   "title": "LLM agents offline — critic/regime-synth/postmortem run fail-open",
-                  "detail": "No ANTHROPIC_API_KEY in the backend env; the deterministic spine still works, "
-                            "but the reasoning overlays are neutral.",
+                  "detail": "The local Claude CLI (LLM_MODE=cli, your Claude subscription) is not logged in; the "
+                            "deterministic spine still works, but the reasoning overlays are neutral.",
                   "ask": {"kind": "config",
-                          "question": "Add ANTHROPIC_API_KEY to backend/.env to switch on the reasoning agents?"}})
+                          "question": "Log the local Claude CLI in once (`claude auth login`) to switch on the reasoning agents?"}})
 
     # 3) open positions without a recorded ACTUAL fill (entry came from the plan, not a fill)
     for p in positions:
