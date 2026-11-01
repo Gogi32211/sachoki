@@ -26,6 +26,10 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
    `backend/brain/RESOLVER.md`: `cd backend && .venv/bin/python -m brain.requests_auto apply` (code resolvers with
    confidence + sources + scored predictions, brain/answers.py), answer every id under `left` by hand with evidence,
    then `.venv/bin/python -m brain.answers score`. Goal: 0 open questions; never ask the user.
+2⅓. **🔁 Close the loops (user 2026-11-01)**: `cd backend && .venv/bin/python -m brain.loopclose` — turns drift /
+   evals into Georgian PROPOSALS (reports/brain_daily/proposals.json). Never approve them yourself: list every open
+   proposal in the notes (kind "proposal", the Georgian sentence); the user approves in the Brain panel or in chat.
+   Approved size proposals are applied by gates (`gate_override`).
 2½. **📗 Brain-FULL (second paper book, user 2026-10-24)** — only on a US trading day, after the 17:30 paper loop:
    - `cd backend && .venv/bin/python -m brain.fullbook candidates` → `reports/brain_daily/full_candidates.json`: today's
      eligible candidates exactly as the rule book saw them (`strict_allocated` marks the ones STRICT queued), each with
@@ -41,11 +45,15 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
      read the `headlines` themselves. `days_since_report` ≈ 84-99 = the next quarterly report is days away (the
      validated gate covers only the post-report window). Insider buys and Company Intel links are often empty.
      A FULL "take" STRICT did not allocate, or a "skip" of one it did, is the experiment — say why in the reason.
+   - **🧑‍⚖️ Critic first** (skill `brain-full-critic`, playbook `backend/brain/CRITIC.md`): `python -m brain.critic_pack`,
+     one critic sub-agent over the pack, apply veto → skip / downsize → ×0.5 with flag `critic_<verdict>`.
    - `.venv/bin/python -m brain.fullbook apply` (closes / fills the FULL book with the same exit and entry rules, then
      queues the takes as pullback orders). `.venv/bin/python -m brain.fullbook status` for the comparison.
    - FULL never touches STRICT (book.json / pending.json) and STRICT never sees the dossier.
    - Catch-up run (outside 17:30-23:59): no decisions; the next in-window `apply` catches fills / closes up from the bars
      (it ignores a decisions file not written today, so stale decisions are never re-applied).
+2¾. **📰 Fridays only — weekly review** (skill `brain-weekly-review`, playbook `backend/brain/WEEKLY.md`):
+   `python -m brain.weekly` → write `reports/brain_daily/weekly_review.md` in Georgian.
 3. **One backlog item** from `backend/brain/ROUTINE_BACKLOG.md` (top open item), only when health is not FAIL.
    Work it to a verifiable result, mark it done there with the date and what changed, commit.
    **Backlog empty → find the work yourself, do not ask** (user 2026-10-27: "I need it automatically"). Pick the

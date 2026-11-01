@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import { api } from '../api'
 
 // 🧠 Brain overview — the top of the Brain panel (user 2026-11-01: "now it is not clear what is happening").
 // One read of /api/brain/overview: the routine's daily report files. Answers four questions in order:
@@ -170,7 +171,45 @@ function Answers({ ov }) {
   )
 }
 
-export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, onAutoAnswer, answering }) {
+function Proposals({ ov, onChanged }) {
+  const P = ov?.proposals || {}
+  const open = P.open || [], ovr = Object.entries(P.overrides || {})
+  const [busy, setBusy] = useState(null)
+  const decide = (id, approve) => {
+    setBusy(id)
+    api.brainDecideProposal(id, approve).then(() => onChanged?.()).finally(() => setBusy(null))
+  }
+  if (!open.length && !ovr.length) return null
+  return (
+    <div className="rounded border border-sky-800/70 bg-sky-950/20 px-3 py-2">
+      <div className="text-[11px] font-semibold text-sky-300 mb-1">🔁 წინადადებები — მონიტორებმა დაინახეს, გადაწყვეტილება შენია</div>
+      {open.map(p => (
+        <div key={p.id} className="py-1.5 border-t border-sky-900/40 first:border-t-0">
+          <div className="text-[13px] text-slate-100">{p.ka}</div>
+          <div className="text-[11px] text-slate-500 mt-0.5">{p.evidence}</div>
+          <div className="mt-1 flex gap-2">
+            <button disabled={busy === p.id} onClick={() => decide(p.id, true)} className="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 text-emerald-100 text-[11px]">✅ დამტკიცება</button>
+            <button disabled={busy === p.id} onClick={() => decide(p.id, false)} className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✖ უარი</button>
+            <span className="text-[10px] text-slate-500 self-center">{p.source} · {p.created}</span>
+          </div>
+        </div>
+      ))}
+      {ovr.length > 0 && <div className="text-[11px] text-slate-400 mt-1">მოქმედი ცვლილებები: {ovr.map(([k, v]) => `${k} ×${v.mult}`).join(' · ')}</div>}
+    </div>
+  )
+}
+
+function Weekly({ ov }) {
+  if (!ov?.weekly_review) return null
+  return (
+    <details className="rounded border border-slate-800 bg-slate-900/40 px-3 py-2">
+      <summary className="cursor-pointer text-[11px] font-semibold text-slate-300">📰 კვირის მიმოხილვა <span className="font-normal text-slate-500">· {ov.weekly_review_at}</span></summary>
+      <div className="mt-2 text-[13px] text-slate-300 whitespace-pre-wrap leading-relaxed">{ov.weekly_review}</div>
+    </details>
+  )
+}
+
+export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, onAutoAnswer, answering, onChanged }) {
   const s = (ov?.summary || [])[0]
   // system health = every check except setup drift (a setup weakening is a market read, not a broken Brain — user 2026-11-01)
   const DRIFT = 'Setup drift'
@@ -250,6 +289,9 @@ export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, 
           ))}
         </div>
       )}
+
+      <Proposals ov={ov} onChanged={onChanged} />
+      <Weekly ov={ov} />
 
       {/* 2 — the two paper books */}
       <div className="flex gap-3 flex-wrap">

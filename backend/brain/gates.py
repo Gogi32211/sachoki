@@ -371,6 +371,22 @@ def evaluate(state: dict, edge_id: str = "") -> dict:
                     "abstained": sum(1 for c in checks if not c["applicable"])}
         mult *= r["mult"]
 
+    # 🔁 user-approved override for this setup (brain/loopclose.py: a monitor's proposal the user said yes to)
+    try:
+        from .loopclose import overrides as _ovr
+        o = _ovr().get(edge_id)
+    except Exception:
+        o = None
+    if o is not None:
+        om = float(o.get("mult", 1.0))
+        chk = {"id": "gate_override", "title": "🔁 Approved override", "applicable": True, "veto": om <= 0, "mult": om,
+               "note": f"user approved {o.get('proposal')} on {o.get('approved')}"}
+        checks.append(chk)
+        if om <= 0:
+            return {"veto": True, "reason": f"{chk['title']} — setup paused ({chk['note']})", "mult": 0.0, "checks": checks,
+                    "applied": sum(1 for c in checks if c["applicable"]), "abstained": sum(1 for c in checks if not c["applicable"])}
+        mult *= om
+
     applied = sum(1 for c in checks if c["applicable"])
     abstained = sum(1 for c in checks if not c["applicable"])
     if mult < MIN_MULT:

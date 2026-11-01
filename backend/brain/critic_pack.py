@@ -1,0 +1,67 @@
+"""brain/critic_pack.py — 🧑‍⚖️ the evidence pack for the FULL critic (user 2026-11-01: "a second Claude that tries to
+kill each FULL take").
+
+After the routine writes reports/brain_daily/full_decisions_today.json, this builds one pack per TAKE: the setup's
+registry entry and drift status, the candidate's gate trace, the dossier headlines, the next report date, and the
+Brain's laws / nulls / discriminators (the rules a critic argues from). The routine hands the pack to a critic
+sub-agent (skill `brain-full-critic`), which answers keep / downsize / veto with the rule it used; the routine applies
+it to the decisions file BEFORE `fullbook apply` and records the verdict in the decision's flags.
+
+CLI: backend/.venv/bin/python -m brain.critic_pack   → reports/brain_daily/critic_pack.json
+"""
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime
+
+_DIR = os.path.dirname(os.path.abspath(__file__))
+REPORT = os.path.join(os.path.dirname(os.path.dirname(_DIR)), "reports", "brain_daily")
+
+
+def _j(p, d):
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except Exception:
+        return d
+
+
+def build() -> dict:
+    decs = _j(os.path.join(REPORT, "full_decisions_today.json"), [])
+    cands = {c["ticker"]: c for c in _j(os.path.join(REPORT, "full_candidates.json"), {}).get("candidates", [])}
+    reg = _j(os.path.join(_DIR, "findings.json"), {})
+    items = reg.get("findings", reg) if isinstance(reg, dict) else reg
+    items = items if isinstance(items, list) else []
+    edges = {e["id"]: e for e in items if e.get("type") == "edge"}
+    rules = [{"id": e["id"], "type": e["type"], "title": e.get("title"), "rule": (e.get("definition") or "")[:260]}
+             for e in items if e.get("type") in ("law", "null", "discriminator") and e.get("status", "live") == "live"]
+    drift = {r.get("setup"): r for r in _j(os.path.join(REPORT, "drift.json"), []) if isinstance(r, dict)}
+    reqs = {r.get("ticker"): r for r in _j(os.path.join(_DIR, "requests.json"), []) if r.get("kind") == "catalyst"}
+    packs = []
+    for d in decs:
+        if d.get("action") != "take":
+            continue
+        tk = str(d.get("ticker", "")).upper(); c = cands.get(tk, {}); eid = c.get("edge")
+        e = edges.get(eid, {}); dr = drift.get(eid, {})
+        dos = c.get("dossier") or {}
+        packs.append({
+            "ticker": tk, "decision": {k: d.get(k) for k in ("size", "reason", "flags")},
+            "setup": {"id": eid, "title": c.get("edge_title"), "tier": c.get("tier"), "definition": (e.get("definition") or "")[:300],
+                      "stats": e.get("stats"), "drift": {k: dr.get(k) for k in ("status", "reason", "ref_mean", "post_mean", "post_hi")}},
+            "strict_allocated": c.get("strict_allocated"), "gate_trace": c.get("gate_trace"),
+            "headlines": [h.get("headline") for h in ((dos.get("news") or {}).get("headlines") or [])][:6],
+            "insider_buys_180d": (dos.get("insider") or {}).get("buys_180d"),
+            "next_report": (reqs.get(tk) or {}).get("answer"),
+        })
+    out = {"built": datetime.now().strftime("%Y-%m-%d %H:%M"), "takes": len(packs), "packs": packs, "rules": rules}
+    os.makedirs(REPORT, exist_ok=True)
+    tmp = os.path.join(REPORT, "critic_pack.json.tmp")
+    with open(tmp, "w") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1, default=str)
+    os.replace(tmp, os.path.join(REPORT, "critic_pack.json"))
+    return {"takes": len(packs), "rules": len(rules)}
+
+
+if __name__ == "__main__":
+    print(json.dumps(build(), ensure_ascii=False))

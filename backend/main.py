@@ -4387,6 +4387,14 @@ def api_brain_overview():
     _keep = ("setup", "title", "tier", "status", "status_code", "reason", "ref_mean", "post_mean", "post_lo", "post_hi", "post_days", "built")
     out["drift"] = [{k: r.get(k) for k in _keep} for r in (out["drift"] or []) if isinstance(r, dict)]
     out["answer_quality"], out["answer_quality_at"] = rd("answer_quality", {})
+    out["proposals"], out["proposals_at"] = rd("proposals", {})
+    try:
+        _wr = os.path.join(base, "weekly_review.md")
+        with open(_wr) as f:
+            out["weekly_review"] = f.read()[:6000]
+        out["weekly_review_at"] = _dt.fromtimestamp(os.path.getmtime(_wr)).strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        out["weekly_review"], out["weekly_review_at"] = None, None
     # read requests.json directly (no sync — sync() rebuilds the gap scan, ~5 s); newest answers with their evidence
     try:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "brain", "requests.json")) as f:
@@ -4429,6 +4437,17 @@ def api_brain_day_trace(rebuild: bool = False):
             return _json.load(f)
     except FileNotFoundError:
         return {"error": "no day trace yet — written by the 17:30 paper loop (or ?rebuild=true)"}
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.post("/api/brain/proposals/decide")
+def api_brain_proposal_decide(body: dict = Body(...)):
+    """🔁 The user's yes / no on a monitor's proposal (brain/loopclose.py). Body {id, approve}. An approved size proposal
+    becomes an override that gates.evaluate() applies to that setup from the next run."""
+    try:
+        from brain.loopclose import decide
+        return decide(str(body["id"]), bool(body.get("approve")), by="user (panel)")
     except Exception as e:
         return {"error": str(e)}
 

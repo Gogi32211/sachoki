@@ -206,7 +206,7 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
       </div>
 
       <BrainOverview ov={ov} onOpenChart={openChart} onRebuild={rebuild} rebuilding={rebuilding}
-        onAutoAnswer={autoAnswer} answering={autoBusy} />
+        onAutoAnswer={autoAnswer} answering={autoBusy} onChanged={() => load(critique)} />
 
       {/* 🎯 pending pullback orders (waiting for their dip-and-reclaim trigger) */}
       {(pend?.orders?.length > 0) && (

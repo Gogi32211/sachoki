@@ -328,6 +328,12 @@ def main() -> None:
         _ans_score()
     except Exception as e:
         print(f"answer score failed: {e}"[:200])
+    # 🔁 proposals from the monitors (brain/loopclose.py) — refreshed with every report, applied only after the user's yes
+    try:
+        from brain.loopclose import refresh as _lc
+        _lc()
+    except Exception as e:
+        print(f"loopclose failed: {e}"[:200])
     print(json.dumps({"status": status, "equity": equity, "health": health, "decisions": len(dec), "notes": len(notes)}, ensure_ascii=False))
 
 

@@ -180,6 +180,7 @@ export const api = {
   brainAnswerRequests: (apply = false) => get(`/api/brain/answer-requests?apply=${apply}`),
   brainAutoAnswer: (apply = false) => get(`/api/brain/auto-answer?apply=${apply}`),
   brainOverview: () => get('/api/brain/overview'),
+  brainDecideProposal: (id, approve) => post('/api/brain/proposals/decide', { id, approve }),
   brainDayTrace: (rebuild = false) => get(`/api/brain/day-trace${rebuild ? '?rebuild=true' : ''}`),
   brainRebuildReport: () => get('/api/brain/rebuild-report'),
 

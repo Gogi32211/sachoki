@@ -1,0 +1,131 @@
+"""brain/loopclose.py — 🔁 closes the Brain's open loops (user 2026-11-01: "why are some nodes not connected?" → the
+monitors only watched; nothing they saw ever changed a decision).
+
+Every run it reads what the monitors measured and turns it into PROPOSALS — one sentence in Georgian, the evidence,
+and one concrete action. Nothing is applied until the user approves (chat "ki" or the ✅ button in the Brain panel);
+an approved size proposal becomes an override that gates.evaluate() applies to that setup (`gate_override`).
+
+Rules (deterministic, written before any proposal was made):
+  drift 🔴 broken                          → pause the setup (×0, a veto)
+  drift 🟡 weakening AND post CI upper < 0 → halve the setup (×0.5)        (significant decay only)
+  drift back to 🟢 for an overridden setup → lift the override (×1)
+  FULL audit: a flag whose SKIPS beat its TAKES by ≥ 1 pp at 20 d over ≥ 20 decision-days → stop using it as a skip reason
+Files: brain/proposals.json (history, statuses) · brain/overrides.json (approved, active) · reports/brain_daily/proposals.json.
+CLI: backend/.venv/bin/python -m brain.loopclose            (refresh proposals)
+     backend/.venv/bin/python -m brain.loopclose approve <id> | reject <id>
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import date, datetime
+
+_DIR = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(os.path.dirname(_DIR))
+PROPOSALS = os.path.join(_DIR, "proposals.json")
+OVERRIDES = os.path.join(_DIR, "overrides.json")
+REPORT = os.path.join(_ROOT, "reports", "brain_daily")
+
+
+def _j(p, d):
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except Exception:
+        return d
+
+
+def _save(p, obj):
+    tmp = p + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False, default=str)
+    os.replace(tmp, p)
+
+
+def overrides() -> dict:
+    """{setup_id: {"mult", "proposal", "approved"}} — read by gates.evaluate()."""
+    return _j(OVERRIDES, {})
+
+
+def _candidates() -> list:
+    out = []
+    drift = _j(os.path.join(REPORT, "drift.json"), [])
+    ov = overrides()
+    for r in drift if isinstance(drift, list) else []:
+        sid, code = r.get("setup"), r.get("status_code")
+        title = r.get("title") or sid
+        ev = (f"ისტორია {r.get('ref_mean')} → რეესტრში შესვლის მერე {r.get('post_mean')} "
+              f"[{r.get('post_lo')}, {r.get('post_hi')}], {r.get('post_days')} დღე · {r.get('reason')}")
+        if code == "broken":
+            out.append({"id": f"drift_pause_{sid}", "kind": "size_setup", "setup": sid, "mult": 0.0,
+                        "ka": f"⛔ {title} გაფუჭდა (ზედიზედ 2 კვარტალი სანდოდ მინუსში) — შევაჩეროთ, სანამ არ გამოსწორდება?",
+                        "evidence": ev, "source": "drift"})
+        elif code == "weakening" and r.get("post_hi") is not None and r["post_hi"] < 0:
+            out.append({"id": f"drift_half_{sid}", "kind": "size_setup", "setup": sid, "mult": 0.5,
+                        "ka": f"🟡 {title} სანდოდ სუსტდება (ინტერვალი მთლიანად 0-ზე დაბლა) — ზომა ×0.5 გავხადოთ?",
+                        "evidence": ev, "source": "drift"})
+        elif code == "healthy" and sid in ov:
+            out.append({"id": f"drift_lift_{sid}", "kind": "size_setup", "setup": sid, "mult": 1.0,
+                        "ka": f"🟢 {title} გამოსწორდა — შემცირება/შეჩერება მოვხსნათ?", "evidence": ev, "source": "drift"})
+    aq = _j(os.path.join(REPORT, "answer_quality.json"), {})
+    h20 = ((aq.get("full_decisions") or {}).get("horizons") or {}).get("20d") or {}
+    fd = aq.get("full_decisions") or {}
+    if (fd.get("days") or 0) >= 20:
+        for flag, v in (h20.get("by_flag_split") or {}).items():
+            if v.get("skip_minus_take_pp", 0) >= 1.0 and v.get("days", 0) >= 20:
+                out.append({"id": f"flag_stop_{flag}", "kind": "full_flag", "flag": flag, "mult": None,
+                            "ka": f"📗 Claude-ის გამოტოვებებმა ტეგით „{flag}“ აღებულებს {v['skip_minus_take_pp']} pp-ით აჯობა 20 დღეში — "
+                                  f"ეს მიზეზი აღარ გამოვიყენოთ გამოტოვებისთვის?", "evidence": json.dumps(v, ensure_ascii=False), "source": "evals"})
+    return out
+
+
+def refresh() -> dict:
+    """add new proposals, keep decided ones, retire open ones whose condition is gone."""
+    hist = _j(PROPOSALS, [])
+    by = {p["id"]: p for p in hist}
+    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    live = {c["id"]: c for c in _candidates()}
+    for cid, c in live.items():
+        if cid not in by:
+            hist.append({**c, "created": now, "status": "proposed"})
+        elif by[cid]["status"] == "proposed":
+            by[cid].update({k: c[k] for k in ("ka", "evidence")})
+    for p in hist:
+        if p["status"] == "proposed" and p["id"] not in live:
+            p["status"] = "expired"; p["closed"] = now
+    _save(PROPOSALS, hist)
+    open_ = [p for p in hist if p["status"] == "proposed"]
+    recent = [p for p in hist if p["status"] in ("approved", "rejected", "expired")][-10:]
+    os.makedirs(REPORT, exist_ok=True)
+    _save(os.path.join(REPORT, "proposals.json"), {"built": now, "open": open_, "recent": recent, "overrides": overrides()})
+    return {"open": len(open_), "new": [c for c in live if c not in by], "overrides": overrides()}
+
+
+def decide(pid: str, approve: bool, by: str = "user") -> dict:
+    hist = _j(PROPOSALS, [])
+    p = next((x for x in hist if x["id"] == pid), None)
+    if not p:
+        return {"error": f"proposal {pid} not found"}
+    if p["status"] != "proposed":
+        return {"error": f"proposal {pid} is {p['status']}"}
+    p["status"] = "approved" if approve else "rejected"
+    p["closed"] = datetime.now().strftime("%Y-%m-%d %H:%M"); p["decided_by"] = by
+    if approve and p["kind"] == "size_setup":
+        ov = overrides()
+        if p["mult"] == 1.0:
+            ov.pop(p["setup"], None)
+        else:
+            ov[p["setup"]] = {"mult": p["mult"], "proposal": pid, "approved": date.today().isoformat()}
+        _save(OVERRIDES, ov)
+    _save(PROPOSALS, hist)
+    refresh()
+    return p
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:] or ["refresh"]
+    if a[0] in ("approve", "reject") and len(a) > 1:
+        print(json.dumps(decide(a[1], a[0] == "approve", by="cli"), ensure_ascii=False, indent=1))
+    else:
+        print(json.dumps(refresh(), ensure_ascii=False, indent=1))

@@ -40,7 +40,7 @@ const NODES = [
     when: '17:30', file: 'brain/live.py · run_universe()',
     what: 'ლიკვიდურ აქციებში ეძებს, სად დაიწვა რეესტრის (დადასტურებული) სეტაპი ბოლო ბარზე. ეს არის კანდიდატების სია.',
     io: 'სიგნალები + რეესტრი → კანდიდატები' },
-  { id: 'gates', k: 'decide', x: 630, y: 40, ic: '🛡', t: '③ Safety gates', ka: '20 უსაფრთხოების შემოწმება', in: ['candidates'], out: ['passed'],
+  { id: 'gates', k: 'decide', x: 630, y: 40, ic: '🛡', t: '③ Safety gates', ka: '20 უსაფრთხოების შემოწმება', in: ['candidates', 'override'], out: ['passed'],
     when: '17:30, თითოეულ კანდიდატზე', file: 'brain/gates.py (20 gate)',
     what: '20 შემოწმება, თითოეული 20 წლის მონაცემზე გაზომილი. ზოგი აჩერებს ტრეიდს (მაგ. ⚖️ ≤1 მტკიცებულება, 📌 „მიჯაჭვული“ აქცია), ზოგი ზომას ამცირებს/ზრდის. თუ შემოწმებას მონაცემი აკლია — თავს იკავებს და ამას წერს, ჩუმად არასდროს ატარებს.',
     io: 'კანდიდატი + ბარის მდგომარეობა → stop ან ×ზომა + მიზეზი' },
@@ -57,11 +57,11 @@ const NODES = [
     what: 'ასრულებს მომწიფებულ ორდერებს და მართავს ღია პოზიციებს: 15 % მყარი სტოპი, ATR×12 მცოცავი სტოპი, 60 ბარის შემდეგ გასვლა.',
     io: 'ღია პოზიციები + ბარები → დახურვები → წიგნი' },
 
-  { id: 'strict', k: 'book', x: 1230, y: 60, ic: '📘', t: 'STRICT book', ka: 'წესების წიგნი (paper)', in: ['strict'],
+  { id: 'strict', k: 'book', x: 1530, y: 60, ic: '📘', t: 'STRICT book', ka: 'წესების წიგნი (paper)', in: ['strict'],
     when: 'ყოველ სესიას', file: 'brain/book.json',
     what: 'პირველი პრაქტიკული (paper) წიგნი: მხოლოდ ფიქსირებული წესები, ადამიანის ან Claude-ის ჩარევის გარეშე. ნამდვილი ფული არ არის.',
     io: '→ Brain-ის პანელი, Brain Daily' },
-  { id: 'full', k: 'book', x: 1230, y: 300, ic: '📗', t: 'FULL book', ka: 'Claude-ის წიგნი (paper)', in: ['full'],
+  { id: 'full', k: 'book', x: 1530, y: 330, ic: '📗', t: 'FULL book', ka: 'Claude-ის წიგნი (paper)', in: ['checked'],
     when: '18:15', file: 'brain/book_full.json',
     what: 'მეორე paper წიგნი: იგივე კანდიდატები, მაგრამ take/skip-ს Claude წყვეტს ახალი ამბების და კონტექსტის წაკითხვის შემდეგ. ორი წიგნის შედარება აჩვენებს, ამატებს თუ არა „მსჯელობა“ რამეს წესებს.',
     io: '→ Brain-ის პანელი, აუდიტი' },
@@ -83,7 +83,7 @@ const NODES = [
     when: 'მოთხოვნისას', file: 'research_out/**',
     what: 'ახალი სეტაპები აქედან მოდის: ჰიპოთეზა იდლუქება შედეგამდე, მოწმდება 20 წელზე, placebo-თი. მხოლოდ შენს მიერ დადასტურებული შედეგი შედის რეესტრში.',
     io: 'იდეა → დალუქვა → ვერდიქტი → (შენი „კი“) → რეესტრი' },
-  { id: 'you', k: 'human', x: 330, y: 680, ic: '👤', t: 'You approve', ka: 'შენი გადაწყვეტილებები', in: ['verdict'], out: ['approved'],
+  { id: 'you', k: 'human', x: 330, y: 680, ic: '👤', t: 'You approve', ka: 'შენი გადაწყვეტილებები', in: ['verdict', 'proposal', 'review'], out: ['approved', 'override'],
     when: 'როცა ეთანხმები', file: 'შენი „კი“ ჩატში → commit',
     what: 'რასაც Brain თავად ვერასდროს გადაწყვეტს: გამოსვლის/ზომის პოლიტიკა, სეტაპის დაწინაურება ან ამოღება, კვლევის შედეგის რეესტრში შეყვანა, ნამდვილი ფული, UI-ს ცვლილებები.',
     io: 'შეთავაზება → შენი „კი“ → ცვლილება' },
@@ -92,7 +92,7 @@ const NODES = [
     when: '11:30 და 19:45 · რეპორტი 18:15', file: 'heartbeat.py · daily_report.py',
     what: 'ამოწმებს, რომ ყველაფერი გაეშვა: ღამის განახლება, ახალი მონაცემი, სწავლა, paper loop, შესრულებები, რუტინა. რეპორტი ავსებს Brain-ის პანელს და დეშბორდს.',
     io: 'ლოგები → მწვანე / ყვითელი / წითელი' },
-  { id: 'drift', k: 'watch', x: 930, y: 680, ic: '📊', t: 'Setup drift', ka: 'სუსტდება თუ არა სეტაპი',
+  { id: 'drift', k: 'watch', x: 930, y: 680, ic: '📊', t: 'Setup drift', ka: 'სუსტდება თუ არა სეტაპი', out: ['drift'],
     when: 'ყოველ ღამე', file: 'brain/drift.py (დალუქული წესები)',
     what: 'თითოეული სეტაპის ახალ შედეგებს (რეესტრში შესვლის მერე) ადარებს მის ისტორიას. 🟡 მხოლოდ გაფრთხილებაა; 🔴-სთვის ზედიზედ 2 ცუდი კვარტალია საჭირო.',
     io: 'სიგნალები → სტატუსი სეტაპზე' },
@@ -100,10 +100,22 @@ const NODES = [
     when: '11:00 ორშ-პარ', file: 'learn.py · miner.py · autopsy.py',
     what: 'ორმხრივი სწავლა: calibrate() — საკუთარ დახურულ ტრეიდებზე; revalidate()/drift — მონაცემზე; ყოველი დახურვის „გაკვეთა“ სეტაპის საბაზისო მაჩვენებელთან. tier-ები იცვლება მხოლოდ Brain-ის საკუთარი წესებით.',
     io: 'შედეგები → გაკვეთილები → რეესტრის tier-ები' },
-  { id: 'evals', k: 'watch', x: 1230, y: 760, ic: '🧪', t: 'Evals', ka: 'პასუხებისა და გადაწყვეტილებების შეფასება',
+  { id: 'evals', k: 'watch', x: 1230, y: 760, ic: '🧪', t: 'Evals', ka: 'პასუხებისა და გადაწყვეტილებების შეფასება', out: ['evals'],
     when: 'ყოველი რეპორტისას', file: 'answers.score() → answer_quality.json',
     what: 'ამოწმებს Brain-ის პასუხებს (რეპორტის თარიღის პროგნოზი vs რეალური ფაილინგი) და Claude-ის გადაწყვეტილებებს (რა ქნეს აღებულებმა და გამოტოვებულებმა 5 და 20 დღეში).',
     io: 'პროგნოზები + შედეგები → სიზუსტე' },
+  { id: 'critic', k: 'agent', x: 1230, y: 300, ic: '🧑‍⚖️', t: 'FULL critic', ka: 'მეორე Claude — ცდილობს take-ის „მოკვლას“', in: ['full'], out: ['checked'],
+    when: '18:15, FULL-ის გადაწყვეტილებების შემდეგ', file: 'critic_pack.py · CRITIC.md · skill brain-full-critic',
+    what: 'ყოველ FULL take-ს მეორე, მოწინააღმდეგე Claude ამოწმებს: არღვევს თუ არა Brain-ის რომელიმე კანონს ან „ნულს“, სუსტდება თუ არა სეტაპი, მოდის თუ არა რეპორტი. უნდა დაასახელოს წესი ან ფაქტი — თუ ვერ ასახელებს, take რჩება. შედეგი: keep / ×0.5 / veto, და ესეც ფასდება აუდიტში.',
+    io: 'take-ები + კანონები → keep / downsize / veto' },
+  { id: 'loop', k: 'watch', x: 630, y: 900, ic: '🔁', t: 'Loop closer', ka: 'მონიტორების დასკვნა → შენი წინადადება', in: ['drift', 'evals'], out: ['proposal'],
+    when: 'ყოველი რეპორტისას', file: 'brain/loopclose.py → proposals.json · overrides.json',
+    what: 'რასაც მონიტორები ხედავენ, ქართულ წინადადებად აქცევს: „ეს სეტაპი სანდოდ სუსტდება — ზომა ×0.5?“. თავად არაფერს ცვლის; შენ ადასტურებ პანელში (✅) ან ჩატში. დამტკიცებულს gate (🔁 override) იყენებს შემდეგი გაშვებიდან.',
+    io: 'drift + evals → წინადადება → (შენი „კი“) → gate' },
+  { id: 'weekly', k: 'watch', x: 930, y: 900, ic: '📰', t: 'Weekly review', ka: 'პარასკევის მიმოხილვა ქართულად', out: ['review'],
+    when: 'პარასკევი 18:15', file: 'brain/weekly.py · WEEKLY.md · skill brain-weekly-review',
+    what: 'კვირის ფაქტები (ორივე წიგნი, რა გაიხსნა/დაიხურა, სად არ დაეთანხმა Claude წესებს და ვინ იყო მართალი, სეტაპების ცვლილებები, შემდეგი კვირის რეპორტები) → მოკლე ქართული ტექსტი პანელში.',
+    io: 'Brain-ის ფაილები → weekly_review.md' },
 ]
 const WIRES = [
   ['data', 'bars', 'ingate', 'bars', 'data', true],
@@ -118,7 +130,13 @@ const WIRES = [
   ['fires', 'candidates', 'routine', 'candidates', 'agent'],
   ['ctx', 'context', 'routine', 'context', 'agent'],
   ['ctx', 'context', 'resolver', 'context', 'data'],
-  ['routine', 'full', 'full', 'full', 'agent'],
+  ['routine', 'full', 'critic', 'full', 'agent'],
+  ['critic', 'checked', 'full', 'checked', 'agent'],
+  ['drift', 'drift', 'loop', 'drift', 'watch'],
+  ['evals', 'evals', 'loop', 'evals', 'watch'],
+  ['loop', 'proposal', 'you', 'proposal', 'human'],
+  ['weekly', 'review', 'you', 'review', 'watch'],
+  ['you', 'override', 'gates', 'override', 'human'],
   ['research', 'verdict', 'you', 'verdict', 'human'],
   ['you', 'approved', 'registry', 'approved', 'human'],
   ['learn', 'lessons', 'registry', 'lessons', 'know'],
@@ -131,7 +149,7 @@ export default function BrainCanvas() {
   const [tr, setTr] = useState(null)
   const [mp, setMp] = useState(null)
   const [sel, setSel] = useState(null)
-  const [pos, setPos] = useState(() => { try { return JSON.parse(localStorage.getItem('brainCanvasPos') || '{}') } catch { return {} } })
+  const [pos, setPos] = useState(() => { try { return JSON.parse(localStorage.getItem('brainCanvasPos2') || '{}') } catch { return {} } })
   const [view, setView] = useState({ x: 10, y: 10, k: 0.82 })
   const [q, setQ] = useState('')
   const drag = useRef(null)
@@ -143,7 +161,7 @@ export default function BrainCanvas() {
     api.brainDayTrace(false).then(d => setTr(d?.error ? null : d)).catch(() => {})
     api.brainMap().then(d => setMp(d?.error ? null : d)).catch(() => {})
   }, [])
-  useEffect(() => { try { localStorage.setItem('brainCanvasPos', JSON.stringify(pos)) } catch { /* private mode */ } }, [pos])
+  useEffect(() => { try { localStorage.setItem('brainCanvasPos2', JSON.stringify(pos)) } catch { /* private mode */ } }, [pos])
 
   // live key-values + status per node
   const live = useMemo(() => {
@@ -178,6 +196,9 @@ export default function BrainCanvas() {
       hb: [ov?.heartbeat?.status === 'green' ? 'done' : 'warn', [['status', ov?.heartbeat?.status || '—'], ['report', (ov?.summary_at || '—').slice(5)]]],
       drift: [dc('broken') ? 'fail' : dc('weakening') ? 'warn' : 'done', [['🟢 / 🟡 / 🔴', `${dc('healthy')} / ${dc('weakening')} / ${dc('broken')}`], ['built', dr[0]?.built || '—']]],
       learn: [st(hc['Brain learn']), [['last run', (hc['Brain learn']?.detail || '').replace('last run ', '').slice(5, 16) || '—'], ['next', '11:00']]],
+      critic: [aq.full_decisions ? 'run' : 'idle', [['runs', '18:15 on FULL takes'], ['verdicts', 'keep · ×0.5 · veto']]],
+      loop: [(ov?.proposals?.open || []).length ? 'warn' : 'done', [['open proposals', (ov?.proposals?.open || []).length], ['overrides', Object.keys(ov?.proposals?.overrides || {}).length]]],
+      weekly: [ov?.weekly_review ? 'done' : 'idle', [['last', ov?.weekly_review_at || 'first on Friday'], ['language', 'ქართული']]],
       evals: [aq.catalyst_live?.scored ? 'done' : 'run', [['date accuracy', aq.catalyst_backtest?.sec_yoy364 ? `${aq.catalyst_backtest.sec_yoy364.within_7d_pct}% ≤7 d` : '—'], ['pending', aq.catalyst_live?.pending ?? '—']]],
     }
   }, [ov, tr, mp])
@@ -239,9 +260,10 @@ export default function BrainCanvas() {
   // assistant insights (Georgian)
   const insights = useMemo(() => {
     const I = [], f = tr?.funnel
-    if (f && f.passed_gates > 20 && f.allocated <= 5) I.push(`${f.passed_gates} კანდიდატმა გაიარა უსაფრთხოების შემოწმება, ადგილი კი მხოლოდ ${f.allocated}-მა მიიღო. ვინ იყიდება, თითქმის მთლიანად რეიტინგი წყვეტს — რეიტინგის კვლევა აქ ყველაზე მეტს მოგვცემს.`)
+    if (f && f.passed_gates > 20 && f.allocated <= 5) I.push(`${f.passed_gates} კანდიდატმა გაიარა უსაფრთხოების შემოწმება, ადგილი კი მხოლოდ ${f.allocated}-მა მიიღო. კვლევამ (RANK_POOL_V1) აჩვენა: დღის შიგნით რეიტინგი ლატარეაა — edge მთელ სიაშია. ბერკეტი მეტი სლოტი / პატარა პოზიციებია, არა უკეთესი რეიტინგი.`)
     const w = (ov?.drift || []).filter(r => r.status_code === 'weakening')
     if (w.length) I.push(`${w.length} სეტაპი სუსტდება (ძირითადად „ვარდნის ყიდვა“ ტიპის). ეს მხოლოდ გაფრთხილებაა — 🔴 სტატუსისთვის 2 ცუდი კვარტალია საჭირო.`)
+    ;(ov?.proposals?.open || []).forEach(p => I.push(`🔁 ${p.ka} — დაადასტურე Brain-ის ჩანართში.`))
     if ((ov?.open_questions ?? 0) === 0) I.push('ღია კითხვა არ არის — Brain-ის ყველა კითხვას უკვე აქვს პასუხი წყაროთი და სანდოობით.')
     return I
   }, [tr, ov])

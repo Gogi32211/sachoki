@@ -330,6 +330,14 @@ def decision_audit(horizons=(5, 20)) -> dict:
                 flags.setdefault(f, []).append(q)
         h["by_flag"] = {f: {"n": len(v), "skip_share": round(sum(q["action"] != "take" for q in v) / len(v), 2),
                             "mean_pct": round(sum(q["ret"] for q in v) / len(v), 2)} for f, v in sorted(flags.items(), key=lambda kv: -len(kv[1]))[:12]}
+        split = {}
+        for f, v in flags.items():
+            tk_ = [q["ret"] for q in v if q["action"] == "take"]; sk_ = [q["ret"] for q in v if q["action"] != "take"]
+            if tk_ and sk_:
+                split[f] = {"take_pct": round(sum(tk_) / len(tk_), 2), "skip_pct": round(sum(sk_) / len(sk_), 2),
+                            "skip_minus_take_pp": round(sum(sk_) / len(sk_) - sum(tk_) / len(tk_), 2),
+                            "n": len(v), "days": len({q["date"] for q in v})}
+        h["by_flag_split"] = split
         out["horizons"][f"{H}d"] = h
     return out
 
