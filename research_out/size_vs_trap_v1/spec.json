@@ -1,0 +1,5 @@
+{"name": "SIZE_VS_TRAP_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21; SPEC.md",
+ "question": "Is the long pool's lag vs the index a size effect or a trap (worse than size-matched comparable stocks)?",
+ "tests": {"T0_SX_MINE": "", "H1_TRAP": "", "H2_TRAP_ZONES": "", "k": 2},
+ "thresholds": {"T0_trap": -0.3, "H1": -0.5, "years": "12/18", "zone_min_events": 500, "placebo_draws": 200, "alpha": "0.05/2"},
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"]}}
