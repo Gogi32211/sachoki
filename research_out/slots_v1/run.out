@@ -1,0 +1,23 @@
+[   52s] pool rows 2031814
+[   56s] MINE N 5 live {'CAGR': 5.93, 'Sharpe': 0.36, 'maxDD': -55.4, 'end': 16786.0, 'invested_pct': 98.5}
+[  146s] MINE N 5 random {'median_Sharpe': 0.002, 'p05': -0.38, 'p95': 0.216}
+[  150s] MINE N 10 live {'CAGR': 1.56, 'Sharpe': 0.18, 'maxDD': -58.6, 'end': 11491.0, 'invested_pct': 98.7}
+[  245s] MINE N 10 random {'median_Sharpe': -0.019, 'p05': -0.247, 'p95': 0.162}
+[  252s] MINE N 20 live {'CAGR': -4.1, 'Sharpe': -0.094, 'maxDD': -68.1, 'end': 6859.0, 'invested_pct': 99.0}
+[  404s] MINE N 20 random {'median_Sharpe': -0.055, 'p05': -0.216, 'p95': 0.078}
+[  410s] MINE N 40 live {'CAGR': -6.76, 'Sharpe': -0.244, 'maxDD': -67.3, 'end': 5328.0, 'invested_pct': 99.2}
+[  511s] MINE N 40 random {'median_Sharpe': -0.221, 'p05': -0.384, 'p95': -0.021}
+[  516s] MINE N 80 live {'CAGR': -18.56, 'Sharpe': -0.909, 'maxDD': -84.8, 'end': 1578.0, 'invested_pct': 89.8}
+[  611s] MINE N 80 random {'median_Sharpe': -0.84, 'p05': -0.903, 'p95': -0.646}
+[  616s] VERIFY N 5 live {'CAGR': 6.07, 'Sharpe': 0.373, 'maxDD': -41.1, 'end': 16664.0, 'invested_pct': 98.5}
+[  705s] VERIFY N 5 random {'median_Sharpe': 0.279, 'p05': 0.051, 'p95': 0.493}
+[  709s] VERIFY N 10 live {'CAGR': 6.61, 'Sharpe': 0.427, 'maxDD': -46.5, 'end': 17524.0, 'invested_pct': 98.7}
+[  798s] VERIFY N 10 random {'median_Sharpe': 0.305, 'p05': 0.225, 'p95': 0.6}
+[  803s] VERIFY N 20 live {'CAGR': 5.37, 'Sharpe': 0.384, 'maxDD': -42.4, 'end': 15820.0, 'invested_pct': 99.0}
+[  893s] VERIFY N 20 random {'median_Sharpe': 0.304, 'p05': 0.073, 'p95': 0.503}
+[  897s] VERIFY N 40 live {'CAGR': 2.16, 'Sharpe': 0.21, 'maxDD': -48.7, 'end': 12022.0, 'invested_pct': 99.2}
+[  989s] VERIFY N 40 random {'median_Sharpe': 0.185, 'p05': 0.055, 'p95': 0.324}
+[  994s] VERIFY N 80 live {'CAGR': -3.71, 'Sharpe': -0.126, 'maxDD': -57.3, 'end': 7143.0, 'invested_pct': 99.3}
+[ 1088s] VERIFY N 80 random {'median_Sharpe': -0.15, 'p05': -0.292, 'p95': -0.008}
+[ 1088s] T0 {'dSharpe_40_10_MINE': -0.424, 'STOP': True} main {'N_star': 20, 'dSharpe_vs_10': {'MINE': -0.274, 'VERIFY': -0.043}, 'dSharpe_random_median': {'MINE': -0.036, 'VERIFY': -0.001}, 'years_better': '6/18', 'dd_ok': False, 'verdict': 'NOT JUDGED (T0 STOP)'}
+[ 1088s] written RESULT.json
