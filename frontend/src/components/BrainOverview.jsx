@@ -171,7 +171,7 @@ function Answers({ ov }) {
   )
 }
 
-function Proposals({ ov, onChanged }) {
+function Proposals({ ov, onChanged, bare }) {
   const P = ov?.proposals || {}
   const open = P.open || [], ovr = Object.entries(P.overrides || {})
   const [busy, setBusy] = useState(null)
@@ -179,10 +179,10 @@ function Proposals({ ov, onChanged }) {
     setBusy(id)
     api.brainDecideProposal(id, approve).then(() => onChanged?.()).finally(() => setBusy(null))
   }
-  if (!open.length && !ovr.length) return null
+  if (!open.length && (!ovr.length || bare)) return null
   return (
-    <div className="rounded border border-sky-800/70 bg-sky-950/20 px-3 py-2">
-      <div className="text-[11px] font-semibold text-sky-300 mb-1">🔁 წინადადებები — მონიტორებმა დაინახეს, გადაწყვეტილება შენია</div>
+    <div className={bare ? '' : 'rounded border border-sky-800/70 bg-sky-950/20 px-3 py-2'}>
+      {!bare && <div className="text-[11px] font-semibold text-sky-300 mb-1">🔁 წინადადებები — მონიტორებმა დაინახეს, გადაწყვეტილება შენია</div>}
       {open.map(p => (
         <div key={p.id} className="py-1.5 border-t border-sky-900/40 first:border-t-0">
           <div className="text-[13px] text-slate-100">{p.ka}</div>
@@ -194,7 +194,7 @@ function Proposals({ ov, onChanged }) {
           </div>
         </div>
       ))}
-      {ovr.length > 0 && <div className="text-[11px] text-slate-400 mt-1">მოქმედი ცვლილებები: {ovr.map(([k, v]) => `${k} ×${v.mult}`).join(' · ')}</div>}
+      {!bare && ovr.length > 0 && <div className="text-[11px] text-slate-400 mt-1">მოქმედი ცვლილებები: {ovr.map(([k, v]) => `${k} ×${v.mult}`).join(' · ')}</div>}
     </div>
   )
 }
@@ -209,171 +209,223 @@ function Weekly({ ov }) {
   )
 }
 
-export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, onAutoAnswer, answering, onChanged }) {
-  const s = (ov?.summary || [])[0]
-  // system health = every check except setup drift (a setup weakening is a market read, not a broken Brain — user 2026-11-01)
-  const DRIFT = 'Setup drift'
-  const sysChecks = (ov?.health || []).filter(h => h.check !== DRIFT)
-  const sysStatus = sysChecks.some(h => h.status === 'FAIL') ? 'FAIL' : sysChecks.some(h => h.status === 'WARN') ? 'WARN' : 'OK'
-  const st = ST[sysStatus]
-  const strict = (ov?.compare || []).find(b => b.book?.includes('STRICT'))
-  const full = (ov?.compare || []).find(b => b.book?.includes('FULL'))
-  const bad = sysChecks.filter(h => h.status !== 'OK')
-  const drift = ov?.drift || []
-  const dCount = k => drift.filter(r => r.status_code === k).length
-  const dRows = drift.filter(r => r.status_code === 'broken' || r.status_code === 'weakening')
-    .sort((a, b) => (a.status_code === 'broken' ? -1 : 1) - (b.status_code === 'broken' ? -1 : 1) || (a.post_mean ?? 0) - (b.post_mean ?? 0))
-  const dTone = dCount('broken') ? 'border-red-800 bg-red-950/30' : dCount('weakening') ? 'border-amber-800/60 bg-amber-950/15' : 'border-emerald-800 bg-emerald-950/20'
-  const hb = ov?.heartbeat || {}
-  const lastNotesDay = useMemo(() => {
-    const ds = (ov?.notes || []).filter(n => n.source === 'routine').map(n => n.date).sort()
-    return ds[ds.length - 1]
+// ── the page, by priority (user 2026-11-01: "what is the main goal when I open it — what should I see first") ──
+// 🏠 home answers four questions in order: does anything need ME · how am I doing · what happened · what do I hold.
+// Everything else lives in the other tabs (📈 results · 🩺 health · 🛠 engine), rendered by BrainPanel.
+function useDerived(ov) {
+  return useMemo(() => {
+    const DRIFT = 'Setup drift'
+    const sysChecks = (ov?.health || []).filter(h => h.check !== DRIFT)
+    const sysStatus = sysChecks.some(h => h.status === 'FAIL') ? 'FAIL' : sysChecks.some(h => h.status === 'WARN') ? 'WARN' : 'OK'
+    const strict = (ov?.compare || []).find(b => b.book?.includes('STRICT')) || {}
+    const full = (ov?.compare || []).find(b => b.book?.includes('FULL')) || {}
+    const hist = (ov?.history || []).filter(h => h.equity != null)
+    const d1 = hist.length > 1 ? hist[hist.length - 1].equity - hist[hist.length - 2].equity : null
+    const d1f = hist.length > 1 && hist[hist.length - 2].equity_full != null ? hist[hist.length - 1].equity_full - hist[hist.length - 2].equity_full : null
+    const pos = [
+      ...(ov?.positions || []).filter(p => p.ticker !== '—').map(p => ({ ...p, book: '📘' })),
+      ...(ov?.positions_full || []).map(p => ({ ...p, book: '📗' })),
+    ].sort((a, b) => (b.unrealized_pct ?? -99) - (a.unrealized_pct ?? -99))
+    return { sysChecks, sysStatus, strict, full, d1, d1f, pos, broken: (ov?.drift || []).filter(r => r.status_code === 'broken') }
   }, [ov])
-  const routineNotes = (ov?.notes || []).filter(n => n.source === 'routine' && n.date === lastNotesDay)
-  const pos = [
-    ...(ov?.positions || []).filter(p => p.ticker !== '—').map(p => ({ ...p, book: '📘' })),
-    ...(ov?.positions_full || []).map(p => ({ ...p, book: '📗' })),
-  ].sort((a, b) => (b.unrealized_pct ?? -99) - (a.unrealized_pct ?? -99))
-  const dec = (ov?.decisions || []).filter(d => d.ticker !== '—')
-  if (!ov) return <div className="text-xs text-slate-500 mb-3">loading the Brain overview…</div>
+}
 
+function NeedsYou({ ov, dv, onChanged, onAutoAnswer, answering }) {
+  const props = ov?.proposals?.open || []
+  const bad = dv.sysChecks.filter(h => h.status !== 'OK')
+  const q = ov?.open_questions || 0
+  const n = props.length + bad.length + (q > 0 ? 1 : 0) + dv.broken.length
+  if (!n) return (
+    <div className="rounded-lg border border-emerald-800 bg-emerald-950/30 px-4 py-2.5 text-[13px] text-emerald-200">
+      ✅ შენგან არაფერია საჭირო — სისტემა მუშაობს, ყველა კითხვას პასუხი აქვს, წინადადება არ ელოდება.
+    </div>
+  )
   return (
-    <div className="space-y-3 mb-5">
-      {/* 1 — status line */}
-      <div className={`rounded border px-3 py-2 flex items-center gap-3 flex-wrap ${st.cls}`}>
-        <span className="text-sm font-semibold">{st.icon} System: {st.label}</span>
-        <span className="text-[11px] opacity-80">report {ov.summary_at || '—'} · data up to {s?.db_session || '—'}</span>
-        <span className="text-[11px] opacity-80">routine last wrote notes {ov.routine_notes_at || '—'}</span>
-        <span className="text-[11px] opacity-80">{HB[hb.status] || '⚪'} heartbeat {hb.mode || ''} {hb.at ? hb.at.slice(5, 16).replace('T', ' ') : ''}</span>
-        <span className="text-[11px]">
-          {ov.open_questions === 0 ? '❓ 0 open questions' : <b>❓ {ov.open_questions} open questions</b>}
-        </span>
-        <span className="flex-1" />
-        <button onClick={onRebuild} disabled={rebuilding} className="bg-slate-800/80 hover:bg-slate-700 rounded px-2 py-0.5 text-[11px] text-slate-200"
-          title="Re-run the report builder (brain/daily_report.py) so the numbers are as of right now">
-          {rebuilding ? '…' : '↻ rebuild report'}
-        </button>
+    <div className="rounded-lg border border-amber-600 bg-amber-950/30 px-4 py-3 space-y-2">
+      <div className="text-sm font-semibold text-amber-200">🔔 შენგან საჭიროა — {n}</div>
+      <Proposals ov={ov} onChanged={onChanged} bare />
+      {dv.broken.map(r => <div key={r.setup} className="text-[13px] text-red-200">🔴 {r.title} გაფუჭდა — {r.reason}</div>)}
+      {bad.map(h => (
+        <div key={h.check} className="text-[13px]"><span className={h.status === 'FAIL' ? 'text-red-300' : 'text-amber-300'}>{h.status === 'FAIL' ? '⛔' : '⚠️'} {h.check}</span>
+          <span className="text-slate-400"> — {h.detail}</span></div>
+      ))}
+      {q > 0 && (
+        <div className="text-[13px] text-amber-200">❓ {q} ღია კითხვა
+          <button onClick={onAutoAnswer} disabled={answering} className="ml-2 bg-amber-800 hover:bg-amber-700 rounded px-2 py-0.5 text-[11px] text-amber-100">{answering ? '…' : 'უპასუხე ახლა'}</button></div>
+      )}
+    </div>
+  )
+}
+
+function Kpi({ label, value, sub, tone }) {
+  return (
+    <div className="rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3">
+      <div className="text-[11px] text-slate-400">{label}</div>
+      <div className={`text-2xl font-bold font-mono mt-0.5 ${tone || 'text-slate-100'}`}>{value}</div>
+      <div className="text-[11px] text-slate-500 mt-0.5">{sub}</div>
+    </div>
+  )
+}
+
+function KpiRow({ ov, dv }) {
+  const { strict, full, d1, d1f } = dv
+  const now = new Date(), hm = now.getHours() * 60 + now.getMinutes(), wk = now.getDay() >= 1 && now.getDay() <= 5
+  const toMin = s => { const [a, b] = s.split(':').map(Number); return a * 60 + b }
+  const nxt = wk ? (ov?.schedule || []).find(s => toMin(s.at) > hm) : null
+  const pct = v => (v == null ? '—' : `${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%`)
+  const usd = v => (v == null ? '' : `${v >= 0 ? '+' : '−'}$${Math.abs(Math.round(v))}`)
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <Kpi label="📘 STRICT (წესები)" value={fmt$(strict.equity)} tone={strict.equity >= 10000 ? 'text-emerald-300' : 'text-red-300'}
+        sub={<>10-26-დან {pct(strict.since_full_start_pct)} · ბოლო დღე {usd(d1) || "—"}</>} />
+      <Kpi label="📗 FULL (Claude)" value={fmt$(full.equity)} tone={full.equity >= 10000 ? 'text-emerald-300' : 'text-red-300'}
+        sub={<>10-26-დან {pct(full.since_full_start_pct)} · ბოლო დღე {usd(d1f) || "—"}</>} />
+      <Kpi label="ღია პოზიციები" value={`${strict.open_positions ?? '—'}/10`} sub={<>📗 FULL: {full.open_positions ?? '—'} · დახურული {(strict.closed_trades ?? 0) + (full.closed_trades ?? 0)}</>} />
+      <Kpi label="შემდეგი ნაბიჯი" value={nxt ? nxt.at : wk ? 'ხვალ' : 'ორშაბათი'} sub={nxt ? nxt.what : '03:00 მონაცემები → 17:30 გადაწყვეტილება'} />
+    </div>
+  )
+}
+
+function LastRun({ ov, onOpenChart }) {
+  const [all, setAll] = useState(false)
+  const dec = (ov?.decisions || []).filter(d => d.ticker !== '—')
+  const show = all ? dec : dec.slice(0, 8)
+  const at = ((ov?.health || []).find(h => h.check === 'Paper loop')?.detail || '').replace('last run ', '')
+  return (
+    <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
+      <div className="text-sm font-semibold text-slate-200 mb-2">🧾 ბოლო გაშვებამ რა გააკეთა <span className="text-[11px] font-normal text-slate-500">{at}</span></div>
+      {!dec.length && <div className="text-[12px] text-slate-500">ბოლო გაშვებაში გადაწყვეტილება არ ყოფილა</div>}
+      <div className="space-y-1">
+        {show.map(d => {
+          const isFull = String(d.action).startsWith('FULL')
+          const cls = isFull ? (String(d.action).includes('take') ? 'bg-emerald-900 text-emerald-200' : 'bg-slate-700 text-slate-300') : (ACT[d.action] || 'bg-slate-800 text-slate-300')
+          return (
+            <div key={d.id} className="text-[12px] leading-snug flex gap-2">
+              <span className={`px-1.5 rounded shrink-0 ${cls}`}>{isFull ? '📗 ' : '📘 '}{d.action}</span>
+              <button className="font-bold text-sky-300 hover:underline shrink-0" onClick={() => onOpenChart?.({ ticker: d.ticker })}>{d.ticker}</button>
+              {d.level != null && <span className="text-slate-400 font-mono shrink-0">${d.level}</span>}
+              <span className="text-slate-500 truncate" title={d.why}>{d.why}</span>
+            </div>
+          )
+        })}
       </div>
-      {/* 1b — setups: a market read, separate from system health */}
-      {drift.length > 0 && (
-        <div className={`rounded border px-3 py-2 ${dTone}`}>
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-sm font-semibold text-slate-100">📊 Setups</span>
-            <span className="text-[11px] text-slate-300">🟢 {dCount('healthy')} healthy · 🟡 {dCount('weakening')} weakening · 🔴 {dCount('broken')} broken
-              {dCount('insufficient') + dCount('no_fires') > 0 && <> · ⚪ {dCount('insufficient') + dCount('no_fires')} too few fires</>}</span>
-            <span className="text-[11px] text-slate-500">fires since each setup's registry date vs its own history (20-bar Book exit, matched control) · built {drift[0]?.built}</span>
-          </div>
-          {dRows.length > 0 && (
-            <div className="flex flex-wrap gap-1 mt-1.5">
-              {dRows.map(r => {
-                const sig = r.post_hi != null && r.post_hi < 0
-                return (
-                  <span key={r.setup} title={`${r.title} (${r.tier}) — ${r.reason}\nhistory ${r.ref_mean} → since registry ${r.post_mean} [${r.post_lo}, ${r.post_hi}] on ${r.post_days} fire-days`}
-                    className={`px-1.5 py-0.5 rounded text-[11px] ${r.status_code === 'broken' ? 'bg-red-900 text-red-200' : sig ? 'bg-amber-800 text-amber-100' : 'bg-slate-800 text-amber-200/90'}`}>
-                    {r.status_code === 'broken' ? '🔴' : '🟡'} {r.title} <span className="opacity-70">{r.ref_mean?.toFixed?.(2)} → {r.post_mean?.toFixed?.(2)}</span>{sig && ' ·CI<0'}
-                  </span>
-                )
-              })}
-            </div>
-          )}
-          {dRows.length > 0 && <div className="text-[10px] text-slate-500 mt-1">🟡 = report only (nothing is switched off); 🔴 needs 2 quarters in a row with CI &lt; 0. Bright chip = the 95 % CI is fully below 0; dim = still inside noise.</div>}
-        </div>
-      )}
-      {bad.length > 0 && (
-        <div className="rounded border border-amber-900/50 bg-amber-950/20 px-3 py-1.5 space-y-0.5">
-          {bad.map(h => (
-            <div key={h.check} className="text-[11px] text-slate-300">
-              <span className={h.status === 'FAIL' ? 'text-red-300' : 'text-amber-300'}>{h.status === 'FAIL' ? '⛔' : '⚠️'} {h.check}</span>
-              <span className="text-slate-400"> — {h.detail}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      {dec.length > 8 && <button onClick={() => setAll(a => !a)} className="mt-1 text-[11px] text-slate-400 hover:text-slate-200">{all ? 'ნაკლები' : `ყველა (${dec.length})`}</button>}
+    </div>
+  )
+}
 
-      <Proposals ov={ov} onChanged={onChanged} />
+function Holdings({ dv, onOpenChart, pendingNode }) {
+  const { pos } = dv
+  return (
+    <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
+      <div className="text-sm font-semibold text-slate-200 mb-2">💼 რა მიჭირავს — {pos.length} პოზიცია <span className="text-[11px] font-normal text-slate-500">ფასები {pos[0]?.last_date || '—'}</span></div>
+      {pos.length > 0 && (
+        <table className="w-full text-[12px]">
+          <thead className="text-slate-500"><tr>{['', 'ტიკერი', 'სეტაპი', 'გაიხსნა', 'შესვლა', 'ახლა', 'P&L', '%', 'სტოპი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium">{h}</th>)}</tr></thead>
+          <tbody>
+            {pos.map(p => (
+              <tr key={p.book + p.ticker} className="border-t border-slate-800 hover:bg-slate-800/40">
+                <td className="px-2 py-1">{p.book}</td>
+                <td className="px-2 py-1"><button className="font-bold text-sky-300 hover:underline" onClick={() => onOpenChart?.({ ticker: p.ticker, opened: p.opened, entry: p.entry })}>{p.ticker}</button></td>
+                <td className="px-2 py-1 text-slate-400 truncate max-w-[200px]" title={p.edge}>{p.edge}</td>
+                <td className="px-2 py-1 text-slate-500 whitespace-nowrap">{String(p.opened || "").slice(5)}</td>
+                <td className="px-2 py-1 font-mono">${p.entry}</td>
+                <td className="px-2 py-1 font-mono text-slate-300">{p.last != null ? `$${p.last}` : '—'}</td>
+                <td className={`px-2 py-1 font-mono ${(p.unrealized ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{sgn(p.unrealized)}</td>
+                <td className={`px-2 py-1 font-mono font-semibold ${(p.unrealized_pct ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{p.unrealized_pct != null ? `${sgn(p.unrealized_pct)}%` : '—'}</td>
+                <td className="px-2 py-1 font-mono text-red-300/80">{p.stop != null ? `$${Number(p.stop).toFixed(2)}` : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {pendingNode && <div className="mt-3">{pendingNode}</div>}
+    </div>
+  )
+}
+
+function SystemDetail({ ov, dv, onRebuild, rebuilding }) {
+  const st = ST[dv.sysStatus], hb = ov?.heartbeat || {}, s = (ov?.summary || [])[0]
+  return (
+    <div className={`rounded border px-3 py-2 ${st.cls}`}>
+      <div className="flex items-center gap-3 flex-wrap">
+        <span className="text-sm font-semibold">{st.icon} სისტემა: {st.label}</span>
+        <span className="text-[11px] opacity-80">რეპორტი {ov?.summary_at || '—'} · მონაცემი {s?.db_session || '—'}-მდე · {HB[hb.status] || '⚪'} heartbeat {hb.at ? hb.at.slice(5, 16).replace('T', ' ') : ''}</span>
+        <span className="flex-1" />
+        <button onClick={onRebuild} disabled={rebuilding} className="bg-slate-800/80 hover:bg-slate-700 rounded px-2 py-0.5 text-[11px] text-slate-200">{rebuilding ? '…' : '↻ განახლება'}</button>
+      </div>
+      <div className="mt-1.5 grid md:grid-cols-2 gap-x-4">
+        {(ov?.health || []).map(h => (
+          <div key={h.check} className="text-[11px] text-slate-300"><span>{h.status === 'OK' ? '✅' : h.status === 'WARN' ? '⚠️' : '⛔'} {h.check}</span><span className="text-slate-500"> — {h.detail}</span></div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function SetupsBlock({ ov }) {
+  const drift = ov?.drift || []
+  if (!drift.length) return null
+  const dCount = k => drift.filter(r => r.status_code === k).length
+  const dRows = drift.filter(r => r.status_code === 'broken' || r.status_code === 'weakening').sort((a, b) => (a.post_mean ?? 0) - (b.post_mean ?? 0))
+  return (
+    <div className="rounded border border-slate-800 bg-slate-900/40 px-3 py-2">
+      <div className="text-sm font-semibold text-slate-100">📊 სეტაპები <span className="text-[11px] font-normal text-slate-300">🟢 {dCount('healthy')} · 🟡 {dCount('weakening')} · 🔴 {dCount('broken')} · ⚪ {dCount('insufficient') + dCount('no_fires')}</span></div>
+      <div className="flex flex-wrap gap-1 mt-1.5">
+        {dRows.map(r => {
+          const sig = r.post_hi != null && r.post_hi < 0
+          return <span key={r.setup} title={`${r.reason}\n[${r.post_lo}, ${r.post_hi}] · ${r.post_days} დღე`} className={`px-1.5 py-0.5 rounded text-[11px] ${r.status_code === 'broken' ? 'bg-red-900 text-red-200' : sig ? 'bg-amber-800 text-amber-100' : 'bg-slate-800 text-amber-200/90'}`}>
+            {r.status_code === 'broken' ? '🔴' : '🟡'} {r.title} <span className="opacity-70">{r.ref_mean?.toFixed?.(2)} → {r.post_mean?.toFixed?.(2)}</span></span>
+        })}
+      </div>
+      <div className="text-[10px] text-slate-500 mt-1">🟡 მხოლოდ გაფრთხილებაა; ნათელი ჩიპი = სისუსტე სტატისტიკურად დადასტურებულია. 🔴-სთვის 2 ცუდი კვარტალია საჭირო.</div>
+    </div>
+  )
+}
+
+function RoutineNotes({ ov }) {
+  const ds = (ov?.notes || []).filter(n => n.source === 'routine').map(n => n.date).sort()
+  const last = ds[ds.length - 1]
+  const notes = (ov?.notes || []).filter(n => n.source === 'routine' && n.date === last)
+  if (!notes.length) return null
+  return (
+    <div className="rounded border border-violet-900/50 bg-violet-950/20 px-3 py-2">
+      <div className="text-[12px] font-semibold text-violet-300 mb-1">🧠 რუტინის ჩანაწერები — {last}</div>
+      {notes.map(n => <div key={n.id} className="text-[12px] text-slate-300"><span className="text-slate-500 mr-1">[{n.kind}]</span>{n.text}</div>)}
+    </div>
+  )
+}
+
+export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild, rebuilding, onAutoAnswer, answering, onChanged, pendingNode }) {
+  const dv = useDerived(ov)
+  if (!ov) return <div className="text-xs text-slate-500 my-3">იტვირთება…</div>
+  if (tab === 'home') return (
+    <div className="space-y-4">
+      <NeedsYou ov={ov} dv={dv} onChanged={onChanged} onAutoAnswer={onAutoAnswer} answering={answering} />
+      <KpiRow ov={ov} dv={dv} />
+      <div className="grid lg:grid-cols-[1fr_1.4fr] gap-4 items-start">
+        <LastRun ov={ov} onOpenChart={onOpenChart} />
+        <Holdings dv={dv} onOpenChart={onOpenChart} pendingNode={pendingNode} />
+      </div>
       <Weekly ov={ov} />
-
-      {/* 2 — the two paper books */}
+    </div>
+  )
+  if (tab === 'perf') return (
+    <div className="space-y-3">
       <div className="flex gap-3 flex-wrap">
-        <BookCard b={strict} accent="border-sky-800" />
-        <BookCard b={full} accent="border-emerald-800" />
+        <BookCard b={dv.strict} accent="border-sky-800" />
+        <BookCard b={dv.full} accent="border-emerald-800" />
       </div>
       <BooksChart history={ov.history} />
-
-      {/* 3 — what it did today + what happens next */}
-      <div className="grid md:grid-cols-2 gap-3">
-        <div className="rounded border border-slate-800 bg-slate-900/40 px-3 py-2">
-          <div className="text-[11px] font-semibold text-slate-300 mb-1">🧾 Last paper-loop decisions <span className="font-normal text-slate-500">({((ov.health || []).find(h => h.check === 'Paper loop')?.detail || '').replace('last run ', '') || '—'})</span></div>
-          {dec.length === 0 && <div className="text-[11px] text-slate-500">no decisions in the last run</div>}
-          <div className="space-y-1 max-h-56 overflow-y-auto pr-1">
-            {dec.map(d => {
-              const isFull = String(d.action).startsWith('FULL')
-              const cls = isFull ? (String(d.action).includes('take') ? 'bg-emerald-900 text-emerald-200' : 'bg-slate-700 text-slate-300') : (ACT[d.action] || 'bg-slate-800 text-slate-300')
-              return (
-                <div key={d.id} className="text-[11px] leading-snug">
-                  <span className={`px-1 rounded mr-1 ${cls}`}>{isFull ? '📗 ' : '📘 '}{d.action}</span>
-                  <button className="font-bold text-sky-300 hover:underline mr-1" onClick={() => onOpenChart?.({ ticker: d.ticker })}>{d.ticker}</button>
-                  {d.level != null && <span className="text-slate-400 font-mono mr-1">${d.level}</span>}
-                  <span className="text-slate-500">{d.why}</span>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-        <Schedule schedule={ov.schedule} />
-      </div>
-
-      {/* 4 — the routine's own notes (what it checked / fixed) */}
-      {routineNotes.length > 0 && (
-        <div className="rounded border border-violet-900/50 bg-violet-950/20 px-3 py-2">
-          <div className="text-[11px] font-semibold text-violet-300 mb-1">🧠 Routine notes — {lastNotesDay}</div>
-          <div className="space-y-0.5">
-            {routineNotes.map(n => (
-              <div key={n.id} className="text-[11px] text-slate-300"><span className="text-slate-500 mr-1">[{n.kind}]</span>{n.text}</div>
-            ))}
-          </div>
-        </div>
-      )}
-
+    </div>
+  )
+  return (
+    <div className="space-y-3">
+      <SystemDetail ov={ov} dv={dv} onRebuild={onRebuild} rebuilding={rebuilding} />
+      <SetupsBlock ov={ov} />
+      <Proposals ov={ov} onChanged={onChanged} />
       <Answers ov={ov} />
-
-      {/* 5 — every open position, both books */}
-      {pos.length > 0 && (
-        <div>
-          <div className="text-xs font-semibold text-sky-300 mb-1">OPEN POSITIONS — both books ({pos.length}) · prices as of {pos[0]?.last_date}</div>
-          <div className="rounded border border-slate-800 overflow-hidden">
-            <table className="w-full text-xs">
-              <thead className="bg-slate-800/60 text-slate-400">
-                <tr>{['', 'Ticker', 'Setup', 'Opened', 'Entry', 'Last', 'P&L', '%', 'Stop'].map(h => <th key={h} className="px-2 py-1 text-left font-medium">{h}</th>)}</tr>
-              </thead>
-              <tbody>
-                {pos.map(p => (
-                  <tr key={p.book + p.ticker} className="border-t border-slate-800 hover:bg-slate-800/40">
-                    <td className="px-2 py-1">{p.book}</td>
-                    <td className="px-2 py-1"><button className="font-bold text-sky-300 hover:underline" onClick={() => onOpenChart?.({ ticker: p.ticker, opened: p.opened, entry: p.entry })}>{p.ticker}</button></td>
-                    <td className="px-2 py-1 text-slate-400 truncate max-w-[200px]" title={p.edge}>{p.edge}</td>
-                    <td className="px-2 py-1 text-slate-500">{p.opened}</td>
-                    <td className="px-2 py-1 font-mono">${p.entry}</td>
-                    <td className="px-2 py-1 font-mono text-slate-300">{p.last != null ? `$${p.last}` : '—'}</td>
-                    <td className={`px-2 py-1 font-mono ${(p.unrealized ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{sgn(p.unrealized)}</td>
-                    <td className={`px-2 py-1 font-mono ${(p.unrealized_pct ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{p.unrealized_pct != null ? `${sgn(p.unrealized_pct)}%` : '—'}</td>
-                    <td className="px-2 py-1 font-mono text-red-300/80">{p.stop != null ? `$${Number(p.stop).toFixed(2)}` : '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {ov.open_questions > 0 && (
-        <div className="text-[11px] text-amber-300">
-          ❓ {ov.open_questions} open questions — the 17:30 loop answers them automatically;
-          <button onClick={onAutoAnswer} disabled={answering} className="ml-2 bg-amber-800 hover:bg-amber-700 rounded px-2 py-0.5 text-amber-100">
-            {answering ? '…' : 'answer now'}
-          </button>
-        </div>
-      )}
+      <div className="grid md:grid-cols-2 gap-3"><RoutineNotes ov={ov} /><Schedule schedule={ov.schedule} /></div>
     </div>
   )
 }
