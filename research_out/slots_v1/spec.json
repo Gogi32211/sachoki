@@ -1,0 +1,6 @@
+{"name": "SLOTS_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21 trail_v2 account simulation; SPEC.md",
+ "question": "How many equal slots (5/10/20/40/80) should the paper book hold to capture the pool's edge, 2004-2021?",
+ "tests": {"T0_sharpe_40_vs_10_MINE": "", "N5": "", "N20": "", "N40": "", "N80": "", "k": 4},
+ "thresholds": {"T0_dsharpe": 0.15, "supported_dsharpe": 0.2, "weak_dsharpe": 0.1, "years": "12/18", "max_dd_worse_pp": 5,
+                "fee_per_side_usd": 1, "start_equity": 10000, "random_seeds": 20},
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"]}}
