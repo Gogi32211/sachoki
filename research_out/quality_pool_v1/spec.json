@@ -1,0 +1,5 @@
+{"name": "QUALITY_POOL_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21 + size-matched SX; SPEC.md",
+ "question": "Does a filed-financials QUALITY composite (gross profitability, operating profitability, accruals, leverage, asset growth) beat size-matched comparable stocks, standalone or as a filter of the pool, 2010-2026?",
+ "tests": {"T0_IC_MINE": "", "H1_POOL_FILTER": "", "H2_STANDALONE": "", "H3_COMPOSITE_VS_BEST": "", "k": 3},
+ "thresholds": {"T0_ic": 0.02, "T0_years": "4/6", "supported": 0.5, "weak": 0.3, "alpha": "0.05/3", "years": "9/12", "max_year_share": 0.25, "min_present": 3, "placebo": 200},
+ "windows": {"MINE": ["2010-01-04", "2015-12-31"], "VERIFY": ["2016-01-04", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-06-30"]}}
