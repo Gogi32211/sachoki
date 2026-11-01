@@ -1,0 +1,5 @@
+[   39s] Book21 eligible 14331216
+[   54s] state days {'BULL_LO': 2757, 'BULL_HI': 1710, 'BEAR_LO': 180, 'BEAR_HI': 954} unknown 220
+[   89s] signals 132 coverage {'v1': {'fires': 4189825, 'matched': 3833113, 'eligible': 3585562}, 'v2': {'fires': 2050235, 'matched': 1877461, 'eligible': 1807905}, 'tz': {'rows': 23085732, 'matched': 21263801, 'shape_ok': 20576924}}
+[   91s] T0 {'eligible_cells': 384, 'selected_cells': 134, 'replication_rate': 0.552, 'placebo_mean': 0.493, 'placebo_p95': 0.617, 'placebo_p_value': 0.21, 'placebo_selected_median': 137, 'selected_by_state': {'BULL_LO': 39, 'BULL_HI': 42, 'BEAR_LO': 10, 'BEAR_HI': 43}, 'replication_by_state': {'BULL_LO': 0.59, 'BULL_HI': 0.476, 'BEAR_LO': 0.4, 'BEAR_HI': 0.628}, 'STOP': True, 'verdict': 'STOP'}
+[   91s] written RESULT.json

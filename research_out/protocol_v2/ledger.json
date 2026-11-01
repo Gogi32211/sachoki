@@ -1674,6 +1674,19 @@
   }
  },
  {
+  "dir": "state_retest_v1",
+  "name": "STATE_RETEST_V1",
+  "sealed": "2026-11-01",
+  "seal": "f1e72300fa15a6e2",
+  "k": 41,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "T0.": "STOP"
+  }
+ },
+ {
   "dir": "stop_atr_v1",
   "name": "STOP_ATR_V1",
   "sealed": "2026-10-22",
