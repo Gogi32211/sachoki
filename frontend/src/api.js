@@ -180,6 +180,7 @@ export const api = {
   brainAnswerRequests: (apply = false) => get(`/api/brain/answer-requests?apply=${apply}`),
   brainAutoAnswer: (apply = false) => get(`/api/brain/auto-answer?apply=${apply}`),
   brainOverview: () => get('/api/brain/overview'),
+  brainDayTrace: (rebuild = false) => get(`/api/brain/day-trace${rebuild ? '?rebuild=true' : ''}`),
   brainRebuildReport: () => get('/api/brain/rebuild-report'),
 
   // DB-sourced bars (stored OHLC + 6-line chart codes, matches Sequence Builder)

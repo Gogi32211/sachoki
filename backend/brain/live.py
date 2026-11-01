@@ -378,17 +378,29 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     bar_state = _bar_states(tickers)
 
     decisions = []
+    # 🧭 per-ticker trace of today's run (2026-11-01, user: "make the decision process understandable") — every fired
+    # ticker with the stage it reached and why it stopped; auto_take(apply) writes it to reports/brain_daily/day_trace.json
+    trace = {}
     for t, cols in fired.items():
+        trace[t] = {"ticker": t, "setups": list(cols)[:6], "stage": "fired", "reason": ""}
         if t in held:                                  # already in the book — skip
+            trace[t].update(stage="held", reason="already in the book")
             continue
         p, adv, swing = price.get(t, (None, None, None))
         if not p:
+            trace[t].update(stage="no_price", reason="no price / below $5")
             continue
         d = spine.decide(t, cols, p, sector=smap.get(t, "?"), adv_dollars=adv, swing_low=swing,
                          bar_state=bar_state.get(t),
                          open_positions=open_positions, drawdown=drawdown,
                          losing_streak=losing_streak, regime=reg, equity=acct.get("equity"))
+        if d.get("decision") != "BUY":
+            r_ = str(d.get("reason") or "")
+            stg = ("gate" if r_.startswith("gate:") else "no_edge" if r_.startswith("no registry edge") else
+                   "regime" if r_.startswith("regime") else "sizing")
+            trace[t].update(stage=stg, reason=r_[:220], edge=d.get("edge"))
         if d.get("decision") == "BUY":
+            trace[t].update(stage="eligible", edge=d.get("edge"), edge_title=d.get("edge_title"), tier=d.get("tier"))
             # 🎯 pullback entry policy (project_entry_timing, +0.74..+1.89pp matched, 6/6yr):
             # don't chase the fire — queue a dip-and-reclaim order under the fire bar's low.
             fb = fire_bar.get(t)
@@ -439,6 +451,13 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
             cand = {**cand, "risk_dollars": d["risk_dollars"], "position_value": d["position_value"]}
         book.append(cand)
         allocated.append(d)
+    for d in decisions:
+        tr_ = trace.get(d.get("ticker"))
+        if tr_ is not None:
+            if any(a is d or a.get("ticker") == d.get("ticker") for a in allocated):
+                tr_.update(stage="allocated", reason="fits a free slot")
+            else:
+                tr_.update(stage="not_allocated", reason="ranked below the free order slots / portfolio room")
 
     # 🤖 adversarial critic (advisory) — critique ONLY the allocated set (cheap), split off vetoes
     vetoed = []
@@ -455,12 +474,47 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
            "account": acct,                            # live account state (L9)
            "open_positions": open_positions,           # current book (skipped from candidates)
            "allocated": allocated,                     # buy THESE today (fit the risk budget)
-           "watchlist": decisions[:limit]}             # all eligible, ranked (for context)
+           "watchlist": decisions[:limit],             # all eligible, ranked (for context)
+           "trace": list(trace.values())}
     if critique:
         out["regime_synth"] = synth
         out["vetoed"] = vetoed
         out["agents_on"] = True
     return out
+
+
+def _write_day_trace(res: dict, placed: list, skipped: list, fills: dict) -> None:
+    """reports/brain_daily/day_trace.json — the 17:30 run as a funnel + one row per fired ticker (stage, reason)."""
+    import json as _json
+    import os as _os
+    from datetime import datetime as _dt
+    rows = {r["ticker"]: dict(r) for r in res.get("trace", [])}
+    for p_ in placed:
+        rows.setdefault(p_["ticker"], {"ticker": p_["ticker"], "setups": []}).update(stage="ordered", reason=f"pullback order below ${p_['below']}")
+    for s_ in skipped:
+        r_ = rows.setdefault(s_["ticker"], {"ticker": s_["ticker"], "setups": []})
+        if r_.get("stage") == "allocated":
+            r_.update(stage="skipped", reason=s_.get("why", ""))
+    for f_ in fills.get("filled", []) or []:
+        rows.setdefault(f_["ticker"], {"ticker": f_["ticker"], "setups": []}).update(stage="filled", reason=f"filled at ${f_.get('entry')}")
+    order = ["filled", "ordered", "skipped", "allocated", "not_allocated", "eligible", "gate", "sizing", "no_edge", "regime",
+             "held", "no_price", "fired"]
+    cnt = {k: sum(1 for r in rows.values() if r.get("stage") == k) for k in order}
+    out = {"built": _dt.now().strftime("%Y-%m-%d %H:%M"), "as_of": res.get("as_of"), "regime": res.get("regime"),
+           "funnel": {"fired": len(res.get("trace", [])),
+                      "considered": len(res.get("trace", [])) - cnt["held"] - cnt["no_price"],
+                      "passed_gates": cnt["eligible"] + cnt["allocated"] + cnt["not_allocated"] + cnt["ordered"] + cnt["skipped"],
+                      "allocated": cnt["allocated"] + cnt["ordered"] + cnt["skipped"],
+                      "ordered": cnt["ordered"], "filled": cnt["filled"],
+                      "expired": len(fills.get("expired", []) or [])},
+           "stages": cnt, "rows": sorted(rows.values(), key=lambda r: (order.index(r.get("stage", "fired")) if r.get("stage") in order else 99, r["ticker"])),
+           "expired": [x.get("ticker") for x in fills.get("expired", []) or []]}
+    d = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))), "reports", "brain_daily")
+    _os.makedirs(d, exist_ok=True)
+    tmp = _os.path.join(d, "day_trace.json.tmp")
+    with open(tmp, "w") as f:
+        _json.dump(out, f, ensure_ascii=False, default=str)
+    _os.replace(tmp, _os.path.join(d, "day_trace.json"))
 
 
 def auto_take(max_age: int = 1, apply: bool = False) -> dict:
@@ -513,6 +567,12 @@ def auto_take(max_age: int = 1, apply: bool = False) -> dict:
             placed.append({"ticker": tk, "edge": d.get("edge"), "below": pb["below"],
                            "fire_date": pb["fire_date"], "shares": d.get("shares"),
                            "preview": not apply})
+    # 🧭 day trace — the funnel and every ticker's path, for the Brain panel's "How it decided" view
+    if apply:
+        try:
+            _write_day_trace(res, placed, skipped, fills)
+        except Exception:
+            pass
     # ❓ answer the brain's own open questions (paper fill = recorded fill, SEC report dates) — user 2026-11-01
     autoans = None
     if apply:

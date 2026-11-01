@@ -4409,6 +4409,30 @@ def api_brain_overview():
     return out
 
 
+@app.get("/api/brain/day-trace")
+def api_brain_day_trace(rebuild: bool = False):
+    """🧭 The last paper-loop run as a funnel + one row per fired ticker (stage reached, why it stopped) — written by
+    auto_take(apply) at 17:30. rebuild=true re-runs the decision pass now as a PREVIEW (no orders) and rewrites the file."""
+    import json as _json
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reports", "brain_daily", "day_trace.json")
+    try:
+        if rebuild:
+            from brain.live import run_universe, _write_day_trace
+            res = run_universe()
+            _write_day_trace(res, [], [], {"filled": [], "expired": []})
+            with open(p) as f:
+                d = _json.load(f)
+            d["preview"] = True
+            with open(p, "w") as f:
+                _json.dump(d, f, ensure_ascii=False, default=str)
+        with open(p) as f:
+            return _json.load(f)
+    except FileNotFoundError:
+        return {"error": "no day trace yet — written by the 17:30 paper loop (or ?rebuild=true)"}
+    except Exception as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/brain/rebuild-report")
 def api_brain_rebuild_report():
     """Re-run brain/daily_report.py (read-only report builder) so the overview reflects the books right now."""
