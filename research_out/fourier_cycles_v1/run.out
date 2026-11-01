@@ -1,0 +1,17 @@
+[   39s] frame 32689523 tickers 21269
+[   45s] phase 200
+[   51s] phase 40
+[   58s] phase 55
+[   65s] phase 70
+[   72s] phase 13
+[   79s] phase 18
+[   86s] phase 23
+[  103s] controls done
+[  105s] T0 STRONG_UP {'n_MINE': 23406, 'd_MINE': -0.349, 'placebo_mean': -0.046, 'placebo_p95': 0.19, 'raw_A2_MINE': -0.367, 'fails': True}
+[  108s] T0 SYNC_UP {'n_MINE': 50745, 'd_MINE': -0.042, 'placebo_mean': 0.233, 'placebo_p95': 0.361, 'raw_A2_MINE': -0.049, 'fails': True}
+[  113s] H1_STRONG_UP NOT JUDGED (T0 STOP) M/V/H -0.349 -0.796 -0.538 MV -0.589 bb -1.069 yrs 5/18 plateau 0/9 n 50408
+[  116s] H2_SYNC_UP NOT JUDGED (T0 STOP) M/V/H -0.042 -0.492 -0.12 MV -0.284 bb -0.547 yrs 6/18 plateau 0/9 n 109912
+[  117s] H4_SYNC_UP_in_RS NOT JUDGED (T0 STOP) M/V/H 0.248 -1.01 1.157 MV -0.146 bb -0.881 yrs 8/18 plateau 0/9 n 12803
+[  120s] H5_STRONG_DOWN_avoid NOT JUDGED (T0 STOP) M/V/H 0.238 0.363 0.374 MV 0.309 bb 0.525 yrs 3/18 plateau 0/9 n 130638
+[  123s] slutsky {'tickers': 300, 'real': {'SYNC_UP_per_1000': 13.499, 'STRONG_UP_per_1000': 7.817, 'median_C2_trough_spacing': 13.5, 'C2_autocorr_lag27': 0.623, 'C2_autocorr_lag55': 0.41}, 'synthetic': {'SYNC_UP_per_1000': 11.953, 'STRONG_UP_per_1000': 7.278, 'median_C2_trough_spacing': 17.5, 'C2_autocorr_lag27': 0.623, 'C2_autocorr_lag55': 0.392}}
+[  123s] written RESULT.json
