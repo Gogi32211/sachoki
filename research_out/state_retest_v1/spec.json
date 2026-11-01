@@ -1,0 +1,4 @@
+{"name": "STATE_RETEST_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Do any of 132 old signals (76 edge_hist_v1 + 31 edge_hist_v2 setups + 25 TZ codes) pay — or fail — inside a SPY market state (trend x vol, t-1) out of sample, beyond a circular-shift placebo?",
+ "tests": {"T0_state_conditioning_vs_placebo": "", "MAIN_up_to_20_pos_20_neg_cells_on_VERIFY": "", "k": 41},
+ "thresholds": {"T0_select_abs_d": 0.5, "T0_min_events": 100, "placebo_shifts": 500, "main_select_abs_mean": 0.5, "main_min_events": 200, "main_min_days": 100, "main_min_tickers": 50, "alpha": "0.05/40", "supported_mean": 0.5, "weak_mean": 0.3, "quarter_share_min": 0.6, "max_quarter_share": 0.25}}
