@@ -1,0 +1,6 @@
+{"name": "STRENGTH_BOOK_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Do RS, E1 (20-session earnings-reaction window) and crest sync (5-session) add up beyond the best single flag, 2013-2026?",
+ "tests": {"T0_add_over_RS": "", "H1_additivity": "", "H2_ladder": "", "H3_E1_x_RS": "", "k": 3},
+ "thresholds": {"T0_min_add": 0.15, "alpha": "0.05/3", "supported": 0.5, "weak": 0.3, "years_min": "8/11", "max_year_share": 0.25,
+                "min_days": 200, "min_tickers": 100, "E1_AR_cut": 2.9523, "E1_window": 20, "CR_window": 5},
+ "forward": {"CREST_FWD_V1": {"spec": "SPEC_FWD.md", "read": "2027-04-01", "k": 2}}}
