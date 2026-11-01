@@ -4386,11 +4386,18 @@ def api_brain_overview():
     out["routine_notes_at"] = rd("notes_today", [])[1]
     _keep = ("setup", "title", "tier", "status", "status_code", "reason", "ref_mean", "post_mean", "post_lo", "post_hi", "post_days", "built")
     out["drift"] = [{k: r.get(k) for k in _keep} for r in (out["drift"] or []) if isinstance(r, dict)]
+    out["answer_quality"], out["answer_quality_at"] = rd("answer_quality", {})
+    # read requests.json directly (no sync — sync() rebuilds the gap scan, ~5 s); newest answers with their evidence
     try:
-        from brain.requests import list_requests
-        out["open_questions"] = len(list_requests("open"))
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "brain", "requests.json")) as f:
+            _rq = _json.load(f)
+        out["open_questions"] = sum(1 for r in _rq if r.get("status") == "open")
+        out["answers"] = sorted([{k: r.get(k) for k in ("id", "kind", "ticker", "answer", "answered_by", "answered_at", "confidence",
+                                                       "resolver", "valid_until", "sources")}
+                                 for r in _rq if r.get("status") == "answered"], key=lambda r: r.get("answered_at") or "", reverse=True)[:12]
+        out["open_list"] = [{k: r.get(k) for k in ("id", "kind", "ticker", "question")} for r in _rq if r.get("status") == "open"]
     except Exception:
-        out["open_questions"] = None
+        out["open_questions"], out["answers"], out["open_list"] = None, [], []
     out["schedule"] = [
         {"at": "03:00", "what": "nightly data update (bars, stores, signals)"},
         {"at": "11:00", "what": "brain learn — calibrate + revalidate"},

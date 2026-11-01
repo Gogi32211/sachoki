@@ -22,20 +22,19 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
      between 17:30 and 23:59 Tbilisi on a US trading day (they act at the open price of the paper book).
    - anything outside the Brain (data pipeline, stores, UI): do NOT fix — describe it in the notes with the exact
      error, so the user can ask for it.
-2¼. **❓ Answer every open question yourself (user 2026-11-01: "the routine answers all open questions itself")**:
-   `cd backend && .venv/bin/python -m brain.requests_auto apply` answers fill_price (paper fill = the recorded fill)
-   and catalyst (SEC report dates; the next date is a cadence ESTIMATE) automatically — the 17:30 loop and
-   `fullbook apply` also run it. For every id it lists under `left`, find the answer in the Brain's own data
-   (book files, dossier, logs) and record it with
-   `from brain import requests; requests.answer("<id>", "<answer>", by="routine")`. Never invent a fact — "unknown,
-   treated as none" is a valid answer. Goal: 0 open questions at the end of every run; never ask the user.
+2¼. **❓ Answer every open question yourself (user 2026-11-01)** — skill `brain-question-resolver`, playbook
+   `backend/brain/RESOLVER.md`: `cd backend && .venv/bin/python -m brain.requests_auto apply` (code resolvers with
+   confidence + sources + scored predictions, brain/answers.py), answer every id under `left` by hand with evidence,
+   then `.venv/bin/python -m brain.answers score`. Goal: 0 open questions; never ask the user.
 2½. **📗 Brain-FULL (second paper book, user 2026-10-24)** — only on a US trading day, after the 17:30 paper loop:
    - `cd backend && .venv/bin/python -m brain.fullbook candidates` → `reports/brain_daily/full_candidates.json`: today's
      eligible candidates exactly as the rule book saw them (`strict_allocated` marks the ones STRICT queued), each with
      a dossier — classified news events + headlines, insider buys (180 d), Company Intel links, sector, the Brain's
      state (⚖️ ev_n, ⚖️W, ↺, days since report, RS, MTF echo).
    - Decide every candidate yourself and write `reports/brain_daily/full_decisions_today.json`: a JSON array of
-     `{"ticker", "action": "take"|"skip", "size": 0.5-1.5, "reason": "<one sentence, English>", "flags": [...]}`.
+     `{"ticker", "action": "take"|"skip", "size": 0.5-1.5, "reason": "<one sentence, English>", "flags": [...]}`
+     — `flags` from the fixed vocabulary in RESOLVER.md §3 (the decision audit groups by them); read 🎯 Answers →
+     FULL decisions in reports/brain_daily/answer_quality.json first.
      Use everything in the dossier AND the validated gates; you may take a candidate STRICT did not allocate and skip
      one it did. Write the real reason (the reasons are what gets audited later). No ticker outside the candidate list.
      Reading the dossier: the news `events` labels are keyword tags on headlines and fire on almost every ticker —

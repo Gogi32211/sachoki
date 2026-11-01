@@ -8,8 +8,10 @@ Isolated: reads gaps + writes ONLY brain/requests.json (+ book.json when applyin
 Idempotent: sync() never duplicates an open request with the same id.
 """
 from __future__ import annotations
+import fcntl
 import json
 import os
+from contextlib import contextmanager
 from datetime import datetime
 
 from . import introspect, journal
@@ -26,9 +28,24 @@ def _load() -> list:
 
 
 def _save(items: list) -> None:
-    with open(_PATH, "w") as f:
+    """atomic write (tmp + replace) — a reader never sees a half-written file."""
+    tmp = _PATH + ".tmp"
+    with open(tmp, "w") as f:
         json.dump(items, f, indent=2, ensure_ascii=False)
         f.write("\n")
+    os.replace(tmp, _PATH)
+
+
+@contextmanager
+def _locked():
+    """one writer at a time across processes (2026-11-01: the server's sync() on every read and the routine's
+    answer() both load-modify-save requests.json; the later save silently overwrote the other's answers)."""
+    with open(_PATH + ".lock", "w") as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lf, fcntl.LOCK_UN)
 
 
 def _now() -> str:
@@ -38,10 +55,17 @@ def _now() -> str:
 def sync() -> list:
     """Regenerate open requests from the brain's current gaps. Keeps answered ones; adds new gaps;
     drops open requests whose gap has disappeared (stale)."""
+    gl = introspect.gaps()                               # outside the lock (slow: reads books, registry, DBs)
+    with _locked():
+        return _sync_locked(gl)
+
+
+def _sync_locked(gl: list) -> list:
     items = _load()
+    before = json.dumps(items, sort_keys=True)
     by_id = {r["id"]: r for r in items}
     live_gap_ids = set()
-    for g in introspect.gaps():
+    for g in gl:
         ask = g.get("ask")
         if not ask:
             continue
@@ -60,7 +84,8 @@ def sync() -> list:
                           "status": "open", "answer": None})
     # drop OPEN requests whose gap no longer exists (keep answered ones as history)
     items = [r for r in items if r.get("status") == "answered" or r["id"] in live_gap_ids]
-    _save(items)
+    if json.dumps(items, sort_keys=True) != before:
+        _save(items)
     return items
 
 
@@ -83,11 +108,12 @@ def raise_for_position(pos: dict) -> list:
          "title": f"{tk}: earnings / catalyst?",
          "question": f"Does {tk} have earnings or a known catalyst{tgt}?"},
     ]
-    items = [r for r in _load() if r["id"] not in {n["id"] for n in new}]  # drop stale same-id
-    for n in new:
-        n.update({"created": _now(), "status": "open", "answer": None})
-        items.append(n)
-    _save(items)
+    with _locked():
+        items = [r for r in _load() if r["id"] not in {n["id"] for n in new}]  # drop stale same-id
+        for n in new:
+            n.update({"created": _now(), "status": "open", "answer": None})
+            items.append(n)
+        _save(items)
     return new
 
 
@@ -99,20 +125,27 @@ def list_requests(status: str | None = None) -> list:
     return sorted(items, key=lambda r: (r.get("status") != "open", r.get("created", "")))
 
 
-def answer(rid: str, value: str, by: str = "user") -> dict:
+def answer(rid: str, value: str, by: str = "user", meta: dict | None = None) -> dict:
     """Record an answer and APPLY it where the brain can act on it. `by` marks who answered
-    ('user' or 'opus-5' — the 2026-08-03 delegation of open questions to the Opus decider)."""
-    items = _load()
-    r = next((x for x in items if x["id"] == rid), None)
-    if r is None:
-        return {"error": f"request {rid} not found"}
-    r["answer"] = value
-    r["status"] = "answered"
-    r["answered_by"] = by
-    r["answered_at"] = _now()
-    applied = _apply(r, value)
-    r["applied"] = applied
-    _save(items)
+    ('user', 'opus-5', 'routine'). `meta` (brain/answers.py, 2026-11-01) carries the evidence: confidence
+    (confirmed / estimate / unknown), sources, resolver, valid_until, predicted (machine-checkable value)."""
+    with _locked():
+        items = _load()
+        r = next((x for x in items if x["id"] == rid), None)
+        if r is None:
+            return {"error": f"request {rid} not found"}
+        r["answer"] = value
+        r["status"] = "answered"
+        r["answered_by"] = by
+        r["answered_at"] = _now()
+        for k in ("confidence", "sources", "resolver", "valid_until", "predicted"):
+            if meta and k in meta:
+                r[k] = meta[k]
+            elif meta is not None:
+                r.pop(k, None)
+        applied = _apply(r, value)
+        r["applied"] = applied
+        _save(items)
     # remember the exchange in the brain's learning memory
     try:
         from .learn import _log_append

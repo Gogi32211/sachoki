@@ -6,6 +6,8 @@ computes — from its REAL current state — where it is strong and where it has
 Nothing here mutates state — it only reads registry / journal / edge_replay / regime and reports.
 """
 from __future__ import annotations
+import os
+
 from . import registry, journal
 
 
@@ -49,6 +51,13 @@ _AGENTS = {
 
 
 def _llm_on() -> bool:
+    # same env as the server (main.py loads backend/.env) — a CLI run (routine, requests_auto) must not see a
+    # different brain: without this the CLI raised an "LLM off" gap the server did not have (2026-11-01)
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"), override=False)
+    except Exception:
+        pass
     try:
         from claude_client import _client
         return _client() is not None

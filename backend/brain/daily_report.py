@@ -322,6 +322,12 @@ def main() -> None:
         with open(tmp, "w") as f:
             json.dump(rows, f, ensure_ascii=False, default=str)
         os.replace(tmp, os.path.join(OUT, name + ".json"))
+    # 🎯 answer quality (brain/answers.py, 2026-11-01): score the answer ledger + the FULL decision audit
+    try:
+        from brain.answers import score as _ans_score
+        _ans_score()
+    except Exception as e:
+        print(f"answer score failed: {e}"[:200])
     print(json.dumps({"status": status, "equity": equity, "health": health, "decisions": len(dec), "notes": len(notes)}, ensure_ascii=False))
 
 

@@ -100,6 +100,76 @@ const ACT = {
   skipped: 'bg-slate-700 text-slate-300', expired: 'bg-slate-800 text-slate-400', none: 'bg-slate-800 text-slate-500',
 }
 
+
+const CONF = {
+  confirmed: { cls: 'bg-emerald-900 text-emerald-200', label: '✅ confirmed' },
+  estimate: { cls: 'bg-amber-900/80 text-amber-200', label: '🟡 estimate' },
+  unknown: { cls: 'bg-slate-700 text-slate-300', label: '⚪ unknown' },
+}
+
+// 🎯 the answer system (brain/answers.py): every answer has a confidence + sources; checkable ones are scored later
+function Answers({ ov }) {
+  const q = ov?.answer_quality || {}
+  const a = q.answers || {}
+  const bt = q.catalyst_backtest || {}
+  const live = q.catalyst_live || {}
+  const fd = q.full_decisions || {}
+  const h5 = fd.horizons?.['5d'], h20 = fd.horizons?.['20d']
+  const fmt = c => (c && c.n ? `${c.mean_pct >= 0 ? '+' : ''}${c.mean_pct}% (n ${c.n}, ${c.days} d)` : '—')
+  const Hrow = ({ name, h }) => h ? (
+    <div className="text-[11px] text-slate-400">
+      <b className="text-slate-300">{name}</b> matured {h.matured} · pending {h.pending} ·
+      take {fmt(h.take)} · skip {fmt(h.skip)}
+      {h.take_minus_skip_pp != null && <> · <b className={h.take_minus_skip_pp >= 0 ? 'text-emerald-300' : 'text-red-300'}>take − skip {h.take_minus_skip_pp >= 0 ? '+' : ''}{h.take_minus_skip_pp} pp</b></>}
+      {h.full_took_strict_did_not?.n > 0 && <> · FULL-only takes {fmt(h.full_took_strict_did_not)}</>}
+      {h.full_skipped_strict_took?.n > 0 && <> · skipped STRICT's {fmt(h.full_skipped_strict_took)}</>}
+    </div>
+  ) : null
+  return (
+    <div className="rounded border border-slate-800 bg-slate-900/40 px-3 py-2">
+      <div className="flex items-center gap-3 flex-wrap mb-1">
+        <span className="text-[11px] font-semibold text-slate-300">🎯 Answers — how accurate the Brain's own answers are</span>
+        <span className="text-[11px] text-slate-400">{a.total ?? 0} answered · ✅ {a.by_confidence?.confirmed ?? 0} · 🟡 {a.by_confidence?.estimate ?? 0} · ⚪ {a.by_confidence?.unknown ?? 0}{a.untagged_legacy ? ` · ${a.untagged_legacy} legacy (no evidence)` : ''} · open {ov?.open_questions ?? '—'}</span>
+        <span className="text-[10px] text-slate-500">scored {q.built || '—'}</span>
+      </div>
+      <div className="grid md:grid-cols-2 gap-x-4 gap-y-1">
+        <div>
+          <div className="text-[11px] text-slate-300 font-semibold">📅 Next-report date</div>
+          {bt.sec_yoy364 && <div className="text-[11px] text-slate-400">backtest {bt.since}+: <b className="text-slate-200">same quarter last year + 364 d</b> — median error {bt.sec_yoy364.median_err_d} d, <b className="text-emerald-300">{bt.sec_yoy364.within_7d_pct}% within 7 d</b> (n {bt.sec_yoy364.n?.toLocaleString()}); fallback +91 d: {bt.sec_cadence91?.within_7d_pct}%</div>}
+          <div className="text-[11px] text-slate-400">live ledger: {live.predictions ?? 0} predictions · scored {live.scored ?? 0} · pending {live.pending ?? 0}{live.missed ? ` · missed ${live.missed}` : ''}
+            {Object.entries(live.by_resolver || {}).map(([k, v]) => <span key={k}> · {k}: median {v.median_err_d} d, {v.within_7d_pct}% ≤7 d (n {v.n})</span>)}</div>
+        </div>
+        <div>
+          <div className="text-[11px] text-slate-300 font-semibold">📗 FULL take / skip — what happened next</div>
+          {fd.error ? <div className="text-[11px] text-red-300">{fd.error}</div> : <>
+            <div className="text-[11px] text-slate-500">{fd.decisions ?? 0} decisions on {fd.days ?? 0} days · return from next open, raw %</div>
+            <Hrow name="5 d" h={h5} /><Hrow name="20 d" h={h20} />
+            {(fd.days ?? 0) < 20 && <div className="text-[10px] text-slate-500">&lt; 20 decision-days = anecdote, not a verdict</div>}
+          </>}
+        </div>
+      </div>
+      {(ov?.answers || []).length > 0 && (
+        <details className="mt-1">
+          <summary className="cursor-pointer text-[11px] text-slate-400">latest answers ({ov.answers.length}) — with their evidence</summary>
+          <div className="mt-1 space-y-1">
+            {ov.answers.map(r => (
+              <div key={r.id} className="text-[11px] leading-snug" title={(r.sources || []).map(x => `${x.name}: ${x.ref}`).join('\n')}>
+                <span className={`px-1 rounded mr-1 ${(CONF[r.confidence] || { cls: 'bg-slate-800 text-slate-500' }).cls}`}>{(CONF[r.confidence] || { label: 'legacy' }).label}</span>
+                <b className="text-sky-300 mr-1">{r.ticker || r.kind}</b>
+                <span className="text-slate-500 mr-1">{r.kind}{r.resolver ? ` · ${r.resolver}` : ''} · {r.answered_by} {r.answered_at?.slice(5)}</span>
+                <span className="text-slate-300">{r.answer}</span>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+      {(ov?.open_list || []).length > 0 && (
+        <div className="mt-1 text-[11px] text-amber-300">open: {ov.open_list.map(r => `${r.ticker || ''} ${r.kind}`).join(' · ')}</div>
+      )}
+    </div>
+  )
+}
+
 export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, onAutoAnswer, answering }) {
   const s = (ov?.summary || [])[0]
   // system health = every check except setup drift (a setup weakening is a market read, not a broken Brain — user 2026-11-01)
@@ -222,6 +292,8 @@ export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, 
           </div>
         </div>
       )}
+
+      <Answers ov={ov} />
 
       {/* 5 — every open position, both books */}
       {pos.length > 0 && (
