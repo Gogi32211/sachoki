@@ -1,0 +1,9 @@
+[   58s] CR done 285657
+[   67s] E1 reaction days 9832 mapped HIGH events 111740 E1 window bars 196488
+[   87s] controls done; U 8980867 RS 3915019 E1 144830 CR 516668
+[   87s] T0 {'add_E1_over_RS_MINE': 1.015, 'add_CR_over_RS_MINE': 0.068, 'STOP': False, 'n': [48291, 191845]}
+[   99s] ladder {'MINE': [-0.283, 0.259, 0.514, 1.443], 'VERIFY': [-0.36, 0.472, 0.323, 1.864], 'HOLDOUT': [-0.385, 0.587, 0.37, -0.735]}
+[  108s] H1_additivity WEAK MV 1.389 M/V/H 0.408 2.546 0.591 bb 0.338 yrs 7/11 n [10692, 20999]
+[  108s] H2_ladder WEAK MV 1.249 M/V/H 1.184 1.392 -1.322 bb 0.386 yrs 9/11 n [10692, 2822490]
+[  108s] H3_E1_x_RS WEAK MV 0.899 M/V/H 0.168 1.658 1.476 bb 0.154 yrs 7/11 n [81258, 21452]
+[  108s] written RESULT.json
