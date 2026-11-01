@@ -53,6 +53,7 @@ const ZoneEdgePanel         = lazy(() => import('./components/ZoneEdgePanel'))
 const CompanyIntelPanel     = lazy(() => import('./components/CompanyIntelPanel'))
 const PumpLogPanel          = lazy(() => import('./components/PumpLogPanel'))
 const EdgeBoardPanel        = lazy(() => import('./components/EdgeBoardPanel'))
+const GlobalMarketsPanel    = lazy(() => import('./components/GlobalMarketsPanel'))
 
 // ── localStorage helpers ──────────────────────────────────────────────────────
 const LS = {
@@ -114,6 +115,7 @@ const TAB_GROUPS = [
     label: 'Market',
     tabs: [
       { id: 'sectors', label: '🌐 Sectors' },
+      { id: 'globalmkts', label: '🌍 FX·Metals·Crypto' },
       { id: 'pulse',   label: '📡 Industry Pulse' },
       { id: 'hvzones', label: '🎯 HV-Zones' },
       { id: 'gannzones', label: '📐 Gann Zones' },
@@ -368,6 +370,7 @@ export default function App() {
           {activeTab === 'day1h'          && <SuperchartPanel key="sc1h" initialTicker={selected} initialTf="1d" with1H onTickerChange={(t, f) => { setScTicker(t); setScTf(f) }} />}
           {activeTab === 'brain'          && <BrainPanel onSelectTicker={handleSelect} onOpenChart={handleOpenChart} />}
           {activeTab === 'sectors'        && <SectorAnalysisPanel onSelectTicker={handleSelect} />}
+          {activeTab === 'globalmkts'     && <GlobalMarketsPanel onOpenChart={handleOpenChart} />}
           {activeTab === 'analyze'        && <TickerAnalysisPanel onAddToWatchlist={handleAddTicker} onChartChange={setAnalyzeChart} />}
           {activeTab === 'replay'         && <ReplayPanel />}
           {activeTab === 'tzwlnbb'        && <TZWLNBBPanel />}

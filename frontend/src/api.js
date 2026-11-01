@@ -336,6 +336,7 @@ export const api = {
 
   // Sector Analysis
   sectorOverview: ()               => get('/api/sectors/overview'),
+  globalMarkets:  ()               => get('/api/global-markets'),   // 🌍 FX · metals · crypto
   sectorDetail:   (etf)            => get(`/api/sectors/${etf}`),
   sectorRRG:      (trail = 12)     => get(`/api/sectors/rrg?trail=${trail}`),
   sectorHeatmap:  (metric = 'return_1d') => get(`/api/sectors/heatmap?metric=${metric}`),

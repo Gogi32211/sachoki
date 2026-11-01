@@ -52,3 +52,6 @@ backend/.test_look_*
 
 # Brain Daily dashboard data (written by backend/brain/daily_report.py, uploaded to the artifact)
 reports/brain_daily/
+
+# 🌍 global markets grouped-daily cache (regenerable from Massive)
+backend/cache/global_grouped/

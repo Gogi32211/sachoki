@@ -129,6 +129,12 @@ def fetch_ohlcv(
         (the default — set ALLOW_YFINANCE_FALLBACK=1 to opt back in).
     """
     ticker = ticker.upper().strip()
+    # 🌍 bare FX / metal / crypto pair typed without its Massive prefix: XAUUSD → C:XAUUSD, BTCUSD → X:BTCUSD
+    try:
+        from global_markets_api import alias as _gm_alias
+        ticker = _gm_alias(ticker)
+    except Exception:
+        pass
 
     # ^-prefixed index symbols (^VIX, ^GSPC, …) are NOT on the Massive plan and
     # yfinance's .history() returns empty for them. The old behaviour raised, and

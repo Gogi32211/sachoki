@@ -368,6 +368,12 @@ try:
 except Exception as _e:                                              # noqa: BLE001
     print(f"studio describe surface unavailable: {_e}", flush=True)
 try:
+    # 🌍 FX pairs, metals (XAUUSD…) and crypto — grouped-daily table, display only
+    from global_markets_api import build_router as _global_router
+    app.include_router(_global_router())
+except Exception as _e:                                              # noqa: BLE001
+    print(f"global markets surface unavailable: {_e}", flush=True)
+try:
     # 🗺 landscape overlay — volume-at-price mode and the void, per ticker, computed on the fly
     from landscape_api import build_router as _landscape_router
     app.include_router(_landscape_router())
