@@ -1,0 +1,12 @@
+{"name": "SEQ_ENS_HIST_V1", "sealed": "2026-11-02", "protocol": "Protocol v2.1 (Book21, stitched 2003-26 frame, trail_v2, A2 = excess vs date x price band x ATR-quintile opportunity set); SPEC.md",
+ "question": "Do the Superchart SEQ chip (seq_ctx, up vs down arrow) and ENS chip (seq_ens, up vs down) - frozen backend/buyseq_context.json (as_of 2026-07-20, cells from 2024-26) - separate future Book outcomes out of sample on 2004-2021?",
+ "table": "backend/buyseq_context.json frozen as committed; lookup/lookup_ensemble semantics reproduced vectorised, parity >= 99.9 % vs buyseq_context.lookup / lookup_ensemble on a 5,000-bar sample or the run aborts",
+ "active_signals": "anyb on every bar + lh on red-L34 bars (l_sig == L34 and close < open); rev/brk/h4/h1/ea/fly/flyf/score/turn cannot be rebuilt on 2004-21 and are omitted (stated limitation)",
+ "tokens": "studio_analytics_hist.duckdb (joined by series, d <= 2021-12-31) + studio_analytics.duckdb (joined by sym, d >= 2022-01-01); the 2-4 bar sequence ENDS ON the bar; every bar in the sequence must have a token row",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT_descriptive_in_sample": ["2022-01-03", "2026-10-28"]},
+ "tests": {"H1_SEQ": "A2(SEQ up-arrow bars, kind != tail) minus A2(SEQ down-arrow bars, kind != tail), side +",
+           "H2_ENS": "A2(ENS dir up) minus A2(ENS dir down), side +", "k": 2, "alpha": "0.05/2 one-sided"},
+ "first_test": "MINE delta < +0.25 for a hypothesis -> STOP for that hypothesis (still reported descriptively)",
+ "bar": "SUPPORTED = MINE+VERIFY pooled delta >= +0.5 pp AND stationary block bound (mean block 20 d) > 0 AND MINE > 0 AND VERIFY > 0 AND >= 12/18 years positive AND max year share <= 0.25 AND >= 200 days AND >= 100 tickers; WEAK = delta >= +0.3 and day-cluster bound > 0; else NULL",
+ "descriptive": ["each arm vs all bars", "the chip's own metric: fwd-20 close up-rate, up vs down arrow", "ENS unanimous (>=3 layers, 0 against)", "bright SEQ up >= 60", "tail chips", "price bands", "winner layer", "HOLDOUT 2022-26 (in-sample era for the table)"],
+ "seed": 20261124}
