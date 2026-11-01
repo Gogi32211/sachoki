@@ -634,6 +634,33 @@ const ROWS = [
     chipCls: (s) => (s === 'E1' ? 'bg-emerald-600 text-emerald-50 font-bold' : 'bg-slate-800 text-slate-400'),
   },
   {
+    // ── the Studio pattern-builder's remaining bar-code lines (user 2026-11-01: "superchartze es monacemebi tableshi
+    // ar gvaqvs?") — suffix, gap/range and line5 were searchable in Studio's exact-bar slots but never printed per bar.
+    // Same fields Studio matches on: composite_full_suffix (studio DB), bar_gap_range and bar_line5 (/api/bar_signals).
+    // Display only — the codes are candle descriptors, not measured signals.
+    key: 'sfx',
+    label: 'SFX',
+    getSigs: (b) => { const v = b.composite_full_suffix || b.full_suffix; return v ? [String(v)] : [] },
+    sigTitle: (s) => `suffix ${s} — the bar's full suffix code (Studio "suffix" slot)`,
+    chipCls: () => 'bg-slate-800/80 text-slate-300',
+  },
+  {
+    key: 'gaprng',
+    label: 'G/R',
+    getSigs: (b) => (b.bar_gap_range ? [String(b.bar_gap_range)] : []),
+    sigTitle: (s) => `gap/range ${s} — Studio "gap/rng" slot (bar_gap_range: gap class G1-G3 from the previous close, `
+      + `then the range class). The ⚛ row's gG3 is the corrected large-gap class.`,
+    chipCls: (s) => /^G3/.test(s) ? 'bg-amber-900/70 text-amber-200' : /^G[12]/.test(s) ? 'bg-slate-700 text-slate-200'
+      : 'bg-slate-800/80 text-slate-400',
+  },
+  {
+    key: 'line5',
+    label: 'L5',
+    getSigs: (b) => (b.bar_line5 ? [String(b.bar_line5)] : []),
+    sigTitle: (s) => `line5 ${s} — the TZ script's 5th label line (Studio "l5" slot, bar_line5)`,
+    chipCls: () => 'bg-slate-800/80 text-slate-300',
+  },
+  {
     // ── ▭ body + wick shape, straight from bar_body_wick ──────────────────────
     // The TZ script's third label line, which the table has never shown. Already
     // served by /api/bar_signals — no engine, no column, no backfill: the data was
@@ -2275,6 +2302,8 @@ export default function SuperchartPanel({
             // which is the failure mode nobody sees.
             const ps = {}
             for (const key in r) if (key.startsWith('phys_')) ps[key] = r[key]
+            if (r.composite_full_suffix != null) ps.composite_full_suffix = r.composite_full_suffix
+            if (r.full_suffix != null) ps.full_suffix = r.full_suffix
             ph[k] = ps
           }
           setV2Map(m); setPhysMap(ph)
@@ -2433,6 +2462,8 @@ export default function SuperchartPanel({
           if (r?.date == null) continue
           const ps = {}
           for (const key in r) if (key.startsWith('phys_')) ps[key] = r[key]
+          if (r.composite_full_suffix != null) ps.composite_full_suffix = r.composite_full_suffix
+          if (r.full_suffix != null) ps.full_suffix = r.full_suffix
           ph[String(r.date).slice(0, 10)] = ps
         }
       } else {
@@ -2565,12 +2596,12 @@ export default function SuperchartPanel({
       'wyc_phase','wyc_spring','wyc_sos','wyc_in_tr','wyc_sow',
       'prebreak_score','prebreak_prime','prebreak_ready','prebreak_watch',
       'pb_lvbo','pb_wvf_confirm','pb_stop_cause','pb_macro_penalty',
-      'swing_type',
+      'swing_type','SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
       'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP', 'CONF20', 'CONF20_TAIL', 'CONF20_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
-      'L_SIG','L34_GRADE','BAR_BODY_WICK','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
+      'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
       // ── ATR time-to-target forecast (2026-07-26): per-bar historical forecast for review
       ...FORECAST_CSV_HEADERS,
@@ -2846,6 +2877,8 @@ export default function SuperchartPanel({
       b.pb_stop_cause ? 1 : 0,
       b.pb_macro_penalty ? 1 : 0,
       b.swing_type ?? '',
+      // swing chip on the bar it became known (pivot + 3) incl. LL·sHL / HH·sLH; pivot date + price + protected level
+      (b.swing_conf ?? []).map(r => `${r.chip}@${r.piv_date}:${r.price}${r.ref_date ? `>${r.ref_date}:${r.ref_price}` : ''}`).join(' '),
       // ── All scores (must stay in sync with the score headers above)
       b.ultra_score ?? '',
       b.ultra_score_band ?? '',
@@ -2881,6 +2914,9 @@ export default function SuperchartPanel({
       b.l_sig ?? '',
       b.l34_grade ?? '',
       b.bar_body_wick ?? '',
+      b.bar_gap_range ?? '',
+      b.bar_line5 ?? '',
+      _phys[b.date]?.composite_full_suffix ?? _phys[b.date]?.full_suffix ?? '',
       b.buy_score ?? '',
       b.rsi ?? b.RSI ?? '',
       b.cci ?? b.CCI ?? '',
@@ -3536,6 +3572,10 @@ export default function SuperchartPanel({
                   /* ▭ sits directly under L, where it was asked for. Reads bars, not
                      barsPhys — bar_body_wick comes from /api/bar_signals already. */
                   add('bodywick', '▭ body/wick', (ROWS.filter(r => r.key === 'bodywick').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  /* Studio's other exact-bar lines (user 2026-11-01): suffix (studio DB → barsPhys, 1D), gap/range, line5 */
+                  add('sfx', 'SFX suffix', (tf === '1d' && ROWS.filter(r => r.key === 'sfx').map(row => <ChipRow key={row.key} row={row} bars={barsPhys} />)))
+                  add('gaprng', 'G/R gap/range', (ROWS.filter(r => r.key === 'gaprng').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('line5', 'L5 line5', (ROWS.filter(r => r.key === 'line5').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   /* VOL7 directly under ▭, in ⟂ CISD's old place (user 2026-10-09) */
                   add('vol7', 'VOL7', (tf === '1d' && ROWS.filter(r => r.key === 'vol7').map(row => <ChipRow key={row.key} row={row} bars={barsVol7} />)))
                   add('phys', '⚛ physics', (tf === '1d' && ROWS.filter(r => r.key === 'phys').map(row => (
@@ -4011,7 +4051,7 @@ export default function SuperchartPanel({
                      that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                      (2026-09-23) were both added with their own dedicated render line and BOTH
                      were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
-                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
                     add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} />)
                   /* ULTRA row — computed per-bar (independent confluence ranking) */
                   /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */
