@@ -1,0 +1,8 @@
+[   47s] frame + control
+[  106s] monthly cross-section rows 361610 months 202 {'MINE': 94119, 'VERIFY': 142137, 'HOLDOUT': 108593}
+[  122s] T0 {'IC_MINE': 0.0029, 'years_same_sign': '3/6', 'yearly': {'2010': 0.019, '2011': 0.049, '2012': -0.031, '2013': -0.012, '2014': 0.007, '2015': -0.018}, 'STOP': True, 'placebo_p95': 0.0133} IC by window {'MINE': 0.0029, 'VERIFY': 0.0126, 'HOLDOUT': -0.0113}
+[  131s] H1_POOL_FILTER {'MV': 0.235, 'MINE': 0.162, 'VERIFY': 0.311, 'HOLDOUT': None, 'block_bound': -0.155, 'day_bound': 0.097, 'years_pos': '7/12', 'max_year_share': 0.26, 'n': 2938, 'verdict': 'NOT JUDGED (T0 STOP) — NULL', 'pool_rows_with_quality': 933328}
+[  131s] H2_STANDALONE {'MV': 0.366, 'MINE': 0.368, 'VERIFY': 0.364, 'HOLDOUT': -0.156, 'block_bound': 0.043, 'day_bound': 0.089, 'years_pos': '8/12', 'max_year_share': 0.228, 'n': 144, 'verdict': 'NOT JUDGED (T0 STOP) — WEAK', 'bottom_quintile': 0.164}
+[  131s] H3_COMPOSITE_VS_BEST {'best_single': 'Q2', 'MV': -0.207, 'MINE': -0.21, 'VERIFY': -0.203, 'HOLDOUT': -0.093, 'block_bound': -0.431, 'day_bound': -0.42, 'years_pos': '5/12', 'max_year_share': 0.322, 'n': 144, 'verdict': 'NOT JUDGED (T0 STOP) — NULL'}
+[  131s] IC single {'Q1': {'MINE': -0.0066, 'VERIFY': 0.0325, 'HOLDOUT': 0.0006}, 'Q2': {'MINE': 0.0158, 'VERIFY': 0.0559, 'HOLDOUT': 0.0642}, 'Q3': {'MINE': -0.0049, 'VERIFY': -0.011, 'HOLDOUT': -0.0462}, 'Q4': {'MINE': -0.0177, 'VERIFY': -0.0124, 'HOLDOUT': -0.0284}, 'Q5': {'MINE': 0.0158, 'VERIFY': -0.0136, 'HOLDOUT': 0.0047}} sector-demeaned {'MINE': -0.004, 'VERIFY': 0.0116, 'HOLDOUT': 0.0051}
+[  131s] written

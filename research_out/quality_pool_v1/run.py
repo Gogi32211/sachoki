@@ -55,7 +55,10 @@ X["vq"] = VQ[X.i.to_numpy()]
 log("monthly cross-section rows", len(X), "months", X.ds.nunique(), {w: int((X.win == w).sum()) for w in W})
 
 def monthly_ic(df, col):
-    return df.groupby("ds").apply(lambda g: spearmanr(g[col], g.SX).statistic if len(g) > 30 else np.nan).dropna()
+    def one(g):
+        g = g[[col, "SX"]].dropna()                       # run 2: a factor missing for a stock is skipped (run 1 returned NaN)
+        return spearmanr(g[col], g.SX).statistic if len(g) > 30 else np.nan
+    return df.groupby("ds").apply(one).dropna()
 ic = monthly_ic(X[X.win != ""], "QUALITY")
 icm = ic[ic.index < "2016"]; yy = icm.groupby(icm.index.str[:4]).mean()
 same = int((np.sign(yy) == np.sign(icm.mean())).sum())
@@ -93,7 +96,7 @@ res["H2_STANDALONE"] = verdict(top)
 res["H2_STANDALONE"]["by_adv_quintile"] = X[X.qq > 0.8].groupby("vq").SX.mean().round(3).to_dict()
 res["H2_STANDALONE"]["bottom_quintile"] = round(float(X[X.qq <= 0.2].SX.mean()), 3)
 # H3 composite vs the best single Q (chosen on MINE IC)
-best = max(SIGN, key=lambda q: res["IC_single"][q]["MINE"] or -9)
+best = max(SIGN, key=lambda q: res["IC_single"][q]["MINE"] if np.isfinite(res["IC_single"][q]["MINE"]) else -9)
 X["qb"] = X.groupby("ds")["r" + best].rank(pct=True)
 res["H3_COMPOSITE_VS_BEST"] = {"best_single": best, **verdict(top - X[X.qb > 0.8].groupby("ds").SX.mean())}
 # H1 pool filter: pool candidates get the QUALITY of their stock at that month's first session

@@ -1,0 +1,101 @@
+{
+ "spec": "SPEC.md (7761e22)",
+ "rows": 361610,
+ "T0": {
+  "IC_MINE": 0.0029,
+  "years_same_sign": "3/6",
+  "yearly": {
+   "2010": 0.019,
+   "2011": 0.049,
+   "2012": -0.031,
+   "2013": -0.012,
+   "2014": 0.007,
+   "2015": -0.018
+  },
+  "STOP": true,
+  "placebo_p95": 0.0133
+ },
+ "IC_by_window": {
+  "MINE": 0.0029,
+  "VERIFY": 0.0126,
+  "HOLDOUT": -0.0113
+ },
+ "IC_single": {
+  "Q1": {
+   "MINE": NaN,
+   "VERIFY": NaN,
+   "HOLDOUT": NaN
+  },
+  "Q2": {
+   "MINE": NaN,
+   "VERIFY": NaN,
+   "HOLDOUT": NaN
+  },
+  "Q3": {
+   "MINE": NaN,
+   "VERIFY": NaN,
+   "HOLDOUT": NaN
+  },
+  "Q4": {
+   "MINE": NaN,
+   "VERIFY": NaN,
+   "HOLDOUT": NaN
+  },
+  "Q5": {
+   "MINE": 0.0195,
+   "VERIFY": -0.0264,
+   "HOLDOUT": 0.0024
+  }
+ },
+ "H2_STANDALONE": {
+  "MV": 0.366,
+  "MINE": 0.368,
+  "VERIFY": 0.364,
+  "HOLDOUT": -0.156,
+  "block_bound": 0.043,
+  "day_bound": 0.089,
+  "years_pos": "8/12",
+  "max_year_share": 0.228,
+  "n": 144,
+  "verdict": "NOT JUDGED (T0 STOP) \u2014 WEAK",
+  "by_adv_quintile": {
+   "0": 0.045,
+   "1": 0.484,
+   "2": 0.054,
+   "3": 0.186,
+   "4": 0.103
+  },
+  "bottom_quintile": 0.164
+ },
+ "H3_COMPOSITE_VS_BEST": {
+  "best_single": "Q1",
+  "MV": -0.279,
+  "MINE": -0.001,
+  "VERIFY": -0.556,
+  "HOLDOUT": 0.244,
+  "block_bound": -0.919,
+  "day_bound": -0.676,
+  "years_pos": "3/12",
+  "max_year_share": 0.455,
+  "n": 144,
+  "verdict": "NOT JUDGED (T0 STOP) \u2014 NULL"
+ },
+ "H1_POOL_FILTER": {
+  "MV": 0.235,
+  "MINE": 0.162,
+  "VERIFY": 0.311,
+  "HOLDOUT": null,
+  "block_bound": -0.155,
+  "day_bound": 0.097,
+  "years_pos": "7/12",
+  "max_year_share": 0.26,
+  "n": 2938,
+  "verdict": "NOT JUDGED (T0 STOP) \u2014 NULL",
+  "pool_rows_with_quality": 933328
+ },
+ "IC_sector_demeaned": {
+  "MINE": -0.004,
+  "VERIFY": 0.0116,
+  "HOLDOUT": 0.0051
+ }
+}
