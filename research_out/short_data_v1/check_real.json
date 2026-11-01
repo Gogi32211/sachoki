@@ -1,0 +1,28 @@
+{
+ "eligible": 14331216,
+ "secs": 43,
+ "mean_R2_long": 0.702,
+ "mean_RS2_short": -3.5,
+ "sum_long_plus_short": -2.799,
+ "mean_A2": 0.0,
+ "mean_AS2": -0.0,
+ "corr_A2_AS2": -0.493,
+ "htb_share": 0.371,
+ "short_win_pct": 34.0,
+ "short_hard_stop_share": 37.7,
+ "by_era_RS2": {
+  "2004-12": -3.775,
+  "2013-21": -3.462,
+  "2022-26": -3.134
+ },
+ "case_GME_2021-01-12": {
+  "RS2": null,
+  "exit": null,
+  "ok": false
+ },
+ "case_LEH_2008-09-05": {
+  "RS2": 98.5,
+  "exit": "2008-09-16",
+  "ok": true
+ }
+}

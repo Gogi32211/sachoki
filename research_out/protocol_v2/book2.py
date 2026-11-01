@@ -42,6 +42,39 @@ def trail_v2(o, h, l, c, atrp, idx, ends_of, S):
     return out, xb
 
 
+@njit(cache=False)
+def trail_v2_short(o, h, l, c, atrp, idx, ends_of, S):
+    """A1 (2026-11-01): the SHORT mirror of trail_v2. Sell short at open t+1 less S; hard stop 15 % ABOVE the entry; trail =
+    clip(12 × ATR%, 15 %, 60 %) above the lowest low seen BEFORE the current bar; 60-bar time stop at the close. Same
+    ordering rules as the long side (gap through a stop exits at the open; the trough is lowered after the test).
+    Returns the price return of the short (before carry) and the exit bar."""
+    out = np.full(len(idx), np.nan); xb = np.full(len(idx), -1)
+    for k in range(len(idx)):
+        b = idx[k]; jend = ends_of[b]
+        if b + 1 >= jend: continue
+        e = o[b + 1] * (1 - S)
+        if not (e > 0): continue
+        tr = atrp[b] * 12.0
+        if not (tr == tr): continue
+        tr = min(max(tr, 0.15), 0.60); tg = e; hs = e * 1.15; end = min(b + 61, jend); r = np.nan; q = b + 1
+        for q in range(b + 1, end):
+            if q > b + 1 and o[q] >= hs: r = 1 - o[q] * (1 + S) / e; break
+            if h[q] >= hs: r = 1 - hs * (1 + S) / e; break
+            ts = tg * (1 + tr)
+            if q > b + 1 and o[q] >= ts: r = 1 - o[q] * (1 + S) / e; break
+            if h[q] >= ts: r = 1 - ts * (1 + S) / e; break
+            tg = min(tg, l[q])
+        if r != r: r = 1 - c[end - 1] * (1 + S) / e; q = end - 1
+        out[k] = r; xb[k] = q
+    return out, xb
+
+
+# short carry (A1): borrow + the dividends a short pays, per calendar year of holding. Assumptions, not data:
+SHORT_GC = 0.03          # general-collateral borrow fee
+SHORT_HTB = 0.20         # hard-to-borrow proxy: close < $15 or 20-day dollar volume < $10 M
+SHORT_DIV = 0.015        # average dividend yield the short pays (flat — the bars are not dividend-adjusted)
+
+
 class Book2(HBook):
     def __init__(self, seed=20261124, first="2004-01-02", last="2021-09-30", ended_ok=False, **kw):
         super().__init__(seed=seed, first=first, last=last, **kw)
@@ -67,6 +100,27 @@ class Book2(HBook):
         self.A2[el] = self.R2[el] - self.cm2.reindex(pd.MultiIndex.from_arrays([self.D[el], self.band[el], self.aq(el)])).to_numpy()
         # exit date of the 60-bar horizon (for the embargo): the bar 60 after entry, capped at the series end
         self.horizon_end = self.D[np.minimum(np.arange(self.n) + 61, self.ends_of) - 1]
+
+    def short_book(self):
+        """A1: SHORT outcome on every eligible bar. RS2 = short return after costs (S both sides) and carry (borrow + dividend,
+        per calendar day held); AS2 = RS2 − the mean RS2 of the same date × price band × ATR-quintile cell (the matched
+        opportunity set shorted). Sets self.RS2, self.AS2, self.short_exit. Computed on demand (~same cost as the long side)."""
+        if getattr(self, "AS2", None) is not None:
+            return self
+        el = np.flatnonzero(self.ok)
+        r, xb = trail_v2_short(self.o, self.h, self.l, self.c, self.atrp, el.astype(np.int64), self.ends_of, S_)
+        dvol = self.c * self.B.avg_vol_20d.to_numpy(float)
+        htb = (self.c < 15) | (dvol < 10e6)
+        days = (pd.to_datetime(pd.Series(self.D[np.maximum(xb, 0)])) - pd.to_datetime(pd.Series(self.D[el]))).dt.days.to_numpy()
+        carry = (np.where(htb[el], SHORT_HTB, SHORT_GC) + SHORT_DIV) * np.maximum(days, 1) / 365.0
+        self.RS2 = np.full(self.n, np.nan); self.RS2[el] = (r - carry) * 100
+        self.short_exit = np.full(self.n, -1); self.short_exit[el] = xb
+        C = pd.DataFrame({"d": self.D[el], "b": self.band[el], "q": self.aq(el), "r": self.RS2[el]})
+        cm = C.groupby(["d", "b", "q"]).r.mean()
+        self.AS2 = np.full(self.n, np.nan)
+        self.AS2[el] = self.RS2[el] - cm.reindex(pd.MultiIndex.from_arrays([self.D[el], self.band[el], self.aq(el)])).to_numpy()
+        self.short_htb = htb
+        return self
 
     def in_window(self, ix, lo, hi):
         """purged assignment: event date >= lo and its full 60-bar horizon ends <= hi."""
