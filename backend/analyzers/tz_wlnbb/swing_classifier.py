@@ -127,3 +127,68 @@ def classify_swings(
     df["is_pivot_high"]       = is_pivot_high
     df["is_pivot_low"]        = is_pivot_low
     return df
+
+
+def confirmed_swing_chips(df: pd.DataFrame, pivot_right: int = 3) -> list:
+    """Swing chips placed on the bar where they become KNOWN (user 2026-11-01: "signali candes im barze sadac signali
+    realurad movidoda da ara galamazebuli") — a 3-3 pivot is only a pivot once 3 more bars exist, so the chip for the
+    pivot at i is emitted at i + pivot_right. Needs classify_swings' columns (swing_type, swing_ret_from_prev,
+    is_pivot_high/low). Returns, per bar, None or a dict:
+        chip  "HL" | "LL" | "EQL" | "LL·sHL" | "HH" | "LH" | "EQH" | "HH·sLH"
+        piv   index of the pivot bar it describes, price = that pivot's low/high
+        ref   (index, price) of the protected level when the chip carries a structure suffix
+
+    Structure suffix. The plain label compares a pivot with the PREVIOUS pivot of its side, which is often an internal
+    pivot of the same correction (OKLO 2025-07-02: 50.08 < 52.12 of 06-23 → "LL", yet the leg that made the 06-16
+    higher high started at 45.05 on 06-04, still intact). The protected low is the lowest low between the last two
+    pivot highs ending in the most recent HH; while no bar has traded below it, a lower pivot low is an internal LL and
+    a structural higher low → "LL·sHL". Mirror image for highs (an internal HH under the high that made the last LL →
+    "HH·sLH"). Uses only bars up to the confirmation bar. Display only — no edge was measured on any swing label.
+    """
+    n = len(df)
+    out: list = [None] * n
+    if n == 0 or "swing_type" not in df.columns:
+        return out
+    hi = df["high"].to_numpy(float); lo = df["low"].to_numpy(float)
+    st = df["swing_type"].tolist(); ret = df["swing_ret_from_prev"].to_numpy(float)
+    ph = np.flatnonzero(df["is_pivot_high"].to_numpy(bool)); pl = np.flatnonzero(df["is_pivot_low"].to_numpy(bool))
+
+    def protected(i, side):
+        """low side: protected low of the most recent HH pivot high before i; high side: mirror."""
+        piv_same, piv_other = (ph, pl) if side == "low" else (pl, ph)
+        want = "HH" if side == "low" else "LL"
+        cand = [p for p in piv_same if p < i and st[p] == want]
+        if not cand:
+            return None
+        k = cand[-1]
+        before = [p for p in piv_same if p < k]
+        a = before[-1] if before else max(0, k - 60)
+        seg = slice(a, k + 1)
+        if side == "low":
+            j = a + int(np.argmin(lo[seg])); lvl = lo[j]
+            intact = lo[j + 1:i + 1].min() > lvl if i > j else False
+        else:
+            j = a + int(np.argmax(hi[seg])); lvl = hi[j]
+            intact = hi[j + 1:i + 1].max() < lvl if i > j else False
+        return (j, float(lvl)) if intact else None
+
+    for side, piv in (("low", pl), ("high", ph)):
+        for i in piv:
+            c = i + pivot_right
+            s = st[i] if side == "low" or st[i] not in ("HL", "LL") else ""
+            if c >= n or s not in (("HL", "LL") if side == "low" else ("HH", "LH")):
+                continue
+            chip, ref = s, None
+            if s in ("LL", "LH") and ret[i] == 0.0:
+                chip = "EQL" if s == "LL" else "EQH"
+            elif s == "LL" or s == "HH":
+                ref = protected(i, side)
+                if ref is not None:
+                    chip = "LL·sHL" if s == "LL" else "HH·sLH"
+            rec = {"chip": chip, "piv": int(i), "price": float(lo[i] if side == "low" else hi[i]),
+                   "ref": [int(ref[0]), ref[1]] if ref else None}
+            if out[c] is None:
+                out[c] = [rec]
+            else:
+                out[c].append(rec)
+    return out

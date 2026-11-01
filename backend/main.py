@@ -5034,6 +5034,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     _pb_macro_pen_arr    = _wy523_arr("pb_macro_penalty", False)
     _swing_type_arr      = _wy523_arr("swing_type", "")
     _swing_prev_arr      = _wy523_arr("swing_ret_from_prev", None)
+    # swing chips on the CONFIRMATION bar (pivot + 3), with the LL·sHL / HH·sLH structure suffix (user 2026-11-01)
+    try:
+        from analyzers.tz_wlnbb.swing_classifier import confirmed_swing_chips as _sw_conf_fn
+        _swing_conf_arr = _sw_conf_fn(_wy523_df) if _wy523_df is not None else [None] * len(df)
+    except Exception as _e:
+        log.warning("bar_signals: confirmed swing chips failed for %s: %s", ticker, _e)
+        _swing_conf_arr = [None] * len(df)
+    _bar_dates = [int(t.timestamp()) if tf in ("4h", "1h", "30m", "15m") else str(t)[:10] for t in df.index]
 
     # GOG engine — provides SETUP, GOG_TIER, CONTEXT, GOG_SCORE per bar
     try:
@@ -5595,14 +5603,16 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         if _pb_pp_rtv_arr[i]:      wy523_list.append("PP+RTV")
         if _pb_fly_cd_c_arr[i]:    wy523_list.append("FLY-C")
         if _pb_follow_arr[i]:      wy523_list.append("FOLLOW")
-        _st = _swing_type_arr[i] or ""
-        # swing chip with the strict logic (user 2026-10-28): LL / HH = strictly lower low / higher high; a pivot at exactly the
-        # previous pivot's price shows as EQL / EQH instead of LL / LH (on 1H 85-98 % of the "LL" after L2/L4 runs are these —
-        # TZ7 atlas review). Display only: swing_type in the data, filters and research keep the app convention (equal → LL / LH).
-        if _st in ("LL", "LH") and _swing_prev_arr[i] is not None and _swing_prev_arr[i] == 0.0:
-            wy523_list.append("EQL" if _st == "LL" else "EQH")
-        elif _st:
-            wy523_list.append(_st)        # HL / LL / HH / LH
+        # swing chip on the bar it becomes KNOWN — pivot + 3 (user 2026-11-01: "im barze sadac signali realurad movidoda").
+        # Strict logic kept (user 2026-10-28): a pivot at exactly the previous pivot's price shows as EQL / EQH. A lower low
+        # above the low that launched the last higher high reads LL·sHL (internal LL, structural HL); mirror HH·sLH.
+        # Display only: swing_type in the data / CSV / filters / research stays on the pivot bar (app convention).
+        _swc = []
+        for _r in (_swing_conf_arr[i] or []):
+            wy523_list.append(_r["chip"])
+            _swc.append({"chip": _r["chip"], "piv_date": _bar_dates[_r["piv"]], "price": round(_r["price"], 4),
+                         "ref_date": _bar_dates[_r["ref"][0]] if _r["ref"] else None,
+                         "ref_price": round(_r["ref"][1], 4) if _r["ref"] else None})
 
         # 260529 Wyckoff V2 (w2) + structure triggers (wt) — WYCK row
         wyck_list: list = []
@@ -5694,6 +5704,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             "pb_stop_cause":    bool(_pb_stop_cause_arr[i]),
             "pb_macro_penalty": bool(_pb_macro_pen_arr[i]),
             "swing_type":       str(_swing_type_arr[i] or ""),
+            "swing_conf":       _swc,
             "gog_score":      _gog_score_val,
             "gog1": 1 if _gog_tier_val.startswith("G1") else 0,
             "gog2": 1 if _gog_tier_val.startswith("G2") else 0,

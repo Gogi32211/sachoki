@@ -1106,7 +1106,20 @@ const ROWS = [
         + `−4.1 (#2) / −5.4 (#3+) pp vs control, ~70 % stopped out at −15 %; 93 % closed below the zone within 60 bars and fell a further `
         + `−30 % (median). Steps sit ~9 bars apart, a down-step ≈ −9 %; the big fall usually comes AFTER the last step. `
         + `A repeat is NOT a bottom. Veto candidate, forward read ACCTR_FWD_V1 ≥ 2027-10-01. CSV: ACC_STEP.`
-      : s,
+      : (() => {
+        // swing chips sit on the bar they became KNOWN (pivot + 3 bars), not on the pivot candle itself
+        const r = (b?.swing_conf ?? []).find(x => x.chip === s)
+        if (!r) return s
+        const side = /L$/.test(s) || s.startsWith('LL') ? 'low' : 'high'
+        return `${s} — 3-3 pivot ${side} ${r.price} on ${r.piv_date}, confirmed on this bar (3 bars later: the label is `
+          + `shown where it was really knowable).`
+          + (r.ref_date ? (s === 'LL·sHL'
+            ? ` Lower than the previous pivot low, but still above ${r.ref_price} (${r.ref_date}) — the low that launched the `
+              + `last higher high, never broken since → internal LL, structural HL.`
+            : ` Higher than the previous pivot high, but still below ${r.ref_price} (${r.ref_date}) — the high that launched `
+              + `the last lower low, never broken since → internal HH, structural LH.`) : '')
+          + ` Display only — no edge measured on swing labels.`
+      })(),
     chipCls: (s) => {
       if (s.startsWith('ACC#')) return s === 'ACC#1' ? 'bg-orange-800 text-orange-50 font-bold ring-1 ring-orange-300'
         : 'bg-red-800 text-red-50 font-bold ring-1 ring-red-300'
@@ -1142,6 +1155,9 @@ const ROWS = [
       if (s === 'LL')       return 'bg-sky-900/60 text-sky-300'
       if (s === 'HH')       return 'bg-lime-900/40 text-lime-200'
       if (s === 'LH')       return 'bg-red-900/60 text-red-300 font-semibold'
+      // internal LL above the protected low = structural HL (and mirror) — green/red outline of the structure it keeps
+      if (s === 'LL·sHL')   return 'bg-sky-900/60 text-sky-200 ring-1 ring-emerald-400 font-semibold'
+      if (s === 'HH·sLH')   return 'bg-lime-900/40 text-lime-200 ring-1 ring-red-400 font-semibold'
       // equal pivot: same price as the previous pivot (counted as LL / LH) — double bottom / top, not a new extreme
       if (s === 'EQL' || s === 'EQH') return 'bg-slate-800 text-slate-300 ring-1 ring-slate-500'
       return 'bg-md-surface-high text-md-on-surface'
