@@ -35,12 +35,14 @@ def book_equal() -> bool:
     return MODE == "book_equal"
 
 
-def portfolio_cfg():
-    """PortfolioConfig for the active policy (book_equal: sector cap + throttle only)."""
+def portfolio_cfg(equity: float | None = None):
+    """PortfolioConfig for the active policy (book_equal: sector cap + throttle only). `equity` = the book's current
+    equity — the caps are a share of it (Brain Map audit 2026-11-01: they were a share of a fixed $10,000)."""
     from .portfolio import PortfolioConfig
+    cap = {"capital": float(equity)} if equity and float(equity) > 0 else {}
     if not book_equal():
-        return PortfolioConfig()
-    return PortfolioConfig(max_total_risk_pct=10.0, max_gross_pct=2.0, cash_reserve_pct=0.0)
+        return PortfolioConfig(**cap)
+    return PortfolioConfig(max_total_risk_pct=10.0, max_gross_pct=2.0, cash_reserve_pct=0.0, **cap)
 
 
 def equal_shares(equity: float, price: float, mult: float = 1.0, adv_dollars: float | None = None) -> int:

@@ -20,6 +20,7 @@ Prediction vocabulary (bars = sessions after the STORY bar = the last bar known 
 CLI: python -m brain.stories pack | record | score
 """
 from __future__ import annotations
+from brain.runlog import logged as _rl_logged
 
 import json
 import os
@@ -68,6 +69,7 @@ def _bars(tickers: list, since: str) -> dict:
     return out
 
 
+@_rl_logged("stories.pack")
 def pack(limit: int = 20) -> dict:
     C = _j(os.path.join(REPORT, "full_candidates.json"), {})
     cands = C.get("candidates", [])
@@ -102,6 +104,7 @@ def _ok_pred(p: dict) -> str | None:
     return None
 
 
+@_rl_logged("stories.record")
 def record() -> dict:
     """validate today's stories and append them to the ledger with the signal bar resolved."""
     items = _j(os.path.join(REPORT, "stories_today.json"), [])
@@ -149,6 +152,7 @@ def _settle(p: dict, after: list, close0: float):
     return None
 
 
+@_rl_logged("stories.score")
 def score() -> dict:
     led = _j(LEDGER, [])
     open_ = [e for e in led if not e.get("scored")]

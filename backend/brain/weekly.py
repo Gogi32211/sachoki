@@ -7,6 +7,7 @@ report dates of held names in the next 10 days.
 CLI: backend/.venv/bin/python -m brain.weekly → reports/brain_daily/weekly.json
 """
 from __future__ import annotations
+from brain.runlog import logged as _rl_logged
 
 import json
 import os
@@ -25,6 +26,7 @@ def _j(p, d):
         return d
 
 
+@_rl_logged("weekly.build")
 def build(today: date | None = None) -> dict:
     today = today or date.today()
     start = (today - timedelta(days=today.weekday())).isoformat()          # Monday of this week

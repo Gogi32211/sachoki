@@ -123,7 +123,20 @@ def candidates(max_age: int = 1) -> list:
 
 
 def apply(dry: bool = False) -> dict:
-    """Close / fill the FULL book, then queue today's FULL 'take' decisions as pullback orders."""
+    """Close / fill the FULL book, then queue today's FULL 'take' decisions as pullback orders (P0 pre-flight first)."""
+    from .runlog import track
+    from .live import preflight
+    with track("fullbook.apply" if not dry else "fullbook.dry") as run:
+        pf = preflight(); run.set(data_session=pf.get("data_session"))
+        if not dry and not pf["ok"]:
+            run.set("blocked", pf["reason"])
+            return {"dry": dry, "blocked": pf["reason"], "preflight": pf}
+        out = _apply(dry=dry)
+        run.set(detail=f"placed {len(out.get('placed', []))} · closed {len(out.get('closed') or [])}")
+        return out
+
+
+def _apply(dry: bool = False) -> dict:
     from .live import auto_close
     cands = {c["ticker"]: c for c in _jload(CANDS, {}).get("candidates", [])}
     today = dt.date.today().isoformat()

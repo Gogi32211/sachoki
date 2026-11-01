@@ -15,6 +15,7 @@ Output for the Brain panel: reports/brain_daily/answer_quality.json (score() wri
 CLI:  backend/.venv/bin/python -m brain.answers score
 """
 from __future__ import annotations
+from brain.runlog import logged as _rl_logged
 
 import json
 import os
@@ -343,6 +344,7 @@ def decision_audit(horizons=(5, 20)) -> dict:
 
 
 # ───────────────────────────── entry points ─────────────────────────────
+@_rl_logged("answers.score")
 def score() -> dict:
     feed, age = _feed()
     led = _jload(LEDGER, {"predictions": []})

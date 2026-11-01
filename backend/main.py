@@ -4389,6 +4389,12 @@ def api_brain_overview():
     out["answer_quality"], out["answer_quality_at"] = rd("answer_quality", {})
     out["proposals"], out["proposals_at"] = rd("proposals", {})
     out["stories"], out["stories_at"] = rd("stories_quality", {})
+    try:                                                   # what each gate really does (gates.GATE_MODE) + the run journal
+        from brain.gates import describe as _gd
+        from brain.runlog import last as _runs
+        out["gates_meta"], out["runs"] = _gd(), _runs()
+    except Exception as e:
+        out["gates_meta"], out["runs"] = [], {"error": str(e)[:120]}
     try:
         _wr = os.path.join(base, "weekly_review.md")
         with open(_wr) as f:

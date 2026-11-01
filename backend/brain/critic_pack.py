@@ -10,6 +10,7 @@ it to the decisions file BEFORE `fullbook apply` and records the verdict in the 
 CLI: backend/.venv/bin/python -m brain.critic_pack   → reports/brain_daily/critic_pack.json
 """
 from __future__ import annotations
+from brain.runlog import logged as _rl_logged
 
 import json
 import os
@@ -27,6 +28,7 @@ def _j(p, d):
         return d
 
 
+@_rl_logged("critic.pack")
 def build() -> dict:
     decs = _j(os.path.join(REPORT, "full_decisions_today.json"), [])
     cands = {c["ticker"]: c for c in _j(os.path.join(REPORT, "full_candidates.json"), {}).get("candidates", [])}

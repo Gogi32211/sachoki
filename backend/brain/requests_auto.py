@@ -12,6 +12,7 @@ CLI:  backend/.venv/bin/python -m brain.requests_auto            (preview)
       backend/.venv/bin/python -m brain.requests_auto apply
 """
 from __future__ import annotations
+from brain.runlog import logged as _rl_logged
 import json
 import sys
 from datetime import date
@@ -20,6 +21,7 @@ from . import answers as A
 from . import requests as breq
 
 
+@_rl_logged("requests_auto")
 def auto_answer(apply: bool = False) -> dict:
     feed, feed_age = A._feed()
     allr = breq.list_requests()

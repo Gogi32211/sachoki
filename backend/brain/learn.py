@@ -12,6 +12,7 @@ learning.json: an append-only log of every observation + action, so the brain re
 changed its mind. calibrate(apply=False) is a dry-run; apply=True commits.
 """
 from __future__ import annotations
+from .runlog import logged as _rl_logged
 import json
 import os
 from collections import defaultdict
@@ -78,6 +79,7 @@ def _posterior_win(hist_win: float | None, realized_win: float | None, n: int) -
     return (PRIOR_STRENGTH * hist_win + n * realized_win) / (PRIOR_STRENGTH + n)
 
 
+@_rl_logged("learn.calibrate")
 def calibrate(apply: bool = False, date: str | None = None) -> dict:
     """The learning step. For each live edge blend historical + realized, decide tier changes,
     and (apply=True) write them to the registry + append lessons to the brain's memory.
@@ -132,6 +134,7 @@ def calibrate(apply: bool = False, date: str | None = None) -> dict:
     return {"applied": apply, "summary": summary, "realized": realized, "changes": changes}
 
 
+@_rl_logged("learn.revalidate")
 def revalidate(apply: bool = False, date: str | None = None, months: int = 64,
                trail_months: int = 12, settle_days: int = 90, min_days: int = 20) -> dict:
     """DATA-learning: re-path-sim every live edge and compare its TRAILING 12 months with its OWN

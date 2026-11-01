@@ -330,6 +330,41 @@ GATES: list[Gate] = [
     Gate("gate_pinned", "📌 Pinned-stock veto", ("pinned",), _pinned),
 ]
 
+# What each gate actually DOES today and on what evidence (Brain Map audit 2026-11-01 — the map reads this, never prose).
+# mode: veto (can stop the trade) · size (multiplies the size) · report (shown, changes nothing).
+GATE_MODE = {
+    "gate_sub200":            ("veto",   "bear-rally veto; measured on the 2021-26 frame (−1..−3.3 per setup)"),
+    "gate_vol_adjacency":     ("veto",   "vol-extreme / bias-down suppressor"),
+    "gate_hurst_rough":       ("veto",   "veto only at H > 0.65 (pf 0.90, 3/6 yrs, 0.23 % of bars); other Hurst states report only"),
+    "gate_pinned":            ("veto",   "post-hoc (PINNED_NOTE_V1), user-chosen; forward check PINNED_FWD_V1 ≥ 2027-10-01"),
+    "gate_h1dr":              ("size",   "×1.1 booster; 52/63 setups on the 2021-26 frame"),
+    "gate_sector_lag":        ("size",   "×1.15 booster (leader in a lagging sector); 2021-26 per-edge DSR; exempt D+L1"),
+    "gate_wk_evidence":       ("size",   "×1.1 booster; WEEKLY_CTX_V1 VERIFY 2024-26 (MINE +0.65)"),
+    "gate_wk_repeat":         ("size",   "×0.8 haircut; WEEKLY_CTX_V1 VERIFY 2024-26"),
+    "gate_season_decmar":     ("report", "Dec-Mar: 2021-26 only, not supported on 2004-21"),
+    "gate_no_vol_event":      ("report", "not supported on 2004-21 (GATES_HIST_V1)"),
+    "gate_vspike":            ("report", "≈ 0 within setup on 2004-21 and 2021-26"),
+    "gate_mtf":               ("report", "not a negative over 20 years (GATES_HIST_V1b)"),
+    "gate_gex":               ("report", "forward log only since 2026-07; read 2027-04-01"),
+    "gate_earnings":          ("report", "post-report window −1.17 pp 6/6 yrs (2023-26 sample); reported, not acted on"),
+    "gate_t1nb":              ("report", "the −1.24 claim did not hold on 2004-21"),
+    "gate_conso_compression": ("report", "the old −3.67 claim did not hold"),
+    "gate_rs":                ("report", "RS broken = reported; size not calibrated"),
+    "gate_macro_vix":         ("report", "does not move Sharpe (DSR lift 0/7)"),
+    "gate_adx_trend":         ("report", "≈ 0 within setup on 2004-21"),
+    "gate_evidence":          ("report", "ev ≤ 1 veto withdrawn 2026-10-26: +1.6 on 2004-21 (GATES_HIST_V1b)"),
+}
+
+
+def describe() -> list:
+    """[{id, title, mode, evidence}] for every gate, in evaluation order (+ the user-approved override gate)."""
+    out = [{"id": g.fid, "title": g.title, "mode": GATE_MODE.get(g.fid, ("report", "unlabelled"))[0],
+            "evidence": GATE_MODE.get(g.fid, ("report", "unlabelled"))[1]} for g in GATES]
+    out.append({"id": "gate_override", "title": "🔁 Approved override", "mode": "size",
+                "evidence": "a monitor's proposal the user approved (brain/loopclose.py)"})
+    return out
+
+
 # Setups whose own definition REQUIRES range expansion — the compression gate measured
 # NEGATIVE on exactly these three, so it must not be applied to them.
 _CONSO_EXEMPT = {"engulfabs", "engulf_absorb_rev", "l43triple", "g3abs"}

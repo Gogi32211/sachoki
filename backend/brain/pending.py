@@ -107,7 +107,7 @@ def check_fills(apply: bool = False) -> dict:
                  for p in (journal.open_positions() + journal.closed_trades())
                  if p.get("fire_date") and p.get("edge")}
     con = duckdb.connect(tf_db_path("1d"), read_only=True)
-    filled, expired, waiting, keep = [], [], [], []
+    filled, expired, waiting, keep, sim = [], [], [], [], []   # sim = preview fills (not written to the book)
     for o in orders:
         tk, below = o["ticker"], float(o["below"])
         eid = event_id(tk, o.get("edge"), o.get("fire_date", ""))
@@ -150,6 +150,23 @@ def check_fills(apply: bool = False) -> dict:
                 sh = policy.equal_shares(eq, fill[1], float(o.get("size_mult") or 1.0))
                 if sh < 1:
                     expired.append({**o, "why": "equal-weight size < 1 share at the fill price"});  continue
+                # 2026-11-01 (Brain Map audit): the cash and sector caps bind HERE, on the real book (open positions +
+                # fills earlier in this pass), as a share of CURRENT equity — orders are over-subscribed, so the
+                # allocation step cannot know which of them will fill. A fill that does not fit is trimmed to fit.
+                from . import portfolio
+                book = [{"sector": p.get("sector") or "?", "risk_dollars": float(p.get("risk_dollars") or 0),
+                         "position_value": float(p.get("shares") or 0) * float(p.get("entry") or 0)}
+                        for p in journal.open_positions() + ([] if apply else sim)]
+                pf = portfolio.portfolio_check({"sector": o.get("sector") or "?", "position_value": sh * fill[1],
+                                                "risk_dollars": sh * fill[1] * policy.HARD_STOP},
+                                               book, drawdown=0.0, cfg=policy.portfolio_cfg(eq))
+                frac = float(pf.get("allowed_fraction") or 0) if pf.get("ok") else 0.0
+                if frac < 1.0:
+                    sh = int(sh * frac)
+                    if sh < 1:
+                        expired.append({**o, "why": f"filled on {fill[0]} but the {pf.get('binding')} cap of current equity is full"})
+                        continue
+                    rec["cap_trim"] = {"binding": pf.get("binding"), "fraction": round(frac, 3)}
                 rec.update(shares=sh, stop=round(fill[1] * (1 - policy.HARD_STOP), 4), policy=policy.MODE,
                            target=round(fill[1] * (1 + 2 * policy.HARD_STOP), 4),
                            risk_dollars=round(sh * fill[1] * policy.HARD_STOP, 2))
@@ -158,6 +175,8 @@ def check_fills(apply: bool = False) -> dict:
                     journal.open_position(rec)
                 except Exception as e:
                     keep.append(o);  waiting.append({**o, "warn": str(e)[:80]});  continue
+            else:
+                sim.append({**rec, "sector": o.get("sector") or "?"})
             filled.append({"ticker": tk, "edge": o.get("edge"), "entry": fill[1],
                            "opened": fill[0], "below": below, "preview": not apply})
         elif len(bars) >= EXPIRE_BARS:

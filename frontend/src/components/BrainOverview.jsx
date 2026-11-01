@@ -290,10 +290,16 @@ function LastRun({ ov, onOpenChart }) {
   const [all, setAll] = useState(false)
   const dec = (ov?.decisions || []).filter(d => d.ticker !== '—')
   const show = all ? dec : dec.slice(0, 8)
-  const at = ((ov?.health || []).find(h => h.check === 'Paper loop')?.detail || '').replace('last run ', '')
+  // status + time from the run journal (runs.jsonl), not from the report file (Brain Map audit 2026-11-01)
+  const r = ov?.runs?.['paper_loop.auto_take']
+  const at = r ? `${(r.ended || r.started || '').replace('T', ' ').slice(0, 16)} · ${r.state}${r.data_session ? ' · data ' + r.data_session : ''}`
+    : ((ov?.health || []).find(h => h.check === 'Paper loop')?.detail || '').replace('last run ', '')
   return (
     <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
       <div className="text-sm font-semibold text-slate-200 mb-2">🧾 ბოლო გაშვებამ რა გააკეთა <span className="text-[11px] font-normal text-slate-500">{at}</span></div>
+      {r?.state === 'blocked' && <div className="mb-2 text-[12px] px-2 py-1 rounded bg-red-950/60 border border-red-800 text-red-200">⛔ გაშვება შეჩერდა — ორდერი არ დაიდო: {r.detail}</div>}
+      {r?.state === 'error' && <div className="mb-2 text-[12px] px-2 py-1 rounded bg-red-950/60 border border-red-800 text-red-200">✖ გაშვება ჩავარდა: {r.detail}</div>}
+      {r?.state === 'running' && <div className="mb-2 text-[12px] px-2 py-1 rounded bg-yellow-950/60 border border-yellow-800 text-yellow-200">⏳ ახლა მიმდინარეობს (დაიწყო {(r.started || '').slice(11, 16)})</div>}
       {!dec.length && <div className="text-[12px] text-slate-500">ბოლო გაშვებაში გადაწყვეტილება არ ყოფილა</div>}
       <div className="space-y-1">
         {show.map(d => {

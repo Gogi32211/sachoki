@@ -285,7 +285,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     import duckdb
     import edge_replay as er
     from studio.db import tf_db_path
-    from . import spine, regime as regime_mod, journal, policy
+    from . import spine, regime as regime_mod, journal, policy, pending
 
     reg = regime or regime_mod.current_regime()
     # 🤖 regime-synth agent (advisory, may only reduce risk) — optional
@@ -308,6 +308,15 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     if not losing_streak:
         losing_streak = acct["losing_streak"]
     held = {p["ticker"] for p in open_positions}
+    # live orders (Brain Map audit 2026-11-01): they count against the MAX_ORDERS cap and a ticker with one is not
+    # re-allocated. They are NOT counted as cash/sector exposure here — orders are over-subscribed by design (20 orders,
+    # 10 slots, first fills win); the cash and sector caps are enforced on the actual fill (pending.check_fills).
+    try:
+        pend = pending.list_pending()
+    except Exception:
+        pend = []
+    queued = {o["ticker"] for o in pend}
+    equity = acct.get("equity")
 
     emap = er.latest_edges_map(build=True)             # {ticker: [(code, age), ...]} (build if cold)
     code2col = {code: col for code, col in er.DISPLAY_SETUPS + getattr(er, "MINED_DISPLAY", [])}
@@ -395,7 +404,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
         d = spine.decide(t, cols, p, sector=smap.get(t, "?"), adv_dollars=adv, swing_low=swing,
                          bar_state=bar_state.get(t),
                          open_positions=open_positions, drawdown=drawdown,
-                         losing_streak=losing_streak, regime=reg, equity=acct.get("equity"))
+                         losing_streak=losing_streak, regime=reg, equity=equity)
         if only:
             decided[t] = d
         if d.get("decision") != "BUY":
@@ -420,17 +429,19 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     decisions.sort(key=lambda d: (d.get("tier") == "core", med.get(d.get("edge"), 0),
                                   (bar_state.get(d.get("ticker")) or {}).get("ev_n") or 0), reverse=True)
 
-    # sequential portfolio allocation: what actually fits TODAY within the 6% risk envelope.
-    # Walk ranked decisions, add each to the running book if the portfolio still has room —
-    # this naturally caps the actionable set (~6 at 1% risk each) instead of listing all 75.
+    # sequential portfolio allocation: walk the ranked decisions, add each to the running book (open + pending) while the
+    # envelope (sector ≤ 40 % of current equity, drawdown throttle) has room and the live-order cap is not reached.
     book = list(open_positions or [])
+    pcfg = policy.portfolio_cfg(equity)                 # caps as a share of CURRENT equity, not a fixed $10k
     allocated = []
     for d in decisions:
+        if d.get("ticker") in queued:
+            continue                                    # already has a live order (counted in the book above)
         cand = {"sector": d.get("sector", "?"), "risk_dollars": d["risk_dollars"],
                 "position_value": d["position_value"]}
-        if policy.book_equal() and len(allocated) >= policy.MAX_ORDERS:
-            break                                       # book_equal: at most MAX_ORDERS orders; slots bind at fill
-        pf = portfolio.portfolio_check(cand, book, drawdown=drawdown, cfg=policy.portfolio_cfg())
+        if policy.book_equal() and len(allocated) + len(pend) >= policy.MAX_ORDERS:
+            break                                       # book_equal: at most MAX_ORDERS live orders; slots bind at fill
+        pf = portfolio.portfolio_check(cand, book, drawdown=drawdown, cfg=pcfg)
         if not pf["ok"]:
             continue
         frac = float(pf["allowed_fraction"])
@@ -438,7 +449,6 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
             continue                                    # no full slot -> skip (another may fit)
         if frac < 1.0:
             # the throttle shrinks the WHOLE book, not only each order: total open risk <= dd_mult x the risk cap
-            pcfg = policy.portfolio_cfg()
             budget = frac * pcfg.max_total_risk_pct * pcfg.capital
             gross_budget = frac * min(pcfg.max_gross_pct, 1 - pcfg.cash_reserve_pct) * pcfg.capital
             if (sum(float(b.get("risk_dollars", 0)) for b in book) + d["risk_dollars"] * frac > budget or
@@ -460,6 +470,8 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
         if tr_ is not None:
             if any(a is d or a.get("ticker") == d.get("ticker") for a in allocated):
                 tr_.update(stage="allocated", reason="fits a free slot")
+            elif d.get("ticker") in queued:
+                tr_.update(stage="skipped", reason="already has a live pending order")
             else:
                 tr_.update(stage="not_allocated", reason="ranked below the free order slots / portfolio room")
 
@@ -521,7 +533,43 @@ def _write_day_trace(res: dict, placed: list, skipped: list, fills: dict) -> Non
     _os.replace(tmp, _os.path.join(d, "day_trace.json"))
 
 
+def preflight() -> dict:
+    """P0 (Brain Map audit 2026-11-01): the decision loop may only run on data that is current. The latest 1D bar in the
+    store must be at least the last complete US session before today (New York date). A failed / late nightly update
+    otherwise makes yesterday's bars look like "today" (fire age 0 on a stale bar) — the loop then STOPS with the reason."""
+    import datetime as _dt
+    import duckdb
+    from zoneinfo import ZoneInfo
+    from studio.db import tf_db_path
+    from .heartbeat import last_session_before
+    today_ny = _dt.datetime.now(ZoneInfo("America/New_York")).date()
+    expected = last_session_before(today_ny).isoformat()
+    try:
+        con = duckdb.connect(tf_db_path("1d"), read_only=True)
+        dmax = str(con.execute("SELECT max(date) FROM bars WHERE universe<>'index'").fetchone()[0])[:10]
+        con.close()
+    except Exception as e:
+        return {"ok": False, "reason": f"cannot read the 1D store: {e}"[:200], "expected": expected, "data_session": None}
+    ok = dmax >= expected
+    return {"ok": ok, "data_session": dmax, "expected": expected,
+            "reason": "" if ok else f"STALE DATA: latest 1D bar {dmax} < expected last session {expected} — nightly update missing/failed; no orders placed"}
+
+
 def auto_take(max_age: int = 1, apply: bool = False) -> dict:
+    from .runlog import track
+    with track("paper_loop.auto_take" if apply else "auto_take.preview") as run:
+        pf = preflight()
+        run.set(data_session=pf.get("data_session"))
+        if apply and not pf["ok"]:
+            run.set("blocked", pf["reason"])
+            return {"applied": False, "blocked": pf["reason"], "preflight": pf}
+        out = _auto_take(max_age=max_age, apply=apply)
+        out["preflight"] = pf
+        run.set(detail=f"placed {len(out.get('placed', []))} · filled {len(out.get('taken', []) or [])} · expired {len(out.get('expired', []) or [])}")
+        return out
+
+
+def _auto_take(max_age: int = 1, apply: bool = False) -> dict:
     """Paper 'auto-click +take' — PULLBACK edition (2026-08-03, project_entry_timing).
 
     The old behavior opened every allocated BUY at once (= the measured LOSING policy of
@@ -594,6 +642,15 @@ def auto_take(max_age: int = 1, apply: bool = False) -> dict:
 
 def auto_close(apply: bool = False, trail: float = 0.25, maxhold: int = 60,
                atr_k: float = 12.0) -> dict:
+    from .runlog import track
+    with track("paper_loop.auto_close" if apply else "auto_close.preview") as run:
+        out = _auto_close(apply=apply, trail=trail, maxhold=maxhold, atr_k=atr_k)
+        run.set(detail=f"closed {len(out.get('closed', []) or [])}")
+        return out
+
+
+def _auto_close(apply: bool = False, trail: float = 0.25, maxhold: int = 60,
+                atr_k: float = 12.0) -> dict:
     """Paper auto-EXIT: walk each open paper position forward on DAILY bars since it opened and close
     it on the validated exit rule — STRUCTURAL STOP (the position's own stop, stop-first) /
     ATR-ADAPTIVE TRAILING stop from the peak / 60-bar time stop.

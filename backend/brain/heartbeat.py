@@ -12,6 +12,7 @@ A red or yellow result raises a macOS notification (heartbeat.sh) and is written
 (+ heartbeat_history.json) for the Brain Daily dashboard.
 """
 from __future__ import annotations
+from .runlog import logged as _rl_logged
 
 import datetime as dt
 import json
@@ -226,6 +227,7 @@ def _routine(C: _Checks, today: dt.date, now: dt.datetime):
             C.add("full_book", "green", "📗 FULL decisions logged")
 
 
+@_rl_logged("heartbeat")
 def run(mode: str = "auto", now: dt.datetime | None = None, write: bool = True) -> dict:
     now = now or dt.datetime.now()
     today = now.date()

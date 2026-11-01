@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BACKEND = os.path.dirname(HERE)
 ROOT = os.path.dirname(BACKEND)
 sys.path.insert(0, BACKEND)
+from brain.runlog import logged as _rl_logged  # noqa: E402
 OUT = os.path.join(ROOT, "reports", "brain_daily")
 LOGS = os.path.expanduser("~/Library/Logs")
 DATA = os.path.join(ROOT, "data")
@@ -177,6 +178,7 @@ def health_rows(dmax: str) -> list:
     return rows
 
 
+@_rl_logged("daily_report")
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     today = dt.date.today().isoformat()

@@ -14,7 +14,18 @@ const KIND = {
   human: { c: '#f87171', ka: 'ადამიანი' },
   watch: { c: '#f472b6', ka: 'მონიტორინგი' },
 }
-const BADGE = { run: ['RUNNING', '#facc15'], done: ['DONE', '#34d399'], warn: ['WARN', '#fbbf24'], fail: ['FAIL', '#f87171'], idle: ['IDLE', '#64748b'], live: ['LIVE', '#22d3ee'] }
+const BADGE = { run: ['RUNNING', '#facc15'], done: ['DONE', '#34d399'], warn: ['WARN', '#fbbf24'], fail: ['FAIL', '#f87171'], blocked: ['BLOCKED', '#f87171'],
+  idle: ['IDLE', '#64748b'], never: ['NO RECORD', '#475569'], live: ['DATA', '#22d3ee'] }
+// Brain Map audit 2026-11-01: a job's badge comes ONLY from the run journal (reports/brain_daily/runs.jsonl via overview.runs) —
+// RUNNING = a start without an end, never inferred from a file existing. Nodes without a job show their data (DATA / IDLE).
+const JOBS = {
+  fill: ['paper_loop.auto_take', 'paper_loop.auto_close'], fires: ['paper_loop.auto_take'], gates: ['paper_loop.auto_take'],
+  rank: ['paper_loop.auto_take'], order: ['paper_loop.auto_take'], full: ['fullbook.apply'], resolver: ['requests_auto'],
+  evals: ['answers.score'], loop: ['loopclose.refresh'], stories: ['stories.record', 'stories.score'], weekly: ['weekly.build'],
+  critic: ['critic.pack'], hb: ['heartbeat', 'daily_report'], learn: ['learn.calibrate', 'learn.revalidate'],
+}
+const RUNSTATE = { running: 'run', ok: 'done', error: 'fail', blocked: 'blocked', abandoned: 'warn', skipped: 'idle' }
+const hm = t => (t || '').slice(5, 16).replace('T', ' ')
 const NW = 238
 
 // in / out ports by name; wires connect out → in
@@ -42,7 +53,7 @@ const NODES = [
     io: 'სიგნალები + რეესტრი → კანდიდატები' },
   { id: 'gates', k: 'decide', x: 630, y: 40, ic: '🛡', t: '③ Safety gates', ka: '20 უსაფრთხოების შემოწმება', in: ['candidates', 'override'], out: ['passed'],
     when: '17:30, თითოეულ კანდიდატზე', file: 'brain/gates.py (20 gate)',
-    what: '20 შემოწმება, თითოეული 20 წლის მონაცემზე გაზომილი. ზოგი აჩერებს ტრეიდს (მაგ. ⚖️ ≤1 მტკიცებულება, 📌 „მიჯაჭვული“ აქცია), ზოგი ზომას ამცირებს/ზრდის. თუ შემოწმებას მონაცემი აკლია — თავს იკავებს და ამას წერს, ჩუმად არასდროს ატარებს.',
+    what: '20 შემოწმება (+ შენ მიერ დადასტურებული override). რეალურად: 4 აჩერებს ტრეიდს (📉 200-ის ქვემოთ რალი, ექსტრემალური ვოლატილობა, Hurst > 0.65, 📌 „მიჯაჭვული“), 4 ზომას ცვლის (×1.1 / ×1.15 / ×1.1 / ×0.8), 12 მხოლოდ ჩანს და არაფერს ცვლის. მტკიცებულების ფანჯარა თითოეულს სხვადასხვა აქვს — ზოგი 2021-26, ზოგი post-hoc; სია და ფანჯრები ქვემოთ, კოდიდან (gates.GATE_MODE).',
     io: 'კანდიდატი + ბარის მდგომარეობა → stop ან ×ზომა + მიზეზი' },
   { id: 'rank', k: 'decide', x: 630, y: 260, ic: '🏅', t: '④ Rank & slots', ka: 'რეიტინგი და 10 ადგილი', in: ['passed'], out: ['buy', 'trace'],
     when: '17:30', file: 'brain/spine.py · portfolio.py · policy.py',
@@ -187,13 +198,15 @@ export default function BrainCanvas() {
     ;(tr?.rows || []).filter(r => r.stage === 'gate').forEach(r => { const g = String(r.reason).replace(/^gate:\s*/, '').split(' — ')[0]; gateStops[g] = (gateStops[g] || 0) + 1 })
     const topGate = Object.entries(gateStops).sort((a, b) => b[1] - a[1])[0]
     const loopAt = (hc['Paper loop']?.detail || '').replace('last run ', '').slice(5, 16)
-    return {
+    const G = ov?.gates_meta || [], gm = m => G.filter(g => g.mode === m && g.id !== 'gate_override').length   // the 20 gates; the approved override is listed apart
+    const out = {
       data: [st(hc['Nightly update']), [['bars up to', s.db_session], ['timeframes', '1D · 1H · 4H · 15m']]],
       ctx: [st(hc['Data freshness']), [['SEC dates', 'weekly (Sat)'], ['news / insider', 'on demand']]],
       ingate: [ov?.heartbeat?.status === 'green' ? 'done' : 'warn', [['heartbeat', `${ov?.heartbeat?.mode || ''} ${(ov?.heartbeat?.at || '').slice(5, 16).replace('T', ' ')}`], ['stale filter', '> 7 d dropped']]],
       regime: ['done', [['risk ×', tr?.regime?.risk_mult ?? '—'], ['setups', tr?.regime?.setups || '—']]],
       fires: [tr ? 'done' : 'idle', [['fired', f.fired ?? '—'], ['firing setups', kn.signal_edges ?? '—']]],
-      gates: [tr ? 'done' : 'idle', [['passed', tr ? `${f.passed_gates}/${f.considered}` : '—'], ['top stop', topGate ? `${topGate[0].slice(0, 22)} ×${topGate[1]}` : '—']]],
+      gates: [tr ? 'done' : 'idle', [['passed', tr ? `${f.passed_gates}/${f.considered}` : '—'], ['top stop', topGate ? `${topGate[0].slice(0, 22)} ×${topGate[1]}` : '—'],
+        ['veto · size · report', G.length ? `${gm('veto')} · ${gm('size')} · ${gm('report')}` : '—']]],
       rank: [tr ? 'warn' : 'idle', [['got a slot', tr ? `${f.allocated} of ${f.passed_gates}` : '—'], ['no free slot', stg.not_allocated ?? '—']]],
       order: [tr ? 'done' : 'idle', [['ordered', f.ordered ?? '—'], ['expired', f.expired ?? '—']]],
       fill: [st(hc['Paper loop']), [['last run', loopAt || '—'], ['open', B('STRICT').open_positions ?? '—']]],
@@ -207,13 +220,23 @@ export default function BrainCanvas() {
       hb: [ov?.heartbeat?.status === 'green' ? 'done' : 'warn', [['status', ov?.heartbeat?.status || '—'], ['report', (ov?.summary_at || '—').slice(5)]]],
       drift: [dc('broken') ? 'fail' : dc('weakening') ? 'warn' : 'done', [['🟢 / 🟡 / 🔴', `${dc('healthy')} / ${dc('weakening')} / ${dc('broken')}`], ['built', dr[0]?.built || '—']]],
       learn: [st(hc['Brain learn']), [['last run', (hc['Brain learn']?.detail || '').replace('last run ', '').slice(5, 16) || '—'], ['next', '11:00']]],
-      stories: [(ov?.stories?.stories || 0) ? 'run' : 'idle', [['stories', ov?.stories?.stories ?? 0], ['scored', ov?.stories?.scored ?? 0]]],
+      stories: ['idle', [['stories', ov?.stories?.stories ?? 0], ['scored', ov?.stories?.scored ?? 0]]],
       ask: ['live', [['ask', 'any ticker'], ['answers', 'ქართულად']]],
-      critic: [aq.full_decisions ? 'run' : 'idle', [['runs', '18:15 on FULL takes'], ['verdicts', 'keep · ×0.5 · veto']]],
+      critic: ['idle', [['runs', 'on FULL takes (routine)'], ['verdicts', 'keep · ×0.5 · veto']]],
       loop: [(ov?.proposals?.open || []).length ? 'warn' : 'done', [['open proposals', (ov?.proposals?.open || []).length], ['overrides', Object.keys(ov?.proposals?.overrides || {}).length]]],
       weekly: [ov?.weekly_review ? 'done' : 'idle', [['last', ov?.weekly_review_at || 'first on Friday'], ['language', 'ქართული']]],
-      evals: [aq.catalyst_live?.scored ? 'done' : 'run', [['date accuracy', aq.catalyst_backtest?.sec_yoy364 ? `${aq.catalyst_backtest.sec_yoy364.within_7d_pct}% ≤7 d` : '—'], ['pending', aq.catalyst_live?.pending ?? '—']]],
+      evals: ['idle', [['date accuracy', aq.catalyst_backtest?.sec_yoy364 ? `${aq.catalyst_backtest.sec_yoy364.within_7d_pct}% ≤7 d` : '—'], ['pending', aq.catalyst_live?.pending ?? '—']]],
     }
+    // journal overrides the badge (and adds the real last-run time) for every node that has a job
+    const runs = ov?.runs || {}
+    Object.entries(JOBS).forEach(([id, jobs]) => {
+      if (!out[id]) return
+      const rs = jobs.map(j => runs[j]).filter(Boolean).sort((a, b) => (b.ended || b.started || '').localeCompare(a.ended || a.started || ''))
+      const r = rs.find(x => x.state === 'running') || rs[0]
+      out[id] = [r ? (RUNSTATE[r.state] || 'idle') : 'never',
+        [...out[id][1], ['journal', r ? `${hm(r.ended || r.started)} ${r.state}${r.state === 'blocked' ? ' — ' + String(r.detail || '').slice(0, 40) : ''}` : 'no run logged (journal since 11-01)']]]
+    })
+    return out
   }, [ov, tr, mp])
 
   const P = id => ({ x: (pos[id]?.x ?? NODES.find(n => n.id === id).x), y: (pos[id]?.y ?? NODES.find(n => n.id === id).y) })
@@ -263,9 +286,11 @@ export default function BrainCanvas() {
       if (m) push(m[1], h.check, `${h.status === 'OK' ? '✓' : '⚠'} ${h.detail}`, h.status === 'OK' ? 'done' : 'warn')
     })
     if (ov?.heartbeat?.at) push(ov.heartbeat.at, 'heartbeat', `${ov.heartbeat.mode} · ${ov.heartbeat.status} · ${(ov.heartbeat.checks || []).map(c => c.msg).join(' · ')}`, ov.heartbeat.status === 'green' ? 'done' : 'warn')
-    if (tr?.built) push(tr.built, 'decision run', `${tr.preview ? 'preview · ' : ''}${tr.funnel?.fired} signals → ${tr.funnel?.passed_gates} passed checks → ${tr.funnel?.allocated} got a slot → ${tr.funnel?.ordered} orders`, 'live')
+    if (tr?.built) push(tr.built, tr.preview ? 'decision PREVIEW (no orders)' : 'decision run', `${tr.preview ? 'preview · ' : ''}${tr.funnel?.fired} signals → ${tr.funnel?.passed_gates} passed checks → ${tr.funnel?.allocated} got a slot → ${tr.funnel?.ordered} orders`, 'live')
     if (ov?.summary_at) push(ov.summary_at, 'report', 'daily report rebuilt (both books, health, decisions)', 'done')
-    ;(ov?.notes || []).filter(n => n.source === 'routine').slice(-6).forEach(n => push(`${n.date} 18:15`, 'routine', n.text, 'agent'))
+    ;(ov?.notes || []).filter(n => n.source === 'routine').slice(-6).forEach(n => push(n.at || n.date, 'routine', `${n.at ? '' : '(date only) '}${n.text}`, 'agent'))
+    Object.values(ov?.runs || {}).forEach(r => push(r.ended || r.started, r.job, `${r.state}${r.data_session ? ' · data ' + r.data_session : ''}${r.detail ? ' · ' + String(r.detail).slice(0, 120) : ''}`,
+      r.state === 'ok' ? 'done' : r.state === 'running' ? 'live' : 'warn'))
     ;(ov?.answers || []).slice(0, 4).forEach(a => push(a.answered_at, 'resolver', `${a.ticker || a.kind} — ${a.confidence || ''} · ${String(a.answer).slice(0, 110)}`, 'done'))
     return E.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 30)
   }, [ov, tr])
@@ -308,9 +333,9 @@ export default function BrainCanvas() {
                 const A = NODES.find(x => x.id === a), B = NODES.find(x => x.id === b)
                 const x1 = P(a).x + NW, y1 = portY(A, A.out, ao), x2 = P(b).x, y2 = portY(B, B.in, bi)
                 const dx = Math.max(60, Math.abs(x2 - x1) / 2)
-                const on = sel && (sel === a || sel === b)
+                const on = sel && (sel === a || sel === b), flow = main && ((live[a] || [])[0] === 'run' || (live[b] || [])[0] === 'run')
                 return <path key={i} d={`M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`} fill="none" stroke={KIND[k].c}
-                  strokeWidth={on ? 3 : main ? 2.2 : 1.5} opacity={sel && !on ? 0.25 : 0.9} className={main ? 'bc-flow' : ''} strokeDasharray={main ? undefined : '4 5'} />
+                  strokeWidth={on ? 3 : main ? 2.2 : 1.5} opacity={sel && !on ? 0.25 : 0.9} className={flow ? 'bc-flow' : ''} strokeDasharray={main ? undefined : '4 5'} />
               })}
             </svg>
             {NODES.map(nd => {
@@ -364,6 +389,20 @@ export default function BrainCanvas() {
                 <div><div className="text-[10px] font-mono text-slate-500">როდის მუშაობს</div><div className="text-slate-300">{n.when}</div></div>
                 <div><div className="text-[10px] font-mono text-slate-500">შემავალი → გამომავალი</div><div className="text-slate-300">{n.io}</div></div>
                 <div><div className="text-[10px] font-mono text-slate-500">სად არის კოდი</div><div className="text-slate-400 font-mono text-[11px] break-words">{n.file}</div></div>
+                {n.id === 'gates' && (ov?.gates_meta || []).length > 0 && (
+                  <div>
+                    <div className="text-[10px] font-mono text-slate-500 mb-1">რას აკეთებს თითოეული (კოდიდან)</div>
+                    {['veto', 'size', 'report'].map(m => (
+                      <div key={m} className="mb-1.5">
+                        <div className="text-[10px] font-mono" style={{ color: m === 'veto' ? '#f87171' : m === 'size' ? '#facc15' : '#64748b' }}>
+                          {m === 'veto' ? 'აჩერებს' : m === 'size' ? 'ზომას ცვლის' : 'მხოლოდ ჩანს'} · {ov.gates_meta.filter(g => g.mode === m).length}</div>
+                        {ov.gates_meta.filter(g => g.mode === m).map(g => (
+                          <div key={g.id} className="text-[11px] text-slate-300 leading-snug"><span className="text-slate-100">{g.title}</span> <span className="text-slate-500">— {g.evidence}</span></div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div>
                   <div className="text-[10px] font-mono text-slate-500 mb-1">ახლა</div>
                   {((live[n.id] || [])[1] || []).map(([k, v]) => <div key={k} className="flex justify-between font-mono text-[11px] text-slate-300"><span className="text-slate-500">{k}</span><span>{String(v ?? '—')}</span></div>)}

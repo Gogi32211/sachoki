@@ -18,11 +18,11 @@ _LAYERS = [
     ("L2", "Regime", "market permission: risk-mult + which setups are allowed", ["regime", "regime_synth"]),
     ("L3", "Candidate", "which registry edges fired on each ticker today", ["live", "registry"]),
     ("L4", "Scoring", "pick the best fired edge by tier + historical median", ["spine", "registry"]),
-    ("L5", "Entry/Size", "structural stop, R:R gate, 1%-risk sizing", ["sizing", "spine"]),
+    ("L5", "Entry/Size", "book_equal: equity/10 × regime × gate mult, 15 % hard stop + ATR trail", ["sizing", "spine"]),
     ("L6", "Execution", "auto (paper): 🎯 pullback orders → auto_take fills · 🧠 Opus 5 final "
-     "take/skip · auto_close exits (structural/trail-25/60-bar)", ["live", "pending", "agents"]),
+     "take/skip · auto_close exits (15 % stop / ATR trail / 60-bar)", ["live", "pending", "agents"]),
     ("L7", "Position", "stop/target management on open trades", ["journal"]),
-    ("L8", "Portfolio", "6%-risk / sector / drawdown envelope → allocate", ["portfolio"]),
+    ("L8", "Portfolio", "10 slots (bind at fill) · sector ≤ 40 % · drawdown throttle → allocate", ["portfolio"]),
     ("L9", "Feedback", "book → autopsy → two-way learning → memory", ["journal", "autopsy", "learn", "critic", "postmortem"]),
 ]
 
@@ -32,9 +32,9 @@ _MODULES = {
     "regime":     ("Regime gate", "L2", "scores tape 0-3 → risk-mult + allowed setups", "SPY EMA200 + breadth", "long-only, conservative"),
     "live":       ("Universe runner", "L1/3", "maps today's edge fires → candidates", "edge_replay frame", "restricts to action=signal edges"),
     "spine":      ("Decision spine", "L4/5", "regime→candidate→sizing→portfolio → BUY/NO", "registry + sizing + portfolio", "deterministic"),
-    "sizing":     ("Position sizer", "L5", "shares = risk$ / stop-distance, R:R≥1.5 gate", "price + swing-low", "1% risk/trade"),
-    "portfolio":  ("Portfolio envelope", "L8", "caps total-risk 6% / sector 40% / drawdown", "journal book", "emergent position count"),
-    "journal":    ("Book (L9)", "L7/9", "open/closed trades, drawdown, streak", "book.json", "feeds the risk envelope live"),
+    "sizing":     ("Position sizer", "L5", "book_equal: shares = equity/10 × mult / price (ADV-capped)", "equity + price", "15 % hard stop, no R:R gate"),
+    "portfolio":  ("Portfolio envelope", "L8", "sector ≤ 40 % of current equity, drawdown throttle; counts open AND pending orders", "book + pending orders", "10 slots, bound at fill"),
+    "journal":    ("Book (L9)", "L7/9", "open/closed trades, drawdown, streak", "book.json", "feeds the sector/drawdown envelope live"),
     "autopsy":    ("Trade forensics", "L9", "dissects each close vs the edge's base-rate", "closed trade + registry", "verdict + attribution + lesson"),
     "learn":      ("Learning loop", "L9", "calibrate(own trades) + revalidate(data)", "journal + edge_replay", "commits tier changes + lessons"),
     "nightly":    ("Auto-learn cron", "L9", "runs calibrate+revalidate daily 11:00 Tbilisi", "launchd", "continuous, unattended"),

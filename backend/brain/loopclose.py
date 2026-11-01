@@ -16,6 +16,7 @@ CLI: backend/.venv/bin/python -m brain.loopclose            (refresh proposals)
      backend/.venv/bin/python -m brain.loopclose approve <id> | reject <id>
 """
 from __future__ import annotations
+from brain.runlog import logged as _rl_logged
 
 import json
 import os
@@ -93,6 +94,7 @@ def _candidates() -> list:
     return out
 
 
+@_rl_logged("loopclose.refresh")
 def refresh() -> dict:
     """add new proposals, keep decided ones, retire open ones whose condition is gone."""
     hist = _j(PROPOSALS, [])

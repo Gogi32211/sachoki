@@ -111,7 +111,7 @@ def decide(ticker: str, fired_edges: list[str], price: float, *,
 
     # ── L8 portfolio envelope ─────────────────────────────────────────────────
     cand = {"sector": sector, "risk_dollars": reg_shares * (entry - stop), "position_value": reg_shares * entry}
-    pf = portfolio.portfolio_check(cand, openp, drawdown=drawdown, cfg=cfg_pf or policy.portfolio_cfg())
+    pf = portfolio.portfolio_check(cand, openp, drawdown=drawdown, cfg=cfg_pf or policy.portfolio_cfg(equity))
     if not pf["ok"]:
         return {"decision": "NO", "ticker": ticker, "reason": f"portfolio: {pf['reason']}", "log": log}
     final_shares = int(reg_shares * pf["allowed_fraction"])
