@@ -170,9 +170,15 @@ def apply(dry: bool = False) -> dict:
                     entry["result"] = "order placed"; slots -= 1
             log.append(entry)
         acct = journal.account_state()
+    autoans = None
     if not dry:
         _jsave(FULL_LOG, log)
-    return {"dry": dry, "closed": closes.get("closed"), "filled": fills.get("filled"), "expired": fills.get("expired"),
+        try:                                              # ❓ FULL fills raise fill_/catalyst_ questions too (user 2026-11-01)
+            from .requests_auto import auto_answer
+            a = auto_answer(apply=True); autoans = {"answered": len(a["answered"]), "left": len(a["left"])}
+        except Exception as e:
+            autoans = {"error": str(e)[:160]}
+    return {"dry": dry, "auto_answered": autoans, "closed": closes.get("closed"), "filled": fills.get("filled"), "expired": fills.get("expired"),
             "placed": placed, "skipped": skipped, "errors": errors, "account_full": acct,
             "decisions": "today" if fresh else "none (decisions file not written today — maintenance only)"}
 

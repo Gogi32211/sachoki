@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, Fragment } from 'react'
 import { api } from '../api'
 import BrainMap from './BrainMap'
+import BrainOverview from './BrainOverview'
 
 // 📈 Realized equity curve of the paper book — pure SVG, no chart lib. Built from closed
 // trades (start $10k + cumulative pnl by close date); dots carry per-trade tooltips.
@@ -84,6 +85,10 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
   const [atBusy, setAtBusy] = useState(false)
   const [ansBusy, setAnsBusy] = useState(false)
   const [ans, setAns] = useState(null)      // opus answers preview
+  const [ov, setOv] = useState(null)        // 🧠 overview (routine report files)
+  const [rebuilding, setRebuilding] = useState(false)
+  const [autoBusy, setAutoBusy] = useState(false)
+  const [showEngine, setShowEngine] = useState(false)
 
   const load = useCallback((crit = false) => {
     setLoading(true); setErr(null)
@@ -95,7 +100,18 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
     api.brainLearningLog().then(d => setLearnLog(d?.log || [])).catch(() => {})
     api.brainPending().then(d => setPend(d?.error ? null : d)).catch(() => {})
     api.brainRequests('open').then(d => setReqs(d?.requests || d || [])).catch(() => {})
+    api.brainOverview().then(d => setOv(d?.error ? null : d)).catch(() => {})
   }, [])
+
+  const rebuild = () => {
+    setRebuilding(true)
+    api.brainRebuildReport().then(() => load(critique)).catch(e => setErr(String(e?.message || e))).finally(() => setRebuilding(false))
+  }
+  const autoAnswer = () => {
+    setAutoBusy(true)
+    api.brainAutoAnswer(true).then(d => { setAns({ answers: (d?.answered || []).map(a => ({ id: a.id, value: a.value, note: a.note })) }); load(critique) })
+      .catch(e => setErr(String(e?.message || e))).finally(() => setAutoBusy(false))
+  }
 
   const runAutoTake = (apply) => {
     setAtBusy(true)
@@ -189,6 +205,165 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
         {err && <span className="text-xs text-red-400">{err}</span>}
       </div>
 
+      <BrainOverview ov={ov} onOpenChart={openChart} onRebuild={rebuild} rebuilding={rebuilding}
+        onAutoAnswer={autoAnswer} answering={autoBusy} />
+
+      {/* 🎯 pending pullback orders (waiting for their dip-and-reclaim trigger) */}
+      {(pend?.orders?.length > 0) && (
+        <div className="mb-4">
+          <div className="text-xs font-semibold text-sky-300 mb-1">🎯 PENDING PULLBACK ORDERS</div>
+          <div className="rounded border border-slate-800 overflow-hidden">
+            <table className="w-full text-xs">
+              <tbody>
+                {pend.orders.map(o => {
+                  const w = (pend.waiting || []).find(x => x.ticker === o.ticker)
+                  const wf = (pend.would_fill || []).find(x => x.ticker === o.ticker)
+                  return (
+                    <tr key={o.ticker} className="border-t border-slate-800 hover:bg-slate-800/40">
+                      <td className="px-2 py-1"><button className="font-bold text-sky-300 hover:underline" title="🕯️ chart with signal + trigger" onClick={() => openChart(o)}>{o.ticker}</button></td>
+                      <td className="px-2 py-1 text-slate-400">{o.edge}</td>
+                      <td className="px-2 py-1 font-mono">buy &lt; <span className="text-sky-300">${o.below}</span> + green close</td>
+                      <td className="px-2 py-1 text-slate-500">fired {o.fire_date}</td>
+                      <td className="px-2 py-1">
+                        {wf && <span className="text-emerald-300">✓ would fill @${wf.entry}</span>}
+                        {!wf && w && <span className="text-slate-400">{w.bars_left} bars left</span>}
+                        {!wf && !w && <span className="text-slate-600">—</span>}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* ❓ needs input — answered automatically by the 17:30 loop (requests_auto); Opus / by hand optional */}
+      {reqs.length > 0 && (
+        <div className="mb-4 rounded border border-amber-900/50 bg-amber-950/20 px-3 py-2">
+          <div className="flex items-center gap-2 flex-wrap mb-1">
+            <span className="text-xs font-semibold text-amber-300">❓ NEEDS INPUT — {reqs.length} open</span>
+            <button onClick={autoAnswer} disabled={autoBusy}
+              className="bg-amber-800 hover:bg-amber-700 rounded px-2 py-0.5 text-xs text-amber-100"
+              title="Answer from the Brain's own data: paper fill = recorded fill; catalyst = SEC report dates (next one is a cadence estimate). The 17:30 loop does this automatically.">
+              {autoBusy ? '…' : '⚙ auto-answer'}
+            </button>
+            <button onClick={() => runOpusAnswers(false)} disabled={ansBusy}
+              className="bg-slate-800 hover:bg-slate-700 rounded px-2 py-0.5 text-xs text-slate-200"
+              title="Preview Opus 5's answers (paper fill = plan price; catalysts never invented — policy answers).">
+              {ansBusy ? '…' : '🧠 opus preview'}
+            </button>
+            <button onClick={() => runOpusAnswers(true)} disabled={ansBusy}
+              className="bg-amber-800 hover:bg-amber-700 rounded px-2 py-0.5 text-xs text-amber-100"
+              title="Record Opus's answers (marked answered_by: opus-5; fill prices apply to the book).">
+              ✅ opus apply
+            </button>
+          </div>
+          {reqs.map(r => {
+            const a = (ans?.answers || []).find(x => x.id === r.id)
+            return (
+              <div key={r.id} className="text-[11px] py-1 border-t border-amber-900/30">
+                <div className="text-slate-300">
+                  <b className="text-sky-300">{r.ticker}</b> · {r.question}
+                  <button className="ml-2 text-slate-500 hover:text-slate-300"
+                    onClick={() => { const v = window.prompt(r.question); if (v != null && v !== '') api.brainAnswer(r.id, v).then(() => load(critique)) }}>
+                    ✍ answer
+                  </button>
+                </div>
+                {a && <div className="text-violet-300/90 mt-0.5">🧠 {a.value}{a.note && <span className="text-slate-500"> · {a.note}</span>}</div>}
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {/* CLOSED TRADES — the autopsy: why each was a good buy or a failure */}
+      {closed.length > 0 && (
+        <div className="mb-4">
+          <div className="text-xs font-semibold text-slate-300 mb-1">CLOSED — win/loss autopsy</div>
+          <div className="rounded border border-slate-800 overflow-hidden">
+            <table className="w-full text-xs">
+              <tbody>
+                {closed.map((c, i) => {
+                  const a = c.analysis || {}
+                  const win = (c.pnl || 0) >= 0
+                  return (
+                    <Fragment key={c.ticker + i}>
+                      <tr className="border-t border-slate-800 hover:bg-slate-800/40">
+                        <td className="px-2 py-1"><button className="font-bold text-sky-300 hover:underline" title="🕯️ chart with entry + exit points" onClick={() => openChart(c)}>{c.ticker}</button></td>
+                        <td className="px-2 py-1"><span className={`px-1 rounded ${tierCls(c.tier)}`} title={c.edge_title}>{c.edge}</span></td>
+                        <td className="px-2 py-1 font-mono">${c.entry}→${c.exit}</td>
+                        <td className={`px-2 py-1 font-mono ${win ? 'text-emerald-300' : 'text-red-300'}`}>${c.pnl} <span className="text-slate-500">({a.ret_pct > 0 ? '+' : ''}{a.ret_pct}% · {a.r_multiple}R)</span></td>
+                        <td className="px-2 py-1"><span className={`px-1 rounded ${QCLS[a.quality] || 'bg-slate-700 text-slate-300'}`} title={a.verdict}>{a.verdict}</span></td>
+                        <td className="px-2 py-1 text-slate-400 truncate max-w-[180px]" title={ATTR_LABEL[a.attribution] || a.attribution}>{ATTR_LABEL[a.attribution] || a.attribution}</td>
+                        <td className="px-2 py-1"><button className="text-slate-500 hover:text-slate-300" onClick={() => setOpenCl(o => ({ ...o, [c.ticker]: !o[c.ticker] }))}>{openCl[c.ticker] ? '▾' : '▸ why'}</button></td>
+                      </tr>
+                      {openCl[c.ticker] && (
+                        <tr className="bg-slate-900/60">
+                          <td colSpan={7} className="px-3 py-2 text-[11px] text-slate-400 leading-relaxed">
+                            <div className="mb-1 text-slate-300">Autopsy — {a.verdict} · planned R:R {a.planned_rr} · exit reason: {c.reason || '—'}</div>
+                            {(a.factors || []).map((f, j) => <div key={j} className="text-slate-500">• {f}</div>)}
+                            <div className="mt-1 text-amber-300/90">💡 {a.lesson}</div>
+                            {/* entry rationale that was recorded when bought */}
+                            {(c.log || []).length > 0 && (
+                              <details className="mt-1"><summary className="cursor-pointer text-slate-500">why it was bought</summary>
+                                <div className="font-mono mt-1">{c.log.map((l, j) => <div key={j}>{j + 1}. {l}</div>)}</div>
+                              </details>
+                            )}
+                            {/* LLM narrative on demand */}
+                            <div className="mt-1">
+                              {!pm[c.ticker] && <button className="text-violet-300 hover:text-violet-200" onClick={() => explain(c.ticker)}>🤖 explain in words</button>}
+                              {pm[c.ticker]?.loading && <span className="text-slate-500">🤖 thinking…</span>}
+                              {pm[c.ticker] && !pm[c.ticker].loading && (
+                                <div className="rounded border border-violet-900/50 bg-violet-950/20 px-2 py-1 mt-0.5">
+                                  <div className="text-slate-300">{pm[c.ticker].narrative}</div>
+                                  {pm[c.ticker].takeaway && <div className="text-violet-300 mt-0.5">→ {pm[c.ticker].takeaway}</div>}
+                                  {pm[c.ticker].llm === false && <div className="text-[10px] text-slate-600 mt-0.5">(LLM off — deterministic autopsy; set ANTHROPIC_API_KEY for a narrative)</div>}
+                                </div>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* LEARNING LOG — the brain's own memory of why it changed its mind */}
+      <div className="mt-5">
+        <button className="text-xs font-semibold text-slate-300 hover:text-slate-100" onClick={() => setShowLog(s => !s)}>
+          {showLog ? '▾' : '▸'} 🧠 LEARNING LOG — {learnLog.length} lessons (own memory)
+        </button>
+        {showLog && (
+          <div className="mt-1 rounded border border-slate-800 bg-slate-900/40 divide-y divide-slate-800/60">
+            {learnLog.length === 0 && <div className="px-3 py-2 text-[11px] text-slate-500">no lessons yet — the brain writes here when it calibrates on trades or re-validates on data.</div>}
+            {[...learnLog].reverse().slice(0, 40).map((l, i) => (
+              <div key={i} className="px-3 py-1.5 text-[11px] flex gap-2">
+                <span className="text-slate-600 font-mono whitespace-nowrap">{l.date}</span>
+                <span>{LOG_ICON[l.kind] || '•'}</span>
+                <span className="text-slate-400">
+                  {l.edge && <b className="text-slate-300">{l.edge}</b>}{l.ticker && <span className="text-sky-400"> {l.ticker}</span>}
+                  {' '}{l.observation}
+                  {l.action && <span className="text-amber-300"> → {l.action}</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* 🛠 engine detail + manual tools (moved here 2026-11-01 — the overview above is the daily read) */}
+      <div className="mt-5">
+        <button className="text-xs font-semibold text-slate-300 hover:text-slate-100" onClick={() => setShowEngine(v => !v)}>
+          {showEngine ? '▾' : '▸'} 🛠 Engine detail & manual tools — regime, today's allocation, Opus console, manual take/close, watchlist
+        </button>
+        {showEngine && (
+          <div className="mt-2 pl-2 border-l border-slate-800">
       {/* 🤖 regime-synth annotation (agent) */}
       {data?.regime_synth && (
         <div className="mb-3 rounded border border-violet-900/60 bg-violet-950/30 px-3 py-2">
@@ -270,70 +445,6 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
         )}
       </div>
 
-      {/* 🎯 pending pullback orders (waiting for their dip-and-reclaim trigger) */}
-      {(pend?.orders?.length > 0) && (
-        <div className="mb-4">
-          <div className="text-xs font-semibold text-sky-300 mb-1">🎯 PENDING PULLBACK ORDERS</div>
-          <div className="rounded border border-slate-800 overflow-hidden">
-            <table className="w-full text-xs">
-              <tbody>
-                {pend.orders.map(o => {
-                  const w = (pend.waiting || []).find(x => x.ticker === o.ticker)
-                  const wf = (pend.would_fill || []).find(x => x.ticker === o.ticker)
-                  return (
-                    <tr key={o.ticker} className="border-t border-slate-800 hover:bg-slate-800/40">
-                      <td className="px-2 py-1"><button className="font-bold text-sky-300 hover:underline" title="🕯️ chart with signal + trigger" onClick={() => openChart(o)}>{o.ticker}</button></td>
-                      <td className="px-2 py-1 text-slate-400">{o.edge}</td>
-                      <td className="px-2 py-1 font-mono">buy &lt; <span className="text-sky-300">${o.below}</span> + green close</td>
-                      <td className="px-2 py-1 text-slate-500">fired {o.fire_date}</td>
-                      <td className="px-2 py-1">
-                        {wf && <span className="text-emerald-300">✓ would fill @${wf.entry}</span>}
-                        {!wf && w && <span className="text-slate-400">{w.bars_left} bars left</span>}
-                        {!wf && !w && <span className="text-slate-600">—</span>}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* ❓ needs input — the brain's open questions, answerable by Opus or by hand */}
-      {reqs.length > 0 && (
-        <div className="mb-4 rounded border border-amber-900/50 bg-amber-950/20 px-3 py-2">
-          <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className="text-xs font-semibold text-amber-300">❓ NEEDS INPUT — {reqs.length} open</span>
-            <button onClick={() => runOpusAnswers(false)} disabled={ansBusy}
-              className="bg-slate-800 hover:bg-slate-700 rounded px-2 py-0.5 text-xs text-slate-200"
-              title="Preview Opus 5's answers (paper fill = plan price; catalysts never invented — policy answers).">
-              {ansBusy ? '…' : '🧠 opus preview'}
-            </button>
-            <button onClick={() => runOpusAnswers(true)} disabled={ansBusy}
-              className="bg-amber-800 hover:bg-amber-700 rounded px-2 py-0.5 text-xs text-amber-100"
-              title="Record Opus's answers (marked answered_by: opus-5; fill prices apply to the book).">
-              ✅ opus apply
-            </button>
-          </div>
-          {reqs.map(r => {
-            const a = (ans?.answers || []).find(x => x.id === r.id)
-            return (
-              <div key={r.id} className="text-[11px] py-1 border-t border-amber-900/30">
-                <div className="text-slate-300">
-                  <b className="text-sky-300">{r.ticker}</b> · {r.question}
-                  <button className="ml-2 text-slate-500 hover:text-slate-300"
-                    onClick={() => { const v = window.prompt(r.question); if (v != null && v !== '') api.brainAnswer(r.id, v).then(() => load(critique)) }}>
-                    ✍ answer
-                  </button>
-                </div>
-                {a && <div className="text-violet-300/90 mt-0.5">🧠 {a.value}{a.note && <span className="text-slate-500"> · {a.note}</span>}</div>}
-              </div>
-            )
-          })}
-        </div>
-      )}
-
       {/* open positions */}
       {positions.length > 0 && (
         <div className="mb-4">
@@ -352,63 +463,6 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
                     <td className="px-2 py-1"><button className="text-red-400 hover:text-red-300" onClick={() => close(p.ticker, p.entry)}>close</button></td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* CLOSED TRADES — the autopsy: why each was a good buy or a failure */}
-      {closed.length > 0 && (
-        <div className="mb-4">
-          <div className="text-xs font-semibold text-slate-300 mb-1">CLOSED — win/loss autopsy</div>
-          <div className="rounded border border-slate-800 overflow-hidden">
-            <table className="w-full text-xs">
-              <tbody>
-                {closed.map((c, i) => {
-                  const a = c.analysis || {}
-                  const win = (c.pnl || 0) >= 0
-                  return (
-                    <Fragment key={c.ticker + i}>
-                      <tr className="border-t border-slate-800 hover:bg-slate-800/40">
-                        <td className="px-2 py-1"><button className="font-bold text-sky-300 hover:underline" title="🕯️ chart with entry + exit points" onClick={() => openChart(c)}>{c.ticker}</button></td>
-                        <td className="px-2 py-1"><span className={`px-1 rounded ${tierCls(c.tier)}`} title={c.edge_title}>{c.edge}</span></td>
-                        <td className="px-2 py-1 font-mono">${c.entry}→${c.exit}</td>
-                        <td className={`px-2 py-1 font-mono ${win ? 'text-emerald-300' : 'text-red-300'}`}>${c.pnl} <span className="text-slate-500">({a.ret_pct > 0 ? '+' : ''}{a.ret_pct}% · {a.r_multiple}R)</span></td>
-                        <td className="px-2 py-1"><span className={`px-1 rounded ${QCLS[a.quality] || 'bg-slate-700 text-slate-300'}`} title={a.verdict}>{a.verdict}</span></td>
-                        <td className="px-2 py-1 text-slate-400 truncate max-w-[180px]" title={ATTR_LABEL[a.attribution] || a.attribution}>{ATTR_LABEL[a.attribution] || a.attribution}</td>
-                        <td className="px-2 py-1"><button className="text-slate-500 hover:text-slate-300" onClick={() => setOpenCl(o => ({ ...o, [c.ticker]: !o[c.ticker] }))}>{openCl[c.ticker] ? '▾' : '▸ why'}</button></td>
-                      </tr>
-                      {openCl[c.ticker] && (
-                        <tr className="bg-slate-900/60">
-                          <td colSpan={7} className="px-3 py-2 text-[11px] text-slate-400 leading-relaxed">
-                            <div className="mb-1 text-slate-300">Autopsy — {a.verdict} · planned R:R {a.planned_rr} · exit reason: {c.reason || '—'}</div>
-                            {(a.factors || []).map((f, j) => <div key={j} className="text-slate-500">• {f}</div>)}
-                            <div className="mt-1 text-amber-300/90">💡 {a.lesson}</div>
-                            {/* entry rationale that was recorded when bought */}
-                            {(c.log || []).length > 0 && (
-                              <details className="mt-1"><summary className="cursor-pointer text-slate-500">why it was bought</summary>
-                                <div className="font-mono mt-1">{c.log.map((l, j) => <div key={j}>{j + 1}. {l}</div>)}</div>
-                              </details>
-                            )}
-                            {/* LLM narrative on demand */}
-                            <div className="mt-1">
-                              {!pm[c.ticker] && <button className="text-violet-300 hover:text-violet-200" onClick={() => explain(c.ticker)}>🤖 explain in words</button>}
-                              {pm[c.ticker]?.loading && <span className="text-slate-500">🤖 thinking…</span>}
-                              {pm[c.ticker] && !pm[c.ticker].loading && (
-                                <div className="rounded border border-violet-900/50 bg-violet-950/20 px-2 py-1 mt-0.5">
-                                  <div className="text-slate-300">{pm[c.ticker].narrative}</div>
-                                  {pm[c.ticker].takeaway && <div className="text-violet-300 mt-0.5">→ {pm[c.ticker].takeaway}</div>}
-                                  {pm[c.ticker].llm === false && <div className="text-[10px] text-slate-600 mt-0.5">(LLM off — deterministic autopsy; set ANTHROPIC_API_KEY for a narrative)</div>}
-                                </div>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                      )}
-                    </Fragment>
-                  )
-                })}
               </tbody>
             </table>
           </div>
@@ -500,34 +554,16 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
         </div>
       )}
 
-      {/* LEARNING LOG — the brain's own memory of why it changed its mind */}
-      <div className="mt-5">
-        <button className="text-xs font-semibold text-slate-300 hover:text-slate-100" onClick={() => setShowLog(s => !s)}>
-          {showLog ? '▾' : '▸'} 🧠 LEARNING LOG — {learnLog.length} lessons (own memory)
-        </button>
-        {showLog && (
-          <div className="mt-1 rounded border border-slate-800 bg-slate-900/40 divide-y divide-slate-800/60">
-            {learnLog.length === 0 && <div className="px-3 py-2 text-[11px] text-slate-500">no lessons yet — the brain writes here when it calibrates on trades or re-validates on data.</div>}
-            {[...learnLog].reverse().slice(0, 40).map((l, i) => (
-              <div key={i} className="px-3 py-1.5 text-[11px] flex gap-2">
-                <span className="text-slate-600 font-mono whitespace-nowrap">{l.date}</span>
-                <span>{LOG_ICON[l.kind] || '•'}</span>
-                <span className="text-slate-400">
-                  {l.edge && <b className="text-slate-300">{l.edge}</b>}{l.ticker && <span className="text-sky-400"> {l.ticker}</span>}
-                  {' '}{l.observation}
-                  {l.action && <span className="text-amber-300"> → {l.action}</span>}
-                </span>
-              </div>
-            ))}
           </div>
         )}
       </div>
 
       <p className="text-[10px] text-slate-500 mt-4 max-w-3xl leading-relaxed">
-        Chain: regime permission (L2) → registry edge fired (L3/4) → risk-sizing 1%/trade + R:R gate (L5)
-        → portfolio 6%-risk / sector / drawdown envelope (L8) → BUY → book (L9). Closed trades are
-        auto-dissected against the edge's base-rate (win/loss autopsy). The brain learns two ways:
-        calibrate() on its own outcomes + revalidate() on the data — both write lessons to the log above.
+        How it runs: 📘 STRICT takes the rule book's candidates; 📗 FULL is the routine's own take/skip on the same
+        candidates with a dossier. Both are paper books with the same policy (book_equal): dip-and-reclaim entry,
+        hard 15 % stop from the fill, ATR×12 trail, 60-bar time stop, equal weight (equity / 10) × regime / gate
+        multipliers, 10 slots. Closed trades are dissected against the setup's base rate; calibrate() and
+        revalidate() write their lessons to the learning log.
       </p>
     </div>
   )

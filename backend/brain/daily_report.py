@@ -252,6 +252,16 @@ def main() -> None:
     compare = [_book_row("📘 STRICT", book, len(take.get("placed", []) or []) + len(take.get("skipped", []) or [])),
                _book_row("📗 FULL", _j(os.path.join(HERE, "book_full.json"), {"starting_capital": 10000.0, "positions": [], "closed": []}),
                          len(full_today))]
+    # 📗 FULL open positions at the latest DB close (the Brain panel's overview shows both books — user 2026-11-01)
+    fdoc = _j(os.path.join(HERE, "book_full.json"), {"positions": []}); fpos = fdoc.get("positions", [])
+    _, fcl = _db_max_and_closes([q["ticker"] for q in fpos])
+    prow_full = []
+    for p in fpos:
+        c, d = fcl.get(p["ticker"], (None, None))
+        u = (c - p["entry"]) * p["shares"] if c else 0.0
+        prow_full.append({"ticker": p["ticker"], "edge": p.get("edge_title") or p.get("edge"), "opened": p.get("opened"),
+                          "entry": p["entry"], "stop": p.get("stop"), "shares": p["shares"], "last": c, "last_date": d,
+                          "unrealized": round(u, 2), "unrealized_pct": round((c / p["entry"] - 1) * 100, 2) if c else None})
     health = health_rows(dmax)
     status = "FAIL" if any(h["status"] == "FAIL" for h in health) else ("WARN" if any(h["status"] == "WARN" for h in health) else "OK")
     equity = round(start + realized + unreal, 2)
@@ -307,7 +317,7 @@ def main() -> None:
     for i, r in enumerate(closed):
         r["id"] = f"c{i + 1}"
     for name, rows in (("summary", summary), ("history", hist), ("health", health), ("positions", prow), ("decisions", dec),
-                       ("closed", closed), ("notes", notes), ("compare", compare)):
+                       ("closed", closed), ("notes", notes), ("compare", compare), ("positions_full", prow_full)):
         tmp = os.path.join(OUT, name + ".json.tmp")
         with open(tmp, "w") as f:
             json.dump(rows, f, ensure_ascii=False, default=str)

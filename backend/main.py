@@ -4351,6 +4351,67 @@ def api_brain_answer_requests(apply: bool = False):
         return {"error": str(e)}
 
 
+@app.get("/api/brain/auto-answer")
+def api_brain_auto_answer(apply: bool = False):
+    """❓ The routine answers the brain's own open questions from its own data (user 2026-11-01): paper fill = the
+    recorded paper fill; catalyst = SEC report dates (next one marked as a cadence estimate). Unanswerable ones stay
+    open in `left`. apply=false previews."""
+    try:
+        from brain.requests_auto import auto_answer
+        return auto_answer(apply=apply)
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.get("/api/brain/overview")
+def api_brain_overview():
+    """🧠 One read for the Brain panel's top block (user 2026-11-01: "it is not clear what is happening"): the routine's
+    daily report files (reports/brain_daily — summary, both books, health, heartbeat, today's decisions, notes, open
+    positions of both books) + when each was built + the daily schedule. Read-only, no frame build."""
+    import json as _json
+    from datetime import datetime as _dt
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reports", "brain_daily")
+
+    def rd(name, default):
+        p = os.path.join(base, name + ".json")
+        try:
+            with open(p) as f:
+                return _json.load(f), _dt.fromtimestamp(os.path.getmtime(p)).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            return default, None
+    out = {}
+    for k, d in (("summary", []), ("compare", []), ("health", []), ("heartbeat", {}), ("decisions", []), ("notes", []),
+                 ("positions", []), ("positions_full", []), ("history", [])):
+        out[k], out[k + "_at"] = rd(k, d)
+    out["routine_notes_at"] = rd("notes_today", [])[1]
+    try:
+        from brain.requests import list_requests
+        out["open_questions"] = len(list_requests("open"))
+    except Exception:
+        out["open_questions"] = None
+    out["schedule"] = [
+        {"at": "03:00", "what": "nightly data update (bars, stores, signals)"},
+        {"at": "11:00", "what": "brain learn — calibrate + revalidate"},
+        {"at": "11:30", "what": "🫀 heartbeat (morning checks)"},
+        {"at": "17:30", "what": "📘 STRICT paper loop — close exits, fill dip orders, queue new orders, answer questions"},
+        {"at": "18:15", "what": "🧠 routine — 📗 FULL decisions, fixes, report, dashboard"},
+        {"at": "19:45", "what": "🫀 heartbeat (evening checks)"},
+    ]
+    return out
+
+
+@app.get("/api/brain/rebuild-report")
+def api_brain_rebuild_report():
+    """Re-run brain/daily_report.py (read-only report builder) so the overview reflects the books right now."""
+    import subprocess
+    try:
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "brain", "daily_report.py")],
+                           capture_output=True, text=True, timeout=300, cwd=os.path.dirname(os.path.abspath(__file__)))
+        return {"rc": r.returncode, "tail": (r.stdout or r.stderr)[-400:]}
+    except Exception as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/brain/learning-log")
 def api_brain_learning_log():
     """🧠 The brain's own growing memory — why it changed its mind over time."""

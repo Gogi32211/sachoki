@@ -513,7 +513,15 @@ def auto_take(max_age: int = 1, apply: bool = False) -> dict:
             placed.append({"ticker": tk, "edge": d.get("edge"), "below": pb["below"],
                            "fire_date": pb["fire_date"], "shares": d.get("shares"),
                            "preview": not apply})
-    return {"applied": apply, "as_of": res.get("as_of"), "n_allocated": len(allocated),
+    # ❓ answer the brain's own open questions (paper fill = recorded fill, SEC report dates) — user 2026-11-01
+    autoans = None
+    if apply:
+        try:
+            from .requests_auto import auto_answer
+            a = auto_answer(apply=True); autoans = {"answered": len(a["answered"]), "left": len(a["left"])}
+        except Exception as e:
+            autoans = {"error": str(e)[:160]}
+    return {"applied": apply, "as_of": res.get("as_of"), "n_allocated": len(allocated), "auto_answered": autoans,
             "taken": fills["filled"],                    # backward-compat: fills open positions
             "placed": placed, "expired": fills["expired"], "waiting": fills["waiting"],
             "skipped": skipped, "opus": opus.get("summary"), "opus_model": opus.get("model"),

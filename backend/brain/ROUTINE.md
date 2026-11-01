@@ -22,6 +22,13 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
      between 17:30 and 23:59 Tbilisi on a US trading day (they act at the open price of the paper book).
    - anything outside the Brain (data pipeline, stores, UI): do NOT fix — describe it in the notes with the exact
      error, so the user can ask for it.
+2¼. **❓ Answer every open question yourself (user 2026-11-01: "the routine answers all open questions itself")**:
+   `cd backend && .venv/bin/python -m brain.requests_auto apply` answers fill_price (paper fill = the recorded fill)
+   and catalyst (SEC report dates; the next date is a cadence ESTIMATE) automatically — the 17:30 loop and
+   `fullbook apply` also run it. For every id it lists under `left`, find the answer in the Brain's own data
+   (book files, dossier, logs) and record it with
+   `from brain import requests; requests.answer("<id>", "<answer>", by="routine")`. Never invent a fact — "unknown,
+   treated as none" is a valid answer. Goal: 0 open questions at the end of every run; never ask the user.
 2½. **📗 Brain-FULL (second paper book, user 2026-10-24)** — only on a US trading day, after the 17:30 paper loop:
    - `cd backend && .venv/bin/python -m brain.fullbook candidates` → `reports/brain_daily/full_candidates.json`: today's
      eligible candidates exactly as the rule book saw them (`strict_allocated` marks the ones STRICT queued), each with

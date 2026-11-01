@@ -178,6 +178,9 @@ export const api = {
   brainAutoTake: (apply = false, maxAge = 1) =>
     get(`/api/brain/auto-take?apply=${apply}&max_age=${maxAge}`),
   brainAnswerRequests: (apply = false) => get(`/api/brain/answer-requests?apply=${apply}`),
+  brainAutoAnswer: (apply = false) => get(`/api/brain/auto-answer?apply=${apply}`),
+  brainOverview: () => get('/api/brain/overview'),
+  brainRebuildReport: () => get('/api/brain/rebuild-report'),
 
   // DB-sourced bars (stored OHLC + 6-line chart codes, matches Sequence Builder)
   studioBars: (ticker, limit = 300, tf = '1d') =>
