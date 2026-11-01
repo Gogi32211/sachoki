@@ -1,0 +1,24 @@
+[   38s] frame 32689523 ok 14331216
+[   52s] token rows hist 18136282 prod 5251654
+[  159s] token rows on frame 23225924 hist hit 0.9963 prod hit 0.9819
+[  191s] vocab {'c': 26, 'f': 293, 'sx': 4, 'bw': 16, 'gr': 13, 'q5': 31, 'vb': 5} red-L34 bars 512917
+[  191s] rules usable 3504 skipped (token never seen) 0
+[  195s] chunk 0 seq hits 361495 ens 75219
+[  198s] chunk 1000000 seq hits 367373 ens 78226
+[  201s] chunk 2000000 seq hits 364125 ens 76636
+[  204s] chunk 3000000 seq hits 363589 ens 76101
+[  208s] chunk 4000000 seq hits 363146 ens 75711
+[  211s] chunk 5000000 seq hits 364255 ens 76648
+[  214s] chunk 6000000 seq hits 363394 ens 76496
+[  217s] chunk 7000000 seq hits 362850 ens 74981
+[  220s] chunk 8000000 seq hits 363483 ens 76484
+[  223s] chunk 9000000 seq hits 360888 ens 74917
+[  226s] chunk 10000000 seq hits 365871 ens 77185
+[  229s] chunk 11000000 seq hits 366597 ens 77442
+[  233s] chunk 12000000 seq hits 367011 ens 77655
+[  235s] chunk 13000000 seq hits 249612 ens 51675
+[  235s] parity 1.0 []
+[  240s] coverage {'MINE': {'bars': 4932905, 'seq_up': 0.1933, 'seq_dn': 0.1621, 'seq_tail': 0.0088, 'ens_up': 0.0512, 'ens_dn': 0.0249}, 'VERIFY': {'bars': 5848147, 'seq_up': 0.1906, 'seq_dn': 0.1615, 'seq_tail': 0.0083, 'ens_up': 0.0503, 'ens_dn': 0.0243}, 'HOLDOUT': {'bars': 2594586, 'seq_up': 0.2083, 'seq_dn': 0.1553, 'seq_tail': 0.008, 'ens_up': 0.0574, 'ens_dn': 0.0234}}
+[  248s] H1_SEQ NULL Δ -0.011 M/V/H 0.037 -0.052 1.135 bound -0.099 yrs 7/18 up20 {'MINE': [53.3, 52.5, 52.9], 'VERIFY': [54.2, 53.4, 53.8], 'HOLDOUT': [54.5, 45.9, 50.4]}
+[  252s] H2_ENS NULL Δ 0.061 M/V/H 0.064 0.058 1.424 bound -0.085 yrs 7/18 up20 {'MINE': [53.5, 52.1, 52.9], 'VERIFY': [54.0, 53.0, 53.8], 'HOLDOUT': [55.4, 43.4, 50.4]}
+[  260s] written RESULT.json {'H1_SEQ': 'NULL', 'H2_ENS': 'NULL'}
