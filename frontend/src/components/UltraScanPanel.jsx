@@ -2303,6 +2303,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
       }
       return true
     })
+    // text columns sort as text — a missing value must be '' not 0, or number−string = NaN breaks the order
+    const _STR_SORT_COLS = new Set(['tz_sig', 'tz_wlnbb_full_suffix', 'tz_wlnbb_bar_gap_range', 'tz_wlnbb_bar_line5'])
     // sort: when any profile filter active, sort by profile_score then UV3 (was the hidden Score)
     const mul = sortDir === 'asc' ? 1 : -1
     if (sweetSpotFilter || buildingFilter || watchFilter) {
@@ -2322,7 +2324,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
           : col === 'lsg' ? (getAnatomy(r.ticker)?.lsg_pct ?? -1)
           : col === 'gex' ? gexSortVal(r.ticker)
           : col === 'vrp' ? vrpSortVal(r.ticker)
-          : (r[col] ?? 0)
+          : (r[col] ?? (_STR_SORT_COLS.has(col) ? '' : 0))
         const av = getVal(a)
         const bv = getVal(b)
         if (typeof av === 'string') return mul * av.localeCompare(bv)

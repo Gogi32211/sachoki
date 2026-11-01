@@ -623,7 +623,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) - (SHOW_OLD_SCORES ? 0 : (variant === 'ultra' ? 4 : 3)) + 1 + 1 + 1 + 1 + 1  // ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
+  const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) - (SHOW_OLD_SCORES ? 0 : (variant === 'ultra' ? 4 : 3)) + 1 + 1 + 1 + 1 + 1 + (variant === 'ultra' ? 3 : 0)  // +3 SFX·G/R·L5 (2026-11-01) · ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const SortTh = ({ col, children, cls = '' }) => (
@@ -699,6 +699,12 @@ export default function ScannerDataGrid({
             <SortTh col="rtb_total" cls="text-center min-w-[40px]">RTB</SortTh>
             {/* T/Z */}
             <SortTh col="tz_sig" cls="text-center min-w-[44px]">T/Z</SortTh>
+            {/* SFX · G/R · L5 — the Studio exact-bar codes, same as the Superchart rows (user 2026-11-01) */}
+            {variant === 'ultra' && <>
+              <SortTh col="tz_wlnbb_full_suffix" cls="text-center min-w-[40px]" title="SFX — the latest bar's full suffix code (Studio 'suffix' slot, Superchart SFX row). Candle descriptor, not a measured signal.">SFX</SortTh>
+              <SortTh col="tz_wlnbb_bar_gap_range" cls="text-center min-w-[44px]" title="G/R — gap/range code of the latest bar (Studio 'gap/rng' slot, Superchart G/R row): gap class G1-G3 from the previous close, then the range class. Candle descriptor, not a measured signal.">G/R</SortTh>
+              <SortTh col="tz_wlnbb_bar_line5" cls="text-center min-w-[60px]" title="L5 — the TZ script's 5th label line on the latest bar (Studio 'l5' slot, Superchart L5 row). Candle descriptor, not a measured signal.">L5</SortTh>
+            </>}
             {/* 🔄 TURN% — chance the latest bar is a 3-bar pivot (TURN_PCT_V1, 2026-10-11) */}
             <SortTh col="turn_pct" cls="text-center min-w-[40px]" title="🔄 TURN% — შანსი, რომ დღევანდელი ბარი შემობრუნების წერტილია (3-ბარიანი პივოტი, ძირი ან მწვერვალი). ადგილმდებარეობა × 15m მდგომარეობა; შემოწმებული 2024-26-ზე (ზედა 10% → 47% vs საშუალო 20%). მიმართულებას არ ამბობს.">🔄</SortTh>
             {/* 🔄+ TURN%+ — TURN% + bar anatomy + RSI/CCI + 1H/4H (TURN_BOOST_V1, 2026-10-11) */}
@@ -1141,6 +1147,20 @@ export default function ScannerDataGrid({
                     </div>
                   )}
                 </td>
+
+                {/* SFX · G/R · L5 — Studio exact-bar codes (user 2026-11-01) */}
+                {variant === 'ultra' && <>
+                  <td className="px-1 py-1 text-center font-mono text-[10px] text-slate-300 whitespace-nowrap">
+                    {r.tz_wlnbb_full_suffix || <span className="text-gray-700">—</span>}
+                  </td>
+                  <td className={`px-1 py-1 text-center font-mono text-[10px] whitespace-nowrap ${
+                    /^G3/.test(r.tz_wlnbb_bar_gap_range || '') ? 'text-amber-300' : /^G[12]/.test(r.tz_wlnbb_bar_gap_range || '') ? 'text-slate-200' : 'text-slate-400'}`}>
+                    {r.tz_wlnbb_bar_gap_range || <span className="text-gray-700">—</span>}
+                  </td>
+                  <td className="px-1 py-1 text-center font-mono text-[10px] text-slate-300 whitespace-nowrap">
+                    {r.tz_wlnbb_bar_line5 || <span className="text-gray-700">—</span>}
+                  </td>
+                </>}
 
                 {/* 🔄 TURN% */}
                 <td className="px-1 py-1 text-center whitespace-nowrap font-mono text-[11px]"
