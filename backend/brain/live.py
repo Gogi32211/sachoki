@@ -279,7 +279,7 @@ def _bar_states(tickers: list[str]) -> dict:
 
 def run_universe(*, max_age: int = 0, regime: dict | None = None,
                  open_positions: list[dict] | None = None, drawdown: float = 0.0,
-                 losing_streak: int = 0, limit: int = 200, critique: bool = False) -> dict:
+                 losing_streak: int = 0, limit: int = 200, critique: bool = False, only: list | None = None) -> dict:
     """max_age: fires this many bars old or newer (0 = fired today). Returns
     {regime, as_of, n_candidates, decisions:[...BUY plans...]}."""
     import duckdb
@@ -328,9 +328,11 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
         if pairs:
             fired[t] = [c for c, _ in pairs]
             fire_age[t] = min(age for _, age in pairs)   # freshest registry fire = bar D
+    if only:                                            # 🗣 brain.ask — one ticker through the same path (2026-11-01)
+        fired = {t: v for t, v in fired.items() if t in set(only)}
     if not fired:
         return {"regime": reg, "as_of": None, "n_candidates": 0, "decisions": [],
-                "note": "no registry-edge fires today"}
+                "note": "no registry-edge fires today", "decided": {}}
 
     # price + 20d ADV$ for the fired tickers
     tickers = list(fired)
@@ -380,7 +382,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     decisions = []
     # 🧭 per-ticker trace of today's run (2026-11-01, user: "make the decision process understandable") — every fired
     # ticker with the stage it reached and why it stopped; auto_take(apply) writes it to reports/brain_daily/day_trace.json
-    trace = {}
+    trace, decided = {}, {}
     for t, cols in fired.items():
         trace[t] = {"ticker": t, "setups": list(cols)[:6], "stage": "fired", "reason": ""}
         if t in held:                                  # already in the book — skip
@@ -394,6 +396,8 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
                          bar_state=bar_state.get(t),
                          open_positions=open_positions, drawdown=drawdown,
                          losing_streak=losing_streak, regime=reg, equity=acct.get("equity"))
+        if only:
+            decided[t] = d
         if d.get("decision") != "BUY":
             r_ = str(d.get("reason") or "")
             stg = ("gate" if r_.startswith("gate:") else "no_edge" if r_.startswith("no registry edge") else
@@ -475,7 +479,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
            "open_positions": open_positions,           # current book (skipped from candidates)
            "allocated": allocated,                     # buy THESE today (fit the risk budget)
            "watchlist": decisions[:limit],             # all eligible, ranked (for context)
-           "trace": list(trace.values())}
+           "trace": list(trace.values()), "decided": decided}
     if critique:
         out["regime_synth"] = synth
         out["vetoed"] = vetoed

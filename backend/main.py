@@ -4452,6 +4452,18 @@ def api_brain_proposal_decide(body: dict = Body(...)):
         return {"error": str(e)}
 
 
+@app.get("/api/brain/ask")
+def api_brain_ask(ticker: str, llm: bool = True):
+    """🗣 Ask the Brain: would it buy TICKER now, and why / why not. Runs the ticker through the live decision path
+    (setups → 20 gates → sizing) + its slot in the last run + books / drift / report date, and a Georgian explanation by
+    Claude from those facts only (brain/ask.py). Read-only."""
+    try:
+        from brain.ask import explain
+        return explain(ticker, use_llm=llm)
+    except Exception as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/brain/rebuild-report")
 def api_brain_rebuild_report():
     """Re-run brain/daily_report.py (read-only report builder) so the overview reflects the books right now."""

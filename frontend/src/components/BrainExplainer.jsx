@@ -134,50 +134,83 @@ function StageList({ tr, picked, onTicker }) {
   )
 }
 
-function WhyLookup({ tr, ov, q, setQ }) {
-  const t = q.trim().toUpperCase()
-  const row = (tr?.rows || []).find(r => r.ticker === t)
-  const pos = [...(ov?.positions || []).map(p => ({ ...p, book: '📘 STRICT' })), ...(ov?.positions_full || []).map(p => ({ ...p, book: '📗 FULL' }))].filter(p => p.ticker === t)
-  const fullDec = (ov?.decisions || []).filter(d => d.ticker === t && String(d.action).startsWith('FULL'))
-  const ans = (ov?.answers || []).filter(a => a.ticker === t)
-  const order = ['fired', 'considered', 'passed_gates', 'allocated', 'ordered', 'filled']
-  const reached = row ? ({ held: 1, no_price: 1, gate: 1, no_edge: 1, regime: 1, sizing: 1, eligible: 2, not_allocated: 2, allocated: 3, skipped: 3, ordered: 4, filled: 5 }[row.stage] ?? 0) : -1
+const VERDICT = {
+  YES: ['✅ კი — იყიდდა', 'bg-emerald-800 text-emerald-100'],
+  QUALIFIES_NO_SLOT: ['🟡 გაიარა, მაგრამ ადგილი არ ჰქონდა', 'bg-amber-800 text-amber-100'],
+  QUALIFIES: ['🟢 გაიარა — 17:30-ზე გადაწყდება', 'bg-sky-800 text-sky-100'],
+  WAITING: ['⏳ ორდერი უკვე დგას', 'bg-sky-900 text-sky-100'],
+  OWNED: ['📘 უკვე გვიჭირავს', 'bg-slate-700 text-slate-100'],
+  NO: ['⛔ არა', 'bg-red-900 text-red-100'],
+}
+
+// 🗣 the "Ask the Brain" agent (brain/ask.py): one ticker through the live decision path + a Georgian explanation
+function AskBrain({ q, setQ }) {
+  const [res, setRes] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [showGates, setShowGates] = useState(false)
+  const ask = (tk) => {
+    const t = (tk || q).trim().toUpperCase(); if (!t) return
+    setBusy(true); setRes(null)
+    api.brainAsk(t).then(setRes).catch(e => setRes({ error: String(e?.message || e) })).finally(() => setBusy(false))
+  }
+  const v = res && VERDICT[res.verdict]
+  const gates = (res?.steps || []).filter(s => s.stage === 'gate')
+  const chain = (res?.steps || []).filter(s => s.stage !== 'gate')
+  const vetoGate = gates.find(g => !g.ok)
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-3">
-      <div className="flex items-center gap-2 mb-2">
-        <span className="text-sm text-slate-200">🔎 Why — or why not?</span>
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="ticker, e.g. NVDA"
+    <div className="rounded-lg border border-violet-800/60 bg-violet-950/10 px-4 py-3">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-sm text-slate-100">🗣 ჰკითხე Brain-ს — იყიდდა თუ არა?</span>
+        <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => e.key === 'Enter' && ask()} placeholder="ტიკერი, მაგ. NVDA"
           className="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-sm text-slate-100 w-40 uppercase" />
+        <button onClick={() => ask()} disabled={busy} className="px-3 py-1 rounded bg-violet-700 hover:bg-violet-600 text-sm text-white">{busy ? 'ფიქრობს…' : 'ჰკითხე'}</button>
+        <span className="text-[11px] text-slate-500">ნამდვილ გზას გაივლის: სეტაპი → 20 შემოწმება → ზომა → ადგილი · ~10-30 წმ</span>
       </div>
-      {!t && <div className="text-[12px] text-slate-500">Type any ticker — or click one in the funnel lists — to see where it stopped and why.</div>}
-      {t && !row && !pos.length && (
-        <div className="text-[12px] text-slate-400">{t}: no validated setup fired on it in the last run, so the Brain did not look at it. That is the most common answer — the Brain only trades the setups in its registry.</div>
-      )}
-      {t && row && (
-        <div className="flex items-center gap-1 flex-wrap mb-2">
-          {order.map((k, i) => {
-            const ok = i <= reached, stop = i === reached + 1 && row.stage !== 'filled'
-            return (
-              <div key={k} className="flex items-center gap-1">
-                <span className={`px-2 py-0.5 rounded text-[11px] ${ok ? 'bg-emerald-900 text-emerald-200' : stop ? 'bg-red-900/70 text-red-200' : 'bg-slate-800 text-slate-500'}`}>
-                  {ok ? '✓' : stop ? '✗' : '·'} {STAGES[i].label}
-                </span>
-                {i < order.length - 1 && <span className="text-slate-600">→</span>}
-              </div>
-            )
-          })}
+      {res?.error && <div className="mt-2 text-[12px] text-red-300">{res.error}</div>}
+      {res && !res.error && (
+        <div className="mt-3 space-y-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-lg font-bold text-slate-100">{res.ticker}</span>
+            <span className={`px-2 py-0.5 rounded text-sm font-semibold ${v?.[1] || 'bg-slate-700'}`}>{v?.[0] || res.verdict}</span>
+            <span className="text-[11px] text-slate-500">{res.asked}{res.llm === 'cli' ? ' · ახსნა: Claude (ლოკალური CLI)' : res.llm ? ' · ახსნა: Claude API' : ' · ახსნა: ლოკალური შაბლონი'}</span>
+          </div>
+          <div className="text-[14px] text-slate-200 whitespace-pre-wrap leading-relaxed rounded bg-slate-900/60 px-3 py-2">{res.explanation_ka}</div>
+          <div className="flex items-center gap-1 flex-wrap">
+            {chain.map((s, i) => (
+              <span key={i} className="flex items-center gap-1">
+                <span className={`px-2 py-0.5 rounded text-[11px] ${s.ok ? 'bg-emerald-900 text-emerald-200' : 'bg-red-900/70 text-red-200'}`} title={s.text}>{s.ok ? '✓' : '✗'} {s.stage}</span>
+                {i === 1 && gates.length > 0 && <span className={`px-2 py-0.5 rounded text-[11px] ${vetoGate ? 'bg-red-900/70 text-red-200' : 'bg-emerald-900 text-emerald-200'}`}>{vetoGate ? '✗' : '✓'} {gates.length} gates</span>}
+                {i < chain.length - 1 && <span className="text-slate-600">→</span>}
+              </span>
+            ))}
+          </div>
+          <div className="text-[12px] text-slate-400 space-y-0.5">
+            {chain.map((s, i) => <div key={i}><span className="text-slate-500">{s.stage}:</span> {s.text}</div>)}
+          </div>
+          {gates.length > 0 && (
+            <div>
+              <button onClick={() => setShowGates(x => !x)} className="text-[11px] text-slate-400 hover:text-slate-200">{showGates ? '▾' : '▸'} 20 შემოწმება დეტალურად</button>
+              {showGates && (
+                <div className="mt-1 grid md:grid-cols-2 gap-x-4 gap-y-0.5">
+                  {gates.map((g, i) => (
+                    <div key={i} className="text-[11px]">
+                      <span className={g.ok ? (g.applicable === false ? 'text-slate-500' : 'text-emerald-300') : 'text-red-300'}>{g.ok ? (g.applicable === false ? '○' : '✓') : '✗'} {g.gate}</span>
+                      {g.mult != null && g.mult !== 1 && <span className="text-amber-300"> ×{g.mult}</span>}
+                      <span className="text-slate-500"> — {g.text}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          <div className="text-[11px] text-slate-500 space-y-0.5">
+            {res.facts?.next_report && <div>📅 {res.facts.next_report}</div>}
+            {res.facts?.setup_drift && <div>📊 სეტაპი: {res.facts.setup_drift.status} — {res.facts.setup_drift.reason}</div>}
+            {(res.facts?.claude_full || []).map((c, i) => <div key={i}>📗 Claude {c.date}: {c.action} — {c.reason}</div>)}
+            {res.facts?.last_run?.built && <div>ბოლო სრული გაშვება: {res.facts.last_run.built}{res.facts.last_run.preview ? ' (preview)' : ''} · შემოწმება გაიარა {res.facts.last_run.pool} · ადგილი {res.facts.last_run.slots_given}</div>}
+          </div>
         </div>
       )}
-      {t && row && (
-        <div className="text-[12px] text-slate-300">
-          <b>{(STAGE_WORD[row.stage] || [])[0]} {(STAGE_WORD[row.stage] || [, row.stage])[1]}</b>
-          {row.reason && <span className="text-slate-400"> — {row.reason}</span>}
-          {row.setups?.length > 0 && <div className="text-[11px] text-slate-500 mt-0.5">setups that fired: {row.setups.join(', ')}</div>}
-        </div>
-      )}
-      {pos.map(p => <div key={p.book} className="text-[12px] text-slate-300 mt-1">{p.book}: owned since {p.opened} at ${p.entry} · now {p.unrealized_pct != null ? `${p.unrealized_pct >= 0 ? '+' : ''}${p.unrealized_pct}%` : '—'} · stop ${Number(p.stop).toFixed(2)}</div>)}
-      {fullDec.map((d, i) => <div key={i} className="text-[12px] text-violet-300 mt-1">📗 Claude's second opinion: {d.action.replace('FULL ', '')} — <span className="text-slate-400">{d.why}</span></div>)}
-      {ans.map(a => <div key={a.id} className="text-[11px] text-slate-400 mt-1">❓ {a.kind}: {a.answer}</div>)}
     </div>
   )
 }
@@ -240,8 +273,8 @@ export default function BrainExplainer() {
       </section>
 
       <section>
-        <div className="text-xs font-semibold text-slate-400 mb-2">3 · ASK ABOUT ONE STOCK</div>
-        <WhyLookup tr={tr} ov={ov} q={q} setQ={setQ} />
+        <div className="text-xs font-semibold text-slate-400 mb-2">3 · ჰკითხე ერთ აქციაზე</div>
+        <AskBrain q={q} setQ={setQ} />
       </section>
 
       <section>
