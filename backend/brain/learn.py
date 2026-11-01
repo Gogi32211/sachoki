@@ -105,7 +105,18 @@ def calibrate(apply: bool = False, date: str | None = None) -> dict:
             proposal.update({"edge": eid, "n": n, "hist_win": hist_win,
                              "realized_win": rwin, "posterior_win": round(post, 3)})
             changes.append(proposal)
-            if apply:
+            if apply and proposal["action"] == "promote":
+                # 2026-11-01 (user "promotion only with my ✅"): a promotion INCREASES risk → it becomes a proposal in the
+                # Brain panel (brain/loopclose.py); demotions still apply automatically (they only reduce risk)
+                from .loopclose import queue_proposal
+                queue_proposal({"id": f"promote_{eid}", "kind": "tier_promote", "setup": eid, "from": tier, "to": proposal["to"],
+                                "mult": None, "source": "calibrate",
+                                "ka": f"⬆️ {e.get('title') or eid}: საკუთარ {n} ტრეიდზე win {post:.0%} — დავაწინაუროთ {tier} → {proposal['to']} (სრული ზომა)?",
+                                "evidence": proposal["why"] + f" · ისტორიული win {hist_win} · რეალური {rwin}"})
+                proposal["action"] = "promote (proposed — waits for the user's ✅)"
+                _log_append({"date": date, "kind": "calibration", "edge": eid, "observation": proposal["why"],
+                             "action": f"promotion {tier}->{TIER_UP[tier]} proposed to the user"})
+            elif apply:
                 registry.register({"id": eid, "tier": proposal["to"],
                                    "status": "retired" if proposal["to"] == "retired" else "live"})
                 _log_append({"date": date, "kind": "calibration", "edge": eid,

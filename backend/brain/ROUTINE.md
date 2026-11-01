@@ -29,7 +29,9 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
 2⅓. **🔁 Close the loops (user 2026-11-01)**: `cd backend && .venv/bin/python -m brain.loopclose` — turns drift /
    evals into Georgian PROPOSALS (reports/brain_daily/proposals.json). Never approve them yourself: list every open
    proposal in the notes (kind "proposal", the Georgian sentence); the user approves in the Brain panel or in chat.
-   Approved size proposals are applied by gates (`gate_override`).
+   Approved size proposals are applied by gates (`gate_override`). Since 2026-11-01 risk-INCREASING learning goes
+   through the same queue: calibrate PROMOTIONS (watch → core) and new MINER combos are proposals waiting for the
+   user's ✅ (`loopclose.queue_proposal`); demotions / retirements still apply automatically.
 2½. **📗 Brain-FULL (second paper book, user 2026-10-24)** — only on a US trading day, after the 17:30 paper loop:
    - `cd backend && .venv/bin/python -m brain.fullbook candidates` → `reports/brain_daily/full_candidates.json`: today's
      eligible candidates exactly as the rule book saw them (`strict_allocated` marks the ones STRICT queued), each with

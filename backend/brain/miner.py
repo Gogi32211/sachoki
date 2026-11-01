@@ -242,22 +242,27 @@ def mine(apply: bool = False, months: int = 64, dv_floor: float = 3_000_000,
                              "train_mean": s["train_mean"], "verify_mean": s["verify_mean"],
                              "n_days": s["n_days"], "top_day_share": s["top_day_share"],
                              "dsr": s["dsr"]}}
-            by_id[s["id"]] = rec
-            registry.record(s["id"], "edge", f"Mined: {s['base']} · {s['suffix']}",
-                            definition=f"{s['base']} ∧ {s['cond']} — auto-discovered combo (lift {s['lift']:+.2f}pp, "
-                                       f"DSR {s['dsr']}, train {s['train_mean']:+.2f}/verify {s['verify_mean']:+.2f})",
-                            layer=3, direction="long", action="signal", tier="watch", status="live",
-                            col=s["id"], stats=rec["stats"], source="brain/miner.py", date=date)
+            if s["id"] in by_id:
+                continue                                  # already live
+            # 2026-11-01 (user "promotion only with my ✅"): a new tradable combo INCREASES risk → proposal, not auto-add
+            from .loopclose import queue_proposal
+            queue_proposal({"id": f"mined_{s['id']}", "kind": "miner_add", "setup": s["id"], "mult": None, "source": "miner",
+                            "ka": f"⛏ miner-მა იპოვა: {s['base']} · {s['suffix']} (lift {s['lift']:+.2f}pp, {s['n_days']} დღე, DSR {s['dsr']}) — "
+                                  f"დავამატოთ watch-ად (ნახევარი ზომა)?",
+                            "evidence": f"train {s['train_mean']:+.2f} / verify {s['verify_mean']:+.2f}, top day share {s['top_day_share']}, worst year {s['worst_year']}",
+                            "rec": rec,
+                            "record": {"id": s["id"], "type": "edge", "title": f"Mined: {s['base']} · {s['suffix']}",
+                                       "definition": f"{s['base']} ∧ {s['cond']} — auto-discovered combo (lift {s['lift']:+.2f}pp, "
+                                                     f"DSR {s['dsr']}, train {s['train_mean']:+.2f}/verify {s['verify_mean']:+.2f})",
+                                       "layer": 3, "direction": "long", "action": "signal", "tier": "watch", "status": "live",
+                                       "col": s["id"], "stats": rec["stats"], "source": "brain/miner.py", "date": date}})
             promoted.append(s["id"])
-        with open(_MINED, "w") as f:
-            json.dump(list(by_id.values()), f, indent=2, ensure_ascii=False)
-            f.write("\n")
         try:
             from .learn import _log_append
             _log_append({"date": date, "kind": "combo_mined",
                          "observation": f"searched {n_trials} combos, {len(survivors)} passed OOS gate "
                                         f"(family PBO {pbo})",
-                         "action": f"promoted {len(promoted)}: {', '.join(promoted)}"})
+                         "action": f"proposed {len(promoted)} to the user (✅ needed): {', '.join(promoted)}"})
         except Exception:
             pass
 

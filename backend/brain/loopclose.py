@@ -10,6 +10,7 @@ Rules (deterministic, written before any proposal was made):
   drift 🟡 weakening AND post CI upper < 0 → halve the setup (×0.5)        (significant decay only)
   drift back to 🟢 for an overridden setup → lift the override (×1)
   FULL audit: a flag whose SKIPS beat its TAKES by ≥ 1 pp at 20 d over ≥ 20 decision-days → stop using it as a skip reason
+  queued by other modules (risk-INCREASING changes, user 2026-11-01): calibrate promotions (watch → core), miner combos
 Files: brain/proposals.json (history, statuses) · brain/overrides.json (approved, active) · reports/brain_daily/proposals.json.
 CLI: backend/.venv/bin/python -m brain.loopclose            (refresh proposals)
      backend/.venv/bin/python -m brain.loopclose approve <id> | reject <id>
@@ -43,13 +44,25 @@ def _save(p, obj):
     os.replace(tmp, p)
 
 
+QUEUE = os.path.join(_DIR, "proposals_queue.json")
+
+
+def queue_proposal(p: dict) -> None:
+    """Other Brain modules (learn.calibrate promotions, the miner) put a risk-INCREASING change here instead of applying
+    it (user 2026-11-01: "promotion only with my ✅"). It shows up as a proposal; decide() applies it on approval."""
+    q = _j(QUEUE, [])
+    if any(x["id"] == p["id"] for x in q):
+        return
+    q.append(p); _save(QUEUE, q)
+
+
 def overrides() -> dict:
     """{setup_id: {"mult", "proposal", "approved"}} — read by gates.evaluate()."""
     return _j(OVERRIDES, {})
 
 
 def _candidates() -> list:
-    out = []
+    out = [dict(x) for x in _j(QUEUE, [])]                # promotions / mined combos waiting for the user
     drift = _j(os.path.join(REPORT, "drift.json"), [])
     ov = overrides()
     for r in drift if isinstance(drift, list) else []:
@@ -111,6 +124,22 @@ def decide(pid: str, approve: bool, by: str = "user") -> dict:
         return {"error": f"proposal {pid} is {p['status']}"}
     p["status"] = "approved" if approve else "rejected"
     p["closed"] = datetime.now().strftime("%Y-%m-%d %H:%M"); p["decided_by"] = by
+    if p["kind"] in ("tier_promote", "miner_add"):
+        q = [x for x in _j(QUEUE, []) if x["id"] != pid]; _save(QUEUE, q)
+        if approve:
+            from . import registry
+            from .learn import _log_append
+            if p["kind"] == "tier_promote":
+                registry.register({"id": p["setup"], "tier": p["to"], "status": "live"})
+                _log_append({"date": date.today().isoformat(), "kind": "calibration", "edge": p["setup"],
+                             "observation": p.get("evidence", ""), "action": f"promote {p.get('from')}->{p['to']} (user ✅)"})
+            else:
+                mf = os.path.join(_DIR, "mined_combos.json"); mined = _j(mf, [])
+                mined = [m for m in mined if m.get("id") != p["rec"]["id"]] + [p["rec"]]
+                _save(mf, mined)
+                registry.record(**p["record"])
+                _log_append({"date": date.today().isoformat(), "kind": "combo_mined", "edge": p["rec"]["id"],
+                             "observation": p.get("evidence", ""), "action": "added after user ✅"})
     if approve and p["kind"] == "size_setup":
         ov = overrides()
         if p["mult"] == 1.0:
