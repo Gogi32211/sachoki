@@ -254,7 +254,7 @@ export default function BrainExplainer() {
             </div>
           ))}
         </div>
-        <div className="text-[11px] text-slate-500 mt-2">Engineers: the full component map with files and schedules is in the “🗺 Technical blueprint” tab.</div>
+        <div className="text-[11px] text-slate-500 mt-2">Engineers: the full component map with files, schedules and Georgian explanations is in the “🧩 Node map” tab.</div>
       </section>
     </div>
   )

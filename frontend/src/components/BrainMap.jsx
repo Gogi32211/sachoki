@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { api } from '../api'
-import BrainBlueprint from './BrainBlueprint'
+import BrainCanvas from './BrainCanvas'
 import BrainExplainer from './BrainExplainer'
 
 // 🕸 Brain Map — the brain showing ITSELF: neurons (layers/modules/agents), how it thinks
@@ -230,16 +230,16 @@ function BrainMapClassic() {
 // 🗺 blueprint first (2026-11-01, user: "Brain Map should show the architecture and how decisions are made"); the classic
 // layer list (gaps, requests, discoveries) stays one click away.
 export default function BrainMap() {
-  const [view, setView] = useState('explain')
+  const [view, setView] = useState('nodes')
   return (
     <div>
       <div className="px-4 pt-2 flex gap-1">
-        {[['explain', '🧭 How it decides'], ['blueprint', '🗺 Technical blueprint'], ['classic', '📋 Layers, gaps & requests']].map(([k, l]) => (
+        {[['nodes', '🧩 Node map'], ['explain', '🧭 How it decides'], ['classic', '📋 Layers, gaps & requests']].map(([k, l]) => (
           <button key={k} onClick={() => setView(k)}
             className={`px-2 py-1 text-xs rounded ${view === k ? 'bg-slate-700 text-slate-100' : 'bg-slate-900 text-slate-400 hover:bg-slate-800'}`}>{l}</button>
         ))}
       </div>
-      {view === 'explain' ? <BrainExplainer /> : view === 'blueprint' ? <BrainBlueprint /> : <BrainMapClassic />}
+      {view === 'nodes' ? <BrainCanvas /> : view === 'explain' ? <BrainExplainer /> : <BrainMapClassic />}
     </div>
   )
 }
