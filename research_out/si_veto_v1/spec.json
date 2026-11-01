@@ -1,0 +1,6 @@
+{"name": "SI_VETO_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21 + size-matched SX (SIZE_VS_TRAP_V1); SPEC.md",
+ "question": "Does short interest (DTC level, SI change) on long candidates predict the trade vs size-matched stocks, 2018-2026?",
+ "tests": {"T0_spread_0.3_MINE": "", "H1_DTC_VETO": "", "H2_RISING_SI_VETO": "", "H3_LOW_DTC_BOOSTER": "", "k": 3},
+ "thresholds": {"T0": 0.3, "supported": 0.5, "weak": 0.3, "alpha": "0.05/3", "years": "5/7", "max_year_share": 0.35, "min_days": 200, "min_tickers": 100,
+                "known_from": "strictly before the signal bar", "max_report_age_days": 31, "prev_report_max_gap_days": 20},
+ "windows": {"MINE": ["2018-01-10", "2021-12-31"], "VERIFY": ["2022-01-03", "2024-12-31"], "HOLDOUT": ["2025-01-02", "2026-10-28"]}}
