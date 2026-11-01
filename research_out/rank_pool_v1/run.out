@@ -1,0 +1,14 @@
+[   45s] registry setups mapped 46 candidates 2031814 setups used 36
+[   57s] features {'EV': 1.0, 'RS': 0.979, 'PRICE': 1.0, 'CLEAN': 0.95}
+[   58s] pool days 4342 rows 1968772 {'MINE': 2196, 'VERIFY': 2146}
+[   59s] T0 CURRENT 0.0042 6/9 
+[   60s] T0 EV 0.0052 4/9 
+[   60s] T0 RS 0.0002 6/9 
+[   61s] T0 PRICE 0.0118 7/9 
+[   62s] T0 CLEAN 0.0109 6/9 
+[   70s] a_CURRENT NULL K2/K5/K10 -0.021 0.04 0.104 M/V 0.192 -0.116 bb -0.286 yrs 9/18 p95 0.152 
+[   82s] b_EV NOT JUDGED (T0 STOP) — WEAK K2/K5/K10 0.327 0.335 0.266 M/V 0.272 0.399 bb -0.04 yrs 13/18 p95 0.179 {'diff': 0.295, 'block_bound': -0.142, 'days': 4342}
+[   92s] c_RS NOT JUDGED (T0 STOP) — NULL K2/K5/K10 -0.251 0.22 0.334 M/V -0.007 0.447 bb -0.457 yrs 11/18 p95 0.165 {'diff': 0.19, 'block_bound': -0.588, 'days': 4302}
+[  103s] d_PRICE NOT JUDGED (T0 STOP) — NULL K2/K5/K10 -0.308 -0.213 -0.186 M/V 0.122 -0.556 bb -0.609 yrs 10/18 p95 0.155 {'diff': -0.253, 'block_bound': -0.725, 'days': 4342}
+[  115s] e_CLEAN NOT JUDGED (T0 STOP) — WEAK K2/K5/K10 0.261 0.325 0.235 M/V 0.078 0.578 bb 0.027 yrs 13/18 p95 0.169 {'diff': 0.288, 'block_bound': -0.156, 'days': 4330}
+[  115s] written RESULT.json
