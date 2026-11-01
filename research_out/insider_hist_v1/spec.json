@@ -1,0 +1,6 @@
+{"name": "INSIDER_HIST_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21 + size-matched SX (SIZE_VS_TRAP_V1); SPEC.md",
+ "question": "Do insider open-market purchases (cluster / CEO-CFO / big / dip) beat size-matched comparable stocks, 2006-2026?",
+ "tests": {"T0_any_SX_0.3_MINE": "", "I1_CLUSTER": "", "I2_CEO_CFO": "", "I3_BIG": "", "I4_DIP_BUY": "", "H5_BOOSTER": "", "k": 5},
+ "thresholds": {"T0": 0.3, "supported": 0.5, "weak": 0.3, "alpha": "0.05/5", "years": "11/16", "max_year_share": 0.25, "min_days": 200, "min_tickers": 100,
+                "I1_min_insiders": 2, "I1_window_days": 30, "I1_min_value": 100000, "I2_min_value": 50000, "I3_value": 1000000, "I3_pct": 0.10, "I4_drawdown": 0.20},
+ "windows": {"MINE": ["2006-01-03", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-06-30"]}}
