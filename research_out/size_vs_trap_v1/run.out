@@ -1,0 +1,6 @@
+[   51s] control built 14331216
+[   63s] pool 1969106 {'VERIFY': 1032684, 'MINE': 936422}
+[   63s] T0 {'SX_MINE': 0.147, 'n': 936422, 'STOP': True, 'label': 'SIZE'}
+[   73s] H1 NOT JUDGED (T0 STOP) 0.062 0.147 -0.015 zones 0 placebo {'mean': 0.076, 'p05': 0.054, 'p95': 0.098}
+[   73s] desc {'pool_R2_vs_cell': {'R2': 0.923, 'cell_mean': 0.86}, 'share_bottom_ADV_quintile': 0.136, 'share_by_ADV_quintile': {0: 0.136, 1: 0.199, 2: 0.212, 3: 0.22, 4: 0.234}, 'SX_by_ADV_quintile': {0: 0.129, 1: 0.067, 2: 0.03, 3: 0.062, 4: 0.048}, 'SX_by_band': {0: -0.018, 1: 0.088, 2: 0.074}, 'SX_by_window': {'MINE': 0.147, 'VERIFY': -0.015}}
+[   73s] written

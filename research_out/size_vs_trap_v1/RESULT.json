@@ -1,0 +1,331 @@
+{
+ "spec": "SPEC.md (0e430c0)",
+ "pool": 1969106,
+ "T0": {
+  "SX_MINE": 0.147,
+  "n": 936422,
+  "STOP": true,
+  "label": "SIZE"
+ },
+ "placebo_MINE": {
+  "mean": 0.076,
+  "p05": 0.054,
+  "p95": 0.098
+ },
+ "H1_TRAP": {
+  "SX_MV": 0.062,
+  "MINE": 0.147,
+  "VERIFY": -0.015,
+  "upper_bound": 0.134,
+  "years_neg": "6/18",
+  "yearly": {
+   "2004": 0.23,
+   "2005": 0.14,
+   "2006": 0.36,
+   "2007": -0.16,
+   "2008": 0.32,
+   "2009": 0.19,
+   "2010": 0.06,
+   "2011": 0.17,
+   "2012": 0.06,
+   "2013": -0.2,
+   "2014": -0.09,
+   "2015": 0.17,
+   "2016": 0.21,
+   "2017": -0.29,
+   "2018": -0.05,
+   "2019": 0.13,
+   "2020": -0.17,
+   "2021": 0.36
+  },
+  "verdict": "NOT JUDGED (T0 STOP)"
+ },
+ "H2_TRAP_ZONES": {
+  "zones": [],
+  "verdict": "NOT JUDGED (T0 STOP)"
+ },
+ "descriptive": {
+  "pool_R2_vs_cell": {
+   "R2": 0.923,
+   "cell_mean": 0.86
+  },
+  "share_bottom_ADV_quintile": 0.136,
+  "share_by_ADV_quintile": {
+   "0": 0.136,
+   "1": 0.199,
+   "2": 0.212,
+   "3": 0.22,
+   "4": 0.234
+  },
+  "SX_by_ADV_quintile": {
+   "0": 0.129,
+   "1": 0.067,
+   "2": 0.03,
+   "3": 0.062,
+   "4": 0.048
+  },
+  "SX_by_band": {
+   "0": -0.018,
+   "1": 0.088,
+   "2": 0.074
+  },
+  "SX_by_window": {
+   "MINE": 0.147,
+   "VERIFY": -0.015
+  },
+  "setups": [
+   {
+    "setup": "\ud83c\udf09v2 Z1G\u2192T3/T6 \ud83d\udfe1watch",
+    "n": 229,
+    "SX_MINE": -0.367,
+    "SX_VERIFY": -1.389,
+    "R2": 0.633
+   },
+   {
+    "setup": "Z-Absorb-Turn",
+    "n": 364,
+    "SX_MINE": -1.266,
+    "SX_VERIFY": 0.022,
+    "R2": 0.769
+   },
+   {
+    "setup": "Z11-T11",
+    "n": 1502,
+    "SX_MINE": -0.213,
+    "SX_VERIFY": -0.822,
+    "R2": -0.307
+   },
+   {
+    "setup": "G3-gap",
+    "n": 32500,
+    "SX_MINE": -0.005,
+    "SX_VERIFY": -0.479,
+    "R2": 0.51
+   },
+   {
+    "setup": "RTB-Base \ud83d\udfe1watch",
+    "n": 278385,
+    "SX_MINE": -0.069,
+    "SX_VERIFY": -0.346,
+    "R2": 0.396
+   },
+   {
+    "setup": "\ud83e\uddf2Z9-HL \ud83d\udfe1watch",
+    "n": 378,
+    "SX_MINE": 1.735,
+    "SX_VERIFY": -2.099,
+    "R2": 0.035
+   },
+   {
+    "setup": "D+L1",
+    "n": 18634,
+    "SX_MINE": 0.025,
+    "SX_VERIFY": -0.254,
+    "R2": 0.953
+   },
+   {
+    "setup": "\ud83e\udd47G3A\u00b7LEAD-in-LAG",
+    "n": 2236,
+    "SX_MINE": 0.255,
+    "SX_VERIFY": -0.434,
+    "R2": -0.205
+   },
+   {
+    "setup": "\ud83d\udc51Z1G-CROWN \ud83d\udfe1watch",
+    "n": 1726,
+    "SX_MINE": 0.921,
+    "SX_VERIFY": -1.084,
+    "R2": 1.645
+   },
+   {
+    "setup": "Engulf-Abs",
+    "n": 2355,
+    "SX_MINE": -0.533,
+    "SX_VERIFY": 0.39,
+    "R2": 0.389
+   },
+   {
+    "setup": "Zone-Retest-E",
+    "n": 236068,
+    "SX_MINE": 0.132,
+    "SX_VERIFY": -0.154,
+    "R2": 0.737
+   },
+   {
+    "setup": "L43-TRIPLE\ud83d\udd6f\ufe0fmid",
+    "n": 938,
+    "SX_MINE": 0.337,
+    "SX_VERIFY": -0.356,
+    "R2": 0.125
+   },
+   {
+    "setup": "T1-CapBounce",
+    "n": 1019,
+    "SX_MINE": 0.075,
+    "SX_VERIFY": -0.074,
+    "R2": 1.047
+   },
+   {
+    "setup": "Parabola",
+    "n": 393232,
+    "SX_MINE": -0.104,
+    "SX_VERIFY": 0.178,
+    "R2": 1.078
+   },
+   {
+    "setup": "\ud83c\udf00Engulf-AbsRev\ud83d\udfe1",
+    "n": 15073,
+    "SX_MINE": -0.172,
+    "SX_VERIFY": 0.27,
+    "R2": 0.845
+   },
+   {
+    "setup": "Washout",
+    "n": 66788,
+    "SX_MINE": 0.159,
+    "SX_VERIFY": -0.033,
+    "R2": 0.599
+   },
+   {
+    "setup": "\u26a1G3-Abs",
+    "n": 30057,
+    "SX_MINE": 0.458,
+    "SX_VERIFY": -0.274,
+    "R2": 0.094
+   },
+   {
+    "setup": "HighBase-15mDip",
+    "n": 107650,
+    "SX_MINE": 0.044,
+    "SX_VERIFY": 0.228,
+    "R2": 1.168
+   },
+   {
+    "setup": "Spring",
+    "n": 6049,
+    "SX_MINE": 0.193,
+    "SX_VERIFY": 0.082,
+    "R2": 0.981
+   },
+   {
+    "setup": "Zone-Retest",
+    "n": 466136,
+    "SX_MINE": 0.304,
+    "SX_VERIFY": -0.013,
+    "R2": 1.017
+   },
+   {
+    "setup": "QZ-Capit-Rev",
+    "n": 132600,
+    "SX_MINE": 0.348,
+    "SX_VERIFY": 0.014,
+    "R2": 0.958
+   },
+   {
+    "setup": "\ud83e\uddfaSEQ-20 \ud83d\udfe1watch",
+    "n": 1434,
+    "SX_MINE": 0.158,
+    "SX_VERIFY": 0.269,
+    "R2": 1.391
+   },
+   {
+    "setup": "\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS",
+    "n": 1077,
+    "SX_MINE": 0.548,
+    "SX_VERIFY": -0.099,
+    "R2": 0.993
+   },
+   {
+    "setup": "ZRT\ud83d\udfe2L46",
+    "n": 20548,
+    "SX_MINE": 0.494,
+    "SX_VERIFY": -0.015,
+    "R2": 0.749
+   },
+   {
+    "setup": "\ud83e\udd47L43\u00b7LEAD-in-LAG",
+    "n": 285,
+    "SX_MINE": 1.887,
+    "SX_VERIFY": -1.365,
+    "R2": 0.595
+   },
+   {
+    "setup": "\ud83c\udfafT1-RS-Dip",
+    "n": 10227,
+    "SX_MINE": 0.179,
+    "SX_VERIFY": 0.41,
+    "R2": 1.455
+   },
+   {
+    "setup": "H1-bottom",
+    "n": 3807,
+    "SX_MINE": 0.629,
+    "SX_VERIFY": 0.031,
+    "R2": 0.924
+   },
+   {
+    "setup": "\ud83e\uddcaCoil-Floor",
+    "n": 117144,
+    "SX_MINE": 0.528,
+    "SX_VERIFY": 0.403,
+    "R2": 1.815
+   },
+   {
+    "setup": "\ud83c\udfc6L34\u2192L34+RS",
+    "n": 652,
+    "SX_MINE": 0.554,
+    "SX_VERIFY": 0.392,
+    "R2": 1.4
+   },
+   {
+    "setup": "L43-TRIPLE",
+    "n": 876,
+    "SX_MINE": 1.188,
+    "SX_VERIFY": -0.091,
+    "R2": 2.424
+   },
+   {
+    "setup": "\ud83e\udea8T1G-NB\ud83c\udfc6RS",
+    "n": 1286,
+    "SX_MINE": -0.056,
+    "SX_VERIFY": 1.257,
+    "R2": 1.518
+   },
+   {
+    "setup": "\ud83c\udfafT3-RS-Dip",
+    "n": 14810,
+    "SX_MINE": 0.784,
+    "SX_VERIFY": 0.593,
+    "R2": 1.498
+   },
+   {
+    "setup": "\ud83e\udd47G3\u00b7LEAD-in-LAG",
+    "n": 1640,
+    "SX_MINE": 0.308,
+    "SX_VERIFY": 1.369,
+    "R2": 1.468
+   },
+   {
+    "setup": "\ud83c\udfc6L34\u2192L34",
+    "n": 600,
+    "SX_MINE": 1.648,
+    "SX_VERIFY": 0.033,
+    "R2": 1.3
+   },
+   {
+    "setup": "\ud83e\udea8+ T1G-NB\u00b7L34pre",
+    "n": 494,
+    "SX_MINE": 0.091,
+    "SX_VERIFY": 1.604,
+    "R2": 1.006
+   },
+   {
+    "setup": "\ud83c\udf09Z1G\u2192T4 \ud83d\udfe1watch",
+    "n": 307,
+    "SX_MINE": 0.36,
+    "SX_VERIFY": 2.178,
+    "R2": 2.733
+   }
+  ]
+ }
+}
