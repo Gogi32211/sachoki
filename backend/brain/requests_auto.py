@@ -29,6 +29,7 @@ CADENCE_DAYS = 91
 
 POLICY = {
     "outcome_logging": "Automatic: the 17:30 paper loop closes trades (auto_close) and logs every outcome; no manual logging needed.",
+    "config": "Not needed: the LLM overlays (critic / regime-synth / postmortem) are optional and fail-open; the daily routine (Claude) does the reasoning, and no API key is added by the routine.",
 }
 
 

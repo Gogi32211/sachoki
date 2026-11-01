@@ -112,11 +112,20 @@ def gaps() -> list:
                       "ask": {"kind": "fill_price", "ticker": p["ticker"],
                               "question": f"What price did you actually fill {p['ticker']}? (plan was ${p.get('entry')})"}})
 
-    # 4) the brain has NO earnings/catalyst calendar — a real data blindspot on held names
+    # 4) earnings/catalyst blind spot on a held name — only where it is REAL (2026-11-01): the SEC report-date feed
+    #    (earnings_feed, wired 2026-08-03) covers most tickers and requests_auto answers from it, so a gap is raised
+    #    only when the feed has no dates for the ticker AND the position carries no recorded catalyst answer.
+    try:
+        from earnings_feed import load as _eload
+        _ed = _eload()
+    except Exception:
+        _ed = {}
     for p in positions:
+        if _ed.get(p["ticker"]) or p.get("catalyst"):
+            continue
         g.append({"id": f"catalyst_{p['ticker']}", "severity": "info", "area": "L0 data",
                   "title": f"{p['ticker']}: I can't see earnings/catalysts",
-                  "detail": "No fundamental/event feed is wired. A binary event before target changes the risk.",
+                  "detail": "No SEC report dates for this ticker in earnings_feed. A binary event before target changes the risk.",
                   "ask": {"kind": "catalyst", "ticker": p["ticker"],
                           "question": f"Does {p['ticker']} have earnings or a known catalyst before your target?"}})
 
