@@ -102,10 +102,19 @@ const ACT = {
 
 export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, onAutoAnswer, answering }) {
   const s = (ov?.summary || [])[0]
-  const st = ST[s?.status] || ST.WARN
+  // system health = every check except setup drift (a setup weakening is a market read, not a broken Brain — user 2026-11-01)
+  const DRIFT = 'Setup drift'
+  const sysChecks = (ov?.health || []).filter(h => h.check !== DRIFT)
+  const sysStatus = sysChecks.some(h => h.status === 'FAIL') ? 'FAIL' : sysChecks.some(h => h.status === 'WARN') ? 'WARN' : 'OK'
+  const st = ST[sysStatus]
   const strict = (ov?.compare || []).find(b => b.book?.includes('STRICT'))
   const full = (ov?.compare || []).find(b => b.book?.includes('FULL'))
-  const bad = (ov?.health || []).filter(h => h.status !== 'OK')
+  const bad = sysChecks.filter(h => h.status !== 'OK')
+  const drift = ov?.drift || []
+  const dCount = k => drift.filter(r => r.status_code === k).length
+  const dRows = drift.filter(r => r.status_code === 'broken' || r.status_code === 'weakening')
+    .sort((a, b) => (a.status_code === 'broken' ? -1 : 1) - (b.status_code === 'broken' ? -1 : 1) || (a.post_mean ?? 0) - (b.post_mean ?? 0))
+  const dTone = dCount('broken') ? 'border-red-800 bg-red-950/30' : dCount('weakening') ? 'border-amber-800/60 bg-amber-950/15' : 'border-emerald-800 bg-emerald-950/20'
   const hb = ov?.heartbeat || {}
   const lastNotesDay = useMemo(() => {
     const ds = (ov?.notes || []).filter(n => n.source === 'routine').map(n => n.date).sort()
@@ -123,7 +132,7 @@ export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, 
     <div className="space-y-3 mb-5">
       {/* 1 — status line */}
       <div className={`rounded border px-3 py-2 flex items-center gap-3 flex-wrap ${st.cls}`}>
-        <span className="text-sm font-semibold">{st.icon} Brain: {st.label}</span>
+        <span className="text-sm font-semibold">{st.icon} System: {st.label}</span>
         <span className="text-[11px] opacity-80">report {ov.summary_at || '—'} · data up to {s?.db_session || '—'}</span>
         <span className="text-[11px] opacity-80">routine last wrote notes {ov.routine_notes_at || '—'}</span>
         <span className="text-[11px] opacity-80">{HB[hb.status] || '⚪'} heartbeat {hb.mode || ''} {hb.at ? hb.at.slice(5, 16).replace('T', ' ') : ''}</span>
@@ -136,6 +145,31 @@ export default function BrainOverview({ ov, onOpenChart, onRebuild, rebuilding, 
           {rebuilding ? '…' : '↻ rebuild report'}
         </button>
       </div>
+      {/* 1b — setups: a market read, separate from system health */}
+      {drift.length > 0 && (
+        <div className={`rounded border px-3 py-2 ${dTone}`}>
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="text-sm font-semibold text-slate-100">📊 Setups</span>
+            <span className="text-[11px] text-slate-300">🟢 {dCount('healthy')} healthy · 🟡 {dCount('weakening')} weakening · 🔴 {dCount('broken')} broken
+              {dCount('insufficient') + dCount('no_fires') > 0 && <> · ⚪ {dCount('insufficient') + dCount('no_fires')} too few fires</>}</span>
+            <span className="text-[11px] text-slate-500">fires since each setup's registry date vs its own history (20-bar Book exit, matched control) · built {drift[0]?.built}</span>
+          </div>
+          {dRows.length > 0 && (
+            <div className="flex flex-wrap gap-1 mt-1.5">
+              {dRows.map(r => {
+                const sig = r.post_hi != null && r.post_hi < 0
+                return (
+                  <span key={r.setup} title={`${r.title} (${r.tier}) — ${r.reason}\nhistory ${r.ref_mean} → since registry ${r.post_mean} [${r.post_lo}, ${r.post_hi}] on ${r.post_days} fire-days`}
+                    className={`px-1.5 py-0.5 rounded text-[11px] ${r.status_code === 'broken' ? 'bg-red-900 text-red-200' : sig ? 'bg-amber-800 text-amber-100' : 'bg-slate-800 text-amber-200/90'}`}>
+                    {r.status_code === 'broken' ? '🔴' : '🟡'} {r.title} <span className="opacity-70">{r.ref_mean?.toFixed?.(2)} → {r.post_mean?.toFixed?.(2)}</span>{sig && ' ·CI<0'}
+                  </span>
+                )
+              })}
+            </div>
+          )}
+          {dRows.length > 0 && <div className="text-[10px] text-slate-500 mt-1">🟡 = report only (nothing is switched off); 🔴 needs 2 quarters in a row with CI &lt; 0. Bright chip = the 95 % CI is fully below 0; dim = still inside noise.</div>}
+        </div>
+      )}
       {bad.length > 0 && (
         <div className="rounded border border-amber-900/50 bg-amber-950/20 px-3 py-1.5 space-y-0.5">
           {bad.map(h => (
