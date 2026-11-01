@@ -1,0 +1,5 @@
+{"name": "FOURIER_CYCLES_V1", "sealed": "2026-11-01", "protocol": "Protocol v2.1 Book21 trail_v2; SPEC.md",
+ "question": "Do the user's Pine 260522_Fourier Cycles trough/crest syncs (C1 200 / C2 55 / C3 18 band-pass phases) pay beyond the same-day RSI-matched control over 20 years?",
+ "tests": {"T0_MINE_vs_ticker_shift_placebo": "", "H1_STRONG_UP": "", "H2_SYNC_UP": "", "H4_SYNC_UP_in_RS": "", "H5_STRONG_DOWN_avoid": "", "k": 4},
+ "thresholds": {"T0_min_d": 0.3, "placebo_shifts": 200, "alpha": "0.05/4", "supported_mean": 0.5, "weak_mean": 0.3, "plateau_cells": "7/9 VERIFY",
+                "grid": {"thr": [0.5, 0.7, 0.9], "c2_c3": [[40, 13], [55, 18], [70, 23]]}, "warmup_bars": 300, "slutsky_tickers": 300}}
