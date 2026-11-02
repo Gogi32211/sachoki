@@ -1,0 +1,31 @@
+[     0s] marks 277 sig 149
+[     6s] 2003 E1 bars 148,240 nnz/bar 18.7 strata 1,185 total 148,240
+[    12s] 2004 E1 bars 519,937 nnz/bar 19.3 strata 3,780 total 668,177
+[    18s] 2005 E1 bars 570,378 nnz/bar 19.2 strata 3,780 total 1,238,555
+[    25s] 2006 E1 bars 625,150 nnz/bar 19.3 strata 3,765 total 1,863,705
+[    32s] 2007 E1 bars 676,249 nnz/bar 19.1 strata 3,765 total 2,539,954
+[    38s] 2008 E1 bars 579,477 nnz/bar 18.4 strata 3,474 total 3,119,431
+[    44s] 2009 E1 bars 477,391 nnz/bar 19.0 strata 3,492 total 3,596,822
+[    50s] 2010 E1 bars 538,122 nnz/bar 19.2 strata 3,780 total 4,134,944
+[    57s] 2011 E1 bars 563,172 nnz/bar 18.9 strata 3,766 total 4,698,116
+[    63s] 2012 E1 bars 536,739 nnz/bar 19.3 strata 3,750 total 5,234,855
+[    71s] 2013 E2 bars 600,413 nnz/bar 19.6 strata 3,780 total 5,835,268
+[    78s] 2014 E2 bars 665,724 nnz/bar 19.2 strata 3,780 total 6,500,992
+[    86s] 2015 E2 bars 666,612 nnz/bar 19.0 strata 3,780 total 7,167,604
+[    94s] 2016 E2 bars 635,896 nnz/bar 19.2 strata 3,780 total 7,803,500
+[   107s] 2017 E2 bars 663,550 nnz/bar 19.3 strata 3,765 total 8,467,050
+[   117s] 2018 E2 bars 682,970 nnz/bar 18.9 strata 3,765 total 9,150,020
+[   126s] 2019 E2 bars 652,306 nnz/bar 19.3 strata 3,780 total 9,802,326
+[   136s] 2020 E2 bars 673,433 nnz/bar 18.6 strata 3,784 total 10,475,759
+[   147s] 2021 E2 bars 818,520 nnz/bar 18.8 strata 3,780 total 11,294,279
+[   152s] 2022 E3 bars 525,504 nnz/bar 18.6 strata 3,760 total 11,819,783
+[   157s] 2023 E3 bars 514,388 nnz/bar 19.0 strata 3,750 total 12,334,171
+[   163s] 2024 E3 bars 550,021 nnz/bar 19.1 strata 3,780 total 12,884,192
+[   169s] 2025 E3 bars 604,161 nnz/bar 18.8 strata 3,726 total 13,488,353
+[   176s] 2026 E3 bars 575,098 nnz/bar 18.8 strata 3,135 total 14,063,451
+[   176s] pass1 done bars 14,063,451 strata 86682
+[   177s] pairs 24354 kinds {'cross': 23760, 'within': 415, 'nested/dup': 179} exclusive(low n, E>=50) 7595
+[   178s] families 51 marks in them 211
+[   203s] triples counted 400
+[   204s] triples rows 63244
+[   204s] done

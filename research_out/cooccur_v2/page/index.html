@@ -1,0 +1,165 @@
+<title>სიგნალების თანხვედრის რუკა</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: one reading column of findings, then a full-width tool area with tabs and a dense table */
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --ink: #1b2330; --muted: #5d6879; --line: #dde1e8;
+  --accent: #b5651d; --accent-soft: #f6e7d8; --up: #2f6f4f; --down: #9b3b3b; --chip: #eef0f4;
+  --f-body: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --panel: #1a2029; --ink: #e4e8ee; --muted: #98a2b2; --line: #2c3440;
+  --accent: #e0995a; --accent-soft: #3a2a1c; --up: #7cc49b; --down: #e58b8b; --chip: #232a35; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --panel: #1a2029; --ink: #e4e8ee; --muted: #98a2b2; --line: #2c3440;
+  --accent: #e0995a; --accent-soft: #3a2a1c; --up: #7cc49b; --down: #e58b8b; --chip: #232a35; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; gap: 28px; }
+header { display: grid; gap: 6px; }
+h1 { font-size: 1.7rem; margin: 0; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: 1.15rem; margin: 0 0 10px; text-wrap: balance; }
+.sub { color: var(--muted); max-width: 70ch; margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; font-family: var(--f-data); font-size: .85rem; color: var(--muted); }
+.stats b { color: var(--ink); font-weight: 500; font-size: 1rem; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.f { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.f h3 { margin: 0 0 6px; font-size: .98rem; }
+.f p { margin: 0; color: var(--muted); font-size: .9rem; }
+.f code, td code { font-family: var(--f-data); font-size: .82em; background: var(--chip); padding: 0 4px; border-radius: 3px; color: var(--ink); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+.tabs button { font: inherit; font-size: .9rem; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
+.tabs button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.controls label { display: grid; gap: 3px; font-size: .78rem; color: var(--muted); letter-spacing: .02em; }
+input, select { font: inherit; font-size: .88rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); }
+input[type=search] { width: min(260px, 70vw); }
+.note { font-size: .82rem; color: var(--muted); margin: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .82rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { font-weight: 500; color: var(--muted); position: sticky; top: 0; background: var(--panel); cursor: pointer; user-select: none; }
+th.l, td.l { text-align: left; }
+td.m { font-family: var(--f-data); font-size: .8rem; text-align: left; }
+.pill { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: .74rem; background: var(--chip); color: var(--muted); }
+.pill.up { color: var(--up); } .pill.down { color: var(--down); } .pill.dup { color: var(--accent); background: var(--accent-soft); }
+.hi { color: var(--up); font-weight: 500; } .lo { color: var(--down); font-weight: 500; }
+.dim { color: var(--muted); }
+.fams { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.fam { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+.fam .t { font-size: .78rem; color: var(--muted); margin-bottom: 4px; }
+.fam span { display: inline-block; font-family: var(--f-data); font-size: .76rem; background: var(--chip); border-radius: 3px; padding: 1px 5px; margin: 2px 3px 2px 0; }
+.more { font: inherit; font-size: .85rem; background: none; border: 1px solid var(--line); border-radius: 5px; padding: 6px 12px; color: var(--ink); cursor: pointer; justify-self: start; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>სიგნალების თანხვედრის რუკა — ერთ ბარზე, 2003–2026</h1>
+    <p class="sub">რომელი სიგნალები ჩნდება ერთად ერთ დღიურ ბარზე უფრო ხშირად ან უფრო იშვიათად, ვიდრე შემთხვევით იქნებოდა. მხოლოდ აღწერაა: შემოსავალი არ არის გაზომილი და არაფერი არ არის ვერდიქტი. „კორექტირებული lift“ მოლოდინს ითვლის იმავე დღის, ფასის ზოლის და ATR-კვინტილის ბარებში, ამიტომ ბაზრის დიდი დღეები და ვოლატილობა თანხვედრას აღარ ქმნის.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section>
+    <h2>მთავარი დასკვნები</h2>
+    <div class="findings">
+      <div class="f"><h3>სიგნალები ერთი სანთლის სხვადასხვა აღწერაა</h3><p>ძრავის სიგნალები დამოუკიდებელი არ არის (სექტემბრის რუკის ჩვენების ფენებისგან განსხვავებით). ფენებს შორის 20,286 წყვილიდან (n ≥ 500) მხოლოდ 20% დგას 0.9–1.1-ში; 30% ≥ 1.5-ზეა, 20% ≤ 0.67-ზე. ოჯახები ძირითადად ერთი და იგივე სანთლის ხელახალი წაკითხვაა: T/Z კოდი ↔ სხეულის და ფითილის კლასი ↔ L5 ↔ RSI2.</p></div>
+      <div class="f"><h3>დღის ეფექტი მცირეა, Wyckoff-ის გარდა</h3><p>ჩვეულებრივი/კორექტირებული lift-ის მედიანა 1.03-ია, 95%-ზე 1.59. Wyckoff-ის ფაზებთან წყვილები კი ძლიერ იბერება: <code>SPRING</code>-თან ×6–10, <code>NEUTRAL</code>-თან ×70. მათი „თანხვედრა“ ბაზრის პერიოდზეა მიბმული და არა ბარზე.</p></div>
+      <div class="f"><h3>27 ტყუპი და 170 ჩადგმული</h3><p><code>HILO↑</code> = <code>R2X</code> (99.8%), <code>HILO↓</code> = <code>R2D</code>, <code>F6</code> ≈ <code>T6</code> (98.5%), <code>sig_l1</code> = <code>L12</code>, <code>sig_l6</code> = <code>L46</code>. FLY-ის 4 ვარიანტი ერთმანეთს 86–97%-ით ემთხვევა. <code>FRI34/43/64</code> ყოველთვის <code>BLUE</code>-ის შიგნითაა.</p></div>
+      <div class="f"><h3>ყველაზე ძლიერი სტაბილური წყვილები — მოცულობის კლიმაქსი</h3><p><code>BC</code> + <code>ROCKET</code> ×35 (14,490 ბარი), <code>VOL 20×</code> + <code>3G</code> ×34, <code>VOL 20×</code> + VB ×20. დიდი n-ით: <code>G4</code> + <code>B10</code> ×18 (41,746 ბარი), <code>G1</code> + <code>B10</code> ×17. სამივე ერაში და სამივე ფასის ზოლში ერთნაირად.</p></div>
+      <div class="f"><h3>მესამე სიგნალი თითქმის არაფერს ამატებს</h3><p>60,315 სამეულიდან (თითო ერაში ≥ 21) სინერგიის მედიანა 0.92-ია: მესამე სიგნალის ალბათობა წყვილზე საუკეთესო ცალკე სიგნალზე მაღალი არ არის. ≥ 2× მხოლოდ 77 სამეულია, ≥ 3× მხოლოდ 5.</p></div>
+      <div class="f"><h3>მონაცემების ხარვეზი: FRI64 hist-სა და prod-ში სხვადასხვაა</h3><p>2003–21 წლებში <code>FRI64</code> არასოდეს ემთხვევა <code>FRI43</code>-ს, <code>SVS</code>-ს, <code>T5</code>-ს, <code>FBO↑</code>-ს (0 ბარი, მოლოდინი ათასობით). 2022–26-ში ემთხვევა. ორი ბაზა ამ სიგნალს სხვადასხვანაირად ითვლის. <code>CISD +struct</code>-ის სიხშირეც prod-ში 3.7×-ით მაღალია.</p></div>
+    </div>
+  </section>
+
+  <section class="tool">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel"></div>
+  </section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (x, d = 2) => x == null ? '—' : Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const int = x => x == null ? '—' : Math.round(x).toLocaleString('en-US');
+const nice = m => m.replace(/^sig_/, '').replace(/^(combo_sig|ult_sig|l_sig|vol_bucket|bar_line5|bar_body_wick|bar_gap_range|rsi2_state|wyc_phase|ne_suffix|wick_suffix|penetration_suffix|close_suffix):/, (_, c) => ({ combo_sig: 'combo:', ult_sig: 'ult:', l_sig: 'L:', vol_bucket: 'vol:', bar_line5: 'L5:', bar_body_wick: 'BW:', bar_gap_range: 'GR:', rsi2_state: 'R2:', wyc_phase: 'wyc:', ne_suffix: 'sfx:', wick_suffix: 'sfx:', penetration_suffix: 'sfx:', close_suffix: 'sfx:' })[c]);
+const liftCls = v => v == null ? 'dim' : v >= 1.5 ? 'hi' : v <= 1 / 1.5 ? 'lo' : '';
+const sidePill = s => `<span class="pill ${s === 'up' ? 'up' : s === 'down' ? 'down' : ''}">${{ up: '↑ ყველგან', down: '↓ ყველგან', mixed: 'შერეული', thin: 'მცირე n' }[s] || s}</span>`;
+let D = null, tab = 'pairs';
+const TABS = { pairs: 'წყვილები', fam: 'ოჯახები', tri: 'სამეულები', excl: 'ერთად არასოდეს', base: 'სიხშირეები' };
+const state = { q: '', kind: 'cross', minN: 500, side: 'any', sort: 'lift_adj', dir: -1, limit: 200 };
+
+function tabsUI() {
+  $('#tabs').innerHTML = Object.entries(TABS).map(([k, v]) => `<button role="tab" id="tab-${k}" aria-selected="${k === tab}" data-t="${k}">${v}</button>`).join('');
+  $('#tabs').onclick = e => { const t = e.target.dataset.t; if (t) { tab = t; state.limit = 200; tabsUI(); render(); } };
+}
+
+const PC = ['a', 'b', 'kind', 'n', 'lift_raw', 'lift_adj', 'lo', 'hi', 'pba', 'pab', 'e1', 'e2', 'e3', 'b0', 'b1', 'b2', 'es', 'bs', 'ba', 'bb'];
+function pairsView() {
+  const q = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let rows = D.pairs.filter(r => (state.kind === 'all' || r[2] === state.kind || (state.kind === 'cross' && false)) && r[3] >= state.minN
+    && (state.side === 'any' || r[16] === state.side) && q.every(t => (r[0] + ' ' + r[1]).toLowerCase().includes(t)));
+  const si = PC.indexOf(state.sort);
+  rows.sort((x, y) => state.dir * ((x[si] ?? -1e9) > (y[si] ?? -1e9) ? 1 : (x[si] ?? -1e9) < (y[si] ?? -1e9) ? -1 : 0));
+  const head = [['a', 'სიგნალი A', 'l'], ['b', 'სიგნალი B', 'l'], ['kind', 'ტიპი', 'l'], ['n', 'ერთად (ბარი)'], ['lift_raw', 'lift'], ['lift_adj', 'lift კორ.'], ['lo', '95% ქვედა'], ['pba', 'P(B|A)'], ['pab', 'P(A|B)'], ['e1', '2003–12'], ['e2', '2013–21'], ['e3', '2022–26'], ['b0', '$8–21'], ['b1', '$21–89'], ['b2', '≥$89'], ['es', 'ერები', 'l']];
+  const kindPill = k => `<span class="pill ${k === 'nested/dup' ? 'dup' : ''}">${{ cross: 'ფენებს შორის', within: 'ერთ ფენაში', 'nested/dup': 'ტყუპი/ჩადგმული' }[k]}</span>`;
+  const body = rows.slice(0, state.limit).map(r => `<tr><td class="m">${nice(r[0])}</td><td class="m">${nice(r[1])}</td><td class="l">${kindPill(r[2])}</td><td>${int(r[3])}</td>
+    <td class="${liftCls(r[4])}">${fmt(r[4])}</td><td class="${liftCls(r[5])}">${fmt(r[5])}</td><td class="dim">${fmt(r[6])}</td><td>${fmt(r[8], 3)}</td><td>${fmt(r[9], 3)}</td>
+    <td class="${liftCls(r[10])}">${fmt(r[10])}</td><td class="${liftCls(r[11])}">${fmt(r[11])}</td><td class="${liftCls(r[12])}">${fmt(r[12])}</td>
+    <td class="${liftCls(r[13])}">${fmt(r[13])}</td><td class="${liftCls(r[14])}">${fmt(r[14])}</td><td class="${liftCls(r[15])}">${fmt(r[15])}</td><td class="l">${sidePill(r[16])}</td></tr>`).join('');
+  $('#panel').innerHTML = `<div class="controls">
+      <label for="q">ძებნა (მაგ. t5, vol, rocket)<input id="q" type="search" value="${state.q}" placeholder="სიგნალის სახელი"></label>
+      <label for="kind">ტიპი<select id="kind">${[['cross', 'ფენებს შორის'], ['nested/dup', 'ტყუპი/ჩადგმული'], ['within', 'ერთ ფენაში'], ['all', 'ყველა']].map(([v, t]) => `<option value="${v}" ${state.kind === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label for="minN">მინ. ერთად<select id="minN">${[21, 100, 500, 2000, 10000].map(v => `<option ${state.minN === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label for="side">სტაბილურობა ერებში<select id="side">${[['any', 'ყველა'], ['up', '↑ სამივე ერაში ≥ 1.5'], ['down', '↓ სამივე ერაში ≤ 0.67'], ['mixed', 'შერეული']].map(([v, t]) => `<option value="${v}" ${state.side === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    </div>
+    <p class="note">${int(rows.length)} წყვილი. სვეტის სათაურზე დაჭერა ალაგებს. lift 1 = შემთხვევითი; 2 = ორჯერ უფრო ხშირად; 0.5 = ორჯერ უფრო იშვიათად. 500-ზე ნაკლები თანხვედრა ხმაურიანია, „95% ქვედა“ მის საზღვარს აჩვენებს.</p>
+    <div class="tbl"><table><thead><tr>${head.map(([k, t, c]) => `<th class="${c || ''}" data-k="${k}">${t}${state.sort === k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
+    ${rows.length > state.limit ? `<button class="more" id="more">კიდევ 200 (სულ ${int(rows.length)})</button>` : ''}`;
+  $('#q').oninput = e => { state.q = e.target.value; state.limit = 200; const p = e.target.selectionStart; pairsView(); const el = $('#q'); el.focus(); el.setSelectionRange(p, p); };
+  $('#kind').onchange = e => { state.kind = e.target.value; render(); };
+  $('#minN').onchange = e => { state.minN = +e.target.value; render(); };
+  $('#side').onchange = e => { state.side = e.target.value; render(); };
+  document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; state.dir = state.sort === k ? -state.dir : -1; state.sort = k; render(); });
+  const m = $('#more'); if (m) m.onclick = () => { state.limit += 200; render(); };
+}
+
+function famView() {
+  $('#panel').innerHTML = `<p class="note">${D.families.length} ოჯახი: სიგნალების ჯგუფები, რომლებიც ერთმანეთთან კორექტირებული lift ≥ 2-ით ჩნდება (ფენებს შორის, n ≥ 100, საშუალო კავშირის კლასტერი). ფრჩხილებში — რამდენ ბარზე ანთია (%).</p>
+    <div class="fams">${D.families.map((f, i) => `<div class="fam"><div class="t">ოჯახი ${i + 1} · ${f.marks.length} სიგნალი</div>${f.marks.map((m, j) => `<span>${nice(m)} ${f.rates[j]}%</span>`).join('')}</div>`).join('')}</div>`;
+}
+
+function triView() {
+  const q = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const rows = D.triples.filter(r => q.every(t => (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().includes(t)));
+  $('#panel').innerHTML = `<div class="controls"><label for="q3">ძებნა<input id="q3" type="search" value="${state.q}"></label></div>
+    <p class="note">ტოპ-300 სამეული სინერგიით: P(C | A და B) გაყოფილი max(P(C|A), P(C|B))-ზე. 1 = მესამე სიგნალი წყვილზე მეტს არაფერს ამატებს. მხოლოდ n ≥ 100 და თითო ერაში ≥ 21.</p>
+    <div class="tbl"><table><thead><tr><th class="l">A</th><th class="l">B</th><th class="l">C</th><th>A∧B∧C</th><th>A∧B</th><th>P(C|AB)</th><th>საუკეთესო ცალკე</th><th>სინერგია</th><th>2003–12</th><th>2013–21</th><th>2022–26</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td class="m">${nice(r[0])}</td><td class="m">${nice(r[1])}</td><td class="m">${nice(r[2])}</td><td>${int(r[3])}</td><td>${int(r[4])}</td><td>${fmt(r[5], 3)}</td><td>${fmt(r[6], 3)}</td><td class="${r[7] >= 2 ? 'hi' : ''}">${fmt(r[7])}</td><td>${int(r[8])}</td><td>${int(r[9])}</td><td>${int(r[10])}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#q3').oninput = e => { state.q = e.target.value; const p = e.target.selectionStart; triView(); const el = $('#q3'); el.focus(); el.setSelectionRange(p, p); };
+}
+
+function exclView() {
+  $('#panel').innerHTML = `<p class="note">ფენებს შორის წყვილები, რომლებიც ერთ ბარზე თითქმის არასოდეს ჩნდება (კორ. lift ≤ 0.1), თუმცა მოლოდინი ≥ 500 ბარია. დალაგებულია მოლოდინით. უმეტესობა ერთმანეთის გამომრიცხავი სანთლის აღწერაა (მაგ. ზრდის და ვარდნის კლასი).</p>
+    <div class="tbl"><table><thead><tr><th class="l">A</th><th class="l">B</th><th>ერთად</th><th>მოლოდინი</th><th>lift კორ.</th></tr></thead>
+    <tbody>${D.excl.map(r => `<tr><td class="m">${nice(r[0])}</td><td class="m">${nice(r[1])}</td><td>${int(r[2])}</td><td>${int(r[3])}</td><td class="lo">${fmt(r[4], 3)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function baseView() {
+  const rows = [...D.base].sort((x, y) => y[3] - x[3]);
+  $('#panel').innerHTML = `<p class="note">რამდენ ბარზე ანთია თითო სიგნალი (%) და როგორ იცვლება ერების მიხედვით. 30%-ზე მეტი სიხშირის მქონე სიგნალი კონტექსტია და არა სიგნალი. ერებს შორის დიდი სხვაობა (მაგ. CISD +struct ×3.7) შეიძლება ძრავის განსხვავება იყოს და არა ბაზრის.</p>
+    <div class="tbl"><table><thead><tr><th class="l">სიგნალი</th><th class="l">ფენა</th><th>ბარი</th><th>სულ %</th><th>2003–12 %</th><th>2013–21 %</th><th>2022–26 %</th><th>2022–26 / 2013–21</th></tr></thead>
+    <tbody>${rows.map(r => { const k = r[5] ? r[6] / r[5] : null; return `<tr><td class="m">${nice(r[0])}</td><td class="l dim">${r[1]}</td><td>${int(r[2])}</td><td>${fmt(r[3], 3)}</td><td>${fmt(r[4], 3)}</td><td>${fmt(r[5], 3)}</td><td>${fmt(r[6], 3)}</td><td class="${k != null && (k >= 1.5 ? 'hi' : k <= 0.67 ? 'lo' : '')}">${fmt(k)}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+
+function render() { ({ pairs: pairsView, fam: famView, tri: triView, excl: exclView, base: baseView })[tab](); }
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d;
+  $('#stats').innerHTML = `<span><b>${int(d.bars)}</b> ლიკვიდური ბარი</span><span><b>${d.marks}</b> სიგნალი</span><span><b>${int(d.pairs.length)}</b> წყვილი (≥ 21 ერთად)</span><span><b>3</b> ერა · <b>3</b> ფასის ზოლი</span>`;
+  tabsUI(); render();
+}).catch(e => { $('#panel').innerHTML = `<p class="note">მონაცემები ვერ ჩაიტვირთა (${e.message}). გვერდი თავიდან გახსენი.</p>`; });
+</script>
