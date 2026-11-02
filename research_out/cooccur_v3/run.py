@@ -9,7 +9,7 @@ chans yvelam minda miigos monawileoba" — every row the Superchart shows. Sourc
 Same estimand as V2: adjusted lift over strata day × price band × ATR quintile; co-occurrence > 20 bars; stability = the two
 halves 2021-07..2023-12 / 2024-01..2026-10 (these rows have no 20-year history) and the three price bands.
 usage: backend/.venv/bin/python research_out/cooccur_v3/run.py [pass1|report|all]"""
-import os, re, sys, json, time
+import os, re, sys, json, time, glob
 import numpy as np, pandas as pd, duckdb
 from scipy import sparse
 
@@ -75,6 +75,10 @@ EXTRA: dict = {
 }
 
 
+TABLE = f"{H}/data_extra/table_parts/*.parquet"
+TROW = {"L-VX": "LVX", "▽△": "ANAT"}                                   # table row name -> the family code V4 keys use
+
+
 def _con():
     c = duckdb.connect(); c.execute(f"ATTACH '{DATA}/studio_analytics.duckdb' AS p (READ_ONLY)"); c.execute(f"SET file_search_path='{ROOT}'")
     return c
@@ -94,14 +98,17 @@ def registry():
     extra = []
     for name, (path, sql) in EXTRA.items():
         extra += [f"{name}:{r[0]}" for r in c.execute(f"select distinct token from ({sql.format(p=path)}) where token is not null").fetchall()]
-    marks = marks2 + [f"v4:{k}" for k in v4] + extra
-    fam = [V2.family(m) for m in marks2] + [v4_family(k) for k in v4] + [m.split(":")[0] for m in extra]
+    tab = []
+    if glob.glob(TABLE):
+        tab = [f"T|{r[0]}|{r[1]}" for r in c.execute(f"select distinct \"row\", token from '{TABLE}' order by 1, 2").fetchall()]
+    marks = marks2 + [f"v4:{k}" for k in v4] + extra + tab
+    fam = [V2.family(m) for m in marks2] + [v4_family(k) for k in v4] + [m.split(":")[0] for m in extra] + [TROW.get(m.split("|")[1], m.split("|")[1]) for m in tab]
     return sig, marks, fam
 
 
 def pass1():
     sig, marks, fam = registry(); idx = {m: i for i, m in enumerate(marks)}; M = len(marks)
-    idx2 = {m: i for m, i in idx.items() if not m.startswith("v4:") and m.split(":")[0] not in EXTRA}
+    idx2 = {m: i for m, i in idx.items() if not m.startswith(("v4:", "T|")) and m.split(":")[0] not in EXTRA}
     log("marks", M, "engine", len(idx2), "v4", sum(m.startswith("v4:") for m in marks), "extra", M - len(idx2) - sum(m.startswith("v4:") for m in marks))
     c = duckdb.connect(V2.HIST, read_only=True)
     qs = c.execute("select quantile_cont(atr_14/close, [0.2,0.4,0.6,0.8]) from (select atr_14, close from bars "
@@ -127,6 +134,11 @@ def pass1():
             E = dc.execute(f"select ticker, cast(date as varchar) date, token from ({sql.format(p=path)}) where cast(date as varchar) between '{y}-01-01' and '{y}-12-31'").fetchdf()
             E["i"] = key.reindex(pd.MultiIndex.from_arrays([E.ticker, E.date.str[:10]])).to_numpy(); E = E.dropna(subset=["i"])
             kk = (name + ":" + E.token.astype(str)).map(idx); m = kk.notna()
+            parts.append(sparse.csr_matrix((np.ones(int(m.sum()), np.int32), (E.i[m].to_numpy().astype(np.int64), kk[m].to_numpy().astype(np.int64))), shape=(len(df), M)))
+        if glob.glob(TABLE):
+            E = dc.execute(f"select ticker, date, \"row\", token from '{TABLE}' where date between '{y}-01-01' and '{y}-12-31'").fetchdf()
+            E["i"] = key.reindex(pd.MultiIndex.from_arrays([E.ticker, E.date.str[:10]])).to_numpy(); E = E.dropna(subset=["i"])
+            kk = ("T|" + E["row"] + "|" + E.token.astype(str)).map(idx); m = kk.notna()
             parts.append(sparse.csr_matrix((np.ones(int(m.sum()), np.int32), (E.i[m].to_numpy().astype(np.int64), kk[m].to_numpy().astype(np.int64))), shape=(len(df), M)))
         X = sum(parts).tocsr(); X.data[:] = 1
         band = np.where(df.close >= 89, 2, np.where(df.close >= 21, 1, 0)); q = np.searchsorted(qs, df.atrp.to_numpy())

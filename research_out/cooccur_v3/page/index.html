@@ -58,7 +58,7 @@ td.m { font-family: var(--f-data); font-size: .8rem; text-align: left; }
 <div class="wrap">
   <header>
     <h1>სიგნალების თანხვედრის რუკა — Superchart-ის ყველა რიგი</h1>
-    <p class="sub">რომელი სიგნალები ჩნდება ერთ დღიურ ბარზე ერთად უფრო ხშირად ან უფრო იშვიათად, ვიდრე შემთხვევით იქნებოდა. ძრავის სიგნალები, V4-ის 594 გასაღები და ცალკე რიგები (U/DN, P/D, 🎨, 🔄%, ⚖️, 📶, CONF, GOG, CTX, RITA, E1, ⛰, 🔄W), 2021-07 – 2026-10. მხოლოდ აღწერაა, შემოსავალი არ არის გაზომილი. lift გასწორებულია დღის, ფასის ზოლისა და ATR-კვინტილის მიხედვით.</p>
+    <p class="sub">რომელი სიგნალები ჩნდება ერთ დღიურ ბარზე ერთად უფრო ხშირად ან უფრო იშვიათად, ვიდრე შემთხვევით იქნებოდა. ძრავის სიგნალები, V4-ის 594 გასაღები და Superchart-ის ცხრილის ყველა რიგი, რომლის ისტორიაც არსებობს (UDN★ V/all, L-VX, OVD, PV, SHAPE, VOL7, ECHO, ▽△ HL/LL, ⚛️, U/DN, P/D, 💥15m, 🎨, 🔄%, 🔄W, ⚖️, ⚖️W, ⛰, 📶, 📶W, CONF, GOG, CTX, RITA, E1, BUY, UV3, SCORE, ULTRA, β, v2, V3, rtb, Pf, Cat, RSI, CCI, 523, 🧩LS/LSG, V4, V5). ისტორიის არქონის გამო არ შედის: 🏅, ⚖️ VRP, 💥/🔄 30m-1H, TURN·58/⟲ROW/TOP·58, CONF ext, SEQ34, 2021-07 – 2026-10. მხოლოდ აღწერაა, შემოსავალი არ არის გაზომილი. lift გასწორებულია დღის, ფასის ზოლისა და ATR-კვინტილის მიხედვით.</p>
     <div class="stats" id="stats"></div>
   </header>
 
@@ -71,6 +71,8 @@ td.m { font-family: var(--f-data); font-size: .8rem; text-align: left; }
       <div class="f"><h3>18 სიგნალი ორ რიგში ერთი და იგივეა</h3><p>⚛️ <code>U</code> = close > EMA20, ⚛️ <code>D</code> = close < EMA20. <code>HILO↑</code> = <code>R2X</code>, <code>SVS</code> სამ რიგშია (COMBO, CTX, ძრავა), <code>F6</code> = <code>T6</code>, GOG <code>G1P</code> = <code>GOG+</code>, lead-in-lag = EDGE lead. სულ 92 ტყუპი ჯგუფი, 99 ნიშანი გაერთიანდა.</p></div>
       <div class="f"><h3>UTAD = KRB↓ / OB↓q5 / ⚛️ UTAD</h3><p>Wyckoff <code>UTAD</code> 📶-ის <code>KRB↓</code>-თან ×62, <code>OB↓q5</code>-თან ×47 და ⚛️ <code>_ph_utad</code>-თან ×27 ჩნდება. ერთი და იგივე ზედა რეჟექციის ბარი ოთხ რიგში.</p></div>
       <div class="f"><h3>⛰ და 🔄W — ახალი ისტორია</h3><p><code>⛰</code>-ის გადართვა (⇅) VOL7-ის ცვლასთან ერთად ჩნდება: shift↓ + ⇅↓ ×6.5, shift↑ + ⇅↑ ×6.1. <code>🔄W</code> თითქმის დამოუკიდებელია; ყველაზე ახლოს 📶W-სთანაა: <code>OB↓q5</code> + W+10 ×6.4.</p></div>
+      <div class="f"><h3>ქულები ერთმანეთს იმეორებს</h3><p>ზედა ზოლებში Pf ≥ 70 + SCORE ≥ 70 ×35, Pf + ULTRA ≥ 50 ×24, Pf + V3 ≥ 40 ×23, SCORE + V3 ×20. ROCKET + Pf ≥ 70 ×42. ძველი ქულები ერთსა და იმავე ძლიერ ბარს ასახელებს.</p></div>
+      <div class="f"><h3>DOJI ფერი სამ რიგშია</h3><p>UDN★-ის, L-VX-ის და ECHO-ს „DOJI“ ფერი ერთმანეთს და Z7-ს ×42–48 ემთხვევა — ეს ერთი სანთლის (დოჯის) აღწერაა სამ რიგში, არა სამი ცალკე სიგნალი.</p></div>
       <div class="f"><h3>ოჯახები და სამეულები</h3><p>195 ოჯახი, ორ ან მეტ რიგზე გადაჭიმული (ქვემოთ, ჩანართში). მესამე სიგნალი წყვილს კვლავ ცოტას ამატებს — ჩანართი „სამეულები“.</p></div>
     </div>
   </section>
@@ -86,7 +88,7 @@ const $ = s => document.querySelector(s);
 const fmt = (x, d = 2) => x == null ? '—' : Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const int = x => x == null ? '—' : Math.round(x).toLocaleString('en-US');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const nice = m => esc(m.replace(/^v4:/, '').replace(/^sig_/, '').replace(/^(combo_sig|ult_sig|l_sig|vol_bucket|bar_line5|bar_body_wick|bar_gap_range|rsi2_state|wyc_phase|ne_suffix|wick_suffix|penetration_suffix|close_suffix):/, (_, c) => ({ combo_sig: 'combo:', ult_sig: 'ult:', l_sig: 'L:', vol_bucket: 'vol:', bar_line5: 'L5:', bar_body_wick: 'BW:', bar_gap_range: 'GR:', rsi2_state: 'R2:', wyc_phase: 'wyc:', ne_suffix: 'sfx:', wick_suffix: 'sfx:', penetration_suffix: 'sfx:', close_suffix: 'sfx:' })[c]));
+const nice = m => esc(m.replace(/^T\|[^|]+\|/, '').replace(/^v4:/, '').replace(/^sig_/, '').replace(/^(combo_sig|ult_sig|l_sig|vol_bucket|bar_line5|bar_body_wick|bar_gap_range|rsi2_state|wyc_phase|ne_suffix|wick_suffix|penetration_suffix|close_suffix):/, (_, c) => ({ combo_sig: 'combo:', ult_sig: 'ult:', l_sig: 'L:', vol_bucket: 'vol:', bar_line5: 'L5:', bar_body_wick: 'BW:', bar_gap_range: 'GR:', rsi2_state: 'R2:', wyc_phase: 'wyc:', ne_suffix: 'sfx:', wick_suffix: 'sfx:', penetration_suffix: 'sfx:', close_suffix: 'sfx:' })[c]));
 const liftCls = v => v == null ? 'dim' : v >= 1.5 ? 'hi' : v <= 1 / 1.5 ? 'lo' : '';
 const sidePill = s => `<span class="pill ${s === 'up' ? 'up' : s === 'down' ? 'down' : ''}">${{ up: '↑ ორივე ნახევარში', down: '↓ ორივე ნახევარში', mixed: 'შერეული', thin: 'მცირე n' }[s] || s}</span>`;
 let D = null, tab = 'rows';

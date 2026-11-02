@@ -20,7 +20,7 @@ ROW = {"TZ": "T/Z", "L": "L", "LBRK": "L (BO/BX/BE)", "ULT": "ULT", "COMBO": "CO
        "LVX": "L-VX", "EDGE": "EDGE", "SEQ/ENS": "SEQ/ENS", "GOG": "GOG", "WYC2": "W2 Wyckoff", "DSIG": "D-signals", "MTF": "MTF 1H/4H",
        "TURN": "turn echo", "ANAT": "▽△", "COMPOSITE": "composite", "EMA": "EMA / not-ext", "OSC": "RSI/CCI state", "LEAD": "lead-in-lag",
        "L34G": "L34 grade", "PROFILE": "profile", "WHISPER": "whisper", "U/DN": "U/DN", "P/D": "P/D", "🎨15m": "🎨 15m", "🔄%": "🔄% / 🔄+%",
-       "⚖️": "⚖️", "📶": "📶", "📶W": "📶W", "CONF": "CONF", "CTX": "CTX", "RITA": "RITA", "E1": "📈E1", "⛰": "⛰", "🔄W": "🔄W / 🔄+W"}
+       "⚖️": "⚖️", "📶": "📶", "📶W": "📶W", "CONF": "CONF", "CTX": "CTX", "RITA": "RITA", "E1": "📈E1", "⛰": "⛰", "🔄W": "🔄W / 🔄+W", "ANAT": "▽△", "UDN★": "UDN★ V/all", "LVX": "L-VX"}
 
 
 def main():
@@ -43,7 +43,7 @@ def main():
         while parent[x] != x:
             parent[x] = parent[parent[x]]; x = parent[x]
         return x
-    rank = lambda m: (0 if not (m.startswith("v4:") or ":" in m.split("_")[0]) else 1 if not m.startswith("v4:") else 2, m)
+    rank = lambda m: (3 if m.startswith("v4:") else 2 if m.startswith("T|") else 1 if ":" in m.split("_")[0] else 0, m)
     for a, b in al:
         ra, rb = find(a), find(b)
         if ra != rb:

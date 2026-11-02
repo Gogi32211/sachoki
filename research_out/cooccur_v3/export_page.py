@@ -8,7 +8,7 @@ U = pd.read_parquet(f"{H}/pairs_clean.parquet"); B = pd.read_csv(f"{H}/base_rate
 J = json.load(open(f"{H}/data/marks.json"))
 fam = dict(zip(U.a, U.fa)); fam.update(dict(zip(U.b, U.fb)))
 rowof = lambda m: R.ROW.get(fam.get(m, ""), fam.get(m, ""))
-P = U[(U.kind != "within") & (U.n_ab >= 100) & ((U.lift_adj >= 2) | (U.lift_adj <= 0.5))]
+P = U[(U.kind != "within") & (U.n_ab >= 200) & ((U.lift_adj >= 2) | (U.lift_adj <= 0.5))]
 r = lambda x, k=2: None if pd.isna(x) else round(float(x), k)
 pairs = [[a, b, rowof(a), rowof(b), k, int(n), r(lr), r(la), r(lo), r(pa, 3), r(pb, 3), r(eA), r(eB), r(b0), r(b1), r(b2), es]
          for a, b, k, n, lr, la, lo, pa, pb, eA, eB, b0, b1, b2, es in
@@ -19,7 +19,7 @@ fams = [{"marks": srt(g.mark), "rates": [round(br.get(m, 0) * 100, 2) for m in s
 fams = [f for f in fams if len(f["rows"]) >= 2]; fams.sort(key=lambda f: (-len(f["rows"]), -len(f["marks"])))
 T3 = pd.read_parquet(f"{H}/triples.parquet"); S = T3[(T3.n_abc >= 100) & (T3[["n_A","n_B"]].min(1) >= 21)].nlargest(300, "synergy")
 AG = pd.read_json(f"{H}/aliases.json")
-out = {"bars": J["bars"], "marks": len(J["marks"]), "n_pairs_all": int(len(U)), "pair_rule": "n ≥ 100, adjusted lift ≥ 2 or ≤ 0.5, aliases and same-row pairs removed",
+out = {"bars": J["bars"], "marks": len(J["marks"]), "n_pairs_all": int(len(U)), "pair_rule": "n ≥ 200, adjusted lift ≥ 2 or ≤ 0.5, aliases and same-row pairs removed",
        "pairs": pairs, "rowpairs": [[a, b, int(p), r(sh, 3), r(m), r(t), int(nn)] for a, b, p, sh, m, t, nn in G[["r1","r2","pairs","share_ge2","median","top","nested"]].itertuples(index=False)],
        "rows": json.load(open(f"{H}/rows.json")), "aliases": [[x.rep, x.mark, x.rows] for x in AG.itertuples()], "families": fams,
        "triples": [[a, b, c, int(n), int(nab), r(pc, 3), r(ps, 3), r(sy), int(eA), int(eB)] for a, b, c, n, nab, pc, ps, sy, eA, eB in
