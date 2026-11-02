@@ -86,6 +86,7 @@ def test_exits_and_one_event_once(env):
     env("AAA", [(1, (10.1, 10.3, 9.8, 10.2)), (2, (10.5, 13.0, 10.4, 12.8)), (3, (12.0, 12.1, 9.5, 9.7))],
         universes=("sp500", "nasdaq"))                         # stored twice (multi-universe) — one bar per date
     env("GAP", [(1, (9.9, 10.3, 9.8, 10.0)), (2, (8.0, 8.2, 7.5, 7.9))])   # gaps through the 15 % stop → fills at the open
+    env("SPY", [(1, (100, 101, 99, 100.0)), (2, (100, 103, 100, 102.0)), (3, (102, 102, 100, 101.0))], universes=("index",))
     r = _res([("AAA", 10.0, 9.0), ("GAP", 10.0, 9.0)])
     S.observe(r, [], apply=True)
     S.observe(r, [], apply=True)                               # re-run with the same candidates: no second order
@@ -96,10 +97,12 @@ def test_exits_and_one_event_once(env):
     assert a["reason"].startswith("trail-24") and a["exit"] == round(13.0 * (1 - a["trail"]), 4) and a["bars_held"] == 2
     g = cl["GAP"]
     assert g["reason"] == "hard stop (gap)" and g["exit"] == 8.0 and g["ret_pct"] == -20.0 and g["pnl"] == -200.0
+    assert g["spy_ret_pct"] == 2.0 and g["excess_pct"] == -22.0               # SPY +2 % over the same days (d1 → d2)
     S.observe(r, [], apply=True)                               # the same fire after it closed is not traded again
     assert S._jload(S.P_PENDING, []) == []
     s = S.summary()
     assert s["by_class"]["passed"]["n"] == 2 and s["by_stage"]["not allocated (no slot)"]["n"] == 2
+    assert s["by_class"]["passed"]["day_mean_vs_spy"] is not None
 
 
 # ── 🔁 loop-closer rules (R1 gates · R2 rank · R3 setup) — fire only on enough DAYS with a CI that excludes the bar ──

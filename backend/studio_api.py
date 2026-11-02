@@ -885,8 +885,9 @@ def acc_exit_hunter(
         conn.close()
 
 
-_ULTRA_DB_LOCK = __import__("threading").Lock()   # single-flight (2026-10-14): three concurrent DB scans took the
+from heavy_jobs import HEAVY as _ULTRA_DB_LOCK     # single-flight (2026-10-14): three concurrent DB scans took the
                                                    # process to 14 GB and the whole server into swap; serialise them.
+                                                   # 2026-11-02: shared with /api/mtf-ema-scan (heavy_jobs.py)
 
 
 @router.post("/ultra-from-db")

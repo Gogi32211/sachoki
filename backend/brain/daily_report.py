@@ -50,6 +50,26 @@ def _tail(path, n=400):
         return []
 
 
+def _spy_closes() -> dict:
+    """{session date: SPY close} — the yardstick the books are read against (user 2026-11-02: "да делай")."""
+    import duckdb
+    from studio.paths import db_path
+    con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+    try:
+        return {d: float(c) for d, c in con.execute(
+            "SELECT CAST(date AS VARCHAR)[:10], any_value(close) FROM bars WHERE ticker='SPY' GROUP BY date ORDER BY date").fetchall()}
+    except Exception:
+        return {}
+    finally:
+        con.close()
+
+
+def _spy_before(spy: dict, day: str):
+    """SPY close of the last session strictly before `day` (a report on day D at 18:15 Tbilisi is marked at D-1's close)."""
+    ks = [k for k in spy if k < day]
+    return spy[max(ks)] if ks else None
+
+
 def _db_max_and_closes(tickers):
     import duckdb
     from studio.paths import db_path
@@ -287,14 +307,24 @@ def main() -> None:
         FULL_START = "2026-10-26"
     _pre = [h for h in hist if h.get("date", "") < FULL_START]
     _base = {"📘 STRICT": (_pre[-1]["equity"] if _pre else compare[0]["equity"]), "📗 FULL": 10000.0}
+    spy = _spy_closes()
+    spy0, spy1 = _spy_before(spy, FULL_START), (spy.get(dmax) or _spy_before(spy, today))
+    spy_pct = round((spy1 / spy0 - 1) * 100, 2) if spy0 and spy1 and today >= FULL_START else None
     for r in compare:
         b0 = _base[r["book"]] if today >= FULL_START else r["equity"]       # before the start both read 0
         r["since_full_start"] = round(r["equity"] - b0, 2)
         r["since_full_start_pct"] = round((r["equity"] / b0 - 1) * 100, 2) if b0 else None
         r["full_start"] = FULL_START
+        # 📏 the yardstick: SPY over the same days (close before FULL_START → the session the books are marked at)
+        r["spy_since_start_pct"] = spy_pct
+        r["vs_spy_pp"] = round(r["since_full_start_pct"] - spy_pct, 2) if spy_pct is not None and r["since_full_start_pct"] is not None else None
     hist.append({"date": today, "equity": equity, "realized": realized, "unrealized": round(unreal, 2), "open_positions": len(pos),
                  "equity_full": compare[1]["equity"]})
     hist.sort(key=lambda r: r["date"])
+    for h in hist:                      # SPY as $10,000 on FULL_START (the FULL book's base) — filled for old rows too
+        c_ = spy.get(dmax) if h["date"] == today else _spy_before(spy, h["date"])
+        h["spy"] = c_
+        h["equity_spy"] = round(10000.0 * c_ / spy0, 2) if c_ and spy0 else None
     notes = [dict(n, source="routine") for n in _j(os.path.join(OUT, "notes_today.json"), [])]
     cut = (dt.date.today() - dt.timedelta(days=7)).isoformat()
     for e in _j(os.path.join(HERE, "learning.json"), []):

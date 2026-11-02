@@ -21,5 +21,8 @@ echo "[$(ts)] auto-close:" >> "$LOG"
 curl -s --max-time 260 "$BASE/auto-close?apply=true" >> "$LOG" 2>&1; echo "" >> "$LOG"
 # 2) then take today's allocated BUYs
 echo "[$(ts)] auto-take:" >> "$LOG"
-curl -s --max-time 260 "$BASE/auto-take?apply=true" >> "$LOG" 2>&1; echo "" >> "$LOG"
+# 2026-11-02: the decision pass takes ~20 min on a cold frame (run_universe over ~450 fires + the 📙 shadow book); with
+# --max-time 260 curl gave up and the log held an empty response while the backend finished the run on its own.
+curl -s --max-time 2400 "$BASE/auto-take?apply=true" >> "$LOG" 2>&1; rc=$?; echo "" >> "$LOG"
+[ $rc -ne 0 ] && echo "[$(ts)] auto-take curl exit $rc (28 = timeout; the backend may still finish — see reports/brain_daily/runs.jsonl)" >> "$LOG"
 echo "[$(ts)] paper_loop done" >> "$LOG"

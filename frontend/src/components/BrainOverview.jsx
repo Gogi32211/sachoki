@@ -30,6 +30,10 @@ function BookCard({ b, accent }) {
         <span>realized: <b className={b.realized >= 0 ? 'text-emerald-300' : 'text-red-300'}>{sgn(b.realized)}</b></span>
         <span>closed: <b className="text-slate-200">{b.closed_trades}</b>{b.win_rate != null && <> · win {b.win_rate}%</>}</span>
         <span>decisions today: <b className="text-slate-200">{b.decisions_today}</b></span>
+        {b.spy_since_start_pct != null && <>
+          <span title="SPY over the same days (close before the start → the session the books are marked at)">SPY same days: <b className="text-slate-300">{sgn(b.spy_since_start_pct)}%</b></span>
+          <span>vs SPY: <b className={b.vs_spy_pp >= 0 ? 'text-emerald-300' : 'text-red-300'}>{sgn(b.vs_spy_pp)} pp</b></span>
+        </>}
       </div>
     </div>
   )
@@ -47,6 +51,7 @@ function Agg({ label, a, hint }) {
       <td className={`text-right font-mono ${(a.day_mean ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{a.n ? sgn(a.day_mean) + '%' : '—'}</td>
       <td className="text-right font-mono">{a.n ? sgn(a.median) + '%' : '—'}</td>
       <td className="text-right font-mono">{a.n ? a.win + '%' : '—'}</td>
+      <td className={`text-right font-mono ${(a.day_mean_vs_spy ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{a.day_mean_vs_spy == null ? '—' : sgn(a.day_mean_vs_spy) + ' pp'}</td>
     </tr>
   )
 }
@@ -135,7 +140,7 @@ function ShadowCard({ s, onOpenChart }) {
         <span className="text-[11px] text-slate-400">since {s.start} · last run {s.last_run} · $1,000 / trade</span>
       </div>
       <div className="text-[11px] text-slate-400 mt-1 flex gap-4 flex-wrap">
-        <span>open: <b className="text-slate-200">{s.open}</b>{s.open_unrealized_mean != null && <> (avg {sgn(s.open_unrealized_mean)}%)</>}</span>
+        <span>open: <b className="text-slate-200">{s.open}</b>{s.open_unrealized_mean != null && <> (avg {sgn(s.open_unrealized_mean)}%{s.open_vs_spy_mean != null && <>, vs SPY {sgn(s.open_vs_spy_mean)} pp</>})</>}</span>
         <span>orders waiting: <b className="text-slate-200">{s.pending}</b></span>
         <span>closed: <b className="text-slate-200">{s.closed}</b></span>
         <span>never filled: <b className="text-slate-200">{s.expired}</b></span>
@@ -146,6 +151,7 @@ function ShadowCard({ s, onOpenChart }) {
           <th className="text-left font-normal">closed trades</th><th className="text-right font-normal">n</th>
           <th className="text-right font-normal">days</th><th className="text-right font-normal" title="mean of each fire day's mean return">day mean</th>
           <th className="text-right font-normal">median</th><th className="text-right font-normal">win</th>
+          <th className="text-right font-normal" title="day mean net of SPY over each trade's own days">vs SPY</th>
         </tr></thead>
         <tbody>
           <Agg label="✅ passed the gates (all)" a={bc.passed} />
@@ -177,7 +183,7 @@ function BooksChart({ history }) {
   const h = (history || []).filter(r => r.equity != null)
   if (h.length < 2) return null
   const W = 640, H = 110, P = 8
-  const vals = h.flatMap(r => [r.equity, r.equity_full].filter(v => v != null)).concat([10000])
+  const vals = h.flatMap(r => [r.equity, r.equity_full, r.equity_spy].filter(v => v != null)).concat([10000])
   const lo = Math.min(...vals), hi = Math.max(...vals), span = (hi - lo) || 1
   const x = i => P + i * (W - 2 * P) / Math.max(1, h.length - 1)
   const y = v => H - P - (v - lo) * (H - 2 * P) / span
@@ -188,17 +194,20 @@ function BooksChart({ history }) {
         <span className="font-semibold text-slate-300">📈 Equity, marked to market</span>
         <span><span className="inline-block w-3 h-0.5 bg-sky-400 align-middle mr-1" />📘 STRICT</span>
         <span><span className="inline-block w-3 h-0.5 bg-emerald-400 align-middle mr-1" />📗 FULL</span>
+        <span title="SPY as $10,000 on the FULL start day — the yardstick"><span className="inline-block w-3 h-0.5 bg-slate-400 align-middle mr-1" />SPY</span>
         <span className="text-slate-500">{h[0].date} → {h[h.length - 1].date}</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ maxHeight: 110 }}>
         <line x1={P} x2={W - P} y1={y(10000)} y2={y(10000)} stroke="#475569" strokeDasharray="4 3" strokeWidth="1" />
         <text x={W - P - 2} y={y(10000) - 3} textAnchor="end" fontSize="9" fill="#64748b">$10k</text>
+        <polyline points={line('equity_spy')} fill="none" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="5 3" />
         <polyline points={line('equity')} fill="none" stroke="#38bdf8" strokeWidth="1.8" />
         <polyline points={line('equity_full')} fill="none" stroke="#34d399" strokeWidth="1.8" />
         {h.map((r, i) => (
           <g key={i}>
             <circle cx={x(i)} cy={y(r.equity)} r="2.4" fill="#38bdf8"><title>{`${r.date} · STRICT ${fmt$(r.equity)} · open ${r.open_positions}`}</title></circle>
             {r.equity_full != null && <circle cx={x(i)} cy={y(r.equity_full)} r="2.4" fill="#34d399"><title>{`${r.date} · FULL ${fmt$(r.equity_full)}`}</title></circle>}
+            {r.equity_spy != null && <circle cx={x(i)} cy={y(r.equity_spy)} r="1.8" fill="#94a3b8"><title>{`${r.date} · SPY as ${fmt$(r.equity_spy)}`}</title></circle>}
           </g>
         ))}
       </svg>

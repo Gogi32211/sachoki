@@ -120,7 +120,25 @@ def _bars(con, after: dict) -> dict:
 
 
 # ───────────────────────────── the daily pass ─────────────────────────────
-def _close_pass(con, positions: list, today: str) -> tuple:
+def _spy(con) -> dict:
+    """{session: SPY close} — every trade is also read against SPY over the same days (user 2026-11-02)."""
+    try:
+        return {d: float(c) for d, c in con.execute(
+            "SELECT substr(CAST(date AS VARCHAR),1,10), any_value(close) FROM bars WHERE ticker='SPY' GROUP BY date").fetchall()}
+    except Exception:
+        return {}
+
+
+def _vs_spy(spy: dict, d0: str, d1: str, ret_pct: float):
+    a, b = spy.get(str(d0)[:10]), spy.get(str(d1)[:10])
+    if not (a and b):
+        return None, None
+    r = (b / a - 1) * 100
+    return round(r, 3), round(ret_pct - r, 3)
+
+
+def _close_pass(con, positions: list, today: str, spy: dict | None = None) -> tuple:
+    spy = spy or {}
     bars = _bars(con, {p["ticker"]: p["opened"] for p in positions})
     kept, closed = [], []
     for p in positions:
@@ -138,14 +156,18 @@ def _close_pass(con, positions: list, today: str) -> tuple:
                 ex = (cl, "60-bar time", d, i + 1); break
         if ex is None:
             last = bs[-1][4] if bs else entry
-            kept.append({**p, "last": last, "last_date": bs[-1][0] if bs else p["opened"], "bars_held": len(bs),
-                         "peak": round(peak, 4), "unrealized_pct": round((last / entry - 1) * 100, 3)})
+            ld = bs[-1][0] if bs else p["opened"]
+            u = round((last / entry - 1) * 100, 3)
+            sr, ex = _vs_spy(spy, p["opened"], ld, u)
+            kept.append({**p, "last": last, "last_date": ld, "bars_held": len(bs),
+                         "peak": round(peak, 4), "unrealized_pct": u, "spy_pct": sr, "unrealized_vs_spy": ex})
             continue
         px, why, d, n = ex
         r = (px / entry - 1) * 100
-        rec = {k: v for k, v in p.items() if k not in ("last", "last_date", "unrealized_pct")}
+        rec = {k: v for k, v in p.items() if k not in ("last", "last_date", "unrealized_pct", "spy_pct", "unrealized_vs_spy")}
         rec.update(exit=px, closed=d, reason=why, bars_held=n, ret_pct=round(r, 3), pnl=round(NOTIONAL * r / 100, 2),
                    mfe_pct=round((peak / entry - 1) * 100, 3), mae_pct=round((low_min / entry - 1) * 100, 3), logged=today)
+        rec["spy_ret_pct"], rec["excess_pct"] = _vs_spy(spy, p["opened"], d, r)   # SPY close-to-close over the same days
         closed.append(rec)
     return kept, closed
 
@@ -244,7 +266,7 @@ def _observe(res, placed, apply):
     closed_all, exp_all = _lines(P_CLOSED), _lines(P_EXPIRED)
     con = duckdb.connect(tf_db_path("1d"), read_only=True)
     try:
-        pos, closed = _close_pass(con, pos, today)
+        pos, closed = _close_pass(con, pos, today, _spy(con))
         held = {p["ticker"] for p in pos}
         pend, opened, expired = _fill_pass(con, pend, held, today)
         pos += opened
@@ -281,7 +303,13 @@ def _agg(rows: list) -> dict:
         by_day[x.get("fire_date")].append(x["ret_pct"])
     dm = [sum(v) / len(v) for v in by_day.values()]
     n = len(r)
-    return {"n": n, "days": len(by_day), "mean": round(sum(r) / n, 2), "median": round(r[n // 2] if n % 2 else (r[n // 2 - 1] + r[n // 2]) / 2, 2),
+    ex = defaultdict(list)                                      # the same day mean, net of SPY over each trade's own days
+    for x in rows:
+        if x.get("excess_pct") is not None:
+            ex[x.get("fire_date")].append(x["excess_pct"])
+    exm = [sum(v) / len(v) for v in ex.values()]
+    return {"n": n, "days": len(by_day), "mean": round(sum(r) / n, 2),
+            "day_mean_vs_spy": round(sum(exm) / len(exm), 2) if exm else None, "median": round(r[n // 2] if n % 2 else (r[n // 2 - 1] + r[n // 2]) / 2, 2),
             "win": round(sum(1 for x in r if x > 0) / n * 100, 1), "day_mean": round(sum(dm) / len(dm), 2),
             "pnl": round(sum(x.get("pnl") or 0 for x in rows), 2)}
 
@@ -366,7 +394,10 @@ def summary() -> dict:
            "last_as_of": meta.get("last_as_of"), "notional": NOTIONAL,
            "open": len(pos), "pending": len(pend), "closed": len(closed), "expired": len(exp),
            "open_by_cls": {c: sum(1 for p in pos if p.get("cls") == c) for c in ("passed", "vetoed")},
-           "open_unrealized_mean": round(sum(p.get("unrealized_pct") or 0 for p in pos) / len(pos), 2) if pos else None}
+           "open_unrealized_mean": round(sum(p.get("unrealized_pct") or 0 for p in pos) / len(pos), 2) if pos else None,
+           "open_vs_spy_mean": (round(sum(p["unrealized_vs_spy"] for p in pos if p.get("unrealized_vs_spy") is not None) /
+                                      max(1, sum(1 for p in pos if p.get("unrealized_vs_spy") is not None)), 2)
+                                if any(p.get("unrealized_vs_spy") is not None for p in pos) else None)}
     # how often a pullback order fills at all (filled = open + closed; the rest expired)
     for c in ("passed", "vetoed"):
         f = sum(1 for x in pos + closed if x.get("cls") == c)
@@ -392,7 +423,7 @@ def summary() -> dict:
                                        for k in {(x.get("reason") or "").split(" (")[0].split("-")[0] for x in closed}), key=lambda kv: -kv[1]))
     # the lists themselves (user 2026-11-02 "почему я не вижу лист?") — every open position and every waiting order
     out["open_list"] = sorted(({k: x.get(k) for k in ("ticker", "cls", "stage", "edge_title", "edge", "fire_date", "opened", "entry",
-                                                     "last", "last_date", "bars_held", "unrealized_pct", "stop", "trail")}
+                                                     "last", "last_date", "bars_held", "unrealized_pct", "unrealized_vs_spy", "stop", "trail")}
                                for x in pos), key=lambda r: -(r.get("unrealized_pct") or 0))
     out["pending_list"] = sorted(({k: x.get(k) for k in ("ticker", "cls", "stage", "edge_title", "edge", "fire_date", "below", "rank")}
                                   for x in pend), key=lambda r: (r.get("cls") != "passed", r.get("rank") or 10**6, r.get("ticker")))
@@ -404,7 +435,8 @@ def summary() -> dict:
                           "setups_max_days": max([r["days"] for r in mon["setups"].values()] or [0])}
     except Exception as e:
         out["monitor"] = {"error": str(e)[:160]}
-    out["recent_closed"] = [{k: x.get(k) for k in ("ticker", "cls", "edge_title", "edge", "stage", "opened", "closed", "ret_pct", "reason")}
+    out["recent_closed"] = [{k: x.get(k) for k in ("ticker", "cls", "edge_title", "edge", "stage", "opened", "closed", "ret_pct",
+                                                   "excess_pct", "reason")}
                             for x in sorted(closed, key=lambda x: x.get("closed") or "", reverse=True)[:30]]
     return out
 

@@ -164,8 +164,7 @@ def _pull_tail(db, tf, n):
         c.close()
 
 
-def scan(min_price: float = 3.0, min_avg_vol10: float = 30_000, use_cache_sec: int = 900) -> dict:
-    # cache (the tail pulls + ewm over 3 DBs take ~1-2 min)
+def _cached(use_cache_sec: int):
     try:
         st = os.stat(_CACHE_PATH)
         if time.time() - st.st_mtime < use_cache_sec:
@@ -173,6 +172,26 @@ def scan(min_price: float = 3.0, min_avg_vol10: float = 30_000, use_cache_sec: i
                 return json.load(f)
     except FileNotFoundError:
         pass
+    return None
+
+
+def scan(min_price: float = 3.0, min_avg_vol10: float = 30_000, use_cache_sec: int = 900) -> dict:
+    # cache (the tail pulls + ewm over 3 DBs take ~1-2 min)
+    hit = _cached(use_cache_sec)
+    if hit is not None:
+        return hit
+    # single-flight with the other whole-universe scans (heavy_jobs.py: ~6.5 GB peak; two at once crashed the server):
+    # a request that waited re-reads the cache the first one just wrote
+    from heavy_jobs import HEAVY
+    with HEAVY:
+        if use_cache_sec > 0:
+            hit = _cached(use_cache_sec)
+            if hit is not None:
+                return hit
+        return _scan(min_price, min_avg_vol10)
+
+
+def _scan(min_price: float, min_avg_vol10: float) -> dict:
 
     import duckdb
     from studio.paths import ANALYTICS_DB
