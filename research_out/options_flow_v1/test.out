@@ -1,0 +1,10 @@
+[   36s] frame 32689523 ok 1237408
+[   61s] feature rows 246158 on frame 236173 underlyings on frame 482
+[   61s] split jumps 10 rows guarded 370 rows |log S/close| > 0.3 (descriptive) 2271
+[   86s] earnings-covered underlyings 333 earn rows 109626
+[   87s] U {'underlyings_covered': 333, 'U_bars': {'MINE': 54819, 'VERIFY': 56463}, 'earn_bars': 9312, 'split_guarded': 370}
+[   90s] H1_PCR_fear NULL IC -0.0073 Δ 1.61 M/V 0.676 2.344 bound 0.079 n 4223 months 15/19
+[   90s] H2_CALL_SURGE NULL IC 0.0129 Δ 0.912 M/V -0.578 2.288 bound -0.469 n 3763 months 11/21
+[   91s] H3_SKEW_STEEP NULL IC -0.0438 Δ 0.289 M/V -0.114 0.661 bound 1.264 n 8858 months 11/20
+[   92s] descriptive {"H2_inside_stockvol_days": {"n_surge": 705, "surge_minus_nosurge": 1.898}, "H2_outside_stockvol_days": {"n_surge": 3058, "surge_minus_nosurge": 0.779}, "PCR_z_le_-2": {"n": 1360, "minus_rest": -0.353}, "IV_ATM_decile_ladder_minus_U": {"0": -2.214, "1": -2.827, "2": -2.793, "3": -2.187, "4": -1.794, "5": -0.636, "6": 1.299, "7": 1.569, "8": 2.723, "9": 6.64}, "SKEW_decile_ladder_minus_U": {"0": 3.846, "1": 1.235, "2": 0.606, "3": -0.751, "4": -0.825, "5": -1.029, "6": -1.248, "7": -1.131, "8": -0.778, "9": 0.26}, "H1_PCR_fear_price_bands": {"$8-21": [326, 9.228], "$21-89": [1413, 1.837], ">=$89": [2484, 0.153]}, "H2_CALL_SURGE_price_bands": {"$8-21": [205, 7.942], "$21-89": [1216, 1.638], ">=$89": [2342, -0.035]}, "H3_SKEW_STEEP_price_bands": {"$8-21": [587, 0.904], "$21-89": [3129, 1.011], ">=$89": [5142, -0.329]}}
+[   92s] written RESULT.json {'H1_PCR_fear': 'NULL', 'H2_CALL_SURGE': 'NULL', 'H3_SKEW_STEEP': 'NULL'}
