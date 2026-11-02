@@ -676,6 +676,22 @@
   "verdicts": {}
  },
  {
+  "dir": "fourier_cycles_v1",
+  "name": "FOURIER_CYCLES_V1",
+  "sealed": "2026-11-01",
+  "seal": "1d4f4bf4e72e71b5",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_STRONG_UP.": "NOT JUDGED (T0 STOP)",
+   "tests.H2_SYNC_UP.": "NOT JUDGED (T0 STOP)",
+   "tests.H4_SYNC_UP_in_RS.": "NOT JUDGED (T0 STOP)",
+   "tests.H5_STRONG_DOWN_avoid.": "NOT JUDGED (T0 STOP)"
+  }
+ },
+ {
   "dir": "gates_hist_v1",
   "name": "GATES_HIST_V1",
   "sealed": "2026-10-26",
@@ -772,6 +788,23 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "insider_hist_v1",
+  "name": "INSIDER_HIST_V1",
+  "sealed": "2026-11-01",
+  "seal": "b947c60055bfc0c9",
+  "k": 5,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.I1_CLUSTER.": "NULL",
+   "tests.I2_CEO_CFO.": "NULL",
+   "tests.I3_BIG.": "NULL",
+   "tests.I4_DIP_BUY.": "NULL",
+   "tests.H5_BOOSTER.": "NULL"
+  }
  },
  {
   "dir": "iwm_neutral_hist_v1",
@@ -1027,6 +1060,21 @@
   "verdicts": {}
  },
  {
+  "dir": "options_flow_v1",
+  "name": "OPTIONS_FLOW_V1",
+  "sealed": "2026-11-02",
+  "seal": "d75c46db60538f16",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_PCR_fear.": "NULL",
+   "tests.H2_CALL_SURGE.": "NULL",
+   "tests.H3_SKEW_STEEP.": "NULL"
+  }
+ },
+ {
   "dir": "pb_exhaust_v1",
   "name": "PB_EXHAUST_RECLAIM_V1",
   "sealed": "2026-10-26",
@@ -1198,6 +1246,39 @@
   "weak": 0,
   "verdicts": {
    "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "quality_pool_v1",
+  "name": "QUALITY_POOL_V1",
+  "sealed": "2026-11-01",
+  "seal": "9d3d5c8276b7e592",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H2_STANDALONE.": "NOT JUDGED (T0 STOP) \u2014 WEAK",
+   "H3_COMPOSITE_VS_BEST.": "NOT JUDGED (T0 STOP) \u2014 NULL",
+   "H1_POOL_FILTER.": "NOT JUDGED (T0 STOP) \u2014 NULL"
+  }
+ },
+ {
+  "dir": "rank_pool_v1",
+  "name": "RANK_POOL_V1",
+  "sealed": "2026-11-01",
+  "seal": "1d1a4a6a060b0025",
+  "k": 6,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.a_CURRENT.": "NULL",
+   "tests.b_EV.": "NOT JUDGED (T0 STOP) \u2014 WEAK",
+   "tests.c_RS.": "NOT JUDGED (T0 STOP) \u2014 NULL",
+   "tests.d_PRICE.": "NOT JUDGED (T0 STOP) \u2014 NULL",
+   "tests.e_CLEAN.": "NOT JUDGED (T0 STOP) \u2014 WEAK",
+   "tests.f_COMBO.": "NOT RUN (no usable features)"
   }
  },
  {
@@ -1550,6 +1631,20 @@
   }
  },
  {
+  "dir": "seq_ens_hist_v1",
+  "name": "SEQ_ENS_HIST_V1",
+  "sealed": "2026-11-02",
+  "seal": "c23c655a053fe2d9",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_SEQ.": "NULL",
+   "tests.H2_ENS.": "NULL"
+  }
+ },
+ {
   "dir": "seq_groups_v1",
   "name": "SEQ_GROUPS_V1",
   "sealed": "2026-10-25",
@@ -1629,6 +1724,24 @@
   "verdicts": {}
  },
  {
+  "dir": "shelf_break_v1",
+  "name": "SHELF_BREAK_V1",
+  "sealed": "2026-11-02",
+  "seal": "0d54fc0d2e2a1bda",
+  "k": 3,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H_A_ATTACK.pooled.": "NULL",
+   "tests.H_A_ATTACK.": "NULL",
+   "tests.H_B_BREAK.pooled.": "NULL",
+   "tests.H_B_BREAK.": "NULL",
+   "tests.H_C_RETEST.pooled.": "NULL",
+   "tests.H_C_RETEST.": "NULL"
+  }
+ },
+ {
   "dir": "shock_accept_v1",
   "name": "SHOCK_ACCEPT_V1",
   "sealed": "2026-10-27",
@@ -1660,6 +1773,38 @@
   }
  },
  {
+  "dir": "short_book_v1",
+  "name": "SHORT_BOOK_V1",
+  "sealed": "2026-11-01",
+  "seal": "5b3539af242acde4",
+  "k": 5,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.S1_EXPLOSION.": "NOT JUDGED (T0 STOP) \u2014 NULL",
+   "tests.S2_SHOCK_NO_REPORT.": "NOT JUDGED (T0 STOP) \u2014 WEAK",
+   "tests.S3_SUB200_RALLY.": "NOT JUDGED (T0 STOP) \u2014 WEAK",
+   "tests.S4_FAILED_BREAKOUT.": "NOT JUDGED (T0 STOP) \u2014 NULL",
+   "tests.S5_POST_PEAK.": "NOT JUDGED (T0 STOP) \u2014 NULL"
+  }
+ },
+ {
+  "dir": "si_veto_v1",
+  "name": "SI_VETO_V1",
+  "sealed": "2026-11-01",
+  "seal": "09f2bbd7892a08dd",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_DTC_VETO.": "NULL",
+   "tests.H2_RISING_SI_VETO.": "NULL",
+   "tests.H3_LOW_DTC_BOOSTER.": "NULL"
+  }
+ },
+ {
   "dir": "sig_memory_v1",
   "name": "SIG_MEMORY_V1",
   "sealed": "2026-10-31",
@@ -1671,6 +1816,33 @@
   "verdicts": {
    "tests.H1_L6.": "WEAK",
    "tests.H2_L12.": "NULL"
+  }
+ },
+ {
+  "dir": "size_vs_trap_v1",
+  "name": "SIZE_VS_TRAP_V1",
+  "sealed": "2026-11-01",
+  "seal": "2ea4d856ae994e60",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_TRAP.": "NOT JUDGED (T0 STOP)",
+   "H2_TRAP_ZONES.": "NOT JUDGED (T0 STOP)"
+  }
+ },
+ {
+  "dir": "slots_v1",
+  "name": "SLOTS_V1",
+  "sealed": "2026-11-01",
+  "seal": "e58d44baf18ebb94",
+  "k": 4,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "main.": "NOT JUDGED (T0 STOP)"
   }
  },
  {
@@ -1696,6 +1868,21 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "strength_book_v1",
+  "name": "STRENGTH_BOOK_V1",
+  "sealed": "2026-11-01",
+  "seal": "49a990aef4b2eefa",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 3,
+  "verdicts": {
+   "tests.H1_additivity.": "WEAK",
+   "tests.H2_ladder.": "WEAK",
+   "tests.H3_E1_x_RS.": "WEAK"
+  }
  },
  {
   "dir": "structural_knn_v1",
