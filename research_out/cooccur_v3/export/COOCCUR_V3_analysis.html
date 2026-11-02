@@ -1,0 +1,121 @@
+<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COOCCUR_V3 — სრული ანალიზი</title>
+<style>
+:root{--bg:#fff;--fg:#1c2430;--mut:#5b6675;--line:#dfe4ea;--head:#1f3a5f;--acc:#0b6bcb;--box:#f4f7fb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--fg:#e4e9f0;--mut:#9aa6b4;--line:#2a3442;--head:#2b4f7e;--acc:#6db3ff;--box:#161e29}}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans Georgian","BPG Arial",system-ui,sans-serif;margin:0}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:24px;margin:0 0 4px} h2{font-size:19px;margin:34px 0 8px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.sub{color:var(--mut);margin-bottom:18px} .box{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px;display:block;overflow-x:auto}
+th{background:var(--head);color:#fff;text-align:left;padding:6px 8px;font-weight:600;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}
+code{font-size:12.5px} li{margin:3px 0} .k{font-weight:700;color:var(--acc)}
+</style></head><body><main>
+<h1>COOCCUR_V3 — Superchart-ის სიგნალების თანხვედრა ერთ ბარზე</h1>
+<div class="sub">სრული ანალიზი · 2026-11-02 · აღწერითი კვლევა (შემოსავალი არ იზომება) · ცხრილები სრულად: <code>COOCCUR_V3_tables.xlsx</code></div>
+
+<div class="box"><b>მოკლედ</b><ul>
+<li>სიგნალების წყვილების <span class="k">48.9 %</span> ერთმანეთისგან პრაქტიკულად დამოუკიდებელია (lift 0.8–1.25). ძლიერი თანხვედრა (lift ≥ 2) მხოლოდ <span class="k">9.3 %</span>-ია.</li>
+<li>ძლიერი კავშირი ძირითადად <b>ერთი სტრიქონის შიგნითაა</b> (36 %). სხვადასხვა სტრიქონს შორის მხოლოდ <b>8.6 %</b>-ია. TABLE-ის სტრიქონები ძირითადად სხვადასხვა რამეს აჩვენებენ.</li>
+<li>გამონაკლისი: <b>ძველი ქულები</b> (profile, Cat, V3, ULTRA, Pf, SCORE, β) და <b>ერთი სანთლის ხელახალი წაკითხვები</b> (VOL×↔VABS, L↔L34↔L-VX, FLY↔G↔F) ერთსა და იმავეს იმეორებენ.</li>
+<li><span class="k">165</span> სიგნალი ფაქტობრივად სხვა სიგნალის ასლია (Jaccard ≥ 0.98, 213 სახელი). მათგან <span class="k">22</span> ასლი სხვადასხვა სტრიქონშია: TABLE-ზე ერთი და იგივე რამ ორჯერ ჩანს.</li>
+<li>მესამე სიგნალი იშვიათად ამატებს რამეს: 549 975 სამეულიდან synergy ≥ 1.5 მხოლოდ <b>194</b>-ს აქვს, ≥ 2 — <b>2</b>-ს. მედიანა 0.983.</li>
+<li>ძლიერი კავშირები სტაბილურია: <b>99.4 %</b> ორივე ნახევარში (2021-23 / 2024-26) ერთნაირია, <b>95.4 %</b> სამივე ფასის ზოლში.</li>
+</ul></div>
+
+<h2>1. რა გაიზომა</h2>
+<ul>
+<li><b>მონაცემი:</b> 3,051,618 ლიკვიდური ბარი (prod, 2021-07 … 2026-10). 2,068 ნიშანი: 277 ძრავის სიგნალი, 594 V4 კატალოგის გასაღები, 1,197 TABLE-ის სტრიქონი და დამატებითი წყარო. სულ 87 Superchart-ის სტრიქონი.</li>
+<li><b>საზომი:</b> adjusted lift = რამდენჯერ ემთხვევა ორი სიგნალი ერთ ბარზე, გაყოფილი იმაზე, რამდენჯერ უნდა დამთხვეოდა შემთხვევით. მოსალოდნელი ითვლება <b>იმავე დღეს, იმავე ფასის ზოლსა და ATR-კვინტილში</b>. ასე ბაზრის საერთო დღე ან ვოლატილობა ყალბ თანხვედრას არ ქმნის.</li>
+<li><b>როგორ წავიკითხოთ:</b> lift 1 = დამოუკიდებელი; 2 = ორჯერ ხშირად ერთად; 0.5 = ორჯერ იშვიათად (ერიდებიან ერთმანეთს).</li>
+<li><b>ფილტრი:</b> ერთად ნანახი > 20 ბარი; დასკვნებში n ≥ 100. სულ 1 064 903 წყვილი, მათგან 906 247 n ≥ 100-ით.</li>
+<li><b>სტაბილურობა:</b> lift ცალ-ცალკე ორ ნახევარზე (2021-23 / 2024-26) და სამ ფასის ზოლზე ($5-21 / $21-89 / $89+).</li>
+<li><b>არ შედის (ისტორია არ არსებობს ან ჯერ არ აწყობილა):</b> 🏅 RANK, 📉 CONF20, ⚖️ VRP, 💥/🔄 30m-1H.</li>
+</ul>
+
+<h2>2. საერთო სურათი</h2>
+<table><thead><tr><th>lift-ის ზონა (n ≥ 100)</th><th>წყვილები</th><th>წილი</th></tr></thead><tbody><tr><td>≥ 5 (ძალიან ძლიერი)</td><td>9 335</td><td>1.0 %</td></tr><tr><td>≥ 2 (ძლიერი)</td><td>84 606</td><td>9.3 %</td></tr><tr><td>0.8–1.25 (დამოუკიდებელი)</td><td>442 788</td><td>48.9 %</td></tr><tr><td>≤ 0.5 (ერიდებიან)</td><td>84 094</td><td>9.3 %</td></tr></tbody></table>
+<table><thead><tr><th>წყვილის ტიპი</th><th>წყვილები</th><th>წილი lift ≥ 2</th><th>მედიანა lift</th></tr></thead><tbody><tr><td>ერთი სტრიქონის შიგნით</td><td>19 416</td><td>36.3 %</td><td>1.39</td></tr><tr><td>ჩადგმული (ერთი მეორის ნაწილია, P > 0.98)</td><td>4 459</td><td>28.3 %</td><td>1.21</td></tr><tr><td>სხვადასხვა სტრიქონს შორის</td><td>882 372</td><td>8.6 %</td><td>1.03</td></tr></tbody></table>
+<p>ძლიერი კავშირი უფრო ხშირად ერთი სტრიქონის შიგნითაა: სტრიქონი თავის სიგნალებს ერთი და იმავე იდეიდან აწყობს. სტრიქონებს შორის მედიანა 1.03-ია, ანუ ტიპური წყვილი დამოუკიდებელია.</p>
+
+<h2>3. ყველაზე დამოუკიდებელი სტრიქონები</h2>
+<p>ამ სტრიქონების სიგნალები სხვა სტრიქონებს თითქმის არ იმეორებენ. თუ რომელიმე მათგანი სიგნალთან ერთად ჩნდება, ეს <b>ახალი ინფორმაციაა</b>, არა იმავეს გამეორება.</p>
+<table><thead><tr><th>სტრიქონი</th><th>სიგნალები</th><th>წყვილების წილი lift ≥ 2</th><th>მედიანა lift</th></tr></thead><tbody><tr><td>UDN★ V/all</td><td>43</td><td>0.1 %</td><td>1.01</td></tr><tr><td>W2</td><td>6</td><td>0.4 %</td><td>1.00</td></tr><tr><td>💥15m</td><td>7</td><td>0.4 %</td><td>1.00</td></tr><tr><td>whisper</td><td>1</td><td>0.8 %</td><td>1.05</td></tr><tr><td>🧩LSG</td><td>5</td><td>0.8 %</td><td>1.01</td></tr><tr><td>🧩LS</td><td>5</td><td>0.9 %</td><td>1.01</td></tr><tr><td>⚖️W</td><td>6</td><td>1.0 %</td><td>0.98</td></tr><tr><td>🔄W / 🔄+W</td><td>20</td><td>1.7 %</td><td>1.00</td></tr><tr><td>SFX</td><td>22</td><td>2.1 %</td><td>1.00</td></tr><tr><td>V4</td><td>6</td><td>2.2 %</td><td>1.00</td></tr><tr><td>OVD</td><td>36</td><td>2.4 %</td><td>1.08</td></tr><tr><td>body·wick</td><td>37</td><td>2.7 %</td><td>1.00</td></tr></tbody></table>
+
+<h2>4. ყველაზე „გადაბმული“ სტრიქონები</h2>
+<p>ამ სტრიქონების სიგნალები ხშირად სხვა სტრიქონის სიგნალთან ერთად ჩნდება. მათი დამატება ჩარტზე ხშირად <b>იმავე ბარის მეორედ აღნიშვნაა</b>.</p>
+<table><thead><tr><th>სტრიქონი</th><th>სიგნალები</th><th>წილი lift ≥ 2</th><th>მედიანა</th><th>ყველაზე ახლო სტრიქონი</th></tr></thead><tbody><tr><td>📈E1</td><td>2</td><td>38.5 %</td><td>1.61</td><td>ECHO (73% of 51)</td></tr><tr><td>Pf</td><td>2</td><td>37.7 %</td><td>1.50</td><td>V4 other (86% of 65)</td></tr><tr><td>VOL ×</td><td>4</td><td>32.8 %</td><td>1.36</td><td>VABS (100% of 40)</td></tr><tr><td>profile</td><td>2</td><td>31.9 %</td><td>1.33</td><td>RITA (83% of 30)</td></tr><tr><td>FRI</td><td>6</td><td>23.1 %</td><td>1.22</td><td>L (97% of 38)</td></tr><tr><td>CISD</td><td>7</td><td>21.8 %</td><td>1.19</td><td>VOL × (95% of 22)</td></tr><tr><td>V3</td><td>3</td><td>21.6 %</td><td>1.14</td><td>FLY (100% of 36)</td></tr><tr><td>VABS</td><td>15</td><td>21.5 %</td><td>1.16</td><td>VOL × (100% of 40)</td></tr><tr><td>L34 grade</td><td>3</td><td>21.2 %</td><td>1.24</td><td>L (100% of 21)</td></tr><tr><td>Cat</td><td>3</td><td>19.8 %</td><td>1.17</td><td>U/DN (67% of 27)</td></tr><tr><td>lead-in-lag</td><td>3</td><td>19.2 %</td><td>1.34</td><td>EDGE (90% of 41)</td></tr><tr><td>RSI/CCI state</td><td>6</td><td>18.3 %</td><td>1.07</td><td>CISD (74% of 23)</td></tr></tbody></table>
+<p><b>📈E1 (რეპორტის რეაქცია)</b> ჰაბია. ის 59 სხვა სტრიქონთან ერთად ჩნდება (ECHO, W2 SOS, VOL7 VB2, RITA BRK…), რადგან რეპორტის დღე თითქმის ყველა მოცულობის და დიაპაზონის სიგნალს ერთდროულად ანთებს.</p>
+
+<h2>5. სტრიქონი × სტრიქონი: ვინ ვის იმეორებს</h2>
+<p>ქვემოთ მოცემულია სტრიქონების წყვილები (≥ 20 სიგნალის წყვილით), რომლებშიც თითქმის ყველა სიგნალის წყვილს lift ≥ 2 აქვს.</p>
+<table><thead><tr><th>სტრიქონი 1</th><th>სტრიქონი 2</th><th>წყვილები</th><th>წილი lift ≥ 2</th><th>მედიანა lift</th></tr></thead><tbody><tr><td>FLY</td><td>G</td><td>60</td><td>100.0 %</td><td>2.92</td></tr><tr><td>FLY</td><td>V3</td><td>36</td><td>100.0 %</td><td>2.45</td></tr><tr><td>L</td><td>L34 grade</td><td>21</td><td>100.0 %</td><td>3.47</td></tr><tr><td>VABS</td><td>VOL ×</td><td>40</td><td>100.0 %</td><td>4.40</td></tr><tr><td>FRI</td><td>L</td><td>38</td><td>97.4 %</td><td>2.91</td></tr><tr><td>CISD</td><td>VOL ×</td><td>22</td><td>95.5 %</td><td>5.07</td></tr><tr><td>L-VX</td><td>L34 grade</td><td>60</td><td>91.7 %</td><td>6.37</td></tr><tr><td>CISD</td><td>GOG</td><td>22</td><td>90.9 %</td><td>2.28</td></tr><tr><td>L34 grade</td><td>T/Z</td><td>22</td><td>90.9 %</td><td>7.22</td></tr><tr><td>EDGE</td><td>lead-in-lag</td><td>41</td><td>90.2 %</td><td>4.98</td></tr><tr><td>FRI</td><td>VABS</td><td>48</td><td>87.5 %</td><td>3.02</td></tr><tr><td>CTX</td><td>FRI</td><td>30</td><td>86.7 %</td><td>5.71</td></tr><tr><td>Pf</td><td>V4 other</td><td>65</td><td>86.2 %</td><td>3.71</td></tr><tr><td>F</td><td>FLY</td><td>84</td><td>85.7 %</td><td>2.86</td></tr><tr><td>D</td><td>U/DN</td><td>37</td><td>83.8 %</td><td>7.23</td></tr><tr><td>RITA</td><td>profile</td><td>30</td><td>83.3 %</td><td>3.02</td></tr><tr><td>P</td><td>U/DN</td><td>32</td><td>81.2 %</td><td>11.03</td></tr><tr><td>V4 other</td><td>profile</td><td>72</td><td>80.6 %</td><td>3.48</td></tr><tr><td>ENGINE other</td><td>FRI</td><td>35</td><td>80.0 %</td><td>2.35</td></tr><tr><td>FLY</td><td>Pf</td><td>20</td><td>80.0 %</td><td>2.11</td></tr></tbody></table>
+<ul>
+<li><b>VOL × ↔ VABS, CISD ↔ VOL ×:</b> მოცულობის კლიმაქსი სხვადასხვა სახელით.</li>
+<li><b>L ↔ L34 grade ↔ L-VX ↔ T/Z, FRI ↔ L:</b> L34/L46 სანთლის ერთი წაკითხვა რამდენიმე სტრიქონში.</li>
+<li><b>FLY ↔ G ↔ F ↔ V3:</b> გეპისა და დიაპაზონის ოჯახი.</li>
+<li><b>P ↔ U/DN</b> (მედიანა ×11), <b>D ↔ U/DN</b> (×7): U/DN თითქმის ყოველთვის P/D-სთან ერთად ანთდება.</li>
+<li><b>EDGE ↔ lead-in-lag:</b> lead-in-lag EDGE-ის ნაწილია.</li>
+</ul>
+
+<h2>6. ალიასები: ერთი სიგნალი, რამდენიმე სახელი</h2>
+<p>165 ჯგუფში (213 სახელი) ორი სიგნალი თითქმის ზუსტად ერთსა და იმავე ბარზე ანთდება (Jaccard ≥ 0.98). ანალიზში თითოეული ჯგუფი ერთხელ ჩაითვალა. ქვემოთ მოცემულია 22 ჯგუფი, რომლებიც <b>სხვადასხვა სტრიქონში</b> ჩანს:</p>
+<table><thead><tr><th>სიგნალი</th><th>იგივე სიგნალი სხვა სახელით</th><th>სტრიქონები</th></tr></thead><tbody><tr><td>WATCH</td><td>pf30-49</td><td>Cat · Pf</td></tr><tr><td>combo_sig:3G</td><td>sig_3g</td><td>COMBO · ENGINE other</td></tr><tr><td>combo_sig:BUY</td><td>sig_buy</td><td>COMBO · ENGINE other</td></tr><tr><td>combo_sig:CONSO</td><td>sig_conso · WATCH</td><td>COMBO · v2</td></tr><tr><td>combo_sig:HILO↑</td><td>rsi2_state:R2X</td><td>COMBO · RSI2</td></tr><tr><td>combo_sig:HILO↓</td><td>rsi2_state:R2D</td><td>COMBO · RSI2</td></tr><tr><td>combo_sig:SVS</td><td>sig_svs · CTX:SVS</td><td>COMBO · CTX · ENGINE other</td></tr><tr><td>l_sig:L34</td><td>lvx_fam=L34 · lvx_l34</td><td>L · L-VX</td></tr><tr><td>l_sig:L46</td><td>sig_l6 · lvx_fam=L46 · lvx_l46</td><td>L · L-VX</td></tr><tr><td>sig_f6</td><td>sig_t6</td><td>F · T/Z</td></tr><tr><td>sig_gog_plus</td><td>GOG:G1P</td><td>G · GOG</td></tr><tr><td>sig_l88</td><td>ult_sig:L88</td><td>L · ULT</td></tr><tr><td>_gog_any_p</td><td>gog_g1p</td><td>GOG · V4 other</td></tr><tr><td>_gt_ema20</td><td>_ph_u</td><td>EMA / not-ext · ⚛️ physics</td></tr><tr><td>_l5_any</td><td>_not_ext · _wl_any</td><td>EMA / not-ext · L · L5</td></tr><tr><td>_l5_r2x</td><td>hilo_buy</td><td>L5 · V4 other</td></tr><tr><td>_lt_ema20</td><td>_ph_d</td><td>EMA / not-ext · ⚛️ physics</td></tr><tr><td>l22</td><td>x_l34_red</td><td>L · L34 grade</td></tr><tr><td>l34</td><td>x_l34_green</td><td>L · L34 grade</td></tr><tr><td>lead_g3</td><td>lead_lag · uf_edge_g3_lead · x_edge_g3_lead</td><td>EDGE · lead-in-lag</td></tr><tr><td>lead_g3a</td><td>uf_edge_g3a_lead · x_edge_g3a_lead</td><td>EDGE · lead-in-lag</td></tr><tr><td>lead_l43</td><td>uf_edge_l43_lead · x_edge_l43_lead</td><td>EDGE · lead-in-lag</td></tr></tbody></table>
+<p>მაგალითად: ⚛️ physics-ის U/D = close > / < EMA20; HILO↑ = RSI2 R2X; SVS სამ სტრიქონშია (COMBO, CTX, ძრავი); F6 = T6; GOG+ = G1P.</p>
+
+<h2>7. ჰაბები: სიგნალები, რომლებიც ყველაფერთან ერთად ჩნდებიან</h2>
+<table><thead><tr><th>სიგნალი</th><th>სტრიქონი</th><th>ძლიერი პარტნიორები</th><th>სხვა სტრიქონები</th></tr></thead><tbody><tr><td>x_profile_sweet_spot</td><td>profile</td><td>417</td><td>60</td></tr><tr><td>sig_260308</td><td>ENGINE other</td><td>409</td><td>64</td></tr><tr><td>SWEET_SPOT</td><td>Cat</td><td>405</td><td>60</td></tr><tr><td>v3≥40</td><td>V3</td><td>398</td><td>60</td></tr><tr><td>ultra≥50</td><td>ULTRA</td><td>396</td><td>56</td></tr><tr><td>sig_260308</td><td>V4 other</td><td>396</td><td>64</td></tr><tr><td>pf50-69</td><td>Pf</td><td>393</td><td>57</td></tr><tr><td>ult_sig:260308</td><td>ULT</td><td>386</td><td>60</td></tr><tr><td>sig_bc</td><td>VABS</td><td>386</td><td>66</td></tr><tr><td>_cross4</td><td>EMA / not-ext</td><td>386</td><td>56</td></tr><tr><td>score50-69</td><td>SCORE</td><td>384</td><td>57</td></tr><tr><td>score≥70</td><td>SCORE</td><td>382</td><td>59</td></tr><tr><td>E1:earn-react</td><td>📈E1</td><td>366</td><td>59</td></tr><tr><td>v3 25-39</td><td>V3</td><td>365</td><td>54</td></tr><tr><td>bar_gap_range:G3-V</td><td>G/R gap·range</td><td>362</td><td>63</td></tr><tr><td>combo_sig:SVS</td><td>COMBO</td><td>357</td><td>56</td></tr><tr><td>svs_2809</td><td>V4 other</td><td>355</td><td>56</td></tr><tr><td>sig_l88</td><td>L</td><td>355</td><td>57</td></tr><tr><td>combo_sig:BB↑</td><td>COMBO</td><td>344</td><td>61</td></tr><tr><td>WATCH</td><td>β</td><td>342</td><td>58</td></tr></tbody></table>
+<p>ტოპს <b>ძველი ქულები</b> იკავებს: profile sweet spot, Cat SWEET_SPOT, V3 ≥ 40, ULTRA ≥ 50, Pf, SCORE, β WATCH და 260308. თითოეულს 340–420 ძლიერი პარტნიორი ჰყავს 55–66 სტრიქონში. ეს ქულები იმავე სანთლის თვისებებს აჯამებს, რაც დანარჩენი სტრიქონები, ამიტომ ერთად ჩნდება ყველაფერთან. ერთმანეთის გვერდით ისინი ახალ ინფორმაციას არ იძლევიან.</p>
+
+<h2>8. ოჯახები (კლასტერები)</h2>
+<p>286 ოჯახი (1201 სიგნალი), მედიანური ზომა 3. ყველაზე დიდები:</p>
+<table><thead><tr><th>ზომა (სიგნალი)</th><th>სტრიქონები (რ-ბა)</th><th>რომელი სტრიქონები</th></tr></thead><tbody><tr><td>62</td><td>28</td><td>CISD · COMBO · Cat · D-signals · ECHO · EMA / not-ext · ENGINE other · L · L5 · PARA · PV · Pf · RITA · RSI/CCI state · SCORE · T/Z · ULT · ULTRA · V3 · V4 other · VABS · VOL × · VOL7 · W2 Wyckoff · profile · β · 📈E1 · 📶</td></tr><tr><td>51</td><td>21</td><td>COMBO · CTX · Cat · D-signals · ECHO · EDGE · ENGINE other · FRI · L-VX · SCORE · SHAPE · TOP·58 · V4 other · VABS · VOL bucket · VOL7 · W2 Wyckoff · profile · β · ⚛️ physics · ⟲ROW</td></tr><tr><td>35</td><td>18</td><td>CCI · COMBO · ENGINE other · G/R gap·range · OVD · TOP·58 · V4 other · VABS · VOL bucket · VOL × · VOL7 · ⚛️ physics · ⛰ · ⟲ROW · 🎨 15m · 📈E1 · 📶 · 🔄% / 🔄+%</td></tr><tr><td>22</td><td>15</td><td>B · EDGE · ENGINE other · F · FLY · G · Pf · SEQ/ENS · SFX · SHAPE · T/Z · ULT · ULTRA · V4 other · body·wick</td></tr><tr><td>19</td><td>11</td><td>B · D-signals · ENGINE other · F · FLY · G · SHAPE · T/Z · V4 other · ⚛️ physics · 📶</td></tr><tr><td>16</td><td>8</td><td>523 · D · P/D · U/DN · V4 other · V5 · 📶 · 📶W</td></tr><tr><td>16</td><td>7</td><td>EDGE · P · RITA · U/DN · V4 other · 📶 · 📶W</td></tr><tr><td>15</td><td>9</td><td>BUY · CCI · FRI · L-VX · PV · V4 other · VABS · VOL7 · ⟲ROW</td></tr></tbody></table>
+<ul>
+<li><b>პირველი ოჯახი</b> (62 სიგნალი, 28 სტრიქონი): ქულები + მოცულობის კლიმაქსი + E1. ეს არის „დიდი, ძლიერი, მაღალი მოცულობის დღე“.</li>
+<li><b>მეორე</b>: მოცულობა + ფიზიკა + SHAPE + TOP·58 / ⟲ROW.</li>
+<li><b>მესამე</b>: გეპი / დიაპაზონი + 🎨15m + ⛰ + 🔄%.</li>
+<li><b>ქვედა ოჯახები</b>: P/D/U/DN/523 და EDGE/P/RITA. მცირე ჯგუფები, სადაც ერთი იდეა რამდენიმე სტრიქონშია.</li>
+</ul>
+
+<h2>9. სამეულები: ამატებს თუ არა რამეს მესამე სიგნალი?</h2>
+<p>synergy = P(C | A და B ერთად) / max(P(C|A), P(C|B)). 1 ნიშნავს, რომ წყვილი C-ს უფრო კარგად არ წინასწარმეტყველებს, ვიდრე მისი საუკეთესო წევრი მარტო. 549 975 სამეულიდან (n ≥ 100) synergy ≥ 1.5 მხოლოდ <b>194</b>-ს აქვს, ≥ 2 — <b>2</b>-ს. მედიანა 0.983.</p>
+<table><thead><tr><th>A</th><th>B</th><th>C</th><th>სამივე ერთად</th><th>synergy</th><th>P(C | A∧B)</th><th>P(C | საუკეთესო ერთი)</th></tr></thead><tbody><tr><td>l_sig:L25</td><td>_cl_o</td><td>x_edge_svc</td><td>332</td><td>2.06</td><td>0.002</td><td>0.001</td></tr><tr><td>l_sig:L25</td><td>_cl_o</td><td>uf_edge_svc</td><td>332</td><td>2.06</td><td>0.002</td><td>0.001</td></tr><tr><td>l_sig:L25</td><td>_cl_o</td><td>l555</td><td>8 505</td><td>1.89</td><td>0.040</td><td>0.021</td></tr><tr><td>lvx_l34_v</td><td>CTX:LRC</td><td>wyc_phase:SPRING</td><td>228</td><td>1.83</td><td>0.003</td><td>0.002</td></tr><tr><td>CTX:LRC</td><td>lvx_l34_vl</td><td>wyc_phase:SPRING</td><td>211</td><td>1.80</td><td>0.003</td><td>0.002</td></tr><tr><td>lvx_l34_vl</td><td>CTX:LRC</td><td>wyc_phase:SPRING</td><td>211</td><td>1.80</td><td>0.003</td><td>0.002</td></tr><tr><td>fbo_bear</td><td>🔄%:plus≥50</td><td>📶W:SS↓</td><td>791</td><td>1.80</td><td>0.011</td><td>0.006</td></tr><tr><td>l_sig:L25</td><td>_cl_o</td><td>fuchsia_rl</td><td>20 659</td><td>1.79</td><td>0.097</td><td>0.054</td></tr><tr><td>fbo_bear</td><td>🔄%:plus≥50</td><td>📶:OB↓q5</td><td>1 424</td><td>1.79</td><td>0.019</td><td>0.011</td></tr><tr><td>fbo_bear</td><td>🔄%:plus≥50</td><td>📶:2BR↓</td><td>2 348</td><td>1.79</td><td>0.032</td><td>0.018</td></tr><tr><td>CTX:LRC</td><td>lvx_l34_v</td><td>wyc_phase:SPRING</td><td>230</td><td>1.79</td><td>0.003</td><td>0.002</td></tr><tr><td>CTX:LRC</td><td>lvx_l34_v</td><td>📶:KRB↑</td><td>522</td><td>1.79</td><td>0.007</td><td>0.004</td></tr></tbody></table>
+<p>სიგნალების „დაწყობა“ (A + B → C) თითქმის არასდროს ქმნის ახალ ინფორმაციას. ეს იგივეა, რაც დალუქულმა კვლევებმა (CROSS_STAR, LIQUID_CONCURRENCE) შემოსავალზე აჩვენა: <b>თანხვედრა ≠ დადასტურება</b>. იშვიათი გამონაკლისები: L25 + close=O, ასევე CTX LRC + L34 V → Spring.</p>
+
+<h2>10. გამორიცხვები: სიგნალები, რომლებიც ერთად არ ჩნდებიან</h2>
+<p>40 590 წყვილი 5-ჯერ და მეტად იშვიათად ემთხვევა, ვიდრე მოსალოდნელია (მოსალოდნელი ≥ 200 ბარი). უმეტესობა <b>განმარტებით</b> გამორიცხულია: ერთი სტრიქონის საპირისპირო მდგომარეობები (📶 ↑/↓, VOL bucket N vs VOL7 M2·σ2, ფიზიკის ფაზები, SHAPE-ის ფორმები). ესენი ინფორმაცია კი არა, ლოგიკაა.</p>
+<table><thead><tr><th>სტრიქონები</th><th>წყვილები, რომლებიც ერიდებიან ერთმანეთს</th></tr></thead><tbody><tr><td>T/Z × 📶</td><td>495</td></tr><tr><td>V4 other × 📶</td><td>466</td></tr><tr><td>⚛️ physics × SHAPE</td><td>454</td></tr><tr><td>📶 × SHAPE</td><td>416</td></tr><tr><td>L5 × 📶</td><td>404</td></tr><tr><td>⚛️ physics × 📶</td><td>329</td></tr><tr><td>📶 × ⚛️ physics</td><td>291</td></tr><tr><td>L × 📶</td><td>287</td></tr><tr><td>V4 other × SHAPE</td><td>280</td></tr><tr><td>body·wick × SHAPE</td><td>262</td></tr></tbody></table>
+
+<h2>11. სიხშირის დრიფტი (მონაცემის შენიშვნები)</h2>
+<p>რამდენიმე სიგნალის სიხშირე ორ ნახევარს შორის 2-ჯერ და მეტად შეიცვალა. ეს უფრო განმარტების ან მონაცემის ცვლილებაა, ვიდრე ბაზრის:</p>
+<table><thead><tr><th>სიგნალი</th><th>სტრიქონი</th><th>სიხშირე 2021-23</th><th>სიხშირე 2024-26</th></tr></thead><tbody><tr><td>sig_cisd_plus_struct</td><td>CISD</td><td>1.5 %</td><td>0.5 %</td></tr><tr><td>_ci_ps</td><td>RSI/CCI state</td><td>1.5 %</td><td>0.4 %</td></tr><tr><td>📶W:RSI↓</td><td>📶W</td><td>0.2 %</td><td>0.5 %</td></tr><tr><td>sig_cisd_cplus_minus</td><td>CISD</td><td>0.4 %</td><td>0.1 %</td></tr><tr><td>HL💪🏆 +10%+</td><td>▽△</td><td>0.1 %</td><td>0.2 %</td></tr><tr><td>sig_bias_up</td><td>COMBO</td><td>0.1 %</td><td>0.2 %</td></tr><tr><td>combo_sig:↑BIAS</td><td>COMBO</td><td>0.1 %</td><td>0.2 %</td></tr><tr><td>bias_up</td><td>V4:bias</td><td>0.1 %</td><td>0.2 %</td></tr><tr><td>📶W:MA200↑</td><td>📶W</td><td>0.0 %</td><td>0.2 %</td></tr><tr><td>📶W:MA200↓</td><td>📶W</td><td>0.0 %</td><td>0.2 %</td></tr></tbody></table>
+<ul>
+<li><b>CISD struct</b> (და RSI/CCI _ci_ps) 2024-26-ში 3-ჯერ იშვიათია. სავარაუდოდ ცვლილება ან ძველ ისტორიაში, ან სიგნალის კოდშია.</li>
+<li><b>📶W MA200↑/↓</b> 2021-23-ში საერთოდ არ ჩანს: 200-კვირიან საშუალოს ~4 წლის ისტორია სჭირდება, ანუ სავარაუდოდ warm-up-ია.</li>
+<li>ასეთი სიგნალების ტესტი 2021-23-ზე სხვა სიგნალს ზომავს, ვიდრე 2024-26-ზე.</li>
+</ul>
+
+<h2>12. ახალი სტრიქონები: TURN·58, ⟲ROW, TOP·58</h2>
+<table><thead><tr><th>სტრიქონი</th><th>სიგნალები</th><th>წილი lift ≥ 2</th><th>მედიანა</th><th>უახლოესი 1</th><th>უახლოესი 2</th></tr></thead><tbody><tr><td>⟲ROW</td><td>19</td><td>6.1 %</td><td>1.05</td><td>📈E1 (41% of 32)</td><td>Pf (22% of 27)</td></tr><tr><td>TOP·58</td><td>20</td><td>7.0 %</td><td>1.04</td><td>lead-in-lag (66% of 44)</td><td>📈E1 (66% of 38)</td></tr><tr><td>TURN·58</td><td>4</td><td>8.2 %</td><td>1.01</td><td>🔄% / 🔄+% (58% of 24)</td><td>📶 (31% of 351)</td></tr></tbody></table>
+<ul>
+<li>არცერთი არ არის სხვა სტრიქონის ასლი.</li>
+<li><b>TOP·58</b> იმავე დღეებში ჩნდება, როცა lead-in-lag, E1 და VOL ×: ძლიერი, მაღალი მოცულობის დღეები.</li>
+<li><b>TURN·58</b> თავის 🔄% ოჯახს ემთხვევა.</li>
+<li><b>⟲ROW</b> საკმაოდ დამოუკიდებელია. მხოლოდ 6 % წყვილს აქვს lift ≥ 2.</li>
+</ul>
+
+<h2>13. რას ნიშნავს ეს პრაქტიკულად</h2>
+<ol>
+<li><b>ერთი ბარი, ბევრი ნიშანი ≠ ბევრი მტკიცებულება.</b> როცა ბარზე VOL ×, VABS, CISD, SCORE, Pf და V3 ერთად ანთდება, ეს ერთი მოვლენაა: დიდი მოცულობის ძლიერი დღე. ის ერთხელ უნდა ჩაითვალოს.</li>
+<li><b>„დადასტურება“ მხოლოდ დამოუკიდებელი სტრიქონიდან.</b> UDN★, W2, 💥15m, 🧩LS/LSG, ⚖️W, 🔄W, SFX, OVD, body·wick იშვიათად იმეორებენ სხვებს. მათი თანხვედრა რეალური ახალი ინფორმაციაა, მაგრამ <b>შემოსავალზე ის ჯერ არ დადასტურებულა</b>. ამისთვის ცალკე დალუქული ტესტია საჭირო.</li>
+<li><b>ძველი ქულები ერთმანეთს იმეორებენ</b> (profile, Cat, Pf, SCORE, V3, ULTRA, β). ერთ ჩარტზე მათი ერთად ჩვენება ახალს არაფერს ამატებს. რომელი დარჩეს, შენი გადაწყვეტილებაა, UI-ს ცვლილება შენი „კი“-ს გარეშე არ ხდება.</li>
+<li><b>22 ასლი სხვადასხვა სტრიქონში</b> (მაგ. HILO↑ = R2X, SVS სამ სტრიქონში, L34 = L-VX L34). ჩარტზე ეს ორმაგი თვლის ილუზიაა.</li>
+<li><b>სამეულების „მაგია“ არ არსებობს.</b> მესამე სიგნალი თითქმის არასდროს ამატებს ინფორმაციას. კომბინაციების ძებნა ამ სტრიქონებზე მცირე შედეგს მოიტანს.</li>
+<li><b>დრიფტის სიგნალები</b> (CISD struct, 📶W MA200) ისტორიულ ტესტებში სიფრთხილით უნდა გამოვიყენოთ.</li>
+</ol>
+
+<h2>14. ფაილები</h2>
+<table><thead><tr><th>ფურცელი Excel-ში</th><th>რა არის</th></tr></thead><tbody><tr><td>1 სტრიქონები</td><td>87 სტრიქონი: დამოუკიდებლობა + 3 უახლოესი</td></tr><tr><td>2 რიგი×რიგი</td><td>ყოველი ორი სტრიქონი (3,705 წყვილი)</td></tr><tr><td>3 ალიასები</td><td>165 ასლის ჯგუფი</td></tr><tr><td>4 ძლიერი წყვილები</td><td>84 606 წყვილი lift ≥ 2, ნახევრებით და ფასის ზოლებით</td></tr><tr><td>5 გამორიცხვები</td><td>20 000 ყველაზე ძლიერი გამორიცხვა</td></tr><tr><td>6 ოჯახები</td><td>286 კლასტერი</td></tr><tr><td>7 სამეულები</td><td>194 სამეული synergy ≥ 1.5</td></tr><tr><td>8 ჰაბები</td><td>სიგნალები ძლიერი პარტნიორების რაოდენობით</td></tr><tr><td>9 სიხშირეები</td><td>2,068 სიგნალის სიხშირე, 2021-23 vs 2024-26</td></tr></tbody></table>
+<p class="sub">ინტერაქტიული გვერდი: https://claude.ai/artifact/Am7NMfKCvxQogmYTdPRWEr · კოდი: research_out/cooccur_v3/ (run.py → report.py → full_export.py → full_report.py)</p>
+</main></body></html>
