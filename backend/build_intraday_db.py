@@ -349,10 +349,19 @@ if __name__ == "__main__":
 
     targets: list[tuple[str, str]] = []
     if a.tickers:
+        # ONE label per ticker, chosen deterministically: the label the target store already uses, else the
+        # first of _UNIVERSES the 1D DB lists it under. `LIMIT 1` here returned nasdaq / russell2k for names
+        # the store held as sp500, and the 2026-06-29 backfill wrote MRVL / FLEX / FDXF under two labels.
+        from update_intraday_db import canonical_universes
+        store = {}
+        if os.path.exists(db_path):
+            _c = duckdb.connect(db_path, read_only=True); store = canonical_universes(_c); _c.close()
         src = duckdb.connect(ONE_DB, read_only=True)
         for tk in [t.strip().upper() for t in a.tickers.split(",") if t.strip()]:
-            row = src.execute("SELECT universe FROM bars WHERE ticker=? LIMIT 1", [tk]).fetchone()
-            targets.append((tk, row[0] if row else "sp500"))
+            if tk in store:
+                targets.append((tk, store[tk])); continue
+            have = {r[0] for r in src.execute("SELECT DISTINCT universe FROM bars WHERE ticker=?", [tk]).fetchall()}
+            targets.append((tk, next((u for u in _UNIVERSES if u in have), "sp500")))
         src.close()
     else:
         unis = _UNIVERSES if a.all else ([a.universe] if a.universe else ["sp500"])

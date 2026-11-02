@@ -70,6 +70,53 @@ def overlap_cutoff(old_max, overlap: int = OVERLAP, fetch_min=None):
         cut = max(cut, _pd.to_datetime(fetch_min).normalize())
     return cut
 
+# ── ONE UNIVERSE PER TICKER ───────────────────────────────────────────────────────────────────
+# The intraday stores hold one row per bar, labelled with ONE universe (the builder's _UNIVERSES order:
+# sp500 > nasdaq > russell2k). Found 2026-11-02: MRVL, FLEX and FDXF carried a second universe from
+# 2026-06-29 — the backfill took its label from the 1D DB with `LIMIT 1` (nasdaq / russell2k) while the
+# store said sp500. The nightly then read `any_value(universe)`, which may return either, and scoped its
+# DELETE to (ticker, universe): on nights it picked the other label it deleted nothing of the store's rows
+# and inserted a second copy of the overlap — 133 duplicate 1H bars, 38 on 4H, 11 with different OHLCV.
+# Now: the label is chosen deterministically, the DELETE covers the ticker in EVERY universe, and
+# repair_universe_splits() folds any split back to one row per bar (newest write wins) before writing.
+UNIVERSE_PRIORITY = ("sp500", "nasdaq", "russell2k")
+
+
+def canonical_universes(con) -> dict:
+    """ticker -> its one universe: the first of UNIVERSE_PRIORITY present in the store, else the
+    alphabetically first label. Deterministic, unlike any_value()."""
+    rows = con.execute("SELECT ticker, universe FROM bars GROUP BY ticker, universe").fetchall()
+    seen: dict = {}
+    for tk, u in rows:
+        seen.setdefault(tk, set()).add(u)
+    rank = {u: i for i, u in enumerate(UNIVERSE_PRIORITY)}
+    return {tk: min(us, key=lambda u: (rank.get(u, len(rank)), str(u))) for tk, us in seen.items()}
+
+
+def repair_universe_splits(con, canon: dict, label: str = "") -> dict:
+    """Fold tickers stored under more than one universe back to one row per (ticker, date) under the
+    canonical label. The copy with the highest id (the newest write) is kept. Idempotent: a clean store
+    is left untouched. Returns {ticker: (duplicates_removed, rows_relabelled)}."""
+    split = [r[0] for r in con.execute(
+        "SELECT ticker FROM bars GROUP BY ticker HAVING count(DISTINCT universe) > 1 ORDER BY 1").fetchall()]
+    out = {}
+    for tk in split:
+        u = canon[tk]
+        n0 = con.execute("SELECT count(*) FROM bars WHERE ticker=?", [tk]).fetchone()[0]
+        con.execute("""DELETE FROM bars WHERE ticker=? AND id NOT IN (
+                           SELECT max(id) FROM bars WHERE ticker=? GROUP BY date)""", [tk, tk])
+        dup = n0 - con.execute("SELECT count(*) FROM bars WHERE ticker=?", [tk]).fetchone()[0]
+        rel = con.execute("SELECT count(*) FROM bars WHERE ticker=? AND universe<>?", [tk, u]).fetchone()[0]
+        if rel:
+            con.execute("UPDATE bars SET universe=? WHERE ticker=? AND universe<>?", [u, tk, u])
+        out[tk] = (dup, rel)
+    if out:
+        print(f"  ⚠ universe split repaired{(' ' + label) if label else ''}: "
+              + ", ".join(f"{tk} −{d} dup / {r} relabelled → {canon[tk]}" for tk, (d, r) in out.items()))
+    else:
+        print(f"  universe split check{(' ' + label) if label else ''}: one universe per ticker")
+    return out
+
 _TF      = "1h"   # overridden by __main__
 _DB      = ""
 _WEEKLY  = False
@@ -420,7 +467,9 @@ def run_dual(workers: int, tickers_filter: list[str] | None = None,
     db_cols = {tf: set(cons[tf].execute("DESCRIBE bars").fetchdf()["column_name"].tolist()) for tf in dbs}
     max_dates = {tf: dict(cons[tf].execute(
         "SELECT ticker, max(date)::VARCHAR FROM bars GROUP BY ticker").fetchall()) for tf in dbs}
-    uni = dict(cons["1h"].execute("SELECT ticker, any_value(universe) FROM bars GROUP BY ticker").fetchall())
+    uni = canonical_universes(cons["1h"])
+    for tf in dbs:
+        repair_universe_splits(cons[tf], {**canonical_universes(cons[tf]), **uni}, tf)
     tickers = sorted(set(max_dates["1h"]) & set(max_dates["4h"]))
     if tickers_filter:
         tickers = [t for t in tickers if t in set(tickers_filter)]
@@ -613,16 +662,16 @@ def write_ticker(con, tk, universe, en, max_dates, db_cols, acc) -> str:
         # DELETE bars in overlap window then INSERT fresh
         cutoff_str = cutoff.strftime("%Y-%m-%d")
         try:
+            # the window is deleted in EVERY universe the ticker carries, and re-inserted under one label
+            # (see UNIVERSE_PRIORITY) — scoping the DELETE to one label is how a second copy got in
             _before = con.execute(
-                "SELECT count(*) FROM bars WHERE ticker=? AND universe=?",
-                [tk, universe]).fetchone()[0]
+                "SELECT count(*) FROM bars WHERE ticker=?", [tk]).fetchone()[0]
             con.execute(
-                f"DELETE FROM bars WHERE ticker=? AND universe=? AND {DELETE_PREDICATE}",
-                [tk, universe, cutoff_str]
+                f"DELETE FROM bars WHERE ticker=? AND {DELETE_PREDICATE}",
+                [tk, cutoff_str]
             )
             _del = _before - con.execute(
-                "SELECT count(*) FROM bars WHERE ticker=? AND universe=?",
-                [tk, universe]).fetchone()[0]
+                "SELECT count(*) FROM bars WHERE ticker=?", [tk]).fetchone()[0]
             acc["deleted"] += _del
             # A net difference across 3,200 tickers hides a per-ticker loss inside other
             # tickers' gains — exactly how the APGE/HLX loss stayed invisible on 1h
@@ -633,6 +682,7 @@ def write_ticker(con, tk, universe, en, max_dates, db_cols, acc) -> str:
             next_id = (con.execute("SELECT coalesce(max(id),0) FROM bars").fetchone()[0]) + 1
             fresh = fresh.copy()
             fresh["id"] = range(next_id, next_id + len(fresh))
+            fresh["universe"] = universe
 
             # Coerce dtypes to match DB
             import pandas as _pd2
@@ -683,9 +733,8 @@ def run(db_path: str, tf: str, is_weekly: bool, workers: int,
     max_dates = dict(con.execute(
         "SELECT ticker, max(date)::VARCHAR FROM bars GROUP BY ticker"
     ).fetchall())
-    universe_map = dict(con.execute(
-        "SELECT ticker, any_value(universe) FROM bars GROUP BY ticker"
-    ).fetchall())
+    universe_map = canonical_universes(con)
+    repair_universe_splits(con, universe_map, tf)
 
     if tickers_filter:
         max_dates  = {t: max_dates[t]  for t in tickers_filter if t in max_dates}
