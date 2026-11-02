@@ -1,0 +1,22 @@
+{
+ "keys": 667,
+ "weighted": 350,
+ "twin_pairs": 70,
+ "nested_pairs": 3102,
+ "keys_in_families": 452,
+ "weighted_twin_groups": 349,
+ "weighted_broad_keys_with_narrow": 77,
+ "UF_groups_weighted": 212,
+ "UF_largest": {
+  "_ci_mp": 18,
+  "_ph_sprs": 11,
+  "_ph_ada": 8,
+  "_ci_ps": 8,
+  "_gr_g3": 6,
+  "_be_any": 5,
+  "blue": 5,
+  "ovdmap_rc60": 5,
+  "_ph_ad2": 4,
+  "preup55": 4
+ }
+}

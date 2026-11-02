@@ -88,3 +88,38 @@ export function v4FromKeys(SIG_GROUPS, weights, keys) {
   return { score, labels, n: set.size }
 }
 
+
+/** V4-U — V4 without the votes that repeat another fired signal (user 2026-11-02: "mxolod gansxvavebuli signalebi").
+ * MAP = src/lib/v4UniqueMap.json (research_out/v4u_v1/build_map.py, from COOCCUR_V3 on 3.05 M bars):
+ *   twin        key → its twin's representative (Jaccard ≥ 0.98): a twin group votes once
+ *   implied_by  broad key → narrower keys nested in it (≥ 98 % of the narrow key's bars carry the broad one): the broad
+ *               key does not vote on a bar where one of them fired — the most specific fired key counts
+ *   family      key → co-occurrence family (mean adjusted lift ≥ 2): UF votes once per family
+ * u100 = twins + nesting removed · uf = u100's surviving keys, one vote per family. A group's vote = its largest positive
+ * weight + its most negative weight (a bullish and a bearish key in one group both still count). V4 is untouched. */
+export function v4Unique(weights, keys, MAP) {
+  const fired = new Set((keys || []).filter(k => (weights[k] ?? 0) !== 0))
+  const dropped = []
+  const keep = []
+  for (const k of fired) {
+    const nar = MAP.implied_by?.[k]
+    if (nar && nar.some(n => fired.has(n))) dropped.push(k)
+    else keep.push(k)
+  }
+  const vote = (groupOf) => {
+    const g = new Map()
+    for (const k of keep) {
+      const id = groupOf(k), w = weights[k] ?? 0
+      const cur = g.get(id) || [0, 0]
+      if (w > cur[0]) cur[0] = w
+      if (w < cur[1]) cur[1] = w
+      g.set(id, cur)
+    }
+    let s = 0
+    for (const [p, n] of g.values()) s += p + n
+    return [s, g.size]
+  }
+  const [u100, n100] = vote(k => MAP.twin?.[k] ?? k)
+  const [uf, nf] = vote(k => MAP.family?.[MAP.twin?.[k] ?? k] ?? (MAP.twin?.[k] ?? k))
+  return { u100, uf, votes100: n100, votesF: nf, fired: fired.size, dropped }
+}

@@ -6,7 +6,8 @@ import { lbalPick } from '../lbalMode'
 import { atrForecast, computeAtr14, forecastCsvCells, FORECAST_CSV_HEADERS, fmtForecast } from '../atrForecast'
 import { requestGex, getGex, subscribeGex } from '../gexStore'
 import { V4_ALL_GROUPS } from './UltraScanPanel'
-import { v4Score, v4FiredLabels, v4Fired, v4FromKeys } from '../lib/v4Score'
+import { v4Score, v4FiredLabels, v4Fired, v4FromKeys, v4Unique } from '../lib/v4Score'
+import V4U_MAP from '../lib/v4UniqueMap.json'
 import { withTurnCount, TURN_LIFT } from '../lib/turnCount'
 import { withRowSeq, ROW_ORDER, ROW_SHORT, ROW_LIFT, ROW_LIFT_OLD, PAIR_LIFT, PAIR_LIFT_OLD } from '../lib/rowSeq'
 import { withTopPairs, TOP_SINGLES, TOP_PAIRS } from '../lib/topPairs'
@@ -1597,6 +1598,27 @@ const ROWS = [
         : 'bg-md-surface-high text-md-on-surface-var font-mono'),
   },
   {
+    // V4-U (user 2026-11-02: "erts scores V4, romelSIc Seva unikaluri signalebi, ara ganmeorebadi"): the same fired keys and
+    // weights as V4, minus the votes that repeat another fired signal — twins vote once, a broad key nested ≥ 98 % around a
+    // narrower fired key does not vote, and (UF, in the tooltip) one vote per co-occurrence family. src/lib/v4Score.js
+    // v4Unique + src/lib/v4UniqueMap.json (research_out/v4u_v1/build_map.py, COOCCUR_V3). Display only until V4U_V1 is read.
+    key: 'v4u',
+    label: 'V4-U',
+    getSigs: (b) => (b.v4u && b.v4u.fired ? [String(b.v4u.u100)] : []),
+    sigTitle: (sig, b) => {
+      const u = b.v4u || {}
+      return `V4-U = ${u.u100} (V4 ${b.v4_score}): ${u.votes100} unique votes of ${u.fired} weighted signals fired\n`
+           + `UF (one vote per family) = ${u.uf} from ${u.votesF} families\n`
+           + (u.dropped?.length ? `not counted (a narrower fired signal already says it): ${u.dropped.join(' · ')}\n` : '')
+           + 'Twins (same bars ≥ 98 %) count once. Display only — V4U_V1 compares V4-U with V4 on returns.'
+    },
+    chipCls: (sig, b) => (b?.v4u?.u100 > 30
+      ? 'bg-green-900 text-green-300 font-mono font-bold ring-1 ring-green-500/60'
+      : b?.v4u?.u100 < 0
+        ? 'bg-red-950 text-red-300 font-mono'
+        : 'bg-md-surface-high text-md-on-surface-var font-mono'),
+  },
+  {
     // V5 — TC score (user, 2026-10-22: "V4 zolis qvemodan V5 … TC da TC-W signalebis score, dadebitebs
     // yvels 5 punqti, uaryofitebs −5"). Flat: +5 per bullish token in 📶 TC and 📶 TC·W on this bar,
     // −5 per bearish one. Weekly tokens count only on the week's stamp bar, exactly where 📶W shows them.
@@ -1804,7 +1826,7 @@ const ROWS = [
 
 // Chip-style signal row (Z/T/L/FLY/... + SCORE/V3) — extracted so the score block can be
 // rendered between the L and FLY rows in the screener's column order (2026-07-18).
-function ChipRow({ row, bars }) {
+function ChipRow({ row, bars, hide }) {
   return (
     <tr className="border-t border-white/[0.06] hover:bg-md-surface-high/20">
       <td
@@ -1814,7 +1836,8 @@ function ChipRow({ row, bars }) {
         {row.label}
       </td>
       {bars.map((b, i) => {
-        const sigs = row.getSigs(b, bars[i - 1])
+        const sigs0 = row.getSigs(b, bars[i - 1])
+        const sigs = hide?.length ? sigs0.filter(s => !hide.includes(s)) : sigs0
         return (
           <td key={i}
             className="px-0 py-px text-center border-r border-white/[0.05] align-top"
@@ -1933,6 +1956,22 @@ const BUILTIN_LAYOUTS = {
              'turn', 'rowseq', 'top58', 'score', 'ultra_score', 'beta', 'v2', 'prebreak_v3', 'rtb', 'pf', 'cat', 'seq',
              'ens', 'combo', 'ultra', 'vol', 'wick', 'gog'],
     shown: [],
+  },
+  // Unique (user 2026-11-02 "davtovot mxolod gansxvavebuli signalebi … ise rom ar davazianot Cveni table"): every row stays,
+  // only the rows that REPEAT another one are hidden — the old scores that are hubs of the same candle (SCORE, ULT-score,
+  // Pf, Cat, β, V3, v2, RTB; COOCCUR_V3 §7), V4 (replaced by V4-U, which counts each fact once) and the 30m/1H 🔄 copies
+  // (≈ 🔄 / 🔄+, corr 0.998) and 🔄W (under 🔄+W). SVS shows once, in I (CTX repeats it). Nothing is deleted.
+  'Unique 261102': {
+    order: ['edges', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'e1', 'rank', 'v4u', 'turnplus', 'turnpct', 'turnplusw',
+            'volevt', 'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'conf20', 'h1', 'wyck', '523', 'g', 'vabs',
+            'lbal', 'lvx', 'ovd', 'vol7', 'phys', 'cisd', 'close', 'rsi', 'cci', 'v15all', 'vol30', 'vol60', 'turnw', 'vbz',
+            'tc', 'tcw', 'turn30', 'turn30p', 'turn60', 'turn60p', 'ub', 'bodywick', 'vrp', 'pv', 've', 'shape', 'v4', 'v5',
+            'ls', 'turn', 'rowseq', 'top58', 'score', 'ultra_score', 'beta', 'v2', 'prebreak_v3', 'rtb', 'pf', 'cat', 'seq',
+            'ens', 'combo', 'ultra', 'vol', 'wick', 'gog'],
+    hidden: ['score', 'ultra_score', 'pf', 'cat', 'beta', 'prebreak_v3', 'v2', 'rtb', 'v4', 'turnw', 'turn30', 'turn30p',
+            'turn60', 'turn60p'],
+    shown: ['vol30', 'vol60'],             // 💥30m / 1H are their own signal (COOCCUR_V3: 3 % of pairs lift ≥ 2)
+    hideChips: { context: ['SVS'] },
   },
 }
 function loadRowLayouts() {
@@ -2247,10 +2286,12 @@ export default function SuperchartPanel({
                        anat_v: anat?.v, anat_s: anat?.s, anat_rs: anat?.rs }
       const _st = v4StoreMap[d]
       const _v = _st ? v4FromKeys(V4_ALL_GROUPS, V4_WEIGHTS, _st) : null
+      const _k4 = v4Fired(V4_ALL_GROUPS, merged, 1).map(s => s.key)
       return { ...merged, v4_score: _v ? _v.score : v4Score(V4_ALL_GROUPS, V4_WEIGHTS, merged, 1),
                v4_fired_labels: _v ? _v.labels : v4FiredLabels(V4_ALL_GROUPS, V4_WEIGHTS, merged, 1),
                v4_src: _v ? 'store' : 'live',
-               _v4keys: v4Fired(V4_ALL_GROUPS, merged, 1).map(s => s.key) }
+               v4u: v4Unique(V4_WEIGHTS, _st || _k4, V4U_MAP),
+               _v4keys: _k4 }
     }),
     [bars, physMap, shapeMap, pvMap, lbalMap, lvxMap, ovdMap, vol7Map, veMap, day1hMap, v4StoreMap])
   // TURN·58 (2026-09-27, research_out/TURN_SET_V1.md): on a 10-bar low, how many of the 58 keys
@@ -3678,6 +3719,7 @@ export default function SuperchartPanel({
                   /* V4 — flat baseline score, directly after VOL7 (user, 2026-09-23). 1d only. FIRST
                      PASS / UNMEASURED — see the caveat on barsV4 above and in v4Score.js. */
                   add('v4', 'V4', (tf === '1d' && ROWS.filter(r => r.key === 'v4').map(row => <ChipRow key={row.key} row={row} bars={barsV4} />)))
+                  add('v4u', 'V4-U', (tf === '1d' && ROWS.filter(r => r.key === 'v4u').map(row => <ChipRow key={row.key} row={row} bars={barsV4} />)))
                   /* V5 — TC score directly under V4 (user, 2026-10-22): +5 per bullish, −5 per bearish 📶 TC / 📶 TC·W token. 1d only. */
                   add('v5', 'V5', (tf === '1d' && ROWS.filter(r => r.key === 'v5').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   /* 🧩 LS — HIDDEN 2026-10-23 (user: "LS daahaide yvelgan marto LSG datove"). The row definition, the
@@ -4051,8 +4093,8 @@ export default function SuperchartPanel({
                      that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                      (2026-09-23) were both added with their own dedicated render line and BOTH
                      were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
-                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
-                    add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} />)
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v4u', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                    add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} hide={rowLayout?.hideChips?.[row.key]} />)
                   /* ULTRA row — computed per-bar (independent confluence ranking) */
                   /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */
                   /* RTB v4 phase row */
