@@ -55,12 +55,14 @@ def env(tmp_path, monkeypatch):
     return add
 
 
-def _res(dec=(), gate=()):
+def _res(dec=(), gate=(), held=()):
     decs = [{"ticker": t, "edge": "E1", "edge_title": "Edge one", "tier": "core", "sector": "Tech", "entry": 10.0,
              "struct_stop": ss, "pullback": {"below": below, "fire_date": _d(0)}} for t, below, ss in dec]
     trace = [{"ticker": t, "stage": "not_allocated"} for t, *_ in dec]
     trace += [{"ticker": t, "stage": "gate", "edge": "E2", "reason": "gate: G9", "fire_bar": [below, _d(0)]} for t, below in gate]
-    return {"as_of": _d(0), "decisions_all": decs, "trace": trace}
+    return {"as_of": _d(0), "decisions_all": decs, "trace": trace,
+            "decisions_held": [{"ticker": t, "edge": "E3", "tier": "core", "struct_stop": ss,
+                                "pullback": {"below": below, "fire_date": _d(0)}} for t, below, ss in held]}
 
 
 def test_fill_expire_invalidate_and_vetoed_control(env):
@@ -68,11 +70,13 @@ def test_fill_expire_invalidate_and_vetoed_control(env):
     env("BBB", [(i, (11, 11.5, 10.6, 11.2)) for i in range(1, 6)])   # never undercuts 10.5 in 5 bars → expires
     env("CCC", [(1, (9.0, 9.3, 8.8, 9.2))])                    # reclaim close 9.2 ≤ structural stop 9.5 → no trade
     env("VVV", [(1, (5.0, 5.2, 4.8, 5.1))])                    # gate-vetoed fire → control fills too
-    S.observe(_res([("AAA", 10.0, 9.0), ("BBB", 10.5, 9.0), ("CCC", 9.9, 9.5)], [("VVV", 4.9)]), [], apply=True)
+    env("HHH", [(1, (20.0, 20.5, 19.5, 20.4))])                # already open in STRICT → still observed, stage "held"
+    S.observe(_res([("AAA", 10.0, 9.0), ("BBB", 10.5, 9.0), ("CCC", 9.9, 9.5)], [("VVV", 4.9)], [("HHH", 19.8, 18.0)]), [], apply=True)
     S.observe(None, None, apply=True)                         # next day: resolve the orders
     pos = {p["ticker"]: p for p in S._jload(S.P_OPEN, [])}
     exp = {e["ticker"]: e["why"] for e in S._lines(S.P_EXPIRED)}
-    assert set(pos) == {"AAA", "VVV"}
+    assert set(pos) == {"AAA", "VVV", "HHH"}
+    assert pos["HHH"]["stage"] == "held" and pos["HHH"]["cls"] == "passed" and pos["HHH"]["rank"] is None
     assert pos["AAA"]["entry"] == 10.2 and pos["AAA"]["stop"] == round(10.2 * 0.85, 4) and pos["AAA"]["cls"] == "passed"
     assert pos["VVV"]["cls"] == "vetoed" and pos["VVV"]["edge"] == "E2"
     assert "no dip-and-reclaim" in exp["BBB"] and "invalidated" in exp["CCC"]

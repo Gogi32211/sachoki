@@ -7,7 +7,8 @@ order are worth anything (BRAIN_ACCOUNT_WATERFALL: the edge sits on mass-fire da
 This book takes EVERY candidate the Brain selected, with no slot / cash / sector limit, and follows it with the same
 mechanics as STRICT, so the only difference is "unlimited room".
 
-  📙 passed   every fire that passed all gates (STRICT's eligible pool — allocated AND not allocated)
+  📙 passed   every fire that passed all gates (STRICT's eligible pool — allocated AND not allocated, and fires on tickers
+             STRICT already holds: decided by the same spine, stage "held", never ordered in STRICT)
   📙 vetoed   control: fires a gate rejected (stage "gate"), same entry/exit — do the gates remove the losers?
 
 Mechanics = STRICT under policy "book_equal" (brain/pending.py + live.auto_close):
@@ -199,6 +200,18 @@ def _new_orders(res: dict, placed: list, busy: set, done: set, today: str) -> li
         if _eid(o) in done:
             continue
         seen.add(tk); out.append(o)
+    for d in res.get("decisions_held") or []:                 # BUY on tickers STRICT already holds — stage "held", no rank
+        tk, pb = d.get("ticker"), d.get("pullback")
+        if not tk or not pb or not d.get("edge") or tk in busy or tk in seen:
+            continue
+        o = {"ticker": tk, "cls": "passed", "edge": d.get("edge"), "edge_title": d.get("edge_title"), "tier": d.get("tier"),
+             "sector": d.get("sector"), "fire_date": str(pb["fire_date"])[:10], "below": round(float(pb["below"]), 4),
+             "struct_stop": d.get("struct_stop") or d.get("stop"), "planned_entry": d.get("entry"),
+             "size_mult": d.get("size_mult"), "rank": None, "n_day": n_day, "stage": "held", "strict_ordered": False,
+             "as_of": res.get("as_of"), "placed": today}
+        if _eid(o) in done:
+            continue
+        seen.add(tk); out.append(o)
     n_veto = sum(1 for r in trace.values() if r.get("stage") == "gate")
     for r in trace.values():
         fb, tk = r.get("fire_bar"), r.get("ticker")
@@ -288,9 +301,11 @@ def summary() -> dict:
         e = sum(1 for x in exp if x.get("cls") == c)
         out.setdefault("fill_rate", {})[c] = round(f / (f + e) * 100, 1) if f + e else None
     out["by_class"] = {c: _agg([x for x in closed if x.get("cls") == c]) for c in ("passed", "vetoed")}
+    out["new_held_today"] = sum(1 for x in pend if x.get("stage") == "held" and x.get("placed") == meta.get("last_run"))
     p = [x for x in closed if x.get("cls") == "passed"]
     out["by_stage"] = {"STRICT allocated": _agg([x for x in p if x.get("stage") in ("allocated", "ordered", "skipped")]),
-                       "not allocated (no slot)": _agg([x for x in p if x.get("stage") == "not_allocated"])}
+                       "not allocated (no slot)": _agg([x for x in p if x.get("stage") == "not_allocated"]),
+                       "already held in STRICT": _agg([x for x in p if x.get("stage") == "held"])}
     out["by_tier"] = {t: _agg([x for x in p if x.get("tier") == t]) for t in sorted({x.get("tier") or "?" for x in p})}
     q = defaultdict(list)                                       # the Brain's own rank inside the day, in fifths
     for x in p:

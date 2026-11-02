@@ -82,6 +82,7 @@ function ShadowCard({ s }) {
           <Agg label="✅ passed the gates (all)" a={bc.passed} />
           <Agg label="  · 📘 STRICT allocated" a={st['STRICT allocated']} />
           <Agg label="  · no slot (not allocated)" a={st['not allocated (no slot)']} />
+          <Agg label="  · already held in 📘 STRICT" a={st['already held in STRICT']} />
           <Agg label="⛔ vetoed by a gate (control)" a={bc.vetoed} hint="same entry and exit on fires a gate rejected — do the gates remove the losers?" />
           {Object.entries(s.by_rank_fifth || {}).map(([k, a]) => <Agg key={k} label={`  rank ${k} of the day`} a={a} />)}
         </tbody>

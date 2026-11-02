@@ -392,10 +392,25 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     # 🧭 per-ticker trace of today's run (2026-11-01, user: "make the decision process understandable") — every fired
     # ticker with the stage it reached and why it stopped; auto_take(apply) writes it to reports/brain_daily/day_trace.json
     trace, decided = {}, {}
+    held_decisions = []                                # 📙 BUY decisions on tickers STRICT already holds (shadow only)
     for t, cols in fired.items():
         trace[t] = {"ticker": t, "setups": list(cols)[:6], "stage": "fired", "reason": ""}
         if t in held:                                  # already in the book — skip
             trace[t].update(stage="held", reason="already in the book")
+            # 📙 shadow book (user 2026-11-02 "добавь и тикеры, которые уже открыты в STRICT"): decide it anyway, for the
+            # observation book only — never allocated, never ordered in STRICT
+            ph, advh, swh = price.get(t, (None, None, None))
+            fb = fire_bar.get(t)
+            if ph and fb and fb[0] is not None:
+                try:
+                    dh = spine.decide(t, cols, ph, sector=smap.get(t, "?"), adv_dollars=advh, swing_low=swh,
+                                      bar_state=bar_state.get(t), open_positions=open_positions, drawdown=drawdown,
+                                      losing_streak=losing_streak, regime=reg, equity=equity)
+                    if dh.get("decision") == "BUY":
+                        dh["pullback"] = {"below": round(fb[0], 4), "fire_date": fb[1], "expire_bars": 5}
+                        held_decisions.append(dh)
+                except Exception:
+                    pass
             continue
         p, adv, swing = price.get(t, (None, None, None))
         if not p:
@@ -494,6 +509,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
            "allocated": allocated,                     # buy THESE today (fit the risk budget)
            "watchlist": decisions[:limit],             # all eligible, ranked (for context)
            "decisions_all": decisions,                 # 📙 every eligible fire, uncapped (brain/shadow.py observes them all)
+           "decisions_held": held_decisions,           # 📙 BUY on tickers already open in STRICT (shadow only)
            "trace": list(trace.values()), "decided": decided}
     if critique:
         out["regime_synth"] = synth
