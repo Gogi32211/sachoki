@@ -51,7 +51,76 @@ function Agg({ label, a, hint }) {
   )
 }
 
-function ShadowCard({ s }) {
+const STAGE_LBL = { held: '📘 held', allocated: '📘 alloc', skipped: '📘 alloc', ordered: '📘 alloc', not_allocated: 'no slot', gate: '⛔ vetoed' }
+
+// the shadow book's own lists: open positions and waiting pullback orders, filterable by ticker / setup
+function ShadowList({ s, onOpenChart }) {
+  const [view, setView] = useState('open')
+  const [q, setQ] = useState('')
+  const [cls, setCls] = useState('all')
+  const rows = (view === 'open' ? s.open_list : view === 'pending' ? s.pending_list : s.recent_closed) || []
+  const qq = q.trim().toUpperCase()
+  const shown = rows.filter(r => (cls === 'all' || r.cls === cls) &&
+    (!qq || r.ticker?.includes(qq) || (r.edge_title || r.edge || '').toUpperCase().includes(qq)))
+  const btn = (k, label) => (
+    <button key={k} onClick={() => setView(k)}
+      className={`px-2 py-0.5 rounded border text-[11px] ${view === k ? 'border-amber-600 bg-amber-900/40 text-amber-100' : 'border-slate-700 text-slate-400 hover:text-slate-200'}`}>{label}</button>
+  )
+  return (
+    <div className="mt-3">
+      <div className="flex items-center gap-2 flex-wrap">
+        {btn('open', `ღია (${s.open})`)}{btn('pending', `ელოდება (${s.pending})`)}{btn('closed', `დახურული (${s.closed})`)}
+        <select value={cls} onChange={e => setCls(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[11px] text-slate-300 px-1 py-0.5">
+          <option value="all">ყველა</option><option value="passed">✅ passed</option><option value="vetoed">⛔ vetoed</option>
+        </select>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="ticker / setup"
+          className="bg-slate-900 border border-slate-700 rounded text-[11px] text-slate-200 px-2 py-0.5 w-36" />
+        <span className="text-[10px] text-slate-500">{shown.length} / {rows.length}</span>
+      </div>
+      <div className="max-h-[420px] overflow-auto mt-1 border border-slate-800 rounded">
+        <table className="w-full text-[11px]">
+          <thead className="sticky top-0 bg-slate-900 text-slate-500">
+            {view === 'open' ? (
+              <tr><th className="text-left px-2 font-normal">ticker</th><th className="text-left font-normal">setup</th><th className="text-left font-normal">stage</th>
+                <th className="text-left font-normal">opened</th><th className="text-right font-normal">entry</th><th className="text-right font-normal">last</th>
+                <th className="text-right font-normal">bars</th><th className="text-right px-2 font-normal">P&L %</th></tr>
+            ) : view === 'pending' ? (
+              <tr><th className="text-left px-2 font-normal">ticker</th><th className="text-left font-normal">setup</th><th className="text-left font-normal">stage</th>
+                <th className="text-left font-normal">fire</th><th className="text-right font-normal" title="pullback order: buy on a dip under this level that closes green">dip under</th>
+                <th className="text-right px-2 font-normal">rank</th></tr>
+            ) : (
+              <tr><th className="text-left px-2 font-normal">ticker</th><th className="text-left font-normal">setup</th><th className="text-left font-normal">stage</th>
+                <th className="text-left font-normal">opened → closed</th><th className="text-left font-normal">exit</th><th className="text-right px-2 font-normal">ret %</th></tr>
+            )}
+          </thead>
+          <tbody>
+            {shown.slice(0, 600).map((r, i) => (
+              <tr key={r.ticker + i} className="border-t border-slate-800 hover:bg-slate-800/40">
+                <td className="px-2 py-0.5"><button className="font-bold text-sky-300 hover:underline" onClick={() => onOpenChart?.({ ticker: r.ticker, opened: r.opened, entry: r.entry })}>{r.ticker}</button></td>
+                <td className="text-slate-300 truncate max-w-[180px]" title={r.edge}>{r.edge_title || r.edge}</td>
+                <td className={r.cls === 'vetoed' ? 'text-red-300' : 'text-slate-400'}>{STAGE_LBL[r.stage] || r.stage}</td>
+                {view === 'open' ? (<>
+                  <td className="text-slate-400">{r.opened}</td><td className="text-right font-mono">{r.entry}</td>
+                  <td className="text-right font-mono">{r.last ?? '—'}</td><td className="text-right font-mono">{r.bars_held ?? 0}</td>
+                  <td className={`text-right px-2 font-mono ${(r.unrealized_pct ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{r.unrealized_pct == null ? '—' : sgn(r.unrealized_pct)}</td>
+                </>) : view === 'pending' ? (<>
+                  <td className="text-slate-400">{r.fire_date}</td><td className="text-right font-mono">{r.below}</td>
+                  <td className="text-right px-2 font-mono text-slate-400">{r.rank ?? '—'}</td>
+                </>) : (<>
+                  <td className="text-slate-400">{r.opened} → {r.closed}</td><td className="text-slate-400">{r.reason}</td>
+                  <td className={`text-right px-2 font-mono ${(r.ret_pct ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{sgn(r.ret_pct)}</td>
+                </>)}
+              </tr>
+            ))}
+            {!shown.length && <tr><td colSpan={8} className="px-2 py-2 text-slate-500">ცარიელია</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
+function ShadowCard({ s, onOpenChart }) {
   if (!s || !s.start) return (
     <div className="rounded border border-amber-800 bg-slate-900/50 px-3 py-2 text-[11px] text-slate-400">
       <span className="text-sm font-semibold text-slate-100">📙 SHADOW</span> — ყველა კანდიდატი, სლოტების და ფულის ლიმიტის გარეშე.
@@ -88,6 +157,7 @@ function ShadowCard({ s }) {
         </tbody>
       </table>
       {s.closed < 200 && <div className="text-[10px] text-slate-500 mt-1">ჯერ ცოტაა — დასკვნა მხოლოდ რამდენიმე თვის DAYS-ზე.</div>}
+      <ShadowList s={s} onOpenChart={onOpenChart} />
     </div>
   )
 }
@@ -541,7 +611,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
         <BookCard b={dv.full} accent="border-emerald-800" />
       </div>
       <BooksChart history={ov.history} />
-      <ShadowCard s={ov.shadow} />
+      <ShadowCard s={ov.shadow} onOpenChart={onOpenChart} />
     </div>
   )
   return (

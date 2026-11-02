@@ -318,6 +318,12 @@ def summary() -> dict:
     out["by_setup"] = sorted(({"setup": k, **_agg(v)} for k, v in e.items()), key=lambda r: -r["n"])[:25]
     out["exit_reasons"] = dict(sorted(((k, sum(1 for x in closed if (x.get("reason") or "").split(" (")[0].split("-")[0] == k))
                                        for k in {(x.get("reason") or "").split(" (")[0].split("-")[0] for x in closed}), key=lambda kv: -kv[1]))
+    # the lists themselves (user 2026-11-02 "почему я не вижу лист?") — every open position and every waiting order
+    out["open_list"] = sorted(({k: x.get(k) for k in ("ticker", "cls", "stage", "edge_title", "edge", "fire_date", "opened", "entry",
+                                                     "last", "last_date", "bars_held", "unrealized_pct", "stop", "trail")}
+                               for x in pos), key=lambda r: -(r.get("unrealized_pct") or 0))
+    out["pending_list"] = sorted(({k: x.get(k) for k in ("ticker", "cls", "stage", "edge_title", "edge", "fire_date", "below", "rank")}
+                                  for x in pend), key=lambda r: (r.get("cls") != "passed", r.get("rank") or 10**6, r.get("ticker")))
     out["recent_closed"] = [{k: x.get(k) for k in ("ticker", "cls", "edge_title", "edge", "stage", "opened", "closed", "ret_pct", "reason")}
                             for x in sorted(closed, key=lambda x: x.get("closed") or "", reverse=True)[:30]]
     return out
