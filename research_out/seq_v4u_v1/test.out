@@ -1,0 +1,48 @@
+[  704s] bars 5561425 event keys 445 nnz 96196283
+[  744s] eligible 2745108 {'MINE': 1150433, 'VERIFY': 1318307}
+[  755s] S2 eligible 92728
+[  755s] S3 middle key 0 / 445 eligible so far 29903
+[  770s] S3 middle key 50 / 445 eligible so far 935884
+[  781s] S3 middle key 100 / 445 eligible so far 1668290
+[  797s] S3 middle key 150 / 445 eligible so far 2560070
+[  804s] S3 middle key 200 / 445 eligible so far 3052967
+[  811s] S3 middle key 250 / 445 eligible so far 3559667
+[  814s] S3 middle key 300 / 445 eligible so far 3777176
+[  825s] S3 middle key 350 / 445 eligible so far 4434178
+[  835s] S3 middle key 400 / 445 eligible so far 4929921
+[  845s] S3 eligible 5528964
+[  849s] S2 UP {'m': 927, 'mine_mean': 2.106, 'verify_mean': 0.576, 'placebo_p5': -0.017, 'placebo_p95': 0.086, 'pass': True} rank IC 0.0499
+[  849s] S2 DN {'m': 927, 'mine_mean': -2.035, 'verify_mean': -2.069, 'placebo_p5': -0.021, 'placebo_p95': 0.086, 'pass': True} rank IC 0.0499
+[  854s] S3 UP {'m': 55290, 'mine_mean': 2.383, 'verify_mean': 0.342, 'placebo_p5': 0.106, 'placebo_p95': 0.12, 'pass': True} rank IC 0.0123
+[  855s] S3 DN {'m': 55290, 'mine_mean': -2.061, 'verify_mean': -0.632, 'placebo_p5': 0.106, 'placebo_p95': 0.121, 'pass': True} rank IC 0.0123
+[  855s] pooled UP {'m': 56217, 'verify_mean': 0.346, 'placebo_p5': 0.105, 'placebo_p95': 0.119, 'pass': True}
+[  855s] pooled DN {'m': 56217, 'verify_mean': -0.655, 'placebo_p5': 0.105, 'placebo_p95': 0.119, 'pass': True}
+[  861s] selected sets written
+[  861s] per-sequence index built
+[  861s] UP per-sequence 0 / 56217
+[  886s] UP per-sequence 5000 / 56217
+[  915s] UP per-sequence 10000 / 56217
+[  943s] UP per-sequence 15000 / 56217
+[  972s] UP per-sequence 20000 / 56217
+[ 1002s] UP per-sequence 25000 / 56217
+[ 1031s] UP per-sequence 30000 / 56217
+[ 1061s] UP per-sequence 35000 / 56217
+[ 1090s] UP per-sequence 40000 / 56217
+[ 1120s] UP per-sequence 45000 / 56217
+[ 1150s] UP per-sequence 50000 / 56217
+[ 1180s] UP per-sequence 55000 / 56217
+[ 1187s] UP FORWARD_CANDIDATE passing 2001
+[ 1188s] DN per-sequence 0 / 56217
+[ 1211s] DN per-sequence 5000 / 56217
+[ 1238s] DN per-sequence 10000 / 56217
+[ 1265s] DN per-sequence 15000 / 56217
+[ 1293s] DN per-sequence 20000 / 56217
+[ 1322s] DN per-sequence 25000 / 56217
+[ 1351s] DN per-sequence 30000 / 56217
+[ 1380s] DN per-sequence 35000 / 56217
+[ 1409s] DN per-sequence 40000 / 56217
+[ 1438s] DN per-sequence 45000 / 56217
+[ 1468s] DN per-sequence 50000 / 56217
+[ 1498s] DN per-sequence 55000 / 56217
+[ 1505s] DN FORWARD_CANDIDATE passing 6107
+[ 1505s] done
