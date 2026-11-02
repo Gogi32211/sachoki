@@ -1,0 +1,194 @@
+<title>სიგნალების თანხვედრის რუკა</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: findings column, then a tabbed tool area with dense tables */
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --ink: #1b2330; --muted: #5d6879; --line: #dde1e8;
+  --accent: #b5651d; --accent-soft: #f6e7d8; --up: #2f6f4f; --down: #9b3b3b; --chip: #eef0f4;
+  --f-body: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --panel: #1a2029; --ink: #e4e8ee; --muted: #98a2b2; --line: #2c3440;
+  --accent: #e0995a; --accent-soft: #3a2a1c; --up: #7cc49b; --down: #e58b8b; --chip: #232a35; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --panel: #1a2029; --ink: #e4e8ee; --muted: #98a2b2; --line: #2c3440;
+  --accent: #e0995a; --accent-soft: #3a2a1c; --up: #7cc49b; --down: #e58b8b; --chip: #232a35; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; gap: 28px; }
+header { display: grid; gap: 6px; }
+h1 { font-size: 1.7rem; margin: 0; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: 1.15rem; margin: 0 0 10px; text-wrap: balance; }
+.sub { color: var(--muted); max-width: 72ch; margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; font-family: var(--f-data); font-size: .85rem; color: var(--muted); }
+.stats b { color: var(--ink); font-weight: 500; font-size: 1rem; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.f { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.f h3 { margin: 0 0 6px; font-size: .98rem; }
+.f p { margin: 0; color: var(--muted); font-size: .9rem; }
+code { font-family: var(--f-data); font-size: .82em; background: var(--chip); padding: 0 4px; border-radius: 3px; color: var(--ink); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+.tabs button { font: inherit; font-size: .9rem; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.controls label { display: grid; gap: 3px; font-size: .78rem; color: var(--muted); letter-spacing: .02em; }
+input, select { font: inherit; font-size: .88rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); }
+input[type=search] { width: min(260px, 70vw); }
+.note { font-size: .82rem; color: var(--muted); margin: 0; max-width: 90ch; }
+.tbl { overflow-x: auto; max-height: 70vh; overflow-y: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .82rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { font-weight: 500; color: var(--muted); position: sticky; top: 0; background: var(--panel); cursor: pointer; user-select: none; }
+th.l, td.l { text-align: left; }
+td.m { font-family: var(--f-data); font-size: .8rem; text-align: left; }
+.pill { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: .74rem; background: var(--chip); color: var(--muted); }
+.pill.up { color: var(--up); } .pill.down { color: var(--down); } .pill.dup { color: var(--accent); background: var(--accent-soft); }
+.hi { color: var(--up); font-weight: 500; } .lo { color: var(--down); font-weight: 500; } .dim { color: var(--muted); }
+.bar { display: inline-block; height: 8px; border-radius: 2px; background: var(--accent); vertical-align: middle; }
+.fams { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.fam { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+.fam .t { font-size: .78rem; color: var(--muted); margin-bottom: 4px; }
+.fam span { display: inline-block; font-family: var(--f-data); font-size: .76rem; background: var(--chip); border-radius: 3px; padding: 1px 5px; margin: 2px 3px 2px 0; }
+.more { font: inherit; font-size: .85rem; background: none; border: 1px solid var(--line); border-radius: 5px; padding: 6px 12px; color: var(--ink); cursor: pointer; justify-self: start; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>სიგნალების თანხვედრის რუკა — Superchart-ის ყველა რიგი</h1>
+    <p class="sub">რომელი სიგნალები ჩნდება ერთ დღიურ ბარზე ერთად უფრო ხშირად ან უფრო იშვიათად, ვიდრე შემთხვევით იქნებოდა. ძრავის სიგნალები, V4-ის 594 გასაღები და ცალკე რიგები (U/DN, P/D, 🎨, 🔄%, ⚖️, 📶, CONF, GOG, CTX, RITA, E1), 2021-07 – 2026-10. მხოლოდ აღწერაა, შემოსავალი არ არის გაზომილი. lift გასწორებულია დღის, ფასის ზოლისა და ATR-კვინტილის მიხედვით.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section>
+    <h2>მთავარი დასკვნები</h2>
+    <div class="findings">
+      <div class="f"><h3>ყველაზე დამოუკიდებელი რიგები</h3><p><code>UDN★</code> თითქმის არაფერს ემთხვევა (lift ≥ 2 წყვილების 0.1%). შემდეგ: <code>⚖️</code>, <code>SEQ/ENS</code>, SFX, body·wick, <code>📶W</code>, MTF, <code>▽△</code>, ⚛️ physics, <code>🔄%</code>, OVD, VOL7, <code>🎨</code>. ეს რიგები სხვა რიგების ახალ ინფორმაციას ამატებს.</p></div>
+      <div class="f"><h3>შედეგების დღე (E1) — ცენტრალური კვანძი</h3><p>📈E1-ის დღეს ერთად ანთია: W2 SOS ×55, ROCKET ×43, VOL7 VB2 ×30, RITA BRK ×25, ECHO BOV ×11, OVD rc30 ×9, PV UPR ×9. „დიდი მოცულობის გარღვევის“ ბევრი რიგი რეალურად შედეგების რეაქციის დღეს ერთად ჩნდება.</p></div>
+      <div class="f"><h3>მჭიდროდ გადაბმული რიგები</h3><p>L ↔ L34 grade, FLY ↔ G, FRI ↔ L-VX, VABS ↔ VOL × — 100% წყვილები lift ≥ 2. <code>P</code> ↔ <code>U/DN</code> ×11 მედიანა (U5 + P50 ×18.6, 13.7 ათასი ბარი), <code>D</code> ↔ <code>U/DN</code> ×7. ორივე EMA-ს ჯვრებიდან მოდის.</p></div>
+      <div class="f"><h3>18 სიგნალი ორ რიგში ერთი და იგივეა</h3><p>⚛️ <code>U</code> = close > EMA20, ⚛️ <code>D</code> = close < EMA20. <code>HILO↑</code> = <code>R2X</code>, <code>SVS</code> სამ რიგშია (COMBO, CTX, ძრავა), <code>F6</code> = <code>T6</code>, GOG <code>G1P</code> = <code>GOG+</code>, lead-in-lag = EDGE lead. სულ 92 ტყუპი ჯგუფი, 99 ნიშანი გაერთიანდა.</p></div>
+      <div class="f"><h3>UTAD = KRB↓ / OB↓q5 / ⚛️ UTAD</h3><p>Wyckoff <code>UTAD</code> 📶-ის <code>KRB↓</code>-თან ×62, <code>OB↓q5</code>-თან ×47 და ⚛️ <code>_ph_utad</code>-თან ×27 ჩნდება. ერთი და იგივე ზედა რეჟექციის ბარი ოთხ რიგში.</p></div>
+      <div class="f"><h3>ოჯახები და სამეულები</h3><p>195 ოჯახი, ორ ან მეტ რიგზე გადაჭიმული (ქვემოთ, ჩანართში). მესამე სიგნალი წყვილს კვლავ ცოტას ამატებს — ჩანართი „სამეულები“.</p></div>
+    </div>
+  </section>
+
+  <section class="tool">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel"></div>
+  </section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (x, d = 2) => x == null ? '—' : Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const int = x => x == null ? '—' : Math.round(x).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const nice = m => esc(m.replace(/^v4:/, '').replace(/^sig_/, '').replace(/^(combo_sig|ult_sig|l_sig|vol_bucket|bar_line5|bar_body_wick|bar_gap_range|rsi2_state|wyc_phase|ne_suffix|wick_suffix|penetration_suffix|close_suffix):/, (_, c) => ({ combo_sig: 'combo:', ult_sig: 'ult:', l_sig: 'L:', vol_bucket: 'vol:', bar_line5: 'L5:', bar_body_wick: 'BW:', bar_gap_range: 'GR:', rsi2_state: 'R2:', wyc_phase: 'wyc:', ne_suffix: 'sfx:', wick_suffix: 'sfx:', penetration_suffix: 'sfx:', close_suffix: 'sfx:' })[c]));
+const liftCls = v => v == null ? 'dim' : v >= 1.5 ? 'hi' : v <= 1 / 1.5 ? 'lo' : '';
+const sidePill = s => `<span class="pill ${s === 'up' ? 'up' : s === 'down' ? 'down' : ''}">${{ up: '↑ ორივე ნახევარში', down: '↓ ორივე ნახევარში', mixed: 'შერეული', thin: 'მცირე n' }[s] || s}</span>`;
+let D = null, tab = 'rows';
+const TABS = { rows: 'რიგები', rowpairs: 'რიგი × რიგი', pairs: 'სიგნალების წყვილები', fam: 'ოჯახები', tri: 'სამეულები', alias: 'ტყუპები', base: 'სიხშირეები' };
+const st = { q: '', row: 'all', minN: 100, side: 'any', sort: 7, dir: -1, limit: 200, rpSort: 3 };
+
+function tabsUI() {
+  $('#tabs').innerHTML = Object.entries(TABS).map(([k, v]) => `<button role="tab" id="tab-${k}" aria-selected="${k === tab}" data-t="${k}">${v}</button>`).join('');
+  $('#tabs').onclick = e => { const t = e.target.dataset.t; if (t) { tab = t; st.limit = 200; st.q = ''; tabsUI(); render(); } };
+}
+const keepFocus = (id, fn) => { const el = $('#' + id); const p = el.selectionStart; fn(); const n = $('#' + id); n.focus(); n.setSelectionRange(p, p); };
+
+function rowsView() {
+  const rows = [...D.rows].sort((a, b) => a.share_ge2 - b.share_ge2);
+  const mx = Math.max(...rows.map(r => r.share_ge2));
+  $('#panel').innerHTML = `<p class="note">თითო Superchart-ის რიგისთვის: მისი სიგნალების რა წილი ჩნდება სხვა რიგის სიგნალთან ერთად ≥ 2-ჯერ ხშირად (n ≥ 100, ტყუპები მოხსნილია). დაბალი = დამოუკიდებელი რიგი, მაღალი = სხვა რიგებს იმეორებს. „უახლოესი“ — სამი რიგი, რომელთანაც ყველაზე ხშირადაა გადაბმული.</p>
+  <div class="tbl"><table><thead><tr><th class="l">რიგი</th><th>სიგნალი</th><th>წყვილი</th><th class="l">lift ≥ 2 წილი</th><th>≈ 1 წილი</th><th>მედიანა</th><th class="l">უახლოესი რიგები (lift ≥ 2 წილი)</th></tr></thead>
+  <tbody>${rows.map(r => `<tr><td class="l"><b>${esc(r.row)}</b></td><td>${r.signals}</td><td>${int(r.pairs)}</td>
+    <td class="l"><span class="bar" style="width:${Math.max(2, 120 * r.share_ge2 / mx)}px"></span> ${fmt(r.share_ge2 * 100, 1)}%</td><td>${fmt(r.share_near1 * 100, 0)}%</td><td>${fmt(r.median)}</td>
+    <td class="l dim">${r.closest.map(([o, v, p]) => `${esc(o)} ${fmt(v * 100, 0)}%`).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function rowpairsView() {
+  const q = st.q.toLowerCase();
+  let rows = D.rowpairs.filter(r => !q || (r[0] + ' ' + r[1]).toLowerCase().includes(q));
+  rows.sort((a, b) => b[st.rpSort] - a[st.rpSort]);
+  $('#panel').innerHTML = `<div class="controls"><label for="rq">რიგის ძებნა<input id="rq" type="search" value="${esc(st.q)}" placeholder="მაგ. VOL7, U/DN, EDGE"></label></div>
+  <p class="note">ყოველი ორი რიგისთვის: რამდენ სიგნალ-წყვილს ვხედავთ (n ≥ 100) და მათი რა წილია lift ≥ 2. ≥ 20 წყვილიანი რიგ-წყვილები.</p>
+  <div class="tbl"><table><thead><tr><th class="l">რიგი 1</th><th class="l">რიგი 2</th><th data-s="2">წყვილი</th><th data-s="3">lift ≥ 2 წილი</th><th data-s="4">მედიანა</th><th data-s="5">მაქს.</th><th data-s="6">ჩადგმული</th></tr></thead>
+  <tbody>${rows.slice(0, st.limit).map(r => `<tr><td class="l">${esc(r[0])}</td><td class="l">${esc(r[1])}</td><td>${int(r[2])}</td><td class="${r[3] >= .5 ? 'hi' : ''}">${fmt(r[3] * 100, 1)}%</td><td class="${liftCls(r[4])}">${fmt(r[4])}</td><td>${fmt(r[5], 1)}</td><td>${r[6] || ''}</td></tr>`).join('')}</tbody></table></div>
+  ${rows.length > st.limit ? `<button class="more" id="more">კიდევ 200 (სულ ${int(rows.length)})</button>` : ''}`;
+  $('#rq').oninput = e => { st.q = e.target.value; st.limit = 200; keepFocus('rq', rowpairsView); };
+  document.querySelectorAll('th[data-s]').forEach(th => th.onclick = () => { st.rpSort = +th.dataset.s; render(); });
+  const m = $('#more'); if (m) m.onclick = () => { st.limit += 200; render(); };
+}
+
+function pairsView() {
+  const q = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let rows = D.pairs.filter(r => r[5] >= st.minN && (st.row === 'all' || r[2] === st.row || r[3] === st.row) && (st.side === 'any' || r[16] === st.side)
+    && q.every(t => (r[0] + ' ' + r[1]).toLowerCase().includes(t)));
+  const si = st.sort; rows.sort((x, y) => st.dir * (((x[si] ?? -1e9) > (y[si] ?? -1e9)) - ((x[si] ?? -1e9) < (y[si] ?? -1e9))));
+  const rowsList = [...new Set(D.pairs.flatMap(r => [r[2], r[3]]))].sort();
+  const head = [[0, 'სიგნალი A', 'l'], [2, 'რიგი A', 'l'], [1, 'სიგნალი B', 'l'], [3, 'რიგი B', 'l'], [5, 'ერთად'], [6, 'lift'], [7, 'lift კორ.'], [8, '95% ქვედა'], [9, 'P(B|A)'], [10, 'P(A|B)'], [11, '2021–23'], [12, '2024–26'], [13, '$8–21'], [14, '$21–89'], [15, '≥$89'], [16, 'ნახევრები', 'l']];
+  $('#panel').innerHTML = `<div class="controls">
+      <label for="q">სიგნალი (მაგ. rocket e1)<input id="q" type="search" value="${esc(st.q)}"></label>
+      <label for="row">რიგი<select id="row"><option value="all">ყველა</option>${rowsList.map(r => `<option ${st.row === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></label>
+      <label for="minN">მინ. ერთად<select id="minN">${[100, 500, 2000, 10000].map(v => `<option ${st.minN === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label for="side">სტაბილურობა<select id="side">${[['any', 'ყველა'], ['up', '↑ ორივე ნახევარში ≥ 1.5'], ['down', '↓ ორივე ნახევარში ≤ 0.67'], ['mixed', 'შერეული']].map(([v, t]) => `<option value="${v}" ${st.side === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <p class="note">${int(rows.length)} წყვილი ნაჩვენები (${esc(D.pair_rule)}; სულ გაზომილია ${int(D.n_pairs_all)}). სვეტის სათაური ალაგებს.</p>
+    <div class="tbl"><table><thead><tr>${head.map(([k, t, c]) => `<th class="${c || ''}" data-k="${k}">${t}${st.sort === k ? (st.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead>
+    <tbody>${rows.slice(0, st.limit).map(r => `<tr><td class="m">${nice(r[0])}</td><td class="l dim">${esc(r[2])}</td><td class="m">${nice(r[1])}</td><td class="l dim">${esc(r[3])}</td><td>${int(r[5])}</td>
+      <td class="${liftCls(r[6])}">${fmt(r[6])}</td><td class="${liftCls(r[7])}">${fmt(r[7])}</td><td class="dim">${fmt(r[8])}</td><td>${fmt(r[9], 3)}</td><td>${fmt(r[10], 3)}</td>
+      ${[11, 12, 13, 14, 15].map(i => `<td class="${liftCls(r[i])}">${fmt(r[i])}</td>`).join('')}<td class="l">${sidePill(r[16])}</td></tr>`).join('')}</tbody></table></div>
+    ${rows.length > st.limit ? `<button class="more" id="more">კიდევ 200 (სულ ${int(rows.length)})</button>` : ''}`;
+  $('#q').oninput = e => { st.q = e.target.value; st.limit = 200; keepFocus('q', pairsView); };
+  $('#row').onchange = e => { st.row = e.target.value; render(); };
+  $('#minN').onchange = e => { st.minN = +e.target.value; render(); };
+  $('#side').onchange = e => { st.side = e.target.value; render(); };
+  document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = +th.dataset.k; st.dir = st.sort === k ? -st.dir : -1; st.sort = k; render(); });
+  const m = $('#more'); if (m) m.onclick = () => { st.limit += 200; render(); };
+}
+
+function famView() {
+  $('#panel').innerHTML = `<p class="note">${D.families.length} ოჯახი, რომელიც ორ ან მეტ რიგს მოიცავს: სიგნალები, რომლებიც ერთმანეთთან კორექტირებული lift ≥ 2-ით ჩნდება (n ≥ 100). ფრჩხილებში — რამდენ ბარზე ანთია (%).</p>
+    <div class="fams">${D.families.slice(0, st.limit).map((f, i) => `<div class="fam"><div class="t">ოჯახი ${i + 1} · ${f.marks.length} სიგნალი · რიგები: ${f.rows.map(esc).join(', ')}</div>${f.marks.map((m, j) => `<span>${nice(m)} ${f.rates[j]}%</span>`).join('')}</div>`).join('')}</div>
+    ${D.families.length > st.limit ? `<button class="more" id="more">კიდევ</button>` : ''}`;
+  const m = $('#more'); if (m) m.onclick = () => { st.limit += 200; render(); };
+}
+
+function triView() {
+  const q = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const rows = D.triples.filter(r => q.every(t => (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().includes(t)));
+  $('#panel').innerHTML = `<div class="controls"><label for="q3">ძებნა<input id="q3" type="search" value="${esc(st.q)}"></label></div>
+    <p class="note">ტოპ-300 სამეული სინერგიით: P(C | A და B) / max(P(C|A), P(C|B)). 1 = მესამე სიგნალი არაფერს ამატებს. n ≥ 100, ორივე ნახევარში ≥ 21.</p>
+    <div class="tbl"><table><thead><tr><th class="l">A</th><th class="l">B</th><th class="l">C</th><th>A∧B∧C</th><th>A∧B</th><th>P(C|AB)</th><th>საუკეთესო ცალკე</th><th>სინერგია</th><th>2021–23</th><th>2024–26</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td class="m">${nice(r[0])}</td><td class="m">${nice(r[1])}</td><td class="m">${nice(r[2])}</td><td>${int(r[3])}</td><td>${int(r[4])}</td><td>${fmt(r[5], 3)}</td><td>${fmt(r[6], 3)}</td><td class="${r[7] >= 2 ? 'hi' : ''}">${fmt(r[7])}</td><td>${int(r[8])}</td><td>${int(r[9])}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#q3').oninput = e => { st.q = e.target.value; keepFocus('q3', triView); };
+}
+
+function aliasView() {
+  const rows = [...D.aliases].sort((a, b) => b[2].length - a[2].length);
+  $('#panel').innerHTML = `<p class="note">სიგნალები, რომლებიც ბარების ≥ 98%-ზე ერთად ანთია (Jaccard ≥ 0.98) — ერთი სიგნალი რამდენიმე სახელით. ზემოთ — ის, ვინც სხვადასხვა რიგშია.</p>
+    <div class="tbl"><table><thead><tr><th class="l">დატოვებული</th><th class="l">იგივეა, რაც</th><th class="l">რიგები</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td class="m">${nice(r[0])}</td><td class="m">${r[1].map(nice).join(', ')}</td><td class="l ${r[2].length > 1 ? 'hi' : 'dim'}">${r[2].map(esc).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function baseView() {
+  const q = st.q.toLowerCase();
+  const rows = D.base.filter(r => !q || (r[0] + ' ' + r[1]).toLowerCase().includes(q)).sort((x, y) => y[3] - x[3]);
+  $('#panel').innerHTML = `<div class="controls"><label for="qb">ძებნა<input id="qb" type="search" value="${esc(st.q)}"></label></div>
+    <p class="note">რამდენ ბარზე ანთია თითო სიგნალი (%) და როგორ შეიცვალა 2021–23-დან 2024–26-მდე. 30%-ზე მეტი სიხშირე = კონტექსტი და არა სიგნალი.</p>
+    <div class="tbl"><table><thead><tr><th class="l">სიგნალი</th><th class="l">რიგი</th><th>ბარი</th><th>სულ %</th><th>2021–23 %</th><th>2024–26 %</th></tr></thead>
+    <tbody>${rows.slice(0, st.limit).map(r => `<tr><td class="m">${nice(r[0])}</td><td class="l dim">${esc(r[1])}</td><td>${int(r[2])}</td><td>${fmt(r[3], 3)}</td><td>${fmt(r[4], 3)}</td><td>${fmt(r[5], 3)}</td></tr>`).join('')}</tbody></table></div>
+    ${rows.length > st.limit ? `<button class="more" id="more">კიდევ 200 (სულ ${int(rows.length)})</button>` : ''}`;
+  $('#qb').oninput = e => { st.q = e.target.value; keepFocus('qb', baseView); };
+  const m = $('#more'); if (m) m.onclick = () => { st.limit += 200; render(); };
+}
+
+function render() { ({ rows: rowsView, rowpairs: rowpairsView, pairs: pairsView, fam: famView, tri: triView, alias: aliasView, base: baseView })[tab](); }
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d;
+  $('#stats').innerHTML = `<span><b>${int(d.bars)}</b> ლიკვიდური ბარი</span><span><b>${int(d.marks)}</b> სიგნალი</span><span><b>${d.rows.length}</b> რიგი</span><span><b>${int(d.n_pairs_all)}</b> წყვილი გაზომილი</span><span>2021-07 – 2026-10</span>`;
+  tabsUI(); render();
+}).catch(e => { $('#panel').innerHTML = `<p class="note">მონაცემები ვერ ჩაიტვირთა (${esc(e.message)}). გვერდი თავიდან გახსენი.</p>`; });
+</script>

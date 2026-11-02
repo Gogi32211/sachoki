@@ -1,0 +1,13 @@
+[     3s] marks 1332 engine 277 v4 594 extra 461
+[    21s] 2021 bars 282,446 v4 matched 271,090 nnz/bar 75.2 total 282,446
+[    50s] 2022 bars 525,504 v4 matched 503,323 nnz/bar 78.6 total 807,950
+[    81s] 2023 bars 514,388 v4 matched 490,593 nnz/bar 78.9 total 1,322,338
+[   114s] 2024 bars 550,021 v4 matched 523,060 nnz/bar 78.5 total 1,872,359
+[   156s] 2025 bars 604,161 v4 matched 574,729 nnz/bar 78.1 total 2,476,520
+[   194s] 2026 bars 575,098 v4 matched 549,093 nnz/bar 78.4 total 3,051,618
+[   195s] pass1 done bars 3,051,618 {'v4_rows_matched': 2911888}
+[   201s] pairs 501479 {'cross': 484116, 'within': 12833, 'nested/dup': 4530} row×row 8539
+[   201s] families 211 marks in them 906
+[   224s] triples counted 400
+[   225s] triples rows 358187
+[   225s] done
