@@ -35,6 +35,62 @@ function BookCard({ b, accent }) {
   )
 }
 
+// 📙 SHADOW (brain/shadow.py, user 2026-11-02): every candidate the Brain selected, no slot / cash limit, same entry + exit.
+// $1,000 per trade, so the numbers are returns; read on DAYS (day mean), one mass-fire day can be hundreds of trades.
+function Agg({ label, a, hint }) {
+  if (!a) return null
+  return (
+    <tr className="border-t border-slate-800">
+      <td className="py-0.5 pr-2 text-slate-300" title={hint}>{label}</td>
+      <td className="text-right font-mono">{a.n ?? 0}</td>
+      <td className="text-right font-mono">{a.days ?? '—'}</td>
+      <td className={`text-right font-mono ${(a.day_mean ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{a.n ? sgn(a.day_mean) + '%' : '—'}</td>
+      <td className="text-right font-mono">{a.n ? sgn(a.median) + '%' : '—'}</td>
+      <td className="text-right font-mono">{a.n ? a.win + '%' : '—'}</td>
+    </tr>
+  )
+}
+
+function ShadowCard({ s }) {
+  if (!s || !s.start) return (
+    <div className="rounded border border-amber-800 bg-slate-900/50 px-3 py-2 text-[11px] text-slate-400">
+      <span className="text-sm font-semibold text-slate-100">📙 SHADOW</span> — ყველა კანდიდატი, სლოტების და ფულის ლიმიტის გარეშე.
+      პირველი ჩანაწერი 17:30-ის paper loop-ზე.
+    </div>
+  )
+  const st = s.by_stage || {}, bc = s.by_class || {}
+  return (
+    <div className="rounded border border-amber-800 bg-slate-900/50 px-3 py-2">
+      <div className="flex items-baseline justify-between flex-wrap gap-2">
+        <span className="text-sm font-semibold text-slate-100">📙 SHADOW · ყველა არჩეული, ლიმიტის გარეშე</span>
+        <span className="text-[11px] text-slate-400">since {s.start} · last run {s.last_run} · $1,000 / trade</span>
+      </div>
+      <div className="text-[11px] text-slate-400 mt-1 flex gap-4 flex-wrap">
+        <span>open: <b className="text-slate-200">{s.open}</b>{s.open_unrealized_mean != null && <> (avg {sgn(s.open_unrealized_mean)}%)</>}</span>
+        <span>orders waiting: <b className="text-slate-200">{s.pending}</b></span>
+        <span>closed: <b className="text-slate-200">{s.closed}</b></span>
+        <span>never filled: <b className="text-slate-200">{s.expired}</b></span>
+        <span>fill rate: passed {s.fill_rate?.passed ?? '—'}% · vetoed {s.fill_rate?.vetoed ?? '—'}%</span>
+      </div>
+      <table className="w-full text-[11px] mt-2">
+        <thead><tr className="text-slate-500">
+          <th className="text-left font-normal">closed trades</th><th className="text-right font-normal">n</th>
+          <th className="text-right font-normal">days</th><th className="text-right font-normal" title="mean of each fire day's mean return">day mean</th>
+          <th className="text-right font-normal">median</th><th className="text-right font-normal">win</th>
+        </tr></thead>
+        <tbody>
+          <Agg label="✅ passed the gates (all)" a={bc.passed} />
+          <Agg label="  · 📘 STRICT allocated" a={st['STRICT allocated']} />
+          <Agg label="  · no slot (not allocated)" a={st['not allocated (no slot)']} />
+          <Agg label="⛔ vetoed by a gate (control)" a={bc.vetoed} hint="same entry and exit on fires a gate rejected — do the gates remove the losers?" />
+          {Object.entries(s.by_rank_fifth || {}).map(([k, a]) => <Agg key={k} label={`  rank ${k} of the day`} a={a} />)}
+        </tbody>
+      </table>
+      {s.closed < 200 && <div className="text-[10px] text-slate-500 mt-1">ჯერ ცოტაა — დასკვნა მხოლოდ რამდენიმე თვის DAYS-ზე.</div>}
+    </div>
+  )
+}
+
 // mark-to-market equity of both books from history.json (one point per report day)
 function BooksChart({ history }) {
   const h = (history || []).filter(r => r.equity != null)
@@ -484,6 +540,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
         <BookCard b={dv.full} accent="border-emerald-800" />
       </div>
       <BooksChart history={ov.history} />
+      <ShadowCard s={ov.shadow} />
     </div>
   )
   return (

@@ -1,0 +1,98 @@
+"""📙 SHADOW book — the observation journal follows every selected candidate with STRICT's entry and exit, no slot limit.
+
+THE CONTRACT. A pullback order fills on the first bar within 5 bars after the fire that undercuts the fire-bar low and
+closes green (at that close); a reclaim closing at/below the structural stop is no trade; an order with no trigger in 5
+bars expires. An open position exits stop-first at entry × 0.85 (a gap fills at the open), on the ATR trail from the peak,
+or after 60 bars. One live order / position per ticker; a fire event is acted on once, also on a re-run. Gate-vetoed
+fires enter as the "vetoed" control. Hermetic: a DuckDB file with the 1D store's columns in a temp dir, no network.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import os
+import sys
+
+import duckdb
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from brain import shadow as S   # noqa: E402
+
+D0 = dt.date(2026, 1, 5)
+
+
+def _d(i):  # i-th business day after D0
+    d, k = D0, 0
+    while k < i:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5:
+            k += 1
+    return d.isoformat()
+
+
+@pytest.fixture()
+def env(tmp_path, monkeypatch):
+    db = str(tmp_path / "1d.duckdb")
+    con = duckdb.connect(db)
+    con.execute("CREATE TABLE bars (ticker VARCHAR, date DATE, universe VARCHAR, open DOUBLE, high DOUBLE, low DOUBLE, "
+                "close DOUBLE, atr_14 DOUBLE)")
+    con.close()
+    for k in ("P_PENDING", "P_OPEN", "P_CLOSED", "P_EXPIRED", "P_META"):
+        monkeypatch.setattr(S, k, str(tmp_path / "shadow" / os.path.basename(getattr(S, k))))
+    monkeypatch.setattr(S, "SDIR", str(tmp_path / "shadow"))
+    monkeypatch.setattr(S, "REPORT", str(tmp_path / "shadow.json"))
+    import studio.db
+    from brain import runlog
+    monkeypatch.setattr(runlog, "PATH", str(tmp_path / "runs.jsonl"))
+    monkeypatch.setattr(studio.db, "tf_db_path", lambda tf: db)
+
+    def add(tk, rows, universes=("sp500",)):
+        c = duckdb.connect(db)
+        for u in universes:
+            c.executemany("INSERT INTO bars VALUES (?,?,?,?,?,?,?,?)", [(tk, _d(i), u, o, h, l, cl, 0.2) for i, (o, h, l, cl) in rows])
+        c.close()
+    return add
+
+
+def _res(dec=(), gate=()):
+    decs = [{"ticker": t, "edge": "E1", "edge_title": "Edge one", "tier": "core", "sector": "Tech", "entry": 10.0,
+             "struct_stop": ss, "pullback": {"below": below, "fire_date": _d(0)}} for t, below, ss in dec]
+    trace = [{"ticker": t, "stage": "not_allocated"} for t, *_ in dec]
+    trace += [{"ticker": t, "stage": "gate", "edge": "E2", "reason": "gate: G9", "fire_bar": [below, _d(0)]} for t, below in gate]
+    return {"as_of": _d(0), "decisions_all": decs, "trace": trace}
+
+
+def test_fill_expire_invalidate_and_vetoed_control(env):
+    env("AAA", [(1, (10.1, 10.3, 9.8, 10.2))])                 # dips under 10 and closes green → fills at 10.2
+    env("BBB", [(i, (11, 11.5, 10.6, 11.2)) for i in range(1, 6)])   # never undercuts 10.5 in 5 bars → expires
+    env("CCC", [(1, (9.0, 9.3, 8.8, 9.2))])                    # reclaim close 9.2 ≤ structural stop 9.5 → no trade
+    env("VVV", [(1, (5.0, 5.2, 4.8, 5.1))])                    # gate-vetoed fire → control fills too
+    S.observe(_res([("AAA", 10.0, 9.0), ("BBB", 10.5, 9.0), ("CCC", 9.9, 9.5)], [("VVV", 4.9)]), [], apply=True)
+    S.observe(None, None, apply=True)                         # next day: resolve the orders
+    pos = {p["ticker"]: p for p in S._jload(S.P_OPEN, [])}
+    exp = {e["ticker"]: e["why"] for e in S._lines(S.P_EXPIRED)}
+    assert set(pos) == {"AAA", "VVV"}
+    assert pos["AAA"]["entry"] == 10.2 and pos["AAA"]["stop"] == round(10.2 * 0.85, 4) and pos["AAA"]["cls"] == "passed"
+    assert pos["VVV"]["cls"] == "vetoed" and pos["VVV"]["edge"] == "E2"
+    assert "no dip-and-reclaim" in exp["BBB"] and "invalidated" in exp["CCC"]
+
+
+def test_exits_and_one_event_once(env):
+    env("AAA", [(1, (10.1, 10.3, 9.8, 10.2)), (2, (10.5, 13.0, 10.4, 12.8)), (3, (12.0, 12.1, 9.5, 9.7))],
+        universes=("sp500", "nasdaq"))                         # stored twice (multi-universe) — one bar per date
+    env("GAP", [(1, (9.9, 10.3, 9.8, 10.0)), (2, (8.0, 8.2, 7.5, 7.9))])   # gaps through the 15 % stop → fills at the open
+    r = _res([("AAA", 10.0, 9.0), ("GAP", 10.0, 9.0)])
+    S.observe(r, [], apply=True)
+    S.observe(r, [], apply=True)                               # re-run with the same candidates: no second order
+    S.observe(None, None, apply=True)
+    cl = {c["ticker"]: c for c in S._lines(S.P_CLOSED)}
+    assert set(cl) == {"AAA", "GAP"} and S._jload(S.P_OPEN, []) == [] and S._jload(S.P_PENDING, []) == []
+    a = cl["AAA"]                                              # ATR 0.2/10.2 × 12 = 23.5 % trail from the 13.0 peak
+    assert a["reason"].startswith("trail-24") and a["exit"] == round(13.0 * (1 - a["trail"]), 4) and a["bars_held"] == 2
+    g = cl["GAP"]
+    assert g["reason"] == "hard stop (gap)" and g["exit"] == 8.0 and g["ret_pct"] == -20.0 and g["pnl"] == -200.0
+    S.observe(r, [], apply=True)                               # the same fire after it closed is not traded again
+    assert S._jload(S.P_PENDING, []) == []
+    s = S.summary()
+    assert s["by_class"]["passed"]["n"] == 2 and s["by_stage"]["not allocated (no slot)"]["n"] == 2

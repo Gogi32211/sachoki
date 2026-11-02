@@ -4387,7 +4387,7 @@ def api_brain_overview():
             return default, None
     out = {}
     for k, d in (("summary", []), ("compare", []), ("health", []), ("heartbeat", {}), ("decisions", []), ("notes", []),
-                 ("positions", []), ("positions_full", []), ("history", []), ("drift", [])):
+                 ("positions", []), ("positions_full", []), ("history", []), ("drift", []), ("shadow", {})):
         out[k], out[k + "_at"] = rd(k, d)
     out["routine_notes_at"] = rd("notes_today", [])[1]
     _keep = ("setup", "title", "tier", "status", "status_code", "reason", "ref_mean", "post_mean", "post_lo", "post_hi", "post_days", "built")
@@ -4423,7 +4423,7 @@ def api_brain_overview():
         {"at": "03:00", "what": "nightly data update (bars, stores, signals)"},
         {"at": "11:00", "what": "brain learn — calibrate + revalidate"},
         {"at": "11:30", "what": "🫀 heartbeat (morning checks)"},
-        {"at": "17:30", "what": "📘 STRICT paper loop — close exits, fill dip orders, queue new orders, answer questions"},
+        {"at": "17:30", "what": "📘 STRICT paper loop — close exits, fill dip orders, queue new orders, answer questions; 📙 SHADOW observes every candidate"},
         {"at": "18:15", "what": "🧠 routine — 📗 FULL decisions, fixes, report, dashboard"},
         {"at": "19:45", "what": "🫀 heartbeat (evening checks)"},
     ]

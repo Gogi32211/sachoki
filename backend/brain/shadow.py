@@ -1,0 +1,326 @@
+"""brain/shadow.py — 📙 SHADOW: the observation book (2026-11-02, user: "ещё один журнал, где независимо от слотов или
+денег он просто добавлял остальные тикеры, которые он выбрал, наблюдал за ними и изучал").
+
+What it answers. STRICT can hold 10 names; on a normal day ~430 fires pass the gates and ~427 are "ranked below the free
+order slots". Their outcome was never recorded, so the Brain could not learn whether its gates, its setups or its slot
+order are worth anything (BRAIN_ACCOUNT_WATERFALL: the edge sits on mass-fire days a 10-slot book cannot capture).
+This book takes EVERY candidate the Brain selected, with no slot / cash / sector limit, and follows it with the same
+mechanics as STRICT, so the only difference is "unlimited room".
+
+  📙 passed   every fire that passed all gates (STRICT's eligible pool — allocated AND not allocated)
+  📙 vetoed   control: fires a gate rejected (stage "gate"), same entry/exit — do the gates remove the losers?
+
+Mechanics = STRICT under policy "book_equal" (brain/pending.py + live.auto_close):
+  entry   pullback order under the fire bar's low; within 5 bars after the fire a bar that undercuts it and closes green
+          fills at that close; a reclaim closing at/below the structural stop = plan invalidated, no trade
+  exit    hard stop entry × 0.85 (stop-first, gap fills at the open) · ATR trail clip(12 × ATR14%, 15 %, 60 %) from the
+          peak · 60-bar time stop
+  size    a fixed $1,000 notional per trade — P&L is just the return; there is no account, so no slot ever binds
+  one live order / position per ticker; one fire event (ticker | edge | fire_date) is acted on once
+
+Paper only, no broker, no questions raised, no learning-log lessons (it observes; it does not teach the live book).
+Files: brain/shadow/{pending,open}.json + closed.jsonl + expired.jsonl (append-only); report reports/brain_daily/shadow.json.
+Read it on DAYS (day-clustered), never on trade count — one mass-fire day can be 400 trades.
+
+CLI (from backend/):  .venv/bin/python -m brain.shadow status      → print the report
+                      .venv/bin/python -m brain.shadow maintain    → closes + fills only (catch-up run, no new orders)
+Fed by live._auto_take(apply=True) at 17:30, right after STRICT queued its orders.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import sys
+from collections import defaultdict
+
+_DIR = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(os.path.dirname(_DIR))
+SDIR = os.path.join(_DIR, "shadow")
+P_PENDING = os.path.join(SDIR, "pending.json")
+P_OPEN = os.path.join(SDIR, "open.json")
+P_CLOSED = os.path.join(SDIR, "closed.jsonl")
+P_EXPIRED = os.path.join(SDIR, "expired.jsonl")
+P_META = os.path.join(SDIR, "meta.json")
+REPORT = os.path.join(_ROOT, "reports", "brain_daily", "shadow.json")
+
+NOTIONAL = 1000.0
+EXPIRE_BARS = 5                    # = pending.EXPIRE_BARS
+HARD_STOP = 0.15                   # = policy.HARD_STOP
+ATR_K, TRAIL_MIN, TRAIL_MAX = 12.0, 0.15, 0.60
+MAXHOLD = 60
+
+
+# ───────────────────────────── storage ─────────────────────────────
+def _jload(p, default):
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def _jsave(p, obj):
+    os.makedirs(SDIR, exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, ensure_ascii=False, default=str)
+    os.replace(tmp, p)
+
+
+def _lines(p) -> list:
+    out = []
+    try:
+        with open(p) as f:
+            for ln in f:
+                ln = ln.strip()
+                if ln:
+                    out.append(json.loads(ln))
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def _append(p, rows):
+    if not rows:
+        return
+    os.makedirs(SDIR, exist_ok=True)
+    with open(p, "a") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False, default=str) + "\n")
+
+
+def _eid(o) -> str:
+    return f"{o.get('ticker')}|{o.get('edge')}|{str(o.get('fire_date') or '')[:10]}"
+
+
+# ───────────────────────────── bars ─────────────────────────────
+def _bars(con, after: dict) -> dict:
+    """{ticker: [(date, open, high, low, close, atr14), ...]} for the bars strictly after after[ticker], one row per date
+    (multi-universe tickers store each bar once per universe — GROUP BY date, like pending / auto_close)."""
+    if not after:
+        return {}
+    import pandas as pd
+    req = pd.DataFrame({"tk": list(after), "d0": [str(v)[:10] for v in after.values()]})
+    con.register("shadow_req", req)
+    try:
+        rows = con.execute(
+            "SELECT b.ticker, substr(CAST(b.date AS VARCHAR),1,10) d, any_value(b.open), any_value(b.high), "
+            "any_value(b.low), any_value(b.close), any_value(b.atr_14) FROM bars b JOIN shadow_req r ON b.ticker = r.tk "
+            "WHERE substr(CAST(b.date AS VARCHAR),1,10) > r.d0 GROUP BY b.ticker, b.date ORDER BY b.ticker, b.date").fetchall()
+    finally:
+        con.unregister("shadow_req")
+    out = defaultdict(list)
+    for tk, d, o, h, l, c, a in rows:
+        if c is None or l is None or h is None:
+            continue
+        out[tk].append((d, float(o if o is not None else c), float(h), float(l), float(c), float(a) if a else None))
+    return out
+
+
+# ───────────────────────────── the daily pass ─────────────────────────────
+def _close_pass(con, positions: list, today: str) -> tuple:
+    bars = _bars(con, {p["ticker"]: p["opened"] for p in positions})
+    kept, closed = [], []
+    for p in positions:
+        entry, stop, trail = p["entry"], p["stop"], p["trail"]
+        peak, low_min, ex = entry, entry, None
+        bs = bars.get(p["ticker"], [])
+        for i, (d, op, hi, lo, cl, _) in enumerate(bs):
+            if lo <= stop:                                         # hard stop first; a gap through it fills at the open
+                ex = (round(min(stop, op), 4), "hard stop" + (" (gap)" if op < stop else ""), d, i + 1); low_min = min(low_min, lo); break
+            peak = max(peak, hi); low_min = min(low_min, lo)
+            ts = peak * (1 - trail)
+            if lo <= ts:
+                ex = (round(min(ts, op), 4), f"trail-{trail * 100:.0f}%" + (" (gap)" if op < ts else ""), d, i + 1); break
+            if i + 1 >= MAXHOLD:
+                ex = (cl, "60-bar time", d, i + 1); break
+        if ex is None:
+            last = bs[-1][4] if bs else entry
+            kept.append({**p, "last": last, "last_date": bs[-1][0] if bs else p["opened"], "bars_held": len(bs),
+                         "peak": round(peak, 4), "unrealized_pct": round((last / entry - 1) * 100, 3)})
+            continue
+        px, why, d, n = ex
+        r = (px / entry - 1) * 100
+        rec = {k: v for k, v in p.items() if k not in ("last", "last_date", "unrealized_pct")}
+        rec.update(exit=px, closed=d, reason=why, bars_held=n, ret_pct=round(r, 3), pnl=round(NOTIONAL * r / 100, 2),
+                   mfe_pct=round((peak / entry - 1) * 100, 3), mae_pct=round((low_min / entry - 1) * 100, 3), logged=today)
+        closed.append(rec)
+    return kept, closed
+
+
+def _fill_pass(con, orders: list, held: set, today: str) -> tuple:
+    bars = _bars(con, {o["ticker"]: o["fire_date"] for o in orders})
+    keep, opened, expired = [], [], []
+    for o in orders:
+        if o["ticker"] in held:
+            expired.append({**o, "why": "ticker already open in the shadow book", "logged": today}); continue
+        bs = bars.get(o["ticker"], [])
+        fill = None
+        for i, (d, op, hi, lo, cl, atr) in enumerate(bs[:EXPIRE_BARS]):
+            if lo <= o["below"] and cl > op:                       # dip-and-reclaim
+                fill = (d, cl, atr, i + 1); break
+        if fill is None:
+            if len(bs) >= EXPIRE_BARS:
+                expired.append({**o, "why": f"no dip-and-reclaim in {EXPIRE_BARS} bars", "logged": today})
+            else:
+                keep.append(o)
+            continue
+        d, cl, atr, k = fill
+        inval = o.get("struct_stop")
+        if inval and cl <= float(inval):
+            expired.append({**o, "why": f"reclaim close {cl} at/below the structural stop {inval} — plan invalidated", "logged": today})
+            continue
+        trail = min(TRAIL_MAX, max(TRAIL_MIN, ATR_K * atr / cl)) if atr and cl > 0 else 0.25
+        opened.append({**o, "entry": round(cl, 4), "opened": d, "wait_bars": k, "stop": round(cl * (1 - HARD_STOP), 4),
+                       "trail": round(trail, 4), "shares": round(NOTIONAL / cl, 4)})
+        held.add(o["ticker"])
+    return keep, opened, expired
+
+
+def _new_orders(res: dict, placed: list, busy: set, done: set, today: str) -> list:
+    """Today's candidates → shadow orders: every eligible decision (📙 passed) + every gate-vetoed fire with a fire bar
+    (📙 vetoed control)."""
+    trace = {r["ticker"]: r for r in res.get("trace", []) or []}
+    strict_ordered = {p.get("ticker") for p in placed or []}
+    pool = res.get("decisions_all") or res.get("watchlist") or []
+    n_day = len(pool)
+    out, seen = [], set()
+    for rank, d in enumerate(pool, 1):
+        tk, pb = d.get("ticker"), d.get("pullback")
+        if not tk or not pb or not d.get("edge") or tk in busy or tk in seen:
+            continue
+        o = {"ticker": tk, "cls": "passed", "edge": d.get("edge"), "edge_title": d.get("edge_title"), "tier": d.get("tier"),
+             "sector": d.get("sector"), "fire_date": str(pb["fire_date"])[:10], "below": round(float(pb["below"]), 4),
+             "struct_stop": d.get("struct_stop") or d.get("stop"), "planned_entry": d.get("entry"),
+             "size_mult": d.get("size_mult"), "rank": rank, "n_day": n_day,
+             "stage": (trace.get(tk) or {}).get("stage"), "strict_ordered": tk in strict_ordered,
+             "as_of": res.get("as_of"), "placed": today}
+        if _eid(o) in done:
+            continue
+        seen.add(tk); out.append(o)
+    n_veto = sum(1 for r in trace.values() if r.get("stage") == "gate")
+    for r in trace.values():
+        fb, tk = r.get("fire_bar"), r.get("ticker")
+        if r.get("stage") != "gate" or not fb or fb[0] is None or not r.get("edge") or tk in busy or tk in seen:
+            continue
+        o = {"ticker": tk, "cls": "vetoed", "edge": r.get("edge"), "gate": str(r.get("reason") or "")[:160],
+             "fire_date": str(fb[1])[:10], "below": round(float(fb[0]), 4), "struct_stop": None, "rank": None,
+             "n_day": n_veto, "stage": "gate", "strict_ordered": False, "as_of": res.get("as_of"), "placed": today}
+        if _eid(o) in done:
+            continue
+        seen.add(tk); out.append(o)
+    return out
+
+
+def observe(res: dict | None = None, placed: list | None = None, apply: bool = True) -> dict:
+    """One daily pass: close → fill → queue today's candidates (res = live.run_universe output; None = maintenance only)."""
+    from .runlog import track
+    with track("shadow.observe" if apply else "shadow.preview") as run:
+        out = _observe(res, placed, apply)
+        run.set(detail=f"new {out['new_orders']} · filled {out['filled']} · closed {out['closed']} · open {out['open']}")
+        return out
+
+
+def _observe(res, placed, apply):
+    import duckdb
+    from studio.db import tf_db_path
+    today = dt.date.today().isoformat()
+    meta = _jload(P_META, {})
+    pend, pos = _jload(P_PENDING, []), _jload(P_OPEN, [])
+    closed_all, exp_all = _lines(P_CLOSED), _lines(P_EXPIRED)
+    con = duckdb.connect(tf_db_path("1d"), read_only=True)
+    try:
+        pos, closed = _close_pass(con, pos, today)
+        held = {p["ticker"] for p in pos}
+        pend, opened, expired = _fill_pass(con, pend, held, today)
+        pos += opened
+        done = {_eid(x) for x in pos + pend + closed_all + exp_all + closed + expired}
+        busy = held | {o["ticker"] for o in pend}
+        new = _new_orders(res, placed, busy, done, today) if res else []
+        pend += new
+    finally:
+        con.close()
+    if apply:
+        meta.setdefault("start", today)
+        meta["last_run"] = today
+        if res:
+            meta["last_as_of"] = res.get("as_of")
+        _jsave(P_OPEN, pos); _jsave(P_PENDING, pend); _jsave(P_META, meta)
+        _append(P_CLOSED, closed); _append(P_EXPIRED, expired)
+        try:
+            write_report()
+        except Exception:
+            pass
+    return {"applied": apply, "new_orders": len(new), "new_passed": sum(1 for o in new if o["cls"] == "passed"),
+            "new_vetoed": sum(1 for o in new if o["cls"] == "vetoed"), "filled": len(opened), "expired": len(expired),
+            "closed": len(closed), "open": len(pos), "pending": len(pend)}
+
+
+# ───────────────────────────── what it learned ─────────────────────────────
+def _agg(rows: list) -> dict:
+    """Trade count, days, and the DAY-CLUSTERED mean (mean of each fire day's mean) beside the plain mean and median."""
+    if not rows:
+        return {"n": 0}
+    r = sorted(x["ret_pct"] for x in rows)
+    by_day = defaultdict(list)
+    for x in rows:
+        by_day[x.get("fire_date")].append(x["ret_pct"])
+    dm = [sum(v) / len(v) for v in by_day.values()]
+    n = len(r)
+    return {"n": n, "days": len(by_day), "mean": round(sum(r) / n, 2), "median": round(r[n // 2] if n % 2 else (r[n // 2 - 1] + r[n // 2]) / 2, 2),
+            "win": round(sum(1 for x in r if x > 0) / n * 100, 1), "day_mean": round(sum(dm) / len(dm), 2),
+            "pnl": round(sum(x.get("pnl") or 0 for x in rows), 2)}
+
+
+def summary() -> dict:
+    meta = _jload(P_META, {})
+    pend, pos = _jload(P_PENDING, []), _jload(P_OPEN, [])
+    closed, exp = _lines(P_CLOSED), _lines(P_EXPIRED)
+    out = {"built": dt.datetime.now().isoformat(timespec="seconds"), "start": meta.get("start"), "last_run": meta.get("last_run"),
+           "last_as_of": meta.get("last_as_of"), "notional": NOTIONAL,
+           "open": len(pos), "pending": len(pend), "closed": len(closed), "expired": len(exp),
+           "open_by_cls": {c: sum(1 for p in pos if p.get("cls") == c) for c in ("passed", "vetoed")},
+           "open_unrealized_mean": round(sum(p.get("unrealized_pct") or 0 for p in pos) / len(pos), 2) if pos else None}
+    # how often a pullback order fills at all (filled = open + closed; the rest expired)
+    for c in ("passed", "vetoed"):
+        f = sum(1 for x in pos + closed if x.get("cls") == c)
+        e = sum(1 for x in exp if x.get("cls") == c)
+        out.setdefault("fill_rate", {})[c] = round(f / (f + e) * 100, 1) if f + e else None
+    out["by_class"] = {c: _agg([x for x in closed if x.get("cls") == c]) for c in ("passed", "vetoed")}
+    p = [x for x in closed if x.get("cls") == "passed"]
+    out["by_stage"] = {"STRICT allocated": _agg([x for x in p if x.get("stage") in ("allocated", "ordered", "skipped")]),
+                       "not allocated (no slot)": _agg([x for x in p if x.get("stage") == "not_allocated"])}
+    out["by_tier"] = {t: _agg([x for x in p if x.get("tier") == t]) for t in sorted({x.get("tier") or "?" for x in p})}
+    q = defaultdict(list)                                       # the Brain's own rank inside the day, in fifths
+    for x in p:
+        if x.get("rank") and x.get("n_day"):
+            q[min(5, int((x["rank"] - 1) / max(1, x["n_day"]) * 5) + 1)].append(x)
+    out["by_rank_fifth"] = {f"Q{k}": _agg(v) for k, v in sorted(q.items())}
+    e = defaultdict(list)
+    for x in p:
+        e[x.get("edge_title") or x.get("edge")].append(x)
+    out["by_setup"] = sorted(({"setup": k, **_agg(v)} for k, v in e.items()), key=lambda r: -r["n"])[:25]
+    out["exit_reasons"] = dict(sorted(((k, sum(1 for x in closed if (x.get("reason") or "").split(" (")[0].split("-")[0] == k))
+                                       for k in {(x.get("reason") or "").split(" (")[0].split("-")[0] for x in closed}), key=lambda kv: -kv[1]))
+    out["recent_closed"] = [{k: x.get(k) for k in ("ticker", "cls", "edge_title", "edge", "stage", "opened", "closed", "ret_pct", "reason")}
+                            for x in sorted(closed, key=lambda x: x.get("closed") or "", reverse=True)[:30]]
+    return out
+
+
+def write_report() -> dict:
+    s = summary()
+    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+    tmp = REPORT + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(s, f, ensure_ascii=False, default=str)
+    os.replace(tmp, REPORT)
+    return s
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    if cmd == "maintain":
+        print(json.dumps(observe(None, None, apply="--dry" not in sys.argv), ensure_ascii=False, default=str))
+    else:
+        print(json.dumps(write_report(), ensure_ascii=False, default=str, indent=1))

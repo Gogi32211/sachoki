@@ -324,6 +324,12 @@ def main() -> None:
         with open(tmp, "w") as f:
             json.dump(rows, f, ensure_ascii=False, default=str)
         os.replace(tmp, os.path.join(OUT, name + ".json"))
+    # 📙 shadow book (brain/shadow.py, 2026-11-02): refresh its report from the files (no bars read here)
+    try:
+        from brain.shadow import write_report as _shadow_report
+        _shadow_report()
+    except Exception:
+        pass
     # 🎯 answer quality (brain/answers.py, 2026-11-01): score the answer ledger + the FULL decision audit
     try:
         from brain.answers import score as _ans_score

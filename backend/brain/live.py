@@ -412,6 +412,8 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
             stg = ("gate" if r_.startswith("gate:") else "no_edge" if r_.startswith("no registry edge") else
                    "regime" if r_.startswith("regime") else "sizing")
             trace[t].update(stage=stg, reason=r_[:220], edge=d.get("edge"))
+            if stg == "gate" and fire_bar.get(t):            # 📙 shadow book: the vetoed control needs the fire-bar anchor
+                trace[t]["fire_bar"] = list(fire_bar[t])
         if d.get("decision") == "BUY":
             trace[t].update(stage="eligible", edge=d.get("edge"), edge_title=d.get("edge_title"), tier=d.get("tier"))
             # 🎯 pullback entry policy (project_entry_timing, +0.74..+1.89pp matched, 6/6yr):
@@ -491,6 +493,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
            "open_positions": open_positions,           # current book (skipped from candidates)
            "allocated": allocated,                     # buy THESE today (fit the risk budget)
            "watchlist": decisions[:limit],             # all eligible, ranked (for context)
+           "decisions_all": decisions,                 # 📙 every eligible fire, uncapped (brain/shadow.py observes them all)
            "trace": list(trace.values()), "decided": decided}
     if critique:
         out["regime_synth"] = synth
@@ -625,6 +628,14 @@ def _auto_take(max_age: int = 1, apply: bool = False) -> dict:
             _write_day_trace(res, placed, skipped, fills)
         except Exception:
             pass
+    # 📙 shadow book (user 2026-11-02): every candidate the Brain selected, no slot / cash limit, same entry + exit
+    shadow_out = None
+    if apply:
+        try:
+            from . import shadow
+            shadow_out = shadow.observe(res, placed, apply=True)
+        except Exception as e:
+            shadow_out = {"error": str(e)[:160]}
     # ❓ answer the brain's own open questions (paper fill = recorded fill, SEC report dates) — user 2026-11-01
     autoans = None
     if apply:
@@ -633,7 +644,7 @@ def _auto_take(max_age: int = 1, apply: bool = False) -> dict:
             a = auto_answer(apply=True); autoans = {"answered": len(a["answered"]), "left": len(a["left"])}
         except Exception as e:
             autoans = {"error": str(e)[:160]}
-    return {"applied": apply, "as_of": res.get("as_of"), "n_allocated": len(allocated), "auto_answered": autoans,
+    return {"applied": apply, "as_of": res.get("as_of"), "n_allocated": len(allocated), "auto_answered": autoans, "shadow": shadow_out,
             "taken": fills["filled"],                    # backward-compat: fills open positions
             "placed": placed, "expired": fills["expired"], "waiting": fills["waiting"],
             "skipped": skipped, "opus": opus.get("summary"), "opus_model": opus.get("model"),
