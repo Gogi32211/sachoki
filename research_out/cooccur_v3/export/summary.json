@@ -1,75 +1,75 @@
 {
- "pairs_total": 1064903,
- "pairs_n100": 906247,
+ "pairs_total": 1113001,
+ "pairs_n100": 950079,
  "kind": {
-  "cross": 1035730,
-  "within": 24549,
-  "nested": 4624
+  "cross": 1083713,
+  "within": 24589,
+  "nested": 4699
  },
  "lift_bins_n100": {
-  "ge5": 9335,
-  "ge2": 84606,
-  "near1_0.8_1.25": 442788,
-  "le0.5": 84094
+  "ge5": 9566,
+  "ge2": 86730,
+  "near1_0.8_1.25": 468923,
+  "le0.5": 85727
  },
  "by_kind": {
   "cross": {
-   "n": 882372,
-   "share_ge2": 0.086,
-   "median": 1.032
+   "n": 926090,
+   "share_ge2": 0.085,
+   "median": 1.033
   },
   "nested": {
-   "n": 4459,
-   "share_ge2": 0.283,
-   "median": 1.21
+   "n": 4534,
+   "share_ge2": 0.279,
+   "median": 1.201
   },
   "within": {
-   "n": 19416,
+   "n": 19455,
    "share_ge2": 0.363,
    "median": 1.394
   }
  },
  "strong_cross": {
-  "n": 76298,
+  "n": 78401,
   "era_up": 0.994,
-  "band_up": 0.954
+  "band_up": 0.953
  },
  "hubs_top": [
   {
    "name": "x_profile_sweet_spot",
    "row": "profile",
-   "strong_partners": 417,
-   "partner_rows": 60
+   "strong_partners": 421,
+   "partner_rows": 64
   },
   {
    "name": "sig_260308",
    "row": "ENGINE other",
-   "strong_partners": 409,
-   "partner_rows": 64
+   "strong_partners": 413,
+   "partner_rows": 68
   },
   {
    "name": "SWEET_SPOT",
    "row": "Cat",
-   "strong_partners": 405,
-   "partner_rows": 60
+   "strong_partners": 409,
+   "partner_rows": 64
   },
   {
    "name": "v3≥40",
    "row": "V3",
-   "strong_partners": 398,
-   "partner_rows": 60
-  },
-  {
-   "name": "ultra≥50",
-   "row": "ULTRA",
-   "strong_partners": 396,
-   "partner_rows": 56
+   "strong_partners": 403,
+   "partner_rows": 65
   },
   {
    "name": "sig_260308",
    "row": "V4 other",
-   "strong_partners": 396,
-   "partner_rows": 64
+   "strong_partners": 401,
+   "partner_rows": 68
+  },
+  {
+   "name": "ultra≥50",
+   "row": "ULTRA",
+   "strong_partners": 398,
+   "partner_rows": 58
   },
   {
    "name": "pf50-69",
@@ -78,16 +78,22 @@
    "partner_rows": 57
   },
   {
-   "name": "ult_sig:260308",
-   "row": "ULT",
-   "strong_partners": 386,
-   "partner_rows": 60
-  },
-  {
    "name": "sig_bc",
    "row": "VABS",
-   "strong_partners": 386,
-   "partner_rows": 66
+   "strong_partners": 391,
+   "partner_rows": 71
+  },
+  {
+   "name": "ult_sig:260308",
+   "row": "ULT",
+   "strong_partners": 389,
+   "partner_rows": 64
+  },
+  {
+   "name": "score≥70",
+   "row": "SCORE",
+   "strong_partners": 388,
+   "partner_rows": 65
   },
   {
    "name": "_cross4",
@@ -102,16 +108,16 @@
    "partner_rows": 57
   },
   {
-   "name": "score≥70",
-   "row": "SCORE",
-   "strong_partners": 382,
-   "partner_rows": 59
-  },
-  {
    "name": "E1:earn-react",
    "row": "📈E1",
-   "strong_partners": 366,
-   "partner_rows": 59
+   "strong_partners": 382,
+   "partner_rows": 63
+  },
+  {
+   "name": "bar_gap_range:G3-V",
+   "row": "G/R gap·range",
+   "strong_partners": 369,
+   "partner_rows": 67
   },
   {
    "name": "v3 25-39",
@@ -120,49 +126,43 @@
    "partner_rows": 54
   },
   {
-   "name": "bar_gap_range:G3-V",
-   "row": "G/R gap·range",
+   "name": "sig_l88",
+   "row": "L",
    "strong_partners": 362,
-   "partner_rows": 63
+   "partner_rows": 62
   },
   {
    "name": "combo_sig:SVS",
    "row": "COMBO",
-   "strong_partners": 357,
-   "partner_rows": 56
+   "strong_partners": 361,
+   "partner_rows": 60
   },
   {
    "name": "svs_2809",
    "row": "V4 other",
-   "strong_partners": 355,
-   "partner_rows": 56
-  },
-  {
-   "name": "sig_l88",
-   "row": "L",
-   "strong_partners": 355,
-   "partner_rows": 57
+   "strong_partners": 359,
+   "partner_rows": 60
   },
   {
    "name": "combo_sig:BB↑",
    "row": "COMBO",
-   "strong_partners": 344,
-   "partner_rows": 61
+   "strong_partners": 349,
+   "partner_rows": 66
   },
   {
-   "name": "WATCH",
-   "row": "β",
-   "strong_partners": 342,
-   "partner_rows": 58
+   "name": "_gr_v",
+   "row": "G/R gap·range",
+   "strong_partners": 346,
+   "partner_rows": 56
   }
  ],
- "rows": 87,
+ "rows": 93,
  "rows_independent": [
   {
    "row": "UDN★ V/all",
    "signals": 43,
    "share_ge2": 0.001,
-   "median": 1.006
+   "median": 1.007
   },
   {
    "row": "W2",
@@ -173,37 +173,37 @@
   {
    "row": "💥15m",
    "signals": 7,
-   "share_ge2": 0.004,
-   "median": 0.998
+   "share_ge2": 0.006,
+   "median": 0.999
   },
   {
-   "row": "whisper",
-   "signals": 1,
-   "share_ge2": 0.008,
-   "median": 1.054
-  },
-  {
-   "row": "🧩LSG",
+   "row": "🧩LS",
    "signals": 5,
    "share_ge2": 0.008,
    "median": 1.014
   },
   {
-   "row": "🧩LS",
+   "row": "whisper",
+   "signals": 1,
+   "share_ge2": 0.008,
+   "median": 1.057
+  },
+  {
+   "row": "🧩LSG",
    "signals": 5,
-   "share_ge2": 0.009000000000000001,
-   "median": 1.013
+   "share_ge2": 0.008,
+   "median": 1.015
   },
   {
    "row": "⚖️W",
    "signals": 6,
    "share_ge2": 0.01,
-   "median": 0.984
+   "median": 0.983
   },
   {
    "row": "🔄W / 🔄+W",
    "signals": 20,
-   "share_ge2": 0.017,
+   "share_ge2": 0.016,
    "median": 1.001
   },
   {
@@ -216,140 +216,196 @@
    "row": "V4",
    "signals": 6,
    "share_ge2": 0.022,
-   "median": 0.996
+   "median": 0.995
   },
   {
    "row": "OVD",
    "signals": 36,
-   "share_ge2": 0.024,
-   "median": 1.081
+   "share_ge2": 0.025,
+   "median": 1.085
   },
   {
    "row": "body·wick",
    "signals": 37,
    "share_ge2": 0.027,
-   "median": 0.999
+   "median": 1.0
   }
  ],
  "rows_entangled": [
   {
    "row": "📈E1",
    "signals": 2,
-   "share_ge2": 0.385,
-   "median": 1.614,
+   "share_ge2": 0.389,
+   "median": 1.627,
    "closest_1": "ECHO (73% of 51)"
   },
   {
    "row": "Pf",
    "signals": 2,
-   "share_ge2": 0.377,
-   "median": 1.498,
+   "share_ge2": 0.369,
+   "median": 1.478,
    "closest_1": "V4 other (86% of 65)"
   },
   {
    "row": "VOL ×",
    "signals": 4,
-   "share_ge2": 0.328,
-   "median": 1.36,
+   "share_ge2": 0.326,
+   "median": 1.355,
    "closest_1": "VABS (100% of 40)"
   },
   {
    "row": "profile",
    "signals": 2,
-   "share_ge2": 0.319,
-   "median": 1.334,
+   "share_ge2": 0.313,
+   "median": 1.325,
    "closest_1": "RITA (83% of 30)"
   },
   {
    "row": "FRI",
    "signals": 6,
-   "share_ge2": 0.231,
-   "median": 1.216,
+   "share_ge2": 0.228,
+   "median": 1.221,
    "closest_1": "L (97% of 38)"
   },
   {
    "row": "CISD",
    "signals": 7,
-   "share_ge2": 0.218,
-   "median": 1.189,
+   "share_ge2": 0.214,
+   "median": 1.179,
    "closest_1": "VOL × (95% of 22)"
   },
   {
    "row": "V3",
    "signals": 3,
-   "share_ge2": 0.216,
-   "median": 1.143,
+   "share_ge2": 0.213,
+   "median": 1.139,
    "closest_1": "FLY (100% of 36)"
   },
   {
    "row": "VABS",
    "signals": 15,
-   "share_ge2": 0.215,
-   "median": 1.161,
+   "share_ge2": 0.213,
+   "median": 1.166,
    "closest_1": "VOL × (100% of 40)"
   },
   {
    "row": "L34 grade",
    "signals": 3,
-   "share_ge2": 0.212,
-   "median": 1.238,
+   "share_ge2": 0.20500000000000002,
+   "median": 1.22,
    "closest_1": "L (100% of 21)"
-  },
-  {
-   "row": "Cat",
-   "signals": 3,
-   "share_ge2": 0.198,
-   "median": 1.166,
-   "closest_1": "U/DN (67% of 27)"
   },
   {
    "row": "lead-in-lag",
    "signals": 3,
-   "share_ge2": 0.192,
-   "median": 1.345,
+   "share_ge2": 0.198,
+   "median": 1.356,
    "closest_1": "EDGE (90% of 41)"
+  },
+  {
+   "row": "Cat",
+   "signals": 3,
+   "share_ge2": 0.195,
+   "median": 1.164,
+   "closest_1": "U/DN (67% of 27)"
   },
   {
    "row": "RSI/CCI state",
    "signals": 6,
-   "share_ge2": 0.183,
-   "median": 1.073,
+   "share_ge2": 0.18,
+   "median": 1.074,
    "closest_1": "CISD (74% of 23)"
   }
  ],
  "new_rows": [
   {
+   "row": "💥1H",
+   "signals": 6,
+   "share_ge2": 0.03,
+   "median": 1.036,
+   "closest_1": "🎨 15m (26% of 23)",
+   "closest_2": "💥30m (25% of 32)"
+  },
+  {
+   "row": "💥30m",
+   "signals": 6,
+   "share_ge2": 0.033,
+   "median": 1.044,
+   "closest_1": "🎨 15m (52% of 23)",
+   "closest_2": "💥1H (25% of 32)"
+  },
+  {
+   "row": "🏅",
+   "signals": 4,
+   "share_ge2": 0.048,
+   "median": 1.047,
+   "closest_1": "EDGE (77% of 152)",
+   "closest_2": "PARA (50% of 32)"
+  },
+  {
+   "row": "📉CONF20",
+   "signals": 2,
+   "share_ge2": 0.048,
+   "median": 1.028,
+   "closest_1": "U/DN (34% of 32)",
+   "closest_2": "📶W (20% of 150)"
+  },
+  {
    "row": "⟲ROW",
    "signals": 19,
-   "share_ge2": 0.061,
-   "median": 1.05,
+   "share_ge2": 0.06,
+   "median": 1.052,
    "closest_1": "📈E1 (41% of 32)",
    "closest_2": "Pf (22% of 27)"
   },
   {
+   "row": "🔄1H",
+   "signals": 6,
+   "share_ge2": 0.067,
+   "median": 1.092,
+   "closest_1": "🔄% / 🔄+% (68% of 34)",
+   "closest_2": "🔄30m (65% of 34)"
+  },
+  {
+   "row": "🔄30m",
+   "signals": 6,
+   "share_ge2": 0.068,
+   "median": 1.092,
+   "closest_1": "🔄% / 🔄+% (68% of 34)",
+   "closest_2": "🔄1H (65% of 34)"
+  },
+  {
    "row": "TOP·58",
    "signals": 20,
-   "share_ge2": 0.07,
-   "median": 1.037,
+   "share_ge2": 0.07100000000000001,
+   "median": 1.04,
    "closest_1": "lead-in-lag (66% of 44)",
    "closest_2": "📈E1 (66% of 38)"
   },
   {
    "row": "TURN·58",
    "signals": 4,
-   "share_ge2": 0.082,
-   "median": 1.008,
-   "closest_1": "🔄% / 🔄+% (58% of 24)",
-   "closest_2": "📶 (31% of 351)"
+   "share_ge2": 0.08600000000000001,
+   "median": 1.018,
+   "closest_1": "🔄1H (62% of 24)",
+   "closest_2": "🔄30m (62% of 24)"
   }
  ],
+ "inputs": {
+  "marks": 2098,
+  "engine": 277,
+  "v4": 594,
+  "extra": 1227,
+  "bars": 3051618
+ },
+ "rowpairs_n": 4242,
  "rowpairs_strongest": [
   {
    "r1": "FLY",
    "r2": "G",
    "pairs": 60,
    "share_ge2": 1.0,
-   "median": 2.925
+   "median": 2.926
   },
   {
    "r1": "FLY",
@@ -370,7 +426,7 @@
    "r2": "VOL ×",
    "pairs": 40,
    "share_ge2": 1.0,
-   "median": 4.403
+   "median": 4.402
   },
   {
    "r1": "FRI",
@@ -384,14 +440,14 @@
    "r2": "VOL ×",
    "pairs": 22,
    "share_ge2": 0.955,
-   "median": 5.065
+   "median": 5.066
   },
   {
    "r1": "L-VX",
    "r2": "L34 grade",
    "pairs": 60,
    "share_ge2": 0.917,
-   "median": 6.37
+   "median": 6.369
   },
   {
    "r1": "CISD",
@@ -405,35 +461,35 @@
    "r2": "T/Z",
    "pairs": 22,
    "share_ge2": 0.909,
-   "median": 7.217
+   "median": 7.212
   },
   {
    "r1": "EDGE",
    "r2": "lead-in-lag",
    "pairs": 41,
    "share_ge2": 0.902,
-   "median": 4.979
+   "median": 4.978
   },
   {
    "r1": "FRI",
    "r2": "VABS",
    "pairs": 48,
    "share_ge2": 0.875,
-   "median": 3.021
+   "median": 3.02
   },
   {
    "r1": "CTX",
    "r2": "FRI",
    "pairs": 30,
    "share_ge2": 0.867,
-   "median": 5.708
+   "median": 5.709
   },
   {
    "r1": "Pf",
    "r2": "V4 other",
    "pairs": 65,
    "share_ge2": 0.862,
-   "median": 3.714
+   "median": 3.713
   },
   {
    "r1": "F",
@@ -461,7 +517,7 @@
    "r2": "U/DN",
    "pairs": 32,
    "share_ge2": 0.812,
-   "median": 11.033
+   "median": 11.028
   },
   {
    "r1": "V4 other",
@@ -603,9 +659,9 @@
   }
  ],
  "families": {
-  "n": 286,
-  "marks": 1201,
-  "multi_row": 286,
+  "n": 295,
+  "marks": 1235,
+  "multi_row": 295,
   "size_median": 3.0,
   "largest": [
    {
@@ -619,19 +675,19 @@
     "rows": "COMBO · CTX · Cat · D-signals · ECHO · EDGE · ENGINE other · FRI · L-VX · SCORE · SHAPE · TOP·58 · V4 other · VABS · VOL bucket · VOL7 · W2 Wyckoff · profile · β · ⚛️ physics · ⟲ROW"
    },
    {
-    "size": 35,
-    "n_rows": 18,
-    "rows": "CCI · COMBO · ENGINE other · G/R gap·range · OVD · TOP·58 · V4 other · VABS · VOL bucket · VOL × · VOL7 · ⚛️ physics · ⛰ · ⟲ROW · 🎨 15m · 📈E1 · 📶 · 🔄% / 🔄+%"
+    "size": 38,
+    "n_rows": 21,
+    "rows": "CCI · COMBO · ENGINE other · G/R gap·range · OVD · TOP·58 · V4 other · VABS · VOL bucket · VOL × · VOL7 · ⚛️ physics · ⟲ROW · 🎨 15m · 💥1H · 💥30m · 📈E1 · 📶 · 🔄% / 🔄+% · 🔄1H · 🔄30m"
    },
    {
-    "size": 22,
+    "size": 23,
     "n_rows": 15,
-    "rows": "B · EDGE · ENGINE other · F · FLY · G · Pf · SEQ/ENS · SFX · SHAPE · T/Z · ULT · ULTRA · V4 other · body·wick"
+    "rows": "B · ENGINE other · F · FLY · G · Pf · SEQ/ENS · SFX · SHAPE · T/Z · ULT · ULTRA · V4 other · body·wick · 📶"
    },
    {
-    "size": 19,
-    "n_rows": 11,
-    "rows": "B · D-signals · ENGINE other · F · FLY · G · SHAPE · T/Z · V4 other · ⚛️ physics · 📶"
+    "size": 20,
+    "n_rows": 14,
+    "rows": "CISD · ECHO · L-VX · L5 · MTF 1H/4H · PV · RSI/CCI state · SHAPE · T/Z · V4 other · VABS · VOL7 · composite · 📶"
    },
    {
     "size": 16,
@@ -651,17 +707,17 @@
   ]
  },
  "triples": {
-  "n": 600699,
-  "n100": 549975,
-  "synergy_ge1.5": 194,
+  "n": 618928,
+  "n100": 567997,
+  "synergy_ge1.5": 150,
   "synergy_ge2": 2,
-  "synergy_median": 0.983
+  "synergy_median": 0.984
  },
  "triples_top": [
   {
    "a": "l_sig:L25",
    "b": "_cl_o",
-   "c": "x_edge_svc",
+   "c": "uf_edge_svc",
    "n_abc": 332.0,
    "synergy": 2.059,
    "p_c_given_ab": 0.002,
@@ -670,7 +726,7 @@
   {
    "a": "l_sig:L25",
    "b": "_cl_o",
-   "c": "uf_edge_svc",
+   "c": "x_edge_svc",
    "n_abc": 332.0,
    "synergy": 2.059,
    "p_c_given_ab": 0.002,
@@ -695,15 +751,6 @@
    "p_c_best_single": 0.002
   },
   {
-   "a": "CTX:LRC",
-   "b": "lvx_l34_vl",
-   "c": "wyc_phase:SPRING",
-   "n_abc": 211.0,
-   "synergy": 1.803,
-   "p_c_given_ab": 0.003,
-   "p_c_best_single": 0.002
-  },
-  {
    "a": "lvx_l34_vl",
    "b": "CTX:LRC",
    "c": "wyc_phase:SPRING",
@@ -713,13 +760,13 @@
    "p_c_best_single": 0.002
   },
   {
-   "a": "fbo_bear",
-   "b": "🔄%:plus≥50",
-   "c": "📶W:SS↓",
-   "n_abc": 791.0,
-   "synergy": 1.799,
-   "p_c_given_ab": 0.011,
-   "p_c_best_single": 0.006
+   "a": "CTX:LRC",
+   "b": "lvx_l34_vl",
+   "c": "wyc_phase:SPRING",
+   "n_abc": 211.0,
+   "synergy": 1.803,
+   "p_c_given_ab": 0.003,
+   "p_c_best_single": 0.002
   },
   {
    "a": "l_sig:L25",
@@ -729,24 +776,6 @@
    "synergy": 1.794,
    "p_c_given_ab": 0.097,
    "p_c_best_single": 0.054
-  },
-  {
-   "a": "fbo_bear",
-   "b": "🔄%:plus≥50",
-   "c": "📶:OB↓q5",
-   "n_abc": 1424.0,
-   "synergy": 1.792,
-   "p_c_given_ab": 0.019,
-   "p_c_best_single": 0.011
-  },
-  {
-   "a": "fbo_bear",
-   "b": "🔄%:plus≥50",
-   "c": "📶:2BR↓",
-   "n_abc": 2348.0,
-   "synergy": 1.79,
-   "p_c_given_ab": 0.032,
-   "p_c_best_single": 0.018
   },
   {
    "a": "CTX:LRC",
@@ -765,26 +794,53 @@
    "synergy": 1.789,
    "p_c_given_ab": 0.007,
    "p_c_best_single": 0.004
+  },
+  {
+   "a": "l_sig:L25",
+   "b": "_cl_o",
+   "c": "sig_rl",
+   "n_abc": 20659.0,
+   "synergy": 1.771,
+   "p_c_given_ab": 0.097,
+   "p_c_best_single": 0.055
+  },
+  {
+   "a": "CTX:LRC",
+   "b": "lvx_l34_v",
+   "c": "uf_edge_cap",
+   "n_abc": 171.0,
+   "synergy": 1.741,
+   "p_c_given_ab": 0.002,
+   "p_c_best_single": 0.001
+  },
+  {
+   "a": "CTX:LRC",
+   "b": "lvx_l34_v",
+   "c": "x_edge_cap",
+   "n_abc": 171.0,
+   "synergy": 1.741,
+   "p_c_given_ab": 0.002,
+   "p_c_best_single": 0.001
   }
  ],
  "repulsion": {
-  "n": 40590,
+  "n": 41013,
   "rowpairs_top": {
    "T/Z × 📶": 495,
    "V4 other × 📶": 466,
    "⚛️ physics × SHAPE": 454,
-   "📶 × SHAPE": 416,
+   "📶 × SHAPE": 417,
    "L5 × 📶": 404,
    "⚛️ physics × 📶": 329,
    "📶 × ⚛️ physics": 291,
    "L × 📶": 287,
-   "V4 other × SHAPE": 280,
+   "V4 other × SHAPE": 281,
    "body·wick × SHAPE": 262
   }
  },
  "base_rates": {
-  "marks": 2068,
-  "median_rate": 0.015396586335511194,
+  "marks": 2098,
+  "median_rate": 0.015960057910262684,
   "drifters": [
    {
     "name": "sig_cisd_plus_struct",

@@ -56,10 +56,17 @@ R = R.drop(columns="closest")
 S["rows"] = len(R)
 S["rows_independent"] = R.nsmallest(12, "share_ge2")[["row", "signals", "share_ge2", "median"]].to_dict("records")
 S["rows_entangled"] = R.nlargest(12, "share_ge2")[["row", "signals", "share_ge2", "median", "closest_1"]].to_dict("records")
-S["new_rows"] = R[R.row.isin(["TURN·58", "⟲ROW", "TOP·58"])][["row", "signals", "share_ge2", "median", "closest_1", "closest_2"]].to_dict("records")
+NEW = ["TURN·58", "⟲ROW", "TOP·58", "📉CONF20", "💥30m", "💥1H", "🔄30m", "🔄1H", "🏅"]
+S["new_rows"] = R[R.row.isin(NEW)][["row", "signals", "share_ge2", "median", "closest_1", "closest_2"]].to_dict("records")
+import re as _re
+_m = _re.search(r"marks (\d+) engine (\d+) v4 (\d+) extra (\d+)", open(f"{H}/run.out").read())
+_b = _re.findall(r"total ([\d,]+)", open(f"{H}/run.out").read())
+S["inputs"] = {"marks": int(_m.group(1)), "engine": int(_m.group(2)), "v4": int(_m.group(3)), "extra": int(_m.group(4)),
+               "bars": int(_b[-1].replace(",", "")) if _b else None}
 
 # row × row
 RR = pd.read_csv(f"{H}/row_by_row.csv")
+S["rowpairs_n"] = int(len(RR))
 S["rowpairs_strongest"] = RR[RR.pairs >= 20].nlargest(20, "share_ge2")[["r1", "r2", "pairs", "share_ge2", "median"]].round(3).to_dict("records")
 
 # aliases
