@@ -234,6 +234,8 @@ async def lifespan(app: FastAPI):
         # ── AI Journal daily cadence ────────────────────────────────────────
         # 15:30 ET: decide IN-SESSION (→ AT_DECISION fills, ~30 min before close).
         # 09:31 ET: fill yesterday's PENDING_OPEN at the open + grade + reflect.
+        _AIJ_LLM = os.environ.get("AI_JOURNAL_LLM", "0") == "1"
+
         def _journal_session():
             try:
                 from ai_journal.decide import run_session
@@ -246,12 +248,19 @@ async def lifespan(app: FastAPI):
                 from ai_journal.fills import fill_pending_open
                 from ai_journal.grading import grade_open_positions
                 from ai_journal.lessons import reflect as _reflect
-                fill_pending_open(); grade_open_positions(); _reflect()
+                fill_pending_open(); grade_open_positions()
+                if _AIJ_LLM:
+                    _reflect()
             except Exception as _e:
                 log.warning("Journal open routine failed: %s", _e)
 
-        scheduler.add_job(_journal_session, CronTrigger(hour=15, minute=30, day_of_week="mon-fri"),
-                          id="journal_session", replace_existing=True, max_instances=1, coalesce=True)
+        # 2026-11-02 (user "да, отключи LLM-сессии AI Journal"): the AI Journal's Claude-API decision session and lesson
+        # drafting duplicate the Brain's 📗 FULL book (Claude decides, with an audit + critic) and had failed every day on an
+        # invalid ANTHROPIC_API_KEY (401). Off unless AI_JOURNAL_LLM=1. Fills + grading of open positions keep running;
+        # Atomic / Capit journals and the SEC Form 4 insider feed (used by the Brain's FULL dossier) are untouched.
+        if _AIJ_LLM:
+            scheduler.add_job(_journal_session, CronTrigger(hour=15, minute=30, day_of_week="mon-fri"),
+                              id="journal_session", replace_existing=True, max_instances=1, coalesce=True)
         # 9:50 (not 9:31): the Massive feed is ~15 min delayed, so today's opening
         # price isn't available right at the bell — fill once it is.
         scheduler.add_job(_journal_open_routine, CronTrigger(hour=9, minute=50, day_of_week="mon-fri"),
@@ -311,7 +320,7 @@ async def lifespan(app: FastAPI):
         scheduler.start()
         log.info("Scheduler started (daily_scan @ 9:30,12:30,15:30 ET; "
                  "studio_daily_refresh @ 17:00 ET Mon-Fri; "
-                 "journal_session @ 15:30; journal_open_routine @ 9:50 ET Mon-Fri; "
+                 f"journal_session @ 15:30 {'ON' if _AIJ_LLM else 'OFF (AI_JOURNAL_LLM=0)'}; journal_open_routine @ 9:50 ET Mon-Fri; "
                  "insider_daily @ 18:30 ET Mon-Fri; zone_setup_daily @ 17:30 ET Mon-Fri; "
                  "paper_journals_daily @ 18:45 ET Mon-Fri)")
     except Exception as exc:
