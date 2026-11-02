@@ -1,0 +1,205 @@
+[     1s] prod rows 5745248 tickers 5935
+[     2s] prod 0 / 5872
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+[     6s] prod 2000 / 5872
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+[    11s] prod 4000 / 5872
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+[    15s] prod vbz rows 5533583 {'B': 2222602, 'A': 2019048, 'I': 1291933} flips 483215 | turnw rows 1097525 2018-05-25 2026-10-30
+[    20s] hist rows 18069514 tickers 8585
+[    22s] hist 0 / 8585
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+[    28s] hist 2000 / 8585
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+[    34s] hist 4000 / 8585
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+[    41s] hist 6000 / 8585
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+[    47s] hist 8000 / 8585
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: divide by zero encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+/Users/sachoki/Desktop/sachoki-desktop/backend/turn_pct.py:307: RuntimeWarning: invalid value encountered in divide
+  "rsi": rsi, "cci": cci, "vrel": np.where(vm > 0, v / vm, np.nan), "vprev": np.r_[np.nan, v[:-1]]})
+[    52s] hist vbz rows 17757626 {'A': 7317854, 'B': 6321463, 'I': 4118309} flips 1542370 | turnw rows 3589606 2004-01-20 2021-12-31
+[    53s] done

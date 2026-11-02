@@ -59,6 +59,12 @@ EXTRA: dict = {
     "CTX": (None, _SPLIT.format(d="date", c="context_tokens", src="p.bars")),
     "RITA": (None, _SPLIT.format(d="date", c="rita", src="'data/rita_signals.parquet'")),
     "E1": (None, "select ticker, cast(d as varchar) date, case when e1 then 'E1' else 'earn-react' end token from 'data/e1_events.parquet'"),
+    # ⛰ and 🔄W were live-only; history built 2026-11-02 by build_vbz_turnw.py with vbz.compute / turn_pct.weekly_turn
+    "⛰": (None, """select ticker, date, unnest(list_filter([case vbz_state when 'A' then '▲above' when 'I' then '■inside' else '▼below' end,
+                 case when vbz_flip <> '' then '⇅flip' || vbz_flip end], x -> x is not null)) token
+               from 'research_out/cooccur_v3/data_extra/vbz_prod.parquet'"""),
+    "🔄W": (None, """select ticker, date, unnest(['W' || turnw_rank, 'W+' || turnw_plus_rank]) token
+               from 'research_out/cooccur_v3/data_extra/turnw_prod.parquet'"""),
 }
 
 
