@@ -1,0 +1,8 @@
+[    5s] events 283293 states 758967 day_ok 755814
+[    6s] parity with brain_sim OK: 146612 P0 trades
+[    6s] FIRST TEST coverage 0.9386 (bar 0.70) → go
+[    6s] H_GAP {'n': 265074, 'days': 1197, 'mean': 0.0147, 'median': 0.0, 'q05': -0.0004, 'q95': 0.0302} A 0.0062 B 0.0221 → NEGLIGIBLE
+[    7s] agreement {'same day': {'n': 121159, 'share': 0.4571, 'gap_mean': 0.0, 'gap_contrib_pp': 0.0}, 'P1 earlier': {'n': 5596, 'share': 0.0211, 'gap_mean': -0.895, 'gap_contrib_pp': -0.0189}, 'P1 later': {'n': 5198, 'share': 0.0196, 'gap_mean': 0.606, 'gap_contrib_pp': 0.0119}, 'P0 only (missed)': {'n': 5661, 'share': 0.0214, 'gap_mean': 1.927, 'gap_contrib_pp': 0.0411}, 'P1 only (false)': {'n': 4705, 'share': 0.0177, 'gap_mean': -1.094, 'gap_contrib_pp': -0.0194}, 'neither': {'n': 122755, 'share': 0.4631, 'gap_mean': 0.0, 'gap_contrib_pp': 0.0}}
+[    7s] per_trade {'P0': {'n': 137614, 'fill_rate': 0.5192, 'mean': 1.938, 'median': 0.203, 'win': 0.5046}, 'P1': {'n': 136658, 'fill_rate': 0.5155, 'mean': 1.923, 'median': 0.229, 'win': 0.505}, 'P1b_1545px': {'n': 136658, 'fill_rate': 0.5155, 'mean': 1.911, 'median': 0.206, 'win': 0.5049}}
+[    7s] P1b-P0 {'n': 265074, 'days': 1197, 'mean': -0.0207, 'median': 0.0, 'q05': -0.0373, 'q95': -0.0042}
+[    7s] done

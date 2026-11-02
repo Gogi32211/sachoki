@@ -546,6 +546,19 @@
   }
  },
  {
+  "dir": "exec_1545_v1",
+  "name": "EXEC_1545_V1",
+  "sealed": "2026-11-02",
+  "seal": "7e6c7cd92edbcc92",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H_GAP.": "NEGLIGIBLE"
+  }
+ },
+ {
   "dir": "exit_compare_v1",
   "name": "EXIT_COMPARE_V1",
   "sealed": "2026-10-24",
