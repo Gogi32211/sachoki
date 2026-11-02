@@ -97,6 +97,44 @@ def _store_max(path, col="date"):
         return None
 
 
+def _last_take(pl: list) -> dict:
+    """The last auto-take reply in the paper-loop log; {} when it is empty (curl timeout) or not JSON."""
+    take = {}
+    for i, l in enumerate(pl):
+        if "auto-take:" in l and i + 1 < len(pl):
+            line = pl[i + 1].strip()
+            try:
+                take = json.loads(line) if line.startswith("{") else {}
+            except Exception:
+                take = {"error": line[:200]}
+    return take
+
+
+def _trace_today() -> dict:
+    """reports/brain_daily/day_trace.json when auto_take(apply) wrote it today, else {}."""
+    tr = _j(os.path.join(OUT, "day_trace.json"), {})
+    return tr if str(tr.get("built", ""))[:10] == dt.date.today().isoformat() and tr.get("funnel") else {}
+
+
+def _take_from_trace(tr: dict) -> dict:
+    """Rebuild the auto-take result from day_trace when the log reply is empty (the backend still applied the run)."""
+    if not tr:
+        return {}
+    rows = tr.get("rows", [])
+    def pick(*stages):
+        seen, out = set(), []
+        for r in rows:
+            if r.get("stage") in stages and r.get("ticker") not in seen:
+                seen.add(r.get("ticker"))
+                out.append({"ticker": r.get("ticker"), "edge": r.get("edge"), "below": r.get("below"),
+                            "entry": r.get("entry"), "shares": r.get("shares"),
+                            "why": (r.get("reason") or "") + " (from day_trace — log reply empty)"})
+        return out
+    return {"n_allocated": tr["funnel"].get("allocated"), "as_of": tr.get("as_of"), "source": "day_trace",
+            "taken": pick("filled"), "placed": pick("ordered"), "skipped": pick("skipped"),
+            "expired": [{"ticker": e.get("ticker"), "edge": e.get("edge")} for e in tr.get("expired", [])]}
+
+
 def health_rows(dmax: str) -> list:
     rows = []
     add = lambda check, status, detail: rows.append({"check": check, "status": status, "detail": detail})
@@ -129,6 +167,12 @@ def health_rows(dmax: str) -> list:
         elif '"error"' in blk:
             err = re.findall(r'\{"error":\s*"([^"]+)"', blk)
             add("Paper loop", "FAIL", f"{when}: {err[0] if err else 'error'}")
+        elif "auto-take curl exit" in blk or not _last_take(pl):
+            # 2026-11-02: curl gave up at 260 s while the backend finished — an empty reply is not "OK, no candidates"
+            tr = _trace_today()
+            add("Paper loop", "WARN", f"{when}: auto-take reply empty/timed out"
+                + (f" — backend finished (day_trace {tr.get('built')}: allocated {tr['funnel'].get('allocated')}, "
+                   f"ordered {tr['funnel'].get('ordered')})" if tr else " — no day_trace from today either"))
         else:
             add("Paper loop", "OK", f"last run {when}")
     # brain learn
@@ -234,13 +278,7 @@ def main() -> None:
                        "pctile": t.get("pctile", a.get("pctile"))})
     # latest auto-take
     pl = _tail(os.path.join(LOGS, "sachoki_paperloop.log"), 60)
-    take = {}
-    for i, l in enumerate(pl):
-        if "auto-take:" in l and i + 1 < len(pl):
-            try:
-                take = json.loads(pl[i + 1])
-            except Exception:
-                take = {"error": pl[i + 1].strip()[:200]}
+    take = _last_take(pl) or _take_from_trace(_trace_today())
     dec = []
     for k, label in (("taken", "taken"), ("placed", "pullback order"), ("skipped", "skipped"), ("expired", "expired")):
         for x in take.get(k, []) or []:

@@ -59,3 +59,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   Fix: live.py leaves days_since_report unset when the feed is older than FEED_MAX_AGE_D = 10 → gate_earnings abstains;
   daily_report Data freshness WARNs "earnings_dates refreshed N d ago". Dry run: TT/NET/VTR have no key, auto_take(apply=False)
   allocates 2, no error. User said yes (10-30): update_db.sh now refreshes on Saturday (`date +%u` = 6); first run 10-31 03:00.
+- [x] 2026-11-02 — **Daily report called an empty auto-take reply "OK, no candidates"** (found by the routine). Evidence:
+  the 17:30 auto_take took 21 min (runs.jsonl 17:30:07 → 17:51:50); curl gave up at 260 s, the log line was empty,
+  health said "Paper loop OK" and decisions.json "no candidates" while day_trace had 430 passed / 3 allocated / 3 skipped.
+  (The curl limit itself was raised to 2400 s in d7fd115 by the main session.) Fix: daily_report reads the last reply
+  with `_last_take`; empty / `curl exit` → Paper loop WARN and the result is rebuilt from today's day_trace.json
+  (`_take_from_trace`). Re-run: WARN "backend finished (allocated 3, ordered 0)", decisions AUGO/NET/SMTC with reasons.
