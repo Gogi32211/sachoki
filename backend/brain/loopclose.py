@@ -11,6 +11,10 @@ Rules (deterministic, written before any proposal was made):
   drift back to 🟢 for an overridden setup → lift the override (×1)
   FULL audit: a flag whose SKIPS beat its TAKES by ≥ 1 pp at 20 d over ≥ 20 decision-days → stop using it as a skip reason
   queued by other modules (risk-INCREASING changes, user 2026-11-01): calibrate promotions (watch → core), miner combos
+  📙 SHADOW book (user 2026-11-02, rules in brain/shadow.py — day means, day-bootstrap CI):
+    R1 ⛔ gate-vetoed fires beat ✅ passed ones (≤ −1 pp, CI upper < 0, ≥ 40 days)  → review the gate(s) with a sealed study
+    R2 📘 STRICT's allocated picks no better than "no slot" (≤ 0, CI upper < +0.5, ≥ 40 days) → review the rank with a sealed study
+    R3 a setup's shadow day mean CI upper < 0 (≥ 30 days, ≥ 60 trades)              → halve the setup (×0.5), like drift 🟡
 Files: brain/proposals.json (history, statuses) · brain/overrides.json (approved, active) · reports/brain_daily/proposals.json.
 CLI: backend/.venv/bin/python -m brain.loopclose            (refresh proposals)
      backend/.venv/bin/python -m brain.loopclose approve <id> | reject <id>
@@ -82,6 +86,30 @@ def _candidates() -> list:
         elif code == "healthy" and sid in ov:
             out.append({"id": f"drift_lift_{sid}", "kind": "size_setup", "setup": sid, "mult": 1.0,
                         "ka": f"🟢 {title} გამოსწორდა — შემცირება/შეჩერება მოვხსნათ?", "evidence": ev, "source": "drift"})
+    try:                                                   # 📙 SHADOW book rules (brain/shadow.py monitor)
+        from .shadow import monitor
+        m = monitor()
+        ci = lambda r: f"{r['mean']} pp [{r['lo']}, {r['hi']}], {r['days']} დღე"
+        if m["gates_all"]["fires"]:
+            out.append({"id": "shadow_gates_all", "kind": "review", "mult": None,
+                        "ka": "📙 SHADOW: gate-ების მიერ უარყოფილმა სიგნალებმა გავლილებს აჯობა — gate-ები დალუქული კვლევით გადავხედოთ?",
+                        "evidence": "passed − vetoed: " + ci(m["gates_all"]), "source": "shadow"})
+        for name, r in m["gates_each"].items():
+            if r["fires"]:
+                out.append({"id": f"shadow_gate_{name}", "kind": "review", "gate": name, "mult": None,
+                            "ka": f"📙 SHADOW: gate „{name}“-ის მიერ უარყოფილებმა გავლილებს აჯობა — ეს gate დალუქული კვლევით გადავხედოთ?",
+                            "evidence": "passed − vetoed by this gate: " + ci(r), "source": "shadow"})
+        if m["rank"]["fires"]:
+            out.append({"id": "shadow_rank", "kind": "review", "mult": None,
+                        "ka": "📙 SHADOW: STRICT-ის მიერ არჩეულები „ადგილი არ იყო“-ზე უკეთესი არ არიან — რეიტინგი დალუქული კვლევით გადავხედოთ?",
+                        "evidence": "allocated − no slot: " + ci(m["rank"]), "source": "shadow"})
+        for sid, r in m["setups"].items():
+            if r["fires"] and float((ov.get(sid) or {}).get("mult", 1.0)) > 0.5:
+                out.append({"id": f"shadow_half_{sid}", "kind": "size_setup", "setup": sid, "mult": 0.5,
+                            "ka": f"📙 SHADOW: {r['title']} ცოცხალ მექანიკაზე სანდოდ მინუსშია — ზომა ×0.5 გავხადოთ?",
+                            "evidence": f"day mean {ci(r)}, {r['n']} ტრეიდი", "source": "shadow"})
+    except Exception:
+        pass
     aq = _j(os.path.join(REPORT, "answer_quality.json"), {})
     h20 = ((aq.get("full_decisions") or {}).get("horizons") or {}).get("20d") or {}
     fd = aq.get("full_decisions") or {}

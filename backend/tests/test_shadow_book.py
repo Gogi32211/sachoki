@@ -100,3 +100,41 @@ def test_exits_and_one_event_once(env):
     assert S._jload(S.P_PENDING, []) == []
     s = S.summary()
     assert s["by_class"]["passed"]["n"] == 2 and s["by_stage"]["not allocated (no slot)"]["n"] == 2
+
+
+# ── 🔁 loop-closer rules (R1 gates · R2 rank · R3 setup) — fire only on enough DAYS with a CI that excludes the bar ──
+def _rows(cls, stage, days, ret, edge="E1", gate=None, per_day=2):
+    out = []
+    for i in range(days):
+        for k in range(per_day):
+            out.append({"cls": cls, "stage": stage, "edge": edge, "edge_title": edge, "gate": gate,
+                        "fire_date": _d(i), "ret_pct": ret + (0.3 if k else -0.3)})
+    return out
+
+
+def test_monitor_rules_fire_and_stay_quiet():
+    p = _rows("passed", "not_allocated", 45, -0.5) + _rows("passed", "allocated", 45, -0.6, per_day=1)
+    v = _rows("vetoed", "gate", 45, +1.5, edge="E2", gate="gate: G9 — reason")
+    m = S.monitor(p + v)
+    assert m["gates_all"]["fires"] and m["gates_each"]["G9"]["fires"]          # vetoed beat passed by ~2 pp on 45 days
+    assert m["rank"]["fires"]                                                   # allocated no better than no-slot
+    assert m["setups"]["E1"]["fires"] and m["setups"]["E1"]["n"] == 135        # passed setup reliably negative
+    few = S.monitor(_rows("passed", "not_allocated", 10, -0.5) + _rows("vetoed", "gate", 10, 1.5, edge="E2", gate="gate: G9"))
+    assert not few["gates_all"]["fires"] and not few["setups"]["E1"]["fires"]   # 10 days: never a proposal
+    good = S.monitor(_rows("passed", "allocated", 45, 2.0, per_day=1) + _rows("passed", "not_allocated", 45, 0.5))
+    assert not good["rank"]["fires"] and not good["setups"]["E1"]["fires"]      # allocated better, setup positive → quiet
+
+
+def test_loopclose_turns_fired_rules_into_proposals(monkeypatch):
+    from brain import loopclose as L
+    fired = {"fires": True, "days": 45, "mean": -2.0, "lo": -2.4, "hi": -1.6}
+    quiet = {"fires": False, "days": 5, "mean": 0.1, "lo": -1.0, "hi": 1.2}
+    mon = {"rules": {}, "gates_all": fired, "gates_each": {"G9": fired, "G3": quiet}, "rank": quiet,
+           "setups": {"E1": {**fired, "n": 90, "title": "Edge one"}, "E5": {**fired, "n": 90, "title": "Already halved"}}}
+    monkeypatch.setattr(S, "monitor", lambda closed=None: mon)
+    monkeypatch.setattr(L, "overrides", lambda: {"E5": {"mult": 0.5}})
+    monkeypatch.setattr(L, "_j", lambda p, d: d)                               # no queue / drift / audit files
+    ids = {c["id"]: c for c in L._candidates()}
+    assert set(ids) == {"shadow_gates_all", "shadow_gate_G9", "shadow_half_E1"}
+    assert ids["shadow_half_E1"]["kind"] == "size_setup" and ids["shadow_half_E1"]["mult"] == 0.5
+    assert ids["shadow_gate_G9"]["kind"] == "review" and ids["shadow_gate_G9"]["mult"] is None

@@ -157,6 +157,16 @@ function ShadowCard({ s, onOpenChart }) {
         </tbody>
       </table>
       {s.closed < 200 && <div className="text-[10px] text-slate-500 mt-1">ჯერ ცოტაა — დასკვნა მხოლოდ რამდენიმე თვის DAYS-ზე.</div>}
+      {s.monitor && !s.monitor.error && (
+        <div className="text-[10px] text-slate-400 mt-1" title={Object.values(s.monitor.rules || {}).join('\n')}>
+          🔁 Loop closer წესები — gate-ები: <b className="text-slate-200">{s.monitor.gates_all?.days ?? 0}/40</b> დღე
+          {' · '}რეიტინგი: <b className="text-slate-200">{s.monitor.rank?.days ?? 0}/40</b>
+          {' · '}სეტაპები: <b className="text-slate-200">{s.monitor.setups_max_days ?? 0}/30</b>
+          {(s.monitor.gates_fired?.length || s.monitor.setups_fired?.length || s.monitor.rank?.fires || s.monitor.gates_all?.fires)
+            ? <span className="text-amber-300"> · ⚠️ წინადადება მზადაა — 🏠 მთავარი</span>
+            : <span className="text-slate-500"> · ჯერ ჩუმად</span>}
+        </div>
+      )}
       <ShadowList s={s} onOpenChart={onOpenChart} />
     </div>
   )

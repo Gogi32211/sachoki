@@ -286,6 +286,78 @@ def _agg(rows: list) -> dict:
             "pnl": round(sum(x.get("pnl") or 0 for x in rows), 2)}
 
 
+# ───────────────────────────── 🔁 loop-closer rules (written 2026-11-02, before any shadow trade closed) ─────────────────────────────
+# User: "да, добавь эти правила в Loop closer". Each rule compares DAY means (fire_date), CI = day bootstrap 2.5-97.5 %, seed fixed.
+# They only PROPOSE (brain/loopclose.py); nothing is applied without the user's ✅, and a gate / rank finding is a reason for a sealed
+# study, not a rule change by itself.
+#   R1 gates   ⛔ vetoed beat ✅ passed: mean(passed − vetoed) over shared days ≤ −1.0 pp AND CI upper < 0, ≥ 40 shared days
+#              (overall, and per gate with ≥ 40 shared days)
+#   R2 rank    📘 STRICT-allocated not better than "no slot": mean(allocated − no slot) ≤ 0 AND CI upper < +0.5 pp, ≥ 40 shared days
+#   R3 setup   a setup's ✅ passed day mean CI upper < 0, ≥ 30 days and ≥ 60 trades → propose ×0.5 (like drift 🟡)
+R1_DAYS, R1_PP = 40, -1.0
+R2_DAYS, R2_HI = 40, 0.5
+R3_DAYS, R3_N = 30, 60
+_SEED, _B = 20261102, 2000
+
+
+def _day_means(rows) -> dict:
+    by = defaultdict(list)
+    for x in rows:
+        by[x.get("fire_date")].append(x["ret_pct"])
+    return {d: sum(v) / len(v) for d, v in by.items()}
+
+
+def _boot(vals) -> dict:
+    import numpy as np
+    v = np.asarray(vals, float)
+    if len(v) == 0:
+        return {"days": 0, "mean": None, "lo": None, "hi": None}
+    rng = np.random.default_rng(_SEED)
+    bs = v[rng.integers(0, len(v), (_B, len(v)))].mean(1)
+    return {"days": int(len(v)), "mean": round(float(v.mean()), 3), "lo": round(float(np.quantile(bs, 0.025)), 3),
+            "hi": round(float(np.quantile(bs, 0.975)), 3)}
+
+
+def _paired(a_rows, b_rows) -> dict:
+    a, b = _day_means(a_rows), _day_means(b_rows)
+    common = sorted(set(a) & set(b))
+    return _boot([a[d] - b[d] for d in common])
+
+
+def monitor(closed: list | None = None) -> dict:
+    closed = _lines(P_CLOSED) if closed is None else closed
+    p = [x for x in closed if x.get("cls") == "passed"]
+    v = [x for x in closed if x.get("cls") == "vetoed"]
+    out = {"rules": {"R1": f"passed − vetoed ≤ {R1_PP} pp & CI upper < 0, ≥ {R1_DAYS} shared days",
+                     "R2": f"allocated − no slot ≤ 0 & CI upper < +{R2_HI} pp, ≥ {R2_DAYS} shared days",
+                     "R3": f"setup day-mean CI upper < 0, ≥ {R3_DAYS} days & ≥ {R3_N} trades"}}
+    g = _paired(p, v)
+    g["fires"] = bool(g["days"] >= R1_DAYS and g["mean"] <= R1_PP and g["hi"] < 0)
+    out["gates_all"] = g
+    gates = defaultdict(list)
+    for x in v:
+        gates[str(x.get("gate") or "").replace("gate:", "").strip().split(" — ")[0][:60] or "?"].append(x)
+    out["gates_each"] = {}
+    for name, rows in gates.items():
+        r = _paired(p, rows)
+        r["fires"] = bool(r["days"] >= R1_DAYS and r["mean"] <= R1_PP and r["hi"] < 0)
+        out["gates_each"][name] = r
+    r2 = _paired([x for x in p if x.get("stage") in ("allocated", "ordered", "skipped")],
+                 [x for x in p if x.get("stage") == "not_allocated"])
+    r2["fires"] = bool(r2["days"] >= R2_DAYS and r2["mean"] <= 0 and r2["hi"] < R2_HI)
+    out["rank"] = r2
+    by_setup = defaultdict(list)
+    for x in p:
+        by_setup[x.get("edge")].append(x)
+    out["setups"] = {}
+    for sid, rows in by_setup.items():
+        r = _boot(list(_day_means(rows).values()))
+        r.update(n=len(rows), title=rows[0].get("edge_title") or sid,
+                 fires=bool(r["days"] >= R3_DAYS and len(rows) >= R3_N and r["hi"] is not None and r["hi"] < 0))
+        out["setups"][sid] = r
+    return out
+
+
 def summary() -> dict:
     meta = _jload(P_META, {})
     pend, pos = _jload(P_PENDING, []), _jload(P_OPEN, [])
@@ -324,6 +396,14 @@ def summary() -> dict:
                                for x in pos), key=lambda r: -(r.get("unrealized_pct") or 0))
     out["pending_list"] = sorted(({k: x.get(k) for k in ("ticker", "cls", "stage", "edge_title", "edge", "fire_date", "below", "rank")}
                                   for x in pend), key=lambda r: (r.get("cls") != "passed", r.get("rank") or 10**6, r.get("ticker")))
+    try:
+        mon = monitor(closed)
+        out["monitor"] = {"rules": mon["rules"], "gates_all": mon["gates_all"], "rank": mon["rank"],
+                          "gates_fired": [k for k, r in mon["gates_each"].items() if r["fires"]],
+                          "setups_fired": [r["title"] for r in mon["setups"].values() if r["fires"]],
+                          "setups_max_days": max([r["days"] for r in mon["setups"].values()] or [0])}
+    except Exception as e:
+        out["monitor"] = {"error": str(e)[:160]}
     out["recent_closed"] = [{k: x.get(k) for k in ("ticker", "cls", "edge_title", "edge", "stage", "opened", "closed", "ret_pct", "reason")}
                             for x in sorted(closed, key=lambda x: x.get("closed") or "", reverse=True)[:30]]
     return out
