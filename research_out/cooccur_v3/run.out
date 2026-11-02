@@ -1,13 +1,13 @@
-[     6s] marks 1357 engine 277 v4 594 extra 486
-[    23s] 2021 bars 282,446 v4 matched 271,090 nnz/bar 76.4 total 282,446
-[    52s] 2022 bars 525,504 v4 matched 503,323 nnz/bar 80.1 total 807,950
-[    85s] 2023 bars 514,388 v4 matched 490,593 nnz/bar 80.4 total 1,322,338
-[   121s] 2024 bars 550,021 v4 matched 523,060 nnz/bar 80.0 total 1,872,359
-[   167s] 2025 bars 604,161 v4 matched 574,729 nnz/bar 79.6 total 2,476,520
-[   210s] 2026 bars 575,098 v4 matched 549,093 nnz/bar 79.9 total 3,051,618
-[   210s] pass1 done bars 3,051,618 {'v4_rows_matched': 2911888}
-[   217s] pairs 528884 {'cross': 511410, 'within': 12930, 'nested/dup': 4544} row×row 8814
-[   217s] families 219 marks in them 926
-[   241s] triples counted 400
-[   242s] triples rows 368213
-[   242s] done
+[     4s] marks 1401 engine 277 v4 594 extra 530
+[    25s] 2021 bars 282,446 v4 matched 271,090 nnz/bar 82.2 total 282,446
+[    62s] 2022 bars 525,504 v4 matched 503,323 nnz/bar 87.4 total 807,950
+[   102s] 2023 bars 514,388 v4 matched 490,593 nnz/bar 87.7 total 1,322,338
+[   143s] 2024 bars 550,021 v4 matched 523,060 nnz/bar 87.3 total 1,872,359
+[   190s] 2025 bars 604,161 v4 matched 574,729 nnz/bar 86.9 total 2,476,520
+[   238s] 2026 bars 575,098 v4 matched 549,093 nnz/bar 87.1 total 3,051,618
+[   238s] pass1 done bars 3,051,618 {'v4_rows_matched': 2911888}
+[   243s] pairs 574716 {'cross': 554470, 'within': 15647, 'nested/dup': 4599} row×row 8814
+[   243s] families 226 marks in them 958
+[   270s] triples counted 400
+[   271s] triples rows 383997
+[   271s] done

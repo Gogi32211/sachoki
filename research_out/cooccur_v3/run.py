@@ -59,6 +59,13 @@ EXTRA: dict = {
     "CTX": (None, _SPLIT.format(d="date", c="context_tokens", src="p.bars")),
     "RITA": (None, _SPLIT.format(d="date", c="rita", src="'data/rita_signals.parquet'")),
     "E1": (None, "select ticker, cast(d as varchar) date, case when e1 then 'E1' else 'earn-react' end token from 'data/e1_events.parquet'"),
+    # ⚛️ physics straight from the DB columns (V4 carries only part of the row: no M0/M1, H1, gG1/gG2) — family PHYS, so the
+    # V4 _ph_* copies fold into these as aliases
+    "PHYS": (None, """select ticker, cast(date as varchar) date, unnest(list_filter([
+                 case when coalesce(phys_r,'') <> '' then phys_r || '·' || phys_regime end, nullif(phys_m,''), nullif(phys_e,''), nullif(phys_k,''),
+                 nullif(phys_c,''), nullif(phys_h,''), nullif(phys_s,''), case when coalesce(phys_gap_true,'') <> '' then 'g' || phys_gap_true end,
+                 case when coalesce(phys_ad,'') <> '' then 'AD' || phys_ad end, case when phys_wyc not in ('MARKUP','MKDN') then 'W:' || phys_wyc end], x -> x is not null)) token
+               from p.bars where universe <> 'index'"""),
     # ⛰ and 🔄W were live-only; history built 2026-11-02 by build_vbz_turnw.py with vbz.compute / turn_pct.weekly_turn
     "⛰": (None, """select ticker, date, unnest(list_filter([case vbz_state when 'A' then '▲above' when 'I' then '■inside' else '▼below' end,
                  case when vbz_flip <> '' then '⇅flip' || vbz_flip end], x -> x is not null)) token
