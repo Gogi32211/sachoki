@@ -23,6 +23,7 @@ const JOBS = {
   rank: ['paper_loop.auto_take'], order: ['paper_loop.auto_take'], full: ['fullbook.apply'], resolver: ['requests_auto'],
   evals: ['answers.score'], loop: ['loopclose.refresh'], stories: ['stories.record', 'stories.score'], weekly: ['weekly.build'],
   critic: ['critic.pack'], hb: ['heartbeat', 'daily_report'], learn: ['learn.calibrate', 'learn.revalidate'],
+  shadow: ['shadow.observe'],
 }
 const RUNSTATE = { running: 'run', ok: 'done', error: 'fail', blocked: 'blocked', abandoned: 'warn', skipped: 'idle' }
 const hm = t => (t || '').slice(5, 16).replace('T', ' ')
@@ -51,7 +52,7 @@ const NODES = [
     when: '17:30', file: 'brain/live.py · run_universe()',
     what: 'ლიკვიდურ აქციებში ეძებს, სად დაიწვა რეესტრის (დადასტურებული) სეტაპი ბოლო ბარზე. ეს არის კანდიდატების სია.',
     io: 'სიგნალები + რეესტრი → კანდიდატები' },
-  { id: 'gates', k: 'decide', x: 630, y: 40, ic: '🛡', t: '③ Safety gates', ka: '20 უსაფრთხოების შემოწმება', in: ['candidates', 'override'], out: ['passed'],
+  { id: 'gates', k: 'decide', x: 630, y: 40, ic: '🛡', t: '③ Safety gates', ka: '20 უსაფრთხოების შემოწმება', in: ['candidates', 'override'], out: ['passed', 'vetoed'],
     when: '17:30, თითოეულ კანდიდატზე', file: 'brain/gates.py (20 gate)',
     what: '20 შემოწმება (+ შენ მიერ დადასტურებული override). რეალურად: 4 აჩერებს ტრეიდს (📉 200-ის ქვემოთ რალი, ექსტრემალური ვოლატილობა, Hurst > 0.65, 📌 „მიჯაჭვული“), 4 ზომას ცვლის (×1.1 / ×1.15 / ×1.1 / ×0.8), 12 მხოლოდ ჩანს და არაფერს ცვლის. მტკიცებულების ფანჯარა თითოეულს სხვადასხვა აქვს — ზოგი 2021-26, ზოგი post-hoc; სია და ფანჯრები ქვემოთ, კოდიდან (gates.GATE_MODE).',
     io: 'კანდიდატი + ბარის მდგომარეობა → stop ან ×ზომა + მიზეზი' },
@@ -76,6 +77,12 @@ const NODES = [
     when: '18:15', file: 'brain/book_full.json',
     what: 'მეორე paper წიგნი: იგივე კანდიდატები, მაგრამ take/skip-ს Claude წყვეტს ახალი ამბების და კონტექსტის წაკითხვის შემდეგ. ორი წიგნის შედარება აჩვენებს, ამატებს თუ არა „მსჯელობა“ რამეს წესებს.',
     io: '→ Brain-ის პანელი, აუდიტი' },
+
+  { id: 'shadow', k: 'book', x: 1530, y: 830, ic: '📙', t: 'SHADOW book', ka: 'დაკვირვების წიგნი — ყველა არჩეული, ლიმიტის გარეშე',
+    in: ['passed', 'vetoed'], out: ['shadow'],
+    when: '17:30, STRICT-ის შემდეგ', file: 'brain/shadow.py → brain/shadow/ · shadow.json',
+    what: 'ყველა კანდიდატი, რომელმაც შემოწმება გაიარა (~430 დღეში, მათ შორის STRICT-ში უკვე ღიაც), სლოტებისა და ფულის ლიმიტის გარეშე — იგივე შესვლით (ვარდნაზე ყიდვა) და გამოსვლით (15 % სტოპი, ATR×12, 60 ბარი), $1,000 თითოზე. კონტროლად — gate-ის მიერ უარყოფილებიც. სწავლობს: ✅ passed vs ⛔ vetoed (მუშაობს თუ არა gate-ები), STRICT-ის არჩეული vs „ადგილი არ იყო“ (მუშაობს თუ არა რეიტინგი), რეიტინგის მეხუთედები, სეტაპები. იკითხება DAYS-ზე (დღის საშუალო), 3-6 თვის შემდეგ.',
+    io: 'გავლილი + უარყოფილი → ორდერი → შესრულება/გამოსვლა → შედარება' },
 
   { id: 'routine', k: 'agent', x: 930, y: 470, ic: '🧠', t: 'Routine (Claude)', ka: 'ყოველდღიური აგენტი 18:15', in: ['candidates', 'context'], out: ['full'],
     when: 'ორშ-პარ 18:15', file: 'ROUTINE.md · fullbook.py · dossier.py',
@@ -131,7 +138,7 @@ const NODES = [
     when: 'ყოველი რეპორტისას', file: 'brain/loopclose.py → proposals.json · overrides.json',
     what: 'რასაც მონიტორები ხედავენ, ქართულ წინადადებად აქცევს: „ეს სეტაპი სანდოდ სუსტდება — ზომა ×0.5?“. თავად არაფერს ცვლის; შენ ადასტურებ პანელში (✅) ან ჩატში. დამტკიცებულს gate (🔁 override) იყენებს შემდეგი გაშვებიდან.',
     io: 'drift + evals → წინადადება → (შენი „კი“) → gate' },
-  { id: 'weekly', k: 'watch', x: 930, y: 900, ic: '📰', t: 'Weekly review', ka: 'პარასკევის მიმოხილვა ქართულად', out: ['review'],
+  { id: 'weekly', k: 'watch', x: 930, y: 900, ic: '📰', t: 'Weekly review', ka: 'პარასკევის მიმოხილვა ქართულად', in: ['shadow'], out: ['review'],
     when: 'პარასკევი 18:15', file: 'brain/weekly.py · WEEKLY.md · skill brain-weekly-review',
     what: 'კვირის ფაქტები (ორივე წიგნი, რა გაიხსნა/დაიხურა, სად არ დაეთანხმა Claude წესებს და ვინ იყო მართალი, სეტაპების ცვლილებები, შემდეგი კვირის რეპორტები) → მოკლე ქართული ტექსტი პანელში.',
     io: 'Brain-ის ფაილები → weekly_review.md' },
@@ -146,6 +153,9 @@ const WIRES = [
   ['rank', 'buy', 'order', 'buy', 'decide', true],
   ['order', 'fill', 'fill', 'fill', 'decide', true],
   ['fill', 'strict', 'strict', 'strict', 'book', true],
+  ['gates', 'passed', 'shadow', 'passed', 'book'],
+  ['gates', 'vetoed', 'shadow', 'vetoed', 'book'],
+  ['shadow', 'shadow', 'weekly', 'shadow', 'watch'],
   ['fires', 'candidates', 'routine', 'candidates', 'agent'],
   ['ctx', 'context', 'routine', 'context', 'agent'],
   ['ctx', 'context', 'resolver', 'context', 'data'],
@@ -212,6 +222,9 @@ export default function BrainCanvas() {
       fill: [st(hc['Paper loop']), [['last run', loopAt || '—'], ['open', B('STRICT').open_positions ?? '—']]],
       strict: ['live', [['equity', B('STRICT').equity != null ? `$${Math.round(B('STRICT').equity)}` : '—'], ['since 10-26', `${B('STRICT').since_full_start_pct ?? '—'}%`]]],
       full: ['live', [['equity', B('FULL').equity != null ? `$${Math.round(B('FULL').equity)}` : '—'], ['open', B('FULL').open_positions ?? '—']]],
+      shadow: [ov?.shadow?.start ? 'live' : 'idle', [['open · waiting', ov?.shadow?.start ? `${ov.shadow.open} · ${ov.shadow.pending}` : '—'],
+        ['closed · days', ov?.shadow?.start ? `${ov.shadow.closed} · ${ov.shadow.by_class?.passed?.days ?? 0}` : '—'],
+        ['day mean ✅ / ⛔', ov?.shadow?.by_class?.passed?.n ? `${ov.shadow.by_class.passed.day_mean}% / ${ov.shadow.by_class.vetoed?.n ? ov.shadow.by_class.vetoed.day_mean + '%' : '—'}` : 'ჯერ ადრეა']]],
       routine: [ov?.routine_notes_at ? 'done' : 'idle', [['last notes', (ov?.routine_notes_at || '—').slice(5)], ['decisions', `${aq.full_decisions?.decisions ?? '—'} on ${aq.full_decisions?.days ?? '—'} d`]]],
       resolver: [(ov?.open_questions ?? 1) === 0 ? 'done' : 'warn', [['open', ov?.open_questions ?? '—'], ['✅ / 🟡 / ⚪', `${aq.answers?.by_confidence?.confirmed ?? 0} / ${aq.answers?.by_confidence?.estimate ?? 0} / ${aq.answers?.by_confidence?.unknown ?? 0}`]]],
       registry: ['live', [['findings', kn.total ?? '—'], ['core / watch', `${kn.by_tier?.core ?? '—'} / ${kn.by_tier?.watch ?? '—'}`]]],
