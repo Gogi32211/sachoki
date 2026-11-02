@@ -20,7 +20,7 @@ ROW = {"TZ": "T/Z", "L": "L", "LBRK": "L (BO/BX/BE)", "ULT": "ULT", "COMBO": "CO
        "LVX": "L-VX", "EDGE": "EDGE", "SEQ/ENS": "SEQ/ENS", "GOG": "GOG", "WYC2": "W2 Wyckoff", "DSIG": "D-signals", "MTF": "MTF 1H/4H",
        "TURN": "turn echo", "ANAT": "▽△", "COMPOSITE": "composite", "EMA": "EMA / not-ext", "OSC": "RSI/CCI state", "LEAD": "lead-in-lag",
        "L34G": "L34 grade", "PROFILE": "profile", "WHISPER": "whisper", "U/DN": "U/DN", "P/D": "P/D", "🎨15m": "🎨 15m", "🔄%": "🔄% / 🔄+%",
-       "⚖️": "⚖️", "📶": "📶", "📶W": "📶W", "CONF": "CONF", "CTX": "CTX", "RITA": "RITA", "E1": "📈E1", "⛰": "⛰", "🔄W": "🔄W / 🔄+W", "ANAT": "▽△", "UDN★": "UDN★ V/all", "LVX": "L-VX"}
+       "⚖️": "⚖️", "📶": "📶", "📶W": "📶W", "CONF": "CONF", "CTX": "CTX", "RITA": "RITA", "E1": "📈E1", "⛰": "⛰", "🔄W": "🔄W / 🔄+W", "ANAT": "▽△", "UDN★": "UDN★ V/all", "LVX": "L-VX", "TURN·58": "TURN·58", "⟲ROW": "⟲ROW", "TOP·58": "TOP·58"}
 
 
 def main():

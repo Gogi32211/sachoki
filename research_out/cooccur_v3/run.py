@@ -66,6 +66,16 @@ EXTRA: dict = {
                  nullif(phys_c,''), nullif(phys_h,''), nullif(phys_s,''), case when coalesce(phys_gap_true,'') <> '' then 'g' || phys_gap_true end,
                  case when coalesce(phys_ad,'') <> '' then 'AD' || phys_ad end, case when phys_wyc not in ('MARKUP','MKDN') then 'W:' || phys_wyc end], x -> x is not null)) token
                from p.bars where universe <> 'index'"""),
+    # TURN·58 / ⟲ROW / TOP·58: history built 2026-11-02 with turn_rowseq_build.py --history (same JS as the Superchart)
+    "TURN·58": (None, """select ticker, date, unnest(list_filter([case when turn_cand then 'turn_cand' end,
+                 case when turn_n >= 8 then 'turn_n≥8' when turn_n >= 5 then 'turn_n5-7' when turn_n >= 3 then 'turn_n3-4' end], x -> x is not null)) token
+               from 'research_out/cooccur_v3/data_extra/turn_rowseq_hist.parquet'"""),
+    "⟲ROW": (None, """select ticker, date, k || '=' || v token from (unpivot (select ticker, date, rs_fly, rs_gr, rs_mtf, rs_phys, rs_vol7, rs_pv, rs_break,
+                 rs_ovd, rs_delta, cast(rs_pair as tinyint) rs_pair from 'research_out/cooccur_v3/data_extra/turn_rowseq_hist.parquet')
+                 on columns(* exclude (ticker, date)) into name k value v) where v > 0"""),
+    "TOP·58": (None, """select ticker, date, k token from (unpivot (select * exclude (turn_cand, turn_n, rs_fly, rs_gr, rs_mtf, rs_phys, rs_vol7, rs_pv, rs_break,
+                 rs_ovd, rs_delta, rs_pair) from 'research_out/cooccur_v3/data_extra/turn_rowseq_hist.parquet') on columns(* exclude (ticker, date))
+                 into name k value v) where v"""),
     # ⛰ and 🔄W were live-only; history built 2026-11-02 by build_vbz_turnw.py with vbz.compute / turn_pct.weekly_turn
     "⛰": (None, """select ticker, date, unnest(list_filter([case vbz_state when 'A' then '▲above' when 'I' then '■inside' else '▼below' end,
                  case when vbz_flip <> '' then '⇅flip' || vbz_flip end], x -> x is not null)) token

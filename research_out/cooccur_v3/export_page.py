@@ -1,5 +1,5 @@
 """Write page_data.json for the COOCCUR_V3 page from pairs_clean / row_by_row / rows / aliases / families / triples / base rates.
-Pairs kept: n ≥ 100, adjusted lift ≥ 2 or ≤ 0.5, aliases and same-row pairs removed (keeps the file under the 16 MB page limit)."""
+Pairs kept: n ≥ 300, adjusted lift ≥ 2 or ≤ 0.5, aliases and same-row pairs removed (keeps the file under the 16 MB page limit)."""
 import os, json, importlib.util as u
 import pandas as pd
 H = os.path.dirname(os.path.abspath(__file__))
@@ -8,7 +8,7 @@ U = pd.read_parquet(f"{H}/pairs_clean.parquet"); B = pd.read_csv(f"{H}/base_rate
 J = json.load(open(f"{H}/data/marks.json"))
 fam = dict(zip(U.a, U.fa)); fam.update(dict(zip(U.b, U.fb)))
 rowof = lambda m: R.ROW.get(fam.get(m, ""), fam.get(m, ""))
-P = U[(U.kind != "within") & (U.n_ab >= 200) & ((U.lift_adj >= 2) | (U.lift_adj <= 0.5))]
+P = U[(U.kind != "within") & (U.n_ab >= 300) & ((U.lift_adj >= 2) | (U.lift_adj <= 0.5))]
 r = lambda x, k=2: None if pd.isna(x) else round(float(x), k)
 pairs = [[a, b, rowof(a), rowof(b), k, int(n), r(lr), r(la), r(lo), r(pa, 3), r(pb, 3), r(eA), r(eB), r(b0), r(b1), r(b2), es]
          for a, b, k, n, lr, la, lo, pa, pb, eA, eB, b0, b1, b2, es in

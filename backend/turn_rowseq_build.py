@@ -30,6 +30,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+_CWD0 = os.getcwd()                    # the caller's directory — relative --history paths resolve against it
 os.chdir(HERE)
 from studio.paths import db_path, DATA_DIR                      # noqa: E402
 from studio import (lbal_store, lvx_store, ovdmap_store, pv_multi_store, shapectx_store,  # noqa: E402
@@ -59,6 +60,13 @@ def _bundle(tmp: str) -> str:
 
 
 def main() -> None:
+    # --history <out.parquet> (2026-11-02, user "TURN·58, ⟲ROW da TOP·58 istoriac aawyve"): the SAME pipeline over every
+    # session since 2021-05-01, written to <out> only — the nightly Ultra store (OUT / META) is not touched.
+    global KEEP, CHUNK, OUT, META
+    hist_from = None
+    if "--history" in sys.argv:
+        OUT = os.path.join(_CWD0, sys.argv[sys.argv.index("--history") + 1]); META = None
+        KEEP, CHUNK, hist_from = 100000, 150, "2021-05-01"
     tmp = tempfile.mkdtemp(prefix="turn_rowseq_")
     bundle = _bundle(tmp)
     deps = json.loads(subprocess.run(["node", os.path.join(TR, "runner.mjs"), bundle, "deps"],
@@ -83,6 +91,8 @@ def main() -> None:
     sel = [c for c in sorted(set(base) | set(ui_from_db.values())) if c in bars_cols]
     maxd = con.execute("SELECT max(date) FROM bars").fetchone()[0]
     cutoff = (pd.Timestamp(maxd) - pd.Timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%d")
+    if hist_from:
+        cutoff = hist_from
     tickers = [r[0] for r in con.execute(f"SELECT DISTINCT ticker FROM bars WHERE date >= '{cutoff}' "
                                          "AND universe <> 'index' ORDER BY 1").fetchall()]
     log(f"bars {cutoff} → {maxd}: {len(tickers)} tickers, {len(sel)} columns")
@@ -234,7 +244,8 @@ def main() -> None:
             "turn_cand_latest": int(out[out.date == out.date.max()].turn_cand.sum()),
             "sources": ["research_out/TURN_SET_V1.md", "research_out/ROWSEQ_V1.md"],
             "note": "DESCRIPTIVE turn-zone gauges; not a buy signal, never a score input."}
-    json.dump(meta, open(META, "w"), indent=1)
+    if META:
+        json.dump(meta, open(META, "w"), indent=1)
     log("wrote", OUT, meta)
 
 
