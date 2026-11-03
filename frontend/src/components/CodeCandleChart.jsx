@@ -161,7 +161,8 @@ export default function CodeCandleChart({
   zoneMarkers,           // [{date, rel}] — external markers to draw on bars (for HV-Zones panel)
   tradeMarkers,          // {signal_date, open_date, close_date, entry, exit} — focused journal trade
   tradeHistory,          // [{open_date, close_date, pnl}] — ALL journal trades on this ticker (B/S arrows)
-  zoneSource = 'hv',     // 'hv' (cyan) | 'gann' (amber) — which zone overlay to draw
+  zoneSource = 'hv',     // 'hv' (cyan) | 'gann' (amber) | 'spike' (🔁 Spike-Zones) — which zone overlay to draw
+  zoneQuery = '',        // query string appended to the zone fetch (Spike-Zones passes its scan parameters)
   sidePanelExtras = null,// optional JSX rendered in the fullscreen side panel
                          // (parent supplies its own settings/controls)
   highlightTime = null,  // Superchart date link: a bar's date ('YYYY-MM-DD' / intraday stamp) → yellow column
@@ -332,7 +333,10 @@ export default function CodeCandleChart({
     if (!series || !candlesRef.current.length) return
     if (!zones?.length) { try { series.setData(candlesRef.current) } catch {} ; return }
     const colorByDate = new Map()
-    for (const z of zones) if (z.trigger_date) colorByDate.set(z.trigger_date, z._color)
+    for (const z of zones) {
+      if (z.trigger_date) colorByDate.set(z.trigger_date, z._color)
+      for (const d of (z.spike_dates || [])) colorByDate.set(d, z._color)   // Spike-Zones: every episode bar
+    }
     const recoloured = candlesRef.current.map(c => {
       const col = colorByDate.get(c.time)
       return col ? { ...c, color: col, borderColor: col, wickColor: col } : c
@@ -1535,9 +1539,11 @@ export default function CodeCandleChart({
     if (!showZones || !ticker || tf !== '1d') return
     let dead = false
     const isGann = zoneSource === 'gann'
-    const url = isGann ? `/api/gann-zones/zones/${ticker}` : `/api/zone-retest/zones/${ticker}`
-    const labelTop = isGann ? 'Gann-top' : 'HV-top'
-    const labelBot = isGann ? 'Gann-bot' : 'HV-bot'
+    const isSpike = zoneSource === 'spike'
+    const url = isSpike ? `/api/spike-zones/zones/${ticker}${zoneQuery}`
+      : isGann ? `/api/gann-zones/zones/${ticker}` : `/api/zone-retest/zones/${ticker}`
+    const labelTop = isSpike ? 'Spike-top' : isGann ? 'Gann-top' : 'HV-top'
+    const labelBot = isSpike ? 'Spike-bot' : isGann ? 'Gann-bot' : 'HV-bot'
     fetch(url).then(r => r.json()).then(d => {
       if (dead) return
       const zones = d?.zones || []
@@ -1559,7 +1565,7 @@ export default function CodeCandleChart({
       })
     }).catch(() => {})
     return () => { dead = true }
-  }, [ticker, tf, zoneSource, showZones])
+  }, [ticker, tf, zoneSource, zoneQuery, showZones])
 
   const chartBody = (
     <div className={fullscreen ? 'relative flex-1 min-h-0' : 'relative'}>
@@ -1702,10 +1708,11 @@ export default function CodeCandleChart({
               </span>
             )}
             {hvZones.length > 0 && (() => {
-              const gann = zoneSource === 'gann'
-              const cls = gann ? 'text-amber-300 bg-amber-950/60 ring-amber-700/50' : 'text-cyan-300 bg-cyan-950/60 ring-cyan-700/50'
-              const icon = gann ? '📐' : '🎯'
-              const label = gann ? 'Gann-Zone' : 'HV-Zone'
+              const gann = zoneSource === 'gann', spike = zoneSource === 'spike'
+              const cls = gann ? 'text-amber-300 bg-amber-950/60 ring-amber-700/50'
+                : spike ? 'text-fuchsia-300 bg-fuchsia-950/60 ring-fuchsia-700/50' : 'text-cyan-300 bg-cyan-950/60 ring-cyan-700/50'
+              const icon = gann ? '📐' : spike ? '🔁' : '🎯'
+              const label = gann ? 'Gann-Zone' : spike ? 'Spike-Zone' : 'HV-Zone'
               return <span className={`ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded ring-1 ${cls}`}
                     title={hvZones.map((z, i) => `Z${i+1}${z.kind?` (${z.kind})`:''}: $${z.zone_low}-$${z.zone_high} · trig ${z.trigger_date}${z.trigger_vol_mult?` (vol×${z.trigger_vol_mult})`:''}`).join('\n')}>
                 {icon} {label} × {hvZones.length}
