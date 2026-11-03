@@ -100,6 +100,13 @@ def combo(m):
 hi = (B.phl >= 40).to_numpy(); bt = B.v.isin(["rev", "shake"]).to_numpy(); hlr = B.hl_rs.to_numpy(); llr = B.ll_rs.to_numpy(); cd = B.cand.to_numpy()
 out["combos"] = {"all bars": combo(np.ones(n, bool)), "P(HL)≥40 only (no ▽△)": combo(hi & ~bt), "▽△ bottom only (no P chip)": combo(bt & ~cd),
                  "▽△ bottom + P chip <40": combo(bt & cd & ~hi), "▽△ bottom + P(HL)≥40": combo(bt & hi),
-                 "HL💪 + P(HL)≥40": combo(hlr & hi), "HL💪 without P chip": combo(hlr & ~cd), "LL💪 (any)": combo(llr)}
+                 "HL💪 + P(HL)≥40": combo(hlr & hi), "HL💪 without P chip": combo(hlr & ~cd), "LL💪 (any)": combo(llr),
+                 "LL💪 + P(HL)≥40": combo(llr & hi), "LL💪 + P chip <40": combo(llr & cd & ~hi), "LL💪 + any P chip": combo(llr & cd),
+                 "LL💪 without P chip": combo(llr & ~cd)}
+# LL💪 split by year (stability), and with P chip vs without
+ys = B.d.str[:4].to_numpy()
+out["LL_rs_by_year"] = {y: {"all": combo(llr & (ys == y)), "with_P_chip": combo(llr & cd & (ys == y))} for y in sorted(set(ys))}
+amd = B[(B.ticker == "AMD") & (B.d >= "2026-03-15") & (B.d <= "2026-04-10")][["d", "v", "s", "rs", "hl_rs", "ll_rs", "cand", "phl"]]
+out["AMD_2026_03_15_04_10"] = amd.round(1).to_dict("records")
 json.dump(out, open(f"{H}/RESULT.json", "w"), indent=1, ensure_ascii=False, default=str)
 print(json.dumps(out, indent=1, ensure_ascii=False, default=str))

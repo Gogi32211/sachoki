@@ -1,0 +1,458 @@
+/Users/sachoki/Desktop/sachoki-desktop/research_out/anat_vs_phl/corr.py:57: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  B["v"] = B.v.fillna(""); B["rs"] = B.rs.fillna(False).astype(bool)
+{
+ "share_bars": {
+  "P(HL) chip (candidate HL)": 15.87,
+  "▽△ rev/shake": 23.61,
+  "HL💪": 2.2,
+  "LL💪": 1.29
+ },
+ "by_anatomy": {
+  "all bars": {
+   "n": 5663451,
+   "has_P_chip_%": 15.9,
+   "mean_P_HL": 31.2,
+   "P_HL>=40_%": 2.3,
+   "became_HL_%": 4.9
+  },
+  "▽△ rev": {
+   "n": 947637,
+   "has_P_chip_%": 14.1,
+   "mean_P_HL": 34.7,
+   "P_HL>=40_%": 4.0,
+   "became_HL_%": 5.9
+  },
+  "▽△ shake": {
+   "n": 389418,
+   "has_P_chip_%": 20.4,
+   "mean_P_HL": 26.0,
+   "P_HL>=40_%": 0.0,
+   "became_HL_%": 3.7
+  },
+  "▽△ cont": {
+   "n": 565988,
+   "has_P_chip_%": 9.7,
+   "mean_P_HL": 41.2,
+   "P_HL>=40_%": 5.1,
+   "became_HL_%": 5.2
+  },
+  "no ▽△": {
+   "n": 3760408,
+   "has_P_chip_%": 16.8,
+   "mean_P_HL": 30.3,
+   "P_HL>=40_%": 1.7,
+   "became_HL_%": 4.8
+  },
+  "HL💪 (+x%)": {
+   "n": 124488,
+   "has_P_chip_%": 22.3,
+   "mean_P_HL": 31.8,
+   "P_HL>=40_%": 4.2,
+   "became_HL_%": 7.8
+  },
+  "LL💪 (−x%)": {
+   "n": 72888,
+   "has_P_chip_%": 10.8,
+   "mean_P_HL": 32.7,
+   "P_HL>=40_%": 2.4,
+   "became_HL_%": 4.2
+  }
+ },
+ "P_HL_tercile_vs_anatomy": {
+  "<28": {
+   "n": 365141,
+   "▽△ rev/shake %": 25.7,
+   "HL💪 %": 3.2,
+   "became_HL %": 22.2
+  },
+  "28-39": {
+   "n": 401964,
+   "▽△ rev/shake %": 20.4,
+   "HL💪 %": 2.7,
+   "became_HL %": 33.4
+  },
+  ">=40": {
+   "n": 131766,
+   "▽△ rev/shake %": 28.6,
+   "HL💪 %": 4.0,
+   "became_HL %": 48.5
+  }
+ },
+ "spearman_P_HL_vs_anat_score_on_candidate_bars": 0.183,
+ "combos": {
+  "all bars": {
+   "n": 5663451,
+   "became_HL %": 4.9,
+   "Book n": 2877730,
+   "A2": 0.1,
+   "win %": 43.1
+  },
+  "P(HL)≥40 only (no ▽△)": {
+   "n": 94032,
+   "became_HL %": 47.3,
+   "Book n": 44703,
+   "A2": -0.08,
+   "win %": 40.8
+  },
+  "▽△ bottom only (no P chip)": {
+   "n": 1123479,
+   "became_HL %": 0.0,
+   "Book n": 886622,
+   "A2": 0.35,
+   "win %": 46.5
+  },
+  "▽△ bottom + P chip <40": {
+   "n": 175842,
+   "became_HL %": 29.1,
+   "Book n": 140979,
+   "A2": 0.32,
+   "win %": 46.4
+  },
+  "▽△ bottom + P(HL)≥40": {
+   "n": 37734,
+   "became_HL %": 51.5,
+   "Book n": 30694,
+   "A2": 0.29,
+   "win %": 46.1
+  },
+  "HL💪 + P(HL)≥40": {
+   "n": 5243,
+   "became_HL %": 53.4,
+   "Book n": 4505,
+   "A2": 0.44,
+   "win %": 47.2
+  },
+  "HL💪 without P chip": {
+   "n": 96717,
+   "became_HL %": 0.0,
+   "Book n": 81378,
+   "A2": 0.45,
+   "win %": 47.6
+  },
+  "LL💪 (any)": {
+   "n": 72888,
+   "became_HL %": 4.2,
+   "Book n": 62148,
+   "A2": 1.18,
+   "win %": 52.5
+  },
+  "LL💪 + P(HL)≥40": {
+   "n": 1720,
+   "became_HL %": 55.9,
+   "Book n": 1456,
+   "A2": 0.65,
+   "win %": 48.0
+  },
+  "LL💪 + P chip <40": {
+   "n": 6171,
+   "became_HL %": 34.5,
+   "Book n": 5226,
+   "A2": 0.9,
+   "win %": 50.6
+  },
+  "LL💪 + any P chip": {
+   "n": 7891,
+   "became_HL %": 39.1,
+   "Book n": 6682,
+   "A2": 0.85,
+   "win %": 50.0
+  },
+  "LL💪 without P chip": {
+   "n": 64997,
+   "became_HL %": 0.0,
+   "Book n": 55466,
+   "A2": 1.22,
+   "win %": 52.8
+  }
+ },
+ "LL_rs_by_year": {
+  "2021": {
+   "all": {
+    "n": 0,
+    "became_HL %": NaN,
+    "Book n": 0,
+    "A2": null,
+    "win %": null
+   },
+   "with_P_chip": {
+    "n": 0,
+    "became_HL %": NaN,
+    "Book n": 0,
+    "A2": null,
+    "win %": null
+   }
+  },
+  "2022": {
+   "all": {
+    "n": 25657,
+    "became_HL %": 4.0,
+    "Book n": 22168,
+    "A2": 0.64,
+    "win %": 53.1
+   },
+   "with_P_chip": {
+    "n": 2859,
+    "became_HL %": 36.1,
+    "Book n": 2461,
+    "A2": 0.69,
+    "win %": 50.0
+   }
+  },
+  "2023": {
+   "all": {
+    "n": 13779,
+    "became_HL %": 4.1,
+    "Book n": 12497,
+    "A2": 1.89,
+    "win %": 59.1
+   },
+   "with_P_chip": {
+    "n": 1422,
+    "became_HL %": 39.5,
+    "Book n": 1298,
+    "A2": 0.68,
+    "win %": 56.3
+   }
+  },
+  "2024": {
+   "all": {
+    "n": 7492,
+    "became_HL %": 4.6,
+    "Book n": 6964,
+    "A2": 1.88,
+    "win %": 53.9
+   },
+   "with_P_chip": {
+    "n": 775,
+    "became_HL %": 44.4,
+    "Book n": 709,
+    "A2": 1.5,
+    "win %": 52.9
+   }
+  },
+  "2025": {
+   "all": {
+    "n": 13050,
+    "became_HL %": 4.0,
+    "Book n": 11956,
+    "A2": 0.78,
+    "win %": 45.1
+   },
+   "with_P_chip": {
+    "n": 1263,
+    "became_HL %": 41.5,
+    "Book n": 1166,
+    "A2": 0.31,
+    "win %": 40.4
+   }
+  },
+  "2026": {
+   "all": {
+    "n": 12910,
+    "became_HL %": 4.8,
+    "Book n": 8563,
+    "A2": 1.51,
+    "win %": 50.4
+   },
+   "with_P_chip": {
+    "n": 1572,
+    "became_HL %": 39.7,
+    "Book n": 1048,
+    "A2": 1.57,
+    "win %": 50.9
+   }
+  }
+ },
+ "AMD_2026_03_15_04_10": [
+  {
+   "d": "2026-03-16",
+   "v": "",
+   "s": 5.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-03-17",
+   "v": "shake",
+   "s": 5.0,
+   "rs": true,
+   "hl_rs": true,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-03-18",
+   "v": "rev",
+   "s": 6.0,
+   "rs": true,
+   "hl_rs": true,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-03-19",
+   "v": "rev",
+   "s": 5.0,
+   "rs": true,
+   "hl_rs": true,
+   "ll_rs": false,
+   "cand": true,
+   "phl": 35.0
+  },
+  {
+   "d": "2026-03-20",
+   "v": "",
+   "s": 6.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-03-23",
+   "v": "",
+   "s": 5.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-03-24",
+   "v": "cont",
+   "s": 7.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-03-25",
+   "v": "cont",
+   "s": 5.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-03-26",
+   "v": "",
+   "s": 4.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-03-27",
+   "v": "rev",
+   "s": 8.0,
+   "rs": true,
+   "hl_rs": true,
+   "ll_rs": false,
+   "cand": true,
+   "phl": 42.5
+  },
+  {
+   "d": "2026-03-30",
+   "v": "shake",
+   "s": 6.0,
+   "rs": true,
+   "hl_rs": true,
+   "ll_rs": false,
+   "cand": true,
+   "phl": 25.0
+  },
+  {
+   "d": "2026-03-31",
+   "v": "rev",
+   "s": 5.0,
+   "rs": true,
+   "hl_rs": true,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-04-01",
+   "v": "cont",
+   "s": 5.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-04-02",
+   "v": "cont",
+   "s": 4.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-04-06",
+   "v": "",
+   "s": 4.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-04-07",
+   "v": "cont",
+   "s": 5.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-04-08",
+   "v": "",
+   "s": 6.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-04-09",
+   "v": "cont",
+   "s": 6.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  },
+  {
+   "d": "2026-04-10",
+   "v": "cont",
+   "s": 4.0,
+   "rs": true,
+   "hl_rs": false,
+   "ll_rs": false,
+   "cand": false,
+   "phl": NaN
+  }
+ ]
+}
