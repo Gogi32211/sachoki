@@ -1121,6 +1121,23 @@ const ROWS = [
     },
   },
   {
+    // 🔺P(HL) (2026-11-04, user "superchartze da tableshic aucileblad"): on a real-time CANDIDATE higher low (low ≤ the last 3
+    // lows and above the last CONFIRMED pivot low) — the 20-year chance this bar becomes a confirmed HL pivot, from its 3-bar
+    // TZ+L sequence (backend/phl.py). Structure context only: EDGE_PROBABLE_HL_V1 = 0/3 NULL.
+    key: 'phl',
+    label: '🔺P(HL)',
+    getSigs: (b) => (b.phl != null ? [`HL${b.phl}%`] : []),
+    sigTitle: (s, b) => `🔺 Candidate higher low — this bar is at/below the last 3 lows but above the last confirmed pivot low.\n`
+      + `P(becomes a confirmed HL) ${b?.phl} % · P(HL and then a higher high) ${b?.phl_hh} % (20 y base 32 % / 20 %; `
+      + `${b?.phl_n ? `${b.phl_n} past bars with this 3-bar sequence` : 'sequence unseen — base rate'}).\n`
+      + 'Out of sample the ranking holds (top third → HL 46 %, bottom third 23 %), but buying on it does NOT pay: '
+      + 'EDGE_PROBABLE_HL_V1 0/3 NULL, HL_EARLY_ENTRY_V1 0/3 NULL. Trend-structure context, not a signal. CSV: P_HL / P_HL_HH.',
+    chipCls: (s) => {
+      const v = Number(s.replace(/\D/g, ''))
+      return v >= 40 ? 'bg-emerald-800 text-emerald-50 font-bold' : v >= 28 ? 'bg-slate-700 text-slate-200' : 'bg-rose-950 text-rose-300'
+    },
+  },
+  {
     // 260523 family: AD-FRESH / AD-CLUSTER / WYC / PREBREAK / Pullback / Swing.
     // Matches the chips emitted by collectSignals() in ScannerDataGrid so the
     // ULTRA tab's Signals column and Superchart show the same event surface.
@@ -2660,6 +2677,8 @@ export default function SuperchartPanel({
       'ACC_STEP',
       // 🅡 RITA (2026-10-25): the user's three Pine indicators, space-separated codes (backend/rita.py)
       'RITA',
+      // 🔺P(HL) (2026-11-04): candidate higher low → % chance of a confirmed HL / HL then HH (backend/phl.py), context only
+      'P_HL','P_HL_HH',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
       'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -2978,6 +2997,7 @@ export default function SuperchartPanel({
       b.pinned ? 1 : 0,
       b.acc_step ?? '',
       (b.rita ?? []).join(' '),
+      b.phl ?? '', b.phl_hh ?? '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
