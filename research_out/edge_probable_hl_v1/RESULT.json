@@ -1,0 +1,154 @@
+{
+ "spec": "seal 0c128e5c87e71b40",
+ "fit": {
+  "base_P_HL": 0.3177693295571488,
+  "q1": 0.27950728871652253,
+  "q2": 0.3228171145656411
+ },
+ "tests": {
+  "H1_EDGE_AT_CANDIDATE_HL": {
+   "FIT_insample": {
+    "n": 87899,
+    "days": 1207,
+    "tickers": 3854,
+    "mean": -0.188,
+    "median": -1.289
+   },
+   "MINE_first_test": {
+    "n": 65940,
+    "days": 958,
+    "tickers": 2816,
+    "mean": 0.133,
+    "median": -1.122
+   },
+   "VERIFY": {
+    "n": 160616,
+    "days": 2159,
+    "tickers": 4458,
+    "mean": 0.044,
+    "median": -0.952
+   },
+   "STOP": true,
+   "verify_block_bound": -0.087,
+   "verify_day_bound": -0.068,
+   "verify_years_on_side": "6/9",
+   "verify_yearly": {
+    "2013": 0.02,
+    "2014": 0.24,
+    "2015": -0.1,
+    "2016": -0.02,
+    "2017": 0.05,
+    "2018": 0.12,
+    "2019": 0.03,
+    "2020": 0.35,
+    "2021": -0.5
+   },
+   "verdict": "NULL (STOP)"
+  },
+  "H2_EDGE_AT_PROBABLE_HL": {
+   "FIT_insample": {
+    "n": 53315,
+    "days": 1200,
+    "tickers": 3707,
+    "mean": 0.038,
+    "median": -1.146
+   },
+   "MINE_first_test": {
+    "n": 36082,
+    "days": 929,
+    "tickers": 2677,
+    "mean": 0.14,
+    "median": -1.182
+   },
+   "VERIFY": {
+    "n": 89807,
+    "days": 2132,
+    "tickers": 4207,
+    "mean": 0.066,
+    "median": -0.99
+   },
+   "STOP": true,
+   "verify_block_bound": -0.071,
+   "verify_day_bound": -0.068,
+   "verify_years_on_side": "7/9",
+   "verify_yearly": {
+    "2013": 0.03,
+    "2014": 0.12,
+    "2015": -0.09,
+    "2016": 0.18,
+    "2017": 0.09,
+    "2018": 0.27,
+    "2019": 0.09,
+    "2020": 0.22,
+    "2021": -0.51
+   },
+   "verdict": "NULL (STOP)"
+  },
+  "H3_EDGE_AT_IMPROBABLE_HL": {
+   "FIT_insample": {
+    "n": 11953,
+    "days": 1137,
+    "tickers": 2864,
+    "mean": -0.373,
+    "median": -1.434
+   },
+   "MINE_first_test": {
+    "n": 8442,
+    "days": 811,
+    "tickers": 2137,
+    "mean": 0.515,
+    "median": -0.819
+   },
+   "VERIFY": {
+    "n": 20776,
+    "days": 2014,
+    "tickers": 3381,
+    "mean": 0.021,
+    "median": -1.061
+   },
+   "STOP": true,
+   "verify_block_bound": 0.394,
+   "verify_day_bound": 0.299,
+   "verify_years_on_side": "4/9",
+   "verify_yearly": {
+    "2013": 0.17,
+    "2014": 0.42,
+    "2015": -0.06,
+    "2016": -0.69,
+    "2017": 0.02,
+    "2018": -0.28,
+    "2019": 0.24,
+    "2020": 0.69,
+    "2021": -0.46
+   },
+   "verdict": "NULL (STOP)"
+  }
+ },
+ "descriptive": {
+  "calibration_VERIFY_low": {
+   "n": 246026,
+   "became_HL": 23.3,
+   "HL_then_HH": 13.4,
+   "A2_all_bars": 0.106
+  },
+  "calibration_VERIFY_mid": {
+   "n": 404710,
+   "became_HL": 31.3,
+   "HL_then_HH": 19.8,
+   "A2_all_bars": 0.003
+  },
+  "calibration_VERIFY_high": {
+   "n": 246306,
+   "became_HL": 45.7,
+   "HL_then_HH": 29.6,
+   "A2_all_bars": 0.09
+  },
+  "edge_not_candidate_VERIFY": {
+   "n": 1050777,
+   "days": 2192,
+   "tickers": 4933,
+   "mean": 0.002,
+   "median": -1.057
+  }
+ }
+}
