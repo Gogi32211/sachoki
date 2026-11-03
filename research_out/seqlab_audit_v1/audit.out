@@ -1,0 +1,76 @@
+[    0s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   10s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   20s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   30s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   40s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   50s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   60s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   70s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   80s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[   90s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  100s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  110s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  120s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  130s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  140s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  150s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  160s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  170s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  180s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  190s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  200s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  210s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  220s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  230s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  240s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  250s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  260s] db locked, retry IO Error: Could not set lock on file "/Volumes/QUANT_RESEARC
+[  271s] color 3 fwd_1d elig 27 top A 0.8 → B 0.67 p95 -0.77 | bot -8.4 → -12.52 p5 -7.98 | IC 0.932 0.81
+[  271s] color 3 fwd_3d elig 27 top A 1.75 → B 1.56 p95 -0.08 | bot -4.99 → -6.78 p5 -4.22 | IC 0.925 0.531
+[  271s] color 3 fwd_5d elig 27 top A 2.04 → B 2.41 p95 0.96 | bot -4.14 → -4.98 p5 -2.7 | IC 0.865 0.634
+[  271s] color 3 fwd_10d elig 27 top A 2.89 → B 6.96 p95 4.04 | bot -2.83 → -2.52 p5 -1.11 | IC 0.806 0.639
+[  272s] color 4 fwd_1d elig 81 top A 1.86 → B 0.09 p95 -1.46 | bot -11.47 → -14.69 p5 -9.15 | IC 0.92 0.572
+[  272s] color 4 fwd_3d elig 81 top A 3.09 → B 2.74 p95 -0.05 | bot -8.52 → -10.34 p5 -5.35 | IC 0.88 0.546
+[  272s] color 4 fwd_5d elig 81 top A 4.04 → B 5.0 p95 1.35 | bot -6.84 → -6.94 p5 -3.28 | IC 0.819 0.486
+[  272s] color 4 fwd_10d elig 81 top A 7.56 → B 13.25 p95 5.15 | bot -4.14 → -0.83 p5 -1.44 | IC 0.773 0.433
+[  272s] color 5 fwd_1d elig 230 top A 3.45 → B -1.85 p95 -1.54 | bot -15.54 → -16.66 p5 -9.91 | IC 0.83 0.442
+[  272s] color 5 fwd_3d elig 230 top A 6.7 → B 5.07 p95 -0.22 | bot -11.1 → -9.99 p5 -5.83 | IC 0.783 0.345
+[  272s] color 5 fwd_5d elig 230 top A 7.61 → B 6.78 p95 1.32 | bot -10.56 → -7.28 p5 -4.02 | IC 0.734 0.237
+[  272s] color 5 fwd_10d elig 230 top A 11.42 → B 13.34 p95 4.97 | bot -7.69 → -1.36 p5 -1.77 | IC 0.668 0.249
+[  273s] signal 3 fwd_1d elig 2035 top A 10.08 → B 1.55 p95 1.91 | bot -11.15 → -6.86 p5 -0.58 | IC 0.274 0.111
+[  273s] signal 3 fwd_3d elig 2035 top A 11.29 → B 0.15 p95 1.1 | bot -9.95 → -3.28 p5 -1.12 | IC 0.196 0.073
+[  273s] signal 3 fwd_5d elig 2035 top A 10.66 → B 1.79 p95 1.18 | bot -9.64 → -2.09 p5 -0.82 | IC 0.249 0.093
+[  273s] signal 3 fwd_10d elig 2025 top A 9.32 → B 1.27 p95 1.55 | bot -8.64 → -0.35 p5 -0.88 | IC 0.233 0.084
+[  274s] signal 4 fwd_1d elig 1515 top A 13.8 → B 1.58 p95 2.86 | bot -14.37 → -2.15 p5 0.11 | IC 0.027 0.03
+[  274s] signal 4 fwd_3d elig 1515 top A 15.12 → B -0.12 p95 2.01 | bot -12.02 → 0.16 p5 -0.86 | IC 0.052 0.008
+[  274s] signal 4 fwd_5d elig 1515 top A 13.34 → B -0.44 p95 1.53 | bot -11.53 → -0.79 p5 -1.07 | IC 0.116 0.047
+[  274s] signal 4 fwd_10d elig 1431 top A 12.87 → B 4.27 p95 1.53 | bot -12.35 → -1.59 p5 -1.78 | IC 0.235 0.048
+[  275s] signal 5 fwd_1d elig 32 top A 8.56 → B 2.76 p95 2.92 | bot -6.22 → -1.72 p5 -2.82 | IC 0.387 0.361
+[  275s] signal 5 fwd_3d elig 32 top A 6.39 → B 2.23 p95 3.48 | bot -6.81 → -0.1 p5 -2.24 | IC 0.229 0.17
+[  276s] signal 5 fwd_5d elig 32 top A 8.23 → B 3.28 p95 3.62 | bot -7.51 → 0.57 p5 -2.4 | IC 0.11 -0.264
+[  276s] signal 5 fwd_10d elig 29 top A 7.24 → B 4.16 p95 6.01 | bot -7.33 → 2.01 p5 -0.77 | IC -0.224 -0.326
+[  276s] lsig 3 fwd_1d elig 379 top A 5.06 → B -0.02 p95 1.16 | bot -11.7 → -9.02 p5 -3.65 | IC 0.616 0.243
+[  276s] lsig 3 fwd_3d elig 379 top A 5.38 → B 3.19 p95 1.13 | bot -8.35 → -5.7 p5 -2.8 | IC 0.563 0.245
+[  276s] lsig 3 fwd_5d elig 379 top A 5.11 → B 2.8 p95 1.02 | bot -7.54 → -1.88 p5 -2.15 | IC 0.514 0.268
+[  276s] lsig 3 fwd_10d elig 379 top A 4.87 → B 2.45 p95 1.55 | bot -8.96 → -3.36 p5 -1.61 | IC 0.409 0.244
+[  277s] lsig 4 fwd_1d elig 1222 top A 7.81 → B 3.14 p95 1.77 | bot -8.7 → -3.58 p5 -0.51 | IC 0.206 0.071
+[  277s] lsig 4 fwd_3d elig 1222 top A 7.65 → B 0.29 p95 1.13 | bot -8.06 → -2.92 p5 -1.16 | IC 0.29 0.146
+[  277s] lsig 4 fwd_5d elig 1222 top A 7.15 → B 0.97 p95 0.87 | bot -8.14 → -1.59 p5 -1.11 | IC 0.316 0.135
+[  277s] lsig 4 fwd_10d elig 1222 top A 6.61 → B 1.27 p95 0.9 | bot -7.22 → -2.64 p5 -1.3 | IC 0.274 0.187
+[  278s] lsig 5 fwd_1d elig 2574 top A 9.55 → B 0.9 p95 2.14 | bot -8.84 → 0.21 p5 0.34 | IC 0.057 0.049
+[  278s] lsig 5 fwd_3d elig 2574 top A 9.95 → B 1.56 p95 1.33 | bot -8.53 → -0.27 p5 -0.59 | IC 0.138 0.087
+[  278s] lsig 5 fwd_5d elig 2574 top A 10.09 → B 0.29 p95 1.17 | bot -8.79 → -0.39 p5 -0.54 | IC 0.177 0.094
+[  278s] lsig 5 fwd_10d elig 2546 top A 8.83 → B -0.15 p95 1.19 | bot -8.68 → -2.18 p5 -0.75 | IC 0.147 0.105
+[  279s] vol 3 fwd_1d elig 110 top A 2.92 → B 0.77 p95 1.92 | bot -5.42 → -2.0 p5 -1.14 | IC 0.39 0.219
+[  279s] vol 3 fwd_3d elig 110 top A 2.46 → B 1.02 p95 1.35 | bot -4.11 → -4.58 p5 -1.68 | IC 0.573 0.434
+[  279s] vol 3 fwd_5d elig 110 top A 3.48 → B 0.09 p95 1.1 | bot -4.41 → -4.63 p5 -2.1 | IC 0.494 0.415
+[  279s] vol 3 fwd_10d elig 110 top A 3.44 → B 0.36 p95 1.38 | bot -4.05 → -5.21 p5 -2.22 | IC 0.561 0.265
+[  279s] vol 4 fwd_1d elig 404 top A 6.06 → B 2.75 p95 2.4 | bot -8.65 → -1.25 p5 -1.23 | IC 0.3 0.073
+[  279s] vol 4 fwd_3d elig 404 top A 6.32 → B -0.4 p95 1.77 | bot -7.29 → -5.57 p5 -1.93 | IC 0.34 0.187
+[  279s] vol 4 fwd_5d elig 404 top A 6.97 → B -1.38 p95 1.5 | bot -7.29 → -6.64 p5 -2.26 | IC 0.349 0.186
+[  279s] vol 4 fwd_10d elig 404 top A 5.97 → B 0.82 p95 1.9 | bot -6.96 → -9.34 p5 -2.34 | IC 0.401 0.265
+[  280s] vol 5 fwd_1d elig 954 top A 9.25 → B 2.99 p95 2.55 | bot -8.94 → -1.64 p5 -0.19 | IC 0.211 0.123
+[  280s] vol 5 fwd_3d elig 954 top A 7.28 → B 1.37 p95 1.78 | bot -7.62 → -2.29 p5 -0.96 | IC 0.179 0.096
+[  280s] vol 5 fwd_5d elig 954 top A 8.71 → B -0.88 p95 1.7 | bot -8.38 → -3.07 p5 -0.9 | IC 0.254 0.14
+[  280s] vol 5 fwd_10d elig 942 top A 8.72 → B 2.42 p95 2.21 | bot -8.0 → -4.74 p5 -0.86 | IC 0.361 0.194
+[  300s] done

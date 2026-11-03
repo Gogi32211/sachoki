@@ -4488,6 +4488,17 @@ function SeqLabTab({ tf = '1d' } = {}) {
         </div>
       )}
 
+      {/* swing→pivot outcome exists ONLY on pivot bars: outside swing mode the sequence = codes of consecutive pivots,
+          b0 is a pivot (known 3 / 5 bars later) and win% = the share of pivot LOWS (lows win 95 %, highs 1.4 %) */}
+      {data?.params && String(data.params.horizon || '').startsWith('fwd_swing') && data.params.mode !== 'swing' && (
+        <div className="text-xs rounded-lg px-3 py-2 border border-amber-500/50 bg-amber-950/40 text-amber-200 leading-relaxed">
+          ⚠️ <b>Lookahead:</b> swing→pivot horizon-ს შედეგი მხოლოდ pivot ბარებზე აქვს. ამიტომ აქ „N-bar sequence“ = ზედიზედ N <b>pivot</b>-ის კოდი,
+          ბოლო ბარი (b0) pivot-ია, რაც მხოლოდ 3/5 ბარის მერე ხდება ცნობილი, და win% = რა წილი იყო pivot <b>low</b> (low-ზე 95 %, high-ზე 1.4 %).
+          შესვლის სიგნალად არ გამოდგება — გამოიყენე +5d / +10d (ან swing რეჟიმი Confirm-ით).
+          შემოწმება 2026-11-03: lsig ტოპ-15 87 % → დადასტურების მერე 10 დღეში win 49.5 % (ბაზა 48.1 %).
+        </div>
+      )}
+
       {/* results */}
       {data?.rows && (
         <div className="overflow-x-auto">
