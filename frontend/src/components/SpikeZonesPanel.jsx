@@ -69,7 +69,7 @@ export default function SpikeZonesPanel() {
   const selZones = (data?.rows || []).filter(r => r.ticker === selected).sort((a, b) => a.zone_rank - b.zone_rank)
 
   return (
-    <div className="flex h-full overflow-hidden">
+    <div className="flex h-[calc(100vh-118px)] min-h-[500px] overflow-hidden">   {/* own height: the list and the chart scroll separately, the chart stays in view */}
       <div className="w-[420px] shrink-0 border-r border-white/10 flex flex-col">
         <div className="p-3 border-b border-white/10 space-y-2">
           <div className="flex items-center gap-2">
