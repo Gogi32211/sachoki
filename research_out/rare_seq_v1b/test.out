@@ -1,0 +1,6 @@
+[   36s] frame 32689523 eligible 14331216
+[   38s] keys joined 21419344 of 23.2M
+[   46s] F1 pool 31856 basket 232 | MINE win 73.07 → VERIFY win 50.86 base 49.63 placebo p95 51.26 | VERIFY A2 0.067 median R2 0.26 → NULL (STOP: first test)
+[   53s] F2 pool 31625 basket 355 | MINE win 73.47 → VERIFY win 50.23 base 49.63 placebo p95 50.16 | VERIFY A2 0.107 median R2 0.06 → NULL (STOP: first test)
+[   62s] F3 pool 13428 basket 163 | MINE win 73.5 → VERIFY win 49.85 base 49.63 placebo p95 51.17 | VERIFY A2 -0.125 median R2 -0.01 → NULL (STOP: first test)
+[   62s] done
