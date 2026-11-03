@@ -352,6 +352,20 @@
   }
  },
  {
+  "dir": "edge_dist_v1",
+  "name": "EDGE_DIST_V1",
+  "sealed": "2026-11-03",
+  "seal": "ab63638fa84faa25",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 2,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "SUPPORTED",
+   "tests.H2.": "SUPPORTED"
+  }
+ },
+ {
   "dir": "edge_hist_v1",
   "name": "EDGE_HIST_V1",
   "sealed": "2026-10-26",
@@ -1715,6 +1729,34 @@
   "verdicts": {}
  },
  {
+  "dir": "seq_v4u_v1",
+  "name": "SEQ_V4U_V1",
+  "sealed": "2026-11-02",
+  "seal": "7ee0621dfdddbb18",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "selected.UP.": "FORWARD_CANDIDATE",
+   "selected.DN.": "FORWARD_CANDIDATE"
+  }
+ },
+ {
+  "dir": "seq_v4u_v2",
+  "name": "SEQ_V4U_V2",
+  "sealed": "2026-11-03",
+  "seal": "382b5123a7d2a72a",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "selected.UP.": "FORWARD_CANDIDATE",
+   "selected.DN.": "FORWARD_CANDIDATE"
+  }
+ },
+ {
   "dir": "shakeout_ignition_fwd_v1",
   "name": "SHAKEOUT_IGNITION_FWD_V1",
   "sealed": "2026-10-22",
@@ -2192,6 +2234,21 @@
    "items.H4_hurst_veto.": "V2-WEAK",
    "items.H5_lead_in_lag.": "V2-WEAK",
    "items.H6_pullback_price.": "V2-WEAK"
+  }
+ },
+ {
+  "dir": "v4u_v1",
+  "name": "V4U_V1",
+  "sealed": "2026-11-02",
+  "seal": "7c12de50b50f882c",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NO_WORSE",
+   "tests.H2.": "NO_WORSE",
+   "tests.H3.": "NO_WORSE"
   }
  },
  {
