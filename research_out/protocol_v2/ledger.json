@@ -1005,6 +1005,20 @@
   }
  },
  {
+  "dir": "ls_veto_v1",
+  "name": "LS_VETO_V1",
+  "sealed": "2026-11-03",
+  "seal": "1a7064976760f12e",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "FORWARD_CANDIDATE",
+   "tests.H2.": "FORWARD_CANDIDATE"
+  }
+ },
+ {
   "dir": "lsg_fwd_v1",
   "name": "LSG_FWD_V1",
   "sealed": "2026-10-23",
