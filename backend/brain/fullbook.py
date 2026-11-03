@@ -39,7 +39,7 @@ CANDS = os.path.join(REPORTS, "full_candidates.json")
 DECS = os.path.join(REPORTS, "full_decisions_today.json")
 FULL_START = "2026-10-26"               # first FULL decision day — both books are compared from here
 SIZE_MIN, SIZE_MAX = 0.5, 1.5
-MAX_SLOTS = 10                         # open + pending (the portfolio layer's 8-10 slot finding)
+MAX_SLOTS = 10                         # open + pending — only when policy is not book_equal (see _apply)
 MAX_CANDS = 20                         # dossiers built per day (allocated first, then by the rule book's rank)
 
 
@@ -159,7 +159,11 @@ def _apply(dry: bool = False) -> dict:
         fills = pending.check_fills(apply=not dry)
         held = {p["ticker"] for p in journal.open_positions()}
         queued = {o["ticker"] for o in pending.list_pending()}
-        slots = MAX_SLOTS - len(held) - len(queued)
+        # 2026-11-03 (user yes: "FULL-s mieci STRICT-is slotebis wesi"): the same book_equal rule as STRICT — at most
+        # policy.MAX_ORDERS live orders; the 10 slots bind when an order FILLS (pending.check_fills). The old cap counted
+        # open + pending against 10, so 2 open + 8 orders blocked every take while STRICT kept queueing.
+        from . import policy
+        slots = (policy.MAX_ORDERS - len(queued)) if policy.book_equal() else (MAX_SLOTS - len(held) - len(queued))
         for d in decs:
             tk = str(d.get("ticker", "")).upper(); act = d.get("action")
             c = cands.get(tk)
@@ -173,7 +177,7 @@ def _apply(dry: bool = False) -> dict:
             elif tk in held or tk in queued:
                 skipped.append({"ticker": tk, "why": "already open / pending"}); entry["result"] = "already open/pending"
             elif slots <= 0:
-                skipped.append({"ticker": tk, "why": f"no slot (max {MAX_SLOTS})"}); entry["result"] = "no slot"
+                skipped.append({"ticker": tk, "why": f"no order room (max {policy.MAX_ORDERS} live orders)" if policy.book_equal() else f"no slot (max {MAX_SLOTS})"}); entry["result"] = "no slot"
             elif not c.get("pullback"):
                 skipped.append({"ticker": tk, "why": "no pullback anchor"}); entry["result"] = "no anchor"
             else:

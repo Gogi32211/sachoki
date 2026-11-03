@@ -72,3 +72,8 @@ the user's explicit yes — put the question in the notes and skip to the next i
   whenever candidates ran after the paper loop (11-02 log: only SMTC marked, STRICT allocated 3). Fix: candidates()
   takes the allocation from today's day_trace.json (stage ordered/allocated) when built today on the same as_of.
   Re-run: MGNI/AAMI true, the rest false. Past full_log rows were not rewritten.
+- [x] 2026-11-03 — **FULL uses STRICT's slot rule** (user yes 11-03: "FULL-s mieci STRICT-is slotebis wesi"). Evidence: FULL
+  counted open + pending against 10 (2 open + 8 orders) and rejected all 5 takes "no slot", while STRICT (book_equal)
+  allows 20 live orders and binds the 10 slots at the fill (pending.check_fills, shared by both books). Fix: fullbook._apply
+  caps live orders at policy.MAX_ORDERS under book_equal. Re-apply: MGNI/AAMI/PBI/NTNX/SCSC placed (13 FULL orders);
+  dry re-run places nothing twice. The first apply's 20 "no slot" log rows were removed (kept the later entry per ticker).
