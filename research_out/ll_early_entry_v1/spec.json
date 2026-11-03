@@ -1,0 +1,44 @@
+{
+ "name": "LL_EARLY_ENTRY_V1",
+ "sealed": "2026-11-03",
+ "protocol": "Protocol v2.1 (Book21 stitched 2003-26 frame, trail_v2, entry next open; A2 = R2 minus the date x price band x ATR-quintile opportunity set); SPEC.md",
+ "origin": "user 2026-11-03 after HL_EARLY_ENTRY_V1 (0/3) and LL_TO_HL (descriptive, Studio DB 2021-26): LLs that end in heavy red capitulation bars (Z1G/Z2G with L46/L5) are followed by a HL more often (+8-10 pp out of sample) while quiet Z7·L2/L4 slides almost never are. User: 'enter the LL that is usually followed by a HL, without confirmation, like the HL test'. Mirror design of HL_EARLY_ENTRY_V1.",
+ "question": "Does buying at a real-time candidate LOWER low that ends in heavy capitulation bars (no pivot knowledge) pay (A2, side +)?",
+ "data": "tokens TZ and L per bar parsed from research_out/rare_seq_v1b/data F1 keys (outcome-free); Williams 3-3 pivot lows computed on the Book21 frame's high/low per series with the production rule (classify_swings) and used ONLY once confirmed (pivot bar p is known at p+3)",
+ "definitions": {
+  "PATTERN at t": "at least 2 of bars t-2, t-1, t are Z1G or Z2G with L46 or L5 (F1 key tokens ^Z[12]GL(46|5)$) AND bar t is not a Z7 bar",
+  "CANDIDATE_LL at t": "low[t] <= min(low[t-3], low[t-2], low[t-1]) AND low[t] <= the low of the most recent pivot low p with p + 3 <= t (same series)"
+ },
+ "tests": {
+  "H1_PATTERN_AT_CANDIDATE_LL": "events = bars with PATTERN and CANDIDATE_LL; trade Book21 row t; mean A2, side +",
+  "H2_PATTERN_ANYWHERE": "events = bars with PATTERN (no context); mean A2, side +",
+  "H3_PATTERN_OVER_CANDIDATE_LL": "per H1 event: A2 minus the mean A2 of all CANDIDATE_LL bars WITHOUT the pattern in the same calendar month x price band (cells >= 20); mean, side +",
+  "k": 3,
+  "alpha": "0.05/3 one-sided"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT_descriptive": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "60-bar horizon inside the window"
+ },
+ "first_test": "STOP an arm if its MINE mean < +0.25 pp (still reported descriptively)",
+ "bar": "verdict_v2 side +: SUPPORTED = pooled MINE+VERIFY mean >= +0.5 pp AND block bound (mean block 20 d) > 0 at alpha AND >= 12/18 years positive AND max year share <= 0.25 AND >= 200 days AND >= 100 tickers AND MINE > 0 AND VERIFY > 0; WEAK = mean >= +0.3 and day-cluster bound > 0; else NULL",
+ "descriptive": [
+  "realised structure of H1 events: share that became a pivot low, an LL, and an LL whose NEXT pivot low is a HL",
+  "CANDIDATE_LL bars alone (A2)",
+  "price bands",
+  "median / win beside the mean",
+  "HOLDOUT 2022-26 (the pattern was seen on 2021-26 data)"
+ ],
+ "seed": 20261124
+}
