@@ -752,6 +752,36 @@ def spike_zones_ticker(ticker: str, lookback: int = 180, vol_x: float = 3.0, min
         return {"ticker": ticker.upper(), "zones": [], "error": str(e)}
 
 
+@app.get("/api/spike-zones/retest")
+def spike_retest_scan(vol_x: float = 3.0, within: int = 10, recent: int = 5, zone: str = "range"):
+    """↩️ Spike-bar retest — spike, price leaves above the spike candle, comes back into it and closes above (watchlist)."""
+    from ai_journal.spike_zones import retest_scan
+    from ai_journal.db import get_journal_conn
+    try:
+        res = retest_scan(vol_x=vol_x, within=within, recent=recent, zone=zone)
+        try:
+            with get_journal_conn() as j:
+                meta = {r[0]: (r[1], r[2]) for r in j.execute("SELECT ticker,name,sector FROM ticker_meta").fetchall()}
+            for r in res["rows"]:
+                r["name"], r["sector"] = meta.get(r["ticker"], ("", ""))
+        except Exception:
+            pass
+        return res
+    except Exception as e:
+        log.warning("spike-retest scan failed: %s", e)
+        return {"as_of": None, "rows": [], "error": str(e)}
+
+
+@app.get("/api/spike-zones/retest/{ticker}")
+def spike_retest_ticker(ticker: str, vol_x: float = 3.0, within: int = 10, recent: int = 250, zone: str = "range"):
+    from ai_journal.spike_zones import retest_for_ticker
+    try:
+        return retest_for_ticker(ticker, vol_x=vol_x, within=within, recent=recent, zone=zone)
+    except Exception as e:
+        log.warning("spike-retest zones failed for %s: %s", ticker, e)
+        return {"ticker": ticker.upper(), "zones": [], "error": str(e)}
+
+
 @app.get("/api/hv-zones/history/{ticker}")
 def hv_zones_history(ticker: str, vol_min: float = 5.0,
                      from_date: str | None = None, limit: int = 500):

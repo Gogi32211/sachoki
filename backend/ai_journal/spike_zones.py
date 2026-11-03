@@ -174,7 +174,9 @@ def scan(lookback: int = LOOKBACK, vol_x: float = VOL_X, min_eps: int = MIN_EPS,
            "params": {"lookback": lookback, "vol_x": vol_x, "min_eps": min_eps, "min_span": min_span, "merge_gap": MERGE_GAP},
            "count": len(rows), "n_tickers": len({r["ticker"] for r in rows}), "rows": rows,
            "secs": round(time.time() - t0, 1)}
-    _CACHE.clear(); _CACHE[key] = (time.time(), res)
+    if len(_CACHE) > 8:
+        _CACHE.clear()
+    _CACHE[key] = (time.time(), res)
     return res
 
 
@@ -188,3 +190,105 @@ def zones_for_ticker(ticker: str, lookback: int = LOOKBACK, vol_x: float = VOL_X
     zones = [{**r, "trigger_date": r["last_spike"], "kind": f"{r['n_episodes']}×spike",
               "trigger_vol_mult": r["max_vol_mult"]} for r in rows]
     return {"ticker": ticker.upper(), "zones": zones}
+
+
+# ── ↩️ Spike-bar RETEST: spike → price leaves ABOVE the spike candle → comes back into it within `within` bars and
+#    CLOSES above it again (user, 2026-11-03: "spike, then soon a retest of the spike bar and a close above its zone").
+#    Watchlist / display only — untested against returns.
+RT_WITHIN = 10      # retest must happen ≤ this many bars after the spike episode
+RT_RECENT = 5       # show events whose retest bar is among the last N bars
+RT_GAP = 2          # spikes ≤ 2 bars apart = one episode; the episode's biggest-volume bar is the spike candle
+
+
+def _retest_frame(df: pd.DataFrame, vol_x: float, within: int, recent: int, zone: str) -> list[dict]:
+    rows = []
+    for tk, g in df.groupby("ticker", sort=False):
+        n = len(g)
+        if n < 25:
+            continue
+        av = g.avg_vol_20d.to_numpy(float); vol = g.volume.to_numpy(float)
+        o = g.open.to_numpy(float); h = g.high.to_numpy(float); lo = g.low.to_numpy(float); c = g.close.to_numpy(float)
+        sp = np.flatnonzero((av > 0) & (vol >= vol_x * av) & (h > lo))
+        if not len(sp):
+            continue
+        d = g.date.astype(str).to_numpy(); atr = g.atr_14.to_numpy(float)
+        eps = []
+        for i in sp:
+            if eps and i - eps[-1][-1] <= RT_GAP:
+                eps[-1].append(int(i))
+            else:
+                eps.append([int(i)])
+        jump = o[1:] / np.where(c[:-1] > 0, c[:-1], np.nan)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            seam = bool(np.nanmax(np.abs(np.log(jump))) >= np.log(3)) if len(jump) else False
+        for ep in eps:
+            s = max(ep, key=lambda i: vol[i] / av[i])
+            top, bot = (h[s], lo[s]) if zone == "range" else (max(o[s], c[s]), min(o[s], c[s]))
+            if top <= bot:
+                continue
+            left = False; hit = None; peak = top
+            for r in range(s + 1, min(n, ep[-1] + 1 + within)):
+                if left and r > ep[-1] and lo[r] <= top and c[r] > top:
+                    hit = r; break
+                if c[r] < bot:                       # zone broken before any retest → no event
+                    break
+                if c[r] > top:
+                    left = True
+                peak = max(peak, h[r])
+            if hit is None or n - 1 - hit >= recent:
+                continue
+            last = c[-1]
+            rel = "above" if last > top else "below" if last < bot else "inside"
+            dist = (last / top - 1) * 100 if rel == "above" else (last / bot - 1) * 100 if rel == "below" else 0.0
+            a = float(atr[-1] or 0)
+            rows.append({
+                "ticker": tk, "spike_date": d[s], "spike_mult": round(float(vol[s] / av[s]), 1),
+                "spike_green": bool(c[s] >= o[s]), "spike_ret_pct": round((c[s] / c[s - 1] - 1) * 100, 1) if s and c[s - 1] > 0 else None,
+                "zone_low": round(float(bot), 4), "zone_high": round(float(top), 4), "zone_kind": zone,
+                "zone_width_pct": round((top / bot - 1) * 100, 1) if bot > 0 else None,
+                "run_above_pct": round((peak / top - 1) * 100, 1),            # how far it went above the candle before coming back
+                "retest_date": d[hit], "bars_to_retest": int(hit - s),
+                "retest_low": round(float(lo[hit]), 4), "retest_close": round(float(c[hit]), 4),
+                "retest_depth_pct": round(min((top - lo[hit]) / (top - bot), 9.99) * 100),   # 0 = touched the top, 100 = the bottom
+                "undercut": bool(lo[hit] < bot),                                     # wick went through the whole candle
+                "retest_vol_mult": round(float(vol[hit] / av[hit]), 2) if av[hit] > 0 else None,
+                "bars_since_retest": int(n - 1 - hit),
+                "close": round(float(last), 4), "rel": rel, "dist_pct": round(dist, 1),
+                "dollar_vol_m": round(float(av[-1] or 0) * last / 1e6, 2),
+                "atr_pct": round(a / last * 100, 2) if last > 0 else None, "seam": seam,
+            })
+    return rows
+
+
+def retest_scan(vol_x: float = VOL_X, within: int = RT_WITHIN, recent: int = RT_RECENT, zone: str = "range",
+                as_of: str | None = None) -> dict:
+    zone = "body" if zone == "body" else "range"
+    key = ("rt", vol_x, within, recent, zone, as_of)
+    hit = _CACHE.get(key)
+    if hit and time.time() - hit[0] < _TTL:
+        return hit[1]
+    t0 = time.time()
+    clause = f"AND date <= DATE '{as_of}'" if as_of else ""
+    with get_analytics_conn() as c:
+        df = c.execute(_bars_sql(clause, within + recent + RT_GAP + 25)).df()
+    rows = _retest_frame(df, vol_x, within, recent, zone)
+    rows.sort(key=lambda r: (r["bars_since_retest"], -r["spike_mult"]))
+    res = {"as_of": str(df.date.max())[:10] if len(df) else None,
+           "params": {"vol_x": vol_x, "within": within, "recent": recent, "zone": zone, "gap": RT_GAP},
+           "count": len(rows), "n_tickers": len({r["ticker"] for r in rows}), "rows": rows,
+           "secs": round(time.time() - t0, 1)}
+    _CACHE[key] = (time.time(), res)
+    return res
+
+
+def retest_for_ticker(ticker: str, vol_x: float = VOL_X, within: int = RT_WITHIN, recent: int = 250,
+                      zone: str = "range", as_of: str | None = None) -> dict:
+    """Chart overlay: every spike-bar retest of the last `recent` bars (newest first, max 3 drawn as zones)."""
+    zone = "body" if zone == "body" else "range"
+    clause = f"AND date <= DATE '{as_of}'" if as_of else ""
+    with get_analytics_conn() as c:
+        df = c.execute(_bars_sql(clause, within + recent + RT_GAP + 25, ticker.upper())).df()
+    rows = sorted(_retest_frame(df, vol_x, within, recent, zone), key=lambda r: r["bars_since_retest"])
+    zones = [{**r, "trigger_date": r["spike_date"], "spike_dates": [r["spike_date"], r["retest_date"]],
+              "kind": "spike→RT", "trigger_vol_mult": r["spike_mult"]} for r in rows[:MAX_ZONES]]
+    return {"ticker": ticker.upper(), "zones": zones, "events": rows}

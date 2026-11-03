@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import CodeCandleChart from './CodeCandleChart'
+import SpikeRetestView from './SpikeRetestView'
 import { zoneColor } from '../utils/zoneColors'
 
 // 🔁 Spike-Zones — repeated volume spikes inside ONE price band, spread over months (AXTI 2025: $2.2-2.6,
@@ -18,7 +19,23 @@ const SORTS = {
 const sel = 'px-1.5 py-0.5 text-[11px] rounded bg-md-surface-high border border-white/10 text-md-on-surface'
 const fmtPct = (v) => v == null ? '—' : `${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%`
 
+const MODES = { zones: '🔁 Spike-Zones', retest: '↩️ Spike-Retest' }
+
 export default function SpikeZonesPanel() {
+  const [mode, setMode] = useState(() => { try { return localStorage.getItem('spikezones.mode') || 'zones' } catch { return 'zones' } })
+  const pick = (m) => { setMode(m); try { localStorage.setItem('spikezones.mode', m) } catch {} }
+  const switcher = (
+    <div className="flex gap-1">
+      {Object.entries(MODES).map(([k, v]) => (
+        <button key={k} onClick={() => pick(k)}
+          className={`px-2 py-0.5 rounded text-sm font-bold border ${mode === k ? 'bg-violet-900/40 border-violet-500 text-white' : 'border-white/10 text-md-on-surface-var hover:text-white'}`}>{v}</button>
+      ))}
+    </div>
+  )
+  return mode === 'retest' ? <SpikeRetestView switcher={switcher} /> : <ZonesView switcher={switcher} />
+}
+
+function ZonesView({ switcher }) {
   const [params, setParams] = useState({ lookback: 180, vol_x: 3, min_eps: 3, min_span: 40 })
   const [data, setData] = useState(null)
   const [err, setErr] = useState(null)
@@ -72,11 +89,9 @@ export default function SpikeZonesPanel() {
     <div className="flex h-[calc(100vh-118px)] min-h-[500px] overflow-hidden">   {/* own height: the list and the chart scroll separately, the chart stays in view */}
       <div className="w-[420px] shrink-0 border-r border-white/10 flex flex-col">
         <div className="p-3 border-b border-white/10 space-y-2">
-          <div className="flex items-center gap-2">
-            <div className="text-base font-bold">🔁 Spike-Zones</div>
-            <div className="text-xs text-md-on-surface-var">
-              {loading ? 'scanning…' : data ? `as-of ${data.as_of} · ${tickers.length} tickers · ${rows.length} zones (of ${data.count})` : ''}
-            </div>
+          {switcher}
+          <div className="text-xs text-md-on-surface-var">
+            {loading ? 'scanning…' : data ? `as-of ${data.as_of} · ${tickers.length} tickers · ${rows.length} zones (of ${data.count})` : ''}
           </div>
           <div className="text-[10px] text-md-on-surface-var leading-snug">
             ერთ ფასის დიაპაზონში რამდენიმე თვის განმავლობაში განმეორებული მოცულობის სპაიკები.

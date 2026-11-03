@@ -161,7 +161,7 @@ export default function CodeCandleChart({
   zoneMarkers,           // [{date, rel}] — external markers to draw on bars (for HV-Zones panel)
   tradeMarkers,          // {signal_date, open_date, close_date, entry, exit} — focused journal trade
   tradeHistory,          // [{open_date, close_date, pnl}] — ALL journal trades on this ticker (B/S arrows)
-  zoneSource = 'hv',     // 'hv' (cyan) | 'gann' (amber) | 'spike' (🔁 Spike-Zones) — which zone overlay to draw
+  zoneSource = 'hv',     // 'hv' (cyan) | 'gann' (amber) | 'spike' (🔁 Spike-Zones) | 'spikert' (↩️ spike-bar retest) — which zone overlay to draw
   zoneQuery = '',        // query string appended to the zone fetch (Spike-Zones passes its scan parameters)
   sidePanelExtras = null,// optional JSX rendered in the fullscreen side panel
                          // (parent supplies its own settings/controls)
@@ -1539,11 +1539,13 @@ export default function CodeCandleChart({
     if (!showZones || !ticker || tf !== '1d') return
     let dead = false
     const isGann = zoneSource === 'gann'
-    const isSpike = zoneSource === 'spike'
-    const url = isSpike ? `/api/spike-zones/zones/${ticker}${zoneQuery}`
+    const isRt = zoneSource === 'spikert'
+    const isSpike = zoneSource === 'spike' || isRt
+    const url = isRt ? `/api/spike-zones/retest/${ticker}${zoneQuery}`
+      : isSpike ? `/api/spike-zones/zones/${ticker}${zoneQuery}`
       : isGann ? `/api/gann-zones/zones/${ticker}` : `/api/zone-retest/zones/${ticker}`
-    const labelTop = isSpike ? 'Spike-top' : isGann ? 'Gann-top' : 'HV-top'
-    const labelBot = isSpike ? 'Spike-bot' : isGann ? 'Gann-bot' : 'HV-bot'
+    const labelTop = isRt ? 'RT-top' : isSpike ? 'Spike-top' : isGann ? 'Gann-top' : 'HV-top'
+    const labelBot = isRt ? 'RT-bot' : isSpike ? 'Spike-bot' : isGann ? 'Gann-bot' : 'HV-bot'
     fetch(url).then(r => r.json()).then(d => {
       if (dead) return
       const zones = d?.zones || []
@@ -1708,11 +1710,11 @@ export default function CodeCandleChart({
               </span>
             )}
             {hvZones.length > 0 && (() => {
-              const gann = zoneSource === 'gann', spike = zoneSource === 'spike'
+              const gann = zoneSource === 'gann', rt = zoneSource === 'spikert', spike = zoneSource === 'spike' || rt
               const cls = gann ? 'text-amber-300 bg-amber-950/60 ring-amber-700/50'
                 : spike ? 'text-fuchsia-300 bg-fuchsia-950/60 ring-fuchsia-700/50' : 'text-cyan-300 bg-cyan-950/60 ring-cyan-700/50'
-              const icon = gann ? '📐' : spike ? '🔁' : '🎯'
-              const label = gann ? 'Gann-Zone' : spike ? 'Spike-Zone' : 'HV-Zone'
+              const icon = gann ? '📐' : rt ? '↩️' : spike ? '🔁' : '🎯'
+              const label = gann ? 'Gann-Zone' : rt ? 'Spike-Retest' : spike ? 'Spike-Zone' : 'HV-Zone'
               return <span className={`ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded ring-1 ${cls}`}
                     title={hvZones.map((z, i) => `Z${i+1}${z.kind?` (${z.kind})`:''}: $${z.zone_low}-$${z.zone_high} · trig ${z.trigger_date}${z.trigger_vol_mult?` (vol×${z.trigger_vol_mult})`:''}`).join('\n')}>
                 {icon} {label} × {hvZones.length}
