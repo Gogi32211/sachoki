@@ -165,7 +165,7 @@ export default function SpikeZonesPanel() {
               ))}
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <CodeCandleChart ticker={selected} tf="1d" initialLimit={params.lookback + 40}
+              <CodeCandleChart ticker={selected} tf="1d" initialLimit={2000}
                 height={520} zoneSource="spike" zoneQuery={qs} showBarSelector={false} />
             </div>
             <div className="text-[11px] text-md-on-surface-var leading-relaxed">
