@@ -28,6 +28,7 @@ BACKEND = os.path.dirname(HERE)
 ROOT = os.path.dirname(BACKEND)
 sys.path.insert(0, BACKEND)
 from brain.runlog import logged as _rl_logged  # noqa: E402
+from brain.runlog import last as _rl_last  # noqa: E402
 OUT = os.path.join(ROOT, "reports", "brain_daily")
 LOGS = os.path.expanduser("~/Library/Logs")
 DATA = os.path.join(ROOT, "data")
@@ -110,10 +111,10 @@ def _last_take(pl: list) -> dict:
     return take
 
 
-def _trace_today() -> dict:
-    """reports/brain_daily/day_trace.json when auto_take(apply) wrote it today, else {}."""
+def _trace_today(day: str | None = None) -> dict:
+    """reports/brain_daily/day_trace.json when auto_take(apply) wrote it on `day` (default today), else {}."""
     tr = _j(os.path.join(OUT, "day_trace.json"), {})
-    return tr if str(tr.get("built", ""))[:10] == dt.date.today().isoformat() and tr.get("funnel") else {}
+    return tr if str(tr.get("built", ""))[:10] == (day or dt.date.today().isoformat()) and tr.get("funnel") else {}
 
 
 def _take_from_trace(tr: dict) -> dict:
@@ -168,11 +169,22 @@ def health_rows(dmax: str) -> list:
             err = re.findall(r'\{"error":\s*"([^"]+)"', blk)
             add("Paper loop", "FAIL", f"{when}: {err[0] if err else 'error'}")
         elif "auto-take curl exit" in blk or not _last_take(pl):
-            # 2026-11-02: curl gave up at 260 s while the backend finished — an empty reply is not "OK, no candidates"
-            tr = _trace_today()
-            add("Paper loop", "WARN", f"{when}: auto-take reply empty/timed out"
-                + (f" — backend finished (day_trace {tr.get('built')}: allocated {tr['funnel'].get('allocated')}, "
-                   f"ordered {tr['funnel'].get('ordered')})" if tr else " — no day_trace from today either"))
+            # 2026-11-02: curl gave up at 260 s while the backend finished — an empty reply is not "OK, no candidates".
+            # 2026-11-03: judge the run by runs.jsonl (the backend's own START/END for that day), not by "today": the check
+            # used to say "no day_trace from today either" all the next morning although the 17:30 run had finished.
+            run = (_rl_last().get("paper_loop.auto_take") or {})
+            same_day = str(run.get("started", ""))[:10] == when[:10]
+            tr = _trace_today(when[:10])
+            fin = (f"{str(run.get('ended', ''))[11:16]}: {run.get('detail') or ''}"
+                   + (f" · day_trace allocated {tr['funnel'].get('allocated')}, ordered {tr['funnel'].get('ordered')}" if tr else ""))
+            if same_day and run.get("state") == "ok":
+                add("Paper loop", "OK", f"{when}: curl reply empty, but the backend finished the auto-take at {fin}")
+            elif same_day and run.get("state") == "running":
+                add("Paper loop", "WARN", f"{when}: auto-take still running in the backend (started {str(run.get('started'))[11:16]})")
+            elif same_day and run.get("state") in ("error", "abandoned"):
+                add("Paper loop", "FAIL", f"{when}: auto-take {run.get('state')} in the backend — {run.get('detail') or ''}")
+            else:
+                add("Paper loop", "WARN", f"{when}: auto-take reply empty/timed out — no backend END for that day in runs.jsonl")
         else:
             add("Paper loop", "OK", f"last run {when}")
     # brain learn
@@ -278,7 +290,8 @@ def main() -> None:
                        "pctile": t.get("pctile", a.get("pctile"))})
     # latest auto-take
     pl = _tail(os.path.join(LOGS, "sachoki_paperloop.log"), 60)
-    take = _last_take(pl) or _take_from_trace(_trace_today())
+    _st = [l for l in pl if "paper_loop start" in l]                # the trace of the LAST run's day, not of "today"
+    take = _last_take(pl) or _take_from_trace(_trace_today(_st[-1][1:11] if _st else None))
     dec = []
     for k, label in (("taken", "taken"), ("placed", "pullback order"), ("skipped", "skipped"), ("expired", "expired")):
         for x in take.get(k, []) or []:
