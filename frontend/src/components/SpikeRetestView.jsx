@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import CodeCandleChart from './CodeCandleChart'
 
 // ↩️ Spike-bar retest — a volume spike, price leaves ABOVE the spike candle, comes back into it within N bars and
-// CLOSES above it again (user, 2026-11-03). Watchlist only — not tested against returns.
+// CLOSES above it again (user, 2026-11-03). Watchlist only — SPIKE_RETEST_V1 (20 y) = 0/3 NULL.
 const REL = {
   above:  { color: '#38bdf8', shape: '↑', label: 'AB', text: 'today’s close is above the spike candle' },
   inside: { color: '#22c55e', shape: '●', label: 'IN', text: 'today’s close is back inside the spike candle' },
@@ -101,7 +101,7 @@ export default function SpikeRetestView({ switcher, tf = '1d' }) {
           </div>
           <div className="text-[10px] text-md-on-surface-var leading-snug">
             სპაიკი → ფასი სპაიკ-სანთლის ზემოთ გავიდა → დაბრუნდა სანთელში (retest) და ზემოთ დაიხურა.
-            სადამკვირვებლო სიაა, შემოსავალზე არ არის ტესტირებული.
+            სადამკვირვებლო სიაა, არა სიგნალი: 20 წლის ტესტი SPIKE_RETEST_V1 = 0/3 NULL (საშუალოდ ≈ ბაზარი, მედიანა −3 %).
           </div>
           <div className="flex flex-wrap gap-1.5 items-center text-[11px] text-md-on-surface-var">
             <label>spike ≥ <select className={sel} value={params.vol_x} onChange={setP('vol_x')}>
