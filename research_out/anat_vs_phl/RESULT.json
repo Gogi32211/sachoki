@@ -1,0 +1,138 @@
+{
+ "share_bars": {
+  "P(HL) chip (candidate HL)": 15.87,
+  "▽△ rev/shake": 23.61,
+  "HL💪": 2.2,
+  "LL💪": 1.29
+ },
+ "by_anatomy": {
+  "all bars": {
+   "n": 5663451,
+   "has_P_chip_%": 15.9,
+   "mean_P_HL": 31.2,
+   "P_HL>=40_%": 2.3,
+   "became_HL_%": 4.9
+  },
+  "▽△ rev": {
+   "n": 947637,
+   "has_P_chip_%": 14.1,
+   "mean_P_HL": 34.7,
+   "P_HL>=40_%": 4.0,
+   "became_HL_%": 5.9
+  },
+  "▽△ shake": {
+   "n": 389418,
+   "has_P_chip_%": 20.4,
+   "mean_P_HL": 26.0,
+   "P_HL>=40_%": 0.0,
+   "became_HL_%": 3.7
+  },
+  "▽△ cont": {
+   "n": 565988,
+   "has_P_chip_%": 9.7,
+   "mean_P_HL": 41.2,
+   "P_HL>=40_%": 5.1,
+   "became_HL_%": 5.2
+  },
+  "no ▽△": {
+   "n": 3760408,
+   "has_P_chip_%": 16.8,
+   "mean_P_HL": 30.3,
+   "P_HL>=40_%": 1.7,
+   "became_HL_%": 4.8
+  },
+  "HL💪 (+x%)": {
+   "n": 124488,
+   "has_P_chip_%": 22.3,
+   "mean_P_HL": 31.8,
+   "P_HL>=40_%": 4.2,
+   "became_HL_%": 7.8
+  },
+  "LL💪 (−x%)": {
+   "n": 72888,
+   "has_P_chip_%": 10.8,
+   "mean_P_HL": 32.7,
+   "P_HL>=40_%": 2.4,
+   "became_HL_%": 4.2
+  }
+ },
+ "P_HL_tercile_vs_anatomy": {
+  "<28": {
+   "n": 365141,
+   "▽△ rev/shake %": 25.7,
+   "HL💪 %": 3.2,
+   "became_HL %": 22.2
+  },
+  "28-39": {
+   "n": 401964,
+   "▽△ rev/shake %": 20.4,
+   "HL💪 %": 2.7,
+   "became_HL %": 33.4
+  },
+  ">=40": {
+   "n": 131766,
+   "▽△ rev/shake %": 28.6,
+   "HL💪 %": 4.0,
+   "became_HL %": 48.5
+  }
+ },
+ "spearman_P_HL_vs_anat_score_on_candidate_bars": 0.183,
+ "combos": {
+  "all bars": {
+   "n": 5663451,
+   "became_HL %": 4.9,
+   "Book n": 2877730,
+   "A2": 0.1,
+   "win %": 43.1
+  },
+  "P(HL)≥40 only (no ▽△)": {
+   "n": 94032,
+   "became_HL %": 47.3,
+   "Book n": 44703,
+   "A2": -0.08,
+   "win %": 40.8
+  },
+  "▽△ bottom only (no P chip)": {
+   "n": 1123479,
+   "became_HL %": 0.0,
+   "Book n": 886622,
+   "A2": 0.35,
+   "win %": 46.5
+  },
+  "▽△ bottom + P chip <40": {
+   "n": 175842,
+   "became_HL %": 29.1,
+   "Book n": 140979,
+   "A2": 0.32,
+   "win %": 46.4
+  },
+  "▽△ bottom + P(HL)≥40": {
+   "n": 37734,
+   "became_HL %": 51.5,
+   "Book n": 30694,
+   "A2": 0.29,
+   "win %": 46.1
+  },
+  "HL💪 + P(HL)≥40": {
+   "n": 5243,
+   "became_HL %": 53.4,
+   "Book n": 4505,
+   "A2": 0.44,
+   "win %": 47.2
+  },
+  "HL💪 without P chip": {
+   "n": 96717,
+   "became_HL %": 0.0,
+   "Book n": 81378,
+   "A2": 0.45,
+   "win %": 47.6
+  },
+  "LL💪 (any)": {
+   "n": 72888,
+   "became_HL %": 4.2,
+   "Book n": 62148,
+   "A2": 1.18,
+   "win %": 52.5
+  }
+ }
+}
