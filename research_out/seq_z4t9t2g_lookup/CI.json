@@ -1,0 +1,65 @@
+{
+ "mean_A2": 2.36,
+ "ci95_day_boot": [
+  -0.17,
+  5.16
+ ],
+ "share_from_top5_events": 0.8,
+ "mean_without_top5": 0.48,
+ "trimmed_mean_5pct": 1.28,
+ "placebo_random_201_from_Z4T9T2G": {
+  "p50": 0.16,
+  "p95": 2.24,
+  "share_ge_obs": 0.041
+ },
+ "filter_cells_n_ge_100": {
+  "cells": 47,
+  "beat_obs_mean_share": 0.043,
+  "best": [
+   {
+    "l2": "L46",
+    "l1": "L12",
+    "f2": "VX-PS-R2L",
+    "f1": "VX-PS-R2X",
+    "size": 227,
+    "mean": 2.71
+   },
+   {
+    "l2": "L46",
+    "l1": "L34",
+    "f2": "PB-R2L",
+    "f1": "PB-R2X",
+    "size": 269,
+    "mean": 2.71
+   },
+   {
+    "l2": "L5",
+    "l1": "L12",
+    "f2": "VR-PS-R2L",
+    "f1": "VR-PS-R2X",
+    "size": 123,
+    "mean": 2.35
+   },
+   {
+    "l2": "L46",
+    "l1": "L12",
+    "f2": "PS-R2D",
+    "f1": "PS-R2X",
+    "size": 100,
+    "mean": 2.3
+   },
+   {
+    "l2": "L46",
+    "l1": "L34",
+    "f2": "VR-PS-R2L",
+    "f1": "VR-PS-R2X",
+    "size": 246,
+    "mean": 2.18
+   }
+  ],
+  "your_cell_without_rsi": {
+   "size": 495.0,
+   "mean": 1.16
+  }
+ }
+}
