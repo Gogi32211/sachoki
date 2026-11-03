@@ -1,0 +1,689 @@
+{
+ "basket_cells": 82,
+ "overlap": {
+  "events_2004_21": 6919,
+  "share_near_any_capit_setup": 0.115,
+  "share_same_bar_any": 0.039,
+  "per_setup_same_bar": {
+   "Washout": 0.036,
+   "T1-CapBounce": 0.0,
+   "D+L1": 0.001,
+   "Spring": 0.002
+  },
+  "base_bearvol_share_near": 0.113
+ },
+ "rise": [
+  {
+   "label": "BASKET 2004-12",
+   "n": 4862,
+   "days": 479,
+   "win_book": 68.0,
+   "A2": 2.44,
+   "book_R2_mean": 8.42,
+   "book_R2_median": 8.15,
+   "+1d mean/med/win": [
+    0.31,
+    0.29,
+    55.5
+   ],
+   "+3d mean/med/win": [
+    1.47,
+    1.45,
+    64.0
+   ],
+   "+5d mean/med/win": [
+    2.04,
+    2.02,
+    65.4
+   ],
+   "+10d mean/med/win": [
+    2.7,
+    2.69,
+    66.1
+   ],
+   "+20d mean/med/win": [
+    3.51,
+    3.69,
+    65.6
+   ],
+   "+40d mean/med/win": [
+    6.26,
+    6.53,
+    70.2
+   ],
+   "+60d mean/med/win": [
+    8.65,
+    9.59,
+    72.8
+   ],
+   "MFE60 mean/med": [
+    21.7,
+    17.3
+   ],
+   "MAE60 mean/med": [
+    -12.1,
+    -6.8
+   ],
+   "bars_to_60d_peak med": 44.0,
+   "reach +10 %": 74.5,
+   "reach +20 %": 42.0,
+   "dip below -10 % first?": 37.4
+  },
+  {
+   "label": "BASKET not near capit setups 2004-12",
+   "n": 4428,
+   "days": 472,
+   "win_book": 68.4,
+   "A2": 2.3,
+   "book_R2_mean": 8.16,
+   "book_R2_median": 8.23,
+   "+1d mean/med/win": [
+    0.36,
+    0.32,
+    56.2
+   ],
+   "+3d mean/med/win": [
+    1.49,
+    1.49,
+    64.7
+   ],
+   "+5d mean/med/win": [
+    1.96,
+    1.99,
+    65.5
+   ],
+   "+10d mean/med/win": [
+    2.63,
+    2.66,
+    66.5
+   ],
+   "+20d mean/med/win": [
+    3.39,
+    3.63,
+    65.6
+   ],
+   "+40d mean/med/win": [
+    6.07,
+    6.51,
+    70.5
+   ],
+   "+60d mean/med/win": [
+    8.38,
+    9.64,
+    72.9
+   ],
+   "MFE60 mean/med": [
+    21.2,
+    17.0
+   ],
+   "MAE60 mean/med": [
+    -11.9,
+    -6.7
+   ],
+   "bars_to_60d_peak med": 44.0,
+   "reach +10 %": 74.4,
+   "reach +20 %": 41.3,
+   "dip below -10 % first?": 36.8
+  },
+  {
+   "label": "ALL Bear-vol bars (1/20 sample) 2004-12",
+   "n": 54888,
+   "days": 505,
+   "win_book": 41.7,
+   "A2": -0.04,
+   "book_R2_mean": -0.83,
+   "book_R2_median": -7.71,
+   "+1d mean/med/win": [
+    -0.01,
+    0.0,
+    49.7
+   ],
+   "+3d mean/med/win": [
+    0.02,
+    0.15,
+    51.3
+   ],
+   "+5d mean/med/win": [
+    0.06,
+    0.3,
+    52.2
+   ],
+   "+10d mean/med/win": [
+    -0.23,
+    0.4,
+    52.1
+   ],
+   "+20d mean/med/win": [
+    -0.6,
+    0.43,
+    51.4
+   ],
+   "+40d mean/med/win": [
+    -0.86,
+    0.8,
+    51.5
+   ],
+   "+60d mean/med/win": [
+    -1.14,
+    0.8,
+    51.0
+   ],
+   "MFE60 mean/med": [
+    18.4,
+    13.6
+   ],
+   "MAE60 mean/med": [
+    -19.6,
+    -13.9
+   ],
+   "bars_to_60d_peak med": 30.0,
+   "reach +10 %": 62.1,
+   "reach +20 %": 32.9,
+   "dip below -10 % first?": 60.6
+  },
+  {
+   "label": "BASKET 2013-21",
+   "n": 2035,
+   "days": 214,
+   "win_book": 58.3,
+   "A2": 0.53,
+   "book_R2_mean": 5.83,
+   "book_R2_median": 4.05,
+   "+1d mean/med/win": [
+    -0.02,
+    0.08,
+    51.1
+   ],
+   "+3d mean/med/win": [
+    0.72,
+    0.93,
+    59.2
+   ],
+   "+5d mean/med/win": [
+    0.7,
+    0.97,
+    59.1
+   ],
+   "+10d mean/med/win": [
+    1.64,
+    2.1,
+    61.4
+   ],
+   "+20d mean/med/win": [
+    3.48,
+    3.24,
+    62.2
+   ],
+   "+40d mean/med/win": [
+    7.66,
+    6.27,
+    67.4
+   ],
+   "+60d mean/med/win": [
+    10.57,
+    8.61,
+    71.4
+   ],
+   "MFE60 mean/med": [
+    23.3,
+    17.0
+   ],
+   "MAE60 mean/med": [
+    -12.5,
+    -8.7
+   ],
+   "bars_to_60d_peak med": 40.0,
+   "reach +10 %": 71.5,
+   "reach +20 %": 42.4,
+   "dip below -10 % first?": 44.9
+  },
+  {
+   "label": "BASKET not near capit setups 2013-21",
+   "n": 1676,
+   "days": 209,
+   "win_book": 59.2,
+   "A2": 0.34,
+   "book_R2_mean": 6.18,
+   "book_R2_median": 4.17,
+   "+1d mean/med/win": [
+    0.01,
+    0.12,
+    51.8
+   ],
+   "+3d mean/med/win": [
+    0.77,
+    0.88,
+    58.9
+   ],
+   "+5d mean/med/win": [
+    0.83,
+    0.99,
+    59.2
+   ],
+   "+10d mean/med/win": [
+    1.91,
+    2.11,
+    61.1
+   ],
+   "+20d mean/med/win": [
+    3.82,
+    3.54,
+    63.3
+   ],
+   "+40d mean/med/win": [
+    8.19,
+    6.45,
+    67.8
+   ],
+   "+60d mean/med/win": [
+    10.37,
+    8.01,
+    70.8
+   ],
+   "MFE60 mean/med": [
+    23.6,
+    17.1
+   ],
+   "MAE60 mean/med": [
+    -11.9,
+    -8.5
+   ],
+   "bars_to_60d_peak med": 39.0,
+   "reach +10 %": 71.5,
+   "reach +20 %": 42.6,
+   "dip below -10 % first?": 43.4
+  },
+  {
+   "label": "ALL Bear-vol bars (1/20 sample) 2013-21",
+   "n": 29174,
+   "days": 226,
+   "win_book": 55.0,
+   "A2": -0.03,
+   "book_R2_mean": 4.69,
+   "book_R2_median": 2.44,
+   "+1d mean/med/win": [
+    0.08,
+    0.12,
+    52.3
+   ],
+   "+3d mean/med/win": [
+    0.28,
+    0.47,
+    55.2
+   ],
+   "+5d mean/med/win": [
+    0.37,
+    0.59,
+    55.2
+   ],
+   "+10d mean/med/win": [
+    1.05,
+    1.39,
+    58.0
+   ],
+   "+20d mean/med/win": [
+    2.99,
+    2.83,
+    60.8
+   ],
+   "+40d mean/med/win": [
+    6.38,
+    5.18,
+    64.7
+   ],
+   "+60d mean/med/win": [
+    8.91,
+    6.81,
+    66.8
+   ],
+   "MFE60 mean/med": [
+    22.5,
+    15.6
+   ],
+   "MAE60 mean/med": [
+    -13.5,
+    -9.7
+   ],
+   "bars_to_60d_peak med": 39.0,
+   "reach +10 %": 67.4,
+   "reach +20 %": 39.1,
+   "dip below -10 % first?": 48.8
+  },
+  {
+   "label": "BASKET 2022-26",
+   "n": 1998,
+   "days": 214,
+   "win_book": 52.1,
+   "A2": 0.88,
+   "book_R2_mean": 4.15,
+   "book_R2_median": 1.34,
+   "+1d mean/med/win": [
+    -0.74,
+    -0.34,
+    43.7
+   ],
+   "+3d mean/med/win": [
+    -0.07,
+    0.15,
+    51.4
+   ],
+   "+5d mean/med/win": [
+    0.49,
+    0.71,
+    55.7
+   ],
+   "+10d mean/med/win": [
+    0.87,
+    1.08,
+    56.8
+   ],
+   "+20d mean/med/win": [
+    2.77,
+    2.68,
+    59.4
+   ],
+   "+40d mean/med/win": [
+    4.87,
+    4.0,
+    60.4
+   ],
+   "+60d mean/med/win": [
+    6.35,
+    4.78,
+    60.8
+   ],
+   "MFE60 mean/med": [
+    21.0,
+    16.1
+   ],
+   "MAE60 mean/med": [
+    -13.8,
+    -10.4
+   ],
+   "bars_to_60d_peak med": 34.0,
+   "reach +10 %": 67.8,
+   "reach +20 %": 39.1,
+   "dip below -10 % first?": 51.1
+  },
+  {
+   "label": "ALL Bear-vol bars (1/20 sample) 2022-26",
+   "n": 31019,
+   "days": 222,
+   "win_book": 42.7,
+   "A2": -0.08,
+   "book_R2_mean": 0.07,
+   "book_R2_median": -4.6,
+   "+1d mean/med/win": [
+    0.11,
+    0.08,
+    51.3
+   ],
+   "+3d mean/med/win": [
+    0.27,
+    0.27,
+    52.9
+   ],
+   "+5d mean/med/win": [
+    0.32,
+    0.42,
+    53.4
+   ],
+   "+10d mean/med/win": [
+    0.53,
+    0.78,
+    54.5
+   ],
+   "+20d mean/med/win": [
+    0.85,
+    0.48,
+    51.9
+   ],
+   "+40d mean/med/win": [
+    1.55,
+    0.69,
+    51.7
+   ],
+   "+60d mean/med/win": [
+    2.09,
+    1.13,
+    52.3
+   ],
+   "MFE60 mean/med": [
+    19.9,
+    13.8
+   ],
+   "MAE60 mean/med": [
+    -16.0,
+    -12.8
+   ],
+   "bars_to_60d_peak med": 30.0,
+   "reach +10 %": 62.1,
+   "reach +20 %": 34.2,
+   "dip below -10 % first?": 59.4
+  },
+  {
+   "label": "Washout on Bear-vol days 2004-21",
+   "n": 39251,
+   "days": 666,
+   "win_book": 44.8,
+   "A2": 0.67,
+   "book_R2_mean": 1.4,
+   "book_R2_median": -6.22,
+   "+1d mean/med/win": [
+    -0.06,
+    0.0,
+    49.6
+   ],
+   "+3d mean/med/win": [
+    0.37,
+    0.63,
+    54.8
+   ],
+   "+5d mean/med/win": [
+    0.66,
+    0.86,
+    55.4
+   ],
+   "+10d mean/med/win": [
+    0.18,
+    0.91,
+    53.8
+   ],
+   "+20d mean/med/win": [
+    0.44,
+    1.47,
+    54.9
+   ],
+   "+40d mean/med/win": [
+    1.78,
+    2.04,
+    54.6
+   ],
+   "+60d mean/med/win": [
+    5.65,
+    5.32,
+    61.1
+   ],
+   "MFE60 mean/med": [
+    23.0,
+    16.6
+   ],
+   "MAE60 mean/med": [
+    -19.3,
+    -13.9
+   ],
+   "bars_to_60d_peak med": 37.0,
+   "reach +10 %": 70.1,
+   "reach +20 %": 41.5,
+   "dip below -10 % first?": 60.7
+  },
+  {
+   "label": "T1-CapBounce on Bear-vol days 2004-21",
+   "n": 322,
+   "days": 149,
+   "win_book": 42.5,
+   "A2": -2.07,
+   "book_R2_mean": -1.08,
+   "book_R2_median": -5.34,
+   "+1d mean/med/win": [
+    -0.15,
+    -0.18,
+    45.7
+   ],
+   "+3d mean/med/win": [
+    -0.04,
+    0.17,
+    50.9
+   ],
+   "+5d mean/med/win": [
+    -0.71,
+    0.0,
+    49.7
+   ],
+   "+10d mean/med/win": [
+    -0.57,
+    0.24,
+    52.5
+   ],
+   "+20d mean/med/win": [
+    -0.55,
+    0.48,
+    51.2
+   ],
+   "+40d mean/med/win": [
+    -0.32,
+    0.47,
+    51.2
+   ],
+   "+60d mean/med/win": [
+    1.21,
+    3.25,
+    55.9
+   ],
+   "MFE60 mean/med": [
+    17.5,
+    12.9
+   ],
+   "MAE60 mean/med": [
+    -18.1,
+    -13.9
+   ],
+   "bars_to_60d_peak med": 31.0,
+   "reach +10 %": 61.5,
+   "reach +20 %": 31.1,
+   "dip below -10 % first?": 59.9
+  },
+  {
+   "label": "D+L1 on Bear-vol days 2004-21",
+   "n": 3440,
+   "days": 517,
+   "win_book": 47.2,
+   "A2": -0.23,
+   "book_R2_mean": 0.5,
+   "book_R2_median": -1.86,
+   "+1d mean/med/win": [
+    -0.19,
+    -0.03,
+    48.3
+   ],
+   "+3d mean/med/win": [
+    -0.18,
+    0.12,
+    50.9
+   ],
+   "+5d mean/med/win": [
+    -0.02,
+    0.28,
+    52.0
+   ],
+   "+10d mean/med/win": [
+    -0.19,
+    0.53,
+    53.1
+   ],
+   "+20d mean/med/win": [
+    -0.1,
+    0.94,
+    53.5
+   ],
+   "+40d mean/med/win": [
+    0.12,
+    1.48,
+    54.0
+   ],
+   "+60d mean/med/win": [
+    0.47,
+    1.87,
+    54.0
+   ],
+   "MFE60 mean/med": [
+    17.2,
+    12.4
+   ],
+   "MAE60 mean/med": [
+    -16.9,
+    -11.6
+   ],
+   "bars_to_60d_peak med": 31.0,
+   "reach +10 %": 58.6,
+   "reach +20 %": 28.9,
+   "dip below -10 % first?": 55.1
+  },
+  {
+   "label": "Spring on Bear-vol days 2004-21",
+   "n": 3301,
+   "days": 524,
+   "win_book": 48.2,
+   "A2": 0.04,
+   "book_R2_mean": 1.4,
+   "book_R2_median": -1.15,
+   "+1d mean/med/win": [
+    0.01,
+    0.0,
+    49.3
+   ],
+   "+3d mean/med/win": [
+    0.25,
+    0.35,
+    53.3
+   ],
+   "+5d mean/med/win": [
+    -0.02,
+    0.53,
+    54.0
+   ],
+   "+10d mean/med/win": [
+    0.46,
+    1.04,
+    55.0
+   ],
+   "+20d mean/med/win": [
+    0.63,
+    1.55,
+    55.9
+   ],
+   "+40d mean/med/win": [
+    2.33,
+    3.32,
+    59.4
+   ],
+   "+60d mean/med/win": [
+    3.1,
+    4.59,
+    59.9
+   ],
+   "MFE60 mean/med": [
+    19.1,
+    14.8
+   ],
+   "MAE60 mean/med": [
+    -16.8,
+    -11.5
+   ],
+   "bars_to_60d_peak med": 38.0,
+   "reach +10 %": 67.2,
+   "reach +20 %": 36.0,
+   "dip below -10 % first?": 54.7
+  }
+ ]
+}
