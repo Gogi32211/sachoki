@@ -1065,6 +1065,20 @@
   "verdicts": {}
  },
  {
+  "dir": "mtf_conf0_persist_v1",
+  "name": "MTF_CONF0_PERSIST_V1",
+  "sealed": "2026-11-03",
+  "seal": "93fc0b01f63baa36",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "STOP",
+   "tests.H2.": "STOP"
+  }
+ },
+ {
   "dir": "norss_turn_trap_fwd_v1",
   "name": "NORS_TURN_TRAP_FWD_V1",
   "sealed": "2026-10-22",
@@ -1158,6 +1172,19 @@
    "P2_5_EXTENDED.": "NOT_SUPPORTED",
    "P2_5_KNIFE.": "WEAK",
    "P2_2.": "FAIL"
+  }
+ },
+ {
+  "dir": "phys_seq15_v1",
+  "name": "PHYS_SEQ15_V1",
+  "sealed": "2026-11-03",
+  "seal": "e53a9e14fc709b52",
+  "k": 20,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NO_SEQUENCE_PASSES"
   }
  },
  {
@@ -1901,6 +1928,20 @@
   }
  },
  {
+  "dir": "sos_veto_v1",
+  "name": "SOS_VETO_V1",
+  "sealed": "2026-11-03",
+  "seal": "210766abfe8b5290",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL",
+   "tests.H2.": "NULL"
+  }
+ },
+ {
   "dir": "state_retest_v1",
   "name": "STATE_RETEST_V1",
   "sealed": "2026-11-01",
@@ -2261,6 +2302,33 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "vol7_seq15_v1",
+  "name": "VOL7_SEQ15_V1",
+  "sealed": "2026-11-03",
+  "seal": "6b41fe6514c9740c",
+  "k": 6,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NO_SEQUENCE_PASSES"
+  }
+ },
+ {
+  "dir": "vol7_spike_veto_v1",
+  "name": "VOL7_SPIKE_VETO_V1",
+  "sealed": "2026-11-03",
+  "seal": "8c86464c104e38d3",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "STOP",
+   "tests.H2.": "HIT_ONLY"
+  }
  },
  {
   "dir": "wave_pos_v1",
