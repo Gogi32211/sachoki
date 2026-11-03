@@ -15,20 +15,23 @@ const SORTS = {
   run:    { label: 'run above',     fn: (a, b) => b.run_above_pct - a.run_above_pct },
   quiet:  { label: 'quiet retest',  fn: (a, b) => (a.retest_vol_mult ?? 9) - (b.retest_vol_mult ?? 9) },
 }
-// per-timeframe option lists (bars) — shared with SpikeZonesPanel. 1h: ~7 bars a session, 1w: ~4.3 bars a month.
+// per-timeframe option lists (bars) — shared with SpikeZonesPanel. 4h: 2 bars a session, 1h: ~7, 1w: ~4.3 bars a month.
+// gap = spikes ≤ gap bars apart are one episode (zones) · rtGap = the same for the retest's spike candle (backend MERGE_GAP_TF / RT_GAP_TF)
 export const SPIKE_TF = {
   '1d': { label: '1D', perMonth: 21, lookback: [120, 180, 250], lookbackDef: 180, span: [20, 40, 60], spanDef: 40,
-          within: [5, 10, 20], withinDef: 10, recent: [1, 3, 5, 10, 20], recentDef: 5, atr: [0, 1, 2, 4], atrDef: 1 },
+          within: [5, 10, 20], withinDef: 10, recent: [1, 3, 5, 10, 20], recentDef: 5, atr: [0, 1, 2, 4], atrDef: 1, gap: 5, rtGap: 2 },
+  '4h': { label: '4H', perMonth: 42, lookback: [120, 250, 500], lookbackDef: 250, span: [20, 40, 80], spanDef: 40,
+          within: [4, 6, 10], withinDef: 6, recent: [1, 2, 4, 10], recentDef: 2, atr: [0, 0.5, 1, 2], atrDef: 0.5, gap: 2, rtGap: 1 },
   '1h': { label: '1H', perMonth: 147, lookback: [350, 700, 1050], lookbackDef: 700, span: [70, 140, 280], spanDef: 140,
-          within: [7, 14, 35], withinDef: 14, recent: [1, 7, 14, 35], recentDef: 7, atr: [0, 0.3, 0.5, 1], atrDef: 0.3 },
+          within: [7, 14, 35], withinDef: 14, recent: [1, 7, 14, 35], recentDef: 7, atr: [0, 0.3, 0.5, 1], atrDef: 0.3, gap: 7, rtGap: 3 },
   '1w': { label: '1W', perMonth: 4.3, lookback: [52, 104, 156], lookbackDef: 104, span: [8, 13, 26], spanDef: 13,
-          within: [2, 4, 8], withinDef: 4, recent: [1, 2, 4, 8], recentDef: 2, atr: [0, 2, 4, 8], atrDef: 2 },
+          within: [2, 4, 8], withinDef: 4, recent: [1, 2, 4, 8], recentDef: 2, atr: [0, 2, 4, 8], atrDef: 2, gap: 2, rtGap: 1 },
 }
 // "≈ 5 mo" / "≈ 2 d" next to a bar count
 export const approx = (tf, n) => {
   const m = n / SPIKE_TF[tf].perMonth
   if (m >= 1.5) return `≈${Math.round(m)} mo`
-  if (tf === '1h') return `≈${Math.max(1, Math.round(n / 7))} d`
+  if (tf === '1h' || tf === '4h') return `≈${Math.max(1, Math.round(n / (tf === '1h' ? 7 : 2)))} d`
   if (tf === '1w') return `${n} wk`
   return `≈${Math.max(1, Math.round(m * 4.3))} wk`
 }
@@ -189,7 +192,7 @@ export default function SpikeRetestView({ switcher, tf = '1d' }) {
                 height={520} zoneSource="spikert" zoneQuery={chartQs} showBarSelector={false} />
             </div>
             <div className="text-[11px] text-md-on-surface-var leading-relaxed">
-              სპაიკი = მოცულობა ≥ ×{params.vol_x} {tf === '1h' ? 'იმავე საათის ბოლო 20 სესიის საშუალოზე (პირველი საათი ყოველთვის მძიმეა)' : '20-ბარიან საშუალოზე'} (≤ {tf === '1h' ? 3 : tf === '1w' ? 1 : 2} ბარით დაშორებული სპაიკები ერთია, აიღება ყველაზე დიდი) ·
+              სპაიკი = მოცულობა ≥ ×{params.vol_x} {tf === '1h' || tf === '4h' ? 'სესიის იმავე ბარის (1-ლი, 2-ე…) ბოლო 20 სესიის საშუალოზე (პირველი ბარი ყოველთვის მძიმეა)' : '20-ბარიან საშუალოზე'} (≤ {cfg.rtGap} ბარით დაშორებული სპაიკები ერთია, აიღება ყველაზე დიდი) ·
               ზონა = სპაიკ-სანთლის {params.zone === 'body' ? 'სხეული (open–close)' : 'high–low'} ·
               retest = სპაიკიდან ≤ {params.within} ბარში, მას შემდეგ რაც close ზონის ზემოთ იყო, ბარის low ზონის ზედა კიდეს შეეხო და close ისევ ზემოთ დარჩა;
               თუ მანამდე close ზონის ქვემოთ ჩავიდა, მოვლენა არ ითვლება ·

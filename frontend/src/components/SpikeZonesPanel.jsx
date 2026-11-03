@@ -34,7 +34,7 @@ export default function SpikeZonesPanel() {
       ))}
       <div className="ml-auto flex gap-0.5">
         {Object.entries(SPIKE_TF).map(([k, v]) => (
-          <button key={k} onClick={() => pickTf(k)} title={k === '1h' ? '1H: spike = volume vs the same hour of the prior 20 sessions' : undefined}
+          <button key={k} onClick={() => pickTf(k)} title={k === '1h' || k === '4h' ? `${k.toUpperCase()}: spike = volume vs the same bar of the session over the prior 20 sessions` : undefined}
             className={`px-1.5 py-0.5 rounded text-[11px] font-mono border ${tf === k ? 'bg-sky-900/50 border-sky-500 text-sky-100' : 'border-white/10 text-md-on-surface-var hover:text-white'}`}>{v.label}</button>
         ))}
       </div>
@@ -194,7 +194,7 @@ function ZonesView({ switcher, tf = '1d' }) {
                 height={520} zoneSource="spike" zoneQuery={qs} showBarSelector={false} />
             </div>
             <div className="text-[11px] text-md-on-surface-var leading-relaxed">
-              სპაიკი = მოცულობა ≥ ×{params.vol_x} {tf === '1h' ? 'იმავე საათის ბოლო 20 სესიის საშუალოზე' : '20-ბარიან საშუალოზე'} · ≤ {tf === '1h' ? 7 : tf === '1w' ? 2 : 5} ბარით დაშორებული სპაიკები ერთი ეპიზოდია ·
+              სპაიკი = მოცულობა ≥ ×{params.vol_x} {tf === '1h' || tf === '4h' ? 'სესიის იმავე ბარის ბოლო 20 სესიის საშუალოზე' : '20-ბარიან საშუალოზე'} · ≤ {cfg.gap} ბარით დაშორებული სპაიკები ერთი ეპიზოდია ·
               ზონა = ფასი, რომელსაც ≥ {params.min_eps} სხვადასხვა ეპიზოდის ბარი ფარავს, პირველიდან ბოლომდე ≥ {params.min_span} ბარი ·
               ზოლი = ამ ბარების low-ებისა და high-ების მედიანა · visits = რამდენჯერ დაბრუნდა close ზოლში მის გარეთ ყოფნის შემდეგ.
               ფერადი სანთლები = ზონის სპაიკ-ბარები.

@@ -36,15 +36,16 @@ MAX_ZONES = 3
 _CACHE: dict = {}
 _TTL = 600
 
-# Timeframes (2026-11-03): 1d = analytics DB; 1h / 1w = the Studio tf DBs (same bars schema).
-# On 1h a spike is measured against the SAME hour's average of the prior 20 sessions — the opening hour is always heavy,
-# so a plain 20-bar average would call it a spike every morning.
-TFS = ("1d", "1h", "1w")
-MERGE_GAP_TF = {"1d": MERGE_GAP, "1h": 7, "1w": 2}      # bars; 1h ≈ one session
-RT_GAP_TF = {"1d": 2, "1h": 3, "1w": 1}
-BARS_PER_DAY = {"1d": 1.0, "1h": 7.0, "1w": 0.2}         # → $vol per DAY on every tf
-SLOT_DAYS, SLOT_MIN = 20, 10                             # 1h same-hour average: prior 20 sessions, ≥ 10 needed
-H1_WARM = 7 * SLOT_DAYS                                  # extra 1h bars fetched for that average
+# Timeframes (2026-11-03): 1d = analytics DB; 4h / 1h / 1w = the Studio tf DBs (same bars schema).
+# Intraday a spike is measured against the SAME session slot's average of the prior 20 sessions (slot = the bar's
+# ordinal inside its session, not the UTC clock — 13:30 UTC is the open in summer but 10:30 ET in winter) — the opening
+# bar is always heavy, so a plain 20-bar average would call it a spike every morning.
+TFS = ("1d", "4h", "1h", "1w")
+INTRADAY = ("4h", "1h")
+MERGE_GAP_TF = {"1d": MERGE_GAP, "4h": 2, "1h": 7, "1w": 2}   # bars; intraday ≈ one session
+RT_GAP_TF = {"1d": 2, "4h": 1, "1h": 3, "1w": 1}
+BARS_PER_DAY = {"1d": 1.0, "4h": 2.0, "1h": 7.0, "1w": 0.2}   # → $vol per DAY on every tf
+SLOT_DAYS, SLOT_MIN = 20, 10                                  # same-slot average: prior 20 sessions, ≥ 10 needed
 
 
 def _conn(tf: str):
@@ -55,21 +56,21 @@ def _conn(tf: str):
 
 
 def _load(tf: str, as_of: str | None, lookback: int, ticker: str | None = None) -> pd.DataFrame:
-    """Last `lookback` bars of the tf's main time grid (1h stray off-grid stamps dropped), 1h volume average replaced
-    by the same-hour average of the prior 20 sessions."""
+    """Last `lookback` bars of the tf's main time grid (intraday stray off-grid stamps dropped); intraday the volume
+    average is replaced by the same-slot average of the prior 20 sessions."""
     clause = f"AND date <= TIMESTAMP '{as_of} 23:59:59'" if as_of else ""
-    warm = H1_WARM if tf == "1h" else 0
+    warm = int(BARS_PER_DAY[tf] * SLOT_DAYS) if tf in INTRADAY else 0
     with _conn(tf) as c:
         df = c.execute(_bars_sql(clause, lookback + warm, ticker)).df()
-    if tf != "1h" or df.empty:
+    if tf not in INTRADAY or df.empty:
         return df
-    df["slot"] = df.date.dt.strftime("%H:%M")
+    df["slot"] = df.groupby(["ticker", df.date.dt.date]).cumcount().astype(str)      # df is ticker/date ordered
     df = df.sort_values(["ticker", "slot", "date"], kind="stable").reset_index(drop=True)
     v = df.volume.to_numpy(float)
     grp = (df.ticker + "|" + df.slot).to_numpy()
     start = np.r_[True, grp[1:] != grp[:-1]]
     gid = np.cumsum(start) - 1
-    k = np.arange(len(df)) - np.flatnonzero(start)[gid]               # position inside the (ticker, hour) group
+    k = np.arange(len(df)) - np.flatnonzero(start)[gid]               # position inside the (ticker, slot) group
     cs = np.r_[0.0, np.cumsum(v)]
     i = np.arange(len(df))
     n_prev = np.minimum(k, SLOT_DAYS)
@@ -160,7 +161,7 @@ def _scan_frame(df: pd.DataFrame, vol_x: float, min_eps: int, min_span: int, tf:
         sp = np.flatnonzero((av > 0) & (vol >= vol_x * av) & (g.high.to_numpy() > g.low.to_numpy()))
         if len(sp) < min_eps:
             continue
-        d = g.date.astype(str).str[: 10 if tf != "1h" else 16].to_numpy(); lo = g.low.to_numpy(float); hi = g.high.to_numpy(float)
+        d = g.date.astype(str).str[: 16 if tf in INTRADAY else 10].to_numpy(); lo = g.low.to_numpy(float); hi = g.high.to_numpy(float)
         eps = _episodes(d[sp], sp, lo[sp], hi[sp], vol[sp] / av[sp], MERGE_GAP_TF[tf])
         if len(eps) < min_eps:
             continue
@@ -210,7 +211,7 @@ def scan(lookback: int = LOOKBACK, vol_x: float = VOL_X, min_eps: int = MIN_EPS,
     df = _load(tf, as_of, lookback)
     rows = _scan_frame(df, vol_x, min_eps, min_span, tf)
     rows.sort(key=lambda r: (-r["n_episodes"], -r["sum_vol_mult"]))
-    res = {"as_of": str(df.date.max())[:16 if tf == "1h" else 10] if len(df) else None, "tf": tf,
+    res = {"as_of": str(df.date.max())[:16 if tf in INTRADAY else 10] if len(df) else None, "tf": tf,
            "params": {"lookback": lookback, "vol_x": vol_x, "min_eps": min_eps, "min_span": min_span, "merge_gap": MERGE_GAP_TF[tf]},
            "count": len(rows), "n_tickers": len({r["ticker"] for r in rows}), "rows": rows,
            "secs": round(time.time() - t0, 1)}
@@ -251,7 +252,7 @@ def _retest_frame(df: pd.DataFrame, vol_x: float, within: int, recent: int, zone
         sp = np.flatnonzero((av > 0) & (vol >= vol_x * av) & (h > lo))
         if not len(sp):
             continue
-        d = g.date.astype(str).str[: 10 if tf != "1h" else 16].to_numpy(); atr = g.atr_14.to_numpy(float)
+        d = g.date.astype(str).str[: 16 if tf in INTRADAY else 10].to_numpy(); atr = g.atr_14.to_numpy(float)
         eps = []
         for i in sp:
             if eps and i - eps[-1][-1] <= RT_GAP_TF[tf]:
@@ -312,7 +313,7 @@ def retest_scan(vol_x: float = VOL_X, within: int = RT_WITHIN, recent: int = RT_
     df = _load(tf, as_of, within + recent + RT_GAP_TF[tf] + 25)
     rows = _retest_frame(df, vol_x, within, recent, zone, tf)
     rows.sort(key=lambda r: (r["bars_since_retest"], -r["spike_mult"]))
-    res = {"as_of": str(df.date.max())[:16 if tf == "1h" else 10] if len(df) else None, "tf": tf,
+    res = {"as_of": str(df.date.max())[:16 if tf in INTRADAY else 10] if len(df) else None, "tf": tf,
            "params": {"vol_x": vol_x, "within": within, "recent": recent, "zone": zone, "gap": RT_GAP_TF[tf]},
            "count": len(rows), "n_tickers": len({r["ticker"] for r in rows}), "rows": rows,
            "secs": round(time.time() - t0, 1)}
