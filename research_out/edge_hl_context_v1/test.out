@@ -1,0 +1,50 @@
+[   50s] fires 5393467 context share {1: 0.599, 2: 0.398, 0: 0.004}
+[   55s] H1_HL_CONTEXT_BOOST MINE {'n': 496630, 'days': 2234, 'tickers': 4633, 'mean': -0.091, 'median': -1.378} VERIFY {'n': 546232, 'days': 2188, 'tickers': 4750, 'mean': -0.006, 'median': -0.969} → NULL (STOP) {'n': 1042862, 'mean': -0.046, 'block_bound': -0.106, 'day_bound': -0.082, 'years_sign': '5/18', 'median_year': -0.018, 'worst_year': -0.276, 'worst_3yr_block': -0.19, 'max_year_share': 0.395, 'unique_days': 4422, 'tickers': 6833, 'verdict': 'NULL'}
+[   60s] H2_LL_CONTEXT_VETO MINE {'n': 602715, 'days': 2239, 'tickers': 4638, 'mean': 0.035, 'median': -1.435} VERIFY {'n': 660043, 'days': 2185, 'tickers': 4741, 'mean': 0.001, 'median': -1.096} → NULL (STOP) {'n': 1262758, 'mean': 0.017, 'block_bound': 0.12, 'day_bound': 0.055, 'years_sign': '7/18', 'median_year': 0.027, 'worst_year': 0.508, 'worst_3yr_block': 0.222, 'max_year_share': 0.294, 'unique_days': 4424, 'tickers': 6832, 'verdict': 'NULL'}
+               setup      n  HL_ctx_%  A2_HL  A2_LL
+         Zone-Retest 884540      34.0   0.08   0.08
+            Parabola 413760      68.5   0.06   0.13
+     RTB-Base 🟡watch 317720      33.3  -0.18  -0.23
+      RTB-Base🧊CONSO 292236      34.2  -0.19  -0.27
+       Zone-Retest-E 283644      30.5   0.02  -0.06
+       🎯Confluence≥3 219024      28.6   0.03  -0.01
+              Atomic 196535      53.5  -0.03  -0.02
+     Zone-Retest-DiT 190202      27.6   0.22   0.33
+        QZ-Capit-Rev 187786      41.1   0.07   0.18
+      QZ-Capit🔵dwell 152797      31.6   0.06   0.24
+           QZ-Capit🔑 142588      37.4  -0.02   0.16
+     HighBase-15mDip 135069      59.8   0.18   0.28
+             Washout 120146      31.3  -0.02   0.01
+         🧊Coil-Floor 119991      42.5   0.45   0.69
+            G3→L46 🕐 116815      52.6  -0.21   0.05
+                 P55 115808      43.8  -0.06   0.08
+          Washout🔎iv 113953      31.2   0.01  -0.01
+      Zone-Retest🕐DR  95312      46.3   0.35   0.43
+               G3→G3  90863      52.2  -0.70  -0.59
+       🎯Confluence≥4  88915      24.2   0.09  -0.03
+              G3-gap  70860      35.1   0.06  -0.02
+         QZ-Capit🏆RS  57401      48.5   0.33   0.65
+          Atomic🏆RS💎  55952      62.3   0.21   0.23
+         🎯Cluster🏆RS  55863      32.0   0.19   0.04
+           Atomic🌀SC  52920      44.9   0.02   0.02
+       Washout🧊CONSO  52435      36.4  -0.09  -0.19
+             ZRT🟢L46  45285      35.3  -0.00   0.10
+         Washout💥vol  42019      31.1  -0.00   0.03
+             ZRT🟢🔎iv  41737      35.2  -0.00   0.12
+         RTB-Base🏆RS  39435      42.9   0.39   0.79
+           H1-bottom  37273      31.1   0.14   0.17
+          ZRT🟢L46🔵dw  36050      31.4   0.09   0.12
+             ⚡G3-Abs  34986      38.3   0.21   0.07
+          Washout🌀SC  25393      41.8  -0.13  -0.02
+ppr×NS 🕐24-26 🟡watch  25188      60.5  -0.05   0.16
+     🎯Confluence💎89+  23318      27.2   0.01  -0.02
+         QZ-Capit🕐DR  21997      51.6   0.33   0.44
+          🎯T3-RS-Dip  21323      40.9   0.50   0.85
+         RTB-Base🕐DR  20739      41.5   0.41   0.71
+                D+L1  19602      48.2  -0.09  -0.00
+    🎬StopVol-Confirm  17566      62.9   0.51   0.42
+     🌀Engulf-AbsRev🟡  17274      50.9   0.12   0.17
+          Washout🏆RS  16264      39.6   0.37   0.50
+               G3+RL  13750      48.0  -0.13   0.09
+            Atomic-R  11935      43.9   0.48   0.25
+[   61s] done
