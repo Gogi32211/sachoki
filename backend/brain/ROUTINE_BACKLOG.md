@@ -65,3 +65,10 @@ the user's explicit yes — put the question in the notes and skip to the next i
   (The curl limit itself was raised to 2400 s in d7fd115 by the main session.) Fix: daily_report reads the last reply
   with `_last_take`; empty / `curl exit` → Paper loop WARN and the result is rebuilt from today's day_trace.json
   (`_take_from_trace`). Re-run: WARN "backend finished (allocated 3, ordered 0)", decisions AUGO/NET/SMTC with reasons.
+- [x] 2026-11-03 — **FULL candidates mislabelled STRICT's allocation** (found by the routine). Evidence: 17:30 STRICT
+  queued MGNI/AAMI (day_trace "ordered"), but `fullbook candidates` at 18:25 re-ran run_universe, which skips tickers
+  with a live order and hands the free order room to the next-ranked fires → `strict_allocated` = PBI/AVT/CLMT/GPRK,
+  MGNI/AAMI false. The experiment cells (FULL took what STRICT did not / skipped what STRICT took) were mis-scored
+  whenever candidates ran after the paper loop (11-02 log: only SMTC marked, STRICT allocated 3). Fix: candidates()
+  takes the allocation from today's day_trace.json (stage ordered/allocated) when built today on the same as_of.
+  Re-run: MGNI/AAMI true, the rest false. Past full_log rows were not rewritten.

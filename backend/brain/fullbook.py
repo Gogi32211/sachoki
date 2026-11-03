@@ -87,6 +87,13 @@ def candidates(max_age: int = 1) -> list:
     from .dossier import build_many
     res = run_universe(max_age=max_age)
     alloc = {d.get("ticker") for d in res.get("allocated", [])}
+    # 2026-11-03: after the 17:30 paper loop STRICT's orders are live, and run_universe never re-allocates a ticker with
+    # a live order — it hands the free order room to the next-ranked fires, so `strict_allocated` marked tickers STRICT
+    # did NOT queue (11-03: PBI/AVT/CLMT/GPRK instead of MGNI/AAMI). Use the 17:30 run's own allocation (day_trace.json)
+    # when it was built today on the same data session.
+    tr = _jload(os.path.join(REPORTS, "day_trace.json"), {})
+    if str(tr.get("built", ""))[:10] == dt.date.today().isoformat() and tr.get("as_of") == res.get("as_of"):
+        alloc = {r.get("ticker") for r in tr.get("rows", []) if r.get("stage") in ("ordered", "allocated")}
     pool = res.get("watchlist") or res.get("decisions") or []
     # Inside one setup the rule book's order is arbitrary. WITHIN_SETUP_V1 (sealed 9cd90144, PASS): ⚖️ ev_n orders fires
     # of the same setup on the same day (+0.87 pp top-half vs bottom-half, every year 2024-26; 🏅 RANK failed MINE). So the
