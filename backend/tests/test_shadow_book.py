@@ -141,3 +141,24 @@ def test_loopclose_turns_fired_rules_into_proposals(monkeypatch):
     assert set(ids) == {"shadow_gates_all", "shadow_gate_G9", "shadow_half_E1"}
     assert ids["shadow_half_E1"]["kind"] == "size_setup" and ids["shadow_half_E1"]["mult"] == 0.5
     assert ids["shadow_gate_G9"]["kind"] == "review" and ids["shadow_gate_G9"]["mult"] is None
+
+
+def test_ls_flag_report_only(tmp_path, monkeypatch):
+    """🧩 LS ≤ 10 is stamped from the LS history by (ticker, fire_date) and only SPLITS the report — nothing is vetoed."""
+    import pandas as pd
+    hist = tmp_path / "ls.parquet"
+    pd.DataFrame({"ticker": ["AAA", "BBB"], "date": ["2026-01-05", "2026-01-05"], "ls": [0.1, 0.9], "ls_pct": [4, 80],
+                  "lsg_pct": [9, 70], "ins": [False, False]}).to_parquet(hist, index=False)
+    monkeypatch.setattr(S, "LS_HIST", str(hist))
+    rows = [{"ticker": "AAA", "fire_date": "2026-01-05"}, {"ticker": "BBB", "fire_date": "2026-01-05"},
+            {"ticker": "CCC", "fire_date": "2026-01-05"}]
+    assert S._stamp_ls(rows, "2026-01-06") == 2
+    assert rows[0]["ls_pct"] == 4 and rows[0]["lsg_pct"] == 9 and rows[1]["ls_pct"] == 80 and "ls_pct" not in rows[2]
+    closed = [{**rows[0], "cls": "passed", "ret_pct": -5.0}, {**rows[1], "cls": "passed", "ret_pct": 3.0},
+              {"ticker": "BBB", "fire_date": "2026-01-05", "cls": "vetoed", "ret_pct": 1.0}]   # unstamped → looked up late
+    r = S._ls_report(closed, [], [rows[2]])
+    assert r["passed"]["LS<=10"]["n"] == 1 and r["passed"]["LS>10"]["n"] == 1
+    assert r["vetoed"]["LS>10"]["n"] == 1 and r["unstamped"] == 1
+    assert r["passed_paired_le_minus_gt"]["mean"] == -8.0
+    monkeypatch.setattr(S, "LS_HIST", str(tmp_path / "missing.parquet"))
+    assert S._ls_lookup(rows) == {}

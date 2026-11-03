@@ -101,7 +101,8 @@ function ShadowList({ s, onOpenChart }) {
           <tbody>
             {shown.slice(0, 600).map((r, i) => (
               <tr key={r.ticker + i} className="border-t border-slate-800 hover:bg-slate-800/40">
-                <td className="px-2 py-0.5"><button className="font-bold text-sky-300 hover:underline" onClick={() => onOpenChart?.({ ticker: r.ticker, opened: r.opened, entry: r.entry })}>{r.ticker}</button></td>
+                <td className="px-2 py-0.5"><button className="font-bold text-sky-300 hover:underline" onClick={() => onOpenChart?.({ ticker: r.ticker, opened: r.opened, entry: r.entry })}>{r.ticker}</button>
+                  {r.ls_pct != null && r.ls_pct <= 10 && <span className="ml-1 text-[10px] text-red-300" title={`🧩LS ${r.ls_pct} ≤ 10 — report-only (LS_VETO_V1)`}>🧩{r.ls_pct}</span>}</td>
                 <td className="text-slate-300 truncate max-w-[180px]" title={r.edge}>{r.edge_title || r.edge}</td>
                 <td className={r.cls === 'vetoed' ? 'text-red-300' : 'text-slate-400'}>{STAGE_LBL[r.stage] || r.stage}</td>
                 {view === 'open' ? (<>
@@ -158,10 +159,20 @@ function ShadowCard({ s, onOpenChart }) {
           <Agg label="  · 📘 STRICT allocated" a={st['STRICT allocated']} />
           <Agg label="  · no slot (not allocated)" a={st['not allocated (no slot)']} />
           <Agg label="  · already held in 📘 STRICT" a={st['already held in STRICT']} />
+          <Agg label="  · 🧩LS ≤ 10 (report-only)" a={s.ls_flag?.passed?.['LS<=10']} hint={s.ls_flag?.rule} />
+          <Agg label="  · 🧩LS > 10" a={s.ls_flag?.passed?.['LS>10']} hint={s.ls_flag?.rule} />
           <Agg label="⛔ vetoed by a gate (control)" a={bc.vetoed} hint="same entry and exit on fires a gate rejected — do the gates remove the losers?" />
           {Object.entries(s.by_rank_fifth || {}).map(([k, a]) => <Agg key={k} label={`  rank ${k} of the day`} a={a} />)}
         </tbody>
       </table>
+      {s.ls_flag && (
+        <div className="text-[10px] text-slate-400 mt-1" title={s.ls_flag.rule}>
+          🧩 LS ≤ 10 (report-only, LS_VETO_V1): ღია <b className="text-slate-200">{s.ls_flag.open_flagged ?? 0}</b>
+          {' · '}ელოდება <b className="text-slate-200">{s.ls_flag.pending_flagged ?? 0}</b>
+          {s.ls_flag.passed_paired_le_minus_gt?.days ? <> · იგივე დღეებზე ≤10 − &gt;10: <b className="text-slate-200">{sgn(s.ls_flag.passed_paired_le_minus_gt.mean)} pp</b> ({s.ls_flag.passed_paired_le_minus_gt.days} დღე)</> : null}
+          <span className="text-slate-500"> · veto არ ხდება</span>
+        </div>
+      )}
       {s.closed < 200 && <div className="text-[10px] text-slate-500 mt-1">ჯერ ცოტაა — დასკვნა მხოლოდ რამდენიმე თვის DAYS-ზე.</div>}
       {s.monitor && !s.monitor.error && (
         <div className="text-[10px] text-slate-400 mt-1" title={Object.values(s.monitor.rules || {}).join('\n')}>

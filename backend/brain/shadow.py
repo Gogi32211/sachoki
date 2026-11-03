@@ -23,6 +23,11 @@ Paper only, no broker, no questions raised, no learning-log lessons (it observes
 Files: brain/shadow/{pending,open}.json + closed.jsonl + expired.jsonl (append-only); report reports/brain_daily/shadow.json.
 Read it on DAYS (day-clustered), never on trade count — one mass-fire day can be 400 trades.
 
+🧩 LS ≤ 10 — REPORT-ONLY flag (2026-11-03, user "ki, shadow-shi report-only gaakete"). LS_VETO_V1 (seal 1a7064976760f12e):
+the bottom LS decile was −1.5 pp out of model on 2024-26 (FORWARD_CANDIDATE, forward read ≥ 2027-04-01). Every order carries
+the 🧩LS / 🧩LSG percentile of its fire bar (ls_pct / lsg_pct; looked up in data/layer_score_hist.parquet, which is scored the
+next morning, so a 17:30 order is stamped on a later run). Nothing is vetoed — the report splits ✅ passed into LS ≤ 10 vs > 10.
+
 CLI (from backend/):  .venv/bin/python -m brain.shadow status      → print the report
                       .venv/bin/python -m brain.shadow maintain    → closes + fills only (catch-up run, no new orders)
 Fed by live._auto_take(apply=True) at 17:30, right after STRICT queued its orders.
@@ -44,6 +49,8 @@ P_CLOSED = os.path.join(SDIR, "closed.jsonl")
 P_EXPIRED = os.path.join(SDIR, "expired.jsonl")
 P_META = os.path.join(SDIR, "meta.json")
 REPORT = os.path.join(_ROOT, "reports", "brain_daily", "shadow.json")
+LS_HIST = os.path.join(_ROOT, "data", "layer_score_hist.parquet")
+LS_VETO = 10                       # 🧩LS percentile ≤ this = flagged (report-only, LS_VETO_V1)
 
 NOTIONAL = 1000.0
 EXPIRE_BARS = 5                    # = pending.EXPIRE_BARS
@@ -201,6 +208,37 @@ def _fill_pass(con, orders: list, held: set, today: str) -> tuple:
     return keep, opened, expired
 
 
+def _ls_lookup(rows: list) -> dict:
+    """{(ticker, fire_date): (ls_pct, lsg_pct)} from the LS history; {} when the file is missing. Never raises."""
+    want = {(r.get("ticker"), r.get("fire_date")) for r in rows if r.get("ticker") and r.get("fire_date")}
+    if not want or not os.path.exists(LS_HIST):
+        return {}
+    try:
+        import pandas as pd
+        Z = pd.read_parquet(LS_HIST, columns=["ticker", "date", "ls_pct", "lsg_pct"],
+                            filters=[("ticker", "in", sorted({t for t, _ in want})), ("date", "in", sorted({d for _, d in want}))])
+        out = {}
+        for t, d, p, g in zip(Z.ticker, Z.date, Z.ls_pct, Z.lsg_pct):
+            if (t, d) in want:
+                out[(t, d)] = (int(p), int(g) if g == g else None)
+        return out
+    except Exception:
+        return {}
+
+
+def _stamp_ls(rows: list, today: str) -> int:
+    """Set ls_pct / lsg_pct on rows that do not have them yet (the fire bar's LS); returns how many were stamped."""
+    todo = [r for r in rows if r.get("ls_pct") is None]
+    m = _ls_lookup(todo)
+    n = 0
+    for r in todo:
+        v = m.get((r.get("ticker"), r.get("fire_date")))
+        if v is not None:
+            r["ls_pct"], r["lsg_pct"], r["ls_stamped"] = v[0], v[1], today
+            n += 1
+    return n
+
+
 def _new_orders(res: dict, placed: list, busy: set, done: set, today: str) -> list:
     """Today's candidates → shadow orders: every eligible decision (📙 passed) + every gate-vetoed fire with a fire bar
     (📙 vetoed control)."""
@@ -274,6 +312,7 @@ def _observe(res, placed, apply):
         busy = held | {o["ticker"] for o in pend}
         new = _new_orders(res, placed, busy, done, today) if res else []
         pend += new
+        _stamp_ls(pend + pos, today)                             # 🧩 report-only flag; retried until the morning score exists
     finally:
         con.close()
     if apply:
@@ -406,6 +445,7 @@ def summary() -> dict:
     out["by_class"] = {c: _agg([x for x in closed if x.get("cls") == c]) for c in ("passed", "vetoed")}
     out["new_held_today"] = sum(1 for x in pend if x.get("stage") == "held" and x.get("placed") == meta.get("last_run"))
     p = [x for x in closed if x.get("cls") == "passed"]
+    out["ls_flag"] = _ls_report(closed, pos, pend)
     out["by_stage"] = {"STRICT allocated": _agg([x for x in p if x.get("stage") in ("allocated", "ordered", "skipped")]),
                        "not allocated (no slot)": _agg([x for x in p if x.get("stage") == "not_allocated"]),
                        "already held in STRICT": _agg([x for x in p if x.get("stage") == "held"])}
@@ -423,9 +463,9 @@ def summary() -> dict:
                                        for k in {(x.get("reason") or "").split(" (")[0].split("-")[0] for x in closed}), key=lambda kv: -kv[1]))
     # the lists themselves (user 2026-11-02 "почему я не вижу лист?") — every open position and every waiting order
     out["open_list"] = sorted(({k: x.get(k) for k in ("ticker", "cls", "stage", "edge_title", "edge", "fire_date", "opened", "entry",
-                                                     "last", "last_date", "bars_held", "unrealized_pct", "unrealized_vs_spy", "stop", "trail")}
+                                                     "last", "last_date", "bars_held", "unrealized_pct", "unrealized_vs_spy", "stop", "trail", "ls_pct")}
                                for x in pos), key=lambda r: -(r.get("unrealized_pct") or 0))
-    out["pending_list"] = sorted(({k: x.get(k) for k in ("ticker", "cls", "stage", "edge_title", "edge", "fire_date", "below", "rank")}
+    out["pending_list"] = sorted(({k: x.get(k) for k in ("ticker", "cls", "stage", "edge_title", "edge", "fire_date", "below", "rank", "ls_pct")}
                                   for x in pend), key=lambda r: (r.get("cls") != "passed", r.get("rank") or 10**6, r.get("ticker")))
     try:
         mon = monitor(closed)
@@ -436,8 +476,35 @@ def summary() -> dict:
     except Exception as e:
         out["monitor"] = {"error": str(e)[:160]}
     out["recent_closed"] = [{k: x.get(k) for k in ("ticker", "cls", "edge_title", "edge", "stage", "opened", "closed", "ret_pct",
-                                                   "excess_pct", "reason")}
+                                                   "excess_pct", "reason", "ls_pct")}
                             for x in sorted(closed, key=lambda x: x.get("closed") or "", reverse=True)[:30]]
+    return out
+
+
+def _ls_report(closed: list, pos: list, pend: list) -> dict:
+    """🧩 LS ≤ 10 report-only split (LS_VETO_V1). Closed rows without a stamp are looked up here (not persisted)."""
+    late = _ls_lookup([x for x in closed if x.get("ls_pct") is None])
+    def lsp(x):
+        v = x.get("ls_pct")
+        if v is None:
+            v = (late.get((x.get("ticker"), x.get("fire_date"))) or (None,))[0]
+        return v
+    out = {"rule": f"🧩LS ≤ {LS_VETO} = LS_VETO_V1 FORWARD_CANDIDATE (2024-26 −1.5 pp, 25/28 months; fading in 2026) — REPORT-ONLY, "
+                   "nothing is vetoed; forward read ≥ 2027-04-01", "seal": "1a7064976760f12e"}
+    for c in ("passed", "vetoed"):
+        rows = [x for x in closed if x.get("cls") == c]
+        le = [x for x in rows if lsp(x) is not None and lsp(x) <= LS_VETO]
+        gt = [x for x in rows if lsp(x) is not None and lsp(x) > LS_VETO]
+        out[c] = {"LS<=10": _agg(le), "LS>10": _agg(gt), "LS n/a": sum(1 for x in rows if lsp(x) is None)}
+        if c == "passed":
+            out["passed_paired_le_minus_gt"] = _paired(le, gt)       # same fire days; expectation ≈ −1.5 pp
+    op = [x for x in pos if x.get("ls_pct") is not None and x["ls_pct"] <= LS_VETO]
+    out["open_flagged"] = len(op)
+    out["open_flagged_unrealized_mean"] = round(sum(x.get("unrealized_pct") or 0 for x in op) / len(op), 2) if op else None
+    out["open_other_unrealized_mean"] = (round(sum(x.get("unrealized_pct") or 0 for x in pos if x not in op) / max(1, len(pos) - len(op)), 2)
+                                         if len(pos) > len(op) else None)
+    out["pending_flagged"] = sum(1 for x in pend if x.get("ls_pct") is not None and x["ls_pct"] <= LS_VETO)
+    out["unstamped"] = sum(1 for x in pos + pend if x.get("ls_pct") is None)
     return out
 
 
@@ -453,7 +520,12 @@ def write_report() -> dict:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
-    if cmd == "maintain":
+    if cmd == "stamp-ls":                                      # one-off: stamp the 🧩 LS flag on waiting / open rows now
+        pend, pos = _jload(P_PENDING, []), _jload(P_OPEN, [])
+        n = _stamp_ls(pend + pos, dt.date.today().isoformat())
+        _jsave(P_PENDING, pend); _jsave(P_OPEN, pos); write_report()
+        print(json.dumps({"stamped": n, "rows": len(pend) + len(pos)}))
+    elif cmd == "maintain":
         print(json.dumps(observe(None, None, apply="--dry" not in sys.argv), ensure_ascii=False, default=str))
     else:
         print(json.dumps(write_report(), ensure_ascii=False, default=str, indent=1))
