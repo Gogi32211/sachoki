@@ -60,8 +60,8 @@ U = setups_of.index.to_frame(index=False)
 r = bk.rows_of("series", U.ticker.to_numpy(), U.d.to_numpy())
 log("fire-days", len(U), "joined", int((r >= 0).sum()))
 EDGE = np.zeros(bk.n, bool); EDGE[r[r >= 0]] = True
-W = {w: np.zeros(bk.n, bool) for w in WIN}
-for w, (lo, hi) in WIN.items():
+W = {w: np.zeros(bk.n, bool) for w in ("MINE", "VERIFY")}
+for w, (lo, hi) in ((w, WIN[w]) for w in ("MINE", "VERIFY")):
     W[w][el] = bk.in_window(np.flatnonzero(el), lo, hi)
 INW = W["MINE"] | W["VERIFY"]
 A = bk.A2
