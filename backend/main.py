@@ -723,12 +723,12 @@ def zone_retest_zones(ticker: str, lookback_min: int = 8, lookback_max: int = 90
 
 
 @app.get("/api/spike-zones/scan")
-def spike_zones_scan(lookback: int = 180, vol_x: float = 3.0, min_eps: int = 3, min_span: int = 40):
+def spike_zones_scan(lookback: int = 180, vol_x: float = 3.0, min_eps: int = 3, min_span: int = 40, tf: str = "1d"):
     """🔁 Spike-Zones — repeated volume spikes inside one price band, spread over months (watchlist filter)."""
     from ai_journal.spike_zones import scan
     from ai_journal.db import get_journal_conn
     try:
-        res = scan(lookback=lookback, vol_x=vol_x, min_eps=min_eps, min_span=min_span)
+        res = scan(lookback=lookback, vol_x=vol_x, min_eps=min_eps, min_span=min_span, tf=tf)
         try:
             with get_journal_conn() as j:
                 meta = {r[0]: (r[1], r[2]) for r in j.execute("SELECT ticker,name,sector FROM ticker_meta").fetchall()}
@@ -743,22 +743,23 @@ def spike_zones_scan(lookback: int = 180, vol_x: float = 3.0, min_eps: int = 3, 
 
 
 @app.get("/api/spike-zones/zones/{ticker}")
-def spike_zones_ticker(ticker: str, lookback: int = 180, vol_x: float = 3.0, min_eps: int = 3, min_span: int = 40):
+def spike_zones_ticker(ticker: str, lookback: int = 180, vol_x: float = 3.0, min_eps: int = 3, min_span: int = 40,
+                       tf: str = "1d"):
     from ai_journal.spike_zones import zones_for_ticker
     try:
-        return zones_for_ticker(ticker, lookback=lookback, vol_x=vol_x, min_eps=min_eps, min_span=min_span)
+        return zones_for_ticker(ticker, lookback=lookback, vol_x=vol_x, min_eps=min_eps, min_span=min_span, tf=tf)
     except Exception as e:
         log.warning("spike-zones zones failed for %s: %s", ticker, e)
         return {"ticker": ticker.upper(), "zones": [], "error": str(e)}
 
 
 @app.get("/api/spike-zones/retest")
-def spike_retest_scan(vol_x: float = 3.0, within: int = 10, recent: int = 5, zone: str = "range"):
+def spike_retest_scan(vol_x: float = 3.0, within: int = 10, recent: int = 5, zone: str = "range", tf: str = "1d"):
     """↩️ Spike-bar retest — spike, price leaves above the spike candle, comes back into it and closes above (watchlist)."""
     from ai_journal.spike_zones import retest_scan
     from ai_journal.db import get_journal_conn
     try:
-        res = retest_scan(vol_x=vol_x, within=within, recent=recent, zone=zone)
+        res = retest_scan(vol_x=vol_x, within=within, recent=recent, zone=zone, tf=tf)
         try:
             with get_journal_conn() as j:
                 meta = {r[0]: (r[1], r[2]) for r in j.execute("SELECT ticker,name,sector FROM ticker_meta").fetchall()}
@@ -773,10 +774,11 @@ def spike_retest_scan(vol_x: float = 3.0, within: int = 10, recent: int = 5, zon
 
 
 @app.get("/api/spike-zones/retest/{ticker}")
-def spike_retest_ticker(ticker: str, vol_x: float = 3.0, within: int = 10, recent: int = 250, zone: str = "range"):
+def spike_retest_ticker(ticker: str, vol_x: float = 3.0, within: int = 10, recent: int = 250, zone: str = "range",
+                        tf: str = "1d"):
     from ai_journal.spike_zones import retest_for_ticker
     try:
-        return retest_for_ticker(ticker, vol_x=vol_x, within=within, recent=recent, zone=zone)
+        return retest_for_ticker(ticker, vol_x=vol_x, within=within, recent=recent, zone=zone, tf=tf)
     except Exception as e:
         log.warning("spike-retest zones failed for %s: %s", ticker, e)
         return {"ticker": ticker.upper(), "zones": [], "error": str(e)}

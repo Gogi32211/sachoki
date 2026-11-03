@@ -15,11 +15,29 @@ const SORTS = {
   run:    { label: 'run above',     fn: (a, b) => b.run_above_pct - a.run_above_pct },
   quiet:  { label: 'quiet retest',  fn: (a, b) => (a.retest_vol_mult ?? 9) - (b.retest_vol_mult ?? 9) },
 }
+// per-timeframe option lists (bars) — shared with SpikeZonesPanel. 1h: ~7 bars a session, 1w: ~4.3 bars a month.
+export const SPIKE_TF = {
+  '1d': { label: '1D', perMonth: 21, lookback: [120, 180, 250], lookbackDef: 180, span: [20, 40, 60], spanDef: 40,
+          within: [5, 10, 20], withinDef: 10, recent: [1, 3, 5, 10, 20], recentDef: 5, atr: [0, 1, 2, 4], atrDef: 1 },
+  '1h': { label: '1H', perMonth: 147, lookback: [350, 700, 1050], lookbackDef: 700, span: [70, 140, 280], spanDef: 140,
+          within: [7, 14, 35], withinDef: 14, recent: [1, 7, 14, 35], recentDef: 7, atr: [0, 0.3, 0.5, 1], atrDef: 0.3 },
+  '1w': { label: '1W', perMonth: 4.3, lookback: [52, 104, 156], lookbackDef: 104, span: [8, 13, 26], spanDef: 13,
+          within: [2, 4, 8], withinDef: 4, recent: [1, 2, 4, 8], recentDef: 2, atr: [0, 2, 4, 8], atrDef: 2 },
+}
+// "≈ 5 mo" / "≈ 2 d" next to a bar count
+export const approx = (tf, n) => {
+  const m = n / SPIKE_TF[tf].perMonth
+  if (m >= 1.5) return `≈${Math.round(m)} mo`
+  if (tf === '1h') return `≈${Math.max(1, Math.round(n / 7))} d`
+  if (tf === '1w') return `${n} wk`
+  return `≈${Math.max(1, Math.round(m * 4.3))} wk`
+}
 const sel = 'px-1.5 py-0.5 text-[11px] rounded bg-md-surface-high border border-white/10 text-md-on-surface'
 const fmtPct = (v) => v == null ? '—' : `${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%`
 
-export default function SpikeRetestView({ switcher }) {
-  const [params, setParams] = useState({ vol_x: 3, within: 10, recent: 5, zone: 'range' })
+export default function SpikeRetestView({ switcher, tf = '1d' }) {
+  const cfg = SPIKE_TF[tf]
+  const [params, setParams] = useState({ vol_x: 3, within: cfg.withinDef, recent: cfg.recentDef, zone: 'range' })
   const [data, setData] = useState(null)
   const [err, setErr] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -30,14 +48,14 @@ export default function SpikeRetestView({ switcher }) {
   const [allowUnder, setAllowUnder] = useState(true)   // retest wick may pierce the whole candle
   const [minPrice, setMinPrice] = useState(1)
   const [minDv, setMinDv] = useState(0.5)
-  const [minAtr, setMinAtr] = useState(1)
+  const [minAtr, setMinAtr] = useState(cfg.atrDef)     // ATR % of THIS tf's bar
   const [hideSeam, setHideSeam] = useState(true)
   const [sortKey, setSortKey] = useState('recent')
   const [search, setSearch] = useState('')
   const [copied, setCopied] = useState(false)
 
-  const qs = `?vol_x=${params.vol_x}&within=${params.within}&recent=${params.recent}&zone=${params.zone}`
-  const chartQs = `?vol_x=${params.vol_x}&within=${params.within}&zone=${params.zone}`
+  const qs = `?vol_x=${params.vol_x}&within=${params.within}&recent=${params.recent}&zone=${params.zone}&tf=${tf}`
+  const chartQs = `?vol_x=${params.vol_x}&within=${params.within}&zone=${params.zone}&tf=${tf}`
   useEffect(() => {
     let dead = false
     setLoading(true); setErr(null)
@@ -86,9 +104,9 @@ export default function SpikeRetestView({ switcher }) {
             <label>spike ≥ <select className={sel} value={params.vol_x} onChange={setP('vol_x')}>
               {[2, 3, 5].map(v => <option key={v} value={v}>×{v}</option>)}</select></label>
             <label title="the retest must come ≤ N bars after the spike">within <select className={sel} value={params.within} onChange={setP('within')}>
-              {[5, 10, 20].map(v => <option key={v} value={v}>{v} bars</option>)}</select></label>
+              {cfg.within.map(v => <option key={v} value={v}>{v} bars ({approx(tf, v)})</option>)}</select></label>
             <label title="the retest bar is among the last N bars">retest in last <select className={sel} value={params.recent} onChange={setP('recent')}>
-              {[1, 3, 5, 10, 20].map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+              {cfg.recent.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
             <label title="range = spike candle high–low · body = open–close">zone <select className={sel} value={params.zone} onChange={setP('zone', false)}>
               <option value="range">high–low</option><option value="body">body</option></select></label>
           </div>
@@ -110,8 +128,8 @@ export default function SpikeRetestView({ switcher }) {
               {[0, 1, 2, 5, 10, 21].map(v => <option key={v} value={v}>{v}</option>)}</select></label>
             <label>$vol ≥ <select className={sel} value={minDv} onChange={e => setMinDv(Number(e.target.value))}>
               {[0, 0.5, 1, 5, 20].map(v => <option key={v} value={v}>{v}M</option>)}</select></label>
-            <label title="ATR as % of price — hides $10 SPAC shells">ATR ≥ <select className={sel} value={minAtr} onChange={e => setMinAtr(Number(e.target.value))}>
-              {[0, 1, 2, 4].map(v => <option key={v} value={v}>{v}%</option>)}</select></label>
+            <label title={`ATR of one ${cfg.label} bar as % of price — hides $10 SPAC shells`}>ATR ≥ <select className={sel} value={minAtr} onChange={e => setMinAtr(Number(e.target.value))}>
+              {cfg.atr.map(v => <option key={v} value={v}>{v}%</option>)}</select></label>
             <label className="flex items-center gap-1" title="an open ≥ 3× or ≤ ⅓ of the prior close in the window — an unadjusted split suspect">
               <input type="checkbox" checked={hideSeam} onChange={e => setHideSeam(e.target.checked)} />hide split?</label>
             <label>sort <select className={sel} value={sortKey} onChange={e => setSortKey(e.target.value)}>
@@ -167,11 +185,11 @@ export default function SpikeRetestView({ switcher }) {
               ))}
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <CodeCandleChart ticker={selected} tf="1d" initialLimit={2000}
+              <CodeCandleChart key={tf} ticker={selected} tf={tf} dbIntraday initialLimit={2000}
                 height={520} zoneSource="spikert" zoneQuery={chartQs} showBarSelector={false} />
             </div>
             <div className="text-[11px] text-md-on-surface-var leading-relaxed">
-              სპაიკი = მოცულობა ≥ ×{params.vol_x} 20-დღიან საშუალოზე (≤ 2 ბარით დაშორებული სპაიკები ერთია, აიღება ყველაზე დიდი) ·
+              სპაიკი = მოცულობა ≥ ×{params.vol_x} {tf === '1h' ? 'იმავე საათის ბოლო 20 სესიის საშუალოზე (პირველი საათი ყოველთვის მძიმეა)' : '20-ბარიან საშუალოზე'} (≤ {tf === '1h' ? 3 : tf === '1w' ? 1 : 2} ბარით დაშორებული სპაიკები ერთია, აიღება ყველაზე დიდი) ·
               ზონა = სპაიკ-სანთლის {params.zone === 'body' ? 'სხეული (open–close)' : 'high–low'} ·
               retest = სპაიკიდან ≤ {params.within} ბარში, მას შემდეგ რაც close ზონის ზემოთ იყო, ბარის low ზონის ზედა კიდეს შეეხო და close ისევ ზემოთ დარჩა;
               თუ მანამდე close ზონის ქვემოთ ჩავიდა, მოვლენა არ ითვლება ·

@@ -163,6 +163,7 @@ export default function CodeCandleChart({
   tradeHistory,          // [{open_date, close_date, pnl}] — ALL journal trades on this ticker (B/S arrows)
   zoneSource = 'hv',     // 'hv' (cyan) | 'gann' (amber) | 'spike' (🔁 Spike-Zones) | 'spikert' (↩️ spike-bar retest) — which zone overlay to draw
   zoneQuery = '',        // query string appended to the zone fetch (Spike-Zones passes its scan parameters)
+  dbIntraday = false,    // 1h / 4h from the Studio tf DB instead of the live feed (Spike-Zones 1H)
   sidePanelExtras = null,// optional JSX rendered in the fullscreen side panel
                          // (parent supplies its own settings/controls)
   highlightTime = null,  // Superchart date link: a bar's date ('YYYY-MM-DD' / intraday stamp) → yellow column
@@ -333,9 +334,12 @@ export default function CodeCandleChart({
     if (!series || !candlesRef.current.length) return
     if (!zones?.length) { try { series.setData(candlesRef.current) } catch {} ; return }
     const colorByDate = new Map()
+    // intraday candles key on unix seconds; zone dates come as 'YYYY-MM-DD HH:MM' UTC
+    const k = typeof candlesRef.current[0]?.time === 'number'
+      ? (d) => Math.floor(Date.parse(String(d).replace(' ', 'T').slice(0, 16) + ':00Z') / 1000) : (d) => d
     for (const z of zones) {
-      if (z.trigger_date) colorByDate.set(z.trigger_date, z._color)
-      for (const d of (z.spike_dates || [])) colorByDate.set(d, z._color)   // Spike-Zones: every episode bar
+      if (z.trigger_date) colorByDate.set(k(z.trigger_date), z._color)
+      for (const d of (z.spike_dates || [])) colorByDate.set(k(d), z._color)   // Spike-Zones: every episode bar
     }
     const recoloured = candlesRef.current.map(c => {
       const col = colorByDate.get(c.time)
@@ -362,7 +366,7 @@ export default function CodeCandleChart({
   const [coName, setCoName]   = useState(null) // company full name, same /api/ticker-info call
 
   const intraday = isIntradayTf(tf)
-  const useDb    = isDbTf(tf)                 // 1d + 1w → Studio DB; intraday → live signals
+  const useDb    = isDbTf(tf) || (dbIntraday && (tf === '1h' || tf === '4h'))   // 1d + 1w → Studio DB; intraday → live signals
 
   // The strip. Normal values are dropped on purpose: RN·C1·H1·M1·E1·K0 is the majority of bars
   // and printing it is the same as printing nothing, except it costs the reader attention.
@@ -687,19 +691,21 @@ export default function CodeCandleChart({
     })
 
     // ── DB path (1d) → candles + full 6-line code overlay ──
-    const loadStudio = () => (tf === '1w' ? api.studioWeeklyBars(ticker, limit) : api.studioBars(ticker, limit)).then((rows) => {
+    // DB timestamps are UTC; intraday candles key on unix seconds, daily+ on 'YYYY-MM-DD'
+    const tkey = (d) => intraday ? Math.floor(Date.parse(String(d).replace(' ', 'T').slice(0, 19) + 'Z') / 1000) : fmtDate(d)
+    const loadStudio = () => (tf === '1w' ? api.studioWeeklyBars(ticker, limit) : tf === '1d' ? api.studioBars(ticker, limit) : api.studioBars(ticker, limit, tf)).then((rows) => {
       if (cancelled) return
       const byTime = {}
       for (const r of rows) {
         if (r.close == null) continue
-        const time = fmtDate(r.date)
+        const time = tkey(r.date)
         if (!byTime[time]) byTime[time] = r
       }
-      const asc = Object.keys(byTime).sort().map(t => byTime[t])
+      const asc = Object.keys(byTime).sort().map(t => byTime[t])   // unix seconds are all 10 digits → string sort is fine
       if (!asc.length) return loadSignals('1d')      // ticker not in DB → live fallback
       // build a signal-overlay object from a row (DB or live forming bar)
       const mkSig = (r, prev) => {
-        const time = fmtDate(r.date)
+        const time = tkey(r.date)
         const tz = r.t_sig || r.z_sig
         const suffix = r.composite_full_suffix || r.full_suffix || ''
         const phys = physStrip(r, prev, physMode)
@@ -714,7 +720,7 @@ export default function CodeCandleChart({
       const candles = [], volumes = [], signals = []
       for (let i = 0; i < asc.length; i++) {
         const r = asc[i]
-        const time = fmtDate(r.date)
+        const time = tkey(r.date)
         candles.push({ time, open: +r.open, high: +r.high, low: +r.low, close: +r.close })
         volumes.push({ time, value: +r.volume || 0, color: BUCKET_HEX[r.vol_bucket] ?? '#374151' })
         const s = mkSig(r, asc[i - 1]); if (s) signals.push(s)
@@ -736,6 +742,7 @@ export default function CodeCandleChart({
       // ── append today's LIVE forming bar (Massive, 15-min delayed) ──────────
       // Only while the US regular session is open; backend returns [] otherwise.
       const lastDate = fmtDate(asc[asc.length - 1].date)
+      if (intraday) return                // the live tail is daily-only
       api.studioLiveTail(ticker, lastDate).then((res) => {
         if (cancelled || !res?.bars?.length) return
         for (const r of res.bars) {
@@ -1536,7 +1543,7 @@ export default function CodeCandleChart({
     }
     zoneLinesRef.current = []
     setHvZones([])
-    if (!showZones || !ticker || tf !== '1d') return
+    if (!showZones || !ticker || (tf !== '1d' && !String(zoneSource).startsWith('spike'))) return   // Spike-Zones also run on 1h / 1w
     let dead = false
     const isGann = zoneSource === 'gann'
     const isRt = zoneSource === 'spikert'
@@ -1699,7 +1706,7 @@ export default function CodeCandleChart({
                 {coName.length > 34 ? coName.slice(0, 33) + '…' : coName}
               </span>
             )}
-            <span className="text-md-on-surface-var font-normal"> {srcIsDb ? '· DB (Studio) · 1d' : `· ${tf} · live`}</span>
+            <span className="text-md-on-surface-var font-normal"> {srcIsDb ? `· DB (Studio) · ${tf}` : `· ${tf} · live`}</span>
             {meta?.live && <span className="ml-1 text-[10px] text-lime-400 font-semibold" title="Today's forming bar appended live from Massive (15-min delayed)">+live</span>}
             {sector && (
               <span className="ml-2 text-xs font-normal text-md-on-surface-var bg-md-surface-high px-1.5 py-0.5 rounded">{sector}</span>

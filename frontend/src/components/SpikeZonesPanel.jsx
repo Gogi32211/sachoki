@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import CodeCandleChart from './CodeCandleChart'
-import SpikeRetestView from './SpikeRetestView'
+import SpikeRetestView, { SPIKE_TF, approx } from './SpikeRetestView'
 import { zoneColor } from '../utils/zoneColors'
 
 // 🔁 Spike-Zones — repeated volume spikes inside ONE price band, spread over months (AXTI 2025: $2.2-2.6,
@@ -23,20 +23,30 @@ const MODES = { zones: '🔁 Spike-Zones', retest: '↩️ Spike-Retest' }
 
 export default function SpikeZonesPanel() {
   const [mode, setMode] = useState(() => { try { return localStorage.getItem('spikezones.mode') || 'zones' } catch { return 'zones' } })
+  const [tf, setTf] = useState(() => { try { const t = localStorage.getItem('spikezones.tf'); return SPIKE_TF[t] ? t : '1d' } catch { return '1d' } })
   const pick = (m) => { setMode(m); try { localStorage.setItem('spikezones.mode', m) } catch {} }
+  const pickTf = (t) => { setTf(t); try { localStorage.setItem('spikezones.tf', t) } catch {} }
   const switcher = (
-    <div className="flex gap-1">
+    <div className="flex gap-1 items-center">
       {Object.entries(MODES).map(([k, v]) => (
         <button key={k} onClick={() => pick(k)}
           className={`px-2 py-0.5 rounded text-sm font-bold border ${mode === k ? 'bg-violet-900/40 border-violet-500 text-white' : 'border-white/10 text-md-on-surface-var hover:text-white'}`}>{v}</button>
       ))}
+      <div className="ml-auto flex gap-0.5">
+        {Object.entries(SPIKE_TF).map(([k, v]) => (
+          <button key={k} onClick={() => pickTf(k)} title={k === '1h' ? '1H: spike = volume vs the same hour of the prior 20 sessions' : undefined}
+            className={`px-1.5 py-0.5 rounded text-[11px] font-mono border ${tf === k ? 'bg-sky-900/50 border-sky-500 text-sky-100' : 'border-white/10 text-md-on-surface-var hover:text-white'}`}>{v.label}</button>
+        ))}
+      </div>
     </div>
   )
-  return mode === 'retest' ? <SpikeRetestView switcher={switcher} /> : <ZonesView switcher={switcher} />
+  // key = remount on a tf switch, so each tf starts from its own default windows
+  return mode === 'retest' ? <SpikeRetestView key={tf} tf={tf} switcher={switcher} /> : <ZonesView key={tf} tf={tf} switcher={switcher} />
 }
 
-function ZonesView({ switcher }) {
-  const [params, setParams] = useState({ lookback: 180, vol_x: 3, min_eps: 3, min_span: 40 })
+function ZonesView({ switcher, tf = '1d' }) {
+  const cfg = SPIKE_TF[tf]
+  const [params, setParams] = useState({ lookback: cfg.lookbackDef, vol_x: 3, min_eps: 3, min_span: cfg.spanDef })
   const [data, setData] = useState(null)
   const [err, setErr] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -46,13 +56,13 @@ function ZonesView({ switcher }) {
   const [maxWidth, setMaxWidth] = useState(30)        // band width ≤ X % — "one price range", not a whole pump (0 = any)
   const [minPrice, setMinPrice] = useState(1)
   const [minDv, setMinDv] = useState(0.5)             // $M avg daily dollar volume
-  const [minAtr, setMinAtr] = useState(1)             // ATR % — hides SPAC-like $10 shells
+  const [minAtr, setMinAtr] = useState(cfg.atrDef)    // ATR % of this tf's bar — hides SPAC-like $10 shells
   const [hideSeam, setHideSeam] = useState(true)
   const [sortKey, setSortKey] = useState('eps')
   const [search, setSearch] = useState('')
   const [copied, setCopied] = useState(false)
 
-  const qs = `?lookback=${params.lookback}&vol_x=${params.vol_x}&min_eps=${params.min_eps}&min_span=${params.min_span}`
+  const qs = `?lookback=${params.lookback}&vol_x=${params.vol_x}&min_eps=${params.min_eps}&min_span=${params.min_span}&tf=${tf}`
   useEffect(() => {
     let dead = false
     setLoading(true); setErr(null)
@@ -99,13 +109,13 @@ function ZonesView({ switcher }) {
           </div>
           <div className="flex flex-wrap gap-1.5 items-center text-[11px] text-md-on-surface-var">
             <label>window <select className={sel} value={params.lookback} onChange={setP('lookback')}>
-              {[120, 180, 250].map(v => <option key={v} value={v}>{v} bars</option>)}</select></label>
+              {cfg.lookback.map(v => <option key={v} value={v}>{v} bars ({approx(tf, v)})</option>)}</select></label>
             <label>spike ≥ <select className={sel} value={params.vol_x} onChange={setP('vol_x')}>
               {[2, 3, 5].map(v => <option key={v} value={v}>×{v}</option>)}</select></label>
             <label>episodes ≥ <select className={sel} value={params.min_eps} onChange={setP('min_eps')}>
               {[3, 4, 5].map(v => <option key={v} value={v}>{v}</option>)}</select></label>
             <label>span ≥ <select className={sel} value={params.min_span} onChange={setP('min_span')}>
-              {[20, 40, 60].map(v => <option key={v} value={v}>{v} bars</option>)}</select></label>
+              {cfg.span.map(v => <option key={v} value={v}>{v} bars ({approx(tf, v)})</option>)}</select></label>
           </div>
           <div className="flex flex-wrap gap-1.5 items-center text-[11px] text-md-on-surface-var">
             {Object.entries(REL).map(([k, v]) => (
@@ -125,8 +135,8 @@ function ZonesView({ switcher }) {
               {[0, 1, 2, 5, 10, 21].map(v => <option key={v} value={v}>{v}</option>)}</select></label>
             <label>$vol ≥ <select className={sel} value={minDv} onChange={e => setMinDv(Number(e.target.value))}>
               {[0, 0.5, 1, 5, 20].map(v => <option key={v} value={v}>{v}M</option>)}</select></label>
-            <label title="ATR as % of price — hides $10 SPAC shells">ATR ≥ <select className={sel} value={minAtr} onChange={e => setMinAtr(Number(e.target.value))}>
-              {[0, 1, 2, 4].map(v => <option key={v} value={v}>{v}%</option>)}</select></label>
+            <label title={`ATR of one ${cfg.label} bar as % of price — hides $10 SPAC shells`}>ATR ≥ <select className={sel} value={minAtr} onChange={e => setMinAtr(Number(e.target.value))}>
+              {cfg.atr.map(v => <option key={v} value={v}>{v}%</option>)}</select></label>
             <label className="flex items-center gap-1" title="an open ≥ 3× or ≤ ⅓ of the prior close in the window — an unadjusted split suspect">
               <input type="checkbox" checked={hideSeam} onChange={e => setHideSeam(e.target.checked)} />hide split?</label>
           </div>
@@ -180,11 +190,11 @@ function ZonesView({ switcher }) {
               ))}
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <CodeCandleChart ticker={selected} tf="1d" initialLimit={2000}
+              <CodeCandleChart key={tf} ticker={selected} tf={tf} dbIntraday initialLimit={2000}
                 height={520} zoneSource="spike" zoneQuery={qs} showBarSelector={false} />
             </div>
             <div className="text-[11px] text-md-on-surface-var leading-relaxed">
-              სპაიკი = მოცულობა ≥ ×{params.vol_x} 20-დღიან საშუალოზე · ≤ 5 ბარით დაშორებული სპაიკები ერთი ეპიზოდია ·
+              სპაიკი = მოცულობა ≥ ×{params.vol_x} {tf === '1h' ? 'იმავე საათის ბოლო 20 სესიის საშუალოზე' : '20-ბარიან საშუალოზე'} · ≤ {tf === '1h' ? 7 : tf === '1w' ? 2 : 5} ბარით დაშორებული სპაიკები ერთი ეპიზოდია ·
               ზონა = ფასი, რომელსაც ≥ {params.min_eps} სხვადასხვა ეპიზოდის ბარი ფარავს, პირველიდან ბოლომდე ≥ {params.min_span} ბარი ·
               ზოლი = ამ ბარების low-ებისა და high-ების მედიანა · visits = რამდენჯერ დაბრუნდა close ზოლში მის გარეთ ყოფნის შემდეგ.
               ფერადი სანთლები = ზონის სპაიკ-ბარები.
