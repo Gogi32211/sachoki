@@ -445,6 +445,7 @@ function KpiRow({ ov, dv }) {
 
 function LastRun({ ov, onOpenChart }) {
   const [all, setAll] = useState(false)
+  const [open, setOpen] = useState({})
   const dec = (ov?.decisions || []).filter(d => d.ticker !== '—')
   const show = all ? dec : dec.slice(0, 8)
   // status + time from the run journal (runs.jsonl), not from the report file (Brain Map audit 2026-11-01)
@@ -452,7 +453,7 @@ function LastRun({ ov, onOpenChart }) {
   const at = r ? `${(r.ended || r.started || '').replace('T', ' ').slice(0, 16)} · ${r.state}${r.data_session ? ' · data ' + r.data_session : ''}`
     : ((ov?.health || []).find(h => h.check === 'Paper loop')?.detail || '').replace('last run ', '')
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
+    <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
       <div className="text-sm font-semibold text-slate-200 mb-2">🧾 ბოლო გაშვებამ რა გააკეთა <span className="text-[11px] font-normal text-slate-500">{at}</span></div>
       {r?.state === 'blocked' && <div className="mb-2 text-[12px] px-2 py-1 rounded bg-red-950/60 border border-red-800 text-red-200">⛔ გაშვება შეჩერდა — ორდერი არ დაიდო: {r.detail}</div>}
       {r?.state === 'error' && <div className="mb-2 text-[12px] px-2 py-1 rounded bg-red-950/60 border border-red-800 text-red-200">✖ გაშვება ჩავარდა: {r.detail}</div>}
@@ -467,7 +468,7 @@ function LastRun({ ov, onOpenChart }) {
               <span className={`px-1.5 rounded shrink-0 ${cls}`}>{isFull ? '📗 ' : '📘 '}{d.action}</span>
               <button className="font-bold text-sky-300 hover:underline shrink-0" onClick={() => onOpenChart?.({ ticker: d.ticker })}>{d.ticker}</button>
               {d.level != null && <span className="text-slate-400 font-mono shrink-0">${d.level}</span>}
-              <span className="text-slate-500 truncate" title={d.why}>{d.why}</span>
+              <span className={`min-w-0 break-words text-slate-500 cursor-pointer ${open[d.id] ? '' : 'line-clamp-2'}`} title={d.why} onClick={() => setOpen(o => ({ ...o, [d.id]: !o[d.id] }))}>{d.why}</span>
             </div>
           )
         })}
@@ -480,7 +481,7 @@ function LastRun({ ov, onOpenChart }) {
 function Holdings({ dv, onOpenChart, pendingNode }) {
   const { pos } = dv
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
+    <div className="min-w-0 overflow-x-auto rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
       <div className="text-sm font-semibold text-slate-200 mb-2">💼 რა მიჭირავს — {pos.length} პოზიცია <span className="text-[11px] font-normal text-slate-500">ფასები {pos[0]?.last_date || '—'}</span></div>
       {pos.length > 0 && (
         <table className="w-full text-[12px]">
@@ -626,7 +627,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
     <div className="space-y-4">
       <NeedsYou ov={ov} dv={dv} onChanged={onChanged} onAutoAnswer={onAutoAnswer} answering={answering} />
       <KpiRow ov={ov} dv={dv} />
-      <div className="grid lg:grid-cols-[1fr_1.4fr] gap-4 items-start">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-4 items-start">
         <LastRun ov={ov} onOpenChart={onOpenChart} />
         <Holdings dv={dv} onOpenChart={onOpenChart} pendingNode={pendingNode} />
       </div>
