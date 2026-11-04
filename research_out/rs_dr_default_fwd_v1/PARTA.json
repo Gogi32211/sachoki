@@ -1,0 +1,119 @@
+{
+ "ZONE_RETEST": {
+  "gate_variants": [
+   "Zone-Retest🕐DR"
+  ],
+  "gated_share": 0.108,
+  "paired_days": 4167,
+  "delta": 0.385
+ },
+ "WASHOUT": {
+  "gate_variants": [
+   "Washout🏆RS",
+   "Washout🕐DR"
+  ],
+  "gated_share": 0.135,
+  "paired_days": 2234,
+  "delta": 0.794
+ },
+ "RTB_BASE": {
+  "gate_variants": [
+   "RTB-Base🏆RS",
+   "RTB-Base🕐DR"
+  ],
+  "gated_share": 0.121,
+  "paired_days": 3195,
+  "delta": 0.725
+ },
+ "QZ_CAPIT": {
+  "gate_variants": [
+   "QZ-Capit🏆RS",
+   "QZ-Capit🕐DR"
+  ],
+  "gated_share": 0.256,
+  "paired_days": 3854,
+  "delta": 0.474
+ },
+ "ATOMIC": {
+  "gate_variants": [
+   "Atomic🏆RS💎"
+  ],
+  "gated_share": 0.284,
+  "paired_days": 3985,
+  "delta": 0.76
+ },
+ "CONFLUENCE": {
+  "gate_variants": [
+   "🎯Cluster🏆RS"
+  ],
+  "gated_share": 0.255,
+  "paired_days": 3913,
+  "delta": 0.023
+ },
+ "G3": {
+  "gate_variants": [
+   "G3→G3🕐DR",
+   "⚡G3-Abs🏆RS"
+  ],
+  "gated_share": 0.155,
+  "paired_days": 1853,
+  "delta": 0.319
+ },
+ "D_L1": {
+  "gate_variants": [
+   "D+L1🏆RS"
+  ],
+  "gated_share": 0.38,
+  "paired_days": 1771,
+  "delta": 1.184
+ },
+ "SPRING": {
+  "gate_variants": [
+   "Spring🏆RS"
+  ],
+  "gated_share": 0.149,
+  "paired_days": 469,
+  "delta": 0.683
+ },
+ "L43": {
+  "gate_variants": [
+   "L43-TRIPLE🏆RS",
+   "L43-TRIPLE🕐DR"
+  ],
+  "gated_share": 0.198,
+  "paired_days": 283,
+  "delta": -0.174
+ },
+ "_pooled": {
+  "pairs": 25724,
+  "delta": 0.529,
+  "years": {
+   "2004": 0.58,
+   "2005": 1.22,
+   "2006": 0.5,
+   "2007": 1.36,
+   "2008": -0.32,
+   "2009": -1.93,
+   "2010": -0.25,
+   "2011": 0.67,
+   "2012": -0.24,
+   "2013": 1.47,
+   "2014": -0.85,
+   "2015": 1.31,
+   "2016": -0.92,
+   "2017": 1.52,
+   "2018": 0.91,
+   "2019": 1.02,
+   "2020": 0.81,
+   "2021": 2.48
+  },
+  "pos_years": "12/18",
+  "same_sign_next_year": 0.53,
+  "eras": {
+   "2004-07": 0.934,
+   "2008-14": -0.183,
+   "2015-21": 0.978
+  },
+  "families_positive": "9/10"
+ }
+}
