@@ -208,6 +208,18 @@ def _h1dr(st):
     return False, 1.0, "no 1H dual-reclaim (normal — not a suppressor)"
 
 
+def _rs_dr_default(st):
+    # 🏆🕐 RS/DR default (user ✅ 2026-11-04 "esec chavrtot brainshi exlave", size ×0.5 chosen): in these families a fire with
+    # NEITHER RS-intact NOR a 1H dual-reclaim is sized at half. Evidence: RS_DR_DEFAULT_FWD_V1 part A, 2004-21 — family fires that
+    # carry a 🏆RS / 🕐DR variant beat the same family's other fires on the same date by +0.53 pp (9/10 families, 12/18 years;
+    # 2008-14 era −0.18). That period was already seen (VARIANT_SWITCH_V1) → the decisive check is forward, read 2027-08-15
+    # (seal f0875b62fee9d871). If the forward read does NOT confirm, remove this gate.
+    if st["rs_intact"] or st["h1_dr"]:
+        return False, 1.0, "RS intact or 1H dual-reclaim — the family's RS/DR version"
+    return False, 0.5, ("neither RS-intact nor 1H dual-reclaim — RS/DR default ×0.5 "
+                        "(2004-21 +0.53 pp same-date, seen; forward read 2027-08-15)")
+
+
 def _sector_lag(st):
     # 🥇 LEAD-in-LAG (2026-08-06, user's own hypothesis, validated per-edge): rs_intact says
     # the STOCK is strong vs its sector; this adds that the SECTOR is weak vs SPY (20d
@@ -321,6 +333,7 @@ GATES: list[Gate] = [
     Gate("gate_hurst_rough", "🌀 Path roughness (Hurst)", ("hurst",), _hurst),
     Gate("gate_conso_compression", "❄️ Compression state", ("conso",), _conso),
     Gate("gate_rs", "🏆 RS integrity", ("rs_intact",), _rs),
+    Gate("gate_rs_dr_default", "🏆🕐 RS/DR default", ("rs_intact", "h1_dr"), _rs_dr_default),
     Gate("gate_sector_lag", "🥇 Leader-in-laggard", ("lead_in_lag",), _sector_lag),
     Gate("gate_macro_vix", "🌡️ Macro VIX-up", ("macro_vix_up",), _macro_vix),
     Gate("gate_adx_trend", "📐 ADX trend-up regime", ("adx_trend_up",), _adx_trend),
@@ -341,6 +354,7 @@ GATE_MODE = {
     "gate_sector_lag":        ("size",   "×1.15 booster (leader in a lagging sector); 2021-26 per-edge DSR; exempt D+L1"),
     "gate_wk_evidence":       ("size",   "×1.1 booster; WEEKLY_CTX_V1 VERIFY 2024-26 (MINE +0.65)"),
     "gate_wk_repeat":         ("size",   "×0.8 haircut; WEEKLY_CTX_V1 VERIFY 2024-26"),
+    "gate_rs_dr_default":     ("size",   "×0.5 when neither RS-intact nor 1H-DR, 12 setups in 6 families (user ✅ 2026-11-04); 2004-21 +0.53 seen, forward read 2027-08-15"),
     "gate_season_decmar":     ("report", "Dec-Mar: 2021-26 only, not supported on 2004-21"),
     "gate_no_vol_event":      ("report", "not supported on 2004-21 (GATES_HIST_V1)"),
     "gate_vspike":            ("report", "≈ 0 within setup on 2004-21 and 2021-26"),
@@ -375,6 +389,10 @@ _HURST_EXEMPT = {"spring", "wyckoff_spring"}
 # and the 🌡️ VIX-up context measured negative on L43 (worst +2.27 → −5.71).
 _LEAD_EXEMPT = {"dl1", "d_l1_reversal"}
 _VIXUP_EXEMPT = {"l43triple", "l43triple_quiet"}
+# 🏆🕐 RS/DR default applies only to these Brain setups (families with a positive RS/DR contrast on 2004-21: Zone-Retest, Washout,
+# RTB-Base, QZ-Capit, G3, D+L1). Confluence (+0.02) and L43 (−0.17) are deliberately not in it.
+_RSDR_FAMILY = {"zrt_l46", "washout", "washout_iv", "washout_vs", "rtb_base", "qz_capit",
+                "g3_gap", "g3abs", "g3abs_mid", "g3g3rl", "g3rl", "d_l1_reversal"}
 
 
 def evaluate(state: dict, edge_id: str = "") -> dict:
@@ -392,6 +410,10 @@ def evaluate(state: dict, edge_id: str = "") -> dict:
         if g.fid == "gate_conso_compression" and edge_id in _CONSO_EXEMPT:
             checks.append({"id": g.fid, "title": g.title, "applicable": False, "veto": False,
                            "mult": 1.0, "note": f"exempt — {edge_id} requires range expansion"})
+            continue
+        if g.fid == "gate_rs_dr_default" and edge_id not in _RSDR_FAMILY:
+            checks.append({"id": g.fid, "title": g.title, "applicable": False, "veto": False,
+                           "mult": 1.0, "note": "not one of the RS/DR-default setups"})
             continue
         if g.fid == "gate_hurst_rough" and edge_id in _HURST_EXEMPT:
             checks.append({"id": g.fid, "title": g.title, "applicable": False, "veto": False,
