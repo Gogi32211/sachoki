@@ -1538,6 +1538,20 @@
   }
  },
  {
+  "dir": "regime_veto_v1",
+  "name": "REGIME_VETO_V1",
+  "sealed": "2026-11-04",
+  "seal": "a7a98333b630c63e",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_BOOK_VETO.": "STOP",
+   "H2_BREADTH.": "STOP"
+  }
+ },
+ {
   "dir": "reset_zone_v1",
   "name": "RESET_ZONE_V1",
   "sealed": "2026-10-26",
