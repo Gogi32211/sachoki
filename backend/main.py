@@ -816,11 +816,11 @@ def triangles_ticker(ticker: str, tf: str = "1d", lookback: int = 1000):
 
 
 @app.get("/api/furie/fit")
-def furie_fit(c: str, ahead: int = 5):
-    """〰 FURIE chart curves for one 32-bar segment: c = comma-separated closes (oldest → newest); backend/furie.py."""
+def furie_fit(c: str, ahead: int = 5, n: int = 32):
+    """〰 FURIE chart curves for one segment of n = 32 | 128 bars: c = comma-separated closes (oldest → newest); backend/furie.py."""
     from furie import fit_segment
     try:
-        return fit_segment([float(x) for x in c.split(",") if x.strip()], ahead=max(0, min(ahead, 20)))
+        return fit_segment([float(x) for x in c.split(",") if x.strip()], ahead=max(0, min(ahead, 20)), N=128 if n == 128 else 32)
     except Exception as e:
         return {"error": str(e)}
 

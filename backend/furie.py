@@ -11,7 +11,8 @@ Six formula families are fitted by least squares (the non-linear rate / frequenc
   W  WAVE     y = C + B·s + e^{−γ s} [A cos ω s + D sin ω s]                damped string mode (6)
   J  BESSEL   y = C + B·s + A J₀(α(s+1)) + D J₁(α(s+1))                    decaying ring after a shock (5)
 best = the lowest BIC (N ln(RSS/N) + p ln N), so a formula with more terms has to earn them.
-Per bar: fu = best code, fu_r2 = its R² % (MATCH), fu_rms = typical deviation % (DEVIATION), fu_z = the last bar's
+Per bar (32-bar segment; the same for 128 bars as fu2_*, and fu_x = the 32 × 128 interaction, see _inter):
+fu = best code, fu_r2 = its R² % (MATCH), fu_rms = typical deviation % (DEVIATION), fu_z = the last bar's
 deviation in rms units, fu_sk = out-of-sample skill %: the family chosen on bars t-31..t-5 extrapolated over t-4..t versus
 "price unchanged" (> 0 = the formula's continuation beat the flat guess), fu_all = R² % of every family, fu_per / fu_ph =
 period (bars) and phase of the oscillation for W / F (crest · falling · trough · rising).
@@ -23,13 +24,13 @@ from __future__ import annotations
 import numpy as np
 from scipy.special import j0, j1
 
-N = 32          # segment length (bars)
-H = 5           # out-of-sample tail: fit on the first N−H bars, extrapolate over the last H
+N = 32          # short segment (bars)
+N2 = 128        # long segment (user 2026-11-04: "32 da damatebit 128 … mati urtiertqmedebit") — fields fu2_*
+H = 5           # out-of-sample tail: fit on the first n−H bars, extrapolate over the last H
 NAMES = {"-": "ხაზი (LINE)", "L": "ლეჟანდრი (LEGENDRE)", "F": "ფურიე (FOURIER)", "H": "სითბო (HEAT)", "W": "ტალღა (WAVE)",
          "J": "ბესელი (BESSEL)"}
 PARAMS = {"-": 2, "L": 4, "F": 8, "H": 4, "W": 6, "J": 5}
 _K = np.geomspace(0.01, 0.6, 14)
-_P = np.geomspace(6, 2 * N, 16)
 _G = (0.0, 0.03, 0.08, 0.15)
 _A = np.geomspace(0.08, 2.0, 14)
 
@@ -43,15 +44,20 @@ def _bases(s: np.ndarray, n_seg: int) -> dict:
            "F": [((), np.c_[one, s, *[f(2 * np.pi * k * s / n_seg) for k in (1, 2, 3) for f in (np.cos, np.sin)]])],
            "H": [((k,), np.c_[one, np.exp(-k * s), np.exp(-4 * k * s)]) for k in _K],
            "W": [((p, g), np.c_[one, s, np.exp(-g * s) * np.cos(2 * np.pi * s / p), np.exp(-g * s) * np.sin(2 * np.pi * s / p)])
-                 for p in _P for g in _G],
+                 for p in np.geomspace(6, 2 * n_seg, 16) for g in _G],
            "J": [((a,), np.c_[one, s, j0(a * (s + 1)), j1(a * (s + 1))]) for a in _A]}
     return out
 
 
-_S = np.arange(N, dtype=float)
-_FULL = _bases(_S, N)
-_TRAIN = _bases(_S[: N - H], N)
-_EXT = _bases(np.arange(N + H, dtype=float), N)          # rows 0..N+H-1: the fitted segment and H bars beyond it
+_SETS: dict = {}
+
+
+def _sets(n: int) -> tuple[dict, dict, dict]:
+    """(full, train, ext) bases for a segment of n bars; ext rows 0..n+H-1 = the segment and H bars beyond it."""
+    if n not in _SETS:
+        s = np.arange(n, dtype=float)
+        _SETS[n] = (_bases(s, n), _bases(s[: n - H], n), _bases(np.arange(n + H, dtype=float), n))
+    return _SETS[n]
 
 
 def _fit(Y: np.ndarray, fams: dict) -> dict:
@@ -90,8 +96,9 @@ def _phase(f: str, coef: np.ndarray, grid: tuple, s_last: float, n_seg: int) -> 
     return round(float(per), 1), lab
 
 
-def describe(close: np.ndarray) -> list[dict | None]:
-    """one dict per bar (None for the first N−1 bars or a window with a non-positive close)."""
+def describe(close: np.ndarray, N: int = N) -> list[dict | None]:
+    """one dict per bar (None for the first N−1 bars or a window with a non-positive close); N = segment length."""
+    _FULL, _TRAIN, _EXT = _sets(N)
     c = np.asarray(close, float); n = len(c)
     out: list[dict | None] = [None] * n
     if n < N:
@@ -129,7 +136,9 @@ def describe(close: np.ndarray) -> list[dict | None]:
         resid = Y[r] - cf[r] @ X.T
         rms = float(np.sqrt(rss[r] / N))
         per, ph = _phase(f, cf[r], _FULL[f][gi[r]][0], N - 1, N)
+        fit = cf[r] @ X.T
         out[idx[r]] = {
+            "fu_sl": round(float(fit[-1] - fit[-2]), 2),          # slope of the fitted curve at the last bar, % per bar
             "fu": f, "fu_r2": int(round(100 * (1 - rss[r] / tss[r]))) if tss[r] > 0 else 0,
             "fu_rms": round(rms, 2), "fu_z": round(float(resid[-1] / rms), 1) if rms > 0 else 0.0,
             "fu_sk": int(round(100 * float(np.clip(skill[r], -9.99, 1)))), "fu_tr": fams[best_tr[r]],
@@ -139,19 +148,41 @@ def describe(close: np.ndarray) -> list[dict | None]:
     return out
 
 
+def _inter(a: dict, b: dict) -> str:
+    """32 × 128 interaction: direction of the two fitted curves at the last bar (short then long: ↑↑ ↓↓ ↓↑ pullback inside a
+    rise, ↑↓ bounce inside a fall, → when |slope| < 0.05 %/bar) + where the last bar stands on both (z ≥ 2 = ⇈/⇊ stretched
+    on BOTH scales, opposite signs = ⇅ short stretched against the long)."""
+    d = lambda x: "→" if abs(x) < 0.05 else ("↑" if x > 0 else "↓")
+    tag = d(a["fu_sl"]) + d(b["fu_sl"])
+    za, zb = a["fu_z"], b["fu_z"]
+    if za >= 2 and zb >= 2:
+        tag += "⇈"
+    elif za <= -2 and zb <= -2:
+        tag += "⇊"
+    elif abs(za) >= 2 and za * zb < 0:
+        tag += "⇅"
+    return tag
+
+
 def attach_bars(result: list, ticker: str | None = None) -> None:
-    """Adds fu, fu_r2, fu_rms, fu_z, fu_sk, fu_tr, fu_all, fu_per, fu_ph to /api/bar_signals bars (any tf)."""
+    """/api/bar_signals: fu* = the 32-bar segment, fu2_* = the 128-bar segment, fu_x = their interaction."""
     if len(result) < N:
         return
     c = np.array([float(b.get("close") or np.nan) for b in result])
-    for b, d in zip(result, describe(c)):
+    short, long_ = describe(c, N), describe(c, N2) if len(result) >= N2 else [None] * len(result)
+    for b, d, e in zip(result, short, long_):
         if d:
             b.update(d)
+        if e:
+            b.update({"fu2" + k[2:]: v for k, v in e.items()})
+        if d and e:
+            b["fu_x"] = _inter(d, e)
 
 
-def fit_segment(closes: list[float], ahead: int = H) -> dict:
+def fit_segment(closes: list[float], ahead: int = H, N: int = N) -> dict:
     """Chart curves for ONE segment (the last N closes given): every family's fitted prices on the segment plus `ahead`
     bars of extrapolation, and the out-of-sample curve (fitted on the first N−H bars, extrapolated to the end + ahead)."""
+    _FULL, _TRAIN, _EXT = _sets(N)
     c = np.asarray(closes, float)[-N:]
     if len(c) < N or not (np.isfinite(c).all() and (c > 0).all()):
         return {"error": f"need {N} positive closes"}
