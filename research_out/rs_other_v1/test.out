@@ -1,0 +1,39 @@
+[   55s] fires 1248172 RS share 0.579
+[   56s] pairs 28166 setups 33
+[   59s] H1 {'MINE': 0.102, 'VERIFY': 0.523, 'pooled': 0.315, 'block_lb': 0.034, 'years_pos': '14/18', 'max_year_share': 0.195, 'same_sign_next_year': 0.76, 'lag1_r': 0.13, 'eras': {'2004-07': 0.564, '2008-14': -0.101, '2015-21': 0.55}, 'verdict': 'STOP'}
+[   59s] years {'2004': 0.92, '2005': 0.64, '2006': 0.22, '2007': 0.57, '2008': -0.63, '2009': -2.28, '2010': -0.65, '2011': 1.13, '2012': 0.08, '2013': 0.21, '2014': 0.63, '2015': 0.45, '2016': -1.23, '2017': 1.1, '2018': 0.41, '2019': 0.95, '2020': 0.14, '2021': 2.43}
+[   59s] H2 {'setups_ge100_pairs': 23, 'positive': 18, 'share': 0.783, 'sign_p': 0.0053, 'verdict': 'STOP'}
+[   59s]   🧲Z9-HL 🟡watch                {'pairs': 29, 'mean': 3.68, 'MINE': 0.439, 'VERIFY': 8.273, 'rs_share': 0.614}
+[   59s]   Z11-T11                      {'pairs': 106, 'mean': 2.386, 'MINE': 1.749, 'VERIFY': 3.25, 'rs_share': 0.228}
+[   59s]   T1-CapBounce                 {'pairs': 84, 'mean': 1.92, 'MINE': 2.308, 'VERIFY': 1.567, 'rs_share': 0.324}
+[   59s]   🌀Engulf-AbsRev🟡              {'pairs': 261, 'mean': 1.783, 'MINE': 1.593, 'VERIFY': 2.02, 'rs_share': 0.982}
+[   59s]   ND→SC→L46 🕐                  {'pairs': 47, 'mean': 1.534, 'MINE': 1.452, 'VERIFY': 1.636, 'rs_share': 0.188}
+[   59s]   👑Z1G-CROWN 🟡watch            {'pairs': 161, 'mean': 1.421, 'MINE': 2.485, 'VERIFY': 0.395, 'rs_share': 0.4}
+[   59s]   L34camp→REV                  {'pairs': 120, 'mean': 1.127, 'MINE': 1.723, 'VERIFY': 0.604, 'rs_share': 0.197}
+[   59s]   H1-bottom                    {'pairs': 1017, 'mean': 1.008, 'MINE': 0.803, 'VERIFY': 1.233, 'rs_share': 0.139}
+[   59s]   🪨+ T1G-NB·L34pre             {'pairs': 2, 'mean': 0.856, 'MINE': 8.53, 'VERIFY': -6.818, 'rs_share': 0.986}
+[   59s]   🎬StopVol-Deep                {'pairs': 77, 'mean': 0.679, 'MINE': 0.658, 'VERIFY': 0.707, 'rs_share': 0.978}
+[   59s]   🎯Confluence💎89+              {'pairs': 1739, 'mean': 0.513, 'MINE': 0.486, 'VERIFY': 0.529, 'rs_share': 0.296}
+[   59s]   P55                          {'pairs': 3728, 'mean': 0.503, 'MINE': 0.647, 'VERIFY': 0.368, 'rs_share': 0.425}
+[   59s]   🧺SEQ-20 🟡watch               {'pairs': 146, 'mean': 0.439, 'MINE': -1.979, 'VERIFY': 1.944, 'rs_share': 0.558}
+[   59s]   H1-bottom🌀SC                 {'pairs': 432, 'mean': 0.419, 'MINE': 1.012, 'VERIFY': -0.225, 'rs_share': 0.229}
+[   59s]   NS→SC                        {'pairs': 216, 'mean': 0.393, 'MINE': 0.142, 'VERIFY': 0.677, 'rs_share': 0.266}
+[   59s]   Parabola                     {'pairs': 4040, 'mean': 0.386, 'MINE': 0.263, 'VERIFY': 0.5, 'rs_share': 0.769}
+[   59s]   🧊Coil-Floor                  {'pairs': 1754, 'mean': 0.269, 'MINE': -0.101, 'VERIFY': 0.776, 'rs_share': 0.969}
+[   59s]   HighBase-15mDip              {'pairs': 3295, 'mean': 0.238, 'MINE': 0.378, 'VERIFY': 0.122, 'rs_share': 0.7}
+[   59s]   FailedBear-Turn              {'pairs': 367, 'mean': 0.206, 'MINE': 0.701, 'VERIFY': -0.221, 'rs_share': 0.268}
+[   59s]   🎬StopVol-Confirm             {'pairs': 140, 'mean': 0.189, 'MINE': -1.494, 'VERIFY': 2.188, 'rs_share': 0.991}
+[   59s]   ppr×NS 🕐24-26 🟡watch         {'pairs': 2463, 'mean': 0.126, 'MINE': 0.224, 'VERIFY': 0.035, 'rs_share': 0.45}
+[   59s]   🎯Confluence≥3                {'pairs': 3910, 'mean': 0.113, 'MINE': -0.552, 'VERIFY': 0.814, 'rs_share': 0.26}
+[   59s]   L43-TRIPLE🔇QUIET             {'pairs': 200, 'mean': 0.074, 'MINE': -0.026, 'VERIFY': 0.191, 'rs_share': 0.219}
+[   59s]   L43-TRIPLE                   {'pairs': 291, 'mean': 0.0, 'MINE': -0.976, 'VERIFY': 1.296, 'rs_share': 0.206}
+[   59s]   🎯Confluence≥4                {'pairs': 2762, 'mean': -0.002, 'MINE': -0.915, 'VERIFY': 1.012, 'rs_share': 0.231}
+[   59s]   Engulf-L46                   {'pairs': 47, 'mean': -0.174, 'MINE': 1.783, 'VERIFY': -2.816, 'rs_share': 0.215}
+[   59s]   L43-TRIPLE🕯️mid              {'pairs': 67, 'mean': -0.177, 'MINE': 2.807, 'VERIFY': -3.252, 'rs_share': 0.216}
+[   59s]   L43🔵dwell                    {'pairs': 244, 'mean': -0.204, 'MINE': -1.322, 'VERIFY': 1.204, 'rs_share': 0.197}
+[   59s]   Engulf-Abs                   {'pairs': 181, 'mean': -0.565, 'MINE': -0.736, 'VERIFY': -0.385, 'rs_share': 0.217}
+[   59s]   Engulf-Abs-Lⁿ                {'pairs': 134, 'mean': -0.599, 'MINE': 0.731, 'VERIFY': -2.239, 'rs_share': 0.222}
+[   59s]   🔄DualReclaim deep            {'pairs': 66, 'mean': -0.837, 'MINE': -0.294, 'VERIFY': -2.088, 'rs_share': 0.952}
+[   59s]   T1-CapBounce🌀SC              {'pairs': 25, 'mean': -1.513, 'MINE': 0.682, 'VERIFY': -2.976, 'rs_share': 0.322}
+[   59s]   Z-Absorb-Turn                {'pairs': 15, 'mean': -4.227, 'MINE': -3.525, 'VERIFY': -5.281, 'rs_share': 0.337}
+[   59s] done STOP STOP
