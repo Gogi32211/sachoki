@@ -784,6 +784,37 @@ def spike_retest_ticker(ticker: str, vol_x: float = 3.0, within: int = 10, recen
         return {"ticker": ticker.upper(), "zones": [], "error": str(e)}
 
 
+@app.get("/api/triangles/scan")
+def triangles_scan(tf: str = "1d", recent: int | None = None):
+    """△ converging-trendline triangles / wedges — forming now or broken in the last `recent` bars (watchlist)."""
+    from ai_journal.triangles import scan
+    from ai_journal.db import get_journal_conn
+    try:
+        res = scan(tf=tf, recent=recent)
+        try:
+            with get_journal_conn() as j:
+                meta = {r[0]: (r[1], r[2]) for r in j.execute("SELECT ticker,name,sector FROM ticker_meta").fetchall()}
+            for r in res["rows"]:
+                r["name"], r["sector"] = meta.get(r["ticker"], ("", ""))
+        except Exception:
+            pass
+        return res
+    except Exception as e:
+        log.warning("triangles scan failed: %s", e)
+        return {"as_of": None, "rows": [], "error": str(e)}
+
+
+@app.get("/api/triangles/{ticker}")
+def triangles_ticker(ticker: str, tf: str = "1d", lookback: int = 1000):
+    """△ every non-overlapping triangle / wedge of the ticker's last `lookback` bars (chart overlay)."""
+    from ai_journal.triangles import for_ticker
+    try:
+        return for_ticker(ticker, tf=tf, lookback=lookback)
+    except Exception as e:
+        log.warning("triangles failed for %s: %s", ticker, e)
+        return {"ticker": ticker.upper(), "patterns": [], "error": str(e)}
+
+
 @app.get("/api/hv-zones/history/{ticker}")
 def hv_zones_history(ticker: str, vol_min: float = 5.0,
                      from_date: str | None = None, limit: int = 500):

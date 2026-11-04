@@ -168,6 +168,7 @@ export default function CodeCandleChart({
                          // (parent supplies its own settings/controls)
   highlightTime = null,  // Superchart date link: a bar's date ('YYYY-MM-DD' / intraday stamp) → yellow column
   onBarClick,            // (key) => … — a click on a candle reports its time ('YYYY-MM-DD' or unix seconds)
+  overlayLines = null,   // [{points: [{time, value}], color, width, style, title}] — straight segments drawn by the parent (△ Triangles)
 }) {
   const containerRef = useRef(null)
   const overlayRef   = useRef(null)
@@ -293,6 +294,7 @@ export default function CodeCandleChart({
   const [tlLoading, setTlLoading] = useState(false)
   const [tlHeadline, setTlHeadline] = useState(null)
   const tlSeriesRef = useRef([])
+  const ovlSeriesRef = useRef([])           // △ parent overlayLines
   // ⬇ ACC_TR step zones (2026-10-25): dashed segment at each ACC_TR onset's low, until the next step (or 60 bars)
   const [showAcc, setShowAcc] = useState(false)
   const accSeriesRef = useRef([])
@@ -1309,6 +1311,26 @@ export default function CodeCandleChart({
       .finally(() => { if (!dead) setTlLoading(false) })
     return () => { dead = true }
   }, [ticker, tf, showTrendlines, limit])
+
+  // △ parent-supplied straight segments (Triangles tab: upper / lower line of each pattern). Intraday stamps → unix seconds.
+  const overlayKey = JSON.stringify(overlayLines || [])
+  useEffect(() => {
+    const chart = chartRef.current
+    for (const s of ovlSeriesRef.current) { try { chart.removeSeries(s) } catch {} }
+    ovlSeriesRef.current = []
+    if (!chart || !overlayLines?.length) return
+    const tk = (d) => isIntradayTf(tf) ? Math.floor(Date.parse(String(d).replace(' ', 'T').slice(0, 19) + 'Z') / 1000) : String(d).slice(0, 10)
+    for (const ln of overlayLines) {
+      const pts = (ln.points || []).map(p => ({ time: tk(p.time), value: p.value }))
+      if (pts.length < 2 || pts[0].time === pts[pts.length - 1].time) continue
+      const s = chart.addLineSeries({
+        color: ln.color || 'rgba(251,146,60,0.9)', lineWidth: ln.width ?? 2, lineStyle: ln.style ?? 0,
+        priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, title: ln.title || '',
+      })
+      s.setData(pts)
+      ovlSeriesRef.current.push(s)
+    }
+  }, [overlayKey, ticker, tf, limit])
 
   // ⬇ ACC_TR step zones — /api/acc-steps: #1 orange, #2+ red; dashed (a zone that usually breaks, not a support).
   useEffect(() => {

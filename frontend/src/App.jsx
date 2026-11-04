@@ -49,6 +49,7 @@ const ComboLabPanel         = lazy(() => import('./components/ComboLabPanel'))
 const IndustryPulsePanel    = lazy(() => import('./components/IndustryPulsePanel'))
 const HVZonesPanel          = lazy(() => import('./components/HVZonesPanel'))
 const SpikeZonesPanel       = lazy(() => import('./components/SpikeZonesPanel'))
+const TrianglesPanel        = lazy(() => import('./components/TrianglesPanel'))
 const GannZonesPanel        = lazy(() => import('./components/GannZonesPanel'))
 const ZoneEdgePanel         = lazy(() => import('./components/ZoneEdgePanel'))
 const CompanyIntelPanel     = lazy(() => import('./components/CompanyIntelPanel'))
@@ -120,6 +121,7 @@ const TAB_GROUPS = [
       { id: 'pulse',   label: '📡 Industry Pulse' },
       { id: 'hvzones', label: '🎯 HV-Zones' },
       { id: 'spikezones', label: '🔁 Spike-Zones' },
+      { id: 'triangles', label: '△ Triangles' },
       { id: 'gannzones', label: '📐 Gann Zones' },
       { id: 'zoneedge', label: '📊 Zone Edge' },
       { id: 'companyintel', label: '🏢 Company Intel' },
@@ -158,7 +160,7 @@ const TF_OPTIONS = ['1w', '1d', '4h', '1h', '30m', '15m']
 
 // Tabs that manage their own chart or don't need the global chart
 // superchart now embeds its own unified CodeCandleChart, so hide the global one there
-const NO_CHART_TABS = new Set(['turbo', 'dashboard', 'brain', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
+const NO_CHART_TABS = new Set(['turbo', 'dashboard', 'brain', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'triangles', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
 
 export default function App() {
   const [watchlist, setWatchlist] = useState(
@@ -391,6 +393,7 @@ export default function App() {
           {activeTab === 'pulse'          && <IndustryPulsePanel />}
           {activeTab === 'hvzones'        && <HVZonesPanel />}
           {activeTab === 'spikezones'     && <SpikeZonesPanel />}
+          {activeTab === 'triangles'      && <TrianglesPanel />}
           {activeTab === 'gannzones'      && <GannZonesPanel />}
           {activeTab === 'zoneedge'       && <ZoneEdgePanel onSelectTicker={handleOpenChart} />}
           {activeTab === 'companyintel'   && <CompanyIntelPanel onSelectTicker={handleSelect} />}
