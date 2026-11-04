@@ -2547,6 +2547,24 @@
   "verdicts": {}
  },
  {
+  "dir": "wick_seq3_v1",
+  "name": "WICK_SEQ3_V1",
+  "sealed": "2026-11-04",
+  "seal": "fdb37b25b82a082c",
+  "k": 2,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_UDU.MINE+VERIFY.": "NULL",
+   "H1_UDU.MINE+VERIFY_PC_verdict.": "NULL",
+   "H1_UDU.": "STOP",
+   "H2_DUD.MINE+VERIFY.": "NULL",
+   "H2_DUD.MINE+VERIFY_PC_verdict.": "NULL",
+   "H2_DUD.": "STOP"
+  }
+ },
+ {
   "dir": "wick_wp_ctx_v1",
   "name": "WICK_WP_CTX_V1",
   "sealed": "2026-11-04",
