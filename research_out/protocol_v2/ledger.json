@@ -290,6 +290,20 @@
   "verdicts": {}
  },
  {
+  "dir": "decay_v1",
+  "name": "DECAY_V1",
+  "sealed": "2026-11-04",
+  "seal": "ca212fb0d1b97cb4",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_IC.": "STOP",
+   "H2_DECAY_TERCILE.": "STOP"
+  }
+ },
+ {
   "dir": "e1_account_v1",
   "name": "E1_ACCOUNT_V1",
   "sealed": "2026-10-30",
