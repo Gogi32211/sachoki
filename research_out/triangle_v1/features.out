@@ -1,0 +1,148 @@
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:152: RuntimeWarning: invalid value encountered in divide
+  h, l, c = (B[x].to_numpy(float) for x in ("high", "low", "close")); atrp = B.atr_14.to_numpy(float) / c; D = B.d.astype(str).to_numpy()
+frame 32689523 tickers 21269 [6s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+0 tickers, 213 events [8s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+1000 tickers, 291707 events [33s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: invalid value encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+2000 tickers, 579218 events [58s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+3000 tickers, 837181 events [83s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+4000 tickers, 1130406 events [109s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+5000 tickers, 1486866 events [142s]
+6000 tickers, 1759551 events [169s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+7000 tickers, 2082728 events [201s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+8000 tickers, 2333657 events [226s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+9000 tickers, 2590173 events [252s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+10000 tickers, 2852701 events [281s]
+11000 tickers, 3127741 events [309s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+12000 tickers, 3336549 events [336s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+13000 tickers, 3643796 events [379s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+14000 tickers, 3998519 events [438s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+15000 tickers, 4277362 events [480s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+16000 tickers, 4580948 events [525s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+17000 tickers, 4857392 events [565s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+18000 tickers, 5114771 events [603s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+19000 tickers, 5399556 events [648s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:127: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(atrp[st:st + (CH - ST)]) if st else np.nanmedian(atrp[st:st + 200])
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+20000 tickers, 5724836 events [702s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/triangle_v1/features.py:104: RuntimeWarning: divide by zero encountered in divide
+  conv = np.where(w0 > 0, wa / w0, 9.0)
+21000 tickers, 5998453 events [749s]
+events 6065637 {('B', -1): 1451281, ('B', 1): 1486122, ('F', 0): 3128234} {'rising_wedge': 1661810, 'falling_wedge': 1465082, 'symmetric': 1240385, 'ascending': 955688, 'descending': 742672} [773s]
