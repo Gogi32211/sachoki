@@ -1,0 +1,13 @@
+{"name": "WICK_SEQ3_V1", "sealed": "2026-11-04", "protocol": "Protocol v2.1 (Book21, stitched 2003-26 frame, trail_v2, A2 = excess vs date x price band x ATR-quintile opportunity set); SPEC.md",
+ "question": "Does the WICK row three-bar sequence WP↑ → WP↓ → WP↑ on three consecutive bars (= four bars of alternating dominant wicks: upper, lower, upper, lower) add to a plain single WP↑ as a BOOSTER, and the mirror WP↓ → WP↑ → WP↓ add to a plain WP↓ as a VETO?",
+ "data": "data/seq.parquet from features.py (no outcomes): backend/wick_engine.compute_wick (app WICK row, Pine 3112_2C defaults) on the FULL per-ticker bar sequence (every bar, so 'consecutive' = consecutive trading bars); udu[t] = wp_up[t-2] & wp_dn[t-1] & wp_up[t]; dud mirror; up5 = count of wp_up in t-4..t; udu_wc[t] = udu[t-1] & wc_up[t] (descriptive). Joined to Book21 by (ticker, d).",
+ "universe": "Book21 ok rows (close >= 8, 20-day dollar volume >= 3 M, full 60-bar path or ended series, no bad print, no Russell recon day) with finite A2",
+ "arms": {"H1_UDU": "udu (event bar = the last WP↑ bar t)", "H2_DUD": "dud (event bar = the last WP↓ bar t)",
+          "cooldown": "per ticker per arm 20 bars (kept only if no kept event of the same arm on the ticker in the previous 20 bars)"},
+ "base": "A2 itself. SINGLE-WP CONTROL: PC = A2(event) - same-date mean A2 of eligible bars carrying the same last chip (wp_up for H1, wp_dn for H2) that are NOT sequence bars (all such bars, no cooldown). Dates with no control drop out of PC.",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT_descriptive": ["2022-01-03", "2026-10-28"]},
+ "tests": {"H1_UDU": "side +", "H2_DUD": "side -", "k": 2, "alpha": "0.05/2 one-sided"},
+ "first_test": "STOP for a hypothesis if side x MINE mean PC < +0.25 (still reported descriptively)",
+ "bar": "verdict_v2 on MINE+VERIFY A2 (SUPPORTED = side x mean >= +0.5 pp AND block bound (mean block 20 d) beyond 0 at alpha AND MINE and VERIFY on the claimed side AND >= 12/18 years with the sign AND max year share <= 0.25 AND >= 200 days AND >= 100 tickers; WEAK = side x mean >= +0.3 and day-cluster bound beyond 0; else NULL) AND the single-WP condition: side x pooled PC >= +0.25 with MINE and VERIFY PC on the claimed side; an A2 SUPPORTED/WEAK failing it is reported SINGLE_ONLY (not a pass)",
+ "descriptive": ["udu inside the WICK_WP_CTX_V1 contexts at the same bar (rev 20-bar low / flat exit / retest; research_out/wick_wp_ctx_v1/data/ctx.parquet)", "up5 = 1 / 2 / 3+ (WP↑ count in the last 5 bars)", "udu then WC↑ on the next bar (event = the WC bar)", "single WP↑ / WP↓ themselves", "price bands <21 / 21-89 / >=89, mean and median", "HOLDOUT 2022-26"],
+ "seed": 20261124}
