@@ -4,10 +4,10 @@ down, or the reverse"). The WICK row's WP↑ / WP↓ (wick_engine.compute_wick, 
 
 Relative rule here: a bar's wick is DOMINANT on one side when it is ≥ 1.5 × the opposite wick, ≥ 20 % of the bar's range and
 ≥ 0.15 × ATR14. Pair: bar 1 upper-dominant then bar 2 lower-dominant = '↑↓' (rejected above, then rejected below — the
-WP↑ reading), bar 1 lower then bar 2 upper = '↓↑' (WP↓). Descriptors: w2_pos = where bar 2's body sits vs bar 1's body
-('▲' wholly above, '▼' wholly below, '=' overlapping; edge contact within 0.1 ATR counts as beyond), w2_col = colours
-('+' up / '−' down, bar 1 then bar 2; white = up on the user's charts), w2_w1 / w2_w2 = the two dominant wicks in % of their
-bar's range, w2_strict = the strict WP rule fires too. Description only — not measured."""
+WP↑ reading), bar 1 lower then bar 2 upper = '↓↑' (WP↓). Descriptors: wk2_pos = where bar 2's body sits vs bar 1's body
+('▲' wholly above, '▼' wholly below, '=' overlapping; edge contact within 0.1 ATR counts as beyond), wk2_col = colours
+('+' up / '−' down, bar 1 then bar 2; white = up on the user's charts), wk2_w1 / wk2_w2 = the two dominant wicks in % of their
+bar's range, wk2_strict = the strict WP rule fires too. Description only — not measured."""
 from __future__ import annotations
 
 import numpy as np
@@ -53,8 +53,8 @@ def compute(o, h, l, c) -> list[dict | None]:
         e = EDGE * a
         pos = "▲" if bot[i] >= top[j] - e and top[i] > top[j] else "▼" if top[i] <= bot[j] + e and bot[i] < bot[j] else "="
         col = ("+" if c[j] >= o[j] else "−") + ("+" if c[i] >= o[i] else "−")
-        out[i] = {"w2": tag, "w2_pos": pos, "w2_col": col, "w2_w1": int(round(100 * w1)), "w2_w2": int(round(100 * w2)),
-                  "w2_strict": strict}
+        out[i] = {"wk2": tag, "wk2_pos": pos, "wk2_col": col, "wk2_w1": int(round(100 * w1)), "wk2_w2": int(round(100 * w2)),
+                  "wk2_strict": strict}
     return out
 
 

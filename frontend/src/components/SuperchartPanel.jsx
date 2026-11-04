@@ -1073,18 +1073,18 @@ const ROWS = [
   },
   {
     // 🕯 W2 (2026-11-04, user screenshots: "wicky gvaqvs jer zemot mere qvemot an piriqit"): two bars with OPPOSITE dominant
-    // wicks, relative rule (backend/wick2.py). The WICK row's WP↑ / WP↓ is the strict Pine 3112_2C version (w2_strict).
+    // wicks, relative rule (backend/wick2.py). The WICK row's WP↑ / WP↓ is the strict Pine 3112_2C version (wk2_strict).
     key: 'wick2',
     label: '🕯 W2',
-    getSigs: (b) => (b.w2 ? [`${b.w2}${b.w2_pos}`] : []),
-    sigTitle: (s, b) => !b?.w2 ? '' : `🕯 W2 — ორი ბარი საპირისპირო ფითილებით: ${b.w2 === '↑↓'
+    getSigs: (b) => (b.wk2 ? [`${b.wk2}${b.wk2_pos}`] : []),
+    sigTitle: (s, b) => !b?.wk2 ? '' : `🕯 W2 — ორი ბარი საპირისპირო ფითილებით: ${b.wk2 === '↑↓'
       ? 'ჯერ ზედა ფითილი (ზემოთ უარყვეს), მერე ქვედა (ქვემოთ უარყვეს)' : 'ჯერ ქვედა ფითილი (ქვემოთ უარყვეს), მერე ზედა (ზემოთ უარყვეს)'}\n`
-      + `ფითილები: 1-ლი ბარი ${b.w2_w1} % · მე-2 ბარი ${b.w2_w2} % (ბარის დიაპაზონიდან)\n`
-      + `მე-2 ბარის სხეული: ${b.w2_pos === '▲' ? 'მთლიანად 1-ლის სხეულის ზემოთ' : b.w2_pos === '▼' ? 'მთლიანად 1-ლის სხეულის ქვემოთ' : 'ეფარება 1-ლის სხეულს'}`
-      + ` · ფერები ${b.w2_col === '++' ? 'ზრდა → ზრდა' : b.w2_col === '−−' ? 'ვარდნა → ვარდნა' : b.w2_col === '−+' ? 'ვარდნა → ზრდა' : 'ზრდა → ვარდნა'}\n`
-      + `${b.w2_strict ? 'მკაცრი წესიც (WICK row WP) ემთხვევა.\n' : 'მკაცრი WP არ ემთხვევა (ფითილი < 40 % ან სხეული > 55 %).\n'}`
+      + `ფითილები: 1-ლი ბარი ${b.wk2_w1} % · მე-2 ბარი ${b.wk2_w2} % (ბარის დიაპაზონიდან)\n`
+      + `მე-2 ბარის სხეული: ${b.wk2_pos === '▲' ? 'მთლიანად 1-ლის სხეულის ზემოთ' : b.wk2_pos === '▼' ? 'მთლიანად 1-ლის სხეულის ქვემოთ' : 'ეფარება 1-ლის სხეულს'}`
+      + ` · ფერები ${b.wk2_col === '++' ? 'ზრდა → ზრდა' : b.wk2_col === '−−' ? 'ვარდნა → ვარდნა' : b.wk2_col === '−+' ? 'ვარდნა → ზრდა' : 'ზრდა → ვარდნა'}\n`
+      + `${b.wk2_strict ? 'მკაცრი წესიც (WICK row WP) ემთხვევა.\n' : 'მკაცრი WP არ ემთხვევა (ფითილი < 40 % ან სხეული > 55 %).\n'}`
       + 'წესი: ფითილი ≥ 1.5 × საპირისპიროზე, ≥ 20 % დიაპაზონის, ≥ 0.15 ATR. აღწერაა, გაუზომავი. CSV: W2*.',
-    chipCls: (s, b) => b?.w2_strict ? 'bg-sky-800 text-sky-50 font-bold' : s.startsWith('↑↓') ? 'bg-sky-950 text-sky-300' : 'bg-rose-950 text-rose-300',
+    chipCls: (s, b) => b?.wk2_strict ? 'bg-sky-800 text-sky-50 font-bold' : s.startsWith('↑↓') ? 'bg-sky-950 text-sky-300' : 'bg-rose-950 text-rose-300',
   },
   // SETUP row (A / SM / N / MX from gog_engine) REMOVED 2026-07-30 — all four measured and
   // all four empty. Path-sim, 6yr, $21-377, baseline −0.63/win 48.4:
@@ -3158,7 +3158,7 @@ export default function SuperchartPanel({
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
-      b.w2 ?? '', b.w2_pos ?? '', b.w2_col ?? '', b.w2_w1 ?? '', b.w2_w2 ?? '', b.w2 ? (b.w2_strict ? 1 : 0) : '',
+      b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
