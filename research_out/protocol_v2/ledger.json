@@ -750,6 +750,36 @@
   }
  },
  {
+  "dir": "furie_ema_x_v1",
+  "name": "FURIE_EMA_X_V1",
+  "sealed": "2026-11-04",
+  "seal": "9b775938c0d2467b",
+  "k": 6,
+  "n_verdicts": 18,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_X32_UP.MINE+VERIFY.": "NULL",
+   "H1_X32_UP.MINE+VERIFY_PC_verdict.": "NULL",
+   "H1_X32_UP.": "STOP",
+   "H2_X32_DN.MINE+VERIFY.": "NULL",
+   "H2_X32_DN.MINE+VERIFY_PC_verdict.": "NULL",
+   "H2_X32_DN.": "STOP",
+   "H3_X64_UP.MINE+VERIFY.": "NULL",
+   "H3_X64_UP.MINE+VERIFY_PC_verdict.": "NULL",
+   "H3_X64_UP.": "STOP",
+   "H4_X64_DN.MINE+VERIFY.": "NULL",
+   "H4_X64_DN.MINE+VERIFY_PC_verdict.": "NULL",
+   "H4_X64_DN.": "STOP",
+   "H5_X128_UP.MINE+VERIFY.": "NULL",
+   "H5_X128_UP.MINE+VERIFY_PC_verdict.": "NULL",
+   "H5_X128_UP.": "STOP",
+   "H6_X128_DN.MINE+VERIFY.": "NULL",
+   "H6_X128_DN.MINE+VERIFY_PC_verdict.": "NULL",
+   "H6_X128_DN.": "STOP"
+  }
+ },
+ {
   "dir": "furie_x4_v1",
   "name": "FURIE_X4_V1",
   "sealed": "2026-11-04",
