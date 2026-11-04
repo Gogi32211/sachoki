@@ -5,10 +5,10 @@ import CodeCandleChart from './CodeCandleChart'
 // layer: breakouts over pivot trendlines were measured NULL (trendlines.py validation, Zanger flag/pennant); the
 // compression edge that holds on 20 years is 🧱 Coil-Floor. Backend: ai_journal/triangles.py.
 const TF = {
-  '1d': { label: '1D', recent: [1, 3, 5, 10, 20], recentDef: 5, limit: 1000 },
-  '4h': { label: '4H', recent: [1, 2, 4, 10], recentDef: 4, limit: 1000 },
-  '1h': { label: '1H', recent: [1, 7, 14, 35], recentDef: 7, limit: 1200 },
-  '1w': { label: '1W', recent: [1, 2, 4, 8], recentDef: 2, limit: 500 },
+  '1d': { label: '1D', recent: [1, 3, 5, 10, 20], recentDef: 5, limit: 1000, hist: [1000, 2500] },
+  '4h': { label: '4H', recent: [1, 2, 4, 10], recentDef: 4, limit: 1000, hist: [1000, 2500] },
+  '1h': { label: '1H', recent: [1, 7, 14, 35], recentDef: 7, limit: 1200, hist: [1200, 2500] },
+  '1w': { label: '1W', recent: [1, 2, 4, 8], recentDef: 2, limit: 500, hist: [500, 1500] },
 }
 const TYPES = {
   symmetric:     { label: '◆ sym',  text: 'symmetric — upper line falls, lower line rises' },
@@ -67,6 +67,10 @@ function TrianglesView({ tf, switcher }) {
   const [search, setSearch] = useState('')
   const [copied, setCopied] = useState(false)
   const [hist, setHist] = useState(null)       // /api/triangles/{ticker} — every pattern on the chart
+  const [pinned, setPinned] = useState(null)   // a ticker typed into "any ticker" — shown even when the scan does not list it
+  const [anyTk, setAnyTk] = useState('')
+  const [histLim, setHistLim] = useState(cfg.hist[1])   // bars searched for the ticker's past patterns (2500 = the chart endpoint's cap; ≥ all the 1D DB has)
+  const [focus, setFocus] = useState(null)     // start of the pattern clicked in the history list
 
   useEffect(() => {
     let dead = false
@@ -91,27 +95,37 @@ function TrianglesView({ tf, switcher }) {
   }, [data, statusF, typeF, minTouch, minProg, maxHeight, minPrice, minDv, hideSeam, sortKey, search])
 
   useEffect(() => {
+    if (pinned) return
     if (rows.length && !rows.some(r => r.ticker === selected)) setSelected(rows[0].ticker)
-  }, [rows, selected])
+  }, [rows, selected, pinned])
+  const openAny = () => {
+    const t = anyTk.trim().toUpperCase()
+    if (!t) return
+    setPinned(t); setSelected(t); setFocus(null)
+  }
+  const pickRow = (t) => { setPinned(null); setSelected(t); setFocus(null) }
 
   useEffect(() => {
     setHist(null)
     if (!selected) return
     let dead = false
-    fetch(`/api/triangles/${selected}?tf=${tf}&lookback=${cfg.limit}`).then(r => r.json())
+    fetch(`/api/triangles/${selected}?tf=${tf}&lookback=${histLim}`).then(r => r.json())
       .then(d => { if (!dead) setHist(d) }).catch(() => {})
     return () => { dead = true }
-  }, [selected, tf, cfg.limit])
+  }, [selected, tf, histLim])
 
-  const cur = rows.find(r => r.ticker === selected)
-  // every pattern of the ticker: the scan's pattern bright, older ones thinner
+  const cur = pinned ? null : rows.find(r => r.ticker === selected)
+  const pats = hist?.patterns || []
+  // the bright pattern: the one clicked in the history list, else the scan's, else (typed ticker) the newest
+  const mainStart = focus ?? cur?.start ?? pats[0]?.start
+  const focusPat = pats.find(p => p.start === focus)
   const overlay = useMemo(() => {
-    const pats = hist?.patterns?.length ? hist.patterns : (cur ? [cur] : [])
-    return pats.flatMap(p => {
-      const main = cur && p.start === cur.start
+    const ps = pats.length ? pats : (cur ? [cur] : [])
+    return ps.flatMap(p => {
+      const main = p.start === mainStart
       return p.lines.map(l => ({ points: l.points, color: LINE[p.status], width: main ? 3 : 1, style: main ? 0 : 2 }))
     })
-  }, [hist, cur])
+  }, [pats, cur, mainStart])
 
   const tickers = [...new Set(rows.map(r => r.ticker))]
   const copy = () => {
@@ -165,6 +179,13 @@ function TrianglesView({ tf, switcher }) {
               {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></label>
           </div>
           <div className="flex gap-1.5">
+            <input value={anyTk} onChange={e => setAnyTk(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') openAny() }}
+              placeholder="ნებისმიერი ticker → Enter (ახლა და წარსულში)"
+              title="any ticker, even one the scan does not list: its current triangle (if any) and every past one in the DB"
+              className="flex-1 px-2 py-1 text-xs rounded bg-md-surface-high border border-violet-400/40 text-md-on-surface placeholder-md-on-surface-var/50" />
+            <button onClick={openAny} className="px-2 py-1 text-[11px] rounded border border-violet-400/40 bg-md-surface-high hover:bg-white/10">△ show</button>
+          </div>
+          <div className="flex gap-1.5">
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search ticker…"
               className="flex-1 px-2 py-1 text-xs rounded bg-md-surface-high border border-white/10 text-md-on-surface placeholder-md-on-surface-var/50" />
             <button onClick={copy} disabled={!tickers.length} title="copy the filtered tickers (comma-separated) for a TradingView watchlist"
@@ -177,9 +198,9 @@ function TrianglesView({ tf, switcher }) {
           {err && <div className="p-3 text-rose-300 text-xs font-mono">{err}</div>}
           {rows.map(r => {
             const st = STATUS[r.status]
-            const isSel = r.ticker === selected
+            const isSel = !pinned && r.ticker === selected
             return (
-              <div key={`${r.ticker}-${r.start}`} onClick={() => setSelected(r.ticker)}
+              <div key={`${r.ticker}-${r.start}`} onClick={() => pickRow(r.ticker)}
                 className={`px-3 py-1.5 cursor-pointer border-b border-white/5 hover:bg-white/5 ${isSel ? 'bg-violet-900/30 border-l-2 border-l-violet-500' : ''}`}>
                 <div className="flex items-baseline gap-2">
                   <span className="font-bold text-emerald-300">{r.ticker}</span>
@@ -211,19 +232,31 @@ function TrianglesView({ tf, switcher }) {
             <div className="mb-2 flex items-baseline gap-3 flex-wrap">
               <span className="text-lg font-bold text-emerald-300">{selected}</span>
               <span className="text-xs text-md-on-surface-var">{cur?.name}</span>
+              {pinned && hist && <span className="text-[11px] font-mono text-violet-200">
+                {pats.length ? `${pats.length} ფიგურა ${hist.first_bar} → დღემდე · ${pats.some(p => p.status === 'forming') ? '⏳ ახლა ფორმირდება' : 'ახლა ფორმირებადი არ აქვს'}` : `${hist.bars ?? 0} ბარში სამკუთხედი ვერ მოიძებნა`}
+              </span>}
+              {pinned && !hist && <span className="text-[11px] text-md-on-surface-var">ვეძებ…</span>}
               {cur && <span className="text-[11px] font-mono" style={{ color: STATUS[cur.status].color }}>
                 {TYPES[cur.type]?.text} · {cur.start} → {cur.end} · {STATUS[cur.status].label}
               </span>}
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <CodeCandleChart ticker={selected} tf={tf} dbIntraday initialLimit={cfg.limit}
-                height={520} showBarSelector={false} overlayLines={overlay} />
+              <CodeCandleChart ticker={selected} tf={tf} dbIntraday initialLimit={histLim}
+                height={520} showBarSelector={false} overlayLines={overlay}
+                highlightTime={focusPat ? (focusPat.break_date || focusPat.last_touch) : null} />
             </div>
-            {hist?.patterns?.length > 0 && (
+            <div className="mb-1 flex items-center gap-2 text-[11px] text-md-on-surface-var">
+              <label title="how far back the ticker's past patterns are searched (the larger = all bars the DB has)">ისტორია <select className={sel} value={histLim} onChange={e => { setHistLim(Number(e.target.value)); setFocus(null) }}>
+                {cfg.hist.map((v, i) => <option key={v} value={v}>{i === cfg.hist.length - 1 ? 'ყველა' : `ბოლო ${v} ბარი`}</option>)}</select></label>
+              {focus && <button onClick={() => setFocus(null)} className="px-1.5 py-0.5 rounded border border-white/15 hover:bg-white/10">✕ მონიშვნა</button>}
+            </div>
+            {pats.length > 0 && (
               <div className="mb-3 text-[11px] font-mono text-md-on-surface-var space-y-0.5">
-                <div className="text-md-on-surface">ამ აქციის ყველა სამკუთხედი ({tf.toUpperCase()}, ბოლო {cfg.limit} ბარი):</div>
-                {hist.patterns.map(p => (
-                  <div key={p.start} style={{ color: STATUS[p.status].color }}>
+                <div className="text-md-on-surface">ამ აქციის ყველა სამკუთხედი ({tf.toUpperCase()}, {hist.first_bar} → დღემდე, {pats.length}) — დააჭირე, chart იქ გადავა:</div>
+                {pats.map(p => (
+                  <div key={p.start} onClick={() => setFocus(p.start)}
+                    className={`cursor-pointer hover:bg-white/5 rounded px-1 ${p.start === mainStart ? 'bg-white/10' : ''}`}
+                    style={{ color: STATUS[p.status].color }}>
                     {STATUS[p.status].shape} {TYPES[p.type]?.label} · {p.start} → {p.last_touch} ({p.len_bars}b) · touches {p.touches_up}+{p.touches_dn} · h {p.height_pct}%
                     {p.status !== 'forming' ? ` · break ${p.break_date} · next ${p.run_bars}b ${fmtPct(p.run_pct)}` : ` · apex ${Math.round((p.progress ?? 0) * 100)}%`}
                   </div>

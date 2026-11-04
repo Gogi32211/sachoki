@@ -285,14 +285,46 @@ def scan(tf: str = "1d", recent: int | None = None, as_of: str | None = None) ->
     return res
 
 
-def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, as_of: str | None = None, max_out: int = 8) -> dict:
-    """Chart: every non-overlapping triangle of the last `lookback` bars (newest first)."""
+def _shift(p: dict, off: int) -> dict:
+    q = dict(p, s=p["s"] + off, e=p["e"] + off, a=p["a"] + off, b=p["b"] + off, apex=p["apex"] + off)
+    for side in ("up", "dn"):
+        i, y, sl, t, b = p[side]
+        q[side] = (i + off, y, sl, t, b + off)
+    return q
+
+
+CHUNK, STEP = 800, 400   # history search: windows of 800 bars every 400 (one window would need a pairs × 5000-bar matrix)
+
+
+def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, as_of: str | None = None, max_out: int = 60) -> dict:
+    """Chart: every non-overlapping triangle / wedge of the last `lookback` bars (newest first). Long histories are searched
+    in overlapping windows; a pattern still unbroken at a window's end is taken only from the window that ends today."""
     tf = tf if tf in TFS else "1d"
     cfg = TF_CFG[tf]
     g = _load(tf, as_of, lookback, ticker.upper())
     if len(g) < cfg["min_len"] + 2 * cfg["k"] + 5:
-        return {"ticker": ticker.upper(), "tf": tf, "patterns": []}
+        return {"ticker": ticker.upper(), "tf": tf, "bars": int(len(g)), "patterns": []}
     g = g.reset_index(drop=True)
-    pats = _detect(g.high.to_numpy(float), g.low.to_numpy(float), g.close.to_numpy(float), _tol(g), cfg, 0, max_out, 200)
-    out = sorted((_describe(p, g, tf) for p in pats), key=lambda r: r["start"], reverse=True)
-    return {"ticker": ticker.upper(), "tf": tf, "tol_pct": round(_tol(g) * 100, 2), "patterns": out}
+    n = len(g); tol = _tol(g)
+    h, l, c = (g[k].to_numpy(float) for k in ("high", "low", "close"))
+    cands: list[dict] = []
+    st = 0
+    while True:
+        e = min(st + CHUNK, n)
+        for p in _detect(h[st:e], l[st:e], c[st:e], tol, cfg, 0, 25, 200):
+            if p["b"] >= e - st and e < n:
+                continue                                 # unbroken here — its real break (or forming state) is in a later window
+            cands.append(_shift(p, st))
+        if e >= n:
+            break
+        st += STEP
+    picked: list[dict] = []
+    for p in sorted(cands, key=lambda p: -p["score"]):
+        if any(min(p["e"], q["e"]) - max(p["s"], q["s"]) > 0.3 * min(p["e"] - p["s"], q["e"] - q["s"]) for q in picked):
+            continue
+        picked.append(p)
+        if len(picked) >= max_out:
+            break
+    out = sorted((_describe(p, g, tf) for p in picked), key=lambda r: r["start"], reverse=True)
+    return {"ticker": ticker.upper(), "tf": tf, "bars": n, "first_bar": str(g.date.iloc[0])[:16 if tf in INTRADAY else 10],
+            "tol_pct": round(tol * 100, 2), "patterns": out}
