@@ -1,0 +1,12 @@
+[   49s] 2021 rows 282446 eligible 75278
+[  127s] 2022 rows 525504 eligible 511874
+[  187s] 2023 rows 514388 eligible 505463
+[  269s] 2024 rows 550021 eligible 537296
+[  357s] 2025 rows 604161 eligible 574204
+[  416s] 2026 rows 575100 eligible 378627
+[  416s] MINE {'eligible_marks': 1407, 'pooled': 0.19, 'share_pos': 0.646, 'placebo_p_pooled': 0.0, 'placebo_pooled_p50_p97_5': [-0.004, 0.093], 'placebo_share_p97_5': 0.638}
+[  416s] VERIFY {'eligible_marks': 1469, 'pooled': 1.753, 'share_pos': 0.986, 'placebo_p_pooled': 0.0, 'placebo_pooled_p50_p97_5': [0.005, 0.092], 'placebo_share_p97_5': 0.658}
+[  416s] verdicts STOP STOP {'tested': 1604, 'helps_q05_both': 900, 'hurts_q05_both': 1} by year {'2021': -1.873, '2022': -0.097, '2023': 0.914, '2024': 1.544, '2025': 2.759, '2026': 0.339}
+[  416s] hurts by family {'ACC-exit': 1}
+[  416s] helps by family {'SHAPE': 74, 'VOL7': 63, 'PHYS': 55, 'UDN★': 49, '📶': 47, 'BW': 36, 'TZ': 35, 'ECHO': 32, 'EDGE': 26, 'LVX': 26, 'OVD': 26, 'PV': 20, 'L5': 19, '📶W': 16, 'L': 13, 'SFX': 13, 'FLY': 13, '🔄W': 12, 'ANAT': 12, 'U/DN': 11, 'ULT': 10, '523': 9, 'EMA': 9, 'GR': 8, 'TOP·58': 8, '⚖️': 7, 'COMBO': 7, 'MTF': 6, 'F': 6, 'PARA': 6, 'DSIG': 6, '⟲ROW': 6, '💥1H': 5, 'SEQ/ENS': 5, 'D': 5, 'VOLB': 5, '💥30m': 5, 'GOG': 5, '🧩LSG': 5, 'V4': 5, '🧩LS': 5, 'P/D': 5, 'CCI': 5, 'P': 5, 'W2': 4, 'WYC2': 4, 'CTX': 4, 'L34G': 4, 'UV3': 4, 'TURN·58': 4, 'V4:': 4, 'RITA': 4, 'RSI': 4, 'VABS': 4, '🔄30m': 3, 'R2': 3, 'SCORE': 3, '🔄1H': 3, 'BUY': 3, '🔄%': 3, 'TURN': 3, '⛰': 3, 'CONF': 3, 'V4:fuchsia': 2, 'ULTRA': 2, 'FRI': 2, 'CISD': 2, 'B': 2, '🎨15m': 2, 'V4:cci': 2, 'rtb': 2, '🏅': 2, 'V3': 2, 'V4:bx': 2, 'V4:fbo': 2, 'V4:eb': 2, 'V4:bo': 2, 'OSC': 2, 'V4:be': 2, 'V4:predn3': 1, 'V4:l555': 1, 'RLH': 1, 'V4:sig': 1, 'V4:best': 1, 'V4:g2': 1, 'V4:sc': 1, 'COMPOSITE': 1, 'V4:predn50': 1, 'sig_seq_bcont': 1, 'sig_260308': 1, 'V4:hilo': 1, 'V4:predn55': 1, 'V4:preup50': 1, 'V4:preup89': 1, '💥15m': 1, 'V4:l22': 1, 'V4:predn89': 1, 'V4:ns': 1, 'V4:g4': 1, 'V4:preup2': 1, 'G': 1, 'V4:cw': 1, 'V4:bb': 1, 'Cat': 1, 'WHISPER': 1, 'V4:rtv': 1, 'V4:preup3': 1, 'PROFILE': 1, 'V4:sq': 1, 'V5': 1, 'sig_blue': 1, 'V4:blue': 1, 'Pf': 1, 'V4:x': 1, 'sig_ca': 1, 'WK': 1, '⚖️W': 1, 'V4:fri34': 1, 'β': 1, 'V4:pre': 1, 'sig_cd': 1, 'V4:abs': 1, 'V4:ca': 1, 'V4:vbo': 1, 'V4:l43': 1, 'V4:cd': 1, 'V4:l34': 1, 'V4:bf': 1, 'V4:nd': 1, 'DCOL': 1, 'V4:predn2': 1, 'V4:um': 1, '📉CONF20': 1, 'V4:rocket': 1}
+[  416s] done

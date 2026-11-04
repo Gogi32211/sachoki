@@ -1,0 +1,843 @@
+{
+ "seal": "d01a81a29fbd0fe8",
+ "windows": {
+  "MINE": {
+   "eligible_marks": 1407,
+   "pooled": 0.19,
+   "share_pos": 0.646,
+   "placebo_p_pooled": 0.0,
+   "placebo_pooled_p50_p97_5": [
+    -0.004,
+    0.093
+   ],
+   "placebo_share_p97_5": 0.638
+  },
+  "VERIFY": {
+   "eligible_marks": 1469,
+   "pooled": 1.753,
+   "share_pos": 0.986,
+   "placebo_p_pooled": 0.0,
+   "placebo_pooled_p50_p97_5": [
+    0.005,
+    0.092
+   ],
+   "placebo_share_p97_5": 0.658
+  }
+ },
+ "H1_POOLED": "STOP",
+ "H2_BREADTH": "STOP",
+ "per_mark_counts": {
+  "tested": 1604,
+  "helps_q05_both": 900,
+  "hurts_q05_both": 1
+ },
+ "helps_by_family": {
+  "SHAPE": 74,
+  "VOL7": 63,
+  "PHYS": 55,
+  "UDN★": 49,
+  "📶": 47,
+  "BW": 36,
+  "TZ": 35,
+  "ECHO": 32,
+  "EDGE": 26,
+  "LVX": 26,
+  "OVD": 26,
+  "PV": 20,
+  "L5": 19,
+  "📶W": 16,
+  "L": 13,
+  "SFX": 13,
+  "FLY": 13,
+  "🔄W": 12,
+  "ANAT": 12,
+  "U/DN": 11,
+  "ULT": 10,
+  "523": 9,
+  "EMA": 9,
+  "GR": 8,
+  "TOP·58": 8,
+  "⚖️": 7,
+  "COMBO": 7,
+  "MTF": 6,
+  "F": 6,
+  "PARA": 6,
+  "DSIG": 6,
+  "⟲ROW": 6,
+  "💥1H": 5,
+  "SEQ/ENS": 5,
+  "D": 5,
+  "VOLB": 5,
+  "💥30m": 5,
+  "GOG": 5,
+  "🧩LSG": 5,
+  "V4": 5,
+  "🧩LS": 5,
+  "P/D": 5,
+  "CCI": 5,
+  "P": 5,
+  "W2": 4,
+  "WYC2": 4,
+  "CTX": 4,
+  "L34G": 4,
+  "UV3": 4,
+  "TURN·58": 4,
+  "V4:": 4,
+  "RITA": 4,
+  "RSI": 4,
+  "VABS": 4,
+  "🔄30m": 3,
+  "R2": 3,
+  "SCORE": 3,
+  "🔄1H": 3,
+  "BUY": 3,
+  "🔄%": 3,
+  "TURN": 3,
+  "⛰": 3,
+  "CONF": 3,
+  "V4:fuchsia": 2,
+  "ULTRA": 2,
+  "FRI": 2,
+  "CISD": 2,
+  "B": 2,
+  "🎨15m": 2,
+  "V4:cci": 2,
+  "rtb": 2,
+  "🏅": 2,
+  "V3": 2,
+  "V4:bx": 2,
+  "V4:fbo": 2,
+  "V4:eb": 2,
+  "V4:bo": 2,
+  "OSC": 2,
+  "V4:be": 2,
+  "V4:predn3": 1,
+  "V4:l555": 1,
+  "RLH": 1,
+  "V4:sig": 1,
+  "V4:best": 1,
+  "V4:g2": 1,
+  "V4:sc": 1,
+  "COMPOSITE": 1,
+  "V4:predn50": 1,
+  "sig_seq_bcont": 1,
+  "sig_260308": 1,
+  "V4:hilo": 1,
+  "V4:predn55": 1,
+  "V4:preup50": 1,
+  "V4:preup89": 1,
+  "💥15m": 1,
+  "V4:l22": 1,
+  "V4:predn89": 1,
+  "V4:ns": 1,
+  "V4:g4": 1,
+  "V4:preup2": 1,
+  "G": 1,
+  "V4:cw": 1,
+  "V4:bb": 1,
+  "Cat": 1,
+  "WHISPER": 1,
+  "V4:rtv": 1,
+  "V4:preup3": 1,
+  "PROFILE": 1,
+  "V4:sq": 1,
+  "V5": 1,
+  "sig_blue": 1,
+  "V4:blue": 1,
+  "Pf": 1,
+  "V4:x": 1,
+  "sig_ca": 1,
+  "WK": 1,
+  "⚖️W": 1,
+  "V4:fri34": 1,
+  "β": 1,
+  "V4:pre": 1,
+  "sig_cd": 1,
+  "V4:abs": 1,
+  "V4:ca": 1,
+  "V4:vbo": 1,
+  "V4:l43": 1,
+  "V4:cd": 1,
+  "V4:l34": 1,
+  "V4:bf": 1,
+  "V4:nd": 1,
+  "DCOL": 1,
+  "V4:predn2": 1,
+  "V4:um": 1,
+  "📉CONF20": 1,
+  "V4:rocket": 1
+ },
+ "hurts_by_family": {
+  "ACC-exit": 1
+ },
+ "family_mean": {
+  "WYC": {
+   "count": 3,
+   "mean": -0.729
+  },
+  "V4:sig3g": {
+   "count": 1,
+   "mean": -0.48
+  },
+  "sig_3g": {
+   "count": 1,
+   "mean": -0.204
+  },
+  "ACC-exit": {
+   "count": 4,
+   "mean": -0.177
+  },
+  "VOL": {
+   "count": 2,
+   "mean": 0.149
+  },
+  "V4:vol": {
+   "count": 2,
+   "mean": 0.208
+  },
+  "V4:fri43": {
+   "count": 1,
+   "mean": 0.492
+  },
+  "sig_va": {
+   "count": 1,
+   "mean": 0.524
+  },
+  "V4:ultra": {
+   "count": 1,
+   "mean": 0.525
+  },
+  "V4:va": {
+   "count": 1,
+   "mean": 0.542
+  },
+  "⚖️W": {
+   "count": 4,
+   "mean": 0.644
+  },
+  "sig_flp_up": {
+   "count": 1,
+   "mean": 0.654
+  },
+  "V4:preup66": {
+   "count": 1,
+   "mean": 0.671
+  },
+  "V4:conso": {
+   "count": 1,
+   "mean": 0.673
+  },
+  "V4:fri64": {
+   "count": 1,
+   "mean": 0.684
+  },
+  "sig_buy": {
+   "count": 1,
+   "mean": 0.727
+  },
+  "V4:buy": {
+   "count": 1,
+   "mean": 0.796
+  },
+  "V4:blue": {
+   "count": 1,
+   "mean": 0.796
+  },
+  "sig_blue": {
+   "count": 1,
+   "mean": 0.804
+  },
+  "OVD": {
+   "count": 54,
+   "mean": 0.808
+  },
+  "PARA": {
+   "count": 8,
+   "mean": 0.81
+  },
+  "VOLB": {
+   "count": 10,
+   "mean": 0.831
+  },
+  "RITA": {
+   "count": 17,
+   "mean": 0.832
+  },
+  "sig_svs": {
+   "count": 1,
+   "mean": 0.839
+  },
+  "V5": {
+   "count": 4,
+   "mean": 0.843
+  },
+  "V4:svs": {
+   "count": 1,
+   "mean": 0.845
+  },
+  "V4:": {
+   "count": 8,
+   "mean": 0.86
+  },
+  "V4:climb": {
+   "count": 1,
+   "mean": 0.865
+  },
+  "V4:sq": {
+   "count": 1,
+   "mean": 0.872
+  },
+  "B": {
+   "count": 10,
+   "mean": 0.873
+  },
+  "β": {
+   "count": 4,
+   "mean": 0.875
+  },
+  "⛰": {
+   "count": 5,
+   "mean": 0.881
+  },
+  "DSIG": {
+   "count": 15,
+   "mean": 0.882
+  },
+  "CISD": {
+   "count": 4,
+   "mean": 0.888
+  },
+  "Pf": {
+   "count": 2,
+   "mean": 0.896
+  },
+  "v2": {
+   "count": 2,
+   "mean": 0.898
+  },
+  "🏅": {
+   "count": 4,
+   "mean": 0.906
+  },
+  "V4:load": {
+   "count": 1,
+   "mean": 0.925
+  },
+  "WK": {
+   "count": 2,
+   "mean": 0.933
+  },
+  "UDN★": {
+   "count": 65,
+   "mean": 0.935
+  },
+  "VOL7": {
+   "count": 129,
+   "mean": 0.952
+  },
+  "Cat": {
+   "count": 3,
+   "mean": 0.954
+  },
+  "V4:eb": {
+   "count": 2,
+   "mean": 0.954
+  },
+  "FRI": {
+   "count": 3,
+   "mean": 0.954
+  },
+  "V4:g1": {
+   "count": 1,
+   "mean": 0.955
+  },
+  "🔄30m": {
+   "count": 6,
+   "mean": 0.958
+  },
+  "rtb": {
+   "count": 5,
+   "mean": 0.964
+  },
+  "SFX": {
+   "count": 22,
+   "mean": 0.965
+  },
+  "CTX": {
+   "count": 11,
+   "mean": 0.965
+  },
+  "ULTRA": {
+   "count": 4,
+   "mean": 0.966
+  },
+  "⟲ROW": {
+   "count": 18,
+   "mean": 0.966
+  },
+  "🔄1H": {
+   "count": 6,
+   "mean": 0.97
+  },
+  "sig_org_up": {
+   "count": 1,
+   "mean": 0.971
+  },
+  "PV": {
+   "count": 60,
+   "mean": 0.976
+  },
+  "🔄%": {
+   "count": 6,
+   "mean": 0.985
+  },
+  "V4:x": {
+   "count": 1,
+   "mean": 0.985
+  },
+  "💥30m": {
+   "count": 6,
+   "mean": 0.991
+  },
+  "LVX": {
+   "count": 44,
+   "mean": 0.992
+  },
+  "F": {
+   "count": 11,
+   "mean": 0.995
+  },
+  "BW": {
+   "count": 46,
+   "mean": 0.997
+  },
+  "V4:sig": {
+   "count": 2,
+   "mean": 0.999
+  },
+  "V4:strong": {
+   "count": 1,
+   "mean": 1.003
+  },
+  "sig_ca": {
+   "count": 1,
+   "mean": 1.003
+  },
+  "V4:bx": {
+   "count": 2,
+   "mean": 1.008
+  },
+  "R2": {
+   "count": 4,
+   "mean": 1.011
+  },
+  "🔄W": {
+   "count": 20,
+   "mean": 1.013
+  },
+  "V4:be": {
+   "count": 2,
+   "mean": 1.014
+  },
+  "VABS": {
+   "count": 8,
+   "mean": 1.015
+  },
+  "V4:fri34": {
+   "count": 1,
+   "mean": 1.024
+  },
+  "V4:wick": {
+   "count": 1,
+   "mean": 1.026
+  },
+  "💥1H": {
+   "count": 6,
+   "mean": 1.028
+  },
+  "GR": {
+   "count": 18,
+   "mean": 1.03
+  },
+  "PROFILE": {
+   "count": 2,
+   "mean": 1.036
+  },
+  "📶": {
+   "count": 114,
+   "mean": 1.036
+  },
+  "TZ": {
+   "count": 56,
+   "mean": 1.039
+  },
+  "L": {
+   "count": 25,
+   "mean": 1.039
+  },
+  "V4:bo": {
+   "count": 2,
+   "mean": 1.066
+  },
+  "DCOL": {
+   "count": 4,
+   "mean": 1.072
+  },
+  "COMBO": {
+   "count": 14,
+   "mean": 1.076
+  },
+  "PHYS": {
+   "count": 81,
+   "mean": 1.078
+  },
+  "P/D": {
+   "count": 6,
+   "mean": 1.084
+  },
+  "V4:preup3": {
+   "count": 1,
+   "mean": 1.085
+  },
+  "RLH": {
+   "count": 3,
+   "mean": 1.086
+  },
+  "SCORE": {
+   "count": 4,
+   "mean": 1.092
+  },
+  "V4:pre": {
+   "count": 1,
+   "mean": 1.093
+  },
+  "V4:abs": {
+   "count": 1,
+   "mean": 1.095
+  },
+  "W2": {
+   "count": 6,
+   "mean": 1.098
+  },
+  "V4:bf": {
+   "count": 2,
+   "mean": 1.108
+  },
+  "WHISPER": {
+   "count": 1,
+   "mean": 1.111
+  },
+  "V4:predn66": {
+   "count": 1,
+   "mean": 1.125
+  },
+  "ANAT": {
+   "count": 16,
+   "mean": 1.138
+  },
+  "V4:ca": {
+   "count": 1,
+   "mean": 1.143
+  },
+  "V4:vbo": {
+   "count": 1,
+   "mean": 1.154
+  },
+  "TOP·58": {
+   "count": 20,
+   "mean": 1.166
+  },
+  "V4:l43": {
+   "count": 1,
+   "mean": 1.167
+  },
+  "📉CONF20": {
+   "count": 2,
+   "mean": 1.177
+  },
+  "523": {
+   "count": 10,
+   "mean": 1.179
+  },
+  "GOG": {
+   "count": 7,
+   "mean": 1.196
+  },
+  "💥15m": {
+   "count": 7,
+   "mean": 1.205
+  },
+  "EMA": {
+   "count": 12,
+   "mean": 1.208
+  },
+  "V4:cd": {
+   "count": 1,
+   "mean": 1.219
+  },
+  "ULT": {
+   "count": 17,
+   "mean": 1.226
+  },
+  "V4:l34": {
+   "count": 1,
+   "mean": 1.231
+  },
+  "SEQ/ENS": {
+   "count": 5,
+   "mean": 1.232
+  },
+  "V4:preup55": {
+   "count": 1,
+   "mean": 1.235
+  },
+  "V4:fuchsia": {
+   "count": 2,
+   "mean": 1.236
+  },
+  "V4:nd": {
+   "count": 1,
+   "mean": 1.244
+  },
+  "V4:predn2": {
+   "count": 1,
+   "mean": 1.248
+  },
+  "ECHO": {
+   "count": 56,
+   "mean": 1.253
+  },
+  "V4:um": {
+   "count": 1,
+   "mean": 1.258
+  },
+  "V4:g11": {
+   "count": 1,
+   "mean": 1.262
+  },
+  "🧩LS": {
+   "count": 5,
+   "mean": 1.277
+  },
+  "G": {
+   "count": 6,
+   "mean": 1.282
+  },
+  "V4": {
+   "count": 6,
+   "mean": 1.283
+  },
+  "sig_cd": {
+   "count": 1,
+   "mean": 1.283
+  },
+  "V3": {
+   "count": 3,
+   "mean": 1.284
+  },
+  "CONF": {
+   "count": 3,
+   "mean": 1.3
+  },
+  "V4:rtv": {
+   "count": 1,
+   "mean": 1.308
+  },
+  "⚖️": {
+   "count": 14,
+   "mean": 1.308
+  },
+  "SHAPE": {
+   "count": 120,
+   "mean": 1.322
+  },
+  "L5": {
+   "count": 35,
+   "mean": 1.322
+  },
+  "V4:preup2": {
+   "count": 1,
+   "mean": 1.329
+  },
+  "COMPOSITE": {
+   "count": 2,
+   "mean": 1.342
+  },
+  "U/DN": {
+   "count": 16,
+   "mean": 1.353
+  },
+  "V4:fbo": {
+   "count": 2,
+   "mean": 1.36
+  },
+  "sig_cw": {
+   "count": 1,
+   "mean": 1.369
+  },
+  "WYC2": {
+   "count": 14,
+   "mean": 1.369
+  },
+  "P": {
+   "count": 6,
+   "mean": 1.369
+  },
+  "V4:cci": {
+   "count": 3,
+   "mean": 1.37
+  },
+  "🧩LSG": {
+   "count": 5,
+   "mean": 1.371
+  },
+  "TURN": {
+   "count": 4,
+   "mean": 1.38
+  },
+  "EDGE": {
+   "count": 44,
+   "mean": 1.381
+  },
+  "📶W": {
+   "count": 38,
+   "mean": 1.385
+  },
+  "TURN·58": {
+   "count": 4,
+   "mean": 1.405
+  },
+  "V4:g2": {
+   "count": 1,
+   "mean": 1.407
+  },
+  "UV3": {
+   "count": 4,
+   "mean": 1.407
+  },
+  "V4:sc": {
+   "count": 1,
+   "mean": 1.416
+  },
+  "🎨15m": {
+   "count": 4,
+   "mean": 1.419
+  },
+  "sig_seq_bcont": {
+   "count": 1,
+   "mean": 1.422
+  },
+  "OSC": {
+   "count": 4,
+   "mean": 1.424
+  },
+  "sig_260308": {
+   "count": 1,
+   "mean": 1.426
+  },
+  "FLY": {
+   "count": 13,
+   "mean": 1.442
+  },
+  "V4:hilo": {
+   "count": 1,
+   "mean": 1.448
+  },
+  "V4:preup89": {
+   "count": 1,
+   "mean": 1.456
+  },
+  "CCI": {
+   "count": 7,
+   "mean": 1.464
+  },
+  "V4:l22": {
+   "count": 1,
+   "mean": 1.504
+  },
+  "V4:cw": {
+   "count": 1,
+   "mean": 1.516
+  },
+  "D": {
+   "count": 6,
+   "mean": 1.548
+  },
+  "V4:g6": {
+   "count": 1,
+   "mean": 1.568
+  },
+  "RSI": {
+   "count": 4,
+   "mean": 1.578
+  },
+  "V4:bb": {
+   "count": 1,
+   "mean": 1.579
+  },
+  "V4:g4": {
+   "count": 1,
+   "mean": 1.583
+  },
+  "E1": {
+   "count": 2,
+   "mean": 1.617
+  },
+  "V4:ns": {
+   "count": 1,
+   "mean": 1.696
+  },
+  "MTF": {
+   "count": 10,
+   "mean": 1.705
+  },
+  "V4:predn89": {
+   "count": 1,
+   "mean": 1.726
+  },
+  "V4:predn50": {
+   "count": 1,
+   "mean": 1.755
+  },
+  "V4:predn55": {
+   "count": 1,
+   "mean": 1.828
+  },
+  "V4:best": {
+   "count": 2,
+   "mean": 1.866
+  },
+  "BUY": {
+   "count": 4,
+   "mean": 2.006
+  },
+  "L34G": {
+   "count": 4,
+   "mean": 2.058
+  },
+  "V4:preup50": {
+   "count": 1,
+   "mean": 2.095
+  },
+  "V4:predn3": {
+   "count": 1,
+   "mean": 2.111
+  },
+  "V4:l555": {
+   "count": 1,
+   "mean": 2.878
+  },
+  "V4:rocket": {
+   "count": 1,
+   "mean": 3.413
+  }
+ },
+ "by_year": {
+  "2021": -1.873,
+  "2022": -0.097,
+  "2023": 0.914,
+  "2024": 1.544,
+  "2025": 2.759,
+  "2026": 0.339
+ }
+}
