@@ -2565,6 +2565,22 @@
   }
  },
  {
+  "dir": "wick_trap_v1",
+  "name": "WICK_TRAP_V1",
+  "sealed": "2026-11-04",
+  "seal": "1a595ded779317db",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_TRAP.MINE+VERIFY.": "NULL",
+   "H1_TRAP.": "STOP",
+   "H2_TRAP_WRC.MINE+VERIFY.": "NULL",
+   "H2_TRAP_WRC.": "STOP"
+  }
+ },
+ {
   "dir": "wick_wp_ctx_v1",
   "name": "WICK_WP_CTX_V1",
   "sealed": "2026-11-04",
