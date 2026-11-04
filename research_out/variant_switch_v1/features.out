@@ -1,0 +1,11 @@
+ZONE_RETEST {'Zone-Retest': 1023295, 'Zone-Retest-E': 325993, 'Zone-Retest-DiT': 213684, 'Zone-Retest🕐DR': 104104, 'ZRT🟢L46': 50390, 'ZRT🟢🔎iv': 46286, 'ZRT🟢L46🔵dw': 39925}
+WASHOUT {'Washout': 146765, 'Washout🔎iv': 138799, 'Washout🧊CONSO': 61228, 'Washout💥vol': 53289, 'Washout🌀SC': 29701, 'Washout🏆RS': 18259, 'Washout🕐DR': 13205}
+RTB_BASE {'RTB-Base 🟡watch': 389876, 'RTB-Base🧊CONSO': 355839, 'RTB-Base🏆RS': 44044, 'RTB-Base🕐DR': 23194}
+QZ_CAPIT {'QZ-Capit-Rev': 211268, 'QZ-Capit🔵dwell': 170462, 'QZ-Capit🔑': 159200, 'QZ-Capit🏆RS': 63334, 'QZ-Capit🕐DR': 24294, 'QZ-Capit🎋TLS': 8995, 'QZ-Capit🏛️BOS': 7452}
+ATOMIC {'Atomic': 231928, 'Atomic🏆RS💎': 61415, 'Atomic🌀SC': 61126, 'Atomic-R': 14093}
+CONFLUENCE {'🎯Confluence≥3': 243764, '🎯Confluence≥4': 99291, '🎯Confluence💎89+': 26990, '🎯Cluster🏆RS': 61314}
+G3 {'G3-gap': 85947, 'G3→G3': 113994, 'G3→L46 🕐': 151397, 'G3+RL': 16777, 'G3→G3🕐DR': 13198, '⚡G3-Abs': 39937, '⚡G3-Abs🏆RS': 11188, 'G3-Abs🕯️mid': 11698, 'G3-Abs🎋TLS': 2792, 'G3→G3→RL': 5064, '🥇G3·LEAD-in-LAG': 4967, '🥇G3A·LEAD-in-LAG': 2877}
+D_L1 {'D+L1': 22594, 'D+L1🔑': 10080, 'D+L1🌀SC': 9478, 'D+L1🔵dwell': 9116, 'D+L1🏆RS': 8251}
+SPRING {'Spring': 11247, 'Spring🔑': 5557, 'Spring🌀SC': 5377, 'Spring🏆RS': 1564}
+L43 {'L43-TRIPLE': 7820, 'L43-TRIPLE🔇QUIET': 5096, 'L43-TRIPLE🏆RS': 1465, 'L43-TRIPLE🕯️mid': 1190, 'L43-TRIPLE🕐DR': 964, 'L43🔵dwell': 6106, '🥇L43·LEAD-in-LAG': 401}
+rows 5088944

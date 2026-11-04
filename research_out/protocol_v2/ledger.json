@@ -2501,6 +2501,20 @@
   }
  },
  {
+  "dir": "variant_switch_v1",
+  "name": "VARIANT_SWITCH_V1",
+  "sealed": "2026-11-04",
+  "seal": "08f09c867ecd7088",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_ALWAYS_BEST.": "NULL",
+   "H2_SWITCH_WHEN_BAD.": "NULL"
+  }
+ },
+ {
   "dir": "vbb_retest_v1",
   "name": "VBB_RETEST_V1",
   "sealed": "2026-10-21",
