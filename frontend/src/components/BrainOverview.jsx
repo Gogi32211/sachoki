@@ -253,10 +253,6 @@ function Schedule({ schedule }) {
   )
 }
 
-const ACT = {
-  taken: 'bg-emerald-900 text-emerald-200', 'pullback order': 'bg-sky-900 text-sky-200',
-  skipped: 'bg-slate-700 text-slate-300', expired: 'bg-slate-800 text-slate-400', none: 'bg-slate-800 text-slate-500',
-}
 
 
 const CONF = {
@@ -383,7 +379,10 @@ function useDerived(ov) {
       ...(ov?.positions || []).filter(p => p.ticker !== '—').map(p => ({ ...p, book: '📘' })),
       ...(ov?.positions_full || []).map(p => ({ ...p, book: '📗' })),
     ].sort((a, b) => (b.unrealized_pct ?? -99) - (a.unrealized_pct ?? -99))
-    return { sysChecks, sysStatus, strict, full, d1, d1f, pos, broken: (ov?.drift || []).filter(r => r.status_code === 'broken') }
+    const asOf = ov?.today?.as_of
+    const fullNew = asOf ? (ov?.positions_full || []).filter(p => p.opened === asOf).map(p => ({ ...p, book: 'FULL', setup: p.edge,
+      value: p.shares && p.entry ? p.shares * p.entry : null })) : []
+    return { sysChecks, sysStatus, strict, full, d1, d1f, pos, fullNew, broken: (ov?.drift || []).filter(r => r.status_code === 'broken') }
   }, [ov])
 }
 
@@ -392,11 +391,7 @@ function NeedsYou({ ov, dv, onChanged, onAutoAnswer, answering }) {
   const bad = dv.sysChecks.filter(h => h.status !== 'OK')
   const q = ov?.open_questions || 0
   const n = props.length + bad.length + (q > 0 ? 1 : 0) + dv.broken.length
-  if (!n) return (
-    <div className="rounded-lg border border-emerald-800 bg-emerald-950/30 px-4 py-2.5 text-[13px] text-emerald-200">
-      ✅ შენგან არაფერია საჭირო — სისტემა მუშაობს, ყველა კითხვას პასუხი აქვს, წინადადება არ ელოდება.
-    </div>
-  )
+  if (!n) return null                                     // the 🏠 header chip says "nothing needed"
   return (
     <div className="rounded-lg border border-amber-600 bg-amber-950/30 px-4 py-3 space-y-2">
       <div className="text-sm font-semibold text-amber-200">🔔 შენგან საჭიროა — {n}</div>
@@ -443,71 +438,262 @@ function KpiRow({ ov, dv }) {
   )
 }
 
-function LastRun({ ov, onOpenChart }) {
-  const [all, setAll] = useState(false)
-  const [open, setOpen] = useState({})
-  const dec = (ov?.decisions || []).filter(d => d.ticker !== '—')
-  const show = all ? dec : dec.slice(0, 8)
-  // status + time from the run journal (runs.jsonl), not from the report file (Brain Map audit 2026-11-01)
-  const r = ov?.runs?.['paper_loop.auto_take']
-  const at = r ? `${(r.ended || r.started || '').replace('T', ' ').slice(0, 16)} · ${r.state}${r.data_session ? ' · data ' + r.data_session : ''}`
-    : ((ov?.health || []).find(h => h.check === 'Paper loop')?.detail || '').replace('last run ', '')
+// ── 🏠 today (user 2026-11-04: "nothing is clear — what did it buy today, what did it sell today") ──
+// One read of ov.today (main._brain_today): the LAST paper-loop run's own replies, joined to the books.
+const WD = ['კვირა', 'ორშაბათი', 'სამშაბათი', 'ოთხშაბათი', 'ხუთშაბათი', 'პარასკევი', 'შაბათი']
+const MO = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი']
+const kaDay = (s, wd = true) => {
+  if (!s) return '—'
+  const d = new Date(s.slice(0, 10) + 'T12:00:00')
+  return `${wd ? WD[d.getDay()] + ', ' : ''}${d.getDate()} ${MO[d.getMonth()]}`
+}
+const money = v => (v == null ? '—' : `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`)
+const pnl$ = v => (v == null ? '—' : `${v >= 0 ? '+' : '−'}$${Math.abs(Number(v)).toFixed(2)}`)
+const tone = v => ((v ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300')
+const EXIT_KA = r => {
+  const s = String(r || '').toLowerCase()
+  if (s.includes('stop') && !s.includes('trail')) return '🛑 სტოპი'
+  if (s.includes('trail')) return '📉 trailing სტოპი'
+  if (s.includes('time') || s.includes('bar')) return '⏱ ვადა ამოიწურა'
+  if (s.includes('target')) return '🎯 მიზანი'
+  return r || '—'
+}
+const WHY_KA = w => {
+  const s = String(w || '')
+  if (s.includes('no dip-and-reclaim')) return 'ფასი 5 დღეში დონემდე არ ჩამოვიდა და არ აღდგა — ორდერი გაუქმდა'
+  if (s.includes('plan invalidated')) return 'ფასი სტოპის ქვემოთ დაიხურა — გეგმა გაუქმდა'
+  return s
+}
+
+function Tick({ t, onOpenChart, extra, cls = 'text-base' }) {
+  return <button className={`font-bold text-sky-300 hover:underline ${cls}`} title="ჩარტი" onClick={() => onOpenChart?.({ ticker: t, ...extra })}>{t}</button>
+}
+
+function Stat({ icon, n, label, cls }) {
   return (
-    <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
-      <div className="text-sm font-semibold text-slate-200 mb-2">🧾 ბოლო გაშვებამ რა გააკეთა <span className="text-[11px] font-normal text-slate-500">{at}</span></div>
-      {r?.state === 'blocked' && <div className="mb-2 text-[12px] px-2 py-1 rounded bg-red-950/60 border border-red-800 text-red-200">⛔ გაშვება შეჩერდა — ორდერი არ დაიდო: {r.detail}</div>}
-      {r?.state === 'error' && <div className="mb-2 text-[12px] px-2 py-1 rounded bg-red-950/60 border border-red-800 text-red-200">✖ გაშვება ჩავარდა: {r.detail}</div>}
-      {r?.state === 'running' && <div className="mb-2 text-[12px] px-2 py-1 rounded bg-yellow-950/60 border border-yellow-800 text-yellow-200">⏳ ახლა მიმდინარეობს (დაიწყო {(r.started || '').slice(11, 16)})</div>}
-      {!dec.length && <div className="text-[12px] text-slate-500">ბოლო გაშვებაში გადაწყვეტილება არ ყოფილა</div>}
-      <div className="space-y-1">
-        {show.map(d => {
-          const isFull = String(d.action).startsWith('FULL')
-          const cls = isFull ? (String(d.action).includes('take') ? 'bg-emerald-900 text-emerald-200' : 'bg-slate-700 text-slate-300') : (ACT[d.action] || 'bg-slate-800 text-slate-300')
-          return (
-            <div key={d.id} className="text-[12px] leading-snug flex gap-2">
-              <span className={`px-1.5 rounded shrink-0 ${cls}`}>{isFull ? '📗 ' : '📘 '}{d.action}</span>
-              <button className="font-bold text-sky-300 hover:underline shrink-0" onClick={() => onOpenChart?.({ ticker: d.ticker })}>{d.ticker}</button>
-              {d.level != null && <span className="text-slate-400 font-mono shrink-0">${d.level}</span>}
-              <span className={`min-w-0 break-words text-slate-500 cursor-pointer ${open[d.id] ? '' : 'line-clamp-2'}`} title={d.why} onClick={() => setOpen(o => ({ ...o, [d.id]: !o[d.id] }))}>{d.why}</span>
-            </div>
-          )
-        })}
-      </div>
-      {dec.length > 8 && <button onClick={() => setAll(a => !a)} className="mt-1 text-[11px] text-slate-400 hover:text-slate-200">{all ? 'ნაკლები' : `ყველა (${dec.length})`}</button>}
+    <div className={`rounded-lg border px-3 py-2 ${cls}`}>
+      <div className="text-2xl font-bold font-mono leading-none">{n}</div>
+      <div className="text-[12px] mt-1">{icon} {label}</div>
     </div>
   )
 }
 
-function Holdings({ dv, onOpenChart, pendingNode }) {
+function TodayHeader({ ov, dv }) {
+  const t = ov?.today || {}
+  const bought = [...(t.bought || []), ...dv.fullNew]
+  const sold = t.sold || []
+  const wait = [...(t.placed || []), ...(t.waiting || [])]
+  const no = [...(t.expired || []), ...(t.skipped || [])]
+  const needs = (ov?.proposals?.open || []).length + dv.sysChecks.filter(h => h.status !== 'OK').length + (ov?.open_questions > 0 ? 1 : 0) + dv.broken.length
+  const list = xs => xs.map(x => x.ticker).join(', ')
+  const story = [
+    bought.length ? `იყიდა ${list(bought)}.` : 'არაფერი უყიდია.',
+    sold.length ? `გაყიდა ${list(sold)}.` : 'არაფერი გაუყიდია.',
+    wait.length ? `${wait.length} ორდერი ელოდება ფასის ჩამოსვლას (${list(wait)}).` : '',
+    no.length ? `${no.length} კანდიდატი არ იყიდა.` : '',
+  ].filter(Boolean).join(' ')
+  return (
+    <div className="rounded-xl border border-slate-700 bg-gradient-to-br from-slate-900 to-slate-900/40 px-5 py-4">
+      <div className="flex items-start gap-3 flex-wrap">
+        <div className="min-w-0 flex-1">
+          <div className="text-[12px] text-slate-400">ბოლო გაშვება · {t.run_at ? `${kaDay(t.run_at)}, ${t.run_at.slice(11, 16)}` : '—'}
+            {t.as_of && <> · ბაზრის დღე <b className="text-slate-300">{kaDay(t.as_of, false)}</b></>}
+            {t.run_at && !t.done && <span className="ml-2 text-yellow-300">⏳ ახლა მიმდინარეობს</span>}</div>
+          <div className="text-lg font-semibold text-slate-100 mt-1 leading-snug">{t.error && !t.run_at ? 'ბოლო გაშვების პასუხი ვერ მოიძებნა' : story}</div>
+        </div>
+        <span className={`shrink-0 text-[12px] px-2.5 py-1 rounded-full border ${needs ? 'border-amber-600 bg-amber-950/50 text-amber-200' : 'border-emerald-800 bg-emerald-950/40 text-emerald-200'}`}>
+          {needs ? `🔔 შენგან საჭიროა: ${needs}` : '✅ შენგან არაფერია საჭირო'}</span>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-3">
+        <Stat icon="🟢" n={bought.length} label="იყიდა" cls="border-emerald-800 bg-emerald-950/30 text-emerald-200" />
+        <Stat icon="🔴" n={sold.length} label="გაყიდა" cls="border-rose-800 bg-rose-950/30 text-rose-200" />
+        <Stat icon="⏳" n={wait.length} label="ორდერი ელოდება" cls="border-sky-800 bg-sky-950/30 text-sky-200" />
+        <Stat icon="✖" n={no.length} label="არ იყიდა" cls="border-slate-700 bg-slate-800/40 text-slate-300" />
+      </div>
+      {t.opus && (
+        <details className="mt-3">
+          <summary className="cursor-pointer text-[12px] text-slate-400 hover:text-slate-200">🧠 Claude-ის კომენტარი ამ გაშვებაზე</summary>
+          <div className="mt-1 text-[12px] text-slate-300 leading-relaxed">{t.opus}</div>
+        </details>
+      )}
+    </div>
+  )
+}
+
+function Col({ title, cls, children, empty, n }) {
+  return (
+    <div className={`min-w-0 rounded-lg border bg-slate-900/40 px-4 py-3 ${cls}`}>
+      <div className="text-sm font-semibold text-slate-100 mb-2">{title} {n != null && <span className="text-slate-500 font-normal">· {n}</span>}</div>
+      {empty}
+      {children}
+    </div>
+  )
+}
+
+function BuyCard({ b, onOpenChart }) {
+  const stopPct = b.stop && b.entry ? (b.stop / b.entry - 1) * 100 : null
+  const tgtPct = b.target && b.entry ? (b.target / b.entry - 1) * 100 : null
+  return (
+    <div className="rounded-md border border-emerald-900/70 bg-emerald-950/20 px-3 py-2">
+      <div className="flex items-baseline gap-2">
+        <Tick t={b.ticker} onOpenChart={onOpenChart} extra={{ opened: b.opened, entry: b.entry }} />
+        <span className="text-[11px] text-slate-400">{b.book === 'FULL' ? '📗 FULL' : '📘 STRICT'}</span>
+        <span className={`ml-auto font-mono text-[12px] ${tone(b.unrealized_pct)}`}>{b.unrealized_pct != null ? `${sgn(b.unrealized_pct)}%` : ''}</span>
+      </div>
+      <div className="text-[11px] text-slate-400 truncate" title={b.setup}>{b.setup}</div>
+      <div className="text-[13px] text-slate-200 mt-1 font-mono">{b.shares ?? '?'} × {money(b.entry)} = <b>{money(b.value ?? (b.shares && b.entry ? b.shares * b.entry : null))}</b></div>
+      <div className="text-[11px] text-slate-500 mt-0.5">
+        {b.stop != null && <span className="text-red-300/80">სტოპი {money(b.stop)}{stopPct != null && ` (${stopPct.toFixed(0)}%)`}</span>}
+        {b.target != null && <span className="ml-2 text-emerald-300/80">მიზანი {money(b.target)}{tgtPct != null && ` (+${tgtPct.toFixed(0)}%)`}</span>}
+      </div>
+    </div>
+  )
+}
+
+function TodayCols({ ov, dv, onOpenChart }) {
+  const t = ov?.today || {}
+  const [open, setOpen] = useState({})
+  const bought = [...(t.bought || []), ...dv.fullNew]
+  const sold = t.sold || []
+  const recent = (ov?.closed || []).filter(c => c.ticker && c.ticker !== '—').sort((a, b) => String(b.closed).localeCompare(String(a.closed))).slice(0, 4)
+  const wait = [...(t.placed || []).map(p => ({ ...p, isNew: true, bars_left: 5 })), ...(t.waiting || [])]
+  const no = [...(t.expired || []).map(x => ({ ...x, kind: 'expired' })), ...(t.skipped || []).map(x => ({ ...x, kind: 'skipped' }))]
+  return (
+    <div className="grid md:grid-cols-3 gap-3 items-start">
+      <Col title="🟢 იყიდა" n={bought.length} cls="border-emerald-900/70"
+        empty={!bought.length && <div className="text-[12px] text-slate-500">ამ გაშვებაზე არაფერი უყიდია.</div>}>
+        <div className="space-y-2">{bought.map(b => <BuyCard key={b.book + b.ticker} b={b} onOpenChart={onOpenChart} />)}</div>
+      </Col>
+      <Col title="🔴 გაყიდა" n={sold.length} cls="border-rose-900/70"
+        empty={!sold.length && <div className="text-[12px] text-slate-500">ამ გაშვებაზე არაფერი გაუყიდია.</div>}>
+        <div className="space-y-2">
+          {sold.map(s => (
+            <div key={s.ticker} className="rounded-md border border-rose-900/70 bg-rose-950/20 px-3 py-2">
+              <div className="flex items-baseline gap-2">
+                <Tick t={s.ticker} onOpenChart={onOpenChart} />
+                <span className={`ml-auto font-mono font-semibold ${tone(s.pnl)}`}>{pnl$(s.pnl)}</span>
+              </div>
+              <div className="text-[11px] text-slate-400">{EXIT_KA(s.reason)} · გაყიდა {money(s.exit)}{s.opened && ` · ეჭირა ${s.opened.slice(5)}-დან`}</div>
+            </div>
+          ))}
+        </div>
+        {recent.length > 0 && (
+          <div className="mt-3 pt-2 border-t border-slate-800">
+            <div className="text-[11px] text-slate-500 mb-1">ბოლო გაყიდვები</div>
+            {recent.map(c => (
+              <div key={c.ticker + c.closed} className="flex items-baseline gap-2 text-[12px] py-0.5">
+                <Tick t={c.ticker} onOpenChart={onOpenChart} cls="text-[12px]" />
+                <span className="text-slate-500">{String(c.closed).slice(5)}</span>
+                <span className="text-slate-500 truncate">{EXIT_KA(c.reason)}</span>
+                <span className={`ml-auto font-mono ${tone(c.pnl)}`}>{pnl$(c.pnl)}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </Col>
+      <Col title="⏳ ელოდება / ✖ არ იყიდა" cls="border-slate-700"
+        empty={!wait.length && !no.length && <div className="text-[12px] text-slate-500">ორდერი არ ელოდება.</div>}>
+        {wait.length > 0 && <div className="space-y-1.5 mb-3">
+          <div className="text-[11px] text-slate-500">⏳ ორდერი ელოდება ფასის ჩამოსვლას</div>
+          {wait.map(w => (
+            <div key={w.ticker} className="rounded-md border border-sky-900/70 bg-sky-950/20 px-3 py-1.5 text-[12px]">
+              <div className="flex items-baseline gap-2">
+                <Tick t={w.ticker} onOpenChart={onOpenChart} cls="text-[13px]" />
+                {w.isNew && <span className="text-[10px] px-1 rounded bg-sky-800 text-sky-100">ახალი</span>}
+                <span className="ml-auto text-slate-400">დარჩა {w.bars_left ?? '?'} დღე</span>
+              </div>
+              <div className="text-slate-400">იყიდის, თუ ფასი <b className="text-sky-300 font-mono">{money(w.below)}</b>-ზე ქვემოთ ჩამოვა და მწვანედ დაიხურება</div>
+            </div>
+          ))}
+        </div>}
+        {no.length > 0 && <div className="space-y-1">
+          <div className="text-[11px] text-slate-500">✖ არ იყიდა — რატომ</div>
+          {no.map(x => (
+            <div key={x.kind + x.ticker} className="text-[12px] leading-snug flex gap-2">
+              <Tick t={x.ticker} onOpenChart={onOpenChart} cls="text-[12px] shrink-0" />
+              <span className={`min-w-0 break-words cursor-pointer ${x.kind === 'skipped' ? 'text-slate-400' : 'text-slate-500'} ${open[x.ticker] ? '' : 'line-clamp-2'}`}
+                title={x.why} onClick={() => setOpen(o => ({ ...o, [x.ticker]: !o[x.ticker] }))}>
+                {x.kind === 'skipped' ? '🧠 Claude-მა უარი თქვა: ' + String(x.why || '').replace(/^🧠 opus:\s*/, '') : WHY_KA(x.why)}
+              </span>
+            </div>
+          ))}
+        </div>}
+      </Col>
+    </div>
+  )
+}
+
+// 📗 FULL — Claude's own book: its latest take / skip list (full_decisions_today.json, written by the 18:15 routine)
+function FullStrip({ ov }) {
+  const f = ov?.today?.full || {}
+  const rows = f.rows || []
+  const takes = rows.filter(r => r.action === 'take'), skips = rows.filter(r => r.action !== 'take')
+  const runDay = (ov?.today?.run_at || '').slice(0, 10)
+  const fresh = f.at && f.at.slice(0, 10) === runDay
+  const [open, setOpen] = useState(false)
+  if (!f.at) return null
+  return (
+    <div className="rounded-lg border border-emerald-900/50 bg-slate-900/40 px-4 py-2.5">
+      <button className="w-full text-left flex items-center gap-2 flex-wrap text-[12px]" onClick={() => setOpen(o => !o)}>
+        <span className="font-semibold text-slate-200">📗 FULL (Claude-ის წიგნი)</span>
+        {fresh ? <span className="text-slate-400">დღევანდელი გადაწყვეტილება {f.at.slice(11)}:</span>
+          : <span className="text-amber-300">დღეს გადაწყვეტილება ჯერ არ მიუღია · ბოლო {kaDay(f.at, false)}, {f.at.slice(11)}:</span>}
+        {takes.map(r => (
+          <span key={r.ticker} className="px-1.5 rounded bg-emerald-900 text-emerald-200">✓ {r.ticker}{r.size != null && r.size !== 1 ? ` ×${r.size}` : ''}</span>
+        ))}
+        {!takes.length && <span className="text-slate-400">არაფერი აიღო</span>}
+        {skips.length > 0 && <span className="text-slate-500">· ✖ {skips.length} გამოტოვა</span>}
+        <span className="ml-auto text-slate-500">{open ? '▾' : '▸ რატომ'}</span>
+      </button>
+      {open && <div className="mt-2 space-y-1">
+        {[...takes, ...skips].map(r => <div key={r.ticker} className="text-[12px] text-slate-400"><b className={r.action === 'take' ? 'text-emerald-300' : 'text-slate-300'}>{r.action === 'take' ? '✓' : '✖'} {r.ticker}</b> — {r.reason}</div>)}
+      </div>}
+    </div>
+  )
+}
+
+function Holdings({ ov, dv, onOpenChart, pendingNode }) {
   const { pos } = dv
+  const asOf = ov?.today?.as_of
+  const bars = Object.fromEntries((ov?.today?.held || []).map(h => [h.ticker, h.bars]))
+  const tot = pos.reduce((s, p) => s + (p.unrealized ?? 0), 0)
   return (
     <div className="min-w-0 overflow-x-auto rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
-      <div className="text-sm font-semibold text-slate-200 mb-2">💼 რა მიჭირავს — {pos.length} პოზიცია <span className="text-[11px] font-normal text-slate-500">ფასები {pos[0]?.last_date || '—'}</span></div>
+      <div className="flex items-baseline gap-3 flex-wrap mb-2">
+        <span className="text-sm font-semibold text-slate-100">💼 რა მიჭირავს — {pos.length} პოზიცია</span>
+        <span className={`text-[12px] font-mono ${tone(tot)}`}>ჯამში {pnl$(tot)}</span>
+        <span className="text-[11px] text-slate-500">ფასები {pos[0]?.last_date || '—'} · 📘 STRICT = წესები · 📗 FULL = Claude</span>
+      </div>
       {pos.length > 0 && (
         <table className="w-full text-[12px]">
-          <thead className="text-slate-500"><tr>{['', 'ტიკერი', 'სეტაპი', 'გაიხსნა', 'შესვლა', 'ახლა', 'P&L', '%', 'სტოპი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium">{h}</th>)}</tr></thead>
+          <thead className="text-slate-500"><tr>{['', 'ტიკერი', 'სეტაპი', 'იყიდა', 'დღე', 'შესვლა', 'ახლა', 'P&L', '%', 'სტოპამდე'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>
-            {pos.map(p => (
-              <tr key={p.book + p.ticker} className="border-t border-slate-800 hover:bg-slate-800/40">
-                <td className="px-2 py-1">{p.book}</td>
-                <td className="px-2 py-1"><button className="font-bold text-sky-300 hover:underline" onClick={() => onOpenChart?.({ ticker: p.ticker, opened: p.opened, entry: p.entry })}>{p.ticker}</button></td>
-                <td className="px-2 py-1 text-slate-400 truncate max-w-[200px]" title={p.edge}>{p.edge}</td>
-                <td className="px-2 py-1 text-slate-500 whitespace-nowrap">{String(p.opened || "").slice(5)}</td>
-                <td className="px-2 py-1 font-mono">${p.entry}</td>
-                <td className="px-2 py-1 font-mono text-slate-300">{p.last != null ? `$${p.last}` : '—'}</td>
-                <td className={`px-2 py-1 font-mono ${(p.unrealized ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{sgn(p.unrealized)}</td>
-                <td className={`px-2 py-1 font-mono font-semibold ${(p.unrealized_pct ?? 0) >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>{p.unrealized_pct != null ? `${sgn(p.unrealized_pct)}%` : '—'}</td>
-                <td className="px-2 py-1 font-mono text-red-300/80">{p.stop != null ? `$${Number(p.stop).toFixed(2)}` : '—'}</td>
-              </tr>
-            ))}
+            {pos.map(p => {
+              const isNew = asOf && p.opened === asOf
+              const room = p.stop != null && p.last ? (p.stop / p.last - 1) * 100 : null
+              return (
+                <tr key={p.book + p.ticker} className={`border-t border-slate-800 hover:bg-slate-800/40 ${isNew ? 'bg-emerald-950/20' : ''}`}>
+                  <td className="px-2 py-1">{p.book}</td>
+                  <td className="px-2 py-1 whitespace-nowrap"><Tick t={p.ticker} onOpenChart={onOpenChart} extra={{ opened: p.opened, entry: p.entry }} cls="text-[12px]" />
+                    {isNew && <span className="ml-1 text-[10px] px-1 rounded bg-emerald-800 text-emerald-100">ახალი</span>}</td>
+                  <td className="px-2 py-1 text-slate-400 truncate max-w-[220px]" title={p.edge}>{p.edge}</td>
+                  <td className="px-2 py-1 text-slate-500 whitespace-nowrap">{String(p.opened || '').slice(5)}</td>
+                  <td className="px-2 py-1 text-slate-500 font-mono">{bars[p.ticker] ?? '—'}</td>
+                  <td className="px-2 py-1 font-mono">{money(p.entry)}</td>
+                  <td className="px-2 py-1 font-mono text-slate-300">{p.last != null ? money(p.last) : '—'}</td>
+                  <td className={`px-2 py-1 font-mono ${tone(p.unrealized)}`}>{pnl$(p.unrealized)}</td>
+                  <td className={`px-2 py-1 font-mono font-semibold ${tone(p.unrealized_pct)}`}>{p.unrealized_pct != null ? `${sgn(p.unrealized_pct)}%` : '—'}</td>
+                  <td className="px-2 py-1 font-mono text-red-300/80 whitespace-nowrap" title={p.stop != null ? `სტოპი ${money(p.stop)}` : ''}>{room != null ? `${room.toFixed(1)}%` : '—'}</td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       )}
-      {pendingNode && <div className="mt-3">{pendingNode}</div>}
+      {pendingNode && <details className="mt-3"><summary className="cursor-pointer text-[11px] text-slate-400 hover:text-slate-200">🎯 მოლოდინში მყოფი ორდერების დეტალები</summary><div className="mt-2">{pendingNode}</div></details>}
     </div>
   )
 }
-
 
 const PRED_KA = p => {
   if (!p) return ''
@@ -625,12 +811,12 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
   if (!ov) return <div className="text-xs text-slate-500 my-3">იტვირთება…</div>
   if (tab === 'home') return (
     <div className="space-y-4">
+      <TodayHeader ov={ov} dv={dv} />
       <NeedsYou ov={ov} dv={dv} onChanged={onChanged} onAutoAnswer={onAutoAnswer} answering={answering} />
+      <TodayCols ov={ov} dv={dv} onOpenChart={onOpenChart} />
+      <FullStrip ov={ov} />
       <KpiRow ov={ov} dv={dv} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-4 items-start">
-        <LastRun ov={ov} onOpenChart={onOpenChart} />
-        <Holdings dv={dv} onOpenChart={onOpenChart} pendingNode={pendingNode} />
-      </div>
+      <Holdings ov={ov} dv={dv} onOpenChart={onOpenChart} pendingNode={pendingNode} />
       <Stories ov={ov} onOpenChart={onOpenChart} />
       <Weekly ov={ov} />
     </div>

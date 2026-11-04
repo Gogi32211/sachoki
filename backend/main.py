@@ -4481,6 +4481,82 @@ def api_brain_auto_answer(apply: bool = False):
         return {"error": str(e)}
 
 
+def _brain_today(base: str, ov: dict) -> dict:
+    """🏠 The last paper-loop run as plain facts for the Brain home page (user 2026-11-04: "what did it buy today, what
+    did it sell today"): the auto-close and auto-take replies of the LAST run in ~/Library/Logs/sachoki_paperloop.log,
+    joined to the books (setup title, shares, stop, current P&L) and closed.json; plus 📗 FULL's latest decisions."""
+    import json as _json
+    from datetime import datetime as _dt
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        with open(os.path.expanduser("~/Library/Logs/sachoki_paperloop.log"), errors="replace") as f:
+            lines = f.readlines()[-80:]
+    except Exception:
+        lines = []
+    starts = [i for i, l in enumerate(lines) if "paper_loop start" in l]
+    run = lines[starts[-1]:] if starts else []
+    close, take = {}, {}
+    for i, l in enumerate(run):
+        nxt = run[i + 1].strip() if i + 1 < len(run) else ""
+        if nxt.startswith("{"):
+            try:
+                d = _json.loads(nxt)
+            except Exception:
+                continue
+            if "auto-close:" in l:
+                close = d
+            elif "auto-take:" in l:
+                take = d
+    run_at = run[0][1:17] if run else None
+    done = any("paper_loop done" in l for l in run)
+
+    def _book(name):
+        try:
+            with open(os.path.join(here, "brain", name)) as f:
+                return _json.load(f)
+        except Exception:
+            return {}
+    bk = _book("book.json")
+    bpos = {p.get("ticker"): p for p in bk.get("positions", [])}
+    live = {p.get("ticker"): p for p in (ov.get("positions") or [])}
+    bought = []
+    for t in take.get("taken", []) or []:
+        p, lv = bpos.get(t.get("ticker"), {}), live.get(t.get("ticker"), {})
+        bought.append({"ticker": t.get("ticker"), "book": "STRICT", "setup": p.get("edge_title") or t.get("edge"),
+                       "entry": t.get("entry") or p.get("entry"), "opened": t.get("opened") or p.get("opened"),
+                       "shares": p.get("shares"), "stop": p.get("stop"), "target": p.get("target"), "order_below": t.get("below"),
+                       "value": round(float(p.get("shares") or 0) * float(t.get("entry") or p.get("entry") or 0), 2) or None,
+                       "last": lv.get("last"), "unrealized": lv.get("unrealized"), "unrealized_pct": lv.get("unrealized_pct")})
+    hist = {}
+    for c in (ov.get("closed") or []):
+        hist[c.get("ticker")] = c
+    sold = []
+    for c in close.get("closed", []) or []:
+        h = hist.get(c.get("ticker"), {})
+        sold.append({"ticker": c.get("ticker"), "book": "STRICT", "exit": c.get("exit"), "pnl": c.get("pnl"),
+                     "reason": c.get("reason"), "verdict": c.get("verdict"), "setup": h.get("edge"), "opened": h.get("opened")})
+    held = [{"ticker": k.get("ticker"), "bars": k.get("bars_held"), "pct": k.get("unrealized_pct")} for k in close.get("kept", []) or []]
+    pick = lambda xs, keys: [{k: x.get(k) for k in keys} for x in (xs or [])]
+    full = {}
+    try:
+        fp = os.path.join(base, "full_decisions_today.json")
+        with open(fp) as f:
+            fd = _json.load(f)
+        full = {"at": _dt.fromtimestamp(os.path.getmtime(fp)).strftime("%Y-%m-%d %H:%M"),
+                "rows": pick(fd if isinstance(fd, list) else [], ("ticker", "action", "size", "reason"))}
+    except Exception:
+        pass
+    return {"run_at": run_at, "done": done, "as_of": take.get("as_of"),
+            "bought": bought, "sold": sold, "held": held,
+            "placed": pick(take.get("placed"), ("ticker", "edge", "below", "shares", "fire_date")),
+            "waiting": pick(take.get("waiting"), ("ticker", "below", "bars_waited", "bars_left")),
+            "expired": pick(take.get("expired"), ("ticker", "edge_title", "below", "why")),
+            "skipped": pick(take.get("skipped"), ("ticker", "why")),
+            "opus": take.get("opus"), "account": take.get("account") or close.get("account"),
+            "shadow": take.get("shadow"), "full": full,
+            "error": None if take else "the last run's auto-take reply is not in the log"}
+
+
 @app.get("/api/brain/overview")
 def api_brain_overview():
     """🧠 One read for the Brain panel's top block (user 2026-11-01: "it is not clear what is happening"): the routine's
@@ -4499,7 +4575,7 @@ def api_brain_overview():
             return default, None
     out = {}
     for k, d in (("summary", []), ("compare", []), ("health", []), ("heartbeat", {}), ("decisions", []), ("notes", []),
-                 ("positions", []), ("positions_full", []), ("history", []), ("drift", []), ("shadow", {})):
+                 ("positions", []), ("positions_full", []), ("history", []), ("drift", []), ("shadow", {}), ("closed", [])):
         out[k], out[k + "_at"] = rd(k, d)
     out["routine_notes_at"] = rd("notes_today", [])[1]
     _keep = ("setup", "title", "tier", "status", "status_code", "reason", "ref_mean", "post_mean", "post_lo", "post_hi", "post_days", "built")
@@ -4531,6 +4607,10 @@ def api_brain_overview():
         out["open_list"] = [{k: r.get(k) for k in ("id", "kind", "ticker", "question")} for r in _rq if r.get("status") == "open"]
     except Exception:
         out["open_questions"], out["answers"], out["open_list"] = None, [], []
+    try:
+        out["today"] = _brain_today(base, out)
+    except Exception as e:
+        out["today"] = {"error": str(e)[:200]}
     out["schedule"] = [
         {"at": "03:00", "what": "nightly data update (bars, stores, signals)"},
         {"at": "11:00", "what": "brain learn — calibrate + revalidate"},

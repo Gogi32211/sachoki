@@ -231,7 +231,7 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
   ) : null
 
   return (
-    <div className="p-4 text-slate-200 max-w-6xl">
+    <div className="p-4 text-slate-200 max-w-7xl">
       <div className="flex items-center gap-3 mb-4 flex-wrap">
         {ViewTabs}
         <h2 className="text-base font-semibold text-slate-100">🧠 Brain</h2>
