@@ -2517,6 +2517,30 @@
   "verdicts": {}
  },
  {
+  "dir": "wick_wp_ctx_v1",
+  "name": "WICK_WP_CTX_V1",
+  "sealed": "2026-11-04",
+  "seal": "5eaeccf0474e2067",
+  "k": 6,
+  "n_verdicts": 12,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_COIL_WP.MINE+VERIFY.": "NULL",
+   "H1_COIL_WP.": "STOP",
+   "H2_ZRT_WP.MINE+VERIFY.": "NULL",
+   "H2_ZRT_WP.": "STOP",
+   "H3_WASH_WP.MINE+VERIFY.": "NULL",
+   "H3_WASH_WP.": "STOP",
+   "H4_REV_WP.MINE+VERIFY.": "NULL",
+   "H4_REV_WP.": "STOP",
+   "H5_FLAT_WP.MINE+VERIFY.": "NULL",
+   "H5_FLAT_WP.": "STOP",
+   "H6_RETEST_WP.MINE+VERIFY.": "NULL",
+   "H6_RETEST_WP.": "STOP"
+  }
+ },
+ {
   "dir": "wick_wp_wc_v1",
   "name": "WICK_WP_WC_V1",
   "sealed": "2026-11-04",
