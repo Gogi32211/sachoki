@@ -1,0 +1,11 @@
+{"name": "DECAY_V1", "sealed": "2026-11-04", "protocol": "Protocol v2.1 measuring unit (Book21 A2, 60-bar trail exit) with a walk-forward cross-setup design (SPEC.md)",
+ "question": "Does a setup's slow trend in edge forecast its future edge? At the start of each year Y+1, the OLS slope of its yearly day-mean A2 over the trailing five years (Y-4 .. Y, year Y truncated to fire months Jan-Sep so every outcome is matured) vs its mean A2 over fire years Y+1 .. Y+2.",
+ "universe": "the 44 edge-book setups with >= 15,000 fires 2004-21 (DYNAMIC_PROFILE_V2 list, 🧱OB excluded); fires from edge_hist_v1 + v2 joined to Book21 by (sym, d); a setup-year needs >= 20 fire days to count; a slope needs all 5 trailing years",
+ "decision_years": {"MINE": [2009, 2013], "VERIFY": [2015, 2020], "note": "decision at the start of year Y+1 = 2009 uses 2004-2008; 2014 is skipped as the purge between windows (its target 2014-15 would overlap VERIFY's trailing data only, kept out for symmetry); target of 2020 = 2020 + 2021 (fires to 2021-09)"},
+ "tests": {"H1_IC": "side +: mean over decision years of the Spearman rank correlation across setups between trailing slope and next-2-year mean",
+           "H2_DECAY_TERCILE": "side −: mean over decision years of (next-2-year mean of the bottom-slope tercile − next-2-year mean of the other setups)",
+           "k": 2, "alpha": "0.05/2 one-sided"},
+ "first_test": "STOP both if MINE mean IC < +0.05",
+ "bar": "H1 SUPPORTED = pooled mean IC >= +0.10 AND MINE and VERIFY mean IC > 0 AND placebo p < alpha (slopes shuffled across setups within each decision year, 2000x; p = share with mean IC >= observed) AND >= 7 of 11 decision years IC > 0. H2 SUPPORTED = pooled spread <= −0.30 pp AND MINE and VERIFY spread < 0 AND placebo p < alpha (same shuffle). WEAK = sign right in MINE and VERIFY and placebo p < 0.10. Any Brain change (zrt_l46, g3abs) = user ✅ only.",
+ "descriptive": ["level-adjusted IC: slope residualised on the trailing 5-year mean (does the slope add to the level?)", "trailing-level IC alone", "per decision year IC and tercile spread", "OOS case: trailing 2017-21 slopes of ZRT🟢L46 and ⚡G3-Abs vs their 2022-26 prod fires (codes 'ZRT🟢' and '⚡G3A' in data/brain_edge_fires.parquet), A2 from Book21"],
+ "seed": 20261124}
