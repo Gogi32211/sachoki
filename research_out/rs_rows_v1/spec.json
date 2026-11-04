@@ -1,0 +1,12 @@
+{"name": "RS_ROWS_V1", "sealed": "2026-11-04", "protocol": "Protocol v2.1 measuring unit (Book21 A2, 60-bar trail exit, purged windows) on the COOCCUR_V3 mark universe (SPEC.md)",
+ "question": "For every Superchart mark (COOCCUR_V3 registry: engine marks, V4 catalogue keys, extra rows, table rows — 2,098 marks on liquid prod bars 2021-07..2026), is the mark better on bars where the stock's RS vs its sector is intact than on bars where it is not, same mark and same date? (🕐DR = DR AND rs_intact in edge_replay, so the RS/DR rule is RS.)",
+ "data": "data/X_<year>.npz + data/keys_<year>.parquet from build.py (no outcomes): the COOCCUR_V3 pass1 mark matrix rebuilt with an explicit (ticker, d) order (the saved V3 matrices had no stable row order). rs = close / sector ETF close (SPY when sector unknown / XLRE / XLC) > EWM(200, min 120) of the ratio, from app-DB closes (read-only) and massive grouped_daily ETF closes; bars with RS unknown dropped. Joined to Book21 by (sym, d).",
+ "measure": "per mark and date with >= 1 RS bar and >= 1 non-RS bar carrying the mark: d = mean A2 of the mark's RS bars − mean A2 of its non-RS bars; mark mean = mean of d over its paired dates in the window; a mark counts in a window only with >= 200 paired dates there",
+ "windows": {"MINE": ["2021-07-02", "2023-12-31"], "VERIFY": ["2024-01-02", "2026-10-28"], "note": "purged: a bar belongs to a window only if its 60-bar horizon ends inside it"},
+ "tests": {"H1_POOLED": "side +: mean over eligible marks of the mark mean, >= +0.5 in BOTH windows, and placebo p < alpha in both (RS flags shuffled across the day's eligible bars, 100x; p = share of shuffles with pooled >= observed)",
+           "H2_BREADTH": "side +: share of eligible marks with mark mean > 0 >= 0.70 in BOTH windows, and above the placebo p97.5 share in both",
+           "k": 2, "alpha": "0.05/2 one-sided"},
+ "first_test": "STOP both if, in MINE, pooled < +0.25 OR share of marks > 0 < 0.60",
+ "bar": "SUPPORTED needs the H1 / H2 conditions above. Because RS itself was found on 2021-26 data, the label is capped at FORWARD_CANDIDATE. Practical output regardless of verdict: per-mark table with Benjamini-Hochberg q (day-cluster t on d, both windows pooled) — marks where RS helps (q < 0.05, both windows > 0) and marks where it hurts (q < 0.05, both < 0), grouped by COOCCUR_V3 family. Any Brain / UI use = user ✅ only.",
+ "by_year": "required: pooled mark mean per calendar year (2021H2 … 2026), persistence",
+ "seed": 20261124}
