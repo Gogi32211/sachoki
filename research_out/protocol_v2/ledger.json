@@ -499,6 +499,37 @@
   }
  },
  {
+  "dir": "edge_hl_context_v1",
+  "name": "EDGE_HL_CONTEXT_V1",
+  "sealed": "2026-11-03",
+  "seal": "724ba045f69d9c52",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_HL_CONTEXT_BOOST.pooled.": "NULL",
+   "tests.H1_HL_CONTEXT_BOOST.": "NULL (STOP)",
+   "tests.H2_LL_CONTEXT_VETO.pooled.": "NULL",
+   "tests.H2_LL_CONTEXT_VETO.": "NULL (STOP)"
+  }
+ },
+ {
+  "dir": "edge_probable_hl_v1",
+  "name": "EDGE_PROBABLE_HL_V1",
+  "sealed": "2026-11-04",
+  "seal": "0c128e5c87e71b40",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_EDGE_AT_CANDIDATE_HL.": "NULL (STOP)",
+   "tests.H2_EDGE_AT_PROBABLE_HL.": "NULL (STOP)",
+   "tests.H3_EDGE_AT_IMPROBABLE_HL.": "NULL (STOP)"
+  }
+ },
+ {
   "dir": "edge_rita_seq_v1",
   "name": "EDGE_RITA_SEQ_V1",
   "sealed": "2026-10-25",
@@ -719,6 +750,24 @@
   }
  },
  {
+  "dir": "furie_x4_v1",
+  "name": "FURIE_X4_V1",
+  "sealed": "2026-11-04",
+  "seal": "5016126a47e9b84f",
+  "k": 2,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_X3_UP.MINE+VERIFY.": "NULL",
+   "H1_X3_UP.MINE+VERIFY_TA_verdict.": "NULL",
+   "H1_X3_UP.": "STOP",
+   "H2_UUDD.MINE+VERIFY.": "NULL",
+   "H2_UUDD.MINE+VERIFY_TA_verdict.": "NULL",
+   "H2_UUDD.": "STOP"
+  }
+ },
+ {
   "dir": "gates_hist_v1",
   "name": "GATES_HIST_V1",
   "sealed": "2026-10-26",
@@ -781,6 +830,24 @@
   "verdicts": {
    "T1_signature_lift": "FAIL",
    "T2_beats_one_bar": "FAIL"
+  }
+ },
+ {
+  "dir": "hl_early_entry_v1",
+  "name": "HL_EARLY_ENTRY_V1",
+  "sealed": "2026-11-03",
+  "seal": "489b78e290afced3",
+  "k": 3,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_PATTERN_AT_CANDIDATE_HL.pooled.": "NULL",
+   "tests.H1_PATTERN_AT_CANDIDATE_HL.": "NULL (STOP)",
+   "tests.H2_PATTERN_ANYWHERE.pooled.": "NULL",
+   "tests.H2_PATTERN_ANYWHERE.": "NULL (STOP)",
+   "tests.H3_PATTERN_OVER_CANDIDATE_HL.pooled.": "NULL",
+   "tests.H3_PATTERN_OVER_CANDIDATE_HL.": "NULL (STOP)"
   }
  },
  {
@@ -959,6 +1026,24 @@
   "verdicts": {
    "tests.T1.": "FAIL",
    "tests.T2.": "NULL (no MINE threshold reaches +0.5)"
+  }
+ },
+ {
+  "dir": "ll_early_entry_v1",
+  "name": "LL_EARLY_ENTRY_V1",
+  "sealed": "2026-11-03",
+  "seal": "0e040ad140a7de32",
+  "k": 3,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_PATTERN_AT_CANDIDATE_LL.pooled.": "NULL",
+   "tests.H1_PATTERN_AT_CANDIDATE_LL.": "NULL (STOP)",
+   "tests.H2_PATTERN_ANYWHERE.pooled.": "NULL",
+   "tests.H2_PATTERN_ANYWHERE.": "NULL (STOP)",
+   "tests.H3_PATTERN_OVER_CANDIDATE_LL.pooled.": "NULL",
+   "tests.H3_PATTERN_OVER_CANDIDATE_LL.": "NULL (STOP)"
   }
  },
  {
@@ -1347,6 +1432,36 @@
    "tests.d_PRICE.": "NOT JUDGED (T0 STOP) \u2014 NULL",
    "tests.e_CLEAN.": "NOT JUDGED (T0 STOP) \u2014 WEAK",
    "tests.f_COMBO.": "NOT RUN (no usable features)"
+  }
+ },
+ {
+  "dir": "rare_seq_v1",
+  "name": "RARE_SEQ_V1",
+  "sealed": "2026-11-03",
+  "seal": "bdc79f68aac27412",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H_F1.": "NULL (STOP: first test)",
+   "tests.H_F2.": "NULL (STOP: first test)",
+   "tests.H_F3.": "NULL (STOP: first test)"
+  }
+ },
+ {
+  "dir": "rare_seq_v1b",
+  "name": "RARE_SEQ_V1B",
+  "sealed": "2026-11-03",
+  "seal": "4dd1e2bb7f1184c3",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H_F1.": "NULL (STOP: first test)",
+   "tests.H_F2.": "NULL (STOP: first test)",
+   "tests.H_F3.": "NULL (STOP: first test)"
   }
  },
  {
@@ -1956,6 +2071,24 @@
   }
  },
  {
+  "dir": "spike_retest_v1",
+  "name": "SPIKE_RETEST_V1",
+  "sealed": "2026-11-03",
+  "seal": "2a6dcfe3d4c2117b",
+  "k": 3,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_RETEST_RANGE.pooled.": "NULL",
+   "tests.H1_RETEST_RANGE.": "NULL",
+   "tests.H2_RETEST_BODY.pooled.": "NULL",
+   "tests.H2_RETEST_BODY.": "NULL",
+   "tests.H3_RETEST_MINUS_ABOVE.pooled.": "NULL",
+   "tests.H3_RETEST_MINUS_ABOVE.": "NULL"
+  }
+ },
+ {
   "dir": "state_retest_v1",
   "name": "STATE_RETEST_V1",
   "sealed": "2026-11-01",
@@ -2133,6 +2266,23 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "triangle_v1",
+  "name": "TRIANGLE_V1",
+  "sealed": "2026-11-04",
+  "seal": "8b849c4e031bfa92",
+  "k": 3,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_UP_BREAK.MINE+VERIFY.": "NULL",
+   "H1_UP_BREAK.": "STOP",
+   "H2_FORM.MINE+VERIFY.": "NULL",
+   "H2_FORM.": "STOP",
+   "H3_COIL_IN_TRI.": "STOP"
+  }
  },
  {
   "dir": "trim_v1",
@@ -2425,6 +2575,22 @@
    "Z6.tests.H2_deep_oversold.": "NULL",
    "Z6.tests.H3_first1H.": "NULL",
    "Z6.tests.H4_RS.": "NULL"
+  }
+ },
+ {
+  "dir": "z7_slide_veto_v1",
+  "name": "Z7_SLIDE_VETO_V1",
+  "sealed": "2026-11-03",
+  "seal": "b754bd9ea03a352c",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_LL_CONFIRM.pooled.": "NULL",
+   "tests.H1_LL_CONFIRM.": "NULL",
+   "tests.H2_REALTIME.pooled.": "NULL",
+   "tests.H2_REALTIME.": "NULL"
   }
  },
  {
