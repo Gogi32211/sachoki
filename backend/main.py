@@ -7073,6 +7073,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _furie_attach(result, ticker)
         except Exception:
             log.debug("furie attach skipped", exc_info=True)
+        # 🕯 W2 (2026-11-04, user screenshots: "wicky gvaqvs jer zemot mere qvemot an piriqit"): opposite dominant wicks on two bars,
+        # relative rule (the WICK row's WP↑/WP↓ = Pine 3112_2C needs each wick ≥ 40 % of its bar and each body ≤ 55 %) — backend/wick2.py
+        try:
+            from wick2 import attach_bars as _w2_attach
+            _w2_attach(result, ticker)
+        except Exception:
+            log.debug("wick2 attach skipped", exc_info=True)
         # 📈 E1 (EARN_E123_V1, 2026-10-29, user): earnings reaction ≥ 2.95 ATR over SPY → buy next open; ER = other reaction days.
         # Store data/e1_events.parquet (backend/earn_e1.py, nightly). Display layer, not wired into the Brain.
         try:

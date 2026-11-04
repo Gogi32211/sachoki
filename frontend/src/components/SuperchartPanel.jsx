@@ -1071,6 +1071,21 @@ const ROWS = [
     getSigs: (b) => b.wick ?? [],
     chipCls: (s) => s.includes('↑') ? 'bg-sky-900 text-sky-300' : 'bg-red-900/50 text-red-300',
   },
+  {
+    // 🕯 W2 (2026-11-04, user screenshots: "wicky gvaqvs jer zemot mere qvemot an piriqit"): two bars with OPPOSITE dominant
+    // wicks, relative rule (backend/wick2.py). The WICK row's WP↑ / WP↓ is the strict Pine 3112_2C version (w2_strict).
+    key: 'wick2',
+    label: '🕯 W2',
+    getSigs: (b) => (b.w2 ? [`${b.w2}${b.w2_pos}`] : []),
+    sigTitle: (s, b) => !b?.w2 ? '' : `🕯 W2 — ორი ბარი საპირისპირო ფითილებით: ${b.w2 === '↑↓'
+      ? 'ჯერ ზედა ფითილი (ზემოთ უარყვეს), მერე ქვედა (ქვემოთ უარყვეს)' : 'ჯერ ქვედა ფითილი (ქვემოთ უარყვეს), მერე ზედა (ზემოთ უარყვეს)'}\n`
+      + `ფითილები: 1-ლი ბარი ${b.w2_w1} % · მე-2 ბარი ${b.w2_w2} % (ბარის დიაპაზონიდან)\n`
+      + `მე-2 ბარის სხეული: ${b.w2_pos === '▲' ? 'მთლიანად 1-ლის სხეულის ზემოთ' : b.w2_pos === '▼' ? 'მთლიანად 1-ლის სხეულის ქვემოთ' : 'ეფარება 1-ლის სხეულს'}`
+      + ` · ფერები ${b.w2_col === '++' ? 'ზრდა → ზრდა' : b.w2_col === '−−' ? 'ვარდნა → ვარდნა' : b.w2_col === '−+' ? 'ვარდნა → ზრდა' : 'ზრდა → ვარდნა'}\n`
+      + `${b.w2_strict ? 'მკაცრი წესიც (WICK row WP) ემთხვევა.\n' : 'მკაცრი WP არ ემთხვევა (ფითილი < 40 % ან სხეული > 55 %).\n'}`
+      + 'წესი: ფითილი ≥ 1.5 × საპირისპიროზე, ≥ 20 % დიაპაზონის, ≥ 0.15 ATR. აღწერაა, გაუზომავი. CSV: W2*.',
+    chipCls: (s, b) => b?.w2_strict ? 'bg-sky-800 text-sky-50 font-bold' : s.startsWith('↑↓') ? 'bg-sky-950 text-sky-300' : 'bg-rose-950 text-rose-300',
+  },
   // SETUP row (A / SM / N / MX from gog_engine) REMOVED 2026-07-30 — all four measured and
   // all four empty. Path-sim, 6yr, $21-377, baseline −0.63/win 48.4:
   //   SM −0.44 · MX −0.46 · A −0.48 · N −0.48   — a 0.04pp spread across four "different"
@@ -2819,6 +2834,8 @@ export default function SuperchartPanel({
       'FURIE','FURIE_R2','FURIE_RMS','FURIE_Z','FURIE_SKILL','FURIE_PER','FURIE_PHASE',
       'FURIE128','FURIE128_R2','FURIE128_RMS','FURIE128_Z','FURIE128_SKILL','FURIE128_PER','FURIE128_PHASE','FURIE_X',
       'FURIE12','FURIE12_R2','FURIE12_RMS','FURIE12_Z','FURIE12_SKILL','FURIE64','FURIE64_R2','FURIE64_RMS','FURIE64_Z','FURIE64_SKILL','FURIE_X4',
+      // 🕯 W2 (2026-11-04): opposite dominant wicks on two bars (↑↓ / ↓↑), bar-2 body vs bar-1 body, colours, wick %s, strict WP too
+      'W2','W2_POS','W2_COL','W2_W1','W2_W2','W2_STRICT',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
       'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -3141,6 +3158,7 @@ export default function SuperchartPanel({
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
+      b.w2 ?? '', b.w2_pos ?? '', b.w2_col ?? '', b.w2_w1 ?? '', b.w2_w2 ?? '', b.w2 ? (b.w2_strict ? 1 : 0) : '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
