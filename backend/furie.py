@@ -26,6 +26,8 @@ from scipy.special import j0, j1
 
 N = 32          # short segment (bars)
 N2 = 128        # long segment (user 2026-11-04: "32 da damatebit 128 … mati urtiertqmedebit") — fields fu2_*
+N12, N64 = 12, 64   # user 2026-11-04 "modi 12 da 64 ic davamatot" — fields fu12_*, fu64_*
+SCALES = {12: "fu12", 32: "fu", 64: "fu64", 128: "fu2"}      # segment length → field prefix (fu / fu2 kept for 32 / 128)
 H = 5           # out-of-sample tail: fit on the first n−H bars, extrapolate over the last H
 NAMES = {"-": "ხაზი (LINE)", "L": "ლეჟანდრი (LEGENDRE)", "F": "ფურიე (FOURIER)", "H": "სითბო (HEAT)", "W": "ტალღა (WAVE)",
          "J": "ბესელი (BESSEL)"}
@@ -81,6 +83,12 @@ def _bic(rss: np.ndarray, n: int, p: int) -> np.ndarray:
     return n * np.log(np.maximum(rss, 1e-12) / n) + p * np.log(n)
 
 
+def _allowed(n: int) -> list[str]:
+    """families allowed to compete on n bars: parameters ≤ half the bars (12 bars: no Fourier — 8 parameters on a random walk
+    gave R² 99 and won 55 % of windows; 7 training bars: line / Legendre / heat only)."""
+    return [f for f in PARAMS if PARAMS[f] <= (n + 1) // 2]
+
+
 def _phase(f: str, coef: np.ndarray, grid: tuple, s_last: float, n_seg: int) -> tuple[float | None, str | None]:
     """period (bars) and phase label of the oscillation at the last bar (W: the mode, F: the largest harmonic)."""
     if f == "W":
@@ -111,14 +119,16 @@ def describe(close: np.ndarray, N: int = N) -> list[dict | None]:
     full = _fit(Y, _FULL)
     tss = ((Y - Y.mean(1, keepdims=True)) ** 2).sum(1)
     fams = list(_FULL)
-    bic = np.vstack([_bic(full[f][0], N, PARAMS[f]) for f in fams])
+    sel = _allowed(N)                                     # a family competes only with params ≤ n/2 (12 bars: not F)
+    bic = np.vstack([_bic(full[f][0], N, PARAMS[f]) for f in sel])
     best = bic.argmin(0)
     # out of sample: family chosen on the first N−H bars, extrapolated over the last H, vs "unchanged since bar N−H−1"
-    tr = _fit(Y[:, : N - H], _TRAIN)
-    bic_tr = np.vstack([_bic(tr[f][0], N - H, PARAMS[f]) for f in fams])
+    ftr = _allowed(N - H)
+    tr = _fit(Y[:, : N - H], {f: _TRAIN[f] for f in ftr})
+    bic_tr = np.vstack([_bic(tr[f][0], N - H, PARAMS[f]) for f in ftr])
     best_tr = bic_tr.argmin(0)
     pred = np.zeros((len(Y), H))
-    for fi, f in enumerate(fams):
+    for fi, f in enumerate(ftr):
         m = best_tr == fi
         if not m.any():
             continue
@@ -131,7 +141,7 @@ def describe(close: np.ndarray, N: int = N) -> list[dict | None]:
     naive = np.abs(Y[:, N - H:] - Y[:, [N - H - 1]]).mean(1)
     skill = np.where(naive > 1e-9, 1 - err / np.maximum(naive, 1e-9), 0.0)
     for r in range(len(Y)):
-        f = fams[best[r]]; rss, cf, gi = full[f]
+        f = sel[best[r]]; rss, cf, gi = full[f]
         X = _FULL[f][gi[r]][1]
         resid = Y[r] - cf[r] @ X.T
         rms = float(np.sqrt(rss[r] / N))
@@ -141,7 +151,7 @@ def describe(close: np.ndarray, N: int = N) -> list[dict | None]:
             "fu_sl": round(float(fit[-1] - fit[-2]), 2),          # slope of the fitted curve at the last bar, % per bar
             "fu": f, "fu_r2": int(round(100 * (1 - rss[r] / tss[r]))) if tss[r] > 0 else 0,
             "fu_rms": round(rms, 2), "fu_z": round(float(resid[-1] / rms), 1) if rms > 0 else 0.0,
-            "fu_sk": int(round(100 * float(np.clip(skill[r], -9.99, 1)))), "fu_tr": fams[best_tr[r]],
+            "fu_sk": int(round(100 * float(np.clip(skill[r], -9.99, 1)))), "fu_tr": ftr[best_tr[r]],
             "fu_all": {g: int(round(100 * (1 - full[g][0][r] / tss[r]))) if tss[r] > 0 else 0 for g in fams},
             "fu_per": per, "fu_ph": ph,
         }
@@ -164,19 +174,37 @@ def _inter(a: dict, b: dict) -> str:
     return tag
 
 
+def _inter4(ds: list) -> str:
+    """12 · 32 · 64 · 128: direction of each fitted curve at the bar (short → long) + ⇊k / ⇈k when k ≥ 2 scales have the bar
+    ≤ −2σ / ≥ +2σ from their curve."""
+    d = lambda x: "→" if abs(x) < 0.05 else ("↑" if x > 0 else "↓")
+    tag = "".join(d(x["fu_sl"]) for x in ds)
+    lo = sum(x["fu_z"] <= -2 for x in ds); hi = sum(x["fu_z"] >= 2 for x in ds)
+    if lo >= 2:
+        tag += f"⇊{lo}"
+    elif hi >= 2:
+        tag += f"⇈{hi}"
+    return tag
+
+
 def attach_bars(result: list, ticker: str | None = None) -> None:
-    """/api/bar_signals: fu* = the 32-bar segment, fu2_* = the 128-bar segment, fu_x = their interaction."""
-    if len(result) < N:
+    """/api/bar_signals: fu12_* / fu* / fu64_* / fu2_* = the 12 / 32 / 64 / 128-bar segments, fu_x = 32 × 128 interaction,
+    fu_x4 = the four directions 12·32·64·128 + how many scales see the bar stretched."""
+    if len(result) < N12:
         return
     c = np.array([float(b.get("close") or np.nan) for b in result])
-    short, long_ = describe(c, N), describe(c, N2) if len(result) >= N2 else [None] * len(result)
-    for b, d, e in zip(result, short, long_):
-        if d:
-            b.update(d)
-        if e:
-            b.update({"fu2" + k[2:]: v for k, v in e.items()})
+    per = {n: (describe(c, n) if len(result) >= n else [None] * len(result)) for n in SCALES}
+    for i, b in enumerate(result):
+        for n, pre in SCALES.items():
+            d = per[n][i]
+            if d:
+                b.update(d if pre == "fu" else {pre + k[2:]: v for k, v in d.items()})
+        d, e = per[N][i], per[N2][i]
         if d and e:
             b["fu_x"] = _inter(d, e)
+        ds = [per[n][i] for n in SCALES]
+        if all(ds):
+            b["fu_x4"] = _inter4(ds)
 
 
 def fit_segment(closes: list[float], ahead: int = H, N: int = N) -> dict:
@@ -188,18 +216,19 @@ def fit_segment(closes: list[float], ahead: int = H, N: int = N) -> dict:
         return {"error": f"need {N} positive closes"}
     y = 100 * np.log(c)[None, :]
     ext = _bases(np.arange(N + ahead, dtype=float), N)
-    full = _fit(y, _FULL); tr = _fit(y[:, : N - H], _TRAIN)
-    fams = list(_FULL)
-    bic = [float(_bic(full[f][0], N, PARAMS[f])[0]) for f in fams]
-    bic_tr = [float(_bic(tr[f][0], N - H, PARAMS[f])[0]) for f in fams]
+    ftr = _allowed(N - H)
+    full = _fit(y, _FULL); tr = _fit(y[:, : N - H], {f: _TRAIN[f] for f in ftr})
+    fams = list(_FULL); sel = _allowed(N)
+    bic = [float(_bic(full[f][0], N, PARAMS[f])[0]) if f in sel else np.inf for f in fams]
+    bic_tr = [float(_bic(tr[f][0], N - H, PARAMS[f])[0]) for f in ftr]
     tss = float(((y - y.mean()) ** 2).sum())
     to_px = lambda v: [round(float(np.exp(x / 100)), 4) for x in v]
     curves = {}
     for f in fams:
         rss, cf, gi = full[f]; X = ext[f][int(gi[0])][1]
         curves[f] = {"name": NAMES[f], "r2": round(100 * (1 - float(rss[0]) / tss), 1) if tss > 0 else 0.0,
-                     "rms": round(float(np.sqrt(rss[0] / N)), 2), "bic": round(bic[fams.index(f)], 1),
+                     "rms": round(float(np.sqrt(rss[0] / N)), 2), "bic": round(bic[fams.index(f)], 1) if np.isfinite(bic[fams.index(f)]) else None,
                      "grid": [round(float(g), 3) for g in _FULL[f][int(gi[0])][0]], "fit": to_px(cf[0] @ X.T)}
-    ft = fams[int(np.argmin(bic_tr))]; _, cf, gi = tr[ft]
+    ft = ftr[int(np.argmin(bic_tr))]; _, cf, gi = tr[ft]
     return {"n": N, "h": H, "ahead": ahead, "best": fams[int(np.argmin(bic))], "best_train": ft,
             "oos": to_px(cf[0] @ ext[ft][int(gi[0])][1].T), "curves": curves}

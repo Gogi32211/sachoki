@@ -502,6 +502,27 @@ const RITA_CLS = {
 const FU_SYM = { '-': '／', L: 'ℒ', F: '〰', H: '♨', W: '∿', J: '◎' }
 const FU_NAME = { '-': 'ხაზი (LINE)', L: 'ლეჟანდრი (LEGENDRE)', F: 'ფურიე (FOURIER)', H: 'სითბო (HEAT)', W: 'ტალღა (WAVE)', J: 'ბესელი (BESSEL)' }
 const FU_PH = { crest: 'მწვერვალი', falling: 'ეცემა', trough: 'ფსკერი', rising: 'იზრდება' }
+// 〰 FURIE·12 / FURIE·64 (2026-11-04, user "modi 12 da 64 ic davamatot"): the same row as 〰 FURIE on another segment length;
+// fields <pre>_* (fu12_*, fu64_*) from backend/furie.py. 12 bars: Fourier (8 parameters) does not compete — it fits noise.
+const furieRow = (pre, n, key, on) => ({
+  key,
+  label: `〰 FURIE·${n}`,
+  getSigs: (b) => (b[pre] ? [`${FU_SYM[b[pre]] ?? b[pre]}${b[pre + '_r2']}${Math.abs(b[pre + '_z']) >= 2 ? (b[pre + '_z'] > 0 ? '↑' : '↓') : ''}`] : []),
+  sigTitle: (s, b) => !b?.[pre] ? '' : `〰 FURIE·${n} — ბოლო ${n} ბარის საუკეთესო ფორმულა: ${FU_NAME[b[pre]]}\n`
+    + `დამთხვევა R² ${b[pre + '_r2']} % · ტიპური გადახრა ±${b[pre + '_rms']} % · ბოლო ბარი ${b[pre + '_z'] > 0 ? '+' : ''}${b[pre + '_z']}σ ფორმულიდან`
+    + `${Math.abs(b[pre + '_z']) >= 2 ? (b[pre + '_z'] > 0 ? ' (ზემოთ გაიქცა)' : ' (ქვემოთ ჩავარდა)') : ''}\n`
+    + `${b[pre + '_per'] ? `რხევა: პერიოდი ${b[pre + '_per']} ბარი · ფაზა ${FU_PH[b[pre + '_ph']] ?? b[pre + '_ph']}\n` : ''}`
+    + `ყველა ფორმულის R²: ${Object.entries(b[pre + '_all'] || {}).map(([k, v]) => `${FU_SYM[k]} ${v}`).join(' · ')}\n`
+    + `მრუდის დახრა ბოლო ბარზე: ${b[pre + '_sl']} %/ბარი\n`
+    + `პროგნოზის ტესტი: (${FU_NAME[b[pre + '_tr']] ?? b[pre + '_tr']}) პირველ ${n - 5} ბარზე → ბოლო 5: skill ${b[pre + '_sk'] > 0 ? '+' : ''}${b[pre + '_sk']} % vs "ფასი უცვლელი".\n`
+    + `${n === 12 ? 'ფურიე (8 პარამეტრი) 12 ბარზე არ მონაწილეობს — ხმაურს ერგება.\n' : ''}`
+    + `აღწერაა, გაუზომავი. CSV: FURIE${n}*.`,
+  chipCls: (s, b) => {
+    const z = Math.abs(b?.[pre + '_z'] ?? 0), r2 = b?.[pre + '_r2'] ?? 0
+    if (z >= 2) return 'bg-amber-700 text-amber-50 font-bold'
+    return r2 >= 90 ? on : r2 >= 70 ? 'bg-slate-700 text-slate-200' : 'bg-md-surface-high text-md-on-surface-var'
+  },
+})
 const ROWS = [
   {
     key: 'z',
@@ -1141,6 +1162,7 @@ const ROWS = [
       return v >= 40 ? 'bg-emerald-800 text-emerald-50 font-bold' : v >= 28 ? 'bg-slate-700 text-slate-200' : 'bg-rose-950 text-rose-300'
     },
   },
+  furieRow('fu12', 12, 'furie12', 'bg-rose-800 text-rose-50'),
   {
     // 〰 FURIE (2026-11-04, user "calkeuli ubnebis aRwera … ramdenad emtxveva da ramdenia gadaxra"): the Churchill & Brown formulas
     // (Fourier · heat · wave · Bessel · Legendre · line) fitted to the last 32 bars — best formula (BIC), its R² (match), typical
@@ -1162,6 +1184,7 @@ const ROWS = [
       return r2 >= 90 ? 'bg-violet-800 text-violet-50' : r2 >= 70 ? 'bg-slate-700 text-slate-200' : 'bg-md-surface-high text-md-on-surface-var'
     },
   },
+  furieRow('fu64', 64, 'furie64', 'bg-emerald-800 text-emerald-50'),
   {
     // 〰 FURIE·128 (2026-11-04, user "32 da damatebit 128 … mati urtiertqmedebit"): the same formulas on the last 128 bars (fu2_*)
     // + the 32 × 128 interaction chip (fu_x): direction of both fitted curves at the bar and where the bar stands on both scales.
@@ -1194,6 +1217,24 @@ const ROWS = [
       if (z >= 2) return 'bg-amber-700 text-amber-50 font-bold'
       return r2 >= 90 ? 'bg-cyan-800 text-cyan-50' : r2 >= 70 ? 'bg-slate-700 text-slate-200' : 'bg-md-surface-high text-md-on-surface-var'
     },
+  },
+  {
+    // 〰 FURIE ×4 (2026-11-04, user "otxive"): direction of the 12 · 32 · 64 · 128 fitted curves at the bar (short → long)
+    // + ⇊k / ⇈k when k ≥ 2 scales see the bar ≥ 2σ below / above their curve (fu_x4).
+    key: 'furiex4',
+    label: '〰 FURIE ×4',
+    getSigs: (b) => (b.fu_x4 ? [b.fu_x4] : []),
+    sigTitle: (s, b) => {
+      if (!b?.fu_x4) return ''
+      const d = { '↑': 'ზევით', '↓': 'ქვევით', '→': 'გვერდზე' }
+      const zs = [['12', b.fu12_z], ['32', b.fu_z], ['64', b.fu64_z], ['128', b.fu2_z]]
+      return '〰 FURIE ×4 — მრუდების მიმართულება ბოლო ბარზე (მოკლე → გრძელი):\n'
+        + [...s].slice(0, 4).map((c, i) => `${zs[i][0]} → ${d[c]} (${zs[i][1] > 0 ? '+' : ''}${zs[i][1]}σ)`).join(' · ') + '\n'
+        + `${s.includes('⇊') ? `${s.slice(-1)} მასშტაბზე ბარი 2σ-ზე მეტით ქვემოთაა ჩავარდნილი\n` : s.includes('⇈') ? `${s.slice(-1)} მასშტაბზე ბარი 2σ-ზე მეტით ზემოთაა გაჭიმული\n` : ''}`
+        + 'აღწერაა, გაუზომავი. დააჭირე ბარს → chart-ზე ოთხივე მრუდი (ვარდისფერი 12, იისფერი 32, მწვანე 64, ცისფერი 128). CSV: FURIE_X4.'
+    },
+    chipCls: (s) => s.length > 4 ? 'bg-amber-700 text-amber-50 font-bold'
+      : /^↑+$/.test(s) ? 'bg-emerald-900 text-emerald-100' : /^↓+$/.test(s) ? 'bg-rose-950 text-rose-200' : 'bg-slate-700 text-slate-200',
   },
   {
     // 260523 family: AD-FRESH / AD-CLUSTER / WYC / PREBREAK / Pullback / Swing.
@@ -2278,7 +2319,7 @@ export default function SuperchartPanel({
       if (seg.some(x => !(x.close > 0))) return Promise.resolve(null)
       return fetch(`/api/furie/fit?ahead=5&n=${n}&c=${seg.map(x => x.close).join(',')}`).then(r => r.json()).then(d => (d.error ? null : d)).catch(() => null)
     }
-    Promise.all([get(32), get(128)]).then(([d, d2]) => { if (!dead && d) setFurieFit({ idx: selIdx, d, d2 }) })
+    Promise.all([get(32), get(128), get(12), get(64)]).then(([d, d2, d12, d64]) => { if (!dead && d) setFurieFit({ idx: selIdx, d, d2, d12, d64 }) })
     return () => { dead = true }
   }, [selIdx, bars])
   const furieOverlay = useMemo(() => {
@@ -2298,7 +2339,8 @@ export default function SuperchartPanel({
     return [{ points: seg, color, width: 2, style: 0 },
       ...(fwd.length > 1 ? [{ points: fwd, color, width: 2, style: 2 }] : [])]
     }
-    return [...(furieFit.d2 ? curve(furieFit.d2, 'rgba(103,232,249,0.85)') : []), ...curve(furieFit.d, 'rgba(196,181,253,0.95)')]
+    return [...(furieFit.d2 ? curve(furieFit.d2, 'rgba(103,232,249,0.85)') : []), ...(furieFit.d64 ? curve(furieFit.d64, 'rgba(110,231,183,0.85)') : []),
+      ...curve(furieFit.d, 'rgba(196,181,253,0.95)'), ...(furieFit.d12 ? curve(furieFit.d12, 'rgba(251,113,133,0.95)') : [])]
   }, [furieFit, selIdx, bars])
   const onChartBarClick = useCallback(k => {
     let i = bars.findIndex(b => barKey(b.date) === k)
@@ -2776,6 +2818,7 @@ export default function SuperchartPanel({
       // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
       'FURIE','FURIE_R2','FURIE_RMS','FURIE_Z','FURIE_SKILL','FURIE_PER','FURIE_PHASE',
       'FURIE128','FURIE128_R2','FURIE128_RMS','FURIE128_Z','FURIE128_SKILL','FURIE128_PER','FURIE128_PHASE','FURIE_X',
+      'FURIE12','FURIE12_R2','FURIE12_RMS','FURIE12_Z','FURIE12_SKILL','FURIE64','FURIE64_R2','FURIE64_RMS','FURIE64_Z','FURIE64_SKILL','FURIE_X4',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
       'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -3097,6 +3140,7 @@ export default function SuperchartPanel({
       b.phl ?? '', b.phl_hh ?? '',
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
+      b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
