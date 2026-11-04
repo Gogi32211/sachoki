@@ -815,6 +815,16 @@ def triangles_ticker(ticker: str, tf: str = "1d", lookback: int = 1000):
         return {"ticker": ticker.upper(), "patterns": [], "error": str(e)}
 
 
+@app.get("/api/furie/fit")
+def furie_fit(c: str, ahead: int = 5):
+    """〰 FURIE chart curves for one 32-bar segment: c = comma-separated closes (oldest → newest); backend/furie.py."""
+    from furie import fit_segment
+    try:
+        return fit_segment([float(x) for x in c.split(",") if x.strip()], ahead=max(0, min(ahead, 20)))
+    except Exception as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/hv-zones/history/{ticker}")
 def hv_zones_history(ticker: str, vol_min: float = 5.0,
                      from_date: str | None = None, limit: int = 500):
@@ -7056,6 +7066,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _phl_attach(result, ticker)
         except Exception:
             log.debug("phl attach skipped", exc_info=True)
+        # 〰 FURIE (2026-11-04, user): how well the Churchill & Brown formulas (Fourier · heat · wave · Bessel · Legendre) describe the
+        # last 32 bars, and how far the last bar sits from them — backend/furie.py. Description only, any tf.
+        try:
+            from furie import attach_bars as _furie_attach
+            _furie_attach(result, ticker)
+        except Exception:
+            log.debug("furie attach skipped", exc_info=True)
         # 📈 E1 (EARN_E123_V1, 2026-10-29, user): earnings reaction ≥ 2.95 ATR over SPY → buy next open; ER = other reaction days.
         # Store data/e1_events.parquet (backend/earn_e1.py, nightly). Display layer, not wired into the Brain.
         try:

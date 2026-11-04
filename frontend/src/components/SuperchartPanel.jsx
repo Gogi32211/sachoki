@@ -498,6 +498,10 @@ const RITA_CLS = {
   BR: 'bg-lime-600 text-lime-50 font-bold',
 }
 
+// 〰 FURIE formula families (backend/furie.py)
+const FU_SYM = { '-': '／', L: 'ℒ', F: '〰', H: '♨', W: '∿', J: '◎' }
+const FU_NAME = { '-': 'ხაზი (LINE)', L: 'ლეჟანდრი (LEGENDRE)', F: 'ფურიე (FOURIER)', H: 'სითბო (HEAT)', W: 'ტალღა (WAVE)', J: 'ბესელი (BESSEL)' }
+const FU_PH = { crest: 'მწვერვალი', falling: 'ეცემა', trough: 'ფსკერი', rising: 'იზრდება' }
 const ROWS = [
   {
     key: 'z',
@@ -1135,6 +1139,27 @@ const ROWS = [
     chipCls: (s) => {
       const v = Number(s.replace(/\D/g, ''))
       return v >= 40 ? 'bg-emerald-800 text-emerald-50 font-bold' : v >= 28 ? 'bg-slate-700 text-slate-200' : 'bg-rose-950 text-rose-300'
+    },
+  },
+  {
+    // 〰 FURIE (2026-11-04, user "calkeuli ubnebis aRwera … ramdenad emtxveva da ramdenia gadaxra"): the Churchill & Brown formulas
+    // (Fourier · heat · wave · Bessel · Legendre · line) fitted to the last 32 bars — best formula (BIC), its R² (match), typical
+    // deviation, the last bar's deviation in σ, and the out-of-sample skill. backend/furie.py. Click a bar → its curve on the chart.
+    key: 'furie',
+    label: '〰 FURIE',
+    getSigs: (b) => (b.fu ? [`${FU_SYM[b.fu] ?? b.fu}${b.fu_r2}${Math.abs(b.fu_z) >= 2 ? (b.fu_z > 0 ? '↑' : '↓') : ''}`] : []),
+    sigTitle: (s, b) => !b?.fu ? '' : `〰 FURIE — ბოლო 32 ბარის საუკეთესო ფორმულა: ${FU_NAME[b.fu]}\n`
+      + `დამთხვევა R² ${b.fu_r2} % · ტიპური გადახრა ±${b.fu_rms} % · ბოლო ბარი ${b.fu_z > 0 ? '+' : ''}${b.fu_z}σ ფორმულიდან`
+      + `${Math.abs(b.fu_z) >= 2 ? (b.fu_z > 0 ? ' (ზემოთ გაიქცა)' : ' (ქვემოთ ჩავარდა)') : ''}\n`
+      + `${b.fu_per ? `რხევა: პერიოდი ${b.fu_per} ბარი · ფაზა ${FU_PH[b.fu_ph] ?? b.fu_ph}\n` : ''}`
+      + `ყველა ფორმულის R²: ${Object.entries(b.fu_all || {}).map(([k, v]) => `${FU_SYM[k]}${k === '-' ? '' : k} ${v}`).join(' · ')}\n`
+      + `პროგნოზის ტესტი: ფორმულა (${FU_NAME[b.fu_tr] ?? b.fu_tr}) მოვარგე პირველ 27 ბარს და გავაგრძელე ბოლო 5-ზე → skill ${b.fu_sk > 0 ? '+' : ''}${b.fu_sk} % `
+      + `vs "ფასი უცვლელი" (> 0 = ფორმულამ გააგრძელა უკეთ).\n`
+      + 'აღწერაა, არა სიგნალი: FOURIER_CYCLES_V1 — ციკლის ფაზით შესვლა უკუღმა მუშაობდა (Slutsky). დააჭირე ბარს → მრუდი chart-ზე. CSV: FURIE*.',
+    chipCls: (s, b) => {
+      const z = Math.abs(b?.fu_z ?? 0), r2 = b?.fu_r2 ?? 0
+      if (z >= 2) return 'bg-amber-700 text-amber-50 font-bold'
+      return r2 >= 90 ? 'bg-violet-800 text-violet-50' : r2 >= 70 ? 'bg-slate-700 text-slate-200' : 'bg-md-surface-high text-md-on-surface-var'
     },
   },
   {
@@ -2206,6 +2231,36 @@ export default function SuperchartPanel({
     return () => window.removeEventListener('keydown', h)
   }, [selKey])
   const toggleSel = useCallback(key => setSelKey(prev => (prev === key ? null : key)), [])
+  // 〰 FURIE curve of the selected bar: the best formula over its 32-bar segment (solid) and what it said for the next 5 bars
+  // (dashed, where those bars exist) — /api/furie/fit
+  const [furieFit, setFurieFit] = useState(null)
+  useEffect(() => {
+    setFurieFit(null)
+    const b = selIdx >= 31 ? bars[selIdx] : null
+    if (!b?.fu) return
+    const seg = bars.slice(selIdx - 31, selIdx + 1)
+    if (seg.some(x => !(x.close > 0))) return
+    let dead = false
+    fetch(`/api/furie/fit?ahead=5&c=${seg.map(x => x.close).join(',')}`).then(r => r.json())
+      .then(d => { if (!dead && !d.error) setFurieFit({ idx: selIdx, d }) }).catch(() => {})
+    return () => { dead = true }
+  }, [selIdx, bars])
+  const furieOverlay = useMemo(() => {
+    if (!furieFit || furieFit.idx !== selIdx) return null
+    const { d } = furieFit, cv = d.curves[d.best]
+    const pts = (from, to) => {
+      const out = []
+      for (let k = from; k < to; k++) {
+        const bi = selIdx - (d.n - 1) + k
+        if (bi >= bars.length || cv.fit[k] == null) break
+        out.push({ time: bars[bi].date, value: cv.fit[k] })
+      }
+      return out
+    }
+    const seg = pts(0, d.n), fwd = pts(d.n - 1, d.n + d.ahead)
+    return [{ points: seg, color: 'rgba(196,181,253,0.95)', width: 2, style: 0 },
+      ...(fwd.length > 1 ? [{ points: fwd, color: 'rgba(196,181,253,0.85)', width: 2, style: 2 }] : [])]
+  }, [furieFit, selIdx, bars])
   const onChartBarClick = useCallback(k => {
     let i = bars.findIndex(b => barKey(b.date) === k)
     if (i < 0 && isIntraday && typeof k === 'number') {          // the two feeds may stamp a bar differently
@@ -2679,6 +2734,8 @@ export default function SuperchartPanel({
       'RITA',
       // 🔺P(HL) (2026-11-04): candidate higher low → % chance of a confirmed HL / HL then HH (backend/phl.py), context only
       'P_HL','P_HL_HH',
+      // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
+      'FURIE','FURIE_R2','FURIE_RMS','FURIE_Z','FURIE_SKILL','FURIE_PER','FURIE_PHASE',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
       'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -2998,6 +3055,7 @@ export default function SuperchartPanel({
       b.acc_step ?? '',
       (b.rita ?? []).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
+      b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
@@ -3204,7 +3262,7 @@ export default function SuperchartPanel({
           CodeCandleChart's own default would also hit every scanner thumbnail and the
           MiniChartPopup, which only need a few hundred bars. */}
       <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
-        highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick}
+        highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick} overlayLines={furieOverlay}
         tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} />
 
       {/* Matrix */}
