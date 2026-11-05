@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import AnalyticsCanvas from './AnalyticsCanvas'
 import { api } from '../api'
 
 // 🔬 Analytics Center — 🧪 console (phase 2, docs/analytics_brain_architecture.html N2.3).
@@ -722,7 +723,8 @@ export default function AnalyticsConsole() {
         {TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
       </div>
       {tab === 'console' && <Console />}
-      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home /> : tab === 'why' ? <Why /> : tab === 'nodes' ? <Nodes /> : <Factors />}</div>}
+      {tab === 'nodes' && <AnalyticsCanvas />}
+      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home /> : tab === 'why' ? <Why /> : tab === 'nodes' ? <AnalyticsCanvas /> : <Factors />}</div>}
     </div>
   )
 }

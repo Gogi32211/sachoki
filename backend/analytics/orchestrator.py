@@ -156,7 +156,28 @@ def node_map():
                     "age_h": round((time.time() - mt) / 3600, 1) if mt else None,
                     "last_run": last and {"state": last.get("state"), "at": last.get("at"), "secs": last.get("secs")},
                     "median_secs": round(sorted(secs)[len(secs) // 2], 1) if secs else None})
-    return {"nodes": out, "agents": [dict(zip(("id", "role", "skills", "when"), a)) for a in AGENTS],
+    ev = []
+    try:
+        for l in open(paths.RUNS).read().splitlines()[-400:]:
+            r = json.loads(l)
+            if r.get("node") and r.get("state") != "start":
+                ev.append({"at": r.get("at"), "src": r["node"], "msg": f"{r.get('state')}{' · ' + str(round(float(r['secs']))) + ' s' if r.get('secs') else ''}",
+                           "k": "done" if r.get("state") == "ok" else "warn"})
+    except Exception:
+        pass
+    for b in sorted(_g.glob(os.path.join(paths.LAKE, "discovery", "*", "summary.json")), key=os.path.getmtime)[-6:]:
+        try:
+            S = json.load(open(b)); ev.append({"at": S.get("built"), "src": "discovery", "k": "agent",
+                                               "msg": f"{S['batch']}: {S['n_eval']:,} ცდა → {S['candidates']} კანდიდატი → {S['survivors']} გადარჩა" + (" (უარყოფითი კონტროლი)" if S.get("shuffled") else "")})
+        except Exception:
+            pass
+    for f, src, msg in (("leaderboard.json", "tournament", "ტურნირი გადაითვალა"), ("why/index.json", "why", "„რატომ“ ბარათები აიწყო"),
+                        ("beliefs.parquet", "beliefs", "რწმენის ბარათები აიწყო")):
+        fp = os.path.join(paths.LAKE, f)
+        if os.path.exists(fp):
+            ev.append({"at": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(os.path.getmtime(fp))), "src": src, "msg": msg, "k": "done"})
+    ev = sorted([e for e in ev if e.get("at")], key=lambda e: e["at"], reverse=True)[:40]
+    return {"events": ev, "nodes": out, "agents": [dict(zip(("id", "role", "skills", "when"), a)) for a in AGENTS],
             "schedule": [["03:00-07:00", "მონაცემი (არსებული ღამის განახლება, update_all.sh)"],
                          ["~07:00-08:00", "ლეიკის DAG: ბარები → კონტრაქტი → მარკები → შედეგები → ატომები → ფაქტორები → რწმენა → ტურნირი → რეპორტი"],
                          ["08:20", "A1 აგენტი კითხულობს რეპორტს და წერს შეჯამებას (ორშ-პარ)"],
