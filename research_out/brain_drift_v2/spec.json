@@ -1,0 +1,44 @@
+{
+ "study": "BRAIN_DRIFT_V2",
+ "question": "For each setup the Brain trades, have the fires AFTER the setup was registered decayed relative to its own pre-registration (validated) distribution, measured on the research Book exit against ATR-matched controls?",
+ "written": "2026-11-05 (user: 'ki, BRAIN_DRIFT_V2 daluqe da gaakete'), after the drift check research_out/drift_check_20261105 showed V1's 🟡 rule flags ~25 % of setups by construction (5/24 flagged, 3 of them ordinary stretches at the 18-30th percentile of their own history). Data, universe, metric, anchor, reference, post, ci and min_days are UNCHANGED from BRAIN_DRIFT_V1 (seal 3c7e793e3d92ba0c); only the 🟡 rule changes and a 🔵 watch level is added.",
+ "setups": "brain.live.er_registry_cols() (live, long, action=signal, with an edge_replay col). id -> col -> Edge-board display code(s) via edge_replay.DISPLAY_SETUPS + MINED_DISPLAY. A fire = ticker-day whose Edge-board code list contains one of those codes.",
+ "fires_source": "Edge-board fire-days (edge_replay._edges_from_group on the 60-month warm frame): research_out/udn_confirm_v1/edge_fires.parquet, or data/brain_edge_fires.parquet when brain.expectation rebuilt it.",
+ "universe": "bars from studio_analytics.duckdb: one row per ticker-day by universe priority, universe<>'index', from 2021-06-01; liquid = close>=8 AND close*avg_vol_20d>=3e6 AND finite ATR14; Russell reconstitution days excluded; signal date >= 2021-10-04; mature at horizon H = at least H+1 bars after the signal bar.",
+ "metric": "adj_H = Book exit truncated at H bars (entry open[t+1]*(1+15bp); 15% hard stop from entry; trailing stop clip(12*ATR14%/close at t, 15%, 60%) from the running high; gap-aware (an open through a level exits at the open); exit close[t+H] if nothing hit; 15bp out) MINUS the mean of every-40th-bar random-phase controls (per-ticker phase, seed 20261024) on liquid mature rows in the same signal date x price band (8-21 / 21-89 / 89+) x ATR% quintile cell. H=20 is the status horizon (it matures within a quarter); H=60 (= research Book exactly) is reported wherever mature and does not set status.",
+ "anchor_date": "the registry record's 'date' (the day the finding was established/registered). Fallback when missing or unparseable: 2026-07-20 (research LAST in research_out/udn_confirm_v1/common.py), flagged date_source='fallback'.",
+ "reference": "fires with signal date in [2021-10-04, anchor). Pooled day-clustered mean + 95% CI. Quarterly day-clustered means over calendar quarters with >= min_days distinct fire-days; ref_q25 = 25th percentile of those quarterly means when >= 4 eligible quarters exist, else ref_q25 = the pooled reference 95% CI lower bound (flagged ref_q25_source).",
+ "post": "fires with signal date >= anchor and mature at H. Quarters = calendar quarters (the anchor's quarter is partial).",
+ "ci": "day-clustered bootstrap (resample distinct signal days with replacement, mean = sum/count over resampled days), 2000 reps, 95%, seed 20261024.",
+ "min_days": 10,
+ "status_rules_in_order": {
+  "no_fires": "⚫ the setup has no display-code mapping, or < min_days reference fire-days",
+  "insufficient": "⚪ the pooled post sample has < min_days distinct fire-days (status not assignable; n reported)",
+  "broken": "🔴 >= 2 CONSECUTIVE post-anchor calendar quarters, each with >= min_days fire-days, each with day-clustered 95% CI upper bound < 0 (unchanged from V1)",
+  "weakening": "🟡 not broken AND the setup's BH-adjusted block p <= 0.10",
+  "watch": "🔵 not broken, not weakening, AND raw block p <= 0.05 (an alert only: shown, never a health WARN, never a size proposal)",
+  "healthy": "🟢 none of the above"
+ },
+ "reported_not_status": [
+  "ref_positive: reference pooled CI lower > 0 (did the setup ever beat ATR-matched controls on the Book exit at H?)",
+  "raw (unadjusted) post mean",
+  "H=60 post mean/CI where mature",
+  "n fires and n distinct days for every number"
+ ],
+ "honesty": [
+  "🔴 needs two full eligible quarters after the anchor; with anchors in Jul-Oct 2026 and H=20, 🔴 is mechanically impossible before ~2027Q1 data matures.",
+  "The Book exit is NOT the Brain's live exit (pullback close entry, structural stop, no costs, gap-blind); drift measures whether the SETUP decayed, brain.expectation measures what the Brain's own exit should produce.",
+  "Gates (brain.gates) are not applied: drift judges the raw setup, not the gated subset.",
+  "The reference starts 2021-10-04 (the DB window), so setups registered early have short histories; p = null below 20 runs.",
+  "A 🟡 now means 'this low happened in < ~5 % of the setup's own comparable stretches, after correcting for ~25 setups judged at once' — expected false 🟡 rate ≈ 10 % of flags (FDR), not 25 % of setups."
+ ],
+ "k": "one status per setup; no pass/fail claim is made",
+ "supersedes": "BRAIN_DRIFT_V1 3c7e793e3d92ba0c (its status is still reported per setup as v1_status)",
+ "block_test": {
+  "what": "is the post-anchor mean unusually low for THIS setup?",
+  "statistic": "post = fire-weighted mean adj_20 over all mature post-anchor fires (as V1); n = its number of distinct fire-days",
+  "null": "every run of n CONSECUTIVE distinct pre-anchor fire-days of the same setup (step 1 day; fire-weighted mean adj_20 over those days) — the setup's own history, regime clustering kept",
+  "p": "p = (1 + #runs with mean <= post) / (1 + #runs); computed only when #runs >= 20, else p = null (status cannot be weakening/watch)",
+  "multiplicity": "Benjamini-Hochberg over all setups whose p is not null, q = 0.10"
+ }
+}
