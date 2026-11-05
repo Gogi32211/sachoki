@@ -104,15 +104,23 @@ def _nightly(C: _Checks, today: dt.date):
     if not m:
         C.add("nightly", "red", "no 'DONE — STATUS' line in sachoki_update.log"); return
     d, st = m[-1].group(1), m[-1].group(2)
-    if d != today.isoformat() and _update_running():
+    # d > today is fine: before 11:30 `today` is yesterday, and this morning's run may already be DONE (2026-11-05 red bug)
+    if d < today.isoformat() and _update_running():
         # a long nightly (10-27: 03:00 → 13:20) is still working at 11:30 — late, not dead
         C.add("nightly", "yellow", f"nightly update still running (last DONE {d}, {st}); re-checked at 19:45")
-    elif d != today.isoformat():
+    elif d < today.isoformat():
         C.add("nightly", "red", f"nightly update did not finish today (last DONE {d}, {st})")
     elif st == "PASS":
         C.add("nightly", "green", f"nightly PASS {d}")
     else:
-        C.add("nightly", "yellow", f"nightly finished {d} with STATUS {st}")
+        # a same-day heal (~/Library/Logs/sachoki_heal_YYYYMMDD.log: dual writer re-run + the skipped stages) that ended with
+        # the 1H/4H trust gate PASS repairs a DEGRADED night — say both, so the failure is not hidden (2026-11-05: Massive 502s)
+        heal = _tail(os.path.join(LOGS, f"sachoki_heal_{d.replace('-', '')}.log"))
+        end = re.search(r"=== heal end \w+ \w+\s+\d+ ([\d:]+)", heal or "")
+        if end and "VERDICT: PASS" in heal and "gate FAILED again" not in heal:
+            C.add("nightly", "green", f"nightly {d} {st} → healed {end.group(1)[:5]} (1H/4H gate PASS, skipped stages re-run)")
+        else:
+            C.add("nightly", "yellow", f"nightly finished {d} with STATUS {st}")
 
 
 def _data_fresh(C: _Checks, today: dt.date) -> str | None:
@@ -155,7 +163,7 @@ def _learn(C: _Checks, today: dt.date):
         C.add("learn", "red", "no brain_learn run in the log"); return
     last = txt[starts[-1]:]
     d = re.search(r"\[(\d{4}-\d{2}-\d{2})", last).group(1)
-    if d != today.isoformat():
+    if d < today.isoformat():
         C.add("learn", "red", f"brain_learn did not run today (last {d})"); return
     bad = re.findall(r"(\w+) curl failed rc=(\d+)", last)
     if bad:
