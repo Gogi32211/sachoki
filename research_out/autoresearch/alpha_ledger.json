@@ -1,0 +1,18 @@
+{
+ "W0": 0.025,
+ "payout": 0.025,
+ "bet": 0.2,
+ "cap": 0.01,
+ "wealth": 0.019975,
+ "tests": [
+  {
+   "at": "2026-11-05 22:22",
+   "study": "AR_001_OVERNIGHT_INTRADAY_TUG",
+   "arm": "H1_TUG_TOP",
+   "alpha_j": 0.005,
+   "p_block": 0.009,
+   "rejected": false,
+   "wealth_after": 0.019975
+  }
+ ]
+}

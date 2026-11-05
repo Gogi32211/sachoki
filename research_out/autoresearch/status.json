@@ -1,0 +1,53 @@
+{
+ "at": "2026-11-05 22:22",
+ "studies": 1,
+ "verdicts": {
+  "NULL": 1
+ },
+ "queue": {
+  "done": 1,
+  "queued": 4
+ },
+ "alpha_wealth": 0.019975,
+ "verify_tests": 1,
+ "candidates": [],
+ "last": [
+  {
+   "at": "2026-11-05 22:22",
+   "study": "ar_001_overnight_intraday_tug",
+   "name": "AR_001_OVERNIGHT_INTRADAY_TUG",
+   "idea_id": "I001",
+   "question": "Does the 20-day overnight-minus-intraday return split (tug of war) rank next-60-bar Book excess: top decile (overnight up, intraday down) under-performs, bottom decile out-performs?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_TUG_TOP": "NULL",
+    "H2_TUG_BOTTOM": "STOP"
+   },
+   "mine": {
+    "H1_TUG_TOP": {
+     "delta": -0.361,
+     "p_block": 0.0152,
+     "years_sign": "5/9",
+     "n": 490162
+    },
+    "H2_TUG_BOTTOM": {
+     "delta": -0.207,
+     "p_block": 0.93361,
+     "years_sign": "3/9",
+     "n": 492307
+    }
+   },
+   "verify": {
+    "H1_TUG_TOP": {
+     "delta": -0.49,
+     "p_block": 0.009,
+     "alpha_j": 0.005,
+     "years_sign": "7/9",
+     "n": 578630
+    }
+   },
+   "wealth": 0.019975,
+   "minutes": 3.7
+  }
+ ]
+}

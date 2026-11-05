@@ -1,0 +1,83 @@
+[
+ {
+  "id": "I001",
+  "slug": "overnight_intraday_tug",
+  "title": "Tug of war: 20-day overnight minus intraday return (retail-at-open vs institutions-in-session)",
+  "mechanism": "Overnight moves are set by orders queued for the open (retail, attention, news reaction); intraday moves by institutions trading through the session. A stock pushed up overnight but sold down intraday for weeks is being distributed by the better-informed side to the less-informed one; the reverse (bought intraday, marked down overnight) is accumulation. Clientele flows are slow, so the split should persist.",
+  "source": "Lou, Polk & Skouras (2019) 'A tug of war: overnight versus intraday expected returns', JFE; Berkman et al. (2012) attention-driven overnight returns",
+  "data": [
+   "stitched 1d OHLCV 2003-26"
+  ],
+  "side": "H1 top decile −1 (veto), H2 bottom decile +1 (booster)",
+  "novelty": "memory/LEDGER: overnight gap only as single-bar gap class (G3, capitulation); the 20-day overnight-vs-intraday decomposition never tested",
+  "priority": 1,
+  "status": "done",
+  "created": "2026-11-05",
+  "study": "ar_001_overnight_intraday_tug",
+  "seal": "9e4d16704e76e136",
+  "updated": "2026-11-05 22:22",
+  "verdict": "NULL"
+ },
+ {
+  "id": "I002",
+  "slug": "max_lottery",
+  "title": "MAX effect: largest single-day return of the last 21 days, top decile = lottery stock (veto)",
+  "mechanism": "Investors with lottery preferences overpay for stocks that recently showed one extreme up-day; arbitrage against them is costly (shorting, idiosyncratic risk), so the overpricing decays slowly.",
+  "source": "Bali, Cakici & Whitelaw (2011) 'Maxing out', JFE",
+  "data": [
+   "stitched 1d OHLCV"
+  ],
+  "side": "−1 veto",
+  "novelty": "near HUMP_V1 (+30 % in ≤10 d explosion) and SHOCK_ACCEPT — critic: report overlap with a +30 %/10 d flag before sealing; distinct because it is a cross-sectional decile of ONE day, any size",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-05"
+ },
+ {
+  "id": "I003",
+  "slug": "insider_cluster_buy",
+  "title": "Insider cluster buying: ≥3 distinct insiders open-market purchases (Form 4 code P) within 30 days, from the filing date",
+  "mechanism": "Insiders know their firm best; one purchase is noise (signalling, plan), several independent insiders buying with their own money within weeks is information the market under-reacts to.",
+  "source": "Cohen, Malloy & Pomorski (2012) 'Decoding inside information'; Lakonishok & Lee (2001)",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/sec/form345"
+  ],
+  "side": "+1 booster",
+  "novelty": "insider ★ exists only as a display marker (zones work); never sealed against returns. Publication lag: event = first session AFTER the Form 4 filing date",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-11-05"
+ },
+ {
+  "id": "I004",
+  "slug": "gross_profitability",
+  "title": "Gross profitability (GP / assets) top quintile among liquid stocks, from the 10-K/10-Q filing date",
+  "mechanism": "Profitable firms are mispriced as boring; the market under-weights a slow-moving quality signal relative to glamour (Novy-Marx).",
+  "source": "Novy-Marx (2013) 'The other side of value', JFE",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/sec/companyfacts.zip",
+   "fund_annual.parquet"
+  ],
+  "side": "+1 booster (H2: bottom quintile −1)",
+  "novelty": "no fundamental factor ever tested in the ledger (all price/volume) — a genuinely new axis; data contract: filing-date lag, restatements",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-11-05"
+ },
+ {
+  "id": "I005",
+  "slug": "ivol_puzzle",
+  "title": "Idiosyncratic volatility: residual σ vs SPY over 21 days, top decile (veto)",
+  "mechanism": "High-IVOL stocks attract lottery demand and are costly to arbitrage; their expected return is lower than risk would imply.",
+  "source": "Ang, Hodrick, Xing & Zhang (2006) JF",
+  "data": [
+   "stitched 1d OHLCV",
+   "SPY from the same frame"
+  ],
+  "side": "−1 veto",
+  "novelty": "A2 already matches ATR quintile → only the IDIOSYNCRATIC part beyond total ATR is new; critic: expect small Δ",
+  "priority": 4,
+  "status": "queued",
+  "created": "2026-11-05"
+ }
+]
