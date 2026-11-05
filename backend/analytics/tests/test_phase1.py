@@ -17,12 +17,15 @@ def test_book60_parity():
     from book2 import Book21
     bk = Book21(first="2004-01-02", last="2026-10-28")
     O = pd.read_parquet(paths.OUTCOMES, columns=["sym", "d", "A_book60"])
-    O = O[(O.d <= "2026-07-15") & O.A_book60.notna()]
+    # ≤ 2026-05-31: later dates legitimately differ — series that ended in the stitched frame's last 10 sessions count as
+    # 'ended' only in the lake (it knows 5 more sessions), which adds their last-60-bar signals (15 bars, 2026-06/07)
+    O = O[(O.d <= "2026-05-31") & O.A_book60.notna()]
     r = bk.rows_of("sym", O.sym.to_numpy(), O.d.to_numpy()); m = r >= 0
     a, b = O.A_book60.to_numpy()[m], bk.A2[r[m]]
     both = np.isfinite(a) & np.isfinite(b)
     assert both.mean() > 0.999, f"eligibility differs on {(~both).mean()*100:.3f} %"
-    assert np.nanmax(np.abs(a[both] - b[both])) <= 1e-3 + 1e-4 * np.abs(b[both]).max()
+    # stored as float32: |Δ| ≤ 1e-3 absolute (float32 rounding of values ≤ ~1e3 is ≤ 1e-4)
+    assert np.nanmax(np.abs(a[both] - b[both])) <= 1e-3, np.nanmax(np.abs(a[both] - b[both]))
 
 
 @needs_lake

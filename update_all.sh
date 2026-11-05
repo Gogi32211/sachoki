@@ -404,6 +404,16 @@ fi
 # differs from MASSIVE's native intraday volume on a minority of bars (~9% on some 1h bars).
 # Since the VSA/WLNBB/VABS signals are volume-classified, that would subtly shift them app-wide,
 # so 1h/4h stay FETCHED (native volume authoritative). Revisit only if the volume source is
+# ── 🔬 Analytics Center lake (2026-11-05, phase 1: docs/analytics_brain_architecture.html) ───────────────────────────
+# lake bars (stitched + new sessions) → contract → current-year Superchart marks → contract → outcomes + maturity → contract,
+# on the QUANT_RESEARCH SSD. Read-only on the app DB, ~5 min, one heavy step at a time; a failed gate keeps yesterday's lake.
+# Non-fatal for the Brain: nothing in the Brain reads the lake yet.
+if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
+  echo "──── 🔬 Analytics lake (nightly)  ($(date '+%T')) ────"
+  ( cd "$ROOT/backend" && nice -n 10 .venv/bin/python -m analytics.orchestrator run --nightly ) \
+    || echo "  ⚠ analytics lake: a node or gate failed (see ~/…/analytics_lake/runs.jsonl); yesterday's lake stays"
+fi
+
 # ── FINAL STATUS ──────────────────────────────────────────────────────────────────────────────
 # One unambiguous word, because "DONE" next to a skipped critical branch is how 2026-09-22 read.
 if [ "$FAILED" = "1" ]; then

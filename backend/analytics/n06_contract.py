@@ -48,21 +48,28 @@ def check(stage="all", log=print):
         bad_keys, rows_total, joined = [], 0, 0
         lake = None
         if os.path.exists(paths.BARS):
-            lb = pd.read_parquet(paths.BARS, columns=["sym", "d"])
-            lake = pd.MultiIndex.from_arrays([lb.sym, lb.d])
+            lb = pd.read_parquet(paths.BARS, columns=["sym", "series", "d"])
+            lake = pd.MultiIndex.from_arrays([lb.sym, lb.d]); lake_ser = pd.MultiIndex.from_arrays([lb.series, lb.d])
         for kf in sorted(glob.glob(os.path.join(paths.MARKS_DIR, "keys_*.parquet"))):
             K = pd.read_parquet(kf); X = sparse.load_npz(kf.replace("keys_", "X_").replace(".parquet", ".npz"))
             srt = K.sort_values(["ticker", "d"]).index.equals(K.index)
             if K.duplicated().any() or not srt or len(K) != X.shape[0]:
                 bad_keys.append(os.path.basename(kf))
             if lake is not None:
-                rows_total += len(K); joined += int(pd.MultiIndex.from_arrays([K.ticker, K.d]).isin(lake).sum())
+                k = pd.MultiIndex.from_arrays([K.ticker, K.d])                  # hist DB keys are series ids (IN~1), prod keys raw symbols
+                hit = k.isin(lake) | (k.isin(lake_ser) if "_hist_" in kf else False)
+                rows_total += len(K); joined += int(np.asarray(hit).sum())
         R["marks_keys"] = _r(not bad_keys, f"bad key files {bad_keys}" if bad_keys else "all key files unique, sorted, aligned")
         if lake is not None and rows_total:
             R["marks_join"] = _r(joined / rows_total >= 0.95, f"mark rows joined to lake bars {joined/rows_total*100:.2f} %")
         ref = os.path.join(paths.RESEARCH, "rs_rows_v1", "data", "X_2023.npz"); mine = os.path.join(paths.MARKS_DIR, "X_prod_2023.npz")
-        if os.path.exists(ref) and os.path.exists(mine):
-            a = np.asarray(sparse.load_npz(ref).sum(0)).ravel(); b = np.asarray(sparse.load_npz(mine).sum(0)).ravel()
+        reg_m = os.path.join(paths.MARKS_DIR, "registry.json"); ref_m = os.path.join(paths.RESEARCH, "rs_rows_v1", "data", "marks.json")
+        if os.path.exists(ref) and os.path.exists(mine) and os.path.exists(ref_m):
+            sa = pd.Series(np.asarray(sparse.load_npz(ref).sum(0)).ravel(), index=json.load(open(ref_m))["marks"])
+            mk = json.load(open(reg_m))["marks"]; xb = sparse.load_npz(mine)
+            sb = pd.Series(np.asarray(xb.sum(0)).ravel(), index=mk[:xb.shape[1]])
+            j = pd.concat([sa, sb], axis=1, keys=["a", "b"]).fillna(0)          # compared BY NAME (column order is not shared)
+            a, b = j.a.to_numpy(), j.b.to_numpy()
             diff = int(np.abs(a - b).sum()); tot = int(a.sum())
             R["marks_parity"] = _r(diff <= 0.001 * tot, f"column-sum |Δ| {diff:,} of {tot:,} nnz vs RS_ROWS_V1 2023", fatal=False)
         reg_p = os.path.join(paths.MARKS_DIR, "registry.json")

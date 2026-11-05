@@ -81,13 +81,19 @@ def build(years=None, eras=("hist", "prod"), log=print):
     """years=None → every year; nightly passes years=[current year], eras=('prod',)."""
     t0 = time.time(); paths.ensure()
     V3 = _v3()
-    sig, marks, fam = V3.registry()
-    idx = {m: i for i, m in enumerate(marks)}; M = len(marks)
-    idx2 = {m: i for m, i in idx.items() if not m.startswith(("v4:", "T|")) and m.split(":")[0] not in V3.EXTRA}
+    sig, marks_now, fam_now = V3.registry()
+    # COLUMN ORDER IS FROZEN: V3.registry() returns its marks in no stable order (DISTINCT without ORDER BY) — the master list is
+    # the stored registry; marks that appear later are APPENDED (older files simply lack those columns: width = len at build time)
     reg_path = os.path.join(paths.MARKS_DIR, "registry.json")
-    reg = json.load(open(reg_path)) if os.path.exists(reg_path) else {"marks": marks, "family": fam, "counts": {}}
-    if reg["marks"] != marks:
-        raise SystemExit("N0.3: the mark registry changed — rebuild every year (years=None) so all files share one column order")
+    reg = json.load(open(reg_path)) if (os.path.exists(reg_path) and years is not None) else {"marks": [], "family": [], "counts": {}}
+    known = set(reg["marks"]); fam_of = dict(zip(marks_now, fam_now))
+    new = sorted(m for m in marks_now if m not in known)
+    reg["marks"] += new; reg["family"] += [fam_of[m] for m in new]
+    marks, fam = reg["marks"], reg["family"]
+    if new and years is not None:
+        log("N0.3 new marks appended", len(new), new[:10])
+    idx = {m: i for i, m in enumerate(marks)}; M = len(marks)
+    idx2 = {m: idx[m] for m in marks_now if not m.startswith(("v4:", "T|")) and m.split(":")[0] not in V3.EXTRA}
     plan = []
     for era in eras:
         ys = range(2004, 2022) if era == "hist" else range(2021, pd.Timestamp.today().year + 1)
@@ -102,7 +108,7 @@ def build(years=None, eras=("hist", "prod"), log=print):
     # coverage per mark: which eras / years carry it at all (the analytics never pools a mark across an era it is missing from)
     cov = {}
     for j, m in enumerate(marks):
-        yrs = sorted(k for k, v in reg["counts"].items() if v["per_mark"][j] > 0)
+        yrs = sorted(k for k, v in reg["counts"].items() if j < len(v["per_mark"]) and v["per_mark"][j] > 0)
         cov[m] = {"first": yrs[0] if yrs else None, "last": yrs[-1] if yrs else None, "n_years": len(yrs),
                   "hist": any(k.startswith("hist") for k in yrs)}
     reg["coverage"] = cov
