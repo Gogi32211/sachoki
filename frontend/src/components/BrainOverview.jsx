@@ -783,18 +783,18 @@ function SetupsBlock({ ov }) {
   const drift = ov?.drift || []
   if (!drift.length) return null
   const dCount = k => drift.filter(r => r.status_code === k).length
-  const dRows = drift.filter(r => r.status_code === 'broken' || r.status_code === 'weakening').sort((a, b) => (a.post_mean ?? 0) - (b.post_mean ?? 0))
+  const dRows = drift.filter(r => r.status_code === 'broken' || r.status_code === 'weakening' || r.status_code === 'watch').sort((a, b) => (a.post_mean ?? 0) - (b.post_mean ?? 0))
   return (
     <div className="rounded border border-slate-800 bg-slate-900/40 px-3 py-2">
-      <div className="text-sm font-semibold text-slate-100">📊 სეტაპები <span className="text-[11px] font-normal text-slate-300">🟢 {dCount('healthy')} · 🟡 {dCount('weakening')} · 🔴 {dCount('broken')} · ⚪ {dCount('insufficient') + dCount('no_fires')}</span></div>
+      <div className="text-sm font-semibold text-slate-100">📊 სეტაპები <span className="text-[11px] font-normal text-slate-300">🟢 {dCount('healthy')} · 🔵 {dCount('watch')} · 🟡 {dCount('weakening')} · 🔴 {dCount('broken')} · ⚪ {dCount('insufficient') + dCount('no_fires')}</span></div>
       <div className="flex flex-wrap gap-1 mt-1.5">
         {dRows.map(r => {
           const sig = r.post_hi != null && r.post_hi < 0
           return <span key={r.setup} title={`${r.reason}\n[${r.post_lo}, ${r.post_hi}] · ${r.post_days} დღე`} className={`px-1.5 py-0.5 rounded text-[11px] ${r.status_code === 'broken' ? 'bg-red-900 text-red-200' : sig ? 'bg-amber-800 text-amber-100' : 'bg-slate-800 text-amber-200/90'}`}>
-            {r.status_code === 'broken' ? '🔴' : '🟡'} {r.title} <span className="opacity-70">{r.ref_mean?.toFixed?.(2)} → {r.post_mean?.toFixed?.(2)}</span></span>
+            {r.status_code === 'broken' ? '🔴' : r.status_code === 'watch' ? '🔵' : '🟡'} {r.title} <span className="opacity-70">{r.ref_mean?.toFixed?.(2)} → {r.post_mean?.toFixed?.(2)}</span></span>
         })}
       </div>
-      <div className="text-[10px] text-slate-500 mt-1">🟡 მხოლოდ გაფრთხილებაა; ნათელი ჩიპი = სისუსტე სტატისტიკურად დადასტურებულია. 🔴-სთვის 2 ცუდი კვარტალია საჭირო.</div>
+      <div className="text-[10px] text-slate-500 mt-1">BRAIN_DRIFT_V2: 🟡 = ბოლო პერიოდი სეტაპის საკუთარ ისტორიაში იშვიათად ცუდია (BH q ≤ 0.10, ყველა სეტაპზე კორექციით); 🔵 = მხოლოდ დასაკვირვებელი (p ≤ 0.05, კორექციის გარეშე); 🔴 = 2 ზედიზედ ცუდი კვარტალი.</div>
     </div>
   )
 }

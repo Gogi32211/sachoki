@@ -216,7 +216,7 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     echo "──── 🗓 weekly context store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python weekly_ctx_build.py || { echo "  ⚠ weekly context store failed (Brain weekly gates abstain)"; DEGRADED=1; }
     # 📈 Brain reality check (2026-10-24): backtest expectations under the Brain's OWN exit, the sealed drift detector
-    # (research_out/brain_drift_v1, seal 3c7e793e3d92ba0c — replaces revalidate's calendar-year rule) and the
+    # (research_out/brain_drift_v2, seal 723b0b928df4c88d — V1 3c7e793e3d92ba0c replaced revalidate's calendar-year rule) and the
     # execution audit (fill rate, unfilled-order shadow outcomes). Read-only for trading; reports only.
     echo "──── 📈 Brain expectations / drift / execution audit  ($(date '+%T')) ────"
     nice -n 15 .venv/bin/python -m brain.expectation build || echo "  ⚠ brain expectations failed"

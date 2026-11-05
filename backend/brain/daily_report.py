@@ -253,13 +253,14 @@ def health_rows(dmax: str) -> list:
             ("; ".join(p_["msg"] for p_ in hb.get("problems", [])) or "all checks green"))
     else:
         add("Heartbeat", "WARN", "no heartbeat yet")
-    # 📈 drift detector (brain/drift.py, sealed 3c7e793e3d92ba0c)
+    # 📈 drift detector (brain/drift.py, BRAIN_DRIFT_V2 723b0b928df4c88d; 🔵 watch is shown, never a WARN)
     dr = _j(os.path.join(OUT, "drift.json"), [])
     if isinstance(dr, list) and dr:
         red = [r["setup"] for r in dr if r.get("status_code") == "broken"]
         yel = [r["setup"] for r in dr if r.get("status_code") == "weakening"]
+        blu = [r["setup"] for r in dr if r.get("status_code") == "watch"]
         add("Setup drift", "FAIL" if red else ("WARN" if yel else "OK"),
-            f"🔴 {len(red)} broken {red[:5]} · 🟡 {len(yel)} weakening {yel[:7]} (built {dr[0].get('built')})")
+            f"🔴 {len(red)} broken {red[:5]} · 🟡 {len(yel)} weakening {yel[:7]} · 🔵 {len(blu)} watch {blu[:7]} (V2, built {dr[0].get('built')})")
     return rows
 
 

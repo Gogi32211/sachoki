@@ -1,4 +1,11 @@
-"""brain/drift.py — BRAIN_DRIFT_V1: per-setup DECAY detector (replaces the logic of brain.learn.revalidate) — 2026-10-24.
+"""brain/drift.py — BRAIN_DRIFT_V2 (2026-11-05, seal 723b0b928df4c88d; V1 3c7e793e3d92ba0c 2026-10-24): per-setup DECAY detector.
+
+V2 changes only the 🟡 rule: V1 flagged 'post mean < the setup's own 25th-percentile quarter', which fires on ~25 % of setups
+by construction (drift check 2026-11-05: 5/24 flagged, 3 were ordinary 18-30th-percentile stretches). V2: block p = share of
+the setup's own runs of the same number of consecutive pre-anchor fire-days whose mean is <= the post mean; 🟡 = BH q <= 0.10
+across setups, 🔵 watch = raw p <= 0.05 (alert only). Data, metric and the 🔴 rule are unchanged; V1's status is kept as
+v1_status.
+
 
 revalidate() compared calendar 2025-26 against ALL history — the window being judged sits inside its own baseline, so
 it cannot flag decay. Here each setup's fires AFTER its registry date (the day it was established) are compared with
@@ -33,7 +40,7 @@ import numpy as np
 from . import expectation as X
 
 ROOT = X.ROOT
-SPEC_DIR = os.path.join(ROOT, "research_out", "brain_drift_v1")
+SPEC_DIR = os.path.join(ROOT, "research_out", "brain_drift_v2")
 SPEC = os.path.join(SPEC_DIR, "spec.json")
 SEAL = os.path.join(SPEC_DIR, "seal.txt")
 OUT = os.path.join(ROOT, "reports", "brain_daily", "drift.json")
@@ -41,7 +48,8 @@ RESULT = os.path.join(SPEC_DIR, "RESULT.json")
 FALLBACK_ANCHOR = "2026-07-20"
 SEED = 20261024
 H_STATUS, H_LONG = 20, 60
-ICON = {"no_fires": "⚫", "insufficient": "⚪", "broken": "🔴", "weakening": "🟡", "healthy": "🟢"}
+ICON = {"no_fires": "⚫", "insufficient": "⚪", "broken": "🔴", "weakening": "🟡", "watch": "🔵", "healthy": "🟢"}
+BH_Q, WATCH_P, MIN_RUNS = 0.10, 0.05, 20
 
 
 def load_spec() -> tuple[dict, str]:
@@ -129,6 +137,32 @@ class Harness:
         return self.ret(ix) - cm, self.ret(ix)
 
 
+def block_p(adj, d, post_mean, n_days):
+    """V2: p = (1 + #runs <= post) / (1 + #runs) over every run of n_days consecutive distinct pre-anchor fire-days
+    (fire-weighted mean of adj inside the run); None when fewer than MIN_RUNS runs exist."""
+    adj = np.asarray(adj, float); m = np.isfinite(adj)
+    if post_mean is None or not n_days or m.sum() == 0:
+        return None, 0
+    days, ix = np.unique(np.asarray(d)[m], return_inverse=True)
+    s = np.r_[0.0, np.cumsum(np.bincount(ix, adj[m]))]; w = np.r_[0.0, np.cumsum(np.bincount(ix).astype(float))]
+    B = len(days) - n_days + 1
+    if B < MIN_RUNS:
+        return None, max(B, 0)
+    runs = (s[n_days:] - s[:-n_days]) / (w[n_days:] - w[:-n_days])
+    return float((1 + (runs <= post_mean).sum()) / (1 + B)), int(B)
+
+
+def bh(ps: dict) -> dict:
+    """Benjamini-Hochberg adjusted q per key (None stays None)."""
+    keys = [k for k, v in ps.items() if v is not None]
+    if not keys:
+        return {k: None for k in ps}
+    order = sorted(keys, key=lambda k: ps[k]); m = len(order); q = {}; run = 1.0
+    for rank in range(m, 0, -1):
+        k = order[rank - 1]; run = min(run, ps[k] * m / rank); q[k] = run
+    return {k: (round(q[k], 4) if k in q else None) for k in ps}
+
+
 def _block(rng, adj, d):
     m, lo, hi = ci_mean(rng, adj, d)
     fin = np.isfinite(adj)
@@ -179,12 +213,15 @@ def run(write: bool = True) -> dict:
             for q in sorted(set(qa[post])):
                 mq = post & (qa == q)
                 qs.append({"q": q, **_block(rng, adj[mq], d[mq])})
-            per_h[H] = {"ref": ref, "ref_q25": q25, "ref_q25_src": q25src, "n_ref_quarters": len(qref), "post": pb, "quarters": qs}
+            bp, nruns = block_p(adj[pre], d[pre], pb.get("mean"), pb.get("days")) if H == H_STATUS else (None, 0)
+            per_h[H] = {"ref": ref, "ref_q25": q25, "ref_q25_src": q25src, "n_ref_quarters": len(qref), "post": pb, "quarters": qs,
+                        "block_p": bp, "block_runs": nruns}
         p20 = per_h[H_STATUS]
         st, why = status_from(has_codes=bool(meta["codes"]), ref_days=p20["ref"]["days"], ref_q25=p20["ref_q25"],
                               post=p20["post"], quarters=p20["quarters"], min_days=MIN)
         r, po, p60 = p20["ref"], p20["post"], per_h[H_LONG]
-        res.update({"status": f"{ICON[st]} {st}", "status_code": st, "reason": why,
+        res.update({"v1_status": st, "v1_reason": why, "block_p": p20["block_p"], "block_runs": p20["block_runs"],
+                    "status": f"{ICON[st]} {st}", "status_code": st, "reason": why,
                     "ref_n": r["n"], "ref_days": r["days"], "ref_mean": r["mean"], "ref_lo": r["lo"], "ref_hi": r["hi"],
                     "ref_positive": bool(r["lo"] is not None and r["lo"] > 0),
                     "ref_q25": p20["ref_q25"], "ref_q25_src": p20["ref_q25_src"],
@@ -197,7 +234,23 @@ def run(write: bool = True) -> dict:
                     "seal": seal, "built": dt.date.today().isoformat(), "bars_max_date": Bk.max_date})
         rows.append(res); detail[sid] = {"meta": res, "H": {str(k): v for k, v in per_h.items()}}
         X.log(f"{sid:28s} {res['status']:16s} ref {r['mean']} ({r['days']}d)  post {po['mean']} [{po['lo']},{po['hi']}] {po['days']}d  {why}")
-    order = {"broken": 0, "weakening": 1, "healthy": 2, "insufficient": 3, "no_fires": 4}
+    # V2 status: 🔴 / ⚫ / ⚪ as V1; 🟡 = BH q <= BH_Q on the block p; 🔵 = raw p <= WATCH_P; else 🟢
+    qv = bh({r["setup"]: (r["block_p"] if r["v1_status"] not in ("no_fires", "insufficient", "broken") else None) for r in rows})
+    for r in rows:
+        r["bh_q"] = qv.get(r["setup"])
+        if r["v1_status"] in ("no_fires", "insufficient", "broken"):
+            continue
+        p, q = r["block_p"], r["bh_q"]
+        pct = f"post {r['post_mean']:+.2f} is at the {100 * p:.1f}th percentile of {r['block_runs']} own {r['post_days']}-day runs" if p is not None else "fewer than 20 own runs — no block test"
+        if q is not None and q <= BH_Q:
+            st2, why2 = "weakening", f"{pct}; BH q {q:.3f} <= {BH_Q}"
+        elif p is not None and p <= WATCH_P:
+            st2, why2 = "watch", f"{pct}; BH q {q:.3f} > {BH_Q} (alert only)"
+        else:
+            st2, why2 = "healthy", pct
+        r.update({"status": f"{ICON[st2]} {st2}", "status_code": st2, "reason": why2})
+        detail[r["setup"]]["meta"] = r
+    order = {"broken": 0, "weakening": 1, "watch": 2, "healthy": 3, "insufficient": 4, "no_fires": 5}
     rows.sort(key=lambda x: (order[x["status_code"]], x["setup"]))
     for i, r in enumerate(rows):
         r["id"] = f"dr{i + 1}"
