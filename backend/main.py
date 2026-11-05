@@ -4717,6 +4717,38 @@ def api_analytics_tournament(signal: str = ""):
         return {"error": str(e)[:300]}
 
 
+@app.get("/api/analytics/home")
+def api_analytics_home(rebuild: bool = False):
+    """🏠 Today's analytics report (N7.3): belief moves with the reason, factor weather, tournament, discovery, drift / forward /
+    health alerts. Built nightly by the orchestrator; rebuild=true recomputes it now (light, ~10 s)."""
+    try:
+        from analytics import monitors
+        r = None if rebuild else monitors.latest()
+        return r or monitors.report(log=lambda *a: None)
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
+@app.get("/api/analytics/why")
+def api_analytics_why(signal: str = ""):
+    """🔍 Miner D (N4.4): for a validated signal, the replicated contexts that help / hurt it and its failure types."""
+    try:
+        from analytics.n44_why import read
+        return read(signal or None)
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
+@app.get("/api/analytics/why/explain")
+def api_analytics_why_explain(signal: str, ticker: str, d: str):
+    """🔍 N5.4: explain ONE fire — base + the replicated contexts present on that bar + the nearest failure type."""
+    try:
+        from analytics.n44_why import explain
+        return explain(signal, ticker, d[:10])
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
 @app.get("/api/analytics/bar-atoms")
 def api_analytics_bar_atoms(ticker: str, d: str):
     """🔬 Superchart bar → console: every atom that fired on (ticker, d) in the lake, plus the bar's P:/C: context."""

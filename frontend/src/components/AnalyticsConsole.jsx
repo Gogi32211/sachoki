@@ -580,7 +580,94 @@ function Discovery() {
   )
 }
 
-const TABS = [['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები']]
+// ─────────────────────────── 🏠 home (N7.3 daily report) ───────────────────────────
+function Home() {
+  const [d, setD] = useState(null); const [busy, setBusy] = useState(false)
+  const load = (rb = false) => { setBusy(true); api.analyticsHome(rb).then(setD).catch(e => setD({ error: String(e) })).finally(() => setBusy(false)) }
+  useEffect(() => load(false), [])
+  if (d?.error) return <div className="text-red-300 text-[13px]">{d.error}</div>
+  if (!d) return <div className="text-[12px] text-slate-500">იტვირთება…</div>
+  const FN = { rs: 'RS', mom: 'Momentum', rev: 'Reversal', dd: 'ვარდნა', size: 'ზომა' }
+  const mv = d.moves || {}; const fw = (Array.isArray(d.forward) ? d.forward : []).filter(x => x.status !== 'done'); const h = d.health || {}
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-3"><b className="text-slate-100 text-[14px]">ანალიტიკის დღე · {d.date}</b><span className="text-[11px] text-slate-500">აგებულია {d.built}</span>
+        <button onClick={() => load(true)} disabled={busy} className="ml-auto text-[12px] px-2 py-0.5 rounded border border-slate-700 hover:bg-slate-800">{busy ? '…' : '↻ თავიდან'}</button></div>
+      <div className={`rounded border p-2 text-[12px] ${d.alerts?.length ? 'border-amber-700 bg-amber-950/30' : 'border-emerald-800 bg-emerald-950/20'}`}>
+        <div className="font-semibold mb-1">{d.alerts?.length ? `⚠️ ალერტები (${d.alerts.length})` : '✅ ალერტები არ არის'}</div>
+        {(d.alerts || []).map((a, i) => <div key={i} className="text-slate-300">• {a}</div>)}
+        <div className="text-[11px] text-slate-500 mt-1">ალერტი = კვლევის რიგი. ავტომატურად არაფერი იცვლება.</div>
+      </div>
+      {mv.rows && <div>
+        <div className="text-[12px] text-slate-300 font-semibold mb-1">რწმენის ყველაზე დიდი ცვლილებები ({mv.a} → {mv.b})</div>
+        <div className="overflow-x-auto rounded border border-slate-800"><table className="w-full text-[12px]"><tbody>{mv.rows.slice(0, 5).map(r => (
+          <tr key={r.signal} className="border-t border-slate-800"><td className="px-2 py-1 font-mono text-slate-200">{r.signal}</td>
+            <td className="px-2 py-1 font-mono">{(r.p_a * 100).toFixed(0)}% → <b className={tone(r.dp)}>{(r.p_b * 100).toFixed(0)}%</b></td><td className="px-2 py-1 text-slate-400">{r.why}</td></tr>))}</tbody></table></div>
+      </div>}
+      <div className="grid md:grid-cols-3 gap-3 text-[12px]">
+        <div className="rounded border border-slate-800 p-2"><div className="font-semibold text-slate-300 mb-1">🧭 ფაქტორები (60 დღე)</div>
+          {d.factors?.last && Object.keys(FN).map(k => <div key={k} className="flex justify-between"><span className="text-slate-400">{FN[k]}</span><span><span className={`font-mono ${tone(d.factors.last[k])}`}>{fmt(d.factors.last[k])}</span> <span className="text-slate-500">p{d.factors.pct[k]}</span></span></div>)}</div>
+        <div className="rounded border border-slate-800 p-2"><div className="font-semibold text-slate-300 mb-1">⚔️ ტურნირი · ⛏ აღმოჩენა</div>
+          {d.tournament && <div className="text-slate-400">ჩემპიონი <b className="text-amber-200">{d.tournament.champion}</b></div>}
+          {d.discovery && <div className="text-slate-400">batch {d.discovery.batch} · კანდიდატები {d.discovery.candidates} · გადარჩენილი <b className="text-slate-200">{d.discovery.survivors}</b> · SPA p {d.discovery.spa_p}</div>}</div>
+        <div className="rounded border border-slate-800 p-2"><div className="font-semibold text-slate-300 mb-1">🩺 ჯანმრთელობა</div>
+          {Object.entries(h.contract || {}).map(([k, v]) => <div key={k} className="flex justify-between"><span className="text-slate-400">contract {k}</span><span className={v.gate === 'PASS' ? 'text-emerald-300' : 'text-red-300'}>{v.gate}</span></div>)}
+          <div className="text-slate-400">ლეიკის ბოლო დღე {h.lake_last_day} · RAM {h.ram_free_pct}% · დისკი {h.disk_free_gb} GB</div></div>
+      </div>
+      {Array.isArray(d.drift) && d.drift.length > 0 && <div>
+        <div className="text-[12px] text-slate-300 font-semibold mb-1">📉 drift: სიგნალები, რომლებიც რწმენას მკვეთრად ცდებიან (CUSUM)</div>
+        <div className="flex flex-wrap gap-1">{d.drift.slice(0, 20).map(x => <span key={x.signal} className={`text-[11px] px-1.5 py-0.5 rounded border ${x.direction.startsWith('worse') ? 'border-red-800 text-red-200' : 'border-emerald-800 text-emerald-200'}`} title={`CUSUM ${x.cusum} · ბოლო 12 z ${x.mean_z_last12}`}>{x.signal} {x.direction.startsWith('worse') ? '▼' : '▲'}</span>)}</div>
+      </div>}
+      {fw.length > 0 && <div>
+        <div className="text-[12px] text-slate-300 font-semibold mb-1">⏳ forward წაკითხვები (დალუქული; თარიღამდე სკრიპტი არ ეშვება)</div>
+        <table className="text-[12px]"><tbody>{fw.map(x => <tr key={x.name}><td className="pr-4 font-mono text-slate-200">{x.name}</td><td className="pr-4 text-slate-400">{x.read_on}</td><td className={`pr-4 ${x.status === 'DUE' ? 'text-amber-300' : 'text-slate-500'}`}>{x.status} · {x.days_left} დღე</td><td className="text-slate-500 font-mono">{x.seal}</td></tr>)}</tbody></table>
+      </div>}
+    </div>
+  )
+}
+
+// ─────────────────────────── 🔍 why (N4.4 + N5.4) ───────────────────────────
+function Why() {
+  const [idx, setIdx] = useState(null); const [sig, setSig] = useState(''); const [card, setCard] = useState(null)
+  const [tk, setTk] = useState(''); const [dd, setDd] = useState(''); const [ex, setEx] = useState(null)
+  useEffect(() => { api.analyticsWhy().then(setIdx).catch(() => {}) }, [])
+  useEffect(() => { if (sig) { setCard(null); setEx(null); api.analyticsWhy(sig).then(r => setCard(r.card)).catch(() => {}) } }, [sig])
+  const Ctx = ({ rows, good }) => rows?.length ? <table className="w-full text-[12px]"><thead className="text-slate-500"><tr><th className="text-left px-2">კონტექსტი</th><th className="text-left px-2">fire-ების წილი</th><th className="text-left px-2">interaction (A_idio)</th><th className="text-left px-2">A</th><th className="text-left px-2">validate fold-ები</th></tr></thead>
+    <tbody>{rows.map(r => <tr key={r.label} className="border-t border-slate-800"><td className="px-2 py-1 font-mono">{r.label}</td><td className="px-2 py-1 text-slate-400">{(r.share * 100).toFixed(0)}%</td>
+      <td className={`px-2 py-1 font-mono ${tone(r.I)}`}>{fmt(r.I)}</td><td className={`px-2 py-1 font-mono ${tone(r.I_A)}`}>{fmt(r.I_A)}</td>
+      <td className="px-2 py-1 font-mono">{(r.folds || []).map((x, i) => <span key={i} className={`mr-1 ${x == null ? 'text-slate-600' : (x > 0) === good ? 'text-emerald-300' : 'text-red-300'}`}>{x == null ? '·' : x.toFixed(1)}</span>)} <span className="text-slate-500">{r.agree}/7</span></td></tr>)}</tbody></table>
+    : <div className="text-[12px] text-slate-500">არცერთი გამეორებული კონტექსტი</div>
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">რატომ მუშაობს სიგნალი ზოგ fire-ზე და ზოგზე არა. ნაჩვენებია მხოლოდ ის კონტექსტები, რომლებიც <b>გამეორდა</b>: იგივე ნიშანი 2004-08-ში და 7 validate fold-იდან ≥ 5-ში, |ეფექტი| ≥ 0.3, FDR q &lt; 0.05. დანარჩენი ახსნად არ ითვლება. ისწავლა 2004-22-ზე, HOLDOUT-ის გარეშე.</p>
+      <select value={sig} onChange={e => setSig(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5 mb-3"><option value="">აირჩიე სიგნალი…</option>
+        {(idx?.signals || []).map(s => <option key={s.signal} value={s.signal}>{s.signal} · {s.helpers}▲ {s.hurters}▼ · {s.types} ტიპი</option>)}</select>
+      {card && <div className="space-y-3">
+        <div className="text-[12px] text-slate-400">2004-22: {card.fires_2004_22.toLocaleString()} fire · {card.days} დღე · A {fmt(card.level_A)} · ფაქტორის გარეშე {fmt(card.level_idio)} · შემოწმდა {card.contexts_tested} კონტექსტი</div>
+        <div><div className="text-[12px] font-semibold text-emerald-300 mb-1">▲ ეხმარება</div><Ctx rows={card.helpers} good={true} /></div>
+        <div><div className="text-[12px] font-semibold text-red-300 mb-1">▼ ავნებს</div><Ctx rows={card.hurters} good={false} /></div>
+        {card.failure_types?.length > 0 && <div><div className="text-[12px] font-semibold text-slate-300 mb-1">წარუმატებლობის ტიპები (წაგებული fire-ების SHAP-ის კლასტერები, k = {card.k})</div>
+          <table className="w-full text-[12px]"><tbody>{card.failure_types.map(t => <tr key={t.type} className="border-t border-slate-800">
+            <td className="px-2 py-1 text-slate-400">{(t.share_of_failures * 100).toFixed(0)}%</td>
+            <td className="px-2 py-1">{t.rule ? <span className="font-mono">{t.rule.label}</span> : <span className="text-slate-500">ზოგადი ხმაური: გამეორებული კონტექსტი არ აქვს</span>}</td>
+            <td className="px-2 py-1 text-slate-400">{t.rule ? `${t.rule.replicated ? '✅' : '✖'} ${t.rule.neg_folds}/7 fold-ში უარესი` : ''}</td>
+            <td className="px-2 py-1 text-slate-500 font-mono">{(t.examples || []).map(e => `${e.ticker || ''} ${e.d} (${e.A_idio})`).join(' · ')}</td></tr>)}</tbody></table></div>}
+        {card.model && <div className="rounded border border-slate-800 p-2">
+          <div className="text-[12px] font-semibold text-slate-300 mb-1">ერთი fire-ის ახსნა</div>
+          <div className="flex gap-2 items-center text-[12px]"><input value={tk} onChange={e => setTk(e.target.value.toUpperCase())} placeholder="ტიკერი" className="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 w-24 font-mono" />
+            <input type="date" value={dd} onChange={e => setDd(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" />
+            <button onClick={() => api.analyticsWhyExplain(sig, tk, dd).then(setEx)} className="px-2 py-0.5 rounded bg-sky-700 hover:bg-sky-600 text-white">ახსნა</button>
+            <span className="text-slate-500">მოდელის rank IC 2017-22: {card.model.test_rank_ic_2017_22}</span></div>
+          {ex && (ex.error ? <div className="text-amber-300 text-[12px] mt-1">{ex.error}</div> : <div className="mt-2 text-[12px]">
+            <div className="text-slate-200">{ex.text}</div>{ex.fired_here === false && <div className="text-amber-300">⚠️ ამ ბარზე ეს სიგნალი არ ყოფილა: ახსნა ჰიპოთეტურია</div>}
+          </div>)}
+        </div>}
+      </div>}
+    </div>
+  )
+}
+
+const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ']]
 export default function AnalyticsConsole() {
   const [tab, setTab] = useState('console')
   return (
@@ -589,7 +676,7 @@ export default function AnalyticsConsole() {
         {TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
       </div>
       {tab === 'console' && <Console />}
-      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : <Factors />}</div>}
+      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home /> : tab === 'why' ? <Why /> : <Factors />}</div>}
     </div>
   )
 }

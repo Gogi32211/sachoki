@@ -60,3 +60,11 @@ def bar_atoms(ticker, d):
             continue
         ctx.append({"atom": k, "label": lbl, "value": v, "text": STATE[k][v] if k in STATE else f"q{v + 1} / 5"})
     return {"ticker": ticker.upper(), "d": d, "row": row, "eligible": bool(st.elig[row]), "atoms": out, "context": ctx}
+
+
+def sym_of_tid(t):
+    """chain id → ticker (the part before '~')."""
+    st, C = _index()
+    if "inv" not in C:
+        C["inv"] = {j: s for s, js in C["by"].items() for j in js}
+    return C["inv"].get(int(t), "?")

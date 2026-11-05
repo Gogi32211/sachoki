@@ -73,3 +73,14 @@ nodes:
     nightly: [--weekly]
     deps: [n07_junk, n05_factors]
     resource: heavy
+  - id: n7_report
+    title: "N6.1-N6.4 monitors + N7.3 daily report (reports/analytics/daily_<date>)"
+    cmd: analytics.monitors
+    deps: [n52_tournament]
+    resource: light
+  - id: n44_why
+    title: "N4.4 Miner D why-cards (replicated helpers / hurters, failure types) — Saturdays only"
+    cmd: analytics.n44_why
+    nightly: [--weekly]
+    deps: [n05_factors, n07_junk]
+    resource: heavy
