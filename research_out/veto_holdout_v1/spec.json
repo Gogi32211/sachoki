@@ -1,0 +1,18 @@
+{"name": "VETO_HOLDOUT_V1", "sealed": "2026-11-05",
+ "protocol": "Protocol v2.1 unit on the Analytics lake: Book60 A = trade return (next open +0.15 %, trail_v2) minus the same date x price band x ATR-quintile cell mean (frozen ATR cuts; reproduces Book21 numbers, phase-2 test); day-mean (each fire day once); SPEC.md",
+ "question": "Do the five vetoes the L4 discovery engine found on 2004-22 (placebo p 0.005, FDR q ~ 0, Romano-Wolf 0.077-0.38) stay bad in the never-seen HOLDOUT 2023-26?",
+ "origin": "lake/discovery/20261105_rw (miners A/B, gate N4.5); HOLDOUT rows were masked from every miner and the gate",
+ "data": "lake atoms (marks + EDGEP prod codes), outcomes A_book60 / AI_book60, dense P:ret20, C:atrq, C:band, C:junk; eligible rows with matured Book60",
+ "hypotheses": {
+   "H1_G3G3": {"terms": ["EDGEP:G3²"], "note": "hist EDGE:G3→G3 ends 2021-09; prod code G3² matches 65 % of hist / 83 % of prod fires on the 2021-08/09 overlap"},
+   "H2_S2D_RET20Q5": {"terms": ["PHYS:S2D", "P:ret20 in {4}"], "interaction": "P:ret20 in {4} inside PHYS:S2D"},
+   "H3_MKDN_RET20Q5": {"terms": ["wyc_phase:MKDN", "P:ret20 in {4}"], "interaction": "P:ret20 in {4} inside wyc_phase:MKDN"},
+   "H4_G3N_GAP": {"terms": ["bar_gap_range:G3-N"]},
+   "H5_DISTTR_ATRQ1": {"terms": ["PHYS:W:DIST-TR", "C:atrq in {0}"], "interaction": "C:atrq in {0} inside PHYS:W:DIST-TR", "note": "junk-heavy on 2004-22 (J0 ~ 0)"}},
+ "side": "veto (-)",
+ "windows": {"HOLDOUT": ["2023-01-01", "2026-12-31"], "rule": "fire day in window and Book60 matured by the lake's last day", "descriptive_only": ["2004-01-01", "2022-12-31"]},
+ "tests": {"k": 5, "alpha": "0.05/5 = 0.01 one-sided", "statistic": "HOLDOUT day-mean A of the combination (level)"},
+ "first_test": "STOP the hypothesis if HOLDOUT day-mean A >= 0 or fire days < 200",
+ "bar": "SUPPORTED veto = day-mean A <= -0.5 pp AND stationary block bootstrap (mean block 20 d, 2,000 draws) upper bound < 0 at alpha 0.01 AND >= 3 of 4 years 2023-26 negative AND J0-only day-mean < 0 AND >= 2 price bands (>= 30 days each) negative AND (H2/H3/H5) HOLDOUT interaction < 0 AND >= 200 days; WEAK = day-mean <= -0.3 AND day-cluster upper bound (mean + 2.326 se) < 0; else NULL",
+ "descriptive": ["year table 2004-26 (H1: hist EDGE:G3→G3 to 2021-09, EDGEP:G3² after)", "A_idio", "median, win %", "overlap between the five (Jaccard, HOLDOUT)", "share of Brain candidate fires (any EDGEP code) each veto would hit, and A of hit vs not-hit", "composition: price band, junk tier", "robustness (user 2026-11-05: how flexible is each veto): HOLDOUT day-mean of neighbouring definitions (H2/H3 ret20 q4 and q>=4 vs q5, H5 ATR q2 and q<=2, H1 sibling prod codes EDGEP:G3 / G3RL / G3²RL🟡, H4 sibling gap marks bar_gap_range:G3-*) and of other horizons (h5, h10, h20) — a plateau means robust, a single spike means fragile", "definitions + causality audit of every mark (code read, documented in RESULT.md)"],
+ "seed": 20261124}
