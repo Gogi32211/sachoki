@@ -1,0 +1,15 @@
+[   90s] SPY closes 5825 2003-09-10 2026-11-03
+[   92s] breadth lower tercile 0.471 {'R1_TREND': 0.197, 'R2_VOLTARGET': 0.275, 'R3_BREADTH': 0.34, 'BASE': 0.0}
+[   94s] hist candidates 2203508
+[  129s] arm BASE done
+[  164s] arm R1_TREND done
+[  199s] arm R2_VOLTARGET done
+[  233s] arm R3_BREADTH done
+[  298s] placebo R1_TREND done
+[  387s] placebo R2_VOLTARGET done
+[  467s] placebo R3_BREADTH done
+[  467s] prod candidates 628200
+[  497s] R1_TREND NO_CLEAR_DIFFERENCE {'sharpe_better': 33, 'runs': 50, 'sharpe_med': [0.141, 0.095], 'd_sharpe_med': 0.036, 'd_maxdd_med': 21.15, 'maxdd_med': [-44.46, -68.18], 'd_cagr_med': 1.31, 'cagr_med': [0.93, -0.56], 'slots_used_med': 8.96} {'sharpe_better': 40, 'runs': 50, 'sharpe_med': [0.436, 0.228], 'd_sharpe_med': 0.214, 'd_maxdd_med': 8.94, 'maxdd_med': [-36.95, -50.0], 'd_cagr_med': 3.51, 'cagr_med': [6.02, 2.56], 'slots_used_med': 8.96} {'MINE': {'real_d_sharpe_off0': 0.036, 'placebo': [-0.223, -0.056, -0.029, -0.028, -0.02, -0.001, 0.001, 0.011, 0.087, 0.097], 'p90': 0.088, 'above_p90': False}, 'VERIFY': {'real_d_sharpe_off0': 0.214, 'placebo': [0.016, 0.022, 0.025, 0.027, 0.039, 0.075, 0.09, 0.129, 0.142, 0.504], 'p90': 0.178, 'above_p90': True}}
+[  497s] R2_VOLTARGET BETTER {'sharpe_better': 44, 'runs': 50, 'sharpe_med': [0.224, 0.095], 'd_sharpe_med': 0.165, 'd_maxdd_med': 25.86, 'maxdd_med': [-42.59, -68.18], 'd_cagr_med': 4.11, 'cagr_med': [2.44, -0.56], 'slots_used_med': 9.02} {'sharpe_better': 44, 'runs': 50, 'sharpe_med': [0.357, 0.228], 'd_sharpe_med': 0.192, 'd_maxdd_med': 17.85, 'maxdd_med': [-30.73, -50.0], 'd_cagr_med': 2.81, 'cagr_med': [4.65, 2.56], 'slots_used_med': 9.02} {'MINE': {'real_d_sharpe_off0': 0.134, 'placebo': [-0.196, -0.13, -0.109, -0.095, -0.084, -0.064, -0.062, -0.058, -0.035, 0.053], 'p90': -0.026, 'above_p90': True}, 'VERIFY': {'real_d_sharpe_off0': 0.198, 'placebo': [0.008, 0.047, 0.067, 0.098, 0.099, 0.104, 0.109, 0.127, 0.134, 0.16], 'p90': 0.137, 'above_p90': True}}
+[  497s] R3_BREADTH NO_CLEAR_DIFFERENCE {'sharpe_better': 36, 'runs': 50, 'sharpe_med': [0.194, 0.095], 'd_sharpe_med': 0.128, 'd_maxdd_med': 15.93, 'maxdd_med': [-51.64, -68.18], 'd_cagr_med': 3.02, 'cagr_med': [1.9, -0.56], 'slots_used_med': 8.37} {'sharpe_better': 35, 'runs': 50, 'sharpe_med': [0.345, 0.228], 'd_sharpe_med': 0.086, 'd_maxdd_med': 18.04, 'maxdd_med': [-31.3, -50.0], 'd_cagr_med': 1.23, 'cagr_med': [4.22, 2.56], 'slots_used_med': 8.37} {'MINE': {'real_d_sharpe_off0': 0.047, 'placebo': [-0.209, -0.196, -0.1, -0.089, -0.076, -0.064, -0.026, 0.047, 0.067, 0.119], 'p90': 0.073, 'above_p90': False}, 'VERIFY': {'real_d_sharpe_off0': 0.086, 'placebo': [-0.116, -0.01, 0.057, 0.122, 0.126, 0.205, 0.265, 0.301, 0.306, 0.313], 'p90': 0.307, 'above_p90': False}}
+[  497s] done {'R1_TREND': 'NO_CLEAR_DIFFERENCE', 'R2_VOLTARGET': 'BETTER', 'R3_BREADTH': 'NO_CLEAR_DIFFERENCE'}
