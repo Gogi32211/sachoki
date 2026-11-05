@@ -16,7 +16,8 @@
   "study": "ar_001_overnight_intraday_tug",
   "seal": "9e4d16704e76e136",
   "updated": "2026-11-05 22:22",
-  "verdict": "NULL"
+  "verdict": "NULL",
+  "forward": "TUG_FWD_V1 seal 3c6a3ca06ad289b7 (user ✅ 2026-11-05)"
  },
  {
   "id": "I002",
