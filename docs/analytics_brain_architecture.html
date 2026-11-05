@@ -1,0 +1,497 @@
+<title>Sachoki Analytics Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* layout: left rail table of contents + one reading column; node cards in a 2-col grid that stacks on phones */
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --ink:#15211f; --ink2:#4c5b58; --muted:#7c8a87; --line:#d9dfdc;
+  --acc:#0f6b62; --acc-soft:#e2f0ec; --warn:#a24d12; --warn-soft:#f8eadf; --ok:#2f7d32; --tag:#eef1ef;
+  --f-body:"Noto Sans Georgian","Segoe UI",system-ui,sans-serif; --f-disp:"Noto Serif Georgian",Georgia,serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#101615;--panel:#161e1d;--ink:#e6ecea;--ink2:#a9b6b3;--muted:#7d8b88;--line:#2a3533;--acc:#4fbfae;--acc-soft:#173430;--warn:#e39a62;--warn-soft:#352419;--ok:#77c27a;--tag:#1d2725;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101615;--panel:#161e1d;--ink:#e6ecea;--ink2:#a9b6b3;--muted:#7d8b88;--line:#2a3533;--acc:#4fbfae;--acc-soft:#173430;--warn:#e39a62;--warn-soft:#352419;--ok:#77c27a;--tag:#1d2725;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;margin:0}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:13px;border-right:1px solid var(--line);padding-right:16px}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--acc)}
+nav.toc .grp{margin-top:12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+main{min-width:0}
+h1{font-family:var(--f-disp);font-size:34px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-family:var(--f-disp);font-size:24px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:17px;margin:28px 0 8px}
+h4{font-size:14px;margin:0 0 6px;color:var(--acc)}
+p,li{max-width:72ch}
+.lede{color:var(--ink2);font-size:16px;max-width:75ch}
+code,.mono{font-family:var(--f-mono);font-size:12.5px}
+code{background:var(--tag);padding:1px 5px;border-radius:4px}
+pre.f{font-family:var(--f-mono);font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.55;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.node .id{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+.node h4{margin-top:2px}
+.node dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:13.5px}
+.node dt{color:var(--muted);font-size:12px;padding-top:2px}
+.node dd{margin:0;min-width:0}
+.wide{grid-column:1/-1}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.03em;background:var(--tag)}
+tr:last-child td{border-bottom:0}
+td .mono{white-space:nowrap}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--acc-soft);color:var(--acc);font-weight:600;margin-right:4px}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--acc-soft);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:14px}
+.note.w{background:var(--warn-soft)}
+.mermaid{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+.why{font-size:13.5px;color:var(--ink2);border-left:3px solid var(--acc);padding-left:12px;margin:10px 0}
+ol.steps li{margin-bottom:6px}
+.k{font-variant-numeric:tabular-nums}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}.grid{grid-template-columns:minmax(0,1fr)}.node dl{grid-template-columns:76px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="სარჩევი">
+  <div class="grp">საფუძველი</div>
+  <a href="#why">რატომ ასე</a>
+  <a href="#map">საერთო რუკა</a>
+  <a href="#pit">„წარსული თარიღი ↔ ახალი თარიღი“</a>
+  <div class="grp">ფენები და კვანძები</div>
+  <a href="#l0">L0 მონაცემთა ტბა</a>
+  <a href="#junk">N0.7 ნაგავი და pump-ები</a>
+  <a href="#l1">L1 გაზომვა</a>
+  <a href="#l2">L2 კომბინაციების ძრავა</a>
+  <a href="#l3">L3 სტატისტიკის ბირთვი</a>
+  <a href="#l4">L4 აღმოჩენის ძრავა</a>
+  <a href="#l5">L5 რწმენა და პროგნოზი</a>
+  <a href="#l6">L6 მონიტორინგი</a>
+  <a href="#l7">L7 გამოსავალი</a>
+  <div class="grp">მართვა</div>
+  <a href="#orch">ორკესტრატორი</a>
+  <a href="#agents">აგენტები</a>
+  <a href="#skills">Skill-ები</a>
+  <a href="#store">ცხრილები და ზომები</a>
+  <a href="#ui">გვერდის ჩანართები</a>
+  <a href="#phases">ეტაპები</a>
+  <a href="#risks">რისკები</a>
+</nav>
+
+<main>
+<p class="mono" style="color:var(--muted);margin:0 0 6px">SACHOKI · ANALYTICS CENTER · არქიტექტურა v1 · 2026-11-05</p>
+<h1>ანალიტიკის ცენტრი: სტოკების მონაცემთა ანალიტიკური ტვინი</h1>
+<p class="lede">სისტემა, რომელიც ჩვენს ყველა Superchart სიგნალს, მათ ნებისმიერ კომბინაციას და მათ გარეთ მყოფ პირობებს თავად ზომავს, თავად ეძებს საუკეთესოს, ხედავს რატომ მუშაობს სიგნალი ერთ ადგილას და არა მეორეში, და ყოველდღე განაახლებს თავის ცოდნას. Brain-ის სტრუქტურით: კვანძები, აგენტები, ორკესტრატორი, skill-ები. ყოველი კვანძისთვის მითითებულია შესავალი, გამოსავალი, ზუსტი მეთოდი, გრაფიკი და დაცვის წესები.</p>
+
+<h2 id="why">რატომ ასე: შვიდი წესი, რომლებიც ჩვენივე ტესტებმა გვასწავლა</h2>
+<div class="tbl"><table>
+<tr><th>#</th><th>წესი</th><th>საიდან</th><th>სად არის ჩაშენებული</th></tr>
+<tr><td>1</td><td>შედეგი მხოლოდ მომწიფების შემდეგ იკითხება (60 ბარი)</td><td>close-entry lookahead, pivot-stamp, OB lookahead</td><td>N1.2 მომწიფების რეესტრი</td></tr>
+<tr><td>2</td><td>ერთობლიობა ≠ დადასტურება: კომბინაციის ღირებულება = რამდენს მატებს კომპონენტებს</td><td>CROSS_STAR, LIQUID_CONCURRENCE, WICK_CTX</td><td>N3.1 კომპონენტების კონტროლი</td></tr>
+<tr><td>3</td><td>რაც ერთ პერიოდში ჩანს, მეორეში უნდა გამეორდეს</td><td>context-why demo: 45-47 % გამეორება = მონეტა</td><td>N4.5 replication gate</td></tr>
+<tr><td>4</td><td>ფაქტორი ≠ სიგნალი: RS / momentum ყველა row-ს ერთდროულად ეხება</td><td>RS_ROWS_V1: 2024-26 98.6 % მარკი +</td><td>N1.3 ფაქტორული დაშლა</td></tr>
+<tr><td>5</td><td>ბოლო თვეები და ტრენდი მომავალს ცუდად წინასწარმეტყველებს; გრძელვადიანი დონე, კარგად</td><td>DYNAMIC_PROFILE, DECAY_V1 (level IC +0.20, slope ≈ 0)</td><td>N5.1 prior = გრძელი ისტორია; N5.2 ადაპტაცია მხოლოდ ტურნირით</td></tr>
+<tr><td>6</td><td>ყოველი შემოწმებული კომბინაცია ითვლება (მრავალჯერადი ტესტირება)</td><td>Combo Lab: 504 „pass“ → 0</td><td>N3.2 გლობალური trial ledger</td></tr>
+<tr><td>7</td><td>მონაცემი ჯერ, ანალიზი მერე; hist ≠ prod</td><td>39.6 % დუბლიკატები, FRI64 drift, WRC Jaccard 0.68, დღევანდელი 1H gate</td><td>N0.6 მონაცემთა კონტრაქტი</td></tr>
+</table></div>
+
+<h2 id="map">საერთო რუკა</h2>
+<pre class="mermaid">
+flowchart TB
+  subgraph L0["L0 მონაცემთა ტბა"]
+    N01[N0.1 დღიური ბარები 2003-26]
+    N02[N0.2 intraday 1h/4h/15m/1m]
+    N03[N0.3 მარკების საცავი 2,098+ row]
+    N04[N0.4 მოვლენები: edge fires, earnings, GEX, SI, insider]
+    N05[N0.5 ფაქტორები და რეჟიმი]
+    N06{{N0.6 მონაცემთა კონტრაქტი}}
+  end
+  subgraph L1["L1 გაზომვა"]
+    N11[N1.1 შედეგების ძრავა h1..h20 + Book60]
+    N12[N1.2 მომწიფების რეესტრი]
+    N13[N1.3 ფაქტორული დაშლა]
+  end
+  subgraph L2["L2 კომბინაციების ძრავა"]
+    N21[N2.1 გრამატიკა: ატომები]
+    N22[N2.2 bitmap ინდექსი + სწრაფი შეფასება]
+    N23[N2.3 ხელით შემოწმების კონსოლი]
+  end
+  subgraph L3["L3 სტატისტიკის ბირთვი"]
+    N31[N3.1 შემფასებლები + კონტროლები]
+    N32[N3.2 trial ledger + FDR/DSR/PBO]
+    N33[N3.3 სტაბილურობა: წლები, ეპოქები, რეჟიმები]
+    N34[N3.4 დროის პროფილი: Kalman, changepoint]
+  end
+  subgraph L4["L4 აღმოჩენის ძრავა"]
+    N41[N4.1 Miner A beam search]
+    N42[N4.2 Miner B ხეები → წესები]
+    N43[N4.3 Miner C თანმიმდევრობები]
+    N44[N4.4 Miner D რატომ ვერ მუშაობს]
+    N45{{N4.5 გამეორების კარიბჭე}}
+  end
+  subgraph L5["L5 რწმენა და პროგნოზი"]
+    N51[N5.1 სიგნალების რწმენის ბარათები]
+    N52[N5.2 პროგნოზისტების ტურნირი]
+    N53[N5.3 კალიბრაცია]
+    N54[N5.4 fire-ის ახსნა + წარუმატებლობის ტიპები]
+  end
+  subgraph L6["L6 მონიტორინგი"]
+    N61[N6.1 drift / changepoint] --- N62[N6.2 ფაქტორების ამინდი]
+    N63[N6.3 forward-ის მცველი] --- N64[N6.4 ჯანმრთელობა]
+  end
+  subgraph L7["L7 გამოსავალი"]
+    N71[N7.1 ანალიტიკის გვერდი] --- N72[N7.2 Brain-ის ხიდი: მხოლოდ ✅] --- N73[N7.3 რეპორტები]
+  end
+  L0 --> N06 --> L1 --> L2 --> L3 --> L4 --> N45 --> L5 --> L6 --> L7
+  L3 --> L5
+</pre>
+<p class="why">ყველა გზა გადის ორ „კარიბჭეზე“: N0.6 (ცუდი მონაცემი შიგნით ვერ შედის) და N4.5 (ნაპოვნი კომბინაცია Brain-მდე ვერ მიდის, თუ ახალ პერიოდში არ გამეორდა). ეს ორი კვანძი არის ის, რაც ამ სისტემას „მშრალი სტატისტიკის“ ნაცვლად სანდო ანალიტიკოსად აქცევს.</p>
+
+<h2 id="pit">„წარსული თარიღი ↔ ახალი თარიღი“: ბითემპორალური მოდელი</h2>
+<p>ყოველ ჩანაწერს ორი თარიღი აქვს: <b>event_date</b> (როდის მოხდა ბარზე) და <b>known_on</b> (როდის გახდა ცნობილი სისტემისთვის: შედეგისთვის, მომწიფების დღე; რწმენისთვის, განახლების დღე). ყოველი გამოთვლითი ცხრილი იწერება <code>as_of</code> სნეპშოტად.</p>
+<pre class="f">belief(signal, as_of=2025-03-01)  = რისი სჯეროდა სისტემას იმ დღეს, მხოლოდ იმ დღემდე ცნობილი მონაცემით
+belief(signal, as_of=2026-11-05)  = დღეს
+diff = Δ საშუალოს · Δ CI · რომელმა მომწიფებულმა შედეგებმა შეცვალა · ფაქტორის როლი · ტურნირის წონების ცვლილება</pre>
+<p>ამით „წარსული და ახალი თარიღის ანალიზი“ ზუსტია: შეგიძლია ნახო, რას ფიქრობდა სისტემა 2025 მარტში, რა შეიცვალა მას შემდეგ და რის გამო. ამავე წესით ისტორიული backfill გამოითვლება, თითქოს სისტემა 2008 წლიდან ცოცხლად მუშაობდა (walk-forward replay), რაც ტურნირს პირველივე დღიდან 15 წლის ქულებს აძლევს.</p>
+
+<h2 id="l0">L0 მონაცემთა ტბა</h2>
+<div class="grid">
+<div class="node"><div class="id">N0.1</div><h4>დღიური ბარები</h4><dl>
+<dt>შესავალი</dt><dd><code>bars_hist_2026_stitched.parquet</code> (2003-26, ჯაჭვები), app DB <code>bars</code> (2018→)</dd>
+<dt>გამოსავალი</dt><dd><code>lake/bars_1d.parquet</code>: ticker, sym, d, OHLCV, atr14, avg_vol20, liquid_flag, series_id</dd>
+<dt>მეთოდი</dt><dd>hist ≤ 2021-12 + prod ≥ 2022-01; ერთი row (ticker,d)-ზე; split-adjusted; liquid = close ≥ 8 და close·avg_vol20 ≥ $3M</dd>
+<dt>გრაფიკი</dt><dd>ღამე, update_all-ის შემდეგ, დელტა</dd>
+<dt>დაცვა</dt><dd>დუბლიკატების ტესტი = 0 · ახალი დღე ⇔ SPY-ის ახალი დღე</dd></dl></div>
+
+<div class="node"><div class="id">N0.2</div><h4>Intraday საცავები</h4><dl>
+<dt>შესავალი</dt><dd>studio_1h/4h/15m.duckdb (read-only), 1m archive A/B</dd>
+<dt>გამოსავალი</dt><dd>დღიური intraday აგრეგატები: 1H DR, 15m vol-event, session shape, quiet tape</dd>
+<dt>მეთოდი</dt><dd>მხოლოდ trust gate-ის PASS დღეები; FAIL დღე → ატომები „უცნობი“ (არა 0)</dd>
+<dt>დაცვა</dt><dd>დღევანდელი 502 ინციდენტი: gate-ი იცავს, heal ავტომატურად (N6.4)</dd></dl></div>
+
+<div class="node wide"><div class="id">N0.3</div><h4>მარკების საცავი: Superchart-ის ყველა row, გასაღებით</h4><dl>
+<dt>შესავალი</dt><dd>engine მარკები (sig_*, T/Z/L, suffixes), V4 catalogue keys, extra rows (U/DN, P/D, 🎨15m, TURN, ⚖️, 📶, CONF, GOG, CTX, RITA, E1), table rows (VOL7, ⚛️, PV, ECHO, UDN★, SHAPE, L-VX, OVD, ▽△, EDGE, SEQ, MTF, W2, WICK, FURIE…)</dd>
+<dt>გამოსავალი</dt><dd><code>lake/marks/X_YYYY.npz</code> (CSR, rows × marks) + <code>keys_YYYY.parquet</code> (ticker, d) + <code>marks_registry.json</code></dd>
+<dt>რეესტრი</dt><dd>თითო მარკზე: id, row, ოჯახი, განმარტების წყარო (ფაილი:ხაზი), <b>ისტორიის დაფარვა</b> (20 წ / 2021+ / live-only), hist↔prod parity (Jaccard), კაუზალურობის სტატუსი (pivot-stamped? ±N ბარი?)</dd>
+<dt>მეთოდი</dt><dd>RS_ROWS_V1-ის build.py, ნაბიჯი ღამით: მხოლოდ ბოლო 14 დღე თავიდან (row-ები გადაითვლება), ORDER BY (ticker, d) ყოველთვის</dd>
+<dt>ზომა</dt><dd>~3.1M ლიკვიდური ბარი × 2,098 მარკი, ~144 ჩართული ბარზე → ~450M nnz, ~2 GB დისკზე. 20-წლიანი ნაწილი (engine მარკები hist DB-დან) ~14M ბარი</dd>
+<dt>დაცვა</dt><dd>ახალი row Superchart-ში → რეესტრში ავტომატური ჩანაწერი, სანამ შეფასდება; pivot-stamped მარკი იღებს „lag = N“ და მხოლოდ t+N-ზე ითვლება ცნობილად</dd></dl></div>
+
+<div class="node"><div class="id">N0.4</div><h4>მოვლენების საცავები</h4><dl>
+<dt>შესავალი</dt><dd>edge fires (hist 2004-21 + prod brain_edge_fires), earnings (SEC/EDGAR), options_daily + GEX log, short interest, insider Form 4</dd>
+<dt>გამოსავალი</dt><dd>თითო მოვლენა = ატომი N2.1-ისთვის (მაგ. „earnings 0-5 დღეში“, „GEX < 0“)</dd>
+<dt>დაცვა</dt><dd>publication lag: ატომი ცნობილია მხოლოდ გამოქვეყნების დღიდან (SI ~2 კვირა, Form 4 ≤ 2 დღე)</dd></dl></div>
+
+<div class="node"><div class="id">N0.5</div><h4>ფაქტორები და რეჟიმი (დღიური)</h4><dl>
+<dt>გამოსავალი</dt><dd><code>lake/factors.parquet</code>: d, spy_ret, spy_trend (close&gt;EMA200), spy_rv20, rv_regime, breadth (% &gt; EMA50), VIX, RS-ფაქტორი, dip↔momentum ფაქტორი, size, 11 სექტორი</dd>
+<dt>მეთოდი</dt><dd>RS-ფაქტორი: ყოველ დღე ლიკვიდური აქციების ორი ჯგუფის (rs_intact vs არა) A2-ის სხვაობა (h20). dip↔momentum: ბოლო 20 დღის ზედა/ქვედა კვინტილების შემდგომი სხვაობა</dd>
+<dt>დაცვა</dt><dd>ფაქტორის მნიშვნელობა t-ზე = მხოლოდ მომწიფებული წარსული; დღიური „ამინდი“ = ბოლო 60 მომწიფებული დღის საშუალო</dd></dl></div>
+
+<div class="node wide"><div class="id">N0.6</div><h4>მონაცემთა კონტრაქტი: კარიბჭე #1</h4><dl>
+<dt>შემოწმებები</dt><dd>(1) დუბლიკატი (ticker,d) = 0 · (2) lookahead: მარკის მნიშვნელობა t-ზე არ იცვლება, როცა t+1..t+5 ემატება (ყოველი ახალი მარკისთვის ერთხელ, „truncation test“) · (3) warm-up: EMA/RSI პირველი 2×span ბარი NaN · (4) split / basis seam · (5) join match ≥ 95 % · (6) hist↔prod parity ≥ 0.9 Jaccard, თორემ მარკი „ორი ეპოქა“ · (7) მარჯვენა კიდის ცენზურა</dd>
+<dt>შედეგი</dt><dd>PASS → ქვემოთ მიდის · FAIL → კვანძი ჩერდება, დამოკიდებულები იყენებენ წინა სნეპშოტს, N6.4 ალერტი</dd>
+<dt>skill</dt><dd><code>data-contract-check</code> (არსებული) ავტომატურ რეჟიმში</dd></dl></div>
+</div>
+
+<h2 id="junk">N0.7 ნაგავი აქციები, pump &amp; dump და „გაქრობა“</h2>
+<p>ფაქტები ჩვენს მონაცემზე (Book21, 2004-26, 14.3M ლიკვიდური ბარი): R ≥ +300 % მხოლოდ <b>1,321 ბარი (0.009 %)</b>, 139 ტიკერი; +100..300 % 0.21 %; R ≤ −60 % 0.05 %. მაგრამ <b>საუკეთესო 0.1 %-ის მოშორება საერთო საშუალოს 0.00-დან −0.19-მდე ცვლის</b>, ანუ ზუსტად იმ ზომით, რა ზომის edge-ებსაც ვეძებთ. სიგნალი, რომელმაც შემთხვევით 3-4 pump „დაიჭირა“, ადვილად გამოჩნდება როგორც edge. 1.33 % ბარის 60-ბარიანი გზა სერიის დასრულებით მთავრდება (delist / შერწყმა / სახელის ცვლა); იქ R2 საშუალოდ +2.29 vs +0.68 დანარჩენზე, რადგან შერწყმები პრემიით ჭარბობს, ხოლო გაკოტრებას ბოლო კოტირება ხშირად ალამაზებს.</p>
+<div class="grid">
+<div class="node wide"><div class="id">N0.7</div><h4>ნაგვის / მანიპულაციის რისკის ფენა</h4><dl>
+<dt>გამოსავალი</dt><dd><code>lake/junk.parquet</code>: ticker, d, tier J0-J3, flags, series_end_type</dd>
+<dt>J1 მყიფე</dt><dd>ბოლო 250 დღეში close &lt; $5 ერთხელ მაინც · ასაკი &lt; 250 ბარი (ახალი IPO / de-SPAC) · avg $vol &lt; $10M · ≥ 1 reverse split 2 წელში · აქციების რაოდენობის ზრდა &gt; 30 % წელიწადში (SEC companyfacts, სადაც არის)</dd>
+<dt>J2 pump-ის მდგომარეობა</dt><dd>ret10 ≥ +100 % და volume ≥ 10× 60-დღიანი საშუალოს · ან ≥ 2 gap ≥ +30 % 20 ბარში · ან ret5 ≥ +50 % ATR% &gt; 15-ზე</dd>
+<dt>J3 ჩამოშლა</dt><dd>J2 პიკიდან −50 % ≤ 20 ბარში · ან gap ≤ −40 %</dd>
+<dt>გაქრობა</dt><dd>series_end_type: <b>merger</b> (ბოლო 20 ბარი ვიწრო დიაპაზონი + პრემიის gap) · <b>performance</b> (close &lt; $1 ან ბოლო 60 ბარში −70 %) · <b>unknown</b>. performance-ზე delisting return −30 % (CRSP-ის მსგავსი დაშვება) და მგრძნობელობა 0 / −50 % / −100 %</dd>
+<dt>მეთოდი</dt><dd>ყველა flag კაუზალურია: t-ზე მხოლოდ ≤ t მონაცემი; J3 და გაქრობის ტიპი გამოიყენება მხოლოდ შედეგის მხარეს (როგორ ითვლება ვაჭრობის დასასრული), არასოდეს შესასვლელ პირობად</dd></dl></div>
+<div class="node wide"><div class="id">წესები ყველა ანალიზში</div><h4>როგორ ვიცავთ სტატისტიკას</h4><dl>
+<dt>3 ჭრილი</dt><dd>ყოველ ანგარიშში (კონსოლი, miner, sealed): <b>ყველა</b> · <b>J0 მხოლოდ</b> · <b>J1-J3 მხოლოდ</b>. თუ ეფექტი მხოლოდ J1-J3-შია → ლეიბლი „junk-only“ და Brain-ზე წინადადება არ მიდის</dd>
+<dt>კუდის წილი</dt><dd>edge-ის რა ნაწილი მოდის საუკეთესო 1 % შედეგიდან; &gt; 50 % → „ლატარიის edge“ (E1-ის აუდიტის მსგავსად: top-20 ტიკერის მოხსნა, 1/99 trim)</dd>
+<dt>მდგრადი შეფასება</dt><dd>საშუალოს გვერდით: წლიურად winsorized (0.1 / 99.9 %) საშუალო, Huber M-შემფასებელი, მედიანა</dd>
+<dt>კარიბჭე N4.5</dt><dd>დამატებითი პირობა (7): survivor-ი უნდა გადარჩეს J1-J3-ის მოხსნას და top-1 % trim-ს, ნიშნის შეცვლის გარეშე</dd>
+<dt>„პირიქით“ შემთხვევა</dt><dd>J3-ში (ჩამოშლის შემდეგ) ძირის ყიდვის სიგნალები ცალკე ფასდება; ჩვეულებრივ ძირის სეტაპებთან არ ერთიანდება (dead-cat bounce ≠ capitulation reversal)</dd>
+<dt>Brain</dt><dd>J2 / J3 ტიკერზე long veto და J1-ზე ზომის შემცირება = წინადადება, ✅-ით. Short-ად არ ვიყენებთ: borrow, squeeze, ხარჯები (SHORT_BOOK: შემთხვევითი short −3.5 % ვაჭრობაზე). ცნობილი ფაქტი: +30 % ≤ 10 დღეში → შემდეგ −5.8, 67 % შემთხვევაში სრული დაბრუნება (HUMP_V1), ამიტომ J2 veto-ს მყარი საფუძველი აქვს</dd></dl></div>
+</div>
+
+<h2 id="l1">L1 გაზომვა</h2>
+<div class="grid">
+<div class="node wide"><div class="id">N1.1</div><h4>შედეგების ძრავა: ერთი საზომი ყველასთვის</h4><dl>
+<dt>გამოსავალი</dt><dd><code>lake/outcomes.parquet</code>: ticker, d, R_h1, R_h5, R_h10, R_h20, R_book60, MFE60, MAE60, exit_bar, A_h* (excess), matured_on_h*</dd>
+<dt>ფორმულები</dt><dd><pre class="f">entry  e = open[t+1]·(1+0.0015)
+R_h    = close[t+h]/e − 1 − 0.0015                      h ∈ {1,5,10,20}
+Book60 = trail_v2: hard −15 %, trail clip(12·ATR%,15 %,60 %) peak-ით, 60-ბარიანი ვადა
+cell   = (d, price band <21|21-89|≥89, ATR% კვინტილი)
+A_h    = R_h − mean(R_h over all liquid bars in cell)    ← „იმავე დღის შემთხვევითი ყიდვა“</pre></dd>
+<dt>რატომ ოთხი ვადა</dt><dd>HORIZON_RECHECK-მა აჩვენა, რომ ერთი ვადა ვერ ამოწმებს მოკლე ეფექტს; ყოველი ანგარიში აჩვენებს h5 / h10 / h20 / Book60-ს ერთად</dd>
+<dt>ზომა</dt><dd>~14M ბარი × 15 სვეტი ≈ 1 GB; სრული გადათვლა ~15 წთ, ღამით მხოლოდ ახლად მომწიფებული</dd></dl></div>
+
+<div class="node"><div class="id">N1.2</div><h4>მომწიფების რეესტრი</h4><dl>
+<dt>წესი</dt><dd>matured_on = d[t + h + 1]; L2-L5-ის ყველა კითხვა გადის ერთ ფუნქციაზე <code>outcomes(as_of)</code>, რომელიც მოუმწიფებელს NaN-ად აბრუნებს</dd>
+<dt>რატომ</dt><dd>მომავლის ინფორმაციის ტექნიკური შეუძლებლობა, არა დისციპლინა</dd></dl></div>
+
+<div class="node"><div class="id">N1.3</div><h4>ფაქტორული დაშლა</h4><dl>
+<dt>ფორმულა</dt><dd><pre class="f">A_i,t = Σ_k β_i,k · F_k,t→t+h + ε_i,t
+β = 252-დღიანი მცოცავი რეგრესია (shrink 0.5-ით სექტორის β-სკენ)
+A_idio = ε</pre></dd>
+<dt>რატომ</dt><dd>RS-მა 2024-26-ში ყველა row-ს +1.75 მისცა: ეს ფაქტორია. ყოველი ანგარიში აჩვენებს A-ს და A_idio-ს ცალ-ცალკე, რომ ფაქტორის პერიოდი სიგნალის „თვისებად“ არ ჩაითვალოს</dd></dl></div>
+</div>
+
+<h2 id="l2">L2 კომბინაციების ძრავა: „ნებისმიერი კომბინაცია“</h2>
+<div class="grid">
+<div class="node wide"><div class="id">N2.1</div><h4>კომბინაციების გრამატიკა: ატომები</h4><dl>
+<dt>ატომის ტიპები</dt><dd>
+<b>M</b> მარკი t-ზე (2,098) ·
+<b>M@−k</b> მარკი t−k-ზე, k = 1..5 ·
+<b>M∈[t−w,t]</b> მარკი ფანჯარაში, w = 3/5/10 ·
+<b>A→B</b> თანმიმდევრობა: A, მერე B ≤ w ბარში ·
+<b>P</b> ფასის გზის ბინები: ret5/20/60, dd60, pos20, volr, ATR-ის ცვლილება, EMA20/50/200-მდე მანძილი (ATR-ებში), RSI/CCI ზონა (კვინტილები, ფიქსირებული 2004-12-ზე) ·
+<b>C</b> კონტექსტი: რეჟიმის უჯრა, RS, earnings ფანჯარა, ფასის ზონა, სექტორი, GEX</dd>
+<dt>კომბინაცია</dt><dd>ატომების AND, მაქსიმუმ 4 · ან სიგნალი S + პირობა (S | c₁ ∧ c₂)</dd>
+<dt>სივრცე</dt><dd>~2,098 × 7 ლაგი + ~60 P ბინი + ~40 C ≈ 15,000 ატომი; წყვილები ~10⁸, სამეულები ~10¹² → სრული ჩამოთვლა შეუძლებელია, ამიტომ N4 ეძებს ჭკვიანად (support pruning, beam), ხოლო N2.3 ითვლის ნებისმიერ კომბინაციას, რომელსაც შენ მიუთითებ</dd></dl></div>
+
+<div class="node wide"><div class="id">N2.2</div><h4>bitmap ინდექსი და სწრაფი შეფასება</h4><dl>
+<dt>სტრუქტურა</dt><dd>თითო ატომი = შეკუმშული bitset (Roaring) 14M ბარზე; <code>lake/atoms/*.roar</code> ~3-6 GB</dd>
+<dt>შეფასება</dt><dd><pre class="f">rows   = bits(a₁) AND bits(a₂) AND … AND liquid AND matured(as_of)
+per-day: s_d = Σ A, q_d = Σ A², n_d = count     (numpy bincount by day index)
+→ day-mean, day-cluster SE, წლები, ეპოქები, ზოლები — ერთ გავლაში</pre></dd>
+<dt>სიჩქარე</dt><dd>~5-20 ms ერთ კომბინაციაზე; 8 ბირთვზე ~1-2M კომბინაცია ღამეში. ბიუჯეტი იწერება N3.2-ში</dd></dl></div>
+
+<div class="node wide"><div class="id">N2.3</div><h4>ხელით შემოწმების კონსოლი: შენი ნებისმიერი იდეა</h4><dl>
+<dt>შესავალი</dt><dd>გვერდზე კონსტრუქტორი: აირჩიე row-ები და ტოკენები, ლაგი ან თანმიმდევრობა, ფანჯარა, პირობები (ან ტექსტით Claude-ს: „WP↑ → WP↓ → WP↑ + UDN★ + RS“)</dd>
+<dt>გამოსავალი, ყოველთვის ერთი ფორმით</dt><dd>n, დღეები, ტიკერები · h5 / h10 / h20 / Book60 · საშუალო, მედიანა, win % · A და A_idio · <b>კომპონენტები ცალკე და leave-one-out</b> (რას მატებს თითო) · წლების ცხრილი, 4 ეპოქა, რეჟიმები, მდგრადობა · placebo (ticker-shift, date-shuffle) · ფასის ზოლები · მსგავსი, უკვე შემოწმებული კომბინაციები ledger-იდან</dd>
+<dt>ლეიბლი</dt><dd>შედეგი „აღწერითია“, სანამ N4.5 + sealed-study არ გაივლის; კონსოლის ყოველი შემოწმებაც ჯდება trial ledger-ში</dd>
+<dt>skill</dt><dd><code>combo-query</code> (ახალი)</dd></dl></div>
+</div>
+
+<h2 id="l3">L3 სტატისტიკის ბირთვი: ერთი სტანდარტი ყველასთვის</h2>
+<div class="grid">
+<div class="node wide"><div class="id">N3.1</div><h4>შემფასებლები და კონტროლები</h4><dl>
+<dt>ეფექტი</dt><dd>day-mean A (ყოველი დღე ერთხელ) · event-mean გვერდით · მედიანა · win %</dd>
+<dt>გაურკვევლობა</dt><dd>day-cluster SE · stationary block bootstrap (საშუალო ბლოკი 20 დღე, 2,000×) · რეჟიმის ეფექტისთვის ეპიზოდის bootstrap</dd>
+<dt>კონტროლები</dt><dd><pre class="f">lift(S∧c)       = mean(S∧c) − mean(S∧¬c)              იმავე დღეებში
+interaction I   = lift_S(c) − lift_all(c)               c-ის საკუთარი ეფექტი გამოკლებულია
+components      = თითო ატომი ცალკე + ყოველი leave-one-out
+shrink          I* = I·τ²/(τ²+SE²),  τ² = max(var(I) − mean(SE²), 0)   (empirical Bayes)
+ATR-match       კონტროლი იმავე ATR-კვინტილიდან (უკვე A-ში)</pre></dd></dl></div>
+
+<div class="node"><div class="id">N3.2</div><h4>Trial ledger და მრავალჯერადი ტესტირება</h4><dl>
+<dt>ჩანაწერი</dt><dd>ყოველი შეფასებული კომბინაცია: id (ატომების hash), ფანჯარა, n, days, mean, SE, ვინ (miner / user / agent), როდის</dd>
+<dt>მეთოდი</dt><dd>BH-FDR თითო batch-ზე · Deflated Sharpe (DSR, ledger-ის რეალური trial-ების რაოდენობით) · PBO (CSCV, 16 დროის ბლოკი)</dd>
+<dt>რატომ</dt><dd>Combo Lab-ის 504 „pass“ იყო trial-ების აღურიცხაობის შედეგი</dd></dl></div>
+
+<div class="node"><div class="id">N3.3</div><h4>სტაბილურობა</h4><dl>
+<dt>ყოველთვის</dt><dd>წლების ცხრილი (day-mean + CI) · 4 ეპოქა 2004-07 / 08-14 / 15-21 / 22-26 · SPY ტრენდი × vol · ფასის ზოლები · მდგრადობა: იგივე ნიშანი მომდევნო წელს, lag-1 r · max წლის წილი ≤ 25 %</dd></dl></div>
+
+<div class="node wide"><div class="id">N3.4</div><h4>დროის პროფილი</h4><dl>
+<dt>მეთოდი</dt><dd><pre class="f">y_m = μ_m + e_m,  e ~ N(0, s²/days_m)       ყოველთვიური day-mean A
+μ_m = μ_{m−1} + η,  η ~ N(0, q)              q = argmax log-lik (ბადე 0..4)
+static ⇔ LR(q̂ vs 0) ≤ 200 შემთხვევითი თვეების არევის 95-ე პერცენტილი
+changepoints: ოპტიმალური დაყოფა, ჯარიმა 3·ln M, შედარება არეულ თვეებთან</pre></dd>
+<dt>კლასი</dt><dd>STATIC (20-წლიანი რიცხვი სწორია) · VARIABLE-NOISE (იცვლება, არ წინასწარმეტყველებს) · VARIABLE-DRIFT (ნელი, მდგრადი) · FACTOR-BOUND (ცვლილება ხსნის ფაქტორის ცვლილებით)</dd></dl></div>
+</div>
+
+<h2 id="l4">L4 აღმოჩენის ძრავა: ჩვენი ვარაუდებისგან დამოუკიდებლად</h2>
+<p>ოთხი miner-ი ერთმანეთისგან განსხვავებული ლოგიკით ეძებს. ყველა მუშაობს ერთ წესზე: <b>ეძებს DISCOVERY ფანჯარაში, შედეგს ვერ ხედავს VALIDATE ფანჯარაში</b>. ფანჯრები მოძრავია, ასე რომ ერთი და იგივე კომბინაცია რამდენიმე დამოუკიდებელ შემოწმებას გადის.</p>
+<pre class="f">fold k:  DISCOVER = [2004 .. 2008+2k]   VALIDATE = [2009+2k .. 2010+2k]   (purge 61 ბარი)
+k = 0..6 → 7 დამოუკიდებელი validate ფანჯარა 2009-22;   2023-26 = HOLDOUT, მხოლოდ ბოლოს, ერთხელ</pre>
+<div class="grid">
+<div class="node"><div class="id">N4.1</div><h4>Miner A: beam search ატომებზე</h4><dl>
+<dt>ნაბიჯები</dt><dd>(1) ერთეული ატომები: day-mean A_idio, support ≥ 300 მოვლენა / 100 დღე · (2) beam = 2,000 საუკეთესო, I*-ით · (3) +1 ატომი თითოს, ინარჩუნებს მხოლოდ თუ I* > 0 კომპონენტებთან შედარებით · (4) სიღრმე ≤ 4</dd>
+<dt>ქულა</dt><dd>shrunk interaction / SE, მინიმალური წლების ნიშნის პირობით (≥ 60 % წელი იმავე ნიშნით DISCOVER-ში)</dd>
+<dt>ბიუჯეტი</dt><dd>~500k შეფასება ერთ fold-ზე</dd></dl></div>
+
+<div class="node"><div class="id">N4.2</div><h4>Miner B: ხეები → წესები</h4><dl>
+<dt>მოდელი</dt><dd>LightGBM: y = A_idio (h20), X = ~15,000 ატომი + უწყვეტი P ცვლადები; max_depth 4, min_data_in_leaf 500, monotone არა</dd>
+<dt>წესების ამოღება</dt><dd>RuleFit: ფოთლის გზები → კანდიდატი წესები; SHAP interaction values → ძლიერი წყვილები</dd>
+<dt>რატომ</dt><dd>პოულობს არაწრფივ პირობებს („ret20 < −15 % და RS შენარჩუნებული“), რასაც A ვერ ხედავს</dd></dl></div>
+
+<div class="node"><div class="id">N4.3</div><h4>Miner C: თანმიმდევრობები</h4><dl>
+<dt>მეთოდი</dt><dd>SPADE-ის ტიპის ძიება: A→B→C ≤ 10 ბარში, support ≥ 300; ქულა = I* მთლიანი თანმიმდევრობისა მის ნაწილებთან (A∧B∧C ერთ ფანჯარაში, მიმდევრობის გარეშე)</dd>
+<dt>შენიშვნა</dt><dd>თანმიმდევრობის მაინინგი აქამდე NULL იყო (SEQ_V4U, RARE_SEQ); ამიტომ აქ კარიბჭე უფრო მკაცრია: ≥ 3 validate fold-ში გამეორება</dd></dl></div>
+
+<div class="node"><div class="id">N4.4</div><h4>Miner D: რატომ ვერ მუშაობს</h4><dl>
+<dt>შესავალი</dt><dd>დამტკიცებული სიგნალი S (Coil-Floor, E1, T3-RS-Dip …)</dd>
+<dt>ნაბიჯები</dt><dd>(1) S-ის ყოველ fire-ზე სრული კონტექსტის ვექტორი · (2) I*(c) ყველა c-ზე, ფორმულა N3.1 · (3) LightGBM მხოლოდ S-ის fire-ებზე → SHAP fire-ების მიხედვით · (4) წარუმატებელი fire-ების (A_idio < 0) SHAP ვექტორების k-means (k = silhouette-ით 3-8) · (5) კლასტერის ავტომატური სახელი = 2-3 მთავარი ცვლადი</dd>
+<dt>გამოსავალი</dt><dd>„S არ მუშაობს, როცა: (ა) earnings ≤ 3 დღეში, 31 %; (ბ) RS დაკარგული + RS-ფაქტორი უარყოფითი, 24 %; (გ) ret20 > +25 %, 18 %“ · თითოზე: გამეორდა თუ არა validate fold-ებში</dd></dl></div>
+
+<div class="node wide"><div class="id">N4.5</div><h4>გამეორების კარიბჭე #2</h4><dl>
+<dt>კანდიდატი გადის, თუ</dt><dd><pre class="f">(1) validate fold-ების ≥ 5/7-ში იგივე ნიშანი, pooled validate I* ≥ +0.3 pp
+(2) placebo: ატომების ბიტების დროში ციკლური ძვრა (ticker-ის შიგნით) 200× → p < 0.01
+(3) A_idio-ზეც ≥ +0.2 (ფაქტორი არ ხსნის)
+(4) კომპონენტებს აჯობებს (leave-one-out ყველა < სრული)
+(5) DSR ≥ 0.6 ledger-ის trial-ების რაოდენობით;  PBO ≤ 0.3
+(6) ≥ 2 ფასის ზოლში ნიშანი იგივე</pre></dd>
+<dt>შემდეგ</dt><dd>survivor → ავტომატური sealed spec (sealed-study skill) → HOLDOUT 2023-26 ერთხელ → forward რეგისტრაცია (6 თვე) → მხოლოდ მაშინ Brain-ის წინადადება</dd>
+<dt>მოლოდინი</dt><dd>ჩვენი ისტორიით: მილიონი შეფასებიდან კარიბჭეს ათეულობით გაივლის, HOLDOUT-ს ერთეულები. ეს ნორმალური და სწორი რაოდენობაა</dd></dl></div>
+</div>
+
+<h2 id="l5">L5 რწმენა და პროგნოზი</h2>
+<div class="grid">
+<div class="node wide"><div class="id">N5.1</div><h4>სიგნალის რწმენის ბარათი</h4><dl>
+<dt>მოდელი</dt><dd><pre class="f">prior:      μ₀ ~ N(m_family + λ·(m_signal_20y − m_family),  v₀)      ოჯახისკენ shrinkage
+update:     Kalman (N3.4-ის q სიგნალზე):  m_t = m_{t−1} + K_t (y_t − m_{t−1})
+conditional: m_t | regime = m_t + γ_regime   (მხოლოდ თუ γ-მ N5.2-ში ქულა მოიგო)
+P(edge > 0) = Φ(m_t / √v_t)
+P(win)      = ემპირიული: P(A > 0 | S, regime) ბეტა-ბინომიალური shrinkage-ით
+E[A] ± 90 % CI;  ცალკე A_idio</pre></dd>
+<dt>გამოსავალი</dt><dd><code>beliefs/as_of=YYYY-MM-DD.parquet</code> ყველა სიგნალზე: m, v, P(edge&gt;0), P(win), კლასი (N3.4), ფაქტორული ექსპოზიცია, ბოლო ცვლილების მიზეზი</dd></dl></div>
+
+<div class="node wide"><div class="id">N5.2</div><h4>პროგნოზისტების ტურნირი: ალგორითმები ცვლის და ირჩევს</h4><dl>
+<dt>მონაწილეები</dt><dd>F1 სტატიკური 20-წლიანი · F2 Kalman · F3 რეჟიმის პირობითი · F4 ფაქტორის პირობითი (RS / dip-momentum) · F5 კონტექსტის მოდელი (LightGBM, N4.2-ის ცვლადებით) · F6 ანსამბლი · ახალი, „challenger“-ები ნებისმიერ დროს</dd>
+<dt>ჩაწერა</dt><dd>ყოველი fire-ის, ყოველი F-ის პროგნოზი (mean, var) იწერება <b>შედეგამდე</b> <code>forecasts.parquet</code>-ში (prequential)</dd>
+<dt>ქულა</dt><dd><pre class="f">log-score = log N(y | mean, var)  ·  CRPS  ·  Brier P(win)
+w_F,t ∝ exp( Σ_{τ≤t} ρ^{t−τ} · logscore_F,τ )        ρ = დავიწყება (0.98-0.999, ტურნირშივე ირჩევა)
+champion/challenger: challenger იღებს წონას, თუ ≥ 300 მომწიფებულ პროგნოზზე Diebold-Mariano p < 0.05</pre></dd>
+<dt>რატომ</dt><dd>„ალგორითმი იცვლება“ ნიშნავს, რომ წონა გადადის იმ მეთოდზე, რომელიც რეალურად უკეთ წინასწარმეტყველებს. DYNAMIC_PROFILE / DECAY-ის მსგავსი მეთოდები, რომლებიც ხმაურს მისდევს, თავად დაკარგავს წონას. ისტორიული backfill (walk-forward replay 2008-დან) ტურნირს პირველივე დღიდან ~15 წლის ქულას აძლევს</dd></dl></div>
+
+<div class="node"><div class="id">N5.3</div><h4>კალიბრაცია</h4><dl>
+<dt>მეთოდი</dt><dd>reliability: P(edge&gt;0) 10 ბინად vs რეალური წილი · Brier + მისი დაშლა · ყოველთვიური isotonic recalibration მხოლოდ მომწიფებულზე</dd>
+<dt>ზღვარი</dt><dd>ECE ≤ 0.03; თუ მეტია → ალერტი და ძველი კალიბრაცია ინარჩუნება</dd></dl></div>
+
+<div class="node"><div class="id">N5.4</div><h4>ერთი fire-ის ახსნა</h4><dl>
+<dt>ფორმა</dt><dd>„E[A] = −1.3: საბაზო +0.1 · RS დაკარგული −0.5 · ret20 −22 % −0.4 · earnings 2 დღეში −0.3 · ფაქტორი −0.2 · ჰგავს წარუმატებლობის ტიპ (ბ)-ს 0.71-ით“</dd>
+<dt>წესი</dt><dd>ახსნაში შედის მხოლოდ N4.5-ის გამვლელი ცვლადები; დანარჩენი = „ხმაური / ახსნა არ არის“</dd></dl></div>
+</div>
+
+<h2 id="l6">L6 მონიტორინგი</h2>
+<div class="grid">
+<div class="node"><div class="id">N6.1</div><h4>Drift / changepoint</h4><dl>
+<dt>მეთოდი</dt><dd>CUSUM მომწიფებულ ნაშთებზე r = y − m_belief: S⁺ = max(0, S⁺ + r − k), ალერტი S⁺ &gt; h (k = 0.5σ, h = 5σ) · ბაიესური online changepoint, ჰაზარდი 1/250</dd>
+<dt>შედეგი</dt><dd>ალერტი + კვლევის რიგი; <b>ავტომატური ცვლილება არა</b></dd></dl></div>
+<div class="node"><div class="id">N6.2</div><h4>ფაქტორების ამინდი</h4><dl>
+<dt>ჩვენება</dt><dd>RS-ფაქტორი, dip↔momentum, size, vol: ბოლო 20 / 60 / 250 დღე, ისტორიული პერცენტილი; რომელი სიგნალია ამ ფაქტორზე დამოკიდებული (β)</dd></dl></div>
+<div class="node"><div class="id">N6.3</div><h4>Forward-ის მცველი</h4><dl>
+<dt>მეთოდი</dt><dd>რეესტრი: seal, წაკითხვის თარიღი, სკრიპტი; თარიღზე ერთხელ გაშვება, შედეგი ledger-ში; ადრე გაშვებას ბლოკავს (date guard)</dd></dl></div>
+<div class="node"><div class="id">N6.4</div><h4>ჯანმრთელობა</h4><dl>
+<dt>შემოწმებები</dt><dd>trust gate-ები · მონაცემის სიახლე · ჯობების ხანგრძლივობა vs მედიანა · RAM (16 GB) · DuckDB lock-ები</dd>
+<dt>თვითგანკურნება</dt><dd>ცნობილი შეცდომები (Massive 502 / timeout → 1H gate FAIL) → heal 30 წთ-ში, მაქსიმუმ 2 ცდა, მერე ალერტი შენთან</dd></dl></div>
+</div>
+
+<h2 id="l7">L7 გამოსავალი</h2>
+<div class="grid">
+<div class="node"><div class="id">N7.1</div><h4>ანალიტიკის გვერდი</h4><dl><dt>ნახე</dt><dd>ქვემოთ „გვერდის ჩანართები“</dd></dl></div>
+<div class="node"><div class="id">N7.2</div><h4>Brain-ის ხიდი</h4><dl>
+<dt>წესი</dt><dd>მხოლოდ წინადადება loopclose-ში მტკიცებულების პაკეტით (spec, ledger id, validate fold-ები, HOLDOUT, forward); Brain-ში ჩართვა მხოლოდ შენი ✅-ით</dd></dl></div>
+<div class="node wide"><div class="id">N7.3</div><h4>რეპორტები</h4><dl>
+<dt>დღიური 08:00</dt><dd>რა შეიცვალა: რწმენის 5 ყველაზე დიდი ცვლილება და მიზეზი · ფაქტორების ამინდი · ალერტები · ახალი survivor-ები · ჯანმრთელობა</dd>
+<dt>კვირეული</dt><dd>ტურნირის ცხრილი · კალიბრაცია · აღმოჩენის ძრავის ბიუჯეტი და შედეგები · forward-ების სტატუსი</dd>
+<dt>მოთხოვნით</dt><dd>თარიღების შედარება · ნებისმიერი კომბინაციის სრული ანგარიში (N2.3)</dd></dl></div>
+</div>
+
+<h2 id="orch">ორკესტრატორი</h2>
+<p>ერთი დეკლარაციული DAG, <code>update_all.sh</code>-ის მემკვიდრე: თითო კვანძს აქვს დამოკიდებულებები, რესურსის კლასი, lock-ები, retry, კარიბჭე. ის ზრუნავს წესზე „ერთდროულად ერთი მძიმე ჯობი“ (16 GB RAM).</p>
+<pre class="f">analytics/
+  nodes.yaml          # id, deps, cmd, resource: light|heavy|io, locks: [duckdb_1h, lake_outcomes], gate: true|false, retry
+  orchestrator.py     # topological run · heavy semaphore = 1 · light pool = 4 · runs.jsonl · skip-downstream on gate FAIL
+  lake/ beliefs/ ledger/ forecasts/   # საცავები (ქვემოთ)
+  api.py              # /api/analytics/*  (კონსოლი, ბარათები, diff, ledger)</pre>
+<div class="tbl"><table>
+<tr><th>დრო (თბილისი)</th><th>ეტაპი</th><th>კვანძები</th><th>კლასი</th></tr>
+<tr><td class="mono">03:00-07:00</td><td>მონაცემი (არსებული ღამის განახლება)</td><td>N0.1, N0.2, N0.4</td><td>heavy</td></tr>
+<tr><td class="mono">07:00</td><td>კონტრაქტი</td><td>N0.6</td><td>light · კარიბჭე</td></tr>
+<tr><td class="mono">07:10</td><td>მარკები + ატომები (დელტა 14 დღე)</td><td>N0.3, N2.2</td><td>heavy ~25 წთ</td></tr>
+<tr><td class="mono">07:40</td><td>შედეგები + მომწიფება + ფაქტორები</td><td>N1.1-N1.3, N0.5</td><td>heavy ~15 წთ</td></tr>
+<tr><td class="mono">08:00</td><td>ტურნირის ქულები, რწმენა, კალიბრაცია</td><td>N5.2, N5.1, N5.3</td><td>light</td></tr>
+<tr><td class="mono">08:15</td><td>მონიტორები, რეპორტი</td><td>N6.*, N7.3</td><td>light</td></tr>
+<tr><td class="mono">11:00 / 17:30 / 18:15</td><td>Brain (არსებული, უცვლელი)</td><td>—</td><td>Brain-ის სლოტი, ანალიტიკა არ ერევა</td></tr>
+<tr><td class="mono">20:00-02:30</td><td>აღმოჩენის ძრავა batch-ებად</td><td>N4.1-N4.5</td><td>heavy, ბიუჯეტით</td></tr>
+<tr><td class="mono">შაბათ-კვირა</td><td>სრული გადათვლა, walk-forward replay, PBO</td><td>N1.1 სრული, N5.2 backfill, N3.2</td><td>heavy</td></tr>
+</table></div>
+
+<h2 id="agents">აგენტები (Claude)</h2>
+<p>კვანძები რიცხვებს ითვლიან, აგენტები კითხულობენ, ამოწმებენ, ხსნიან და გადაწყვეტილებას ამზადებენ. აგენტი რიცხვს თავად არ იგონებს: ყოველი მტკიცება უნდა მიუთითებდეს ledger-ის id-ზე ან ფაილზე.</p>
+<pre class="mermaid">
+flowchart LR
+  CA[A1 მთავარი ანალიტიკოსი<br/>analytics-routine] --> DS[A2 მონაცემთა მეურვე<br/>data-contract-check · data-heal]
+  CA --> QA[A3 მოთხოვნების ანალიტიკოსი<br/>combo-query]
+  CA --> DL[A4 აღმოჩენის ლიდერი<br/>discovery-batch]
+  DL --> SK[A5 სკეპტიკოსი<br/>candidate-audit]
+  SK --> RG[A6 რეგისტრატორი<br/>sealed-study]
+  CA --> RF[A7 ტურნირის მსაჯი<br/>forecaster-tournament]
+  CA --> EX[A8 ახსნელი<br/>why-explainer · date-diff]
+  RG --> BL[A9 Brain-ის კავშირი<br/>brain-proposal]
+  RF --> EX
+</pre>
+<div class="tbl"><table>
+<tr><th>აგენტი</th><th>როდის</th><th>რას აკეთებს</th><th>skill</th><th>უფლებები</th></tr>
+<tr><td>A1 მთავარი ანალიტიკოსი</td><td>ყოველდღე 08:20</td><td>კითხულობს ღამის შედეგებს, აწყობს დღის რეპორტს ქართულად, წყვეტს, რომელი ალერტი მიდის შენთან, აძლევს დავალებებს</td><td><code>analytics-routine</code></td><td>კითხვა ყველგან; წერა მხოლოდ reports/</td></tr>
+<tr><td>A2 მონაცემთა მეურვე</td><td>N0.6 FAIL ან N6.4 ალერტი</td><td>დიაგნოზი, heal (როგორც დღეს 1H/4H), ახალი row-ის რეესტრში შეყვანა truncation test-ით</td><td><code>data-contract-check</code>, <code>data-heal</code></td><td>ცნობილი heal სკრიპტები; DB read-only, გარდა საკუთარი store-ების</td></tr>
+<tr><td>A3 მოთხოვნების ანალიტიკოსი</td><td>შენი კითხვა („შეამოწმე X+Y“)</td><td>ტექსტს ატომებად აქცევს, N2.3-ს უშვებს, სტანდარტულ ანგარიშს აბრუნებს, ledger-ში ახლო მსგავსებს ეძებს</td><td><code>combo-query</code></td><td>N2.3 API</td></tr>
+<tr><td>A4 აღმოჩენის ლიდერი</td><td>საღამოს</td><td>ირჩევს ბიუჯეტს და miner-ებს, უშვებს fold-ებს, ალაგებს კანდიდატებს</td><td><code>discovery-batch</code></td><td>N4 API; trial ledger-ში წერა</td></tr>
+<tr><td>A5 სკეპტიკოსი</td><td>ყოველ კანდიდატზე</td><td>ცდილობს კანდიდატის „მოკვლას“: lookahead, დუბლიკატი, ერთი ტიკერი ან დღე, ფაქტორი, კომპონენტი, ფასის ზოლი, magnitude audit</td><td><code>candidate-audit</code> + <code>quant-study</code>, <code>backtest-expert</code></td><td>კითხვა</td></tr>
+<tr><td>A6 რეგისტრატორი</td><td>survivor-ზე</td><td>sealed spec, seal, commit, HOLDOUT ერთხელ, forward რეგისტრაცია, თარიღის შეხსენება</td><td><code>sealed-study</code></td><td>research_out/, git commit</td></tr>
+<tr><td>A7 ტურნირის მსაჯი</td><td>ყოველდღე</td><td>მომწიფებული პროგნოზების ქულები, წონები, challenger-ის დაწინაურება ან ჩამოქვეითება, კალიბრაცია</td><td><code>forecaster-tournament</code></td><td>forecasts/, beliefs/</td></tr>
+<tr><td>A8 ახსნელი</td><td>მოთხოვნით + დღის რეპორტში</td><td>„რატომ“ ერთ fire-ზე, წარუმატებლობის ტიპები მაგალითებით, ორი თარიღის შედარება</td><td><code>why-explainer</code>, <code>date-diff</code></td><td>კითხვა</td></tr>
+<tr><td>A9 Brain-ის კავშირი</td><td>forward PASS-ის შემდეგ</td><td>მტკიცებულების პაკეტი → loopclose წინადადება; ✅-ის გარეშე არაფერს ცვლის</td><td><code>brain-proposal</code></td><td>proposals.json</td></tr>
+</table></div>
+
+<h2 id="skills">Skill-ები: რა შეიცავს თითოეული</h2>
+<p>ყოველი skill = <code>SKILL.md</code> (როდის, ნაბიჯები, აკრძალვები) + <code>scripts/</code> (გამოთვლა, რომ აგენტმა რიცხვები არ „წეროს“) + <code>references/</code> (ფორმულები, ბარიერები). ახალი skill-ები კეთდება <code>skill-creator</code>-ით, ტესტ-ქეისებით.</p>
+<div class="tbl"><table>
+<tr><th>skill</th><th>სტატუსი</th><th>ტრიგერი</th><th>ნაბიჯები (მოკლედ)</th><th>აკრძალვები</th></tr>
+<tr><td class="mono">analytics-routine</td><td><span class="pill w">ახალი</span></td><td>08:20 ყოველდღე</td><td>runs.jsonl → კარიბჭეები → რწმენის Δ top-5 → ფაქტორები → ალერტები → რეპორტი</td><td>რიცხვი მხოლოდ ფაილიდან; Brain-ს არ ეხება</td></tr>
+<tr><td class="mono">data-contract-check</td><td><span class="pill">არსებული</span></td><td>ყოველი ახალი შესავალი</td><td>7 შემოწმება (N0.6)</td><td>FAIL = stop</td></tr>
+<tr><td class="mono">data-heal</td><td><span class="pill w">ახალი</span></td><td>trust gate FAIL</td><td>ცნობილი შეცდომის სიგნატურა → შესაბამისი heal → gate ხელახლა → დამოკიდებულები</td><td>მაქს. 2 ცდა; ერთი მძიმე ჯობი</td></tr>
+<tr><td class="mono">combo-query</td><td><span class="pill w">ახალი</span></td><td>შენი კომბინაციის კითხვა</td><td>ტექსტი → ატომები (რეესტრიდან) → N2.3 → სტანდარტული ანგარიში + კომპონენტები + წლები</td><td>„აღწერითი“ ლეიბლი, ledger-ში ჩაწერა</td></tr>
+<tr><td class="mono">discovery-batch</td><td><span class="pill w">ახალი</span></td><td>საღამოს</td><td>ბიუჯეტი → fold-ები → miner A/B/C/D → კანდიდატები → A5</td><td>VALIDATE ფანჯარაში ძიება აკრძალულია</td></tr>
+<tr><td class="mono">candidate-audit</td><td><span class="pill w">ახალი</span></td><td>ყოველ კანდიდატზე</td><td>truncation lookahead, top-20 ტიკერის მოხსნა, 1/99 trim, +50 bp ხარჯი, A_idio, leave-one-out, ფასის ზოლები</td><td>ერთი FAIL = მოკვლა</td></tr>
+<tr><td class="mono">sealed-study</td><td><span class="pill">არსებული</span></td><td>survivor</td><td>5-ხაზიანი გეგმა → spec → seal → test → RESULT → ledger</td><td>ერთი წაკითხვა</td></tr>
+<tr><td class="mono">forecaster-tournament</td><td><span class="pill w">ახალი</span></td><td>ყოველდღე</td><td>მომწიფება → log-score / CRPS / Brier → წონები ρ-ით → DM ტესტი challenger-ზე → კალიბრაცია</td><td>პროგნოზი მხოლოდ შედეგამდე ჩაწერილი</td></tr>
+<tr><td class="mono">why-explainer</td><td><span class="pill w">ახალი</span></td><td>fire / სიგნალი</td><td>SHAP (მხოლოდ გამვლელი ცვლადები) → წარუმატებლობის ტიპი → 3 ჩარტი</td><td>არ ამატებს მიზეზს, რომელიც N4.5-ს არ გაუვლია</td></tr>
+<tr><td class="mono">date-diff</td><td><span class="pill w">ახალი</span></td><td>ორი თარიღი</td><td>beliefs as_of A vs B → Δ → რომელი შედეგები მომწიფდა შუაში → ფაქტორის როლი → ტურნირის წონების Δ</td><td>მხოლოდ სნეპშოტებიდან</td></tr>
+<tr><td class="mono">brain-proposal</td><td><span class="pill w">ახალი</span></td><td>forward PASS</td><td>პაკეტი → loopclose წინადადება → ✅-ს ელოდება</td><td>Brain-ის კოდს არ ცვლის</td></tr>
+<tr><td class="mono">quant-study · backtest-expert · dataviz</td><td><span class="pill">არსებული</span></td><td>A5, A8</td><td>კონტროლები, robustness, გრაფიკები</td><td>—</td></tr>
+</table></div>
+
+<h2 id="store">ცხრილები და ზომები</h2>
+<div class="tbl"><table>
+<tr><th>საცავი</th><th>სვეტები</th><th>ზომა</th><th>განახლება</th></tr>
+<tr><td class="mono">lake/bars_1d</td><td>ticker, sym, d, OHLCV, atr14, avg_vol20, liquid, series_id</td><td class="k">~33M row, 1.5 GB</td><td>დელტა</td></tr>
+<tr><td class="mono">lake/marks/X_YYYY + keys</td><td>CSR rows × 2,098</td><td class="k">~2 GB (2021-26) + 20 წ engine ~3 GB</td><td>14-დღიანი დელტა</td></tr>
+<tr><td class="mono">lake/atoms/*.roar</td><td>bitset ატომზე</td><td class="k">~15k × ≤ 14M ბიტი, 3-6 GB</td><td>დელტა</td></tr>
+<tr><td class="mono">lake/outcomes</td><td>R_h1..h20, Book60, MFE, MAE, A_*, A_idio_*, matured_on_*</td><td class="k">~14M × 20, 1.2 GB</td><td>ახლად მომწიფებული</td></tr>
+<tr><td class="mono">lake/factors</td><td>d, ~25 ფაქტორი</td><td class="k">~6k row</td><td>დღიური</td></tr>
+<tr><td class="mono">ledger/trials</td><td>id, atoms, fold, n, days, mean, se, I*, who, when</td><td class="k">~10⁶-10⁷ row წელიწადში, ~1 GB</td><td>ყოველ შეფასებაზე</td></tr>
+<tr><td class="mono">ledger/candidates</td><td>id, validate fold-ები, audit, status</td><td class="k">მცირე</td><td>ღამე</td></tr>
+<tr><td class="mono">forecasts</td><td>F, signal, ticker, d, mean, var, p_win, created_at</td><td class="k">~6 × 400 fire/დღე</td><td>ყოველდღე</td></tr>
+<tr><td class="mono">beliefs/as_of=*</td><td>signal, m, v, P(edge&gt;0), P(win), class, β, reason</td><td class="k">~3k signal × დღე</td><td>ყოველდღე (სნეპშოტი)</td></tr>
+</table></div>
+<p class="why">დისკი: ~15-20 GB, QUANT_RESEARCH SSD-ზე. RAM: ყველაზე მძიმე ნაბიჯი (ატომების დელტა ან სრული outcomes) ≤ 6 GB, ერთ-ერთზე.</p>
+
+<h2 id="ui">გვერდის ჩანართები</h2>
+<div class="tbl"><table>
+<tr><th>ჩანართი</th><th>რა ჩანს</th><th>კვანძები</th></tr>
+<tr><td>🏠 მთავარი</td><td>რა შეიცვალა გუშინ / წინა კვირაში · 5 დიდი რწმენის Δ მიზეზით · ფაქტორების ამინდი · ალერტები · ჯანმრთელობა</td><td>N5.1, N6.*, N7.3</td></tr>
+<tr><td>🧪 კონსოლი</td><td>ნებისმიერი კომბინაციის აწყობა და სრული ანგარიში; ისტორია და ledger-ის მსგავსები</td><td>N2.3, N3.*</td></tr>
+<tr><td>🌦 სიგნალების ამინდი</td><td>ყველა სიგნალი: P(edge&gt;0), E[A] ± CI, კლასი, ფაქტორის β, Kalman მრუდი, წლები</td><td>N5.1, N3.4</td></tr>
+<tr><td>🔍 რატომ</td><td>სიგნალის არჩევა → რომელი კონტექსტი ეხმარება ან ავნებს (გამეორებული), წარუმატებლობის ტიპები მაგალითებით, ერთი fire-ის ახსნა</td><td>N4.4, N5.4</td></tr>
+<tr><td>⛏ აღმოჩენები</td><td>ბიუჯეტი, fold-ები, კანდიდატები, მოკლული და მიზეზი, survivor-ები, sealed / forward სტატუსი</td><td>N4.*, N3.2</td></tr>
+<tr><td>⚔️ ტურნირი</td><td>პროგნოზისტების ცხრილი, წონები დროში, კალიბრაციის დიაგრამა, challenger-ები</td><td>N5.2, N5.3</td></tr>
+<tr><td>📅 თარიღების შედარება</td><td>ორი თარიღი: რწმენები, ფაქტორები, წონები და რა შეიცვალა მათ შორის</td><td>beliefs as_of</td></tr>
+<tr><td>🕸 რუკა</td><td>კვანძები და აგენტები ცოცხლად: სტატუსი, ბოლო გაშვება, ხანგრძლივობა, კარიბჭე</td><td>orchestrator runs</td></tr>
+</table></div>
+
+<h2 id="phases">ეტაპები და მიღების კრიტერიუმები</h2>
+<div class="tbl"><table>
+<tr><th>ეტაპი</th><th>შინაარსი</th><th>მიღების კრიტერიუმი</th><th>ხანგრძლივობა</th></tr>
+<tr><td>1 საფუძველი</td><td>N0.1, N0.3 (გასაღებით, 20 წ engine + 2021-26 ყველა), N0.6, N1.1-N1.2, ორკესტრატორი</td><td>outcomes = Book21 A2 ±0.001 · marks parity RS_ROWS-თან · კარიბჭე FAIL-ზე ჩერდება</td><td>~1 კვირა</td></tr>
+<tr><td>2 კონსოლი</td><td>N2.1-N2.3, N3.1-N3.3, ledger, 🧪 ჩანართი, <code>combo-query</code></td><td>WICK_SEQ3 და RS_OTHER ხელახლა ითვლება კონსოლით, იგივე რიცხვებით, &lt; 30 წმ</td><td>~1 კვირა</td></tr>
+<tr><td>3 რწმენა და ფაქტორები</td><td>N0.5, N1.3, N3.4, N5.1, N5.3, 🌦 + 📅</td><td>backfill 2008→ · კალიბრაცია ECE ≤ 0.03 · date-diff ორ ისტორიულ თარიღზე</td><td>~1 კვირა</td></tr>
+<tr><td>4 ტურნირი</td><td>N5.2, F1-F6, walk-forward replay</td><td>15-წლიანი prequential ქულები; ცოცხალი ჩაწერა იწყება</td><td>~1 კვირა + ცოცხალი</td></tr>
+<tr><td>5 აღმოჩენა</td><td>N4.1-N4.5, A4-A6, ⛏ ჩანართი</td><td>ცნობილ NULL-ებს (Combo Lab, SEQ) ვერ „აღმოაჩენს“ (უარყოფითი კონტროლი) · ცნობილ survivor-ს (E1, Coil-Floor) იპოვის (დადებითი კონტროლი)</td><td>~2 კვირა</td></tr>
+<tr><td>6 რატომ + აგენტები</td><td>N4.4, N5.4, A1-A9, ყველა ახალი skill</td><td>skill-ების ტესტ-ქეისები გადის; დღის რეპორტი 2 კვირა უშეცდომოდ</td><td>~1-2 კვირა</td></tr>
+</table></div>
+
+<h2 id="risks">რისკები და როგორ ვიცავთ</h2>
+<div class="tbl"><table>
+<tr><th>რისკი</th><th>დაცვა</th></tr>
+<tr><td>მილიონობით შემოწმება → ცრუ აღმოჩენები</td><td>trial ledger + DSR/PBO + 7 validate fold + HOLDOUT ერთხელ + forward; უარყოფითი კონტროლი ეტაპ 5-ში</td></tr>
+<tr><td>ბაზარი იცვლება და ძველი ცოდნა ძველდება</td><td>ტურნირი prequential-ად, დავიწყების ρ; N6.1 ალერტები; forward ყოველ survivor-ზე</td></tr>
+<tr><td>ფაქტორის პერიოდი სიგნალად ჩაითვლება</td><td>A_idio ყველგან; N4.5 პირობა (3)</td></tr>
+<tr><td>hist ≠ prod მარკები</td><td>რეესტრში parity; „ორი ეპოქა“ მარკი 20 წელზე არ ფასდება ერთად</td></tr>
+<tr><td>16 GB RAM / DuckDB lock-ები</td><td>heavy semaphore = 1, lock-ები nodes.yaml-ში, Brain-ის სლოტები დაცულია</td></tr>
+<tr><td>pump / scam აქციები ალამაზებს ან ამახინჯებს საშუალოს; delist-ი მალავს ზარალს</td><td>N0.7: J0-J3 tier-ები, 3 ჭრილი ყველა ანალიზში, კუდის წილი, delisting return-ის მგრძნობელობა, N4.5 პირობა (7)</td></tr>
+<tr><td>აგენტი „იგონებს“ ახსნას</td><td>ყოველი მტკიცება → ledger id / ფაილი; why-explainer მხოლოდ გამვლელ ცვლადებს იყენებს</td></tr>
+</table></div>
+</main>
+</div>

@@ -1,0 +1,44 @@
+# Analytics Center DAG — phase 1 (foundation). One entry per node.
+#   cmd       python module run as `python -m <cmd> [args]` from backend/
+#   deps      nodes that must have succeeded in THIS run (or be skipped by --only)
+#   resource  heavy | light   (heavy nodes run one at a time: 16 GB machine, feedback-one-heavy-job)
+#   gate      true → a non-zero exit stops every downstream node (they keep the previous snapshot)
+#   nightly   args for the nightly run (empty = full build)
+nodes:
+  - id: n01_bars
+    title: "N0.1 lake daily bars"
+    cmd: analytics.n01_bars
+    deps: []
+    resource: heavy
+  - id: n06_bars
+    title: "N0.6 contract · bars"
+    cmd: analytics.n06_contract
+    args: [bars]
+    deps: [n01_bars]
+    resource: light
+    gate: true
+  - id: n03_marks
+    title: "N0.3 keyed Superchart marks"
+    cmd: analytics.n03_marks_cli
+    nightly: [--nightly]
+    deps: [n06_bars]
+    resource: heavy
+  - id: n06_marks
+    title: "N0.6 contract · marks"
+    cmd: analytics.n06_contract
+    args: [marks]
+    deps: [n03_marks]
+    resource: light
+    gate: true
+  - id: n11_outcomes
+    title: "N1.1 outcome engine + N1.2 maturity"
+    cmd: analytics.n11_outcomes
+    deps: [n06_bars]
+    resource: heavy
+  - id: n06_outcomes
+    title: "N0.6 contract · outcomes"
+    cmd: analytics.n06_contract
+    args: [outcomes]
+    deps: [n11_outcomes]
+    resource: light
+    gate: true
