@@ -52,3 +52,31 @@ def equal_shares(equity: float, price: float, mult: float = 1.0, adv_dollars: fl
     if adv_dollars:
         val = min(val, ADV_CAP * float(adv_dollars))
     return int(val / price)
+
+
+# 🌡 vol-target slot limit — SHADOW / report-only (user 2026-11-05 "ki, 3 gaakete — chrdilshi da forward testi daluqe").
+# REGIME_EXPO_V1 (5f23e076021c7a71): slots = round(10 x clip(16 % / SPY 20-day realised vol, 0.3, 1)) was BETTER on the
+# 2004-21 Edge account (Sharpe 44/50 both windows, maxDD −68→−43 / −50→−31) but worse on 2022-26 (14/50). Shown, never
+# applied: SLOTS stays 10 until VOLTGT_FWD_V1 is read (2028-02-07) and the user decides.
+VT_TARGET, VT_FLOOR = 0.16, 0.3
+
+
+def vol_target_shadow() -> dict:
+    """{as_of, rv20, slots, applied: False} from SPY closes in the 1d DB (read-only)."""
+    try:
+        import duckdb, numpy as np
+        from studio.db import tf_db_path
+        con = duckdb.connect(tf_db_path("1d"), read_only=True)
+        rows = con.execute("SELECT CAST(date AS VARCHAR)[:10] d, any_value(close) c FROM bars WHERE ticker='SPY' "
+                           "GROUP BY 1 ORDER BY 1 DESC LIMIT 21").fetchall()
+        con.close()
+        c = np.array([r[1] for r in rows[::-1]], float)
+        if len(c) < 21:
+            return {"error": "fewer than 21 SPY closes"}
+        rv = float(np.std(np.diff(np.log(c)), ddof=1) * np.sqrt(252))
+        slots = int(round(SLOTS * min(max(VT_TARGET / max(rv, 1e-9), VT_FLOOR), 1.0)))
+        return {"as_of": rows[0][0], "rv20": round(rv, 4), "slots": slots, "slots_live": SLOTS, "applied": False,
+                "study": "REGIME_EXPO_V1 5f23e076021c7a71", "forward": "VOLTGT_FWD_V1, read 2028-02-07"}
+    except Exception as e:
+        return {"error": str(e)[:200]}
+

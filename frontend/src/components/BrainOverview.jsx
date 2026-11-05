@@ -764,6 +764,12 @@ function SystemDetail({ ov, dv, onRebuild, rebuilding }) {
         <span className="flex-1" />
         <button onClick={onRebuild} disabled={rebuilding} className="bg-slate-800/80 hover:bg-slate-700 rounded px-2 py-0.5 text-[11px] text-slate-200">{rebuilding ? '…' : '↻ განახლება'}</button>
       </div>
+      {ov?.vol_target && !ov.vol_target.error && (
+        <div className="mt-1 text-[11px] text-slate-300" title={`${ov.vol_target.study} · forward ${ov.vol_target.forward}`}>
+          🌡 vol-target (ჩრდილი — ვაჭრობას არ ცვლის): SPY 20-დღიანი ვოლატილობა {(ov.vol_target.rv20 * 100).toFixed(1)} % → <b className={ov.vol_target.slots < ov.vol_target.slots_live ? 'text-amber-300' : 'text-emerald-300'}>{ov.vol_target.slots} სლოტი</b>
+          <span className="text-slate-500"> (Brain იყენებს {ov.vol_target.slots_live}-ს · {ov.vol_target.as_of})</span>
+        </div>
+      )}
       <div className="mt-1.5 grid md:grid-cols-2 gap-x-4">
         {(ov?.health || []).map(h => (
           <div key={h.check} className="text-[11px] text-slate-300"><span>{h.status === 'OK' ? '✅' : h.status === 'WARN' ? '⚠️' : '⛔'} {h.check}</span><span className="text-slate-500"> — {h.detail}</span></div>
