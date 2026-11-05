@@ -307,9 +307,11 @@ def _evidence(st):
 def _wk_evidence(st):
     # 🗓 WEEKLY_CTX_V1 B (2026-10-24, sealed aef89346, k=3): a fire whose PREVIOUS week had ⚖️W ≥ 5 beat the rest by
     # +0.51 pp [+0.16, +0.84] in VERIFY 2024-26 (every year; MINE +0.65), still +0.3..+0.7 inside the daily ⚖️ buckets.
-    # Booster only, ×1.1 like 🕐 1H-DR (boosters lift modestly; MAX_MULT caps the stack).
+    # REPORT-ONLY since 2026-11-05 (user "ki, orive rogorc gvirchev ise gaakete"): GATE_STACK_V1 leave-one-out on the Brain's
+    # candidates 2021-26 — it touches 49 % of fires and adds +0.002 pp [−0.006, +0.010]; removing it changes nothing measurable,
+    # so it no longer sizes (simpler stack). The note stays.
     if st["evw_prev"] >= 5:
-        return False, 1.1, f"previous week ⚖️W {st['evw_prev']}/8 — many layers agreed last week (+0.51 pp, WEEKLY_CTX_V1)"
+        return False, 1.0, f"previous week ⚖️W {st['evw_prev']}/8 — many layers agreed last week (report only: GATE_STACK_V1 ≈ 0)"
     return False, 1.0, f"previous week ⚖️W {st['evw_prev']}/8"
 
 
@@ -368,7 +370,7 @@ GATE_MODE = {
     "gate_pinned":            ("veto",   "post-hoc (PINNED_NOTE_V1), user-chosen; forward check PINNED_FWD_V1 ≥ 2027-10-01"),
     "gate_h1dr":              ("size",   "×1.1 booster; 52/63 setups on the 2021-26 frame"),
     "gate_sector_lag":        ("size",   "×1.15 booster (leader in a lagging sector); 2021-26 per-edge DSR; exempt D+L1"),
-    "gate_wk_evidence":       ("size",   "×1.1 booster; WEEKLY_CTX_V1 VERIFY 2024-26 (MINE +0.65)"),
+    "gate_wk_evidence":       ("report", "was ×1.1; GATE_STACK_V1 2021-26 touches 49 % of fires for +0.002 pp → report only (user ✅ 2026-11-05)"),
     "gate_wk_repeat":         ("size",   "×0.8 haircut; WEEKLY_CTX_V1 VERIFY 2024-26"),
     "gate_rs_dr_default":     ("size",   "×0.5 when neither RS-intact nor 1H-DR, 12 setups in 6 families (user ✅ 2026-11-04); 2004-21 +0.53 seen, forward read 2027-08-15"),
     "gate_s2d_rally":         ("size",   "×0.5 when 2/3 EMA pairs bearish and ret20 top quintile (user ✅ 2026-11-05); L4 discovery → VETO_HOLDOUT_V1 2023-26 −1.83 pp, 22/22 yrs 2004-25; forward read 2027-08-02"),
