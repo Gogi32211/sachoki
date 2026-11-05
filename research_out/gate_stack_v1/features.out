@@ -1,0 +1,5 @@
+[   23s] bar state 32715672
+[  123s] frame 5393 2026-11-04 fires A 739069
+[  159s] part A fires 678972 unmatched 60097 edge known 629652
+[  159s] part B unique fires 2312974
+[  197s] part B fires 2312974 DONE
