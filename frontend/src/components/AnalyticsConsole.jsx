@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import AnalyticsCanvas from './AnalyticsCanvas'
+import MotionLab from './MotionLab'
 import { api } from '../api'
 
 // 🔬 Analytics Center — 🧪 console (phase 2, docs/analytics_brain_architecture.html N2.3).
@@ -788,21 +789,14 @@ function Persist({ P }) {
   )
 }
 function Motion() {
-  const [d, setD] = useState(null); const [sub, setSub] = useState('persist')
+  // 🌊 explainer layout (MotionLab, user 2026-11-05): question cards on top, the original research views live under "დეტალები"
+  const [d, setD] = useState(null)
   useEffect(() => { api.analyticsMotion().then(setD).catch(() => {}) }, [])
   if (!d) return <div className="text-[12px] text-slate-500">იტვირთება…</div>
-  const SUB = [['persist', '2 გაგრძელება / დაბრუნება'], ['anatomy', '1 ანატომია'], ['life', '3 მოძრაობის სიცოცხლე'], ['regime', '4 რეჟიმის გადასვლები'], ['stops', '5 🛑 სტოპები']]
-  return (
-    <div>
-      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">🌊 მოძრაობის ლაბორატორია: არა „რომელი სიგნალი“, არამედ <b>როგორ მოძრაობს ფასი</b>: რა უძღვის დიდ მოძრაობას, გრძელდება თუ ბრუნდება, რამდენ ხანს ცოცხლობს ტრენდი, როგორ იცვლება ბაზრის მდგომარეობა. ყველაფერი 2004-22-ზე მოწმდება (7 fold), 2023-26 ცალკე ჩანს. შედეგი = კანონი (აღწერა), წესი ხდება მხოლოდ დალუქული + forward ტესტის შემდეგ.</p>
-      <div className="flex gap-1 mb-3 border-b border-slate-800">{SUB.map(([k, l]) => <button key={k} onClick={() => setSub(k)} className={`px-3 py-1 text-[12px] -mb-px border-b-2 ${sub === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400'}`}>{l}{(k === 'persist' ? d.persist?.rows?.length : d[k]) ? '' : ' ⏳'}</button>)}</div>
-      {sub === 'persist' && <Persist P={d.persist} />}
-      {sub === 'anatomy' && (d.anatomy ? <Anatomy A={d.anatomy} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
-      {sub === 'life' && (d.life ? <Life Lf={d.life} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
-      {sub === 'regime' && (d.regime ? <Regime R={d.regime} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
-      {sub === 'stops' && (d.stops ? <Stops T={d.stops} /> : <div className="text-[12px] text-slate-500">ჯერ არ გაშვებულა.</div>)}
-    </div>
-  )
+  const wait = <div className="text-[12px] text-slate-500">ჯერ არ აწყობილა.</div>
+  return <MotionLab d={d} details={{
+    persist: <Persist P={d.persist} />, anatomy: d.anatomy ? <Anatomy A={d.anatomy} /> : wait, life: d.life ? <Life Lf={d.life} /> : wait,
+    regime: d.regime ? <Regime R={d.regime} /> : wait, stops: d.stops ? <Stops T={d.stops} /> : wait }} />
 }
 const STOPV = ['BOOK', 'F5', 'F8', 'F10', 'F20', 'F25', 'NONE', 'ATR2', 'ATR3', 'BE1', 'CH3']
 const STOPL = { BOOK: 'Book −15 % + ATR×12', F5: '−5 %', F8: '−8 %', F10: '−10 %', F20: '−20 %', F25: '−25 %', NONE: 'სტოპის გარეშე', ATR2: '2×ATR', ATR3: '3×ATR', BE1: 'break-even +1ATR', CH3: 'chandelier 3ATR' }
