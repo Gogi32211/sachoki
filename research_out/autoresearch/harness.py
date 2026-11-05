@@ -81,7 +81,7 @@ STITCHED = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.
 B = duckdb.sql(f"""select sym, ticker, d, open, high, low, close, volume, atr_14, rsi_14, avg_vol_20d
                    from '{{STITCHED}}' where d <= '{{a.until}}' and d >= '2003-09-01' order by ticker, d""").df()
 # … compute per ticker with groupby(...).shift(+k) / rolling(..) only (no negative shifts, no centred windows,
-#   no full-sample statistics — use expanding() or a fixed constant) …
+#   no full-sample statistics — use expanding() or a fixed constant; rank ties broken by sym: order by x, sym) …
 E = B.loc[[], ["sym", "d"]].assign(arm="H1_name")
 E[["sym", "d", "arm"]].drop_duplicates().to_parquet(a.out, index=False)
 print("events", len(E))

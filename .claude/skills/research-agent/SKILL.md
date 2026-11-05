@@ -40,7 +40,7 @@ Repository: `/Users/sachoki/Desktop/sachoki-desktop`. Python: `backend/.venv/bin
    - `status: "queued"`
    - `created`
 3. **Critic pass** (on the chosen card, before writing code). Reject with `status: "rejected_by_critic"` and a `critic` note if any of these hold:
-   - It repeats a closed family. Check MEMORY.md ⛔ groups, `research_out/LEDGER.md` names, `research_out/*/SPEC.md`, and earlier queue items.
+   - It repeats a closed family. Check MEMORY.md ⛔ groups, `research_out/LEDGER.md` names, earlier queue items, and **grep the code**: `grep -il <keywords> research_out/*/SPEC.md research_out/*/*.py`. I003 insiders and I004 profitability looked new in memory but were already sealed as INSIDER_HIST_V1 / QUALITY_POOL_V1.
    - It is a knob-variant of an earlier autonomous arm: a different decile, lag or threshold of the same mechanism. **No tuning across studies.**
    - It cannot be computed causally, or the data's publication lag is unknown.
    - It needs a data source that does not cover 2004-21 (options and Massive 1m from 2022 cover only the vault years).
@@ -54,7 +54,7 @@ Repository: `/Users/sachoki/Desktop/sachoki-desktop`. Python: `backend/.venv/bin
    - Events are `(sym, d, arm)` on the **close of d**. Entry is the next open, and Book21 does that.
    - Read raw data only: OHLCV, marks, SEC, earnings dates, short interest. Never read outcome tables (`outcomes.parquet`, `n11_*`, any RESULT, `book2`, lake atoms `P:`).
    - Backward windows only: `rows between N preceding and current row`, `shift(+k)`, `expanding()`.
-   - Cross-sectional ranks within the **same day** only.
+   - Cross-sectional ranks within the **same day** only, with ties broken deterministically (`order by value, sym`). An arbitrary tie order fails the causality re-run (AR_002).
    - No full-sample z-scores or quantiles.
    - External data joins on the date it became **public**: filing date, release time, plus one session if released after the close.
    - Use the Book21 eligibility for cross-sections: close ≥ 8 and close × avg_vol_20d ≥ 3 M.
