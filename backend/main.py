@@ -4661,6 +4661,51 @@ def api_analytics_ledger(limit: int = 50):
         return {"trials": []}
 
 
+@app.get("/api/analytics/beliefs")
+def api_analytics_beliefs(as_of: str = "", family: str = "", q: str = "", sort: str = "p_next6_cal", limit: int = 300):
+    """🌦 Belief cards (N5.1): every signal's filtered level, P(next 6 months > 0) calibrated, class, drift — as of a month-end."""
+    try:
+        from analytics.beliefs import table
+        return table(as_of or None, family or None, q, sort, limit)
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
+@app.get("/api/analytics/belief")
+def api_analytics_belief(signal: str):
+    """🌦 One signal's belief history (every month-end snapshot since 2008) with the realised next 6 months."""
+    try:
+        from analytics.beliefs import history
+        return history(signal)
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
+@app.get("/api/analytics/datediff")
+def api_analytics_datediff(a: str, b: str, top: int = 25):
+    """📅 What the center believed on date a vs date b, the biggest moves and why (settled fire days, factor share, class)."""
+    try:
+        from analytics.beliefs import diff
+        return diff(a, b, top)
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
+@app.get("/api/analytics/factors")
+def api_analytics_factors(kind: str = "book60", window: int = 60):
+    """🧭 Daily factor returns (N0.5): RS, momentum, reversal, drawdown, size — rolling mean and today's percentile."""
+    try:
+        from analytics.beliefs import factors, calibration
+        out = factors(kind, window)
+        try:
+            c = calibration(); out["calibration"] = {k: v for k, v in c.items() if not k.startswith("map_")}
+        except Exception:
+            pass
+        return out
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
 @app.get("/api/analytics/status")
 def api_analytics_status():
     """🔬 Lake status: contract gates, the last orchestrator runs, atom store build stamp."""

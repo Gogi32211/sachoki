@@ -55,6 +55,8 @@ class Store:
         self.Mkind = {k: np.load(os.path.join(OUT, f"M_{k}.npy"), mmap_mode="r") for k in KINDS}
         self.dvar = {k: np.load(os.path.join(OUT, f"dayvar_{k}.npy")) for k in KINDS}       # [day, (n, sum, sumsq)]
         self.dense = {}
+        self.AI = {k: np.load(os.path.join(OUT, f"AI_{k}.npy"), mmap_mode="r") for k in ("h20", "book60")
+                   if os.path.exists(os.path.join(OUT, f"AI_{k}.npy"))}                    # N1.3 factor-free outcome
 
     def atom_rows(self, name):
         if name.startswith(("P:", "C:")):
@@ -178,8 +180,8 @@ def _block_ci(x, d, B=500, mb=20, seed=20261124):
     return [round(float(np.percentile(out, 2.5)), 3), round(float(np.percentile(out, 97.5)), 3)]
 
 
-def _kind_stats(st, R, k, as_of_day, full):
-    a = np.asarray(st.Akind[k][R], np.float64); m = np.asarray(st.Mkind[k][R])
+def _kind_stats(st, R, k, as_of_day, full, arr=None):
+    a = np.asarray((st.Akind[k] if arr is None else arr)[R], np.float64); m = np.asarray(st.Mkind[k][R])
     ok = np.isfinite(a) & (m >= 0) & (m <= as_of_day)
     a, Rk = a[ok], R[ok]
     if len(a) < 2:
@@ -191,7 +193,7 @@ def _kind_stats(st, R, k, as_of_day, full):
     res = {"n": int(len(a)), "days": c["days"], "tickers": int(len(np.unique(np.asarray(st.tid[Rk])))),
            "mean": round(float(a.mean()), 3), "median": round(float(np.median(a)), 3), "win": round(float((a > 0).mean() * 100), 1),
            "day_mean": c["day_mean"], "ci": [c["lo"], c["hi"]],
-           "placebo_z": round(float(a.mean() / pse), 2) if pse > 0 else None}
+           "placebo_z": round(float(a.mean() / pse), 2) if (pse > 0 and arr is None) else None}
     if full:
         res["block_ci"] = _block_ci(a, d)
         y = st.year[d]; yrs = {}
@@ -231,7 +233,9 @@ def evaluate(expr: dict, ledger: bool = True) -> dict:
                 raise KeyError(f"unknown atom: {nm}")
     R = rows_for(st, terms, lo, hi)
     rep = {"expr": expr, "as_of": as_of, "events": int(len(R)),
-           "kinds": {k: _kind_stats(st, R, k, as_of_day, full=(k in ("book60", "h10"))) for k in KINDS}}
+           "kinds": {k: _kind_stats(st, R, k, as_of_day, full=(k in ("book60", "h10"))) for k in KINDS},
+           # the same events with the day's factor returns removed (RS, momentum, reversal, drawdown, size, sector — N1.3)
+           "idio": {k: _kind_stats(st, R, k, as_of_day, full=(k == "book60"), arr=st.AI[k]) for k in st.AI}}
     if len(terms) >= 2 and expr.get("components", True):
         U = rows_for(st, [], lo, hi); comp = {}
         for i, t in enumerate(terms):

@@ -126,9 +126,9 @@ function Report({ r }) {
         <table className="w-full text-[12px]">
           <thead className="text-slate-500 bg-slate-900"><tr>{['ვადა', 'n', 'დღე', 'ტიკერი', 'საშუალო', 'მედიანა', 'win %', 'დღის საშუალო', '95 % CI', 'block CI', 'placebo z'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>
-            {Object.entries(ks).map(([k, s]) => (
+            {[...Object.entries(ks), ...Object.entries(r.idio || {}).map(([k, s]) => [k + '_idio', s])].map(([k, s]) => (
               <tr key={k} className="border-t border-slate-800">
-                <td className="px-2 py-1 text-slate-300">{KIND_LBL[k]}</td>
+                <td className="px-2 py-1 text-slate-300" title={k.endsWith('_idio') ? 'იგივე მოვლენები, დღის ფაქტორების (RS, momentum, reversal, ვარდნა, ზომა, სექტორი) გამოკლებით' : ''}>{k.endsWith('_idio') ? `${KIND_LBL[k.replace('_idio', '')]} · ფაქტორის გარეშე` : KIND_LBL[k]}</td>
                 <td className="px-2 py-1 font-mono">{s.n?.toLocaleString() ?? '—'}</td>
                 <td className="px-2 py-1 font-mono">{s.days ?? '—'}</td>
                 <td className="px-2 py-1 font-mono">{s.tickers ?? '—'}</td>
@@ -181,7 +181,7 @@ function Report({ r }) {
   )
 }
 
-export default function AnalyticsConsole() {
+function Console() {
   const [terms, setTerms] = useState([{ atom: '' }])
   const [from, setFrom] = useState('2004-01-01')
   const [to, setTo] = useState('2026-12-31')
@@ -243,6 +243,170 @@ export default function AnalyticsConsole() {
           ))}
         </div>
       </details>
+    </div>
+  )
+}
+
+
+// ─────────────────────────── 🌦 belief cards (N5.1) ───────────────────────────
+function BeliefChart({ signal }) {
+  const [h, setH] = useState(null)
+  useEffect(() => { setH(null); api.analyticsBelief(signal).then(setH).catch(() => {}) }, [signal])
+  if (!h?.rows?.length) return <div className="text-[12px] text-slate-500 p-2">იტვირთება…</div>
+  const rows = h.rows; const W = 900, H = 200, P = 30
+  const vals = rows.flatMap(r => [r.m + 1.96 * Math.sqrt(r.v), r.m - 1.96 * Math.sqrt(r.v), r.next6]).filter(v => v != null && isFinite(v))
+  const lo = Math.max(Math.min(...vals, -0.5), -6), hi = Math.min(Math.max(...vals, 0.5), 6)
+  const x = i => P + i * (W - 2 * P) / Math.max(1, rows.length - 1)
+  const y = v => H - P - (Math.max(lo, Math.min(hi, v)) - lo) * (H - 2 * P) / (hi - lo)
+  const band = rows.map((r, i) => `${x(i)},${y(r.m + 1.96 * Math.sqrt(r.v))}`).join(' ') + ' ' + rows.map((r, i) => `${x(i)},${y(r.m - 1.96 * Math.sqrt(r.v))}`).reverse().join(' ')
+  const years = rows.map((r, i) => [r.as_of.slice(0, 4), i]).filter(([yy], i, a) => i === 0 || a[i - 1][0] !== yy)
+  return (
+    <div className="overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px]" style={{ maxHeight: 220 }}>
+        <line x1={P} x2={W - P} y1={y(0)} y2={y(0)} stroke="#475569" strokeDasharray="4 3" />
+        <polygon points={band} fill="#3987e5" opacity="0.18" />
+        <polyline points={rows.map((r, i) => `${x(i)},${y(r.m)}`).join(' ')} fill="none" stroke="#3987e5" strokeWidth="2" />
+        {rows.map((r, i) => r.next6 != null && <circle key={i} cx={x(i)} cy={y(r.next6)} r="2.2" fill="#94a3b8" opacity="0.7"><title>{`${r.as_of}: რეალური შემდეგი 6 თვე ${fmt(r.next6)}`}</title></circle>)}
+        {rows.map((r, i) => <rect key={'h' + i} x={x(i) - 2} y={P} width="4" height={H - 2 * P} fill="transparent"><title>{`${r.as_of} · დონე ${fmt(r.m)} ± ${(1.96 * Math.sqrt(r.v)).toFixed(2)} · P(6 თვე > 0) ${r.p_next6_cal != null ? (r.p_next6_cal * 100).toFixed(0) + '%' : '—'} · ${r.cls}`}</title></rect>)}
+        {years.map(([yy, i]) => <text key={yy} x={x(i)} y={H - 8} fontSize="10" fill="#94a3b8" textAnchor="middle">{yy}</text>)}
+        <text x={P} y={y(0) - 4} fontSize="10" fill="#94a3b8">0</text>
+      </svg>
+      <div className="text-[11px] text-slate-400">ლურჯი = რისი სჯეროდა სისტემას თითო თვის ბოლოს (მხოლოდ იმ დღემდე ცნობილი მონაცემით) ± 95 %; ნაცრისფერი წერტილი = რა მოხდა რეალურად შემდეგ 6 თვეში.</div>
+    </div>
+  )
+}
+
+function Weather() {
+  const [d, setD] = useState(null); const [asOf, setAsOf] = useState(''); const [fam, setFam] = useState(''); const [q, setQ] = useState('')
+  const [sort, setSort] = useState('p_next6_cal'); const [sel, setSel] = useState(null)
+  useEffect(() => { api.analyticsBeliefs({ as_of: asOf, family: fam, q, sort, limit: 300 }).then(setD).catch(() => {}) }, [asOf, fam, q, sort])
+  if (d?.error) return <div className="text-red-300 text-[13px]">{d.error}</div>
+  const pill = p => p == null ? 'bg-slate-800 text-slate-400' : p >= 0.65 ? 'bg-emerald-800 text-emerald-100' : p >= 0.55 ? 'bg-emerald-950 text-emerald-200' : p <= 0.35 ? 'bg-red-900 text-red-100' : p <= 0.45 ? 'bg-red-950 text-red-200' : 'bg-slate-800 text-slate-300'
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">ყოველ სიგნალზე სისტემის რწმენა თვის ბოლოს: Kalman-ის დონე (ოჯახის საშუალოდან დაწყებული, ყოველ თვეს დასრულებული ვაჭრობებით ახლდება), ალბათობა, რომ შემდეგი 6 თვე დადებითი იქნება (კალიბრირებული), და კლასი: <b>static</b> = დროში არ იცვლება, <b>variable</b> = იცვლება. „ფაქტორის გარეშე“ = RS / momentum / სექტორის წილის გამოკლებით.</p>
+      <div className="flex flex-wrap gap-2 items-center mb-2">
+        <label className="text-[12px] text-slate-400">თარიღი <input type="date" value={asOf} onChange={e => setAsOf(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
+        <select value={fam} onChange={e => setFam(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5"><option value="">ყველა ოჯახი</option>{(d?.families || []).map(f => <option key={f} value={f}>{f}</option>)}</select>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="ძიება" className="bg-slate-900 border border-slate-700 rounded text-[12px] px-2 py-0.5 w-40" />
+        <select value={sort} onChange={e => setSort(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5">
+          <option value="p_next6_cal">P(6 თვე &gt; 0)</option><option value="m">დონე</option><option value="m_idio">დონე ფაქტორის გარეშე</option><option value="q">ცვალებადობა</option><option value="events">მოვლენები</option>
+        </select>
+        <span className="text-[11px] text-slate-500">სნეპშოტი {d?.as_of} · {d?.rows?.length ?? 0} სიგნალი · ისტორია {d?.snapshots?.join(' → ')}</span>
+      </div>
+      {sel && <div className="rounded border border-slate-800 bg-slate-900/40 p-2 mb-2"><div className="flex items-center"><b className="text-[13px] font-mono">{sel}</b><button onClick={() => setSel(null)} className="ml-auto text-[11px] text-slate-400">✖</button></div><BeliefChart signal={sel} /></div>}
+      <div className="overflow-auto max-h-[560px] rounded border border-slate-800">
+        <table className="w-full text-[12px]">
+          <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['სიგნალი', 'ოჯახი', 'P(6 თვე > 0)', 'დონე ± 95 %', 'ფაქტორის გარეშე', 'კლასი', 'ცვლილება / წელი', 'დღე', 'მოვლ.', 'win', '20-წლიანი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <tbody>
+            {(d?.rows || []).map(r => (
+              <tr key={r.signal} onClick={() => setSel(r.signal)} className={`border-t border-slate-800 hover:bg-slate-800/40 cursor-pointer ${sel === r.signal ? 'bg-slate-800/60' : ''}`}>
+                <td className="px-2 py-1 font-mono text-slate-200 max-w-[260px] truncate" title={r.signal}>{r.signal}{!r.hist20 && <span className="ml-1 text-[10px] px-1 rounded bg-amber-900/70 text-amber-200" title="ისტორია მხოლოდ 2021-07-დან: ეს ის პერიოდია, რომელზეც აპის ფუნქციების უმეტესობა შეიქმნა, ამიტომ დონე in-sample-ია, სანამ forward არ დაადასტურებს">2021+</span>}{r.stale && <span className="ml-1 text-[10px] px-1 rounded bg-slate-700 text-slate-200" title="ისტორიული Edge წიგნი 2021-09-ზე მთავრდება: ამ ბარათს ახალი მონაცემი აღარ ემატება, განუსაზღვრელობა იზრდება. დღევანდელისთვის იხილე EDGEP: ვერსია">⏸ 2021-09</span>}</td>
+                <td className="px-2 py-1 text-slate-400">{r.family}</td>
+                <td className="px-2 py-1"><span className={`px-1.5 rounded font-mono ${pill(r.p_next6_cal)}`}>{r.p_next6_cal != null ? (r.p_next6_cal * 100).toFixed(0) + '%' : '—'}</span></td>
+                <td className={`px-2 py-1 font-mono ${tone(r.m)}`}>{fmt(r.m)} <span className="text-slate-500">± {(1.96 * Math.sqrt(r.v)).toFixed(2)}</span></td>
+                <td className={`px-2 py-1 font-mono ${tone(r.m_idio)}`}>{fmt(r.m_idio)}</td>
+                <td className="px-2 py-1 text-slate-400">{r.cls}</td>
+                <td className="px-2 py-1 font-mono text-slate-400">{Math.sqrt(12 * r.q).toFixed(2)}</td>
+                <td className="px-2 py-1 font-mono text-slate-400">{r.days}</td>
+                <td className="px-2 py-1 font-mono text-slate-400">{r.events?.toLocaleString()}</td>
+                <td className="px-2 py-1 font-mono text-slate-400">{(r.p_win * 100).toFixed(0)}%</td>
+                <td className={`px-2 py-1 font-mono ${tone(r.longrun)}`}>{fmt(r.longrun)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
+// ─────────────────────────── 📅 date diff ───────────────────────────
+function DateDiff() {
+  const [a, setA] = useState('2025-03-31'); const [b, setB] = useState(new Date().toISOString().slice(0, 10)); const [d, setD] = useState(null); const [busy, setBusy] = useState(false)
+  const run = () => { setBusy(true); api.analyticsDateDiff(a, b).then(setD).finally(() => setBusy(false)) }
+  useEffect(run, [])
+  const FN = { rs: 'RS', mom: 'Momentum', rev: 'Reversal', dd: 'ვარდნა', size: 'ზომა' }
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">რისი სჯეროდა სისტემას ერთ თარიღზე და რისი სჯერა მეორეზე: ყველაზე დიდი ცვლილებები ალბათობაში და მიზეზი (რამდენი ახალი ვაჭრობა დასრულდა შუაში, ცვლილება ფაქტორიდან მოდის თუ თავად სიგნალიდან, შეიცვალა თუ არა კლასი).</p>
+      <div className="flex flex-wrap gap-2 items-center mb-3">
+        <label className="text-[12px] text-slate-400">A <input type="date" value={a} onChange={e => setA(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
+        <label className="text-[12px] text-slate-400">B <input type="date" value={b} onChange={e => setB(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
+        <button onClick={run} disabled={busy} className="px-3 py-1 rounded bg-sky-700 hover:bg-sky-600 text-[12px] text-white">{busy ? '…' : 'შედარება'}</button>
+        {d && !d.error && <span className="text-[12px] text-slate-400">სნეპშოტები {d.a} → {d.b} · {d.signals} სიგნალი · ალბათობა გაიზარდა {d.up}-ზე</span>}
+      </div>
+      {d?.error && <div className="text-red-300 text-[13px]">{d.error}</div>}
+      {d && !d.error && <>
+        <div className="flex flex-wrap gap-3 text-[12px] mb-3">{Object.keys(FN).map(k => (
+          <div key={k} className="rounded border border-slate-800 px-2 py-1"><span className="text-slate-400">{FN[k]} (60 დ.)</span> <span className={`font-mono ${tone(d.factors_a[k])}`}>{fmt(d.factors_a[k])}</span> → <span className={`font-mono ${tone(d.factors_b[k])}`}>{fmt(d.factors_b[k])}</span></div>
+        ))}</div>
+        <div className="overflow-x-auto rounded border border-slate-800">
+          <table className="w-full text-[12px]">
+            <thead className="bg-slate-900 text-slate-500"><tr>{['სიგნალი', 'ოჯახი', 'P(6 თვე) A → B', 'დონე A → B', 'ფაქტორის გარეშე A → B', 'რატომ'].map(h => <th key={h} className="px-2 py-1 text-left font-medium">{h}</th>)}</tr></thead>
+            <tbody>{d.rows.map(r => (
+              <tr key={r.signal} className="border-t border-slate-800">
+                <td className="px-2 py-1 font-mono text-slate-200 max-w-[240px] truncate" title={r.signal}>{r.signal}</td>
+                <td className="px-2 py-1 text-slate-400">{r.family}</td>
+                <td className="px-2 py-1 font-mono">{(r.p_a * 100).toFixed(0)}% → <b className={tone(r.dp)}>{(r.p_b * 100).toFixed(0)}%</b></td>
+                <td className="px-2 py-1 font-mono">{fmt(r.m_a)} → <span className={tone(r.m_b)}>{fmt(r.m_b)}</span></td>
+                <td className="px-2 py-1 font-mono">{fmt(r.m_idio_a)} → <span className={tone(r.m_idio_b)}>{fmt(r.m_idio_b)}</span></td>
+                <td className="px-2 py-1 text-slate-400">{r.why}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+      </>}
+    </div>
+  )
+}
+
+// ─────────────────────────── 🧭 factors ───────────────────────────
+const FCOL = { rs: '#3987e5', mom: '#d95926', rev: '#199e70', dd: '#c98500', size: '#d55181' }
+const FNAME = { rs: 'RS', mom: 'Momentum', rev: 'Reversal (ret5)', dd: 'ვარდნა 60 დ.', size: 'ზომა' }
+function Factors() {
+  const [d, setD] = useState(null)
+  useEffect(() => { api.analyticsFactors('book60', 60).then(setD).catch(() => {}) }, [])
+  if (!d?.rows) return <div className="text-[12px] text-slate-500">იტვირთება…</div>
+  const rows = d.rows; const W = 900, H = 240, P = 34
+  const vals = rows.flatMap(r => Object.keys(FCOL).map(k => r[k])).filter(v => v != null)
+  const lo = Math.min(...vals), hi = Math.max(...vals)
+  const x = i => P + i * (W - 2 * P) / Math.max(1, rows.length - 1); const y = v => H - P - (v - lo) * (H - 2 * P) / (hi - lo || 1)
+  const years = rows.map((r, i) => [r.d.slice(0, 4), i]).filter(([yy], i, a) => i === 0 || a[i - 1][0] !== yy).filter((_, i) => i % 2 === 0)
+  const c = d.calibration
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">ფაქტორის შედეგი = რამდენს იღებდა იმ დღეს ყველა აქცია, რომელსაც ეს თვისება ჰქონდა (Book60, ყოველდღიური cross-section რეგრესია), 60-დღიანი საშუალო. მაგალითად RS-ის ზრდა ნიშნავს, რომ ბაზარი ძლიერ აქციებს აჯილდოებს; ასეთ დროს ყველა სიგნალი, რომელიც RS-ზე ზის, „უკეთ მუშაობს“ სიგნალის გამო კი არა, ფაქტორის გამო.</p>
+      <div className="flex flex-wrap gap-3 mb-2">{Object.keys(FCOL).map(k => (
+        <div key={k} className="text-[12px] flex items-center gap-1"><span className="inline-block w-3 h-0.5" style={{ background: FCOL[k] }} /> <span className="text-slate-300">{FNAME[k]}</span> <span className={`font-mono ${tone(d.last[k])}`}>{fmt(d.last[k])}</span> <span className="text-slate-500">({d.pct[k]}-ე პერცენტილი)</span></div>
+      ))}</div>
+      <div className="overflow-x-auto"><svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px]" style={{ maxHeight: 260 }}>
+        <line x1={P} x2={W - P} y1={y(0)} y2={y(0)} stroke="#475569" strokeDasharray="4 3" />
+        {Object.keys(FCOL).map(k => <polyline key={k} fill="none" stroke={FCOL[k]} strokeWidth="1.6" points={rows.map((r, i) => r[k] == null ? null : `${x(i)},${y(r[k])}`).filter(Boolean).join(' ')} />)}
+        {years.map(([yy, i]) => <text key={yy} x={x(i)} y={H - 10} fontSize="10" fill="#94a3b8" textAnchor="middle">{yy}</text>)}
+        <text x={P - 4} y={y(0) + 3} fontSize="10" fill="#94a3b8" textAnchor="end">0</text>
+      </svg></div>
+      {c && (
+        <div className="mt-4 rounded border border-slate-800 bg-slate-900/40 p-3 text-[12px]">
+          <div className="font-semibold text-slate-200 mb-1">🎯 კალიბრაცია (N5.3): „P(6 თვე &gt; 0)“ რამდენად მართლდება</div>
+          <div className="text-slate-400">ECE: ნედლი {c.ece_raw_test} → კალიბრირებული <b className={c.ece_cal_test <= 0.03 ? 'text-emerald-300' : 'text-amber-300'}>{c.ece_cal_test}</b> (2017-დან, კალიბრაცია ≤ 2016-ზე ისწავლა; ზღვარი ≤ 0.03) · წყვილები {c.pairs_train?.toLocaleString()} / {c.pairs_test?.toLocaleString()} · საბაზო სიხშირე {c.base_rate_test}</div>
+          <table className="mt-2 text-[12px]"><thead className="text-slate-500"><tr><th className="pr-4 text-left">ბინი</th><th className="pr-4 text-left">n</th><th className="pr-4 text-left">ნაწინასწარმეტყველები</th><th className="text-left">რეალური</th></tr></thead>
+            <tbody>{(c.reliability_cal_test || []).map(([b, n, p, r]) => <tr key={b}><td className="pr-4 text-slate-400">{b}</td><td className="pr-4 font-mono">{n}</td><td className="pr-4 font-mono">{(p * 100).toFixed(0)}%</td><td className="font-mono">{(r * 100).toFixed(0)}%</td></tr>)}</tbody></table>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const TABS = [['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები']]
+export default function AnalyticsConsole() {
+  const [tab, setTab] = useState('console')
+  return (
+    <div>
+      <div className="flex gap-1 px-4 pt-3 border-b border-slate-800">
+        {TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
+      </div>
+      {tab === 'console' && <Console />}
+      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : <Factors />}</div>}
     </div>
   )
 }
