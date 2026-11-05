@@ -16,6 +16,7 @@ description: Diagnose and heal the data layer under the Analytics Center and the
      cd backend && .venv/bin/python update_intraday_db.py --dual --workers 8 > ~/Library/Logs/sachoki_heal_$(date +%Y%m%d).log 2>&1
      ```
    - On `VERDICT: PASS`, re-run exactly the stages the nightly listed as skipped. Copy each command from `update_all.sh`.
+   - Then re-score the LS layer, which reads the healed volume stores but is not on the skipped list (`cd backend && nice -n 10 .venv/bin/python layer_score.py score`); otherwise Data freshness stays WARN (2026-11-05).
    - Append `=== heal end` to the log. The Brain heartbeat then shows "DEGRADED → healed".
    - At most 2 tries. Then stop and tell the user what failed.
 3. **Contract FAIL in the lake** (n06_*): read `analytics_lake/contract/status_<stage>.json` (`failed` list) and run the

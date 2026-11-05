@@ -150,7 +150,16 @@ def health_rows(dmax: str) -> list:
         started = re.findall(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2})", block[0])
         if done:
             st = "OK" if "PASS" in done[-1] else "WARN"
-            add("Nightly update", st, done[-1].strip(" ═\n") + (" · " + " | ".join(warns) if warns else ""))
+            detail = done[-1].strip(" ═\n") + (" · " + " | ".join(warns) if warns else "")
+            if st == "WARN":
+                # same-day heal (dual writer re-run + skipped stages, 1H/4H gate PASS) repairs a DEGRADED night — the same
+                # rule as heartbeat.py, so the two views agree (2026-11-05: health said DEGRADED after the 11:17 heal)
+                dm = re.search(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}", done[-1])
+                heal = "\n".join(_tail(os.path.join(LOGS, f"sachoki_heal_{dm.group(1).replace('-', '')}.log"), None) or []) if dm else ""
+                end = re.search(r"=== heal end \w+ \w+\s+\d+ ([\d:]+)", heal)
+                if end and "VERDICT: PASS" in heal and "gate FAILED again" not in heal:
+                    st = "OK"; detail = f"healed {end.group(1)[:5]} (1H/4H gate PASS, skipped stages re-run) ← " + detail
+            add("Nightly update", st, detail)
         else:
             add("Nightly update", "WARN", f"started {started[0] if started else '?'} — no DONE line yet" + (" · " + " | ".join(warns) if warns else ""))
     else:
