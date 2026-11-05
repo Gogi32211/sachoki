@@ -1,0 +1,20 @@
+[    1s] part A fires 600625 days 1232 2021-11-01 → 2026-10-15
+[    1s] A gate_sub200 REDUNDANT Δ 0.0282 [-0.0207, 0.0865] touch 3.36 %
+[    1s] A gate_vol_adjacency KEEP Δ 0.0075 [0.0021, 0.0122] touch 0.29 %
+[    1s] A gate_hurst_rough REDUNDANT Δ 0.0101 [-0.0036, 0.0237] touch 1.14 %
+[    1s] A gate_pinned REDUNDANT Δ 0.0105 [-0.0184, 0.0339] touch 0.54 %
+[    1s] A gate_h1dr REDUNDANT Δ 0.0027 [-0.0016, 0.0071] touch 11.14 %
+[    1s] A gate_sector_lag KEEP Δ 0.008 [0.001, 0.016] touch 14.73 %
+[    1s] A gate_wk_evidence REDUNDANT Δ 0.0021 [-0.006, 0.0096] touch 49.2 %
+[    1s] A gate_wk_repeat KEEP Δ 0.0034 [0.0006, 0.0062] touch 2.62 %
+[    1s] A gate_rs_dr_default REDUNDANT Δ 0.0569 [-0.0122, 0.121] touch 22.19 %
+[    1s] A gate_s2d_rally REDUNDANT Δ -0.0034 [-0.0157, 0.0054] touch 0.7 %
+[    1s] part A STACK lift 0.132 [0.007, 0.265] vetoed 5.24 % years {2021: 0.007, 2022: 0.067, 2023: 0.167, 2024: 0.138, 2025: 0.232, 2026: 0.061}
+[    1s] part B fires 2168561 days 4386 2004-01-02 → 2021-06-30
+[    2s] B gate_sub200 REDUNDANT Δ 0.0141 [-0.0228, 0.0433] touch 2.58 %
+[    2s] B gate_hurst_rough REDUNDANT Δ -0.0012 [-0.0086, 0.0051] touch 1.22 %
+[    2s] B gate_pinned KEEP Δ 0.0223 [0.0046, 0.0426] touch 2.99 %
+[    2s] B gate_rs_dr_default REDUNDANT Δ 0.0266 [-0.0079, 0.0605] touch 22.84 %
+[    2s] B gate_s2d_rally REDUNDANT Δ 0.0038 [-0.0012, 0.0095] touch 0.4 %
+[    2s] part B STACK lift 0.063 [0.003, 0.115] vetoed 6.59 % years {2004: 0.111, 2005: 0.247, 2006: 0.038, 2007: 0.16, 2008: -0.006, 2009: -0.372, 2010: 0.017, 2011: 0.032, 2012: 0.077, 2013: 0.218, 2014: 0.067, 2015: 0.115, 2016: 0.043, 2017: 0.179, 2018: 0.014, 2019: 0.098, 2020: 0.057, 2021: 0.002}
+[    2s] DONE {'gate_sub200': 'REDUNDANT', 'gate_vol_adjacency': 'KEEP', 'gate_hurst_rough': 'REDUNDANT', 'gate_pinned': 'REDUNDANT', 'gate_h1dr': 'REDUNDANT', 'gate_sector_lag': 'KEEP', 'gate_wk_evidence': 'REDUNDANT', 'gate_wk_repeat': 'KEEP', 'gate_rs_dr_default': 'REDUNDANT', 'gate_s2d_rally': 'REDUNDANT'}
