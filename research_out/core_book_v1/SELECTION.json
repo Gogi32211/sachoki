@@ -1,0 +1,199 @@
+{
+ "A2_setups": [
+  "EDGE:L43-TRIPLE",
+  "EDGE:Washout",
+  "EDGE:Atomic",
+  "EDGE:RTB-Base 🟡watch",
+  "EDGE:QZ-Capit-Rev",
+  "EDGE:🎯Confluence≥4",
+  "EDGE:ZRT🟢L46",
+  "EDGE:Washout🔎iv",
+  "EDGE:🧊Coil-Floor",
+  "EDGE:🎯T3-RS-Dip",
+  "EDGE:G3-Abs🕯️mid",
+  "EDGE:L43-TRIPLE🔇QUIET"
+ ],
+ "selection": {
+  "EDGE:L43-TRIPLE": {
+   "n_mine": 2756,
+   "mine_daymean_A": 0.659,
+   "mine_years_pos": "7/9",
+   "take": true
+  },
+  "EDGE:Washout": {
+   "n_mine": 55274,
+   "mine_daymean_A": 0.015,
+   "mine_years_pos": "6/9",
+   "take": true
+  },
+  "EDGE:D+L1": {
+   "n_mine": 9493,
+   "mine_daymean_A": -0.022,
+   "mine_years_pos": "3/9",
+   "take": false
+  },
+  "EDGE:G3-gap": {
+   "n_mine": 32754,
+   "mine_daymean_A": -0.043,
+   "mine_years_pos": "4/9",
+   "take": false
+  },
+  "EDGE:Atomic": {
+   "n_mine": 93251,
+   "mine_daymean_A": 0.047,
+   "mine_years_pos": "6/9",
+   "take": true
+  },
+  "EDGE:H1-bottom": {
+   "n_mine": 17285,
+   "mine_daymean_A": 0.397,
+   "mine_years_pos": "4/9",
+   "take": false
+  },
+  "EDGE:Spring": {
+   "n_mine": 4770,
+   "mine_daymean_A": -0.029,
+   "mine_years_pos": "5/9",
+   "take": false
+  },
+  "EDGE:P55": {
+   "n_mine": 56411,
+   "mine_daymean_A": 0.069,
+   "mine_years_pos": "4/9",
+   "take": false
+  },
+  "EDGE:Parabola": {
+   "n_mine": 192762,
+   "mine_daymean_A": -0.34,
+   "mine_years_pos": "2/9",
+   "take": false
+  },
+  "EDGE:Zone-Retest": {
+   "n_mine": 399598,
+   "mine_daymean_A": 0.108,
+   "mine_years_pos": "5/9",
+   "take": false
+  },
+  "EDGE:Zone-Retest-E": {
+   "n_mine": 128771,
+   "mine_daymean_A": 0.079,
+   "mine_years_pos": "5/9",
+   "take": false
+  },
+  "EDGE:HighBase-15mDip": {
+   "n_mine": 66642,
+   "mine_daymean_A": -0.275,
+   "mine_years_pos": "5/9",
+   "take": false
+  },
+  "EDGE:RTB-Base 🟡watch": {
+   "n_mine": 138101,
+   "mine_daymean_A": 0.187,
+   "mine_years_pos": "6/9",
+   "take": true
+  },
+  "EDGE:QZ-Capit-Rev": {
+   "n_mine": 82538,
+   "mine_daymean_A": 0.371,
+   "mine_years_pos": "7/9",
+   "take": true
+  },
+  "EDGE:🎯Confluence≥3": {
+   "n_mine": 94524,
+   "mine_daymean_A": 0.43,
+   "mine_years_pos": "5/9",
+   "take": false
+  },
+  "EDGE:🎯Confluence≥4": {
+   "n_mine": 37370,
+   "mine_daymean_A": 0.23,
+   "mine_years_pos": "6/9",
+   "take": true
+  },
+  "EDGE:⚡G3-Abs": {
+   "n_mine": 15302,
+   "mine_daymean_A": 0.338,
+   "mine_years_pos": "4/9",
+   "take": false
+  },
+  "EDGE:G3+RL": {
+   "n_mine": 5696,
+   "mine_daymean_A": -0.412,
+   "mine_years_pos": "4/9",
+   "take": false
+  },
+  "EDGE:G3→G3→RL": {
+   "n_mine": 1604,
+   "mine_daymean_A": -0.792,
+   "mine_years_pos": "2/9",
+   "take": false
+  },
+  "EDGE:ZRT🟢L46": {
+   "n_mine": 19586,
+   "mine_daymean_A": 0.494,
+   "mine_years_pos": "7/9",
+   "take": true
+  },
+  "EDGE:Washout🔎iv": {
+   "n_mine": 52368,
+   "mine_daymean_A": 0.007,
+   "mine_years_pos": "7/9",
+   "take": true
+  },
+  "EDGE:Washout💥vol": {
+   "n_mine": 12394,
+   "mine_daymean_A": -0.434,
+   "mine_years_pos": "4/9",
+   "take": false
+  },
+  "EDGE:🧊Coil-Floor": {
+   "n_mine": 67263,
+   "mine_daymean_A": 0.583,
+   "mine_years_pos": "8/9",
+   "take": true
+  },
+  "EDGE:🌀Engulf-AbsRev🟡": {
+   "n_mine": 9173,
+   "mine_daymean_A": -0.111,
+   "mine_years_pos": "4/9",
+   "take": false
+  },
+  "EDGE:🎯T1-RS-Dip": {
+   "n_mine": 6016,
+   "mine_daymean_A": 0.119,
+   "mine_years_pos": "5/9",
+   "take": false
+  },
+  "EDGE:🎯T3-RS-Dip": {
+   "n_mine": 11630,
+   "mine_daymean_A": 0.641,
+   "mine_years_pos": "8/9",
+   "take": true
+  },
+  "EDGE:G3-Abs🕯️mid": {
+   "n_mine": 4431,
+   "mine_daymean_A": 0.394,
+   "mine_years_pos": "6/9",
+   "take": true
+  },
+  "EDGE:🎬StopVol-Confirm": {
+   "n_mine": 8242,
+   "mine_daymean_A": 0.297,
+   "mine_years_pos": "5/9",
+   "take": false
+  },
+  "EDGE:L43-TRIPLE🔇QUIET": {
+   "n_mine": 1786,
+   "mine_daymean_A": 0.651,
+   "mine_years_pos": "7/9",
+   "take": true
+  },
+  "EDGE:🥇G3·LEAD-in-LAG": {
+   "n_mine": 1803,
+   "mine_daymean_A": 0.507,
+   "mine_years_pos": "5/9",
+   "take": false
+  }
+ },
+ "at": "2026-11-05T19:47:22"
+}

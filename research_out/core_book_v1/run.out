@@ -1,0 +1,12 @@
+[   93s] A2 core 12 ['EDGE:L43-TRIPLE', 'EDGE:Washout', 'EDGE:Atomic', 'EDGE:RTB-Base 🟡watch', 'EDGE:QZ-Capit-Rev', 'EDGE:🎯Confluence≥4', 'EDGE:ZRT🟢L46', 'EDGE:Washout🔎iv', 'EDGE:🧊Coil-Floor', 'EDGE:🎯T3-RS-Dip', 'EDGE:G3-Abs🕯️mid', 'EDGE:L43-TRIPLE🔇QUIET']
+[   95s] streams {'BASE': 2203508, 'A1_RS': 940882, 'A2_MINECORE': 888594, 'A3_CORE_RS': 293272}
+[  131s] arm BASE
+[  143s] arm A1_RS
+[  154s] arm A2_MINECORE
+[  158s] arm A3_CORE_RS
+[  163s] placebo draws 10 tries 15
+[  198s] placebo done
+[  208s] A1_RS NO_CLEAR_DIFFERENCE {'sharpe_better': 35, 'runs': 50, 'sharpe_med': [0.354, 0.228], 'd_maxdd_med': 2.68, 'maxdd_med': [-44.63, -50.0], 'd_cagr_med': 1.39, 'cagr_med': [5.11, 2.56], 'slots_used_med': 9.84} None
+[  208s] A2_MINECORE STOP {'sharpe_better': 20, 'runs': 50, 'sharpe_med': [0.213, 0.228], 'd_maxdd_med': -1.71, 'maxdd_med': [-52.72, -50.0], 'd_cagr_med': -1.12, 'cagr_med': [2.27, 2.56], 'slots_used_med': 9.92} {'real_d_sharpe_off0': -0.038, 'dist': [-0.047, -0.013, 0.049, 0.103, 0.11, 0.164, 0.187, 0.2, 0.25, 0.289], 'p90': 0.254, 'above_p90': False}
+[  208s] A3_CORE_RS NO_CLEAR_DIFFERENCE {'sharpe_better': 45, 'runs': 50, 'sharpe_med': [0.409, 0.228], 'd_maxdd_med': 2.02, 'maxdd_med': [-45.66, -50.0], 'd_cagr_med': 4.12, 'cagr_med': [6.5, 2.56], 'slots_used_med': 9.84} {'real_d_sharpe_off0': 0.187, 'dist': [0.124, 0.205, 0.213, 0.268, 0.27, 0.301, 0.318, 0.339, 0.346, 0.346], 'p90': 0.346, 'above_p90': False}
+[  208s] done {'A1_RS': 'NO_CLEAR_DIFFERENCE', 'A2_MINECORE': 'STOP', 'A3_CORE_RS': 'NO_CLEAR_DIFFERENCE'}
