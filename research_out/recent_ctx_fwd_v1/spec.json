@@ -1,0 +1,2076 @@
+{
+ "name": "RECENT_CTX_FWD_V1",
+ "sealed": "2026-11-05",
+ "protocol": "Protocol v2.1 unit on the Analytics lake: Book60 A (cell excess, frozen ATR cuts); FORWARD — no fire in the window existed when this was sealed",
+ "question": "Do the 2017-26 'recent regime' contexts of the 🔍 why engine (in-sample) keep their direction on fires AFTER the seal?",
+ "origin": "lake/why/*.json recent layer (2017-01 → 2026-08, incl. HOLDOUT; |I| ≥ 0.3, ≥ 70 % years same sign, FDR); contexts with < 40 paired days in the last 12 months dropped (census, counts only); twin combo_sig:CONSO = sig_conso dropped; RTB-Base P:e50 contexts excluded (sealed separately: RTB_EXT_FWD_V1)",
+ "statistic": "per context: paired day difference mean A(signal ∧ context) − mean A(signal ∧ ¬context), days with both; direction = sign of the 2017-26 interaction; one-sided p from the day-cluster t; interaction reported descriptively",
+ "windows": {
+  "FORWARD": [
+   "2026-11-06",
+   "2027-11-05"
+  ],
+  "read_on_or_after": "2028-02-07",
+  "rule": "fire day in window, Book60 matured by the lake's last day"
+ },
+ "tests": {
+  "k": 95,
+  "alpha": "BH-FDR q < 0.10 over all k (one-sided, claimed direction)",
+  "hypotheses": [
+   {
+    "id": "H001",
+    "signal": "EDGE:Atomic",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ATM"
+     ],
+     "dense": []
+    },
+    "context": [
+     "a",
+     "vol_bucket:L"
+    ],
+    "label": "vol_bucket:L",
+    "direction": "-",
+    "I_recent_2017_26": -0.78
+   },
+   {
+    "id": "H002",
+    "signal": "EDGE:P55",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:P55"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:atrq",
+     [
+      4
+     ]
+    ],
+    "label": "ATR კვინტილი: q5/5",
+    "direction": "+",
+    "I_recent_2017_26": 1.941
+   },
+   {
+    "id": "H003",
+    "signal": "EDGE:P55",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:P55"
+     ],
+     "dense": []
+    },
+    "context": [
+     "a",
+     "PHYS:E2"
+    ],
+    "label": "PHYS:E2",
+    "direction": "-",
+    "I_recent_2017_26": -0.998
+   },
+   {
+    "id": "H004",
+    "signal": "EDGE:P55",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:P55"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:rsi",
+     [
+      1
+     ]
+    ],
+    "label": "RSI: q2/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.972
+   },
+   {
+    "id": "H005",
+    "signal": "EDGE:Parabola",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:PAR"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:atrq",
+     [
+      4
+     ]
+    ],
+    "label": "ATR კვინტილი: q5/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.991
+   },
+   {
+    "id": "H006",
+    "signal": "EDGE:Parabola",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:PAR"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret20",
+     [
+      4
+     ]
+    ],
+    "label": "ret 20 დ.: q5/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.563
+   },
+   {
+    "id": "H007",
+    "signal": "EDGE:Parabola",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:PAR"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:band",
+     [
+      0
+     ]
+    ],
+    "label": "ფასის ზოლი: <$21",
+    "direction": "+",
+    "I_recent_2017_26": 0.441
+   },
+   {
+    "id": "H008",
+    "signal": "EDGE:Parabola",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:PAR"
+     ],
+     "dense": []
+    },
+    "context": [
+     "a",
+     "sig_conso"
+    ],
+    "label": "sig_conso",
+    "direction": "-",
+    "I_recent_2017_26": -0.698
+   },
+   {
+    "id": "H009",
+    "signal": "EDGE:Parabola",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:PAR"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:junk",
+     [
+      0
+     ]
+    ],
+    "label": "junk tier: J0 სუფთა",
+    "direction": "-",
+    "I_recent_2017_26": -0.695
+   },
+   {
+    "id": "H010",
+    "signal": "EDGE:Parabola",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:PAR"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:band",
+     [
+      2
+     ]
+    ],
+    "label": "ფასის ზოლი: ≥$89",
+    "direction": "-",
+    "I_recent_2017_26": -0.398
+   },
+   {
+    "id": "H011",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:junk",
+     [
+      3
+     ]
+    ],
+    "label": "junk tier: J3 ჩამოშლა",
+    "direction": "+",
+    "I_recent_2017_26": 3.63
+   },
+   {
+    "id": "H012",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:atrchg",
+     [
+      4
+     ]
+    ],
+    "label": "ATR ცვლილება: q5/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.629
+   },
+   {
+    "id": "H013",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:dd60",
+     [
+      0
+     ]
+    ],
+    "label": "ვარდნა 60 დ.: q1/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.518
+   },
+   {
+    "id": "H014",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e200",
+     [
+      3
+     ]
+    ],
+    "label": "EMA200-მდე: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.475
+   },
+   {
+    "id": "H015",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:atrq",
+     [
+      1
+     ]
+    ],
+    "label": "ATR კვინტილი: q2/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.36
+   },
+   {
+    "id": "H016",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e50",
+     [
+      4
+     ]
+    ],
+    "label": "EMA50-მდე: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -2.709
+   },
+   {
+    "id": "H017",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:rsi",
+     [
+      4
+     ]
+    ],
+    "label": "RSI: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -2.47
+   },
+   {
+    "id": "H018",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e20",
+     [
+      4
+     ]
+    ],
+    "label": "EMA20-მდე: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.898
+   },
+   {
+    "id": "H019",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:dd60",
+     [
+      4
+     ]
+    ],
+    "label": "ვარდნა 60 დ.: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.598
+   },
+   {
+    "id": "H020",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:pos20",
+     [
+      4
+     ]
+    ],
+    "label": "პოზიცია 20 დ.: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.486
+   },
+   {
+    "id": "H021",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e200",
+     [
+      4
+     ]
+    ],
+    "label": "EMA200-მდე: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.411
+   },
+   {
+    "id": "H022",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:pos20",
+     [
+      3
+     ]
+    ],
+    "label": "პოზიცია 20 დ.: q4/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.558
+   },
+   {
+    "id": "H023",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:atrq",
+     [
+      0
+     ]
+    ],
+    "label": "ATR კვინტილი: q1/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.475
+   },
+   {
+    "id": "H024",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:junk",
+     [
+      0
+     ]
+    ],
+    "label": "junk tier: J0 სუფთა",
+    "direction": "-",
+    "I_recent_2017_26": -0.447
+   },
+   {
+    "id": "H025",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret20",
+     [
+      2
+     ]
+    ],
+    "label": "ret 20 დ.: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.394
+   },
+   {
+    "id": "H026",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "a",
+     "PHYS:E1"
+    ],
+    "label": "PHYS:E1",
+    "direction": "-",
+    "I_recent_2017_26": -0.388
+   },
+   {
+    "id": "H027",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:rsi",
+     [
+      3
+     ]
+    ],
+    "label": "RSI: q4/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.381
+   },
+   {
+    "id": "H028",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:dd60",
+     [
+      1
+     ]
+    ],
+    "label": "ვარდნა 60 დ.: q2/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.367
+   },
+   {
+    "id": "H029",
+    "signal": "EDGE:Zone-Retest",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:ZRT"
+     ],
+     "dense": []
+    },
+    "context": [
+     "a",
+     "PHYS:M0"
+    ],
+    "label": "PHYS:M0",
+    "direction": "-",
+    "I_recent_2017_26": -0.347
+   },
+   {
+    "id": "H030",
+    "signal": "EDGE:HighBase-15mDip",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:HB15"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:atrq",
+     [
+      4
+     ]
+    ],
+    "label": "ATR კვინტილი: q5/5",
+    "direction": "+",
+    "I_recent_2017_26": 2.521
+   },
+   {
+    "id": "H031",
+    "signal": "EDGE:HighBase-15mDip",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:HB15"
+     ],
+     "dense": []
+    },
+    "context": [
+     "a",
+     "ne_suffix:N"
+    ],
+    "label": "ne_suffix:N",
+    "direction": "-",
+    "I_recent_2017_26": -0.923
+   },
+   {
+    "id": "H032",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:rsi",
+     [
+      0
+     ]
+    ],
+    "label": "RSI: q1/5",
+    "direction": "+",
+    "I_recent_2017_26": 4.342
+   },
+   {
+    "id": "H033",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e200",
+     [
+      3
+     ]
+    ],
+    "label": "EMA200-მდე: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 1.131
+   },
+   {
+    "id": "H034",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:junk",
+     [
+      1
+     ]
+    ],
+    "label": "junk tier: J1 მყიფე",
+    "direction": "+",
+    "I_recent_2017_26": 0.538
+   },
+   {
+    "id": "H035",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret20",
+     [
+      4
+     ]
+    ],
+    "label": "ret 20 დ.: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -6.147
+   },
+   {
+    "id": "H036",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:pos20",
+     [
+      3
+     ]
+    ],
+    "label": "პოზიცია 20 დ.: q4/5",
+    "direction": "-",
+    "I_recent_2017_26": -5.439
+   },
+   {
+    "id": "H037",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e20",
+     [
+      3
+     ]
+    ],
+    "label": "EMA20-მდე: q4/5",
+    "direction": "-",
+    "I_recent_2017_26": -5.17
+   },
+   {
+    "id": "H038",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:rsi",
+     [
+      3
+     ]
+    ],
+    "label": "RSI: q4/5",
+    "direction": "-",
+    "I_recent_2017_26": -5.018
+   },
+   {
+    "id": "H039",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e20",
+     [
+      2
+     ]
+    ],
+    "label": "EMA20-მდე: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -4.293
+   },
+   {
+    "id": "H040",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:rsi",
+     [
+      2
+     ]
+    ],
+    "label": "RSI: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -4.014
+   },
+   {
+    "id": "H041",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:rsi",
+     [
+      1
+     ]
+    ],
+    "label": "RSI: q2/5",
+    "direction": "-",
+    "I_recent_2017_26": -2.711
+   },
+   {
+    "id": "H042",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret5",
+     [
+      4
+     ]
+    ],
+    "label": "ret 5 დ.: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -2.578
+   },
+   {
+    "id": "H043",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e200",
+     [
+      4
+     ]
+    ],
+    "label": "EMA200-მდე: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.728
+   },
+   {
+    "id": "H044",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret20",
+     [
+      2
+     ]
+    ],
+    "label": "ret 20 დ.: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.627
+   },
+   {
+    "id": "H045",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:junk",
+     [
+      0
+     ]
+    ],
+    "label": "junk tier: J0 სუფთა",
+    "direction": "-",
+    "I_recent_2017_26": -0.634
+   },
+   {
+    "id": "H046",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret5",
+     [
+      2
+     ]
+    ],
+    "label": "ret 5 დ.: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.603
+   },
+   {
+    "id": "H047",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret20",
+     [
+      1
+     ]
+    ],
+    "label": "ret 20 დ.: q2/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.554
+   },
+   {
+    "id": "H048",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret60",
+     [
+      2
+     ]
+    ],
+    "label": "ret 60 დ.: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.525
+   },
+   {
+    "id": "H049",
+    "signal": "EDGE:RTB-Base 🟡watch",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:RTB🟡"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:atrchg",
+     [
+      2
+     ]
+    ],
+    "label": "ATR ცვლილება: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.451
+   },
+   {
+    "id": "H050",
+    "signal": "EDGE:QZ-Capit-Rev",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:QZC"
+     ],
+     "dense": []
+    },
+    "context": [
+     "a",
+     "PHYS:S3D"
+    ],
+    "label": "PHYS:S3D",
+    "direction": "-",
+    "I_recent_2017_26": -0.778
+   },
+   {
+    "id": "H051",
+    "signal": "EDGE:🎯Confluence≥3",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🎯3"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e200",
+     [
+      3
+     ]
+    ],
+    "label": "EMA200-მდე: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.972
+   },
+   {
+    "id": "H052",
+    "signal": "EDGE:🎯Confluence≥3",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🎯3"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:atrq",
+     [
+      1
+     ]
+    ],
+    "label": "ATR კვინტილი: q2/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.826
+   },
+   {
+    "id": "H053",
+    "signal": "EDGE:🎯Confluence≥3",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🎯3"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:band",
+     [
+      2
+     ]
+    ],
+    "label": "ფასის ზოლი: ≥$89",
+    "direction": "+",
+    "I_recent_2017_26": 0.685
+   },
+   {
+    "id": "H054",
+    "signal": "EDGE:🎯Confluence≥3",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🎯3"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:junk",
+     [
+      0
+     ]
+    ],
+    "label": "junk tier: J0 სუფთა",
+    "direction": "-",
+    "I_recent_2017_26": -0.722
+   },
+   {
+    "id": "H055",
+    "signal": "EDGE:🎯Confluence≥3",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🎯3"
+     ],
+     "dense": []
+    },
+    "context": [
+     "a",
+     "PHYS:S3D"
+    ],
+    "label": "PHYS:S3D",
+    "direction": "-",
+    "I_recent_2017_26": -0.594
+   },
+   {
+    "id": "H056",
+    "signal": "EDGE:🎯Confluence≥4",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🎯4"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:e200",
+     [
+      3
+     ]
+    ],
+    "label": "EMA200-მდე: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 1.437
+   },
+   {
+    "id": "H057",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret60",
+     [
+      4
+     ]
+    ],
+    "label": "ret 60 დ.: q5/5",
+    "direction": "+",
+    "I_recent_2017_26": 1.856
+   },
+   {
+    "id": "H058",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:dd60",
+     [
+      0
+     ]
+    ],
+    "label": "ვარდნა 60 დ.: q1/5",
+    "direction": "+",
+    "I_recent_2017_26": 1.353
+   },
+   {
+    "id": "H059",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret20",
+     [
+      0
+     ]
+    ],
+    "label": "ret 20 დ.: q1/5",
+    "direction": "+",
+    "I_recent_2017_26": 1.17
+   },
+   {
+    "id": "H060",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:band",
+     [
+      1
+     ]
+    ],
+    "label": "ფასის ზოლი: $21-89",
+    "direction": "+",
+    "I_recent_2017_26": 0.91
+   },
+   {
+    "id": "H061",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret20",
+     [
+      2
+     ]
+    ],
+    "label": "ret 20 დ.: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.662
+   },
+   {
+    "id": "H062",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret20",
+     [
+      1
+     ]
+    ],
+    "label": "ret 20 დ.: q2/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.139
+   },
+   {
+    "id": "H063",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "C:atrq",
+     [
+      0
+     ]
+    ],
+    "label": "ATR კვინტილი: q1/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.071
+   },
+   {
+    "id": "H064",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:dd60",
+     [
+      2
+     ]
+    ],
+    "label": "ვარდნა 60 დ.: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.968
+   },
+   {
+    "id": "H065",
+    "signal": "EDGE:🧊Coil-Floor",
+    "signal_def": {
+     "atoms": [
+      "EDGEP:🧊CF"
+     ],
+     "dense": []
+    },
+    "context": [
+     "d",
+     "P:ret60",
+     [
+      1
+     ]
+    ],
+    "label": "ret 60 დ.: q2/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.887
+   },
+   {
+    "id": "H066",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:ret60",
+     [
+      3
+     ]
+    ],
+    "label": "ret 60 დ.: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 2.182
+   },
+   {
+    "id": "H067",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:atrchg",
+     [
+      3
+     ]
+    ],
+    "label": "ATR ცვლილება: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 1.19
+   },
+   {
+    "id": "H068",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "sig_conso"
+    ],
+    "label": "sig_conso",
+    "direction": "+",
+    "I_recent_2017_26": 1.051
+   },
+   {
+    "id": "H069",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:dd60",
+     [
+      3
+     ]
+    ],
+    "label": "ვარდნა 60 დ.: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 1.036
+   },
+   {
+    "id": "H070",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:volr",
+     [
+      3
+     ]
+    ],
+    "label": "მოცულობა / 20 დ.: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.972
+   },
+   {
+    "id": "H071",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "PHYS:RN·U"
+    ],
+    "label": "PHYS:RN·U",
+    "direction": "+",
+    "I_recent_2017_26": 0.908
+   },
+   {
+    "id": "H072",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "vol_bucket:N"
+    ],
+    "label": "vol_bucket:N",
+    "direction": "+",
+    "I_recent_2017_26": 0.885
+   },
+   {
+    "id": "H073",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "bar_line5:PB-R2H"
+    ],
+    "label": "bar_line5:PB-R2H",
+    "direction": "+",
+    "I_recent_2017_26": 0.824
+   },
+   {
+    "id": "H074",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "C:atrq",
+     [
+      1
+     ]
+    ],
+    "label": "ATR კვინტილი: q2/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.723
+   },
+   {
+    "id": "H075",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "PHYS:K1U"
+    ],
+    "label": "PHYS:K1U",
+    "direction": "+",
+    "I_recent_2017_26": 0.704
+   },
+   {
+    "id": "H076",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "C:junk",
+     [
+      0
+     ]
+    ],
+    "label": "junk tier: J0 სუფთა",
+    "direction": "+",
+    "I_recent_2017_26": 0.651
+   },
+   {
+    "id": "H077",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:e50",
+     [
+      3
+     ]
+    ],
+    "label": "EMA50-მდე: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.646
+   },
+   {
+    "id": "H078",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:ret5",
+     [
+      4
+     ]
+    ],
+    "label": "ret 5 დ.: q5/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.606
+   },
+   {
+    "id": "H079",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "rsi2_state:R2H"
+    ],
+    "label": "rsi2_state:R2H",
+    "direction": "+",
+    "I_recent_2017_26": 0.592
+   },
+   {
+    "id": "H080",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:e20",
+     [
+      3
+     ]
+    ],
+    "label": "EMA20-მდე: q4/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.578
+   },
+   {
+    "id": "H081",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "PHYS:C1"
+    ],
+    "label": "PHYS:C1",
+    "direction": "+",
+    "I_recent_2017_26": 0.563
+   },
+   {
+    "id": "H082",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:e200",
+     [
+      1
+     ]
+    ],
+    "label": "EMA200-მდე: q2/5",
+    "direction": "+",
+    "I_recent_2017_26": 0.537
+   },
+   {
+    "id": "H083",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:pos20",
+     [
+      0
+     ]
+    ],
+    "label": "პოზიცია 20 დ.: q1/5",
+    "direction": "-",
+    "I_recent_2017_26": -5.46
+   },
+   {
+    "id": "H084",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "C:junk",
+     [
+      2
+     ]
+    ],
+    "label": "junk tier: J2 pump",
+    "direction": "-",
+    "I_recent_2017_26": -1.869
+   },
+   {
+    "id": "H085",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:ret5",
+     [
+      0
+     ]
+    ],
+    "label": "ret 5 დ.: q1/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.644
+   },
+   {
+    "id": "H086",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:atrchg",
+     [
+      4
+     ]
+    ],
+    "label": "ATR ცვლილება: q5/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.335
+   },
+   {
+    "id": "H087",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:volr",
+     [
+      0
+     ]
+    ],
+    "label": "მოცულობა / 20 დ.: q1/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.292
+   },
+   {
+    "id": "H088",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:dd60",
+     [
+      0
+     ]
+    ],
+    "label": "ვარდნა 60 დ.: q1/5",
+    "direction": "-",
+    "I_recent_2017_26": -1.036
+   },
+   {
+    "id": "H089",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:e20",
+     [
+      2
+     ]
+    ],
+    "label": "EMA20-მდე: q3/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.957
+   },
+   {
+    "id": "H090",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "PHYS:E0"
+    ],
+    "label": "PHYS:E0",
+    "direction": "-",
+    "I_recent_2017_26": -0.832
+   },
+   {
+    "id": "H091",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "d",
+     "P:ret60",
+     [
+      0
+     ]
+    ],
+    "label": "ret 60 დ.: q1/5",
+    "direction": "-",
+    "I_recent_2017_26": -0.762
+   },
+   {
+    "id": "H092",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "PHYS:K0"
+    ],
+    "label": "PHYS:K0",
+    "direction": "-",
+    "I_recent_2017_26": -0.664
+   },
+   {
+    "id": "H093",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "sig_l5"
+    ],
+    "label": "sig_l5",
+    "direction": "-",
+    "I_recent_2017_26": -0.648
+   },
+   {
+    "id": "H094",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "PHYS:RA·U"
+    ],
+    "label": "PHYS:RA·U",
+    "direction": "-",
+    "I_recent_2017_26": -0.598
+   },
+   {
+    "id": "H095",
+    "signal": "S2D bear rally",
+    "signal_def": {
+     "atoms": [
+      "PHYS:S2D"
+     ],
+     "dense": [
+      [
+       "P:ret20",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "context": [
+     "a",
+     "vol_bucket:L"
+    ],
+    "label": "vol_bucket:L",
+    "direction": "-",
+    "I_recent_2017_26": -0.587
+   }
+  ]
+ },
+ "first_test": "per context STOP if the forward paired difference has the wrong sign",
+ "bar": "CONFIRMED = right sign AND BH q < 0.10 AND |difference| >= 0.5 pp AND >= 40 paired days; WEAK = right sign AND one-sided p < 0.05 (uncorrected); else NULL",
+ "if_confirmed": "a proposal per confirmed context (brain-proposal, user ✅) — nothing changes before that",
+ "seed": 20261124
+}
