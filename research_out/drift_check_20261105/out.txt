@@ -1,0 +1,5 @@
+coil_floor         hist fire-days  5222 (2004-03-02..) mean +0.37 · post -0.34 on 53 days · percentile: consecutive-block  24.0 % · random-days  14.4 % · worst block -5.87 · blocks below post 1239/5170
+d_l1_reversal      hist fire-days  4390 (2004-01-02..) mean +0.01 · post -0.88 on 60 days · percentile: consecutive-block  17.9 % · random-days  16.2 % · worst block -2.99 · blocks below post 776/4331
+engulf_absorb_rev  hist fire-days  4321 (2004-03-02..) mean +0.11 · post -1.48 on 48 days · percentile: consecutive-block   4.3 % · random-days   4.3 % · worst block -3.28 · blocks below post 182/4274
+gem1_capbounce     hist fire-days   197 (2021-10-26..) mean +0.77 · post -2.20 on 22 days · percentile: consecutive-block   5.1 % · random-days   5.6 % · worst block -3.28 · blocks below post 9/176
+l34cont            hist fire-days  1174 (2004-01-05..) mean +0.22 · post -0.86 on 21 days · percentile: consecutive-block  30.0 % · random-days  28.9 % · worst block -6.72 · blocks below post 346/1154
