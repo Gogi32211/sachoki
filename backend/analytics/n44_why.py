@@ -9,7 +9,12 @@ Per signal S (default: every live Brain edge with a historical Edge book, plus t
      a context that did not replicate can never appear in an explanation ("no reason" beats an invented one)
  (4) failure types: SHAP vectors of failed fires (A_idio < 0) → k-means, k = 3..8 by silhouette; each type is named by its
      2-3 strongest (most negative) contexts and checked as a rule (S ∧ those contexts) in the validate folds
-Output lake/why/<slug>.json + <slug>.model.txt; explain(S, ticker, d) = base + contributions + nearest failure type."""
+Output lake/why/<slug>.json + <slug>.model.txt; explain(S, ticker, d) = base + contributions + nearest failure type.
+
+RECENT layer (user 2026-11-05, "2017-26 fena"): the same interaction on 2017-01 → last matured fire, INCLUDING the 2023-26 HOLDOUT
+and the 2021+ prod-only marks; the signal = hist Edge fires up to 2021-09 + its prod code (EDGEP) after. "Recent-replicated" =
+|I| ≥ 0.3, same sign in ≥ 7 of the 10 years, FDR q < 0.05. Labelled IN-SAMPLE and UNCONFIRMED: a context seen here can only be
+confirmed by a FORWARD test (its HOLDOUT is used), and it never enters an explanation."""
 import os, sys, json, time, math, re, hashlib
 import numpy as np, pandas as pd
 from scipy.stats import norm
@@ -169,16 +174,83 @@ def _model_and_types(lab, S, rS, rep, X):
             "failure_types": types, "silhouette": round(float(sc), 3), "k": int(k)}
 
 
+def _prod_code(S):
+    """EDGE:<title> → its prod code atom EDGEP:<code> (edge_replay SETUPS title → column → DISPLAY_SETUPS code)."""
+    import edge_replay as er
+    col = dict(er.SETUPS).get(S[5:]) if S.startswith("EDGE:") else None
+    code = {v: k for k, v in er.DISPLAY_SETUPS}.get(col)
+    return f"EDGEP:{code}" if code else None
+
+
+def build_recent(lab_r, S, log=print):
+    """the 2017-26 layer on a holdout-inclusive Lab (descriptive, in-sample)."""
+    from .discovery import _inter, wstat, DENSE, NB
+    t0 = time.time(); lo = int(np.searchsorted(lab_r.days, "2017-01-01")); W = np.zeros(lab_r.D, bool); W[lo:] = True
+    if S.startswith("S2D"):
+        X = [("a", "PHYS:S2D"), ("d", "P:ret20", (4,))]; rS = lab_r.rows(X); prod = None
+    else:
+        rS = lab_r.rows([("a", S)]); prod = _prod_code(S)
+        cut = int(np.searchsorted(lab_r.days, "2021-10-01"))
+        if prod and prod in lab_r.st.idx:
+            rS = np.union1d(rS[lab_r.day[rS] < cut], lab_r.rows([("a", prod)])[lab_r.day[lab_r.rows([("a", prod)])] >= cut])
+    rS = rS[W[lab_r.day[rS]]]; aX = lab_r.agg(rS)
+    if aX[0].sum() < 1000:
+        return None
+    yr = np.array([int(d[:4]) for d in lab_r.days]); years = list(range(2017, int(yr[lab_r.day[rS]].max()) + 1))
+    terms = [("d", v, (b,)) for v in DENSE for b in range(NB.get(v, 5))]
+    buf = np.zeros(lab_r.N, bool); buf[rS] = True; cnt = []
+    for j, nm in enumerate(lab_r.st.meta["names"]):
+        if lab_r.st.meta["nrows"][j] < 300 or nm in (S, prod):
+            continue
+        k = int(buf[lab_r.st.atom_rows(nm)].sum())
+        if 300 <= k < 0.98 * len(rS):
+            cnt.append((k, nm))
+    terms += [("a", nm) for _, nm in sorted(cnt, reverse=True)[:150]]
+    rows = []
+    for c in terms:
+        rc = rS[np.isin(np.asarray(lab_r.dense[c[1]][rS]), c[2])] if c[0] == "d" else rS[lab_r.has(c[1], rS)]
+        Xc = lab_r.agg(rc)
+        if Xc[0].sum() < 300:
+            continue
+        fa, fi, v = _inter(aX, Xc, lab_r.call(c), lab_r.U)
+        I, se, dd = wstat(fi, v, W)
+        if not (np.isfinite(I) and dd >= 100):
+            continue
+        per = [wstat(fi, v, W & (yr == y))[0] for y in years]
+        agree = sum(1 for x in per if np.isfinite(x) and np.sign(x) == np.sign(I))
+        cov = (lab_r.st.meta.get("coverage") or {}).get(c[1]) if c[0] == "a" else None
+        rows.append({"ctx": list(c), "label": _lab(c), "share": round(float(Xc[0].sum() / aX[0].sum()), 3), "I": round(I, 3), "se": round(se, 3),
+                     "I_A": round(wstat(fa, v, W)[0], 3), "years": {str(y): (None if not np.isfinite(x) else round(x, 2)) for y, x in zip(years, per)},
+                     "agree": agree, "n_years": len(years), "new_mark": bool(cov) and not cov.get("hist", True)})
+    T = pd.DataFrame(rows)
+    if T.empty:
+        return None
+    T["q"] = _bh(2 * norm.sf(np.abs(T.I / T.se)))
+    T["recent_rep"] = (T.I.abs() >= 0.3) & (T.agree >= np.ceil(0.7 * T.n_years)) & (T.q < 0.05)
+    R = T[T.recent_rep]
+    log(f"N4.4 recent {S}: {len(T)} contexts · recent-replicated {len(R)}", f"[{time.time()-t0:.0f}s]")
+    rec = lambda D: [{k: r[k] for k in ("ctx", "label", "share", "I", "I_A", "years", "agree", "n_years", "q", "new_mark")} for _, r in D.iterrows()]
+    return {"window": f"2017-01 → {lab_r.days[int(lab_r.day[rS].max())]}", "fires": int(aX[0].sum()), "prod_code": prod,
+            "level_A": round(float((aX[1][aX[0] > 0] / aX[0][aX[0] > 0]).mean()), 3),
+            "helpers": rec(R[R.I > 0].sort_values("I", ascending=False)), "hurters": rec(R[R.I < 0].sort_values("I")),
+            "label": "IN-SAMPLE · UNCONFIRMED — uses the 2023-26 HOLDOUT; only a forward test can confirm a context seen here"}
+
+
 def build(signals=None, log=print):
     from .discovery import Lab
     lab = Lab(log=log); sigs = signals or default_signals() + ["S2D bear rally"]
+    lab_r = Lab(log=log, holdout=True)
     idx = []
     for S in sigs:
         try:
             o = build_one(lab, S, log)
             if o:
+                o["recent"] = build_recent(lab_r, S, log)
+                json.dump(o, open(os.path.join(WHY, slug(S) + ".json"), "w"), indent=1, ensure_ascii=False, default=str)
+            if o:
+                rc = o.get("recent") or {}
                 idx.append({"signal": S, "slug": slug(S), "helpers": len(o["helpers"]), "hurters": len(o["hurters"]), "types": len(o["failure_types"]),
-                            "level_A": o["level_A"], "fires": o["fires_2004_22"]})
+                            "level_A": o["level_A"], "fires": o["fires_2004_22"], "recent": len(rc.get("helpers", [])) + len(rc.get("hurters", []))})
         except Exception as e:
             log("N4.4 failed", S, repr(e)[:200])
     json.dump({"built": time.strftime("%FT%T"), "signals": idx}, open(os.path.join(WHY, "index.json"), "w"), indent=1, ensure_ascii=False)

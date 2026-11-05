@@ -63,7 +63,7 @@ def tname(t):
 class Lab:
     """everything the miners and the gate read, loaded once (≈ 2.5 GB)."""
 
-    def __init__(self, log=print, shuffle=False):
+    def __init__(self, log=print, shuffle=False, holdout=False):
         from .engine import Store
         self.log = log; st = self.st = Store.get(); t0 = time.time()
         self.N = st.N; self.days = st.days; self.D = len(st.days)
@@ -71,6 +71,9 @@ class Lab:
         yA = np.asarray(st.Akind["book60"], np.float64); yI = np.asarray(st.AI["book60"], np.float64)
         hold = int(np.searchsorted(self.days, HOLD))
         self.ok = np.asarray(st.elig) & np.isfinite(yA) & np.isfinite(yI) & (self.day < hold)
+        if holdout:                                       # 🔍 recent-regime layer only (descriptive): matured rows up to today
+            M = np.asarray(st.Mkind["book60"])
+            self.ok = np.asarray(st.elig) & np.isfinite(yA) & np.isfinite(yI) & (M >= 0) & (M <= self.D - 1)
         if shuffle:                                       # negative control: outcomes permuted across rows WITHIN each day
             rng = np.random.default_rng(20261124); idx = np.flatnonzero(self.ok)
             dd = self.day[idx]; o = np.lexsort((rng.random(len(idx)), dd)); src = idx[o]; dst = idx[np.argsort(dd, kind="stable")]
@@ -589,6 +592,19 @@ def run(budget="full", shuffle=False, miners="ABC", log=print, out=None):
     return G, summ
 
 
+def _cum(G):
+    """cumulative funnel in the gate's real order (cheap checks first, placebo after Romano-Wolf, batch PBO last)."""
+    m = np.ones(len(G), bool); out = [["კანდიდატი (miner-ებმა იპოვეს)", int(len(G))]]
+    for g, lab in (("g1", "1 გამეორდა ახალ წლებში"), ("g3", "3 ფაქტორის გარეშეც"), ("g4", "4 ყოველი ნაწილი საჭიროა"), ("g6", "6 ≥ 2 ფასის ზოლში"),
+                   ("g7", "7 junk-ის და კუდის გარეშეც")):
+        m &= G[g].fillna(False).to_numpy(bool); out.append([lab, int(m.sum())])
+    if "rw_p" in G:
+        m &= (G.rw_p < 0.05).fillna(False).to_numpy(bool); out.append(["5 მრავალჯერადი ტესტი (Romano-Wolf)", int(m.sum())])
+    m &= G.g2.fillna(False).to_numpy(bool); out.append(["2 placebo (დროის ძვრა)", int(m.sum())])
+    m &= G.survivor.fillna(False).to_numpy(bool); out.append(["batch PBO + junk-only → გადარჩა", int(m.sum())])
+    return out
+
+
 def read(batch=None, limit=400):
     """⛏ reader: the batch list (newest first) and one batch's funnel + candidates (survivors first, then by stage reached)."""
     if not os.path.isdir(OUTD):
@@ -606,6 +622,11 @@ def read(batch=None, limit=400):
                                 "Istar_A", "se_A", "days", "I_idio", "I_J0", "I_wins", "bands", "t_oos", "rw_p", "bh_q", "p_placebo", "g1", "g2", "g3", "g4", "g5", "g6",
                                 "g7", "junk_only", "placebo_n", "survivor", "killed_by", "stage") if c in G]
             out["batch"] = b; out["rows"] = json.loads(G[cols].head(int(limit)).to_json(orient="records", force_ascii=False))
+            out["funnel_cum"] = _cum(G)
+            sh = b + "_shuffled"
+            if os.path.exists(os.path.join(OUTD, sh, "candidates.parquet")):
+                out["funnel_cum_shuffled"] = _cum(pd.read_parquet(os.path.join(OUTD, sh, "candidates.parquet")))
+                out["shuffled_summary"] = json.load(open(os.path.join(OUTD, sh, "summary.json")))
     return out
 
 

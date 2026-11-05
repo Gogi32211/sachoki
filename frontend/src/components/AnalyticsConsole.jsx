@@ -539,6 +539,38 @@ const GATES = [['g1', '1 გამეორება', 'validate fold-ები�
   ['g4', '4 კომპონენტები', 'ყოველი ნაწილის მოხსნა ამცირებს შედეგს'], ['g6', '6 ფასის ზოლები', '≥ 2 ზოლში იგივე ნიშანი'],
   ['g7', '7 junk / კუდი', 'J0-ზე და 1/99 %-ით შეკვეცილზეც იგივე ნიშანი'], ['g2', '2 placebo', 'დროში ციკლური ძვრა 200× → p < 0.01'], ['g5', '5 მრავალჯ. ტესტი', 'Romano-Wolf p < 0.05 ყველა კანდიდატზე ერთად (block bootstrap); batch PBO ≤ 0.3']]
 const MINER = { A: 'A beam', B: 'B ხეები', C: 'C თანმიმდ.' }
+// how the discovery engine works — the pipeline in plain Georgian + the real-vs-shuffled funnel of the selected batch
+const STEPS = [
+  ['📥', 'მონაცემი', '2004-22 ყოველი აქციის ყოველი დღე: ~2,100 Superchart მარკი, Edge fire-ები, ფასის გზა, კონტექსტი. 2023-26 დაკეტილია (HOLDOUT): ძრავა მას ვერ ხედავს.'],
+  ['⛏', '3 miner ეძებს', 'A: სიგნალს თითო-თითოდ უმატებს პირობას (სიღრმე ≤ 4). B: LightGBM-ის ხეებიდან წესები. C: „ჯერ A, მერე B“ თანმიმდევრობები. თითოეული მხოლოდ DISCOVER წლებში ეძებს, 7 მოძრავ ფანჯარაში.'],
+  ['🚪', '7 პირობის კარიბჭე', 'ყოველი კანდიდატი მოწმდება იმ წლებზე, რომლებიც miner-ს არ უნახავს (2009-22, 7 ორწლიანი fold), და კიდევ 6 პირობით. ერთი პირობის ჩავარდნა = კანდიდატი მოკლულია.'],
+  ['🧪', 'უარყოფითი კონტროლი', 'იგივე ძრავა ეშვება მონაცემზე, სადაც შედეგები ყოველი დღის შიგნით აირია. იქ არაფერი უნდა გავიდეს. თუ გადის, კარიბჭე გაფუჭებულია.'],
+  ['🗡📜', 'აუდიტი → დალუქული ტესტი', 'გადარჩენილს სკეპტიკოსი (A5) ცდის მოკვლას, მერე გეგმა ილუქება და 2023-26 HOLDOUT ერთხელ იკითხება, შემდეგ forward.'],
+  ['🤖', 'Brain მხოლოდ ✅-ით', 'forward-ით დადასტურებული წინადადებად მიდის. მაგალითი: S2D bear rally → HOLDOUT −1.83 → Brain ×0.5 → forward 2027-08-02.'],
+]
+function DiscoveryExplainer({ d, S }) {
+  const real = d.funnel_cum || [], sh = d.funnel_cum_shuffled || [], SS = d.shuffled_summary
+  const max = Math.max(1, ...real.map(r => r[1]))
+  return (
+    <div className="mb-4 space-y-3">
+      <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-2">{STEPS.map(([ic, t, x], i) => (
+        <div key={t} className="rounded border border-slate-800 bg-slate-900/40 p-2 text-[11px] leading-snug"><div className="text-[12px] font-semibold text-slate-200 mb-1">{i + 1}. {ic} {t}</div><div className="text-slate-400">{x}</div></div>))}</div>
+      {real.length > 0 && <div className="rounded border border-slate-800 p-2">
+        <div className="text-[12px] font-semibold text-slate-200 mb-1">ბოლო batch სიტყვებით</div>
+        <div className="text-[12px] text-slate-300 mb-2">{S.n_eval?.toLocaleString()} კომბინაცია შემოწმდა → {real[0][1]} მივიდა კარიბჭემდე → {real[1]?.[1]} გამეორდა ახალ წლებში → <b>{real[real.length - 1][1]} გადარჩა</b>.
+          {sh.length > 0 && <> იგივე ძრავა არეულ მონაცემზე: {SS?.n_eval?.toLocaleString()} ცდა → {sh[1]?.[1]} გამეორდა → {sh[sh.length - 1][1]} გადარჩა. <span className="text-emerald-300">ანუ რაც რეალურ მონაცემზე გადის, ხმაური არ არის.</span></>}</div>
+        <table className="text-[12px] w-full max-w-3xl"><thead className="text-slate-500"><tr><th className="text-left">ეტაპი (რიგით)</th><th className="text-left w-1/2">რეალური</th><th className="text-left">არეული (კონტროლი)</th></tr></thead>
+          <tbody>{real.map(([lab, n], i) => (
+            <tr key={lab}><td className="pr-3 py-0.5 text-slate-300 whitespace-nowrap">{lab}</td>
+              <td className="pr-3"><div className="flex items-center gap-2"><div className="h-2.5 rounded bg-sky-600" style={{ width: `${Math.max(2, 100 * Math.sqrt(n / max))}%` }} /><span className="font-mono text-slate-200">{n}</span></div></td>
+              <td className="font-mono text-slate-400">{sh[i]?.[1] ?? '—'}</td></tr>))}</tbody></table>
+        <div className="text-[11px] text-slate-500 mt-1">ზოლის სიგრძე ფესვურ მასშტაბშია, რომ მცირე რიცხვებიც ჩანდეს. SPA p {S.spa_p ?? '—'} (რეალური) vs {SS?.spa_p ?? '—'} (არეული): ჯობია თუ არა საუკეთესო კანდიდატი ნულს ყველა ცდის გათვალისწინებით.</div>
+      </div>}
+      <div className="rounded border border-amber-800/50 bg-amber-950/20 p-2 text-[12px] text-amber-100/90">ამ ძრავამ ჯერ ერთი რეალური შედეგი მოიტანა: 11 veto, რომლებმაც placebo-ს ჩათვლით ყველა პირობა გაიარეს, Romano-Wolf-ზე კი ზღვარზე ჩავარდნენ, წავიდა დალუქულ HOLDOUT ტესტზე (VETO_HOLDOUT_V1). დადასტურდა 1: S2D bear rally (−1.83). დანარჩენი შეიძლება მხოლოდ ერთ ეპოქაში მუშაობდა (G3 ოჯახი 2022-ის შემდეგ შებრუნდა). ამიტომაა ეს ნაბიჯები: ნაპოვნი ≠ დადასტურებული.</div>
+    </div>
+  )
+}
+
 function Discovery() {
   const [d, setD] = useState(null); const [b, setB] = useState(''); const [only, setOnly] = useState(false)
   useEffect(() => { api.analyticsDiscovery(b).then(setD).catch(() => {}) }, [b])
@@ -555,7 +587,7 @@ function Discovery() {
         <span className="text-slate-400">ცდები <b className="text-slate-200">{S.n_eval?.toLocaleString()}</b> · კანდიდატები <b className="text-slate-200">{S.candidates}</b> · გადარჩენილი <b className={S.survivors ? 'text-emerald-300' : 'text-slate-200'}>{S.survivors}</b> · PBO {S.pbo ?? '—'} · SPA p {S.spa_p != null ? S.spa_p.toFixed(3) : '—'} · RW {S.rw_n ?? '—'} · FDR {S.bh_n ?? '—'} · {Math.round((S.seconds || 0) / 60)} წთ</span>
         <label className="ml-2 text-slate-400"><input type="checkbox" checked={only} onChange={e => setOnly(e.target.checked)} /> მხოლოდ გადარჩენილი</label>
       </div>
-      <div className="flex flex-wrap gap-1 mb-3">{GATES.map(([g, l, t]) => <div key={g} title={t} className="rounded border border-slate-800 px-2 py-1 text-[11px]"><span className="text-slate-400">{l}</span> <b className="text-slate-200">{S.funnel?.[g] ?? '—'}</b></div>)}</div>
+      <DiscoveryExplainer d={d} S={S} />
       <div className="overflow-auto max-h-[620px] rounded border border-slate-800">
         <table className="w-full text-[12px]">
           <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'miner', 'მხარე', 'ნაპოვნია', 'validate fold-ები', 'I* (A)', 'A_idio', 'J0 / შეკვ.', 'ზოლები', 'placebo p', 'RW p', 'BH q', 'შედეგი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
@@ -642,11 +674,20 @@ function Why() {
     <div>
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">რატომ მუშაობს სიგნალი ზოგ fire-ზე და ზოგზე არა. ნაჩვენებია მხოლოდ ის კონტექსტები, რომლებიც <b>გამეორდა</b>: იგივე ნიშანი 2004-08-ში და 7 validate fold-იდან ≥ 5-ში, |ეფექტი| ≥ 0.3, FDR q &lt; 0.05. დანარჩენი ახსნად არ ითვლება. ისწავლა 2004-22-ზე, HOLDOUT-ის გარეშე.</p>
       <select value={sig} onChange={e => setSig(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5 mb-3"><option value="">აირჩიე სიგნალი…</option>
-        {(idx?.signals || []).map(s => <option key={s.signal} value={s.signal}>{s.signal} · {s.helpers}▲ {s.hurters}▼ · {s.types} ტიპი</option>)}</select>
+        {(idx?.signals || []).map(s => <option key={s.signal} value={s.signal}>{s.signal} · {s.helpers}▲ {s.hurters}▼ · {s.types} ტიპი{s.recent != null ? ` · 🕐 ${s.recent}` : ''}</option>)}</select>
       {card && <div className="space-y-3">
         <div className="text-[12px] text-slate-400">2004-22: {card.fires_2004_22.toLocaleString()} fire · {card.days} დღე · A {fmt(card.level_A)} · ფაქტორის გარეშე {fmt(card.level_idio)} · შემოწმდა {card.contexts_tested} კონტექსტი</div>
         <div><div className="text-[12px] font-semibold text-emerald-300 mb-1">▲ ეხმარება</div><Ctx rows={card.helpers} good={true} /></div>
         <div><div className="text-[12px] font-semibold text-red-300 mb-1">▼ ავნებს</div><Ctx rows={card.hurters} good={false} /></div>
+        {card.recent && <div className="rounded border border-amber-800/60 bg-amber-950/10 p-2">
+          <div className="text-[12px] font-semibold text-amber-200">🕐 ბოლო რეჟიმი {card.recent.window} · IN-SAMPLE · დაუდასტურებელი</div>
+          <div className="text-[11px] text-amber-100/70 mb-2">აქ ჩანს, რა მუშაობს ბოლო წლებში: 2023-26 HOLDOUT და 2021-ის შემდეგ შექმნილი მარკებიც შედის. პირობა: |ეფექტი| ≥ 0.3, ≥ 70 % წლებში იგივე ნიშანი, FDR q &lt; 0.05. ეს <b>ახსნაში არ შედის</b> და მხოლოდ forward ტესტით დადასტურდება. {card.recent.prod_code ? `სიგნალი: ისტორიული fire-ები 2021-09-მდე + prod კოდი ${card.recent.prod_code}.` : ''} fire-ები {card.recent.fires?.toLocaleString()} · A {fmt(card.recent.level_A)}</div>
+          {['helpers', 'hurters'].map(k => (card.recent[k] || []).length > 0 && <table key={k} className="w-full text-[12px] mb-2"><thead className="text-slate-500"><tr><th className="text-left px-2">{k === 'helpers' ? '▲ ეხმარება' : '▼ ავნებს'}</th><th className="text-left px-2">წილი</th><th className="text-left px-2">interaction</th><th className="text-left px-2">წლები 2017 →</th></tr></thead>
+            <tbody>{card.recent[k].map(r => <tr key={r.label} className="border-t border-slate-800"><td className="px-2 py-1 font-mono">{r.label}{r.new_mark && <span className="ml-1 text-[10px] px-1 rounded bg-amber-900/70 text-amber-200">2021+</span>}</td>
+              <td className="px-2 py-1 text-slate-400">{(r.share * 100).toFixed(0)}%</td><td className={`px-2 py-1 font-mono ${tone(r.I)}`}>{fmt(r.I)}</td>
+              <td className="px-2 py-1 font-mono">{Object.values(r.years || {}).map((x, i) => <span key={i} className={`mr-1 ${x == null ? 'text-slate-600' : (x > 0) === (r.I > 0) ? 'text-emerald-300' : 'text-red-300'}`}>{x == null ? '·' : x.toFixed(1)}</span>)} <span className="text-slate-500">{r.agree}/{r.n_years}</span></td></tr>)}</tbody></table>)}
+          {!(card.recent.helpers?.length || card.recent.hurters?.length) && <div className="text-[12px] text-slate-500">ბოლო რეჟიმშიც არცერთი მყარი კონტექსტი.</div>}
+        </div>}
         {card.failure_types?.length > 0 && <div><div className="text-[12px] font-semibold text-slate-300 mb-1">წარუმატებლობის ტიპები (წაგებული fire-ების SHAP-ის კლასტერები, k = {card.k})</div>
           <table className="w-full text-[12px]"><tbody>{card.failure_types.map(t => <tr key={t.type} className="border-t border-slate-800">
             <td className="px-2 py-1 text-slate-400">{(t.share_of_failures * 100).toFixed(0)}%</td>
