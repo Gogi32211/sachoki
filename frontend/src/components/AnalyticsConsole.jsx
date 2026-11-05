@@ -667,7 +667,53 @@ function Why() {
   )
 }
 
-const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ']]
+// ─────────────────────────── 🧩 nodes (the DAG, live) ───────────────────────────
+function Nodes() {
+  const [d, setD] = useState(null); const [sel, setSel] = useState(null)
+  useEffect(() => { api.analyticsNodes().then(setD).catch(() => {}); const t = setInterval(() => api.analyticsNodes().then(setD).catch(() => {}), 60000); return () => clearInterval(t) }, [])
+  if (d?.error) return <div className="text-red-300 text-[13px]">{d.error}</div>
+  if (!d?.nodes) return <div className="text-[12px] text-slate-500">იტვირთება…</div>
+  const cols = {}; d.nodes.forEach(n => { (cols[n.depth] = cols[n.depth] || []).push(n) })
+  const BW = 150, BH = 46, GX = 36, GY = 14, P = 10
+  const pos = {}; Object.entries(cols).forEach(([c, ns]) => ns.forEach((n, i) => { pos[n.id] = { x: P + Number(c) * (BW + GX), y: P + i * (BH + GY) } }))
+  const W = P * 2 + (Math.max(...Object.keys(cols).map(Number)) + 1) * (BW + GX), H = P * 2 + Math.max(...Object.values(cols).map(v => v.length)) * (BH + GY)
+  const color = n => n.last_run?.state === 'fail' || n.last_run?.state === 'error' ? '#7f1d1d' : n.age_h == null ? '#334155' : n.age_h <= (n.schedule === 'შაბათობით' ? 24 * 8 : 36) ? '#064e3b' : '#78350f'
+  const S = sel && d.nodes.find(n => n.id === sel)
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">ანალიტიკის ცენტრის კვანძები: ისარი = დამოკიდებულება. მწვანე = ახლახან განახლდა, ყვითელი = მოძველდა, წითელი = ბოლო გაშვება ჩავარდა, ნაცრისფერი = ჯერ არ გაშვებულა. ⛔ = კარიბჭე (FAIL აჩერებს ქვემოთ ყველაფერს), ⚙️ = მძიმე (ერთდროულად მხოლოდ ერთი). დააჭირე კვანძს დეტალებისთვის. გვერდი ყოველ წუთს ახლდება.</p>
+      <div className="overflow-x-auto rounded border border-slate-800 bg-slate-950/40"><svg viewBox={`0 0 ${W} ${H}`} style={{ width: W, maxWidth: 'none' }}>
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b" /></marker></defs>
+        {d.nodes.flatMap(n => n.deps.map(dp => pos[dp] && <line key={dp + n.id} x1={pos[dp].x + BW} y1={pos[dp].y + BH / 2} x2={pos[n.id].x} y2={pos[n.id].y + BH / 2} stroke="#475569" strokeWidth="1.2" markerEnd="url(#ar)" />))}
+        {d.nodes.map(n => <g key={n.id} onClick={() => setSel(n.id)} style={{ cursor: 'pointer' }}>
+          <rect x={pos[n.id].x} y={pos[n.id].y} width={BW} height={BH} rx="6" fill={color(n)} stroke={sel === n.id ? '#38bdf8' : '#1e293b'} strokeWidth={sel === n.id ? 2 : 1} />
+          <text x={pos[n.id].x + 8} y={pos[n.id].y + 18} fontSize="11" fill="#e2e8f0" fontFamily="monospace">{n.gate ? '⛔ ' : n.resource === 'heavy' ? '⚙️ ' : ''}{n.id}</text>
+          <text x={pos[n.id].x + 8} y={pos[n.id].y + 34} fontSize="9.5" fill="#94a3b8">{n.updated ? `${n.updated.slice(5)} · ${n.age_h} სთ` : 'არ გაშვებულა'}{n.schedule === 'შაბათობით' ? ' · შაბ.' : ''}</text>
+        </g>)}
+      </svg></div>
+      {S && <div className="mt-3 rounded border border-slate-800 bg-slate-900/40 p-3 text-[12px]">
+        <div className="flex items-center gap-2"><b className="font-mono text-slate-100">{S.id}</b><span className="text-slate-400">{S.title}</span><button onClick={() => setSel(null)} className="ml-auto text-slate-400">✖</button></div>
+        <div className="text-slate-200 mt-1">{S.desc}</div>
+        <div className="grid sm:grid-cols-2 gap-x-6 gap-y-0.5 mt-2 text-slate-400">
+          <div>დამოკიდებულია: <span className="font-mono text-slate-300">{S.deps.join(', ') || '—'}</span></div>
+          <div>რესურსი: {S.resource}{S.gate ? ' · კარიბჭე' : ''} · {S.schedule}</div>
+          <div>შედეგი: <span className="font-mono">{S.artifact}</span></div>
+          <div>განახლდა: {S.updated || '—'} ({S.age_h ?? '—'} სთ წინ)</div>
+          <div>ბოლო გაშვება (ორკესტრატორი): {S.last_run ? `${S.last_run.state} · ${S.last_run.at} · ${S.last_run.secs ?? '—'} წმ` : 'ხელით ან ჯერ არ ყოფილა'}</div>
+          <div>მედიანური ხანგრძლივობა: {S.median_secs ?? '—'} წმ</div>
+        </div>
+      </div>}
+      <div className="grid lg:grid-cols-2 gap-4 mt-4">
+        <div><div className="text-[12px] font-semibold text-slate-300 mb-1">🕐 დღის განრიგი</div>
+          <table className="text-[12px]"><tbody>{d.schedule.map(([t, w]) => <tr key={t}><td className="pr-3 font-mono text-slate-300 whitespace-nowrap">{t}</td><td className="text-slate-400">{w}</td></tr>)}</tbody></table></div>
+        <div><div className="text-[12px] font-semibold text-slate-300 mb-1">🤖 აგენტები (Claude) და მათი skill-ები</div>
+          <table className="text-[12px]"><tbody>{d.agents.map(a => <tr key={a.id} className="border-t border-slate-800"><td className="pr-2 font-mono text-sky-300">{a.id}</td><td className="pr-2 text-slate-200">{a.role}</td><td className="pr-2 font-mono text-slate-400">{a.skills}</td><td className="text-slate-500">{a.when}</td></tr>)}</tbody></table></div>
+      </div>
+    </div>
+  )
+}
+
+const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ'], ['nodes', '🧩 ნოდები']]
 export default function AnalyticsConsole() {
   const [tab, setTab] = useState('console')
   return (
@@ -676,7 +722,7 @@ export default function AnalyticsConsole() {
         {TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
       </div>
       {tab === 'console' && <Console />}
-      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home /> : tab === 'why' ? <Why /> : <Factors />}</div>}
+      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home /> : tab === 'why' ? <Why /> : tab === 'nodes' ? <Nodes /> : <Factors />}</div>}
     </div>
   )
 }

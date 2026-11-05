@@ -4717,6 +4717,16 @@ def api_analytics_tournament(signal: str = ""):
         return {"error": str(e)[:300]}
 
 
+@app.get("/api/analytics/nodes")
+def api_analytics_nodes():
+    """🧩 The Analytics Center DAG: every node, what it does, its artefact's last update, its last orchestrator run; the agents."""
+    try:
+        from analytics.orchestrator import node_map
+        return node_map()
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
 @app.get("/api/analytics/home")
 def api_analytics_home(rebuild: bool = False):
     """🏠 Today's analytics report (N7.3): belief moves with the reason, factor weather, tournament, discovery, drift / forward /
