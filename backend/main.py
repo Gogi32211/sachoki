@@ -4622,6 +4622,68 @@ def api_brain_overview():
     return out
 
 
+@app.get("/api/analytics/atoms")
+def api_analytics_atoms(q: str = "", limit: int = 60):
+    """🔬 Analytics Center (phase 2): search the atom store — Superchart marks, Edge fires (EDGE: hist / EDGEP: prod),
+    path-feature bins (P:) and context (C:). Read-only, memory-mapped."""
+    try:
+        from analytics.engine import search_atoms
+        return {"atoms": search_atoms(q, min(int(limit), 300))}
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
+@app.post("/api/analytics/eval")
+def api_analytics_eval(body: dict = Body(...)):
+    """🔬 Evaluate ANY combination (analytics/engine.py docstring): standard report — h5/h10/h20/Book60, day-cluster CI, block
+    CI, date-matched placebo, years / eras / SPY regime / price band / persistence, components + interaction. Every call goes to
+    the trial ledger. Descriptive only — a verdict needs the replication gate + a sealed study."""
+    try:
+        from analytics.engine import evaluate
+        return evaluate(body)
+    except KeyError as e:
+        return {"error": f"unknown atom: {e}"}
+    except Exception as e:
+        log.exception("analytics eval failed")
+        return {"error": str(e)[:300]}
+
+
+@app.get("/api/analytics/ledger")
+def api_analytics_ledger(limit: int = 50):
+    """🔬 The trial ledger: every combination evaluated (console, agents, miners), newest first."""
+    import json as _json
+    from analytics.engine import LEDGER
+    try:
+        with open(LEDGER) as f:
+            rows = [_json.loads(l) for l in f.read().splitlines()[-int(limit):]]
+        return {"trials": rows[::-1]}
+    except FileNotFoundError:
+        return {"trials": []}
+
+
+@app.get("/api/analytics/status")
+def api_analytics_status():
+    """🔬 Lake status: contract gates, the last orchestrator runs, atom store build stamp."""
+    import json as _json, glob as _glob
+    from analytics import paths as _ap
+    out = {"contract": {}, "runs": [], "atoms": None}
+    for p in _glob.glob(os.path.join(_ap.CONTRACT, "status_*.json")):
+        try:
+            d = _json.load(open(p)); out["contract"][d["stage"]] = {"gate": d["gate"], "at": d["at"], "failed": d["failed"]}
+        except Exception:
+            pass
+    try:
+        out["runs"] = [_json.loads(l) for l in open(_ap.RUNS).read().splitlines()[-30:]][::-1]
+    except Exception:
+        pass
+    try:
+        m = _json.load(open(os.path.join(_ap.LAKE, "atoms", "atoms.json")))
+        out["atoms"] = {"built": m["built"], "sparse": len(m["names"]), "dense": len(m["dense"])}
+    except Exception:
+        pass
+    return out
+
+
 @app.get("/api/brain/day-trace")
 def api_brain_day_trace(rebuild: bool = False):
     """🧭 The last paper-loop run as a funnel + one row per fired ticker (stage reached, why it stopped) — written by

@@ -42,3 +42,8 @@ nodes:
     deps: [n11_outcomes]
     resource: light
     gate: true
+  - id: n21_atoms
+    title: "N2.1-N2.2 atom store (marks, Edge fires, path features, context)"
+    cmd: analytics.n21_atoms
+    deps: [n06_marks, n06_outcomes]
+    resource: heavy

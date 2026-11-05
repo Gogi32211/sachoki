@@ -21,6 +21,7 @@ const TickerAnalysisPanel   = lazy(() => import('./components/TickerAnalysisPane
 const PersonalWatchlistPanel= lazy(() => import('./components/PersonalWatchlistPanel'))
 const SuperchartPanel       = lazy(() => import('./components/SuperchartPanel'))
 const BrainPanel            = lazy(() => import('./components/BrainPanel'))
+const AnalyticsConsole      = lazy(() => import('./components/AnalyticsConsole'))
 const SetupsBoardPanel      = lazy(() => import('./components/SetupsBoardPanel'))
 const AtomicScanPanel       = lazy(() => import('./components/AtomicScanPanel'))
 const AtomicJournalPanel    = lazy(() => import('./components/AtomicJournalPanel'))
@@ -75,6 +76,7 @@ const TAB_GROUPS = [
     tabs: [
       { id: 'dashboard',  label: '🏠 Dashboard' },
       { id: 'brain',      label: '🧠 Brain' },
+      { id: 'analytics',  label: '🔬 Analytics' },
       { id: 'edge',       label: '✅ Edge' },
       { id: 'edgereplay', label: '🔁 Edge Replay' },
       { id: 'seqrules',   label: '🧬 Robust Seqs' },
@@ -160,7 +162,7 @@ const TF_OPTIONS = ['1w', '1d', '4h', '1h', '30m', '15m']
 
 // Tabs that manage their own chart or don't need the global chart
 // superchart now embeds its own unified CodeCandleChart, so hide the global one there
-const NO_CHART_TABS = new Set(['turbo', 'dashboard', 'brain', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'triangles', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
+const NO_CHART_TABS = new Set(['turbo', 'dashboard', 'brain', 'analytics', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'triangles', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
 
 export default function App() {
   const [watchlist, setWatchlist] = useState(
@@ -373,6 +375,7 @@ export default function App() {
           {activeTab === 'superchart'     && <SuperchartPanel initialTicker={selected} initialTf={tf} initialTrade={chartTrade} onTickerChange={(t, f) => { setScTicker(t); setScTf(f) }} />}
           {activeTab === 'day1h'          && <SuperchartPanel key="sc1h" initialTicker={selected} initialTf="1d" with1H onTickerChange={(t, f) => { setScTicker(t); setScTf(f) }} />}
           {activeTab === 'brain'          && <BrainPanel onSelectTicker={handleSelect} onOpenChart={handleOpenChart} />}
+          {activeTab === 'analytics'      && <AnalyticsConsole />}
           {activeTab === 'sectors'        && <SectorAnalysisPanel onSelectTicker={handleSelect} />}
           {activeTab === 'globalmkts'     && <GlobalMarketsPanel onOpenChart={handleOpenChart} />}
           {activeTab === 'analyze'        && <TickerAnalysisPanel onAddToWatchlist={handleAddTicker} onChartChange={setAnalyzeChart} />}
