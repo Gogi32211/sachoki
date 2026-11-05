@@ -1,0 +1,25 @@
+[   51s] hist candidates 2203508
+[   63s] seed 20261124 done
+[   75s] seed 20261125 done
+[   86s] seed 20261126 done
+[  100s] seed 20261127 done
+[  116s] seed 20261128 done
+[  132s] seed 20261129 done
+[  148s] seed 20261130 done
+[  166s] seed 20261131 done
+[  184s] seed 20261132 done
+[  203s] seed 20261133 done
+[  209s] prod candidates 628200
+[  212s] seed 20261124 done
+[  214s] seed 20261125 done
+[  217s] seed 20261126 done
+[  219s] seed 20261127 done
+[  221s] seed 20261128 done
+[  223s] seed 20261129 done
+[  225s] seed 20261130 done
+[  228s] seed 20261131 done
+[  230s] seed 20261132 done
+[  232s] seed 20261133 done
+[  232s] F20 NO_CLEAR_DIFFERENCE {'sharpe_better': 25, 'runs': 50, 'sharpe_med': [0.053, 0.095], 'd_maxdd_med': -0.35, 'maxdd_med': [-69.16, -68.18], 'd_cagr_med': -0.39, 'cagr_med': [-1.86, -0.56]} {'sharpe_better': 47, 'runs': 50, 'sharpe_med': [0.4, 0.228], 'd_maxdd_med': 1.71, 'maxdd_med': [-48.57, -50.0], 'd_cagr_med': 3.31, 'cagr_med': [6.38, 2.56]} {'sharpe_better': 25, 'runs': 50, 'sharpe_med': [0.139, 0.127], 'd_maxdd_med': 2.95, 'maxdd_med': [-31.68, -33.53], 'd_cagr_med': 0.09, 'cagr_med': [0.66, 0.46]}
+[  232s] F25 NO_CLEAR_DIFFERENCE {'sharpe_better': 28, 'runs': 50, 'sharpe_med': [0.056, 0.095], 'd_maxdd_med': -0.32, 'maxdd_med': [-68.78, -68.18], 'd_cagr_med': 0.17, 'cagr_med': [-1.84, -0.56]} {'sharpe_better': 37, 'runs': 50, 'sharpe_med': [0.379, 0.228], 'd_maxdd_med': 1.71, 'maxdd_med': [-47.12, -50.0], 'd_cagr_med': 3.0, 'cagr_med': [5.97, 2.56]} {'sharpe_better': 30, 'runs': 50, 'sharpe_med': [0.197, 0.127], 'd_maxdd_med': 2.41, 'maxdd_med': [-30.87, -33.53], 'd_cagr_med': 0.86, 'cagr_med': [1.96, 0.46]}
+[  232s] done {'F20': 'NO_CLEAR_DIFFERENCE', 'F25': 'NO_CLEAR_DIFFERENCE'}
