@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import AnalyticsCanvas from './AnalyticsCanvas'
 import MotionLab from './MotionLab'
+import { TabGuide, AnalyticsMap, TAB_HELP } from './AnalyticsGuide'
+import { T } from './analyticsGlossary'
 import { api } from '../api'
 
 // 🔬 Analytics Center — 🧪 console (phase 2, docs/analytics_brain_architecture.html N2.3).
@@ -256,6 +258,9 @@ function Console() {
   const gates = status?.contract || {}
   return (
     <div className="p-4 text-slate-200 max-w-7xl">
+      <div className="mb-3"><TabGuide compact icon="🧪" title="კონსოლი — ნებისმიერი კომბინაციის შემოწმება" question="რა ხდება ხოლმე, როცა ჩარტზე ჩნდება X (და Y)? როგორ მოძრაობს ფასი ამის შემდეგ 5 / 10 / 20 / 60 დღეში?"
+        use={['1. დაამატე პირობა: დაწერე ნიშნის სახელი (Edge სეტაპი, Superchart-ის მარკი…) ან Superchart-ზე ბარის ღილაკით „→ კონსოლი“ — ჩაამატებს იმ ბარის ყველა ნიშანს.', '2. საჭიროებისამებრ: ლაგი (X დღით ადრე), ფანჯარა, თანმიმდევრობა („ჯერ A, მერე B“), კონტექსტი (RS, SPY, ფასის ზოლი).', '3. „შეფასება“ → ანგარიში: შედეგი h5 / h10 / h20 / Book60-ზე, წლები, ეპოქები, კომპონენტები და placebo.', '4. ეს აღწერაა, არა ვერდიქტი: თუ საინტერესოა, მთხოვე დალუქული ტესტი.']}
+        how={<>მონაცემი: ანალიტიკის ლეიკი 2004-26 (ყოველი აქციის ყოველი დღე). ყოველ შემთხვევაზე — რა მოხდა შემდეგ, <T k="A">A</T>-თი (მსგავს აქციებთან შედარებით). ითვლება <b>დღეები</b>, არა ტრეიდები (ერთ დღეს 100 ერთნაირი სიგნალი = 1 დღე). <T k="placebo">placebo</T> = იგივე რაოდენობის შემთხვევითი დღეები.</>} /></div>
       <div className="flex items-center gap-3 flex-wrap mb-1">
         <h2 className="text-base font-semibold text-slate-100">🔬 Analytics · 🧪 კონსოლი</h2>
         {['bars', 'marks', 'outcomes'].map(s => gates[s] && (
@@ -302,6 +307,83 @@ function Console() {
 }
 
 
+// ─────────────────────────── 🧭 tab guides (UX phase 2, user 2026-11-05) ───────────────────────────
+// question → today's answer from the tab's own live data → how to use → how it is computed
+const pc = p => p == null ? '—' : `${Math.round(p * 100)}%`
+function gWeather(d) {
+  const rows = d?.rows || []; const strong = rows.filter(r => r.p_next6_cal >= 0.65), weak = rows.filter(r => r.p_next6_cal != null && r.p_next6_cal <= 0.35)
+  const top = [...rows].filter(r => r.p_next6_cal != null).sort((a, b) => b.p_next6_cal - a.p_next6_cal).slice(0, 3)
+  return { icon: '🌦', title: 'სიგნალების ამინდი', question: 'რომელი სიგნალი მუშაობს ახლა და რამდენად ვენდოთ მას მომდევნო 6 თვეში?',
+    answer: rows.length ? <>{d.as_of}: {rows.length} სიგნალიდან <b className="text-emerald-300">{strong.length}</b>-ს აქვს მაღალი შანსი (≥ 65 %), რომ მომდევნო 6 თვე პლიუსში იქნება; <b className="text-red-300">{weak.length}</b>-ს — დაბალი (≤ 35 %). ყველაზე ძლიერი ახლა: {top.map(r => `${r.signal} (${pc(r.p_next6_cal)})`).join(', ')}.</> : null,
+    use: ['სეტაპის აღებამდე ნახე მისი „P(6 თვე > 0)“: ≥ 65 % მწვანეა, ≤ 35 % წითელი. ეს სეტაპის ზოგადი ამინდია, არა ერთი ტრეიდის გარანტია.',
+          'დააჭირე სტრიქონს → გრაფიკი: რისი სჯეროდა სისტემას ყოველ თვეს (ლურჯი) და რა მოხდა რეალურად (წერტილები).',
+          '„2021+“ = ისტორია მოკლეა და in-sample — ფრთხილად. „ფაქტორის გარეშე“ ბევრად დაბალია? → სიგნალი ბაზრის ტალღაზე მიდის (მაგ. RS), თავისით კი არა.',
+          'win $ / avg + / avg − / PF — იგივე ფულის ენაზე: რამდენჯერ მოიგო და რამდენს.'],
+    how: <>ყოველი სიგნალის ყოველი დასრულებული ტრეიდი (<T k="book60">Book60</T>, <T k="A">A</T>). ყოველი თვის ბოლოს „დონე“ ახლდება (Kalman: იწყება ოჯახის საშუალოდან და ყოველი ახალი თვით იძვრის). შემდეგ — ალბათობა, რომ მომდევნო 6 თვის საშუალო &gt; 0; ის <b>კალიბრირებულია</b>: როცა წერს 70 %, ისტორიულად ~70 % მართლდებოდა. კლასი: static = დროში არ იცვლება, variable = იცვლება. „⚔️ ჩემპიონი“ = ტურნირში გამარჯვებული მეთოდის ალბათობა.</> }
+}
+function gDiff(d) {
+  const r = d?.rows?.[0]
+  return { icon: '📅', title: 'თარიღების შედარება', question: 'რა შეიცვალა სისტემის რწმენაში ორ თარიღს შორის — და რატომ?',
+    answer: d && !d.error && r ? <>{d.a} → {d.b}: {d.signals} სიგნალიდან ალბათობა გაიზარდა <b>{d.up}</b>-ზე. ყველაზე დიდი ცვლილება: <b className="font-mono">{r.signal}</b> {pc(r.p_a)} → {pc(r.p_b)} — {r.why}.</> : null,
+    use: ['აირჩიე ორი თარიღი (მაგ. თვის დასაწყისი და დღეს) → „შედარება“.',
+          'სვეტი „რატომ“: ცვლილება ახალი ტრეიდებიდან მოდის, ფაქტორიდან (მთელი ბაზრის ტალღა) თუ კლასის შეცვლიდან.',
+          'თუ ცვლილება ფაქტორიდანაა — სიგნალი თავად არ შეცვლილა, ბაზარი შეიცვალა.'],
+    how: <>ორივე თარიღზე ვიღებთ 🌦 რწმენის ბარათს — <b>მხოლოდ იმ დღემდე ცნობილი მონაცემით</b> — და ვადარებთ ალბათობას, დონეს და „ფაქტორის გარეშე“ დონეს; ვითვლით, რამდენი ახალი ტრეიდი დასრულდა შუაში. ზემოთ — ფაქტორები ორივე თარიღზე.</> }
+}
+function gFactors(d) {
+  const ks = d?.pct ? Object.keys(d.pct) : []; const hi = ks.sort((a, b) => d.pct[b] - d.pct[a])[0], lo = ks[ks.length - 1]
+  return { icon: '🧭', title: 'ფაქტორები', question: 'რას აჯილდოებს ბაზარი ახლა — ძლიერ აქციებს, დაცემულებს, ზრდილებს, მცირეებს?',
+    answer: hi ? <>ბოლო 60 დღე: ყველაზე მეტად ჯილდოვდება <b>{FNAME[hi]}</b> (20 წლის <T k="pct">{d.pct[hi]}-ე პერცენტილი</T>), ყველაზე ნაკლებად — <b>{FNAME[lo]}</b> ({d.pct[lo]}-ე).</> : null,
+    use: ['RS ფაქტორი მაღალია → ყველა სიგნალი, რომელიც ძლიერ აქციებზე ზის, „უკეთ მუშაობს“ ბაზრის გამო, არა სიგნალის გამო.',
+          'Reversal მაღალი = ვარდნის ყიდვის პერიოდია; Momentum მაღალი = ძლიერის ყიდვის პერიოდია.',
+          'პერცენტილი = რამდენად უჩვეულოა ახლანდელი მნიშვნელობა 20 წელთან შედარებით (90+ ან 10− = უჩვეულო).'],
+    how: <>ყოველ დღეს ყველა აქციის <T k="book60">Book60</T> შედეგს ვხსნით 5 თვისებით — RS, momentum (60 დღე), reversal (5 დღე), ვარდნა (60 დღე), ზომა — რეგრესიით. კოეფიციენტი = რამდენს აძლევდა ბაზარი ამ თვისებას იმ დღეს; ხაზი = 60-დღიანი საშუალო. ქვემოთ — კალიბრაცია: რამდენად მართლდება 🌦-ის ალბათობები.</> }
+}
+function gTournament(d) {
+  return { icon: '⚔️', title: 'ტურნირი', question: 'რომელ მეთოდს ვენდოთ სიგნალის მომავლის პროგნოზისთვის — და რამდენად სანდოა „P(6 თვე > 0)“?',
+    answer: d?.champion ? <>ჩემპიონი: <b className="text-amber-200">{FDESC[d.champion]?.[0] || d.champion}</b>{/NOT hold/.test(d.champion_note || '') ? <> — მაგრამ უპირატესობა <b>სუსტია</b>: Kalman-თან სხვაობა {(d.champion_note.match(/p ([\d.]+)/) || [])[1] ? `p ${(d.champion_note.match(/p ([\d.]+)/))[1]}` : ''}, 5 მეთოდის შედარების კორექციის შემდეგ ზღვარს ვერ გადის. ანუ მარტივი Kalman თითქმის ისეთივე კარგია.</> : <> — {d.champion_note}</>} 🌦-ის სვეტი „⚔️ ჩემპიონი“ მის ალბათობას აჩვენებს.</> : null,
+    use: ['თუ ჩემპიონი მარტივ Kalman-ს სანდოდ ვერ სჯობს, მარტივი მეთოდი საკმარისია — რთული მოდელი ტყუილად არ გვჭირდება.',
+          '„ECE კალიბრ.“ ≤ 0.03 (მწვანე) = ალბათობებს შეგიძლია ენდო როგორც ალბათობებს.',
+          'წლების ცხრილი: მეთოდი, რომელიც მხოლოდ ერთ ეპოქაში იგებს, სანდო არ არის.'],
+    how: <>ექვსი მეთოდი ყოველი თვის ბოლოს პროგნოზირებს ყოველი სიგნალის მომდევნო 6 თვეს — <b>მხოლოდ იმ დღემდე ცნობილი მონაცემით</b> (walk-forward). ქულები: log-score / Brier / ECE. ჩემპიონი = საუკეთესო 2017-26-ზე, თუ Kalman-ს სანდოდ სჯობს (Diebold-Mariano p &lt; 0.05).</> }
+}
+function gDiscovery(d, S) {
+  return { icon: '⛏', title: 'აღმოჩენები', question: 'არის თუ არა ახალი, ჯერ უცნობი კომბინაცია, რომელიც ნამდვილად მუშაობს (და არა შემთხვევით)?',
+    answer: S ? <>ბოლო batch ({S.batch}): <b>{S.n_eval?.toLocaleString()}</b> კომბინაცია შემოწმდა → {S.candidates} კანდიდატი → <b className={S.survivors ? 'text-emerald-300' : ''}>{S.survivors} გადარჩა</b>. {S.survivors ? '' : '0 ნორმალურია: კარიბჭე მკაცრია, რომ შემთხვევითობა არ გავიდეს.'}</> : null,
+    use: ['გადარჩენილი (მწვანე სტრიქონი) = კანდიდატი, არა წესი: შემდეგ — აუდიტი → დალუქული ტესტი → forward → მხოლოდ შენი ✅-ით Brain.',
+          'სვეტი „შედეგი ✖“: რომელმა პირობამ მოკლა — ასე ჩანს, რატომ არ უნდა ენდო ჩვეულებრივ „backtest-ში კარგს“.',
+          'არეული მონაცემის კონტროლი: იქ არაფერი უნდა გავიდეს; თუ გადის — ძრავა გაფუჭებულია.'],
+    how: <>miner-ები ეძებენ მხოლოდ DISCOVER წლებში; ყოველი კანდიდატი მოწმდება წლებზე, რომლებიც არ უნახავთ (2009-22, 7 <T k="fold">პერიოდი</T>); 2023-26 დაკეტილია. 7 პირობა: გამეორება, <T k="placebo">placebo</T>, ფაქტორის გარეშე, კომპონენტები, მრავალჯერადი ტესტი, ფასის ზოლები, junk / კუდი. ნაბიჯები დეტალურად — ქვემოთ.</> }
+}
+function gHome(d) {
+  const fw = (Array.isArray(d?.forward) ? d.forward : []).filter(x => x.status !== 'done').sort((a, b) => (a.read_on || '').localeCompare(b.read_on || ''))[0]
+  return { icon: '📰', title: 'დღევანდელი რეპორტი', question: 'რა შეიცვალა დღეს და რას უნდა მივაქციო ყურადღება?',
+    answer: d ? <>{d.alerts?.length ? <b className="text-amber-200">⚠️ {d.alerts.length} ალერტი</b> : <b className="text-emerald-300">✅ ალერტი არ არის</b>}{fw ? <> · უახლოესი forward წაკითხვა: <span className="font-mono">{fw.name}</span> {fw.read_on} ({fw.days_left} დღე)</> : null}{Array.isArray(d.drift) ? <> · drift: {d.drift.length} სიგნალი ცდება თავის რწმენას</> : null}.</> : null,
+    use: ['ყოველ დილით 1 წუთი: ალერტები → რწმენის დიდი ცვლილებები → forward თარიღები.',
+          'ალერტი = კვლევის რიგი, არა ვაჭრობის ბრძანება — ავტომატურად არაფერი იცვლება.',
+          'ჯანმრთელობა წითელია? → 🧩 ნოდები ან Brain → ჯანმრთელობა.'],
+    how: <>ღამის ანალიტიკის რეპორტი: რწმენის ცვლილებები (🌦), ფაქტორები (🧭), ტურნირი (⚔️), აღმოჩენა (⛏), drift (CUSUM — სიგნალი, რომელიც რამდენიმე თვე ზედიზედ ცდება თავის რწმენას) და დალუქული forward ტესტების თარიღები. დილის 08:20-ზე A1 აგენტი ამას მოკლე რეპორტად წერს.</> }
+}
+function gWhy(idx) {
+  const sg = idx?.signals || []; const h = sg.filter(s => s.helpers > 0).length, b = sg.filter(s => s.hurters > 0).length
+  return { icon: '🔍', title: 'რატომ', question: 'რატომ მუშაობს სიგნალი ზოგჯერ და ზოგჯერ არა? — რა პირობებში უკეთესია და რა პირობებში ავნებს?',
+    answer: sg.length ? <>{sg.length} სიგნალიდან <b className="text-emerald-300">{h}</b>-ს აქვს მყარი „დამხმარე“ კონტექსტი, <b className="text-red-300">{b}</b>-ს — მყარი „მავნებელი“. აირჩიე სიგნალი ქვემოთ.</> : null,
+    use: ['აირჩიე სიგნალი → ▲ ეხმარება / ▼ ავნებს: რა პირობებში მუშაობს უკეთ ან უარესად (მხოლოდ 20 წელს გამეორებული).',
+          'ერთი წაგებული ტრეიდის ასახსნელად: ჩაწერე ტიკერი და თარიღი → „ახსნა“.',
+          '🕐 ბოლო რეჟიმი — მხოლოდ იდეაა (in-sample), არა წესი; ფილტრად გამოყენებამდე დალუქული ტესტია საჭირო.'],
+    how: <>ყოველ სიგნალზე ვამოწმებთ ასობით კონტექსტს (RS, SPY, ფასის ზოლი, ბოლო მოძრაობა…): რამდენად იცვლება შედეგი (<T k="A">A</T>, ფაქტორის გარეშე), როცა კონტექსტი არის vs არ არის. ახსნად ითვლება მხოლოდ ის, რაც გამეორდა: იგივე ნიშანი 2004-08-ში და ≥ 5/7 <T k="fold">პერიოდში</T>, |ეფექტი| ≥ 0.3, მრავალჯერადი ტესტის კორექციით. „წარუმატებლობის ტიპები“ = წაგებული ტრეიდების ჯგუფები მოდელის ახსნით (SHAP).</> }
+}
+function NodesGuide() {
+  const [d, setD] = useState(null)
+  useEffect(() => { api.analyticsNodes().then(setD).catch(() => {}) }, [])
+  const ns = d?.nodes || []; const fail = ns.filter(n => ['fail', 'error'].includes(n.last_run?.state)).length, never = ns.filter(n => n.age_h == null).length
+  const stale = ns.filter(n => n.age_h != null && n.age_h > (n.schedule === 'შაბათობით' ? 24 * 8 : 36)).length
+  return <TabGuide compact icon="🧩" title="ნოდები — ანალიტიკის მანქანა" question="როგორ მუშაობს ანალიტიკის მანქანა და ყველაფერი განახლდა თუ არა?"
+    answer={ns.length ? <>{ns.length} კვანძი: <b className="text-emerald-300">{ns.length - fail - stale - never} განახლებული</b> · <b className="text-amber-300">{stale} მოძველებული</b> · <b className="text-red-300">{fail} ჩავარდნილი</b>{never ? ` · ${never} ჯერ არ გაშვებულა` : ''}.</> : null}
+    use={['მწვანე = რიგზეა. ყვითელი / წითელი = დააჭირე კვანძს → რა ჩავარდა და როდის.', 'წითელი ან ძველი მონაცემი → მითხარი „data-heal“ ან ნახე Brain → ჯანმრთელობა.', 'ისარი = დამოკიდებულება: თუ ზედა კვანძი ჩავარდა, ქვემოთ ყველაფერი ძველი რჩება.']}
+    how={<>ყოველ ღამე (მძიმე ნაწილი — შაბათობით) ორკესტრატორი უშვებს კვანძებს დამოკიდებულების რიგით: მონაცემი → კონტრაქტის შემოწმება (⛔ კარიბჭე: FAIL აჩერებს ყველაფერს ქვემოთ) → ატომები → შედეგები → რწმენა → ტურნირი → აღმოჩენა → რეპორტი. ⚙️ მძიმე კვანძი ერთდროულად მხოლოდ ერთი ეშვება (16 GB RAM).</>} />
+}
+
 // ─────────────────────────── 🌦 belief cards (N5.1) ───────────────────────────
 function BeliefChart({ signal }) {
   const [h, setH] = useState(null)
@@ -337,7 +419,7 @@ function Weather() {
   if (d?.error) return <div className="text-red-300 text-[13px]">{d.error}</div>
   const pill = p => p == null ? 'bg-slate-800 text-slate-400' : p >= 0.65 ? 'bg-emerald-800 text-emerald-100' : p >= 0.55 ? 'bg-emerald-950 text-emerald-200' : p <= 0.35 ? 'bg-red-900 text-red-100' : p <= 0.45 ? 'bg-red-950 text-red-200' : 'bg-slate-800 text-slate-300'
   return (
-    <div>
+    <TabGuide {...gWeather(d)}><div>
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">ყოველ სიგნალზე სისტემის რწმენა თვის ბოლოს: Kalman-ის დონე (ოჯახის საშუალოდან დაწყებული, ყოველ თვეს დასრულებული ვაჭრობებით ახლდება), ალბათობა, რომ შემდეგი 6 თვე დადებითი იქნება (კალიბრირებული), და კლასი: <b>static</b> = დროში არ იცვლება, <b>variable</b> = იცვლება. „ფაქტორის გარეშე“ = RS / momentum / სექტორის წილის გამოკლებით.</p>
       <div className="flex flex-wrap gap-2 items-center mb-2">
         <label className="text-[12px] text-slate-400">თარიღი <input type="date" value={asOf} onChange={e => setAsOf(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
@@ -377,7 +459,7 @@ function Weather() {
           </tbody>
         </table>
       </div>
-    </div>
+    </div></TabGuide>
   )
 }
 
@@ -388,7 +470,7 @@ function DateDiff() {
   useEffect(run, [])
   const FN = { rs: 'RS', mom: 'Momentum', rev: 'Reversal', dd: 'ვარდნა', size: 'ზომა' }
   return (
-    <div>
+    <TabGuide {...gDiff(d)}><div>
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">რისი სჯეროდა სისტემას ერთ თარიღზე და რისი სჯერა მეორეზე: ყველაზე დიდი ცვლილებები ალბათობაში და მიზეზი (რამდენი ახალი ვაჭრობა დასრულდა შუაში, ცვლილება ფაქტორიდან მოდის თუ თავად სიგნალიდან, შეიცვალა თუ არა კლასი).</p>
       <div className="flex flex-wrap gap-2 items-center mb-3">
         <label className="text-[12px] text-slate-400">A <input type="date" value={a} onChange={e => setA(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
@@ -416,7 +498,7 @@ function DateDiff() {
           </table>
         </div>
       </>}
-    </div>
+    </div></TabGuide>
   )
 }
 
@@ -434,7 +516,7 @@ function Factors() {
   const years = rows.map((r, i) => [r.d.slice(0, 4), i]).filter(([yy], i, a) => i === 0 || a[i - 1][0] !== yy).filter((_, i) => i % 2 === 0)
   const c = d.calibration
   return (
-    <div>
+    <TabGuide {...gFactors(d)}><div>
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">ფაქტორის შედეგი = რამდენს იღებდა იმ დღეს ყველა აქცია, რომელსაც ეს თვისება ჰქონდა (Book60, ყოველდღიური cross-section რეგრესია), 60-დღიანი საშუალო. მაგალითად RS-ის ზრდა ნიშნავს, რომ ბაზარი ძლიერ აქციებს აჯილდოებს; ასეთ დროს ყველა სიგნალი, რომელიც RS-ზე ზის, „უკეთ მუშაობს“ სიგნალის გამო კი არა, ფაქტორის გამო.</p>
       <div className="flex flex-wrap gap-3 mb-2">{Object.keys(FCOL).map(k => (
         <div key={k} className="text-[12px] flex items-center gap-1"><span className="inline-block w-3 h-0.5" style={{ background: FCOL[k] }} /> <span className="text-slate-300">{FNAME[k]}</span> <span className={`font-mono ${tone(d.last[k])}`}>{fmt(d.last[k])}</span> <span className="text-slate-500">({d.pct[k]}-ე პერცენტილი)</span></div>
@@ -453,7 +535,7 @@ function Factors() {
             <tbody>{(c.reliability_cal_test || []).map(([b, n, p, r]) => <tr key={b}><td className="pr-4 text-slate-400">{b}</td><td className="pr-4 font-mono">{n}</td><td className="pr-4 font-mono">{(p * 100).toFixed(0)}%</td><td className="font-mono">{(r * 100).toFixed(0)}%</td></tr>)}</tbody></table>
         </div>
       )}
-    </div>
+    </div></TabGuide>
   )
 }
 
@@ -478,7 +560,7 @@ function Tournament() {
   const x = i => P + i * (W - 2 * P) / Math.max(1, wh.length - 1); const y = v => H - P - v * (H - 2 * P)
   const yrs = wh.map((r, i) => [r.as_of.slice(0, 4), i]).filter(([yy], i, a) => i === 0 || a[i - 1][0] !== yy).filter((_, i) => i % 2 === 0)
   return (
-    <div>
+    <TabGuide {...gTournament(d)}><div>
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">ექვსი მეთოდი ყოველი თვის ბოლოს წინასწარმეტყველებს, რას მისცემს ყოველი სიგნალი შემდეგ 6 თვეში (μ ± σ). თითოეული სწავლობს <b>მხოლოდ</b> იმ წყვილებზე, რომელთა შედეგი იმ დღისთვის უკვე ცნობილი იყო (walk-forward, lookahead არ არის). ქულა: log-score (მაღალი = უკეთესი), Brier და ECE ალბათობისთვის „6 თვე &gt; 0“. ჩემპიონი = საუკეთესო 2017-26-ზე, თუ Diebold-Mariano ტესტით Kalman-ზე სანდოდ უკეთესია (p &lt; 0.05); თუ არა, Kalman რჩება.</p>
       <div className="mb-3 text-[13px]">🏆 ჩემპიონი: <b className="text-amber-200">{FDESC[d.champion]?.[0] || d.champion}</b> <span className="text-slate-500 text-[11px]">· {d.champion_note} · აგებულია {d.built}</span></div>
       {per.map(pn => (
@@ -531,7 +613,7 @@ function Tournament() {
           {ser.map((r, i) => r.y == null ? null : <circle key={i} cx={xs(i)} cy={ys(r.y)} r="2.2" fill="#e2e8f0" />)}
         </svg><div className="text-[11px] text-slate-500">თეთრი წერტილები = რეალური 6-თვიანი შედეგი; ხაზები = თითოეული მეთოდის პროგნოზი იმ თარიღზე</div></div>
       })()}
-    </div>
+    </div></TabGuide>
   )
 }
 
@@ -581,7 +663,7 @@ function Discovery() {
   const S = d.batches.find(x => x.batch === d.batch) || d.batches[0]
   const rows = (d.rows || []).filter(r => !only || r.survivor)
   return (
-    <div>
+    <TabGuide {...gDiscovery(d, S)}><div>
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">miner-ები ეძებენ კომბინაციებს ჩვენი ვარაუდების გარეშე და მხოლოდ DISCOVER ფანჯარაში (2004-დან). შემდეგ ყოველი კანდიდატი მოწმდება იმ VALIDATE წლებზე, რომლებიც miner-ს არ უნახავს (2009-22, 7 fold); 2023-26 HOLDOUT-ს არავინ ეხება. კარიბჭის 7 პირობა თანმიმდევრობით კლავს კანდიდატებს. რიცხვები = Book60 A (უჯრის საშუალოზე ზემოთ), დღის საშუალო, pp.</p>
       <div className="flex flex-wrap gap-2 items-center mb-2 text-[12px]">
         <select value={d.batch || ''} onChange={e => setB(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1 py-0.5">{d.batches.map(x => <option key={x.batch} value={x.batch}>{x.batch}{x.shuffled ? ' (უარყოფითი კონტროლი)' : ''}</option>)}</select>
@@ -610,12 +692,12 @@ function Discovery() {
             </tr>))}</tbody>
         </table>
       </div>
-    </div>
+    </div></TabGuide>
   )
 }
 
 // ─────────────────────────── 🏠 home (N7.3 daily report) ───────────────────────────
-function Home() {
+function Home({ onGo }) {
   const [d, setD] = useState(null); const [busy, setBusy] = useState(false)
   const load = (rb = false) => { setBusy(true); api.analyticsHome(rb).then(setD).catch(e => setD({ error: String(e) })).finally(() => setBusy(false)) }
   useEffect(() => load(false), [])
@@ -624,7 +706,7 @@ function Home() {
   const FN = { rs: 'RS', mom: 'Momentum', rev: 'Reversal', dd: 'ვარდნა', size: 'ზომა' }
   const mv = d.moves || {}; const fw = (Array.isArray(d.forward) ? d.forward : []).filter(x => x.status !== 'done'); const h = d.health || {}
   return (
-    <div className="space-y-4">
+    <div className="space-y-4"><AnalyticsMap onGo={onGo} /><TabGuide {...gHome(d)}><div className="space-y-4">
       <div className="flex items-center gap-3"><b className="text-slate-100 text-[14px]">ანალიტიკის დღე · {d.date}</b><span className="text-[11px] text-slate-500">აგებულია {d.built}</span>
         <button onClick={() => load(true)} disabled={busy} className="ml-auto text-[12px] px-2 py-0.5 rounded border border-slate-700 hover:bg-slate-800">{busy ? '…' : '↻ თავიდან'}</button></div>
       <div className={`rounded border p-2 text-[12px] ${d.alerts?.length ? 'border-amber-700 bg-amber-950/30' : 'border-emerald-800 bg-emerald-950/20'}`}>
@@ -656,7 +738,7 @@ function Home() {
         <div className="text-[12px] text-slate-300 font-semibold mb-1">⏳ forward წაკითხვები (დალუქული; თარიღამდე სკრიპტი არ ეშვება)</div>
         <table className="text-[12px]"><tbody>{fw.map(x => <tr key={x.name}><td className="pr-4 font-mono text-slate-200">{x.name}</td><td className="pr-4 text-slate-400">{x.read_on}</td><td className={`pr-4 ${x.status === 'DUE' ? 'text-amber-300' : 'text-slate-500'}`}>{x.status} · {x.days_left} დღე</td><td className="text-slate-500 font-mono">{x.seal}</td></tr>)}</tbody></table>
       </div>}
-    </div>
+    </div></TabGuide></div>
   )
 }
 
@@ -672,7 +754,7 @@ function Why() {
       <td className="px-2 py-1 font-mono">{(r.folds || []).map((x, i) => <span key={i} className={`mr-1 ${x == null ? 'text-slate-600' : (x > 0) === good ? 'text-emerald-300' : 'text-red-300'}`}>{x == null ? '·' : x.toFixed(1)}</span>)} <span className="text-slate-500">{r.agree}/7</span></td></tr>)}</tbody></table>
     : <div className="text-[12px] text-slate-500">არცერთი გამეორებული კონტექსტი</div>
   return (
-    <div>
+    <TabGuide {...gWhy(idx)}><div>
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">რატომ მუშაობს სიგნალი ზოგ fire-ზე და ზოგზე არა. ნაჩვენებია მხოლოდ ის კონტექსტები, რომლებიც <b>გამეორდა</b>: იგივე ნიშანი 2004-08-ში და 7 validate fold-იდან ≥ 5-ში, |ეფექტი| ≥ 0.3, FDR q &lt; 0.05. დანარჩენი ახსნად არ ითვლება. ისწავლა 2004-22-ზე, HOLDOUT-ის გარეშე.</p>
       <select value={sig} onChange={e => setSig(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5 mb-3"><option value="">აირჩიე სიგნალი…</option>
         {(idx?.signals || []).map(s => <option key={s.signal} value={s.signal}>{s.signal} · {s.helpers}▲ {s.hurters}▼ · {s.types} ტიპი{s.recent != null ? ` · 🕐 ${s.recent}` : ''}</option>)}</select>
@@ -706,7 +788,7 @@ function Why() {
           </div>)}
         </div>}
       </div>}
-    </div>
+    </div></TabGuide>
   )
 }
 
@@ -904,11 +986,12 @@ export default function AnalyticsConsole() {
   return (
     <div>
       <div className="flex gap-1 px-4 pt-3 border-b border-slate-800">
-        {TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
+        {TABS.map(([k, l]) => <button key={k} title={TAB_HELP[k]?.[2]} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
       </div>
       {tab === 'console' && <Console />}
+      {tab === 'nodes' && <div className="px-4 pt-4"><NodesGuide /></div>}
       {tab === 'nodes' && <AnalyticsCanvas />}
-      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : <Factors />}</div>}
+      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home onGo={setTab} /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : <Factors />}</div>}
     </div>
   )
 }
