@@ -190,6 +190,7 @@ export const api = {
   analyticsTournament: (signal = '') => get(`/api/analytics/tournament${signal ? '?signal=' + encodeURIComponent(signal) : ''}`),
   analyticsDiscovery: (batch = '') => get(`/api/analytics/discovery${batch ? '?batch=' + encodeURIComponent(batch) : ''}`),
   analyticsBarAtoms: (ticker, d) => get(`/api/analytics/bar-atoms?ticker=${encodeURIComponent(ticker)}&d=${d}`),
+  analyticsMotion: () => get('/api/analytics/motion'),
   analyticsNodes: () => get('/api/analytics/nodes'),
   analyticsHome: (rebuild = false) => get(`/api/analytics/home${rebuild ? '?rebuild=true' : ''}`),
   analyticsWhy: (signal = '') => get(`/api/analytics/why${signal ? '?signal=' + encodeURIComponent(signal) : ''}`),

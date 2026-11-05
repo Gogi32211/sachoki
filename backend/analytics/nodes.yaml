@@ -84,3 +84,26 @@ nodes:
     nightly: [--weekly]
     deps: [n05_factors, n07_junk]
     resource: heavy
+  - id: n82_persist
+    title: "L8.2 continuation / reversal map (motion lab) — Saturdays"
+    cmd: analytics.n82_persist
+    nightly: [--weekly]
+    deps: [n05_factors]
+    resource: heavy
+  - id: n81_anatomy
+    title: "L8.1 anatomy of big moves — Saturdays"
+    cmd: analytics.n81_anatomy
+    nightly: [--weekly]
+    deps: [n07_junk]
+    resource: heavy
+  - id: n83_life
+    title: "L8.3 life of a move (Kaplan-Meier legs) — Saturdays"
+    cmd: analytics.n83_life
+    nightly: [--weekly]
+    deps: [n21_atoms]
+    resource: light
+  - id: n84_regime
+    title: "L8.4 market regime transitions (nightly: today's state)"
+    cmd: analytics.n84_regime
+    deps: [n21_atoms]
+    resource: light

@@ -4717,6 +4717,23 @@ def api_analytics_tournament(signal: str = ""):
         return {"error": str(e)[:300]}
 
 
+@app.get("/api/analytics/motion")
+def api_analytics_motion():
+    """🌊 L8 motion lab: continuation / reversal map (L8.2), and the other motion modules as they are built."""
+    out = {}
+    try:
+        from analytics.n82_persist import read as _p
+        out["persist"] = _p()
+    except Exception as e:
+        out["persist"] = {"error": str(e)[:200]}
+    for mod, key in (("n81_anatomy", "anatomy"), ("n83_life", "life"), ("n84_regime", "regime")):
+        try:
+            m = __import__(f"analytics.{mod}", fromlist=["read"]); out[key] = m.read()
+        except Exception:
+            out[key] = None
+    return out
+
+
 @app.get("/api/analytics/nodes")
 def api_analytics_nodes():
     """🧩 The Analytics Center DAG: every node, what it does, its artefact's last update, its last orchestrator run; the agents."""

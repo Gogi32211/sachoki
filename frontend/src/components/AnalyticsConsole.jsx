@@ -755,7 +755,136 @@ function Nodes() {
   )
 }
 
-const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ'], ['nodes', '🧩 ნოდები']]
+// ─────────────────────────── 🌊 motion lab (L8) ───────────────────────────
+const SEGN = { all: ['ყველა'], band: ['<$21', '$21-89', '≥$89'], atrq: ['ATR q1', 'ATR q2', 'ATR q3', 'ATR q4', 'ATR q5'], rs: ['RS დაკარგული', 'RS intact'] }
+function Persist({ P }) {
+  const [fam, setFam] = useState('all'); const [sel, setSel] = useState(null)
+  if (!P?.rows?.length) return <div className="text-[12px] text-slate-500">ჯერ არ აწყობილა.</div>
+  const rows = P.rows.filter(r => r.fam === fam); const segs = [...new Set(rows.map(r => r.seg))].sort()
+  const Ls = [5, 20, 60], Hs = ['h5', 'h10', 'h20', 'book60']
+  const cell = (L, H, sg) => rows.find(r => r.L === L && r.H === H && r.seg === sg)
+  const col = ic => ic == null ? '#1e293b' : ic > 0 ? `rgba(16,185,129,${Math.min(0.85, Math.abs(ic) * 12)})` : `rgba(239,68,68,${Math.min(0.85, Math.abs(ic) * 12)})`
+  const S = sel && cell(...sel)
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">ყოველ დღეს, ყველა აქციაზე: <b>წარსული მოძრაობა</b> (ბოლო 5 / 20 / 60 დღე) და <b>რა მოყვა</b> მომდევნო 5 / 10 / 20 დღეში ან Book60-ში (იმავე დღის მსგავს აქციებთან შედარებით). <span className="text-emerald-300">მწვანე = მოძრაობა გრძელდება</span> (ზრდილი ზრდას აგრძელებს), <span className="text-red-300">წითელი = ბრუნდება</span> (ზრდილი ეცემა, დაცემული იზრდება). რიცხვი = rank IC; ქვემოთ = ზედა vs ქვედა 20 %-ის სხვაობა pp-ში. ✓ = მყარი: 2004-08-ში და 7 ორწლიანი ფანჯრიდან ≥ 5-ში იგივე ნიშანი, |t| ≥ 3. დააჭირე უჯრას წლებისთვის.</p>
+      <div className="flex gap-1 mb-2">{Object.keys(SEGN).map(f => <button key={f} onClick={() => { setFam(f); setSel(null) }} className={`text-[12px] px-2 py-0.5 rounded border ${fam === f ? 'border-sky-500 text-sky-200' : 'border-slate-700 text-slate-400'}`}>{f === 'all' ? 'ყველა' : f === 'band' ? 'ფასის ზოლი' : f === 'atrq' ? 'ATR' : 'RS'}</button>)}</div>
+      <div className="flex flex-wrap gap-4">{segs.map(sg => (
+        <div key={sg}>
+          <div className="text-[12px] text-slate-300 mb-1">{SEGN[fam][sg]}</div>
+          <table className="text-[11px] border-collapse"><thead><tr><th className="px-1 text-slate-500 text-left">წარსული ↓ / მომავალი →</th>{Hs.map(H => <th key={H} className="px-1 text-slate-500">{H}</th>)}</tr></thead>
+            <tbody>{Ls.map(L => <tr key={L}><td className="px-1 text-slate-400">{L} დღე</td>{Hs.map(H => { const c = cell(L, H, sg); return (
+              <td key={H} onClick={() => setSel([L, H, sg])} className="px-1.5 py-1 text-center cursor-pointer border border-slate-900" style={{ background: col(c?.ic) }}>
+                <div className="font-mono text-slate-100">{c ? c.ic.toFixed(3) : '—'}{c?.replicated ? ' ✓' : ''}</div><div className="font-mono text-[10px] text-slate-200/80">{c ? `${c.spread > 0 ? '+' : ''}${c.spread.toFixed(2)}` : ''}</div></td>) })}</tr>)}</tbody></table>
+        </div>))}</div>
+      {S && <div className="mt-3 rounded border border-slate-800 bg-slate-900/40 p-2 text-[12px]">
+        <div className="font-semibold text-slate-200">{SEGN[fam][S.seg]} · წარსული {S.L} დღე → {S.H}: IC {S.ic} (t {S.t_nw}) · სხვაობა {S.spread} pp · {S.replicated ? '✓ მყარი' : 'არამყარი'} · 2004-08 {S.ic_2004_08} · fold-ები {S.agree}/7</div>
+        <div className="text-slate-400 mt-1">2023-26 (HOLDOUT, აღწერითი): {S.ic_2023_26 ?? '—'} · ბოლო 12 თვე: {S.ic_last12m}</div>
+        <div className="flex items-end gap-0.5 mt-2 h-24">{Object.entries(S.years).map(([y, v]) => <div key={y} className="flex flex-col items-center justify-end h-full" title={`${y}: IC ${v} · სხვაობა ${S.years_spread?.[y]} pp`}>
+          <div style={{ height: `${Math.min(100, Math.abs(v) * 900)}%`, width: 14, background: v > 0 ? '#10b981' : '#ef4444', opacity: Number(y) >= 2023 ? 0.5 : 1 }} /><div className="text-[9px] text-slate-500">{y.slice(2)}</div></div>)}</div>
+        <div className="flex flex-wrap gap-3 mt-2">{Object.entries(S.by_spy || {}).map(([k, v]) => <span key={k} className="text-slate-400">{k}: <span className={`font-mono ${v > 0 ? 'text-emerald-300' : 'text-red-300'}`}>{v}</span></span>)}</div>
+      </div>}
+    </div>
+  )
+}
+function Motion() {
+  const [d, setD] = useState(null); const [sub, setSub] = useState('persist')
+  useEffect(() => { api.analyticsMotion().then(setD).catch(() => {}) }, [])
+  if (!d) return <div className="text-[12px] text-slate-500">იტვირთება…</div>
+  const SUB = [['persist', '2 გაგრძელება / დაბრუნება'], ['anatomy', '1 ანატომია'], ['life', '3 მოძრაობის სიცოცხლე'], ['regime', '4 რეჟიმის გადასვლები']]
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">🌊 მოძრაობის ლაბორატორია: არა „რომელი სიგნალი“, არამედ <b>როგორ მოძრაობს ფასი</b>: რა უძღვის დიდ მოძრაობას, გრძელდება თუ ბრუნდება, რამდენ ხანს ცოცხლობს ტრენდი, როგორ იცვლება ბაზრის მდგომარეობა. ყველაფერი 2004-22-ზე მოწმდება (7 fold), 2023-26 ცალკე ჩანს. შედეგი = კანონი (აღწერა), წესი ხდება მხოლოდ დალუქული + forward ტესტის შემდეგ.</p>
+      <div className="flex gap-1 mb-3 border-b border-slate-800">{SUB.map(([k, l]) => <button key={k} onClick={() => setSub(k)} className={`px-3 py-1 text-[12px] -mb-px border-b-2 ${sub === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400'}`}>{l}{(k === 'persist' ? d.persist?.rows?.length : d[k]) ? '' : ' ⏳'}</button>)}</div>
+      {sub === 'persist' && <Persist P={d.persist} />}
+      {sub === 'anatomy' && (d.anatomy ? <Anatomy A={d.anatomy} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
+      {sub === 'life' && (d.life ? <Life Lf={d.life} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
+      {sub === 'regime' && (d.regime ? <Regime R={d.regime} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
+    </div>
+  )
+}
+function Anatomy({ A }) {
+  const [ev, setEv] = useState('UP'); const E = A.events?.[ev]
+  if (!E) return <div className="text-[12px] text-slate-500">—</div>
+  const yrs = Object.entries(E.base_rate_pct_by_year || {})
+  return (
+    <div className="space-y-3">
+      <div className="flex gap-1">{Object.keys(A.events).map(k => <button key={k} onClick={() => setEv(k)} className={`text-[12px] px-2 py-0.5 rounded border ${ev === k ? 'border-sky-500 text-sky-200' : 'border-slate-700 text-slate-400'}`}>{k === 'UP' ? '🚀 დიდი ზრდა' : '📉 დიდი ვარდნა'}</button>)}</div>
+      <div className="text-[12px] text-slate-300">მოვლენა: <span className="font-mono">{E.definition}</span> · 2004-22: {E.n_events_2004_22?.toLocaleString()} მოვლენა</div>
+      <div><div className="text-[12px] text-slate-400 mb-1">რამდენად ხშირია (% ბარებისა) წლების მიხედვით</div>
+        <div className="flex items-end gap-0.5 h-16">{yrs.map(([y, v]) => { const mx = Math.max(...yrs.map(x => x[1])); return <div key={y} className="flex flex-col items-center justify-end h-full" title={`${y}: ${v} %`}><div style={{ height: `${100 * v / mx}%`, width: 14, background: ev === 'UP' ? '#10b981' : '#ef4444' }} /><div className="text-[9px] text-slate-500">{y.slice(2)}</div></div> })}</div></div>
+      <div className="rounded border border-slate-800 p-2">
+        <div className="text-[12px] font-semibold text-slate-200 mb-1">✓ მყარი წინამორბედები: იმავე დღის, ფასის ზოლის და ATR-ის აქციებთან შედარებით ({E.replicated?.length || 0})</div>
+        <div className="text-[11px] text-slate-500 mb-1">lift = რამდენჯერ უფრო ხშირია ეს ნიშანი მოვლენამდე, ვიდრე მსგავს აქციებში. ✓ = 2004-08-ში და 7 ორწლიანი ფანჯრიდან ≥ 5-ში იგივე მიმართულება.</div>
+        <table className="w-full text-[12px]"><thead className="text-slate-500"><tr><th className="text-left px-2">ნიშანი t დღეს</th><th className="text-left px-2">lift</th><th className="text-left px-2">მოვლენამდე</th><th className="text-left px-2">მსგავსებში</th><th className="text-left px-2">fold-ები</th></tr></thead>
+          <tbody>{(E.replicated || []).slice(0, 25).map(r => <tr key={r.label} className="border-t border-slate-800">
+            <td className="px-2 py-1 font-mono">{r.label}</td><td className={`px-2 py-1 font-mono ${r.lift > 1 ? 'text-emerald-300' : 'text-red-300'}`}>×{r.lift}</td>
+            <td className="px-2 py-1 text-slate-400">{r.p_event}%</td><td className="px-2 py-1 text-slate-400">{r.p_ctrl}%</td>
+            <td className="px-2 py-1 font-mono text-slate-500">{(r.folds || []).map(x => x == null ? '·' : x.toFixed(1)).join(' ')} ({r.agree}/7)</td></tr>)}</tbody></table>
+      </div>
+      {E.stable_small?.length > 0 && <div className="rounded border border-slate-800 p-2">
+        <div className="text-[12px] font-semibold text-slate-300 mb-1">მცირე, მაგრამ მყარი (lift 0.75-0.9 ან 1.1-1.25, ≥ 5/7 fold-ში) ({E.stable_small.length})</div>
+        <div className="flex flex-wrap gap-1">{E.stable_small.slice(0, 30).map(r => <span key={r.label} className={`text-[11px] px-1.5 py-0.5 rounded border ${r.lift > 1 ? 'border-emerald-800 text-emerald-200' : 'border-red-900 text-red-200'}`} title={`fold-ები ${r.agree}/7`}>{r.label} ×{r.lift}</span>)}</div>
+      </div>}
+      <div className="grid md:grid-cols-2 gap-3 text-[12px]">
+        <div className="rounded border border-slate-800 p-2"><div className="font-semibold text-slate-200 mb-1">🎯 წინასწარმეტყველების უნარი (2004-12 → 2013-22)</div>
+          {E.auc_2013_22 != null ? <div className="text-slate-300">AUC {E.auc_2013_22} · <b>ერთი ATR ჯგუფის შიგნით: {E.auc_within_atr}</b> · ზედა 10 %: {E.top_decile?.top_decile_rate_pct}% vs საბაზო {E.top_decile?.base_rate_pct}% (×{E.top_decile?.lift})</div> : <div className="text-slate-500">მყარი წინამორბედი არ არის.</div>}
+          <div className="text-[11px] text-slate-500 mt-1">AUC 0.5 = შემთხვევითი. საერთო AUC-ის დიდი ნაწილი უბრალოდ „ცვალებადი აქცია მეტს მოძრაობს“. როცა ცვალებადობა თანაბარია (ერთი ATR ჯგუფი), რჩება ~0.54: დიდი მოძრაობის დაწყების წინასწარ დანახვა ჩარტიდან თითქმის შეუძლებელია, გარდა pump / ჩამოშლის მდგომარეობისა.</div></div>
+        {E.path && <div className="rounded border border-slate-800 p-2"><div className="font-semibold text-slate-200 mb-1">🛤 დროს და შემდეგ</div>
+          <div className="text-slate-300">პიკამდე მედიანა {E.path.days_to_peak_median} დღე · პიკის ზრდა {E.path.peak_gain_median_pct}% · <b>{E.path.gave_back_half_within_60_pct}%</b> აბრუნებს ზრდის ნახევარს მომდევნო 60 ბარში · შემდეგი 60 ბარის მედიანა {E.path.fwd_60_after_event_median_pct}%</div></div>}
+      </div>
+    </div>
+  )
+}
+
+function Life({ Lf }) {
+  const [era, setEra] = useState('2013-22'); const [fam, setFam] = useState('all')
+  const S = Lf.survival?.[fam] || {}; const W = 560, H = 180, P = 28
+  const cols = ['#38bdf8', '#34d399', '#facc15', '#f472b6', '#a78bfa']
+  const sh = Lf.shape || {}
+  return (
+    <div className="space-y-3">
+      <div className="text-[12px] text-slate-400 max-w-4xl">ტრენდის „ფეხი“ იწყება 20-დღიანი მაქსიმუმის გარღვევისას და მთავრდება, როცა ფასი მაქსიმუმიდან 3 ATR-ით ჩამოვა. ეს ჩვენი exit-ის ლოგიკაა. დაუსრულებელი ფეხები სწორად ითვლება (Kaplan-Meier).</div>
+      <div className="text-[12px] text-slate-300">ფეხები {sh.legs?.toLocaleString()} · სიცოცხლის მედიანა <b>{sh.median_life} ბარი</b> · პიკის მედიანა +{sh.peak_gain_median_pct}% · ბოლოს +{sh.end_gain_median_pct}% · პიკიდან უკან აბრუნებს {sh.gave_back_of_peak_median_pct}% · პიკიდან დასრულებამდე {sh.bars_peak_to_end_median} ბარი · {sh.share_end_below_start_pct}% მთავრდება საწყისზე დაბლა</div>
+      <div className="flex gap-1">{['all', 'band', 'atrq', 'rs', 'spy'].map(f => <button key={f} onClick={() => setFam(f)} className={`text-[12px] px-2 py-0.5 rounded border ${fam === f ? 'border-sky-500 text-sky-200' : 'border-slate-700 text-slate-400'}`}>{f === 'all' ? 'ეპოქები' : f === 'band' ? 'ფასის ზოლი' : f === 'atrq' ? 'ATR' : f === 'rs' ? 'RS' : 'SPY'}</button>)}</div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-2xl">
+        {[0.25, 0.5, 0.75].map(v => <g key={v}><line x1={P} x2={W - 4} y1={H - P - v * (H - P - 6)} y2={H - P - v * (H - P - 6)} stroke="#1e293b" /><text x={P - 4} y={H - P - v * (H - P - 6) + 3} fontSize="9" fill="#64748b" textAnchor="end">{v}</text></g>)}
+        {Object.entries(S).map(([k, arr], i) => <polyline key={k} fill="none" stroke={cols[i % 5]} strokeWidth="1.6" points={arr.map((v, d) => `${P + d * (W - P - 4) / 250},${H - P - v * (H - P - 6)}`).join(' ')} />)}
+        {[0, 50, 100, 150, 200, 250].map(d => <text key={d} x={P + d * (W - P - 4) / 250} y={H - 10} fontSize="9" fill="#64748b" textAnchor="middle">{d}</text>)}
+      </svg>
+      <div className="flex flex-wrap gap-3 text-[11px]">{Object.keys(S).map((k, i) => <span key={k} style={{ color: cols[i % 5] }}>━ {k} (მედიანა {Lf.median_life?.[fam]?.[k] ?? '—'} ბარი)</span>)}</div>
+      <div className="rounded border border-slate-800 p-2">
+        <div className="text-[12px] font-semibold text-slate-200 mb-1">„დავიჭირო კიდევ?“: ფეხი, რომელიც უკვე X ბარია ცოცხალი და Y %-ითაა მოგებაში</div>
+        <div className="flex gap-1 mb-1">{Object.keys(Lf.hold || {}).map(e => <button key={e} onClick={() => setEra(e)} className={`text-[11px] px-2 py-0.5 rounded border ${era === e ? 'border-sky-500 text-sky-200' : 'border-slate-700 text-slate-400'}`}>{e}</button>)}</div>
+        <table className="text-[12px]"><thead className="text-slate-500"><tr><th className="text-left px-2">ასაკი</th><th className="text-left px-2">მოგება</th><th className="text-left px-2">n</th><th className="text-left px-2">20 ბარი კიდევ ცოცხალი</th><th className="text-left px-2">20 ბარის მედიანა</th><th className="text-left px-2">A_h20 (vs მსგავსები)</th></tr></thead>
+          <tbody>{(Lf.hold?.[era] || []).map((r, i) => <tr key={i} className="border-t border-slate-800"><td className="px-2">{r.age}</td><td className="px-2">{r.gain}</td><td className="px-2 text-slate-500">{r.n.toLocaleString()}</td>
+            <td className="px-2 font-mono">{(r.p_alive_20_more * 100).toFixed(0)}%</td><td className={`px-2 font-mono ${tone(r.fwd20_median_pct)}`}>{fmt(r.fwd20_median_pct)}%</td><td className={`px-2 font-mono ${tone(r.A_h20_mean)}`}>{fmt(r.A_h20_mean)}</td></tr>)}</tbody></table>
+      </div>
+    </div>
+  )
+}
+
+function Regime({ R }) {
+  const N = R.names || []; const [sel, setSel] = useState(null)
+  const setups = Object.entries(R.setups || {})
+  return (
+    <div className="space-y-3 text-[12px]">
+      <div className="rounded border border-sky-800 bg-sky-950/20 p-2"><b className="text-sky-200">დღეს ({R.current?.day}):</b> <span className="text-slate-200">{R.current?.state}</span> · სიგანე {(R.current?.breadth * 100).toFixed(0)}% აქციებისა EMA50-ზე მაღლა</div>
+      <div className="text-slate-400 max-w-4xl">მდგომარეობა = SPY ტრენდი (EMA200) × ვოლატილობა × სიგანე (რამდენი აქციაა EMA50-ზე მაღლა; ზღვრები {R.breadth_cuts?.map(x => (x * 100).toFixed(0) + '%').join(' / ')}). ყველაფერი იმ დღის ბოლოსთვისაა ცნობილი.</div>
+      <div className="overflow-x-auto rounded border border-slate-800"><table className="w-full"><thead className="text-slate-500"><tr><th className="text-left px-2">მდგომარეობა</th><th className="px-2">დღეები 2004-22</th><th className="px-2">საშ. ხანგრძლივობა</th><th className="px-2">ბაზრის 20 დღე</th><th className="px-2">დღეები 2023-26</th></tr></thead>
+        <tbody>{N.map((n, i) => { const m = R.market?.[n] || {}; return <tr key={n} onClick={() => setSel(i)} className={`border-t border-slate-800 cursor-pointer hover:bg-slate-800/40 ${n === R.current?.state ? 'bg-sky-950/40' : ''}`}>
+          <td className="px-2 py-1">{n}{n === R.current?.state ? ' ← დღეს' : ''}</td><td className="px-2 text-center text-slate-400">{m.days_2004_22}</td><td className="px-2 text-center font-mono">{R.expected_days?.[n] ?? '—'} დ.</td>
+          <td className={`px-2 text-center font-mono ${tone(m.fwd20_mean_pct)}`}>{m.fwd20_mean_pct != null ? fmt(m.fwd20_mean_pct) + '%' : '—'}</td><td className="px-2 text-center text-slate-500">{m.days_2023_26}</td></tr> })}</tbody></table></div>
+      {sel != null && <div className="rounded border border-slate-800 p-2"><div className="font-semibold text-slate-200 mb-1">{N[sel]}: საიდან სად გადადის ხვალ</div>
+        <div className="flex flex-wrap gap-2">{(R.transition?.[sel] || []).map((p, j) => p >= 0.01 && <span key={j} className="text-slate-300">{N[j]} <b className="font-mono">{(p * 100).toFixed(0)}%</b></span>)}</div></div>}
+      <div className="overflow-x-auto rounded border border-slate-800"><div className="px-2 pt-2 font-semibold text-slate-200">ჩვენი სეტაპები მდგომარეობების მიხედვით (A, Book60, 2004-22; ≥ 50 დღე)</div>
+        <table className="text-[11px]"><thead className="text-slate-500"><tr><th className="text-left px-2">სეტაპი</th>{N.map(n => <th key={n} className="px-1 font-normal" title={n}>{n.replace('SPY', '').replace(' · სიგანე ', '/').replace(' · ', ' ')}</th>)}</tr></thead>
+          <tbody>{setups.map(([s, row]) => <tr key={s} className="border-t border-slate-800"><td className="px-2 py-0.5 font-mono whitespace-nowrap">{s.replace('EDGE:', '')}</td>{N.map(n => { const c = row[n]; return <td key={n} className={`px-1 text-center font-mono ${c ? tone(c.A) : 'text-slate-700'}`} title={c ? `${c.days} დღე` : ''}>{c ? c.A.toFixed(1) : '·'}</td> })}</tr>)}</tbody></table></div>
+    </div>
+  )
+}
+
+const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ'], ['nodes', '🧩 ნოდები'], ['motion', '🌊 მოძრაობა']]
 export default function AnalyticsConsole() {
   const [tab, setTab] = useState('console')
   return (
@@ -765,7 +894,7 @@ export default function AnalyticsConsole() {
       </div>
       {tab === 'console' && <Console />}
       {tab === 'nodes' && <AnalyticsCanvas />}
-      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home /> : tab === 'why' ? <Why /> : tab === 'nodes' ? <AnalyticsCanvas /> : <Factors />}</div>}
+      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : <Factors />}</div>}
     </div>
   )
 }
