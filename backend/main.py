@@ -4706,6 +4706,17 @@ def api_analytics_factors(kind: str = "book60", window: int = 60):
         return {"error": str(e)[:300]}
 
 
+@app.get("/api/analytics/tournament")
+def api_analytics_tournament(signal: str = ""):
+    """⚔️ Forecaster tournament (N5.2): walk-forward leaderboard, Diebold-Mariano vs the Kalman belief, ensemble weights,
+    and for one signal every forecaster's next-6-months forecast against the realised value."""
+    try:
+        from analytics.beliefs import tournament
+        return tournament(signal or None)
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
 @app.get("/api/analytics/status")
 def api_analytics_status():
     """🔬 Lake status: contract gates, the last orchestrator runs, atom store build stamp."""

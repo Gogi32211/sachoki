@@ -297,13 +297,14 @@ function Weather() {
       {sel && <div className="rounded border border-slate-800 bg-slate-900/40 p-2 mb-2"><div className="flex items-center"><b className="text-[13px] font-mono">{sel}</b><button onClick={() => setSel(null)} className="ml-auto text-[11px] text-slate-400">✖</button></div><BeliefChart signal={sel} /></div>}
       <div className="overflow-auto max-h-[560px] rounded border border-slate-800">
         <table className="w-full text-[12px]">
-          <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['სიგნალი', 'ოჯახი', 'P(6 თვე > 0)', 'დონე ± 95 %', 'ფაქტორის გარეშე', 'კლასი', 'ცვლილება / წელი', 'დღე', 'მოვლ.', 'win', '20-წლიანი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['სიგნალი', 'ოჯახი', 'P(6 თვე > 0)', '⚔️ ჩემპიონი', 'დონე ± 95 %', 'ფაქტორის გარეშე', 'კლასი', 'ცვლილება / წელი', 'დღე', 'მოვლ.', 'win', '20-წლიანი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>
             {(d?.rows || []).map(r => (
               <tr key={r.signal} onClick={() => setSel(r.signal)} className={`border-t border-slate-800 hover:bg-slate-800/40 cursor-pointer ${sel === r.signal ? 'bg-slate-800/60' : ''}`}>
                 <td className="px-2 py-1 font-mono text-slate-200 max-w-[260px] truncate" title={r.signal}>{r.signal}{!r.hist20 && <span className="ml-1 text-[10px] px-1 rounded bg-amber-900/70 text-amber-200" title="ისტორია მხოლოდ 2021-07-დან: ეს ის პერიოდია, რომელზეც აპის ფუნქციების უმეტესობა შეიქმნა, ამიტომ დონე in-sample-ია, სანამ forward არ დაადასტურებს">2021+</span>}{r.stale && <span className="ml-1 text-[10px] px-1 rounded bg-slate-700 text-slate-200" title="ისტორიული Edge წიგნი 2021-09-ზე მთავრდება: ამ ბარათს ახალი მონაცემი აღარ ემატება, განუსაზღვრელობა იზრდება. დღევანდელისთვის იხილე EDGEP: ვერსია">⏸ 2021-09</span>}</td>
                 <td className="px-2 py-1 text-slate-400">{r.family}</td>
                 <td className="px-2 py-1"><span className={`px-1.5 rounded font-mono ${pill(r.p_next6_cal)}`}>{r.p_next6_cal != null ? (r.p_next6_cal * 100).toFixed(0) + '%' : '—'}</span></td>
+                <td className="px-2 py-1"><span title={`ტურნირის ჩემპიონი ${d?.champion || ''} · ანსამბლი ${r.p_ens != null ? (r.p_ens * 100).toFixed(0) + '%' : '—'}`} className={`px-1.5 rounded font-mono ${pill(r.p_champ)}`}>{r.p_champ != null ? (r.p_champ * 100).toFixed(0) + '%' : '—'}</span></td>
                 <td className={`px-2 py-1 font-mono ${tone(r.m)}`}>{fmt(r.m)} <span className="text-slate-500">± {(1.96 * Math.sqrt(r.v)).toFixed(2)}</span></td>
                 <td className={`px-2 py-1 font-mono ${tone(r.m_idio)}`}>{fmt(r.m_idio)}</td>
                 <td className="px-2 py-1 text-slate-400">{r.cls}</td>
@@ -397,7 +398,85 @@ function Factors() {
   )
 }
 
-const TABS = [['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები']]
+// ─────────────────────────── ⚔️ forecaster tournament ───────────────────────────
+const FDESC = {
+  F1_static: ['სტატიკური', 'სიგნალის მთელი ისტორიის საშუალო — „20 წლის ერთი ციფრი“'],
+  F2_kalman: ['Kalman (ამჟამინდელი)', 'რწმენის ბარათის დონე: ოჯახის საშუალოდან იწყება და ყოველთვიურად ახლდება'],
+  F3_regime: ['რეჟიმი', 'Kalman + ის შესწორება, რაც წარსულში ამავე SPY მდგომარეობაში იყო'],
+  F4_factor: ['ფაქტორი', 'Kalman + ridge: დღევანდელი ფაქტორის ფონი (RS / momentum / reversal / ვარდნა / ზომა) × სიგნალის ექსპოზიცია'],
+  F5_context: ['კონტექსტი (LightGBM)', 'Kalman + ხე-მოდელი ყველა ზემოთქმულზე, ყოველ იანვარს თავიდან სწავლობს'],
+  F6_ensemble: ['ანსამბლი', 'წონები იმის მიხედვით, ვინ პროგნოზირებდა უკეთ ბოლო დროს (ρ = 0.97 / თვე)'],
+}
+const FC = { F1_static: '#94a3b8', F2_kalman: '#3987e5', F3_regime: '#c98500', F4_factor: '#199e70', F5_context: '#d55181', F6_ensemble: '#d95926' }
+function Tournament() {
+  const [d, setD] = useState(null); const [sig, setSig] = useState(''); const [ser, setSer] = useState(null)
+  useEffect(() => { api.analyticsTournament().then(setD).catch(() => {}) }, [])
+  useEffect(() => { if (sig) api.analyticsTournament(sig).then(r => setSer(r.series)).catch(() => {}) }, [sig])
+  if (d?.error) return <div className="text-red-300 text-[13px]">{d.error}</div>
+  if (!d?.periods) return <div className="text-[12px] text-slate-500">იტვირთება…</div>
+  const per = Object.keys(d.periods)
+  const wh = d.weights_history || []; const W = 900, H = 200, P = 30
+  const x = i => P + i * (W - 2 * P) / Math.max(1, wh.length - 1); const y = v => H - P - v * (H - 2 * P)
+  const yrs = wh.map((r, i) => [r.as_of.slice(0, 4), i]).filter(([yy], i, a) => i === 0 || a[i - 1][0] !== yy).filter((_, i) => i % 2 === 0)
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">ექვსი მეთოდი ყოველი თვის ბოლოს წინასწარმეტყველებს, რას მისცემს ყოველი სიგნალი შემდეგ 6 თვეში (μ ± σ). თითოეული სწავლობს <b>მხოლოდ</b> იმ წყვილებზე, რომელთა შედეგი იმ დღისთვის უკვე ცნობილი იყო (walk-forward, lookahead არ არის). ქულა: log-score (მაღალი = უკეთესი), Brier და ECE ალბათობისთვის „6 თვე &gt; 0“. ჩემპიონი = საუკეთესო 2017-26-ზე, თუ Diebold-Mariano ტესტით Kalman-ზე სანდოდ უკეთესია (p &lt; 0.05); თუ არა, Kalman რჩება.</p>
+      <div className="mb-3 text-[13px]">🏆 ჩემპიონი: <b className="text-amber-200">{FDESC[d.champion]?.[0] || d.champion}</b> <span className="text-slate-500 text-[11px]">· {d.champion_note} · აგებულია {d.built}</span></div>
+      {per.map(pn => (
+        <div key={pn} className="mb-3">
+          <div className="text-[12px] text-slate-300 mb-1 font-semibold">{pn}{pn === '2017-26' ? ' — გადამწყვეტი პერიოდი' : ' — დათბობა / შედარება'}</div>
+          <div className="overflow-x-auto rounded border border-slate-800">
+            <table className="w-full text-[12px]">
+              <thead className="bg-slate-900 text-slate-500"><tr>{['მეთოდი', 'რას აკეთებს', 'წყვილები', 'log-score', 'Brier', 'ECE ნედლი', 'ECE კალიბრ.', 'DM t vs Kalman', 'p'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+              <tbody>{Object.entries(d.periods[pn]).map(([f, r]) => (
+                <tr key={f} className={`border-t border-slate-800 ${f === d.champion ? 'bg-amber-950/30' : ''}`}>
+                  <td className="px-2 py-1 whitespace-nowrap"><span className="inline-block w-2 h-2 rounded-full mr-1" style={{ background: FC[f] }} />{FDESC[f]?.[0] || f}</td>
+                  <td className="px-2 py-1 text-slate-400 max-w-[380px]">{FDESC[f]?.[1]}</td>
+                  <td className="px-2 py-1 font-mono text-slate-400">{r.pairs?.toLocaleString()}</td>
+                  <td className="px-2 py-1 font-mono">{r.logscore}</td>
+                  <td className="px-2 py-1 font-mono">{r.brier}</td>
+                  <td className="px-2 py-1 font-mono text-slate-400">{r.ece}</td>
+                  <td className={`px-2 py-1 font-mono ${r.ece_cal <= 0.03 ? 'text-emerald-300' : 'text-amber-300'}`}>{r.ece_cal ?? '—'}</td>
+                  <td className={`px-2 py-1 font-mono ${r.dm_t > 0 ? 'text-emerald-300' : r.dm_t < 0 ? 'text-red-300' : 'text-slate-500'}`}>{r.dm_t ?? '—'}</td>
+                  <td className="px-2 py-1 font-mono text-slate-400">{r.dm_p ?? '—'}</td>
+                </tr>))}</tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+      {d.years_vs_kalman && (() => {
+        const ys = Object.keys(d.years_vs_kalman.F2_kalman || {}).sort()
+        return <div className="mb-3">
+          <div className="text-[12px] text-slate-300 mb-1 font-semibold">წლების მიხედვით: log-score-ის მოგება Kalman-თან შედარებით (+ = უკეთესი)</div>
+          <div className="overflow-x-auto rounded border border-slate-800"><table className="text-[11px]">
+            <thead className="bg-slate-900 text-slate-500"><tr><th className="px-2 py-1 text-left">მეთოდი</th>{ys.map(yy => <th key={yy} className="px-1.5 py-1 font-medium">{yy.slice(2)}</th>)}</tr></thead>
+            <tbody>{Object.keys(FC).filter(f => f !== 'F2_kalman').map(f => <tr key={f} className="border-t border-slate-800"><td className="px-2 py-1 whitespace-nowrap">{FDESC[f]?.[0]}</td>{ys.map(yy => { const v = d.years_vs_kalman[f]?.[yy]; return <td key={yy} className={`px-1.5 py-1 font-mono text-center ${v > 0.005 ? 'text-emerald-300' : v < -0.005 ? 'text-red-300' : 'text-slate-500'}`}>{v == null ? '' : v.toFixed(2)}</td> })}</tr>)}</tbody>
+          </table></div>
+        </div>
+      })()}
+      {wh.length > 1 && <>
+        <div className="text-[12px] text-slate-300 mt-4 mb-1 font-semibold">ანსამბლის წონები დროში (ვის ენდობოდა სისტემა)</div>
+        <div className="overflow-x-auto"><svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px]" style={{ maxHeight: 220 }}>
+          {[0, 0.5, 1].map(v => <g key={v}><line x1={P} x2={W - P} y1={y(v)} y2={y(v)} stroke="#334155" strokeDasharray="3 3" /><text x={P - 4} y={y(v) + 3} fontSize="10" fill="#94a3b8" textAnchor="end">{v}</text></g>)}
+          {Object.keys(FC).filter(f => f !== 'F6_ensemble').map(f => <polyline key={f} fill="none" stroke={FC[f]} strokeWidth="1.8" points={wh.map((r, i) => `${x(i)},${y(r[f] || 0)}`).join(' ')} />)}
+          {yrs.map(([yy, i]) => <text key={yy} x={x(i)} y={H - 8} fontSize="10" fill="#94a3b8" textAnchor="middle">{yy}</text>)}
+        </svg></div>
+      </>}
+      <div className="mt-4 flex gap-2 items-center"><span className="text-[12px] text-slate-400">ერთი სიგნალის პროგნოზები vs რეალური:</span><input value={sig} onChange={e => setSig(e.target.value)} placeholder="მაგ. sig_best" className="bg-slate-900 border border-slate-700 rounded text-[12px] px-2 py-0.5 w-56 font-mono" /></div>
+      {ser?.length > 0 && (() => {
+        const ks = Object.keys(FC); const vs = ser.flatMap(r => [...ks.map(k => r[k]), r.y]).filter(v => v != null)
+        const lo = Math.min(...vs), hi = Math.max(...vs); const xs = i => P + i * (W - 2 * P) / Math.max(1, ser.length - 1); const ys = v => H - P - (v - lo) * (H - 2 * P) / (hi - lo || 1)
+        return <div className="overflow-x-auto"><svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px]" style={{ maxHeight: 220 }}>
+          <line x1={P} x2={W - P} y1={ys(0)} y2={ys(0)} stroke="#475569" strokeDasharray="4 3" />
+          {ks.map(k => <polyline key={k} fill="none" stroke={FC[k]} strokeWidth="1.4" points={ser.map((r, i) => r[k] == null ? null : `${xs(i)},${ys(r[k])}`).filter(Boolean).join(' ')} />)}
+          {ser.map((r, i) => r.y == null ? null : <circle key={i} cx={xs(i)} cy={ys(r.y)} r="2.2" fill="#e2e8f0" />)}
+        </svg><div className="text-[11px] text-slate-500">თეთრი წერტილები = რეალური 6-თვიანი შედეგი; ხაზები = თითოეული მეთოდის პროგნოზი იმ თარიღზე</div></div>
+      })()}
+    </div>
+  )
+}
+
+const TABS = [['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი']]
 export default function AnalyticsConsole() {
   const [tab, setTab] = useState('console')
   return (
@@ -406,7 +485,7 @@ export default function AnalyticsConsole() {
         {TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
       </div>
       {tab === 'console' && <Console />}
-      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : <Factors />}</div>}
+      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : <Factors />}</div>}
     </div>
   )
 }

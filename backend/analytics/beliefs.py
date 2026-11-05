@@ -33,10 +33,12 @@ def table(as_of=None, family=None, q="", sort="p_next6_cal", limit=300):
     kind = dict(zip(meta["names"], meta["kind"]))
     t["hist20"] = [bool((cov.get(s_) or {}).get("hist")) or (s_.startswith("EDGE:")) for s_ in t.signal]
     t["stale"] = t.signal.str.startswith("EDGE:")        # the historical Edge book ends 2021-09 — use the EDGEP: prod code for today
+    cp, champ = champion_probs(a)
+    t["p_champ"] = [cp.get(s_, (np.nan, np.nan))[0] for s_ in t.signal]; t["p_ens"] = [cp.get(s_, (np.nan, np.nan))[1] for s_ in t.signal]
     cols = ["signal", "family", "m", "v", "p_level", "p_next6", "p_next6_cal", "m_idio", "p_level_idio", "q", "cls", "days", "events",
-            "p_win", "longrun", "longrun_idio", "hist20", "stale"]
-    return {"as_of": a, "snapshots": [str(dates[0]), str(dates[-1])], "families": sorted(B[B.as_of == a].family.unique().tolist()),
-            "rows": t[cols].round(4).to_dict("records")}
+            "p_win", "longrun", "longrun_idio", "hist20", "stale", "p_champ", "p_ens"]
+    return {"as_of": a, "champion": champ, "snapshots": [str(dates[0]), str(dates[-1])], "families": sorted(B[B.as_of == a].family.unique().tolist()),
+            "rows": t[cols].round(4).replace({np.nan: None}).to_dict("records")}
 
 
 def history(signal):
@@ -84,3 +86,49 @@ def factors(kind="book60", window=60):
 
 def calibration():
     return json.load(open(os.path.join(paths.LAKE, "calibration.json")))
+
+
+_T = {}
+
+
+def _tour():
+    p = os.path.join(paths.LAKE, "tournament.parquet")
+    if not os.path.exists(p):
+        return None, None
+    mt = os.path.getmtime(p)
+    if _T.get("mt") != mt:
+        _T["T"] = pd.read_parquet(p); _T["mt"] = mt
+        _T["L"] = json.load(open(os.path.join(paths.LAKE, "leaderboard.json")))
+    return _T["T"], _T["L"]
+
+
+def champion_probs(as_of):
+    """P(next 6 months > 0) from the tournament champion and the ensemble, per signal, at snapshot as_of (N5.2)."""
+    T, L = _tour()
+    if T is None:
+        return {}, None
+    t = T[(T.as_of == as_of) & T.F.isin([L["champion"], "F6_ensemble"])].copy()
+    if "p" not in t:                                             # older build without the prequential recalibration
+        t["p"] = norm_cdf(t.mu / t.sd)
+    w = t.pivot_table(index="signal", columns="F", values="p")
+    return {s: (float(r.get(L["champion"], np.nan)), float(r.get("F6_ensemble", np.nan))) for s, r in w.iterrows()}, L["champion"]
+
+
+def norm_cdf(x):
+    from scipy.stats import norm
+    return norm.cdf(x)
+
+
+def tournament(signal=None):
+    """⚔️ leaderboard (log-score, Brier, ECE, Diebold-Mariano vs the Kalman belief), the ensemble weight history, and — for one
+    signal — every forecaster's μ ± σ against what was realised."""
+    T, L = _tour()
+    if T is None:
+        return {"error": "tournament not built"}
+    out = dict(L)
+    if signal:
+        t = T[T.signal == signal].pivot_table(index="as_of", columns="F", values="mu").round(3)
+        y = T[(T.signal == signal) & (T.F == "F2_kalman")].set_index("as_of").y.round(3)
+        t["y"] = y
+        out["series"] = t.reset_index().replace({np.nan: None}).to_dict("records")
+    return out

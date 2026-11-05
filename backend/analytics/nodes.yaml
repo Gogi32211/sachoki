@@ -57,3 +57,8 @@ nodes:
     cmd: analytics.n51_beliefs
     deps: [n05_factors]
     resource: heavy
+  - id: n52_tournament
+    title: "N5.2 forecaster tournament (walk-forward leaderboard, ensemble, recalibrated P)"
+    cmd: analytics.n52_tournament
+    deps: [n51_beliefs]
+    resource: heavy
