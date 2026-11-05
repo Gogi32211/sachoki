@@ -77,3 +77,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   allows 20 live orders and binds the 10 slots at the fill (pending.check_fills, shared by both books). Fix: fullbook._apply
   caps live orders at policy.MAX_ORDERS under book_equal. Re-apply: MGNI/AAMI/PBI/NTNX/SCSC placed (13 FULL orders);
   dry re-run places nothing twice. The first apply's 20 "no slot" log rows were removed (kept the later entry per ticker).
+- [x] 2026-11-05 — **Heartbeat called a stalled routine "published"** (found by the routine). Evidence: the 11-04 18:15
+  run rebuilt summary.json at 18:29 (step 1), then waited until 06:41 the next morning (FULL decisions, stories and the
+  dashboard publish were all missed), yet the 19:45 heartbeat said "routine published 18:29". It only checked when
+  summary.json was written. Fix: heartbeat._routine also needs notes_today.json written today with notes dated today
+  (step 4, written only by the routine itself). Replaying 11-04 19:45 now gives red: "started 18:29 but wrote no notes today
+  — stalled before step 4".

@@ -213,12 +213,19 @@ def _fills(C: _Checks, today: dt.date):
 
 
 def _routine(C: _Checks, today: dt.date, now: dt.datetime):
+    # summary.json is rebuilt in step 1, before the routine's own work — a run that stalls after step 1 still
+    # stamps it. notes_today.json is written only in step 4 by the routine itself, so it is the completion mark.
     t = _mtime_date(os.path.join(REPORTS, "summary.json"))
+    tn = _mtime_date(os.path.join(REPORTS, "notes_today.json"))
+    notes = _jload(os.path.join(REPORTS, "notes_today.json"), [])
+    noted = any(isinstance(n, dict) and n.get("date") == today.isoformat() for n in (notes if isinstance(notes, list) else []))
     if t is None or t.date() < today or t.hour < 18:
         C.add("routine", "red", f"daily routine (18:15) did not publish today (summary.json {t:%Y-%m-%d %H:%M})" if t else
               "daily routine: summary.json missing")
+    elif tn is None or tn.date() < today or not noted:
+        C.add("routine", "red", f"daily routine started {t:%H:%M} (summary.json) but wrote no notes today — stalled before step 4")
     else:
-        C.add("routine", "green", f"routine published {t:%H:%M}")
+        C.add("routine", "green", f"routine finished {tn:%H:%M} (notes written)")
     if today.isoformat() >= FULL_START:
         log = _jload(os.path.join(_DIR, "full_log.json"), [])
         if not any(e.get("date") == today.isoformat() for e in log if isinstance(e, dict)):
