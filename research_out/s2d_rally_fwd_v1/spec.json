@@ -1,0 +1,11 @@
+{"name": "S2D_RALLY_FWD_V1", "sealed": "2026-11-05",
+ "protocol": "Protocol v2.1 unit on the Analytics lake: Book60 A day-mean (cell excess, frozen ATR cuts); FORWARD — no fire in the window existed when this was sealed",
+ "question": "Does the S2D bear rally (PHYS:S2D ∧ P:ret20 top quintile; Brain gate_s2d_rally ×0.5 since 2026-11-05) keep costing money on fires AFTER the seal?",
+ "origin": "L4 discovery 20261105_rw → VETO_HOLDOUT_V1 H2 SUPPORTED (2023-26 −1.83, 22/22 years 2004-25)",
+ "definition": {"lake": "PHYS:S2D ∧ P:ret20 in {4} (cut 0.08597, frozen 2004-12)", "brain_gate": "2 of 3 EMA pairs (9/20, 20/50, 50/200) bearish and ret20 >= 0.08597"},
+ "windows": {"FORWARD": ["2026-11-06", "2027-05-05"], "read_on_or_after": "2027-08-02", "rule": "fire day in window, Book60 matured by the lake's last day"},
+ "tests": {"k": 1, "alpha": "0.05 one-sided", "H1": "FORWARD day-mean A < 0 (veto side)"},
+ "first_test": "STOP (remove the gate) if FORWARD day-mean A >= 0",
+ "bar": "CONFIRMED = day-mean <= -0.5 pp AND stationary block bootstrap (mean block 20, 2,000) upper bound < 0 at alpha 0.05 AND >= 80 fire days AND J0-only < 0; WEAK = < 0 and day-cluster upper bound < 0 (keep ×0.5); else NULL (remove the gate)",
+ "descriptive": ["A_idio", "median, win %", "price bands", "Brain shadow book: STRICT trades with the gate hit vs not (count, mean R)", "monthly means"],
+ "seed": 20261124}

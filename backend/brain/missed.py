@@ -171,6 +171,8 @@ def classify(gainers: list[dict], date: str, lookback: int = 5) -> list[dict]:
             for span, key in ((9, "e9"), (20, "e20"), (50, "e50"), (200, "e200")):
                 if len(c) >= span:
                     st[key] = float(c.ewm(span=span, adjust=False).mean().iloc[-1])
+            if len(c) >= 21 and float(c.iloc[-21]) > 0:
+                st["ret20"] = float(c.iloc[-1]) / float(c.iloc[-21]) - 1
             for col, key in (("rs_intact", "rs_intact"), ("conso", "conso"),
                              ("iv_dry", "no_vol_event"), ("supp", "vol_extreme")):
                 if col in g.columns:

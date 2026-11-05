@@ -220,6 +220,21 @@ def _rs_dr_default(st):
                         "(2004-21 +0.53 pp same-date, seen; forward read 2027-08-15)")
 
 
+RET20_Q5 = 0.08597360910886388        # P:ret20 top-quintile cut, frozen on liquid rows 2004-12 (analytics lake atoms/dense/cuts.json)
+
+
+def _s2d_rally(st):
+    # 📉🚀 S2D bear rally (user ✅ 2026-11-05 "ki, daamate ×0.5 da forward testi"): two of the three EMA pairs (9/20, 20/50, 50/200)
+    # bearish = PHYS:S2D, and ret20 in the top quintile (≥ +8.6 %) = a downtrend stock that just rallied hard. Found by the L4
+    # discovery engine without a hypothesis, confirmed on the never-read HOLDOUT: VETO_HOLDOUT_V1 H2 2023-26 −1.83 pp (block upper
+    # −0.66, 3/4 years, 3/3 bands, J0 −0.66), every year 2004-25 negative (22/22). Brain candidates hit only 0.67 % (+0.15 vs +0.35)
+    # → a haircut, not a veto. Forward read S2D_RALLY_FWD_V1 2027-08-02: remove the gate if it does not confirm.
+    dn = (st["e9"] < st["e20"]) + (st["e20"] < st["e50"]) + (st["e50"] < st["e200"])
+    if dn == 2 and st["ret20"] >= RET20_Q5:
+        return False, 0.5, f"S2D bear rally: 2/3 EMA pairs down and ret20 {st['ret20'] * 100:+.1f} % (top quintile) — ×0.5 (HOLDOUT −1.83 pp)"
+    return False, 1.0, "not an S2D bear rally"
+
+
 def _sector_lag(st):
     # 🥇 LEAD-in-LAG (2026-08-06, user's own hypothesis, validated per-edge): rs_intact says
     # the STOCK is strong vs its sector; this adds that the SECTOR is weak vs SPY (20d
@@ -334,6 +349,7 @@ GATES: list[Gate] = [
     Gate("gate_conso_compression", "❄️ Compression state", ("conso",), _conso),
     Gate("gate_rs", "🏆 RS integrity", ("rs_intact",), _rs),
     Gate("gate_rs_dr_default", "🏆🕐 RS/DR default", ("rs_intact", "h1_dr"), _rs_dr_default),
+    Gate("gate_s2d_rally", "📉🚀 S2D bear rally", ("e9", "e20", "e50", "e200", "ret20"), _s2d_rally),
     Gate("gate_sector_lag", "🥇 Leader-in-laggard", ("lead_in_lag",), _sector_lag),
     Gate("gate_macro_vix", "🌡️ Macro VIX-up", ("macro_vix_up",), _macro_vix),
     Gate("gate_adx_trend", "📐 ADX trend-up regime", ("adx_trend_up",), _adx_trend),
@@ -355,6 +371,7 @@ GATE_MODE = {
     "gate_wk_evidence":       ("size",   "×1.1 booster; WEEKLY_CTX_V1 VERIFY 2024-26 (MINE +0.65)"),
     "gate_wk_repeat":         ("size",   "×0.8 haircut; WEEKLY_CTX_V1 VERIFY 2024-26"),
     "gate_rs_dr_default":     ("size",   "×0.5 when neither RS-intact nor 1H-DR, 12 setups in 6 families (user ✅ 2026-11-04); 2004-21 +0.53 seen, forward read 2027-08-15"),
+    "gate_s2d_rally":         ("size",   "×0.5 when 2/3 EMA pairs bearish and ret20 top quintile (user ✅ 2026-11-05); L4 discovery → VETO_HOLDOUT_V1 2023-26 −1.83 pp, 22/22 yrs 2004-25; forward read 2027-08-02"),
     "gate_season_decmar":     ("report", "Dec-Mar: 2021-26 only, not supported on 2004-21"),
     "gate_no_vol_event":      ("report", "not supported on 2004-21 (GATES_HIST_V1)"),
     "gate_vspike":            ("report", "≈ 0 within setup on 2004-21 and 2021-26"),

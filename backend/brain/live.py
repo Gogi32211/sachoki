@@ -131,6 +131,8 @@ def _bar_states(tickers: list[str]) -> dict:
         for span, key in ((9, "e9"), (20, "e20"), (50, "e50"), (200, "e200")):
             if len(g) >= span:
                 st[key] = float(c.ewm(span=span, adjust=False).mean().iloc[-1])
+        if len(c) >= 21 and float(c.iloc[-21]) > 0:          # 📉🚀 gate_s2d_rally
+            st["ret20"] = float(c.iloc[-1]) / float(c.iloc[-21]) - 1
         for col, key in (("rs_intact", "rs_intact"), ("conso", "conso"),
                          ("iv_dry", "no_vol_event"), ("supp", "vol_extreme"),
                          ("h1_dr", "h1_dr"), ("iv_vspike", "iv_vspike"),
