@@ -536,7 +536,7 @@ function Tournament() {
 // ─────────────────────────── ⛏ discovery ───────────────────────────
 const GATES = [['g1', '1 გამეორება', 'validate fold-ების ≥ 70 %-ში იგივე ნიშანი (≥ 3 fold), pooled I* ≥ +0.3'], ['g3', '3 ფაქტორის გარეშე', 'A_idio ≥ +0.2'],
   ['g4', '4 კომპონენტები', 'ყოველი ნაწილის მოხსნა ამცირებს შედეგს'], ['g6', '6 ფასის ზოლები', '≥ 2 ზოლში იგივე ნიშანი'],
-  ['g7', '7 junk / კუდი', 'J0-ზე და 1/99 %-ით შეკვეცილზეც იგივე ნიშანი'], ['g2', '2 placebo', 'დროში ციკლური ძვრა 200× → p < 0.01'], ['g5', '5 DSR / PBO', 'DSR ≥ 0.6 ცდების რეალური რაოდენობით; PBO ≤ 0.3']]
+  ['g7', '7 junk / კუდი', 'J0-ზე და 1/99 %-ით შეკვეცილზეც იგივე ნიშანი'], ['g2', '2 placebo', 'დროში ციკლური ძვრა 200× → p < 0.01'], ['g5', '5 მრავალჯ. ტესტი', 'Romano-Wolf p < 0.05 ყველა კანდიდატზე ერთად (block bootstrap); batch PBO ≤ 0.3']]
 const MINER = { A: 'A beam', B: 'B ხეები', C: 'C თანმიმდ.' }
 function Discovery() {
   const [d, setD] = useState(null); const [b, setB] = useState(''); const [only, setOnly] = useState(false)
@@ -551,13 +551,13 @@ function Discovery() {
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">miner-ები ეძებენ კომბინაციებს ჩვენი ვარაუდების გარეშე და მხოლოდ DISCOVER ფანჯარაში (2004-დან). შემდეგ ყოველი კანდიდატი მოწმდება იმ VALIDATE წლებზე, რომლებიც miner-ს არ უნახავს (2009-22, 7 fold); 2023-26 HOLDOUT-ს არავინ ეხება. კარიბჭის 7 პირობა თანმიმდევრობით კლავს კანდიდატებს. რიცხვები = Book60 A (უჯრის საშუალოზე ზემოთ), დღის საშუალო, pp.</p>
       <div className="flex flex-wrap gap-2 items-center mb-2 text-[12px]">
         <select value={d.batch || ''} onChange={e => setB(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1 py-0.5">{d.batches.map(x => <option key={x.batch} value={x.batch}>{x.batch}{x.shuffled ? ' (უარყოფითი კონტროლი)' : ''}</option>)}</select>
-        <span className="text-slate-400">ცდები <b className="text-slate-200">{S.n_eval?.toLocaleString()}</b> · კანდიდატები <b className="text-slate-200">{S.candidates}</b> · გადარჩენილი <b className={S.survivors ? 'text-emerald-300' : 'text-slate-200'}>{S.survivors}</b> · PBO {S.pbo ?? '—'} · {Math.round((S.seconds || 0) / 60)} წთ</span>
+        <span className="text-slate-400">ცდები <b className="text-slate-200">{S.n_eval?.toLocaleString()}</b> · კანდიდატები <b className="text-slate-200">{S.candidates}</b> · გადარჩენილი <b className={S.survivors ? 'text-emerald-300' : 'text-slate-200'}>{S.survivors}</b> · PBO {S.pbo ?? '—'} · SPA p {S.spa_p != null ? S.spa_p.toFixed(3) : '—'} · RW {S.rw_n ?? '—'} · FDR {S.bh_n ?? '—'} · {Math.round((S.seconds || 0) / 60)} წთ</span>
         <label className="ml-2 text-slate-400"><input type="checkbox" checked={only} onChange={e => setOnly(e.target.checked)} /> მხოლოდ გადარჩენილი</label>
       </div>
       <div className="flex flex-wrap gap-1 mb-3">{GATES.map(([g, l, t]) => <div key={g} title={t} className="rounded border border-slate-800 px-2 py-1 text-[11px]"><span className="text-slate-400">{l}</span> <b className="text-slate-200">{S.funnel?.[g] ?? '—'}</b></div>)}</div>
       <div className="overflow-auto max-h-[620px] rounded border border-slate-800">
         <table className="w-full text-[12px]">
-          <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'miner', 'მხარე', 'ნაპოვნია', 'validate fold-ები', 'I* (A)', 'A_idio', 'J0 / შეკვ.', 'ზოლები', 'placebo p', 'DSR', 'შედეგი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'miner', 'მხარე', 'ნაპოვნია', 'validate fold-ები', 'I* (A)', 'A_idio', 'J0 / შეკვ.', 'ზოლები', 'placebo p', 'RW p', 'BH q', 'შედეგი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>{rows.map(r => (
             <tr key={r.id} className={`border-t border-slate-800 ${r.survivor ? 'bg-emerald-950/40' : ''}`}>
               <td className="px-2 py-1 font-mono text-slate-200 max-w-[420px]" title={r.id}><div className="truncate">{r.label}</div></td>
@@ -570,7 +570,8 @@ function Discovery() {
               <td className="px-2 py-1 font-mono text-slate-400">{r.I_J0 != null ? `${fmt(r.I_J0)} / ${fmt(r.I_wins)}` : ''}</td>
               <td className="px-2 py-1 font-mono text-slate-400">{r.bands ? Object.entries(JSON.parse(r.bands)).map(([k, v]) => `${['<21', '21-89', '≥89'][k]} ${v > 0 ? '+' : ''}${v}`).join(' · ') : ''}</td>
               <td className="px-2 py-1 font-mono text-slate-400">{r.p_placebo != null ? r.p_placebo.toFixed(3) : ''}</td>
-              <td className="px-2 py-1 font-mono text-slate-400">{r.dsr != null ? r.dsr.toFixed(2) : ''}</td>
+              <td className={`px-2 py-1 font-mono ${r.rw_p != null && r.rw_p < 0.05 ? 'text-emerald-300' : 'text-slate-400'}`} title="Romano-Wolf: ალბათობა, რომ ამდენი კანდიდატიდან ერთ-ერთი შემთხვევით მიაღწევდა ამას (FWER)">{r.rw_p != null ? r.rw_p.toFixed(3) : ''}</td>
+              <td className="px-2 py-1 font-mono text-slate-400" title="Benjamini-Hochberg: ცრუ აღმოჩენების მოსალოდნელი წილი ამ ზღვარზე (FDR)">{r.bh_q != null ? r.bh_q.toFixed(3) : ''}</td>
               <td className="px-2 py-1 whitespace-nowrap">{r.survivor ? <b className="text-emerald-300">✅ გადარჩა</b> : <span className="text-slate-500">✖ {GATES.find(g => g[0] === r.killed_by)?.[1] || r.killed_by}</span>}</td>
             </tr>))}</tbody>
         </table>

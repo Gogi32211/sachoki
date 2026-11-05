@@ -21,7 +21,12 @@ Shrinkage I* = I·τ²/(τ²+SE²), τ² = max(var(I) − mean(SE²), 0) over th
                 (2) placebo: per-ticker cyclic time shift of the sparse atoms, 200× → p < 0.01   (run last, survivors only)
                 (3) pooled side·I(A_idio) ≥ +0.2
                 (4) leave-one-out: every sub-combination (one term removed) has a lower side·level than the full one
-                (5) DSR ≥ 0.6 with the batch's real trial count; batch PBO (CSCV, 8 blocks) ≤ 0.3
+                (5) multiple testing over every candidate tested out of sample (user 2026-11-05: replaces the per-day DSR,
+                    which passed 27 shuffled-noise candidates and failed Coil-Floor): Romano-Wolf step-down FWER p < 0.05 on the
+                    studentised pooled OOS mean, one stationary block bootstrap of DAYS shared by all candidates (mean block 20,
+                    1,000 draws, keeps their cross-correlation); reported beside it: BH-FDR q (bootstrap p-values), the SPA-type
+                    global p (is the best one better than 0?) and the batch PBO (CSCV, 8 blocks, candidates with the full
+                    2009-22 OOS only) ≤ 0.3
                 (6) ≥ 2 price bands with the same sign (bands with ≥ 100 days)
                 (7) same sign on J0 rows only (junk removed) and with outcomes winsorised at 1 / 99 %
 Survivors → lake/discovery/<batch>/candidates.parquet + survivors.json; next step is a sealed spec + ONE HOLDOUT read (A6)."""
@@ -433,15 +438,18 @@ def gate(lab, cands, n_trials, trial_sr, placebo=200, log=print):
     G["Istar_A"] = shrink(G.I_A, G.se_A)
     G["g1"] = (G.n_oos >= 3) & (G.agree >= np.ceil(0.7 * G.n_oos)) & (G.side * G.Istar_A >= 0.3)
     G["g3"] = G.side * G.I_idio >= 0.2
-    # (5) DSR per candidate and batch PBO (monthly side-adjusted means of the 60 strongest by discovery)
-    from overfit_stats import dsr, pbo_cscv
-    G["dsr"] = [dsr(np.asarray(series[i])[np.isfinite(series[i])], trial_sr, n_trials)["dsr"] if np.isfinite(series[i]).sum() > 30 else 0.0 for i in G.id]
+    # (5) Romano-Wolf step-down + BH-FDR + SPA-type global p over ALL candidates; batch PBO on the full-OOS ones
+    from overfit_stats import pbo_cscv
+    rw, info5 = _multiple_testing(lab, G, series)
+    for k_, v_ in rw.items():
+        G[k_] = v_
     mon = pd.Series(lab.days).str[:7].to_numpy()
-    top = G.reindex(G.disc_I.abs().sort_values(ascending=False).index).head(60).id
-    Mx = pd.DataFrame({i: pd.Series(series[i]).groupby(mon).mean() for i in top}).loc[lambda d: d.index >= "2009-01"]
-    Mx = Mx.dropna(how="all").fillna(0.0)
+    full = G[G.k0 == 0]
+    top = full.reindex(full.disc_I.abs().sort_values(ascending=False).index).head(60).id
+    Mx = pd.DataFrame({i: pd.Series(series[i]).groupby(mon).mean() for i in top}).loc[lambda d: d.index >= "2009-01"].dropna(how="all")
+    Mx = Mx.loc[:, Mx.notna().mean() > 0.8].fillna(0.0)
     pbo = pbo_cscv(Mx.to_numpy(), S=8)["pbo"] if Mx.shape[1] >= 2 else None
-    G["g5"] = (G.dsr >= 0.6) & (pbo is not None and pbo <= 0.3)
+    G["g5"] = (G.rw_p < 0.05) & (pbo is not None and pbo <= 0.3)
     # (4) leave-one-out, (6) bands, (7) junk + winsorised — only where (1) and (3) hold (cheap first)
     G["g4"] = False; G["g6"] = False; G["g7"] = False; G["bands"] = None; G["p_placebo"] = np.nan
     G["I_J0"] = np.nan; G["I_wins"] = np.nan; G["placebo_n"] = np.nan
@@ -479,7 +487,7 @@ def gate(lab, cands, n_trials, trial_sr, placebo=200, log=print):
     # (2) placebo last, survivors of everything else incl. the per-candidate DSR; sequential: stop as soon as 2 placebo draws reach
     # the observed value — p = (1 + #≥) / (1 + 200) can then no longer be < 0.01
     rng = np.random.default_rng(20261124)
-    todo = G.index[G.g1 & G.g3 & G.g4 & G.g6 & G.g7 & (G.dsr >= 0.6)]
+    todo = G.index[G.g1 & G.g3 & G.g4 & G.g6 & G.g7 & (G.rw_p < 0.05)]
     log(f"N4.5 placebo on {len(todo)} candidates", f"[{time.time()-t0:.0f}s]")
     for n_done, i in enumerate(todo):
         if n_done % 10 == 0 and n_done:
@@ -501,10 +509,42 @@ def gate(lab, cands, n_trials, trial_sr, placebo=200, log=print):
     G["junk_only"] = (G.side * G.I_J0.astype(float)) < (G.side * G.I_A / 3)
     G["survivor"] = G.g1 & G.g2 & G.g3 & G.g4 & G.g5 & G.g6 & G.g7 & ~G.junk_only.fillna(False)
     G["killed_by"] = [next((g for g in ("g1", "g3", "g4", "g6", "g7", "g2", "g5") if not r[g]), "") for _, r in G.iterrows()]
+    log(f"N4.5 multiple testing: Romano-Wolf p<.05 {info5['rw_n']} · BH q<.05 {info5['bh_n']} · SPA global p {info5['spa_p']:.3f}")
     log(f"N4.5 gate: {len(G)} candidates · pass (1) {int(G.g1.sum())} · (1)+(3) {int((G.g1 & G.g3).sum())} · "
         f"+(4)(6)(7) {int((G.g1 & G.g3 & G.g4 & G.g6 & G.g7).sum())} · placebo {int((G.g1 & G.g3 & G.g4 & G.g6 & G.g7 & G.g2).sum())} · "
         f"survivors {int(G.survivor.sum())} · PBO {pbo}", f"[{time.time()-t0:.0f}s]")
-    return G, {"pbo": pbo}
+    return G, {"pbo": pbo, **info5}
+
+
+def _multiple_testing(lab, G, series, B=1000, mb=20, seed=20261124):
+    """Romano-Wolf step-down (FWER) and BH-FDR on the studentised pooled OOS mean of every candidate (side-adjusted, H0: ≤ 0).
+    One stationary block bootstrap of the 2009-22 days, shared by all candidates."""
+    days = np.flatnonzero(np.any([lab.val[k] for k in range(FOLDS)], axis=0)); T = len(days)
+    X = np.column_stack([np.asarray(series[i])[days] for i in G.id]); ok = np.isfinite(X); S = np.where(ok, X, 0.0)
+    n = ok.sum(0); m = S.sum(0) / np.maximum(n, 1)
+    sd = np.sqrt(np.maximum((np.where(ok, X - m, 0.0) ** 2).sum(0) / np.maximum(n - 1, 1), 1e-12)); se = sd / np.sqrt(np.maximum(n, 1))
+    t = np.where(n >= 30, m / se, -np.inf)
+    rng = np.random.default_rng(seed); p_new = 1.0 / mb; Tstar = np.empty((B, len(t)), np.float32)
+    for b in range(B):
+        idx = np.empty(T, np.int64); j = rng.integers(T)
+        for k in range(T):                                   # stationary bootstrap: continue the block or start a new one
+            if k and rng.random() > p_new:
+                j = (j + 1) % T
+            else:
+                j = rng.integers(T)
+            idx[k] = j
+        nb = ok[idx].sum(0); mb_ = S[idx].sum(0) / np.maximum(nb, 1)
+        Tstar[b] = np.where(n >= 30, (mb_ - m) / se, -np.inf)
+    o = np.argsort(-t); Ts = Tstar[:, o]
+    suffix = np.maximum.accumulate(Ts[:, ::-1], axis=1)[:, ::-1]           # max over the candidates ranked at or below j
+    p_sd = (suffix >= t[o][None, :]).mean(0); p_sd = np.maximum.accumulate(p_sd)  # step-down adjusted, monotone
+    rw = np.empty(len(t)); rw[o] = p_sd
+    praw = (Tstar >= t[None, :]).mean(0)
+    q = np.empty(len(t)); r = np.argsort(praw); mm = len(t)
+    qs = np.minimum.accumulate((praw[r] * mm / np.arange(1, mm + 1))[::-1])[::-1]; q[r] = np.minimum(qs, 1.0)
+    spa = float((Tstar.max(1) >= t.max()).mean())
+    return ({"t_oos": np.round(t, 2), "p_boot": np.round(praw, 4), "rw_p": np.round(rw, 4), "bh_q": np.round(q, 4)},
+            {"spa_p": spa, "rw_n": int((rw < 0.05).sum()), "bh_n": int((q < 0.05).sum())})
 
 
 # ───────────────────────────── batch ─────────────────────────────
@@ -537,7 +577,7 @@ def run(budget="full", shuffle=False, miners="ABC", log=print, out=None):
     trials.to_parquet(os.path.join(d, "trials.parquet"), index=False); G.to_parquet(os.path.join(d, "candidates.parquet"), index=False)
     summ = {"batch": batch, "built": time.strftime("%FT%T"), "budget": budget, "shuffled": shuffle, "miners": miners,
             "n_eval": int(lab.n_eval), "candidates": int(len(G)), "survivors": int(G.survivor.sum()) if len(G) else 0,
-            "pbo": info.get("pbo"), "funnel": {g: int(G[g].sum()) for g in ("g1", "g3", "g4", "g6", "g7", "g2", "g5")} if len(G) else {},
+            "pbo": info.get("pbo"), "spa_p": info.get("spa_p"), "rw_n": info.get("rw_n"), "bh_n": info.get("bh_n"), "funnel": {g: int(G[g].sum()) for g in ("g1", "g3", "g4", "g6", "g7", "g2", "g5")} if len(G) else {},
             "by_miner": G.groupby("miner").survivor.agg(["size", "sum"]).astype(int).to_dict("index") if len(G) else {},
             "seconds": round(time.time() - t0)}
     json.dump(summ, open(os.path.join(d, "summary.json"), "w"), indent=1, ensure_ascii=False)
@@ -563,7 +603,7 @@ def read(batch=None, limit=400):
             stage = G[["g1", "g3", "g4", "g6", "g7", "g2", "g5"]].fillna(False).astype(int).cumprod(axis=1).sum(axis=1)
             G = G.assign(stage=stage).sort_values(["survivor", "stage", "Istar_A"], ascending=[False, False, False])
             cols = [c for c in ("id", "label", "miner", "kind", "depth", "side", "k0", "found_in", "disc_I", "n_oos", "agree", "folds_val", "I_A",
-                                "Istar_A", "se_A", "days", "I_idio", "I_J0", "I_wins", "bands", "dsr", "p_placebo", "g1", "g2", "g3", "g4", "g5", "g6",
+                                "Istar_A", "se_A", "days", "I_idio", "I_J0", "I_wins", "bands", "t_oos", "rw_p", "bh_q", "p_placebo", "g1", "g2", "g3", "g4", "g5", "g6",
                                 "g7", "junk_only", "placebo_n", "survivor", "killed_by", "stage") if c in G]
             out["batch"] = b; out["rows"] = json.loads(G[cols].head(int(limit)).to_json(orient="records", force_ascii=False))
     return out
