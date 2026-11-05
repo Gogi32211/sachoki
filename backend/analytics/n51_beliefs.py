@@ -13,7 +13,10 @@ Per signal and snapshot:
   m, v         filtered level and its variance after the last settled month
   p_level      P(true level > 0) = Φ(m / √v)
   p_next6      P(day-mean of the NEXT 6 months > 0) = Φ(m / √(v + 6q + s²/E[days in 6 months]))   ← the calibratable one
-  p_win        (wins + 25) / (events + 50)  (share of trades with A > 0, shrunk to ½)
+  p_win        (wins + 25) / (events + 50)  (share of trades with A > 0 = beat the same-day cell, shrunk to ½)
+  p_win_abs    the same with R > 0 (the trade itself closed in profit, market included) — "win $" in the UI
+  avg_win / avg_loss / payoff / pf   absolute Book60 R (%) of the settled trades: mean of R > 0, mean of R ≤ 0, avg_win / |avg_loss|,
+               Σ R⁺ / |Σ R⁻| (profit factor) — the expectancy pieces next to the win share
 N5.3 calibration: pairs (p_next6 at S, realised day-mean of fire days in (S, S+6 months] > 0, read when settled) for every snapshot;
 reliability in 10 bins, ECE; an isotonic map fitted on snapshots ≤ 2016-12 is applied to every snapshot (p_next6_cal) and its ECE is
 reported out of sample (snapshots ≥ 2017-01). Output: lake/beliefs.parquet, lake/calibration.json."""
@@ -64,6 +67,7 @@ def _signal_days(st, log):
     """per signal: fire days (int), day-mean A, day-mean A_idio, events, wins — eligible rows only."""
     elig = np.asarray(st.elig); A60 = st.Akind["book60"]
     AI = np.load(os.path.join(OUT, "AI_book60.npy"), mmap_mode="r")
+    Rr = pd.read_parquet(paths.OUTCOMES, columns=["R_book60"]).R_book60.to_numpy(np.float32)
     sig = {}
     for nm, j in st.idx.items():
         if st.nrows[j] < MIN_EVENTS:
@@ -76,9 +80,12 @@ def _signal_days(st, log):
         if len(u) < MIN_DAYS:
             continue
         n = np.bincount(inv); s = np.bincount(inv, a); w = np.bincount(inv, (a > 0).astype(float))
+        rr = np.nan_to_num(Rr[r].astype(np.float64)); pos = rr > 0
+        wa = np.bincount(inv, pos.astype(float), len(u))
+        ps = np.bincount(inv, np.where(pos, rr, 0.0), len(u)); ns = np.bincount(inv, np.where(pos, 0.0, rr), len(u))
         ai = np.asarray(AI[r], np.float64); oi = np.isfinite(ai)
         si = np.bincount(inv[oi], ai[oi], len(u)); ni = np.bincount(inv[oi], minlength=len(u))
-        sig[nm] = (u, s / n, np.where(ni > 0, si / np.maximum(ni, 1), np.nan), n, w)
+        sig[nm] = (u, s / n, np.where(ni > 0, si / np.maximum(ni, 1), np.nan), n, w, wa, ps, ns)
     log("N5.1 signals", len(sig))
     return sig
 
@@ -100,7 +107,7 @@ def build(log=print):
         cut = S - SETTLE; M = month[S] - m0_ + 1
         # per-signal settled series for this snapshot
         series = {}
-        for nm, (u, dm, dmi, n, w) in sig.items():
+        for nm, (u, dm, dmi, n, w, wa, ps, ns) in sig.items():
             k = np.searchsorted(u, cut, side="right")
             if k < 30:
                 continue
@@ -110,14 +117,15 @@ def build(log=print):
             fi = dmi[:k]; fo = np.isfinite(fi)
             smi = np.bincount(mo[fo], fi[fo], M); ci = np.bincount(mo[fo], minlength=M)
             yi = np.where(ci > 0, smi / np.maximum(ci, 1), np.nan); s2i = float(np.nanvar(fi, ddof=1)) if fo.sum() > 2 else s2
-            series[nm] = (y, R, yi, s2i / np.maximum(ci, 1), s2, k, int(n[:k].sum()), float(w[:k].sum()), float(np.mean(dm[:k])), float(np.nanmean(fi)))
+            series[nm] = (y, R, yi, s2i / np.maximum(ci, 1), s2, k, int(n[:k].sum()), float(w[:k].sum()), float(np.mean(dm[:k])), float(np.nanmean(fi)), float(wa[:k].sum()),
+                          float(ps[:k].sum()), float(ns[:k].sum()))
         # family priors (empirical Bayes over the signals' long-run means as of S)
         fp = {}
         for f in set(fam[nm] for nm in series):
             lv = np.array([series[nm][8] for nm in series if fam[nm] == f])
             fp[f] = (float(lv.mean()), max(float(lv.var()) if len(lv) > 2 else 0.25, 0.05))
         jan = days[S][5:7] == "01" or si == 0
-        for nm, (y, R, yi, Ri, s2, k, nev, wins, lr, lri) in series.items():
+        for nm, (y, R, yi, Ri, s2, k, nev, wins, lr, lri, wabs, psum, nsum) in series.items():
             mu0, P0 = fp[fam[nm]]
             if jan or nm not in qcache:
                 qcache[nm] = _best_q(y, R, mu0, P0, QGRID, LAMBDA)
@@ -129,15 +137,18 @@ def build(log=print):
             pv = P + 6 * q + s2 / max(dpm * 6, 1)
             rows.append((days[S], nm, fam[nm], float(m), float(P), float(pv), float(norm.cdf(m / np.sqrt(P))), float(norm.cdf(m / np.sqrt(pv))),
                          float(mi), float(norm.cdf(mi / np.sqrt(Pi))), float(q), float(LR), "variable" if LR > 2.71 else "static",
-                         int(k), nev, float((wins + 25) / (nev + 50)), lr, lri))
+                         int(k), nev, float((wins + 25) / (nev + 50)), lr, lri, float((wabs + 25) / (nev + 50)),
+                         psum / wabs if wabs else np.nan, nsum / (nev - wabs) if nev > wabs else np.nan,
+                         (psum / wabs) / abs(nsum / (nev - wabs)) if wabs and nev > wabs and nsum else np.nan,
+                         psum / abs(nsum) if nsum else np.nan))
         if si % 24 == 0:
             log("N5.1 snapshot", days[S], len(series), f"[{time.time()-t0:.0f}s]")
     Bf = pd.DataFrame(rows, columns=["as_of", "signal", "family", "m", "v", "pv", "p_level", "p_next6", "m_idio", "p_level_idio", "q",
-                                     "lr", "cls", "days", "events", "p_win", "longrun", "longrun_idio"])
+                                     "lr", "cls", "days", "events", "p_win", "longrun", "longrun_idio", "p_win_abs", "avg_win", "avg_loss", "payoff", "pf"])
     # realised next-6-months day-mean (fire days in (S, S+6 months], read when settled) for calibration
     snap_day = {days[S]: S for S in snaps}
     real = []
-    for nm, (u, dm, dmi, n, w) in sig.items():
+    for nm, (u, dm, dmi, n, w, *_r) in sig.items():
         for S in snaps:
             lo = S; hi = min(len(days) - 1, S + 126)
             if hi + SETTLE > len(days) - 1:

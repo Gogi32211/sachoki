@@ -203,6 +203,13 @@ export default function App() {
   useEffect(() => { LS.set('active_tab', activeTab) }, [activeTab])
   useEffect(() => { LS.set('sidebar_collapsed', sidebarCollapsed) }, [sidebarCollapsed])
 
+  // 🔬 other panels can open a tab (Superchart bar → Analytics console)
+  useEffect(() => {
+    const h = e => { if (e.detail) setActiveTab(e.detail) }
+    window.addEventListener('sachoki-open-tab', h)
+    return () => window.removeEventListener('sachoki-open-tab', h)
+  }, [])
+
   // Cmd/Ctrl + B toggles sidebar collapsed state
   useEffect(() => {
     const onKey = (e) => {

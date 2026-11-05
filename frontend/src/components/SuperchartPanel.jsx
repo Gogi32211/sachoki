@@ -3375,6 +3375,17 @@ export default function SuperchartPanel({
             ref={matrixRef}
             className="relative overflow-x-auto overflow-y-hidden"
           >
+            {selKey != null && !isIntraday && (
+              <button
+                onClick={() => {
+                  try { sessionStorage.setItem('analytics_bar', JSON.stringify({ ticker, d: String(selKey).slice(0, 10) })) } catch (_) {}
+                  window.dispatchEvent(new CustomEvent('sachoki-open-tab', { detail: 'analytics' }))
+                }}
+                className="fixed bottom-4 right-4 z-50 px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-[13px] shadow-lg"
+                title="Analytics კონსოლი გაიხსნება ამ ბარის ყველა მარკით: მონიშნე რომელიც გინდა და შეაფასე">
+                🔬 {ticker} {String(selKey).slice(0, 10)} — მარკები კონსოლში
+              </button>
+            )}
             {selRect && (
               <div className="absolute top-0 bottom-0 pointer-events-none"
                    style={{ left: selRect.left, width: selRect.width, zIndex: 5, background: 'rgba(250,204,21,0.10)',

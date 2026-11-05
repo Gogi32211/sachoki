@@ -62,3 +62,14 @@ nodes:
     cmd: analytics.n52_tournament
     deps: [n51_beliefs]
     resource: heavy
+  - id: n07_junk
+    title: "N0.7 junk / pump tiers (dense C:junk)"
+    cmd: analytics.n07_junk
+    deps: [n21_atoms]
+    resource: heavy
+  - id: n4_discovery
+    title: "L4 discovery batch (miners A/B/C → N4.5 gate) — Saturdays only"
+    cmd: analytics.discovery
+    nightly: [--weekly]
+    deps: [n07_junk, n05_factors]
+    resource: heavy

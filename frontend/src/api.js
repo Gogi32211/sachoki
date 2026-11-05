@@ -188,6 +188,8 @@ export const api = {
   analyticsBelief: (signal) => get(`/api/analytics/belief?signal=${encodeURIComponent(signal)}`),
   analyticsDateDiff: (a, b) => get(`/api/analytics/datediff?a=${a}&b=${b}`),
   analyticsTournament: (signal = '') => get(`/api/analytics/tournament${signal ? '?signal=' + encodeURIComponent(signal) : ''}`),
+  analyticsDiscovery: (batch = '') => get(`/api/analytics/discovery${batch ? '?batch=' + encodeURIComponent(batch) : ''}`),
+  analyticsBarAtoms: (ticker, d) => get(`/api/analytics/bar-atoms?ticker=${encodeURIComponent(ticker)}&d=${d}`),
   analyticsFactors: (kind = 'book60', window = 60) => get(`/api/analytics/factors?kind=${kind}&window=${window}`),
   brainAsk: (ticker) => get(`/api/brain/ask?ticker=${encodeURIComponent(ticker)}`),
   brainDecideProposal: (id, approve) => post('/api/brain/proposals/decide', { id, approve }),

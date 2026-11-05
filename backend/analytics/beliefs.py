@@ -36,7 +36,7 @@ def table(as_of=None, family=None, q="", sort="p_next6_cal", limit=300):
     cp, champ = champion_probs(a)
     t["p_champ"] = [cp.get(s_, (np.nan, np.nan))[0] for s_ in t.signal]; t["p_ens"] = [cp.get(s_, (np.nan, np.nan))[1] for s_ in t.signal]
     cols = ["signal", "family", "m", "v", "p_level", "p_next6", "p_next6_cal", "m_idio", "p_level_idio", "q", "cls", "days", "events",
-            "p_win", "longrun", "longrun_idio", "hist20", "stale", "p_champ", "p_ens"]
+            "p_win", "longrun", "longrun_idio", "hist20", "stale", "p_champ", "p_ens"] + [c for c in ("p_win_abs", "avg_win", "avg_loss", "payoff", "pf") if c in t]
     return {"as_of": a, "champion": champ, "snapshots": [str(dates[0]), str(dates[-1])], "families": sorted(B[B.as_of == a].family.unique().tolist()),
             "rows": t[cols].round(4).replace({np.nan: None}).to_dict("records")}
 

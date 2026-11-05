@@ -4717,6 +4717,26 @@ def api_analytics_tournament(signal: str = ""):
         return {"error": str(e)[:300]}
 
 
+@app.get("/api/analytics/bar-atoms")
+def api_analytics_bar_atoms(ticker: str, d: str):
+    """🔬 Superchart bar → console: every atom that fired on (ticker, d) in the lake, plus the bar's P:/C: context."""
+    try:
+        from analytics.bar_atoms import bar_atoms
+        return bar_atoms(ticker, d[:10])
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
+@app.get("/api/analytics/discovery")
+def api_analytics_discovery(batch: str = "", limit: int = 400):
+    """⛏ Discovery engine (L4): batches, the N4.5 funnel and every candidate with the gate it failed (survivors first)."""
+    try:
+        from analytics.discovery import read
+        return read(batch or None, limit)
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
 @app.get("/api/analytics/status")
 def api_analytics_status():
     """🔬 Lake status: contract gates, the last orchestrator runs, atom store build stamp."""

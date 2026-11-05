@@ -181,6 +181,51 @@ function Report({ r }) {
   )
 }
 
+// ─────────────────────────── 🔬 Superchart bar → console ───────────────────────────
+function BarPicker({ onAdd }) {
+  const init = (() => { try { const v = JSON.parse(sessionStorage.getItem('analytics_bar') || 'null'); sessionStorage.removeItem('analytics_bar'); return v } catch (_) { return null } })()
+  const [tk, setTk] = useState(init?.ticker || ''); const [d, setD] = useState(init?.d || '')
+  const [r, setR] = useState(null); const [sel, setSel] = useState({}); const [busy, setBusy] = useState(false); const [open, setOpen] = useState(!!init)
+  const load = (t = tk, dd = d) => { if (!t || !dd) return; setBusy(true); setSel({}); api.analyticsBarAtoms(t, dd).then(setR).catch(e => setR({ error: String(e) })).finally(() => setBusy(false)) }
+  useEffect(() => { if (init) load(init.ticker, init.d) }, [])
+  const groups = useMemo(() => {
+    const g = {}; (r?.atoms || []).forEach(a => { (g[a.family] = g[a.family] || []).push(a) }); return Object.entries(g).sort((a, b) => a[0].localeCompare(b[0]))
+  }, [r])
+  const picked = Object.values(sel)
+  const toggle = (k, term) => setSel(p => { const n = { ...p }; if (n[k]) delete n[k]; else n[k] = term; return n })
+  return (
+    <div className="rounded border border-sky-900/60 bg-sky-950/20 p-2 mb-3">
+      <button onClick={() => setOpen(!open)} className="text-[12px] text-sky-200 font-semibold">{open ? '▾' : '▸'} 🔬 ბარიდან: აირჩიე მარკები კონკრეტული ბარიდან (Superchart-ში დააჭირე ბარს → „მარკები კონსოლში“)</button>
+      {open && <div className="mt-2">
+        <div className="flex flex-wrap gap-2 items-center text-[12px]">
+          <input value={tk} onChange={e => setTk(e.target.value.toUpperCase())} placeholder="ტიკერი" className="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 w-24 font-mono" />
+          <input type="date" value={d} onChange={e => setD(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" />
+          <button onClick={() => load()} disabled={busy} className="px-2 py-0.5 rounded border border-slate-700 hover:bg-slate-800">{busy ? '…' : 'ჩატვირთვა'}</button>
+          {r && !r.error && <span className="text-slate-400">{r.ticker} {r.d}: {r.atoms.length} მარკი{!r.eligible && ' · ⚠️ ეს ბარი Book21-ის სავაჭრო სამყაროში არ შედის'}</span>}
+        </div>
+        {r?.error && <div className="text-amber-300 text-[12px] mt-1">{r.error}</div>}
+        {r && !r.error && <>
+          <div className="text-[11px] text-slate-500 mt-2 mb-1">დააჭირე იმას, რისი შემოწმებაც გინდა (1-3 საუკეთესოა). ყვითელი 2021+ = ისტორია მხოლოდ 2021-07-დან.</div>
+          <div className="mb-2"><span className="text-[11px] text-slate-400 mr-1">კონტექსტი:</span>{r.context.map(c => {
+            const k = c.atom; const on = !!sel[k]
+            return <button key={k} onClick={() => toggle(k, { atom: k, in: [c.value] })} className={`text-[11px] mr-1 mb-1 px-1.5 py-0.5 rounded border ${on ? 'bg-sky-700 border-sky-500 text-white' : 'border-slate-700 text-slate-300 hover:bg-slate-800'}`}>{c.label}: {c.text}</button>
+          })}</div>
+          <div className="max-h-[260px] overflow-auto space-y-1">{groups.map(([fam, xs]) => (
+            <div key={fam} className="text-[11px]"><span className="text-slate-500 mr-1">{fam}</span>{xs.map(a => {
+              const on = !!sel[a.atom]
+              return <button key={a.atom} onClick={() => toggle(a.atom, { atom: a.atom })} title={`${a.atom} · ${a.fires.toLocaleString()} fire 2004-26`}
+                className={`font-mono mr-1 mb-1 px-1.5 py-0.5 rounded border ${on ? 'bg-sky-700 border-sky-500 text-white' : a.hist ? 'border-slate-700 text-slate-200 hover:bg-slate-800' : 'border-amber-800 text-amber-200 hover:bg-amber-950/40'}`}>{a.atom}</button>
+            })}</div>))}</div>
+          <div className="flex gap-2 mt-2">
+            <button disabled={!picked.length} onClick={() => onAdd(picked, false)} className="text-[12px] px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 disabled:opacity-40 text-white">➕ კომბინაციაში ({picked.length})</button>
+            <button disabled={!picked.length} onClick={() => onAdd(picked, true)} className="text-[12px] px-2 py-1 rounded border border-sky-700 text-sky-200 hover:bg-sky-900/40 disabled:opacity-40">ჩანაცვლება და შეფასება</button>
+          </div>
+        </>}
+      </div>}
+    </div>
+  )
+}
+
 function Console() {
   const [terms, setTerms] = useState([{ atom: '' }])
   const [from, setFrom] = useState('2004-01-01')
@@ -189,6 +234,7 @@ function Console() {
   const [rep, setRep] = useState(null)
   const [ledger, setLedger] = useState([])
   const [status, setStatus] = useState(null)
+  const [pendingRun, setPendingRun] = useState(false)
   const load = () => { api.analyticsLedger(30).then(r => setLedger(r.trials || [])).catch(() => {}); api.analyticsStatus().then(setStatus).catch(() => {}) }
   useEffect(load, [])
   const clean = useMemo(() => terms.filter(t => (t.seq ? t.seq.filter(Boolean).length >= 2 : t.atom)).map(t => {
@@ -204,6 +250,7 @@ function Console() {
     setBusy(true); setRep(null)
     api.analyticsEval({ terms: clean, from, to }).then(r => { setRep(r); load() }).catch(e => setRep({ error: String(e) })).finally(() => setBusy(false))
   }
+  useEffect(() => { if (pendingRun && clean.length) { setPendingRun(false); run() } }, [pendingRun, clean])
   const gates = status?.contract || {}
   return (
     <div className="p-4 text-slate-200 max-w-7xl">
@@ -217,6 +264,11 @@ function Console() {
       </div>
       <p className="text-[12px] text-slate-400 mb-3 max-w-4xl">ააწყვე ნებისმიერი კომბინაცია: Superchart-ის მარკები, Edge fire-ები, ფასის გზა (P:) და კონტექსტი (C:), ლაგით, ფანჯრით ან თანმიმდევრობით. შედეგი ერთ სტანდარტულ ფორმაში მოდის და ledger-ში იწერება. ეს აღწერაა, არა ვერდიქტი: ვერდიქტს გამეორების კარიბჭე და დალუქული ტესტი წყვეტს.</p>
 
+      <BarPicker onAdd={(picked, replace) => {
+        const base = replace ? [] : terms.filter(t => t.atom || t.seq)
+        const next = [...base, ...picked.map(t => ({ ...t }))]; setTerms(next.length ? next : [{ atom: '' }])
+        if (replace) setTimeout(() => setPendingRun(true), 0)
+      }} />
       <div className="space-y-2">
         {terms.map((t, i) => <TermRow key={i} t={t} onChange={v => setTerms(terms.map((x, j) => j === i ? v : x))} onRemove={() => setTerms(terms.filter((_, j) => j !== i))} />)}
       </div>
@@ -233,7 +285,7 @@ function Console() {
       <details className="mt-6">
         <summary className="cursor-pointer text-[12px] text-slate-400">📒 trial ledger — ბოლო შემოწმებები ({ledger.length})</summary>
         <div className="mt-2 space-y-1">
-          {ledger.map((l, i) => (
+          {ledger.filter(l => Array.isArray(l.terms)).map((l, i) => (
             <button key={l.id + i} onClick={() => setTerms(l.terms.map(t => ({ ...t })))} className="w-full text-left text-[12px] flex gap-2 hover:bg-slate-800/50 px-1 rounded">
               <span className="text-slate-500 shrink-0">{l.at?.slice(5, 16)}</span>
               <span className="font-mono text-slate-300 truncate">{l.terms.map(t => (t.seq ? t.seq.join('→') : t.atom) + (t.lag ? `@-${t.lag}` : '') + (t.in ? `∈${JSON.stringify(t.in)}` : '') + (t.not ? '¬' : '')).join(' ∧ ')}</span>
@@ -297,7 +349,7 @@ function Weather() {
       {sel && <div className="rounded border border-slate-800 bg-slate-900/40 p-2 mb-2"><div className="flex items-center"><b className="text-[13px] font-mono">{sel}</b><button onClick={() => setSel(null)} className="ml-auto text-[11px] text-slate-400">✖</button></div><BeliefChart signal={sel} /></div>}
       <div className="overflow-auto max-h-[560px] rounded border border-slate-800">
         <table className="w-full text-[12px]">
-          <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['სიგნალი', 'ოჯახი', 'P(6 თვე > 0)', '⚔️ ჩემპიონი', 'დონე ± 95 %', 'ფაქტორის გარეშე', 'კლასი', 'ცვლილება / წელი', 'დღე', 'მოვლ.', 'win', '20-წლიანი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['სიგნალი', 'ოჯახი', 'P(6 თვე > 0)', '⚔️ ჩემპიონი', 'დონე ± 95 %', 'ფაქტორის გარეშე', 'კლასი', 'ცვლილება / წელი', 'დღე', 'მოვლ.', 'win', 'win $', 'avg +', 'avg −', 'payoff', 'PF', '20-წლიანი'].map(h => <th key={h} title={h === 'win' ? 'აჯობა იმავე დღის მსგავს აქციებს (A > 0)' : h === 'win $' ? 'ფულით პლიუსში დაიხურა (R > 0)' : h === 'avg +' ? 'მოგებიანი ვაჭრობების საშუალო %' : h === 'avg −' ? 'წაგებიანი ვაჭრობების საშუალო %' : h === 'payoff' ? 'avg + ÷ |avg −|' : h === 'PF' ? 'profit factor: მოგებების ჯამი ÷ |წაგებების ჯამი|; > 1 = ფულით პლიუსი' : undefined} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>
             {(d?.rows || []).map(r => (
               <tr key={r.signal} onClick={() => setSel(r.signal)} className={`border-t border-slate-800 hover:bg-slate-800/40 cursor-pointer ${sel === r.signal ? 'bg-slate-800/60' : ''}`}>
@@ -312,6 +364,11 @@ function Weather() {
                 <td className="px-2 py-1 font-mono text-slate-400">{r.days}</td>
                 <td className="px-2 py-1 font-mono text-slate-400">{r.events?.toLocaleString()}</td>
                 <td className="px-2 py-1 font-mono text-slate-400">{(r.p_win * 100).toFixed(0)}%</td>
+                <td className="px-2 py-1 font-mono text-slate-400" title="ვაჭრობა ფულით პლიუსში დაიხურა (R > 0, ბაზრის ზრდის ჩათვლით); win = აჯობა იმავე დღის მსგავს აქციებს (A > 0)">{r.p_win_abs != null ? (r.p_win_abs * 100).toFixed(0) + '%' : '—'}</td>
+                <td className="px-2 py-1 font-mono text-emerald-300/80">{r.avg_win != null ? '+' + r.avg_win.toFixed(1) + '%' : '—'}</td>
+                <td className="px-2 py-1 font-mono text-red-300/80">{r.avg_loss != null ? r.avg_loss.toFixed(1) + '%' : '—'}</td>
+                <td className="px-2 py-1 font-mono text-slate-300">{r.payoff != null ? r.payoff.toFixed(2) : '—'}</td>
+                <td className={`px-2 py-1 font-mono ${r.pf == null ? 'text-slate-500' : r.pf >= 1 ? 'text-emerald-300' : 'text-red-300'}`}>{r.pf != null ? r.pf.toFixed(2) : '—'}</td>
                 <td className={`px-2 py-1 font-mono ${tone(r.longrun)}`}>{fmt(r.longrun)}</td>
               </tr>
             ))}
@@ -476,7 +533,53 @@ function Tournament() {
   )
 }
 
-const TABS = [['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი']]
+// ─────────────────────────── ⛏ discovery ───────────────────────────
+const GATES = [['g1', '1 გამეორება', 'validate fold-ების ≥ 70 %-ში იგივე ნიშანი (≥ 3 fold), pooled I* ≥ +0.3'], ['g3', '3 ფაქტორის გარეშე', 'A_idio ≥ +0.2'],
+  ['g4', '4 კომპონენტები', 'ყოველი ნაწილის მოხსნა ამცირებს შედეგს'], ['g6', '6 ფასის ზოლები', '≥ 2 ზოლში იგივე ნიშანი'],
+  ['g7', '7 junk / კუდი', 'J0-ზე და 1/99 %-ით შეკვეცილზეც იგივე ნიშანი'], ['g2', '2 placebo', 'დროში ციკლური ძვრა 200× → p < 0.01'], ['g5', '5 DSR / PBO', 'DSR ≥ 0.6 ცდების რეალური რაოდენობით; PBO ≤ 0.3']]
+const MINER = { A: 'A beam', B: 'B ხეები', C: 'C თანმიმდ.' }
+function Discovery() {
+  const [d, setD] = useState(null); const [b, setB] = useState(''); const [only, setOnly] = useState(false)
+  useEffect(() => { api.analyticsDiscovery(b).then(setD).catch(() => {}) }, [b])
+  if (d?.error) return <div className="text-red-300 text-[13px]">{d.error}</div>
+  if (!d) return <div className="text-[12px] text-slate-500">იტვირთება…</div>
+  if (!d.batches?.length) return <div className="text-[12px] text-slate-400">აღმოჩენის batch ჯერ არ გაშვებულა.</div>
+  const S = d.batches.find(x => x.batch === d.batch) || d.batches[0]
+  const rows = (d.rows || []).filter(r => !only || r.survivor)
+  return (
+    <div>
+      <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">miner-ები ეძებენ კომბინაციებს ჩვენი ვარაუდების გარეშე და მხოლოდ DISCOVER ფანჯარაში (2004-დან). შემდეგ ყოველი კანდიდატი მოწმდება იმ VALIDATE წლებზე, რომლებიც miner-ს არ უნახავს (2009-22, 7 fold); 2023-26 HOLDOUT-ს არავინ ეხება. კარიბჭის 7 პირობა თანმიმდევრობით კლავს კანდიდატებს. რიცხვები = Book60 A (უჯრის საშუალოზე ზემოთ), დღის საშუალო, pp.</p>
+      <div className="flex flex-wrap gap-2 items-center mb-2 text-[12px]">
+        <select value={d.batch || ''} onChange={e => setB(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1 py-0.5">{d.batches.map(x => <option key={x.batch} value={x.batch}>{x.batch}{x.shuffled ? ' (უარყოფითი კონტროლი)' : ''}</option>)}</select>
+        <span className="text-slate-400">ცდები <b className="text-slate-200">{S.n_eval?.toLocaleString()}</b> · კანდიდატები <b className="text-slate-200">{S.candidates}</b> · გადარჩენილი <b className={S.survivors ? 'text-emerald-300' : 'text-slate-200'}>{S.survivors}</b> · PBO {S.pbo ?? '—'} · {Math.round((S.seconds || 0) / 60)} წთ</span>
+        <label className="ml-2 text-slate-400"><input type="checkbox" checked={only} onChange={e => setOnly(e.target.checked)} /> მხოლოდ გადარჩენილი</label>
+      </div>
+      <div className="flex flex-wrap gap-1 mb-3">{GATES.map(([g, l, t]) => <div key={g} title={t} className="rounded border border-slate-800 px-2 py-1 text-[11px]"><span className="text-slate-400">{l}</span> <b className="text-slate-200">{S.funnel?.[g] ?? '—'}</b></div>)}</div>
+      <div className="overflow-auto max-h-[620px] rounded border border-slate-800">
+        <table className="w-full text-[12px]">
+          <thead className="sticky top-0 bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'miner', 'მხარე', 'ნაპოვნია', 'validate fold-ები', 'I* (A)', 'A_idio', 'J0 / შეკვ.', 'ზოლები', 'placebo p', 'DSR', 'შედეგი'].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <tbody>{rows.map(r => (
+            <tr key={r.id} className={`border-t border-slate-800 ${r.survivor ? 'bg-emerald-950/40' : ''}`}>
+              <td className="px-2 py-1 font-mono text-slate-200 max-w-[420px]" title={r.id}><div className="truncate">{r.label}</div></td>
+              <td className="px-2 py-1 text-slate-400 whitespace-nowrap">{MINER[r.miner] || r.miner} · {r.kind}</td>
+              <td className="px-2 py-1">{r.side > 0 ? <span className="text-emerald-300">▲ booster</span> : <span className="text-red-300">▼ veto</span>}</td>
+              <td className="px-2 py-1 font-mono text-slate-400" title="პირველი fold, სადაც miner-მა იპოვა · რამდენ fold-ში">f{r.k0} · {r.found_in}×</td>
+              <td className="px-2 py-1 font-mono whitespace-nowrap">{(r.folds_val || []).map((x, i) => <span key={i} className={`mr-1 ${x * r.side > 0 ? 'text-emerald-300' : 'text-red-300'}`}>{x == null ? '·' : x.toFixed(1)}</span>)}<span className="text-slate-500">{r.agree}/{r.n_oos}</span></td>
+              <td className={`px-2 py-1 font-mono ${tone(r.Istar_A)}`}>{fmt(r.Istar_A)}</td>
+              <td className={`px-2 py-1 font-mono ${tone(r.I_idio)}`}>{fmt(r.I_idio)}</td>
+              <td className="px-2 py-1 font-mono text-slate-400">{r.I_J0 != null ? `${fmt(r.I_J0)} / ${fmt(r.I_wins)}` : ''}</td>
+              <td className="px-2 py-1 font-mono text-slate-400">{r.bands ? Object.entries(JSON.parse(r.bands)).map(([k, v]) => `${['<21', '21-89', '≥89'][k]} ${v > 0 ? '+' : ''}${v}`).join(' · ') : ''}</td>
+              <td className="px-2 py-1 font-mono text-slate-400">{r.p_placebo != null ? r.p_placebo.toFixed(3) : ''}</td>
+              <td className="px-2 py-1 font-mono text-slate-400">{r.dsr != null ? r.dsr.toFixed(2) : ''}</td>
+              <td className="px-2 py-1 whitespace-nowrap">{r.survivor ? <b className="text-emerald-300">✅ გადარჩა</b> : <span className="text-slate-500">✖ {GATES.find(g => g[0] === r.killed_by)?.[1] || r.killed_by}</span>}</td>
+            </tr>))}</tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
+const TABS = [['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები']]
 export default function AnalyticsConsole() {
   const [tab, setTab] = useState('console')
   return (
@@ -485,7 +588,7 @@ export default function AnalyticsConsole() {
         {TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
       </div>
       {tab === 'console' && <Console />}
-      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : <Factors />}</div>}
+      {tab !== 'console' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : <Factors />}</div>}
     </div>
   )
 }
