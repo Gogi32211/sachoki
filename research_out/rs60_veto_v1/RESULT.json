@@ -1,0 +1,337 @@
+{
+ "name": "RS60_VETO_V1",
+ "seal": "08b78aa28298e911",
+ "run": "2026-11-05T18:13:09",
+ "setups": [
+  "EDGE:L43-TRIPLE",
+  "EDGE:Washout",
+  "EDGE:D+L1",
+  "EDGE:G3-gap",
+  "EDGE:Atomic",
+  "EDGE:H1-bottom",
+  "EDGE:Spring",
+  "EDGE:P55",
+  "EDGE:Parabola",
+  "EDGE:Zone-Retest",
+  "EDGE:Zone-Retest-E",
+  "EDGE:HighBase-15mDip",
+  "EDGE:RTB-Base 🟡watch",
+  "EDGE:QZ-Capit-Rev",
+  "EDGE:🎯Confluence≥3",
+  "EDGE:🎯Confluence≥4",
+  "EDGE:⚡G3-Abs",
+  "EDGE:G3+RL",
+  "EDGE:G3→G3→RL",
+  "EDGE:ZRT🟢L46",
+  "EDGE:Washout🔎iv",
+  "EDGE:Washout💥vol",
+  "EDGE:🧊Coil-Floor",
+  "EDGE:🌀Engulf-AbsRev🟡",
+  "EDGE:🎯T1-RS-Dip",
+  "EDGE:🎯T3-RS-Dip",
+  "EDGE:G3-Abs🕯️mid",
+  "EDGE:🎬StopVol-Confirm",
+  "EDGE:L43-TRIPLE🔇QUIET",
+  "EDGE:🥇G3·LEAD-in-LAG"
+ ],
+ "MINE": {
+  "n": 105798,
+  "mean": -0.083,
+  "median": -2.344,
+  "days": 2191,
+  "tickers": 4115,
+  "block_bound": 0.211,
+  "day_bound": 0.04
+ },
+ "VERIFY": {
+  "n": 106985,
+  "mean": 0.333,
+  "median": -1.901,
+  "days": 2190,
+  "tickers": 4175,
+  "block_bound": 0.849,
+  "day_bound": 0.51
+ },
+ "first_test": {
+  "MINE_mean": -0.083,
+  "STOP": true
+ },
+ "pooled": {
+  "n": 212783,
+  "mean": 0.126,
+  "block_bound": 0.424,
+  "day_bound": 0.236,
+  "years_sign": "10/18",
+  "median_year": -0.232,
+  "worst_year": 3.337,
+  "worst_3yr_block": 1.017,
+  "max_year_share": 0.17,
+  "unique_days": 4381,
+  "tickers": 6024,
+  "verdict": "NULL"
+ },
+ "verdict": "STOP",
+ "descriptive": {
+  "yearly": {
+   "2004": -0.458,
+   "2005": 0.053,
+   "2006": -0.275,
+   "2007": 1.21,
+   "2008": -0.734,
+   "2009": -0.43,
+   "2010": 0.076,
+   "2011": -0.496,
+   "2012": -0.202,
+   "2013": 0.1,
+   "2014": 0.807,
+   "2015": -0.262,
+   "2016": -0.777,
+   "2017": -0.748,
+   "2018": 0.353,
+   "2019": -0.638,
+   "2020": 3.337,
+   "2021": 0.075
+  },
+  "rs_broken_mirror": {
+   "n": 30758,
+   "mean": 0.148,
+   "median": -2.619,
+   "days": 3563,
+   "tickers": 4042,
+   "block_bound": 0.774,
+   "day_bound": 0.398
+  },
+  "ladder_rs_intact_vs_day_mean": {
+   "q1": 0.541,
+   "q2": 0.11,
+   "q3": -0.126,
+   "q4": -0.05,
+   "q5": 0.004
+  },
+  "ladder_rs_broken_vs_day_mean": {
+   "q1": -0.143,
+   "q2": 0.128,
+   "q3": 0.053,
+   "q4": -0.076,
+   "q5": -0.011
+  },
+  "per_setup": {
+   "EDGE:Washout": {
+    "n": 598,
+    "mean": 0.267,
+    "days": 395
+   },
+   "EDGE:D+L1": {
+    "n": 813,
+    "mean": -0.78,
+    "days": 455
+   },
+   "EDGE:G3-gap": {
+    "n": 1078,
+    "mean": -0.356,
+    "days": 446
+   },
+   "EDGE:Atomic": {
+    "n": 23456,
+    "mean": 0.501,
+    "days": 3150
+   },
+   "EDGE:H1-bottom": {
+    "n": 119,
+    "mean": 5.333,
+    "days": 88
+   },
+   "EDGE:P55": {
+    "n": 2068,
+    "mean": 0.209,
+    "days": 919
+   },
+   "EDGE:Parabola": {
+    "n": 125244,
+    "mean": 0.187,
+    "days": 4281
+   },
+   "EDGE:Zone-Retest": {
+    "n": 33362,
+    "mean": 0.102,
+    "days": 3999
+   },
+   "EDGE:Zone-Retest-E": {
+    "n": 7964,
+    "mean": -0.046,
+    "days": 2775
+   },
+   "EDGE:HighBase-15mDip": {
+    "n": 21921,
+    "mean": 0.262,
+    "days": 3131
+   },
+   "EDGE:RTB-Base 🟡watch": {
+    "n": 1414,
+    "mean": 0.428,
+    "days": 869
+   },
+   "EDGE:QZ-Capit-Rev": {
+    "n": 4431,
+    "mean": 1.062,
+    "days": 1616
+   },
+   "EDGE:🎯Confluence≥3": {
+    "n": 2585,
+    "mean": 0.565,
+    "days": 1227
+   },
+   "EDGE:🎯Confluence≥4": {
+    "n": 512,
+    "mean": 1.82,
+    "days": 353
+   },
+   "EDGE:⚡G3-Abs": {
+    "n": 556,
+    "mean": -0.337,
+    "days": 242
+   },
+   "EDGE:G3+RL": {
+    "n": 807,
+    "mean": 0.17,
+    "days": 305
+   },
+   "EDGE:ZRT🟢L46": {
+    "n": 1189,
+    "mean": -1.102,
+    "days": 719
+   },
+   "EDGE:Washout🔎iv": {
+    "n": 557,
+    "mean": 0.12,
+    "days": 373
+   },
+   "EDGE:Washout💥vol": {
+    "n": 175,
+    "mean": 3.207,
+    "days": 141
+   },
+   "EDGE:🧊Coil-Floor": {
+    "n": 6254,
+    "mean": 0.869,
+    "days": 1971
+   },
+   "EDGE:🌀Engulf-AbsRev🟡": {
+    "n": 2464,
+    "mean": -0.441,
+    "days": 1396
+   },
+   "EDGE:🎯T1-RS-Dip": {
+    "n": 487,
+    "mean": 0.46,
+    "days": 311
+   },
+   "EDGE:🎯T3-RS-Dip": {
+    "n": 1546,
+    "mean": 0.494,
+    "days": 762
+   },
+   "EDGE:G3-Abs🕯️mid": {
+    "n": 136,
+    "mean": -2.924,
+    "days": 74
+   },
+   "EDGE:🎬StopVol-Confirm": {
+    "n": 4287,
+    "mean": 0.131,
+    "days": 1724
+   },
+   "EDGE:🥇G3·LEAD-in-LAG": {
+    "n": 134,
+    "mean": -1.452,
+    "days": 60
+   }
+  },
+  "bands": {
+   "<$21": {
+    "n": 49461,
+    "mean": 0.22,
+    "median": -2.629,
+    "days": 4278,
+    "tickers": 3407,
+    "block_bound": 0.545,
+    "day_bound": 0.384
+   },
+   "$21-89": {
+    "n": 134329,
+    "mean": 0.091,
+    "median": -1.992,
+    "days": 4360,
+    "tickers": 4634,
+    "block_bound": 0.409,
+    "day_bound": 0.207
+   },
+   ">=$89": {
+    "n": 28993,
+    "mean": 0.132,
+    "median": -2.036,
+    "days": 3997,
+    "tickers": 1601,
+    "block_bound": 0.584,
+    "day_bound": 0.336
+   }
+  },
+  "spy": {
+   "0": -0.109,
+   "1": 0.923,
+   "2": -0.425,
+   "3": -0.567
+  },
+  "arm_share_of_rs_intact": 0.229,
+  "arm_with_ret20_q5_share": 0.394,
+  "arm_without_ret20_q5": {
+   "n": 128855,
+   "mean": 0.135,
+   "median": -1.978,
+   "days": 4355,
+   "tickers": 5657,
+   "block_bound": 0.441,
+   "day_bound": 0.256
+  },
+  "x05_lift_per_day": {
+   "mean": -0.015,
+   "block_lower": -0.032,
+   "yearly": {
+    "2004": 0.019,
+    "2005": -0.035,
+    "2006": 0.021,
+    "2007": -0.107,
+    "2008": 0.001,
+    "2009": 0.191,
+    "2010": 0.028,
+    "2011": 0.016,
+    "2012": -0.072,
+    "2013": -0.059,
+    "2014": -0.028,
+    "2015": -0.012,
+    "2016": 0.048,
+    "2017": -0.007,
+    "2018": -0.03,
+    "2019": -0.009,
+    "2020": -0.216,
+    "2021": -0.008
+   }
+  },
+  "HOLDOUT_2022_26_prod": {
+   "n": 66899,
+   "mean": -0.727,
+   "median": -4.374,
+   "days": 1162,
+   "tickers": 3068,
+   "block_bound": -0.065,
+   "day_bound": -0.491,
+   "yearly": {
+    "2022": 0.034,
+    "2023": -0.271,
+    "2024": -0.578,
+    "2025": 0.253,
+    "2026": -2.817
+   }
+  }
+ }
+}

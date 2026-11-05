@@ -1,0 +1,5 @@
+[    0s] setups 30
+[    3s] MINE {'n': 105798, 'mean': -0.083, 'median': -2.344, 'days': 2191, 'tickers': 4115, 'block_bound': 0.211, 'day_bound': 0.04}
+[    3s] VERIFY {'n': 106985, 'mean': 0.333, 'median': -1.901, 'days': 2190, 'tickers': 4175, 'block_bound': 0.849, 'day_bound': 0.51}
+[    6s] verdict STOP {'n': 212783, 'mean': 0.126, 'block_bound': 0.424, 'day_bound': 0.236, 'years_sign': '10/18', 'median_year': -0.232, 'worst_year': 3.337, 'worst_3yr_block': 1.017, 'max_year_share': 0.17, 'unique_days': 4381, 'tickers': 6024, 'verdict': 'NULL'}
+[   21s] done
