@@ -41,7 +41,7 @@ for sp in sorted(glob.glob(f"{RO}/*/spec.json")):
         except Exception:
             pass
     rows.append({"dir": d, "name": S.get("name", d), "sealed": S.get("sealed", ""), "seal": seal, "k": find_k(S), "n_verdicts": len(V),
-                 "pass": sum(1 for v in V.values() if str(v).upper().startswith(("PASS", "SUPPORTED", "SEQ_CANDIDATE", "EDGE_SEQ"))),
+                 "pass": sum(1 for v in V.values() if str(v).upper().startswith(("PASS", "SUPPORTED", "SEQ_CANDIDATE", "EDGE_SEQ", "AUTO_CANDIDATE"))),
                  "weak": sum(1 for v in V.values() if str(v).upper().startswith("WEAK")), "verdicts": V})
 json.dump(rows, open(f"{RO}/protocol_v2/ledger.json", "w"), indent=1, default=str)
 tot_k = sum(r["k"] or 0 for r in rows)
