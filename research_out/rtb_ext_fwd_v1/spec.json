@@ -1,0 +1,12 @@
+{"name": "RTB_EXT_FWD_V1", "sealed": "2026-11-05",
+ "protocol": "Protocol v2.1 unit on the Analytics lake: Book60 A (cell excess, frozen ATR cuts), day-mean; FORWARD — no fire in the window existed when this was sealed",
+ "question": "Are RTB-Base fires that sit far ABOVE their EMA50 (P:e50 quintile 3-5) worse than the other RTB-Base fires of the same day, on fires after the seal?",
+ "origin": "🔍 why engine RECENT layer 2017-26 (in-sample, user 2026-11-05): RTB-Base ∧ EMA50 q5 interaction −7.1 (8/10 years), q4 −5.7, q3 −3.9 (dose response); q5 alone too rare (0.3 % of fires) → q3-q5 over 12 months (user choice)",
+ "definition": {"signal": "EDGEP:RTB🟡 (Brain prod code of RTB-Base, watch tier)", "arm": "P:e50 in {2,3,4} = (close − EMA50)/ATR in the top three quintiles (cuts frozen on 2004-12)", "base": "P:e50 in {0,1}; unknown (−1) excluded"},
+ "windows": {"FORWARD": ["2026-11-06", "2027-11-05"], "read_on_or_after": "2028-02-07", "rule": "fire day in window, Book60 matured by the lake's last day"},
+ "tests": {"k": 1, "alpha": "0.05 one-sided", "H1": "paired day difference mean A(arm) − mean A(base) < 0 (veto side), days with both"},
+ "first_test": "STOP if the paired difference >= 0",
+ "bar": "CONFIRMED = paired difference <= -1.0 pp AND stationary block bootstrap (mean block 20, 2,000) upper bound < 0 at alpha 0.05 AND >= 40 paired days AND J0-only difference < 0; WEAK = < 0 with day-cluster upper bound < 0; else NULL",
+ "descriptive": ["per quintile q3 / q4 / q5 vs base", "unpaired day-means", "interaction (lift of the arm inside RTB minus its lift everywhere)", "price bands", "monthly", "A_idio"],
+ "if_confirmed": "proposal (brain-proposal, user ✅): size ×0.5 or veto for RTB-Base fires with e50 >= q3",
+ "seed": 20261124}
