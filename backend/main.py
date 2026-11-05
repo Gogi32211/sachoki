@@ -4731,6 +4731,12 @@ def api_analytics_motion():
             m = __import__(f"analytics.{mod}", fromlist=["read"]); out[key] = m.read()
         except Exception:
             out[key] = None
+    try:                                                          # 🛑 STOP_MAP_V1 (sealed study) — the stop map, descriptive display
+        import json as _j
+        _sp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research_out", "stop_map_v1", "RESULT.json")
+        out["stops"] = _j.load(open(_sp)) if os.path.exists(_sp) else None
+    except Exception:
+        out["stops"] = None
     return out
 
 

@@ -791,7 +791,7 @@ function Motion() {
   const [d, setD] = useState(null); const [sub, setSub] = useState('persist')
   useEffect(() => { api.analyticsMotion().then(setD).catch(() => {}) }, [])
   if (!d) return <div className="text-[12px] text-slate-500">იტვირთება…</div>
-  const SUB = [['persist', '2 გაგრძელება / დაბრუნება'], ['anatomy', '1 ანატომია'], ['life', '3 მოძრაობის სიცოცხლე'], ['regime', '4 რეჟიმის გადასვლები']]
+  const SUB = [['persist', '2 გაგრძელება / დაბრუნება'], ['anatomy', '1 ანატომია'], ['life', '3 მოძრაობის სიცოცხლე'], ['regime', '4 რეჟიმის გადასვლები'], ['stops', '5 🛑 სტოპები']]
   return (
     <div>
       <p className="text-[12px] text-slate-400 mb-2 max-w-4xl">🌊 მოძრაობის ლაბორატორია: არა „რომელი სიგნალი“, არამედ <b>როგორ მოძრაობს ფასი</b>: რა უძღვის დიდ მოძრაობას, გრძელდება თუ ბრუნდება, რამდენ ხანს ცოცხლობს ტრენდი, როგორ იცვლება ბაზრის მდგომარეობა. ყველაფერი 2004-22-ზე მოწმდება (7 fold), 2023-26 ცალკე ჩანს. შედეგი = კანონი (აღწერა), წესი ხდება მხოლოდ დალუქული + forward ტესტის შემდეგ.</p>
@@ -800,6 +800,26 @@ function Motion() {
       {sub === 'anatomy' && (d.anatomy ? <Anatomy A={d.anatomy} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
       {sub === 'life' && (d.life ? <Life Lf={d.life} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
       {sub === 'regime' && (d.regime ? <Regime R={d.regime} /> : <div className="text-[12px] text-slate-500">აწყობა მიმდინარეობს.</div>)}
+      {sub === 'stops' && (d.stops ? <Stops T={d.stops} /> : <div className="text-[12px] text-slate-500">ჯერ არ გაშვებულა.</div>)}
+    </div>
+  )
+}
+const STOPV = ['BOOK', 'F5', 'F8', 'F10', 'F20', 'F25', 'NONE', 'ATR2', 'ATR3', 'BE1', 'CH3']
+const STOPL = { BOOK: 'Book −15 % + ATR×12', F5: '−5 %', F8: '−8 %', F10: '−10 %', F20: '−20 %', F25: '−25 %', NONE: 'სტოპის გარეშე', ATR2: '2×ATR', ATR3: '3×ATR', BE1: 'break-even +1ATR', CH3: 'chandelier 3ATR' }
+function Stops({ T }) {
+  const [per, setPer] = useState('VERIFY'); const U = T.uniform?.[per] || {}
+  const xc = v => v == null ? '' : v > 0.1 ? 'text-emerald-300' : v < -0.1 ? 'text-red-300' : 'text-slate-300'
+  const rows = Object.entries(T.grid || {})
+  return (
+    <div className="space-y-3 text-[12px]">
+      <div className="rounded border border-amber-800 bg-amber-950/20 p-2 max-w-4xl"><b className="text-amber-200">STOP_MAP_V1 (დალუქული, {T.seal}):</b> H1 სეტაპზე მორგებული სტოპი = <b>{T.verdict?.H1}</b> (2013-21 {T.H1?.mean > 0 ? '+' : ''}{T.H1?.mean} pp, მაგრამ {Math.round((T.H1?.max_year_share || 0) * 100)} % ერთი წლიდან — 2020); H2 ATR-ზე მორგებული = <b>{T.verdict?.H2}</b>. Brain-ში არაფერი იცვლება. ყველა რიცხვი = იმავე ტრეიდზე ვარიანტი − Book (pp), შესვლა მომდევნო გახსნაზე, 60 ბარი.</div>
+      <div className="flex gap-1">{['MINE', 'VERIFY', 'HOLDOUT_2022_26_prod', 'market_sample_VERIFY'].map(k => <button key={k} onClick={() => setPer(k)} className={`px-2 py-0.5 rounded border ${per === k ? 'border-sky-500 text-sky-200' : 'border-slate-700 text-slate-400'}`}>{{ MINE: '2004-12', VERIFY: '2013-21', HOLDOUT_2022_26_prod: '2022-26 (prod)', market_sample_VERIFY: 'მთელი ბაზარი 2013-21' }[k]}</button>)}</div>
+      <div className="overflow-x-auto rounded border border-slate-800"><table className="w-full"><thead className="text-slate-500"><tr><th className="text-left px-2">სტოპი</th><th className="px-2">vs Book</th><th className="px-2">საშ. %</th><th className="px-2">მედიანა</th><th className="px-2">win %</th><th className="px-2">სტოპში %</th><th className="px-2">p5</th><th className="px-2">დღე</th><th className="px-2">% / დღე</th></tr></thead>
+        <tbody>{STOPV.map(v => { const p = U[v] || {}; return <tr key={v} className={`border-t border-slate-800 ${v === 'BOOK' ? 'bg-sky-950/30' : ''}`}><td className="px-2 text-slate-200">{STOPL[v]}</td><td className={`px-2 text-center font-mono ${xc(p.x_vs_book)}`}>{p.x_vs_book}</td><td className="px-2 text-center font-mono">{p.mean_R}</td><td className="px-2 text-center font-mono">{p.median_R}</td><td className="px-2 text-center font-mono">{p.win_pct}</td><td className="px-2 text-center font-mono">{p.stopped_pct}</td><td className="px-2 text-center font-mono">{p.p5}</td><td className="px-2 text-center font-mono">{p.hold_mean}</td><td className="px-2 text-center font-mono">{p.R_per_hold_day}</td></tr> })}</tbody></table></div>
+      <div className="text-slate-400 max-w-4xl">სეტაპის რუკა: ზედა რიცხვი 2004-12 (აქ აირჩა), ქვედა 2013-21 (შემოწმება). ✓ = არჩეული სტოპი 2004-12-ზე.</div>
+      <div className="overflow-x-auto rounded border border-slate-800"><table className="w-full"><thead className="text-slate-500"><tr><th className="text-left px-2">სეტაპი</th><th className="px-2">n</th>{STOPV.slice(1).map(v => <th key={v} className="px-1">{v}</th>)}</tr></thead>
+        <tbody>{rows.map(([s, g]) => { const ch = T.choice_H1?.[s] || T.choice_H2?.[s]; return <tr key={s} className="border-t border-slate-800"><td className="px-2 text-slate-200 whitespace-nowrap">{s.replace('EDGE:', '')}</td><td className="px-2 text-center text-slate-500">{g.n_mine}</td>
+          {STOPV.slice(1).map(v => <td key={v} className={`px-1 text-center font-mono ${ch === v ? 'ring-1 ring-amber-400' : ''}`}><div className={xc(g.mine?.[v])}>{g.mine?.[v]}{ch === v ? ' ✓' : ''}</div><div className={`text-[10px] ${xc(g.verify?.[v])}`}>{g.verify?.[v]}</div></td>)}</tr> })}</tbody></table></div>
     </div>
   )
 }

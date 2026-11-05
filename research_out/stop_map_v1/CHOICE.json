@@ -1,0 +1,42 @@
+{
+ "H1": {
+  "EDGE:L43-TRIPLE": "BE1",
+  "EDGE:Washout": "NONE",
+  "EDGE:D+L1": "BOOK",
+  "EDGE:G3-gap": "NONE",
+  "EDGE:Atomic": "NONE",
+  "EDGE:H1-bottom": "NONE",
+  "EDGE:Spring": "BOOK",
+  "EDGE:P55": "BOOK",
+  "EDGE:Parabola": "BOOK",
+  "EDGE:Zone-Retest": "BOOK",
+  "EDGE:Zone-Retest-E": "BOOK",
+  "EDGE:HighBase-15mDip": "NONE",
+  "EDGE:RTB-Base 🟡watch": "BOOK",
+  "EDGE:QZ-Capit-Rev": "BOOK",
+  "EDGE:🎯Confluence≥3": "BOOK",
+  "EDGE:🎯Confluence≥4": "F5",
+  "EDGE:⚡G3-Abs": "NONE",
+  "EDGE:G3+RL": "NONE",
+  "EDGE:G3→G3→RL": "NONE",
+  "EDGE:ZRT🟢L46": "BOOK",
+  "EDGE:Washout🔎iv": "NONE",
+  "EDGE:Washout💥vol": "NONE",
+  "EDGE:🧊Coil-Floor": "NONE",
+  "EDGE:🌀Engulf-AbsRev🟡": "BOOK",
+  "EDGE:🎯T1-RS-Dip": "NONE",
+  "EDGE:🎯T3-RS-Dip": "BOOK",
+  "EDGE:G3-Abs🕯️mid": "NONE",
+  "EDGE:🎬StopVol-Confirm": "BOOK",
+  "EDGE:L43-TRIPLE🔇QUIET": "BE1",
+  "EDGE:🥇G3·LEAD-in-LAG": "BE1"
+ },
+ "H2": {
+  "ATR q1": "NONE",
+  "ATR q2": "BOOK",
+  "ATR q3": "BOOK",
+  "ATR q4": "BOOK",
+  "ATR q5": "F5"
+ },
+ "at": "2026-11-05T18:22:39"
+}

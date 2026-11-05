@@ -1,0 +1,18 @@
+[   36s] frame 32715672
+[   37s] trades 3578087 unique rows 3010580 holdout 628200 market sample 223110
+[   37s] sim BOOK
+[   37s] sim F5
+[   38s] sim F8
+[   38s] sim F10
+[   38s] sim F20
+[   38s] sim F25
+[   38s] sim NONE
+[   39s] sim ATR2
+[   39s] sim ATR3
+[   39s] sim BE1
+[   39s] sim CH3
+[   40s] BOOK reproduces lake R_book60 on 3010580 rows
+[   41s] choices H1 {'EDGE:L43-TRIPLE': 'BE1', 'EDGE:Washout': 'NONE', 'EDGE:G3-gap': 'NONE', 'EDGE:Atomic': 'NONE', 'EDGE:H1-bottom': 'NONE', 'EDGE:HighBase-15mDip': 'NONE', 'EDGE:🎯Confluence≥4': 'F5', 'EDGE:⚡G3-Abs': 'NONE', 'EDGE:G3+RL': 'NONE', 'EDGE:G3→G3→RL': 'NONE', 'EDGE:Washout🔎iv': 'NONE', 'EDGE:Washout💥vol': 'NONE', 'EDGE:🧊Coil-Floor': 'NONE', 'EDGE:🎯T1-RS-Dip': 'NONE', 'EDGE:G3-Abs🕯️mid': 'NONE', 'EDGE:L43-TRIPLE🔇QUIET': 'BE1', 'EDGE:🥇G3·LEAD-in-LAG': 'BE1'} H2 {'ATR q1': 'NONE', 'ATR q2': 'BOOK', 'ATR q3': 'BOOK', 'ATR q4': 'BOOK', 'ATR q5': 'F5'}
+[   48s] H1 {'MINE_in_sample_mean': 0.125, 'n': 1901097, 'mean': 0.331, 'median': 0.0, 'block_bound': -0.023, 'day_bound': 0.165, 'years_pos': '7/9', 'max_year_share': 0.71, 'days': 2194, 'tickers': 5050, 'verdict': 'WEAK', 'changed_only': {'n': 529402, 'mean': 1.19}}
+[   48s] H2 {'MINE_in_sample_mean': 0.142, 'n': 1155341, 'mean': -0.259, 'median': 0.0, 'block_bound': -0.601, 'day_bound': -0.346, 'years_pos': '3/9', 'max_year_share': 0.572, 'days': 2194, 'tickers': 5050, 'verdict': 'STOP'}
+[   54s] done {'H1': 'WEAK', 'H2': 'STOP'}
