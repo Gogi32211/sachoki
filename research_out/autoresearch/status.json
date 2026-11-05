@@ -1,15 +1,16 @@
 {
- "at": "2026-11-05 22:22",
- "studies": 1,
+ "at": "2026-11-05 22:46",
+ "studies": 2,
  "verdicts": {
-  "NULL": 1
+  "NULL": 2
  },
  "queue": {
-  "done": 1,
+  "done": 2,
+  "rejected_by_critic": 2,
   "queued": 4
  },
- "alpha_wealth": 0.019975,
- "verify_tests": 1,
+ "alpha_wealth": 0.015964,
+ "verify_tests": 2,
  "candidates": [],
  "last": [
   {
@@ -48,6 +49,36 @@
    },
    "wealth": 0.019975,
    "minutes": 3.7
+  },
+  {
+   "at": "2026-11-05 22:46",
+   "study": "ar_002_max_lottery",
+   "name": "AR_002_MAX_LOTTERY",
+   "idea_id": "I002",
+   "question": "Do stocks in the day's top decile of MAX21 (largest single-day return of the last 21 days) under-perform the rest of the eligible universe over the Book 60-bar trade, with total volatility already matched by the ATR-quintile cell?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_MAX_TOP": "NULL"
+   },
+   "mine": {
+    "H1_MAX_TOP": {
+     "delta": -0.688,
+     "p_block": 0.0002,
+     "years_sign": "9/9",
+     "n": 490339
+    }
+   },
+   "verify": {
+    "H1_MAX_TOP": {
+     "delta": -0.151,
+     "p_block": 0.22775,
+     "alpha_j": 0.003995,
+     "years_sign": "4/9",
+     "n": 579234
+    }
+   },
+   "wealth": 0.015964,
+   "minutes": 2.4
   }
  ]
 }
