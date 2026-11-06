@@ -6,6 +6,7 @@ import { T } from './analyticsGlossary'
 import { api } from '../api'
 import { getMineJob, setMineJob } from '../lib/mineJob'
 import { useAtomLabels } from '../lib/atomLabel'
+import './analyticsA11y.css'
 
 // 🔬 Analytics Center — 🧪 console (phase 2, docs/analytics_brain_architecture.html N2.3).
 // Build ANY combination of Superchart marks, Edge fires, path features and context; one standard report per call.
@@ -352,7 +353,7 @@ function MineResult({ m, onUse, savedAs }) {
         <span className="ml-auto"><SaveAnalysis key={m.ticker + m.d + (m.secs || '')} m={m} savedAs={savedAs} /></span>
       </div>
       <div className="overflow-auto rounded border border-slate-800">
-        <table className="w-full text-[12px]">
+        <table className="mine-table w-full text-[12px]">
           <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'სიტყვები', 'არჩევა', 'შემოწმება', 'ნიშანი', 'შემოწმება: 5 · 10 · 20 დ · B60', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => (
             <tr key={i} className="border-t border-slate-800 hover:bg-slate-800/40">
@@ -1376,17 +1377,38 @@ function Saved({ onGo }) {
 }
 
 const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['saved', '📁 შენახული'],['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ'], ['nodes', '🧩 ნოდები'], ['motion', '🌊 მოძრაობა']]
+// 👁 readability (glaucoma): bigger text, higher contrast, no glare, strong focus, row tracking, optional centred column.
+// Per-viewer setting in localStorage; on by default; off = the old look.
+const A11Y_KEY = 'analytics_a11y'
+const A11Y_K = [[1, 'A'], [1.15, 'A+'], [1.3, 'A++']]
+function useA11y() {
+  const [a, setA] = useState(() => { try { return { on: true, k: 1, narrow: false, ...JSON.parse(localStorage.getItem(A11Y_KEY) || '{}') } } catch (_) { return { on: true, k: 1, narrow: false } } })
+  const set = p => setA(o => { const n = { ...o, ...p }; try { localStorage.setItem(A11Y_KEY, JSON.stringify(n)) } catch (_) {} return n })
+  return [a, set]
+}
+function A11yBar({ a, set }) {
+  const b = on => `px-2 py-0.5 rounded border text-[12px] ${on ? 'bg-sky-800 border-sky-400 text-white' : 'border-slate-600 text-slate-300 hover:bg-slate-800'}`
+  return <div className="ml-auto flex items-center gap-1 pb-1" role="group" aria-label="კითხვადობა">
+    <button onClick={() => set({ on: !a.on })} aria-pressed={a.on} className={b(a.on)} title="დიდი ტექსტი, მაღალი კონტრასტი, ნაკლები ბრწყინვა, ძლიერი ფოკუსი, რიგის მონიშვნა ცხრილებში">👁 {a.on ? 'კითხვადი' : 'ჩვეულებრივი'}</button>
+    {a.on && <>{A11Y_K.map(([k, l]) => <button key={l} onClick={() => set({ k })} aria-pressed={a.k === k} aria-label={`ტექსტის ზომა ${l}`} className={b(a.k === k)}>{l}</button>)}
+      <button onClick={() => set({ narrow: !a.narrow })} aria-pressed={a.narrow} className={b(a.narrow)} title="შინაარსი ეკრანის ცენტრში, ვიწრო სვეტად — თვალს არ უწევს კიდეებზე ძებნა (ფართო ცხრილი შიგნით გადაიხვევა)">📐 ცენტრში</button></>}
+  </div>
+}
+
 export default function AnalyticsConsole() {
-  const [tab, setTab] = useState('console')
+  const [tab, setTab] = useState('console'); const [a, setA] = useA11y()
   return (
-    <div>
-      <div className="flex gap-1 px-4 pt-3 border-b border-slate-800">
-        {TABS.map(([k, l]) => <button key={k} title={TAB_HELP[k]?.[2]} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
+    <div className={a.on ? `a11y${a.narrow ? ' a11y-narrow' : ''}` : ''} style={a.on ? { '--a11y-k': a.k } : undefined}>
+      <div className="flex flex-wrap gap-1 px-4 pt-3 border-b border-slate-800 items-end" role="tablist">
+        {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} title={TAB_HELP[k]?.[2]} onClick={() => setTab(k)} className={`px-3 py-1.5 text-sm -mb-px border-b-2 ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>{l}</button>)}
+        <A11yBar a={a} set={setA} />
       </div>
+      <div className="a11y-body">
       {tab === 'console' && <Console />}
       {tab === 'nodes' && <div className="px-4 pt-4"><NodesGuide /></div>}
       {tab === 'nodes' && <AnalyticsCanvas />}
       {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 w-full">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home onGo={setTab} /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : tab === 'saved' ? <Saved onGo={setTab} /> : <Factors />}</div>}
+      </div>
     </div>
   )
 }
