@@ -7,7 +7,7 @@ import { T, GlossaryPanel } from './analyticsGlossary'
 // The tab's original content follows unchanged under "📊 სრული სურათი". <AnalyticsMap> is the 🏠 start page.
 
 export function TabGuide({ icon, title, question, answer, use = [], how, children, compact }) {
-  const [open, setOpen] = useState(!compact)
+  const [open, setOpen] = useState(false)                     // calm by default (user 2026-11-06); today's answer stays visible
   return (
     <div className="space-y-3">
       <div className="rounded-lg border border-slate-700 bg-slate-900/60 p-3 max-w-6xl">
@@ -16,8 +16,8 @@ export function TabGuide({ icon, title, question, answer, use = [], how, childre
           <button onClick={() => setOpen(!open)} className="ml-auto text-[11px] text-slate-400 hover:text-slate-200">{open ? '▲ დაკეცვა' : '▼ რას აკეთებს ეს გვერდი?'}</button>
         </div>
         <div className="text-[13px] text-slate-300 mt-1"><span className="text-slate-500">კითხვა: </span>{question}</div>
+        {answer && <div className="mt-2 rounded border border-sky-900 bg-sky-950/20 px-3 py-2 text-[13px] text-slate-100 leading-relaxed"><span className="text-[11px] uppercase tracking-wide text-sky-300 mr-1">დღეს:</span>{answer}</div>}
         {open && <>
-          {answer && <div className="mt-2 rounded border border-sky-900 bg-sky-950/20 px-3 py-2 text-[13px] text-slate-100 leading-relaxed"><span className="text-[11px] uppercase tracking-wide text-sky-300 mr-1">დღეს:</span>{answer}</div>}
           <div className="grid md:grid-cols-2 gap-3 mt-2">
             {use.length > 0 && <div className="rounded border border-emerald-900 bg-emerald-950/20 px-3 py-2">
               <div className="text-[12px] font-semibold text-emerald-200 mb-1">🎯 როგორ გამოვიყენო</div>
