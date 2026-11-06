@@ -75,6 +75,30 @@
   "verdicts": {}
  },
  {
+  "dir": "bl_u4_fwd_v1",
+  "name": "BL_U4_FWD_V1",
+  "sealed": "2026-11-06",
+  "seal": "212d2e11b9fb7590",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "bl_u4_surv_v1",
+  "name": "BL_U4_SURV_V1",
+  "sealed": "2026-11-06",
+  "seal": "55230edf4b75b048",
+  "k": 2,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ {
   "dir": "brain_drift_v1",
   "name": "brain_drift_v1",
   "sealed": "",
