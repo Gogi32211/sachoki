@@ -16,6 +16,8 @@ import time
 import numpy as np
 from .engine import Store
 from .bar_atoms import bar_atoms, range_atoms, _index
+from . import forksafe as FS
+FS.install()                                                                   # every subprocess fork in the process waits for a running GEMM chunk
 KINDS = ("h5", "h10", "h20", "book60")
 
 MODES = {"20y": (("2004-01-01", "2014-12-31"), ("2015-01-01", None)),        # 20-year marks only
@@ -133,7 +135,8 @@ def mine(ticker, d, mode="20y", as_of=None, top=15, log=None, stop=None, d0=None
             if ch % 5 == 0:
                 say(46 + int(24 * ch / nch), f"წყვილები: ნაწილი {ch}/{nch}")
             r = idx[c0:c0 + CH]; Xc = unpack(r)
-            S[w] += Xc.T @ (Xc * a[r, None]); N[w] += Xc.T @ Xc
+            with FS.gemm():                                                    # fork-safe BLAS (forksafe.py)
+                S[w] += Xc.T @ (Xc * a[r, None]); N[w] += Xc.T @ Xc
     tm["pairs"] = round(time.time() - t0, 1)
     res = {}                                                                   # key (sorted tuple) → screen stats
 
@@ -162,7 +165,9 @@ def mine(ticker, d, mode="20y", as_of=None, top=15, log=None, stop=None, d0=None
         for w, nn, ss in ((0, n0, s0), (1, n1, s1)):
             rows = np.flatnonzero(both & (win == w))
             for c0 in range(0, len(rows), CH):
-                r = rows[c0:c0 + CH]; Xs = unpack(r); nn += Xs.sum(0); ss += Xs.T @ a[r]
+                r = rows[c0:c0 + CH]; Xs = unpack(r); nn += Xs.sum(0)
+                with FS.gemm():
+                    ss += Xs.T @ a[r]
         del both
         for k in range(K):
             if k in (i, j):
