@@ -208,8 +208,49 @@ function MineProgress({ job, onStop, onClose }) {
   )
 }
 
+// ─────────────────────────── ⭐ favourites + 💾 saved analyses (analytics/saved.py) ───────────────────────────
+// one fetch shared by every star; any change → loadSaved() → 'sachoki-saved' re-renders all of them
+let SAVED = null
+const loadSaved = () => api.analyticsSaved().then(v => { SAVED = v; window.dispatchEvent(new Event('sachoki-saved')); return v })
+function useSaved() {
+  const [s, setS] = useState(SAVED)
+  useEffect(() => {
+    const h = () => setS(SAVED); window.addEventListener('sachoki-saved', h)
+    if (!SAVED) loadSaved().catch(() => {})
+    return () => window.removeEventListener('sachoki-saved', h)
+  }, [])
+  return s
+}
+const wKey = ws => (ws || []).map(w => `${w.id}@${w.lag || 0}`).sort().join('&')
+const findSit = (s, ws) => ws.length ? s?.favourites?.find(f => f.kind === 'situation' && wKey(f.words) === wKey(ws)) : null
+const findCombo = (s, terms, mode) => s?.favourites?.find(f => f.kind === 'combo' && f.mode === mode && JSON.stringify(f.terms) === JSON.stringify(terms))
+
+function Star({ fav, make, title, disabled }) {
+  const [busy, setBusy] = useState(false)
+  const click = async e => {
+    e.stopPropagation(); if (busy) return; setBusy(true)
+    try { if (fav) await api.analyticsFavUpdate(fav.id, { delete: true }); else await api.analyticsFavAdd(make()); await loadSaved() } catch (_) {}
+    setBusy(false)
+  }
+  return <button disabled={disabled || busy} onClick={click} title={fav ? `⭐ ${fav.id} შენახულია — დააჭირე ფავორიტებიდან ამოსაღებად` : title}
+    className={`text-[11px] px-1 rounded border disabled:opacity-40 ${fav ? 'border-yellow-600 text-yellow-300 bg-yellow-950/40' : 'border-slate-700 text-slate-500 hover:text-yellow-300'}`}>
+    {fav ? '★' : '☆'}{fav ? <span className="text-[10px] ml-0.5">{fav.id}</span> : null}</button>
+}
+
+function SaveAnalysis({ m, savedAs }) {
+  const [svd, setSvd] = useState(savedAs || null); const [err, setErr] = useState(null)
+  if (svd) return <span className="text-[11px] text-yellow-200" title={`შენახულია ${svd.saved} · 📁 შენახულში`}>💾 {svd.name}</span>
+  const save = async () => {
+    const def = `${m.ticker} ${m.d0 ? m.d0 + ' → ' : ''}${m.d} · ${m.mode === '2021' ? '2021+' : '20 წელი'} · ${HZ[m.horizon || 'book60']}`
+    const name = window.prompt('ანალიზის სახელი', def); if (name === null) return
+    try { const v = await api.analyticsAnalysisSave(m, name || def); if (v.analysis) { setSvd(v.analysis); loadSaved().catch(() => {}) } else setErr(v.error) } catch (e) { setErr(String(e)) }
+  }
+  return <><button onClick={save} className="text-[11px] px-2 py-0.5 rounded border border-yellow-700 text-yellow-200 hover:bg-yellow-950/40" title="მთელი შედეგი (ყველა რიგი, სიტყვები, რიცხვები) ინახება 📁 შენახულში — გაიხსნება მყისიერად, ხელახალი ძებნის გარეშე, backend-ის გადატვირთვასაც უძლებს">💾 ანალიზის შენახვა</button>
+    {err && <span className="text-amber-300 text-[11px]">{err}</span>}</>
+}
+
 // ─────────────────────────── ⛏ bar miner result ───────────────────────────
-const dayOf = w => (w && typeof w === 'object' ? w.day : w === 'last' ? 98 : w === 'window' ? 99 : 100)
+const dayOf =w => (w && typeof w === 'object' ? w.day : w === 'last' ? 98 : w === 'window' ? 99 : 100)
 const HZ = { h5: '5 დღე', h10: '10 დღე', h20: '20 დღე', book60: 'Book60' }
 
 function TermChip({ t, label, alias, atomLabel, where, w }) {
@@ -266,10 +307,11 @@ function SituationCard({ req, onClose }) {
 }
 
 // 🗣 observable words of a mined code (words v1): headline + over-represented words with their lag; pick → 🔎 search
-function WordsCell({ d, onSearch }) {
-  const [pick, setPick] = useState(null)
+function WordsCell({ d, onSearch, ctx }) {
+  const [pick, setPick] = useState(null); const saved = useSaved()
   if (!d.words.length) return <span className="text-slate-500 text-[11px]" title="დაკვირვებადი სიტყვა ჩვეულებრივზე ხშირად არ ჩანს — ინახება კლასტერიზაციისთვის">❓ უცნობი</span>
   const sel = pick || d.words.slice(0, 2).map(w => w.id + '@' + w.lag)
+  const selW = d.words.filter(w => sel.includes(w.id + '@' + w.lag))
   const isHead = w => d.headline && w.id === d.headline.id && w.lag === d.headline.lag
   const tog = k => setPick(sel.includes(k) ? sel.filter(x => x !== k) : [...sel, k])
   return <div className="flex flex-wrap gap-1 items-center max-w-[340px]">
@@ -277,12 +319,15 @@ function WordsCell({ d, onSearch }) {
       return <button key={k} onClick={() => tog(k)} title={`${w.ka} (${w.en})${w.lag ? ` · ~${w.lag} დღით ადრე` : ' · ბოლო დღეს'} · ამ კოდში ${Math.round(w.rate * 100)}% vs ბაზარზე ${(w.base * 100).toFixed(1)}% (×${w.lift}) · დააჭირე — ძებნაში ჩართვა/ამოღება`}
         className={`text-[11px] px-1 rounded border ${on ? 'border-cyan-600 bg-cyan-950/50 text-cyan-100' : 'border-slate-700 text-slate-300'} ${isHead(w) ? 'font-semibold' : ''}`}>
         {w.emoji} {isHead(w) ? w.ka : ''}{w.lag ? <span className="text-[9px] text-slate-400"> ~{w.lag}დ</span> : null}</button> })}
-    <button disabled={!sel.length} onClick={() => onSearch(d.words.filter(w => sel.includes(w.id + '@' + w.lag)))} className="text-[11px] px-1.5 rounded border border-cyan-800 text-cyan-200 hover:bg-cyan-900/40 disabled:opacity-40" title="🔎 ისტორიაში ყველა დღე, სადაც მონიშნული სიტყვები ერთად იყო (ნებისმიერი სიგნალით)">🔎</button>
+    <button disabled={!sel.length} onClick={() => onSearch(selW)} className="text-[11px] px-1.5 rounded border border-cyan-800 text-cyan-200 hover:bg-cyan-900/40 disabled:opacity-40" title="🔎 ისტორიაში ყველა დღე, სადაც მონიშნული სიტყვები ერთად იყო (ნებისმიერი სიგნალით)">🔎</button>
+    {ctx && <Star fav={findSit(saved, selW)} disabled={!selW.length} make={() => ({ kind: 'situation', words: selW, mode: ctx.mode, from: ctx })}
+      title="☆ მონიშნული სიტყვები სიტუაციად შენახვა (S#) — 📁 შენახულში: 🔎 ძებნა ამ კოდით შიგნით / გარეთ" />}
   </div>
 }
 
-function MineResult({ m, onUse }) {
-  const [side, setSide] = useState('best'); const atomLabel = useAtomLabels(); const [sitReq, setSitReq] = useState(null); const [dict, setDict] = useState(null)
+function MineResult({ m, onUse, savedAs }) {
+  const [side, setSide] = useState('best'); const atomLabel = useAtomLabels(); const [sitReq, setSitReq] = useState(null); const [dict, setDict] = useState(null); const saved = useSaved()
+  const src = { ticker: m.ticker, d0: m.d0 || null, d: m.d }
   useEffect(() => { fetch('/api/analytics/situations').then(r => r.json()).then(setDict).catch(() => {}) }, [])
   const sitOf = w => dict?.situations?.find(x => x.id === w?.id)
   if (m.error) return <div className="text-amber-300 text-[12px] mt-2">{m.error}</div>
@@ -304,14 +349,17 @@ function MineResult({ m, onUse }) {
       <div className="flex gap-2 items-center mb-1">
         {[['best', '▲ საუკეთესო'], ['worst', '▼ უარესი (ვეტო)']].map(([k, l]) => <button key={k} onClick={() => setSide(k)} className={`px-2 py-0.5 rounded border ${side === k ? 'bg-slate-700 border-slate-500 text-white' : 'border-slate-700 text-slate-300'}`}>{l}</button>)}
         <span className="text-[11px] text-slate-500 ml-2">{HZ[m.horizon || 'book60']}: ჭარბი შემოსავალი, pp (იმავე დღის მსგავს აქციებთან შედარებით) · დღის საშუალო [95 %] · არჩევა {m.windows.select.join('..')} · შემოწმება {m.windows.check.join('..')}</span>
+        <span className="ml-auto"><SaveAnalysis key={m.ticker + m.d + (m.secs || '')} m={m} savedAs={savedAs} /></span>
       </div>
       <div className="overflow-auto rounded border border-slate-800">
         <table className="w-full text-[12px]">
           <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'სიტყვები', 'არჩევა', 'შემოწმება', 'ნიშანი', 'შემოწმება: 5 · 10 · 20 დ · B60', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => (
             <tr key={i} className="border-t border-slate-800 hover:bg-slate-800/40">
-              <td className="px-2 py-1">{r.terms.map((t, j) => j).sort((x, y) => dayOf(r.where?.[x]) - dayOf(r.where?.[y])).map(j => { const t = r.terms[j]; return <TermChip key={j} t={t} label={r.labels[j]} alias={r.aliases?.[j]} atomLabel={atomLabel} where={!!m.d0} w={r.where?.[j]} /> })}</td>
-              <td className="px-2 py-1">{r.words ? <WordsCell d={r.words} onSearch={ws => setSitReq({ words: ws, terms: r.terms, mode: m.mode })} /> : r.situation ? (() => { const S = r.situation; const known = S.status !== 'unknown' && sitOf(S); return <button disabled={!known}
+              <td className="px-2 py-1">{r.terms.map((t, j) => j).sort((x, y) => dayOf(r.where?.[x]) - dayOf(r.where?.[y])).map(j => { const t = r.terms[j]; return <TermChip key={j} t={t} label={r.labels[j]} alias={r.aliases?.[j]} atomLabel={atomLabel} where={!!m.d0} w={r.where?.[j]} /> })}
+                <Star fav={findCombo(saved, r.terms, m.mode)} title="☆ კომბინაციის შენახვა ფავორიტებში (C#) — 📁 შენახულში: → კონსოლში, 🔎 სიტყვებით"
+                  make={() => ({ kind: 'combo', terms: r.terms, labels: r.labels, aliases: r.aliases, where: r.where, words: r.words?.words || [], mode: m.mode, horizon: m.horizon, select: r.select, check: r.check, horizons: r.horizons, tickers: r.tickers, side, src })} /></td>
+              <td className="px-2 py-1">{r.words ? <WordsCell d={r.words} ctx={{ terms: r.terms, labels: r.labels, where: r.where, mode: m.mode, src }} onSearch={ws => setSitReq({ words: ws, terms: r.terms, mode: m.mode })} /> : r.situation ? (() => { const S = r.situation; const known = S.status !== 'unknown' && sitOf(S); return <button disabled={!known}
                   onClick={() => setSitReq({ sit: sitOf(S), terms: r.terms, mode: m.mode })}
                   title={`${S.status === 'exact' ? 'ზუსტი' : S.status === 'approx' ? 'მიახლოებით' : 'უცნობი — ინახება კლასტერიზაციისთვის'} · ${S.met}/${S.total} პირობა${S.near ? ` · უახლოესი: ${S.near}` : ''}${known ? ' · დააჭირე — 🔎 ძებნა ამ სიტყვით' : ''}`}
                   className={`px-1.5 py-0.5 rounded border text-[11px] ${known ? 'border-cyan-800 text-cyan-100 hover:bg-cyan-900/40' : 'border-slate-700 text-slate-400'}`}>{S.status === 'approx' ? '≈ ' : ''}{S.emoji} {S.word}</button> })() : '—'}</td>
@@ -320,7 +368,7 @@ function MineResult({ m, onUse }) {
               <td className="px-2 py-1">{r.holds == null ? '—' : r.holds ? (r.check_ci_clear ? <span className="text-emerald-300" title="შემოწმებაში იგივე ნიშანი და CI 0-ს არ კვეთს">✓✓</span> : <span className="text-emerald-300/70" title="შემოწმებაში იგივე ნიშანი, მაგრამ CI 0-ს კვეთს">✓</span>) : <span className="text-red-300" title="შემოწმებაში ნიშანი შეიცვალა">✗</span>}</td>
               <td className="px-2 py-1 whitespace-nowrap font-mono text-[11px]">{r.horizons ? ['h5', 'h10', 'h20', 'book60'].map(k => { const c = r.horizons[k]?.check; return <span key={k} className={`mr-1.5 ${k === m.horizon ? 'underline' : ''} ${tone(c?.day_mean)}`} title={`${HZ[k]} · შემოწმება ${c ? `${fmt(c.day_mean)} [${fmt(c.ci[0])}, ${fmt(c.ci[1])}] · ${c.days} დ. · win ${c.win}%` : '—'}`}>{c ? fmt(c.day_mean, 1) : '—'}</span> }) : '—'}</td>
               <td className="px-2 py-1 text-slate-400">{r.tickers}</td>
-              <td className="px-2 py-1"><button onClick={() => onUse(r.terms)} className="text-[11px] px-2 py-0.5 rounded border border-sky-700 text-sky-200 hover:bg-sky-900/40 whitespace-nowrap">→ კონსოლში</button></td>
+              <td className="px-2 py-1">{onUse && <button onClick={() => onUse(r.terms)} className="text-[11px] px-2 py-0.5 rounded border border-sky-700 text-sky-200 hover:bg-sky-900/40 whitespace-nowrap">→ კონსოლში</button>}</td>
             </tr>))}</tbody>
         </table>
       </div>
@@ -526,6 +574,10 @@ function Console() {
     api.analyticsEval({ terms: clean, from, to }).then(r => { setRep(r); load() }).catch(e => setRep({ error: String(e) })).finally(() => setBusy(false))
   }
   useEffect(() => { if (pendingRun && clean.length) { setPendingRun(false); run() } }, [pendingRun, clean])
+  useEffect(() => {                                                    // 📁 saved → "→ კონსოლში" hands the terms over here
+    try { const v = JSON.parse(sessionStorage.getItem('analytics_terms') || 'null'); sessionStorage.removeItem('analytics_terms')
+      if (Array.isArray(v) && v.length) { setTerms(v.map(t => ({ ...t }))); setTimeout(() => setPendingRun(true), 0) } } catch (_) {}
+  }, [])
   const gates = status?.contract || {}
   return (
     <div className="p-4 text-slate-200 max-w-7xl">
@@ -1256,7 +1308,74 @@ function Regime({ R }) {
   )
 }
 
-const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ'], ['nodes', '🧩 ნოდები'], ['motion', '🌊 მოძრაობა']]
+// ─────────────────────────── 📁 saved: ⭐ situations · ⭐ combinations · 💾 analyses ───────────────────────────
+function Saved({ onGo }) {
+  const s = useSaved(); const atomLabel = useAtomLabels(); const [open, setOpen] = useState(null); const [sitReq, setSitReq] = useState(null)
+  useEffect(() => { loadSaved().catch(() => {}) }, [])
+  const toConsole = terms => { sessionStorage.setItem('analytics_terms', JSON.stringify(terms)); onGo('console') }
+  const favDel = f => window.confirm(`${f.id} „${f.name}“ ამოვიღოთ ფავორიტებიდან?`) && api.analyticsFavUpdate(f.id, { delete: true }).then(loadSaved)
+  const favRen = f => { const n = window.prompt('სახელი', f.name); if (n) api.analyticsFavUpdate(f.id, { name: n }).then(loadSaved) }
+  const anOpen = async a => { if (open?.id === a.id) return setOpen(null); const v = await api.analyticsAnalysis(a.id); if (!v.error) setOpen({ id: a.id, meta: a, result: v.result }) }
+  const anDel = a => window.confirm(`ანალიზი „${a.name}“ წავშალოთ?`) && api.analyticsAnalysisUpdate(a.id, { delete: true }).then(() => { if (open?.id === a.id) setOpen(null); loadSaved() })
+  const anRen = a => { const n = window.prompt('სახელი', a.name); if (n) api.analyticsAnalysisUpdate(a.id, { name: n }).then(loadSaved) }
+  const wordChips = ws => (ws || []).map(w => <span key={w.id + w.lag} title={`${w.ka} (${w.en})${w.lag ? ` · ~${w.lag} დღით ადრე` : ' · ბოლო დღეს'}${w.lift ? ` · ×${w.lift}` : ''}`} className="text-[11px] mr-1 px-1 rounded border border-cyan-800 text-cyan-100 bg-cyan-950/40">{w.emoji} {w.ka}{w.lag ? <span className="text-[9px] text-slate-400"> ~{w.lag}დ</span> : null}</span>)
+  const chips = (terms, labels, where, src, aliases) => (terms || []).map((t, j) => <TermChip key={j} t={t} label={labels?.[j] || t.atom} alias={aliases?.[j]} atomLabel={atomLabel} where={!!src?.d0} w={where?.[j]} />)
+  const srcTxt = x => x ? `${x.ticker} ${x.d0 ? x.d0 + ' → ' : ''}${x.d}` : ''
+  const btn = 'text-[11px] px-1.5 py-0.5 rounded border whitespace-nowrap'
+  const sits = (s?.favourites || []).filter(f => f.kind === 'situation'), combos = (s?.favourites || []).filter(f => f.kind === 'combo'), ans = s?.analyses || []
+  const head = (t, n, h) => <div className="flex items-baseline gap-2 mt-4 mb-1"><h3 className="text-[14px] font-semibold text-slate-100">{t} <span className="text-slate-500 font-normal">({n})</span></h3><span className="text-[11px] text-slate-500">{h}</span></div>
+  return (
+    <div className="text-[12px]">
+      <p className="text-slate-400 max-w-4xl">აქ ინახება ის, რაც ⛏ მაინერის შედეგში ☆-ით ან 💾-ით შეინახე. მხოლოდ ანალიტიკისთვისაა (Brain ამას არ კითხულობს). ფავორიტი ჯერ კიდევ აღწერაა, არა ვერდიქტი.</p>
+      {!s && <div className="text-slate-400 mt-2">იტვირთება…</div>}
+      {sitReq && <SituationCard req={sitReq} onClose={() => setSitReq(null)} />}
+
+      {head('⭐ სიტუაციები', sits.length, 'დაკვირვებადი სტრუქტურა (სიტყვები ლაგებით) + კოდი, საიდანაც შეინახე')}
+      {!sits.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგში „სიტყვების“ სვეტში ☆.</div> :
+        <div className="rounded border border-slate-800">{sits.map(f => <div key={f.id} className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-t border-slate-800 first:border-t-0">
+          <span className="font-mono text-yellow-300">★ {f.id}</span>{f.name !== f.id && <b className="text-slate-200">{f.name}</b>}
+          <span>{wordChips(f.words)}</span>
+          {f.from?.terms && <span className="text-slate-500">კოდი: {chips(f.from.terms, f.from.labels, f.from.where, f.from.src)}</span>}
+          <span className="text-slate-500">{srcTxt(f.from?.src)} · {f.mode === '2021' ? '2021+' : '20 წ.'} · {f.created}</span>
+          <span className="ml-auto flex gap-1">
+            <button onClick={() => setSitReq({ words: f.words, terms: f.from?.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="სიტუაცია მარტო · კოდი მარტო · კოდი შიგნით / გარეთ">🔎 ძებნა</button>
+            <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
+            <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
+        </div>)}</div>}
+
+      {head('⭐ კომბინაციები', combos.length, 'სიგნალების კოდი + მისი სიტყვები და შემოწმების რიცხვები შენახვის მომენტში')}
+      {!combos.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგში „კომბინაციის“ სვეტში ☆.</div> :
+        <div className="rounded border border-slate-800">{combos.map(f => <div key={f.id} className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-t border-slate-800 first:border-t-0">
+          <span className="font-mono text-yellow-300">★ {f.id}</span>{f.name !== f.id && <b className="text-slate-200">{f.name}</b>}
+          <span>{chips(f.terms, f.labels, f.where, f.src, f.aliases)}</span>
+          {f.words?.length ? <span>{wordChips(f.words.slice(0, 4))}</span> : null}
+          <span className="font-mono text-[11px]" title="შემოწმება: 5 · 10 · 20 დღე · Book60 (შენახვის მომენტში)">{['h5', 'h10', 'h20', 'book60'].map(k => { const c = f.horizons?.[k]?.check; return <span key={k} className={`mr-1.5 ${k === f.horizon ? 'underline' : ''} ${tone(c?.day_mean)}`}>{c ? fmt(c.day_mean, 1) : '—'}</span> })}</span>
+          <span className="text-slate-500">{f.side === 'worst' ? '▼ ვეტო · ' : ''}{srcTxt(f.src)} · {f.mode === '2021' ? '2021+' : '20 წ.'} · {f.created}</span>
+          <span className="ml-auto flex gap-1">
+            <button onClick={() => toConsole(f.terms)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`}>→ კონსოლში</button>
+            {f.words?.length ? <button onClick={() => setSitReq({ words: f.words.slice(0, 2), terms: f.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="ორი მთავარი სიტყვა: კოდი შიგნით / გარეთ">🔎</button> : null}
+            <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
+            <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
+        </div>)}</div>}
+
+      {head('💾 ანალიზები', ans.length, 'მთელი ⛏ შედეგი — იხსნება მყისიერად, ხელახალი ძებნის გარეშე')}
+      {!ans.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგის თავზე „💾 ანალიზის შენახვა“.</div> :
+        <div className="rounded border border-slate-800">{ans.map(a => <div key={a.id} className="border-t border-slate-800 first:border-t-0">
+          <div className={`flex flex-wrap items-center gap-2 px-2 py-1.5 ${open?.id === a.id ? 'bg-slate-800/50' : ''}`}>
+            <button onClick={() => anOpen(a)} className="text-left text-slate-100 font-semibold hover:text-sky-200">{open?.id === a.id ? '▾' : '▸'} 💾 {a.name}</button>
+            <span className="text-slate-500">{a.tested?.toLocaleString()} კომბინაცია · ▲{a.best} ▼{a.worst} · {a.saved}</span>
+            {a.actual && <span className="text-slate-500">რეალურად შემდეგ: {['h5', 'h10', 'h20', 'book60'].map(k => <span key={k} className={`mr-1 font-mono ${tone(a.actual[k])}`}>{a.actual[k] == null ? '…' : fmt(a.actual[k], 1)}</span>)}</span>}
+            <span className="ml-auto flex gap-1">
+              <button onClick={() => anRen(a)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
+              <button onClick={() => anDel(a)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
+          </div>
+          {open?.id === a.id && <div className="px-2 pb-2"><MineResult m={open.result} savedAs={open.meta} onUse={toConsole} /></div>}
+        </div>)}</div>}
+    </div>
+  )
+}
+
+const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['saved', '📁 შენახული'],['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ'], ['nodes', '🧩 ნოდები'], ['motion', '🌊 მოძრაობა']]
 export default function AnalyticsConsole() {
   const [tab, setTab] = useState('console')
   return (
@@ -1267,7 +1386,7 @@ export default function AnalyticsConsole() {
       {tab === 'console' && <Console />}
       {tab === 'nodes' && <div className="px-4 pt-4"><NodesGuide /></div>}
       {tab === 'nodes' && <AnalyticsCanvas />}
-      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 w-full">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home onGo={setTab} /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : <Factors />}</div>}
+      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 w-full">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home onGo={setTab} /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : tab === 'saved' ? <Saved onGo={setTab} /> : <Factors />}</div>}
     </div>
   )
 }

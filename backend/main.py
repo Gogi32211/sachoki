@@ -4875,6 +4875,49 @@ def api_analytics_situations():
     return dictionary()
 
 
+# ⭐ favourites + 💾 saved miner analyses (analytics/saved.py; analytics only, never read by the Brain)
+@app.get("/api/analytics/saved")
+def api_analytics_saved():
+    from analytics import saved
+    return {"favourites": saved.favourites(), "analyses": saved.analyses()}
+
+
+@app.post("/api/analytics/saved/favourites")
+def api_analytics_fav_add(body: dict = Body(...)):
+    from analytics import saved
+    return saved.add_favourite(body)
+
+
+@app.post("/api/analytics/saved/favourites/{fid}")
+def api_analytics_fav_update(fid: str, body: dict = Body(...)):
+    from analytics import saved
+    return saved.remove_favourite(fid) if body.get("delete") else saved.update_favourite(fid, body)
+
+
+@app.post("/api/analytics/saved/analyses")
+def api_analytics_analysis_save(body: dict = Body(...)):
+    from analytics import saved
+    return saved.save_analysis(body.get("result"), body.get("name"), body.get("note"))
+
+
+@app.get("/api/analytics/saved/analyses/{aid}")
+def api_analytics_analysis_get(aid: str):
+    from analytics import saved
+    try:
+        return saved.analysis(aid)
+    except ValueError as e:
+        return {"error": str(e)}
+
+
+@app.post("/api/analytics/saved/analyses/{aid}")
+def api_analytics_analysis_update(aid: str, body: dict = Body(...)):
+    from analytics import saved
+    try:
+        return saved.remove_analysis(aid) if body.get("delete") else saved.rename_analysis(aid, body.get("name") or aid)
+    except ValueError as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/analytics/jobs")
 def api_analytics_jobs(kind: str = ""):
     from analytics import jobs
