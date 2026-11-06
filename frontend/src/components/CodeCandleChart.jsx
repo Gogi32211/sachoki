@@ -169,6 +169,8 @@ export default function CodeCandleChart({
   highlightTime = null,  // Superchart date link: a bar's date ('YYYY-MM-DD' / intraday stamp) → yellow column
   onBarClick,            // (key) => … — a click on a candle reports its time ('YYYY-MM-DD' or unix seconds)
   overlayLines = null,   // [{points: [{time, value}], color, width, style, title}] — straight segments drawn by the parent (△ Triangles)
+  clouds = null,         // ☁️ [{start, end, color, edge, label}] — analytics situation zones, shaded behind the candles (1D)
+  cloudMarks = null,     // ☁️ [{time, color, text}] — the situation's code fires (inside / outside a zone)
 }) {
   const containerRef = useRef(null)
   const overlayRef   = useRef(null)
@@ -631,6 +633,44 @@ export default function CodeCandleChart({
       ro.disconnect()
     }
   }, [renderHighlight])
+
+  // ☁️ analytics situation clouds (user 2026-11-06): days on which an observable structure held, as shaded columns behind
+  // the candles; redrawn on scroll / zoom / resize like the yellow date column. Daily times only ('YYYY-MM-DD').
+  const cloudsRef = useRef(null)
+  const cloudsDataRef = useRef(null)
+  const renderClouds = useCallback(() => {
+    const el = cloudsRef.current, chart = chartRef.current
+    if (!el) return
+    el.innerHTML = ''
+    const zs = cloudsDataRef.current, cs = candlesRef.current
+    if (!zs?.length || !chart || !cs.length || typeof cs[0].time !== 'string') return
+    const ts = chart.timeScale(), w = Math.max(3, ts.options().barSpacing || 6)
+    const lb = t => { let lo = 0, hi = cs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (cs[m].time < t) lo = m + 1; else hi = m } return lo }
+    for (const z of zs) {
+      const i0 = lb(z.start), ub = lb(z.end), i1 = ub < cs.length && cs[ub].time === z.end ? ub : ub - 1
+      if (i0 >= cs.length || i1 < 0 || i1 < i0) continue
+      const x0 = ts.timeToCoordinate(cs[i0].time), x1 = ts.timeToCoordinate(cs[i1].time)
+      if (x0 == null || x1 == null) continue
+      const d = document.createElement('div')
+      d.style.cssText = `position:absolute;top:0;bottom:0;left:${x0 - w / 2}px;width:${x1 - x0 + w}px;background:${z.color};border-top:3px solid ${z.edge}`
+      if (z.label && x1 - x0 + w > 40) {
+        const t = document.createElement('div'); t.textContent = z.label
+        t.style.cssText = `position:absolute;top:4px;left:4px;font:600 11px system-ui;color:${z.edge};white-space:nowrap`
+        d.appendChild(t)
+      }
+      el.appendChild(d)
+    }
+  }, [])
+  useEffect(() => { cloudsDataRef.current = clouds; renderClouds() }, [clouds, dataTick, renderClouds])
+  useEffect(() => {
+    const chart = chartRef.current
+    if (!chart) return
+    const ts = chart.timeScale(), on = () => renderClouds()
+    ts.subscribeVisibleLogicalRangeChange(on)
+    const ro = new ResizeObserver(() => requestAnimationFrame(renderClouds))
+    if (containerRef.current) ro.observe(containerRef.current)
+    return () => { try { ts.unsubscribeVisibleLogicalRangeChange(on) } catch {} ro.disconnect() }
+  }, [renderClouds])
 
   // load data when ticker / tf / limit changes
   useEffect(() => {
@@ -1534,10 +1574,12 @@ export default function CodeCandleChart({
         markers.push({ time: tm.close_date, position: 'aboveBar', shape: 'arrowDown', color: '#fb7185',
           text: `SELL${tm.exit != null ? ' $' + tm.exit : ''}` })
     }
+    // ☁️ the situation's code fires: ▲ under the bar, coloured by inside / outside a cloud
+    for (const m of (cloudMarks || [])) markers.push({ time: m.time, position: 'belowBar', shape: 'arrowUp', color: m.color, text: m.text })
     // setMarkers needs chronological order, else lightweight-charts warns.
     markers.sort((a, b) => String(a.time).localeCompare(String(b.time)))
     try { series.setMarkers(markers) } catch {}
-  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, dataTick])
+  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, dataTick])
 
   // Journal trade price lines — horizontal entry (green) / exit (red) levels.
   useEffect(() => {
@@ -1679,6 +1721,7 @@ export default function CodeCandleChart({
         <div ref={containerRef}
              className={fullscreen ? 'w-full h-full' : 'w-full'}
              style={fullscreen ? undefined : { height: Math.round(height * bodyZoom()) }} />
+        <div ref={cloudsRef} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 2 }} />
         <div ref={hlRef} className="absolute top-0 bottom-0 pointer-events-none"
              style={{ display: 'none', zIndex: 3, background: 'rgba(250,204,21,0.16)',
                       borderLeft: '1px solid rgba(250,204,21,0.75)', borderRight: '1px solid rgba(250,204,21,0.75)' }} />
@@ -1750,7 +1793,7 @@ export default function CodeCandleChart({
               </span>
             })()}
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0 max-w-full">
             {(<>
               <label className="flex items-center gap-1 text-xs text-md-on-surface-var cursor-pointer select-none"
                      title="Show the chart code on every signal bar">

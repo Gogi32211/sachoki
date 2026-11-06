@@ -4875,6 +4875,20 @@ def api_analytics_situations():
     return dictionary()
 
 
+@app.post("/api/analytics/situation-zones")
+def api_analytics_situation_zones(body: dict = Body(...)):
+    """☁️ zones of one ticker where all the given words hold (+ the code's fires inside / outside) — Superchart cloud."""
+    from analytics.clouds import zones
+    return zones(body.get("ticker"), body.get("words"), body.get("terms") or None, int(body.get("gap", 2)))
+
+
+@app.post("/api/analytics/situation-today")
+def api_analytics_situation_today(body: dict = Body(...)):
+    """🌊 tickers in the situation on the last lake day (+ streak) and the code's fires today."""
+    from analytics.clouds import today
+    return today(body.get("words"), body.get("terms") or None)
+
+
 # ⭐ favourites + 💾 saved miner analyses (analytics/saved.py; analytics only, never read by the Brain)
 @app.get("/api/analytics/saved")
 def api_analytics_saved():

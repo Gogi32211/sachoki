@@ -1317,9 +1317,41 @@ function Regime({ R }) {
   )
 }
 
+// 🌊 who is in this situation today (analytics/clouds.today) — click a ticker → Superchart with this situation's ☁️ cloud on
+function TodayPanel({ f, onClose }) {
+  const [r, setR] = useState(null); const [grp, setGrp] = useState('situation')
+  const words = f.kind === 'situation' ? f.words : (f.words || []).slice(0, 2)
+  const terms = f.kind === 'situation' ? f.from?.terms : f.terms
+  useEffect(() => { setR(null); api.analyticsSituationToday(words, terms).then(v => { setR(v); if (v.both) setGrp('both') }).catch(e => setR({ error: String(e) })) }, [f.id])  // eslint-disable-line react-hooks/exhaustive-deps
+  const open = t => {
+    try { const k = 'superchart_clouds', cur = JSON.parse(localStorage.getItem(k) || '[]'); localStorage.setItem(k, JSON.stringify([f.id, ...cur.filter(x => x !== f.id)].slice(0, 3))) } catch (_) {}
+    window.dispatchEvent(new CustomEvent('sachoki-open-chart', { detail: { ticker: t } }))
+  }
+  const G = [['both', 'სიტუაცია + კოდი დღეს', x => x.situation && x.code], ['situation', 'მხოლოდ სიტუაცია', x => x.situation && !x.code], ['code', 'მხოლოდ კოდი', x => x.code && !x.situation]]
+  const rows = r?.rows ? r.rows.filter(G.find(g => g[0] === grp)[2]) : []
+  return <div className="ads-card p-3 mt-2">
+    <div className="flex flex-wrap items-center gap-3">
+      <b>🌊 დღეს ამ სიტუაციაში · {f.id}</b>
+      <span className="text-slate-400">{words.map(w => w.ka + (w.lag ? ` ~${w.lag}დ` : '')).join(' + ')}</span>
+      {r?.day && <span className="text-slate-500">ბოლო დღე {r.day} · {r.n_universe?.toLocaleString()} ტიკერიდან</span>}
+      <button onClick={onClose} aria-label="დახურვა" className="ml-auto text-slate-400 hover:text-slate-200">✕</button>
+    </div>
+    {!r && <div className="text-slate-400 mt-2">ითვლება…</div>}
+    {r?.error && <div className="text-amber-300 mt-2">{r.error}</div>}
+    {r && !r.error && <>
+      <div className="ads-seg mt-2" role="group">{G.filter(g => g[0] === 'situation' || terms).map(([k, l]) => { const n = k === 'both' ? r.both : k === 'situation' ? r.situation_only : r.code_only
+        return <button key={k} aria-pressed={grp === k} onClick={() => setGrp(k)}>{l} · {n}</button> })}</div>
+      {!rows.length ? <div className="text-slate-500 mt-2">ამ ჯგუფში დღეს არავინაა.</div> :
+        <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3">{rows.map(x => <button key={x.ticker} onClick={() => open(x.ticker)} title={`${x.ticker} — Superchart-ზე ☁️ ${f.id} ღრუბლით${x.situation ? ` · ${x.streak} დღეა ამ სიტუაციაშია` : ''}`}
+          className="text-left hover:text-sky-200"><span className="font-mono font-semibold">{x.ticker}</span>{x.situation && <span className="text-[11px] text-slate-500"> {x.streak}დ</span>}</button>)}</div>}
+      <div className="text-[11px] text-slate-500 mt-2">„Nდ“ = რამდენი დღეა ზედიზედ ამ სიტუაციაში. ტიკერზე დაჭერა → Superchart, ამ სიტუაციის ღრუბლით. აღწერაა, არა ყიდვის სიგნალი.</div>
+    </>}
+  </div>
+}
+
 // ─────────────────────────── 📁 saved: ⭐ situations · ⭐ combinations · 💾 analyses ───────────────────────────
 function Saved({ onGo }) {
-  const s = useSaved(); const atomLabel = useAtomLabels(); const [open, setOpen] = useState(null); const [sitReq, setSitReq] = useState(null)
+  const s = useSaved(); const atomLabel = useAtomLabels(); const [open, setOpen] = useState(null); const [sitReq, setSitReq] = useState(null); const [today, setToday] = useState(null)
   useEffect(() => { loadSaved().catch(() => {}) }, [])
   const toConsole = terms => { sessionStorage.setItem('analytics_terms', JSON.stringify(terms)); onGo('console') }
   const favDel = f => window.confirm(`${f.id} „${f.name}“ ამოვიღოთ ფავორიტებიდან?`) && api.analyticsFavUpdate(f.id, { delete: true }).then(loadSaved)
@@ -1338,6 +1370,7 @@ function Saved({ onGo }) {
       <p className="text-slate-400 max-w-4xl">აქ ინახება ის, რაც ⛏ მაინერის შედეგში ☆-ით ან 💾-ით შეინახე. მხოლოდ ანალიტიკისთვისაა (Brain ამას არ კითხულობს). ფავორიტი ჯერ კიდევ აღწერაა, არა ვერდიქტი.</p>
       {!s && <div className="text-slate-400 mt-2">იტვირთება…</div>}
       {sitReq && <SituationCard req={sitReq} onClose={() => setSitReq(null)} />}
+      {today && <TodayPanel f={today} onClose={() => setToday(null)} />}
 
       {head('⭐ სიტუაციები', sits.length, 'დაკვირვებადი სტრუქტურა (სიტყვები ლაგებით) + კოდი, საიდანაც შეინახე')}
       {!sits.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგში „სიტყვების“ სვეტში ☆.</div> :
@@ -1347,7 +1380,8 @@ function Saved({ onGo }) {
           {f.from?.terms && <span className="text-slate-500">კოდი: {chips(f.from.terms, f.from.labels, f.from.where, f.from.src)}</span>}
           <span className="text-slate-500">{srcTxt(f.from?.src)} · {f.mode === '2021' ? '2021+' : '20 წ.'} · {f.created}</span>
           <span className="ml-auto flex gap-1">
-            <button onClick={() => setSitReq({ words: f.words, terms: f.from?.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="სიტუაცია მარტო · კოდი მარტო · კოდი შიგნით / გარეთ">🔎 ძებნა</button>
+            <button onClick={() => setToday(today?.id === f.id ? null : f)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`} title="რომელ ტიკერებს აქვს ეს სიტუაცია დღეს">🌊 დღეს</button>
+            <button onClick={() => setSitReq({ words: f.words, terms: f.from?.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="ისტორია: სიტუაცია მარტო · კოდი მარტო · კოდი შიგნით / გარეთ">🔎 ისტორია</button>
             <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
             <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
         </div>)}</div>}
@@ -1361,6 +1395,7 @@ function Saved({ onGo }) {
           <span className="font-mono text-[11px]" title="შემოწმება: 5 · 10 · 20 დღე · Book60 (შენახვის მომენტში)">{['h5', 'h10', 'h20', 'book60'].map(k => { const c = f.horizons?.[k]?.check; return <span key={k} className={`mr-1.5 ${k === f.horizon ? 'underline' : ''} ${tone(c?.day_mean)}`}>{c ? fmt(c.day_mean, 1) : '—'}</span> })}</span>
           <span className="text-slate-500">{f.side === 'worst' ? '▼ ვეტო · ' : ''}{srcTxt(f.src)} · {f.mode === '2021' ? '2021+' : '20 წ.'} · {f.created}</span>
           <span className="ml-auto flex gap-1">
+            {f.words?.length ? <button onClick={() => setToday(today?.id === f.id ? null : f)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`} title="ტიკერები დღეს: კოდი და/ან მისი ორი მთავარი სიტყვა">🌊 დღეს</button> : null}
             <button onClick={() => toConsole(f.terms)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`}>→ კონსოლში</button>
             {f.words?.length ? <button onClick={() => setSitReq({ words: f.words.slice(0, 2), terms: f.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="ორი მთავარი სიტყვა: კოდი შიგნით / გარეთ">🔎</button> : null}
             <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>

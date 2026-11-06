@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback, useMemo, useReducer, Fragment
 import { vol15Row, VOL15_ZONE_NAME, volTfRow, VOL_TH, vol15Flags } from '../lib/vol15'
 import { api } from '../api'
 import CodeCandleChart from './CodeCandleChart'
+import SituationCloudBar from './SituationCloudBar'
 import { lbalPick } from '../lbalMode'
 import { atrForecast, computeAtr14, forecastCsvCells, FORECAST_CSV_HEADERS, fmtForecast } from '../atrForecast'
 import { requestGex, getGex, subscribeGex } from '../gexStore'
@@ -2314,6 +2315,7 @@ export default function SuperchartPanel({
   const selIdx = useMemo(() => (selKey == null ? -1 : bars.findIndex(b => barKey(b.date) === selKey)), [bars, selKey, barKey])
   // 🔬 range (user 2026-11-06): Shift+click a second date (1D) → every bar from the selected one to it goes to the Analytics console
   const [selEnd, setSelEnd] = useState(null)
+  const [cloud, setCloud] = useState({ clouds: null, marks: null })   // ☁️ analytics situation clouds (SituationCloudBar)
   const shiftRef = useRef(false)
   useEffect(() => {
     const d = e => { if (e.key === 'Shift') shiftRef.current = true }, u = e => { if (e.key === 'Shift') shiftRef.current = false }
@@ -3379,8 +3381,10 @@ export default function SuperchartPanel({
       {/* 2000 bars by default (2026-07-29). Scoped to the Superchart on purpose — raising
           CodeCandleChart's own default would also hit every scanner thumbnail and the
           MiniChartPopup, which only need a few hundred bars. */}
+      <SituationCloudBar ticker={ticker} intraday={isIntraday} onChange={setCloud} />
       <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
         highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick} overlayLines={furieOverlay}
+        clouds={cloud.clouds} cloudMarks={cloud.marks}
         tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} />
 
       {/* Matrix */}

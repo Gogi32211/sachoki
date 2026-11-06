@@ -232,6 +232,13 @@ export default function App() {
     setActiveTab('superchart')
   }, [])
 
+  // ☁️ analytics → open a ticker on the Superchart (🌊 situation scanner)
+  useEffect(() => {
+    const h = e => { if (e.detail?.ticker) handleOpenChart(e.detail.ticker) }
+    window.addEventListener('sachoki-open-chart', h)
+    return () => window.removeEventListener('sachoki-open-chart', h)
+  }, [handleOpenChart])
+
   const chartTicker =
     activeTab === 'superchart' && scTicker           ? scTicker :
     activeTab === 'analyze'    && analyzeChart.ticker ? analyzeChart.ticker :
