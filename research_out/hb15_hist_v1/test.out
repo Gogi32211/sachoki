@@ -1,0 +1,10 @@
+[   34s] frame 32689523 ok 10945678
+[   45s] events 194483 on frame 194483 eligible 148001 | ctx rows 2270163 on frame 2270163
+[   64s] H1_HB15 MINE 0.162 0.07279 5/9 | VERIFY 0.337 0.0022 7/9
+[   83s] H1_HB15 pooled {'n': 146076, 'mean': 0.251, 'block_bound': 0.093, 'day_bound': 0.14, 'years_sign': '12/18', 'median_year': 0.167, 'worst_year': -0.598, 'worst_3yr_block': -0.251, 'max_year_share': 0.186, 'unique_days': 4128, 'tickers': 6210, 'verdict': 'NULL'} -> STOP
+[   93s] H2_HB15_ATRQ5 MINE 0.066 0.41072 5/9 | VERIFY 2.181 0.0002 8/9
+[  102s] H2_HB15_ATRQ5 pooled {'n': 12366, 'mean': 1.099, 'block_bound': 0.227, 'day_bound': 0.561, 'years_sign': '13/18', 'median_year': 0.853, 'worst_year': -1.772, 'worst_3yr_block': -0.296, 'max_year_share': 0.367, 'unique_days': 2598, 'tickers': 3450, 'verdict': 'WEAK'} -> STOP
+[  148s] C1_HB15_vs_ctx_no_trigger {'MINE': (0.078, 0.17876, '4/9', 69145), 'VERIFY': (-0.04, 0.67407, '4/9', 76931)}
+[  148s] ctx_no_trigger_vs_rest {'MINE': (0.096, 0.19376, '6/9', 620862), 'VERIFY': (0.436, 0.0002, '7/9', 785428)}
+[  148s] HB15_ATRq1-4 {'MINE': (0.172, 0.04719, '4/9', 62853), 'VERIFY': (0.178, 0.02919, '6/9', 70857)}
+[  148s] DONE {'H1_HB15': 'STOP', 'H2_HB15_ATRQ5': 'STOP'}
