@@ -95,6 +95,7 @@ if __name__ == "__main__":
 
 # ── 🧩 node map for the UI: the DAG, what every node does, its artefact and its last run ──
 DESC = {
+    "n31_structure": ("დაკვირვებადი სტრუქტურა ყოველ ბარზე (swing-ები, BOS/CHoCH, დიაპაზონი, მოცულობა) — სიტყვები, ☁️ ღრუბლები, 🌊 სკანერი", "structure/census.json"),
     "n01_bars": ("ლეიკის დღიური ბარები: 2004-21 ისტორია + app DB 2021→, ერთ ცხრილად შეკერილი", "bars_1d.parquet"),
     "n06_bars": ("კონტრაქტი: დუბლიკატები, ფასის ნახტომები, სერიების უწყვეტობა. FAIL აჩერებს ქვემოთ ყველაფერს", "contract/status_bars.json"),
     "n03_marks": ("Superchart-ის ~2,100 მარკი ყოველ ბარზე (ისტორია + prod)", "marks"),

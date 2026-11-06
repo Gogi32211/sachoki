@@ -171,14 +171,17 @@ def build(log=print):
     log(f"rows {n:,} chains {len(starts):,} · kernel")
     AG = np.full((len(AGES), n), -1, np.int16); CT = np.zeros((len(CATS), n), np.int8); FL = np.full((len(FLTS), n), np.nan, np.float32)
     _kernel(o, h, l, c, v, atr, starts, ends, AG, CT, FL)
-    for i, k in enumerate(AGES): np.save(os.path.join(OUT, f"{k}.npy"), AG[i])
-    for i, k in enumerate(CATS): np.save(os.path.join(OUT, f"{k}.npy"), CT[i])
-    for i, k in enumerate(FLTS): np.save(os.path.join(OUT, f"{k}.npy"), np.clip(FL[i], -6e4, 6e4).astype(np.float16))
+    def put(k, arr):                                                           # atomic: the backend mmaps these files while serving
+        tmp = os.path.join(OUT, f".{k}.tmp.npy"); np.save(tmp, arr); os.replace(tmp, os.path.join(OUT, f"{k}.npy"))
+    for i, k in enumerate(AGES): put(k, AG[i])
+    for i, k in enumerate(CATS): put(k, CT[i])
+    for i, k in enumerate(FLTS): put(k, np.clip(FL[i], -6e4, 6e4).astype(np.float16))
     census = {"rows": int(n), "built": st.built, "secs": round(time.time() - t0, 1),
               "struct": {str(k): round(float((CT[0] == k).mean()), 4) for k in range(5)},
               "event_rate_age0": {k: round(float((AG[i] == 0).mean()), 5) for i, k in enumerate(AGES)},
               "impulse": {str(k): round(float((CT[4] == k).mean()), 4) for k in (-1, 0, 1)}, "coil": round(float(CT[5].mean()), 4), "vdry": round(float(CT[6].mean()), 4)}
-    json.dump(census, open(os.path.join(OUT, "census.json"), "w"), indent=1); log(json.dumps(census, indent=1))
+    tmp = os.path.join(OUT, ".census.tmp.json"); json.dump(census, open(tmp, "w"), indent=1); os.replace(tmp, os.path.join(OUT, "census.json"))  # last: readers check its stamp
+    log(json.dumps(census, indent=1))
     return census
 
 

@@ -14,7 +14,7 @@ from .words import mask, BYID, VERSION
 def _structure_ok(st):
     try:
         c = json.load(open(os.path.join(paths.LAKE, "structure", "census.json")))
-        return c.get("rows") == len(st.tid), c.get("built")
+        return c.get("rows") == len(st.tid) and c.get("built") == st.built, c.get("built")       # same lake build, not just the same size
     except Exception:
         return False, None
 
@@ -23,7 +23,7 @@ def zones(ticker, words, terms=None, gap=2):
     st, C = _index()
     ok, built = _structure_ok(st)
     if not ok:
-        return {"error": "სტრუქტურის ფენა ლეიკს არ ემთხვევა (ლეიკი განახლდა) — საჭიროა: python -m analytics.structure build"}
+        return {"error": "სტრუქტურის ფენა ჯერ ძველი ლეიკისაა — ღამის განახლება (n31_structure) მალე დაასრულებს; ხელით: python -m analytics.structure build"}
     specs = [w if isinstance(w, dict) else {"id": w, "lag": 0} for w in words or []]
     if not specs or any(w["id"] not in BYID for w in specs):
         return {"error": "words = [{id, lag}]"}
@@ -66,7 +66,7 @@ def today(words, terms=None, max_streak=60):
     st, C = _index()
     ok, built = _structure_ok(st)
     if not ok:
-        return {"error": "სტრუქტურის ფენა ლეიკს არ ემთხვევა (ლეიკი განახლდა) — საჭიროა: python -m analytics.structure build"}
+        return {"error": "სტრუქტურის ფენა ჯერ ძველი ლეიკისაა — ღამის განახლება (n31_structure) მალე დაასრულებს; ხელით: python -m analytics.structure build"}
     specs = [w if isinstance(w, dict) else {"id": w, "lag": 0} for w in words or []]
     if not specs or any(w["id"] not in BYID for w in specs):
         return {"error": "words = [{id, lag}]"}

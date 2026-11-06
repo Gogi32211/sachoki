@@ -47,6 +47,12 @@ nodes:
     cmd: analytics.n21_atoms
     deps: [n06_marks, n06_outcomes]
     resource: heavy
+  - id: n31_structure
+    title: "N3.1 observable structure layer (swings, BOS/CHoCH, ranges, volume — words / ☁️ clouds / 🌊 scanner)"
+    cmd: analytics.structure
+    args: [build]
+    deps: [n21_atoms]
+    resource: heavy
   - id: n05_factors
     title: "N0.5 + N1.3 daily factor returns and A_idio"
     cmd: analytics.n05_factors
