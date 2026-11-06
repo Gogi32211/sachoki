@@ -198,6 +198,7 @@ export const api = {
   analyticsSaved: () => get('/api/analytics/saved'),
   analyticsSituationZones: (ticker, words, terms) => post('/api/analytics/situation-zones', { ticker, words, terms }),
   analyticsSituationToday: (words, terms) => post('/api/analytics/situation-today', { words, terms }),
+  analyticsSituationSummary: (ticker, favs) => post('/api/analytics/situation-summary', { ticker, favs }),
   analyticsFavAdd: (item) => post('/api/analytics/saved/favourites', item),
   analyticsFavUpdate: (id, patch) => post(`/api/analytics/saved/favourites/${id}`, patch),
   analyticsAnalysisSave: (result, name) => post('/api/analytics/saved/analyses', { result, name }),

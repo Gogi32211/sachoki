@@ -1,34 +1,57 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 
-// ☁️ Superchart situation clouds (user 2026-11-06). Pick saved ⭐ situations (📁 Analytics → შენახული); each becomes a shaded
-// cloud over the days its observable words held on this ticker, and — when it was saved together with a code — that code's
-// fires appear as ▲ (coloured = inside a cloud, grey = outside). Up to 3 at once. Descriptive structure, not a buy signal.
+// ☁️ Superchart situation clouds (user 2026-11-06). Saved ⭐ situations (📁 Analytics → შენახული) become shaded clouds over the
+// days their observable words held on this ticker; when saved with a code, its fires are ▲ (coloured = inside, grey = outside).
+// Many saved situations → one "☁️ სიტუაციები ▾" picker (search, "open today on this ticker" filter, zone counts for THIS ticker)
+// and only the active ones (≤ 3) as compact chips on the bar. Descriptive structure, not a buy signal.
 const COLORS = [
   { fill: 'rgba(45,212,191,0.13)', edge: '#2dd4bf' },
   { fill: 'rgba(167,139,250,0.14)', edge: '#a78bfa' },
   { fill: 'rgba(251,191,36,0.12)', edge: '#fbbf24' },
 ]
 const KEY = 'superchart_clouds'
+const MAX = 3
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch (_) { return [] } }
+const wordsOf = f => (f.kind === 'situation' ? f.words : (f.words || []).slice(0, 2))
+const termsOf = f => (f.kind === 'situation' ? f.from?.terms : f.terms)
+const nameOf = f => (f.name && f.name !== f.id ? f.name : wordsOf(f).map(w => w.ka).join(' + '))
 
 export default function SituationCloudBar({ ticker, intraday, onChange }) {
   const [favs, setFavs] = useState(null)
   const [sel, setSel] = useState(load)
-  const [res, setRes] = useState({})
-  useEffect(() => { api.analyticsSaved().then(v => setFavs((v.favourites || []).filter(f => f.words?.length))).catch(() => setFavs([])) }, [])
+  const [res, setRes] = useState({})          // active id → zones + fires
+  const [sum, setSum] = useState({})          // every id → {zones, open, last} on this ticker (picker)
+  const [open, setOpen] = useState(false)
+  const [q, setQ] = useState('')
+  const [onlyOpen, setOnlyOpen] = useState(false)
+  const box = useRef(null)
+  useEffect(() => {
+    const h = () => api.analyticsSaved().then(v => setFavs((v.favourites || []).filter(f => f.words?.length))).catch(() => setFavs([]))
+    h(); window.addEventListener('focus', h); return () => window.removeEventListener('focus', h)
+  }, [])
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(sel)) } catch (_) {} }, [sel])
+  useEffect(() => {
+    const h = e => { if (box.current && !box.current.contains(e.target)) setOpen(false) }
+    document.addEventListener('mousedown', h); return () => document.removeEventListener('mousedown', h)
+  }, [])
+  // active clouds (zones + code fires)
   useEffect(() => {
     if (!favs || intraday || !ticker) { setRes({}); return }
     let alive = true
     const picked = sel.map(id => favs.find(f => f.id === id)).filter(Boolean)
-    Promise.all(picked.map(f => {
-      const words = f.kind === 'situation' ? f.words : f.words.slice(0, 2)
-      const terms = f.kind === 'situation' ? f.from?.terms : f.terms
-      return api.analyticsSituationZones(ticker, words, terms).then(r => [f.id, r]).catch(e => [f.id, { error: String(e) }])
-    })).then(rs => { if (alive) setRes(Object.fromEntries(rs)) })
+    Promise.all(picked.map(f => api.analyticsSituationZones(ticker, wordsOf(f), termsOf(f)).then(r => [f.id, r]).catch(e => [f.id, { error: String(e) }])))
+      .then(rs => { if (alive) setRes(Object.fromEntries(rs)) })
     return () => { alive = false }
   }, [favs, sel, ticker, intraday])
+  // picker counts for this ticker — fetched when the picker opens
+  useEffect(() => {
+    if (!open || !favs?.length || intraday || !ticker) return
+    let alive = true; setSum({})
+    api.analyticsSituationSummary(ticker, favs.map(f => ({ id: f.id, words: wordsOf(f) })))
+      .then(v => { if (alive) setSum(Object.fromEntries((v.rows || []).map(r => [r.id, r]))) }).catch(() => {})
+    return () => { alive = false }
+  }, [open, favs, ticker, intraday])
   useEffect(() => {
     const clouds = [], marks = []
     sel.forEach((id, i) => {
@@ -40,25 +63,72 @@ export default function SituationCloudBar({ ticker, intraday, onChange }) {
     onChange?.({ clouds: clouds.length ? clouds : null, marks: marks.length ? marks : null })
   }, [res, sel])  // eslint-disable-line react-hooks/exhaustive-deps
 
+  const list = useMemo(() => {
+    const s = q.trim().toLowerCase()
+    return (favs || []).filter(f => !s || `${f.id} ${f.name || ''} ${wordsOf(f).map(w => `${w.ka} ${w.en || ''}`).join(' ')}`.toLowerCase().includes(s))
+      .filter(f => !onlyOpen || sum[f.id]?.open)
+      .sort((a, b) => (sel.includes(b.id) - sel.includes(a.id)) || ((sum[b.id]?.open ? 1 : 0) - (sum[a.id]?.open ? 1 : 0)) || a.id.localeCompare(b.id, undefined, { numeric: true }))
+  }, [favs, q, onlyOpen, sum, sel])
+
   if (!favs) return null
-  const tog = id => setSel(s => s.includes(id) ? s.filter(x => x !== id) : [...s, id].slice(-3))
+  const tog = id => setSel(s => s.includes(id) ? s.filter(x => x !== id) : (s.length >= MAX ? [...s.slice(1), id] : [...s, id]))
+  const goSaved = () => { window.dispatchEvent(new CustomEvent('sachoki-open-tab', { detail: 'analytics' })) }
+  const swatch = (on, c) => <span className="shrink-0" style={{ width: 10, height: 10, borderRadius: 3, background: on ? c.edge : 'transparent', border: `1.5px solid ${on ? c.edge : '#5b5b70'}` }} />
+  const nOpen = Object.values(sum).filter(r => r.open).length
+
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[13px]">
-      <span className="text-md-on-surface-var" title="შენახული სიტუაციები (ანალიტიკა → 📁 შენახული). ღრუბელი = დღეები, როცა ეს დაკვირვებადი სტრუქტურა იყო ამ ტიკერზე; ▲ = კოდის გასროლა (ფერადი — ღრუბლის შიგნით, ნაცრისფერი — გარეთ). აღწერაა, არა ყიდვის სიგნალი.">☁️ სიტუაცია</span>
-      {intraday && <span className="text-md-on-surface-var/70">მხოლოდ 1D-ზე</span>}
-      {!favs.length && <span className="text-md-on-surface-var/70">ჯერ არცერთი — ანალიტიკაში ⛏ შედეგის „სიტყვების“ სვეტში ☆</span>}
-      {!intraday && favs.map(f => {
-        const i = sel.indexOf(f.id), on = i >= 0, c = COLORS[(on ? i : 0) % COLORS.length], r = res[f.id]
-        const title = `${f.id}${f.name !== f.id ? ' · ' + f.name : ''}: ${(f.kind === 'situation' ? f.words : f.words.slice(0, 2)).map(w => `${w.ka}${w.lag ? ` ~${w.lag}დ` : ''}`).join(' ∧ ')}`
-        return <button key={f.id} onClick={() => tog(f.id)} aria-pressed={on} title={title}
-          className={`inline-flex items-center gap-1.5 ${on ? 'text-white' : 'text-md-on-surface-var hover:text-white'}`}>
-          <span style={{ width: 10, height: 10, borderRadius: 3, background: on ? c.edge : 'transparent', border: `1.5px solid ${on ? c.edge : '#64748b'}` }} />
-          <span className="font-mono">{f.id}</span>
-          <span className="max-w-[220px] truncate">{(f.kind === 'situation' ? f.words : f.words.slice(0, 2)).map(w => w.ka).join(' + ')}</span>
-          {on && r && !r.error && <span className="text-md-on-surface-var/80">· {r.zones.length} ზონა{r.fires.length ? ` · კოდი ${r.fires_in}/${r.fires.length} შიგნით` : ''}{r.open ? ' · ღიაა' : ''}</span>}
-          {on && r?.error && <span className="text-amber-300">· {r.error}</span>}
-        </button>
+    <div ref={box} className="relative flex flex-wrap items-center gap-x-2 gap-y-1 px-1 text-xs">
+      <button onClick={() => !intraday && setOpen(!open)} aria-expanded={open} aria-haspopup="dialog" disabled={intraday}
+        title={intraday ? 'ღრუბლები მხოლოდ 1D-ზე' : 'შენახული სიტუაციები (ანალიტიკა → 📁 შენახული) — ღრუბელი = დღეები, როცა ეს სტრუქტურა იყო ამ ტიკერზე'}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border ${open ? 'bg-md-primary-container text-md-on-primary-container border-md-primary-container' : 'bg-md-surface border-md-outline-var text-md-on-surface hover:border-md-outline'} disabled:opacity-50`}>
+        ☁️ სიტუაციები{sel.length ? <span className="text-md-on-surface-var">· {sel.length}</span> : null}{favs.length ? <span className="text-md-on-surface-var">/ {favs.length}</span> : null} ▾
+      </button>
+      {intraday && <span className="text-md-on-surface-var">მხოლოდ 1D-ზე</span>}
+      {!intraday && sel.map((id, i) => {
+        const f = favs.find(x => x.id === id); if (!f) return null
+        const r = res[id], c = COLORS[i % COLORS.length]
+        return <span key={id} className="inline-flex items-center gap-1.5 pl-2 pr-1 py-0.5 rounded-lg bg-md-surface-con border border-md-outline-var"
+          title={`${id}: ${wordsOf(f).map(w => `${w.ka}${w.lag ? ` ~${w.lag}დ` : ''}`).join(' ∧ ')}`}>
+          {swatch(true, c)}<span className="font-mono text-md-on-surface">{id}</span>
+          <span className="max-w-[160px] truncate text-md-on-surface-var">{nameOf(f)}</span>
+          {r && !r.error && <span className="text-md-on-surface-var whitespace-nowrap">· {r.zones.length} ზონა{r.fires.length ? ` · კოდი ${r.fires_in}/${r.fires.length}` : ''}{r.open && <span className="ml-1" style={{ color: c.edge }}>● ღიაა</span>}</span>}
+          {!r && <span className="text-md-on-surface-var">…</span>}
+          {r?.error && <span className="text-amber-300 max-w-[220px] truncate" title={r.error}>· {r.error}</span>}
+          <button onClick={() => tog(id)} aria-label={`${id} გამორთვა`} className="px-1 text-md-on-surface-var hover:text-md-on-surface">✕</button>
+        </span>
       })}
+
+      {open && <div role="dialog" aria-label="სიტუაციების არჩევა" className="absolute left-0 top-full mt-1.5 z-40 w-[440px] max-w-[92vw] rounded-xl border border-md-outline-var bg-md-surface-high shadow-2xl p-2">
+        <div className="flex items-center gap-2 mb-2">
+          <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="ძებნა: სახელი, სიტყვა, S1…"
+            className="flex-1 bg-md-surface border border-md-outline-var rounded-lg px-2.5 py-1.5 text-xs text-md-on-surface focus:outline-none focus:border-md-primary" />
+          <button onClick={() => setOnlyOpen(!onlyOpen)} aria-pressed={onlyOpen} title="მხოლოდ ის სიტუაციები, რომლებიც ამ ტიკერზე დღესაც გრძელდება"
+            className={`px-2 py-1.5 rounded-lg border whitespace-nowrap ${onlyOpen ? 'bg-md-primary-container text-md-on-primary-container border-md-primary-container' : 'border-md-outline-var text-md-on-surface-var hover:text-md-on-surface'}`}>● ღია დღეს{Object.keys(sum).length ? ` · ${nOpen}` : ''}</button>
+        </div>
+        <div className="text-[11px] text-md-on-surface-var px-1 mb-1">{ticker} · ერთდროულად მაქს. {MAX} · {sel.length} ჩართული</div>
+        <div className="max-h-[320px] overflow-auto">
+          {!list.length && <div className="px-2 py-3 text-md-on-surface-var">{favs.length ? 'ვერაფერი მოიძებნა' : 'შენახული სიტუაცია ჯერ არ არის'}</div>}
+          {list.map(f => {
+            const i = sel.indexOf(f.id), on = i >= 0, c = COLORS[(on ? i : sel.length) % COLORS.length], s = sum[f.id]
+            return <button key={f.id} onClick={() => tog(f.id)} aria-pressed={on}
+              className={`w-full flex items-start gap-2.5 text-left px-2 py-1.5 rounded-lg ${on ? 'bg-md-surface-highest' : 'hover:bg-md-surface-con'}`}>
+              <span className="mt-1">{swatch(on, c)}</span>
+              <span className="flex-1 min-w-0">
+                <span className="flex items-baseline gap-2"><span className="font-mono text-md-on-surface">{f.id}</span>
+                  <span className="truncate text-md-on-surface">{f.name && f.name !== f.id ? f.name : wordsOf(f).map(w => `${w.ka}${w.lag ? ` ~${w.lag}დ` : ''}`).join(' + ')}</span></span>
+                <span className="block truncate text-[11px] text-md-on-surface-var">{f.name && f.name !== f.id ? wordsOf(f).map(w => `${w.ka}${w.lag ? ` ~${w.lag}დ` : ''}`).join(' + ') + ' · ' : ''}{f.kind === 'combo' ? 'კომბინაცია' : 'სიტუაცია'}{termsOf(f) ? ' + კოდი (▲)' : ''}{f.from?.src?.ticker || f.src?.ticker ? ` · ${f.from?.src?.ticker || f.src?.ticker}-დან` : ''}</span>
+              </span>
+              <span className="shrink-0 text-right text-[11px] text-md-on-surface-var whitespace-nowrap">
+                {s ? (s.error ? '—' : <>{s.zones} ზონა{s.open ? <span className="block text-md-positive">● ღიაა დღეს</span> : s.last ? <span className="block">ბოლო {s.last}</span> : null}</>) : '…'}
+              </span>
+            </button>
+          })}
+        </div>
+        <div className="flex items-center justify-between border-t border-md-outline-var mt-2 pt-2 px-1 text-[11px] text-md-on-surface-var">
+          <span>ახალი სიტუაცია: ანალიტიკა → ⛏ შედეგი → ☆</span>
+          <button onClick={goSaved} className="text-md-primary hover:underline">📁 შენახული →</button>
+        </div>
+      </div>}
     </div>
   )
 }

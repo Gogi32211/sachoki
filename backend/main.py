@@ -4882,6 +4882,13 @@ def api_analytics_situation_zones(body: dict = Body(...)):
     return zones(body.get("ticker"), body.get("words"), body.get("terms") or None, int(body.get("gap", 2)))
 
 
+@app.post("/api/analytics/situation-summary")
+def api_analytics_situation_summary(body: dict = Body(...)):
+    """☁️ picker: zones / open-today per saved situation on one ticker."""
+    from analytics.clouds import summary
+    return summary(body.get("ticker"), body.get("favs"))
+
+
 @app.post("/api/analytics/situation-today")
 def api_analytics_situation_today(body: dict = Body(...)):
     """🌊 tickers in the situation on the last lake day (+ streak) and the code's fires today."""

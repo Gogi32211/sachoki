@@ -102,3 +102,15 @@ def today(words, terms=None, max_streak=60):
             "n_universe": int(len(E)), "both": sum(r["situation"] and r["code"] for r in rows), "situation_only": sum(r["situation"] and not r["code"] for r in rows),
             "code_only": sum(r["code"] and not r["situation"] for r in rows), "rows": rows, "structure_built": built,
             "label": "descriptive — who is in this observable structure on the last lake day; not a buy signal"}
+
+
+def summary(ticker, favs, gap=2):
+    """for the ☁️ picker: per saved situation on this ticker — zones, days in, open today, last zone end (words only, no code)."""
+    out = []
+    for f in favs or []:
+        r = zones(ticker, f.get("words"), None, gap)
+        if r.get("error"):
+            out.append({"id": f.get("id"), "error": r["error"]}); continue
+        z = r["zones"]
+        out.append({"id": f.get("id"), "zones": len(z), "days_in": r["days_in"], "open": r["open"], "last": z[-1]["end"] if z else None})
+    return {"ticker": (ticker or "").upper(), "rows": out}
