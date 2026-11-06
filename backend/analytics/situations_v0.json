@@ -1,0 +1,276 @@
+{
+ "version": "v0",
+ "frozen": "2026-11-06",
+ "note": "Conditions on the combination's mean fingerprint (centred quintiles, -2..+2). lag = bars before t (time profile). Written from the meaning of each situation BEFORE any outcome was read; changing it = a new version.",
+ "situations": [
+  {
+   "id": "correction",
+   "word": "კორექცია",
+   "emoji": "🌊",
+   "mechanism": "გრძელ ტრენდში ფასი ბოლო კვირებში ჩამოვარდა და ცვალებადობა იზრდება",
+   "conds": [
+    {
+     "axis": "e200",
+     "op": ">=",
+     "v": 0.3
+    },
+    {
+     "axis": "ret20",
+     "op": "<=",
+     "v": -0.4
+    },
+    {
+     "axis": "dd60",
+     "op": "<=",
+     "v": -0.4
+    },
+    {
+     "axis": "atrchg",
+     "op": ">=",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "id": "absorption",
+   "word": "აბსორბცია",
+   "emoji": "🧲",
+   "mechanism": "უზარმაზარი მოცულობა, ფასი ადგილზე — ვიღაც ყველაფერს იღებს",
+   "conds": [
+    {
+     "axis": "volr",
+     "op": ">=",
+     "v": 1.0
+    },
+    {
+     "axis": "ret5",
+     "op": "abs<=",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "id": "capitulation",
+   "word": "კაპიტულაცია",
+   "emoji": "💥",
+   "mechanism": "ღრმა ვარდნა გრძელი ტრენდის ქვემოთ, პანიკური მოცულობით",
+   "conds": [
+    {
+     "axis": "ret20",
+     "op": "<=",
+     "v": -0.8
+    },
+    {
+     "axis": "dd60",
+     "op": "<=",
+     "v": -0.8
+    },
+    {
+     "axis": "volr",
+     "op": ">=",
+     "v": 0.5
+    },
+    {
+     "axis": "e200",
+     "op": "<=",
+     "v": -0.3
+    }
+   ]
+  },
+  {
+   "id": "breakout",
+   "word": "გარღვევა",
+   "emoji": "🚀",
+   "mechanism": "ფასი დიაპაზონის თავში, ძლიერი დღე მოცულობით",
+   "conds": [
+    {
+     "axis": "pos20",
+     "op": ">=",
+     "v": 0.8
+    },
+    {
+     "axis": "ret5",
+     "op": ">=",
+     "v": 0.4
+    },
+    {
+     "axis": "volr",
+     "op": ">=",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "id": "extension",
+   "word": "გადაჭიმვა",
+   "emoji": "🔥",
+   "mechanism": "ფასი მოკლე საშუალოებს ძალიან გაშორდა, RSI მაღალია",
+   "conds": [
+    {
+     "axis": "e20",
+     "op": ">=",
+     "v": 0.8
+    },
+    {
+     "axis": "rsi",
+     "op": ">=",
+     "v": 0.8
+    },
+    {
+     "axis": "ret20",
+     "op": ">=",
+     "v": 0.8
+    }
+   ]
+  },
+  {
+   "id": "squeeze",
+   "word": "შეკუმშვა",
+   "emoji": "🤐",
+   "mechanism": "ცვალებადობა და მოცულობა ქრება — ბაზარი ელოდება",
+   "conds": [
+    {
+     "axis": "atrchg",
+     "op": "<=",
+     "v": -0.6
+    },
+    {
+     "axis": "volr",
+     "op": "<=",
+     "v": -0.3
+    }
+   ]
+  },
+  {
+   "id": "reclaim",
+   "word": "აღდგენა",
+   "emoji": "⤴",
+   "mechanism": "ვარდნის შემდეგ ფასი მოკლე საშუალოს ზემოთ დაბრუნდა",
+   "conds": [
+    {
+     "axis": "e20",
+     "op": ">=",
+     "v": 0.3
+    },
+    {
+     "axis": "ret5",
+     "op": ">=",
+     "v": 0.3
+    },
+    {
+     "axis": "ret20",
+     "lag": 5,
+     "op": "<=",
+     "v": -0.3
+    }
+   ]
+  },
+  {
+   "id": "uptrend",
+   "word": "აღმავალი ტრენდი",
+   "emoji": "🐂",
+   "mechanism": "ძლიერი ტრენდი: მაქსიმუმთან ახლოს, ყველა საშუალოს ზემოთ, RSI მაღლა",
+   "conds": [
+    {
+     "axis": "e200",
+     "op": ">=",
+     "v": 0.8
+    },
+    {
+     "axis": "dd60",
+     "op": ">=",
+     "v": 0.5
+    },
+    {
+     "axis": "rsi",
+     "op": ">=",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "id": "dip_in_trend",
+   "word": "dip ტრენდში",
+   "emoji": "🪂",
+   "mechanism": "მოკლე, ზედაპირული ჩავარდნა ძლიერი გრძელი ტრენდის ზემოთ",
+   "conds": [
+    {
+     "axis": "ret5",
+     "op": "<=",
+     "v": -0.4
+    },
+    {
+     "axis": "e200",
+     "op": ">=",
+     "v": 0.6
+    },
+    {
+     "axis": "dd60",
+     "op": ">=",
+     "v": -0.3
+    }
+   ]
+  },
+  {
+   "id": "support_fall",
+   "word": "დაცემა საყრდენზე",
+   "emoji": "📉",
+   "mechanism": "ფასი ჩამოვარდა დიაპაზონის ძირამდე, RSI დაბალია, გრძელი ტრენდი არ იცავს",
+   "conds": [
+    {
+     "axis": "ret20",
+     "op": "<=",
+     "v": -0.6
+    },
+    {
+     "axis": "pos20",
+     "op": "<=",
+     "v": -0.6
+    },
+    {
+     "axis": "rsi",
+     "op": "<=",
+     "v": -0.6
+    },
+    {
+     "axis": "e200",
+     "op": "<=",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "id": "neutral",
+   "word": "ნეიტრალური",
+   "emoji": "⚪",
+   "mechanism": "გამოხატული სიტუაცია არ არის",
+   "conds": [
+    {
+     "axis": "ret5",
+     "op": "abs<=",
+     "v": 0.3
+    },
+    {
+     "axis": "ret20",
+     "op": "abs<=",
+     "v": 0.3
+    },
+    {
+     "axis": "volr",
+     "op": "abs<=",
+     "v": 0.3
+    },
+    {
+     "axis": "e200",
+     "op": "abs<=",
+     "v": 0.3
+    },
+    {
+     "axis": "rsi",
+     "op": "abs<=",
+     "v": 0.3
+    }
+   ]
+  }
+ ]
+}

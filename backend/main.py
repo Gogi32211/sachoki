@@ -4839,6 +4839,24 @@ def api_analytics_bar_mine_start(body: dict = Body(...)):
                               lambda log, stop: mine(t, d, mode, log=log, stop=stop, d0=d0, horizon=hz, tol=tol))}
 
 
+@app.post("/api/analytics/situation-search/start")
+def api_analytics_situation_search_start(body: dict = Body(...)):
+    """🔎 search by word (analytics/situations.search) as a background job: the situation alone, the combination alone, inside / outside it."""
+    from analytics import jobs
+    from analytics.situations import search
+    sid, terms, mode = str(body.get("situation", "")), body.get("terms") or None, body.get("mode", "20y")
+    if not sid or mode not in ("20y", "2021"):
+        return {"error": "situation, [terms], mode = 20y | 2021"}
+    return {"job": jobs.start("situation-search", {"situation": sid, "mode": mode, "n_terms": len(terms or [])},
+                              lambda log, stop: search(sid, terms, mode, log=log, stop=stop))}
+
+
+@app.get("/api/analytics/situations")
+def api_analytics_situations():
+    from analytics.situations import dictionary
+    return dictionary()
+
+
 @app.get("/api/analytics/jobs")
 def api_analytics_jobs(kind: str = ""):
     from analytics import jobs

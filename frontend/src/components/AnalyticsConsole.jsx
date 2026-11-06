@@ -226,8 +226,48 @@ function TermChip({ t, label, alias, atomLabel, where, w }) {
   </span>
 }
 
+// ─────────────────────────── 🌊 search by word (situations) ───────────────────────────
+function SituationCard({ req, onClose }) {
+  const [job, setJob] = useState(null); const [res, setRes] = useState(null)
+  useEffect(() => {
+    let alive = true, t = null
+    api.analyticsSituationStart(req.sit.id, req.terms, req.mode).then(v => {
+      if (!v.job) { setRes({ error: v.error }); return }
+      const tick = async () => {
+        try { const j = await api.analyticsJob(v.job, 5); if (!alive) return; setJob(j); if (j.state !== 'running') { setRes(j.result || { error: j.state }); return } } catch (_) {}
+        if (alive) t = setTimeout(tick, 1000)
+      }
+      tick()
+    }).catch(e => setRes({ error: String(e) }))
+    return () => { alive = false; clearTimeout(t) }
+  }, [req])
+  const G = [['situation', `${req.sit.emoji} ${req.sit.word} — სიტუაცია მარტო (ნებისმიერი სიგნალით)`], ['code', 'კომბინაცია მარტო'],
+             ['code_in_situation', `კომბინაცია ${req.sit.emoji} სიტუაციის შიგნით`], ['code_outside', 'კომბინაცია სიტუაციის გარეთ']]
+  const c = x => x ? <span className={`font-mono ${tone(x.day_mean)}`} title={`[${fmt(x.ci[0])}, ${fmt(x.ci[1])}] · ${x.days} დ. · win ${x.win}%`}>{fmt(x.day_mean)}</span> : <span className="text-slate-600">—</span>
+  return (
+    <div className="mt-2 rounded border border-cyan-800/60 bg-cyan-950/20 p-2 text-[12px]">
+      <div className="flex items-center gap-2"><b>🔎 ძებნა სიტყვით: {req.sit.emoji} {req.sit.word}</b>
+        <span className="text-slate-400">{res?.situation?.mechanism}</span>
+        <button onClick={onClose} className="ml-auto text-slate-400 hover:text-slate-200">✖</button></div>
+      {!res && <div className="text-slate-400 mt-1">{job ? `${job.pct}% · ${job.log?.[job.log.length - 1] || ''}` : 'იწყება…'}</div>}
+      {res?.error && <div className="text-amber-300 mt-1">{res.error}</div>}
+      {res && !res.error && <>
+        <div className="text-[11px] text-slate-400 mt-1">ლექსიკონი {res.dict_version} ({res.dict_hash}) · სიტუაცია = ბარი, რომლის საკუთარი ანაბეჭდი პირობებს აკმაყოფილებს ({(res.situation_share_of_universe * 100).toFixed(2)}% ყველა ბარისა){res.share_code_in_situation != null ? ` · კომბინაციის შემთხვევების ${(res.share_code_in_situation * 100).toFixed(0)}% ამ სიტუაციაშია` : ''} · შემოწმება {res.windows.check.join('..')} (არჩევა ფრჩხილებში — მაუსით)</div>
+        <table className="mt-1 text-[12px]"><thead className="text-slate-500"><tr><th className="text-left pr-3 font-medium">ჯგუფი</th>{['5 დღე', '10 დღე', '20 დღე', 'Book60', 'დღე'].map(h => <th key={h} className="px-2 font-medium">{h}</th>)}</tr></thead>
+          <tbody>{G.filter(([g]) => res.groups[g]).map(([g, l]) => <tr key={g} className="border-t border-slate-800">
+            <td className="pr-3 py-0.5 text-slate-300">{l}</td>
+            {['h5', 'h10', 'h20', 'book60'].map(k => <td key={k} className="px-2 text-center" title={`არჩევა: ${res.groups[g][k].select ? fmt(res.groups[g][k].select.day_mean) : '—'}`}>{c(res.groups[g][k].check)}</td>)}
+            <td className="px-2 text-slate-500 text-center">{res.groups[g].h10.check?.days ?? '—'}</td></tr>)}</tbody></table>
+        <div className="text-[11px] text-slate-500 mt-1">„სიტუაცია მარტო“ = რას იძლევა ეს სიტუაცია ისტორიაში, რომელი სიგნალიც არ უნდა ყოფილიყო. თუ კომბინაცია სიტუაციის შიგნით ბევრად ჯობს სიტუაციას მარტო, სიგნალები რეალურად ამატებენ; თუ ≈ ტოლია, კომბინაცია უბრალოდ სიტუაციას იმეორებს.</div>
+      </>}
+    </div>
+  )
+}
+
 function MineResult({ m, onUse }) {
-  const [side, setSide] = useState('best'); const atomLabel = useAtomLabels()
+  const [side, setSide] = useState('best'); const atomLabel = useAtomLabels(); const [sitReq, setSitReq] = useState(null); const [dict, setDict] = useState(null)
+  useEffect(() => { fetch('/api/analytics/situations').then(r => r.json()).then(setDict).catch(() => {}) }, [])
+  const sitOf = w => dict?.situations?.find(x => x.id === w?.id)
   if (m.error) return <div className="text-amber-300 text-[12px] mt-2">{m.error}</div>
   const rows = m[side] || []
   const cell = c => c ? <><span className={`font-mono ${tone(c.day_mean)}`}>{fmt(c.day_mean)}</span> <span className="text-slate-500">[{fmt(c.ci[0])}, {fmt(c.ci[1])}] · {c.days} დ.</span></> : <span className="text-slate-600">—</span>
@@ -241,16 +281,23 @@ function MineResult({ m, onUse }) {
         {m.mode === '2021' && <> ⚠️ 2021+ რეჟიმში ორივე ფანჯარა იმ პერიოდშია, რომელზეც აპის მარკების უმეტესობა შეიქმნა, ამიტომ შემოწმებაც ნაწილობრივ in-sample-ია.</>}
         {' '}ეს აღწერაა, არა ვერდიქტი: საბოლოო პასუხს დალუქული ტესტი იძლევა.
       </div>
+      {m.situations && <div className="flex flex-wrap gap-2 items-center mb-1 text-[11px]"><span className="text-slate-400">სიტუაციები (ტოპ კოდების ანაბეჭდით, ლექსიკონი {m.dict_version}):</span>
+        {Object.entries(m.situations).sort((a, b) => b[1] - a[1]).map(([w, n]) => <span key={w} className="px-1.5 rounded border border-slate-700 text-slate-200">{w} · {n}</span>)}</div>}
+      {sitReq && <SituationCard req={sitReq} onClose={() => setSitReq(null)} />}
       <div className="flex gap-2 items-center mb-1">
         {[['best', '▲ საუკეთესო'], ['worst', '▼ უარესი (ვეტო)']].map(([k, l]) => <button key={k} onClick={() => setSide(k)} className={`px-2 py-0.5 rounded border ${side === k ? 'bg-slate-700 border-slate-500 text-white' : 'border-slate-700 text-slate-300'}`}>{l}</button>)}
         <span className="text-[11px] text-slate-500 ml-2">{HZ[m.horizon || 'book60']}: ჭარბი შემოსავალი, pp (იმავე დღის მსგავს აქციებთან შედარებით) · დღის საშუალო [95 %] · არჩევა {m.windows.select.join('..')} · შემოწმება {m.windows.check.join('..')}</span>
       </div>
       <div className="overflow-auto rounded border border-slate-800">
         <table className="w-full text-[12px]">
-          <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'არჩევა', 'შემოწმება', 'ნიშანი', 'შემოწმება: 5 · 10 · 20 დ · B60', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'სიტყვა', 'არჩევა', 'შემოწმება', 'ნიშანი', 'შემოწმება: 5 · 10 · 20 დ · B60', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => (
             <tr key={i} className="border-t border-slate-800 hover:bg-slate-800/40">
               <td className="px-2 py-1">{r.terms.map((t, j) => j).sort((x, y) => dayOf(r.where?.[x]) - dayOf(r.where?.[y])).map(j => { const t = r.terms[j]; return <TermChip key={j} t={t} label={r.labels[j]} alias={r.aliases?.[j]} atomLabel={atomLabel} where={!!m.d0} w={r.where?.[j]} /> })}</td>
+              <td className="px-2 py-1 whitespace-nowrap">{r.situation ? (() => { const S = r.situation; const known = S.status !== 'unknown' && sitOf(S); return <button disabled={!known}
+                  onClick={() => setSitReq({ sit: sitOf(S), terms: r.terms, mode: m.mode })}
+                  title={`${S.status === 'exact' ? 'ზუსტი' : S.status === 'approx' ? 'მიახლოებით' : 'უცნობი — ინახება კლასტერიზაციისთვის'} · ${S.met}/${S.total} პირობა${S.near ? ` · უახლოესი: ${S.near}` : ''}${known ? ' · დააჭირე — 🔎 ძებნა ამ სიტყვით' : ''}`}
+                  className={`px-1.5 py-0.5 rounded border text-[11px] ${known ? 'border-cyan-800 text-cyan-100 hover:bg-cyan-900/40' : 'border-slate-700 text-slate-400'}`}>{S.status === 'approx' ? '≈ ' : ''}{S.emoji} {S.word}</button> })() : '—'}</td>
               <td className="px-2 py-1 whitespace-nowrap">{cell(r.select)}</td>
               <td className="px-2 py-1 whitespace-nowrap">{cell(r.check)}</td>
               <td className="px-2 py-1">{r.holds == null ? '—' : r.holds ? (r.check_ci_clear ? <span className="text-emerald-300" title="შემოწმებაში იგივე ნიშანი და CI 0-ს არ კვეთს">✓✓</span> : <span className="text-emerald-300/70" title="შემოწმებაში იგივე ნიშანი, მაგრამ CI 0-ს კვეთს">✓</span>) : <span className="text-red-300" title="შემოწმებაში ნიშანი შეიცვალა">✗</span>}</td>
