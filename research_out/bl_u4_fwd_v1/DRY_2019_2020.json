@@ -1,0 +1,46 @@
+{
+ "seal": "212d2e11b9fb7590",
+ "mode": "dry",
+ "window": [
+  "2019-01-01",
+  "2020-08-31"
+ ],
+ "read_on": "2026-11-06",
+ "h10": {
+  "n": 376,
+  "days": 173,
+  "tickers": 184,
+  "delta": 0.653,
+  "p_block": 0.2631,
+  "halves": [
+   0.52,
+   0.727
+  ],
+  "arm_median": 1.232,
+  "base_median": -0.788,
+  "win_arm": 52.7,
+  "years": {
+   "2019": 0.472,
+   "2020": 0.729
+  }
+ },
+ "book60": {
+  "n": 376,
+  "days": 173,
+  "tickers": 184,
+  "delta": 2.133,
+  "p_block": 0.0712,
+  "halves": [
+   1.017,
+   2.75
+  ],
+  "arm_median": -4.551,
+  "base_median": -5.751,
+  "win_arm": 40.4,
+  "years": {
+   "2019": 1.38,
+   "2020": 2.448
+  }
+ },
+ "verdict": "(WEAK \u2014 dry, not a verdict)"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "BL_U4_FWD_V1",
+  "sealed": "2026-11-06",
+  "protocol": "Protocol v2.1 sealed FORWARD read of an audited candidate (candidate-audit PASS 2026-11-06; BL_U4_SURV_V1 VOID — no unseen history left)",
+  "question": "Does BL→U4 ∧ ATR q5 (absorption day ~9 bars ago, EMA9/20 reclaim in an uptrend ~5 bars ago, top ATR quintile) keep beating its ATR-q5 peers on live data it has never seen?",
+  "terms": [{"atom": "sig_blue", "lag": 8, "window": 2}, {"atom": "U/DN:U4", "lag": 4, "window": 2}, {"atom": "C:atrq", "in": [4]}],
+  "data": "analytics lake as rebuilt nightly (atoms + outcomes); events = analytics.engine.rows_for(terms) — the exact console/miner expression; Book21-eligible rows only",
+  "windows": {
+    "FORWARD": ["2026-11-09", "2028-08-31"],
+    "interim": "read on/after 2027-11-08 with events 2026-11-09..2027-08-31 — DESCRIPTIVE ONLY, no verdict",
+    "final": "read on/after 2028-11-06 (every event's Book60 horizon matured)"
+  },
+  "outcomes": {"primary": "A_h10 (10-day excess vs the same date x price band x ATR-quintile cell)", "secondary": "A_book60"},
+  "base": "Book21-eligible rows with C:atrq = 4 on the same days, not in the arm; delta = mean(arm) - mean(base) on day sums",
+  "first_test": "none (single pre-registered hypothesis, k = 1)",
+  "tests": {"H1": "delta A_h10 > 0, side +", "k": 1, "alpha": "0.10 one-sided (forward, block bootstrap mean block 20 d)"},
+  "bar": "CONFIRMED = delta_h10 >= +0.5 AND p_block <= 0.10 AND >= 150 event days AND both halves of the forward window > 0 AND delta_book60 > 0; WEAK = delta_h10 > 0 AND both halves > 0; REFUTED = delta_h10 <= -0.25; else NULL",
+  "history_for_context": "2015-26 check window (seen): A_h10 +1.38 [0.73, 2.04], median +1.16, win 54.5 %; Book60 +2.11; plateau 93/93",
+  "seed": 20261124
+}
