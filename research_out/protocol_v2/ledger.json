@@ -1031,6 +1031,23 @@
   "verdicts": {}
  },
  {
+  "dir": "hlrs_hist_v1",
+  "name": "HLRS_HIST_V1",
+  "sealed": "2026-11-06",
+  "seal": "36b2458498c7b127",
+  "k": 2,
+  "n_verdicts": 5,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "contract.": "PASS",
+   "tests.H1_HL10_LAG.pooled.": "NULL",
+   "tests.H1_HL10_LAG.": "STOP",
+   "tests.H2_HL10_TODAY.pooled.": "NULL",
+   "tests.H2_HL10_TODAY.": "STOP"
+  }
+ },
+ {
   "dir": "hump_dn_v1",
   "name": "hump_dn_v1",
   "sealed": "",

@@ -1,0 +1,9 @@
+[   45s] HL10 rows 37381 on frame 37381 eligible 29456
+[   68s] H1_HL10_LAG MINE -0.247 0.77564 4/9 | VERIFY 0.148 0.35573 5/9 | pooled -0.046 -0.519 9/18 -> STOP
+[   90s] H2_HL10_TODAY MINE 0.472 0.92941 4/9 | VERIFY 0.099 0.55669 4/9 | pooled 0.276 1.002 8/18 -> STOP
+[  524s] lag profile {0: {'MINE': 0.472, 'VERIFY': 0.099}, 1: {'MINE': 0.296, 'VERIFY': 0.023}, 2: {'MINE': 0.153, 'VERIFY': 0.201}, 3: {'MINE': 0.002, 'VERIFY': 0.24}, 4: {'MINE': -0.116, 'VERIFY': 0.412}, 5: {'MINE': -0.105, 'VERIFY': 0.356}, 6: {'MINE': -0.169, 'VERIFY': 0.384}, 7: {'MINE': -0.246, 'VERIFY': 0.263}, 8: {'MINE': -0.281, 'VERIFY': 0.291}, 9: {'MINE': -0.302, 'VERIFY': 0.369}, 10: {'MINE': -0.285, 'VERIFY': 0.174}, 11: {'MINE': -0.324, 'VERIFY': 0.229}, 12: {'MINE': -0.317, 'VERIFY': 0.128}, 13: {'MINE': -0.244, 'VERIFY': 0.077}, 14: {'MINE': -0.209, 'VERIFY': 0.089}, 15: {'MINE': -0.298, 'VERIFY': -0.02}, 16: {'MINE': -0.312, 'VERIFY': -0.165}, 17: {'MINE': -0.311, 'VERIFY': -0.052}, 18: {'MINE': -0.386, 'VERIFY': -0.078}, 19: {'MINE': -0.486, 'VERIFY': -0.098}, 20: {'MINE': -0.467, 'VERIFY': 0.038}, 25: {'MINE': -0.337, 'VERIFY': 0.171}, 30: {'MINE': -0.186, 'VERIFY': -0.03}}
+[  544s] HL_lt10_lag12_14 {'MINE': (0.191, '6/9', 541757), 'VERIFY': (0.398, '5/9', 590920)}
+[  563s] HL_lt10_today {'MINE': (0.095, '4/9', 314259), 'VERIFY': (0.448, '6/9', 354702)}
+[  581s] LL_today {'MINE': (0.433, '6/9', 152794), 'VERIFY': (0.556, '8/9', 127895)}
+[  600s] LL_lag12_14 {'MINE': (0.386, '7/9', 278196), 'VERIFY': (0.401, '6/9', 234595)}
+[  601s] DONE {'H1_HL10_LAG': 'STOP', 'H2_HL10_TODAY': 'STOP'}
