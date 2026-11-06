@@ -83,3 +83,8 @@ the user's explicit yes — put the question in the notes and skip to the next i
   summary.json was written. Fix: heartbeat._routine also needs notes_today.json written today with notes dated today
   (step 4, written only by the routine itself). Replaying 11-04 19:45 now gives red: "started 18:29 but wrote no notes today
   — stalled before step 4".
+- [x] 2026-11-06 — **Heartbeat took yesterday's late notes for today's run** (found by the routine). Evidence: the 11-04
+  run finished 11-05 06:43 and its notes_today.json was dated 11-05, so the 11-05 19:45 heartbeat said "routine finished
+  06:43 (notes written)" while the 11-05 18:15 run had stalled after 18:35 (it resumed 11-06 11:11, past the FULL window).
+  Fix: heartbeat._routine also needs notes_today.json written at or after 18:00 today. Replaying 11-05 19:45 now gives red
+  "wrote no notes after 18:00 today"; notes at 18:38 stay green.

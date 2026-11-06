@@ -230,8 +230,10 @@ def _routine(C: _Checks, today: dt.date, now: dt.datetime):
     if t is None or t.date() < today or t.hour < 18:
         C.add("routine", "red", f"daily routine (18:15) did not publish today (summary.json {t:%Y-%m-%d %H:%M})" if t else
               "daily routine: summary.json missing")
-    elif tn is None or tn.date() < today or not noted:
-        C.add("routine", "red", f"daily routine started {t:%H:%M} (summary.json) but wrote no notes today — stalled before step 4")
+    elif tn is None or tn.date() < today or tn.hour < 18 or not noted:
+        # notes written before 18:00 come from the previous day's late run (11-04 run finished 11-05 06:43 with notes
+        # dated 11-05, so the stalled 11-05 18:15 run read green)
+        C.add("routine", "red", f"daily routine started {t:%H:%M} (summary.json) but wrote no notes after 18:00 today — stalled before step 4")
     else:
         C.add("routine", "green", f"routine finished {tn:%H:%M} (notes written)")
     if today.isoformat() >= FULL_START:
