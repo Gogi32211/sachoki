@@ -185,18 +185,58 @@ function Report({ r }) {
   )
 }
 
+// ─────────────────────────── ⛏ bar miner result ───────────────────────────
+function MineResult({ m, onUse }) {
+  const [side, setSide] = useState('best')
+  if (m.error) return <div className="text-amber-300 text-[12px] mt-2">{m.error}</div>
+  const rows = m[side] || []
+  const cell = c => c ? <><span className={`font-mono ${tone(c.day_mean)}`}>{fmt(c.day_mean)}</span> <span className="text-slate-500">[{fmt(c.ci[0])}, {fmt(c.ci[1])}] · {c.days} დ.</span></> : <span className="text-slate-600">—</span>
+  return (
+    <div className="mt-2 text-[12px]">
+      <div className="rounded border border-amber-800/60 bg-amber-950/20 p-2 mb-2 text-[11px] text-amber-100">
+        შემოწმდა <b>{m.tested.toLocaleString()}</b> კომბინაცია ({m.candidates} კანდიდატიდან, {m.secs} წმ). რამდენიც მეტი კომბინაცია შემოწმდება, მით უფრო დიდად გამოიყურება საუკეთესო <b>შემთხვევითაც</b>.
+        ამიტომ „არჩევის“ სვეტი გაბერილია; მტკიცებულებად მხოლოდ <b>„შემოწმების“</b> სვეტი ითვლება (ის ფანჯარა, რომელიც ძებნას არ უნახავს).
+        ნიშანი შენარჩუნდა: <b>{m.replicate.best}</b> საუკეთესოში და <b>{m.replicate.worst}</b> უარესში.
+        {m.mode === '2021' && <> ⚠️ 2021+ რეჟიმში ორივე ფანჯარა იმ პერიოდშია, რომელზეც აპის მარკების უმეტესობა შეიქმნა, ამიტომ შემოწმებაც ნაწილობრივ in-sample-ია.</>}
+        {' '}ეს აღწერაა, არა ვერდიქტი: საბოლოო პასუხს დალუქული ტესტი იძლევა.
+      </div>
+      <div className="flex gap-2 items-center mb-1">
+        {[['best', '▲ საუკეთესო'], ['worst', '▼ უარესი (ვეტო)']].map(([k, l]) => <button key={k} onClick={() => setSide(k)} className={`px-2 py-0.5 rounded border ${side === k ? 'bg-slate-700 border-slate-500 text-white' : 'border-slate-700 text-slate-300'}`}>{l}</button>)}
+        <span className="text-[11px] text-slate-500 ml-2">Book60 A, pp (იმავე დღის მსგავს აქციებთან შედარებით) · დღის საშუალო [95 %] · არჩევა {m.windows.select.join('..')} · შემოწმება {m.windows.check.join('..')}</span>
+      </div>
+      <div className="overflow-auto rounded border border-slate-800">
+        <table className="w-full text-[12px]">
+          <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'არჩევა', 'შემოწმება', 'ნიშანი', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <tbody>{rows.map((r, i) => (
+            <tr key={i} className="border-t border-slate-800 hover:bg-slate-800/40">
+              <td className="px-2 py-1">{r.labels.map((l, j) => <span key={j} className="inline-block font-mono text-[11px] mr-1 mb-0.5 px-1.5 rounded border border-slate-700 text-slate-200">{l}</span>)}</td>
+              <td className="px-2 py-1 whitespace-nowrap">{cell(r.select)}</td>
+              <td className="px-2 py-1 whitespace-nowrap">{cell(r.check)}</td>
+              <td className="px-2 py-1">{r.holds == null ? '—' : r.holds ? (r.check_ci_clear ? <span className="text-emerald-300" title="შემოწმებაში იგივე ნიშანი და CI 0-ს არ კვეთს">✓✓</span> : <span className="text-emerald-300/70" title="შემოწმებაში იგივე ნიშანი, მაგრამ CI 0-ს კვეთს">✓</span>) : <span className="text-red-300" title="შემოწმებაში ნიშანი შეიცვალა">✗</span>}</td>
+              <td className="px-2 py-1 text-slate-400">{r.tickers}</td>
+              <td className="px-2 py-1"><button onClick={() => onUse(r.terms)} className="text-[11px] px-2 py-0.5 rounded border border-sky-700 text-sky-200 hover:bg-sky-900/40 whitespace-nowrap">→ კონსოლში</button></td>
+            </tr>))}</tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
 // ─────────────────────────── 🔬 Superchart bar → console ───────────────────────────
 function BarPicker({ onAdd }) {
   const init = (() => { try { const v = JSON.parse(sessionStorage.getItem('analytics_bar') || 'null'); sessionStorage.removeItem('analytics_bar'); return v } catch (_) { return null } })()
   const [tk, setTk] = useState(init?.ticker || ''); const [d, setD] = useState(init?.d || '')
   const [r, setR] = useState(null); const [sel, setSel] = useState({}); const [busy, setBusy] = useState(false); const [open, setOpen] = useState(!!init)
-  const load = (t = tk, dd = d) => { if (!t || !dd) return; setBusy(true); setSel({}); api.analyticsBarAtoms(t, dd).then(setR).catch(e => setR({ error: String(e) })).finally(() => setBusy(false)) }
+  const load = (t = tk, dd = d) => { if (!t || !dd) return; setBusy(true); setSel({}); setMine(null); api.analyticsBarAtoms(t, dd).then(setR).catch(e => setR({ error: String(e) })).finally(() => setBusy(false)) }
   useEffect(() => { if (init) load(init.ticker, init.d) }, [])
   const groups = useMemo(() => {
     const g = {}; (r?.atoms || []).forEach(a => { (g[a.family] = g[a.family] || []).push(a) }); return Object.entries(g).sort((a, b) => a[0].localeCompare(b[0]))
   }, [r])
   const picked = Object.values(sel)
   const toggle = (k, term) => setSel(p => { const n = { ...p }; if (n[k]) delete n[k]; else n[k] = term; return n })
+  const [mine, setMine] = useState(null); const [mBusy, setMBusy] = useState(false); const [mode, setMode] = useState('20y')
+  const runMine = () => { setMBusy(true); setMine(null); api.analyticsBarMine(r.ticker, r.d, mode).then(setMine).catch(e => setMine({ error: String(e) })).finally(() => setMBusy(false)) }
+  const selectAll = () => { const n = {}; r.context.forEach(c => { n[c.atom] = { atom: c.atom, in: [c.value] } }); r.atoms.forEach(a => { n[a.atom] = { atom: a.atom } }); setSel(n) }
   return (
     <div className="rounded border border-sky-900/60 bg-sky-950/20 p-2 mb-3">
       <button onClick={() => setOpen(!open)} className="text-[12px] text-sky-200 font-semibold">{open ? '▾' : '▸'} 🔬 ბარიდან: აირჩიე მარკები კონკრეტული ბარიდან (Superchart-ში დააჭირე ბარს → „მარკები კონსოლში“)</button>
@@ -223,7 +263,18 @@ function BarPicker({ onAdd }) {
           <div className="flex gap-2 mt-2">
             <button disabled={!picked.length} onClick={() => onAdd(picked, false)} className="text-[12px] px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 disabled:opacity-40 text-white">➕ კომბინაციაში ({picked.length})</button>
             <button disabled={!picked.length} onClick={() => onAdd(picked, true)} className="text-[12px] px-2 py-1 rounded border border-sky-700 text-sky-200 hover:bg-sky-900/40 disabled:opacity-40">ჩანაცვლება და შეფასება</button>
+            <button onClick={selectAll} className="ml-auto text-[12px] px-2 py-1 rounded border border-slate-700 text-slate-300 hover:bg-slate-800" title="კონტექსტი + ყველა მარკი ამ ბარზე">☑ ყველას მონიშვნა</button>
+            <button disabled={!picked.length} onClick={() => setSel({})} className="text-[12px] px-2 py-1 rounded border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40">✖ მონიშვნის მოხსნა</button>
           </div>
+          <div className="flex flex-wrap gap-2 items-center mt-2 pt-2 border-t border-sky-900/40">
+            <button onClick={runMine} disabled={mBusy} className="text-[12px] px-2 py-1 rounded bg-amber-700 hover:bg-amber-600 disabled:opacity-50 text-white">{mBusy ? '⛏ ეძებს… (~15-30 წმ)' : '⛏ საუკეთესო კომბინაციის ძებნა'}</button>
+            <select value={mode} onChange={e => setMode(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5">
+              <option value="20y">20 წელი: არჩევა 2004-14 → შემოწმება 2015-დღემდე (მხოლოდ 20-წლიანი მარკები)</option>
+              <option value="2021">2021+: არჩევა 2021-07..2023 → შემოწმება 2024-დღემდე (ყველა მარკი)</option>
+            </select>
+            <span className="text-[11px] text-slate-500">ამ ბარის მარკები + კონტექსტი → ყველა 1-, 2- და 3-იანი კომბინაცია</span>
+          </div>
+          {mine && <MineResult m={mine} onUse={terms => onAdd(terms, true)} />}
         </>}
       </div>}
     </div>
@@ -387,9 +438,14 @@ function NodesGuide() {
 // ─────────────────────────── 🌦 belief cards (N5.1) ───────────────────────────
 function BeliefChart({ signal }) {
   const [h, setH] = useState(null)
+  const box = useRef(null); const [cw, setCw] = useState(900)
   useEffect(() => { setH(null); api.analyticsBelief(signal).then(setH).catch(() => {}) }, [signal])
+  useEffect(() => {  // full width: the SVG is drawn in real pixels of its container, not a scaled 900-wide viewBox
+    const el = box.current; if (!el) return
+    const ro = new ResizeObserver(([e]) => setCw(Math.round(e.contentRect.width))); ro.observe(el); return () => ro.disconnect()
+  }, [h])
   if (!h?.rows?.length) return <div className="text-[12px] text-slate-500 p-2">იტვირთება…</div>
-  const rows = h.rows; const W = 900, H = 200, P = 30
+  const rows = h.rows; const W = Math.max(600, cw), H = 220, P = 30
   const vals = rows.flatMap(r => [r.m + 1.96 * Math.sqrt(r.v), r.m - 1.96 * Math.sqrt(r.v), r.next6]).filter(v => v != null && isFinite(v))
   const lo = Math.max(Math.min(...vals, -0.5), -6), hi = Math.min(Math.max(...vals, 0.5), 6)
   const x = i => P + i * (W - 2 * P) / Math.max(1, rows.length - 1)
@@ -397,8 +453,8 @@ function BeliefChart({ signal }) {
   const band = rows.map((r, i) => `${x(i)},${y(r.m + 1.96 * Math.sqrt(r.v))}`).join(' ') + ' ' + rows.map((r, i) => `${x(i)},${y(r.m - 1.96 * Math.sqrt(r.v))}`).reverse().join(' ')
   const years = rows.map((r, i) => [r.as_of.slice(0, 4), i]).filter(([yy], i, a) => i === 0 || a[i - 1][0] !== yy)
   return (
-    <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px]" style={{ maxHeight: 220 }}>
+    <div ref={box} className="w-full overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block">
         <line x1={P} x2={W - P} y1={y(0)} y2={y(0)} stroke="#475569" strokeDasharray="4 3" />
         <polygon points={band} fill="#3987e5" opacity="0.18" />
         <polyline points={rows.map((r, i) => `${x(i)},${y(r.m)}`).join(' ')} fill="none" stroke="#3987e5" strokeWidth="2" />
@@ -991,7 +1047,7 @@ export default function AnalyticsConsole() {
       {tab === 'console' && <Console />}
       {tab === 'nodes' && <div className="px-4 pt-4"><NodesGuide /></div>}
       {tab === 'nodes' && <AnalyticsCanvas />}
-      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 max-w-7xl">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home onGo={setTab} /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : <Factors />}</div>}
+      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 w-full">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home onGo={setTab} /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : <Factors />}</div>}
     </div>
   )
 }

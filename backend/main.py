@@ -4797,6 +4797,25 @@ def api_analytics_bar_atoms(ticker: str, d: str):
         return {"error": str(e)[:300]}
 
 
+@app.get("/api/analytics/bar-mine")
+def api_analytics_bar_mine(ticker: str, d: str, mode: str = "20y"):
+    """⛏ Bar miner: every 1-/2-/3-mark combination of one bar's marks + context, ranked on a selection window and re-read on a
+    check window (analytics/bar_miner.py). Single-flight with the other heavy scans (~10-30 s, < 1 GB)."""
+    from heavy_jobs import HEAVY
+    if mode not in ("20y", "2021"):
+        return {"error": "mode = 20y | 2021"}
+    if not HEAVY.acquire(blocking=False):
+        return {"error": "სხვა მძიმე სკანი მიდის — სცადე ერთ წუთში"}
+    try:
+        from analytics.bar_miner import mine
+        return mine(ticker, d[:10], mode)
+    except Exception as e:
+        log.exception("bar miner failed")
+        return {"error": str(e)[:300]}
+    finally:
+        HEAVY.release()
+
+
 @app.get("/api/analytics/discovery")
 def api_analytics_discovery(batch: str = "", limit: int = 400):
     """⛏ Discovery engine (L4): batches, the N4.5 funnel and every candidate with the gate it failed (survivors first)."""
