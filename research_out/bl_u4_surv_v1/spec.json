@@ -1,0 +1,18 @@
+{
+  "name": "BL_U4_SURV_V1",
+  "sealed": "2026-11-06",
+  "protocol": "Protocol v2.1 holdout read of an audited candidate (candidate-audit PASS 2026-11-06); same-universe base; SPEC.md",
+  "question": "Does the BL→U4 ∧ ATR q5 code (found by the ⛏ range miner on the lake, 2004-26) hold on the 888 names that delisted / left the prod universe in 2022-26 — rows the lake, the miner and the audit never contained?",
+  "candidate": "sig_blue on any of the bars t-10..t-8 AND U/DN U4 on any of t-6..t-4 AND ATR%(t) > frozen cut q5 (0.04696, analytics_lake/frozen_atr_cuts.json); event on the close of t, entry next open",
+  "data": "/Volumes/QUANT_RESEARCH/source_data/surv_1d/studio_analytics_surv.duckdb (888 symbols, 2022-01-03..2026-10-28, universe 'surv'; sig_blue and u_sig as stored); any (ticker, date) also present in the lake bars is dropped (unseen rows only)",
+  "eligibility": "close >= 8 AND close x avg_vol_20d >= 3M AND atr_14 > 0 AND >= 200 prior bars of the series",
+  "outcomes": {
+    "h10": "close[t+10] / open[t+1] - 1 - 0.30 % (15 bp per side); series ending earlier: last close",
+    "B60": "Book trail_v2 (book2.trail_v2: -15 % stop, 12xATR% trail, 60 bars, 15 bp per side, last quote if the series ends)"
+  },
+  "base": "eligible surv rows with ATR q5 on the same windows, not in the arm; delta = mean(arm) - mean(base) on day sums",
+  "tests": {"H1_h10": "delta h10 > 0 (primary)", "H2_B60": "delta B60 > 0", "k": 2, "side": "+"},
+  "bar": "HOLDS = H1 delta >= +0.3 pp AND H2 delta > 0; FAILS = H1 delta <= 0; else INCONCLUSIVE. One-sided day-bootstrap p reported (5,000 draws); n is small by construction (888 names), so p is descriptive",
+  "descriptive": ["years 2022-26", "arm median vs base median", "events, days, tickers", "same code WITHOUT ATR q5"],
+  "seed": 20261124
+}
