@@ -1,0 +1,21 @@
+{
+  "name": "HLRS_HIST_V1",
+  "sealed": "2026-11-06",
+  "protocol": "Protocol v2.1 (Book21 stitched frame, trail_v2, A2 = excess vs date x price band x ATR-quintile opportunity set); SPEC.md",
+  "question": "After a ▽△ HL💪🏆 +10%+ (a higher low >= 10 % above an earlier 💪🏆 bottom, with RS vs SPY and vs the sector), is it better to wait ~2 weeks than to buy on the day? Tested on 2004-21, years the ▽△ row has never been computed on.",
+  "origin": "⛏ range miner (OKLO 2025-08-20 → 09-09, 2021+ mode): every top code held HL💪🏆 +10%+ on day 1 of 14. Console 2022-26 (in-sample): HL today Book60 -1.07, HL ~13 bars ago +0.87, with PHYS:E1 +1.63. The ▽△ row exists only from 2021-07, so features.py rebuilds it from the 1-minute archive.",
+  "data": "intraday_1m/A (2003-21) -> 1H / 15m regular-session bars -> signal_engine T/Z -> anatomy_build session shape; stitched daily frame -> location, 💪, verdict; hist DB SPY + sector ETFs -> 🏆; anat_hl HL rule (features.py, no outcomes)",
+  "features": {
+    "HL10": "HL💪🏆 with pct >= 10 (anat_hl.compute, unchanged; SPY when a name has no sector or its ETF has no price yet)",
+    "H1_arm": "HL10 on any of the bars t-14 .. t-12 of the same chain (engine term lag 12 window 2)",
+    "H2_arm": "HL10 on bar t"
+  },
+  "data_contract": "BEFORE the test: (a) ▽△ verdict vs the app's data/anatomy_signals.parquet on 2021-08-01..2021-12-31: matched sessions >= 50,000 AND share v equal >= 0.90 AND Jaccard of the bottom sets (v in rev, shake) >= 0.70; (b) HL💪🏆 vs the lake's T|▽△ marks on 2022-03-01..2022-08-31 for a seeded sample of 1,000 prod tickers rebuilt the same way from intraday_1m/B: Jaccard of all HL💪🏆 (both buckets) >= 0.60. FAIL -> STOPPED, no outcome computed. CONTRACT.json committed with the seal.",
+  "base": "Book21 ok & finite A2, same window, not in the arm",
+  "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "purge": "60-bar horizon inside the window", "HOLDOUT": "2022-26 not used (the origin was read there)"},
+  "tests": {"H1_HL10_LAG": "side + (wait ~2 weeks)", "H2_HL10_TODAY": "side - (buying on the day = veto)", "k": 2, "alpha": "0.05/2 one-sided"},
+  "first_test": "STOP H1 if its MINE delta < +0.25 pp; STOP H2 if its MINE delta > -0.25 pp",
+  "bar": "SUPPORTED = verdict_v2 on the pooled 2004-21 arm A2 at alpha 0.025 on the claimed side (|mean| >= 0.5, block bound beyond 0, >= 12/18 years, max year share <= 0.25, >= 200 days, >= 100 tickers) AND MINE and VERIFY deltas on the claimed side; WEAK = |mean| >= 0.3 and day bound beyond 0; else NULL",
+  "descriptive": ["lag profile 0..30 bars after HL10 (delta per window)", "HL <10 % bucket, LL💪🏆", "years, price bands, median, top-20 removed, 1/99 trim", "events per year"],
+  "seed": 20261124
+}

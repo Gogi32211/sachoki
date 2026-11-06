@@ -1,0 +1,23 @@
+[     0s] A series 8585
+[    68s] 500/8585
+[   130s] 1000/8585
+[   203s] 1500/8585
+[   284s] 2000/8585
+[   361s] 2500/8585
+[   443s] 3000/8585
+[   510s] 3500/8585
+[   583s] 4000/8585
+[   656s] 4500/8585
+[   730s] 5000/8585
+[   802s] 5500/8585
+[   872s] 6000/8585
+[   941s] 6500/8585
+[  1013s] 7000/8585
+[  1083s] 7500/8585
+[  1158s] 8000/8585
+[  1231s] 8500/8585
+[  1245s] A sessions 18066278 failed 1
+[  1308s] A anatomy rows 16713693 {'': 7617600, 'rev': 4691290, 'cont': 2797636, 'shake': 1607167} rs 0.405
+/Users/sachoki/Desktop/sachoki-desktop/research_out/hlrs_hist_v1/features.py:160: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  rr = am.rs.reindex(pd.MultiIndex.from_arrays([F.ticker, F.d])).fillna(False).to_numpy(bool)
+[  1334s] A HL rows 893673 HL +10%+ 37381 LL 362357 by year +10 {'2004': 1367, '2005': 1812, '2006': 1645, '2007': 1872, '2008': 3979, '2009': 2411, '2010': 1990, '2011': 2146, '2012': 1325, '2013': 1914, '2014': 1627, '2015': 2194, '2016': 1693, '2017': 1658, '2018': 2016, '2019': 1405, '2020': 2413, '2021': 3914}

@@ -1,0 +1,28 @@
+{
+ "a_verdict": {
+  "matched": 230065,
+  "share_equal": 0.9979,
+  "bottom_jaccard": 0.9966,
+  "ours": {
+   "": 98572,
+   "rev": 68165,
+   "cont": 37486,
+   "shake": 25842
+  },
+  "app": {
+   "": 98606,
+   "rev": 68249,
+   "cont": 37457,
+   "shake": 25753
+  }
+ },
+ "b_hl": {
+  "tickers": 684,
+  "ours": 2322,
+  "app": 1753,
+  "both": 1551,
+  "jaccard": 0.6145
+ },
+ "pass": true,
+ "verdict": "PASS"
+}
