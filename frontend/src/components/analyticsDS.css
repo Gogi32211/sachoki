@@ -1,34 +1,36 @@
-/* 🎨 Analytics design system (user 2026-11-06: "looks like the 90s — sizes and spacing are strange"; glaucoma-friendly).
+/* 🎨 Analytics design system — on the app's md- tokens (user 2026-11-06: 'why does it differ from the Superchart?')
+    (user 2026-11-06: "looks like the 90s — sizes and spacing are strange"; glaucoma-friendly).
    One scale for type (13 caption · 15 body · 16 emphasis · 17 h3 · 20 h2 · 24 metric), one for space (4·6·8·12·16·24),
    one hairline, calm surfaces, contrast ≥ 7:1 for body text, no pure white. Scoped to .ads on the Analytics root;
    --k = text scale (A 1 · A+ 1.12 · A++ 1.25). The old look comes back with "კლასიკური" (the class is simply not set).
    Two-class selectors win over the single Tailwind utility they restyle. */
 .ads {
   --k: 1;
-  --s0: #0b1120; --s1: #111a2c; --s2: #18233a; --s3: #1f2c47;
-  --line: rgba(148, 163, 184, 0.16); --line2: rgba(148, 163, 184, 0.30);
-  --t1: #e8edf3; --t2: #c3ccd8; --t3: #98a5b6; --acc: #5aa9f5;
-  font-size: calc(15px * var(--k)); line-height: 1.55; color: var(--t1);
+  /* the app's own Material tokens (index.css) — Analytics looks like the Superchart; only the muted text is lifted a step */
+  --s0: var(--md-surface); --s1: var(--md-surface-container); --s2: var(--md-surface-container-high); --s3: var(--md-surface-container-highest);
+  --line: var(--md-outline-variant); --line2: var(--md-outline);
+  --t1: var(--md-on-surface); --t2: #b9b9cb; --t3: #9d9db2; --acc: var(--md-primary);
+  font-size: calc(14px * var(--k)); line-height: 1.5; color: var(--t1);
   background: var(--s0); min-height: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
 /* ── type scale ── */
-.ads .text-\[9px\], .ads .text-\[10px\], .ads .text-\[11px\] { font-size: calc(13px * var(--k)); line-height: 1.45; }
-.ads .text-\[12px\], .ads .text-\[13px\], .ads .text-xs, .ads .text-sm { font-size: calc(15px * var(--k)); }
-.ads .text-\[14px\], .ads .text-\[15px\], .ads .text-base { font-size: calc(16px * var(--k)); }
-.ads .text-lg { font-size: calc(20px * var(--k)); }
+.ads .text-\[9px\], .ads .text-\[10px\], .ads .text-\[11px\] { font-size: calc(12px * var(--k)); line-height: 1.45; }
+.ads .text-\[12px\], .ads .text-\[13px\], .ads .text-xs, .ads .text-sm { font-size: calc(14px * var(--k)); }
+.ads .text-\[14px\], .ads .text-\[15px\], .ads .text-base { font-size: calc(15px * var(--k)); }
+.ads .text-lg { font-size: calc(18px * var(--k)); }
 .ads .text-xl { font-size: calc(22px * var(--k)); }
-.ads h2 { font-size: calc(20px * var(--k)); font-weight: 600; letter-spacing: -0.01em; }
-.ads h3 { font-size: calc(17px * var(--k)); font-weight: 600; }
+.ads h2 { font-size: calc(17px * var(--k)); font-weight: 600; }
+.ads h3 { font-size: calc(15px * var(--k)); font-weight: 600; }
 .ads .font-semibold, .ads b, .ads strong { font-weight: 600; }
 .ads .uppercase { text-transform: none; letter-spacing: 0; }
 .ads .font-mono { font-variant-numeric: tabular-nums; }
-.ads input, .ads select, .ads textarea { font-size: calc(15px * var(--k)); }
+.ads input, .ads select, .ads textarea { font-size: calc(13px * var(--k)); }
 
 /* ── colour: three text levels, no pure white ── */
 .ads .text-white, .ads .text-slate-100, .ads .text-slate-200 { color: var(--t1); }
-.ads .text-slate-300 { color: #d6dde6; }
+.ads .text-slate-300 { color: #d4d4de; }
 .ads .text-slate-400 { color: var(--t2); }
 .ads .text-slate-500, .ads .text-slate-600 { color: var(--t3); }
 .ads .text-red-300\/80, .ads .text-red-300 { color: #fca5a5; }
@@ -72,10 +74,10 @@
 /* ── controls ── */
 .ads button { border-radius: 8px; line-height: 1.3; transition: background-color .12s, border-color .12s, color .12s; }
 .ads input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .ads select {
-  height: calc(34px * var(--k)); padding: 0 10px; border-radius: 8px; background-color: var(--s1);
-  border: 1px solid var(--line2); color: var(--t1);
+  height: calc(32px * var(--k)); padding: 0 10px; border-radius: 8px; background-color: var(--md-surface);
+  border: 1px solid var(--line); color: var(--t1);
 }
-.ads input:not([type="checkbox"]):not([type="radio"]):hover, .ads select:hover { border-color: rgba(148, 163, 184, 0.5); }
+.ads input:not([type="checkbox"]):not([type="radio"]):hover, .ads select:hover { border-color: var(--md-outline); }
 .ads input[type="checkbox"], .ads input[type="radio"] { width: 1.05em; height: 1.05em; accent-color: var(--acc); }
 .ads button:disabled { opacity: 0.55; }
 .ads :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
@@ -84,11 +86,11 @@
 /* ── tables: roomy rows, hairlines only between rows, tracking highlight ── */
 .ads table { border-collapse: collapse; }
 .ads thead, .ads thead.bg-slate-900 { background: transparent; }
-.ads th { font-size: calc(13px * var(--k)); font-weight: 500; color: var(--t3); padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line2); }
+.ads th { font-size: calc(12px * var(--k)); font-weight: 500; color: var(--t3); padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line2); }
 .ads td { padding: 10px 12px; vertical-align: middle; }
 .ads tbody tr { border-top: 1px solid var(--line); }
 .ads tbody tr:nth-child(even) { background-color: rgba(148, 163, 184, 0.035); }
-.ads tbody tr:hover { background-color: rgba(90, 169, 245, 0.10); }
+.ads tbody tr:hover { background-color: rgba(130, 170, 255, 0.09); }
 
 /* ── hand-drawn SVG charts ── */
 .ads svg text[font-size="10"], .ads svg text[font-size="11"] { font-size: 12.5px; }
@@ -104,20 +106,27 @@
 .ads .mine-table td:nth-child(2) { min-width: 18rem; }
 
 /* ── new components ── */
-.ads .ads-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--s0); }
-.ads .ads-tab { padding: 7px 14px; border-radius: 8px; color: var(--t2); font-size: calc(15px * var(--k)); white-space: nowrap; }
+.ads .ads-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--s0); }
+.ads .ads-tab { padding: 6px 12px; border-radius: 8px; color: var(--t2); font-size: calc(14px * var(--k)); white-space: nowrap; }
 .ads .ads-tab:hover { background: var(--s2); color: var(--t1); }
-.ads .ads-tab[aria-selected="true"] { background: rgba(90, 169, 245, 0.16); color: #cfe6fd; }
-.ads .ads-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 240px; padding: 6px; border-radius: 12px; background: var(--s2); border: 1px solid var(--line2); box-shadow: 0 12px 32px rgba(0, 0, 0, .45); z-index: 30; }
+.ads .ads-tab[aria-selected="true"] { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.ads .ads-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 240px; padding: 6px; border-radius: 12px; background: var(--s2); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, .45); z-index: 30; }
 .ads .ads-menu button { display: flex; width: 100%; text-align: left; padding: 8px 12px; color: var(--t1); }
 .ads .ads-menu button:hover, .ads .ads-menu button[aria-selected="true"] { background: var(--s3); }
-.ads .ads-seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; }
-.ads .ads-seg button { border-radius: 0; padding: 4px 10px; color: var(--t2); font-size: calc(13px * var(--k)); }
-.ads .ads-seg button + button { border-left: 1px solid var(--line2); }
-.ads .ads-seg button[aria-pressed="true"] { background: rgba(90, 169, 245, 0.18); color: #cfe6fd; }
+.ads .ads-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--md-surface); }
+.ads .ads-seg button { border-radius: 0; padding: 4px 10px; color: var(--t2); font-size: calc(12px * var(--k)); }
+.ads .ads-seg button + button { border-left: 1px solid var(--line); }
+.ads .ads-seg button[aria-pressed="true"] { background: var(--md-primary-container); color: var(--md-on-primary-container); }
 .ads .ads-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .ads .ads-metric { background: var(--s1); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
-.ads .ads-metric .l { font-size: calc(13px * var(--k)); color: var(--t3); }
-.ads .ads-metric .v { font-size: calc(24px * var(--k)); font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.ads .ads-metric .s { font-size: calc(13px * var(--k)); color: var(--t3); }
+.ads .ads-metric .l { font-size: calc(12px * var(--k)); color: var(--t3); }
+.ads .ads-metric .v { font-size: calc(22px * var(--k)); font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.ads .ads-metric .s { font-size: calc(12px * var(--k)); color: var(--t3); }
 .ads .ads-card { background: var(--s1); border: 1px solid var(--line); border-radius: 12px; }
+
+/* the Superchart's card: surface-container + outline-variant + 12px radius — every Analytics panel uses it */
+.ads .bg-amber-950\/20, .ads .bg-amber-950\/30, .ads .bg-sky-950\/20, .ads .bg-sky-950\/30, .ads .bg-cyan-950\/20,
+.ads .bg-emerald-950\/20, .ads .bg-slate-900\/60.rounded-lg { background-color: var(--s1); }
+.ads .rounded-lg.border, .ads .rounded.border.p-2, .ads .rounded.border.p-3 { border-radius: 12px; }
+.ads .bg-sky-700, .ads .bg-sky-600, .ads .bg-amber-700 { background-color: var(--md-primary-container); color: var(--md-on-primary-container); }
+.ads .hover\:bg-sky-600:hover, .ads .hover\:bg-amber-600:hover { background-color: #22467f; }
