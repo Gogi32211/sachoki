@@ -194,6 +194,7 @@ export const api = {
   analyticsRangeAtoms: (ticker, d0, d1) => get(`/api/analytics/range-atoms?ticker=${encodeURIComponent(ticker)}&d0=${d0}&d1=${d1}`),
   analyticsMineStart: (ticker, d, mode, d0 = null, horizon = 'book60', tol = 1) => post('/api/analytics/bar-mine/start', { ticker, d, mode, d0, horizon, tol }),
   analyticsSituationStart: (situation, terms, mode) => post('/api/analytics/situation-search/start', { situation, terms, mode }),
+  analyticsWordStart: (words, terms, mode) => post('/api/analytics/word-search/start', { words, terms, mode }),
   analyticsJob: (id, tail = 60) => get(`/api/analytics/jobs/${id}?tail=${tail}`),
   analyticsJobCancel: (id) => post(`/api/analytics/jobs/${id}/cancel`),
   analyticsMotion: () => get('/api/analytics/motion'),

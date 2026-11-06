@@ -231,7 +231,7 @@ function SituationCard({ req, onClose }) {
   const [job, setJob] = useState(null); const [res, setRes] = useState(null)
   useEffect(() => {
     let alive = true, t = null
-    api.analyticsSituationStart(req.sit.id, req.terms, req.mode).then(v => {
+    ;(req.words ? api.analyticsWordStart(req.words.map(w => ({ id: w.id, lag: w.lag || 0 })), req.terms, req.mode) : api.analyticsSituationStart(req.sit.id, req.terms, req.mode)).then(v => {
       if (!v.job) { setRes({ error: v.error }); return }
       const tick = async () => {
         try { const j = await api.analyticsJob(v.job, 5); if (!alive) return; setJob(j); if (j.state !== 'running') { setRes(j.result || { error: j.state }); return } } catch (_) {}
@@ -241,18 +241,19 @@ function SituationCard({ req, onClose }) {
     }).catch(e => setRes({ error: String(e) }))
     return () => { alive = false; clearTimeout(t) }
   }, [req])
-  const G = [['situation', `${req.sit.emoji} ${req.sit.word} — სიტუაცია მარტო (ნებისმიერი სიგნალით)`], ['code', 'კომბინაცია მარტო'],
-             ['code_in_situation', `კომბინაცია ${req.sit.emoji} სიტუაციის შიგნით`], ['code_outside', 'კომბინაცია სიტუაციის გარეთ']]
+  const title = req.words ? req.words.map(w => `${w.emoji} ${w.ka}${w.lag ? ` @~${w.lag}დ` : ''}`).join(' ∧ ') : `${req.sit.emoji} ${req.sit.word}`
+  const G = [['situation', `${title} — სიტუაცია მარტო (ნებისმიერი სიგნალით)`], ['code', 'კომბინაცია მარტო'],
+             ['code_in_situation', 'კომბინაცია ამ სიტუაციის შიგნით'], ['code_outside', 'კომბინაცია სიტუაციის გარეთ']]
   const c = x => x ? <span className={`font-mono ${tone(x.day_mean)}`} title={`[${fmt(x.ci[0])}, ${fmt(x.ci[1])}] · ${x.days} დ. · win ${x.win}%`}>{fmt(x.day_mean)}</span> : <span className="text-slate-600">—</span>
   return (
     <div className="mt-2 rounded border border-cyan-800/60 bg-cyan-950/20 p-2 text-[12px]">
-      <div className="flex items-center gap-2"><b>🔎 ძებნა სიტყვით: {req.sit.emoji} {req.sit.word}</b>
+      <div className="flex items-center gap-2"><b>🔎 ძებნა სიტყვებით: {title}</b>
         <span className="text-slate-400">{res?.situation?.mechanism}</span>
         <button onClick={onClose} className="ml-auto text-slate-400 hover:text-slate-200">✖</button></div>
       {!res && <div className="text-slate-400 mt-1">{job ? `${job.pct}% · ${job.log?.[job.log.length - 1] || ''}` : 'იწყება…'}</div>}
       {res?.error && <div className="text-amber-300 mt-1">{res.error}</div>}
       {res && !res.error && <>
-        <div className="text-[11px] text-slate-400 mt-1">ლექსიკონი {res.dict_version} ({res.dict_hash}) · სიტუაცია = ბარი, რომლის საკუთარი ანაბეჭდი პირობებს აკმაყოფილებს ({(res.situation_share_of_universe * 100).toFixed(2)}% ყველა ბარისა){res.share_code_in_situation != null ? ` · კომბინაციის შემთხვევების ${(res.share_code_in_situation * 100).toFixed(0)}% ამ სიტუაციაშია` : ''} · შემოწმება {res.windows.check.join('..')} (არჩევა ფრჩხილებში — მაუსით)</div>
+        <div className="text-[11px] text-slate-400 mt-1">ლექსიკონი {res.dict_version || res.version}{res.dict_hash ? ` (${res.dict_hash})` : ''} · სიტუაცია = ბარი, სადაც ყველა ეს სიტყვა ჭეშმარიტია (დაკვირვებადი სტრუქტურა, t-მდე ცნობილი) ({(res.situation_share_of_universe * 100).toFixed(2)}% ყველა ბარისა){res.share_code_in_situation != null ? ` · კომბინაციის შემთხვევების ${(res.share_code_in_situation * 100).toFixed(0)}% ამ სიტუაციაშია` : ''} · შემოწმება {res.windows.check.join('..')} (არჩევა ფრჩხილებში — მაუსით)</div>
         <table className="mt-1 text-[12px]"><thead className="text-slate-500"><tr><th className="text-left pr-3 font-medium">ჯგუფი</th>{['5 დღე', '10 დღე', '20 დღე', 'Book60', 'დღე'].map(h => <th key={h} className="px-2 font-medium">{h}</th>)}</tr></thead>
           <tbody>{G.filter(([g]) => res.groups[g]).map(([g, l]) => <tr key={g} className="border-t border-slate-800">
             <td className="pr-3 py-0.5 text-slate-300">{l}</td>
@@ -262,6 +263,22 @@ function SituationCard({ req, onClose }) {
       </>}
     </div>
   )
+}
+
+// 🗣 observable words of a mined code (words v1): headline + over-represented words with their lag; pick → 🔎 search
+function WordsCell({ d, onSearch }) {
+  const [pick, setPick] = useState(null)
+  if (!d.words.length) return <span className="text-slate-500 text-[11px]" title="დაკვირვებადი სიტყვა ჩვეულებრივზე ხშირად არ ჩანს — ინახება კლასტერიზაციისთვის">❓ უცნობი</span>
+  const sel = pick || d.words.slice(0, 2).map(w => w.id + '@' + w.lag)
+  const isHead = w => d.headline && w.id === d.headline.id && w.lag === d.headline.lag
+  const tog = k => setPick(sel.includes(k) ? sel.filter(x => x !== k) : [...sel, k])
+  return <div className="flex flex-wrap gap-1 items-center max-w-[340px]">
+    {d.words.map(w => { const k = w.id + '@' + w.lag; const on = sel.includes(k)
+      return <button key={k} onClick={() => tog(k)} title={`${w.ka} (${w.en})${w.lag ? ` · ~${w.lag} დღით ადრე` : ' · ბოლო დღეს'} · ამ კოდში ${Math.round(w.rate * 100)}% vs ბაზარზე ${(w.base * 100).toFixed(1)}% (×${w.lift}) · დააჭირე — ძებნაში ჩართვა/ამოღება`}
+        className={`text-[11px] px-1 rounded border ${on ? 'border-cyan-600 bg-cyan-950/50 text-cyan-100' : 'border-slate-700 text-slate-300'} ${isHead(w) ? 'font-semibold' : ''}`}>
+        {w.emoji} {isHead(w) ? w.ka : ''}{w.lag ? <span className="text-[9px] text-slate-400"> ~{w.lag}დ</span> : null}</button> })}
+    <button disabled={!sel.length} onClick={() => onSearch(d.words.filter(w => sel.includes(w.id + '@' + w.lag)))} className="text-[11px] px-1.5 rounded border border-cyan-800 text-cyan-200 hover:bg-cyan-900/40 disabled:opacity-40" title="🔎 ისტორიაში ყველა დღე, სადაც მონიშნული სიტყვები ერთად იყო (ნებისმიერი სიგნალით)">🔎</button>
+  </div>
 }
 
 function MineResult({ m, onUse }) {
@@ -281,7 +298,7 @@ function MineResult({ m, onUse }) {
         {m.mode === '2021' && <> ⚠️ 2021+ რეჟიმში ორივე ფანჯარა იმ პერიოდშია, რომელზეც აპის მარკების უმეტესობა შეიქმნა, ამიტომ შემოწმებაც ნაწილობრივ in-sample-ია.</>}
         {' '}ეს აღწერაა, არა ვერდიქტი: საბოლოო პასუხს დალუქული ტესტი იძლევა.
       </div>
-      {m.situations && <div className="flex flex-wrap gap-2 items-center mb-1 text-[11px]"><span className="text-slate-400">სიტუაციები (ტოპ კოდების ანაბეჭდით, ლექსიკონი {m.dict_version}):</span>
+      {m.situations && <div className="flex flex-wrap gap-2 items-center mb-1 text-[11px]"><span className="text-slate-400">მთავარი სიტყვა ტოპ კოდებში (ლექსიკონი {m.dict_version}):</span>
         {Object.entries(m.situations).sort((a, b) => b[1] - a[1]).map(([w, n]) => <span key={w} className="px-1.5 rounded border border-slate-700 text-slate-200">{w} · {n}</span>)}</div>}
       {sitReq && <SituationCard req={sitReq} onClose={() => setSitReq(null)} />}
       <div className="flex gap-2 items-center mb-1">
@@ -290,11 +307,11 @@ function MineResult({ m, onUse }) {
       </div>
       <div className="overflow-auto rounded border border-slate-800">
         <table className="w-full text-[12px]">
-          <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'სიტყვა', 'არჩევა', 'შემოწმება', 'ნიშანი', 'შემოწმება: 5 · 10 · 20 დ · B60', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'სიტყვები', 'არჩევა', 'შემოწმება', 'ნიშანი', 'შემოწმება: 5 · 10 · 20 დ · B60', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => (
             <tr key={i} className="border-t border-slate-800 hover:bg-slate-800/40">
               <td className="px-2 py-1">{r.terms.map((t, j) => j).sort((x, y) => dayOf(r.where?.[x]) - dayOf(r.where?.[y])).map(j => { const t = r.terms[j]; return <TermChip key={j} t={t} label={r.labels[j]} alias={r.aliases?.[j]} atomLabel={atomLabel} where={!!m.d0} w={r.where?.[j]} /> })}</td>
-              <td className="px-2 py-1 whitespace-nowrap">{r.situation ? (() => { const S = r.situation; const known = S.status !== 'unknown' && sitOf(S); return <button disabled={!known}
+              <td className="px-2 py-1">{r.words ? <WordsCell d={r.words} onSearch={ws => setSitReq({ words: ws, terms: r.terms, mode: m.mode })} /> : r.situation ? (() => { const S = r.situation; const known = S.status !== 'unknown' && sitOf(S); return <button disabled={!known}
                   onClick={() => setSitReq({ sit: sitOf(S), terms: r.terms, mode: m.mode })}
                   title={`${S.status === 'exact' ? 'ზუსტი' : S.status === 'approx' ? 'მიახლოებით' : 'უცნობი — ინახება კლასტერიზაციისთვის'} · ${S.met}/${S.total} პირობა${S.near ? ` · უახლოესი: ${S.near}` : ''}${known ? ' · დააჭირე — 🔎 ძებნა ამ სიტყვით' : ''}`}
                   className={`px-1.5 py-0.5 rounded border text-[11px] ${known ? 'border-cyan-800 text-cyan-100 hover:bg-cyan-900/40' : 'border-slate-700 text-slate-400'}`}>{S.status === 'approx' ? '≈ ' : ''}{S.emoji} {S.word}</button> })() : '—'}</td>

@@ -4851,6 +4851,24 @@ def api_analytics_situation_search_start(body: dict = Body(...)):
                               lambda log, stop: search(sid, terms, mode, log=log, stop=stop))}
 
 
+@app.post("/api/analytics/word-search/start")
+def api_analytics_word_search_start(body: dict = Body(...)):
+    """🔎 search by observable words v1 (analytics/words.search) as a background job."""
+    from analytics import jobs
+    from analytics.words import search, BYID
+    ws, terms, mode = body.get("words") or [], body.get("terms") or None, body.get("mode", "20y")
+    ws = [w if isinstance(w, dict) else {"id": w, "lag": 0} for w in ws]
+    if not ws or any(w.get("id") not in BYID for w in ws) or mode not in ("20y", "2021"):
+        return {"error": "words = [{id, lag}], [terms], mode = 20y | 2021"}
+    return {"job": jobs.start("word-search", {"words": ws, "mode": mode}, lambda log, stop: search(ws, terms, mode, log=log, stop=stop))}
+
+
+@app.get("/api/analytics/words")
+def api_analytics_words():
+    from analytics.words import WORDS, VERSION
+    return {"version": VERSION, "words": [{"id": w[0], "ka": w[1], "en": w[2], "emoji": w[3], "kind": w[4]} for w in WORDS]}
+
+
 @app.get("/api/analytics/situations")
 def api_analytics_situations():
     from analytics.situations import dictionary

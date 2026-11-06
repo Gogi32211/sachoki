@@ -231,18 +231,18 @@ def mine(ticker, d, mode="20y", as_of=None, top=15, log=None, stop=None, d0=None
     best = sorted([r for r in rows_out if r["select"]["day_mean"] > 0], key=lambda r: -r["select"]["day_mean"])[:top]
     worst = sorted([r for r in rows_out if r["select"]["day_mean"] < 0], key=lambda r: r["select"]["day_mean"])[:top]
     say(99, "ყველა ჰორიზონტი ლიდერებზე · სიტუაციის სიტყვა")
-    from . import situations as SIT
-    Dn = SIT._dense(st); dic = SIT.dictionary(); words = {}
+    from . import words as WD, situations as SIT
+    words = {}
     for r_ in best + worst:
         r_["horizons"] = other(r_["_key"])
         msk = np.ones(len(E), bool)
         for k in r_["_key"]:
             msk &= col(k)
-        lab = SIT.label(SIT.profile(st, E[msk], Dn), dic); r_["situation"] = lab
-        words[lab["word"]] = words.get(lab["word"], 0) + 1
-        if lab["status"] == "unknown":
+        dsc = WD.describe(E[msk]); r_["words"] = dsc
+        h_ = dsc["headline"]; nm_ = (h_["emoji"] + " " + h_["ka"]) if h_ else "❓ უცნობი"; words[nm_] = words.get(nm_, 0) + 1
+        if not h_:
             SIT.remember_unknown({"at": time.strftime("%FT%T"), "ticker": info["ticker"], "d": info.get("d1", info.get("d")), "mode": mode,
-                                  "terms": [term(k) for k in r_["_key"]], "profile": SIT.profile(st, E[msk], Dn), "dict": dic["version"]})
+                                  "terms": [term(k) for k in r_["_key"]], "profile": SIT.profile(st, E[msk]), "words": WD.VERSION})
     for r_ in rows_out:
         r_.pop("_key", None)
     # what actually followed THIS bar (excess per horizon, when already matured)
@@ -260,7 +260,7 @@ def mine(ticker, d, mode="20y", as_of=None, top=15, log=None, stop=None, d0=None
     rep = lambda xs: f'{sum(1 for r in xs if r["holds"])}/{sum(1 for r in xs if r["holds"] is not None)}'
     base = {nm: _day_cell(a[win == w].astype(np.float64), day[win == w]) for w, nm in ((0, "select"), (1, "check"))}
     return {"ticker": info["ticker"], "d": info.get("d1", info.get("d")), "d0": info.get("d0") if rng else None, "bars": nb,
-            "horizon": horizon, "actual": actual, "mode": mode, "tol": tol if rng else None, "situations": words, "dict_version": dic["version"],
+            "horizon": horizon, "actual": actual, "mode": mode, "tol": tol if rng else None, "situations": words, "dict_version": WD.VERSION,
             "windows": {"select": [s_lo, s_hi], "check": [c_lo, as_of]}, "candidates": K, "tested": int(n_tested), "twins_merged": info.get("twins_merged", 0),
             "universe": base, "best": best, "worst": worst, "replicate": {"best": rep(best), "worst": rep(worst)},
             "secs": round(time.time() - t0, 1), "timing": tm,
