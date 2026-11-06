@@ -1,0 +1,56 @@
+{
+ "seal": "55230edf4b75b048",
+ "rows": 617101,
+ "tickers": 888,
+ "rows_in_lake_dropped": 617101,
+ "eligible": 0,
+ "H1_h10": {
+  "delta": NaN,
+  "p_day": 1.0,
+  "n": 0,
+  "days": 0,
+  "tickers": 0,
+  "arm_mean": NaN,
+  "base_mean": NaN,
+  "arm_median": NaN,
+  "base_median": NaN,
+  "years": {}
+ },
+ "H2_B60": {
+  "delta": NaN,
+  "p_day": 1.0,
+  "n": 0,
+  "days": 0,
+  "tickers": 0,
+  "arm_mean": NaN,
+  "base_mean": NaN,
+  "arm_median": NaN,
+  "base_median": NaN,
+  "years": {}
+ },
+ "desc_no_atr_h10": {
+  "delta": NaN,
+  "p_day": 1.0,
+  "n": 0,
+  "days": 0,
+  "tickers": 0,
+  "arm_mean": NaN,
+  "base_mean": NaN,
+  "arm_median": NaN,
+  "base_median": NaN,
+  "years": {}
+ },
+ "desc_no_atr_B60": {
+  "delta": NaN,
+  "p_day": 1.0,
+  "n": 0,
+  "days": 0,
+  "tickers": 0,
+  "arm_mean": NaN,
+  "base_mean": NaN,
+  "arm_median": NaN,
+  "base_median": NaN,
+  "years": {}
+ },
+ "verdict": "INCONCLUSIVE"
+}
