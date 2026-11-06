@@ -1,0 +1,16 @@
+{
+ "window": [
+  "2021-08-01",
+  "2021-12-31"
+ ],
+ "matched": 209399,
+ "tickers": 1967,
+ "share_abs_le_3": 0.999,
+ "median_abs_diff": 0.0,
+ "p90_abs_diff": 0.3,
+ "trigger_ours": 43191,
+ "trigger_app": 43239,
+ "trigger_jaccard": 0.9833,
+ "pass": true,
+ "verdict": "PASS"
+}

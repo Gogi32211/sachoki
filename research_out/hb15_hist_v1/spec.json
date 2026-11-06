@@ -1,0 +1,38 @@
+{
+  "name": "HB15_HIST_V1",
+  "sealed": "2026-11-06",
+  "protocol": "Protocol v2.1 (Book21 stitched frame, trail_v2, A2 = excess vs date x price band x ATR-quintile opportunity set); SPEC.md",
+  "question": "Does the 🧗 High-Base 15m-Dip setup (designed 2026-07 on 2021-26 with ~5,504 variants, DSR 0.000) beat the matched opportunity set on 2004-21, years it has never seen — and in the most volatile names (ATR q5) in particular?",
+  "origin": "HB15 was mined on 2021-26 with no out-of-sample window (project_mined_setup_rule). 2021-26 console read 2026-11-06 (descriptive, in-sample): HB15 +1.05 pp day-mean, HB15 ∧ ATR q5 +4.36 (6/6 years), HB15 ∧ ATR q1-4 +0.71. H2 is pre-registered from that observation. The 1-minute archive (intraday_1m/A, 2003-21) makes the first true OOS test possible.",
+  "data": "intraday_1m/A (Massive 1-minute, split-adjusted, 8,609 series 2003-21) -> 15m regular-session closes -> Wilder RSI14 -> day MIN; daily context on bars_hist_2026_stitched.parquet; features.py (no outcomes)",
+  "features": {
+    "HB15": "close > EMA200 (span 200, per chain, >= 200 prior bars) AND rsi_14 in [40, 60] AND close >= 0.85 x max(high of the 20 prior bars) AND close > open AND day-min 15m RSI14 <= 28 — the definition of edge_replay.E_highbase15, thresholds unchanged",
+    "ATR_q5": "Book21 aq(ix) == 4 (top quintile of ATR% by the frame's fixed control quantiles — the same cell variable A2 is matched on)"
+  },
+  "data_contract": "BEFORE the test, on the 2021-08-01..2021-12-31 overlap with the app's own cache (data/m15_dayrsi.duckdb, studio_15m): matched (sym, day) pairs >= 50,000 AND share |our day-min RSI - app day-min RSI| <= 3 >= 0.90 AND Jaccard of the (<= 28) trigger sets >= 0.70. FAIL -> study STOPPED, no outcome computed. Result written to CONTRACT.json and committed with the seal.",
+  "base": {
+    "H1": "Book21 ok & finite A2, same window, not HB15",
+    "H2": "Book21 ok & finite A2 & ATR q5, same window, not HB15"
+  },
+  "windows": {
+    "MINE": ["2004-01-02", "2012-12-31"],
+    "VERIFY": ["2013-01-02", "2021-12-31"],
+    "purge": "event's 60-bar horizon must end inside its window (bk.in_window); Book21 last = 2021-09-30",
+    "HOLDOUT": "2022-26 not used (HB15 was designed on it)"
+  },
+  "tests": {
+    "H1_HB15": "HB15 vs base H1, side +",
+    "H2_HB15_ATRQ5": "HB15 & ATR q5 vs base H2, side +",
+    "k": 2,
+    "alpha": "0.05/2 one-sided"
+  },
+  "first_test": "STOP a hypothesis if its MINE delta (mean A2 arm - mean A2 base) < +0.25 pp",
+  "bar": "SUPPORTED = verdict_v2 on the pooled 2004-21 arm A2 at alpha 0.025: mean >= +0.5 pp AND block bound (mean block 20 d) > 0 AND >= 12/18 years positive AND max year share <= 0.25 AND >= 200 days AND >= 100 tickers, PLUS MINE delta > 0 AND VERIFY delta > 0; WEAK = mean >= +0.3 and day-cluster bound > 0; else NULL",
+  "descriptive": [
+    "delta vs base per window, years table, price bands, mean vs median, delta without the top-20 tickers, 1/99-trimmed delta",
+    "C1 control: HB15 vs the same daily context WITHOUT the 15m trigger (does the 15m dip add anything over the high-base context?)",
+    "HB15 & ATR q1-4",
+    "events per year and m15 coverage of the context rows"
+  ],
+  "seed": 20261124
+}
