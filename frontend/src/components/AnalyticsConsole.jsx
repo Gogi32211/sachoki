@@ -4,6 +4,7 @@ import MotionLab from './MotionLab'
 import { TabGuide, AnalyticsMap, TAB_HELP } from './AnalyticsGuide'
 import { T } from './analyticsGlossary'
 import { api } from '../api'
+import { getMineJob, setMineJob } from '../lib/mineJob'
 
 // 🔬 Analytics Center — 🧪 console (phase 2, docs/analytics_brain_architecture.html N2.3).
 // Build ANY combination of Superchart marks, Edge fires, path features and context; one standard report per call.
@@ -185,6 +186,27 @@ function Report({ r }) {
   )
 }
 
+// ─────────────────────────── ⛏ bar miner progress + log ───────────────────────────
+function MineProgress({ job, onStop, onClose }) {
+  const box = useRef(null); const p = job.params || {}; const run = job.state === 'running'
+  useEffect(() => { if (box.current) box.current.scrollTop = box.current.scrollHeight }, [job.log?.length])
+  const st = run ? ['text-amber-300', `${job.pct}%`] : job.state === 'done' ? ['text-emerald-300', '✓ დასრულდა'] : job.state === 'cancelled' ? ['text-slate-300', '⏹ შეჩერდა'] : ['text-red-300', '✗ შეცდომა']
+  return (
+    <div className="mt-2 rounded border border-amber-800/60 bg-slate-950/60 p-2 text-[12px]">
+      <div className="flex items-center gap-2">
+        <b>⛏ {p.ticker} {p.d}</b><span className="text-slate-400">{p.mode === '2021' ? '2021+' : '20 წელი'}</span>
+        <span className={`font-mono ${st[0]}`}>{st[1]}</span><span className="text-slate-500">· {Math.round(job.elapsed || 0)} წმ</span>
+        {run && <span className="text-[11px] text-slate-500">· სხვა გვერდზე გადასვლა ძებნას არ აჩერებს</span>}
+        <span className="ml-auto" />
+        {run ? <button onClick={onStop} className="px-2 py-0.5 rounded border border-red-800 text-red-200 hover:bg-red-950/40">⏹ შეჩერება</button>
+             : <button onClick={onClose} className="px-2 py-0.5 rounded border border-slate-700 text-slate-400 hover:bg-slate-800">✖ დახურვა</button>}
+      </div>
+      <div className="h-1.5 rounded bg-slate-800 mt-1.5 overflow-hidden"><div className={`h-full transition-all ${run ? 'bg-amber-500' : job.state === 'done' ? 'bg-emerald-600' : 'bg-slate-600'}`} style={{ width: `${job.pct}%` }} /></div>
+      <div ref={box} className="mt-1.5 max-h-[140px] overflow-auto font-mono text-[11px] leading-4 text-slate-400 whitespace-pre-wrap">{(job.log || []).join('\n')}</div>
+    </div>
+  )
+}
+
 // ─────────────────────────── ⛏ bar miner result ───────────────────────────
 function MineResult({ m, onUse }) {
   const [side, setSide] = useState('best')
@@ -209,7 +231,7 @@ function MineResult({ m, onUse }) {
           <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'არჩევა', 'შემოწმება', 'ნიშანი', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => (
             <tr key={i} className="border-t border-slate-800 hover:bg-slate-800/40">
-              <td className="px-2 py-1">{r.labels.map((l, j) => <span key={j} className="inline-block font-mono text-[11px] mr-1 mb-0.5 px-1.5 rounded border border-slate-700 text-slate-200">{l}</span>)}</td>
+              <td className="px-2 py-1">{r.labels.map((l, j) => <span key={j} title={r.aliases?.[j]?.length ? `👯 = ${r.aliases[j].join(', ')}` : undefined} className="inline-block font-mono text-[11px] mr-1 mb-0.5 px-1.5 rounded border border-slate-700 text-slate-200">{l}</span>)}</td>
               <td className="px-2 py-1 whitespace-nowrap">{cell(r.select)}</td>
               <td className="px-2 py-1 whitespace-nowrap">{cell(r.check)}</td>
               <td className="px-2 py-1">{r.holds == null ? '—' : r.holds ? (r.check_ci_clear ? <span className="text-emerald-300" title="შემოწმებაში იგივე ნიშანი და CI 0-ს არ კვეთს">✓✓</span> : <span className="text-emerald-300/70" title="შემოწმებაში იგივე ნიშანი, მაგრამ CI 0-ს კვეთს">✓</span>) : <span className="text-red-300" title="შემოწმებაში ნიშანი შეიცვალა">✗</span>}</td>
@@ -227,15 +249,35 @@ function BarPicker({ onAdd }) {
   const init = (() => { try { const v = JSON.parse(sessionStorage.getItem('analytics_bar') || 'null'); sessionStorage.removeItem('analytics_bar'); return v } catch (_) { return null } })()
   const [tk, setTk] = useState(init?.ticker || ''); const [d, setD] = useState(init?.d || '')
   const [r, setR] = useState(null); const [sel, setSel] = useState({}); const [busy, setBusy] = useState(false); const [open, setOpen] = useState(!!init)
-  const load = (t = tk, dd = d) => { if (!t || !dd) return; setBusy(true); setSel({}); setMine(null); api.analyticsBarAtoms(t, dd).then(setR).catch(e => setR({ error: String(e) })).finally(() => setBusy(false)) }
+  const load = (t = tk, dd = d) => { if (!t || !dd) return; setBusy(true); setSel({}); api.analyticsBarAtoms(t, dd).then(setR).catch(e => setR({ error: String(e) })).finally(() => setBusy(false)) }
   useEffect(() => { if (init) load(init.ticker, init.d) }, [])
   const groups = useMemo(() => {
     const g = {}; (r?.atoms || []).forEach(a => { (g[a.family] = g[a.family] || []).push(a) }); return Object.entries(g).sort((a, b) => a[0].localeCompare(b[0]))
   }, [r])
   const picked = Object.values(sel)
   const toggle = (k, term) => setSel(p => { const n = { ...p }; if (n[k]) delete n[k]; else n[k] = term; return n })
-  const [mine, setMine] = useState(null); const [mBusy, setMBusy] = useState(false); const [mode, setMode] = useState('20y')
-  const runMine = () => { setMBusy(true); setMine(null); api.analyticsBarMine(r.ticker, r.d, mode).then(setMine).catch(e => setMine({ error: String(e) })).finally(() => setMBusy(false)) }
+  const [mine, setMine] = useState(null); const [mode, setMode] = useState('20y'); const [job, setJob] = useState(null)
+  const mBusy = job?.state === 'running'
+  // ⛏ the search runs as a backend job: progress + log are polled; leaving the page does not stop it (id in localStorage)
+  useEffect(() => {
+    let alive = true, t = null
+    const tick = async () => {
+      const id = getMineJob()
+      if (!id) { if (alive) setJob(null); return }
+      try {
+        const v = await api.analyticsJob(id, 80); if (!alive) return
+        if (v.state === 'gone') { setJob(null); setMineJob(null); return }
+        setJob(v); setOpen(true)
+        if (v.state !== 'running') { setMine(v.result || { error: v.state === 'cancelled' ? 'ძებნა შეჩერდა' : 'შეცდომა' }); return }
+      } catch (_) {}
+      if (alive) t = setTimeout(tick, 1000)
+    }
+    tick(); const h = () => { clearTimeout(t); tick() }
+    window.addEventListener('sachoki-mine-job', h)
+    return () => { alive = false; clearTimeout(t); window.removeEventListener('sachoki-mine-job', h) }
+  }, [])
+  const runMine = () => { setMine(null); api.analyticsMineStart(r.ticker, r.d, mode).then(v => v.job ? setMineJob(v.job) : setMine({ error: v.error })).catch(e => setMine({ error: String(e) })) }
+  const closeMine = () => { setMineJob(null); setMine(null); setJob(null) }
   const selectAll = () => { const n = {}; r.context.forEach(c => { n[c.atom] = { atom: c.atom, in: [c.value] } }); r.atoms.forEach(a => { n[a.atom] = { atom: a.atom } }); setSel(n) }
   return (
     <div className="rounded border border-sky-900/60 bg-sky-950/20 p-2 mb-3">
@@ -245,9 +287,13 @@ function BarPicker({ onAdd }) {
           <input value={tk} onChange={e => setTk(e.target.value.toUpperCase())} placeholder="ტიკერი" className="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 w-24 font-mono" />
           <input type="date" value={d} onChange={e => setD(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" />
           <button onClick={() => load()} disabled={busy} className="px-2 py-0.5 rounded border border-slate-700 hover:bg-slate-800">{busy ? '…' : 'ჩატვირთვა'}</button>
-          {r && !r.error && <span className="text-slate-400">{r.ticker} {r.d}: {r.atoms.length} მარკი{!r.eligible && ' · ⚠️ ეს ბარი Book21-ის სავაჭრო სამყაროში არ შედის'}</span>}
+          {r && !r.error && <span className="text-slate-400">{r.ticker} {r.d}: {r.atoms.length} მარკი{r.twins_merged ? ` (👯 ${r.twins_merged} ტყუპი სახელი გაერთიანდა)` : ''}{!r.eligible && ' · ⚠️ ეს ბარი Book21-ის სავაჭრო სამყაროში არ შედის'}</span>}
         </div>
         {r?.error && <div className="text-amber-300 text-[12px] mt-1">{r.error}</div>}
+        {!(r && !r.error) && job && <>
+          <MineProgress job={job} onStop={() => api.analyticsJobCancel(job.id).then(() => window.dispatchEvent(new Event('sachoki-mine-job')))} onClose={closeMine} />
+          {mine && <MineResult m={mine} onUse={terms => onAdd(terms, true)} />}
+        </>}
         {r && !r.error && <>
           <div className="text-[11px] text-slate-500 mt-2 mb-1">დააჭირე იმას, რისი შემოწმებაც გინდა (1-3 საუკეთესოა). ყვითელი 2021+ = ისტორია მხოლოდ 2021-07-დან.</div>
           <div className="mb-2"><span className="text-[11px] text-slate-400 mr-1">კონტექსტი:</span>{r.context.map(c => {
@@ -257,8 +303,8 @@ function BarPicker({ onAdd }) {
           <div className="max-h-[260px] overflow-auto space-y-1">{groups.map(([fam, xs]) => (
             <div key={fam} className="text-[11px]"><span className="text-slate-500 mr-1">{fam}</span>{xs.map(a => {
               const on = !!sel[a.atom]
-              return <button key={a.atom} onClick={() => toggle(a.atom, { atom: a.atom })} title={`${a.atom} · ${a.fires.toLocaleString()} fire 2004-26`}
-                className={`font-mono mr-1 mb-1 px-1.5 py-0.5 rounded border ${on ? 'bg-sky-700 border-sky-500 text-white' : a.hist ? 'border-slate-700 text-slate-200 hover:bg-slate-800' : 'border-amber-800 text-amber-200 hover:bg-amber-950/40'}`}>{a.atom}</button>
+              return <button key={a.atom} onClick={() => toggle(a.atom, { atom: a.atom })} title={`${a.atom} · ${a.fires.toLocaleString()} fire 2004-26${a.alias?.length ? `\n👯 იგივე სიგნალი სხვა სახელით: ${a.alias.join(', ')}` : ''}`}
+                className={`font-mono mr-1 mb-1 px-1.5 py-0.5 rounded border ${on ? 'bg-sky-700 border-sky-500 text-white' : a.hist ? 'border-slate-700 text-slate-200 hover:bg-slate-800' : 'border-amber-800 text-amber-200 hover:bg-amber-950/40'}`}>{a.atom}{a.alias?.length ? <span className="opacity-60"> (={a.alias.length + 1})</span> : null}</button>
             })}</div>))}</div>
           <div className="flex gap-2 mt-2">
             <button disabled={!picked.length} onClick={() => onAdd(picked, false)} className="text-[12px] px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 disabled:opacity-40 text-white">➕ კომბინაციაში ({picked.length})</button>
@@ -267,13 +313,14 @@ function BarPicker({ onAdd }) {
             <button disabled={!picked.length} onClick={() => setSel({})} className="text-[12px] px-2 py-1 rounded border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40">✖ მონიშვნის მოხსნა</button>
           </div>
           <div className="flex flex-wrap gap-2 items-center mt-2 pt-2 border-t border-sky-900/40">
-            <button onClick={runMine} disabled={mBusy} className="text-[12px] px-2 py-1 rounded bg-amber-700 hover:bg-amber-600 disabled:opacity-50 text-white">{mBusy ? '⛏ ეძებს… (~15-30 წმ)' : '⛏ საუკეთესო კომბინაციის ძებნა'}</button>
+            <button onClick={runMine} disabled={mBusy} className="text-[12px] px-2 py-1 rounded bg-amber-700 hover:bg-amber-600 disabled:opacity-50 text-white">{mBusy ? `⛏ ეძებს… ${job.pct}%` : '⛏ საუკეთესო კომბინაციის ძებნა'}</button>
             <select value={mode} onChange={e => setMode(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5">
               <option value="20y">20 წელი: არჩევა 2004-14 → შემოწმება 2015-დღემდე (მხოლოდ 20-წლიანი მარკები)</option>
               <option value="2021">2021+: არჩევა 2021-07..2023 → შემოწმება 2024-დღემდე (ყველა მარკი)</option>
             </select>
             <span className="text-[11px] text-slate-500">ამ ბარის მარკები + კონტექსტი → ყველა 1-, 2- და 3-იანი კომბინაცია</span>
           </div>
+          {job && <MineProgress job={job} onStop={() => api.analyticsJobCancel(job.id).then(() => window.dispatchEvent(new Event('sachoki-mine-job')))} onClose={closeMine} />}
           {mine && <MineResult m={mine} onUse={terms => onAdd(terms, true)} />}
         </>}
       </div>}

@@ -50,6 +50,18 @@ def bar_atoms(ticker, d):
             c = cov.get(nm) or {}
             out.append({"atom": nm, "family": meta["family"][j] or nm.split(":")[0], "kind": meta["kind"][j], "fires": n,
                         "hist": nm.startswith("EDGE:") or bool(c.get("hist"))})
+    # 👯 one chip per twin group: the first member (in preference order) that fired here; the others ride along as aliases
+    from .twins import twin_map
+    tw = twin_map(); fired = {x["atom"]: x for x in out}; keep = []; done = set()
+    for x in out:
+        grp = tw.get(x["atom"])
+        if not grp:
+            keep.append(x); continue
+        if grp[0] in done:
+            continue
+        here = [n for n in grp if n in fired]; rep = dict(fired[here[0]]); done.add(grp[0])
+        rep["alias"] = here[1:]; rep["hist"] = any(fired[n]["hist"] for n in here); keep.append(rep)
+    out = keep
     ctx = []
     for k, lbl in DENSE_LABEL.items():
         p = os.path.join(A, "dense", f"{k}.npy")
@@ -59,7 +71,8 @@ def bar_atoms(ticker, d):
         if v < 0:
             continue
         ctx.append({"atom": k, "label": lbl, "value": v, "text": STATE[k][v] if k in STATE else f"q{v + 1} / 5"})
-    return {"ticker": ticker.upper(), "d": d, "row": row, "eligible": bool(st.elig[row]), "atoms": out, "context": ctx}
+    return {"ticker": ticker.upper(), "d": d, "row": row, "eligible": bool(st.elig[row]), "atoms": out, "context": ctx,
+            "twins_merged": sum(len(x.get("alias", [])) for x in out)}
 
 
 def sym_of_tid(t):

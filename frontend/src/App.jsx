@@ -22,6 +22,7 @@ const PersonalWatchlistPanel= lazy(() => import('./components/PersonalWatchlistP
 const SuperchartPanel       = lazy(() => import('./components/SuperchartPanel'))
 const BrainPanel            = lazy(() => import('./components/BrainPanel'))
 const AnalyticsConsole      = lazy(() => import('./components/AnalyticsConsole'))
+import MineJobBadge from './components/MineJobBadge'
 const SetupsBoardPanel      = lazy(() => import('./components/SetupsBoardPanel'))
 const AtomicScanPanel       = lazy(() => import('./components/AtomicScanPanel'))
 const AtomicJournalPanel    = lazy(() => import('./components/AtomicJournalPanel'))
@@ -420,6 +421,7 @@ export default function App() {
         </div>
         </main>
       </div>
+      <MineJobBadge hidden={activeTab === 'analytics'} />
     </div>
   )
 }

@@ -29,8 +29,21 @@ def _day_cell(a, d):
             "ci": [round(float(s.mean() - 1.96 * se), 3), round(float(s.mean() + 1.96 * se), 3)], "win": round(float((a > 0).mean() * 100), 1)}
 
 
-def mine(ticker, d, mode="20y", as_of=None, top=15):
-    t0 = time.time(); st = Store.get(); info = bar_atoms(ticker, d)
+class Cancelled(Exception):
+    pass
+
+
+def mine(ticker, d, mode="20y", as_of=None, top=15, log=None, stop=None):
+    """log(pct, msg) reports progress; stop (threading.Event) cancels at the next checkpoint (raises Cancelled)."""
+    t0 = time.time()
+
+    def say(pct, msg):
+        if stop is not None and stop.is_set():
+            raise Cancelled()
+        if log:
+            log(pct, f"[{time.time() - t0:5.1f}s] {msg}")
+    say(1, f"{ticker} {d} · რეჟიმი {mode} · ბარის მარკების ჩატვირთვა")
+    st = Store.get(); info = bar_atoms(ticker, d)
     if info.get("error"):
         return info
     (s_lo, s_hi), (c_lo, _) = MODES[mode]
@@ -38,11 +51,13 @@ def mine(ticker, d, mode="20y", as_of=None, top=15):
     dlo, dmid, dcut = int(np.searchsorted(st.days, s_lo)), int(np.searchsorted(st.days, s_hi, side="right") - 1), int(np.searchsorted(st.days, c_lo))
 
     # candidates: the bar's marks (20y mode: only marks with 20-year history) + its context values
-    cands = [{"atom": x["atom"]} for x in info["atoms"] if mode != "20y" or x["hist"]]
+    cands = [{"atom": x["atom"], **({"label": f'{x["atom"]} (={len(x["alias"]) + 1})', "alias": x["alias"]} if x.get("alias") else {})}
+             for x in info["atoms"] if mode != "20y" or x["hist"]]                     # 👯 twins already collapsed by bar_atoms
     cands += [{"atom": c["atom"], "in": [c["value"]], "label": f'{c["label"]}: {c["text"]}'} for c in info["context"]]
     K = len(cands)
     if K < 2:
         return {"error": "ამ ბარზე საკმარისი მარკი არ არის ამ რეჟიმისთვის"}
+    say(3, f"{K} კანდიდატი ({len(info['context'])} კონტექსტი, 👯 {info.get('twins_merged', 0)} ტყუპი გაერთიანდა) · სამყაროს არჩევა")
 
     # universe rows
     A = st.Akind["book60"]; M = st.Mkind["book60"]
@@ -53,9 +68,12 @@ def mine(ticker, d, mode="20y", as_of=None, top=15):
     win = np.full(len(E), -1, np.int8); win[day <= dmid] = 0; win[day >= dcut] = 1
     pos = np.full(st.N, -1, np.int32); pos[E] = np.arange(len(E), dtype=np.int32)
 
+    say(6, f"სამყარო: {len(E):,} ბარი (არჩევა {int((win == 0).sum()):,} · შემოწმება {int((win == 1).sum()):,}) · მატრიცის აწყობა")
     # row-packed bit matrix
     B = (K + 7) // 8; X = np.zeros((len(E), B), np.uint8)
     for k, c in enumerate(cands):
+        if k % 10 == 0:
+            say(6 + int(40 * k / K), f"მატრიცა: {k}/{K} · {c['atom']}")
         if "in" in c:
             hit = np.flatnonzero(np.isin(np.asarray(st.dense_arr(c["atom"])[E]), np.array(c["in"], np.int8)))
         else:
@@ -65,15 +83,20 @@ def mine(ticker, d, mode="20y", as_of=None, top=15):
             hit = np.concatenate(hit) if hit else np.zeros(0, np.int32)
         X[hit, k // 8] |= np.uint8(128 >> (k % 8))
     del pos; tm = {"build": round(time.time() - t0, 1)}
+    say(46, "ერთეულები და წყვილები (ყველა წყვილი ერთი მატრიცული გამრავლებით)")
 
     def unpack(rows):
         return np.unpackbits(X[rows], axis=1)[:, :K].astype(np.float32)
 
     # singles + pairs per window
     S = np.zeros((2, K, K), np.float64); N = np.zeros((2, K, K), np.float64)
+    nch = sum(-(-int((win == w).sum()) // CHUNK) for w in (0, 1)); ch = 0
     for w in (0, 1):
         idx = np.flatnonzero(win == w)
         for c0 in range(0, len(idx), CHUNK):
+            ch += 1
+            if ch % 5 == 0:
+                say(46 + int(24 * ch / nch), f"წყვილები: ნაწილი {ch}/{nch}")
             r = idx[c0:c0 + CHUNK]; Xc = unpack(r)
             S[w] += Xc.T @ (Xc * a[r, None]); N[w] += Xc.T @ Xc
     tm["pairs"] = round(time.time() - t0, 1)
@@ -92,12 +115,15 @@ def mine(ticker, d, mode="20y", as_of=None, top=15):
                 continue                                                       # one term is (almost) inside the other
             add((i, j), N[0, i, j], S[0, i, j], N[1, i, j], S[1, i, j])
     n_tested = len(res)
+    say(70, f"{n_tested:,} ერთეული/წყვილი შემოწმდა · სამეულები {SEEDS} საუკეთესო/უარესი წყვილიდან")
 
     # triples from the best and worst pairs
     pairs = [k for k in res if len(k) == 2]
     seeds = sorted(pairs, key=lambda k: -res[k][0])[:SEEDS // 2] + sorted(pairs, key=lambda k: res[k][0])[:SEEDS // 2]
     col = lambda k: (X[:, k // 8] & np.uint8(128 >> (k % 8))) != 0
-    for (i, j) in dict.fromkeys(seeds):
+    for si, (i, j) in enumerate(dict.fromkeys(seeds)):
+        if si % 4 == 0:
+            say(70 + int(15 * si / len(seeds)), f"სამეულები: {si}/{len(seeds)} · {cands[i]['atom']} ∧ {cands[j]['atom']}")
         pij = N[0, i, j] + N[1, i, j]; both = col(i) & col(j); n0, s0, n1, s1 = (np.zeros(K) for _ in range(4))
         for w, nn, ss in ((0, n0, s0), (1, n1, s1)):
             rows = np.flatnonzero(both & (win == w))
@@ -116,6 +142,7 @@ def mine(ticker, d, mode="20y", as_of=None, top=15):
             add(key, n0[k], s0[k], n1[k], s1[k]); n_tested += 1
 
     tm["triples"] = round(time.time() - t0, 1)
+    say(85, f"სულ {n_tested:,} კომბინაცია · ლიდერების ზუსტი დათვლა (დღის კლასტერი, ორივე ფანჯარა)")
     # exact day-cluster stats for the screen leaders, both sides
     def exact(key):
         msk = np.ones(len(E), bool)
@@ -134,7 +161,10 @@ def mine(ticker, d, mode="20y", as_of=None, top=15):
         return t
     lead = sorted(res, key=lambda k: -res[k][0])[:FINAL] + sorted(res, key=lambda k: res[k][0])[:FINAL]
     rows_out = []; seen = set()
-    for key in dict.fromkeys(lead):
+    lead = list(dict.fromkeys(lead))
+    for li, key in enumerate(lead):
+        if li % 20 == 0:
+            say(85 + int(14 * li / len(lead)), f"ზუსტი დათვლა: {li}/{len(lead)}")
         ex = exact(key); s = ex["select"]
         if not s or s["days"] < MIN_DAYS:
             continue
@@ -142,7 +172,8 @@ def mine(ticker, d, mode="20y", as_of=None, top=15):
         if sig in seen:
             continue                                                           # same rows as a listed one (twin marks)
         seen.add(sig)
-        rows_out.append({"terms": [term(k) for k in key], "labels": [cands[k].get("label", cands[k]["atom"]) for k in key], "size": len(key),
+        rows_out.append({"terms": [term(k) for k in key], "labels": [cands[k].get("label", cands[k]["atom"]) for k in key],
+                         "aliases": [cands[k].get("alias", []) for k in key], "size": len(key),
                          "select": s, "check": c, "tickers": ex["tickers"],
                          "holds": None if not c or c["days"] < 30 else bool(np.sign(c["day_mean"]) == np.sign(s["day_mean"])),
                          "check_ci_clear": None if not c else bool(c["ci"][0] > 0 or c["ci"][1] < 0)})
@@ -151,7 +182,7 @@ def mine(ticker, d, mode="20y", as_of=None, top=15):
     rep = lambda xs: f'{sum(1 for r in xs if r["holds"])}/{sum(1 for r in xs if r["holds"] is not None)}'
     base = {nm: _day_cell(a[win == w].astype(np.float64), day[win == w]) for w, nm in ((0, "select"), (1, "check"))}
     return {"ticker": info["ticker"], "d": info["d"], "mode": mode,
-            "windows": {"select": [s_lo, s_hi], "check": [c_lo, as_of]}, "candidates": K, "tested": int(n_tested),
+            "windows": {"select": [s_lo, s_hi], "check": [c_lo, as_of]}, "candidates": K, "tested": int(n_tested), "twins_merged": info.get("twins_merged", 0),
             "universe": base, "best": best, "worst": worst, "replicate": {"best": rep(best), "worst": rep(worst)},
             "secs": round(time.time() - t0, 1), "timing": tm,
             "label": "descriptive — best-of-N on the selection window is inflated; only the CHECK column is evidence, a verdict needs a sealed study"}

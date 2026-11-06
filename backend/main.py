@@ -4816,6 +4816,35 @@ def api_analytics_bar_mine(ticker: str, d: str, mode: str = "20y"):
         HEAVY.release()
 
 
+@app.post("/api/analytics/bar-mine/start")
+def api_analytics_bar_mine_start(body: dict = Body(...)):
+    """⛏ Bar miner as a background job: returns {job} at once; poll /api/analytics/jobs/{id}, cancel with POST …/cancel."""
+    from analytics import jobs
+    from analytics.bar_miner import mine
+    t, d, mode = str(body.get("ticker", "")).upper(), str(body.get("d", ""))[:10], body.get("mode", "20y")
+    if not t or not d or mode not in ("20y", "2021"):
+        return {"error": "ticker, d, mode = 20y | 2021"}
+    return {"job": jobs.start("bar-mine", {"ticker": t, "d": d, "mode": mode}, lambda log, stop: mine(t, d, mode, log=log, stop=stop))}
+
+
+@app.get("/api/analytics/jobs")
+def api_analytics_jobs(kind: str = ""):
+    from analytics import jobs
+    return {"jobs": jobs.listing(kind or None)}
+
+
+@app.get("/api/analytics/jobs/{jid}")
+def api_analytics_job(jid: str, tail: int = 60):
+    from analytics import jobs
+    return jobs.view(jid, tail=tail) or {"error": "job არ მოიძებნა (backend გადაიტვირთა?)", "state": "gone"}
+
+
+@app.post("/api/analytics/jobs/{jid}/cancel")
+def api_analytics_job_cancel(jid: str):
+    from analytics import jobs
+    return {"cancelled": jobs.cancel(jid)}
+
+
 @app.get("/api/analytics/discovery")
 def api_analytics_discovery(batch: str = "", limit: int = 400):
     """⛏ Discovery engine (L4): batches, the N4.5 funnel and every candidate with the gate it failed (survivors first)."""
