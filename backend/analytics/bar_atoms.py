@@ -81,3 +81,66 @@ def sym_of_tid(t):
     if "inv" not in C:
         C["inv"] = {j: s for s, js in C["by"].items() for j in js}
     return C["inv"].get(int(t), "?")
+
+
+def range_atoms(ticker, d0, d1, max_bars=60):
+    """🔬 Superchart range → console: for every bar from d0 to d1 (one chain, ≤ max_bars), which atoms fired (twins collapsed
+    as in bar_atoms), the P:/C: context per bar and the price path. Read-only, one pass over the atom segments."""
+    import duckdb
+    from .twins import twin_map
+    st, C = _index(); lo, hi = int(np.searchsorted(st.days, d0)), int(np.searchsorted(st.days, d1, side="right") - 1)
+    if hi < lo:
+        return {"error": f"{d0} → {d1}: სავაჭრო დღე არ არის ლეიკში"}
+    rows = None
+    for j in C["by"].get(ticker.upper(), []):
+        a, b = C["first"][j], C["ends"][j]; dd = np.asarray(st.day[a:b])
+        k0, k1 = a + int(np.searchsorted(dd, lo)), a + int(np.searchsorted(dd, hi, side="right"))
+        if k1 > k0:
+            rows = np.arange(k0, k1); break
+    if rows is None:
+        return {"error": f"{ticker} {d0} → {d1} ლეიკში არ არის"}
+    if len(rows) > max_bars:
+        return {"error": f"დიაპაზონი {len(rows)} ბარია — მაქსიმუმ {max_bars}"}
+    r0, r1 = int(rows[0]), int(rows[-1]); days = [str(st.days[int(x)]) for x in np.asarray(st.day[r0:r1 + 1])]
+    meta = st.meta; cov = meta.get("coverage") or {}; out = {}
+    for j, nm in enumerate(meta["names"]):
+        a = st.indptr[j]; n = int(st.nrows[j])
+        if n == 0:
+            continue
+        seg = st.rows[a:a + n]; p0, p1 = int(np.searchsorted(seg, r0)), int(np.searchsorted(seg, r1, side="right"))
+        if p1 > p0:
+            c = cov.get(nm) or {}
+            out[nm] = {"atom": nm, "family": meta["family"][j] or nm.split(":")[0], "fires": n,
+                       "hist": nm.startswith("EDGE:") or bool(c.get("hist")), "bars": [int(x) - r0 for x in np.asarray(seg[p0:p1])]}
+    tw = twin_map(); keep = []; done = set()
+    for nm, x in out.items():
+        grp = tw.get(nm)
+        if not grp:
+            keep.append(x); continue
+        if grp[0] in done:
+            continue
+        here = [g for g in grp if g in out]; done.add(grp[0])
+        rep = dict(out[here[0]]); rep["alias"] = here[1:]; rep["hist"] = any(out[g]["hist"] for g in here)
+        rep["bars"] = sorted(set().union(*(out[g]["bars"] for g in here))); keep.append(rep)
+    keep.sort(key=lambda x: (x["bars"][0], -len(x["bars"]), x["atom"]))
+    ctx = []
+    for k, lbl in DENSE_LABEL.items():
+        p = os.path.join(A, "dense", f"{k}.npy")
+        if not os.path.exists(p):
+            continue
+        v = np.asarray(np.load(p, mmap_mode="r")[r0:r1 + 1]).astype(int)
+        ctx.append({"atom": k, "label": lbl, "values": v.tolist(),
+                    "text": [(STATE[k][x] if k in STATE else f"q{x + 1}") if x >= 0 else "—" for x in v]})
+    px = duckdb.sql(f"select d, open, high, low, close, volume, avg_vol_20d from '{paths.BARS}' "
+                    f"where sym = '{ticker.upper().replace(chr(39), '')}' and d between '{days[0]}' and '{days[-1]}' order by d").df()
+    path = None
+    if len(px):
+        c0 = float(px.open.iloc[0]); hh = px.high.cummax()
+        path = {"open_first": round(c0, 2), "close_last": round(float(px.close.iloc[-1]), 2),
+                "ret_pct": round((float(px.close.iloc[-1]) / c0 - 1) * 100, 2),
+                "max_up_pct": round((float(px.high.max()) / c0 - 1) * 100, 2), "max_dn_pct": round((float(px.low.min()) / c0 - 1) * 100, 2),
+                "max_dd_pct": round(float(((px.low / hh) - 1).min()) * 100, 2),
+                "vol_x": [round(float(v / a_), 2) if a_ else None for v, a_ in zip(px.volume, px.avg_vol_20d)],
+                "close": [round(float(x), 2) for x in px.close]}
+    return {"ticker": ticker.upper(), "d0": days[0], "d1": days[-1], "days": days, "n": len(days), "atoms": keep, "context": ctx,
+            "path": path, "eligible_last": bool(st.elig[r1]), "twins_merged": sum(len(x.get("alias", [])) for x in keep)}

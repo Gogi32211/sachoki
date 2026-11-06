@@ -4797,6 +4797,16 @@ def api_analytics_bar_atoms(ticker: str, d: str):
         return {"error": str(e)[:300]}
 
 
+@app.get("/api/analytics/range-atoms")
+def api_analytics_range_atoms(ticker: str, d0: str, d1: str):
+    """🔬 Superchart range → console: per bar from d0 to d1 (≤ 60 bars) which atoms fired, the P:/C: context and the price path."""
+    try:
+        from analytics.bar_atoms import range_atoms
+        return range_atoms(ticker, d0[:10], d1[:10])
+    except Exception as e:
+        return {"error": str(e)[:300]}
+
+
 @app.get("/api/analytics/bar-mine")
 def api_analytics_bar_mine(ticker: str, d: str, mode: str = "20y"):
     """⛏ Bar miner: every 1-/2-/3-mark combination of one bar's marks + context, ranked on a selection window and re-read on a
@@ -4822,9 +4832,11 @@ def api_analytics_bar_mine_start(body: dict = Body(...)):
     from analytics import jobs
     from analytics.bar_miner import mine
     t, d, mode = str(body.get("ticker", "")).upper(), str(body.get("d", ""))[:10], body.get("mode", "20y")
-    if not t or not d or mode not in ("20y", "2021"):
-        return {"error": "ticker, d, mode = 20y | 2021"}
-    return {"job": jobs.start("bar-mine", {"ticker": t, "d": d, "mode": mode}, lambda log, stop: mine(t, d, mode, log=log, stop=stop))}
+    d0, hz, tol = str(body.get("d0") or "")[:10] or None, body.get("horizon", "book60"), int(body.get("tol", 1)) if str(body.get("tol", 1)) in ("0", "1") else 1
+    if not t or not d or mode not in ("20y", "2021") or hz not in ("h5", "h10", "h20", "book60"):
+        return {"error": "ticker, d, [d0], mode = 20y | 2021, horizon = h5 | h10 | h20 | book60"}
+    return {"job": jobs.start("bar-mine", {"ticker": t, "d": d, "d0": d0, "mode": mode, "horizon": hz, "tol": tol},
+                              lambda log, stop: mine(t, d, mode, log=log, stop=stop, d0=d0, horizon=hz, tol=tol))}
 
 
 @app.get("/api/analytics/jobs")

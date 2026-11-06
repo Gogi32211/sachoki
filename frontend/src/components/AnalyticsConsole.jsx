@@ -195,7 +195,7 @@ function MineProgress({ job, onStop, onClose }) {
   return (
     <div className="mt-2 rounded border border-amber-800/60 bg-slate-950/60 p-2 text-[12px]">
       <div className="flex items-center gap-2">
-        <b>⛏ {p.ticker} {p.d}</b><span className="text-slate-400">{p.mode === '2021' ? '2021+' : '20 წელი'}</span>
+        <b>⛏ {p.ticker} {p.d0 ? `${p.d0} → ` : ''}{p.d}</b><span className="text-slate-400">{p.mode === '2021' ? '2021+' : '20 წელი'}{p.horizon ? ` · ${HZ[p.horizon]}` : ''}</span>
         <span className={`font-mono ${st[0]}`}>{st[1]}</span><span className="text-slate-500">· {Math.round(job.elapsed || 0)} წმ</span>
         {run && <span className="text-[11px] text-slate-500">· სხვა გვერდზე გადასვლა ძებნას არ აჩერებს</span>}
         <span className="ml-auto" />
@@ -209,7 +209,10 @@ function MineProgress({ job, onStop, onClose }) {
 }
 
 // ─────────────────────────── ⛏ bar miner result ───────────────────────────
-function TermChip({ t, label, alias, atomLabel }) {
+const dayOf = w => (w && typeof w === 'object' ? w.day : w === 'last' ? 98 : w === 'window' ? 99 : 100)
+const HZ = { h5: '5 დღე', h10: '10 დღე', h20: '20 დღე', book60: 'Book60' }
+
+function TermChip({ t, label, alias, atomLabel, where, w }) {
   if (t.in) return <span className="inline-block font-mono text-[11px] mr-1 mb-0.5 px-1.5 rounded border border-slate-700 text-slate-300">{label}</span>
   const L = atomLabel(t.atom)
   return <span title={`${L.raw}${L.full !== L.label ? ` · ${L.full}` : ''}${alias?.length ? `\n👯 = ${alias.join(', ')}` : ''}`}
@@ -217,6 +220,9 @@ function TermChip({ t, label, alias, atomLabel }) {
     {L.row && <span className="text-[9px] uppercase tracking-wide text-slate-500">{L.row}</span>}
     <span className={`font-mono font-semibold ${L.cls}`}>{L.label}</span>
     {alias?.length ? <span className="text-slate-500">=×{alias.length + 1}</span> : null}
+    {!where ? null : w && typeof w === 'object' ? <span className="text-[9px] px-1 rounded bg-yellow-900/60 text-yellow-200" title={`დიაპაზონის ${w.day}-ე დღე${w.tol ? ` (±${w.tol})` : ''} — ისტორიაში: იმავე მანძილზე ბოლო დღიდან`}>დ{w.day}{w.tol ? `±${w.tol}` : ''}</span>
+      : w === 'window' || (!w && t.window) ? <span className="text-[9px] px-1 rounded bg-sky-900/70 text-sky-200" title={`ბოლო ${t.window + 1} ბარიდან ერთ-ერთზე`}>≤{t.window + 1}დ</span>
+      : <span className="text-[9px] px-1 rounded bg-yellow-900/60 text-yellow-200" title="ბოლო დღეს">ბოლო</span>}
   </span>
 }
 
@@ -228,6 +234,7 @@ function MineResult({ m, onUse }) {
   return (
     <div className="mt-2 text-[12px]">
       <div className="rounded border border-amber-800/60 bg-amber-950/20 p-2 mb-2 text-[11px] text-amber-100">
+        {m.d0 && <div className="mb-1 text-slate-200">დიაპაზონი <b>{m.ticker} {m.d0} → {m.d}</b> ({m.bars} ბარი{m.tol != null ? `, დღე ${m.tol ? '±' + m.tol : 'ზუსტი'}` : ''}). რა მოხდა რეალურად ბოლო დღის შემდეგ (ჭარბი, pp): {['h5', 'h10', 'h20', 'book60'].map(k => <span key={k} className="mr-2">{HZ[k]} <b className={tone(m.actual?.[k])}>{m.actual?.[k] == null ? 'ჯერ უცნობია' : fmt(m.actual[k], 1)}</b></span>)}</div>}
         შემოწმდა <b>{m.tested.toLocaleString()}</b> კომბინაცია ({m.candidates} კანდიდატიდან, {m.secs} წმ). რამდენიც მეტი კომბინაცია შემოწმდება, მით უფრო დიდად გამოიყურება საუკეთესო <b>შემთხვევითაც</b>.
         ამიტომ „არჩევის“ სვეტი გაბერილია; მტკიცებულებად მხოლოდ <b>„შემოწმების“</b> სვეტი ითვლება (ის ფანჯარა, რომელიც ძებნას არ უნახავს).
         ნიშანი შენარჩუნდა: <b>{m.replicate.best}</b> საუკეთესოში და <b>{m.replicate.worst}</b> უარესში.
@@ -236,17 +243,18 @@ function MineResult({ m, onUse }) {
       </div>
       <div className="flex gap-2 items-center mb-1">
         {[['best', '▲ საუკეთესო'], ['worst', '▼ უარესი (ვეტო)']].map(([k, l]) => <button key={k} onClick={() => setSide(k)} className={`px-2 py-0.5 rounded border ${side === k ? 'bg-slate-700 border-slate-500 text-white' : 'border-slate-700 text-slate-300'}`}>{l}</button>)}
-        <span className="text-[11px] text-slate-500 ml-2">Book60 A, pp (იმავე დღის მსგავს აქციებთან შედარებით) · დღის საშუალო [95 %] · არჩევა {m.windows.select.join('..')} · შემოწმება {m.windows.check.join('..')}</span>
+        <span className="text-[11px] text-slate-500 ml-2">{HZ[m.horizon || 'book60']}: ჭარბი შემოსავალი, pp (იმავე დღის მსგავს აქციებთან შედარებით) · დღის საშუალო [95 %] · არჩევა {m.windows.select.join('..')} · შემოწმება {m.windows.check.join('..')}</span>
       </div>
       <div className="overflow-auto rounded border border-slate-800">
         <table className="w-full text-[12px]">
-          <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'არჩევა', 'შემოწმება', 'ნიშანი', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
+          <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'არჩევა', 'შემოწმება', 'ნიშანი', 'შემოწმება: 5 · 10 · 20 დ · B60', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => (
             <tr key={i} className="border-t border-slate-800 hover:bg-slate-800/40">
-              <td className="px-2 py-1">{r.terms.map((t, j) => <TermChip key={j} t={t} label={r.labels[j]} alias={r.aliases?.[j]} atomLabel={atomLabel} />)}</td>
+              <td className="px-2 py-1">{r.terms.map((t, j) => j).sort((x, y) => dayOf(r.where?.[x]) - dayOf(r.where?.[y])).map(j => { const t = r.terms[j]; return <TermChip key={j} t={t} label={r.labels[j]} alias={r.aliases?.[j]} atomLabel={atomLabel} where={!!m.d0} w={r.where?.[j]} /> })}</td>
               <td className="px-2 py-1 whitespace-nowrap">{cell(r.select)}</td>
               <td className="px-2 py-1 whitespace-nowrap">{cell(r.check)}</td>
               <td className="px-2 py-1">{r.holds == null ? '—' : r.holds ? (r.check_ci_clear ? <span className="text-emerald-300" title="შემოწმებაში იგივე ნიშანი და CI 0-ს არ კვეთს">✓✓</span> : <span className="text-emerald-300/70" title="შემოწმებაში იგივე ნიშანი, მაგრამ CI 0-ს კვეთს">✓</span>) : <span className="text-red-300" title="შემოწმებაში ნიშანი შეიცვალა">✗</span>}</td>
+              <td className="px-2 py-1 whitespace-nowrap font-mono text-[11px]">{r.horizons ? ['h5', 'h10', 'h20', 'book60'].map(k => { const c = r.horizons[k]?.check; return <span key={k} className={`mr-1.5 ${k === m.horizon ? 'underline' : ''} ${tone(c?.day_mean)}`} title={`${HZ[k]} · შემოწმება ${c ? `${fmt(c.day_mean)} [${fmt(c.ci[0])}, ${fmt(c.ci[1])}] · ${c.days} დ. · win ${c.win}%` : '—'}`}>{c ? fmt(c.day_mean, 1) : '—'}</span> }) : '—'}</td>
               <td className="px-2 py-1 text-slate-400">{r.tickers}</td>
               <td className="px-2 py-1"><button onClick={() => onUse(r.terms)} className="text-[11px] px-2 py-0.5 rounded border border-sky-700 text-sky-200 hover:bg-sky-900/40 whitespace-nowrap">→ კონსოლში</button></td>
             </tr>))}</tbody>
@@ -256,20 +264,89 @@ function MineResult({ m, onUse }) {
   )
 }
 
+// ─────────────────────────── 🔬 Superchart range → anatomy ───────────────────────────
+function RangeGrid({ rg, sel, toggle, how, setHow, rangeTerm, atomLabel }) {
+  const [q, setQ] = useState(''); const [only, setOnly] = useState('all')
+  const n = rg.n, P = rg.path
+  const rows = rg.atoms.filter(a => (!q || (a.atom + ' ' + atomLabel(a.atom).label).toLowerCase().includes(q.toLowerCase()))
+    && (only === 'all' || (only === 'last' ? a.bars.includes(n - 1) : only === 'first' ? a.bars[0] === 0 : a.bars.length >= Math.max(2, Math.ceil(n / 2)))))
+  const pct = v => v == null ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(1)} %`
+  const cellW = n > 30 ? 'w-4' : 'w-7'
+  return (
+    <div className="mt-2 text-[12px]">
+      <div className="rounded border border-slate-800 bg-slate-950/50 p-2 mb-2 flex flex-wrap gap-x-4 gap-y-1 items-center">
+        <b>{rg.ticker} {rg.d0} → {rg.d1}</b><span className="text-slate-400">{n} ბარი · {rg.atoms.length} მარკი{rg.twins_merged ? ` (👯 ${rg.twins_merged} ტყუპი გაერთიანდა)` : ''}</span>
+        {P && <><span>დიაპაზონში <b className={tone(P.ret_pct)}>{pct(P.ret_pct)}</b></span><span className="text-slate-400">მაქს. ↑ {pct(P.max_up_pct)} · ↓ {pct(P.max_dn_pct)} · ვარდნა პიკიდან {pct(P.max_dd_pct)}</span></>}
+        {!rg.eligible_last && <span className="text-amber-300/80" title="ახალ ბარს 60-ბარიანი შედეგი ჯერ არ აქვს (ან ლიკვიდობის ზღვარს ვერ გადის). ისტორიულ შეფასებაზე ეს არ მოქმედებს">ⓘ ბოლო ბარი ჯერ Book21-ის სამყაროს გარეთაა</span>}
+      </div>
+      <div className="flex flex-wrap gap-2 items-center mb-1">
+        <span className="text-slate-400">პირობა:</span>
+        {[['any', `დიაპაზონში სადმე (ბოლო ${n} ბარში)`], ['last', 'ბოლო ბარზე']].map(([k, l]) => <button key={k} onClick={() => setHow(k)} className={`px-2 py-0.5 rounded border ${how === k ? 'bg-slate-700 border-slate-500 text-white' : 'border-slate-700 text-slate-300'}`}>{l}</button>)}
+        <select value={only} onChange={e => setOnly(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1 py-0.5 ml-2">
+          <option value="all">ყველა მარკი</option><option value="first">აინთო პირველ ბარზე</option><option value="last">აინთო ბოლო ბარზე</option><option value="half">აინთო ≥ ნახევარ ბარზე</option>
+        </select>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="ძიება" className="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 w-32" />
+        <span className="text-[11px] text-slate-500">{rows.length} / {rg.atoms.length} · დალაგება პირველი გამოჩენით · სტრიქონზე დაჭერა = პირობა</span>
+      </div>
+      <div className="overflow-auto max-h-[420px] rounded border border-slate-800">
+        <table className="text-[11px] border-collapse">
+          <thead className="sticky top-0 z-10 bg-slate-900 text-slate-500">
+            <tr><th className="sticky left-0 bg-slate-900 px-2 py-1 text-left font-medium min-w-[220px]">მარკი</th>
+              {rg.days.map((d_, i) => <th key={i} className={`${cellW} px-0 py-1 font-mono font-normal text-center ${i === n - 1 ? 'text-yellow-300' : ''}`} title={`${d_}${P ? ` · close ${P.close[i]} · მოცულობა ×${P.vol_x[i]}` : ''}`}>{n > 30 ? d_.slice(8) : d_.slice(5)}</th>)}
+              <th className="px-2 font-medium">ბარი</th></tr>
+            {P && <tr className="text-[10px]"><th className="sticky left-0 bg-slate-900 px-2 text-left font-normal">მოცულობა ×20 დ.</th>
+              {P.vol_x.map((v, i) => <th key={i} className={`font-mono font-normal ${v >= 2 ? 'text-amber-300' : 'text-slate-500'}`}>{v == null ? '' : v.toFixed(1)}</th>)}<th /></tr>}
+          </thead>
+          <tbody>
+            {rg.context.map(c => {
+              const on = !!sel[c.atom]
+              return <tr key={c.atom} className="border-t border-slate-800/60">
+                <td className="sticky left-0 bg-slate-950 px-2 py-0.5"><button onClick={() => toggle(c.atom, { atom: c.atom, in: [c.values[n - 1]] })} title="პირობა = ბოლო ბარის მნიშვნელობა" className={`text-left ${on ? 'text-sky-300 font-semibold' : 'text-slate-400 hover:text-slate-200'}`}>{c.label}</button></td>
+                {c.text.map((t, i) => <td key={i} className="text-center text-[10px] text-slate-500 font-mono">{n > 30 ? t.replace('q', '') : t}</td>)}<td /></tr>
+            })}
+            {rows.map(a => {
+              const L = atomLabel(a.atom); const on = !!sel[a.atom]; const set = new Set(a.bars)
+              return <tr key={a.atom} className={`border-t border-slate-800/60 ${on ? 'bg-sky-950/50' : 'hover:bg-slate-800/30'}`}>
+                <td className="sticky left-0 bg-slate-950 px-2 py-0.5 whitespace-nowrap">
+                  <button onClick={() => toggle(a.atom, rangeTerm(a))} title={`${a.atom}${L.full !== L.label ? ` · ${L.full}` : ''} · ${a.fires.toLocaleString()} fire 2004-26${a.alias?.length ? `\n👯 = ${a.alias.join(', ')}` : ''}${a.hist ? '' : '\n2021+ ისტორია'}`} className="text-left inline-flex items-baseline gap-1">
+                    {L.row && <span className="text-[9px] uppercase text-slate-500">{L.row}</span>}
+                    <span className={`font-mono font-semibold ${on ? 'text-sky-300' : L.cls}`}>{L.label}</span>
+                    {a.alias?.length ? <span className="text-slate-500">=×{a.alias.length + 1}</span> : null}
+                    {!a.hist && <span className="text-[9px] px-1 rounded bg-amber-900/60 text-amber-200">2021+</span>}
+                  </button>
+                </td>
+                {rg.days.map((_, i) => <td key={i} className="text-center">{set.has(i) ? <span className={`inline-block w-2 h-2 rounded-full ${i === n - 1 ? 'bg-yellow-400' : 'bg-sky-400'}`} /> : null}</td>)}
+                <td className="px-2 text-slate-400 text-center">{a.bars.length}</td>
+              </tr>
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="text-[11px] text-slate-500 mt-1">ეს აღწერაა: რა აინთო დიაპაზონში. „დიაპაზონში სადმე“ პირობად იქცევა ფანჯრად (მარკი ბოლო {n} ბარიდან ერთ-ერთზე), შეფასება კი ბოლო ბარიდან იწყება (შესვლა მომდევნო გახსნაზე).</div>
+    </div>
+  )
+}
+
 // ─────────────────────────── 🔬 Superchart bar → console ───────────────────────────
 function BarPicker({ onAdd }) {
   const atomLabel = useAtomLabels()
   const init = (() => { try { const v = JSON.parse(sessionStorage.getItem('analytics_bar') || 'null'); sessionStorage.removeItem('analytics_bar'); return v } catch (_) { return null } })()
-  const [tk, setTk] = useState(init?.ticker || ''); const [d, setD] = useState(init?.d || '')
-  const [r, setR] = useState(null); const [sel, setSel] = useState({}); const [busy, setBusy] = useState(false); const [open, setOpen] = useState(!!init)
-  const load = (t = tk, dd = d) => { if (!t || !dd) return; setBusy(true); setSel({}); api.analyticsBarAtoms(t, dd).then(setR).catch(e => setR({ error: String(e) })).finally(() => setBusy(false)) }
-  useEffect(() => { if (init) load(init.ticker, init.d) }, [])
+  const [tk, setTk] = useState(init?.ticker || ''); const [d, setD] = useState(init?.d || ''); const [d0, setD0] = useState(init?.d0 || '')
+  const [r, setR] = useState(null); const [rg, setRg] = useState(null); const [sel, setSel] = useState({}); const [busy, setBusy] = useState(false); const [open, setOpen] = useState(!!init)
+  const load = (t = tk, dd = d, a = d0) => {
+    if (!t || !dd) return; setBusy(true); setSel({})
+    if (a && a < dd) { setR(null); api.analyticsRangeAtoms(t, a, dd).then(setRg).catch(e => setRg({ error: String(e) })).finally(() => setBusy(false)) }
+    else { setRg(null); api.analyticsBarAtoms(t, dd).then(setR).catch(e => setR({ error: String(e) })).finally(() => setBusy(false)) }
+  }
+  useEffect(() => { if (init) load(init.ticker, init.d, init.d0 || '') }, [])
+  const okR = r && !r.error, okRg = rg && !rg.error
+  const cur = okR ? { ticker: r.ticker, d: r.d } : okRg ? { ticker: rg.ticker, d: rg.d1, d0: rg.d0 } : null   // ⛏ bar or range
   const groups = useMemo(() => {
     const g = {}; (r?.atoms || []).forEach(a => { (g[a.family] = g[a.family] || []).push(a) }); return Object.entries(g).sort((a, b) => a[0].localeCompare(b[0]))
   }, [r])
   const picked = Object.values(sel)
   const toggle = (k, term) => setSel(p => { const n = { ...p }; if (n[k]) delete n[k]; else n[k] = term; return n })
-  const [mine, setMine] = useState(null); const [mode, setMode] = useState('20y'); const [job, setJob] = useState(null)
+  const [mine, setMine] = useState(null); const [mode, setMode] = useState('20y'); const [job, setJob] = useState(null); const [hz, setHz] = useState('h10'); const [tol, setTol] = useState(1)
   const mBusy = job?.state === 'running'
   // ⛏ the search runs as a backend job: progress + log are polled; leaving the page does not stop it (id in localStorage)
   useEffect(() => {
@@ -289,25 +366,37 @@ function BarPicker({ onAdd }) {
     window.addEventListener('sachoki-mine-job', h)
     return () => { alive = false; clearTimeout(t); window.removeEventListener('sachoki-mine-job', h) }
   }, [])
-  const runMine = () => { setMine(null); api.analyticsMineStart(r.ticker, r.d, mode).then(v => v.job ? setMineJob(v.job) : setMine({ error: v.error })).catch(e => setMine({ error: String(e) })) }
+  const runMine = () => { setMine(null); api.analyticsMineStart(cur.ticker, cur.d, mode, cur.d0 || null, hz, tol).then(v => v.job ? setMineJob(v.job) : setMine({ error: v.error })).catch(e => setMine({ error: String(e) })) }
   const closeMine = () => { setMineJob(null); setMine(null); setJob(null) }
-  const selectAll = () => { const n = {}; r.context.forEach(c => { n[c.atom] = { atom: c.atom, in: [c.value] } }); r.atoms.forEach(a => { n[a.atom] = { atom: a.atom } }); setSel(n) }
+  const [how, setHow] = useState('any')        // range: a mark counts 'any' = anywhere in the range (window), 'last' = on the last bar
+  const rangeTerm = a => (how === 'last' && a.bars.includes(rg.n - 1)) ? { atom: a.atom } : { atom: a.atom, window: rg.n - 1 }
+  const selectAll = () => {
+    const n = {}
+    if (okRg) { rg.context.forEach(c => { n[c.atom] = { atom: c.atom, in: [c.values[rg.n - 1]] } }); rg.atoms.forEach(a => { n[a.atom] = rangeTerm(a) }) }
+    else { r.context.forEach(c => { n[c.atom] = { atom: c.atom, in: [c.value] } }); r.atoms.forEach(a => { n[a.atom] = { atom: a.atom } }) }
+    setSel(n)
+  }
   return (
     <div className="rounded border border-sky-900/60 bg-sky-950/20 p-2 mb-3">
-      <button onClick={() => setOpen(!open)} className="text-[12px] text-sky-200 font-semibold">{open ? '▾' : '▸'} 🔬 ბარიდან: აირჩიე მარკები კონკრეტული ბარიდან (Superchart-ში დააჭირე ბარს → „მარკები კონსოლში“)</button>
+      <button onClick={() => setOpen(!open)} className="text-[12px] text-sky-200 font-semibold">{open ? '▾' : '▸'} 🔬 ბარიდან / დიაპაზონიდან: აირჩიე მარკები ბარიდან ან დიაპაზონიდან (Superchart-ში დააჭირე ბარს, დიაპაზონისთვის მეორეზე Shift+დაჭერა)</button>
       {open && <div className="mt-2">
         <div className="flex flex-wrap gap-2 items-center text-[12px]">
           <input value={tk} onChange={e => setTk(e.target.value.toUpperCase())} placeholder="ტიკერი" className="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 w-24 font-mono" />
-          <input type="date" value={d} onChange={e => setD(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" />
+          <label className="text-slate-500" title="დიაპაზონის დასაწყისი (არასავალდებულო). ცარიელი = ერთი ბარი">დან <input type="date" value={d0} onChange={e => setD0(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
+          <label className="text-slate-500">{d0 ? 'მდე' : 'ბარი'} <input type="date" value={d} onChange={e => setD(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
+          {d0 && <button onClick={() => setD0('')} className="text-slate-500 hover:text-slate-300" title="დიაპაზონის მოხსნა — ერთი ბარი">✖</button>}
           <button onClick={() => load()} disabled={busy} className="px-2 py-0.5 rounded border border-slate-700 hover:bg-slate-800">{busy ? '…' : 'ჩატვირთვა'}</button>
           {r && !r.error && <span className="text-slate-400">{r.ticker} {r.d}: {r.atoms.length} მარკი{r.twins_merged ? ` (👯 ${r.twins_merged} ტყუპი სახელი გაერთიანდა)` : ''}{!r.eligible && ' · ⚠️ ეს ბარი Book21-ის სავაჭრო სამყაროში არ შედის'}</span>}
         </div>
         {r?.error && <div className="text-amber-300 text-[12px] mt-1">{r.error}</div>}
-        {!(r && !r.error) && job && <>
+        {rg?.error && <div className="text-amber-300 text-[12px] mt-1">{rg.error}</div>}
+        {okRg && <RangeGrid rg={rg} sel={sel} toggle={toggle} how={how} setHow={setHow} rangeTerm={rangeTerm} atomLabel={atomLabel} />}
+        {!okR && !okRg && job && <>
           <MineProgress job={job} onStop={() => api.analyticsJobCancel(job.id).then(() => window.dispatchEvent(new Event('sachoki-mine-job')))} onClose={closeMine} />
           {mine && <MineResult m={mine} onUse={terms => onAdd(terms, true)} />}
         </>}
-        {r && !r.error && <>
+        {(okR || okRg) && <>
+          {okR && <>
           <div className="text-[11px] text-slate-500 mt-2 mb-1">დააჭირე იმას, რისი შემოწმებაც გინდა (1-3 საუკეთესოა). ყვითელი 2021+ = ისტორია მხოლოდ 2021-07-დან.</div>
           <div className="mb-2"><span className="text-[11px] text-slate-400 mr-1">კონტექსტი:</span>{r.context.map(c => {
             const k = c.atom; const on = !!sel[k]
@@ -319,10 +408,11 @@ function BarPicker({ onAdd }) {
               return <button key={a.atom} onClick={() => toggle(a.atom, { atom: a.atom })} title={`${a.atom}${atomLabel(a.atom).full !== atomLabel(a.atom).label ? ` · ${atomLabel(a.atom).full}` : ''} · ${a.fires.toLocaleString()} fire 2004-26${a.alias?.length ? `\n👯 იგივე სიგნალი სხვა სახელით: ${a.alias.join(', ')}` : ''}`}
                 className={`font-mono mr-1 mb-1 px-1.5 py-0.5 rounded border ${on ? 'bg-sky-700 border-sky-500 text-white' : a.hist ? 'border-slate-700 text-slate-200 hover:bg-slate-800' : 'border-amber-800 text-amber-200 hover:bg-amber-950/40'}`}>{atomLabel(a.atom).label}{a.alias?.length ? <span className="opacity-60"> (={a.alias.length + 1})</span> : null}</button>
             })}</div>))}</div>
+          </>}
           <div className="flex gap-2 mt-2">
             <button disabled={!picked.length} onClick={() => onAdd(picked, false)} className="text-[12px] px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 disabled:opacity-40 text-white">➕ კომბინაციაში ({picked.length})</button>
             <button disabled={!picked.length} onClick={() => onAdd(picked, true)} className="text-[12px] px-2 py-1 rounded border border-sky-700 text-sky-200 hover:bg-sky-900/40 disabled:opacity-40">ჩანაცვლება და შეფასება</button>
-            <button onClick={selectAll} className="ml-auto text-[12px] px-2 py-1 rounded border border-slate-700 text-slate-300 hover:bg-slate-800" title="კონტექსტი + ყველა მარკი ამ ბარზე">☑ ყველას მონიშვნა</button>
+            <button onClick={selectAll} className="ml-auto text-[12px] px-2 py-1 rounded border border-slate-700 text-slate-300 hover:bg-slate-800" title={okRg ? 'კონტექსტი (ბოლო ბარის) + დიაპაზონის ყველა მარკი' : 'კონტექსტი + ყველა მარკი ამ ბარზე'}>☑ ყველას მონიშვნა</button>
             <button disabled={!picked.length} onClick={() => setSel({})} className="text-[12px] px-2 py-1 rounded border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40">✖ მონიშვნის მოხსნა</button>
           </div>
           <div className="flex flex-wrap gap-2 items-center mt-2 pt-2 border-t border-sky-900/40">
@@ -331,7 +421,13 @@ function BarPicker({ onAdd }) {
               <option value="20y">20 წელი: არჩევა 2004-14 → შემოწმება 2015-დღემდე (მხოლოდ 20-წლიანი მარკები)</option>
               <option value="2021">2021+: არჩევა 2021-07..2023 → შემოწმება 2024-დღემდე (ყველა მარკი)</option>
             </select>
-            <span className="text-[11px] text-slate-500">ამ ბარის მარკები + კონტექსტი → ყველა 1-, 2- და 3-იანი კომბინაცია</span>
+            <select value={hz} onChange={e => setHz(e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5" title="რომელი ჰორიზონტით დალაგდეს (ცხრილში ყველა ჩანს)">
+              <option value="h5">შემდეგი 5 დღე</option><option value="h10">შემდეგი 10 დღე</option><option value="h20">შემდეგი 20 დღე</option><option value="book60">Book60 (სტოპით, ≤ 60 ბარი)</option>
+            </select>
+            {okRg && <select value={tol} onChange={e => setTol(+e.target.value)} className="bg-slate-900 border border-slate-700 rounded text-[12px] px-1 py-0.5" title="სიგნალი თავის დღეზე ზუსტად, თუ ±1 დღით">
+              <option value={1}>დღე ±1</option><option value={0}>ზუსტი დღე</option>
+            </select>}
+            <span className="text-[11px] text-slate-500">{okRg ? `ცხრილის ყოველი ● = (სიგნალი, დღე) + „დიაპაზონში სადმე“ + ბოლო დღის კონტექსტი → 1-, 2- და 3-იანი „კოდები“ · ~2-10 წთ, ფონურ რეჟიმში` : 'ამ ბარის მარკები + კონტექსტი → ყველა 1-, 2- და 3-იანი კომბინაცია'}</span>
           </div>
           {job && <MineProgress job={job} onStop={() => api.analyticsJobCancel(job.id).then(() => window.dispatchEvent(new Event('sachoki-mine-job')))} onClose={closeMine} />}
           {mine && <MineResult m={mine} onUse={terms => onAdd(terms, true)} />}

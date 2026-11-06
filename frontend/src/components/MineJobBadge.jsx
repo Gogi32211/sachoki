@@ -24,7 +24,7 @@ export default function MineJobBadge({ hidden }) {
   return (
     <div className="fixed bottom-4 right-4 z-50 w-80 rounded-lg border border-amber-700/70 bg-slate-900/95 shadow-xl p-2 text-[12px] text-slate-200">
       <div className="flex items-center gap-2">
-        <b>⛏ {p.ticker} {p.d}</b><span className="text-slate-400">{p.mode === '2021' ? '2021+' : '20 წ.'}</span>
+        <b>⛏ {p.ticker} {p.d0 ? `${p.d0.slice(5)}→` : ''}{p.d}</b><span className="text-slate-400">{p.mode === '2021' ? '2021+' : '20 წ.'}</span>
         <span className={`ml-auto font-mono ${run ? 'text-amber-300' : j.state === 'done' ? 'text-emerald-300' : 'text-red-300'}`}>{run ? `${j.pct}%` : j.state === 'done' ? '✓ მზადაა' : j.state === 'cancelled' ? '⏹ შეჩერდა' : '✗ შეცდომა'}</span>
       </div>
       {run && <div className="h-1.5 rounded bg-slate-800 mt-1 overflow-hidden"><div className="h-full bg-amber-500 transition-all" style={{ width: `${j.pct}%` }} /></div>}

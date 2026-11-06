@@ -2312,14 +2312,28 @@ export default function SuperchartPanel({
     ? (typeof d === 'number' ? d : Math.floor(new Date(String(d).replace(' ', 'T')).getTime() / 1000))
     : String(d).slice(0, 10)), [isIntraday])
   const selIdx = useMemo(() => (selKey == null ? -1 : bars.findIndex(b => barKey(b.date) === selKey)), [bars, selKey, barKey])
-  useEffect(() => { setSelKey(null) }, [ticker, tf])
+  // 🔬 range (user 2026-11-06): Shift+click a second date (1D) → every bar from the selected one to it goes to the Analytics console
+  const [selEnd, setSelEnd] = useState(null)
+  const shiftRef = useRef(false)
+  useEffect(() => {
+    const d = e => { if (e.key === 'Shift') shiftRef.current = true }, u = e => { if (e.key === 'Shift') shiftRef.current = false }
+    const b = () => { shiftRef.current = false }
+    window.addEventListener('keydown', d); window.addEventListener('keyup', u); window.addEventListener('blur', b)
+    return () => { window.removeEventListener('keydown', d); window.removeEventListener('keyup', u); window.removeEventListener('blur', b) }
+  }, [])
+  const selEndIdx = useMemo(() => (selEnd == null || selKey == null ? -1 : bars.findIndex(b => barKey(b.date) === selEnd)), [bars, selEnd, selKey, barKey])
+  const rangeLo = selEndIdx >= 0 ? Math.min(selIdx, selEndIdx) : selIdx, rangeHi = selEndIdx >= 0 ? Math.max(selIdx, selEndIdx) : selIdx
+  useEffect(() => { setSelKey(null); setSelEnd(null) }, [ticker, tf])
   useEffect(() => {
     if (selKey == null) return
-    const h = e => { if (e.key === 'Escape') setSelKey(null) }
+    const h = e => { if (e.key === 'Escape') { setSelKey(null); setSelEnd(null) } }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
   }, [selKey])
-  const toggleSel = useCallback(key => setSelKey(prev => (prev === key ? null : key)), [])
+  const toggleSel = useCallback(key => {
+    if (shiftRef.current && !isIntraday && selKey != null && key !== selKey) { setSelEnd(prev => (prev === key ? null : key)); return }
+    setSelEnd(null); setSelKey(prev => (prev === key ? null : key))
+  }, [isIntraday, selKey])
   // 〰 FURIE curve of the selected bar: the best formula over its 32-bar segment (solid) and what it said for the next 5 bars
   // (dashed, where those bars exist) — /api/furie/fit
   const [furieFit, setFurieFit] = useState(null)
@@ -2368,14 +2382,15 @@ export default function SuperchartPanel({
   }, [bars, barKey, isIntraday, toggleSel])
   useEffect(() => {
     const sc = matrixRef.current
-    const th = selIdx >= 0 && sc ? sc.querySelector('thead tr')?.children[selIdx + 1] : null
+    const row = sc?.querySelector('thead tr'); const th = selIdx >= 0 && row ? row.children[selIdx + 1] : null
     if (!th) { setSelRect(null); return }
-    const left = th.offsetLeft, width = th.offsetWidth
+    const a = row.children[rangeLo + 1] || th, z = row.children[rangeHi + 1] || th
+    const left = a.offsetLeft, width = z.offsetLeft + z.offsetWidth - a.offsetLeft
     setSelRect({ left, width })
     const viewL = sc.scrollLeft + HDR_W, viewR = sc.scrollLeft + sc.clientWidth
     if (left < viewL || left + width > viewR)
       sc.scrollLeft = Math.max(0, left - HDR_W - (sc.clientWidth - HDR_W - width) / 2)
-  }, [selIdx, bars])
+  }, [selIdx, rangeLo, rangeHi, bars])
 
   // Stats rows sorted by selected column
   const sortedStats = useMemo(() => {
@@ -3375,7 +3390,19 @@ export default function SuperchartPanel({
             ref={matrixRef}
             className="relative overflow-x-auto overflow-y-hidden"
           >
-            {selKey != null && !isIntraday && (
+            {selKey != null && !isIntraday && rangeHi > rangeLo && (
+              <button
+                disabled={rangeHi - rangeLo + 1 > 60}
+                onClick={() => {
+                  try { sessionStorage.setItem('analytics_bar', JSON.stringify({ ticker, d: String(bars[rangeHi].date).slice(0, 10), d0: String(bars[rangeLo].date).slice(0, 10) })) } catch (_) {}
+                  window.dispatchEvent(new CustomEvent('sachoki-open-tab', { detail: 'analytics' }))
+                }}
+                className="fixed bottom-4 right-4 z-50 px-3 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 disabled:opacity-60 text-white text-[13px] shadow-lg"
+                title="Analytics კონსოლი გაიხსნება ამ დიაპაზონის ანატომიით: რომელი მარკი რომელ ბარზე აინთო">
+                🔬 {ticker} {String(bars[rangeLo].date).slice(5, 10)} → {String(bars[rangeHi].date).slice(5, 10)} ({rangeHi - rangeLo + 1} ბარი){rangeHi - rangeLo + 1 > 60 ? ' — მაქს. 60 ბარი' : ' — დიაპაზონი კონსოლში'}
+              </button>
+            )}
+            {selKey != null && !isIntraday && !(rangeHi > rangeLo) && (
               <button
                 onClick={() => {
                   try { sessionStorage.setItem('analytics_bar', JSON.stringify({ ticker, d: String(selKey).slice(0, 10) })) } catch (_) {}
@@ -3415,10 +3442,10 @@ export default function SuperchartPanel({
                   {bars.map((b, i) => (
                     <th key={i} style={{ width: CELL_W, minWidth: CELL_W }}
                         onClick={() => toggleSel(barKey(b.date))}
-                        title="დააჭირე — ეს დღე მოინიშნება გრაფიკზე (ისევ დაჭერა ან Esc — მოხსნა)"
+                        title="დააჭირე — ეს დღე მოინიშნება გრაფიკზე (ისევ დაჭერა ან Esc — მოხსნა) · Shift+დაჭერა მეორე დღეზე — დიაპაზონი (1D)"
                         className="font-normal px-0 py-0 text-center border-r border-white/[0.05] cursor-pointer hover:bg-white/[0.06]">
                       <div className="flex flex-col items-center gap-px pb-0.5">
-                        <span className={i === selIdx ? 'text-yellow-300 font-bold font-mono' : 'text-md-on-surface-var/70 font-mono'} style={{ fontSize: 13 }}>
+                        <span className={i === selIdx || (rangeHi > rangeLo && i >= rangeLo && i <= rangeHi) ? 'text-yellow-300 font-bold font-mono' : 'text-md-on-surface-var/70 font-mono'} style={{ fontSize: 13 }}>
                           {/* ⛔ removed from the date header 2026-10-09 (user) — the 💥15m row carries it (red < 2.5×). */}
                           {fmtDate(b.date, isIntraday)}
                         </span>
