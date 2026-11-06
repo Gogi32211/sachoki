@@ -5,6 +5,7 @@ import { TabGuide, AnalyticsMap, TAB_HELP } from './AnalyticsGuide'
 import { T } from './analyticsGlossary'
 import { api } from '../api'
 import { getMineJob, setMineJob } from '../lib/mineJob'
+import { useAtomLabels } from '../lib/atomLabel'
 
 // 🔬 Analytics Center — 🧪 console (phase 2, docs/analytics_brain_architecture.html N2.3).
 // Build ANY combination of Superchart marks, Edge fires, path features and context; one standard report per call.
@@ -208,8 +209,19 @@ function MineProgress({ job, onStop, onClose }) {
 }
 
 // ─────────────────────────── ⛏ bar miner result ───────────────────────────
+function TermChip({ t, label, alias, atomLabel }) {
+  if (t.in) return <span className="inline-block font-mono text-[11px] mr-1 mb-0.5 px-1.5 rounded border border-slate-700 text-slate-300">{label}</span>
+  const L = atomLabel(t.atom)
+  return <span title={`${L.raw}${L.full !== L.label ? ` · ${L.full}` : ''}${alias?.length ? `\n👯 = ${alias.join(', ')}` : ''}`}
+    className="inline-flex items-baseline gap-1 text-[11px] mr-1 mb-0.5 px-1.5 rounded border border-slate-700 bg-slate-900/60">
+    {L.row && <span className="text-[9px] uppercase tracking-wide text-slate-500">{L.row}</span>}
+    <span className={`font-mono font-semibold ${L.cls}`}>{L.label}</span>
+    {alias?.length ? <span className="text-slate-500">=×{alias.length + 1}</span> : null}
+  </span>
+}
+
 function MineResult({ m, onUse }) {
-  const [side, setSide] = useState('best')
+  const [side, setSide] = useState('best'); const atomLabel = useAtomLabels()
   if (m.error) return <div className="text-amber-300 text-[12px] mt-2">{m.error}</div>
   const rows = m[side] || []
   const cell = c => c ? <><span className={`font-mono ${tone(c.day_mean)}`}>{fmt(c.day_mean)}</span> <span className="text-slate-500">[{fmt(c.ci[0])}, {fmt(c.ci[1])}] · {c.days} დ.</span></> : <span className="text-slate-600">—</span>
@@ -231,7 +243,7 @@ function MineResult({ m, onUse }) {
           <thead className="bg-slate-900 text-slate-500"><tr>{['კომბინაცია', 'არჩევა', 'შემოწმება', 'ნიშანი', 'ტიკერი', ''].map(h => <th key={h} className="px-2 py-1 text-left font-medium whitespace-nowrap">{h}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => (
             <tr key={i} className="border-t border-slate-800 hover:bg-slate-800/40">
-              <td className="px-2 py-1">{r.labels.map((l, j) => <span key={j} title={r.aliases?.[j]?.length ? `👯 = ${r.aliases[j].join(', ')}` : undefined} className="inline-block font-mono text-[11px] mr-1 mb-0.5 px-1.5 rounded border border-slate-700 text-slate-200">{l}</span>)}</td>
+              <td className="px-2 py-1">{r.terms.map((t, j) => <TermChip key={j} t={t} label={r.labels[j]} alias={r.aliases?.[j]} atomLabel={atomLabel} />)}</td>
               <td className="px-2 py-1 whitespace-nowrap">{cell(r.select)}</td>
               <td className="px-2 py-1 whitespace-nowrap">{cell(r.check)}</td>
               <td className="px-2 py-1">{r.holds == null ? '—' : r.holds ? (r.check_ci_clear ? <span className="text-emerald-300" title="შემოწმებაში იგივე ნიშანი და CI 0-ს არ კვეთს">✓✓</span> : <span className="text-emerald-300/70" title="შემოწმებაში იგივე ნიშანი, მაგრამ CI 0-ს კვეთს">✓</span>) : <span className="text-red-300" title="შემოწმებაში ნიშანი შეიცვალა">✗</span>}</td>
@@ -246,6 +258,7 @@ function MineResult({ m, onUse }) {
 
 // ─────────────────────────── 🔬 Superchart bar → console ───────────────────────────
 function BarPicker({ onAdd }) {
+  const atomLabel = useAtomLabels()
   const init = (() => { try { const v = JSON.parse(sessionStorage.getItem('analytics_bar') || 'null'); sessionStorage.removeItem('analytics_bar'); return v } catch (_) { return null } })()
   const [tk, setTk] = useState(init?.ticker || ''); const [d, setD] = useState(init?.d || '')
   const [r, setR] = useState(null); const [sel, setSel] = useState({}); const [busy, setBusy] = useState(false); const [open, setOpen] = useState(!!init)
@@ -303,8 +316,8 @@ function BarPicker({ onAdd }) {
           <div className="max-h-[260px] overflow-auto space-y-1">{groups.map(([fam, xs]) => (
             <div key={fam} className="text-[11px]"><span className="text-slate-500 mr-1">{fam}</span>{xs.map(a => {
               const on = !!sel[a.atom]
-              return <button key={a.atom} onClick={() => toggle(a.atom, { atom: a.atom })} title={`${a.atom} · ${a.fires.toLocaleString()} fire 2004-26${a.alias?.length ? `\n👯 იგივე სიგნალი სხვა სახელით: ${a.alias.join(', ')}` : ''}`}
-                className={`font-mono mr-1 mb-1 px-1.5 py-0.5 rounded border ${on ? 'bg-sky-700 border-sky-500 text-white' : a.hist ? 'border-slate-700 text-slate-200 hover:bg-slate-800' : 'border-amber-800 text-amber-200 hover:bg-amber-950/40'}`}>{a.atom}{a.alias?.length ? <span className="opacity-60"> (={a.alias.length + 1})</span> : null}</button>
+              return <button key={a.atom} onClick={() => toggle(a.atom, { atom: a.atom })} title={`${a.atom}${atomLabel(a.atom).full !== atomLabel(a.atom).label ? ` · ${atomLabel(a.atom).full}` : ''} · ${a.fires.toLocaleString()} fire 2004-26${a.alias?.length ? `\n👯 იგივე სიგნალი სხვა სახელით: ${a.alias.join(', ')}` : ''}`}
+                className={`font-mono mr-1 mb-1 px-1.5 py-0.5 rounded border ${on ? 'bg-sky-700 border-sky-500 text-white' : a.hist ? 'border-slate-700 text-slate-200 hover:bg-slate-800' : 'border-amber-800 text-amber-200 hover:bg-amber-950/40'}`}>{atomLabel(a.atom).label}{a.alias?.length ? <span className="opacity-60"> (={a.alias.length + 1})</span> : null}</button>
             })}</div>))}</div>
           <div className="flex gap-2 mt-2">
             <button disabled={!picked.length} onClick={() => onAdd(picked, false)} className="text-[12px] px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 disabled:opacity-40 text-white">➕ კომბინაციაში ({picked.length})</button>
