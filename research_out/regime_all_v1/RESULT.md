@@ -23,3 +23,8 @@
 - What survives across regimes is what survived the 20-year retest: 🏆RS, 🕐DR, Coil-Floor and the RS-dip setups.
 
 Files: REGIME_CARDS_today_ANALOG.csv, REGIME_CARDS_all_cells.csv, REGIME_CARDS_prod_only_2021_26.csv, data/cells.parquet.
+
+**Post-result data fix (2026-11-07, commit after b0981e6).** The atom store now has a warm-up floor: no mark fires on a chain's first 20 bars. The suspect +3 atoms were the first bars of new listings.
+- Rebuilt store 2026-11-07T15:59:15.
+- PHYS:S0 is now −1.41, FUCHSIA_RL −2.62, wyc NEUTRAL −2.64 and GOG2 −2.43.
+- The sealed run used the earlier build. The G verdict does not depend on these few atoms, and their per-cell rows in the CSVs are void.
