@@ -1,0 +1,49 @@
+{
+ "name": "AR_003_INDUSTRY_LEAD_LAG",
+ "sealed": "2026-11-07",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I006",
+ "question": "Do small (bottom-half dollar-volume) stocks of an industry whose large firms led the cross-section of industries over the last 21 days, and which have not yet followed their leaders, out-perform the rest of the eligible universe over the Book 60-bar trade — and do the mirror laggards of the weakest industries under-perform?",
+ "mechanism": "Information about an industry is priced first in its large, widely followed firms; investors with limited attention (and analysts who neglect small firms) update the small members late, so the small firm's price catches up to the leaders' move over the following weeks (Hou 2007). The late updaters trade at stale prices against the informed; it persists because small, neglected stocks are costly to arbitrage.",
+ "source": "Hou (2007) 'Industry information diffusion and the lead-lag effect in stock returns', RFS 20(4); Hong, Torous & Valkanov (2007) 'Do industries lead stock markets?'",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)",
+  "data/sic_map.parquet = research_out/delist_v1/data/ref_tickers.parquet (ticker→CIK) × research_out/sector_style_v1/data/cik_sic_all.parquet (SEC submissions SIC), copied read-only; static current SIC, not point-in-time"
+ ],
+ "features": "Industry = 2-digit SIC of the chain (67xx, 99xx excluded). r21 = 21-bar return per chain on the close of d (22 consecutive bars, no seam |ln(1+r)|>0.69). Liquid = close ≥ 8 and close·avg_vol_20d ≥ 3 M. Per (d, industry) with ≥ 10 liquid members: leaders = top 30 % by dollar volume (order dv desc, sym), followers = bottom 50 %; L21 = equal mean r21 of leaders. Industries (≥ 20 per day) ranked by L21 into quintiles (order L21, sic2). Same-day ranks only.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_LAG_UP": {
+    "side": 1,
+    "definition": "follower in a top-quintile-L21 industry with own r21 < L21 (not yet followed up) → booster"
+   },
+   "H2_LAG_DOWN": {
+    "side": -1,
+    "definition": "follower in a bottom-quintile-L21 industry with own r21 > L21 (not yet followed down) → veto"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "2517d6bc24f07d2ade54b40170959e1256fff515771028432c9004ad7793a5d4",
+ "events_sha256": "bfeaffc5c7904bb90d76fc78a99ce199acdc9cc677d4db5c6b549d861cfc9ac9",
+ "contract": "PASS 2026-11-07 22:11 causality {'cut': '2010-06-30', 'full_before_cut': 243542, 'until_before_cut': 243542, 'only_full': 0, 'only_until': 0}",
+ "critic": "novelty: SECTOR_MASS_V1 / SECTOR_STYLE_V1 / E1_SECTOR_HEDGE_V1 use sector-ETF states or sector hedging of events; LEADER_BASE_V1 and lead-in-lag = the STOCK's RS vs its sector. None tests diffusion from an industry's large firms to its small firms. Not a knob-variant of AR_001 (overnight/intraday) or AR_002 (MAX). Known confound stated up front: H1 laggards have low own r21, so 1-month short-term reversal also predicts H1 + (and H2 −); A2 does not control own past return. Static SIC map = survivorship-free ref_tickers incl. delisted, but current SIC."
+}
