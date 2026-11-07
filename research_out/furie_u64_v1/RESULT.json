@@ -1,0 +1,1128 @@
+{
+ "seal": "d4974a2c17240b66",
+ "universe_eligible": 13802952,
+ "first_test_overlap": {
+  "U64_over_DN64_MINE": 0.388,
+  "STOP_both": false,
+  "bars_MINE": {
+   "DN64": 2091271,
+   "U64": 811779,
+   "PLAIN": 1279492
+  }
+ },
+ "H1_U64": {
+  "MINE": {
+   "n": 141472,
+   "mean": 0.121,
+   "median": -1.747
+  },
+  "VERIFY": {
+   "n": 166691,
+   "mean": 0.089,
+   "median": -1.631
+  },
+  "HOLDOUT": {
+   "n": 92695,
+   "mean": -0.061,
+   "median": -3.254
+  },
+  "MINE+VERIFY": {
+   "n": 308163,
+   "mean": 0.104,
+   "block_bound": 0.02,
+   "day_bound": 0.032,
+   "years_sign": "14/18",
+   "median_year": 0.115,
+   "worst_year": -0.315,
+   "worst_3yr_block": -0.029,
+   "max_year_share": 0.254,
+   "unique_days": 4383,
+   "tickers": 8662,
+   "verdict": "NULL"
+  },
+  "first_test": {
+   "MINE_mean": 0.121,
+   "STOP": true
+  },
+  "TA": {
+   "MINE": {
+    "n": 141472,
+    "mean": 0.122,
+    "median": -1.717
+   },
+   "VERIFY": {
+    "n": 166691,
+    "mean": 0.064,
+    "median": -1.634
+   },
+   "HOLDOUT": {
+    "n": 92695,
+    "mean": -0.047,
+    "median": -3.205
+   },
+   "MINE+VERIFY": {
+    "n": 308163,
+    "mean": 0.09,
+    "median": -1.676
+   }
+  },
+  "trend_condition": false,
+  "verdict": "STOP",
+  "by_year": {
+   "2004": {
+    "n": 12438,
+    "days": 203,
+    "mean": 0.366,
+    "median": -0.781,
+    "day_mean": 0.3,
+    "bear": false
+   },
+   "2005": {
+    "n": 16271,
+    "days": 251,
+    "mean": 0.179,
+    "median": -0.984,
+    "day_mean": -0.094,
+    "bear": false
+   },
+   "2006": {
+    "n": 18084,
+    "days": 250,
+    "mean": 0.158,
+    "median": -1.066,
+    "day_mean": 0.45,
+    "bear": false
+   },
+   "2007": {
+    "n": 19431,
+    "days": 250,
+    "mean": -0.315,
+    "median": -3.825,
+    "day_mean": -0.257,
+    "bear": false
+   },
+   "2008": {
+    "n": 18306,
+    "days": 252,
+    "mean": 0.134,
+    "median": -1.465,
+    "day_mean": 0.21,
+    "bear": true
+   },
+   "2009": {
+    "n": 13678,
+    "days": 251,
+    "mean": 0.316,
+    "median": -2.088,
+    "day_mean": -0.006,
+    "bear": false
+   },
+   "2010": {
+    "n": 15087,
+    "days": 251,
+    "mean": 0.255,
+    "median": -1.257,
+    "day_mean": -0.132,
+    "bear": false
+   },
+   "2011": {
+    "n": 17020,
+    "days": 251,
+    "mean": 0.13,
+    "median": -1.834,
+    "day_mean": 0.163,
+    "bear": true
+   },
+   "2012": {
+    "n": 14508,
+    "days": 249,
+    "mean": 0.009,
+    "median": -0.844,
+    "day_mean": -0.135,
+    "bear": false
+   },
+   "2013": {
+    "n": 15929,
+    "days": 251,
+    "mean": 0.099,
+    "median": -0.452,
+    "day_mean": 0.067,
+    "bear": false
+   },
+   "2014": {
+    "n": 18943,
+    "days": 251,
+    "mean": -0.085,
+    "median": -1.259,
+    "day_mean": -0.002,
+    "bear": false
+   },
+   "2015": {
+    "n": 20409,
+    "days": 251,
+    "mean": -0.012,
+    "median": -2.918,
+    "day_mean": -0.072,
+    "bear": true
+   },
+   "2016": {
+    "n": 18480,
+    "days": 251,
+    "mean": 0.01,
+    "median": -0.772,
+    "day_mean": -0.031,
+    "bear": true
+   },
+   "2017": {
+    "n": 17891,
+    "days": 250,
+    "mean": -0.044,
+    "median": -1.064,
+    "day_mean": -0.116,
+    "bear": false
+   },
+   "2018": {
+    "n": 21130,
+    "days": 250,
+    "mean": 0.123,
+    "median": -2.471,
+    "day_mean": 0.263,
+    "bear": true
+   },
+   "2019": {
+    "n": 16766,
+    "days": 251,
+    "mean": 0.044,
+    "median": -1.43,
+    "day_mean": -0.241,
+    "bear": false
+   },
+   "2020": {
+    "n": 19027,
+    "days": 252,
+    "mean": 0.107,
+    "median": -1.174,
+    "day_mean": -0.053,
+    "bear": true
+   },
+   "2021": {
+    "n": 23464,
+    "days": 251,
+    "mean": 0.564,
+    "median": -2.482,
+    "day_mean": 0.217,
+    "bear": false
+   },
+   "2022": {
+    "n": 21926,
+    "days": 250,
+    "mean": 0.109,
+    "median": -3.34,
+    "day_mean": 0.231,
+    "bear": true
+   },
+   "2023": {
+    "n": 18597,
+    "days": 249,
+    "mean": -0.025,
+    "median": -2.996,
+    "day_mean": -0.14,
+    "bear": false
+   },
+   "2024": {
+    "n": 20539,
+    "days": 251,
+    "mean": -0.087,
+    "median": -2.634,
+    "day_mean": -0.481,
+    "bear": false
+   },
+   "2025": {
+    "n": 19727,
+    "days": 249,
+    "mean": -0.153,
+    "median": -3.283,
+    "day_mean": -0.525,
+    "bear": false
+   },
+   "2026": {
+    "n": 11906,
+    "days": 156,
+    "mean": -0.233,
+    "median": -4.703,
+    "day_mean": -0.299,
+    "bear": false
+   }
+  },
+  "by_spy_regime": {
+   "MINE": {
+    "SPY↑ calm": {
+     "n": 51251,
+     "days": 814,
+     "mean": 0.123,
+     "median": -1.641,
+     "day_mean": 0.018
+    },
+    "SPY↑ volatile": {
+     "n": 39594,
+     "days": 653,
+     "mean": 0.094,
+     "median": -1.871,
+     "day_mean": -0.147
+    },
+    "SPY↓ calm": {
+     "n": 2999,
+     "days": 37,
+     "mean": -0.355,
+     "median": -0.768,
+     "day_mean": -0.308
+    },
+    "SPY↓ volatile": {
+     "n": 42083,
+     "days": 584,
+     "mean": 0.164,
+     "median": -1.836,
+     "day_mean": 0.178
+    }
+   },
+   "VERIFY": {
+    "SPY↑ calm": {
+     "n": 97568,
+     "days": 1284,
+     "mean": 0.072,
+     "median": -1.535,
+     "day_mean": 0.001
+    },
+    "SPY↑ volatile": {
+     "n": 49074,
+     "days": 709,
+     "mean": 0.05,
+     "median": -1.952,
+     "day_mean": 0.021
+    },
+    "SPY↓ calm": {
+     "n": 254,
+     "days": 3,
+     "mean": -0.24,
+     "median": -0.861,
+     "day_mean": 0.19
+    },
+    "SPY↓ volatile": {
+     "n": 19795,
+     "days": 227,
+     "mean": 0.278,
+     "median": -1.339,
+     "day_mean": 0.275
+    }
+   },
+   "HOLDOUT": {
+    "SPY↑ calm": {
+     "n": 33823,
+     "days": 415,
+     "mean": -0.248,
+     "median": -3.363,
+     "day_mean": -0.217
+    },
+    "SPY↑ volatile": {
+     "n": 33792,
+     "days": 457,
+     "mean": 0.02,
+     "median": -3.105,
+     "day_mean": -0.357
+    },
+    "SPY↓ calm": {
+     "n": 61,
+     "days": 1,
+     "mean": -0.828,
+     "median": -2.582,
+     "day_mean": -0.828
+    },
+    "SPY↓ volatile": {
+     "n": 25019,
+     "days": 282,
+     "mean": 0.083,
+     "median": -3.34,
+     "day_mean": -0.075
+    }
+   }
+  },
+  "bands": {
+   "<21": {
+    "n": 92536,
+    "mean": 0.067,
+    "median": -2.49
+   },
+   "21-89": {
+    "n": 177477,
+    "mean": 0.116,
+    "median": -1.285
+   },
+   ">=89": {
+    "n": 38150,
+    "mean": 0.137,
+    "median": -1.777
+   }
+  },
+  "by_128_arrow": {
+   "128↓": {
+    "n": 147884,
+    "mean": 0.135,
+    "median": -1.77
+   },
+   "128→": {
+    "n": 24600,
+    "mean": 0.082,
+    "median": -0.925
+   },
+   "128↑": {
+    "n": 135679,
+    "mean": 0.074,
+    "median": -1.747
+   }
+  }
+ },
+ "H2_BEND_OVER_DOWN": {
+  "MINE": {
+   "n": 141472,
+   "mean": 0.021,
+   "median": -1.751
+  },
+  "VERIFY": {
+   "n": 166691,
+   "mean": 0.09,
+   "median": -1.607
+  },
+  "HOLDOUT": {
+   "n": 92695,
+   "mean": 0.066,
+   "median": -3.138
+  },
+  "MINE+VERIFY": {
+   "n": 308163,
+   "mean": 0.058,
+   "block_bound": -0.05,
+   "day_bound": -0.022,
+   "years_sign": "9/18",
+   "median_year": -0.002,
+   "worst_year": -0.331,
+   "worst_3yr_block": -0.125,
+   "max_year_share": 0.295,
+   "unique_days": 4383,
+   "tickers": 8662,
+   "verdict": "NULL"
+  },
+  "first_test": {
+   "MINE_mean": 0.021,
+   "STOP": true
+  },
+  "verdict": "STOP",
+  "by_year": {
+   "2004": {
+    "n": 12438,
+    "days": 203,
+    "mean": 0.673,
+    "median": -0.49,
+    "day_mean": 0.438,
+    "bear": false
+   },
+   "2005": {
+    "n": 16271,
+    "days": 251,
+    "mean": 0.046,
+    "median": -1.063,
+    "day_mean": -0.193,
+    "bear": false
+   },
+   "2006": {
+    "n": 18084,
+    "days": 250,
+    "mean": 0.189,
+    "median": -1.057,
+    "day_mean": 0.325,
+    "bear": false
+   },
+   "2007": {
+    "n": 19431,
+    "days": 250,
+    "mean": -0.32,
+    "median": -3.726,
+    "day_mean": -0.176,
+    "bear": false
+   },
+   "2008": {
+    "n": 18306,
+    "days": 252,
+    "mean": -0.058,
+    "median": -1.499,
+    "day_mean": 0.062,
+    "bear": true
+   },
+   "2009": {
+    "n": 13678,
+    "days": 251,
+    "mean": 0.212,
+    "median": -2.013,
+    "day_mean": -0.268,
+    "bear": false
+   },
+   "2010": {
+    "n": 15087,
+    "days": 251,
+    "mean": -0.15,
+    "median": -1.518,
+    "day_mean": -0.405,
+    "bear": false
+   },
+   "2011": {
+    "n": 17020,
+    "days": 251,
+    "mean": -0.079,
+    "median": -1.872,
+    "day_mean": -0.123,
+    "bear": true
+   },
+   "2012": {
+    "n": 14508,
+    "days": 249,
+    "mean": -0.083,
+    "median": -0.958,
+    "day_mean": -0.188,
+    "bear": false
+   },
+   "2013": {
+    "n": 15929,
+    "days": 251,
+    "mean": 0.117,
+    "median": -0.435,
+    "day_mean": 0.221,
+    "bear": false
+   },
+   "2014": {
+    "n": 18943,
+    "days": 251,
+    "mean": -0.331,
+    "median": -1.475,
+    "day_mean": -0.129,
+    "bear": false
+   },
+   "2015": {
+    "n": 20409,
+    "days": 251,
+    "mean": 0.226,
+    "median": -2.876,
+    "day_mean": 0.204,
+    "bear": true
+   },
+   "2016": {
+    "n": 18480,
+    "days": 251,
+    "mean": -0.051,
+    "median": -0.79,
+    "day_mean": 0.219,
+    "bear": true
+   },
+   "2017": {
+    "n": 17891,
+    "days": 250,
+    "mean": -0.066,
+    "median": -1.023,
+    "day_mean": -0.081,
+    "bear": false
+   },
+   "2018": {
+    "n": 21130,
+    "days": 250,
+    "mean": 0.153,
+    "median": -2.353,
+    "day_mean": 0.362,
+    "bear": true
+   },
+   "2019": {
+    "n": 16766,
+    "days": 251,
+    "mean": 0.211,
+    "median": -1.142,
+    "day_mean": -0.087,
+    "bear": false
+   },
+   "2020": {
+    "n": 19027,
+    "days": 252,
+    "mean": -0.096,
+    "median": -1.326,
+    "day_mean": -0.252,
+    "bear": true
+   },
+   "2021": {
+    "n": 23464,
+    "days": 251,
+    "mean": 0.584,
+    "median": -2.578,
+    "day_mean": 0.183,
+    "bear": false
+   },
+   "2022": {
+    "n": 21926,
+    "days": 250,
+    "mean": -0.206,
+    "median": -3.362,
+    "day_mean": -0.007,
+    "bear": true
+   },
+   "2023": {
+    "n": 18597,
+    "days": 249,
+    "mean": 0.114,
+    "median": -2.778,
+    "day_mean": -0.066,
+    "bear": false
+   },
+   "2024": {
+    "n": 20539,
+    "days": 251,
+    "mean": 0.171,
+    "median": -2.485,
+    "day_mean": -0.31,
+    "bear": false
+   },
+   "2025": {
+    "n": 19727,
+    "days": 249,
+    "mean": 0.454,
+    "median": -3.037,
+    "day_mean": -0.221,
+    "bear": false
+   },
+   "2026": {
+    "n": 11906,
+    "days": 156,
+    "mean": -0.329,
+    "median": -4.893,
+    "day_mean": -0.288,
+    "bear": false
+   }
+  },
+  "by_spy_regime": {
+   "MINE": {
+    "SPY↑ calm": {
+     "n": 51251,
+     "days": 814,
+     "mean": 0.139,
+     "median": -1.577,
+     "day_mean": -0.09
+    },
+    "SPY↑ volatile": {
+     "n": 39594,
+     "days": 653,
+     "mean": -0.042,
+     "median": -1.975,
+     "day_mean": -0.198
+    },
+    "SPY↓ calm": {
+     "n": 2999,
+     "days": 37,
+     "mean": -0.596,
+     "median": -1.056,
+     "day_mean": -0.518
+    },
+    "SPY↓ volatile": {
+     "n": 42083,
+     "days": 584,
+     "mean": -0.132,
+     "median": -1.891,
+     "day_mean": -0.153
+    }
+   },
+   "VERIFY": {
+    "SPY↑ calm": {
+     "n": 97568,
+     "days": 1284,
+     "mean": 0.103,
+     "median": -1.472,
+     "day_mean": 0.071
+    },
+    "SPY↑ volatile": {
+     "n": 49074,
+     "days": 709,
+     "mean": -0.109,
+     "median": -2.068,
+     "day_mean": 0.005
+    },
+    "SPY↓ calm": {
+     "n": 254,
+     "days": 3,
+     "mean": 0.441,
+     "median": -0.101,
+     "day_mean": 0.952
+    },
+    "SPY↓ volatile": {
+     "n": 19795,
+     "days": 227,
+     "mean": 0.514,
+     "median": -1.165,
+     "day_mean": 0.587
+    }
+   },
+   "HOLDOUT": {
+    "SPY↑ calm": {
+     "n": 33823,
+     "days": 415,
+     "mean": -0.182,
+     "median": -3.234,
+     "day_mean": -0.237
+    },
+    "SPY↑ volatile": {
+     "n": 33792,
+     "days": 457,
+     "mean": 0.289,
+     "median": -2.935,
+     "day_mean": -0.178
+    },
+    "SPY↓ calm": {
+     "n": 61,
+     "days": 1,
+     "mean": 0.541,
+     "median": -1.213,
+     "day_mean": 0.541
+    },
+    "SPY↓ volatile": {
+     "n": 25019,
+     "days": 282,
+     "mean": 0.101,
+     "median": -3.396,
+     "day_mean": -0.06
+    }
+   }
+  },
+  "bands": {
+   "<21": {
+    "n": 92536,
+    "mean": 0.009,
+    "median": -2.477
+   },
+   "21-89": {
+    "n": 177477,
+    "mean": 0.077,
+    "median": -1.271
+   },
+   ">=89": {
+    "n": 38150,
+    "mean": 0.09,
+    "median": -1.827
+   }
+  },
+  "by_128_arrow": {
+   "128↓": {
+    "n": 147884,
+    "mean": 0.075,
+    "median": -1.753
+   },
+   "128→": {
+    "n": 24600,
+    "mean": 0.034,
+    "median": -0.927
+   },
+   "128↑": {
+    "n": 135679,
+    "mean": 0.045,
+    "median": -1.737
+   }
+  }
+ },
+ "descriptive": {
+  "k64_terciles": {
+   "cuts": [
+    0.029,
+    0.067
+   ],
+   "T1": {
+    "MINE": {
+     "n": 47383,
+     "days": 2141,
+     "mean": 0.156,
+     "median": -1.162,
+     "day_mean": 0.033
+    },
+    "VERIFY": {
+     "n": 59158,
+     "days": 2202,
+     "mean": 0.052,
+     "median": -0.908,
+     "day_mean": -0.053
+    },
+    "HOLDOUT": {
+     "n": 29730,
+     "days": 1148,
+     "mean": 0.141,
+     "median": -2.182,
+     "day_mean": -0.004
+    }
+   },
+   "T2": {
+    "MINE": {
+     "n": 46122,
+     "days": 2137,
+     "mean": 0.102,
+     "median": -1.595,
+     "day_mean": 0.011
+    },
+    "VERIFY": {
+     "n": 54050,
+     "days": 2199,
+     "mean": 0.048,
+     "median": -1.451,
+     "day_mean": 0.026
+    },
+    "HOLDOUT": {
+     "n": 30301,
+     "days": 1144,
+     "mean": 0.041,
+     "median": -2.918,
+     "day_mean": -0.105
+    }
+   },
+   "T3": {
+    "MINE": {
+     "n": 47967,
+     "days": 2143,
+     "mean": 0.105,
+     "median": -2.529,
+     "day_mean": -0.07
+    },
+    "VERIFY": {
+     "n": 53483,
+     "days": 2206,
+     "mean": 0.173,
+     "median": -2.752,
+     "day_mean": -0.004
+    },
+    "HOLDOUT": {
+     "n": 32664,
+     "days": 1148,
+     "mean": -0.34,
+     "median": -4.446,
+     "day_mean": -0.652
+    }
+   }
+  },
+  "s64_depth": {
+   "-0.05..-0.5": {
+    "MINE": {
+     "n": 66616,
+     "days": 2151,
+     "mean": 0.147,
+     "median": -1.194,
+     "day_mean": 0.122
+    },
+    "VERIFY": {
+     "n": 83012,
+     "days": 2208,
+     "mean": 0.065,
+     "median": -0.946,
+     "day_mean": 0.048
+    },
+    "HOLDOUT": {
+     "n": 40706,
+     "days": 1148,
+     "mean": -0.02,
+     "median": -2.321,
+     "day_mean": -0.072
+    }
+   },
+   "-0.5..-1.5": {
+    "MINE": {
+     "n": 56051,
+     "days": 2142,
+     "mean": 0.224,
+     "median": -1.829,
+     "day_mean": 0.105
+    },
+    "VERIFY": {
+     "n": 62961,
+     "days": 2205,
+     "mean": 0.077,
+     "median": -1.866,
+     "day_mean": -0.054
+    },
+    "HOLDOUT": {
+     "n": 36861,
+     "days": 1151,
+     "mean": 0.223,
+     "median": -3.25,
+     "day_mean": 0.176
+    }
+   },
+   "< -1.5": {
+    "MINE": {
+     "n": 18805,
+     "days": 1948,
+     "mean": -0.277,
+     "median": -3.803,
+     "day_mean": -0.984
+    },
+    "VERIFY": {
+     "n": 20718,
+     "days": 2085,
+     "mean": 0.227,
+     "median": -4.251,
+     "day_mean": -0.128
+    },
+    "HOLDOUT": {
+     "n": 15128,
+     "days": 1127,
+     "mean": -0.864,
+     "median": -5.696,
+     "day_mean": -1.951
+    }
+   }
+  },
+  "by_k128": {
+   "k128>0": {
+    "MINE": {
+     "n": 52196,
+     "days": 2139,
+     "mean": 0.226,
+     "median": -2.005,
+     "day_mean": 0.142
+    },
+    "VERIFY": {
+     "n": 59582,
+     "days": 2198,
+     "mean": 0.07,
+     "median": -1.926,
+     "day_mean": -0.19
+    },
+    "HOLDOUT": {
+     "n": 33532,
+     "days": 1150,
+     "mean": 0.254,
+     "median": -3.286,
+     "day_mean": -0.032
+    }
+   },
+   "k128<=0": {
+    "MINE": {
+     "n": 89276,
+     "days": 2148,
+     "mean": 0.06,
+     "median": -1.591,
+     "day_mean": -0.086
+    },
+    "VERIFY": {
+     "n": 107109,
+     "days": 2219,
+     "mean": 0.1,
+     "median": -1.474,
+     "day_mean": 0.141
+    },
+    "HOLDOUT": {
+     "n": 59163,
+     "days": 1150,
+     "mean": -0.24,
+     "median": -3.231,
+     "day_mean": -0.412
+    }
+   }
+  },
+  "short_state": {
+   "12↑32↑": {
+    "MINE": {
+     "n": 25434,
+     "days": 2038,
+     "mean": -0.064,
+     "median": -1.958,
+     "day_mean": -0.298
+    },
+    "VERIFY": {
+     "n": 29278,
+     "days": 2136,
+     "mean": -0.1,
+     "median": -1.885,
+     "day_mean": -0.202
+    },
+    "HOLDOUT": {
+     "n": 16045,
+     "days": 1122,
+     "mean": -0.032,
+     "median": -3.695,
+     "day_mean": -0.272
+    }
+   },
+   "12↓32↓": {
+    "MINE": {
+     "n": 73721,
+     "days": 2149,
+     "mean": 0.198,
+     "median": -1.667,
+     "day_mean": 0.172
+    },
+    "VERIFY": {
+     "n": 87569,
+     "days": 2214,
+     "mean": 0.041,
+     "median": -1.58,
+     "day_mean": 0.001
+    },
+    "HOLDOUT": {
+     "n": 49191,
+     "days": 1151,
+     "mean": 0.09,
+     "median": -2.954,
+     "day_mean": -0.161
+    }
+   },
+   "mixed": {
+    "MINE": {
+     "n": 42317,
+     "days": 2138,
+     "mean": 0.098,
+     "median": -1.744,
+     "day_mean": -0.028
+    },
+    "VERIFY": {
+     "n": 49844,
+     "days": 2203,
+     "mean": 0.286,
+     "median": -1.578,
+     "day_mean": 0.128
+    },
+    "HOLDOUT": {
+     "n": 27459,
+     "days": 1147,
+     "mean": -0.35,
+     "median": -3.426,
+     "day_mean": -0.677
+    }
+   }
+  },
+  "turns_within_10_NOT_TRADEABLE": {
+   "turned": {
+    "MINE": {
+     "n": 124376,
+     "days": 2159,
+     "mean": 0.732,
+     "median": -1.23,
+     "day_mean": 0.697
+    },
+    "VERIFY": {
+     "n": 147297,
+     "days": 2220,
+     "mean": 0.717,
+     "median": -1.113,
+     "day_mean": 0.84
+    },
+    "HOLDOUT": {
+     "n": 79313,
+     "days": 1150,
+     "mean": 0.861,
+     "median": -2.521,
+     "day_mean": 0.784
+    }
+   },
+   "not": {
+    "MINE": {
+     "n": 17096,
+     "days": 1968,
+     "mean": -4.326,
+     "median": -4.764,
+     "day_mean": -5.161
+    },
+    "VERIFY": {
+     "n": 19394,
+     "days": 2099,
+     "mean": -4.675,
+     "median": -5.131,
+     "day_mean": -6.267
+    },
+    "HOLDOUT": {
+     "n": 13382,
+     "days": 1118,
+     "mean": -5.528,
+     "median": -6.361,
+     "day_mean": -6.602
+    }
+   }
+  },
+  "plain_falling_64": {
+   "MINE": {
+    "n": 174642,
+    "days": 2165,
+    "mean": 0.044,
+    "median": -1.722,
+    "day_mean": 0.066
+   },
+   "VERIFY": {
+    "n": 207082,
+    "days": 2231,
+    "mean": 0.053,
+    "median": -1.626,
+    "day_mean": 0.04
+   },
+   "HOLDOUT": {
+    "n": 113366,
+    "days": 1161,
+    "mean": -0.028,
+    "median": -3.21,
+    "day_mean": -0.086
+   }
+  },
+  "all_eligible": {
+   "MINE": {
+    "n": 4719510,
+    "days": 2207,
+    "mean": -0.004,
+    "median": -1.766,
+    "day_mean": -0.162
+   },
+   "VERIFY": {
+    "n": 5676022,
+    "days": 2257,
+    "mean": 0.024,
+    "median": -1.547,
+    "day_mean": 0.111
+   },
+   "HOLDOUT": {
+    "n": 3104166,
+    "days": 1187,
+    "mean": 0.015,
+    "median": -3.053,
+    "day_mean": 0.012
+   }
+  },
+  "AMD_reference": {
+   "MINE": {
+    "n": 34,
+    "mean": -4.652,
+    "median": -8.634
+   },
+   "VERIFY": {
+    "n": 34,
+    "mean": 12.498,
+    "median": 8.176
+   },
+   "HOLDOUT": {
+    "n": 33,
+    "mean": 10.575,
+    "median": -2.306
+   }
+  },
+  "CAR_reference": {
+   "MINE": {
+    "n": 36,
+    "mean": -1.826,
+    "median": -3.583
+   },
+   "VERIFY": {
+    "n": 59,
+    "mean": 5.235,
+    "median": -4.124
+   },
+   "HOLDOUT": {
+    "n": 36,
+    "mean": 2.59,
+    "median": -7.081
+   }
+  }
+ },
+ "k_pass": 0
+}
