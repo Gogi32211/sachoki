@@ -4882,6 +4882,21 @@ def api_analytics_situation_zones(body: dict = Body(...)):
     return zones(body.get("ticker"), body.get("words"), body.get("terms") or None, int(body.get("gap", 2)))
 
 
+@app.get("/api/analytics/studies")
+def api_analytics_studies():
+    """📊 კვლევები: every sealed study in the ledger (+ question, verdicts, card present). Module reloaded per call (cheap) so card
+    schema changes need no backend restart."""
+    import importlib, analytics.studies as _S
+    return importlib.reload(_S).index()
+
+
+@app.get("/api/analytics/studies/{study_dir}")
+def api_analytics_study_card(study_dir: str):
+    """📊 one study's standard card (research_out/<dir>/card.json, else spec + RESULT.md fallback)."""
+    import importlib, analytics.studies as _S
+    return importlib.reload(_S).card(study_dir)
+
+
 @app.post("/api/analytics/situation-summary")
 def api_analytics_situation_summary(body: dict = Body(...)):
     """☁️ picker: zones / open-today per saved situation on one ticker."""

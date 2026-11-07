@@ -1,0 +1,83 @@
+{
+ "name": "REGIME_SPLIT_V1",
+ "dir": "regime_split_v1",
+ "seal": "0570d6b811a18ab4",
+ "sealed": "2026-11-07",
+ "question": "Follow-up to REGIME_ANALOG_V1 (0/6 on today-like days). User: test the REST of the market separately, split into two segments. Do the six signals work in STRESS or in BROAD-RISE regimes of 2004-21?",
+ "verdict": "0/12",
+ "summary": "რეჟიმი წყვეტს, რომელი სიგნალი მუშაობს: მშვიდზე Coil/HB15, სტრესში Washout/G3 (post-hoc).",
+ "kpis": [],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "სიგნალი × რეჟიმი (60 დღის ჭარბი, 2004-21)",
+   "cols": [
+    "",
+    "დღევანდელის მსგავსი",
+    "სტრესი",
+    "ფართო ზრდა",
+    "სტრესი ვერდ.",
+    "ფართო ვერდ."
+   ],
+   "rows": [
+    [
+     "HB15",
+     "+0.43",
+     "+0.04",
+     "+0.31",
+     "STOP",
+     "WEAK"
+    ],
+    [
+     "G3_GAP",
+     "-0.50",
+     "+0.42",
+     "-0.09",
+     "NULL",
+     "STOP"
+    ],
+    [
+     "WASHOUT",
+     "-0.20",
+     "+0.67",
+     "-0.41",
+     "WEAK",
+     "STOP"
+    ],
+    [
+     "T1_CAPBOUNCE",
+     "+1.13",
+     "-0.80",
+     "+0.27",
+     "STOP",
+     "STOP"
+    ],
+    [
+     "DL1",
+     "-0.84",
+     "-0.01",
+     "+0.23",
+     "NULL",
+     "STOP"
+    ],
+    [
+     "ATOMIC",
+     "-0.11",
+     "+0.18",
+     "-0.07",
+     "STOP",
+     "STOP"
+    ],
+    [
+     "COIL",
+     "+0.92",
+     "+0.12",
+     "+0.84",
+     "—",
+     "—"
+    ]
+   ]
+  }
+ ],
+ "notes": []
+}

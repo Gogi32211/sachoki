@@ -1,0 +1,91 @@
+{
+ "name": "REGIME_ANALOG_V1",
+ "dir": "regime_analog_v1",
+ "seal": "1265bf2ad9ca874f",
+ "sealed": "2026-11-07",
+ "question": "User 2026-11-07: a pooled 20-year test is the wrong question because markets change. Right question: does a signal work in markets LIKE TODAY'S? Today's regime (2026-10-28, 20-day means): SPY +5.9 % over EMA200, calm (vol 0.62 %/day), median ATR 3.2 %, momentum factor -9.4 % (rotation: last quarter's losers beat winners), breadth 49 % above EMA200 (narrow). For six signals that looked good on 2021-26, is the 60-bar excess positive on fires during the 2004-21 days closest to this regime?",
+ "verdict": "0/6",
+ "summary": "დღევანდელის მსგავს ბაზარზე შემობრუნების setup-ები ისტორიულად ყველაზე ცუდად მუშაობდა.",
+ "kpis": [],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ანალოგი vs შორს",
+   "cols": [
+    "",
+    "ანალოგი",
+    "შორს",
+    "2004-12",
+    "2013-21",
+    "placebo pct",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "S1_HB15",
+     "+0.43",
+     "+0.20",
+     "-0.25",
+     "+0.67",
+     "0.78",
+     "STOP"
+    ],
+    [
+     "S2_G3_GAP",
+     "-0.50",
+     "+0.27",
+     "+1.26",
+     "-0.83",
+     "0.05",
+     "NULL"
+    ],
+    [
+     "S3_WASHOUT",
+     "-0.20",
+     "+0.19",
+     "+0.97",
+     "-0.47",
+     "0.38",
+     "NULL"
+    ],
+    [
+     "S4_T1_CAPBOUNCE",
+     "+1.13",
+     "-0.27",
+     "+4.89",
+     "+0.34",
+     "0.91",
+     "NULL"
+    ],
+    [
+     "S5_DL1",
+     "-0.84",
+     "+0.04",
+     "-1.24",
+     "-0.76",
+     "0.00",
+     "STOP"
+    ],
+    [
+     "S6_ATOMIC",
+     "-0.11",
+     "+0.09",
+     "+0.55",
+     "-0.31",
+     "0.21",
+     "NULL"
+    ],
+    [
+     "CONTROL_COIL",
+     "+0.92",
+     "+0.29",
+     "+1.37",
+     "+0.73",
+     "0.85",
+     "კონტროლი"
+    ]
+   ]
+  }
+ ],
+ "notes": []
+}

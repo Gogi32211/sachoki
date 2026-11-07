@@ -1,0 +1,171 @@
+{
+ "name": "FURIE_QUIET_V1",
+ "dir": "furie_quiet_v1",
+ "seal": "429d1cf2aa7cf017",
+ "sealed": "2026-11-07",
+ "question": "R² trajectory of the 〰 FURIE fits (user's screenshot 2026-11-07: 12/32 R² collapse to /8 /0 while the 64 wave keeps ~82, then 12-bar R² climbs 63 → 98). H1: the first bar of QUIET — short scales are noise (R²12 < 15 and R²32 < 15) inside a structured long scale (R²64 >= 75) — does it beat the matched set, beyond plain compression? H2: the first bar the 12-bar R² reaches >= 80 after being < 15 within the prior 8 bars (noise → order fast) — is it a veto (chase)?",
+ "verdict": "0/2 STOP",
+ "summary": "R²-ის დინამიკა (ხმაური → წესრიგი) edge-ს არ იძლევა.",
+ "kpis": [
+  {
+   "label": "H1_QUIET pooled",
+   "value": "-0.24 pp",
+   "tone": "bad"
+  },
+  {
+   "label": "ვერდიქტი",
+   "value": "0/2 STOP",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "წლები",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1_QUIET",
+     "-0.14",
+     "-0.32",
+     "-1.25",
+     "9/18",
+     "STOP"
+    ],
+    [
+     "H2_ORDER",
+     "+0.08",
+     "+0.07",
+     "+0.13",
+     "6/18",
+     "STOP"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "H1_QUIET წლების მიხედვით",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    2.149,
+    1.07,
+    -0.647,
+    -2.058,
+    -0.569,
+    -1.922,
+    0.616,
+    1.671,
+    0.824,
+    -3.326,
+    1.301,
+    2.155,
+    -1.981,
+    0.972,
+    -0.74,
+    2.225,
+    -3.12,
+    -0.608,
+    -0.792,
+    -0.33,
+    -0.777,
+    -2.893,
+    -1.589
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": "pp"
+  },
+  {
+   "kind": "table",
+   "title": "SPY რეჟიმი (day-mean)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26"
+   ],
+   "rows": [
+    [
+     "SPY↑ calm",
+     "+0.25",
+     "+0.20",
+     "-0.55"
+    ],
+    [
+     "SPY↑ volatile",
+     "+0.48",
+     "-0.79",
+     "-1.58"
+    ],
+    [
+     "SPY↓ calm",
+     "-1.43",
+     "+6.68",
+     "—"
+    ],
+    [
+     "SPY↓ volatile",
+     "-1.04",
+     "-0.71",
+     "-2.41"
+    ]
+   ]
+  }
+ ],
+ "notes": []
+}
