@@ -1,0 +1,15 @@
+{
+ "name": "fly_zrt_v1",
+ "dir": "fly_zrt_v1",
+ "seal": "a6008de387ddaf52",
+ "sealed": null,
+ "question": "User (screenshot 05-15: FLY + ZRT on the same bar): does a FLY on the bar add anything to a ZRT (Zone-Retest) fire?",
+ "verdict": "does a FLY on the same bar add to a ZRT ",
+ "summary": "Spec sealed a6008de387ddaf52, k = 2, CI level 97.5 %. Research only.",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# FLY_ZRT_V1 — does a FLY on the same bar add to a ZRT fire? (2026-10-24)\n\nSpec sealed `a6008de387ddaf52`, k = 2, CI level 97.5 %. Research only.\n- **Sample:** 231,904 ZRT fire-days on liquid names.\n- **Method:** book exit against the ATR-matched control.\n- **FLY** means any of fly_abcd / cd / bd / ad on the bar.\n- **How often FLY appears:** on **25 %** of all eligible bars and on **43 %** of ZRT fires, so seeing both chips together is ordinary.\n\n| test (registered > 0) | MINE | VERIFY (97.5 % CI) | 2024 / 2025 / 2026 | verdict |\n|---|---|---|---|---|\n| A ZRT with FLY vs without | −0.05 | −0.21 [−0.65, +0.22] | −0.13 / −0.37 / +0.01 | FAIL (null) |\n| B ZRT with a *fresh* FLY (first in 15 bars) vs not | −0.65 | **−0.98 [−1.93, −0.07]** | −0.21 / −1.67 / −1.24 | FAIL, the other way |\n\n**ZRT by FLY type (VERIFY, adj):**\n\n| none | FLY | FLY-CD | FLY-BD (n 677) |\n|---|---|---|---|\n| +0.21 | −0.01 | −0.02 | +1.12 |\n\nPrice bands all ≈ 0.\n\n**Other families with FLY vs without** (VERIFY, descriptive; about 15 contrasts, so one or two significant ones are expected by chance):\n- G3² **+1.82 [+0.35, +3.25]**;\n- 🕐DR **−0.99 [−1.80, −0.08]**;\n- everything else spans 0.\n\n## Verdict\n- **FLY on a ZRT bar is not a confirmation.** It is the same trade, and a fresh FLY is if anything slightly worse.\n- This is one more case of the layer-independence law (CROSS_STAR, the co-occurrence map): two chips on one bar ≠ a stronger signal.\n- Nothing built. Registry: `null_fly_zrt_concurrence`.\n",
+ "result_md_name": "fly_zrt_v1.md"
+}

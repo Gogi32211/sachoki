@@ -1,0 +1,15 @@
+{
+ "name": "EDGE_SEQ_COND_V1",
+ "dir": "edge_seq_cond_v1",
+ "seal": "ba857f7513bd7f9b",
+ "sealed": "2026-10-25",
+ "question": "User ('ki, Edge-is shignit seqvensebi gamiteste'): after SEQ_TARGET_MINE_V1 (sequences alone = MINING_NULL), does the 2-3 bar code sequence ending on an Edge-board fire bar separate better from worse fires OF THE SAME SETUP, out of sample?",
+ "verdict": "booster side: borderline collective, 0/5",
+ "summary": "Do the 2-3 bar code sequences ending on an Edge-board fire separate better from worse fires OF THE SAME SETUP?",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# EDGE_SEQ_COND_V1 (seal ba857f7513bd7f9b) — booster side: borderline collective, 0/59 usable cells; damper side: MINING_NULL\n\nDo the 2-3 bar code sequences ending on an Edge-board fire separate better from worse fires OF THE SAME SETUP?\n5,934 eligible (setup × sequence) cells mined on MINE (2021-10..2023), read once on VERIFY (2024-01..2026-07).\nOutcome Book.adj (within-setup difference: fires with the sequence minus fires without).\n\n| set (59 cells) | MINE diff | VERIFY diff | placebo p5 / p50 / p95 | deciding test |\n|---|---|---|---|---|\n| top 1 % (booster) | +2.61 | **+0.32** | −0.25 / +0.03 / +0.32 | CONTINUE (by 0.001 pp) |\n| bottom 1 % (damper) | −2.71 | **−0.20** | | MINING_NULL |\n\n- Top cells kept ~12 % of their MINE lift; 37/59 positive on VERIFY.\n- Per-cell verdict (alpha 0.05/59, ≥ +1.0 pp, 2 of 3 years, barrier agrees): **0 / 59 CELL_CANDIDATE**. No cell is usable.\n- Rank IC MINE score vs VERIFY diff: 0.026 (TZ2_VOL 0.09, the rest ≈ 0).\n- Descriptive, post hoc (NOT evidence — the theme was read off the selected cells): 47 of the 59 top cells contain **Z2G**\n  on t-1 or t (e.g. ZRT \"Z2G > T1\", WSH \"Z2G > T9\", 🕐DR \"Z2G > T5\"); those cells VERIFY +0.38 vs the other 12 −0.14;\n  only 12 of the 59 bottom cells contain Z2G. Consistent with the book law \"buy after effort/weakness\". Can only be\n  tested forward (VERIFY is used).\n\nConsequence: no Brain change. Sequences do not make usable per-setup boosters; at most a weak collective tilt.\n",
+ "result_md_name": "README.md"
+}

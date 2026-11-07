@@ -1,0 +1,283 @@
+{
+ "name": "CHIP_CENSUS_V1",
+ "dir": "chip_census_v1",
+ "seal": "6b40da66c2da97b0",
+ "sealed": "2026-10-25",
+ "question": "User ('superchartshi tyuilad ar sheviyvandi'): does any individual chip of the β / rtb / Cat / 523 / WYCK rows, taken as an EVENT, pay (buy candidate) or hurt (veto candidate) under the book exit vs the ATR-matched control?",
+ "verdict": "38 NEUTRAL, 1 VETO candidate",
+ "summary": "- Not pinned stocks: 1 % of the events are pinned.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "24",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "chips › beta_zone=ELITE",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › beta_zone=OPTIMAL",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › beta_zone=BUY",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › beta_zone=WATCH",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › beta_zone=BUILDING",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › beta_zone=SHORT_WATCH",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › rtb_phase=A",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › rtb_phase=B",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › rtb_phase=C",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › rtb_phase=D",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › profile_category=SWEET_SPOT",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › profile_category=BUILDING",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › profile_category=WATCH",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › wyc_phase=MARKUP",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › wyc_phase=MKDN",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › wyc_phase=ACC_TR",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "VETO_CANDIDATE"
+    ],
+    [
+     "chips › wyc_phase=DIST_TR",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › wyc_phase=SOS",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › wyc_phase=UTAD",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › wyc_phase=SPRING",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › ad_fresh",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › ad_cluster",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › prebreak_prime",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › prebreak_ready",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# CHIP_CENSUS_V1 — 38 NEUTRAL, 1 VETO candidate (wyc_phase = ACC_TR onset), 0 buy candidates\n\n| | |\n|---|---|\n| Question | Does any β / rtb / Cat / 523 / WYCK chip, taken as an event (onset), pay or hurt under the book exit vs the ATR-matched control? |\n| Test | Seal `6b40da66c2da97b0`. 39 chips, 2021-10 → 2026-07. k = 39 Bonferroni, one-sided per direction, 5,000 day-clustered draws. Look-ahead handled: swing HL/LL/HH/LH placed on the confirmation bar t+3; the Wyckoff-v2 stages are already stamped on their confirmation bar. |\n| Buy candidates | **none**. The closest: wt_lps +0.56 [+0.06, +1.03] (< +1 pp), wt_spring +0.89 (CI crosses 0), swing HH@t+3 +0.57 (MINE −0.36). |\n| Veto candidates | **wyc_phase = ACC_TR (first bar of a Wyckoff accumulation trading range)**: VERIFY −4.36 [−7.11, −1.26] n 979, MINE −2.85, years −2.8 / −3.7 / −7.8. |\n\n## ACC_TR, checked\n\n- **Not pinned stocks:** 1 % of the events are pinned.\n- **High volatility:** median ATR 8.1 % vs 3.2 % for the liquid universe.\n- **69 % stop out at −15 %;** the median raw book return is −15.15 %.\n- **Price bands, VERIFY:** $8-21 −4.7 · $21-89 −2.4 · $89+ −8.2.\n- **Inside Edge fires, same day (VERIFY):** −3.43 [−7.94, +0.88], n 139. Rare in the Brain's candidate set.\n\n**Reading.** The engine calls a volatile post-decline range \"accumulation\", but on average it is not over: the next leg down is more common than the markup. It goes to a forward seal (ACCTR_FWD_V1).\n\n## Other notable (NEUTRAL)\n\n- prebreak_prime: −8.46 (n 50, too few).\n- wyc DIST_TR −3.15, SPRING −2.37 and SOS −1.67: intervals cross 0.\n- MKDN: −0.91, every year negative, but under −1 pp.\n- β, rtb, Cat, AD-FRESH / AD-CLU and the PreBreak tiers sit around 0 (−0.3 … +0.4).\n",
+ "result_md_name": "README.md"
+}

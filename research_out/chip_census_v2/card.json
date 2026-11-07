@@ -1,0 +1,63 @@
+{
+ "name": "CHIP_CENSUS_V2",
+ "dir": "chip_census_v2",
+ "seal": "e0573e49676dc4d9",
+ "sealed": "2026-10-25",
+ "question": "User ('ki' to: 'WVF da PEN cenzusshi ar shevida — gavuketo igive daluquli testi?'): do the two 523-row chips left out of CHIP_CENSUS_V1 — WVF (pb_wvf_confirm) and PEN (pb_macro_penalty) — taken as an EVENT, pay (buy candidate) or hurt (veto candidate) under the book exit vs the ATR-matched control?",
+ "verdict": "WVF + PEN",
+ "summary": "The two 523-row chips left out of CHIP_CENSUS_V1, same protocol (onset event, Book exit, ATR-matched control,",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "chips › pb_wvf_confirm",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ],
+    [
+     "chips › pb_macro_penalty",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NEUTRAL"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# CHIP_CENSUS_V2 — WVF + PEN (seal e0573e49676dc4d9, k=2)\n\nThe two 523-row chips left out of CHIP_CENSUS_V1, same protocol (onset event, Book exit, ATR-matched control,\nday-clustered bootstrap, alpha 0.05/2).\n\n| chip | n VERIFY | VERIFY pp [95 % band] | MINE pp | 2024 / 2025 / 2026 | verdict |\n|---|---|---|---|---|---|\n| WVF (pb_wvf_confirm) | 49,154 | +0.12 [−0.38, +0.64] | +0.19 | −0.21 / +0.60 / −0.08 | **NEUTRAL** |\n| PEN (pb_macro_penalty) | 43,399 | +0.29 [−0.16, +0.76] | +0.44 | +0.03 / +0.17 / +0.89 | **NEUTRAL** |\n\nDescriptive (not part of the verdict, uncorrected):\n- inside Edge-board fires, VERIFY, fires WITH the chip onset minus fires without: WVF +0.10 [−0.49, +0.69];\n  PEN +0.67 [+0.07, +1.23] (n 12,835) — a \"penalty\" chip that is, if anything, slightly favourable inside Edge\n  (consistent with \"buy weakness\"); a hint only, would need its own sealed test.\n- price bands VERIFY: WVF $8-21 +0.26 / $21-89 −0.08 / $89+ +0.35; PEN +1.06 / +0.10 / −0.03.\n\nConsequence: none. Neither chip is a buy or a veto; nothing changes in the Brain or the Superchart.\nNote: PEN is used as a −15 % score penalty in turbo_engine / prebreak scores — this run does not support PEN as a negative.\n",
+ "result_md_name": "README.md"
+}

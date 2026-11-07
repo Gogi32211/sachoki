@@ -1,0 +1,130 @@
+{
+ "name": "REGIME_TIMING_V1",
+ "dir": "regime_timing_v1",
+ "seal": "76b23ec876da9464",
+ "sealed": "2026-10-25",
+ "question": "User ('gaagrzele zebna' → plan B 'ki'): SEQ_RSI_ZONE_V1 showed the oversold-vs-strength spread flips sign between 2021-23 and 2024-26. Can an indicator known on day d tell which side to buy over the next 60 bars, in BOTH windows?",
+ "verdict": "0/3 PASS; SPY-trend is the right directi",
+ "summary": "F(d) = Book.adj of RSI<35 bars minus RSI≥65 bars on day d. F mean: MINE +0.87, VERIFY −1.52 (the flip).",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "indicators › I1",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ],
+    [
+     "indicators › I2",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ],
+    [
+     "indicators › I3",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — I1 › T_by_year",
+   "x": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    1.996,
+    1.233,
+    1.084,
+    2.445,
+    -0.531
+   ],
+   "marks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — I2 › T_by_year",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    -1.909,
+    -1.906,
+    1.588,
+    0.177,
+    2.178,
+    -0.98
+   ],
+   "marks": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# REGIME_TIMING_V1 (seal 76b23ec876da9464) — 0/3 PASS; SPY-trend is the right direction but untestable (≈ 1 bear episode)\n\nF(d) = Book.adj of RSI<35 bars minus RSI≥65 bars on day d. F mean: MINE **+0.87**, VERIFY **−1.52** (the flip).\nT = buy the side the indicator names minus the other side (block bootstrap, 60-day blocks, alpha 0.05/3).\n\n| indicator | MINE T | VERIFY T [lb] | DIP-regime days MINE / VERIFY | F in DIP / MOM (VERIFY) | by year 22 / 23 / 24 / 25 / 26 | verdict |\n|---|---|---|---|---|---|---|\n| I1 SPY < EMA200 → dip | **+1.60** | **+1.27** [−0.76] | 53 % / 7 % | −1.87 / −1.50 | +2.0 / +1.2 / +1.1 / +2.4 / −0.5 | FAIL (bound) |\n| I2 VIXY > SMA50 → dip | −0.32 | +0.71 [−1.18] | 20 % / 27 % | −1.54 / −1.52 | −1.9 / +1.6 / +0.2 / +2.2 / −1.0 | FAIL |\n| I3 factor momentum (d-120..d-61) | +1.78 | −0.51 [−2.50] | 62 % / 26 % | −3.95 / −0.68 | +1.7 / +1.8 / −0.5 / −0.5 / −0.4 | FAIL |\n\nReading:\n- I1 passes the size rule in both windows and 4/5 years, but its VERIFY value is almost entirely \"it said MOMENTUM on\n  93 % of days and momentum won\"; on the few VERIFY dip days (2025 sell-off) dip-buying did NOT beat momentum\n  (−1.87 vs −1.50). The 2021-26 history holds about ONE bear regime (2022), so \"bear → buy dips, bull → buy strength\" is\n  a single observation — it cannot be validated on our data, only on a longer history or forward.\n- I3 (the factor's own recent performance) inverts out of sample — same lesson as LS v1: chasing the factor's recent\n  winner is regime overfit.\n- I2 (VIX trend) separates nothing.\nNothing changes in the Brain.\n",
+ "result_md_name": "README.md"
+}

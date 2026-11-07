@@ -1,0 +1,15 @@
+{
+ "name": "OBIB_QUALITY_V1",
+ "dir": "obib_quality_v1",
+ "seal": "841a007510dd6b74",
+ "sealed": "2026-10-23",
+ "question": "User: does TC's Criteria-that-Support count on Outside / Inside Bars (OB↑q0-5, IB↑q0-4, added 2026-10-22) order outcomes? OB↑ and IB↑ alone were ~0 in TC_TOKEN_LEAGUE_V1; the q ladder was never read.",
+ "verdict": "does the TC quality count on Outside / I",
+ "summary": "Sealed 2026-10-23, seal 841a007510dd6b74, k = 2. Code, spec and out.txt are in research_out/obib_quality_v1/.",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# OBIB_QUALITY_V1 — does the TC quality count on Outside / Inside Bars order outcomes?\n\nSealed 2026-10-23, seal `841a007510dd6b74`, k = 2. Code, spec and `out.txt` are in `research_out/obib_quality_v1/`.\n\n**Events.** 804,903 OB/IB tokens with q, close ≥ $8.\n\n| token | events |\n|---|---:|\n| OB↑ | 175k |\n| OB↓ | 177k |\n| IB↑ | 226k |\n| IB↓ | 226k |\n\n## Verdict ($21-89): 0 / 2\n\nThe q ladder is adjusted book-exit pp vs a matched control.\n\n| | VERIFY q ladder | top − bottom (VERIFY) | ρ | MINE | verdict |\n|---|---|---|---:|---:|---|\n| OB↑ (q≥4 − q≤1) | q0 −0.53 · q1 +0.18 · q2 +0.10 · q3 +0.12 · q4 −0.76 · q5 −1.12 | −0.79 [−1.96, +0.34] | −0.60 | −0.49 | NULL |\n| IB↑ (q≥3 − q≤1) | q0 −0.21 · q1 −0.18 · q2 −0.21 · q3 +0.13 · q4 −0.19 | +0.26 [−0.69, +1.16] | +0.50 | −0.00 | NULL |\n\n## What it says\n\n- **The quality count does not make OB↑ or IB↑ better.** For OB↑ the high-q end is, if anything, worse: all three VERIFY years are negative (−0.64 / −0.55 / −1.84), and MINE is −0.49. The CI includes 0.\n  - A wide, high-volume, sharp-trend outside bar is energy, not direction. The quality criteria describe a dramatic bar, and dramatic bars do not pay on average.\n- **IB↑ is flat** across q in both windows.\n- **The other bands and the bearish tokens are noise:** $8-21, $89+, OB↓ and IB↓ are all ±1 pp with no consistent sign. The isolated cells are tiny and swing hard, e.g. OB↑ $89+ q5 +5.27 on n 151.\n\n## Expectation check\n\n- **Both NULL:** ✔\n- **OB↑ high q slightly better:** ✘. It came out slightly worse, not significantly.\n\n## Consequence\n\n- **The q stays as a TC-faithful descriptor.** The 📶 tooltip says it does not order outcomes.\n- **No change to V5 or anything else.** OB/IB join the rest of the TC layer: a description of the bar, not a signal.\n",
+ "result_md_name": "OBIB_QUALITY_V1.md"
+}

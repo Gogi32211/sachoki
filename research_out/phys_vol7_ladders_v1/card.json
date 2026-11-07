@@ -1,0 +1,319 @@
+{
+ "name": "PHYS_VOL7_LADDERS_V1",
+ "dir": "phys_vol7_ladders_v1",
+ "seal": "b160db168c334e68",
+ "sealed": "2026-10-27",
+ "question": "User ('ki, gaakete srulad VOL7 da fizikis kibeebi'): on 20 years, does each Superchart physics row and the VOL7 row order outcomes along its own strong ↔ weak axis?",
+ "verdict": null,
+ "summary": "",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "15",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "ladders › V1_mr_top",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › V2_mr_bottom",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › V3_sigma",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › V4_consensus",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P1_R",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P2_C",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P3_H",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P4_M",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P5_E",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P6_E_release",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P7_K",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P8_S",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "WEAK"
+    ],
+    [
+     "ladders › P9_regime",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "ladders › P10_AD",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "WEAK"
+    ],
+    [
+     "ladders › P11_gap",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "WEAK"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — V1_mr_top › years",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "values": [
+    1.16,
+    -0.73,
+    0.94,
+    -0.42,
+    0.31,
+    -0.27,
+    -0.3,
+    1.08,
+    -0.31,
+    -0.28,
+    0.72,
+    0.16,
+    -0.31,
+    0.41,
+    0.01,
+    0.29,
+    -2.97
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — V2_mr_bottom › years",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "values": [
+    0.39,
+    -0.27,
+    0.09,
+    -0.8,
+    -0.38,
+    0.45,
+    0.25,
+    -0.14,
+    0.26,
+    1.08,
+    -0.16,
+    -0.11,
+    -0.67,
+    0.53,
+    -0.75,
+    -0.34,
+    -0.84
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

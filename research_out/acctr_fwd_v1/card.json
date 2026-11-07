@@ -1,0 +1,78 @@
+{
+ "name": "ACCTR_FWD_V1",
+ "dir": "acctr_fwd_v1",
+ "seal": "9a4937a4a68c2404",
+ "sealed": "2026-10-25",
+ "question": "Is the first bar of a Wyckoff accumulation trading range (DB wyc_phase turns 'ACC_TR') a losing long under the book exit vs the ATR-matched control on future data — a candidate Brain veto / ⚠ chip?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "4.50 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "2026-10-26 .. 2027-03-31"
+    ],
+    [
+     "read_not_before",
+     "2027-10-01"
+    ],
+    [
+     "reads",
+     "ONCE (READ_LEDGER); --census any time; --selftest on 2025-01-02..2025-06-30"
+    ],
+    [
+     "ზღვარი",
+     "upper bound < 0 AND mean <= -1.0 pp AND n >= 150; n < 150 -> THIN, extension read >= 2028-04-01 over events 2026-10-26 .. 2027-09-30"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "4.50 pp"
+    ],
+    [
+     "ზღვარი",
+     "1.00"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "14 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "veto, n min 150"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

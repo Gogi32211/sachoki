@@ -1,0 +1,78 @@
+{
+ "name": "RTB_EXT_FWD_V1",
+ "dir": "rtb_ext_fwd_v1",
+ "seal": "d55fc1ce41367dff",
+ "sealed": "2026-11-05",
+ "question": "Are RTB-Base fires that sit far ABOVE their EMA50 (P:e50 quintile 3-5) worse than the other RTB-Base fires of the same day, on fires after the seal?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "1.61 pp",
+   "tone": "neutral"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "FORWARD",
+     "2026-11-06 … 2027-11-05"
+    ],
+    [
+     "read_on_or_after",
+     "2028-02-07"
+    ],
+    [
+     "rule",
+     "fire day in window, Book60 matured by the lake's last day"
+    ],
+    [
+     "ზღვარი",
+     "CONFIRMED = paired difference <= -1.0 pp AND stationary block bootstrap (mean block 20, 2,000) upper bound < 0 at alpha 0.05 AND >= 40 paired days AND J0-only difference < 0; WEAK = < 0 with day-cluster upper bound < 0; else NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "1.61 pp"
+    ],
+    [
+     "ზღვარი",
+     "1.00"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "46 %"
+    ],
+    [
+     "შეფასება",
+     "სუსტი, მაგრამ შანსი აქვს"
+    ],
+    [
+     "დაშვება",
+     "veto, ~3000 RTB fires assumed"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

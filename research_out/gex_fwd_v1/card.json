@@ -1,0 +1,78 @@
+{
+ "name": "GEX_FWD_V1",
+ "dir": "gex_fwd_v1",
+ "seal": "d332e662b22bdde5",
+ "sealed": "2026-10-25",
+ "question": "User ('gaagrzele zebna' → plan A 'ki'): among Edge fires of the SAME setup, does the options state on the log day change the Book outcome?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "4.64 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "log dates 2026-07-21 .. 2026-12-31"
+    ],
+    [
+     "read_not_before",
+     "2027-04-01"
+    ],
+    [
+     "reads",
+     "ONCE (READ_LEDGER); --census any time (counts only, no outcomes)"
+    ],
+    [
+     "ზღვარი",
+     "per hypothesis: estimate >= +1.0 pp AND one-sided lower bound at alpha 0.05/4 (1.25th percentile) > 0 AND n_flag >= 300 events on >= 40 days; a NEGATIVE mirror (estimate <= -1.0, upper bound at 98.75th < 0) is reported as VETO_SIGNAL; n_flag < 300 -> THIN"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "4.64 pp"
+    ],
+    [
+     "ზღვარი",
+     "1.00"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "6 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "alpha 0.05/4, n min 300"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

@@ -1,0 +1,73 @@
+{
+ "name": "REGIME_STYLE_V1",
+ "dir": "regime_style_v1",
+ "seal": "01bb428f163416e4",
+ "sealed": "2026-10-31",
+ "question": "Across market-state episodes 2004-2026 (SPY trend x vol, known at t-1), does oversold beat strength in bear episodes, strength beat oversold in calm bull episodes, and does a trend switch beat always-strength?",
+ "verdict": "RESULT",
+ "summary": "States (sessions): BULL_LO 2,757 · BULL_HI 1,710 · BEAR_HI 954 · BEAR_LO 180 (+220 warm-up). OS events 680k, MOM events 2.78M.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H1_bear_OS_gt_MOM",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "tests › H2_calm_bull_MOM_gt_OS",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "WEAK"
+    ],
+    [
+     "tests › H3_switch_vs_MOM",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "+0.00",
+     "NULL"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# REGIME_STYLE_V1 — RESULT (spec 0941c17) · 0 SUPPORTED, H2 WEAK\n\nStates (sessions): BULL_LO 2,757 · BULL_HI 1,710 · BEAR_HI 954 · BEAR_LO 180 (+220 warm-up). OS events 680k, MOM events 2.78M.\n(One code fix before any output was seen: string concatenation of state labels — np.char.add.)\n\n| H | MINE | VERIFY | HOLDOUT | MV | verdict |\n|---|---|---|---|---|---|\n| H1 bear episodes: OS − MOM > 0 | 12 ep, mean +0.12, 33 % right sign | 6 ep, +0.80, 83 % | 8 ep, −0.38, 50 % | 18 ep, +0.35, 50 %, bound −0.62 | NULL (STOP) |\n| H2 calm-bull episodes: OS − MOM < 0 | 18 ep, −0.63, 56 % | 30 ep, −0.99, 70 % | 11 ep, −0.25, 45 % | 48 ep, −0.86, 64.6 %, bound −0.01 | WEAK |\n| H3 trend switch vs always-MOM | Δ +0.15 | +0.04 | +0.16 | +0.09, block bound +0.003 | NULL (Δ < 0.3) |\n\n**Pooled state table (A2, OS / MOM; descriptive):**\n| state | 2004-12 | 2013-21 | 2022-26 | breadth (median share > EWM50) |\n|---|---|---|---|---|\n| BULL_LO | −0.10 / −0.11 | −0.46 / **+0.34** | −0.93 / **+0.82** | 67 % |\n| BULL_HI | −0.28 / **+0.52** | −0.56 / **+0.71** | −0.64 / **+0.86** | 58 % |\n| BEAR_LO | −0.35 / −1.68 | (3 days) | +0.31 / +0.05 | 51 % |\n| BEAR_HI | **+0.40** / −0.38 | **+0.95** / +0.14 | **+0.17** / −0.69 | 31 % |\n\nPooled: bull → strength, bear + high vol → oversold, in all three windows. Per episode the bear side is not consistent:\nlong/deep bear runs favour OS (2008-09 +1.63, 2011 +1.93, 2015 +0.77, 2016 +4.14, 2018-19 +2.22, 2022 +1.19 / +3.20), short 10-20-session dips favour MOM (2004-05, 2010, 2022-02, 2023-03, 2025-03, 2026-03: −1.1 … −3.4); 2020 Covid −2.57.\nPost-hoc (NOT tested): \"bear state already lasting ≥ ~20-40 sessions\" — knowable at the time — might separate the two; needs its own seal.\n",
+ "result_md_name": "RESULT.md"
+}

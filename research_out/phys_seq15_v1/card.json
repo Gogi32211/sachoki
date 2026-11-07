@@ -1,0 +1,15 @@
+{
+ "name": "PHYS_SEQ15_V1",
+ "dir": "phys_seq15_v1",
+ "seal": "e53a9e14fc709b52",
+ "sealed": "2026-11-03",
+ "question": "Within each physics row, does a 3-bar (t-2..t) or 5-bar (t-4..t) order of the row's states raise the chance of +15 % before -15 % within 60 bars (booster, side +) above the same date x price band x ATR-quintile opportunity set — and does it also pay on the Book exit (A2)?",
+ "verdict": "NO_SEQUENCE_PASSES: no 3- or 5-bar order",
+ "summary": "Data. 10.7 M eligible bars, 2004-2021. Base HIT (+15 % before −15 % in 60 bars) is 33.5 % in MINE and 31.7 % in VERIFY.",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# PHYS_SEQ15_V1 — NO_SEQUENCE_PASSES: no 3- or 5-bar order inside any physics row raises the +15 % chance (seal e53a9e14fc709b52, k = 20)\n\n**Data.** 10.7 M eligible bars, 2004-2021. Base HIT (+15 % before −15 % in 60 bars) is 33.5 % in MINE and 31.7 % in VERIFY.\nThere are 1,963 eligible sequences across 20 families.\n\n**First test.**\n- The 100 selected sequences (top 5 % per family) went from MINE **+2.46 pp** to VERIFY **−0.18 pp**.\n- The pooled test \"passed\" only because the placebo centre is negative (p50 −0.71, p95 −0.48). The selected set itself\n  has no positive lift.\n- Per family, 3/20 cleared their own placebo p95:\n  - E5 +0.54;\n  - K3 +0.32;\n  - K5 −0.52, which is still negative.\n\n**Per-sequence bar.** 0/100 passed.\n- Only one sequence reached VERIFY ≥ +3 pp: C5 0→2→1→0→2, with +5.38, n 405 and a median A2 of −0.76. Its bound is −1.25, so\n  it is not significant.\n- 51/100 have a positive VERIFY lift, which is a coin flip. 57/100 have A2 > 0.\n\n**Descriptive.**\n- The rank IC between MINE and VERIFY lift is high in some families: M3 0.89, K3 0.78, H3 0.74, K5 0.68. The ORDERING\n  of the combos repeats, but it comes from single-bar states, and the size is ±0.5-1 pp on a 33 % base. For example:\n  - M2 −0.7 / −0.8;\n  - K2D −1.8 / −3.6;\n  - E★ −0.6..−3.6;\n  - TRUE-gap G3 −0.8 / −1.9;\n  - S3U +0.65 / +1.07.\n- None of this is big enough for a +15 % selector, and nothing in the 3- or 5-bar order adds to the state of the last bar.\n\n**Verdict.** The physics rows do not select +15 % moves, as single states (PHYS_VOL7_LADDERS_V1 0/15) or as 3- and 5-bar orders.\nThe physics-sequence line is CLOSED.\n",
+ "result_md_name": "RESULT.md"
+}

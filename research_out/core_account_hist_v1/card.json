@@ -1,0 +1,17 @@
+{
+ "name": "CORE_ACCOUNT_HIST_V1",
+ "dir": "core_account_hist_v1",
+ "seal": "c97625bee289b135",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, jer testi gaakete da mere gadavwyvet'): does a 10-slot book_equal account restricted to the durable edges make money on 2004-2021 — out of sample, against the all-setup account, a random-order placebo and SPY?",
+ "verdict": null,
+ "summary": "",
+ "kpis": [],
+ "charts": [],
+ "notes": [
+  "ამ კვლევას შედეგის ფაილი საქაღალდეში არ აქვს — შედეგი შეიძლება სხვა ფაილშია (research_out/*.md) ან კვლევა დაუსრულებელია."
+ ],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

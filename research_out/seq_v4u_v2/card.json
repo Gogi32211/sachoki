@@ -1,0 +1,63 @@
+{
+ "name": "SEQ_V4U_V2",
+ "dir": "seq_v4u_v2",
+ "seal": "382b5123a7d2a72a",
+ "sealed": "2026-11-03",
+ "question": "With the artefacts removed, does a 2-bar (A at t-1 -> B at t) or 3-bar (A at t-2 -> B at t-1 -> C at t) order of unique V4 event signals predict A2 above (booster) or below (veto) the last signal alone at the same ATR level?",
+ "verdict": "the sealed bar was met again",
+ "summary": "Universe. ATR ≤ 10 % and no ended series.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "selected › UP",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FORWARD_CANDIDATE"
+    ],
+    [
+     "selected › DN",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FORWARD_CANDIDATE"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# SEQ_V4U_V2 — the sealed bar was met again (157 UP / 984 DN), but the audit shows STATE + COMPOSITION, not order: no new usable sequence (seal 382b5123a7d2a72a, k = 2)\n\n**Universe.** ATR ≤ 10 % and no ended series.\n- This removed 40 k / 49 k bars for ATR and 1.1 k / 3.3 k for ended series (MINE / VERIFY).\n- A2 was clipped to [−25, +51] in MINE and [−31, +68] in VERIFY.\n- The control is the last key in the same ATR decile.\n- 91 k S2 and 5.40 M S3 sequences were eligible.\n- **The rank IC between MINE delta and VERIFY delta is S2 −0.014 and S3 −0.017.** Across all sequences, the MINE order does not\n  predict the VERIFY order.\n\n**First test** (top / bottom 1 % against 2,000 random selections). It passed on every side, by tiny margins:\n\n| | MINE | VERIFY | placebo p5 / p95 |\n|---|---|---|---|\n| S2 UP | +1.87 | +0.31 | −0.01 / +0.07 |\n| S2 DN | −1.58 | −0.25 | |\n| S3 UP | +2.11 | +0.10 | +0.05 / +0.06 |\n| S3 DN | −1.83 | −0.09 | |\n| pooled UP | | +0.10 | 0.045 / 0.055 |\n| pooled DN | | −0.09 | |\n\n**Per-sequence bar** (all five conditions): **157 UP and 984 DN passed**, which is a FORWARD_CANDIDATE label by the sealed rule.\n\n**Magnitude audit** (AUDIT.json; post-hoc, descriptive):\n1. **DN = the x_mtf_conf_0 state** ('mtf_conf 0/3 HARD SKIP', already −5 in V4).\n   - It appears in 952 of the 984 DN passers.\n   - On its own on t: −0.94 / −2.10 (median −3.5 / −5.0).\n   - Persistent over 3 bars: −2.35 / −3.43.\n   - The top DN sequences are illiquid: dollar volume **0.1-0.3× the universe**, only 34-103 tickers in VERIFY, and 5 tickers carry\n     40-60 % of the sum.\n   - What passes is \"conf 0, persistent, on thin names\", which is a state and a composition. The order adds nothing.\n2. **UP = Edge keys in sample.** The passers are uf_edge_h1dr / conf4 / g3g3 / x_edges_any chains.\n   - The Edge setups were designed on 2022-26, which is these very windows.\n   - The top sequences have 67-184 VERIFY days and a 10-day share up to > 1.\n   - The union of the top-100 passers has a mean of +2.8 but a **median of +0.46**, so it is tail-driven.\n   - The 20-year retest already put the Edge book at about +0.5.\n3. **V1's passers under V2:** 1,872 of 2,001 UP are still eligible (V2 Δ +1.41), and 3,694 of 6,107 DN (−2.43). The same keys.\n\n**Verdict.** Under the corrected measurement, the 2- and 3-bar ORDER of the V4-U signals carries no information beyond what V4\nalready scores (the conf_0 state, the Edge keys). No sequence is added to V4 or the Brain.\n- Post-hoc and only for a possible new sealed test: x_mtf_conf_0 PERSISTENCE (3 bars) −2.4 / −3.4 against a single bar\n  −0.9 / −2.1. The thin-name confound (dollar volume ≈ 0.3×) must be controlled first.\n",
+ "result_md_name": "RESULT.md"
+}

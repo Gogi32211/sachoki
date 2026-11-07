@@ -1,0 +1,63 @@
+{
+ "name": "FURIE_X4_V1",
+ "dir": "furie_x4_v1",
+ "seal": "5016126a47e9b84f",
+ "sealed": "2026-11-04",
+ "question": "Do two 〰 FURIE ×4 states picked on the AMD descriptive case (research_out/furie_amd_case/RESULT_4scales.md) hold on the 20-year universe: ⇈3+ (last bar >= +2σ above its fitted curve on >= 3 of the 12/32/64/128-bar scales) as a BOOSTER, and ↑↑↓↓ (12- and 32-bar fitted curves rising, 64- and 128-bar falling at the bar) as a VETO?",
+ "verdict": "0/2",
+ "summary": "Universe: Book21 2004-26, 13.8 M eligible bars with all four FURIE scales (30.5 M rows built, parity with backend/furie.describe",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1_X3_UP",
+     "—",
+     "—",
+     "—",
+     "-0.07",
+     "10/18",
+     "-0.39",
+     "STOP"
+    ],
+    [
+     "H2_UUDD",
+     "—",
+     "—",
+     "—",
+     "+0.03",
+     "10/18",
+     "+0.15",
+     "STOP"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# FURIE_X4_V1 — 0/2, both STOP (seal 5016126a47e9b84f)\n\nUniverse: Book21 2004-26, 13.8 M eligible bars with all four FURIE scales (30.5 M rows built, parity with backend/furie.describe\n9,747/9,747 exact), AMD excluded. 20-bar cooldown. TA = A2 − same-date same-128-arrow mean.\n\n| | arm | side | MINE A2 / TA | VERIFY A2 / TA | HOLDOUT A2 | pooled MINE+VERIFY | verdict |\n|---|---|---|---|---|---|---|---|\n| H1 | ⇈3+ (≥ +2σ on ≥ 3 of 4 scales) | + | +0.19 / +0.18 | −0.27 / −0.32 | −0.46 | −0.07, 10/18 y, block −0.39 | **STOP** (MINE < +0.25) |\n| H2 | ↑↑↓↓ (12·32 up, 64·128 down) | − | +0.10 / +0.04 | −0.04 / −0.07 | −0.20 | +0.03, 10/18 y | **STOP** (MINE wrong side) |\n\nAMD (the selection ticker) for reference: ⇈3+ MINE −5.95 (n 4), VERIFY +12.2 (n 7), HOLDOUT +19.6 (n 5) — the AMD \"all eras +\" was\na handful of events on a winner stock.\n\nDescriptive (universe, mean A2 MINE / VERIFY / HOLDOUT): the sign is the REVERSE of the AMD case — mild mean reversion, all small:\nz128 ≥ +2 −0.12 / −0.41 / −0.32 (TA −0.29 / −0.60 / −0.24), z64 ≥ +2 −0.06 / −0.29 / −0.13, ⇈2 −0.13 / −0.42 / −0.21;\nz64 ≤ −2 +0.12 / +0.16 / +0.18, ⇊2 +0.17 / +0.13 / +0.24, z12 ≤ −2 +0.12 / +0.25 / +0.24; ↓↓↓↓ +0.20 / +0.15 / +0.02,\n↑↑↑↑ −0.17 / −0.15 / −0.00. Pullback shapes (↓↓↑↑, 12↓ 128↑) ≈ 0. Same law as the book: fade strength, buy weakness, ≤ 0.6 pp.\n\nfeatures.py was rewritten after sealing and BEFORE any outcome was read (the pinv version took 13-44 s per ticker): same algebra\nvia the projection basis, parity 100 % exact.\n",
+ "result_md_name": "RESULT.md"
+}

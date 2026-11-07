@@ -1,0 +1,15 @@
+{
+ "name": "udn_confirm_v1",
+ "dir": "udn_confirm_v1",
+ "seal": "b12ef07fa9e0db4a",
+ "sealed": null,
+ "question": "Do the U1-U9 / DN1-DN9 EMA-cross marks confirm (U) or veto (DN) long entries on EDGE fires and on the ▽△ rev+RS bottom?",
+ "verdict": "U / DN marks as long confirmation and ve",
+ "summary": "Spec sealed b12ef07fa9e0db4a, k = 4, CI level 98.75 %.",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# UDN_CONFIRM_V1 — U / DN marks as long confirmation and veto (2026-10-23)\n\nSpec sealed `b12ef07fa9e0db4a`, k = 4, CI level 98.75 %.\n- **Sample:** 612,315 EDGE fire-days and 172,677 ▽△ rev+RS anchors.\n- **Universe:** liquid names, 2021-10-04..2026-07-20.\n- **Exit:** the book exit, measured against an ATR-matched control.\n- **Windows:** MINE ≤ 2023 · VERIFY 2024-26.\n- Harness: `udn_confirm_v1/common.py`.\n\n| test | MINE | VERIFY (98.75 % CI) | VERIFY years | verdict |\n|---|---|---|---|---|\n| A1 EDGE with U in t-2..t vs without | −0.27 | +0.40 [+0.03, +0.74] | −0.06 / +0.50 / +0.94 | **FAIL** (sign flips) |\n| A2 EDGE: wait for the first U in t+1..t+5 vs enter now (paired) | −1.67 | **−1.56 [−1.93, −1.14]** | −1.70 / −1.31 / −1.74 | **PASS, negative** |\n| A3 ▽△ rev+RS: wait for U vs now (paired) | −1.26 | **−0.92 [−1.44, −0.39]** | −1.00 / −0.87 / −0.90 | **PASS, negative** |\n| B1 EDGE with DN in t-2..t vs without (veto?) | −0.09 | +0.33 [−0.03, +0.67] | +0.08 / +0.40 / +0.63 | **FAIL** (not a veto) |\n\n## What it means\n- **Waiting for a U is expensive.** A U arrives within 5 bars on 32 % of EDGE fires.\n  - Those fires are the good ones: entering now gives +2.16 in VERIFY.\n  - Waiting for the U leaves only +0.57, so the U arrives after the move has started.\n  - Fires with no U lose (−0.67 in VERIFY). That is hindsight, not a rule you can trade.\n- **A U on the signal day does not confirm, and a DN does not veto.** If anything, DN on a fire is mildly positive in 2024-26, because a bearish EMA cross at a fire is part of the shakeout.\n- **Descriptive, on all liquid bars (book adj, VERIFY):**\n  - Deep U7-U9: +2.13 / +1.13 / +1.55. Shallow U1-U2: −0.73 / −0.59.\n  - DN4-DN5: −0.41 / −0.54. DN1-DN3: +0.50..+0.93.\n  - Not tested; BOOK_AUDIT_V2 found the U7-9 effect candle-carried.\n\n## Verdict\nDo not wait for U and do not veto on DN. Nothing built. Brain law `law_udn_wait_costs`.\n",
+ "result_md_name": "udn_confirm_v1.md"
+}

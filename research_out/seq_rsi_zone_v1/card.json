@@ -1,0 +1,53 @@
+{
+ "name": "SEQ_RSI_ZONE_V1",
+ "dir": "seq_rsi_zone_v1",
+ "seal": "abda9ccb6e7fb3ff",
+ "sealed": "2026-10-25",
+ "question": "User ('rsi zonebad unda davyot … ertnairi seqvensebi zemotac da qvemotac sxvadasxva shedegs gvazlevdnen, magitomac gadis yvelaferi 0-shi'; plan approved 'ki'): does a sequence's effect flip with the RSI zone (cancelling when pooled), and do zone-conditioned sequences replicate out of sample?",
+ "verdict": "INTERACTION_NULL; test 2 not run",
+ "summary": "Hypothesis (user): the same sequence pays in one RSI zone and loses in another, so pooled it cancels to 0.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "1",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "test_1",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "INTERACTION_NULL"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# SEQ_RSI_ZONE_V1 (seal abda9ccb6e7fb3ff) — INTERACTION_NULL; test 2 not run (spec)\n\nHypothesis (user): the same sequence pays in one RSI zone and loses in another, so pooled it cancels to 0.\nOutcome zadj = Book.adj minus the mean of ALL eligible bars in the same RSI zone and window.\n\n## Test 1 (deciding) — does the zone flip replicate?\n240 sequences with enough events in BOTH RSI<35 and RSI>=65 in both windows (TZ2 89 · C2 136 · TZL2 15 · TZ3 0).\ndelta = effect(RSI<35) − effect(RSI>=65).\n\n| | value |\n|---|---|\n| Spearman rho(delta MINE, delta VERIFY) | **0.044** (permutation p = 0.24; p95 of null 0.105) |\n| by family | TZ2 0.194 (89) · C2 −0.049 (136) · TZL2 0.007 (15) |\n| mean abs delta MINE / VERIFY | 1.45 / 1.48 (VERIFY deltas are as big — but point anywhere) |\n| largest 20 % MINE deltas: sign kept in VERIFY | 67 % (n 48); size +3.12 → +0.41 (13 % kept) |\n\n→ **INTERACTION_NULL** (needs rho ≥ 0.10 and p < 0.05). Sequences do differ by zone in each window, but the pattern\nof differences does not carry over: it is noise of the same size. Test 2 (zone cells) was not run, per the spec.\nDescriptive hint only: TZ2 alone rho 0.19 on 89 units (not a pre-registered test).\n\n## Side finding — the RSI zone main effect itself flips between windows (Book.adj vs same-day control)\n| zone | MINE 2021-23 | VERIFY 2024-26 |\n|---|---|---|\n| RSI < 35 | +0.31 | **−0.91** |\n| 35-50 | +0.20 | +0.13 |\n| 50-65 | −0.26 | +0.08 |\n| RSI ≥ 65 | −0.21 | **+0.26** |\n(barrier: RSI<35 −2.4 → −4.9 pp; RSI≥65 +0.2 → +2.2 pp). Plain oversold-buying was a 2021-23 effect; in 2024-26\nmomentum won. The book's \"buy weakness\" setups work through their extra conditions, not through low RSI alone.\n",
+ "result_md_name": "README.md"
+}

@@ -1,0 +1,83 @@
+{
+ "name": "PEN_WVF_CONFIRM_V1",
+ "dir": "pen_wvf_confirm_v1",
+ "seal": "6518be8e0afa4985",
+ "sealed": "2026-10-25",
+ "question": "User ('gaakete da WVF zec igive gaakete'): the CHIP_CENSUS_V2 descriptive hints — PEN onset inside Edge fires +0.67 pp, PEN onset in $8-21 +1.06 pp (both seen on VERIFY 2024-26) — and the same two questions for WVF: do they hold on data where they were NOT seen?",
+ "verdict": "0/4 CONFIRMED, closed",
+ "summary": "The CHIP_CENSUS_V2 descriptive hints were found on VERIFY (2024-26), so they were re-tested on MINE (2021-10..2023),",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "4",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › PEN_in_edge",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NOT_CONFIRMED"
+    ],
+    [
+     "tests › PEN_8_21",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NOT_CONFIRMED"
+    ],
+    [
+     "tests › WVF_in_edge",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NOT_CONFIRMED"
+    ],
+    [
+     "tests › WVF_8_21",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NOT_CONFIRMED"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# PEN_WVF_CONFIRM_V1 (seal 6518be8e0afa4985, k=4) — 0/4 CONFIRMED, closed\n\nThe CHIP_CENSUS_V2 descriptive hints were found on VERIFY (2024-26), so they were re-tested on MINE (2021-10..2023),\nwhere the within-Edge and per-band numbers had never been computed. Edge comparison is within-setup (codes exploded,\nsetups with >= 10 chip / >= 10 non-chip fires), day-clustered bootstrap, one-sided alpha 0.05/4.\n\n| test | VERIFY hint | MINE estimate | lower bound | 2022 / 2023 | verdict |\n|---|---|---|---|---|---|\n| PEN onset inside Edge (within-setup) | +0.67 | **−0.17** | −0.73 | −0.70 / +0.14 | NOT_CONFIRMED |\n| PEN onset, $8-21 | +1.06 | **−0.18** | −1.30 | −0.76 / +0.09 | NOT_CONFIRMED |\n| WVF onset inside Edge (within-setup) | +0.10 | **−0.37** | −0.90 | −0.55 / −0.22 | NOT_CONFIRMED |\n| WVF onset, $8-21 | +0.26 | **−0.05** | −1.28 | +0.34 / −0.46 | NOT_CONFIRMED |\n\nThe VERIFY hints were window-specific noise (2026 alone carried PEN). PEN and WVF are neutral chips; no forward seal,\nno Brain or Superchart change. Pooled raw (not within-setup) MINE diff inside Edge: PEN +0.05, WVF −0.22.\n",
+ "result_md_name": "README.md"
+}

@@ -1,0 +1,129 @@
+{
+ "name": "RS_OTHER_V1",
+ "dir": "rs_other_v1",
+ "seal": "11e52658edd9df40",
+ "sealed": "2026-11-04",
+ "question": "Outside the six families that now carry the 🏆🕐 RS/DR-default gate, do the other edge-book setups also do better when the stock's RS vs its sector is intact (RS fires vs non-RS fires of the same setup on the same date)? Note: 🕐DR in edge_replay is ANDed with rs_intact, so RS/DR = RS.",
+ "verdict": "0/2",
+ "summary": "Same setup, same date, RS-intact fires − non-RS fires, 33 setups outside the RS/DR-default families, 28,166 setup-date pairs.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1_POOLED",
+     "+0.10",
+     "+0.52",
+     "—",
+     "—",
+     "—",
+     "—",
+     "STOP"
+    ],
+    [
+     "H2_BREADTH",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "STOP"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1_POOLED › years",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    0.92,
+    0.64,
+    0.22,
+    0.57,
+    -0.63,
+    -2.28,
+    -0.65,
+    1.13,
+    0.08,
+    0.21,
+    0.63,
+    0.45,
+    -1.23,
+    1.1,
+    0.41,
+    0.95,
+    0.14,
+    2.43
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# RS_OTHER_V1 — 0/2 STOP by the first test (seal 11e52658edd9df40)\n\nSame setup, same date, RS-intact fires − non-RS fires, 33 setups outside the RS/DR-default families, 28,166 setup-date pairs.\n\n| | MINE 2004-12 | VERIFY 2013-21 | pooled | block lower bound | + years | verdict |\n|---|---|---|---|---|---|---|\n| H1 pooled | **+0.10** (first test needs +0.25) | +0.52 | +0.32 | +0.034 | 14/18 | STOP |\n| H2 breadth | — | — | 18/23 setups positive (78 %, sign p 0.005) | | | STOP (first test) |\n\nBy year: 2004 +0.92 · 2005 +0.64 · 2006 +0.22 · 2007 +0.57 · **2008 −0.63 · 2009 −2.28 · 2010 −0.65** · 2011 +1.13 · 2012 +0.08 ·\n2013 +0.21 · 2014 +0.63 · 2015 +0.45 · **2016 −1.23** · 2017 +1.10 · 2018 +0.41 · 2019 +0.95 · 2020 +0.14 · 2021 +2.43.\nEras 2004-07 +0.56 · 2008-14 −0.10 · 2015-21 +0.55. Same sign next year 0.76.\n\n- RS helps most setups in most years, but it turns against them in crash-rebound years (2009 −2.28, 2016 −1.23): the stocks with\n  broken RS are the ones that bounce hardest. That one era is what stops the sealed test; the descriptive picture is the same as\n  the six gated families (2008-14 −0.18).\n- Positive and stable (MINE and VERIFY both > 0, ≥ 100 pairs): H1-bottom +1.01, Z11-T11 +2.39, 🌀Engulf-AbsRev +1.78,\n  Z1G-CROWN +1.42, L34camp→REV +1.13, P55 +0.50, Confluence💎89+ +0.51, Parabola +0.39, HighBase +0.24, NS→SC +0.39.\n- Negative: the capitulation / bottom-fishing setups — Engulf-Abs −0.57, Engulf-Abs-Lⁿ −0.60, 🔄DualReclaim deep −0.84,\n  Z-Absorb-Turn −4.2 (15 pairs) — RS-broken is their premise. Confluence≥3/≥4 and L43 ≈ 0 (they were left out of the gate).\n- No wiring: nothing changes in the Brain from this (stopped). Risk note for the live gate: in a crash rebound the ×0.5 RS/DR\n  default would shrink exactly the trades that win.\n",
+ "result_md_name": "RESULT.md"
+}

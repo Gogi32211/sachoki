@@ -1,0 +1,151 @@
+{
+ "name": "EDGE_PROBABLE_HL_V1",
+ "dir": "edge_probable_hl_v1",
+ "seal": "0c128e5c87e71b40",
+ "sealed": "2026-11-04",
+ "question": "Within a setup, are Edge fires better when bar t is a real-time candidate HL, and more so when its 3-bar sequence makes an HL likely?",
+ "verdict": "0/3 NULL",
+ "summary": "Seal 0c128e5c87e71b40 · Protocol v2.1 · 2.39 M edge ticker-days 2004-2021-09 (13.7 % at a real-time candidate HL).",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H1_EDGE_AT_CANDIDATE_HL",
+     "—",
+     "+0.04",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL (STOP)"
+    ],
+    [
+     "tests › H2_EDGE_AT_PROBABLE_HL",
+     "—",
+     "+0.07",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL (STOP)"
+    ],
+    [
+     "tests › H3_EDGE_AT_IMPROBABLE_HL",
+     "—",
+     "+0.02",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL (STOP)"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1_EDGE_AT_CANDIDATE_HL › verify_yearly",
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    0.02,
+    0.24,
+    -0.1,
+    -0.02,
+    0.05,
+    0.12,
+    0.03,
+    0.35,
+    -0.5
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H2_EDGE_AT_PROBABLE_HL › verify_yearly",
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    0.03,
+    0.12,
+    -0.09,
+    0.18,
+    0.09,
+    0.27,
+    0.09,
+    0.22,
+    -0.51
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# EDGE_PROBABLE_HL_V1 — 0/3 NULL (all STOPPED at the first test)\n\nSeal `0c128e5c87e71b40` · Protocol v2.1 · 2.39 M edge ticker-days 2004-2021-09 (13.7 % at a real-time candidate HL).\n\n| Test | FIT 2004-08 (in-sample) | MINE 2009-12 | VERIFY 2013-21 | VERIFY block bound | years | verdict |\n|---|---|---|---|---|---|---|\n| H1 Edge at candidate HL | −0.19 | +0.13 | +0.04 | −0.09 | 6/9 | NULL (STOP) |\n| H2 … P(HL) top tercile | +0.04 | +0.14 | +0.07 | −0.07 | 7/9 | NULL (STOP) |\n| H3 … P(HL) bottom tercile (veto) | −0.37 | **+0.52** | +0.02 | +0.39 | 4/9 | NULL (STOP) |\n\nx = A2 − the same setup's yearly mean. The P(HL) model itself WORKS out of sample (VERIFY candidate-HL bars by tercile: became an\nHL 23.3 / 31.3 / 45.7 %, HL→HH 13.4 / 19.8 / 29.6 %) — the sequence statistics do predict the structure. But inside an Edge fire\nthe probable-HL ticker-days earn the same as any other fire of that setup (+0.07 vs +0.00 for fires not at a candidate HL).\nStructure prediction ≠ Book payoff, now also on top of validated setups.\n",
+ "result_md_name": "RESULT.md"
+}

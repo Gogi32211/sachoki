@@ -1,0 +1,207 @@
+{
+ "name": "EARN_E123_V1",
+ "dir": "earn_e123_v1",
+ "seal": "e8e6fddd751e8a2c",
+ "sealed": "2026-10-29",
+ "question": "Do earnings reactions carry an edge: reaction drift (E1), earnings-specific beyond a same-size shock (E1s), holding the reaction bar (E2), unpriced good news (E3a), ignored bad news lags (E3b)?",
+ "verdict": "result",
+ "summary": "Frame: bars_hist_2026.parquet (≤ 2021 equal to bars_hist on 100 % of rows). Book2 A2, MINE+VERIFY 2013-2023 purged, α 0.01 one-sided, years ≥ 8/11.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "5",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "2",
+   "tone": "good"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › E1",
+     "—",
+     "—",
+     "+0.41",
+     "+1.46",
+     "11/11",
+     "+0.75",
+     "SUPPORTED"
+    ],
+    [
+     "tests › E1s",
+     "—",
+     "—",
+     "+3.58",
+     "+2.12",
+     "10/11",
+     "+0.42",
+     "WEAK"
+    ],
+    [
+     "tests › E2",
+     "—",
+     "—",
+     "+1.84",
+     "+0.29",
+     "5/11",
+     "-0.81",
+     "NULL"
+    ],
+    [
+     "tests › E3a",
+     "—",
+     "—",
+     "-0.74",
+     "+0.75",
+     "9/11",
+     "+0.01",
+     "SUPPORTED"
+    ],
+    [
+     "tests › E3b",
+     "—",
+     "—",
+     "-2.12",
+     "+0.63",
+     "4/11",
+     "+1.47",
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — HIGH › mapped_share_by_year",
+   "x": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.999,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.992,
+    0.992,
+    0.99,
+    0.992,
+    0.988
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — MEDIUM › mapped_share_by_year",
+   "x": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    0.999,
+    0.999,
+    1.0,
+    0.999,
+    0.999,
+    0.999,
+    1.0,
+    1.0,
+    1.0,
+    0.999,
+    0.991,
+    0.987,
+    0.989,
+    0.99,
+    0.991
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# EARN_E123_V1 — result (sealed SPEC d4bbd04 · stage 1 7eecde4 · one run 2026-10-29)\n\nFrame: bars_hist_2026.parquet (≤ 2021 equal to bars_hist on 100 % of rows). Book2 A2, MINE+VERIFY 2013-2023 purged, α 0.01 one-sided, years ≥ 8/11.\nCuts frozen on MINE variables: AR p90 = 2.95 ATR · SUE p80 = 1.10 · SUE p20 = −0.58. Events: HIGH 172,391 of 172,870 mapped.\n\n| test | mean A2 | block bound | years | verdict | HOLDOUT 2024-26 (descr.) |\n|---|---|---|---|---|---|\n| E1 reaction ≥ p90, entry R+1 | **+1.46** | +0.75 | 11/11 | **SUPPORTED** | +0.41 (day bound −0.70) |\n| E1s E1 − same-size non-earnings shock | +2.12 (+1.46 vs −0.66) | +0.42 | 10/11 | WEAK (2022 = 43 % of yearly sum) | +3.58 |\n| E2 held − not held, entry R+2 | +0.29 | −0.81 | 5/11 | NULL | +1.84 |\n| E3a SUE ≥ p80 & AR ≤ 0 | +0.75 | +0.015 | 9/11 | SUPPORTED by rule | −0.74 |\n| E3b SUE ≤ p20 & AR ≥ 0 (claimed lag) | +0.63 (wrong side) | — | 4/11 | NULL | −2.13 |\n\n## Magnitude audit (AUDIT.json, descriptive, after the run; no verdict changed)\n- **E1 holds**:\n  - It is a right-tail edge: median −0.25 and win 49 %.\n  - It survives trimming (1/99 trim +1.19), dropping the top-20 tickers (+0.90) and +50 bp of extra cost (+0.96).\n  - The cut neighbourhood is monotone (p80 +1.09 · p85 +1.18 · p90 +1.46 · p95 +1.55 · p97.5 +2.17; 10-11/11 years each).\n  - It holds in every price band. AMC +1.78 vs BMO +0.49.\n  - The survivorship-restricted control (A2u) gives +1.32.\n  - HOLDOUT is compressed to +0.41.\n- **E3a does NOT hold**: median −1.0, drop top-20 → +0.13, +50 bp → +0.25, A2u +0.55 (day bound −0.06), HOLDOUT −0.74, MEDIUM +0.36. It is a rule pass carried by a few tickers (KOD, MEDP, RH, TTOO …). Read it as not usable.\n- **E3b's positive sign is tail-made**: drop top-20 → −0.13. It is not a candidate.\n- **Non-earnings shocks of the same size**: −0.66, VERIFY −2.23, HOLDOUT −3.17. This repeats the fade-strength law. Earnings are the exception where strength continues.\n- **All HIGH events by AR band** (MINE+VERIFY): ≤ −3 +0.16 · −3..−1.5 +0.51 · −1.5..−0.5 +0.38 · ±0.5 +0.10 · 0.5..1.5 +0.69 · 1.5..3 +0.70 · 3..5 +1.05 · > 5 +2.20.\n\nConsequence per SPEC: E1 (and, by rule, E3a) enter INTERACTION_FAMILY_PREREG. Brain / UI use is the user's decision; nothing is wired.\n",
+ "result_md_name": "RESULT.md"
+}

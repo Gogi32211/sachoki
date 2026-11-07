@@ -1,0 +1,151 @@
+{
+ "name": "T6_RSICCI_V1",
+ "dir": "t6_rsicci_v1",
+ "seal": "69adfe9d963a5666",
+ "sealed": "2026-10-31",
+ "question": "Does a joint RSI(14) x CCI(20) zone select T*->T6 / T5->T6 / T9->T6 bars that pay as a next-open buy beyond the matched set and beyond the zone itself?",
+ "verdict": "RESULT",
+ "summary": "Book21 (v2.1), 2004-01-02..2026-10-28. T*→T6 events: MINE 89,595 · VERIFY 94,437 · HOLDOUT 51,599 (T5→T6 12.3k/12.9k/7.9k, T9→T6 14.7k/15.5k/7.6k). Shape-check pass share in RESULT.json.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H_all",
+     "—",
+     "—",
+     "—",
+     "-0.80",
+     "—",
+     "-1.53",
+     "NULL"
+    ],
+    [
+     "tests › H_T5",
+     "—",
+     "—",
+     "—",
+     "+0.87",
+     "—",
+     "-0.01",
+     "NULL"
+    ],
+    [
+     "tests › H_T9",
+     "—",
+     "—",
+     "—",
+     "-0.25",
+     "—",
+     "-1.66",
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H_all › yearly",
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    -2.33,
+    -2.14,
+    0.33,
+    0.29,
+    -0.24,
+    0.29,
+    -1.67,
+    -2.86,
+    -0.16
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H_T5 › yearly",
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    2.7,
+    2.52,
+    -0.09,
+    -0.14,
+    0.13,
+    0.67,
+    -0.55,
+    1.85,
+    0.57
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# T6_RSICCI_V1 — RESULT (spec 900e150) · 0/3\n\nBook21 (v2.1), 2004-01-02..2026-10-28. T*→T6 events: MINE 89,595 · VERIFY 94,437 · HOLDOUT 51,599 (T5→T6 12.3k/12.9k/7.9k, T9→T6 14.7k/15.5k/7.6k). Shape-check pass share in RESULT.json.\nFamily A2 (no RSI/CCI filter): all +0.13 / +0.13 / +0.32 · T5 +0.13 / +0.36 / +0.59 · T9 +0.19 / +0.17 / +0.34 (MINE / VERIFY / HOLDOUT).\n\n**First test** passed (spread 1.03 pp over 12 cells with n ≥ 300) → hypotheses run.\n\n| H | cell picked on MINE | MINE A2 | VERIFY A2 | block bound | lift over zone | yrs | verdict |\n|---|---|---|---|---|---|---|---|\n| all | RSI<40 · CCI −100..0 | +0.66 | **−0.80** | −1.53 | −0.49 | 3/9 | NULL |\n| T5 | RSI 50-60 · CCI −100..0 | +1.39 | +0.87 | −0.02 | +0.46 | 6/9 | NULL (bound ≤ 0; day bound −0.18) |\n| T9 | RSI 40-50 · CCI <−100 | +1.29 | **−0.25** | −1.66 | −0.47 | 4/9 | NULL |\n\nThe MINE-best cells do not repeat: the cell that wins in one 9-year window is close to random in the next (grid in RESULT.json).\nRSI-only / CCI-only bands of the picked cells are not better than both (CCI adds nothing robust over RSI).\n\n**Post-hoc, NOT a verdict.** The double-oversold cell RSI < 40 & CCI < −100 (not the MINE pick — it lost to its neighbour by 0.03 pp) is positive in all three windows and above its own zone:\nall +0.63 / +0.34 / +1.08 (zone +0.30 / −0.02 / +0.23) · T5 +1.01 / +0.65 / +2.16 · T9 +0.48 / +0.08 / +1.20. Seen after the fact → only a forward seal could confirm it.\n",
+ "result_md_name": "RESULT.md"
+}

@@ -1,0 +1,17 @@
+{
+ "name": "CORE_SATELLITE_HIST_V1",
+ "dir": "core_satellite_hist_v1",
+ "seal": "0d60677795b65dd5",
+ "sealed": "2026-10-26",
+ "question": "User ('mere 2 testi'): does SPY as the core plus the Brain's 10-slot account as a satellite beat SPY alone on 2004-2021 on risk-adjusted terms?",
+ "verdict": null,
+ "summary": "",
+ "kpis": [],
+ "charts": [],
+ "notes": [
+  "ამ კვლევას შედეგის ფაილი საქაღალდეში არ აქვს — შედეგი შეიძლება სხვა ფაილშია (research_out/*.md) ან კვლევა დაუსრულებელია."
+ ],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

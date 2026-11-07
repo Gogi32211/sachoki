@@ -1,0 +1,133 @@
+{
+ "name": "V4U_V1",
+ "dir": "v4u_v1",
+ "seal": "7c12de50b50f882c",
+ "sealed": "2026-11-02",
+ "question": "Does V4 without repeated votes (V4-U: twins once, a broad key nested >= 98 % around a narrower fired key does not vote; UF: one vote per co-occurrence family) order bars better than V4?",
+ "verdict": "0/3 candidates, all NO_WORSE: removing r",
+ "summary": "Sample. Book21 A2, 2,468,740 eligible bars, 1,167 days (≥ 30 bars per day), 4,290 tickers, 2021-07..2026-07 (purged).",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H1",
+     "—",
+     "—",
+     "—",
+     "-0.00",
+     "—",
+     "-0.00",
+     "NO_WORSE"
+    ],
+    [
+     "tests › H2",
+     "—",
+     "—",
+     "—",
+     "+0.00",
+     "—",
+     "-0.00",
+     "NO_WORSE"
+    ],
+    [
+     "tests › H3",
+     "—",
+     "—",
+     "—",
+     "-0.02",
+     "—",
+     "-0.08",
+     "NO_WORSE"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — ic_v4 › by_year",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    -0.011,
+    -0.007,
+    0.019,
+    0.042,
+    0.041,
+    0.055
+   ],
+   "marks": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — ic_u100 › by_year",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    -0.008,
+    -0.005,
+    0.018,
+    0.039,
+    0.038,
+    0.051
+   ],
+   "marks": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# V4U_V1 — 0/3 candidates, all NO_WORSE: removing repeated votes neither helps nor hurts V4's ordering (seal 7c12de50b50f882c, k = 3)\n\n**Sample.** Book21 A2, 2,468,740 eligible bars, 1,167 days (≥ 30 bars per day), 4,290 tickers, 2021-07..2026-07 (purged).\n\n| test | Δ mean | A 2021-23 | B 2024-26 | block bound | day bound | days Δ>0 | first test (A ΔIC) | verdict |\n|---|---|---|---|---|---|---|---|---|\n| H1 IC(V4-U) − IC(V4) | −0.0012 | +0.0008 | −0.0030 | −0.0032 | −0.0018 | 42 % | +0.0008 → STOP | NO_WORSE |\n| H2 IC(UF) − IC(V4) | +0.0007 | +0.0014 | −0.0000 | −0.0005 | +0.0001 | 53 % | +0.0014 → STOP | NO_WORSE |\n| H3 top-decile A2(V4-U) − (V4), pp | −0.022 | −0.012 | −0.031 | −0.083 | −0.068 | 49 % | — → STOP | NO_WORSE |\n\n**Each score's own IC** (descriptive):\n\n| score | all | A | B | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | top decile − day mean |\n|---|---|---|---|---|---|---|---|---|---|---|\n| V4 | 0.023 | 0.001 | 0.044 | −0.011 | −0.007 | 0.020 | 0.042 | 0.041 | 0.055 | +0.43 pp |\n| V4-U | 0.022 | 0.002 | 0.041 | −0.008 | −0.005 | 0.018 | 0.039 | 0.038 | 0.051 | +0.41 pp |\n| UF | 0.024 | 0.002 | 0.044 | −0.008 | −0.006 | 0.020 | 0.042 | 0.042 | 0.054 | +0.47 pp |\n\n**Reading.**\n- The repeated votes scale the score but do not reorder bars. All three scores rank alike, in every price band.\n- V4's own ordering is an era effect: about 0 in 2021-23 and +0.04 in 2024-26.\n- The V4 weights were set in 2026-09/10, after the user looked at recent charts. The B-window IC is therefore not out of sample; only A is clean, and A ≈ 0.\n\n**Decision it feeds.** The display choice between V4 and V4-U is free, because both rank the same. V4-U counts each fact once. No score from this family is a validated ranker.\n",
+ "result_md_name": "RESULT.md"
+}

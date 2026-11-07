@@ -1,0 +1,199 @@
+{
+ "name": "Z2G_T5_V1",
+ "dir": "z2g_t5_v1",
+ "seal": "1db8d0d89623edb1",
+ "sealed": "2026-10-27",
+ "question": "User-pasted external analysis of the TZ7 atlas: the code transition Z2G/Z2 (bar p-1) → T5/T3 (bar p) marks a 3-3 LL 18-21 % of the time vs 4.7 % base, and is known at the close of p. Does buying it pay, and do the precursor and the transition each add over the other alone?",
+ "verdict": "Z2G/Z2 → T5/T3 doubles the LL hit rate a",
+ "summary": "Question. A user-pasted external analysis of the TZ7 atlas proposed the code transition Z2G/Z2 (p-1) → T5/T3 (p), known at the close",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › A",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ],
+    [
+     "tests › B",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ],
+    [
+     "tests › C",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — A › years",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "values": [
+    0.62,
+    -0.09,
+    0.32,
+    -0.07,
+    0.27,
+    0.56,
+    0.33,
+    0.35,
+    0.06,
+    -0.14,
+    -0.13,
+    -0.0,
+    0.16,
+    -0.12,
+    0.08,
+    0.22,
+    0.43
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — B › years",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "values": [
+    0.52,
+    -0.09,
+    0.21,
+    -0.21,
+    0.4,
+    0.51,
+    0.43,
+    0.47,
+    -0.12,
+    -0.03,
+    -0.17,
+    -0.18,
+    0.09,
+    -0.18,
+    0.06,
+    0.03,
+    0.34
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# Z2G_T5_V1 — Z2G/Z2 → T5/T3 doubles the LL hit rate and pays nothing: 0/3 (2026-10-27)\n\n**Question.** A user-pasted external analysis of the TZ7 atlas proposed the code transition Z2G/Z2 (p-1) → T5/T3 (p), known at the close\nof p, as the strongest causal LL candidate (P(LL) 18-21 % vs 4.7 % base). Seal `1db8d0d89623edb1`, k = 3, Protocol v2, Book2 A2.\n\n| test | VERIFY | MINE | years + | verdict |\n|---|---|---|---|---|\n| A EV vs matched opportunity set (n V 138,725) | **+0.06** | +0.25 | 11/17 | FAIL |\n| B EV − T5/T3 without the precursor | **−0.01** | +0.23 | 10/17 | FAIL |\n| C EV − Z2G/Z2 without the transition | **+0.03** | +0.16 | 11/17 | FAIL |\n\n**The decisive line (VERIFY):** EV marks an LL 19.8 % of the time vs 9.6 % (NO_PRE) and 9.4 % (NO_TRANS) — identification doubles —\nwhile A2 is +0.06 vs +0.07 vs +0.04. Inside EV, the RSI split that raises the LL rate further (RSI<30: 37 % LL) pays worse (−0.28);\nRSI ≥ 50 (6 % LL) pays best (+0.22). Pairs: Z2G→T5 −0.23, Z2→T5 −0.01, Z2G→T3 +0.20, Z2→T3 +0.21.\n\n**Reading.** The cleanest demonstration so far that LL identification ≠ payoff: doubling P(LL) at the entry bar moves the excess return\nby 0.0. Artifacts: `z2g_t5_v1/{spec.json, run.py, run.out, RESULT.json}`.\n",
+ "result_md_name": "Z2G_T5_V1.md"
+}

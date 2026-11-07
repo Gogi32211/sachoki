@@ -1,0 +1,78 @@
+{
+ "name": "PINNED_FWD_V1",
+ "dir": "pinned_fwd_v1",
+ "seal": "d96b5424d7068094",
+ "sealed": "2026-10-25",
+ "question": "User ('forward bechedi mikruli aqciebis filtristvis yvela Edge signalze — gaakete'): is an Edge-board fire on a PINNED bar (a deal-pending / dead stock) a losing trade under the Book exit, on future data — i.e. a candidate Brain veto?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "4.50 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "fire dates 2026-10-26 .. 2027-03-31"
+    ],
+    [
+     "read_not_before",
+     "2027-10-01"
+    ],
+    [
+     "reads",
+     "ONCE (READ_LEDGER); --census any time (counts only); --selftest on 2025-01-02..2025-06-30 (already seen)"
+    ],
+    [
+     "ზღვარი",
+     "upper bound < 0 AND mean <= -1.0 pp AND n >= 150 pinned fires; n < 150 -> THIN, no verdict, one pre-registered extension read >= 2028-04-01 over fires 2026-10-26 .. 2027-09-30"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "4.50 pp"
+    ],
+    [
+     "ზღვარი",
+     "1.00"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "14 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "veto, n min 150"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

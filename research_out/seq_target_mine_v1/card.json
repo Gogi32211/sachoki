@@ -1,0 +1,15 @@
+{
+ "name": "SEQ_TARGET_MINE_V1",
+ "dir": "seq_target_mine_v1",
+ "seal": "d9104cd99e3866b9",
+ "sealed": "2026-10-25",
+ "question": "User ('kargi seqvensebi cudisgan ver vansxvavebt … ar vicit ras vzomavt'; plan approved 'ki'): is there a 2-3 bar code sequence whose outcome — measured with a DEFINED target (Book.adj; ATR barrier) — beats random in MINE AND keeps doing so in VERIFY?",
+ "verdict": "MINING_NULL on both sides",
+ "summary": "2-3 bar code sequences (8 families: TZ2, TZ3, TZ2+VOL/L/GAP/BODY/SFX, TZ+L pairs), mined on MINE (2021-10..2023) with a",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# SEQ_TARGET_MINE_V1 (seal d9104cd99e3866b9) — MINING_NULL on both sides\n\n2-3 bar code sequences (8 families: TZ2, TZ3, TZ2+VOL/L/GAP/BODY/SFX, TZ+L pairs), mined on MINE (2021-10..2023) with a\ndefined target — Book.adj (next-open entry, 15 % stop, ATR×12 trail, 60 bars, minus the same-day/band/ATR control) —\nthen read once on VERIFY (2024-01..2026-07).\n\n- 5,686 eligible sequences (n ≥ 300, ≥ 100 days in MINE); top / bottom 1 % = 57 each by day-clustered t-stat.\n- **Deciding test (placebo = 1000 random sets of 57 eligible sequences):**\n\n| set | MINE mean | VERIFY (unique bars) | placebo p5 / p50 / p95 | verdict |\n|---|---|---|---|---|\n| top 57 | +2.30 | **−0.02** (53,727 bars) | −0.15 / +0.04 / +0.23 | MINING_NULL |\n| bottom 57 | −1.82 | **+0.05** (60,710 bars) | | MINING_NULL |\n\n- The MINE winners kept ~0 % of their edge; the MINE losers ~0 % of theirs. Per-sequence verdicts were not computed (the spec\n  forbids it after a failed deciding test).\n- Rank IC (MINE t-stat vs VERIFY mean over all eligible sequences): **0.035**; by family 0.011 (TZL2) .. 0.081 (TZ2_VOL), TZ3 −0.012.\n- Base rate of the ATR barrier (+3 ATR before −3 ATR within 20 bars, stop-first): 31.8 %.\n\nConclusion: with a defined, volatility-neutral target, the bar-code sequences carry no out-of-sample ordering — the\n\"good\" sequences in any one window are selection noise. This agrees with Combo Lab, EDGE ∩ Robust-Seq and the\nlegacy seq signals. Nothing changes in the Brain. The Exact Sequence tab gets the two defined targets so that every\nmanual lookup is read against the control (and the warning that a single good-looking cell is expected by chance).\n",
+ "result_md_name": "README.md"
+}

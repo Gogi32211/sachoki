@@ -1,0 +1,78 @@
+{
+ "name": "CONF20_FWD_V1",
+ "dir": "conf20_fwd_v1",
+ "seal": "48f196ff62a942c0",
+ "sealed": "2026-10-30",
+ "question": "User ('orive' = forward seal + display): does the frozen CONF20 bottom decile (score <= TRAIN p10) under-perform the market on future bars by more than noise-trained placebo models do?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "1.23 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "signal dates 2026-11-02 .. 2027-03-31"
+    ],
+    [
+     "read_not_before",
+     "2027-07-01"
+    ],
+    [
+     "reads",
+     "ONCE"
+    ],
+    [
+     "ზღვარი",
+     "D <= −0.5 AND upper bound < 0 AND D below (more negative than) every frozen placebo model's bottom-decile D on the same bars"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "1.23 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.50"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "26 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "bottom-decile bars, n large"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

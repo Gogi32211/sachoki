@@ -1,0 +1,86 @@
+{
+ "name": "TUG_FWD_V1",
+ "dir": "tug_fwd_v1",
+ "seal": "3c6a3ca06ad289b7",
+ "sealed": "2026-11-05",
+ "question": "After the seal, do stocks in the day's TOP decile of TUG (20-day overnight minus intraday log return) under-perform the rest of the eligible universe over the Book 60-bar trade?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "0.51 pp",
+   "tone": "neutral"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "FORWARD",
+     "2026-11-06 … 2028-11-03"
+    ],
+    [
+     "halves",
+     "[[\"2026-11-06\", \"2027-11-05\"], [\"2027-11-06\", \"2028-11-03\"]]"
+    ],
+    [
+     "interim_on_or_after",
+     "2028-02-07"
+    ],
+    [
+     "read_on_or_after",
+     "2029-02-05"
+    ],
+    [
+     "DRY",
+     "2016-01-04 … 2017-12-29"
+    ],
+    [
+     "ზღვარი",
+     "CONFIRMED = Δ ≤ −0.25 pp AND block p ≤ 0.10 AND both 12-month halves < 0 AND ≥ 400 days; WEAK = Δ < 0 AND both halves < 0; REFUTED = Δ ≥ +0.25; else NULL. Interim (first 12 months) = numbers only."
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "0.51 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.25"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "41 %"
+    ],
+    [
+     "შეფასება",
+     "სუსტი, მაგრამ შანსი აქვს"
+    ],
+    [
+     "დაშვება",
+     "daily; dry 2016-17 −0.66 p 0.003 → SE ≈ 0.24"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

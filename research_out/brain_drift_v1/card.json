@@ -1,0 +1,17 @@
+{
+ "name": "brain_drift_v1",
+ "dir": "brain_drift_v1",
+ "seal": "3c7e793e3d92ba0c",
+ "sealed": null,
+ "question": "For each setup the Brain trades, have the fires AFTER the setup was registered decayed relative to its own pre-registration (validated) distribution, measured on the research Book exit against ATR-matched controls?",
+ "verdict": null,
+ "summary": "",
+ "kpis": [],
+ "charts": [],
+ "notes": [
+  "ამ კვლევას შედეგის ფაილი საქაღალდეში არ აქვს — შედეგი შეიძლება სხვა ფაილშია (research_out/*.md) ან კვლევა დაუსრულებელია."
+ ],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

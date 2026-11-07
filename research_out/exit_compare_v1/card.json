@@ -1,0 +1,103 @@
+{
+ "name": "EXIT_COMPARE_V1",
+ "dir": "exit_compare_v1",
+ "seal": "d2957b12d633d7fc",
+ "sealed": "2026-10-24",
+ "question": "The live Brain exits on a tight STRUCTURAL stop; every validated number in the book used the research Book exit (15 % stop). On the SAME fires with the SAME pullback entry, which exit gives the better trades and the better ACCOUNT under the Brain's own sizing and envelope?",
+ "verdict": "live structural stop",
+ "summary": "Seal d2957b12d633d7fc (sha256(spec.json)[:16], asserted by run.py against argv and seal.txt; spec committed in",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "X1",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "B better per trade"
+    ],
+    [
+     "X2",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NO CLEAR DIFFERENCE"
+    ],
+    [
+     "X3",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NO CLEAR DIFFERENCE"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — X1 › by_year",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    -1.434,
+    0.525,
+    2.898,
+    1.342,
+    0.705,
+    2.673
+   ],
+   "marks": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# EXIT_COMPARE_V1 — live structural stop (L) vs Book 15 % stop (B)\n\nSeal `d2957b12d633d7fc` (sha256(spec.json)[:16], asserted by run.py against argv and seal.txt; spec committed in\n0871d3d before any computation). Run: `nice -n 15 backend/.venv/bin/python research_out/exit_compare_v1/run.py d2957b12d633d7fc`\n(about 50 s). Files: `run.py` (pipeline), `account.py` (account engine), `RESULT.json`, `runs.csv` (300 account runs),\n`trades.parquet` (141,327 paired trades), `run.log` (includes the 3 printed spot checks).\n\n## Question\nThe live Brain exits on a tight STRUCTURAL stop. Every validated number in the book used the research Book exit, a 15 %\nhard stop. Take the same fires and the same pullback entry. Which exit gives better trades, and which gives a better\nACCOUNT under the Brain's own sizing and envelope?\n\n## Design (as sealed)\n- **Fires.** `brain.expectation.fires()` Edge-board fire-days, restricted to `setup_codes()` live setups. One candidate per\n  fire-day, attributed to the first matching setup with core tier first and registry order inside a tier. Liquid filter on\n  the fire bar (close ≥ 5, close·avg_vol_20d ≥ 3e6, finite ATR%). Russell reconstitution days excluded. Fire dates\n  2021-10-04 .. 2026-07-20.\n- **Entry (both exits).** PULLBACK: buy the close of the first bar q in D+1..D+5 with low ≤ low[D] and a green close,\n  plus 15 bp. A fill that closes at or below the STRUCTURAL stop is no trade, and this applies to both exits.\n- **L.** Structural stop `max(min(swing15·0.995, P·0.96), P·0.85)`. **B.** Entry × 0.85. Both use the same trail\n  clip(12·ATR%[q], 15 %, 60 %), 60 bars, gap-aware exits and 15 bp out. Kernel: `brain_sim(mode=0, gap_aware=True, cost=0.0015)`.\n  L passes `stop_in=NaN`. B passes `stop_in = entry_L·0.85`, a second pass over the same fills (asserted identical).\n- **Tests (k = 3, 98.33 % intervals).** X1 is the paired per-trade mean (ret_B − ret_L), with a day-clustered bootstrap\n  over entry days (2000 draws, seed 20261026). X2 is an account under the Brain envelope. X3 is an account with 10\n  equal-weight slots. X2 and X3 each use 50 paired runs (10 tie-break seeds × offsets 0/5/10/15/20 sessions).\n  Rule for X2/X3: B is BETTER if Sharpe(B) > Sharpe(L) in ≥ 40/50 runs AND the median paired maxDD change is ≥ −5 pp.\n  L BETTER is the mirror case.\n\n## Sanity\n| item | value |\n|---|---|\n| live-setup fire-days in window | 277,573 |\n| after liquid + recon filter (n fires) | 272,913 |\n| resolved / filled | 272,894 / 158,395 |\n| **fill rate** | **58.0 %** |\n| fills closing at/below structural stop (no trade, both exits) | 17,067 (10.8 % of fills) |\n| filled but no return (filled on the ticker's last bar) | 1 |\n| **n trades (L = B, asserted)** | **141,327** on 1,204 entry days |\n| account calendar | 1,266 sessions, 2021-10-05 .. 2026-10-20, no thin sessions |\n\n**Spot checks.** Three random trades are printed bar by bar in run.log (FITB 2022-04-18, MDLZ 2023-01-18,\nQRVO 2026-07-09). A plain-Python walker re-derived the structural stop, the pullback fill and both exits by hand. It\nmatched the kernel exactly on those 3 trades and on 500 more random trades (asserted). Examples:\n- FITB. L stopped at 37.51 after 4 bars (−3.63 %). B rode on and stopped at 32.98 after 46 bars (−15.28 %).\n- MDLZ. Both exits reached the 60-bar time exit at 70.50 (+9.77 %).\n- QRVO. L stopped the next day (−1.99 %). The fill closed only 1.7 % above the stop. B was still open at +36.5 % when\n  the ticker's data ended on 2026-10-02.\n\n## X1 — per-trade paired difference (ret_B − ret_L, % per trade)\n| slice | n | days | mean Δ | 98.33 % CI | excludes 0 |\n|---|---|---|---|---|---|\n| **ALL** | 141,327 | 1,204 | **+1.41** | **[+0.86, +1.99]** | **yes → B better per trade** |\n| 2021 (Q4) | 5,181 | 62 | −1.43 | [−2.85, −0.35] | yes (L) |\n| 2022 | 31,453 | 249 | +0.53 | [−0.38, +1.44] | no |\n| 2023 | 30,294 | 250 | +2.90 | [+1.53, +4.30] | yes |\n| 2024 | 26,566 | 252 | +1.34 | [+0.74, +1.94] | yes |\n| 2025 | 30,961 | 250 | +0.71 | [−0.85, +2.42] | no |\n| 2026 (to Jul) | 16,872 | 141 | +2.67 | [+1.68, +3.63] | yes |\n| MINE (≤ 2023) | 66,928 | 561 | +1.45 | [+0.63, +2.32] | yes |\n| VERIFY (2024 →) | 74,399 | 643 | +1.38 | [+0.65, +2.25] | yes |\n\nPer-trade means are L +0.45 % [−0.07, +0.97] and B +1.86 % [+0.94, +2.78]. Years and halves are descriptive only.\n\n## X2 — account under the Brain envelope (DECIDING test)\n| metric (median of 50) | L | B |\n|---|---|---|\n| CAGR % | −3.73 | −3.40 |\n| maxDD % (daily MTM) | −22.39 | −21.15 |\n| Sharpe | −0.605 | −0.531 |\n| 2022 return % | −15.61 | −15.59 |\n| mean gross exposure | 9.2 % | 9.9 % |\n| trades | 83 | 68 |\n\nPaired results: Sharpe(B) > Sharpe(L) in **29/50** runs (L > B in 21). The median ΔSharpe is +0.06. The median ΔmaxDD\n(B − L) is **+1.32 pp**. B has the higher CAGR in 34/50 runs. **Rule → NO CLEAR DIFFERENCE** (29 < 40).\n\n**Read this with the freeze in mind.** The 15 % drawdown halt froze most X2 accounts for good. The last entry fell\nbefore 2023 in **45/50 L runs and 35/50 B runs** (median last entry: L 2022-04-28, B 2022-06-13). The halt then skipped\nabout 120–130k candidates per run. After that, equity is flat because a halted account with no open positions can\nnever recover its booked drawdown. X2 therefore mostly measures late 2021 to 2022 and then a flat line.\n\n## X3 — 10 equal-weight slots (no risk sizing, no throttle)\n| metric (median of 50) | L | B |\n|---|---|---|\n| CAGR % | −0.64 | +2.22 |\n| maxDD % | −38.85 | −33.93 |\n| Sharpe | 0.063 | 0.210 |\n| 2022 return % | −22.46 | −20.11 |\n| mean gross exposure | 97.4 % | 97.5 % |\n| trades | 543 | 254 |\n\nPaired results: Sharpe(B) > Sharpe(L) in **27/50** runs. The median ΔSharpe is +0.10 and the median ΔmaxDD is\n+5.52 pp (better for B). B has the better maxDD in 34/50 runs. **Rule → NO CLEAR DIFFERENCE**.\n\n## Verdict (spec)\n**NO_CLEAR_DIFFERENCE.** Neither exit is better in X2, so there is no change and the status quo stays. Per trade (X1),\nB is better by +1.41 pp per trade, CI [+0.86, +1.99]. The edge is present in both halves, and every full year except\n2022 and 2025 excludes 0. That per-trade edge does not show up as a ≥ 40/50 Sharpe dominance in either account\ngeometry. Per the spec, only X2 maps to the live book.\n\n## Descriptive\n**Exit anatomy (all 141,327 trades)**\n| | L (structural) | B (15 %) |\n|---|---|---|\n| mean / median ret % | +0.45 / −3.52 | +1.86 / +0.10 |\n| win rate | 22.6 % | 50.2 % |\n| stop-out share | **75.8 %** | 30.4 % |\n| trail share | 0.04 % | 0.25 % |\n| time (60-bar) share | 24.1 % | 69.2 % |\n| data-end (censored) share | 0.06 % | 0.11 % |\n| median / mean hold (bars) | 11 / 23.5 | 60 / 50.0 |\n| R: median [p25, p75] | −1.07 [−1.12, −1.02] | +0.01 [−1.02, +0.77] |\n| aggregate R (mean ret / mean stop distance) | 0.10 | 0.12 |\n\nThe L stop distance from entry has a median of 4.0 % (IQR 2.8–5.2 %). Only 1.1 % of L stops sit at the 15 % floor.\nThe two exits leave on the same bar in 26.6 % of trades, and the returns are identical in 24.7 %. The mean R for L is\nnot meaningful (1.2e10), because some fills sit a hair above the stop and the stop distance is close to 0.\n\n**Per setup (≥ 200 trades; Δ = B − L, 98.33 % day-clustered CI, descriptive)**\n| setup | tier | n | mean L | mean B | Δ | CI |\n|---|---|---|---|---|---|---|\n| rtb_base | core | 39,052 | −0.08 | +0.79 | +0.87 | [+0.27, +1.49] |\n| qz_capit | core | 30,277 | +0.09 | +1.32 | +1.23 | [+0.52, +1.92] |\n| coil_floor | core | 19,541 | +1.22 | +3.55 | +2.33 | [+1.51, +3.14] |\n| highbase15 | core | 10,784 | +0.54 | +1.82 | +1.28 | [+0.78, +1.83] |\n| h1dr_chip | watch | 7,548 | +0.76 | +2.70 | +1.93 | [+1.19, +2.63] |\n| g3_gap | core | 7,538 | +1.00 | +4.04 | +3.04 | [+1.48, +5.10] |\n| zrt_l46 | core | 4,427 | −0.12 | +1.00 | +1.12 | [+0.48, +1.79] |\n| d_l1_reversal | core | 3,798 | +0.90 | +1.80 | +0.90 | [+0.30, +1.49] |\n| confluence_p | watch | 3,782 | +1.54 | +3.11 | +1.57 | [+0.79, +2.30] |\n| h1bottom | core | 3,117 | +0.09 | +0.74 | +0.64 | [−0.50, +1.74] |\n| washout_iv | watch | 2,153 | −0.38 | −0.14 | +0.24 | [−1.03, +1.54] |\n| t3_rs_dip | watch | 1,754 | +0.51 | +2.76 | +2.24 | [+1.15, +3.27] |\n| stopvol_confirm | core | 1,207 | −0.19 | +1.32 | +1.51 | [+0.64, +2.48] |\n| engulf_absorb_rev | watch | 1,063 | +1.53 | +2.98 | +1.45 | [+0.37, +2.59] |\n| g3rl | core | 772 | +0.11 | +2.75 | +2.64 | [+0.48, +5.70] |\n| washout | core | 692 | −3.52 | −6.12 | **−2.60** | [−4.12, −1.00] |\n| t1_rs_dip | watch | 669 | +0.53 | +2.86 | +2.33 | [+0.93, +3.83] |\n| z1gcrown | watch | 574 | +8.35 | +9.21 | +0.86 | [−0.32, +3.92] |\n| g3g3rl | core | 511 | +4.21 | +6.50 | +2.28 | [+0.70, +4.89] |\n| z11t11 | core | 352 | +3.87 | +7.05 | +3.18 | [+0.11, +5.82] |\n| washout_vs | core | 257 | −0.32 | +0.46 | +0.78 | [−1.53, +3.11] |\n| l43triple | core | 254 | +0.46 | +6.27 | +5.81 | [−0.07, +13.16] |\n| seq20 | watch | 224 | +5.30 | +4.88 | −0.41 | [−1.83, +1.06] |\n\n**Price bands (band of the fire-bar close)**\n| band | n | mean L | mean B | Δ [CI] | stop-out L / B |\n|---|---|---|---|---|---|\n| $5-21 | 20,046 | +0.36 | +1.38 | +1.02 [+0.29, +1.77] | 78.1 % / 39.4 % |\n| $21-89 | 84,414 | +0.49 | +1.95 | +1.46 [+0.92, +2.05] | 76.0 % / 30.8 % |\n| $89+ | 36,867 | +0.42 | +1.92 | +1.50 [+0.95, +2.07] | 74.1 % / 24.6 % |\n\n**X2 without the drawdown throttle (descriptive, 50 paired runs)**\n| metric (median) | L | B |\n|---|---|---|\n| CAGR % | −4.18 | +0.84 |\n| maxDD % | −39.02 | −24.73 |\n| Sharpe | −0.087 | 0.129 |\n| 2022 % | −22.93 | −14.46 |\n| mean gross | 86.0 % | 62.4 % |\n| trades | 404 | 241 |\n\nWithout the throttle, Sharpe(B) > Sharpe(L) in 34/50 runs, and B has the better maxDD in 48/50 runs (median\n+15.1 pp). This is still below the 40/50 bar, and it is not a sealed test. The geometry differs between the exits. L\npositions mostly hit the 12 % position cap, so gross exposure binds (about 9.7k gross skips per run). B positions\n(about 6.7 % each) hit the 10 % open-risk cap first.\n\n## Implementation choices (spec silent or ambiguous; most literal reading taken)\n1. **Fires source.** `fires(rebuild=False)` returned `research_out/udn_confirm_v1/edge_fires.parquet` (max 2026-10-22).\n   It was called with no `db_max` so it could never trigger a rebuild, which would write `data/brain_edge_fires.parquet`\n   outside this folder.\n2. **Attribution.** Codes match as whole tokens (the `fire_index` semantics). The priority order is core-tier setups in\n   `setup_codes()` (registry) order, then all other tiers in registry order.\n3. **Window and data ends.** The window is set by fire date only. 518 fires lack 66 bars of data after D (delisted or\n   stopped tickers). They are kept. Their trades close at the last available close (kernel `why=4`: 0.06 % of L trades,\n   0.11 % of B trades). One fill on a ticker's final bar has no return and is dropped from both exits.\n4. **Exit bar.** In mode 0 the kernel loop starts at q+1 and `i` counts bars, so the exit bar is **q + hold**. This also\n   holds for the time exit (i = 60) and for data-end. It was verified by the hand walker on 503 trades.\n5. **Account equity.** I followed `brain/journal.py` `account_state`: \"current equity\" = booked (realized) equity. It is\n   the base for risk sizing, the 12 % cap and every envelope cap. The throttle's drawdown is booked equity measured\n   from its booked peak, which is the value live feeds to `portfolio_check`. Open risk and position value are the\n   values recorded at entry. MTM is used only for the reported curve and metrics (maxDD, Sharpe, CAGR, 2022). Shares\n   are continuous (no integer rounding). The account is in units with a start value of 1.0.\n6. **Envelope application.** Shares = 1 % × equity / (E − stop), then capped so position ≤ 12 % of equity, then ×\n   the throttle multiplier. A candidate that does not FULLY fit the open-risk ≤ 10 %, gross ≤ 90 % (min of 100 % gross\n   and the 10 % cash reserve) or sector ≤ 40 % caps is skipped. This copies the live `run_universe` behaviour (\"no full\n   slot → skip, another may fit\"). Throttle 0.0 = no new trades. The spec lists only part of `sizing.py`, so these were\n   not applied: watch ×0.5, high-vol ×0.75, losing-streak cuts, min R:R, the ADV cap, regime/gate multipliers.\n7. **Sectors.** An empty or missing entry in `sector_map.json` goes into one shared \"Unknown\" bucket.\n8. **Day and order.** A candidate's day is its fill (entry) day. Exits on a session are booked before that session's\n   entries at the close. Order within a day: core first, then a seeded random tie-break. Seeds are 20261026 … 20261035.\n   Offsets are counted in sessions from the first fill day (2021-10-05). The calendar ends at the last exit\n   (2026-10-20). L and B share seeds, offsets and order (paired).\n9. **X3.** Slot size = booked equity / 10, at most 10 open positions. One position per ticker and the sector ≤ 40 % cap\n   are kept. Dropped: the risk-sizing geometry (open-risk cap, 12 % cap), the gross/cash cap and the throttle. A 90 %\n   gross cap would allow only 9 of the \"10 slots\".\n10. **Metrics.** Sharpe = daily MTM pct-change from the start session × √252. The 2022 return = MTM at the last 2022\n    session / MTM at the last 2021 session. Mean gross = mean of daily market value / MTM equity. ΔmaxDD = maxDD_B −\n    maxDD_L in pp; maxDD is negative, so a positive Δ means B is better.\n11. **Slices.** X1 years and halves use the entry (fill) date. Price bands use the close of the fire bar D.\n12. **R view.** Per exit, R = ret / its own stop distance in % (L: (E − stop_L)/E; B: 15). L's mean R is unstable\n    because stop distances can be close to 0, so medians, the IQR and aggregate R are reported.\n\n## Caveats and findings\n- **The X2 verdict is mostly the 2022 freeze.** The spec's 15 % halt with booked-equity drawdown stopped trading for\n  good in most runs. This is a property of the envelope, not of either exit.\n- **Live allocator bug (not modelled; spec followed).** `brain/live.py` `run_universe` skips any candidate with\n  `allowed_fraction < 1`. The throttle sets `frac = min(1, rooms, dd_mult)`, so at ≥ 5 % drawdown every candidate is\n  skipped. The live Brain therefore halts new entries at 5 % drawdown, not at 15 %, and the ×0.75/×0.50 sizes never\n  happen. Live sizing also uses the fixed `capital=10_000` in `SizingConfig`/`PortfolioConfig`, not current equity.\n- **Chip-collapse matching gap (affects the fire set, not the L-vs-B pairing).** `edge_replay._collapse_codes` merges\n  WSH / WSH🔎 / WSH💥 into one token (e.g. \"WSH🔎💥\"), and drops 🎯3 when 🎯4 fires and L43 when L43🔇 fires.\n  Whole-token matching (`fire_index`, and live `code2col`) then misses some fires:\n  - 22,671 in-window fire-days carry \"WSH🔎💥\", which matches no setup. Only 5,117 of them entered the trade set,\n    through another setup's code.\n  - The bare `WSH` setup (\"washout\") only sees bars without either qualifier.\n  The same gap likely affects `data/brain_expectations.json` and live washout matching. This is unverified beyond the\n  token counts.\n- Gates, regime multipliers, the Opus decider and one-bar-late fires are not modelled (same scope as\n  `brain/expectation.py`).\n- L's 75.8 % stop-out rate comes from the geometry. The pullback fill undercuts low[D], so its close sits a median of\n  only 4 % above a stop that is itself anchored near that low.\n",
+ "result_md_name": "README.md"
+}

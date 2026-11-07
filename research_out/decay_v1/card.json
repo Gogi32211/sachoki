@@ -1,0 +1,153 @@
+{
+ "name": "DECAY_V1",
+ "dir": "decay_v1",
+ "seal": "ca212fb0d1b97cb4",
+ "sealed": "2026-11-04",
+ "question": "Does a setup's slow trend in edge forecast its future edge? At the start of each year Y+1, the OLS slope of its yearly day-mean A2 over the trailing five years (Y-4 .. Y, year Y truncated to fire months Jan-Sep so every outcome is matured) vs its mean A2 over fire years Y+1 .. Y+2.",
+ "verdict": "0/2",
+ "summary": "Walk-forward over 44 setups, 11 decision years (MINE 2009-13, VERIFY 2015-20), 484 setup-decisions.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1_IC",
+     "+0.00",
+     "-0.11",
+     "—",
+     "—",
+     "—",
+     "—",
+     "STOP"
+    ],
+    [
+     "H2_DECAY_TERCILE",
+     "-0.10",
+     "+0.12",
+     "—",
+     "—",
+     "—",
+     "—",
+     "STOP"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1_IC › by_year",
+   "x": [
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "values": [
+    -0.085,
+    -0.057,
+    0.123,
+    -0.345,
+    0.386,
+    -0.104,
+    0.018,
+    -0.466,
+    -0.272,
+    0.326,
+    -0.182
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H2_DECAY_TERCILE › by_year",
+   "x": [
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "values": [
+    -0.291,
+    0.236,
+    -0.245,
+    0.341,
+    -0.556,
+    0.23,
+    0.093,
+    0.402,
+    0.277,
+    -0.398,
+    0.084
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# DECAY_V1 — 0/2 STOP (seal ca212fb0d1b97cb4)\n\nWalk-forward over 44 setups, 11 decision years (MINE 2009-13, VERIFY 2015-20), 484 setup-decisions.\n\n| | MINE | VERIFY | pooled | placebo p | years | verdict |\n|---|---|---|---|---|---|---|\n| H1 IC trailing 5-year slope → next 2 years | +0.004 (first test needs +0.05) | −0.113 | −0.06 | 0.91 | 4/11 | STOP |\n| H2 bottom-slope tercile − rest | −0.10 | +0.12 | +0.02 | 0.60 | | STOP |\n\n- A setup's slow trend does NOT forecast its next two years; in VERIFY the sign is even reversed (decaying setups recover).\n- Descriptive (post-hoc): the trailing 5-year LEVEL ranks setups for the next two years (mean IC +0.20) — good setups stay\n  relatively good; the slope adds nothing once the level is known (residual IC −0.04). I.e. long-run quality is persistent,\n  trends in it are not.\n- Out-of-sample case 2022-26 (prod fires): ZRT🟢L46 trailing slope −0.28 → 2022-26 −0.00 (0.76 / 0.65 / −0.69 / −0.80 / 0.20);\n  ⚡G3-Abs slope −0.63 → 2022-26 **+0.42** (1.85 / 0.38 / −0.97 / 0.65 / 0.22) — the \"decay\" did not continue. No reason to cut\n  zrt_l46 or g3abs on their trend; nothing changes in the Brain.\n",
+ "result_md_name": "RESULT.md"
+}

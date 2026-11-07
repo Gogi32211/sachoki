@@ -1,0 +1,93 @@
+{
+ "name": "RISK_TIMING_V1",
+ "dir": "risk_timing_v1",
+ "seal": "ac6b6a80266eba0b",
+ "sealed": "2026-10-26",
+ "question": "User ('ki, gaakete 3 — riskis drouloba testi'): does a simple, literature-fixed market-exposure rule (when to hold SPY, when to be in cash) beat SPY buy-and-hold on risk-adjusted terms over 2004-2021, and does it hold on the untouched 2022-2026 holdout?",
+ "verdict": null,
+ "summary": "",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "5",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "rules › R1_sma200",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ],
+    [
+     "rules › R2_ema200",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ],
+    [
+     "rules › R3_faber10m",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ],
+    [
+     "rules › R4_breadth",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ],
+    [
+     "rules › R5_voltarget",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

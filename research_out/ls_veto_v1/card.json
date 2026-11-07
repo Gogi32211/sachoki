@@ -1,0 +1,63 @@
+{
+ "name": "LS_VETO_V1",
+ "dir": "ls_veto_v1",
+ "seal": "1a7064976760f12e",
+ "sealed": "2026-11-03",
+ "question": "Is a bar with 🧩LS percentile <= 10 worse than other scored bars (veto, side -), and does it add over the frozen ATR/price/RSI baseline model's own decile?",
+ "verdict": "2/2 FORWARD_CANDIDATE",
+ "summary": "🧩LS ≤ 10 (the bottom decile per date) is a veto on out-of-model data from 2024-01 to 2026-07. That window had already been",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H1",
+     "-1.41",
+     "-1.59",
+     "—",
+     "-1.51",
+     "—",
+     "-1.06",
+     "FORWARD_CANDIDATE"
+    ],
+    [
+     "tests › H2",
+     "-1.47",
+     "-1.72",
+     "—",
+     "-1.61",
+     "—",
+     "-1.18",
+     "FORWARD_CANDIDATE"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# LS_VETO_V1 — 2/2 FORWARD_CANDIDATE (seal 1a7064976760f12e)\n\n🧩LS ≤ 10 (the bottom decile per date) is a veto on out-of-model data from 2024-01 to 2026-07. That window had already been\nseen in aggregate, so FORWARD_CANDIDATE is the best label available. The deciding read is the sealed forward test\n(H1F / H2F, events 2026-08..12, read on or after 2027-04-01).\n\n| | n | days | tickers | MINE 24-01..25-03 | VERIFY 25-04..26-07 | mean | median | block bound | months < 0 | verdict |\n|---|---|---|---|---|---|---|---|---|---|---|\n| H1 vs same date | 100,014 | 580 | 3,132 | −1.41 | −1.59 | **−1.51** | −4.70 | −1.06 | 25/28 | FORWARD_CANDIDATE |\n| H2 vs same date × baseline decile | 99,962 | 568 | 3,132 | −1.47 | −1.72 | **−1.61** | −4.79 | −1.18 | 26/28 | FORWARD_CANDIDATE |\n\n**Descriptive**\n\n- **LS adds over ATR / price / RSI.** The baseline model's own bottom decile is +0.38, so it is no veto. Within the bars\n  LS puts at ≤ 10:\n\n  | | n | mean |\n  |---|---|---|\n  | baseline decile 0 | 18.8 k | −0.85 |\n  | baseline decile ≥ 3 | 51.9 k | **−1.97** |\n\n  LS is most informative exactly where the baseline sees nothing wrong.\n- **The effect is a cliff, not a ladder.** By LS decile, D0 is −1.56 while D1..D9 lie between −0.06 and +0.42.\n  Only the bottom decile matters.\n- **By price band:**\n\n  | band | mean |\n  |---|---|\n  | $5-21 | **−3.7** |\n  | $21-89 | −0.7 |\n  | $89+ | −0.2 / −0.4 |\n\n  Without the ATR ≤ 10 % cut the mean is −2.8 / −2.9.\n- **Two-sided hit profile:** UP −2.6, DOWN +2.0, FLAT +0.6 pp. That is a genuinely worse trade, not just a calmer one.\n  Ended series are 0.9 %.\n- **The effect is getting smaller in 2026.** February to June were −0.2..−0.6, against −1..−3 in 2024-25.\n  July 2026 was −1.0 / −4.7.\n- **🧩LSG ≤ 10:** −1.27 vs date and −1.43 vs the baseline decile, 24-26/28 months. Similar to LS, but the feature list was\n  user-picked, so the number is selection-inflated.\n- **In-sample 2021-23** (the training window, for contrast only): −4.84 / −4.41. Out of sample the effect keeps about a third of it.\n",
+ "result_md_name": "RESULT.md"
+}

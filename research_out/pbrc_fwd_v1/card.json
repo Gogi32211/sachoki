@@ -1,0 +1,78 @@
+{
+ "name": "PBRC_FWD_V1",
+ "dir": "pbrc_fwd_v1",
+ "seal": "77ebefb1cc30dd08",
+ "sealed": "2026-10-25",
+ "question": "User ('exla PB+RC-sac igive gaukete'): does a bar whose ONLY RITA codes are PB and RC (the user's 261024_PB_CONT: a >= 20 % run-up, a 6-30 % pullback above EMA200 near EMA50, and a reclaim of EMA9/20 with EMA9 rising on the same bar) pay under the Book exit against the ATR-matched control, on future data?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "3.74 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "signal dates 2026-10-26 .. 2027-03-31"
+    ],
+    [
+     "read_not_before",
+     "2027-10-01 (60 book bars after the last event)"
+    ],
+    [
+     "reads",
+     "ONCE; run_forward.py refuses before the date and writes READ_LEDGER.json; --census any time (counts only); --selftest runs the identical pipeline on an OLD window (2025-01-02..2025-06-30) to prove the code"
+    ],
+    [
+     "ზღვარი",
+     "lower bound > 0 AND mean >= +0.3 pp (the in-sample +0.65 halved) AND n >= 300 events; n < 300 -> THIN, no verdict, one pre-registered extension read >= 2028-04-01 over events 2026-10-26 .. 2027-09-30"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "3.74 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.30"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "7 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "n min 300"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

@@ -1,0 +1,165 @@
+{
+ "name": "Z7_SLIDE_VETO_V1",
+ "dir": "z7_slide_veto_v1",
+ "seal": "b754bd9ea03a352c",
+ "sealed": "2026-11-03",
+ "question": "Is buying after a quiet Z7·L2/L4 slide worse than average (side −): (H1) at the confirmation of an LL pivot that ends such a run, and (H2) in real time at the bar that completes such a run?",
+ "verdict": "0/2 NULL",
+ "summary": "Seal b754bd9ea03a352c · Protocol v2.1 · Book21 2004-2026 · 1,946 RUN bars in 20 years (1,283 first completions).",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H1_LL_CONFIRM",
+     "-10.56",
+     "+4.57",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "tests › H2_REALTIME",
+     "-2.63",
+     "+0.40",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1_LL_CONFIRM › yearly",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    -14.11,
+    -11.92,
+    2.45,
+    -15.02,
+    -1.98,
+    5.59,
+    -0.85,
+    0.63,
+    -9.42,
+    11.25
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H2_REALTIME › yearly",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2013",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    -2.84,
+    -7.37,
+    11.32,
+    -7.22,
+    1.58,
+    -3.27,
+    2.91,
+    -1.58,
+    -3.92,
+    13.06,
+    -1.96,
+    0.66,
+    -1.01,
+    2.98,
+    -1.94,
+    0.83
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# Z7_SLIDE_VETO_V1 — 0/2 NULL (too rare in the tradable universe; the mechanism itself replicates)\n\nSeal `b754bd9ea03a352c` · Protocol v2.1 · Book21 2004-2026 · 1,946 RUN bars in 20 years (1,283 first completions).\n\n| Test | MINE 2004-12 | VERIFY 2013-21 | HOLDOUT 22-26 (desc.) | pooled | block bound | years − | verdict |\n|---|---|---|---|---|---|---|---|\n| H1 at LL confirmation | −10.56 (n 23, 8 tickers) | +4.57 (n 23) | +4.81 (n 3) | −2.99 | +2.74 | 6/10 | NULL |\n| H2 real time (first RUN bar) | −2.63 (n 37) | +0.40 (n 65) | +2.65 (n 14) | −0.70 | +0.73 | 9/16 | NULL |\n\nMechanism (descriptive): next pivot low is a HL after a RUN-LL 2.1 % (MINE, n 97) / 5.6 % (VERIFY, 89) / 14.1 % (HOLDOUT, 312)\nvs 48.0 / 48.8 / 45.6 % for other LLs — the \"slide continues\" structure is real across 20 years, but the RUN lives almost only in\nilliquid names (46 Book-eligible H1 events in 18 years) and the trade outcome flips sign MINE → VERIFY. RUN bars are far more\nfrequent in 2022-26 (312 RUN-LLs vs ~90 per 9-year window) — token-frequency drift, worth knowing for any Z7/L2/L4 display.\n",
+ "result_md_name": "RESULT.md"
+}

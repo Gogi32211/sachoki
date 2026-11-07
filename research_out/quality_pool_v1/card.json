@@ -1,0 +1,103 @@
+{
+ "name": "QUALITY_POOL_V1",
+ "dir": "quality_pool_v1",
+ "seal": "9d3d5c8276b7e592",
+ "sealed": "2026-11-01",
+ "question": "Does a filed-financials QUALITY composite (gross profitability, operating profitability, accruals, leverage, asset growth) beat size-matched comparable stocks, standalone or as a filter of the pool, 2010-2026?",
+ "verdict": "RESULT",
+ "summary": "T0 / H1 / H2 identical in both runs, only the single-factor ICs and H3's \"best single\" changed)",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H2_STANDALONE",
+     "+0.37",
+     "+0.36",
+     "-0.16",
+     "—",
+     "—",
+     "+0.04",
+     "NOT JUDGED (T0 STOP) — WEAK"
+    ],
+    [
+     "H3_COMPOSITE_VS_BEST",
+     "-0.21",
+     "-0.20",
+     "-0.09",
+     "—",
+     "—",
+     "-0.43",
+     "NOT JUDGED (T0 STOP) — NULL"
+    ],
+    [
+     "H1_POOL_FILTER",
+     "+0.16",
+     "+0.31",
+     "—",
+     "—",
+     "—",
+     "-0.15",
+     "NOT JUDGED (T0 STOP) — NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — T0 › yearly",
+   "x": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015"
+   ],
+   "values": [
+    0.019,
+    0.049,
+    -0.031,
+    -0.012,
+    0.007,
+    -0.018
+   ],
+   "marks": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# QUALITY_POOL_V1 — RESULT (run 2026-11-01, spec 7761e22; run 2 = the single-factor IC NaN fix, run 1 kept as run_1_nanbug.out —\nT0 / H1 / H2 identical in both runs, only the single-factor ICs and H3's \"best single\" changed)\n\n**STOP at T0.** QUALITY rank-IC vs size-matched SX, monthly, MINE 2010-15: **+0.003** (bar 0.02; placebo p95 +0.013), 3/6 years\none sign (2010 +0.02, 2011 +0.05, 2012 −0.03, 2013 −0.01, 2014 +0.01, 2015 −0.02). VERIFY +0.013, HOLDOUT −0.011.\n\nDescriptive (not judged):\n- H2 top QUALITY quintile vs its size cell: MINE +0.37 / VERIFY +0.36 / HOLDOUT −0.16 (block bound +0.04, 8/12 yrs) — but the BOTTOM\n  quintile is +0.16 too: quality spreads the cross-section by only ~0.2 pp per 60-bar trade.\n- H1 pool filter (top − bottom tercile of our candidates, same day): +0.16 / +0.31 (bound −0.16, 7/12).\n- Single factors (IC M / V / H): operating profitability +0.016 / +0.056 / +0.064 (the only steady one, and it strengthens);\n  gross profitability −0.007 / +0.033 / +0.001; accruals −0.005 / −0.011 / −0.046; leverage −0.018 / −0.012 / −0.028\n  (higher leverage did slightly BETTER); asset growth +0.016 / −0.014 / +0.005. Sector-demeaned composite ≈ 0.\n- H3 composite vs operating profitability alone: −0.21 (the composite dilutes OP).\nReading: on a 60-bar horizon in liquid US stocks the textbook quality composite does not order outcomes; operating profitability\nalone is the one candidate worth a separate sealed test (post-hoc here — it was not the pre-registered composite).\n",
+ "result_md_name": "RESULT.md"
+}

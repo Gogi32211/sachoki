@@ -1,0 +1,78 @@
+{
+ "name": "S2D_RALLY_FWD_V1",
+ "dir": "s2d_rally_fwd_v1",
+ "seal": "17cf51bc85e02eea",
+ "sealed": "2026-11-05",
+ "question": "Does the S2D bear rally (PHYS:S2D ∧ P:ret20 top quintile; Brain gate_s2d_rally ×0.5 since 2026-11-05) keep costing money on fires AFTER the seal?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "3.27 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "FORWARD",
+     "2026-11-06 … 2027-05-05"
+    ],
+    [
+     "read_on_or_after",
+     "2027-08-02"
+    ],
+    [
+     "rule",
+     "fire day in window, Book60 matured by the lake's last day"
+    ],
+    [
+     "ზღვარი",
+     "CONFIRMED = day-mean <= -0.5 pp AND stationary block bootstrap (mean block 20, 2,000) upper bound < 0 at alpha 0.05 AND >= 80 fire days AND J0-only < 0; WEAK = < 0 and day-cluster upper bound < 0 (keep ×0.5); else NULL (remove the gate)"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "3.27 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.50"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "10 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "veto, ~500 fires assumed"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

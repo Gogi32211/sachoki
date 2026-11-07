@@ -1,0 +1,86 @@
+{
+ "name": "MOM60_FWD_V1",
+ "dir": "mom60_fwd_v1",
+ "seal": "61b986464cec5fb9",
+ "sealed": "2026-11-05",
+ "question": "Does the 60-day move CONTINUE across all eligible stocks after the seal: do the day's top-quintile 60-day gainers beat the day's bottom-quintile 60-day losers over the next 20 bars?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "1.49 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "FORWARD",
+     "2026-11-06 … 2028-11-03"
+    ],
+    [
+     "halves",
+     "[[\"2026-11-06\", \"2027-11-05\"], [\"2027-11-06\", \"2028-11-03\"]]"
+    ],
+    [
+     "interim_descriptive_on_or_after",
+     "2027-12-10"
+    ],
+    [
+     "read_on_or_after",
+     "2028-12-08"
+    ],
+    [
+     "rule",
+     "day t in window, A_h20 matured by the lake's last day; the interim look (first half only) prints numbers and NO verdict"
+    ],
+    [
+     "ზღვარი",
+     "CONFIRMED = mean daily spread >= +0.5 pp AND stationary block bootstrap (mean block 20 days, 2,000 draws) lower bound > 0 at alpha 0.05 AND mean IC > 0 AND >= 400 days AND spread > 0 in both 12-month halves; WEAK = spread > 0 AND IC > 0 AND both halves > 0 but the bound is not met; else NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "1.49 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.50"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "21 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "daily spread; dry run 2023-26 SE ≈ 0.44 over ~900 d → 0.60 over 500 d"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

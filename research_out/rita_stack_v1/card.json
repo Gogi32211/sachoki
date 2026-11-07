@@ -1,0 +1,15 @@
+{
+ "name": "RITA_STACK_V1",
+ "dir": "rita_stack_v1",
+ "seal": "c9ca81e50d6d94ae",
+ "sealed": "2026-10-25",
+ "question": "Do several RITA signals on ONE bar pay where single ones do not — (T1) >= 2 RITA entry codes on the bar, (T2) >= 2 different RITA scripts (A / B / C) with any code on the bar?",
+ "verdict": "NULL",
+ "summary": "Comparing ≥ 2 with exactly 1, in VERIFY:",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# RITA_STACK_V1 — NULL\n\n| | |\n|---|---|\n| Hypothesis | Several RITA signals on one bar pay where single ones do not. |\n| Test | Seal `c9ca81e50d6d94ae`. All RITA bars inside Book.ok, 2021-10 → 2026-07. Outcome: Book adj. k = 2, one-sided, α = 0.025. Day-clustered. |\n| Gate | ✗ T1 (≥ 2 entry codes) is worse than a single code. ✗ T2 (≥ 2 scripts) has a lower bound > 0 but is below +1 pp and ≈0 in MINE. |\n| Verdict | **NULL**. Nothing into the Brain. |\n\n## Tests\n\n| Test | VERIFY mean [95 % CI], n | MINE | 2024 / 2025 / 2026 | PASS |\n|---|---|---|---|---|\n| T1 ≥ 2 entry codes on the bar | +0.28 [−0.18, +0.71], 19,243 | −0.15 | 0.00 / +0.87 / −0.05 | ✗ |\n| T2 ≥ 2 different scripts on the bar | **+0.72** [+0.26, +1.18], 22,114 | −0.03 | +0.35 / +1.18 / +0.78 | ✗ (< +1 pp, MINE ≈0) |\n\n## Ladders (VERIFY mean, MINE)\n\n| Count | Entry codes on the bar | Scripts on the bar |\n|---|---|---|\n| 1 | +0.54 (MINE −0.07) | +0.40 (MINE +0.11) |\n| 2 | +0.22 (−0.14) | +0.74 (−0.11) |\n| 3+ / 3 | +0.50 (−0.20) | +0.59 (+0.55) |\n\n**Comparing ≥ 2 with exactly 1, in VERIFY:**\n- entry codes: −0.26 [−0.63, +0.08];\n- scripts: +0.33 [−0.05, +0.71].\n\nNeither ladder rises steadily with the count.\n\n## Most frequent combinations (descriptive, VERIFY mean, n; MINE)\n\n| Combination | VERIFY mean | n | MINE |\n|---|---|---|---|\n| BASE COMP *(always together, by construction)* | +1.12 | 6,955 | +0.44 |\n| 4BR BR | +0.76 | 6,355 | −0.28 |\n| PB RC | +0.65 | 2,769 | +0.94 |\n| TCR TCE | +0.64 | 1,857 | −0.99 |\n| DCL 4BR BR | +0.39 | 2,094 | +0.48 |\n| TCE TCBR | 0.00 | 2,551 | +0.66 |\n| BASE COMP TEST | −0.01 | 2,173 | −0.43 |\n| BASE COMP TEST LBR | −0.18 | 1,718 | −0.52 |\n| DCL 4BR | −1.06 | 1,203 | +0.96 |\n| BASE COMP LBR BRK | −1.37 | 1,250 | −0.12 |\n\n**Same-day Edge, VERIFY:**\n- T1: +0.95 with an Edge fire, +0.06 without;\n- T2: +1.04 with an Edge fire, +0.61 without.\n\n**Price bands for T2:** $8-21 +0.93 · $21-89 +1.02 · $89+ +0.22.\n\n## Reading\n\nStacking RITA codes does not add up. More entry codes on one bar is no better than one. The combinations that look best are the QUIET ones, not the breakouts:\n- BASE+COMP, the start of a base, has no breakout yet;\n- PB+RC is a pullback and reclaim.\n\nThe breakout stacks (BASE COMP LBR BRK −1.37, DCL 4BR −1.06) are the worst.\n\nThis matches the book's long-standing finding: buying quiet / weakness beats chasing breakout strength. The BASE+COMP observation is descriptive and was found here, so it could only be tested on data nobody has seen (a forward seal). It is not a result.\n",
+ "result_md_name": "README.md"
+}

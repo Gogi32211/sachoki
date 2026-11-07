@@ -1,0 +1,74 @@
+{
+ "name": "RS_DR_DEFAULT_FWD_V1",
+ "dir": "rs_dr_default_fwd_v1",
+ "seal": "f0875b62fee9d871",
+ "sealed": "2026-11-04",
+ "question": "Should the Brain's default for the 10 edge families be their RS / DR version: are family fires that carry RS-intact OR a 1H dual-reclaim (🕐DR) better than the same family's fires without either, on the same date?",
+ "verdict": "part A",
+ "summary": "Parent fires whose (ticker, d) also carries a 🏆RS / 🕐DR variant of the family vs the rest, same date: +0.53 pp",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "1.77 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "fire_dates",
+     "2026-11-05 … 2027-05-04"
+    ],
+    [
+     "read_on_or_after",
+     "2027-08-15"
+    ],
+    [
+     "ზღვარი",
+     "SUPPORTED = delta >= +0.5 pp AND date-cluster bootstrap (resample dates, 5000x) 5 % lower bound > 0 AND >= 7 of the families with >= 20 paired dates have family delta > 0; WEAK = delta >= +0.3 and lower bound > 0; else NULL. SUPPORTED → proposal to the user: ungated fires of these families vetoed (o"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "1.77 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.50"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "17 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "RS/DR-gated Edge fires, ~5000 assumed"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# RS_DR_DEFAULT_FWD_V1 — part A (2004-21, DESCRIPTIVE: already seen in hindsight via VARIANT_SWITCH_V1)\n\nParent fires whose (ticker, d) also carries a 🏆RS / 🕐DR variant of the family vs the rest, same date: **+0.53 pp**\n(25,724 family-date pairs), 9/10 families positive, 12/18 years, same sign next year 0.53.\nEras: 2004-07 +0.93 · 2008-14 −0.18 (2008 −0.32, 2009 −1.93, 2010 −0.25, 2012 −0.24, 2014 −0.85) · 2015-21 +0.98.\nFamilies: D+L1 +1.18 · Washout +0.79 · Atomic +0.76 · RTB +0.73 · Spring +0.68 · QZ-Capit +0.47 · Zone-Retest +0.39 · G3 +0.32 ·\nConfluence +0.02 · L43 −0.17. The decisive read is forward (spec.json): fires 2026-11-05..2027-05-04, read on/after 2027-08-15.\n",
+ "result_md_name": "PARTA.md"
+}

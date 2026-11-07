@@ -102,7 +102,16 @@ def rs_age_v1():
     D = r["descriptive"]
     c["charts"].append({"kind": "table", "title": "21+ − 1-5 რეჟიმების მიხედვით", "cols": ["", *WL.values()],
                         "rows": [[k, *[f(v.get(w)) for w in WN]] for k, v in {**D["spread_by_spy"], **D["spread_by_regime"]}.items()]})
-    c["notes"] = ["H3 (ყიდვა ზუსტად მე-20 დღეს): STOP — მუშაობს მდგომარეობა, არა მომენტი.", "Forward: RS_AGE_FWD_V1, წაკითხვა ≥ 2028-02-07."]
+    c["notes"] = ["H3 (ყიდვა ზუსტად მე-20 დღეს): STOP — მუშაობს მდგომარეობა, არა მომენტი.", "Forward: RS_AGE_FWD_V1, წაკითხვა ≥ 2028-02-07 (ნიშნის შემოწმება).",
+                  "✅ Brain-ში ჩართულია 2026-11-07: gate_rs_dr_default — RS ითვლება მხოლოდ ≥ 21 დღიდან."]
+    p2 = os.path.join(RO, "stats2_demo", "RESULT.json")
+    if os.path.exists(p2):
+        S2 = json.load(open(p2)); a = S2["A_RS_AGE_held_vs_fresh"]; pw = S2["C_power_RS_AGE_FWD"]
+        c["charts"].append({"kind": "table", "title": "Fama-MacBeth (ყველა კონტროლი ერთად: მომენტუმი, EMA200, RSI, ATR, ფასი)", "cols": ["", "კოეფ. pp", "NW t", "დღეები"],
+                            "rows": [[w, f(a[w]["b"]), f"{a[w]['nw_t']:.2f}", a[w]["days"]] for w in ("all", "MINE", "VERIFY", "HOLDOUT")] + [["წლები პლიუსში", a["years_pos"], "", ""]]})
+        c["charts"].append({"kind": "table", "title": "Forward ტესტის სიმძლავრე (RS_AGE_FWD_V1)", "cols": ["forward დღეები", "მინ. დასანახი ეფექტი (80 %)"],
+                            "rows": [[k, f"{v:.2f} pp"] for k, v in pw["MDE_by_days"].items()]})
+        c["notes"].append(f"სიმძლავრე: 250 დღეში ნამდვილი +0.48-ის დადასტურების შანსი ~{round(100 * pw['scenarios'][3]['P_meet_bar'])} % — forward NULL აქ ინფორმაციული არ იქნება.")
     return c
 
 
@@ -188,9 +197,163 @@ ADAPTERS = {
     "furie_u64_v1": lambda: furie_generic("furie_u64_v1", ["H1_U64", "H2_BEND_OVER_DOWN"], "0/2 STOP", "64-იანის „U-შემობრუნება“ ხმაურია; შემობრუნება მხოლოდ უკან ყურებით ჩანს."),
 }
 
-if __name__ == "__main__":
+def main():
     todo = sys.argv[1:] or list(ADAPTERS)
     for d in todo:
         c = ADAPTERS[d]()
         json.dump(c, open(os.path.join(RO, d, "card.json"), "w"), ensure_ascii=False, indent=1, default=float)
         print("card", d, len(c["charts"]), "charts", c.get("r2"))
+
+
+# ───────────────────────── generic adapter (every other study; heuristic over RESULT.json + the study's markdown) ─────────────────────────
+import re, glob
+
+YR = re.compile(r"^(19|20)\d\d$")
+
+
+def _md_text(d, name):
+    cands = [os.path.join(RO, d, "RESULT.md")] + sorted(glob.glob(os.path.join(RO, d, "*.md")))
+    cands += [os.path.join(RO, f"{name}.md")]
+    for p in cands:
+        if os.path.exists(p) and not p.endswith("SPEC.md") and not p.endswith("SPEC_FWD.md"):
+            try:
+                return os.path.basename(p), open(p).read()[:30000]
+            except Exception:
+                pass
+    return None, ""
+
+
+def _num(v):
+    if isinstance(v, (int, float)) and not isinstance(v, bool) and np.isfinite(v):
+        return float(v)
+    if isinstance(v, dict):
+        for k in ("mean", "day_mean", "delta", "diff", "estimate", "median"):
+            if isinstance(v.get(k), (int, float)) and not isinstance(v.get(k), bool):
+                return float(v[k])
+    return None
+
+
+def _hyp_rows(R):
+    rows = []
+    def walk(x, path, depth):
+        if not isinstance(x, dict) or depth > 4:
+            return
+        v = x.get("verdict")
+        if isinstance(v, str) and path and path[-1] not in ("MINE+VERIFY", "pooled", "verdict_v2"):
+            mv = x.get("MINE+VERIFY") if isinstance(x.get("MINE+VERIFY"), dict) else {}
+            pooled = _num(mv) if mv else _num(x)
+            rows.append([" › ".join(path[-2:]), *[f(_num(x.get(w))) for w in WN], f(pooled),
+                         mv.get("years_sign") or x.get("years_sign") or x.get("years") if isinstance(mv.get("years_sign") or x.get("years_sign") or x.get("years"), str) else "—",
+                         f(mv.get("block_bound", x.get("block_bound"))) if isinstance(mv.get("block_bound", x.get("block_bound")), (int, float)) else "—", v])
+            return
+        for k, y in x.items():
+            if k in ("descriptive", "by_year", "by_spy_regime", "bands", "spec", "contract"):
+                continue
+            walk(y, path + [str(k)], depth + 1)
+    walk(R, [], 0)
+    return rows[:24]
+
+
+def _year_series(R):
+    found = []
+    def walk(x, path, depth):
+        if len(found) >= 2 or depth > 6:
+            return
+        if isinstance(x, dict) and x:
+            ks = list(x.keys())
+            if sum(bool(YR.match(str(k))) for k in ks) >= max(5, int(0.8 * len(ks))):
+                vals = {str(k): _num(v) for k, v in x.items() if YR.match(str(k))}
+                if sum(v is not None for v in vals.values()) >= 5:
+                    found.append((" › ".join(path[-2:]) or "წლები", vals)); return
+            for k, y in x.items():
+                walk(y, path + [str(k)], depth + 1)
+    walk(R, [], 0)
+    return found
+
+
+def generic(d):
+    s = S(d); name = s.get("name", d)
+    R = {}
+    try:
+        R = R_(d)
+    except Exception:
+        pass
+    mdname, md = _md_text(d, name)
+    title = md.splitlines()[0].lstrip("# ").strip() if md else ""
+    verdict = None
+    if isinstance(R, dict) and R.get("k_pass") is not None:
+        verdict = f"{R['k_pass']}/{(s.get('tests') or {}).get('k', '?')}"
+    elif "—" in title:
+        verdict = title.split("—", 1)[1].split("(")[0].strip()[:40]
+    summ = ""
+    for line in md.splitlines()[1:]:
+        t = line.strip()
+        if t and not t.startswith(("|", "#", "---")):
+            summ = re.sub(r"\*\*|`", "", t)[:400]; break
+    c = {"name": name, "dir": d, "seal": __import__("hashlib").sha256(open(os.path.join(RO, d, "spec.json"), "rb").read()).hexdigest()[:16],
+         "sealed": s.get("sealed"), "question": s.get("question"), "verdict": verdict, "summary": summ, "kpis": [], "charts": [], "notes": [],
+         "generic": True, "result_md": md, "result_md_name": mdname}
+    rows = _hyp_rows(R) if isinstance(R, dict) else []
+    if rows:
+        c["charts"].append({"kind": "table", "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)", "cols": ["", *WL.values(), "pooled", "წლები", "bound", "ვერდიქტი"], "rows": rows})
+        npass = sum(str(r[-1]).upper() in ("SUPPORTED", "PASS", "CONFIRMED", "HOLDS") for r in rows)
+        c["kpis"] = [{"label": "ჰიპოთეზები", "value": str(len(rows)), "tone": "neutral"},
+                     {"label": "გავიდა", "value": str(npass), "tone": "good" if npass else "bad"}]
+    for t, vals in _year_series(R) if isinstance(R, dict) else []:
+        ys = sorted(vals)
+        c["charts"].append({"kind": "bars", "title": f"წლების მიხედვით — {t}", "x": ys, "values": [None if vals[y] is None else round(vals[y], 3) for y in ys],
+                            "marks": [int(y) in BEAR for y in ys], "mark_label": "SPY-ის დათვის წელი", "unit": ""})
+    if "FWD" in name.upper():
+        w = s.get("windows") or s.get("window") or {}
+        info = [[k, v if isinstance(v, str) else " … ".join(map(str, v)) if isinstance(v, list) and all(isinstance(x, str) for x in v) else json.dumps(v, ensure_ascii=False)[:120]]
+                for k, v in (w.items() if isinstance(w, dict) else [])]
+        bar = s.get("bar") or s.get("pass")
+        if bar:
+            info.append(["ზღვარი", str(bar)[:300]])
+        if info:
+            c["charts"].append({"kind": "table", "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი", "cols": ["", ""], "rows": info})
+        pa = os.path.join(RO, "fwd_power_audit", "RESULT.json")
+        if os.path.exists(pa):
+            for r in json.load(open(pa))["rows"]:
+                if name.upper() in r["study"].upper():
+                    c["charts"].append({"kind": "table", "title": "სიმძლავრე (FWD power audit 2026-11-07)", "cols": ["", ""],
+                                        "rows": [["მინ. დასანახი ეფექტი (80 %)", f"{r['MDE']:.2f} pp"], ["ზღვარი", f"{r['bar']:.2f}"],
+                                                 ["შანსი, თუ ნამდვილი = ზღვარს", "—" if r["P_if_true_eq_bar"] is None else f"{round(100 * r['P_if_true_eq_bar'])} %"],
+                                                 ["შეფასება", {"UNDERPOWERED": "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის", "WEAK": "სუსტი, მაგრამ შანსი აქვს", "OK": "საკმარისი"}[r["verdict"]]],
+                                                 ["დაშვება", r["note"]]]})
+                    c["kpis"].append({"label": "მინ. დასანახი ეფექტი", "value": f"{r['MDE']:.2f} pp", "tone": "bad" if r["verdict"] == "UNDERPOWERED" else "neutral"})
+                    break
+        if not md:
+            c["verdict"] = c["verdict"] or "forward — ჯერ არ წაკითხულა"
+    if not rows and not md and not c["charts"]:
+        c["notes"].append("ამ კვლევას შედეგის ფაილი საქაღალდეში არ აქვს — შედეგი შეიძლება სხვა ფაილშია (research_out/*.md) ან კვლევა დაუსრულებელია.")
+    return c
+
+
+def R_(d):
+    for fn in ("RESULT.json", "READ_LEDGER.json"):
+        p = os.path.join(RO, d, fn)
+        if os.path.exists(p):
+            return json.load(open(p))
+    return {}
+
+
+def all_generic():
+    L = json.load(open(os.path.join(RO, "protocol_v2", "ledger.json"))); n = 0
+    for r in L:
+        d = r["dir"]
+        if d in ADAPTERS or not os.path.exists(os.path.join(RO, d, "spec.json")):
+            continue
+        try:
+            c = generic(d)
+        except Exception as e:
+            print("FAIL", d, repr(e)[:120]); continue
+        json.dump(c, open(os.path.join(RO, d, "card.json"), "w"), ensure_ascii=False, indent=1, default=float); n += 1
+    print("generic cards", n)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--all"]:
+        sys.argv = sys.argv[:1]; main(); all_generic()
+    else:
+        main()

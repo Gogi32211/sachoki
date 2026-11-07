@@ -1,0 +1,141 @@
+{
+ "name": "STOP_MAP_V1",
+ "dir": "stop_map_v1",
+ "seal": "95401c9abf3b09af",
+ "sealed": "2026-11-05",
+ "question": "Does a stop CHOSEN PER SETUP (H1) or PER ATR QUINTILE (H2) on 2004-12 beat the one uniform Book exit on 2013-21 trades?",
+ "verdict": "H1 WEAK · H2 STOP",
+ "summary": "BOOK variant reproduces the lake R_book60 on all 3,010,580 rows. Selection on 2004-12, test on 2013-21 (paired, same trade).",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1",
+     "—",
+     "—",
+     "—",
+     "+0.33",
+     "—",
+     "-0.02",
+     "WEAK"
+    ],
+    [
+     "H2",
+     "—",
+     "—",
+     "—",
+     "-0.26",
+     "—",
+     "-0.60",
+     "STOP"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1 › yearly",
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    0.037,
+    -0.004,
+    0.113,
+    0.379,
+    0.019,
+    0.258,
+    -0.085,
+    2.316,
+    0.006
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H2 › yearly",
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    -0.067,
+    0.205,
+    0.463,
+    -0.226,
+    -0.034,
+    -0.022,
+    -0.489,
+    -2.924,
+    0.21
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# STOP_MAP_V1 — H1 WEAK · H2 STOP (seal 95401c9abf3b09af, run 2026-11-05)\n\nBOOK variant reproduces the lake R_book60 on all 3,010,580 rows. Selection on 2004-12, test on 2013-21 (paired, same trade).\n\n| | MINE (chosen, in-sample) | VERIFY mean | block bound | day bound | years + | max year share | verdict |\n|---|---|---|---|---|---|---|---|\n| H1 per setup | +0.125 | **+0.331** | −0.023 | +0.165 | 7/9 | **0.71 (2020 +2.32)** | WEAK |\n| H2 per ATR quintile | +0.142 | −0.259 | −0.601 | −0.346 | 3/9 | 0.57 | STOP |\n\nH1 choices: 14 setups → NONE (no stop), L43 / L43🔇 / G3·LEAD → BE1, 🎯≥4 → F5, the rest BOOK. Every F5 / BE1 choice failed\non VERIFY (−1.1 … −1.6); the H1 gain is the NONE choices, 71 % of it in 2020. H2: ATR q5 → F5 gave −1.74 on VERIFY.\n\nUniform variants, all Edge trades, x vs BOOK (pp): 2004-12 · 2013-21 · 2022-26 prod\n- F5 −0.32 · −0.79 · −0.97 · F8 −0.16 · −0.48 · −0.64 · F10 −0.09 · −0.29 · −0.45 · ATR2 −0.43 · −0.56 · −0.79 · ATR3 −0.21 · −0.21 · −0.43\n- BE1 −0.35 · −0.84 · −0.90 · CH3 −0.29 · −0.64 · −0.76 (break-even and chandelier stop out 78-86 %)\n- F20 +0.04 · +0.14 · +0.36 · F25 +0.06 · +0.18 · +0.61 · NONE +0.17 · +0.48 · +1.01 (p5 −26..−29 vs −15; NONE 2008 −4.09, 2019 −0.72; 2009 +3.57, 2020 +2.26)\n- Return per hold-day: tight stops are lower too (VERIFY F5 0.016 vs BOOK 0.025 %/day) — freed capital does not compensate.\n- Market-wide 2 % sample: NONE +0.10 / +0.24 vs Edge +0.17 / +0.48 — reversal setups gain more from room than the market.\n\nReading: no setup needs a tighter stop; every tightening loses in all three eras and all price bands. Wider / no stop is\nper-trade better but buys crash-and-recovery beta (2008 −4.1, 2009/2020 +3.6/+2.3, p5 −26 %) — a per-trade mean cannot\ndecide it; only an account-level test (slots, drawdown) can. Post-hoc, not a rule.\n",
+ "result_md_name": "RESULT.md"
+}

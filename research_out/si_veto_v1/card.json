@@ -1,0 +1,139 @@
+{
+ "name": "SI_VETO_V1",
+ "dir": "si_veto_v1",
+ "seal": "09f2bbd7892a08dd",
+ "sealed": "2026-11-01",
+ "question": "Does short interest (DTC level, SI change) on long candidates predict the trade vs size-matched stocks, 2018-2026?",
+ "verdict": "result",
+ "summary": "Verdict: all NULL (0/3). Short interest does not tell a good long candidate from a bad one.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H1_DTC_VETO",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "tests › H2_RISING_SI_VETO",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "tests › H3_LOW_DTC_BOOSTER",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — MV › yearly",
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "values": [
+    0.38,
+    -0.1,
+    0.64,
+    -0.58,
+    -0.14,
+    -0.26,
+    0.06
+   ],
+   "marks": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — MV › yearly",
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "values": [
+    -0.2,
+    -0.3,
+    -0.44,
+    -0.33,
+    0.52,
+    0.19,
+    0.03
+   ],
+   "marks": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# SI_VETO_V1 — result (2026-11-01, spec 7640231, one run)\n\n**Verdict: all NULL (0/3).** Short interest does not tell a good long candidate from a bad one.\n\n| test | MINE 2018-21 | VERIFY 2022-24 | HOLDOUT 2025-26 | MINE∪VERIFY | years right sign | verdict |\n|---|---|---|---|---|---|---|\n| H1 high DTC (Q5) → veto | +0.08 | −0.12 | +0.08 | −0.00 | 4/7 | NULL |\n| H2 rising SI (Q5) → veto | −0.30 | +0.27 | −0.13 | −0.07 | 4/7 | NULL |\n| H3 low DTC (Q1) → booster | −0.55 | +0.97 | +0.68 | −0.23 | 4/7 | NULL |\n\nT0 passed on the DTC spread (MINE Q5−Q1 = +0.63) — but in the opposite direction to the hypothesis (LOW DTC worst), and the\nwithin-pool spread flips sign later (VERIFY Q5−Q1 −1.09, HOLDOUT −0.60). No stable ordering.\n\n## Caveat that matters for reading the windows\nThe pool after 2021-09 comes from the live edge_replay frame (udn_confirm_v1 fires), i.e. tickers listed TODAY — survivorship.\nThe SX control uses every frame bar (delisted included). That lifts every post-2021 pool quintile (+0.1..+1.0). The within-pool\nquintile contrasts are not affected by that lift, and they flip sign between eras → the NULL stands either way.\n\n## Descriptive (not sealed, not usable without a new seal)\nUniverse (all eligible bars, size-matched SX): the LOWEST-DTC quintile under-performs in all three windows\n(−0.93 / −0.82 / −1.96); the highest DTC does not (+0.05 / −0.34 / +0.32); rising SI Q5 slightly negative (−0.43 / −0.10 / −0.77).\nLow DTC = little short interest relative to volume — likely heavily traded, story / new-listing names; our pool does not show it.\n",
+ "result_md_name": "RESULT.md"
+}

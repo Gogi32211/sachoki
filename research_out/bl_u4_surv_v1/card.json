@@ -1,0 +1,15 @@
+{
+ "name": "BL_U4_SURV_V1",
+ "dir": "bl_u4_surv_v1",
+ "seal": "55230edf4b75b048",
+ "sealed": "2026-11-06",
+ "question": "Does the BL→U4 ∧ ATR q5 code (found by the ⛏ range miner on the lake, 2004-26) hold on the 888 names that delisted / left the prod universe in 2022-26 — rows the lake, the miner and the audit never contained?",
+ "verdict": "VOID",
+ "summary": "The holdout assumed the 888 names of the survivor DB (2022-26) were never in the analytics lake. They are: every one of the",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# BL_U4_SURV_V1 — VOID (premise false, no outcome computed)\nThe holdout assumed the 888 names of the survivor DB (2022-26) were never in the analytics lake. They are: every one of the\n617,101 surv rows is also in analytics_lake/bars_1d.parquet (the lake is built on prod ∪ surv; e.g. PBR.A / NIU / QFIN have all\n1,210 sessions there). The unseen-rows filter therefore left 0 eligible rows and nothing was measured.\nConsequence: there is no unseen historical data left for BL→U4 ∧ ATR q5 — the only independent read is forward (BL_U4_FWD_V1).\n",
+ "result_md_name": "RESULT.md"
+}

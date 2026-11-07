@@ -1,0 +1,139 @@
+{
+ "name": "TRIANGLE_V1",
+ "dir": "triangle_v1",
+ "seal": "8b849c4e031bfa92",
+ "sealed": "2026-11-04",
+ "question": "Do the converging-trendline triangles of the Triangles tab (symmetric / ascending / descending; detector = backend/ai_journal/triangles.py 1d config, point-in-time research copy features.py) earn on 20 years of 1D bars: the up-break, the forming entry, or a Coil-Floor fire inside a forming triangle?",
+ "verdict": "0/3",
+ "summary": "All three hypotheses stop at the sealed first test (MINE < +0.25).",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1_UP_BREAK",
+     "+0.09",
+     "+0.11",
+     "+0.15",
+     "+0.10",
+     "10/18",
+     "-0.06",
+     "STOP"
+    ],
+    [
+     "H2_FORM",
+     "+0.00",
+     "+0.13",
+     "+0.14",
+     "+0.07",
+     "9/18",
+     "-0.04",
+     "STOP"
+    ],
+    [
+     "H3_COIL_IN_TRI",
+     "-0.63",
+     "-0.31",
+     "—",
+     "-0.51",
+     "7/18",
+     "-0.98",
+     "STOP"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — MINE+VERIFY › yearly_delta",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    -0.02,
+    -0.66,
+    -1.68,
+    -0.94,
+    0.77,
+    -1.47,
+    -0.35,
+    -2.26,
+    0.64,
+    0.5,
+    1.24,
+    -0.72,
+    0.02,
+    -2.71,
+    -0.97,
+    1.65,
+    1.65,
+    -1.06
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# TRIANGLE_V1 — 0/3 STOP (seal 8b849c4e031bfa92, 2026-11-04)\n\nAll three hypotheses stop at the sealed first test (MINE < +0.25).\n\n| hypothesis | MINE 2004-12 | VERIFY 2013-21 | pooled | block bound | years + | median A2 | verdict |\n|---|---|---|---|---|---|---|---|\n| H1 triangle up-break (n 96,799) | +0.09 | +0.11 | +0.10 | −0.06 | 10/18 | −1.30 / −1.00 | STOP |\n| H2 forming entry (n 152,686) | +0.00 | +0.13 | +0.07 | −0.04 | 9/18 | −1.40 / −1.08 | STOP |\n| H3 Coil-Floor inside a forming triangle vs Coil-Floor outside (arm 13,340 / base 105,120) | −0.63 | −0.31 | **−0.51** | −0.98 | 7/18 | — | STOP |\n\nNotes\n- Point-in-time detector, 95.2 % parity with the app's detector; 6.07 M raw events (geometry is everywhere: 20 % of all\n  eligible rows sit inside an ACTIVE triangle span).\n- Descriptive: no cut rescues it — type (asc / desc / sym ±0.3), progress tercile, touches ≥ 8 (+0.15), break volume ≥ 1.5×\n  (+0.19 / +0.16), down-break (−0.06, not a veto). Falling-wedge up-break −0.11 / −0.51, rising-wedge sign flips by era.\n  HOLDOUT 2022-26 +0.15 (H1), medians −2.2 (pathsim median is always negative; the mean is the estimand).\n- **Post-hoc** (not sealed as a veto): Coil-Floor fires inside a triangle earn LESS (+0.02 / +0.32) than Coil-Floor fires\n  outside (+0.66 / +0.63) in both windows — the triangle subtracts from the one compression edge. Only a new sealed or\n  forward test could promote this to a Coil-Floor veto.\n- Consistent with the earlier nulls: trendline cross-above (med −0.93), Zanger flag/pennant, COIL breakouts.\n",
+ "result_md_name": "RESULT.md"
+}

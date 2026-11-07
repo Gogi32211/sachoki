@@ -1,0 +1,213 @@
+{
+ "name": "INSIDER_HIST_V1",
+ "dir": "insider_hist_v1",
+ "seal": "b947c60055bfc0c9",
+ "sealed": "2026-11-01",
+ "question": "Do insider open-market purchases (cluster / CEO-CFO / big / dip) beat size-matched comparable stocks, 2006-2026?",
+ "verdict": "RESULT",
+ "summary": "Data: 309,792 open-market purchase filings by officers / directors 2006-2026 Q1 (234,298 on the liquid frame); 777,173 sale filings.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "5",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › I1_CLUSTER",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "tests › I2_CEO_CFO",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "tests › I3_BIG",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "tests › I4_DIP_BUY",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "tests › H5_BOOSTER",
+     "-0.28",
+     "-0.35",
+     "—",
+     "—",
+     "—",
+     "-0.94",
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — MV › yearly",
+   "x": [
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    1.71,
+    -1.71,
+    1.16,
+    1.47,
+    0.12,
+    0.26,
+    1.23,
+    -0.26,
+    0.36,
+    -0.42,
+    1.32,
+    -1.6,
+    0.33,
+    -0.15,
+    -1.32,
+    0.73
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — MV › yearly",
+   "x": [
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    0.8,
+    -1.1,
+    1.09,
+    0.84,
+    0.14,
+    -0.96,
+    1.74,
+    -2.3,
+    0.12,
+    -0.11,
+    0.82,
+    -2.05,
+    0.49,
+    0.51,
+    -2.63,
+    2.92
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# INSIDER_HIST_V1 — RESULT (run 2026-11-01, spec ce6e056)\n\nData: 309,792 open-market purchase filings by officers / directors 2006-2026 Q1 (234,298 on the liquid frame); 777,173 sale filings.\nT0 passed on I1 alone (MINE SX +0.40); **every main test is NULL.**\n\n| candidate | SX MINE / VERIFY / HOLDOUT (size-matched, pp) | MV | block bound | years + | same stock, random days (placebo, MINE) |\n|---|---|---|---|---|---|\n| I1 cluster (≥ 2 insiders, ≥ $100k / 30 d) | +0.40 / −0.15 / −0.39 | +0.07 | −0.57 | 10/16 | −1.00 |\n| I2 CEO / CFO ≥ $50k | +0.16 / −0.31 / −0.78 | −0.13 | −0.75 | 10/16 | −0.84 |\n| I3 big (≥ $1M or +10 % holding) | +0.14 / −0.25 / −0.49 | −0.07 | −0.64 | 8/16 | −0.69 |\n| I4 dip buy (≥ 20 % below 52-w high) | −0.25 / −1.03 / −0.81 | −0.70 | −1.58 | 5/16 | −1.78 |\n| H5 booster in the pool (cluster ≤ 30 d) | flagged − same-day others: −0.28 / −0.35 | −0.32 | −0.94 | — | — |\n\nReading:\n- Against comparable stocks (same day × ADV quintile × price band × ATR quintile) insider buying adds nothing after 2012, and buying\n  into a deep drawdown (I4) is clearly worse.\n- Descriptive, not judged: the stocks insiders buy are weak in general — the same tickers on random other days sit −0.7..−1.8 below\n  their size cell. Relative to that, the insider-purchase days are better (I1 +1.4 in MINE) — insiders pick better moments in a\n  weak name, but not a name that beats the market. That is not tradable as a long edge.\n- Big insider SELLS were followed by stocks that beat their cell (VERIFY +0.95, HOLDOUT +0.51; descriptive) — insiders sell into strength.\n- Inside our pool a recent insider cluster marks WORSE candidates (−0.32), not better.\nThe 2027-06-01 insider forward read stays as sealed. Nothing changes in the Brain.\n",
+ "result_md_name": "RESULT.md"
+}

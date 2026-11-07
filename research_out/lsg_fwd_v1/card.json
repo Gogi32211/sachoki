@@ -1,0 +1,78 @@
+{
+ "name": "LSG_FWD_V1",
+ "dir": "lsg_fwd_v1",
+ "seal": "b62f993a61289502",
+ "sealed": "2026-10-23",
+ "question": "User ('ki'): seal 🧩LSG — one model over the user-picked display signals: ATR rank · log price · RSI · UDN★V ★/★★/★★★/○○○ · VOL7 M·σ level, Σ+/MR+/=, ▲▼◆ · L34VX/L46VX · OVD OB·30/60, RC·30/60, NM? · physics transitions prev→today on R·regime, E, K, M, S + AD-FRESH ★ + gG1-3 + UTAD/SPRING · full T/Z/L (42 features).",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "0.80 pp",
+   "tone": "neutral"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "every liquid bar dated 2026-07-21 .. 2026-12-31"
+    ],
+    [
+     "read_not_before",
+     "2027-04-01"
+    ],
+    [
+     "reads",
+     "ONCE; run_forward.py refuses before the date and writes READ_LEDGER.json; --census any time (counts and coverage, no outcomes)."
+    ],
+    [
+     "ზღვარი",
+     "Δ > 0 with CI excluding 0"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "0.80 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.00"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "—"
+    ],
+    [
+     "შეფასება",
+     "სუსტი, მაგრამ შანსი აქვს"
+    ],
+    [
+     "დაშვება",
+     "every liquid bar; decile contrast"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

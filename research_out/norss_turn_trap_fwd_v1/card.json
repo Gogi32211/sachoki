@@ -1,0 +1,42 @@
+{
+ "name": "NORS_TURN_TRAP_FWD_V1",
+ "dir": "norss_turn_trap_fwd_v1",
+ "seal": "1a82405e465dd444",
+ "sealed": "2026-10-22",
+ "question": "Is a bottom WITHOUT relative strength that turns straight into markup a trap for longs? Seen twice, unregistered, on VERIFY 2024-01..2026-07-20: two-bar 🔻(no RS)→🔺 $21-89 −1.16 pp (placebo p 0.002; $89+ −0.99, p 0.008) in RS_TURN_ADJ_V1, three-bar 🔻(no RS)→🔺→🔺 −2.17 pp (p 0.000) in RS_TURN_SEQ3_V1. Those reads cannot confirm themselves; this family reads only events no study has scored.",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "2026-07-21 .. 2027-06-30 (signal bar date)"
+    ],
+    [
+     "read_not_before",
+     "2027-10-01 (60-bar horizon complete for the last event)"
+    ],
+    [
+     "reads",
+     "ONCE. run_forward.py refuses before the date and writes a ledger; a second read is a protocol breach."
+    ],
+    [
+     "ზღვარი",
+     "Δ < 0, CI upper < 0, placebo p < 0.05, and Δ < 0 in BOTH bands ($21-89 and $89+) separately. Minimum N: TRAP2 >= 1,500 and TRAP3 >= 500, else THIN (no verdict) and ONE pre-registered extension: events to 2027-12-31, read not before 2028-04-01."
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

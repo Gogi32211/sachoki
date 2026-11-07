@@ -1,0 +1,151 @@
+{
+ "name": "RARE_SEQ_V1B",
+ "dir": "rare_seq_v1b",
+ "seal": "4dd1e2bb7f1184c3",
+ "sealed": "2026-11-03",
+ "question": "Do RARE 3-bar sequences (MINE n 20-299) with a high Book win rate (>= 70 %) in 2004-12 keep a high win rate and a positive A2 in 2013-21, as a basket?",
+ "verdict": "0/3 NULL",
+ "summary": "Seal 4dd1e2bb7f1184c3 · bug-fix replication of RARE_SEQ_V1 (all three line5 tokens now in F2/F3 keys; F1 unchanged).",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "3",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H_F1",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL (STOP: first test)"
+    ],
+    [
+     "tests › H_F2",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL (STOP: first test)"
+    ],
+    [
+     "tests › H_F3",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL (STOP: first test)"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H_F1 › verify_yearly_A2",
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    1.07,
+    -0.21,
+    0.35,
+    0.31,
+    0.04,
+    0.13,
+    0.43,
+    -1.34,
+    0.01
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H_F2 › verify_yearly_A2",
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    0.17,
+    0.43,
+    -0.3,
+    1.14,
+    -0.67,
+    0.45,
+    -0.26,
+    0.01,
+    -0.02
+   ],
+   "marks": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# RARE_SEQ_V1B — 0/3 NULL (all STOPPED at the first test) — corrected keys, same answer as V1\n\nSeal `4dd1e2bb7f1184c3` · bug-fix replication of RARE_SEQ_V1 (all three line5 tokens now in F2/F3 keys; F1 unchanged).\n\n| Family | rare pool | basket | MINE win (in-sample) | VERIFY win | base | placebo p95 | VERIFY A2 | median R2 | HOLDOUT win (base 43.6) | verdict |\n|---|---|---|---|---|---|---|---|---|---|---|\n| F1 TZ+L ×3 | 31,856 | 232 | 73.1 % | 50.9 % | 49.6 % | 51.3 % | +0.07 | +0.26 | 44.7 % | NULL (STOP) |\n| F2 + line5 ×3 | 31,625 | 355 | 73.5 % | 50.2 % | 49.6 % | 50.2 % | +0.11 | +0.06 | 44.0 % | NULL (STOP: < base + 3) |\n| F3 + RSI bins | 13,428 | 163 | 73.5 % | 49.9 % | 49.6 % | 51.2 % | −0.13 | −0.01 | 41.8 % | NULL (STOP) |\n\nV1 (buggy F2/F3) gave 50.4 % / 48.9 %; the correction moves nothing. Cells that keep ≥ 60 % VERIFY win: 19-20 % vs 12-15 % of the pool.\n",
+ "result_md_name": "RESULT.md"
+}

@@ -1,0 +1,46 @@
+{
+ "name": "RS_ROWS_V1",
+ "dir": "rs_rows_v1",
+ "seal": "d01a81a29fbd0fe8",
+ "sealed": "2026-11-04",
+ "question": "For every Superchart mark (COOCCUR_V3 registry: engine marks, V4 catalogue keys, extra rows, table rows — 2,098 marks on liquid prod bars 2021-07..2026), is the mark better on bars where the stock's RS vs its sector is intact than on bars where it is not, same mark and same date? (🕐DR = DR AND rs_intact in edge_replay, so the RS/DR rule is RS.)",
+ "verdict": "0/2 STOP by the first test",
+ "summary": "Same mark, same date, RS-intact bars − non-RS bars (Book21 A2), all COOCCUR_V3 Superchart marks on liquid prod bars 2021-07..2026,",
+ "kpis": [],
+ "charts": [
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — by_year",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    -1.873,
+    -0.097,
+    0.914,
+    1.544,
+    2.759,
+    0.339
+   ],
+   "marks": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# RS_ROWS_V1 — 0/2 STOP by the first test (seal d01a81a29fbd0fe8)\n\nSame mark, same date, RS-intact bars − non-RS bars (Book21 A2), all COOCCUR_V3 Superchart marks on liquid prod bars 2021-07..2026,\nmatrix rebuilt with (ticker, d) keys (build.py). Placebo = RS shuffled within each date (100x): ≈ 0 in both windows.\n\n| window | eligible marks | pooled mark mean | marks > 0 | placebo pooled p50 / p97.5 | verdict |\n|---|---|---|---|---|---|\n| MINE 2021-23 | 1,407 | **+0.19** (first test needs +0.25) | 64.6 % | −0.00 / +0.09 | STOP |\n| VERIFY 2024-26 | 1,469 | **+1.75** | **98.6 %** | +0.01 / +0.09 | (STOP) |\n\nBy year (pooled mark mean): **2021 −1.87 · 2022 −0.10** · 2023 +0.91 · 2024 +1.54 · **2025 +2.76** · 2026 +0.34.\n\n- RS is not a property of the rows: in a given year almost every row gets the same RS effect (2024-26: 98.6 % of 1,469 marks\n  positive, family means +0.8 … +2.5), and which rows benefit more is not stable between the halves (cross-mark r of MINE vs VERIFY\n  0.17). It is the RS / momentum FACTOR of the period, applied to every signal at once.\n- The factor flips with the market: 2021 −1.87 (and on 20 years 2008-10, 2016 — RS_OTHER_V1, RS_DR part A), strongly positive\n  2023-25, fading in 2026 (+0.34). Same as the known dip-vs-momentum flip 2021-23 → 2024-26 (project_regime_timing).\n- Only one mark is reliably hurt by RS (q < 0.05, both halves < 0): ACC-exit BO_LATE (−2.4 / −3.4). 900 of 1,604 marks pass\n  q < 0.05 with both halves > 0 — this count is the 2024-26 factor, not 900 independent findings.\n- Consequence for the live 🏆🕐 RS/DR ×0.5 gate: it is a bet that the RS factor stays positive. It paid +1.5..+2.8 in 2024-25,\n  is weakening in 2026, and cost −1.9 in 2021. Nothing new is wired.\n",
+ "result_md_name": "RESULT.md"
+}

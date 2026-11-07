@@ -1,0 +1,78 @@
+{
+ "name": "LL_RS_FWD_V1",
+ "dir": "ll_rs_fwd_v1",
+ "seal": "009c9bebe6325141",
+ "sealed": "2026-10-22",
+ "question": "User ('daamate da testic gaakete'): LL💪🏆 — a ▽△ bottom (🔻 rev / 🌀 shake) with 💪 (SPY-RS) and 🏆 (sector-RS) whose low is AT OR BELOW the lowest 💪🏆 bottom of 10-30 bars earlier (an undercut while RS holds). HL_RS_V1 read this arm on 2021-10..2026-07-20 as a comparison group (+1.92 VERIFY / +1.00 MINE vs control; HL +1.03 / +0.45), so a historical test would be circular; only events after 2026-07-20 are clean.",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "3.06 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "2026-07-21 .. 2026-12-31 (signal bar date)"
+    ],
+    [
+     "read_not_before",
+     "2027-04-01 (60-bar horizon complete)"
+    ],
+    [
+     "reads",
+     "ONCE. run_forward.py refuses before the date and writes READ_LEDGER.json."
+    ],
+    [
+     "ზღვარი",
+     "each test: mean > 0 with CI excluding 0; LL >= 1,000 events (else THIN → ONE pre-registered extension: events to 2027-06-30, read not before 2027-10-01)"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "3.06 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.00"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "—"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "two-sided 0.05/2, n min 1000"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

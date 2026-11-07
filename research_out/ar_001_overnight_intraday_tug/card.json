@@ -1,0 +1,131 @@
+{
+ "name": "AR_001_OVERNIGHT_INTRADAY_TUG",
+ "dir": "ar_001_overnight_intraday_tug",
+ "seal": "9e4d16704e76e136",
+ "sealed": "2026-11-05",
+ "question": "Does the 20-day overnight-minus-intraday return split (tug of war) rank next-60-bar Book excess: top decile (overnight up, intraday down) under-performs, bottom decile out-performs?",
+ "verdict": "NULL",
+ "summary": "Question. Does the 20-day overnight-minus-intraday return split (tug of war) rank next-60-bar Book excess: top decile (overnight up, intraday down) under-performs, bottom decile out-performs?",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "1",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "VERIFY › H1_TUG_TOP",
+     "—",
+     "—",
+     "—",
+     "-0.49",
+     "7/9",
+     "—",
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1_TUG_TOP › years",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012"
+   ],
+   "values": [
+    0.058,
+    0.046,
+    -0.279,
+    -0.526,
+    -0.694,
+    0.794,
+    -1.204,
+    -1.211,
+    0.084
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H2_TUG_BOTTOM › years",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012"
+   ],
+   "values": [
+    -0.178,
+    -0.847,
+    0.464,
+    0.451,
+    -0.106,
+    -1.633,
+    0.402,
+    -0.389,
+    -0.494
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# AR_001_OVERNIGHT_INTRADAY_TUG — NULL (autonomous, seal `9e4d16704e76e136`)\n\n**Question.** Does the 20-day overnight-minus-intraday return split (tug of war) rank next-60-bar Book excess: top decile (overnight up, intraday down) under-performs, bottom decile out-performs?\n\n**Mechanism.** Overnight moves are set by orders queued for the open (retail, attention, news reaction); intraday moves by institutions trading through the session. A stock pushed up overnight but sold down intraday for weeks is being distributed by the better-informed side to the less-informed one; the reverse (bought intraday, marked down overnight) is accumulation. Clientele flows are slow, so the split should persist.\n\n| arm | side | stage | n | Δ A2 pp | median arm/base | p block | years | days | tickers | verdict |\n|---|---|---|---|---|---|---|---|---|---|---|\n| H1_TUG_TOP | − | MINE | 490162 | -0.361 | -3.86/-1.613 | 0.0152 | 5/9 | 2255 | 5273 | PASS |\n| H1_TUG_TOP | − | VERIFY | 578630 | -0.49 | -4.612/-1.395 | 0.009 | 7/9 | 2194 | 6224 | NULL (α_j 0.005) |\n| H2_TUG_BOTTOM | + | MINE | 492307 | -0.207 | -2.576/-1.757 | 0.93361 | 3/9 | 2244 | 5265 | STOP |\n\nAlpha-investing wealth after this study: 0.019975. 2022-26 not computed (vault). Bands / years / robustness in RESULT.json.\n",
+ "result_md_name": "RESULT.md"
+}

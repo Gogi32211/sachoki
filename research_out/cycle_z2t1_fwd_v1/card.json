@@ -1,0 +1,78 @@
+{
+ "name": "CYCLE_Z2T1_FWD_V1",
+ "dir": "cycle_z2t1_fwd_v1",
+ "seal": "ecec140cf084af15",
+ "sealed": "2026-10-25",
+ "question": "User ('ki' to: W3, equalised for RSI and distance to the high, Book target, forward seal on the Z2/Z2G → T1/T1G theme): at a phase-2 hold point, does a heavy-bear → reversal sequence make MONEY versus other hold points at the same RSI and the same distance to the prior high?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "5.01 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "point dates 2026-10-26 .. 2027-03-31"
+    ],
+    [
+     "read_not_before",
+     "2027-10-01"
+    ],
+    [
+     "reads",
+     "ONCE (READ_LEDGER); --census any time (counts only); --selftest on 2025-01-02..2025-06-30 (already seen)"
+    ],
+    [
+     "ზღვარი",
+     "lower bound > 0 AND estimate >= +1.0 pp AND n_theme >= 100; n_theme < 100 -> THIN, no verdict, one pre-registered extension read >= 2028-04-01 over points 2026-10-26 .. 2027-09-30"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "5.01 pp"
+    ],
+    [
+     "ზღვარი",
+     "1.00"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "13 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "n min 100"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

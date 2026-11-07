@@ -1,0 +1,189 @@
+{
+ "name": "VARIANT_SWITCH_V1",
+ "dir": "variant_switch_v1",
+ "seal": "08f09c867ecd7088",
+ "sealed": "2026-11-04",
+ "question": "When an edge-book family works badly, does switching to the family variant that did best over the recent past (only matured outcomes) beat staying with the parent variant in the following month? H1: always pick the trailing-best option. H2 (the user's idea): switch only when the parent's own trailing record is below 0.",
+ "verdict": "0/2",
+ "summary": "Walk-forward, 10 frozen families, 1,978 family-months 2005-21 (choice scored on months m-15..m-4, matured outcomes only).",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1_ALWAYS_BEST",
+     "+0.32",
+     "+0.25",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "H2_SWITCH_WHEN_BAD",
+     "+0.37",
+     "+0.20",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1_ALWAYS_BEST › years",
+   "x": [
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    0.03,
+    0.92,
+    1.27,
+    0.32,
+    -0.84,
+    0.51,
+    0.18,
+    -0.06,
+    0.73,
+    -0.67,
+    0.47,
+    -0.2,
+    0.55,
+    0.09,
+    0.02,
+    0.98,
+    0.19
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H2_SWITCH_WHEN_BAD › years",
+   "x": [
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "values": [
+    0.68,
+    1.29,
+    0.56,
+    0.38,
+    -0.3,
+    -0.43,
+    0.46,
+    -0.38,
+    0.61,
+    -1.02,
+    0.63,
+    0.28,
+    0.35,
+    -0.06,
+    -0.22,
+    1.87,
+    0.2
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# VARIANT_SWITCH_V1 — 0/2 NULL (narrowly) (seal 08f09c867ecd7088)\n\nWalk-forward, 10 frozen families, 1,978 family-months 2005-21 (choice scored on months m-15..m-4, matured outcomes only).\n\n| rule | MINE | VERIFY | pooled | month-block lower bound | + years | random-variant placebo (p5 / p50 / p95) | p | verdict |\n|---|---|---|---|---|---|---|---|---|\n| H1 always the trailing-best variant (vs parent, every family-month) | +0.32 | +0.25 | **+0.28** | +0.012 | 13/17 | −0.03 / +0.10 / +0.24 | 0.015 | NULL (bar +0.5; WEAK needs +0.3) |\n| H2 switch only when the parent's trailing record < 0 (switched months, 51 %) | +0.37 | +0.20 | **+0.26** | −0.035 | 11/17 | −0.13 / +0.04 / +0.21 | 0.014 | NULL |\n\n- Real but small: switching beats the fixed parent by about +0.28 pp per trade, beats a random variant (p ≈ 0.015), is positive\n  in 13 of 17 years, but stays under the sealed +0.5 / +0.3 bars. Year-to-year gain does not persist (same sign next year 0.50).\n- Much of the gain is \"the parent is the weakest variant\": a random eligible variant already beats the parent by +0.10 and\n  the equal-weight of all variants by +0.10. The hindsight ceiling is the 🕐DR / 🏆RS variant in almost every family\n  (Zone-Retest🕐DR +0.34, Washout🕐DR +0.54, RTB-Base🕐DR +0.42, QZ-Capit🏆RS +0.47, Atomic🏆RS💎 +0.36, D+L1🏆RS +0.57 vs\n  parents −0.3..+0.1) — and the H2 switch targets are mostly those same variants. I.e. the switch mostly rediscovers the RS / DR\n  gates that are already known from the 20-year retest, rather than adapting to the period.\n- Per family: helps Atomic +0.57, D+L1 +0.59, Spring +0.80, QZ-Capit +0.45, G3 +0.33, Washout +0.36; hurts L43 −0.50\n  (H2 −1.78) and Zone-Retest −0.07.\n",
+ "result_md_name": "RESULT.md"
+}

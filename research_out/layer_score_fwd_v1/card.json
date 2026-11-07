@@ -1,0 +1,78 @@
+{
+ "name": "LAYER_SCORE_FWD_V1",
+ "dir": "layer_score_fwd_v1",
+ "seal": "e0f365b5385e9bd1",
+ "sealed": "2026-10-23",
+ "question": "User ('kai'): one combined ranking score over every display layer — physics ⚛ + VOL7 + UDN★V + L-VX + OVD + T/Z/L — one model, sealed forward. Research chain PHYS_WHOLE_V1 → PHYS_VOL_V1 → PHYS_VOL_TZL_V1: VERIFY quintile spread +2.43 (all layers) vs +1.17 (ATR/price/RSI), Δ ≈ +1.3 pp; no single layer passed +1 pp alone.",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "0.80 pp",
+   "tone": "neutral"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "every liquid bar dated 2026-07-21 .. 2026-12-31"
+    ],
+    [
+     "read_not_before",
+     "2027-04-01 (60-bar horizon complete)"
+    ],
+    [
+     "reads",
+     "ONCE. run_forward.py refuses before the date and writes READ_LEDGER.json. --census (counts and feature coverage, no outcomes) any time."
+    ],
+    [
+     "ზღვარი",
+     "Δ > 0 with CI excluding 0"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "0.80 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.00"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "—"
+    ],
+    [
+     "შეფასება",
+     "სუსტი, მაგრამ შანსი აქვს"
+    ],
+    [
+     "დაშვება",
+     "every liquid bar; decile contrast"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

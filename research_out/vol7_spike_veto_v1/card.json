@@ -1,0 +1,117 @@
+{
+ "name": "VOL7_SPIKE_VETO_V1",
+ "dir": "vol7_spike_veto_v1",
+ "seal": "8c86464c104e38d3",
+ "sealed": "2026-11-03",
+ "question": "Is a bar with an extreme volume spike — H1: MR level M6 (volume >= 5 x median20), H2: consensus MR+ (MR level - sigma level >= 2) — a veto (side -): fewer +15 %-before-−15 % hits AND a worse Book exit than the same date x price band x ATR-quintile opportunity set?",
+ "verdict": "H1 STOP, H2 HIT_ONLY: after a volume spi",
+ "summary": "Window. Confirmed on 2022-26 with production VOL7 (2004-21 was seen). Universe: 2.34 M bars with ATR ≤ 10 %.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H1",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "STOP"
+    ],
+    [
+     "tests › H2",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "HIT_ONLY"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1 › A2_by_year",
+   "x": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    0.975,
+    0.156,
+    -0.387,
+    -1.526,
+    -0.651
+   ],
+   "marks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H2 › A2_by_year",
+   "x": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    2.16,
+    -0.04,
+    0.146,
+    -1.626,
+    -0.883
+   ],
+   "marks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# VOL7_SPIKE_VETO_V1 — H1 STOP, H2 HIT_ONLY: after a volume spike the stock MOVES LESS in both directions; it is not a worse trade (seal 8c86464c104e38d3, k = 2)\n\n**Window.** Confirmed on 2022-26 with production VOL7 (2004-21 was seen). Universe: 2.34 M bars with ATR ≤ 10 %.\n\n| test | n / days / tickers | HIT lift (+15 % first) | halves 22-23 / 24-26 | block bound | A2 | A2 median | A2 halves | A2 block | verdict |\n|---|---|---|---|---|---|---|---|---|---|\n| H1 M6 (≥ 5× volume) | 14,930 / 1,110 / 3,009 | **−3.89** | **−0.67** / −5.69 | −2.33 | −0.33 | −4.01 | +0.38 / −0.90 | +0.28 | STOP (2022-23 > −1) |\n| H2 MR+ consensus | 5,308 / 1,085 / 1,901 | −2.92 | −1.22 / −3.71 | −1.07 | **−0.06** | −3.67 | +0.79 / −0.82 | +0.93 | HIT_ONLY |\n\nContext, 2004-21 (seen): M6 HIT −4.6 with A2 **+0.23**; MR+ HIT −7.4 with A2 **+0.18**. Over 20 years the Book exit is never\nnegative.\n\n**Post-hoc audit** (AUDIT_TWOSIDE.json, 2022-26, minus the cell):\n\n| | +15 % first | −15 % first | neither in 60 bars |\n|---|---|---|---|\n| M6 | −3.8 | −1.5 | **+5.4** |\n| MR+ | −2.7 | −3.3 | **+6.0** |\n| M5 | −2.2 | −1.4 | +3.6 |\n| M1-M2 | +0.2 | +0.3 | −0.5 |\n\nAfter a spike, BOTH barriers are hit less often. The stock calms down relative to its ATR-quintile peers, which means the event\nis followed by less movement, not by a down move. The spike bar's own ATR change is small (median ATR_t / ATR_t-1 1.05 for M6),\nso this is post-event volatility decay rather than a matching artefact.\n\n**Verdict.** There is no veto. An extreme volume spike predicts fewer large moves in either direction (useful as a \"this name\nwill be slow\" note), not a losing trade. The Book exit is ≈ 0 on 2022-26 and positive on 2004-21. Nothing changes in the\nBrain or V4.\n",
+ "result_md_name": "RESULT.md"
+}

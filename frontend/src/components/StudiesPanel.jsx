@@ -89,12 +89,13 @@ function Box({ ch }) {
 }
 
 function Table({ ch }) {
+  const txt = ch.cols.length === 2
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead><tr className="text-xs text-md-on-surface-var text-left">{ch.cols.map((c, i) => <th key={i} className={`py-1.5 pr-3 font-normal ${i ? 'text-right' : ''}`}>{c}</th>)}</tr></thead>
         <tbody>{ch.rows.map((r, i) => <tr key={i} className="border-t border-md-outline-var">{r.map((v, j) =>
-          <td key={j} className={`py-1.5 pr-3 ${j ? 'text-right font-mono' : ''} ${j ? numCls(String(v)) : ''}`}>{v}</td>)}</tr>)}</tbody>
+          <td key={j} className={`py-1.5 pr-3 align-top ${j && !txt ? 'text-right font-mono' : ''} ${j && !txt ? numCls(String(v)) : ''} ${!j && txt ? 'text-md-on-surface-var whitespace-nowrap' : ''}`}>{v}</td>)}</tr>)}</tbody>
       </table>
     </div>
   )
@@ -132,6 +133,10 @@ function Card({ c }) {
         return C ? <div key={i} className="rounded-xl bg-md-surface-con px-4 py-3"><div className="text-sm text-md-on-surface-var mb-2">{ch.title}</div><C ch={ch} /></div> : null
       })}
       {c.notes?.length > 0 && <ul className="text-sm text-md-on-surface-var list-disc pl-5">{c.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
+      {c.result_md && !c.fallback && <details className="rounded-xl bg-md-surface-con px-4 py-3">
+        <summary className="cursor-pointer text-sm text-md-on-surface-var">სრული ანგარიში ({c.result_md_name || 'RESULT.md'})</summary>
+        <pre className="mt-2 whitespace-pre-wrap text-sm leading-relaxed font-sans">{c.result_md}</pre>
+      </details>}
       {c.fallback && <div className="rounded-xl bg-md-surface-con px-4 py-3">
         <div className="text-xs text-md-on-surface-var mb-2">ამ კვლევას ჯერ ბარათი არ აქვს — RESULT.md:</div>
         <pre className="whitespace-pre-wrap text-sm leading-relaxed font-sans">{c.result_md || 'RESULT.md არ არის (forward ტესტი ჯერ არ წაკითხულა ან კვლევა დაუსრულებელია).'}</pre>

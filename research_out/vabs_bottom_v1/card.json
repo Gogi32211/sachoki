@@ -1,0 +1,103 @@
+{
+ "name": "VABS_BOTTOM_V1",
+ "dir": "vabs_bottom_v1",
+ "seal": "79dbf10b0fef05d7",
+ "sealed": "2026-11-05",
+ "question": "User (after WICK_WP_CTX_V1 0/6): VABS NS and ND bars were interesting at the bottom. Does NS / ND at a fresh 20-bar low beat other bottom bars, does WP↑ add to them, and does the 3-bar sequence ND · WP↑ · ND (ND on the first and last bar) carry an edge?",
+ "verdict": "0/6",
+ "summary": "PC = A2 − same-date control mean (pp, 60-bar Book21). MINE 2004-12 · VERIFY 2013-21 · HOLDOUT 2022-26 descriptive.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "6",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1_NS_BOTTOM",
+     "—",
+     "—",
+     "—",
+     "-0.10",
+     "9/18",
+     "-0.38",
+     "STOP"
+    ],
+    [
+     "H2_ND_BOTTOM",
+     "—",
+     "—",
+     "—",
+     "-0.10",
+     "6/18",
+     "-0.35",
+     "STOP"
+    ],
+    [
+     "H3_NS_WP",
+     "—",
+     "—",
+     "—",
+     "+0.20",
+     "12/18",
+     "-0.33",
+     "NULL"
+    ],
+    [
+     "H4_ND_WP",
+     "—",
+     "—",
+     "—",
+     "-0.19",
+     "10/18",
+     "-0.88",
+     "STOP"
+    ],
+    [
+     "H5_SEQ",
+     "—",
+     "—",
+     "—",
+     "+0.17",
+     "12/18",
+     "-0.33",
+     "STOP"
+    ],
+    [
+     "H6_SEQ_BOTTOM",
+     "—",
+     "—",
+     "—",
+     "+0.68",
+     "10/18",
+     "-1.00",
+     "STOP"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# VABS_BOTTOM_V1 — 0/6 (5 STOP, 1 NULL) · seal 79dbf10b0fef05d7 · 2026-11-05\n\nPC = A2 − same-date control mean (pp, 60-bar Book21). MINE 2004-12 · VERIFY 2013-21 · HOLDOUT 2022-26 descriptive.\n\n| | arm | MINE | VERIFY | HOLDOUT | pooled · block bound | years | verdict |\n|---|---|---|---|---|---|---|---|\n| H1 | NS at bottom | +0.07 | −0.24 | −0.33 | −0.10 · −0.38 | 9/18 | STOP |\n| H2 | ND at bottom | −0.08 | −0.11 | −0.13 | −0.10 · −0.35 | 6/18 | STOP |\n| H3 | NS + WP↑ at bottom | +0.26 | +0.16 | +0.19 | +0.20 · −0.33 | 12/18 | NULL |\n| H4 | ND + WP↑ at bottom | +0.01 | −0.34 | +0.17 | −0.19 · −0.88 | 10/18 | STOP |\n| H5 | ND · WP↑ · ND | +0.13 | +0.19 | +0.22 | +0.17 · −0.33 | 12/18 | STOP |\n| H6 | ND · WP↑ · ND at bottom | −0.31 | +1.45 | +0.36 | +0.68 · −1.00 (663 ev) | 10/18 | STOP |\n\nNotes\n- NS and ND at a fresh 20-bar low are slightly WORSE than other bottom bars (−0.1); ND is not a veto either (−0.1, too small).\n- WP↑ adds ≈ +0.2 to NS at the bottom, stable in sign across all three windows but far below the bar (block bound −0.33).\n- Sequence ND·WP↑·ND: +0.17 anywhere (n 6.3k), MINE fails. At bottom: MINE −0.31, VERIFY +1.45 on 374 events — era split, medians negative (tail).\n- Descriptive, POST-HOC: the exact screenshot sequence (WP↓ also on both ND bars) at bottom: MINE −0.62 (67) · VERIFY +2.0 (112) · HOLDOUT +5.3 (54), medians −2.8 / −2.0 / −0.7 = a few large winners, tiny n, MINE negative. Only usable as a new sealed / forward test, not as an edge.\n",
+ "result_md_name": "RESULT.md"
+}

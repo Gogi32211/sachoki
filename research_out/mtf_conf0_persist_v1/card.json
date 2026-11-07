@@ -1,0 +1,123 @@
+{
+ "name": "MTF_CONF0_PERSIST_V1",
+ "dir": "mtf_conf0_persist_v1",
+ "seal": "93fc0b01f63baa36",
+ "sealed": "2026-11-03",
+ "question": "Among bars WITH intraday coverage, is mtf_score_conf 0 held for 3 consecutive bars (t-2, t-1, t) worse (veto, side -) than a fresh single conf-0 bar (H1) and than a persistent buy-score state that IS confirmed (H2), at the same dollar volume and ATR?",
+ "verdict": "0/2, both STOP",
+ "summary": "Universe. Intraday-covered bars, with conf defined on t-2..t, ATR ≤ 10 % and no ended series: 228 k bars.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "tests › H1",
+     "—",
+     "—",
+     "—",
+     "-0.75",
+     "—",
+     "+0.03",
+     "STOP"
+    ],
+    [
+     "tests › H2",
+     "—",
+     "—",
+     "—",
+     "-0.78",
+     "—",
+     "-0.00",
+     "STOP"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1 › by_year",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    -0.83,
+    0.03,
+    -0.4,
+    -0.23,
+    -0.98,
+    -3.3
+   ],
+   "marks": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H1 › n_by_year",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "values": [
+    1057.0,
+    3364.0,
+    2050.0,
+    2228.0,
+    4132.0,
+    1348.0
+   ],
+   "marks": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# MTF_CONF0_PERSIST_V1 — 0/2, both STOP (seal 93fc0b01f63baa36, k = 2)\n\n**Universe.** Intraday-covered bars, with conf defined on t-2..t, ATR ≤ 10 % and no ended series: 228 k bars.\n- P3 (conf 0 for 3 bars): 14,179 bars, 1,113 days, 2,096 tickers.\n- x = A2w minus the base arm in the same window × dollar-volume quintile × ATR decile cell.\n\n| test | mean | median | MINE (first test) | VERIFY | block / day bound | years − 2022-26 | verdict |\n|---|---|---|---|---|---|---|---|\n| H1 P3 vs fresh single conf 0 | −0.75 | −3.80 | **−0.25** | −1.17 | +0.03 / −0.42 | 4 | STOP |\n| H2 P3 vs confirmed state (conf ≥ 1) | −0.78 | −3.91 | **−0.25** | −1.23 | −0.00 / −0.45 | 4 | STOP |\n\n- Once thin names are controlled, persistence is worth −0.25 in 2021-23 (the first test needs −0.5). The pooled −0.75 is a\n  2024-26 effect, and the block bound does not clear 0.\n- The audit's −2.4 / −3.4 was mostly the uncovered, thin names.\n- No forward read is scheduled. The sealed rule allows one only for a FORWARD_CANDIDATE.\n\n**Descriptive: what the V4 key x_mtf_conf_0 (−5) mostly measures.**\n- In history, a ticker without intraday data is coded conf 0. All 604 k uncovered conf-defined bars are conf 0.\n- On the eligible universe, uncovered conf 0 against covered conf 1-3 in the same dollar-volume × ATR cells: **−5.10**\n  (MINE −4.73, VERIFY −6.90).\n- ⚠️ This is NOT evidence for a veto. The intraday universe (3,203 tickers) was chosen from today's membership, so \"covered\"\n  carries survivorship information from the future. It is the same pathology as the MTF_ZERO audit (\"missing ≠ False\").\n- Raw A2w:\n  - covered: conf 1-3 −0.01, Q3 −0.11, S1 −0.31, P3 −1.23;\n  - uncovered conf 0: −4.74 (dollar volume $6.5 M against $35 M, ATR 6.7 % against 4.8 %).\n",
+ "result_md_name": "RESULT.md"
+}

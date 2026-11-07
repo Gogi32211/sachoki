@@ -1,0 +1,15 @@
+{
+ "name": "within_setup_v1",
+ "dir": "within_setup_v1",
+ "seal": "9cd901447826e9fd",
+ "sealed": null,
+ "question": "Inside one setup on one day, which score orders the fires better: 🏅 RANK (RANK_V1 A table) or ⚖️ ev_n? (today the rule book's order inside a setup is arbitrary)",
+ "verdict": "🏅 RANK vs ⚖️ ev_n as the order inside on",
+ "summary": "Spec sealed 9cd901447826e9fd, k = 2, CI level 97.5 %. Research only.",
+ "kpis": [],
+ "charts": [],
+ "notes": [],
+ "generic": true,
+ "result_md": "# WITHIN_SETUP_V1 — 🏅 RANK vs ⚖️ ev_n as the order inside one setup on one day (2026-10-24)\n\nSpec sealed `9cd901447826e9fd`, k = 2, CI level 97.5 %. Research only.\n- **Rows:** RANK_V1 walk-forward predictions (pred_A out of sample, each year fitted on earlier years).\n- **Groups:** 886,621 fires in 34,266 (day, setup) groups with ≥ 4 fires.\n- **Statistic:** mean adj of the fires above the group median minus those below it, averaged over groups.\n- **Method:** book exit against the ATR-matched control.\n\n| score | MINE 2022-23 | VERIFY 2024-26 (97.5 % CI) | 2024 / 2025 / 2026 | verdict |\n|---|---|---|---|---|\n| 🏅 RANK (pred_A) | −0.33 | +0.50 [+0.08, +0.92] | +0.47 / +0.86 / −0.04 | FAIL (MINE wrong sign) |\n| **⚖️ ev_n** | +0.18 | **+0.87 [+0.38, +1.33]** | +1.01 / +0.66 / +0.98 | **PASS** |\n\n**RANK − ev_n** on the same groups: VERIFY −0.43 [−0.93, +0.06], MINE **−0.59 [−1.17, −0.05]**.\n\n**Both scores above the group median** (VERIFY): **+1.40** vs both below +0.11 (all fires +0.75).\n\n**Per setup (VERIFY):**\n- ev_n orders better in most families: Atomic +1.53, G3-gap +2.16, G3→L46 +1.81, Washout +1.30, Zone-Retest(-E) +1.21 / +1.81, RTB-Base +1.31.\n- RANK orders better in the QZ-Capit family (+3.42 / +2.15 / +1.47), ZRT🟢 (+2.8 / +2.9) and HighBase (+1.85, where ev_n is −1.10).\n\n## Verdict\n- **⚖️ ev_n is the better within-setup order:** positive in every VERIFY year and non-negative in MINE.\n- 🏅 RANK helps only in VERIFY and in a few families.\n- **Caveat:** ev_n's CONF axis may be partly in-sample.\n\n**Applied:** Brain-FULL's candidate list now orders fires of the same setup by ev_n (backend/brain/fullbook.py). STRICT is unchanged; changing its allocation order is a separate decision. Registry: `law_within_setup_ev_n`.\n",
+ "result_md_name": "within_setup_v1.md"
+}

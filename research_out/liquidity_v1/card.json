@@ -1,0 +1,123 @@
+{
+ "name": "LIQUIDITY_V1",
+ "dir": "liquidity_v1",
+ "seal": "f7de59424a795339",
+ "sealed": "2026-10-23",
+ "question": "User: something like M2 but usable on the daily timeframe. M2 itself flipped YoY sign only twice since 2021 (untestable); Fed Net Liquidity flipped its 13-week trend 65 times.",
+ "verdict": "Fed Net Liquidity, credit and dollar sta",
+ "summary": "Sealed 2026-10-23, seal f7de59424a795339, k = 4. Code, spec and out.txt are in research_out/liquidity_v1/. The FRED CSVs are in data/macro/.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "8",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "1",
+   "tone": "good"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "results › A1",
+     "+3.26",
+     "+0.80",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "results › A2",
+     "+0.54",
+     "+0.66",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "results › B1",
+     "-0.29",
+     "+0.13",
+     "—",
+     "—",
+     "—",
+     "—",
+     "NULL"
+    ],
+    [
+     "results › B2",
+     "+0.22",
+     "+13.83",
+     "—",
+     "—",
+     "—",
+     "—",
+     "PASS"
+    ],
+    [
+     "results › dUSD",
+     "+2.57",
+     "-0.39",
+     "—",
+     "—",
+     "—",
+     "—",
+     "descriptive"
+    ],
+    [
+     "results › dCURVE",
+     "+6.22",
+     "+0.60",
+     "—",
+     "—",
+     "—",
+     "—",
+     "descriptive"
+    ],
+    [
+     "results › dUSD_e",
+     "-0.09",
+     "-0.81",
+     "—",
+     "—",
+     "—",
+     "—",
+     "descriptive"
+    ],
+    [
+     "results › dCREDIT_e",
+     "+0.52",
+     "+1.02",
+     "—",
+     "—",
+     "—",
+     "—",
+     "descriptive"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# LIQUIDITY_V1 — Fed Net Liquidity, credit and dollar states vs a random long and vs EDGE fires\n\nSealed 2026-10-23, seal `f7de59424a795339`, k = 4. Code, spec and `out.txt` are in `research_out/liquidity_v1/`. The FRED CSVs are in `data/macro/`.\n\n**Point-in-time.** Every series is used only from the day it was actually known:\n\n| series | usable from |\n|---|---|\n| Net Liquidity (NL = WALCL − TGA − RRP) | Friday after its Wednesday date |\n| BAA10Y (credit spread) | +1 day |\n| DTWEXBGS (dollar) | +8 days |\n| T10Y2Y (curve) | +1 day |\n\n## Verdict: 1 / 4 formal PASS (B2), and it is two episodes\n\n**Pre-registered tests** (Δ = state days − other days, mean pp per entry; CI = 20-day block bootstrap):\n\n| test | MINE Δ (CI) | VERIFY Δ (CI) | VERIFY years | verdict |\n|---|---|---|---|---|\n| A1 random long, NL up-trend | +3.26 [−1.79, +8.10] | +0.80 [−2.02, +3.82] | +0.2 / −0.4 / +3.0 | NULL |\n| A2 random long, NL 4-week drop < −3 % | +0.54 [−4.66, +6.57] | +0.66 [−5.58, +5.89] | −2.7 / +2.2 / – | NULL |\n| B1 EDGE fires (vs control), NL up-trend | −0.29 [−0.86, +0.26] | +0.13 [−0.50, +0.83] | 0.0 / +0.4 / −0.1 | NULL |\n| B2 random long, credit widening (BAA 20d Δ > MINE p90 = +0.27 pp) | +0.22 [−5.01, +5.46] | **+13.83 [+1.43, +19.95]** | +2.9 / +15.6 / – | **formal PASS** |\n\n**Audit of B2** (record magnitude → audited first). VERIFY has only 13 state days in 3 spells:\n\n| window | episodes | days |\n|---|---|---|\n| VERIFY | 2024-08-06 (yen-carry unwind) | 1 |\n| VERIFY | 2025-04-04 .. 04-23 (tariff crash) | 12 |\n| MINE | 2022 Feb-Mar, May, Jul, Oct; 2023 Mar-Apr (SVB) | 57 |\n\n- In VERIFY the effect is \"a long bought in the April-2025 panic earned +15 %\": one episode.\n- MINE (+0.22) has the same sign only nominally.\n- The direction is the **opposite** of the registered expectation: credit widening was followed by *better* longs, not worse. That fits the book's \"buy fear\" law, but here it rests on 1–2 events.\n\n**Descriptive:**\n\n| state | MINE | VERIFY | note |\n|---|---|---|---|\n| USD 20d surge | +2.57 | −0.39 | flips |\n| Curve inverted | +6.22 | +0.60 | 2-3 spells — the M2 problem again |\n| USD surge on EDGE | −0.09 | −0.81 | |\n| Credit widening on EDGE | +0.52 | +1.02 | n.s. |\n\n## What it says\n\n- **Net Liquidity changes often** (12 / 20 spells per window), unlike M2. So it *is* testable.\n- **But the trend does not separate good from bad days for a random long** (A1). In MINE the up-trend looked +3.3 better, but VERIFY is +0.8 and its years are mixed.\n- **Its 4-week drops do nothing either** (A2).\n- **EDGE fires work the same whatever the liquidity state** (B1 ≈ 0). The relative edge is independent of macro, as expected.\n- **The only notable thing is credit-panic days** (BAA spread jumping). The random long bought there did well afterwards in VERIFY. That is two crashes (Aug-2024, Apr-2025) and not MINE's 2022 panics. As a rule it is not reliable; as context (\"the market is in a credit panic\") it is honest.\n\n## Consequence\n\n- **No build.**\n- **Possible, with the user's OK:** a descriptive context band on the Superchart (NL trend ↑/↓ · credit-panic flag). It would not be a score, filter or veto.\n- **B2 can be re-asked forward.** Credit panics are rare (~2-4 per year), so a forward read needs years.\n",
+ "result_md_name": "LIQUIDITY_V1.md"
+}

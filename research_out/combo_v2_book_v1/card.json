@@ -1,0 +1,53 @@
+{
+ "name": "combo_v2_book_v1",
+ "dir": "combo_v2_book_v1",
+ "seal": "68fca3a74450e26c",
+ "sealed": null,
+ "question": "Does the one Combo Lab v2 h=10 survivor (blue AND cci0r AND phase_D) hold on the book exit against an ATR-matched control?",
+ "verdict": null,
+ "summary": "",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "1",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "results",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "FAIL"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

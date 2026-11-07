@@ -1,0 +1,42 @@
+{
+ "name": "LAYER_SCORE_FWD_V2",
+ "dir": "layer_score_fwd_v2",
+ "seal": "b15b1ad633c79922",
+ "sealed": "2026-10-23",
+ "question": "User ('ki kargi azria'): replace the displayed 🧩LS model with the same configuration trained on 2021-10..2023-12 only. LAYER_REGIME_V1: that configuration was positive OOS in 26/31 months 2024-01..2026-07 (+2.05/month, ≈ +1.1 over its ATR baseline) but not better than ATR/price/RSI within 2026 (≈ +0.85 vs +0.95). The V1 production model (labels to 2026-07-20) inverted OOS (−3.16) — its own seal LAYER_SCORE_FWD_V1 stays and is read separately.",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "events",
+     "every liquid bar dated 2026-07-21 .. 2026-12-31"
+    ],
+    [
+     "read_not_before",
+     "2027-04-01"
+    ],
+    [
+     "reads",
+     "ONCE; run_forward.py refuses before the date and writes READ_LEDGER.json; --census any time (counts and coverage, no outcomes)."
+    ],
+    [
+     "ზღვარი",
+     "Δ > 0 with CI excluding 0"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

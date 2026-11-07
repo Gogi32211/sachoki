@@ -1,0 +1,78 @@
+{
+ "name": "BL_U4_FWD_V1",
+ "dir": "bl_u4_fwd_v1",
+ "seal": "212d2e11b9fb7590",
+ "sealed": "2026-11-06",
+ "question": "Does BL→U4 ∧ ATR q5 (absorption day ~9 bars ago, EMA9/20 reclaim in an uptrend ~5 bars ago, top ATR quintile) keep beating its ATR-q5 peers on live data it has never seen?",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "2.02 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "FORWARD",
+     "2026-11-09 … 2028-08-31"
+    ],
+    [
+     "interim",
+     "read on/after 2027-11-08 with events 2026-11-09..2027-08-31 — DESCRIPTIVE ONLY, no verdict"
+    ],
+    [
+     "final",
+     "read on/after 2028-11-06 (every event's Book60 horizon matured)"
+    ],
+    [
+     "ზღვარი",
+     "CONFIRMED = delta_h10 >= +0.5 AND p_block <= 0.10 AND >= 150 event days AND both halves of the forward window > 0 AND delta_book60 > 0; WEAK = delta_h10 > 0 AND both halves > 0; REFUTED = delta_h10 <= -0.25; else NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "2.02 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.50"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "23 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "h10 delta; 300 events assumed"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}
