@@ -1,0 +1,7 @@
+[    0s] episodes {'ANALOG': 24, 'STRESS': 24, 'BROAD': 26}
+[   34s] hist atoms 419 prod-only atoms 1418
+[   34s] G rho 0.0262 atoms 403 best-regime replication 0.29
+[   37s] G {'rho': 0.0262, 'atoms': 403, 'cells': 1209, 'placebo_p50': 0.0287, 'placebo_p95': 0.1646, 'placebo_p': 0.505, 'best_regime_replication': 0.29, 'PASS': False}
+[   37s] cells 1256 BH pass 293 criteria pass 66 {'null': 1190, 'BOOSTER': 41, 'VETO': 25}
+[   37s] done False {'null': 1190, 'BOOSTER': 41, 'VETO': 25}
+EXIT 0
