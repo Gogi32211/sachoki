@@ -1,0 +1,13 @@
+{"name": "REGIME_SPLIT_V1", "sealed": "2026-11-07", "protocol": "Protocol v2.1 (Book21 stitched frame, trail_v2, A2 = excess vs date x price band x ATR-quintile opportunity set); SPEC.md",
+ "question": "Follow-up to REGIME_ANALOG_V1 (0/6 on today-like days). User: test the REST of the market separately, split into two segments. Do the six signals work in STRESS or in BROAD-RISE regimes of 2004-21?",
+ "data": {"regime": "../regime_analog_v1/data/regime.parquet sha256[:16] 020239a9c68eaaab", "fires": "../edge_hist_v1/fires.parquet sha256[:16] 0c7f00d490a91e9c (join Book21 by series)", "hb15": "../hb15_hist_v1/data/events.parquet sha256[:16] 27d023e666262962"},
+ "segments": "segments.py on 2004-21 regime days (20-day smoothed, as analogs.py): ANALOG = closest 20 % to 2026-10-28 (879 days, excluded here); STRESS = remaining days with spy_dist < 0 OR spy_vol > its 2004-21 70th percentile (1274 days, 24 episodes); BROAD = remaining days (2239 days, 26 episodes; SPY +6 %, calm, breadth 73 %).",
+ "signals": {"S1_HB15": "hb15 events", "S2_G3_GAP": "G3-gap", "S3_WASHOUT": "Washout", "S4_T1_CAPBOUNCE": "T1-CapBounce", "S5_DL1": "D+L1", "S6_ATOMIC": "Atomic", "CONTROL_COIL": "🧊Coil-Floor (not in k)"},
+ "universe": "Book21 ok rows with finite A2; one event per (signal, frame row); fire day in the segment",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"]},
+ "tests": {"per signal x segment": "mean A2 of fires on segment days (MINE+VERIFY), side +", "k": 12, "alpha": "0.05/12 one-sided"},
+ "first_test": "A signal x segment STOPs if MINE-segment mean A2 < +0.25 or < 30 MINE-segment fires.",
+ "bar": "SUPPORTED = mean >= +0.5 pp AND block bound (mean block 20 d) > 0 at alpha AND MINE > 0 AND VERIFY > 0 AND >= 60 % of episodes with >= 10 fires positive AND >= 150 days AND >= 100 tickers AND (STRESS only) max positive year share <= 0.40. WEAK = mean >= +0.3 and day-cluster bound > 0. Else NULL. Label: SEGMENT_SPECIFIC if mean > 95th pct of 200 placebo masks (segment calendar circularly shifted over 2004-21 regime days by >= 250 days, seed 20261124), else GENERAL.",
+ "descriptive": ["per year and per episode tables", "price bands", "placebo percentile", "Coil-Floor control"],
+ "notes": "Not independent of REGIME_ANALOG_V1's descriptive FAR read (G3 +0.27, Washout +0.19 seen) which overlaps STRESS; segments were defined from market variables only, before any per-segment outcome. 2022-26 not measurable (fire table ends 2021-09-30). Final arbiter for any pass = forward read.",
+ "seed": 20261124}
