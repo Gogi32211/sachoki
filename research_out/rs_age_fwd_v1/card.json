@@ -1,0 +1,82 @@
+{
+ "name": "RS_AGE_FWD_V1",
+ "dir": "rs_age_fwd_v1",
+ "seal": "08a2a7b39469689d",
+ "sealed": "2026-11-07",
+ "question": "RS_AGE_V1 (seal bf9955257e255de8, 2/3 SUPPORTED on 2004-26): RS-intact for >= 21 consecutive days beats RS-intact for 1-20 days, same date x 60-day momentum bin (+0.38 / +0.58 / +0.58). Does it hold on days after the seal? A CONFIRMED read makes the gate refinement '🏆RS = intact >= 21 days' eligible as a Brain proposal (user ✅).",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [
+  {
+   "label": "მინ. დასანახი ეფექტი",
+   "value": "1.36 pp",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "FORWARD",
+     "2026-11-09 … 2027-11-05"
+    ],
+    [
+     "halves",
+     "[[\"2026-11-09\", \"2027-05-07\"], [\"2027-05-10\", \"2027-11-05\"]]"
+    ],
+    [
+     "read_on_or_after",
+     "2028-02-07"
+    ],
+    [
+     "rule",
+     "row day in window, A_book60 matured by the lake's last day; read ONCE, read.py refuses before the date and writes READ_LEDGER.json"
+    ],
+    [
+     "ზღვარი",
+     "CONFIRMED = mean X2 >= +0.3 pp AND stationary block bootstrap over days (mean block 20, 2,000 draws) lower bound > 0 at 0.05 AND >= 200 days AND mean X2 > 0 in both halves; WEAK = mean > 0 and both halves > 0 without the bound; else NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "სიმძლავრე (FWD power audit 2026-11-07)",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "მინ. დასანახი ეფექტი (80 %)",
+     "1.36 pp"
+    ],
+    [
+     "ზღვარი",
+     "0.30"
+    ],
+    [
+     "შანსი, თუ ნამდვილი = ზღვარს",
+     "14 %"
+    ],
+    [
+     "შეფასება",
+     "სიმძლავრე არ ჰყოფნის — NULL ინფორმაციული არ არის"
+    ],
+    [
+     "დაშვება",
+     "daily contrast LRV (stats2)"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

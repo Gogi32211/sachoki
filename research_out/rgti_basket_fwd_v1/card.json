@@ -1,0 +1,50 @@
+{
+ "name": "RGTI_BASKET_FWD_V1",
+ "dir": "rgti_basket_fwd_v1",
+ "seal": "4e9a3b866e53d670",
+ "sealed": "2026-11-07",
+ "question": "Origin: RGTI 2025-09-12 case (post-hoc, picked from one winner). Does a 'lottery basket' bar — T2G + ROCKET + VB volume on the same 1D bar, price < $21, sector-RS intact — earn a positive Book60 excess on bars AFTER the seal (booster +)? History 2004-26 (descriptive, all windows seen): day-mean +1.59 (+0.80 / +2.36 / +1.76), 17/23 years, median −2.6, win 44 %, top 1 % = 69 % of profit (tail-driven).",
+ "verdict": "forward — ჯერ არ წაკითხულა",
+ "summary": "",
+ "kpis": [],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "Forward: ფანჯარა, წაკითხვა, ზღვარი",
+   "cols": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "FORWARD",
+     "2026-11-09 … 2029-08-10"
+    ],
+    [
+     "halves",
+     "[[\"2026-11-09\", \"2028-03-31\"], [\"2028-04-03\", \"2029-08-10\"]]"
+    ],
+    [
+     "interim",
+     "{\"rows\": [\"2026-11-09\", \"2027-08-13\"], \"read_on_or_after\": \"2027-11-08\", \"use\": \"first test only (sign)\"}"
+    ],
+    [
+     "read_on_or_after",
+     "2029-11-05"
+    ],
+    [
+     "rule",
+     "row day in window, A_book60 matured by the lake's last day; interim and final each read ONCE (read.py refuses early / twice, writes INTERIM_LEDGER.json / READ_LEDGER.json)"
+    ],
+    [
+     "ზღვარი",
+     "per H: CONFIRMED = day-mean >= +0.5 pp AND stationary block bootstrap over days (mean block 20, 2,000 draws) lower bound > 0 at 0.025 AND both halves > 0 AND >= 100 ARM days; WEAK = mean > 0 and both halves > 0 without the bound; else NULL"
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "",
+ "result_md_name": null
+}

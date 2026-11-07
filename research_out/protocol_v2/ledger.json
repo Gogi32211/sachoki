@@ -53,6 +53,22 @@
   }
  },
  {
+  "dir": "ar_003_industry_lead_lag",
+  "name": "AR_003_INDUSTRY_LEAD_LAG",
+  "sealed": "2026-11-07",
+  "seal": "299e0757330c50a5",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "stages.VERIFY.H1_LAG_UP.": "NULL",
+   "H1_LAG_UP": "NULL",
+   "H2_LAG_DOWN": "STOP",
+   "verdict": "NULL"
+  }
+ },
+ {
   "dir": "base_build_v1",
   "name": "BASE_BUILD_V1",
   "sealed": "2026-10-22",
@@ -845,6 +861,22 @@
   }
  },
  {
+  "dir": "furie_align4_v1",
+  "name": "FURIE_ALIGN4_V1",
+  "sealed": "2026-11-07",
+  "seal": "e640da58ff5c9fbc",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_TR.MINE+VERIFY.": "NULL",
+   "H1_TR.": "STOP",
+   "H2_TURN64.MINE+VERIFY.": "NULL",
+   "H2_TURN64.": "STOP"
+  }
+ },
+ {
   "dir": "furie_ema_x_v1",
   "name": "FURIE_EMA_X_V1",
   "sealed": "2026-11-04",
@@ -872,6 +904,54 @@
    "H6_X128_DN.MINE+VERIFY.": "NULL",
    "H6_X128_DN.MINE+VERIFY_PC_verdict.": "NULL",
    "H6_X128_DN.": "STOP"
+  }
+ },
+ {
+  "dir": "furie_parabola_v1",
+  "name": "FURIE_PARABOLA_V1",
+  "sealed": "2026-11-07",
+  "seal": "f1b41ef3d2cf6b72",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_PARA2.MINE+VERIFY.": "NULL",
+   "H1_PARA2.": "STOP",
+   "H2_BEND_OVER_UU.MINE+VERIFY.": "NULL",
+   "H2_BEND_OVER_UU.": "STOP"
+  }
+ },
+ {
+  "dir": "furie_quiet_v1",
+  "name": "FURIE_QUIET_V1",
+  "sealed": "2026-11-07",
+  "seal": "429d1cf2aa7cf017",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_QUIET.MINE+VERIFY.": "NULL",
+   "H1_QUIET.": "STOP",
+   "H2_ORDER.MINE+VERIFY.": "NULL",
+   "H2_ORDER.": "STOP"
+  }
+ },
+ {
+  "dir": "furie_u64_v1",
+  "name": "FURIE_U64_V1",
+  "sealed": "2026-11-07",
+  "seal": "d4974a2c17240b66",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_U64.MINE+VERIFY.": "NULL",
+   "H1_U64.": "STOP",
+   "H2_BEND_OVER_DOWN.MINE+VERIFY.": "NULL",
+   "H2_BEND_OVER_DOWN.": "STOP"
   }
  },
  {
@@ -1179,6 +1259,23 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "leader_base_v1",
+  "name": "LEADER_BASE_V1",
+  "sealed": "2026-11-07",
+  "seal": "5a609c8408f5e0c4",
+  "k": 3,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "H1.MINE+VERIFY.": "WEAK",
+   "H1.": "STOP",
+   "H2.MINE+VERIFY.": "NULL",
+   "H2.": "STOP",
+   "H3.": "NULL"
+  }
  },
  {
   "dir": "liquidity_v1",
@@ -1673,6 +1770,35 @@
   "verdicts": {}
  },
  {
+  "dir": "regime_all_v1",
+  "name": "REGIME_ALL_V1",
+  "sealed": "2026-11-07",
+  "seal": "743b79368d0d5f8a",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "regime_analog_v1",
+  "name": "REGIME_ANALOG_V1",
+  "sealed": "2026-11-07",
+  "seal": "1265bf2ad9ca874f",
+  "k": 6,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "S1_HB15.": "STOP",
+   "S2_G3_GAP.": "NULL",
+   "S3_WASHOUT.": "NULL",
+   "S4_T1_CAPBOUNCE.": "NULL",
+   "S5_DL1.": "STOP",
+   "S6_ATOMIC.": "NULL"
+  }
+ },
+ {
   "dir": "regime_expo_v1",
   "name": "REGIME_EXPO_V1",
   "sealed": "2026-11-05",
@@ -1685,6 +1811,30 @@
    "R1_TREND.": "NO_CLEAR_DIFFERENCE",
    "R2_VOLTARGET.": "BETTER",
    "R3_BREADTH.": "NO_CLEAR_DIFFERENCE"
+  }
+ },
+ {
+  "dir": "regime_split_v1",
+  "name": "REGIME_SPLIT_V1",
+  "sealed": "2026-11-07",
+  "seal": "0570d6b811a18ab4",
+  "k": 12,
+  "n_verdicts": 12,
+  "pass": 0,
+  "weak": 2,
+  "verdicts": {
+   "S1_HB15.STRESS.": "STOP",
+   "S1_HB15.BROAD.": "WEAK",
+   "S2_G3_GAP.STRESS.": "NULL",
+   "S2_G3_GAP.BROAD.": "STOP",
+   "S3_WASHOUT.STRESS.": "WEAK",
+   "S3_WASHOUT.BROAD.": "STOP",
+   "S4_T1_CAPBOUNCE.STRESS.": "STOP",
+   "S4_T1_CAPBOUNCE.BROAD.": "STOP",
+   "S5_DL1.STRESS.": "NULL",
+   "S5_DL1.BROAD.": "STOP",
+   "S6_ATOMIC.STRESS.": "STOP",
+   "S6_ATOMIC.BROAD.": "STOP"
   }
  },
  {
@@ -1761,6 +1911,17 @@
    "Z2_dip_reclaim": "FAIL",
    "Z3_ema20_reclaim": "FAIL"
   }
+ },
+ {
+  "dir": "rgti_basket_fwd_v1",
+  "name": "RGTI_BASKET_FWD_V1",
+  "sealed": "2026-11-07",
+  "seal": "4e9a3b866e53d670",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
  },
  {
   "dir": "risk_timing_v1",
@@ -1906,6 +2067,34 @@
   "verdicts": {
    "pooled.": "NULL",
    "verdict": "STOP"
+  }
+ },
+ {
+  "dir": "rs_age_fwd_v1",
+  "name": "RS_AGE_FWD_V1",
+  "sealed": "2026-11-07",
+  "seal": "08a2a7b39469689d",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "rs_age_v1",
+  "name": "RS_AGE_V1",
+  "sealed": "2026-11-07",
+  "seal": "bf9955257e255de8",
+  "k": 3,
+  "n_verdicts": 5,
+  "pass": 2,
+  "weak": 1,
+  "verdicts": {
+   "H1.": "SUPPORTED",
+   "H2.MINE+VERIFY.": "WEAK",
+   "H2.": "SUPPORTED",
+   "H3.MINE+VERIFY.": "NULL",
+   "H3.": "STOP"
   }
  },
  {
@@ -2120,6 +2309,21 @@
    "tests.H1_density.": "NULL",
    "tests.H2_repetition.": "NULL",
    "tests.H3_alternation.": "NULL"
+  }
+ },
+ {
+  "dir": "seq_dsr14_hist_v1",
+  "name": "SEQ_DSR14_HIST_V1",
+  "sealed": "2026-11-07",
+  "seal": "e06a0bcffd6a339f",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_DSR14.": "NULL (first test STOP)",
+   "H2_DSR14_vs_CTRL.": "NULL (first test STOP)",
+   "verdict": "0/2"
   }
  },
  {

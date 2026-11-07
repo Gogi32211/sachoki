@@ -1,0 +1,126 @@
+{
+ "name": "SEQ_DSR14_HIST_V1",
+ "dir": "seq_dsr14_hist_v1",
+ "seal": "e06a0bcffd6a339f",
+ "sealed": "2026-11-07",
+ "question": "Do the 14 🏆 Robust-Seqs rules (DSR >= 0.6; mined 2021-23, selected on 2024-26) earn positive A2 on 2004-20, years they never saw, and do they beat the rules mined on 2021-23 that failed 2024-26?",
+ "verdict": "0/2 NULL",
+ "summary": "The 14 🏆 Robust-Seqs rules (DSR ≥ 0.6; mined 2021-23, selected on 2024-26) on 2004-20, years neither step saw. Book21 A2, purged windows.",
+ "kpis": [
+  {
+   "label": "ჰიპოთეზები",
+   "value": "2",
+   "tone": "neutral"
+  },
+  {
+   "label": "გავიდა",
+   "value": "0",
+   "tone": "bad"
+  }
+ ],
+ "charts": [
+  {
+   "kind": "table",
+   "title": "ჰიპოთეზები (ავტომატურად RESULT.json-იდან)",
+   "cols": [
+    "",
+    "2004-12",
+    "2013-21",
+    "2022-26",
+    "pooled",
+    "წლები",
+    "bound",
+    "ვერდიქტი"
+   ],
+   "rows": [
+    [
+     "H1_DSR14",
+     "+0.15",
+     "-0.14",
+     "—",
+     "+0.00",
+     "8/17",
+     "-0.38",
+     "NULL (first test STOP)"
+    ],
+    [
+     "H2_DSR14_vs_CTRL",
+     "+0.07",
+     "-0.17",
+     "—",
+     "-0.05",
+     "7/17",
+     "-0.46",
+     "NULL (first test STOP)"
+    ]
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "წლების მიხედვით — H2_DSR14_vs_CTRL › yearly_diff",
+   "x": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "values": [
+    2.306,
+    0.956,
+    0.829,
+    -0.025,
+    -0.138,
+    -0.783,
+    -1.04,
+    -0.579,
+    -1.188,
+    0.469,
+    -2.259,
+    0.2,
+    0.317,
+    -0.3,
+    0.309,
+    -0.09,
+    -1.058
+   ],
+   "marks": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mark_label": "SPY-ის დათვის წელი",
+   "unit": ""
+  }
+ ],
+ "notes": [],
+ "generic": true,
+ "result_md": "# SEQ_DSR14_HIST_V1 — 0/2 NULL (seal `e06a0bcffd6a339f`)\n\nThe 14 🏆 Robust-Seqs rules (DSR ≥ 0.6; mined 2021-23, selected on 2024-26) on 2004-20, years neither step saw. Book21 A2, purged windows.\n\n| hypothesis | MINE 2004-12 | VERIFY 2013-20 | pooled | block bound | years + | verdict |\n|---|---|---|---|---|---|---|\n| H1 DSR14 mean A2 | +0.15 (n 2,885; median −2.01) | −0.14 (n 2,909; median −1.09) | +0.00 | −0.38 | 8/17 | NULL (first test STOP < +0.25) |\n| H2 DSR14 − CTRL (1,395 failed rules) | +0.07 | −0.17 | −0.05 | −0.46 (p 0.60) | 7/17 | NULL (first test STOP) |\n\n**Notes.**\n- 2,289 days and 2,803 tickers. The 1/99-trimmed mean is −0.10; without the top-20 tickers it is −0.35. The ≥ $89 band is +0.50 on n 650 (descriptive).\n- The two DSR ≈ 1.00 rules pooled give −0.45 (median −1.96, 7/17). `-T4L3 Z9L25 -T3L12`, the top rule in the tab (DSR 0.999, displayed med20 +10.9), is the worst of the 14: −1.12, median −2.80, 6/17 years.\n- Per rule, none passes BH; p_day is ≥ 0.19 for every rule.\n- The year table decays: +2.3 (2004), +1.0, +0.8, then mostly ≤ 0 from 2008 on.\n- CTRL by depth: 2-bar −0.00, 3-bar +0.10, 4-bar −0.13. The selection on 2024-26 adds nothing over mining alone.\n- SPY regime split is n/a (SPY is not in the stitched frame).\n- **Conclusion.** The tab's 🏆/DSR tier is a 2024-26 selection effect. The rules carry no out-of-sample edge on 20 years. This agrees with SEQ_HIST_V1 and the closed sequence line.\n",
+ "result_md_name": "RESULT.md"
+}
