@@ -171,6 +171,7 @@ export default function CodeCandleChart({
   overlayLines = null,   // [{points: [{time, value}], color, width, style, title}] — straight segments drawn by the parent (△ Triangles)
   clouds = null,         // ☁️ [{start, end, color, edge, label}] — analytics situation zones, shaded behind the candles (1D)
   cloudMarks = null,     // ☁️ [{time, color, text}] — the situation's code fires (inside / outside a zone)
+  cloudMin = 0,          // ☁️ 0 = every cloud full height; K ≥ 1 = one thin lane per situation on top + full-height shade where ≥ K overlap
 }) {
   const containerRef = useRef(null)
   const overlayRef   = useRef(null)
@@ -638,6 +639,7 @@ export default function CodeCandleChart({
   // the candles; redrawn on scroll / zoom / resize like the yellow date column. Daily times only ('YYYY-MM-DD').
   const cloudsRef = useRef(null)
   const cloudsDataRef = useRef(null)
+  const cloudMinRef = useRef(cloudMin)
   const renderClouds = useCallback(() => {
     const el = cloudsRef.current, chart = chartRef.current
     if (!el) return
@@ -646,22 +648,56 @@ export default function CodeCandleChart({
     if (!zs?.length || !chart || !cs.length || typeof cs[0].time !== 'string') return
     const ts = chart.timeScale(), w = Math.max(3, ts.options().barSpacing || 6)
     const lb = t => { let lo = 0, hi = cs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (cs[m].time < t) lo = m + 1; else hi = m } return lo }
-    for (const z of zs) {
-      const i0 = lb(z.start), ub = lb(z.end), i1 = ub < cs.length && cs[ub].time === z.end ? ub : ub - 1
-      if (i0 >= cs.length || i1 < 0 || i1 < i0) continue
+    const K = cloudMinRef.current || 0
+    const span = z => { const i0 = lb(z.start), ub = lb(z.end), i1 = ub < cs.length && cs[ub].time === z.end ? ub : ub - 1; return [i0, i1] }
+    const box = (i0, i1) => {
+      if (i0 >= cs.length || i1 < 0 || i1 < i0) return null
       const x0 = ts.timeToCoordinate(cs[i0].time), x1 = ts.timeToCoordinate(cs[i1].time)
-      if (x0 == null || x1 == null) continue
-      const d = document.createElement('div')
-      d.style.cssText = `position:absolute;top:0;bottom:0;left:${x0 - w / 2}px;width:${x1 - x0 + w}px;background:${z.color};border-top:3px solid ${z.edge}`
-      if (z.label && x1 - x0 + w > 40) {
-        const t = document.createElement('div'); t.textContent = z.label
-        t.style.cssText = `position:absolute;top:4px;left:4px;font:600 11px system-ui;color:${z.edge};white-space:nowrap`
-        d.appendChild(t)
+      return x0 == null || x1 == null ? null : [x0 - w / 2, x1 - x0 + w]
+    }
+    const label = (d, text, color) => {
+      const t = document.createElement('div'); t.textContent = text
+      t.style.cssText = `position:absolute;top:4px;left:4px;font:600 11px system-ui;color:${color};white-space:nowrap`
+      d.appendChild(t)
+    }
+    if (!K) {
+      for (const z of zs) {
+        const b = box(...span(z)); if (!b) continue
+        const d = document.createElement('div')
+        d.style.cssText = `position:absolute;top:0;bottom:0;left:${b[0]}px;width:${b[1]}px;background:${z.color};border-top:3px solid ${z.edge}`
+        if (z.label && b[1] > 40) label(d, z.label, z.edge)
+        el.appendChild(d)
       }
+      return
+    }
+    // ∑ overlap mode: count distinct situations (lanes) per bar, shade the runs with count ≥ K, lanes as thin strips on top
+    const lanes = Math.max(0, ...zs.map(z => z.lane ?? 0)) + 1, LH = 5, top0 = 2 + lanes * (LH + 2)
+    const cover = Array.from({ length: lanes }, () => new Uint8Array(cs.length))
+    for (const z of zs) {
+      const [i0, i1] = span(z); if (i0 >= cs.length || i1 < i0) continue
+      cover[z.lane ?? 0].fill(1, Math.max(0, i0), Math.min(cs.length, i1 + 1))
+      const b = box(i0, i1); if (!b) continue
+      const d = document.createElement('div')
+      d.style.cssText = `position:absolute;top:${2 + (z.lane ?? 0) * (LH + 2)}px;height:${LH}px;left:${b[0]}px;width:${b[1]}px;background:${z.edge};border-radius:2px;opacity:.9`
       el.appendChild(d)
     }
+    let i = 0
+    while (i < cs.length) {
+      let n = 0; for (const c of cover) n += c[i]
+      if (n < K) { i++; continue }
+      let j = i, mx = n
+      while (j + 1 < cs.length) { let m = 0; for (const c of cover) m += c[j + 1]; if (m < K) break; j++; mx = Math.max(mx, m) }
+      const b = box(i, j)
+      if (b) {
+        const d = document.createElement('div')
+        d.style.cssText = `position:absolute;top:${top0}px;bottom:0;left:${b[0]}px;width:${b[1]}px;background:rgba(130,170,255,0.13);border-top:2px solid #82AAFF`
+        if (b[1] > 22) label(d, `∑${mx}`, '#c7d7ff')
+        el.appendChild(d)
+      }
+      i = j + 1
+    }
   }, [])
-  useEffect(() => { cloudsDataRef.current = clouds; renderClouds() }, [clouds, dataTick, renderClouds])
+  useEffect(() => { cloudsDataRef.current = clouds; cloudMinRef.current = cloudMin; renderClouds() }, [clouds, cloudMin, dataTick, renderClouds])
   useEffect(() => {
     const chart = chartRef.current
     if (!chart) return

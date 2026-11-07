@@ -4,15 +4,24 @@ import { api } from '../api'
 // ☁️ Superchart situation clouds (user 2026-11-06). Saved ⭐ situations (📁 Analytics → შენახული) become shaded clouds over the
 // days their observable words held on this ticker; when saved with a code, its fires are ▲ (coloured = inside, grey = outside).
 // Many saved situations → one "☁️ სიტუაციები ▾" picker (search, "open today on this ticker" filter, zone counts for THIS ticker)
-// and only the active ones (≤ 3) as compact chips on the bar. Descriptive structure, not a buy signal.
+// and only the active ones (≤ 8) as compact chips on the bar. Descriptive structure, not a buy signal.
+// ∑ (user 2026-11-07: "as many as possible — where they coincide"): with ≥ 2 active, "∑ ≥K" draws each situation as a thin
+// lane on top and shades only the days where ≥ K of them hold together. Whether overlap pays is a test, not a given.
 const COLORS = [
   { fill: 'rgba(45,212,191,0.13)', edge: '#2dd4bf' },
   { fill: 'rgba(167,139,250,0.14)', edge: '#a78bfa' },
   { fill: 'rgba(251,191,36,0.12)', edge: '#fbbf24' },
+  { fill: 'rgba(251,113,133,0.13)', edge: '#fb7185' },
+  { fill: 'rgba(56,189,248,0.13)', edge: '#38bdf8' },
+  { fill: 'rgba(163,230,53,0.12)', edge: '#a3e635' },
+  { fill: 'rgba(251,146,60,0.13)', edge: '#fb923c' },
+  { fill: 'rgba(232,121,249,0.13)', edge: '#e879f9' },
 ]
 const KEY = 'superchart_clouds'
-const MAX = 3
+const KMIN = 'superchart_clouds_min'
+const MAX = 8
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch (_) { return [] } }
+const loadMin = () => { try { return +localStorage.getItem(KMIN) || 0 } catch (_) { return 0 } }
 const wordsOf = f => (f.kind === 'situation' ? f.words : (f.words || []).slice(0, 2))
 const termsOf = f => (f.kind === 'situation' ? f.from?.terms : f.terms)
 const nameOf = f => (f.name && f.name !== f.id ? f.name : wordsOf(f).map(w => w.ka).join(' + '))
@@ -25,12 +34,14 @@ export default function SituationCloudBar({ ticker, intraday, onChange }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const [onlyOpen, setOnlyOpen] = useState(false)
+  const [kmin, setKmin] = useState(loadMin)   // 0 = every cloud full height · K = ∑ overlap ≥ K
   const box = useRef(null)
   useEffect(() => {
     const h = () => api.analyticsSaved().then(v => setFavs((v.favourites || []).filter(f => f.words?.length))).catch(() => setFavs([]))
     h(); window.addEventListener('focus', h); return () => window.removeEventListener('focus', h)
   }, [])
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(sel)) } catch (_) {} }, [sel])
+  useEffect(() => { try { localStorage.setItem(KMIN, String(kmin)) } catch (_) {} }, [kmin])
   useEffect(() => {
     const h = e => { if (box.current && !box.current.contains(e.target)) setOpen(false) }
     document.addEventListener('mousedown', h); return () => document.removeEventListener('mousedown', h)
@@ -53,16 +64,23 @@ export default function SituationCloudBar({ ticker, intraday, onChange }) {
     return () => { alive = false }
   }, [open, favs, ticker, intraday])
   useEffect(() => {
-    const clouds = [], marks = []
+    const clouds = [], fires = new Map()
     sel.forEach((id, i) => {
-      const r = res[id], c = COLORS[i % COLORS.length]
+      const r = res[id], c = COLORS[i % COLORS.length], f = favs?.find(x => x.id === id)
       if (!r || r.error) return
-      r.zones.forEach(z => clouds.push({ start: z.start, end: z.end, color: c.fill, edge: c.edge, label: `${id} · ${z.n}დ` }))
-      // every ▲ names its situation (user 2026-11-07: several clouds → which arrow is whose?); colour = inside, grey = outside
-      r.fires.forEach(f => marks.push({ time: f.d, color: f.inside ? c.edge : '#94a3b8', text: id }))
+      r.zones.forEach(z => clouds.push({ start: z.start, end: z.end, color: c.fill, edge: c.edge, label: `${id} · ${z.n}დ`, lane: i }))
+      // one ▲ per day and code: situations saved on the same code share it ("S12+S13"); coloured if inside any of their zones
+      const tk = JSON.stringify(termsOf(f) || null)
+      r.fires.forEach(fr => {
+        const k = `${fr.d}|${tk}`, g = fires.get(k) || { time: fr.d, ids: [], inside: null }
+        g.ids.push(id); if (fr.inside && !g.inside) g.inside = c.edge
+        fires.set(k, g)
+      })
     })
-    onChange?.({ clouds: clouds.length ? clouds : null, marks: marks.length ? marks : null })
-  }, [res, sel])  // eslint-disable-line react-hooks/exhaustive-deps
+    const marks = [...fires.values()].map(g => ({ time: g.time, color: g.inside || '#94a3b8', text: g.ids.join('+') }))
+    const k = sel.length >= 2 ? Math.min(kmin, sel.length) : 0
+    onChange?.({ clouds: clouds.length ? clouds : null, marks: marks.length ? marks : null, min: k })
+  }, [res, sel, kmin])  // eslint-disable-line react-hooks/exhaustive-deps
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase()
@@ -85,6 +103,14 @@ export default function SituationCloudBar({ ticker, intraday, onChange }) {
         ☁️ სიტუაციები{sel.length ? <span className="text-md-on-surface-var">· {sel.length}</span> : null}{favs.length ? <span className="text-md-on-surface-var">/ {favs.length}</span> : null} ▾
       </button>
       {intraday && <span className="text-md-on-surface-var">მხოლოდ 1D-ზე</span>}
+      {!intraday && sel.length >= 2 && <span className="inline-flex items-center rounded-lg border border-md-outline-var overflow-hidden"
+        title={'ყველა = თითო ღრუბელი მთელ სიმაღლეზე\n∑ ≥K = თითო სიტუაცია ზემოთ წვრილ ზოლად, დაჩრდილულია მხოლოდ დღეები, როცა ≥K სიტუაცია ერთად მოქმედებს\n(თანხვედრა ჯერ ტესტია — ამ პროექტში მრავალი თანხვედრა ხშირად არ ძლიერდებოდა)'}>
+        {[0, ...Array.from({ length: sel.length - 1 }, (_, j) => j + 2)].map(k => {
+          const on = (kmin >= 2 ? Math.min(kmin, sel.length) : 0) === k
+          return <button key={k} onClick={() => setKmin(k)} aria-pressed={on}
+            className={`px-2 py-1 ${on ? 'bg-md-primary-container text-md-on-primary-container' : 'text-md-on-surface-var hover:text-md-on-surface'}`}>{k ? `∑≥${k}` : 'ყველა'}</button>
+        })}
+      </span>}
       {!intraday && sel.map((id, i) => {
         const f = favs.find(x => x.id === id); if (!f) return null
         const r = res[id], c = COLORS[i % COLORS.length]

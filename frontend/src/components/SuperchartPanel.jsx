@@ -3384,7 +3384,7 @@ export default function SuperchartPanel({
       <SituationCloudBar ticker={ticker} intraday={isIntraday} onChange={setCloud} />
       <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
         highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick} overlayLines={furieOverlay}
-        clouds={cloud.clouds} cloudMarks={cloud.marks}
+        clouds={cloud.clouds} cloudMarks={cloud.marks} cloudMin={cloud.min || 0}
         tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} />
 
       {/* Matrix */}
