@@ -2369,12 +2369,20 @@ export default function SuperchartPanel({
     if (!furieFit || furieFit.idx !== selIdx) return null
     const curve = (d, color) => {
     const cv = d.curves[d.best]
+    // past the last bar there is no date to hang the continuation on (user 2026-11-07: "last bar → no dashed lines") →
+    // the next weekdays after the last bar (holidays ignored — it is a 5-bar sketch, not a calendar)
+    const lastD = bars[bars.length - 1]?.date
+    const future = (j) => {
+      const t = new Date(`${String(lastD).slice(0, 10)}T00:00:00Z`)
+      for (let s = 0; s < j;) { t.setUTCDate(t.getUTCDate() + 1); const wd = t.getUTCDay(); if (wd !== 0 && wd !== 6) s++ }
+      return t.toISOString().slice(0, 10)
+    }
     const pts = (from, to) => {
       const out = []
       for (let k = from; k < to; k++) {
         const bi = selIdx - (d.n - 1) + k
-        if (bi >= bars.length || cv.fit[k] == null) break
-        out.push({ time: bars[bi].date, value: cv.fit[k] })
+        if (cv.fit[k] == null) break
+        out.push({ time: bi < bars.length ? bars[bi].date : future(bi - bars.length + 1), value: cv.fit[k] })
       }
       return out
     }
