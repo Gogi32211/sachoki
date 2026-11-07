@@ -113,12 +113,19 @@ def _sparse(B, tid, log):
         edge[f"EDGE:{nm}"] = lake.reindex(pd.MultiIndex.from_arrays([g.ticker, g.d])).dropna().to_numpy(np.int64)
     for nm, g in P.groupby("code"):
         edge[f"EDGEP:{nm}"] = lake.reindex(pd.MultiIndex.from_arrays([g.ticker, g.d])).dropna().to_numpy(np.int64)
+    # warm-up floor (2026-11-07, user "gaaswore"): marks never fire on the first WARM bars of a chain. Default "no state" labels
+    # (PHYS:S0, wyc_phase:NEUTRAL, l_sig:FUCHSIA_RL, GOG2, …) sat 80-90 % on a new listing's first bars = IPO lottery (+3 pp, median −3).
+    # Edge fires keep their own producer warm-up (edge_replay) and are not touched.
+    WARM = 20
+    first = np.r_[0, np.flatnonzero(tid[1:] != tid[:-1]) + 1]
+    mature = (np.arange(len(tid)) - np.repeat(first, np.diff(np.r_[first, len(tid)]))) >= WARM
     # pass 1: sizes
     files = sorted(glob.glob(os.path.join(paths.MARKS_DIR, "X_*.npz")))
     size = np.zeros(len(names) + len(edge), np.int64)
     for f in files:
         era, y = os.path.basename(f)[2:-4].split("_")
         X, rows, _ = M.load(int(y), era); ok = rows >= 0
+        ok[ok] = mature[rows[ok]]
         size[:X.shape[1]] += np.asarray(X[ok].sum(0)).ravel().astype(np.int64)
     for j, (k, v) in enumerate(edge.items()):
         size[len(names) + j] = len(v)
@@ -127,7 +134,8 @@ def _sparse(B, tid, log):
     fill = indptr[:-1].copy()
     for f in files:
         era, y = os.path.basename(f)[2:-4].split("_")
-        X, rows, _ = M.load(int(y), era); ok = np.flatnonzero(rows >= 0)
+        X, rows, _ = M.load(int(y), era); ok = rows >= 0
+        ok[ok] = mature[rows[ok]]; ok = np.flatnonzero(ok)
         C = X[ok].tocsc(); r = rows[ok]
         for j in range(C.shape[1]):
             a, b = C.indptr[j], C.indptr[j + 1]
