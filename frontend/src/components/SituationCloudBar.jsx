@@ -7,7 +7,7 @@ import { api } from '../api'
 // and only the active ones (≤ 8) as compact chips on the bar. Descriptive structure, not a buy signal.
 // ∑ (user 2026-11-07: "as many as possible — where they coincide"): with ≥ 2 active, "∑ ≥K" draws each situation as a thin
 // lane on top and shades only the days where ≥ K of them hold together. Whether overlap pays is a test, not a given.
-const COLORS = [
+export const COLORS = [
   { fill: 'rgba(45,212,191,0.13)', edge: '#2dd4bf' },
   { fill: 'rgba(167,139,250,0.14)', edge: '#a78bfa' },
   { fill: 'rgba(251,191,36,0.12)', edge: '#fbbf24' },
@@ -22,14 +22,45 @@ const KMIN = 'superchart_clouds_min'
 const MAX = 8
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch (_) { return [] } }
 const loadMin = () => { try { return +localStorage.getItem(KMIN) || 0 } catch (_) { return 0 } }
-const wordsOf = f => (f.kind === 'situation' ? f.words : (f.words || []).slice(0, 2))
-const termsOf = f => (f.kind === 'situation' ? f.from?.terms : f.terms)
-const nameOf = f => (f.name && f.name !== f.id ? f.name : wordsOf(f).map(w => w.ka).join(' + '))
+export const wordsOf = f => (f.kind === 'situation' ? f.words : (f.words || []).slice(0, 2))
+export const termsOf = f => (f.kind === 'situation' ? f.from?.terms : f.terms)
+export const nameOf = f => (f.name && f.name !== f.id ? f.name : wordsOf(f).map(w => w.ka).join(' + '))
+
+// shared with ☁️ SituationScanPanel: zones + code fires of the picked saved situations on one ticker → chart clouds / ▲ marks
+export function useSituationZones(ticker, picked, intraday) {
+  const [res, setRes] = useState({})
+  const key = picked.map(f => f.id).join(',')
+  useEffect(() => {
+    if (intraday || !ticker || !picked.length) { setRes({}); return }
+    let alive = true
+    Promise.all(picked.map(f => api.analyticsSituationZones(ticker, wordsOf(f), termsOf(f)).then(r => [f.id, r]).catch(e => [f.id, { error: String(e) }])))
+      .then(rs => { if (alive) setRes(Object.fromEntries(rs)) })
+    return () => { alive = false }
+  }, [key, ticker, intraday])  // eslint-disable-line react-hooks/exhaustive-deps
+  return res
+}
+
+export function buildClouds(picked, res) {
+  const clouds = [], fires = new Map()
+  picked.forEach((f, i) => {
+    const id = f.id, r = res[id], c = COLORS[i % COLORS.length]
+    if (!r || r.error) return
+    r.zones.forEach(z => clouds.push({ start: z.start, end: z.end, color: c.fill, edge: c.edge, label: `${id} · ${z.n}დ`, lane: i }))
+    // one ▲ per day and code: situations saved on the same code share it ("S12+S13"); coloured if inside any of their zones
+    const tk = JSON.stringify(termsOf(f) || null)
+    r.fires.forEach(fr => {
+      const k = `${fr.d}|${tk}`, g = fires.get(k) || { time: fr.d, ids: [], inside: null }
+      g.ids.push(id); if (fr.inside && !g.inside) g.inside = c.edge
+      fires.set(k, g)
+    })
+  })
+  const marks = [...fires.values()].map(g => ({ time: g.time, color: g.inside || '#94a3b8', text: g.ids.join('+') }))
+  return { clouds: clouds.length ? clouds : null, marks: marks.length ? marks : null }
+}
 
 export default function SituationCloudBar({ ticker, intraday, onChange }) {
   const [favs, setFavs] = useState(null)
   const [sel, setSel] = useState(load)
-  const [res, setRes] = useState({})          // active id → zones + fires
   const [sum, setSum] = useState({})          // every id → {zones, open, last} on this ticker (picker)
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
@@ -47,14 +78,8 @@ export default function SituationCloudBar({ ticker, intraday, onChange }) {
     document.addEventListener('mousedown', h); return () => document.removeEventListener('mousedown', h)
   }, [])
   // active clouds (zones + code fires)
-  useEffect(() => {
-    if (!favs || intraday || !ticker) { setRes({}); return }
-    let alive = true
-    const picked = sel.map(id => favs.find(f => f.id === id)).filter(Boolean)
-    Promise.all(picked.map(f => api.analyticsSituationZones(ticker, wordsOf(f), termsOf(f)).then(r => [f.id, r]).catch(e => [f.id, { error: String(e) }])))
-      .then(rs => { if (alive) setRes(Object.fromEntries(rs)) })
-    return () => { alive = false }
-  }, [favs, sel, ticker, intraday])
+  const picked = useMemo(() => (favs ? sel.map(id => favs.find(f => f.id === id)).filter(Boolean) : []), [favs, sel])
+  const res = useSituationZones(ticker, picked, intraday)
   // picker counts for this ticker — fetched when the picker opens
   useEffect(() => {
     if (!open || !favs?.length || intraday || !ticker) return
@@ -64,23 +89,10 @@ export default function SituationCloudBar({ ticker, intraday, onChange }) {
     return () => { alive = false }
   }, [open, favs, ticker, intraday])
   useEffect(() => {
-    const clouds = [], fires = new Map()
-    sel.forEach((id, i) => {
-      const r = res[id], c = COLORS[i % COLORS.length], f = favs?.find(x => x.id === id)
-      if (!r || r.error) return
-      r.zones.forEach(z => clouds.push({ start: z.start, end: z.end, color: c.fill, edge: c.edge, label: `${id} · ${z.n}დ`, lane: i }))
-      // one ▲ per day and code: situations saved on the same code share it ("S12+S13"); coloured if inside any of their zones
-      const tk = JSON.stringify(termsOf(f) || null)
-      r.fires.forEach(fr => {
-        const k = `${fr.d}|${tk}`, g = fires.get(k) || { time: fr.d, ids: [], inside: null }
-        g.ids.push(id); if (fr.inside && !g.inside) g.inside = c.edge
-        fires.set(k, g)
-      })
-    })
-    const marks = [...fires.values()].map(g => ({ time: g.time, color: g.inside || '#94a3b8', text: g.ids.join('+') }))
+    const { clouds, marks } = buildClouds(picked, res)
     const k = sel.length >= 2 ? Math.min(kmin, sel.length) : 0
-    onChange?.({ clouds: clouds.length ? clouds : null, marks: marks.length ? marks : null, min: k })
-  }, [res, sel, kmin])  // eslint-disable-line react-hooks/exhaustive-deps
+    onChange?.({ clouds, marks, min: k })
+  }, [res, picked, kmin])  // eslint-disable-line react-hooks/exhaustive-deps
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase()
