@@ -145,6 +145,16 @@ def _bar_states(tickers: list[str]) -> dict:
                 v = g[col].iloc[-1]
                 if v == v:                       # not NaN
                     st[key] = bool(v)
+        # 🏆 RS age (2026-11-07, RS_AGE_V1 2/3 SUPPORTED, proposal approved by the user): consecutive bars rs_intact up to today
+        # — gate_rs_dr_default counts RS as intact only from day 21 (fresh RS 1-20 d lagged held RS by −0.3..−0.6 pp).
+        if "rs_intact" in g.columns:
+            ri = g["rs_intact"].fillna(False).astype(bool).to_numpy()
+            n_ = 0
+            for v in ri[::-1]:
+                if not v:
+                    break
+                n_ += 1
+            st["rs_age"] = int(n_)
         # 📌 PINNED (2026-10-25, user "mikruloba vetoshi exlave shevitanot"): last 20 closes span <= 3 % and ATR14 <= 1.5 %
         # of the close — a stock stuck to a deal price. Same definition as run_speed.pinned / the Superchart 📌 chip.
         try:

@@ -214,8 +214,17 @@ def _rs_dr_default(st):
     # carry a 🏆RS / 🕐DR variant beat the same family's other fires on the same date by +0.53 pp (9/10 families, 12/18 years;
     # 2008-14 era −0.18). That period was already seen (VARIANT_SWITCH_V1) → the decisive check is forward, read 2027-08-15
     # (seal f0875b62fee9d871). If the forward read does NOT confirm, remove this gate.
-    if st["rs_intact"] or st["h1_dr"]:
-        return False, 1.0, "RS intact or 1H dual-reclaim — the family's RS/DR version"
+    # 🏆 RS age (2026-11-07, user ✅ proposal analytics:RS_AGE_V1:bf9955257e255de8): RS counts as intact only from its 21st consecutive
+    # day. RS_AGE_V1 (2/3 SUPPORTED): held RS ≥ 21 d beat fresh RS 1-20 d by +0.48 pp inside date × 60-d momentum (+0.38 / +0.58 / +0.58,
+    # 15/18 yrs); Fama-MacBeth with all controls +0.42, t 4.87, 21/23 yrs. Forward RS_AGE_FWD_V1 (≥ 2028-02-07) is a sign check only
+    # (underpowered, MDE 1.36 pp). When rs_age is unknown the old rule applies.
+    age = st.get("rs_age")
+    held = bool(st["rs_intact"]) and (age is None or age >= 21)
+    if held or st["h1_dr"]:
+        return False, 1.0, ("1H dual-reclaim" if st["h1_dr"] and not held else f"RS intact {age if age is not None else '?'} d") + " — the family's RS/DR version"
+    if st["rs_intact"]:
+        return False, 0.5, (f"fresh RS ({age} d < 21) and no 1H dual-reclaim — RS/DR default ×0.5 "
+                            "(RS_AGE_V1: fresh RS −0.3..−0.6 pp vs held RS)")
     return False, 0.5, ("neither RS-intact nor 1H dual-reclaim — RS/DR default ×0.5 "
                         "(2004-21 +0.53 pp same-date, seen; forward read 2027-08-15)")
 
@@ -372,7 +381,7 @@ GATE_MODE = {
     "gate_sector_lag":        ("size",   "×1.15 booster (leader in a lagging sector); 2021-26 per-edge DSR; exempt D+L1"),
     "gate_wk_evidence":       ("report", "was ×1.1; GATE_STACK_V1 2021-26 touches 49 % of fires for +0.002 pp → report only (user ✅ 2026-11-05)"),
     "gate_wk_repeat":         ("size",   "×0.8 haircut; WEEKLY_CTX_V1 VERIFY 2024-26"),
-    "gate_rs_dr_default":     ("size",   "×0.5 when neither RS-intact nor 1H-DR, 12 setups in 6 families (user ✅ 2026-11-04); 2004-21 +0.53 seen, forward read 2027-08-15"),
+    "gate_rs_dr_default":     ("size",   "×0.5 when neither RS-intact (≥ 21 d, RS_AGE_V1 user ✅ 2026-11-07) nor 1H-DR, 12 setups in 6 families (user ✅ 2026-11-04); 2004-21 +0.53 seen, forward read 2027-08-15"),
     "gate_s2d_rally":         ("size",   "×0.5 when 2/3 EMA pairs bearish and ret20 top quintile (user ✅ 2026-11-05); L4 discovery → VETO_HOLDOUT_V1 2023-26 −1.83 pp, 22/22 yrs 2004-25; forward read 2027-08-02"),
     "gate_season_decmar":     ("report", "Dec-Mar: 2021-26 only, not supported on 2004-21"),
     "gate_no_vol_event":      ("report", "not supported on 2004-21 (GATES_HIST_V1)"),

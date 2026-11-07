@@ -179,6 +179,13 @@ def classify(gainers: list[dict], date: str, lookback: int = 5) -> list[dict]:
                     v = g[col].iloc[j]
                     if v == v:
                         st[key] = bool(v)
+            if "rs_intact" in g.columns:                     # 🏆 RS age up to bar j (same rule as live._bar_states)
+                ri = g["rs_intact"].iloc[:j + 1].fillna(False).astype(bool).to_numpy(); n_ = 0
+                for v in ri[::-1]:
+                    if not v:
+                        break
+                    n_ += 1
+                st["rs_age"] = int(n_)
             h = g["hurst"].iloc[j] if "hurst" in g.columns else None
             if h is not None and h == h:
                 st["hurst"] = float(h)
