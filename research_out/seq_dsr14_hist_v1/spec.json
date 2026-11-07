@@ -1,0 +1,44 @@
+{
+ "name": "SEQ_DSR14_HIST_V1",
+ "sealed": "2026-11-07",
+ "protocol": "Protocol v2.1 (Book21 stitched frame, trail_v2, A2 = excess vs date x price band x ATR-quintile opportunity set); SPEC.md",
+ "question": "Do the 14 🏆 Robust-Seqs rules (DSR >= 0.6; mined 2021-23, selected on 2024-26) earn positive A2 on 2004-20, years they never saw, and do they beat the rules mined on 2021-23 that failed 2024-26?",
+ "data": "20-year engine marks studio_analytics_hist.duckdb bars (z_sig, t_sig, l_sig; universe <> index) 2004-2020; rule file data/seq_rules_v2.frozen.json = backend/seq_rules_v2.json 2026-07-06 (sha256 857223995212a5a7…); events joined to Book21 by (sym, d); join 91 % both groups",
+ "features": {
+  "token": "Z code if any, else '-'+T code, else '-'; + L code (= seq_analytics.build_token for Z/T bars)",
+  "DSR14": "bar t completes one of the 14 OOS_VERIFIED rules with dsr >= 0.6 (13 three-bar, 1 four-bar)",
+  "CTRL": "bar t completes one of 1,395 rules with tier != OOS_VERIFIED made only of Z/T(+L) tokens (257 two-bar, 1,064 three-bar, 74 four-bar), and no DSR14 rule"
+ },
+ "base": "Book21 ok & A2 finite; A2 is already excess vs the same date x price band x ATR-quintile opportunity set",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2020-12-31"
+  ],
+  "purge": "60-bar horizon inside window (bk.in_window)",
+  "excluded": "2021-26 = the rules' mining (2021-23) and selection (2024-26) years; not used"
+ },
+ "tests": {
+  "H1_DSR14": "mean A2 of DSR14 events (one row per sym-day), side +",
+  "H2_DSR14_vs_CTRL": "mean A2(DSR14) - mean A2(CTRL), side +; joint day-block bootstrap of the difference",
+  "k": 2,
+  "alpha": "0.05/2 = 0.025 one-sided"
+ },
+ "first_test": "STOP a hypothesis if its MINE (2004-12) value < +0.25 pp; numbers still reported descriptively",
+ "bar": "H1: verdict_v2 (pooled MINE+VERIFY mean >= +0.5, block bound (mean block 20 d) > 0 at 0.025, MINE and VERIFY > 0, >= 12/17 years >0, max year share <= 0.25, >= 200 days, >= 100 tickers) -> SUPPORTED; WEAK = >= +0.3 and day bound > 0; else NULL. H2: SUPPORTED = pooled difference >= +0.3 and joint block-bootstrap bound > 0 at 0.025 and MINE and VERIFY difference > 0 and >= 10/17 years >0; else NULL",
+ "power": "approx MDE ~0.7 pp for the pooled H1 (~6,000 eligible events on ~2,000 days, fires cluster); the displayed +10 pp would be obvious, +0.5 is borderline",
+ "descriptive": [
+  "each of the 14 rules (n, mean, median, years +; BH across 14, no verdicts)",
+  "the two DSR~1.0 rules pooled",
+  "price bands",
+  "mean vs median",
+  "by year",
+  "SPY regime (SPY > EWM200)",
+  "CTRL by depth"
+ ],
+ "seed": 20261124
+}
