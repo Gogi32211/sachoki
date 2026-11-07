@@ -1,0 +1,282 @@
+{
+ "curve": {
+  "60": {
+   "c": 6.960104702034083,
+   "b": -0.2522973412173558
+  },
+  "110": {
+   "c": 6.855224403277549,
+   "b": -0.26569712946423835
+  },
+  "250": {
+   "c": 5.470355774170117,
+   "b": -0.26616034444494524
+  },
+  "500": {
+   "c": 3.722621085526973,
+   "b": -0.23951963677710086
+  }
+ },
+ "rows": [
+  {
+   "study": "ACCTR_FWD_V1",
+   "window_days": 110,
+   "events": 150,
+   "bar": 1.0,
+   "alpha": 0.05,
+   "SE": 1.81,
+   "MDE": 4.5,
+   "P_if_true_eq_bar": 0.14,
+   "P_if_true_2x_bar": 0.29,
+   "verdict": "UNDERPOWERED",
+   "note": "veto, n min 150"
+  },
+  {
+   "study": "BASECOMP_FWD_V1",
+   "window_days": 110,
+   "events": 300,
+   "bar": 0.5,
+   "alpha": 0.05,
+   "SE": 1.51,
+   "MDE": 3.74,
+   "P_if_true_eq_bar": 0.09,
+   "P_if_true_2x_bar": 0.16,
+   "verdict": "UNDERPOWERED",
+   "note": "n min 300"
+  },
+  {
+   "study": "BL_U4_FWD_V1",
+   "window_days": 450,
+   "events": 300,
+   "bar": 0.5,
+   "alpha": 0.1,
+   "SE": 0.95,
+   "MDE": 2.02,
+   "P_if_true_eq_bar": 0.23,
+   "P_if_true_2x_bar": 0.41,
+   "verdict": "UNDERPOWERED",
+   "note": "h10 delta; 300 events assumed"
+  },
+  {
+   "study": "CONF20_FWD_V1",
+   "window_days": 110,
+   "events": 20000,
+   "bar": 0.5,
+   "alpha": 0.05,
+   "SE": 0.49,
+   "MDE": 1.23,
+   "P_if_true_eq_bar": 0.26,
+   "P_if_true_2x_bar": 0.65,
+   "verdict": "UNDERPOWERED",
+   "note": "bottom-decile bars, n large"
+  },
+  {
+   "study": "CYCLE_Z2T1_FWD_V1",
+   "window_days": 110,
+   "events": 100,
+   "bar": 1.0,
+   "alpha": 0.05,
+   "SE": 2.02,
+   "MDE": 5.01,
+   "P_if_true_eq_bar": 0.13,
+   "P_if_true_2x_bar": 0.26,
+   "verdict": "UNDERPOWERED",
+   "note": "n min 100"
+  },
+  {
+   "study": "EXPLOSION_FWD_V1",
+   "window_days": 110,
+   "events": 300,
+   "bar": 0.0,
+   "alpha": 0.05,
+   "SE": 1.51,
+   "MDE": 3.74,
+   "P_if_true_eq_bar": null,
+   "P_if_true_2x_bar": null,
+   "verdict": "UNDERPOWERED",
+   "note": "CI below 0 only; 300 assumed"
+  },
+  {
+   "study": "GEX_FWD_V1",
+   "window_days": 115,
+   "events": 300,
+   "bar": 1.0,
+   "alpha": 0.0125,
+   "SE": 1.51,
+   "MDE": 4.64,
+   "P_if_true_eq_bar": 0.06,
+   "P_if_true_2x_bar": 0.18,
+   "verdict": "UNDERPOWERED",
+   "note": "alpha 0.05/4, n min 300"
+  },
+  {
+   "study": "LAYER_SCORE_FWD_V1/V2, LSG_FWD_V1",
+   "window_days": 115,
+   "events": 100000,
+   "bar": 0.0,
+   "alpha": 0.05,
+   "SE": 0.32,
+   "MDE": 0.8,
+   "P_if_true_eq_bar": null,
+   "P_if_true_2x_bar": null,
+   "verdict": "WEAK",
+   "note": "every liquid bar; decile contrast"
+  },
+  {
+   "study": "LL_RS_FWD_V1",
+   "window_days": 115,
+   "events": 1000,
+   "bar": 0.0,
+   "alpha": 0.025,
+   "SE": 1.09,
+   "MDE": 3.06,
+   "P_if_true_eq_bar": null,
+   "P_if_true_2x_bar": null,
+   "verdict": "UNDERPOWERED",
+   "note": "two-sided 0.05/2, n min 1000"
+  },
+  {
+   "study": "MOM60_FWD_V1",
+   "window_days": 500,
+   "events": null,
+   "bar": 0.5,
+   "alpha": 0.05,
+   "SE": 0.6,
+   "MDE": 1.49,
+   "P_if_true_eq_bar": 0.21,
+   "P_if_true_2x_bar": 0.51,
+   "verdict": "UNDERPOWERED",
+   "note": "daily spread; dry run 2023-26 SE \u2248 0.44 over ~900 d \u2192 0.60 over 500 d"
+  },
+  {
+   "study": "NORSS_TURN_TRAP_FWD_V1",
+   "window_days": 235,
+   "events": 1500,
+   "bar": 0.0,
+   "alpha": 0.05,
+   "SE": 0.78,
+   "MDE": 1.94,
+   "P_if_true_eq_bar": null,
+   "P_if_true_2x_bar": null,
+   "verdict": "UNDERPOWERED",
+   "note": "veto, TRAP2 n min 1500"
+  },
+  {
+   "study": "PBRC_FWD_V1",
+   "window_days": 110,
+   "events": 300,
+   "bar": 0.3,
+   "alpha": 0.05,
+   "SE": 1.51,
+   "MDE": 3.74,
+   "P_if_true_eq_bar": 0.07,
+   "P_if_true_2x_bar": 0.11,
+   "verdict": "UNDERPOWERED",
+   "note": "n min 300"
+  },
+  {
+   "study": "PINNED_FWD_V1",
+   "window_days": 110,
+   "events": 150,
+   "bar": 1.0,
+   "alpha": 0.05,
+   "SE": 1.81,
+   "MDE": 4.5,
+   "P_if_true_eq_bar": 0.14,
+   "P_if_true_2x_bar": 0.29,
+   "verdict": "UNDERPOWERED",
+   "note": "veto, n min 150"
+  },
+  {
+   "study": "RECENT_CTX_FWD_V1",
+   "window_days": 250,
+   "events": 500,
+   "bar": 0.5,
+   "alpha": 0.05,
+   "SE": 1.05,
+   "MDE": 2.6,
+   "P_if_true_eq_bar": 0.12,
+   "P_if_true_2x_bar": 0.25,
+   "verdict": "UNDERPOWERED",
+   "note": "per context ~500 fires assumed; BH over 95 makes it harder"
+  },
+  {
+   "study": "RS_AGE_FWD_V1",
+   "window_days": 250,
+   "events": null,
+   "bar": 0.3,
+   "alpha": 0.05,
+   "SE": 0.55,
+   "MDE": 1.36,
+   "P_if_true_eq_bar": 0.14,
+   "P_if_true_2x_bar": 0.29,
+   "verdict": "UNDERPOWERED",
+   "note": "daily contrast LRV (stats2)"
+  },
+  {
+   "study": "RS_DR_DEFAULT_FWD_V1",
+   "window_days": 125,
+   "events": 5000,
+   "bar": 0.5,
+   "alpha": 0.05,
+   "SE": 0.71,
+   "MDE": 1.77,
+   "P_if_true_eq_bar": 0.17,
+   "P_if_true_2x_bar": 0.4,
+   "verdict": "UNDERPOWERED",
+   "note": "RS/DR-gated Edge fires, ~5000 assumed"
+  },
+  {
+   "study": "RTB_EXT_FWD_V1",
+   "window_days": 250,
+   "events": 3000,
+   "bar": 1.0,
+   "alpha": 0.05,
+   "SE": 0.65,
+   "MDE": 1.61,
+   "P_if_true_eq_bar": 0.46,
+   "P_if_true_2x_bar": 0.92,
+   "verdict": "WEAK",
+   "note": "veto, ~3000 RTB fires assumed"
+  },
+  {
+   "study": "S2D_RALLY_FWD_V1",
+   "window_days": 125,
+   "events": 500,
+   "bar": 0.5,
+   "alpha": 0.05,
+   "SE": 1.31,
+   "MDE": 3.27,
+   "P_if_true_eq_bar": 0.1,
+   "P_if_true_2x_bar": 0.19,
+   "verdict": "UNDERPOWERED",
+   "note": "veto, ~500 fires assumed"
+  },
+  {
+   "study": "SHAKEOUT_IGNITION_FWD_V1",
+   "window_days": 250,
+   "events": 300,
+   "bar": 0.0,
+   "alpha": 0.05,
+   "SE": 1.2,
+   "MDE": 2.98,
+   "P_if_true_eq_bar": null,
+   "P_if_true_2x_bar": null,
+   "verdict": "UNDERPOWERED",
+   "note": "CI excl. 0, n min 300"
+  },
+  {
+   "study": "TUG_FWD_V1",
+   "window_days": 500,
+   "events": null,
+   "bar": 0.25,
+   "alpha": 0.1,
+   "SE": 0.24,
+   "MDE": 0.51,
+   "P_if_true_eq_bar": 0.41,
+   "P_if_true_2x_bar": 0.79,
+   "verdict": "WEAK",
+   "note": "daily; dry 2016-17 \u22120.66 p 0.003 \u2192 SE \u2248 0.24"
+  }
+ ]
+}
