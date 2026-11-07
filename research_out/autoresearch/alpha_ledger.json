@@ -3,7 +3,7 @@
  "payout": 0.025,
  "bet": 0.2,
  "cap": 0.01,
- "wealth": 0.015964,
+ "wealth": 0.012761,
  "tests": [
   {
    "at": "2026-11-05 22:22",
@@ -22,6 +22,15 @@
    "p_block": 0.22775,
    "rejected": false,
    "wealth_after": 0.015964
+  },
+  {
+   "at": "2026-11-07 22:15",
+   "study": "AR_003_INDUSTRY_LEAD_LAG",
+   "arm": "H1_LAG_UP",
+   "alpha_j": 0.003193,
+   "p_block": 0.12817,
+   "rejected": false,
+   "wealth_after": 0.012761
   }
  ]
 }

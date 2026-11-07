@@ -100,8 +100,12 @@
   "side": "+1 booster",
   "novelty": "leader-in-laggard (project_lead_in_lag) is 2-level RS of the STOCK vs sector; this is the opposite direction — the sector's big names move FIRST and the small stock has not followed yet. Critic: confirm the sector map has no lookahead (static membership) and overlap with RS < 80 %",
   "priority": 1,
-  "status": "queued",
-  "created": "2026-11-05"
+  "status": "done",
+  "created": "2026-11-05",
+  "study": "ar_003_industry_lead_lag",
+  "seal": "299e0757330c50a5",
+  "updated": "2026-11-07 22:15",
+  "verdict": "NULL"
  },
  {
   "id": "I007",
