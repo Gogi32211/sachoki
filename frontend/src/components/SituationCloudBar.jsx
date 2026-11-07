@@ -58,7 +58,8 @@ export default function SituationCloudBar({ ticker, intraday, onChange }) {
       const r = res[id], c = COLORS[i % COLORS.length]
       if (!r || r.error) return
       r.zones.forEach(z => clouds.push({ start: z.start, end: z.end, color: c.fill, edge: c.edge, label: `${id} · ${z.n}დ` }))
-      r.fires.forEach(f => marks.push({ time: f.d, color: f.inside ? c.edge : '#64748b', text: f.inside ? id : '' }))
+      // every ▲ names its situation (user 2026-11-07: several clouds → which arrow is whose?); colour = inside, grey = outside
+      r.fires.forEach(f => marks.push({ time: f.d, color: f.inside ? c.edge : '#94a3b8', text: id }))
     })
     onChange?.({ clouds: clouds.length ? clouds : null, marks: marks.length ? marks : null })
   }, [res, sel])  // eslint-disable-line react-hooks/exhaustive-deps
@@ -88,10 +89,10 @@ export default function SituationCloudBar({ ticker, intraday, onChange }) {
         const f = favs.find(x => x.id === id); if (!f) return null
         const r = res[id], c = COLORS[i % COLORS.length]
         return <span key={id} className="inline-flex items-center gap-1.5 pl-2 pr-1 py-0.5 rounded-lg bg-md-surface-con border border-md-outline-var"
-          title={`${id}: ${wordsOf(f).map(w => `${w.ka}${w.lag ? ` ~${w.lag}დ` : ''}`).join(' ∧ ')}`}>
+          title={`${id}: ${wordsOf(f).map(w => `${w.ka}${w.lag ? ` ~${w.lag}დ` : ''}`).join(' ∧ ')}${termsOf(f) ? `\n▲ ${id} ფერადი = კოდი ზონის შიგნით · ▲ ${id} ნაცრისფერი = ზონის გარეთ` : ''}`}>
           {swatch(true, c)}<span className="font-mono text-md-on-surface">{id}</span>
           <span className="max-w-[160px] truncate text-md-on-surface-var">{nameOf(f)}</span>
-          {r && !r.error && <span className="text-md-on-surface-var whitespace-nowrap">· {r.zones.length} ზონა{r.fires.length ? ` · კოდი ${r.fires_in}/${r.fires.length}` : ''}{r.open && <span className="ml-1" style={{ color: c.edge }}>● ღიაა</span>}</span>}
+          {r && !r.error && <span className="text-md-on-surface-var whitespace-nowrap">· {r.zones.length} ზონა{r.fires.length ? ` · ▲ კოდი ${r.fires_in}/${r.fires.length} შიგნით` : ''}{r.open && <span className="ml-1" style={{ color: c.edge }}>● ღიაა</span>}</span>}
           {!r && <span className="text-md-on-surface-var">…</span>}
           {r?.error && <span className="text-amber-300 max-w-[220px] truncate" title={r.error}>· {r.error}</span>}
           <button onClick={() => tog(id)} aria-label={`${id} გამორთვა`} className="px-1 text-md-on-surface-var hover:text-md-on-surface">✕</button>
