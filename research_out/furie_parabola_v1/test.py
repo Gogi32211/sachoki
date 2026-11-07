@@ -33,12 +33,20 @@ idx = np.arange(n)
 W = {w: bk.in_window(idx, *WIN[w]) for w in ("MINE", "VERIFY")}; W["HOLDOUT"] = bk.in_window(idx, *HO); MV = W["MINE"] | W["VERIFY"]
 YR = np.array([int(x[:4]) for x in D], np.int16)
 
-# SPY regime per date from the frame's own SPY series: up = close > EMA200; volatile = 20-d stdev of returns > 2004-21 median
-sp = np.flatnonzero(tk == "SPY"); assert len(sp) > 4000, "SPY missing from the frame"
-sd = D[sp]; sc = pd.Series(bk.c[sp].astype(float))
+# SPY regime per date: up = close > EMA200; volatile = 20-d stdev of returns > 2004-21 median. The Book21 frame has no ETFs, so
+# SPY comes from the series research_out/wick_trap_v1 uses: hist 1h (last bar of the day) ≤ 2021 + app DuckDB (read-only) after.
+import duckdb                                                                     # noqa: E402
+S1 = pd.read_parquet("/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/1h/ETF_SPY.parquet", columns=["date", "close"])
+S1["d"] = S1.date.astype(str).str[:10]; S1 = S1.groupby("d", as_index=False).close.last()
+_a = duckdb.connect("/Users/sachoki/Desktop/sachoki-desktop/data/studio_analytics.duckdb", read_only=True)
+S2 = _a.execute("SELECT CAST(date AS VARCHAR)[:10] d, close FROM bars WHERE universe='index' AND ticker='SPY' ORDER BY date").fetchdf(); _a.close()
+SPYD = pd.concat([S1, S2[S2.d > S1.d.max()]]).sort_values("d").reset_index(drop=True)
+assert len(SPYD) > 5000 and SPYD.d.min() <= "2003-12-31", (len(SPYD), SPYD.d.min())   # SPY 1h starts 2003-09-10
+sd = SPYD.d.to_numpy(); sc = SPYD.close.astype(float).reset_index(drop=True)
 up = (sc > sc.ewm(span=200, adjust=False).mean()).to_numpy()
 vol = sc.pct_change().rolling(20).std().to_numpy(); vmed = np.nanmedian(vol[(sd >= "2004-01-01") & (sd <= "2021-12-31")])
-reg_d = pd.Series(np.where(up, 0, 2) + (vol > vmed).astype(int), index=sd)
+reg = (np.where(up, 0, 2) + (vol > vmed).astype(int)).astype(float); reg[:200] = np.nan     # EMA200 warm-up → regime unknown (-1)
+reg_d = pd.Series(reg, index=sd)
 REG = reg_d.reindex(D).fillna(-1).to_numpy().astype(np.int8)
 RN = {0: "SPY↑ calm", 1: "SPY↑ volatile", 2: "SPY↓ calm", 3: "SPY↓ volatile"}
 log("SPY regime share", {RN[k]: round(float((REG[EL] == k).mean()), 3) for k in RN})
