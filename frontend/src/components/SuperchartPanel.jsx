@@ -1239,8 +1239,12 @@ const ROWS = [
     // + ⇊k / ⇈k when k ≥ 2 scales see the bar ≥ 2σ below / above their curve (fu_x4).
     key: 'furiex4',
     label: '〰 FURIE ×4',
-    getSigs: (b) => (b.fu_x4 ? [b.fu_x4] : []),
+    getSigs: (b) => (b.fu_x4 ? [b.fu_x4, ...(b.fu_u64w ? ['⚠U64'] : [])] : []),
     sigTitle: (s, b) => {
+      if (s === '⚠U64') return '⚠ U64 + 12↑32↑ — გვიანი შესვლის გაფრთხილება (აღწერა, არა სიგნალი).\n'
+        + '64-ბარიანი მრუდი ჯერ ეცემა, მაგრამ ზევით იხრება („გრძელი U-შემობრუნება“), 12 და 32 კი უკვე ზევით მიდიან.\n'
+        + 'FURIE_U64_V1 (2026-11-07, post-hoc): ამ მდგომარეობაში 60-დღიანი ჭარბი −0.30 / −0.20 / −0.27 (2004-12 / 2013-21 / 2022-26).\n'
+        + 'ტესტირებული ვეტო არ არის — forward-ით უნდა შემოწმდეს. ჩარტზე: ⚠ ბარის ზემოთ, მდგომარეობის პირველ დღეს.'
       if (!b?.fu_x4) return ''
       const d = { '↑': 'ზევით', '↓': 'ქვევით', '→': 'გვერდზე' }
       const zs = [['12', b.fu12_z], ['32', b.fu_z], ['64', b.fu64_z], ['128', b.fu2_z]]
@@ -1249,7 +1253,8 @@ const ROWS = [
         + `${s.includes('⇊') ? `${s.slice(-1)} მასშტაბზე ბარი 2σ-ზე მეტით ქვემოთაა ჩავარდნილი\n` : s.includes('⇈') ? `${s.slice(-1)} მასშტაბზე ბარი 2σ-ზე მეტით ზემოთაა გაჭიმული\n` : ''}`
         + 'აღწერაა, გაუზომავი. დააჭირე ბარს → chart-ზე ოთხივე მრუდი (ვარდისფერი 12, იისფერი 32, მწვანე 64, ცისფერი 128). CSV: FURIE_X4.'
     },
-    chipCls: (s) => s.length > 4 ? 'bg-amber-700 text-amber-50 font-bold'
+    chipCls: (s) => s === '⚠U64' ? 'bg-amber-950 text-amber-200'
+      : s.length > 4 ? 'bg-amber-700 text-amber-50 font-bold'
       : /^↑+$/.test(s) ? 'bg-emerald-900 text-emerald-100' : /^↓+$/.test(s) ? 'bg-rose-950 text-rose-200' : 'bg-slate-700 text-slate-200',
   },
   {
@@ -2316,6 +2321,13 @@ export default function SuperchartPanel({
   // 🔬 range (user 2026-11-06): Shift+click a second date (1D) → every bar from the selected one to it goes to the Analytics console
   const [selEnd, setSelEnd] = useState(null)
   const [cloud, setCloud] = useState({ clouds: null, marks: null })   // ☁️ analytics situation clouds (SituationCloudBar)
+  // ⚠ U64 + 12↑32↑ (FURIE_U64_V1 post-hoc, user 2026-11-07 "daamate"): amber ⚠ above the FIRST bar of each run of the state
+  const u64Marks = useMemo(() => {
+    if (isIntraday || !bars?.length) return null
+    const out = []
+    for (let i = 0; i < bars.length; i++) if (bars[i].fu_u64w && !bars[i - 1]?.fu_u64w) out.push({ time: bars[i].date, position: 'aboveBar', shape: 'circle', color: '#f59e0b', text: '⚠' })
+    return out.length ? out : null
+  }, [bars, isIntraday])
   const shiftRef = useRef(false)
   useEffect(() => {
     const d = e => { if (e.key === 'Shift') shiftRef.current = true }, u = e => { if (e.key === 'Shift') shiftRef.current = false }
@@ -3384,7 +3396,7 @@ export default function SuperchartPanel({
       <SituationCloudBar ticker={ticker} intraday={isIntraday} onChange={setCloud} />
       <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
         highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick} overlayLines={furieOverlay}
-        clouds={cloud.clouds} cloudMarks={cloud.marks} cloudMin={cloud.min || 0}
+        clouds={cloud.clouds} cloudMarks={cloud.marks} cloudMin={cloud.min || 0} noteMarks={u64Marks}
         tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} />
 
       {/* Matrix */}

@@ -171,6 +171,7 @@ export default function CodeCandleChart({
   overlayLines = null,   // [{points: [{time, value}], color, width, style, title}] — straight segments drawn by the parent (△ Triangles)
   clouds = null,         // ☁️ [{start, end, color, edge, label}] — analytics situation zones, shaded behind the candles (1D)
   cloudMarks = null,     // ☁️ [{time, color, text}] — the situation's code fires (inside / outside a zone)
+  noteMarks = null,      // [{time, position, shape, color, text}] — small parent-supplied notes (⚠ U64 late-entry warning)
   cloudMin = 0,          // ☁️ 0 = every cloud full height; K ≥ 1 = one thin lane per situation on top + full-height shade where ≥ K overlap
 }) {
   const containerRef = useRef(null)
@@ -1612,10 +1613,11 @@ export default function CodeCandleChart({
     }
     // ☁️ the situation's code fires: ▲ under the bar, coloured by inside / outside a cloud
     for (const m of (cloudMarks || [])) markers.push({ time: m.time, position: 'belowBar', shape: 'arrowUp', color: m.color, text: m.text })
+    for (const m of (noteMarks || [])) markers.push({ time: m.time, position: m.position || 'aboveBar', shape: m.shape || 'circle', color: m.color, text: m.text })
     // setMarkers needs chronological order, else lightweight-charts warns.
     markers.sort((a, b) => String(a.time).localeCompare(String(b.time)))
     try { series.setMarkers(markers) } catch {}
-  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, dataTick])
+  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, noteMarks, dataTick])
 
   // Journal trade price lines — horizontal entry (green) / exit (red) levels.
   useEffect(() => {

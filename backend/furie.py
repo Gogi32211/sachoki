@@ -149,6 +149,7 @@ def describe(close: np.ndarray, N: int = N) -> list[dict | None]:
         fit = cf[r] @ X.T
         out[idx[r]] = {
             "fu_sl": round(float(fit[-1] - fit[-2]), 2),          # slope of the fitted curve at the last bar, % per bar
+            "fu_k": round(float(fit[-1] - 2 * fit[-2] + fit[-3]), 3),   # end curvature (> 0 = bending up) — FURIE_PARABOLA / U64
             "fu": f, "fu_r2": int(round(100 * (1 - rss[r] / tss[r]))) if tss[r] > 0 else 0,
             "fu_rms": round(rms, 2), "fu_z": round(float(resid[-1] / rms), 1) if rms > 0 else 0.0,
             "fu_sk": int(round(100 * float(np.clip(skill[r], -9.99, 1)))), "fu_tr": ftr[best_tr[r]],
@@ -205,6 +206,12 @@ def attach_bars(result: list, ticker: str | None = None) -> None:
         ds = [per[n][i] for n in SCALES]
         if all(ds):
             b["fu_x4"] = _inter4(ds)
+            # ⚠ U64 + 12↑32↑ (2026-11-07, FURIE_U64_V1 post-hoc, forward-only): the 64-bar curve still falling but bending up while
+            # the 12- and 32-bar curves already rise — inside that U-turn A2 was −0.30 / −0.20 / −0.27 (MINE / VERIFY / HOLDOUT).
+            # A late-entry WARNING (description), not a tested veto.
+            d12, d32, d64 = per[N12][i], per[N][i], per[64][i]
+            if d64["fu_sl"] <= -0.05 and d64["fu_k"] > 0.01 and d12["fu_sl"] >= 0.05 and d32["fu_sl"] >= 0.05:
+                b["fu_u64w"] = 1
 
 
 def fit_segment(closes: list[float], ahead: int = H, N: int = N) -> dict:
