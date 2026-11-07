@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import AnalyticsCanvas from './AnalyticsCanvas'
 import MotionLab from './MotionLab'
+import StudiesPanel from './StudiesPanel'
 import { TabGuide, AnalyticsMap, TAB_HELP } from './AnalyticsGuide'
 import { T } from './analyticsGlossary'
 import { api } from '../api'
@@ -1419,7 +1420,7 @@ function Saved({ onGo }) {
   )
 }
 
-const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['saved', '📁 შენახული'],['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['why', '🔍 რატომ'], ['nodes', '🧩 ნოდები'], ['motion', '🌊 მოძრაობა']]
+const TABS = [['home', '🏠 მთავარი'], ['console', '🧪 კონსოლი'], ['saved', '📁 შენახული'],['weather', '🌦 სიგნალების ამინდი'], ['diff', '📅 თარიღების შედარება'], ['factors', '🧭 ფაქტორები'], ['tournament', '⚔️ ტურნირი'], ['discovery', '⛏ აღმოჩენები'], ['studies', '📊 კვლევები'], ['why', '🔍 რატომ'], ['nodes', '🧩 ნოდები'], ['motion', '🌊 მოძრაობა']]
 // 🎨 design system (analyticsDS.css): one type / space scale, calm surfaces, glaucoma-safe contrast. Text size A / A+ / A++,
 // 📐 centred column; "კლასიკური" turns the layer off (old look). Per-viewer, localStorage.
 const DS_KEY = 'analytics_ds'
@@ -1429,7 +1430,7 @@ function useDS() {
   const set = p => setA(o => { const n = { ...o, ...p }; try { localStorage.setItem(DS_KEY, JSON.stringify(n)) } catch (_) {} return n })
   return [a, set]
 }
-const MAIN_TABS = ['home', 'console', 'saved', 'weather', 'discovery']
+const MAIN_TABS = ['home', 'console', 'saved', 'weather', 'discovery', 'studies']
 function TabsBar({ tab, setTab, a, set }) {
   const [more, setMore] = useState(false); const ref = useRef(null)
   useEffect(() => { const h = e => { if (ref.current && !ref.current.contains(e.target)) setMore(false) }; document.addEventListener('mousedown', h); return () => document.removeEventListener('mousedown', h) }, [])
@@ -1462,7 +1463,8 @@ export default function AnalyticsConsole() {
       {tab === 'console' && <Console />}
       {tab === 'nodes' && <div className="px-4 pt-4"><NodesGuide /></div>}
       {tab === 'nodes' && <AnalyticsCanvas />}
-      {tab !== 'console' && tab !== 'nodes' && <div className="p-4 text-slate-200 w-full">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home onGo={setTab} /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : tab === 'saved' ? <Saved onGo={setTab} /> : <Factors />}</div>}
+      {tab === 'studies' && <StudiesPanel />}
+      {tab !== 'console' && tab !== 'nodes' && tab !== 'studies' && <div className="p-4 text-slate-200 w-full">{tab === 'weather' ? <Weather /> : tab === 'diff' ? <DateDiff /> : tab === 'tournament' ? <Tournament /> : tab === 'discovery' ? <Discovery /> : tab === 'home' ? <Home onGo={setTab} /> : tab === 'why' ? <Why /> : tab === 'motion' ? <Motion /> : tab === 'saved' ? <Saved onGo={setTab} /> : <Factors />}</div>}
       </div>
     </div>
   )
