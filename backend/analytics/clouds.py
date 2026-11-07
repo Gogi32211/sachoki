@@ -72,10 +72,7 @@ def today(words, terms=None, max_streak=60):
         return {"error": "words = [{id, lag}]"}
     D = len(st.days) - 1; tid = np.asarray(st.tid); first = np.asarray(C["first"])
     E = np.flatnonzero(np.asarray(st.day) == D).astype(np.int64)
-    sym_of = {}
-    for s, js in C["by"].items():
-        for j in js:
-            sym_of[j] = s
+    sym_of = dict(enumerate(C["cur"]))                     # current symbol per chain (OAC chain → HIMS)
 
     def held(R):
         W = np.ones(len(R), bool)

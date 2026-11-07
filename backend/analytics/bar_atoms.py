@@ -21,11 +21,26 @@ def _index():
     if _C.get("built") != st.built:
         tid = np.asarray(st.tid); first = np.flatnonzero(np.r_[True, tid[1:] != tid[:-1]])
         t = pq.read_table(paths.BARS, columns=["sym"], read_dictionary=["sym"]).column("sym").combine_chunks()
-        syms = np.asarray(t.dictionary.to_pylist(), dtype=object)[np.asarray(t.indices)[first]]
-        by = {}
-        for j, s in enumerate(syms):
-            by.setdefault(str(s).split("~")[0].upper(), []).append(j)
-        _C.update(built=st.built, first=first, ends=np.r_[first[1:], len(tid)], by=by)
+        dic = np.asarray(t.dictionary.to_pylist(), dtype=object); si = np.asarray(t.indices).astype(np.int64)
+        # every symbol a chain ever traded under (2026-11-07: renamed chains like OAC → HIMS were found only by their first
+        # symbol). A symbol maps to the chains whose CURRENT (last-row) symbol it is; old names only when no chain uses them now
+        # (a reused ticker never pulls in an unrelated older company).
+        ends = np.r_[first[1:], len(tid)]
+        cur = [str(dic[si[e - 1]]).split("~")[0].upper() for e in ends]
+        chain = np.repeat(np.arange(len(first)), np.diff(np.r_[first, len(tid)]))
+        pairs = np.unique(chain * (len(dic) + 1) + si)
+        by, old = {}, {}
+        for j, c in enumerate(cur):
+            by.setdefault(c, []).append(j)
+        for j, k in zip(pairs // (len(dic) + 1), pairs % (len(dic) + 1)):
+            nm = str(dic[k]).split("~")[0].upper()
+            if nm != cur[int(j)]:
+                lst = old.setdefault(nm, [])
+                if not lst or lst[-1] != int(j):
+                    lst.append(int(j))
+        for nm, js in old.items():
+            by.setdefault(nm, js)
+        _C.update(built=st.built, first=first, ends=ends, by=by, cur=cur)
     return st, _C
 
 
@@ -78,9 +93,8 @@ def bar_atoms(ticker, d):
 def sym_of_tid(t):
     """chain id → ticker (the part before '~')."""
     st, C = _index()
-    if "inv" not in C:
-        C["inv"] = {j: s for s, js in C["by"].items() for j in js}
-    return C["inv"].get(int(t), "?")
+    cur = C["cur"]
+    return cur[int(t)] if 0 <= int(t) < len(cur) else "?"
 
 
 def range_atoms(ticker, d0, d1, max_bars=60):
