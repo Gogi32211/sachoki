@@ -1162,6 +1162,28 @@ const ROWS = [
     },
   },
   {
+    // 🏆 RS age (2026-11-07, RS_AGE_V1 2/3 SUPPORTED, user "samive"): consecutive days the stock has been sector-RS intact
+    // (close / sector ETF > EWM200 of the ratio, anat_hl.py anat_rs_age). Fresh 1-20 d lagged held RS by −0.3..−0.6 pp; held
+    // ≥ 21 d +0.48 over fresh (same date × 60-d momentum, 15/18 yrs). Display only — gate change waits for RS_AGE_FWD_V1 (≥ 2028-02-07).
+    key: 'rsage',
+    label: '🏆 RS დღე',
+    getSigs: (b) => (b.anat_rs_age > 0 ? [`🏆${b.anat_rs_age}`] : []),
+    sigTitle: (s, b) => {
+      const n = b?.anat_rs_age ?? 0
+      return `🏆 ${n} დღეა ზედიზედ სექტორზე ძლიერია (vs ${b?.anat_rs_bench || 'სექტორი'}, EWM200).\n`
+        + (n <= 20
+          ? 'ახალი RS (1-20 დღე): RS_AGE_V1-ში იმავე დღის, იმავე მომენტუმის RS-იან აქციებზე უარესი იყო — 1-5 დღე −0.32 / −0.46 / −0.61, 6-20 დღე −0.16 / −0.23 / −0.27 (2004-12 / 2013-21 / 2022-26).'
+          : 'ნამდვილი RS (≥ 21 დღე): RS_AGE_V1 — ახალ RS-ზე +0.48 (2004-12 +0.38 · 2013-21 +0.58 · 2022-26 +0.58, 15/18 წელი). 250+ დღეზე ეფექტი ქრება.')
+        + '\nაღწერაა. 🏆RS ფილტრის შეცვლა — მხოლოდ forward წაკითხვის (RS_AGE_FWD_V1, ≥ 2028-02-07) და შენი ✅-ის შემდეგ.'
+    },
+    chipCls: (s, b) => {
+      const n = b?.anat_rs_age ?? 0
+      if (n <= 20) return 'bg-amber-950 text-amber-200'
+      if (n === 21) return 'bg-emerald-800 text-emerald-50 font-bold'
+      return n > 250 ? 'bg-md-surface-high text-md-on-surface-var' : 'bg-emerald-950 text-emerald-200'
+    },
+  },
+  {
     // 🔺P(HL) (2026-11-04, user "superchartze da tableshic aucileblad"): on a real-time CANDIDATE higher low (low ≤ the last 3
     // lows and above the last CONFIRMED pivot low) — the 20-year chance this bar becomes a confirmed HL pivot, from its 3-bar
     // TZ+L sequence (backend/phl.py). Structure context only: EDGE_PROBABLE_HL_V1 = 0/3 NULL.

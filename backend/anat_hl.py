@@ -100,6 +100,11 @@ def compute(ticker: str) -> dict:
         ratio = cl / b
     ema = pd.Series(ratio).ewm(span=200, adjust=False, min_periods=120).mean().to_numpy()
     sec = (ratio > ema) & ~np.isnan(ema) & ~np.isnan(ratio)
+    # 🏆 age (2026-11-07, RS_AGE_V1 2/3 SUPPORTED, user "samive"): consecutive bars sector-RS intact up to t, over the full
+    # history. 1-20 = fresh RS (−0.3..−0.6 vs held RS, same date × momentum), ≥ 21 = held (+0.48 over fresh). Forward read
+    # RS_AGE_FWD_V1 ≥ 2028-02-07 before any gate change. Display only.
+    idx = np.arange(len(sec)); st_ = sec & ~np.r_[False, sec[:-1]]
+    age = np.where(sec, idx - np.maximum.accumulate(np.where(st_, idx, 0)) + 1, 0)
     low = B["low"].to_numpy(float); D = B.d.to_numpy()
     bottom = np.isin(v, ["rev", "shake"]) & rs & sec
     out = {}
@@ -117,7 +122,7 @@ def compute(ticker: str) -> dict:
                     else:
                         ll, lref, lpct = True, D[j], round(100 * (low[i] / low[j] - 1), 2)
         out[D[i]] = {"anat_v": v[i] or None, "anat_s": (None if s[i] != s[i] else int(s[i])), "anat_rs": bool(rs[i]),
-                     "anat_rs_sec": bool(sec[i]), "anat_rs_bench": col, "anat_hl": hl, "anat_hl_ref": ref or None, "anat_hl_pct": pct,
+                     "anat_rs_sec": bool(sec[i]), "anat_rs_age": int(age[i]), "anat_rs_bench": col, "anat_hl": hl, "anat_hl_ref": ref or None, "anat_hl_pct": pct,
                      "anat_ll": ll, "anat_ll_ref": lref or None, "anat_ll_pct": lpct}
     return out
 
