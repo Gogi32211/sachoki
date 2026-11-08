@@ -3240,6 +3240,22 @@
   }
  },
  {
+  "dir": "wide_box_vol_v1",
+  "name": "WIDE_BOX_VOL_V1",
+  "sealed": "2026-11-08",
+  "seal": "09ef4a34b4b5fce0",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1.verdict_v2.": "NULL",
+   "H1.": "NULL (first-test STOP)",
+   "H2.verdict_v2.": "NULL",
+   "H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "within_setup_v1",
   "name": "within_setup_v1",
   "sealed": "",
