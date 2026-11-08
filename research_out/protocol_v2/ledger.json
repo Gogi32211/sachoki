@@ -1001,6 +1001,17 @@
   }
  },
  {
+  "dir": "fwd_v3_pack_v1",
+  "name": "FWD_V3_PACK_V1",
+  "sealed": "2026-11-08",
+  "seal": "be3f5bbd8a776bc8",
+  "k": 6,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "gate_stack_v1",
   "name": "GATE_STACK_V1",
   "sealed": "2026-11-05",
