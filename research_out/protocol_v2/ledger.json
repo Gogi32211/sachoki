@@ -115,6 +115,20 @@
   }
  },
  {
+  "dir": "box_lower_v1",
+  "name": "BOX_LOWER_V1",
+  "sealed": "2026-11-08",
+  "seal": "8d2c393165a6ff95",
+  "k": 3,
+  "n_verdicts": 2,
+  "pass": 1,
+  "weak": 1,
+  "verdicts": {
+   "H1.verdict_v2.": "SUPPORTED",
+   "H3.verdict_v2.": "WEAK"
+  }
+ },
+ {
   "dir": "brain_drift_v1",
   "name": "brain_drift_v1",
   "sealed": "",
