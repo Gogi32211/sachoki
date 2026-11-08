@@ -1,4 +1,5 @@
-"""sector_map_text.py — second pass for tickers Massive gives NO SIC code (foreign issuers filing 40-F / 20-F, ADRs, funds, notes,
+"""⚠️ NOT USED for the maps since 2026-11-08: keyword guesses agreed with the official SEC SIC only 523/951 (55 %) → sector_map_edgar.py. Kept only for the SPAC / Funds & Notes type labels.
+sector_map_text.py — second pass for tickers Massive gives NO SIC code (foreign issuers filing 40-F / 20-F, ADRs, funds, notes,
 preferreds, SPACs; 2026-11-08). Re-fetches Massive reference name + description for them and classifies by keywords:
   ETF / fund / BDC / notes / preferred / units → 'Funds & Notes'   ·   Blank Checks → 'SPAC'
   else the first matching sector rule below (name first, then the first 600 characters of the description).
