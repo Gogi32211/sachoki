@@ -122,6 +122,12 @@ class Book2(HBook):
         self.short_htb = htb
         return self
 
+    def market_excess(self):
+        """Protocol v3: M2 = R2 (Book exit, raw %) minus the same-day mean R2 of all eligible bars (no band / ATR matching)."""
+        if getattr(self, "M2", None) is None:
+            self.M2 = day_demean(self.R2, self.D, self.ok & np.isfinite(self.R2))
+        return self.M2
+
     def in_window(self, ix, lo, hi):
         """purged assignment: event date >= lo and its full 60-bar horizon ends <= hi."""
         ix = np.asarray(ix, np.int64); return (self.D[ix] >= lo) & (self.horizon_end[ix] <= hi)
@@ -160,6 +166,55 @@ def verdict_v2(x, d, tk, alpha, mine_sign=None, side=+1):
           and (mine_sign is None or np.sign(mine_sign) == side))
     rec["verdict"] = "SUPPORTED" if ok else ("WEAK" if (side * mean >= 0.3 and side * db > 0) else "NULL")
     return rec
+
+
+# ── Protocol v3 (2026-11-08, user: "A2 ise Secvale rom zrda davinaxot · zRvari 0.19 · epoqebi ar mokla, vicodet sad muSaobda") ──
+# RAW return is shown first; the DECISION uses the return minus the SAME-DAY average of all eligible bars (market-excess M — no
+# price-band / ATR matching, so a signal that picks volatile stocks keeps that); A2 (matched cell) stays as a descriptive column.
+# Bar +0.19 pp; eras are REPORTED (where it worked), never required; one-year dominance is a flag, not a kill.
+ERAS = (("2004-07", "2004-01-01", "2007-12-31"), ("2008-12", "2008-01-01", "2012-12-31"), ("2013-17", "2013-01-01", "2017-12-31"),
+        ("2018-21", "2018-01-01", "2021-12-31"), ("2022-26", "2022-01-01", "2099-12-31"))
+BAR_V3 = 0.19
+
+
+def day_demean(x, d, base_mask):
+    """x minus the same-day mean of x over base_mask rows (market-excess). x, d (dates / day ints), base_mask: row-aligned arrays."""
+    x = np.asarray(x, float); d = np.asarray(d); m = np.asarray(base_mask, bool) & np.isfinite(x)
+    cm = pd.Series(x[m]).groupby(d[m]).mean()
+    return x - pd.Series(d).map(cm).to_numpy(float)
+
+
+def verdict_v3(raw, mkt, d, tk, alpha, side=+1, bar=BAR_V3, a2=None):
+    """Protocol v3 verdict for one arm. raw = plain % return of each event, mkt = raw minus the same-day market average (decides),
+    a2 = matched-cell excess (descriptive, optional); d = event dates (YYYY-MM-DD), tk = tickers."""
+    raw = np.asarray(raw, float); mkt = np.asarray(mkt, float); d = np.asarray(d).astype(str); tk = np.asarray(tk)
+    k = np.isfinite(mkt) & np.isfinite(raw); raw, mkt, d, tk = raw[k], mkt[k], d[k], tk[k]
+    a2 = None if a2 is None else np.asarray(a2, float)[k]
+    if len(mkt) < 20:
+        return {"n": int(len(mkt)), "verdict": "NULL", "note": "fewer than 20 events"}
+    mean = float(mkt.mean()); bb = block_bound(mkt, d, alpha, side); db = day_bound(mkt, d, alpha, side)
+    y = d.astype("U4"); yy = pd.Series(mkt).groupby(y).mean(); ys = pd.Series(mkt).groupby(y).sum()
+    share = float((side * ys).clip(lower=0).max() / max((side * ys).clip(lower=0).sum(), 1e-9))
+    eras = []
+    for name, lo, hi in ERAS:
+        m = (d >= lo) & (d <= hi)
+        if m.sum() < 20 or len(np.unique(d[m])) < 10:
+            eras.append({"era": name, "n": int(m.sum())}); continue
+        e_db = day_bound(mkt[m], d[m], 0.05, side); e = float(mkt[m].mean())
+        eras.append({"era": name, "n": int(m.sum()), "days": int(len(np.unique(d[m]))), "mkt": round(e, 3), "raw": round(float(raw[m].mean()), 3),
+                     "raw_median": round(float(np.median(raw[m])), 3), "up": round(float((raw[m] > 0).mean() * 100), 1),
+                     "state": "works" if side * e > 0 and side * e_db > 0 else ("against" if side * e < 0 and side * day_bound(mkt[m], d[m], 0.05, -side) < 0 else "flat")})
+    n_days, n_tk = len(np.unique(d)), len(np.unique(tk))
+    ok = side * mean >= bar and side * bb > 0 and n_days >= 200 and n_tk >= 100
+    v = "SUPPORTED" if ok else ("WEAK" if side * mean >= bar / 2 and side * db > 0 else "NULL")
+    works = [e["era"] for e in eras if e.get("state") == "works"]; against = [e["era"] for e in eras if e.get("state") == "against"]
+    return {"n": int(len(mkt)), "days": n_days, "tickers": n_tk,
+            "raw_mean": round(float(raw.mean()), 3), "raw_median": round(float(np.median(raw)), 3), "up": round(float((raw > 0).mean() * 100), 1),
+            "mkt_mean": round(mean, 3), "mkt_median": round(float(np.median(mkt)), 3), "a2_mean": None if a2 is None else round(float(np.nanmean(a2)), 3),
+            "block_bound": round(bb, 3), "day_bound": round(db, 3), "years_sign": f"{int((side * yy > 0).sum())}/{len(yy)}",
+            "max_year_share": round(share, 3), "eras": eras, "works_in": works, "against_in": against,
+            "flags": [f for f, c in (("one year > 25 % of the edge", share > 0.25), ("works only in some eras", bool(works) and bool(against or len(works) < len([e for e in eras if 'mkt' in e])))) if c],
+            "verdict": v + (f" (eras: {', '.join(works)})" if v != "NULL" and works and len(works) < len([e for e in eras if 'mkt' in e]) else "")}
 
 
 STITCHED = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet"

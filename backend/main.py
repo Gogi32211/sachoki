@@ -4868,6 +4868,29 @@ def api_analytics_word_search_start(body: dict = Body(...)):
     return {"job": jobs.start("word-search", {"words": ws, "mode": mode}, lambda log, stop: search(ws, terms, mode, log=log, stop=stop))}
 
 
+@app.get("/api/analytics/quick-check/columns")
+def api_analytics_quick_check_columns():
+    """⚡ columns the quick check's condition may use (future-looking outcome columns removed)."""
+    from analytics.quick_check import columns
+    return {"columns": columns()}
+
+
+@app.post("/api/analytics/quick-check/start")
+def api_analytics_quick_check_start(body: dict = Body(...)):
+    """⚡ quick signal check (analytics/quick_check.py): WHERE condition on the 1D bars → raw next-open → close+h returns, vs same-day
+    bars and random same-size picks, by year — background job (single-flight with the heavy scans)."""
+    from analytics import jobs
+    from analytics.quick_check import run
+    where = str(body.get("where") or "")
+    try:
+        H = [int(x) for x in str(body.get("h") or "5,10,20").replace(" ", "").split(",") if x]
+    except Exception:
+        return {"error": "ჰორიზონტი: რიცხვები მძიმით, მაგ. 5,10,20"}
+    lo, hi, liq = str(body.get("from") or "2018-01-01"), str(body.get("to") or "2099-12-31"), bool(body.get("liquid"))
+    return {"job": jobs.start("quick-check", {"where": where[:120], "h": H, "liquid": liq},
+                              lambda log, stop: run(where, H, lo, hi, liq, 20, log=log, stop=stop), heavy=False)}   # ~2-7 s, ~1 GB: never queue behind the universe scans
+
+
 @app.post("/api/analytics/sit-mine/start")
 def api_analytics_sit_mine_start(body: dict = Body(...)):
     """⛏⭐ situation miner (analytics/sit_miner.py): the picked saved situations combined (same bar, A → B within W bars by lag band,

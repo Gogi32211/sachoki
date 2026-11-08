@@ -27,3 +27,15 @@ median year, worst year and worst 3-year block. Book.adj stays the canonical sca
   - ATR, RSI and avg-vol are recomputed with build.py's formulas (parity 0.0 on unstitched series).
   - Columns: `ticker` = chain id, `series` = original series id, `sym` = the raw symbol of the day. Join external data with `Book21.rows_of("sym", syms, dates)`.
   - Effect: +688 eligible bars; edge core 2004-12 +0.466 → +0.470, 2013-21 +0.470 → +0.472. META on 2022-06-09 continues FB's RSI (42.4) instead of restarting.
+
+## v3 — what the user sees and how strict the bar is (2026-11-08, user decision)
+The user's decision: "change A2 so the rise is visible and not 0 · lower the bar to 0.19 · do not kill signals by era, show where they worked".
+
+| # | v2 / v2.1 | v3 (from 2026-11-08, every NEW study) |
+|---|---|---|
+| 7 | the decision used A2 = return minus the date × price-band × ATR-quintile cell mean. A signal that picks volatile names or strong days was zeroed by design | **RAW %** (plain return) is shown first. The **decision** uses **M = raw minus the same-day average of ALL eligible bars** (`Book2.market_excess()`, lake: `day_demean(R_h, day, elig)`): beat the market that day, no band / ATR matching. A2 is kept as a descriptive column ("does it survive volatility matching") |
+| 8 | SUPPORTED needs mean ≥ +0.5 pp (WEAK +0.3) | **SUPPORTED: mean M ≥ +0.19 pp** AND block bound > 0 at α AND ≥ 200 days AND ≥ 100 tickers. **WEAK:** ≥ +0.095 and day-cluster bound > 0 |
+| 9 | MINE and VERIFY must both carry the sign; ≥ 12/18 years; max year share ≤ 0.25 | **Eras are reported, not required:** 2004-07 / 2008-12 / 2013-17 / 2018-21 / 2022-26, each tagged works / flat / against. The verdict names the eras where it works, e.g. "SUPPORTED (eras: 2013-17, 2018-21, 2022-26)". Year counts and one-year dominance are **flags**, not kills |
+| 10 | Book60 for everything | the **horizon is chosen in the spec** (h5 / h10 / h20 / Book60) to match the signal; raw, M and A2 are reported for it |
+
+`verdict_v3(raw, mkt, d, tk, alpha, side, a2=…)` in book2.py implements this. Sealed v2 studies keep their v2 verdicts; they can be RE-READ descriptively under v3, but never re-sealed with their own data.
