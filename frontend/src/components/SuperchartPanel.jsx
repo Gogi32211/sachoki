@@ -676,7 +676,7 @@ const ROWS = [
     sigTitle: (s, b) => `⭐ ${b?.fav_t?.[s] || s}${(b?.fav?.length || 0) > 1 ? `\nამ ბარზე ერთად: ${b.fav.join(' + ')}` : ''}\n`
       + 'შენახული სიტუაცია / კომბინაცია (ანალიტიკა → 📁 შენახული → 📊). აღწერაა, არა ყიდვის სიგნალი.',
     chipCls: (s, b) => (b?.fav?.length || 0) > 1 ? 'bg-amber-700 text-amber-50 font-bold'
-      : s.startsWith('C') ? 'bg-violet-950 text-violet-300' : 'bg-slate-800 text-yellow-200/80',
+      : (s.startsWith('C') || s.includes('-')) ? 'bg-violet-950 text-violet-300' : 'bg-slate-800 text-yellow-200/80',   // S33-1 = combination (since 60c2e58)
   },
   {
     // 🏛 TR (2026-11-08, user "rame universaluri gvinda wyckofffivit" → "ki, a gaakete"): symmetric Wyckoff trading range

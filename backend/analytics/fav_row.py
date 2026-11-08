@@ -55,7 +55,7 @@ def marks(ticker):
             k = (st.built, json.dumps(f["terms"], sort_keys=True))
             if k not in _RC:
                 from .engine import rows_for
-                if len(_RC) > 64:
+                if len(_RC) > 1024:                                 # one entry per saved combination (70+ on 11-08 — 64 thrashed: 6.6 s per chart)
                     _RC.clear()
                 _RC[k] = np.asarray(rows_for(st, f["terms"]), np.int64)
             R = _RC[k]

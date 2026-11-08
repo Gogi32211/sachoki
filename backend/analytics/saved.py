@@ -98,6 +98,7 @@ def add_favourite(item):
         n = max([int(f["id"][1:]) for f in F if f["id"].startswith(pre)] or [0]) + 1
         fav = {**item, "id": f"{pre}{n}", "key": k, "created": time.strftime("%Y-%m-%d %H:%M")}
         fav.setdefault("name", fav["id"])
+        fav.setdefault("row", True)                                     # new saves show on the Superchart ⭐ row at once (user 2026-11-08: S33 missing); 📊 turns it off
         F.append(fav); _link(F); _write(FAV, F)
         return {"fav": fav}
 
