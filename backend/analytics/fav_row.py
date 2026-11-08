@@ -9,7 +9,7 @@ Per bar: b["fav"] = ["S3", "C2", …]; b["fav_t"] = {id: label} on those bars on
 today's bar appears after tonight's build)."""
 import json
 import numpy as np
-from .saved import favourites
+from .saved import favourites, code
 from .words import mask, BYID
 
 _RC = {}          # (lake built, terms json) → combination fire rows over the whole lake
@@ -20,7 +20,10 @@ def _label(f):
         s = " ∧ ".join(f"{BYID[w['id']][3]} {BYID[w['id']][1]}" + (f" @~{w['lag']}დ" if w.get("lag") else "") for w in f.get("words") or [] if w["id"] in BYID)
     else:
         s = " ∧ ".join((f.get("labels") or [t.get("atom", "?") for t in f.get("terms") or []]))
-    return f"{f['id']}{' „' + f['name'] + '“' if f.get('name') and f['name'] != f['id'] else ''} — {s}"
+    c = code(f); nm = f.get("name") or ""
+    nm = f" „{nm}“" if nm and nm not in (f["id"], c) else ""
+    old = f" (ძველი {f['id']})" if c != f["id"] else ""
+    return f"{c}{nm}{old} — {s}"
 
 
 def marks(ticker):
@@ -36,7 +39,7 @@ def marks(ticker):
     sok, _ = _structure_ok(st)
     out, lab = {}, {}
     for f in favs:
-        lab[f["id"]] = _label(f)
+        lab[code(f)] = _label(f)
         if f["kind"] == "situation":
             ws = [w for w in f.get("words") or [] if w["id"] in BYID]
             if not sok or not ws:
@@ -47,7 +50,7 @@ def marks(ticker):
                     L = int(w.get("lag") or 0); r_ = rows - L; ok_ = r_ >= a
                     m_ = np.zeros(len(rows), bool); m_[ok_] = mask(w["id"], r_[ok_]); W &= m_
                 for i in np.flatnonzero(W):
-                    out.setdefault(st.days[int(st.day[a + i])], []).append(f["id"])
+                    out.setdefault(st.days[int(st.day[a + i])], []).append(code(f))
         elif f.get("terms"):
             k = (st.built, json.dumps(f["terms"], sort_keys=True))
             if k not in _RC:
@@ -59,7 +62,7 @@ def marks(ticker):
             for j in chains:
                 a, b = int(C["first"][j]), int(C["ends"][j])
                 for r in R[(R >= a) & (R < b)].tolist():
-                    out.setdefault(st.days[int(st.day[r])], []).append(f["id"])
+                    out.setdefault(st.days[int(st.day[r])], []).append(code(f))
     return out, lab
 
 
@@ -67,9 +70,11 @@ def attach_bars(result, ticker):
     out, lab = marks(ticker)
     if not out:
         return
-    order = {f["id"]: i for i, f in enumerate(favourites())}
+    def order(c):                                                     # S3, S3-1, S3-2, S12, S12-1 … then C…
+        p, _, k = c.partition("-")
+        return (p[0] != "S", int(p[1:]) if p[1:].isdigit() else 0, int(k) if k.isdigit() else 0)
     for b in result:
         ids = out.get(str(b.get("date"))[:10])
         if ids:
-            ids = sorted(set(ids), key=lambda x: order.get(x, 999))
+            ids = sorted(set(ids), key=order)
             b["fav"] = ids; b["fav_t"] = {i: lab.get(i, i) for i in ids}

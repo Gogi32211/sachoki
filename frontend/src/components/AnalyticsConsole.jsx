@@ -524,9 +524,9 @@ function Star({ fav, make, title, disabled }) {
     try { if (fav) await api.analyticsFavUpdate(fav.id, { delete: true }); else await api.analyticsFavAdd(make()); await loadSaved() } catch (_) {}
     setBusy(false)
   }
-  return <button disabled={disabled || busy} onClick={click} aria-label={fav ? `${fav.id} — ფავორიტიდან ამოღება` : 'ფავორიტებში შენახვა'} title={fav ? `⭐ ${fav.id} შენახულია — დააჭირე ფავორიტებიდან ამოსაღებად` : title}
+  return <button disabled={disabled || busy} onClick={click} aria-label={fav ? `${fav.code || fav.id} — ფავორიტიდან ამოღება` : 'ფავორიტებში შენახვა'} title={fav ? `⭐ ${fav.code || fav.id} შენახულია — დააჭირე ფავორიტებიდან ამოსაღებად` : title}
     className={`text-[12px] px-1 disabled:opacity-40 ${fav ? 'text-yellow-300' : 'text-slate-600 hover:text-yellow-300'}`}>
-    {fav ? '★' : '☆'}{fav ? <span className="text-[10px] ml-0.5">{fav.id}</span> : null}</button>
+    {fav ? '★' : '☆'}{fav ? <span className="text-[10px] ml-0.5">{fav.code || fav.id}</span> : null}</button>
 }
 
 function SaveAnalysis({ m, savedAs }) {
@@ -1626,7 +1626,7 @@ function TodayPanel({ f, onClose }) {
   const rows = r?.rows ? r.rows.filter(G.find(g => g[0] === grp)[2]) : []
   return <div className="ads-card p-3 mt-2">
     <div className="flex flex-wrap items-center gap-3">
-      <b>🌊 დღეს ამ სიტუაციაში · {f.id}</b>
+      <b>🌊 დღეს ამ სიტუაციაში · {f.code || f.id}</b>
       <span className="text-slate-400">{words.map(w => w.ka + (w.lag ? ` ~${w.lag}დ` : '')).join(' + ')}</span>
       {r?.day && <span className="text-slate-500">ბოლო დღე {r.day} · {r.n_universe?.toLocaleString()} ტიკერიდან</span>}
       <button onClick={onClose} aria-label="დახურვა" className="ml-auto text-slate-400 hover:text-slate-200">✕</button>
@@ -1657,7 +1657,7 @@ function Saved({ onGo }) {
   const s = useSaved(); const atomLabel = useAtomLabels(); const [open, setOpen] = useState(null); const [sitReq, setSitReq] = useState(null); const [today, setToday] = useState(null)
   useEffect(() => { loadSaved().catch(() => {}) }, [])
   const toConsole = terms => { sessionStorage.setItem('analytics_terms', JSON.stringify(terms)); onGo('console') }
-  const favDel = f => window.confirm(`${f.id} „${f.name}“ ამოვიღოთ ფავორიტებიდან?`) && api.analyticsFavUpdate(f.id, { delete: true }).then(loadSaved)
+  const favDel = f => window.confirm(`${f.code || f.id} „${f.name}“ ამოვიღოთ ფავორიტებიდან?`) && api.analyticsFavUpdate(f.id, { delete: true }).then(loadSaved)
   const favRen = f => { const n = window.prompt('სახელი', f.name); if (n) api.analyticsFavUpdate(f.id, { name: n }).then(loadSaved) }
   const favRow = f => api.analyticsFavUpdate(f.id, { row: !f.row }).then(loadSaved)
   const anOpen = async a => { if (open?.id === a.id) return setOpen(null); const v = await api.analyticsAnalysis(a.id); if (!v.error) setOpen({ id: a.id, meta: a, result: v.result }) }
@@ -1668,35 +1668,13 @@ function Saved({ onGo }) {
   const srcTxt = x => x ? `${x.ticker} ${x.d0 ? x.d0 + ' → ' : ''}${x.d}` : ''
   const btn = 'text-[11px] px-1.5 py-0.5 rounded border whitespace-nowrap'
   const sits = (s?.favourites || []).filter(f => f.kind === 'situation'), combos = (s?.favourites || []).filter(f => f.kind === 'combo'), ans = s?.analyses || []
-  const head = (t, n, h) => <div className="flex items-baseline gap-2 mt-4 mb-1"><h3 className="text-[14px] font-semibold text-slate-100">{t} <span className="text-slate-500 font-normal">({n})</span></h3><span className="text-[11px] text-slate-500">{h}</span></div>
-  return (
-    <div className="text-[12px]">
-      <p className="text-slate-400 max-w-4xl">აქ ინახება ის, რაც ⛏ მაინერის შედეგში ☆-ით ან 💾-ით შეინახე. მხოლოდ ანალიტიკისთვისაა (Brain ამას არ კითხულობს). ფავორიტი ჯერ კიდევ აღწერაა, არა ვერდიქტი. 📊 = Superchart-ის „⭐ ჩემი“ რიგში ჩანდეს (რამდენიც გინდა; ერთ ბარზე ორი ან მეტი = ნათელი ჩიპი).</p>
-      {!s && <div className="text-slate-400 mt-2">იტვირთება…</div>}
-      {sitReq && <SituationCard req={sitReq} onClose={() => setSitReq(null)} />}
-      {today && <TodayPanel f={today} onClose={() => setToday(null)} />}
-
-      {head('⭐ სიტუაციები', sits.length, 'დაკვირვებადი სტრუქტურა (სიტყვები ლაგებით) + კოდი, საიდანაც შეინახე')}
-      {!sits.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგში „სიტყვების“ სვეტში ☆.</div> :
-        <div className="rounded border border-slate-800">{sits.map(f => <div key={f.id} className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-t border-slate-800 first:border-t-0">
-          <span className="font-mono text-yellow-300">★ {f.id}</span>{f.name !== f.id && <b className="text-slate-200">{f.name}</b>}
-          <span>{wordChips(f.words)}</span>
-          {f.from?.terms && <span className="text-slate-500">კოდი: {chips(f.from.terms, f.from.labels, f.from.where, f.from.src)}</span>}
-          <span className="text-slate-500">{srcTxt(f.from?.src)} · {f.mode === '2021' ? '2021+' : '20 წ.'} · {f.created}</span>
-          <span className="ml-auto flex gap-1">
-            <button onClick={() => setToday(today?.id === f.id ? null : f)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`} title="რომელ ტიკერებს აქვს ეს სიტუაცია დღეს">🌊 დღეს</button>
-            <button onClick={() => setSitReq({ words: f.words, terms: f.from?.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="ისტორია: სიტუაცია მარტო · კოდი მარტო · კოდი შიგნით / გარეთ">🔎 ისტორია</button>
-            <button onClick={() => favRow(f)} className={`${btn} ${f.row ? 'border-amber-600 text-amber-200 bg-amber-900/30' : 'border-slate-700 text-slate-400 hover:bg-slate-800'}`} title="Superchart-ის „⭐ ჩემი“ რიგში ჩანდეს — ყველა მონიშნული ერთ რიგშია, ერთ ბარზე დამთხვევა = ნათელი ჩიპი">📊{f.row ? ' ✓' : ''}</button>
-            <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
-            <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
-        </div>)}</div>}
-
-      {sits.length > 1 && <SitMiner sits={sits} />}
-
-      {head('⭐ კომბინაციები', combos.length, 'სიგნალების კოდი + მისი სიტყვები და შემოწმების რიცხვები შენახვის მომენტში')}
-      {!combos.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგში „კომბინაციის“ სვეტში ☆.</div> :
-        <div className="rounded border border-slate-800">{combos.map(f => <div key={f.id} className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-t border-slate-800 first:border-t-0">
-          <span className="font-mono text-yellow-300">★ {f.id}</span>{f.name !== f.id && <b className="text-slate-200">{f.name}</b>}
+  // S12 → S12-1, S12-2 … (user 2026-11-08: "S3 da misi Sesabamisi signali iyos S3-1, S3-2") — backend analytics/saved._link
+  const codeKey = c => { const [p, k] = String(c || '').split('-'); return [p?.[0] === 'S' ? 0 : 1, parseInt(p?.slice(1)) || 0, parseInt(k) || 0] }
+  const byCode = (x, y) => { const a = codeKey(x.code || x.id), b = codeKey(y.code || y.id); return a[0] - b[0] || a[1] - b[1] || a[2] - b[2] }
+  const kids = id => combos.filter(c => c.parent === id).sort(byCode)
+  const orphans = combos.filter(c => !c.parent || !sits.some(x => x.id === c.parent)).sort(byCode)
+  const comboRow = (f, nested) => <div key={f.id} className={`flex flex-wrap items-center gap-2 px-2 py-1.5 border-t border-slate-800 first:border-t-0 ${nested ? 'pl-8 bg-slate-900/40' : ''}`}>
+          <span className="font-mono text-yellow-300" title={f.code ? `ძველი სახელი ${f.id} · ეკუთვნის სიტუაციას ${f.parent}` : 'ამ კომბინაციას შენახული სიტუაცია არ შეესაბამება'}>{nested ? '↳ ' : '★ '}{f.code || f.id}</span>{![f.id, f.code].includes(f.name) && <b className="text-slate-200">{f.name}</b>}
           <span>{chips(f.terms, f.labels, f.where, f.src, f.aliases)}</span>
           {f.words?.length ? <span>{wordChips(f.words.slice(0, 4))}</span> : null}
           <span className="font-mono text-[11px]" title="შემოწმება: 5 · 10 · 20 დღე · Book60 (შენახვის მომენტში)">{['h5', 'h10', 'h20', 'book60'].map(k => { const c = f.horizons?.[k]?.check; return <span key={k} className={`mr-1.5 ${k === f.horizon ? 'underline' : ''} ${tone(c?.day_mean)}`}>{c ? fmt(c.day_mean, 1) : '—'}</span> })}</span>
@@ -1708,7 +1686,36 @@ function Saved({ onGo }) {
             <button onClick={() => favRow(f)} className={`${btn} ${f.row ? 'border-amber-600 text-amber-200 bg-amber-900/30' : 'border-slate-700 text-slate-400 hover:bg-slate-800'}`} title="Superchart-ის „⭐ ჩემი“ რიგში ჩანდეს — ყველა მონიშნული ერთ რიგშია, ერთ ბარზე დამთხვევა = ნათელი ჩიპი">📊{f.row ? ' ✓' : ''}</button>
             <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
             <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
-        </div>)}</div>}
+        </div>
+  const head = (t, n, h) => <div className="flex items-baseline gap-2 mt-4 mb-1"><h3 className="text-[14px] font-semibold text-slate-100">{t} <span className="text-slate-500 font-normal">({n})</span></h3><span className="text-[11px] text-slate-500">{h}</span></div>
+  return (
+    <div className="text-[12px]">
+      <p className="text-slate-400 max-w-4xl">აქ ინახება ის, რაც ⛏ მაინერის შედეგში ☆-ით ან 💾-ით შეინახე. მხოლოდ ანალიტიკისთვისაა (Brain ამას არ კითხულობს). ფავორიტი ჯერ კიდევ აღწერაა, არა ვერდიქტი. 📊 = Superchart-ის „⭐ ჩემი“ რიგში ჩანდეს (რამდენიც გინდა; ერთ ბარზე ორი ან მეტი = ნათელი ჩიპი).</p>
+      {!s && <div className="text-slate-400 mt-2">იტვირთება…</div>}
+      {sitReq && <SituationCard req={sitReq} onClose={() => setSitReq(null)} />}
+      {today && <TodayPanel f={today} onClose={() => setToday(null)} />}
+
+      {head('⭐ სიტუაციები', sits.length, 'დაკვირვებადი სტრუქტურა (სიტყვები ლაგებით) + კოდი, საიდანაც შეინახე')}
+      {!sits.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგში „სიტყვების“ სვეტში ☆.</div> :
+        <div className="rounded border border-slate-800">{sits.map(f => <Fragment key={f.id}><div className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-t border-slate-800 first:border-t-0">
+          <span className="font-mono text-yellow-300">★ {f.id}</span>{f.name !== f.id && <b className="text-slate-200">{f.name}</b>}
+          {kids(f.id).length ? <span className="text-[11px] text-slate-500">{kids(f.id).length} სიგნალი ↓</span> : null}
+          <span>{wordChips(f.words)}</span>
+          {f.from?.terms && <span className="text-slate-500">კოდი: {chips(f.from.terms, f.from.labels, f.from.where, f.from.src)}</span>}
+          <span className="text-slate-500">{srcTxt(f.from?.src)} · {f.mode === '2021' ? '2021+' : '20 წ.'} · {f.created}</span>
+          <span className="ml-auto flex gap-1">
+            <button onClick={() => setToday(today?.id === f.id ? null : f)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`} title="რომელ ტიკერებს აქვს ეს სიტუაცია დღეს">🌊 დღეს</button>
+            <button onClick={() => setSitReq({ words: f.words, terms: f.from?.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="ისტორია: სიტუაცია მარტო · კოდი მარტო · კოდი შიგნით / გარეთ">🔎 ისტორია</button>
+            <button onClick={() => favRow(f)} className={`${btn} ${f.row ? 'border-amber-600 text-amber-200 bg-amber-900/30' : 'border-slate-700 text-slate-400 hover:bg-slate-800'}`} title="Superchart-ის „⭐ ჩემი“ რიგში ჩანდეს — ყველა მონიშნული ერთ რიგშია, ერთ ბარზე დამთხვევა = ნათელი ჩიპი">📊{f.row ? ' ✓' : ''}</button>
+            <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
+            <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
+        </div>{kids(f.id).map(c => comboRow(c, true))}</Fragment>)}</div>}
+
+      {sits.length > 1 && <SitMiner sits={sits} />}
+
+      {head('⭐ კომბინაციები სიტუაციის გარეშე', orphans.length, `სიტუაციასთან მიბმული ${combos.length - orphans.length} კომბინაცია ზემოთაა, თავისი სიტუაციის ქვეშ (S12 → S12-1, S12-2)`)}
+      {!orphans.length ? <div className="text-slate-500">{combos.length ? 'ყველა კომბინაცია თავისი სიტუაციის ქვეშაა ↑' : 'ჯერ არცერთი — მაინერის შედეგში „კომბინაციის“ სვეტში ☆.'}</div> :
+        <div className="rounded border border-slate-800">{orphans.map(f => comboRow(f, false))}</div>}
 
       {head('💾 ანალიზები', ans.length, 'მთელი ⛏ შედეგი — იხსნება მყისიერად, ხელახალი ძებნის გარეშე')}
       {!ans.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგის თავზე „💾 ანალიზის შენახვა“.</div> :

@@ -10,7 +10,7 @@ from . import paths
 DIR = os.path.join(paths.LAKE, "saved")
 FAV = os.path.join(DIR, "favourites.json")
 AN = os.path.join(DIR, "analyses")
-_L = threading.Lock()
+_L = threading.RLock()        # re-entrant: favourites() may re-link combinations while add / update already hold it
 
 
 def _read(p, default):
@@ -35,8 +35,51 @@ def _key(item):
     return "C|" + json.dumps(item.get("terms") or [], sort_keys=True) + "|" + (item.get("mode") or "")
 
 
+def _wk(ws):
+    return "&".join(sorted(f"{w['id']}@{int(w.get('lag') or 0)}" for w in ws or []))
+
+
+def _link(F):
+    """combination → its situation (user 2026-11-08: "S3 da misi Sesabamisi signali iyos S3-1, S3-2"). A miner row saves the
+    situation from its two strongest words and the combination with all its words, so parent = the situation whose words equal
+    the combination's first two words (fallback: situation saved from the same code). Code S12-1, S12-2 … is assigned once, in
+    save order, and never renumbered (deleting S12-1 does not turn S12-2 into S12-1). Returns True when something changed."""
+    sits = [f for f in F if f["kind"] == "situation"]
+    by_w = {_wk(f["words"]): f["id"] for f in sits}
+    by_t = {json.dumps(f["from"]["terms"], sort_keys=True): f["id"] for f in sits if (f.get("from") or {}).get("terms")}
+    used = {}
+    for f in F:
+        if f["kind"] == "combo" and f.get("code"):
+            p, k = f["code"].rsplit("-", 1); used[p] = max(used.get(p, 0), int(k))
+    for f in sits:                                                    # numbering survives deleting the last child
+        if f.get("next_child"):
+            used[f["id"]] = max(used.get(f["id"], 0), int(f["next_child"]) - 1)
+    ch = False
+    for f in F:
+        if f["kind"] != "combo" or f.get("code"):
+            continue
+        par = by_w.get(_wk((f.get("words") or [])[:2])) or by_t.get(json.dumps(f.get("terms"), sort_keys=True))
+        if par:
+            used[par] = used.get(par, 0) + 1; f["parent"] = par; f["code"] = f"{par}-{used[par]}"; ch = True
+    for f in sits:
+        if used.get(f["id"]) and f.get("next_child") != used[f["id"]] + 1:
+            f["next_child"] = used[f["id"]] + 1; ch = True
+    return ch
+
+
 def favourites():
-    return _read(FAV, [])
+    F = _read(FAV, [])
+    if any(f["kind"] == "combo" and not f.get("code") for f in F):
+        with _L:
+            F = _read(FAV, [])
+            if _link(F):
+                _write(FAV, F)
+    return F
+
+
+def code(f):
+    """what the user sees: S3 for a situation, S3-1 for its combination (C… only when no saved situation matches it)."""
+    return f.get("code") or f["id"]
 
 
 def add_favourite(item):
@@ -55,7 +98,7 @@ def add_favourite(item):
         n = max([int(f["id"][1:]) for f in F if f["id"].startswith(pre)] or [0]) + 1
         fav = {**item, "id": f"{pre}{n}", "key": k, "created": time.strftime("%Y-%m-%d %H:%M")}
         fav.setdefault("name", fav["id"])
-        F.append(fav); _write(FAV, F)
+        F.append(fav); _link(F); _write(FAV, F)
         return {"fav": fav}
 
 
