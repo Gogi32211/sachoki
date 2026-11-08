@@ -688,7 +688,7 @@ const ROWS = [
       const ev = s.startsWith('SOS→') ? `SOS — გასვლა ზემოთ → ${s.slice(4)} (სახელი ჩნდება მხოლოდ გასვლისას)` : s.startsWith('SOW→') ? `SOW — გასვლა ქვემოთ → ${s.slice(4)}`
         : s.startsWith('CEIL') ? `${s} — ≥ 3 მწვერვალი ერთ დონეზე = ნამდვილი ჭერი` : s.startsWith('FLOOR') ? `${s} — ≥ 3 ძირი ერთ დონეზე = ნამდვილი ძირი`
         : EV[s] || (b?.tr_wait ? `${b.tr_wait} ნანახია, AR ჯერ არ არის` : `ფასი დიაპაზონის ${b?.tr_pos === 'L' ? 'ქვედა' : b?.tr_pos === 'U' ? 'ზედა' : 'შუა'} მესამედში`)
-      return `🏛 TR — ${ev}${ctx ? '\n' + ctx : ''}${box}\nWyckoff-ის სიმეტრიული დიაპაზონი (backend/tr_range.py) — აღწერაა, ჯერ გაუზომავი. CSV: TR*.`
+      return `🏛 TR — ${ev}${ctx ? '\n' + ctx : ''}${box}\nWyckoff-ის სიმეტრიული დიაპაზონი (backend/tr_range.py) — აღწერაა. 20 წლის ტესტი (TR_SPRING_V1 0/3): SPRING ≈ ჩვეულებრივი\nჩამოსვლა / Zone-Retest (+0.2, მედიანა −1.7), ↑ vs ↓ კონტექსტი მხოლოდ 2013-იდან; SOS (გასვლა ზემოთ) −0.3 / −0.2, SOW +0.3 / +0.1. CSV: TR*.`
     },
     chipCls: (s) => /^(SPRING|ST\(B\)|LPS$|ATTACK↑|FLOOR|SOS)/.test(s) ? (s.startsWith('SOS') || s === 'SPRING' ? 'bg-sky-800 text-sky-50 font-bold' : 'bg-sky-950 text-sky-300')
       : /^(UT|LPSY|ATTACK↓|CEIL|SOW)/.test(s) ? (s.startsWith('SOW') || s === 'UT' ? 'bg-orange-900 text-orange-100 font-bold' : 'bg-orange-950/70 text-orange-300')

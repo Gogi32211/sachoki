@@ -2850,6 +2850,21 @@
   "verdicts": {}
  },
  {
+  "dir": "tr_spring_v1",
+  "name": "TR_SPRING_V1",
+  "sealed": "2026-11-08",
+  "seal": "ef97f9f9062cc975",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1.verdict_v2.": "NULL",
+   "H2.verdict_v2.": "NULL",
+   "H3.verdict_v2.": "NULL"
+  }
+ },
+ {
   "dir": "triangle_v1",
   "name": "TRIANGLE_V1",
   "sealed": "2026-11-04",

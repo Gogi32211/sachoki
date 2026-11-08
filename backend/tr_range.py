@@ -1,5 +1,6 @@
 """🏛 TR — symmetric Wyckoff trading range (2026-11-08, user: "rame universaluri gvinda wyckofffivit" → prototype on RGTI / AXTI /
-AMD / CAR / MXL in research_out/tr_proto_v1 → "ki, a gaakete"). Display layer, unmeasured. Every field is the state KNOWN at that
+AMD / CAR / MXL in research_out/tr_proto_v1 → "ki, a gaakete"). Display layer. TR_SPRING_V1 (ef97f9f9062cc975) 0/3 NULL: SPRING ≈ Zone-Retest (+0.2, medians −1.7), ↑-vs-↓
+context only 2013+ (era), SOS −0.30 / −0.18, SOW +0.32 / +0.14 — the fade-strength law. Every field is the state KNOWN at that
 bar (causal): a range appears on the bar its AR is confirmed, its name (RA / D / A / RD) only on the exit bar.
 
 IMPULSE TR  anchor = move ≥ 3 ATR within ≤ 5 bars that makes a new 40-bar extreme: UP (BC / launch) or DOWN (SC); AR = the first
