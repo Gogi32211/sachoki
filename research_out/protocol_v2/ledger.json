@@ -689,6 +689,20 @@
   }
  },
  {
+  "dir": "ema89_gate_v1",
+  "name": "EMA89_GATE_V1",
+  "sealed": "2026-11-08",
+  "seal": "df7d0d780e88d7ad",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1.": "NULL",
+   "H2.": "NULL"
+  }
+ },
+ {
   "dir": "evidence_edge_v1",
   "name": "evidence_edge_v1",
   "sealed": "",

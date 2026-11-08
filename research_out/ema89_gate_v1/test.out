@@ -1,0 +1,26 @@
+[    0s] groups 38
+[    1s] rows cached 86928512
+/Users/sachoki/Desktop/sachoki-desktop/research_out/ema89_gate_v1/test.py:68: RuntimeWarning: Mean of empty slice
+  D1 = np.nanmean(gm, 0) if True else None
+[    2s] FIRST TEST median per-signal MINE delta -0.144 STOP
+[    2s] general gate all bars {'MINE': {'mean': -0.364, 'days': 2096}, 'VERIFY': {'mean': 0.741, 'days': 2197}, 'HOLDOUT': {'mean': 0.427, 'days': 1151}, 'pooled': {'mean': 0.202, 'median': 0.377, 'days': 4293}}
+[    3s] H1 D1 pooled 0.262 MINE -0.229 VERIFY 0.73 HOLDOUT 0.552 block -0.063 day 0.164 yrs 10/18 → NULL
+[    3s] H2 D2 pooled 0.06 MINE 0.134 VERIFY -0.011 HOLDOUT 0.125 block -0.057 day -0.017 yrs 10/18 → NULL
+/Users/sachoki/Desktop/sachoki-desktop/research_out/ema89_gate_v1/test.py:68: RuntimeWarning: Mean of empty slice
+  D1 = np.nanmean(gm, 0) if True else None
+[    4s] marks only {'mean': 0.44, 'median': 0.528, 'days': 4292} | edge only {'mean': 0.012, 'median': 0.048, 'days': 4286}
+[    6s] age 1-5 {'mean': 0.126, 'median': 0.083, 'days': 4293} {'MINE': -0.172, 'VERIFY': 0.411, 'HOLDOUT': 0.233}
+[    7s] age 6-20 {'mean': 0.276, 'median': 0.313, 'days': 4288} {'MINE': -0.179, 'VERIFY': 0.709, 'HOLDOUT': 0.675}
+[    8s] age >=21 {'mean': 0.328, 'median': 0.323, 'days': 4273} {'MINE': -0.294, 'VERIFY': 0.916, 'HOLDOUT': 0.549}
+[    9s] dist 0-5% {'mean': 0.209, 'median': 0.206, 'days': 4293} {'MINE': -0.199, 'VERIFY': 0.598, 'HOLDOUT': 0.69}
+[   11s] dist 5-15% {'mean': 0.355, 'median': 0.377, 'days': 4293} {'MINE': -0.193, 'VERIFY': 0.878, 'HOLDOUT': 0.563}
+[   12s] dist >15% {'mean': 0.529, 'median': 0.533, 'days': 4293} {'MINE': -0.176, 'VERIFY': 1.202, 'HOLDOUT': 0.331}
+[   12s] band <$21 {'mean': 0.543, 'median': 0.632, 'days': 4293} {'MINE': 0.183, 'VERIFY': 0.885, 'HOLDOUT': 0.684}
+[   13s] band $21-89 {'mean': 0.17, 'median': 0.188, 'days': 4293} {'MINE': -0.5, 'VERIFY': 0.809, 'HOLDOUT': 0.631}
+[   14s] band >=$89 {'mean': 0.635, 'median': 0.531, 'days': 4293} {'MINE': 0.534, 'VERIFY': 0.732, 'HOLDOUT': 0.331}
+[   17s] per-signal HELPS 20 HURTS 0 pos pooled 161 / 192
+[   17s] power MDE 1.148 {250: 2.296, 500: 1.624, 750: 1.326, 1000: 1.148}
+[   17s] FMB rows 11999110
+[   21s] FMB ctrl {'all': {'b': 0.423, 'nw_t': 2.88, 'days': 5444}, 'MINE': {'b': 0.092, 'nw_t': 0.34, 'days': 2096}, 'VERIFY': {'b': 0.58, 'nw_t': 3.17, 'days': 2197}, 'HOLDOUT': {'b': 0.725, 'nw_t': 2.29, 'days': 1151}}
+[   24s] FMB +e200 {'all': {'b': 0.257, 'nw_t': 2.94, 'days': 5444}, 'MINE': {'b': 0.199, 'nw_t': 1.39, 'days': 2096}, 'VERIFY': {'b': 0.472, 'nw_t': 3.44, 'days': 2197}, 'HOLDOUT': {'b': -0.047, 'nw_t': -0.31, 'days': 1151}}
+[   24s] done
