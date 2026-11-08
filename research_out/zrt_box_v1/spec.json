@@ -1,0 +1,11 @@
+{"name": "ZRT_BOX_V1", "sealed": "2026-11-08", "protocol": "Protocol v2.1 measuring unit via the Analytics lake (A_book60 = Book60 excess vs date x price band x ATR quintile; eligible + matured; purge 61 days); SEEN raw means → best label FORWARD_CANDIDATE",
+ "question": "User 2026-11-08 ('BOX + zone retest' → plan → 'ki, daiwye'): is a Zone-Retest fire inside a 📦 BOX's lower third better than a Zone-Retest fire outside any box (booster +), and does it survive the dip-profile controls that killed BOX_LOWER_V1 H2?",
+ "seen": "raw means ZR in box lower third +1.06 / +0.77 (hist) and +1.33 (prod) vs ZR overall +0.27 / -0.08 / +0.19 were looked at before this seal",
+ "data": {"lake": "atoms build 2026-11-07T15:59:15 (asserted)", "features": "features.py → data/pos40.npy sha256[:16] 0d30b69b3deca831, pos30.npy 748373abdc30ca21, pos50.npy 7816922e62aa06ab (no outcomes)", "fires": "EDGE:Zone-Retest rows for MINE / VERIFY; EDGEP:ZRT rows for HOLDOUT"},
+ "definitions": {"BOX": "backend/box_range.py on lake 1D bars, L = 40 primary: 40-bar range 15-35 %, >= 90 % closes > EMA50, EMA50_t > EMA50_t-40", "boxL": "pos40 == 0 (close in the lower third of the box range)", "nobox": "pos40 == -1"},
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-06"], "purge": "row day index <= window end index - 61"},
+ "tests": {"H1": "X = A(ZR & boxL) - same-month mean A(ZR & nobox) > 0", "H2": "daily Fama-MacBeth on ZR fire rows: A ~ boxL + dummies(P:dd60, P:ret60, P:rsi, C:band, C:atrq), b over MINE+VERIFY", "k": 2, "alpha": "0.05/2 one-sided"},
+ "first_test": "H1 MINE mean X < +0.25 → STOP both",
+ "bar": "FORWARD_CANDIDATE = H1: verdict_v2 on MINE+VERIFY (>= +0.5, block bound > 0, >= 12/18 years, max year share <= 0.25, >= 200 days, >= 100 tickers) AND MINE, VERIFY, HOLDOUT each > 0; H2: b >= +0.5 AND NW t >= 1.96 over MINE+VERIFY AND b > 0 in each window. WEAK = >= +0.3 (H1 day bound > 0 / H2 t >= 1.64). Else NULL. If BOTH reach FORWARD_CANDIDATE a forward read (from 2026-11-09) is sealed separately.",
+ "descriptive": ["ZR in box middle / upper third vs nobox", "raw means and medians", "top-20 tickers removed", "L = 30 / 50", "by year with bear years, C:spy regime, C:band", "variants EDGE:Zone-Retest-E, EDGE:ZRT🟢L46 in boxL vs nobox", "MDE"],
+ "seed": 20261124}
