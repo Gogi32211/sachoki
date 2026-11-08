@@ -79,6 +79,8 @@ class Book:
         self.qs = np.quantile(self.atrp[ctrl], [0.2, 0.4, 0.6, 0.8])
         C = pd.DataFrame({"d": D[ctrl], "b": self.band[ctrl], "q": self.aq(ctrl), "r": self.ret(ctrl)}).dropna()
         self.cm = C.groupby(["d", "b", "q"]).r.mean()
+        if os.environ.get("PROTOCOL_V3") == "1":                         # v3 re-run switch: control = same-day mean
+            self.cm_day = C.groupby("d").r.mean(); print("[V3-SWITCH] Book.adj = ret − same-day mean", flush=True)
         self.pos = pd.Series(np.arange(n), index=pd.MultiIndex.from_arrays([tk, D]))
         # mark present in t-2..t on the same ticker
         u = (B.u.to_numpy() != ""); dn = (B.dn.to_numpy() != "")
@@ -94,6 +96,8 @@ class Book:
 
     def adj(self, ix):
         ix = np.asarray(ix, np.int64)
+        if getattr(self, "cm_day", None) is not None:
+            return self.ret(ix) - self.cm_day.reindex(self.D[ix]).to_numpy()
         return self.ret(ix) - self.cm.reindex(pd.MultiIndex.from_arrays([self.D[ix], self.band[ix], self.aq(ix)])).to_numpy()
 
     def index_of(self, tickers, dates):

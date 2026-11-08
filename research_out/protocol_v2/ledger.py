@@ -30,6 +30,8 @@ def verdicts(d):
 
 for sp in sorted(glob.glob(f"{RO}/*/spec.json")):
     d = os.path.basename(os.path.dirname(sp))
+    if d.endswith("__v3"):                                               # v3 re-run sandboxes are copies, not experiments
+        continue
     try:
         S = json.load(open(sp))
     except Exception:

@@ -52,6 +52,8 @@ class Store:
         _cache(self)
         self.elig = np.load(os.path.join(OUT, "elig.npy"), mmap_mode="r")
         self.Akind = {k: np.load(os.path.join(OUT, f"A_{k}.npy"), mmap_mode="r") for k in KINDS}
+        if os.environ.get("PROTOCOL_V3") == "1":                         # v3 re-run switch (research only, never set in the backend)
+            self.Akind = _v3_market_excess(self); print("[V3-SWITCH] Store.Akind = R − same-day mean of eligible bars", flush=True)
         self.Mkind = {k: np.load(os.path.join(OUT, f"M_{k}.npy"), mmap_mode="r") for k in KINDS}
         self.dvar = {k: np.load(os.path.join(OUT, f"dayvar_{k}.npy")) for k in KINDS}       # [day, (n, sum, sumsq)]
         self.dense = {}
@@ -68,6 +70,18 @@ class Store:
         if name not in self.dense:
             self.dense[name] = np.load(os.path.join(DN, f"{name}.npy"), mmap_mode="r")
         return self.dense[name]
+
+
+def _v3_market_excess(st):
+    """Protocol v3 re-run: A_k := R_k − same-day mean of eligible bars with a finite R_k (outcomes.parquet)."""
+    import pandas as pd
+    O = pd.read_parquet(paths.OUTCOMES, columns=[f"R_{k}" for k in KINDS])
+    day = np.asarray(st.day).astype(np.int64); el = np.asarray(st.elig); nd = len(st.days); out = {}
+    for k in KINDS:
+        r = O[f"R_{k}"].to_numpy(np.float64); ok = el & np.isfinite(r)
+        n = np.bincount(day[ok], minlength=nd); s_ = np.bincount(day[ok], r[ok], minlength=nd)
+        mu = np.divide(s_, n, out=np.full(nd, np.nan), where=n > 0); out[k] = r - mu[day]
+    return out
 
 
 def _cache(st):

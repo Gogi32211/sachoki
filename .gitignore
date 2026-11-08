@@ -57,3 +57,6 @@ backend/brain/shadow/
 
 # 🌍 global markets grouped-daily cache (regenerable from Massive)
 backend/cache/global_grouped/
+
+# v3 re-run sandboxes (APFS clones of study folders, research_out/v3_rerun/run_all.py)
+research_out/*__v3/

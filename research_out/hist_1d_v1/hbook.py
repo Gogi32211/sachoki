@@ -60,6 +60,8 @@ class HBook:
         self.qs = np.quantile(self.atrp[self.ctrl], [0.2, 0.4, 0.6, 0.8])
         C = pd.DataFrame({"d": D[self.ctrl], "b": self.band[self.ctrl], "q": self.aq(self.ctrl), "r": self.ret(self.ctrl)}).dropna()
         self.cm = C.groupby(["d", "b", "q"]).r.mean()
+        if os.environ.get("PROTOCOL_V3") == "1":                         # v3 re-run switch: control = same-day mean, no band / ATR cell
+            self.cm_day = C.groupby("d").r.mean(); print("[V3-SWITCH] HBook.adj = ret − same-day mean", flush=True)
 
     def aq(self, ix): return np.searchsorted(self.qs, self.atrp[ix])
 
@@ -69,4 +71,6 @@ class HBook:
 
     def adj(self, ix):
         ix = np.asarray(ix, np.int64)
+        if getattr(self, "cm_day", None) is not None:
+            return self.ret(ix) - self.cm_day.reindex(self.D[ix]).to_numpy()
         return self.ret(ix) - self.cm.reindex(pd.MultiIndex.from_arrays([self.D[ix], self.band[ix], self.aq(ix)])).to_numpy()

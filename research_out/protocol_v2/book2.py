@@ -98,6 +98,9 @@ class Book2(HBook):
         self.cm2 = C.groupby(["d", "b", "q"]).r.mean(); self.cn2 = C.groupby(["d", "b", "q"]).size()
         self.A2 = np.full(self.n, np.nan)
         self.A2[el] = self.R2[el] - self.cm2.reindex(pd.MultiIndex.from_arrays([self.D[el], self.band[el], self.aq(el)])).to_numpy()
+        if os.environ.get("PROTOCOL_V3") == "1":                         # v3 re-run switch (2026-11-08): A2 → market-excess M2
+            self.A2_v2 = self.A2; self.A2 = day_demean(self.R2, self.D, self.ok & np.isfinite(self.R2)); self.A2[~self.ok] = np.nan
+            print("[V3-SWITCH] Book2.A2 = R2 − same-day mean (market-excess)", flush=True)
         # exit date of the 60-bar horizon (for the embargo): the bar 60 after entry, capped at the series end
         self.horizon_end = self.D[np.minimum(np.arange(self.n) + 61, self.ends_of) - 1]
 
@@ -162,6 +165,11 @@ def verdict_v2(x, d, tk, alpha, mine_sign=None, side=+1):
            "median_year": round(float(yy.median()), 3), "worst_year": round(float((yy if side > 0 else -yy).min() * side), 3),
            "worst_3yr_block": round(float((blk3 if side > 0 else -blk3).min() * side), 3) if len(yy) >= 3 else None,
            "max_year_share": round(share_max, 3), "unique_days": n_days, "tickers": n_tk}
+    if os.environ.get("PROTOCOL_V3") == "1":                             # v3 re-run switch: +0.19, no years / era / share requirement
+        ok = side * mean >= BAR_V3 and side * bb > 0 and n_days >= 200 and n_tk >= 100
+        rec["verdict"] = "SUPPORTED" if ok else ("WEAK" if (side * mean >= BAR_V3 / 2 and side * db > 0) else "NULL"); rec["protocol"] = "v3"
+        print(f"[V3-VERDICT] mean {mean:+.3f} bb {bb:+.3f} → {rec['verdict']}", flush=True)
+        return rec
     ok = (side * mean >= 0.5 and side * bb > 0 and int((side * yy > 0).sum()) >= 12 and n_days >= 200 and n_tk >= 100 and share_max <= 0.25
           and (mine_sign is None or np.sign(mine_sign) == side))
     rec["verdict"] = "SUPPORTED" if ok else ("WEAK" if (side * mean >= 0.3 and side * db > 0) else "NULL")
