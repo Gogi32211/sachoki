@@ -770,6 +770,12 @@ function SystemDetail({ ov, dv, onRebuild, rebuilding }) {
           <span className="text-slate-500"> (Brain იყენებს {ov.vol_target.slots_live}-ს · {ov.vol_target.as_of})</span>
         </div>
       )}
+      {ov?.atr_size && !ov.atr_size.error && (ov.atr_size.rows || []).length > 0 && (
+        <div className="mt-0.5 text-[11px] text-slate-300" title={ov.atr_size.study}>
+          📏 ATR-ზომა (ჩრდილი — ვაჭრობას არ ცვლის): {ov.atr_size.rows.map(r => `${r.ticker} ×${r.w.toFixed(2)}`).join(' · ')}
+          <span className="text-slate-500"> (ჩადებული {Math.round(ov.atr_size.gross_shadow * 100)} % ნაცვლად {Math.round(ov.atr_size.gross_live * 100)} %-ისა · ×1 = თანაბარი 10 %)</span>
+        </div>
+      )}
       <div className="mt-1.5 grid md:grid-cols-2 gap-x-4">
         {(ov?.health || []).map(h => (
           <div key={h.check} className="text-[11px] text-slate-300"><span>{h.status === 'OK' ? '✅' : h.status === 'WARN' ? '⚠️' : '⛔'} {h.check}</span><span className="text-slate-500"> — {h.detail}</span></div>

@@ -4583,6 +4583,11 @@ def api_brain_overview():
         out["vol_target"] = _vt()
     except Exception as e:
         out["vol_target"] = {"error": str(e)[:200]}
+    try:                                                     # 📏 1/ATR position size — shadow, report-only (POS_RISK_SIZE_V1)
+        from brain.policy import atr_size_shadow as _as
+        out["atr_size"] = _as()
+    except Exception as e:
+        out["atr_size"] = {"error": str(e)[:200]}
     _keep = ("setup", "title", "tier", "status", "status_code", "reason", "ref_mean", "post_mean", "post_lo", "post_hi", "post_days", "built")
     out["drift"] = [{k: r.get(k) for k in _keep} for r in (out["drift"] or []) if isinstance(r, dict)]
     out["answer_quality"], out["answer_quality_at"] = rd("answer_quality", {})

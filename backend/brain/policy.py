@@ -80,3 +80,38 @@ def vol_target_shadow() -> dict:
     except Exception as e:
         return {"error": str(e)[:200]}
 
+
+
+# 📏 per-position ATR sizing — SHADOW / report-only (user 2026-11-08 "ki, shadow-xazad daamate").
+# POS_RISK_SIZE_V1 (f10ef820bc798e18): size = equal slot x min(0.0269 / ATR%, 2) cut maxDD in every window (2004-12 −67→−52,
+# 2013-21 −47→−39, 2022-26 −30→−25; weight-permutation placebo ≈ 0) but Sharpe better only 2004-12 (41/50; 2013-21 17/50,
+# CAGR −0.8 pp/yr) = NO_CLEAR_DIFFERENCE, crash insurance. Shown, never applied: positions stay equal-weight.
+AS_REF, AS_CAP = 0.0269061, 2.0
+
+
+def atr_size_shadow() -> dict:
+    """{as_of, rows: [{ticker, atrp, w}], gross_live, gross_shadow, applied: False} for the STRICT book's open positions;
+    ATR% = atr_14 / close on the fire bar (else the last bar on or before the open date) from the 1d DB (read-only)."""
+    try:
+        import os, json, duckdb
+        from studio.db import tf_db_path
+        bk = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "book.json")))
+        pos = [p for p in bk.get("positions", []) if p.get("filled", True)]
+        if not pos:
+            return {"rows": [], "applied": False}
+        con = duckdb.connect(tf_db_path("1d"), read_only=True); rows = []
+        for p in pos:
+            d = p.get("fire_date") or p.get("opened")
+            r = con.execute("SELECT CAST(date AS VARCHAR)[:10], any_value(atr_14), any_value(close) FROM bars WHERE ticker = ? "
+                            "AND CAST(date AS VARCHAR)[:10] <= ? AND atr_14 > 0 GROUP BY 1 ORDER BY 1 DESC LIMIT 1", [p["ticker"], d]).fetchone()
+            if not r or not r[2]:
+                continue
+            a = float(r[1]) / float(r[2])
+            rows.append({"ticker": p["ticker"], "on": r[0], "atrp": round(a, 4), "w": round(min(AS_REF / a, AS_CAP), 2)})
+        con.close()
+        n = len(rows)
+        return {"rows": sorted(rows, key=lambda x: -x["w"]), "gross_live": round(n / SLOTS, 2),
+                "gross_shadow": round(min(sum(x["w"] for x in rows) / SLOTS, 1.0), 2), "applied": False,
+                "study": "POS_RISK_SIZE_V1 f10ef820bc798e18 — NO_CLEAR_DIFFERENCE (maxDD ↓ everywhere, Sharpe ↑ only 2004-12)"}
+    except Exception as e:
+        return {"error": str(e)[:200]}
