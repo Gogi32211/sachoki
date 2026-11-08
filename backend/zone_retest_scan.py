@@ -64,7 +64,7 @@ def zone_retest_scan(max_age_days: int = 4, dv_floor: float = 3_000_000, limit: 
     df["swAbs"] = swAbs
 
     # 📦 BOX (2026-11-08): wide high base state on each bar (backend/box_range.py) — ZR in a box's lower third was +1.06 / +0.77
-    # (hist 2004-21) and +1.33 (prod 2022-26) vs ZR overall +0.27 / −0.08 / +0.19, descriptive (seen); ZRT_BOX_V1 pending
+    # (hist 2004-21) and +1.33 (prod 2022-26) vs ZR overall +0.27 / −0.08 / +0.19, ZRT_BOX_V1 WEAK (tail-driven: median −2.5, top-20-out +0.14)
     from box_range import compute as _box
     df["box_pos"] = None
     for _, ix in df.groupby("ticker", sort=False).indices.items():

@@ -3363,6 +3363,19 @@
   }
  },
  {
+  "dir": "zrt_box_v1",
+  "name": "ZRT_BOX_V1",
+  "sealed": "2026-11-08",
+  "seal": "89b2a80cdc8f3dfc",
+  "k": 2,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "H1.verdict_v2.": "WEAK"
+  }
+ },
+ {
   "dir": "zrt_run_v1",
   "name": "ZRT_RUN_V1",
   "sealed": "2026-10-18",

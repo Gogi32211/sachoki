@@ -1,0 +1,15 @@
+[    2s] ZR rows {'HOLDOUT': 234043, 'MINE': 399300, 'VERIFY': 473257} boxL {'HOLDOUT': 2153, 'MINE': 3325, 'VERIFY': 3358}
+[    4s] FIRST TEST MINE 0.644 pass
+[    4s] H1 {'MINE': 0.644, 'VERIFY': 0.799, 'HOLDOUT': 1.267} {'mean': 0.722, 'block_bound': 0.041, 'day_bound': 0.297, 'years_sign': '13/18', 'unique_days': 2261, 'tickers': 2644, 'max_year_share': 0.277} top20-out 0.138 → WEAK
+[    4s]    medians {'MINE': -2.538, 'VERIFY': -1.674, 'HOLDOUT': -2.84}
+[    4s]    years {2004: 2.327, 2005: 0.662, 2006: -1.242, 2007: 3.341, 2008: -1.865, 2009: 1.191, 2010: -0.326, 2011: 0.628, 2012: 0.263, 2013: 2.69, 2014: -0.65, 2015: 1.62, 2016: 0.738, 2017: 1.361, 2018: -0.931, 2019: 1.678, 2020: 0.728, 2021: 0.581, 2022: 3.385, 2023: -0.662, 2024: 0.623, 2025: 3.015, 2026: 0.763}
+[    4s]    regime {'SPY↑ calm': 0.669, 'SPY↑ volatile': 1.108, 'SPY↓ calm': 1.103, 'SPY↓ volatile': 0.92}
+[    4s]    bands {'<21': {'MINE': 0.835, 'VERIFY': 1.434, 'HOLDOUT': 3.341}, '21-89': {'MINE': 0.526, 'VERIFY': 0.638, 'HOLDOUT': 0.466}, '>=89': {'MINE': 0.853, 'VERIFY': 0.467, 'HOLDOUT': 1.298}}
+[    4s] raw {'ZR all': {'MINE': 0.267, 'VERIFY': -0.083, 'HOLDOUT': 0.187}, 'boxL': {'MINE': 1.074, 'VERIFY': 0.773, 'HOLDOUT': 1.333}, 'boxM': {'MINE': 0.464, 'VERIFY': 0.194, 'HOLDOUT': -0.005}, 'boxU': {'MINE': 0.417, 'VERIFY': 0.571, 'HOLDOUT': 0.686}, 'nobox': {'MINE': 0.253, 'VERIFY': -0.104, 'HOLDOUT': 0.177}}
+[    4s] raw medians {'ZR all': {'MINE': -1.12, 'VERIFY': -1.047, 'HOLDOUT': -1.921}, 'boxL': {'MINE': -2.162, 'VERIFY': -1.705, 'HOLDOUT': -2.462}, 'boxM': {'MINE': -1.579, 'VERIFY': -1.203, 'HOLDOUT': -2.204}, 'boxU': {'MINE': -0.56, 'VERIFY': -0.468, 'HOLDOUT': -0.073}, 'nobox': {'MINE': -1.11, 'VERIFY': -1.048, 'HOLDOUT': -1.926}}
+[    5s] box M/U vs nobox {'boxM': {'MINE': 0.051, 'VERIFY': 0.296, 'HOLDOUT': -0.159}, 'boxU': {'MINE': 0.078, 'VERIFY': 0.668, 'HOLDOUT': 0.671}}
+[    5s] plateau {30: {'MINE': 0.517, 'VERIFY': 1.062, 'HOLDOUT': 0.748}, 50: {'MINE': 0.592, 'VERIFY': 0.574, 'HOLDOUT': 0.237}}
+[    5s] variants {'EDGE:Zone-Retest-E': {'MINE': 0.527, 'VERIFY': -1.676, 'HOLDOUT': None}, 'EDGE:ZRT🟢L46': {'MINE': -0.248, 'VERIFY': -1.189, 'HOLDOUT': None}}
+[    6s] H2 FMB {'all': {'b': 0.596, 'nw_t': 1.47, 'days': 2817}, 'MV': {'b': 0.489, 'nw_t': 1.11, 'days': 2157}, 'MINE': {'b': 0.261, 'nw_t': 0.42, 'days': 1023}, 'VERIFY': {'b': 0.694, 'nw_t': 1.15, 'days': 1134}, 'HOLDOUT': {'b': 0.945, 'nw_t': 0.97, 'days': 660}} years+ 13/23 → NULL
+[    6s] MDE 750 fwd event-days 1.97
+[    6s] done WEAK NULL

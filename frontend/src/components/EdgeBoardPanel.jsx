@@ -1370,7 +1370,7 @@ export default function EdgeBoardPanel({ onSelectTicker }) {
       <div className="mb-1.5 flex items-center gap-1.5 text-[10px]">
         {(() => { const n = (zoneRt?.rows || []).filter(r => r.box === 'L').length; return (
           <button disabled={!n && !zrBoxOnly} onClick={() => setZrBoxOnly(v => !v)}
-            title={'📦 BOX ქვედა ⅓ — retest ფართო მაღალი ბაზის (40 ბარი, 15-35 %, EMA50-ის ზემოთ) ქვედა მესამედში.\nZR ბოქსის ქვედა ⅓-ში +1.06 / +0.77 (2004-12 / 13-21) და prod +1.33 (2022-26) vs ZR ყველა +0.27 / −0.08 / +0.19 — აღწერა (ნანახი), ZRT_BOX_V1 ჯერ არ გაშვებულა.'}
+            title={'📦 BOX ქვედა ⅓ — retest ფართო მაღალი ბაზის (40 ბარი, 15-35 %, EMA50-ის ზემოთ) ქვედა მესამედში.\nZR ბოქსის ქვედა ⅓-ში +1.06 / +0.77 (2004-12 / 13-21) და prod +1.33 (2022-26) vs ZR ყველა +0.27 / −0.08 / +0.19. ZRT_BOX_V1 = WEAK: სხვაობა +0.64 / +0.80 / +1.27, მაგრამ მედიანა −2.5 (ZR −1.1), top-20-ის გარეშე +0.14 — კუდი, არა საიმედო ზრდა.'}
             className={`px-1.5 py-0.5 rounded border font-mono transition-colors ${zrBoxOnly ? 'border-cyan-400 bg-cyan-500/20 text-cyan-100' : n ? 'border-cyan-700/40 text-cyan-300/80 hover:border-cyan-500' : 'border-white/5 text-md-on-surface-var/30 cursor-not-allowed'}`}>
             📦 ბოქსის ქვედა ⅓<span className="opacity-50"> {n}</span>
           </button>) })()}

@@ -8,7 +8,8 @@ Definition = the sealed studies' one (research_out/box_lower_v1, wide_box_vol_v1
   box_hi / box_lo / box_rng (%) / box_age (consecutive box bars)
 What the studies say (1D): lower-third entries +0.65 / +0.85 / +0.69 vs ordinary trend pullbacks ≈ 0 (BOX_LOWER_V1 H1 +0.52,
 seen data) but explained by dip depth / momentum (H2 FMB NULL); the up/down-volume signature does not help (WIDE_BOX_VOL_V1 0/2);
-Zone-Retest in a box's lower third +1.06 / +0.77 (hist) and +1.33 (prod 2022-26), descriptive — ZRT_BOX_V1 not yet run."""
+Zone-Retest in a box's lower third +1.06 / +0.77 (hist) and +1.33 (prod 2022-26), descriptive; ZRT_BOX_V1 (89b2a80cdc8f3dfc) = WEAK: +0.64 / +0.80 / +1.27 over ZR outside a box but
+median −2.5 vs −1.1 and top-20-out +0.14 (tail), FMB b +0.49 t 1.1 NULL — not a forward candidate."""
 from __future__ import annotations
 
 import numpy as np
