@@ -2430,8 +2430,12 @@ export default function SuperchartPanel({
   // (dashed, where those bars exist) — /api/furie/fit
   const FURIE_AHEAD = 14
   const [furieFit, setFurieFit] = useState(null)
+  // toggle (2026-11-08, user "furies mrudebis gamortva Semezlos") — remembered per browser; off = no /api/furie/fit calls either
+  const [furieOn, setFurieOn] = useState(() => { try { return localStorage.getItem('superchart_furie') !== '0' } catch (_) { return true } })
+  const toggleFurie = () => setFurieOn(v => { try { localStorage.setItem('superchart_furie', v ? '0' : '1') } catch (_) {} return !v })
   useEffect(() => {
     setFurieFit(null)
+    if (!furieOn) return
     const b = selIdx >= 31 ? bars[selIdx] : null
     if (!b?.fu) return
     let dead = false
@@ -2443,9 +2447,9 @@ export default function SuperchartPanel({
     }
     Promise.all([get(32), get(128), get(12), get(64)]).then(([d, d2, d12, d64]) => { if (!dead && d) setFurieFit({ idx: selIdx, d, d2, d12, d64 }) })
     return () => { dead = true }
-  }, [selIdx, bars])
+  }, [selIdx, bars, furieOn])
   const furieOverlay = useMemo(() => {
-    if (!furieFit || furieFit.idx !== selIdx) return null
+    if (!furieOn || !furieFit || furieFit.idx !== selIdx) return null
     const curve = (d, color) => {
     const cv = d.curves[d.best]
     // past the last bar there is no date to hang the continuation on (user 2026-11-07: "last bar → no dashed lines") →
@@ -2471,7 +2475,7 @@ export default function SuperchartPanel({
     }
     return [...(furieFit.d2 ? curve(furieFit.d2, 'rgba(103,232,249,0.85)') : []), ...(furieFit.d64 ? curve(furieFit.d64, 'rgba(110,231,183,0.85)') : []),
       ...curve(furieFit.d, 'rgba(196,181,253,0.95)'), ...(furieFit.d12 ? curve(furieFit.d12, 'rgba(251,113,133,0.95)') : [])]
-  }, [furieFit, selIdx, bars])
+  }, [furieFit, selIdx, bars, furieOn])
   // 🏛 TR frame on the chart (2026-11-08): each range's low / high (solid) and touch ceiling / floor (dotted), drawn from the bar its
   // AR was confirmed to its exit — the state known at each bar. Toggle under the chart's cloud bar.
   const [trFrame, setTrFrame] = useState(true)
@@ -3520,6 +3524,8 @@ export default function SuperchartPanel({
       <div className="flex items-center gap-2 text-[10px] text-slate-400 px-1 mb-0.5">
         <button onClick={() => setTrFrame(v => !v)} title="🏛 TR — Wyckoff-ის დიაპაზონის ჩარჩო გრაფიკზე: ცისფერი = ზრდის შემდეგ, ნარინჯისფერი = ვარდნის შემდეგ, ნაცრისფერი = გვერდითი; წერტილოვანი = შეხებებით ჭერი / ძირი"
           className={`px-1.5 py-0.5 rounded border ${trFrame ? 'border-sky-700 text-sky-200' : 'border-slate-700 text-slate-500'}`}>🏛 TR ჩარჩო {trFrame ? 'ჩართ.' : 'გამორთ.'}</button>
+        <button onClick={toggleFurie} title="〰 FURIE — ბარზე დაჭერისას მისი ფორმულის მრუდები გრაფიკზე (12 · 32 · 64 · 128 ბარი, წყვეტილი = შემდეგი 14 ბარი). გამორთვა ბრაუზერში დაიმახსოვრება."
+          className={`px-1.5 py-0.5 rounded border ${furieOn ? 'border-violet-700 text-violet-200' : 'border-slate-700 text-slate-500'}`}>〰 FURIE მრუდები {furieOn ? 'ჩართ.' : 'გამორთ.'}</button>
       </div>
       <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
         highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick} overlayLines={chartOverlay}
