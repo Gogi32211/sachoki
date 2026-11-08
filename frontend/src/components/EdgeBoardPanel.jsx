@@ -399,6 +399,7 @@ export default function EdgeBoardPanel({ onSelectTicker }) {
   const [wyMode, setWyMode] = useState('spring')  // 'spring' (entry 1) | 'continuation' (markup add)
   const [absPFilter, setAbsPFilter] = useState([])  // confirming P-type filter for absorption section
   const [pTypeFilter, setPTypeFilter] = useState([])  // selected P-types in the parabola section ([] = all)
+  const [zrBoxOnly, setZrBoxOnly] = useState(false)  // 📦 Zone-Retest only inside a BOX's lower third (2026-11-08)
   const [paraMode, setParaMode] = useState('all')  // parabola view: 'all' | 'smooth' (tight-base high-win) | 'lottery' (non-smooth, parabola-tail)
   const [paraRS, setParaRS] = useState(false)   // 🏆 RS-intact only (the one axis that lifts Parabola)
   const [dl1Mode, setDl1Mode] = useState('all')    // D+L1→P view: 'all' | 'oversold' (RSI<40, validated +2.58%/6yr) | 'normal' (RSI≥40)
@@ -1366,11 +1367,20 @@ export default function EdgeBoardPanel({ onSelectTicker }) {
       <div className="mb-1.5 rounded border border-cyan-800/40 bg-cyan-950/25 px-2.5 py-1.5 text-[10px] text-cyan-200/90 max-w-4xl">
         ℹ️ tiers: base retest +1.37/PF1.22 (med −0.06) · 🔥absorb +1.73/PF1.29 · <b>📉DiT +2.11/med+0.79/PF1.37</b> — dip-in-trend (short EMA pulled back but long-term up) is the best. Entry trigger-თან დააწყვილე. dip-gate RSI≤52.
       </div>
-      <EdgeTable rows={sortByDate(applyQ((zoneRt?.rows || []).filter(r => uni === 'all' || r.universe === uni)))} live={live}
+      <div className="mb-1.5 flex items-center gap-1.5 text-[10px]">
+        {(() => { const n = (zoneRt?.rows || []).filter(r => r.box === 'L').length; return (
+          <button disabled={!n && !zrBoxOnly} onClick={() => setZrBoxOnly(v => !v)}
+            title={'📦 BOX ქვედა ⅓ — retest ფართო მაღალი ბაზის (40 ბარი, 15-35 %, EMA50-ის ზემოთ) ქვედა მესამედში.\nZR ბოქსის ქვედა ⅓-ში +1.06 / +0.77 (2004-12 / 13-21) და prod +1.33 (2022-26) vs ZR ყველა +0.27 / −0.08 / +0.19 — აღწერა (ნანახი), ZRT_BOX_V1 ჯერ არ გაშვებულა.'}
+            className={`px-1.5 py-0.5 rounded border font-mono transition-colors ${zrBoxOnly ? 'border-cyan-400 bg-cyan-500/20 text-cyan-100' : n ? 'border-cyan-700/40 text-cyan-300/80 hover:border-cyan-500' : 'border-white/5 text-md-on-surface-var/30 cursor-not-allowed'}`}>
+            📦 ბოქსის ქვედა ⅓<span className="opacity-50"> {n}</span>
+          </button>) })()}
+      </div>
+      <EdgeTable rows={sortByDate(applyQ((zoneRt?.rows || []).filter(r => (uni === 'all' || r.universe === uni) && (!zrBoxOnly || r.box === 'L'))))} live={live}
         onSelectTicker={onSelectTicker} onTkEnter={handleTkEnter} onTkLeave={handleTkLeave} wlPrefix="zoneretest"
         onToggleDate={toggleDateSort} dateArrow={dateSort}
         accent={{ rowPrem: 'bg-cyan-500/[0.08] border-l-2 border-l-cyan-500', hover: 'hover:text-cyan-300', tz: 'text-cyan-300/90', badge: 'text-cyan-200 border-cyan-400 bg-cyan-950/60' }}
-        extras={[{ header: '📉DiT', align: 'center', title: 'dip-in-trend geometry e50>e20>e200 — the premium tier (retest & DiT +2.11/med+0.79/PF1.37 vs base +1.37)', cell: r => r.dit ? '📉' : '·', cellClass: r => `text-center px-2 py-1.5 ${r.dit ? '' : 'text-md-on-surface-var/30'}` },
+        extras={[{ header: '📦', align: 'center', title: '📦 BOX: retest-ის დღეს ფასი ფართო მაღალ ბაზაშია — L/M/U = ქვედა/შუა/ზედა მესამედი', cell: r => r.box ? r.box + '⅓' : '·', cellClass: r => `text-center px-2 py-1.5 font-mono text-[10px] ${r.box === 'L' ? 'text-cyan-200' : r.box ? 'text-md-on-surface-var/70' : 'text-md-on-surface-var/30'}` },
+                 { header: '📉DiT', align: 'center', title: 'dip-in-trend geometry e50>e20>e200 — the premium tier (retest & DiT +2.11/med+0.79/PF1.37 vs base +1.37)', cell: r => r.dit ? '📉' : '·', cellClass: r => `text-center px-2 py-1.5 ${r.dit ? '' : 'text-md-on-surface-var/30'}` },
                  { header: 'support', align: 'right', title: '25-bar support level being retested', cell: r => '$' + r.support },
                  { header: '+%', align: 'right', title: '% above support at the retest close', cell: r => '+' + r.pct_above + '%', cellClass: r => `text-right px-2 py-1.5 font-mono text-[10px] ${r.pct_above <= 3 ? 'text-emerald-300' : 'text-md-on-surface-var/70'}` },
                  { header: 'touch', align: 'right', title: 'prior touches of this support in the last 15 bars (retest depth)', cell: r => '×' + r.prior_touch }]}

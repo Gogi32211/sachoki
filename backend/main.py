@@ -7541,6 +7541,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _furie_attach(result, ticker)
         except Exception:
             log.debug("furie attach skipped", exc_info=True)
+        # 📦 BOX (2026-11-08, user "BOX-is gansazgvreba app-shi … BOX + zone retest"): wide high base on this tf's bars — 40-bar
+        # range 15-35 %, ≥ 90 % closes > EMA50, EMA50 rising; position L/M/U third, first lower-third close — backend/box_range.py
+        try:
+            from box_range import attach_bars as _box_attach
+            _box_attach(result, ticker)
+        except Exception:
+            log.debug("box attach skipped", exc_info=True)
         # 🕯 W2 (2026-11-04, user screenshots: "wicky gvaqvs jer zemot mere qvemot an piriqit"): opposite dominant wicks on two bars,
         # relative rule (the WICK row's WP↑/WP↓ = Pine 3112_2C needs each wick ≥ 40 % of its bar and each body ≤ 55 %) — backend/wick2.py
         try:

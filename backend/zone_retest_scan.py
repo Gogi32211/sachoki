@@ -63,6 +63,13 @@ def zone_retest_scan(max_age_days: int = 4, dv_floor: float = 3_000_000, limit: 
         swAbs += (sw & ~np.isnan(po) & ~np.isnan(pc) & (fl == 1))
     df["swAbs"] = swAbs
 
+    # 📦 BOX (2026-11-08): wide high base state on each bar (backend/box_range.py) — ZR in a box's lower third was +1.06 / +0.77
+    # (hist 2004-21) and +1.33 (prod 2022-26) vs ZR overall +0.27 / −0.08 / +0.19, descriptive (seen); ZRT_BOX_V1 pending
+    from box_range import compute as _box
+    df["box_pos"] = None
+    for _, ix in df.groupby("ticker", sort=False).indices.items():
+        bx = _box(df["high"].to_numpy(float)[ix], df["low"].to_numpy(float)[ix], df["close"].to_numpy(float)[ix])
+        df.loc[df.index[ix], "box_pos"] = [x["box_pos"] if x else None for x in bx]
     # freshness: rank distinct trading days latest-first, keep last max_age_days
     days = sorted(df["d"].unique(), reverse=True)
     age = {d: i for i, d in enumerate(days)}
@@ -88,6 +95,9 @@ def zone_retest_scan(max_age_days: int = 4, dv_floor: float = 3_000_000, limit: 
             atoms.append("📉DiT")
         if absorb:
             atoms.append(f"🔥absorb{int(r['swAbs'])}")
+        box = r["box_pos"] if isinstance(r["box_pos"], str) else None
+        if box == "L":
+            atoms.append("📦L⅓")
         # score: DiT (best tier) + absorb + tight-to-support + dip-RSI; prior-touch minor
         score = 62 + (18 if dit else 0) + (12 if absorb else 0) \
             + (8 if above <= 3 else 4 if above <= 6 else 0) \
@@ -98,7 +108,7 @@ def zone_retest_scan(max_age_days: int = 4, dv_floor: float = 3_000_000, limit: 
             "rsi": round(float(r["rsi_14"]), 0) if pd.notna(r["rsi_14"]) else None,
             "l_sig": str(r["l_sig"] or ""), "tz": f"retest×{int(r['prior_touch'])}",
             "support": round(float(r["ref_low"]), 2), "pct_above": round(above, 1),
-            "prior_touch": int(r["prior_touch"]), "absorb": absorb, "dit": dit,
+            "prior_touch": int(r["prior_touch"]), "absorb": absorb, "dit": dit, "box": box,
             "dv_m": round(float(r["close"] * r["volume"]) / 1e6, 1),
             "score": min(int(score), 100), "atoms": atoms, "age_days": int(r["age"]),
         })

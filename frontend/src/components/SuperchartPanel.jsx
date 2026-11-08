@@ -652,6 +652,21 @@ const ROWS = [
     chipCls: (s) => RITA_CLS[s] || 'bg-slate-800 text-slate-300',
   },
   {
+    // 📦 BOX (2026-11-08, user "BOX-is gansazgvreba app-shi ar gvaqvs … BOX + zone retest"): wide high base on this tf's bars —
+    // 40-bar range 15-35 %, ≥ 90 % closes > EMA50, EMA50 rising (backend/box_range.py, the BOX_LOWER_V1 definition). Chip = where
+    // the close sits: L⅓ / M⅓ / U⅓; ★ = first close in the lower third. Display only.
+    key: 'box',
+    label: '📦 BOX',
+    getSigs: (b) => (b.box_pos ? [`${b.box_pos}⅓${b.box_first ? '★' : ''}`] : []),
+    sigTitle: (s, b) => !b?.box_pos ? '' : `📦 BOX — ფართო მაღალი ბაზა (40 ბარი, დიაპაზონი ${b.box_rng} %, $${b.box_lo} – $${b.box_hi}, ${b.box_age} ბარია ბოქსშია)\n`
+      + `ფასი ${b.box_pos === 'L' ? 'ქვედა' : b.box_pos === 'U' ? 'ზედა' : 'შუა'} მესამედში${b.box_first ? ' — ★ პირველი დახურვა ქვედა მესამედში' : ''}\n`
+      + 'კვლევა (1D): ქვედა მესამედი +0.65 / +0.85 / +0.69 (2004-12 / 13-21 / 22-26), ჩვეულებრივ ტრენდულ ჩამოსვლაზე +0.52,\n'
+      + 'მაგრამ ამას ჩამოსვლის სიღრმე და მომენტუმი ხსნის (BOX_LOWER_V1 H2 NULL). მოცულობის ხელმოწერა არ შველის (WIDE_BOX_VOL_V1).\n'
+      + 'Zone-Retest ბოქსის ქვედა ⅓-ში: +1.06 / +0.77 / +1.33 — აღწერა, ZRT_BOX_V1 ჯერ არ გაშვებულა. CSV: BOX*.',
+    chipCls: (s) => s.startsWith('L') ? (s.endsWith('★') ? 'bg-cyan-800 text-cyan-50 font-bold' : 'bg-cyan-950 text-cyan-300')
+      : s.startsWith('M') ? 'bg-slate-800 text-slate-300' : 'bg-slate-800 text-slate-400',
+  },
+  {
     // 📈 E1 (EARN_E123_V1, 2026-10-29, user: "E1 chamatebi superchart-shi rogorc rigi") — earnings reaction drift, sealed
     // SUPPORTED (+1.46 pp, 11/11 years; HOLDOUT +0.41). ER = any other earnings reaction day (context). Display only.
     key: 'e1',
@@ -2895,6 +2910,8 @@ export default function SuperchartPanel({
       'FURIE12','FURIE12_R2','FURIE12_RMS','FURIE12_Z','FURIE12_SKILL','FURIE64','FURIE64_R2','FURIE64_RMS','FURIE64_Z','FURIE64_SKILL','FURIE_X4',
       // 🕯 W2 (2026-11-04): opposite dominant wicks on two bars (↑↓ / ↓↑), bar-2 body vs bar-1 body, colours, wick %s, strict WP too
       'W2','W2_POS','W2_COL','W2_W1','W2_W2','W2_STRICT',
+      // 📦 BOX (2026-11-08): wide high base — position third, first lower-third close, box high / low, range %, age
+      'BOX','BOX_FIRST','BOX_HI','BOX_LO','BOX_RNG','BOX_AGE',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
       'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -3218,6 +3235,7 @@ export default function SuperchartPanel({
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
       b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '',
+      b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
