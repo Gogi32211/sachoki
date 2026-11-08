@@ -4875,6 +4875,26 @@ def api_analytics_quick_check_columns():
     return {"columns": columns()}
 
 
+@app.get("/api/analytics/quick-check/catalogue")
+def api_analytics_quick_check_catalogue():
+    """⚡🧩 every lake atom (Superchart marks + Edge fires) and the context bins, for the Superchart-style picker."""
+    from analytics.quick_check import catalogue
+    return catalogue()
+
+
+@app.post("/api/analytics/quick-check/terms/start")
+def api_analytics_quick_check_terms_start(body: dict = Body(...)):
+    """⚡🧩 quick check on Superchart signals (lake atoms, AND / NOT / within n bars) → raw returns vs same-day and random, by year / era."""
+    from analytics import jobs
+    from analytics.quick_check import run_terms
+    terms = body.get("terms") or []; H = [h for h in (body.get("h") or ["h5", "h10", "h20"]) if h in ("h5", "h10", "h20", "book60")]
+    lo, hi = str(body.get("from") or "2004-01-01"), str(body.get("to") or "2099-12-31")
+    if not isinstance(terms, list) or not terms:
+        return {"error": "terms = [{atom, not?, window?, in?}]"}
+    return {"job": jobs.start("quick-terms", {"n_terms": len(terms), "h": H},
+                              lambda log, stop: run_terms(terms, H, lo, hi, 20, log=log, stop=stop), heavy=False)}
+
+
 @app.post("/api/analytics/quick-check/start")
 def api_analytics_quick_check_start(body: dict = Body(...)):
     """⚡ quick signal check (analytics/quick_check.py): WHERE condition on the 1D bars → raw next-open → close+h returns, vs same-day

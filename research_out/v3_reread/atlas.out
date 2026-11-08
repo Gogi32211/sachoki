@@ -1,0 +1,12 @@
+[   11s] outcomes ready
+[   12s] 0 / 2259 atoms · 3 rows
+[   56s] 200 / 2259 atoms · 540 rows
+[   95s] 400 / 2259 atoms · 1137 rows
+[  104s] 600 / 2259 atoms · 1710 rows
+[  112s] 800 / 2259 atoms · 2268 rows
+[  154s] 1400 / 2259 atoms · 3663 rows
+[  163s] 1600 / 2259 atoms · 4155 rows
+[  171s] 1800 / 2259 atoms · 4689 rows
+[  185s] 2000 / 2259 atoms · 5268 rows
+[  196s] 2200 / 2259 atoms · 5847 rows
+[  197s] done 5997 {('book60', 'NULL'): 1425, ('book60', 'SUPPORTED'): 410, ('book60', 'WEAK'): 164, ('h10', 'NULL'): 1524, ('h10', 'SUPPORTED'): 284, ('h10', 'WEAK'): 191, ('h20', 'NULL'): 1423, ('h20', 'SUPPORTED'): 398, ('h20', 'WEAK'): 178}

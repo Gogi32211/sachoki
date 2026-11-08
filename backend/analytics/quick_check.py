@@ -101,3 +101,114 @@ def run(where, horizons=(5, 10, 20), lo="2018-01-01", hi="2099-12-31", liquid=Fa
     out["secs"] = round(time.time() - t0, 1)
     say(100, "მზადაა")
     return out
+
+
+# ───────────── 🧩 Superchart-signal mode (user 2026-11-08: "rogorc superchartze vxedav iseve rom iyos, yvela ojaxi da signali") ─────────────
+# The same check on the Analytics lake: terms = Superchart marks / Edge fires (lake atoms, the miner's catalogue) + context bins,
+# AND / NOT / "within the last n bars" exactly like the 🧪 console (engine.rows_for). Universe = the lake's eligible bars (≥ $8, ≥ $3M
+# a day), 2004 → today; outcome = RAW % (lake R_h*: next open → close of bar h; Book60 = the Book exit), vs same-day eligible average,
+# vs random same-size picks from the same days (normal approximation of the per-day sample mean), by year and by era (Protocol v3).
+_Q = {}
+
+
+def catalogue():
+    from .engine import Store
+    from .bar_atoms import DENSE_LABEL, STATE
+    st = Store.get()
+    if _Q.get("cat_built") != st.built:                              # first date an atom fires (the meta 'coverage' is not that)
+        day = np.asarray(st.day); days = np.asarray(st.days)
+        _Q["first"] = {n: str(days[day[np.asarray(st.atom_rows(n))].min()]) for n, r in zip(st.meta["names"], st.nrows) if int(r) >= 50}
+        _Q["cat_built"] = st.built
+    atoms = [{"name": n, "family": f, "kind": k, "rows": int(r), "first": _Q["first"].get(n)}
+             for n, k, f, r in zip(st.meta["names"], st.meta["kind"], st.meta["family"], st.nrows) if int(r) >= 50]
+    dense = [{"name": n, "label": DENSE_LABEL.get(n, n), "values": STATE.get(n) or [f"q{i + 1}" for i in range(5)]} for n in st.meta["dense"] if n in DENSE_LABEL]
+    return {"atoms": atoms, "dense": dense, "built": st.built}
+
+
+def _outcomes():
+    from .engine import Store
+    st = Store.get()
+    if _Q.get("built") == st.built:
+        return _Q
+    import pyarrow.parquet as pq
+    from . import paths
+    cols = ["R_h5", "R_h10", "R_h20", "R_book60", "matured_h5", "matured_h10", "matured_h20", "matured_book60"]
+    O = pq.read_table(paths.OUTCOMES, columns=cols).to_pandas()
+    today = time.strftime("%Y-%m-%d"); elig = np.asarray(st.elig); day = np.asarray(st.day).astype(np.int64); ND = len(st.days)
+    _Q.clear(); _Q["built"] = st.built
+    for h in ("h5", "h10", "h20", "book60"):
+        r = O[f"R_{h}"].to_numpy(np.float64); mat = O[f"matured_{h}"]
+        ok = elig & np.isfinite(r) & mat.notna().to_numpy() & (mat.fillna("9999").astype(str).to_numpy() <= today)
+        n = np.bincount(day[ok], minlength=ND).astype(float); s = np.bincount(day[ok], r[ok], minlength=ND); s2 = np.bincount(day[ok], r[ok] ** 2, minlength=ND)
+        up = np.bincount(day[ok], (r[ok] > 0).astype(float), minlength=ND)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            mu = s / n; var = s2 / n - mu ** 2
+        _Q[h] = {"r": r, "ok": ok, "mu": mu, "var": var, "n": n, "up": up / np.maximum(n, 1)}
+    t = pq.read_table(paths.BARS, columns=["sym"], read_dictionary=["sym"]).column("sym").combine_chunks()
+    _Q["sym_dict"] = np.asarray(t.dictionary.to_pylist(), dtype=object); _Q["sym_idx"] = np.asarray(t.indices).astype(np.int64)
+    return _Q
+
+
+def run_terms(terms, horizons=("h5", "h10", "h20"), lo="2004-01-01", hi="2099-12-31", show=20, log=None, stop=None):
+    from .engine import Store, rows_for
+    t0 = time.time()
+
+    def say(p, m):
+        if stop is not None and stop.is_set():
+            raise RuntimeError("შეჩერდა")
+        if log:
+            log(p, f"[{time.time() - t0:4.1f}s] {m}")
+    if not terms:
+        return {"error": "აირჩიე ერთი სიგნალი მაინც"}
+    st = Store.get(); say(5, "შედეგების ჩატვირთვა"); Q = _outcomes()
+    days = np.asarray(st.days); day_all = np.asarray(st.day).astype(np.int64)
+    say(25, "სიგნალის ბარები")
+    try:
+        R0 = rows_for(st, terms, lo, hi)
+    except Exception as e:
+        return {"error": f"პირობის შეცდომა: {str(e)[:200]}"}
+    H = [h for h in horizons if h in ("h5", "h10", "h20", "book60")] or ["h10"]
+    out = {"terms": terms, "n": int(len(R0)), "tickers": int(len(np.unique(np.asarray(st.tid)[R0]))) if len(R0) else 0,
+           "first": str(days[day_all[R0].min()]) if len(R0) else None, "last": str(days[day_all[R0].max()]) if len(R0) else None, "horizons": []}
+    if len(R0) < 20:
+        out["error"] = f"მხოლოდ {len(R0)} სიგნალის ბარი — გასაზომად ცოტაა (≥ 20)"
+        return out
+    rng = np.random.default_rng(1); YR = np.array([int(x[:4]) for x in days], np.int16)
+    ERAS = (("2004-07", 2004, 2007), ("2008-12", 2008, 2012), ("2013-17", 2013, 2017), ("2018-21", 2018, 2021), ("2022-26", 2022, 2099))
+    for i, h in enumerate(H):
+        say(40 + 50 * i // len(H), HZ_KA.get(h, h))
+        q = Q[h]; R = R0[q["ok"][R0]]
+        if len(R) < 20:
+            out["horizons"].append({"h": h, "n": int(len(R))}); continue
+        r = q["r"][R]; d = day_all[R]; mu = q["mu"][d]; vs = r - mu
+        ud, k = np.unique(d, return_counts=True); m_d, v_d = q["mu"][ud], np.nan_to_num(q["var"][ud])
+        sims = (k[None, :] * (m_d[None, :] + np.sqrt(v_d / k)[None, :] * rng.standard_normal((2000, len(ud))))).sum(1) / k.sum()
+        yrs = []
+        for y in np.unique(YR[d]):
+            mm = YR[d] == y; yrs.append({"year": str(int(y)), "n": int(mm.sum()), "up": round(float((r[mm] > 0).mean() * 100), 1),
+                                         "mean": round(float(r[mm].mean()), 2), "median": round(float(np.median(r[mm])), 2), "vs_day": round(float(pd.Series(vs[mm]).groupby(d[mm]).mean().mean()), 2)})
+        eras = []
+        for en, a, b in ERAS:
+            mm = (YR[d] >= a) & (YR[d] <= b)
+            if mm.sum() >= 20:
+                x = pd.Series(vs[mm]).groupby(d[mm]).mean(); t = x.mean() / (x.std(ddof=1) / np.sqrt(len(x))) if len(x) > 2 else 0
+                eras.append({"era": en, "n": int(mm.sum()), "up": round(float((r[mm] > 0).mean() * 100), 1), "mean": round(float(r[mm].mean()), 2),
+                             "vs_day": round(float(x.mean()), 2), "state": "works" if x.mean() > 0 and t > 1.96 else ("against" if x.mean() < 0 and t < -1.96 else "flat")})
+        dser = pd.Series(vs).groupby(d).mean(); se = dser.std(ddof=1) / np.sqrt(len(dser))
+        out["horizons"].append({"h": h, "n": int(len(r)), "days": int(len(ud)), "up": round(float((r > 0).mean() * 100), 1), "mean": round(float(r.mean()), 2),
+                                "median": round(float(np.median(r)), 2), "p10": round(float(np.percentile(r, 10)), 2), "p90": round(float(np.percentile(r, 90)), 2),
+                                "day_up": round(float(q["up"][d].mean() * 100), 1), "day_mean": round(float(mu.mean()), 2),
+                                "vs_day_mean": round(float(dser.mean()), 2), "vs_day_median": round(float(np.median(vs)), 2), "t": round(float(dser.mean() / se), 2),
+                                "rand_mean": round(float(sims.mean()), 2), "rand_lo": round(float(np.percentile(sims, 2.5)), 2), "rand_hi": round(float(np.percentile(sims, 97.5)), 2),
+                                "rand_p": round(float((sims >= r.mean()).mean() * 100), 1), "years_pos": f"{sum(y['vs_day'] > 0 for y in yrs)}/{len(yrs)}",
+                                "years": yrs, "eras": eras,
+                                "v3": "SUPPORTED" if dser.mean() >= 0.19 and dser.mean() / se > 1.96 and len(ud) >= 200 else ("WEAK" if dser.mean() >= 0.095 and dser.mean() / se > 1.96 else "NULL")})
+    h = H[len(H) // 2]; q = Q[h]; ex = R0[np.argsort(day_all[R0])][-int(show or 0):] if show else []
+    out["examples_h"] = h
+    out["examples"] = [{"ticker": str(Q["sym_dict"][Q["sym_idx"][x]]).split("~")[0], "date": str(days[day_all[x]]),
+                        "ret": round(float(q["r"][x]), 2) if q["ok"][x] else None} for x in ex]
+    out["secs"] = round(time.time() - t0, 1); say(100, "მზადაა")
+    return out
+
+
+HZ_KA = {"h5": "5 დღე", "h10": "10 დღე", "h20": "20 დღე", "book60": "Book60"}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import AnalyticsCanvas from './AnalyticsCanvas'
 import MotionLab from './MotionLab'
 import StudiesPanel from './StudiesPanel'
@@ -190,11 +190,139 @@ function Report({ r }) {
 }
 
 // ─────────────────────────── ⚡ quick signal check (analytics/quick_check.py) ───────────────────────────
+// two modes: 🧩 Superchart signals (lake atoms grouped by their Superchart row, the same chips) and ⌨ SQL on the app's bars table.
+function QuickCheck() {
+  const [mode, setMode] = useState(() => { try { return localStorage.getItem('sachoki_quick_mode') || 'signals' } catch (_) { return 'signals' } })
+  const set = m => { setMode(m); try { localStorage.setItem('sachoki_quick_mode', m) } catch (_) {} }
+  return <div>
+    <div className="flex gap-1 mb-3 text-[13px]">
+      {[['signals', '🧩 Superchart-ის სიგნალები'], ['sql', '⌨ SQL (app-ის სვეტები)']].map(([k, l]) => <button key={k} onClick={() => set(k)}
+        className={`px-3 py-1 rounded border ${mode === k ? 'border-sky-500 bg-sky-900/40 text-sky-100' : 'border-slate-700 text-slate-400 hover:bg-slate-800'}`}>{l}</button>)}
+    </div>
+    {mode === 'signals' ? <QuickSignals /> : <QuickSQL />}
+  </div>
+}
+
+const QS_ROW_ORDER = ['EDGE', 'EDGE (20 წ.)', 'T/Z', 'TZ', 'L', 'L-line', 'COMBO', 'ULTRA', 'VOL', 'GAP', 'BW', 'suffix', 'RSI2', 'Wyckoff', '⚛️', 'CTX', 'GOG', 'FLY', 'PARA']
+const QS_HZ = [['h5', '5 დღე'], ['h10', '10 დღე'], ['h20', '20 დღე'], ['book60', 'Book60']]
+function QuickSignals() {
+  const atomLabel = useAtomLabels()
+  const [cat, setCat] = useState(null); const [q, setQ] = useState(''); const [openRows, setOpenRows] = useState({})
+  const [terms, setTerms] = useState(() => { try { return JSON.parse(localStorage.getItem('sachoki_quick_terms') || '[]') } catch (_) { return [] } })
+  const [hz, setHz] = useState(['h5', 'h10', 'h20']); const [lo, setLo] = useState('2004-01-01'); const [hi, setHi] = useState('')
+  const [job, setJob] = useState(null); const [res, setRes] = useState(null); const [yearsOf, setYearsOf] = useState(null)
+  useEffect(() => { api.analyticsQuickCatalogue().then(setCat).catch(() => setCat({ atoms: [], dense: [] })) }, [])
+  useEffect(() => { try { localStorage.setItem('sachoki_quick_terms', JSON.stringify(terms)) } catch (_) {} }, [terms])
+  const groups = useMemo(() => {
+    if (!cat) return []
+    const g = {}
+    for (const a of cat.atoms) {
+      const L = atomLabel(a.name); const row = L.row || a.family || '—'
+      if (q && !(`${L.label} ${L.full} ${a.name} ${row}`.toLowerCase().includes(q.toLowerCase()))) continue
+      ;(g[row] = g[row] || []).push({ ...a, L })
+    }
+    const rank = r => { const i = QS_ROW_ORDER.indexOf(r); return i < 0 ? 100 : i }
+    return Object.entries(g).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]))
+  }, [cat, q, atomLabel])
+  const add = t => setTerms(ts => ts.some(x => x.atom === t.atom && JSON.stringify(x.in) === JSON.stringify(t.in)) ? ts : [...ts, t])
+  const upd = (i, patch) => setTerms(ts => ts.map((t, j) => j === i ? { ...t, ...patch } : t))
+  const del = i => setTerms(ts => ts.filter((_, j) => j !== i))
+  const toggleDense = (name, v) => setTerms(ts => {
+    const i = ts.findIndex(t => t.atom === name)
+    if (i < 0) return [...ts, { atom: name, in: [v] }]
+    const vals = ts[i].in.includes(v) ? ts[i].in.filter(x => x !== v) : [...ts[i].in, v].sort()
+    return vals.length ? ts.map((t, j) => j === i ? { ...t, in: vals } : t) : ts.filter((_, j) => j !== i)
+  })
+  const run = () => {
+    setRes(null); setYearsOf(null)
+    api.analyticsQuickTermsStart(terms, hz, lo, hi || '2099-12-31').then(v => {
+      if (!v.job) { setRes({ error: v.error }); return }
+      const tick = async () => { try { const j = await api.analyticsJob(v.job, 5); setJob(j); if (j.state !== 'running') { setRes(j.result || { error: j.state }); return } } catch (_) {} setTimeout(tick, 700) }
+      tick()
+    }).catch(e => setRes({ error: String(e) }))
+  }
+  const busy = job?.state === 'running'
+  const denseLabel = n => cat?.dense?.find(d => d.name === n)
+  const termText = t => {
+    if (t.in) { const d = denseLabel(t.atom); return `${d?.label || t.atom}: ${t.in.map(v => d?.values?.[v] ?? v).join(' / ')}` }
+    const L = atomLabel(t.atom); return `${L.row ? L.row + ' · ' : ''}${L.label}`
+  }
+  const verdict = x => x.rand_p <= 5 && x.vs_day_mean > 0 ? ['✓', 'text-emerald-300', 'შემთხვევითი ასე კარგს იშვიათად აკეთებს'] : x.rand_p >= 95 && x.vs_day_mean < 0 ? ['▼', 'text-red-300', 'შემთხვევითზე სისტემურად უარესია'] : ['≈', 'text-slate-400', 'შემთხვევითისგან არ განსხვავდება']
+  const H = res?.horizons || []
+  return (
+    <div className="text-[13px] max-w-6xl">
+      <p className="text-slate-400 max-w-4xl">აირჩიე სიგნალები ისევე, როგორც Superchart-ზე ხედავ (ოჯახები = Superchart-ის ხაზები). რამდენიმე სიგნალი = ერთ ბარზე ყველა ერთად (AND). ყოველ სიგნალს შეგიძლია მისცე „არა“ ან „ბოლო N ბარში“. ყიდვა მომდევნო დღის გახსნაზე, გაყიდვა h ბარის შემდეგ დახურვაზე — ნედლი %. აქციები: ≥ $8 და ≥ $3M დღეში, 2004 → დღემდე.</p>
+      <div className="mt-2 rounded border border-sky-900/60 bg-slate-900/40 p-2 min-h-[44px]">
+        {!terms.length ? <span className="text-slate-500">ჯერ არაფერია არჩეული — დააჭირე სიგნალს ქვემოთ.</span> :
+          <div className="flex flex-wrap gap-2">{terms.map((t, i) => <span key={i} className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border ${t.not ? 'border-red-800 bg-red-950/30' : 'border-sky-700 bg-sky-950/40'}`}>
+            {i > 0 && <span className="text-slate-500 text-[11px] mr-1">AND</span>}
+            <span className={t.in ? 'text-amber-200' : atomLabel(t.atom).cls} title={t.atom}>{t.not ? 'არა ' : ''}{termText(t)}</span>
+            {!t.in && <button onClick={() => upd(i, { not: !t.not })} className={`text-[10px] px-1 rounded border ${t.not ? 'border-red-600 text-red-200' : 'border-slate-600 text-slate-400'}`} title="ეს სიგნალი ამ ბარზე არ უნდა იყოს">არა</button>}
+            {!t.in && <label className="text-[10px] text-slate-400" title="სიგნალი ამ ბარზე ან ბოლო N ბარში (1 = მხოლოდ ამ ბარზე)">ბოლო <input type="number" min={1} max={60} value={(t.window ?? 0) + 1} onChange={e => { const n = Math.max(1, Math.min(60, +e.target.value || 1)); upd(i, { window: n > 1 ? n - 1 : undefined }) }} className="w-10 bg-slate-900 border border-slate-700 rounded px-0.5" /> ბ.</label>}
+            <button onClick={() => del(i)} className="text-slate-500 hover:text-red-300">✕</button></span>)}
+            <button onClick={() => setTerms([])} className="text-[11px] text-slate-500 hover:text-slate-300 ml-auto">✖ გასუფთავება</button></div>}
+      </div>
+      <div className="flex flex-wrap items-center gap-3 mt-2 text-[12px]">
+        <span className="text-slate-400">ჰორიზონტი:</span>{QS_HZ.map(([k, l]) => <label key={k} className="text-slate-300"><input type="checkbox" checked={hz.includes(k)} onChange={e => setHz(h => e.target.checked ? [...h, k] : h.filter(x => x !== k))} /> {l}</label>)}
+        <label className="text-slate-400">დან <input type="date" value={lo} onChange={e => setLo(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
+        <label className="text-slate-400">მდე <input type="date" value={hi} onChange={e => setHi(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1" /></label>
+        <button onClick={run} disabled={busy || !terms.length || !hz.length} className="px-3 py-1 rounded bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white">{busy ? `⚡ ითვლის… ${job.pct}%` : '⚡ შემოწმება'}</button>
+        <span className="text-[11px] text-slate-500">პირველი გაშვება ≈ 20-40 წმ (მონაცემი იტვირთება), შემდეგ უფრო სწრაფი</span>
+      </div>
+
+      {res?.error && <div className="text-amber-300 mt-3">{res.error}</div>}
+      {res && !res.error && <div className="mt-3 rounded border border-slate-800 p-2">
+        <div className="text-slate-300"><b>{res.n.toLocaleString()}</b> სიგნალის ბარი · {res.tickers.toLocaleString()} ტიკერი · {res.first} → {res.last} <span className="text-slate-500">({res.secs} წმ)</span></div>
+        <table className="mt-2 text-[13px]"><thead className="text-slate-500 text-[12px]"><tr>
+          <th className="text-left pr-3 font-medium">ჰორიზონტი</th><th className="px-2 font-medium">ზრდა</th><th className="px-2 font-medium">საშუალო</th><th className="px-2 font-medium">მედიანა</th>
+          <th className="px-2 font-medium" title="10 % ყველაზე ცუდი … 10 % ყველაზე კარგი">10-90 %</th><th className="px-2 font-medium" title="იმავე დღეებში ყველა აქცია (≥ $8, ≥ $3M)">იგივე დღეები</th>
+          <th className="px-2 font-medium" title="სიგნალი მინუს იმავე დღის საშუალო (დღეების საშუალო) · t ≥ 2 ≈ შემთხვევით არ აიხსნება">სხვაობა (t)</th>
+          <th className="px-2 font-medium" title="იმდენივე შემთხვევითი ბარი იმავე დღეებიდან: რამდენ %-ში აკეთებს იგივეს ან უკეთესს">შემთხვევითი</th><th className="px-2 font-medium">წლები +</th><th className="px-2 font-medium" title="Protocol v3: სხვაობა ≥ +0.19 და t ≥ 2, ≥ 200 დღე">v3</th><th /></tr></thead>
+          <tbody>{H.map(x => { const v = x.up != null ? verdict(x) : null; return <Fragment key={x.h}><tr className="border-t border-slate-800">
+            <td className="pr-3 py-1 text-slate-300">{QS_HZ.find(z => z[0] === x.h)?.[1] || x.h}</td>
+            {x.up == null ? <td colSpan={10} className="text-slate-500 px-2">ცოტა მონაცემი ({x.n})</td> : <>
+            <td className="px-2 text-center font-mono">{x.up}%</td><td className={`px-2 text-center font-mono ${tone(x.mean)}`}>{fmt(x.mean)}%</td><td className={`px-2 text-center font-mono ${tone(x.median)}`}>{fmt(x.median)}%</td>
+            <td className="px-2 text-center font-mono text-slate-400">{fmt(x.p10, 1)} … {fmt(x.p90, 1)}</td><td className="px-2 text-center font-mono text-slate-400">{x.day_up}% · {fmt(x.day_mean)}%</td>
+            <td className={`px-2 text-center font-mono ${tone(x.vs_day_mean)}`}>{fmt(x.vs_day_mean)} <span className="text-slate-500">({x.t})</span></td>
+            <td className="px-2 text-center font-mono text-slate-300" title={`შემთხვევითის საშუალო ${fmt(x.rand_mean)}% (95 %: ${fmt(x.rand_lo)} … ${fmt(x.rand_hi)})`}>{x.rand_p}%</td>
+            <td className="px-2 text-center"><button onClick={() => setYearsOf(yearsOf === x.h ? null : x.h)} className="underline decoration-dotted text-slate-300">{x.years_pos}</button></td>
+            <td className={`px-2 text-center text-[12px] ${x.v3 === 'SUPPORTED' ? 'text-emerald-300' : x.v3 === 'WEAK' ? 'text-sky-300' : 'text-slate-500'}`}>{x.v3}</td>
+            <td className={`px-2 ${v[1]}`} title={v[2]}>{v[0]}</td></>}</tr>
+            {x.eras?.length > 0 && <tr><td /><td colSpan={10} className="pb-1 text-[11px] text-slate-400">ეპოქები: {x.eras.map(e => <span key={e.era} className={`mr-3 ${e.state === 'works' ? 'text-emerald-300' : e.state === 'against' ? 'text-red-300' : 'text-slate-500'}`} title={`${e.n} ბარი · ზრდა ${e.up}% · საშუალო ${fmt(e.mean)}%`}>{e.era} {fmt(e.vs_day)}{e.state === 'works' ? ' ✓' : e.state === 'against' ? ' ✗' : ''}</span>)}</td></tr>}
+          </Fragment> })}</tbody></table>
+        {yearsOf != null && (() => { const x = H.find(z => z.h === yearsOf); return x?.years ? <table className="mt-2 text-[12px]"><thead className="text-slate-500"><tr><th className="text-left pr-3 font-medium">წელი</th><th className="px-2 font-medium">n</th><th className="px-2 font-medium">ზრდა</th><th className="px-2 font-medium">საშუალო</th><th className="px-2 font-medium">მედიანა</th><th className="px-2 font-medium">სხვაობა</th></tr></thead>
+          <tbody>{x.years.map(y => <tr key={y.year} className="border-t border-slate-800"><td className="pr-3">{y.year}</td><td className="px-2 text-center text-slate-400">{y.n}</td><td className="px-2 text-center font-mono">{y.up}%</td><td className={`px-2 text-center font-mono ${tone(y.mean)}`}>{fmt(y.mean)}%</td><td className={`px-2 text-center font-mono ${tone(y.median)}`}>{fmt(y.median)}%</td><td className={`px-2 text-center font-mono ${tone(y.vs_day)}`}>{fmt(y.vs_day)}</td></tr>)}</tbody></table> : null })()}
+        <div className="text-[12px] text-slate-400 mt-2">ბოლო სიგნალები ({QS_HZ.find(z => z[0] === res.examples_h)?.[1]}): {(res.examples || []).map((e, i) => <span key={i} className="mr-3 font-mono"><span className="text-slate-200">{e.ticker}</span> {e.date.slice(2)} <span className={tone(e.ret)}>{e.ret == null ? '…' : fmt(e.ret) + '%'}</span></span>)}</div>
+      </div>}
+
+      <div className="mt-4 flex items-center gap-2">
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="სიგნალის ძებნა (T1, L46, Washout, VB …)" className="w-80 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[12px]" />
+        <button onClick={() => setOpenRows(Object.fromEntries(groups.map(([r]) => [r, true])))} className="text-[11px] text-slate-400 hover:text-slate-200">▾ ყველა გახსნა</button>
+        <button onClick={() => setOpenRows({})} className="text-[11px] text-slate-400 hover:text-slate-200">▸ ყველა დახურვა</button>
+        <span className="text-[11px] text-slate-500">{cat ? `${cat.atoms.length.toLocaleString()} სიგნალი · ${groups.length} ოჯახი` : 'იტვირთება…'}</span>
+      </div>
+      <div className="mt-2 rounded border border-slate-800">
+        <div className="px-2 py-1.5 border-b border-slate-800"><span className="text-[12px] text-amber-200 font-semibold mr-2">კონტექსტი</span>
+          {(cat?.dense || []).map(d => { const t = terms.find(x => x.atom === d.name); return <span key={d.name} className="inline-block mr-3 mb-1 text-[11px]"><span className="text-slate-400 mr-1">{d.label}:</span>
+            {d.values.map((v, i) => <button key={i} onClick={() => toggleDense(d.name, i)} className={`mr-0.5 px-1 rounded border ${t?.in?.includes(i) ? 'border-amber-500 bg-amber-900/40 text-amber-100' : 'border-slate-700 text-slate-400 hover:bg-slate-800'}`}>{v}</button>)}</span> })}
+          <div className="text-[10px] text-slate-500">q1 … q5 = ყველაზე დაბალი … ყველაზე მაღალი 20 % (მაგ. RSI q1 = გადაყიდული, ret 20 დ. q1 = ყველაზე დიდი ვარდნა).</div></div>
+        {groups.map(([row, xs]) => { const op = q ? true : !!openRows[row]; return <div key={row} className="border-t border-slate-800 first:border-t-0">
+          <button onClick={() => setOpenRows(o => ({ ...o, [row]: !o[row] }))} className="w-full text-left px-2 py-1 text-[12px] text-slate-200 hover:bg-slate-800/50"><span className="font-semibold">{op ? '▾' : '▸'} {row}</span> <span className="text-slate-500">({xs.length})</span></button>
+          {op && <div className="px-2 pb-2 flex flex-wrap gap-1">{xs.sort((a, b) => b.rows - a.rows).map(a => { const on = terms.some(t => t.atom === a.name)
+            return <button key={a.name} onClick={() => add({ atom: a.name })} title={`${a.L.full}\n${a.name} · ${a.rows.toLocaleString()} ბარი${a.first ? ` · ${a.first}-დან` : ''}`}
+              className={`font-mono text-[11px] px-1.5 py-0.5 rounded border ${on ? 'border-sky-500 bg-sky-900/50' : 'border-slate-700 hover:bg-slate-800'} ${a.L.cls}`}>{a.L.label}{a.first && a.first >= '2021' ? <span className="text-amber-400/70 text-[9px]"> 21+</span> : null}</button> })}</div>}
+        </div> })}
+      </div>
+    </div>
+  )
+}
+
+
 // a WHERE condition on the 1D bars table → RAW returns (next open → close after h bars), vs same-day bars and random picks, by year.
 const QC_HIST = 'sachoki_quick_hist'
 const QC_EX = [["t_sig = 'T1' AND rsi_14 < 35", 'T1 + RSI < 35'], ["context_tokens LIKE '%LDP%' AND context_tokens LIKE '%BCT%'", 'CTX: LDP + BCT'],
   ["vol_bucket = 'VB' AND close > open", 'VB მწვანე ბარი'], ["l_sig = 'L46' AND z_sig IS NULL AND rsi_14 < 40", 'L46, Z-ს გარეშე, RSI < 40'], ["sig_p89 = 1", 'P89']]
-function QuickCheck() {
+function QuickSQL() {
   const [where, setWhere] = useState(() => { try { return localStorage.getItem('sachoki_quick_where') || QC_EX[0][0] } catch (_) { return QC_EX[0][0] } })
   const [h, setH] = useState('5,10,20'); const [lo, setLo] = useState('2018-01-01'); const [hi, setHi] = useState(''); const [liq, setLiq] = useState(true)
   const [job, setJob] = useState(null); const [res, setRes] = useState(null); const [cols, setCols] = useState(null); const [q, setQ] = useState(''); const [yearsOf, setYearsOf] = useState(null)
