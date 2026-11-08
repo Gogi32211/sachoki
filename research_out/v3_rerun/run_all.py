@@ -52,6 +52,12 @@ def pick():
     return out
 
 
+def dirty():
+    """tracked files under research_out with uncommitted changes (a study that runpy-runs ANOTHER study's original script writes there)."""
+    o = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "research_out"], cwd=ROOT, capture_output=True, text=True).stdout
+    return {l[3:].strip() for l in o.splitlines() if l.strip()}
+
+
 def busy():
     try:
         ps = subprocess.run(["pgrep", "-fl", "update_all|analytics.orchestrator|n21_atoms|hist_1m_fetch|update_intraday_db"], capture_output=True, text=True).stdout
@@ -86,7 +92,7 @@ def main():
         subprocess.run(["cp", "-cR", src, dst], check=True)                       # APFS clone (copy-on-write)
         for f in glob.glob(f"{dst}/RESULT*.json") + glob.glob(f"{dst}/*.out") + glob.glob(f"{dst}/card.json"):
             os.remove(f)
-        out = os.path.join(dst, "v3.out"); t0 = time.time(); state = "ok"
+        out = os.path.join(dst, "v3.out"); t0 = time.time(); state = "ok"; pre = dirty()
         env = {**os.environ, "PROTOCOL_V3": "1", "PYTHONUNBUFFERED": "1"}
         try:
             with open(out, "w") as fh:
@@ -94,6 +100,10 @@ def main():
             state = "ok" if rc == 0 else f"error rc={rc}"
         except subprocess.TimeoutExpired:
             state = "timeout 60 min"
+        leaked = sorted(dirty() - pre)
+        if leaked:                                                             # restore originals the study touched outside its clone
+            subprocess.run(["git", "checkout", "--"] + leaked, cwd=ROOT)
+            log(f"   restored originals written outside the clone: {leaked}")
         txt = open(out, errors="ignore").read()
         V = {}
         for rp in glob.glob(f"{dst}/RESULT*.json"):
@@ -103,7 +113,7 @@ def main():
                 pass
         T[s["dir"]] = {"name": s["name"], "script": s["script"], "state": state, "secs": round(time.time() - t0),
                        "switch": sorted(set(re.findall(r"\[V3-SWITCH\] ([^\n]+)", txt))), "v3_bar": "[V3-VERDICT]" in txt,
-                       "v2": s["v2"], "v3": V, "tail": txt.strip().splitlines()[-3:] if state != "ok" else []}
+                       "v2": s["v2"], "v3": V, "leaked": leaked, "tail": txt.strip().splitlines()[-3:] if state != "ok" else []}
         json.dump(T, open(TABLE, "w"), ensure_ascii=False, indent=1)
         log(f"[{i + 1}/{len(S)}] {s['dir']}: {state} {round(time.time() - t0)} s · v2 {list(s['v2'].values())[:4]} → v3 {list(V.values())[:4]}")
         write_md(T)

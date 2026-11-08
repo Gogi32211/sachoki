@@ -1611,7 +1611,7 @@ function Regime({ R }) {
 // 🌊 who is in this situation today (analytics/clouds.today) — click a ticker → Superchart with this situation's ☁️ cloud on
 const SECTOR_KA = { Technology: 'ტექნოლოგიები', Healthcare: 'ჯანდაცვა', Industrials: 'მრეწველობა', Financials: 'ფინანსები', Materials: 'მასალები',
   'Consumer Discretionary': 'სამომხმარებლო (არაძირითადი)', 'Consumer Staples': 'სამომხმარებლო (ძირითადი)', 'Real Estate': 'უძრავი ქონება',
-  'Communication Services': 'კომუნიკაციები', Utilities: 'კომუნალური', Energy: 'ენერგეტიკა' }
+  'Communication Services': 'კომუნიკაციები', Utilities: 'კომუნალური', Energy: 'ენერგეტიკა', 'Funds & Notes': 'ფონდები / ობლიგაციები / პრივილეგირებული', SPAC: 'SPAC (ცარიელი კომპანიები)' }
 function TodayPanel({ f, onClose }) {
   const [r, setR] = useState(null); const [grp, setGrp] = useState('situation')
   const [bySector, setBySector] = useState(() => { try { return localStorage.getItem('sachoki_today_bysector') !== '0' } catch (_) { return true } })

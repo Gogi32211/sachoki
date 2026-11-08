@@ -4978,7 +4978,9 @@ def api_analytics_situation_today(body: dict = Body(...)):
         import json as _json
         from studio.paths import ANALYTICS_DB as _ADB
         rows = out.get("rows") or []
-        smap = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "sector_map.json")))
+        _dd_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+        _ext = os.path.join(_dd_, "sector_map_ext.json")       # + Massive SIC / name-description fill (sector_map_massive.py, sector_map_text.py)
+        smap = _json.load(open(_ext if os.path.exists(_ext) else os.path.join(_dd_, "sector_map.json")))
         miss = [r["ticker"] for r in rows if not smap.get(r["ticker"])]
         db = {}
         if miss:
