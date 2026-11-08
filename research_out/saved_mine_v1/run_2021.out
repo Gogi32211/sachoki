@@ -1,0 +1,60 @@
+[    0s] mode 2021 rows 3615457 select 1640690 check 1818460
+[    0s] S1 19617 rows 📈hv_day ∧ 🔃choch_dn
+[    1s] C1 6817 rows code[3 terms] (🕳breakdown ∧ 🪤bear_trap ∧ ⬇range_low ∧ 🔽bos_dn ∧ 🔻imp_dn@5 ∧…)
+[    1s] S2 421989 rows 🕳breakdown ∧ 🪤bear_trap
+[    1s] S3 303373 rows 🏜vdry@5 ∧ 📉lv_day@5
+[    2s] S4 314381 rows 📢hv_bo ∧ 🚀breakout
+[    2s] S5 104011 rows 🔄choch_up@5 ∧ 🔂rc50@5
+[    3s] S6 106024 rows 🔄choch_up@5 ∧ 🔁rc20@10
+[    3s] S7 343629 rows 🔂rc50@10 ∧ 🔁rc20@10
+[    3s] S8 60718 rows 🔇lowvol_pb@5 ∧ 🏜vdry@5
+[    3s] S9 276463 rows 🕳breakdown@5 ∧ 🔻imp_dn@5
+[    4s] S10 43358 rows 🕳breakdown@5 ∧ 🌋climax@5
+[    4s] S11 499371 rows 🕳breakdown@5 ∧ ⬇range_low@5
+[    4s] S12 65627 rows 🔂rc50@10 ∧ 🌀coil@10
+[    4s] S13 40370 rows 🔂rc50@10 ∧ 🌀coil
+[    4s] C2 770 rows code[3 terms] (🔂rc50@10 ∧ 🌀coil@10 ∧ 🔁rc20@10…)
+[    5s] S14 253983 rows ✅retest ∧ 🎭fake_up
+[    5s] S15 402804 rows ✅retest ∧ 🚀breakout
+[    5s] C3 1893 rows code[3 terms] (✅retest ∧ 🎭fake_up ∧ 🚀breakout ∧ 📢hv_bo ∧ ⬆range_high@5 ∧ 🔼b…)
+[    5s] C4 1580 rows code[3 terms] (✅retest ∧ 🚀breakout ∧ 🎭fake_up ∧ 📢hv_bo ∧ 🔼bos_up ∧ ⬆range_h…)
+[    5s] C5 1582 rows code[3 terms] (✅retest ∧ 🚀breakout ∧ 🎭fake_up ∧ 📢hv_bo ∧ 🔼bos_up ∧ ⬆range_h…)
+[    6s] S16 354616 rows 🔻imp_dn ∧ ⬇range_low
+[   13s] combinations measured 536 (singles/pairs/triples/sequences passing n ≥ 300, ≥ 100 days)
+[   14s] C1 → S15                     sequence SEL +7.05 (med -1.81, n 685, d 318)  CHK +2.39 [+0.82,+3.96] med -5.68 n 2275  yrs 6/6 top20-out -0.59  FMB chk b 1.515 t 1.08
+[   14s] C2                           single   SEL +6.91 (med +4.96, n 312, d 120)  CHK +4.68 [+1.24,+8.11] med -0.60 n 443  yrs 5/5 top20-out +2.05  FMB chk b 3.914 t 1.22
+[   14s] C3 → S15                     sequence SEL +5.73 (med -2.34, n 888, d 278)  CHK +3.72 [+1.93,+5.50] med -8.30 n 1953  yrs 5/6 top20-out -1.29  FMB chk b 2.945 t 1.05
+[   14s] C3 → S14                     sequence SEL +5.69 (med -2.49, n 732, d 253)  CHK +3.37 [+1.60,+5.13] med -8.16 n 1536  yrs 5/6 top20-out -1.29  FMB chk b 2.386 t 1.29
+[   14s] C1 → S4                      sequence SEL +5.42 (med -2.11, n 916, d 375)  CHK +3.92 [+2.41,+5.43] med -7.14 n 2356  yrs 6/6 top20-out -1.77  FMB chk b 3.072 t 2.58
+[   14s] C1 → S14                     sequence SEL +5.39 (med -1.42, n 476, d 262)  CHK +3.50 [+1.53,+5.46] med -6.36 n 1294  yrs 6/6 top20-out -0.99  FMB chk b 2.365 t 1.68
+[   15s] C4                           single   SEL +5.30 (med -1.29, n 492, d 248)  CHK +1.40 [-0.13,+2.93] med -3.63 n 997  yrs 6/6 top20-out +0.16  FMB chk b 0.569 t 0.5
+[   15s] C5                           single   SEL +5.30 (med -1.29, n 492, d 248)  CHK +1.38 [-0.15,+2.91] med -3.63 n 999  yrs 6/6 top20-out +0.15  FMB chk b 0.551 t 0.48
+[   15s] C4 ∧ C5                      pair     SEL +5.30 (med -1.29, n 492, d 248)  CHK +1.40 [-0.13,+2.93] med -3.63 n 997  yrs 6/6 top20-out +0.16  FMB chk b 0.569 t 0.5
+[   15s] C3 → S4                      sequence SEL +4.94 (med -2.59, n 610, d 256)  CHK -0.34 [-2.38,+1.71] med -10.59 n 1381  yrs 2/6 top20-out -4.14  FMB chk b -1.117 t -0.52
+[   15s] S15 ∧ C3                     pair     SEL +4.83 (med -1.10, n 331, d 137)  CHK +2.48 [-0.61,+5.57] med -8.25 n 649  yrs 5/6 top20-out -1.68  FMB chk b 2.036 t 0.84
+[   15s] C3                           single   SEL +4.71 (med -1.64, n 621, d 186)  CHK +4.85 [+2.11,+7.59] med -7.62 n 1242  yrs 5/6 top20-out -0.06  FMB chk b 4.624 t 1.83
+[   15s] S15 → C4                     sequence SEL +4.65 (med -1.60, n 341, d 205)  CHK +1.83 [+0.02,+3.65] med -3.29 n 684  yrs 5/6 top20-out -0.67  FMB chk b 1.095 t 1.0
+[   15s] S15 → C5                     sequence SEL +4.65 (med -1.60, n 341, d 205)  CHK +1.80 [-0.01,+3.61] med -3.34 n 686  yrs 5/6 top20-out -0.69  FMB chk b 1.065 t 0.98
+[   16s] S2 → C1                      sequence SEL +4.55 (med -1.46, n 1080, d 101)  CHK +3.90 [+1.56,+6.25] med -6.88 n 1769  yrs 5/6 top20-out +0.31  FMB chk b 4.946 t 2.19
+[   16s] S15 → C3                     sequence SEL +4.44 (med -1.40, n 445, d 159)  CHK +3.90 [+1.22,+6.58] med -7.72 n 899  yrs 5/6 top20-out -0.51  FMB chk b 3.385 t 1.67
+[   16s] C4 → S14                     sequence SEL +4.38 (med -2.11, n 730, d 307)  CHK +0.82 [-0.36,+2.00] med -3.46 n 1404  yrs 4/6 top20-out -0.69  FMB chk b 0.633 t 0.87
+[   16s] C5 → S14                     sequence SEL +4.38 (med -2.11, n 730, d 307)  CHK +0.82 [-0.36,+2.00] med -3.50 n 1408  yrs 4/6 top20-out -0.70  FMB chk b 0.636 t 0.87
+[   16s] S11 → C1                     sequence SEL +4.32 (med -1.34, n 1096, d 106)  CHK +3.63 [+1.42,+5.85] med -6.88 n 1728  yrs 5/6 top20-out +0.18  FMB chk b 4.49 t 2.8
+[   16s] C4 → S15                     sequence SEL +4.06 (med -1.64, n 1024, d 355)  CHK +2.55 [+1.39,+3.71] med -3.22 n 1883  yrs 5/6 top20-out -0.05  FMB chk b 2.216 t 2.58
+[   16s] C5 → S15                     sequence SEL +4.06 (med -1.64, n 1024, d 355)  CHK +2.54 [+1.38,+3.71] med -3.24 n 1887  yrs 5/6 top20-out -0.07  FMB chk b 2.214 t 2.58
+[   16s] C3 → S16                     sequence SEL +3.36 (med -3.86, n 307, d 114)  CHK +0.53 [-3.89,+4.94] med -6.76 n 288  yrs 3/6 top20-out -5.32  FMB chk b -0.226 t -0.08
+[   17s] C1 → S2                      sequence SEL +3.35 (med -1.75, n 3805, d 471)  CHK +1.87 [+0.50,+3.25] med -7.24 n 5338  yrs 3/6 top20-out +0.03  FMB chk b 2.768 t 1.31
+[   17s] C1                           single   SEL +3.33 (med -1.59, n 2212, d 109)  CHK +4.51 [+2.97,+6.05] med -6.51 n 4521  yrs 6/6 top20-out +0.77  FMB chk b 4.75 t 2.98
+[   17s] S10 ∧ S14                    pair     SEL +3.15 (med -2.92, n 339, d 219)  CHK -5.80 [-8.17,-3.43] med -8.49 n 450  yrs 3/6 top20-out -6.36  FMB chk b -6.239 t -3.21
+[   17s] S2 ∧ S3 ∧ S9                 triple   SEL -2.79 (med -4.78, n 2356, d 426)  CHK -4.50 [-5.95,-3.05] med -7.14 n 1602  yrs 1/6 top20-out -3.36  FMB chk b -3.614 t -4.18
+[   17s] S5 ∧ S11                     pair     SEL -2.83 (med -5.16, n 512, d 255)  CHK -3.18 [-5.12,-1.24] med -4.45 n 588  yrs 1/6 top20-out -4.22  FMB chk b -2.106 t -1.77
+[   17s] S3 ∧ S4 ∧ S7                 triple   SEL -2.84 (med -4.72, n 623, d 262)  CHK -2.12 [-4.62,+0.39] med -5.52 n 696  yrs 1/6 top20-out -3.78  FMB chk b -2.283 t -1.72
+[   17s] S5 ∧ S9                      pair     SEL -2.85 (med -5.42, n 352, d 192)  CHK -4.25 [-6.41,-2.08] med -5.61 n 400  yrs 0/6 top20-out -5.13  FMB chk b -3.306 t -2.42
+[   17s] S3 ∧ S4 ∧ S14                triple   SEL -2.97 (med -3.71, n 594, d 277)  CHK +1.83 [-1.00,+4.65] med -4.36 n 616  yrs 3/6 top20-out -2.14  FMB chk b 1.305 t 1.05
+[   18s] S3 ∧ S4 ∧ S15                triple   SEL -3.04 (med -3.40, n 2173, d 466)  CHK -1.47 [-2.81,-0.13] med -5.76 n 2296  yrs 0/6 top20-out -2.00  FMB chk b -1.539 t -1.8
+[   18s] S3 ∧ S7 ∧ S11                triple   SEL -3.08 (med -6.10, n 442, d 231)  CHK -4.83 [-6.94,-2.72] med -7.36 n 317  yrs 1/6 top20-out -6.10  FMB chk b -3.511 t -3.05
+[   18s] S5 ∧ S9 ∧ S11                triple   SEL -3.10 (med -5.65, n 307, d 166)  CHK -3.65 [-6.21,-1.08] med -5.48 n 343  yrs 0/6 top20-out -5.11  FMB chk b -2.727 t -2.34
+[   18s] S3 ∧ S6 ∧ S14                triple   SEL -3.24 (med -4.93, n 389, d 174)  CHK +0.28 [-2.23,+2.79] med -3.15 n 298  yrs 1/6 top20-out -4.03  FMB chk b 0.071 t 0.07
+[   18s] S8 → S10                     sequence SEL -3.58 (med -5.31, n 737, d 337)  CHK -4.08 [-5.59,-2.56] med -7.09 n 640  yrs 1/6 top20-out -6.66  FMB chk b -3.655 t -1.87
+[   19s] tested 536 | select→check rank ρ 0.225 | top-25 by select: mean CHK 2.226 vs all -0.811
+[   19s] done
