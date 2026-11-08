@@ -7541,6 +7541,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _furie_attach(result, ticker)
         except Exception:
             log.debug("furie attach skipped", exc_info=True)
+        # 🏛 TR (2026-11-08, user "rame universaluri gvinda wyckofffivit" → "ki, a gaakete"): symmetric Wyckoff trading range —
+        # impulse (BC / SC) → AR box, climax-less drift bases, touch ceiling / floor, Spring / UT / LPS / LPSY / ATTACK / SOS / SOW,
+        # name RA / D / A / RD only on the exit bar — backend/tr_range.py (prototype research_out/tr_proto_v1). Display, causal.
+        try:
+            from tr_range import attach_bars as _tr_attach
+            _tr_attach(result, ticker)
+        except Exception:
+            log.debug("tr attach skipped", exc_info=True)
         # 📦 BOX (2026-11-08, user "BOX-is gansazgvreba app-shi … BOX + zone retest"): wide high base on this tf's bars — 40-bar
         # range 15-35 %, ≥ 90 % closes > EMA50, EMA50 rising; position L/M/U third, first lower-third close — backend/box_range.py
         try:

@@ -667,6 +667,34 @@ const ROWS = [
       : s.startsWith('M') ? 'bg-slate-800 text-slate-300' : 'bg-slate-800 text-slate-400',
   },
   {
+    // 🏛 TR (2026-11-08, user "rame universaluri gvinda wyckofffivit" → "ki, a gaakete"): symmetric Wyckoff trading range
+    // (backend/tr_range.py). Chips = the bar's events (BC/SC anchor, AR, ST(B)/UT(B), SPRING, UT, LPS, LPSY, ATTACK, CEIL/FLOOR,
+    // SOS→RA/A · SOW→D/RD); otherwise the state: ↑ after rise / ↓ after fall / → flat + the third (L/M/U), ~ = climax-less base.
+    // Causal: the name appears only on the exit bar. Display only, unmeasured.
+    key: 'tr',
+    label: '🏛 TR',
+    getSigs: (b) => b.tr_ev?.length ? b.tr_ev
+      : b.tr_dir ? [`${b.tr_kind === 'DRIFT' ? '~' : ''}${b.tr_dir === 'UP' ? '↑' : b.tr_dir === 'DOWN' ? '↓' : '→'}${b.tr_pos}`]
+      : b.tr_wait ? [`${b.tr_wait}…`] : [],
+    sigTitle: (s, b) => {
+      const ctx = b?.tr_dir === 'UP' ? 'ზრდის შემდეგ — RA (ხელახალი აკუმულაცია) ან D (დისტრიბუცია)'
+        : b?.tr_dir === 'DOWN' ? 'ვარდნის შემდეგ — A (აკუმულაცია) ან RD (ხელახალი დისტრიბუცია)' : b?.tr_dir === 'FLAT' ? 'გვერდითი ბაზა' : ''
+      const box = b?.tr_lo != null ? `\nდიაპაზონი $${b.tr_lo} – $${b.tr_hi}${b.tr_ceil ? ` · ჭერი (შეხებები) $${b.tr_ceil}` : ''}${b.tr_floor ? ` · ძირი (შეხებები) $${b.tr_floor}` : ''} · ${b.tr_age} ბარი · ${b.tr_kind === 'DRIFT' ? 'უკლიმაქსო ბაზა' : 'ახტომის / კლიმაქსის შემდეგ'}` : ''
+      const EV = { BC: 'BC / ახტომა — ძლიერი მოძრაობა ზემოთ (≥ 3 ATR), დიაპაზონი AR-ს ელოდება', SC: 'SC — ძლიერი ვარდნა (≥ 3 ATR), დიაპაზონი AR-ს ელოდება',
+        AR: 'AR — პირველი უკუსვლა დადასტურდა, დიაპაზონი გაიხსნა', 'ST(B)': 'ST(B) — B ფაზა: ძირი დაბლა გაიწია (ტესტი)', 'UT(B)': 'UT(B) — B ფაზა: ჭერი მაღლა გაიწია',
+        SPRING: 'SPRING — ძირის ქვემოთ ჩასვლა და ≤ 3 ბარში უკან დაბრუნება', UT: 'UT — ჭერის ზემოთ გასვლა და უკან დაბრუნება',
+        LPS: 'LPS — ძირი წინაზე მაღლა (ქვედა ნახევარში)', LPSY: 'LPSY — მწვერვალი წინაზე დაბლა (ზედა ნახევარში)',
+        'ATTACK↑': 'ATTACK↑ — ძლიერი ახტომა, მაგრამ დახურვა დიაპაზონშია (ჭერის შეტევა)', 'ATTACK↓': 'ATTACK↓ — ძლიერი ვარდნა, დახურვა დიაპაზონში' }
+      const ev = s.startsWith('SOS→') ? `SOS — გასვლა ზემოთ → ${s.slice(4)} (სახელი ჩნდება მხოლოდ გასვლისას)` : s.startsWith('SOW→') ? `SOW — გასვლა ქვემოთ → ${s.slice(4)}`
+        : s.startsWith('CEIL') ? `${s} — ≥ 3 მწვერვალი ერთ დონეზე = ნამდვილი ჭერი` : s.startsWith('FLOOR') ? `${s} — ≥ 3 ძირი ერთ დონეზე = ნამდვილი ძირი`
+        : EV[s] || (b?.tr_wait ? `${b.tr_wait} ნანახია, AR ჯერ არ არის` : `ფასი დიაპაზონის ${b?.tr_pos === 'L' ? 'ქვედა' : b?.tr_pos === 'U' ? 'ზედა' : 'შუა'} მესამედში`)
+      return `🏛 TR — ${ev}${ctx ? '\n' + ctx : ''}${box}\nWyckoff-ის სიმეტრიული დიაპაზონი (backend/tr_range.py) — აღწერაა, ჯერ გაუზომავი. CSV: TR*.`
+    },
+    chipCls: (s) => /^(SPRING|ST\(B\)|LPS$|ATTACK↑|FLOOR|SOS)/.test(s) ? (s.startsWith('SOS') || s === 'SPRING' ? 'bg-sky-800 text-sky-50 font-bold' : 'bg-sky-950 text-sky-300')
+      : /^(UT|LPSY|ATTACK↓|CEIL|SOW)/.test(s) ? (s.startsWith('SOW') || s === 'UT' ? 'bg-orange-900 text-orange-100 font-bold' : 'bg-orange-950/70 text-orange-300')
+      : /^(BC|SC|AR)/.test(s) ? 'bg-slate-700 text-slate-100' : 'bg-slate-800 text-slate-400',
+  },
+  {
     // 📈 E1 (EARN_E123_V1, 2026-10-29, user: "E1 chamatebi superchart-shi rogorc rigi") — earnings reaction drift, sealed
     // SUPPORTED (+1.46 pp, 11/11 years; HOLDOUT +0.41). ER = any other earnings reaction day (context). Display only.
     key: 'e1',
@@ -2430,6 +2458,36 @@ export default function SuperchartPanel({
     return [...(furieFit.d2 ? curve(furieFit.d2, 'rgba(103,232,249,0.85)') : []), ...(furieFit.d64 ? curve(furieFit.d64, 'rgba(110,231,183,0.85)') : []),
       ...curve(furieFit.d, 'rgba(196,181,253,0.95)'), ...(furieFit.d12 ? curve(furieFit.d12, 'rgba(251,113,133,0.95)') : [])]
   }, [furieFit, selIdx, bars])
+  // 🏛 TR frame on the chart (2026-11-08): each range's low / high (solid) and touch ceiling / floor (dotted), drawn from the bar its
+  // AR was confirmed to its exit — the state known at each bar. Toggle under the chart's cloud bar.
+  const [trFrame, setTrFrame] = useState(true)
+  const trOverlay = useMemo(() => {
+    if (!trFrame) return []
+    const COL = { UP: 'rgba(56,135,229,0.85)', DOWN: 'rgba(235,104,52,0.85)', FLAT: 'rgba(160,158,150,0.85)' }
+    const out = []; let seg = []
+    const flush = () => {
+      if (seg.length >= 2) {
+        const c = COL[seg[0].tr_dir] || COL.FLAT
+        out.push({ points: seg.map(b => ({ time: b.date, value: b.tr_hi })), color: c, width: 1, style: 0 })
+        out.push({ points: seg.map(b => ({ time: b.date, value: b.tr_lo })), color: c, width: 1, style: 0 })
+        const ce = seg.filter(b => b.tr_ceil != null), fl = seg.filter(b => b.tr_floor != null)
+        if (ce.length >= 2) out.push({ points: ce.map(b => ({ time: b.date, value: b.tr_ceil })), color: c, width: 1, style: 1 })
+        if (fl.length >= 2) out.push({ points: fl.map(b => ({ time: b.date, value: b.tr_floor })), color: c, width: 1, style: 1 })
+      }
+      seg = []
+    }
+    for (const b of bars) {
+      if (b.tr_id == null) { flush(); continue }
+      if (seg.length && seg[seg.length - 1].tr_id !== b.tr_id) flush()
+      seg.push(b)
+    }
+    flush()
+    return out
+  }, [bars, trFrame])
+  const chartOverlay = useMemo(() => {
+    const all = [...(furieOverlay || []), ...trOverlay]
+    return all.length ? all : null
+  }, [furieOverlay, trOverlay])
   const onChartBarClick = useCallback(k => {
     let i = bars.findIndex(b => barKey(b.date) === k)
     if (i < 0 && isIntraday && typeof k === 'number') {          // the two feeds may stamp a bar differently
@@ -2912,6 +2970,8 @@ export default function SuperchartPanel({
       'W2','W2_POS','W2_COL','W2_W1','W2_W2','W2_STRICT',
       // 📦 BOX (2026-11-08): wide high base — position third, first lower-third close, box high / low, range %, age
       'BOX','BOX_FIRST','BOX_HI','BOX_LO','BOX_RNG','BOX_AGE',
+      // 🏛 TR (2026-11-08): Wyckoff range — context, kind, low / high, touch ceiling / floor, third, age, the bar's events
+      'TR_DIR','TR_KIND','TR_LO','TR_HI','TR_CEIL','TR_FLOOR','TR_POS','TR_AGE','TR_EV',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
       'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -3236,6 +3296,7 @@ export default function SuperchartPanel({
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
       b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '',
       b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
+      b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '),
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
@@ -3442,8 +3503,12 @@ export default function SuperchartPanel({
           CodeCandleChart's own default would also hit every scanner thumbnail and the
           MiniChartPopup, which only need a few hundred bars. */}
       <SituationCloudBar ticker={ticker} intraday={isIntraday} onChange={setCloud} />
+      <div className="flex items-center gap-2 text-[10px] text-slate-400 px-1 mb-0.5">
+        <button onClick={() => setTrFrame(v => !v)} title="🏛 TR — Wyckoff-ის დიაპაზონის ჩარჩო გრაფიკზე: ცისფერი = ზრდის შემდეგ, ნარინჯისფერი = ვარდნის შემდეგ, ნაცრისფერი = გვერდითი; წერტილოვანი = შეხებებით ჭერი / ძირი"
+          className={`px-1.5 py-0.5 rounded border ${trFrame ? 'border-sky-700 text-sky-200' : 'border-slate-700 text-slate-500'}`}>🏛 TR ჩარჩო {trFrame ? 'ჩართ.' : 'გამორთ.'}</button>
+      </div>
       <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
-        highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick} overlayLines={furieOverlay}
+        highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick} overlayLines={chartOverlay}
         clouds={cloud.clouds} cloudMarks={cloud.marks} cloudMin={cloud.min || 0} noteMarks={u64Marks}
         tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} />
 
