@@ -4973,7 +4973,27 @@ def api_analytics_situation_summary(body: dict = Body(...)):
 def api_analytics_situation_today(body: dict = Body(...)):
     """🌊 tickers in the situation on the last lake day (+ streak) and the code's fires today."""
     from analytics.clouds import today
-    return today(body.get("words"), body.get("terms") or None)
+    out = today(body.get("words"), body.get("terms") or None)
+    try:                                                     # 📂 sector per ticker (2026-11-08, user "seqtorebis mixedvit"): sector_map, else the 1D DB
+        import json as _json
+        from studio.paths import ANALYTICS_DB as _ADB
+        rows = out.get("rows") or []
+        smap = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "sector_map.json")))
+        miss = [r["ticker"] for r in rows if not smap.get(r["ticker"])]
+        db = {}
+        if miss:
+            import duckdb as _dd
+            _c = _dd.connect(_ADB, read_only=True)
+            try:
+                q = ",".join("'" + t.replace("'", "") + "'" for t in miss)
+                db = dict(_c.execute(f"SELECT ticker, any_value(sector) FROM bars WHERE ticker IN ({q}) AND sector IS NOT NULL AND sector <> '' GROUP BY ticker").fetchall())
+            finally:
+                _c.close()
+        for r in rows:
+            r["sector"] = smap.get(r["ticker"]) or db.get(r["ticker"]) or ""
+    except Exception:
+        log.debug("situation-today sector attach skipped", exc_info=True)
+    return out
 
 
 # ⭐ favourites + 💾 saved miner analyses (analytics/saved.py; analytics only, never read by the Brain)

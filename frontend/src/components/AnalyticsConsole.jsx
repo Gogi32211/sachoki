@@ -1609,8 +1609,12 @@ function Regime({ R }) {
 }
 
 // 🌊 who is in this situation today (analytics/clouds.today) — click a ticker → Superchart with this situation's ☁️ cloud on
+const SECTOR_KA = { Technology: 'ტექნოლოგიები', Healthcare: 'ჯანდაცვა', Industrials: 'მრეწველობა', Financials: 'ფინანსები', Materials: 'მასალები',
+  'Consumer Discretionary': 'სამომხმარებლო (არაძირითადი)', 'Consumer Staples': 'სამომხმარებლო (ძირითადი)', 'Real Estate': 'უძრავი ქონება',
+  'Communication Services': 'კომუნიკაციები', Utilities: 'კომუნალური', Energy: 'ენერგეტიკა' }
 function TodayPanel({ f, onClose }) {
   const [r, setR] = useState(null); const [grp, setGrp] = useState('situation')
+  const [bySector, setBySector] = useState(() => { try { return localStorage.getItem('sachoki_today_bysector') !== '0' } catch (_) { return true } })
   const words = f.kind === 'situation' ? f.words : (f.words || []).slice(0, 2)
   const terms = f.kind === 'situation' ? f.from?.terms : f.terms
   useEffect(() => { setR(null); api.analyticsSituationToday(words, terms).then(v => { setR(v); if (v.both) setGrp('both') }).catch(e => setR({ error: String(e) })) }, [f.id])  // eslint-disable-line react-hooks/exhaustive-deps
@@ -1632,9 +1636,17 @@ function TodayPanel({ f, onClose }) {
     {r && !r.error && <>
       <div className="ads-seg mt-2" role="group">{G.filter(g => g[0] === 'situation' || terms).map(([k, l]) => { const n = k === 'both' ? r.both : k === 'situation' ? r.situation_only : r.code_only
         return <button key={k} aria-pressed={grp === k} onClick={() => setGrp(k)}>{l} · {n}</button> })}</div>
-      {!rows.length ? <div className="text-slate-500 mt-2">ამ ჯგუფში დღეს არავინაა.</div> :
-        <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3">{rows.map(x => <button key={x.ticker} onClick={() => open(x.ticker)} title={`${x.ticker} — Superchart-ზე ☁️ ${f.id} ღრუბლით${x.situation ? ` · ${x.streak} დღეა ამ სიტუაციაშია` : ''}`}
-          className="text-left hover:text-sky-200"><span className="font-mono font-semibold">{x.ticker}</span>{x.situation && <span className="text-[11px] text-slate-500"> {x.streak}დ</span>}</button>)}</div>}
+      <label className="ml-3 text-[12px] text-slate-400"><input type="checkbox" checked={bySector} onChange={e => { setBySector(e.target.checked); try { localStorage.setItem('sachoki_today_bysector', e.target.checked ? '1' : '0') } catch (_) {} }} /> 📂 სექტორებით</label>
+      {!rows.length ? <div className="text-slate-500 mt-2">ამ ჯგუფში დღეს არავინაა.</div> : (() => {
+        const tk = x => <button key={x.ticker} onClick={() => open(x.ticker)} title={`${x.ticker}${x.sector ? ` · ${SECTOR_KA[x.sector] || x.sector}` : ''} — Superchart-ზე ☁️ ${f.id} ღრუბლით${x.situation ? ` · ${x.streak} დღეა ამ სიტუაციაშია` : ''}`}
+          className="text-left hover:text-sky-200"><span className="font-mono font-semibold">{x.ticker}</span>{x.situation && <span className="text-[11px] text-slate-500"> {x.streak}დ</span>}</button>
+        if (!bySector) return <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3">{rows.map(tk)}</div>
+        const g = {}; rows.forEach(x => { (g[x.sector || ''] = g[x.sector || ''] || []).push(x) })
+        const secs = Object.entries(g).sort((a, b) => (a[0] === '') - (b[0] === '') || b[1].length - a[1].length)
+        return <div className="mt-3 space-y-2">{secs.map(([sec, xs]) => <div key={sec || '—'} className="flex gap-3">
+          <div className="w-[190px] shrink-0 text-[12px] text-slate-300 pt-0.5"><b>{sec ? (SECTOR_KA[sec] || sec) : 'სექტორი უცნობია'}</b> <span className="text-slate-500">· {xs.length} ({Math.round(100 * xs.length / rows.length)}%)</span></div>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">{xs.map(tk)}</div></div>)}</div>
+      })()}
       <div className="text-[11px] text-slate-500 mt-2">„Nდ“ = რამდენი დღეა ზედიზედ ამ სიტუაციაში. ტიკერზე დაჭერა → Superchart, ამ სიტუაციის ღრუბლით. აღწერაა, არა ყიდვის სიგნალი.</div>
     </>}
   </div>
