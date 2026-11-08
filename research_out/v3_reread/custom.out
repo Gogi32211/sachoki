@@ -1,0 +1,18 @@
+[    9s] outcomes ready
+[   16s] EMA89 book60 0.438 SUPPORTED (eras: 2004-07, 2013-17, 2018-21, 2022-26) helped 106 hurt 1 of 192
+[   21s] EMA89 h20 0.159 WEAK (eras: 2004-07, 2013-17, 2022-26) helped 52 hurt 2 of 192
+[   26s] EMA89 h10 0.053 NULL helped 13 hurt 2 of 192
+[   34s] BOX_LOWER: lower-third entry alone {'h10': (0.134, 0.331, 'SUPPORTED (eras: 2008-12, 2018-21, 2022-26)'), 'h20': (0.761, 0.673, 'SUPPORTED'), 'book60': (1.577, 0.708, 'SUPPORTED (eras: 2018-21, 2022-26)')}
+[   43s] BOX_LOWER: lower third − trend pullback {'h10': (0.179, 'WEAK (eras: 2022-26)'), 'h20': (0.47, 'SUPPORTED (eras: 2013-17, 2018-21, 2022-26)'), 'book60': (0.478, 'WEAK (eras: 2018-21)')}
+[   48s] BOX_LOWER: lower third, no Edge nearby {'h10': (0.055, 0.2, 'WEAK (eras: 2018-21)'), 'h20': (0.56, 0.393, 'SUPPORTED (eras: 2008-12, 2018-21)'), 'book60': (1.333, 0.467, 'WEAK (eras: 2018-21)')}
+[   54s] ZRT_BOX: Zone-Retest in box lower ⅓ {'h10': (0.253, 0.373, 'SUPPORTED (eras: 2018-21)'), 'h20': (1.211, 0.88, 'SUPPORTED (eras: 2004-07, 2013-17, 2018-21, 2022-26)'), 'book60': (1.933, 0.965, 'SUPPORTED (eras: 2004-07, 2013-17, 2022-26)')}
+[   59s] ZRT_BOX: ZR in box lower ⅓ − ZR outside a box {'h10': (0.268, 'WEAK (eras: 2018-21)'), 'h20': (0.648, 'SUPPORTED (eras: 2004-07, 2013-17, 2018-21, 2022-26)'), 'book60': (0.539, 'WEAK (eras: 2013-17, 2022-26)')}
+[   70s] TR_SPRING: spring after rise {'h10': (0.14, 0.139, 'WEAK (eras: 2008-12, 2018-21, 2022-26)'), 'h20': (0.55, 0.301, 'SUPPORTED'), 'book60': (1.019, 0.31, 'SUPPORTED (eras: 2004-07, 2022-26)')}
+[   79s] TR_SPRING: spring after fall {'h10': (-0.093, 0.006, 'NULL'), 'h20': (0.132, 0.102, 'NULL'), 'book60': (0.349, -0.079, 'NULL')}
+[   87s] TR_SPRING: spring after flat base {'h10': (-0.194, -0.029, 'NULL'), 'h20': (0.062, -0.015, 'NULL'), 'book60': (0.978, 0.263, 'WEAK (eras: 2008-12, 2013-17, 2022-26)')}
+[   96s] TR_SPRING: spring ↑ − spring ↓ {'h10': (0.153, 'WEAK (eras: 2008-12, 2018-21, 2022-26)'), 'h20': (0.285, 'SUPPORTED (eras: 2013-17, 2018-21, 2022-26)'), 'book60': (0.493, 'SUPPORTED (eras: 2013-17, 2018-21, 2022-26)')}
+[  106s] TR_SPRING: spring − Zone-Retest {'h10': (-0.078, 'NULL'), 'h20': (-0.073, 'NULL'), 'book60': (-0.199, 'NULL')}
+[  117s] TR event SOS {'h10': (-0.384, -0.133, 'NULL'), 'h20': (-0.334, -0.196, 'NULL'), 'book60': (0.396, -0.158, 'NULL')}
+[  126s] TR event SOW {'h10': (-0.104, 0.126, 'WEAK (eras: 2018-21, 2022-26)'), 'h20': (0.422, 0.275, 'SUPPORTED (eras: 2018-21, 2022-26)'), 'book60': (0.945, 0.245, 'SUPPORTED (eras: 2018-21)')}
+[  133s] TR event ATTACK↑ {'h10': (-0.103, 0.128, 'NULL'), 'h20': (-0.028, 0.109, 'NULL'), 'book60': (0.668, 0.089, 'NULL')}
+[  133s] done

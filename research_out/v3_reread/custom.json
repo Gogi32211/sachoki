@@ -1,0 +1,899 @@
+{
+ "EMA89_GATE (above − below, signal-day mean)": {
+  "book60": {
+   "mean": 0.438,
+   "block_bound": 0.083,
+   "verdict": "SUPPORTED",
+   "works_in": [
+    "2004-07",
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [
+    "2008-12"
+   ],
+   "signals_helped": 106,
+   "signals_hurt": 1,
+   "n_signals": 192,
+   "top_helped": [
+    [
+     "sig_cisd_cplus",
+     2.2403120470704403,
+     11.508775705083533
+    ],
+    [
+     "sig_cisd_mpm",
+     1.7507814054260737,
+     5.236029248713168
+    ],
+    [
+     "EDGE:🎬StopVol-Deep",
+     1.6353705189077297,
+     2.1054473707186894
+    ],
+    [
+     "combo_sig:BB↑",
+     1.5389667787496726,
+     5.0047143615211045
+    ],
+    [
+     "EDGE:D+L1",
+     1.5186207546763688,
+     3.715293660309558
+    ],
+    [
+     "EDGE:Washout💥vol",
+     1.4920231214247563,
+     2.287339588241583
+    ]
+   ]
+  },
+  "h20": {
+   "mean": 0.159,
+   "block_bound": -0.087,
+   "verdict": "WEAK",
+   "works_in": [
+    "2004-07",
+    "2013-17",
+    "2022-26"
+   ],
+   "against_in": [
+    "2008-12"
+   ],
+   "signals_helped": 52,
+   "signals_hurt": 2,
+   "n_signals": 192,
+   "top_helped": [
+    [
+     "combo_sig:CONS",
+     2.275425197560409,
+     9.068682068213503
+    ],
+    [
+     "sig_cisd_cplus",
+     1.3966596766456811,
+     8.796609529976184
+    ],
+    [
+     "combo_sig:BB↑",
+     1.3061367102390111,
+     5.577099148594122
+    ],
+    [
+     "sig_cisd_mpm",
+     1.2798032949782148,
+     5.054970723518553
+    ],
+    [
+     "EDGE:🎬StopVol-Deep",
+     1.0604820017037249,
+     2.097513343513296
+    ],
+    [
+     "EDGE:Washout💥vol",
+     1.052641118327409,
+     2.674632879026304
+    ]
+   ]
+  },
+  "h10": {
+   "mean": 0.053,
+   "block_bound": -0.081,
+   "verdict": "NULL",
+   "works_in": [
+    "2004-07",
+    "2013-17",
+    "2022-26"
+   ],
+   "against_in": [
+    "2008-12"
+   ],
+   "signals_helped": 13,
+   "signals_hurt": 2,
+   "n_signals": 192,
+   "top_helped": [
+    [
+     "combo_sig:CONS",
+     1.6311758440712143,
+     8.153328279117899
+    ],
+    [
+     "sig_cisd_cplus",
+     0.9517991188772904,
+     8.913796658170009
+    ],
+    [
+     "combo_sig:BB↑",
+     0.7955443766528055,
+     3.956162653950387
+    ],
+    [
+     "sig_cisd_mpm",
+     0.579530348492105,
+     2.9056293453231197
+    ],
+    [
+     "EDGE:🎯Confluence💎89+",
+     0.551248853597936,
+     3.8240842380419937
+    ],
+    [
+     "sig_vol_5x",
+     0.5181045428796613,
+     2.6503583258696595
+    ]
+   ]
+  }
+ },
+ "BOX_LOWER: lower-third entry alone": {
+  "h10": {
+   "n": 28931,
+   "days": 4414,
+   "tickers": 5806,
+   "raw_mean": 0.134,
+   "raw_median": 0.088,
+   "up": 50.5,
+   "mkt_mean": 0.331,
+   "block_bound": 0.159,
+   "verdict": "SUPPORTED (eras: 2008-12, 2018-21, 2022-26)",
+   "works_in": [
+    "2008-12",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 28894,
+   "days": 4411,
+   "tickers": 5792,
+   "raw_mean": 0.761,
+   "raw_median": 0.664,
+   "up": 52.7,
+   "mkt_mean": 0.673,
+   "block_bound": 0.367,
+   "verdict": "SUPPORTED",
+   "works_in": [
+    "2004-07",
+    "2008-12",
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": []
+  },
+  "book60": {
+   "n": 28968,
+   "days": 4417,
+   "tickers": 5820,
+   "raw_mean": 1.577,
+   "raw_median": -1.588,
+   "up": 47.2,
+   "mkt_mean": 0.708,
+   "block_bound": 0.234,
+   "verdict": "SUPPORTED (eras: 2018-21, 2022-26)",
+   "works_in": [
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  }
+ },
+ "BOX_LOWER: lower third − trend pullback": {
+  "h10": {
+   "n": 28931,
+   "days": 4414,
+   "tickers": 5806,
+   "raw_mean": 0.263,
+   "mkt_mean": 0.179,
+   "block_bound": -0.012,
+   "verdict": "WEAK (eras: 2022-26)",
+   "works_in": [
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 28894,
+   "days": 4411,
+   "tickers": 5792,
+   "raw_mean": 0.586,
+   "mkt_mean": 0.47,
+   "block_bound": 0.156,
+   "verdict": "SUPPORTED (eras: 2013-17, 2018-21, 2022-26)",
+   "works_in": [
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 28968,
+   "days": 4417,
+   "tickers": 5820,
+   "raw_mean": 0.616,
+   "mkt_mean": 0.478,
+   "block_bound": -0.026,
+   "verdict": "WEAK (eras: 2018-21)",
+   "works_in": [
+    "2018-21"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  }
+ },
+ "BOX_LOWER: lower third, no Edge nearby": {
+  "h10": {
+   "n": 8898,
+   "days": 3189,
+   "tickers": 3953,
+   "raw_mean": 0.055,
+   "raw_median": -0.048,
+   "up": 49.7,
+   "mkt_mean": 0.2,
+   "block_bound": -0.016,
+   "verdict": "WEAK (eras: 2018-21)",
+   "works_in": [
+    "2018-21"
+   ],
+   "against_in": [],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 8885,
+   "days": 3187,
+   "tickers": 3946,
+   "raw_mean": 0.56,
+   "raw_median": 0.373,
+   "up": 51.5,
+   "mkt_mean": 0.393,
+   "block_bound": 0.024,
+   "verdict": "SUPPORTED (eras: 2008-12, 2018-21)",
+   "works_in": [
+    "2008-12",
+    "2018-21"
+   ],
+   "against_in": [],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 8913,
+   "days": 3194,
+   "tickers": 3961,
+   "raw_mean": 1.333,
+   "raw_median": -3.06,
+   "up": 45.2,
+   "mkt_mean": 0.467,
+   "block_bound": -0.128,
+   "verdict": "WEAK (eras: 2018-21)",
+   "works_in": [
+    "2018-21"
+   ],
+   "against_in": [],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  }
+ },
+ "ZRT_BOX: Zone-Retest in box lower ⅓": {
+  "h10": {
+   "n": 8921,
+   "days": 2975,
+   "tickers": 3225,
+   "raw_mean": 0.253,
+   "raw_median": 0.176,
+   "up": 51.2,
+   "mkt_mean": 0.373,
+   "block_bound": 0.093,
+   "verdict": "SUPPORTED (eras: 2018-21)",
+   "works_in": [
+    "2018-21"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 8909,
+   "days": 2975,
+   "tickers": 3218,
+   "raw_mean": 1.211,
+   "raw_median": 0.824,
+   "up": 53.4,
+   "mkt_mean": 0.88,
+   "block_bound": 0.43,
+   "verdict": "SUPPORTED (eras: 2004-07, 2013-17, 2018-21, 2022-26)",
+   "works_in": [
+    "2004-07",
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 8929,
+   "days": 2978,
+   "tickers": 3227,
+   "raw_mean": 1.933,
+   "raw_median": -1.071,
+   "up": 47.9,
+   "mkt_mean": 0.965,
+   "block_bound": 0.24,
+   "verdict": "SUPPORTED (eras: 2004-07, 2013-17, 2022-26)",
+   "works_in": [
+    "2004-07",
+    "2013-17",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  }
+ },
+ "ZRT_BOX: ZR in box lower ⅓ − ZR outside a box": {
+  "h10": {
+   "n": 8921,
+   "days": 2975,
+   "tickers": 3225,
+   "raw_mean": 0.254,
+   "mkt_mean": 0.268,
+   "block_bound": -0.02,
+   "verdict": "WEAK (eras: 2018-21)",
+   "works_in": [
+    "2018-21"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 8909,
+   "days": 2975,
+   "tickers": 3218,
+   "raw_mean": 0.754,
+   "mkt_mean": 0.648,
+   "block_bound": 0.182,
+   "verdict": "SUPPORTED (eras: 2004-07, 2013-17, 2018-21, 2022-26)",
+   "works_in": [
+    "2004-07",
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 8929,
+   "days": 2978,
+   "tickers": 3227,
+   "raw_mean": 0.684,
+   "mkt_mean": 0.539,
+   "block_bound": -0.213,
+   "verdict": "WEAK (eras: 2013-17, 2022-26)",
+   "works_in": [
+    "2013-17",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  }
+ },
+ "TR_SPRING: spring after rise": {
+  "h10": {
+   "n": 80953,
+   "days": 5486,
+   "tickers": 6810,
+   "raw_mean": 0.14,
+   "raw_median": 0.065,
+   "up": 50.5,
+   "mkt_mean": 0.139,
+   "block_bound": 0.046,
+   "verdict": "WEAK (eras: 2008-12, 2018-21, 2022-26)",
+   "works_in": [
+    "2008-12",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 80776,
+   "days": 5481,
+   "tickers": 6788,
+   "raw_mean": 0.55,
+   "raw_median": 0.27,
+   "up": 51.6,
+   "mkt_mean": 0.301,
+   "block_bound": 0.136,
+   "verdict": "SUPPORTED",
+   "works_in": [
+    "2004-07",
+    "2008-12",
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": []
+  },
+  "book60": {
+   "n": 81126,
+   "days": 5490,
+   "tickers": 6833,
+   "raw_mean": 1.019,
+   "raw_median": -0.769,
+   "up": 47.9,
+   "mkt_mean": 0.31,
+   "block_bound": 0.035,
+   "verdict": "SUPPORTED (eras: 2004-07, 2022-26)",
+   "works_in": [
+    "2004-07",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  }
+ },
+ "TR_SPRING: spring after fall": {
+  "h10": {
+   "n": 83038,
+   "days": 5559,
+   "tickers": 6736,
+   "raw_mean": -0.093,
+   "raw_median": 0.089,
+   "up": 50.6,
+   "mkt_mean": 0.006,
+   "block_bound": -0.118,
+   "verdict": "NULL",
+   "works_in": [
+    "2013-17"
+   ],
+   "against_in": [],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 82959,
+   "days": 5559,
+   "tickers": 6730,
+   "raw_mean": 0.132,
+   "raw_median": 0.389,
+   "up": 51.7,
+   "mkt_mean": 0.102,
+   "block_bound": -0.102,
+   "verdict": "NULL",
+   "works_in": [
+    "2004-07"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 83109,
+   "days": 5562,
+   "tickers": 6748,
+   "raw_mean": 0.349,
+   "raw_median": -2.068,
+   "up": 45.9,
+   "mkt_mean": -0.079,
+   "block_bound": -0.34,
+   "verdict": "NULL",
+   "works_in": [
+    "2004-07",
+    "2008-12"
+   ],
+   "against_in": [
+    "2013-17",
+    "2022-26"
+   ],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  }
+ },
+ "TR_SPRING: spring after flat base": {
+  "h10": {
+   "n": 21061,
+   "days": 4781,
+   "tickers": 4238,
+   "raw_mean": -0.194,
+   "raw_median": -0.039,
+   "up": 49.7,
+   "mkt_mean": -0.029,
+   "block_bound": -0.176,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [
+    "2004-07"
+   ],
+   "flags": []
+  },
+  "h20": {
+   "n": 21028,
+   "days": 4779,
+   "tickers": 4231,
+   "raw_mean": 0.062,
+   "raw_median": 0.239,
+   "up": 51.3,
+   "mkt_mean": -0.015,
+   "block_bound": -0.272,
+   "verdict": "NULL",
+   "works_in": [
+    "2013-17"
+   ],
+   "against_in": [
+    "2004-07"
+   ],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 21088,
+   "days": 4784,
+   "tickers": 4247,
+   "raw_mean": 0.978,
+   "raw_median": -0.878,
+   "up": 47.7,
+   "mkt_mean": 0.263,
+   "block_bound": -0.134,
+   "verdict": "WEAK (eras: 2008-12, 2013-17, 2022-26)",
+   "works_in": [
+    "2008-12",
+    "2013-17",
+    "2022-26"
+   ],
+   "against_in": [
+    "2018-21"
+   ],
+   "flags": [
+    "works only in some eras"
+   ]
+  }
+ },
+ "TR_SPRING: spring ↑ − spring ↓": {
+  "h10": {
+   "n": 80953,
+   "days": 5486,
+   "tickers": 6810,
+   "raw_mean": 0.118,
+   "mkt_mean": 0.153,
+   "block_bound": 0.015,
+   "verdict": "WEAK (eras: 2008-12, 2018-21, 2022-26)",
+   "works_in": [
+    "2008-12",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 80776,
+   "days": 5481,
+   "tickers": 6788,
+   "raw_mean": 0.288,
+   "mkt_mean": 0.285,
+   "block_bound": 0.037,
+   "verdict": "SUPPORTED (eras: 2013-17, 2018-21, 2022-26)",
+   "works_in": [
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 81126,
+   "days": 5490,
+   "tickers": 6833,
+   "raw_mean": 0.46,
+   "mkt_mean": 0.493,
+   "block_bound": 0.079,
+   "verdict": "SUPPORTED (eras: 2013-17, 2018-21, 2022-26)",
+   "works_in": [
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [
+    "2008-12"
+   ],
+   "flags": [
+    "works only in some eras"
+   ]
+  }
+ },
+ "TR_SPRING: spring − Zone-Retest": {
+  "h10": {
+   "n": 181657,
+   "days": 5592,
+   "tickers": 7952,
+   "raw_mean": 0.034,
+   "mkt_mean": -0.078,
+   "block_bound": -0.159,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [
+    "2008-12",
+    "2022-26"
+   ],
+   "flags": [
+    "one year > 25 % of the edge"
+   ]
+  },
+  "h20": {
+   "n": 181376,
+   "days": 5592,
+   "tickers": 7932,
+   "raw_mean": 0.067,
+   "mkt_mean": -0.073,
+   "block_bound": -0.209,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [
+    "2008-12"
+   ],
+   "flags": [
+    "one year > 25 % of the edge"
+   ]
+  },
+  "book60": {
+   "n": 181913,
+   "days": 5597,
+   "tickers": 7976,
+   "raw_mean": -0.051,
+   "mkt_mean": -0.199,
+   "block_bound": -0.376,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [
+    "2013-17",
+    "2018-21",
+    "2022-26"
+   ],
+   "flags": []
+  }
+ },
+ "TR event SOS": {
+  "h10": {
+   "n": 164898,
+   "days": 5612,
+   "tickers": 9188,
+   "raw_mean": -0.384,
+   "raw_median": -0.233,
+   "up": 47.9,
+   "mkt_mean": -0.133,
+   "block_bound": -0.226,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [
+    "2008-12",
+    "2018-21"
+   ],
+   "flags": [
+    "one year > 25 % of the edge"
+   ]
+  },
+  "h20": {
+   "n": 164532,
+   "days": 5610,
+   "tickers": 9150,
+   "raw_mean": -0.334,
+   "raw_median": -0.101,
+   "up": 49.3,
+   "mkt_mean": -0.196,
+   "block_bound": -0.332,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [
+    "2008-12",
+    "2013-17",
+    "2018-21"
+   ],
+   "flags": [
+    "one year > 25 % of the edge"
+   ]
+  },
+  "book60": {
+   "n": 165425,
+   "days": 5614,
+   "tickers": 9223,
+   "raw_mean": 0.396,
+   "raw_median": -1.019,
+   "up": 47.1,
+   "mkt_mean": -0.158,
+   "block_bound": -0.322,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [
+    "2008-12",
+    "2018-21"
+   ],
+   "flags": [
+    "one year > 25 % of the edge"
+   ]
+  }
+ },
+ "TR event SOW": {
+  "h10": {
+   "n": 120084,
+   "days": 5537,
+   "tickers": 8206,
+   "raw_mean": -0.104,
+   "raw_median": 0.093,
+   "up": 50.6,
+   "mkt_mean": 0.126,
+   "block_bound": 0.016,
+   "verdict": "WEAK (eras: 2018-21, 2022-26)",
+   "works_in": [
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "h20": {
+   "n": 119935,
+   "days": 5537,
+   "tickers": 8172,
+   "raw_mean": 0.422,
+   "raw_median": 0.577,
+   "up": 52.7,
+   "mkt_mean": 0.275,
+   "block_bound": 0.108,
+   "verdict": "SUPPORTED (eras: 2018-21, 2022-26)",
+   "works_in": [
+    "2018-21",
+    "2022-26"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 120244,
+   "days": 5539,
+   "tickers": 8246,
+   "raw_mean": 0.945,
+   "raw_median": -1.354,
+   "up": 47.2,
+   "mkt_mean": 0.245,
+   "block_bound": 0.036,
+   "verdict": "SUPPORTED (eras: 2018-21)",
+   "works_in": [
+    "2018-21"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  }
+ },
+ "TR event ATTACK↑": {
+  "h10": {
+   "n": 12801,
+   "days": 4011,
+   "tickers": 4703,
+   "raw_mean": -0.103,
+   "raw_median": -0.054,
+   "up": 49.6,
+   "mkt_mean": 0.128,
+   "block_bound": -0.059,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [],
+   "flags": []
+  },
+  "h20": {
+   "n": 12778,
+   "days": 4006,
+   "tickers": 4690,
+   "raw_mean": -0.028,
+   "raw_median": 0.14,
+   "up": 50.8,
+   "mkt_mean": 0.109,
+   "block_bound": -0.172,
+   "verdict": "NULL",
+   "works_in": [
+    "2008-12"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ]
+  },
+  "book60": {
+   "n": 12820,
+   "days": 4013,
+   "tickers": 4714,
+   "raw_mean": 0.668,
+   "raw_median": -1.357,
+   "up": 46.7,
+   "mkt_mean": 0.089,
+   "block_bound": -0.301,
+   "verdict": "NULL",
+   "works_in": [],
+   "against_in": [],
+   "flags": []
+  }
+ }
+}
