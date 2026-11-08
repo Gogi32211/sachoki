@@ -189,6 +189,85 @@ function Report({ r }) {
   )
 }
 
+// ─────────────────────────── ⛏⭐ situation miner (analytics/sit_miner.py) ───────────────────────────
+// the picked saved situations combined: same bar · A → B within W bars (by lag band) · A, B → C; ranked on SELECTION, shown on CHECK.
+const SITJOB = 'sachoki_sitmine_job'
+const getSitJob = () => { try { return localStorage.getItem(SITJOB) } catch (_) { return null } }
+const setSitJob = id => { try { id ? localStorage.setItem(SITJOB, id) : localStorage.removeItem(SITJOB) } catch (_) {} }
+function SitMiner({ sits }) {
+  const [sel, setSel] = useState(() => new Set(sits.map(f => f.id))); const [w, setW] = useState(120); const [mode, setMode] = useState('20y'); const [hz, setHz] = useState('book60')
+  const [job, setJob] = useState(null); const [res, setRes] = useState(null); const [showWorst, setShowWorst] = useState(false); const [open, setOpen] = useState(true)
+  useEffect(() => {
+    let alive = true, t = null
+    const tick = async () => {
+      const id = getSitJob(); if (!id) return
+      try {
+        const v = await api.analyticsJob(id, 40); if (!alive) return
+        if (v.state === 'gone') { setSitJob(null); setJob(null); return }
+        setJob(v); if (v.state !== 'running') { setRes(v.result || { error: v.state === 'cancelled' ? 'შეჩერდა' : 'შეცდომა' }); return }
+      } catch (_) {}
+      if (alive) t = setTimeout(tick, 1500)
+    }
+    tick(); const h = () => { clearTimeout(t); tick() }; window.addEventListener('sachoki-sitmine-job', h)
+    return () => { alive = false; clearTimeout(t); window.removeEventListener('sachoki-sitmine-job', h) }
+  }, [])
+  const run = () => { setRes(null); api.analyticsSitMineStart([...sel], w, mode, hz).then(v => { if (v.job) { setSitJob(v.job); window.dispatchEvent(new Event('sachoki-sitmine-job')) } else setRes({ error: v.error }) }).catch(e => setRes({ error: String(e) })) }
+  const busy = job?.state === 'running'
+  const toggle = id => setSel(p => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n })
+  const S = res?.situations || {}
+  const sName = id => <span className="font-mono text-yellow-300" title={`${id}: ${S[id]?.label || ''}${S[id] ? ` · ${S[id].on_share}% ბარებისა` : ''}`}>{id}</span>
+  const combo = r => r.kind === 'single' ? <>{sName(r.parts[0])}</>
+    : r.kind === 'same' ? <>{sName(r.parts[0])} <span className="text-slate-500">+</span> {sName(r.parts[1])} <span className="text-slate-500 text-[11px]">ერთ ბარზე</span></>
+    : r.kind === 'seq' ? <>{sName(r.parts[0])} <span className="text-slate-500">→</span> {sName(r.parts[1])} <span className="text-slate-500 text-[11px]">{r.lag} ბარში</span></>
+    : <>{sName(r.parts[0])}<span className="text-slate-500">,</span> {sName(r.parts[1])} <span className="text-slate-500">→</span> {sName(r.parts[2])} <span className="text-slate-500 text-[11px]">≤ {res.window} ბარში</span></>
+  const c = x => x ? <span className={`font-mono ${tone(x.day_mean)}`} title={`[${fmt(x.ci[0])}, ${fmt(x.ci[1])}] · ${x.n} ბარი · ${x.days} დღე · ${x.tickers} ტიკერი · win ${x.win}%`}>{fmt(x.day_mean)}</span> : <span className="text-slate-600">—</span>
+  const table = rows => <table className="mt-1 text-[12px] w-full"><thead className="text-slate-500 text-[11px]"><tr>
+      <th className="text-left font-medium pr-2">#</th><th className="text-left font-medium pr-3">კომბინაცია</th>
+      <th className="font-medium px-2" title="არჩევის ფანჯარა — აქ დალაგდა (გაბერილია)">არჩევა</th><th className="font-medium px-2" title="შემოწმების ფანჯარა — დალაგებას არ უნახავს; მხოლოდ ეს არის მტკიცებულება">შემოწმება</th>
+      <th className="font-medium px-2" title="შემოწმების ფანჯრის მედიანა — უარყოფითი = ტიპური ვაჭრობა წაგებაა, საშუალოს კუდი ქმნის">მედიანა</th>
+      <th className="font-medium px-2" title="წლები, როცა საშუალო დადებითი იყო (ორივე ფანჯარა)">წლები +</th>
+      <th className="font-medium px-2" title="შემოწმება 20 საუკეთესო ტიკერის გარეშე — თუ ≈ 0, შედეგი რამდენიმე აქციაზე დგას">top-20-ის გარეშე</th>
+      <th className="font-medium px-2" title="Fama-MacBeth შემოწმების ფანჯარაზე: ჩამოსვლის სიღრმე (dd60), ret60, RSI, ფასის ზოლი, ATR — ამის შემდეგ რამე რჩება? (t ≥ 2 ≈ კი)">FMB b (t)</th></tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-slate-800">
+      <td className="pr-2 text-slate-500">{i + 1}</td><td className="pr-3 py-0.5">{combo(r)}</td>
+      <td className="px-2 text-center">{c(r.select)}<span className="text-slate-600 text-[10px]"> {r.select.n}</span></td>
+      <td className="px-2 text-center">{c(r.check)}<span className="text-slate-600 text-[10px]"> {r.check?.n ?? ''}</span></td>
+      <td className={`px-2 text-center font-mono ${tone(r.check?.median)}`}>{fmt(r.check?.median)}</td>
+      <td className="px-2 text-center text-slate-300">{r.years_pos || '—'}</td>
+      <td className={`px-2 text-center font-mono ${tone(r.top20_out_check)}`}>{fmt(r.top20_out_check)}</td>
+      <td className="px-2 text-center font-mono text-slate-300">{r.fmb_check?.b != null ? <span className={tone(r.fmb_check.b)}>{fmt(r.fmb_check.b)} <span className="text-slate-500">({r.fmb_check.nw_t})</span></span> : '—'}</td></tr>)}</tbody></table>
+  return (
+    <div className="mt-3 rounded border border-amber-900/60 bg-amber-950/10 p-2">
+      <button onClick={() => setOpen(!open)} className="text-[13px] text-amber-200 font-semibold">{open ? '▾' : '▸'} ⛏ სიტუაციების მაინერი <span className="text-slate-400 font-normal text-[11px]">— შენახული სიტუაციების საუკეთესო კომბინაციები</span></button>
+      {open && <div className="mt-2">
+        <div className="text-[11px] text-slate-400 max-w-4xl">აირჩიე სიტუაციები. მაინერი შეამოწმებს: ერთ ბარზე ერთად · A, მერე B (≤ {w} ბარში, ლაგის ზოლებით 1-5 / 6-20 / 21-60 / 61-{w}) · A და B ბოლო {w} ბარში, მერე C. შედეგი იზომება ბოლო სიტუაციის ბარიდან (ყიდვა მომდევნო გახსნაზე). დალაგდება „არჩევის“ ფანჯარაზე, მტკიცებულება მხოლოდ „შემოწმების“ ფანჯარაა.</div>
+        <div className="flex flex-wrap gap-1 mt-2">{sits.map(f => <button key={f.id} onClick={() => toggle(f.id)} title={(f.words || []).map(x => `${x.ka}${x.lag ? ` ~${x.lag}დ` : ''}`).join(' ∧ ')}
+          className={`text-[11px] px-1.5 py-0.5 rounded border ${sel.has(f.id) ? 'border-yellow-600 bg-yellow-900/30 text-yellow-100' : 'border-slate-700 text-slate-400 hover:bg-slate-800'}`}>{f.id}{f.name !== f.id ? ` ${f.name}` : ''} <span className="opacity-70">{(f.words || []).map(x => x.emoji).join('')}</span></button>)}</div>
+        <div className="flex flex-wrap items-center gap-2 mt-2 text-[12px]">
+          <button onClick={() => setSel(new Set(sits.map(f => f.id)))} className="px-2 py-0.5 rounded border border-slate-700 text-slate-300 hover:bg-slate-800">☑ ყველა</button>
+          <button onClick={() => setSel(new Set())} className="px-2 py-0.5 rounded border border-slate-700 text-slate-300 hover:bg-slate-800">✖ არც ერთი</button>
+          <label className="text-slate-400" title="რამდენი ბარის მანძილზე შეიძლება იყოს სიტუაციები ერთმანეთისგან (2-250)">ფანჯარა <input type="number" min={2} max={250} value={w} onChange={e => setW(e.target.value)} className="w-16 bg-slate-900 border border-slate-700 rounded px-1" /> ბარი</label>
+          <select value={mode} onChange={e => setMode(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1"><option value="20y">20 წელი (2004-14 → 2015-26)</option><option value="2021">2021+ (2021-23 → 2024-26)</option></select>
+          <select value={hz} onChange={e => setHz(e.target.value)} className="bg-slate-900 border border-slate-700 rounded px-1">{Object.entries(HZ).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+          <button disabled={busy || sel.size < 2} onClick={run} className="px-2 py-1 rounded bg-amber-700 hover:bg-amber-600 disabled:opacity-50 text-white">{busy ? `⛏ ეძებს… ${job.pct}%` : `⛏ მაინინგი (${sel.size})`}</button>
+          {sel.size > 10 && <span className="text-[11px] text-slate-500">≈ {sel.size >= 15 ? '3' : '1-2'} წუთი</span>}
+        </div>
+        {job && (busy || !res) && <MineProgress job={{ ...job, params: { ticker: '⭐ სიტუაციები', d: `${job.params?.sids?.length || 'ყველა'} · ${job.params?.window} ბარი`, mode: job.params?.mode, horizon: job.params?.horizon } }}
+          onStop={() => api.analyticsJobCancel(job.id).then(() => window.dispatchEvent(new Event('sachoki-sitmine-job')))} onClose={() => { setSitJob(null); setJob(null) }} />}
+        {res?.error && <div className="text-amber-300 mt-2">{res.error}</div>}
+        {res && !res.error && <div className="mt-2">
+          <div className="text-[11px] text-slate-400">{res.tested.toLocaleString()} კომბინაცია გაიზომა · {res.mode === '2021' ? '2021+' : '20 წელი'} · {HZ[res.horizon]} · ფანჯარა {res.window} ბარი · არჩევა {res.windows.select.join('..')} · შემოწმება {res.windows.check.join('..')} · {res.secs} წმ</div>
+          <div className={`text-[12px] mt-1 ${res.top_check_mean > res.all_check_mean + 0.3 && res.rank_rho > 0.2 ? 'text-emerald-200' : 'text-amber-200'}`}>
+            {res.top_check_mean > res.all_check_mean + 0.3 && res.rank_rho > 0.2 ? '✓' : '⚠'} რანგი შემოწმებაზე: ρ {res.rank_rho} · საუკეთესო 20-ის შემოწმება {fmt(res.top_check_mean)} vs ყველასი {fmt(res.all_check_mean)} — {res.top_check_mean > res.all_check_mean + 0.3 && res.rank_rho > 0.2 ? 'არჩევის რანგი ნაწილობრივ გადარჩა' : 'არჩევის რანგი შემოწმებაზე არ გადარჩა: სიაში მაღლა მყოფები ძირითადად შემთხვევითი პიკებია'}</div>
+          <div className="text-[12px] text-slate-200 mt-2 font-semibold">▲ საუკეთესო (არჩევით)</div>{table(res.best)}
+          {res.worst?.length > 0 && <><button onClick={() => setShowWorst(!showWorst)} className="text-[12px] text-slate-300 mt-2">{showWorst ? '▾' : '▸'} ▼ ყველაზე ცუდი (ვეტოს კანდიდატები)</button>{showWorst && table(res.worst)}</>}
+          <div className="text-[11px] text-slate-500 mt-2 max-w-4xl">აღწერაა, არა ვერდიქტი. ნამდვილ კანდიდატს აქვს: დადებითი შემოწმება ვიწრო CI-ით, მედიანა არა ძალიან უარყოფითი, top-20-ის გარეშეც დადებითი და FMB t ≥ 2. ასეთი კომბინაცია შემდეგ candidate-audit → დალუქული ტესტით მოწმდება.</div>
+        </div>}
+      </div>}
+    </div>
+  )
+}
+
 // ─────────────────────────── ⛏ bar miner progress + log ───────────────────────────
 function MineProgress({ job, onStop, onClose }) {
   const box = useRef(null); const p = job.params || {}; const run = job.state === 'running'
@@ -1386,6 +1465,8 @@ function Saved({ onGo }) {
             <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
             <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
         </div>)}</div>}
+
+      {sits.length > 1 && <SitMiner sits={sits} />}
 
       {head('⭐ კომბინაციები', combos.length, 'სიგნალების კოდი + მისი სიტყვები და შემოწმების რიცხვები შენახვის მომენტში')}
       {!combos.length ? <div className="text-slate-500">ჯერ არცერთი — მაინერის შედეგში „კომბინაციის“ სვეტში ☆.</div> :

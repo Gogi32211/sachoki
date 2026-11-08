@@ -195,6 +195,7 @@ export const api = {
   analyticsMineStart: (ticker, d, mode, d0 = null, horizon = 'book60', tol = 1) => post('/api/analytics/bar-mine/start', { ticker, d, mode, d0, horizon, tol }),
   analyticsSituationStart: (situation, terms, mode) => post('/api/analytics/situation-search/start', { situation, terms, mode }),
   analyticsWordStart: (words, terms, mode) => post('/api/analytics/word-search/start', { words, terms, mode }),
+  analyticsSitMineStart: (sids, window, mode, horizon) => post('/api/analytics/sit-mine/start', { sids, window, mode, horizon }),
   analyticsSaved: () => get('/api/analytics/saved'),
   analyticsStudies: () => get('/api/analytics/studies'),
   analyticsStudy: (dir) => get(`/api/analytics/studies/${encodeURIComponent(dir)}`),

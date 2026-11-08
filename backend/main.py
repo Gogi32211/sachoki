@@ -4868,6 +4868,23 @@ def api_analytics_word_search_start(body: dict = Body(...)):
     return {"job": jobs.start("word-search", {"words": ws, "mode": mode}, lambda log, stop: search(ws, terms, mode, log=log, stop=stop))}
 
 
+@app.post("/api/analytics/sit-mine/start")
+def api_analytics_sit_mine_start(body: dict = Body(...)):
+    """⛏⭐ situation miner (analytics/sit_miner.py): the picked saved situations combined (same bar, A → B within W bars by lag band,
+    A, B → C) and ranked on the selection window, shown on the check window — background job."""
+    from analytics import jobs
+    from analytics.sit_miner import mine
+    sids, mode, hz = body.get("sids") or None, body.get("mode", "20y"), body.get("horizon", "book60")
+    try:
+        w = int(body.get("window") or 120)
+    except Exception:
+        return {"error": "window = bars (2-250)"}
+    if mode not in ("20y", "2021") or hz not in ("h5", "h10", "h20", "book60"):
+        return {"error": "mode = 20y | 2021, horizon = h5 | h10 | h20 | book60"}
+    return {"job": jobs.start("sit-mine", {"sids": sids, "window": w, "mode": mode, "horizon": hz},
+                              lambda log, stop: mine(sids, w, mode, hz, log=log, stop=stop))}
+
+
 @app.get("/api/analytics/words")
 def api_analytics_words():
     from analytics.words import WORDS, VERSION
