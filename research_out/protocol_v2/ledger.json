@@ -1686,6 +1686,19 @@
   }
  },
  {
+  "dir": "pos_risk_size_v1",
+  "name": "POS_RISK_SIZE_V1",
+  "sealed": "2026-11-08",
+  "seal": "f10ef820bc798e18",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "R1_INV_ATR.": "NO_CLEAR_DIFFERENCE"
+  }
+ },
+ {
   "dir": "postrun_v1",
   "name": "postrun_v1",
   "sealed": "",
