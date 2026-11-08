@@ -672,9 +672,24 @@ const ROWS = [
     // 📊 in Analytics → 📁 Saved (backend analytics/fav_row.py). Bright chip = ≥ 2 favourites on the same bar. Display only.
     key: 'fav',
     label: '⭐ ჩემი',
-    getSigs: (b) => b.fav ?? [],
-    sigTitle: (s, b) => `⭐ ${b?.fav_t?.[s] || s}${(b?.fav?.length || 0) > 1 ? `\nამ ბარზე ერთად: ${b.fav.join(' + ')}` : ''}\n`
-      + 'შენახული სიტუაცია / კომბინაცია (ანალიტიკა → 📁 შენახული → 📊). აღწერაა, არა ყიდვის სიგნალი.',
+    // ≥ 2 combinations of one situation on a bar fold into one chip S33-×4 (user 2026-11-08 "gaaertiane S33-×4"; CXW 06-04 had
+    // 19 chips); a lone combination stays S33-1, the situation itself S33 stays its own chip. Tooltip lists every member.
+    getSigs: (b) => {
+      const f = b.fav ?? [], n = {}, out = [], seen = new Set()
+      for (const s of f) if (s.includes('-')) { const p = s.split('-')[0]; n[p] = (n[p] || 0) + 1 }
+      for (const s of f) {
+        const p = s.split('-')[0]
+        if (!s.includes('-') || n[p] < 2) out.push(s)
+        else if (!seen.has(p)) { seen.add(p); out.push(`${p}-×${n[p]}`) }
+      }
+      return out
+    },
+    sigTitle: (s, b) => {
+      const grp = s.includes('-×') ? (b?.fav ?? []).filter(x => x.startsWith(s.split('-')[0] + '-')) : null
+      const head = grp ? `⭐ ${s.split('-')[0]}-ის ${grp.length} კომბინაცია ამ ბარზე:\n${grp.map(x => '  ' + (b?.fav_t?.[x] || x)).join('\n')}` : `⭐ ${b?.fav_t?.[s] || s}`
+      return `${head}${(b?.fav?.length || 0) > 1 ? `\nამ ბარზე ერთად: ${b.fav.join(' + ')}` : ''}\n`
+        + 'შენახული სიტუაცია / კომბინაცია (ანალიტიკა → 📁 შენახული → 📊). აღწერაა, არა ყიდვის სიგნალი.'
+    },
     chipCls: (s, b) => (b?.fav?.length || 0) > 1 ? 'bg-amber-700 text-amber-50 font-bold'
       : (s.startsWith('C') || s.includes('-')) ? 'bg-violet-950 text-violet-300' : 'bg-slate-800 text-yellow-200/80',   // S33-1 = combination (since 60c2e58)
   },
