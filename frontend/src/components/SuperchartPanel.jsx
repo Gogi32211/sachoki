@@ -2413,8 +2413,10 @@ export default function SuperchartPanel({
     if (shiftRef.current && !isIntraday && selKey != null && key !== selKey) { setSelEnd(prev => (prev === key ? null : key)); return }
     setSelEnd(null); setSelKey(prev => (prev === key ? null : key))
   }, [isIntraday, selKey])
-  // 〰 FURIE curve of the selected bar: the best formula over its 32-bar segment (solid) and what it said for the next 5 bars
+  // 〰 FURIE curve of the selected bar: the best formula over its 32-bar segment (solid) and what it said for the next FURIE_AHEAD
+  // bars (dashed; 14 since 2026-11-08, user "Semdegi 14 bari chandes")
   // (dashed, where those bars exist) — /api/furie/fit
+  const FURIE_AHEAD = 14
   const [furieFit, setFurieFit] = useState(null)
   useEffect(() => {
     setFurieFit(null)
@@ -2425,7 +2427,7 @@ export default function SuperchartPanel({
       if (selIdx < n - 1) return Promise.resolve(null)
       const seg = bars.slice(selIdx - n + 1, selIdx + 1)
       if (seg.some(x => !(x.close > 0))) return Promise.resolve(null)
-      return fetch(`/api/furie/fit?ahead=5&n=${n}&c=${seg.map(x => x.close).join(',')}`).then(r => r.json()).then(d => (d.error ? null : d)).catch(() => null)
+      return fetch(`/api/furie/fit?ahead=${FURIE_AHEAD}&n=${n}&c=${seg.map(x => x.close).join(',')}`).then(r => r.json()).then(d => (d.error ? null : d)).catch(() => null)
     }
     Promise.all([get(32), get(128), get(12), get(64)]).then(([d, d2, d12, d64]) => { if (!dead && d) setFurieFit({ idx: selIdx, d, d2, d12, d64 }) })
     return () => { dead = true }
@@ -2435,7 +2437,7 @@ export default function SuperchartPanel({
     const curve = (d, color) => {
     const cv = d.curves[d.best]
     // past the last bar there is no date to hang the continuation on (user 2026-11-07: "last bar → no dashed lines") →
-    // the next weekdays after the last bar (holidays ignored — it is a 5-bar sketch, not a calendar)
+    // the next weekdays after the last bar (holidays ignored — it is a short sketch, not a calendar)
     const lastD = bars[bars.length - 1]?.date
     const future = (j) => {
       const t = new Date(`${String(lastD).slice(0, 10)}T00:00:00Z`)
