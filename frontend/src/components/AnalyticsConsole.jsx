@@ -1659,6 +1659,7 @@ function Saved({ onGo }) {
   const toConsole = terms => { sessionStorage.setItem('analytics_terms', JSON.stringify(terms)); onGo('console') }
   const favDel = f => window.confirm(`${f.id} „${f.name}“ ამოვიღოთ ფავორიტებიდან?`) && api.analyticsFavUpdate(f.id, { delete: true }).then(loadSaved)
   const favRen = f => { const n = window.prompt('სახელი', f.name); if (n) api.analyticsFavUpdate(f.id, { name: n }).then(loadSaved) }
+  const favRow = f => api.analyticsFavUpdate(f.id, { row: !f.row }).then(loadSaved)
   const anOpen = async a => { if (open?.id === a.id) return setOpen(null); const v = await api.analyticsAnalysis(a.id); if (!v.error) setOpen({ id: a.id, meta: a, result: v.result }) }
   const anDel = a => window.confirm(`ანალიზი „${a.name}“ წავშალოთ?`) && api.analyticsAnalysisUpdate(a.id, { delete: true }).then(() => { if (open?.id === a.id) setOpen(null); loadSaved() })
   const anRen = a => { const n = window.prompt('სახელი', a.name); if (n) api.analyticsAnalysisUpdate(a.id, { name: n }).then(loadSaved) }
@@ -1670,7 +1671,7 @@ function Saved({ onGo }) {
   const head = (t, n, h) => <div className="flex items-baseline gap-2 mt-4 mb-1"><h3 className="text-[14px] font-semibold text-slate-100">{t} <span className="text-slate-500 font-normal">({n})</span></h3><span className="text-[11px] text-slate-500">{h}</span></div>
   return (
     <div className="text-[12px]">
-      <p className="text-slate-400 max-w-4xl">აქ ინახება ის, რაც ⛏ მაინერის შედეგში ☆-ით ან 💾-ით შეინახე. მხოლოდ ანალიტიკისთვისაა (Brain ამას არ კითხულობს). ფავორიტი ჯერ კიდევ აღწერაა, არა ვერდიქტი.</p>
+      <p className="text-slate-400 max-w-4xl">აქ ინახება ის, რაც ⛏ მაინერის შედეგში ☆-ით ან 💾-ით შეინახე. მხოლოდ ანალიტიკისთვისაა (Brain ამას არ კითხულობს). ფავორიტი ჯერ კიდევ აღწერაა, არა ვერდიქტი. 📊 = Superchart-ის „⭐ ჩემი“ რიგში ჩანდეს (რამდენიც გინდა; ერთ ბარზე ორი ან მეტი = ნათელი ჩიპი).</p>
       {!s && <div className="text-slate-400 mt-2">იტვირთება…</div>}
       {sitReq && <SituationCard req={sitReq} onClose={() => setSitReq(null)} />}
       {today && <TodayPanel f={today} onClose={() => setToday(null)} />}
@@ -1685,6 +1686,7 @@ function Saved({ onGo }) {
           <span className="ml-auto flex gap-1">
             <button onClick={() => setToday(today?.id === f.id ? null : f)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`} title="რომელ ტიკერებს აქვს ეს სიტუაცია დღეს">🌊 დღეს</button>
             <button onClick={() => setSitReq({ words: f.words, terms: f.from?.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="ისტორია: სიტუაცია მარტო · კოდი მარტო · კოდი შიგნით / გარეთ">🔎 ისტორია</button>
+            <button onClick={() => favRow(f)} className={`${btn} ${f.row ? 'border-amber-600 text-amber-200 bg-amber-900/30' : 'border-slate-700 text-slate-400 hover:bg-slate-800'}`} title="Superchart-ის „⭐ ჩემი“ რიგში ჩანდეს — ყველა მონიშნული ერთ რიგშია, ერთ ბარზე დამთხვევა = ნათელი ჩიპი">📊{f.row ? ' ✓' : ''}</button>
             <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
             <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
         </div>)}</div>}
@@ -1703,6 +1705,7 @@ function Saved({ onGo }) {
             {f.words?.length ? <button onClick={() => setToday(today?.id === f.id ? null : f)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`} title="ტიკერები დღეს: კოდი და/ან მისი ორი მთავარი სიტყვა">🌊 დღეს</button> : null}
             <button onClick={() => toConsole(f.terms)} className={`${btn} border-sky-700 text-sky-200 hover:bg-sky-900/40`}>→ კონსოლში</button>
             {f.words?.length ? <button onClick={() => setSitReq({ words: f.words.slice(0, 2), terms: f.terms, mode: f.mode || '20y' })} className={`${btn} border-cyan-800 text-cyan-200 hover:bg-cyan-900/40`} title="ორი მთავარი სიტყვა: კოდი შიგნით / გარეთ">🔎</button> : null}
+            <button onClick={() => favRow(f)} className={`${btn} ${f.row ? 'border-amber-600 text-amber-200 bg-amber-900/30' : 'border-slate-700 text-slate-400 hover:bg-slate-800'}`} title="Superchart-ის „⭐ ჩემი“ რიგში ჩანდეს — ყველა მონიშნული ერთ რიგშია, ერთ ბარზე დამთხვევა = ნათელი ჩიპი">📊{f.row ? ' ✓' : ''}</button>
             <button onClick={() => favRen(f)} className={`${btn} border-slate-700 text-slate-300 hover:bg-slate-800`}>✎</button>
             <button onClick={() => favDel(f)} className={`${btn} border-slate-700 text-slate-400 hover:text-red-300`}>🗑</button></span>
         </div>)}</div>}

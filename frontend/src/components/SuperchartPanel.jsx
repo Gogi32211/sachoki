@@ -667,6 +667,18 @@ const ROWS = [
       : s.startsWith('M') ? 'bg-slate-800 text-slate-300' : 'bg-slate-800 text-slate-400',
   },
   {
+    // ⭐ ჩემი (2026-11-08, user "chveni Sercheuli situaciebi da signalebi … Sesabamis barebSi … romeli emtxveva ertmanets"):
+    // saved situations (S…, on while all their words hold) and combinations (C…, the bars their code fires) that are marked
+    // 📊 in Analytics → 📁 Saved (backend analytics/fav_row.py). Bright chip = ≥ 2 favourites on the same bar. Display only.
+    key: 'fav',
+    label: '⭐ ჩემი',
+    getSigs: (b) => b.fav ?? [],
+    sigTitle: (s, b) => `⭐ ${b?.fav_t?.[s] || s}${(b?.fav?.length || 0) > 1 ? `\nამ ბარზე ერთად: ${b.fav.join(' + ')}` : ''}\n`
+      + 'შენახული სიტუაცია / კომბინაცია (ანალიტიკა → 📁 შენახული → 📊). აღწერაა, არა ყიდვის სიგნალი.',
+    chipCls: (s, b) => (b?.fav?.length || 0) > 1 ? 'bg-amber-700 text-amber-50 font-bold'
+      : s.startsWith('C') ? 'bg-violet-950 text-violet-300' : 'bg-slate-800 text-yellow-200/80',
+  },
+  {
     // 🏛 TR (2026-11-08, user "rame universaluri gvinda wyckofffivit" → "ki, a gaakete"): symmetric Wyckoff trading range
     // (backend/tr_range.py). Chips = the bar's events (BC/SC anchor, AR, ST(B)/UT(B), SPRING, UT, LPS, LPSY, ATTACK, CEIL/FLOOR,
     // SOS→RA/A · SOW→D/RD); otherwise the state: ↑ after rise / ↓ after fall / → flat + the third (L/M/U), ~ = climax-less base.

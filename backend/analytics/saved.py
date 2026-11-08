@@ -67,6 +67,8 @@ def update_favourite(fid, patch):
         for k in ("name", "note"):
             if k in patch:
                 f[k] = str(patch[k])[:200]
+        if "row" in patch:                                              # 📊 show on the Superchart ⭐ row (analytics/fav_row.py)
+            f["row"] = bool(patch["row"])
         _write(FAV, F); return {"fav": f}
 
 
