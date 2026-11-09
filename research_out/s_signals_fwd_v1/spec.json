@@ -1,0 +1,40 @@
+{
+ "name": "S_SIGNALS_FWD_V1",
+ "sealed": "2026-11-10",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-09/10: 'da konkretuli signalebi arafers amboben?' → S_DRAMATURGY_V1 part C → 'ki, orive gaakete' → 5-line plan → 'ki, daluqe'",
+ "question": "Do the 196 saved ⭐ signals (S{n}-{k} combinations, frozen today) earn Book60 market-excess on fires that happen AFTER the freeze (claimed side +)? Do their in-sample ranking and their rise-phase role carry forward?",
+ "honesty": "195 of 196 are built from atoms that exist only since 2021, the miner's own selection era (mode 2021); 2021-23 and 2024-26 were both seen before saving (median +5.85 → +2.72, rank ρ −0.14). No clean history exists, so this is a FORWARD-ONLY test. Atom code may change after the seal (V4 weights, SHAPE, LS …); the read uses the lake as built on the read date and reports any atom whose definition changed.",
+ "data": {
+  "signals": "frozen_signals.json (sha256[:16] ba4c53d7cb37eabd): code, terms, labels, level_2021_26 = mean of the 2021-23 and 2024-26 day-mean market-excess Book60 (S_DRAMATURGY_V1 part C), tercile (66 top / 65 middle / 65 bottom by that level), phase (48 turn / 16 late / 28 rise / 3 pre-turn / 101 none, part C lift map)",
+  "fires": "analytics.engine.rows_for(Store, terms) on the analytics lake (one row = ticker-day)",
+  "outcome": "outcomes.parquet R_book60 (Book exit, next-open entry), market-excess A = R − same-day mean of eligible bars with a finite R (protocol v3); matured only (Mkind book60 ≤ read day)",
+  "repo_head_at_seal": "f25b7c0"
+ },
+ "universe": "lake eligible rows (Store.elig)",
+ "windows": {
+  "FWD": ["2026-11-10", "2027-11-09"],
+  "interim_read_on_or_after": "2027-05-10",
+  "final_read_on_or_after": "2028-02-07",
+  "dryrun_pipeline_check": ["2024-01-02", "2026-08-31"]
+ },
+ "tests": {
+  "H1": "union of all 196 signals (a ticker-day counts once): pooled mean A",
+  "H2": "ranking carries: per day, mean A of top-tercile fires − mean A of bottom-tercile fires (days with both); Δ = mean over days",
+  "H3": "phase: per day, mean A of turn-phase fires − mean A of late-phase fires (days with both); Δ = mean over days",
+  "k": 3, "alpha": 0.016667, "side": "+1"
+ },
+ "first_test": "none before the final read: the interim read (≥ 2027-05-10, fires matured so far) is descriptive and cannot stop or confirm anything.",
+ "bar": {
+  "forward": "per hypothesis CONFIRMED = Δ ≥ +0.19 AND block bound (stationary bootstrap, mean block 20 event days, one-sided alpha 0.05/3) > 0 AND ≥ 150 event days AND ≥ 100 tickers (H2/H3: ≥ 100 tickers in each arm). Else NOT_CONFIRMED. Read on or after 2028-02-07 with test.py --final.",
+  "action": "nothing changes in the Brain / V4 / Superchart from this study; a CONFIRMED result goes to the user as a proposal, the user decides"
+ },
+ "descriptive": [
+  "raw R mean / median / % up, A mean and day-mean per arm",
+  "H1 also against a second control: x − mean A of eligible rows in the same day × price band (<$21 / $21-89 / ≥$89) × ATR% quintile cell",
+  "per signal: fires, A mean (top 15 / bottom 15 by fires ≥ 30)",
+  "by month, by price band; top-20 tickers removed",
+  "phase arms pre-turn and rise reported beside turn and late"
+ ],
+ "seed": 20261124
+}
