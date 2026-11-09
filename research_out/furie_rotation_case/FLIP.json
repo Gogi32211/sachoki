@@ -1,0 +1,28 @@
+{
+ "64": {
+  "flips": 1600254,
+  "flips_per_ticker_year": 13.22,
+  "low\u00b120 in prior 20 bars %": 39.0,
+  "random bar %": 35.2,
+  "lag_med": 6.0,
+  "lag_p25_p75": [
+   4.0,
+   13.0
+  ],
+  "rise_from_low_med %": 9.3,
+  "back_to_down_within_10 %": 68.1
+ },
+ "128": {
+  "flips": 791031,
+  "flips_per_ticker_year": 6.54,
+  "low\u00b120 in prior 20 bars %": 51.7,
+  "random bar %": 35.2,
+  "lag_med": 10.0,
+  "lag_p25_p75": [
+   6.0,
+   14.0
+  ],
+  "rise_from_low_med %": 10.8,
+  "back_to_down_within_10 %": 20.1
+ }
+}
