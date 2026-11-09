@@ -524,6 +524,35 @@ const furieRow = (pre, n, key, on) => ({
     return r2 >= 90 ? on : r2 >= 70 ? 'bg-slate-700 text-slate-200' : 'bg-md-surface-high text-md-on-surface-var'
   },
 })
+// 🏛 TR expected AR (2026-11-09, user "SC shemdeg AR sashualod ramdeni procentia?" → "ki, tooltip-shi daamate").
+// 20 y 1D, 206,680 SC (tr_range.py): AR = SC low → AR high, median 2.8 ATR (p25 2.2 · p75 3.7), ≈ 12.5 % median,
+// low → high in a median 4 bars. ATR = Wilder 14 at the bar before the SC (same as tr_range._atr). Descriptive only.
+function withTrAr(rows) {
+  if (!Array.isArray(rows) || !rows.length) return rows
+  let atr = null, prevC = null, cur = null
+  return rows.map((b) => {
+    const h = +b.high, l = +b.low, c = +b.close
+    const atrPrev = atr
+    if (Number.isFinite(h) && Number.isFinite(l)) {
+      const tr = prevC == null ? h - l : Math.max(h - l, Math.abs(h - prevC), Math.abs(l - prevC))
+      atr = atr == null ? tr : atr + (tr - atr) / 14
+    }
+    if (Number.isFinite(c)) prevC = c
+    const ev = b.tr_ev || []
+    if (ev.includes('SC') && atrPrev > 0) cur = { lo: l, A: atrPrev }
+    else if (ev.includes('BC')) cur = null
+    let out = b
+    if (cur && (ev.includes('SC') || b.tr_wait === 'SC')) {
+      cur.lo = Math.min(cur.lo, l)
+      out = { ...b, _trAr: { lo: cur.lo, A: cur.A, p25: cur.lo + 2.2 * cur.A, med: cur.lo + 2.8 * cur.A, p75: cur.lo + 3.7 * cur.A } }
+    } else if (cur && ev.includes('AR') && b.tr_dir === 'DOWN' && b.tr_lo > 0) {
+      out = { ...b, _trAr: { lo: b.tr_lo, A: cur.A, got: b.tr_hi, gotAtr: (b.tr_hi - b.tr_lo) / cur.A } }
+      cur = null
+    } else if (!b.tr_wait) cur = null
+    return out
+  })
+}
+
 const ROWS = [
   {
     key: 'z',
@@ -715,7 +744,12 @@ const ROWS = [
       const ev = s.startsWith('SOS→') ? `SOS — გასვლა ზემოთ → ${s.slice(4)} (სახელი ჩნდება მხოლოდ გასვლისას)` : s.startsWith('SOW→') ? `SOW — გასვლა ქვემოთ → ${s.slice(4)}`
         : s.startsWith('CEIL') ? `${s} — ≥ 3 მწვერვალი ერთ დონეზე = ნამდვილი ჭერი` : s.startsWith('FLOOR') ? `${s} — ≥ 3 ძირი ერთ დონეზე = ნამდვილი ძირი`
         : EV[s] || (b?.tr_wait ? `${b.tr_wait} ნანახია, AR ჯერ არ არის` : `ფასი დიაპაზონის ${b?.tr_pos === 'L' ? 'ქვედა' : b?.tr_pos === 'U' ? 'ზედა' : 'შუა'} მესამედში`)
-      return `🏛 TR — ${ev}${ctx ? '\n' + ctx : ''}${box}\nWyckoff-ის სიმეტრიული დიაპაზონი (backend/tr_range.py) — აღწერაა. 20 წლის ტესტი (TR_SPRING_V1 0/3): SPRING ≈ ჩვეულებრივი\nჩამოსვლა / Zone-Retest (+0.2, მედიანა −1.7), ↑ vs ↓ კონტექსტი მხოლოდ 2013-იდან; SOS (გასვლა ზემოთ) −0.3 / −0.2, SOW +0.3 / +0.1. CSV: TR*.`
+      const r = b?._trAr, f2 = (x) => `$${x >= 10 ? x.toFixed(2) : x.toFixed(3)}`, pc = (x) => `+${((x / r.lo - 1) * 100).toFixed(1)} %`
+      const arx = !r ? '' : r.got != null
+        ? `\nAR: ${f2(r.lo)} → ${f2(r.got)} = ${pc(r.got)} · ${r.gotAtr.toFixed(1)} ATR (20 წლის მედიანა 2.8 ATR)`
+        : `\nმოსალოდნელი AR (SC ძირი ${f2(r.lo)} + 2.8 ATR) ≈ ${f2(r.med)} (${pc(r.med)}) · ტიპური ზოლი ${f2(r.p25)} – ${f2(r.p75)} (2.2 – 3.7 ATR)` +
+          `\n20 წელი 1D, 206,680 SC: AR მედიანა 2.8 ATR ≈ 12.5 % (p25 7 % · p75 22 %), ძირიდან მწვერვალამდე ~4 ბარი. აღწერაა, ყიდვის სიგნალი არ არის.`
+      return `🏛 TR — ${ev}${arx}${ctx ? '\n' + ctx : ''}${box}\nWyckoff-ის სიმეტრიული დიაპაზონი (backend/tr_range.py) — აღწერაა. 20 წლის ტესტი (TR_SPRING_V1 0/3): SPRING ≈ ჩვეულებრივი\nჩამოსვლა / Zone-Retest (+0.2, მედიანა −1.7), ↑ vs ↓ კონტექსტი მხოლოდ 2013-იდან; SOS (გასვლა ზემოთ) −0.3 / −0.2, SOW +0.3 / +0.1. CSV: TR*.`
     },
     chipCls: (s) => /^(SPRING|ST\(B\)|LPS$|ATTACK↑|FLOOR|SOS)/.test(s) ? (s.startsWith('SOS') || s === 'SPRING' ? 'bg-sky-800 text-sky-50 font-bold' : 'bg-sky-950 text-sky-300')
       : /^(UT|LPSY|ATTACK↓|CEIL|SOW)/.test(s) ? (s.startsWith('SOW') || s === 'UT' ? 'bg-orange-900 text-orange-100 font-bold' : 'bg-orange-950/70 text-orange-300')
@@ -2662,7 +2696,7 @@ export default function SuperchartPanel({
     setError(null)
     g(api.barSignals(t, f, n))
       .then(data => {
-        setBars(data)
+        setBars(withTrAr(data))
         setTimeout(() => {
           if (matrixRef.current)
             matrixRef.current.scrollLeft = matrixRef.current.scrollWidth
