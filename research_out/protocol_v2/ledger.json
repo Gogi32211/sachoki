@@ -2064,6 +2064,21 @@
   }
  },
  {
+  "dir": "rita_v4_add_v1",
+  "name": "RITA_V4_ADD_V1",
+  "sealed": "2026-11-09",
+  "seal": "e7c56d3b0e05ea92",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "WEAK"
+  }
+ },
+ {
   "dir": "rr21_v1",
   "name": "RR21_V1",
   "sealed": "2026-10-26",
