@@ -1,0 +1,34 @@
+{
+ "parity": {
+  "overlap_bars": 4925761,
+  "valid_tr": {
+   "accuracy": 0.9888,
+   "jaccard": 0.9767,
+   "recall_of_prod": 0.9883,
+   "precision": 0.9881,
+   "rebuilt": 2345953,
+   "prod": 2345634
+  },
+  "lps": {
+   "accuracy": 0.9926,
+   "jaccard": 0.9418,
+   "recall_of_prod": 0.9734,
+   "precision": 0.9666,
+   "rebuilt": 607783,
+   "prod": 603497
+  },
+  "evr": {
+   "accuracy": 0.9988,
+   "jaccard": 0.9383,
+   "recall_of_prod": 0.9681,
+   "precision": 0.9682,
+   "rebuilt": 90986,
+   "prod": 90997
+  }
+ },
+ "truncation": {
+  "checked": 200,
+  "mismatch": 0
+ },
+ "rows": 32689523
+}

@@ -1,0 +1,32 @@
+{
+ "name": "WYCK_TRIG_HIST_V1",
+ "sealed": "2026-11-09",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-09: 'ki, gegma momiwere' → 5-line plan → 'ki, daiwye'",
+ "question": "Do the Superchart WYCK triggers tLPS (dry volume near support inside a valid trading range) and tEVR (high-volume bar in the lower half of a valid range) beat the same-day market by >= +0.19 pp (Book60) on 2004-21, before they were seen — and does the TRIGGER add over simply being inside a valid range? Claimed side + (buy).",
+ "why_now": "seen only on 2021-26 (tLPS +0.53, tEVR +0.49 market-excess, SCORE_AUDIT wt_lps +0.56); never measured on 2004-21. Rebuilt from OHLCV with the production function.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet), protocol_v2/book2.py",
+  "features": "features.py → data/wt.parquet: backend/wyckoff_trig_engine.compute_wyckoff_trig per chain ticker on the whole series (frame order)",
+  "contract": "data/contract.json (computed BEFORE this seal, no returns read): parity vs production v4_signals 2021-10..2026-10 on 4.93 M bars — accuracy valid_tr 0.989 / lps 0.993 / evr 0.999, Jaccard 0.977 / 0.942 / 0.938, recall of prod 0.988 / 0.973 / 0.968; truncation lookahead check 0 / 200 mismatches"
+ },
+ "contract_passed": true,
+ "warmup_bars": 150,
+ "universe": "Book21.ok (liquid >= $8 and >= $3 M/day, v2.1 ended-series rule, bad-print windows and Russell recon days excluded), bar_no >= 150 in its chain, finite M",
+ "events": "H1 every bar with wt_lps = 1 (as the chart shows it); H2 every bar with wt_evr = 1",
+ "measure": "M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars, costs) minus the same-day mean R2 of all eligible bars (Book21.market_excess)",
+ "range_control": "same-day bars with wt_valid_tr = 1 and no LPS / EVR; per event x = M − same-day mean M of the range control",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT is descriptive only (seen)"
+ },
+ "tests": {"H1": "tLPS", "H2": "tEVR", "k": 2, "alpha": 0.025, "side": "+1"},
+ "first_test": "contract (passed above); then per trigger STOP if MINE event-mean M < +0.10",
+ "first_test_threshold": 0.10,
+ "bar": "per trigger on MINE+VERIFY pooled (2004-21): verdict_v3 SUPPORTED (M >= +0.19, block bound mean block 20 d at alpha 0.025 > 0, >= 200 days, >= 100 tickers) AND MINE M > 0 AND VERIFY M > 0 AND vs-range Δ >= +0.10 in MINE and in VERIFY → SUPPORTED. The same without the vs-range condition → RANGE_NOT_TRIGGER (the range works, the trigger does not). verdict_v3 SUPPORTED/WEAK otherwise → WEAK. Else NULL.",
+ "action": "nothing changes in Brain / V4 / board; SUPPORTED → a forward seal proposed to the user",
+ "descriptive": ["raw mean / median / % up, day-mean M, A2 (date × band × ATR-quintile matched)", "first bar (no same trigger t-5..t-1) vs continuing state", "price bands", "years and eras (verdict_v3)", "top-20 tickers removed", "same-day range-control placebo (200 draws, size-matched)", "HOLDOUT 2022-26 numbers", "range-control M per window"],
+ "seed": 20261124
+}

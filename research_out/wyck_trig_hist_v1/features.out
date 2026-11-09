@@ -1,0 +1,139 @@
+[    6s] frame 32689523 series 21269
+[    7s] series 0
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[   18s] series 2000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[   28s] series 4000
+[   41s] series 6000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[   52s] series 8000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[   62s] series 10000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[   71s] series 12000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[   84s] series 14000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[   95s] series 16000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[  106s] series 18000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:94: RuntimeWarning: invalid value encountered in divide
+  day_pct = np.concatenate([[0.0], np.where(c[:-1] > 0, (c[1:] - c[:-1]) / c[:-1] * 100.0, 0.0)])
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[  118s] series 20000
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: divide by zero encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/backend/wyckoff_trig_engine.py:90: RuntimeWarning: invalid value encountered in divide
+  return np.where(ref > 0, v / ref, np.nan)
+[  130s] written {'valid_tr': 15583368, 'lps': 3992238, 'evr': 668765}
+[  178s] parity {"overlap_bars": 4925761, "valid_tr": {"accuracy": 0.9888, "jaccard": 0.9767, "recall_of_prod": 0.9883, "precision": 0.9881, "rebuilt": 2345953, "prod": 2345634}, "lps": {"accuracy": 0.9926, "jaccard": 0.9418, "recall_of_prod": 0.9734, "precision": 0.9666, "rebuilt": 607783, "prod": 603497}, "evr": {"accuracy": 0.9988, "jaccard": 0.9383, "recall_of_prod": 0.9681, "precision": 0.9682, "rebuilt": 90986, "prod": 90997}}
+[  184s] truncation {'checked': 200, 'mismatch': 0}
