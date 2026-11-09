@@ -1,0 +1,428 @@
+{
+ "spec": "seal e7fa14e6f3b67803",
+ "mode": "dryrun",
+ "window": [
+  "2024-01-02",
+  "2026-08-31"
+ ],
+ "read_on": "2026-11-10",
+ "tests": {
+  "H1": {
+   "arm": {
+    "n": 60670,
+    "days": 664,
+    "tickers": 2944,
+    "A_mean": 1.974,
+    "A_daymean": 1.678,
+    "A_median": -5.321,
+    "R_mean": 3.768,
+    "R_median": -6.079,
+    "up_pct": 42.992
+   },
+   "delta": 1.974,
+   "block_bound": 0.329,
+   "day_bound": 1.491,
+   "vs_band_atr_cell": 1.869,
+   "top20_removed": {
+    "n": 57510,
+    "days": 664,
+    "tickers": 2924,
+    "A_mean": 1.54,
+    "A_daymean": 1.194,
+    "A_median": -5.254,
+    "R_mean": 3.361,
+    "R_median": -5.702,
+    "up_pct": 43.109
+   },
+   "bands": {
+    "<21": {
+     "n": 13556,
+     "days": 664,
+     "tickers": 1145,
+     "A_mean": 2.233,
+     "A_daymean": 2.136,
+     "A_median": -8.43,
+     "R_mean": 4.08,
+     "R_median": -15.15,
+     "up_pct": 38.994
+    },
+    "21-89": {
+     "n": 23038,
+     "days": 655,
+     "tickers": 1810,
+     "A_mean": 2.279,
+     "A_daymean": 2.179,
+     "A_median": -4.585,
+     "R_mean": 3.813,
+     "R_median": -3.599,
+     "up_pct": 45.039
+    },
+    ">=89": {
+     "n": 24076,
+     "days": 652,
+     "tickers": 1001,
+     "A_mean": 1.537,
+     "A_daymean": 0.885,
+     "A_median": -5.356,
+     "R_mean": 3.549,
+     "R_median": -5.598,
+     "up_pct": 43.284
+    }
+   },
+   "months": {
+    "2024-01": 0.861,
+    "2024-02": -0.147,
+    "2024-03": -2.35,
+    "2024-04": 1.66,
+    "2024-05": -1.426,
+    "2024-06": -0.162,
+    "2024-07": -2.176,
+    "2024-08": 4.532,
+    "2024-09": 8.167,
+    "2024-10": 2.131,
+    "2024-11": -0.135,
+    "2024-12": -1.882,
+    "2025-01": -2.977,
+    "2025-02": -1.414,
+    "2025-03": 1.949,
+    "2025-04": 4.113,
+    "2025-05": 6.129,
+    "2025-06": 5.402,
+    "2025-07": 4.682,
+    "2025-08": 6.816,
+    "2025-09": 2.658,
+    "2025-10": 2.616,
+    "2025-11": 3.48,
+    "2025-12": 2.12,
+    "2026-01": 2.274,
+    "2026-02": 2.946,
+    "2026-03": 11.078,
+    "2026-04": 4.359,
+    "2026-05": -2.283,
+    "2026-06": -3.52,
+    "2026-07": -1.825,
+    "2026-08": -1.43
+   },
+   "verdict": "DESCRIPTIVE (dryrun)"
+  },
+  "H2": {
+   "arm_a": {
+    "n": 16276,
+    "days": 663,
+    "tickers": 2468,
+    "A_mean": 2.673,
+    "A_daymean": 2.497,
+    "A_median": -4.461,
+    "R_mean": 4.497,
+    "R_median": -2.791,
+    "up_pct": 45.785
+   },
+   "arm_b": {
+    "n": 38565,
+    "days": 657,
+    "tickers": 2725,
+    "A_mean": 1.836,
+    "A_daymean": 1.633,
+    "A_median": -5.627,
+    "R_mean": 3.543,
+    "R_median": -7.78,
+    "up_pct": 41.906
+   },
+   "paired_days": 657,
+   "delta": 0.914,
+   "block_bound": -0.171,
+   "day_bound": 0.327,
+   "verdict": "DESCRIPTIVE (dryrun)"
+  },
+  "H3": {
+   "arm_a": {
+    "n": 22692,
+    "days": 658,
+    "tickers": 2547,
+    "A_mean": 1.892,
+    "A_daymean": 1.299,
+    "A_median": -6.234,
+    "R_mean": 3.822,
+    "R_median": -9.305,
+    "up_pct": 41.349
+   },
+   "arm_b": {
+    "n": 4992,
+    "days": 648,
+    "tickers": 1388,
+    "A_mean": 1.589,
+    "A_daymean": 1.129,
+    "A_median": -5.419,
+    "R_mean": 3.371,
+    "R_median": -6.926,
+    "up_pct": 42.027
+   },
+   "paired_days": 646,
+   "delta": 0.123,
+   "block_bound": -1.993,
+   "day_bound": -1.109,
+   "verdict": "DESCRIPTIVE (dryrun)"
+  }
+ },
+ "phase_arms": {
+  "pre-turn": {
+   "n": 1739,
+   "days": 562,
+   "tickers": 718,
+   "A_mean": 2.871,
+   "A_daymean": 2.382,
+   "A_median": -6.687,
+   "R_mean": 4.521,
+   "R_median": -10.324,
+   "up_pct": 41.633
+  },
+  "turn": {
+   "n": 22692,
+   "days": 658,
+   "tickers": 2547,
+   "A_mean": 1.892,
+   "A_daymean": 1.299,
+   "A_median": -6.234,
+   "R_mean": 3.822,
+   "R_median": -9.305,
+   "up_pct": 41.349
+  },
+  "rise": {
+   "n": 8580,
+   "days": 646,
+   "tickers": 1918,
+   "A_mean": 2.352,
+   "A_daymean": 2.561,
+   "A_median": -5.002,
+   "R_mean": 3.723,
+   "R_median": -6.249,
+   "up_pct": 42.669
+  },
+  "late": {
+   "n": 4992,
+   "days": 648,
+   "tickers": 1388,
+   "A_mean": 1.589,
+   "A_daymean": 1.129,
+   "A_median": -5.419,
+   "R_mean": 3.371,
+   "R_median": -6.926,
+   "up_pct": 42.027
+  }
+ },
+ "per_signal_top15": [
+  {
+   "code": "S34-1",
+   "fires": 159,
+   "A_mean": 22.2,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S46-4",
+   "fires": 385,
+   "A_mean": 8.138,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S12-1",
+   "fires": 443,
+   "A_mean": 8.128,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S3-4",
+   "fires": 557,
+   "A_mean": 7.349,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S3-3",
+   "fires": 578,
+   "A_mean": 6.901,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S7-14",
+   "fires": 437,
+   "A_mean": 6.614,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S3-5",
+   "fires": 645,
+   "A_mean": 6.538,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S30-2",
+   "fires": 637,
+   "A_mean": 6.53,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S7-15",
+   "fires": 442,
+   "A_mean": 6.461,
+   "tercile": "middle",
+   "phase": null
+  },
+  {
+   "code": "S46-3",
+   "fires": 484,
+   "A_mean": 6.452,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S39-1",
+   "fires": 610,
+   "A_mean": 6.409,
+   "tercile": "bottom",
+   "phase": null
+  },
+  {
+   "code": "S39-2",
+   "fires": 611,
+   "A_mean": 6.366,
+   "tercile": "bottom",
+   "phase": null
+  },
+  {
+   "code": "S30-4",
+   "fires": 625,
+   "A_mean": 6.182,
+   "tercile": "top",
+   "phase": null
+  },
+  {
+   "code": "S19-14",
+   "fires": 560,
+   "A_mean": 6.156,
+   "tercile": "top",
+   "phase": "turn"
+  },
+  {
+   "code": "S46-5",
+   "fires": 487,
+   "A_mean": 6.09,
+   "tercile": "middle",
+   "phase": null
+  }
+ ],
+ "per_signal_bottom15": [
+  {
+   "code": "S28-2",
+   "fires": 563,
+   "A_mean": -0.432,
+   "tercile": "middle",
+   "phase": "late"
+  },
+  {
+   "code": "S18-1",
+   "fires": 614,
+   "A_mean": -0.388,
+   "tercile": "bottom",
+   "phase": "turn"
+  },
+  {
+   "code": "S33-2",
+   "fires": 436,
+   "A_mean": -0.23,
+   "tercile": "bottom",
+   "phase": null
+  },
+  {
+   "code": "S18-2",
+   "fires": 511,
+   "A_mean": -0.123,
+   "tercile": "bottom",
+   "phase": "turn"
+  },
+  {
+   "code": "S18-5",
+   "fires": 563,
+   "A_mean": -0.047,
+   "tercile": "bottom",
+   "phase": "turn"
+  },
+  {
+   "code": "S32-4",
+   "fires": 416,
+   "A_mean": -0.021,
+   "tercile": "middle",
+   "phase": "late"
+  },
+  {
+   "code": "S18-4",
+   "fires": 577,
+   "A_mean": 0.022,
+   "tercile": "bottom",
+   "phase": "turn"
+  },
+  {
+   "code": "S32-5",
+   "fires": 458,
+   "A_mean": 0.032,
+   "tercile": "bottom",
+   "phase": "late"
+  },
+  {
+   "code": "S18-3",
+   "fires": 579,
+   "A_mean": 0.051,
+   "tercile": "bottom",
+   "phase": "turn"
+  },
+  {
+   "code": "S32-3",
+   "fires": 425,
+   "A_mean": 0.073,
+   "tercile": "middle",
+   "phase": "late"
+  },
+  {
+   "code": "S25-6",
+   "fires": 619,
+   "A_mean": 0.137,
+   "tercile": "bottom",
+   "phase": "pre-turn"
+  },
+  {
+   "code": "S33-3",
+   "fires": 413,
+   "A_mean": 0.146,
+   "tercile": "bottom",
+   "phase": null
+  },
+  {
+   "code": "S49-2",
+   "fires": 510,
+   "A_mean": 0.178,
+   "tercile": "bottom",
+   "phase": null
+  },
+  {
+   "code": "S32-1",
+   "fires": 434,
+   "A_mean": 0.222,
+   "tercile": "middle",
+   "phase": null
+  },
+  {
+   "code": "S32-2",
+   "fires": 421,
+   "A_mean": 0.225,
+   "tercile": "middle",
+   "phase": "late"
+  }
+ ],
+ "signals_with_fires": 196
+}
