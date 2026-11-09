@@ -308,7 +308,10 @@ function BasesView({ tf, switcher }) {
               </div>
             )
           })}
-          {data && !rows.length && !loading && <div className="p-4 text-xs text-md-on-surface-var italic">No tickers match filters.</div>}
+          {data && !rows.length && !loading && <div className="p-4 text-xs text-md-on-surface-var italic">
+            {seqOn && !Object.values(seqF).some(Boolean)
+              ? 'ეტაპი არ არის არჩეული — ჩართე ⏳ ready / ↑ out / 🔁 retest / ✕ back in (↓→↑→🔁-ის გვერდით)'
+              : 'No tickers match filters.'}</div>}
         </div>
       </div>
 
