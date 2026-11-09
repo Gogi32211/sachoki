@@ -1343,7 +1343,7 @@ const ROWS = [
       return '〰 FURIE ×4 — მრუდების მიმართულება ბოლო ბარზე (მოკლე → გრძელი):\n'
         + [...s].slice(0, 4).map((c, i) => `${zs[i][0]} → ${d[c]} (${zs[i][1] > 0 ? '+' : ''}${zs[i][1]}σ)`).join(' · ') + '\n'
         + `${s.includes('⇊') ? `${s.slice(-1)} მასშტაბზე ბარი 2σ-ზე მეტით ქვემოთაა ჩავარდნილი\n` : s.includes('⇈') ? `${s.slice(-1)} მასშტაბზე ბარი 2σ-ზე მეტით ზემოთაა გაჭიმული\n` : ''}`
-        + 'აღწერაა, გაუზომავი. დააჭირე ბარს → chart-ზე ოთხივე მრუდი (ვარდისფერი 12, იისფერი 32, მწვანე 64, ცისფერი 128). CSV: FURIE_X4.'
+        + 'აღწერაა, გაუზომავი. დააჭირე ბარს → chart-ზე ოთხივე მრუდი (ვარდისფერი 12, იისფერი 32, მწვანე 64, ცისფერი 128) + ნარინჯისფერი 192 (≈ EMA34, row-ში არ შედის). CSV: FURIE_X4.'
     },
     chipCls: (s) => s === '⚠U64' ? 'bg-amber-950 text-amber-200'
       : s.length > 4 ? 'bg-amber-700 text-amber-50 font-bold'
@@ -2460,7 +2460,8 @@ export default function SuperchartPanel({
       if (seg.some(x => !(x.close > 0))) return Promise.resolve(null)
       return fetch(`/api/furie/fit?ahead=${FURIE_AHEAD}&n=${n}&c=${seg.map(x => x.close).join(',')}`).then(r => r.json()).then(d => (d.error ? null : d)).catch(() => null)
     }
-    Promise.all([get(32), get(128), get(12), get(64)]).then(([d, d2, d12, d64]) => { if (!dead && d) setFurieFit({ idx: selIdx, d, d2, d12, d64 }) })
+    // 192 (2026-11-09, user "192 mrudi chartze") ≈ EMA34 end slope (furie_rotation_case/EMA_MAP.json) — chart only, no row
+    Promise.all([get(32), get(128), get(12), get(64), get(192)]).then(([d, d2, d12, d64, d192]) => { if (!dead && d) setFurieFit({ idx: selIdx, d, d2, d12, d64, d192 }) })
     return () => { dead = true }
   }, [selIdx, bars, furieOn])
   const furieOverlay = useMemo(() => {
@@ -2488,7 +2489,7 @@ export default function SuperchartPanel({
     return [{ points: seg, color, width: 2, style: 0 },
       ...(fwd.length > 1 ? [{ points: fwd, color, width: 2, style: 2 }] : [])]
     }
-    return [...(furieFit.d2 ? curve(furieFit.d2, 'rgba(103,232,249,0.85)') : []), ...(furieFit.d64 ? curve(furieFit.d64, 'rgba(110,231,183,0.85)') : []),
+    return [...(furieFit.d192 ? curve(furieFit.d192, 'rgba(253,186,116,0.85)') : []), ...(furieFit.d2 ? curve(furieFit.d2, 'rgba(103,232,249,0.85)') : []), ...(furieFit.d64 ? curve(furieFit.d64, 'rgba(110,231,183,0.85)') : []),
       ...curve(furieFit.d, 'rgba(196,181,253,0.95)'), ...(furieFit.d12 ? curve(furieFit.d12, 'rgba(251,113,133,0.95)') : [])]
   }, [furieFit, selIdx, bars, furieOn])
   // 🏛 TR frame on the chart (2026-11-08): each range's low / high (solid) and touch ceiling / floor (dotted), drawn from the bar its
@@ -3539,7 +3540,7 @@ export default function SuperchartPanel({
       <div className="flex items-center gap-2 text-[10px] text-slate-400 px-1 mb-0.5">
         <button onClick={() => setTrFrame(v => !v)} title="🏛 TR — Wyckoff-ის დიაპაზონის ჩარჩო გრაფიკზე: ცისფერი = ზრდის შემდეგ, ნარინჯისფერი = ვარდნის შემდეგ, ნაცრისფერი = გვერდითი; წერტილოვანი = შეხებებით ჭერი / ძირი"
           className={`px-1.5 py-0.5 rounded border ${trFrame ? 'border-sky-700 text-sky-200' : 'border-slate-700 text-slate-500'}`}>🏛 TR ჩარჩო {trFrame ? 'ჩართ.' : 'გამორთ.'}</button>
-        <button onClick={toggleFurie} title="〰 FURIE — ბარზე დაჭერისას მისი ფორმულის მრუდები გრაფიკზე (12 · 32 · 64 · 128 ბარი, წყვეტილი = შემდეგი 14 ბარი). გამორთვა ბრაუზერში დაიმახსოვრება."
+        <button onClick={toggleFurie} title="〰 FURIE — ბარზე დაჭერისას მისი ფორმულის მრუდები გრაფიკზე (12 · 32 · 64 · 128 · 192 ბარი, წყვეტილი = შემდეგი 14 ბარი; 192 ნარინჯისფერი ≈ EMA34). გამორთვა ბრაუზერში დაიმახსოვრება."
           className={`px-1.5 py-0.5 rounded border ${furieOn ? 'border-violet-700 text-violet-200' : 'border-slate-700 text-slate-500'}`}>〰 FURIE მრუდები {furieOn ? 'ჩართ.' : 'გამორთ.'}</button>
       </div>
       <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}

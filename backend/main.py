@@ -848,10 +848,11 @@ def bases_ticker(ticker: str, tf: str = "1d", lookback: int = 1000):
 
 @app.get("/api/furie/fit")
 def furie_fit(c: str, ahead: int = 5, n: int = 32):
-    """〰 FURIE chart curves for one segment of n = 12 | 32 | 64 | 128 bars: c = comma-separated closes (oldest → newest); backend/furie.py."""
+    """〰 FURIE chart curves for one segment of n = 12 | 32 | 64 | 128 | 192 bars: c = comma-separated closes (oldest → newest); backend/furie.py.
+    192 (2026-11-09, user "192 mrudi chartze"): the scale whose end slope matches EMA34 best (research_out/furie_rotation_case/EMA_MAP.json)."""
     from furie import fit_segment
     try:
-        return fit_segment([float(x) for x in c.split(",") if x.strip()], ahead=max(0, min(ahead, 20)), N=n if n in (12, 32, 64, 128) else 32)
+        return fit_segment([float(x) for x in c.split(",") if x.strip()], ahead=max(0, min(ahead, 20)), N=n if n in (12, 32, 64, 128, 192) else 32)
     except Exception as e:
         return {"error": str(e)}
 
