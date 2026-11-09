@@ -553,6 +553,14 @@ function withTrAr(rows) {
   })
 }
 
+// 🎭 S_DRAMATURGY_V1 phase map (research_out/s_dramaturgy_v1/RESULT.json, A_map): [code, lift in its phase]
+const PHASES = [
+  { ka: 'ჩავარდნა', icon: '↘', win: '−5…−1', s: [['S48', 1.44], ['S49', 1.41]] },
+  { ka: 'მობრუნება', icon: '⤴', win: '0…+2', s: [['S36', 2.69], ['S1', 2.24], ['S35', 2.01], ['S34', 1.87], ['S43', 1.84], ['S24', 1.83], ['S29', 1.77], ['S2', 1.76], ['S19', 1.71], ['S44', 1.68], ['S18', 1.63]] },
+  { ka: 'ზრდა', icon: '↗', win: '+3…+10', s: [['S20', 2.24], ['S27', 2.19], ['S26', 2.04], ['S42', 1.87], ['S10', 1.76], ['S21', 1.65], ['S47', 1.6], ['S22', 1.53]] },
+  { ka: 'გვიანი', icon: '⌛', win: '+11…+20', s: [['S6', 2.18], ['S5', 1.98], ['S32', 1.93], ['S41', 1.8], ['S7', 1.77], ['S37', 1.59]] },
+]
+
 const ROWS = [
   {
     key: 'z',
@@ -721,6 +729,29 @@ const ROWS = [
     },
     chipCls: (s, b) => (b?.fav?.length || 0) > 1 ? 'bg-amber-700 text-amber-50 font-bold'
       : (s.startsWith('C') || s.includes('-')) ? 'bg-violet-950 text-violet-300' : 'bg-slate-800 text-yellow-200/80',   // S33-1 = combination (since 60c2e58)
+  },
+  {
+    // 🎭 ფაზა (2026-11-09, user "ki, faziS mwkrivi daamate superchartze") — which stage of a RISE STORY the bar's ⭐ situations belong to,
+    // from S_DRAMATURGY_V1 (research_out/s_dramaturgy_v1, descriptive): each S goes to the phase around 355k rise starts where it is
+    // most over-represented vs a matched control (lift ≥ 1.5; pre-turn ≥ 1.2). Reads b.fav, so only situations with 📊 on count.
+    // Description, not a forecast: the transitions did not forecast (check 1/10 ≈ chance); turn / rise phases are partly mechanical.
+    key: 'phase',
+    label: '🎭 ფაზა',
+    getSigs: (b) => {
+      const f = new Set((b.fav ?? []).filter(x => !x.includes('-')))
+      return PHASES.flatMap(ph => { const n = ph.s.filter(x => f.has(x[0])).length; return n ? [`${ph.icon}${ph.ka}${n > 1 ? '·' + n : ''}`] : [] })
+    },
+    sigTitle: (sig, b) => {
+      const ph = PHASES.find(p => sig.startsWith(p.icon + p.ka)); if (!ph) return ''
+      const f = new Set(b?.fav ?? [])
+      const on = ph.s.filter(x => f.has(x[0])).map(([c, l]) => `  ${c} ×${l} — ${(b?.fav_t?.[c] || c).split(' — ').slice(1).join(' — ')}`)
+      return `🎭 ${ph.ka} (${ph.win}) — ზრდის ისტორიის ეს ეტაპი ჩანს ამ ბარის S-ებში:\n${on.join('\n')}\n`
+        + `×N = რამდენჯერ უფრო ხშირია ეს S ზრდის დაწყების ${ph.win} ბარებზე, ვიდრე შედარებად შემთხვევით ბარზე (S_DRAMATURGY_V1, 355k ზრდა, 2004-26).\n`
+        + 'ისტორია: ჩავარდნა ძირისკენ → Spring / ხაფანგი მაღალი მოცულობით → EMA20/50-ის დაბრუნება + CHoCH↑ → დამწიფება.\n'
+        + 'აღწერაა, არა პროგნოზი: S→S გადასვლებმა ზრდა ვერ იწინასწარმეტყველა (შემოწმება 1/10 ≈ შემთხვევითი); მობრუნება / ზრდა ნაწილობრივ მექანიკურია.'
+    },
+    chipCls: (s) => s.startsWith('↘') ? 'bg-slate-800 text-slate-300' : s.startsWith('⤴') ? 'bg-sky-900 text-sky-100'
+      : s.startsWith('↗') ? 'bg-emerald-950 text-emerald-200' : 'bg-amber-950/70 text-amber-200/90',
   },
   {
     // 🏛 TR (2026-11-08, user "rame universaluri gvinda wyckofffivit" → "ki, a gaakete"): symmetric Wyckoff trading range
