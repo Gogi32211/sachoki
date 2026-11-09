@@ -1254,6 +1254,20 @@ const ROWS = [
     },
   },
   {
+    // 89↺ (2026-11-09, user "89↺ chipi daamate superchartze"): first bar of EMA34 > EMA89 with low < EMA89 < close (backend/
+    // ema_reclaim.py; b.e89r = close above EMA89 in %). EMA34_89_V1 H3 SUPPORTED on market-excess, but the A5 audit day-mean is
+    // only +0.17 pp (KILL on +50 bp cost) and it adds nothing on validated edges (EDGE_X_89R_V1 0/2). Display only.
+    key: 'e89r',
+    label: '89↺',
+    getSigs: (b) => (b.e89r != null ? ['89↺'] : []),
+    sigTitle: (s, b) => `89↺ EMA89-ის შეხება და დაბრუნება: EMA34 > EMA89, low ჩავიდა EMA89-ის ქვემოთ, close დაბრუნდა ზემოთ `
+      + `(+${b?.e89r} % EMA89-ზე მაღლა). ზრდადი ტრენდის შიგნით ჩავარდნაა.\n`
+      + 'EMA34_89_V1: +0.37 ბაზარზე (14/18 წელი), მაგრამ ფაქტორის მოცილების შემდეგ მხოლოდ +0.17 pp (audit: KILL ხარჯზე). '
+      + 'Coil-Floor / T1-RS-Dip / RTB-Base🏆RS / Atomic🏆RS💎-ზე არაფერს ამატებს, დაცდა კი აკლებს (EDGE_X_89R_V1 0/2).\n'
+      + 'აღწერაა, ცალკე სიგნალი არ არის.',
+    chipCls: () => 'bg-slate-700 text-slate-200',
+  },
+  {
     // 🔺P(HL) (2026-11-04, user "superchartze da tableshic aucileblad"): on a real-time CANDIDATE higher low (low ≤ the last 3
     // lows and above the last CONFIRMED pivot low) — the 20-year chance this bar becomes a confirmed HL pivot, from its 3-bar
     // TZ+L sequence (backend/phl.py). Structure context only: EDGE_PROBABLE_HL_V1 = 0/3 NULL.

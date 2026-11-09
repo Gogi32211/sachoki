@@ -7655,6 +7655,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _furie_attach(result, ticker)
         except Exception:
             log.debug("furie attach skipped", exc_info=True)
+        # 89↺ (2026-11-09, user "89↺ chipi daamate superchartze"): first bar of EMA34 > EMA89 with low < EMA89 < close — backend/
+        # ema_reclaim.py. EMA34_89_V1 H3 +0.37 M but audit day-mean +0.17 (KILL on cost), adds 0 on edges (EDGE_X_89R_V1). Display only.
+        try:
+            from ema_reclaim import attach_bars as _e89r_attach
+            _e89r_attach(result, ticker)
+        except Exception:
+            log.debug("89r attach skipped", exc_info=True)
         # 🏛 TR (2026-11-08, user "rame universaluri gvinda wyckofffivit" → "ki, a gaakete"): symmetric Wyckoff trading range —
         # impulse (BC / SC) → AR box, climax-less drift bases, touch ceiling / floor, Spring / UT / LPS / LPSY / ATTACK / SOS / SOW,
         # name RA / D / A / RD only on the exit bar — backend/tr_range.py (prototype research_out/tr_proto_v1). Display, causal.
