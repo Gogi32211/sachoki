@@ -1,0 +1,34 @@
+{
+ "bars": 2114024,
+ "A_vs_ema": {
+  "share_furie": 12.44,
+  "share_ema": 9.7,
+  "jaccard": 0.121,
+  "P(ema|furie)": 0.192,
+  "P(furie|ema)": 0.246,
+  "STOP_copy": false
+ },
+ "A12_vs_ema": {
+  "share_furie": 12.23,
+  "share_ema": 9.7,
+  "jaccard": 0.117,
+  "P(ema|furie)": 0.188,
+  "P(furie|ema)": 0.237,
+  "STOP_copy": false
+ },
+ "A_vs_A12": {
+  "share_furie": 12.44,
+  "share_ema": 12.23,
+  "jaccard": 0.808,
+  "P(ema|furie)": 0.886,
+  "P(furie|ema)": 0.901
+ },
+ "B_vs_ema": {
+  "share_furie": 2.48,
+  "share_ema": 5.4,
+  "jaccard": 0.105,
+  "P(ema|furie)": 0.301,
+  "P(furie|ema)": 0.139,
+  "STOP_copy": false
+ }
+}
