@@ -712,23 +712,32 @@ const ROWS = [
     label: '⭐ ჩემი',
     // ≥ 2 combinations of one situation on a bar fold into one chip S33-×4 (user 2026-11-08 "gaaertiane S33-×4"; CXW 06-04 had
     // 19 chips); a lone combination stays S33-1, the situation itself S33 stays its own chip. Tooltip lists every member.
+    // 👯 families (2026-11-10, user "ki, ojaxebad daajgufe", S_SIGNAL_TWINS_V1): signals whose fire bars overlap ≥ 60 % are one event under
+    // several names (b.fav_fam from analytics/fav_row.families) → one chip 👯S35-4·k (k members on this bar, the representative = the most fires).
     getSigs: (b) => {
-      const f = b.fav ?? [], n = {}, out = [], seen = new Set()
-      for (const s of f) if (s.includes('-')) { const p = s.split('-')[0]; n[p] = (n[p] || 0) + 1 }
+      const f = b.fav ?? [], fam = b.fav_fam ?? {}, n = {}, fk = {}, out = [], seen = new Set()
+      for (const s of f) if (s.includes('-')) { if (fam[s]) fk[fam[s][0]] = (fk[fam[s][0]] || 0) + 1; else { const p = s.split('-')[0]; n[p] = (n[p] || 0) + 1 } }
       for (const s of f) {
         const p = s.split('-')[0]
-        if (!s.includes('-') || n[p] < 2) out.push(s)
+        if (!s.includes('-')) out.push(s)
+        else if (fam[s]) { const id = fam[s][0]; if (fk[id] < 2) out.push(s); else if (!seen.has('👯' + id)) { seen.add('👯' + id); out.push(`👯${id}·${fk[id]}`) } }
+        else if (n[p] < 2) out.push(s)
         else if (!seen.has(p)) { seen.add(p); out.push(`${p}-×${n[p]}`) }
       }
       return out
     },
     sigTitle: (s, b) => {
+      if (s.startsWith('👯')) {
+        const id = s.slice(2).split('·')[0], mem = (b?.fav ?? []).filter(x => b?.fav_fam?.[x]?.[0] === id)
+        return `${b?.fav_famt?.[id] || id}\nამ ბარზე ${mem.length}:\n${mem.map(x => '  ' + (b?.fav_t?.[x] || x).slice(0, 140)).join('\n')}\n`
+          + 'ერთ ოჯახში ბევრი ჩიპი = ერთი მოვლენა, არა ბევრი თანხმობა. აღწერაა, არა ყიდვის სიგნალი.'
+      }
       const grp = s.includes('-×') ? (b?.fav ?? []).filter(x => x.startsWith(s.split('-')[0] + '-')) : null
       const head = grp ? `⭐ ${s.split('-')[0]}-ის ${grp.length} კომბინაცია ამ ბარზე:\n${grp.map(x => '  ' + (b?.fav_t?.[x] || x)).join('\n')}` : `⭐ ${b?.fav_t?.[s] || s}`
       return `${head}${(b?.fav?.length || 0) > 1 ? `\nამ ბარზე ერთად: ${b.fav.join(' + ')}` : ''}\n`
         + 'შენახული სიტუაცია / კომბინაცია (ანალიტიკა → 📁 შენახული → 📊). აღწერაა, არა ყიდვის სიგნალი.'
     },
-    chipCls: (s, b) => (b?.fav?.length || 0) > 1 ? 'bg-amber-700 text-amber-50 font-bold'
+    chipCls: (s, b) => s.startsWith('👯') ? 'bg-violet-900 text-violet-100 font-bold' : (b?.fav?.length || 0) > 1 ? 'bg-amber-700 text-amber-50 font-bold'
       : (s.startsWith('C') || s.includes('-')) ? 'bg-violet-950 text-violet-300' : 'bg-slate-800 text-yellow-200/80',   // S33-1 = combination (since 60c2e58)
   },
   {
@@ -739,15 +748,18 @@ const ROWS = [
     key: 'phase',
     label: '🎭 ფაზა',
     getSigs: (b) => {
-      const f = new Set(b.fav ?? [])
-      return PHASES.flatMap(ph => { const n = [...ph.s, ...ph.g].filter(x => f.has(x[0])).length; return n ? [`${ph.icon}${ph.ka}${n > 1 ? '·' + n : ''}`] : [] })
+      const f = new Set(b.fav ?? []), fam = b.fav_fam ?? {}
+      return PHASES.flatMap(ph => {                                    // ·N counts independent events: a 👯 family counts once
+        const n = new Set([...ph.s, ...ph.g].filter(x => f.has(x[0])).map(x => fam[x[0]]?.[0] ?? x[0])).size
+        return n ? [`${ph.icon}${ph.ka}${n > 1 ? '·' + n : ''}`] : []
+      })
     },
     sigTitle: (sig, b) => {
       const ph = PHASES.find(p => sig.startsWith(p.icon + p.ka)); if (!ph) return ''
       const f = new Set(b?.fav ?? [])
-      const ln = ([c, l]) => `  ${c} ×${l} — ${(b?.fav_t?.[c] || c).split(' — ').slice(1).join(' — ').slice(0, 110)}`
+      const ln = ([c, l]) => `  ${c} ×${l}${b?.fav_fam?.[c] ? ` 👯${b.fav_fam[c][0]}` : ''} — ${(b?.fav_t?.[c] || c).split(' — ').slice(1).join(' — ').slice(0, 110)}`
       const on = ph.s.filter(x => f.has(x[0])).map(ln), sg = ph.g.filter(x => f.has(x[0])).map(ln)
-      return `🎭 ${ph.ka} (${ph.win}) — ზრდის ისტორიის ეს ეტაპი ჩანს ამ ბარზე:\n`
+      return `🎭 ${ph.ka} (${ph.win}) — ზრდის ისტორიის ეს ეტაპი ჩანს ამ ბარზე (·N = დამოუკიდებელი მოვლენები; 👯 ერთი ოჯახი ერთხელ ითვლება):\n`
         + (on.length ? `სიტუაციები:\n${on.join('\n')}\n` : '') + (sg.length ? `სიგნალები:\n${sg.join('\n')}\n` : '')
         + `×N = რამდენჯერ უფრო ხშირია ეს S ზრდის დაწყების ${ph.win} ბარებზე, ვიდრე შედარებად შემთხვევით ბარზე (S_DRAMATURGY_V1, 355k ზრდა, 2004-26).\n`
         + 'ისტორია: ჩავარდნა ძირისკენ → Spring / ხაფანგი მაღალი მოცულობით → EMA20/50-ის დაბრუნება + CHoCH↑ → დამწიფება.\n'
