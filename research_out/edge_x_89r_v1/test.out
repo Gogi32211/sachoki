@@ -1,0 +1,7 @@
+[   49s] frame 32689523 reclaim first bars 673341
+[   54s] fires joined {'🧊Coil-Floor': 127921, '🎯T1-RS-Dip': 11102, 'RTB-Base🏆RS': 42118, 'Atomic🏆RS💎': 58605}
+[   66s] H1 NULL (first-test STOP) {"MINE": -0.136, "VERIFY": -0.079, "HOLDOUT": null} pooled {"delta": -0.112, "block_bound": -0.419, "day_bound": -0.328, "days": 3831} {"🧊Coil-Floor": 0.022, "🎯T1-RS-Dip": -0.66, "RTB-Base🏆RS": 0.155, "Atomic🏆RS💎": 0.033}
+[   72s] H2 NULL (first-test STOP) {"MINE": -0.158, "VERIFY": -0.088, "HOLDOUT": null} pooled {"delta": -0.127, "block_bound": -0.434, "day_bound": -0.353, "days": 3962} {"🧊Coil-Floor": -0.179, "🎯T1-RS-Dip": -0.209, "RTB-Base🏆RS": -0.248, "Atomic🏆RS💎": 0.128}
+[   72s] coverage {"🧊Coil-Floor": {"fires": 124167, "H1_share": 0.318, "H2_converted_share": 0.438, "H2_median_wait": 3.0}, "🎯T1-RS-Dip": {"fires": 10973, "H1_share": 0.332, "H2_converted_share": 0.389, "H2_median_wait": 3.0}, "RTB-Base🏆RS": {"fires": 40789, "H1_share": 0.285, "H2_converted_share": 0.387, "H2_median_wait": 3.0}, "Atomic🏆RS💎": {"fires": 57903, "H1_share": 0.142, "H2_converted_share": 0.24, "H2_median_wait": 4.0}}
+[   72s] policy {"🧊Coil-Floor": {"immediate_M": 0.613, "wait_policy_M_per_fire": 0.228, "diff": -0.385}, "🎯T1-RS-Dip": {"immediate_M": 0.294, "wait_policy_M_per_fire": 0.066, "diff": -0.228}, "RTB-Base🏆RS": {"immediate_M": 0.815, "wait_policy_M_per_fire": 0.258, "diff": -0.557}, "Atomic🏆RS💎": {"immediate_M": 0.351, "wait_policy_M_per_fire": 0.148, "diff": -0.203}}
+[   72s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}

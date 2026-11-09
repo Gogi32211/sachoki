@@ -1,0 +1,351 @@
+{
+ "spec": "seal 9d2fa27ce2182bc3",
+ "coverage": {
+  "🧊Coil-Floor": {
+   "fires": 124167,
+   "H1_share": 0.318,
+   "H2_converted_share": 0.438,
+   "H2_median_wait": 3.0
+  },
+  "🎯T1-RS-Dip": {
+   "fires": 10973,
+   "H1_share": 0.332,
+   "H2_converted_share": 0.389,
+   "H2_median_wait": 3.0
+  },
+  "RTB-Base🏆RS": {
+   "fires": 40789,
+   "H1_share": 0.285,
+   "H2_converted_share": 0.387,
+   "H2_median_wait": 3.0
+  },
+  "Atomic🏆RS💎": {
+   "fires": 57903,
+   "H1_share": 0.142,
+   "H2_converted_share": 0.24,
+   "H2_median_wait": 4.0
+  }
+ },
+ "tests": {
+  "H1": {
+   "MINE": {
+    "n": 33416,
+    "setups": 4,
+    "days": 1853,
+    "tickers": 3044,
+    "delta": -0.136,
+    "per_setup": {
+     "🧊Coil-Floor": {
+      "n": 21450,
+      "delta": -0.034,
+      "arm_raw": 1.316,
+      "arm_raw_med": 0.418
+     },
+     "🎯T1-RS-Dip": {
+      "n": 1760,
+      "delta": -0.551,
+      "arm_raw": 0.219,
+      "arm_raw_med": -0.493
+     },
+     "RTB-Base🏆RS": {
+      "n": 5731,
+      "delta": 0.096,
+      "arm_raw": 1.72,
+      "arm_raw_med": 1.569
+     },
+     "Atomic🏆RS💎": {
+      "n": 4475,
+      "delta": -0.056,
+      "arm_raw": 0.58,
+      "arm_raw_med": -0.06
+     }
+    }
+   },
+   "VERIFY": {
+    "n": 28580,
+    "setups": 4,
+    "days": 1978,
+    "tickers": 3072,
+    "delta": -0.079,
+    "per_setup": {
+     "🧊Coil-Floor": {
+      "n": 17477,
+      "delta": 0.09,
+      "arm_raw": 2.051,
+      "arm_raw_med": 1.101
+     },
+     "🎯T1-RS-Dip": {
+      "n": 1822,
+      "delta": -0.765,
+      "arm_raw": 1.951,
+      "arm_raw_med": 0.3
+     },
+     "RTB-Base🏆RS": {
+      "n": 5690,
+      "delta": 0.215,
+      "arm_raw": 1.705,
+      "arm_raw_med": 1.366
+     },
+     "Atomic🏆RS💎": {
+      "n": 3591,
+      "delta": 0.144,
+      "arm_raw": 1.148,
+      "arm_raw_med": 0.208
+     }
+    }
+   },
+   "HOLDOUT": {
+    "n": 0
+   },
+   "pooled_2004_21": {
+    "n": 61996,
+    "setups": 4,
+    "days": 3831,
+    "tickers": 4504,
+    "delta": -0.112,
+    "per_setup": {
+     "🧊Coil-Floor": {
+      "n": 38927,
+      "delta": 0.022,
+      "arm_raw": 1.646,
+      "arm_raw_med": 0.775
+     },
+     "🎯T1-RS-Dip": {
+      "n": 3582,
+      "delta": -0.66,
+      "arm_raw": 1.1,
+      "arm_raw_med": -0.046
+     },
+     "RTB-Base🏆RS": {
+      "n": 11421,
+      "delta": 0.155,
+      "arm_raw": 1.713,
+      "arm_raw_med": 1.454
+     },
+     "Atomic🏆RS💎": {
+      "n": 8066,
+      "delta": 0.033,
+      "arm_raw": 0.833,
+      "arm_raw_med": 0.051
+     }
+    },
+    "block_bound": -0.419,
+    "day_bound": -0.328
+   },
+   "first_test": {
+    "MINE_delta": -0.136,
+    "setups_pos_MINE": 1,
+    "STOP": true
+   },
+   "verdict": "NULL (first-test STOP)",
+   "bands": {
+    "<21": 0.337,
+    "21-89": -0.104,
+    ">=89": -0.282
+   },
+   "spy_regime": {
+    "SPY↑ calm": -0.136,
+    "SPY↑ volatile": -0.068,
+    "SPY↓ calm": 0.06,
+    "SPY↓ volatile": -0.135
+   },
+   "years": {
+    "2004": -1.562,
+    "2005": 0.148,
+    "2006": -0.235,
+    "2007": -0.149,
+    "2008": 0.147,
+    "2009": 0.294,
+    "2010": -0.406,
+    "2011": 0.008,
+    "2012": 0.439,
+    "2013": 0.542,
+    "2014": 0.803,
+    "2015": -0.933,
+    "2016": 0.103,
+    "2017": -0.356,
+    "2018": -0.993,
+    "2019": 0.899,
+    "2020": 0.278,
+    "2021": -0.21,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "top20_removed": -0.104
+  },
+  "H2": {
+   "MINE": {
+    "n": 29018,
+    "setups": 4,
+    "days": 1923,
+    "tickers": 3151,
+    "delta": -0.158,
+    "per_setup": {
+     "🧊Coil-Floor": {
+      "n": 16166,
+      "delta": -0.098,
+      "arm_raw": 1.224,
+      "arm_raw_med": 0.44
+     },
+     "🎯T1-RS-Dip": {
+      "n": 1997,
+      "delta": -0.115,
+      "arm_raw": 0.728,
+      "arm_raw_med": 0.176
+     },
+     "RTB-Base🏆RS": {
+      "n": 4400,
+      "delta": -0.314,
+      "arm_raw": 1.021,
+      "arm_raw_med": 0.997
+     },
+     "Atomic🏆RS💎": {
+      "n": 6455,
+      "delta": -0.107,
+      "arm_raw": 0.45,
+      "arm_raw_med": 0.002
+     }
+    }
+   },
+   "VERIFY": {
+    "n": 28032,
+    "setups": 4,
+    "days": 2039,
+    "tickers": 3226,
+    "delta": -0.088,
+    "per_setup": {
+     "🧊Coil-Floor": {
+      "n": 15744,
+      "delta": -0.262,
+      "arm_raw": 1.983,
+      "arm_raw_med": 1.054
+     },
+     "🎯T1-RS-Dip": {
+      "n": 1925,
+      "delta": -0.308,
+      "arm_raw": 1.773,
+      "arm_raw_med": 0.557
+     },
+     "RTB-Base🏆RS": {
+      "n": 4891,
+      "delta": -0.189,
+      "arm_raw": 1.444,
+      "arm_raw_med": 0.741
+     },
+     "Atomic🏆RS💎": {
+      "n": 5472,
+      "delta": 0.404,
+      "arm_raw": 2.053,
+      "arm_raw_med": 1.122
+     }
+    }
+   },
+   "HOLDOUT": {
+    "n": 0
+   },
+   "pooled_2004_21": {
+    "n": 57050,
+    "setups": 4,
+    "days": 3962,
+    "tickers": 4656,
+    "delta": -0.127,
+    "per_setup": {
+     "🧊Coil-Floor": {
+      "n": 31910,
+      "delta": -0.179,
+      "arm_raw": 1.599,
+      "arm_raw_med": 0.785
+     },
+     "🎯T1-RS-Dip": {
+      "n": 3922,
+      "delta": -0.209,
+      "arm_raw": 1.241,
+      "arm_raw_med": 0.405
+     },
+     "RTB-Base🏆RS": {
+      "n": 9291,
+      "delta": -0.248,
+      "arm_raw": 1.244,
+      "arm_raw_med": 0.83
+     },
+     "Atomic🏆RS💎": {
+      "n": 11927,
+      "delta": 0.128,
+      "arm_raw": 1.185,
+      "arm_raw_med": 0.607
+     }
+    },
+    "block_bound": -0.434,
+    "day_bound": -0.353
+   },
+   "first_test": {
+    "MINE_delta": -0.158,
+    "setups_pos_MINE": 0,
+    "STOP": true
+   },
+   "verdict": "NULL (first-test STOP)",
+   "bands": {
+    "<21": -0.043,
+    "21-89": -0.103,
+    ">=89": -0.561
+   },
+   "spy_regime": {
+    "SPY↑ calm": -0.052,
+    "SPY↑ volatile": -0.023,
+    "SPY↓ calm": 0.047,
+    "SPY↓ volatile": -0.468
+   },
+   "years": {
+    "2004": -0.06,
+    "2005": 0.064,
+    "2006": -0.576,
+    "2007": 0.179,
+    "2008": 1.179,
+    "2009": 1.868,
+    "2010": -0.694,
+    "2011": -0.975,
+    "2012": -0.482,
+    "2013": 0.663,
+    "2014": 0.342,
+    "2015": -0.138,
+    "2016": -1.151,
+    "2017": 0.021,
+    "2018": -0.456,
+    "2019": 0.611,
+    "2020": -0.31,
+    "2021": -0.038,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "top20_removed": -0.112
+  }
+ },
+ "policy_per_fire_2004_21": {
+  "🧊Coil-Floor": {
+   "immediate_M": 0.613,
+   "wait_policy_M_per_fire": 0.228,
+   "diff": -0.385
+  },
+  "🎯T1-RS-Dip": {
+   "immediate_M": 0.294,
+   "wait_policy_M_per_fire": 0.066,
+   "diff": -0.228
+  },
+  "RTB-Base🏆RS": {
+   "immediate_M": 0.815,
+   "wait_policy_M_per_fire": 0.258,
+   "diff": -0.557
+  },
+  "Atomic🏆RS💎": {
+   "immediate_M": 0.351,
+   "wait_policy_M_per_fire": 0.148,
+   "diff": -0.203
+  }
+ }
+}
