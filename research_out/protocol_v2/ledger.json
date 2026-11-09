@@ -3322,6 +3322,22 @@
   "verdicts": {}
  },
  {
+  "dir": "wyck_trig_hist_v1",
+  "name": "WYCK_TRIG_HIST_V1",
+  "sealed": "2026-11-09",
+  "seal": "60bff40cdb6f176d",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 2,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "SUPPORTED",
+   "tests.H1.": "RANGE_NOT_TRIGGER",
+   "tests.H2.v3_2004_21.": "SUPPORTED (eras: 2004-07, 2008-12, 2013-17)",
+   "tests.H2.": "RANGE_NOT_TRIGGER"
+  }
+ },
+ {
   "dir": "z11_rsi6080_v1",
   "name": "Z11_RSI6080_V1",
   "sealed": "2026-10-30",
