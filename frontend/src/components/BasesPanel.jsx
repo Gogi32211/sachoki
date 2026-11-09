@@ -27,6 +27,39 @@ const SORTS = {
   floor:  { label: 'nearest floor', fn: (a, b) => a.pos - b.pos },
   dry:    { label: 'driest volume', fn: (a, b) => (a.vol_dry ?? 9) - (b.vol_dry ?? 9) },
   recent: { label: 'newest exit', fn: (a, b) => (a.bars_since_break ?? 999) - (b.bars_since_break ?? 999) || b.age - a.age },
+  amd1:   { label: 'AMD-like ① long narrowing', fn: null },
+  amd2:   { label: 'AMD-like ② floor shakeouts', fn: null },
+}
+// AMD-similarity sort (2026-11-09, user "AMD-s msgavsebis dalageba daamate Bases-shi"): distance of each shown base to one of AMD's two
+// daily bases, every feature divided by its spread across the rows shown (z-units), so the ranking adapts to the filters.
+// ① 2023-11-22 → 2024-12-06: 262 b, 31.5 %, 8+6 touches, narrowed to 26 %, dry volume 0.6×, A+B (it broke DOWN −10 %).
+// ② 2024-11-14 → 2025-07-09: 160 b, 44 %, 6+2 touches, three down shakeouts −21/−12/−13 % back inside — AMD's run started here.
+// Shape only, not a forecast: base exit direction was NULL on 20 years.
+const nDown = (b) => (b.excursions || []).filter(e => e.dir === 'down').length
+const AMD_REF = {
+  amd1: { ref: { age: 262, height_pct: 31.5, height_atr: 6.6, floor_touches: 8, ceil_touches: 6, inside_pct: 89, drift: -0.26, recent_ratio: 0.26, vol_dry: 0.6, excursions: [{}], typeA: true, typeB: true },
+          feats: [b => Math.log(b.age), b => b.height_pct, b => b.height_atr, b => Math.log1p(b.floor_touches), b => Math.log1p(b.ceil_touches),
+                  b => b.inside_pct, b => b.drift, b => b.recent_ratio ?? 1, b => b.vol_dry ?? 1, b => (b.excursions || []).length],
+          typePenalty: true },
+  amd2: { ref: { age: 160, height_pct: 44.1, height_atr: 9.1, floor_touches: 6, ceil_touches: 2, drift: -0.32, recent_ratio: 0.52, vol_dry: 1.35,
+                 excursions: [{ dir: 'down' }, { dir: 'down' }, { dir: 'down' }] },
+          feats: [b => Math.log(b.age), b => b.height_pct, b => b.height_atr, b => Math.log1p(b.floor_touches), b => Math.log1p(b.ceil_touches),
+                  b => b.drift, b => b.recent_ratio ?? 1, b => b.vol_dry ?? 1, nDown],
+          typePenalty: false },
+}
+const amdDist = (arr, key) => {
+  const { ref, feats, typePenalty } = AMD_REF[key]
+  const sd = feats.map(f => {
+    const v = arr.map(f); const m = v.reduce((a, x) => a + x, 0) / (v.length || 1)
+    return Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / (v.length || 1)) || 1
+  })
+  const d = new Map()
+  for (const b of arr) {
+    let s = feats.reduce((a, f, i) => a + ((f(b) - f(ref)) / sd[i]) ** 2, 0)
+    if (typePenalty && (!!b.typeA !== ref.typeA || !!b.typeB !== ref.typeB)) s += 1
+    d.set(`${b.ticker}-${b.start}`, Math.sqrt(s))
+  }
+  return d
 }
 const sel = 'px-1.5 py-0.5 text-[11px] rounded bg-md-surface-high border border-white/10 text-md-on-surface'
 const fmtPct = (v) => v == null ? '—' : `${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%`
@@ -113,6 +146,10 @@ function BasesView({ tf, switcher }) {
       && r.close >= minPrice && (r.dollar_vol_m ?? 0) >= minDv
       && (!hideSeam || !r.seam)
       && (!search || r.ticker.includes(search.toUpperCase())))
+    if (AMD_REF[sortKey]) {
+      const d = amdDist(arr, sortKey)
+      return arr.map(r => ({ ...r, _amd: d.get(`${r.ticker}-${r.start}`) })).sort((a, b) => a._amd - b._amd)
+    }
     return arr.sort(SORTS[sortKey].fn)
   }, [data, statusF, typeA, typeB, typeNone, zoneF, minAge, minTouch, maxHeight, minPrice, minDv, hideSeam, sortKey, search])
 
@@ -233,6 +270,9 @@ function BasesView({ tf, switcher }) {
                   <span style={{ color: st.color }} className="text-[10px] font-mono" title={st.text}>
                     {st.shape} {r.status === 'inside' ? ZONES[r.pos_zone]?.label : r.bars_since_break === 0 ? 'today' : `${r.bars_since_break}b ago`}
                   </span>
+                  {r._amd != null && <span className="text-[10px] font-mono text-amber-200/80"
+                    title={`distance to AMD base ${sortKey === 'amd1' ? '① 2023-11 → 2024-12 (long, narrowed, broke down)' : '② 2024-11 → 2025-07 (three floor shakeouts, the run started here)'} in z-units — lower = more alike. Shape only; base exit direction was NULL on 20 years.`}>
+                    ≈AMD{sortKey === 'amd1' ? '①' : '②'} {r._amd.toFixed(1)}</span>}
                   <span className="text-[10px] text-md-on-surface-var ml-auto">${r.close}</span>
                 </div>
                 <div className="mt-0.5 text-[10px] text-md-on-surface-var font-mono">
