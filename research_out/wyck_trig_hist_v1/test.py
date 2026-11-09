@@ -10,7 +10,7 @@ import logging; logging.disable(logging.WARNING)  # noqa: E401,E702
 from book2 import Book21, block_bound, day_bound, verdict_v3  # noqa: E402
 
 t0 = time.time(); log = lambda *a: print(f"[{time.time() - t0:5.0f}s]", *a, flush=True)
-SPEC = json.load(open(f"{H}/spec.json")); WIN = SPEC["windows"]; ALPHA = SPEC["tests"]["alpha"]
+SPEC = json.load(open(f"{H}/spec.json")); WIN = {k: v for k, v in SPEC["windows"].items() if k != "purge"}; ALPHA = SPEC["tests"]["alpha"]
 C = json.load(open(f"{H}/data/contract.json"))
 STOP_ALL = not SPEC["contract_passed"]
 bk = Book21(first=WIN["MINE"][0], last=WIN["HOLDOUT"][1])
