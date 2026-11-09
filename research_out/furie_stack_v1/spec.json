@@ -1,0 +1,29 @@
+{
+ "name": "FURIE_STACK_V1",
+ "sealed": "2026-11-09",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-09: 'me mgoni imasac aqvs mniSvneloba romeli furies mrudi romlis zemodan an qvemodanaa' → arrangements chosen by the user ('fasi 128-ze da 192-ze dabla, 128 > 192' and 'ecema didi magram patara ukve shemobrunebas iwyebs') → outcome-free overlap check (furie_stack_case/OVERLAP.json: Jaccard 0.12 / 0.11 vs EMA26/34 analogs, not a copy) → 5-line plan → 'ki, daiwye'",
+ "question": "Does the first bar of a FURIE curve ORDER state beat the same-day market by >= +0.19 pp (Book60) on 2004-21 — and does the ORDER add over bars with the same 20-day return? H1 A 'dip inside rise': price < F128 and price < F192 and F128 > F192 (first bar, A false on t−1). H2 B 'big falls, small turns': F128 < F192 and s192 <= −0.05 and the 12 slope flips ↑ on t. Claimed side + (buy).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet), protocol_v2/book2.py",
+  "features": "features.py → data/stack.parquet: per chain ticker, causal fit end level F_N and slope s_N (N = 12 / 128 / 192, closes t−N+1..t only, backend/furie.py bases + BIC; slope parity vs furie.describe checked in features.out). Joined with Book21.rows_of('ticker', …).",
+  "repo_head_at_seal": "aa75edb"
+ },
+ "universe": "Book21.ok, finite M, finite F12 / F128 / F192 on t and t−1 in the chain, finite ret20",
+ "events": "H1 = A(t) and not A(t−1) (same chain); H2 = B(t). Every event counts.",
+ "measure": "M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars (Book21.market_excess)",
+ "context_control": "H1: eligible bars with A(t) false; H2: eligible bars with no B on t-10..t. Cell = day × price band (<21 / 21-89 / >=89) × ATR% quintile (Book21.aq) × ret20 quintile (per-day quintile of close[t]/close[t−20] − 1 among eligible bars). Per event x = M − mean M of control bars in its cell (events without a control bar dropped and counted).",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {"H1": "A_dip_in_rise", "H2": "B_bigdown_smallturn", "k": 2, "alpha": 0.025, "side": "+1"},
+ "first_test": "per hypothesis STOP if MINE event-mean M < +0.10 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "per hypothesis on MINE+VERIFY pooled (2004-21): verdict_v3 SUPPORTED (M >= +0.19, block bound mean block 20 d at alpha 0.025 > 0, >= 200 days, >= 100 tickers) AND MINE M > 0 AND VERIFY M > 0 AND context-control Δ >= +0.10 in MINE and in VERIFY → SUPPORTED. The same without the control condition → CONTEXT_NOT_ORDER. verdict_v3 SUPPORTED/WEAK otherwise → WEAK. Else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → a forward seal proposed to the user",
+ "descriptive": ["raw mean / median / % up, day-mean M, A2 matched", "A12 first bar (F12 instead of price)", "EMA analogs first bar: eA = close < EMA26 & close < EMA34 & EMA26 > EMA34; eB = EMA26 < EMA34 & EMA34 falling & EMA4 slope turns up", "A continuing: A on t whose first bar was t−1..t−4", "A depth terciles by price − F128 gap", "price bands", "years, eras (verdict_v3), SPY regime", "top-20 tickers removed", "size-matched same-cell control placebo (200 draws)", "HOLDOUT 2022-26 numbers"],
+ "seed": 20261124
+}
