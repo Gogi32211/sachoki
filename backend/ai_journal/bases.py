@@ -184,6 +184,40 @@ def _exit(b: dict, c: np.ndarray, h: np.ndarray, l: np.ndarray, until: int, run:
     return None
 
 
+RETEST_PCT = 0.03
+
+
+def _retest(b: dict, c: np.ndarray, h: np.ndarray, l: np.ndarray, i_exit: int, until: int) -> dict:
+    """after an UP exit at i_exit: first the price must move AWAY (a high ≥ ceiling + 1.5 ATR), then retest = a bar whose low comes
+    back to within 3 % above the old ceiling (or below it) while the close stays above the ceiling; back_inside = the first later
+    close under ceiling − ½ATR (the break failed). Bars ≤ until only."""
+    ce, tol = b["ceil"], b["tol"]; first = last = None; nret = 0; back = None; away = False
+    for j in range(i_exit + 1, until + 1):
+        if c[j] < ce - tol:
+            back = j; break
+        if not away:
+            away = h[j] >= ce + 1.5 * b["atr"]
+            continue
+        if l[j] <= ce * (1 + RETEST_PCT) and c[j] > ce:
+            nret += 1; last = j; first = j if first is None else first
+    return {"first": first, "last": last, "n": nret, "back": back}
+
+
+def _seq_stage(r: dict, rt: dict | None, n_last: int) -> str | None:
+    """↓ shakeout → ↑ exit → retest (user 2026-11-09, ENLT): only bases with ≥ 1 run below the floor that came back.
+    ready = still inside, price in the upper quarter · out = left up, no retest yet · retest = left up and came back to the old
+    ceiling, close held above · failed = left up, then closed back inside."""
+    if not any(e.get("dir") == "down" for e in (r.get("excursions") or [])):
+        return None
+    if r["status"] == "inside":
+        return "ready" if r.get("pos_zone") == "ceiling" else None
+    if r["status"] != "up" or rt is None:
+        return None
+    if rt["back"] is not None:
+        return "failed"
+    return "retest" if rt["n"] else "out"
+
+
 def _arrays(g: pd.DataFrame, k: int):
     h, l, c, v = (g[x].to_numpy(float) for x in ("high", "low", "close", "volume"))
     atr = g.atr_14.to_numpy(float)
@@ -240,6 +274,12 @@ def scan(tf: str = "1d", recent: int | None = None, as_of: str | None = None) ->
             log.debug("bases %s: %s", tk, e)
             continue
         r = _describe(b, g, h, l, c, v, cfg)
+        rt = _retest(b, c, h, l, ex["i"], n - 1) if ex and st == "up" else None
+        r.update({"seq": _seq_stage({**r, "status": st}, rt, n - 1),
+                  "retest_date": _ds(g, rt["first"]) if rt and rt["first"] is not None else None,
+                  "retest_n": rt["n"] if rt else None,
+                  "retest_bars_ago": int(n - 1 - rt["last"]) if rt and rt["last"] is not None else None,
+                  "back_inside_date": _ds(g, rt["back"]) if rt and rt["back"] is not None else None})
         r.update({"ticker": tk, "status": st, "close": round(float(c[-1]), 2),
                   "break_date": _ds(g, ex["i"]) if ex else None, "bars_since_break": int(n - 1 - ex["i"]) if ex else None,
                   "now_vs_box_pct": round((c[-1] / (r["ceil"] if st == "up" else r["floor"]) - 1) * 100, 1) if ex else None,
@@ -306,6 +346,12 @@ def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, as_of: str | N
         nxt = eps[i + 1]["first_t"] if i + 1 < len(eps) else n - 1
         ex = _exit(b, c, h, l, n - 1, cfg["run"])
         r = _describe(b, g, h, l, c, v, cfg)
+        if ex and ex["status"] == "up":                  # retest window: up to the next base or 60 bars after the exit
+            nb = eps[i + 1]["first_t"] if i + 1 < len(eps) else n - 1
+            rt = _retest(b, c, h, l, ex["i"], min(n - 1, max(nb, ex["i"] + 1), ex["i"] + 60))
+            r.update({"retest_date": _ds(g, rt["first"]) if rt["first"] is not None else None, "retest_n": rt["n"],
+                      "back_inside_date": _ds(g, rt["back"]) if rt["back"] is not None else None,
+                      "shake_n": sum(1 for e in (r.get("excursions") or []) if e.get("dir") == "down")})
         r.update({"seen_from": _ds(g, b["first_t"]),
                   "status": ex["status"] if ex else "inside", "break_date": _ds(g, ex["i"]) if ex else None,
                   "run_pct": ex["run_pct"] if ex else None, "next_base": _ds(g, nxt) if i + 1 < len(eps) else None,

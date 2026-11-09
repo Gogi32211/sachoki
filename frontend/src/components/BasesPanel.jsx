@@ -6,8 +6,8 @@ import CodeCandleChart from './CodeCandleChart'
 // (SHELF_BREAK, WIDE_BOX, TRIANGLE, TR SOS); what holds is buying weakness at a floor tested many times (🧊 Coil-Floor,
 // Zone-Retest) — so every row says where in the base the price is now. Backend: ai_journal/bases.py.
 const TF = {
-  '1d': { label: '1D', recent: [1, 3, 5, 10, 20], recentDef: 5, hist: [1000, 2500] },
-  '1w': { label: '1W', recent: [1, 2, 4, 8], recentDef: 2, hist: [500, 1500] },
+  '1d': { label: '1D', recent: [1, 3, 5, 10, 20, 40, 60], recentDef: 5, hist: [1000, 2500] },
+  '1w': { label: '1W', recent: [1, 2, 4, 8, 13], recentDef: 2, hist: [500, 1500] },
 }
 const STATUS = {
   inside: { color: '#fbbf24', shape: '▭', label: 'inside', text: 'the base is alive at the last bar' },
@@ -18,6 +18,15 @@ const ZONES = {
   floor:   { label: 'at floor', text: 'price in the lower quarter of the base' },
   middle:  { label: 'middle', text: 'price in the middle half' },
   ceiling: { label: 'at ceiling', text: 'price in the upper quarter' },
+}
+// ↓ shakeout → ↑ exit → retest (user 2026-11-09, ENLT 2024-25: long base, runs below the floor that came back, then out up and back
+// to the old ceiling). Backend bases._seq_stage. A watchlist: the shakeout part is the validated one (Spring / Coil-Floor); the
+// break-and-retest part alone was NULL on 20 years (SHELF_BREAK_V1 0/3, SPIKE_RETEST 0/3).
+const SEQ = {
+  ready:  { label: '⏳ ready', text: 'had ≥ 1 run below the floor that came back; still inside, price in the upper quarter' },
+  out:    { label: '↑ out', text: 'after the shakeout it closed above ceiling + ½ATR; no retest of the old ceiling yet' },
+  retest: { label: '🔁 retest', text: 'out up, moved ≥ 1.5 ATR away, then a low came back within 3 % of the old ceiling with the close still above it' },
+  failed: { label: '✕ back in', text: 'out up, then closed back under ceiling − ½ATR (the break failed)' },
 }
 const LINE = { inside: 'rgba(251,191,36,0.9)', up: 'rgba(52,211,153,0.9)', down: 'rgba(251,113,133,0.9)' }
 const SORTS = {
@@ -111,6 +120,8 @@ function BasesView({ tf, switcher }) {
   const [typeA, setTypeA] = useState(true)
   const [typeB, setTypeB] = useState(true)
   const [typeNone, setTypeNone] = useState(false)
+  const [seqOn, setSeqOn] = useState(false)
+  const [seqF, setSeqF] = useState({ ready: true, out: true, retest: true, failed: false })
   const [zoneF, setZoneF] = useState({ floor: true, middle: true, ceiling: true })
   const [minAge, setMinAge] = useState(tf === '1w' ? 26 : 100)
   const [minTouch, setMinTouch] = useState(3)
@@ -145,13 +156,14 @@ function BasesView({ tf, switcher }) {
       && r.age >= minAge && r.floor_touches >= minTouch && r.ceil_touches >= minTouch && r.height_pct <= maxHeight
       && r.close >= minPrice && (r.dollar_vol_m ?? 0) >= minDv
       && (!hideSeam || !r.seam)
+      && (!seqOn || (r.seq && seqF[r.seq]))
       && (!search || r.ticker.includes(search.toUpperCase())))
     if (AMD_REF[sortKey]) {
       const d = amdDist(arr, sortKey)
       return arr.map(r => ({ ...r, _amd: d.get(`${r.ticker}-${r.start}`) })).sort((a, b) => a._amd - b._amd)
     }
     return arr.sort(SORTS[sortKey].fn)
-  }, [data, statusF, typeA, typeB, typeNone, zoneF, minAge, minTouch, maxHeight, minPrice, minDv, hideSeam, sortKey, search])
+  }, [data, statusF, typeA, typeB, typeNone, zoneF, minAge, minTouch, maxHeight, minPrice, minDv, hideSeam, sortKey, search, seqOn, seqF])
 
   useEffect(() => {
     if (pinned) return
@@ -210,6 +222,13 @@ function BasesView({ tf, switcher }) {
             ))}
             <label title="left the base: the exit bar is among the last N bars">exit in last <select className={sel} value={recent} onChange={e => setRecent(Number(e.target.value))}>
               {cfg.recent.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+          </div>
+          <div className="flex flex-wrap gap-1 items-center text-[11px]">
+            <button className={chip(seqOn)} onClick={() => setSeqOn(!seqOn)}
+              title="only bases with a shakeout below the floor that came back (B↓), by stage: ready → out → retest. For retests pick 'exit in last' 20-60. Shake = the validated part (Spring / Coil-Floor); break + retest alone was NULL (SHELF_BREAK_V1, SPIKE_RETEST)">↓→↑→🔁</button>
+            {seqOn && Object.entries(SEQ).map(([k, v]) => (
+              <button key={k} className={chip(seqF[k])} title={v.text} onClick={() => toggle(setSeqF)(k)}>{v.label}</button>
+            ))}
           </div>
           <div className="flex flex-wrap gap-1 items-center">
             <button className={chip(typeA)} onClick={() => setTypeA(!typeA)} title="the last part of the base is ≤ half its height (or a narrower box formed inside it)">A დავიწროება</button>
@@ -270,6 +289,8 @@ function BasesView({ tf, switcher }) {
                   <span style={{ color: st.color }} className="text-[10px] font-mono" title={st.text}>
                     {st.shape} {r.status === 'inside' ? ZONES[r.pos_zone]?.label : r.bars_since_break === 0 ? 'today' : `${r.bars_since_break}b ago`}
                   </span>
+                  {r.seq && seqOn && <span className="text-[10px] font-mono text-sky-200/90" title={SEQ[r.seq]?.text}>
+                    {SEQ[r.seq]?.label}{r.seq === 'retest' && r.retest_bars_ago != null ? ` ${r.retest_bars_ago}b ago` : ''}{r.seq === 'failed' && r.back_inside_date ? ` ${r.back_inside_date}` : ''}</span>}
                   {r._amd != null && <span className="text-[10px] font-mono text-amber-200/80"
                     title={`distance to AMD base ${sortKey === 'amd1' ? '① 2023-11 → 2024-12 (long, narrowed, broke down)' : '② 2024-11 → 2025-07 (three floor shakeouts, the run started here)'} in z-units — lower = more alike. Shape only; base exit direction was NULL on 20 years.`}>
                     ≈AMD{sortKey === 'amd1' ? '①' : '②'} {r._amd.toFixed(1)}</span>}
@@ -322,6 +343,8 @@ function BasesView({ tf, switcher }) {
                     {STATUS[b.status].shape} {b.start} → {b.end} ({b.age}b) · h {b.height_pct}% · touches {b.floor_touches}+{b.ceil_touches}
                     {b.typeA ? ' · A' : ''}{b.typeB ? ` · B ${b.excursions.map(excTxt).join(', ')}` : ''}
                     {b.status !== 'inside' ? ` · exit ${b.break_date} · next ${tf === '1w' ? 8 : 20}b ${fmtPct(b.run_pct)}` : ` · ${ZONES[b.pos_zone]?.label}`}
+                    {b.status === 'up' && b.retest_date ? ` · 🔁 retest ${b.retest_date}${b.retest_n > 1 ? ` (×${b.retest_n})` : ''}` : ''}
+                    {b.status === 'up' && b.back_inside_date ? ` · ✕ back in ${b.back_inside_date}` : ''}
                   </div>
                 ))}
               </div>
