@@ -1,0 +1,10 @@
+[   40s] frame 32689523
+[   54s] quiet join 1.0
+[   67s] s192 join 1.0
+[   76s] eligible 13490498 {'64': 727569, '128': 360285, '192': 235385, 'ema20': 887570, 'ema34': 671882}
+[  100s] 128 NULL (first-test STOP) {"MINE": -0.06, "VERIFY": 0.031, "HOLDOUT": 0.071} vs_bounce {"delta": -0.08, "dropped_no_ctrl": 669, "block_bound": -0.232, "day_bound": -0.169, "MINE": -0.076, "VERIFY": -0.083, "HOLDOUT": 0.074} bb -0.129 8/18
+[  108s] 192 NULL (first-test STOP) {"MINE": -0.123, "VERIFY": 0.071, "HOLDOUT": -0.111} vs_bounce {"delta": -0.041, "dropped_no_ctrl": 344, "block_bound": -0.185, "day_bound": -0.137, "MINE": -0.124, "VERIFY": 0.026, "HOLDOUT": -0.229} bb -0.161 9/18
+[  119s] 64 descr {"MINE": 0.042, "VERIFY": -0.02, "HOLDOUT": -0.034} vs_bounce {"delta": -0.034, "dropped_no_ctrl": 4122, "block_bound": -0.119, "day_bound": -0.104, "MINE": 0.071, "VERIFY": -0.121, "HOLDOUT": -0.012} bb -0.076 9/18
+[  129s] ema20 descr {"MINE": 0.055, "VERIFY": 0.028, "HOLDOUT": 0.023} vs_bounce {"delta": 0.074, "dropped_no_ctrl": 5494, "block_bound": -0.058, "day_bound": -0.012, "MINE": 0.115, "VERIFY": 0.04, "HOLDOUT": 0.167} bb -0.068 12/18
+[  138s] ema34 descr {"MINE": 0.056, "VERIFY": -0.032, "HOLDOUT": 0.109} vs_bounce {"delta": -0.006, "dropped_no_ctrl": 1676, "block_bound": -0.168, "day_bound": -0.093, "MINE": 0.122, "VERIFY": -0.111, "HOLDOUT": 0.268} bb -0.121 9/18
+[  142s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}
