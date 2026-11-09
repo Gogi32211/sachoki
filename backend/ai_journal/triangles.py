@@ -162,6 +162,35 @@ def _detect(h: np.ndarray, l: np.ndarray, c: np.ndarray, tol: float, cfg: dict, 
     return picked
 
 
+SPIKE_X, SPIKE_GAP = 3.0, 5   # 🔊 volume map (as 📦 Bases): spike = volume ≥ 3 × avg_vol_20d, spikes ≤ 5 bars apart = one episode
+
+
+def _vol_map(h, l, c, vol, av, d, lu, ld, i0: int, i1: int) -> dict:
+    """🔊 which line the volume worked on (user 2026-11-09: "triangle-shic, davinaxavdit romel xazze ufro aqtiuria").
+    Episodes inside the pattern, before the break; one vote per episode = its biggest-volume bar. At that bar the width
+    between the lines is split in quarters: lower = the bar reached the lower line's quarter (incl. a poke below it),
+    upper = it reached the upper line's quarter without touching the lower one, middle = neither.
+    ↑ = close in the upper half of the bar (buyers won), ↓ = lower half. Display only, untested."""
+    idx = [i for i in range(i0, i1 + 1) if np.isfinite(av[i]) and av[i] > 0 and np.isfinite(vol[i]) and vol[i] >= SPIKE_X * av[i]]
+    eps: list[list[int]] = []
+    for i in idx:
+        if eps and i - eps[-1][-1] <= SPIKE_GAP:
+            eps[-1].append(i)
+        else:
+            eps.append([i])
+    m = {"lower": [0, 0], "middle": [0, 0], "upper": [0, 0]}
+    spikes = []
+    for e in eps:
+        i = max(e, key=lambda j: vol[j])
+        q = max(lu(i) - ld(i), 0) / 4
+        z = "lower" if l[i] <= ld(i) + q else ("upper" if h[i] >= lu(i) - q else "middle")
+        rng = h[i] - l[i]
+        up = rng <= 0 or (c[i] - l[i]) / rng >= 0.5
+        m[z][0 if up else 1] += 1
+        spikes.append({"date": d[i], "zone": z, "dir": "up" if up else "down", "x": round(float(vol[i] / av[i]), 1)})
+    return {"vmap": m, "absorb_eps": m["lower"][0], "supply_eps": m["upper"][1], "spike_eps": len(eps), "spikes": spikes}
+
+
 def _describe(p: dict, g: pd.DataFrame, tf: str) -> dict:
     run_n = TF_CFG[tf]["run"]
     n = len(g)
@@ -197,6 +226,7 @@ def _describe(p: dict, g: pd.DataFrame, tf: str) -> dict:
             {"side": "lower", "points": [{"time": d[s], "value": round(ld(s), 4)}, {"time": d[e], "value": round(ld(e), 4)}]},
         ],
     }
+    out.update(_vol_map(h, l, c, vol, av, d, lu, ld, s, min(e, b - 1) if broke else min(e, n - 1)))
     if broke:
         line_b = lu(b) if status == "up" else ld(b)
         after = slice(b, min(n, b + run_n + 1))         # the move over the next `run` bars (not to today)
@@ -274,6 +304,7 @@ def scan(tf: str = "1d", recent: int | None = None, as_of: str | None = None) ->
         r.update({"ticker": tk, "dollar_vol_m": _dv_m(g.volume.to_numpy(float), c[-1], tf),
                   "atr_pct": round(atr / c[-1] * 100, 2) if c[-1] > 0 else None, "seam": _seam(g),
                   "range25_pct": round((h[-25:].max() / l[-25:].min() - 1) * 100, 1) if len(rng) == 25 else None})
+        r.pop("spikes", None)                            # the list is for the chart (for_ticker); the scan keeps the counts
         rows.append(_py(r))
     rows.sort(key=lambda r: (r["status"] == "forming", r.get("bars_since_break", 0), -r["score"]))
     res = {"as_of": str(df.date.max())[:16 if tf in INTRADAY else 10] if len(df) else None, "tf": tf,

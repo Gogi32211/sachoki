@@ -30,7 +30,20 @@ const SORTS = {
   tight:  { label: 'tightest', fn: (a, b) => a.conv - b.conv },
   long:   { label: 'longest', fn: (a, b) => b.len_bars - a.len_bars },
   vol:    { label: 'break vol×', fn: (a, b) => (b.break_vol_mult ?? 0) - (a.break_vol_mult ?? 0) },
+  absorb: { label: '🔊 most lower-line absorption', fn: (a, b) => (b.absorb_eps ?? 0) - (a.absorb_eps ?? 0) || (a.supply_eps ?? 0) - (b.supply_eps ?? 0) || b.score - a.score },
+  supply: { label: '🔊 most upper-line supply', fn: (a, b) => (b.supply_eps ?? 0) - (a.supply_eps ?? 0) || b.score - a.score },
 }
+// 🔊 volume map (2026-11-09, user "triangle-shic, davinaxavdit romel xazze ufro aqtiuria"): ≥ 3× volume episodes inside the
+// pattern before the break (spikes ≤ 5 bars apart = one; its biggest bar votes) → which line's quarter the bar reached
+// (lower / middle / upper) and who won it (close upper half ↑ / lower half ↓). Display only, untested.
+const VZ = { lower: '↓ხაზი', middle: 'შუა', upper: '↑ხაზი' }
+const vmapTxt = (m) => !m ? '' : Object.entries(VZ).flatMap(([z, lab]) => {
+  const [u, d] = m[z] || [0, 0]
+  return u + d ? [`${lab} ${u ? u + '↑' : ''}${u && d ? ' ' : ''}${d ? d + '↓' : ''}`] : []
+}).join(' · ')
+const VTITLE = 'ფიგურის შიგნით (გარღვევამდე) ≥ 3× მოცულობის ეპიზოდები (≤ 5 ბარის დაშორებით = ერთი): რომელი ხაზის მეოთხედს შეეხო ბარი — ' +
+  'ქვედა ხაზი / შუა / ზედა ხაზი; ↑ = დახურვა ბარის ზედა ნახევარში (მყიდველმა აჯობა), ↓ = ქვედა ნახევარში. ↓ხაზი ↑ = შთანთქმა ქვედა ხაზზე, ' +
+  '↑ხაზი ↓ = მიწოდება ზედა ხაზზე. სადამკვირვებლოა, არა სიგნალი — გაუზომავი; სამკუთხედის გარღვევა 20 წელზე NULL იყო (TRIANGLE_V1 0/3).'
 const sel = 'px-1.5 py-0.5 text-[11px] rounded bg-md-surface-high border border-white/10 text-md-on-surface'
 const fmtPct = (v) => v == null ? '—' : `${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%`
 const load = (k, d) => { try { return localStorage.getItem(k) || d } catch { return d } }
@@ -63,6 +76,7 @@ function TrianglesView({ tf, switcher }) {
   const [minPrice, setMinPrice] = useState(5)
   const [minDv, setMinDv] = useState(5)
   const [hideSeam, setHideSeam] = useState(true)
+  const [volF, setVolF] = useState('all')      // 🔊 all · absorb (lower-line ↑ ≥ 2) · supply (upper-line ↓ ≥ 2)
   const [sortKey, setSortKey] = useState('score')
   const [search, setSearch] = useState('')
   const [copied, setCopied] = useState(false)
@@ -90,9 +104,10 @@ function TrianglesView({ tf, switcher }) {
       && r.height_pct <= maxHeight
       && r.close >= minPrice && (r.dollar_vol_m ?? 0) >= minDv
       && (!hideSeam || !r.seam)
+      && (volF === 'all' || (volF === 'absorb' ? (r.absorb_eps ?? 0) >= 2 : (r.supply_eps ?? 0) >= 2))
       && (!search || r.ticker.includes(search.toUpperCase())))
     return arr.sort(SORTS[sortKey].fn)
-  }, [data, statusF, typeF, minTouch, minProg, maxHeight, minPrice, minDv, hideSeam, sortKey, search])
+  }, [data, statusF, typeF, minTouch, minProg, maxHeight, minPrice, minDv, hideSeam, volF, sortKey, search])
 
   useEffect(() => {
     if (pinned) return
@@ -126,6 +141,16 @@ function TrianglesView({ tf, switcher }) {
       return p.lines.map(l => ({ points: l.points, color: LINE[p.status], width: main ? 3 : 1, style: main ? 0 : 2 }))
     })
   }, [pats, cur, mainStart])
+
+  // 🔊 the bright pattern's volume episodes on the chart: lower-line ↑ sky below the bar, upper-line ↓ orange above, others grey
+  const spikeMarks = useMemo(() => {
+    const p = pats.find(x => x.start === mainStart)
+    return (p?.spikes || []).map(x => {
+      const abs = x.zone === 'lower' && x.dir === 'up', sup = x.zone === 'upper' && x.dir === 'down'
+      return { time: x.date, position: sup ? 'aboveBar' : 'belowBar', shape: 'circle',
+               color: abs ? '#7dd3fc' : sup ? '#fdba74' : '#94a3b8', text: `🔊${x.x}×` }
+    })
+  }, [pats, mainStart])
 
   const tickers = [...new Set(rows.map(r => r.ticker))]
   const copy = () => {
@@ -167,6 +192,10 @@ function TrianglesView({ tf, switcher }) {
               {[0, 0.5, 0.65, 0.8].map(v => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}</select></label>
             <label title="height of the triangle (upper ÷ lower − 1 where both lines are anchored)">height ≤ <select className={sel} value={maxHeight} onChange={e => setMaxHeight(Number(e.target.value))}>
               {[20, 40, 60, 100].map(v => <option key={v} value={v}>{v}%</option>)}</select></label>
+            <label title={VTITLE}>🔊 <select className={sel} value={volF} onChange={e => setVolF(e.target.value)}>
+              <option value="all">ყველა</option>
+              <option value="absorb">შთანთქმა ↓ხაზზე (≥ 2)</option>
+              <option value="supply">მიწოდება ↑ხაზზე (≥ 2)</option></select></label>
           </div>
           <div className="flex flex-wrap gap-1.5 items-center text-[11px] text-md-on-surface-var">
             <label>$ ≥ <select className={sel} value={minPrice} onChange={e => setMinPrice(Number(e.target.value))}>
@@ -219,6 +248,9 @@ function TrianglesView({ tf, switcher }) {
                     : `break ${r.break_date} · vol× ${r.break_vol_mult ?? '—'} · close ${fmtPct(r.break_close_pct)} past line${r.break_gap ? ' · gap' : ''} · now ${fmtPct(r.now_vs_line_pct)}`}
                   {` · prior ${fmtPct(r.prior_pct)} · 25b range ${r.range25_pct ?? '—'}% · $${r.dollar_vol_m}M/d`}{r.sector ? ` · ${r.sector}` : ''}{r.seam ? ' · ⚠ split?' : ''}
                 </div>
+                {r.spike_eps > 0 && <div className="text-[10px] font-mono text-md-on-surface-var/80" title={VTITLE}>
+                  🔊 {vmapTxt(r.vmap)}
+                </div>}
               </div>
             )
           })}
@@ -242,7 +274,7 @@ function TrianglesView({ tf, switcher }) {
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
               <CodeCandleChart ticker={selected} tf={tf} dbIntraday initialLimit={histLim}
-                height={520} showBarSelector={false} overlayLines={overlay}
+                height={520} showBarSelector={false} overlayLines={overlay} noteMarks={spikeMarks}
                 highlightTime={focusPat ? (focusPat.break_date || focusPat.last_touch) : null} />
             </div>
             <div className="mb-1 flex items-center gap-2 text-[11px] text-md-on-surface-var">
@@ -259,6 +291,7 @@ function TrianglesView({ tf, switcher }) {
                     style={{ color: STATUS[p.status].color }}>
                     {STATUS[p.status].shape} {TYPES[p.type]?.label} · {p.start} → {p.last_touch} ({p.len_bars}b) · touches {p.touches_up}+{p.touches_dn} · h {p.height_pct}%
                     {p.status !== 'forming' ? ` · break ${p.break_date} · next ${p.run_bars}b ${fmtPct(p.run_pct)}` : ` · apex ${Math.round((p.progress ?? 0) * 100)}%`}
+                    {p.spike_eps > 0 ? ` · 🔊 ${vmapTxt(p.vmap)}` : ''}
                   </div>
                 ))}
               </div>
