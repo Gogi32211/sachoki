@@ -259,8 +259,13 @@ def health_rows(dmax: str) -> list:
         red = [r["setup"] for r in dr if r.get("status_code") == "broken"]
         yel = [r["setup"] for r in dr if r.get("status_code") == "weakening"]
         blu = [r["setup"] for r in dr if r.get("status_code") == "watch"]
-        add("Setup drift", "FAIL" if red else ("WARN" if yel else "OK"),
-            f"🔴 {len(red)} broken {red[:5]} · 🟡 {len(yel)} weakening {yel[:7]} · 🔵 {len(blu)} watch {blu[:7]} (V2, built {dr[0].get('built')})")
+        # a 🟡 setup whose size cut the user already approved (loopclose → overrides.json) is handled, not a pending warning
+        ov = _j(os.path.join(HERE, "overrides.json"), {})
+        done = [x for x in yel if float((ov.get(x) or {}).get("mult", 1)) < 1]
+        open_y = [x for x in yel if x not in done]
+        ytxt = ", ".join([f"{x} ×{ov[x]['mult']:g} ✅ (approved {ov[x].get('approved', '?')})" for x in done] + open_y)
+        add("Setup drift", "FAIL" if red else ("WARN" if open_y else "OK"),
+            f"🔴 {len(red)} broken {red[:5]} · 🟡 {len(yel)} weakening [{ytxt}] · 🔵 {len(blu)} watch {blu[:7]} (V2, built {dr[0].get('built')})")
     return rows
 
 

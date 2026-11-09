@@ -176,6 +176,24 @@ def _learn(C: _Checks, today: dt.date):
         C.add("learn", "green", f"brain_learn ok {d}")
 
 
+def _zero_alloc_reason(today: dt.date) -> str | None:
+    """0 allocated is healthy when today's day_trace (live.auto_take, 17:30) shows candidates passed the gates but the book had
+    no free order slot / portfolio room, or the regime switched trading off. Anything else stays a yellow warning."""
+    try:
+        t = json.load(open(os.path.join(REPORTS, "day_trace.json")))
+    except Exception:
+        return None
+    if str(t.get("built", ""))[:10] != today.isoformat():
+        return None
+    f, st = t.get("funnel", {}) or {}, t.get("stages", {}) or {}
+    if float((t.get("regime") or {}).get("risk_mult", 1) or 0) == 0:
+        return "0 allocated — regime switched trading off today"
+    room = int(st.get("not_allocated", 0)) + sum(1 for r in t.get("rows", []) if r.get("stage") == "sizing" and "room" in str(r.get("reason", "")))
+    if int(f.get("passed_gates", 0)) > 0 and room > 0:
+        return f"0 allocated — book full: {f.get('passed_gates')} passed the gates, no free slot / portfolio room"
+    return None
+
+
 # ── evening ───────────────────────────────────────────────────────────────────────────────────────────────────
 def _paper_loop(C: _Checks, today: dt.date):
     txt = _tail(os.path.join(LOGS, "sachoki_paperloop.log"))
@@ -196,7 +214,11 @@ def _paper_loop(C: _Checks, today: dt.date):
         C.add("paper_loop", "red", "auto-close/auto-take error: " + errs[0])
     m = re.search(r'"n_allocated":\s*(\d+)', seg)
     if m and int(m.group(1)) == 0:
-        C.add("decisions", "yellow", "0 candidates allocated today (bad regime / season, or a broken spine)")
+        why = _zero_alloc_reason(today)
+        if why:
+            C.add("decisions", "green", why)
+        else:
+            C.add("decisions", "yellow", "0 candidates allocated today (bad regime / season, or a broken spine)")
     elif m:
         C.add("decisions", "green", f"{m.group(1)} candidates allocated")
     if not errs:
