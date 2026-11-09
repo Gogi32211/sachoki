@@ -1,0 +1,2745 @@
+{
+ "label": "descriptive, outcome-free",
+ "summary": {
+  "signals": 196,
+  "families_C060": 76,
+  "families_size_ge2": 37,
+  "signals_in_multi_families": 157,
+  "participation_ratio_jaccard": 61.1,
+  "pairs_C_ge_0.9": 179,
+  "pairs_C_ge_0.6": 369,
+  "share_of_signals_whose_parent_situation_spans_families": null,
+  "top_atoms": [
+   [
+    "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+    32
+   ],
+   [
+    "T|🧩LS|🧩LS >90",
+    30
+   ],
+   [
+    "T|🧩LSG|🧩LSG 70-90",
+    17
+   ],
+   [
+    "EDGEP:HB15",
+    17
+   ],
+   [
+    "v4:x_edge_hb15",
+    17
+   ],
+   [
+    "T|SHAPE|shape_legs=📍🧱🏆",
+    15
+   ],
+   [
+    "T|🧩LSG|🧩LSG >90",
+    14
+   ],
+   [
+    "TOP·58:top_s_c3",
+    13
+   ],
+   [
+    "📶W:RSI↓",
+    13
+   ],
+   [
+    "bar_line5:VR-PS-R2X",
+    13
+   ],
+   [
+    "P:ret60",
+    12
+   ],
+   [
+    "T|SHAPE|shape_legs=📍🧱🎯",
+    10
+   ],
+   [
+    "EDGEP:🥇G3",
+    9
+   ],
+   [
+    "T|OVD|ovdmap_event_k=11",
+    9
+   ],
+   [
+    "bar_gap_range:G2-V",
+    8
+   ]
+  ]
+ },
+ "families": [
+  {
+   "members": [
+    "S19-1",
+    "S19-10",
+    "S19-11",
+    "S19-12",
+    "S19-13",
+    "S19-2",
+    "S19-3",
+    "S19-4",
+    "S19-5",
+    "S19-6",
+    "S19-7",
+    "S19-8",
+    "S19-9"
+   ],
+   "size": 13,
+   "union_fires": 3883,
+   "largest": "S19-5",
+   "largest_share_of_union": 0.616,
+   "shared_atoms": [
+    [
+     "📶W:RSI↓",
+     13
+    ],
+    [
+     "bar_line5:VR-PS-R2X",
+     13
+    ],
+    [
+     "⚖️:ax:M",
+     4
+    ],
+    [
+     "v4:x_h4_rev_today",
+     3
+    ],
+    [
+     "v4:_wl_l3",
+     2
+    ],
+    [
+     "v4:x_turn_echo_3",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.667,
+   "situations": [
+    "S19"
+   ]
+  },
+  {
+   "members": [
+    "S7-1",
+    "S7-10",
+    "S7-11",
+    "S7-12",
+    "S7-13",
+    "S7-2",
+    "S7-3",
+    "S7-4",
+    "S7-5",
+    "S7-6",
+    "S7-7",
+    "S7-8",
+    "S7-9"
+   ],
+   "size": 13,
+   "union_fires": 3345,
+   "largest": "S7-9",
+   "largest_share_of_union": 0.938,
+   "shared_atoms": [
+    [
+     "v4:x_edge_hb15",
+     9
+    ],
+    [
+     "PHYS:E2",
+     5
+    ],
+    [
+     "v4:x_phys_e2",
+     5
+    ],
+    [
+     "EDGEP:HB15",
+     4
+    ],
+    [
+     "v4:_ph_e2",
+     3
+    ]
+   ],
+   "mean_containment_inside": 0.966,
+   "situations": [
+    "S7"
+   ]
+  },
+  {
+   "members": [
+    "S35-1",
+    "S35-2",
+    "S35-3",
+    "S35-4",
+    "S35-5",
+    "S35-6",
+    "S35-7",
+    "S36-1",
+    "S37-1",
+    "S38-1",
+    "S39-1",
+    "S39-2"
+   ],
+   "size": 12,
+   "union_fires": 3384,
+   "largest": "S35-4",
+   "largest_share_of_union": 0.681,
+   "shared_atoms": [
+    [
+     "EDGEP:HB15",
+     7
+    ],
+    [
+     "v4:x_edge_hb15",
+     5
+    ],
+    [
+     "sig_conso",
+     2
+    ],
+    [
+     "v4:conso_2809",
+     2
+    ],
+    [
+     "T|UDN★|all U·U+",
+     2
+    ],
+    [
+     "PHYS:gG1",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.642,
+   "situations": [
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39"
+   ]
+  },
+  {
+   "members": [
+    "S22-6",
+    "S22-7",
+    "S26-1",
+    "S26-2",
+    "S27-1",
+    "S27-2",
+    "S27-3",
+    "S27-4",
+    "S27-5",
+    "S51-1",
+    "S51-2"
+   ],
+   "size": 11,
+   "union_fires": 5240,
+   "largest": "S26-1",
+   "largest_share_of_union": 0.789,
+   "shared_atoms": [
+    [
+     "P:ret60",
+     11
+    ],
+    [
+     "TOP·58:top_s_c3",
+     11
+    ],
+    [
+     "v4:w2_accum",
+     5
+    ],
+    [
+     "T|523|acc L_WICK_BREACH",
+     3
+    ],
+    [
+     "P:atrchg",
+     1
+    ],
+    [
+     "v4:_ph_k0",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.542,
+   "situations": [
+    "S22",
+    "S26",
+    "S27",
+    "S51"
+   ]
+  },
+  {
+   "members": [
+    "S10-1",
+    "S10-2",
+    "S11-2",
+    "S11-3",
+    "S9-1",
+    "S9-3",
+    "S9-4",
+    "S9-5",
+    "S9-6",
+    "S9-7"
+   ],
+   "size": 10,
+   "union_fires": 1483,
+   "largest": "S9-7",
+   "largest_share_of_union": 0.642,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=📍🧱🎯",
+     10
+    ],
+    [
+     "v4:ovdmap_ho60",
+     5
+    ],
+    [
+     "T|💥1H|f🟪",
+     5
+    ],
+    [
+     "v4:_ph_k2",
+     4
+    ],
+    [
+     "v4:x_phys_k2_d",
+     4
+    ],
+    [
+     "PHYS:K2D",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.72,
+   "situations": [
+    "S10",
+    "S11",
+    "S9"
+   ]
+  },
+  {
+   "members": [
+    "S12-1",
+    "S13-1",
+    "S46-1",
+    "S46-2",
+    "S46-3",
+    "S46-4",
+    "S46-5",
+    "S7-14",
+    "S7-15"
+   ],
+   "size": 9,
+   "union_fires": 1115,
+   "largest": "S46-5",
+   "largest_share_of_union": 0.753,
+   "shared_atoms": [
+    [
+     "EDGEP:🥇G3",
+     9
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     9
+    ],
+    [
+     "T|UDN★|lbal_colour=GREEN",
+     2
+    ],
+    [
+     "T|rtb|B",
+     2
+    ],
+    [
+     "T|UDN★|lbal_all_udn_c=U",
+     1
+    ],
+    [
+     "PHYS:C1",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.768,
+   "situations": [
+    "S12",
+    "S13",
+    "S46",
+    "S7"
+   ]
+  },
+  {
+   "members": [
+    "S32-1",
+    "S32-2",
+    "S32-3",
+    "S32-4",
+    "S32-5",
+    "S33-1",
+    "S33-2",
+    "S33-3",
+    "S33-4"
+   ],
+   "size": 9,
+   "union_fires": 908,
+   "largest": "S33-1",
+   "largest_share_of_union": 0.878,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     9
+    ],
+    [
+     "T|OVD|ovdmap_event_k=11",
+     9
+    ],
+    [
+     "v4:_l5_pb",
+     4
+    ],
+    [
+     "T|UDN★|lbal_all_udn=D",
+     1
+    ],
+    [
+     "T|SHAPE|shape_dir_up",
+     1
+    ],
+    [
+     "T|SHAPE|shape_dry",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.861,
+   "situations": [
+    "S32",
+    "S33"
+   ]
+  },
+  {
+   "members": [
+    "S25-1",
+    "S25-2",
+    "S25-3",
+    "S25-4",
+    "S25-5",
+    "S40-3"
+   ],
+   "size": 6,
+   "union_fires": 1627,
+   "largest": "S25-5",
+   "largest_share_of_union": 0.872,
+   "shared_atoms": [
+    [
+     "T|L-VX|lvx_lv1h=1",
+     6
+    ],
+    [
+     "T|💥1H|b🟦",
+     6
+    ],
+    [
+     "T|SHAPE|shape_cl_fam=3",
+     2
+    ],
+    [
+     "v4:shape_by_fam",
+     2
+    ],
+    [
+     "T|SHAPE|shape_mark=🎯",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.825,
+   "situations": [
+    "S25",
+    "S40"
+   ]
+  },
+  {
+   "members": [
+    "S16-2",
+    "S48-3",
+    "S48-4",
+    "S48-5",
+    "S49-1"
+   ],
+   "size": 5,
+   "union_fires": 3894,
+   "largest": "S48-5",
+   "largest_share_of_union": 0.765,
+   "shared_atoms": [
+    [
+     "T|W2|w2_state=2",
+     5
+    ],
+    [
+     "CONF:conf5-10",
+     5
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     5
+    ]
+   ],
+   "mean_containment_inside": 0.838,
+   "situations": [
+    "S16",
+    "S48",
+    "S49"
+   ]
+  },
+  {
+   "members": [
+    "S18-1",
+    "S18-2",
+    "S18-3",
+    "S18-4",
+    "S18-5"
+   ],
+   "size": 5,
+   "union_fires": 1034,
+   "largest": "S18-1",
+   "largest_share_of_union": 0.957,
+   "shared_atoms": [
+    [
+     "bar_gap_range:V",
+     5
+    ],
+    [
+     "T|L-VX|lvx_lv15=1",
+     5
+    ],
+    [
+     "T|V4|V4 >50",
+     1
+    ],
+    [
+     "v4:lvx_l34_v",
+     1
+    ],
+    [
+     "sig_l3",
+     1
+    ],
+    [
+     "l_sig:L34",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.967,
+   "situations": [
+    "S18"
+   ]
+  },
+  {
+   "members": [
+    "S2-2",
+    "S2-3",
+    "S2-4",
+    "S2-5"
+   ],
+   "size": 4,
+   "union_fires": 1211,
+   "largest": "S2-3",
+   "largest_share_of_union": 0.974,
+   "shared_atoms": [
+    [
+     "T|W2|w2_state=4",
+     4
+    ],
+    [
+     "T|SHAPE|shape_legs=📍🧱🏆",
+     4
+    ],
+    [
+     "v4:_ph_mkup",
+     2
+    ],
+    [
+     "wyc_phase:MARKUP",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.982,
+   "situations": [
+    "S2"
+   ]
+  },
+  {
+   "members": [
+    "S4-10",
+    "S4-7",
+    "S4-8",
+    "S4-9"
+   ],
+   "size": 4,
+   "union_fires": 2323,
+   "largest": "S4-9",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|W2|w2_state=5",
+     4
+    ],
+    [
+     "sig_cisd_mpm",
+     4
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     4
+    ]
+   ],
+   "mean_containment_inside": 0.994,
+   "situations": [
+    "S4"
+   ]
+  },
+  {
+   "members": [
+    "S19-15",
+    "S19-16",
+    "S19-17"
+   ],
+   "size": 3,
+   "union_fires": 946,
+   "largest": "S19-16",
+   "largest_share_of_union": 0.809,
+   "shared_atoms": [
+    [
+     "sig_t9",
+     3
+    ],
+    [
+     "T|OVD|ovdmap_event_k=22",
+     3
+    ],
+    [
+     "combo_sig:HILO↑",
+     1
+    ],
+    [
+     "TOP·58:top_s_hilo",
+     1
+    ],
+    [
+     "v4:_cross2",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.8,
+   "situations": [
+    "S19"
+   ]
+  },
+  {
+   "members": [
+    "S21-1",
+    "S21-2",
+    "S21-3"
+   ],
+   "size": 3,
+   "union_fires": 829,
+   "largest": "S21-3",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=📍🧱🏆",
+     3
+    ],
+    [
+     "T|SHAPE|shape_s_moth",
+     2
+    ],
+    [
+     "T|ECHO|ve_r",
+     2
+    ],
+    [
+     "v4:ve_r",
+     1
+    ],
+    [
+     "v4:x_shape_mth_up",
+     1
+    ]
+   ],
+   "mean_containment_inside": 1.0,
+   "situations": [
+    "S21"
+   ]
+  },
+  {
+   "members": [
+    "S22-2",
+    "S22-3",
+    "S22-5"
+   ],
+   "size": 3,
+   "union_fires": 1085,
+   "largest": "S22-3",
+   "largest_share_of_union": 0.824,
+   "shared_atoms": [
+    [
+     "T|💥30m|O≥lime",
+     3
+    ],
+    [
+     "T|SHAPE|shape_legs=📍🧱🏆",
+     3
+    ],
+    [
+     "T|SHAPE|shape_s_moth",
+     2
+    ],
+    [
+     "v4:x_shape_mth_up",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.85,
+   "situations": [
+    "S22"
+   ]
+  },
+  {
+   "members": [
+    "S30-5",
+    "S30-7",
+    "S33-5"
+   ],
+   "size": 3,
+   "union_fires": 1184,
+   "largest": "S33-5",
+   "largest_share_of_union": 0.729,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     3
+    ],
+    [
+     "⟲ROW:rs_gr=1",
+     3
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     3
+    ]
+   ],
+   "mean_containment_inside": 0.758,
+   "situations": [
+    "S30",
+    "S33"
+   ]
+  },
+  {
+   "members": [
+    "S50-1",
+    "S50-2",
+    "S50-8"
+   ],
+   "size": 3,
+   "union_fires": 1557,
+   "largest": "S50-8",
+   "largest_share_of_union": 0.994,
+   "shared_atoms": [
+    [
+     "T|🔄1H|pct30-39",
+     3
+    ],
+    [
+     "v4:w2_jac",
+     3
+    ],
+    [
+     "v4:fbo_bear",
+     2
+    ],
+    [
+     "sig_fbo_dn",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.998,
+   "situations": [
+    "S50"
+   ]
+  },
+  {
+   "members": [
+    "S50-5",
+    "S50-6",
+    "S50-7"
+   ],
+   "size": 3,
+   "union_fires": 3872,
+   "largest": "S50-6",
+   "largest_share_of_union": 0.896,
+   "shared_atoms": [
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     3
+    ],
+    [
+     "sig_cisd_mpm",
+     2
+    ],
+    [
+     "v4:_rsi_ob",
+     2
+    ],
+    [
+     "v4:_ph_k2",
+     1
+    ],
+    [
+     "v4:_ci_mp",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.834,
+   "situations": [
+    "S50"
+   ]
+  },
+  {
+   "members": [
+    "S15-1",
+    "S15-2"
+   ],
+   "size": 2,
+   "union_fires": 1582,
+   "largest": "S15-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "📶:IB↓q1",
+     2
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     2
+    ],
+    [
+     "v4:_ci_ms",
+     1
+    ],
+    [
+     "sig_cisd_minus_struct",
+     1
+    ]
+   ],
+   "mean_containment_inside": 1.0,
+   "situations": [
+    "S15"
+   ]
+  },
+  {
+   "members": [
+    "S16-1",
+    "S48-2"
+   ],
+   "size": 2,
+   "union_fires": 1464,
+   "largest": "S48-2",
+   "largest_share_of_union": 0.872,
+   "shared_atoms": [
+    [
+     "v4:uf_comp_t5l46ed",
+     2
+    ],
+    [
+     "GOG:G1L",
+     2
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.853,
+   "situations": [
+    "S16",
+    "S48"
+   ]
+  },
+  {
+   "members": [
+    "S17-1",
+    "S17-4"
+   ],
+   "size": 2,
+   "union_fires": 1200,
+   "largest": "S17-1",
+   "largest_share_of_union": 0.94,
+   "shared_atoms": [
+    [
+     "v4:d_surge_bull",
+     2
+    ],
+    [
+     "RITA:4BR",
+     1
+    ],
+    [
+     "RITA:BR",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.925,
+   "situations": [
+    "S17"
+   ]
+  },
+  {
+   "members": [
+    "S17-3",
+    "S17-5"
+   ],
+   "size": 2,
+   "union_fires": 2086,
+   "largest": "S17-3",
+   "largest_share_of_union": 0.815,
+   "shared_atoms": [
+    [
+     "RITA:4BR",
+     2
+    ],
+    [
+     "📶:MA21↑",
+     1
+    ],
+    [
+     "P/D:PU",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.648,
+   "situations": [
+    "S17"
+   ]
+  },
+  {
+   "members": [
+    "S19-18",
+    "S19-19"
+   ],
+   "size": 2,
+   "union_fires": 968,
+   "largest": "S19-19",
+   "largest_share_of_union": 0.958,
+   "shared_atoms": [
+    [
+     "PHYS:M0",
+     2
+    ],
+    [
+     "⟲ROW:rs_pv=1",
+     2
+    ],
+    [
+     "sig_g6",
+     1
+    ],
+    [
+     "v4:g6",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.952,
+   "situations": [
+    "S19"
+   ]
+  },
+  {
+   "members": [
+    "S20-1",
+    "S20-2"
+   ],
+   "size": 2,
+   "union_fires": 724,
+   "largest": "S20-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "v4:bx_up",
+     2
+    ],
+    [
+     "T|SHAPE|shape_legs=📍🧱🏆",
+     2
+    ],
+    [
+     "v4:x_shape_mth_up",
+     1
+    ],
+    [
+     "T|SHAPE|shape_s_moth",
+     1
+    ]
+   ],
+   "mean_containment_inside": 1.0,
+   "situations": [
+    "S20"
+   ]
+  },
+  {
+   "members": [
+    "S22-1",
+    "S22-4"
+   ],
+   "size": 2,
+   "union_fires": 731,
+   "largest": "S22-4",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|💥15m|peak2.5-4",
+     2
+    ],
+    [
+     "T|SHAPE|shape_legs=📍🧱🏆",
+     2
+    ],
+    [
+     "v4:shape_mth",
+     1
+    ],
+    [
+     "T|SHAPE|shape_s_moth",
+     1
+    ]
+   ],
+   "mean_containment_inside": 1.0,
+   "situations": [
+    "S22"
+   ]
+  },
+  {
+   "members": [
+    "S23-1",
+    "S23-2"
+   ],
+   "size": 2,
+   "union_fires": 1362,
+   "largest": "S23-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "v4:_any_p",
+     2
+    ],
+    [
+     "T|▽△|HL💪🏆 +10%+",
+     2
+    ],
+    [
+     "v4:_ph_s3u",
+     1
+    ],
+    [
+     "PHYS:S3U",
+     1
+    ]
+   ],
+   "mean_containment_inside": 1.0,
+   "situations": [
+    "S23"
+   ]
+  },
+  {
+   "members": [
+    "S23-3",
+    "S23-4"
+   ],
+   "size": 2,
+   "union_fires": 6207,
+   "largest": "S23-4",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "PHYS:M0",
+     2
+    ],
+    [
+     "v4:g6",
+     1
+    ],
+    [
+     "sig_g6",
+     1
+    ]
+   ],
+   "mean_containment_inside": 1.0,
+   "situations": [
+    "S23"
+   ]
+  },
+  {
+   "members": [
+    "S24-1",
+    "S24-2"
+   ],
+   "size": 2,
+   "union_fires": 871,
+   "largest": "S24-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|L-VX|lvx_colour=RED",
+     2
+    ],
+    [
+     "sig_g6",
+     2
+    ],
+    [
+     "v4:x_anat_rev_rs",
+     1
+    ],
+    [
+     "⚖️:ax:A",
+     1
+    ]
+   ],
+   "mean_containment_inside": 1.0,
+   "situations": [
+    "S24"
+   ]
+  },
+  {
+   "members": [
+    "S28-5",
+    "S28-6"
+   ],
+   "size": 2,
+   "union_fires": 1131,
+   "largest": "S28-5",
+   "largest_share_of_union": 0.889,
+   "shared_atoms": [
+    [
+     "⚖️:ev1",
+     2
+    ],
+    [
+     "📶:BB↓",
+     2
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.869,
+   "situations": [
+    "S28"
+   ]
+  },
+  {
+   "members": [
+    "S30-2",
+    "S30-4"
+   ],
+   "size": 2,
+   "union_fires": 1291,
+   "largest": "S30-2",
+   "largest_share_of_union": 0.886,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     2
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     2
+    ],
+    [
+     "T|v2|BUY",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.869,
+   "situations": [
+    "S30"
+   ]
+  },
+  {
+   "members": [
+    "S30-3",
+    "S30-6"
+   ],
+   "size": 2,
+   "union_fires": 1066,
+   "largest": "S30-3",
+   "largest_share_of_union": 0.888,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     2
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     2
+    ],
+    [
+     "bar_line5:PB",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.871,
+   "situations": [
+    "S30"
+   ]
+  },
+  {
+   "members": [
+    "S4-1",
+    "S4-2"
+   ],
+   "size": 2,
+   "union_fires": 1176,
+   "largest": "S4-2",
+   "largest_share_of_union": 0.79,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     2
+    ],
+    [
+     "P:e200",
+     2
+    ],
+    [
+     "P:ret20",
+     1
+    ],
+    [
+     "P:e50",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.705,
+   "situations": [
+    "S4"
+   ]
+  },
+  {
+   "members": [
+    "S4-4",
+    "S4-5"
+   ],
+   "size": 2,
+   "union_fires": 943,
+   "largest": "S4-4",
+   "largest_share_of_union": 0.895,
+   "shared_atoms": [
+    [
+     "T|▽△|score=3",
+     2
+    ],
+    [
+     "bar_gap_range:G2-V",
+     2
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.879,
+   "situations": [
+    "S4"
+   ]
+  },
+  {
+   "members": [
+    "S40-1",
+    "S40-2"
+   ],
+   "size": 2,
+   "union_fires": 1275,
+   "largest": "S40-1",
+   "largest_share_of_union": 0.867,
+   "shared_atoms": [
+    [
+     "T|UDN★|all U·N+",
+     2
+    ],
+    [
+     "bar_gap_range:G2-V",
+     2
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.843,
+   "situations": [
+    "S40"
+   ]
+  },
+  {
+   "members": [
+    "S42-1",
+    "S42-2"
+   ],
+   "size": 2,
+   "union_fires": 1237,
+   "largest": "S42-2",
+   "largest_share_of_union": 0.873,
+   "shared_atoms": [
+    [
+     "T|523|acc L_WICK_BREACH",
+     2
+    ],
+    [
+     "bar_gap_range:G2-V",
+     2
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     2
+    ]
+   ],
+   "mean_containment_inside": 0.852,
+   "situations": [
+    "S42"
+   ]
+  },
+  {
+   "members": [
+    "S5-1",
+    "S5-2"
+   ],
+   "size": 2,
+   "union_fires": 1255,
+   "largest": "S5-1",
+   "largest_share_of_union": 0.977,
+   "shared_atoms": [
+    [
+     "sig_cci",
+     2
+    ],
+    [
+     "v4:x_edge_hb15",
+     1
+    ],
+    [
+     "EDGEP:HB15",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.976,
+   "situations": [
+    "S5"
+   ]
+  },
+  {
+   "members": [
+    "S6-1",
+    "S6-2"
+   ],
+   "size": 2,
+   "union_fires": 1147,
+   "largest": "S6-2",
+   "largest_share_of_union": 0.977,
+   "shared_atoms": [
+    [
+     "📶:TMA↑",
+     2
+    ],
+    [
+     "v4:x_edge_hb15",
+     1
+    ],
+    [
+     "EDGEP:HB15",
+     1
+    ]
+   ],
+   "mean_containment_inside": 0.977,
+   "situations": [
+    "S6"
+   ]
+  },
+  {
+   "members": [
+    "S1-1"
+   ],
+   "size": 1,
+   "union_fires": 11762,
+   "largest": "S1-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "⚖️:ev5+",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S1"
+   ]
+  },
+  {
+   "members": [
+    "S11-1"
+   ],
+   "size": 1,
+   "union_fires": 6812,
+   "largest": "S11-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "TOP·58:top_s_c3",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S11"
+   ]
+  },
+  {
+   "members": [
+    "S14-1"
+   ],
+   "size": 1,
+   "union_fires": 1893,
+   "largest": "S14-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "sig_cisd_minus_struct",
+     1
+    ],
+    [
+     "T|⚖️W|evw3",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S14"
+   ]
+  },
+  {
+   "members": [
+    "S17-2"
+   ],
+   "size": 1,
+   "union_fires": 1310,
+   "largest": "S17-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "RITA:4BR",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S17"
+   ]
+  },
+  {
+   "members": [
+    "S17-6"
+   ],
+   "size": 1,
+   "union_fires": 1150,
+   "largest": "S17-6",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     1
+    ],
+    [
+     "RITA:DCL",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S17"
+   ]
+  },
+  {
+   "members": [
+    "S19-14"
+   ],
+   "size": 1,
+   "union_fires": 860,
+   "largest": "S19-14",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "sig_d50",
+     1
+    ],
+    [
+     "P:ret60",
+     1
+    ],
+    [
+     "TOP·58:top_p_gg3_fbo",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S19"
+   ]
+  },
+  {
+   "members": [
+    "S19-20"
+   ],
+   "size": 1,
+   "union_fires": 1146,
+   "largest": "S19-20",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "PHYS:M0",
+     1
+    ],
+    [
+     "v4:g6",
+     1
+    ],
+    [
+     "T|L-VX|lvx_colour=RED",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S19"
+   ]
+  },
+  {
+   "members": [
+    "S2-1"
+   ],
+   "size": 1,
+   "union_fires": 6817,
+   "largest": "S2-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|⚖️W|evw5+",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S2"
+   ]
+  },
+  {
+   "members": [
+    "S21-4"
+   ],
+   "size": 1,
+   "union_fires": 1135,
+   "largest": "S21-4",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "v4:x_shape_mth_up",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     1
+    ],
+    [
+     "T|SHAPE|shape_legs=📍🧱🏆",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S21"
+   ]
+  },
+  {
+   "members": [
+    "S23-5"
+   ],
+   "size": 1,
+   "union_fires": 667,
+   "largest": "S23-5",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|💥15m|peak2.5-4",
+     1
+    ],
+    [
+     "PHYS:M0",
+     1
+    ],
+    [
+     "sig_g6",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S23"
+   ]
+  },
+  {
+   "members": [
+    "S25-6"
+   ],
+   "size": 1,
+   "union_fires": 1002,
+   "largest": "S25-6",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "sig_z11",
+     1
+    ],
+    [
+     "T|💥1H|b🟦",
+     1
+    ],
+    [
+     "sig_l6",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S25"
+   ]
+  },
+  {
+   "members": [
+    "S27-6"
+   ],
+   "size": 1,
+   "union_fires": 2147,
+   "largest": "S27-6",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "v4:x_anat_cont",
+     1
+    ],
+    [
+     "TOP·58:top_s_c3",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S27"
+   ]
+  },
+  {
+   "members": [
+    "S28-1"
+   ],
+   "size": 1,
+   "union_fires": 862,
+   "largest": "S28-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "v4:ovdmap_rc60",
+     1
+    ],
+    [
+     "P:ret5",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S28"
+   ]
+  },
+  {
+   "members": [
+    "S28-2"
+   ],
+   "size": 1,
+   "union_fires": 878,
+   "largest": "S28-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "v4:ovdmap_rc60",
+     1
+    ],
+    [
+     "v4:_gt_ema200",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S28"
+   ]
+  },
+  {
+   "members": [
+    "S28-3"
+   ],
+   "size": 1,
+   "union_fires": 836,
+   "largest": "S28-3",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "v4:ovdmap_rc60",
+     1
+    ],
+    [
+     "bar_body_wick:S",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S28"
+   ]
+  },
+  {
+   "members": [
+    "S28-4"
+   ],
+   "size": 1,
+   "union_fires": 769,
+   "largest": "S28-4",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "v4:ovdmap_rc60",
+     1
+    ],
+    [
+     "⚖️:ev2",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S28"
+   ]
+  },
+  {
+   "members": [
+    "S29-1"
+   ],
+   "size": 1,
+   "union_fires": 854,
+   "largest": "S29-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "v4:ovdmap_rc60",
+     1
+    ],
+    [
+     "T|V5|V5 -1..-2",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S29"
+   ]
+  },
+  {
+   "members": [
+    "S3-1"
+   ],
+   "size": 1,
+   "union_fires": 720,
+   "largest": "S3-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "T|▽△|🏆",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S3"
+   ]
+  },
+  {
+   "members": [
+    "S3-2"
+   ],
+   "size": 1,
+   "union_fires": 1185,
+   "largest": "S3-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     1
+    ],
+    [
+     "bar_line5:PB",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S3"
+   ]
+  },
+  {
+   "members": [
+    "S3-3"
+   ],
+   "size": 1,
+   "union_fires": 988,
+   "largest": "S3-3",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     1
+    ],
+    [
+     "T|ECHO|ve_bo",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S3"
+   ]
+  },
+  {
+   "members": [
+    "S3-4"
+   ],
+   "size": 1,
+   "union_fires": 969,
+   "largest": "S3-4",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     1
+    ],
+    [
+     "T|ECHO|ve_bo",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S3"
+   ]
+  },
+  {
+   "members": [
+    "S3-5"
+   ],
+   "size": 1,
+   "union_fires": 1145,
+   "largest": "S3-5",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     1
+    ],
+    [
+     "T|v2|BUY",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S3"
+   ]
+  },
+  {
+   "members": [
+    "S30-1"
+   ],
+   "size": 1,
+   "union_fires": 925,
+   "largest": "S30-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "P:atrchg",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S30"
+   ]
+  },
+  {
+   "members": [
+    "S34-1"
+   ],
+   "size": 1,
+   "union_fires": 525,
+   "largest": "S34-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "⚖️:ax:A",
+     1
+    ],
+    [
+     "T|W2|w2_state=4",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S34"
+   ]
+  },
+  {
+   "members": [
+    "S4-3"
+   ],
+   "size": 1,
+   "union_fires": 1051,
+   "largest": "S4-3",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "P:e200",
+     1
+    ],
+    [
+     "T|▽△|🏆",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S4"
+   ]
+  },
+  {
+   "members": [
+    "S4-6"
+   ],
+   "size": 1,
+   "union_fires": 1343,
+   "largest": "S4-6",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|💥30m|f🟪",
+     1
+    ],
+    [
+     "bar_gap_range:G2-V",
+     1
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S4"
+   ]
+  },
+  {
+   "members": [
+    "S41-1"
+   ],
+   "size": 1,
+   "union_fires": 896,
+   "largest": "S41-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "P/D:PU",
+     1
+    ],
+    [
+     "bar_gap_range:G2-V",
+     1
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S41"
+   ]
+  },
+  {
+   "members": [
+    "S43-1"
+   ],
+   "size": 1,
+   "union_fires": 3059,
+   "largest": "S43-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|🧩LSG|🧩LSG >90",
+     1
+    ],
+    [
+     "EDGEP:HB15",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S43"
+   ]
+  },
+  {
+   "members": [
+    "S44-1"
+   ],
+   "size": 1,
+   "union_fires": 1702,
+   "largest": "S44-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "sig_z3",
+     1
+    ],
+    [
+     "EDGEP:HB15",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S44"
+   ]
+  },
+  {
+   "members": [
+    "S45-1"
+   ],
+   "size": 1,
+   "union_fires": 1010,
+   "largest": "S45-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "T|ECHO|ve_rn=0",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S45"
+   ]
+  },
+  {
+   "members": [
+    "S45-2"
+   ],
+   "size": 1,
+   "union_fires": 896,
+   "largest": "S45-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|SHAPE|shape_legs=🧱⛔🎯🔁",
+     1
+    ],
+    [
+     "T|PV|pv_o=VUP",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG >90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S45"
+   ]
+  },
+  {
+   "members": [
+    "S47-1"
+   ],
+   "size": 1,
+   "union_fires": 972,
+   "largest": "S47-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "sig_t12",
+     1
+    ],
+    [
+     "📶:MACD↑",
+     1
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S47"
+   ]
+  },
+  {
+   "members": [
+    "S48-1"
+   ],
+   "size": 1,
+   "union_fires": 2236,
+   "largest": "S48-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "v4:uf_comp_t5l46ed",
+     1
+    ],
+    [
+     "sig_vbo_dn",
+     1
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S48"
+   ]
+  },
+  {
+   "members": [
+    "S49-2"
+   ],
+   "size": 1,
+   "union_fires": 885,
+   "largest": "S49-2",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "v4:ovdmap_rc60",
+     1
+    ],
+    [
+     "T|L-VX|lvx_lv15=1",
+     1
+    ],
+    [
+     "v4:x_vol7_sg5",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S49"
+   ]
+  },
+  {
+   "members": [
+    "S5-3"
+   ],
+   "size": 1,
+   "union_fires": 1536,
+   "largest": "S5-3",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "EDGEP:HB15",
+     1
+    ],
+    [
+     "sig_cci",
+     1
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S5"
+   ]
+  },
+  {
+   "members": [
+    "S5-4"
+   ],
+   "size": 1,
+   "union_fires": 909,
+   "largest": "S5-4",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "sig_cci0r",
+     1
+    ],
+    [
+     "EDGEP:HB15",
+     1
+    ],
+    [
+     "T|🧩LS|🧩LS >90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S5"
+   ]
+  },
+  {
+   "members": [
+    "S50-3"
+   ],
+   "size": 1,
+   "union_fires": 3018,
+   "largest": "S50-3",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "sig_cisd_minus_struct",
+     1
+    ],
+    [
+     "T|🔄1H|pct30-39",
+     1
+    ],
+    [
+     "T|🧩LSG|🧩LSG 70-90",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S50"
+   ]
+  },
+  {
+   "members": [
+    "S50-4"
+   ],
+   "size": 1,
+   "union_fires": 1029,
+   "largest": "S50-4",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "T|💥15m|peak2.5-4",
+     1
+    ],
+    [
+     "T|🔄1H|pct30-39",
+     1
+    ],
+    [
+     "v4:w2_jac",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S50"
+   ]
+  },
+  {
+   "members": [
+    "S8-1"
+   ],
+   "size": 1,
+   "union_fires": 935,
+   "largest": "S8-1",
+   "largest_share_of_union": 1.0,
+   "shared_atoms": [
+    [
+     "🔄W:W2",
+     1
+    ],
+    [
+     "v4:x_edge_hb15",
+     1
+    ]
+   ],
+   "mean_containment_inside": null,
+   "situations": [
+    "S8"
+   ]
+  }
+ ],
+ "pairs_top": [
+  {
+   "a": "S15-1",
+   "b": "S15-2",
+   "containment": 1.0,
+   "jaccard": 0.999
+  },
+  {
+   "a": "S35-1",
+   "b": "S35-2",
+   "containment": 1.0,
+   "jaccard": 0.999
+  },
+  {
+   "a": "S35-5",
+   "b": "S35-6",
+   "containment": 1.0,
+   "jaccard": 0.999
+  },
+  {
+   "a": "S50-6",
+   "b": "S50-7",
+   "containment": 1.0,
+   "jaccard": 0.999
+  },
+  {
+   "a": "S9-5",
+   "b": "S9-6",
+   "containment": 1.0,
+   "jaccard": 0.999
+  },
+  {
+   "a": "S2-4",
+   "b": "S2-5",
+   "containment": 1.0,
+   "jaccard": 0.998
+  },
+  {
+   "a": "S7-6",
+   "b": "S7-7",
+   "containment": 1.0,
+   "jaccard": 0.998
+  },
+  {
+   "a": "S18-3",
+   "b": "S18-4",
+   "containment": 1.0,
+   "jaccard": 0.997
+  },
+  {
+   "a": "S2-2",
+   "b": "S2-3",
+   "containment": 1.0,
+   "jaccard": 0.997
+  },
+  {
+   "a": "S7-1",
+   "b": "S7-2",
+   "containment": 1.0,
+   "jaccard": 0.997
+  },
+  {
+   "a": "S7-10",
+   "b": "S7-11",
+   "containment": 1.0,
+   "jaccard": 0.997
+  },
+  {
+   "a": "S7-4",
+   "b": "S7-5",
+   "containment": 1.0,
+   "jaccard": 0.997
+  },
+  {
+   "a": "S9-3",
+   "b": "S9-4",
+   "containment": 1.0,
+   "jaccard": 0.997
+  },
+  {
+   "a": "S23-1",
+   "b": "S23-2",
+   "containment": 1.0,
+   "jaccard": 0.996
+  },
+  {
+   "a": "S7-12",
+   "b": "S7-13",
+   "containment": 1.0,
+   "jaccard": 0.996
+  },
+  {
+   "a": "S10-1",
+   "b": "S10-2",
+   "containment": 1.0,
+   "jaccard": 0.995
+  },
+  {
+   "a": "S50-1",
+   "b": "S50-2",
+   "containment": 1.0,
+   "jaccard": 0.993
+  },
+  {
+   "a": "S9-1",
+   "b": "S9-4",
+   "containment": 1.0,
+   "jaccard": 0.993
+  },
+  {
+   "a": "S19-4",
+   "b": "S19-5",
+   "containment": 1.0,
+   "jaccard": 0.991
+  },
+  {
+   "a": "S9-1",
+   "b": "S9-3",
+   "containment": 0.997,
+   "jaccard": 0.99
+  },
+  {
+   "a": "S19-7",
+   "b": "S19-8",
+   "containment": 1.0,
+   "jaccard": 0.988
+  },
+  {
+   "a": "S11-2",
+   "b": "S11-3",
+   "containment": 1.0,
+   "jaccard": 0.987
+  },
+  {
+   "a": "S9-6",
+   "b": "S9-7",
+   "containment": 1.0,
+   "jaccard": 0.986
+  },
+  {
+   "a": "S9-5",
+   "b": "S9-7",
+   "containment": 0.999,
+   "jaccard": 0.985
+  },
+  {
+   "a": "S19-3",
+   "b": "S19-4",
+   "containment": 0.994,
+   "jaccard": 0.984
+  },
+  {
+   "a": "S4-8",
+   "b": "S4-9",
+   "containment": 1.0,
+   "jaccard": 0.984
+  },
+  {
+   "a": "S27-1",
+   "b": "S27-3",
+   "containment": 1.0,
+   "jaccard": 0.983
+  },
+  {
+   "a": "S4-10",
+   "b": "S4-9",
+   "containment": 1.0,
+   "jaccard": 0.983
+  },
+  {
+   "a": "S4-7",
+   "b": "S4-8",
+   "containment": 1.0,
+   "jaccard": 0.983
+  },
+  {
+   "a": "S19-3",
+   "b": "S19-5",
+   "containment": 0.993,
+   "jaccard": 0.981
+  },
+  {
+   "a": "S27-3",
+   "b": "S27-5",
+   "containment": 1.0,
+   "jaccard": 0.981
+  },
+  {
+   "a": "S27-2",
+   "b": "S27-5",
+   "containment": 1.0,
+   "jaccard": 0.98
+  },
+  {
+   "a": "S27-2",
+   "b": "S27-4",
+   "containment": 0.987,
+   "jaccard": 0.973
+  },
+  {
+   "a": "S19-6",
+   "b": "S19-8",
+   "containment": 0.993,
+   "jaccard": 0.971
+  },
+  {
+   "a": "S19-11",
+   "b": "S19-3",
+   "containment": 1.0,
+   "jaccard": 0.97
+  },
+  {
+   "a": "S19-6",
+   "b": "S19-7",
+   "containment": 0.986,
+   "jaccard": 0.97
+  },
+  {
+   "a": "S4-10",
+   "b": "S4-8",
+   "containment": 0.984,
+   "jaccard": 0.967
+  },
+  {
+   "a": "S4-7",
+   "b": "S4-9",
+   "containment": 1.0,
+   "jaccard": 0.967
+  },
+  {
+   "a": "S27-1",
+   "b": "S27-5",
+   "containment": 1.0,
+   "jaccard": 0.964
+  },
+  {
+   "a": "S27-2",
+   "b": "S27-3",
+   "containment": 0.981,
+   "jaccard": 0.962
+  },
+  {
+   "a": "S39-1",
+   "b": "S39-2",
+   "containment": 0.983,
+   "jaccard": 0.962
+  },
+  {
+   "a": "S21-1",
+   "b": "S21-3",
+   "containment": 1.0,
+   "jaccard": 0.961
+  },
+  {
+   "a": "S7-7",
+   "b": "S7-9",
+   "containment": 1.0,
+   "jaccard": 0.961
+  },
+  {
+   "a": "S7-5",
+   "b": "S7-8",
+   "containment": 1.0,
+   "jaccard": 0.96
+  },
+  {
+   "a": "S7-6",
+   "b": "S7-9",
+   "containment": 0.998,
+   "jaccard": 0.96
+  },
+  {
+   "a": "S7-4",
+   "b": "S7-8",
+   "containment": 0.997,
+   "jaccard": 0.957
+  },
+  {
+   "a": "S19-11",
+   "b": "S19-4",
+   "containment": 0.99,
+   "jaccard": 0.956
+  },
+  {
+   "a": "S7-3",
+   "b": "S7-8",
+   "containment": 1.0,
+   "jaccard": 0.956
+  },
+  {
+   "a": "S27-4",
+   "b": "S27-5",
+   "containment": 0.986,
+   "jaccard": 0.955
+  },
+  {
+   "a": "S6-1",
+   "b": "S6-2",
+   "containment": 0.977,
+   "jaccard": 0.953
+  },
+  {
+   "a": "S35-3",
+   "b": "S35-7",
+   "containment": 0.978,
+   "jaccard": 0.952
+  },
+  {
+   "a": "S19-11",
+   "b": "S19-5",
+   "containment": 0.993,
+   "jaccard": 0.951
+  },
+  {
+   "a": "S5-1",
+   "b": "S5-2",
+   "containment": 0.976,
+   "jaccard": 0.951
+  },
+  {
+   "a": "S4-10",
+   "b": "S4-7",
+   "containment": 0.982,
+   "jaccard": 0.95
+  },
+  {
+   "a": "S35-1",
+   "b": "S35-5",
+   "containment": 0.978,
+   "jaccard": 0.945
+  },
+  {
+   "a": "S35-2",
+   "b": "S35-6",
+   "containment": 0.978,
+   "jaccard": 0.945
+  },
+  {
+   "a": "S27-1",
+   "b": "S27-2",
+   "containment": 0.98,
+   "jaccard": 0.944
+  },
+  {
+   "a": "S35-1",
+   "b": "S35-6",
+   "containment": 0.977,
+   "jaccard": 0.944
+  },
+  {
+   "a": "S35-2",
+   "b": "S35-5",
+   "containment": 0.978,
+   "jaccard": 0.944
+  },
+  {
+   "a": "S7-2",
+   "b": "S7-3",
+   "containment": 1.0,
+   "jaccard": 0.943
+  }
+ ]
+}
