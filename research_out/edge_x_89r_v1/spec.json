@@ -1,0 +1,33 @@
+{
+ "name": "EDGE_X_89R_V1",
+ "sealed": "2026-11-09",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-09: after EMA34_89_V1 audit (H3 real but small, KILL on cost) → option 1 'ki, 1 — gegma momiwere' → 5-line plan → 'ki, daiwye'",
+ "question": "Does the EMA89 touch-and-reclaim (H3 of EMA34_89_V1) improve four validated edges — Coil-Floor, T1-RS-Dip, RTB-Base🏆RS, Atomic🏆RS💎? H1 confluence: a fire with a reclaim on t-5..t vs the same setup's fires without one. H2 wait: after a fire, enter on the next open after the first reclaim within 10 bars, vs the same setup's immediate entries (per trade). Side + (booster).",
+ "honesty": "EMA89 reclaim alone was measured (EMA34_89_V1: +0.37 M, audit day-mean +0.17, KILL on cost). Its interaction with edge fires has not been measured. Outcome-free coverage seen before seal: reclaim on t-5..t 15-34 % of fires, within 10 bars after 25-45 %; Spring🌀SC 3 % → excluded. RTB-Base🕐DR / QZ-Capit🏆RS / Zone-Retest🕐DR are not in the 20-year fire file → not tested.",
+ "data": {
+  "fires": "research_out/edge_hist_v1/fires.parquet (setup, ticker = chain id, d), 2004-26 rebuild",
+  "reclaim": "research_out/ema34_89_v1/data/ema.parquet (EMA34 / EMA89 per chain, causal). Reclaim bar R = e34 > e89 AND low < e89 AND close > e89; first bar = R(t) AND NOT R(t−1) (same chain), bar_no >= 200",
+  "frame": "Book21 rename-stitched frame, rows_of('ticker', …)",
+  "repo_head_at_seal": "27c74a8"
+ },
+ "setups": ["🧊Coil-Floor", "🎯T1-RS-Dip", "RTB-Base🏆RS", "Atomic🏆RS💎"],
+ "events": {
+  "H1": "fire row t of setup s (Book21.ok, finite M) with a first-bar reclaim on t-5..t; control = fires of s with none on t-5..t",
+  "H2": "for each fire of s at t: the first first-bar reclaim j in t+1..t+10 (same chain); the trade enters at the next open after j (Book21 R2[j]); unique (s, j); control = all fires of s (immediate entry)"
+ },
+ "measure": "M = Book60 raw % minus the same-day mean of all eligible bars (Book21.market_excess). Per event x = M − mean M of the control in its cell; cell = setup × year × price band × ATR% quintile. Pooled Δ is SETUP-EQUAL-WEIGHTED (each event scaled by N / (4 · n_setup) so the plain mean = mean of the four setup Δ); block bound (mean block 20 d) and day bound on the scaled values. Window membership by the event row date (H2: the reclaim row j).",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {"H1": "confluence", "H2": "wait_for_reclaim", "k": 2, "alpha": 0.025, "side": "+1"},
+ "first_test": "per hypothesis STOP if pooled MINE Δ < +0.10 OR fewer than 3 of 4 setups have MINE Δ > 0 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "SUPPORTED = pooled Δ(2004-21) >= +0.19 AND block bound (alpha 0.025) > 0 AND pooled Δ MINE > 0 AND VERIFY > 0 AND >= 3 of 4 setups with Δ(2004-21) > 0 AND >= 200 event days. WEAK = Δ >= +0.095 AND day bound > 0. Else NULL.",
+ "action": "nothing changes in Brain / V4 / board; SUPPORTED → forward seal proposed to the user",
+ "descriptive": ["per setup Δ per window, n, raw mean/median of arm and control", "H2: share of fires converted, median wait, per-fire policy value (converted → M of the wait trade, else 0) minus immediate M", "price bands, years, SPY regime", "top-20 tickers removed"],
+ "seed": 20261124
+}
