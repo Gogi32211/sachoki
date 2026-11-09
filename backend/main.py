@@ -815,6 +815,37 @@ def triangles_ticker(ticker: str, tf: str = "1d", lookback: int = 1000):
         return {"ticker": ticker.upper(), "patterns": [], "error": str(e)}
 
 
+@app.get("/api/bases/scan")
+def bases_scan(tf: str = "1d", recent: int | None = None):
+    """📦 long accumulation bases (narrowing / excursion-and-return) — alive now or left in the last `recent` bars (watchlist)."""
+    from ai_journal.bases import scan
+    from ai_journal.db import get_journal_conn
+    try:
+        res = scan(tf=tf, recent=recent)
+        try:
+            with get_journal_conn() as j:
+                meta = {r[0]: (r[1], r[2]) for r in j.execute("SELECT ticker,name,sector FROM ticker_meta").fetchall()}
+            for r in res["rows"]:
+                r["name"], r["sector"] = meta.get(r["ticker"], ("", ""))
+        except Exception:
+            pass
+        return res
+    except Exception as e:
+        log.warning("bases scan failed: %s", e)
+        return {"as_of": None, "rows": [], "error": str(e)}
+
+
+@app.get("/api/bases/{ticker}")
+def bases_ticker(ticker: str, tf: str = "1d", lookback: int = 1000):
+    """📦 every base of the ticker's last `lookback` bars with how it ended (chart overlay + history list)."""
+    from ai_journal.bases import for_ticker
+    try:
+        return for_ticker(ticker, tf=tf, lookback=lookback)
+    except Exception as e:
+        log.warning("bases failed for %s: %s", ticker, e)
+        return {"ticker": ticker.upper(), "bases": [], "error": str(e)}
+
+
 @app.get("/api/furie/fit")
 def furie_fit(c: str, ahead: int = 5, n: int = 32):
     """〰 FURIE chart curves for one segment of n = 12 | 32 | 64 | 128 bars: c = comma-separated closes (oldest → newest); backend/furie.py."""

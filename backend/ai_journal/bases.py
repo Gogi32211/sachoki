@@ -1,0 +1,316 @@
+"""
+ai_journal/bases.py — 📦 long accumulation bases (user, 2026-11-09, AMD 1D 2026: "tavidan iyo ufro didi reinji ... mere
+daviwrovda. an sul viwro iyo da shuashi moxda axtoma da mere daubrunda pirvandel reings ... kargi iqneboda rom Semezlos mogroveba").
+
+A WATCHLIST / reading layer, not a buy signal. What 20 years say about bases: chasing the break of a box was NULL
+(SHELF_BREAK_V1 0/3, WIDE_BOX_VOL, TRIANGLE break +0.10 matched, TR SOS −0.30); what holds is buying weakness at a floor
+tested many times (🧊 Coil-Floor +0.75, Zone-Retest). So every row says WHERE in the base the price is now.
+
+Definition (bars ≤ as_of only; a pivot needs its k right-hand bars before it exists):
+  outer base  the LONGEST window [s, t] (L = min_len..max_len bars, step 5) such that
+              core = closes between their 10th and 90th percentile; floor = 5th pct of the core bars' lows,
+              ceiling = 95th pct of their highs (a short spike outside does not move the box);
+              ≥ 88 % of closes within floor − ½ATR .. ceiling + ½ATR; height 6..45 % (1D; 1W 10..70 %) and 2.5..12 ATR;
+              drift of a straight-line fit of the closes over the window ≤ 50 % of the height (a slow trend is not a base);
+              ≥ 2 pivot lows within the floor band and ≥ 2 pivot highs within the ceiling band (band = max(½ATR, 2 %), ≥ 5 bars apart);
+              the close at t inside floor − ½ATR .. ceiling + ½ATR.
+  type A      NARROWING: the last m bars (m = inner_min..inner_max, the longest that fits) span ≤ 50 % of the base height.
+  type B      EXCURSION + RETURN: inside the base a run of ≤ 15 closes beyond the ceiling (floor) by > ½ATR that reached
+              ≥ 2 ATR past it, then closed back inside.
+  status      scan: 'inside' (base alive at the last bar) or 'up' / 'down' = a base alive `recent` bars ago whose first
+              close beyond ceiling + ½ATR / floor − ½ATR came after it.
+"""
+from __future__ import annotations
+
+import logging
+import time
+
+import numpy as np
+import pandas as pd
+
+from .spike_zones import _dv_m, _load
+
+log = logging.getLogger(__name__)
+
+TF_CFG = {
+    "1d": dict(k=3, min_len=40, max_len=300, step=5, lookback=420, inner_min=15, inner_max=60, recent=5, run=20,
+               min_h=0.06, max_h=0.45, hist=[1000, 2500], hist_step=3),
+    "1w": dict(k=2, min_len=15, max_len=156, step=3, lookback=260, inner_min=6, inner_max=26, recent=2, run=8,
+               min_h=0.10, max_h=0.70, hist=[500, 1500], hist_step=1),
+}
+INSIDE, DRIFT, MIN_ATR_H, MAX_ATR_H = 0.88, 0.50, 2.5, 12.0
+INNER_MAX_RATIO, EXC_ATR, EXC_MAX_BARS = 0.50, 2.0, 15
+_TTL = 600
+_CACHE: dict = {}
+
+
+def _pivots(v: np.ndarray, k: int, is_high: bool) -> np.ndarray:
+    """k-bar fractal pivots, as a boolean at the pivot bar; usable at bar t only when pivot index ≤ t − k."""
+    n = len(v); out = np.zeros(n, bool)
+    if n < 2 * k + 1:
+        return out
+    w = np.lib.stride_tricks.sliding_window_view(v, 2 * k + 1)
+    mid = w[:, k]
+    out[k:n - k] = (mid >= w.max(1)) if is_high else (mid <= w.min(1))
+    return out
+
+
+def _touches(idx: np.ndarray) -> int:
+    n, last = 0, -99
+    for i in idx:
+        if i - last >= 5:
+            n += 1; last = i
+    return n
+
+
+def _base_at(h, l, c, atr, pl, ph, t: int, cfg: dict):
+    """the longest base ending at bar t (inclusive), or None."""
+    k = cfg["k"]
+    for L in range(cfg["max_len"], cfg["min_len"] - 1, -cfg["step"]):
+        s = t + 1 - L
+        if s < 0:
+            continue
+        cw = c[s:t + 1]
+        q10, q90 = np.quantile(cw, [0.10, 0.90])
+        core = (cw >= q10) & (cw <= q90)
+        floor = float(np.quantile(l[s:t + 1][core], 0.05)); ceil = float(np.quantile(h[s:t + 1][core], 0.95))
+        if not (floor > 0 and ceil > floor):
+            continue
+        hp = ceil / floor - 1
+        if not (cfg["min_h"] <= hp <= cfg["max_h"]):
+            continue
+        a = float(np.nanmedian(atr[s:t + 1]))
+        if not (a > 0):
+            continue
+        if not (MIN_ATR_H <= (ceil - floor) / a <= MAX_ATR_H):
+            continue
+        tol = 0.5 * a
+        if not (floor - tol <= c[t] <= ceil + tol):
+            continue
+        ins = float(((cw >= floor - tol) & (cw <= ceil + tol)).mean())
+        if ins < INSIDE:
+            continue
+        x = np.arange(L, dtype=float); sl = np.polyfit(x, cw, 1)[0]
+        if abs(sl * (L - 1)) > DRIFT * (ceil - floor):
+            continue
+        band = max(tol, 0.02 * floor)
+        hi_end = t - k                                   # pivots confirmed by t
+        pli = np.flatnonzero(pl[s:hi_end + 1] & (l[s:hi_end + 1] <= floor + band)) if hi_end >= s else np.zeros(0, int)
+        phi = np.flatnonzero(ph[s:hi_end + 1] & (h[s:hi_end + 1] >= ceil - band)) if hi_end >= s else np.zeros(0, int)
+        tf_, tc_ = _touches(pli), _touches(phi)
+        if tf_ < 2 or tc_ < 2:
+            continue
+        return dict(s=s, t=t, floor=floor, ceil=ceil, atr=a, tol=tol, inside=ins, ft=tf_, ct=tc_,
+                    drift=float(sl * (L - 1) / (ceil - floor)))
+    return None
+
+
+def _inner(h, l, b: dict, cfg: dict):
+    s, t = b["s"], b["t"]; H = b["ceil"] - b["floor"]
+    best = None
+    for m in range(min(cfg["inner_max"], (t - s + 1) // 2), cfg["inner_min"] - 1, -1):
+        lo, hi = float(l[t + 1 - m:t + 1].min()), float(h[t + 1 - m:t + 1].max())
+        if (hi - lo) <= INNER_MAX_RATIO * H:
+            best = dict(m=m, lo=lo, hi=hi, ratio=(hi - lo) / H); break
+    m = cfg["inner_min"]
+    lo, hi = float(l[t + 1 - m:t + 1].min()), float(h[t + 1 - m:t + 1].max())
+    return best, (hi - lo) / H
+
+
+def _excursions(h, l, c, b: dict):
+    s, t, fl, ce, a, tol = b["s"], b["t"], b["floor"], b["ceil"], b["atr"], b["tol"]
+    out = []
+    for side in ("up", "down"):
+        beyond = (c[s:t + 1] > ce + tol) if side == "up" else (c[s:t + 1] < fl - tol)
+        i = 0; n = len(beyond)
+        while i < n:
+            if not beyond[i]:
+                i += 1; continue
+            j = i
+            while j + 1 < n and beyond[j + 1]:
+                j += 1
+            ret = j + 1 < n                              # a close back inside after the run
+            run = j - i + 1
+            if i < 3:                                    # the move INTO the base is not an excursion out of it
+                i = j + 1; continue
+            if side == "up":
+                peak = float(h[s + i:s + j + 1].max()); far = (peak - ce) / a; pct = (peak / ce - 1) * 100
+            else:
+                peak = float(l[s + i:s + j + 1].min()); far = (fl - peak) / a; pct = (peak / fl - 1) * 100
+            if ret and run <= EXC_MAX_BARS and far >= EXC_ATR:
+                out.append(dict(dir=side, i0=s + i, i1=s + j, bars=run, atr_beyond=round(far, 1), pct=round(pct, 1), peak=peak))
+            i = j + 1
+    return sorted(out, key=lambda e: e["i0"])
+
+
+def _ds(g: pd.DataFrame, i: int) -> str:
+    return str(g.date.iloc[i])[:10]
+
+
+def _describe(b: dict, g: pd.DataFrame, h, l, c, v, cfg: dict) -> dict:
+    s, t, fl, ce = b["s"], b["t"], b["floor"], b["ceil"]
+    inner, r20 = _inner(h, l, b, cfg)
+    exc = _excursions(h, l, c, b)
+    H = ce - fl
+    vm = float(np.nanmean(v[s:t + 1])) or np.nan
+    m = inner["m"] if inner else cfg["inner_min"]
+    pos = (c[t] - fl) / H
+    return {
+        "start": _ds(g, s), "end": _ds(g, t), "age": int(t - s + 1),
+        "floor": round(fl, 4), "ceil": round(ce, 4), "height_pct": round((ce / fl - 1) * 100, 1), "height_atr": round(H / b["atr"], 1),
+        "floor_touches": b["ft"], "ceil_touches": b["ct"], "inside_pct": round(b["inside"] * 100), "drift": round(b["drift"], 2),
+        "typeA": inner is not None, "typeB": bool(exc),
+        "inner": None if not inner else {"bars": inner["m"], "start": _ds(g, t + 1 - inner["m"]), "lo": round(inner["lo"], 4),
+                                         "hi": round(inner["hi"], 4), "ratio": round(inner["ratio"], 2),
+                                         "pos": "L" if (inner["lo"] + inner["hi"]) / 2 < fl + H / 3 else ("U" if (inner["lo"] + inner["hi"]) / 2 > ce - H / 3 else "M")},
+        "recent_ratio": round(r20, 2),
+        "excursions": [{"dir": e["dir"], "start": _ds(g, e["i0"]), "end": _ds(g, e["i1"]), "bars": e["bars"], "atr_beyond": e["atr_beyond"],
+                        "pct": e["pct"], "peak": round(e["peak"], 4)} for e in exc],
+        "vol_dry": round(float(np.nanmean(v[t + 1 - m:t + 1])) / vm, 2) if vm and np.isfinite(vm) else None,
+        "pos": round(float(pos), 2), "pos_zone": "floor" if pos < 0.25 else ("ceiling" if pos > 0.75 else "middle"),
+        "dist_ceil_pct": round((ce / c[t] - 1) * 100, 1), "dist_floor_pct": round((fl / c[t] - 1) * 100, 1),
+    }
+
+
+def _exit(b: dict, c: np.ndarray, h: np.ndarray, l: np.ndarray, until: int, run: int):
+    """first close beyond the box after the base's last bar, up to `until`."""
+    for i in range(b["t"] + 1, until + 1):
+        if c[i] > b["ceil"] + b["tol"]:
+            e = min(i + run, len(c) - 1)
+            return dict(status="up", i=i, run_pct=round((h[i:e + 1].max() / c[i] - 1) * 100, 1) if e > i else None)
+        if c[i] < b["floor"] - b["tol"]:
+            e = min(i + run, len(c) - 1)
+            return dict(status="down", i=i, run_pct=round((l[i:e + 1].min() / c[i] - 1) * 100, 1) if e > i else None)
+    return None
+
+
+def _arrays(g: pd.DataFrame, k: int):
+    h, l, c, v = (g[x].to_numpy(float) for x in ("high", "low", "close", "volume"))
+    atr = g.atr_14.to_numpy(float)
+    atr = np.where(np.isfinite(atr) & (atr > 0), atr, np.nan)
+    return h, l, c, v, atr, _pivots(l, k, False), _pivots(h, k, True)
+
+
+def _seam(g: pd.DataFrame) -> bool:
+    o = g.open.to_numpy(float); c = g.close.to_numpy(float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        jump = o[1:] / np.where(c[:-1] > 0, c[:-1], np.nan)
+        return bool(np.nanmax(np.abs(np.log(jump))) >= np.log(3)) if len(jump) else False
+
+
+def _py(o):
+    if isinstance(o, dict):
+        return {k: _py(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_py(v) for v in o]
+    return o.item() if isinstance(o, np.generic) else o
+
+
+def scan(tf: str = "1d", recent: int | None = None, as_of: str | None = None) -> dict:
+    tf = tf if tf in TF_CFG else "1d"
+    cfg = TF_CFG[tf]
+    recent = cfg["recent"] if recent is None else max(1, int(recent))
+    key = ("bases", tf, recent, as_of)
+    hit = _CACHE.get(key)
+    if hit and time.time() - hit[0] < _TTL:
+        return hit[1]
+    t0 = time.time()
+    df = _load(tf, as_of, cfg["lookback"])
+    end = pd.Timestamp(df.date.max()).normalize() if len(df) else None
+    rows = []
+    for tk, g in df.groupby("ticker", sort=False):
+        n = len(g)
+        if n < cfg["min_len"] + recent + 5 or pd.Timestamp(g.date.iloc[-1]).normalize() < end:
+            continue
+        g = g.reset_index(drop=True)
+        try:
+            h, l, c, v, atr, pl, ph = _arrays(g, cfg["k"])
+            if not (np.isfinite(c).all() and c[-1] > 0):
+                continue
+            b = _base_at(h, l, c, atr, pl, ph, n - 1, cfg); st = "inside"; ex = None
+            if b is None:
+                b = _base_at(h, l, c, atr, pl, ph, n - 1 - recent, cfg)
+                if b is None:
+                    continue
+                ex = _exit(b, c, h, l, n - 1, cfg["run"])
+                if ex is None:
+                    continue
+                st = ex["status"]
+        except Exception as e:                           # one bad series must not kill the scan
+            log.debug("bases %s: %s", tk, e)
+            continue
+        r = _describe(b, g, h, l, c, v, cfg)
+        r.update({"ticker": tk, "status": st, "close": round(float(c[-1]), 2),
+                  "break_date": _ds(g, ex["i"]) if ex else None, "bars_since_break": int(n - 1 - ex["i"]) if ex else None,
+                  "now_vs_box_pct": round((c[-1] / (r["ceil"] if st == "up" else r["floor"]) - 1) * 100, 1) if ex else None,
+                  "dollar_vol_m": _dv_m(v, c[-1], tf), "atr_pct": round(float(atr[-1]) / c[-1] * 100, 2) if np.isfinite(atr[-1]) else None,
+                  "seam": _seam(g.iloc[b["s"]:])})
+        rows.append(_py(r))
+    rows.sort(key=lambda r: (r["status"] != "inside", -r["age"]))
+    res = {"as_of": str(df.date.max())[:10] if len(df) else None, "tf": tf, "count": len(rows), "rows": rows,
+           "params": {**cfg, "inside": INSIDE, "drift": DRIFT, "atr_h": [MIN_ATR_H, MAX_ATR_H], "inner_ratio": INNER_MAX_RATIO,
+                      "exc_atr": EXC_ATR, "exc_max_bars": EXC_MAX_BARS, "recent": recent},
+           "secs": round(time.time() - t0, 1)}
+    if len(_CACHE) > 8:
+        _CACHE.clear()
+    _CACHE[key] = (time.time(), res)
+    return res
+
+
+def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, as_of: str | None = None) -> dict:
+    """Chart: every base of the ticker's last `lookback` bars (newest first) — the detector run as of every `hist_step`-th bar,
+    consecutive detections of one box merged; each base carries its final box and how it ended."""
+    tf = tf if tf in TF_CFG else "1d"
+    cfg = TF_CFG[tf]
+    g = _load(tf, as_of, lookback, ticker.upper()).reset_index(drop=True)
+    n = len(g)
+    if n < cfg["min_len"] + 5:
+        return {"ticker": ticker.upper(), "tf": tf, "bars": n, "bases": []}
+    h, l, c, v, atr, pl, ph = _arrays(g, cfg["k"])
+    eps: list[dict] = []
+    ts = list(range(cfg["min_len"] - 1, n, cfg["hist_step"]))
+    if ts[-1] != n - 1:
+        ts.append(n - 1)
+    for t in ts:
+        b = _base_at(h, l, c, atr, pl, ph, t, cfg)
+        if b is None:
+            continue
+        last = eps[-1] if eps else None
+        same = last is not None and b["s"] <= last["t"] and t - last["t"] <= 3 * cfg["hist_step"] and \
+            abs(b["floor"] - last["floor"]) <= 1.5 * b["atr"] and abs(b["ceil"] - last["ceil"]) <= 1.5 * b["atr"]
+        if same:
+            eps[-1] = {**b, "s": min(b["s"], last["s"]), "first_t": last["first_t"]}
+        else:
+            eps.append({**b, "first_t": t})
+    # one base seen from several as-of bars can come out as overlapping boxes (a wide one, then a narrower one inside it):
+    # overlapping ≥ 50 % of the shorter → one base = the longest box, carried to the group's last bar; the latest narrower box
+    # becomes its 'narrowed_to' (the "wide first, then narrower" shape)
+    grp: list[list[dict]] = []
+    for b in eps:
+        if grp:
+            q = max(grp[-1], key=lambda x: x["t"] - x["s"])
+            ov = min(b["t"], q["t"]) - max(b["s"], q["s"])
+            if ov >= 0.5 * min(b["t"] - b["s"], q["t"] - q["s"]):
+                grp[-1].append(b); continue
+        grp.append([b])
+    eps = []
+    for gg in grp:
+        rep_ = max(gg, key=lambda x: x["t"] - x["s"]); last = max(gg, key=lambda x: x["t"])
+        b = {**rep_, "t": last["t"], "first_t": min(x["first_t"] for x in gg)}
+        nar = last if last is not rep_ and (last["ceil"] - last["floor"]) <= 0.75 * (rep_["ceil"] - rep_["floor"]) else None
+        b["narrowed_to"] = None if nar is None else {"start": _ds(g, nar["s"]), "floor": round(nar["floor"], 4), "ceil": round(nar["ceil"], 4),
+                                                     "ratio": round((nar["ceil"] - nar["floor"]) / (rep_["ceil"] - rep_["floor"]), 2)}
+        eps.append(b)
+    out = []
+    for i, b in enumerate(eps):
+        nxt = eps[i + 1]["first_t"] if i + 1 < len(eps) else n - 1
+        ex = _exit(b, c, h, l, n - 1, cfg["run"])
+        r = _describe(b, g, h, l, c, v, cfg)
+        r.update({"seen_from": _ds(g, b["first_t"]),
+                  "status": ex["status"] if ex else "inside", "break_date": _ds(g, ex["i"]) if ex else None,
+                  "run_pct": ex["run_pct"] if ex else None, "next_base": _ds(g, nxt) if i + 1 < len(eps) else None,
+                  "narrowed_to": b.get("narrowed_to")})
+        if b.get("narrowed_to"):
+            r["typeA"] = True
+        out.append(_py(r))
+    return {"ticker": ticker.upper(), "tf": tf, "bars": n, "first_bar": _ds(g, 0), "bases": out[::-1]}
