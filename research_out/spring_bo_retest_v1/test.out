@@ -1,0 +1,5 @@
+[   42s] events 1023514 on frame 1.0
+[   53s] H1 retest NULL (first-test STOP) {"MINE": 0.036, "VERIFY": 0.735, "HOLDOUT": 0.286} ctl {"MINE": 0.015, "VERIFY": 0.244, "HOLDOUT": 0.266} Δ {"delta": 0.201, "dropped": 0, "block_bound": -0.099, "day_bound": 0.03, "MINE": -0.118, "VERIFY": 0.459, "HOLDOUT": -0.081} bb 0.108 9/18
+[   57s] H2 exit NULL (first-test STOP) {"MINE": -0.084, "VERIFY": 0.633, "HOLDOUT": 0.37} ctl {"MINE": -0.044, "VERIFY": 0.179, "HOLDOUT": 0.265} Δ {"delta": 0.158, "dropped": 0, "block_bound": -0.13, "day_bound": 0.013, "MINE": -0.238, "VERIFY": 0.486, "HOLDOUT": 0.078} bb -0.01 12/18
+[   58s] descriptive {"back_in_share_spring0": 0.253, "back_in_share_spring1": 0.249, "counts": {"back_in|0": 38293, "back_in|1": 18419, "exit|0": 151388, "exit|1": 74072, "retest|0": 91343, "retest|1": 43750, "spring_ret|1": 119647}} spring_ret {"MINE": 0.107, "VERIFY": 0.261, "HOLDOUT": 0.061}
+[   58s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}
