@@ -35,10 +35,23 @@ const SORTS = {
   tight:  { label: 'tightest now', fn: (a, b) => (a.inner?.ratio ?? a.recent_ratio) - (b.inner?.ratio ?? b.recent_ratio) },
   floor:  { label: 'nearest floor', fn: (a, b) => a.pos - b.pos },
   dry:    { label: 'driest volume', fn: (a, b) => (a.vol_dry ?? 9) - (b.vol_dry ?? 9) },
+  absorb: { label: '🔊 most floor absorption', fn: (a, b) => (b.absorb_eps ?? 0) - (a.absorb_eps ?? 0) || (a.supply_eps ?? 0) - (b.supply_eps ?? 0) || b.age - a.age },
   recent: { label: 'newest exit', fn: (a, b) => (a.bars_since_break ?? 999) - (b.bars_since_break ?? 999) || b.age - a.age },
   amd1:   { label: 'AMD-like ① long narrowing', fn: null },
   amd2:   { label: 'AMD-like ② floor shakeouts', fn: null },
 }
+// 🔊 volume map (2026-11-09, user "Base + Spike Zones gavaertianot — volumis spaikebi erT diapazonSi = akumulacia?"):
+// each ≥ 3× volume episode inside the base (biggest bar of spikes ≤ 5 bars apart) → where it hit (floor / middle / ceiling quarter)
+// and who won the bar (close in the upper half ↑ / lower half ↓). Floor ↑ = absorption (Coil-Floor-like, the validated part);
+// ceiling ↓ = supply. Heavy volume at the ceiling as such was NULL on 20 y (SHELF_BREAK_V1 0/3). Display only.
+const VZ = { floor: 'ფსკ', middle: 'შუა', ceiling: 'ჭერ' }
+const vmapTxt = (m) => !m ? '' : Object.entries(VZ).flatMap(([z, lab]) => {
+  const [u, d] = m[z] || [0, 0]
+  return u + d ? [`${lab} ${u ? u + '↑' : ''}${u && d ? ' ' : ''}${d ? d + '↓' : ''}`] : []
+}).join(' · ')
+const VTITLE = 'ბაზის შიგნით ≥ 3× მოცულობის ეპიზოდები (≤ 5 ბარის დაშორებით = ერთი): სად მოხვდა — ფსკერის / შუის / ჭერის მეოთხედი; ' +
+  '↑ = დახურვა ბარის ზედა ნახევარში (მყიდველმა აჯობა), ↓ = ქვედა ნახევარში. ფსკ ↑ = შთანთქმა (Coil-Floor-ის მსგავსი — 20 წელზე დადასტურებული ნაწილი); ' +
+  'ჭერ ↓ = მიწოდება. ძლიერი მოცულობა ჭერთან თავისთავად NULL იყო (SHELF_BREAK_V1 0/3). სადამკვირვებლოა, არა სიგნალი.'
 // AMD-similarity sort (2026-11-09, user "AMD-s msgavsebis dalageba daamate Bases-shi"): distance of each shown base to one of AMD's two
 // daily bases, every feature divided by its spread across the rows shown (z-units), so the ranking adapts to the filters.
 // ① 2023-11-22 → 2024-12-06: 262 b, 31.5 %, 8+6 touches, narrowed to 26 %, dry volume 0.6×, A+B (it broke DOWN −10 %).
@@ -121,6 +134,7 @@ function BasesView({ tf, switcher }) {
   const [typeB, setTypeB] = useState(true)
   const [typeNone, setTypeNone] = useState(false)
   const [seqOn, setSeqOn] = useState(false)
+  const [absorbOn, setAbsorbOn] = useState(false)
   const [seqF, setSeqF] = useState({ ready: true, out: true, retest: true, failed: false })
   const [zoneF, setZoneF] = useState({ floor: true, middle: true, ceiling: true })
   const [minAge, setMinAge] = useState(tf === '1w' ? 26 : 100)
@@ -157,13 +171,14 @@ function BasesView({ tf, switcher }) {
       && r.close >= minPrice && (r.dollar_vol_m ?? 0) >= minDv
       && (!hideSeam || !r.seam)
       && (!seqOn || (r.seq && seqF[r.seq]))
+      && (!absorbOn || (r.absorb_eps ?? 0) >= 2)
       && (!search || r.ticker.includes(search.toUpperCase())))
     if (AMD_REF[sortKey]) {
       const d = amdDist(arr, sortKey)
       return arr.map(r => ({ ...r, _amd: d.get(`${r.ticker}-${r.start}`) })).sort((a, b) => a._amd - b._amd)
     }
     return arr.sort(SORTS[sortKey].fn)
-  }, [data, statusF, typeA, typeB, typeNone, zoneF, minAge, minTouch, maxHeight, minPrice, minDv, hideSeam, sortKey, search, seqOn, seqF])
+  }, [data, statusF, typeA, typeB, typeNone, zoneF, minAge, minTouch, maxHeight, minPrice, minDv, hideSeam, sortKey, search, seqOn, seqF, absorbOn])
 
   useEffect(() => {
     if (pinned) return
@@ -193,6 +208,16 @@ function BasesView({ tf, switcher }) {
     const bs = bases.length ? bases : (cur ? [cur] : [])
     return bs.flatMap(b => boxLines(b, b.start === mainStart))
   }, [bases, cur, mainStart])
+
+  // 🔊 spike episodes of the base on the chart: floor ↑ sky below the bar, ceiling ↓ orange above, others grey
+  const spikeMarks = useMemo(() => {
+    const b = bases.find(x => x.start === mainStart)
+    return (b?.spikes || []).map(x => {
+      const abs = x.zone === 'floor' && x.dir === 'up', sup = x.zone === 'ceiling' && x.dir === 'down'
+      return { time: x.date, position: sup ? 'aboveBar' : 'belowBar', shape: 'circle',
+               color: abs ? '#7dd3fc' : sup ? '#fdba74' : '#94a3b8', text: `🔊${x.x}×` }
+    })
+  }, [bases, mainStart])
 
   const tickers = [...new Set(rows.map(r => r.ticker))]
   const copy = () => {
@@ -229,6 +254,8 @@ function BasesView({ tf, switcher }) {
             {seqOn && Object.entries(SEQ).map(([k, v]) => (
               <button key={k} className={chip(seqF[k])} title={v.text} onClick={() => toggle(setSeqF)(k)}>{v.label}</button>
             ))}
+            <span className="text-white/20">|</span>
+            <button className={chip(absorbOn)} onClick={() => setAbsorbOn(!absorbOn)} title={'მხოლოდ ბაზები, სადაც ფსკერთან ≥ 2 მოცულობის ეპიზოდი მყიდველის დახურვით (შთანთქმა). ' + VTITLE}>🔊 შთანთქმა ფსკერთან</button>
           </div>
           <div className="flex flex-wrap gap-1 items-center">
             <button className={chip(typeA)} onClick={() => setTypeA(!typeA)} title="the last part of the base is ≤ half its height (or a narrower box formed inside it)">A დავიწროება</button>
@@ -305,6 +332,9 @@ function BasesView({ tf, switcher }) {
                   {r.status === 'inside' ? `to ceiling ${fmtPct(r.dist_ceil_pct)} · to floor ${fmtPct(r.dist_floor_pct)}` : `exit ${r.break_date} · now ${fmtPct(r.now_vs_box_pct)} vs box`}
                   {` · vol ${r.vol_dry ?? '—'}× · $${r.dollar_vol_m}M/d`}{r.sector ? ` · ${r.sector}` : ''}{r.seam ? ' · ⚠ split?' : ''}
                 </div>
+                {r.spike_eps > 0 && <div className="text-[10px] font-mono text-md-on-surface-var/80" title={VTITLE}>
+                  🔊 {vmapTxt(r.vmap)}
+                </div>}
               </div>
             )
           })}
@@ -328,7 +358,7 @@ function BasesView({ tf, switcher }) {
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
               <CodeCandleChart ticker={selected} tf={tf} dbIntraday initialLimit={histLim}
-                height={520} showBarSelector={false} overlayLines={overlay}
+                height={520} showBarSelector={false} overlayLines={overlay} noteMarks={spikeMarks}
                 highlightTime={focusB ? (focusB.break_date || focusB.end) : null} />
             </div>
             <div className="mb-1 flex items-center gap-2 text-[11px] text-md-on-surface-var">
@@ -348,6 +378,7 @@ function BasesView({ tf, switcher }) {
                     {b.status !== 'inside' ? ` · exit ${b.break_date} · next ${tf === '1w' ? 8 : 20}b ${fmtPct(b.run_pct)}` : ` · ${ZONES[b.pos_zone]?.label}`}
                     {b.status === 'up' && b.retest_date ? ` · 🔁 retest ${b.retest_date}${b.retest_n > 1 ? ` (×${b.retest_n})` : ''}` : ''}
                     {b.status === 'up' && b.back_inside_date ? ` · ✕ back in ${b.back_inside_date}` : ''}
+                    {b.spike_eps > 0 ? ` · 🔊 ${vmapTxt(b.vmap)}` : ''}
                   </div>
                 ))}
               </div>

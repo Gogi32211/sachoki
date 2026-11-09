@@ -169,7 +169,45 @@ def _describe(b: dict, g: pd.DataFrame, h, l, c, v, cfg: dict) -> dict:
         "vol_dry": round(float(np.nanmean(v[t + 1 - m:t + 1])) / vm, 2) if vm and np.isfinite(vm) else None,
         "pos": round(float(pos), 2), "pos_zone": "floor" if pos < 0.25 else ("ceiling" if pos > 0.75 else "middle"),
         "dist_ceil_pct": round((ce / c[t] - 1) * 100, 1), "dist_floor_pct": round((fl / c[t] - 1) * 100, 1),
+        **_vol_map(b, g, h, l, c, v),
     }
+
+
+SPIKE_X, SPIKE_GAP = 3.0, 5        # 🔊 volume map: spike = volume ≥ 3 × avg_vol_20d (as Spike-Zones); spikes ≤ 5 bars apart = one episode
+
+
+def _vol_map(b: dict, g: pd.DataFrame, h, l, c, v) -> dict:
+    """🔊 where inside the base the volume spikes sat and who won the bar (user 2026-11-09: "volumis spaikebi ... fasis ert
+    diapazonSi drota ganmavlobaSi = akumulacia?"). One vote per episode = its biggest-volume bar.
+    zone   floor   = the bar reached the bottom quarter (low ≤ floor + ¼ height, incl. a dip below the floor)
+           ceiling = the bar reached the top quarter (high ≥ ceiling − ¼ height) without touching the floor quarter
+           middle  = neither
+    dir    ↑ = close in the upper half of the bar's range (buyers won), ↓ = lower half.
+    absorb = floor ↑ episodes (Coil-Floor-like absorption); supply = ceiling ↓ episodes. Display only — 20 y: heavy volume at
+    the ceiling was NULL (SHELF_BREAK_V1 0/3); absorption at a many-times-tested floor is the validated part (Coil-Floor)."""
+    s_, t = b["s"], b["t"]
+    if "avg_vol_20d" not in g.columns:
+        return {}
+    av = g.avg_vol_20d.to_numpy(float)
+    fl, ce = b["floor"], b["ceil"]
+    q = (ce - fl) / 4
+    idx = [i for i in range(s_, t + 1) if np.isfinite(av[i]) and av[i] > 0 and np.isfinite(v[i]) and v[i] >= SPIKE_X * av[i]]
+    eps: list[list[int]] = []
+    for i in idx:
+        if eps and i - eps[-1][-1] <= SPIKE_GAP:
+            eps[-1].append(i)
+        else:
+            eps.append([i])
+    m = {"floor": [0, 0], "middle": [0, 0], "ceiling": [0, 0]}
+    spikes = []
+    for e in eps:
+        i = max(e, key=lambda j: v[j])
+        z = "floor" if l[i] <= fl + q else ("ceiling" if h[i] >= ce - q else "middle")
+        rng = h[i] - l[i]
+        up = rng <= 0 or (c[i] - l[i]) / rng >= 0.5
+        m[z][0 if up else 1] += 1
+        spikes.append({"date": _ds(g, i), "zone": z, "dir": "up" if up else "down", "x": round(float(v[i] / av[i]), 1)})
+    return {"vmap": m, "absorb_eps": m["floor"][0], "supply_eps": m["ceiling"][1], "spike_eps": len(eps), "spikes": spikes}
 
 
 def _exit(b: dict, c: np.ndarray, h: np.ndarray, l: np.ndarray, until: int, run: int):
@@ -285,6 +323,7 @@ def scan(tf: str = "1d", recent: int | None = None, as_of: str | None = None) ->
                   "now_vs_box_pct": round((c[-1] / (r["ceil"] if st == "up" else r["floor"]) - 1) * 100, 1) if ex else None,
                   "dollar_vol_m": _dv_m(v, c[-1], tf), "atr_pct": round(float(atr[-1]) / c[-1] * 100, 2) if np.isfinite(atr[-1]) else None,
                   "seam": _seam(g.iloc[b["s"]:])})
+        r.pop("spikes", None)                         # the list is for the chart (for_ticker); the scan keeps the counts
         rows.append(_py(r))
     rows.sort(key=lambda r: (r["status"] != "inside", -r["age"]))
     res = {"as_of": str(df.date.max())[:10] if len(df) else None, "tf": tf, "count": len(rows), "rows": rows,
