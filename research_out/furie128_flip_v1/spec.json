@@ -1,0 +1,30 @@
+{
+ "name": "FURIE128_FLIP_V1",
+ "sealed": "2026-11-09",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-09: 'ki, 128 mobrunebis dalukuli testi gaakete' → 5-line plan → 'ki, daiwye'",
+ "question": "Does the first bar on which the FURIE 128 (H1) / 192 (H2) fitted end slope turns ↑ (>= +0.05) after its last non-flat state was ↓ (<= −0.05) beat the same-day market by >= +0.19 pp (Book60) on 2004-21 — and does the TURN add over simply bouncing the same distance off a 20-day low? Claimed side + (buy).",
+ "why_now": "outcome-free FLIP.json (research_out/furie_rotation_case, 2026-11-09): 128 up-turn follows a ±20 swing low in 52 % of cases (random bar 35 %), lag 10 bars, +10.8 % off the low, 20 % flip back within 10 bars. No forward return of a flip has been looked at. Related closed nulls: FURIE_EMA_X (128×EMA200 −0.26), ALIGN4, U64, X4 — prior expectation NULL (fade-strength law).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet), protocol_v2/book2.py",
+  "features": "s64, s128: research_out/furie_quiet_v1/data/quiet.parquet (causal per-bar fit on closes t−N+1..t, parity exact vs backend/furie.describe). s192: features.py → data/s192.parquet, same method (parity 1854/1854 exact). Joined with Book21.rows_of('ticker', …).",
+  "repo_head_at_seal": "bee18ed"
+ },
+ "universe": "Book21.ok, finite M, finite s128 and s192 on t (≥ 192 bars of history in the chain), finite rise20",
+ "events": "flip_N(t) = state_N(t) = ↑ AND the last non-flat state_N before t in the same chain = ↓; state = ↑ if s >= +0.05, ↓ if s <= −0.05, else flat. H1 N = 128, H2 N = 192. Every flip counts.",
+ "measure": "M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars (Book21.market_excess)",
+ "bounce_control": "per N: eligible bars with NO flip_N on t-10..t. Cell = day × price band (<21 / 21-89 / >=89) × ATR% quintile (Book21.aq) × rise20 quintile (per-day quintile of close[t] / min(low t-19..t) − 1 among eligible bars). Per event x = M − mean M of control bars in its cell (events without a control bar dropped and counted).",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {"H1": "flip128", "H2": "flip192", "k": 2, "alpha": 0.025, "side": "+1"},
+ "first_test": "per hypothesis STOP if MINE event-mean M < +0.10 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "per hypothesis on MINE+VERIFY pooled (2004-21): verdict_v3 SUPPORTED (M >= +0.19, block bound mean block 20 d at alpha 0.025 > 0, >= 200 days, >= 100 tickers) AND MINE M > 0 AND VERIFY M > 0 AND bounce-control Δ >= +0.10 in MINE and in VERIFY → SUPPORTED. The same without the control condition → BOUNCE_NOT_CURVE. verdict_v3 SUPPORTED/WEAK otherwise → WEAK. Else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → a forward seal proposed to the user",
+ "descriptive": ["raw mean / median / % up, day-mean M, A2 matched", "64 flip, EMA20 slope flip, EMA34 slope flip (same stats + own bounce control)", "flip-back to ↓ within 10 bars: share and M of held vs failed flips (uses the future — description only)", "price bands", "years, eras (verdict_v3), SPY regime (↑/↓ EMA200 × calm/volatile)", "top-20 tickers removed", "size-matched same-cell control placebo (200 draws)", "HOLDOUT 2022-26 numbers", "overlap: share of 128 flips with a 192 flip on t-10..t"],
+ "seed": 20261124
+}
