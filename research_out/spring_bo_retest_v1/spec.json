@@ -1,0 +1,32 @@
+{
+ "name": "SPRING_BO_RETEST_V1",
+ "sealed": "2026-11-09",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-09: ENLT / AMD cases → 📦 Bases ↓→↑→🔁 stages built → 'ki, spring + gasvla + retestis dalukuli testi gaakete' → 5-line plan → 'ki, daiwye'",
+ "question": "On a long base that had a Spring (≥ 1 run below the floor that came back), does H1 the first retest of the old ceiling after an up exit, and H2 the up exit itself, beat the same-day market by >= +0.19 pp (Book60) on 2004-21 — and does the Spring add over the same event from bases WITHOUT a Spring? Side + (buy).",
+ "honesty": "Seen before: SHELF_BREAK_V1 (heavy ceiling attack / break / retest) 0/3, SPIKE_RETEST_V1 0/3, base exit direction NULL; Spring / Coil-Floor edges positive. The ↓→↑→🔁 idea came from AMD 2025 and ENLT 2024-25 charts (2022-26 = descriptive). No 20-year outcome of these exact events has been looked at.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet), protocol_v2/book2.py",
+  "features": "features.py → data/events.parquet (ticker = chain, d, kind ∈ exit / retest / back_in / spring_ret, spring 0/1, nshake, age, height): backend/ai_journal/bases.py _base_at + _excursions (1d cfg) as of every 3rd bar; live box = latest detection 1-3 bars before; box frozen at the exit. Causal (pivots confirmed by t, boxes from bars <= t).",
+  "detector_commit": "35e3bd3"
+ },
+ "universe": "Book21.ok, finite M; one event per (chain, day, kind, spring)",
+ "events": {
+  "H1": "kind = retest AND spring = 1 (first bar within 60 bars after the exit, after a high >= ceil + 1.5 ATR, with low <= ceil × 1.03 and close > ceil, before any close < ceil − ½ATR)",
+  "H2": "kind = exit AND spring = 1 (first close > ceil + ½ATR of the live box)"
+ },
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars (Book21.market_excess). Spring contrast: per arm event x = M − mean M of the SAME kind with spring = 0 in its cell (year × price band × ATR% quintile); events without a control in the cell dropped and counted.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {"H1": "spring_retest", "H2": "spring_exit", "k": 2, "alpha": 0.025, "side": "+1"},
+ "first_test": "per hypothesis STOP if MINE event-mean M < +0.10 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "per hypothesis on MINE+VERIFY pooled (2004-21): verdict_v3 SUPPORTED (M >= +0.19, block bound mean block 20 d at alpha 0.025 > 0, >= 200 days, >= 100 tickers) AND MINE M > 0 AND VERIFY M > 0 AND spring Δ >= +0.10 in MINE and in VERIFY → SUPPORTED. The same without the Δ condition → BREAKOUT_NOT_SPRING. verdict_v3 SUPPORTED/WEAK otherwise → WEAK. Else NULL.",
+ "action": "nothing changes in Brain / V4 / board / Bases tab; SUPPORTED → a forward seal proposed to the user",
+ "descriptive": ["no-spring retest and exit M (the control arms themselves)", "spring_ret bars (stamped when the detector first sees the shakeout)", "share of exits that fall back inside within 60 bars, spring vs no spring", "nshake 1 vs >= 2", "price bands, years, eras, SPY regime", "top-20 tickers removed", "HOLDOUT 2022-26 numbers"],
+ "seed": 20261124
+}
