@@ -1,0 +1,9 @@
+[   37s] frame 32689523
+[   48s] ema join 1.0
+[   50s] eligible 13448790 {'H1': 74157, 'H2': 456448, 'H3': 317418, 'H4': 73496, 'H2_day2_5': 500323}
+[   69s] H1 NULL (first-test STOP) {"MINE": -0.291, "VERIFY": -0.075, "HOLDOUT": 0.176} vs_trend {"delta": -0.306, "dropped": 54, "block_bound": -0.574, "day_bound": -0.465, "MINE": -0.269, "VERIFY": -0.335, "HOLDOUT": 0.045} bb -0.495 8/18
+[   78s] H2 SUPPORTED {"MINE": 0.263, "VERIFY": 0.48, "HOLDOUT": 0.44} vs_trend {"delta": 0.382, "dropped": 1852, "block_bound": 0.124, "day_bound": 0.277, "MINE": 0.335, "VERIFY": 0.419, "HOLDOUT": 0.398} bb 0.151 13/18
+[   85s] H3 SUPPORTED {"MINE": 0.268, "VERIFY": 0.446, "HOLDOUT": 0.398} vs_trend {"delta": 0.324, "dropped": 823, "block_bound": 0.122, "day_bound": 0.226, "MINE": 0.233, "VERIFY": 0.399, "HOLDOUT": 0.292} bb 0.143 14/18
+[   92s] H4 NULL (first-test STOP) {"MINE": 0.022, "VERIFY": 0.151, "HOLDOUT": 0.397} vs_trend {"delta": 0.225, "dropped": 68, "block_bound": 0.477, "day_bound": 0.397, "MINE": 0.036, "VERIFY": 0.377, "HOLDOUT": 0.392} bb 0.363 6/18
+[  100s] H2_day2_5 descr {"MINE": 0.355, "VERIFY": 0.436, "HOLDOUT": 0.532} vs_trend {"delta": 0.433, "dropped": 2203, "block_bound": 0.126, "day_bound": 0.317, "MINE": 0.488, "VERIFY": 0.391, "HOLDOUT": 0.541} bb 0.129 13/18
+[  104s] done {'H1': 'NULL (first-test STOP)', 'H2': 'SUPPORTED', 'H3': 'SUPPORTED', 'H4': 'NULL (first-test STOP)'}
