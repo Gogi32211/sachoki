@@ -1,0 +1,46 @@
+{
+ "name": "RITA_V4_ADD_V1",
+ "sealed": "2026-11-09",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-09: 'ki, RITA V4-ze dalukuli gegma momiwere' → 5-line plan → 'ki, daiwye'",
+ "question": "At the SAME V4 score, do bars carrying a RITA TEST / RC / CMP code earn more (Book60, market-excess) than bars without any RITA code — i.e. does RITA add information V4 does not already have (booster, claimed side +)?",
+ "honesty": "TEST/RC/CMP were chosen AFTER seeing RITA_V1 (2021-10..2026-07) under v3, and the V4 weights were set in 2026-09/10. The history read can therefore only KILL; its best label is FORWARD_CANDIDATE. Confirmation = the forward read only.",
+ "data": {
+  "rita": "data/rita_signals.parquet (backend/rita.py sha256[:16] ca8571efbda472bf, nightly rita_build.py); a code fires on (sym, date) when it is in the space-separated `rita` string",
+  "v4": "data/v4_signals.parquet v4_keys scored with v4_weights_frozen.json (= research_out/v4u_v1 snapshot, sha256[:16] 274ef0c3811c7fb4; equals the live v4_score_build on 5,287/5,287 checked bars 2026-11-09)",
+  "book": "protocol_v2/book2.py Book21 (sha256[:16] 3619e74396b62374), first 2021-07-01; R2 = Book exit raw %, M2 = R2 − same-day mean of eligible bars (market_excess)",
+  "repo_head_at_seal": "93b0b44"
+ },
+ "universe": "Book21.ok (liquid, ended-series rule v2.1, bad-print windows and Russell recon days excluded) with a V4 score that day",
+ "cell": "day × V4 decile (per-day percentile rank of v4 among the day's eligible scored bars, floor(10·pct) clipped 0..9) × price band (<$21 / $21-89 / ≥$89) × ATR% quintile (Book21.aq)",
+ "arm": "bar t whose RITA string contains the code (TEST, RC or CMP)",
+ "base": "bars in the same cell with NO RITA code of any kind on t-5..t (same ticker)",
+ "measure": "per arm event x = M2(event) − mean M2 of the base bars in its cell (events whose cell has no base bar are dropped and counted); Δ = mean x; bounds over event days",
+ "windows": {
+  "HIST": ["2021-10-04", "2026-11-06"],
+  "H_A": ["2021-10-04", "2023-12-31"],
+  "H_B": ["2024-01-02", "2026-11-06"],
+  "FWD": ["2026-11-10", "2027-08-31"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi"
+ },
+ "tests": {
+  "H1": "TEST", "H2": "RC", "H3": "CMP",
+  "k": 3, "alpha": 0.016667, "side": "+1 (booster)"
+ },
+ "first_test": "per code, STOP if (a) Δ on H_A < +0.10 pp, or (b) >= 80 % of the code's HIST events sit in V4 decile 9 (redundant with V4). A STOP is final for that code; its numbers are still reported.",
+ "bar": {
+  "history": "FORWARD_CANDIDATE = not STOPped AND Δ(HIST) >= +0.19 AND block bound (mean block 20 days, one-sided alpha 0.05/3) > 0 AND >= 200 event days AND >= 100 tickers AND Δ(H_A) > 0 AND Δ(H_B) > 0. WEAK = Δ >= +0.095 AND day-cluster bound > 0. Else NULL.",
+  "forward": "only FORWARD_CANDIDATE codes are read; k_fwd = their count, alpha = 0.05/k_fwd. CONFIRMED = Δ(FWD) >= +0.19 AND block bound > 0 AND >= 150 event days AND >= 100 tickers. Read on or after 2027-11-30 with the same test.py (--forward), same frozen weights, same Book21 code. Else NOT_CONFIRMED.",
+  "action": "nothing changes in V4 / Brain from this study; a CONFIRMED code goes to the user as a proposal (brain-proposal), the user decides"
+ },
+ "descriptive": [
+  "raw R2 mean / median / % up of arm and of base, M2 mean of arm",
+  "size-matched placebo: 500 draws of one random base bar per arm event from the same cell → placebo Δ 1st/99th percentile and share >= arm Δ",
+  "Δ by year, by price band, by V4 decile group (0-3 / 4-6 / 7-9)",
+  "top-20 tickers (by event count) removed",
+  "share of arm events in V4 decile 9 and mean V4 decile of arm vs all",
+  "overlap: share of TEST / RC / CMP events that co-fire with another of the three",
+  "same-day Edge fire share is NOT used (Edge is part of V4)"
+ ],
+ "seed": 20261124
+}
