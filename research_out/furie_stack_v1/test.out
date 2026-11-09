@@ -1,0 +1,10 @@
+[   45s] frame 32689523
+[   58s] stack join 1.0
+[   63s] eligible 13485652 {'A': 605271, 'A12': 546578, 'B': 352555, 'eA': 423753, 'eB': 702601, 'A_day2_5': 978903}
+[   87s] A NULL (first-test STOP) {"MINE": -0.024, "VERIFY": 0.143, "HOLDOUT": 0.152} vs_ctx {"delta": 0.011, "dropped_no_ctrl": 722, "block_bound": -0.091, "day_bound": -0.066, "MINE": -0.028, "VERIFY": 0.044, "HOLDOUT": 0.101} bb -0.028 10/18
+[   95s] B NULL (first-test STOP) {"MINE": -0.097, "VERIFY": -0.074, "HOLDOUT": -0.347} vs_ctx {"delta": -0.28, "dropped_no_ctrl": 1292, "block_bound": -0.462, "day_bound": -0.393, "MINE": -0.508, "VERIFY": -0.083, "HOLDOUT": -0.357} bb -0.262 7/18
+[  103s] A12 descr {"MINE": -0.02, "VERIFY": 0.147, "HOLDOUT": 0.154} vs_ctx {"delta": 0.018, "dropped_no_ctrl": 666, "block_bound": -0.089, "day_bound": -0.06, "MINE": -0.012, "VERIFY": 0.044, "HOLDOUT": 0.104} bb -0.03 10/18
+[  110s] eA descr {"MINE": 0.054, "VERIFY": 0.329, "HOLDOUT": 0.222} vs_ctx {"delta": 0.159, "dropped_no_ctrl": 799, "block_bound": -0.022, "day_bound": 0.057, "MINE": 0.005, "VERIFY": 0.281, "HOLDOUT": 0.214} bb 0.036 13/18
+[  121s] A_day2_5 descr {"MINE": -0.04, "VERIFY": 0.056, "HOLDOUT": 0.058} vs_ctx {"delta": -0.005, "dropped_no_ctrl": 1456, "block_bound": -0.127, "day_bound": -0.075, "MINE": -0.009, "VERIFY": -0.002, "HOLDOUT": 0.023} bb -0.108 10/18
+[  129s] eB descr {"MINE": 0.233, "VERIFY": -0.286, "HOLDOUT": -0.109} vs_ctx {"delta": -0.247, "dropped_no_ctrl": 7864, "block_bound": -0.595, "day_bound": -0.406, "MINE": 0.159, "VERIFY": -0.588, "HOLDOUT": -0.047} bb -0.259 9/18
+[  132s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}
