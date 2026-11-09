@@ -24,3 +24,15 @@ Transitions (A onset in prep → B onset at the turn):
 1 of 10 top transitions meets the bar: S27 → S34, +0.20 vs B-alone, +0.45 vs A-onset, 5/7 years. Its own level is still negative, though: check −0.23, 2022-26 −0.84. With 10 tries, 1 pass is about chance level. S10 → S36 is the worst (check −2.60, 0/7).
 
 → S situations describe the dramaturgy of a rise well. The transitions do not forecast it. This is consistent with the situation miner (2,993 sequences, nothing survives) and with the sequence-mining nulls.
+
+## C · The 196 saved signals (S{n}-{k}), combos.py → RESULT_COMBOS.json, combos_table.csv
+- **Phase map:** signals are more phase-specific than situations.
+  - Turn: S19-6..9 (VR-PS-R2X + weekly RSI↓) at 2.2× at rise starts, 0.07-0.16× at fall starts.
+  - Rise: the S17 family (RITA 4BR / BR breakout) at 2.2-2.5×.
+  - Late: S6-1/2 (TMA↑ + HB15) at 2.4×. The S20/21/22 shape-mother family (📍🧱🏆) sits in the rise phase at 1.5-1.8×, and at 0.75-0.95× at the turn.
+- **Returns cannot be checked out of sample.** 195 of 196 are built from atoms that exist only since 2021, which is the miner's own selection era. The one signal with 2004-20 history (S23-4) gives +0.26.
+- **2021-23 vs 2024-26:**
+  - The median market-excess Book60 falls from +5.85 to +2.72.
+  - Rank ρ between the two windows is −0.14, so the ranking does not carry over.
+  - Both windows were seen before saving, so neither is clean.
+- **Verdict:** descriptive, untestable on history. Only a forward read, frozen now and measured on data after the freeze, can say whether they work.
