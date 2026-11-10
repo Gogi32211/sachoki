@@ -7683,7 +7683,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             from analytics.fav_row import attach_bars as _fav_attach
             _fav_attach(result, ticker)
         except Exception:
-            log.debug("fav row attach skipped", exc_info=True)
+            log.warning("fav row attach skipped", exc_info=True)   # 2026-11-10: was silent while the ⭐/🎭 rows went empty after a lake rebuild
         # 🕯 W2 (2026-11-04, user screenshots: "wicky gvaqvs jer zemot mere qvemot an piriqit"): opposite dominant wicks on two bars,
         # relative rule (the WICK row's WP↑/WP↓ = Pine 3112_2C needs each wick ≥ 40 % of its bar and each body ≤ 55 %) — backend/wick2.py
         try:
