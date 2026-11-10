@@ -190,6 +190,9 @@ def _zero_alloc_reason(today: dt.date) -> str | None:
         return "0 allocated — regime switched trading off today"
     room = int(st.get("not_allocated", 0)) + sum(1 for r in t.get("rows", []) if r.get("stage") == "sizing" and "room" in str(r.get("reason", "")))
     if int(f.get("passed_gates", 0)) > 0 and room > 0:
+        thr = [r.get("reason") for r in t.get("rows", []) if "drawdown throttle" in str(r.get("reason", ""))]
+        if thr:
+            return f"0 allocated — {thr[0].split(':')[0]}: {f.get('passed_gates')} passed the gates, the throttled book is full"
         return f"0 allocated — book full: {f.get('passed_gates')} passed the gates, no free slot / portfolio room"
     return None
 

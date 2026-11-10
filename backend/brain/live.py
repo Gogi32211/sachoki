@@ -463,6 +463,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
     book = list(open_positions or [])
     pcfg = policy.portfolio_cfg(equity)                 # caps as a share of CURRENT equity, not a fixed $10k
     allocated = []
+    why_not = {}                                        # ticker -> the constraint that kept it out (day_trace, 2026-11-11)
     for d in decisions:
         if d.get("ticker") in queued:
             continue                                    # already has a live order (counted in the book above)
@@ -472,9 +473,11 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
             break                                       # book_equal: at most MAX_ORDERS live orders; slots bind at fill
         pf = portfolio.portfolio_check(cand, book, drawdown=drawdown, cfg=pcfg)
         if not pf["ok"]:
+            why_not[d.get("ticker")] = f"portfolio: {pf.get('reason')}"
             continue
         frac = float(pf["allowed_fraction"])
         if frac < 1.0 and pf.get("binding") != "drawdown":
+            why_not[d.get("ticker")] = f"no full slot — {pf.get('binding')} limit ({frac:.2f} of a slot fits)"
             continue                                    # no full slot -> skip (another may fit)
         if frac < 1.0:
             # the throttle shrinks the WHOLE book, not only each order: total open risk <= dd_mult x the risk cap
@@ -482,11 +485,14 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
             gross_budget = frac * min(pcfg.max_gross_pct, 1 - pcfg.cash_reserve_pct) * pcfg.capital
             if (sum(float(b.get("risk_dollars", 0)) for b in book) + d["risk_dollars"] * frac > budget or
                     sum(float(b.get("position_value", 0)) for b in book) + d["position_value"] * frac > gross_budget):
+                why_not[d.get("ticker")] = (f"drawdown throttle x{frac:.2f} (drawdown {drawdown:.1%}): the book is held at "
+                                            f"{frac:.0%} of equity and is full")
                 continue
             # 2026-10-24 (EXIT_COMPARE_V1 audit): the drawdown throttle {5 %: x0.75, 10 %: x0.50} is a SIZE multiplier.
             # Skipping every candidate with allowed_fraction < 1 turned it into a full trading halt at -5 %.
             sh = int(int(d.get("shares") or 0) * frac)
             if sh < 1:
+                why_not[d.get("ticker")] = f"drawdown throttle x{frac:.2f} -> size < 1 share"
                 continue
             k_ = sh / max(1, int(d.get("shares") or 1))
             d = {**d, "shares": sh, "risk_dollars": round(d["risk_dollars"] * k_, 2),
@@ -502,7 +508,8 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
             elif d.get("ticker") in queued:
                 tr_.update(stage="skipped", reason="already has a live pending order")
             else:
-                tr_.update(stage="not_allocated", reason="ranked below the free order slots / portfolio room")
+                tr_.update(stage="not_allocated",
+                           reason=why_not.get(d.get("ticker"), "ranked below the free order slots / portfolio room"))
 
     # 🤖 adversarial critic (advisory) — critique ONLY the allocated set (cheap), split off vetoes
     vetoed = []

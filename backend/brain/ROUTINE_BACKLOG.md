@@ -88,3 +88,10 @@ the user's explicit yes — put the question in the notes and skip to the next i
   06:43 (notes written)" while the 11-05 18:15 run had stalled after 18:35 (it resumed 11-06 11:11, past the FULL window).
   Fix: heartbeat._routine also needs notes_today.json written at or after 18:00 today. Replaying 11-05 19:45 now gives red
   "wrote no notes after 18:00 today"; notes at 18:38 stay green.
+- [x] 2026-11-11 — **day_trace blamed "free order slots" when the drawdown throttle blocked the day** (found by the routine).
+  Evidence: 11-10 paper loop allocated 0 of 280 that passed the gates; every row said "ranked below the free order
+  slots / portfolio room" with 8 of 10 slots used. Cause: journal.account_state drawdown 6.65 % (realized-only equity
+  9,335 vs 10,000) → throttle ×0.75 holds the whole book at 75 % of equity (gross 6,970 already ≥ budget). Fix: the
+  allocation loop records the binding constraint per ticker (portfolio / no full slot / drawdown throttle) and the
+  heartbeat's 0-allocated line names the throttle. Dry run_universe 11-09: 280 rows now read "drawdown throttle x0.75
+  (drawdown 6.7%) … book is full". Policy question (realized-only vs mark-to-market drawdown) left to the user.
