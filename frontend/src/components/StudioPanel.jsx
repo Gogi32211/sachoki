@@ -1324,8 +1324,8 @@ function SeqBand({ o, label, fwdUnits, matches, baseline, hint, accent, labelCol
 // Multi-timeframe comparisons under the 1D band (each loaded async).
 // Ordered 1W → 4H → 1H (weekly first = highest timeframe context).
 const SEQ_INTRADAY = [
-  { tf: '1w', label: '📅 1W · same sequence on weekly bars', units: ['2 bars', '4 bars', '8 bars'],
-    hint: 'fwd = N weekly bars (≈ N weeks)', accent: 'border-emerald-700/40 bg-emerald-900/15', color: 'text-emerald-300' },
+  { tf: '1w', label: '📅 1W · same sequence on weekly bars', units: ['5 bars', '10 bars', '20 bars'],
+    hint: 'fwd = N weekly bars (≈ N weeks) · 2021-06 → today', accent: 'border-emerald-700/40 bg-emerald-900/15', color: 'text-emerald-300' },
   { tf: '4h', label: '⏱ 4H · same sequence on 4-hour bars', units: ['5 bars', '10 bars', '20 bars'],
     hint: 'fwd = N bars (≈ N×4 hours)', accent: 'border-violet-700/40 bg-violet-900/15', color: 'text-violet-300' },
   { tf: '1h', label: '⏱ 1H · same sequence on hourly bars', units: ['5 bars', '10 bars', '20 bars'],
@@ -1336,6 +1336,11 @@ const SEQ_INTRADAY = [
 const SEQ_EXACT_TFS = [
   { tf: '20y', label: '📜 1D · 20 years (2003 → today)', units: ['5d', '10d', '20d'],
     hint: 'all stocks incl. delisted · universe ignored · TURN%/🎯 lines only 2021+ · 20-60 s',
+    accent: 'border-amber-700/40 bg-amber-900/15', color: 'text-amber-300' },
+  // 📜 1W · 20 years (2026-11-10, user "studioshi minda rom 20Y ze Semezlos 1W taimfreimis Semowmebac"): weekly bars 2003 → today
+  // from the stitched daily series (studio/seq1w20y.py), all stocks incl. delisted, universe ignored.
+  { tf: '1w20y', label: '📜 1W · 20 years (2003 → today)', units: ['5 bars', '10 bars', '20 bars'],
+    hint: 'weekly bars · all stocks incl. delisted · universe ignored · fwd = N weeks · TURN% / 🎯 lines not on 1W',
     accent: 'border-amber-700/40 bg-amber-900/15', color: 'text-amber-300' },
   ...SEQ_INTRADAY,
 ]
@@ -1844,19 +1849,19 @@ export function ExactSequenceTab({ tf: tfProp = '1d' } = {}) {
                   const open = tfOpen[tf]
                   if (tfLoading[tf]) return (
                     <div key={tf} className={cls('rounded border px-2 py-1 text-[10px] animate-pulse', accent, color)}>
-                      ⏳ {tf.toUpperCase()}…
+                      ⏳ {tf === '1w20y' ? '1W·20Y' : tf.toUpperCase()}…
                     </div>
                   )
                   if (open) return (
                     <button key={tf} onClick={() => setTfOpen(p => ({ ...p, [tf]: false }))}
                       className={cls('rounded border px-2 py-1 text-[10px] font-mono hover:opacity-70 transition-opacity', accent, color)}>
-                      {tf.toUpperCase()} ×
+                      {tf === '1w20y' ? '1W·20Y' : tf.toUpperCase()} ×
                     </button>
                   )
                   return (
                     <button key={tf} onClick={() => loadTf(tf)}
                       className={cls('rounded border px-2 py-1 text-[10px] font-mono hover:opacity-90 transition-opacity opacity-50', accent, color)}>
-                      + {tf.toUpperCase()}
+                      + {tf === '1w20y' ? '1W·20Y' : tf.toUpperCase()}
                     </button>
                   )
                 })}

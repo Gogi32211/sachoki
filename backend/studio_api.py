@@ -1868,6 +1868,24 @@ def exact_sequence(req: ExactSequenceRequest):
                 c20.close()
             r["tf"] = tf
             return _with_search_accounting(req, r)
+        if tf == "1w20y":
+            # same sequence on 20 years of WEEKLY bars (2003 → today, incl. delisted; studio/seq1w20y.py, 2026-11-10).
+            # Universe dropped as for 20y; fwd 5/10/20 = weekly bars.
+            from studio import seq1w20y
+            cw = seq1w20y.connect()
+            try:
+                r = query_exact_sequence(
+                    bars=req.bars, universe=None,
+                    strictness=req.strictness, pivot_lr=req.pivot_lr, conn=cw,
+                    match_rows=req.match_rows,
+                    min_price=req.min_price, max_price=req.max_price,
+                    years=req.years, months=req.months, tf="1w",
+                )
+                r["span"] = [str(x) for x in cw.execute("SELECT MIN(date), MAX(date) FROM bars").fetchone()]
+            finally:
+                cw.close()
+            r["tf"] = tf
+            return _with_search_accounting(req, r)
         if tf in ("1w", "1h", "4h", "30m", "15m"):
             # query a separate intraday DB (slow — tens of M bars; UI loads it async)
             import os as _os
