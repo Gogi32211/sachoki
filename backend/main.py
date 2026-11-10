@@ -7745,6 +7745,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _ls_attach(result, ticker)
         except Exception:
             log.debug("layer_score attach skipped", exc_info=True)
+        # 🤝 convergence (2026-11-10, user "gansxvavebuli logikebi ert azramde midian … yvela signalma unda miiRos monawileoba"): how many
+        # INDEPENDENT signal systems (rows merged when they share logic) point to a bottom / top beyond what RSI × drawdown predicts —
+        # backend/convergence.py + convergence_map.json (research_out/convergence_v1). Runs last: it reads every other row's fields.
+        try:
+            from convergence import attach_bars as _cv_attach
+            _cv_attach(result, ticker)
+        except Exception:
+            log.warning("convergence attach skipped", exc_info=True)
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result

@@ -826,6 +826,30 @@ const ROWS = [
       : 'bg-slate-800 text-slate-300',
   },
   {
+    // 🤝 თანხვედრა (2026-11-10, user "gansxvavebuli logikebi ert azramde midian, ertmanetisgan damoukideblad" → "yvela signalma unda
+    // miiRos monawileoba" → "ki, daiwye"): backend/convergence.py. Every signal row is a voter; rows that share logic beyond the shared
+    // state (RSI × 40-bar drawdown) are merged into one voter. ▽ = voters agreeing on a bottom-zone reading, △ = on a strong / extended
+    // reading; the number after is the surprise = voters − the count the state alone predicts. Chips only from the top 20 % of surprise
+    // (bright = top 5 %). Description, outcome-free — never a buy / sell signal.
+    key: 'cv',
+    label: '🤝 თანხვედრა',
+    getSigs: (b) => [b.cv_up?.tier ? `▽${b.cv_up.k} +${b.cv_up.sur}` : null, b.cv_dn?.tier ? `△${b.cv_dn.k} +${b.cv_dn.sur}` : null].filter(Boolean),
+    sigTitle: (s, b) => {
+      const c = s.startsWith('▽') ? b?.cv_up : b?.cv_dn; if (!c) return ''
+      const up = s.startsWith('▽')
+      return `🤝 ${up ? '▽ ძირის' : '△ სიძლიერის'} თანხვედრა — ${c.k} დამოუკიდებელი სისტემა ${c.of}-დან ერთსა და იმავეს ამბობს; ამ მდგომარეობაში (RSI × ვარდნა 40-ბარიანი მაქსიმუმიდან) მოსალოდნელი იყო ${c.exp}, სიურპრიზი +${c.sur}${c.tier === 2 ? ' (ზედა 5 %)' : ' (ზედა 20 %)'}.\n`
+        + `ხმები:\n${c.v.map(v => '  • ' + v + ((c.rows?.[v]?.length ?? 0) > 1 ? ` (ერთი ლოგიკა: ${c.rows[v].join(', ')})` : '')).join('\n')}\n\n`
+        + 'ყველა მწკრივი ხმაა; მწკრივები, რომლებიც საერთო მდგომარეობის მოხსნის შემდეგაც ერთად ინთება, ერთ ხმად ითვლება (ერთი ლოგიკა, სხვადასხვა სახელი). '
+        + (up ? '▽ = ნიშნები, რომლებიც გადაყიდულ / ჩამოსულ ზონაში ცხოვრობს.' : '△ = ნიშნები, რომლებიც ძლიერ / გადაჭიმულ ზონაში ცხოვრობს (გარღვევა, RS, მაღალი RSI) — არა აუცილებლად მწვერვალი.')
+        + '\nაღწერაა: დამოუკიდებელი ლოგიკების ერთ აზრამდე მისვლა, არა ყიდვის / გაყიდვის სიგნალი (გაუზომავი). რუკა: research_out/convergence_v1/MAP.md'
+    },
+    chipCls: (s, b) => {
+      const c = s.startsWith('▽') ? b?.cv_up : b?.cv_dn
+      return s.startsWith('▽') ? (c?.tier === 2 ? 'bg-sky-800 text-sky-50 font-bold' : 'bg-sky-950 text-sky-200')
+        : (c?.tier === 2 ? 'bg-amber-800 text-amber-50 font-bold' : 'bg-amber-950/70 text-amber-200/90')
+    },
+  },
+  {
     // 🏛 TR (2026-11-08, user "rame universaluri gvinda wyckofffivit" → "ki, a gaakete"): symmetric Wyckoff trading range
     // (backend/tr_range.py). Chips = the bar's events (BC/SC anchor, AR, ST(B)/UT(B), SPRING, UT, LPS, LPSY, ATTACK, CEIL/FLOOR,
     // SOS→RA/A · SOW→D/RD); otherwise the state: ↑ after rise / ↓ after fall / → flat + the third (L/M/U), ~ = climax-less base.
@@ -2023,6 +2047,29 @@ const ROWS = [
            : v < 0 ? 'bg-red-950 text-red-300 font-mono font-bold'
            : 'bg-md-surface-high text-md-on-surface-var font-mono'
     },
+  },
+  {
+    // V6-lean (2026-11-10, user "ki, V6-lean gegma momitane" → "ki, daluqe"; V6_LEAN_V1 seal 99ad5e0b2d1c0dcf, result 3b65acf):
+    // pre-weighted, nothing fitted — 🏆 sector-RS held ≥ 21 days (anat_rs_age) + 🧊CF Coil-Floor + 🕐DR chip on the EDGE row (0-3).
+    // H2 SUPPORTED: inside the day's edge pool V6 ≥ 2 beat the rest by +0.55 (2004-21, placebo p95 +0.45 — mostly the RS part);
+    // H1 WEAK over RS alone. Display only; not wired into the Brain.
+    key: 'v6',
+    label: 'V6',
+    getSigs: (b) => {
+      const rs = (b.anat_rs_age ?? 0) >= 21, e = b.edges ?? [], cf = e.includes('🧊CF'), dr = e.includes('🕐DR')
+      const n = rs + cf + dr
+      return n ? [`${n}${rs ? '🏆' : ''}${cf ? '🧊' : ''}${dr ? '🕐' : ''}`] : []
+    },
+    sigTitle: (s, b) => {
+      const age = b?.anat_rs_age ?? 0
+      return `V6-lean = ${s[0]} / 3 — 🏆 RS ≥ 21 დღე ${age >= 21 ? `✓ (${age} დღე)` : age ? `✗ (ახალი RS, ${age} დღე — ახალი RS უარესია)` : '✗'} · 🧊 Coil-Floor ${s.includes('🧊') ? '✓' : '✗'} · 🕐 DR ${s.includes('🕐') ? '✓' : '✗'}\n`
+        + 'წონები წინასწარ ფიქსირებულია (თითო +1), არაფერი არ არის მორგებული.\n'
+        + 'V6_LEAN_V1 (2004-21, ბეჭდიანი): დღის edge-pool-ში V6 ≥ 2 დანარჩენზე +0.55 pp ბაზრის ზემოთ (MINE +0.49 / VERIFY +0.61, 14/18 წ.) — SUPPORTED, '
+        + 'მაგრამ უმეტესი 🏆 RS-ის დამსახურებაა (placebo +0.28…+0.45). მარტო RS-თან შედარებით WEAK (+0.19, VERIFY −0.04).\n'
+        + 'დონეები: 0 −0.18 · 1 +0.36 · 2 +0.49 · 3 +0.32 (3 < 2 — არა მონოტონური). საუკეთესო წყვილი 🏆+🧊 +0.56; 🕐 DR RS-ზე ≈ 0-ს ამატებს.\n'
+        + 'ჩვენებაა, Brain-ში არ არის ჩართული.'
+    },
+    chipCls: (s) => s[0] === '1' ? 'bg-slate-800 text-slate-300' : 'bg-emerald-900 text-emerald-100 font-bold',
   },
   {
     // 🧩 LS — combined layer score under V5 (user, 2026-10-23: "LS superchartzec damimate V5 scores mere").
