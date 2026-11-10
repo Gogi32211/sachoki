@@ -1,0 +1,44 @@
+{
+ "name": "TURN_ACTS_V1",
+ "sealed": "2026-11-10",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-10: 'or-sam kviriani dramaturgia gvinda Semobrunebis aRsawerad … sxvadasxva ojaxebi sxvadasxva barebze da mati tanmimdevroba istorias yvebodes' → TURN_DRAMATURGY case study → 'ki, orive gaakete' → 5-line plan → 'ki, daluqe'",
+ "question": "At the end of a >= 10 % slide, does a spring that is PRECEDED by exhaustion (H1) or that happens ON big volume (H2), and a spring that gets a big-volume ANSWER within 5 bars while its low holds (H3), earn more same-day market-excess Book60 than the plain version of the same event in the same context? Side + (buy).",
+ "honesty": "Seen before: TR_SPRING_V1 0/3 (a spring alone ≈ 0 over 20 y), SPRING_BO_RETEST_V1 0/2, ▽△ bottom-ID nulls, ACC_EPISODE_V1 0/6. The ORDER idea came from the TURN_DRAMATURGY case study (58 large caps, 2023-11..2026-11, 739 bottoms, outcome-defined groups, ~9 stories tried): absorb|bigvol → spring 58 % vs 43 % held, spring on volume 74 % (n 35), answer volume 27 % vs 12 %; inflated by 2024-08 / 2025-04 crash bottoms, weak in 2026. 2022-26 has therefore been seen → HOLDOUT descriptive only. VABS absorption is not in the 20-year frame, so exhaustion here is VOLUME ONLY (the app row also accepts VABS).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet, 2003-09-10..2026-10-28), protocol_v2/book2.py",
+  "features": "features.py → data/events.parquet (ticker = chain, d, kind ∈ spring / answer / held_noans / repoke, star, vol, rv). OHLCV only, every input uses bars <= the stamp day; no outcome column is read.",
+  "definitions": {
+   "rv": "volume[t] / mean(volume[t-20..t-1]) (20 prior bars of the same chain, all > 0)",
+   "slide": "max(high[t-40..t]) / low[t] - 1 >= 0.10 (41 bars of the same chain)",
+   "exhaustion": "slide AND low[t] <= min(low[t-20..t-1]) × 1.03 AND rv >= 1.8",
+   "spring (stamp t)": "slide AND low[t] < m10 AND close[t] > m10 AND (close-low)/(high-low) >= 0.5, m10 = min(low[t-10..t-1])",
+   "star": "an exhaustion bar in t-5..t-1",
+   "vol": "rv[t] >= 1.8 on the spring bar",
+   "answer (stamp j)": "for a spring at s: the first j in s+1..s+5 with rv[j] >= 1.8, provided no bar s+1..j had low < low[s]",
+   "held_noans (stamp s+5)": "for a spring at s: no low < low[s] and no rv >= 1.8 in s+1..s+5",
+   "repoke (stamp j, descriptive)": "for a spring at s: the first j in s+1..s+5 with low[j] < low[s]"
+  },
+  "app_row": "frontend SuperchartPanel withDrama (commit ec6befa) — same definitions plus VABS absorption for exhaustion; the row is display only"
+ },
+ "universe": "Book21.ok, finite M; one event per (chain, day, kind)",
+ "arms": {
+  "H1": "spring with star = 1 (any vol)  −  plain spring (star = 0 AND vol = 0)",
+  "H2": "spring with vol = 1 (any star)  −  plain spring (star = 0 AND vol = 0)",
+  "H3": "answer  −  held_noans (both entered the next open after their stamp)"
+ },
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars (Book21.market_excess). Contrast: per arm event x = M − mean M of its control kind in the same cell (year × price band <21 / 21-89 / >=89 × ATR% quintile); events without a control in the cell are dropped and counted.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: stamp date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {"H1": "star_spring", "H2": "vol_spring", "H3": "answer", "k": 3, "alpha": 0.016667, "side": "+1"},
+ "first_test": "STOP ALL hypotheses if (a) H1 contrast Δ on MINE < +0.10, or (b) star springs are > 80 % of all springs (2004-21) — no separation to test. Final; numbers still reported.",
+ "first_test_threshold": 0.10,
+ "bar": "per hypothesis on MINE+VERIFY pooled (2004-21): contrast Δ >= +0.19 AND block bound (stationary bootstrap, mean block 20 days, one-sided alpha 0.05/3) > 0 AND Δ > 0 in MINE and in VERIFY AND arm >= 200 days AND >= 100 tickers → SUPPORTED. Δ >= +0.095 and day-cluster bound > 0 → WEAK. Else NULL. The arm's own M (verdict_v3) is reported beside it.",
+ "action": "nothing changes in Brain / V4 / board / the 🎬 row; SUPPORTED → a forward seal proposed to the user, the user decides",
+ "descriptive": ["each arm's own M and raw % (mean, median, % up) per window", "plain spring M itself", "star ∧ vol combined", "repoke vs held springs", "price bands, years, SPY regime", "top-20 tickers removed", "HOLDOUT 2022-26 numbers", "counts per kind"],
+ "seed": 20261124
+}
