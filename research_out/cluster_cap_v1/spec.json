@@ -1,0 +1,29 @@
+{
+ "name": "CLUSTER_CAP_V1",
+ "sealed": "2026-11-10",
+ "protocol": "v3 account-level (risk rule, not an edge): judged on maxDD / Sharpe / CAGR across tie-break seeds",
+ "user_decision": "user 2026-11-10: StatisticsHub clip 'klasterebis analizze ras fiqrob?' → option 1 (correlation clusters for the Brain book) → 'ki, 1 gegma momitane' → 5-line plan → 'ki, daluqe'",
+ "question": "In the 10-slot book_equal account (book exit: hard 15 % stop, ATR×12 trail clip 15-60 %, 60 bars; equal slots; next-day pullback fill as CORE_ACCOUNT_HIST_V1), does capping each correlation CLUSTER at <= 2 open positions lower the max drawdown without hurting Sharpe / CAGR?",
+ "honesty": "Low prior. PORTFOLIO_RISK_V1 (2021-26) failed 4 risk rules incl. a pairwise corr > 0.7 filter and a sector cap of 2 (sector cap −2 pp maxDD only); open positions were not more correlated than random (0.21 vs 0.25); both worst drawdowns were full books in a bear regime = market beta, which a cluster cap does not remove. New here: transitive clusters (average linkage) and 20 years (2004-21) instead of 2021-26.",
+ "data": {
+  "frame": "research_out/hist_1d_v1/hbook.py HBook(seed=20261113, 2004-01-02 .. 2021-09-30) — as CORE_ACCOUNT_HIST_V1",
+  "candidates": "phase2_hist_v1/gates_hist.parquet fires after the same vetoes as CORE_ACCOUNT_HIST_V1, live-registry setups only (the 'ALL' stream), order (core tier, −registry median, −ev_n) then a seeded random tie-break",
+  "cluster": "at each fill (day t): the open positions + the filling ticker; daily close-to-close returns over the 60 sessions ending t−1 (dates aligned, >= 40 common days, else the pair is treated as uncorrelated); average-linkage on 1 − ρ, cut at distance 0.5 (ρ >= 0.5). The fill is SKIPPED when the candidate's cluster already holds >= 2 open positions. Causal (data up to t−1)."
+ },
+ "arms": {
+  "BASE": "no cap",
+  "CAP": "cluster cap 2",
+  "PLACEBO": "random skip: each fill skipped with probability = CAP's skip share in the same window and seed (same amount of forced skipping, random timing)"
+ },
+ "seeds": "25 tie-break seeds (1..25) per window and arm; statistics = median over seeds of the per-seed difference vs BASE (same seed)",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"]},
+ "first_test": "MINE: STOP if the cap skips < 5 % of attempted fills OR median ΔmaxDD (CAP − BASE) < +3 pp",
+ "tests": {
+  "H1": "median ΔmaxDD (CAP − BASE, less negative = better) >= +5 pp in MINE and in VERIFY, AND above PLACEBO's median ΔmaxDD in both",
+  "H2": "non-inferiority: median ΔSharpe >= −0.05 AND median ΔCAGR >= −1 pp in MINE and in VERIFY",
+  "k": 2
+ },
+ "bar": "SUPPORTED = H1 and H2 both pass. Else NULL. SUPPORTED → a Brain risk-rule proposal to the user (the user decides).",
+ "descriptive": ["per window: medians and p10/p90 over seeds of maxDD, Sharpe, CAGR for each arm", "skip share", "avg open slots", "worst year per arm", "2008 and 2020 drawdowns"],
+ "seed": 20261124
+}
