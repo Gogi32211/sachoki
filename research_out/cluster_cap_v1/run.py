@@ -133,7 +133,7 @@ def simulate(CAND, lo, hi, mode, p_skip=0.0, rng=None):
                 if tk in held:
                     continue
                 pend.append((tk, int(b), 1)); held.add(tk); room -= 1
-    E = pd.DataFrame(eq_curve, columns=["d", "eq", "n_open"]); s = E.set_index("d").eq; r = s.pct_change().dropna()
+    E = pd.DataFrame(eq_curve, columns=["d", "eq", "n_open"]); s = E.set_index("d")["eq"]; r = s.pct_change().dropna()
     yr = s.groupby(s.index.str[:4]).agg(lambda x: x.iloc[-1]); yr = (yr / yr.shift(1).fillna(s.iloc[0]) - 1) * 100
     return {"cagr": float(((s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1) * 100), "max_dd": float((s / s.cummax() - 1).min() * 100),
             "sharpe": float(r.mean() / r.std() * np.sqrt(252)), "skip_share": skip / max(att, 1), "attempts": att,
