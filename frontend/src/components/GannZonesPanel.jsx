@@ -1,5 +1,9 @@
 import { useState, useEffect, useMemo } from 'react'
-import CodeCandleChart from './CodeCandleChart'
+import { lazy, Suspense } from 'react'
+// 2026-11-10 (user "aqac damimate supercharti"): the full Superchart replaces the chart; Gann zones + the lookback / TOP / BOT
+// controls go in through chartExtra.
+const SuperchartPanel = lazy(() => import('./SuperchartPanel'))
+const SC_FALLBACK = <div className="text-[11px] text-md-on-surface-var p-2">Superchart იტვირთება…</div>
 import { zoneColor } from '../utils/zoneColors'
 
 const CAP_CLS = { mega:'text-amber-200', large:'text-emerald-300', mid:'text-sky-300',
@@ -143,10 +147,10 @@ export default function GannZonesPanel() {
           <>
             <Header row={(data.rows || []).find(r => r.ticker === selected)} />
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <CodeCandleChart ticker={selected} tf="1d" initialLimit={Math.max(200, lookback + 30)}
-                height={460} zoneMarkers={mergedClassifications}
-                zoneSource="gann" showBarSelector={false}
-                sidePanelExtras={
+              <Suspense fallback={SC_FALLBACK}>
+              <SuperchartPanel key={selected} initialTicker={selected} initialTf="1d" chartExtra={{
+                zoneMarkers: mergedClassifications, zoneSource: 'gann',
+                sidePanelExtras:
                   <div>
                     <div className="text-[11px] text-md-on-surface-var mb-1">Gann lookback</div>
                     <div className="flex gap-1 flex-wrap">
@@ -171,7 +175,8 @@ export default function GannZonesPanel() {
                       </button>
                     </div>
                   </div>
-                } />
+              }} />
+              </Suspense>
             </div>
             <Legend />
             <ZoneTable zones={zones} />
