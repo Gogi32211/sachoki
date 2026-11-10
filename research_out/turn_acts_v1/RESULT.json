@@ -1,0 +1,1179 @@
+{
+ "spec": "seal cbc6ce2f96d3f850",
+ "tests": {
+  "H1": {
+   "arm": "star_spring",
+   "MINE": {
+    "n": 34214,
+    "days": 2095,
+    "tickers": 4261,
+    "M": 0.126,
+    "M_daymean": 0.07,
+    "M_median": -2.366,
+    "raw": -0.376,
+    "raw_median": -4.074,
+    "up": 44.105,
+    "A2_matched": 0.233
+   },
+   "control_MINE": {
+    "n": 115153,
+    "days": 2176,
+    "tickers": 4995,
+    "M": 0.116,
+    "M_daymean": -0.247,
+    "M_median": -2.894,
+    "raw": 0.259,
+    "raw_median": -3.552,
+    "up": 44.707,
+    "A2_matched": 0.17
+   },
+   "VERIFY": {
+    "n": 37387,
+    "days": 2145,
+    "tickers": 4737,
+    "M": -0.413,
+    "M_daymean": -0.403,
+    "M_median": -2.569,
+    "raw": 1.529,
+    "raw_median": -1.648,
+    "up": 46.837,
+    "A2_matched": -0.242
+   },
+   "control_VERIFY": {
+    "n": 126458,
+    "days": 2207,
+    "tickers": 5853,
+    "M": -0.18,
+    "M_daymean": -0.583,
+    "M_median": -2.962,
+    "raw": 1.74,
+    "raw_median": -1.641,
+    "up": 46.917,
+    "A2_matched": -0.034
+   },
+   "HOLDOUT": {
+    "n": 23594,
+    "days": 1113,
+    "tickers": 3720,
+    "M": 0.118,
+    "M_daymean": -0.304,
+    "M_median": -4.483,
+    "raw": 0.891,
+    "raw_median": -3.658,
+    "up": 44.27,
+    "A2_matched": 0.153
+   },
+   "control_HOLDOUT": {
+    "n": 92309,
+    "days": 1147,
+    "tickers": 4759,
+    "M": -0.027,
+    "M_daymean": -0.413,
+    "M_median": -5.144,
+    "raw": 0.06,
+    "raw_median": -6.927,
+    "up": 40.741,
+    "A2_matched": -0.037
+   },
+   "v3_arm_2004_21": {
+    "n": 71601,
+    "days": 4240,
+    "tickers": 6675,
+    "raw_mean": 0.618,
+    "raw_median": -2.658,
+    "up": 45.5,
+    "mkt_mean": -0.155,
+    "mkt_median": -2.463,
+    "a2_mean": -0.015,
+    "block_bound": -0.523,
+    "day_bound": -0.379,
+    "years_sign": "8/18",
+    "max_year_share": 0.547,
+    "eras": [
+     {
+      "era": "2004-07",
+      "n": 14963,
+      "days": 985,
+      "mkt": -0.271,
+      "raw": -0.048,
+      "raw_median": -1.78,
+      "up": 46.4,
+      "state": "flat"
+     },
+     {
+      "era": "2008-12",
+      "n": 19251,
+      "days": 1110,
+      "mkt": 0.435,
+      "raw": -0.632,
+      "raw_median": -8.396,
+      "up": 42.3,
+      "state": "works"
+     },
+     {
+      "era": "2013-17",
+      "n": 19186,
+      "days": 1230,
+      "mkt": -0.696,
+      "raw": 1.173,
+      "raw_median": -0.558,
+      "up": 48.8,
+      "state": "against"
+     },
+     {
+      "era": "2018-21",
+      "n": 18201,
+      "days": 915,
+      "mkt": -0.115,
+      "raw": 1.903,
+      "raw_median": -3.343,
+      "up": 44.7,
+      "state": "flat"
+     },
+     {
+      "era": "2022-26",
+      "n": 0
+     }
+    ],
+    "works_in": [
+     "2008-12"
+    ],
+    "against_in": [
+     "2013-17"
+    ],
+    "flags": [
+     "one year > 25 % of the edge",
+     "works only in some eras"
+    ],
+    "verdict": "NULL"
+   },
+   "contrast": {
+    "delta": -0.075,
+    "dropped": 0,
+    "n": 71601,
+    "days": 4240,
+    "tickers": 6675,
+    "block_bound": -0.473,
+    "day_bound": -0.303,
+    "MINE": 0.131,
+    "VERIFY": -0.263,
+    "HOLDOUT": 0.218
+   },
+   "years_contrast": {
+    "2004": {
+     "mean": 0.338,
+     "size": 2551
+    },
+    "2005": {
+     "mean": -1.387,
+     "size": 3308
+    },
+    "2006": {
+     "mean": 0.451,
+     "size": 3323
+    },
+    "2007": {
+     "mean": 0.141,
+     "size": 5781
+    },
+    "2008": {
+     "mean": 1.027,
+     "size": 7147
+    },
+    "2009": {
+     "mean": -0.66,
+     "size": 2258
+    },
+    "2010": {
+     "mean": -0.478,
+     "size": 3107
+    },
+    "2011": {
+     "mean": 0.424,
+     "size": 4690
+    },
+    "2012": {
+     "mean": -0.233,
+     "size": 2049
+    },
+    "2013": {
+     "mean": -1.496,
+     "size": 2783
+    },
+    "2014": {
+     "mean": -0.717,
+     "size": 4567
+    },
+    "2015": {
+     "mean": 0.037,
+     "size": 4506
+    },
+    "2016": {
+     "mean": -0.007,
+     "size": 4012
+    },
+    "2017": {
+     "mean": -0.171,
+     "size": 3318
+    },
+    "2018": {
+     "mean": 0.043,
+     "size": 5892
+    },
+    "2019": {
+     "mean": -0.636,
+     "size": 3192
+    },
+    "2020": {
+     "mean": -1.113,
+     "size": 5386
+    },
+    "2021": {
+     "mean": 1.559,
+     "size": 3731
+    }
+   },
+   "years_positive": "8/18",
+   "bands": {
+    "<21": {
+     "n": 23699,
+     "days": 3742,
+     "tickers": 4296,
+     "M": 0.088,
+     "M_daymean": 0.137,
+     "M_median": -3.359,
+     "raw": 0.882,
+     "raw_median": -4.705,
+     "up": 43.69,
+     "A2_matched": -0.225
+    },
+    "21-89": {
+     "n": 39823,
+     "days": 3965,
+     "tickers": 4687,
+     "M": 0.023,
+     "M_daymean": -0.143,
+     "M_median": -1.743,
+     "raw": 0.708,
+     "raw_median": -1.493,
+     "up": 47.226,
+     "A2_matched": 0.068
+    },
+    ">=89": {
+     "n": 8079,
+     "days": 2469,
+     "tickers": 1379,
+     "M": -1.747,
+     "M_daymean": -2.144,
+     "M_median": -3.643,
+     "raw": -0.596,
+     "raw_median": -4.38,
+     "up": 42.58,
+     "A2_matched": 0.196
+    }
+   },
+   "spy_regime": {
+    "SPY↑ calm": {
+     "n": 26132,
+     "days": 2042,
+     "tickers": 5543,
+     "M": -0.525,
+     "M_daymean": -0.483,
+     "M_median": -2.965,
+     "raw": -0.45,
+     "raw_median": -3.03,
+     "up": 43.743,
+     "A2_matched": -0.249
+    },
+    "SPY↑ volatile": {
+     "n": 20713,
+     "days": 1304,
+     "tickers": 5005,
+     "M": 0.001,
+     "M_daymean": 0.139,
+     "M_median": -2.643,
+     "raw": 1.763,
+     "raw_median": -0.392,
+     "up": 49.24,
+     "A2_matched": 0.095
+    },
+    "SPY↓ calm": {
+     "n": 1168,
+     "days": 40,
+     "tickers": 902,
+     "M": -0.317,
+     "M_daymean": 0.243,
+     "M_median": -0.813,
+     "raw": 6.413,
+     "raw_median": 6.37,
+     "up": 65.925,
+     "A2_matched": -0.493
+    },
+    "SPY↓ volatile": {
+     "n": 22292,
+     "days": 738,
+     "tickers": 4489,
+     "M": 0.153,
+     "M_daymean": 0.189,
+     "M_median": -1.425,
+     "raw": 0.723,
+     "raw_median": -10.332,
+     "up": 43.504,
+     "A2_matched": 0.158
+    }
+   },
+   "top20_removed_contrast": -0.093,
+   "verdict": "NULL"
+  },
+  "H2": {
+   "arm": "vol_spring",
+   "MINE": {
+    "n": 22314,
+    "days": 2087,
+    "tickers": 4109,
+    "M": 0.266,
+    "M_daymean": 0.265,
+    "M_median": -1.89,
+    "raw": -0.362,
+    "raw_median": -4.015,
+    "up": 44.102,
+    "A2_matched": 0.383
+   },
+   "control_MINE": {
+    "n": 115153,
+    "days": 2176,
+    "tickers": 4995,
+    "M": 0.116,
+    "M_daymean": -0.247,
+    "M_median": -2.894,
+    "raw": 0.259,
+    "raw_median": -3.552,
+    "up": 44.707,
+    "A2_matched": 0.17
+   },
+   "VERIFY": {
+    "n": 22060,
+    "days": 2114,
+    "tickers": 4535,
+    "M": -0.045,
+    "M_daymean": -0.004,
+    "M_median": -2.217,
+    "raw": 1.137,
+    "raw_median": -2.222,
+    "up": 45.92,
+    "A2_matched": 0.13
+   },
+   "control_VERIFY": {
+    "n": 126458,
+    "days": 2207,
+    "tickers": 5853,
+    "M": -0.18,
+    "M_daymean": -0.583,
+    "M_median": -2.962,
+    "raw": 1.74,
+    "raw_median": -1.641,
+    "up": 46.917,
+    "A2_matched": -0.034
+   },
+   "HOLDOUT": {
+    "n": 14475,
+    "days": 1093,
+    "tickers": 3540,
+    "M": -0.08,
+    "M_daymean": 0.025,
+    "M_median": -4.792,
+    "raw": 0.902,
+    "raw_median": -3.967,
+    "up": 43.813,
+    "A2_matched": -0.068
+   },
+   "control_HOLDOUT": {
+    "n": 92309,
+    "days": 1147,
+    "tickers": 4759,
+    "M": -0.027,
+    "M_daymean": -0.413,
+    "M_median": -5.144,
+    "raw": 0.06,
+    "raw_median": -6.927,
+    "up": 40.741,
+    "A2_matched": -0.037
+   },
+   "v3_arm_2004_21": {
+    "n": 44374,
+    "days": 4201,
+    "tickers": 6415,
+    "raw_mean": 0.383,
+    "raw_median": -3.045,
+    "up": 45.0,
+    "mkt_mean": 0.112,
+    "mkt_median": -2.068,
+    "a2_mean": 0.257,
+    "block_bound": -0.234,
+    "day_bound": -0.139,
+    "years_sign": "11/18",
+    "max_year_share": 0.264,
+    "eras": [
+     {
+      "era": "2004-07",
+      "n": 9530,
+      "days": 971,
+      "mkt": -0.236,
+      "raw": 0.133,
+      "raw_median": -1.378,
+      "up": 47.1,
+      "state": "flat"
+     },
+     {
+      "era": "2008-12",
+      "n": 12784,
+      "days": 1116,
+      "mkt": 0.641,
+      "raw": -0.73,
+      "raw_median": -8.548,
+      "up": 41.9,
+      "state": "works"
+     },
+     {
+      "era": "2013-17",
+      "n": 11710,
+      "days": 1202,
+      "mkt": -0.191,
+      "raw": 1.649,
+      "raw_median": -0.01,
+      "up": 50.0,
+      "state": "flat"
+     },
+     {
+      "era": "2018-21",
+      "n": 10350,
+      "days": 912,
+      "mkt": 0.121,
+      "raw": 0.558,
+      "raw_median": -5.941,
+      "up": 41.3,
+      "state": "flat"
+     },
+     {
+      "era": "2022-26",
+      "n": 0
+     }
+    ],
+    "works_in": [
+     "2008-12"
+    ],
+    "against_in": [],
+    "flags": [
+     "one year > 25 % of the edge",
+     "works only in some eras"
+    ],
+    "verdict": "NULL"
+   },
+   "contrast": {
+    "delta": 0.198,
+    "dropped": 0,
+    "n": 44374,
+    "days": 4201,
+    "tickers": 6415,
+    "block_bound": -0.134,
+    "day_bound": -0.046,
+    "MINE": 0.271,
+    "VERIFY": 0.124,
+    "HOLDOUT": -0.001
+   },
+   "years_contrast": {
+    "2004": {
+     "mean": 0.289,
+     "size": 1881
+    },
+    "2005": {
+     "mean": -0.881,
+     "size": 2129
+    },
+    "2006": {
+     "mean": -0.073,
+     "size": 2139
+    },
+    "2007": {
+     "mean": 0.222,
+     "size": 3381
+    },
+    "2008": {
+     "mean": 0.507,
+     "size": 4859
+    },
+    "2009": {
+     "mean": -0.336,
+     "size": 1527
+    },
+    "2010": {
+     "mean": 0.388,
+     "size": 1992
+    },
+    "2011": {
+     "mean": 1.416,
+     "size": 3194
+    },
+    "2012": {
+     "mean": -0.375,
+     "size": 1212
+    },
+    "2013": {
+     "mean": -0.039,
+     "size": 1816
+    },
+    "2014": {
+     "mean": -0.68,
+     "size": 2598
+    },
+    "2015": {
+     "mean": 0.555,
+     "size": 2695
+    },
+    "2016": {
+     "mean": 0.438,
+     "size": 2498
+    },
+    "2017": {
+     "mean": 0.034,
+     "size": 2103
+    },
+    "2018": {
+     "mean": 0.24,
+     "size": 3183
+    },
+    "2019": {
+     "mean": 0.33,
+     "size": 2041
+    },
+    "2020": {
+     "mean": -0.263,
+     "size": 2921
+    },
+    "2021": {
+     "mean": 0.561,
+     "size": 2205
+    }
+   },
+   "years_positive": "11/18",
+   "bands": {
+    "<21": {
+     "n": 14377,
+     "days": 3522,
+     "tickers": 3932,
+     "M": 0.479,
+     "M_daymean": 0.669,
+     "M_median": -3.04,
+     "raw": 0.868,
+     "raw_median": -5.321,
+     "up": 43.138,
+     "A2_matched": 0.158
+    },
+    "21-89": {
+     "n": 24955,
+     "days": 3867,
+     "tickers": 4480,
+     "M": 0.303,
+     "M_daymean": 0.265,
+     "M_median": -1.315,
+     "raw": 0.468,
+     "raw_median": -1.688,
+     "up": 46.92,
+     "A2_matched": 0.355
+    },
+    ">=89": {
+     "n": 5042,
+     "days": 2124,
+     "tickers": 1269,
+     "M": -1.88,
+     "M_daymean": -2.333,
+     "M_median": -3.453,
+     "raw": -1.416,
+     "raw_median": -6.042,
+     "up": 40.857,
+     "A2_matched": 0.055
+    }
+   },
+   "spy_regime": {
+    "SPY↑ calm": {
+     "n": 16705,
+     "days": 2009,
+     "tickers": 5162,
+     "M": -0.189,
+     "M_daymean": -0.162,
+     "M_median": -2.72,
+     "raw": -0.015,
+     "raw_median": -2.535,
+     "up": 44.741,
+     "A2_matched": 0.116
+    },
+    "SPY↑ volatile": {
+     "n": 12715,
+     "days": 1281,
+     "tickers": 4532,
+     "M": 0.008,
+     "M_daymean": 0.295,
+     "M_median": -2.698,
+     "raw": 1.624,
+     "raw_median": -0.65,
+     "up": 48.769,
+     "A2_matched": 0.127
+    },
+    "SPY↓ calm": {
+     "n": 607,
+     "days": 39,
+     "tickers": 543,
+     "M": -0.088,
+     "M_daymean": -0.13,
+     "M_median": 0.022,
+     "raw": 6.591,
+     "raw_median": 7.02,
+     "up": 67.051,
+     "A2_matched": -0.306
+    },
+    "SPY↓ volatile": {
+     "n": 13354,
+     "days": 754,
+     "tickers": 3958,
+     "M": 0.641,
+     "M_daymean": 0.858,
+     "M_median": -0.885,
+     "raw": -0.299,
+     "raw_median": -15.15,
+     "up": 41.269,
+     "A2_matched": 0.572
+    }
+   },
+   "top20_removed_contrast": 0.195,
+   "verdict": "NULL"
+  },
+  "H3": {
+   "arm": "answer",
+   "MINE": {
+    "n": 20587,
+    "days": 2095,
+    "tickers": 4138,
+    "M": 0.195,
+    "M_daymean": 0.024,
+    "M_median": -2.23,
+    "raw": -0.472,
+    "raw_median": -4.525,
+    "up": 43.508,
+    "A2_matched": 0.3
+   },
+   "control_MINE": {
+    "n": 59330,
+    "days": 2125,
+    "tickers": 4722,
+    "M": -0.076,
+    "M_daymean": -0.339,
+    "M_median": -2.444,
+    "raw": -0.397,
+    "raw_median": -3.595,
+    "up": 43.934,
+    "A2_matched": -0.032
+   },
+   "VERIFY": {
+    "n": 23085,
+    "days": 2133,
+    "tickers": 4776,
+    "M": -0.536,
+    "M_daymean": -0.497,
+    "M_median": -2.999,
+    "raw": 1.453,
+    "raw_median": -1.905,
+    "up": 46.532,
+    "A2_matched": -0.308
+   },
+   "control_VERIFY": {
+    "n": 65930,
+    "days": 2172,
+    "tickers": 5447,
+    "M": -0.299,
+    "M_daymean": -0.4,
+    "M_median": -2.943,
+    "raw": 1.576,
+    "raw_median": -1.201,
+    "up": 47.605,
+    "A2_matched": -0.176
+   },
+   "HOLDOUT": {
+    "n": 14726,
+    "days": 1121,
+    "tickers": 3844,
+    "M": -0.498,
+    "M_daymean": -0.954,
+    "M_median": -5.24,
+    "raw": 0.035,
+    "raw_median": -6.596,
+    "up": 41.213,
+    "A2_matched": -0.436
+   },
+   "control_HOLDOUT": {
+    "n": 43039,
+    "days": 1121,
+    "tickers": 4297,
+    "M": -0.052,
+    "M_daymean": -0.571,
+    "M_median": -4.567,
+    "raw": 0.056,
+    "raw_median": -5.488,
+    "up": 41.655,
+    "A2_matched": -0.101
+   },
+   "v3_arm_2004_21": {
+    "n": 43672,
+    "days": 4228,
+    "tickers": 6699,
+    "raw_mean": 0.546,
+    "raw_median": -2.909,
+    "up": 45.1,
+    "mkt_mean": -0.191,
+    "mkt_median": -2.589,
+    "a2_mean": -0.022,
+    "block_bound": -0.47,
+    "day_bound": -0.417,
+    "years_sign": "9/18",
+    "max_year_share": 0.225,
+    "eras": [
+     {
+      "era": "2004-07",
+      "n": 9298,
+      "days": 974,
+      "mkt": 0.052,
+      "raw": 0.088,
+      "raw_median": -1.89,
+      "up": 46.1,
+      "state": "flat"
+     },
+     {
+      "era": "2008-12",
+      "n": 11289,
+      "days": 1121,
+      "mkt": 0.313,
+      "raw": -0.933,
+      "raw_median": -8.782,
+      "up": 41.3,
+      "state": "works"
+     },
+     {
+      "era": "2013-17",
+      "n": 11732,
+      "days": 1215,
+      "mkt": -0.16,
+      "raw": 1.289,
+      "raw_median": -0.385,
+      "up": 49.1,
+      "state": "flat"
+     },
+     {
+      "era": "2018-21",
+      "n": 11353,
+      "days": 918,
+      "mkt": -0.924,
+      "raw": 1.622,
+      "raw_median": -4.412,
+      "up": 43.9,
+      "state": "against"
+     },
+     {
+      "era": "2022-26",
+      "n": 0
+     }
+    ],
+    "works_in": [
+     "2008-12"
+    ],
+    "against_in": [
+     "2018-21"
+    ],
+    "flags": [
+     "works only in some eras"
+    ],
+    "verdict": "NULL"
+   },
+   "contrast": {
+    "delta": 0.025,
+    "dropped": 0,
+    "n": 43672,
+    "days": 4228,
+    "tickers": 6699,
+    "block_bound": -0.281,
+    "day_bound": -0.206,
+    "MINE": 0.314,
+    "VERIFY": -0.233,
+    "HOLDOUT": -0.335
+   },
+   "years_contrast": {
+    "2004": {
+     "mean": 1.123,
+     "size": 1528
+    },
+    "2005": {
+     "mean": 0.162,
+     "size": 2008
+    },
+    "2006": {
+     "mean": 0.333,
+     "size": 2304
+    },
+    "2007": {
+     "mean": 0.135,
+     "size": 3458
+    },
+    "2008": {
+     "mean": 0.247,
+     "size": 4055
+    },
+    "2009": {
+     "mean": 0.444,
+     "size": 1838
+    },
+    "2010": {
+     "mean": 1.268,
+     "size": 1748
+    },
+    "2011": {
+     "mean": 0.074,
+     "size": 2437
+    },
+    "2012": {
+     "mean": -0.845,
+     "size": 1211
+    },
+    "2013": {
+     "mean": 1.049,
+     "size": 1738
+    },
+    "2014": {
+     "mean": 0.192,
+     "size": 2551
+    },
+    "2015": {
+     "mean": -0.006,
+     "size": 2778
+    },
+    "2016": {
+     "mean": 0.225,
+     "size": 2468
+    },
+    "2017": {
+     "mean": -0.297,
+     "size": 2197
+    },
+    "2018": {
+     "mean": 0.088,
+     "size": 3035
+    },
+    "2019": {
+     "mean": -0.822,
+     "size": 2091
+    },
+    "2020": {
+     "mean": -1.589,
+     "size": 3584
+    },
+    "2021": {
+     "mean": -0.164,
+     "size": 2643
+    }
+   },
+   "years_positive": "12/18",
+   "bands": {
+    "<21": {
+     "n": 14701,
+     "days": 3653,
+     "tickers": 4010,
+     "M": 0.289,
+     "M_daymean": 0.415,
+     "M_median": -3.027,
+     "raw": 1.079,
+     "raw_median": -4.35,
+     "up": 44.045,
+     "A2_matched": -0.109
+    },
+    "21-89": {
+     "n": 24092,
+     "days": 3890,
+     "tickers": 4647,
+     "M": -0.099,
+     "M_daymean": -0.208,
+     "M_median": -2.022,
+     "raw": 0.53,
+     "raw_median": -1.911,
+     "up": 46.418,
+     "A2_matched": -0.01
+    },
+    ">=89": {
+     "n": 4879,
+     "days": 2187,
+     "tickers": 1411,
+     "M": -2.097,
+     "M_daymean": -2.077,
+     "M_median": -4.125,
+     "raw": -0.982,
+     "raw_median": -5.544,
+     "up": 41.832,
+     "A2_matched": 0.186
+    }
+   },
+   "spy_regime": {
+    "SPY↑ calm": {
+     "n": 17065,
+     "days": 2026,
+     "tickers": 5375,
+     "M": -0.264,
+     "M_daymean": -0.286,
+     "M_median": -3.109,
+     "raw": -0.323,
+     "raw_median": -3.411,
+     "up": 43.182,
+     "A2_matched": 0.039
+    },
+    "SPY↑ volatile": {
+     "n": 14336,
+     "days": 1281,
+     "tickers": 4970,
+     "M": -0.282,
+     "M_daymean": -0.479,
+     "M_median": -2.93,
+     "raw": 1.879,
+     "raw_median": -0.676,
+     "up": 48.786,
+     "A2_matched": -0.177
+    },
+    "SPY↓ calm": {
+     "n": 393,
+     "days": 40,
+     "tickers": 374,
+     "M": 0.341,
+     "M_daymean": 0.47,
+     "M_median": -0.225,
+     "raw": 6.453,
+     "raw_median": 6.218,
+     "up": 67.176,
+     "A2_matched": 0.104
+    },
+    "SPY↓ volatile": {
+     "n": 11094,
+     "days": 766,
+     "tickers": 3982,
+     "M": 0.027,
+     "M_daymean": 0.314,
+     "M_median": -1.301,
+     "raw": 0.244,
+     "raw_median": -8.853,
+     "up": 43.186,
+     "A2_matched": 0.037
+    }
+   },
+   "top20_removed_contrast": 0.037,
+   "verdict": "NULL"
+  }
+ },
+ "descriptive": {
+  "plain_spring": {
+   "MINE": {
+    "n": 115153,
+    "days": 2176,
+    "tickers": 4995,
+    "M": 0.116,
+    "M_daymean": -0.247,
+    "M_median": -2.894,
+    "raw": 0.259,
+    "raw_median": -3.552,
+    "up": 44.707,
+    "A2_matched": 0.17
+   },
+   "VERIFY": {
+    "n": 126458,
+    "days": 2207,
+    "tickers": 5853,
+    "M": -0.18,
+    "M_daymean": -0.583,
+    "M_median": -2.962,
+    "raw": 1.74,
+    "raw_median": -1.641,
+    "up": 46.917,
+    "A2_matched": -0.034
+   },
+   "HOLDOUT": {
+    "n": 92309,
+    "days": 1147,
+    "tickers": 4759,
+    "M": -0.027,
+    "M_daymean": -0.413,
+    "M_median": -5.144,
+    "raw": 0.06,
+    "raw_median": -6.927,
+    "up": 40.741,
+    "A2_matched": -0.037
+   }
+  },
+  "star_and_vol": {
+   "MINE": {
+    "n": 9586,
+    "days": 1684,
+    "tickers": 3350,
+    "M": 0.225,
+    "M_daymean": 0.206,
+    "M_median": -1.371,
+    "raw": -0.611,
+    "raw_median": -4.173,
+    "up": 44.221,
+    "A2_matched": 0.343
+   },
+   "VERIFY": {
+    "n": 9099,
+    "days": 1806,
+    "tickers": 3547,
+    "M": -0.453,
+    "M_daymean": -0.42,
+    "M_median": -2.341,
+    "raw": 0.655,
+    "raw_median": -3.085,
+    "up": 44.609,
+    "A2_matched": -0.21
+   },
+   "HOLDOUT": {
+    "n": 5343,
+    "days": 917,
+    "tickers": 2576,
+    "M": 0.003,
+    "M_daymean": -0.257,
+    "M_median": -4.749,
+    "raw": 1.792,
+    "raw_median": -2.304,
+    "up": 46.191,
+    "A2_matched": 0.127
+   }
+  },
+  "repoke": {
+   "MINE": {
+    "n": 81237,
+    "days": 2184,
+    "tickers": 4675,
+    "M": 0.3,
+    "M_daymean": -0.213,
+    "M_median": -2.674,
+    "raw": 0.38,
+    "raw_median": -3.992,
+    "up": 44.536,
+    "A2_matched": 0.354
+   },
+   "VERIFY": {
+    "n": 85808,
+    "days": 2194,
+    "tickers": 5464,
+    "M": -0.051,
+    "M_daymean": -0.397,
+    "M_median": -2.953,
+    "raw": 1.739,
+    "raw_median": -2.111,
+    "up": 46.32,
+    "A2_matched": 0.085
+   },
+   "HOLDOUT": {
+    "n": 65863,
+    "days": 1141,
+    "tickers": 4438,
+    "M": 0.2,
+    "M_daymean": -0.431,
+    "M_median": -5.019,
+    "raw": 0.569,
+    "raw_median": -5.985,
+    "up": 41.816,
+    "A2_matched": 0.153
+   }
+  },
+  "held_noans": {
+   "MINE": {
+    "n": 59330,
+    "days": 2125,
+    "tickers": 4722,
+    "M": -0.076,
+    "M_daymean": -0.339,
+    "M_median": -2.444,
+    "raw": -0.397,
+    "raw_median": -3.595,
+    "up": 43.934,
+    "A2_matched": -0.032
+   },
+   "VERIFY": {
+    "n": 65930,
+    "days": 2172,
+    "tickers": 5447,
+    "M": -0.299,
+    "M_daymean": -0.4,
+    "M_median": -2.943,
+    "raw": 1.576,
+    "raw_median": -1.201,
+    "up": 47.605,
+    "A2_matched": -0.176
+   },
+   "HOLDOUT": {
+    "n": 43039,
+    "days": 1121,
+    "tickers": 4297,
+    "M": -0.052,
+    "M_daymean": -0.571,
+    "M_median": -4.567,
+    "raw": 0.056,
+    "raw_median": -5.488,
+    "up": 41.655,
+    "A2_matched": -0.101
+   }
+  },
+  "answer": {
+   "MINE": {
+    "n": 20587,
+    "days": 2095,
+    "tickers": 4138,
+    "M": 0.195,
+    "M_daymean": 0.024,
+    "M_median": -2.23,
+    "raw": -0.472,
+    "raw_median": -4.525,
+    "up": 43.508,
+    "A2_matched": 0.3
+   },
+   "VERIFY": {
+    "n": 23085,
+    "days": 2133,
+    "tickers": 4776,
+    "M": -0.536,
+    "M_daymean": -0.497,
+    "M_median": -2.999,
+    "raw": 1.453,
+    "raw_median": -1.905,
+    "up": 46.532,
+    "A2_matched": -0.308
+   },
+   "HOLDOUT": {
+    "n": 14726,
+    "days": 1121,
+    "tickers": 3844,
+    "M": -0.498,
+    "M_daymean": -0.954,
+    "M_median": -5.24,
+    "raw": 0.035,
+    "raw_median": -6.596,
+    "up": 41.213,
+    "A2_matched": -0.436
+   }
+  },
+  "counts": {
+   "spring": 475635,
+   "repoke": 239161,
+   "held_noans": 172686,
+   "answer": 59921
+  },
+  "spring_star_share_2004_21": 0.211,
+  "spring_vol_share_2004_21": 0.131
+ },
+ "first_test": {
+  "H1_MINE_delta": 0.131,
+  "star_share_2004_21": 0.211,
+  "STOP": false
+ }
+}

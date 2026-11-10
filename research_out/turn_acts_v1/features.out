@@ -1,0 +1,4 @@
+[   12s] rows 32689523 chains 21269
+[   15s] exhaustion 954429 springs 1086366
+[   16s] events {'spring': 1086366, 'repoke': 546238, 'held_noans': 355517, 'answer': 183060} star share of springs 0.223 vol share 0.157
+[   16s] done
