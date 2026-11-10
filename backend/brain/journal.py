@@ -113,14 +113,61 @@ def open_positions() -> list:
     return _load()["positions"]
 
 
+def _last_closes(tickers: list) -> dict:
+    """Latest daily close per ticker from the 1D store (read-only, the same connection live.auto_close uses)."""
+    if not tickers:
+        return {}
+    try:
+        import duckdb
+        from studio.db import tf_db_path
+        con = duckdb.connect(tf_db_path("1d"), read_only=True)
+        try:
+            ph = ",".join("?" * len(tickers))
+            rows = con.execute(f"""SELECT ticker, close FROM bars WHERE ticker IN ({ph})
+                    QUALIFY row_number() OVER (PARTITION BY ticker ORDER BY date DESC) = 1""", list(tickers)).fetchall()
+        finally:
+            con.close()
+        return {t: float(c) for t, c in rows if c is not None}
+    except Exception:
+        return {}
+
+
+def _history_peak() -> float:
+    """Highest daily mark-to-market equity this book reached in reports/brain_daily/history.json (seed for the MTM peak)."""
+    key = "equity_full" if os.path.basename(_PATH).startswith("book_full") else "equity"
+    try:
+        with open(os.path.join(_DIR, "..", "..", "reports", "brain_daily", "history.json")) as f:
+            return max([float(r.get(key) or 0) for r in json.load(f)] or [0.0])
+    except Exception:
+        return 0.0
+
+
 def account_state() -> dict:
-    """Realized equity, drawdown (from realized peak), losing-streak, open risk — fed to the brain."""
+    """Realized equity, mark-to-market drawdown, losing-streak, open risk — fed to the brain.
+
+    2026-11-11 (user "Yes, switch to MTM"): the drawdown that drives the throttle {5 %: x0.75, 10 %: x0.50, 15 %: x0.25}
+    is measured on MARK-TO-MARKET equity (realized + open positions at the latest close) from the highest MTM equity seen
+    (persisted as peak_equity_mtm). Before, it was realized-only: on 11-10 that read −6.7 % while the book was +2.3 %
+    and the throttle blocked every new order. `equity` stays realized (sizing unchanged); `drawdown_realized` is kept
+    for the audit. If a close is missing the position counts at its entry (0 unrealized)."""
     doc = _load()
     closed = doc["closed"]
     realized = sum(c["pnl"] for c in closed)
     equity = doc["starting_capital"] + realized
-    peak = max(doc.get("peak_equity", doc["starting_capital"]), equity)
-    drawdown = (peak - equity) / peak if peak > 0 else 0.0
+    peak_r = max(doc.get("peak_equity", doc["starting_capital"]), equity)
+    drawdown_realized = (peak_r - equity) / peak_r if peak_r > 0 else 0.0
+    closes = _last_closes([p["ticker"] for p in doc["positions"]])
+    unreal = sum((closes[p["ticker"]] - float(p["entry"])) * float(p["shares"])
+                 for p in doc["positions"] if p["ticker"] in closes and p.get("entry") and p.get("shares"))
+    equity_mtm = equity + unreal
+    stored = doc.get("peak_equity_mtm")
+    peak = max(float(stored) if stored else max(float(doc["starting_capital"]), _history_peak()), equity_mtm)
+    if stored is None or peak > float(stored) + 0.005:
+        try:                                            # persist only the peak, on a fresh read (no lost writes)
+            fresh = _load(); fresh["peak_equity_mtm"] = round(peak, 2); _save(fresh)
+        except Exception:
+            pass
+    drawdown = (peak - equity_mtm) / peak if peak > 0 else 0.0
     # trailing consecutive losses
     streak = 0
     for c in reversed(closed):
@@ -133,7 +180,11 @@ def account_state() -> dict:
         "starting_capital": doc["starting_capital"],
         "equity": round(equity, 2),
         "realized_pnl": round(realized, 2),
-        "drawdown": round(drawdown, 4),
+        "drawdown": round(max(0.0, drawdown), 4),
+        "drawdown_basis": "mtm",
+        "equity_mtm": round(equity_mtm, 2),
+        "peak_equity_mtm": round(peak, 2),
+        "drawdown_realized": round(drawdown_realized, 4),
         "losing_streak": streak,
         "open_positions": len(doc["positions"]),
         "open_risk": round(open_risk, 2),

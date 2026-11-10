@@ -95,3 +95,8 @@ the user's explicit yes — put the question in the notes and skip to the next i
   allocation loop records the binding constraint per ticker (portfolio / no full slot / drawdown throttle) and the
   heartbeat's 0-allocated line names the throttle. Dry run_universe 11-09: 280 rows now read "drawdown throttle x0.75
   (drawdown 6.7%) … book is full". Policy question (realized-only vs mark-to-market drawdown) left to the user.
+- [x] 2026-11-11 — **Drawdown throttle on mark-to-market equity** (user yes: "Yes, switch to MTM"). journal.account_state
+  now measures `drawdown` on realized + open positions at the latest 1D close, from a persisted `peak_equity_mtm`
+  (seeded from history.json); `equity` (sizing) unchanged, `drawdown_realized` kept for the audit. Applies to both books.
+  Check: STRICT 6.65 % → 0.0 % (MTM 10,227 = peak), FULL 1.4 %; dry auto_take 11-09: 0 → 3 allocated (DGII order).
+  Needs a backend restart before the 17:30 paper loop.
