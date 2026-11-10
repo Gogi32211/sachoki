@@ -1,0 +1,33 @@
+{
+ "name": "V6_LEAN_FWD_V1",
+ "sealed": "2026-11-10",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-10: V6_LEAN_V1 H2 SUPPORTED / H1 WEAK → proposal of a forward seal → 'ki, forward seal daluqe'",
+ "parent": "V6_LEAN_V1 seal 99ad5e0b2d1c0dcf, result 3b65acf (2004-21: H2 +0.55, MINE +0.49 / VERIFY +0.61, block +0.24, placebo p95 +0.45; H1 +0.19 WEAK)",
+ "question": "On fires AFTER today, does V6-lean (🏆 sector-RS held >= 21 days + 🧊Coil-Floor + any 🕐DR edge, +1 each, fixed) still rank inside the day's pool of edge fires: V6 >= 2 minus the rest of the same day's pool, same-day market-excess Book60, claimed side +?",
+ "honesty": "The parent read had no 2022-26 HOLDOUT (fire tables end 2021-09). The components were built / validated with 2021-26 in view, so 2022-26 is not clean either: the dry run on 2022-01..2026-08 is a PIPELINE CHECK, not evidence. Most of the parent effect was the RS-held part (placebo with RS kept: +0.28 median).",
+ "data": {
+  "lake": "analytics_lake as built on the read date (atom code may change; the read reports the build stamp)",
+  "pool": "a lake row is in the day's pool when any atom 'EDGE:*' (not 'EDGEP:*') fired on it",
+  "coil_floor": "atom 'EDGE:🧊Coil-Floor'",
+  "dr": "any atom 'EDGE:*🕐DR' (G3→G3, L43-TRIPLE, QZ-Capit, RTB-Base, Washout, Zone-Retest)",
+  "rs21": "consecutive C:rs == 1 bars on the same chain >= 21 (RS_AGE_V1 definition)",
+  "outcome": "A_book60 (lake market-excess Book60), matured only (M_book60 >= 0 and <= read day)"
+ },
+ "windows": {
+  "FWD": ["2026-11-11", "2027-11-10"],
+  "interim_read_on_or_after": "2027-05-11",
+  "final_read_on_or_after": "2028-02-08",
+  "dryrun_pipeline_check": ["2022-01-03", "2026-08-31"]
+ },
+ "tests": {
+  "H": "pool rows in the window: per day, mean A of rows with V6 >= 2 minus mean A of rows with V6 <= 1 (days with both); Δ = mean over days",
+  "k": 1, "alpha": 0.05, "side": "+1"
+ },
+ "placebo": "200 draws (seed 20261124): Coil-Floor and DR indicators permuted within each day's pool, RS21 kept; p95 of the placebo Δ.",
+ "first_test": "none before the final read; the interim read is descriptive and cannot stop or confirm anything",
+ "bar": "CONFIRMED = Δ >= +0.19 AND block bound (stationary bootstrap, mean block 20 event days, one-sided alpha 0.05) > 0 AND Δ > placebo p95 AND >= 150 paired days AND >= 100 tickers with V6 >= 2. Else NOT_CONFIRMED. Final read on or after 2028-02-08.",
+ "action": "nothing changes from this study alone; CONFIRMED → a Brain proposal (pick V6 >= 2 first inside the day's pool) goes to the user, the user decides",
+ "descriptive": ["V6 levels 0-3 (A mean, median, raw %)", "V6 >= 2 vs RS21 alone (the parent H1)", "components alone and in pairs", "by month", "top-20 tickers removed"],
+ "seed": 20261124
+}
