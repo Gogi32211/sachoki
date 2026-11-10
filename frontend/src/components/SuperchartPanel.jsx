@@ -553,6 +553,40 @@ function withTrAr(rows) {
   })
 }
 
+// 🎬 turn acts (2026-11-10, user "orme-sam kviriani dramaturgia gvinda Semobrunebis aRsawerad" → "ki, orive gaakete").
+// TURN_DRAMATURGY case study (58 large caps × 3 y, 739 bottoms after a ≥ 10 % slide: 334 held +12 % vs 405 broke −3 %; descriptive,
+// NOT sealed): bars −10..−4 look the same in both groups; what differed was the ORDER — exhaustion (absorption / ×1.8 volume) in the
+// last 5 bars → spring at the low (best on volume) → a second ×1.8-volume day within 5 bars while the low holds; failures kept
+// re-poking the low. Causal per bar (only bars ≤ t). Display only; the sealed 20-year test decides whether it pays.
+const DR_ABS = ['ABS', 'LOAD', 'SQ', 'BEST★', 'CLM', 'SC']
+function withDrama(rows) {
+  if (!Array.isArray(rows) || rows.length < 45) return rows
+  const v = rows.map(b => +b.volume), lo = rows.map(b => +b.low), hi = rows.map(b => +b.high)
+  let lastExh = -99, spr = null
+  return rows.map((b, t) => {
+    if (t < 41) return b
+    let vs = 0; for (let j = t - 20; j < t; j++) vs += v[j]
+    const rv = vs > 0 ? v[t] / (vs / 20) : 0
+    const hh = Math.max(...hi.slice(t - 40, t + 1)), m20 = Math.min(...lo.slice(t - 20, t)), m10 = Math.min(...lo.slice(t - 10, t))
+    const c = +b.close, l = lo[t], h = hi[t], slide = hh / l - 1 >= 0.10
+    const acts = [], isSpring = slide && l < m10 && c > m10 && h > l && (c - l) / (h - l) >= 0.5
+    let re = false
+    if (spr && t - spr.i <= 5) {                                       // act 4 / re-poke window after a spring
+      if (l < spr.lo) { if (isSpring) re = true; else acts.push('🎬✗'); spr = null }
+      else if (rv >= 1.8 && !spr.ans) { acts.push('🎬4'); spr.ans = true }
+    } else spr = null
+    const prevExh = lastExh                                            // ★ looks at exhaustion BEFORE this bar
+    const absorb = (b.vabs ?? []).some(x => DR_ABS.includes(x)) || rv >= 1.8
+    if (slide && l <= m20 * 1.03 && absorb) { acts.push((b.rsi ?? 50) < 35 ? '🎬2·RSI' : '🎬2'); lastExh = t }
+    if (isSpring) {
+      const star = prevExh >= t - 5, vol = rv >= 1.8
+      acts.push(`🎬3${re ? '↻' : ''}${star ? '★' : ''}${vol ? '⚡' : ''}`)
+      spr = { i: t, lo: l, ans: false }
+    }
+    return acts.length ? { ...b, _drama: acts, _dramaRv: rv } : b
+  })
+}
+
 // 🎭 S_DRAMATURGY_V1 phase map: s = situations (RESULT.json A_map), g = saved signals S{n}-{k} with ≥ 300 fires (RESULT_COMBOS.json,
 // part C; lift ≥ 1.5, pre-turn ≥ 1.3) — [code, lift in its phase]. Signals use 2021+ atoms: description only, returns untested on history.
 const PHASES = [
@@ -767,6 +801,28 @@ const ROWS = [
     },
     chipCls: (s) => s.startsWith('↘') ? 'bg-slate-800 text-slate-300' : s.startsWith('⤴') ? 'bg-sky-900 text-sky-100'
       : s.startsWith('↗') ? 'bg-emerald-950 text-emerald-200' : 'bg-amber-950/70 text-amber-200/90',
+  },
+  {
+    // 🎬 turn acts (withDrama above): 2 exhaustion · 3 spring (★ after exhaustion, ⚡ on ×1.8 volume) · 4 answer · ✗ re-poke.
+    key: 'drama',
+    label: '🎬 მოქმედება',
+    getSigs: (b) => b._drama ?? [],
+    sigTitle: (s, b) => {
+      const rv = b?._dramaRv ? ` (მოცულობა ×${b._dramaRv.toFixed(1)} 20-დღიან საშუალოსთან)` : ''
+      const head = s.startsWith('🎬2') ? `🎬2 დაღლა${rv} — ≥ 10 % 40-ბარიანი მაქსიმუმიდან, 20-ბარიან ძირთან ახლოს, შთანთქმა (VABS ABS/LOAD/SQ/BEST★/CLM/SC) ან ×1.8 მოცულობა${s.includes('RSI') ? '; RSI < 35' : ''}.`
+        : s.startsWith('🎬3') ? `🎬3 Spring${rv} — 10-ბარიანი ძირის ქვემოთ ჩასვლა და დახურვა მის ზემოთ, ბარის ზედა ნახევარში.${s.includes('★') ? ' ★ = წინა 5 ბარში იყო 🎬2 დაღლა.' : ''}${s.includes('⚡') ? ' ⚡ = თავად spring ×1.8 მოცულობაზე.' : ''}${s.includes('↻') ? ' ↻ = წინა spring-ის ძირი გაიტეხა, მაგრამ ფასი ისევ ზემოთ დაიხურა: ფსკერი უფრო ღრმად გადაინაცვლა (ცრუ ფსკერებზე ჩხვლეტა უფრო ხშირია, თუმცა COST 09-25 სწორედ ასეთი იყო).' : ''}`
+        : s.startsWith('🎬4') ? `🎬4 პასუხი${rv} — spring-იდან 5 ბარში მეორე ×1.8 მოცულობის დღე, ძირი შენარჩუნებულია.`
+        : '🎬✗ ჩხვლეტა — spring-იდან 5 ბარში ფასი ისევ spring-ის ძირს ქვემოთ ჩავიდა (ცრუ ფსკერის ნიშანი).'
+      return `${head}\n\nმობრუნების 4 მოქმედება (TURN_DRAMATURGY, 58 დიდი აქცია × 3 წ., 739 ფსკერი, 45 % ნამდვილი):\n`
+        + '  1 ვარდნა (−10…−4) — ნამდვილსა და ცრუში ერთნაირია, არაფერს ამბობს\n'
+        + '  2 დაღლა (−3…−1) — შთანთქმა 56 % vs 44 %\n'
+        + '  3 spring (0) — მარტო თითქმის არაფერს ამბობს; შთანთქმის შემდეგ 58 % ნამდვილი, ⚡ მოცულობაზე 74 % (n 35)\n'
+        + '  4 პასუხი (+1…+5) — მეორე დიდი მოცულობა 27 % vs 12 %; ✗ ძირის ხელახალი ჩხვლეტა 23 % vs 34 %\n'
+        + 'აღწერაა, არა დადასტურებული edge: 2025-04 / 2024-08 კრახის ფსკერები აბერებს, 2026-ში სუსტია (44-56 %). 20-წლიანი ბეჭდიანი ტესტი წყვეტს.'
+    },
+    chipCls: (s) => s.startsWith('🎬3') && s.includes('★') && s.includes('⚡') ? 'bg-sky-800 text-sky-50 font-bold' : s.startsWith('🎬3') ? 'bg-sky-950 text-sky-200'
+      : s.startsWith('🎬4') ? 'bg-emerald-900 text-emerald-100 font-bold' : s.startsWith('🎬✗') ? 'bg-amber-950/70 text-amber-200/90'
+      : 'bg-slate-800 text-slate-300',
   },
   {
     // 🏛 TR (2026-11-08, user "rame universaluri gvinda wyckofffivit" → "ki, a gaakete"): symmetric Wyckoff trading range
@@ -2742,7 +2798,7 @@ export default function SuperchartPanel({
     setError(null)
     g(api.barSignals(t, f, n))
       .then(data => {
-        setBars(withTrAr(data))
+        setBars(withDrama(withTrAr(data)))
         setTimeout(() => {
           if (matrixRef.current)
             matrixRef.current.scrollLeft = matrixRef.current.scrollWidth
