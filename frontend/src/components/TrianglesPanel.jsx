@@ -88,6 +88,10 @@ function TrianglesView({ tf, switcher }) {
   const [pinned, setPinned] = useState(null)   // a ticker typed into "any ticker" — shown even when the scan does not list it
   const [anyTk, setAnyTk] = useState('')
   const [histLim, setHistLim] = useState(cfg.hist[1])   // bars searched for the ticker's past patterns (2500 = the chart endpoint's cap; ≥ all the 1D DB has)
+  // chart layers on / off (2026-11-10, user "chartze es xazebi saidan gavtisho xolme rom momindes?") — remembered in this browser
+  const [showLines, setShowLines] = useState(() => { try { return localStorage.getItem('triangles_lines') !== '0' } catch (_) { return true } })
+  const [showSpikes, setShowSpikes] = useState(() => { try { return localStorage.getItem('triangles_spikes') !== '0' } catch (_) { return true } })
+  const flip = (k, set) => set(v => { try { localStorage.setItem(k, v ? '0' : '1') } catch (_) {} return !v })
   const [focus, setFocus] = useState(null)     // start of the pattern clicked in the history list
 
   useEffect(() => {
@@ -276,17 +280,23 @@ function TrianglesView({ tf, switcher }) {
                 {TYPES[cur.type]?.text} · {cur.start} → {cur.end} · {STATUS[cur.status].label}
               </span>}
             </div>
-            <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <Suspense fallback={SC_FALLBACK}>
-                <SuperchartPanel key={`${selected}|${tf}`} initialTicker={selected} initialTf={tf}
-                  chartExtra={{ dbIntraday: true, initialLimit: Math.max(histLim, 2000), overlayLines: overlay, noteMarks: spikeMarks,
-                    highlightTime: focusPat ? (focusPat.break_date || focusPat.last_touch) : null }} />
-              </Suspense>
-            </div>
             <div className="mb-1 flex items-center gap-2 text-[11px] text-md-on-surface-var">
               <label title="how far back the ticker's past patterns are searched (the larger = all bars the DB has)">ისტორია <select className={sel} value={histLim} onChange={e => { setHistLim(Number(e.target.value)); setFocus(null) }}>
                 {cfg.hist.map((v, i) => <option key={v} value={v}>{i === cfg.hist.length - 1 ? 'ყველა' : `ბოლო ${v} ბარი`}</option>)}</select></label>
+              <button onClick={() => flip('triangles_lines', setShowLines)} title="სამკუთხედების ხაზები ჩარტზე (ჩართვა / გამორთვა; ბრაუზერი დაიმახსოვრებს)"
+                className={`px-1.5 py-0.5 rounded border ${showLines ? 'border-emerald-700 text-emerald-200' : 'border-white/15 text-md-on-surface-var opacity-60'}`}>
+                △ ხაზები {showLines ? 'ჩართ.' : 'გამორთ.'}</button>
+              <button onClick={() => flip('triangles_spikes', setShowSpikes)} title="🔊 მოცულობის სპაიკ-ნიშნები ჩარტზე (ჩართვა / გამორთვა)"
+                className={`px-1.5 py-0.5 rounded border ${showSpikes ? 'border-sky-700 text-sky-200' : 'border-white/15 text-md-on-surface-var opacity-60'}`}>
+                🔊 {showSpikes ? 'ჩართ.' : 'გამორთ.'}</button>
               {focus && <button onClick={() => setFocus(null)} className="px-1.5 py-0.5 rounded border border-white/15 hover:bg-white/10">✕ მონიშვნა</button>}
+            </div>
+            <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
+              <Suspense fallback={SC_FALLBACK}>
+                <SuperchartPanel key={`${selected}|${tf}`} initialTicker={selected} initialTf={tf}
+                  chartExtra={{ dbIntraday: true, initialLimit: Math.max(histLim, 2000), overlayLines: showLines ? overlay : null, noteMarks: showSpikes ? spikeMarks : null,
+                    highlightTime: focusPat ? (focusPat.break_date || focusPat.last_touch) : null }} />
+              </Suspense>
             </div>
             {pats.length > 0 && (
               <div className="mb-3 text-[11px] font-mono text-md-on-surface-var space-y-0.5">

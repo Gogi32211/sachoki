@@ -154,6 +154,10 @@ function BasesView({ tf, switcher }) {
   const [pinned, setPinned] = useState(null)
   const [anyTk, setAnyTk] = useState('')
   const [histLim, setHistLim] = useState(cfg.hist[1])
+  // chart layers on / off (2026-11-10, user "chartze es xazebi saidan gavtisho xolme rom momindes?") — remembered in this browser
+  const [showLines, setShowLines] = useState(() => { try { return localStorage.getItem('bases_lines') !== '0' } catch (_) { return true } })
+  const [showSpikes, setShowSpikes] = useState(() => { try { return localStorage.getItem('bases_spikes') !== '0' } catch (_) { return true } })
+  const flip = (k, set) => set(v => { try { localStorage.setItem(k, v ? '0' : '1') } catch (_) {} return !v })
   const [focus, setFocus] = useState(null)
 
   useEffect(() => {
@@ -360,17 +364,23 @@ function BasesView({ tf, switcher }) {
               </span>}
               {!hist && <span className="text-[11px] text-md-on-surface-var">ვეძებ…</span>}
             </div>
-            <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <Suspense fallback={SC_FALLBACK}>
-                <SuperchartPanel key={`${selected}|${tf}`} initialTicker={selected} initialTf={tf}
-                  chartExtra={{ dbIntraday: true, initialLimit: Math.max(histLim, 2000), overlayLines: overlay, noteMarks: spikeMarks,
-                    highlightTime: focusB ? (focusB.break_date || focusB.end) : null }} />
-              </Suspense>
-            </div>
             <div className="mb-1 flex items-center gap-2 text-[11px] text-md-on-surface-var">
               <label title="how far back the ticker's past bases are searched">ისტორია <select className={sel} value={histLim} onChange={e => { setHistLim(Number(e.target.value)); setFocus(null) }}>
                 {cfg.hist.map((v, i) => <option key={v} value={v}>{i === cfg.hist.length - 1 ? 'ყველა' : `ბოლო ${v} ბარი`}</option>)}</select></label>
+              <button onClick={() => flip('bases_lines', setShowLines)} title="ბაზების ხაზები ჩარტზე (ჩართვა / გამორთვა; ბრაუზერი დაიმახსოვრებს)"
+                className={`px-1.5 py-0.5 rounded border ${showLines ? 'border-emerald-700 text-emerald-200' : 'border-white/15 text-md-on-surface-var opacity-60'}`}>
+                📦 ხაზები {showLines ? 'ჩართ.' : 'გამორთ.'}</button>
+              <button onClick={() => flip('bases_spikes', setShowSpikes)} title="🔊 მოცულობის სპაიკ-ნიშნები ჩარტზე (ჩართვა / გამორთვა)"
+                className={`px-1.5 py-0.5 rounded border ${showSpikes ? 'border-sky-700 text-sky-200' : 'border-white/15 text-md-on-surface-var opacity-60'}`}>
+                🔊 {showSpikes ? 'ჩართ.' : 'გამორთ.'}</button>
               {focus && <button onClick={() => setFocus(null)} className="px-1.5 py-0.5 rounded border border-white/15 hover:bg-white/10">✕ მონიშვნა</button>}
+            </div>
+            <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
+              <Suspense fallback={SC_FALLBACK}>
+                <SuperchartPanel key={`${selected}|${tf}`} initialTicker={selected} initialTf={tf}
+                  chartExtra={{ dbIntraday: true, initialLimit: Math.max(histLim, 2000), overlayLines: showLines ? overlay : null, noteMarks: showSpikes ? spikeMarks : null,
+                    highlightTime: focusB ? (focusB.break_date || focusB.end) : null }} />
+              </Suspense>
             </div>
             {bases.length > 0 && (
               <div className="mb-3 text-[11px] font-mono text-md-on-surface-var space-y-0.5">
