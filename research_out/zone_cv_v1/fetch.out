@@ -1,0 +1,39 @@
+50/900 363s
+100/900 698s
+150/900 1278s
+200/900 1762s
+250/900 2082s
+300/900 2550s
+350/900 2964s
+400/900 3345s
+fail JAGX HTTP Error 400: Bad Request
+fail JBI HTTP Error 400: Bad Request
+450/900 11936s
+500/900 12197s
+550/900 12467s
+600/900 12741s
+650/900 13038s
+700/900 13293s
+750/900 13552s
+800/900 13811s
+fail TLRY HTTP Error 400: Bad Request
+fail TMUS HTTP Error 400: Bad Request
+fail TNC HTTP Error 400: Bad Request
+fail TNGX HTTP Error 400: Bad Request
+fail TNK HTTP Error 400: Bad Request
+fail TNXP HTTP Error 400: Bad Request
+fail TOL HTTP Error 400: Bad Request
+fail TOWN HTTP Error 400: Bad Request
+fail TPR HTTP Error 400: Bad Request
+fail TRIN HTTP Error 400: Bad Request
+fail TRN HTTP Error 400: Bad Request
+fail TROW HTTP Error 400: Bad Request
+fail TRT HTTP Error 400: Bad Request
+fail TRU HTTP Error 400: Bad Request
+fail TS HTTP Error 400: Bad Request
+fail TSCO HTTP Error 400: Bad Request
+fail TT HTTP Error 400: Bad Request
+fail TTAN HTTP Error 400: Bad Request
+850/900 17049s
+900/900 17350s
+done 880

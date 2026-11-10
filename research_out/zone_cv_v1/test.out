@@ -1,0 +1,7 @@
+[    0s] tr_range.py sha now 4ef264ed54431ae5 (seal: 4ef264ed54431ae5)
+[   33s] exits in window 16106 tickers 880 {('DOWN', 'DOWN'): 3294, ('DOWN', 'UP'): 3586, ('FLAT', 'DOWN'): 762, ('FLAT', 'UP'): 847, ('UP', 'DOWN'): 3417, ('UP', 'UP'): 4200}
+[   35s] matched + matured exits 12734 join 0.9982 lake 2026-11-10T09:22:40
+[   35s] A NULL {'n': 694, 'days': 431, 'tickers': 443, 'delta': 0.868, 'median_x': -3.87, 'block_bound': 3.542, 'day_bound': 2.675, 'top20_removed': 1.181, 'bands': {'<21': 2.571, '21-89': 0.274, '>=89': 0.164}}
+[   35s] B NULL {'n': 109, 'days': 96, 'tickers': 98, 'delta': 3.641, 'median_x': -2.326, 'block_bound': -0.813, 'day_bound': -0.366, 'top20_removed': 5.472, 'bands': {'<21': 9.067, '21-89': 0.518, '>=89': 3.795}}
+[   35s] A arm / control {'n': 694, 'days': 431, 'tickers': 443, 'A': 1.197, 'A_median': -3.583, 'R': 1.743, 'R_median': -2.942, 'up': 45.101} {'n': 12040, 'days': 1104, 'tickers': 839, 'A': 0.414, 'A_median': -2.934, 'R': 1.323, 'R_median': -2.336, 'up': 45.598}
+[   35s] B arm / control {'n': 109, 'days': 96, 'tickers': 98, 'A': 3.411, 'A_median': -3.113, 'R': 2.871, 'R_median': -2.907, 'up': 45.872} {'n': 1975, 'days': 652, 'tickers': 688, 'A': -0.196, 'A_median': -3.499, 'R': 0.03, 'R_median': -3.265, 'up': 43.291}
