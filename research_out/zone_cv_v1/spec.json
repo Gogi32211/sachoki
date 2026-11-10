@@ -1,0 +1,34 @@
+{
+ "name": "ZONE_CV_V1",
+ "sealed": "2026-11-10",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-10: AMD screenshots — 🤝 inside an accumulation zone, two-sided bars, big one-side counts, the exit → descriptive read on 311 tickers (balance → exit = position only; two hints) → 'ki, orive gegma momitane' → 5-line plan → 'ki, daluqe'",
+ "question": "A (veto, side −): is a TWO-SIDED EXIT bar (▽ and △ 🤝 tiers on the first bar after a 🏛 TR range, carrying SOS→ / SOW→) worse than ordinary exits of the same direction from the same range type? B (booster, side +): is an UP exit from an accumulation range (range after a fall) that had >= 3 two-sided bars before the exit better than an UP exit from such a range with 0 two-sided bars? Book60 market-excess, entry next open after the exit bar.",
+ "honesty": "Both hints were found on the 311-ticker discovery panel (2023-11..2026-11; A: −3.1 / −2.1 mean, medians −10.9 / −5.7, n 46 / 90; B: +10.2 mean, median +1.7, n 24, and the opposite sign in ranges after a rise). This read is a TICKER HOLDOUT on 900 other names over 2022-01..2026-08 — the same era, so shared market regime is NOT removed. Holdout names are current listings (survivors). The 🏛 TR code is today's backend/tr_range.py (sha recorded), 🤝 is frozen.",
+ "frozen": {
+  "holdout": "holdout.json sha256[:16] aec27903c7390a2e (900 tickers, seed 20261124, none in the discovery panel)",
+  "convergence_code": "convergence_frozen.py sha256[:16] 520dd1a796f3de51",
+  "convergence_map": "convergence_map_frozen.json sha256[:16] 2d93c92105634dc0",
+  "tr_range_py_at_seal": "backend/tr_range.py sha256[:16] 4ef264ed54431ae5"
+ },
+ "data": {
+  "bars": "fetch.py: GET /api/bar_signals/<t>?tf=1d&bars=1250&universe=<u> (2021-11 → today), only the fields 🤝 and 🏛 TR need are kept (cache/, not committed); 🤝 recomputed with the frozen code + map",
+  "range": "consecutive bars with the same non-null tr_id; type = tr_dir (DOWN = after a fall = accumulation, UP, FLAT); >= 5 bars",
+  "exit": "the bar right after the range's last bar when its tr_ev contains 'SOS' (UP exit) or 'SOW' (DOWN exit)",
+  "two_sided": "cv_up tier >= 1 AND cv_dn tier >= 1 (surprise >= frozen p80 on both sides)",
+  "outcome": "lake A_book60 on the exit bar's (raw symbol, date) row = Book60 from the next open, market-excess; matured only"
+ },
+ "windows": {"HOLDOUT_TICKERS": ["2022-01-03", "2026-08-31"]},
+ "tests": {
+  "A": "arm = two-sided exit bars (all directions, all range types); control = non-two-sided exits with the same exit direction × range type × year. x = A − mean A of the control cell; Δ = mean x; side −1",
+  "B": "arm = UP exits from DOWN ranges with >= 3 two-sided bars inside the range before the exit; control = UP exits from DOWN ranges with 0 two-sided bars, same year cell; Δ = mean x; side +1",
+  "k": 2, "alpha": 0.025
+ },
+ "bar": {
+  "A": "SUPPORTED = Δ <= −0.19 AND block bound (stationary bootstrap, mean block 20 event days, one-sided alpha 0.025) < 0 AND >= 150 events AND >= 100 event days. Else NULL.",
+  "B": "if arm < 60 events → INCONCLUSIVE (underpowered). Else SUPPORTED = Δ >= +0.19 AND block bound > 0. Else NULL.",
+  "next": "SUPPORTED → a forward seal on panel + holdout (1,211 names), fires 2026-11-11..2027-11-10, final >= 2028-02-08, proposed to the user; NULL → the 🤝 tooltip says the hint did not hold"
+ },
+ "descriptive": ["raw R mean / median / % up per arm and control", "A by exit direction and range type", "B ranges after a rise / flat for contrast", "years", "price bands", "top-20 tickers removed"],
+ "seed": 20261124
+}
