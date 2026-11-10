@@ -1,5 +1,9 @@
 import { useState, useEffect, useMemo } from 'react'
-import CodeCandleChart from './CodeCandleChart'
+import { lazy, Suspense } from 'react'
+// 2026-11-10 (user "am ganyofilebebs minda rom supercharti qondet zustad"): the full Superchart replaces the tab's own chart;
+// the tab's overlays go in through chartExtra. Lazy — SuperchartPanel is the app's heaviest chunk.
+const SuperchartPanel = lazy(() => import('./SuperchartPanel'))
+const SC_FALLBACK = <div className="text-[11px] text-md-on-surface-var p-2">Superchart იტვირთება…</div>
 import SpikeRetestView, { SPIKE_TF, approx } from './SpikeRetestView'
 import { zoneColor } from '../utils/zoneColors'
 
@@ -190,8 +194,10 @@ function ZonesView({ switcher, tf = '1d' }) {
               ))}
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <CodeCandleChart key={tf} ticker={selected} tf={tf} dbIntraday initialLimit={2000}
-                height={520} zoneSource="spike" zoneQuery={qs} showBarSelector={false} />
+              <Suspense fallback={SC_FALLBACK}>
+                <SuperchartPanel key={`${selected}|${tf}`} initialTicker={selected} initialTf={tf}
+                  chartExtra={{ dbIntraday: true, zoneSource: 'spike', zoneQuery: qs }} />
+              </Suspense>
             </div>
             <div className="text-[11px] text-md-on-surface-var leading-relaxed">
               სპაიკი = მოცულობა ≥ ×{params.vol_x} {tf === '1h' || tf === '4h' ? 'სესიის იმავე ბარის ბოლო 20 სესიის საშუალოზე' : '20-ბარიან საშუალოზე'} · ≤ {cfg.gap} ბარით დაშორებული სპაიკები ერთი ეპიზოდია ·

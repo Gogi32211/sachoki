@@ -2523,6 +2523,10 @@ function RowLayoutEditor({ blocks, layout, store, onLayout, onStore, onClose }) 
 export default function SuperchartPanel({
   initialTicker = 'AAPL', initialTf = '1d', initialTrade = null,
   onTickerChange, with1H = false,
+  // chartExtra (2026-11-10, user "am ganyofilebebs minda rom supercharti qondet zustad"): a host tab (Bases, Triangles,
+  // Spike-Zones, HV-Zones, Situations) passes its own chart overlays — overlayLines / noteMarks / clouds / zone props /
+  // highlightTime / initialLimit / dbIntraday. Applied only while the Superchart still shows the host's ticker + tf.
+  chartExtra = null,
 }) {
   const [ticker, setTicker]       = useState(initialTicker)
   const [inputVal, setInputVal]   = useState(initialTicker)
@@ -3741,10 +3745,19 @@ export default function SuperchartPanel({
         <button onClick={toggleFurie} title="〰 FURIE — ბარზე დაჭერისას მისი ფორმულის მრუდები გრაფიკზე (12 · 32 · 64 · 128 · 192 ბარი, წყვეტილი = შემდეგი 14 ბარი; 192 ნარინჯისფერი ≈ EMA34). გამორთვა ბრაუზერში დაიმახსოვრება."
           className={`px-1.5 py-0.5 rounded border ${furieOn ? 'border-violet-700 text-violet-200' : 'border-slate-700 text-slate-500'}`}>〰 FURIE მრუდები {furieOn ? 'ჩართ.' : 'გამორთ.'}</button>
       </div>
-      <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
-        highlightTime={selIdx >= 0 ? bars[selIdx].date : null} onBarClick={onChartBarClick} overlayLines={chartOverlay}
-        clouds={cloud.clouds} cloudMarks={cloud.marks} cloudMin={cloud.min || 0} noteMarks={u64Marks}
-        tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} />
+      {(() => {
+        const ex = chartExtra && ticker === initialTicker && tf === initialTf ? chartExtra : null
+        const { overlayLines: exL, noteMarks: exN, clouds: exC, cloudMarks: exM, highlightTime: exH, ...exRest } = ex || {}
+        return (
+          <CodeCandleChart ticker={ticker} tf={tf} height={420} showSector initialLimit={2000}
+            highlightTime={selIdx >= 0 ? bars[selIdx].date : (exH ?? null)} onBarClick={onChartBarClick}
+            overlayLines={exL?.length ? [...(chartOverlay || []), ...exL] : chartOverlay}
+            clouds={exC?.length ? [...(cloud.clouds || []), ...exC] : cloud.clouds}
+            cloudMarks={exM?.length ? [...(cloud.marks || []), ...exM] : cloud.marks} cloudMin={cloud.min || 0}
+            noteMarks={exN?.length ? [...(u64Marks || []), ...exN] : u64Marks}
+            tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} {...exRest} />
+        )
+      })()}
 
       {/* Matrix */}
       {bars.length > 0 && (

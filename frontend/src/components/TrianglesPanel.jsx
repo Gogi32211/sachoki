@@ -1,5 +1,9 @@
 import { useState, useEffect, useMemo } from 'react'
-import CodeCandleChart from './CodeCandleChart'
+import { lazy, Suspense } from 'react'
+// 2026-11-10 (user "am ganyofilebebs minda rom supercharti qondet zustad"): the full Superchart replaces the tab's own chart;
+// the tab's overlays go in through chartExtra. Lazy — SuperchartPanel is the app's heaviest chunk.
+const SuperchartPanel = lazy(() => import('./SuperchartPanel'))
+const SC_FALLBACK = <div className="text-[11px] text-md-on-surface-var p-2">Superchart იტვირთება…</div>
 
 // △ Triangles — two converging pivot trendlines (user, 2026-11-04: Gold 1D 2025, OKLO 1D 2025). Watchlist / reading
 // layer: breakouts over pivot trendlines were measured NULL (trendlines.py validation, Zanger flag/pennant); the
@@ -273,9 +277,11 @@ function TrianglesView({ tf, switcher }) {
               </span>}
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <CodeCandleChart ticker={selected} tf={tf} dbIntraday initialLimit={histLim}
-                height={520} showBarSelector={false} overlayLines={overlay} noteMarks={spikeMarks}
-                highlightTime={focusPat ? (focusPat.break_date || focusPat.last_touch) : null} />
+              <Suspense fallback={SC_FALLBACK}>
+                <SuperchartPanel key={`${selected}|${tf}`} initialTicker={selected} initialTf={tf}
+                  chartExtra={{ dbIntraday: true, initialLimit: Math.max(histLim, 2000), overlayLines: overlay, noteMarks: spikeMarks,
+                    highlightTime: focusPat ? (focusPat.break_date || focusPat.last_touch) : null }} />
+              </Suspense>
             </div>
             <div className="mb-1 flex items-center gap-2 text-[11px] text-md-on-surface-var">
               <label title="how far back the ticker's past patterns are searched (the larger = all bars the DB has)">ისტორია <select className={sel} value={histLim} onChange={e => { setHistLim(Number(e.target.value)); setFocus(null) }}>

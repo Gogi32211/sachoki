@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api } from '../api'
-import CodeCandleChart from './CodeCandleChart'
+import { lazy, Suspense } from 'react'
+// 2026-11-10 (user "am ganyofilebebs minda rom supercharti qondet zustad"): the full Superchart replaces the tab's own chart;
+// the tab's overlays go in through chartExtra. Lazy — SuperchartPanel is the app's heaviest chunk.
+const SuperchartPanel = lazy(() => import('./SuperchartPanel'))
+const SC_FALLBACK = <div className="text-[11px] text-md-on-surface-var p-2">Superchart იტვირთება…</div>
 import { COLORS, wordsOf, termsOf, nameOf, useSituationZones, buildClouds } from './SituationCloudBar'
 
 // ☁️ Situations scan (user 2026-11-07: "like Spike-Zones, but for our saved analytics situations — pick them, the tickers that
@@ -129,8 +133,9 @@ export default function SituationScanPanel() {
             <button onClick={() => openSuper(ticker)} className="ml-auto text-md-primary hover:underline text-xs">Superchart →</button>
           </div>
           <div className="rounded-xl overflow-hidden border border-md-outline-var">
-            <CodeCandleChart key={ticker} ticker={ticker} tf="1d" initialLimit={2000} height={560} showBarSelector={false}
-              clouds={clouds} cloudMarks={marks} />
+            <Suspense fallback={SC_FALLBACK}>
+              <SuperchartPanel key={ticker} initialTicker={ticker} initialTf="1d" chartExtra={{ clouds, cloudMarks: marks }} />
+            </Suspense>
           </div>
         </> : <div className="text-md-on-surface-var italic p-4">{picked.length ? (loading ? 'ითვლება…' : 'აირჩიე ტიკერი მარცხნივ.') : 'აირჩიე სიტუაციები მარცხნივ.'}</div>}
       </div>

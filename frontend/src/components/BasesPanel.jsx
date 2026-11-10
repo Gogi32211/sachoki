@@ -1,5 +1,9 @@
 import { useState, useEffect, useMemo } from 'react'
-import CodeCandleChart from './CodeCandleChart'
+import { lazy, Suspense } from 'react'
+// 2026-11-10 (user "am ganyofilebebs minda rom supercharti qondet zustad"): the full Superchart replaces the tab's own chart;
+// the tab's overlays go in through chartExtra. Lazy — SuperchartPanel is the app's heaviest chunk.
+const SuperchartPanel = lazy(() => import('./SuperchartPanel'))
+const SC_FALLBACK = <div className="text-[11px] text-md-on-surface-var p-2">Superchart იტვირთება…</div>
 
 // 📦 Bases — long accumulation ranges (user, 2026-11-09, AMD 1D: "first a wider range, then it narrowed — or narrow all along
 // with a jump out in the middle that came back"). Watchlist / reading layer: chasing the break of a box was NULL on 20 years
@@ -357,9 +361,11 @@ function BasesView({ tf, switcher }) {
               {!hist && <span className="text-[11px] text-md-on-surface-var">ვეძებ…</span>}
             </div>
             <div className="rounded-lg overflow-hidden border border-white/10 mb-3">
-              <CodeCandleChart ticker={selected} tf={tf} dbIntraday initialLimit={histLim}
-                height={520} showBarSelector={false} overlayLines={overlay} noteMarks={spikeMarks}
-                highlightTime={focusB ? (focusB.break_date || focusB.end) : null} />
+              <Suspense fallback={SC_FALLBACK}>
+                <SuperchartPanel key={`${selected}|${tf}`} initialTicker={selected} initialTf={tf}
+                  chartExtra={{ dbIntraday: true, initialLimit: Math.max(histLim, 2000), overlayLines: overlay, noteMarks: spikeMarks,
+                    highlightTime: focusB ? (focusB.break_date || focusB.end) : null }} />
+              </Suspense>
             </div>
             <div className="mb-1 flex items-center gap-2 text-[11px] text-md-on-surface-var">
               <label title="how far back the ticker's past bases are searched">ისტორია <select className={sel} value={histLim} onChange={e => { setHistLim(Number(e.target.value)); setFocus(null) }}>
