@@ -1,0 +1,12 @@
+[    2s] lake 2026-11-10T09:22:40 rows 32731393 ok 14353508 RS21 share of ok 0.311
+[    8s] fires 6240060 joined 0.9151 dup (name, day) keys 30
+[   15s] universe rows 10615704 days 4328 V6 dist [7090861, 3328889, 180272, 15682] pool rows 2313189
+[   19s] H1 {"n": 195954, "days": 4227, "tickers": 4698, "delta": 0.189, "MINE": 0.382, "VERIFY": -0.041, "block_bound": -0.058, "day_bound": 0.077, "years_positive": "10/18", "top20_removed": 0.168}
+[   19s] H2 {"paired_days": 4227, "delta": 0.55, "MINE": 0.488, "VERIFY": 0.614, "block_bound": 0.241, "day_bound": 0.387, "years_positive": "14/18", "top_tickers": 4698}
+[   19s] first test {'H1_MINE_delta': 0.382, 'V6ge2_days': 4227, 'STOP': False}
+[  834s] placebo 50 H1 p95 -0.05 H2 p95 0.461
+[ 1620s] placebo 100 H1 p95 -0.058 H2 p95 0.447
+[ 2409s] placebo 150 H1 p95 -0.048 H2 p95 0.445
+[ 3301s] placebo 200 H1 p95 -0.045 H2 p95 0.446
+[ 3303s] levels {"0": [-0.182, 7090861], "1": [0.359, 3328889], "2": [0.494, 180272], "3": [0.322, 15682]}
+[ 3303s] done {'H1': (0.189, -0.058, -0.045, 'WEAK'), 'H2': (0.55, 0.241, 0.446, 'SUPPORTED')}
