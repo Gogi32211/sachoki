@@ -1,0 +1,34 @@
+{
+ "name": "V6_LEAN_V1",
+ "sealed": "2026-11-10",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-10: 'axali codnis gatvaliswinebit am scores update xom ar gavaketot?' (V4-U) → advice: no weight optimisation, a lean pre-weighted score of validated parts instead → 'ki, V6-lean gegma momitane' → 5-line plan → 'ki, daluqe'",
+ "question": "V6-lean = 🏆RS intact >= 21 days (+1) + 🧊Coil-Floor fire on the bar (+1) + any 🕐DR-family fire on the bar (+1), weights fixed in advance (0-3, no fitting). H1: do bars with V6 >= 2 earn more same-day market-excess Book60 than bars carrying RS alone (V6 = 1 from RS only)? H2: inside the day's pool of edge fires, does V6 rank — top group (V6 >= 2) minus the rest of the same day's pool? Side + (buy).",
+ "honesty": "Each part was validated alone on 2004-21 (RS_AGE_V1 2/3 SUPPORTED, edge_hist_v1/v2 Coil-Floor +0.56, DR family +0.4..+0.7), so the parts are not new evidence; only their SUM is tested. Prior: RANK_POOL_V1 found no feature ranks inside the daily pool (|IC| <= 0.012), SCORE_AUDIT_V1 0 rankers, V4/V4-U IC ≈ 0 in 2021-23. Excluded on purpose: E1 (exists 2013+ only), ev <= 1 veto (opposite sign on 20 y), LS <= 10 veto (forward read pending 2027-04-01). Fires end 2021-09-30, so 2022-26 cannot be scored (HOLDOUT not available).",
+ "data": {
+  "lake": "analytics_lake atoms build 2026-11-10T09:22:40 (asserted): A_book60 (market-excess Book60), elig, M_book60, tid, day, dense C:rs (1 intact / 0 broken / -1 n/a), C:band; bars.parquet atr_14, close, sym (row-aligned)",
+  "rs_age": "consecutive rs == 1 bars on the same chain (RS_AGE_V1 definition); RS21 = age >= 21",
+  "fires": "research_out/edge_hist_v1/fires.parquet sha256[:16] 0c7f00d490a91e9c + edge_hist_v2/fires.parquet ab3fa3cc334b2c9c (setup, ticker = raw symbol, d), 2004-01-02..2021-09-30, joined to lake rows on (sym, date)",
+  "coil_floor": "setup == '🧊Coil-Floor'",
+  "dr_family": "setup name contains '🕐DR' (Zone-Retest🕐DR, QZ-Capit🕐DR, RTB-Base🕐DR, Washout🕐DR, G3→G3🕐DR, L43-TRIPLE🕐DR)",
+  "pool": "a lake row is in the day's pool when ANY setup in the two fire tables fired on it"
+ },
+ "universe": "lake rows with elig AND finite A_book60 AND matured (M_book60 >= 0)",
+ "tests": {
+  "H1": "arm = V6 >= 2; base = RS21 AND no Coil-Floor AND no DR fire (V6 = 1 from RS). x = A − mean A of base rows in the same cell (year × C:band × ATR% quintile of the day); Δ = mean x",
+  "H2": "pool rows only: per day, mean A of pool rows with V6 >= 2 minus mean A of pool rows with V6 <= 1 (days with both); Δ = mean over days",
+  "k": 2, "alpha": 0.025, "side": "+1"
+ },
+ "placebo": "200 draws (seed 20261124): the Coil-Floor and DR indicators are permuted across eligible rows WITHIN each day (H2: within each day's pool), RS21 kept; the same Δ is recomputed. p95 of the placebo Δ is the yardstick.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-09-30"],
+  "purge": "row day index <= window end index − 61"
+ },
+ "first_test": "STOP BOTH if (a) H1 Δ on MINE < +0.10, or (b) V6 >= 2 rows fall on fewer than 200 days in 2004-21. Final; numbers still reported.",
+ "first_test_threshold": 0.10,
+ "bar": "per hypothesis on MINE+VERIFY pooled: Δ >= +0.19 AND block bound (stationary bootstrap, mean block 20 days, one-sided alpha 0.025) > 0 AND Δ > 0 in MINE and in VERIFY AND Δ > placebo p95 AND >= 200 days AND >= 100 tickers in the arm → SUPPORTED. Δ >= +0.095 with day-cluster bound > 0 → WEAK. Else NULL.",
+ "action": "SUPPORTED → a V6 Superchart row is built and a forward seal proposed; NULL → no V6 row, the V4 / V4-U tooltips say 'does not rank'. Nothing changes in the Brain either way without the user's ✅.",
+ "descriptive": ["A mean / median / raw % per V6 level 0-3 and per window", "RS21 alone vs base without RS", "each component alone", "price bands", "years", "top-20 tickers removed", "placebo distribution (p50, p95)"],
+ "seed": 20261124
+}
