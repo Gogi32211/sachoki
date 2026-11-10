@@ -1,0 +1,3 @@
+[    1s] mode dryrun window 2022-02-16 2026-08-31 lake 2026-11-10T09:22:40 edge atoms 54 has CF/DR True True rows ok 3100547 pool rows 613767
+[   61s] done → /Users/sachoki/Desktop/sachoki-desktop/research_out/v6_lean_fwd_v1/DRYRUN.json {'delta': 1.059, 'block_bound': 0.391, 'paired_days': 1109, 'top_tickers': 2456, 'placebo': {'p50': 0.872, 'p95': 1.224, 'share_ge_real': 0.155}, 'verdict': 'DESCRIPTIVE (dryrun)'}
+[   61s] levels pool {'0': (0.041, 430199), '1': (1.126, 132869), '2': (1.559, 46929), '3': (1.777, 3770)}
