@@ -1,0 +1,1249 @@
+{
+"n": 311,
+"panel": [
+{
+"ticker": "AAOI",
+"universe": "russell2k"
+},
+{
+"ticker": "AAPL",
+"universe": "sp500"
+},
+{
+"ticker": "ABBV",
+"universe": "sp500"
+},
+{
+"ticker": "ABSI",
+"universe": "nasdaq"
+},
+{
+"ticker": "ADAM",
+"universe": "nasdaq"
+},
+{
+"ticker": "ADBE",
+"universe": "sp500"
+},
+{
+"ticker": "ADTN",
+"universe": "russell2k"
+},
+{
+"ticker": "ADVB",
+"universe": "nasdaq"
+},
+{
+"ticker": "AEE",
+"universe": "sp500"
+},
+{
+"ticker": "AES",
+"universe": "russell2k"
+},
+{
+"ticker": "AFL",
+"universe": "sp500"
+},
+{
+"ticker": "AFRM",
+"universe": "sp500"
+},
+{
+"ticker": "AGEN",
+"universe": "nasdaq"
+},
+{
+"ticker": "AGYS",
+"universe": "russell2k"
+},
+{
+"ticker": "AIP",
+"universe": "russell2k"
+},
+{
+"ticker": "ALL",
+"universe": "sp500"
+},
+{
+"ticker": "ALLE",
+"universe": "sp500"
+},
+{
+"ticker": "ALNT",
+"universe": "russell2k"
+},
+{
+"ticker": "ALV",
+"universe": "russell2k"
+},
+{
+"ticker": "AMAL",
+"universe": "nasdaq"
+},
+{
+"ticker": "AMAT",
+"universe": "sp500"
+},
+{
+"ticker": "AMCI",
+"universe": "nasdaq"
+},
+{
+"ticker": "AMD",
+"universe": "sp500"
+},
+{
+"ticker": "AMKR",
+"universe": "nasdaq"
+},
+{
+"ticker": "AMRX",
+"universe": "russell2k"
+},
+{
+"ticker": "AMZN",
+"universe": "sp500"
+},
+{
+"ticker": "AON",
+"universe": "sp500"
+},
+{
+"ticker": "AOSL",
+"universe": "nasdaq"
+},
+{
+"ticker": "APD",
+"universe": "sp500"
+},
+{
+"ticker": "APH",
+"universe": "sp500"
+},
+{
+"ticker": "APTV",
+"universe": "sp500"
+},
+{
+"ticker": "ARE",
+"universe": "sp500"
+},
+{
+"ticker": "ASPN",
+"universe": "russell2k"
+},
+{
+"ticker": "ASST",
+"universe": "nasdaq"
+},
+{
+"ticker": "ASTH",
+"universe": "russell2k"
+},
+{
+"ticker": "ASTS",
+"universe": "russell2k"
+},
+{
+"ticker": "ASYS",
+"universe": "nasdaq"
+},
+{
+"ticker": "ATO",
+"universe": "sp500"
+},
+{
+"ticker": "AUGO",
+"universe": "nasdaq"
+},
+{
+"ticker": "AVGO",
+"universe": "sp500"
+},
+{
+"ticker": "AZTA",
+"universe": "nasdaq"
+},
+{
+"ticker": "AZZ",
+"universe": "russell2k"
+},
+{
+"ticker": "BA",
+"universe": "sp500"
+},
+{
+"ticker": "BAC",
+"universe": "sp500"
+},
+{
+"ticker": "BANR",
+"universe": "nasdaq"
+},
+{
+"ticker": "BBSI",
+"universe": "nasdaq"
+},
+{
+"ticker": "BCO",
+"universe": "russell2k"
+},
+{
+"ticker": "BENF",
+"universe": "nasdaq"
+},
+{
+"ticker": "BFST",
+"universe": "nasdaq"
+},
+{
+"ticker": "BKD",
+"universe": "russell2k"
+},
+{
+"ticker": "BL",
+"universe": "nasdaq"
+},
+{
+"ticker": "BLK",
+"universe": "sp500"
+},
+{
+"ticker": "BR",
+"universe": "sp500"
+},
+{
+"ticker": "BSY",
+"universe": "nasdaq"
+},
+{
+"ticker": "BWXT",
+"universe": "russell2k"
+},
+{
+"ticker": "BX",
+"universe": "russell2k"
+},
+{
+"ticker": "C",
+"universe": "sp500"
+},
+{
+"ticker": "CAMT",
+"universe": "nasdaq"
+},
+{
+"ticker": "CAPR",
+"universe": "nasdaq"
+},
+{
+"ticker": "CARR",
+"universe": "russell2k"
+},
+{
+"ticker": "CAT",
+"universe": "sp500"
+},
+{
+"ticker": "CBZ",
+"universe": "russell2k"
+},
+{
+"ticker": "CCI",
+"universe": "sp500"
+},
+{
+"ticker": "CDE",
+"universe": "russell2k"
+},
+{
+"ticker": "CE",
+"universe": "sp500"
+},
+{
+"ticker": "CELH",
+"universe": "russell2k"
+},
+{
+"ticker": "CF",
+"universe": "sp500"
+},
+{
+"ticker": "CGNX",
+"universe": "russell2k"
+},
+{
+"ticker": "CHRW",
+"universe": "nasdaq"
+},
+{
+"ticker": "CI",
+"universe": "sp500"
+},
+{
+"ticker": "CLPT",
+"universe": "russell2k"
+},
+{
+"ticker": "CME",
+"universe": "sp500"
+},
+{
+"ticker": "CNP",
+"universe": "sp500"
+},
+{
+"ticker": "CNXC",
+"universe": "nasdaq"
+},
+{
+"ticker": "COF",
+"universe": "sp500"
+},
+{
+"ticker": "COP",
+"universe": "sp500"
+},
+{
+"ticker": "COST",
+"universe": "sp500"
+},
+{
+"ticker": "CPAY",
+"universe": "sp500"
+},
+{
+"ticker": "CPB",
+"universe": "sp500"
+},
+{
+"ticker": "CPRT",
+"universe": "nasdaq"
+},
+{
+"ticker": "CRM",
+"universe": "sp500"
+},
+{
+"ticker": "CRSR",
+"universe": "russell2k"
+},
+{
+"ticker": "CRUS",
+"universe": "russell2k"
+},
+{
+"ticker": "CRWV",
+"universe": "russell2k"
+},
+{
+"ticker": "CVCO",
+"universe": "nasdaq"
+},
+{
+"ticker": "CVNA",
+"universe": "sp500"
+},
+{
+"ticker": "CVX",
+"universe": "sp500"
+},
+{
+"ticker": "DAL",
+"universe": "sp500"
+},
+{
+"ticker": "DE",
+"universe": "sp500"
+},
+{
+"ticker": "DHI",
+"universe": "sp500"
+},
+{
+"ticker": "DIS",
+"universe": "sp500"
+},
+{
+"ticker": "DLTR",
+"universe": "sp500"
+},
+{
+"ticker": "DOW",
+"universe": "sp500"
+},
+{
+"ticker": "DRS",
+"universe": "russell2k"
+},
+{
+"ticker": "DTE",
+"universe": "sp500"
+},
+{
+"ticker": "DUK",
+"universe": "russell2k"
+},
+{
+"ticker": "DXC",
+"universe": "russell2k"
+},
+{
+"ticker": "EFX",
+"universe": "sp500"
+},
+{
+"ticker": "EG",
+"universe": "sp500"
+},
+{
+"ticker": "EGBN",
+"universe": "nasdaq"
+},
+{
+"ticker": "EMBC",
+"universe": "nasdaq"
+},
+{
+"ticker": "EME",
+"universe": "sp500"
+},
+{
+"ticker": "ENPH",
+"universe": "nasdaq"
+},
+{
+"ticker": "ENVX",
+"universe": "nasdaq"
+},
+{
+"ticker": "ESQ",
+"universe": "nasdaq"
+},
+{
+"ticker": "ETN",
+"universe": "sp500"
+},
+{
+"ticker": "ETON",
+"universe": "nasdaq"
+},
+{
+"ticker": "EVH",
+"universe": "russell2k"
+},
+{
+"ticker": "EWBC",
+"universe": "russell2k"
+},
+{
+"ticker": "EXE",
+"universe": "russell2k"
+},
+{
+"ticker": "EXPE",
+"universe": "sp500"
+},
+{
+"ticker": "FAF",
+"universe": "russell2k"
+},
+{
+"ticker": "FANG",
+"universe": "sp500"
+},
+{
+"ticker": "FDS",
+"universe": "sp500"
+},
+{
+"ticker": "FDUS",
+"universe": "russell2k"
+},
+{
+"ticker": "FIVN",
+"universe": "russell2k"
+},
+{
+"ticker": "FIX",
+"universe": "russell2k"
+},
+{
+"ticker": "FIZZ",
+"universe": "nasdaq"
+},
+{
+"ticker": "FOX",
+"universe": "sp500"
+},
+{
+"ticker": "FOXA",
+"universe": "sp500"
+},
+{
+"ticker": "FRMI",
+"universe": "russell2k"
+},
+{
+"ticker": "FSBC",
+"universe": "nasdaq"
+},
+{
+"ticker": "FSM",
+"universe": "russell2k"
+},
+{
+"ticker": "FWONA",
+"universe": "russell2k"
+},
+{
+"ticker": "GE",
+"universe": "sp500"
+},
+{
+"ticker": "GEHC",
+"universe": "nasdaq"
+},
+{
+"ticker": "GEN",
+"universe": "nasdaq"
+},
+{
+"ticker": "GFS",
+"universe": "nasdaq"
+},
+{
+"ticker": "GILD",
+"universe": "nasdaq"
+},
+{
+"ticker": "GOOGL",
+"universe": "sp500"
+},
+{
+"ticker": "GRAB",
+"universe": "nasdaq"
+},
+{
+"ticker": "GS",
+"universe": "sp500"
+},
+{
+"ticker": "GT",
+"universe": "russell2k"
+},
+{
+"ticker": "GVA",
+"universe": "russell2k"
+},
+{
+"ticker": "HAS",
+"universe": "sp500"
+},
+{
+"ticker": "HASI",
+"universe": "russell2k"
+},
+{
+"ticker": "HD",
+"universe": "sp500"
+},
+{
+"ticker": "HELP",
+"universe": "nasdaq"
+},
+{
+"ticker": "HLIO",
+"universe": "russell2k"
+},
+{
+"ticker": "HMC",
+"universe": "sp500"
+},
+{
+"ticker": "HON",
+"universe": "sp500"
+},
+{
+"ticker": "HPE",
+"universe": "sp500"
+},
+{
+"ticker": "HST",
+"universe": "sp500"
+},
+{
+"ticker": "HUBB",
+"universe": "sp500"
+},
+{
+"ticker": "HWM",
+"universe": "sp500"
+},
+{
+"ticker": "IDCC",
+"universe": "russell2k"
+},
+{
+"ticker": "IDXX",
+"universe": "sp500"
+},
+{
+"ticker": "IEX",
+"universe": "russell2k"
+},
+{
+"ticker": "IFF",
+"universe": "russell2k"
+},
+{
+"ticker": "ILMN",
+"universe": "sp500"
+},
+{
+"ticker": "IMTX",
+"universe": "nasdaq"
+},
+{
+"ticker": "INTU",
+"universe": "sp500"
+},
+{
+"ticker": "IPGP",
+"universe": "nasdaq"
+},
+{
+"ticker": "IRM",
+"universe": "sp500"
+},
+{
+"ticker": "ISRG",
+"universe": "sp500"
+},
+{
+"ticker": "JPM",
+"universe": "sp500"
+},
+{
+"ticker": "KNF",
+"universe": "russell2k"
+},
+{
+"ticker": "KO",
+"universe": "sp500"
+},
+{
+"ticker": "KR",
+"universe": "sp500"
+},
+{
+"ticker": "L",
+"universe": "sp500"
+},
+{
+"ticker": "LENZ",
+"universe": "nasdaq"
+},
+{
+"ticker": "LIF",
+"universe": "russell2k"
+},
+{
+"ticker": "LINE",
+"universe": "nasdaq"
+},
+{
+"ticker": "LITE",
+"universe": "nasdaq"
+},
+{
+"ticker": "LKQ",
+"universe": "sp500"
+},
+{
+"ticker": "LLY",
+"universe": "sp500"
+},
+{
+"ticker": "LOW",
+"universe": "sp500"
+},
+{
+"ticker": "LQDT",
+"universe": "nasdaq"
+},
+{
+"ticker": "LRCX",
+"universe": "sp500"
+},
+{
+"ticker": "LSCC",
+"universe": "russell2k"
+},
+{
+"ticker": "LYV",
+"universe": "sp500"
+},
+{
+"ticker": "MA",
+"universe": "sp500"
+},
+{
+"ticker": "MAS",
+"universe": "sp500"
+},
+{
+"ticker": "MCD",
+"universe": "sp500"
+},
+{
+"ticker": "MCO",
+"universe": "sp500"
+},
+{
+"ticker": "MEC",
+"universe": "russell2k"
+},
+{
+"ticker": "MEDP",
+"universe": "russell2k"
+},
+{
+"ticker": "META",
+"universe": "sp500"
+},
+{
+"ticker": "MGPI",
+"universe": "nasdaq"
+},
+{
+"ticker": "MIAX",
+"universe": "russell2k"
+},
+{
+"ticker": "MIDD",
+"universe": "russell2k"
+},
+{
+"ticker": "MKSI",
+"universe": "nasdaq"
+},
+{
+"ticker": "MMM",
+"universe": "russell2k"
+},
+{
+"ticker": "MNST",
+"universe": "sp500"
+},
+{
+"ticker": "MOS",
+"universe": "russell2k"
+},
+{
+"ticker": "MRK",
+"universe": "sp500"
+},
+{
+"ticker": "MRNA",
+"universe": "sp500"
+},
+{
+"ticker": "MRVL",
+"universe": "nasdaq"
+},
+{
+"ticker": "MSFT",
+"universe": "sp500"
+},
+{
+"ticker": "MTSI",
+"universe": "russell2k"
+},
+{
+"ticker": "MU",
+"universe": "sp500"
+},
+{
+"ticker": "NAVI",
+"universe": "russell2k"
+},
+{
+"ticker": "NB",
+"universe": "russell2k"
+},
+{
+"ticker": "NCLH",
+"universe": "sp500"
+},
+{
+"ticker": "NCNO",
+"universe": "russell2k"
+},
+{
+"ticker": "NDAQ",
+"universe": "sp500"
+},
+{
+"ticker": "NFLX",
+"universe": "sp500"
+},
+{
+"ticker": "NKE",
+"universe": "sp500"
+},
+{
+"ticker": "NMFC",
+"universe": "nasdaq"
+},
+{
+"ticker": "NNN",
+"universe": "russell2k"
+},
+{
+"ticker": "NOW",
+"universe": "sp500"
+},
+{
+"ticker": "NTRA",
+"universe": "russell2k"
+},
+{
+"ticker": "NVDA",
+"universe": "sp500"
+},
+{
+"ticker": "NVMI",
+"universe": "russell2k"
+},
+{
+"ticker": "NVR",
+"universe": "sp500"
+},
+{
+"ticker": "NWL",
+"universe": "russell2k"
+},
+{
+"ticker": "O",
+"universe": "sp500"
+},
+{
+"ticker": "OLLI",
+"universe": "nasdaq"
+},
+{
+"ticker": "ON",
+"universe": "sp500"
+},
+{
+"ticker": "OPCH",
+"universe": "russell2k"
+},
+{
+"ticker": "OPTX",
+"universe": "nasdaq"
+},
+{
+"ticker": "ORCL",
+"universe": "sp500"
+},
+{
+"ticker": "OTTR",
+"universe": "russell2k"
+},
+{
+"ticker": "OVV",
+"universe": "russell2k"
+},
+{
+"ticker": "OZK",
+"universe": "nasdaq"
+},
+{
+"ticker": "PAGP",
+"universe": "nasdaq"
+},
+{
+"ticker": "PAGS",
+"universe": "russell2k"
+},
+{
+"ticker": "PANW",
+"universe": "sp500"
+},
+{
+"ticker": "PAYX",
+"universe": "sp500"
+},
+{
+"ticker": "PDYN",
+"universe": "nasdaq"
+},
+{
+"ticker": "PENN",
+"universe": "nasdaq"
+},
+{
+"ticker": "PEP",
+"universe": "sp500"
+},
+{
+"ticker": "PFE",
+"universe": "sp500"
+},
+{
+"ticker": "PG",
+"universe": "sp500"
+},
+{
+"ticker": "PGC",
+"universe": "russell2k"
+},
+{
+"ticker": "PLTR",
+"universe": "sp500"
+},
+{
+"ticker": "PLUS",
+"universe": "nasdaq"
+},
+{
+"ticker": "PM",
+"universe": "sp500"
+},
+{
+"ticker": "PNW",
+"universe": "sp500"
+},
+{
+"ticker": "POOL",
+"universe": "sp500"
+},
+{
+"ticker": "PPC",
+"universe": "russell2k"
+},
+{
+"ticker": "PPG",
+"universe": "sp500"
+},
+{
+"ticker": "PRCT",
+"universe": "russell2k"
+},
+{
+"ticker": "PRME",
+"universe": "nasdaq"
+},
+{
+"ticker": "PSA",
+"universe": "russell2k"
+},
+{
+"ticker": "PSKY",
+"universe": "sp500"
+},
+{
+"ticker": "PTGX",
+"universe": "nasdaq"
+},
+{
+"ticker": "PYPL",
+"universe": "sp500"
+},
+{
+"ticker": "QCOM",
+"universe": "sp500"
+},
+{
+"ticker": "RACE",
+"universe": "russell2k"
+},
+{
+"ticker": "RCL",
+"universe": "sp500"
+},
+{
+"ticker": "RELY",
+"universe": "nasdaq"
+},
+{
+"ticker": "RGLD",
+"universe": "russell2k"
+},
+{
+"ticker": "RGTI",
+"universe": "nasdaq"
+},
+{
+"ticker": "RJF",
+"universe": "sp500"
+},
+{
+"ticker": "RLMD",
+"universe": "nasdaq"
+},
+{
+"ticker": "RMD",
+"universe": "russell2k"
+},
+{
+"ticker": "ROL",
+"universe": "sp500"
+},
+{
+"ticker": "ROST",
+"universe": "sp500"
+},
+{
+"ticker": "RSG",
+"universe": "russell2k"
+},
+{
+"ticker": "RUSHB",
+"universe": "russell2k"
+},
+{
+"ticker": "RWT",
+"universe": "russell2k"
+},
+{
+"ticker": "S",
+"universe": "russell2k"
+},
+{
+"ticker": "SBCF",
+"universe": "nasdaq"
+},
+{
+"ticker": "SBUX",
+"universe": "sp500"
+},
+{
+"ticker": "SCCO",
+"universe": "russell2k"
+},
+{
+"ticker": "SEZL",
+"universe": "russell2k"
+},
+{
+"ticker": "SIGI",
+"universe": "nasdaq"
+},
+{
+"ticker": "SION",
+"universe": "nasdaq"
+},
+{
+"ticker": "SLB",
+"universe": "sp500"
+},
+{
+"ticker": "SLDB",
+"universe": "russell2k"
+},
+{
+"ticker": "SLI",
+"universe": "russell2k"
+},
+{
+"ticker": "SNPS",
+"universe": "sp500"
+},
+{
+"ticker": "SPGI",
+"universe": "russell2k"
+},
+{
+"ticker": "STNE",
+"universe": "nasdaq"
+},
+{
+"ticker": "STRL",
+"universe": "nasdaq"
+},
+{
+"ticker": "SWBI",
+"universe": "nasdaq"
+},
+{
+"ticker": "TARS",
+"universe": "russell2k"
+},
+{
+"ticker": "TATT",
+"universe": "nasdaq"
+},
+{
+"ticker": "TCMD",
+"universe": "nasdaq"
+},
+{
+"ticker": "TER",
+"universe": "sp500"
+},
+{
+"ticker": "TGT",
+"universe": "sp500"
+},
+{
+"ticker": "TJX",
+"universe": "sp500"
+},
+{
+"ticker": "TKO",
+"universe": "russell2k"
+},
+{
+"ticker": "TMO",
+"universe": "sp500"
+},
+{
+"ticker": "TPL",
+"universe": "sp500"
+},
+{
+"ticker": "TRMB",
+"universe": "sp500"
+},
+{
+"ticker": "TRMD",
+"universe": "russell2k"
+},
+{
+"ticker": "TSAT",
+"universe": "nasdaq"
+},
+{
+"ticker": "TSLA",
+"universe": "sp500"
+},
+{
+"ticker": "TTD",
+"universe": "russell2k"
+},
+{
+"ticker": "TTMI",
+"universe": "nasdaq"
+},
+{
+"ticker": "TWLO",
+"universe": "russell2k"
+},
+{
+"ticker": "TXN",
+"universe": "sp500"
+},
+{
+"ticker": "UBER",
+"universe": "sp500"
+},
+{
+"ticker": "ULCC",
+"universe": "nasdaq"
+},
+{
+"ticker": "UNH",
+"universe": "sp500"
+},
+{
+"ticker": "UNP",
+"universe": "sp500"
+},
+{
+"ticker": "UPS",
+"universe": "sp500"
+},
+{
+"ticker": "UPST",
+"universe": "sp500"
+},
+{
+"ticker": "URBN",
+"universe": "nasdaq"
+},
+{
+"ticker": "USB",
+"universe": "sp500"
+},
+{
+"ticker": "V",
+"universe": "sp500"
+},
+{
+"ticker": "VALE",
+"universe": "russell2k"
+},
+{
+"ticker": "VEEV",
+"universe": "sp500"
+},
+{
+"ticker": "VIR",
+"universe": "russell2k"
+},
+{
+"ticker": "VKTX",
+"universe": "nasdaq"
+},
+{
+"ticker": "VMC",
+"universe": "sp500"
+},
+{
+"ticker": "VNOM",
+"universe": "nasdaq"
+},
+{
+"ticker": "VRSN",
+"universe": "nasdaq"
+},
+{
+"ticker": "VTR",
+"universe": "sp500"
+},
+{
+"ticker": "WIX",
+"universe": "nasdaq"
+},
+{
+"ticker": "WM",
+"universe": "sp500"
+},
+{
+"ticker": "WMT",
+"universe": "sp500"
+},
+{
+"ticker": "WPM",
+"universe": "sp500"
+},
+{
+"ticker": "WTW",
+"universe": "sp500"
+},
+{
+"ticker": "XOM",
+"universe": "sp500"
+},
+{
+"ticker": "XP",
+"universe": "nasdaq"
+},
+{
+"ticker": "XPEV",
+"universe": "sp500"
+},
+{
+"ticker": "XYZ",
+"universe": "sp500"
+},
+{
+"ticker": "ZION",
+"universe": "sp500"
+}
+]
+}

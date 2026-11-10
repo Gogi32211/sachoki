@@ -1,0 +1,39 @@
+{
+ "name": "TURN_BAR_CV_FWD_V1",
+ "sealed": "2026-11-10",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-10: 🤝 row built ('ki, daiwye') → 'ai esetebi rogor ganvmartot?' (COST 09-25 ▽7 +4.7 △5 +1.7) → 'ki, ▽ + △ ertad daluqe testi' → 5-line plan → 'ki, daluqe'",
+ "question": "Does a TURN BAR — both 🤝 sides in their top 20 % of surprise on the same bar (▽ bottom-side agreement AND △ strength-side agreement) — earn more same-day market-excess Book60 (entry next open) than H1 a ▽-only bar (bottom agreement without strength) and H2 the same day's panel? Side +.",
+ "honesty": "Forward-only: many 🤝 voter rows exist only since 2021 (⭐ S, SEQ/ENS, CONF, LS, EDGEP codes, TR, FURIE), so no 20-year test is possible, and the map was built on the same 2021-12..2026-11 bars (311 tickers), so 2022-26 is in-sample — the dry run is a pipeline check only. Related nulls: TURN_ACTS_V1 0/3 (🎬 order adds nothing over a plain spring on 20 y), TR_SPRING_V1 0/3. Concurrence of signals has never confirmed in this project; this test asks whether agreement BEYOND the state (surprise) does.",
+ "frozen": {
+  "panel": "panel.json sha256[:16] cdaba9708014d4e3 — 311 tickers (145 sp500 / nasdaq / russell2k sample, universe per ticker for the bar_signals call)",
+  "code": "convergence_frozen.py sha256[:16] 520dd1a796f3de51 (copy of backend/convergence.py at debf047, map path → frozen file)",
+  "map": "convergence_map_frozen.json sha256[:16] 2d93c92105634dc0 (311 tickers, built 2026-11-10: 15 bottom / 14 top voters, sur p80 / p95)"
+ },
+ "data": {
+  "bars": "at read time: GET /api/bar_signals/<ticker>?tf=1d&bars=<n>&universe=<u> for every panel ticker (the live row fields as served on the read date); 🤝 recomputed with the FROZEN code + map",
+  "events": "tier >= 1 on cv_up (▽) and/or cv_dn (△) = surprise >= the frozen map's p80 on that side",
+  "outcome": "lake A_book60 (market-excess Book60, next-open entry, 15 % stop, ATR×12 trail, 60 bars), matured only, joined on (raw symbol, date)"
+ },
+ "arms": {
+  "TURN": "▽ tier >= 1 AND △ tier >= 1",
+  "H1_control": "▽ tier >= 1 AND no △ tier",
+  "H2_control": "every eligible panel row on the same day"
+ },
+ "tests": {
+  "H1": "per day: mean A(TURN) − mean A(▽ only), days with both; Δ = mean over days",
+  "H2": "per day: mean A(TURN) − mean A(all eligible panel rows), days with TURN; Δ = mean over days",
+  "k": 2, "alpha": 0.025, "side": "+1"
+ },
+ "windows": {
+  "FWD": ["2026-11-11", "2027-11-10"],
+  "interim_read_on_or_after": "2027-05-11",
+  "final_read_on_or_after": "2028-02-08",
+  "dryrun_pipeline_check": ["2023-11-01", "2026-08-31"]
+ },
+ "first_test": "none before the final read; the interim read is descriptive and cannot stop or confirm anything",
+ "bar": "per hypothesis CONFIRMED = Δ >= +0.19 AND block bound (stationary bootstrap, mean block 20 event days, one-sided alpha 0.025) > 0 AND >= 150 paired days AND >= 100 tickers in the TURN arm. Else NOT_CONFIRMED.",
+ "action": "CONFIRMED → the 🤝 tooltip may say so and a Brain proposal goes to the user (the user decides); nothing changes otherwise",
+ "descriptive": ["raw R mean / median / % up per arm", "▽ tier 2 + △ (bright) separately", "△ only arm", "by month", "price bands", "top-20 tickers removed", "voter-count K and surprise distributions in the arm"],
+ "seed": 20261124
+}
