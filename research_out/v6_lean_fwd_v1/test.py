@@ -29,17 +29,17 @@ ok = np.asarray(st.elig).astype(bool) & np.isfinite(A) & (mk >= 0) & (mk <= aod)
 rs = np.asarray(st.dense_arr("C:rs")); on = rs == 1; cstart = np.r_[True, tid[1:] != tid[:-1]]
 start = on & (cstart | ~np.r_[False, on[:-1]]); idx = np.arange(N)
 AGE = np.where(on, idx - np.maximum.accumulate(np.where(start, idx, 0)) + 1, 0); RS21 = AGE >= 21
-names = [n for n in st.idx if n.startswith("EDGE:")]
+names = [n for n in st.idx if n.startswith("EDGEP:")]
 CF = np.zeros(N, bool); DR = np.zeros(N, bool); POOL = np.zeros(N, bool)
 for nm in names:
     r = np.asarray(st.atom_rows(nm), np.int64); POOL[r] = True
-    if nm == "EDGE:🧊Coil-Floor":
+    if nm == "EDGEP:🧊CF":
         CF[r] = True
-    if nm.endswith("🕐DR"):
+    if nm == "EDGEP:🕐DR":
         DR[r] = True
-log("mode", MODE, "window", LO, HI, "lake", st.built, "edge atoms", len(names), "DR atoms", sum(n.endswith("🕐DR") for n in names),
+log("mode", MODE, "window", LO, HI, "lake", st.built, "edge atoms", len(names), "has CF/DR", "EDGEP:🧊CF" in names, "EDGEP:🕐DR" in names,
     "rows ok", int(ok.sum()), "pool rows", int((POOL & ok).sum()))
-assert "EDGE:🧊Coil-Floor" in names and sum(n.endswith("🕐DR") for n in names) >= 1, "edge atoms missing"
+assert "EDGEP:🧊CF" in names and "EDGEP:🕐DR" in names, "edge atoms missing"
 pr = np.flatnonzero(POOL & ok)
 
 
