@@ -1,0 +1,30 @@
+[fm] 2,865,256 rows on 1140 sampled days · controls non-null {"rs": 0.966, "mom12_1": 0.921, "ret60": 0.984, "rev5": 0.998, "dd60": 0.985, "max21": 0.993, "atrp": 1.0, "price": 1.0, "dvol": 1.0}
+[62s] controls built
+== control rs (0/1; pp Book60 excess, NW t)
+  MINE     alone  -0.109 (t  -0.3)   with controls   0.058 (t  0.28)  days 417
+  VERIFY   alone   0.765 (t   2.6)   with controls   0.464 (t  2.94)  days 453
+  HOLDOUT  alone    1.22 (t  2.44)   with controls   0.894 (t  2.35)  days 226
+== control mom12_1 (per 1 SD; pp Book60 excess, NW t)
+  MINE     alone   -0.09 (t -0.39)   with controls   0.077 (t  0.38)  days 417
+  VERIFY   alone   0.069 (t  0.35)   with controls   0.088 (t  0.59)  days 453
+  HOLDOUT  alone   0.575 (t  2.07)   with controls    0.31 (t  1.18)  days 226
+== control rev5 (per 1 SD; pp Book60 excess, NW t)
+  MINE     alone  -0.171 (t -2.23)   with controls  -0.157 (t -3.28)  days 417
+  VERIFY   alone  -0.041 (t -0.51)   with controls  -0.207 (t  -4.0)  days 453
+  HOLDOUT  alone  -0.015 (t -0.14)   with controls  -0.095 (t -1.15)  days 226
+== control max21 (per 1 SD; pp Book60 excess, NW t)
+  MINE     alone   -0.56 (t -4.33)   with controls  -0.282 (t -3.25)  days 417
+  VERIFY   alone  -0.703 (t -3.83)   with controls  -0.419 (t  -4.2)  days 453
+  HOLDOUT  alone  -1.219 (t -7.57)   with controls  -0.844 (t  -3.9)  days 226
+== control dd60 (per 1 SD; pp Book60 excess, NW t)
+  MINE     alone   0.227 (t   1.3)   with controls   0.417 (t  2.52)  days 417
+  VERIFY   alone   0.845 (t  4.27)   with controls   0.704 (t  3.92)  days 453
+  HOLDOUT  alone   0.926 (t  3.66)   with controls   0.942 (t  3.08)  days 226
+== 🧊Coil-Floor fires (hist 2004-21) (0/1; pp Book60 excess, NW t)
+  MINE     alone   0.372 (t   1.0)   with controls   0.151 (t  0.49)  days 328
+  VERIFY   alone   0.706 (t  1.86)   with controls   0.342 (t  1.34)  days 346
+== XIBLI 🔵HOLD (0/1; pp Book60 excess, NW t)
+  MINE     alone    0.05 (t  0.17)   with controls   0.264 (t  1.05)  days 353
+  VERIFY   alone  -0.892 (t -2.93)   with controls  -0.364 (t -1.43)  days 423
+  HOLDOUT  alone  -0.373 (t  -0.7)   with controls   0.106 (t  0.27)  days 216
+[140s] done
