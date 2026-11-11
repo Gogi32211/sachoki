@@ -1,0 +1,13 @@
+ETF days 5830 2003-09-10 2026-11-10 [42s]
+0 [47s]
+8000 [56s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/resid_mom_v1/features.py:58: RuntimeWarning: invalid value encountered in divide
+  rm = np.where(var > 0, mu / np.sqrt(var / L), np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/resid_mom_v1/features.py:58: RuntimeWarning: invalid value encountered in divide
+  rm = np.where(var > 0, mu / np.sqrt(var / L), np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/resid_mom_v1/features.py:58: RuntimeWarning: invalid value encountered in divide
+  rm = np.where(var > 0, mu / np.sqrt(var / L), np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/resid_mom_v1/features.py:60: RuntimeWarning: invalid value encountered in divide
+  raw = np.full(len(c), np.nan); raw[SKIP + L:] = c[L:-SKIP] / c[:-SKIP - L] - 1
+20000 [68s]
+rows 5716635 dates 1114 etf share non-SPY 0.466 rho(RM12, raw12) 0.844 rho(RM6, raw6) 0.84 rho(RM12, RM3) 0.432 [74s]

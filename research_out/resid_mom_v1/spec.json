@@ -1,0 +1,27 @@
+{
+ "name": "RESID_MOM_V1",
+ "sealed": "2026-11-11",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-11: XIBLI follow-up 'gzis formis ricxvebi' → residual momentum picked → 5-line plan → 'ratom vart chaciklulebi am 60 dgeze?' → formation moved to the literature 12-1 (6-1, 3-1 descriptive), outcome stays Book60 (120 / 250-bar holds descriptive) → 'ki, orive gaakete'",
+ "question": "Does residual momentum RM12 (12-1 months: t-stat of the idiosyncratic drift after a no-intercept regression of daily returns on SPY and the sector ETF over the 230 returns ending 21 bars ago) H1 put its top quintile ≥ +0.19 above the same-day market (Book60), H2 rank stocks inside the same RAW 12-1 momentum quintile (top − bottom RM tercile ≥ +0.19), H3 rank stocks inside RS-intact names (top − bottom tercile ≥ +0.19)?",
+ "honesty": "Published (Blitz, Huij & Martens 2011; US 1926-2009, 12-1 formation, monthly holding). Never tested here. 60-bar momentum: MOM60_FWD sealed forward (raw, no skip); RS is our only durable factor. Feature-only facts seen before sealing: 5,716,635 rows on 1,114 dates (every 5th), sector ETF ≠ SPY for 46.6 % (unknown sector → SPY, same as C:rs), Spearman(RM12, raw12) 0.844 (< 0.9 redundancy STOP), (RM6, raw6) 0.84, (RM12, RM3) 0.43. The closed-form OLS was checked against numpy lstsq (identical).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame, protocol_v2/book2.py; RS = lake dense C:rs (sector-ETF ratio > its EWM200) joined on (ticker chain, d)",
+  "features": "features.py → data/rm.parquet (ticker, d, etf, RM12/raw12, RM6/raw6, RM3/raw3) on every 5th global date; causal (window ends 21 bars before t).",
+  "rm_sha256_16": "177813d0e60b5bcb"
+ },
+ "universe": "Book21.ok, finite M, finite RM12 and raw12; per date ranks among those rows",
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars. H2 / H3 Δ = per top-tercile event M − mean M of the bottom tercile in its cell (year × price band × ATR% quintile × raw12 quintile of the date; H3 adds RS-intact = 1), same window; terciles within (date, raw12 quintile) for H2 and within (date, RS-intact) for H3. No-control events dropped and counted.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window (60-bar horizon inside). HOLDOUT counts (the idea is from the literature, not fitted here): sign required."
+ },
+ "tests": {"H1": "top RM12 quintile M vs market (side +)", "H2": "RM12 top − bottom tercile inside raw12 quintile (side +)", "H3": "RM12 top − bottom tercile inside RS-intact (side +)", "k": 3, "alpha": 0.0167},
+ "first_test": {"rule": "redundancy: Spearman(RM12, raw12) > 0.9 → STOP all (feature-only: 0.844, passed). Each H: MINE value < +0.19 → STOP (final; numbers still reported).", "mine_min": 0.19},
+ "bar": "H1: verdict_v3 SUPPORTED on 2004-21 (M ≥ +0.19, block bound α 0.0167 > 0, ≥ 200 days, ≥ 100 tickers) AND MINE, VERIFY, HOLDOUT M > 0 → SUPPORTED; verdict_v3 SUPPORTED / WEAK otherwise → WEAK; else NULL. H2 / H3: pooled 2004-21 Δ ≥ +0.19 AND block bound (mean block 20 d, α 0.0167, side +) > 0 AND MINE, VERIFY, HOLDOUT Δ > 0 → SUPPORTED; Δ > 0 with day bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board; H3 SUPPORTED → a forward seal / Brain proposal 'rank inside 🏆RS by RM12' for the user's ✅",
+ "descriptive": ["the same three tests on RM6 (6-1) and RM3 (3-1) — plateau, no verdict", "120- and 250-bar holds (open t+1 → close t+H, minus the same-day mean of eligible bars) for H1 / H2 / H3 arms", "raw12 top quintile itself (plain momentum) for comparison", "bottom RM quintile", "price bands, years, top-20 removed"],
+ "seed": 20261124
+}
