@@ -129,8 +129,9 @@ def latest_map(ttl: int = 1800) -> dict:
         path = os.path.join(_ROOT, "data", "pd_seq.parquet")
         if os.path.exists(path):
             import duckdb
-            rows = duckdb.sql(f"""SELECT ticker, arg_max(date, date), arg_max(pd_bull, date), arg_max(pd_bear, date)
-                                  FROM '{path}' GROUP BY 1""").fetchall()
+            with duckdb.connect() as _c:                  # own connection: duckdb.sql() shares ONE default connection across
+                rows = _c.execute(f"""SELECT ticker, arg_max(date, date), arg_max(pd_bull, date), arg_max(pd_bear, date)
+                                  FROM '{path}' GROUP BY 1""").fetchall()   # threads → GIL/mutex deadlock (2026-11-11)
             out = {str(t).upper(): (str(d)[:10], str(b or ""), str(r or "")) for t, d, b, r in rows}
     except Exception:
         log.debug("pd_seq: store unavailable", exc_info=True)

@@ -318,7 +318,8 @@ def latest_map(ttl: int = 1800) -> dict:
         path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "rita_signals.parquet")
         if os.path.exists(path):
             import duckdb
-            rows = duckdb.sql(f"SELECT ticker, max(date), arg_max(rita, date) FROM '{path}' GROUP BY 1").fetchall()
+            with duckdb.connect() as _c:                  # own connection, never the shared default (deadlock 2026-11-11)
+                rows = _c.execute(f"SELECT ticker, max(date), arg_max(rita, date) FROM '{path}' GROUP BY 1").fetchall()
             out = {str(t).upper(): (str(d)[:10], str(r or "")) for t, d, r in rows}
     except Exception:
         pass

@@ -145,8 +145,9 @@ def range_atoms(ticker, d0, d1, max_bars=60):
         v = np.asarray(np.load(p, mmap_mode="r")[r0:r1 + 1]).astype(int)
         ctx.append({"atom": k, "label": lbl, "values": v.tolist(),
                     "text": [(STATE[k][x] if k in STATE else f"q{x + 1}") if x >= 0 else "—" for x in v]})
-    px = duckdb.sql(f"select d, open, high, low, close, volume, avg_vol_20d from '{paths.BARS}' "
-                    f"where sym = '{ticker.upper().replace(chr(39), '')}' and d between '{days[0]}' and '{days[-1]}' order by d").df()
+    with duckdb.connect() as _c:                      # own connection, never the shared default (deadlock 2026-11-11)
+        px = _c.execute(f"select d, open, high, low, close, volume, avg_vol_20d from '{paths.BARS}' "
+                        f"where sym = '{ticker.upper().replace(chr(39), '')}' and d between '{days[0]}' and '{days[-1]}' order by d").df()
     path = None
     if len(px):
         c0 = float(px.open.iloc[0]); hh = px.high.cummax()

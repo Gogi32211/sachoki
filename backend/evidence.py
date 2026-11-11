@@ -170,7 +170,8 @@ def latest_map(ttl: int = 1800) -> dict:
         path = os.path.join(_ROOT, "data", "evidence.parquet")
         if os.path.exists(path):
             import duckdb
-            rows = duckdb.sql(f"""SELECT ticker, arg_max(date, date), arg_max(ev_n, date), arg_max(ev_ax, date)
+            with duckdb.connect() as _c:                  # own connection, never the shared default (deadlock 2026-11-11)
+                rows = _c.execute(f"""SELECT ticker, arg_max(date, date), arg_max(ev_n, date), arg_max(ev_ax, date)
                                   FROM '{path}' GROUP BY 1""").fetchall()
             out = {str(t).upper(): (str(d)[:10], int(n), str(a or "")) for t, d, n, a in rows}
     except Exception:
