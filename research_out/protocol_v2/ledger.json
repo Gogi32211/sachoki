@@ -3522,6 +3522,17 @@
   }
  },
  {
+  "dir": "xibli_strain_fwd_v1",
+  "name": "XIBLI_STRAIN_FWD_V1",
+  "sealed": "2026-11-11",
+  "seal": "89d51a5ecc28c870",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "xibli_strain_v1",
   "name": "XIBLI_STRAIN_V1",
   "sealed": "2026-11-11",
