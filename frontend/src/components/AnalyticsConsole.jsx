@@ -479,6 +479,54 @@ function SitMiner({ sits }) {
   )
 }
 
+// ─────────────────────────── 🧮 Fama-MacBeth: is the effect there above the known factors? ───────────────────────────
+function FmCheck({ expr }) {
+  const [job, setJob] = useState(null); const [res, setRes] = useState(null)
+  const key = JSON.stringify(expr)
+  useEffect(() => { setJob(null); setRes(null) }, [key])
+  const start = () => {
+    setRes(null)
+    api.analyticsFmStart(expr).then(v => {
+      if (!v.job) { setRes({ error: v.error || 'ვერ დაიწყო' }); return }
+      const tick = async () => {
+        try { const j = await api.analyticsJob(v.job, 5); setJob(j); if (j.state !== 'running') { setRes(j.result || { error: j.state }); return } } catch (_) {}
+        setTimeout(tick, 1000)
+      }
+      tick()
+    }).catch(e => setRes({ error: String(e) }))
+  }
+  const run = job?.state === 'running'
+  const f = (x) => x == null ? '—' : (x > 0 ? '+' : '') + x.toFixed(2)
+  const tcl = (t) => t == null ? 'text-slate-500' : Math.abs(t) >= 2 ? (t > 0 ? 'text-emerald-300' : 'text-red-300') : 'text-slate-300'
+  return (
+    <div className="mt-3 rounded border border-slate-800 p-2 text-[12px]">
+      <div className="flex items-center gap-2 flex-wrap">
+        <button onClick={start} disabled={run} className="px-2.5 py-1 rounded border border-sky-700 text-sky-200 hover:bg-sky-950/40 disabled:opacity-50">🧮 ცნობილი ფაქტორების ზემოთ</button>
+        <span className="text-slate-500">ეს კომბინაცია მარტო და 9 ცნობილ ფაქტორთან ერთად (RS, მომენტუმი 12-1, 60-დღიანი ზრდა, 5-დღიანი უკუქცევა, 60-დღიან მაქსიმუმამდე მანძილი, MAX21, ATR, ფასი, ლიკვიდობა) — Fama-MacBeth, ყოველ მე-5 დღეს.</span>
+      </div>
+      {run && <div className="mt-1.5 text-amber-300/90">{job.pct}% · {(job.log || []).slice(-1)[0] || 'ითვლება…'}</div>}
+      {res?.error && <div className="mt-1.5 text-red-300">{res.error}</div>}
+      {res && !res.error && (
+        <div className="mt-2">
+          <table className="text-[12px]">
+            <thead className="text-slate-500"><tr>{['პერიოდი', 'მარტო', 't', 'ფაქტორებით', 't', 'დღე'].map(h => <th key={h} className="px-2 py-0.5 text-left font-medium">{h}</th>)}</tr></thead>
+            <tbody>{Object.entries(res.windows).map(([w, v]) => (
+              <tr key={w} className="border-t border-slate-800/60">
+                <td className="px-2 py-0.5 text-slate-300">{w}</td>
+                <td className="px-2 py-0.5 font-mono">{f(v.alone?.coef)}</td><td className={`px-2 py-0.5 font-mono ${tcl(v.alone?.nw_t)}`}>{v.alone?.nw_t ?? '—'}</td>
+                <td className="px-2 py-0.5 font-mono">{f(v.with_controls?.coef)}</td><td className={`px-2 py-0.5 font-mono ${tcl(v.with_controls?.nw_t)}`}>{v.with_controls?.nw_t ?? '—'}</td>
+                <td className="px-2 py-0.5 text-slate-500">{v.with_controls?.days}</td>
+              </tr>))}</tbody>
+          </table>
+          {res.note && <div className="mb-1 text-amber-300/90">ℹ {res.note}</div>}
+          <div className="mt-1 text-slate-400">ციფრი = Book60 შედეგის (A) სხვაობა პ.პ.-ში, როცა კომბინაცია ჩნდება და როცა არა. t = Newey-West; |t| ≥ 2 შეფერილია.
+            {res.absorbed_pct != null && <> ფაქტორები ეფექტის <b className="text-slate-200">{res.absorbed_pct}%</b>-ს „ჭამს“{res.absorbed_pct >= 70 ? ' — ძირითადად ცნობილი ფაქტორის ახალი სახელია.' : res.absorbed_pct <= 30 ? ' — ეფექტის უმეტესობა ახალია.' : '.'}</>}
+            {' '}<span className="text-amber-300/80">აღწერაა, არა ვერდიქტი.</span> · {res.fires_sampled.toLocaleString()} მოვლენა რეგრესიაში</div>
+        </div>)}
+    </div>
+  )
+}
+
 // ─────────────────────────── ⛏ bar miner progress + log ───────────────────────────
 function MineProgress({ job, onStop, onClose }) {
   const box = useRef(null); const p = job.params || {}; const run = job.state === 'running'
@@ -911,6 +959,7 @@ function Console() {
       </div>
 
       <div className="mt-4">{rep && <Report r={rep} />}</div>
+      {rep && !rep.error && <FmCheck expr={{ terms: clean, from, to }} />}
 
       <details className="mt-6">
         <summary className="cursor-pointer text-[12px] text-slate-400">📒 trial ledger — ბოლო შემოწმებები ({ledger.length})</summary>

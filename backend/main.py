@@ -4963,6 +4963,20 @@ def api_analytics_quick_check_start(body: dict = Body(...)):
                               lambda log, stop: run(where, H, lo, hi, liq, 20, log=log, stop=stop), heavy=False)}   # ~2-7 s, ~1 GB: never queue behind the universe scans
 
 
+@app.post("/api/analytics/fm/start")
+def api_analytics_fm_start(body: dict = Body(...)):
+    """🧮 Fama-MacBeth check of a console combination (analytics/fm_lake.py): its Book60 effect alone and with the 9 known factors
+    (RS, 12-1 momentum, 60-d return, 5-d reversal, distance to the 60-d high, MAX21, ATR, price, $ volume) — background job,
+    heavy lock (the first run per lake build builds the factor table, ~1 min). Descriptive only."""
+    from analytics import jobs
+    from analytics.fm_lake import check
+    terms = body.get("terms") or []
+    if not terms:
+        return {"error": "ცარიელი კომბინაცია"}
+    lo, hi = str(body.get("from") or "2004-01-01"), str(body.get("to") or "2099-12-31")
+    return {"job": jobs.start("fm-check", {"n_terms": len(terms)}, lambda log, stop: check(terms, lo, hi, log=log, stop=stop), heavy=True)}
+
+
 @app.post("/api/analytics/sit-mine/start")
 def api_analytics_sit_mine_start(body: dict = Body(...)):
     """⛏⭐ situation miner (analytics/sit_miner.py): the picked saved situations combined (same bar, A → B within W bars by lag band,

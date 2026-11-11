@@ -211,6 +211,7 @@ export const api = {
   analyticsAnalysisSave: (result, name) => post('/api/analytics/saved/analyses', { result, name }),
   analyticsAnalysis: (id) => get(`/api/analytics/saved/analyses/${id}`),
   analyticsAnalysisUpdate: (id, patch) => post(`/api/analytics/saved/analyses/${id}`, patch),
+  analyticsFmStart: (expr) => post('/api/analytics/fm/start', expr),
   analyticsJob: (id, tail = 60) => get(`/api/analytics/jobs/${id}?tail=${tail}`),
   analyticsJobCancel: (id) => post(`/api/analytics/jobs/${id}/cancel`),
   analyticsMotion: () => get('/api/analytics/motion'),
