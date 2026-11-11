@@ -1,0 +1,26 @@
+{
+ "name": "CLUSTER_RS_V1",
+ "sealed": "2026-11-12",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-12: analytics refinement from statistics posts → fm.py built → 'გ, orive gaakete' → 5-line plan → 'ki, daiwye'",
+ "question": "Is RS measured against data-driven PEERS (the 20 chains most correlated over the last 250 days, refreshed monthly) better than RS against the sector ETF? H1 (Fama-MacBeth): rs_peer adds ≥ +0.19 pp Book60 market excess with the sector RS and the other 8 fm.py controls in the same regression. H2: inside sector-RS-intact names, peer-RS intact beats peer-RS broken by ≥ +0.19 in the same cell.",
+ "honesty": "Sector RS (lake C:rs) is the one factor that held on 20 y (RS gate, RS_AGE_V1 2/3). fm.py self-check (same day): sector RS coefficient with controls +0.06 / +0.46 / +0.89. Feature-only facts seen before sealing: 25,306,785 rs_peer rows, intact share 45.8 % (K10 46.1, K40 45.4, w60 47.8), agreement rsp20 vs sector RS 0.831 on a 2 M sample (< 0.9 → redundancy check passed); rsp20 vs rsp10 0.926, vs rsp40 0.942, vs w60 0.873. The planned hierarchical-cluster variant was dropped (descriptive only; K-nearest-correlation peers are the tested definition).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame; controls and sampling from research_out/protocol_v2/fm.py (every 5th date)",
+  "features": "features.py → data/rs_peer.parquet (ticker, d, rsp20, rsp10, rsp40, rsp20w60; −1 undefined). Peers: month start T, 250 daily log returns T−250..T−1, chains with ≥ 240 valid returns, K most-correlated liquid chains (close ≥ 5, $vol ≥ 3M at T−1), itself excluded; peer index = mean peer log return; chain-linked log ratio vs EWM(200, min 120) like C:rs. Causal.",
+  "rs_peer_sha256_16": "74b7dc719f9df43b"
+ },
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars. H1: per sampled day OLS of M (winsorised 0.5/99.5 %) on rsp20 (0/1) + rs, mom12_1, ret60, rev5, dd60, max21, atrp, price, dvol (z-scored; fm.py), Newey-West(12) t on the daily coefficients. H2: Δ = per (rs = 1, rsp20 = 1) row M − mean M of (rs = 1, rsp20 = 0) rows in its cell (year × price band × ATR% quintile), same window, on the fm.py sampled rows.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "H2 uses Book21.in_window (60-bar horizon inside); H1 assigns the sampled day's regression to the window of its date. HOLDOUT counts (new idea): sign required."
+ },
+ "tests": {"H1": "rsp20 Fama-MacBeth coefficient with sector RS + 8 controls (side +)", "H2": "rsp20 intact − broken inside sector-RS intact (side +)", "k": 2, "alpha": 0.025},
+ "first_test": {"rule": "agreement(rsp20, sector RS) > 0.9 → STOP all (feature-only 0.831, passed). H1 STOP if MINE coef < +0.19; H2 STOP if MINE Δ < +0.19. Final; numbers still reported.", "agreement_max": 0.9, "mine_min": 0.19},
+ "bar": "H1 SUPPORTED: 2004-21 coef ≥ +0.19 AND NW t ≥ 1.96 AND MINE, VERIFY, HOLDOUT coef > 0; WEAK: 2004-21 coef > 0 with t ≥ 1.645; else NULL. H2 SUPPORTED: pooled 2004-21 Δ ≥ +0.19 AND block bound (mean block 20 d, α 0.025) > 0 AND MINE, VERIFY, HOLDOUT Δ > 0; WEAK: Δ > 0 with day bound > 0; else NULL.",
+ "action": "nothing changes in Brain / V4 / board; H2 SUPPORTED → forward seal / Brain proposal 'RS gate = sector RS AND peer RS' for the user's ✅",
+ "descriptive": ["K = 10 / 40 and the 60-day correlation window", "rsp20 without the sector-RS control", "sector RS coefficient when rsp20 is in the regression", "M of intact / broken arms per window"],
+ "seed": 20261124
+}

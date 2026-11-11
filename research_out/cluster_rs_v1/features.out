@@ -1,0 +1,9 @@
+/Users/sachoki/Desktop/sachoki-desktop/research_out/cluster_rs_v1/features.py:20: RuntimeWarning: invalid value encountered in divide
+  R = np.full((ND, NT), np.nan, np.float32); R[1:] = np.log(C[1:] / C[:-1])
+[    9s] wide 5821 days × 21269 chains
+[   69s] peers 250-day done
+[   72s] rs K 10
+[   74s] rs K 20
+[   77s] rs K 40
+[  123s] rs 60-day window done
+[  127s] rows 25306785 intact share {'rsp10': 0.461, 'rsp20': 0.458, 'rsp40': 0.454, 'rsp20w60': 0.478}
