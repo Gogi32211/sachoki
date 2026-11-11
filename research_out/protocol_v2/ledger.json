@@ -1587,6 +1587,17 @@
   }
  },
  {
+  "dir": "maxhigh_fwd_v1",
+  "name": "MAXHIGH_FWD_V1",
+  "sealed": "2026-11-12",
+  "seal": "4d35174187fb1d09",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "mined_combo_audit_v1",
   "name": "MINED_COMBO_AUDIT_V1",
   "sealed": "2026-10-23",
