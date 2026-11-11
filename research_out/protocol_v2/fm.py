@@ -94,7 +94,8 @@ class FM:
         out["y"] = out.y.clip(lo, hi)
         return out
 
-    def _run(self, df, cols, min_n=100):
+    @staticmethod
+    def _run(df, cols, min_n=100):
         coefs = {}
         for d, g in df.groupby("day"):
             g = g.dropna(subset=cols + ["y"])
