@@ -100,3 +100,11 @@ the user's explicit yes — put the question in the notes and skip to the next i
   (seeded from history.json); `equity` (sizing) unchanged, `drawdown_realized` kept for the audit. Applies to both books.
   Check: STRICT 6.65 % → 0.0 % (MTM 10,227 = peak), FULL 1.4 %; dry auto_take 11-09: 0 → 3 allocated (DGII order).
   Needs a backend restart before the 17:30 paper loop.
+- [x] 2026-11-11 — **FULL booked already-hit stops days late** (found by the routine). Evidence: FULL filled SMTC/DELL/SCSC
+  in the 11-09 apply with fills back-dated to 11-03; their −15 % stops were hit on 11-04 (SMTC) and 11-05 (DELL, SCSC),
+  but `fullbook._apply` runs `auto_close` BEFORE `check_fills`, so they stayed open until today's apply (closed 11-11,
+  −284 $). Exit prices were right (stop, no gap), only the booking was late and the closed record had no exit-bar date.
+  Fix: `_apply` re-runs `auto_close` when anything filled; `journal.close_position` stores `exit_date` (the bar), passed by
+  `live.auto_close`. Replay on the three positions: exit_date 11-04 / 11-05 / 11-05; with a fill, auto_close runs twice.
+  The live backend picks up `exit_date` on its next restart (not restarted by the routine). Open note: for book_equal the
+  exit label still says "structural stop" while the level is the hard 15 % stop (label only, no money effect).

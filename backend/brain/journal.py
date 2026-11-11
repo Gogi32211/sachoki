@@ -63,7 +63,7 @@ def open_position(pos: dict) -> dict:
     return rec
 
 
-def close_position(ticker: str, exit_price: float, reason: str = "") -> dict:
+def close_position(ticker: str, exit_price: float, reason: str = "", exit_date: str | None = None) -> dict:
     doc = _load()
     idx = next((i for i, p in enumerate(doc["positions"]) if p["ticker"] == ticker), None)
     if idx is None:
@@ -73,6 +73,8 @@ def close_position(ticker: str, exit_price: float, reason: str = "") -> dict:
     from datetime import date
     rec = {**p, "exit": round(exit_price, 4), "pnl": pnl, "closed": date.today().isoformat(),
            "reason": reason}
+    if exit_date:                            # 2026-11-11: the bar the exit happened on ("closed" = the day it was booked)
+        rec["exit_date"] = str(exit_date)[:10]
     try:                                     # 📈 where the realized result falls in the backtest's distribution
         from . import expectation
         r = (exit_price / p["entry"] - 1) * 100

@@ -157,6 +157,13 @@ def _apply(dry: bool = False) -> dict:
     with full_book():
         closes = auto_close(apply=not dry)
         fills = pending.check_fills(apply=not dry)
+        # 2026-11-11 (routine): FULL runs only on routine days, so a fill can be back-dated several bars. auto_close ran
+        # BEFORE the fill, so a stop already hit on a later bar stayed open until the next apply (SMTC/DELL/SCSC filled
+        # 11-03, stopped 11-04/05, booked only 11-11). Re-run the exits over the newly filled positions.
+        if fills.get("filled") and not dry:
+            again = auto_close(apply=True)
+            if again.get("closed"):
+                closes = {**closes, "closed": (closes.get("closed") or []) + again["closed"]}
         held = {p["ticker"] for p in journal.open_positions()}
         queued = {o["ticker"] for o in pending.list_pending()}
         # 2026-11-03 (user yes: "FULL-s mieci STRICT-is slotebis wesi"): the same book_equal rule as STRICT — at most

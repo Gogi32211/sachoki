@@ -753,9 +753,9 @@ def _auto_close(apply: bool = False, trail: float = 0.25, maxhold: int = 60,
             kept.append({"ticker": tk, "bars_held": len(bars), "peak": round(peak, 2),
                          "unrealized_pct": round((float(bars[-1][3]) / entry - 1) * 100, 2)}); continue
         if apply:
-            rec = journal.close_position(tk, round(ex_px, 4), ex_why)
+            rec = journal.close_position(tk, round(ex_px, 4), ex_why, exit_date=str(ex_date)[:10])
             a = rec.get("analysis", {})
-            closed.append({"ticker": tk, "exit": rec["exit"], "pnl": rec["pnl"], "reason": ex_why,
+            closed.append({"ticker": tk, "exit": rec["exit"], "pnl": rec["pnl"], "reason": ex_why, "exit_date": rec.get("exit_date"),
                            "verdict": a.get("verdict"), "quality": a.get("quality")})
         else:
             closed.append({"ticker": tk, "would_close": round(ex_px, 2), "reason": ex_why,
