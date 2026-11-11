@@ -1,0 +1,27 @@
+{
+ "name": "XIBLI_STRAIN_V1",
+ "sealed": "2026-11-11",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-11: XIBLI physics family → strain energy U (the last untested idea) → 'daiwye' → 5-line plan → 'ki, daiwye. erti kitxva ratom maincdamainc 60 dRe?' (60 = Book60 / MOM60 horizon, fixed in advance; 20 and 120 descriptive only)",
+ "question": "At the same 60-day momentum, does the strain energy U60 of the price path (mean squared residual from the 60-bar OLS log-price line in units of the window's daily σ, / 2 — the frog-in-the-pan 'smoothness' in physics form) H1 make smooth WINNERS (top 30 % ret60, low-U tercile) beat jumpy winners (high-U tercile) by ≥ +0.19, and H2 make smooth LOSERS (bottom 30 %) trail jumpy losers by ≤ −0.19 (Book60 market excess)?",
+ "honesty": "Seen before: MOM60_FWD sealed (forward, 60-d momentum, no path shape); CURVE_V1 (acceleration / ride) no edge; physics rows 0/15; XIBLI 0/8 today. Frog-in-the-pan (Da, Gurun & Warachka 2014) is published on 12-month US momentum. Feature-only facts seen before sealing: 6,319,901 rows on 1,153 dates (every 5th), U60 median 1.55, Spearman(U60, ret60) 0.008, (U60, |ret60|) 0.087, (U60, ATR%) 0.037 → redundancy check passed.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame, protocol_v2/book2.py",
+  "features": "features.py → data/strain.parquet (ticker, d, ret20/U20, ret60/U60, ret120/U120, atrp) on every 5th global trading date; causal (bars ≤ t). Verified against a direct OLS (random walk U ≈ 1.5, smooth trend ≈ 0.24).",
+  "strain_sha256_16": "7fd648e1db97e812"
+ },
+ "universe": "Book21.ok, finite M; per date the eligible rows are ranked: winners = ret60 percentile ≥ 0.70, losers ≤ 0.30; U tercile WITHIN the group on that date",
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars. Δ = per low-U event M − mean M of the high-U events of the same group in its cell (year × price band × ATR% quintile × ret60 quintile of the date), same window; no-control events dropped and counted.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window (60-bar horizon inside). HOLDOUT counts: sign required."
+ },
+ "tests": {"H1": "winners: low-U − high-U (side +1)", "H2": "losers: low-U − high-U (side −1)", "k": 2, "alpha": 0.025},
+ "first_test": {"rule": "redundancy |Spearman(U60, ret60)| > 0.8 → STOP all (feature-only: 0.008, passed). H1 STOP if MINE Δ < +0.19; H2 STOP if MINE Δ > −0.19. Final; numbers still reported.", "h1_mine_min": 0.19, "h2_mine_max": -0.19},
+ "bar": "H1 SUPPORTED: pooled 2004-21 Δ ≥ +0.19 AND block bound (mean block 20 d, α 0.025, side +) > 0 AND MINE, VERIFY, HOLDOUT Δ > 0; WEAK: Δ > 0 with day bound > 0; else NULL. H2 the mirror (Δ ≤ −0.19, side −).",
+ "action": "nothing changes in Brain / V4 / board; SUPPORTED → forward-seal proposal (U as a rank tilt inside momentum / a veto on smooth losers), user ✅ needed",
+ "descriptive": ["the same contrasts on 20 and 120 bars (plateau check, no verdict)", "low-U and high-U arm M per window, all winners / losers M", "U terciles over ALL stocks", "price bands, years, top-20 removed"],
+ "seed": 20261124
+}

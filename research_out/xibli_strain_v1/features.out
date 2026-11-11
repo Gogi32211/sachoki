@@ -1,0 +1,9 @@
+0 [5s]
+/Users/sachoki/Desktop/sachoki-desktop/research_out/xibli_strain_v1/features.py:25: RuntimeWarning: divide by zero encountered in divide
+  U[t] = np.where(sig > 0, rv / (sig * sig) / 2.0, np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/xibli_strain_v1/features.py:25: RuntimeWarning: invalid value encountered in divide
+  U[t] = np.where(sig > 0, rv / (sig * sig) / 2.0, np.nan)
+4000 [7s]
+8000 [9s]
+20000 [14s]
+rows 6319901 dates 1153 U60 median 1.551 rho(U60,ret60) 0.008 rho(U60,|ret60|) 0.087 rho(U60,atrp) 0.037 [17s]
