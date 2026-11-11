@@ -1,0 +1,27 @@
+{
+ "name": "XIBLI_TURN_V1",
+ "sealed": "2026-11-11",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-11 after XIBLI_V1 0/3: 'iqneb es signalebi, gansakutrebit cisferi burtulebi, ubralod dones gansazRvravs da rodesac iqneba Semobruneba am donis zemot ukve moxdes yidva' → 5-line plan → 'ki, daiwye'",
+ "question": "If the 🔵 HOLD bar (Pine 261111_GAP_ACC v2) only sets a level L = its low and the buy comes on the first turn above it (close > previous high within 20 bars, level not broken by > 1 %), does H1 that entry beat the same-day market by ≥ +0.19 pp (Book60) on 2004-21, and H2 beat the same turn rule from an ORDINARY base day used as the level?",
+ "honesty": "Seen before: XIBLI_V1 0/3 (HOLD entered directly −0.07 MINE, ≈ base days); a post-hoc stop simulation (HOLD + stop under its low) ≈ 0 raw; TURN 'bottom then up' NULL; waiting for confirmation cost −1.6 pp (UDN); floor-entry ≫ exit-entry. Turn counts seen before sealing (no outcomes): hold 165,839 unique turn bars, base 758,590; median wait 1 / 2 bars.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame, protocol_v2/book2.py",
+  "features": "features.py → data/turn.parquet (ticker, d = turn bar, d_level, kind hold/base, wait, risk_pct) from ../xibli_v1/data/events.parquet (seal ceb13fccfba9b566 features). Causal.",
+  "turn_sha256_16": "323a68d25f6a00ed"
+ },
+ "universe": "Book21.ok, finite M; one event per (turn row, kind)",
+ "measure": "M = Book60 raw % (entry next open after the turn bar, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars. H2 Δ = per HOLD-turn M − mean M of base-turns in its cell (year × price band × ATR% quintile), same window; no-control events dropped and counted.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window (60-bar horizon inside). HOLDOUT counts: sign required for SUPPORTED."
+ },
+ "tests": {"H1": "hold-turn vs market", "H2": "hold-turn minus base-turn (same cell)", "k": 2, "alpha": 0.025, "side": "+1"},
+ "first_test": {"rule": "STOP (final, both hypotheses) if MINE hold-turn M < +0.19; numbers still reported", "mine_min": 0.19},
+ "bar": "H1: verdict_v3 SUPPORTED on 2004-21 (M ≥ +0.19, block bound α 0.025 > 0, ≥ 200 days, ≥ 100 tickers) AND MINE, VERIFY M > 0 AND HOLDOUT M > 0 → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL. H2: pooled 2004-21 Δ ≥ +0.10 AND block bound α 0.025 > 0 AND MINE, VERIFY Δ > 0 AND HOLDOUT Δ > 0 → SUPPORTED; Δ > 0 with day bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board; SUPPORTED on both → forward seal proposed to the user",
+ "descriptive": ["base-turn M per window", "HOLD entered directly (XIBLI_V1 events) per window", "wait 1 / 2-5 / 6-20", "risk_pct terciles", "price bands, years, top-20 removed"],
+ "seed": 20261124
+}
