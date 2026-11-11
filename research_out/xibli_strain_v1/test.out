@@ -1,0 +1,9 @@
+[   44s] rows on frame (eligible) 2819811
+[   51s] H1 NULL (first-test STOP) {'MINE': -0.817, 'VERIFY': -0.256, 'HOLDOUT': -0.624} {'delta': -0.513, 'n': 213320, 'days': 898, 'tickers': 7559, 'dropped': 0, 'block_bound': -0.863, 'day_bound': -0.669, 'years_side': '6/18'} lowU {'MINE': -0.561, 'VERIFY': 0.237, 'HOLDOUT': -0.326} highU {'MINE': 0.076, 'VERIFY': 0.382, 'HOLDOUT': 0.337}
+[   52s] H2 NULL (first-test STOP) {'MINE': 0.21, 'VERIFY': 0.34, 'HOLDOUT': 0.781} {'delta': 0.28, 'n': 212901, 'days': 887, 'tickers': 7255, 'dropped': 1, 'block_bound': 0.617, 'day_bound': 0.429, 'years_side': '7/18'} lowU {'MINE': 0.137, 'VERIFY': -0.43, 'HOLDOUT': -0.219} highU {'MINE': -0.177, 'VERIFY': -0.903, 'HOLDOUT': -1.016}
+[   55s] N20 winners {'MINE': -0.312, 'VERIFY': -0.119, 'HOLDOUT': 0.231, 'pooled': -0.207, 'bb': -0.423}
+[   57s] N20 losers {'MINE': 0.274, 'VERIFY': 0.071, 'HOLDOUT': 0.423, 'pooled': 0.164, 'bb': 0.379}
+[   59s] N120 winners {'MINE': -0.883, 'VERIFY': 0.058, 'HOLDOUT': 0.209, 'pooled': -0.37, 'bb': -0.762}
+[   61s] N120 losers {'MINE': 0.387, 'VERIFY': 0.686, 'HOLDOUT': 0.413, 'pooled': 0.55, 'bb': 0.871}
+[   63s] U60 terciles all stocks {'U0': {'MINE': -0.089, 'VERIFY': 0.098, 'HOLDOUT': 0.128}, 'U1': {'MINE': 0.061, 'VERIFY': 0.036, 'HOLDOUT': 0.027}, 'U2': {'MINE': 0.019, 'VERIFY': -0.06, 'HOLDOUT': -0.062}}
+[   63s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}
