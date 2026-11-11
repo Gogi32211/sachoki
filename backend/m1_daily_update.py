@@ -22,9 +22,15 @@ import pandas as pd
 import hist_1m_fetch as H
 import hist_backfill_fetch as G
 
-def _yesterday() -> str:
+def _last_complete() -> str:
+    """Last New York date whose session is fully over, extended hours included (the 1m files hold pre / post market up to
+    20:00 ET). 2026-11-11 (user "ki, gaaswore"): this was always "yesterday (ET)", but the nightly step runs ~07:40 Tbilisi
+    = ~22:40 ET (winter) / ~23:40 ET (summer), after the day's post-market, so the archive lagged the 1D DB by one session.
+    Now: today (ET) once it is past 20:15 ET, else yesterday — a session is still never stored while it is trading."""
     import zoneinfo
-    return (datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York")).date() - datetime.timedelta(days=1)).isoformat()
+    now = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
+    d = now.date() if (now.hour, now.minute) >= (20, 15) else now.date() - datetime.timedelta(days=1)
+    return d.isoformat()
 
 
 def grouped(last: str) -> dict:
@@ -103,7 +109,7 @@ def refetch(task) -> tuple[str, int]:
 
 def main():
     a = sys.argv[1:]; thr = int(a[a.index("--threads") + 1]) if "--threads" in a else 16
-    last = _yesterday(); t0 = time.time()
+    last = _last_complete(); t0 = time.time()
     if "--no-grouped" not in a:
         g = grouped(last); print("grouped daily:", g or "up to date", flush=True)
     if "--no-1m" in a:
