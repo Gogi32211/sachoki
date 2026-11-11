@@ -229,6 +229,17 @@
   }
  },
  {
+  "dir": "coil250_fwd_v1",
+  "name": "COIL250_FWD_V1",
+  "sealed": "2026-11-11",
+  "seal": "e1c4f74b7e2fe1fb",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "coil_w_v1",
   "name": "COIL_W_V1",
   "sealed": "2026-10-26",
