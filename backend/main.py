@@ -475,7 +475,7 @@ def health():
 
 
 @app.get("/api/system/busy")
-async def api_system_busy():
+def api_system_busy():   # sync → threadpool; never on the event loop
     """⏳ what heavy work runs now — the bar on every page (user 2026-11-11). async + file/ps reads only, so it does not
     wait for a threadpool slot behind heavy sync handlers; in-process state (heavy lock, analytics jobs) added here."""
     import system_busy

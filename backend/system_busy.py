@@ -36,7 +36,23 @@ def _tail(path, n=65536):
         return ""
 
 
+try:                       # inside the backend: NO fork. fork() from a threaded process with OpenBLAS workers deadlocks
+    import psutil             # (atfork → blas_thread_shutdown_ joins a worker that waits on the GIL; seen 2026-11-11 18:36)
+except Exception:             # the Claude prompt hook runs /usr/bin/python3 without psutil → pgrep there (a 1-thread process)
+    psutil = None
+
+
 def _pgrep(pat):
+    if psutil is not None:
+        rx, me, out = re.compile(pat), os.getpid(), []
+        for p in psutil.process_iter(["pid", "cmdline"]):
+            try:
+                cl = " ".join(p.info["cmdline"] or [])
+            except Exception:
+                continue
+            if p.info["pid"] != me and rx.search(cl):
+                out.append(p.info["pid"])
+        return out
     try:
         out = subprocess.run(["pgrep", "-f", pat], capture_output=True, text=True, timeout=2).stdout.split()
         return [int(p) for p in out if int(p) != os.getpid()]
@@ -45,6 +61,11 @@ def _pgrep(pat):
 
 
 def _swap_gb():
+    if psutil is not None:
+        try:
+            return round(psutil.swap_memory().used / 2**30, 1)
+        except Exception:
+            return None
     try:
         s = subprocess.run(["sysctl", "-n", "vm.swapusage"], capture_output=True, text=True, timeout=2).stdout
         m = re.search(r"used = ([\d.]+)M", s)
