@@ -44,19 +44,30 @@ echo "  ბაზის ბოლო თარიღი განახლებ
 RUN_STARTED="$(date -u '+%Y-%m-%dT%H:%M:%S')"
 
 # 2) უკვე მუშაობს?
-running=$(curl -s "$BASE/incremental-update/status" | python3 -c "import sys,json;print(json.load(sys.stdin)['running'])" 2>/dev/null)
+running=$(curl -s --max-time 20 "$BASE/incremental-update/status" | python3 -c "import sys,json;print(json.load(sys.stdin)['running'])" 2>/dev/null)
 if [ "$running" = "True" ]; then
   echo "⏳ განახლება უკვე მიდის — სტატუსს ვადევნებ თვალს…"
 else
   echo "🚀 ვუშვებ განახლებას (sp500 + nasdaq + russell2k)…"
-  curl -s -X POST "$BASE/incremental-update" -H "Content-Type: application/json" \
+  curl -s --max-time 60 -X POST "$BASE/incremental-update" -H "Content-Type: application/json" \
        -d "{\"universes\":$UNIVERSES}" >/dev/null
   sleep 2
 fi
 
 # 3) ვადევნებ თვალს დასრულებამდე
+# 2026-11-11: every curl here is bounded (--max-time) and so is the loop. That morning the backend deadlocked and
+# this poll (no --max-time) hung for hours. Now: 20 min of no answer in a row → give up loudly (the date check in
+# step 5 then fails), and a hard cap of 8 h for the whole delta (normal: 2-4 h).
+nofail=0; loop_start=$(date +%s)
 while true; do
-  s=$(curl -s "$BASE/incremental-update/status")
+  s=$(curl -s --max-time 20 "$BASE/incremental-update/status")
+  if [ -z "$s" ]; then
+    nofail=$((nofail + 1))
+    [ $nofail -ge 40 ] && { echo "⚠ backend 20 წთ არ პასუხობს — ვჩერდები (ბაზის თარიღს ქვემოთ ვამოწმებ)"; break; }
+  else
+    nofail=0
+  fi
+  [ $(( $(date +%s) - loop_start )) -ge 28800 ] && { echo "⚠ 1D დელტა 8 სთ-ზე მეტია — ვჩერდები (ბაზის თარიღს ქვემოთ ვამოწმებ)"; break; }
   fin=$(echo "$s" | python3 -c "import sys,json;print(not json.load(sys.stdin)['running'])" 2>/dev/null)
   echo "$s" | python3 -c "import sys,json;p=json.load(sys.stdin)['progress'];print(f\"  [{p['stage']}] {p['done']}/{p['total']} ({p['pct']}%)  +{p['new_rows']} rows · {p['errors']} err\")" 2>/dev/null
   [ "$fin" = "True" ] && break
@@ -67,7 +78,7 @@ done
 #    NOT "succeeded": on a crash the backend stores results={"error": ...} and the old summary
 #    silently printed nothing but "duration: Nones" and carried on to print "✅ მზადაა".
 echo "── summary ─────────────────────────────"
-STATUS_JSON="$(curl -s "$BASE/incremental-update/status")"
+STATUS_JSON="$(curl -s --max-time 20 "$BASE/incremental-update/status")"
 echo "$STATUS_JSON" | "$PY" -c "
 import sys, json
 r = json.load(sys.stdin).get('results', {}) or {}
@@ -120,15 +131,17 @@ if [ "${NO_RESCAN:-0}" != "1" ]; then
   # for 5h and never reached the intraday phase or the GEX logger. Empty now means "still
   # running", and every wait below is bounded so a broken endpoint costs minutes, not a night.
   _running() { curl -s --max-time 8 "$API/ultra-scan/status" | python3 -c "import sys,json;print(json.load(sys.stdin).get('running',True))" 2>/dev/null || echo True; }
-  _snap() { curl -s --max-time 8 "$API/ultra-scan/results?universe=$1&tf=1d" | python3 -c "import sys,json;print(json.load(sys.stdin).get('last_scan',''))" 2>/dev/null; }
+  # _snap: 60 s — the first /results serve after a scan attaches the v3 axes and took >30 s (2026-11-11), so the old
+  # 8 s limit reported "NOT refreshed (no snapshot returned)" for scans that had worked.
+  _snap() { curl -s --max-time 60 "$API/ultra-scan/results?universe=$1&tf=1d" | python3 -c "import sys,json;print(json.load(sys.stdin).get('last_scan',''))" 2>/dev/null; }
   for u in sp500 nasdaq russell2k; do
     printf "  🔄 %-10s" "$u"
     # 1) wait for any in-flight scan to clear so our trigger isn't rejected (409)
     for i in $(seq 1 100); do [ "$(_running)" = "False" ] && break; sleep 3; done
     old=$(_snap "$u")
     # 2) trigger (retry once if it 409s because a scan slipped in)
-    resp=$(curl -s -X POST "$API/ultra-scan/trigger?universe=$u&tf=1d")
-    echo "$resp" | grep -q "already running" && { for i in $(seq 1 100); do [ "$(_running)" = "False" ] && break; sleep 3; done; curl -s -X POST "$API/ultra-scan/trigger?universe=$u&tf=1d" >/dev/null; }
+    resp=$(curl -s --max-time 30 -X POST "$API/ultra-scan/trigger?universe=$u&tf=1d")
+    echo "$resp" | grep -q "already running" && { for i in $(seq 1 100); do [ "$(_running)" = "False" ] && break; sleep 3; done; curl -s --max-time 30 -X POST "$API/ultra-scan/trigger?universe=$u&tf=1d" >/dev/null; }
     sleep 3
     # 3) wait for THIS scan to finish (default-True on status hiccup → never break early)
     for i in $(seq 1 180); do
