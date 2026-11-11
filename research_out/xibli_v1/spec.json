@@ -1,0 +1,31 @@
+{
+ "name": "XIBLI_V1",
+ "sealed": "2026-11-11",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-11: Timoshenko 'Theory of Structures' → physics laws for new signals named XIBLI; own Pine 261111_GAP_ACC → 3 defects found, v2 written (BRK armed by score[1], HOLD only after scWin) → 5-line plan → 'ki, daiwye' (after the Brain routine finished)",
+ "question": "After a ≥5 % gap-down (or a selling climax) and an accumulation base, does H1 the BRK breakout or H2 the quiet HOLD retest of the panic low (Pine 261111_GAP_ACC v2, default inputs) beat the same-day market by ≥ +0.19 pp (Book60) on 2004-21, and more than ordinary days of the same bases? H3 (physics): on HOLD events, is a LONG base (≥ 30 bars) better ('stored energy', +) or worse ('Euler buckling', P_cr ∝ 1/L², −) than a SHORT base (6-15 bars)?",
+ "honesty": "Seen before: PHYS_VOL7_LADDERS_V1 0/15 and PHYS_SEQ15_V1 0/100 (physics rows); CHARGED: quiet / dry-up before spikes subtracts; ACCUM_HJW base breakouts −0.22; SPRING_BO_RETEST_V1 0/2; Coil-Floor floor-entry +0.56 on 20 y (the cousin). The Pine was written on 2022-26 charts by intuition; no outcome of these events has been looked at. Event counts were seen before sealing (features only): brk 726, hold 282,920, base-control 1,840,750.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet, split-adjusted, 0 duplicate (ticker,d), max d 2026-10-28), protocol_v2/book2.py",
+  "features": "features.py → data/events.parquet (ticker = chain, d, kind ∈ brk / hold / base, age, score, trig G/C, spring, tight, sV, sU, drop) + data/bases.parquet (d0, trig, end, end_age). Bar-by-bar port of pine/261111_GAP_ACC_v2.pine with its default inputs; causal (bars ≤ t only). 'base' = live-base bars with age > 5, age % 3 == 0, not brk / hold (the control pool).",
+  "events_sha256_16": "f6d2e7fab80eae5a",
+  "bases_sha256_16": "669e8332f6c42d31"
+ },
+ "universe": "Book21.ok, finite M; one event per (row, kind)",
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars (Book21.market_excess). Δ vs base days: per event M − mean M of the 'base' control bars in its cell (year × price band × ATR% quintile) in the same window; events without a control in the cell dropped and counted.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi. HOLDOUT COUNTS this time (the idea was not fitted on outcomes): sign required for SUPPORTED."
+ },
+ "tests": {"H1": "brk", "H2": "hold", "H3": "hold age ≥ 30 minus hold age 6-15 (two-sided)", "k": 3, "alpha_one_sided": 0.0167, "alpha_H3_each_side": 0.0083, "side_H1_H2": "+1"},
+ "first_test": {"rule": "H1/H2: STOP if the share of 2004-21 events with a 🧊Coil-Floor or Spring fire (edge_hist_v1/fires.parquet, any variant) on the same chain within ±5 bars > 0.80 (a rebrand), OR MINE M < +0.19. H3: STOP if |MINE Δ| < +0.19. A STOP is final; numbers still reported.", "overlap_max": 0.80, "mine_min": 0.19},
+ "bar_mkt": 0.19,
+ "delta_min": 0.10,
+ "H3": {"short": [6, 15], "long": 30, "first_test_abs": 0.19},
+ "bar": "H1/H2 on MINE+VERIFY pooled: verdict_v3 SUPPORTED (M ≥ +0.19, block bound mean block 20 d at α 0.0167 > 0, ≥ 200 days, ≥ 100 tickers) AND MINE M > 0 AND VERIFY M > 0 AND Δ vs base days ≥ +0.10 in MINE and in VERIFY AND HOLDOUT M > 0 with ≥ 100 events → SUPPORTED. verdict_v3 SUPPORTED + halves but Δ fails → BASE_NOT_SIGNAL. verdict_v3 SUPPORTED/WEAK otherwise → WEAK. Else NULL. H3 pooled MINE+VERIFY: Δ ≥ +0.19 and block bound (α 0.0083, side +) > 0 and MINE, VERIFY Δ > 0 → ENERGY; Δ ≤ −0.19 and block bound (side −) < 0 and MINE, VERIFY Δ < 0 → EULER; else NULL.",
+ "action": "nothing changes in Brain / V4 / board; SUPPORTED → a forward seal proposed to the user; the Pine can be shown as a Superchart chip only with the user's ✅",
+ "descriptive": ["control base-day M per window", "Δ vs base days pooled with block / day bounds", "near vs not near a named edge", "trigger gap vs climax", "spring 1 vs 0", "score ≥ 50 vs < 25", "price bands, years, top-20 tickers removed", "H3 long / short arms per window", "failure hazard by base age (pure price, 2004-21 bases) — the Euler mechanism", "base end types"],
+ "seed": 20261124
+}

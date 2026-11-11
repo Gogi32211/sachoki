@@ -1,0 +1,191 @@
+//@version=6
+indicator("261111_GAP_ACC v2", overlay=false, max_labels_count=100)
+
+// Gap-down (or selling climax) -> accumulation base -> HOLD retest / breakout.
+// Score = 100 * duration * (0.35 * tightness + 0.25 * volume dry-up + 0.25 * up-volume share + 0.15 * spring)
+// "Stored energy" idea: the longer, tighter and quieter the base after the panic, the larger the potential move.
+//
+// v2 (2026-11-11), two fixes:
+//  1. BRK is armed by the PREVIOUS bar's score (score[1]). In v1 the breakout bar's own heavy volume entered the 5-bar
+//     volume average, cut the dry-up part and pushed the score under the threshold on that same bar, so the strongest
+//     breakouts never printed BRK.
+//  2. HOLD needs age > scWin. Inside the selling-climax window the panic low is moved down to every new low, so in v1
+//     "retest of the panic low" was true on any bar still making new lows (bars 3-5 of a falling market).
+// Not changed: inside the scWin window a spring cannot fire either (same reason: the panic low follows the low). Inputs
+// are identical to v1 and in the same order, so saved settings carry over.
+
+// ---- inputs (append new inputs only at the END of this list) ----
+gapPct = input.float(5.0, "Min gap down %", minval=0.5, step=0.5)
+maxAge = input.int(60, "Max bars since gap", minval=10)
+minAge = input.int(8, "Min bars in base", minval=3)
+durFull = input.int(30, "Bars for full duration score", minval=5)
+tightMax = input.float(0.6, "Base range / drop size = zero score", minval=0.1, step=0.05)
+undercut = input.float(3.0, "Max undercut of panic low %", minval=0.0, step=0.5)
+volLen = input.int(50, "Volume avg length", minval=10)
+brkVolX = input.float(1.5, "Breakout volume x avg", minval=1.0, step=0.1)
+armThr = input.float(50.0, "Armed score threshold", minval=1.0, maxval=100.0)
+showTable = input.bool(true, "Show table")
+failBars = input.int(3, "Closes below panic low (minus undercut) to fail", minval=1)
+scWin = input.int(5, "Bars after gap while panic low may keep falling", minval=0)
+climaxX = input.float(2.0, "Climax volume x avg (no-gap trigger)", minval=1.0, step=0.1)
+lowLen = input.int(60, "Lookback for climax low (no-gap trigger)", minval=10)
+holdTol = input.float(3.0, "Retest zone above panic low % (HOLD signal)", minval=0.5, step=0.5)
+
+// ---- state ----
+var int gapBar = na
+var float gapTop = na
+var float panicLow = na
+var float baseHi = na
+var float baseLo = na
+var float upVol = 0.0
+var float dnVol = 0.0
+var bool springSeen = false
+var int belowCnt = 0
+var string trigger = "-"
+var int lastHold = -100
+
+volAvg = ta.sma(volume, volLen)
+volRecent = ta.sma(volume, 5)
+bool gapDown = open <= close[1] * (1.0 - gapPct / 100.0)
+float prevHi = baseHi
+
+// second trigger (no gap needed): selling climax = new lookback low on heavy volume
+float lowestLow = ta.lowest(low, lowLen)
+float refTop = ta.highest(close, 20)
+bool climax = not na(volAvg) and volume >= climaxX * volAvg and low <= lowestLow
+bool climaxStart = climax and na(gapBar) and not gapDown
+
+if gapDown or climaxStart
+    gapBar := bar_index
+    if gapDown
+        gapTop := close[1]
+        trigger := "GAP"
+    else
+        gapTop := refTop
+        trigger := "CLIMAX"
+    panicLow := low
+    baseHi := na
+    baseLo := na
+    upVol := 0.0
+    dnVol := 0.0
+    springSeen := false
+    belowCnt := 0
+else if not na(gapBar)
+    if na(baseHi)
+        baseHi := high
+        baseLo := low
+    else
+        baseHi := math.max(baseHi, high)
+        baseLo := math.min(baseLo, low)
+    if close >= open
+        upVol += volume
+    else
+        dnVol += volume
+    // selling-climax window: the panic low may extend a few days after the gap
+    if bar_index - gapBar <= scWin
+        panicLow := math.min(panicLow, low)
+    // Wyckoff spring: wick pierces the panic low, close recovers above it
+    if low < panicLow and close > panicLow
+        springSeen := true
+    if close < panicLow * (1.0 - undercut / 100.0)
+        belowCnt += 1
+    else
+        belowCnt := 0
+
+int age = na(gapBar) ? 0 : bar_index - gapBar
+bool active = age >= 1
+float dropSz = active ? gapTop - panicLow : 0.0
+float rng = active ? baseHi - baseLo : 0.0
+
+// ---- component scores (0..1) ----
+float sT = 0.0
+float sV = 0.0
+float sU = 0.0
+float sD = 0.0
+float tight = na
+float volRatio = na
+float upShare = na
+
+if active
+    if dropSz > 0.0
+        tight := rng / dropSz
+    else
+        tight := 1.0
+    sT := math.max(0.0, math.min(1.0, 1.0 - tight / tightMax))
+    if volAvg > 0.0
+        volRatio := volRecent / volAvg
+    else
+        volRatio := 1.0
+    sV := math.max(0.0, math.min(1.0, (1.0 - volRatio) / 0.5))
+    float totVol = upVol + dnVol
+    if totVol > 0.0
+        upShare := upVol / totVol
+    else
+        upShare := 0.5
+    sU := math.max(0.0, math.min(1.0, (upShare - 0.5) / 0.2))
+    sD := math.max(0.0, math.min(1.0, age / float(durFull)))
+
+float sS = springSeen ? 1.0 : 0.0
+float score = active ? 100.0 * sD * (0.35 * sT + 0.25 * sV + 0.25 * sU + 0.15 * sS) : na
+// v2 fix 1: the score as it stood BEFORE this bar (na when the base was not active yesterday)
+float scoreHist = score[1]
+float prevScore = active and age >= 2 ? scoreHist : na
+
+// ---- signals ----
+bool failed = active and belowCnt >= failBars
+bool expired = active and age > maxAge
+bool filled = active and close > gapTop
+bool brk = active and not gapDown and age >= minAge and not na(prevHi) and close > prevHi and volume > brkVolX * volAvg and not na(prevScore) and prevScore >= armThr
+bool armed = active and age >= minAge and score >= armThr and not brk
+
+// HOLD: quiet retest of the panic low that closes back in the upper half of the bar (early signal, before breakout)
+// v2 fix 2: only after the selling-climax window, when the panic low is fixed
+bool testZone = active and age > scWin and low <= panicLow * (1.0 + holdTol / 100.0)
+bool heldClose = close > panicLow and close >= low + 0.5 * (high - low)
+bool quiet = not na(volAvg) and volume < volAvg
+bool holdSig = testZone and heldClose and quiet and age >= 3 and bar_index - lastHold >= 5
+
+if holdSig
+    lastHold := bar_index
+
+if brk or failed or expired or filled
+    gapBar := na
+
+// ---- plots ----
+color col = color.gray
+if armed
+    col := color.green
+else if active and score >= armThr * 0.6
+    col := color.orange
+
+plot(score, "Score", color=col, style=plot.style_columns)
+hline(armThr, "Armed", color=color.green, linestyle=hline.style_dashed)
+plotchar(brk ? score : na, "BRK", "▲", location.absolute, color=color.lime, size=size.small)
+plotchar(holdSig ? score : na, "HOLD", "●", location.absolute, color=color.aqua, size=size.tiny)
+
+// ---- table (black on white) ----
+var table tbl = table.new(position.top_right, 2, 9, bgcolor=color.white, border_color=color.black, border_width=1)
+
+if barstate.islast and showTable
+    table.cell(tbl, 0, 0, "Age (bars)", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 0, str.tostring(age), text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 0, 1, "Gap drop", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 1, active ? str.tostring(dropSz / gapTop * 100.0, "#.0") + "%" : "-", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 0, 2, "Range / drop", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 2, str.tostring(tight, "#.00"), text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 0, 3, "Vol vs avg", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 3, str.tostring(volRatio, "#.00"), text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 0, 4, "Up-vol share", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 4, str.tostring(upShare, "#.00"), text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 0, 5, "Score", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 5, str.tostring(score, "#.0"), text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 0, 6, "Spring", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 6, active and springSeen ? "YES" : "-", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 0, 7, "State", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 7, brk ? "BREAKOUT" : armed ? "ARMED" : active ? "BASING" : "-", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 0, 8, "Trigger", text_color=color.black, bgcolor=color.white)
+    table.cell(tbl, 1, 8, active ? trigger : "-", text_color=color.black, bgcolor=color.white)
+
+alertcondition(armed and not armed[1], "GAP_ACC armed", "Gap-down base armed")
+alertcondition(brk, "GAP_ACC breakout", "Gap-down base breakout")
+alertcondition(holdSig, "GAP_ACC hold", "Base level held on quiet retest")
