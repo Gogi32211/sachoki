@@ -1,0 +1,16 @@
+[    6s] events 327339 break label 323549
+[   54s] H1 NULL (first-test STOP) {'MINE': 0.057, 'VERIFY': 0.127, 'HOLDOUT': -0.535} {'delta': 0.096, 'n': 35523, 'days': 3901, 'dropped': 899, 'block_bound': 0.398, 'day_bound': 0.282, 'years_side': '6/18'}
+[   56s] H2 NULL (first-test STOP) {'MINE': -0.322, 'VERIFY': 2.062, 'HOLDOUT': -1.966} {'delta': 1.008, 'n': 35429, 'days': 3893, 'dropped': 993, 'block_bound': -2.008, 'day_bound': -0.52, 'years_side': '10/18'}
+[   58s] H3 NULL (first-test STOP) {'MINE': (-0.116, 6804), 'VERIFY': (-0.346, 6680), 'HOLDOUT': (-0.023, 5925)} bb -0.766 7/18
+[   58s] all retests {'MINE': (0.162, 33.134), 'VERIFY': (0.241, 29.565), 'HOLDOUT': (0.27, 36.461)}
+[   58s] grid tests2|Dq0 {'MINE': (-1.007, 50.244), 'VERIFY': (-1.395, 36.808), 'HOLDOUT': (-1.503, 52.893)}
+[   58s] grid tests2|Dq1 {'MINE': (-0.019, 38.47), 'VERIFY': (0.528, 36.616), 'HOLDOUT': (0.644, 38.267)}
+[   58s] grid tests2|Dq2 {'MINE': (0.418, 23.529), 'VERIFY': (0.419, 27.233), 'HOLDOUT': (0.149, 29.384)}
+[   58s] grid tests3-4|Dq0 {'MINE': (-0.037, 46.051), 'VERIFY': (-0.34, 41.111), 'HOLDOUT': (-0.343, 47.685)}
+[   58s] grid tests3-4|Dq1 {'MINE': (0.215, 32.647), 'VERIFY': (0.547, 30.319), 'HOLDOUT': (0.415, 33.741)}
+[   58s] grid tests3-4|Dq2 {'MINE': (0.295, 25.588), 'VERIFY': (0.397, 23.929), 'HOLDOUT': (0.361, 31.498)}
+[   58s] grid tests5+|Dq0 {'MINE': (-0.255, 40.473), 'VERIFY': (-0.355, 34.923), 'HOLDOUT': (0.535, 39.815)}
+[   58s] grid tests5+|Dq1 {'MINE': (0.387, 30.185), 'VERIFY': (0.217, 25.63), 'HOLDOUT': (1.099, 32.913)}
+[   58s] grid tests5+|Dq2 {'MINE': (0.61, 28.095), 'VERIFY': (0.442, 24.926), 'HOLDOUT': (0.365, 30.42)}
+[   58s] Dmax hi-lo {'MINE': 0.282, 'VERIFY': 0.243, 'HOLDOUT': -0.533}
+[   58s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)', 'H3': 'NULL (first-test STOP)'}

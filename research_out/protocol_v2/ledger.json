@@ -3506,6 +3506,22 @@
   }
  },
  {
+  "dir": "xibli_fatigue_v1",
+  "name": "XIBLI_FATIGUE_V1",
+  "sealed": "2026-11-11",
+  "seal": "ebb04c90af681549",
+  "k": 3,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.v3_2004_21.": "NULL",
+   "tests.H3.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "xibli_turn_v1",
   "name": "XIBLI_TURN_V1",
   "sealed": "2026-11-11",

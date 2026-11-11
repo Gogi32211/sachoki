@@ -1,0 +1,382 @@
+{
+ "spec": "seal ebb04c90af681549",
+ "tests": {
+  "H1": {
+   "MINE": {
+    "delta": 0.057,
+    "n": 15713,
+    "dropped": 412
+   },
+   "VERIFY": {
+    "delta": 0.127,
+    "n": 19810,
+    "dropped": 487
+   },
+   "HOLDOUT": {
+    "delta": -0.535,
+    "n": 9167,
+    "dropped": 366
+   },
+   "pooled": {
+    "delta": 0.096,
+    "n": 35523,
+    "days": 3901,
+    "dropped": 899,
+    "block_bound": 0.398,
+    "day_bound": 0.282,
+    "years_side": "6/18"
+   },
+   "verdict": "NULL (first-test STOP)",
+   "first_test": {
+    "MINE_delta": 0.057,
+    "STOP": true
+   }
+  },
+  "H2": {
+   "MINE": {
+    "delta": -0.322,
+    "n": 15667,
+    "dropped": 458
+   },
+   "VERIFY": {
+    "delta": 2.062,
+    "n": 19762,
+    "dropped": 535
+   },
+   "HOLDOUT": {
+    "delta": -1.966,
+    "n": 9139,
+    "dropped": 394
+   },
+   "pooled": {
+    "delta": 1.008,
+    "n": 35429,
+    "days": 3893,
+    "dropped": 993,
+    "block_bound": -2.008,
+    "day_bound": -0.52,
+    "years_side": "10/18"
+   },
+   "verdict": "NULL (first-test STOP)",
+   "first_test": {
+    "MINE_delta": -0.322,
+    "STOP": true
+   }
+  },
+  "H3": {
+   "MINE": {
+    "n": 6804,
+    "days": 1517,
+    "tickers": 2774,
+    "M": -0.116,
+    "M_median": -3.28,
+    "raw": -0.602,
+    "up": 41.093,
+    "break_pct": 44.039
+   },
+   "VERIFY": {
+    "n": 6680,
+    "days": 1689,
+    "tickers": 2958,
+    "M": -0.346,
+    "M_median": -4.859,
+    "raw": 1.621,
+    "up": 43.323,
+    "break_pct": 38.581
+   },
+   "HOLDOUT": {
+    "n": 5925,
+    "days": 968,
+    "tickers": 2519,
+    "M": -0.023,
+    "M_median": -6.339,
+    "raw": 0.033,
+    "up": 37.097,
+    "break_pct": 44.812
+   },
+   "v3_2004_21": {
+    "n": 13484,
+    "days": 3206,
+    "tickers": 4637,
+    "raw_mean": 0.499,
+    "raw_median": -6.274,
+    "up": 42.2,
+    "mkt_mean": -0.23,
+    "mkt_median": -3.914,
+    "a2_mean": 0.067,
+    "block_bound": -0.766,
+    "day_bound": -0.646,
+    "years_sign": "7/18",
+    "max_year_share": 0.312,
+    "eras": [
+     {
+      "era": "2004-07",
+      "n": 2181,
+      "days": 685,
+      "mkt": -0.119,
+      "raw": -0.274,
+      "raw_median": -4.583,
+      "up": 42.6,
+      "state": "flat"
+     },
+     {
+      "era": "2008-12",
+      "n": 4623,
+      "days": 832,
+      "mkt": -0.115,
+      "raw": -0.757,
+      "raw_median": -15.15,
+      "up": 40.4,
+      "state": "flat"
+     },
+     {
+      "era": "2013-17",
+      "n": 2836,
+      "days": 937,
+      "mkt": -1.004,
+      "raw": 0.708,
+      "raw_median": -3.806,
+      "up": 44.5,
+      "state": "against"
+     },
+     {
+      "era": "2018-21",
+      "n": 3844,
+      "days": 752,
+      "mkt": 0.14,
+      "raw": 2.295,
+      "raw_median": -6.107,
+      "up": 42.5,
+      "state": "flat"
+     },
+     {
+      "era": "2022-26",
+      "n": 0
+     }
+    ],
+    "works_in": [],
+    "against_in": [
+     "2013-17"
+    ],
+    "flags": [
+     "one year > 25 % of the edge"
+    ],
+    "verdict": "NULL"
+   },
+   "verdict": "NULL (first-test STOP)",
+   "first_test": {
+    "MINE_M": -0.116,
+    "STOP": true
+   },
+   "bands": {
+    "<21": {
+     "n": 5184,
+     "days": 2136,
+     "tickers": 2425,
+     "M": 0.391,
+     "M_median": -4.23,
+     "raw": 1.303,
+     "up": 41.435,
+     "break_pct": 43.194
+    },
+    "21-89": {
+     "n": 6739,
+     "days": 2365,
+     "tickers": 2940,
+     "M": -0.018,
+     "M_median": -3.097,
+     "raw": 0.478,
+     "up": 44.116,
+     "break_pct": 38.859
+    },
+    ">=89": {
+     "n": 1561,
+     "days": 1013,
+     "tickers": 751,
+     "M": -3.206,
+     "M_median": -6.173,
+     "raw": -2.075,
+     "up": 36.451,
+     "break_pct": 45.863
+    }
+   },
+   "top20_removed": {
+    "n": 13176,
+    "days": 3173,
+    "tickers": 4617,
+    "M": -0.169,
+    "M_median": -3.813,
+    "raw": 0.561,
+    "up": 42.433,
+    "break_pct": 41.133
+   }
+  }
+ },
+ "descriptive": {
+  "grid_M_break": {
+   "tests2|Dq0": {
+    "MINE": [
+     -1.007,
+     50.244
+    ],
+    "VERIFY": [
+     -1.395,
+     36.808
+    ],
+    "HOLDOUT": [
+     -1.503,
+     52.893
+    ]
+   },
+   "tests2|Dq1": {
+    "MINE": [
+     -0.019,
+     38.47
+    ],
+    "VERIFY": [
+     0.528,
+     36.616
+    ],
+    "HOLDOUT": [
+     0.644,
+     38.267
+    ]
+   },
+   "tests2|Dq2": {
+    "MINE": [
+     0.418,
+     23.529
+    ],
+    "VERIFY": [
+     0.419,
+     27.233
+    ],
+    "HOLDOUT": [
+     0.149,
+     29.384
+    ]
+   },
+   "tests3-4|Dq0": {
+    "MINE": [
+     -0.037,
+     46.051
+    ],
+    "VERIFY": [
+     -0.34,
+     41.111
+    ],
+    "HOLDOUT": [
+     -0.343,
+     47.685
+    ]
+   },
+   "tests3-4|Dq1": {
+    "MINE": [
+     0.215,
+     32.647
+    ],
+    "VERIFY": [
+     0.547,
+     30.319
+    ],
+    "HOLDOUT": [
+     0.415,
+     33.741
+    ]
+   },
+   "tests3-4|Dq2": {
+    "MINE": [
+     0.295,
+     25.588
+    ],
+    "VERIFY": [
+     0.397,
+     23.929
+    ],
+    "HOLDOUT": [
+     0.361,
+     31.498
+    ]
+   },
+   "tests5+|Dq0": {
+    "MINE": [
+     -0.255,
+     40.473
+    ],
+    "VERIFY": [
+     -0.355,
+     34.923
+    ],
+    "HOLDOUT": [
+     0.535,
+     39.815
+    ]
+   },
+   "tests5+|Dq1": {
+    "MINE": [
+     0.387,
+     30.185
+    ],
+    "VERIFY": [
+     0.217,
+     25.63
+    ],
+    "HOLDOUT": [
+     1.099,
+     32.913
+    ]
+   },
+   "tests5+|Dq2": {
+    "MINE": [
+     0.61,
+     28.095
+    ],
+    "VERIFY": [
+     0.442,
+     24.926
+    ],
+    "HOLDOUT": [
+     0.365,
+     30.42
+    ]
+   }
+  },
+  "all_retests": {
+   "MINE": {
+    "n": 41454,
+    "days": 2128,
+    "tickers": 4368,
+    "M": 0.162,
+    "M_median": -1.662,
+    "raw": 0.1,
+    "up": 47.125,
+    "break_pct": 33.134
+   },
+   "VERIFY": {
+    "n": 46595,
+    "days": 2175,
+    "tickers": 4908,
+    "M": 0.241,
+    "M_median": -1.135,
+    "raw": 1.328,
+    "up": 49.935,
+    "break_pct": 29.565
+   },
+   "HOLDOUT": {
+    "n": 28924,
+    "days": 1132,
+    "tickers": 3968,
+    "M": 0.27,
+    "M_median": -3.928,
+    "raw": 0.493,
+    "up": 43.777,
+    "break_pct": 36.461
+   }
+  },
+  "Dmax_hi_minus_lo": {
+   "MINE": 0.282,
+   "VERIFY": 0.243,
+   "HOLDOUT": -0.533
+  }
+ }
+}
