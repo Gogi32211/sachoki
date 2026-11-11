@@ -1,0 +1,132 @@
+{
+ "spec": "seal 9eb0902a793fb52a",
+ "agreement_rsp20_vs_sector_rs": 0.831,
+ "tests": {
+  "H1": {
+   "MINE": {
+    "coef": -0.169,
+    "nw_t": -0.929,
+    "days": 390
+   },
+   "VERIFY": {
+    "coef": -0.477,
+    "nw_t": -2.581,
+    "days": 453
+   },
+   "HOLDOUT": {
+    "coef": 0.19,
+    "nw_t": 0.854,
+    "days": 226
+   },
+   "2004-21": {
+    "coef": -0.335,
+    "nw_t": -2.536,
+    "days": 843
+   },
+   "factor_rs_sector_with_peer": {
+    "MINE": {
+     "coef": 0.057,
+     "nw_t": 0.276,
+     "days": 390
+    },
+    "VERIFY": {
+     "coef": 0.693,
+     "nw_t": 3.911,
+     "days": 453
+    },
+    "HOLDOUT": {
+     "coef": 0.842,
+     "nw_t": 2.106,
+     "days": 226
+    },
+    "2004-21": {
+     "coef": 0.399,
+     "nw_t": 2.833,
+     "days": 843
+    }
+   },
+   "first_test": {
+    "MINE_coef": -0.169,
+    "STOP": true
+   },
+   "verdict": "NULL (first-test STOP)"
+  },
+  "H2": {
+   "MINE": {
+    "delta": -0.033,
+    "n": 368973,
+    "M_intact": -0.045,
+    "M_broken": 0.085
+   },
+   "VERIFY": {
+    "delta": 0.029,
+    "n": 443082,
+    "M_intact": 0.462,
+    "M_broken": 0.71
+   },
+   "HOLDOUT": {
+    "delta": -0.778,
+    "n": 218419,
+    "M_intact": 0.738,
+    "M_broken": 1.469
+   },
+   "pooled": {
+    "delta": 0.001,
+    "n": 812055,
+    "days": 841,
+    "dropped": 0,
+    "block_bound": -0.302,
+    "day_bound": -0.104,
+    "years_pos": "6/17"
+   },
+   "first_test": {
+    "MINE_delta": -0.033,
+    "STOP": true
+   },
+   "verdict": "NULL (first-test STOP)"
+  }
+ },
+ "descriptive": {
+  "rsp10": {
+   "H1": {
+    "MINE": -0.312,
+    "VERIFY": -0.462,
+    "HOLDOUT": 0.101
+   },
+   "H2": {
+    "MINE": -0.136,
+    "VERIFY": -0.057,
+    "HOLDOUT": -0.506
+   }
+  },
+  "rsp40": {
+   "H1": {
+    "MINE": -0.004,
+    "VERIFY": -0.416,
+    "HOLDOUT": 0.14
+   },
+   "H2": {
+    "MINE": 0.163,
+    "VERIFY": 0.154,
+    "HOLDOUT": -1.041
+   }
+  },
+  "rsp20w60": {
+   "H1": {
+    "MINE": -0.096,
+    "VERIFY": -0.19,
+    "HOLDOUT": 0.174
+   },
+   "H2": {
+    "MINE": 0.059,
+    "VERIFY": 0.157,
+    "HOLDOUT": -0.794
+   }
+  },
+  "rsp20_without_sector_rs_control": {
+   "MINE": -0.109,
+   "VERIFY": -0.176,
+   "HOLDOUT": 0.602
+  }
+ }
+}

@@ -229,6 +229,20 @@
   }
  },
  {
+  "dir": "cluster_rs_v1",
+  "name": "CLUSTER_RS_V1",
+  "sealed": "2026-11-12",
+  "seal": "9eb0902a793fb52a",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "coil250_fwd_v1",
   "name": "COIL250_FWD_V1",
   "sealed": "2026-11-11",
