@@ -1,0 +1,28 @@
+{
+ "name": "XIBLI_FATIGUE_V1",
+ "sealed": "2026-11-11",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-11: XIBLI physics family (Timoshenko) → after XIBLI_V1 0/3 and XIBLI_TURN_V1 0/2: 'ki, dawere gegma daRlilobaze' → 5-line plan (Miner / Basquin m=3 / endurance limit on support levels) → 'ki, daiwye'",
+ "question": "At a support retest (Zone-Retest-style level), does the accumulated fatigue damage D of the level (Miner's rule over prior visits, Basquin m = 3, endurance limit 0.25 ATR) at the SAME number of tests H1 lower the Book60 market excess (veto), H2 raise the share of level failures, and H3 do many light touches (≥ 3 tests, low D) beat the market?",
+ "honesty": "Seen before: Zone-Retest (repeat test > first touch, 2021-26), Key-level gate (deep wick −0.53), 20-y core edges ~+0.5 only, XIBLI_V1/XIBLI_TURN_V1 nulls. m = 3 and the 0.25-ATR endurance limit are engineering defaults fixed before any outcome. Feature-only facts seen before sealing: 327,339 events, tests 2/3/4/5/6+ = 82.6k/80.5k/62.8k/43.0k/58.4k, D > 0 in 93.9 %, Spearman(D, tests) 0.445 (redundancy check passed: < 0.8).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame, protocol_v2/book2.py",
+  "features": "features.py → data/events.parquet (ticker, d, S level, tests, D, Dmax, atrp). Level S_t = min(low[t-27..t-3]); zone low ≤ S × 1.03; visit = run of in-zone bars; amplitude = max (S × 1.03 − low) / ATR14 in the visit; damage (amp / 0.25)^3 if amp ≥ 0.25; D = Σ over prior visits in t-60..t-1; event = a new visit that holds (close > S, green, low ≥ 0.9 S) with ≥ 1 prior visit. Causal.",
+  "events_sha256_16": "376c2bb4ae6acec8"
+ },
+ "universe": "Book21.ok, finite M; one event per row",
+ "strata": "tests 2 / 3-4 / 5+ ; D terciles computed WITHIN each stratum over all events (feature-only cut points)",
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars. Contrast Δ = per HIGH-D event value − mean value of LOW-D events in the same cell (year × price band × ATR% quintile × tests stratum), same window; no-control events dropped and counted. Break = any close in t+1..t+20 < S × 0.97 (stitched frame, same chain).",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window (60-bar horizon inside). HOLDOUT counts: sign required."
+ },
+ "tests": {"H1": "high-D − low-D Book60 M (veto, side −1)", "H2": "high-D − low-D break share (side +1)", "H3": "tests ≥ 3 and low-D: M vs market (side +1)", "k": 3, "alpha": 0.0167},
+ "first_test": {"rule": "redundancy: Spearman(D, tests) > 0.8 → STOP all (feature-only, 0.445 = pass). H1: MINE Δ > −0.19 → STOP. H2: MINE Δbreak < +3 pp → STOP. H3: MINE M < +0.19 → STOP. A STOP is final; numbers still reported.", "h1_mine_max": -0.19, "h2_mine_min_pp": 3.0, "h3_mine_min": 0.19},
+ "bar": "H1 SUPPORTED (veto): pooled 2004-21 Δ ≤ −0.19 AND block bound (mean block 20 d, α 0.0167, side −) < 0 AND MINE, VERIFY, HOLDOUT Δ < 0; WEAK: Δ < 0 with day bound < 0; else NULL. H2 SUPPORTED: pooled Δbreak ≥ +3 pp AND block bound (side +) > 0 AND MINE, VERIFY, HOLDOUT > 0; else NULL. H3: verdict_v3 SUPPORTED on 2004-21 AND MINE, VERIFY, HOLDOUT M > 0 → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board; H1 SUPPORTED → a forward-seal proposal of a fatigue veto on Zone-Retest-type entries, user ✅ needed",
+ "descriptive": ["M by stratum × D tercile per window", "all retest events M per window (Zone-Retest-style base)", "Dmax (single worst visit) terciles instead of D", "price bands, years, top-20 removed"],
+ "seed": 20261124
+}
