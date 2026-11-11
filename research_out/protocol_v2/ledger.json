@@ -3522,6 +3522,21 @@
   }
  },
  {
+  "dir": "xibli_level_v1",
+  "name": "XIBLI_LEVEL_V1",
+  "sealed": "2026-11-11",
+  "seal": "9f0c493af1355c83",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.v3_2004_21.": "NULL",
+   "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "xibli_strain_fwd_v1",
   "name": "XIBLI_STRAIN_FWD_V1",
   "sealed": "2026-11-11",

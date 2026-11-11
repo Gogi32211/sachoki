@@ -1,0 +1,6 @@
+[   12s] revisits 1834165 decided 1804517
+[   61s] H1 NULL (first-test STOP) {'MINE': -2.014, 'VERIFY': -1.702, 'HOLDOUT': -2.6} {'delta_pp': -1.843, 'n': 53275, 'days': 4376, 'dropped': 0, 'block_bound': -2.893, 'day_bound': -2.555, 'years_pos': '1/18'} sup {'MINE': -2.29, 'VERIFY': -2.059, 'HOLDOUT': -3.191} res {'MINE': -1.543, 'VERIFY': -1.078, 'HOLDOUT': -1.643}
+[   64s] H2 NULL (first-test STOP) {'MINE': (-0.048, 15252), 'VERIFY': (-0.62, 18711), 'HOLDOUT': (0.12, 10921)} ctl {'MINE': -0.044, 'VERIFY': -0.508, 'HOLDOUT': 0.104} Δ {'MINE': -0.005, 'VERIFY': -0.135, 'HOLDOUT': 0.043} bb -0.656 7/18
+[   64s] held % {'hold|sup': {'MINE': 59.489, 'VERIFY': 60.434, 'HOLDOUT': 56.78}, 'hold|res': {'MINE': 55.288, 'VERIFY': 56.008, 'HOLDOUT': 55.68}, 'base|sup': {'MINE': 61.182, 'VERIFY': 62.413, 'HOLDOUT': 59.688}, 'base|res': {'MINE': 56.461, 'VERIFY': 56.343, 'HOLDOUT': 57.41}}
+[   64s] H1 gaps {'gap10-30': {'MINE': -1.878, 'VERIFY': -1.237, 'HOLDOUT': -2.566}, 'gap31-90': {'MINE': -2.432, 'VERIFY': -3.296, 'HOLDOUT': -1.994}, 'gap91-250': {'MINE': -2.174, 'VERIFY': -1.635, 'HOLDOUT': -4.334}}
+[   64s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}
