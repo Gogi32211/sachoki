@@ -64,7 +64,8 @@ def status():
         txt = _tail(LOG)
         start = txt.rfind("START full daily update")
         seg = txt[start:] if start >= 0 else txt
-        stages = re.findall(r"^──── (\[\d/\d\][^─\n]*)", seg, re.M)
+        # every stage header: "──── [1/2] 1D + ULTRA (update_db.sh) ────" and "──── 🔁 EDGE frames re-warm  (16:11:54) ────"
+        stages = re.findall(r"^──── (.+?) ────\s*$", seg, re.M)
         out["nightly"] = {"pid": int(pid), "started": os.path.getmtime(LOCK),
                           "stage": stages[-1].strip() if stages else "start"}
     for pat, label in HEAVY_PROCS:
