@@ -3418,6 +3418,20 @@
   }
  },
  {
+  "dir": "vol_size_v1",
+  "name": "VOL_SIZE_V1",
+  "sealed": "2026-11-12",
+  "seal": "53b79a1f4e0ed89b",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1.": "NULL (first-test STOP: MINE \u0394Sharpe < +0.05)",
+   "H2.": "NULL (first-test STOP: MINE \u0394Sharpe < +0.05)"
+  }
+ },
+ {
   "dir": "voltgt_fwd_v1",
   "name": "VOLTGT_FWD_V1",
   "sealed": "2026-11-05",
