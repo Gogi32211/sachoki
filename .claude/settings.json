@@ -11,6 +11,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/sachoki/Desktop/sachoki-desktop/.claude/hooks/busy_prompt.sh",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

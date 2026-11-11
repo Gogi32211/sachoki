@@ -474,6 +474,26 @@ def health():
     return {"status": "ok", "service": "tz-signal-dashboard", "version": "2.8"}
 
 
+@app.get("/api/system/busy")
+async def api_system_busy():
+    """⏳ what heavy work runs now — the bar on every page (user 2026-11-11). async + file/ps reads only, so it does not
+    wait for a threadpool slot behind heavy sync handlers; in-process state (heavy lock, analytics jobs) added here."""
+    import system_busy
+    s = system_busy.status()
+    try:
+        from heavy_jobs import HEAVY
+        s["heavy_lock"] = HEAVY.locked()
+    except Exception:
+        s["heavy_lock"] = None
+    try:
+        from analytics import jobs as _jobs
+        s["jobs"] = [{"kind": j["kind"], "elapsed": j["elapsed"]} for j in _jobs.listing() if j.get("state") == "running"]
+    except Exception:
+        s["jobs"] = []
+    s["busy"] = bool(s["busy"] or s["jobs"])
+    return s
+
+
 @app.get("/api/edge-audit")
 def api_edge_audit():
     """2026-09-03 research audit of every displayed edge chip, read-only.

@@ -23,6 +23,7 @@ const SuperchartPanel       = lazy(() => import('./components/SuperchartPanel'))
 const BrainPanel            = lazy(() => import('./components/BrainPanel'))
 const AnalyticsConsole      = lazy(() => import('./components/AnalyticsConsole'))
 import MineJobBadge from './components/MineJobBadge'
+import SystemBusyBar from './components/SystemBusyBar'
 const SetupsBoardPanel      = lazy(() => import('./components/SetupsBoardPanel'))
 const AtomicScanPanel       = lazy(() => import('./components/AtomicScanPanel'))
 const AtomicJournalPanel    = lazy(() => import('./components/AtomicJournalPanel'))
@@ -334,6 +335,7 @@ export default function App() {
             </div>
           )}
         </header>
+        <SystemBusyBar />
 
         {/* ── Content area ───────────────────────────────────────────────── */}
         <main className="flex flex-col gap-3 p-3 flex-1 min-w-0">
