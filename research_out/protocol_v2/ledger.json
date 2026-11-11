@@ -3506,6 +3506,21 @@
   }
  },
  {
+  "dir": "xibli_turn_v1",
+  "name": "XIBLI_TURN_V1",
+  "sealed": "2026-11-11",
+  "seal": "4dd2766954a404ef",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "xibli_v1",
   "name": "XIBLI_V1",
   "sealed": "2026-11-11",

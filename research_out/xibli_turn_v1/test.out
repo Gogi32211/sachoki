@@ -1,0 +1,6 @@
+[   54s] first {'MINE_M': 0.052, 'STOP': True}
+[   54s] H1 NULL (first-test STOP) {'MINE': (0.052, -1.666, 20814), 'VERIFY': (-0.404, -1.986, 25629), 'HOLDOUT': (-0.228, -4.041, 14249)} bb -0.466 8/18
+[   54s] H2 NULL (first-test STOP) {'MINE': 0.066, 'VERIFY': 0.049, 'HOLDOUT': 0.066} {'delta': 0.057, 'n': 46443, 'dropped': 0, 'block_bound': -0.18, 'day_bound': -0.108, 'years_pos': '9/18'}
+[   54s] base_turn {'MINE': -0.034, 'VERIFY': -0.485, 'HOLDOUT': -0.262} hold_direct {'MINE': -0.071, 'VERIFY': -0.558, 'HOLDOUT': -0.387}
+[   54s] wait/risk {'wait1': (26615, -0.157), 'wait2-5': (17769, -0.254), 'wait6-20': (2059, -0.277), 'risk<5%': (7063, 0.006), 'risk5-10%': (31346, -0.097), 'risk>10%': (8034, -0.779)}
+[   54s] bands {'<21': (14238, 0.107), '21-89': (26809, 0.061), '>=89': (5396, -2.298)} top20rm -0.196
