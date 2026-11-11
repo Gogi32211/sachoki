@@ -93,6 +93,9 @@ the loop's clock time never changes a fill price — the order of the steps (loo
    Never ask "what next?" — step 3 decides that.
    If the run fires before the 18:35 paper loop (a catch-up or "Run now"), skip 2½. Say so in one line; the 19:15 run
    does it.
+   Since 2026-11-11 the paper loop WAITS for a still-running nightly (`/tmp/sachoki_update.lock`, at most until 23:30):
+   before 2½ check `~/Library/Logs/sachoki_paperloop.log` has today's "paper_loop done"; if it is still waiting, wait for
+   it (or do 2½ in a later run the same evening) — never write FULL decisions before today's STRICT auto-take.
 
 ## 📏 Exit and sizing policy (since 2026-10-26, `brain/policy.py`, user "ki, gamosvla da zomebi gaakete STRICT-shi")
 

@@ -12,6 +12,17 @@ LOG="$HOME/Library/Logs/sachoki_paperloop.log"
 ts() { date '+%Y-%m-%d %H:%M:%S %Z'; }
 
 echo "[$(ts)] paper_loop start" >> "$LOG"
+# 2026-11-11 (user "ki egre gaakete. agar gaichedos sistema"): wait for a still-running nightly update_all.sh — the loop
+# and the nightly's tail (lake build, stores) together pushed the 16 GB machine into swap. The fills read only COMPLETE
+# daily bars (already in once the nightly's 1D step is past), so waiting changes no price. Bounded: at 23:30 Tbilisi go
+# anyway (auto-take must finish on the same Tbilisi date, ROUTINE.md).
+LOCK="/tmp/sachoki_update.lock"; waited=0
+while [ -e "$LOCK" ] && kill -0 "$(cat "$LOCK" 2>/dev/null)" 2>/dev/null; do
+  [ "$(date +%H%M)" -ge 2330 ] && { echo "[$(ts)] nightly still running at 23:30 — going anyway" >> "$LOG"; break; }
+  [ $waited -eq 0 ] && echo "[$(ts)] nightly update still running (pid $(cat "$LOCK")) — waiting for it to finish" >> "$LOG"
+  sleep 60; waited=$((waited + 1))
+done
+[ $waited -gt 0 ] && echo "[$(ts)] waited ${waited} min for the nightly" >> "$LOG"
 # backend up?
 if ! curl -sf --max-time 5 "$BASE/regime" >/dev/null 2>&1; then
   echo "[$(ts)] backend :$PORT down — skip" >> "$LOG"; exit 0
