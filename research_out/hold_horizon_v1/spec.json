@@ -1,0 +1,19 @@
+{
+ "name": "HOLD_HORIZON_V1",
+ "sealed": "2026-11-11",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-11: 'ratom vart chaciklulebi am 60 dgeze?' → 'da sxva kvlevebshic rom gadaviyvanot 12 ze?' → proposed: test the Brain's 60-bar time stop against 120 / 250 bars on the same entries → 'ki, orive gaakete'",
+ "question": "On the same edge-book entries (all 76 setups of the 20-year edge book, one entry per ticker-day), with the same Book exit (entry next open, 15 % hard stop, ATR×12 trail clipped 15-60 %), does a 120-bar (H1) or 250-bar (H2) time stop instead of 60 bars raise the market excess per trade by ≥ +0.19 pp WITHOUT lowering the excess earned per 60 slot-days?",
+ "honesty": "The 60-bar time stop dates from the 2026 summer Edge Replay; EXIT_COMPARE_V1 / ATR×12 law / STOP_MAP_V1 tested stops and trails, never the time stop. Fires = research_out/edge_hist_v1/fires.parquet (2004-01-02 … 2021-09-30, 4,189,825 fires, 2,553,374 unique ticker-days; raw symbols → Book21 rows by sym). No 2022-26 fires exist in that file → no HOLDOUT window. RESID_MOM_V1 (same day) showed 250-bar momentum holds paid only in 2013-26 (descriptive).",
+ "data": {"frame": "Book21 rename-stitched 1D frame (first 2004-01-02, last 2021-12-31), protocol_v2/book2.py", "fires": "../edge_hist_v1/fires.parquet", "fires_sha256_16": "0c7f00d490a91e9c"},
+ "exit": "trail_T = protocol_v2 trail_v2 with the 60-bar end replaced by T (T = 60 reproduces Book60 exactly; checked in the run). Same cost S_.",
+ "measure": "M_T = R_T (raw %) − same-day mean R_T of every Book21-eligible bar under the SAME rule. Δ_T = M_T − M_60 per event (paired, same entries). Capital efficiency CE_T = Σ M_T / Σ bars held × 60 (excess per 60 slot-days) per window.",
+ "universe": "Book21.ok fire rows (one per row), events assigned to a window only when the 250-bar horizon ends inside it (identical event set for every T)",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "purge": "event date >= lo and the bar 250 after entry <= hi"},
+ "tests": {"H1": "T = 120 vs 60", "H2": "T = 250 vs 60", "k": 2, "alpha": 0.025, "side": "+1"},
+ "first_test": {"rule": "per hypothesis STOP if MINE Δ < +0.19 (final; numbers still reported)", "mine_min": 0.19},
+ "bar": "SUPPORTED = pooled 2004-21 Δ_T ≥ +0.19 AND block bound (mean block 20 d, α 0.025, side +) > 0 AND MINE, VERIFY Δ > 0 AND CE_T ≥ CE_60 in MINE and in VERIFY. Δ passes but CE falls → LONGER_BUT_SLOWER (per trade more, per slot-day less — not an account improvement). Δ > 0 with day bound > 0 → WEAK. Else NULL.",
+ "action": "nothing changes in the Brain; SUPPORTED → a proposal to change brain/policy time stop (user ✅) after a forward look",
+ "descriptive": ["share of trades still open at bar 60 under T = 60 (the only trades a longer stop can change)", "raw R_T means / medians", "durable-core families (names with Coil-Floor / 🏆RS / 🕐DR) and the 10 largest setups", "years", "bars held"],
+ "seed": 20261124
+}
