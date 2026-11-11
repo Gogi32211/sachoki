@@ -1,0 +1,28 @@
+{
+ "name": "XIBLI_LEVEL_V1",
+ "sealed": "2026-11-11",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-11 after XIBLI_TURN_V1: ATMU / DIS / AMD charts — every 🔵HOLD level drawn (not picked by eye: 'tvalit ar amomirCevia, yvela movxaze') later acts as support / resistance → 5-line plan → 'ki'",
+ "question": "Is the low of a 🔵HOLD bar (Pine 261111_GAP_ACC v2) a STRONGER later support / resistance than the low of an ordinary day of the same bases? H1: on the first fresh revisit 10-250 bars later the level holds (price moves 2 ATR away on the approach side before 2 ATR through it) ≥ 3 pp more often than a base-day level in the same cell. H2: buying the support revisit of a HOLD level beats the market by ≥ +0.19 (Book60) and the same buy at a base-day level by ≥ +0.10.",
+ "honesty": "Seen before: XIBLI_V1 0/3, XIBLI_TURN_V1 0/2 (HOLD as an entry ≈ market); Zone-Retest / Key-level (a repeatedly tested support holds better, 2021-26); any prior low acts a little as support. The user's charts (ATMU, DIS, AMD) motivated this; all HOLD dots on them were drawn. Feature-only facts seen before sealing: revisits hold sup 153,983 / res 90,662, base sup 940,344 / res 649,176; median gap 18 / 18 bars; median ATR% 3.40 / 3.58.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame, protocol_v2/book2.py",
+  "features": "features.py → data/revisits.parquet (ticker, d = revisit bar, d_level, kind hold/base, side sup/res, gap, L, atr = ATR14 at t−1). Levels from ../xibli_v1/data/events.parquet (seal ceb13fccfba9b566). Revisit = first bar t in h+10..h+250 touching [L×0.99, L×1.01] on a fresh approach (t−1 outside the band); side by close[t−1] vs L. Causal.",
+  "revisits_sha256_16": "24084e63a1fb36f7"
+ },
+ "outcome_hold": "from t+1, up to 60 bars: support side — high ≥ L + 2·atr first = HELD, low ≤ L − 2·atr first = BROKEN; resistance side mirrored; both on one bar = BROKEN; neither = undecided (excluded, share reported). In pp (0 / 100).",
+ "measure_H2": "M = Book60 raw % (entry next open after t, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars.",
+ "cell": "year(t) × price band × ATR% quintile (Book21 at t) × side × gap bucket (10-30 / 31-90 / 91-250); Δ = per HOLD revisit value − mean value of base revisits in its cell, same window; no-control events dropped and counted. One event per (row, kind, side).",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window on the revisit bar (60-bar horizon inside). HOLDOUT counts: sign required."
+ },
+ "tests": {"H1": "held share HOLD − base (both sides pooled), side +", "H2": "support-side HOLD revisit buy: M vs market and Δ vs base support revisits", "k": 2, "alpha": 0.025},
+ "first_test": {"rule": "H1 STOP if MINE Δ held < +3 pp; H2 STOP if MINE M < +0.19. Final; numbers still reported.", "h1_mine_min_pp": 3.0, "h2_mine_min": 0.19},
+ "bar": "H1 SUPPORTED: pooled 2004-21 Δ ≥ +3 pp AND block bound (mean block 20 d, α 0.025, side +) > 0 AND MINE, VERIFY, HOLDOUT Δ > 0; WEAK: Δ > 0 with day bound > 0; else NULL. H2 SUPPORTED: verdict_v3 SUPPORTED on 2004-21 AND MINE, VERIFY, HOLDOUT M > 0 AND Δ vs base support revisits ≥ +0.10 in MINE and VERIFY; LEVEL_NOT_HOLD if all but the Δ; WEAK if verdict_v3 SUPPORTED/WEAK otherwise; else NULL.",
+ "action": "nothing changes in Brain / V4 / board; H1 SUPPORTED → the HOLD level can be drawn as a 'XIBLI level' on the Superchart (display) with the user's ✅; H2 SUPPORTED → forward-seal proposal",
+ "descriptive": ["held share per kind / side / window", "support vs resistance separately", "gap buckets", "undecided share", "price bands, years"],
+ "seed": 20261124
+}
