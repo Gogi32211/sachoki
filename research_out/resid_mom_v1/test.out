@@ -1,0 +1,11 @@
+[   40s] long holds ready
+[   54s] rows 2638796 rs known 1.0 rs intact 0.478
+[   65s] H1 NULL (first-test STOP) {'MINE': -0.119, 'VERIFY': 0.178, 'HOLDOUT': 1.173} {'mkt_mean': 0.047, 'block_bound': -0.481, 'years_sign': '11/18'}
+[   65s]    bottom q {'MINE': -0.503, 'VERIFY': -0.421, 'HOLDOUT': -1.339} raw top q {'MINE': -0.202, 'VERIFY': 0.104, 'HOLDOUT': 0.741} hold120 {'MINE': -0.233, 'VERIFY': 0.746, 'HOLDOUT': 3.874} hold250 {'MINE': 0.048, 'VERIFY': 1.084, 'HOLDOUT': 6.533} raw top hold250 {'MINE': -0.454, 'VERIFY': 0.83, 'HOLDOUT': 6.962}
+[   65s] H2 WEAK {'MINE': 0.235, 'VERIFY': 0.054, 'HOLDOUT': 0.917} {'delta': 0.134, 'n': 663215, 'days': 869, 'tickers': 7673, 'dropped': 0, 'block_bound': -0.199, 'day_bound': 0.042, 'years_pos': '9/18'}
+[   65s]    hold120/250 {'MINE': (0.523, 1.011), 'VERIFY': (0.115, -0.005), 'HOLDOUT': (2.029, 3.553)} top20rm 0.122
+[   65s] H3 NULL (first-test STOP) {'MINE': -0.827, 'VERIFY': -0.421, 'HOLDOUT': 0.351} {'delta': -0.612, 'n': 304701, 'days': 865, 'tickers': 6309, 'dropped': 23478, 'block_bound': -1.645, 'day_bound': -0.885, 'years_pos': '7/18'}
+[   65s]    hold120/250 {'MINE': (-1.49, -0.888), 'VERIFY': (-1.982, -6.289), 'HOLDOUT': (-0.407, -1.557)} top20rm -0.651
+[   70s] RM6 {'H1': {'MINE': 0.105, 'VERIFY': 0.471, 'HOLDOUT': 0.825}, 'H2': {'MINE': 0.466, 'VERIFY': -0.269, 'HOLDOUT': 1.316}, 'H3': {'MINE': 0.781, 'VERIFY': 0.426, 'HOLDOUT': 1.783}}
+[   74s] RM3 {'H1': {'MINE': -0.047, 'VERIFY': 0.431, 'HOLDOUT': 0.454}, 'H2': {'MINE': 0.182, 'VERIFY': 0.054, 'HOLDOUT': 1.305}, 'H3': {'MINE': 0.014, 'VERIFY': 0.571, 'HOLDOUT': 1.954}}
+[   74s] done {'H1': 'NULL (first-test STOP)', 'H2': 'WEAK', 'H3': 'NULL (first-test STOP)'}
