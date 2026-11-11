@@ -1,0 +1,7 @@
+[   42s] events {'base': 1840750, 'hold': 282920, 'brk': 726} on frame 1.0
+[   53s] named fires on frame 133916
+[   53s] H1 brk NULL first {'overlap_named': 0.0, 'MINE_M': 0.281, 'STOP': False} {"MINE": 0.281, "VERIFY": -0.871, "HOLDOUT": 7.761} Δ {"MINE": 0.21, "VERIFY": -0.675, "HOLDOUT": 8.382, "MINE+VERIFY": -0.211} bb -2.348 8/18
+[   58s] H2 hold NULL (first-test STOP) first {'overlap_named': 0.072, 'MINE_M': -0.071, 'STOP': True} {"MINE": -0.071, "VERIFY": -0.558, "HOLDOUT": -0.387} Δ {"MINE": -0.102, "VERIFY": -0.038, "HOLDOUT": -0.075, "MINE+VERIFY": -0.067} bb -0.617 5/18
+[   62s] H3 NULL {"MINE": 0.267, "VERIFY": 0.111, "HOLDOUT": 0.232} {'delta': 0.18, 'n': 20574, 'days': 3697, 'dropped': 1, 'bb_energy': -0.281, 'bb_euler': 0.628, 'years_pos': '10/18'}
+[   62s] hazard {'1-10': {'alive': 380391, 'failed': 9182, 'rate': 2.414}, '11-20': {'alive': 151748, 'failed': 23911, 'rate': 15.757}, '21-30': {'alive': 94176, 'failed': 11911, 'rate': 12.648}, '31-45': {'alive': 65883, 'failed': 10073, 'rate': 15.289}, '46-60': {'alive': 41315, 'failed': 5521, 'rate': 13.363}}
+[   62s] done {'H1': 'NULL', 'H2': 'NULL (first-test STOP)', 'H3': 'NULL'}

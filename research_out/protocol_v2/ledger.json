@@ -216,6 +216,19 @@
   }
  },
  {
+  "dir": "cluster_cap_v1",
+  "name": "CLUSTER_CAP_V1",
+  "sealed": "2026-11-10",
+  "seal": "25b2f14a99bcd6bf",
+  "k": 2,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "coil_w_v1",
   "name": "COIL_W_V1",
   "sealed": "2026-10-26",
@@ -679,6 +692,20 @@
   "verdicts": {}
  },
  {
+  "dir": "edge_x_89r_v1",
+  "name": "EDGE_X_89R_V1",
+  "sealed": "2026-11-09",
+  "seal": "9d2fa27ce2182bc3",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "elliott_mech_v1",
   "name": "ELLIOTT_MECH_V1",
   "sealed": "2026-10-17",
@@ -688,6 +715,27 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "ema34_89_v1",
+  "name": "EMA34_89_V1",
+  "sealed": "2026-11-09",
+  "seal": "3baa448be061bbfe",
+  "k": 4,
+  "n_verdicts": 9,
+  "pass": 5,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.v3_2004_21.": "SUPPORTED (eras: 2004-07, 2013-17, 2018-21)",
+   "tests.H2.": "SUPPORTED",
+   "tests.H3.v3_2004_21.": "SUPPORTED",
+   "tests.H3.": "SUPPORTED",
+   "tests.H4.v3_2004_21.": "NULL",
+   "tests.H4.": "NULL (first-test STOP)",
+   "descriptive.H2_day2_5.v3_2004_21.": "SUPPORTED"
+  }
  },
  {
   "dir": "ema50_dist_gate_v1",
@@ -889,6 +937,25 @@
   }
  },
  {
+  "dir": "furie128_flip_v1",
+  "name": "FURIE128_FLIP_V1",
+  "sealed": "2026-11-09",
+  "seal": "c56656cb737fd4b6",
+  "k": 2,
+  "n_verdicts": 7,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.v3_2004_21.": "NULL",
+   "tests.H2.": "NULL (first-test STOP)",
+   "descriptive.64.v3_2004_21.": "NULL",
+   "descriptive.ema20.v3_2004_21.": "NULL",
+   "descriptive.ema34.v3_2004_21.": "NULL"
+  }
+ },
+ {
   "dir": "furie_align4_v1",
   "name": "FURIE_ALIGN4_V1",
   "sealed": "2026-11-07",
@@ -964,6 +1031,26 @@
    "H1_QUIET.": "STOP",
    "H2_ORDER.MINE+VERIFY.": "NULL",
    "H2_ORDER.": "STOP"
+  }
+ },
+ {
+  "dir": "furie_stack_v1",
+  "name": "FURIE_STACK_V1",
+  "sealed": "2026-11-09",
+  "seal": "fe08bb8950af4870",
+  "k": 2,
+  "n_verdicts": 8,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.v3_2004_21.": "NULL",
+   "tests.H2.": "NULL (first-test STOP)",
+   "descriptive.A12.v3_2004_21.": "NULL",
+   "descriptive.eA.v3_2004_21.": "SUPPORTED (eras: 2004-07, 2013-17, 2018-21)",
+   "descriptive.A_day2_5.v3_2004_21.": "NULL",
+   "descriptive.eB.v3_2004_21.": "NULL"
   }
  },
  {
@@ -2317,6 +2404,17 @@
   "verdicts": {}
  },
  {
+  "dir": "s_signals_fwd_v1",
+  "name": "S_SIGNALS_FWD_V1",
+  "sealed": "2026-11-10",
+  "seal": "e7fa14e6f3b67803",
+  "k": 3,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "same_bar_conf_v1",
   "name": "SAME_BAR_CONFLUENCE_V1",
   "sealed": "2026-10-27",
@@ -2669,6 +2767,22 @@
   }
  },
  {
+  "dir": "spring_bo_retest_v1",
+  "name": "SPRING_BO_RETEST_V1",
+  "sealed": "2026-11-09",
+  "seal": "b94881e9daeb29dc",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 1,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "SUPPORTED (eras: 2004-07, 2013-17, 2018-21)",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.v3_2004_21.": "WEAK (eras: 2004-07, 2013-17, 2018-21)",
+   "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "state_retest_v1",
   "name": "STATE_RETEST_V1",
   "sealed": "2026-11-01",
@@ -2945,6 +3059,35 @@
   "verdicts": {}
  },
  {
+  "dir": "turn_acts_v1",
+  "name": "TURN_ACTS_V1",
+  "sealed": "2026-11-10",
+  "seal": "cbc6ce2f96d3f850",
+  "k": 3,
+  "n_verdicts": 6,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_arm_2004_21.": "NULL",
+   "tests.H1.": "NULL",
+   "tests.H2.v3_arm_2004_21.": "NULL",
+   "tests.H2.": "NULL",
+   "tests.H3.v3_arm_2004_21.": "NULL",
+   "tests.H3.": "NULL"
+  }
+ },
+ {
+  "dir": "turn_bar_cv_fwd_v1",
+  "name": "TURN_BAR_CV_FWD_V1",
+  "sealed": "2026-11-10",
+  "seal": "a6d96771e9249669",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "turn_w_v1",
   "name": "turn_w_v1",
   "sealed": "",
@@ -3088,6 +3231,31 @@
    "tests.H1.": "NO_WORSE",
    "tests.H2.": "NO_WORSE",
    "tests.H3.": "NO_WORSE"
+  }
+ },
+ {
+  "dir": "v6_lean_fwd_v1",
+  "name": "V6_LEAN_FWD_V1",
+  "sealed": "2026-11-10",
+  "seal": "6dd97b00b6ed5055",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "v6_lean_v1",
+  "name": "V6_LEAN_V1",
+  "sealed": "2026-11-10",
+  "seal": "99ad5e0b2d1c0dcf",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 1,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.": "WEAK",
+   "tests.H2.": "SUPPORTED"
   }
  },
  {
@@ -3338,6 +3506,23 @@
   }
  },
  {
+  "dir": "xibli_v1",
+  "name": "XIBLI_V1",
+  "sealed": "2026-11-11",
+  "seal": "ceb13fccfba9b566",
+  "k": 3,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL",
+   "tests.H2.v3_2004_21.": "NULL",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "NULL"
+  }
+ },
+ {
   "dir": "z11_rsi6080_v1",
   "name": "Z11_RSI6080_V1",
   "sealed": "2026-10-30",
@@ -3417,6 +3602,20 @@
    "tests.H2_FT_down.": "NULL",
    "tests.H3_A2_up.": "NULL",
    "tests.H4_A2_down.": "NULL"
+  }
+ },
+ {
+  "dir": "zone_cv_v1",
+  "name": "ZONE_CV_V1",
+  "sealed": "2026-11-10",
+  "seal": "2d2cbff89f058ed0",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.A.": "NULL",
+   "tests.B.": "NULL"
   }
  },
  {
