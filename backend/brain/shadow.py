@@ -26,11 +26,11 @@ Read it on DAYS (day-clustered), never on trade count — one mass-fire day can 
 🧩 LS ≤ 10 — REPORT-ONLY flag (2026-11-03, user "ki, shadow-shi report-only gaakete"). LS_VETO_V1 (seal 1a7064976760f12e):
 the bottom LS decile was −1.5 pp out of model on 2024-26 (FORWARD_CANDIDATE, forward read ≥ 2027-04-01). Every order carries
 the 🧩LS / 🧩LSG percentile of its fire bar (ls_pct / lsg_pct; looked up in data/layer_score_hist.parquet, which is scored the
-next morning, so a 17:30 order is stamped on a later run). Nothing is vetoed — the report splits ✅ passed into LS ≤ 10 vs > 10.
+next morning, so a 18:35 order is stamped on a later run). Nothing is vetoed — the report splits ✅ passed into LS ≤ 10 vs > 10.
 
 CLI (from backend/):  .venv/bin/python -m brain.shadow status      → print the report
                       .venv/bin/python -m brain.shadow maintain    → closes + fills only (catch-up run, no new orders)
-Fed by live._auto_take(apply=True) at 17:30, right after STRICT queued its orders.
+Fed by live._auto_take(apply=True) at 18:35, right after STRICT queued its orders.
 """
 from __future__ import annotations
 

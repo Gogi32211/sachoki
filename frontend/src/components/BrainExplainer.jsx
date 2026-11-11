@@ -4,7 +4,7 @@ import { api } from '../api'
 // 🧭 "How the Brain decides" (user 2026-11-01: "a better solution than a blueprint picture — good UX, understandable for me
 // and for everyone"). Question-driven, about TODAY, plain words, details only on demand:
 //   1. the day as a timeline (what ran, what it produced)
-//   2. the decision funnel of the last 17:30 run (how many, and WHY each one stopped) — from reports/brain_daily/day_trace.json
+//   2. the decision funnel of the last 18:35 run (how many, and WHY each one stopped) — from reports/brain_daily/day_trace.json
 //   3. "why / why not?" for any ticker
 //   4. how it is built, as four plain questions
 // The technical blueprint stays one tab away.
@@ -43,10 +43,10 @@ function Timeline({ ov, tr }) {
   const steps = [
     { at: '03:00', ic: '📥', t: 'Get the data', d: `bars up to ${(ov?.summary || [])[0]?.db_session || '—'}`, ok: hc['Nightly update']?.status, ran: (hc['Nightly update']?.detail || '').match(/\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/)?.[0] },
     { at: '11:00', ic: '🔁', t: 'Learn', d: 'check its own trades + the data', ...run('learn.calibrate') },
-    { at: '17:30', ic: '📘', t: 'Decide by the rules', d: tr ? `${f.fired ?? 0} signals → ${f.ordered ?? 0} orders` : 'see the funnel', ...run('paper_loop.auto_take') },
-    { at: '17:30', ic: '🛡', t: 'Manage open trades', d: `${strict.open_positions ?? '—'} open · stops + trailing`, ...run('paper_loop.auto_close') },
-    { at: '18:15', ic: '📗', t: 'Second opinion (Claude)', d: `reads news → own take/skip · ${full.open_positions ?? 0} open`, ...run('fullbook.apply') },
-    { at: '19:45', ic: '🫀', t: 'Self-check', d: `heartbeat ${ov?.heartbeat?.status || '—'}`, ...run('heartbeat') },
+    { at: '18:35', ic: '📘', t: 'Decide by the rules', d: tr ? `${f.fired ?? 0} signals → ${f.ordered ?? 0} orders` : 'see the funnel', ...run('paper_loop.auto_take') },
+    { at: '18:35', ic: '🛡', t: 'Manage open trades', d: `${strict.open_positions ?? '—'} open · stops + trailing`, ...run('paper_loop.auto_close') },
+    { at: '19:15', ic: '📗', t: 'Second opinion (Claude)', d: `reads news → own take/skip · ${full.open_positions ?? 0} open`, ...run('fullbook.apply') },
+    { at: '20:30', ic: '🫀', t: 'Self-check', d: `heartbeat ${ov?.heartbeat?.status || '—'}`, ...run('heartbeat') },
   ]
   const toMin = s => { const [a, b] = s.split(':').map(Number); return a * 60 + b }
   const nextIdx = wk ? steps.findIndex(s => toMin(s.at) > hm) : -1
@@ -143,7 +143,7 @@ function StageList({ tr, picked, onTicker }) {
 const VERDICT = {
   YES: ['✅ კი — იყიდდა', 'bg-emerald-800 text-emerald-100'],
   QUALIFIES_NO_SLOT: ['🟡 გაიარა, მაგრამ ადგილი არ ჰქონდა', 'bg-amber-800 text-amber-100'],
-  QUALIFIES: ['🟢 გაიარა — 17:30-ზე გადაწყდება', 'bg-sky-800 text-sky-100'],
+  QUALIFIES: ['🟢 გაიარა — 18:35-ზე გადაწყდება', 'bg-sky-800 text-sky-100'],
   WAITING: ['⏳ ორდერი უკვე დგას', 'bg-sky-900 text-sky-100'],
   OWNED: ['📘 უკვე გვიჭირავს', 'bg-slate-700 text-slate-100'],
   NO: ['⛔ არა', 'bg-red-900 text-red-100'],

@@ -130,7 +130,7 @@ function ShadowCard({ s, onOpenChart }) {
   if (!s || !s.start) return (
     <div className="rounded border border-amber-800 bg-slate-900/50 px-3 py-2 text-[11px] text-slate-400">
       <span className="text-sm font-semibold text-slate-100">📙 SHADOW</span> — ყველა კანდიდატი, სლოტების და ფულის ლიმიტის გარეშე.
-      პირველი ჩანაწერი 17:30-ის paper loop-ზე.
+      პირველი ჩანაწერი 18:35-ის paper loop-ზე.
     </div>
   )
   const st = s.by_stage || {}, bc = s.by_class || {}
@@ -433,7 +433,7 @@ function KpiRow({ ov, dv }) {
       <Kpi label="📗 FULL (Claude)" value={fmt$(full.equity)} tone={full.equity >= 10000 ? 'text-emerald-300' : 'text-red-300'}
         sub={<>10-26-დან {pct(full.since_full_start_pct)} · ბოლო დღე {usd(d1f) || "—"}</>} />
       <Kpi label="ღია პოზიციები" value={`${strict.open_positions ?? '—'}/10`} sub={<>📗 FULL: {full.open_positions ?? '—'} · დახურული {(strict.closed_trades ?? 0) + (full.closed_trades ?? 0)}</>} />
-      <Kpi label="შემდეგი ნაბიჯი" value={nxt ? nxt.at : wk ? 'ხვალ' : 'ორშაბათი'} sub={nxt ? nxt.what : '03:00 მონაცემები → 17:30 გადაწყვეტილება'} />
+      <Kpi label="შემდეგი ნაბიჯი" value={nxt ? nxt.at : wk ? 'ხვალ' : 'ორშაბათი'} sub={nxt ? nxt.what : '03:00 მონაცემები → 18:35 გადაწყვეტილება'} />
     </div>
   )
 }
@@ -623,7 +623,7 @@ function TodayCols({ ov, dv, onOpenChart }) {
   )
 }
 
-// 📗 FULL — Claude's own book: its latest take / skip list (full_decisions_today.json, written by the 18:15 routine)
+// 📗 FULL — Claude's own book: its latest take / skip list (full_decisions_today.json, written by the 19:15 routine)
 function FullStrip({ ov }) {
   const f = ov?.today?.full || {}
   const rows = f.rows || []

@@ -1,5 +1,5 @@
 #!/bin/bash
-# heartbeat.sh — 🫀 Brain heartbeat (launchd com.sachoki.heartbeat; Tue-Sat 11:30 morning, Mon-Fri 19:45 evening).
+# heartbeat.sh — 🫀 Brain heartbeat (launchd com.sachoki.heartbeat; Tue-Sat 11:30 morning, Mon-Fri 20:30 evening).
 # Asks the backend (it has the disk access) to run brain/heartbeat.py, then raises a macOS notification when the
 # result is yellow or red. A backend that does not answer is itself a red alarm. Read-only: changes nothing.
 set -uo pipefail

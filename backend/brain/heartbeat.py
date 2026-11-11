@@ -7,7 +7,7 @@ returns green / yellow / red. It never changes anything; it only reads logs, fil
 Run by heartbeat.sh (launchd com.sachoki.heartbeat) through /api/brain/heartbeat — the backend has the disk access —
 twice a day:
   morning  Tue-Sat 11:30 Tbilisi  nightly update, data freshness, nightly stores, brain_learn (11:00)
-  evening  Mon-Fri 19:45 Tbilisi  paper loop (17:30), the daily routine (18:15), FULL book decisions
+  evening  Mon-Fri 20:30 Tbilisi  paper loop (18:35), the daily routine (19:15), FULL book decisions
 A red or yellow result raises a macOS notification (heartbeat.sh) and is written to reports/brain_daily/heartbeat.json
 (+ heartbeat_history.json) for the Brain Daily dashboard.
 """
@@ -107,7 +107,7 @@ def _nightly(C: _Checks, today: dt.date):
     # d > today is fine: before 11:30 `today` is yesterday, and this morning's run may already be DONE (2026-11-05 red bug)
     if d < today.isoformat() and _update_running():
         # a long nightly (10-27: 03:00 → 13:20) is still working at 11:30 — late, not dead
-        C.add("nightly", "yellow", f"nightly update still running (last DONE {d}, {st}); re-checked at 19:45")
+        C.add("nightly", "yellow", f"nightly update still running (last DONE {d}, {st}); re-checked at 20:30")
     elif d < today.isoformat():
         C.add("nightly", "red", f"nightly update did not finish today (last DONE {d}, {st})")
     elif st == "PASS":
@@ -177,7 +177,7 @@ def _learn(C: _Checks, today: dt.date):
 
 
 def _zero_alloc_reason(today: dt.date) -> str | None:
-    """0 allocated is healthy when today's day_trace (live.auto_take, 17:30) shows candidates passed the gates but the book had
+    """0 allocated is healthy when today's day_trace (live.auto_take, 18:35) shows candidates passed the gates but the book had
     no free order slot / portfolio room, or the regime switched trading off. Anything else stays a yellow warning."""
     try:
         t = json.load(open(os.path.join(REPORTS, "day_trace.json")))
@@ -203,13 +203,13 @@ def _paper_loop(C: _Checks, today: dt.date):
     key = f"[{today.isoformat()}"
     starts = [m.start() for m in re.finditer(re.escape(key) + r"[^\]]*\] paper_loop start", txt)]
     if not starts:
-        C.add("paper_loop", "red", "paper loop did not run today (17:30)"); return
+        C.add("paper_loop", "red", "paper loop did not run today (18:35)"); return
     seg = txt[starts[-1]:]
     nxt = seg.find("paper_loop start", seg.find("\n") + 1)
     if nxt > 0:
         seg = seg[:seg.rfind("\n", 0, nxt) + 1]
     if "backend" in seg and "down" in seg and "skip" in seg:
-        C.add("paper_loop", "red", "paper loop skipped: backend was down at 17:30"); return
+        C.add("paper_loop", "red", "paper loop skipped: backend was down at 18:35"); return
     if "paper_loop done" not in seg:
         C.add("paper_loop", "red", "paper loop started but never finished"); return
     errs = re.findall(r'\{"error":\s*"([^"]{0,120})', seg)
@@ -252,13 +252,13 @@ def _routine(C: _Checks, today: dt.date, now: dt.datetime):
     tn = _mtime_date(os.path.join(REPORTS, "notes_today.json"))
     notes = _jload(os.path.join(REPORTS, "notes_today.json"), [])
     noted = any(isinstance(n, dict) and n.get("date") == today.isoformat() for n in (notes if isinstance(notes, list) else []))
-    if t is None or t.date() < today or t.hour < 18:
-        C.add("routine", "red", f"daily routine (18:15) did not publish today (summary.json {t:%Y-%m-%d %H:%M})" if t else
+    if t is None or t.date() < today or t.hour < 19:
+        C.add("routine", "red", f"daily routine (19:15) did not publish today (summary.json {t:%Y-%m-%d %H:%M})" if t else
               "daily routine: summary.json missing")
-    elif tn is None or tn.date() < today or tn.hour < 18 or not noted:
-        # notes written before 18:00 come from the previous day's late run (11-04 run finished 11-05 06:43 with notes
-        # dated 11-05, so the stalled 11-05 18:15 run read green)
-        C.add("routine", "red", f"daily routine started {t:%H:%M} (summary.json) but wrote no notes after 18:00 today — stalled before step 4")
+    elif tn is None or tn.date() < today or tn.hour < 19 or not noted:
+        # notes written before 19:00 come from the previous day's late run (11-04 run finished 11-05 06:43 with notes
+        # dated 11-05, so the stalled 11-05 19:15 run read green)
+        C.add("routine", "red", f"daily routine started {t:%H:%M} (summary.json) but wrote no notes after 19:00 today — stalled before step 4")
     else:
         C.add("routine", "green", f"routine finished {tn:%H:%M} (notes written)")
     if today.isoformat() >= FULL_START:

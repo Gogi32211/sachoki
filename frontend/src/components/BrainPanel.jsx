@@ -327,14 +327,14 @@ export default function BrainPanel({ onSelectTicker, onOpenChart }) {
             </button>
             {data?.as_of ? <span className="text-xs text-slate-500">decision pass as of {data.as_of}</span> : <span className="text-xs text-slate-500">loading the decision pass (~30 s)…</span>}
           </div>
-      {/* ❓ needs input — answered automatically by the 17:30 loop (requests_auto); Opus / by hand optional */}
+      {/* ❓ needs input — answered automatically by the 18:35 loop (requests_auto); Opus / by hand optional */}
       {reqs.length > 0 && (
         <div className="mb-4 rounded border border-amber-900/50 bg-amber-950/20 px-3 py-2">
           <div className="flex items-center gap-2 flex-wrap mb-1">
             <span className="text-xs font-semibold text-amber-300">❓ NEEDS INPUT — {reqs.length} open</span>
             <button onClick={autoAnswer} disabled={autoBusy}
               className="bg-amber-800 hover:bg-amber-700 rounded px-2 py-0.5 text-xs text-amber-100"
-              title="Answer from the Brain's own data: paper fill = recorded fill; catalyst = SEC report dates (next one is a cadence estimate). The 17:30 loop does this automatically.">
+              title="Answer from the Brain's own data: paper fill = recorded fill; catalyst = SEC report dates (next one is a cadence estimate). The 18:35 loop does this automatically.">
               {autoBusy ? '…' : '⚙ auto-answer'}
             </button>
             <button onClick={() => runOpusAnswers(false)} disabled={ansBusy}

@@ -66,7 +66,7 @@ def _spy_closes() -> dict:
 
 
 def _spy_before(spy: dict, day: str):
-    """SPY close of the last session strictly before `day` (a report on day D at 18:15 Tbilisi is marked at D-1's close)."""
+    """SPY close of the last session strictly before `day` (a report on day D at 19:15 Tbilisi is marked at D-1's close)."""
     ks = [k for k in spy if k < day]
     return spy[max(ks)] if ks else None
 
@@ -180,7 +180,7 @@ def health_rows(dmax: str) -> list:
         elif "auto-take curl exit" in blk or not _last_take(pl):
             # 2026-11-02: curl gave up at 260 s while the backend finished — an empty reply is not "OK, no candidates".
             # 2026-11-03: judge the run by runs.jsonl (the backend's own START/END for that day), not by "today": the check
-            # used to say "no day_trace from today either" all the next morning although the 17:30 run had finished.
+            # used to say "no day_trace from today either" all the next morning although the 18:35 run had finished.
             run = (_rl_last().get("paper_loop.auto_take") or {})
             same_day = str(run.get("started", ""))[:10] == when[:10]
             tr = _trace_today(when[:10])
@@ -237,10 +237,10 @@ def health_rows(dmax: str) -> list:
     except OSError:
         stale.append("earnings_dates missing")
     add("Data freshness", "OK" if not stale else "WARN", f"DB last session {dmax}" + (" · behind: " + ", ".join(stale) if stale else " · all live stores current"))
-    # 🫀 heartbeat (brain/heartbeat.py, launchd 11:30 / 19:45)
+    # 🫀 heartbeat (brain/heartbeat.py, launchd 11:30 / 20:30)
     hb = _j(os.path.join(OUT, "heartbeat.json"), {})
     try:
-        # the stored result is a snapshot (11:30 / 19:45); show the nightly + data checks as they are NOW
+        # the stored result is a snapshot (11:30 / 20:30); show the nightly + data checks as they are NOW
         from brain.heartbeat import run as _hb
         live = _hb("morning", write=False)
         if hb.get("at", "")[:10] != dt.date.today().isoformat() or hb.get("mode") == "morning":

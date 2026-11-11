@@ -538,7 +538,7 @@ def run_universe(*, max_age: int = 0, regime: dict | None = None,
 
 
 def _write_day_trace(res: dict, placed: list, skipped: list, fills: dict) -> None:
-    """reports/brain_daily/day_trace.json — the 17:30 run as a funnel + one row per fired ticker (stage, reason)."""
+    """reports/brain_daily/day_trace.json — the 18:35 run as a funnel + one row per fired ticker (stage, reason)."""
     import json as _json
     import os as _os
     from datetime import datetime as _dt

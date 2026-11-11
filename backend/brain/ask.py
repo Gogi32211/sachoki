@@ -1,7 +1,7 @@
 """brain/ask.py — 🗣 "Ask the Brain" agent (user 2026-11-01: "a function where I type a signal and it tells me whether it
 would buy or not, why not and why yes — make a separate agent for it").
 
-explain(ticker) runs the ticker through the SAME live path the 17:30 loop uses (live.run_universe(only=[ticker]): registry
+explain(ticker) runs the ticker through the SAME live path the 18:35 loop uses (live.run_universe(only=[ticker]): registry
 setups that fired → spine → 20 gates → policy sizing), adds what decides the rest (its place in the last full run's slot
 competition from day_trace.json, open / pending positions in both books, the setup's drift status, approved overrides,
 the next report date, Claude's FULL decision on it today), and returns
@@ -44,7 +44,7 @@ def _template_ka(v: dict) -> str:
     f, steps = v.get("facts", {}), v.get("steps", [])
     lines = [{"YES": "✅ კი — Brain იყიდდა: ბოლო გაშვებაში ადგილი მიიღო და ვარდნაზე ორდერი დადგა.",
               "QUALIFIES_NO_SLOT": "🟡 ყველა შემოწმება გაიარა, მაგრამ ადგილი ვერ მიიღო — ამ დღეს ბევრმა გაიარა და ადგილი მხოლოდ რამდენიმეს ჰქონდა.",
-              "QUALIFIES": "🟢 ყველა შემოწმება გაიარა — იყიდება თუ არა, 17:30-ის კონკურენცია გადაწყვეტს (თავისუფალი ადგილები).",
+              "QUALIFIES": "🟢 ყველა შემოწმება გაიარა — იყიდება თუ არა, 18:35-ის კონკურენცია გადაწყვეტს (თავისუფალი ადგილები).",
               "WAITING": "⏳ ორდერი უკვე დგას — Brain ელოდება, რომ ფასი სიგნალის ბარის მინიმუმს ქვემოთ ჩავიდეს და მწვანედ დაიხუროს.",
               "OWNED": "📘 ეს აქცია უკვე გვიჭირავს — ხელახლა არ ყიდულობს.",
               "NO": "⛔ არა — Brain არ იყიდდა."}[v["verdict"]]]
@@ -151,7 +151,7 @@ def explain(ticker: str, use_llm: bool = True) -> dict:
                 verdict, reason = "QUALIFIES_NO_SLOT", f"passed every check, but {tr.get('funnel', {}).get('passed_gates')} others did too and only {tr.get('funnel', {}).get('allocated')} slots were free"
                 steps.append({"stage": "slot", "ok": False, "text": "ranked below the free slots (core → setup median → ev_n)"})
             else:
-                verdict, reason = "QUALIFIES", "passed every check; whether it is bought depends on the 17:30 slot competition"
+                verdict, reason = "QUALIFIES", "passed every check; whether it is bought depends on the 18:35 slot competition"
         else:
             r_ = str(d.get("reason") or "")
             stage = "gate" if r_.startswith("gate:") else "sizing"

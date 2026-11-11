@@ -4,7 +4,7 @@ Question it answers: does the context the rules never see (news, Company Intel, 
 make better decisions than the validated gates alone? Same day, same candidates, same entry and exit; only WHICH
 candidates and WHAT SIZE differ.
 
-  📘 STRICT  brain/book.json + pending.json     — the paper loop at 17:30 (rules + gates), unchanged
+  📘 STRICT  brain/book.json + pending.json     — the paper loop at 18:35 (rules + gates), unchanged
   📗 FULL    brain/book_full.json + pending_full.json — decided by the daily routine (Claude) from the dossier
 
 Identical mechanics: the FULL book is driven by the SAME journal / pending / auto_close code with its file paths
@@ -87,9 +87,9 @@ def candidates(max_age: int = 1) -> list:
     from .dossier import build_many
     res = run_universe(max_age=max_age)
     alloc = {d.get("ticker") for d in res.get("allocated", [])}
-    # 2026-11-03: after the 17:30 paper loop STRICT's orders are live, and run_universe never re-allocates a ticker with
+    # 2026-11-03: after the 18:35 paper loop STRICT's orders are live, and run_universe never re-allocates a ticker with
     # a live order — it hands the free order room to the next-ranked fires, so `strict_allocated` marked tickers STRICT
-    # did NOT queue (11-03: PBI/AVT/CLMT/GPRK instead of MGNI/AAMI). Use the 17:30 run's own allocation (day_trace.json)
+    # did NOT queue (11-03: PBI/AVT/CLMT/GPRK instead of MGNI/AAMI). Use the 18:35 run's own allocation (day_trace.json)
     # when it was built today on the same data session.
     tr = _jload(os.path.join(REPORTS, "day_trace.json"), {})
     if str(tr.get("built", ""))[:10] == dt.date.today().isoformat() and tr.get("as_of") == res.get("as_of"):

@@ -8,6 +8,13 @@ changes (it is part of the Brain).
 Repo: /Users/sachoki/Desktop/sachoki-desktop · python: backend/.venv/bin/python · backend: http://127.0.0.1:8080
 Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Dashboard type, file datasets)
 
+⏰ Times (Tbilisi, UTC+4, no DST; changed 2026-11-11, user: "stock marketi tbilisis droit 18:30 - 00:59 muSaobs"). The US
+session is 09:30-16:00 New York = 17:30-00:00 Tbilisi in US summer time and 18:30-01:00 in US winter time (US clocks move
+on the 2nd Sunday of March / 1st Sunday of November; Tbilisi does not). The schedule is set to be AFTER the open in both
+seasons: nightly 03:00 · brain_learn 11:00 · heartbeat 11:30 · **paper loop 18:35** · **routine 19:15** · heartbeat 20:30.
+The paper books use only COMPLETE daily bars (last finished session, checked by live.preflight on the New York date), so
+the loop's clock time never changes a fill price — the order of the steps (loop → routine → heartbeat) is what matters.
+
 ## Every run, in order
 
 1. **Build the data**: `backend/.venv/bin/python backend/brain/daily_report.py` → reports/brain_daily/*.json.
@@ -16,10 +23,11 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
    (`~/Library/Logs/sachoki_update.log`, `sachoki_paperloop.log`, `sachoki_brainlearn.log`, `backend.log` if any):
    - code under `backend/brain/` (and `brain_learn.sh`, `paper_loop.sh`): fix it, prove the fix with a dry run
      (e.g. `from brain.live import auto_take; auto_take(apply=False)`), commit (see Git).
-   - a missed brain step (backend was down at 11:00 / 17:30): re-run it via the API once —
+   - a missed brain step (backend was down at 11:00 / 18:35): re-run it via the API once —
      `curl -s 'http://127.0.0.1:8080/api/brain/calibrate?apply=true'`-style endpoints exist in main.py
      (`grep -n '/api/brain/' backend/main.py`); `/api/brain/auto-take?apply=true` and `auto-close?apply=true` ONLY
-     between 17:30 and 23:59 Tbilisi on a US trading day (they act at the open price of the paper book).
+     between 18:35 and 23:59 Tbilisi on a US trading day (they work on the last complete daily bars; the window keeps them
+     after the paper loop and on the same Tbilisi date as the routine — the US session runs on past midnight in winter).
    - anything outside the Brain (data pipeline, stores, UI): do NOT fix — describe it in the notes with the exact
      error, so the user can ask for it.
 2¼. **❓ Answer every open question yourself (user 2026-11-01)** — skill `brain-question-resolver`, playbook
@@ -32,7 +40,7 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
    Approved size proposals are applied by gates (`gate_override`). Since 2026-11-01 risk-INCREASING learning goes
    through the same queue: calibrate PROMOTIONS (watch → core) and new MINER combos are proposals waiting for the
    user's ✅ (`loopclose.queue_proposal`); demotions / retirements still apply automatically.
-2½. **📗 Brain-FULL (second paper book, user 2026-10-24)** — only on a US trading day, after the 17:30 paper loop:
+2½. **📗 Brain-FULL (second paper book, user 2026-10-24)** — only on a US trading day, after the 18:35 paper loop:
    - `cd backend && .venv/bin/python -m brain.fullbook candidates` → `reports/brain_daily/full_candidates.json`: today's
      eligible candidates exactly as the rule book saw them (`strict_allocated` marks the ones STRICT queued), each with
      a dossier — classified news events + headlines, insider buys (180 d), Company Intel links, sector, the Brain's
@@ -52,7 +60,7 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
    - `.venv/bin/python -m brain.fullbook apply` (closes / fills the FULL book with the same exit and entry rules, then
      queues the takes as pullback orders). `.venv/bin/python -m brain.fullbook status` for the comparison.
    - FULL never touches STRICT (book.json / pending.json) and STRICT never sees the dossier.
-   - Catch-up run (outside 17:30-23:59): no decisions; the next in-window `apply` catches fills / closes up from the bars
+   - Catch-up run (outside 18:35-23:59): no decisions; the next in-window `apply` catches fills / closes up from the bars
      (it ignores a decisions file not written today, so stale decisions are never re-applied).
 2⅔. **🎭 Two stories per candidate** (skill `brain-storyteller`, playbook `backend/brain/STORIES.md`, user 2026-11-01):
    `python -m brain.stories pack` → write reports/brain_daily/stories_today.json (≤ 20 candidates, ours + contra in Georgian,
@@ -83,7 +91,7 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
    15 lines. **No questions by default.** Ask only when a Hard limit below requires the user's yes (exit or sizing
    policy, promoting or retiring an edge, anything outside the Brain). Write those as one-line proposals in the notes.
    Never ask "what next?" — step 3 decides that.
-   If the run fires before the 17:30 paper loop (a catch-up or "Run now"), skip 2½. Say so in one line; the 18:15 run
+   If the run fires before the 18:35 paper loop (a catch-up or "Run now"), skip 2½. Say so in one line; the 19:15 run
    does it.
 
 ## 📏 Exit and sizing policy (since 2026-10-26, `brain/policy.py`, user "ki, gamosvla da zomebi gaakete STRICT-shi")
