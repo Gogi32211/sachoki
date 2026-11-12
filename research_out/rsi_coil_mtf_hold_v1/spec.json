@@ -1,0 +1,23 @@
+{
+ "name": "RSI_COIL_MTF_HOLD_V1",
+ "sealed": "2026-11-12",
+ "protocol": "v3 (market-excess decides at +0.19); a single HOLDOUT read of one filter selected on 2004-21",
+ "user_decision": "user 2026-11-12 after RSI_COIL_MTF_V1 (F6 SUPPORTED, fragile) and the post-hoc 15m check: 'ki, daluqe 2022-26 1H F6 da daiwye'",
+ "question": "On 2022-26, which no study has looked at for this split, do RSI_COIL_RETEST_V1 main signals whose 1D retest days had a 1H RSI washout (min < 25) beat the other signals over Book60?",
+ "honesty": "Seen before this seal: RSI_COIL_MTF_V1 (F6 Δ MINE +0.35 / VERIFY +0.30, VERIFY 4/9 years, carried by 2020-21 and the top ATR quintile, FMB MINE ≈ 0); RSI_COIL_RETEST_V1 HOLDOUT signal mean M +0.33 (the 1D signal as a whole, not this split); post-hoc 15m check (adds nothing, not tested here). features.py ran before the seal: 1H-from-1m validated vs hist 1H (corr 1.0, |diff| 0.025); 62,303 of 72,273 signals covered (9,968 have no 1m B directory = delisted / non-prod names → a SURVIVOR universe; F6 and its complement are compared inside it); F6 share 32.7 %. No outcome was looked at. POWER: scaled from RSI_COIL_MTF_V1 VERIFY (block SE ≈ 0.13 at ~140k signals) to ~50k purged signals → block SE ≈ 0.2, MDE (80 %) ≈ 0.5 pp; at the in-sample effect +0.30 the chance to pass is low (~30 %), so a NULL here is weak evidence against; a pass is strong evidence for.",
+ "data": {
+  "signals": "research_out/rsi_coil_retest_v1/data/events.parquet, variant main, kind signal, d >= 2022-01-03, Book21.ok; dropped if the 1D retest span starts before 2022-02-15 (RSI warm-up)",
+  "intraday": "Massive 1m B store intraday_1m/B/<sym>/<year>.parquet → 1H regular-session bins (09:30 ET start, 7 per day) → Wilder RSI14; features.py → data/h1hold.parquet",
+  "repo_head_at_seal": "b337167"
+ },
+ "feature": "h1_min_ret = min 1H RSI over the 1D retest days (day after the last 1D bar with RSI >= 55 in t−20..t−1, through t−1)",
+ "filter": "F6 = h1_min_ret < 25 (side +)",
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible Book21 bars. Δ = mean M (F6) − mean M (not F6), both with h1_min_ret known.",
+ "window": {"HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "Book21.in_window (60-bar horizon ends <= 2026-10-28)"},
+ "tests": {"H1": "Δ, side +", "k": 1, "alpha": 0.05},
+ "difference_bound": "stationary block bootstrap (mean block 20 d, 5000 draws, seed 20261124) over the union day calendar of both arms, day sums resampled jointly; one-sided 5 %. iid-day version for WEAK.",
+ "bar": "SUPPORTED = Δ >= +0.19 AND block bound > 0 AND the F6 arm >= 200 days and >= 100 tickers; WEAK = Δ >= +0.095 and iid-day bound > 0; else NULL. No first-test stop (single pre-registered read).",
+ "action": "nothing changes in Brain / V4 / board / chart. SUPPORTED → propose to the user: a forward seal on live 1H data and, after it, a Brain proposal. NULL → the filter stays a 2004-21 observation.",
+ "descriptive": ["arm means (F6 / not F6), raw, median, % up", "1H-min ladder 0-15 / 15-20 / 20-25 / 25-30 / 30-35 / >= 35", "Δ by year 2022..2026", "Δ by ATR quintile", "price bands", "the 9,968 uncovered signals' mean M (survivor check)"],
+ "seed": 20261124
+}

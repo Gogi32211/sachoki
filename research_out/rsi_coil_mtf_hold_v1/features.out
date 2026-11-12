@@ -1,0 +1,12 @@
+[    1s] check AMD close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[    1s] check AA close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[    2s] check AAPL close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[    2s] check KO close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[    3s] check F close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[   46s] signals 2022-26 ok (after warm-up cut) 72273 syms 4353
+[   50s] sym 0
+[  530s] sym 1000
+[ 1002s] sym 2000
+[ 1988s] sym 4000
+[ 2127s] coverage 62303 of 72273 (no 1m dir: 9968 )
+[ 2127s] h1_min_ret {'count': 62303.0, 'mean': 27.9, 'std': 6.1, 'min': 0.0, '10%': 20.1, '25%': 23.6, '33%': 25.0, '50%': 27.7, '75%': 32.0, '90%': 35.8, 'max': 75.3} F6 share 0.327
