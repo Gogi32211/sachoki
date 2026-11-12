@@ -1431,6 +1431,21 @@ const ROWS = [
     chipCls: () => 'bg-slate-700 text-slate-200',
   },
   {
+    // 〰 RSI coil + 🌊 1H washout (2026-11-12, user "ki, chipad gaakete"): 1D RSI 20 bars inside 35-70, a push >= 55, a retest
+    // below 50, then RSI back over 50 (RSI_COIL_RETEST_V1); 🌊 = the 1H RSI went under 25 during the 1D retest days (F6 of
+    // RSI_COIL_MTF_V1; HOLDOUT read NULL by the bar but the same size). backend/rsi_coil.py; b.rc / b.rc_h1 / b.rc_wash. Display only.
+    key: 'rcoil',
+    label: '〰 RSI-C',
+    getSigs: (b) => (b.rc ? [b.rc_wash ? '〰🌊' : '〰'] : []),
+    sigTitle: (s, b) => `〰 RSI-ის შეკუმშვა: 1D RSI 20 დღე 35–70-ში, ჯერ ავიდა ≥55-მდე, მერე ჩამოვიდა 50-ის ქვემოთ (retest) და ახლა ისევ 50-ს ზემოთ დაიხურა.\n`
+      + (b?.rc_h1 == null ? '1H მონაცემი retest-ის დღეებზე არ არის.\n'
+        : `retest-ის დღეებში 1H RSI-ის მინიმუმი: ${b.rc_h1}${b.rc_wash ? ' — 🌊 1H გაირეცხა (<25)' : ' — 1H არ გარეცხილა (≥25)'}.\n`)
+      + 'კვლევა (Book60, ბაზართან შედარებით): 〰 მარტო +0.14 (WEAK, ცნობილი ფაქტორები ხსნის).\n'
+      + '🌊 მინუს 🌊-ის გარეშე: +0.35 (2004-12) / +0.30 (2013-21) / +0.29 (2022-26, დალუქული ზღვრით NULL — მონაცემი ცოტაა).\n'
+      + 'ყველაზე მყარი 1H მინიმუმი 20–25; 15-ის ქვემოთ არ მუშაობს. მინიშნებაა, დადასტურებული ფილტრი არ არის.',
+    chipCls: (s) => (s.includes('🌊') ? 'bg-cyan-900 text-cyan-100' : 'bg-slate-800 text-slate-300'),
+  },
+  {
     // 🔺P(HL) (2026-11-04, user "superchartze da tableshic aucileblad"): on a real-time CANDIDATE higher low (low ≤ the last 3
     // lows and above the last CONFIRMED pivot low) — the 20-year chance this bar becomes a confirmed HL pivot, from its 3-bar
     // TZ+L sequence (backend/phl.py). Structure context only: EDGE_PROBABLE_HL_V1 = 0/3 NULL.
@@ -3208,6 +3223,8 @@ export default function SuperchartPanel({
       'W2','W2_POS','W2_COL','W2_W1','W2_W2','W2_STRICT',
       // 📦 BOX (2026-11-08): wide high base — position third, first lower-third close, box high / low, range %, age
       'BOX','BOX_FIRST','BOX_HI','BOX_LO','BOX_RNG','BOX_AGE',
+      // 〰 RSI coil (2026-11-12): 1D coil-retest signal, min 1H RSI over the retest days, 🌊 washout (< 25)
+      'RCOIL','RCOIL_H1MIN','RCOIL_WASH',
       // 🏛 TR (2026-11-08): Wyckoff range — context, kind, low / high, touch ceiling / floor, third, age, the bar's events
       'TR_DIR','TR_KIND','TR_LO','TR_HI','TR_CEIL','TR_FLOOR','TR_POS','TR_AGE','TR_EV',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
@@ -3534,6 +3551,7 @@ export default function SuperchartPanel({
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
       b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '',
       b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
+      b.rc ? 1 : '', b.rc_h1 ?? '', b.rc ? (b.rc_wash ? 1 : 0) : '',
       b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '),
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',

@@ -7711,6 +7711,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _box_attach(result, ticker)
         except Exception:
             log.debug("box attach skipped", exc_info=True)
+        # 〰 RSI coil + 🌊 1H washout (2026-11-12, user "ki, chipad gaakete"): 1D RSI 35-70 coil → push ≥ 55 → retest < 50 → back
+        # over 50 (RSI_COIL_RETEST_V1); min 1H RSI over the retest days, 🌊 < 25 (RSI_COIL_MTF_V1 F6) — backend/rsi_coil.py, 1D only
+        try:
+            from rsi_coil import attach_bars as _rc_attach
+            _rc_attach(result, ticker, tf)
+        except Exception:
+            log.debug("rsi coil attach skipped", exc_info=True)
         # ⭐ my favourites row (2026-11-08, user "chveni Sercheuli situaciebi da signalebi … Sesabamis barebSi … romeli emtxveva
         # ertmanets"): saved situations / combinations marked 📊 in Analytics → 📁 Saved; b.fav = ids on this bar — analytics/fav_row.py
         try:
