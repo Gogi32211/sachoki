@@ -1219,6 +1219,23 @@
   }
  },
  {
+  "dir": "hhz_multi_v1",
+  "name": "HHZ_MULTI_V1",
+  "sealed": "2026-11-12",
+  "seal": "217c516ebc255b61",
+  "k": 2,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)",
+   "descriptive.clear3.v3.": "NULL",
+   "descriptive.overhead3.v3.": "NULL"
+  }
+ },
+ {
   "dir": "hhz_retest_v1",
   "name": "HHZ_RETEST_V1",
   "sealed": "2026-11-12",
