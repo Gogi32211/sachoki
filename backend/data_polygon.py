@@ -36,6 +36,15 @@ _BASE = os.environ.get("MASSIVE_BASE", "https://api.massive.com")
 import re as _re
 _VALID_TICKER_RE = _re.compile(r'^[A-Z]{1,5}(-[A-Z]{1,2})?$')
 
+# Share classes: the app / scanner lists write them with a hyphen (BRK-B, BF-B), Massive names them with a dot
+# (BRK.B, BF.B) and answers the hyphen form with an empty result (2026-11-12: BRK-B / BF-B never loaded into the app DB).
+_CLASS_RE = _re.compile(r'^([A-Z]{1,5})-([A-Z])$')
+
+def massive_symbol(ticker: str) -> str:
+    """The string Massive uses for this ticker in a request (BRK-B → BRK.B); anything else unchanged."""
+    return _CLASS_RE.sub(r'\1.\2', ticker or "")
+
+
 def _is_valid_stock_ticker(sym: str) -> bool:
     """Return True only for plain US common-stock primary-listing tickers."""
     return bool(_VALID_TICKER_RE.match(sym))
@@ -93,7 +102,7 @@ def fetch_bars(
     now  = datetime.now(timezone.utc)
     frm  = (now - timedelta(days=days)).strftime("%Y-%m-%d")
     to   = now.strftime("%Y-%m-%d")
-    url  = f"{_BASE}/v2/aggs/ticker/{ticker}/range/{mult}/{span}/{frm}/{to}"
+    url  = f"{_BASE}/v2/aggs/ticker/{massive_symbol(ticker)}/range/{mult}/{span}/{frm}/{to}"
 
     params = {
         "adjusted": "true",
@@ -192,8 +201,9 @@ def fetch_snapshot(tickers: list[str]) -> dict:
     # snapshot endpoint accepts a comma list; chunk to stay under URL limits
     for i in range(0, len(tickers), 250):
         chunk = tickers[i:i + 250]
+        back = {massive_symbol(t): t for t in chunk}          # answer keyed by the caller's spelling (BRK.B → BRK-B)
         url = f"{_BASE}/v2/snapshot/locale/us/markets/stocks/tickers"
-        params = {"tickers": ",".join(chunk), "apiKey": _key()}
+        params = {"tickers": ",".join(back), "apiKey": _key()}
         try:
             r = requests.get(url, params=params, timeout=(5, 12))
             r.raise_for_status()
@@ -209,6 +219,7 @@ def fetch_snapshot(tickers: list[str]) -> dict:
             day = (s.get("day") or {})
             price = lt or day.get("c") or (s.get("prevDay") or {}).get("c")
             chg = s.get("todaysChangePerc")
+            tk = back.get(tk, tk)
             if price:
                 out[tk] = {"price": round(float(price), 2),
                            "change_pct": round(float(chg), 2) if chg is not None else None}

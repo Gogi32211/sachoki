@@ -20,6 +20,10 @@ def build(log=print):
                               from bars where universe <> 'index' and date > '{last}') where rn = 1""").fetchdf()
     con.close()
     P["d"] = P.d.str[:10]
+    # share classes: the app DB writes BRK-B / BF-B, the stitched history (Massive naming) BRK.B / BF.B — continue the dotted
+    # chain instead of opening a duplicate one (2026-11-12, BRK-B / BF-B first loaded into the app DB)
+    dotted = P.sym.str.replace(r"^([A-Z]{1,5})-([A-Z])$", r"\1.\2", regex=True)
+    P["sym"] = np.where(dotted.isin(set(S.sym.unique())) & ~P.sym.isin(set(S.sym.unique())), dotted, P.sym)
     # continue a chain ONLY if it was alive at the stitched end (last row within 10 sessions) and the price does not jump > ±30 %
     # (2026-11-05: reused symbols AZR / NORD / NARA had re-opened chains dead since 2006-17 → their ended-series bars lost
     # eligibility and the cell means moved; CASK ×28.6 = a split / new issuer behind an old symbol)
