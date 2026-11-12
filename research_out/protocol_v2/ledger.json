@@ -1219,6 +1219,27 @@
   }
  },
  {
+  "dir": "hhz_retest_v1",
+  "name": "HHZ_RETEST_V1",
+  "sealed": "2026-11-12",
+  "seal": "505e8493c5cfed05",
+  "k": 3,
+  "n_verdicts": 9,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "NULL (first-test STOP)",
+   "descriptive.retest_k3.v3.": "NULL",
+   "descriptive.retest_k2.v3.": "NULL",
+   "descriptive.retest_k1.v3.": "NULL",
+   "descriptive.retest_all.v3.": "NULL",
+   "descriptive.break_all.v3.": "NULL"
+  }
+ },
+ {
   "dir": "hjw_ref_v1",
   "name": "ACCUM_HJW_V1",
   "sealed": "2026-10-26",
@@ -2084,6 +2105,20 @@
   }
  },
  {
+  "dir": "reserve_mass_v1",
+  "name": "RESERVE_MASS_V1",
+  "sealed": "2026-11-12",
+  "seal": "c60b7de6f18d639f",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1.": "NULL (first-test STOP: MINE excess over placebo median < +0.05)",
+   "H2.": "NULL (first-test STOP: MINE \u0394Sharpe vs BLEND < +0.05)"
+  }
+ },
+ {
   "dir": "reset_zone_v1",
   "name": "RESET_ZONE_V1",
   "sealed": "2026-10-26",
@@ -2847,6 +2882,17 @@
    "tests.H2.v3_2004_21.": "WEAK (eras: 2004-07, 2013-17, 2018-21)",
    "tests.H2.": "NULL (first-test STOP)"
   }
+ },
+ {
+  "dir": "spy15_fwd_v1",
+  "name": "SPY15_FWD_V1",
+  "sealed": "2026-11-12",
+  "seal": "e76fc8379f636268",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
  },
  {
   "dir": "state_retest_v1",
