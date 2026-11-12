@@ -928,6 +928,11 @@ def _ultra_from_db(req: UltraDBScanRequest):
             _pdl(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db pd_seq attach skipped", exc_info=True)
+        try:                    # 🅡 RITA (2026-11-13, user "RITA gaaswore"): was attached only on /api/ultra-scan/results, so on this path the
+            from rita import attach_latest as _ritl   # Ultra RITA filters matched nothing; codes of the row's own scan date only
+            _ritl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db rita attach skipped", exc_info=True)
         try:                    # 〰 RSI-C (2026-11-13): newest 1D coil-retest signal of the last 5 sessions + 1H / 4H washout
             from rsi_coil import attach_latest as _rcl
             _rcl(result.get("results") or [])
@@ -983,6 +988,11 @@ def ultra_preview(req: UltraDBScanRequest):
             _v15(result.get("results") or [])
         except Exception:
             log.debug("ultra-preview vol15 attach skipped", exc_info=True)
+        try:                    # 🅡 RITA (2026-11-13, user "RITA gaaswore"): was attached only on /api/ultra-scan/results, so on this path the
+            from rita import attach_latest as _ritl   # Ultra RITA filters matched nothing; codes of the row's own scan date only
+            _ritl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-preview rita attach skipped", exc_info=True)
         try:                    # 〰 RSI-C (2026-11-13), as on ultra-from-db
             from rsi_coil import attach_latest as _rcl
             _rcl(result.get("results") or [])
