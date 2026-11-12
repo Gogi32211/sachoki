@@ -2461,6 +2461,25 @@
   }
  },
  {
+  "dir": "rsi_coil_retest_v1",
+  "name": "RSI_COIL_RETEST_V1",
+  "sealed": "2026-11-12",
+  "seal": "9e2a2bfc0215b2d1",
+  "k": 3,
+  "n_verdicts": 7,
+  "pass": 0,
+  "weak": 3,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "WEAK (eras: 2004-07, 2013-17)",
+   "tests.H1.": "WEAK",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "NULL",
+   "descriptive.signal.v3.": "WEAK (eras: 2004-07, 2013-17)",
+   "descriptive.plain.v3.": "NULL",
+   "descriptive.nocoil_pp.v3.": "NULL"
+  }
+ },
+ {
   "dir": "rsi_cycle_seq_v1",
   "name": "RSI_CYCLE_SEQ_V1",
   "sealed": "2026-10-25",
