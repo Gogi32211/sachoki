@@ -1,0 +1,13 @@
+[   41s] signals 266532 {'MINE': 120152, 'VERIFY': 139343}
+[   41s] F1 h1_close >= 60 {'MINE': 0.109, 'VERIFY': 0.128} with M {'MINE': 0.196, 'VERIFY': 0.238}
+[   41s] F2 h1_close < 50 {'MINE': -0.191, 'VERIFY': -0.12} with M {'MINE': -0.033, 'VERIFY': 0.058}
+[   42s] F3 m15_close >= 60 {'MINE': -0.109, 'VERIFY': 0.113} with M {'MINE': 0.087, 'VERIFY': 0.221}
+[   42s] F4 m15_close < 50 {'MINE': 0.084, 'VERIFY': -0.16} with M {'MINE': 0.212, 'VERIFY': 0.023}
+[   42s] F5 h1_min_ret >= 35 {'MINE': -0.248, 'VERIFY': -0.062} with M {'MINE': -0.079, 'VERIFY': 0.111}
+[   42s] F6 h1_min_ret < 25 {'MINE': 0.35, 'VERIFY': 0.295} with M {'MINE': 0.374, 'VERIFY': 0.361}
+[   43s] H1 {'chosen': 'F6', 'rule': 'h1_min_ret < 25', 'side': 1, 'MINE_side_delta': 0.35, 'STOP': False, 'VERIFY_delta': 0.295, 'VERIFY_side_delta': 0.295, 'block_bound': 0.017, 'iid_bound': 0.101, 'arm': {'n': 46837, 'days': 2169, 'tickers': 4579, 'M': 0.361, 'M_median': -1.137, 'raw': 2.063, 'up': 51.752}, 'rest': {'n': 92502, 'days': 2207, 'tickers': 5120, 'M': 0.066, 'M_median': -1.317, 'raw': 1.368, 'up': 50.211}, 'VERIFY_years_on_side': '4/9', 'verdict': 'SUPPORTED'}
+[   43s] h1_close cuts [55.6, 62.2] {'MINE': [0.079, 0.128, 0.199], 'VERIFY': [0.039, 0.246, 0.211]}
+[   44s] m15_close cuts [56.6, 64.3] {'MINE': [0.252, 0.116, 0.056], 'VERIFY': [0.113, 0.135, 0.253]}
+[   44s] h1_min_ret cuts [25.0, 30.4] {'MINE': [0.374, 0.017, 0.031], 'VERIFY': [0.361, 0.083, 0.049]}
+[   75s] FM {"MINE": {"with_controls": {"coef": -0.014, "nw_t": -0.05, "days": 356, "pos_share": 0.455}, "alone": {"coef": 0.213, "nw_t": 0.87, "days": 392, "pos_share": 0.497}}, "VERIFY": {"with_controls": {"coef": 0.365, "nw_t": 1.31, "days": 408, "pos_share": 0.532}, "alone": {"coef": 0.72, "nw_t": 2.53, "days": 410, "pos_share": 0.544}}}
+[   75s] done SUPPORTED
