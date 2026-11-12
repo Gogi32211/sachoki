@@ -1,0 +1,48 @@
+{
+ "name": "AR_004_RETURN_SEASONALITY",
+ "sealed": "2026-11-12",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I009",
+ "question": "Do liquid stocks whose returns in the same calendar month were highest over the previous 1-5 years (top SEAS decile), bought in the first 5 trading days of that month, out-perform the rest of the eligible universe over the Book 60-bar trade — and do the bottom-decile stocks under-perform?",
+ "mechanism": "Recurring, firm-specific, non-informational demand (fiscal-year earnings/dividend calendars, recurring fund flows, tax and window-dressing trades) pushes the same stocks the same way in the same calendar month each year; those who trade against the recurring flow earn a premium from those who must trade on schedule. It persists because each seasonal flow is small per stock and the signal needs years of history per month (Heston & Sadka 2008; Keloharju, Linnainmaa & Nyberg 2016).",
+ "source": "Heston & Sadka (2008) JFE 87 \"Seasonality in the cross-section of stock returns\"; Heston & Sadka (2010) JFQA; Keloharju, Linnainmaa & Nyberg (2016) JF \"Return seasonalities\"",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d), chain = ticker"
+ ],
+ "features": "mr(ticker,Y,M) = compounded daily close-to-close return over calendar month M of year Y (≥ 15 daily returns, no seam |ln(1+r)| > 0.69). SEAS(ticker,Y,M) = mean mr(ticker, Y−j, M), j = 1..5, ≥ 2 valid years (earlier years only). Event days = trading days 1-5 of each month (market calendar = dates with ≥ 500 bars). Cross-section on d = Book21 eligibility (close ≥ 8, close·avg_vol_20d ≥ 3 M) with SEAS for month(d); ≥ 200 names; deciles by SEAS (order seas, sym). Same-day ranks only.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_SEAS_HI": {
+    "side": 1,
+    "definition": "top SEAS decile on trading days 1-5 of the month → booster"
+   },
+   "H2_SEAS_LO": {
+    "side": -1,
+    "definition": "bottom SEAS decile on trading days 1-5 of the month → veto"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "f387757e74b4f0d561afc8bcd4416fdcc0d8768ffc55c30880d27d4141cb4c09",
+ "events_sha256": "3cbb7f23bdf185944cb68077193c9d185f40312bc8ff7b6295876e543e10f031",
+ "contract": "PASS 2026-11-12 22:20 causality {'cut': '2010-06-30', 'full_before_cut': 118732, 'until_before_cut': 118732, 'only_full': 0, 'only_until': 0}",
+ "critic": "novelty: grep heston/seasonalit = only generic words elsewhere; 🗓️ Season gate = market-level Dec-Mar law, not a stock ranking; A2 is date-matched so market calendar effects cancel. Not a knob-variant of AR_001-003 (tug, MAX, industry lead-lag). Known limits stated up front: (1) the Book trade lasts up to 60 bars (~3 months) while the effect is a one-month effect, and KLN find other-month returns slightly negative, so the measure dilutes the signal; (2) seasonality ranks also correlate with long-run winners (momentum/RS), which A2 does not control; (3) the first ~2 years have only 2-3 lag years (bars start 2003-09), events from late 2005."
+}
