@@ -2476,6 +2476,20 @@
   }
  },
  {
+  "dir": "rsi_coil_4h_v1",
+  "name": "RSI_COIL_4H_V1",
+  "sealed": "2026-11-12",
+  "seal": "ed7e83a29e952353",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 1,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.": "SUPPORTED",
+   "tests.H2.": "WEAK"
+  }
+ },
+ {
   "dir": "rsi_coil_mtf_hold_v1",
   "name": "RSI_COIL_MTF_HOLD_V1",
   "sealed": "2026-11-12",

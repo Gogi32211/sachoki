@@ -1,0 +1,9 @@
+[   42s] signals {'MINE': 120149, 'VERIFY': 139339, 'HOLDOUT': 61118} W4 share 0.321
+[   45s] W4 vs rest (all signals) SUPPORTED {'MINE': 0.371, 'VERIFY': 0.265, 'HOLDOUT': 0.001} {'delta': 0.314, 'block_bound': 0.103, 'iid_bound': 0.158, 'years_pos': '14/18'}
+[   47s] W4 vs rest (signals without the 1H washout) WEAK {'MINE': 0.367, 'VERIFY': 0.165, 'HOLDOUT': 0.08} {'delta': 0.258, 'block_bound': -0.021, 'iid_bound': 0.044, 'years_pos': '13/18'}
+[   48s] 2x2 MINE {'1H<25 4H<Q4': 0.412, '1H<25 4H>=Q4': 0.29, '1H>=25 4H<Q4': 0.339, '1H>=25 4H>=Q4': -0.028}
+[   48s] 2x2 VERIFY {'1H<25 4H<Q4': 0.402, '1H<25 4H>=Q4': 0.273, '1H>=25 4H<Q4': 0.206, '1H>=25 4H>=Q4': 0.042}
+[   48s] 2x2 HOLDOUT {'1H<25 4H<Q4': 0.385, '1H<25 4H>=Q4': 1.053, '1H>=25 4H<Q4': 0.32, '1H>=25 4H>=Q4': 0.24}
+[   48s] ladder {'0-28': 0.259, '28-32': 0.39, '32-35.5': 0.366, '35.5-39': 0.31, '39-43': 0.047, '43-101': -0.196}
+[   48s] atr q [0.151, 0.028, 0.38, 0.018, 1.385] bands {'<21': {'W4': 0.925, 'rest': 0.532}, '21-89': {'W4': 0.307, 'rest': 0.043}, '>=89': {'W4': -0.498, 'rest': -0.948}}
+[   48s] done {'H1': 'SUPPORTED', 'H2': 'WEAK'}
