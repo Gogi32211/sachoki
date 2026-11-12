@@ -93,7 +93,7 @@ _FALLBACK = [
     "COO","CPT","CPRT","GLW","CTRA","CSGP","COST","CTRA","CCI","CSX",
     "CMI","CVS","DHI","DHR","DRI","DVA","DAY","DE","DAL","XRAY",
     "DVN","DXCM","FANG","DLR","DFS","DG","DLTR","D","DPZ","ODFL",
-    "DOV","DOW","DHI","DTE","DUK","DRE","DD","EMN","ETN","EBAY",
+    "DOV","DOW","DHI","DTE","DUK","DD","EMN","ETN","EBAY",
     "ECL","EIX","EW","EA","ELV","LLY","EMR","ENPH","ETR","EOG",
     "EPAM","EQT","EFX","EQIX","EQR","ESS","EL","EG","ES","RE",
     "EXC","EXPE","EXPD","EXR","XOM","FFIV","FDS","FICO","FAST",
@@ -392,9 +392,14 @@ def _load_extra_tickers() -> dict:
 EXTRA_TICKERS = _load_extra_tickers()
 
 
+# Names Massive still lists as active but that have no bars (each one = a nightly "no data" fetch error). Their history in the
+# DB is kept; they are only no longer requested. SVA = Sinovac, halted since 2019 (2026-11-12).
+EXCLUDE_TICKERS = frozenset({"SVA"})
+
+
 def get_universe_tickers(universe: str = "sp500", limit: int = 10_000) -> list[str]:
-    """Return ticker list for the given universe key (+ EXTRA_TICKERS)."""
-    base = _get_universe_tickers_base(universe, limit)
+    """Return ticker list for the given universe key (+ EXTRA_TICKERS, − EXCLUDE_TICKERS)."""
+    base = [t for t in _get_universe_tickers_base(universe, limit) if t not in EXCLUDE_TICKERS]
     extra = [t for t in EXTRA_TICKERS.get(universe, []) if t not in base]
     return base + extra
 
