@@ -84,8 +84,9 @@
   "side": "−1 veto",
   "novelty": "A2 already matches ATR quintile → only the IDIOSYNCRATIC part beyond total ATR is new; critic: expect small Δ",
   "priority": 4,
-  "status": "queued",
-  "created": "2026-11-05"
+  "status": "rejected_by_critic",
+  "created": "2026-11-05",
+  "critic": "critic 2026-11-12: same lottery/attention mechanism as AR_002 MAX (Bali-Cakici-Whitelaw 2011 show MAX subsumes IVOL) = knob-variant; and A2 already matches on ATR quintile, which absorbs most of total/idiosyncratic volatility."
  },
  {
   "id": "I006",
@@ -119,8 +120,9 @@
   "side": "+1 booster",
   "novelty": "no dividend event ever tested; QUALITY_POOL used profitability/accruals/leverage/asset growth only. Data contract: XBRL from ~2009 → MINE 2010-12 short; event = first session after filed",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-11-05"
+  "status": "rejected_by_critic",
+  "created": "2026-11-05",
+  "critic": "critic 2026-11-12: XBRL companyfacts filings start 2009-10 (fund_annual filed: 2009 33, 2010 547, 2011 1753, 2012 7457) → MINE 2004-12 has ≤3 populated years, ≥5/9 years impossible = sure STOP. Needs a pre-2010 dividend source."
  },
  {
   "id": "I008",
@@ -134,7 +136,72 @@
   "side": "H1 −1, H2 +1",
   "novelty": "QUALITY_POOL tested ASSET growth, not share count; split seams must be removed (split-adjusted ratio > 1.8 or < 0.55 = drop)",
   "priority": 2,
+  "status": "rejected_by_critic",
+  "created": "2026-11-05",
+  "critic": "critic 2026-11-12: XBRL dei/us-gaap share counts start 2009-10 (same coverage as fund_annual) → MINE 2004-12 ≤3 populated years = sure STOP; pre-2010 share counts not available locally."
+ },
+ {
+  "id": "I009",
+  "slug": "return_seasonality",
+  "title": "Same-calendar-month return seasonality: stocks whose returns in calendar month M were high in the past 1-5 years out-perform from the start of month M (top decile booster, bottom decile veto)",
+  "mechanism": "Recurring, firm-specific liquidity demand and risk-premium timing (fiscal-year earnings/dividend calendars, recurring fund flows, tax and window-dressing trades) push the same stocks the same way in the same calendar month each year; the counter-party who trades against the recurring flow earns a premium, and it persists because the flow is non-informational, spread across many small seasonal effects and individually small per stock (Heston & Sadka 2008; Keloharju, Linnainmaa & Nyberg 2016 show it across asset classes and out of sample).",
+  "source": "Heston & Sadka (2008) JFE 87; Heston & Sadka (2010) JFQA international replication; Keloharju, Linnainmaa & Nyberg (2016) JF \"Return seasonalities\"",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close, avg_vol_20d) — monthly chain returns, 2003-09+"
+  ],
+  "side": "H1 +1 (top decile), H2 −1 (bottom decile)",
+  "novelty": "grep heston/seasonalit: only generic words in other specs; Season gate = market-level Dec-Mar calendar, not a stock-level same-month ranking; Δ is date-matched so market calendar effects cancel and only the cross-sectional seasonality is measured.",
+  "priority": 1,
+  "status": "done",
+  "created": "2026-11-12",
+  "study": "ar_004_return_seasonality",
+  "seal": "d245330258392152",
+  "updated": "2026-11-12 22:25",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I010",
+  "slug": "corr_peer_lead_lag",
+  "title": "Return-correlation peers lead-lag: a stock whose 50 most-correlated peers (past 3-year monthly correlations) rose last month while it lagged catches up",
+  "mechanism": "Economic links not visible in SIC codes (customers, suppliers, common inputs) are revealed by return co-movement; limited-attention investors update the lagging member late (Chen, Chen, Chen & Li 2019 Management Science pairs trading). Close to AR_003 diffusion mechanism → critic must check the overlap with AR_003 H1 events before building.",
+  "source": "Chen, Chen, Chen & Li (2019) \"Empirical investigation of an equity pairs trading strategy\", Management Science",
+  "data": [
+   "bars_hist_2026_stitched.parquet"
+  ],
+  "side": "+1 booster",
+  "novelty": "CLUSTER_RS_V1 used peers for RS gating, not the lagged peer-return gap; AR_003 used SIC leaders. Compute cost of yearly correlation matrices must stay < 1 h.",
+  "priority": 3,
   "status": "queued",
-  "created": "2026-11-05"
+  "created": "2026-11-12"
+ },
+ {
+  "id": "I011",
+  "slug": "dividend_month_premium",
+  "title": "Dividend-month premium: stocks expected to go ex-dividend in the coming weeks (based on last year's ex-date pattern) out-perform",
+  "mechanism": "Investors who treat dividends as free income (Hartzmark & Solomon 2013 JFE) bid up predictable payers ahead of the ex-date; arbitrage is limited by taxes and by the small per-stock size. Liquidity providers who sell to them earn a premium.",
+  "source": "Hartzmark & Solomon (2013) \"The dividend month premium\", JFE 109",
+  "data": [
+   "NEEDS a 2004-21 dividend/ex-date source — check massive/ and bars adjustment factors first; reject if none"
+  ],
+  "side": "+1 booster",
+  "novelty": "no dividend study in the ledger",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-12"
+ },
+ {
+  "id": "I012",
+  "slug": "post_split_drift",
+  "title": "Post-split drift: after a forward split (ex-date detected from unadjusted raw-symbol bars) stocks drift up",
+  "mechanism": "Managers split when they expect prices to keep rising (signalling); investors under-react to the signal (Ikenberry, Rankine & Stice 1996; Desai & Jain 1997), and the post-split rise in retail ownership adds buying pressure.",
+  "source": "Ikenberry, Rankine & Stice (1996) JFQA; Desai & Jain (1997) JB; Ikenberry & Ramnath (2002) RFS",
+  "data": [
+   "bars_hist_2026_stitched.parquet seams — split ratio detection (2:1, 3:2, 3:1) must be validated before building"
+  ],
+  "side": "+1 booster",
+  "novelty": "no split study in the ledger; events are rare (n ≥ 300 MINE must be checked)",
+  "priority": 4,
+  "status": "queued",
+  "created": "2026-11-12"
  }
 ]

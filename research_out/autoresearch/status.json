@@ -1,12 +1,13 @@
 {
- "at": "2026-11-07 22:15",
- "studies": 3,
+ "at": "2026-11-12 22:25",
+ "studies": 4,
  "verdicts": {
-  "NULL": 3
+  "NULL": 3,
+  "STOP": 1
  },
  "queue": {
-  "done": 3,
-  "rejected_by_critic": 2,
+  "done": 4,
+  "rejected_by_critic": 5,
   "queued": 3
  },
  "alpha_wealth": 0.012761,
@@ -116,6 +117,35 @@
    },
    "wealth": 0.012761,
    "minutes": 3.3
+  },
+  {
+   "at": "2026-11-12 22:25",
+   "study": "ar_004_return_seasonality",
+   "name": "AR_004_RETURN_SEASONALITY",
+   "idea_id": "I009",
+   "question": "Do liquid stocks whose returns in the same calendar month were highest over the previous 1-5 years (top SEAS decile), bought in the first 5 trading days of that month, out-perform the rest of the eligible universe over the Book 60-bar trade — and do the bottom-decile stocks under-perform?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_SEAS_HI": "STOP",
+    "H2_SEAS_LO": "STOP"
+   },
+   "mine": {
+    "H1_SEAS_HI": {
+     "delta": -0.269,
+     "p_block": 0.89782,
+     "years_sign": "4/8",
+     "n": 86496
+    },
+    "H2_SEAS_LO": {
+     "delta": 0.282,
+     "p_block": 0.95141,
+     "years_sign": "2/8",
+     "n": 86856
+    }
+   },
+   "verify": null,
+   "wealth": 0.012761,
+   "minutes": 2.1
   }
  ]
 }
