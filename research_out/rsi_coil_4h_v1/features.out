@@ -1,0 +1,19 @@
+[    1s] check AMD bars 671 close match 1.0 rsi corr 1.0 mean|diff| 0.024
+[    1s] check AA bars 671 close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[    2s] check AAPL bars 671 close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[    2s] check KO bars 671 close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[    3s] check F bars 671 close match 1.0 rsi corr 1.0 mean|diff| 0.025
+[   47s] signals hist 267065 new 70692
+[   50s] hist series 0
+[   55s] hist series 2000
+[   61s] hist series 4000
+[   66s] hist series 6000
+[   71s] hist series 8000
+[   72s] new sym 0
+[  550s] new sym 1000
+[ 1017s] new sym 2000
+[ 1488s] new sym 3000
+[ 1959s] new sym 4000
+[ 2070s] hist n 266532 h4 known 1.0 h1 known 1.0 h4 pct {'count': 266525.0, 'mean': 38.2, 'std': 5.5, 'min': 0.0, '10%': 30.7, '32.7%': 35.5, '50%': 38.4, '90%': 45.2, 'max': 100.0} share < Q4 0.322 overlap: share of 4H-wash also 1H<25 0.698
+[ 2070s] new n 61120 h4 known 1.0 h1 known 1.0 h4 pct {'count': 61118.0, 'mean': 38.3, 'std': 5.5, 'min': 0.0, '10%': 31.0, '32.7%': 35.7, '50%': 38.6, '90%': 45.3, 'max': 86.6} share < Q4 0.316 overlap: share of 4H-wash also 1H<25 0.696
+[ 2070s] Q4 35.5

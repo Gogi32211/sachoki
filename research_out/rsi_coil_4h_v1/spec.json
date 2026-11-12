@@ -1,0 +1,29 @@
+{
+ "name": "RSI_COIL_4H_V1",
+ "sealed": "2026-11-12",
+ "protocol": "v3 (market-excess decides at +0.19)",
+ "user_decision": "user 2026-11-12: 'let us check this on 4H too' (the 1H washout on the 1D RSI-coil retest) → plan (k=2, threshold = the F6 share) → 'ki, daluqe da daiwye'",
+ "question": "On RSI_COIL_RETEST_V1 main signals, are signals whose 1D retest days had a 4H RSI washout (min below Q4) better than the rest (H1), and does the 4H washout add among signals WITHOUT a 1H washout (H2)?",
+ "honesty": "Seen before this seal: RSI_COIL_MTF_V1 (1H washout F6 Δ +0.35 / +0.30), its HOLDOUT read (+0.29, NULL by the bar), the 15m post-hoc check (adds nothing). 4H is the sibling hypothesis of a known result. features.py ran before the seal: 4H-from-1m validated vs hist 4H (corr 1.0, |diff| 0.025); Q4 = 35.5 fixed as the 32.7th percentile of the 2004-21 signals' 4H minimum (no outcome); 4H washout share 32.2 % (hist) / 31.6 % (2022-26); 70 % of 4H washouts are also 1H washouts. POWER ≈ RSI_COIL_MTF_V1's (H1 MDE ≈ 0.2 pooled; H2 smaller arm ≈ 0.35).",
+ "data": {
+  "signals": "research_out/rsi_coil_retest_v1/data/events.parquet, variant main, kind signal, Book21.ok",
+  "intraday": "hist_1d/intraday/4h (2004-21) and 4H built from the Massive 1m B store (2022-26, signals with retest span from 2022-03-15); h1_min_ret from rsi_coil_mtf_v1 / rsi_coil_mtf_hold_v1; features.py → data/h4.parquet, data/threshold.json",
+  "repo_head_at_seal": "26204ac"
+ },
+ "features": {"h4_min_ret": "min 4H RSI over the 1D retest days (as h1_min_ret)", "Q4": 35.5, "W4": "h4_min_ret < 35.5", "F6": "h1_min_ret < 25"},
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars; Δ = mean M (with) − mean M (without), both with the feature known.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window; HOLDOUT descriptive only (survivor universe of the 1m B store)"
+ },
+ "tests": {"H1": "Δ of W4 among all signals, side +", "H2": "Δ of W4 among signals with NOT F6 (h1_min_ret >= 25), side +", "k": 2, "alpha": 0.025},
+ "difference_bound": "stationary block bootstrap (mean block 20 d, 5000 draws, seed 20261124) over the union day calendar of both arms, day sums resampled jointly; one-sided at alpha. iid-day version for WEAK.",
+ "first_test": "per hypothesis STOP if its MINE Δ < +0.10 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "SUPPORTED = pooled 2004-21 Δ >= +0.19 AND joint block bound > 0 AND Δ > 0 in MINE and VERIFY AND the W4 arm >= 200 days and >= 100 tickers; WEAK = Δ >= +0.095 and iid-day bound > 0; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → a 4H mark on the 〰 RSI-C chip proposed to the user.",
+ "descriptive": ["2×2 1H (F6) × 4H (W4) per window", "4H-min ladder", "Δ by ATR quintile", "price bands", "HOLDOUT 2022-26 for H1 and H2 and the 2×2"],
+ "seed": 20261124
+}
