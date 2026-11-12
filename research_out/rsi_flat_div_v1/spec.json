@@ -1,0 +1,45 @@
+{
+ "name": "RSI_FLAT_DIV_V1",
+ "sealed": "2026-11-12",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-12 (AMD 2026-02-03 → 04-07 chart): 'in AMD's accumulation the average price stays about at one level while RSI slowly rises through it — how do we find this divergence' → 5-line plan → 'ki, daluqe da daiwye'",
+ "question": "Over a 40-bar flat base (fitted price change within ±5 %, range <= 30 %), does an RSI that rose >= 12 points and ended above 50 pay over the same-day market (Book60), and does it beat the same flat base with RSI flat/falling (H2) or RSI that only drifted back toward 50 (H3)?",
+ "honesty": "Seen before this seal: RSI_CCI_DIV_V1 0/6 (pivot-to-pivot divergence, slightly backwards); 📐 RSI-divergence×RS edge 20-year retest +0.20; RSI-50 cross coin-flip; RSI_COIL_RETEST_V1 H1 WEAK +0.14; RSI_COIL_MTF_V1 / _HOLD_V1 (1H washout +0.3). features.py ran before the seal: event counts and the AMD 2026 definition check only (first DIV bar 2026-04-01, state through 04-08; the user's line is 04-07). No outcome looked at. The example sits in HOLDOUT (descriptive). POWER (placebo, optimistic): H1 MDE 0.16, H2 0.20, H3 0.27.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28; RSI = the frame's rsi_14 (Wilder 14)",
+  "features": "features.py → data/events.parquet (definitions in its docstring), joined by Book21.rows_of('ticker', ticker, d)",
+  "repo_head_at_seal": "72e9969"
+ },
+ "definitions": {
+  "window": "the 40 bars ending at t, inside the chain, chain position >= 60",
+  "pchg": "exp(OLS slope of log close × 39) − 1",
+  "rng": "max high / min low − 1 over the window",
+  "rrise": "OLS slope of RSI × 39 (points)",
+  "flat": "|pchg| <= 5 % and rng <= 30 %",
+  "DIV": "flat and rrise >= 12 and RSI[t] > 50",
+  "NORSI": "flat and rrise <= 0",
+  "BELOW": "flat and rrise >= 12 and RSI[t] <= 50",
+  "event": "first bar of the state (state on t, not on t−1); entry next open"
+ },
+ "universe": "event row with Book21.ok and finite M",
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars. A2 descriptive.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {
+  "H1": "DIV: M, side +",
+  "H2": "mean M of DIV − mean M of NORSI, side +",
+  "H3": "mean M of DIV − mean M of BELOW, side +",
+  "k": 3, "alpha": 0.0167
+ },
+ "difference_bound": "H2/H3: stationary block bootstrap (mean block 20 d, 5000 draws, seed) over the union calendar of event days, both arms' day sums resampled jointly; one-sided bound at alpha. iid-day version for WEAK.",
+ "first_test": "per hypothesis STOP if the MINE value (H1 mean M; H2/H3 difference) < +0.10 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "H1: verdict_v3 on MINE+VERIFY pooled (M >= +0.19, block bound > 0 at alpha, >= 200 days, >= 100 tickers) AND M > 0 in MINE and VERIFY → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL. H2/H3: pooled difference >= +0.19 AND joint block bound > 0 AND difference > 0 in MINE and VERIFY AND each arm >= 200 days and >= 100 tickers → SUPPORTED; difference >= +0.095 and iid-day bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → forward seal / chip proposed to the user.",
+ "descriptive": ["plateau variants n30 / n60 / r8 / r16 / p3 / p8 (DIV M and DIV − NORSI)", "raw mean / median / % up, A2", "price bands", "years, eras", "top-20 removed", "Fama-MacBeth with the 9 known factors for DIV", "h5 / h10 / h20 raw", "HOLDOUT 2022-26 and the AMD 2026-04-01 example"],
+ "seed": 20261124
+}
