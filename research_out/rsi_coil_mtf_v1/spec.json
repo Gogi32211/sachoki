@@ -1,0 +1,32 @@
+{
+ "name": "RSI_COIL_MTF_V1",
+ "sealed": "2026-11-12",
+ "protocol": "v3 (market-excess decides at +0.19); MINE screen → VERIFY confirm of ONE pre-registered filter",
+ "user_decision": "user 2026-11-12 after RSI_COIL_RETEST_V1 (H1 WEAK +0.14): 'look inside that 1D window at 1H RSI and 15m RSI — I think they filter the good from the bad' → plan (6 filters, MINE pick, VERIFY confirm, k=1) → 'ki, daluqe da daiwye'",
+ "question": "Among RSI_COIL_RETEST_V1 main signals, does one of six pre-registered 1H / 15m RSI states (at the signal close or during the 1D retest days) separate better from worse signals out of sample?",
+ "honesty": "Seen before this seal: RSI_COIL_RETEST_V1 results (signal M +0.14 overall); STATE_LEVEL_FAIR_V1 (1H adds +0.001), HB15_HIST_V1 (15m adds ≈ 0), MTF-echo veto unsupported. features.py ran before the seal: coverage 266,532 / 267,065 signals, filter shares F1 44 % · F2 11 % · F3 52 % · F4 11 % · F5 13 % · F6 33 %; no outcome looked at. Intraday history ends 2021-12-31 → no HOLDOUT; only a forward test could follow. POWER (scaled from RSI_COIL_RETEST_V1 placebo SD, approximate): VERIFY difference MDE ≈ 0.25 for the ~45 % filters, ≈ 0.5 for the ~11-13 % filters.",
+ "data": {
+  "signals": "research_out/rsi_coil_retest_v1/data/events.parquet, variant main, kind signal, 2004-2021, Book21.ok",
+  "intraday": "hist_1d/intraday/1h and 15m per series (rsi_14 per bar), joined by Book21 series + day; features.py → data/mtf.parquet",
+  "repo_head_at_seal": "715ccb3"
+ },
+ "features": {
+  "h1_close": "1H RSI of the last 1H bar of the signal day",
+  "m15_close": "15m RSI of the last 15m bar of the signal day",
+  "h1_min_ret": "min 1H RSI over the 1D retest days (day after the last 1D bar with RSI >= 55 in t−20..t−1, through t−1)"
+ },
+ "filters": {
+  "F1": ["h1_close >= 60", 1], "F2": ["h1_close < 50", -1], "F3": ["m15_close >= 60", 1], "F4": ["m15_close < 50", -1],
+  "F5": ["h1_min_ret >= 35", 1], "F6": ["h1_min_ret < 25", "side = sign of its MINE delta"]
+ },
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars. delta(F) = mean M of signals with F − mean M of signals without F (both with the feature known).",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "purge": "Book21.in_window (60-bar horizon inside the window)"},
+ "selection": "on MINE: the filter with the largest side·delta is chosen (one filter).",
+ "first_test": "STOP if the chosen filter's MINE side·delta < +0.25",
+ "tests": {"H1": "the chosen filter on VERIFY: side·delta", "k": 1, "alpha": 0.05},
+ "difference_bound": "stationary block bootstrap (mean block 20 d, 5000 draws, seed 20261124) over the union day calendar of both arms, day sums resampled jointly; one-sided at alpha. iid-day version for WEAK.",
+ "bar": "SUPPORTED = VERIFY side·delta >= +0.19 AND joint block bound beyond 0 AND the filtered arm >= 200 days and >= 100 tickers; WEAK = side·delta >= +0.095 and iid-day bound beyond 0; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → a forward seal (2026+ via the app's 1H / 15m DB) proposed to the user.",
+ "descriptive": ["all six filters on MINE and VERIFY (delta, arm M, n, days)", "terciles of h1_close / m15_close / h1_min_ret", "price bands for the chosen filter", "Fama-MacBeth of the chosen filter's arm with the 9 known factors"],
+ "seed": 20261124
+}
