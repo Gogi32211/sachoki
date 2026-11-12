@@ -69,6 +69,21 @@
   }
  },
  {
+  "dir": "ar_004_return_seasonality",
+  "name": "AR_004_RETURN_SEASONALITY",
+  "sealed": "2026-11-12",
+  "seal": "d245330258392152",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_SEAS_HI": "STOP",
+   "H2_SEAS_LO": "STOP",
+   "verdict": "STOP"
+  }
+ },
+ {
   "dir": "base_build_v1",
   "name": "BASE_BUILD_V1",
   "sealed": "2026-10-22",
@@ -2458,6 +2473,19 @@
    "tests.HH_CCI_ONLY.": "NULL",
    "tests.HH_RSI_ONLY.": "NULL",
    "tests.HH_BOTH.": "NULL"
+  }
+ },
+ {
+  "dir": "rsi_coil_mtf_hold_v1",
+  "name": "RSI_COIL_MTF_HOLD_V1",
+  "sealed": "2026-11-12",
+  "seal": "9a4b665ac71b6bb3",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1.": "NULL"
   }
  },
  {
