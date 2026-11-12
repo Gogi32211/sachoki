@@ -1,0 +1,11 @@
+{
+ "H1_MDE": 0.824,
+ "H2_MDE": 0.876,
+ "H3_MDE": 0.221,
+ "n": {
+  "H1 retest_held k>=3": 3397,
+  "retest_held k=1": 25804,
+  "retest_held all": 60029,
+  "break all": 211182
+ }
+}

@@ -1,0 +1,11 @@
+[   39s] frame 32689523 chains 21269
+[   40s] zones 1338155 {'drop': 561655, 'break': 547650, 'replaced': 224248, 'series_end': 4600, 'age': 2}
+[   40s] events {'break': 547650, 'failed_break': 257175, 'retest_failed': 61042, 'retest_held': 147810}
+[   40s] eligible events by kind × k (1..5+):
+kb                  1       2      3    4   5
+kind                                         
+break          116888  138157  13854  710  24
+failed_break    54148   62388   6181  314   8
+retest_failed   12589   15355   1494   81   4
+retest_held     32415   39347   3989  205   7
+[   40s] done

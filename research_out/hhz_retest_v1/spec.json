@@ -1,0 +1,44 @@
+{
+ "name": "HHZ_RETEST_V1",
+ "sealed": "2026-11-12",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-12: HH zone entered 2nd/3rd/4th time → 'chven gvinda gargveva zonis da im gargveuli zonis retesti, da retestisas yidva' → revised 5-line plan → 'ki, daluqe +pine'",
+ "question": "Does buying the held retest of a broken HH zone pay over the same-day market (Book60), is it better when the zone was entered >= 3 times before it broke, and is waiting for the retest better than buying the breakout?",
+ "honesty": "Seen before this seal: ZONE_RETEST mirror 2026-07-27 (retest of broken 25-bar-high resistance, close held + green bar: −0.89, '2nd touch up' −6.18, edge_replay unit, not Book60 M); TRIANGLE_V1 0/3 (up-break +0.10). No definition below has been measured against outcomes. features.py and power.py ran before the seal: event counts (features.out) and placebo-based MDE (data/power.json) only. POWER: H1 MDE 0.82 pp (optimistic, independent draws) vs bar +0.19 → H1 can detect only a large effect; a NULL on H1 is weak evidence. H2 MDE 0.88. H3 MDE 0.22 (adequately powered).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28 (protocol_v2/book2.py)",
+  "features": "features.py → data/events.parquet + data/zones.parquet (definitions in its docstring and below); joined by Book21.rows_of('ticker', ticker, d)",
+  "repo_head_at_seal": "63f32e7"
+ },
+ "definitions": {
+  "pivot_high": "3-bar: h[p] > max h[p-3..p-1] and h[p] >= max h[p+1..p+3]; usable from the confirmation bar p+3 only",
+  "HH": "pivot high above the chain's previous pivot high",
+  "zone": "top = h[p], bot = top − 0.5·ATR14 at the confirmation bar (fixed); a newer HH replaces a zone not yet broken",
+  "visit": "pivot = visit 1; a new visit = bar with high >= bot after >= 3 consecutive bars with high < bot",
+  "breakout": "first close > top; k = visit number in which it happens",
+  "zone_death": "close < top − 3·ATR or 120 bars after confirmation (before a breakout)",
+  "retest_held": "within 20 bars after the breakout: price first departs (a bar with low > top + 0.25·ATR; a close <= top before departure = failed breakout), then the first bar with low <= top + 0.25·ATR closes > top. Entry = next open (Book21)",
+  "retest_failed": "that first bar closes <= top (no entry)"
+ },
+ "universe": "event row with Book21.ok and finite M",
+ "measure": "M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars (Book21.market_excess). A2 (date × band × ATR-quintile) descriptive.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {
+  "H1": "retest_held with k >= 3: M, side +",
+  "H2": "mean M of retest_held k >= 3 − mean M of retest_held k = 1, side +",
+  "H3": "mean M of retest_held (all k) − mean M of break (all k, entry next open after the breakout bar), side +",
+  "k": 3, "alpha": 0.0167
+ },
+ "difference_bound": "H2/H3: stationary block bootstrap (mean block 20 d, 5000 draws, seed) over the union calendar of event days, resampling both arms' day sums jointly; one-sided bound at alpha. Day-cluster version (iid days) for WEAK.",
+ "first_test": "per hypothesis STOP if the MINE value (H1 mean M; H2/H3 difference) < +0.10 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "H1: verdict_v3 on MINE+VERIFY pooled (M >= +0.19, block bound > 0 at alpha, >= 200 days, >= 100 tickers) AND M > 0 in MINE and in VERIFY → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL. H2/H3: pooled difference >= +0.19 AND joint block bound > 0 AND difference > 0 in MINE and VERIFY AND each arm >= 200 days and >= 100 tickers → SUPPORTED; difference >= +0.095 and day-cluster bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → forward seal / chip proposed to the user. The Pine script (pine/261112_HHZ_RETEST.pine) is a display layer only.",
+ "descriptive": ["ladder k = 1/2/3/4/5+: P(break on visit k | zone reached visit k), P(retest held | break), failed-break share, M of break / retest_held / retest_failed by k", "raw mean / median / % up, A2 matched", "price bands", "years, eras (verdict_v3)", "top-20 tickers removed", "Fama-MacBeth with the 9 known factors (protocol_v2/fm.py) for H1 arm and retest_held all", "retest_held k = 2", "HOLDOUT 2022-26"],
+ "seed": 20261124
+}
