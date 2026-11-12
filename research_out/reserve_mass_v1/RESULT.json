@@ -1,0 +1,475 @@
+{
+ "name": "RESERVE_MASS_V1",
+ "seal": "c60b7de6f18d639f",
+ "run": "2026-11-12T15:16:46",
+ "mass_days_hist": {
+  "n": 520,
+  "per_year": 28.9,
+  "median_count_mass": 975.0,
+  "median_count_all": 432.0
+ },
+ "w_bar": 0.1484,
+ "candidates": {
+  "hist": 2203508,
+  "prod": 631257
+ },
+ "mass_days_prod": 134,
+ "SPY_buy_hold": {
+  "MINE": {
+   "sharpe": 0.236,
+   "maxdd": -56.47,
+   "cagr": 2.79
+  },
+  "VERIFY": {
+   "sharpe": 0.878,
+   "maxdd": -34.1,
+   "cagr": 14.01
+  },
+  "HOLDOUT": {
+   "sharpe": 0.639,
+   "maxdd": -25.36,
+   "cagr": 10.06
+  }
+ },
+ "H1": {
+  "placebo": {
+   "MINE": {
+    "real_d_sharpe_off0": -0.09,
+    "placebo": [
+     -0.061,
+     -0.052,
+     -0.049,
+     -0.045,
+     -0.036,
+     -0.034,
+     -0.024,
+     0.021,
+     0.022,
+     0.024
+    ],
+    "p10": -0.053,
+    "p50": -0.035,
+    "p90": 0.022,
+    "excess_over_median": -0.055
+   },
+   "VERIFY": {
+    "real_d_sharpe_off0": 0.22,
+    "placebo": [
+     0.168,
+     0.174,
+     0.177,
+     0.183,
+     0.22,
+     0.23,
+     0.25,
+     0.282,
+     0.316,
+     0.357
+    ],
+    "p10": 0.173,
+    "p50": 0.225,
+    "p90": 0.32,
+    "excess_over_median": -0.005
+   }
+  },
+  "verdict": "NULL (first-test STOP: MINE excess over placebo median < +0.05)",
+  "rm_rand_spy_w_med": 0.119
+ },
+ "H2": {
+  "MINE": {
+   "vs": "BLEND",
+   "sharpe_better": 15,
+   "runs": 50,
+   "sharpe_med": [
+    0.002,
+    0.115
+   ],
+   "d_sharpe_med": -0.088,
+   "d_maxdd_med": -5.61,
+   "maxdd_med": [
+    -71.34,
+    -65.59
+   ],
+   "d_cagr_med": -2.31,
+   "cagr_med": [
+    -2.95,
+    -0.07
+   ],
+   "slots_used_med": 8.5,
+   "spy_w_med": 0.148
+  },
+  "VERIFY": {
+   "vs": "BLEND",
+   "sharpe_better": 35,
+   "runs": 50,
+   "sharpe_med": [
+    0.396,
+    0.321
+   ],
+   "d_sharpe_med": 0.11,
+   "d_maxdd_med": -0.27,
+   "maxdd_med": [
+    -44.6,
+    -45.27
+   ],
+   "d_cagr_med": 3.32,
+   "cagr_med": [
+    6.15,
+    4.28
+   ],
+   "slots_used_med": 8.5,
+   "spy_w_med": 0.148
+  },
+  "HOLDOUT_prod": {
+   "vs": "BLEND",
+   "sharpe_better": 29,
+   "runs": 50,
+   "sharpe_med": [
+    0.288,
+    0.248
+   ],
+   "d_sharpe_med": 0.05,
+   "d_maxdd_med": -0.56,
+   "maxdd_med": [
+    -29.73,
+    -27.15
+   ],
+   "d_cagr_med": 0.99,
+   "cagr_med": [
+    3.95,
+    2.96
+   ],
+   "slots_used_med": 8.18,
+   "spy_w_med": 0.181
+  },
+  "verdict": "NULL (first-test STOP: MINE ΔSharpe vs BLEND < +0.05)"
+ },
+ "descriptive_RM_vs_BASE": {
+  "MINE": {
+   "vs": "BASE",
+   "sharpe_better": 17,
+   "runs": 50,
+   "sharpe_med": [
+    0.002,
+    0.099
+   ],
+   "d_sharpe_med": -0.072,
+   "d_maxdd_med": -3.99,
+   "maxdd_med": [
+    -71.34,
+    -67.35
+   ],
+   "d_cagr_med": -1.79,
+   "cagr_med": [
+    -2.95,
+    -0.56
+   ],
+   "slots_used_med": 8.5,
+   "spy_w_med": 0.148
+  },
+  "VERIFY": {
+   "vs": "BASE",
+   "sharpe_better": 40,
+   "runs": 50,
+   "sharpe_med": [
+    0.396,
+    0.235
+   ],
+   "d_sharpe_med": 0.202,
+   "d_maxdd_med": 5.89,
+   "maxdd_med": [
+    -44.6,
+    -50.16
+   ],
+   "d_cagr_med": 5.04,
+   "cagr_med": [
+    6.15,
+    2.71
+   ],
+   "slots_used_med": 8.5,
+   "spy_w_med": 0.148
+  },
+  "HOLDOUT_prod": {
+   "vs": "BASE",
+   "sharpe_better": 34,
+   "runs": 50,
+   "sharpe_med": [
+    0.288,
+    0.161
+   ],
+   "d_sharpe_med": 0.076,
+   "d_maxdd_med": 1.9,
+   "maxdd_med": [
+    -29.73,
+    -30.03
+   ],
+   "d_cagr_med": 1.62,
+   "cagr_med": [
+    3.95,
+    1.22
+   ],
+   "slots_used_med": 8.18,
+   "spy_w_med": 0.181
+  }
+ },
+ "descriptive_BLEND_vs_BASE": {
+  "MINE": {
+   "vs": "BASE",
+   "sharpe_better": 46,
+   "runs": 50,
+   "sharpe_med": [
+    0.115,
+    0.099
+   ],
+   "d_sharpe_med": 0.027,
+   "d_maxdd_med": 2.12,
+   "maxdd_med": [
+    -65.59,
+    -67.35
+   ],
+   "d_cagr_med": 0.82,
+   "cagr_med": [
+    -0.07,
+    -0.56
+   ],
+   "slots_used_med": 9.92,
+   "spy_w_med": 0.154
+  },
+  "VERIFY": {
+   "vs": "BASE",
+   "sharpe_better": 50,
+   "runs": 50,
+   "sharpe_med": [
+    0.321,
+    0.235
+   ],
+   "d_sharpe_med": 0.093,
+   "d_maxdd_med": 4.44,
+   "maxdd_med": [
+    -45.27,
+    -50.16
+   ],
+   "d_cagr_med": 1.79,
+   "cagr_med": [
+    4.28,
+    2.71
+   ],
+   "slots_used_med": 9.92,
+   "spy_w_med": 0.154
+  },
+  "HOLDOUT_prod": {
+   "vs": "BASE",
+   "sharpe_better": 33,
+   "runs": 50,
+   "sharpe_med": [
+    0.248,
+    0.161
+   ],
+   "d_sharpe_med": 0.056,
+   "d_maxdd_med": 3.12,
+   "maxdd_med": [
+    -27.15,
+    -30.03
+   ],
+   "d_cagr_med": 1.15,
+   "cagr_med": [
+    2.96,
+    1.22
+   ],
+   "slots_used_med": 9.85,
+   "spy_w_med": 0.158
+  }
+ },
+ "reserve_fills_per_release_day_med": 0.922,
+ "crisis": {
+  "GFC": {
+   "BASE": {
+    "ret_med": -46.72,
+    "dd_med": -65.38
+   },
+   "RM": {
+    "ret_med": -58.33,
+    "dd_med": -67.3
+   },
+   "BLEND": {
+    "ret_med": -46.0,
+    "dd_med": -63.5
+   }
+  },
+  "Y2008": {
+   "BASE": {
+    "ret_med": -50.08,
+    "dd_med": -59.3
+   },
+   "RM": {
+    "ret_med": -53.02,
+    "dd_med": -58.35
+   },
+   "BLEND": {
+    "ret_med": -47.84,
+    "dd_med": -56.14
+   }
+  },
+  "Y2009": {
+   "BASE": {
+    "ret_med": 18.77,
+    "dd_med": -27.58
+   },
+   "RM": {
+    "ret_med": 21.84,
+    "dd_med": -28.55
+   },
+   "BLEND": {
+    "ret_med": 18.61,
+    "dd_med": -26.74
+   }
+  },
+  "COVID": {
+   "BASE": {
+    "ret_med": -28.26,
+    "dd_med": -44.7
+   },
+   "RM": {
+    "ret_med": -27.89,
+    "dd_med": -42.9
+   },
+   "BLEND": {
+    "ret_med": -25.05,
+    "dd_med": -42.43
+   }
+  },
+  "Y2020": {
+   "BASE": {
+    "ret_med": -0.31,
+    "dd_med": -44.95
+   },
+   "RM": {
+    "ret_med": -3.73,
+    "dd_med": -43.84
+   },
+   "BLEND": {
+    "ret_med": -2.76,
+    "dd_med": -42.57
+   }
+  }
+ },
+ "arms_abs": {
+  "BASE": {
+   "MINE": {
+    "sharpe_med": 0.099,
+    "maxdd_med": -67.35,
+    "cagr_med": -0.56
+   },
+   "VERIFY": {
+    "sharpe_med": 0.235,
+    "maxdd_med": -50.16,
+    "cagr_med": 2.71
+   }
+  },
+  "RM": {
+   "MINE": {
+    "sharpe_med": 0.002,
+    "maxdd_med": -71.34,
+    "cagr_med": -2.95
+   },
+   "VERIFY": {
+    "sharpe_med": 0.396,
+    "maxdd_med": -44.6,
+    "cagr_med": 6.15
+   }
+  },
+  "BLEND": {
+   "MINE": {
+    "sharpe_med": 0.115,
+    "maxdd_med": -65.59,
+    "cagr_med": -0.07
+   },
+   "VERIFY": {
+    "sharpe_med": 0.321,
+    "maxdd_med": -45.27,
+    "cagr_med": 4.28
+   }
+  }
+ },
+ "yearly_median_ret": {
+  "BASE": {
+   "2004": 8.39,
+   "2005": 6.64,
+   "2006": 9.49,
+   "2007": -1.38,
+   "2008": -50.08,
+   "2009": 18.77,
+   "2010": 14.83,
+   "2011": -12.01,
+   "2012": 12.38,
+   "2013": 14.15,
+   "2014": 2.94,
+   "2015": -17.57,
+   "2016": 6.51,
+   "2017": 9.35,
+   "2018": -14.92,
+   "2019": 24.93,
+   "2020": -0.31,
+   "2021": 10.37,
+   "2022": -16.16,
+   "2023": 10.98,
+   "2024": 5.85,
+   "2025": 7.92,
+   "2026": -1.25
+  },
+  "RM": {
+   "2004": 4.76,
+   "2005": 6.99,
+   "2006": 7.22,
+   "2007": 0.54,
+   "2008": -53.02,
+   "2009": 21.84,
+   "2010": 9.4,
+   "2011": -9.54,
+   "2012": 13.76,
+   "2013": 24.72,
+   "2014": 6.06,
+   "2015": -10.19,
+   "2016": 11.98,
+   "2017": 8.4,
+   "2018": -11.52,
+   "2019": 24.06,
+   "2020": -3.73,
+   "2021": 16.84,
+   "2022": -17.22,
+   "2023": 12.94,
+   "2024": 4.93,
+   "2025": 8.65,
+   "2026": -0.07
+  },
+  "BLEND": {
+   "2004": 7.93,
+   "2005": 6.04,
+   "2006": 9.89,
+   "2007": -1.2,
+   "2008": -47.84,
+   "2009": 18.61,
+   "2010": 15.3,
+   "2011": -9.53,
+   "2012": 12.55,
+   "2013": 15.98,
+   "2014": 3.21,
+   "2015": -15.03,
+   "2016": 6.96,
+   "2017": 9.32,
+   "2018": -13.7,
+   "2019": 24.82,
+   "2020": -2.76,
+   "2021": 16.98,
+   "2022": -16.24,
+   "2023": 15.1,
+   "2024": 9.43,
+   "2025": 7.82,
+   "2026": -1.17
+  }
+ },
+ "verdict": {
+  "H1": "NULL (first-test STOP: MINE excess over placebo median < +0.05)",
+  "H2": "NULL (first-test STOP: MINE ΔSharpe vs BLEND < +0.05)"
+ }
+}

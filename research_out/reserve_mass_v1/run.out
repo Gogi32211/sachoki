@@ -1,0 +1,12 @@
+[   89s] SPY 5831 2003-09-10 2026-11-11 missing lake days 0
+[   90s] hist candidates 2203508
+[   90s] mass days {'n': 520, 'per_year': 28.9, 'median_count_mass': 975.0, 'median_count_all': 432.0}
+[  156s] BASE + RM done
+[  156s] w̄ (RM median SPY weight) 0.1484
+[  190s] BLEND done
+[  257s] placebo done
+[  257s] prod candidates 631257
+[  278s] H1 NULL (first-test STOP: MINE excess over placebo median < +0.05) {'MINE': {'real_d_sharpe_off0': -0.09, 'placebo': [-0.061, -0.052, -0.049, -0.045, -0.036, -0.034, -0.024, 0.021, 0.022, 0.024], 'p10': -0.053, 'p50': -0.035, 'p90': 0.022, 'excess_over_median': -0.055}, 'VERIFY': {'real_d_sharpe_off0': 0.22, 'placebo': [0.168, 0.174, 0.177, 0.183, 0.22, 0.23, 0.25, 0.282, 0.316, 0.357], 'p10': 0.173, 'p50': 0.225, 'p90': 0.32, 'excess_over_median': -0.005}}
+[  278s] H2 NULL (first-test STOP: MINE ΔSharpe vs BLEND < +0.05) {'vs': 'BLEND', 'sharpe_better': 15, 'runs': 50, 'sharpe_med': [0.002, 0.115], 'd_sharpe_med': -0.088, 'd_maxdd_med': -5.61, 'maxdd_med': [-71.34, -65.59], 'd_cagr_med': -2.31, 'cagr_med': [-2.95, -0.07], 'slots_used_med': 8.5, 'spy_w_med': 0.148} {'vs': 'BLEND', 'sharpe_better': 35, 'runs': 50, 'sharpe_med': [0.396, 0.321], 'd_sharpe_med': 0.11, 'd_maxdd_med': -0.27, 'maxdd_med': [-44.6, -45.27], 'd_cagr_med': 3.32, 'cagr_med': [6.15, 4.28], 'slots_used_med': 8.5, 'spy_w_med': 0.148}
+[  278s] RM vs BASE {'MINE': {'vs': 'BASE', 'sharpe_better': 17, 'runs': 50, 'sharpe_med': [0.002, 0.099], 'd_sharpe_med': -0.072, 'd_maxdd_med': -3.99, 'maxdd_med': [-71.34, -67.35], 'd_cagr_med': -1.79, 'cagr_med': [-2.95, -0.56], 'slots_used_med': 8.5, 'spy_w_med': 0.148}, 'VERIFY': {'vs': 'BASE', 'sharpe_better': 40, 'runs': 50, 'sharpe_med': [0.396, 0.235], 'd_sharpe_med': 0.202, 'd_maxdd_med': 5.89, 'maxdd_med': [-44.6, -50.16], 'd_cagr_med': 5.04, 'cagr_med': [6.15, 2.71], 'slots_used_med': 8.5, 'spy_w_med': 0.148}, 'HOLDOUT_prod': {'vs': 'BASE', 'sharpe_better': 34, 'runs': 50, 'sharpe_med': [0.288, 0.161], 'd_sharpe_med': 0.076, 'd_maxdd_med': 1.9, 'maxdd_med': [-29.73, -30.03], 'd_cagr_med': 1.62, 'cagr_med': [3.95, 1.22], 'slots_used_med': 8.18, 'spy_w_med': 0.181}}
+[  278s] done {'H1': 'NULL (first-test STOP: MINE excess over placebo median < +0.05)', 'H2': 'NULL (first-test STOP: MINE ΔSharpe vs BLEND < +0.05)'}
