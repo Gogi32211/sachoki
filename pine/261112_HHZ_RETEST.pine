@@ -1,84 +1,114 @@
 //@version=6
-indicator("261112_HHZ_RETEST", overlay=true, max_lines_count=300, max_labels_count=300)
+indicator("261112_HHZ_RETEST", overlay=true, max_lines_count=500, max_labels_count=500)
 
-// HH zone -> breakout -> retest of the broken zone. DISPLAY ONLY.
-// Same rules as the sealed study research_out/hhz_retest_v1 (seal 505e8493c5cfed05, 2026-11-12):
+// HH zones -> breakout -> retest of the broken zone. DISPLAY ONLY.
+// v2 (2026-11-12, user: "old HHs count too, price has to break them as well"):
+//   every unbroken HH zone is kept (not only the latest one); each zone counts its own visits, breaks and retests on its own.
+//   A newer HH no longer replaces an older one. A new HH whose high sits inside an existing zone (up to its top + zone depth)
+//   is not a new zone. Unbroken zones live until broken or "Unbroken HH max age". Table: the nearest unbroken HH above price.
+//   "Keep every unbroken HH" = off -> v1 behaviour (one zone at a time = the sealed study's rules).
+// Rules per zone (sealed study research_out/hhz_retest_v1, seal 505e8493c5cfed05):
 //   pivot high (3-bar) confirmed 3 bars later; HH = pivot above the previous pivot high
-//   zone = [HH - 0.5*ATR, HH], ATR taken at the confirmation bar and fixed
+//   zone = [HH - 0.5*ATR, HH], ATR at the confirmation bar, fixed
 //   visit 1 = the pivot; a new visit = high reaches the zone after >= 3 bars below it
 //   breakout = first close above HH, k = visit number
-//   zone dies: close < HH - 3*ATR or 120 bars, or a newer HH replaces it (before a breakout)
 //   after a breakout (20 bars): close <= HH before price departs = failed breakout (x)
-//   departure = low > HH + 0.25*ATR; then the first bar with low <= HH + 0.25*ATR: close > HH = held retest (●), else failed (○)
-// Result 2004-21 (Book60, vs same-day market): held retest k=1 +0.09, k=2 -0.14, k>=3 -0.73; breakout -0.16.
-// 0/3 NULL: more tests of the zone before the break make the retest WORSE. This is not a buy signal.
+//   departure = low > HH + 0.25*ATR; then the first bar with low <= HH + 0.25*ATR: close > HH = held retest (R), else failed (r)
+// v1 result 2004-21 (one zone at a time, Book60 vs same-day market): held retest k=1 +0.09, k=2 -0.14, k>=3 -0.73;
+// breakout -0.16. 0/3 NULL. The multi-zone (old HH) version is NOT tested yet. This is not a buy signal.
 
 // ---- inputs (append new inputs only at the END) ----
 zoneAtr = input.float(0.5, "Zone depth (x ATR)", minval=0.1, step=0.05)
 leaveBars = input.int(3, "Bars below zone = new visit", minval=1)
-dropAtr = input.float(3.0, "Zone dies below HH - x ATR", minval=0.5, step=0.5)
-maxAge = input.int(120, "Zone max age (bars)", minval=10)
+dropAtr = input.float(3.0, "Zone dies below HH - x ATR (one-zone mode only)", minval=0.5, step=0.5)
+maxAge = input.int(120, "Zone max age (bars, one-zone mode only)", minval=10)
 retestWin = input.int(20, "Retest window after breakout (bars)", minval=3)
 retestAtr = input.float(0.25, "Retest reach above HH (x ATR)", minval=0.0, step=0.05)
 showTable = input.bool(true, "Show table")
+keepOld = input.bool(true, "Keep every unbroken HH (old ones too)")
+oldMaxAge = input.int(500, "Unbroken HH max age (bars, keep-old mode)", minval=20)
+maxZones = input.int(25, "Max zones tracked", minval=1, maxval=60)
 
 atr = ta.atr(14)
 
-// ---- state ----
-var int state = 0          // 0 none, 1 zone waiting for breakout, 2 broken (waiting departure), 3 departed (waiting retest)
-var float top = na
-var float bot = na
-var float za = na
-var int conf = na
-var int visits = 0
-var int below = 0
-var int brk = na
-var int k = 0
+// ---- zone arrays (one entry per zone) ----
+var zTop = array.new<float>()
+var zBot = array.new<float>()
+var zAtr = array.new<float>()
+var zConf = array.new<int>()
+var zVis = array.new<int>()
+var zBelow = array.new<int>()
+var zState = array.new<int>()    // 1 waiting for breakout, 2 broken (waiting departure), 3 departed (waiting retest)
+var zBrk = array.new<int>()
+var zK = array.new<int>()
+var zLT = array.new<line>()
+var zLB = array.new<line>()
 var float lastPh = na
-var line lTop = na
-var line lBot = na
 
-bool evBreak = false
+f_remove(int i) =>
+    array.remove(zTop, i)
+    array.remove(zBot, i)
+    array.remove(zAtr, i)
+    array.remove(zConf, i)
+    array.remove(zVis, i)
+    array.remove(zBelow, i)
+    array.remove(zState, i)
+    array.remove(zBrk, i)
+    array.remove(zK, i)
+    array.remove(zLT, i)
+    array.remove(zLB, i)
+
 bool evHeld = false
 bool evRFail = false
 bool evFBreak = false
-bool evVisit = false
 
-// 1) current zone vs this bar
-if state == 1
-    if high >= bot and below >= leaveBars
-        visits += 1
-        evVisit := true
-    below := high < bot ? below + 1 : 0
-    if close > top
-        k := visits
-        brk := bar_index
-        state := 2
-        evBreak := true
-    else if close < top - dropAtr * za
-        state := 0
-    else if bar_index - conf >= maxAge
-        state := 0
-else if state == 2 or state == 3
-    if bar_index - brk > retestWin
-        state := 0
-    else if state == 2
-        if close <= top
-            evFBreak := true
-            state := 0
-        else if low > top + retestAtr * za
-            state := 3
-    else
-        if low <= top + retestAtr * za
+// 1) every zone vs this bar
+int nz = array.size(zTop)
+if nz > 0
+    for i = nz - 1 to 0
+        float top = array.get(zTop, i)
+        float bot = array.get(zBot, i)
+        float za = array.get(zAtr, i)
+        int st = array.get(zState, i)
+        bool gone = false
+        if st == 1
+            int vis = array.get(zVis, i)
+            int below = array.get(zBelow, i)
+            if high >= bot and below >= leaveBars
+                vis += 1
+                label.new(bar_index, top, str.tostring(vis), style=label.style_label_down, color=color.white, textcolor=color.black, size=size.tiny)
+            below := high < bot ? below + 1 : 0
+            array.set(zVis, i, vis)
+            array.set(zBelow, i, below)
+            bool dead = keepOld ? bar_index - array.get(zConf, i) >= oldMaxAge : (close < top - dropAtr * za or bar_index - array.get(zConf, i) >= maxAge)
             if close > top
-                evHeld := true
+                array.set(zK, i, vis)
+                array.set(zBrk, i, bar_index)
+                array.set(zState, i, 2)
+                label.new(bar_index, top, "▲" + str.tostring(vis), style=label.style_label_up, color=color.white, textcolor=color.black, size=size.small)
+            else if dead
+                gone := true
+        else
+            int brk = array.get(zBrk, i)
+            if bar_index - brk > retestWin
+                gone := true
+            else if st == 2
+                if close <= top
+                    evFBreak := true
+                    gone := true
+                else if low > top + retestAtr * za
+                    array.set(zState, i, 3)
             else
-                evRFail := true
-            state := 0
-
-if state == 1 or state == 2 or state == 3
-    line.set_x2(lTop, bar_index)
-    line.set_x2(lBot, bar_index)
+                if low <= top + retestAtr * za
+                    if close > top
+                        evHeld := true
+                    else
+                        evRFail := true
+                    gone := true
+        line.set_x2(array.get(zLT, i), bar_index)
+        line.set_x2(array.get(zLB, i), bar_index)
+        if gone
+            f_remove(i)
 
 // 2) pivot confirmed on this bar (pivot = 3 bars ago) -> maybe a new HH zone from the next bar
 if bar_index >= 6
@@ -87,44 +117,79 @@ if bar_index >= 6
     if isPiv
         bool isHH = not na(lastPh) and hp > lastPh
         lastPh := hp
-        if isHH and state != 2 and state != 3 and not na(atr) and atr > 0
-            state := 1
-            top := hp
-            za := atr
-            bot := top - zoneAtr * za
-            conf := bar_index
-            visits := 1
-            below := 0
-            for j = 0 to 2
-                if high[j] < bot
-                    below += 1
-                else
-                    break
-            lTop := line.new(bar_index - 3, top, bar_index, top, color=color.new(color.blue, 0), width=2)
-            lBot := line.new(bar_index - 3, bot, bar_index, bot, color=color.new(color.blue, 40), width=1, style=line.style_dashed)
-            label.new(bar_index - 3, top, "HH", style=label.style_label_down, color=color.white, textcolor=color.black, size=size.tiny)
+        if isHH and not na(atr) and atr > 0
+            bool make = true
+            int n2 = array.size(zTop)
+            if not keepOld
+                // v1: no new zone while a broken zone waits for its retest; otherwise the new HH replaces the waiting zone
+                if n2 > 0
+                    for j = n2 - 1 to 0
+                        if array.get(zState, j) != 1
+                            make := false
+                    if make
+                        for j = n2 - 1 to 0
+                            f_remove(j)
+            else
+                if n2 > 0
+                    for j = 0 to n2 - 1
+                        if array.get(zState, j) == 1 and hp >= array.get(zBot, j) and hp <= array.get(zTop, j) + zoneAtr * array.get(zAtr, j)
+                            make := false
+                if make and array.size(zTop) >= maxZones
+                    f_remove(0)
+            if make
+                float bot = hp - zoneAtr * atr
+                int below = 0
+                for j = 0 to 2
+                    if high[j] < bot
+                        below += 1
+                    else
+                        break
+                array.push(zTop, hp)
+                array.push(zBot, bot)
+                array.push(zAtr, atr)
+                array.push(zConf, bar_index)
+                array.push(zVis, 1)
+                array.push(zBelow, below)
+                array.push(zState, 1)
+                array.push(zBrk, na)
+                array.push(zK, 0)
+                array.push(zLT, line.new(bar_index - 3, hp, bar_index, hp, color=color.new(color.blue, 0), width=2))
+                array.push(zLB, line.new(bar_index - 3, bot, bar_index, bot, color=color.new(color.blue, 40), width=1, style=line.style_dashed))
+                label.new(bar_index - 3, hp, "HH", style=label.style_label_down, color=color.white, textcolor=color.black, size=size.tiny)
 
-// ---- marks (black text on white, no colour-only meaning) ----
-if evVisit
-    label.new(bar_index, top, str.tostring(visits), style=label.style_label_down, color=color.white, textcolor=color.black, size=size.tiny)
-if evBreak
-    label.new(bar_index, low, "▲" + str.tostring(k), style=label.style_label_up, color=color.white, textcolor=color.black, size=size.small)
 plotshape(evHeld, "Held retest", shape.circle, location.belowbar, color.black, size=size.tiny, text="R")
 plotshape(evRFail, "Failed retest", shape.circle, location.abovebar, color.gray, size=size.tiny, text="r")
 plotshape(evFBreak, "Failed breakout", shape.xcross, location.abovebar, color.gray, size=size.tiny)
 
-// ---- table ----
-var table tbl = table.new(position.top_right, 2, 4, bgcolor=color.white, border_color=color.black, border_width=1)
+// ---- table: unbroken HH zones above price ----
+var table tbl = table.new(position.top_right, 2, 5, bgcolor=color.white, border_color=color.black, border_width=1)
 if barstate.islast and showTable
-    string st = state == 1 ? "ZONE (visit " + str.tostring(visits) + ")" : state == 2 ? "BROKEN k" + str.tostring(k) + " - waiting departure" : state == 3 ? "BROKEN k" + str.tostring(k) + " - waiting retest" : "-"
-    table.cell(tbl, 0, 0, "State", text_color=color.black)
-    table.cell(tbl, 1, 0, st, text_color=color.black)
-    table.cell(tbl, 0, 1, "HH", text_color=color.black)
-    table.cell(tbl, 1, 1, state > 0 ? str.tostring(top, format.mintick) : "-", text_color=color.black)
-    table.cell(tbl, 0, 2, "Zone bottom", text_color=color.black)
-    table.cell(tbl, 1, 2, state > 0 ? str.tostring(bot, format.mintick) : "-", text_color=color.black)
-    table.cell(tbl, 0, 3, "Study", text_color=color.black)
-    table.cell(tbl, 1, 3, "HHZ_RETEST_V1 0/3 NULL - display only", text_color=color.black)
+    float near = na
+    int nearVis = 0
+    int above = 0
+    int waiting = 0
+    int n3 = array.size(zTop)
+    if n3 > 0
+        for j = 0 to n3 - 1
+            int s = array.get(zState, j)
+            float t = array.get(zTop, j)
+            if s == 1 and t > close
+                above += 1
+                if na(near) or t < near
+                    near := t
+                    nearVis := array.get(zVis, j)
+            if s != 1
+                waiting += 1
+    table.cell(tbl, 0, 0, "Unbroken HH above", text_color=color.black)
+    table.cell(tbl, 1, 0, str.tostring(above), text_color=color.black)
+    table.cell(tbl, 0, 1, "Nearest HH", text_color=color.black)
+    table.cell(tbl, 1, 1, na(near) ? "-" : str.tostring(near, format.mintick) + " (visit " + str.tostring(nearVis) + ")", text_color=color.black)
+    table.cell(tbl, 0, 2, "Broken, waiting retest", text_color=color.black)
+    table.cell(tbl, 1, 2, str.tostring(waiting), text_color=color.black)
+    table.cell(tbl, 0, 3, "Mode", text_color=color.black)
+    table.cell(tbl, 1, 3, keepOld ? "all unbroken HH (v2)" : "one zone (v1 = study)", text_color=color.black)
+    table.cell(tbl, 0, 4, "Study", text_color=color.black)
+    table.cell(tbl, 1, 4, "v1 0/3 NULL - display only", text_color=color.black)
 
-alertcondition(evBreak, "HHZ breakout", "HH zone breakout")
 alertcondition(evHeld, "HHZ held retest", "Broken HH zone: held retest")
+alertcondition(evFBreak, "HHZ failed breakout", "HH zone breakout failed")
