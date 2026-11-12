@@ -647,6 +647,14 @@ export const SIG_GROUPS = [
   { key: '_pd_du',  label: 'DU — D* with RSI<50',            cls: 'text-red-300 font-semibold',   noV4: true, custom: r => (r.pd_bear ?? []).includes('DU') },
   { key: '_pd_duu', label: 'DUU — close < DU close',         cls: 'text-rose-300 font-semibold',  noV4: true, custom: r => (r.pd_bear ?? []).includes('DUU') },
   { key: '_pd_dup', label: 'DUP — close < first-D* close after PU', cls: 'text-orange-300 font-semibold', noV4: true, custom: r => (r.pd_bear ?? []).includes('DUP') },
+  { divider: true, label: '〰 RSI-C (1D RSI coil → retest → back over 50 · last 5 sessions · display only)' },
+  // 2026-11-12 (user "ultras parametrebshic"): backend/rsi_coil.py attach_latest → r.rc_date / rc_age (sessions back, 0 = latest day) /
+  // rc_h1 / rc_h4 (min RSI over the 1D retest days) / rc_wash (1H < 25) / rc_wash4 (4H < 35.5). RSI_COIL_RETEST_V1 / _MTF_V1 / _4H_V1.
+  { key: '_rc_today', label: '〰 RSI-C today', cls: 'text-slate-200', noV4: true, custom: r => r.rc_age === 0 },
+  { key: '_rc_5d', label: '〰 RSI-C ≤ 5 sessions', cls: 'text-slate-300', noV4: true, custom: r => r.rc_age != null },
+  { key: '_rc_w1', label: '〰🌊 1H washed in the retest (1H RSI < 25)', cls: 'text-cyan-300', noV4: true, custom: r => r.rc_age != null && !!r.rc_wash },
+  { key: '_rc_w4', label: '〰🌊₄ 4H washed in the retest (4H RSI < 35.5)', cls: 'text-cyan-300', noV4: true, custom: r => r.rc_age != null && !!r.rc_wash4 },
+  { key: '_rc_w14', label: '〰🌊🌊 both washed (+0.41 / +0.40 / +0.39)', cls: 'text-cyan-200 font-bold', noV4: true, custom: r => r.rc_age != null && !!r.rc_wash && !!r.rc_wash4 },
   { divider: true, label: '🅡 RITA (latest bar · user Pine, display only)' },
   { key: '_rita_base', label: 'A · BASE — base range starts a cycle', cls: 'text-cyan-300', noV4: true, custom: r => (r.rita ?? []).includes('BASE') },
   { key: '_rita_comp', label: 'A · COMP — D EMA9/20/50 compressed in the base', cls: 'text-blue-300', noV4: true, custom: r => (r.rita ?? []).includes('COMP') },
@@ -1564,6 +1572,7 @@ const KEEP_ALWAYS = new Set([
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
   'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date',
+  'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
   // ULTRA / Beta / Bull scores — non-1 numeric values that the slimmer would
@@ -2665,6 +2674,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
       'rita',
+      'rc_date', 'rc_h1', 'rc_h4',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
       'sector', 'data_source',

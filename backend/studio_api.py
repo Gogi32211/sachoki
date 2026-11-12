@@ -928,6 +928,11 @@ def _ultra_from_db(req: UltraDBScanRequest):
             _pdl(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db pd_seq attach skipped", exc_info=True)
+        try:                    # 〰 RSI-C (2026-11-13): newest 1D coil-retest signal of the last 5 sessions + 1H / 4H washout
+            from rsi_coil import attach_latest as _rcl
+            _rcl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db rsi-coil attach skipped", exc_info=True)
         return _sanitize_for_json(result)
     except Exception as exc:
         log.exception("ultra_from_db failed")
@@ -978,6 +983,11 @@ def ultra_preview(req: UltraDBScanRequest):
             _v15(result.get("results") or [])
         except Exception:
             log.debug("ultra-preview vol15 attach skipped", exc_info=True)
+        try:                    # 〰 RSI-C (2026-11-13), as on ultra-from-db
+            from rsi_coil import attach_latest as _rcl
+            _rcl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-preview rsi-coil attach skipped", exc_info=True)
         return _sanitize_for_json(result)
     except Exception as exc:
         log.exception("ultra_preview failed")

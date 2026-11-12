@@ -9755,6 +9755,11 @@ def api_ultra_scan_results(
                     _ritl(results)
                 except Exception:
                     log.debug("ultra rita attach skipped", exc_info=True)
+                try:                    # 〰 RSI-C: newest 1D coil-retest signal of the last 5 sessions + 1H / 4H washout (rsi_coil.py)
+                    from rsi_coil import attach_latest as _rcl
+                    _rcl(results)
+                except Exception:
+                    log.debug("ultra rsi-coil attach skipped", exc_info=True)
             resp["results"] = results
             if warnings_260523:
                 existing = list(resp.get("warnings") or [])

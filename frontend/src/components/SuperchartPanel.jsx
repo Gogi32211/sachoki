@@ -1436,14 +1436,18 @@ const ROWS = [
     // RSI_COIL_MTF_V1; HOLDOUT read NULL by the bar but the same size). backend/rsi_coil.py; b.rc / b.rc_h1 / b.rc_wash. Display only.
     key: 'rcoil',
     label: '〰 RSI-C',
-    getSigs: (b) => (b.rc ? [b.rc_wash ? '〰🌊' : '〰'] : []),
+    // 2026-11-12 (user "chipze 4H damate"): 4H washout = min 4H RSI over the same days < 35.5 (RSI_COIL_4H_V1); 🌊🌊 = both.
+    getSigs: (b) => (b.rc ? [b.rc_wash && b.rc_wash4 ? '〰🌊🌊' : b.rc_wash ? '〰🌊' : b.rc_wash4 ? '〰🌊₄' : '〰'] : []),
     sigTitle: (s, b) => `〰 RSI-ის შეკუმშვა: 1D RSI 20 დღე 35–70-ში, ჯერ ავიდა ≥55-მდე, მერე ჩამოვიდა 50-ის ქვემოთ (retest) და ახლა ისევ 50-ს ზემოთ დაიხურა.\n`
-      + (b?.rc_h1 == null ? '1H მონაცემი retest-ის დღეებზე არ არის.\n'
-        : `retest-ის დღეებში 1H RSI-ის მინიმუმი: ${b.rc_h1}${b.rc_wash ? ' — 🌊 1H გაირეცხა (<25)' : ' — 1H არ გარეცხილა (≥25)'}.\n`)
-      + 'კვლევა (Book60, ბაზართან შედარებით): 〰 მარტო +0.14 (WEAK, ცნობილი ფაქტორები ხსნის).\n'
-      + '🌊 მინუს 🌊-ის გარეშე: +0.35 (2004-12) / +0.30 (2013-21) / +0.29 (2022-26, დალუქული ზღვრით NULL — მონაცემი ცოტაა).\n'
-      + 'ყველაზე მყარი 1H მინიმუმი 20–25; 15-ის ქვემოთ არ მუშაობს. მინიშნებაა, დადასტურებული ფილტრი არ არის.',
-    chipCls: (s) => (s.includes('🌊') ? 'bg-cyan-900 text-cyan-100' : 'bg-slate-800 text-slate-300'),
+      + 'retest-ის დღეებში RSI-ის მინიმუმი — '
+      + `1H: ${b?.rc_h1 ?? 'მონაცემი არ არის'}${b?.rc_h1 == null ? '' : b.rc_wash ? ' 🌊 (<25, გაირეცხა)' : ' (≥25)'} · `
+      + `4H: ${b?.rc_h4 ?? 'მონაცემი არ არის'}${b?.rc_h4 == null ? '' : b.rc_wash4 ? ' 🌊 (<35.5, გაირეცხა)' : ' (≥35.5)'}\n`
+      + 'კვლევა (Book60, ბაზართან შედარებით, 2004-12 / 2013-21 / 2022-26):\n'
+      + '  〰 მარტო +0.14 (WEAK, ცნობილი ფაქტორები ხსნის)\n'
+      + '  🌊🌊 ორივე გაირეცხა +0.41 / +0.40 / +0.39 — ყველაზე სტაბილური (აღწერა)\n'
+      + '  🌊 მხოლოდ 1H +0.29 / +0.27 / +1.05 · 🌊₄ მხოლოდ 4H +0.34 / +0.21 / +0.32 · არცერთი −0.03 / +0.04 / +0.24\n'
+      + '  1H-ის გაყოფა +0.35 / +0.30 / +0.29; 4H-ის +0.37 / +0.27 / +0.00. მინიშნებაა, დადასტურებული ფილტრი არ არის.',
+    chipCls: (s) => (s.includes('🌊🌊') ? 'bg-cyan-800 text-cyan-50 font-bold' : s.includes('🌊') ? 'bg-cyan-950 text-cyan-200' : 'bg-slate-800 text-slate-300'),
   },
   {
     // 🔺P(HL) (2026-11-04, user "superchartze da tableshic aucileblad"): on a real-time CANDIDATE higher low (low ≤ the last 3
@@ -3224,7 +3228,7 @@ export default function SuperchartPanel({
       // 📦 BOX (2026-11-08): wide high base — position third, first lower-third close, box high / low, range %, age
       'BOX','BOX_FIRST','BOX_HI','BOX_LO','BOX_RNG','BOX_AGE',
       // 〰 RSI coil (2026-11-12): 1D coil-retest signal, min 1H RSI over the retest days, 🌊 washout (< 25)
-      'RCOIL','RCOIL_H1MIN','RCOIL_WASH',
+      'RCOIL','RCOIL_H1MIN','RCOIL_WASH','RCOIL_H4MIN','RCOIL_WASH4',
       // 🏛 TR (2026-11-08): Wyckoff range — context, kind, low / high, touch ceiling / floor, third, age, the bar's events
       'TR_DIR','TR_KIND','TR_LO','TR_HI','TR_CEIL','TR_FLOOR','TR_POS','TR_AGE','TR_EV',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
@@ -3551,7 +3555,7 @@ export default function SuperchartPanel({
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
       b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '',
       b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
-      b.rc ? 1 : '', b.rc_h1 ?? '', b.rc ? (b.rc_wash ? 1 : 0) : '',
+      b.rc ? 1 : '', b.rc_h1 ?? '', b.rc ? (b.rc_wash ? 1 : 0) : '', b.rc_h4 ?? '', b.rc ? (b.rc_wash4 ? 1 : 0) : '',
       b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '),
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
