@@ -541,39 +541,23 @@ def _swap_worker_liveness() -> dict:
     """
     out = {"worker_pid": None, "worker_cpu_s": None, "staging_age_s": None,
            "staging_gb": None, "worker_elapsed_s": None}
+    # 2026-11-12: psutil, not pgrep/ps subprocesses — this endpoint is polled every 15 s by the nightly, and a fork
+    # inside the backend is how deadlock #2 happened (fork + OpenBLAS atfork handler). Same matching rules as before:
+    # only a real `python -m studio._delta_worker`, never ourselves, never a shell that merely mentions it.
     try:
-        import os as _os, subprocess as _sp
-        # A bare `pgrep -f studio._delta_worker` also matches any shell / monitor / pgrep
-        # whose own command line merely MENTIONS the worker — that reports a phantom worker
-        # (and makes a watch-loop that greps for it never terminate, since it sees itself).
-        # So: widen with pgrep, then confirm per-pid that it really is `python -m
-        # studio._delta_worker`, and never match ourselves. (The pattern cannot start with
-        # "-m …" — pgrep parses a leading dash as a flag and silently matches nothing.)
-        ps = _sp.run(["pgrep", "-f", r"studio\._delta_worker"],
-                     capture_output=True, text=True, timeout=5)
+        import os as _os, time as _t, psutil as _ps
         me = _os.getpid()
-        pids = [p for p in (ps.stdout or "").split() if p.isdigit() and int(p) != me]
-        for pid in pids:
-            det = _sp.run(["ps", "-o", "comm=,command=", "-p", pid],
-                          capture_output=True, text=True, timeout=5)
-            line = (det.stdout or "").strip()
-            if "python" not in line.lower() or "-m studio._delta_worker" not in line:
-                continue                                    # a shell mentioning it, not the worker
-            out["worker_pid"] = int(pid)
-            info = _sp.run(["ps", "-o", "etime=,time=", "-p", pid],
-                           capture_output=True, text=True, timeout=5)
-            parts = (info.stdout or "").split()
-            def _secs(t: str) -> int:                       # [[dd-]hh:]mm:ss → seconds
-                t = t.split(".")[0].replace("-", ":")
-                bits = [int(x) for x in t.split(":") if x.isdigit()]
-                s = 0
-                for b in bits:
-                    s = s * 60 + b
-                return s
-            if len(parts) >= 2:
-                out["worker_elapsed_s"] = _secs(parts[0])
-                out["worker_cpu_s"] = _secs(parts[1])
-            break
+        for pr in _ps.process_iter(["pid", "name", "cmdline", "create_time"]):
+            try:
+                cmd = " ".join(pr.info.get("cmdline") or [])
+                if pr.info["pid"] == me or "python" not in (pr.info.get("name") or "").lower() or "-m studio._delta_worker" not in cmd:
+                    continue
+                out["worker_pid"] = pr.info["pid"]
+                out["worker_elapsed_s"] = int(_t.time() - (pr.info.get("create_time") or _t.time()))
+                ct = pr.cpu_times(); out["worker_cpu_s"] = int(ct.user + ct.system)
+                break
+            except (_ps.NoSuchProcess, _ps.AccessDenied, _ps.ZombieProcess):
+                continue
     except Exception:
         pass
     try:

@@ -71,7 +71,20 @@ def _write_progress(stage: str, done: int = 0, total: int = 0,
 
 
 def get_progress() -> dict:
-    return dict(_progress)
+    """In-process progress, or the progress file when it is newer (2026-11-12).
+
+    The nightly path runs the delta in a SEPARATE process (studio._delta_worker) that writes only the /tmp file; this
+    process's dict then stays at stage=idle and the status poll printed `[idle] 0/0` for the whole 2-3 h run.
+    """
+    mem = dict(_progress)
+    try:
+        with open(_PROGRESS_FILE) as f:
+            disk = json.load(f)
+        if disk.get("ts") and (not mem.get("ts") or str(disk["ts"]) > str(mem["ts"])):
+            return disk
+    except Exception:
+        pass
+    return mem
 
 
 # ── Row conversion (api_bar_signals → DB row dict) ───────────────────────────
