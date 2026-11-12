@@ -2534,6 +2534,25 @@
   }
  },
  {
+  "dir": "rsi_flat_div_v1",
+  "name": "RSI_FLAT_DIV_V1",
+  "sealed": "2026-11-12",
+  "seal": "3dd1daa90fad4d04",
+  "k": 3,
+  "n_verdicts": 7,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "NULL (first-test STOP)",
+   "descriptive.DIV.v3.": "NULL",
+   "descriptive.NORSI.v3.": "SUPPORTED",
+   "descriptive.BELOW.v3.": "NULL"
+  }
+ },
+ {
   "dir": "rsicci_cross_v1",
   "name": "RSICCI_CROSS_V1",
   "sealed": "2026-10-31",
