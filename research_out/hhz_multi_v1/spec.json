@@ -1,0 +1,39 @@
+{
+ "name": "HHZ_MULTI_V1",
+ "sealed": "2026-11-12",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-12 after HHZ_RETEST_V1 0/3: 'old HHs count too, price has to break them as well' → plan (k=2) → 'ki, 500 bari, 3×ATR-shi araferi, daluqe'",
+ "question": "With EVERY unbroken HH zone kept (old ones for 500 bars), does buying the held retest of a broken zone pay when NO unbroken HH lies within 3·ATR above price (clear sky), and is it better than the same retest with an old HH within 3·ATR overhead?",
+ "honesty": "Seen before this seal: HHZ_RETEST_V1 0/3 NULL (one zone at a time; held retest k=1 +0.09, k=2 −0.14, k>=3 −0.73, breakout −0.16 — same per-zone rules, different zone set), ZONE_RETEST mirror −0.89, TRIANGLE_V1 0/3. 'Nothing overhead' is close to the 52-week-high / distance-to-high factor (dd60 among the FM controls) — reported. features.py and power.py ran before the seal (counts, placebo MDE only). POWER: H1 MDE 0.19, H2 MDE 0.27 (optimistic).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28 (protocol_v2/book2.py)",
+  "features": "features.py → data/events.parquet (definitions in its docstring), joined by Book21.rows_of('ticker', ticker, d)",
+  "repo_head_at_seal": "25f80ea"
+ },
+ "definitions": {
+  "zones": "per-zone rules of HHZ_RETEST_V1; every unbroken HH zone kept, unbroken zone dies 500 bars after confirmation; a new HH inside an unbroken zone (bot .. top + 0.5·ATR) is not a new zone; max 25 zones per chain (oldest dropped). Same as pine/261112_HHZ_RETEST v2 'keep every unbroken HH'.",
+  "event": "retest_held of any broken zone (low back to <= top + 0.25·ATR after departing, close > top, within 20 bars); entry next open",
+  "clear3": "at the retest bar, after all zones were updated with that bar: no unbroken zone with top <= close + 3·ATR14",
+  "overhead3": "an unbroken zone with top <= close + 3·ATR14 (all unbroken tops are >= close)"
+ },
+ "universe": "event row with Book21.ok and finite M",
+ "measure": "M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars. A2 descriptive.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {
+  "H1": "retest_held & clear3: M, side +",
+  "H2": "mean M of retest_held & clear3 − mean M of retest_held & overhead3, side +",
+  "k": 2, "alpha": 0.025
+ },
+ "difference_bound": "H2: stationary block bootstrap (mean block 20 d, 5000 draws, seed) over the union calendar of event days, both arms' day sums resampled jointly; one-sided bound at alpha. iid-day version for WEAK.",
+ "first_test": "per hypothesis STOP if the MINE value (H1 mean M; H2 difference) < +0.10 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "H1: verdict_v3 on MINE+VERIFY pooled (M >= +0.19, block bound > 0 at alpha, >= 200 days, >= 100 tickers) AND M > 0 in MINE and VERIFY → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL. H2: pooled difference >= +0.19 AND joint block bound > 0 AND difference > 0 in MINE and VERIFY AND each arm >= 200 days and >= 100 tickers → SUPPORTED; difference >= +0.095 and iid-day bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → forward seal / chip proposed to the user.",
+ "descriptive": ["clear3 / overhead3 by visit k = 1/2/3/4/5+", "nothing above at all (n_above = 0)", "distance-to-nearest-HH buckets (ATR)", "breaks of several zones on one bar", "breakout bar M with the same clear/overhead split", "raw mean / median / % up, A2", "price bands", "years, eras", "top-20 removed", "Fama-MacBeth with the 9 known factors (protocol_v2/fm.py) for clear3 and the clear3 − overhead3 split", "HOLDOUT 2022-26"],
+ "seed": 20261124
+}

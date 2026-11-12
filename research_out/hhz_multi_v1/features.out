@@ -1,0 +1,10 @@
+[   38s] frame 32689523
+[   40s] events {'break': 998333, 'failed_break': 463426, 'retest_failed': 109851, 'retest_held': 268037}
+kb                  1       2      3      4      5
+kind                                              
+break          120686  254483  84539  27223  13090
+failed_break    56583  114141  37520  12050   5804
+retest_failed   12925   27650   8785   2717   1285
+retest_held     33411   71597  23985   7690   3731
+[   40s] retest_held eligible 140414 clear3 78007 overhead<=3ATR 62407 nothing above at all 36177
+[   40s] done
