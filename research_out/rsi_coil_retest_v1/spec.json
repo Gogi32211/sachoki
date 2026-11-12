@@ -1,0 +1,42 @@
+{
+ "name": "RSI_COIL_RETEST_V1",
+ "sealed": "2026-11-12",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-12 (COKE 2025-09-08→10-03, AMD 2026-03-23→04-07 charts): 'RSI should not go above 60-70 nor below 35, comes back above 50 and we have a retest on RSI — it coils up and down before the move and then goes up' → 5-line plan → 'ki, daluqe da daiwye'",
+ "question": "Inside an RSI coil (20 bars within 35-70), does the second reclaim of 50 after a first push (>= 55) and a retest below 50 pay over the same-day market (Book60), and do the push-and-retest and the coil each add over their absence?",
+ "honesty": "Seen before this seal: RSI-50 cross universe-wide = symmetric coin-flip (+5.0 / −5.3 % 10-day, 2026-07-04), RSI55_RECOVERY_V1 NULL, RSI_CYCLE_SEQ_V1 / SEQ_RSI_ZONE_V1 NULL. DEFINITION CHANGED BEFORE THE SEAL: the planned v1 (coil 35-65 with >= 2 crossings, retest holding 45-52) caught neither user example; v2 below catches COKE 2025-09-30 and AMD 2026-04-01 (features.out). Only event counts and the two examples' dates/RSI were looked at, no outcome. The pattern is common (~43 % of all 50-reclaims). Both examples sit in HOLDOUT (2022-26), descriptive only. POWER (placebo, optimistic): H1 MDE 0.10, H2 0.26, H3 0.15.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28 (protocol_v2/book2.py); RSI = the frame's rsi_14 (Wilder 14)",
+  "features": "features.py → data/events.parquet (definition in its docstring), joined by Book21.rows_of('ticker', ticker, d)",
+  "repo_head_at_seal": "e72ab97"
+ },
+ "definitions": {
+  "reclaim": "RSI[t] > 50 and RSI[t−1] <= 50; window W = t−20 .. t−1",
+  "coil": "every RSI in W within [35, 70]",
+  "pushpull": "a bar in W with RSI >= 55 followed later in W by a bar with RSI < 50",
+  "signal": "reclaim AND coil AND pushpull (entry next open)",
+  "plain": "reclaim AND coil AND NOT pushpull",
+  "nocoil_pp": "reclaim AND NOT coil AND pushpull"
+ },
+ "universe": "event row with Book21.ok and finite M",
+ "measure": "M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars. A2 descriptive.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {
+  "H1": "signal: M, side +",
+  "H2": "mean M of signal − mean M of plain (does the push-and-retest add), side +",
+  "H3": "mean M of signal − mean M of nocoil_pp (does the coil add), side +",
+  "k": 3, "alpha": 0.0167
+ },
+ "difference_bound": "H2/H3: stationary block bootstrap (mean block 20 d, 5000 draws, seed) over the union calendar of event days, both arms' day sums resampled jointly; one-sided bound at alpha. iid-day version for WEAK.",
+ "first_test": "per hypothesis STOP if the MINE value (H1 mean M; H2/H3 difference) < +0.10 (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "H1: verdict_v3 on MINE+VERIFY pooled (M >= +0.19, block bound > 0 at alpha, >= 200 days, >= 100 tickers) AND M > 0 in MINE and VERIFY → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL. H2/H3: pooled difference >= +0.19 AND joint block bound > 0 AND difference > 0 in MINE and VERIFY AND each arm >= 200 days and >= 100 tickers → SUPPORTED; difference >= +0.095 and iid-day bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → forward seal / chip / Pine proposed to the user.",
+ "descriptive": ["plateau variants hi65 / lo30 / lo40 / n15 / n30 / push60 (signal M and signal − plain)", "raw mean / median / % up, A2", "price bands", "years, eras", "top-20 removed", "Fama-MacBeth with the 9 known factors (protocol_v2/fm.py) for signal", "h5 / h10 / h20 raw and excess", "HOLDOUT 2022-26 and the two user examples' outcomes"],
+ "seed": 20261124
+}
