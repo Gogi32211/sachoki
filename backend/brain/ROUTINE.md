@@ -12,6 +12,9 @@ Dashboard: https://claude.ai/artifact/EPhh6Z8CoJTdq58JwF2Rs4 ("Brain Daily", Das
 session is 09:30-16:00 New York = 17:30-00:00 Tbilisi in US summer time and 18:30-01:00 in US winter time (US clocks move
 on the 2nd Sunday of March / 1st Sunday of November; Tbilisi does not). The schedule is set to be AFTER the open in both
 seasons: nightly 03:00 · brain_learn 11:00 · heartbeat 11:30 · **paper loop 18:35** · **routine 19:15** · heartbeat 20:30.
+Since 2026-11-13 the launchd jobs run on NEW YORK time tied to NYSE sessions (backend/nightly_gate.py, backend/ny_jobs.py):
+nightly = close + 90 min (17:30 ET) · brain_learn 02:00 ET · heartbeat 02:30 ET and 11:30 ET · paper loop 09:35 ET. In
+US winter that equals 02:30 / 11:00 / 11:30 / 20:30 / 18:35 Tbilisi; the Claude routine (19:15 local cron) does not move.
 The paper books use only COMPLETE daily bars (last finished session, checked by live.preflight on the New York date), so
 the loop's clock time never changes a fill price — the order of the steps (loop → routine → heartbeat) is what matters.
 
