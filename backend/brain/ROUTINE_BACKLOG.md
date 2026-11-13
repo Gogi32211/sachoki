@@ -108,3 +108,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   `live.auto_close`. Replay on the three positions: exit_date 11-04 / 11-05 / 11-05; with a fill, auto_close runs twice.
   The live backend picks up `exit_date` on its next restart (not restarted by the routine). Open note: for book_equal the
   exit label still says "structural stop" while the level is the hard 15 % stop (label only, no money effect).
+- [x] 2026-11-14 — **book_equal stop exits labelled "structural stop"** (open note from 11-11, found by the routine). Evidence:
+  every fill since 10-26 carries `policy: book_equal` and stop = fill × 0.85 (pending.check_fills), yet live._auto_close
+  booked a stop-out as "structural stop" (the weekly review counted FULL's 4 −15 % exits as "structural stops"). Label only,
+  no money effect. Fix: the exit reason is "hard stop -15%" when the position's `policy` is book_equal; pre-switch positions
+  keep "structural stop". Dry run: real book 8 open, nothing closes; forced stop hit → "hard stop -15% (gap)" for a
+  book_equal position, "structural stop (gap)" without `policy`. Live backend picks it up on its next restart (not restarted).

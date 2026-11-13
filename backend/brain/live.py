@@ -741,8 +741,11 @@ def _auto_close(apply: bool = False, trail: float = 0.25, maxhold: int = 60,
             op = float(op) if op is not None else cl
             # 2026-10-24 (execution audit): a bar that OPENS through a stop fills at the open, not at the stop —
             # booking the stop price on a gap-down overstated every gapped exit.
-            if stop and lo <= stop:                       # structural stop first
-                ex_px, ex_why, ex_date = round(min(stop, op), 4), "structural stop" + (" (gap)" if op < stop else ""), d; break
+            if stop and lo <= stop:                       # the position's own stop first
+                # 2026-11-14: book_equal fills carry the hard −15 % stop (pending.check_fills) — label it as such;
+                # positions opened before the switch keep their structural stop and its label.
+                kind = "hard stop -15%" if p.get("policy") == "book_equal" else "structural stop"
+                ex_px, ex_why, ex_date = round(min(stop, op), 4), kind + (" (gap)" if op < stop else ""), d; break
             peak = max(peak, hi)
             tstop = peak * (1 - pos_trail)
             if lo <= tstop:                               # ATR-adaptive (or fixed) trailing
