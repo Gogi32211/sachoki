@@ -79,6 +79,40 @@ def _posterior_win(hist_win: float | None, realized_win: float | None, n: int) -
     return (PRIOR_STRENGTH * hist_win + n * realized_win) / (PRIOR_STRENGTH + n)
 
 
+def posterior_table(cred: float = 0.80) -> list:
+    """DISPLAY ONLY (user 2026-11-14 'daamate'): the Beta posterior behind calibrate()'s blend, with a credible interval,
+    so 0.50 on 3 trades no longer looks like 0.50 on 200. Prior = Beta(S·h, S·(1−h)) with S = PRIOR_STRENGTH and h = the
+    edge's historical win — its mean equals _posterior_win() exactly. An edge with no historical win gets NO prior in
+    calibrate() (it uses the raw realized win); the interval is then drawn from a flat Beta(1, 1) and `prior` is False.
+    Changes nothing: calibrate() still decides on the posterior mean."""
+    from scipy.stats import beta as _beta
+    realized = outcome_stats()
+    lo_q, hi_q = (1 - cred) / 2, 1 - (1 - cred) / 2
+    rows = []
+    for e in registry.live_edges():
+        r = realized.get(e["id"])
+        if not r or not r.get("n"):
+            continue
+        n = r["n"]
+        wins = round((r.get("realized_win") or 0) * n)
+        w = (e.get("stats") or {}).get("win")
+        h = w / 100 if w else None
+        if h is not None:
+            a, b = PRIOR_STRENGTH * h + wins, PRIOR_STRENGTH * (1 - h) + (n - wins)
+        else:
+            a, b = 1 + wins, 1 + (n - wins)
+        post = _posterior_win(h, r.get("realized_win"), n)
+        lo, hi = float(_beta.ppf(lo_q, a, b)), float(_beta.ppf(hi_q, a, b))
+        # where the interval sits vs calibrate()'s thresholds; below its minimum trade counts the rule cannot act at all
+        zone = ("few" if n < 8 else "demote" if hi < DEMOTE_WIN
+                else "promote" if (lo >= PROMOTE_WIN and n >= 12) else "unclear")
+        rows.append({"edge": e["id"], "title": e.get("title"), "tier": e.get("tier"), "n": n, "wins": wins,
+                     "hist_win": h, "realized_win": r.get("realized_win"), "posterior": round(post, 3),
+                     "lo": round(lo, 3), "hi": round(hi, 3), "cred": cred, "prior": h is not None, "zone": zone,
+                     "demote_n": 8, "promote_n": 12})
+    return sorted(rows, key=lambda x: -x["n"])
+
+
 @_rl_logged("learn.calibrate")
 def calibrate(apply: bool = False, date: str | None = None) -> dict:
     """The learning step. For each live edge blend historical + realized, decide tier changes,

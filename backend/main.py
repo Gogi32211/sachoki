@@ -5221,8 +5221,12 @@ def api_brain_rebuild_report():
 def api_brain_learning_log():
     """🧠 The brain's own growing memory — why it changed its mind over time."""
     try:
-        from brain.learn import learning_log, outcome_stats
-        return {"log": learning_log(), "outcomes": outcome_stats()}
+        from brain.learn import learning_log, outcome_stats, posterior_table
+        try:
+            post = posterior_table()
+        except Exception as pe:          # display-only — never break the log
+            post = {"error": str(pe)}
+        return {"log": learning_log(), "outcomes": outcome_stats(), "posterior": post}
     except Exception as e:
         return {"error": str(e)}
 

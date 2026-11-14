@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { api } from '../api'
 
 // 🧠 Brain overview — the top of the Brain panel (user 2026-11-01: "now it is not clear what is happening").
@@ -805,6 +805,49 @@ function SetupsBlock({ ov }) {
   )
 }
 
+// 🎲 posterior win% with an 80 % Beta interval (user 2026-11-14 "daamate") — display only. brain/learn.py posterior_table():
+// prior = the edge's 20-year win weighted as 20 trades; the dot = the value calibrate() acts on; dashed marks = its demote 45 % /
+// promote 58 % thresholds. An edge without a historical win has no prior in the rule (raw realized win, flat-prior interval).
+function PosteriorBlock() {
+  const [rows, setRows] = useState(null)
+  useEffect(() => { api.brainLearningLog().then(d => setRows(d?.posterior ?? 'old')).catch(() => setRows('old')) }, [])
+  if (rows == null) return null
+  const W = 140, x = v => 4 + v * (W - 8)
+  const ZONE = { few: 'ცოტა ტრეიდი — წესი ჯერ ვერ მოქმედებს', unclear: 'გაურკვეველი', demote: 'ქვედა ზღვარს ქვემოთ', promote: 'ზედა ზღვარს ზემოთ' }
+  return (
+    <div className="rounded border border-slate-800 bg-slate-900/40 px-3 py-2">
+      <div className="text-sm font-semibold text-slate-100">🎲 სეტაპის win% — ბაიესური შეფასება <span className="text-[11px] font-normal text-slate-400">· 80 % ინტერვალი · 📘 STRICT დახურული ტრეიდები</span></div>
+      {!Array.isArray(rows) ? <div className="text-[12px] text-slate-400 mt-1">გამოჩნდება backend-ის შემდეგი გადატვირთვის მერე.</div>
+        : rows.length === 0 ? <div className="text-[12px] text-slate-400 mt-1">დახურული ტრეიდი ჯერ არ არის.</div> : (
+        <table className="w-full text-[12px] mt-1">
+          <thead className="text-slate-400"><tr>
+            <th className="text-left font-normal">სეტაპი</th><th className="text-right font-normal">ტრეიდი</th>
+            <th className="text-right font-normal">ისტორია</th><th className="text-right font-normal">რეალური</th>
+            <th className="text-right font-normal">posterior</th><th className="text-right font-normal pr-2">80 %</th>
+            <th className="font-normal"></th><th className="text-left font-normal">სად არის</th></tr></thead>
+          <tbody>{rows.map(r => (
+            <tr key={r.edge} className="border-t border-slate-800">
+              <td className="py-0.5 pr-2 text-slate-200">{r.title || r.edge}</td>
+              <td className="text-right font-mono">{r.wins}/{r.n}</td>
+              <td className="text-right font-mono text-slate-300">{r.prior ? Math.round(r.hist_win * 100) + '%' : <span title="ისტორიული win% რეესტრში არ არის — წესი prior-ის გარეშე, პირდაპირ რეალურ win%-ს იყენებს">—</span>}</td>
+              <td className="text-right font-mono text-slate-300">{Math.round(r.realized_win * 100)}%</td>
+              <td className="text-right font-mono text-slate-100">{Math.round(r.posterior * 100)}%</td>
+              <td className="text-right font-mono text-slate-300 pr-2">{Math.round(r.lo * 100)}–{Math.round(r.hi * 100)}%</td>
+              <td><svg width={W} height="12" aria-hidden="true">
+                <line x1={x(0)} x2={x(1)} y1="6" y2="6" stroke="#334155" strokeWidth="1" />
+                <line x1={x(0.45)} x2={x(0.45)} y1="1" y2="11" stroke="#94a3b8" strokeDasharray="2 2" />
+                <line x1={x(0.58)} x2={x(0.58)} y1="1" y2="11" stroke="#94a3b8" strokeDasharray="2 2" />
+                <line x1={x(r.lo)} x2={x(r.hi)} y1="6" y2="6" stroke="#7dd3fc" strokeWidth="3" strokeLinecap="round" />
+                <circle cx={x(r.posterior)} cy="6" r="3" fill="#e2e8f0" />
+              </svg></td>
+              <td className="text-slate-300">{ZONE[r.zone] || r.zone}{!r.prior && <span className="text-amber-200/90"> · prior არ აქვს</span>}</td>
+            </tr>))}</tbody>
+        </table>)}
+      <div className="text-[11px] text-slate-400 mt-1">მხოლოდ ჩვენებაა, წესს არ ცვლის. prior = სეტაპის 20-წლიანი win%, წონა ≈ 20 ტრეიდი. წერტილი = რასაც წესი იყენებს; წყვეტილი ხაზები = 45 % (დაქვეითება, ≥ 8 ტრეიდიდან) და 58 % (დაწინაურების წინადადება, ≥ 12 ტრეიდიდან). ფართო ზოლი = ჯერ ცოტა ვიცით.</div>
+    </div>
+  )
+}
+
 function RoutineNotes({ ov }) {
   const ds = (ov?.notes || []).filter(n => n.source === 'routine').map(n => n.date).sort()
   const last = ds[ds.length - 1]
@@ -847,6 +890,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
     <div className="space-y-3">
       <SystemDetail ov={ov} dv={dv} onRebuild={onRebuild} rebuilding={rebuilding} />
       <SetupsBlock ov={ov} />
+      <PosteriorBlock />
       <Proposals ov={ov} onChanged={onChanged} />
       <Answers ov={ov} />
       <div className="grid md:grid-cols-2 gap-3"><RoutineNotes ov={ov} /><Schedule schedule={ov.schedule} /></div>
