@@ -1,0 +1,40 @@
+{
+ "name": "OTT_V1",
+ "sealed": "2026-11-15",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-15: pasted the Pine 'Optimized Trend Tracker' + chart settings, 'am kodze momiyevi' → offer → 'ki, gavtestot orive' → 5-line plan → 'ki, daluqe'",
+ "question": "Does the user's OTT (close, WWMA 7, 1.4 %) give an edge over 2004-21? H1: the Support-line BUY (crossover(MAvg, OTT[2])) as an entry, booster (+). H2: the OTT colour-change BUY (crossover(OTT[2], OTT[3])) as an entry, booster (+). H3: on the 30 lake edge setups' trades, does exiting on the OTT Support-line SELL (with the −15 % hard stop and the 60-bar cap kept, no ATR trail) beat the Book exit (−15 % + ATR×12 trail, 60 bars) on the same trades (paired, +)?",
+ "honesty": "Seen before this seal: trend-following crossovers measured weak / NULL on 20 y (EMA34_89_V1 golden cross, EMA89_GATE_V1 = era-flipping momentum factor; SuperTrend-style trails inside STOP_MAP_V1 / EXIT_COMPARE_V1). OTT itself has never been measured here; no OTT number was looked at before this seal (features.out reports only event counts).",
+ "data": {
+  "H1_H2_frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet), protocol_v2/book2.py",
+  "H3_frame": "analytics-lake 1D frame (analytics_lake/bars_1d.parquet) via analytics.engine.Store + Book21(hist=paths.BARS), trades = atom rows of analytics.n44_why.default_signals() (30 EDGE setups), as STOP_MAP_V1",
+  "features": "features.py → data/ott_stitched.parquet and data/ott_lake.parquet: line-by-line port of the user's Pine v4 OTT per chain ticker (WWMA from 0, ratcheting long/short stops, dir starts 1, OTT[2] shift), bar_no; numba port checked against a plain-python re-implementation on random chains (features.out). Joined with Book21.rows_of('ticker', …).",
+  "repo_head_at_seal": "22bb783"
+ },
+ "universe": "H1/H2: Book21.ok, finite M, bar_no >= 60 in the chain (WWMA warm-up), finite ret60. H3: unique lake setup fire rows with Book21.ok, finite atrp, finite Book R2 and OTT available (bar_no >= 60).",
+ "events": {
+  "H1": "buy_support on t: MAvg(t) > OTT(t−2) AND MAvg(t−1) <= OTT(t−3)",
+  "H2": "buy_turn on t: OTT(t−2) > OTT(t−3) AND OTT(t−3) <= OTT(t−4)",
+  "H3": "per setup trade entered at open b+1: exit at the open of q+1 after the first close q >= b+1 with sell_support (MAvg(q) < OTT(q−2) AND MAvg(q−1) >= OTT(q−3)); hard stop 15 % below entry tested first on every bar (gap through → open, else −15 %); otherwise time exit at the close of bar b+60 (or the series end); 15 bp per side. x = R_OTT − R_BOOK (Book21 R2) per trade row."
+ },
+ "measure": "H1/H2: M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars (Book21.market_excess); A2 = minus the same date × price band × ATR-quintile cell mean (Book21.A2). H3: x = paired difference in % per trade row (unique rows).",
+ "trend_control": "H1/H2 descriptive: eligible bars with no event of that hypothesis on t−10..t, cell = day × price band × ATR quintile × ret60 quintile, x = M − cell mean (as EMA34_89_V1).",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {"H1": "support_buy +1", "H2": "turn_buy +1", "H3": "ott_exit_vs_book +1", "k": 3, "alpha": 0.016667},
+ "first_test": "H1/H2: STOP if MINE event-mean M < +0.19. H3: STOP if MINE mean x <= 0. Final; numbers still reported.",
+ "first_test_threshold": {"H1": 0.19, "H2": 0.19, "H3": 0.0},
+ "bar": "H1/H2 on MINE+VERIFY pooled (2004-21): verdict_v3 SUPPORTED (M >= +0.19, block bound > 0 at alpha 0.016667, >= 200 days, >= 100 tickers) AND pooled A2 >= +0.19 AND M > 0 in MINE and in VERIFY AND >= 12/18 years with M > 0 → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL. H3 on MINE+VERIFY pooled unique rows: mean x >= +0.19 AND stationary block bound (mean block 20 d) > 0 at alpha 0.016667 AND x > 0 in MINE and in VERIFY AND >= 12/18 years x > 0 AND >= 200 days AND >= 100 tickers → SUPPORTED; mean x >= +0.095 with day-cluster bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart / exits; SUPPORTED → a forward seal proposed to the user",
+ "descriptive": [
+  "raw mean / median / % up, A2, eras, price bands, years, SPY regime, top-20 tickers removed, trend control (H1/H2)",
+  "H1/H2 split by close above / below MAvg-trend state and by ret60 terciles",
+  "H3 per setup, per price band, exit-reason shares (OTT sell / hard stop / time), mean hold, R per hold day",
+  "HOLDOUT 2022-26 numbers"
+ ],
+ "seed": 20261124
+}
