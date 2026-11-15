@@ -1,0 +1,13 @@
+[   50s] cci_events.parquet joined 1.0
+[   56s] rsi_conf.parquet joined 1.0
+[   60s] H1 NULL (first-test STOP) {'MINE': 0.068, 'VERIFY': 0.193, 'HOLDOUT': -0.112} bb -0.048 12/18
+[   63s] RSI∧CCI − RSI∧¬CCI NULL (first-test STOP) {'MINE': -0.014, 'VERIFY': -0.019, 'HOLDOUT': -0.397} {'delta': -0.017, 'block_bound': -0.234, 'day_bound': -0.207, 'years_pos': '9/18', 'A_days': 3952, 'A_tickers': 5498, 'B_days': 4401, 'B_tickers': 7556} overlap 0.131
+[   64s] cci plateau {'main': 0.136, 'push50': 0.125, 'push60': 0.143, 'lo125': 0.136, 'lo150': 0.164, 'hi150': 0.134, 'hi200': 0.089, 'n15': 0.128, 'n30': 0.303}
+[   65s] cci kinds pooled {'signal': 0.136, 'plain': -0.57, 'nocoil_pp': 0.098, 'other': -0.202}
+[   65s] conf windows {'conf01': (0.114, -0.013, -0.313), 'cci_conf': (0.131, -0.017, -0.397), 'conf05': (0.151, 0.023, -0.287)}
+[   66s] washout×cci 2004-21 {'both|cci': 0.461, 'both|no_cci': 0.403, 'h1_only|cci': 0.708, 'h1_only|no_cci': 0.207, 'h4_only|cci': -0.146, 'h4_only|no_cci': 0.293, 'neither|cci': 0.006, 'neither|no_cci': 0.01}
+[   66s] cci_signal {'n': 103770, 'days': 4309, 'tickers': 7059, 'M': 0.136, 'M_daymean': -0.006, 'M_median': -1.443, 'raw': 1.007, 'raw_median': -0.202, 'up': 49.37, 'A2_matched': 0.047} HOLDOUT -0.112 bands {'<21': 0.703, '21-89': 0.028, '>=89': -0.536} top20- 0.133 {'h5': 0.16, 'h10': 0.331, 'h20': 0.719}
+[   66s] rsi_and_cci {'n': 34081, 'days': 3952, 'tickers': 5498, 'M': 0.123, 'M_daymean': 0.184, 'M_median': -1.422, 'raw': 0.999, 'raw_median': -0.257, 'up': 49.365, 'A2_matched': 0.01} HOLDOUT -0.017 bands {'<21': 0.421, '21-89': 0.144, '>=89': -0.644} top20- 0.138 {'h5': 0.173, 'h10': 0.364, 'h20': 0.651}
+[   67s] rsi_no_cci {'n': 225878, 'days': 4401, 'tickers': 7556, 'M': 0.14, 'M_daymean': 0.055, 'M_median': -1.376, 'raw': 1.163, 'raw_median': -0.029, 'up': 49.906, 'A2_matched': 0.041} HOLDOUT 0.38 bands {'<21': 0.65, '21-89': 0.12, '>=89': -0.84} top20- 0.138 {'h5': 0.175, 'h10': 0.385, 'h20': 0.611}
+[   67s] examples {'COKE 2025-09-30': {'kind': 'signal', 'cci_conf': False, 'conf05': False, 'cci_t': -20.258}, 'AMD 2026-04-01': {'kind': 'signal', 'cci_conf': False, 'conf05': False, 'cci_t': 128.145}}
+[   67s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}
