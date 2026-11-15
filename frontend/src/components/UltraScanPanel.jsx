@@ -1700,6 +1700,19 @@ function StarBtn({ ticker, tf, onToggle }) {
   )
 }
 
+// SEQ column sort: ⤴ booster / 🎲 tail / 🧬 robust seq → 100 + win% (best of them), nothing → 0,
+// ⤵ suppressor only → up% − 100 (so the weakest suppressor sorts last).
+function seqSortVal(r) {
+  const ctx = r.seq_ctx
+  const ctxUp = ctx && (ctx.kind === 'tail' || ctx.dir === 'up')
+  const a = r.seq34 ? 100 + (Number(r.seq34.win) || 0) : -Infinity
+  const b = ctxUp ? 100 + (Number(ctx.up) || 0) : -Infinity
+  const pos = Math.max(a, b)
+  if (pos > -Infinity) return pos
+  if (ctx) return (Number(ctx.up) || 0) - 100
+  return 0
+}
+
 export default function UltraScanPanel({ onSelectTicker }) {
   // The ★ L-BAL chips are now fixed pairs (★V / ★a …), so this panel no longer follows the shared
   // switch and does not need to re-filter when it changes.
@@ -2333,6 +2346,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
           : col === 'lsg' ? (getAnatomy(r.ticker)?.lsg_pct ?? -1)
           : col === 'gex' ? gexSortVal(r.ticker)
           : col === 'vrp' ? vrpSortVal(r.ticker)
+          : col === 'seq' ? seqSortVal(r)
           : (r[col] ?? (_STR_SORT_COLS.has(col) ? '' : 0))
         const av = getVal(a)
         const bv = getVal(b)
