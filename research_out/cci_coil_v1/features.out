@@ -1,0 +1,14 @@
+[   41s] frame 32689523 cci non-null 0.9889
+[   41s] spot NDRA CCI matches pandas
+[   41s] spot OS~1 CCI matches pandas
+[   42s] main {'nocoil_pp': 381144, 'other': 184697, 'plain': 14502, 'signal': 134962}
+[   42s] push50 {'nocoil_pp': 389279, 'other': 176562, 'plain': 12984, 'signal': 136480}
+[   42s] push60 {'nocoil_pp': 372771, 'other': 193070, 'plain': 16244, 'signal': 133220}
+[   43s] lo125 {'nocoil_pp': 399535, 'other': 190550, 'plain': 8649, 'signal': 116571}
+[   43s] lo150 {'nocoil_pp': 352380, 'other': 170863, 'plain': 28336, 'signal': 163726}
+[   43s] hi150 {'nocoil_pp': 421647, 'other': 184697, 'plain': 14502, 'signal': 94459}
+[   44s] hi200 {'nocoil_pp': 325169, 'other': 184696, 'plain': 14503, 'signal': 190937}
+[   44s] n15 {'nocoil_pp': 240685, 'other': 228083, 'plain': 58319, 'signal': 188907}
+[   44s] n30 {'nocoil_pp': 572735, 'other': 92913, 'plain': 754, 'signal': 47483}
+[   58s] rsi main events {'nocoil_pp': 460905, 'other': 394329, 'plain': 206160, 'signal': 835661}
+[   58s] done

@@ -1,0 +1,40 @@
+{
+ "name": "CCI_COIL_V1",
+ "sealed": "2026-11-15",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-15: 'add CCI that crosses 0 from above to below and then goes back above 0, the same logic as RSI with the corresponding values' → percentile map + 5-line plan → 'ki, daluqe da daiwye'",
+ "question": "H1: does the CCI analogue of the RSI coil-retest (CCI(20) 20 bars inside [−135, +170], first push >= +55, retest below 0, reclaim of 0) pay over the same-day market (Book60)? H2: among RSI_COIL_RETEST_V1 signals, do those confirmed by a CCI coil-retest signal on t−3..t beat those without it?",
+ "honesty": "Seen before this seal: RSICCI_CROSS_V1 (2026-10-31) joint RSI>50 & CCI>0 transition 0/3 NULL (−0.05 / −0.09); RSI_COIL_RETEST_V1 signal WEAK +0.14 (MINE +0.13 / VERIFY +0.15, 12/18 years); the 1H / 4H washout cells of the RSI signal (+0.35 / +0.31). Thresholds mapped by equal percentile on 600 random tickers (RSI 35/50/55/70 → CCI −135/0/+55/+170, corr RSI-CCI 0.85, P(CCI<0 | RSI<50) 0.89) before the seal; features.out shows event counts per kind only (CCI main signal 134,962 ok rows). No outcome of any CCI event and no overlap share was looked at.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28 (protocol_v2/book2.py)",
+  "features": "features.py → data/cci_events.parquet (CCI kernel, 9 variants) and data/rsi_conf.parquet (RSI_COIL_RETEST_V1 main events with cci_conf / conf01 / conf05); CCI(20) = (TP − SMA20)/(0.015·MD), causal, checked vs pandas on 3 chains",
+  "washout": "descriptive only: rsi_coil_4h_v1/data/h4.parquet h1_min_ret / h4_min_ret (1H < 25, 4H < 35.5)",
+  "repo_head_at_seal": "877868d"
+ },
+ "definitions": {
+  "cci_signal": "CCI[t] > 0 and CCI[t−1] <= 0, W = t−20..t−1 all CCI in [−135, +170], a bar in W with CCI >= +55 followed later in W by CCI < 0",
+  "rsi_signal": "RSI_COIL_RETEST_V1 main signal (RSI 35-70 coil, push >= 55, retest < 50, reclaim 50)",
+  "cci_conf": "a CCI main signal bar u with t−3 <= u <= t on the same chain"
+ },
+ "universe": "event row with Book21.ok and finite M",
+ "measure": "M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars. A2 descriptive.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {
+  "H1": "cci_signal: M, side +",
+  "H2": "mean M of rsi_signal ∧ cci_conf − mean M of rsi_signal ∧ ¬cci_conf, side +",
+  "k": 2, "alpha": 0.025
+ },
+ "difference_bound": "H2: stationary block bootstrap (mean block 20 d, 5000 draws, seed) over the union calendar of event days, both arms' day sums resampled jointly; one-sided bound at alpha. iid-day version for WEAK.",
+ "first_test": "H1: STOP if MINE mean M < +0.10. H2: STOP if the share of rsi_signal rows (2004-21) with cci_conf >= 0.80 (redundant) OR the MINE difference < +0.10. Final; numbers still reported.",
+ "first_test_threshold": 0.10,
+ "overlap_stop": 0.80,
+ "bar": "H1: verdict_v3 on MINE+VERIFY pooled (M >= +0.19, block bound > 0 at alpha, >= 200 days, >= 100 tickers) AND M > 0 in MINE and VERIFY AND >= 12/18 years M > 0 → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL. H2: pooled difference >= +0.19 AND joint block bound > 0 AND difference > 0 in MINE and VERIFY AND >= 12/18 years difference > 0 AND each arm >= 200 days and >= 100 tickers → SUPPORTED; difference >= +0.095 and iid-day bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → a CCI mark on the 〰 RSI-C chip / forward seal proposed to the user.",
+ "descriptive": ["CCI plateau variants push50 / push60 / lo125 / lo150 / hi150 / hi200 / n15 / n30 (signal M)", "H2 window variants conf01 / conf05", "CCI signal vs CCI plain / nocoil_pp", "RSI ∧ CCI cell × 1H / 4H washout (2004-21)", "raw mean / median / % up, A2, price bands, years, top-20 removed, h5/h10/h20", "HOLDOUT 2022-26", "user examples COKE 2025-09-30, AMD 2026-04-01: cci_conf"],
+ "seed": 20261124
+}
