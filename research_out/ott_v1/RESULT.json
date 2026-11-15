@@ -1,0 +1,1440 @@
+{
+ "spec": "seal 1a01c69c2e8790f0",
+ "run": "2026-11-15T12:31:45",
+ "tests": {
+  "H1": {
+   "arm": "H1",
+   "side": 1,
+   "MINE": {
+    "n": 140536,
+    "days": 2200,
+    "tickers": 5271,
+    "M": -0.062,
+    "M_daymean": -0.272,
+    "M_median": -2.366,
+    "raw": -0.026,
+    "raw_median": -2.342,
+    "up": 45.28,
+    "A2_matched": -0.052
+   },
+   "VERIFY": {
+    "n": 157732,
+    "days": 2216,
+    "tickers": 6078,
+    "M": -0.266,
+    "M_daymean": -0.224,
+    "M_median": -2.24,
+    "raw": 1.593,
+    "raw_median": -0.591,
+    "up": 48.575,
+    "A2_matched": -0.222
+   },
+   "HOLDOUT": {
+    "n": 94078,
+    "days": 1151,
+    "tickers": 5012,
+    "M": -0.185,
+    "M_daymean": -0.592,
+    "M_median": -4.753,
+    "raw": -0.151,
+    "raw_median": -5.601,
+    "up": 41.044,
+    "A2_matched": -0.15
+   },
+   "v3_2004_21": {
+    "n": 298268,
+    "days": 4416,
+    "tickers": 8524,
+    "raw_mean": 0.83,
+    "raw_median": -1.323,
+    "up": 47.0,
+    "mkt_mean": -0.17,
+    "mkt_median": -2.298,
+    "a2_mean": -0.142,
+    "block_bound": -0.339,
+    "day_bound": -0.281,
+    "years_sign": "5/18",
+    "max_year_share": 0.462,
+    "eras": [
+     {
+      "era": "2004-07",
+      "n": 62443,
+      "days": 1002,
+      "mkt": -0.141,
+      "raw": 0.097,
+      "raw_median": -1.235,
+      "up": 47.0,
+      "state": "flat"
+     },
+     {
+      "era": "2008-12",
+      "n": 78093,
+      "days": 1198,
+      "mkt": 0.001,
+      "raw": -0.124,
+      "raw_median": -3.571,
+      "up": 43.9,
+      "state": "flat"
+     },
+     {
+      "era": "2013-17",
+      "n": 82545,
+      "days": 1254,
+      "mkt": -0.079,
+      "raw": 1.23,
+      "raw_median": 0.193,
+      "up": 50.5,
+      "state": "flat"
+     },
+     {
+      "era": "2018-21",
+      "n": 75187,
+      "days": 962,
+      "mkt": -0.471,
+      "raw": 1.992,
+      "raw_median": -1.871,
+      "up": 46.4,
+      "state": "against"
+     },
+     {
+      "era": "2022-26",
+      "n": 0
+     }
+    ],
+    "works_in": [],
+    "against_in": [
+     "2018-21"
+    ],
+    "flags": [
+     "one year > 25 % of the edge"
+    ],
+    "verdict": "NULL"
+   },
+   "first_test": {
+    "MINE_M": -0.062,
+    "STOP": true
+   },
+   "gates": {
+    "verdict_v3": "NULL",
+    "A2_pooled": -0.142,
+    "halves_positive": false,
+    "years_pos": "5/18"
+   },
+   "verdict": "NULL (first-test STOP)",
+   "vs_trend": {
+    "delta": -0.22,
+    "dropped": 877,
+    "block_bound": -0.438,
+    "day_bound": -0.335,
+    "MINE": -0.118,
+    "VERIFY": -0.31,
+    "HOLDOUT": -0.098
+   },
+   "bands": {
+    "<21": {
+     "n": 89570,
+     "days": 4374,
+     "tickers": 5787,
+     "M": 0.388,
+     "M_daymean": 0.344,
+     "M_median": -2.898,
+     "raw": 1.606,
+     "raw_median": -2.559,
+     "up": 45.432,
+     "A2_matched": -0.186
+    },
+    "21-89": {
+     "n": 171713,
+     "days": 4393,
+     "tickers": 6007,
+     "M": -0.133,
+     "M_daymean": -0.183,
+     "M_median": -1.743,
+     "raw": 0.705,
+     "raw_median": -0.605,
+     "up": 48.487,
+     "A2_matched": -0.095
+    },
+    ">=89": {
+     "n": 36985,
+     "days": 4130,
+     "tickers": 2141,
+     "M": -1.692,
+     "M_daymean": -2.122,
+     "M_median": -3.392,
+     "raw": -0.464,
+     "raw_median": -2.845,
+     "up": 44.075,
+     "A2_matched": -0.25
+    }
+   },
+   "years": {
+    "2004": -0.023,
+    "2005": 0.208,
+    "2006": -0.16,
+    "2007": -0.465,
+    "2008": -0.439,
+    "2009": 0.659,
+    "2010": 0.043,
+    "2011": -0.155,
+    "2012": 0.068,
+    "2013": 0.502,
+    "2014": -0.425,
+    "2015": -0.149,
+    "2016": -0.094,
+    "2017": -0.146,
+    "2018": -0.311,
+    "2019": -0.143,
+    "2020": -1.102,
+    "2021": -0.208,
+    "2022": -0.493,
+    "2023": -0.135,
+    "2024": -0.11,
+    "2025": -0.114,
+    "2026": 0.061
+   },
+   "spy_regime": {
+    "SPY↑ calm": {
+     "n": 151014,
+     "days": 2553,
+     "tickers": 8865,
+     "M": -0.18,
+     "M_daymean": -0.253,
+     "M_median": -2.496,
+     "raw": -0.145,
+     "raw_median": -2.258,
+     "up": 44.555,
+     "A2_matched": -0.102
+    },
+    "SPY↑ volatile": {
+     "n": 156859,
+     "days": 1855,
+     "tickers": 8829,
+     "M": -0.051,
+     "M_daymean": -0.139,
+     "M_median": -2.903,
+     "raw": 1.331,
+     "raw_median": -1.026,
+     "up": 47.827,
+     "A2_matched": -0.08
+    },
+    "SPY↓ calm": {
+     "n": 1176,
+     "days": 41,
+     "tickers": 1000,
+     "M": -0.344,
+     "M_daymean": 0.165,
+     "M_median": -1.305,
+     "raw": 6.225,
+     "raw_median": 5.209,
+     "up": 65.561,
+     "A2_matched": -0.388
+    },
+    "SPY↓ volatile": {
+     "n": 86286,
+     "days": 1094,
+     "tickers": 7287,
+     "M": -0.368,
+     "M_daymean": -0.914,
+     "M_median": -3.445,
+     "raw": 0.621,
+     "raw_median": -4.982,
+     "up": 43.488,
+     "A2_matched": -0.327
+    }
+   },
+   "close_vs_mavg": {
+    "close>MAvg": {
+     "n": 297795,
+     "days": 4416,
+     "tickers": 8517,
+     "M": -0.165,
+     "M_daymean": -0.238,
+     "M_median": -2.286,
+     "raw": 0.836,
+     "raw_median": -1.309,
+     "up": 47.052,
+     "A2_matched": -0.139
+    },
+    "close<=MAvg": {
+     "n": 473,
+     "days": 311,
+     "tickers": 438,
+     "M": -3.057,
+     "M_daymean": -4.172,
+     "M_median": -7.126,
+     "raw": -2.629,
+     "raw_median": -15.15,
+     "up": 28.118,
+     "A2_matched": -2.144
+    }
+   },
+   "ret60_terciles": {
+    "cuts_pct": [
+     -4.228,
+     7.435
+    ],
+    "low": {
+     "n": 99324,
+     "days": 4319,
+     "tickers": 7259,
+     "M": -0.775,
+     "M_daymean": -0.934,
+     "M_median": -3.387,
+     "raw": 0.304,
+     "raw_median": -3.861,
+     "up": 43.949,
+     "A2_matched": -0.664
+    },
+    "mid": {
+     "n": 99621,
+     "days": 4334,
+     "tickers": 6719,
+     "M": 0.226,
+     "M_daymean": 0.146,
+     "M_median": -0.984,
+     "raw": 0.974,
+     "raw_median": 0.236,
+     "up": 50.729,
+     "A2_matched": 0.052
+    },
+    "high": {
+     "n": 99323,
+     "days": 4341,
+     "tickers": 7643,
+     "M": 0.038,
+     "M_daymean": -0.259,
+     "M_median": -2.664,
+     "raw": 1.212,
+     "raw_median": -1.769,
+     "up": 46.377,
+     "A2_matched": 0.185
+    }
+   },
+   "top20_removed": {
+    "n": 295384,
+    "days": 4416,
+    "tickers": 8504,
+    "M": -0.173,
+    "M_daymean": -0.252,
+    "M_median": -2.283,
+    "raw": 0.826,
+    "raw_median": -1.312,
+    "up": 47.04,
+    "A2_matched": -0.144
+   }
+  },
+  "H2": {
+   "arm": "H2",
+   "side": 1,
+   "MINE": {
+    "n": 212934,
+    "days": 2211,
+    "tickers": 5404,
+    "M": -0.201,
+    "M_daymean": -0.32,
+    "M_median": -1.976,
+    "raw": 0.083,
+    "raw_median": -1.461,
+    "up": 46.584,
+    "A2_matched": -0.219
+   },
+   "VERIFY": {
+    "n": 241573,
+    "days": 2236,
+    "tickers": 6273,
+    "M": -0.027,
+    "M_daymean": 0.01,
+    "M_median": -1.672,
+    "raw": 1.559,
+    "raw_median": -0.105,
+    "up": 49.688,
+    "A2_matched": -0.041
+   },
+   "HOLDOUT": {
+    "n": 132415,
+    "days": 1157,
+    "tickers": 5261,
+    "M": -0.109,
+    "M_daymean": -0.347,
+    "M_median": -4.185,
+    "raw": -0.268,
+    "raw_median": -4.58,
+    "up": 41.47,
+    "A2_matched": -0.063
+   },
+   "v3_2004_21": {
+    "n": 454507,
+    "days": 4447,
+    "tickers": 8771,
+    "raw_mean": 0.867,
+    "raw_median": -0.672,
+    "up": 48.2,
+    "mkt_mean": -0.109,
+    "mkt_median": -1.81,
+    "a2_mean": -0.125,
+    "block_bound": -0.216,
+    "day_bound": -0.183,
+    "years_sign": "4/18",
+    "max_year_share": 0.476,
+    "eras": [
+     {
+      "era": "2004-07",
+      "n": 97411,
+      "days": 1002,
+      "mkt": -0.165,
+      "raw": 0.171,
+      "raw_median": -0.799,
+      "up": 47.8,
+      "state": "against"
+     },
+     {
+      "era": "2008-12",
+      "n": 115523,
+      "days": 1209,
+      "mkt": -0.232,
+      "raw": 0.008,
+      "raw_median": -2.215,
+      "up": 45.6,
+      "state": "against"
+     },
+     {
+      "era": "2013-17",
+      "n": 130306,
+      "days": 1254,
+      "mkt": -0.005,
+      "raw": 1.133,
+      "raw_median": 0.405,
+      "up": 51.4,
+      "state": "flat"
+     },
+     {
+      "era": "2018-21",
+      "n": 111267,
+      "days": 982,
+      "mkt": -0.052,
+      "raw": 2.057,
+      "raw_median": -1.014,
+      "up": 47.7,
+      "state": "flat"
+     },
+     {
+      "era": "2022-26",
+      "n": 0
+     }
+    ],
+    "works_in": [],
+    "against_in": [
+     "2004-07",
+     "2008-12"
+    ],
+    "flags": [
+     "one year > 25 % of the edge"
+    ],
+    "verdict": "NULL"
+   },
+   "first_test": {
+    "MINE_M": -0.201,
+    "STOP": true
+   },
+   "gates": {
+    "verdict_v3": "NULL",
+    "A2_pooled": -0.125,
+    "halves_positive": false,
+    "years_pos": "4/18"
+   },
+   "verdict": "NULL (first-test STOP)",
+   "vs_trend": {
+    "delta": -0.241,
+    "dropped": 1781,
+    "block_bound": -0.357,
+    "day_bound": -0.317,
+    "MINE": -0.346,
+    "VERIFY": -0.15,
+    "HOLDOUT": -0.121
+   },
+   "bands": {
+    "<21": {
+     "n": 127376,
+     "days": 4417,
+     "tickers": 5960,
+     "M": 0.42,
+     "M_daymean": 0.323,
+     "M_median": -2.487,
+     "raw": 1.7,
+     "raw_median": -1.518,
+     "up": 46.862,
+     "A2_matched": -0.153
+    },
+    "21-89": {
+     "n": 268647,
+     "days": 4416,
+     "tickers": 6196,
+     "M": -0.143,
+     "M_daymean": -0.209,
+     "M_median": -1.492,
+     "raw": 0.681,
+     "raw_median": -0.23,
+     "up": 49.304,
+     "A2_matched": -0.139
+    },
+    ">=89": {
+     "n": 58484,
+     "days": 4299,
+     "tickers": 2258,
+     "M": -1.099,
+     "M_daymean": -1.604,
+     "M_median": -2.271,
+     "raw": -0.093,
+     "raw_median": -1.496,
+     "up": 46.305,
+     "A2_matched": 0.0
+    }
+   },
+   "years": {
+    "2004": -0.029,
+    "2005": 0.072,
+    "2006": -0.606,
+    "2007": -0.046,
+    "2008": -0.578,
+    "2009": -0.079,
+    "2010": -0.151,
+    "2011": -0.227,
+    "2012": 0.061,
+    "2013": 0.183,
+    "2014": 0.057,
+    "2015": -0.067,
+    "2016": -0.164,
+    "2017": -0.03,
+    "2018": -0.005,
+    "2019": -0.115,
+    "2020": -0.306,
+    "2021": 0.134,
+    "2022": -0.305,
+    "2023": -0.192,
+    "2024": -0.224,
+    "2025": 0.211,
+    "2026": -0.016
+   },
+   "spy_regime": {
+    "SPY↑ calm": {
+     "n": 266593,
+     "days": 2556,
+     "tickers": 9349,
+     "M": -0.052,
+     "M_daymean": -0.067,
+     "M_median": -1.881,
+     "raw": 0.021,
+     "raw_median": -1.351,
+     "up": 46.229,
+     "A2_matched": -0.052
+    },
+    "SPY↑ volatile": {
+     "n": 216219,
+     "days": 1858,
+     "tickers": 9124,
+     "M": -0.008,
+     "M_daymean": -0.113,
+     "M_median": -2.623,
+     "raw": 1.537,
+     "raw_median": -0.411,
+     "up": 48.981,
+     "A2_matched": -0.041
+    },
+    "SPY↓ calm": {
+     "n": 2303,
+     "days": 41,
+     "tickers": 1601,
+     "M": -0.211,
+     "M_daymean": -0.111,
+     "M_median": -0.755,
+     "raw": 5.942,
+     "raw_median": 5.193,
+     "up": 66.913,
+     "A2_matched": -0.277
+    },
+    "SPY↓ volatile": {
+     "n": 104300,
+     "days": 1095,
+     "tickers": 7363,
+     "M": -0.45,
+     "M_daymean": -0.85,
+     "M_median": -3.173,
+     "raw": 0.297,
+     "raw_median": -4.813,
+     "up": 43.387,
+     "A2_matched": -0.403
+    }
+   },
+   "close_vs_mavg": {
+    "close>MAvg": {
+     "n": 366738,
+     "days": 4440,
+     "tickers": 8658,
+     "M": -0.11,
+     "M_daymean": -0.216,
+     "M_median": -1.757,
+     "raw": 0.863,
+     "raw_median": -0.584,
+     "up": 48.4,
+     "A2_matched": -0.138
+    },
+    "close<=MAvg": {
+     "n": 87769,
+     "days": 4318,
+     "tickers": 7214,
+     "M": -0.101,
+     "M_daymean": -0.254,
+     "M_median": -2.013,
+     "raw": 0.883,
+     "raw_median": -1.051,
+     "up": 47.538,
+     "A2_matched": -0.068
+    }
+   },
+   "ret60_terciles": {
+    "cuts_pct": [
+     0.247,
+     11.711
+    ],
+    "low": {
+     "n": 151351,
+     "days": 4377,
+     "tickers": 7478,
+     "M": -0.558,
+     "M_daymean": -0.645,
+     "M_median": -2.623,
+     "raw": 0.577,
+     "raw_median": -1.918,
+     "up": 46.25,
+     "A2_matched": -0.508
+    },
+    "mid": {
+     "n": 151805,
+     "days": 4393,
+     "tickers": 6989,
+     "M": 0.14,
+     "M_daymean": -0.001,
+     "M_median": -0.798,
+     "raw": 0.844,
+     "raw_median": 0.419,
+     "up": 51.55,
+     "A2_matched": -0.043
+    },
+    "high": {
+     "n": 151351,
+     "days": 4402,
+     "tickers": 7924,
+     "M": 0.092,
+     "M_daymean": -0.197,
+     "M_median": -2.434,
+     "raw": 1.181,
+     "raw_median": -1.425,
+     "up": 46.891,
+     "A2_matched": 0.176
+    }
+   },
+   "top20_removed": {
+    "n": 450227,
+    "days": 4447,
+    "tickers": 8751,
+    "M": -0.114,
+    "M_daymean": -0.16,
+    "M_median": -1.841,
+    "raw": 0.862,
+    "raw_median": -0.701,
+    "up": 48.162,
+    "A2_matched": -0.127
+   }
+  },
+  "H3": {
+   "MINE": {
+    "n": 1011234,
+    "days": 2248,
+    "tickers": 4692,
+    "x_mean": -0.394,
+    "x_median": 0.0,
+    "ott_mean": 0.177,
+    "ott_median": -0.939,
+    "ott_win": 43.415,
+    "book_mean": 0.571,
+    "book_median": -0.136,
+    "book_win": 49.588,
+    "ott_exit_share": {
+     "time": 9.9,
+     "hard_stop": 11.73,
+     "ott_sell": 78.37
+    },
+    "ott_hold_mean": 26.417,
+    "ott_R_per_hold_day": 0.007,
+    "years": {
+     "2004": -0.81,
+     "2005": -1.595,
+     "2006": -1.143,
+     "2007": 1.166,
+     "2008": 2.918,
+     "2009": -4.383,
+     "2010": -1.969,
+     "2011": 0.946,
+     "2012": -0.604
+    }
+   },
+   "VERIFY": {
+    "n": 1144686,
+    "days": 2194,
+    "tickers": 4927,
+    "x_mean": -0.873,
+    "x_median": 0.0,
+    "ott_mean": 0.396,
+    "ott_median": -0.861,
+    "ott_win": 43.572,
+    "book_mean": 1.27,
+    "book_median": 0.368,
+    "book_win": 51.25,
+    "ott_exit_share": {
+     "time": 10.978,
+     "hard_stop": 10.758,
+     "ott_sell": 78.264
+    },
+    "ott_hold_mean": 28.003,
+    "ott_R_per_hold_day": 0.014,
+    "years": {
+     "2013": -2.416,
+     "2014": -0.315,
+     "2015": 1.31,
+     "2016": -2.692,
+     "2017": -0.959,
+     "2018": 0.734,
+     "2019": 0.059,
+     "2020": -3.693,
+     "2021": -1.058
+    }
+   },
+   "HOLDOUT": {
+    "n": 0
+   },
+   "pooled_2004_21": {
+    "n": 2155920,
+    "x_mean": -0.648,
+    "x_median": 0.0,
+    "block_bound": -1.259,
+    "day_bound": -0.789,
+    "years_pos": "6/18",
+    "days": 4442,
+    "tickers": 7007
+   },
+   "first_test": {
+    "MINE_x": -0.394,
+    "STOP": true
+   },
+   "verdict": "NULL (first-test STOP)",
+   "per_setup_2004_21": {
+    "EDGE:L43-TRIPLE": {
+     "n": 6360,
+     "days": 1717,
+     "tickers": 2495,
+     "x_mean": -0.705,
+     "x_median": 0.0,
+     "ott_mean": -0.172,
+     "ott_median": -0.201,
+     "ott_win": 48.821,
+     "book_mean": 0.533,
+     "book_median": -0.681,
+     "book_win": 48.742,
+     "ott_exit_share": {
+      "time": 9.969,
+      "hard_stop": 21.053,
+      "ott_sell": 68.978
+     },
+     "ott_hold_mean": 29.155,
+     "ott_R_per_hold_day": -0.006
+    },
+    "EDGE:Washout": {
+     "n": 118064,
+     "days": 4245,
+     "tickers": 5888,
+     "x_mean": -0.383,
+     "x_median": 0.0,
+     "ott_mean": 0.035,
+     "ott_median": -0.182,
+     "ott_win": 49.095,
+     "book_mean": 0.419,
+     "book_median": -2.3,
+     "book_win": 45.735,
+     "ott_exit_share": {
+      "time": 9.734,
+      "hard_stop": 24.568,
+      "ott_sell": 65.698
+     },
+     "ott_hold_mean": 28.868,
+     "ott_R_per_hold_day": 0.001
+    },
+    "EDGE:D+L1": {
+     "n": 19249,
+     "days": 3398,
+     "tickers": 4100,
+     "x_mean": -0.745,
+     "x_median": 0.0,
+     "ott_mean": 0.242,
+     "ott_median": -1.221,
+     "ott_win": 39.851,
+     "book_mean": 0.987,
+     "book_median": -0.105,
+     "book_win": 49.649,
+     "ott_exit_share": {
+      "time": 8.302,
+      "hard_stop": 8.723,
+      "ott_sell": 82.976
+     },
+     "ott_hold_mean": 24.203,
+     "ott_R_per_hold_day": 0.01
+    },
+    "EDGE:G3-gap": {
+     "n": 69867,
+     "days": 4189,
+     "tickers": 5139,
+     "x_mean": -0.562,
+     "x_median": 0.0,
+     "ott_mean": -0.189,
+     "ott_median": -0.45,
+     "ott_win": 46.921,
+     "book_mean": 0.372,
+     "book_median": -1.012,
+     "book_win": 47.683,
+     "ott_exit_share": {
+      "time": 9.574,
+      "hard_stop": 19.977,
+      "ott_sell": 70.45
+     },
+     "ott_hold_mean": 27.55,
+     "ott_R_per_hold_day": -0.007
+    },
+    "EDGE:Atomic": {
+     "n": 193432,
+     "days": 4352,
+     "tickers": 6193,
+     "x_mean": -0.862,
+     "x_median": 0.0,
+     "ott_mean": 0.044,
+     "ott_median": -1.237,
+     "ott_win": 40.185,
+     "book_mean": 0.906,
+     "book_median": -0.085,
+     "book_win": 49.757,
+     "ott_exit_share": {
+      "time": 7.55,
+      "hard_stop": 10.419,
+      "ott_sell": 82.031
+     },
+     "ott_hold_mean": 23.055,
+     "ott_R_per_hold_day": 0.002
+    },
+    "EDGE:H1-bottom": {
+     "n": 36661,
+     "days": 3504,
+     "tickers": 5056,
+     "x_mean": -0.45,
+     "x_median": 0.0,
+     "ott_mean": 0.015,
+     "ott_median": -0.2,
+     "ott_win": 49.068,
+     "book_mean": 0.464,
+     "book_median": -2.157,
+     "book_win": 46.163,
+     "ott_exit_share": {
+      "time": 9.694,
+      "hard_stop": 25.779,
+      "ott_sell": 64.526
+     },
+     "ott_hold_mean": 28.403,
+     "ott_R_per_hold_day": 0.001
+    },
+    "EDGE:Spring": {
+     "n": 9226,
+     "days": 2771,
+     "tickers": 3081,
+     "x_mean": -0.652,
+     "x_median": 0.0,
+     "ott_mean": 0.169,
+     "ott_median": -1.272,
+     "ott_win": 41.762,
+     "book_mean": 0.821,
+     "book_median": -0.952,
+     "book_win": 47.908,
+     "ott_exit_share": {
+      "time": 8.92,
+      "hard_stop": 14.979,
+      "ott_sell": 76.1
+     },
+     "ott_hold_mean": 25.545,
+     "ott_R_per_hold_day": 0.007
+    },
+    "EDGE:P55": {
+     "n": 113442,
+     "days": 4348,
+     "tickers": 5808,
+     "x_mean": -0.714,
+     "x_median": 0.0,
+     "ott_mean": 0.117,
+     "ott_median": -1.872,
+     "ott_win": 36.8,
+     "book_mean": 0.83,
+     "book_median": -0.267,
+     "book_win": 49.331,
+     "ott_exit_share": {
+      "time": 7.125,
+      "hard_stop": 6.096,
+      "ott_sell": 86.779
+     },
+     "ott_hold_mean": 23.369,
+     "ott_R_per_hold_day": 0.005
+    },
+    "EDGE:Parabola": {
+     "n": 407540,
+     "days": 4398,
+     "tickers": 6324,
+     "x_mean": -1.184,
+     "x_median": 0.0,
+     "ott_mean": -0.105,
+     "ott_median": -2.201,
+     "ott_win": 34.561,
+     "book_mean": 1.079,
+     "book_median": 0.373,
+     "book_win": 51.311,
+     "ott_exit_share": {
+      "time": 7.209,
+      "hard_stop": 2.022,
+      "ott_sell": 90.769
+     },
+     "ott_hold_mean": 22.747,
+     "ott_R_per_hold_day": -0.005
+    },
+    "EDGE:Zone-Retest": {
+     "n": 869455,
+     "days": 4433,
+     "tickers": 6567,
+     "x_mean": -0.406,
+     "x_median": 0.0,
+     "ott_mean": 0.465,
+     "ott_median": -0.538,
+     "ott_win": 45.238,
+     "book_mean": 0.871,
+     "book_median": 0.23,
+     "book_win": 50.928,
+     "ott_exit_share": {
+      "time": 12.683,
+      "hard_stop": 11.864,
+      "ott_sell": 75.453
+     },
+     "ott_hold_mean": 29.116,
+     "ott_R_per_hold_day": 0.016
+    },
+    "EDGE:Zone-Retest-E": {
+     "n": 278835,
+     "days": 4386,
+     "tickers": 5920,
+     "x_mean": -0.301,
+     "x_median": 0.0,
+     "ott_mean": 0.371,
+     "ott_median": -0.59,
+     "ott_win": 44.918,
+     "book_mean": 0.672,
+     "book_median": 0.151,
+     "book_win": 50.648,
+     "ott_exit_share": {
+      "time": 12.549,
+      "hard_stop": 11.78,
+      "ott_sell": 75.672
+     },
+     "ott_hold_mean": 28.672,
+     "ott_R_per_hold_day": 0.013
+    },
+    "EDGE:HighBase-15mDip": {
+     "n": 133016,
+     "days": 4209,
+     "tickers": 5533,
+     "x_mean": -0.888,
+     "x_median": 0.0,
+     "ott_mean": 0.282,
+     "ott_median": -1.253,
+     "ott_win": 37.75,
+     "book_mean": 1.17,
+     "book_median": 0.567,
+     "book_win": 51.713,
+     "ott_exit_share": {
+      "time": 7.276,
+      "hard_stop": 5.011,
+      "ott_sell": 87.713
+     },
+     "ott_hold_mean": 21.71,
+     "ott_R_per_hold_day": 0.013
+    },
+    "EDGE:RTB-Base 🟡watch": {
+     "n": 309928,
+     "days": 4365,
+     "tickers": 5937,
+     "x_mean": -0.183,
+     "x_median": 0.0,
+     "ott_mean": 0.318,
+     "ott_median": 0.261,
+     "ott_win": 51.68,
+     "book_mean": 0.501,
+     "book_median": 0.251,
+     "book_win": 50.715,
+     "ott_exit_share": {
+      "time": 14.27,
+      "hard_stop": 16.7,
+      "ott_sell": 69.03
+     },
+     "ott_hold_mean": 33.724,
+     "ott_R_per_hold_day": 0.009
+    },
+    "EDGE:QZ-Capit-Rev": {
+     "n": 184646,
+     "days": 4360,
+     "tickers": 4703,
+     "x_mean": -0.483,
+     "x_median": 0.0,
+     "ott_mean": 0.41,
+     "ott_median": -0.003,
+     "ott_win": 49.978,
+     "book_mean": 0.893,
+     "book_median": -0.076,
+     "book_win": 49.805,
+     "ott_exit_share": {
+      "time": 11.112,
+      "hard_stop": 17.791,
+      "ott_sell": 71.098
+     },
+     "ott_hold_mean": 29.816,
+     "ott_R_per_hold_day": 0.014
+    },
+    "EDGE:🎯Confluence≥3": {
+     "n": 215590,
+     "days": 4383,
+     "tickers": 4369,
+     "x_mean": -0.407,
+     "x_median": 0.0,
+     "ott_mean": 0.169,
+     "ott_median": -0.347,
+     "ott_win": 47.494,
+     "book_mean": 0.576,
+     "book_median": 0.05,
+     "book_win": 50.128,
+     "ott_exit_share": {
+      "time": 11.303,
+      "hard_stop": 15.614,
+      "ott_sell": 73.083
+     },
+     "ott_hold_mean": 29.716,
+     "ott_R_per_hold_day": 0.006
+    },
+    "EDGE:🎯Confluence≥4": {
+     "n": 87707,
+     "days": 4233,
+     "tickers": 3529,
+     "x_mean": -0.535,
+     "x_median": 0.0,
+     "ott_mean": 0.018,
+     "ott_median": -0.3,
+     "ott_win": 48.01,
+     "book_mean": 0.553,
+     "book_median": -0.109,
+     "book_win": 49.73,
+     "ott_exit_share": {
+      "time": 11.095,
+      "hard_stop": 17.498,
+      "ott_sell": 71.407
+     },
+     "ott_hold_mean": 29.691,
+     "ott_R_per_hold_day": 0.001
+    },
+    "EDGE:⚡G3-Abs": {
+     "n": 34555,
+     "days": 3580,
+     "tickers": 3690,
+     "x_mean": -0.38,
+     "x_median": 0.0,
+     "ott_mean": -0.233,
+     "ott_median": -0.3,
+     "ott_win": 48.016,
+     "book_mean": 0.147,
+     "book_median": -0.627,
+     "book_win": 48.453,
+     "ott_exit_share": {
+      "time": 10.395,
+      "hard_stop": 19.479,
+      "ott_sell": 70.126
+     },
+     "ott_hold_mean": 28.454,
+     "ott_R_per_hold_day": -0.008
+    },
+    "EDGE:G3+RL": {
+     "n": 13566,
+     "days": 2354,
+     "tickers": 3489,
+     "x_mean": -0.869,
+     "x_median": 0.0,
+     "ott_mean": -0.271,
+     "ott_median": -0.314,
+     "ott_win": 47.619,
+     "book_mean": 0.599,
+     "book_median": -0.745,
+     "book_win": 48.091,
+     "ott_exit_share": {
+      "time": 11.241,
+      "hard_stop": 21.008,
+      "ott_sell": 67.75
+     },
+     "ott_hold_mean": 28.512,
+     "ott_R_per_hold_day": -0.009
+    },
+    "EDGE:G3→G3→RL": {
+     "n": 4088,
+     "days": 1424,
+     "tickers": 1838,
+     "x_mean": -0.787,
+     "x_median": 0.0,
+     "ott_mean": -0.486,
+     "ott_median": -0.419,
+     "ott_win": 47.358,
+     "book_mean": 0.301,
+     "book_median": -0.443,
+     "book_win": 49.095,
+     "ott_exit_share": {
+      "time": 12.94,
+      "hard_stop": 22.26,
+      "ott_sell": 64.799
+     },
+     "ott_hold_mean": 31.091,
+     "ott_R_per_hold_day": -0.016
+    },
+    "EDGE:ZRT🟢L46": {
+     "n": 44468,
+     "days": 3970,
+     "tickers": 3898,
+     "x_mean": -0.17,
+     "x_median": 0.0,
+     "ott_mean": 0.325,
+     "ott_median": -0.34,
+     "ott_win": 46.627,
+     "book_mean": 0.495,
+     "book_median": 0.38,
+     "book_win": 51.615,
+     "ott_exit_share": {
+      "time": 13.03,
+      "hard_stop": 11.662,
+      "ott_sell": 75.308
+     },
+     "ott_hold_mean": 29.187,
+     "ott_R_per_hold_day": 0.011
+    },
+    "EDGE:Washout🔎iv": {
+     "n": 111974,
+     "days": 4233,
+     "tickers": 5834,
+     "x_mean": -0.389,
+     "x_median": 0.0,
+     "ott_mean": 0.032,
+     "ott_median": -0.178,
+     "ott_win": 49.12,
+     "book_mean": 0.422,
+     "book_median": -2.275,
+     "book_win": 45.805,
+     "ott_exit_share": {
+      "time": 9.708,
+      "hard_stop": 24.516,
+      "ott_sell": 65.777
+     },
+     "ott_hold_mean": 28.861,
+     "ott_R_per_hold_day": 0.001
+    },
+    "EDGE:Washout💥vol": {
+     "n": 41226,
+     "days": 3786,
+     "tickers": 5171,
+     "x_mean": -0.469,
+     "x_median": 0.0,
+     "ott_mean": 0.282,
+     "ott_median": 0.065,
+     "ott_win": 50.332,
+     "book_mean": 0.751,
+     "book_median": -1.416,
+     "book_win": 47.121,
+     "ott_exit_share": {
+      "time": 10.253,
+      "hard_stop": 22.886,
+      "ott_sell": 66.861
+     },
+     "ott_hold_mean": 29.765,
+     "ott_R_per_hold_day": 0.009
+    },
+    "EDGE:🧊Coil-Floor": {
+     "n": 118460,
+     "days": 4096,
+     "tickers": 4614,
+     "x_mean": -0.684,
+     "x_median": 0.0,
+     "ott_mean": 1.18,
+     "ott_median": 0.65,
+     "ott_win": 53.927,
+     "book_mean": 1.864,
+     "book_median": 1.221,
+     "book_win": 52.86,
+     "ott_exit_share": {
+      "time": 12.638,
+      "hard_stop": 17.917,
+      "ott_sell": 69.445
+     },
+     "ott_hold_mean": 30.607,
+     "ott_R_per_hold_day": 0.039
+    },
+    "EDGE:🌀Engulf-AbsRev🟡": {
+     "n": 16983,
+     "days": 3537,
+     "tickers": 3344,
+     "x_mean": -0.643,
+     "x_median": 0.0,
+     "ott_mean": 0.277,
+     "ott_median": -1.173,
+     "ott_win": 39.557,
+     "book_mean": 0.919,
+     "book_median": 0.464,
+     "book_win": 52.329,
+     "ott_exit_share": {
+      "time": 11.04,
+      "hard_stop": 6.094,
+      "ott_sell": 82.865
+     },
+     "ott_hold_mean": 24.368,
+     "ott_R_per_hold_day": 0.011
+    },
+    "EDGE:🎯T1-RS-Dip": {
+     "n": 10495,
+     "days": 2116,
+     "tickers": 2877,
+     "x_mean": -0.593,
+     "x_median": 0.0,
+     "ott_mean": 0.876,
+     "ott_median": -0.149,
+     "ott_win": 48.861,
+     "book_mean": 1.469,
+     "book_median": 0.603,
+     "book_win": 51.415,
+     "ott_exit_share": {
+      "time": 10.862,
+      "hard_stop": 15.274,
+      "ott_sell": 73.864
+     },
+     "ott_hold_mean": 28.593,
+     "ott_R_per_hold_day": 0.031
+    },
+    "EDGE:🎯T3-RS-Dip": {
+     "n": 20996,
+     "days": 2986,
+     "tickers": 3511,
+     "x_mean": -0.566,
+     "x_median": 0.0,
+     "ott_mean": 0.77,
+     "ott_median": 0.038,
+     "ott_win": 50.238,
+     "book_mean": 1.336,
+     "book_median": 0.179,
+     "book_win": 50.4,
+     "ott_exit_share": {
+      "time": 10.883,
+      "hard_stop": 16.727,
+      "ott_sell": 72.39
+     },
+     "ott_hold_mean": 28.942,
+     "ott_R_per_hold_day": 0.027
+    },
+    "EDGE:G3-Abs🕯️mid": {
+     "n": 10138,
+     "days": 2239,
+     "tickers": 2751,
+     "x_mean": -0.462,
+     "x_median": 0.0,
+     "ott_mean": -0.32,
+     "ott_median": -0.271,
+     "ott_win": 48.146,
+     "book_mean": 0.142,
+     "book_median": -0.817,
+     "book_win": 48.333,
+     "ott_exit_share": {
+      "time": 10.485,
+      "hard_stop": 20.546,
+      "ott_sell": 68.968
+     },
+     "ott_hold_mean": 28.042,
+     "ott_R_per_hold_day": -0.011
+    },
+    "EDGE:🎬StopVol-Confirm": {
+     "n": 17375,
+     "days": 3535,
+     "tickers": 3472,
+     "x_mean": -0.909,
+     "x_median": 0.0,
+     "ott_mean": 0.114,
+     "ott_median": -1.362,
+     "ott_win": 40.04,
+     "book_mean": 1.023,
+     "book_median": 0.331,
+     "book_win": 50.924,
+     "ott_exit_share": {
+      "time": 8.8,
+      "hard_stop": 9.577,
+      "ott_sell": 81.623
+     },
+     "ott_hold_mean": 24.404,
+     "ott_R_per_hold_day": 0.005
+    },
+    "EDGE:L43-TRIPLE🔇QUIET": {
+     "n": 4281,
+     "days": 1215,
+     "tickers": 1952,
+     "x_mean": -0.815,
+     "x_median": 0.0,
+     "ott_mean": -0.016,
+     "ott_median": -0.067,
+     "ott_win": 49.661,
+     "book_mean": 0.799,
+     "book_median": -0.409,
+     "book_win": 49.194,
+     "ott_exit_share": {
+      "time": 9.904,
+      "hard_stop": 21.654,
+      "ott_sell": 68.442
+     },
+     "ott_hold_mean": 28.726,
+     "ott_R_per_hold_day": -0.001
+    },
+    "EDGE:🥇G3·LEAD-in-LAG": {
+     "n": 4385,
+     "days": 974,
+     "tickers": 1071,
+     "x_mean": -0.842,
+     "x_median": 0.0,
+     "ott_mean": -0.216,
+     "ott_median": -0.165,
+     "ott_win": 48.78,
+     "book_mean": 0.626,
+     "book_median": -0.389,
+     "book_win": 49.031,
+     "ott_exit_share": {
+      "time": 9.669,
+      "hard_stop": 22.144,
+      "ott_sell": 68.187
+     },
+     "ott_hold_mean": 26.738,
+     "ott_R_per_hold_day": -0.008
+    }
+   },
+   "bands_2004_21": {
+    "<21": {
+     "n": 489817,
+     "days": 4406,
+     "tickers": 5054,
+     "x_mean": -0.941,
+     "x_median": 0.0,
+     "ott_mean": 0.568,
+     "ott_median": -0.978,
+     "ott_win": 43.619,
+     "book_mean": 1.508,
+     "book_median": -0.402,
+     "book_win": 48.839,
+     "ott_exit_share": {
+      "time": 9.304,
+      "hard_stop": 13.753,
+      "ott_sell": 76.943
+     },
+     "ott_hold_mean": 26.068,
+     "ott_R_per_hold_day": 0.022
+    },
+    "21-89": {
+     "n": 1411941,
+     "days": 4439,
+     "tickers": 5311,
+     "x_mean": -0.614,
+     "x_median": 0.0,
+     "ott_mean": 0.258,
+     "ott_median": -0.838,
+     "ott_win": 43.731,
+     "book_mean": 0.873,
+     "book_median": 0.349,
+     "book_win": 51.165,
+     "ott_exit_share": {
+      "time": 10.677,
+      "hard_stop": 10.472,
+      "ott_sell": 78.851
+     },
+     "ott_hold_mean": 27.65,
+     "ott_R_per_hold_day": 0.009
+    },
+    ">=89": {
+     "n": 254162,
+     "days": 4413,
+     "tickers": 1874,
+     "x_mean": -0.275,
+     "x_median": 0.0,
+     "ott_mean": -0.04,
+     "ott_median": -1.076,
+     "ott_win": 41.977,
+     "book_mean": 0.235,
+     "book_median": -0.072,
+     "book_win": 49.756,
+     "ott_exit_share": {
+      "time": 11.586,
+      "hard_stop": 10.444,
+      "ott_sell": 77.97
+     },
+     "ott_hold_mean": 27.384,
+     "ott_R_per_hold_day": -0.001
+    }
+   }
+  }
+ },
+ "all_eligible": {
+  "MINE": {
+   "n": 4883187,
+   "days": 2255,
+   "tickers": 5826,
+   "M": -0.004,
+   "M_daymean": -0.187,
+   "M_median": -1.836,
+   "raw": 0.341,
+   "raw_median": -1.052,
+   "up": 47.411,
+   "A2_matched": -0.017
+  },
+  "VERIFY": {
+   "n": 5771798,
+   "days": 2257,
+   "tickers": 6866,
+   "M": 0.026,
+   "M_daymean": 0.193,
+   "M_median": -1.518,
+   "raw": 1.414,
+   "raw_median": -0.149,
+   "up": 49.53,
+   "A2_matched": 0.001
+  },
+  "HOLDOUT": {
+   "n": 3139320,
+   "days": 1187,
+   "tickers": 5960,
+   "M": 0.031,
+   "M_daymean": 0.029,
+   "M_median": -3.85,
+   "raw": 0.141,
+   "raw_median": -3.422,
+   "up": 43.09,
+   "A2_matched": 0.018
+  }
+ },
+ "verdict": {
+  "H1": "NULL (first-test STOP)",
+  "H2": "NULL (first-test STOP)",
+  "H3": "NULL (first-test STOP)"
+ }
+}
