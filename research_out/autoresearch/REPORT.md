@@ -1,9 +1,11 @@
 # 🤖 Autoresearch — journal
 
-4 studies · {'NULL': 3, 'STOP': 1} · queue {'done': 4, 'rejected_by_critic': 5, 'queued': 3} · alpha wealth 0.012761 (start 0.025) · VERIFY tests 3
+5 studies · {'NULL': 3, 'STOP': 2} · queue {'done': 5, 'rejected_by_critic': 8, 'queued': 2} · alpha wealth 0.012761 (start 0.025) · VERIFY tests 3
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-11-17 15:29 | ar_005_betting_against_beta | Do stocks in the day's top decile of 252-day beta (vs the equal-weight liquid market) unde | STOP | H1_BETA_TOP -0.181/0.26775; H2_BETA_BOTTOM -0.319/0.91522 |  |
+| 2026-11-12 23:25 | — | second firing 2026-11-12 23:25: tonight's study AR_004 already ran (22:25) — one study per night, nothing started; queue has 3 queued (I010-I012) | skipped | | |
 | 2026-11-12 22:25 | ar_004_return_seasonality | Do liquid stocks whose returns in the same calendar month were highest over the previous 1 | STOP | H1_SEAS_HI -0.269/0.89782; H2_SEAS_LO 0.282/0.95141 |  |
 | 2026-11-07 22:15 | ar_003_industry_lead_lag | Do small (bottom-half dollar-volume) stocks of an industry whose large firms led the cross | NULL | H1_LAG_UP 0.455/0.0034; H2_LAG_DOWN -0.131/0.22016 | H1_LAG_UP 0.245/0.12817 (0.003193) |
 | 2026-11-05 22:46 | ar_002_max_lottery | Do stocks in the day's top decile of MAX21 (largest single-day return of the last 21 days) | NULL | H1_MAX_TOP -0.688/0.0002 | H1_MAX_TOP -0.151/0.22775 (0.003995) |
@@ -22,6 +24,9 @@
 | I007 | rejected_by_critic | Dividend initiation: first declared dividend in the XBRL history, from the filing date → b | 3 |
 | I008 | rejected_by_critic | Net share issuance: year-over-year change in shares outstanding, top decile (dilution) → v | 2 |
 | I009 | done | Same-calendar-month return seasonality: stocks whose returns in calendar month M were high | 1 |
-| I010 | queued | Return-correlation peers lead-lag: a stock whose 50 most-correlated peers (past 3-year mon | 3 |
-| I011 | queued | Dividend-month premium: stocks expected to go ex-dividend in the coming weeks (based on la | 3 |
-| I012 | queued | Post-split drift: after a forward split (ex-date detected from unadjusted raw-symbol bars) | 4 |
+| I010 | rejected_by_critic | Return-correlation peers lead-lag: a stock whose 50 most-correlated peers (past 3-year mon | 3 |
+| I011 | rejected_by_critic | Dividend-month premium: stocks expected to go ex-dividend in the coming weeks (based on la | 3 |
+| I012 | rejected_by_critic | Post-split drift: after a forward split (ex-date detected from unadjusted raw-symbol bars) | 4 |
+| I013 | done | Betting against beta: top decile of 252-day beta vs the equal-weight liquid market → veto, | 1 |
+| I014 | queued | Price delay: stocks whose returns load on LAGGED market returns (Hou-Moskowitz D1 over 52  | 2 |
+| I015 | queued | Momentum life cycle: past-6-month winners with LOW turnover continue, winners with HIGH tu | 3 |

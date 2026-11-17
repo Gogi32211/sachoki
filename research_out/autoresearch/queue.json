@@ -171,8 +171,10 @@
   "side": "+1 booster",
   "novelty": "CLUSTER_RS_V1 used peers for RS gating, not the lagged peer-return gap; AR_003 used SIC leaders. Compute cost of yearly correlation matrices must stay < 1 h.",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-11-12"
+  "status": "rejected_by_critic",
+  "created": "2026-11-12",
+  "critic": "critic 2026-11-17: same mechanism as AR_003 industry_lead_lag (limited-attention diffusion leader→laggard, NULL 11-07); only the peer definition changes (return-correlation vs SIC) = knob-variant of an autonomous arm.",
+  "updated": "2026-11-17"
  },
  {
   "id": "I011",
@@ -186,8 +188,10 @@
   "side": "+1 booster",
   "novelty": "no dividend study in the ledger",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-11-12"
+  "status": "rejected_by_critic",
+  "created": "2026-11-12",
+  "critic": "critic 2026-11-17: no 2004-21 dividend / ex-date source — stitched and Massive grouped-daily bars are split-adjusted but NOT dividend-adjusted (no price seam to detect), XBRL dividends start 2009-10 → MINE ≥5/9 years impossible.",
+  "updated": "2026-11-17"
  },
  {
   "id": "I012",
@@ -201,7 +205,58 @@
   "side": "+1 booster",
   "novelty": "no split study in the ledger; events are rare (n ≥ 300 MINE must be checked)",
   "priority": 4,
+  "status": "rejected_by_critic",
+  "created": "2026-11-12",
+  "critic": "critic 2026-11-17: split ex-dates undetectable — stitched AND grouped_daily_1d bars are split-adjusted (AAPL 2014-06-09 7:1 and 2020-08-31 4:1 show no seam); XBRL split ratios start 2009-10 → sure STOP.",
+  "updated": "2026-11-17"
+ },
+ {
+  "id": "I013",
+  "slug": "betting_against_beta",
+  "title": "Betting against beta: top decile of 252-day beta vs the equal-weight liquid market → veto, bottom decile → booster",
+  "mechanism": "Leverage-constrained investors (mutual funds, retail, benchmarked managers who cannot borrow) get market exposure by overweighting high-beta stocks instead of leveraging low-beta ones; they overpay for high beta and the SML is too flat. Unconstrained arbitrageurs who would lever low-beta are themselves funding-constrained, so the mispricing persists (Frazzini & Pedersen 2014). Inside A2's ATR-quintile cell the beta spread is mostly the correlation part, which Asness, Frazzini, Gormsen & Pedersen (2020) show still carries the effect (BAC).",
+  "source": "Frazzini & Pedersen (2014) JFE 'Betting against beta'; Black, Jensen & Scholes (1972); Asness, Frazzini, Gormsen & Pedersen (2020) JFE 'Betting against correlation'",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close, avg_vol_20d) — market = same-day equal-weight mean return of the liquid cross-section (no SPY in the stitched file)"
+  ],
+  "side": "H1 −1 (top decile), H2 +1 (bottom decile)",
+  "novelty": "grep beta/frazzini/against beta: only beta_score (a TZ engine score) in TRIPLE_HIST; no systematic-beta ranking in ledger or memory; distinct from MAX/IVOL (I002/I005: lottery skew, idiosyncratic) — beta is systematic co-movement.",
+  "priority": 1,
+  "status": "done",
+  "created": "2026-11-17",
+  "study": "ar_005_betting_against_beta",
+  "seal": "c1579a1c9e9131df",
+  "updated": "2026-11-17 15:29",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I014",
+  "slug": "price_delay_neglect",
+  "title": "Price delay: stocks whose returns load on LAGGED market returns (Hou-Moskowitz D1 over 52 weeks) earn a neglect premium → booster",
+  "mechanism": "Neglected stocks with few informed traders incorporate market news late; investors demand a premium for holding them (Merton 1987 investor recognition), paid by the trend-chasing holders of well-known names. Persists because the friction (low recognition) is the source.",
+  "source": "Hou & Moskowitz (2005) RFS 'Market frictions, price delay, and the cross-section of expected stock returns'",
+  "data": [
+   "bars_hist_2026_stitched.parquet weekly chain returns + same-week equal-weight market"
+  ],
+  "side": "+1 booster (top decile delay)",
+  "novelty": "no delay / Dimson-lag measure in ledger; critic must check it is not just illiquidity (the Book21 universe already removes < 3 M $/day).",
+  "priority": 2,
   "status": "queued",
-  "created": "2026-11-12"
+  "created": "2026-11-17"
+ },
+ {
+  "id": "I015",
+  "slug": "turnover_momentum_life_cycle",
+  "title": "Momentum life cycle: past-6-month winners with LOW turnover continue, winners with HIGH turnover reverse (Lee & Swaminathan 2000)",
+  "mechanism": "High turnover marks a glamour stock late in its momentum life cycle where extrapolators have already overpaid; low-turnover winners are still under-followed and under-react. Losers to the late-cycle buyers are the extrapolating retail/glamour investors.",
+  "source": "Lee & Swaminathan (2000) JF 'Price momentum and trading volume'",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close, volume, avg_vol_20d) — turnover proxy = 6-month $-volume / 12-month median (no share count pre-2010)"
+  ],
+  "side": "H1 +1 (winner ∧ low turnover), H2 −1 (winner ∧ high turnover)",
+  "novelty": "volume-magnitude studies were single-bar spikes; MOM60 forward is plain momentum; critic must check overlap with MOM60 and volume-magnitude",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-17"
  }
 ]

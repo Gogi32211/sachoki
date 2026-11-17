@@ -1,56 +1,19 @@
 {
- "at": "2026-11-12 22:25",
- "studies": 4,
+ "at": "2026-11-17 15:29",
+ "studies": 5,
  "verdicts": {
   "NULL": 3,
-  "STOP": 1
+  "STOP": 2
  },
  "queue": {
-  "done": 4,
-  "rejected_by_critic": 5,
-  "queued": 3
+  "done": 5,
+  "rejected_by_critic": 8,
+  "queued": 2
  },
  "alpha_wealth": 0.012761,
  "verify_tests": 3,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-05 22:22",
-   "study": "ar_001_overnight_intraday_tug",
-   "name": "AR_001_OVERNIGHT_INTRADAY_TUG",
-   "idea_id": "I001",
-   "question": "Does the 20-day overnight-minus-intraday return split (tug of war) rank next-60-bar Book excess: top decile (overnight up, intraday down) under-performs, bottom decile out-performs?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_TUG_TOP": "NULL",
-    "H2_TUG_BOTTOM": "STOP"
-   },
-   "mine": {
-    "H1_TUG_TOP": {
-     "delta": -0.361,
-     "p_block": 0.0152,
-     "years_sign": "5/9",
-     "n": 490162
-    },
-    "H2_TUG_BOTTOM": {
-     "delta": -0.207,
-     "p_block": 0.93361,
-     "years_sign": "3/9",
-     "n": 492307
-    }
-   },
-   "verify": {
-    "H1_TUG_TOP": {
-     "delta": -0.49,
-     "p_block": 0.009,
-     "alpha_j": 0.005,
-     "years_sign": "7/9",
-     "n": 578630
-    }
-   },
-   "wealth": 0.019975,
-   "minutes": 3.7
-  },
   {
    "at": "2026-11-05 22:46",
    "study": "ar_002_max_lottery",
@@ -146,6 +109,40 @@
    "verify": null,
    "wealth": 0.012761,
    "minutes": 2.1
+  },
+  {
+   "at": "2026-11-12 23:25",
+   "note": "second firing 2026-11-12 23:25: tonight's study AR_004 already ran (22:25) — one study per night, nothing started; queue has 3 queued (I010-I012)",
+   "status": "skipped"
+  },
+  {
+   "at": "2026-11-17 15:29",
+   "study": "ar_005_betting_against_beta",
+   "name": "AR_005_BETTING_AGAINST_BETA",
+   "idea_id": "I013",
+   "question": "Do stocks in the day's top decile of 252-day beta (vs the equal-weight liquid market) under-perform, and the bottom decile out-perform, the rest of the eligible universe over the Book 60-bar trade, with total volatility already matched by the ATR-quintile cell?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_BETA_TOP": "STOP",
+    "H2_BETA_BOTTOM": "STOP"
+   },
+   "mine": {
+    "H1_BETA_TOP": {
+     "delta": -0.181,
+     "p_block": 0.26775,
+     "years_sign": "5/9",
+     "n": 449501
+    },
+    "H2_BETA_BOTTOM": {
+     "delta": -0.319,
+     "p_block": 0.91522,
+     "years_sign": "3/9",
+     "n": 451238
+    }
+   },
+   "verify": null,
+   "wealth": 0.012761,
+   "minutes": 1.8
   }
  ]
 }
