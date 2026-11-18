@@ -164,6 +164,25 @@ def _bar_states(tickers: list[str]) -> dict:
                     st["pinned"] = bool((float(last20.max()) - float(last20.min())) / cl <= 0.03 and at / cl <= 0.015)
         except Exception:
             pass
+        # 🧬 SPLIT SEAM (2026-11-18, found by the routine: SENEA fired ⚡G3-Abs on 11-17 when the stored bars went 179.31 → open
+        # 35.57, a 5:1 split the 1D store had not adjusted). A gap of ≥ 1.8× whose ratio is within 4 % of a split factor
+        # (2,3,4,5,8,10,20 or the inverse) in the last 10 bars means the bars are on two price bases: every level, stop and
+        # signal on them is fiction until the store is re-based. Data-integrity veto, not an edge rule.
+        try:
+            if "open" in g.columns and len(g) >= 2:
+                _c = g["close"].to_numpy()[-11:]; _o = g["open"].to_numpy()[-11:]
+                seam = False
+                for i in range(1, len(_c)):
+                    if not (_c[i - 1] > 0 and _o[i] > 0):
+                        continue
+                    r = float(_c[i - 1] / _o[i])
+                    if abs(np.log(r)) < np.log(1.8):
+                        continue
+                    if any(abs(r / ff - 1) < 0.04 for f in (2, 3, 4, 5, 8, 10, 20) for ff in (f, 1 / f)):
+                        seam = True; break
+                st["split_seam"] = seam
+        except Exception:
+            pass
         # Hurst, variance-ratio over the trailing 60 bars
         try:
             lp = np.log(c.replace(0, np.nan))

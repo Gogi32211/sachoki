@@ -345,6 +345,15 @@ def _pinned(st):
     return False, 1.0, "not pinned"
 
 
+def _split_seam(st):
+    # 🧬 SPLIT SEAM (2026-11-18, routine backlog): the last 10 bars contain a split-sized gap (≥ 1.8×, within 4 % of 2-20:1 or
+    # 1:2-1:20) — the stored bars sit on two price bases (SENEA 11-17: 179.31 → 35.57, an unadjusted 5:1 split). Levels, stops
+    # and the signal itself are artefacts until the store is re-based. Data-integrity veto (no edge claim).
+    if st["split_seam"]:
+        return True, 0.0, "⛔ 🧬 SPLIT SEAM — a split-sized gap in the last 10 bars: prices are on two bases, the signal is a data artefact"
+    return False, 1.0, "no split seam"
+
+
 GATES: list[Gate] = [
     Gate("gate_season_decmar", "🗓️ Dec-Mar season suppressor", ("month",), _season),
     Gate("gate_sub200", "⛔ Sub-200 bear-rally", ("close", "e200", "e9", "e20", "e50"), _sub200),
@@ -368,6 +377,7 @@ GATES: list[Gate] = [
     Gate("gate_wk_evidence", "🗓 Previous-week ⚖️W ≥ 5 booster", ("evw_prev",), _wk_evidence),
     Gate("gate_wk_repeat", "🗓 Already fired on last week's weekly bar", ("wk_repeat",), _wk_repeat),
     Gate("gate_pinned", "📌 Pinned-stock veto", ("pinned",), _pinned),
+    Gate("gate_split_seam", "🧬 Split-seam data veto", ("split_seam",), _split_seam),
 ]
 
 # What each gate actually DOES today and on what evidence (Brain Map audit 2026-11-01 — the map reads this, never prose).
@@ -376,6 +386,7 @@ GATE_MODE = {
     "gate_sub200":            ("veto",   "bear-rally veto; measured on the 2021-26 frame (−1..−3.3 per setup)"),
     "gate_vol_adjacency":     ("veto",   "vol-extreme / bias-down suppressor"),
     "gate_hurst_rough":       ("veto",   "veto only at H > 0.65 (pf 0.90, 3/6 yrs, 0.23 % of bars); other Hurst states report only"),
+    "gate_split_seam":        ("veto",   "data integrity: unadjusted split-sized gap in the last 10 bars (SENEA 2026-11-17, routine 11-18); no edge claim"),
     "gate_pinned":            ("veto",   "post-hoc (PINNED_NOTE_V1), user-chosen; forward check PINNED_FWD_V1 ≥ 2027-10-01"),
     "gate_h1dr":              ("size",   "×1.1 booster; 52/63 setups on the 2021-26 frame"),
     "gate_sector_lag":        ("size",   "×1.15 booster (leader in a lagging sector); 2021-26 per-edge DSR; exempt D+L1"),

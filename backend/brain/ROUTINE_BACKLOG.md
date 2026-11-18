@@ -114,3 +114,10 @@ the user's explicit yes — put the question in the notes and skip to the next i
   no money effect. Fix: the exit reason is "hard stop -15%" when the position's `policy` is book_equal; pre-switch positions
   keep "structural stop". Dry run: real book 8 open, nothing closes; forced stop hit → "hard stop -15% (gap)" for a
   book_equal position, "structural stop (gap)" without `policy`. Live backend picks it up on its next restart (not restarted).
+- [x] 2026-11-18 — **Edge fires on unadjusted split bars** (found by the routine). Evidence: today's FULL candidate SENEA
+  (⚡G3-Abs, fire 11-17) — the 1D store goes close 179.31 (11-16) → open 35.57 (11-17), ratio 5.04 = an unadjusted 5:1
+  split; the "gap" and every level on it are artefacts. A scan of the live frame finds 11 tickers with a split-sized gap
+  (≥ 1.8×, within 4 % of 2-20:1 or inverse) in their last 10 bars (SENEA, EMBJ, CDLR, NCI, OMH, SMX, …). Fix: live._bar_states
+  sets `split_seam`, gates.gate_split_seam vetoes it (data-integrity veto, GATE_MODE "veto", no edge claim). Dry run:
+  SENEA / EMBJ veto, TXG / KN pass; auto_take(apply=False) still allocates. The store itself (outside the Brain) still needs
+  re-basing. Live backend picks the gate up on its next restart (not restarted by the routine).
