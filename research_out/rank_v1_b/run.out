@@ -1,0 +1,42 @@
+
+==========================================================================================
+PRIMARY (current production candidate set): 6,895 ticker-days · 14 days · 2,629 tickers
+
+OLD: quintile mean/median edge Q1 -0.01/-0.00 · Q2 +0.01/+0.01 · Q3 +0.01/+0.01 · Q4 -0.01/-0.00 · Q5 -0.04/-0.03 · rising 2/4
+
+CLEAN: quintile mean/median edge Q1 -0.01/-0.00 · Q2 +0.01/+0.02 · Q3 +0.01/+0.01 · Q4 -0.02/-0.00 · Q5 -0.04/-0.03 · rising 2/4
+
+PAIRED CLEAN − OLD (by date): mean · 90% CI · days CLEAN>OLD
+liquidity strata (top-decile edge vs pool): Q1 low: OLD -0.01 CLEAN -0.01 · Q2: OLD -0.03 CLEAN -0.04 · Q3: OLD -0.06 CLEAN -0.06 · Q4 high: OLD -0.07 CLEAN -0.08
+top-decile diff without the 2 largest-|diff| days: -0.0018
+
+CONDITIONS {'C1': False, 'C2': False, 'C3': False, 'C4': False, 'C5': False}
+VERDICT: OLD stays (tie / indeterminate)
+
+==========================================================================================
+SENSITIVITY A2: −H1-bottom −🧱OB families: 6,890 ticker-days · 14 days · 2,629 tickers
+
+OLD: quintile mean/median edge Q1 -0.01/-0.00 · Q2 +0.01/+0.02 · Q3 +0.01/+0.01 · Q4 -0.01/-0.00 · Q5 -0.04/-0.03 · rising 1/4
+
+CLEAN: quintile mean/median edge Q1 -0.01/-0.00 · Q2 +0.01/+0.02 · Q3 +0.01/+0.01 · Q4 -0.02/-0.00 · Q5 -0.04/-0.03 · rising 2/4
+
+PAIRED CLEAN − OLD (by date): mean · 90% CI · days CLEAN>OLD
+liquidity strata (top-decile edge vs pool): Q1 low: OLD -0.01 CLEAN -0.01 · Q2: OLD -0.03 CLEAN -0.04 · Q3: OLD -0.06 CLEAN -0.06 · Q4 high: OLD -0.07 CLEAN -0.08
+top-decile diff without the 2 largest-|diff| days: -0.0019
+
+CONDITIONS {'C1': False, 'C2': False, 'C3': False, 'C4': False, 'C5': False}
+VERDICT: OLD stays (tie / indeterminate)
+
+==========================================================================================
+SENSITIVITY A1: −ppr×NS: 6,827 ticker-days · 14 days · 2,623 tickers
+
+OLD: quintile mean/median edge Q1 -0.01/-0.00 · Q2 +0.00/+0.02 · Q3 +0.01/+0.01 · Q4 -0.01/-0.00 · Q5 -0.04/-0.03 · rising 2/4
+
+CLEAN: quintile mean/median edge Q1 -0.01/-0.00 · Q2 +0.01/+0.02 · Q3 +0.01/+0.01 · Q4 -0.02/-0.00 · Q5 -0.04/-0.03 · rising 2/4
+
+PAIRED CLEAN − OLD (by date): mean · 90% CI · days CLEAN>OLD
+liquidity strata (top-decile edge vs pool): Q1 low: OLD -0.01 CLEAN -0.01 · Q2: OLD -0.03 CLEAN -0.04 · Q3: OLD -0.06 CLEAN -0.06 · Q4 high: OLD -0.07 CLEAN -0.08
+top-decile diff without the 2 largest-|diff| days: -0.0021
+
+CONDITIONS {'C1': False, 'C2': False, 'C3': False, 'C4': False, 'C5': False}
+VERDICT: OLD clearly better
