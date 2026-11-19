@@ -241,8 +241,13 @@
   "side": "+1 booster (top decile delay)",
   "novelty": "no delay / Dimson-lag measure in ledger; critic must check it is not just illiquidity (the Book21 universe already removes < 3 M $/day).",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-11-17"
+  "status": "done",
+  "created": "2026-11-17",
+  "critic": "critic 2026-11-19 ACCEPT: grep delay/hou-moskowitz/dimson → nothing in SPEC/py/LEDGER. Not a knob of AR_005 BAB (contemporaneous beta) — D1 uses the share of variance explained by LAGGED market returns (information friction / investor recognition). Overlap risk with illiquidity/size: Book21 universe drops < 3 M $/day and A2 matches price band + ATR quintile, size not matched → stated prior: any Δ may partly be a size premium. Causal: rolling non-overlapping 5-day blocks ending at d, same-day cross-section.",
+  "updated": "2026-11-19 23:42",
+  "study": "ar_006_price_delay_neglect",
+  "seal": "6003780c01443335",
+  "verdict": "STOP"
  },
  {
   "id": "I015",
@@ -258,5 +263,35 @@
   "priority": 3,
   "status": "queued",
   "created": "2026-11-17"
+ },
+ {
+  "id": "I016",
+  "slug": "tax_loss_january_rebound",
+  "title": "Tax-loss selling rebound: bottom decile of calendar-YTD return on the last ~10 sessions of December and first 3 of January → booster",
+  "mechanism": "Taxable investors sell year-to-date losers in late December to realise capital losses regardless of value; liquidity providers who absorb the selling are paid by the rebound once the pressure ends in early January (Roll 1983; Grinblatt & Moskowitz 2004; Ivkovic-Poterba-Weisbenner 2005). Persists because the tax incentive is calendar-fixed and the arbitrage is small-cap and short.",
+  "source": "Roll (1983); Reinganum (1983); Grinblatt & Moskowitz (2004) JFE 'Predicting stock price movements from past returns: the role of consistency and tax-loss selling'",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close) — YTD return from the last close of the prior year"
+  ],
+  "side": "+1 booster",
+  "novelty": "grep tax-loss/january → nothing; AR_004 SEAS was same-calendar-month own-history, Season gate was setup×month. Critic: event days only ~13/yr × 9 = ~117 MINE days, close to the ≥100 bar.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-11-19"
+ },
+ {
+  "id": "I017",
+  "slug": "long_term_reversal",
+  "title": "Long-term reversal: bottom decile of 24-month return skipping the last 1 month (losers) → booster, top decile → veto (De Bondt-Thaler)",
+  "mechanism": "Extrapolating investors over-react to long runs of bad/good news and push prices past value; the patient contrarian capital that buys losers/sells winners is paid when fundamentals mean-revert (De Bondt & Thaler 1985; Lakonishok-Shleifer-Vishny 1994). Persists through career risk of holding ugly losers for years.",
+  "source": "De Bondt & Thaler (1985) JF; Lakonishok, Shleifer & Vishny (1994) JF",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close) — 24 m lookback means MINE events only from late 2005"
+  ],
+  "side": "H1 +1 (loser decile), H2 −1 (winner decile)",
+  "novelty": "grep long-term reversal/debondt/ret36 → nothing; RESID_MOM was 12-1 residual momentum (other horizon/sign), MOM60 is 3-month momentum. Critic: overlap with 52-week-high distance (MAXHIGH_FWD) must be stated.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-19"
  }
 ]

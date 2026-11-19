@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-5 studies · {'NULL': 3, 'STOP': 2} · queue {'done': 5, 'rejected_by_critic': 8, 'queued': 2} · alpha wealth 0.012761 (start 0.025) · VERIFY tests 3
+6 studies · {'NULL': 3, 'STOP': 3} · queue {'done': 6, 'rejected_by_critic': 8, 'queued': 3} · alpha wealth 0.012761 (start 0.025) · VERIFY tests 3
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-11-19 23:42 | ar_006_price_delay_neglect | Do stocks in the day's top decile of Hou-Moskowitz price delay D1 (share of their 52-week  | STOP | H1_DELAY_TOP -0.175/0.78004; H2_DELAY_BOTTOM 0.11/0.72226 |  |
 | 2026-11-17 15:29 | ar_005_betting_against_beta | Do stocks in the day's top decile of 252-day beta (vs the equal-weight liquid market) unde | STOP | H1_BETA_TOP -0.181/0.26775; H2_BETA_BOTTOM -0.319/0.91522 |  |
 | 2026-11-12 23:25 | — | second firing 2026-11-12 23:25: tonight's study AR_004 already ran (22:25) — one study per night, nothing started; queue has 3 queued (I010-I012) | skipped | | |
 | 2026-11-12 22:25 | ar_004_return_seasonality | Do liquid stocks whose returns in the same calendar month were highest over the previous 1 | STOP | H1_SEAS_HI -0.269/0.89782; H2_SEAS_LO 0.282/0.95141 |  |
@@ -28,5 +29,7 @@
 | I011 | rejected_by_critic | Dividend-month premium: stocks expected to go ex-dividend in the coming weeks (based on la | 3 |
 | I012 | rejected_by_critic | Post-split drift: after a forward split (ex-date detected from unadjusted raw-symbol bars) | 4 |
 | I013 | done | Betting against beta: top decile of 252-day beta vs the equal-weight liquid market → veto, | 1 |
-| I014 | queued | Price delay: stocks whose returns load on LAGGED market returns (Hou-Moskowitz D1 over 52  | 2 |
+| I014 | done | Price delay: stocks whose returns load on LAGGED market returns (Hou-Moskowitz D1 over 52  | 2 |
 | I015 | queued | Momentum life cycle: past-6-month winners with LOW turnover continue, winners with HIGH tu | 3 |
+| I016 | queued | Tax-loss selling rebound: bottom decile of calendar-YTD return on the last ~10 sessions of | 2 |
+| I017 | queued | Long-term reversal: bottom decile of 24-month return skipping the last 1 month (losers) →  | 3 |

@@ -1,49 +1,19 @@
 {
- "at": "2026-11-17 15:29",
- "studies": 5,
+ "at": "2026-11-19 23:42",
+ "studies": 6,
  "verdicts": {
   "NULL": 3,
-  "STOP": 2
+  "STOP": 3
  },
  "queue": {
-  "done": 5,
+  "done": 6,
   "rejected_by_critic": 8,
-  "queued": 2
+  "queued": 3
  },
  "alpha_wealth": 0.012761,
  "verify_tests": 3,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-05 22:46",
-   "study": "ar_002_max_lottery",
-   "name": "AR_002_MAX_LOTTERY",
-   "idea_id": "I002",
-   "question": "Do stocks in the day's top decile of MAX21 (largest single-day return of the last 21 days) under-perform the rest of the eligible universe over the Book 60-bar trade, with total volatility already matched by the ATR-quintile cell?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_MAX_TOP": "NULL"
-   },
-   "mine": {
-    "H1_MAX_TOP": {
-     "delta": -0.688,
-     "p_block": 0.0002,
-     "years_sign": "9/9",
-     "n": 490339
-    }
-   },
-   "verify": {
-    "H1_MAX_TOP": {
-     "delta": -0.151,
-     "p_block": 0.22775,
-     "alpha_j": 0.003995,
-     "years_sign": "4/9",
-     "n": 579234
-    }
-   },
-   "wealth": 0.015964,
-   "minutes": 2.4
-  },
   {
    "at": "2026-11-07 22:15",
    "study": "ar_003_industry_lead_lag",
@@ -143,6 +113,35 @@
    "verify": null,
    "wealth": 0.012761,
    "minutes": 1.8
+  },
+  {
+   "at": "2026-11-19 23:42",
+   "study": "ar_006_price_delay_neglect",
+   "name": "AR_006_PRICE_DELAY_NEGLECT",
+   "idea_id": "I014",
+   "question": "Do stocks in the day's top decile of Hou-Moskowitz price delay D1 (share of their 52-week return variance explained only by LAGGED market returns) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR quintile matched?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_DELAY_TOP": "STOP",
+    "H2_DELAY_BOTTOM": "STOP"
+   },
+   "mine": {
+    "H1_DELAY_TOP": {
+     "delta": -0.175,
+     "p_block": 0.78004,
+     "years_sign": "5/9",
+     "n": 423131
+    },
+    "H2_DELAY_BOTTOM": {
+     "delta": 0.11,
+     "p_block": 0.72226,
+     "years_sign": "4/9",
+     "n": 425045
+    }
+   },
+   "verify": null,
+   "wealth": 0.012761,
+   "minutes": 1.9
   }
  ]
 }

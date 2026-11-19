@@ -165,5 +165,34 @@
   "verify": null,
   "wealth": 0.012761,
   "minutes": 1.8
+ },
+ {
+  "at": "2026-11-19 23:42",
+  "study": "ar_006_price_delay_neglect",
+  "name": "AR_006_PRICE_DELAY_NEGLECT",
+  "idea_id": "I014",
+  "question": "Do stocks in the day's top decile of Hou-Moskowitz price delay D1 (share of their 52-week return variance explained only by LAGGED market returns) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR quintile matched?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_DELAY_TOP": "STOP",
+   "H2_DELAY_BOTTOM": "STOP"
+  },
+  "mine": {
+   "H1_DELAY_TOP": {
+    "delta": -0.175,
+    "p_block": 0.78004,
+    "years_sign": "5/9",
+    "n": 423131
+   },
+   "H2_DELAY_BOTTOM": {
+    "delta": 0.11,
+    "p_block": 0.72226,
+    "years_sign": "4/9",
+    "n": 425045
+   }
+  },
+  "verify": null,
+  "wealth": 0.012761,
+  "minutes": 1.9
  }
 ]
