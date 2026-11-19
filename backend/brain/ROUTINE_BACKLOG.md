@@ -121,3 +121,8 @@ the user's explicit yes — put the question in the notes and skip to the next i
   sets `split_seam`, gates.gate_split_seam vetoes it (data-integrity veto, GATE_MODE "veto", no edge claim). Dry run:
   SENEA / EMBJ veto, TXG / KN pass; auto_take(apply=False) still allocates. The store itself (outside the Brain) still needs
   re-basing. Live backend picks the gate up on its next restart (not restarted by the routine).
+- [x] 2026-11-19 — **Setup-drift health stayed FAIL after the user paused the broken setup** (found by the routine). Evidence:
+  engulf_absorb_rev is 🔴 broken in drift.json but overrides.json holds the user-approved pause (mult 0, 11-18) and
+  gates.gate_override vetoes every fire of it; daily_report still counted every 🔴 as FAIL, so health was FAIL on 11-18/11-19
+  and ROUTINE step 3 (backlog only when not FAIL) was blocked. Fix: a 🔴 setup with an approved ×0 override is shown as
+  "×0 ✅ (approved …)" and no longer FAILs (same rule the 🟡 ×0.5 cuts already had). Re-run: Setup drift FAIL → OK, status OK.

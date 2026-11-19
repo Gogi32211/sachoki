@@ -264,8 +264,12 @@ def health_rows(dmax: str) -> list:
         done = [x for x in yel if float((ov.get(x) or {}).get("mult", 1)) < 1]
         open_y = [x for x in yel if x not in done]
         ytxt = ", ".join([f"{x} ×{ov[x]['mult']:g} ✅ (approved {ov[x].get('approved', '?')})" for x in done] + open_y)
-        add("Setup drift", "FAIL" if red else ("WARN" if open_y else "OK"),
-            f"🔴 {len(red)} broken {red[:5]} · 🟡 {len(yel)} weakening [{ytxt}] · 🔵 {len(blu)} watch {blu[:7]} (V2, built {dr[0].get('built')})")
+        # a 🔴 setup the user already paused (approved mult 0 → gate_override vetoes it) is handled, not a standing FAIL
+        red_done = [x for x in red if float((ov.get(x) or {}).get("mult", 1)) <= 0]
+        open_r = [x for x in red if x not in red_done]
+        rtxt = ", ".join([f"{x} ×0 ✅ (approved {ov[x].get('approved', '?')})" for x in red_done] + open_r)
+        add("Setup drift", "FAIL" if open_r else ("WARN" if open_y else "OK"),
+            f"🔴 {len(red)} broken [{rtxt}] · 🟡 {len(yel)} weakening [{ytxt}] · 🔵 {len(blu)} watch {blu[:7]} (V2, built {dr[0].get('built')})")
     return rows
 
 
