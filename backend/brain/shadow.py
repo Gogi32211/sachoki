@@ -443,6 +443,17 @@ def summary() -> dict:
         e = sum(1 for x in exp if x.get("cls") == c)
         out.setdefault("fill_rate", {})[c] = round(f / (f + e) * 100, 1) if f + e else None
     out["by_class"] = {c: _agg([x for x in closed if x.get("cls") == c]) for c in ("passed", "vetoed")}
+    # 🪓 right-edge censoring (routine 2026-11-20): with a 60-bar time stop and an ATR×12 trail, the only trades that can
+    # close in the first weeks are −15 % stop-outs, so `by_class` (closed only) is a stop-out sample, not the book's result.
+    # by_class_mtm = every FILLED trade, closed at its realized return and open marked to the last close (same _agg).
+    mtm = [dict(x) for x in closed] + [{"cls": x.get("cls"), "fire_date": x.get("fire_date"), "ret_pct": x.get("unrealized_pct"),
+                                        "excess_pct": x.get("unrealized_vs_spy"),
+                                        "pnl": NOTIONAL * x["unrealized_pct"] / 100}
+                                       for x in pos if x.get("unrealized_pct") is not None]
+    out["by_class_mtm"] = {c: _agg([x for x in mtm if x.get("cls") == c]) for c in ("passed", "vetoed")}
+    out["censoring"] = {"closed_stopouts_pct": round(sum(1 for x in closed if (x.get("ret_pct") or 0) <= -14.99) / len(closed) * 100, 1)
+                        if closed else None,
+                        "note": "closed-only stats are censored (only stops can close early); read by_class_mtm until the time stop has run"}
     out["new_held_today"] = sum(1 for x in pend if x.get("stage") == "held" and x.get("placed") == meta.get("last_run"))
     p = [x for x in closed if x.get("cls") == "passed"]
     out["ls_flag"] = _ls_report(closed, pos, pend)

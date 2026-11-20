@@ -126,3 +126,10 @@ the user's explicit yes — put the question in the notes and skip to the next i
   gates.gate_override vetoes every fire of it; daily_report still counted every 🔴 as FAIL, so health was FAIL on 11-18/11-19
   and ROUTINE step 3 (backlog only when not FAIL) was blocked. Fix: a 🔴 setup with an approved ×0 override is shown as
   "×0 ✅ (approved …)" and no longer FAILs (same rule the 🟡 ×0.5 cuts already had). Re-run: Setup drift FAIL → OK, status OK.
+- [x] 2026-11-20 — **📙 Shadow closed-only stats are right-edge censored** (found by the routine). Evidence: shadow.json by_class
+  passed n 101 = 100 % −15 % stop-outs (median −15.0, win 0 %), by_rank_fifth all ≈ −15 — with a 60-bar time stop and an ATR×12
+  trail only stops can close in the first weeks, so the closed sample is a stop sample, not the book's result (and loop-closer R3
+  at ≥ 30 days would read it). Fix: shadow.summary adds `by_class_mtm` (closed realized + open marked to last close, same day-
+  clustered _agg, pnl at $1k notional) and `censoring` {closed_stopouts_pct, note}. Re-run: passed MTM −4.13 day mean (−0.59 vs
+  SPY, n 736, 14 d), vetoed −2.34 (+1.14 vs SPY). Monitor rules unchanged (written before data; changing them = user decision).
+
