@@ -276,8 +276,12 @@
   "side": "+1 booster",
   "novelty": "grep tax-loss/january → nothing; AR_004 SEAS was same-calendar-month own-history, Season gate was setup×month. Critic: event days only ~13/yr × 9 = ~117 MINE days, close to the ≥100 bar.",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-11-19"
+  "status": "done",
+  "created": "2026-11-19",
+  "study": "ar_007_tax_loss_january_rebound",
+  "seal": "bab024d07f9407a1",
+  "updated": "2026-11-20 22:10",
+  "verdict": "STOP"
  },
  {
   "id": "I017",
@@ -293,5 +297,35 @@
   "priority": 3,
   "status": "queued",
   "created": "2026-11-19"
+ },
+ {
+  "id": "I018",
+  "slug": "downside_beta",
+  "title": "Downside beta: stocks whose returns co-move most with the market on DOWN-market days (252-d downside beta minus up beta) earn a crash-risk premium → booster; lowest downside beta → veto",
+  "mechanism": "Loss-averse investors pay up for stocks that hold up when the market falls and shun those that crash with it; the holders of high-downside-beta stocks are compensated by the crash-averse who overpay for insurance-like names (Ang, Chen & Xing 2006). Persists because it is a priced risk/preference, not an error.",
+  "source": "Ang, Chen & Xing (2006) RFS 'Downside risk'; Lettau, Maggiori & Weber (2014) JFE",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close) — downside beta vs same-day EW liquid market on market-down days, 252-d backward window"
+  ],
+  "side": "H1 +1 (top decile β⁻−β⁺), H2 −1 (bottom decile)",
+  "novelty": "grep downside/ang-chen → nothing. Critic MUST check overlap with AR_005 BAB (plain beta, STOP): asymmetry β⁻−β⁺ is a different mechanism (preference for downside protection) only if the arm is defined on the ASYMMETRY, not the level.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-11-20"
+ },
+ {
+  "id": "I019",
+  "slug": "quarter_end_window_dressing",
+  "title": "Quarter-end window dressing: quarter-to-date loser decile on the last 5 sessions of Mar/Jun/Sep (Dec excluded) → booster",
+  "mechanism": "Fund managers dump visible losers before quarter-end reporting dates so holdings lists look good (window dressing); the non-informational selling pressure reverses once the report date passes. Liquidity providers are paid by managers buying reputation (Lakonishok et al. 1991; Ng & Wang 2004; He, Ng & Wang 2004).",
+  "source": "Lakonishok, Shleifer, Thaler & Vishny (1991) AER P&P; Ng & Wang (2004) JFE 'Institutional trading and the turn-of-the-year effect'",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close) — QTD return from prior quarter-end close"
+  ],
+  "side": "+1 booster",
+  "novelty": "Different actor (institutions, reporting dates) from AR_007 tax-loss (taxable individuals, Dec). Critic MUST decide whether it is a calendar knob-variant of AR_007 — if AR_007 rejects, a non-December loser arm is only legitimate as its own mechanism; December excluded to avoid overlap.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-20"
  }
 ]

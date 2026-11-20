@@ -1,56 +1,19 @@
 {
- "at": "2026-11-19 23:42",
- "studies": 6,
+ "at": "2026-11-20 22:10",
+ "studies": 7,
  "verdicts": {
   "NULL": 3,
-  "STOP": 3
+  "STOP": 4
  },
  "queue": {
-  "done": 6,
+  "done": 7,
   "rejected_by_critic": 8,
-  "queued": 3
+  "queued": 4
  },
  "alpha_wealth": 0.012761,
  "verify_tests": 3,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-07 22:15",
-   "study": "ar_003_industry_lead_lag",
-   "name": "AR_003_INDUSTRY_LEAD_LAG",
-   "idea_id": "I006",
-   "question": "Do small (bottom-half dollar-volume) stocks of an industry whose large firms led the cross-section of industries over the last 21 days, and which have not yet followed their leaders, out-perform the rest of the eligible universe over the Book 60-bar trade — and do the mirror laggards of the weakest industries under-perform?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_LAG_UP": "NULL",
-    "H2_LAG_DOWN": "STOP"
-   },
-   "mine": {
-    "H1_LAG_UP": {
-     "delta": 0.455,
-     "p_block": 0.0034,
-     "years_sign": "8/9",
-     "n": 158119
-    },
-    "H2_LAG_DOWN": {
-     "delta": -0.131,
-     "p_block": 0.22016,
-     "years_sign": "5/9",
-     "n": 163203
-    }
-   },
-   "verify": {
-    "H1_LAG_UP": {
-     "delta": 0.245,
-     "p_block": 0.12817,
-     "alpha_j": 0.003193,
-     "years_sign": "7/9",
-     "n": 237357
-    }
-   },
-   "wealth": 0.012761,
-   "minutes": 3.3
-  },
   {
    "at": "2026-11-12 22:25",
    "study": "ar_004_return_seasonality",
@@ -142,6 +105,28 @@
    "verify": null,
    "wealth": 0.012761,
    "minutes": 1.9
+  },
+  {
+   "at": "2026-11-20 22:10",
+   "study": "ar_007_tax_loss_january_rebound",
+   "name": "AR_007_TAX_LOSS_JANUARY_REBOUND",
+   "idea_id": "I016",
+   "question": "Do liquid stocks in the bottom decile of tax-year return (YTD loss on December days from the 15th; completed prior-year loss on the first 3 January sessions), bought next open, out-perform the date × price-band × ATR-matched rest of the eligible universe over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_TAXLOSS": "STOP"
+   },
+   "mine": {
+    "H1_TAXLOSS": {
+     "delta": -0.501,
+     "p_block": 0.78944,
+     "years_sign": "4/9",
+     "n": 24254
+    }
+   },
+   "verify": null,
+   "wealth": 0.012761,
+   "minutes": 1.4
   }
  ]
 }

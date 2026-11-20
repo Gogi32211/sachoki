@@ -194,5 +194,27 @@
   "verify": null,
   "wealth": 0.012761,
   "minutes": 1.9
+ },
+ {
+  "at": "2026-11-20 22:10",
+  "study": "ar_007_tax_loss_january_rebound",
+  "name": "AR_007_TAX_LOSS_JANUARY_REBOUND",
+  "idea_id": "I016",
+  "question": "Do liquid stocks in the bottom decile of tax-year return (YTD loss on December days from the 15th; completed prior-year loss on the first 3 January sessions), bought next open, out-perform the date × price-band × ATR-matched rest of the eligible universe over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_TAXLOSS": "STOP"
+  },
+  "mine": {
+   "H1_TAXLOSS": {
+    "delta": -0.501,
+    "p_block": 0.78944,
+    "years_sign": "4/9",
+    "n": 24254
+   }
+  },
+  "verify": null,
+  "wealth": 0.012761,
+  "minutes": 1.4
  }
 ]

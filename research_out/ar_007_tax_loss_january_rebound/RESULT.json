@@ -1,0 +1,65 @@
+{
+ "name": "AR_007_TAX_LOSS_JANUARY_REBOUND",
+ "seal": "bab024d07f9407a1",
+ "run_at": "2026-11-20 22:09",
+ "stages": {
+  "MINE_join": {
+   "H1_TAXLOSS": {
+    "events": 75365,
+    "on_frame": 75365,
+    "eligible": 26332
+   }
+  },
+  "MINE": {
+   "H1_TAXLOSS": {
+    "n": 24254,
+    "n_base": 4930259,
+    "arm_A2": -0.499,
+    "base_A2": 0.002,
+    "delta": -0.501,
+    "median_arm": -3.519,
+    "median_base": -1.819,
+    "p_block": 0.78944,
+    "p_day": 0.9945,
+    "years": {
+     "2004": -3.866,
+     "2005": -2.371,
+     "2006": -0.711,
+     "2007": -0.96,
+     "2008": 1.489,
+     "2009": 2.042,
+     "2010": 0.14,
+     "2011": 0.235,
+     "2012": -1.614
+    },
+    "years_sign": "4/9",
+    "years_pos": 4,
+    "max_year_share": 0.523,
+    "days": 122,
+    "tickers": 1581,
+    "delta_wo_top20": -1.367,
+    "delta_trim": -0.648,
+    "bands": {
+     "$8-21": [
+      12780,
+      -0.599
+     ],
+     "$21-89": [
+      9162,
+      -0.256
+     ],
+     ">=$89": [
+      2312,
+      -0.936
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_TAXLOSS": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.012761
+}
