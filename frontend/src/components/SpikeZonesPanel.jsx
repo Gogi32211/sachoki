@@ -117,7 +117,7 @@ function ZonesView({ switcher, tf = '1d' }) {
             <label>spike ≥ <select className={sel} value={params.vol_x} onChange={setP('vol_x')}>
               {[2, 3, 5].map(v => <option key={v} value={v}>×{v}</option>)}</select></label>
             <label>episodes ≥ <select className={sel} value={params.min_eps} onChange={setP('min_eps')}>
-              {[3, 4, 5].map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+              {[2, 3, 4, 5].map(v => <option key={v} value={v}>{v}</option>)}</select></label>
             <label>span ≥ <select className={sel} value={params.min_span} onChange={setP('min_span')}>
               {cfg.span.map(v => <option key={v} value={v}>{v} bars ({approx(tf, v)})</option>)}</select></label>
           </div>
