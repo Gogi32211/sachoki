@@ -1,0 +1,42 @@
+[   38s] zones 677676 UP 346180
+[   51s] UP breaks studied 12465 good 2934
+[   51s] 1m tasks 869 symbols 6138 undercut days
+                              arm     n  days  tickers  M_mean  M_med  raw60_mean  raw60_med  P_raw60_ge30  P_raw60_le_m20                     vs  delta           ci95 yrs_pos  n_matched
+                 all UP breakouts 12465  1882     1164   -0.51  -1.51        0.26       0.07           2.8             0.8                    NaN    NaN            NaN     NaN        NaN
+           (a) all good breakouts  2934  1207      832   -0.78  -1.51       -0.33      -0.77           2.9             1.1       all UP breakouts  -0.24  [-0.72, 0.27]     3/9     2934.0
+                (n) good, neither  2343  1088      772   -0.96  -1.86       -0.48      -0.75           2.9             1.1 (a) all good breakouts  -0.16  [-0.69, 0.39]     2/9     2343.0
+               (b) spring→good BO   414   346      310    0.17  -0.11        0.90       0.27           3.6             1.0 (a) all good breakouts   0.97  [-0.28, 2.35]     8/9      414.0
+             (c) good P89→good BO   245   203      200    0.38  -0.11        0.32      -1.67           3.3             0.8 (a) all good breakouts   0.97  [-0.73, 2.80]     6/9      245.0
+                 (d) CHAIN vs (a)    50    48       49    2.19   0.02        3.51       4.29           6.0             2.0 (a) all good breakouts   3.58  [-0.52, 8.43]     6/9       50.0
+                 (d) CHAIN vs (b)    50    48       49    2.19   0.02        3.51       4.29           6.0             2.0    (b) spring→breakout   1.76  [-1.39, 4.97]     5/9       50.0
+                 (d) CHAIN vs (c)    50    48       49    2.19   0.02        3.51       4.29           6.0             2.0       (c) P89→breakout   1.49  [-1.66, 4.91]     5/9       50.0
+(b∧c, wrong order/too far) vs (a)    18    17       18    3.89   2.52        7.56       4.23          11.1             0.0 (a) all good breakouts   4.26 [-3.94, 11.99]     6/8       18.0
+       chain + NOT-good BO vs all   131   125      116   -0.32  -1.00        1.50       0.85           4.6             0.8       all UP breakouts   0.21  [-1.93, 2.16]     5/9      131.0
+        chain with ANY P89 vs (a)   134   123      125    0.55  -0.00        1.85       1.27           3.0             0.7 (a) all good breakouts   1.41  [-0.89, 3.96]     5/9      134.0
+  chain with spring w/o 1m vs (a)   105    98       98    1.71   0.02        2.66       2.18           4.8             1.0 (a) all good breakouts   2.41  [-0.27, 5.33]     6/9      105.0
+        (d) CHAIN band <21 vs (a)    18    18       18   10.36   5.11       12.97      11.54          11.1             0.0 (a) all good breakouts  12.57  [4.53, 22.25]     7/8       18.0
+      (d) CHAIN band 21-89 vs (a)    27    26       26   -0.96  -0.09       -1.36      -1.29           3.7             3.7 (a) all good breakouts  -0.28  [-5.59, 4.67]     4/8       27.0
+       (d) CHAIN band >=89 vs (a)     5     5        5  -10.16 -14.24       -4.28      -2.00           0.0             0.0                    NaN    NaN            NaN     NaN        NaN
+[  185s] FIRST TEST (d)-(a) 3.58 n 50 STOP
+ sym          d     M  raw60  zone_age  ext_atr
+VRSN 2004-09-07 69.22  79.84        25     1.34
+ZION 2010-01-07 47.89  49.53        29     1.84
+RIMM 2007-05-09 46.02  41.18        46     1.99
+ IGT 2005-11-16 20.62  27.85        11     1.43
+HCBK 2008-01-31 20.54  18.93        53     0.66
+MRVL 2008-04-24 19.92  14.79        33     1.59
+ TLM 2008-04-02 14.93  14.08        11     1.37
+ PLD 2009-08-05 11.92  15.33        66     0.98
+ ABX 2007-05-03 10.27   7.57        13     0.78
+ WMT 2008-01-23  9.12  11.83         7     0.72
+ SAP 2012-07-18  7.31  10.59         8     0.96
+ WYN 2011-02-15  7.02   7.66        69     1.10
+ORCL 2006-06-23  7.01   8.16        13     1.19
+NWSA 2011-01-21  6.97  11.25        15     0.91
+PRGO 2012-02-29  5.47   0.20        15     0.82
+ VNO 2006-01-09  5.40  10.52        14     0.96
+QCOM 2006-01-06  5.18  10.06        23     0.77
+ LLL 2007-02-01  3.74   5.43         8     1.70
+ DNR 2010-03-10  3.24  -2.85        16     0.82
+SEBL 2005-09-09  2.70   1.54        24     1.53
+[  185s] done
