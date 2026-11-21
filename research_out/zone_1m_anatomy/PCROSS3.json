@@ -1,0 +1,677 @@
+{
+ "note": "descriptive, 2004-01..2012-09 labels only",
+ "AMD_2026": [
+  {
+   "d": "2026-04-01",
+   "P50": true,
+   "P89": true,
+   "k_any": 3,
+   "k_p89": 3,
+   "pos": 0.7
+  },
+  {
+   "d": "2026-04-02",
+   "P50": false,
+   "P89": true,
+   "k_any": 4,
+   "k_p89": 4,
+   "pos": 0.93
+  }
+ ],
+ "tables": {
+  "liquid500": {
+   "base": {
+    "n": 86068,
+    "days": 2221,
+    "pUP": 55.28,
+    "med_days_to_break": 9.0
+   },
+   "rows": [
+    {
+     "sig": "ANY",
+     "k": "1",
+     "n": 1192,
+     "days": 758,
+     "tickers": 555,
+     "pUP": 55.8,
+     "cell_pUP": 56.5,
+     "lift_pp": -0.72,
+     "ci95": "[-3.61, 2.23]",
+     "years_pos": "3/9",
+     "pos_tercile_mix": [
+      0.3,
+      0.29,
+      0.42
+     ],
+     "med_days_to_break": 9.0,
+     "break_le10d%": 56.2
+    },
+    {
+     "sig": "ANY",
+     "k": "2",
+     "n": 1038,
+     "days": 731,
+     "tickers": 513,
+     "pUP": 58.4,
+     "cell_pUP": 58.1,
+     "lift_pp": 0.28,
+     "ci95": "[-3.06, 3.14]",
+     "years_pos": "5/9",
+     "pos_tercile_mix": [
+      0.26,
+      0.3,
+      0.45
+     ],
+     "med_days_to_break": 9.0,
+     "break_le10d%": 55.7
+    },
+    {
+     "sig": "ANY",
+     "k": "3",
+     "n": 833,
+     "days": 634,
+     "tickers": 464,
+     "pUP": 64.3,
+     "cell_pUP": 60.5,
+     "lift_pp": 3.89,
+     "ci95": "[0.82, 7.40]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.17,
+      0.38,
+      0.44
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 53.3
+    },
+    {
+     "sig": "ANY",
+     "k": "4+",
+     "n": 2289,
+     "days": 1140,
+     "tickers": 522,
+     "pUP": 66.2,
+     "cell_pUP": 62.2,
+     "lift_pp": 4.0,
+     "ci95": "[1.48, 6.71]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.08,
+      0.48,
+      0.44
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 50.3
+    },
+    {
+     "sig": "ANY",
+     "k": "all",
+     "n": 5352,
+     "days": 1660,
+     "tickers": 747,
+     "pUP": 62.1,
+     "cell_pUP": 59.9,
+     "lift_pp": 2.21,
+     "ci95": "[0.27, 3.88]",
+     "years_pos": "8/9",
+     "pos_tercile_mix": [
+      0.18,
+      0.39,
+      0.44
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 53.1
+    },
+    {
+     "sig": "P89",
+     "k": "1",
+     "n": 875,
+     "days": 627,
+     "tickers": 464,
+     "pUP": 60.6,
+     "cell_pUP": 57.7,
+     "lift_pp": 2.87,
+     "ci95": "[0.03, 5.96]",
+     "years_pos": "6/9",
+     "pos_tercile_mix": [
+      0.33,
+      0.17,
+      0.5
+     ],
+     "med_days_to_break": 7.0,
+     "break_le10d%": 63.4
+    },
+    {
+     "sig": "P89",
+     "k": "2",
+     "n": 678,
+     "days": 521,
+     "tickers": 398,
+     "pUP": 64.9,
+     "cell_pUP": 60.7,
+     "lift_pp": 4.22,
+     "ci95": "[0.53, 7.51]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.22,
+      0.28,
+      0.5
+     ],
+     "med_days_to_break": 9.0,
+     "break_le10d%": 54.9
+    },
+    {
+     "sig": "P89",
+     "k": "3",
+     "n": 598,
+     "days": 487,
+     "tickers": 371,
+     "pUP": 66.7,
+     "cell_pUP": 61.5,
+     "lift_pp": 5.24,
+     "ci95": "[1.65, 9.12]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.12,
+      0.45,
+      0.44
+     ],
+     "med_days_to_break": 11.0,
+     "break_le10d%": 48.8
+    },
+    {
+     "sig": "P89",
+     "k": "4+",
+     "n": 1397,
+     "days": 837,
+     "tickers": 409,
+     "pUP": 66.8,
+     "cell_pUP": 62.8,
+     "lift_pp": 4.01,
+     "ci95": "[0.87, 6.94]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.05,
+      0.51,
+      0.44
+     ],
+     "med_days_to_break": 11.0,
+     "break_le10d%": 49.7
+    },
+    {
+     "sig": "P89",
+     "k": "all",
+     "n": 3548,
+     "days": 1424,
+     "tickers": 654,
+     "pUP": 64.9,
+     "cell_pUP": 60.9,
+     "lift_pp": 3.97,
+     "ci95": "[2.06, 5.67]",
+     "years_pos": "9/9",
+     "pos_tercile_mix": [
+      0.16,
+      0.37,
+      0.47
+     ],
+     "med_days_to_break": 9.0,
+     "break_le10d%": 53.9
+    },
+    {
+     "sig": "P50",
+     "k": "1",
+     "n": 1115,
+     "days": 719,
+     "tickers": 561,
+     "pUP": 56.6,
+     "cell_pUP": 58.5,
+     "lift_pp": -1.93,
+     "ci95": "[-5.06, 1.00]",
+     "years_pos": "2/9",
+     "pos_tercile_mix": [
+      0.21,
+      0.38,
+      0.41
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 52.4
+    },
+    {
+     "sig": "P50",
+     "k": "2",
+     "n": 668,
+     "days": 520,
+     "tickers": 414,
+     "pUP": 60.2,
+     "cell_pUP": 59.5,
+     "lift_pp": 0.64,
+     "ci95": "[-3.39, 4.16]",
+     "years_pos": "6/9",
+     "pos_tercile_mix": [
+      0.17,
+      0.43,
+      0.4
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 50.9
+    },
+    {
+     "sig": "P50",
+     "k": "3",
+     "n": 280,
+     "days": 251,
+     "tickers": 230,
+     "pUP": 60.4,
+     "cell_pUP": 58.8,
+     "lift_pp": 1.59,
+     "ci95": "[-4.29, 7.40]",
+     "years_pos": "5/9",
+     "pos_tercile_mix": [
+      0.16,
+      0.5,
+      0.35
+     ],
+     "med_days_to_break": 11.0,
+     "break_le10d%": 48.6
+    },
+    {
+     "sig": "P50",
+     "k": "4+",
+     "n": 119,
+     "days": 113,
+     "tickers": 90,
+     "pUP": 58.0,
+     "cell_pUP": 58.7,
+     "lift_pp": -0.7,
+     "ci95": "[-9.23, 7.55]",
+     "years_pos": "6/9",
+     "pos_tercile_mix": [
+      0.13,
+      0.5,
+      0.38
+     ],
+     "med_days_to_break": 11.0,
+     "break_le10d%": 49.6
+    },
+    {
+     "sig": "P50",
+     "k": "all",
+     "n": 2182,
+     "days": 1137,
+     "tickers": 641,
+     "pUP": 58.2,
+     "cell_pUP": 58.9,
+     "lift_pp": -0.63,
+     "ci95": "[-3.01, 1.84]",
+     "years_pos": "3/9",
+     "pos_tercile_mix": [
+      0.19,
+      0.42,
+      0.4
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 51.3
+    }
+   ]
+  },
+  "all": {
+   "base": {
+    "n": 425633,
+    "days": 2249,
+    "pUP": 54.6,
+    "med_days_to_break": 9.0
+   },
+   "rows": [
+    {
+     "sig": "ANY",
+     "k": "1",
+     "n": 5695,
+     "days": 1688,
+     "tickers": 2687,
+     "pUP": 58.3,
+     "cell_pUP": 57.3,
+     "lift_pp": 1.04,
+     "ci95": "[-0.63, 2.66]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.29,
+      0.27,
+      0.45
+     ],
+     "med_days_to_break": 9.0,
+     "break_le10d%": 56.2
+    },
+    {
+     "sig": "ANY",
+     "k": "2",
+     "n": 5089,
+     "days": 1674,
+     "tickers": 2567,
+     "pUP": 59.6,
+     "cell_pUP": 58.1,
+     "lift_pp": 1.46,
+     "ci95": "[-0.19, 2.95]",
+     "years_pos": "6/9",
+     "pos_tercile_mix": [
+      0.24,
+      0.31,
+      0.45
+     ],
+     "med_days_to_break": 9.0,
+     "break_le10d%": 54.7
+    },
+    {
+     "sig": "ANY",
+     "k": "3",
+     "n": 4314,
+     "days": 1576,
+     "tickers": 2293,
+     "pUP": 61.8,
+     "cell_pUP": 59.9,
+     "lift_pp": 1.96,
+     "ci95": "[0.35, 3.72]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.17,
+      0.38,
+      0.44
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 52.9
+    },
+    {
+     "sig": "ANY",
+     "k": "4+",
+     "n": 11716,
+     "days": 1983,
+     "tickers": 2570,
+     "pUP": 62.1,
+     "cell_pUP": 60.9,
+     "lift_pp": 1.15,
+     "ci95": "[-0.26, 2.50]",
+     "years_pos": "6/9",
+     "pos_tercile_mix": [
+      0.08,
+      0.52,
+      0.4
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 50.7
+    },
+    {
+     "sig": "ANY",
+     "k": "all",
+     "n": 26814,
+     "days": 2153,
+     "tickers": 3585,
+     "pUP": 60.8,
+     "cell_pUP": 59.4,
+     "lift_pp": 1.32,
+     "ci95": "[0.02, 2.58]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.17,
+      0.4,
+      0.43
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 53.0
+    },
+    {
+     "sig": "P89",
+     "k": "1",
+     "n": 4477,
+     "days": 1506,
+     "tickers": 2411,
+     "pUP": 60.9,
+     "cell_pUP": 58.1,
+     "lift_pp": 2.8,
+     "ci95": "[1.30, 4.28]",
+     "years_pos": "9/9",
+     "pos_tercile_mix": [
+      0.32,
+      0.16,
+      0.52
+     ],
+     "med_days_to_break": 8.0,
+     "break_le10d%": 60.5
+    },
+    {
+     "sig": "P89",
+     "k": "2",
+     "n": 3469,
+     "days": 1425,
+     "tickers": 2026,
+     "pUP": 62.7,
+     "cell_pUP": 59.8,
+     "lift_pp": 2.91,
+     "ci95": "[0.99, 4.62]",
+     "years_pos": "9/9",
+     "pos_tercile_mix": [
+      0.21,
+      0.31,
+      0.48
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 53.8
+    },
+    {
+     "sig": "P89",
+     "k": "3",
+     "n": 3004,
+     "days": 1316,
+     "tickers": 1820,
+     "pUP": 62.7,
+     "cell_pUP": 60.8,
+     "lift_pp": 1.87,
+     "ci95": "[-0.15, 3.75]",
+     "years_pos": "7/9",
+     "pos_tercile_mix": [
+      0.13,
+      0.43,
+      0.44
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 51.2
+    },
+    {
+     "sig": "P89",
+     "k": "4+",
+     "n": 7229,
+     "days": 1768,
+     "tickers": 2072,
+     "pUP": 62.0,
+     "cell_pUP": 61.0,
+     "lift_pp": 1.01,
+     "ci95": "[-0.54, 2.59]",
+     "years_pos": "5/9",
+     "pos_tercile_mix": [
+      0.06,
+      0.55,
+      0.39
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 50.8
+    },
+    {
+     "sig": "P89",
+     "k": "all",
+     "n": 18179,
+     "days": 2090,
+     "tickers": 3233,
+     "pUP": 62.0,
+     "cell_pUP": 60.0,
+     "lift_pp": 1.96,
+     "ci95": "[0.63, 3.14]",
+     "years_pos": "8/9",
+     "pos_tercile_mix": [
+      0.16,
+      0.39,
+      0.45
+     ],
+     "med_days_to_break": 9.0,
+     "break_le10d%": 53.8
+    },
+    {
+     "sig": "P50",
+     "k": "1",
+     "n": 5360,
+     "days": 1672,
+     "tickers": 2605,
+     "pUP": 59.6,
+     "cell_pUP": 59.0,
+     "lift_pp": 0.54,
+     "ci95": "[-1.06, 1.93]",
+     "years_pos": "6/9",
+     "pos_tercile_mix": [
+      0.19,
+      0.38,
+      0.43
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 53.2
+    },
+    {
+     "sig": "P50",
+     "k": "2",
+     "n": 3198,
+     "days": 1435,
+     "tickers": 1966,
+     "pUP": 59.4,
+     "cell_pUP": 59.2,
+     "lift_pp": 0.21,
+     "ci95": "[-1.66, 1.91]",
+     "years_pos": "5/9",
+     "pos_tercile_mix": [
+      0.15,
+      0.46,
+      0.39
+     ],
+     "med_days_to_break": 11.0,
+     "break_le10d%": 49.8
+    },
+    {
+     "sig": "P50",
+     "k": "3",
+     "n": 1326,
+     "days": 873,
+     "tickers": 1049,
+     "pUP": 58.9,
+     "cell_pUP": 58.9,
+     "lift_pp": 0.01,
+     "ci95": "[-2.98, 2.95]",
+     "years_pos": "4/9",
+     "pos_tercile_mix": [
+      0.11,
+      0.55,
+      0.34
+     ],
+     "med_days_to_break": 11.0,
+     "break_le10d%": 48.0
+    },
+    {
+     "sig": "P50",
+     "k": "4+",
+     "n": 598,
+     "days": 481,
+     "tickers": 437,
+     "pUP": 58.2,
+     "cell_pUP": 58.7,
+     "lift_pp": -0.46,
+     "ci95": "[-4.57, 3.63]",
+     "years_pos": "3/9",
+     "pos_tercile_mix": [
+      0.08,
+      0.62,
+      0.3
+     ],
+     "med_days_to_break": 11.0,
+     "break_le10d%": 46.8
+    },
+    {
+     "sig": "P50",
+     "k": "all",
+     "n": 10482,
+     "days": 1976,
+     "tickers": 3040,
+     "pUP": 59.3,
+     "cell_pUP": 59.0,
+     "lift_pp": 0.31,
+     "ci95": "[-1.21, 1.68]",
+     "years_pos": "6/9",
+     "pos_tercile_mix": [
+      0.16,
+      0.44,
+      0.4
+     ],
+     "med_days_to_break": 10.0,
+     "break_le10d%": 51.1
+    }
+   ]
+  }
+ },
+ "zone_level_at_tm_liquid500": [
+  {
+   "k_ANY": 0,
+   "n": 3257.0,
+   "pUP": 54.5,
+   "lift_pp": -0.15
+  },
+  {
+   "k_ANY": 1,
+   "n": 1061.0,
+   "pUP": 55.3,
+   "lift_pp": 0.86
+  },
+  {
+   "k_ANY": 2,
+   "n": 735.0,
+   "pUP": 55.2,
+   "lift_pp": 1.17
+  },
+  {
+   "k_ANY": 3,
+   "n": 547.0,
+   "pUP": 54.1,
+   "lift_pp": -0.81
+  },
+  {
+   "k_ANY": 4,
+   "n": 759.0,
+   "pUP": 59.0,
+   "lift_pp": 2.87
+  }
+ ],
+ "zone_level_at_tm_all": [
+  {
+   "k_ANY": 0,
+   "n": 15351.0,
+   "pUP": 54.9,
+   "lift_pp": 0.02
+  },
+  {
+   "k_ANY": 1,
+   "n": 5193.0,
+   "pUP": 54.8,
+   "lift_pp": 0.83
+  },
+  {
+   "k_ANY": 2,
+   "n": 3700.0,
+   "pUP": 54.2,
+   "lift_pp": 0.22
+  },
+  {
+   "k_ANY": 3,
+   "n": 2706.0,
+   "pUP": 55.4,
+   "lift_pp": 0.63
+  },
+  {
+   "k_ANY": 4,
+   "n": 3811.0,
+   "pUP": 55.9,
+   "lift_pp": -0.13
+  }
+ ]
+}
