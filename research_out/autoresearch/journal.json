@@ -216,5 +216,42 @@
   "verify": null,
   "wealth": 0.012761,
   "minutes": 1.4
+ },
+ {
+  "at": "2026-11-21 22:14",
+  "study": "ar_008_downside_beta",
+  "name": "AR_008_DOWNSIDE_BETA",
+  "idea_id": "I018",
+  "question": "Do stocks in the day's top decile of 252-day downside-minus-upside beta (vs the equal-weight liquid market) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with total volatility matched by the ATR-quintile cell?",
+  "verdict": "NULL",
+  "tests": {
+   "H1_DNBETA_TOP": "STOP",
+   "H2_DNBETA_BOTTOM": "NULL"
+  },
+  "mine": {
+   "H1_DNBETA_TOP": {
+    "delta": -0.049,
+    "p_block": 0.58328,
+    "years_sign": "4/9",
+    "n": 452591
+   },
+   "H2_DNBETA_BOTTOM": {
+    "delta": -0.32,
+    "p_block": 0.09318,
+    "years_sign": "6/9",
+    "n": 454237
+   }
+  },
+  "verify": {
+   "H2_DNBETA_BOTTOM": {
+    "delta": -0.027,
+    "p_block": 0.45631,
+    "alpha_j": 0.002552,
+    "years_sign": "6/9",
+    "n": 559936
+   }
+  },
+  "wealth": 0.010202,
+  "minutes": 5.0
  }
 ]

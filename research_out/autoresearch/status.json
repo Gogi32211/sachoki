@@ -1,48 +1,19 @@
 {
- "at": "2026-11-20 22:10",
- "studies": 7,
+ "at": "2026-11-21 22:14",
+ "studies": 8,
  "verdicts": {
-  "NULL": 3,
+  "NULL": 4,
   "STOP": 4
  },
  "queue": {
-  "done": 7,
+  "done": 8,
   "rejected_by_critic": 8,
-  "queued": 4
+  "queued": 3
  },
- "alpha_wealth": 0.012761,
- "verify_tests": 3,
+ "alpha_wealth": 0.010202,
+ "verify_tests": 4,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-12 22:25",
-   "study": "ar_004_return_seasonality",
-   "name": "AR_004_RETURN_SEASONALITY",
-   "idea_id": "I009",
-   "question": "Do liquid stocks whose returns in the same calendar month were highest over the previous 1-5 years (top SEAS decile), bought in the first 5 trading days of that month, out-perform the rest of the eligible universe over the Book 60-bar trade — and do the bottom-decile stocks under-perform?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_SEAS_HI": "STOP",
-    "H2_SEAS_LO": "STOP"
-   },
-   "mine": {
-    "H1_SEAS_HI": {
-     "delta": -0.269,
-     "p_block": 0.89782,
-     "years_sign": "4/8",
-     "n": 86496
-    },
-    "H2_SEAS_LO": {
-     "delta": 0.282,
-     "p_block": 0.95141,
-     "years_sign": "2/8",
-     "n": 86856
-    }
-   },
-   "verify": null,
-   "wealth": 0.012761,
-   "minutes": 2.1
-  },
   {
    "at": "2026-11-12 23:25",
    "note": "second firing 2026-11-12 23:25: tonight's study AR_004 already ran (22:25) — one study per night, nothing started; queue has 3 queued (I010-I012)",
@@ -127,6 +98,43 @@
    "verify": null,
    "wealth": 0.012761,
    "minutes": 1.4
+  },
+  {
+   "at": "2026-11-21 22:14",
+   "study": "ar_008_downside_beta",
+   "name": "AR_008_DOWNSIDE_BETA",
+   "idea_id": "I018",
+   "question": "Do stocks in the day's top decile of 252-day downside-minus-upside beta (vs the equal-weight liquid market) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with total volatility matched by the ATR-quintile cell?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_DNBETA_TOP": "STOP",
+    "H2_DNBETA_BOTTOM": "NULL"
+   },
+   "mine": {
+    "H1_DNBETA_TOP": {
+     "delta": -0.049,
+     "p_block": 0.58328,
+     "years_sign": "4/9",
+     "n": 452591
+    },
+    "H2_DNBETA_BOTTOM": {
+     "delta": -0.32,
+     "p_block": 0.09318,
+     "years_sign": "6/9",
+     "n": 454237
+    }
+   },
+   "verify": {
+    "H2_DNBETA_BOTTOM": {
+     "delta": -0.027,
+     "p_block": 0.45631,
+     "alpha_j": 0.002552,
+     "years_sign": "6/9",
+     "n": 559936
+    }
+   },
+   "wealth": 0.010202,
+   "minutes": 5.0
   }
  ]
 }

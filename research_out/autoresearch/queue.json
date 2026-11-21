@@ -310,8 +310,12 @@
   "side": "H1 +1 (top decile β⁻−β⁺), H2 −1 (bottom decile)",
   "novelty": "grep downside/ang-chen → nothing. Critic MUST check overlap with AR_005 BAB (plain beta, STOP): asymmetry β⁻−β⁺ is a different mechanism (preference for downside protection) only if the arm is defined on the ASYMMETRY, not the level.",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-11-20"
+  "status": "done",
+  "created": "2026-11-20",
+  "study": "ar_008_downside_beta",
+  "seal": "b3e81c0dbe82aaf1",
+  "updated": "2026-11-21 22:14",
+  "verdict": "NULL"
  },
  {
   "id": "I019",
