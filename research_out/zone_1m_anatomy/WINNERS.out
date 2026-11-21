@@ -1,0 +1,77 @@
+[   56s] 1m tasks 1064 symbols 18053 undercut days
+[  315s] events 4705 zones · tickers 859 · days 1347
+[  315s] winner cut M ≥ 16.7 pp · loser cut ≤ -13.0 pp · mean 0.92 median -0.43
+[  322s] lake match 1.000
+[  340s] atoms loaded 2259
+[  345s] FIRST TEST win {'auc_base': 0.65, 'auc_all': 0.627, 'delta': -0.022, 'folds': {'2004-2006': {'base': 0.7, 'all': 0.692}, '2007-2009': {'base': 0.626, 'all': 0.555}, '2010-2012': {'base': 0.637, 'all': 0.636}}, 'M_by_pred_decile': {0: 0.26, 1: -0.32, 2: 0.8, 3: 0.46, 4: 1.31, 5: 1.23, 6: 1.82, 7: 1.83, 8: 1.22, 9: 0.55}, 'Mmed_by_pred_decile': {0: 0.07, 1: -0.1, 2: -0.09, 3: -0.43, 4: 0.02, 5: -0.39, 6: 0.02, 7: -0.94, 8: -2.87, 9: -3.22}}
+[  350s] FIRST TEST lose {'auc_base': 0.526, 'auc_all': 0.534, 'delta': 0.008, 'folds': {'2004-2006': {'base': 0.568, 'all': 0.607}, '2007-2009': {'base': 0.553, 'all': 0.558}, '2010-2012': {'base': 0.559, 'all': 0.556}}, 'M_by_pred_decile': {0: 0.86, 1: 0.46, 2: 1.31, 3: 0.98, 4: 0.03, 5: 1.05, 6: 0.93, 7: 1.91, 8: 1.53, 9: 0.11}, 'Mmed_by_pred_decile': {0: 0.78, 1: 0.55, 2: 0.94, 3: -0.17, 4: -0.49, 5: -0.11, 6: -0.53, 7: -0.17, 8: -1.62, 9: -5.27}}
+[  350s] features in pool 735
+[  350s] placebo done
+[  350s] PLACEBO {'perms': 500, 'max_abs_z_p95': 4.11, 'max_abs_z_p99': 4.42, 'max_abs_z_real': 3.14, 'n_beating_p99': 0, 'n_beating_p95': 0}
+                winners   losers      all
+price            29.410   36.980   37.854
+atrp              0.036    0.031    0.027
+beta60            1.238    1.193    1.039
+zone_w_atr      336.612  331.214  332.936
+zone_w_pct       12.324   10.599    9.106
+zone_age          6.000    7.000    7.000
+pos_zone          0.131    0.146    0.146
+und_depth_atr    30.265   27.726   28.417
+rec_lag           0.000    0.000    0.000
+und_rv            1.186    1.181    1.159
+rec_rv            1.150    1.155    1.129
+rec_body          0.028    0.000    0.013
+rec_close_pos     0.719    0.702    0.718
+und_close_pos     0.686    0.667    0.687
+ret20            -0.039   -0.034   -0.029
+ret60            -0.020    0.010   -0.004
+fh               -1.195   -1.054   -0.909
+vwap_pos          0.594    0.550    0.480
+spy_ret20        -0.008    0.001   -0.001
+spy_dist89        0.001    0.007    0.007
+prior_reclaims    0.000    0.000    0.000
+              feature family    when    n  z_win  z_lose  P_win  P_lose  M_cellres  M_med     type  beats_placebo99
+               sig_z5     TZ      @t   35   2.55   -0.67  0.257   0.057       5.14   0.05 SELECTOR            False
+  EDGE:RTB-Base🧊CONSO   EDGE @t-9..t  289   2.50   -0.60  0.128   0.087       1.72   1.20 SELECTOR            False
+             C:band=0  DENSE      @t  846   2.50   -1.42  0.160   0.112       1.47  -0.10 SELECTOR            False
+               sig_t1     TZ @t-9..t 1733   2.33    0.76  0.117   0.107       0.37  -0.12                     False
+            PHYS:RF·D   PHYS @t-9..t 3557   2.31   -0.81  0.104   0.097       0.19  -0.38 SELECTOR            False
+EDGE:🎬StopVol-Confirm   EDGE      @t   33   2.22    1.17  0.212   0.152       0.88  -0.09                     False
+            und_rv_q3   GEOM      @t  941   2.15    0.02  0.124   0.100       0.63  -0.11                     False
+               sig_f1      F @t-9..t 2522   2.07    0.22  0.111   0.103       0.36  -0.22                     False
+               sig_b1      B @t-9..t  892   2.03   -0.54  0.118   0.094       0.42  -0.11 SELECTOR            False
+              PHYS:E1   PHYS @t-9..t 2513   2.02    1.60  0.106   0.106       0.18  -0.34                     False
+ penetration_suffix:P    SFX      @t  791   2.00   -0.58  0.118   0.092       1.07  -0.09                     False
+            PHYS:AD★★   PHYS      @t  120   1.99   -1.54  0.158   0.050       1.22  -0.93                     False
+   bar_gap_range:G2-V     GR      @t   80   1.98    0.40  0.162   0.112       2.39   0.00                     False
+ EDGE:RTB-Base 🟡watch   EDGE @t-9..t  321   1.94   -0.48  0.121   0.090       1.26   0.27                     False
+             P:ret5=0  DENSE      @t 1999   1.92    1.00  0.140   0.123       0.18  -0.71                     False
+         bar_line5:PS     L5 @t-9..t 3070   1.89   -0.60  0.105   0.098       0.23  -0.38                     False
+             P:volr=1  DENSE      @t  467   1.87    0.93  0.116   0.111       0.27  -0.54                     False
+            PHYS:RA·D   PHYS      @t 1979   1.80   -0.53  0.114   0.102       0.26  -0.38                     False
+      bar_line5:VR-PB     L5 @t-9..t   69   1.80   -0.71  0.174   0.072       2.42  -0.26                     False
+               sig_z4     TZ @t-9..t 1939   1.79    3.79  0.107   0.121       0.17  -0.11                     False
+   EDGE:🎯Confluence≥4   EDGE @t-9..t  156   1.75   -2.11  0.128   0.045       1.99   0.10                     False
+                 bq=3    CTX      @t  935   1.73    0.58  0.135   0.118       0.39  -0.68                     False
+             PHYS:gG1   PHYS      @t  704   1.73    0.63  0.116   0.105       0.44  -0.11                     False
+              sig_t10     TZ      @t   34   1.72   -0.54  0.176   0.059       0.80   0.80                     False
+            sig_fri64    FRI @t-9..t  694   1.68    0.45  0.117   0.104       0.53  -0.09                     False
+               sig_t5     TZ @t-9..t 1791   1.66   -1.32  0.107   0.090       0.41  -0.38                     False
+        combo_sig:RTV  COMBO @t-9..t 1662   1.64    0.88  0.105   0.102       0.32  -0.03                     False
+      bar_body_wick:M     BW      @t  232   1.63    1.18  0.138   0.129       0.43   0.02                     False
+              sig_g11      G @t-9..t  717   1.62   -0.09  0.117   0.099       0.41  -0.09                     False
+            rec_rv_q3   GEOM      @t  941   1.60    0.66  0.118   0.106       0.45  -0.48                     False
+         feature family    when    n  z_win  z_lose  P_win  P_lose  M_cellres  M_med type  beats_placebo99
+     sig_tz_flip     TZ @t-9..t  633  -2.20   -1.18  0.077   0.087      -1.17  -1.93                 False
+          sig_g2      G @t-9..t  340  -2.21    0.84  0.065   0.118      -1.55  -1.89                 False
+         sig_z1g     TZ @t-9..t 1658  -2.22   -2.58  0.088   0.083      -0.26  -0.75                 False
+bar_body_wick:SJ     BW @t-9..t 1238  -2.23    1.14  0.078   0.104      -0.64  -0.63                 False
+         PHYS:C2   PHYS @t-9..t 3569  -2.29   -0.16  0.096   0.101      -0.04  -0.40                 False
+       PHYS:RN·D   PHYS      @t 2171  -2.35    1.72  0.088   0.106      -0.34  -0.59                 False
+         P:e50=1  DENSE      @t 1969  -2.44   -0.69  0.089   0.096      -0.33  -0.54                 False
+  close_suffix:I    SFX @t-9..t 4518  -2.44    0.75  0.098   0.101      -0.10  -0.47                 False
+   EDGE:Parabola   EDGE @t-9..t 1227  -2.53    1.57  0.068   0.104      -0.88  -0.71                 False
+  sig_para_start   PARA @t-9..t 1242  -2.54    1.48  0.069   0.104      -0.83  -0.69                 False
+         sig_b11      B @t-9..t  247  -2.75    2.09  0.049   0.134      -2.26  -2.13 ANTI            False
+        P:dd60=2  DENSE      @t 1423  -3.14    1.26  0.066   0.104      -0.62  -0.09                 False
+[  350s] done
