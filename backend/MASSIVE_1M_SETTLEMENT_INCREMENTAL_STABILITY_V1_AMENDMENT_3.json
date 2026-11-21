@@ -1,0 +1,43 @@
+{
+ "CHANGE": {
+  "M60_verdict_scope": "computed on 2026-08-24 only; the verdict states n_sessions = 1 of 3 registered and the two NOT_TESTABLE sessions by name",
+  "later_rungs_for_2026-08-20_and_2026-08-21": "calendar unchanged; a later rung whose base vintage is a missed one is NOT_TESTABLE; never substitute a late capture",
+  "rung_M60_for_2026-08-20": "NOT_TESTABLE \u2014 R(V61 -> V91) cannot be formed (V91 missed)",
+  "rung_M60_for_2026-08-21": "NOT_TESTABLE \u2014 R(V60 -> V90) cannot be formed (V90 missed)",
+  "rung_M60_for_2026-08-24": "unchanged: R(V60 -> V90), V90 due 2026-11-22 (UTC)"
+ },
+ "FACT": {
+  "lag_on_discovery_days": {
+   "2026-08-20": 93,
+   "2026-08-21": 92
+  },
+  "what": "V91 for 2026-08-20 and V90 for 2026-08-21 were both due 2026-11-19 and were NOT captured (the assistant did not raise the dated reminder on the day; found 2026-11-21 by listing ~/MASSIVE_DATA/settlement_vintages, which holds only the V60/V61 rung)"
+ },
+ "FORBIDDEN": [
+  "capturing 2026-08-20 or 2026-08-21 now and labelling it V90/V91",
+  "reading a NOT_TESTABLE rung as PASS or FAIL",
+  "computing any revision statistic before the 2026-08-24 V90 capture exists"
+ ],
+ "FORWARD_EVIDENCE": "CLOSED",
+ "FORWARD_Y": "UNEXPOSED",
+ "UNCHANGED": [
+  "the exact-zero pass rule per session",
+  "the 30-day verification horizon",
+  "EXHAUSTION rule",
+  "FORWARD_EVIDENTIARY_START definition",
+  "every paid call needs separate explicit authorization on the day"
+ ],
+ "Y_EXPOSED": 0,
+ "amends": {
+  "parent": "MASSIVE_1M_SETTLEMENT_INCREMENTAL_STABILITY_V1_AMENDMENT_2",
+  "parent_digest": "1c92f0188345e266",
+  "parent_not_rewritten": true
+ },
+ "artifact": "MASSIVE_1M_SETTLEMENT_INCREMENTAL_STABILITY_V1_AMENDMENT_3",
+ "capture_tool": "backend/massive_vintage_capture.py \u2014 computes the lag from the UTC date and refuses a label that does not match it",
+ "class": "OPERATIONAL LATENESS RECORD \u2014 recorded BEFORE any further capture",
+ "decided_by": "user, 2026-11-21 ('1 = ki da 2 = (a)'): the two missed vintages are NOT_TESTABLE (missed, not failed); no late capture is made for them; 2026-08-24 V90 is captured on time on 2026-11-22 (UTC) under a separate authorization",
+ "digest_of_body_without_this_field": "d8431be2af6d62af",
+ "recorded": "2026-11-21",
+ "status": "FROZEN"
+}
