@@ -1,0 +1,547 @@
+{
+ "spec": "seal 7955a5e2dc1d3e67",
+ "AMD_parity": [
+  {
+   "d": "2026-04-01",
+   "k": 3,
+   "pos_decile": 6,
+   "lab": 1
+  },
+  {
+   "d": "2026-04-02",
+   "k": 4,
+   "pos_decile": 9,
+   "lab": 1
+  }
+ ],
+ "tests": {
+  "H1": {
+   "n_events": 2281,
+   "dropped_no_cell": 0,
+   "MINE": {
+    "mean": 2.592,
+    "median": 20.325,
+    "n": 1023,
+    "days": 697,
+    "tickers": 502,
+    "block_bound": -2.657,
+    "day_bound": -0.445,
+    "years_pos": "6/9",
+    "years": {
+     "2004": -3.99,
+     "2005": 6.133,
+     "2006": -5.643,
+     "2007": 4.389,
+     "2008": -4.954,
+     "2009": 6.995,
+     "2010": 8.955,
+     "2011": 7.801,
+     "2012": 6.585
+    },
+    "raw_mean": 65.298,
+    "raw_book60": 1.445
+   },
+   "VERIFY": {
+    "mean": 0.919,
+    "median": 18.056,
+    "n": 838,
+    "days": 616,
+    "tickers": 478,
+    "block_bound": -3.6,
+    "day_bound": -2.352,
+    "years_pos": "6/9",
+    "years": {
+     "2013": -8.974,
+     "2014": 7.44,
+     "2015": -5.086,
+     "2016": -6.474,
+     "2017": 6.259,
+     "2018": 9.381,
+     "2019": 2.66,
+     "2020": 0.478,
+     "2021": 4.109
+    },
+    "raw_mean": 65.871,
+    "raw_book60": 1.835
+   },
+   "HOLDOUT": {
+    "mean": 2.135,
+    "median": 23.944,
+    "n": 390,
+    "days": 295,
+    "tickers": 283,
+    "block_bound": -3.118,
+    "day_bound": -3.022,
+    "years_pos": "4/5",
+    "years": {
+     "2022": 1.298,
+     "2023": 4.548,
+     "2024": 4.759,
+     "2025": -2.044,
+     "2026": 2.819
+    },
+    "raw_mean": 61.026,
+    "raw_book60": 3.217
+   },
+   "first_test": {
+    "VERIFY_H1_lift_pp": 0.919,
+    "STOP": true
+   },
+   "verdict": "NULL (first-test STOP)"
+  },
+  "H2": {
+   "n_events": 2474,
+   "dropped_no_cell": 4,
+   "MINE": {
+    "mean": -0.298,
+    "median": -1.145,
+    "n": 1127,
+    "days": 736,
+    "tickers": 524,
+    "block_bound": -1.192,
+    "day_bound": -1.06,
+    "years_pos": "3/9",
+    "years": {
+     "2004": 0.681,
+     "2005": -1.449,
+     "2006": -1.294,
+     "2007": -0.257,
+     "2008": -0.648,
+     "2009": -1.335,
+     "2010": 1.124,
+     "2011": -0.445,
+     "2012": 2.605
+    },
+    "raw_mean": -0.309,
+    "raw_book60": 1.107
+   },
+   "VERIFY": {
+    "mean": -0.226,
+    "median": -0.413,
+    "n": 899,
+    "days": 645,
+    "tickers": 494,
+    "block_bound": -1.297,
+    "day_bound": -1.131,
+    "years_pos": "5/9",
+    "years": {
+     "2013": 0.67,
+     "2014": 0.517,
+     "2015": -1.123,
+     "2016": -1.819,
+     "2017": 0.309,
+     "2018": -0.434,
+     "2019": 1.988,
+     "2020": -2.014,
+     "2021": 1.544
+    },
+    "raw_mean": 0.653,
+    "raw_book60": 1.656
+   },
+   "HOLDOUT": {
+    "mean": 1.896,
+    "median": -1.087,
+    "n": 412,
+    "days": 307,
+    "tickers": 294,
+    "block_bound": 0.217,
+    "day_bound": 0.167,
+    "years_pos": "5/5",
+    "years": {
+     "2022": 4.397,
+     "2023": 3.375,
+     "2024": 0.917,
+     "2025": 0.037,
+     "2026": 0.561
+    },
+    "raw_mean": 2.296,
+    "raw_book60": 2.595
+   },
+   "first_test": {
+    "VERIFY_H1_lift_pp": 0.919,
+    "STOP": true
+   },
+   "verdict": "NULL (first-test STOP)"
+  }
+ },
+ "descriptive": {
+  "P89_k1": {
+   "H1": {
+    "MINE": {
+     "mean": 0.51,
+     "median": 13.02,
+     "n": 880,
+     "days": 627,
+     "block_bound": -3.514,
+     "years_pos": "5/9"
+    },
+    "VERIFY": {
+     "mean": -1.461,
+     "median": 8.812,
+     "n": 798,
+     "days": 574,
+     "block_bound": -4.066,
+     "years_pos": "3/9"
+    },
+    "HOLDOUT": {
+     "mean": -0.184,
+     "median": 13.07,
+     "n": 392,
+     "days": 301,
+     "block_bound": -4.214,
+     "years_pos": "2/5"
+    }
+   },
+   "H2": {
+    "MINE": {
+     "mean": 0.818,
+     "median": -0.884,
+     "n": 973,
+     "days": 667,
+     "block_bound": 0.001,
+     "years_pos": "8/9"
+    },
+    "VERIFY": {
+     "mean": -0.768,
+     "median": -0.758,
+     "n": 864,
+     "days": 605,
+     "block_bound": -1.74,
+     "years_pos": "3/9"
+    },
+    "HOLDOUT": {
+     "mean": 0.563,
+     "median": -1.233,
+     "n": 416,
+     "days": 313,
+     "block_bound": -0.761,
+     "years_pos": "3/5"
+    }
+   }
+  },
+  "P50_first": {
+   "H1": {
+    "MINE": {
+     "mean": -1.045,
+     "median": 16.246,
+     "n": 1593,
+     "days": 919,
+     "block_bound": -5.527,
+     "years_pos": "3/9"
+    },
+    "VERIFY": {
+     "mean": 1.205,
+     "median": 14.394,
+     "n": 1499,
+     "days": 926,
+     "block_bound": -1.722,
+     "years_pos": "6/9"
+    },
+    "HOLDOUT": {
+     "mean": 2.025,
+     "median": 16.082,
+     "n": 673,
+     "days": 434,
+     "block_bound": -1.906,
+     "years_pos": "4/5"
+    }
+   },
+   "H2": {
+    "MINE": {
+     "mean": -0.214,
+     "median": -1.561,
+     "n": 1736,
+     "days": 969,
+     "block_bound": -0.82,
+     "years_pos": "3/9"
+    },
+    "VERIFY": {
+     "mean": -0.343,
+     "median": -0.748,
+     "n": 1581,
+     "days": 960,
+     "block_bound": -1.191,
+     "years_pos": "3/9"
+    },
+    "HOLDOUT": {
+     "mean": 0.36,
+     "median": -2.558,
+     "n": 696,
+     "days": 443,
+     "block_bound": -0.837,
+     "years_pos": "4/5"
+    }
+   }
+  },
+  "P89_k3plus_all_days": {
+   "H1": {
+    "MINE": {
+     "mean": 3.841,
+     "median": 21.29,
+     "n": 1937,
+     "days": 1018,
+     "block_bound": -2.406,
+     "years_pos": "7/9"
+    },
+    "VERIFY": {
+     "mean": 0.843,
+     "median": 18.792,
+     "n": 1468,
+     "days": 887,
+     "block_bound": -3.656,
+     "years_pos": "5/9"
+    },
+    "HOLDOUT": {
+     "mean": 0.945,
+     "median": 23.944,
+     "n": 640,
+     "days": 432,
+     "block_bound": -5.122,
+     "years_pos": "3/5"
+    }
+   },
+   "H2": {
+    "MINE": {
+     "mean": -0.236,
+     "median": -1.027,
+     "n": 2244,
+     "days": 1089,
+     "block_bound": -1.113,
+     "years_pos": "3/9"
+    },
+    "VERIFY": {
+     "mean": 0.281,
+     "median": -0.03,
+     "n": 1603,
+     "days": 925,
+     "block_bound": -0.581,
+     "years_pos": "4/9"
+    },
+    "HOLDOUT": {
+     "mean": 1.462,
+     "median": -0.973,
+     "n": 685,
+     "days": 447,
+     "block_bound": 0.144,
+     "years_pos": "4/5"
+    }
+   }
+  },
+  "full_universe": {
+   "H1": {
+    "MINE": {
+     "mean": 0.925,
+     "median": 20.408,
+     "n": 5132,
+     "days": 1603,
+     "block_bound": -2.916,
+     "years_pos": "6/9"
+    },
+    "VERIFY": {
+     "mean": -0.923,
+     "median": 18.688,
+     "n": 5851,
+     "days": 1744,
+     "block_bound": -3.619,
+     "years_pos": "4/9"
+    },
+    "HOLDOUT": {
+     "mean": 0.81,
+     "median": 20.859,
+     "n": 3086,
+     "days": 921,
+     "block_bound": -3.152,
+     "years_pos": "5/5"
+    }
+   },
+   "H2": {
+    "MINE": {
+     "mean": 0.093,
+     "median": -1.279,
+     "n": 5656,
+     "days": 1651,
+     "block_bound": -0.425,
+     "years_pos": "5/9"
+    },
+    "VERIFY": {
+     "mean": -0.307,
+     "median": -2.056,
+     "n": 6429,
+     "days": 1789,
+     "block_bound": -0.762,
+     "years_pos": "2/9"
+    },
+    "HOLDOUT": {
+     "mean": 0.313,
+     "median": -2.507,
+     "n": 3282,
+     "days": 942,
+     "block_bound": -0.435,
+     "years_pos": "3/5"
+    }
+   }
+  },
+  "band_<21": {
+   "H1": {
+    "MINE": {
+     "mean": 4.748,
+     "median": 21.312,
+     "n": 176,
+     "days": 161,
+     "block_bound": -5.429,
+     "years_pos": "6/9"
+    },
+    "VERIFY": {
+     "mean": -2.06,
+     "median": 15.306,
+     "n": 70,
+     "days": 69,
+     "block_bound": -11.056,
+     "years_pos": "3/9"
+    },
+    "HOLDOUT": {
+     "mean": null,
+     "median": null,
+     "n": 17,
+     "days": null,
+     "block_bound": null,
+     "years_pos": null
+    }
+   },
+   "H2": {
+    "MINE": {
+     "mean": 1.942,
+     "median": 0.879,
+     "n": 199,
+     "days": 182,
+     "block_bound": 0.236,
+     "years_pos": "8/9"
+    },
+    "VERIFY": {
+     "mean": 0.152,
+     "median": -0.52,
+     "n": 76,
+     "days": 72,
+     "block_bound": -2.055,
+     "years_pos": "5/9"
+    },
+    "HOLDOUT": {
+     "mean": null,
+     "median": null,
+     "n": 18,
+     "days": null,
+     "block_bound": null,
+     "years_pos": null
+    }
+   }
+  },
+  "band_21-89": {
+   "H1": {
+    "MINE": {
+     "mean": 2.429,
+     "median": 20.455,
+     "n": 773,
+     "days": 563,
+     "block_bound": -2.504,
+     "years_pos": "7/9"
+    },
+    "VERIFY": {
+     "mean": -1.576,
+     "median": 16.561,
+     "n": 488,
+     "days": 401,
+     "block_bound": -7.154,
+     "years_pos": "4/9"
+    },
+    "HOLDOUT": {
+     "mean": 2.204,
+     "median": 25.105,
+     "n": 138,
+     "days": 119,
+     "block_bound": -5.161,
+     "years_pos": "3/5"
+    }
+   },
+   "H2": {
+    "MINE": {
+     "mean": -0.587,
+     "median": -0.995,
+     "n": 850,
+     "days": 595,
+     "block_bound": -1.644,
+     "years_pos": "3/9"
+    },
+    "VERIFY": {
+     "mean": -0.271,
+     "median": -0.515,
+     "n": 516,
+     "days": 417,
+     "block_bound": -1.5,
+     "years_pos": "3/9"
+    },
+    "HOLDOUT": {
+     "mean": 3.284,
+     "median": -0.425,
+     "n": 148,
+     "days": 127,
+     "block_bound": 1.759,
+     "years_pos": "5/5"
+    }
+   }
+  },
+  "band_>=89": {
+   "H1": {
+    "MINE": {
+     "mean": -0.833,
+     "median": 18.455,
+     "n": 74,
+     "days": 73,
+     "block_bound": -6.868,
+     "years_pos": "4/9"
+    },
+    "VERIFY": {
+     "mean": 6.012,
+     "median": 23.46,
+     "n": 280,
+     "days": 246,
+     "block_bound": 0.121,
+     "years_pos": "8/9"
+    },
+    "HOLDOUT": {
+     "mean": 1.922,
+     "median": 23.944,
+     "n": 235,
+     "days": 193,
+     "block_bound": -3.965,
+     "years_pos": "4/5"
+    }
+   },
+   "H2": {
+    "MINE": {
+     "mean": -2.857,
+     "median": -4.66,
+     "n": 78,
+     "days": 77,
+     "block_bound": -6.208,
+     "years_pos": "4/9"
+    },
+    "VERIFY": {
+     "mean": -0.245,
+     "median": -0.364,
+     "n": 307,
+     "days": 268,
+     "block_bound": -2.028,
+     "years_pos": "3/9"
+    },
+    "HOLDOUT": {
+     "mean": 1.097,
+     "median": -1.21,
+     "n": 246,
+     "days": 200,
+     "block_bound": -0.887,
+     "years_pos": "4/5"
+    }
+   }
+  }
+ }
+}

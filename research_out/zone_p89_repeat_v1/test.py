@@ -34,7 +34,7 @@ def main():
         g = np.flatnonzero(EL & (yrs == y)); qs = np.quantile(dv[g], [.2, .4, .6, .8]); dvq[g] = np.searchsorted(qs, dv[g], side="right")
     aq = np.full(n, -1); aq[EL] = np.asarray(bk.aq(idx[EL]))
     Z = pd.read_parquet(f"{RO}/zone_1m_anatomy/data/zones.parquet", columns=["zid", "t0", "tm", "lo", "hi", "lab", "bk"])
-    end = np.where(Z.bk > 0, Z.bk, Z.tm + 60).to_numpy(); ln = np.maximum(end - Z.tm.to_numpy(), 0)
+    end = np.where(Z.bk > 0, Z.bk, Z.tm + 60); ln = np.maximum(end - Z.tm.to_numpy(), 0)
     rep = np.repeat(np.arange(len(Z)), ln); j = np.repeat(Z.tm.to_numpy(), ln) + (np.arange(ln.sum()) - np.repeat(np.cumsum(ln) - ln, ln))
     zz = pd.DataFrame({"z": rep, "j": j}); zz = zz[zz.j < n]
     j = zz.j.to_numpy(); zr = Z.iloc[zz.z.to_numpy()]
