@@ -1,0 +1,18 @@
+[   42s] 1m 0 / 7302
+[  170s] 1m 1000 / 7302
+[  327s] 1m 2000 / 7302
+[  497s] 1m 3000 / 7302
+[  668s] 1m 4000 / 7302
+[  826s] 1m 5000 / 7302
+[  983s] 1m 6000 / 7302
+[ 1143s] 1m 7000 / 7302
+[ 1199s] orig (year × band) {'MINE': {'delta': -0.193, 'n': 3850, 'T0': -0.211, 'T2': -0.403}, 'VERIFY': {'delta': -1.15, 'n': 3822, 'T0': 0.307, 'T2': -0.842}, 'HOLDOUT': {'delta': -1.022, 'n': 1996, 'T0': 0.655, 'T2': -0.37}, 'MV': {'delta': -0.67, 'n': 7672, 'T0': 0.047, 'T2': -0.622, 'block_bound': -0.015, 'day_bound': -0.183, 'years_neg': '12/18'}}
+[ 1201s] dry within year × $vol quintile {'MINE': {'delta': -0.127, 'n': 3856, 'T0': -0.226, 'T2': -0.355}, 'VERIFY': {'delta': -0.544, 'n': 3828, 'T0': 0.139, 'T2': -0.407}, 'HOLDOUT': {'delta': 0.277, 'n': 2002, 'T0': 0.249, 'T2': 0.519}, 'MV': {'delta': -0.335, 'n': 7684, 'T0': -0.045, 'T2': -0.381, 'block_bound': 0.282, 'day_bound': 0.147, 'years_neg': '11/18'}}
+[ 1201s] dry, only top-2 $vol quintiles {'MINE': {'delta': nan, 'n': 0, 'T0': -0.481, 'T2': -0.917}, 'VERIFY': {'delta': nan, 'n': 0, 'T0': -0.296, 'T2': -0.124}, 'HOLDOUT': {'delta': nan, 'n': 0, 'T0': 1.474, 'T2': 1.532}, 'MV': {'delta': nan, 'n': 0, 'T0': -0.388, 'T2': -0.522, 'block_bound': nan, 'day_bound': nan, 'years_neg': '0/0'}}
+[ 1201s] dry, only bottom-2 $vol quintiles {'MINE': {'delta': nan, 'n': 0, 'T0': 0.014, 'T2': 0.12}, 'VERIFY': {'delta': nan, 'n': 0, 'T0': 0.051, 'T2': -1.13}, 'HOLDOUT': {'delta': nan, 'n': 0, 'T0': -1.025, 'T2': -0.834}, 'MV': {'delta': nan, 'n': 0, 'T0': 0.032, 'T2': -0.503, 'block_bound': nan, 'day_bound': nan, 'years_neg': '0/0'}}
+[ 1202s] dry among TRADED minutes, year × $vol q {'MINE': {'delta': -0.118, 'n': 3856, 'T0': -0.066, 'T2': -0.183}, 'VERIFY': {'delta': -0.168, 'n': 3828, 'T0': -0.013, 'T2': -0.182}, 'HOLDOUT': {'delta': -0.221, 'n': 2002, 'T0': 0.173, 'T2': -0.051}, 'MV': {'delta': -0.143, 'n': 7684, 'T0': -0.04, 'T2': -0.183, 'block_bound': 0.527, 'day_bound': 0.382, 'years_neg': '10/18'}}
+[ 1204s] zero-minute share, year × $vol q {'MINE': {'delta': -0.117, 'n': 3856, 'T0': -0.128, 'T2': -0.246}, 'VERIFY': {'delta': 0.403, 'n': 3828, 'T0': -0.565, 'T2': -0.162}, 'HOLDOUT': {'delta': -0.176, 'n': 2002, 'T0': 0.174, 'T2': -0.006}, 'MV': {'delta': 0.142, 'n': 7684, 'T0': -0.346, 'T2': -0.204, 'block_bound': 0.813, 'day_bound': 0.593, 'years_neg': '9/18'}}
+[ 1205s] baseline thinness, year × $vol q {'MINE': {'delta': 0.369, 'n': 3856, 'T0': -0.519, 'T2': -0.151}, 'VERIFY': {'delta': 0.062, 'n': 3828, 'T0': -0.382, 'T2': -0.321}, 'HOLDOUT': {'delta': -0.184, 'n': 2002, 'T0': 0.136, 'T2': -0.053}, 'MV': {'delta': 0.216, 'n': 7684, 'T0': -0.451, 'T2': -0.235, 'block_bound': 0.871, 'day_bound': 0.661, 'years_neg': '8/18'}}
+[ 1205s] spearman {'dv': -0.533, 'px': -0.096, 'zero': 0.664, 'basezero': 0.599, 'drynz': -0.033}
+[ 1205s] terciles {0: {'dry': 60.97, 'zero': 9.18, 'basezero': 5.15, 'log_dollar_vol': 7.74, 'price': 33.9}, 1: {'dry': 67.95, 'zero': 26.82, 'basezero': 18.1, 'log_dollar_vol': 7.29, 'price': 27.97}, 2: {'dry': 75.18, 'zero': 47.64, 'basezero': 34.32, 'log_dollar_vol': 6.95, 'price': 27.0}}
+[ 1205s] top-tercile $vol q share {0: 40.2, 1: 26.1, 2: 16.3, 3: 10.5, 4: 7.0}
