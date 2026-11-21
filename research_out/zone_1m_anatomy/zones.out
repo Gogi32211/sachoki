@@ -1,0 +1,32 @@
+[    92s] zones 93147 {1: 48802, -1: 41128, 0: 3217}
+[    92s] AMD 2026 zones [{'d_t0': '2026-03-04', 'd_tm': '2026-03-18', 'lo': 188.22, 'hi': 219.65, 'box_atr': 2.87}, {'d_t0': '2026-07-10', 'd_tm': '2026-07-24', 'lo': 458.02, 'hi': 584.73, 'box_atr': 3.5}]
+[    92s] 1m tasks 8247 symbols
+/Users/sachoki/Desktop/sachoki-desktop/research_out/zone_1m_anatomy/zones.py:106: RuntimeWarning: Mean of empty slice
+  "rv": np.nanmean(dtot[ix] / dnorm[ix]), "rvol1m": np.nanmean(np.nanstd(lr, 1) * np.sqrt(390) * 100),
+[   264s] 500 / 8247 feats 5796
+[   421s] 1000 / 8247 feats 10681
+[   589s] 1500 / 8247 feats 16120
+[   778s] 2000 / 8247 feats 21929
+[   965s] 2500 / 8247 feats 27712
+/Users/sachoki/Desktop/sachoki-desktop/research_out/zone_1m_anatomy/zones.py:106: RuntimeWarning: Mean of empty slice
+  "rv": np.nanmean(dtot[ix] / dnorm[ix]), "rvol1m": np.nanmean(np.nanstd(lr, 1) * np.sqrt(390) * 100),
+[  1166s] 3000 / 8247 feats 33391
+/Users/sachoki/Desktop/sachoki-desktop/research_out/zone_1m_anatomy/zones.py:106: RuntimeWarning: Mean of empty slice
+  "rv": np.nanmean(dtot[ix] / dnorm[ix]), "rvol1m": np.nanmean(np.nanstd(lr, 1) * np.sqrt(390) * 100),
+[  1405s] 3500 / 8247 feats 38568
+[  1631s] 4000 / 8247 feats 44085
+[  1845s] 4500 / 8247 feats 49563
+[  2059s] 5000 / 8247 feats 55418
+/Users/sachoki/Desktop/sachoki-desktop/research_out/zone_1m_anatomy/zones.py:106: RuntimeWarning: Mean of empty slice
+  "rv": np.nanmean(dtot[ix] / dnorm[ix]), "rvol1m": np.nanmean(np.nanstd(lr, 1) * np.sqrt(390) * 100),
+[  2268s] 5500 / 8247 feats 60539
+[  2503s] 6000 / 8247 feats 66314
+[  2704s] 6500 / 8247 feats 71564
+/Users/sachoki/Desktop/sachoki-desktop/research_out/zone_1m_anatomy/zones.py:106: RuntimeWarning: Mean of empty slice
+  "rv": np.nanmean(dtot[ix] / dnorm[ix]), "rvol1m": np.nanmean(np.nanstd(lr, 1) * np.sqrt(390) * 100),
+[  2912s] 7000 / 8247 feats 76676
+/Users/sachoki/Desktop/sachoki-desktop/research_out/zone_1m_anatomy/zones.py:106: RuntimeWarning: Mean of empty slice
+  "rv": np.nanmean(dtot[ix] / dnorm[ix]), "rvol1m": np.nanmean(np.nanstd(lr, 1) * np.sqrt(390) * 100),
+[  3132s] 7500 / 8247 feats 81824
+[  3356s] 8000 / 8247 feats 87587
+[  3461s] saved 93147 with 1m 83023

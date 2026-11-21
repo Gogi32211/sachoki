@@ -1,0 +1,364 @@
+{
+ "window": "zones measured 2004-01-02..2012-09-28, n1m >= 8",
+ "label_counts_incl_NONE": {
+  "1": 16105,
+  "-1": 13204,
+  "0": 1040
+ },
+ "n_up": 16105,
+ "n_down": 13204,
+ "days": 2164,
+ "tickers": 4007,
+ "base_pUP": 54.95,
+ "features": [
+  {
+   "feature": "pos_tm",
+   "kind": "daily",
+   "n": 29309,
+   "UP_raw": 0.591,
+   "DOWN_raw": 0.426,
+   "matched_diff": 0.023,
+   "ci95": "[0.021, 0.025]",
+   "effect_d": 0.091,
+   "years_same_sign": "9/9",
+   "pUP_ladder_q1..q5_pp": [
+    -8.85,
+    -3.93,
+    0.41,
+    4.41,
+    7.95
+   ],
+   "q5_minus_q1_pp": 16.8
+  },
+  {
+   "feature": "bmin",
+   "kind": "1m",
+   "n": 29309,
+   "UP_raw": 4.171,
+   "DOWN_raw": 6.66,
+   "matched_diff": -0.603,
+   "ci95": "[-0.806, -0.368]",
+   "effect_d": -0.066,
+   "years_same_sign": "9/9",
+   "pUP_ladder_q1..q5_pp": [
+    2.43,
+    0.6,
+    0.85,
+    -1.57,
+    -2.31
+   ],
+   "q5_minus_q1_pp": -4.74
+  },
+  {
+   "feature": "tmin",
+   "kind": "1m",
+   "n": 29309,
+   "UP_raw": 7.116,
+   "DOWN_raw": 4.524,
+   "matched_diff": 0.543,
+   "ci95": "[0.315, 0.759]",
+   "effect_d": 0.055,
+   "years_same_sign": "8/9",
+   "pUP_ladder_q1..q5_pp": [
+    -2.88,
+    0.27,
+    0.04,
+    0.89,
+    1.68
+   ],
+   "q5_minus_q1_pp": 4.56
+  },
+  {
+   "feature": "upv",
+   "kind": "1m",
+   "n": 29309,
+   "UP_raw": 50.629,
+   "DOWN_raw": 50.09,
+   "matched_diff": 0.207,
+   "ci95": "[0.109, 0.296]",
+   "effect_d": 0.044,
+   "years_same_sign": "9/9",
+   "pUP_ladder_q1..q5_pp": [
+    -1.59,
+    -0.8,
+    -0.51,
+    0.65,
+    2.25
+   ],
+   "q5_minus_q1_pp": 3.84
+  },
+  {
+   "feature": "fh",
+   "kind": "1m",
+   "n": 29309,
+   "UP_raw": -0.014,
+   "DOWN_raw": -0.078,
+   "matched_diff": 0.017,
+   "ci95": "[0.006, 0.027]",
+   "effect_d": 0.042,
+   "years_same_sign": "7/9",
+   "pUP_ladder_q1..q5_pp": [
+    -1.29,
+    -1.23,
+    0.68,
+    0.06,
+    1.79
+   ],
+   "q5_minus_q1_pp": 3.08
+  },
+  {
+   "feature": "br30",
+   "kind": "1m",
+   "n": 16616,
+   "UP_raw": 0.386,
+   "DOWN_raw": 0.323,
+   "matched_diff": 0.024,
+   "ci95": "[0.006, 0.045]",
+   "effect_d": 0.037,
+   "years_same_sign": "7/9",
+   "pUP_ladder_q1..q5_pp": [
+    -2.1,
+    -1.43,
+    -3.46,
+    -0.03,
+    0.92
+   ],
+   "q5_minus_q1_pp": 3.02
+  },
+  {
+   "feature": "tr30",
+   "kind": "1m",
+   "n": 17596,
+   "UP_raw": -0.265,
+   "DOWN_raw": -0.373,
+   "matched_diff": 0.017,
+   "ci95": "[-0.000, 0.034]",
+   "effect_d": 0.029,
+   "years_same_sign": "6/9",
+   "pUP_ladder_q1..q5_pp": [
+    -1.62,
+    -0.15,
+    2.01,
+    2.5,
+    1.71
+   ],
+   "q5_minus_q1_pp": 3.33
+  },
+  {
+   "feature": "dupv",
+   "kind": "daily",
+   "n": 29309,
+   "UP_raw": 51.059,
+   "DOWN_raw": 47.291,
+   "matched_diff": 0.405,
+   "ci95": "[0.062, 0.675]",
+   "effect_d": 0.029,
+   "years_same_sign": "8/9",
+   "pUP_ladder_q1..q5_pp": [
+    -1.18,
+    -0.1,
+    -0.39,
+    0.37,
+    1.29
+   ],
+   "q5_minus_q1_pp": 2.47
+  },
+  {
+   "feature": "lh",
+   "kind": "1m",
+   "n": 29309,
+   "UP_raw": 0.023,
+   "DOWN_raw": 0.021,
+   "matched_diff": -0.006,
+   "ci95": "[-0.013, 0.000]",
+   "effect_d": -0.029,
+   "years_same_sign": "5/9",
+   "pUP_ladder_q1..q5_pp": [
+    0.95,
+    0.64,
+    -0.46,
+    -0.53,
+    -0.61
+   ],
+   "q5_minus_q1_pp": -1.56
+  },
+  {
+   "feature": "lows_slope",
+   "kind": "daily",
+   "n": 29309,
+   "UP_raw": 0.006,
+   "DOWN_raw": -0.006,
+   "matched_diff": 0.001,
+   "ci95": "[0.000, 0.002]",
+   "effect_d": 0.028,
+   "years_same_sign": "8/9",
+   "pUP_ladder_q1..q5_pp": [
+    -0.94,
+    -0.28,
+    0.16,
+    -0.9,
+    1.97
+   ],
+   "q5_minus_q1_pp": 2.91
+  },
+  {
+   "feature": "bx",
+   "kind": "1m",
+   "n": 16611,
+   "UP_raw": 2.84,
+   "DOWN_raw": 2.001,
+   "matched_diff": 0.871,
+   "ci95": "[0.127, 2.365]",
+   "effect_d": 0.025,
+   "years_same_sign": "6/9",
+   "pUP_ladder_q1..q5_pp": [
+    -1.68,
+    -2.05,
+    -1.25,
+    -0.77,
+    -0.37
+   ],
+   "q5_minus_q1_pp": 1.31
+  },
+  {
+   "feature": "box_atr",
+   "kind": "daily",
+   "n": 29309,
+   "UP_raw": 3.248,
+   "DOWN_raw": 3.256,
+   "matched_diff": -0.005,
+   "ci95": "[-0.011, 0.001]",
+   "effect_d": -0.019,
+   "years_same_sign": "5/9",
+   "pUP_ladder_q1..q5_pp": [
+    0.26,
+    -0.03,
+    -0.11,
+    0.19,
+    -0.31
+   ],
+   "q5_minus_q1_pp": -0.57
+  },
+  {
+   "feature": "rvol1m",
+   "kind": "1m",
+   "n": 29309,
+   "UP_raw": 2.002,
+   "DOWN_raw": 2.195,
+   "matched_diff": -0.02,
+   "ci95": "[-0.039, 0.003]",
+   "effect_d": -0.018,
+   "years_same_sign": "8/9",
+   "pUP_ladder_q1..q5_pp": [
+    1.88,
+    0.12,
+    -0.54,
+    0.1,
+    -1.55
+   ],
+   "q5_minus_q1_pp": -3.43
+  },
+  {
+   "feature": "spk",
+   "kind": "1m",
+   "n": 29309,
+   "UP_raw": 13.069,
+   "DOWN_raw": 12.674,
+   "matched_diff": 0.287,
+   "ci95": "[-0.057, 0.669]",
+   "effect_d": 0.018,
+   "years_same_sign": "6/9",
+   "pUP_ladder_q1..q5_pp": [
+    -0.03,
+    -0.14,
+    -1.07,
+    0.68,
+    0.56
+   ],
+   "q5_minus_q1_pp": 0.59
+  },
+  {
+   "feature": "clv",
+   "kind": "daily",
+   "n": 29309,
+   "UP_raw": 0.518,
+   "DOWN_raw": 0.501,
+   "matched_diff": -0.002,
+   "ci95": "[-0.004, 0.001]",
+   "effect_d": -0.017,
+   "years_same_sign": "4/9",
+   "pUP_ladder_q1..q5_pp": [
+    0.64,
+    0.4,
+    0.14,
+    -0.87,
+    -0.3
+   ],
+   "q5_minus_q1_pp": -0.94
+  },
+  {
+   "feature": "vwap",
+   "kind": "1m",
+   "n": 29309,
+   "UP_raw": 0.036,
+   "DOWN_raw": 0.004,
+   "matched_diff": -0.004,
+   "ci95": "[-0.011, 0.003]",
+   "effect_d": -0.016,
+   "years_same_sign": "3/9",
+   "pUP_ladder_q1..q5_pp": [
+    0.41,
+    -0.21,
+    0.26,
+    -0.56,
+    0.1
+   ],
+   "q5_minus_q1_pp": -0.31
+  },
+  {
+   "feature": "rv",
+   "kind": "1m",
+   "n": 29308,
+   "UP_raw": 0.951,
+   "DOWN_raw": 0.951,
+   "matched_diff": 0.003,
+   "ci95": "[-0.004, 0.011]",
+   "effect_d": 0.013,
+   "years_same_sign": "6/9",
+   "pUP_ladder_q1..q5_pp": [
+    0.03,
+    0.46,
+    -0.48,
+    0.02,
+    -0.02
+   ],
+   "q5_minus_q1_pp": -0.05
+  },
+  {
+   "feature": "tx",
+   "kind": "1m",
+   "n": 17592,
+   "UP_raw": 2.097,
+   "DOWN_raw": 2.335,
+   "matched_diff": 0.046,
+   "ci95": "[-0.215, 0.301]",
+   "effect_d": 0.005,
+   "years_same_sign": "4/9",
+   "pUP_ladder_q1..q5_pp": [
+    1.11,
+    1.18,
+    1.71,
+    0.12,
+    0.33
+   ],
+   "q5_minus_q1_pp": -0.78
+  }
+ ],
+ "auc_leave_year_out": {
+  "cell only": 0.6786,
+  "cell + daily": 0.6932,
+  "cell + daily + 1m": 0.693,
+  "cell + 1m": 0.6806
+ },
+ "universe": "all"
+}
