@@ -858,8 +858,11 @@ const ROWS = [
     // Causal: the name appears only on the exit bar. Display only, unmeasured.
     key: 'tr',
     label: '🏛 TR',
+    // 2026-11-23 (user "minda vicode romeli tipis Wyckoff akumulacia an distribuciaa" → "gaakete"): the state chip leads with the
+    // Wyckoff phase letter (tr_phase A-E); after the exit the E bars show the confirmed type (tr_type). Tooltip: phase + type.
     getSigs: (b) => b.tr_ev?.length ? b.tr_ev
-      : b.tr_dir ? [`${b.tr_kind === 'DRIFT' ? '~' : ''}${b.tr_dir === 'UP' ? '↑' : b.tr_dir === 'DOWN' ? '↓' : '→'}${b.tr_pos}`]
+      : b.tr_dir ? [`${b.tr_phase ? b.tr_phase + ' ' : ''}${b.tr_kind === 'DRIFT' ? '~' : ''}${b.tr_dir === 'UP' ? '↑' : b.tr_dir === 'DOWN' ? '↓' : '→'}${b.tr_pos}`]
+      : b.tr_phase === 'E' && b.tr_type ? [`E ${b.tr_type}`]
       : b.tr_wait ? [`${b.tr_wait}…`] : [],
     sigTitle: (s, b) => {
       const ctx = b?.tr_dir === 'UP' ? 'ზრდის შემდეგ — RA (ხელახალი აკუმულაცია) ან D (დისტრიბუცია)'
@@ -878,7 +881,15 @@ const ROWS = [
         ? `\nAR: ${f2(r.lo)} → ${f2(r.got)} = ${pc(r.got)} · ${r.gotAtr.toFixed(1)} ATR (20 წლის მედიანა 2.8 ATR)`
         : `\nმოსალოდნელი AR (SC ძირი ${f2(r.lo)} + 2.8 ATR) ≈ ${f2(r.med)} (${pc(r.med)}) · ტიპური ზოლი ${f2(r.p25)} – ${f2(r.p75)} (2.2 – 3.7 ATR)` +
           `\n20 წელი 1D, 206,680 SC: AR მედიანა 2.8 ATR ≈ 12.5 % (p25 7 % · p75 22 %), ძირიდან მწვერვალამდე ~4 ბარი. აღწერაა, ყიდვის სიგნალი არ არის.`
-      return `🏛 TR — ${ev}${arx}${ctx ? '\n' + ctx : ''}${box}\nWyckoff-ის სიმეტრიული დიაპაზონი (backend/tr_range.py) — აღწერაა. 20 წლის ტესტი (TR_SPRING_V1 0/3): SPRING ≈ ჩვეულებრივი\nჩამოსვლა / Zone-Retest (+0.2, მედიანა −1.7), ↑ vs ↓ კონტექსტი მხოლოდ 2013-იდან; SOS (გასვლა ზემოთ) −0.3 / −0.2, SOW +0.3 / +0.1. CSV: TR*.`
+      const PH = { A: 'A — გაჩერება (კლიმაქსი → AR)', B: 'B — მიზეზის აგება (დიაპაზონში)', C: 'C — ტესტი (Spring / UT = ხაფანგი, LPS / LPSY = ხაფანგის გარეშე)',
+        D: 'D — ძალა / სისუსტე (მოპირდაპირე მესამედი ან SOS / SOW)', E: 'E — ტრენდი ძველი დიაპაზონის გარეთ' }
+      const TY = { A: 'აკუმულაცია', RA: 'რეაკუმულაცია', D: 'განაწილება', RD: 'რედისტრიბუცია', 'A/RD': 'აკუმულაცია ან რედისტრიბუცია', 'RA/D': 'რეაკუმულაცია ან განაწილება',
+        BASE: 'ბაზა', 'BASE↑': 'ბაზა → ზემოთ', 'BASE↓': 'ბაზა → ქვემოთ' }
+      const ty = b?.tr_type || ''; const tyName = ty.replace(/(#1|#2|✗|\?)/g, '')
+      const tyTxt = !ty ? '' : `\nტიპი ${ty} — ${TY[tyName] || tyName}${ty.includes('#1') ? ' · სქემა #1, ხაფანგით (Spring / UTAD)' : ty.includes('#2') ? ' · სქემა #2, ხაფანგის გარეშე' : ''}` +
+        `${ty.includes('✗') ? ' · ✗ ტესტი საპირისპირო მხარეს მიუთითებდა' : ''}${ty.endsWith('?') ? ' · ჰიპოთეზაა, დადასტურდება გასვლისას' : ' · დადასტურებული (გასვლის ბარიდან)'}`
+      const phTxt = b?.tr_phase ? `\nფაზა ${PH[b.tr_phase] || b.tr_phase}${tyTxt}` : ''
+      return `🏛 TR — ${ev}${arx}${phTxt}${ctx ? '\n' + ctx : ''}${box}\nWyckoff-ის სიმეტრიული დიაპაზონი (backend/tr_range.py) — აღწერაა. 20 წლის ტესტი (TR_SPRING_V1 0/3): SPRING ≈ ჩვეულებრივი\nჩამოსვლა / Zone-Retest (+0.2, მედიანა −1.7), ↑ vs ↓ კონტექსტი მხოლოდ 2013-იდან; SOS (გასვლა ზემოთ) −0.3 / −0.2, SOW +0.3 / +0.1. CSV: TR*.`
     },
     chipCls: (s) => /^(SPRING|ST\(B\)|LPS$|ATTACK↑|FLOOR|SOS)/.test(s) ? (s.startsWith('SOS') || s === 'SPRING' ? 'bg-sky-800 text-sky-50 font-bold' : 'bg-sky-950 text-sky-300')
       : /^(UT|LPSY|ATTACK↓|CEIL|SOW)/.test(s) ? (s.startsWith('SOW') || s === 'UT' ? 'bg-orange-900 text-orange-100 font-bold' : 'bg-orange-950/70 text-orange-300')
@@ -3230,7 +3241,7 @@ export default function SuperchartPanel({
       // 〰 RSI coil (2026-11-12): 1D coil-retest signal, min 1H RSI over the retest days, 🌊 washout (< 25)
       'RCOIL','RCOIL_H1MIN','RCOIL_WASH','RCOIL_H4MIN','RCOIL_WASH4',
       // 🏛 TR (2026-11-08): Wyckoff range — context, kind, low / high, touch ceiling / floor, third, age, the bar's events
-      'TR_DIR','TR_KIND','TR_LO','TR_HI','TR_CEIL','TR_FLOOR','TR_POS','TR_AGE','TR_EV',
+      'TR_DIR','TR_KIND','TR_LO','TR_HI','TR_CEIL','TR_FLOOR','TR_POS','TR_AGE','TR_EV','TR_PHASE','TR_TYPE',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
       'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -3556,7 +3567,7 @@ export default function SuperchartPanel({
       b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '',
       b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
       b.rc ? 1 : '', b.rc_h1 ?? '', b.rc ? (b.rc_wash ? 1 : 0) : '', b.rc_h4 ?? '', b.rc ? (b.rc_wash4 ? 1 : 0) : '',
-      b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '),
+      b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '), b.tr_phase ?? '', b.tr_type ?? '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
