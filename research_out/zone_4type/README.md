@@ -23,3 +23,11 @@ makes both). Signature known at zone start (box bars only, `describe_atz0.py`): 
 100,476 zone starts. Direction edge does NOT monetize: DEMAND − SUPPLY at entry = DOWN −0.66 (3/9), NEUTRAL −0.45 (1/9), UP −0.16 (4/9).
 ACC −0.45 [−1.01, 0.10] 2/9 (P(up exit) 57 % yet worst), REDIST +0.21, REACC +0.04, DIST +0.20. Demand box = price already rose in the box →
 short-term reversal (fade-strength law). REACC − ACC +0.49 (6/9). Fourth independent read of "ACC is bad".
+
+## Step 3 — ZONE_FAKEOUT (fakeout.py, MINE only)
+Exit closes back inside the box ≤ 5 bars: UP 36.7 %, DOWN 42.7 % of exits. After the return, within 20 bars: SAME side again 63-67 %, opposite
+side only 23.5 % (failed UP) / 24.5 % (failed DOWN) vs in-box base 35.6 % / 43.1 % → "fake out then reverse" is RARER than baseline (first test fails;
+partly distance: the return row sits at the near edge).
+Money (entry next open after the return): failed DOWN (spring-like) +0.41 [0.06, 0.73] 7/9 vs in-box rows but +0.09 vs down exits that stayed out
+(≈ any down exit = buy-weakness law). Failed UP (upthrust-like) −0.57 [−0.82, −0.32] 1/9 vs in-box, −0.17 [−0.42, 0.07] 4/9 vs breakouts that held.
+Wyckoff types add nothing clear (spring in ACC +0.6..0.9 n 710, CI ∋ 0; upthrust in DIST ≈ 0). Post-hoc label "opposite exit happened" ±6-8 pp = not knowable at entry.

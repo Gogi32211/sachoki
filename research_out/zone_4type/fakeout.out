@@ -1,0 +1,64 @@
+[   58s] fails {1: 20823, -1: 17813} {'UP': 36.693, 'DOWN': 42.675}
+{
+ "exits_MINE": {
+  "UP": 56749,
+  "DOWN": 41741
+ },
+ "fail_rate_pct": {
+  "UP": 36.693,
+  "DOWN": 42.675
+ },
+ "base_inbox_20bar_break_pct": {
+  "below_low": 35.589,
+  "above_high": 43.14,
+  "n_rows": 241073
+ },
+ "first_test": {
+  "FAIL_UP_P_down_vs_base_pp": -12.043,
+  "FAIL_DOWN_P_up_vs_base_pp": -18.68
+ }
+}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag', 'n': 17810, 'P_opp': 24.458, 'P_same_again': 63.369, 'M': 0.482, 'x': 0.092, 'x_med': -1.785, 'lo95': -0.291, 'hi95': 0.456, 'yrs_pos': '6/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | ACC', 'n': 710, 'P_opp': 22.394, 'P_same_again': 64.085, 'M': 0.971, 'x': 0.605, 'x_med': -2.08, 'lo95': -0.546, 'hi95': 1.85, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | REDIST', 'n': 1812, 'P_opp': 24.283, 'P_same_again': 62.472, 'M': 0.421, 'x': 0.062, 'x_med': -3.107, 'lo95': -1.243, 'hi95': 1.41, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | REACC', 'n': 1206, 'P_opp': 26.119, 'P_same_again': 65.506, 'M': 0.407, 'x': 0.284, 'x_med': -2.323, 'lo95': -0.555, 'hi95': 1.155, 'yrs_pos': '6/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | DIST', 'n': 950, 'P_opp': 24.947, 'P_same_again': 62.947, 'M': 0.157, 'x': -0.055, 'x_med': -2.452, 'lo95': -1.161, 'hi95': 1.141, 'yrs_pos': '3/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | lag 1-2', 'n': 9755, 'P_opp': 24.849, 'P_same_again': 63.362, 'M': 0.545, 'x': 0.095, 'x_med': -1.777, 'lo95': -0.296, 'hi95': 0.464, 'yrs_pos': '6/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | lag 3-5', 'n': 8055, 'P_opp': 23.985, 'P_same_again': 63.377, 'M': 0.407, 'x': 0.088, 'x_med': -1.798, 'lo95': -0.387, 'hi95': 0.582, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | band <21', 'n': 5966, 'P_opp': 24.17, 'P_same_again': 61.85, 'M': 1.496, 'x': 0.533, 'x_med': -2.351, 'lo95': -0.229, 'hi95': 1.271, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | band 21-89', 'n': 10551, 'P_opp': 24.964, 'P_same_again': 63.567, 'M': 0.117, 'x': -0.173, 'x_med': -1.549, 'lo95': -0.526, 'hi95': 0.184, 'yrs_pos': '4/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | band >=89', 'n': 1293, 'P_opp': 21.655, 'P_same_again': 68.755, 'M': -1.211, 'x': 0.223, 'x_med': -1.632, 'lo95': -0.628, 'hi95': 1.109, 'yrs_pos': '7/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_stayed_out_same_lag | opposite exit happened (POST-HOC, not knowable at r)', 'n': 4356, 'P_opp': 100.0, 'P_same_again': 21.97, 'M': 8.614, 'x': 8.162, 'x_med': 6.019, 'lo95': 7.354, 'hi95': 9.021, 'yrs_pos': '9/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows', 'n': 17813, 'P_opp': 24.46, 'P_same_again': 63.375, 'M': 0.484, 'x': 0.406, 'x_med': -1.284, 'lo95': 0.063, 'hi95': 0.725, 'yrs_pos': '7/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | ACC', 'n': 710, 'P_opp': 22.394, 'P_same_again': 64.085, 'M': 0.971, 'x': 0.89, 'x_med': -0.695, 'lo95': -0.167, 'hi95': 1.947, 'yrs_pos': '6/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | REDIST', 'n': 1812, 'P_opp': 24.283, 'P_same_again': 62.472, 'M': 0.421, 'x': 0.485, 'x_med': -2.864, 'lo95': -0.632, 'hi95': 1.661, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | REACC', 'n': 1206, 'P_opp': 26.119, 'P_same_again': 65.506, 'M': 0.407, 'x': 0.342, 'x_med': -2.273, 'lo95': -0.57, 'hi95': 1.265, 'yrs_pos': '7/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | DIST', 'n': 950, 'P_opp': 24.947, 'P_same_again': 62.947, 'M': 0.157, 'x': 0.142, 'x_med': -1.961, 'lo95': -0.903, 'hi95': 1.331, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | lag 1-2', 'n': 9755, 'P_opp': 24.849, 'P_same_again': 63.362, 'M': 0.545, 'x': 0.466, 'x_med': -1.227, 'lo95': 0.071, 'hi95': 0.85, 'yrs_pos': '7/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | lag 3-5', 'n': 8058, 'P_opp': 23.989, 'P_same_again': 63.39, 'M': 0.41, 'x': 0.334, 'x_med': -1.382, 'lo95': -0.078, 'hi95': 0.732, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | band <21', 'n': 5967, 'P_opp': 24.166, 'P_same_again': 61.857, 'M': 1.498, 'x': 0.736, 'x_med': -1.773, 'lo95': 0.096, 'hi95': 1.364, 'yrs_pos': '7/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | band 21-89', 'n': 10552, 'P_opp': 24.972, 'P_same_again': 63.571, 'M': 0.119, 'x': 0.224, 'x_med': -0.982, 'lo95': -0.132, 'hi95': 0.571, 'yrs_pos': '7/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | band >=89', 'n': 1294, 'P_opp': 21.638, 'P_same_again': 68.779, 'M': -1.216, 'x': 0.368, 'x_med': -1.589, 'lo95': -0.494, 'hi95': 1.192, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_DOWN(spring-like) vs_inbox_rows | opposite exit happened (POST-HOC, not knowable at r)', 'n': 4357, 'P_opp': 100.0, 'P_same_again': 21.988, 'M': 8.617, 'x': 8.398, 'x_med': 6.093, 'lo95': 7.611, 'hi95': 9.279, 'yrs_pos': '9/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag', 'n': 20818, 'P_opp': 23.537, 'P_same_again': 66.659, 'M': -0.386, 'x': -0.173, 'x_med': -1.704, 'lo95': -0.421, 'hi95': 0.071, 'yrs_pos': '4/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | ACC', 'n': 1080, 'P_opp': 21.944, 'P_same_again': 65.278, 'M': -0.248, 'x': 0.171, 'x_med': -2.887, 'lo95': -0.943, 'hi95': 1.086, 'yrs_pos': '3/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | REDIST', 'n': 1519, 'P_opp': 16.985, 'P_same_again': 69.388, 'M': -0.398, 'x': 0.081, 'x_med': -2.521, 'lo95': -1.021, 'hi95': 1.135, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | REACC', 'n': 1846, 'P_opp': 28.061, 'P_same_again': 65.818, 'M': -0.666, 'x': -0.494, 'x_med': -2.234, 'lo95': -1.209, 'hi95': 0.274, 'yrs_pos': '2/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | DIST', 'n': 931, 'P_opp': 25.027, 'P_same_again': 67.884, 'M': -0.289, 'x': 0.018, 'x_med': -1.909, 'lo95': -1.298, 'hi95': 1.254, 'yrs_pos': '4/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | lag 1-2', 'n': 10967, 'P_opp': 23.872, 'P_same_again': 66.709, 'M': -0.434, 'x': -0.208, 'x_med': -1.589, 'lo95': -0.533, 'hi95': 0.136, 'yrs_pos': '4/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | lag 3-5', 'n': 9851, 'P_opp': 23.165, 'P_same_again': 66.602, 'M': -0.333, 'x': -0.134, 'x_med': -1.881, 'lo95': -0.469, 'hi95': 0.218, 'yrs_pos': '5/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | band <21', 'n': 6515, 'P_opp': 21.581, 'P_same_again': 66.109, 'M': 0.113, 'x': -0.318, 'x_med': -2.604, 'lo95': -0.783, 'hi95': 0.152, 'yrs_pos': '3/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | band 21-89', 'n': 12801, 'P_opp': 24.186, 'P_same_again': 67.159, 'M': -0.504, 'x': -0.146, 'x_med': -1.383, 'lo95': -0.428, 'hi95': 0.14, 'yrs_pos': '4/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | band >=89', 'n': 1502, 'P_opp': 26.498, 'P_same_again': 64.78, 'M': -1.546, 'x': 0.232, 'x_med': -1.314, 'lo95': -0.482, 'hi95': 1.001, 'yrs_pos': '6/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_stayed_out_same_lag | opposite exit happened (POST-HOC, not knowable at r)', 'n': 4900, 'P_opp': 100.0, 'P_same_again': 25.163, 'M': -6.665, 'x': -6.449, 'x_med': -6.226, 'lo95': -7.764, 'hi95': -5.202, 'yrs_pos': '0/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows', 'n': 20823, 'P_opp': 23.546, 'P_same_again': 66.657, 'M': -0.387, 'x': -0.565, 'x_med': -2.004, 'lo95': -0.817, 'hi95': -0.321, 'yrs_pos': '1/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | ACC', 'n': 1080, 'P_opp': 21.944, 'P_same_again': 65.278, 'M': -0.248, 'x': -0.477, 'x_med': -3.317, 'lo95': -1.458, 'hi95': 0.351, 'yrs_pos': '2/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | REDIST', 'n': 1520, 'P_opp': 16.974, 'P_same_again': 69.408, 'M': -0.392, 'x': -0.514, 'x_med': -2.719, 'lo95': -1.597, 'hi95': 0.599, 'yrs_pos': '3/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | REACC', 'n': 1846, 'P_opp': 28.061, 'P_same_again': 65.818, 'M': -0.666, 'x': -0.838, 'x_med': -2.682, 'lo95': -1.62, 'hi95': 0.056, 'yrs_pos': '2/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | DIST', 'n': 932, 'P_opp': 25.107, 'P_same_again': 67.811, 'M': -0.298, 'x': -0.381, 'x_med': -2.226, 'lo95': -1.603, 'hi95': 0.782, 'yrs_pos': '4/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | lag 1-2', 'n': 10968, 'P_opp': 23.879, 'P_same_again': 66.703, 'M': -0.435, 'x': -0.607, 'x_med': -1.848, 'lo95': -0.983, 'hi95': -0.237, 'yrs_pos': '2/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | lag 3-5', 'n': 9855, 'P_opp': 23.176, 'P_same_again': 66.606, 'M': -0.335, 'x': -0.519, 'x_med': -2.168, 'lo95': -0.804, 'hi95': -0.222, 'yrs_pos': '0/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | band <21', 'n': 6515, 'P_opp': 21.581, 'P_same_again': 66.109, 'M': 0.113, 'x': -0.841, 'x_med': -2.826, 'lo95': -1.307, 'hi95': -0.397, 'yrs_pos': '2/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | band 21-89', 'n': 12801, 'P_opp': 24.186, 'P_same_again': 67.159, 'M': -0.504, 'x': -0.463, 'x_med': -1.574, 'lo95': -0.737, 'hi95': -0.193, 'yrs_pos': '1/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | band >=89', 'n': 1507, 'P_opp': 26.609, 'P_same_again': 64.764, 'M': -1.559, 'x': -0.245, 'x_med': -1.895, 'lo95': -0.976, 'hi95': 0.52, 'yrs_pos': '3/9'}
+{'arm': 'FAIL_UP(upthrust-like) vs_inbox_rows | opposite exit happened (POST-HOC, not knowable at r)', 'n': 4903, 'P_opp': 100.0, 'P_same_again': 25.168, 'M': -6.668, 'x': -6.658, 'x_med': -6.454, 'lo95': -8.033, 'hi95': -5.35, 'yrs_pos': '0/9'}
