@@ -1,0 +1,48 @@
+{
+ "name": "AR_009_LONG_TERM_REVERSAL",
+ "sealed": "2026-11-22",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I017",
+ "question": "Do stocks in the day's bottom decile of the 12-month return that ended one year ago (months 13-24, last 12 months skipped) out-perform, and the top decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR-quintile matched?",
+ "mechanism": "Extrapolating investors over-react to long runs of bad/good news and push prices past value; patient contrarian capital that holds multi-year losers is paid when fundamentals mean-revert (De Bondt & Thaler 1985; Lakonishok-Shleifer-Vishny 1994). Persists through career risk: managers will not hold ugly multi-year losers. Formation months 13-24 so the 12-month momentum window (AR_007 showed losers keep losing) is excluded.",
+ "source": "De Bondt & Thaler (1985) JF; Lakonishok, Shleifer & Vishny (1994) JF; Fama-French long-term reversal factor (months 13-60)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "lr = ln(close_t/close_t-1) per chain, |lr| > 0.69 NULL; LTR = sum of clean lr over bars t-503..t-252 (≥ 230 clean returns, ≥ 504 prior bars); daily deciles in the liquid cross-section (close ≥ 8, close·avg_vol_20d ≥ 3 M, ≥ 200 names, ties by sym). H1_LTR_LOSER = decile 1 → booster; H2_LTR_WINNER = decile 10 → veto.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_LTR_LOSER": {
+    "side": 1,
+    "definition": "LTR bottom decile of the day (multi-year over-reaction loser, last 12 months skipped) → booster"
+   },
+   "H2_LTR_WINNER": {
+    "side": -1,
+    "definition": "LTR top decile of the day (multi-year glamour winner, last 12 months skipped) → veto"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "543156fcf18a2c4e433ccd81b9446fc93222662c4008a3429803a10c10ccc36a",
+ "events_sha256": "7ab0b96fec729327124660478958ef2be7cf896a596144deef8921ce96f125fe",
+ "contract": "PASS 2026-11-22 22:09 causality {'cut': '2010-06-30', 'full_before_cut': 503460, 'until_before_cut': 503460, 'only_full': 0, 'only_until': 0}",
+ "critic": "novelty: grep long-term/debondt/ret500/24-month → only MAXHIGH_FWD (52-week-high distance = last 12 months, excluded here by the skip) and RESID_MOM (12-1 residual momentum, other horizon/sign); not a knob of AR_007 (tax-year YTD loser, Dec window) — formation window is disjoint from the last 12 months and not calendar-bound. Card said 24-1; changed BEFORE any outcome to months 13-24 (skip 12) so the arm is not dominated by 12-month momentum. Causal: backward chain windows, same-day deciles, deterministic ties. Prior: LTR is weak in large caps post-1990 and partly a small-cap/January effect; liquidity floor + ATR cell may remove most of it."
+}
