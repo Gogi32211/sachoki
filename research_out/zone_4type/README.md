@@ -18,3 +18,8 @@ makes both). Signature known at zone start (box bars only, `describe_atz0.py`): 
 - Upthrust idea (DIST UP exit = trap) not seen: DIST UP exits are among the best. Shorting DIST down-exits does not pay.
 - ACC UP exits bad again (both signature versions, 1-2/9 yrs) — same as ZONE_ACCUM_V1 H4. REACC UP exits + in 8/9 years.
 - NA (series < 250 bars) DOWN exits −1.0..−1.5, 0/9 years (young listings breaking down) — post-hoc.
+
+## Step 2 — enter at zone START by type (entry_z0.py, MINE only)
+100,476 zone starts. Direction edge does NOT monetize: DEMAND − SUPPLY at entry = DOWN −0.66 (3/9), NEUTRAL −0.45 (1/9), UP −0.16 (4/9).
+ACC −0.45 [−1.01, 0.10] 2/9 (P(up exit) 57 % yet worst), REDIST +0.21, REACC +0.04, DIST +0.20. Demand box = price already rose in the box →
+short-term reversal (fade-strength law). REACC − ACC +0.49 (6/9). Fourth independent read of "ACC is bad".
