@@ -1,0 +1,15 @@
+{
+ "spec": "seal 8f96c382e6b71b62",
+ "mode": "dry",
+ "window": [
+  "2022-01-03",
+  "2026-10-28"
+ ],
+ "counts": {
+  "F1_arm": 6099,
+  "F1_base": 27029,
+  "F2_arm_rows": 48209,
+  "F2_base_rows": 889265,
+  "F2_arm_days": 1152
+ }
+}

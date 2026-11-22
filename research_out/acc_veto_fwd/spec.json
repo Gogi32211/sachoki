@@ -1,0 +1,55 @@
+{
+ "name": "ACC_VETO_FWD",
+ "sealed": "2026-11-22",
+ "protocol": "v3 forward (raw % shown, market-excess decides at 0.19); Book21 measuring unit on the Analytics-lake daily bars, entry next open after the event bar, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "Four reads of 'ACC zone UP exits are bad' on 2004-26 (all windows seen): ZONE_ACCUM_V1 H4 ACC − REACC VERIFY −1.41 WEAK (seal 60b8d4bf66048b45), ZONE_4TYPE after-exit ACC −0.42, entry at zone start ACC −0.45, GC_ZONE_UP reslice ACC −2.72. No clean history left → forward only. User approved the 5-line plan 2026-11-22 ('ki, daluqe da gaushvi').",
+ "first_tests_pre_seal": "first_test.py → FIRST_TEST.json (no outcomes): (a) live Edge-board fire rows 2022-01-03..2026-10-28 in 🅰 context = 5.87 % (inside ACC zone 3.02 %, ≤ 10 bars after an ACC exit 2.85 %) → between 2 % and 40 % → F2 kept; (b) zones_v2 + ACC type rebuilt on the lake bars = 100.000 % identical to zone_accum_v1/data/zones_type.parquet on 661,550 exited zones → data path PASS. ACC UP exits 2022-26: 719-1,865 / year.",
+ "first_test": "done before the seal, no outcomes (see first_tests_pre_seal): F2 kept (5.87 % in 2-40 %), data path PASS (100 %). No outcome-based STOP: forward test reads at the dates only.",
+ "question": "F1: is a zone-v2 UP exit from an 🅰 (ACC) zone worse than other zone UP exits? F2: is a live Edge-board fire in 🅰 context worse than the same Edge code outside it? Side − (veto) for both.",
+ "definitions": "Zones: spring_zone.zones_v2(h, l, c, atrp, starts, ends) (zid causal from Z0). 🅰 = ACC type at Z0 (zone_accum_v1/features.py, frozen in test.py): ≥ 250 bars of history, close < EMA200 (span 200, adjust False), dd = 1 − box lo / max high(Z0−249..Z0) ≥ 0.40 and that high ≥ 60 bars before Z0. UP exit bar b = ZB with ZL = +1 (close > box hi + 0.5 ATR). 🅰 context at t = inside an active ACC zone (zid[t] = k, TYPE ACC) or ACC zone exit (either side) with ZB ≤ t ≤ ZB + 10 in the same series. Edge fire = a row of data/brain_edge_fires.parquet (raw sym, d, space-separated live board codes), one event per (row, code).",
+ "data": {
+  "bars": "/Volumes/QUANT_RESEARCH/source_data/analytics_lake/bars_1d.parquet",
+  "edge_fires": "data/brain_edge_fires.parquet",
+  "edge_fires_refresh": "if the newest fire day lags the bar end by > 7 calendar days: cd backend && .venv/bin/python -c 'from brain.expectation import fires; fires(rebuild=True)' — test.py refuses to read otherwise",
+  "code_freeze": "test.py at the seal commit; zone_1m_anatomy/spring_zone.py and protocol_v2/book2.py at the same commit"
+ },
+ "events_from": "2026-11-23",
+ "window": "events with date ≥ events_from whose full Book60 horizon ends ≤ the newest lake bar on the read day (bk.in_window); eligible = bk.ok",
+ "windows": {
+  "FWD": [
+   "2026-11-23",
+   "newest lake bar on the read day (purged)"
+  ],
+  "interim_read": "2027-11-22",
+  "final_read": "2028-11-20"
+ },
+ "reads": {
+  "interim": "2027-11-22",
+  "final": "2028-11-20"
+ },
+ "read_roles": {
+  "interim": "report only, no verdict",
+  "final": "verdict"
+ },
+ "tests": {
+  "F1": "🅰 UP exits: M − mean M of non-🅰 zone UP exits in the same cell (year-month × band × aq × dvq × zone-length tercile; L = ZB − Z0, terciles over all UP exits in the window)",
+  "F2": "Edge fire rows in 🅰 context: M − mean M of the same code's fires not in 🅰 context in the same cell (year-month × band × aq × dvq × code)",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "min_n": 300,
+ "min_days": 60,
+ "bar": {
+  "CONFIRMED": "final read: mean delta ≤ −0.5 AND block bound (mean block 20 d, upper, α 0.025 one-sided) < 0 AND median delta < 0 AND n ≥ 300 AND ≥ 60 days",
+  "WEAK": "mean delta ≤ −0.19 AND day-cluster upper bound < 0 (not CONFIRMED)",
+  "NULL": "otherwise (also when n < 300 or < 60 days)"
+ },
+ "descriptive": [
+  "price bands <21 / 21-89 / ≥89",
+  "liquid-500",
+  "median, drop-worst-3, months negative",
+  "raw Book60 mean/median, P(raw60 ≥ 30 %), max 60-bar run-up median vs base (ACC = lottery check)"
+ ],
+ "brain": "no change to the Brain or V4. A CONFIRMED final read may lead to a report-only 🅰 chip, only with the user's ✅.",
+ "seed": 20261124
+}
