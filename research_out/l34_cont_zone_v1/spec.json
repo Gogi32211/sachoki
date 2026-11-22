@@ -1,0 +1,26 @@
+{
+ "name": "L34_CONT_ZONE_V1",
+ "sealed": "2026-11-22",
+ "protocol": "v3 (raw % shown, market-excess decides at 0.19, eras reported not required); Book21 measuring unit on the Analytics-lake daily bars, entry next open after the event bar, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "research_out/zone_l34_tzl (describe.py + cont_outzone.py, descriptive MINE 2004-12): L34→L34 Z→T1 continuity inside a zone, full universe +0.93 [−0.05, 1.91] n 509 vs out of zone +0.50 n 1,079; liquid-500 in +2.60 n 100 vs out +0.75; band 21-89 in +1.23 / out +0.33. User approved the 5-line plan 2026-11-22 ('ki, daluqe da gaushvi').",
+ "prior": "The continuity edge itself (project_l34_continuity, 2026-07) was found on 2021-26 app data → HOLDOUT 2022-26 contaminated, descriptive only. MINE 2004-12 SEEN → reported only. VERIFY 2013-21 unread for this question → DECIDES.",
+ "question": "Is the L34→L34 Z→T1 continuity better when it fires inside an active zones_v2 box than (H1) all eligible bars and (H2) the same continuity outside zones? Side + for both.",
+ "definitions": "From the nightly store research_features/zone_pcross/daily.parquet (lsig = studio l_sig, tz = t_sig else z_sig, zone = zones_v2 index active at d, set from Z0 on). EVENT t: lsig[t] = 'L34' AND tz[t] ∈ {T1, T1G} AND lsig[t−1] = 'L34' AND tz[t−1] starts with 'Z' (same lake chain). IN = EVENT & zone[t] ≥ 0; OUT = EVENT & zone[t] < 0. Eligible = bk.ok & finite M & ≥ 200 bars of history & finite ret60 (close / close[t−60] − 1).",
+ "universe": "DECIDES: full Book21-eligible universe. Descriptive: liquid-500 (point-in-time top-500 close × avg_vol_20d among bk.ok rows that day).",
+ "cells": "day × band × ATR quintile (bk.aq) × ret60 quintile within the day; control for H1 = eligible non-EVENT bars",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "bk.in_window: whole Book60 horizon inside the window"},
+ "window_roles": {"MINE": "seen — reported only", "VERIFY": "DECIDES", "HOLDOUT": "descriptive only (edge found on 2021-26)"},
+ "tests": {"H1": "IN: M − mean M of eligible non-EVENT bars in the same cell", "H2": "mean(x_IN) − mean(x_OUT), x = M − the H1 cell mean; z-weights +x·N/n_IN, −x·N/n_OUT pooled for the day-block bootstrap", "k": 2, "alpha": 0.025},
+ "first_test": "(a) n(VERIFY IN) < 300 → STOP (underpowered). (b) VERIFY H1 mean < +0.19 → STOP (H2 not read).",
+ "first_test_min_n": 300,
+ "first_test_threshold": 0.19,
+ "bar": {
+  "SUPPORTED_H1": "VERIFY: mean ≥ +0.5 AND block bound (mean block 20 d) > 0 at α 0.025 one-sided AND median > 0 AND drop-top-3 > 0 AND ≥ 6/9 years positive AND ≥ 200 days AND ≥ 100 tickers",
+  "SUPPORTED_H2": "VERIFY: difference ≥ +0.5 AND block bound > 0 AND median x_IN > median x_OUT",
+  "WEAK": "VERIFY mean (difference) ≥ +0.19 AND day-cluster bound > 0 (not SUPPORTED)",
+  "NULL": "otherwise"
+ },
+ "descriptive": ["MINE (seen)", "HOLDOUT (contaminated)", "liquid-500", "price bands (21-89 = old load-bearing gate)", "box position tercile", "zone type ACC / REACC / OTHER", "OUT alone vs all bars", "median, drop-top-3, day-mean, +50 bp hurdle", "raw Book60 mean / median"],
+ "brain": "no change to the Brain or V4; SUPPORTED → candidate-audit, then a proposal only with the user's ✅",
+ "seed": 20261124
+}
