@@ -59,7 +59,6 @@ def main():
         U = E[(E.entry == entry) & (E.l500 if uni == "l500" else True)]
         T = {}
         for w in WIN:
-            V = U[Wm[w][U.index.map(lambda i: True) if False else np.ones(len(U), bool)] if False else U]
             V = U[bk.in_window(U.j.to_numpy(), *WIN[w])]; V = V[np.isfinite(V.M)]
             x = (V.M - V.groupby("cell").M.transform("mean"))[armmask.reindex(V.index).fillna(False).to_numpy()]
             X = V.loc[x.index]
