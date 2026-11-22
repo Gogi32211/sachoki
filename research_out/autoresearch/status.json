@@ -1,24 +1,19 @@
 {
- "at": "2026-11-21 22:14",
- "studies": 8,
+ "at": "2026-11-22 22:11",
+ "studies": 9,
  "verdicts": {
   "NULL": 4,
-  "STOP": 4
+  "STOP": 5
  },
  "queue": {
-  "done": 8,
-  "rejected_by_critic": 8,
+  "done": 9,
+  "rejected_by_critic": 9,
   "queued": 3
  },
  "alpha_wealth": 0.010202,
  "verify_tests": 4,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-12 23:25",
-   "note": "second firing 2026-11-12 23:25: tonight's study AR_004 already ran (22:25) — one study per night, nothing started; queue has 3 queued (I010-I012)",
-   "status": "skipped"
-  },
   {
    "at": "2026-11-17 15:29",
    "study": "ar_005_betting_against_beta",
@@ -135,6 +130,35 @@
    },
    "wealth": 0.010202,
    "minutes": 5.0
+  },
+  {
+   "at": "2026-11-22 22:11",
+   "study": "ar_009_long_term_reversal",
+   "name": "AR_009_LONG_TERM_REVERSAL",
+   "idea_id": "I017",
+   "question": "Do stocks in the day's bottom decile of the 12-month return that ended one year ago (months 13-24, last 12 months skipped) out-perform, and the top decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR-quintile matched?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_LTR_LOSER": "STOP",
+    "H2_LTR_WINNER": "STOP"
+   },
+   "mine": {
+    "H1_LTR_LOSER": {
+     "delta": -0.183,
+     "p_block": 0.78684,
+     "years_sign": "3/8",
+     "n": 364446
+    },
+    "H2_LTR_WINNER": {
+     "delta": 0.424,
+     "p_block": 0.96601,
+     "years_sign": "4/8",
+     "n": 363115
+    }
+   },
+   "verify": null,
+   "wealth": 0.010202,
+   "minutes": 1.8
   }
  ]
 }

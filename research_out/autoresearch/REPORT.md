@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-8 studies · {'NULL': 4, 'STOP': 4} · queue {'done': 8, 'rejected_by_critic': 8, 'queued': 3} · alpha wealth 0.010202 (start 0.025) · VERIFY tests 4
+9 studies · {'NULL': 4, 'STOP': 5} · queue {'done': 9, 'rejected_by_critic': 9, 'queued': 3} · alpha wealth 0.010202 (start 0.025) · VERIFY tests 4
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-11-22 22:11 | ar_009_long_term_reversal | Do stocks in the day's bottom decile of the 12-month return that ended one year ago (month | STOP | H1_LTR_LOSER -0.183/0.78684; H2_LTR_WINNER 0.424/0.96601 |  |
 | 2026-11-21 22:14 | ar_008_downside_beta | Do stocks in the day's top decile of 252-day downside-minus-upside beta (vs the equal-weig | NULL | H1_DNBETA_TOP -0.049/0.58328; H2_DNBETA_BOTTOM -0.32/0.09318 | H2_DNBETA_BOTTOM -0.027/0.45631 (0.002552) |
 | 2026-11-20 22:10 | ar_007_tax_loss_january_rebound | Do liquid stocks in the bottom decile of tax-year return (YTD loss on December days from t | STOP | H1_TAXLOSS -0.501/0.78944 |  |
 | 2026-11-19 23:42 | ar_006_price_delay_neglect | Do stocks in the day's top decile of Hou-Moskowitz price delay D1 (share of their 52-week  | STOP | H1_DELAY_TOP -0.175/0.78004; H2_DELAY_BOTTOM 0.11/0.72226 |  |
@@ -34,6 +35,8 @@
 | I014 | done | Price delay: stocks whose returns load on LAGGED market returns (Hou-Moskowitz D1 over 52  | 2 |
 | I015 | queued | Momentum life cycle: past-6-month winners with LOW turnover continue, winners with HIGH tu | 3 |
 | I016 | done | Tax-loss selling rebound: bottom decile of calendar-YTD return on the last ~10 sessions of | 2 |
-| I017 | queued | Long-term reversal: bottom decile of 24-month return skipping the last 1 month (losers) →  | 3 |
+| I017 | done | Long-term reversal: bottom decile of 24-month return skipping the last 1 month (losers) →  | 3 |
 | I018 | done | Downside beta: stocks whose returns co-move most with the market on DOWN-market days (252- | 2 |
-| I019 | queued | Quarter-end window dressing: quarter-to-date loser decile on the last 5 sessions of Mar/Ju | 3 |
+| I019 | rejected_by_critic | Quarter-end window dressing: quarter-to-date loser decile on the last 5 sessions of Mar/Ju | 3 |
+| I020 | queued | Llorente-Michaely-Saar-Wang: 5-day losers on abnormally HIGH volume in high-asymmetry name | 2 |
+| I021 | queued | Chordia-Subrahmanyam-Anshuman: high coefficient of variation of 12-month $-volume → lower  | 3 |

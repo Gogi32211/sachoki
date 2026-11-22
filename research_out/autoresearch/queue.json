@@ -295,8 +295,12 @@
   "side": "H1 +1 (loser decile), H2 −1 (winner decile)",
   "novelty": "grep long-term reversal/debondt/ret36 → nothing; RESID_MOM was 12-1 residual momentum (other horizon/sign), MOM60 is 3-month momentum. Critic: overlap with 52-week-high distance (MAXHIGH_FWD) must be stated.",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-11-19"
+  "status": "done",
+  "created": "2026-11-19",
+  "study": "ar_009_long_term_reversal",
+  "seal": "6edc421b018a6e16",
+  "updated": "2026-11-22 22:11",
+  "verdict": "STOP"
  },
  {
   "id": "I018",
@@ -329,7 +333,38 @@
   "side": "+1 booster",
   "novelty": "Different actor (institutions, reporting dates) from AR_007 tax-loss (taxable individuals, Dec). Critic MUST decide whether it is a calendar knob-variant of AR_007 — if AR_007 rejects, a non-December loser arm is only legitimate as its own mechanism; December excluded to avoid overlap.",
   "priority": 3,
+  "status": "rejected_by_critic",
+  "created": "2026-11-20",
+  "critic": "critic 2026-11-22: structurally a calendar knob-variant of AR_007 (loser decile × end-of-period window, same liquidity-provision-reversal claim, different month); AR_007's loser arm REVERSED (losers keep losing over the 60-bar Book), so a non-December rerun is tuning across studies, not a new mechanism."
+ },
+ {
+  "id": "I020",
+  "slug": "volume_return_dynamics",
+  "title": "Llorente-Michaely-Saar-Wang: 5-day losers on abnormally HIGH volume in high-asymmetry names continue down (veto) vs. reversal in low-asymmetry names",
+  "mechanism": "Volume with a price move is either hedging/liquidity-driven (reverses — liquidity providers paid) or informed (continues — uninformed counterparties lose). Information asymmetry (proxy: small $-volume, high idiosyncratic share) decides which; uninformed liquidity providers lose to informed sellers in asymmetric names.",
+  "source": "Llorente, Michaely, Saar & Wang (2002) RFS 'Dynamic volume-return relation of individual stocks'; Campbell-Grossman-Wang (1993) QJE",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close, volume, avg_vol_20d)"
+  ],
+  "side": "H1 −1 (high-asym ∧ high-volume loser), H2 +1 (low-asym ∧ high-volume loser)",
+  "novelty": "critic must check VOLUME_MAGNITUDE (single-bar 1D spike, inverted-U), 'buy quality dips' human edges and ATR matching; the interaction (asymmetry × volume × return sign) is untested by grep llorente → nothing.",
+  "priority": 2,
   "status": "queued",
-  "created": "2026-11-20"
+  "created": "2026-11-22"
+ },
+ {
+  "id": "I021",
+  "slug": "turnover_variability",
+  "title": "Chordia-Subrahmanyam-Anshuman: high coefficient of variation of 12-month $-volume → lower returns (veto)",
+  "mechanism": "Stocks whose liquidity is erratic are harder to price; Chordia et al. found the CV of turnover is NEGATIVELY priced, opposite to a liquidity-risk premium — investors who overpay for volatile-liquidity (attention-spike) names lose to steady holders.",
+  "source": "Chordia, Subrahmanyam & Anshuman (2001) JFE 'Trading activity and expected stock returns'; Pereira-Zhang (2010) JFQA",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close, volume)"
+  ],
+  "side": "H1 −1 (top-decile CV), H2 +1 (bottom-decile CV)",
+  "novelty": "grep 'coefficient of variation'/turnover CV → nothing; critic must check overlap with AR_002 MAX (attention) and I015 turnover level.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-22"
  }
 ]
