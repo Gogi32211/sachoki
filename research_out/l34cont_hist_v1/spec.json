@@ -1,0 +1,24 @@
+{
+ "name": "L34CONT_HIST_V1",
+ "sealed": "2026-11-22",
+ "protocol": "v2-bar audit on the v3 measuring unit: Book21 on the Analytics-lake daily bars, entry next open, Book60 exit; M = Book60 raw − same-day mean of all eligible bars; the deciding x = M − cell mean of the control",
+ "origin": "Live core setup 🏆L34→L34 (backend/edge_replay.py E_l34cont, Brain seed_chat 'l34cont' core long, V4 x_edge_l34cont 5, board code 🏆L34C). Found 2026-07-25 on 2021-26 app data (+2.60 raw, $21-89). L34_CONT_ZONE_V1 (seal 164c6dfc1d013fbd) showed a close variant ≈ 0 / negative under trend-matched cells (VERIFY out of zone +0.57, 2022-26 −0.07 / −1.17). Audits disagree: AUDIT_ATR_V1 ✅, BOOK_AUDIT_V2 WEAK. User approved the 5-line plan 2026-11-22 ('ki, daluqe da gaushvi').",
+ "prior": "No clean window: 2021-26 = discovery; a close variant (T1/T1G, all prices, split by zone) was read today on 2004-12 and 2013-21. This is a sealed AUDIT of a live rule, not a discovery test — the verdict is read conservatively.",
+ "question": "Does the live 🏆L34→L34 (T1 bar, prior bar any Z code, L34 on both bars, close $21-377) beat (H1) all eligible bars and (H2) T1 bars with L34 whose prior bar is not an L34 Z bar, inside day × band × ATR-q × ret60-q cells, over 2004-21? Side +.",
+ "definitions": "EVENT = official hist fires research_out/edge_hist_v1/fires.parquet setup '🏆L34→L34' (raw sym, d), 2004-01-02..2021-09-30, mapped to the lake frame. Recompute (contract + H2 control) from the studio hist DB (studio_analytics_hist.duckdb, READ_ONLY, ≤ 2021, first row per (ticker, date) ordered by universe, t_sig, z_sig, l_sig): E[t] = t_sig[t] = 'T1' AND z_sig[t−1] ≠ '' AND l_sig[t−1] = 'L34' AND l_sig[t] = 'L34' AND 21 ≤ close[t] ≤ 377 (same lake chain). CTRL_H2[t] = t_sig[t] = 'T1' AND l_sig[t] = 'L34' AND 21 ≤ close ≤ 377 AND NOT (z_sig[t−1] ≠ '' AND l_sig[t−1] = 'L34'). Eligible = bk.ok & finite M & ≥ 200 bars of history & finite ret60.",
+ "universe": "full Book21-eligible universe (the live rule has no liquidity filter beyond the Book21 floor)",
+ "cells": "day × band × ATR quintile × ret60 quintile within the day; H1 control = eligible non-EVENT bars; H2 control = CTRL_H2 bars",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"], "POOLED": ["2004-01-02", "2021-09-30"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "bk.in_window: whole Book60 horizon inside the window"},
+ "window_roles": {"POOLED": "DECIDES (v2 bar)", "MINE / VERIFY": "both must carry the claimed sign", "HOLDOUT": "descriptive only (discovery window; live board fires EDGEP 🏆L34C from data/brain_edge_fires.parquet)"},
+ "tests": {"H1": "EVENT x = M − mean M of eligible non-EVENT bars in the same cell", "H2": "EVENT x = M − mean M of CTRL_H2 bars in the same cell", "k": 2, "alpha": 0.025},
+ "first_test": "(a) data path: share of hist fires reproduced by the recompute AND share of recomputed events present in the hist fires, both ≥ 0.90 (2004-21) — else STOP. (b) POOLED H1 < 200 event days → STOP.",
+ "first_test_agreement": 0.90,
+ "bar": {
+  "SUPPORTED": "POOLED 2004-21: mean x ≥ +0.5 AND block bound (mean block 20 d) > 0 at α 0.025 one-sided AND MINE mean > 0 AND VERIFY mean > 0 AND ≥ 12/18 years positive AND max year share ≤ 0.25 AND ≥ 200 days AND ≥ 100 tickers",
+  "WEAK": "POOLED mean ≥ +0.3 AND day-cluster bound > 0 (not SUPPORTED)",
+  "NULL": "otherwise"
+ },
+ "descriptive": ["+RS variant (hist setup '🏆L34→L34+RS')", "price bands", "in / out of zone (store zone ≥ 0)", "zone type ACC / REACC / OTHER", "HOLDOUT 2022-26 live fires (EDGEP 🏆L34C)", "raw Book60 mean / median and plain M (no cell) — reconcile with the 07-25 numbers", "+50 bp hurdle, top-20 tickers removed, per-year table, day-mean"],
+ "decision": "H1 NULL → ask the user (✅) to move 🏆L34C / l34cont from Brain 'core' to report-only and lower V4 x_edge_l34cont; nothing changes without that ✅",
+ "seed": 20261124
+}
