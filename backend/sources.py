@@ -113,7 +113,7 @@ BAR_FORBIDDEN = {
                  "final_bull_score")},
     **{c: "a tier/zone we assigned" for c in ("gog_tier", "beta_zone", "rtb_phase",
                                               "mcap_bucket", "prebreak_v2_band",
-                                              "acc_exit_class", "aes_stage", "final_regime")},
+                                              "aes_stage", "final_regime")},
     **{c: "OUR forward label — bakes in a horizon this study should re-make from OHLC"
        for c in ("fwd_1d", "fwd_3d", "fwd_5d", "fwd_10d", "fwd_20d", "fwd_30d", "fwd_60d",
                  "fwd_90d", "mfe_5d", "mfe_10d", "mfe_20d", "mfe_30d", "mfe_60d",
@@ -121,7 +121,7 @@ BAR_FORBIDDEN = {
                  "fwd_swing_ret_5", "fwd_swing_bars_3", "fwd_swing_bars_5",
                  "pct_to_next_hl_3", "pct_to_next_hh_3", "pct_to_next_hl_5",
                  "pct_to_next_hh_5", "bars_to_next_hl_3", "bars_to_next_hh_3",
-                 "bars_to_next_hl_5", "bars_to_next_hh_5", "acc_exit_in_n",
+                 "bars_to_next_hl_5", "bars_to_next_hh_5", "acc_exit_in_n", "acc_exit_class",
                  "next_pivot_is_hl_3", "next_pivot_is_hh_3", "next_pivot_is_hl_5",
                  "next_pivot_is_hh_5")},
 }

@@ -12,7 +12,8 @@ events      SPRING · UT · ST(B) · UT(B) · LPS · LPSY · ATTACK↑/↓ (thru
             CEIL×n / FLOOR×n · BC / SC (anchor) · AR (box confirmed)
 fields      tr_dir (UP after rise · DOWN after fall · FLAT), tr_kind (IMPULSE / DRIFT), tr_lo, tr_hi, tr_ceil, tr_floor, tr_pos
             (L / M / U third of lo..hi), tr_age (bars since the box was confirmed), tr_id, tr_ev (events on this bar), tr_wait
-            (anchor seen, AR not yet: 'BC' / 'SC')."""
+            (anchor seen, AR not yet: 'BC' / 'SC'), tr_phase (Wyckoff A-E) and tr_type (A / RA / D / RD + schematic '#1' trap /
+            '#2' no trap; '?' while live, confirmed on the exit bar) — see _phases() below."""
 from __future__ import annotations
 
 import numpy as np
@@ -149,7 +150,64 @@ def compute(h, l, c) -> list[dict | None]:
             if bar_ev[t]:
                 d["tr_ev"] = list(dict.fromkeys(bar_ev[t]))
             out[t] = d or None
+    _phases(out, c)
     return out
+
+
+# ── Wyckoff phase A-E + schematic type (2026-11-23, user "minda vicode romeli tipis Wyckoff akumulacia an distribuciaa") ─────
+# Derived from the TR events above, no new detection, causal (each bar uses only its own and earlier bars):
+#   A  anchor seen (BC / SC, waiting for AR) and the AR bar          B  inside the box, no phase-C test yet
+#   C  the first test ≥ PHB bars after the AR: SPRING / UT (trap, schematic #1) or LPS / LPSY (no trap, #2); stays C until D
+#   D  after C: price reaches the far third (U after a SPRING / LPS, L after a UT / LPSY) or the box exits (SOS / SOW bar)
+#   E  bars after the exit while the close stays beyond the old box edge (≤ 40 bars, until a new anchor / box)
+# tr_type while the box is live = the hypothesis from context + the C test (A? RA? D? RD?, '#1' trap / '#2' no trap), e.g. 'A#1?';
+# on the exit bar and through E = the confirmed name NAMES[(dir, exit side)] + '#1' if the C test was the trap on the exit side
+# (SPRING → SOS, UT → SOW), '#2' if it was the LPS / LPSY or there was no test, '✗' if the test pointed the other way.
+def _phases(out: list, c) -> None:
+    box = None; post = None
+    for t, d in enumerate(out):
+        ev = (d or {}).get("tr_ev") or []
+        ex = next((e for e in ev if e.startswith("SOS→") or e.startswith("SOW→")), None)
+        if d and (d.get("tr_wait") or "AR" in ev) and not ex:
+            post = None
+            if "AR" in ev and d.get("tr_id"):
+                box = {"id": d["tr_id"], "dir": d["tr_dir"], "c": None, "d": False}
+            d["tr_phase"] = "A"; continue
+        if ex and box is not None:
+            side = "UP" if ex.startswith("SOS") else "DOWN"; name = NAMES.get((box["dir"], side), "?")
+            trap = "SPRING" if side == "UP" else "UT"; mine = ("SPRING", "LPS") if side == "UP" else ("UT", "LPSY")
+            sch = "#1" if box["c"] == trap else "#2" if box["c"] in (None, *mine) else "✗"
+            prev = out[t - 1] or {}
+            post = {"type": name + sch, "side": side, "edge": prev.get("tr_hi") if side == "UP" else prev.get("tr_lo"), "t": t}
+            d = d or {}; out[t] = d; d["tr_phase"] = "D"; d["tr_type"] = post["type"]; box = None; continue
+        if d and d.get("tr_id"):
+            if box is None or box["id"] != d["tr_id"]:
+                box = {"id": d["tr_id"], "dir": d["tr_dir"], "c": None, "d": False}
+            post = None
+            if box["c"] is None and (d.get("tr_age") or 0) >= PHB:          # a test inside the first PHB bars is still phase B
+                hit = next((e for e in ("SPRING", "UT", "LPS", "LPSY") if e in ev), None)
+                if hit:
+                    box["c"] = hit
+            if box["c"] and not box["d"]:
+                up_side = box["c"] in ("SPRING", "LPS")
+                if (up_side and d.get("tr_pos") == "U") or (not up_side and d.get("tr_pos") == "L"):
+                    box["d"] = True
+            d["tr_phase"] = "D" if box["d"] else "C" if box["c"] else "B"
+            if box["dir"] == "FLAT":
+                d["tr_type"] = "BASE?"
+            elif box["c"] is None:
+                d["tr_type"] = "A/RD?" if box["dir"] == "DOWN" else "RA/D?"
+            else:
+                up_side = box["c"] in ("SPRING", "LPS"); nm = NAMES[(box["dir"], "UP" if up_side else "DOWN")]
+                d["tr_type"] = nm + ("#1" if box["c"] in ("SPRING", "UT") else "#2") + "?"
+            continue
+        if post and t - post["t"] <= 40 and post["edge"] is not None and np.isfinite(c[t]) and \
+                ((post["side"] == "UP" and c[t] > post["edge"]) or (post["side"] == "DOWN" and c[t] < post["edge"])):
+            d = d or {}; out[t] = d; d["tr_phase"] = "E"; d["tr_type"] = post["type"]
+        else:
+            post = None
+            if not (d and d.get("tr_id")):
+                box = None
 
 
 def attach_bars(result: list, ticker: str | None = None) -> None:
