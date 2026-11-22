@@ -1,0 +1,2534 @@
+{
+ "note": "descriptive MINE 2004-12",
+ "first_test": {
+  "liquid500": {
+   "REACC_vs_other_UP_exits_momentum_cells": 0.683,
+   "REACC_resid_rel": 0.542,
+   "n_REACC_E1": 2573,
+   "STOP_REACC_is_momentum": false
+  },
+  "all": {
+   "REACC_vs_other_UP_exits_momentum_cells": 0.546,
+   "REACC_resid_rel": 0.436,
+   "n_REACC_E1": 11427
+  }
+ },
+ "tables": {
+  "liquid500": {
+   "E1": [
+    {
+     "group": "E1 type REACC",
+     "n": 2573,
+     "days": 986,
+     "raw60": 0.06,
+     "raw_med": -0.17,
+     "M": 0.383,
+     "resid": 0.517,
+     "ci": [
+      -0.03,
+      0.98
+     ],
+     "resid_med": -0.1,
+     "drop3": 0.41,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E1 type ACC",
+     "n": 1346,
+     "days": 524,
+     "raw60": 0.65,
+     "raw_med": -5.63,
+     "M": -1.796,
+     "resid": -0.021,
+     "ci": [
+      -0.79,
+      0.87
+     ],
+     "resid_med": -0.21,
+     "drop3": -0.203,
+     "yrs+": "3/9"
+    },
+    {
+     "group": "E1 type OTHER",
+     "n": 7458,
+     "days": 1556,
+     "raw60": 0.15,
+     "raw_med": 0.4,
+     "M": -0.707,
+     "resid": -0.252,
+     "ci": [
+      -0.5,
+      -0.0
+     ],
+     "resid_med": -0.23,
+     "drop3": -0.285,
+     "yrs+": "3/9"
+    },
+    {
+     "group": "E1 type NA",
+     "n": 1115,
+     "days": 351,
+     "raw60": 0.85,
+     "raw_med": 0.55,
+     "M": 0.341,
+     "resid": 0.518,
+     "ci": [
+      -0.22,
+      1.23
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.338,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E1 REACC base 1",
+     "n": 1142,
+     "days": 619,
+     "raw60": 0.83,
+     "raw_med": 0.69,
+     "M": 0.449,
+     "resid": 0.793,
+     "ci": [
+      0.06,
+      1.51
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.635,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC base 2",
+     "n": 660,
+     "days": 430,
+     "raw60": 0.01,
+     "raw_med": -0.37,
+     "M": 0.604,
+     "resid": 0.707,
+     "ci": [
+      -0.35,
+      1.65
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.433,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC base 3+",
+     "n": 771,
+     "days": 494,
+     "raw60": -1.03,
+     "raw_med": -1.74,
+     "M": 0.097,
+     "resid": -0.055,
+     "ci": [
+      -1.04,
+      0.87
+     ],
+     "resid_med": -1.17,
+     "drop3": -0.383,
+     "yrs+": "3/8"
+    },
+    {
+     "group": "E1 REACC prior advance r120 low",
+     "n": 858,
+     "days": 571,
+     "raw60": -0.38,
+     "raw_med": -0.48,
+     "M": 0.113,
+     "resid": -0.061,
+     "ci": [
+      -0.94,
+      0.69
+     ],
+     "resid_med": -0.53,
+     "drop3": -0.216,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E1 REACC prior advance r120 mid",
+     "n": 857,
+     "days": 525,
+     "raw60": 0.52,
+     "raw_med": 0.08,
+     "M": 0.925,
+     "resid": 1.15,
+     "ci": [
+      0.23,
+      1.97
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.922,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC prior advance r120 high",
+     "n": 858,
+     "days": 534,
+     "raw60": 0.06,
+     "raw_med": -0.21,
+     "M": 0.112,
+     "resid": 0.462,
+     "ci": [
+      -0.59,
+      1.48
+     ],
+     "resid_med": -0.27,
+     "drop3": 0.175,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC depth off high low",
+     "n": 858,
+     "days": 527,
+     "raw60": -0.71,
+     "raw_med": -0.11,
+     "M": 0.096,
+     "resid": 0.318,
+     "ci": [
+      -0.43,
+      1.05
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.154,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E1 REACC depth off high mid",
+     "n": 857,
+     "days": 520,
+     "raw60": -0.71,
+     "raw_med": -1.09,
+     "M": 0.16,
+     "resid": 0.397,
+     "ci": [
+      -0.57,
+      1.38
+     ],
+     "resid_med": -0.26,
+     "drop3": 0.161,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC depth off high high",
+     "n": 858,
+     "days": 526,
+     "raw60": 1.62,
+     "raw_med": -0.01,
+     "M": 0.893,
+     "resid": 0.836,
+     "ci": [
+      -0.04,
+      1.8
+     ],
+     "resid_med": -0.21,
+     "drop3": 0.583,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC box width low",
+     "n": 858,
+     "days": 514,
+     "raw60": -0.14,
+     "raw_med": 0.3,
+     "M": 0.559,
+     "resid": 1.032,
+     "ci": [
+      0.48,
+      1.62
+     ],
+     "resid_med": 0.32,
+     "drop3": 0.906,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E1 REACC box width mid",
+     "n": 857,
+     "days": 512,
+     "raw60": 0.28,
+     "raw_med": 0.16,
+     "M": 0.26,
+     "resid": 0.239,
+     "ci": [
+      -0.58,
+      1.2
+     ],
+     "resid_med": -0.13,
+     "drop3": 0.03,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E1 REACC box width high",
+     "n": 858,
+     "days": 533,
+     "raw60": 0.06,
+     "raw_med": -5.11,
+     "M": 0.33,
+     "resid": 0.28,
+     "ci": [
+      -0.85,
+      1.39
+     ],
+     "resid_med": -1.8,
+     "drop3": -0.017,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E1 REACC duration low",
+     "n": 858,
+     "days": 508,
+     "raw60": -0.42,
+     "raw_med": -1.08,
+     "M": 0.219,
+     "resid": 0.182,
+     "ci": [
+      -0.64,
+      1.07
+     ],
+     "resid_med": -0.79,
+     "drop3": -0.034,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E1 REACC duration mid",
+     "n": 857,
+     "days": 530,
+     "raw60": -0.13,
+     "raw_med": -0.15,
+     "M": 0.17,
+     "resid": 0.52,
+     "ci": [
+      -0.27,
+      1.35
+     ],
+     "resid_med": -0.26,
+     "drop3": 0.352,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC duration high",
+     "n": 858,
+     "days": 521,
+     "raw60": 0.74,
+     "raw_med": 0.39,
+     "M": 0.761,
+     "resid": 0.849,
+     "ci": [
+      -0.06,
+      1.81
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.544,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC exit volume low",
+     "n": 858,
+     "days": 510,
+     "raw60": 0.38,
+     "raw_med": 0.03,
+     "M": 0.634,
+     "resid": 0.935,
+     "ci": [
+      0.15,
+      1.74
+     ],
+     "resid_med": -0.19,
+     "drop3": 0.716,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC exit volume mid",
+     "n": 857,
+     "days": 514,
+     "raw60": -0.29,
+     "raw_med": -0.47,
+     "M": -0.109,
+     "resid": 0.135,
+     "ci": [
+      -0.8,
+      1.05
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.128,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC exit volume high",
+     "n": 858,
+     "days": 548,
+     "raw60": 0.11,
+     "raw_med": -0.3,
+     "M": 0.624,
+     "resid": 0.48,
+     "ci": [
+      -0.55,
+      1.49
+     ],
+     "resid_med": -0.11,
+     "drop3": 0.247,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC vol-side DEMAND",
+     "n": 1034,
+     "days": 615,
+     "raw60": 0.19,
+     "raw_med": -0.15,
+     "M": 0.933,
+     "resid": 0.895,
+     "ci": [
+      0.09,
+      1.83
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.63,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC vol-side MIXED",
+     "n": 1046,
+     "days": 603,
+     "raw60": -0.26,
+     "raw_med": -0.72,
+     "M": 0.005,
+     "resid": 0.047,
+     "ci": [
+      -0.72,
+      0.84
+     ],
+     "resid_med": -0.66,
+     "drop3": -0.115,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E1 REACC vol-side SUPPLY",
+     "n": 493,
+     "days": 358,
+     "raw60": 0.5,
+     "raw_med": 0.53,
+     "M": 0.033,
+     "resid": 0.719,
+     "ci": [
+      -0.31,
+      1.7
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.507,
+     "yrs+": "5/9"
+    }
+   ],
+   "E2": [
+    {
+     "group": "E2 type REACC",
+     "n": 4373,
+     "days": 1434,
+     "raw60": 0.67,
+     "raw_med": 0.2,
+     "M": 0.4,
+     "resid": 0.173,
+     "ci": [
+      -0.24,
+      0.59
+     ],
+     "resid_med": -0.56,
+     "drop3": 0.114,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 type ACC",
+     "n": 2485,
+     "days": 862,
+     "raw60": 0.33,
+     "raw_med": -15.15,
+     "M": -0.189,
+     "resid": 0.067,
+     "ci": [
+      -0.68,
+      0.74
+     ],
+     "resid_med": -2.25,
+     "drop3": -0.064,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 type OTHER",
+     "n": 13395,
+     "days": 1929,
+     "raw60": 0.58,
+     "raw_med": 0.66,
+     "M": -0.085,
+     "resid": -0.14,
+     "ci": [
+      -0.35,
+      0.05
+     ],
+     "resid_med": -0.58,
+     "drop3": -0.154,
+     "yrs+": "3/9"
+    },
+    {
+     "group": "E2 type NA",
+     "n": 1983,
+     "days": 485,
+     "raw60": 0.04,
+     "raw_med": -0.71,
+     "M": 0.753,
+     "resid": 0.478,
+     "ci": [
+      -0.1,
+      1.11
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.297,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC base 1",
+     "n": 1942,
+     "days": 950,
+     "raw60": 1.25,
+     "raw_med": 0.77,
+     "M": 0.425,
+     "resid": 0.159,
+     "ci": [
+      -0.4,
+      0.7
+     ],
+     "resid_med": -0.38,
+     "drop3": 0.054,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC base 2",
+     "n": 1089,
+     "days": 682,
+     "raw60": 1.08,
+     "raw_med": 0.39,
+     "M": 0.882,
+     "resid": 0.692,
+     "ci": [
+      -0.07,
+      1.51
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.519,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 REACC base 3+",
+     "n": 1342,
+     "days": 782,
+     "raw60": -0.5,
+     "raw_med": -1.23,
+     "M": -0.026,
+     "resid": -0.226,
+     "ci": [
+      -0.98,
+      0.47
+     ],
+     "resid_med": -1.18,
+     "drop3": -0.386,
+     "yrs+": "2/8"
+    },
+    {
+     "group": "E2 REACC prior advance r120 low",
+     "n": 1458,
+     "days": 868,
+     "raw60": 0.52,
+     "raw_med": 0.3,
+     "M": 0.429,
+     "resid": 0.23,
+     "ci": [
+      -0.39,
+      0.78
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.114,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E2 REACC prior advance r120 mid",
+     "n": 1457,
+     "days": 848,
+     "raw60": 0.76,
+     "raw_med": 0.31,
+     "M": 0.625,
+     "resid": 0.109,
+     "ci": [
+      -0.63,
+      0.85
+     ],
+     "resid_med": -0.74,
+     "drop3": -0.052,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC prior advance r120 high",
+     "n": 1458,
+     "days": 822,
+     "raw60": 0.72,
+     "raw_med": 0.08,
+     "M": 0.147,
+     "resid": 0.182,
+     "ci": [
+      -0.65,
+      0.93
+     ],
+     "resid_med": -0.98,
+     "drop3": 0.058,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E2 REACC depth off high low",
+     "n": 1458,
+     "days": 777,
+     "raw60": 0.16,
+     "raw_med": 0.46,
+     "M": 0.334,
+     "resid": 0.585,
+     "ci": [
+      0.01,
+      1.19
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.481,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 REACC depth off high mid",
+     "n": 1457,
+     "days": 826,
+     "raw60": 0.37,
+     "raw_med": -0.03,
+     "M": 0.282,
+     "resid": -0.202,
+     "ci": [
+      -0.9,
+      0.42
+     ],
+     "resid_med": -0.97,
+     "drop3": -0.327,
+     "yrs+": "3/9"
+    },
+    {
+     "group": "E2 REACC depth off high high",
+     "n": 1458,
+     "days": 802,
+     "raw60": 1.47,
+     "raw_med": -0.68,
+     "M": 0.585,
+     "resid": 0.137,
+     "ci": [
+      -0.71,
+      0.95
+     ],
+     "resid_med": -1.13,
+     "drop3": -0.024,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 REACC box width low",
+     "n": 1458,
+     "days": 799,
+     "raw60": 0.41,
+     "raw_med": 0.55,
+     "M": 0.191,
+     "resid": 0.758,
+     "ci": [
+      0.27,
+      1.24
+     ],
+     "resid_med": 0.42,
+     "drop3": 0.665,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 REACC box width mid",
+     "n": 1457,
+     "days": 799,
+     "raw60": 1.29,
+     "raw_med": 1.32,
+     "M": 0.904,
+     "resid": 0.178,
+     "ci": [
+      -0.53,
+      0.91
+     ],
+     "resid_med": -0.6,
+     "drop3": 0.066,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E2 REACC box width high",
+     "n": 1458,
+     "days": 815,
+     "raw60": 0.31,
+     "raw_med": -5.82,
+     "M": 0.107,
+     "resid": -0.416,
+     "ci": [
+      -1.46,
+      0.54
+     ],
+     "resid_med": -2.52,
+     "drop3": -0.572,
+     "yrs+": "2/9"
+    },
+    {
+     "group": "E2 REACC vol-side DEMAND",
+     "n": 1672,
+     "days": 895,
+     "raw60": 0.63,
+     "raw_med": 0.25,
+     "M": 0.542,
+     "resid": 0.235,
+     "ci": [
+      -0.39,
+      0.91
+     ],
+     "resid_med": -0.43,
+     "drop3": 0.092,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC vol-side MIXED",
+     "n": 1768,
+     "days": 926,
+     "raw60": 0.62,
+     "raw_med": -0.21,
+     "M": 0.378,
+     "resid": 0.098,
+     "ci": [
+      -0.56,
+      0.77
+     ],
+     "resid_med": -0.85,
+     "drop3": -0.021,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC vol-side SUPPLY",
+     "n": 933,
+     "days": 626,
+     "raw60": 0.81,
+     "raw_med": 0.73,
+     "M": 0.189,
+     "resid": 0.206,
+     "ci": [
+      -0.56,
+      1.1
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.043,
+     "yrs+": "6/9"
+    }
+   ],
+   "E3": [
+    {
+     "group": "E3 type REACC",
+     "n": 1339,
+     "days": 772,
+     "raw60": 0.26,
+     "raw_med": 0.11,
+     "M": 0.58,
+     "resid": 0.841,
+     "ci": [
+      0.22,
+      1.48
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.749,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E3 type ACC",
+     "n": 760,
+     "days": 358,
+     "raw60": 0.98,
+     "raw_med": -2.79,
+     "M": -1.834,
+     "resid": -0.437,
+     "ci": [
+      -1.47,
+      0.55
+     ],
+     "resid_med": -0.14,
+     "drop3": -0.691,
+     "yrs+": "2/9"
+    },
+    {
+     "group": "E3 type OTHER",
+     "n": 3794,
+     "days": 1423,
+     "raw60": -0.13,
+     "raw_med": 0.13,
+     "M": -0.766,
+     "resid": -0.222,
+     "ci": [
+      -0.54,
+      0.11
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.264,
+     "yrs+": "3/9"
+    },
+    {
+     "group": "E3 type NA",
+     "n": 590,
+     "days": 247,
+     "raw60": 1.0,
+     "raw_med": 0.63,
+     "M": 0.257,
+     "resid": 0.079,
+     "ci": [
+      -0.72,
+      0.89
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.035,
+     "yrs+": "3/9"
+    },
+    {
+     "group": "E3 REACC base 1",
+     "n": 613,
+     "days": 442,
+     "raw60": 1.22,
+     "raw_med": 0.86,
+     "M": 0.929,
+     "resid": 0.921,
+     "ci": [
+      0.02,
+      1.77
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.741,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC base 2",
+     "n": 338,
+     "days": 269,
+     "raw60": 0.46,
+     "raw_med": 0.13,
+     "M": 0.749,
+     "resid": 1.061,
+     "ci": [
+      -0.13,
+      2.3
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.857,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC base 3+",
+     "n": 388,
+     "days": 304,
+     "raw60": -1.41,
+     "raw_med": -2.12,
+     "M": -0.118,
+     "resid": 0.523,
+     "ci": [
+      -0.67,
+      1.67
+     ],
+     "resid_med": -0.54,
+     "drop3": 0.167,
+     "yrs+": "4/8"
+    },
+    {
+     "group": "E3 REACC prior advance r120 low",
+     "n": 446,
+     "days": 359,
+     "raw60": -0.01,
+     "raw_med": 0.03,
+     "M": 0.683,
+     "resid": 0.862,
+     "ci": [
+      -0.21,
+      1.98
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.587,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC prior advance r120 mid",
+     "n": 446,
+     "days": 358,
+     "raw60": 0.3,
+     "raw_med": 0.3,
+     "M": 0.623,
+     "resid": 0.708,
+     "ci": [
+      -0.37,
+      1.76
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.485,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC prior advance r120 high",
+     "n": 447,
+     "days": 344,
+     "raw60": 0.49,
+     "raw_med": -0.35,
+     "M": 0.434,
+     "resid": 0.952,
+     "ci": [
+      -0.08,
+      2.14
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.637,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC depth off high low",
+     "n": 446,
+     "days": 334,
+     "raw60": 0.44,
+     "raw_med": 0.87,
+     "M": 1.151,
+     "resid": 1.273,
+     "ci": [
+      0.32,
+      2.18
+     ],
+     "resid_med": 0.48,
+     "drop3": 1.071,
+     "yrs+": "9/9"
+    },
+    {
+     "group": "E3 REACC depth off high mid",
+     "n": 446,
+     "days": 340,
+     "raw60": -0.41,
+     "raw_med": -0.3,
+     "M": 0.074,
+     "resid": 0.188,
+     "ci": [
+      -0.92,
+      1.22
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.007,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E3 REACC depth off high high",
+     "n": 447,
+     "days": 345,
+     "raw60": 0.76,
+     "raw_med": -1.24,
+     "M": 0.515,
+     "resid": 1.061,
+     "ci": [
+      -0.02,
+      2.22
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.699,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC box width low",
+     "n": 446,
+     "days": 324,
+     "raw60": 0.36,
+     "raw_med": 1.23,
+     "M": 1.17,
+     "resid": 1.432,
+     "ci": [
+      0.64,
+      2.15
+     ],
+     "resid_med": 0.68,
+     "drop3": 1.309,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E3 REACC box width mid",
+     "n": 446,
+     "days": 350,
+     "raw60": -0.01,
+     "raw_med": 0.07,
+     "M": -0.077,
+     "resid": -0.066,
+     "ci": [
+      -1.26,
+      1.14
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.376,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC box width high",
+     "n": 447,
+     "days": 354,
+     "raw60": 0.43,
+     "raw_med": -3.74,
+     "M": 0.647,
+     "resid": 1.156,
+     "ci": [
+      -0.04,
+      2.57
+     ],
+     "resid_med": -0.15,
+     "drop3": 0.813,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E3 REACC duration low",
+     "n": 446,
+     "days": 352,
+     "raw60": 0.08,
+     "raw_med": -0.87,
+     "M": 0.799,
+     "resid": 0.852,
+     "ci": [
+      -0.15,
+      2.07
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.59,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC duration mid",
+     "n": 446,
+     "days": 342,
+     "raw60": -0.05,
+     "raw_med": 0.02,
+     "M": 0.466,
+     "resid": 0.85,
+     "ci": [
+      -0.19,
+      2.0
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.601,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC duration high",
+     "n": 447,
+     "days": 351,
+     "raw60": 0.76,
+     "raw_med": 0.96,
+     "M": 0.475,
+     "resid": 0.82,
+     "ci": [
+      -0.15,
+      1.77
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.515,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC exit volume low",
+     "n": 446,
+     "days": 342,
+     "raw60": 1.17,
+     "raw_med": 1.06,
+     "M": 1.101,
+     "resid": 1.133,
+     "ci": [
+      0.09,
+      2.08
+     ],
+     "resid_med": 0.01,
+     "drop3": 0.933,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC exit volume mid",
+     "n": 446,
+     "days": 360,
+     "raw60": -0.21,
+     "raw_med": -0.27,
+     "M": 0.332,
+     "resid": 0.858,
+     "ci": [
+      -0.18,
+      2.01
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.498,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC exit volume high",
+     "n": 447,
+     "days": 342,
+     "raw60": -0.17,
+     "raw_med": -0.4,
+     "M": 0.307,
+     "resid": 0.532,
+     "ci": [
+      -0.63,
+      1.61
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.293,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC vol-side DEMAND",
+     "n": 510,
+     "days": 397,
+     "raw60": 0.71,
+     "raw_med": 0.76,
+     "M": 1.528,
+     "resid": 1.347,
+     "ci": [
+      0.28,
+      2.32
+     ],
+     "resid_med": 0.0,
+     "drop3": 1.197,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC vol-side MIXED",
+     "n": 550,
+     "days": 409,
+     "raw60": -0.52,
+     "raw_med": -1.17,
+     "M": -0.226,
+     "resid": 0.188,
+     "ci": [
+      -0.72,
+      1.1
+     ],
+     "resid_med": -0.05,
+     "drop3": -0.072,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC vol-side SUPPLY",
+     "n": 279,
+     "days": 233,
+     "raw60": 0.98,
+     "raw_med": 0.8,
+     "M": 0.436,
+     "resid": 1.204,
+     "ci": [
+      -0.04,
+      2.73
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.854,
+     "yrs+": "7/9"
+    }
+   ],
+   "bands": [
+    {
+     "group": "E1 REACC band <21",
+     "n": 348,
+     "days": 283,
+     "raw60": 2.09,
+     "raw_med": -0.03,
+     "M": 1.907,
+     "resid": 0.203,
+     "ci": [
+      -1.24,
+      1.68
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.28,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC band <21",
+     "n": 635,
+     "days": 464,
+     "raw60": 1.95,
+     "raw_med": 0.26,
+     "M": 1.036,
+     "resid": -0.998,
+     "ci": [
+      -2.24,
+      0.2
+     ],
+     "resid_med": -1.82,
+     "drop3": -1.293,
+     "yrs+": "2/9"
+    },
+    {
+     "group": "E3 REACC band <21",
+     "n": 170,
+     "days": 158,
+     "raw60": 2.64,
+     "raw_med": 0.68,
+     "M": 2.78,
+     "resid": 1.52,
+     "ci": [
+      -0.14,
+      3.26
+     ],
+     "resid_med": 0.0,
+     "drop3": 1.13,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC band 21-89",
+     "n": 1900,
+     "days": 846,
+     "raw60": 0.03,
+     "raw_med": -0.15,
+     "M": 0.325,
+     "resid": 0.682,
+     "ci": [
+      0.14,
+      1.3
+     ],
+     "resid_med": -0.28,
+     "drop3": 0.549,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E2 REACC band 21-89",
+     "n": 3215,
+     "days": 1293,
+     "raw60": 0.75,
+     "raw_med": 0.39,
+     "M": 0.439,
+     "resid": 0.488,
+     "ci": [
+      0.03,
+      0.95
+     ],
+     "resid_med": -0.31,
+     "drop3": 0.418,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC band 21-89",
+     "n": 1011,
+     "days": 643,
+     "raw60": 0.31,
+     "raw_med": 0.18,
+     "M": 0.56,
+     "resid": 0.87,
+     "ci": [
+      0.14,
+      1.56
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.7,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC band >=89",
+     "n": 325,
+     "days": 271,
+     "raw60": -1.93,
+     "raw_med": -0.59,
+     "M": -0.907,
+     "resid": -0.112,
+     "ci": [
+      -1.35,
+      1.01
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.264,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 REACC band >=89",
+     "n": 523,
+     "days": 402,
+     "raw60": -1.39,
+     "raw_med": -1.19,
+     "M": -0.609,
+     "resid": -0.336,
+     "ci": [
+      -1.39,
+      0.83
+     ],
+     "resid_med": -0.96,
+     "drop3": -0.599,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC band >=89",
+     "n": 158,
+     "days": 143,
+     "raw60": -2.62,
+     "raw_med": -2.03,
+     "M": -1.658,
+     "resid": -0.075,
+     "ci": [
+      -1.65,
+      1.42
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.389,
+     "yrs+": "3/9"
+    }
+   ]
+  },
+  "all": {
+   "E1": [
+    {
+     "group": "E1 type REACC",
+     "n": 11427,
+     "days": 1656,
+     "raw60": 0.0,
+     "raw_med": -0.94,
+     "M": 0.305,
+     "resid": 0.43,
+     "ci": [
+      0.12,
+      0.71
+     ],
+     "resid_med": -0.73,
+     "drop3": 0.4,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E1 type ACC",
+     "n": 6904,
+     "days": 1342,
+     "raw60": 0.22,
+     "raw_med": -8.35,
+     "M": -0.883,
+     "resid": 0.078,
+     "ci": [
+      -0.37,
+      0.59
+     ],
+     "resid_med": -1.74,
+     "drop3": 0.009,
+     "yrs+": "2/9"
+    },
+    {
+     "group": "E1 type OTHER",
+     "n": 32207,
+     "days": 1903,
+     "raw60": 0.34,
+     "raw_med": 0.0,
+     "M": -0.404,
+     "resid": -0.239,
+     "ci": [
+      -0.4,
+      -0.09
+     ],
+     "resid_med": -0.88,
+     "drop3": -0.26,
+     "yrs+": "1/9"
+    },
+    {
+     "group": "E1 type NA",
+     "n": 6211,
+     "days": 1324,
+     "raw60": 0.29,
+     "raw_med": -0.84,
+     "M": 0.213,
+     "resid": 0.362,
+     "ci": [
+      0.06,
+      0.68
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.281,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC base 1",
+     "n": 5404,
+     "days": 1377,
+     "raw60": 0.35,
+     "raw_med": -0.47,
+     "M": 0.121,
+     "resid": 0.296,
+     "ci": [
+      -0.08,
+      0.71
+     ],
+     "resid_med": -0.71,
+     "drop3": 0.239,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E1 REACC base 2",
+     "n": 2892,
+     "days": 1053,
+     "raw60": -0.09,
+     "raw_med": -1.02,
+     "M": 0.377,
+     "resid": 0.414,
+     "ci": [
+      -0.08,
+      0.89
+     ],
+     "resid_med": -0.54,
+     "drop3": 0.315,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC base 3+",
+     "n": 3131,
+     "days": 1066,
+     "raw60": -0.52,
+     "raw_med": -2.17,
+     "M": 0.556,
+     "resid": 0.679,
+     "ci": [
+      0.18,
+      1.15
+     ],
+     "resid_med": -0.92,
+     "drop3": 0.607,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC prior advance r120 low",
+     "n": 3809,
+     "days": 1264,
+     "raw60": -0.24,
+     "raw_med": -0.56,
+     "M": 0.221,
+     "resid": 0.249,
+     "ci": [
+      -0.17,
+      0.67
+     ],
+     "resid_med": -0.5,
+     "drop3": 0.194,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC prior advance r120 mid",
+     "n": 3809,
+     "days": 1218,
+     "raw60": 0.06,
+     "raw_med": -0.54,
+     "M": 0.512,
+     "resid": 0.544,
+     "ci": [
+      0.09,
+      1.02
+     ],
+     "resid_med": -0.39,
+     "drop3": 0.476,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC prior advance r120 high",
+     "n": 3809,
+     "days": 1197,
+     "raw60": 0.18,
+     "raw_med": -2.86,
+     "M": 0.181,
+     "resid": 0.498,
+     "ci": [
+      -0.02,
+      1.02
+     ],
+     "resid_med": -1.74,
+     "drop3": 0.407,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC depth off high low",
+     "n": 3809,
+     "days": 1194,
+     "raw60": -0.14,
+     "raw_med": -0.16,
+     "M": 0.446,
+     "resid": 0.688,
+     "ci": [
+      0.3,
+      1.1
+     ],
+     "resid_med": -0.11,
+     "drop3": 0.631,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC depth off high mid",
+     "n": 3809,
+     "days": 1151,
+     "raw60": -0.13,
+     "raw_med": -2.1,
+     "M": 0.589,
+     "resid": 0.541,
+     "ci": [
+      0.1,
+      0.98
+     ],
+     "resid_med": -0.92,
+     "drop3": 0.467,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC depth off high high",
+     "n": 3809,
+     "days": 1256,
+     "raw60": 0.27,
+     "raw_med": -2.59,
+     "M": -0.12,
+     "resid": 0.061,
+     "ci": [
+      -0.44,
+      0.68
+     ],
+     "resid_med": -1.55,
+     "drop3": -0.008,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E1 REACC box width low",
+     "n": 3809,
+     "days": 1101,
+     "raw60": -0.11,
+     "raw_med": 0.12,
+     "M": 0.479,
+     "resid": 0.799,
+     "ci": [
+      0.44,
+      1.15
+     ],
+     "resid_med": 0.29,
+     "drop3": 0.763,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E1 REACC box width mid",
+     "n": 3809,
+     "days": 1131,
+     "raw60": 0.38,
+     "raw_med": -1.27,
+     "M": 0.608,
+     "resid": 0.384,
+     "ci": [
+      -0.04,
+      0.81
+     ],
+     "resid_med": -1.06,
+     "drop3": 0.315,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC box width high",
+     "n": 3809,
+     "days": 1263,
+     "raw60": -0.26,
+     "raw_med": -11.47,
+     "M": -0.172,
+     "resid": 0.109,
+     "ci": [
+      -0.46,
+      0.75
+     ],
+     "resid_med": -2.6,
+     "drop3": 0.017,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E1 REACC duration low",
+     "n": 3809,
+     "days": 1158,
+     "raw60": -0.18,
+     "raw_med": -1.74,
+     "M": 0.324,
+     "resid": 0.391,
+     "ci": [
+      -0.03,
+      0.85
+     ],
+     "resid_med": -1.08,
+     "drop3": 0.33,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC duration mid",
+     "n": 3809,
+     "days": 1204,
+     "raw60": -0.16,
+     "raw_med": -1.23,
+     "M": 0.135,
+     "resid": 0.388,
+     "ci": [
+      -0.08,
+      0.84
+     ],
+     "resid_med": -0.81,
+     "drop3": 0.316,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC duration high",
+     "n": 3809,
+     "days": 1243,
+     "raw60": 0.34,
+     "raw_med": -0.3,
+     "M": 0.456,
+     "resid": 0.512,
+     "ci": [
+      0.12,
+      0.98
+     ],
+     "resid_med": -0.36,
+     "drop3": 0.428,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E1 REACC exit volume low",
+     "n": 3809,
+     "days": 1079,
+     "raw60": -0.14,
+     "raw_med": -0.36,
+     "M": 0.154,
+     "resid": 0.393,
+     "ci": [
+      -0.05,
+      0.79
+     ],
+     "resid_med": -0.52,
+     "drop3": 0.319,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E1 REACC exit volume mid",
+     "n": 3809,
+     "days": 1192,
+     "raw60": -0.14,
+     "raw_med": -1.22,
+     "M": 0.1,
+     "resid": 0.209,
+     "ci": [
+      -0.24,
+      0.67
+     ],
+     "resid_med": -1.04,
+     "drop3": 0.129,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E1 REACC exit volume high",
+     "n": 3809,
+     "days": 1294,
+     "raw60": 0.29,
+     "raw_med": -1.62,
+     "M": 0.661,
+     "resid": 0.689,
+     "ci": [
+      0.16,
+      1.17
+     ],
+     "resid_med": -0.69,
+     "drop3": 0.631,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E1 REACC vol-side DEMAND",
+     "n": 4759,
+     "days": 1343,
+     "raw60": -0.02,
+     "raw_med": -0.69,
+     "M": 0.449,
+     "resid": 0.455,
+     "ci": [
+      0.01,
+      0.85
+     ],
+     "resid_med": -0.73,
+     "drop3": 0.387,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC vol-side MIXED",
+     "n": 4331,
+     "days": 1254,
+     "raw60": -0.07,
+     "raw_med": -1.43,
+     "M": 0.161,
+     "resid": 0.315,
+     "ci": [
+      -0.14,
+      0.76
+     ],
+     "resid_med": -0.92,
+     "drop3": 0.259,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC vol-side SUPPLY",
+     "n": 2336,
+     "days": 966,
+     "raw60": 0.19,
+     "raw_med": -0.9,
+     "M": 0.285,
+     "resid": 0.599,
+     "ci": [
+      0.01,
+      1.14
+     ],
+     "resid_med": -0.49,
+     "drop3": 0.476,
+     "yrs+": "7/9"
+    }
+   ],
+   "E2": [
+    {
+     "group": "E2 type REACC",
+     "n": 19556,
+     "days": 1910,
+     "raw60": 0.36,
+     "raw_med": -0.81,
+     "M": 0.351,
+     "resid": 0.236,
+     "ci": [
+      -0.0,
+      0.47
+     ],
+     "resid_med": -1.3,
+     "drop3": 0.213,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E2 type ACC",
+     "n": 12303,
+     "days": 1808,
+     "raw60": -0.01,
+     "raw_med": -15.15,
+     "M": 0.081,
+     "resid": 0.179,
+     "ci": [
+      -0.18,
+      0.56
+     ],
+     "resid_med": -2.94,
+     "drop3": 0.139,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 type OTHER",
+     "n": 57473,
+     "days": 2027,
+     "raw60": 0.5,
+     "raw_med": 0.12,
+     "M": 0.009,
+     "resid": -0.142,
+     "ci": [
+      -0.27,
+      -0.01
+     ],
+     "resid_med": -1.18,
+     "drop3": -0.164,
+     "yrs+": "1/9"
+    },
+    {
+     "group": "E2 type NA",
+     "n": 11144,
+     "days": 1834,
+     "raw60": -0.5,
+     "raw_med": -2.25,
+     "M": 0.089,
+     "resid": 0.123,
+     "ci": [
+      -0.19,
+      0.45
+     ],
+     "resid_med": -1.06,
+     "drop3": 0.065,
+     "yrs+": "3/9"
+    },
+    {
+     "group": "E2 REACC base 1",
+     "n": 9067,
+     "days": 1742,
+     "raw60": 0.82,
+     "raw_med": -0.23,
+     "M": 0.393,
+     "resid": 0.223,
+     "ci": [
+      -0.09,
+      0.54
+     ],
+     "resid_med": -1.14,
+     "drop3": 0.174,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E2 REACC base 2",
+     "n": 4916,
+     "days": 1481,
+     "raw60": 0.51,
+     "raw_med": -0.52,
+     "M": 0.526,
+     "resid": 0.439,
+     "ci": [
+      -0.02,
+      0.84
+     ],
+     "resid_med": -1.03,
+     "drop3": 0.381,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E2 REACC base 3+",
+     "n": 5573,
+     "days": 1500,
+     "raw60": -0.52,
+     "raw_med": -2.79,
+     "M": 0.129,
+     "resid": 0.077,
+     "ci": [
+      -0.31,
+      0.55
+     ],
+     "resid_med": -1.9,
+     "drop3": 0.025,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E2 REACC prior advance r120 low",
+     "n": 6519,
+     "days": 1664,
+     "raw60": 0.09,
+     "raw_med": -0.36,
+     "M": 0.284,
+     "resid": 0.092,
+     "ci": [
+      -0.2,
+      0.42
+     ],
+     "resid_med": -0.85,
+     "drop3": 0.047,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC prior advance r120 mid",
+     "n": 6518,
+     "days": 1635,
+     "raw60": 0.29,
+     "raw_med": -0.38,
+     "M": 0.391,
+     "resid": 0.092,
+     "ci": [
+      -0.25,
+      0.46
+     ],
+     "resid_med": -1.13,
+     "drop3": 0.05,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 REACC prior advance r120 high",
+     "n": 6519,
+     "days": 1611,
+     "raw60": 0.7,
+     "raw_med": -2.11,
+     "M": 0.378,
+     "resid": 0.523,
+     "ci": [
+      0.08,
+      0.94
+     ],
+     "resid_med": -2.08,
+     "drop3": 0.455,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 REACC depth off high low",
+     "n": 6519,
+     "days": 1523,
+     "raw60": 0.31,
+     "raw_med": 0.08,
+     "M": 0.518,
+     "resid": 0.46,
+     "ci": [
+      0.17,
+      0.76
+     ],
+     "resid_med": -0.62,
+     "drop3": 0.417,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E2 REACC depth off high mid",
+     "n": 6518,
+     "days": 1573,
+     "raw60": 0.08,
+     "raw_med": -1.53,
+     "M": 0.256,
+     "resid": 0.015,
+     "ci": [
+      -0.36,
+      0.45
+     ],
+     "resid_med": -1.33,
+     "drop3": -0.031,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E2 REACC depth off high high",
+     "n": 6519,
+     "days": 1640,
+     "raw60": 0.69,
+     "raw_med": -3.5,
+     "M": 0.28,
+     "resid": 0.232,
+     "ci": [
+      -0.21,
+      0.67
+     ],
+     "resid_med": -2.21,
+     "drop3": 0.164,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E2 REACC box width low",
+     "n": 6519,
+     "days": 1485,
+     "raw60": 0.5,
+     "raw_med": 0.42,
+     "M": 0.544,
+     "resid": 0.587,
+     "ci": [
+      0.29,
+      0.87
+     ],
+     "resid_med": 0.11,
+     "drop3": 0.557,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E2 REACC box width mid",
+     "n": 6518,
+     "days": 1518,
+     "raw60": 0.68,
+     "raw_med": -0.96,
+     "M": 0.592,
+     "resid": 0.003,
+     "ci": [
+      -0.34,
+      0.4
+     ],
+     "resid_med": -1.69,
+     "drop3": -0.042,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC box width high",
+     "n": 6519,
+     "days": 1692,
+     "raw60": -0.1,
+     "raw_med": -15.15,
+     "M": -0.083,
+     "resid": 0.117,
+     "ci": [
+      -0.4,
+      0.63
+     ],
+     "resid_med": -3.19,
+     "drop3": 0.049,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC vol-side DEMAND",
+     "n": 7713,
+     "days": 1676,
+     "raw60": 0.3,
+     "raw_med": -0.3,
+     "M": 0.377,
+     "resid": 0.194,
+     "ci": [
+      -0.14,
+      0.53
+     ],
+     "resid_med": -1.18,
+     "drop3": 0.142,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC vol-side MIXED",
+     "n": 7445,
+     "days": 1681,
+     "raw60": 0.36,
+     "raw_med": -1.51,
+     "M": 0.264,
+     "resid": 0.155,
+     "ci": [
+      -0.2,
+      0.54
+     ],
+     "resid_med": -1.55,
+     "drop3": 0.109,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC vol-side SUPPLY",
+     "n": 4396,
+     "days": 1430,
+     "raw60": 0.48,
+     "raw_med": -1.0,
+     "M": 0.46,
+     "resid": 0.451,
+     "ci": [
+      0.01,
+      0.9
+     ],
+     "resid_med": -1.1,
+     "drop3": 0.384,
+     "yrs+": "7/9"
+    }
+   ],
+   "E3": [
+    {
+     "group": "E3 type REACC",
+     "n": 6059,
+     "days": 1542,
+     "raw60": -0.04,
+     "raw_med": -1.34,
+     "M": 0.184,
+     "resid": 0.434,
+     "ci": [
+      0.08,
+      0.77
+     ],
+     "resid_med": -0.32,
+     "drop3": 0.39,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E3 type ACC",
+     "n": 3641,
+     "days": 1128,
+     "raw60": 0.61,
+     "raw_med": -7.39,
+     "M": -0.481,
+     "resid": 0.255,
+     "ci": [
+      -0.38,
+      0.83
+     ],
+     "resid_med": -0.52,
+     "drop3": 0.191,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 type OTHER",
+     "n": 16967,
+     "days": 1889,
+     "raw60": 0.02,
+     "raw_med": -0.28,
+     "M": -0.555,
+     "resid": -0.256,
+     "ci": [
+      -0.44,
+      -0.09
+     ],
+     "resid_med": -0.61,
+     "drop3": -0.276,
+     "yrs+": "1/9"
+    },
+    {
+     "group": "E3 type NA",
+     "n": 3305,
+     "days": 1041,
+     "raw60": -0.05,
+     "raw_med": -1.21,
+     "M": -0.137,
+     "resid": 0.236,
+     "ci": [
+      -0.18,
+      0.7
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.2,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC base 1",
+     "n": 2919,
+     "days": 1182,
+     "raw60": 0.29,
+     "raw_med": -1.02,
+     "M": 0.097,
+     "resid": 0.232,
+     "ci": [
+      -0.23,
+      0.71
+     ],
+     "resid_med": -0.25,
+     "drop3": 0.15,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC base 2",
+     "n": 1518,
+     "days": 833,
+     "raw60": 0.04,
+     "raw_med": -1.25,
+     "M": 0.321,
+     "resid": 0.627,
+     "ci": [
+      -0.08,
+      1.3
+     ],
+     "resid_med": -0.02,
+     "drop3": 0.492,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC base 3+",
+     "n": 1622,
+     "days": 833,
+     "raw60": -0.71,
+     "raw_med": -2.58,
+     "M": 0.214,
+     "resid": 0.616,
+     "ci": [
+      -0.01,
+      1.24
+     ],
+     "resid_med": -0.63,
+     "drop3": 0.484,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC prior advance r120 low",
+     "n": 2020,
+     "days": 1030,
+     "raw60": -0.47,
+     "raw_med": -0.93,
+     "M": 0.011,
+     "resid": 0.169,
+     "ci": [
+      -0.28,
+      0.66
+     ],
+     "resid_med": -0.27,
+     "drop3": 0.074,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC prior advance r120 mid",
+     "n": 2019,
+     "days": 1004,
+     "raw60": -0.01,
+     "raw_med": -0.44,
+     "M": 0.466,
+     "resid": 0.517,
+     "ci": [
+      -0.01,
+      1.01
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.411,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC prior advance r120 high",
+     "n": 2020,
+     "days": 970,
+     "raw60": 0.35,
+     "raw_med": -3.73,
+     "M": 0.077,
+     "resid": 0.616,
+     "ci": [
+      -0.05,
+      1.32
+     ],
+     "resid_med": -0.91,
+     "drop3": 0.486,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC depth off high low",
+     "n": 2020,
+     "days": 938,
+     "raw60": -0.21,
+     "raw_med": -0.17,
+     "M": 0.424,
+     "resid": 0.68,
+     "ci": [
+      0.17,
+      1.18
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.585,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC depth off high mid",
+     "n": 2019,
+     "days": 990,
+     "raw60": -0.3,
+     "raw_med": -2.31,
+     "M": 0.262,
+     "resid": 0.234,
+     "ci": [
+      -0.42,
+      0.81
+     ],
+     "resid_med": -0.46,
+     "drop3": 0.115,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC depth off high high",
+     "n": 2020,
+     "days": 987,
+     "raw60": 0.39,
+     "raw_med": -3.07,
+     "M": -0.133,
+     "resid": 0.388,
+     "ci": [
+      -0.19,
+      1.01
+     ],
+     "resid_med": -0.82,
+     "drop3": 0.263,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC box width low",
+     "n": 2020,
+     "days": 862,
+     "raw60": -0.09,
+     "raw_med": 0.27,
+     "M": 0.576,
+     "resid": 0.871,
+     "ci": [
+      0.44,
+      1.3
+     ],
+     "resid_med": 0.18,
+     "drop3": 0.807,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E3 REACC box width mid",
+     "n": 2019,
+     "days": 945,
+     "raw60": 0.53,
+     "raw_med": -1.08,
+     "M": 0.581,
+     "resid": 0.367,
+     "ci": [
+      -0.26,
+      0.93
+     ],
+     "resid_med": -0.51,
+     "drop3": 0.264,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC box width high",
+     "n": 2020,
+     "days": 1025,
+     "raw60": -0.56,
+     "raw_med": -15.15,
+     "M": -0.604,
+     "resid": 0.064,
+     "ci": [
+      -0.6,
+      0.78
+     ],
+     "resid_med": -1.88,
+     "drop3": -0.066,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E3 REACC duration low",
+     "n": 2020,
+     "days": 977,
+     "raw60": 0.17,
+     "raw_med": -1.53,
+     "M": 0.359,
+     "resid": 0.373,
+     "ci": [
+      -0.23,
+      0.99
+     ],
+     "resid_med": -0.35,
+     "drop3": 0.267,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC duration mid",
+     "n": 2019,
+     "days": 984,
+     "raw60": -0.02,
+     "raw_med": -1.48,
+     "M": 0.241,
+     "resid": 0.495,
+     "ci": [
+      -0.05,
+      1.1
+     ],
+     "resid_med": -0.16,
+     "drop3": 0.381,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC duration high",
+     "n": 2020,
+     "days": 977,
+     "raw60": -0.27,
+     "raw_med": -1.15,
+     "M": -0.047,
+     "resid": 0.434,
+     "ci": [
+      -0.19,
+      1.01
+     ],
+     "resid_med": -0.42,
+     "drop3": 0.323,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC exit volume low",
+     "n": 2020,
+     "days": 946,
+     "raw60": 0.01,
+     "raw_med": -0.63,
+     "M": 0.194,
+     "resid": 0.417,
+     "ci": [
+      -0.12,
+      0.95
+     ],
+     "resid_med": 0.0,
+     "drop3": 0.329,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC exit volume mid",
+     "n": 2019,
+     "days": 1010,
+     "raw60": -0.13,
+     "raw_med": -1.32,
+     "M": 0.093,
+     "resid": 0.409,
+     "ci": [
+      -0.16,
+      0.99
+     ],
+     "resid_med": -0.33,
+     "drop3": 0.306,
+     "yrs+": "6/9"
+    },
+    {
+     "group": "E3 REACC exit volume high",
+     "n": 2020,
+     "days": 1031,
+     "raw60": -0.0,
+     "raw_med": -2.82,
+     "M": 0.266,
+     "resid": 0.476,
+     "ci": [
+      -0.14,
+      1.08
+     ],
+     "resid_med": -0.59,
+     "drop3": 0.361,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC vol-side DEMAND",
+     "n": 2522,
+     "days": 1134,
+     "raw60": -0.05,
+     "raw_med": -1.31,
+     "M": 0.307,
+     "resid": 0.352,
+     "ci": [
+      -0.15,
+      0.88
+     ],
+     "resid_med": -0.34,
+     "drop3": 0.247,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E3 REACC vol-side MIXED",
+     "n": 2297,
+     "days": 1088,
+     "raw60": -0.09,
+     "raw_med": -1.43,
+     "M": 0.081,
+     "resid": 0.496,
+     "ci": [
+      -0.06,
+      1.03
+     ],
+     "resid_med": -0.29,
+     "drop3": 0.406,
+     "yrs+": "9/9"
+    },
+    {
+     "group": "E3 REACC vol-side SUPPLY",
+     "n": 1239,
+     "days": 723,
+     "raw60": 0.09,
+     "raw_med": -1.24,
+     "M": 0.139,
+     "resid": 0.487,
+     "ci": [
+      -0.25,
+      1.25
+     ],
+     "resid_med": -0.29,
+     "drop3": 0.355,
+     "yrs+": "6/9"
+    }
+   ],
+   "bands": [
+    {
+     "group": "E1 REACC band <21",
+     "n": 3041,
+     "days": 1143,
+     "raw60": 1.39,
+     "raw_med": -0.76,
+     "M": 0.983,
+     "resid": 0.235,
+     "ci": [
+      -0.34,
+      0.81
+     ],
+     "resid_med": -1.15,
+     "drop3": 0.128,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E2 REACC band <21",
+     "n": 5636,
+     "days": 1626,
+     "raw60": 1.66,
+     "raw_med": -0.56,
+     "M": 1.16,
+     "resid": 0.11,
+     "ci": [
+      -0.38,
+      0.54
+     ],
+     "resid_med": -1.94,
+     "drop3": 0.046,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E3 REACC band <21",
+     "n": 1650,
+     "days": 925,
+     "raw60": 1.43,
+     "raw_med": -0.43,
+     "M": 0.903,
+     "resid": 0.404,
+     "ci": [
+      -0.29,
+      1.12
+     ],
+     "resid_med": -0.63,
+     "drop3": 0.251,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC band 21-89",
+     "n": 7444,
+     "days": 1475,
+     "raw60": -0.41,
+     "raw_med": -0.89,
+     "M": 0.145,
+     "resid": 0.558,
+     "ci": [
+      0.22,
+      0.88
+     ],
+     "resid_med": -0.73,
+     "drop3": 0.525,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E2 REACC band 21-89",
+     "n": 12355,
+     "days": 1815,
+     "raw60": -0.03,
+     "raw_med": -0.61,
+     "M": 0.142,
+     "resid": 0.334,
+     "ci": [
+      0.06,
+      0.58
+     ],
+     "resid_med": -1.11,
+     "drop3": 0.304,
+     "yrs+": "8/9"
+    },
+    {
+     "group": "E3 REACC band 21-89",
+     "n": 3950,
+     "days": 1329,
+     "raw60": -0.43,
+     "raw_med": -1.38,
+     "M": 0.076,
+     "resid": 0.523,
+     "ci": [
+      0.1,
+      0.93
+     ],
+     "resid_med": -0.45,
+     "drop3": 0.462,
+     "yrs+": "7/9"
+    },
+    {
+     "group": "E1 REACC band >=89",
+     "n": 942,
+     "days": 611,
+     "raw60": -1.2,
+     "raw_med": -2.7,
+     "M": -0.618,
+     "resid": 0.055,
+     "ci": [
+      -0.73,
+      0.95
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.177,
+     "yrs+": "5/9"
+    },
+    {
+     "group": "E2 REACC band >=89",
+     "n": 1565,
+     "days": 936,
+     "raw60": -1.24,
+     "raw_med": -3.62,
+     "M": -0.912,
+     "resid": -0.088,
+     "ci": [
+      -0.82,
+      0.71
+     ],
+     "resid_med": -1.16,
+     "drop3": -0.298,
+     "yrs+": "4/9"
+    },
+    {
+     "group": "E3 REACC band >=89",
+     "n": 459,
+     "days": 370,
+     "raw60": -1.98,
+     "raw_med": -3.61,
+     "M": -1.471,
+     "resid": -0.221,
+     "ci": [
+      -1.11,
+      0.83
+     ],
+     "resid_med": 0.0,
+     "drop3": -0.497,
+     "yrs+": "6/9"
+    }
+   ]
+  }
+ }
+}
