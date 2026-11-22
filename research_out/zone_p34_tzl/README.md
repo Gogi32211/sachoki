@@ -18,3 +18,13 @@ P89 → P34 = P34 bar, no P89 that bar, a P89 1-10 bars earlier (= reclaim EMA34
 - P34 → P89 (reverse order) is negative everywhere outside zones (liquid −0.45, full −0.25, 1-2/9 years).
 - Fresh P89 (1-3 bars before) > 4-10 bars (liquid +0.87 vs +0.61; full +0.47 vs +0.01).
 Post-hoc (≈ 12 groups looked at). 2013-26 untouched → sealable as a general (not zone) signal.
+
+## Composition — P34 analog of PCROSS_TZL (no outcomes, 2004-26, `composition.py` → P34_TZL_COMPOSITION.json)
+Which TZ / L / prior-bar code is the P34 candle by its order k inside a zone (store k34, rows from Z0), lift vs every P34 bar.
+- Same structural shift as P89: k = 1 is a gap candle (T2G 1.10-1.16×, T1G 1.08-1.11×, T3/T5 1.1-1.2×), from k = 2 on non-gap
+  T4 / T1 (1.1×), T6 (1.0 → 1.3× at 4+), T10/T11 (≈ 0 at k = 1 → 1.3-1.65× at 4+); T2G falls to 0.77×.
+- L34 rises with k (0.95-0.98 → 1.22-1.27×), L25 0.64 → 1.2×; L3 slightly falls (1.05 → 0.93-0.95).
+- Prior bar: k = 1 follows a red / gap-down day (Z2G 1.20×, Z2 1.22×, Z6 1.31×); later k follow Z1 / Z4 / Z9 / T9 / T3 (1.1-1.3×),
+  less T2G before (0.68-0.87×) = 'red day, then a non-gap reclaim of EMA34' — the same range rhythm as P89.
+- P34 on the same bar as P89 grows with k: 11 % → 25-27 %. Box position ≈ 0.61-0.62 at every k (P89 0.63-0.64).
+- AMD 2026: one in-zone P34 (04-02, = P89 #4, T6 · L12, prior T2G). Composition only — money was measured in describe*.out (≈ 0).
