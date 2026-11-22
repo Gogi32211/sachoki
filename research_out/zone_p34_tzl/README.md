@@ -9,3 +9,12 @@ decile (`describe_bandcell.out`, ZONE_P34_TZL_MINE_bandcell.json; the first run 
 - TZL: best single row P34 with T1G (liquid-500) P(UP) +2.75 [0.3, 5.4], M +0.82 [0.10, 1.51] median −0.35 — one of ~60 rows, full
   universe +1.93 / M +0.35 → selection-level, not a finding. No group meets the 'interesting' bar (≥ +3 pp, CI > 0, ≥ 7/9, M ≥ +0.19, median > 0).
 2013-26 untouched.
+
+## Step 2 — P89 → P34 (user 2026-11-22), MINE 2004-12, band-matched cells (`describe_seq2.out`, `seq2_outzone.out`)
+P89 → P34 = P34 bar, no P89 that bar, a P89 1-10 bars earlier (= reclaim EMA34 after a fresh EMA89 cross).
+- In zone, liquid-500: M +0.73 [0.30, 1.16], median +0.09, drop-top-3 +0.64, 8/9 — the only group with money; P(UP) only +1.1 (ns).
+- Same pattern OUT of zones: liquid-500 +0.56 [0.11, 0.98]; full universe out +0.37 [0.14, 0.60] > in +0.21 → NOT a zone effect,
+  a general pullback-reclaim pattern (all bars: liquid +0.62 [0.29, 0.97] 8/9, median −0.39; full +0.30 [0.13, 0.50] 8/9, median −1.37).
+- P34 → P89 (reverse order) is negative everywhere outside zones (liquid −0.45, full −0.25, 1-2/9 years).
+- Fresh P89 (1-3 bars before) > 4-10 bars (liquid +0.87 vs +0.61; full +0.47 vs +0.01).
+Post-hoc (≈ 12 groups looked at). 2013-26 untouched → sealable as a general (not zone) signal.

@@ -36,6 +36,7 @@ def main():
     S["cell"] = S.d.str[:4] + "_" + pd.Series(dvq[j]).astype(str).to_numpy() + "_" + pd.Series(aq[j]).astype(str).to_numpy() + "_" + S.pd.astype(str) + "_b" + pd.Series(band[j]).astype(str).to_numpy()
     S["l500"] = L500[j]; S["band"] = band[j]
     S["SEQ"] = S.p89 & ~S.p34 & S.p34_age.between(1, 10)
+    S["SEQ2"] = S.p34 & ~S.p89 & S.p89_age.between(1, 10)          # P89 first, then P34 within 10 bars (user 2026-11-22)
     fam = np.where(S.tz.isna(), "none", np.where(S.tz.str.startswith("T"), np.where(S.gap, "T-gap", "T"), np.where(S.tz.str.startswith("Z"), np.where(S.gap, "Z-gap", "Z"), "other")))
     S["fam"] = fam
 
@@ -63,7 +64,8 @@ def main():
         U = U.assign(cpu=U.up.groupby(U.cell).transform("mean"), cm=U.M.groupby(U.cell).transform("mean"))
         zp89 = U[U.p89]; ova = float(zp89.p34.mean())
         G = {"P34 k=1": U.p34 & (U.k34 == 1), "P34 k=2": U.p34 & (U.k34 == 2), "P34 k=3+": U.p34 & (U.k34 >= 3), "P34 all": U.p34,
-             "P34 only (no P89 same bar)": U.p34 & ~U.p89, "BOTH P34∧P89 same bar": U.p34 & U.p89, "P34→P89 ≤10 bars": U.SEQ,
+             "P34 only (no P89 same bar)": U.p34 & ~U.p89, "BOTH P34∧P89 same bar": U.p34 & U.p89, "P34→P89 ≤10 bars": U.SEQ, "P89→P34 ≤10 bars": U.SEQ2,
+             "P34 only, no P89 ≤10 either side": U.p34 & ~U.p89 & ~U.SEQ2 & ~(U.p89_age.between(1, 10)),
              "P89 only (no P34 ≤10)": U.p89 & ~U.p34 & ~U.SEQ, "P89 k=1": U.p89 & (U.k89 == 1), "P89 k=2": U.p89 & (U.k89 == 2), "P89 k=3+": U.p89 & (U.k89 >= 3)}
         T = pd.DataFrame([row(U[m], k) for k, m in G.items()])
         main_ = T[T.group.isin(["P34 k=1", "P34 k=2", "P34 k=3+", "P34 only (no P89 same bar)", "P34→P89 ≤10 bars"])]
@@ -72,7 +74,7 @@ def main():
                "base": {"n": int(len(U)), "pUP": round(U.up.mean() * 100, 1), "M": round(float(U.M.mean()), 3)}, "groups": T.to_dict("records")}
         print(f"\n===== {uni}  base {res['base']}  first test {res['first_test']}"); print(T.to_string(index=False))
         TZ = []
-        for gname in ("P34 all", "BOTH P34∧P89 same bar", "P34→P89 ≤10 bars", "P89 only (no P34 ≤10)"):
+        for gname in ("P34 all", "BOTH P34∧P89 same bar", "P34→P89 ≤10 bars", "P89→P34 ≤10 bars", "P89 only (no P34 ≤10)"):
             Ug = U[G[gname]]
             for f in ("T", "T-gap", "Z", "Z-gap", "none"):
                 TZ.append(row(Ug[Ug.fam == f], f"{gname} | fam {f}"))
@@ -86,11 +88,11 @@ def main():
         print(f"\n----- {uni} TZL breakdown"); print(TZ[TZ.n >= 100].to_string(index=False))
         B = []
         for b, bn in ((0, "<21"), (1, "21-89"), (2, ">=89")):
-            for gname in ("P34 all", "P34→P89 ≤10 bars", "BOTH P34∧P89 same bar"):
+            for gname in ("P34 all", "P34→P89 ≤10 bars", "P89→P34 ≤10 bars", "BOTH P34∧P89 same bar"):
                 B.append(row(U[G[gname] & (U.band == b)], f"{gname} | band {bn}"))
         B = pd.DataFrame(B); res["bands"] = B.to_dict("records"); print(f"\n----- {uni} bands"); print(B.to_string(index=False))
         out["tables"][uni] = res
-    json.dump(out, open(f"{H}/ZONE_P34_TZL_MINE_bandcell.json", "w"), indent=1, default=str, ensure_ascii=False); log("done")
+    json.dump(out, open(f"{H}/ZONE_P34_TZL_MINE_seq2.json", "w"), indent=1, default=str, ensure_ascii=False); log("done")
 
 
 if __name__ == "__main__":
