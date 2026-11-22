@@ -1,0 +1,38 @@
+{
+ "name": "ZONE_ACCUM_V1",
+ "sealed": "2026-11-22",
+ "protocol": "v3 (raw % shown, market-excess decides at 0.19, eras reported not required); Book21 stitched frame, entry next open after the zone UP-exit bar, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "User 2026-11-22: 'the bigger the accumulation (how many shares are accumulated) the bigger the move' + 'separate accumulation after a big and long decline from re-accumulation'. 5-line plan approved ('ki, daluqe da daiwye').",
+ "prior": "ACCUM_HJW_V1 FAIL (up-with-volume signature, −0.10), ACC_EPISODE_V1 0/6, COIL_W_V1 0 SUPPORTED, volume magnitude inverted-U (project_volume_magnitude). Turnover vs shares outstanding and ACC vs RE-ACC zone type NEVER tested. Zone UP exits 2004-12 partly seen in SEQUENCE descriptive (good BO vs all −0.09) — not split by these features. Old zone studies will be re-sliced by TYPE only AFTER this seal (descriptive, post-hoc).",
+ "question": "Among zone-v2 UP exits (full universe), do zones with more accumulation (H1 turnover vs shares outstanding, H2 relative volume, H3 net close-location volume) give higher Book60 market-excess; does accumulation after a big long decline (ACC) differ from re-accumulation in an uptrend (REACC) (H4); and does the turnover effect differ between the two types (H5)?",
+ "definitions": {
+  "zone": "spring_zone.zones_v2 unchanged. Event row b = ZB of a zone with ZL = +1. Zone bars = rows Z0−19 .. b−1 (box window + active period); L = b − (Z0−19).",
+  "TURN (H1)": "Σ volume over zone bars / shares_adj. shares = SEC companyfacts dei:EntityCommonStockSharesOutstanding of the CIK mapped to sym (massive/cik_ticker.json), latest record with filed < date(b) and filed ≥ date(b) − 400 days. shares_adj = shares × product of split ratios detected AFTER that record's end date (Book21 volume is split-adjusted to the 2026 basis, XBRL is as reported). Split detection: consecutive records (sorted by end) with ratio r = val_k / val_{k−1} within ±4 % of a round ratio in {1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50} or its reciprocal (reverse split) → split of ratio r between the two end dates. Missing / stale → TURN undefined (event excluded from H1/H5 only).",
+  "RELVOL (H2)": "mean volume over zone bars / mean volume over the 60 rows before Z0−19 (requires 60 prior rows in the series).",
+  "NETACC (H3)": "Σ(CLV × volume) / Σ volume over zone bars, CLV = ((c − l) − (h − c)) / (h − l), 0 when h = l.",
+  "TYPE (H4, H5)": "at row Z0 (first row the zone is known), requires ≥ 250 prior rows in the series. hi250 = max high over rows Z0−249..Z0, a = row of that max. ACC: close[Z0] < EMA200[Z0] AND 1 − ZLO / hi250 ≥ 0.40 AND Z0 − a ≥ 60. REACC: close[Z0] > EMA200[Z0] AND close[Z0] / close[Z0−120] − 1 ≥ 0.20 AND 1 − close[Z0] / hi250 ≤ 0.25. Else OTHER. EMA200 = ewm(span 200, adjust=False) per series.",
+  "quintiles": "Q1..Q5 of each feature within the event's calendar year over eligible events in any window (H1: events with TURN only)."
+ },
+ "universe": "full Book21 (bk.ok, finite M; close ≥ 8, $vol ≥ 3M) at row b.",
+ "adjustment": "x_i = M_i − mean M of all eligible UP-exit events in the same cell; cell = year × band × aq × dvq ($-vol quintile within year over eligible rows) × L tercile (L cut points = terciles of L over all events, frozen in RESULT). Group contrast D = mean(x | G+) − mean(x | G−); bootstrap on z_i = x_i × N / n_G+ (G+) and −x_i × N / n_G− (G−), mean(z) = D, by event day (block_bound / day_bound of book2).",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "bk.in_window: the whole Book60 horizon ends inside the window"},
+ "window_roles": {"MINE": "reported (H1/H5 only 2010-12 coverage)", "VERIFY": "DECIDES", "HOLDOUT": "descriptive only"},
+ "tests": {
+  "H1": "TURN Q5 − Q1, side +",
+  "H2": "RELVOL Q5 − Q1, side +",
+  "H3": "NETACC Q5 − Q1, side +",
+  "H4": "ACC − REACC, two-sided (side = sign of the VERIFY mean, alpha/2 per side)",
+  "H5": "(TURN Q5 − Q1 within ACC) − (TURN Q5 − Q1 within REACC), two-sided",
+  "k": 5,
+  "alpha": 0.01
+ },
+ "first_test": "per hypothesis on VERIFY: H1-H3 D < +0.19 → STOP; H4/H5 |D| < 0.19 → STOP. Overlap: Spearman(TURN, RELVOL) over VERIFY events > 0.8 → H2 reported as redundant (not read). Data contract (features, no outcomes): split detection agrees with the Massive split reference (MASSIVE_DATA/OPENING_VOLUME_DYNAMICS_V1/canonical_1d/split_reference, latest CANON1D file) on ≥ 90 % of reference splits 2010-26 for tickers present in both AND TURN defined for ≥ 80 % of VERIFY events; else H1 and H5 = NULL (data contract), H2-H4 continue.",
+ "first_test_threshold": 0.19,
+ "bar": {
+  "SUPPORTED": "VERIFY on the claimed side: |D| ≥ 0.5 AND block bound beyond 0 at the hypothesis alpha (one-sided 0.01; two-sided 0.005 per side) AND median contrast on the same side (median x of G+ vs G−) AND D after dropping the 3 largest-|M| events of G+ on the same side AND ≥ 6/9 years with the sign AND ≥ 60 days AND ≥ 50 tickers in G+; H1-H3 additionally mean x of Q1 < Q3 < Q5.",
+  "WEAK": "VERIFY |D| ≥ 0.19 on the claimed side AND day-cluster bound beyond 0 (not SUPPORTED)",
+  "NULL": "otherwise"
+ },
+ "descriptive": ["MINE, HOLDOUT", "all five quintiles", "move size: max run-up (high) within 60 bars after entry, P(raw60 ≥ 30 %)", "bands <$21 / $21-89 / ≥$89, liquid-500", "counts by TYPE; H2/H3 within each TYPE", "decline-depth (20-40 / 40-60 / 60+ %) and decline-length buckets"],
+ "seed": 20261124
+}
