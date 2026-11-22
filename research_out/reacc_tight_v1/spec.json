@@ -1,0 +1,24 @@
+{
+ "name": "REACC_TIGHT_V1",
+ "sealed": "2026-11-22",
+ "protocol": "v3 (raw % shown, market-excess decides at 0.19, eras reported not required); Book21 measuring unit on the Analytics-lake daily bars, entry next open after the entry bar, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "research_out/zone_reacc (descriptive MINE 2004-12): REACC × narrow box (narrowest third of REACC, MINE cut ≈ 0.073 of price): E1 UP exit liquid-500 +1.03 [0.48, 1.62] med +0.32 / full +0.80; E3 retest +1.43 [0.64, 2.15] med +0.68 / full +0.87; 8/9; narrow boxes in OTHER zones −0.3..−0.5 (REACC-specific). User approved the 5-line plan 2026-11-22 ('ki, daluqe da gaushvi').",
+ "prior": "MINE 2004-12 SEEN (~25 cells per entry) → reported only. VERIFY 2013-21 unread → DECIDES. HOLDOUT 2022-26 descriptive.",
+ "question": "Is a REACC zone with a narrow box (box width / close at Z0 ≤ 0.073) better than the same entry over all zone types, entering (H1) at the UP exit and (H2) at the first retest? Side + for both.",
+ "definitions": "Zones = store research_features/zone_pcross/zones.parquet (zones_v2). REACC = ztype at Z0 (close > EMA200, +20 % in 120 bars, ≤ 25 % off the 250-bar high). NARROW = (zhi − zlo) / close[Z0] ≤ 0.073. E1 = UP exit bar b (zl = +1). E3 = first r in b+1..b+10 (series end) with low[r] ≤ zhi AND close[r] > zhi. Entry = next open after the entry bar; eligible = bk.ok and purged window.",
+ "universe": "liquid-500 at the entry bar (point-in-time top-500 close × avg_vol_20d among bk.ok rows) decides; full universe descriptive",
+ "cells": "entry type × year × $vol-q (within year) × ATR-q × band × box-width tercile (at Z0, within Z0 year, over all zones) × ret120 quintile (cross-section of the entry day); base = all eligible entries of the same type over ALL zone types in the same universe (copied from zone_reacc/describe.py)",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "bk.in_window: whole Book60 horizon inside the window"},
+ "window_roles": {"MINE": "seen — reported only", "VERIFY": "DECIDES", "HOLDOUT": "descriptive only"},
+ "tests": {"H1": "E1 & REACC & NARROW: x = M − cell mean", "H2": "E3 & REACC & NARROW: x = M − cell mean", "k": 2, "alpha": 0.025},
+ "first_test": "(a) VERIFY liquid-500 n(H1) < 300 or n(H2) < 150 → STOP (power). (b) VERIFY H1 mean < +0.19 → STOP (H2 not read).",
+ "first_test_min_n": {"H1": 300, "H2": 150}, "first_test_threshold": 0.19, "narrow_cut": 0.073,
+ "bar": {
+  "SUPPORTED": "VERIFY: mean ≥ +0.5 AND block bound (mean block 20 d) > 0 at α 0.025 one-sided AND median > 0 AND drop-top-3 > 0 AND ≥ 6/9 years positive AND ≥ 200 days AND ≥ 100 tickers",
+  "WEAK": "VERIFY mean ≥ +0.19 AND day-cluster bound > 0 (not SUPPORTED)",
+  "NULL": "otherwise"
+ },
+ "descriptive": ["MINE (seen)", "HOLDOUT", "full universe", "REACC mid / wide boxes (MINE REACC tercile cut)", "NARROW boxes in OTHER / ACC zones (specificity)", "price bands", "median, drop-top-3, top-20 tickers removed, day-mean, +50 bp hurdle", "raw Book60"],
+ "brain": "no change; SUPPORTED → candidate-audit, then a forward test or an Edge candidate only with the user's ✅",
+ "seed": 20261124
+}
