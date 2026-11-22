@@ -19,3 +19,11 @@ v2 bar (≥ +0.5, block bound > 0, ≥ 12/18 years) by every gate except MINE. I
 ACC zones −4.7 (n 25). $21-89 POOLED +0.36 (VERIFY −0.13).
 Decision (spec): the H1 audit is a STOP, not a measured NULL, but both sources say the same → the user decides whether to demote
 🏆L34C / l34cont from Brain 'core' to report-only and lower V4 x_edge_l34cont (5). Nothing changed.
+
+## Addendum 2026-11-22 — data-path gap explained (`gap_explain.py`, no outcomes)
+The live rule's loader `edge_replay._pull` keeps only rows with close ≥ 5 AND close × volume ≥ 3 M (that day's $vol) BEFORE the prior-bar
+shift. Rebuilt that way from the studio hist DB, the event set equals the official hist fires exactly: 1,633 / 1,633 both ways (plain
+recompute 1,816: 0.920 / 0.827 = the sealed STOP). So the official hist fires ARE the live definition and my recompute was the wrong one;
+161 of the 1,633 hist fires do not map to the lake frame (symbol / chain naming), the H1 numbers above use the 1,472 that do.
+The sealed verdict stays "first-test STOP" (the check was pre-registered); the descriptive H1 on the official fires (pooled +0.44,
+block bound −0.34, 9/18 years, VERIFY +0.04) is on the correct definition.
