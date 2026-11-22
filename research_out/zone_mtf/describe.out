@@ -1,0 +1,59 @@
+[   62s] exits liquid-500 MINE 21532 fail 8465 nxt {1.0: 5486, 2.0: 1576, 0.0: 1403}
+[   62s] 1m tasks 1239 days 29997
+[  365s] intraday days 29028
+[  374s] A {'n': 20842, 'fail_rate': 39.32, 'AUC_daily': 0.645, 'AUC_daily+intraday': 0.646, 'gain': 0.001}
+[  382s] B {'n': 6838, 'opp_rate': 22.419, 'AUC_daily': 0.627, 'AUC_daily+intraday': 0.622, 'gain': -0.005}
+{
+ "n_exits": 21532,
+ "n_fail": 8465,
+ "intraday_cov_b": 0.968,
+ "intraday_cov_r": 0.968,
+ "A_fail_vs_hold": {
+  "n": 20842,
+  "fail_rate": 39.32,
+  "AUC_daily": 0.645,
+  "AUC_daily+intraday": 0.646,
+  "gain": 0.001
+ },
+ "B_opp_vs_same": {
+  "n": 6838,
+  "opp_rate": 22.419,
+  "AUC_daily": 0.627,
+  "AUC_daily+intraday": 0.622,
+  "gain": -0.005
+ },
+ "A_daily_importance": {
+  "d_ext": 0.632,
+  "d_atrp": 0.109,
+  "d_gap": 0.063,
+  "d_wid": 0.058,
+  "d_cpos": 0.054,
+  "d_volx": 0.038,
+  "sg": 0.034,
+  "t_OTHER": 0.004,
+  "t_REDIST": 0.004,
+  "t_DIST": 0.001,
+  "t_ACC": 0.0,
+  "t_REACC": 0.0
+ },
+ "B_daily_importance": {
+  "r_depth": 0.358,
+  "d_atrp": 0.081,
+  "d_wid": 0.081,
+  "r_volx": 0.081,
+  "d_ext": 0.059,
+  "d_cpos": 0.053,
+  "d_gap": 0.051,
+  "d_volx": 0.05,
+  "r_maxexc": 0.05,
+  "r_cpos": 0.048,
+  "r_vol_vs_b": 0.037,
+  "sg": 0.03,
+  "lag": 0.009,
+  "t_OTHER": 0.006,
+  "t_REDIST": 0.006,
+  "t_REACC": 0.001,
+  "t_ACC": 0.0,
+  "t_DIST": 0.0
+ }
+}
