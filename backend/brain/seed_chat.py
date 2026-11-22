@@ -332,6 +332,9 @@ NEW_METHODS = [
 # broad / low-precision / booster edges: the brain KNOWS them (memory + revalidate) but the spine
 # does NOT fire them standalone — they inform confluence, not "buy this now". Keeps decisions selective.
 CONTEXT_ONLY = {"zoneretest", "zoneretest_e", "parabola", "p55", "atomic", "t6_sc_oversold", "spring"}
+# demoted to REPORT-ONLY (status research, tier watch) by a later audit — a re-seed must not resurrect them as live core.
+# l34cont / l34cont_rs: L34CONT_HIST_V1 (seal 4573fdba7af898c0) pooled 2004-21 +0.44, bb −0.34, 9/18 yrs; user ✅ 2026-11-22.
+REPORT_ONLY = {"l34cont": "watch", "l34cont_rs": "watch"}
 
 
 def run():
@@ -339,7 +342,7 @@ def run():
     for id, title, col, tier, direction, definition, stats, source in EDGES + NEW_EDGES:
         act = "context" if id in CONTEXT_ONLY else "signal"
         R(id, "edge", title, definition=definition, layer=3, direction=direction,
-          action=act, tier=tier, status="live", col=col, stats=stats, source=source); n += 1
+          action=act, tier=REPORT_ONLY.get(id, tier), status="research" if id in REPORT_ONLY else "live", col=col, stats=stats, source=source); n += 1
     for id, title, action, definition, source in GATES + NEW_GATES:
         R(id, "gate", title, definition=definition, layer=4, direction="long",
           action=action, tier="core", status="live", source=source); n += 1

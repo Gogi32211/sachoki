@@ -714,7 +714,7 @@ export const V4_WEIGHTS = {
   uf_edge_g3g3rl: 5,  // G3²RL🟡  [inherits a duplicate's weight]
   uf_edge_l34camp: 5,  // 💠L34C  [inherits a duplicate's weight]
   uf_edge_g3l46: 5,  // G3L46  [inherits a duplicate's weight]
-  uf_edge_l34cont: 5,  // 🏆L34C  [inherits a duplicate's weight]
+  uf_edge_l34cont: 2,  // 🏆L34C  [was 5; L34CONT_HIST_V1 2026-11-22: 20 y pooled +0.44, bb −0.34, 9/18 yrs → 2, user ✅]
   uf_edge_premium_rev: 5,  // EDGE🟢  [inherits a duplicate's weight]
   // ── independent signals with a direction, not listed in v4Weights.js (2026-10-07) ──
   uf_edge_t3rs: 5,  // 🎯T3RS  [bull +5, 2026-10-07]
