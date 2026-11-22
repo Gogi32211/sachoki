@@ -1,0 +1,26 @@
+{
+ "name": "P89_P34_RECLAIM_V1",
+ "sealed": "2026-11-22",
+ "protocol": "v3 (raw % shown, market-excess decides at 0.19, eras reported not required); Book21 measuring unit on the Analytics-lake daily bars, entry next open after the event bar, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "research_out/zone_p34_tzl (seq2_outzone.py, descriptive MINE 2004-12): P89→P34 ≤ 10 bars, all bars, liquid-500 M +0.62 [0.29, 0.97] 8/9 median −0.39; full universe +0.30 [0.13, 0.50]; P34 without a prior P89 −0.02 / +0.04; not a zone effect. User approved the 5-line plan 2026-11-22 ('ki, daluqe da gaushvi').",
+ "prior": "MINE 2004-12 SEEN (≈ 12 groups) → reported only. VERIFY 2013-21 unread → DECIDES. HOLDOUT 2022-26 descriptive. Related family: EMA34_89_V1 (seal 3baa448be061bbfe) H2 dip into 34-89 band / H3 EMA89 touch-and-reclaim SUPPORTED but audit KILL on cost (H3 small real tilt); EDGE_X_89R_V1 0/2.",
+ "question": "Does a P34 (open < EMA34 < close) that comes 1-10 bars after a P89 (open < EMA89 < close) — the first P34 after that P89, no P89 on the same bar — give a higher Book60 market-excess than (H1) all eligible bars and (H2) P34 bars without a P89 in the prior 10 bars, inside day × band × ATR-q × ret60-q cells? Side +.",
+ "definitions": "EMA34 / EMA89 = ewm(span, adjust False) of close per lake chain (= the nightly store research_features/zone_pcross, checked ≥ 99.9 % agreement in test.py). P34[t] = open < EMA34 < close; P89 likewise. lp89(t) = last P89 index strictly before t in the chain; lp34(t) = last P34 strictly before t. EVENT t: P34[t] & ~P89[t] & 1 ≤ t − lp89(t) ≤ 10 & lp34(t) < lp89(t) (first P34 after that P89). CONTROL_H2 t: P34[t] & ~P89[t] & (no P89 in t−10..t−1). Eligible: bk.ok & finite M & ≥ 200 bars of history & finite ret60 (close / close[t−60] − 1).",
+ "universe": "DECIDES: liquid-500 (point-in-time top-500 close × avg_vol_20d among bk.ok rows that day) — events and controls both inside it. Robustness: full Book21-eligible universe.",
+ "cells": "day × band × ATR quintile (bk.aq) × ret60 quintile within the day (EMA34_89_V1 convention, trend vs trend)",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "bk.in_window: whole Book60 horizon inside the window"},
+ "window_roles": {"MINE": "seen — reported only", "VERIFY": "DECIDES", "HOLDOUT": "descriptive only"},
+ "tests": {"H1": "EVENT M − mean M of eligible non-event bars in the same cell", "H2": "EVENT M − mean M of CONTROL_H2 bars in the same cell", "k": 2, "alpha": 0.025},
+ "first_test": "(a) outcome-free: share of liquid-500 VERIFY events that are also EMA34_89_V1 H2 or H3 first bars (Z = e34 > e89 & e89 < close < e34, R = e34 > e89 & low < e89 < close; first bar = flag & ~flag[t−1]) ≥ 0.80 → STOP (redundant). (b) VERIFY H1 mean < +0.19 OR < 200 event days → STOP (H2 not read).",
+ "first_test_overlap": 0.80,
+ "first_test_threshold": 0.19,
+ "first_test_min_days": 200,
+ "bar": {
+  "SUPPORTED": "VERIFY (liquid-500): mean delta ≥ +0.5 AND block bound (mean block 20 d) > 0 at α 0.025 one-sided AND median delta > 0 AND delta after dropping the 3 largest-M events > 0 AND ≥ 6/9 years positive AND ≥ 200 days AND ≥ 100 tickers",
+  "WEAK": "VERIFY mean delta ≥ +0.19 AND day-cluster bound > 0 (not SUPPORTED)",
+  "NULL": "otherwise"
+ },
+ "descriptive": ["MINE (seen)", "HOLDOUT", "full universe", "price bands", "P89 age 1-3 vs 4-10", "in zone vs out of zone (store zone ≥ 0)", "day-mean delta (mass-day check)", "top-20 tickers removed", "+50 bp cost hurdle (delta − 0.5)", "raw Book60 mean / median"],
+ "brain": "no change to the Brain or V4; SUPPORTED → candidate-audit next, forward seal only with the user's ✅",
+ "seed": 20261124
+}
