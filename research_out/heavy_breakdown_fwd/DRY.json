@@ -1,0 +1,18 @@
+{
+ "spec": "seal a78485c4b4de77d1",
+ "mode": "dry",
+ "window": [
+  "2022-01-03",
+  "2026-10-28"
+ ],
+ "counts": {
+  "liquid500": {
+   "HEAVY": 576,
+   "LIGHT": 1259
+  },
+  "all": {
+   "HEAVY": 3709,
+   "LIGHT": 9313
+  }
+ }
+}

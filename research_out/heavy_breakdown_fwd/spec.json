@@ -1,0 +1,18 @@
+{
+ "name": "HEAVY_BREAKDOWN_FWD",
+ "sealed": "2026-11-22",
+ "protocol": "v3 forward; Book21 on the Analytics-lake daily bars, entry next open after the exit bar, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "ZONE_HEAVY_BREAKDOWN_V1 (seal deea518224982d4f) H1 SUPPORTED on VERIFY 2013-21 (heavy − light DOWN exit −1.13, bb −0.12, 8/9; MINE −1.17) but HOLDOUT 2022-26 reversed (+0.49) and the candidate audit (audit.py) KILLED it on two checks: 2020-21 removed −0.61 with bound +0.37, light threshold 0.8× / 1.2× bounds +0.56 / +0.10. User chose 'g' (audit + forward) 2026-11-22.",
+ "question": "Out of sample from 2026-11-23: is buying the next open after a heavy zones_v2 DOWN exit (volume ≥ 2.5 × avg_vol_20d[b−1]) worse than after a light one (< 1×), liquid-500? Side −.",
+ "definitions": "Verbatim from zone_heavy_breakdown_v1/test.py H1: zones from the nightly store research_features/zone_pcross/zones.parquet (zl = −1), exit bar b, x = M − cell mean of all eligible DOWN exits, cell = year × $vol-q × ATR-q × band × box-width tercile (within year) × zone type; diff = mean x_HEAVY − mean x_LIGHT; z-weighted day-block bootstrap.",
+ "data": {"bars": "/Volumes/QUANT_RESEARCH/source_data/analytics_lake/bars_1d.parquet", "store": "/Volumes/QUANT_RESEARCH/source_data/research_features/zone_pcross", "refresh": "both nightly; test.py refuses a stale zone store", "code_freeze": "test.py, zone_pcross_store/build.py, protocol_v2/book2.py at the seal commit"},
+ "universe": "liquid-500 decides; full universe descriptive",
+ "events_from": "2026-11-23",
+ "windows": {"FWD": ["2026-11-23", "newest lake bar on the read day (purged)"], "interim_read": "2027-11-22", "final_read": "2029-11-19"},
+ "reads": {"interim": "2027-11-22", "final": "2029-11-19"},
+ "first_test": "none outcome-based (forward reads at the dates). Power (from VERIFY SE ≈ 0.52 over 9 years, ~130 heavy / ~170 light per year): 3 years SE ≈ 0.9 → only ≤ ~−1.8 could CONFIRM; a NULL is a sign check.",
+ "tests": {"H1": "heavy − light, liquid-500", "k": 1, "alpha": 0.025},
+ "bar": {"CONFIRMED": "final: diff ≤ −0.5 AND block bound (upper) < 0 AND median diff < 0", "WEAK": "diff ≤ −0.19 AND day-cluster upper bound < 0", "NULL": "otherwise (underpowered)"},
+ "brain": "no change; CONFIRMED → a report-only Superchart chip proposal (user ✅). Brain veto not useful (1.6 % of Edge fires follow a heavy breakdown).",
+ "seed": 20261124
+}

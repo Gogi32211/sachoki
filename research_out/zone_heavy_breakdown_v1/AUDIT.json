@@ -1,0 +1,246 @@
+{
+ "MINE": [
+  {
+   "check": "as sealed",
+   "diff": -0.991,
+   "median_diff": -0.687,
+   "bb": -0.111,
+   "yrs_neg": "7/9",
+   "n_h": 1129,
+   "n_l": 1856,
+   "kill": false
+  },
+  {
+   "check": "top-20 tickers removed",
+   "diff": -0.983,
+   "median_diff": -0.498,
+   "bb": -0.048,
+   "yrs_neg": "6/9",
+   "n_h": 1037,
+   "n_l": 1713,
+   "kill": false
+  },
+  {
+   "check": "2020-21 removed",
+   "diff": -0.991,
+   "median_diff": -0.687,
+   "bb": -0.111,
+   "yrs_neg": "7/9",
+   "n_h": 1129,
+   "n_l": 1856,
+   "kill": false
+  },
+  {
+   "check": "1/99 trim",
+   "diff": -1.104,
+   "median_diff": -0.65,
+   "bb": -0.228,
+   "yrs_neg": "6/9",
+   "n_h": 1129,
+   "n_l": 1856,
+   "kill": false
+  },
+  {
+   "check": "momentum + RS-relative cells",
+   "diff": -0.896,
+   "median_diff": 0.0,
+   "bb": -0.201,
+   "yrs_neg": "5/9",
+   "n_h": 1129,
+   "n_l": 1856,
+   "kill": false
+  },
+  {
+   "check": "day-mean (1 vote/day)",
+   "diff": -0.42,
+   "median_diff": -0.687,
+   "bb": -0.111,
+   "yrs_neg": "7/9",
+   "n_h": 1129,
+   "n_l": 1856,
+   "kill": false
+  },
+  {
+   "check": "\u2264 3 events per day",
+   "diff": -1.147,
+   "median_diff": -0.833,
+   "bb": -0.33,
+   "yrs_neg": "8/9",
+   "n_h": 1072,
+   "n_l": 1365,
+   "kill": false
+  },
+  {
+   "check": "heavy \u2265 2\u00d7",
+   "diff": -0.763,
+   "median_diff": -0.153,
+   "bb": 0.111,
+   "yrs_neg": "5/9",
+   "n_h": 1823,
+   "n_l": 1856,
+   "kill": false
+  },
+  {
+   "check": "heavy \u2265 3\u00d7",
+   "diff": -1.068,
+   "median_diff": -0.923,
+   "bb": -0.199,
+   "yrs_neg": "7/9",
+   "n_h": 795,
+   "n_l": 1856,
+   "kill": false
+  },
+  {
+   "check": "heavy \u2265 4\u00d7",
+   "diff": -1.861,
+   "median_diff": -1.621,
+   "bb": -0.637,
+   "yrs_neg": "7/9",
+   "n_h": 493,
+   "n_l": 1856,
+   "kill": false
+  },
+  {
+   "check": "light < 0.8\u00d7",
+   "diff": -0.795,
+   "median_diff": -0.419,
+   "bb": 0.415,
+   "yrs_neg": "5/9",
+   "n_h": 1129,
+   "n_l": 671,
+   "kill": false
+  },
+  {
+   "check": "light < 1.2\u00d7",
+   "diff": -1.0,
+   "median_diff": -0.837,
+   "bb": -0.239,
+   "yrs_neg": "8/9",
+   "n_h": 1129,
+   "n_l": 3367,
+   "kill": false
+  }
+ ],
+ "VERIFY": [
+  {
+   "check": "as sealed",
+   "diff": -1.311,
+   "median_diff": -0.159,
+   "bb": -0.357,
+   "yrs_neg": "8/9",
+   "n_h": 1187,
+   "n_l": 1552,
+   "kill": false
+  },
+  {
+   "check": "top-20 tickers removed",
+   "diff": -1.394,
+   "median_diff": -0.235,
+   "bb": -0.365,
+   "yrs_neg": "6/9",
+   "n_h": 1105,
+   "n_l": 1408,
+   "kill": false
+  },
+  {
+   "check": "2020-21 removed",
+   "diff": -0.613,
+   "median_diff": 0.029,
+   "bb": 0.368,
+   "yrs_neg": "6/7",
+   "n_h": 1045,
+   "n_l": 1281,
+   "kill": true
+  },
+  {
+   "check": "1/99 trim",
+   "diff": -1.095,
+   "median_diff": -0.144,
+   "bb": -0.215,
+   "yrs_neg": "8/9",
+   "n_h": 1187,
+   "n_l": 1552,
+   "kill": false
+  },
+  {
+   "check": "momentum + RS-relative cells",
+   "diff": -1.078,
+   "median_diff": 0.0,
+   "bb": -0.325,
+   "yrs_neg": "8/9",
+   "n_h": 1187,
+   "n_l": 1552,
+   "kill": false
+  },
+  {
+   "check": "day-mean (1 vote/day)",
+   "diff": -1.32,
+   "median_diff": -0.159,
+   "bb": -0.357,
+   "yrs_neg": "8/9",
+   "n_h": 1187,
+   "n_l": 1552,
+   "kill": false
+  },
+  {
+   "check": "\u2264 3 events per day",
+   "diff": -1.316,
+   "median_diff": -0.223,
+   "bb": -0.284,
+   "yrs_neg": "7/9",
+   "n_h": 1114,
+   "n_l": 1254,
+   "kill": false
+  },
+  {
+   "check": "heavy \u2265 2\u00d7",
+   "diff": -0.78,
+   "median_diff": -0.036,
+   "bb": -0.01,
+   "yrs_neg": "8/9",
+   "n_h": 1932,
+   "n_l": 1552,
+   "kill": false
+  },
+  {
+   "check": "heavy \u2265 3\u00d7",
+   "diff": -1.833,
+   "median_diff": -0.573,
+   "bb": -0.689,
+   "yrs_neg": "9/9",
+   "n_h": 871,
+   "n_l": 1552,
+   "kill": false
+  },
+  {
+   "check": "heavy \u2265 4\u00d7",
+   "diff": -1.477,
+   "median_diff": -0.107,
+   "bb": 0.008,
+   "yrs_neg": "6/9",
+   "n_h": 542,
+   "n_l": 1552,
+   "kill": true
+  },
+  {
+   "check": "light < 0.8\u00d7",
+   "diff": -0.711,
+   "median_diff": 0.588,
+   "bb": 0.564,
+   "yrs_neg": "5/9",
+   "n_h": 1187,
+   "n_l": 585,
+   "kill": true
+  },
+  {
+   "check": "light < 1.2\u00d7",
+   "diff": -0.866,
+   "median_diff": 0.082,
+   "bb": 0.105,
+   "yrs_neg": "6/9",
+   "n_h": 1187,
+   "n_l": 2824,
+   "kill": true
+  }
+ ]
+}

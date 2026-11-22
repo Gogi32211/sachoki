@@ -1,0 +1,30 @@
+
+=== MINE
+                       check   diff  median_diff     bb yrs_neg  n_h  n_l  kill
+                   as sealed -0.991       -0.687 -0.111     7/9 1129 1856 False
+      top-20 tickers removed -0.983       -0.498 -0.048     6/9 1037 1713 False
+             2020-21 removed -0.991       -0.687 -0.111     7/9 1129 1856 False
+                   1/99 trim -1.104       -0.650 -0.228     6/9 1129 1856 False
+momentum + RS-relative cells -0.896        0.000 -0.201     5/9 1129 1856 False
+       day-mean (1 vote/day) -0.420       -0.687 -0.111     7/9 1129 1856 False
+          ≤ 3 events per day -1.147       -0.833 -0.330     8/9 1072 1365 False
+                  heavy ≥ 2× -0.763       -0.153  0.111     5/9 1823 1856 False
+                  heavy ≥ 3× -1.068       -0.923 -0.199     7/9  795 1856 False
+                  heavy ≥ 4× -1.861       -1.621 -0.637     7/9  493 1856 False
+                light < 0.8× -0.795       -0.419  0.415     5/9 1129  671 False
+                light < 1.2× -1.000       -0.837 -0.239     8/9 1129 3367 False
+
+=== VERIFY
+                       check   diff  median_diff     bb yrs_neg  n_h  n_l  kill
+                   as sealed -1.311       -0.159 -0.357     8/9 1187 1552 False
+      top-20 tickers removed -1.394       -0.235 -0.365     6/9 1105 1408 False
+             2020-21 removed -0.613        0.029  0.368     6/7 1045 1281  True
+                   1/99 trim -1.095       -0.144 -0.215     8/9 1187 1552 False
+momentum + RS-relative cells -1.078        0.000 -0.325     8/9 1187 1552 False
+       day-mean (1 vote/day) -1.320       -0.159 -0.357     8/9 1187 1552 False
+          ≤ 3 events per day -1.316       -0.223 -0.284     7/9 1114 1254 False
+                  heavy ≥ 2× -0.780       -0.036 -0.010     8/9 1932 1552 False
+                  heavy ≥ 3× -1.833       -0.573 -0.689     9/9  871 1552 False
+                  heavy ≥ 4× -1.477       -0.107  0.008     6/9  542 1552  True
+                light < 0.8× -0.711        0.588  0.564     5/9 1187  585  True
+                light < 1.2× -0.866        0.082  0.105     6/9 1187 2824  True

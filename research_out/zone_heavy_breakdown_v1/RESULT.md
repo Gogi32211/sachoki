@@ -15,3 +15,12 @@ year-share gate in this bar); HOLDOUT 2022-26 reverses (+0.49 liquid, full unive
 (project_regime_timing). Full universe VERIFY −0.55 (bb −0.01, 8/9). Bands: 21-89 −1.17 (7/9), ≥ 89 +0.05 (nothing), < 21 −4.9 n 103.
 VERIFY volume ladder (<1 / 1-1.5 / 1.5-2.5 / ≥ 2.5×): +0.49 / −0.15 / +0.19 / −0.64 — the contrast is light-is-good + heavy-is-bad,
 not a smooth dose-response. Next per spec: candidate-audit; any veto / chip only with the user's ✅.
+
+## Candidate audit (`audit.py` → audit.out / AUDIT.json, user ✅ 'g') — **KILL on 2 checks**
+Survives (VERIFY): top-20 tickers removed −1.39 (bb −0.37), 1/99 trim −1.10, momentum + RS-relative cells −1.08, day-mean −1.32,
+≤ 3 events/day −1.32, heavy ≥ 2× −0.78 (bb −0.01), heavy ≥ 3× −1.83 (9/9).
+KILLED: **2020-21 removed −0.61, bound +0.37, median +0.03** (the significance lives in 2020-21); **light threshold not a plateau** —
+light < 0.8× bound +0.56 (median +0.59), < 1.2× bound +0.10; heavy ≥ 4× bound +0.01. (The audit frame ends 2021-12-31 and builds the
+box-width tercile inside liquid-500, so its 'as sealed' row is −1.31 / MINE −0.99 instead of −1.13 / −1.17.)
+Lookahead review: vrel = volume[b] / avg_vol_20d[b−1] (known at b's close), zones_v2 causal from Z0, entry next open — clean.
+→ Audit verdict KILL: not a standalone rule. Forward re-read sealed as HEAVY_BREAKDOWN_FWD (seal a78485c4b4de77d1, final 2029-11-19).
