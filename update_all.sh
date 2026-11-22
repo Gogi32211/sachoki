@@ -291,6 +291,14 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data/massive/intraday_1m ]; then
   echo "──── 🗄️ 1m + grouped-daily archive top-up  ($(date '+%T')) ────"
   ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && nice -n 10 .venv/bin/python m1_daily_update.py --threads 16 ) \
     || echo "  ⚠ archive top-up failed (1m / grouped daily stay one night behind)"
+  # ── ⏱ 15m / 1H / 4H research bar store from the fresh 1m (2026-11-22, user "1 gaakete") ──
+  # bars_from_1m/{15m,1h,4h}/<sym>.parquet (RTH bins + Wilder RSI14) so 2022+ intraday studies read bars in seconds instead
+  # of rebuilding from 1m. Append-only: only days from the last cached day are rebuilt; a symbol whose older 1m history
+  # changed (split re-fetch) or whose overlap day disagrees is rebuilt whole. Research store only — the app never reads it.
+  # ~5-10 min, 4 workers, non-fatal (a failure leaves the store one night behind; the next run catches up).
+  echo "──── ⏱ 15m/1H/4H bar store from 1m  ($(date '+%T')) ────"
+  ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && set -o pipefail && nice -n 15 .venv/bin/python intraday_bars_cache.py --workers 4 | tail -4 ) \
+    || echo "  ⚠ 15m/1H/4H bar store update failed (research store stays one night behind)"
 else
   echo "  (archive top-up skipped — QUANT_RESEARCH volume not mounted)"
 fi
