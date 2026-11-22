@@ -1,0 +1,795 @@
+{
+ "note": "descriptive MINE 2004-12",
+ "first_test": {
+  "a_CoilFloor_share_q1_cp10": 0.115,
+  "a_CoilFloor_share_q1_cp20": 0.111,
+  "b_STOP": false,
+  "a_STOP": false
+ },
+ "tables": {
+  "liquid500": {
+   "cp10": {
+    "n_zones": 9871,
+    "ladder": [
+     {
+      "outcome": "up",
+      "ladder_raw q1..q5": [
+       55.97,
+       55.95,
+       54.13,
+       53.85,
+       57.84
+      ],
+      "ladder_resid q1..q5": [
+       0.81,
+       0.98,
+       -0.02,
+       -2.04,
+       0.4
+      ],
+      "q1-q5": 0.41,
+      "ci": [
+       -2.4,
+       3.4
+      ],
+      "yrs_q1>q5": "4/9",
+      "monotone": false,
+      "n": 9758
+     },
+     {
+      "outcome": "exit_run",
+      "ladder_raw q1..q5": [
+       3.38,
+       3.35,
+       3.47,
+       3.4,
+       3.41
+      ],
+      "ladder_resid q1..q5": [
+       -0.04,
+       -0.04,
+       0.05,
+       -0.0,
+       0.04
+      ],
+      "q1-q5": -0.08,
+      "ci": [
+       -0.21,
+       0.07
+      ],
+      "yrs_q1>q5": "2/9",
+      "monotone": false,
+      "n": 9630
+     },
+     {
+      "outcome": "bars_to_exit",
+      "ladder_raw q1..q5": [
+       13.71,
+       13.33,
+       13.29,
+       13.43,
+       11.97
+      ],
+      "ladder_resid q1..q5": [
+       0.52,
+       0.13,
+       0.08,
+       0.16,
+       -0.87
+      ],
+      "q1-q5": 1.39,
+      "ci": [
+       0.61,
+       2.22
+      ],
+      "yrs_q1>q5": "8/9",
+      "monotone": false,
+      "n": 9758
+     },
+     {
+      "outcome": "mag20",
+      "ladder_raw q1..q5": [
+       4.77,
+       4.84,
+       4.87,
+       4.94,
+       5.02
+      ],
+      "ladder_resid q1..q5": [
+       -0.1,
+       -0.08,
+       -0.02,
+       0.06,
+       0.13
+      ],
+      "q1-q5": -0.23,
+      "ci": [
+       -0.37,
+       -0.11
+      ],
+      "yrs_q1>q5": "2/9",
+      "monotone": true,
+      "n": 9744
+     },
+     {
+      "outcome": "M",
+      "ladder_raw q1..q5": [
+       -0.06,
+       -0.23,
+       0.49,
+       -0.17,
+       0.33
+      ],
+      "ladder_resid q1..q5": [
+       -0.24,
+       -0.34,
+       0.33,
+       -0.04,
+       0.28
+      ],
+      "q1-q5": -0.52,
+      "ci": [
+       -1.37,
+       0.26
+      ],
+      "yrs_q1>q5": "4/9",
+      "monotone": false,
+      "n": 9656
+     }
+    ],
+    "subgroups_resid": [
+     {
+      "group": "q1 & EMA89 in box",
+      "n": 1917,
+      "up": 0.79,
+      "exit_run": -0.04,
+      "bars_to_exit": 0.52,
+      "mag20": -0.1,
+      "M": -0.24
+     },
+     {
+      "group": "q1 & EMA89 out of box",
+      "n": 3,
+      "up": null,
+      "exit_run": null,
+      "bars_to_exit": null,
+      "mag20": null,
+      "M": null
+     },
+     {
+      "group": "q1 & EMA34>EMA89",
+      "n": 1029,
+      "up": 0.61,
+      "exit_run": -0.13,
+      "bars_to_exit": -0.1,
+      "mag20": -0.1,
+      "M": -0.17
+     },
+     {
+      "group": "q1 & EMA34<EMA89",
+      "n": 891,
+      "up": 1.04,
+      "exit_run": 0.07,
+      "bars_to_exit": 1.25,
+      "mag20": -0.1,
+      "M": -0.31
+     },
+     {
+      "group": "q1 ACC",
+      "n": 160,
+      "up": 2.01,
+      "exit_run": 0.08,
+      "bars_to_exit": -0.56,
+      "mag20": -0.08,
+      "M": -2.44
+     },
+     {
+      "group": "q1 REACC",
+      "n": 70,
+      "up": 5.71,
+      "exit_run": -0.11,
+      "bars_to_exit": 0.02,
+      "mag20": 0.27,
+      "M": 0.7
+     },
+     {
+      "group": "q1 OTHER",
+      "n": 1491,
+      "up": 1.04,
+      "exit_run": -0.05,
+      "bars_to_exit": 0.6,
+      "mag20": -0.13,
+      "M": -0.26
+     }
+    ]
+   },
+   "cp20": {
+    "n_zones": 4180,
+    "ladder": [
+     {
+      "outcome": "up",
+      "ladder_raw q1..q5": [
+       57.75,
+       57.78,
+       56.23,
+       54.52,
+       55.7
+      ],
+      "ladder_resid q1..q5": [
+       2.04,
+       0.28,
+       1.08,
+       -1.97,
+       -1.02
+      ],
+      "q1-q5": 3.07,
+      "ci": [
+       -1.3,
+       7.2
+      ],
+      "yrs_q1>q5": "5/9",
+      "monotone": false,
+      "n": 4122
+     },
+     {
+      "outcome": "exit_run",
+      "ladder_raw q1..q5": [
+       3.34,
+       3.45,
+       3.42,
+       3.54,
+       3.5
+      ],
+      "ladder_resid q1..q5": [
+       -0.1,
+       0.04,
+       -0.02,
+       0.02,
+       0.05
+      ],
+      "q1-q5": -0.15,
+      "ci": [
+       -0.35,
+       0.06
+      ],
+      "yrs_q1>q5": "3/9",
+      "monotone": false,
+      "n": 4064
+     },
+     {
+      "outcome": "bars_to_exit",
+      "ladder_raw q1..q5": [
+       14.51,
+       14.38,
+       14.5,
+       14.68,
+       13.19
+      ],
+      "ladder_resid q1..q5": [
+       0.24,
+       0.2,
+       0.15,
+       0.2,
+       -0.76
+      ],
+      "q1-q5": 1.01,
+      "ci": [
+       -0.31,
+       2.26
+      ],
+      "yrs_q1>q5": "7/9",
+      "monotone": false,
+      "n": 4122
+     },
+     {
+      "outcome": "mag20",
+      "ladder_raw q1..q5": [
+       4.84,
+       4.94,
+       5.08,
+       5.01,
+       5.19
+      ],
+      "ladder_resid q1..q5": [
+       -0.16,
+       -0.05,
+       0.05,
+       0.01,
+       0.15
+      ],
+      "q1-q5": -0.31,
+      "ci": [
+       -0.51,
+       -0.1
+      ],
+      "yrs_q1>q5": "1/9",
+      "monotone": false,
+      "n": 4119
+     },
+     {
+      "outcome": "M",
+      "ladder_raw q1..q5": [
+       0.13,
+       0.1,
+       0.54,
+       -0.37,
+       0.66
+      ],
+      "ladder_resid q1..q5": [
+       -0.03,
+       -0.1,
+       -0.03,
+       -0.52,
+       0.69
+      ],
+      "q1-q5": -0.72,
+      "ci": [
+       -1.84,
+       0.32
+      ],
+      "yrs_q1>q5": "4/9",
+      "monotone": false,
+      "n": 4093
+     }
+    ],
+    "subgroups_resid": [
+     {
+      "group": "q1 & EMA89 in box",
+      "n": 790,
+      "up": 2.04,
+      "exit_run": -0.1,
+      "bars_to_exit": 0.24,
+      "mag20": -0.16,
+      "M": -0.03
+     },
+     {
+      "group": "q1 & EMA89 out of box",
+      "n": 0,
+      "up": null,
+      "exit_run": null,
+      "bars_to_exit": null,
+      "mag20": null,
+      "M": null
+     },
+     {
+      "group": "q1 & EMA34>EMA89",
+      "n": 408,
+      "up": -0.55,
+      "exit_run": -0.19,
+      "bars_to_exit": -0.19,
+      "mag20": -0.19,
+      "M": -0.26
+     },
+     {
+      "group": "q1 & EMA34<EMA89",
+      "n": 382,
+      "up": 4.81,
+      "exit_run": -0.01,
+      "bars_to_exit": 0.7,
+      "mag20": -0.14,
+      "M": 0.22
+     },
+     {
+      "group": "q1 ACC",
+      "n": 65,
+      "up": 7.38,
+      "exit_run": -0.33,
+      "bars_to_exit": -0.39,
+      "mag20": -0.28,
+      "M": -2.38
+     },
+     {
+      "group": "q1 REACC",
+      "n": 43,
+      "up": -5.13,
+      "exit_run": -0.2,
+      "bars_to_exit": -0.19,
+      "mag20": -0.09,
+      "M": -0.03
+     },
+     {
+      "group": "q1 OTHER",
+      "n": 603,
+      "up": 2.52,
+      "exit_run": -0.07,
+      "bars_to_exit": 0.4,
+      "mag20": -0.15,
+      "M": -0.03
+     }
+    ]
+   }
+  },
+  "all": {
+   "cp10": {
+    "n_zones": 46225,
+    "ladder": [
+     {
+      "outcome": "up",
+      "ladder_raw q1..q5": [
+       54.76,
+       54.96,
+       55.38,
+       54.52,
+       56.59
+      ],
+      "ladder_resid q1..q5": [
+       0.29,
+       -0.06,
+       0.69,
+       -0.98,
+       0.05
+      ],
+      "q1-q5": 0.24,
+      "ci": [
+       -1.3,
+       1.7
+      ],
+      "yrs_q1>q5": "6/9",
+      "monotone": false,
+      "n": 45537
+     },
+     {
+      "outcome": "exit_run",
+      "ladder_raw q1..q5": [
+       3.52,
+       3.53,
+       3.55,
+       3.55,
+       3.7
+      ],
+      "ladder_resid q1..q5": [
+       -0.03,
+       -0.04,
+       -0.02,
+       -0.01,
+       0.11
+      ],
+      "q1-q5": -0.15,
+      "ci": [
+       -0.23,
+       -0.07
+      ],
+      "yrs_q1>q5": "3/9",
+      "monotone": false,
+      "n": 44915
+     },
+     {
+      "outcome": "bars_to_exit",
+      "ladder_raw q1..q5": [
+       14.48,
+       13.87,
+       13.96,
+       13.16,
+       12.28
+      ],
+      "ladder_resid q1..q5": [
+       0.73,
+       0.25,
+       0.35,
+       -0.37,
+       -0.98
+      ],
+      "q1-q5": 1.7,
+      "ci": [
+       1.32,
+       2.12
+      ],
+      "yrs_q1>q5": "9/9",
+      "monotone": false,
+      "n": 45537
+     },
+     {
+      "outcome": "mag20",
+      "ladder_raw q1..q5": [
+       4.91,
+       4.95,
+       5.01,
+       5.14,
+       5.33
+      ],
+      "ladder_resid q1..q5": [
+       -0.13,
+       -0.11,
+       -0.06,
+       0.07,
+       0.24
+      ],
+      "q1-q5": -0.37,
+      "ci": [
+       -0.46,
+       -0.27
+      ],
+      "yrs_q1>q5": "1/9",
+      "monotone": true,
+      "n": 45540
+     },
+     {
+      "outcome": "M",
+      "ladder_raw q1..q5": [
+       -0.04,
+       -0.03,
+       0.27,
+       -0.1,
+       0.12
+      ],
+      "ladder_resid q1..q5": [
+       -0.03,
+       -0.11,
+       0.18,
+       -0.08,
+       0.05
+      ],
+      "q1-q5": -0.08,
+      "ci": [
+       -0.49,
+       0.36
+      ],
+      "yrs_q1>q5": "4/9",
+      "monotone": false,
+      "n": 45180
+     }
+    ],
+    "subgroups_resid": [
+     {
+      "group": "q1 & EMA89 in box",
+      "n": 9235,
+      "up": 0.28,
+      "exit_run": -0.03,
+      "bars_to_exit": 0.72,
+      "mag20": -0.13,
+      "M": -0.03
+     },
+     {
+      "group": "q1 & EMA89 out of box",
+      "n": 13,
+      "up": null,
+      "exit_run": null,
+      "bars_to_exit": null,
+      "mag20": null,
+      "M": null
+     },
+     {
+      "group": "q1 & EMA34>EMA89",
+      "n": 4870,
+      "up": 0.16,
+      "exit_run": -0.11,
+      "bars_to_exit": 0.36,
+      "mag20": -0.15,
+      "M": -0.2
+     },
+     {
+      "group": "q1 & EMA34<EMA89",
+      "n": 4378,
+      "up": 0.44,
+      "exit_run": 0.05,
+      "bars_to_exit": 1.13,
+      "mag20": -0.11,
+      "M": 0.15
+     },
+     {
+      "group": "q1 ACC",
+      "n": 745,
+      "up": 3.67,
+      "exit_run": 0.22,
+      "bars_to_exit": -0.64,
+      "mag20": 0.28,
+      "M": -0.72
+     },
+     {
+      "group": "q1 REACC",
+      "n": 418,
+      "up": 1.42,
+      "exit_run": -0.06,
+      "bars_to_exit": -0.47,
+      "mag20": 0.08,
+      "M": 0.41
+     },
+     {
+      "group": "q1 OTHER",
+      "n": 6923,
+      "up": 0.27,
+      "exit_run": -0.08,
+      "bars_to_exit": 0.76,
+      "mag20": -0.17,
+      "M": -0.05
+     }
+    ]
+   },
+   "cp20": {
+    "n_zones": 20348,
+    "ladder": [
+     {
+      "outcome": "up",
+      "ladder_raw q1..q5": [
+       55.31,
+       56.5,
+       56.31,
+       54.12,
+       56.21
+      ],
+      "ladder_resid q1..q5": [
+       0.16,
+       0.62,
+       1.4,
+       -1.53,
+       -0.67
+      ],
+      "q1-q5": 0.83,
+      "ci": [
+       -1.0,
+       2.6
+      ],
+      "yrs_q1>q5": "5/9",
+      "monotone": false,
+      "n": 19955
+     },
+     {
+      "outcome": "exit_run",
+      "ladder_raw q1..q5": [
+       3.53,
+       3.58,
+       3.6,
+       3.67,
+       3.74
+      ],
+      "ladder_resid q1..q5": [
+       -0.1,
+       -0.01,
+       -0.04,
+       0.04,
+       0.11
+      ],
+      "q1-q5": -0.2,
+      "ci": [
+       -0.31,
+       -0.11
+      ],
+      "yrs_q1>q5": "1/9",
+      "monotone": false,
+      "n": 19652
+     },
+     {
+      "outcome": "bars_to_exit",
+      "ladder_raw q1..q5": [
+       15.23,
+       15.23,
+       14.71,
+       14.07,
+       13.46
+      ],
+      "ladder_resid q1..q5": [
+       0.42,
+       0.52,
+       0.13,
+       -0.32,
+       -0.77
+      ],
+      "q1-q5": 1.19,
+      "ci": [
+       0.55,
+       1.78
+      ],
+      "yrs_q1>q5": "8/9",
+      "monotone": false,
+      "n": 19955
+     },
+     {
+      "outcome": "mag20",
+      "ladder_raw q1..q5": [
+       5.05,
+       4.99,
+       5.15,
+       5.26,
+       5.32
+      ],
+      "ladder_resid q1..q5": [
+       -0.1,
+       -0.13,
+       0.0,
+       0.1,
+       0.13
+      ],
+      "q1-q5": -0.22,
+      "ci": [
+       -0.34,
+       -0.11
+      ],
+      "yrs_q1>q5": "0/9",
+      "monotone": false,
+      "n": 20019
+     },
+     {
+      "outcome": "M",
+      "ladder_raw q1..q5": [
+       -0.07,
+       0.03,
+       0.23,
+       0.36,
+       0.19
+      ],
+      "ladder_resid q1..q5": [
+       -0.19,
+       -0.1,
+       0.04,
+       0.05,
+       0.2
+      ],
+      "q1-q5": -0.39,
+      "ci": [
+       -0.98,
+       0.22
+      ],
+      "yrs_q1>q5": "2/9",
+      "monotone": true,
+      "n": 19897
+     }
+    ],
+    "subgroups_resid": [
+     {
+      "group": "q1 & EMA89 in box",
+      "n": 4073,
+      "up": 0.16,
+      "exit_run": -0.1,
+      "bars_to_exit": 0.42,
+      "mag20": -0.1,
+      "M": -0.19
+     },
+     {
+      "group": "q1 & EMA89 out of box",
+      "n": 0,
+      "up": null,
+      "exit_run": null,
+      "bars_to_exit": null,
+      "mag20": null,
+      "M": null
+     },
+     {
+      "group": "q1 & EMA34>EMA89",
+      "n": 2061,
+      "up": 0.39,
+      "exit_run": -0.17,
+      "bars_to_exit": 0.16,
+      "mag20": -0.11,
+      "M": -0.46
+     },
+     {
+      "group": "q1 & EMA34<EMA89",
+      "n": 2012,
+      "up": -0.07,
+      "exit_run": -0.02,
+      "bars_to_exit": 0.68,
+      "mag20": -0.08,
+      "M": 0.09
+     },
+     {
+      "group": "q1 ACC",
+      "n": 337,
+      "up": 6.39,
+      "exit_run": 0.08,
+      "bars_to_exit": -0.64,
+      "mag20": 0.06,
+      "M": 0.74
+     },
+     {
+      "group": "q1 REACC",
+      "n": 216,
+      "up": 0.51,
+      "exit_run": -0.12,
+      "bars_to_exit": -0.13,
+      "mag20": 0.23,
+      "M": -0.15
+     },
+     {
+      "group": "q1 OTHER",
+      "n": 3000,
+      "up": -0.11,
+      "exit_run": -0.11,
+      "bars_to_exit": 0.38,
+      "mag20": -0.12,
+      "M": -0.2
+     }
+    ]
+   }
+  }
+ }
+}
