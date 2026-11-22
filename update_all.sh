@@ -420,6 +420,13 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   echo "──── 🔬 Analytics lake (nightly)  ($(date '+%T')) ────"
   ( cd "$ROOT/backend" && nice -n 10 .venv/bin/python -m analytics.orchestrator run --nightly ) \
     || echo "  ⚠ analytics lake: a node or gate failed (see ~/…/analytics_lake/runs.jsonl); yesterday's lake stays"
+  # ── 📦 zone P34 / P89 / TZL daily research store (2026-11-22, user "ki, daamate gamis ganaxlebashi") ──
+  # research_features/zone_pcross/{daily,zones}.parquet rebuilt from the fresh lake bars + both studio DBs (READ_ONLY): P34 / P89 crosses,
+  # TZL codes, zones_v2 fields, all causal (research_out/zone_pcross_store/README.md). ~70 s, peak RSS ~7-8 GB — runs AFTER the lake,
+  # one heavy step at a time. Atomic replace, non-fatal (a failure keeps yesterday's store). Research store only; the app never reads it.
+  echo "──── 📦 zone P34/P89/TZL store  ($(date '+%T')) ────"
+  ( cd "$ROOT" && set -o pipefail && nice -n 15 backend/.venv/bin/python research_out/zone_pcross_store/build.py | tail -2 | cut -c1-200 ) \
+    || echo "  ⚠ zone P34/P89/TZL store rebuild failed (yesterday's store stays)"
 fi
 
 # ── FINAL STATUS ──────────────────────────────────────────────────────────────────────────────

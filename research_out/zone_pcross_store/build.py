@@ -14,11 +14,11 @@ H = os.path.dirname(os.path.abspath(__file__)); RO = os.path.dirname(H); ROOT = 
 sys.path.insert(0, f"{RO}/protocol_v2"); sys.path.insert(0, f"{RO}/zone_1m_anatomy")
 import numpy as np, pandas as pd, duckdb  # noqa: E401
 import logging; logging.disable(logging.WARNING)  # noqa: E401,E702
-from book2 import Book21  # noqa: E402
 from spring_zone import zones_v2  # noqa: E402
 LAKE_BARS = "/Volumes/QUANT_RESEARCH/source_data/analytics_lake/bars_1d.parquet"
-OUT = "/Volumes/QUANT_RESEARCH/source_data/research_features/zone_pcross"
-t0_ = time.time(); log = lambda *a: print(f"[{time.time() - t0_:5.0f}s]", *a, flush=True)
+OUT = os.environ.get("ZONE_PCROSS_OUT", "/Volumes/QUANT_RESEARCH/source_data/research_features/zone_pcross")
+import resource
+t0_ = time.time(); log = lambda *a: print(f"[{time.time() - t0_:5.0f}s {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30:4.1f}G]", *a, flush=True)
 
 
 def age_since(flag, starts, n, cap=250):
@@ -32,26 +32,44 @@ def age_since(flag, starts, n, cap=250):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    bk = Book21(first="2004-01-02", last="2026-12-31", hist=LAKE_BARS); n = bk.n; c = bk.c; o = bk.o; h = bk.h; l = bk.l; D = bk.D; idx = np.arange(n)
-    sym = bk.B["sym"].to_numpy(); tk = np.asarray(bk.tk); atr = bk.atrp; v = np.nan_to_num(bk.B["volume"].to_numpy(float))
-    starts = np.asarray(bk.starts, np.int64); ends = np.r_[starts[1:], n].astype(np.int64); sid = np.repeat(np.arange(len(starts)), np.diff(np.r_[starts, n]))
+    # light frame loader (2026-11-22, for the nightly): same rows / order / atrp as HBook (hist_1d_v1/hbook.py lines 39-45) without the
+    # Book60 simulation; strings dictionary-encoded and the studio join done inside DuckDB (memory cap) → see README for the peak RSS.
+    import pyarrow.parquet as pq
+    T = pq.read_table(LAKE_BARS, columns=["ticker", "sym", "d", "open", "high", "low", "close", "volume", "atr_14"], read_dictionary=["ticker", "sym", "d"])
+    n = T.num_rows; idx = np.arange(n)
+    tkc = T.column("ticker").combine_chunks(); dc = T.column("d").combine_chunks(); syc = T.column("sym").combine_chunks()
+    tcode = tkc.indices.to_numpy(); tdict = np.asarray(tkc.dictionary.to_pylist(), object)
+    dcode = dc.indices.to_numpy(); ddict = np.asarray([str(x)[:10] for x in dc.dictionary.to_pylist()], object)
+    tk = pd.Categorical.from_codes(tcode, categories=tdict) if len(set(tdict)) == len(tdict) else pd.Categorical(tdict[tcode])
+    D = ddict[dcode]                                                 # object array of shared str refs (cheap)
+    sym = pd.Categorical.from_codes(syc.indices.to_numpy(), categories=np.asarray(syc.dictionary.to_pylist(), object))
+    # rows must already be sorted by (ticker, d) — analytics n01_bars writes them that way; fail closed otherwise
+    tks = tdict[tcode]; assert (tks[1:] >= tks[:-1]).all() and ((tks[1:] != tks[:-1]) | (D[1:] > D[:-1])).all(), "lake bars not sorted by (ticker, d)"
+    o = T.column("open").to_numpy().astype(float); h = T.column("high").to_numpy().astype(float); l = T.column("low").to_numpy().astype(float)
+    c = T.column("close").to_numpy().astype(float); v = np.nan_to_num(T.column("volume").to_numpy().astype(float)); atr = T.column("atr_14").to_numpy().astype(float) / c
+    del T, tks
+    starts = np.r_[0, np.flatnonzero(tcode[1:] != tcode[:-1]) + 1].astype(np.int64)
+    ends = np.r_[starts[1:], n].astype(np.int64); sid = np.repeat(np.arange(len(starts)), np.diff(np.r_[starts, n]))
     pos = idx - starts[sid]; log("frame", n, D.min(), D.max())
-    ema = {s: pd.Series(c).groupby(sid).transform(lambda x: x.ewm(span=s, adjust=False).mean()).to_numpy() for s in (34, 89, 200)}
+    log("loaded"); ema = {s: pd.Series(c).groupby(sid).transform(lambda x: x.ewm(span=s, adjust=False).mean()).to_numpy() for s in (34, 89, 200)}
     p34 = (o < ema[34]) & (c > ema[34]); p89 = (o < ema[89]) & (c > ema[89])
-    # ---- TZL codes from the two studio DBs (read-only)
-    con = duckdb.connect()
+    log("ema done")
+    # ---- TZL codes from the two studio DBs (read-only), joined to the lake row number inside DuckDB
+    con = duckdb.connect(); con.execute("SET memory_limit='3GB'"); con.execute("SET threads=4")
     con.execute("ATTACH '/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb' AS h (READ_ONLY)")
     con.execute(f"ATTACH '{ROOT}/data/studio_analytics.duckdb' AS p (READ_ONLY)")
     SEL = "ticker sym, CAST(date AS VARCHAR)[:10] d, coalesce(nullif(t_sig,''), nullif(z_sig,'')) tz, nullif(l_sig,'') lsig"
-    X = con.execute(f"""SELECT * FROM (SELECT {SEL} FROM h.bars WHERE universe <> 'index' AND date <= '2021-12-31'
-                          QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY ticker) = 1
-                        UNION ALL SELECT {SEL} FROM p.bars WHERE universe <> 'index' AND date >= '2022-01-01'
-                          QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY ticker) = 1)""").fetchdf(); con.close()
-    rr = bk.rows_of("sym", X.sym.to_numpy(), X.d.to_numpy()); k_ = rr >= 0
-    TZ = np.full(n, None, object); LS = np.full(n, None, object); HAS = np.zeros(n, bool)
-    TZ[rr[k_]] = X.tz.to_numpy()[k_]; LS[rr[k_]] = X.lsig.to_numpy()[k_]; HAS[rr[k_]] = True
+    X = con.execute(f"""WITH L AS (SELECT file_row_number AS i, sym, CAST(d AS VARCHAR)[:10] d FROM read_parquet('{LAKE_BARS}', file_row_number = true)),
+                        S AS (SELECT * FROM (SELECT {SEL} FROM h.bars WHERE universe <> 'index' AND date <= '2021-12-31'
+                                QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe, t_sig, z_sig, l_sig) = 1
+                              UNION ALL SELECT {SEL} FROM p.bars WHERE universe <> 'index' AND date >= '2022-01-01'
+                                QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe, t_sig, z_sig, l_sig) = 1)),
+                        J AS (SELECT min(L.i) i, S.sym, S.d FROM L JOIN S USING (sym, d) GROUP BY S.sym, S.d)
+                        SELECT J.i, S.tz, S.lsig FROM J JOIN S USING (sym, d)""").fetch_arrow_table(); con.close()
+    ri = X.column("i").to_numpy(); TZ = np.full(n, None, object); LS = np.full(n, None, object); HAS = np.zeros(n, bool)
+    TZ[ri] = np.asarray(X.column("tz").to_pylist(), object); LS[ri] = np.asarray(X.column("lsig").to_pylist(), object); HAS[ri] = True
     TZp = np.r_[None, TZ[:-1]]; TZp[starts] = None
-    log("studio rows", len(X), "matched", int(k_.sum()), "frame rows with TZL row", int(HAS.sum())); del X
+    log("studio rows matched to lake", len(ri)); del X, ri
     # ---- zones v2 + causal zone fields
     zid, LO, HI, Z0, ZB, ZL, ZLO, ZHI = zones_v2(h, l, c, atr, starts, ends); Z0, ZB, ZL, ZLO, ZHI = map(np.asarray, (Z0, ZB, ZL, ZLO, ZHI)); zid = np.asarray(zid)
     K = len(Z0); typ = np.full(K, "NA", object); ctx = np.full(K, "NA", object)
@@ -64,7 +82,7 @@ def main():
         ctx[k] = "DOWN" if (c[z] < ema[200][z] and offhi >= 0.25) else "UP" if (c[z] > ema[200][z] and r120 >= 0.20) else "NEUTRAL"
     pc = np.r_[np.nan, c[:-1]]; pc[starts] = np.nan; red = c < pc; csv = np.r_[0, np.cumsum(v)]; csr = np.r_[0, np.cumsum(v * red)]
     s0 = Z0 - 19; den = csv[Z0 + 1] - csv[s0]; zdvs = (csr[Z0 + 1] - csr[s0]) / np.where(den > 0, den, np.nan)
-    zk = np.maximum(zid, 0); inz = zid >= 0
+    log("zones done"); zk = np.maximum(zid, 0); inz = zid >= 0
     c34 = np.r_[0, np.cumsum(p34)]; c89 = np.r_[0, np.cumsum(p89)]
     k34 = np.where(inz, c34[idx + 1] - c34[s0[zk]], 0).astype(np.int16); k89 = np.where(inz, c89[idx + 1] - c89[s0[zk]], 0).astype(np.int16)
     zr = np.where(inz, ZHI[zk] - ZLO[zk], np.nan)
@@ -75,13 +93,15 @@ def main():
                        "zhi": np.where(inz, ZHI[zk], np.nan).astype(np.float32), "zpos": np.where(inz & (zr > 0), (c - ZLO[zk]) / zr, np.nan).astype(np.float32),
                        "zage": np.where(inz, idx - Z0[zk], -1).astype(np.int16), "k34": k34, "k89": k89,
                        "ztype": np.where(inz, typ[zk], None), "zdvs": np.where(inz, zdvs[zk], np.nan).astype(np.float32)})
-    Dd["gap"] = Dd.tz.fillna("").str.contains("G")
+    log("Dd built"); Dd["gap"] = Dd.tz.fillna("").str.contains("G")
+    for col in ("tk", "tz", "lsig", "tz_prev", "ztype", "z0_d"):
+        Dd[col] = Dd[col].astype("category")
     Dd = Dd[Dd.d >= "2004-01-02"]
-    Zt = pd.DataFrame({"zone": np.arange(K, dtype=np.int32), "tk": tk[Z0], "z0_d": D[Z0], "zlo": ZLO, "zhi": ZHI, "ztype": typ, "ctx": ctx, "zdvs": zdvs,
+    log("Dd final"); Zt = pd.DataFrame({"zone": np.arange(K, dtype=np.int32), "tk": tk[Z0], "z0_d": D[Z0], "zlo": ZLO, "zhi": ZHI, "ztype": typ, "ctx": ctx, "zdvs": zdvs,
                        "zb_d": np.where(ZB >= 0, D[np.maximum(ZB, 0)], None), "zl": ZL.astype(np.int8)})
     for f, df in (("daily", Dd), ("zones", Zt)):
         tmp = f"{OUT}/{f}.parquet.tmp"; df.to_parquet(tmp, index=False); os.replace(tmp, f"{OUT}/{f}.parquet")
-    yr = Dd.d.str[:4]
+    log("written"); yr = Dd.d.str[:4]
     a = Dd[(Dd.sym == "AMD") & (Dd.d >= "2026-02-01") & (Dd.d <= "2026-04-10") & (Dd.p34 | Dd.p89)][["d", "p34", "p89", "tz", "lsig", "zone", "zpos", "k34", "k89"]]
     C = {"rows_daily": int(len(Dd)), "rows_zones": int(K), "first": Dd.d.min(), "last": Dd.d.max(), "dup_tk_d": int(Dd.duplicated(["tk", "d"]).sum()),
          "dup_sym_d": int(Dd.duplicated(["sym", "d"]).sum()), "p34_rate": round(float(Dd.p34.mean()), 4), "p89_rate": round(float(Dd.p89.mean()), 4),
