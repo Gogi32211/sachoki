@@ -1,0 +1,108 @@
+[   48s] exits {'UP': 56749, 'DOWN': 41741} liquid-500 21532
+
+=== liquid500 · UP · ext_bin  n 12,492  top−bottom 0.143 [-0.6, 0.97] yrs 5/9 mono False med 0.54
+   level    n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+0.5-0.75 5054  1555   0.29    -0.02 -0.642 -0.024      -0.54 -0.066  4/9
+  0.75-1 3275  1268   0.22     0.26 -0.497 -0.073      -0.28 -0.121  5/9
+   1-1.5 2838  1158   0.17     0.25 -0.603  0.071      -0.09 -0.004  5/9
+   >=1.5 1325   779   0.33    -0.34  0.198  0.119      -0.01 -0.070  5/9
+
+=== liquid500 · UP · vrel_bin  n 12,492  top−bottom 0.439 [-0.28, 1.13] yrs 7/9 mono False med 0.37
+   level    n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+     <1x 3662  1175   0.41     0.52 -0.564 -0.028      -0.37 -0.062  3/9
+  1-1.5x 4486  1375   0.37     0.07 -0.590 -0.103      -0.38 -0.163  3/9
+1.5-2.5x 2975  1242  -0.16    -0.45 -0.553  0.002      -0.41 -0.082  4/9
+  >=2.5x 1369   869   0.32    -0.15  0.027  0.411       0.00  0.252  7/9
+
+=== liquid500 · UP · cpos_bin  n 12,492  top−bottom -0.65 [-1.9, 0.55] yrs 3/9 mono True med -0.32
+level    n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+  low  433   348   1.58     0.62 -0.068  0.608       0.00  0.310  6/9
+  mid 2199  1065   0.26     0.00 -0.470  0.070      -0.38 -0.047  3/9
+ high 9860  1706   0.19     0.03 -0.533 -0.042      -0.32 -0.057  2/9
+
+=== liquid500 · UP · grid  n 12,492  top−bottom 0.241 [-0.38, 0.89] yrs 6/9 mono False med 0.45
+ level    n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+  weak 4019  1365   0.36     0.11 -0.612 -0.021      -0.45 -0.075  5/9
+   mid 6129  1555   0.23     0.08 -0.569 -0.070      -0.37 -0.101  4/9
+strong 2344  1143   0.11    -0.15 -0.159  0.219       0.00  0.113  7/9
+--- liquid500 UP bands {"<21": {"ext_bin": {"top_minus_bottom": 2.793, "ci": [0.87, 4.92], "yrs_top>bottom": "7/9", "monotone": false}, "vrel_bin": {"top_minus_bottom": 0.684, "ci": [-1.55, 3.02], "yrs_top>bottom": "5/9", "monotone": false}, "grid": {"top_minus_bottom": 1.267, "ci": [-0.24, 2.69], "yrs_top>bottom": "6/9", "monotone": true}}, "21-89": {"ext_bin": {"top_minus_bottom": -0.351, "ci": [-1.28, 0.48], "yrs_top>bottom": "4/9", "monotone": false}, "vrel_bin": {"top_minus_bottom": 0.511, "ci": [-0.4, 1.34], "yrs_top>bottom": "7/9", "monotone": false}, "grid": {"top_minus_bottom": 0.202, "ci": [-0.46, 0.92], "yrs_top>bottom": "6/9", "monotone": false}}, ">=89": {"ext_bin": {"top_minus_bottom": -0.774, "ci": [-2.78, 1.2], "yrs_top>bottom": "3/9", "monotone": false}, "vrel_bin": {"top_minus_bottom": -0.293, "ci": [-2.38, 1.82], "yrs_top>bottom": "4/9", "monotone": false}, "grid": {"top_minus_bottom": -1.14, "ci": [-2.61, 0.56], "yrs_top>bottom": "4/9", "monotone": false}}}
+
+=== liquid500 · DOWN · ext_bin  n 9,040  top−bottom -0.617 [-1.55, 0.26] yrs 3/9 mono False med -0.22
+   level    n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+0.5-0.75 3767  1248   1.96     0.96  0.866  0.136      -0.50  0.055  5/9
+  0.75-1 2279   925   1.38     0.07  0.628 -0.063      -0.47 -0.128  4/9
+   1-1.5 2123   791   1.09     0.32  0.588  0.024      -0.29 -0.086  5/9
+   >=1.5  871   496  -0.65    -1.26 -0.262 -0.481      -0.71 -0.758  2/9
+
+=== liquid500 · DOWN · vrel_bin  n 9,040  top−bottom -1.16 [-2.03, -0.11] yrs 2/9 mono True med -0.59
+   level    n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+     <1x 1856   766   3.04     2.11  1.090  0.310      -0.58  0.181  5/9
+  1-1.5x 3515  1027   1.69     0.39  0.863  0.178      -0.31  0.108  4/9
+1.5-2.5x 2540   919   0.41    -0.04  0.558 -0.095      -0.28 -0.179  4/9
+  >=2.5x 1129   730  -0.32    -0.93 -0.674 -0.850      -1.16 -1.075  1/9
+
+=== liquid500 · DOWN · cpos_bin  n 9,040  top−bottom -0.26 [-1.4, 0.77] yrs 4/9 mono False med 0.47
+level    n  days  raw60  raw_med     M  resid  resid_med  drop3 yrs+
+  low 6998  1418   1.51     0.46 0.766  0.114      -0.47  0.068  7/9
+  mid 1664   819   0.91     0.38 0.186 -0.446      -0.67 -0.560  2/9
+ high  378   257   0.51     0.99 0.121 -0.146       0.00 -0.387  5/9
+
+=== liquid500 · DOWN · grid  n 9,040  top−bottom -0.575 [-1.31, 0.13] yrs 3/9 mono True med -0.14
+ level    n  days  raw60  raw_med     M  resid  resid_med  drop3 yrs+
+  weak 2727  1039   2.37     1.22 0.991  0.244      -0.50  0.149  5/9
+   mid 4499  1230   1.36     0.42 0.663 -0.014      -0.34 -0.080  5/9
+strong 1814   811  -0.18    -0.52 0.015 -0.331      -0.64 -0.470  2/9
+
+=== all · UP · ext_bin  n 56,749  top−bottom 0.35 [-0.05, 0.73] yrs 8/9 mono False med 0.53
+   level     n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+0.5-0.75 23151  2048   0.34    -0.40 -0.319 -0.063      -1.11 -0.092  4/9
+  0.75-1 14375  1892   0.30    -0.46 -0.246  0.028      -0.95 -0.002  5/9
+   1-1.5 12679  1853   0.07    -0.87 -0.303 -0.064      -1.02 -0.103  5/9
+   >=1.5  6544  1657   0.16    -1.02  0.070  0.287      -0.59  0.220  6/9
+
+=== all · UP · vrel_bin  n 56,749  top−bottom 0.312 [-0.03, 0.69] yrs 6/9 mono False med -0.0
+   level     n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+     <1x 17749  1786   0.43    -0.06 -0.279 -0.018      -0.86 -0.043  5/9
+  1-1.5x 17499  1915   0.30    -0.53 -0.398 -0.193      -1.21 -0.209  2/9
+1.5-2.5x 12940  1905   0.12    -1.21 -0.161  0.091      -1.02  0.038  5/9
+  >=2.5x  8561  1873  -0.03    -1.62 -0.036  0.295      -0.86  0.237  8/9
+
+=== all · UP · cpos_bin  n 56,749  top−bottom -0.096 [-0.69, 0.51] yrs 4/9 mono False med -0.4
+level     n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+  low  1901   999   0.37    -0.06 -0.395  0.044      -0.68 -0.109  5/9
+  mid  9602  1847   0.53    -0.25  0.037  0.239      -0.76  0.165  7/9
+ high 45245  2101   0.19    -0.70 -0.308 -0.053      -1.07 -0.064  3/9
+
+=== all · UP · grid  n 56,749  top−bottom 0.23 [-0.09, 0.59] yrs 5/9 mono True med 0.23
+ level     n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+  weak 17654  1912   0.42    -0.22 -0.363 -0.087      -1.04 -0.104  3/9
+   mid 27673  2057   0.27    -0.58 -0.219 -0.004      -1.04 -0.030  3/9
+strong 11422  1890  -0.05    -1.43 -0.162  0.143      -0.81  0.100  6/9
+--- all UP bands {"<21": {"ext_bin": {"top_minus_bottom": 0.958, "ci": [0.21, 1.71], "yrs_top>bottom": "7/9", "monotone": false}, "vrel_bin": {"top_minus_bottom": 0.755, "ci": [0.02, 1.49], "yrs_top>bottom": "7/9", "monotone": false}, "grid": {"top_minus_bottom": 0.584, "ci": [-0.05, 1.23], "yrs_top>bottom": "6/9", "monotone": true}}, "21-89": {"ext_bin": {"top_minus_bottom": 0.073, "ci": [-0.39, 0.53], "yrs_top>bottom": "4/9", "monotone": false}, "vrel_bin": {"top_minus_bottom": 0.085, "ci": [-0.35, 0.46], "yrs_top>bottom": "7/9", "monotone": false}, "grid": {"top_minus_bottom": 0.138, "ci": [-0.3, 0.52], "yrs_top>bottom": "5/9", "monotone": false}}, ">=89": {"ext_bin": {"top_minus_bottom": 0.058, "ci": [-1.28, 1.26], "yrs_top>bottom": "5/9", "monotone": false}, "vrel_bin": {"top_minus_bottom": 0.2, "ci": [-1.1, 1.57], "yrs_top>bottom": "4/9", "monotone": false}, "grid": {"top_minus_bottom": -0.421, "ci": [-1.58, 0.79], "yrs_top>bottom": "4/9", "monotone": true}}}
+
+=== all · DOWN · ext_bin  n 41,741  top−bottom -0.585 [-1.01, -0.13] yrs 2/9 mono False med -0.33
+   level     n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+0.5-0.75 17320  1956   0.90    -0.73  0.411  0.081      -1.16  0.058  6/9
+  0.75-1 10537  1696   0.98    -1.21  0.594  0.214      -1.32  0.131  7/9
+   1-1.5  9376  1574   0.44    -1.80  0.217 -0.149      -1.39 -0.183  3/9
+   >=1.5  4508  1327  -0.76    -2.50 -0.306 -0.504      -1.49 -0.567  2/9
+
+=== all · DOWN · vrel_bin  n 41,741  top−bottom -0.449 [-0.91, 0.01] yrs 2/9 mono False med -0.26
+   level     n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+     <1x 11192  1589   1.31    -0.53  0.417  0.020      -1.47 -0.051  4/9
+  1-1.5x 13878  1745   0.71    -1.21  0.374  0.031      -1.10  0.008  5/9
+1.5-2.5x 10309  1676   0.38    -1.38  0.564  0.200      -1.01  0.154  7/9
+  >=2.5x  6362  1719  -0.27    -2.35 -0.257 -0.429      -1.73 -0.477  1/9
+
+=== all · DOWN · cpos_bin  n 41,741  top−bottom -0.697 [-1.42, -0.02] yrs 2/9 mono True med 0.17
+level     n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+  low 32098  2036   0.78     -1.3  0.405  0.072      -1.30  0.044  7/9
+  mid  7962  1654   0.31     -1.2  0.209 -0.156      -1.24 -0.198  3/9
+ high  1681   800  -0.48     -1.2 -0.373 -0.625      -1.13 -0.744  2/9
+
+=== all · DOWN · grid  n 41,741  top−bottom -0.398 [-0.79, 0.02] yrs 3/9 mono False med -0.3
+ level     n  days  raw60  raw_med      M  resid  resid_med  drop3 yrs+
+  weak 12555  1795   0.99    -0.69  0.350  0.030      -1.18  0.006  5/9
+   mid 20901  1954   0.82    -1.21  0.513  0.128      -1.27  0.086  8/9
+strong  8285  1675  -0.36    -2.36 -0.130 -0.368      -1.47 -0.405  2/9
+[   49s] first test {'passing_ladders': [], 'STOP': True}
