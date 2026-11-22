@@ -1,0 +1,34 @@
+{
+ "name": "GC_ZONE_UP_V1",
+ "sealed": "2026-11-22",
+ "protocol": "v3 (raw % shown, market-excess decides at 0.19, eras reported not required); Book21 stitched frame, entry next open after the event bar, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "AMD case look 2026-11-22 (scratchpad amd_gc.py): 14 daily golden crosses 2005-26; only 1 inside an active zone (2009-06-04, zone broke DOWN, −21.9 % 20 d). Golden crosses ≤ 25 bars after a zone-v2 UP exit: n 5, raw 60 d +29.0 % mean / +29.9 median, 4/5 > 0; other golden crosses n 9, +3.5 % / −8.2 %. User approved the 5-line plan 2026-11-22 ('ki, daluqe da gaushvi').",
+ "prior": "Hypothesis formed on AMD only → AMD excluded from every arm and base. Window 25 bars fixed from AMD (cases at 3-22 bars). Related: H1 golden cross −0.17 STOP (chase); BOTTOM_CLUSTER B8 golden-cross regime inside T/Z = sealed forward read 2027-03-01 (not touched); CHAIN_SUB21_V1 0/2; zone context no Edge booster.",
+ "question": "Is a first daily golden cross (EMA50 crosses above EMA200) that comes 0-25 bars after a zone-v2 UP exit better (Book60 market-excess) than other golden crosses (H1), and than non-cross days at the same 0-25 bars after a zone UP exit (H2)? Side +.",
+ "definitions": "EMA50 / EMA200 = ewm(span, adjust=False) on close per Book21 series; GC row t: e50[t] > e200[t] and e50[t−1] ≤ e200[t−1], series position ≥ 400 bars. Zone v2 = spring_zone.zones_v2 (unchanged); UP exit row = ZB of a zone with ZL = +1 (first close > box hi + 0.5 ATR). since_up[t] = t − last UP exit row ≤ t in the same series (none → ∞). ARM = GC & 0 ≤ since_up ≤ 25. Event row = t.",
+ "universe": "full Book21 (bk.ok, finite M; close ≥ 8, $vol ≥ 3M), sym != AMD. Frame loaded from 2003-09-10 for EMA warm-up.",
+ "cells": "H1: year × dvq ($-vol quintile within year over eligible rows) × aq (bk.aq) × band (bk.band). H2: same × since_up bucket (0-5, 6-10, 11-15, 16-20, 21-25).",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "bk.in_window: the whole Book60 horizon ends inside the window"
+ },
+ "window_roles": {"MINE": "reported (AMD 2009/2010 cases seen, other tickers unseen)", "VERIFY": "DECIDES", "HOLDOUT": "descriptive only (AMD 2023 case seen)"},
+ "tests": {
+  "H1": "ARM: M − mean M of (GC & not ARM) in the same H1 cell",
+  "H2": "ARM: M − mean M of (0 ≤ since_up ≤ 25 & not GC) in the same H2 cell",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "VERIFY H1 mean delta < +0.19 OR n(VERIFY ARM) < 200 → STOP (both NULL, H2 not read)",
+ "first_test_threshold": 0.19,
+ "first_test_min_n": 200,
+ "bar": {
+  "SUPPORTED": "VERIFY: mean delta ≥ +0.5 AND block bound (mean block 20 d) > 0 at α 0.025 one-sided AND median delta > 0 AND delta after dropping the 3 largest-M events > 0 AND ≥ 6/9 years positive AND ≥ 60 days AND ≥ 50 tickers",
+  "WEAK": "VERIFY mean delta ≥ +0.19 AND day-cluster bound > 0 (but not SUPPORTED)",
+  "NULL": "otherwise"
+ },
+ "descriptive": ["MINE, HOLDOUT", "price bands <$21 / $21-89 / ≥$89", "liquid-500 (top 500 by close × avg_vol_20d per day)", "since_up buckets 0-10 / 11-25 / 26-50 vs other GCs", "all GC vs all eligible bars", "drop-top-5", "raw Book60 mean/median, P(raw60 ≥ 30 %)"],
+ "seed": 20261124
+}
