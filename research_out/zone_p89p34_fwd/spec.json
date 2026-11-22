@@ -1,0 +1,28 @@
+{
+ "name": "ZONE_P89P34_FWD",
+ "sealed": "2026-11-22",
+ "protocol": "v3 forward (raw % shown, market-excess decides at 0.19); Book21 measuring unit on the Analytics-lake daily bars, entry next open after the event bar, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "POST-HOC cells of P89_P34_RECLAIM_V1 (seal 20fd49f8b4e53085, 0/2 NULL, result cab2acf4), liquid-500, cells day × band × ATR-q × ret60-q: in zone MINE +0.91 (bb +0.28) / VERIFY +0.76 (bb +0.09, median +0.57, 7/9) / HOLDOUT +0.54 (bb −0.72); fresh P89 1-3 bars VERIFY +0.58 (day bound +0.05, median +0.23). All history seen → forward only. User approved the 5-line plan 2026-11-22 ('ki, daluqe da gaushvi'; 'ki' = 3-year final read).",
+ "first_tests_pre_seal": "first_test.py → FIRST_TEST.json (no outcomes): store vs frame P-cross agreement 1.0; 2022-25 liquid-500 events per year F1 in zone 134-186 (mean 158.5 ≥ 100 → F1 stays on liquid-500), F2 fresh P89 1-3 234-310. Power: VERIFY SE ≈ 0.34 over 9 years → 3 forward years (~480 F1 events) SE ≈ 0.6, only effects ≥ ~+1.2 can CONFIRM; a NULL is a sign check, not a refutation.",
+ "first_test": "done before the seal, no outcomes (see first_tests_pre_seal). No outcome-based STOP: the forward test reads at the dates only.",
+ "question": "Out of sample from 2026-11-23: (F1) is the first P34 1-10 bars after a P89, inside an active zones_v2 box, better than all eligible bars; (F2) is the same event with the P89 1-3 bars before better than all eligible bars? Side + for both.",
+ "definitions": "Verbatim from p89_p34_reclaim_v1/test.py: EMA span 34 / 89 ewm adjust False per lake chain; P34 = open < EMA34 < close, P89 likewise; EVENT t = P34 & ~P89 & 1 ≤ t − lp89 ≤ 10 & lp34 < lp89 (lp = last cross strictly before t); eligible = bk.ok & finite M & ≥ 200 bars & finite ret60 & purged window. ZONE = store research_features/zone_pcross daily.zone ≥ 0 (zones_v2 active, set from Z0 on). F1 = EVENT & ZONE; F2 = EVENT & 1 ≤ t − lp89 ≤ 3.",
+ "data": {"bars": "/Volumes/QUANT_RESEARCH/source_data/analytics_lake/bars_1d.parquet", "store": "/Volumes/QUANT_RESEARCH/source_data/research_features/zone_pcross/daily.parquet",
+          "refresh": "both nightly (update_all.sh: Analytics lake, then zone_pcross_store/build.py); test.py refuses if the store ends before the lake",
+          "code_freeze": "test.py, zone_pcross_store/build.py, zone_1m_anatomy/spring_zone.py, protocol_v2/book2.py at the seal commit"},
+ "universe": "liquid-500 (point-in-time top-500 close × avg_vol_20d among bk.ok rows that day) decides; full universe descriptive",
+ "cells": "day × band × ATR quintile × ret60 quintile within the day; control = eligible non-EVENT bars of the same universe",
+ "events_from": "2026-11-23",
+ "windows": {"FWD": ["2026-11-23", "newest lake bar on the read day (purged)"], "interim_read": "2027-11-22", "final_read": "2029-11-19"},
+ "reads": {"interim": "2027-11-22", "final": "2029-11-19"},
+ "read_roles": {"interim": "report only, no verdict", "final": "verdict"},
+ "tests": {"F1": "EVENT & ZONE: M − mean M of eligible non-event bars in the same cell (liquid-500)", "F2": "EVENT & P89 1-3 bars before: M − mean M of eligible non-event bars in the same cell (liquid-500)", "k": 2, "alpha": 0.025},
+ "bar": {
+  "CONFIRMED": "final read: mean delta ≥ +0.5 AND block bound (mean block 20 d, α 0.025 one-sided) > 0 AND median delta > 0",
+  "WEAK": "mean delta ≥ +0.19 AND day-cluster bound > 0 (not CONFIRMED)",
+  "NULL": "otherwise — reported as underpowered (a NULL is not a refutation)"
+ },
+ "descriptive": ["full universe", "price bands", "out of zone", "P89 age 4-10", "all events", "day-mean delta", "top-20 tickers removed", "+50 bp cost hurdle", "raw Book60 mean / median", "months positive"],
+ "brain": "no change to the Brain or V4; CONFIRMED → candidate-audit, then a proposal only with the user's ✅",
+ "seed": 20261124
+}

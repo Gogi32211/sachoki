@@ -1,0 +1,15 @@
+{
+ "spec": "seal a8f2af3752f3009d",
+ "mode": "dry",
+ "window": [
+  "2022-01-03",
+  "2026-10-28"
+ ],
+ "store_agreement": 1.0,
+ "counts": {
+  "F1|liquid500": 752,
+  "F1|all": 4967,
+  "F2|liquid500": 1318,
+  "F2|all": 7331
+ }
+}
