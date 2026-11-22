@@ -1,0 +1,119 @@
+{
+ "artifact": "MASSIVE_1M_SETTLEMENT_M60_RESULT_V1",
+ "status": "FROZEN",
+ "recorded": "2026-11-22",
+ "governing": [
+  "MASSIVE_1M_SETTLEMENT_INCREMENTAL_STABILITY_V1 3db71977c83452fa",
+  "AMENDMENT_1 5922c691bf2f6757",
+  "AMENDMENT_2 1c92f0188345e266",
+  "AMENDMENT_3 d8431be2af6d62af"
+ ],
+ "ESTIMAND": "I_s(60) = R(V_s,60 -> V_s,90), frozen 3-vector on the frozen 476 cohort (raw 503 report-only)",
+ "authorized_by": "user 2026-11-22 ('ki, M60 verdiqtic gamotvale'); no paid call made by this computation",
+ "code": "backend/massive_settlement_m60_eval.py",
+ "SESSIONS": {
+  "2026-08-24": {
+   "lower": "2026-08-24__V60__20261023T000152Z",
+   "upper": "2026-08-24__V90__20261122T000532Z",
+   "I_frozen_476": {
+    "minute_key_revision_rate": 0.0,
+    "common_bar_OHLCV_revision_rate": 0.0,
+    "p95_relative_close_revision": 0.0,
+    "support": {
+     "minute_keys_union": 194500,
+     "symmetric_difference": 0,
+     "added": 0,
+     "removed": 0,
+     "common": 194500,
+     "changed": 0,
+     "securities_changed": 0,
+     "rel_close_max": 0.0,
+     "rel_close_median": 0.0
+    }
+   },
+   "SESSION_RESULT": "EXACT ZERO (0,0,0) — passes the per-session rule"
+  },
+  "2026-08-20": {
+   "SESSION_RESULT": "NOT_TESTABLE — V91 missed (AMENDMENT_3)"
+  },
+  "2026-08-21": {
+   "SESSION_RESULT": "NOT_TESTABLE — V90 missed (AMENDMENT_3)"
+  }
+ },
+ "n_sessions": "1 of 3 registered",
+ "M60_VERDICT": "SESSION_PASS_1_OF_3 — the frozen PASS rule requires exact zero on ALL THREE sessions; two are NOT_TESTABLE (missed, not failed), so M=60 is NOT QUALIFIED as a maturity by this rung. No extrapolation from 08-24 to the other sessions.",
+ "PERMITTED_CLAIM": "for session 2026-08-24, the 60-day vintage showed NO change in minute membership and NO OHLCV revision over the following 30 calendar days (frozen 476 cohort)",
+ "FORBIDDEN_CLAIM": [
+  "M=60 qualifies",
+  "the vendor is frozen from 60 days onward",
+  "08-20 / 08-21 passed"
+ ],
+ "CONTRACT": {
+  "top_level_schema_same": true,
+  "adjusted_true": true,
+  "source_same": true,
+  "session_same": true,
+  "securities_set_same": true,
+  "massive_ticker_same": true,
+  "per_security_schema_same": true
+ },
+ "CONTRACT_OK": true,
+ "VINTAGE_INTEGRITY": {
+  "V60": {
+   "manifest_payload_digest": "e8be2d123a0ad66292143fa47b2fcfe26e2e4effe15c9d060715318e85c35084",
+   "sha256_uncompressed": "38f8e639e11a0cb32602ffbdbf56c8037218e70d168f47f059259b68ab6fe988",
+   "rows": 205455,
+   "observed": 503,
+   "unobserved": 0,
+   "truncated": [],
+   "digest_match": true
+  },
+  "V90": {
+   "manifest_payload_digest": "0a00ceaf406e7293b7bdac137faf3f939d2e3edf6920dca383f56fcc4c8c60f7",
+   "sha256_uncompressed": "c2491db6632389f89c2f10b1988cd01810be146c60ba8859489ae8833d1e097b",
+   "rows": 205455,
+   "observed": 503,
+   "unobserved": 0,
+   "truncated": [],
+   "digest_match": true
+  }
+ },
+ "COHORT_MAPPING": {
+  "lineage_securities": 503,
+  "distinct_keys": 503,
+  "in_cohort_tickers": 476,
+  "in_cohort_keys": 476,
+  "payload_tickers_not_in_lineage": [],
+  "cohort_file": "backend/massive_new_family_runtime/FORWARD_COHORT_476_security_key_v1.txt",
+  "cohort_digest": "2d1ec872dcf74df4"
+ },
+ "RAW_503_REPORT_ONLY": {
+  "I": {
+   "minute_key_revision_rate": 0.0,
+   "common_bar_OHLCV_revision_rate": 0.004361052298556861,
+   "p95_relative_close_revision": 0.0,
+   "support": {
+    "minute_keys_union": 205455,
+    "symmetric_difference": 0,
+    "added": 0,
+    "removed": 0,
+    "common": 205455,
+    "changed": 896,
+    "securities_changed": 1,
+    "rel_close_max": 0.8750000350294598,
+    "rel_close_median": 0.0
+   }
+  },
+  "the_one_changed_security": "SNDK (NOT in the frozen 476): every bar rescaled — close ×0.125, volume ×8 = a retroactive 8:1 split adjustment applied between V60 and V90; minute keys unchanged",
+  "byte_identical_uncompressed": false,
+  "why_not_identical": "SNDK split adjustment only"
+ },
+ "NEXT_RUNG_FACTS": {
+  "M=90": "2026-08-24: R(V90 -> V120), V120 due 2026-12-22; 08-20 / 08-21 NOT_TESTABLE (their V90/V91 base was missed)",
+  "note": "which rung can still QUALIFY on all three sessions is a user decision (paid calls, each separately authorized); nothing decided here"
+ },
+ "FORWARD_EVIDENCE": "CLOSED",
+ "FORWARD_Y": "UNEXPOSED",
+ "Y_EXPOSED": 0,
+ "digest_of_body_without_this_field": "ba5f119a3e4b880e"
+}
