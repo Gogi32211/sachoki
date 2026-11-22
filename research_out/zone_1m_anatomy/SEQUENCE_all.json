@@ -1,0 +1,542 @@
+{
+ "note": "descriptive; liquid-500; zone v2 UP breaks; outcomes 2004-01..2012-12 ONLY",
+ "first_test": {
+  "delta_d_vs_a": 1.59,
+  "n": 243,
+  "STOP": false
+ },
+ "robust": {
+  "delta_all": 1.59,
+  "delta_drop_top3": 0.85,
+  "delta_drop_top5": 0.48,
+  "median_M": -0.36,
+  "share_pos": 0.46
+ },
+ "rsi_by_step": {
+  "good BO all": {
+   "rsi_und": {
+    "q25": 39.5,
+    "median": 42.7,
+    "q75": 46.1,
+    "n": 2092
+   },
+   "rsi_rec": {
+    "q25": 40.5,
+    "median": 43.7,
+    "q75": 47.0,
+    "n": 2092
+   },
+   "rsi_p89": {
+    "q25": 53.3,
+    "median": 56.5,
+    "q75": 59.5,
+    "n": 1344
+   },
+   "rsi_bo": {
+    "q25": 64.0,
+    "median": 66.6,
+    "q75": 69.2,
+    "n": 14529
+   }
+  },
+  "spring->BO": {
+   "rsi_und": {
+    "q25": 39.5,
+    "median": 42.7,
+    "q75": 46.1,
+    "n": 2092
+   },
+   "rsi_rec": {
+    "q25": 40.5,
+    "median": 43.7,
+    "q75": 47.0,
+    "n": 2092
+   },
+   "rsi_p89": {
+    "q25": 52.6,
+    "median": 56.0,
+    "q75": 59.5,
+    "n": 367
+   },
+   "rsi_bo": {
+    "q25": 64.9,
+    "median": 67.3,
+    "q75": 69.8,
+    "n": 2092
+   }
+  },
+  "P89->BO": {
+   "rsi_und": {
+    "q25": 38.8,
+    "median": 41.7,
+    "q75": 44.5,
+    "n": 367
+   },
+   "rsi_rec": {
+    "q25": 39.9,
+    "median": 42.7,
+    "q75": 45.5,
+    "n": 367
+   },
+   "rsi_p89": {
+    "q25": 53.3,
+    "median": 56.5,
+    "q75": 59.5,
+    "n": 1344
+   },
+   "rsi_bo": {
+    "q25": 63.5,
+    "median": 65.8,
+    "q75": 68.3,
+    "n": 1344
+   }
+  },
+  "CHAIN": {
+   "rsi_und": {
+    "q25": 39.2,
+    "median": 41.7,
+    "q75": 44.0,
+    "n": 243
+   },
+   "rsi_rec": {
+    "q25": 40.1,
+    "median": 42.4,
+    "q75": 44.8,
+    "n": 243
+   },
+   "rsi_p89": {
+    "q25": 53.0,
+    "median": 56.1,
+    "q75": 59.8,
+    "n": 243
+   },
+   "rsi_bo": {
+    "q25": 64.8,
+    "median": 66.9,
+    "q75": 69.3,
+    "n": 243
+   }
+  }
+ },
+ "M_by_rsi_at_breakout": {
+  "good BO all": [
+   {
+    "rsi_bo": "(0, 60]",
+    "n": "564",
+    "M_mean": "0.21",
+    "M_med": "-1.74",
+    "delta_vs_goodBO": "1.2",
+    "P_ge30": "6.0"
+   },
+   {
+    "rsi_bo": "(60, 65]",
+    "n": "4451",
+    "M_mean": "-0.39",
+    "M_med": "-1.68",
+    "delta_vs_goodBO": "0.08",
+    "P_ge30": "4.6"
+   },
+   {
+    "rsi_bo": "(65, 70]",
+    "n": "6758",
+    "M_mean": "-0.5",
+    "M_med": "-2.48",
+    "delta_vs_goodBO": "-0.2",
+    "P_ge30": "4.4"
+   },
+   {
+    "rsi_bo": "(70, 75]",
+    "n": "2445",
+    "M_mean": "-0.3",
+    "M_med": "-2.04",
+    "delta_vs_goodBO": "0.01",
+    "P_ge30": "4.6"
+   },
+   {
+    "rsi_bo": "(75, 80]",
+    "n": "275",
+    "M_mean": "0.6",
+    "M_med": "-1.26",
+    "delta_vs_goodBO": "0.86",
+    "P_ge30": "4.7"
+   },
+   {
+    "rsi_bo": "(80, 101]",
+    "n": "36",
+    "M_mean": "1.88",
+    "M_med": "-1.2",
+    "delta_vs_goodBO": "2.93",
+    "P_ge30": "8.3"
+   }
+  ],
+  "spring->BO": [
+   {
+    "rsi_bo": "(0, 60]",
+    "n": "23",
+    "M_mean": "-2.94",
+    "M_med": "-5.03",
+    "delta_vs_goodBO": "-2.89",
+    "P_ge30": "8.7"
+   },
+   {
+    "rsi_bo": "(60, 65]",
+    "n": "536",
+    "M_mean": "-0.74",
+    "M_med": "-1.68",
+    "delta_vs_goodBO": "-0.47",
+    "P_ge30": "3.5"
+   },
+   {
+    "rsi_bo": "(65, 70]",
+    "n": "1043",
+    "M_mean": "0.15",
+    "M_med": "-1.05",
+    "delta_vs_goodBO": "0.37",
+    "P_ge30": "4.9"
+   },
+   {
+    "rsi_bo": "(70, 75]",
+    "n": "441",
+    "M_mean": "0.75",
+    "M_med": "-1.13",
+    "delta_vs_goodBO": "1.18",
+    "P_ge30": "5.7"
+   },
+   {
+    "rsi_bo": "(75, 80]",
+    "n": "46",
+    "M_mean": "1.93",
+    "M_med": "-0.21",
+    "delta_vs_goodBO": "1.74",
+    "P_ge30": "6.5"
+   },
+   {
+    "rsi_bo": "(80, 101]",
+    "n": "3",
+    "M_mean": "-17.04",
+    "M_med": "-18.51",
+    "delta_vs_goodBO": "-16.33",
+    "P_ge30": "0.0"
+   }
+  ],
+  "CHAIN": [
+   {
+    "rsi_bo": "(0, 60]",
+    "n": "1",
+    "M_mean": "42.03",
+    "M_med": "42.03",
+    "delta_vs_goodBO": "33.3",
+    "P_ge30": "100.0"
+   },
+   {
+    "rsi_bo": "(60, 65]",
+    "n": "67",
+    "M_mean": "-1.7",
+    "M_med": "-2.24",
+    "delta_vs_goodBO": "-1.34",
+    "P_ge30": "3.0"
+   },
+   {
+    "rsi_bo": "(65, 70]",
+    "n": "129",
+    "M_mean": "1.44",
+    "M_med": "-1.55",
+    "delta_vs_goodBO": "1.68",
+    "P_ge30": "7.0"
+   },
+   {
+    "rsi_bo": "(70, 75]",
+    "n": "43",
+    "M_mean": "3.86",
+    "M_med": "1.24",
+    "delta_vs_goodBO": "4.61",
+    "P_ge30": "9.3"
+   },
+   {
+    "rsi_bo": "(75, 80]",
+    "n": "3",
+    "M_mean": "9.55",
+    "M_med": "-7.59",
+    "delta_vs_goodBO": "9.2",
+    "P_ge30": "33.3"
+   },
+   {
+    "rsi_bo": "(80, 101]",
+    "n": "0",
+    "M_mean": "nan",
+    "M_med": "nan",
+    "delta_vs_goodBO": "nan",
+    "P_ge30": "nan"
+   }
+  ]
+ },
+ "universe": "all",
+ "table": [
+  {
+   "arm": "all UP breakouts",
+   "n": 56749,
+   "days": 2139,
+   "tickers": 4676,
+   "M_mean": -0.25,
+   "M_med": -1.8,
+   "raw60_mean": 0.25,
+   "raw60_med": -0.59,
+   "P_raw60_ge30": 4.0,
+   "P_raw60_le_m20": 1.0,
+   "vs": NaN,
+   "delta": NaN,
+   "ci95": NaN,
+   "yrs_pos": NaN,
+   "n_matched": NaN
+  },
+  {
+   "arm": "(a) all good breakouts",
+   "n": 14529,
+   "days": 1961,
+   "tickers": 3790,
+   "M_mean": -0.38,
+   "M_med": -2.07,
+   "raw60_mean": -0.15,
+   "raw60_med": -1.69,
+   "P_raw60_ge30": 4.6,
+   "P_raw60_le_m20": 1.1,
+   "vs": "all UP breakouts",
+   "delta": -0.09,
+   "ci95": "[-0.35, 0.15]",
+   "yrs_pos": "3/9",
+   "n_matched": 14529.0
+  },
+  {
+   "arm": "(n) good, neither",
+   "n": 11460,
+   "days": 1888,
+   "tickers": 3592,
+   "M_mean": -0.45,
+   "M_med": -2.33,
+   "raw60_mean": -0.21,
+   "raw60_med": -1.7,
+   "P_raw60_ge30": 4.5,
+   "P_raw60_le_m20": 1.2,
+   "vs": "(a) all good breakouts",
+   "delta": -0.05,
+   "ci95": "[-0.33, 0.23]",
+   "yrs_pos": "4/9",
+   "n_matched": 11460.0
+  },
+  {
+   "arm": "(b) spring→good BO",
+   "n": 2092,
+   "days": 1119,
+   "tickers": 1512,
+   "M_mean": 0.03,
+   "M_med": -1.36,
+   "raw60_mean": 0.27,
+   "raw60_med": -0.76,
+   "P_raw60_ge30": 4.8,
+   "P_raw60_le_m20": 1.1,
+   "vs": "(a) all good breakouts",
+   "delta": 0.3,
+   "ci95": "[-0.37, 0.95]",
+   "yrs_pos": "5/9",
+   "n_matched": 2092.0
+  },
+  {
+   "arm": "(c) good P89→good BO",
+   "n": 1344,
+   "days": 781,
+   "tickers": 1080,
+   "M_mean": -0.16,
+   "M_med": -1.69,
+   "raw60_mean": -0.04,
+   "raw60_med": -2.58,
+   "P_raw60_ge30": 5.5,
+   "P_raw60_le_m20": 0.8,
+   "vs": "(a) all good breakouts",
+   "delta": 0.25,
+   "ci95": "[-0.56, 1.05]",
+   "yrs_pos": "4/9",
+   "n_matched": 1344.0
+  },
+  {
+   "arm": "(d) CHAIN vs (a)",
+   "n": 243,
+   "days": 206,
+   "tickers": 233,
+   "M_mean": 1.27,
+   "M_med": -0.36,
+   "raw60_mean": 1.51,
+   "raw60_med": -0.24,
+   "P_raw60_ge30": 7.0,
+   "P_raw60_le_m20": 1.6,
+   "vs": "(a) all good breakouts",
+   "delta": 1.59,
+   "ci95": "[-0.60, 3.74]",
+   "yrs_pos": "6/9",
+   "n_matched": 243.0
+  },
+  {
+   "arm": "(d) CHAIN vs (b)",
+   "n": 243,
+   "days": 206,
+   "tickers": 233,
+   "M_mean": 1.27,
+   "M_med": -0.36,
+   "raw60_mean": 1.51,
+   "raw60_med": -0.24,
+   "P_raw60_ge30": 7.0,
+   "P_raw60_le_m20": 1.6,
+   "vs": "(b) spring→breakout",
+   "delta": 1.33,
+   "ci95": "[-0.59, 3.28]",
+   "yrs_pos": "6/9",
+   "n_matched": 243.0
+  },
+  {
+   "arm": "(d) CHAIN vs (c)",
+   "n": 243,
+   "days": 206,
+   "tickers": 233,
+   "M_mean": 1.27,
+   "M_med": -0.36,
+   "raw60_mean": 1.51,
+   "raw60_med": -0.24,
+   "P_raw60_ge30": 7.0,
+   "P_raw60_le_m20": 1.6,
+   "vs": "(c) P89→breakout",
+   "delta": 0.84,
+   "ci95": "[-0.98, 2.80]",
+   "yrs_pos": "5/9",
+   "n_matched": 243.0
+  },
+  {
+   "arm": "(b∧c, wrong order/too far) vs (a)",
+   "n": 124,
+   "days": 112,
+   "tickers": 122,
+   "M_mean": -0.62,
+   "M_med": -1.7,
+   "raw60_mean": -0.07,
+   "raw60_med": -3.4,
+   "P_raw60_ge30": 6.5,
+   "P_raw60_le_m20": 0.0,
+   "vs": "(a) all good breakouts",
+   "delta": 0.04,
+   "ci95": "[-2.61, 2.61]",
+   "yrs_pos": "5/9",
+   "n_matched": 124.0
+  },
+  {
+   "arm": "chain + NOT-good BO vs all",
+   "n": 644,
+   "days": 487,
+   "tickers": 569,
+   "M_mean": -0.04,
+   "M_med": -1.41,
+   "raw60_mean": 0.9,
+   "raw60_med": -0.03,
+   "P_raw60_ge30": 4.0,
+   "P_raw60_le_m20": 1.6,
+   "vs": "all UP breakouts",
+   "delta": 0.2,
+   "ci95": "[-0.91, 1.26]",
+   "yrs_pos": "4/9",
+   "n_matched": 644.0
+  },
+  {
+   "arm": "chain with ANY P89 vs (a)",
+   "n": 664,
+   "days": 482,
+   "tickers": 599,
+   "M_mean": -0.22,
+   "M_med": -1.0,
+   "raw60_mean": 0.3,
+   "raw60_med": -0.58,
+   "P_raw60_ge30": 4.4,
+   "P_raw60_le_m20": 0.9,
+   "vs": "(a) all good breakouts",
+   "delta": 0.08,
+   "ci95": "[-1.18, 1.23]",
+   "yrs_pos": "4/9",
+   "n_matched": 664.0
+  },
+  {
+   "arm": "chain with spring w/o 1m vs (a)",
+   "n": 522,
+   "days": 396,
+   "tickers": 479,
+   "M_mean": 0.45,
+   "M_med": -0.91,
+   "raw60_mean": 0.82,
+   "raw60_med": -1.31,
+   "P_raw60_ge30": 4.8,
+   "P_raw60_le_m20": 1.0,
+   "vs": "(a) all good breakouts",
+   "delta": 0.72,
+   "ci95": "[-0.62, 2.02]",
+   "yrs_pos": "6/9",
+   "n_matched": 522.0
+  },
+  {
+   "arm": "(d) CHAIN band <21 vs (a)",
+   "n": 93,
+   "days": 88,
+   "tickers": 91,
+   "M_mean": 5.97,
+   "M_med": 1.79,
+   "raw60_mean": 7.11,
+   "raw60_med": 2.61,
+   "P_raw60_ge30": 14.0,
+   "P_raw60_le_m20": 1.1,
+   "vs": "(a) all good breakouts",
+   "delta": 6.5,
+   "ci95": "[2.67, 10.57]",
+   "yrs_pos": "7/9",
+   "n_matched": 93.0
+  },
+  {
+   "arm": "(d) CHAIN band 21-89 vs (a)",
+   "n": 139,
+   "days": 120,
+   "tickers": 133,
+   "M_mean": -1.31,
+   "M_med": -2.47,
+   "raw60_mean": -1.84,
+   "raw60_med": -3.33,
+   "P_raw60_ge30": 2.9,
+   "P_raw60_le_m20": 2.2,
+   "vs": "(a) all good breakouts",
+   "delta": -1.24,
+   "ci95": "[-3.53, 1.03]",
+   "yrs_pos": "4/9",
+   "n_matched": 139.0
+  },
+  {
+   "arm": "(d) CHAIN band >=89 vs (a)",
+   "n": 11,
+   "days": 11,
+   "tickers": 11,
+   "M_mean": -5.78,
+   "M_med": -6.8,
+   "raw60_mean": -3.45,
+   "raw60_med": -2.0,
+   "P_raw60_ge30": 0.0,
+   "P_raw60_le_m20": 0.0,
+   "vs": "(a) all good breakouts",
+   "delta": -4.21,
+   "ci95": "[-9.18, 0.81]",
+   "yrs_pos": "3/6",
+   "n_matched": 11.0
+  }
+ ],
+ "chain_by_year": {
+  "2004": 14,
+  "2005": 32,
+  "2006": 39,
+  "2007": 29,
+  "2008": 36,
+  "2009": 28,
+  "2010": 28,
+  "2011": 17,
+  "2012": 20
+ }
+}
