@@ -84,6 +84,66 @@
   }
  },
  {
+  "dir": "ar_005_betting_against_beta",
+  "name": "AR_005_BETTING_AGAINST_BETA",
+  "sealed": "2026-11-17",
+  "seal": "c1579a1c9e9131df",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_BETA_TOP": "STOP",
+   "H2_BETA_BOTTOM": "STOP",
+   "verdict": "STOP"
+  }
+ },
+ {
+  "dir": "ar_006_price_delay_neglect",
+  "name": "AR_006_PRICE_DELAY_NEGLECT",
+  "sealed": "2026-11-19",
+  "seal": "6003780c01443335",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_DELAY_TOP": "STOP",
+   "H2_DELAY_BOTTOM": "STOP",
+   "verdict": "STOP"
+  }
+ },
+ {
+  "dir": "ar_007_tax_loss_january_rebound",
+  "name": "AR_007_TAX_LOSS_JANUARY_REBOUND",
+  "sealed": "2026-11-20",
+  "seal": "bab024d07f9407a1",
+  "k": 1,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_TAXLOSS": "STOP",
+   "verdict": "STOP"
+  }
+ },
+ {
+  "dir": "ar_008_downside_beta",
+  "name": "AR_008_DOWNSIDE_BETA",
+  "sealed": "2026-11-21",
+  "seal": "b3e81c0dbe82aaf1",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "stages.VERIFY.H2_DNBETA_BOTTOM.": "NULL",
+   "H1_DNBETA_TOP": "STOP",
+   "H2_DNBETA_BOTTOM": "NULL",
+   "verdict": "NULL"
+  }
+ },
+ {
   "dir": "base_build_v1",
   "name": "BASE_BUILD_V1",
   "sealed": "2026-10-22",
@@ -164,6 +224,35 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "cci_coil_v1",
+  "name": "CCI_COIL_V1",
+  "sealed": "2026-11-15",
+  "seal": "4111eb59fa1bb4ad",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "WEAK (eras: 2013-17)",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
+  "dir": "chain_sub21_v1",
+  "name": "CHAIN_SUB21_V1",
+  "sealed": "2026-11-22",
+  "seal": "662c692b7fd0c927",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP \u2014 not read)"
+  }
  },
  {
   "dir": "chip_census_v1",
@@ -1665,6 +1754,22 @@
   "verdicts": {}
  },
  {
+  "dir": "mdry_rally_v1",
+  "name": "MDRY_RALLY_V1",
+  "sealed": "2026-11-21",
+  "seal": "0d24fe03ecd5462c",
+  "k": 3,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "WEAK"
+  }
+ },
+ {
   "dir": "mined_combo_audit_v1",
   "name": "MINED_COMBO_AUDIT_V1",
   "sealed": "2026-10-23",
@@ -1735,6 +1840,23 @@
    "tests.H1_PCR_fear.": "NULL",
    "tests.H2_CALL_SURGE.": "NULL",
    "tests.H3_SKEW_STEEP.": "NULL"
+  }
+ },
+ {
+  "dir": "ott_v1",
+  "name": "OTT_V1",
+  "sealed": "2026-11-15",
+  "seal": "1a01c69c2e8790f0",
+  "k": 3,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.v3_2004_21.": "NULL",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "NULL (first-test STOP)"
   }
  },
  {
@@ -2960,6 +3082,20 @@
   }
  },
  {
+  "dir": "spike_down_sub50_v1",
+  "name": "SPIKE_DOWN_SUB50_V1",
+  "sealed": "2026-11-21",
+  "seal": "8093d664abb7cbd6",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "spike_retest_v1",
   "name": "SPIKE_RETEST_V1",
   "sealed": "2026-11-03",
@@ -2975,6 +3111,37 @@
    "tests.H2_RETEST_BODY.": "NULL",
    "tests.H3_RETEST_MINUS_ABOVE.pooled.": "NULL",
    "tests.H3_RETEST_MINUS_ABOVE.": "NULL"
+  }
+ },
+ {
+  "dir": "spike_zone2_v1",
+  "name": "SPIKE_ZONE2_V1",
+  "sealed": "2026-11-21",
+  "seal": "8dd1d71d13164ec7",
+  "k": 3,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "NULL",
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.v3_2004_21.": "NULL",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "NULL (first-test STOP)"
+  }
+ },
+ {
+  "dir": "spring1m_zone_v1",
+  "name": "SPRING1M_ZONE_V1",
+  "sealed": "2026-11-21",
+  "seal": "1e3bd0f0be28f7c8",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 2,
+  "verdicts": {
+   "tests.H1.": "WEAK",
+   "tests.H2.": "WEAK"
   }
  },
  {
@@ -3923,6 +4090,20 @@
   "verdicts": {
    "tests.A.": "NULL",
    "tests.B.": "NULL"
+  }
+ },
+ {
+  "dir": "zone_p89_repeat_v1",
+  "name": "ZONE_P89_REPEAT_V1",
+  "sealed": "2026-11-21",
+  "seal": "7955a5e2dc1d3e67",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)"
   }
  },
  {
