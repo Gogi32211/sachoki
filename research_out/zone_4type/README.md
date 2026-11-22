@@ -31,3 +31,10 @@ partly distance: the return row sits at the near edge).
 Money (entry next open after the return): failed DOWN (spring-like) +0.41 [0.06, 0.73] 7/9 vs in-box rows but +0.09 vs down exits that stayed out
 (≈ any down exit = buy-weakness law). Failed UP (upthrust-like) −0.57 [−0.82, −0.32] 1/9 vs in-box, −0.17 [−0.42, 0.07] 4/9 vs breakouts that held.
 Wyckoff types add nothing clear (spring in ACC +0.6..0.9 n 710, CI ∋ 0; upthrust in DIST ≈ 0). Post-hoc label "opposite exit happened" ±6-8 pp = not knowable at entry.
+
+## ZONE_FAKEOUT_RATE (descriptive, structure only, 2004-2026) — `fakeout_rate.py` → `FAKEOUT_RATE.json`
+284k zone exits (UP 160k / DOWN 124k), right-edge censored. Close back inside the box within 1/2/3/5/10/20 bars:
+UP 10 / 20 / 27 / **37** / 51 / 63 %, DOWN 11 / 21 / 29 / **40** / 54 / 66 %. FULL fakeout (back ≤ 5 bars AND opposite exit ≤ 20 bars
+later) = **UP 8.8 %, DOWN 10.4 %** of exits; given a return, opposite exit only 24-26 % (in-box base 36-43 % → a failed exit makes the
+opposite break LESS likely). Stable across eras (±2 pp), bands and Wyckoff types. Only real dial = exit strength: 0.5-0.75 ATR beyond the
+box 48-51 % return ≤ 5, ≥ 1.5 ATR 14 %; volume ≥ 2.5× avg 25 % vs < 1× 41-45 %.
