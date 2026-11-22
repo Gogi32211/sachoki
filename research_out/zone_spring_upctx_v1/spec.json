@@ -1,0 +1,37 @@
+{
+ "name": "ZONE_SPRING_UPCTX_V1",
+ "sealed": "2026-11-22",
+ "protocol": "v3 (raw % shown, market-excess decides at 0.19, eras reported not required); Book21 stitched frame, entry next open after the return bar r, Book60 exit; M = Book60 raw − same-day mean of all eligible bars",
+ "origin": "research_out/zone_4type/fakeout_by_type.py (structure only, 2004-26): DOWN zone exits from up-context zones close back inside ≤5 bars 41.6 % vs 36.8-38.1 % in down context. User approved the 5-line plan 2026-11-22 ('ki, daluqe da gaushvi').",
+ "prior": "MINE 2004-12 outcomes SEEN for a near-identical arm in research_out/zone_4type/fakeout.py (FAIL_DOWN vs in-box rows: all +0.41, REACC +0.34, DIST +0.14; vs stayed-out: REACC +0.28, DIST −0.06) → MINE reported only. VERIFY 2013-21 unread → DECIDES. HOLDOUT 2022-26 descriptive (zone-v2 code was built on 2022-26 data). Related: Wyckoff Spring family (SOS_VETO_V1 0/2, SPRING_BO_RETEST_V1 0/2), ZONE_FAKEOUT descriptive.",
+ "question": "Does a zone-v2 DOWN exit that closes back inside the box within 5 bars, in an UP-context zone, give a higher Book60 market-excess when bought at the next open than (H1) buying inside the same up-context zones, and than (H2) the same spring in down/neutral-context zones? Side +.",
+ "definitions": "Zones: spring_zone.zones_v2(h, l, c, atrp, starts, ends) on the Book21 frame. DOWN exit bar b = ZB[k] with ZL[k] = −1 (close < box lo − 0.5 ATR). RETURN r = first bar in b+1..b+5 (r < series end) with close ≥ ZLO[k]. Context at Z0 (zones_type.parquet offhi/r120 aligned by zone index, asserted): NA if < 250 bars of history; UP if close > EMA200 (span 200, adjust False) and r120 ≥ +0.20; DOWN if close < EMA200 and offhi ≥ 0.25; else NEUTRAL. Subtype (descriptive) = context × down-candle volume share of bars Z0−19..Z0, tercile within Z0 year (DEMAND/MIXED/SUPPLY): UP+DEMAND = REACC, UP+SUPPLY = DIST, UP+MIXED = UP_MIXED. Strength at b (descriptive): ext = (ZLO − close)/(ATR) ; vrel = volume / avg_vol_20d(b−1); weak = ext < 0.75 & vrel < 1.5; strong = ext ≥ 1 & vrel ≥ 1.5.",
+ "arm": "SPRING_UP = return rows r of DOWN exits of UP-context zones, eligible at r (bk.ok, finite M). One per zone.",
+ "universe": "full Book21 (bk.ok, finite M: close ≥ 8, $vol ≥ 3M); liquid-500 (point-in-time top-500 close×avg_vol_20d among eligible rows that day) descriptive.",
+ "cells": "year × band × aq × dvq ($-vol quintile within year over eligible rows) at the event / base row",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "bk.in_window: the whole Book60 horizon ends inside the window"
+ },
+ "window_roles": {"MINE": "seen — reported only", "VERIFY": "DECIDES", "HOLDOUT": "descriptive only"},
+ "tests": {
+  "H1": "SPRING_UP: M − mean M of in-box rows (zid = k, ZLO ≤ close ≤ ZHI, eligible, not an arm row) of UP-context zones in the same cell",
+  "H2": "SPRING_UP: M − mean M of the same spring rows (DOWN exit returned ≤ 5 bars) of DOWN- or NEUTRAL-context zones in the same cell",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "(a) OVERLAP: share of VERIFY SPRING_UP rows that are SPRING1M reclaims (research_out/zone_1m_anatomy definition: r is the first reclaim close > min low(u−20..u−1) within u..u+3 of an undercut day u, and u's 1m first-hour return < 0 and RTH close > VWAP). Computed first on the daily reclaim (superset of SPRING1M): if < 0.80 → (a) passes without 1m; else the 1m signature decides; ≥ 0.80 → STOP (redundant). (b) VERIFY H1 mean delta < +0.19 OR n(VERIFY SPRING_UP) < 300 → STOP (both NULL, H2 not read).",
+ "first_test_overlap": 0.80,
+ "first_test_threshold": 0.19,
+ "first_test_min_n": 300,
+ "bar": {
+  "SUPPORTED": "VERIFY: mean delta ≥ +0.5 AND block bound (mean block 20 d) > 0 at α 0.025 one-sided AND median delta > 0 AND delta after dropping the 3 largest-M events > 0 AND ≥ 6/9 years positive AND ≥ 60 days AND ≥ 50 tickers",
+  "WEAK": "VERIFY mean delta ≥ +0.19 AND day-cluster bound > 0 (but not SUPPORTED)",
+  "NULL": "otherwise"
+ },
+ "descriptive": ["MINE (seen)", "HOLDOUT", "subtypes REACC / DIST / UP_MIXED", "weak / mid / strong exits (post-hoc idea from fakeout_by_type)", "price bands <21 / 21-89 / ≥89", "liquid-500", "return lag 1-2 vs 3-5", "raw Book60 mean/median, drop-top-5"],
+ "brain": "no change to the Brain or V4 from this result without the user's ✅",
+ "seed": 20261124
+}
