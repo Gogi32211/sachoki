@@ -1,0 +1,11 @@
+[   38s] zones 677676 {'OTHER': 353748, 'ACC': 150678, 'REACC': 93758, 'NA': 79492}
+[   56s] SEQ_allUP_vs_allUP {'VERIFY|ACC': (0, None), 'VERIFY|REACC': (0, None), 'VERIFY|OTHER': (0, None), 'VERIFY|NA': (0, None), 'VERIFY|ALL': (0, None)}
+[   59s] SEQ_goodBO_vs_allUP {'VERIFY|ACC': (0, None), 'VERIFY|REACC': (0, None), 'VERIFY|OTHER': (0, None), 'VERIFY|NA': (0, None), 'VERIFY|ALL': (0, None)}
+[   60s] SEQ_spring_BO_vs_goodBO {'VERIFY|ACC': (0, None), 'VERIFY|REACC': (0, None), 'VERIFY|OTHER': (0, None), 'VERIFY|NA': (0, None), 'VERIFY|ALL': (0, None)}
+[   61s] SEQ_p89_BO_vs_goodBO {'VERIFY|ACC': (0, None), 'VERIFY|REACC': (0, None), 'VERIFY|OTHER': (0, None), 'VERIFY|NA': (0, None), 'VERIFY|ALL': (0, None)}
+[   61s] SEQ_chain_BO_vs_goodBO {'VERIFY|ACC': (0, None), 'VERIFY|REACC': (0, None), 'VERIFY|OTHER': (0, None), 'VERIFY|NA': (0, None), 'VERIFY|ALL': (0, None)}
+[   61s] CHAIN_SUB21_chain_vs_goodBO_sub21 {'VERIFY|ACC': (0, None), 'VERIFY|REACC': (0, None), 'VERIFY|OTHER': (0, None), 'VERIFY|NA': (0, None), 'VERIFY|ALL': (0, None)}
+[   62s] WINNERS_spring1m_events_vs_own {'VERIFY|ACC': (0, None), 'VERIFY|REACC': (0, None), 'VERIFY|OTHER': (0, None), 'VERIFY|NA': (0, None), 'VERIFY|ALL': (0, None)}
+[   71s] GC_ZONE_UP_arm_vs_otherGC {'VERIFY|ACC': (1109, -2.72), 'VERIFY|REACC': (37, 1.78), 'VERIFY|OTHER': (6351, -0.208), 'VERIFY|NA': (0, None), 'VERIFY|ALL': (7497, -0.57)}
+[   90s] EDGE_in_zone_vs_same_setup_outside {'VERIFY|ACC': (33816, -0.405), 'VERIFY|REACC': (139713, -0.164), 'VERIFY|OTHER': (499897, 0.146), 'VERIFY|NA': (25646, -0.441), 'VERIFY|ALL': (699072, 0.036)}
+[   90s] done
