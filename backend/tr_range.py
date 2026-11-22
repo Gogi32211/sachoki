@@ -13,7 +13,7 @@ events      SPRING · UT · ST(B) · UT(B) · LPS · LPSY · ATTACK↑/↓ (thru
 fields      tr_dir (UP after rise · DOWN after fall · FLAT), tr_kind (IMPULSE / DRIFT), tr_lo, tr_hi, tr_ceil, tr_floor, tr_pos
             (L / M / U third of lo..hi), tr_age (bars since the box was confirmed), tr_id, tr_ev (events on this bar), tr_wait
             (anchor seen, AR not yet: 'BC' / 'SC'), tr_phase (Wyckoff A-E) and tr_type (A / RA / D / RD + schematic '#1' trap /
-            '#2' no trap; '?' while live, confirmed on the exit bar) — see _phases() below."""
+            '#2' no trap; '?' while live, confirmed on the exit bar) — see _phases() below; tr_final = HINDSIGHT label (_final, forward)."""
 from __future__ import annotations
 
 import numpy as np
@@ -208,6 +208,26 @@ def _phases(out: list, c) -> None:
             post = None
             if not (d and d.get("tr_id")):
                 box = None
+    _final(out)
+
+
+# tr_final (2026-11-23, user "istoriashic minda rom chandes tableshi"): HINDSIGHT display label — on every bar of a range that
+# later exited (anchor / A bars, the box, the exit bar and its E bars) the type it was finally confirmed as. NOT known on that bar
+# (it looks ahead to the exit) → sources.BAR_FORBIDDEN forward label; never a study input. Ranges that never exited get none.
+def _final(out: list) -> None:
+    xit = lambda d: bool(d) and any(e.startswith(("SOS→", "SOW→")) for e in (d.get("tr_ev") or []))
+    for t, d in enumerate(out):
+        if t == 0 or not d or not d.get("tr_type") or not xit(d):
+            continue
+        fin = d["tr_type"]; d["tr_final"] = fin
+        rid = (out[t - 1] or {}).get("tr_id"); j = t - 1
+        while rid is not None and j >= 0 and out[j] and out[j].get("tr_id") == rid and not xit(out[j]):
+            out[j]["tr_final"] = fin; j -= 1
+        while j >= 0 and out[j] and out[j].get("tr_wait") and not xit(out[j]):   # an exit bar that is also the next anchor keeps its own
+            out[j]["tr_final"] = fin; j -= 1
+        k = t + 1
+        while k < len(out) and out[k] and out[k].get("tr_phase") == "E" and out[k].get("tr_type") == fin:
+            out[k]["tr_final"] = fin; k += 1
 
 
 def attach_bars(result: list, ticker: str | None = None) -> None:
