@@ -38,3 +38,11 @@ UP 10 / 20 / 27 / **37** / 51 / 63 %, DOWN 11 / 21 / 29 / **40** / 54 / 66 %. FU
 later) = **UP 8.8 %, DOWN 10.4 %** of exits; given a return, opposite exit only 24-26 % (in-box base 36-43 % → a failed exit makes the
 opposite break LESS likely). Stable across eras (±2 pp), bands and Wyckoff types. Only real dial = exit strength: 0.5-0.75 ATR beyond the
 box 48-51 % return ≤ 5, ≥ 1.5 ATR 14 %; volume ≥ 2.5× avg 25 % vs < 1× 41-45 %.
+
+## ZONE_FAKEOUT_BY_TYPE (descriptive, structure only, 2004-2026) — `fakeout_by_type.py` → `FAKEOUT_BY_TYPE.json`
+Types barely matter: back ≤ 5 bars 37-42 %, full fakeout 7-12 % in all four, both sides; after a return the same side again 61-67 %.
+Largest type gaps: DOWN exits from UP-context zones (REACC / DIST) return more (41.6 % vs 36.8-38.1 % in DOWN context, full fake 11-12 %;
+2022-26 smaller, 37 / 35 %); UP exits from REDIST have the fewest real reversals (full fake 7.3 %, opp 19.5 %; 16.7 → 19.8 → 22.6 % by era).
+Exit strength dominates inside every type (weak = < 0.75 ATR & vol < 1.5×: 47-54 % return; strong = ≥ 1 ATR & vol ≥ 1.5×: 19-24 %);
+weak DOWN exits from REACC / DIST are the top cell (54 % return, 14-15 % full fake). POST-HOC: a strong exit that does return reverses
+more often (opp 25-31 %, mid-box 48-54 %), small n (~200-700 returns per cell).
