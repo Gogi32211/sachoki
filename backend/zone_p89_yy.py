@@ -119,10 +119,18 @@ def latest_map(tickers, bars: int = 900, lookback: int = 1) -> dict:
                 g = g.tail(bars); got.add(tk)
                 sig = signals(g.open.to_numpy(float), g.high.to_numpy(float), g.low.to_numpy(float), g.close.to_numpy(float))
                 n = len(g); d = g.date.astype(str).str[:10].to_numpy(); fires = []
+                trr = None
                 for q, lst in sig.items():
                     age = int(n - 1 - q)
                     if age <= lookback:
-                        fires += [(str(s), age, f"{s} {d[q]}: {int(k)} bar(s) after the in-zone P89 of {d[t]}", tuple(d[max(0, q - 10):q]))
+                        tr_bad = False
+                        if any(x[0] == "BYY" for x in lst):            # 'good BYY' needs the 🏛 TR state on the BYY bar (phase E / BC = bad)
+                            if trr is None:
+                                from tr_range import compute as _trc
+                                trr = _trc(g.high.to_numpy(float), g.low.to_numpy(float), g.close.to_numpy(float))
+                            x_ = trr[q] or {}
+                            tr_bad = x_.get("tr_phase") == "E" or any(str(v).startswith("BC") for v in (x_.get("tr_ev") or []))
+                        fires += [(str(s), age, f"{s} {d[q]}: {int(k)} bar(s) after the in-zone P89 of {d[t]}", tuple(d[max(0, q - 10):q]), d[q], tr_bad)
                                   for s, k, t in lst]
                 _CACHE["map"][tk] = fires
             for tk in set(todo[i:i + 800]) - got:
@@ -171,8 +179,49 @@ def attach_latest(results: list) -> None:
             r["zyy_info"] = "; ".join(x[2] for x in f)
             # BYY + EDGE (2026-11-23, user "Ultra-shi BYY + EDGE filtri daamate"): Edge codes in the 10 sessions BEFORE the BYY bar
             ed = em.get(tk, {}); codes = []
-            for c, _, _, prior in f:
+            for c, _, _, prior, *_ in f:
                 if c == "BYY":
                     codes += [x for dd in prior for x in ed.get(dd, [])]
             if codes:
                 r["byy_edge"] = sorted(set(codes))
+    _attach_good_byy(results, zm)
+
+
+GOOD_FLAGS = ["price_lt_20", "psar_bear", "ad_fresh", "sig_p3", "wt_lps", "sig_buy", "buy_here", "um_2809", "d_absorb_bull"]
+
+
+def _attach_good_byy(results: list, zm: dict) -> None:
+    """'Good BYY' (2026-11-23, user "Ultra-shi 'kargi BYY' filtri daamate"; research_out/zone_last_p89/byy_best.py + good_byy.py):
+    BYY AND (price < SMA20 OR PSAR bear) AND (AD-fresh OR P3 OR wt-LPS) on the BYY bar, AND NOT (🏛 phase E OR 🏛 BC on the bar)
+    AND NOT (BUY_2809 OR UM_2809 OR d_absorb_bull). Flags read from the app DB on the BYY bar's date. Descriptive 2004-26 (in-sample):
+    +0.95 / +0.64 / +0.70 market-excess over other BYY (2004-12 / 2013-21 / 2022-26), 18/23 years, ~16 % of BYY."""
+    import duckdb
+    from studio.db import UNIVERSE_PRIORITY_SQL as _UPS
+    want = [(tk, x[4], x[5]) for tk, f in zm.items() for x in f if x[0] == "BYY"]
+    if not want:
+        return
+    K = pd.DataFrame(want, columns=["tk", "d", "tr_bad"]).drop_duplicates(["tk", "d"])
+    con = duckdb.connect(_DB, read_only=True)
+    try:
+        con.register("K", K[["tk", "d"]])
+        sel = ", ".join(f'coalesce(b."{c}", 0) "{c}"' for c in GOOD_FLAGS)
+        X = con.execute(f"""SELECT K.tk, K.d, {sel} FROM K JOIN bars b ON b.ticker = K.tk AND CAST(b.date AS VARCHAR)[:10] = K.d
+                             WHERE b.universe <> 'index' QUALIFY row_number() OVER (PARTITION BY K.tk, K.d ORDER BY {_UPS}) = 1""").fetchdf()
+    finally:
+        con.close()
+    X = X.merge(K, on=["tk", "d"])
+    good = {}
+    for _, x in X.iterrows():
+        dip = x.price_lt_20 > 0 or x.psar_bear > 0
+        trig = [n for n, c in (("AD-fresh", "ad_fresh"), ("P3", "sig_p3"), ("wt-LPS", "wt_lps")) if x[c] > 0]
+        bad = [n for n, c in (("BUY_2809", "sig_buy"), ("BUY_2809", "buy_here"), ("UM_2809", "um_2809"), ("d_absorb_bull", "d_absorb_bull")) if x[c] > 0]
+        if x.tr_bad:
+            bad.append("🏛 E/BC")
+        if dip and trig and not bad:
+            why = ("<SMA20" if x.price_lt_20 > 0 else "PSAR bear") + " + " + "/".join(trig)
+            good.setdefault(x.tk, []).append(f"{x.d}: {why}")
+    for r in results:
+        g = good.get((r.get("ticker") or "").upper())
+        if g:
+            r["byy_good"] = True
+            r["byy_good_why"] = "; ".join(g)
