@@ -184,8 +184,10 @@ def decide(pid: str, approve: bool, by: str = "user") -> dict:
         return {"error": f"proposal {pid} is {p['status']}"}
     p["status"] = "approved" if approve else "rejected"
     p["closed"] = datetime.now().strftime("%Y-%m-%d %H:%M"); p["decided_by"] = by
+    q = _j(QUEUE, [])                                     # a decided queue item leaves the queue (any kind)
+    if any(x["id"] == pid for x in q):
+        _save(QUEUE, [x for x in q if x["id"] != pid])
     if p["kind"] in ("tier_promote", "miner_add"):
-        q = [x for x in _j(QUEUE, []) if x["id"] != pid]; _save(QUEUE, q)
         if approve:
             from . import registry
             from .learn import _log_append
