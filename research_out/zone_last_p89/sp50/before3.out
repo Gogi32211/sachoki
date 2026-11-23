@@ -1,0 +1,135 @@
+[   48s] events {'OTHER': 1888, 'BAD_LAST': 348, 'GOOD': 239} GOOD exit>3 116
+
+== PATH in the 3 bars BEFORE the P89 bar (medians / shares)
+group                          GOOD all  GOOD exit>3  GOOD exit≤3    OTHER  BAD_LAST
+n                                239.00       116.00       123.00  1888.00    348.00
+close t-3 vs t-4 %med              0.13         0.17         0.13    -0.03     -0.11
+close t-2 vs t-4 %med              0.06        -0.15         0.19    -0.16     -0.35
+close t-1 vs t-4 %med              0.07        -0.52         0.64    -0.32     -0.87
+3-bar ret into P89 %med            0.07        -0.52         0.64    -0.32     -0.87
+P89 day ret %med                   1.92         1.51         2.26     1.54      1.19
+red bars (of 3)                    1.52         1.57         1.48     1.62      1.83
+closes below EMA89 (of 3)          2.05         1.83         2.25     2.06      1.65
+dist EMA89 t-1 ATR med            -0.27        -0.29        -0.25    -0.29     -0.19
+low < box floor t-3..t-1 %        15.90        24.10         8.10    20.40     39.40
+close > box top t-3..t-1 %         4.20         1.70         6.50     2.90      1.70
+deepest low vs P89 close %med     -4.07        -3.19        -4.61    -3.25     -2.59
+3-bar range ATR med                1.58         1.62         1.57     1.56      1.63
+vol t-3x                           0.90         0.90         0.89     0.90      0.93
+vol t-2x                           0.97         1.00         0.92     0.92      0.96
+vol t-1x                           0.95         0.95         0.94     0.93      0.98
+vol P89x                           0.99         0.97         1.01     0.97      0.95
+gap-dn any %                      52.70        50.00        55.30    47.20     47.10
+gap-up any %                      55.20        56.00        54.50    46.70     43.70
+CLV t-1 med                        0.51         0.50         0.52     0.48      0.36
+box pos t-1 med                    0.52         0.43         0.61     0.45      0.23
+box pos P89 med                    0.75         0.65         0.90     0.65      0.41
+P89 also in t-3..t-1 %            22.60        22.40        22.80    22.50     20.10
+
+== close(t-k) vs close(t-4) in ATR (median [25%, 75%])
+GOOD all     t-3: +0.06 [-0.33, +0.43]  t-2: +0.03 [-0.51, +0.60]  t-1: +0.01 [-0.67, +0.68]
+GOOD exit>3  t-3: +0.06 [-0.28, +0.39]  t-2: -0.05 [-0.68, +0.44]  t-1: -0.23 [-0.89, +0.58]
+GOOD exit≤3  t-3: +0.05 [-0.34, +0.46]  t-2: +0.06 [-0.39, +0.76]  t-1: +0.16 [-0.39, +0.78]
+OTHER        t-3: -0.01 [-0.41, +0.36]  t-2: -0.07 [-0.61, +0.46]  t-1: -0.13 [-0.72, +0.49]
+BAD_LAST     t-3: -0.06 [-0.42, +0.34]  t-2: -0.18 [-0.69, +0.35]  t-1: -0.39 [-0.99, +0.22]
+
+== TZ codes on t-3..t-1 (share of bars)
+     GOOD %  OTHER %  ratio
+T2G    12.1      8.6   1.41
+T1G     4.7      3.4   1.38
+Z5      4.6      3.5   1.31
+T2      7.1      5.7   1.25
+Z6      2.7      2.3   1.17
+Z2G    11.7     11.3   1.04
+T3      5.1      5.3   0.96
+T9      4.7      4.9   0.96
+Z1      4.6      4.9   0.94
+Z2      7.5      8.0   0.94
+T4      3.7      4.0   0.92
+Z1G     2.8      3.1   0.90
+T5      3.3      3.8   0.87
+Z3      4.1      4.7   0.87
+Z10     2.1      2.5   0.84
+Z9      4.4      5.3   0.83
+Z4      4.1      5.1   0.80
+T1      4.1      5.1   0.80
+
+== L codes on t-3..t-1
+     GOOD %  OTHER %  ratio
+L3     16.3     12.0   1.36
+L5     10.7      9.8   1.09
+L34    10.8     10.6   1.02
+L12    24.4     24.6   0.99
+L25    14.0     15.8   0.89
+L46    22.8     26.5   0.86
+
+== signals in t-3..t-1: most over-represented in GOOD
+    family   signal t-3..t-1  GOOD %  OTHER %  BAD_LAST %  ratio G/O
+Superchart               g1c     8.1      4.5         3.6       1.81
+Superchart       pb_fly_cd_c    15.0      9.4         9.6       1.59
+Superchart           svs_raw    15.8     10.6         9.3       1.49
+Superchart           sig_svs    15.8     10.7         9.3       1.48
+Superchart           sig_p66    12.0      8.6         5.7       1.39
+Superchart           pb_lvbo    16.2     11.8         7.5       1.38
+Superchart            sig_b7    12.4      9.0         7.5       1.38
+Superchart       d_flip_bear    18.8     13.8        17.1       1.37
+Superchart             bx_up    24.4     18.0        14.4       1.36
+Superchart           sig_t1g    13.7     10.2         7.8       1.34
+Superchart        d_div_bear     9.4      7.1         7.5       1.33
+Superchart           sig_f10     8.1      6.1         4.5       1.32
+Superchart           sig_abs    28.2     21.3        22.5       1.32
+Superchart           sig_p50    13.7     10.4         6.9       1.32
+Superchart            sig_ca    20.9     15.9        10.5       1.32
+Superchart            vbo_up    25.2     19.4        13.8       1.30
+Superchart        ad_cluster     9.4      7.2         9.9       1.30
+Superchart     d_orange_bull    10.3      8.0         6.3       1.29
+Superchart pb_follow_confirm    23.5     18.2        12.9       1.29
+Superchart         d_cd_bull    15.8     12.2        12.3       1.29
+Superchart            sig_t2    19.7     15.5        13.2       1.27
+Superchart            sig_f7    25.2     19.8        15.3       1.27
+Superchart           sig_cci    10.3      8.1         8.7       1.26
+Superchart              gog1    23.1     18.3        13.2       1.26
+Superchart  pb_macro_penalty    19.2     15.5        18.0       1.24
+Superchart           sig_t2g    28.6     23.2        18.9       1.24
+Superchart           sig_tz2    53.4     43.4        36.6       1.23
+Superchart             bo_up    27.8     22.9        12.9       1.21
+Superchart        sig_fbo_dn    13.2     10.9         6.3       1.21
+Superchart            bf_buy    38.0     31.8        23.7       1.20
+
+== most UNDER-represented in GOOD
+    family signal t-3..t-1  GOOD %  OTHER %  BAD_LAST %  ratio G/O
+Superchart        w2_break     6.0     11.2        12.3       0.54
+Superchart       vix_range     6.4     10.1        14.7       0.63
+      🏛 TR          SPRING     5.4      8.5        10.3       0.64
+Superchart  pb_wvf_confirm     7.3     11.1        21.6       0.66
+Superchart       wvf_spike     7.7     11.1        21.6       0.70
+Superchart     sig_ns_vabs     9.0     12.5        10.2       0.72
+Superchart       sig_eb_up     8.5     11.5         9.9       0.74
+Superchart          wt_evr     9.8     12.7        12.6       0.78
+Superchart         eb_bull     9.0     11.4         9.9       0.79
+Superchart         sig_d50    28.2     34.7        40.8       0.81
+Superchart             l43     7.7      9.5         6.6       0.81
+Superchart          sig_z4    12.4     15.1        15.9       0.82
+Superchart           bx_dn    15.0     18.2        29.1       0.82
+Superchart           be_dn    19.7     23.6        27.9       0.83
+Superchart         sig_d89    35.0     42.1        49.8       0.83
+Superchart          sig_d3    15.0     18.0        19.8       0.83
+Superchart          sig_t1    12.4     15.0        11.7       0.83
+Superchart         um_2809     6.8      8.1         8.7       0.84
+Superchart       sig_any_d    50.4     59.9        66.7       0.84
+Superchart          sig_t5     9.4     11.2        10.8       0.84
+
+== 🏛 TR in t-3..t-1
+family signal t-3..t-1  GOOD %  OTHER %  BAD_LAST %  ratio G/O
+  🏛 TR             SOS     0.0      0.3         0.3       0.00
+  🏛 TR              BC     0.0      0.2         0.0       0.00
+  🏛 TR          SPRING     5.4      8.5        10.3       0.64
+  🏛 TR             LPS     7.9      7.7         4.0       1.03
+  🏛 TR            LPSY     8.4      7.6         6.6       1.10
+  🏛 TR           ST(B)     1.3      1.5         3.7       0.82
+  🏛 TR           UT(B)     3.3      1.6         0.6       2.11
+  🏛 TR              UT     5.9      4.5         4.3       1.30
+  🏛 TR              AR     0.8      0.7         0.6       1.13
+  🏛 TR              SC     0.4      0.3         0.6       1.58
+  🏛 TR             SOW     0.4      0.8         1.1       0.53
+[   48s] done
