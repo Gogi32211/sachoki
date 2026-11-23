@@ -1,0 +1,22 @@
+{
+ "name": "EARN_E1_DEEP_V1",
+ "sealed": "2026-11-23",
+ "protocol": "Protocol v3 (Book21 stitched frame, trail_v2 Book exit, raw % shown, M = R2 minus the same-day mean of all eligible bars decides at +0.19, stationary block bootstrap mean 20); SPEC.md",
+ "question": "Does the earnings reaction drift E1 (EARN_E123_V1, SUPPORTED on 2013-23) exist on 2004-12, never read for E1, and what strengthens it: release session, liquidity, a repeat reaction?",
+ "data": "earn_stage0_v1/data/earn_timing.parquet HIGH timing class (mapped 99.9 % 2004-21, 99 % 2022-26) on Book21 2004-01-02..2026-10-28; features.py writes data/events.parquet + data/shocks.parquet without outcomes",
+ "features": {"ar": "(c_r/c_r-1 - 1 - SPY same sessions) / ATR%_r-1 on the reaction session r", "E1": "ar >= 2.95 (cut frozen in EARN_E123_V1 on its MINE 2013-18), entry open r+1",
+              "sess": "AMC / BMO from the accept-time rule or the call-time / text cue", "dvr": "same-day percentile rank of close x avg_vol_20d among eligible bars",
+              "prev_ar": "ar of the same series' previous earnings event if released 1-150 calendar days before"},
+ "cuts": "dvr terciles = p33 / p67 of dvr over E1 events in 2013-01-02..2018-12-31 (event variables only, computed in test.py before any outcome)",
+ "windows": {"FRESH": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2023-12-29"], "HOLDOUT": ["2024-01-02", "2026-10-28"], "purge": "Book21.in_window, 60-bar horizon inside the window"},
+ "tests": {"H1_E1_2004_12": "mean M of E1 events in FRESH, side +",
+           "H2_AMC_minus_BMO": "within E1: mean M(AMC) - mean M(BMO) in FRESH, side + (seen in-sample on 2013-23, so FRESH alone decides)",
+           "H3_LOWLIQ_minus_HIGHLIQ": "within E1: mean M(dvr <= p33) - mean M(dvr >= p67) in FRESH, side +; VERIFY 2013-23 must have the same sign",
+           "H4_REPEAT_minus_FIRST": "within E1 with prev_ar known: mean M(prev_ar >= 2.95) - mean M(prev_ar < 2.95) in FRESH, side +; VERIFY 2013-23 must have the same sign",
+           "k": 4, "alpha": "0.05/4 one-sided"},
+ "first_test": "STOP if H1 FRESH mean M < +0.19: E1 is then a 2013+ phenomenon and H2-H4 are not computed",
+ "bar": "SUPPORTED = side x mean M >= +0.19 AND block bound beyond 0 at alpha AND >= 200 event days AND >= 100 tickers (each arm for contrasts) [+ VERIFY sign for H3/H4]; WEAK = >= +0.095 and day-cluster bound beyond 0; else NULL",
+ "descriptive": ["raw R2 mean / median / up %", "price bands", "years and eras", "drop top-20 tickers", "same-size non-earnings shock (data/shocks.parquet) per window",
+                 "HOLDOUT 2024-26 E1 and its split by session / liquidity tercile / repeat / year (why +0.41)"],
+ "seed": 20261124
+}
