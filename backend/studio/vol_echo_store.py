@@ -6,7 +6,7 @@ BO▲ BD▼ BOV▲ BDV▼, plus the QR_REL_V1 veto shape (yesterday Q∧R, today
 
 DESCRIPTIVE ONLY. Every long study of these marks was NULL; the one confirmed result is a VETO
 (QR_REL_V1: −1.40 pp vs a random buy in VERIFY, negative in all 6 years) and it is RECORDED, NOT
-APPLIED. SPK is hindsight — an origin is only known to be "echoed" after the echo arrives.
+APPLIED. SPK = first echo of a spike, stamped on the echo bar (causal since 2026-11-23).
 Nothing here is ever injected into EDGE / BUY / ULTRA / RANK scoring.
 
 Same access pattern as pv_multi_store / shapectx_store — DuckDB `read_parquet` on a fresh connection

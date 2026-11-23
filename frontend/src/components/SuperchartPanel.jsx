@@ -1730,8 +1730,8 @@ const ROWS = [
     // VOL ECHO — the TradingView "260925_VOL_ECHO" script ported at its defaults (vol_echo_build.py
     // → data/vol_echo_signals.parquet, /api/studio/vol-echo-marks merged by date as barsVe), 1d only.
     // VE echo · Q quiet in the zone · R low volume after a breakdown · ▲/▼ release (1-3) ·
-    // BO▲/BOV▲ BD▼/BDV▼ breakout · ● spike · SPK an origin that was echoed LATER (hindsight: it is
-    // drawn back onto the spike bar, exactly as the Pine draws it) · ⛔QR▲ the QR_REL_V1 veto shape.
+    // BO▲/BOV▲ BD▼/BDV▼ breakout · ● spike (every spike bar) · ⛔QR▲ the QR_REL_V1 veto shape. 2026-11-23 (user: only what is
+    // known at the bar's close): SPK is no longer drawn back onto the spike bar (Pine hindsight) — the first echo is said in VE's tooltip.
     // DESCRIPTIVE ONLY: every long study NULL (LONG_V1 0/274, LONG_2326 0/286, TRADE_V1 0/9);
     // QR_REL_V1 veto (−1.40 pp VERIFY when found) — ❌ NOT reproduced by AUDIT_ATR_V1 (−0.01 pp) — recorded, not applied.
     key: 've',
@@ -1747,17 +1747,15 @@ const ROWS = [
       if (b.ve_bov) out.push('BOV▲'); else if (b.ve_bo) out.push('BO▲')
       if (b.ve_bdv) out.push('BDV▼'); else if (b.ve_bd) out.push('BD▼')
       if (b.ve_qr_rel_veto) out.push('⛔QR▲')
-      if (b.ve_spk) out.push('SPK')
-      else if (b.ve_spike && !b.ve_echo) out.push('●')
+      if (b.ve_spike && !b.ve_echo) out.push('●')
       return out
     },
     sigTitle: (sig, b) => {
       const base = b.ve_text ? `${b.ve_text}\n\n` : ''
       const T = {
-        VE: `ECHO — volume within ±40% of an earlier spike, in the same price zone, ${b.ve_echo_gap ?? '?'} bars later (${b.ve_echo_col || ''}, ×${b.ve_echo_vr ?? '?'} of the spike's volume).`,
+        VE: `ECHO — volume within ±40% of an earlier spike, in the same price zone, ${b.ve_echo_gap ?? '?'} bars later (${b.ve_echo_col || ''}, ×${b.ve_echo_vr ?? '?'} of the spike's volume).${b.ve_spk ? ' First echo of that spike.' : ''}`,
         Q: 'QUIET — closes inside the armed echo zone on volume ≤ 0.8 × the 20-bar median.',
         R: 'R — volume ≤ 0.8 × median within 20 bars after BD▼ / BDV▼.',
-        SPK: 'SPK — this spike was echoed LATER. Hindsight: the mark is drawn back onto the spike bar, so it was not knowable on this day.',
         '●': 'Spike — volume ≥ 1.5 × the 20-bar median (the origin the script remembers).',
         '⛔QR▲': 'QR_REL_V1 veto — yesterday Q∧R, today the first ▲ release. ❌ NOT REPRODUCED (AUDIT_ATR_V1, 2026-09-29): on current data −0.01 pp all years (−0.53 2021-23 / +0.42 2024-26); the original −1.82 / −1.40 pp no longer holds. Recorded, NOT applied.',
       }
@@ -1780,7 +1778,6 @@ const ROWS = [
       : s === 'BDV▼' ? 'bg-purple-950/80 text-fuchsia-200 font-bold'
       : s === 'BD▼' ? 'bg-fuchsia-900/60 text-fuchsia-200'
       : s === '⛔QR▲' ? 'bg-rose-900/70 text-rose-200 font-bold'
-      : s === 'SPK' ? 'bg-amber-900/60 text-amber-200'
       : 'bg-md-surface-high text-md-on-surface-var'),
   },
   {
@@ -3231,7 +3228,9 @@ export default function SuperchartPanel({
       'wyc_phase','wyc_spring','wyc_sos','wyc_in_tr','wyc_sow',
       'prebreak_score','prebreak_prime','prebreak_ready','prebreak_watch',
       'pb_lvbo','pb_wvf_confirm','pb_stop_cause','pb_macro_penalty',
-      'swing_type','SWING_CONF',
+      // swing_type (stamped on the PIVOT bar = 3 bars before it is known) dropped 2026-11-23 — user: only what is known at
+      // the bar's close. SWING_CONF carries the same swing on its confirmation bar.
+      'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
       'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP', 'CONF20', 'CONF20_TAIL', 'CONF20_TOP',
@@ -3332,8 +3331,8 @@ export default function SuperchartPanel({
       // every cell negative in MINE. PV_VETO_* marks the four (REV RE2 UPP RUP): recorded, NOT
       // applied. Never a ranking input.
       'PV_CLOSE','PV_OHLC4','PV_AGREE','PV_VETO_CLOSE','PV_VETO_OHLC4',
-      // VOL ECHO — "260925_VOL_ECHO" at its defaults. Descriptive: every long study NULL. VE_SPK is
-      // HINDSIGHT (an origin is only 'echoed' once the echo arrives). VE_QR_REL_VETO = the QR_REL_V1
+      // VOL ECHO — "260925_VOL_ECHO" at its defaults. Descriptive: every long study NULL. VE_SPK = first echo of a spike, on the echo bar (causal since 2026-11-23; was
+      // hindsight on the spike bar). VE_QR_REL_VETO = the QR_REL_V1
       // veto shape (yesterday Q∧R, today the first ▲): confirmed, recorded, NOT applied.
       'VE_SPIKE','VE_SPK','VE_ECHO','VE_ECHO_GAP','VE_ECHO_NMATCH','VE_ECHO_COL','VE_ECHO_VR','VE_ECHO_HITS',
       'VE_Q','VE_QN','VE_R','VE_RN','VE_REL_UP','VE_REL_DN','VE_REL_N','VE_REL_Q',
@@ -3525,7 +3524,6 @@ export default function SuperchartPanel({
       b.pb_wvf_confirm ? 1 : 0,
       b.pb_stop_cause ? 1 : 0,
       b.pb_macro_penalty ? 1 : 0,
-      b.swing_type ?? '',
       // swing chip on the bar it became known (pivot + 3) incl. LL·sHL / HH·sLH; pivot date + price + protected level
       (b.swing_conf ?? []).map(r => `${r.chip}@${r.piv_date}:${r.price}${r.ref_date ? `>${r.ref_date}:${r.ref_price}` : ''}`).join(' '),
       // ── All scores (must stay in sync with the score headers above)

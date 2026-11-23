@@ -35,7 +35,7 @@ def test_spike_echo_quiet_release_breakout():
     bars += [(10.5, 10.7, 10.4, 10.6, 50.0)] * 2          # 35-36 quiet inside the zone [10.2, 11.0]
     bars += [(11.2, 11.9, 11.1, 11.8, 400.0)]            # 37 green, opens+closes above, vol > SMA20
     r = _run(bars)
-    assert r["spike"][25] and r["echo"][34] and r["spk"][25]
+    assert r["spike"][25] and r["echo"][34] and r["spk"][34] and not r["spk"][25]   # SPK on the echo bar (causal)
     assert r["echo_gap"][34] == 9 and r["echo_col"][34] == "G→R"
     assert r["q"][35] and r["q"][36] and r["qn"][36] == 2
     assert r["rel_up"][37] and r["rel_n"][37] == 1 and r["rel_q"][37] == 2

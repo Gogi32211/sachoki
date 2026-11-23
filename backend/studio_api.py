@@ -1431,7 +1431,7 @@ def pv_multi_marks(ticker: str, limit: int = Query(400, ge=1, le=5000)):
 @router.get("/vol-echo-marks/{ticker}")
 def vol_echo_marks(ticker: str, limit: int = Query(400, ge=1, le=5000)):
     """VOL ECHO per-bar marks (1D): the "260925_VOL_ECHO" Pine script ported at its defaults —
-    SPIKE, SPK (hindsight), VE echo, Q quiet, R after breakdown, ▲/▼ release, BO▲ BD▼ BOV▲ BDV▼
+    SPIKE, SPK (first echo, on the echo bar), VE echo, Q quiet, R after breakdown, ▲/▼ release, BO▲ BD▼ BOV▲ BDV▼
     (data/vol_echo_signals.parquet, vol_echo_build.py).
 
     DESCRIPTIVE ONLY. Long studies NULL (VOL_ECHO_LONG_V1 0/274, LONG_2326 0/286, TRADE_V1 0/9).

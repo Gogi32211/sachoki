@@ -8,8 +8,9 @@ WHAT IT IS
       BO▲ BD▼   first candle that opens AND closes above / below the zone (green / red)
       BOV▲ BDV▼ the same with volume > SMA20
       R      low-volume bar within 20 bars after BD▼ / BDV▼
-      SPK    an origin spike that was later echoed (drawn retroactively, exactly as the Pine does —
-             it is HINDSIGHT on its own bar and must never be read as a same-day signal)
+      SPK    the FIRST echo of an origin spike — stamped on the echo bar, where it becomes known (2026-11-23,
+             user: only what is known at the bar's close). The Pine draws it back onto the spike bar = hindsight;
+             we no longer do. Same bar as VE with echo_hits == 1.
   Computed on the app's own 1D bars so the Ultra screener, the Superchart row and the CSV read the
   same thing. Parameters are the Pine defaults and are frozen here (spike 1.5 · echo 1.5 · ±40 %
   volume · 50 % range overlap · quiet ≤ 0.8 · zone 60 bars · breakout 120 bars · release 3 bars
@@ -127,7 +128,7 @@ def compute(o, h, l, c, v, base, sma) -> dict:
             out["echo_vr"][j] = vj / ov_ if ov_ > 0 else np.nan
             out["echo_col"][j] = f"{ocol}→{col}"
             if hits == 1:
-                out["spk"][ob] = True
+                out["spk"][j] = True                     # causal: known on the echo bar (the Pine back-draws it on ob)
             zt, zb = min(hj, oh), max(lj, ol)
             wTop, wBot = (zt, zb) if zt > zb else (hj, lj)
             wStart = j; wCount = 0; wActive = True
@@ -221,7 +222,7 @@ def text_of(row) -> str:
     elif row["bd"]:
         parts.append(f"BD▼ {row['bo_age']}b")
     if row["spk"]:
-        parts.append("SPK (echoed later — hindsight)")
+        parts.append("SPK (first echo of its spike)")
     if row["qr_rel_veto"]:
         parts.append("⛔ Q∧R→▲1 (QR_REL_V1 veto)")
     return " · ".join(parts)
@@ -273,7 +274,7 @@ def build(log=print) -> dict:
                 source="TradingView 260925_VOL_ECHO, ported for display at its default parameters",
                 status="DESCRIPTIVE ONLY — VOL_ECHO long studies NULL (V1 0/274, 2326 0/286, TRADE_V1 0/9); "
                        "QR_REL_V1 veto CONFIRMED (Q∧R then first ▲: −1.40 pp VERIFY, 6/6 years) and "
-                       "RECORDED, NOT APPLIED. SPK is hindsight. Never a ranking or score input.",
+                       "RECORDED, NOT APPLIED. SPK = first echo (causal since 2026-11-23). Never a ranking or score input.",
                 params=P, rows=int(len(keep)), tickers=int(keep["ticker"].nunique()), census=census)
     tmp_s = SPEC + ".tmp"
     json.dump(spec, open(tmp_s, "w"), indent=1)

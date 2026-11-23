@@ -374,7 +374,7 @@ export const SIG_GROUPS = [
   //   (vol_echo_build.py → data/vol_echo_signals.parquet, _enrich_vol_echo). Daily bars only.
   //   DESCRIPTIVE ONLY: VOL_ECHO_LONG_V1 0/274 · LONG_2326 0/286 · TRADE_V1 0/9 — every long study
   //   NULL. The one confirmed result is a VETO (QR_REL_V1: yesterday Q∧R, today the first ▲ release,
-  //   −1.40 pp vs a random buy in VERIFY, 6/6 years) — ❌ NOT reproduced by AUDIT_ATR_V1 (−0.01 pp) — recorded, NOT applied. SPK is hindsight and is
+  //   −1.40 pp vs a random buy in VERIFY, 6/6 years) — ❌ NOT reproduced by AUDIT_ATR_V1 (−0.01 pp) — recorded, NOT applied. SPK (first echo, causal since 2026-11-23) is
   //   deliberately not offered as a filter. Never a ranking input.
   { divider: true, label: 'VOL ECHO — descriptive; long studies NULL, ⛔QR▲ = confirmed veto' },
   { key: 've_echo', label: 'VE', cls: 'text-cyan-300',
@@ -2904,7 +2904,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       flat.pv_veto_close = r.pv_veto_c ? 1 : 0
       flat.pv_veto_ohlc4 = r.pv_veto_o ? 1 : 0
       // VOL ECHO (2026-09-27) — descriptive; ve_qr_rel_veto = the confirmed QR_REL_V1 veto shape,
-      // recorded, NOT applied. SPK is hindsight and is not exported from a same-day scan.
+      // recorded, NOT applied. SPK (first echo) is not exported.
       flat.ve_text      = r.ve_text ?? ''
       flat.ve_echo      = r.ve_echo ? 1 : 0
       flat.ve_echo_gap  = r.ve_echo_gap ?? ''

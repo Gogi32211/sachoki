@@ -89,12 +89,20 @@ def _per_day(dates_intraday, flags_list, days):
 def _weekly_completed(days, c, n):
     """Weekly EMA(n) of weekly closes, as known on each daily bar: the last completed week (the current week only on its
     last trading day)."""
-    wk = pd.to_datetime(pd.Series(days)).dt.to_period("W-FRI")
-    last_of_week = (wk != wk.shift(-1)).to_numpy()
-    wc = pd.Series(c, dtype=float)[last_of_week]
-    wema = wc.ewm(span=n, adjust=False).mean()
+    # 2026-11-23 (Superchart causality audit, user: only what is known at the bar's close): `wk != wk.shift(-1)` read the NEXT
+    # bar, so the latest bar always counted as a week end (a Tuesday's partial week entered the weekly EMA and changed the next
+    # day). Now a week's close is stamped on its Friday bar, or — when the week ended before Friday (holiday) — on the first bar
+    # of the next week, the first bar on which that week is known to be complete. No bar reads a later bar.
+    dts = pd.to_datetime(pd.Series(days)); wk = dts.dt.to_period("W-FRI").to_numpy(); dow = dts.dt.dayofweek.to_numpy()
+    cl = np.asarray(c, dtype=float); stamp_at, wclose = [], []
+    for i in range(len(days)):
+        if dow[i] == 4:
+            stamp_at.append(i); wclose.append(cl[i])
+        elif i > 0 and wk[i] != wk[i - 1] and dow[i - 1] != 4:
+            stamp_at.append(i); wclose.append(cl[i - 1])
     s = pd.Series(np.nan, index=range(len(days)))
-    s[wema.index] = wema.to_numpy()
+    if wclose:
+        s[stamp_at] = pd.Series(wclose, dtype=float).ewm(span=n, adjust=False).mean().to_numpy()
     return s.ffill().to_numpy()
 
 

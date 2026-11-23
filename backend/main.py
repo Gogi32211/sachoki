@@ -5481,23 +5481,43 @@ def api_day1h(ticker: str, days: int = 45):
         _do = ddf["open"].to_numpy(float); _dc = ddf["close"].to_numpy(float)
         # 💪 RS-intact = close/SPY above its own EMA200 (quality dip vs structural knife) —
         # the discriminator that turns a structural bottom into a precise one (path-sim).
+        # 2026-11-23 (Superchart causality audit, user: only what is known at the bar's close): the RS EMA200s used to be
+        # seeded at the display window's cutoff (~145 bars of warm-up on the oldest days), so a day's 💪 / 🏆 changed as new
+        # days arrived. Both now run over the ticker's FULL daily history (fixed origin) and are read back for the window.
+        _Ld = _dd; _Lc = _dc
+        try:
+            ac3 = duckdb.connect(tf_db_path("1d"), read_only=True)
+            _lf = ac3.execute(
+                """SELECT substr(CAST(date AS VARCHAR),1,10) d, close FROM bars
+                   WHERE ticker=? AND close>=5 AND date >= DATE '1990-01-01'
+                   QUALIFY ROW_NUMBER() OVER (PARTITION BY date ORDER BY
+                     CASE universe WHEN 'sp500' THEN 1 WHEN 'nasdaq' THEN 2
+                                   WHEN 'russell2k' THEN 3 ELSE 4 END)=1
+                   ORDER BY date""", [tk]).fetchdf()
+            ac3.close()
+            if len(_lf) and set(_dd) <= set(_lf["d"]):
+                _Ld = _lf["d"].to_numpy(); _Lc = _lf["close"].to_numpy(float)
+        except Exception:
+            pass
+        _Lpos = {d: k for k, d in enumerate(_Ld)}
         _rsf = [False] * len(_dd)
         try:
             ac2 = duckdb.connect(tf_db_path("1d"), read_only=True)
             _spy = ac2.execute(
                 "SELECT substr(CAST(date AS VARCHAR),1,10) d, close FROM bars "
-                "WHERE ticker='SPY' AND date >= ? ORDER BY date", [str(cutoff)[:10]]).fetchdf()
+                "WHERE ticker='SPY' AND date >= ? ORDER BY date", [str(_Ld[0])[:10]]).fetchdf()
             ac2.close()
             _spm = dict(zip(_spy["d"], _spy["close"].astype(float)))
-            _a = 2.0 / 201.0; _prev = None; _cnt = 0
-            for i in range(len(_dd)):
-                _s = _spm.get(_dd[i])
+            _a = 2.0 / 201.0; _prev = None; _cnt = 0; _Lrsf = [False] * len(_Ld)
+            for i in range(len(_Ld)):
+                _s = _spm.get(_Ld[i])
                 if _s and _s > 0:
-                    _rs = _dc[i] / _s
+                    _rs = _Lc[i] / _s
                     _prev = _rs if _prev is None else _a * _rs + (1 - _a) * _prev
                     _cnt += 1
                     if _cnt >= 120 and _rs > _prev:
-                        _rsf[i] = True
+                        _Lrsf[i] = True
+            _rsf = [_Lrsf[_Lpos[d]] for d in _dd]
         except Exception:
             pass
         # 🏆 sector RS (2026-10-22, ANAT_RS_QUAD_V1, user "ki daamate"): close / sector ETF above its
@@ -5523,12 +5543,13 @@ def api_day1h(ticker: str, days: int = 45):
             if _col in _bench:
                 _live = _bench[_col]
                 _ser = _pd2.concat([_ser[~_ser.index.isin(_live.index)], _live]).sort_index()
-            _b = _pd2.Series(_dd).map(_ser).to_numpy(float)
+            _b = _pd2.Series(_Ld).map(_ser).to_numpy(float)
             with np.errstate(invalid="ignore", divide="ignore"):
-                _ratio = _dc / _b
+                _ratio = _Lc / _b
             _ema = _pd2.Series(_ratio).ewm(span=200, adjust=False, min_periods=120).mean().to_numpy()
-            _rss = [bool(_ratio[i] > _ema[i]) if (_ema[i] == _ema[i] and _ratio[i] == _ratio[i]) else False
-                    for i in range(len(_dd))]
+            _Lrss = [bool(_ratio[i] > _ema[i]) if (_ema[i] == _ema[i] and _ratio[i] == _ratio[i]) else False
+                     for i in range(len(_Ld))]
+            _rss = [_Lrss[_Lpos[d]] for d in _dd]
             _rs_bench = _col
         except Exception:
             pass
