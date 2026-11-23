@@ -121,7 +121,7 @@ BAR_FORBIDDEN = {
                  "fwd_swing_ret_5", "fwd_swing_bars_3", "fwd_swing_bars_5",
                  "pct_to_next_hl_3", "pct_to_next_hh_3", "pct_to_next_hl_5",
                  "pct_to_next_hh_5", "bars_to_next_hl_3", "bars_to_next_hh_3",
-                 "bars_to_next_hl_5", "bars_to_next_hh_5", "acc_exit_in_n", "acc_exit_class", "tr_final",
+                 "bars_to_next_hl_5", "bars_to_next_hh_5", "acc_exit_in_n", "acc_exit_class",
                  "next_pivot_is_hl_3", "next_pivot_is_hh_3", "next_pivot_is_hl_5",
                  "next_pivot_is_hh_5")},
 }

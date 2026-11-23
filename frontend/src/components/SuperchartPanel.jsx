@@ -899,31 +899,24 @@ const ROWS = [
     // 🏛 ფაზა·ტიპი (2026-11-23, user "daamate superchartshi axali zoli tu sad weria. istoriashic minda rom chandes tableshi"): its own
     // row for the Wyckoff phase + type of backend/tr_range.py, on EVERY bar of a range (the 🏛 TR row shows events first, so the type
     // was hidden on event bars). Chip 1 = what was known ON that bar (causal: phase A-E + type, '?' = hypothesis until the exit).
-    // Chip 2 '→X' = tr_final, HINDSIGHT: what the range was finally confirmed as on its exit bar — shown only on history bars where it
-    // differs from the live reading; NOT knowable on that day (forward label, sources.BAR_FORBIDDEN). Display only, unmeasured.
+    // ONLY what is known at the bar's close — no hindsight (user 2026-11-23: "marto mainteresebs rac baris daxurvisas aris
+    // wnobili. momavlit Secvlili istoria ar mchirdeba"; the '→X' tr_final chip was removed). Display only, unmeasured.
     key: 'trty',
     label: '🏛 ფაზა·ტიპი',
-    getSigs: (b) => {
-      if (!b.tr_phase) return []
-      const live = `${b.tr_phase}${b.tr_type ? ' ' + b.tr_type : ''}`
-      return b.tr_final && b.tr_final !== b.tr_type ? [live, `→${b.tr_final}`] : [live]
-    },
+    getSigs: (b) => (b.tr_phase ? [`${b.tr_phase}${b.tr_type ? ' ' + b.tr_type : ''}`] : []),
     sigTitle: (s, b) => {
       const TY = { A: 'აკუმულაცია', RA: 'რეაკუმულაცია', D: 'განაწილება', RD: 'რედისტრიბუცია', 'A/RD': 'აკუმულაცია ან რედისტრიბუცია',
         'RA/D': 'რეაკუმულაცია ან განაწილება', BASE: 'ბაზა', 'BASE↑': 'ბაზა → ზემოთ', 'BASE↓': 'ბაზა → ქვემოთ' }
       const PH = { A: 'A — გაჩერება (კლიმაქსი → AR)', B: 'B — მიზეზის აგება', C: 'C — ტესტი (Spring / UT = ხაფანგი, LPS / LPSY = ხაფანგის გარეშე)',
         D: 'D — ძალა / სისუსტე (მოპირდაპირე მესამედი ან გასვლა)', E: 'E — ტრენდი ძველი დიაპაზონის გარეთ' }
       const desc = (ty) => { const n = ty.replace(/(#1|#2|✗|\?)/g, ''); return `${ty} — ${TY[n] || n}${ty.includes('#1') ? ' · სქემა #1, ხაფანგით (Spring / UTAD)' : ty.includes('#2') ? ' · სქემა #2, ხაფანგის გარეშე' : ''}${ty.includes('✗') ? ' · ✗ ტესტი საპირისპირო მხარეს მიუთითებდა' : ''}` }
-      if (s.startsWith('→')) return `🏛 →${desc(s.slice(1))}\nუკანა რიცხვით: ეს დიაპაზონი გასვლის ბარზე ასე დადასტურდა. იმ დღეს ეს ჯერ ცნობილი არ იყო — ` +
-        'ისტორიის წასაკითხად, არა სიგნალად (წინ მიმავალი ლეიბლი, კვლევაში აკრძალულია). ცოცხალ / ჯერ გაუსვლელ დიაპაზონზე → არ ჩანს.'
       const live = b?.tr_type ? `\nტიპი ${desc(b.tr_type)}${b.tr_type.endsWith('?') ? ' · ჰიპოთეზაა, დადასტურდება გასვლისას' : ' · დადასტურებული (გასვლის ბარიდან)'}` : '\nტიპი ჯერ არ არის (AR-ს ელოდება)'
       return `🏛 ფაზა ${PH[b?.tr_phase] || b?.tr_phase}${live}\nრაც ამ ბარზე იყო ცნობილი (კაუზალური). წესები: ზრდის შემდეგ RA / D, ვარდნის შემდეგ A / RD; ` +
-        'C-ის ტესტი ირჩევს #1 (Spring / UT) ან #2 (LPS / LPSY). აღწერაა, გაუზომავი. CSV: TR_PHASE · TR_TYPE · TR_FINAL.'
+        'C-ის ტესტი ირჩევს #1 (Spring / UT) ან #2 (LPS / LPSY). აღწერაა, გაუზომავი. CSV: TR_PHASE · TR_TYPE.'
     },
     chipCls: (s) => {
-      const hind = s.startsWith('→'); const t = s.replace(/^→/, '').replace(/^[A-E] /, '')
+      const t = s.replace(/^[A-E] /, '')
       const acc = /^(A|RA|BASE↑)(#|✗|\?|$)/.test(t) && !t.startsWith('A/RD'), dist = /^(D|RD|BASE↓)(#|✗|\?|$)/.test(t) || false
-      if (hind) return acc ? 'text-sky-400/80 italic' : dist ? 'text-orange-400/80 italic' : 'text-slate-500 italic'
       if (!t || t.endsWith('?') || t === s) return 'bg-slate-800 text-slate-400'
       return acc ? 'bg-sky-900 text-sky-100 font-bold' : dist ? 'bg-orange-900 text-orange-100 font-bold' : 'bg-slate-700 text-slate-200'
     },
@@ -3274,7 +3267,7 @@ export default function SuperchartPanel({
       // 〰 RSI coil (2026-11-12): 1D coil-retest signal, min 1H RSI over the retest days, 🌊 washout (< 25)
       'RCOIL','RCOIL_H1MIN','RCOIL_WASH','RCOIL_H4MIN','RCOIL_WASH4',
       // 🏛 TR (2026-11-08): Wyckoff range — context, kind, low / high, touch ceiling / floor, third, age, the bar's events
-      'TR_DIR','TR_KIND','TR_LO','TR_HI','TR_CEIL','TR_FLOOR','TR_POS','TR_AGE','TR_EV','TR_PHASE','TR_TYPE','TR_FINAL',
+      'TR_DIR','TR_KIND','TR_LO','TR_HI','TR_CEIL','TR_FLOOR','TR_POS','TR_AGE','TR_EV','TR_PHASE','TR_TYPE',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
       'E1','E1_AR','E1_SESS',
       // ⚖️ EVIDENCE (BOTTOM_EVIDENCE_V1, 2026-10-13): count of agreeing axes in t-2..t and their letters (E C A M T V S Q)
@@ -3600,7 +3593,7 @@ export default function SuperchartPanel({
       b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '',
       b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
       b.rc ? 1 : '', b.rc_h1 ?? '', b.rc ? (b.rc_wash ? 1 : 0) : '', b.rc_h4 ?? '', b.rc ? (b.rc_wash4 ? 1 : 0) : '',
-      b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '), b.tr_phase ?? '', b.tr_type ?? '', b.tr_final ?? '',
+      b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '), b.tr_phase ?? '', b.tr_type ?? '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',
       b.evw_n ?? '', b.evw_ax ?? '',
