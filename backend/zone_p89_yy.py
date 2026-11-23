@@ -102,8 +102,8 @@ def latest_map(tickers, bars: int = 900, lookback: int = 1) -> dict:
     con = duckdb.connect(_DB, read_only=True)
     try:
         stamp = str(con.execute("SELECT max(date) FROM bars WHERE universe <> 'index'").fetchone()[0])[:10]
-        if _CACHE["stamp"] != stamp:
-            _CACHE["stamp"], _CACHE["map"] = stamp, {}
+        if _CACHE["stamp"] != (stamp, bars, lookback):              # the cached fires depend on the window and the lookback too
+            _CACHE["stamp"], _CACHE["map"] = (stamp, bars, lookback), {}
         todo = [t for t in tks if t not in _CACHE["map"]]
         lo = str((pd.Timestamp(stamp) - pd.Timedelta(days=int(bars * 1.5) + 30)).date())
         for i in range(0, len(todo), 800):
