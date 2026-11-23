@@ -1,0 +1,335 @@
+[   37s] features 649
+[   37s] all events 50099 base P(last_up) 26.3 P(last_dn) 13.6 M last_up (hindsight) 3.33 M others -0.93
+
+===== all: TOP 45 by lift_up
+                    feature        fam     n  share  lift_up           ci yrs  lift_dn  M_lift  M_med  stamp_suspect  interesting
+       s_next_pivot_is_hh_5     studio 30622   61.1    17.48 [16.7, 18.4] 9/9    -5.50   1.477  -0.66           True         True
+       s_next_pivot_is_hh_3     studio 30481   60.8    15.82 [15.0, 16.6] 9/9    -4.67   1.228  -0.80           True         True
+      w3_next_pivot_is_hh_5  studio-w3 32205   64.3    14.04 [13.3, 14.8] 9/9    -4.62   1.183  -0.81           True         True
+           s_is_pivot_low_5     studio  4010    8.0    11.83 [10.3, 13.5] 9/9   -12.32   1.105   0.00           True         True
+             TR BC same bar         TR   290    0.6    11.64  [5.9, 16.6] 9/9    -0.32   0.669  -0.49          False         True
+                   s_wt_sos     studio   220    0.4    11.54  [5.2, 17.5] 7/9     0.99  -0.260  -1.28          False        False
+            c_swing_type=HL studio-cat  3031    6.1    10.95  [9.0, 13.2] 9/9    -8.03   0.578  -0.29           True         True
+                  s_sig_buy     studio   486    1.0    10.76  [7.0, 15.0] 9/9    -0.33   0.030  -2.18          False        False
+                 s_buy_here     studio   486    1.0    10.76  [6.8, 15.3] 9/9    -0.33   0.030  -2.18          False        False
+      w3_next_pivot_is_hh_3  studio-w3 33274   66.4    10.74  [9.9, 11.5] 9/9    -3.52   0.896  -0.96           True         True
+          w3_is_pivot_low_5  studio-w3 19756   39.4     9.98  [9.0, 10.9] 9/9   -11.33   1.108  -0.57           True         True
+                  w3_wt_sos  studio-w3   257    0.5     9.48  [3.8, 14.5] 5/9     0.18  -0.756  -2.02          False        False
+       to box top above top        bar  4555    9.1     9.43  [8.0, 11.1] 9/9    -0.45   0.201  -1.25          False         True
+                   s_w2_jac     studio   296    0.6     9.38  [3.5, 14.8] 9/9     1.83  -0.873  -1.14          False        False
+                   s_w2_sos     studio   209    0.4     9.37  [3.3, 14.6] 7/8     0.68   0.726  -0.14          False         True
+                  w3_w2_jac  studio-w3   365    0.7     9.14  [4.4, 13.8] 9/9     1.13  -0.383  -1.19          False        False
+           s_is_pivot_low_3     studio  5928   11.8     9.12  [7.6, 10.7] 9/9    -9.05   0.747  -0.22           True         True
+                   s_sig_bc     studio  1012    2.0     8.90  [5.7, 11.7] 9/9     2.50   0.016  -1.50          False        False
+            TR BC in d-3..d         TR   386    0.8     8.57  [4.2, 13.3] 9/9    -0.31   0.372  -0.57          False         True
+            TR SOS same bar         TR   418    0.8     8.31  [4.1, 12.2] 9/9    -1.38   0.263  -1.36          False         True
+          w3_is_pivot_low_3  studio-w3 27856   55.6     7.90   [6.9, 8.9] 9/9    -8.05   0.738  -0.88           True         True
+                   s_bb_brk     studio  1150    2.3     7.64  [4.9, 10.5] 8/9    -0.60   0.049  -1.96          False        False
+                tz_prev=T12     TZprev   399    0.8     7.56  [2.0, 12.7] 9/9     0.66   0.922  -0.00          False         True
+  c_combo_sig=BB↑ SVS CONSO studio-cat   883    1.8     7.46  [4.3, 11.2] 7/9    -0.49   0.439  -1.63          False         True
+c_combo_sig=HILO↑ SVS CONSO studio-cat   790    1.6     6.86  [3.6, 10.2] 9/9     0.90  -0.419  -1.82          False        False
+           TR SOS in d-3..d         TR   666    1.3     6.41   [2.4, 9.8] 9/9    -1.43   0.110  -1.33          False        False
+                w3_buy_here  studio-w3   884    1.8     6.39   [3.1, 9.4] 8/9    -0.11  -0.460  -2.08          False        False
+                 w3_sig_buy  studio-w3   884    1.8     6.39   [3.4, 9.4] 8/9    -0.11  -0.460  -2.08          False        False
+                  w3_sig_bc  studio-w3  1343    2.7     6.32   [3.7, 8.9] 9/9     2.75  -0.129  -1.46          False        False
+                  w3_bb_brk  studio-w3  1538    3.1     6.27   [4.0, 8.6] 9/9    -0.75  -0.133  -2.10          False        False
+   c_ult_sig=EB↑ 4BF 260308 studio-cat   974    1.9     6.21   [2.9, 9.5] 9/9     1.70  -0.292  -2.38          False        False
+            c_swing_type=LL studio-cat  2867    5.7     6.00   [4.4, 7.8] 9/9    -8.97   0.776  -0.22           True         True
+                  s_sig_b11     studio   766    1.5     5.75   [3.0, 9.1] 9/9    -1.34   0.017  -0.63          False        False
+                  w3_w2_sos  studio-w3   390    0.8     5.71   [1.5, 9.5] 7/9     1.28   0.647  -0.59          False         True
+           c_ult_sig=260308 studio-cat   288    0.6     5.65  [0.8, 10.3] 6/9    -0.06   0.518  -1.11          False         True
+        s_sweet_spot_active     studio  6408   12.8     5.52   [4.1, 6.8] 9/9     0.07   0.177  -1.13          False        False
+                   RSI >=65        bar   445    0.9     5.51   [0.7, 9.8] 9/9    -1.48   0.717  -1.42          False         True
+                c_b_sig=B11 studio-cat   641    1.3     5.42   [2.0, 8.7] 8/9    -1.39  -0.095  -0.73          False        False
+                  s_svs_raw     studio  6384   12.7     5.20   [4.0, 6.4] 9/9     0.97   0.208  -1.34          False         True
+                      s_svs     studio  6384   12.7     5.20   [3.9, 6.5] 9/9     0.97   0.208  -1.34          False         True
+                  s_sig_svs     studio  6384   12.7     5.20   [4.0, 6.6] 9/9     0.97   0.208  -1.34          False         True
+               vol 1.5-2.5x        bar  6393   12.8     5.18   [3.7, 6.5] 9/9     0.85   0.469  -0.95          False         True
+                      s_g1p     studio   536    1.1     5.17   [1.3, 8.9] 8/9    -1.42   0.608   0.28          False         True
+             s_sig_gog_plus     studio   536    1.1     5.17   [1.5, 8.6] 8/9    -1.42   0.608   0.28          False         True
+                   s_sig_va     studio  2431    4.9     5.12   [3.3, 6.9] 9/9     2.98   0.142  -1.35          False        False
+
+===== all: BOTTOM 25
+                feature        fam     n  share  lift_up             ci yrs  lift_dn  M_lift  M_med  stamp_suspect  interesting
+                 tz=T11         TZ   503    1.0    -4.60   [-7.4, -1.5] 1/9     4.19  -0.644  -0.70          False        False
+              s_sig_t11     studio   503    1.0    -4.60   [-7.6, -1.8] 1/9     4.19  -0.644  -0.70          False        False
+          s_sig_ns_vabs     studio   580    1.2    -4.64   [-7.2, -1.3] 1/9     1.72   0.261  -0.50          False        False
+     s_pb_macro_penalty     studio   297    0.6    -4.67   [-6.5, -2.9] 0/9     3.61  -1.872  -5.20          False        False
+               s_sig_f9     studio   770    1.5    -4.80   [-7.1, -2.0] 1/9     1.85  -0.054  -1.67          False        False
+                s_bo_dn     studio   260    0.5    -4.81   [-7.9, -1.5] 0/9     2.03   0.303  -0.88          False        False
+   to box top 0-0.5 ATR        bar  7412   14.8    -5.09   [-6.4, -3.9] 0/9     0.54  -0.232  -1.48          False        False
+          s_sig_nd_vabs     studio   620    1.2    -5.25   [-7.9, -2.6] 0/9     0.17  -0.004  -1.33          False        False
+        s_pb_stop_cause     studio   294    0.6    -5.41   [-9.2, -0.6] 0/9    -1.45   0.889  -1.36          False        False
+c_combo_sig=HILO↓ CONSO studio-cat   419    0.8    -6.03  [-10.3, -1.6] 0/9     0.42   0.036  -0.68          False        False
+      c_phys_wyc=ACC-TR studio-cat   259    0.5    -6.05  [-10.3, -1.5] 1/9    -1.92   0.581  -1.66           True        False
+     c_wyc_phase=ACC_TR studio-cat   261    0.5    -6.24  [-11.6, -2.1] 1/9    -1.99   0.602  -1.66           True        False
+              s_sig_t10     studio   598    1.2    -7.33  [-10.2, -4.2] 0/9     0.02   0.255  -0.26          False        False
+                 tz=T10         TZ   598    1.2    -7.33  [-10.0, -4.3] 0/9     0.02   0.255  -0.26          False        False
+     c_bar_line5=PB-R2D studio-cat   338    0.7    -8.23  [-12.4, -4.2] 1/9     0.81   1.027   0.00          False        False
+  w3_next_pivot_is_hl_3  studio-w3 25567   51.0    -8.86   [-9.6, -8.2] 0/9     0.82  -0.453  -1.32           True        False
+  w3_next_pivot_is_hl_5  studio-w3 23479   46.9    -9.44  [-10.3, -8.7] 0/9     0.95  -0.697  -1.46           True        False
+     w3_is_pivot_high_3  studio-w3 13718   27.4   -16.13 [-17.1, -15.1] 0/9     7.64  -0.983  -1.70           True        False
+   s_next_pivot_is_hl_3     studio 17312   34.6   -16.49 [-17.3, -15.8] 0/9     4.81  -1.125  -1.69           True        False
+   s_next_pivot_is_hl_5     studio 17152   34.2   -18.27 [-19.0, -17.6] 0/9     5.64  -1.391  -1.92           True        False
+        c_swing_type=LH studio-cat  2497    5.0   -20.60 [-21.8, -19.5] 0/9    16.44  -1.853  -2.68           True        False
+     w3_is_pivot_high_5  studio-w3  8032   16.0   -22.53 [-23.5, -21.6] 0/9    10.54  -1.724  -2.29           True        False
+      s_is_pivot_high_3     studio  5123   10.2   -25.21 [-26.3, -24.0] 0/9    12.60  -1.822  -2.62           True        False
+        c_swing_type=HH studio-cat  2363    4.7   -27.91 [-29.2, -26.6] 0/9     8.21  -1.723  -2.69           True        False
+      s_is_pivot_high_5     studio  3207    6.4   -28.94 [-30.0, -27.8] 0/9    15.06  -2.605  -3.19           True        False
+
+===== all: TR + TZ/L + P34 + bar families (all)
+             feature  fam     n  share  lift_up           ci yrs  lift_dn  M_lift  M_med  stamp_suspect  interesting
+      TR BC same bar   TR   290    0.6    11.64  [5.9, 16.6] 9/9    -0.32   0.669  -0.49          False         True
+to box top above top  bar  4555    9.1     9.43  [8.0, 11.1] 9/9    -0.45   0.201  -1.25          False         True
+     TR BC in d-3..d   TR   386    0.8     8.57  [4.2, 13.3] 9/9    -0.31   0.372  -0.57          False         True
+     TR SOS same bar   TR   418    0.8     8.31  [4.1, 12.2] 9/9    -1.38   0.263  -1.36          False         True
+    TR SOS in d-3..d   TR   666    1.3     6.41   [2.4, 9.8] 9/9    -1.43   0.110  -1.33          False        False
+            RSI >=65  bar   445    0.9     5.51   [0.7, 9.8] 9/9    -1.48   0.717  -1.42          False         True
+        vol 1.5-2.5x  bar  6393   12.8     5.18   [3.7, 6.5] 9/9     0.85   0.469  -0.95          False         True
+          tr_type=A✗   TR   320    0.6     4.34  [-1.0, 9.2] 6/9     0.88  -1.223  -2.59          False        False
+          vol >=2.5x  bar  1454    2.9     3.99   [2.1, 6.4] 8/9     3.27  -0.834  -1.40          False        False
+         tr_type=A#2   TR   502    1.0     3.15  [-0.5, 7.2] 5/9    -0.38   0.147  -1.62          False        False
+        P34 same bar  P34 20817   41.6     2.30   [1.2, 3.2] 8/9     0.57  -0.031  -1.12          False        False
+          vol 1-1.5x  bar 15732   31.4     2.10   [1.2, 3.0] 7/9     0.32   0.110  -1.16          False        False
+         ztype=REACC zone  4170    8.3     1.74   [0.3, 3.1] 7/9     0.21   0.201  -1.52          False        False
+             CLV top  bar 40727   81.3     1.72   [0.7, 2.7] 9/9    -0.24  -0.041  -1.18          False        False
+   TR LPSY in d-3..d   TR  4389    8.8     1.49   [0.3, 2.7] 7/9    -1.23   0.355  -0.64          False        False
+           RSI 55-65  bar 18890   37.7     1.37   [0.3, 2.4] 8/9    -0.14  -0.061  -1.37          False        False
+  TR SPRING same bar   TR  2122    4.2     1.37  [-0.2, 2.9] 8/9     2.31   0.621  -0.23          False        False
+           tr_dir=UP   TR 13908   27.8     1.17   [0.4, 2.0] 7/9     0.67   0.043  -1.33          False        False
+        ret5 +3..+8%  bar 12219   24.4     1.14   [0.1, 2.2] 7/9    -0.23   0.163  -1.46          False        False
+         tr_type=RA?   TR 11158   22.3     1.13   [0.3, 1.9] 8/9     0.48  -0.004  -1.50          False        False
+ TR SPRING in d-3..d   TR  4937    9.9     1.12  [-0.0, 2.3] 8/9     0.81   0.398  -0.49          False        False
+   TR UT(B) same bar   TR   741    1.5     0.98  [-3.2, 4.9] 4/9    -0.24   0.185  -0.72          False        False
+           ztype=ACC zone  5521   11.0     0.88  [-1.3, 2.9] 5/9    -0.31   0.271  -2.25          False        False
+          tr_phase=E   TR  1125    2.2     0.85  [-1.4, 3.3] 6/9     0.49   0.182  -1.53          False        False
+            tr_pos=M   TR 15006   30.0     0.75  [-0.1, 1.6] 7/9     0.10   0.170  -1.09          False        False
+          tr_type=D?   TR  2689    5.4     0.74  [-0.7, 2.1] 6/9     0.91   0.181  -0.58          False        False
+  TR ST(B) in d-3..d   TR  1106    2.2     0.73  [-0.9, 2.9] 6/9    -0.38  -0.219  -1.75          False        False
+          tr_phase=D   TR  9995   20.0     0.48  [-0.5, 1.3] 7/9    -0.09   0.259  -1.01          False        False
+  to box top 1-2 ATR  bar 17223   34.4     0.40  [-0.5, 1.2] 5/9     0.35   0.166  -1.10          False        False
+          tr_phase=C   TR 11347   22.6     0.34  [-0.5, 1.2] 6/9     0.12  -0.322  -1.41          False        False
+         ztype=OTHER zone 34703   69.3     0.22  [-0.8, 1.4] 5/9    -0.07  -0.036  -0.96          False        False
+    TR LPSY same bar   TR   902    1.8     0.22  [-2.2, 3.0] 5/9    -0.67   0.470  -0.85          False        False
+        ret5 -3..+3%  bar 30680   61.2     0.21  [-0.9, 1.3] 6/9     0.29   0.085  -0.79          False        False
+    TR LPS in d-3..d   TR  4462    8.9     0.18  [-1.2, 1.5] 4/9    -0.70  -0.029  -1.40          False        False
+         tr_type=D#2   TR   376    0.8     0.15  [-4.4, 4.9] 4/9    -1.20   1.472  -1.39          False        False
+   TR ST(B) same bar   TR   325    0.6     0.12  [-3.0, 3.0] 6/9     0.57   0.100  -1.47          False        False
+       tr_type=BASE?   TR  7540   15.1     0.00  [-0.9, 1.0] 5/9    -0.23  -0.302  -1.25          False        False
+         tr_dir=FLAT   TR  7540   15.1     0.00  [-1.0, 0.9] 5/9    -0.23  -0.302  -1.25          False        False
+          tr_phase=B   TR 15453   30.8    -0.01  [-0.8, 0.8] 4/9    -0.13   0.162  -0.94          False        False
+to box top 0.5-1 ATR  bar  8898   17.8    -0.04  [-1.1, 1.1] 3/9     0.08  -0.182  -1.18          False        False
+            tr_pos=U   TR 15019   30.0    -0.05  [-1.1, 0.9] 5/9    -0.34  -0.028  -1.00          False        False
+          tr_phase=A   TR  1404    2.8    -0.10  [-2.1, 2.1] 5/9     1.41  -0.461  -0.90          False        False
+  TR UT(B) in d-3..d   TR  1159    2.3    -0.13  [-3.4, 2.9] 3/9    -0.66   0.490  -0.39          False        False
+     TR SC in d-3..d   TR   251    0.5    -0.17  [-4.0, 3.2] 5/9     4.18  -0.034  -0.14          False        False
+         tr_type=RD?   TR  6012   12.0    -0.19  [-1.6, 1.2] 5/9    -0.94  -0.303  -1.32          False        False
+     TR AR in d-3..d   TR   548    1.1    -0.32  [-4.4, 3.3] 5/9     0.57   0.300  -0.92          False        False
+            tr_pos=-   TR 13622   27.2    -0.35  [-1.1, 0.4] 3/9     0.03  -0.087  -1.36          False        False
+            tr_dir=-   TR 13622   27.2    -0.35  [-1.2, 0.6] 3/9     0.03  -0.087  -1.36          False        False
+     TR UT in d-3..d   TR  2813    5.6    -0.36  [-2.1, 1.5] 3/9     0.90  -0.139  -0.98          False        False
+      TR UT same bar   TR   783    1.6    -0.53  [-4.0, 2.6] 6/9     1.71   0.238  -1.69          False        False
+    TR SOW in d-3..d   TR   521    1.0    -0.59  [-3.3, 2.1] 4/9     1.51   0.125  -0.82          False        False
+            tr_pos=L   TR  6452   12.9    -0.69  [-1.8, 0.2] 3/9     0.40  -0.113  -1.36          False        False
+         tr_dir=DOWN   TR 15029   30.0    -0.79  [-1.7, 0.1] 3/9    -0.52   0.225  -0.83          False        False
+           tr_type=-   TR 12179   24.3    -0.83  [-1.7, 0.1] 2/9     0.06  -0.128  -1.33          False        False
+          tr_phase=-   TR 10775   21.5    -0.89  [-1.8, 0.1] 3/9    -0.16  -0.065  -1.38          False        False
+          tr_type=A?   TR  8957   17.9    -1.01  [-2.1, 0.1] 4/9    -0.09   0.548  -0.53          False        False
+             RSI <45  bar  3261    6.5    -1.02  [-2.2, 0.1] 2/9    -1.01   0.117  -0.75          False        False
+     TR LPS same bar   TR  1318    2.6    -1.15  [-3.2, 1.0] 3/9    -1.79   0.048  -1.49          False        False
+  to box top >=2 ATR  bar 12011   24.0    -1.22 [-2.2, -0.3] 1/9    -0.67   0.010  -1.07          False        False
+           RSI 45-55  bar 27503   54.9    -1.25 [-2.1, -0.4] 1/9     0.44   0.003  -1.07          False        False
+             CLV mid  bar  8695   17.4    -1.55 [-2.6, -0.5] 0/9     0.40   0.034  -1.20          False        False
+P34 1-10 bars before  P34 19490   38.9    -1.57 [-2.5, -0.7] 1/9    -0.52   0.024  -1.33          False        False
+           ret5 <-3%  bar  3645    7.3    -1.75 [-3.0, -0.4] 1/9    -0.17  -0.092  -1.75          False        False
+          ret5 >=+8%  bar  3555    7.1    -2.15  [-4.5, 0.3] 2/9    -0.24  -0.663  -2.95          False        False
+             CLV low  bar   677    1.4    -2.90  [-5.6, 0.1] 2/9    -1.52   0.107  -0.58          False        False
+             vol <1x  bar 26520   52.9    -4.58 [-5.4, -3.8] 0/9    -1.03  -0.210  -1.23          False        False
+to box top 0-0.5 ATR  bar  7412   14.8    -5.09 [-6.4, -3.9] 0/9     0.54  -0.232  -1.48          False        False
+
+all: features 649, CI>0 & lift>=3: 75, interesting 34, expected false CI>0 by chance ~16
+                  feature        fam     n  share  lift_up           ci yrs  lift_dn  M_lift  M_med  stamp_suspect  interesting
+     s_next_pivot_is_hh_5     studio 30622   61.1    17.48 [16.7, 18.4] 9/9    -5.50   1.477  -0.66           True         True
+     s_next_pivot_is_hh_3     studio 30481   60.8    15.82 [15.0, 16.6] 9/9    -4.67   1.228  -0.80           True         True
+    w3_next_pivot_is_hh_5  studio-w3 32205   64.3    14.04 [13.3, 14.8] 9/9    -4.62   1.183  -0.81           True         True
+         s_is_pivot_low_5     studio  4010    8.0    11.83 [10.3, 13.5] 9/9   -12.32   1.105   0.00           True         True
+           TR BC same bar         TR   290    0.6    11.64  [5.9, 16.6] 9/9    -0.32   0.669  -0.49          False         True
+          c_swing_type=HL studio-cat  3031    6.1    10.95  [9.0, 13.2] 9/9    -8.03   0.578  -0.29           True         True
+    w3_next_pivot_is_hh_3  studio-w3 33274   66.4    10.74  [9.9, 11.5] 9/9    -3.52   0.896  -0.96           True         True
+        w3_is_pivot_low_5  studio-w3 19756   39.4     9.98  [9.0, 10.9] 9/9   -11.33   1.108  -0.57           True         True
+     to box top above top        bar  4555    9.1     9.43  [8.0, 11.1] 9/9    -0.45   0.201  -1.25          False         True
+                 s_w2_sos     studio   209    0.4     9.37  [3.3, 14.6] 7/8     0.68   0.726  -0.14          False         True
+         s_is_pivot_low_3     studio  5928   11.8     9.12  [7.6, 10.7] 9/9    -9.05   0.747  -0.22           True         True
+          TR BC in d-3..d         TR   386    0.8     8.57  [4.2, 13.3] 9/9    -0.31   0.372  -0.57          False         True
+          TR SOS same bar         TR   418    0.8     8.31  [4.1, 12.2] 9/9    -1.38   0.263  -1.36          False         True
+        w3_is_pivot_low_3  studio-w3 27856   55.6     7.90   [6.9, 8.9] 9/9    -8.05   0.738  -0.88           True         True
+              tz_prev=T12     TZprev   399    0.8     7.56  [2.0, 12.7] 9/9     0.66   0.922  -0.00          False         True
+c_combo_sig=BB↑ SVS CONSO studio-cat   883    1.8     7.46  [4.3, 11.2] 7/9    -0.49   0.439  -1.63          False         True
+          c_swing_type=LL studio-cat  2867    5.7     6.00   [4.4, 7.8] 9/9    -8.97   0.776  -0.22           True         True
+                w3_w2_sos  studio-w3   390    0.8     5.71   [1.5, 9.5] 7/9     1.28   0.647  -0.59          False         True
+         c_ult_sig=260308 studio-cat   288    0.6     5.65  [0.8, 10.3] 6/9    -0.06   0.518  -1.11          False         True
+                 RSI >=65        bar   445    0.9     5.51   [0.7, 9.8] 9/9    -1.48   0.717  -1.42          False         True
+                s_svs_raw     studio  6384   12.7     5.20   [4.0, 6.4] 9/9     0.97   0.208  -1.34          False         True
+                    s_svs     studio  6384   12.7     5.20   [3.9, 6.5] 9/9     0.97   0.208  -1.34          False         True
+                s_sig_svs     studio  6384   12.7     5.20   [4.0, 6.6] 9/9     0.97   0.208  -1.34          False         True
+             vol 1.5-2.5x        bar  6393   12.8     5.18   [3.7, 6.5] 9/9     0.85   0.469  -0.95          False         True
+                    s_g1p     studio   536    1.1     5.17   [1.3, 8.9] 8/9    -1.42   0.608   0.28          False         True
+           s_sig_gog_plus     studio   536    1.1     5.17   [1.5, 8.6] 8/9    -1.42   0.608   0.28          False         True
+               s_sig_ccib     studio   310    0.6     4.59  [0.2, 10.0] 6/9    -1.23   1.115  -0.13          False         True
+    c_combo_sig=SVS CONSO studio-cat  3352    6.7     4.05   [2.5, 5.7] 8/9     1.13   0.339  -0.88          False         True
+       w3_sig_dd_dn_green  studio-w3   780    1.6     4.00   [0.9, 6.6] 8/9    -1.54   0.395  -0.86          False         True
+      w3_d_blast_bear_grn  studio-w3   775    1.5     3.91   [0.9, 7.1] 7/9    -1.36   0.336  -0.95          False         True
+              s_sig_fri34     studio   590    1.2     3.50   [0.3, 6.8] 6/9    -0.37   0.677  -0.03          False         True
+                s_sig_abs     studio  5086   10.2     3.15   [2.0, 4.4] 8/9     0.89   0.255  -1.39          False         True
+             s_sig_be_any     studio 17028   34.0     3.09   [2.2, 4.0] 9/9     0.43   0.315  -0.98          False         True
+                  s_bo_up     studio 12733   25.4     3.03   [2.0, 3.9] 9/9    -0.24   0.271  -0.95          False         True
+[   51s] liquid500 events 10334 base P(last_up) 27.3 P(last_dn) 13.6 M last_up (hindsight) 2.48 M others -0.91
+
+===== liquid500: TOP 45 by lift_up
+              feature        fam    n  share  lift_up           ci yrs  lift_dn  M_lift  M_med  stamp_suspect  interesting
+ s_next_pivot_is_hh_5     studio 6438   62.3    16.21 [15.0, 17.9] 9/9    -4.05   1.107   0.00           True         True
+ s_next_pivot_is_hh_3     studio 6485   62.8    13.82 [12.5, 15.2] 9/9    -3.90   0.592   0.00           True         True
+w3_next_pivot_is_hh_5  studio-w3 6738   65.2    13.04 [11.4, 14.3] 9/9    -3.55   0.892   0.00           True         True
+     s_is_pivot_low_5     studio  851    8.2    12.13  [9.0, 15.4] 9/9   -10.80   0.482   0.00           True         True
+      c_swing_type=HL studio-cat  657    6.4    11.35  [7.5, 14.5] 9/9    -5.15   0.107   0.00           True        False
+     s_is_pivot_low_3     studio 1229   11.9     9.91  [7.2, 12.4] 9/9    -7.86   0.226   0.00           True         True
+             s_bb_brk     studio  203    2.0     9.60  [3.4, 15.5] 8/9    -0.50   0.836   0.00          False         True
+w3_next_pivot_is_hh_3  studio-w3 7031   68.0     9.57  [8.2, 11.2] 9/9    -3.20   0.423   0.00           True         True
+    w3_is_pivot_low_5  studio-w3 4107   39.7     9.18  [7.4, 10.8] 9/9    -9.68   0.307   0.00           True         True
+            w3_bb_brk  studio-w3  271    2.6     8.81  [2.8, 14.1] 7/9    -0.01   0.300  -0.00          False         True
+ to box top above top        bar  975    9.4     8.63  [5.7, 11.7] 9/9    -0.62  -0.324  -0.84          False        False
+    w3_is_pivot_low_3  studio-w3 5748   55.6     7.58   [6.0, 9.3] 9/9    -7.14   0.256   0.00           True         True
+           c_g_sig=G1 studio-cat  201    1.9     7.53  [2.2, 13.9] 7/9    -2.38  -0.058   0.00          False        False
+      c_swing_type=LL studio-cat  566    5.5     7.03  [4.0, 10.7] 8/9    -9.84   0.225   0.00           True         True
+             s_sig_va     studio  333    3.2     6.79  [2.6, 11.2] 8/9     3.23  -0.222   0.00          False        False
+            s_sig_clm     studio  544    5.3     5.83   [2.4, 9.2] 9/9    -0.29   0.713   0.00          False         True
+  s_sweet_spot_active     studio 1195   11.6     5.64   [3.2, 8.3] 9/9    -0.16  -0.163   0.00          False        False
+            s_svs_raw     studio 1124   10.9     5.39   [2.8, 8.0] 9/9     0.35  -0.338  -0.04          False        False
+                s_svs     studio 1124   10.9     5.39   [2.6, 8.0] 9/9     0.35  -0.338  -0.04          False        False
+            s_sig_svs     studio 1124   10.9     5.39   [2.7, 7.9] 9/9     0.35  -0.338  -0.04          False        False
+             s_sig_g1     studio  309    3.0     5.03   [0.7, 9.7] 6/9    -2.51  -0.397   0.00          False        False
+           w3_sig_t12  studio-w3  358    3.5     4.82   [1.2, 8.8] 6/9     1.36  -0.726  -0.08          False        False
+         vol 1.5-2.5x        bar 1111   10.8     4.73   [2.0, 7.5] 9/9     1.54  -0.482  -0.25          False        False
+           tz_prev=T5     TZprev  383    3.7     4.69   [1.0, 9.0] 7/9    -1.41   0.341   0.00          False         True
+ w3_sweet_spot_active  studio-w3 1624   15.7     4.58   [2.3, 6.7] 8/9    -0.08  -0.175   0.00          False        False
+         s_sig_260308     studio  483    4.7     4.47   [0.7, 8.1] 8/9     2.34  -0.664  -0.80          False        False
+            s_sig_f10     studio  399    3.9     4.46  [-0.1, 8.5] 7/9     0.10  -0.754   0.00          False        False
+              s_bo_up     studio 2491   24.1     4.31   [2.3, 6.2] 8/9    -0.35   0.219   0.00          False         True
+             s_sig_p3     studio 2663   25.8     4.24   [2.4, 6.1] 9/9     0.06  -0.102   0.00          False        False
+        w3_sig_260308  studio-w3  739    7.2     3.99   [1.3, 7.2] 8/9     1.13  -0.091   0.00          False        False
+           tr_phase=E         TR  228    2.2     3.94  [-1.0, 8.5] 4/9    -2.91  -0.958  -0.43          False        False
+             s_sig_l3     studio 5225   50.6     3.71   [2.2, 5.0] 9/9    -1.70  -0.215   0.00          False        False
+     s_phys_e_release     studio  576    5.6     3.66  [-0.1, 7.4] 7/9     2.27  -0.265  -0.68          False        False
+           w3_sig_b11  studio-w3  347    3.4     3.66  [-0.9, 8.1] 7/9    -1.22   0.967   0.00          False        False
+               s_load     studio  996    9.6     3.62   [0.7, 6.3] 9/9    -1.50  -0.652  -0.10          False        False
+          tz_prev=T10     TZprev  203    2.0     3.60  [-1.2, 9.5] 7/9    -0.98  -0.447  -0.10          False        False
+            w3_sig_l4  studio-w3 8188   79.2     3.46   [1.5, 5.3] 7/9     0.40  -0.136   0.00          False        False
+           w3_sig_svs  studio-w3 1998   19.3     3.44   [1.6, 5.1] 7/9     1.02  -0.265  -0.26          False        False
+               w3_svs  studio-w3 1998   19.3     3.44   [1.5, 5.4] 7/9     1.02  -0.265  -0.26          False        False
+          w3_sig_ccib  studio-w3  251    2.4     3.44  [-1.7, 8.6] 6/9     3.44  -0.168   0.00          False        False
+           w3_svs_raw  studio-w3 1998   19.3     3.44   [1.2, 5.4] 7/9     1.02  -0.265  -0.26          False        False
+         s_sig_strong     studio  596    5.8     3.41   [0.4, 6.7] 8/9    -0.73  -0.040   0.00          False        False
+c_combo_sig=SVS CONSO studio-cat  598    5.8     3.33   [0.4, 6.7] 6/9    -0.24  -0.832  -0.30          False        False
+              s_bx_up     studio 1971   19.1     3.29   [1.5, 5.0] 9/9    -1.27  -0.191  -0.02          False        False
+              lsig=L3          L 4109   39.8     3.28   [1.8, 5.0] 9/9    -0.94  -0.094   0.00          False        False
+
+===== liquid500: BOTTOM 25
+              feature        fam    n  share  lift_up             ci yrs  lift_dn  M_lift  M_med  stamp_suspect  interesting
+            w3_sig_l2  studio-w3 9329   90.3    -2.87   [-5.4, -0.2] 1/9    -0.28   0.432   0.00          False        False
+             lsig=L12          L 4112   39.8    -2.99   [-4.6, -1.5] 1/9     1.50   0.202   0.00          False        False
+             s_sig_l1     studio 4112   39.8    -2.99   [-4.5, -1.2] 1/9     1.50   0.202   0.00          False        False
+             s_sig_l2     studio 4381   42.4    -3.17   [-4.6, -1.8] 1/9     1.27   0.247   0.00          False        False
+           tz_prev=Z5     TZprev  345    3.3    -3.29    [-7.5, 1.3] 2/9     0.19   0.108   0.00          False        False
+        c_rtb_phase=C studio-cat  231    2.2    -3.35    [-7.9, 1.7] 4/9     2.17  -0.328  -0.39          False        False
+              vol <1x        bar 5370   52.0    -3.38   [-4.9, -2.0] 1/9    -0.68   0.114   0.00          False        False
+             s_sig_t9     studio  545    5.3    -3.49   [-6.4, -0.8] 2/9     2.59  -0.407  -0.11          False        False
+                tz=T9         TZ  545    5.3    -3.49   [-6.3, -0.8] 2/9     2.59  -0.407  -0.11          False        False
+    w3_prebreak_ready  studio-w3  386    3.7    -3.54   [-6.8, -0.6] 3/9     0.80   0.424   0.00          False        False
+            w3_sig_f9  studio-w3  595    5.8    -3.61   [-6.2, -0.9] 1/9     2.31  -0.450   0.00          False        False
+          s_d_cd_bear     studio  268    2.6    -4.42   [-8.2, -0.7] 4/9     1.55  -1.044  -0.76          False        False
+             s_sig_rh     studio  293    2.8    -4.42   [-10.2, 0.6] 2/9     0.55   0.149   0.00           True        False
+ to box top 0-0.5 ATR        bar 1614   15.6    -4.86   [-7.3, -2.6] 0/9     0.67   0.146   0.00          False        False
+      TR LPS same bar         TR  258    2.5    -5.09   [-9.6, -0.4] 2/9     0.23  -0.542  -0.51          False        False
+w3_next_pivot_is_hl_3  studio-w3 5285   51.1    -6.88   [-8.4, -5.4] 0/9     0.82  -0.307   0.00           True        False
+w3_next_pivot_is_hl_5  studio-w3 4975   48.1    -7.91   [-9.4, -6.4] 0/9     0.23  -0.801   0.00           True        False
+ s_next_pivot_is_hl_3     studio 3529   34.1   -14.19 [-15.5, -12.9] 0/9     4.02  -0.661   0.00           True        False
+   w3_is_pivot_high_3  studio-w3 2843   27.5   -14.65 [-16.0, -13.1] 0/9     7.04  -0.641   0.00           True        False
+ s_next_pivot_is_hl_5     studio 3573   34.6   -16.65 [-18.1, -15.2] 0/9     4.15  -1.188  -0.21           True        False
+      c_swing_type=LH studio-cat  499    4.8   -18.05 [-20.1, -16.0] 0/9    12.25  -1.462  -0.47           True        False
+   w3_is_pivot_high_5  studio-w3 1649   16.0   -20.48 [-22.1, -18.7] 0/9    10.53  -1.506  -0.78           True        False
+    s_is_pivot_high_3     studio 1007    9.7   -23.02 [-24.8, -21.3] 0/9     9.30  -1.086  -0.68           True        False
+    s_is_pivot_high_5     studio  622    6.0   -26.63 [-28.9, -24.3] 0/9    12.13  -2.025  -1.32           True        False
+      c_swing_type=HH studio-cat  468    4.5   -26.75 [-29.5, -23.9] 0/9     6.08  -0.757  -0.79           True        False
+
+===== liquid500: TR + TZ/L + P34 + bar families (all)
+             feature  fam    n  share  lift_up           ci yrs  lift_dn  M_lift  M_med  stamp_suspect  interesting
+to box top above top  bar  975    9.4     8.63  [5.7, 11.7] 9/9    -0.62  -0.324  -0.84          False        False
+        vol 1.5-2.5x  bar 1111   10.8     4.73   [2.0, 7.5] 9/9     1.54  -0.482  -0.25          False        False
+          tr_phase=E   TR  228    2.2     3.94  [-1.0, 8.5] 4/9    -2.91  -0.958  -0.43          False        False
+  TR SPRING same bar   TR  372    3.6     2.78   [0.0, 5.8] 6/9     0.74   0.299   0.00          False        False
+        P34 same bar  P34 4115   39.8     2.50   [1.1, 4.3] 7/9    -0.32  -0.130   0.00          False        False
+          vol 1-1.5x  bar 3695   35.8     1.36  [-0.2, 2.8] 6/9    -0.04   0.057   0.00          False        False
+             CLV top  bar 8461   81.9     1.33  [-0.7, 3.4] 7/9    -0.05  -0.091   0.00          False        False
+          tr_type=D?   TR  536    5.2     1.31  [-1.6, 4.2] 5/9    -1.65   0.873   0.00          False        False
+          tr_phase=C   TR 2216   21.4     1.24  [-0.3, 3.2] 5/9    -1.18  -0.481   0.00          False        False
+ TR SPRING in d-3..d   TR  888    8.6     1.09  [-1.3, 3.5] 6/9    -0.44  -0.094   0.00          False        False
+           tr_dir=UP   TR 2651   25.7     0.98  [-0.6, 2.6] 7/9    -0.37   0.203   0.00          False        False
+         tr_type=RA?   TR 2098   20.3     0.73  [-0.9, 2.3] 5/9     0.08  -0.029   0.00          False        False
+         ztype=OTHER zone 7515   72.7     0.69  [-1.3, 2.6] 5/9     0.40  -0.400   0.00          False        False
+        ret5 -3..+3%  bar 6545   63.3     0.69  [-1.3, 2.6] 5/9    -0.13   0.519   0.00          False        False
+         tr_type=RD?   TR 1252   12.1     0.61  [-1.6, 3.4] 6/9    -1.09  -0.256  -0.48          False        False
+            tr_pos=L   TR 1166   11.3     0.59  [-1.3, 2.6] 5/9    -0.43   0.305   0.00          False        False
+       tr_type=BASE?   TR 1502   14.5     0.55  [-1.5, 2.5] 5/9    -0.15  -0.128   0.00          False        False
+         tr_dir=FLAT   TR 1502   14.5     0.55  [-1.7, 2.6] 5/9    -0.15  -0.128   0.00          False        False
+           RSI 55-65  bar 3953   38.3     0.54  [-1.3, 2.3] 5/9     0.24  -0.388  -0.21          False        False
+           ztype=ACC zone 1179   11.4     0.48  [-3.0, 3.8] 6/9    -1.15   0.141  -0.78          False        False
+        ret5 +3..+8%  bar 2460   23.8     0.48  [-1.4, 2.4] 5/9    -0.19  -0.409  -0.69          False        False
+  TR ST(B) in d-3..d   TR  233    2.3     0.45  [-4.4, 5.0] 3/8     0.24  -0.595   0.00          False        False
+         ztype=REACC zone  701    6.8     0.45  [-2.3, 3.4] 4/8    -0.27   0.667   0.00          False        False
+  to box top 1-2 ATR  bar 3422   33.1     0.27  [-1.3, 1.9] 7/9     0.42  -0.047   0.00          False        False
+            tr_pos=-   TR 2852   27.6     0.25  [-1.5, 2.0] 6/9     0.89  -0.105  -0.04          False        False
+            tr_dir=-   TR 2852   27.6     0.25  [-1.3, 2.0] 6/9     0.89  -0.105  -0.04          False        False
+  TR UT(B) in d-3..d   TR  277    2.7     0.25  [-4.9, 5.4] 5/9     0.17   0.237   0.51          False        False
+to box top 0.5-1 ATR  bar 1865   18.0     0.16  [-1.8, 2.2] 5/9    -0.29  -0.074  -0.21          False        False
+            tr_pos=M   TR 2947   28.5    -0.03  [-1.7, 1.5] 4/9    -0.29   0.288   0.00          False        False
+   TR LPSY in d-3..d   TR  939    9.1    -0.19  [-2.8, 2.2] 4/9    -2.80   0.113   0.00          False        False
+          tr_phase=D   TR 2006   19.4    -0.45  [-2.1, 1.2] 5/9     0.02  -0.050   0.00          False        False
+             CLV mid  bar 1741   16.8    -0.47  [-2.5, 1.5] 5/9     0.56   0.041   0.00          False        False
+            tr_pos=U   TR 3369   32.6    -0.47  [-2.0, 1.4] 4/9    -0.35  -0.309   0.00          False        False
+          tr_phase=-   TR 2228   21.6    -0.51  [-2.2, 1.3] 4/9     1.15   0.011  -0.10          False        False
+          tr_phase=B   TR 3323   32.2    -0.55  [-2.1, 1.2] 4/9     0.10   0.568   0.00          False        False
+           tr_type=-   TR 2561   24.8    -0.56  [-2.3, 1.3] 5/9     1.27  -0.075   0.00          False        False
+          tr_phase=A   TR  333    3.2    -0.58  [-4.4, 3.5] 6/9     1.39  -0.516   0.00          False        False
+    TR LPS in d-3..d   TR  917    8.9    -0.64  [-3.8, 2.1] 3/9    -0.42  -0.488  -0.18          False        False
+           RSI 45-55  bar 5643   54.6    -0.69  [-2.3, 0.6] 2/9     0.27   0.218   0.00          False        False
+             RSI <45  bar  673    6.5    -0.70  [-2.6, 1.3] 4/9    -1.70   0.430   0.00          False        False
+P34 1-10 bars before  P34 4113   39.8    -0.98  [-2.6, 0.7] 3/9    -0.26   0.181   0.00          False        False
+  to box top >=2 ATR  bar 2458   23.8    -0.99  [-2.6, 0.5] 2/9    -0.48   0.164   0.00          False        False
+         tr_dir=DOWN   TR 3329   32.2    -1.40  [-3.0, 0.3] 3/9    -0.41  -0.007   0.00          False        False
+           ret5 <-3%  bar  677    6.6    -1.49  [-3.7, 1.0] 4/9     0.50   0.270   0.00          False        False
+     TR UT in d-3..d   TR  597    5.8    -1.69  [-5.3, 1.9] 2/9     0.36  -0.294   0.00          False        False
+          tr_type=A?   TR 2063   20.0    -2.31 [-4.3, -0.5] 3/9     0.15   0.176   0.00          False        False
+          ret5 >=+8%  bar  652    6.3    -2.66  [-6.7, 1.5] 4/9     0.59  -1.056  -1.43          False        False
+             vol <1x  bar 5370   52.0    -3.38 [-4.9, -2.0] 1/9    -0.68   0.114   0.00          False        False
+to box top 0-0.5 ATR  bar 1614   15.6    -4.86 [-7.3, -2.6] 0/9     0.67   0.146   0.00          False        False
+     TR LPS same bar   TR  258    2.5    -5.09 [-9.6, -0.4] 2/9     0.23  -0.542  -0.51          False        False
+
+liquid500: features 505, CI>0 & lift>=3: 44, interesting 16, expected false CI>0 by chance ~13
+              feature        fam    n  share  lift_up           ci yrs  lift_dn  M_lift  M_med  stamp_suspect  interesting
+ s_next_pivot_is_hh_5     studio 6438   62.3    16.21 [15.0, 17.9] 9/9    -4.05   1.107    0.0           True         True
+ s_next_pivot_is_hh_3     studio 6485   62.8    13.82 [12.5, 15.2] 9/9    -3.90   0.592    0.0           True         True
+w3_next_pivot_is_hh_5  studio-w3 6738   65.2    13.04 [11.4, 14.3] 9/9    -3.55   0.892    0.0           True         True
+     s_is_pivot_low_5     studio  851    8.2    12.13  [9.0, 15.4] 9/9   -10.80   0.482    0.0           True         True
+     s_is_pivot_low_3     studio 1229   11.9     9.91  [7.2, 12.4] 9/9    -7.86   0.226    0.0           True         True
+             s_bb_brk     studio  203    2.0     9.60  [3.4, 15.5] 8/9    -0.50   0.836    0.0          False         True
+w3_next_pivot_is_hh_3  studio-w3 7031   68.0     9.57  [8.2, 11.2] 9/9    -3.20   0.423    0.0           True         True
+    w3_is_pivot_low_5  studio-w3 4107   39.7     9.18  [7.4, 10.8] 9/9    -9.68   0.307    0.0           True         True
+            w3_bb_brk  studio-w3  271    2.6     8.81  [2.8, 14.1] 7/9    -0.01   0.300   -0.0          False         True
+    w3_is_pivot_low_3  studio-w3 5748   55.6     7.58   [6.0, 9.3] 9/9    -7.14   0.256    0.0           True         True
+      c_swing_type=LL studio-cat  566    5.5     7.03  [4.0, 10.7] 8/9    -9.84   0.225    0.0           True         True
+            s_sig_clm     studio  544    5.3     5.83   [2.4, 9.2] 9/9    -0.29   0.713    0.0          False         True
+           tz_prev=T5     TZprev  383    3.7     4.69   [1.0, 9.0] 7/9    -1.41   0.341    0.0          False         True
+              s_bo_up     studio 2491   24.1     4.31   [2.3, 6.2] 8/9    -0.35   0.219    0.0          False         True
+           w3_sig_clm  studio-w3 1646   15.9     3.24   [1.4, 5.2] 8/9     0.92   0.751    0.0          False         True
+            w3_sig_va  studio-w3  820    7.9     3.15   [0.7, 5.7] 7/9     2.93   0.199    0.0          False         True
+[   54s] done
