@@ -1,0 +1,33 @@
+{
+ "name": "H1_INSIDE_D_V1",
+ "sealed": "2026-11-23",
+ "protocol": "v3 (Book21 stitched frame, Book60 trail_v2, market-excess M decides at +0.19); MINE first test per hypothesis, MINE+VERIFY decide, HOLDOUT descriptive",
+ "user_decision": "user 2026-11-23 after the AMD Feb-Apr 2026 base (daily 🏛 TR D phase, 1H: failed breakout 03-25/26 → 1H SC 03-30 above the daily floor → 1H UT(B) x5 on 04-02 → SOS 04-08): 5-line plan → 'ki, daaluqe'",
+ "question": "Inside a LIVE daily 🏛 TR box built after a fall (tr_dir DOWN) in Wyckoff phase C or D, does the 1H structure — a 1H capitulation low above the daily box floor (H1) and/or a 1H box ceiling pushed up by >= 2 UT(B) (H2) — mark better days than the same boxes' C/D days without it? Claimed side +.",
+ "honesty": "Seen before this seal: the AMD 2026 case (the idea's origin, 2022-26 = HOLDOUT therefore descriptive only); P89 x daily TR phase descriptive 2004-26 (phase D +0.13, DOWN box +0.14, eras +0.20/-0.28/+0.78 — the daily phase itself carries ~0); TR_SPRING_V1 0/3; STATE_LEVEL_FAIR_V1 (1H adds +0.001 over a daily level); 1H-confirmed bottom (+1.38 on 6 y, 2021-26). features.py ran before the seal and read no outcome: 934,311 candidate days (C 498k / D 436k), known 886,734 (hist 712,610 of 713,352; 2022-26 174,124 of 220,959 — 1m-store symbols only = survivor-leaning, 60-day 1H warm-up). Shares 2004-12 / 2013-21 / 2022-26: H1 33.3/35.8/35.8 %, H2 19.1/20.9/21.3 %, H3 11.4/12.8/12.5 % (H3 2,213 / 2,233 / 1,082 days). AMD check: H1 true from 2026-03-30 (1H SC low 192.86 > floor 190.72), H3 true 04-02 / 04-06 / 04-07. H1/H2 are STATES that persist for days → arm days cluster; the block bootstrap over days handles it.",
+ "data": {
+  "daily": "Book21(first 2004-01-02, last 2026-11-20); daily backend/tr_range.compute on the Book21 frame per chain (causal)",
+  "intraday": "1H 2004-21 hist_1d/intraday/1h/<series>.parquet (Book21 series + day); 2022-26 massive/bars_from_1m/1h/<sym>.parquet (Book21 sym + day); backend/tr_range.compute per 1H series (causal)",
+  "features": "research_out/h1_inside_d_v1/features.py → data/feat.parquet",
+  "repo_head_at_seal": "5a0a3fc9"
+ },
+ "candidates": "Book21.ok days with a live daily TR box, tr_dir == DOWN, tr_phase in {C, D}; 'known' = the 10 1H days k-9..k equal the Book21 sessions t-9..t (2022-26 also >= 60 1H days of history)",
+ "features": {
+  "sc10": "a 1H SC event in the 10 1H days ending on day t",
+  "sc_low_s": "min 1H low from the LAST such SC bar through the last 1H bar of day t, x (Book21 close(t) / last 1H close of t)",
+  "utb10": "number of 1H UT(B) events in a 1H box with tr_dir DOWN in those 10 days"
+ },
+ "base": "known candidate days (same daily boxes, same phases, same windows) where the hypothesis is false",
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR x12 trail, 60 bars) minus the same-day mean of all eligible Book21 bars. delta = mean M (arm) − mean M (base).",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-20"], "purge": "Book21.in_window (60-bar horizon inside the window)"},
+ "tests": {"H1": "sc10 AND sc_low_s > daily tr_lo (1H higher low above the daily floor), side +",
+           "H2": "utb10 >= 2 (1H ceiling pushed up), side +",
+           "H3": "H1 AND H2 (the AMD fingerprint), side +",
+           "k": 3, "alpha": 0.016667},
+ "first_test": "per hypothesis: STOP (final) if the MINE delta < +0.19",
+ "bar": "SUPPORTED = not STOPped AND pooled MINE+VERIFY delta >= +0.19 AND joint block bound (mean block 20 d, 5000 draws, union day calendar) > 0 at alpha AND MINE and VERIFY deltas > 0 AND >= 12/18 years with delta > 0 AND max positive-year share <= 0.25 AND arm >= 200 days and >= 100 tickers; WEAK = delta >= +0.095 AND iid-day bound > 0; else NULL. HOLDOUT 2022-26 reported, never decides.",
+ "bar_numbers": {"first_test": 0.19, "delta": 0.19, "weak_delta": 0.095, "years": 12, "days": 200, "tickers": 100, "max_year_share": 0.25},
+ "action": "nothing changes in Brain / V4 / board / chart. SUPPORTED → propose a Superchart chip and a forward seal; NULL → TR stays display-only, the AMD 1H story is a case, not a rule.",
+ "descriptive": ["arm and base M / raw / median per window", "price bands", "by phase C vs D", "utb10 ladder 0..4+", "any 1H SC in 10 days vs base", "1H SC low below the daily floor (a 1H spring) vs base"],
+ "seed": 20261124
+}

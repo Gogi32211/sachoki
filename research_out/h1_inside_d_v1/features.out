@@ -1,0 +1,37 @@
+[   36s] frame 32689523 ok 14331216
+[   84s] candidate days (DOWN box, phase C/D, ok) 934311 {'hist': 713352, 'new': 220959} {'C': 498274, 'D': 436037}
+[   84s] 1H jobs 10200
+[   85s] job 0
+[  111s] job 1000
+[  140s] job 2000
+[  169s] job 3000
+[  199s] job 4000
+[  227s] job 5000
+[  257s] job 6000
+[  277s] job 7000
+[  288s] job 8000
+[  299s] job 9000
+[  311s] job 10000
+[  313s] known 886734 of 934311 | by src {'hist': 712610, 'new': 174124}
+[  313s] 2004-12 n 324584 share H1 33.3% H2 19.1% H3 11.4% days H3 2213 tickers H3 2621
+[  313s] 2013-21 n 388026 share H1 35.8% H2 20.9% H3 12.8% days H3 2233 tickers H3 3148
+[  314s] 2022-26 n 174124 share H1 35.8% H2 21.3% H3 12.5% days H3 1082 tickers H3 1828
+                d ph tr_type   tr_lo  known   sc10    sc_low_s  utb10     H1     H2     H3
+46462  2026-03-12  C    A#2?  190.72   True   True  188.162906      0  False  False  False
+46463  2026-03-13  C    A#2?  190.72   True   True  188.161622      0  False  False  False
+46464  2026-03-16  C    A#2?  190.72   True   True  188.200852      0  False  False  False
+46465  2026-03-17  C    A#2?  190.72   True  False         NaN      0  False  False  False
+46466  2026-03-18  C    A#2?  190.72   True  False         NaN      0  False  False  False
+46467  2026-03-19  C    A#2?  190.72   True  False         NaN      0  False  False  False
+46468  2026-03-20  C    A#2?  190.72   True  False         NaN      0  False  False  False
+46469  2026-03-23  C    A#2?  190.72   True  False         NaN      0  False  False  False
+46470  2026-03-24  C    A#2?  190.72   True  False         NaN      0  False  False  False
+46471  2026-03-25  D    A#2?  190.72   True  False         NaN      0  False  False  False
+46472  2026-03-26  D    A#2?  190.72   True  False         NaN      0  False  False  False
+46473  2026-03-27  D    A#2?  190.72   True  False         NaN      0  False  False  False
+46474  2026-03-30  D    A#2?  190.72   True   True  192.855162      0   True  False  False
+46475  2026-03-31  D    A#2?  190.72   True   True  192.950364      0   True  False  False
+46476  2026-04-01  D    A#2?  190.72   True   True  192.883351      0   True  False  False
+46477  2026-04-02  D    A#2?  190.72   True   True  192.811811      5   True   True   True
+46478  2026-04-06  D    A#2?  190.72   True   True  192.856241      6   True   True   True
+46479  2026-04-07  D    A#2?  190.72   True   True  192.952100      6   True   True   True
