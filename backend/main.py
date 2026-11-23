@@ -7729,6 +7729,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _tr_attach(result, ticker)
         except Exception:
             log.debug("tr attach skipped", exc_info=True)
+        # BYY / SYY (2026-11-23, user "ori signali davamatot BYY … SYY … EDGE-s zolshi"): in-zone P89 follow-through within 3 bars —
+        # backend/zone_p89_yy.py. Own field b["zyy"] (NOT b["edges"], so Edge filters / Brain / CSV edge logic are untouched). Display only.
+        if tf == "1d":
+            try:
+                from zone_p89_yy import attach_bars as _zyy_attach
+                _zyy_attach(result)
+            except Exception:
+                log.debug("zyy attach skipped", exc_info=True)
         # 📦 BOX (2026-11-08, user "BOX-is gansazgvreba app-shi … BOX + zone retest"): wide high base on this tf's bars — 40-bar
         # range 15-35 %, ≥ 90 % closes > EMA50, EMA50 rising; position L/M/U third, first lower-third close — backend/box_range.py
         try:

@@ -1153,7 +1153,8 @@ const ROWS = [
     getSigs: (b) => {
       const f = b.fly ?? []
       const fly = b.fly_fresh && f.length ? [`✦${f[0]}`, ...f.slice(1)] : f
-      return [...fly, ...(b.edges ?? [])]   // FLY leads whenever the bar has one
+      // BYY / SYY (2026-11-23, user): in-zone P89 follow-through ≤ 3 bars — backend/zone_p89_yy.py, own field b.zyy, display only
+      return [...fly, ...(b.edges ?? []), ...(b.zyy ?? [])]   // FLY leads whenever the bar has one
     },
     // ↺ (WEEKLY_CTX_V1 C, 2026-10-24): this setup ALREADY fired on the previous week's WEEKLY bar → the daily fire is
     // late: −0.67 pp vs other fires (VERIFY 2024-26, every year); the Brain sizes it ×0.8 (gate_wk_repeat).
@@ -1161,6 +1162,15 @@ const ROWS = [
     // its own colour (user 2026-10-24): orange is used by no other EDGE chip, so a late fire stands out at a glance
     chipMarkCls: 'bg-orange-600 text-orange-50 font-semibold ring-1 ring-orange-300 border-dashed border-orange-200',
     sigTitle: (s, b) => {
+      if (s === 'BYY')
+        return `BYY — the in-zone P89 held and was taken out upward: close above the P89 bar's high within 3 bars, no low under its low. `
+          + `${b?.zyy_info ?? ''}\nDisplay only, NOT a validated edge. 50 S&P names 2004-26 (survivor list, descriptive): 54 % of in-zone P89 get a BYY; `
+          + `15 % of them are the zone's last P89 before an UP exit (3-5 % otherwise). Book60 from the BYY bar +2.4 % — no better than buying the P89 itself; `
+          + `the difference is already in the price by then.`
+      if (s === 'SYY')
+        return `SYY — the in-zone P89 failed: a close back under the P89 bar's low within 3 bars. ${b?.zyy_info ?? ''}\n`
+          + `Display only, NOT a short. 50 S&P names 2004-26 (descriptive): 23 % of in-zone P89; 39 % of them are the last P89 before a DOWN zone exit `
+          + `(6 % for BYY) — but a LONG bought after the SYY made +3.4 % (Book60): mostly a shakeout. Short side tested: no edge (SECTOR_ETF_SHORT_V1, SHORT_BOOK_V1).`
       if ((b?.edges_wrep ?? []).includes(s))
         return `↺ ${s} already fired on LAST WEEK's weekly bar — this daily fire comes late: −0.67 pp vs other fires (WEEKLY_CTX_V1, 2024-26, every year). The Brain sizes it ×0.8.`
       if (s.startsWith('✦'))
@@ -1178,7 +1188,11 @@ const ROWS = [
         ? `EDGE🟢 premium combo: ${s} + same-bar 🟢REV (validated 2026-07-20 — QZC +2.69% med+ · D+L1 +3.46% TRAIN+ · RTB +2.04% 6/6yr · P55 +1.89%)`
         : `Edge-board setup fired on this bar: ${s} (edge_replay mask — identical to the backtest)`
     },
-    chipCls: (s, b) => s.startsWith('✦')
+    chipCls: (s, b) => s === 'BYY'
+      ? 'bg-sky-900 text-sky-200 ring-1 ring-sky-500/50'
+      : s === 'SYY'
+      ? 'bg-rose-950 text-rose-200 ring-1 ring-rose-500/40'
+      : s.startsWith('✦')
       ? 'bg-purple-600 text-purple-50 font-bold ring-1 ring-purple-300'
       : s.startsWith('FLY')
       ? 'bg-purple-900 text-purple-200'
@@ -3233,7 +3247,7 @@ export default function SuperchartPanel({
       'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
-      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP', 'CONF20', 'CONF20_TAIL', 'CONF20_TOP',
+      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP', 'CONF20', 'CONF20_TAIL', 'CONF20_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
       'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
@@ -3542,6 +3556,7 @@ export default function SuperchartPanel({
       b.h1_rev_today ? 1 : 0,
       b.fly_fresh ? 1 : 0,
       join(b.edges),
+      join(b.zyy),
       b.seq34 ? b.seq34.seq : '',
       b.seq34?.win ?? '',
       b.seq34?.dsr ?? '',
