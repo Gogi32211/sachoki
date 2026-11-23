@@ -1588,7 +1588,7 @@ const KEEP_ALWAYS = new Set([
   // 📐 divergence × 🏆RS (2026-07-28) — bars-ago of the freshest fire (blank = none in 5 bars)
   'div_buy','div_deep','div_top','div_rsi_lo','div_rsi_hi',
   // validated zone buy-flags (2026-07-18)
-  'buy_flag','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','heavy_l','edges','edge_n','edge_rev','zyy','zyy_age','zyy_info','rank_pct','rank_edge','rank_fam','rank_n','seq34','seq_ctx','conf_score','conf_top','conf_ext','conf_ext_top',
+  'buy_flag','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','heavy_l','edges','edge_n','edge_rev','zyy','zyy_age','zyy_info','byy_edge','rank_pct','rank_edge','rank_fam','rank_n','seq34','seq_ctx','conf_score','conf_top','conf_ext','conf_ext_top',
   'atr_pct','tt10','tt10_hit','ttdn10','no_vol_event',
   'beta_score','beta_zone','beta_auto_buy',
   'final_bull_score','final_regime',
@@ -2234,6 +2234,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
         if (buyFilter.has('byy') && !(r.zyy ?? []).includes('BYY')) return false
         if (buyFilter.has('syy') && !(r.zyy ?? []).includes('SYY')) return false
         if (buyFilter.has('nyy') && !(r.zyy ?? []).includes('NYY')) return false
+        if (buyFilter.has('byyedge') && !((r.zyy ?? []).includes('BYY') && (r.byy_edge ?? []).length)) return false
         if (buyFilter.has('seq34') && !r.seq34) return false
         if (buyFilter.has('ctxup') && r.seq_ctx?.dir !== 'up') return false
         if (buyFilter.has('ctxdn') && r.seq_ctx?.dir !== 'down') return false
@@ -2866,6 +2867,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       flat.zyy = (r.zyy ?? []).join(' ')
       flat.zyy_age = r.zyy_age ?? ''
       flat.zyy_info = r.zyy_info ?? ''
+      flat.byy_edge = (r.byy_edge ?? []).join(' ')
       // ⏱ ATR time-to-target forecast (2026-07-26): backend attaches atr_pct (ATR14/close)
       flat.atr_pct = r.atr_pct != null ? +(r.atr_pct * 100).toFixed(1) : ''
       { const _f = r.atr_pct != null ? atrForecast(r.atr_pct) : null
@@ -3893,6 +3895,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
           ['edgerev', 'EDGE🟢', 'PREMIUM combo (validated 2026-07-20): a location-reversal edge (QZC/D+L1/RTB/P55) fired TODAY on the same bar as 🟢REV — QZC +1.65→+2.69% (median flips positive), D+L1 +1.60→+3.46% (TRAIN turns +), RTB +2.04% 6/6yr, P55 +1.89%. Only these four: WSH/ZRT are HURT by REV, and CAP/Z11/L43/⚡G3A never coincide with it (different bar anatomy)'],
           ['byy', 'BYY', 'BYY on the last 2 bars — an in-zone P89 (zones_v2) held its low and closed above its high within 3 bars (backend/zone_p89_yy.py, same rule as the Superchart EDGE-row chip; the CSV column zyy_info names the P89 date). DISPLAY ONLY, not a validated edge: 50 S&P names 2004-26 — 15 % of BYYs are the zone\'s last P89 before an UP exit (3-5 % otherwise), Book60 from BYY +2.4 %, no better than buying the P89 itself'],
           ['syy', 'SYY', 'SYY on the last 2 bars — an in-zone P89 closed back under its low within 3 bars. DISPLAY ONLY, NOT a short: 50 S&P names 2004-26 — 39 % of SYYs are the last P89 before a DOWN zone exit (6 % for BYY), yet a LONG bought after SYY made +3.4 % (shakeout); shorts tested: no edge'],
+          ['byyedge', 'BYY+EDGE', 'BYY on the last 2 bars AND a validated Edge-board code fired in the 10 sessions BEFORE the BYY bar (warm edge_replay frame = the Superchart EDGE row; the CSV column byy_edge lists the codes). Descriptive 2021-26 (the period the edges were picked on → flattered): BYY with an Edge before +0.26 % Book60 (market-excess +0.76) vs BYY without one −1.93 (−0.23) — but that is mostly the Edge\'s own result (e.g. 🕐DR fire +1.61 vs 🕐DR→BYY +1.87); no Edge code tilts BYY vs SYY (64-71 % BYY vs 66 % overall). A tool, not a new signal'],
           ['nyy', 'NYY', 'NYY on the last 2 bars — within 3 bars of an in-zone P89 one bar both traded under its low and closed above its high (outside bar: spring + reclaim). Neither BYY nor SYY; read the next chip on the Superchart (NYY→BYY / NYY→SYY). Rare (44 in 50 S&P names 2004-26), display only'],
           ['seq34', '🧬SEQ', 'a frozen-OOS-verified 2-4-bar robust sequence completed TODAY (tier OOS_VERIFIED, OOS path-sim win≥55%, ps_med>0; bright chip ≥60; rules mined 2021-23, verified 2024-26). 🏆 on the chip = DSR≥0.6 selection-proof (the only fully-trustable tier). Same engine as the Robust Seqs tab'],
           ['ctxup', '⤴CTX', 'the BUY-signal fire has a BOOSTER preceding-sequence context: the 2-4 bars before it historically LIFT that signal\'s fwd-20 up% (era-consistent cells only, buyseq_context.json). Hover the ⤴ chip for the sequence and numbers'],

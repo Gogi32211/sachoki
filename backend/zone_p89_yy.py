@@ -122,7 +122,8 @@ def latest_map(tickers, bars: int = 900, lookback: int = 1) -> dict:
                 for q, lst in sig.items():
                     age = int(n - 1 - q)
                     if age <= lookback:
-                        fires += [(str(s), age, f"{s} {d[q]}: {int(k)} bar(s) after the in-zone P89 of {d[t]}") for s, k, t in lst]
+                        fires += [(str(s), age, f"{s} {d[q]}: {int(k)} bar(s) after the in-zone P89 of {d[t]}", tuple(d[max(0, q - 10):q]))
+                                  for s, k, t in lst]
                 _CACHE["map"][tk] = fires
             for tk in set(todo[i:i + 800]) - got:
                 _CACHE["map"][tk] = []
@@ -131,14 +132,47 @@ def latest_map(tickers, bars: int = 900, lookback: int = 1) -> dict:
     return {t: _CACHE["map"].get(t, []) for t in tks}
 
 
+def edge_codes_by_date(tickers, last_n: int = 16) -> dict:
+    """{TICKER: {date: [Edge codes]}} for each ticker's last `last_n` rows of the warm Edge frame (edge_replay (60, 3M) — the same
+    masks as the Superchart EDGE row). A cold frame → {} (never builds inside a scan)."""
+    try:
+        import edge_replay as ER
+        if (60, 3_000_000) not in ER._CACHE:
+            return {}
+        grp, _ = ER._frame(60, 3_000_000)
+    except Exception:
+        return {}
+    out = {}
+    for tk in {str(t).upper() for t in tickers if t}:
+        g = grp.get(tk)
+        if g is None or not len(g):
+            continue
+        g = g.tail(last_n); ds = g["date"].astype(str).str[:10].to_numpy(); m = {}
+        for code, col in ER.DISPLAY_SETUPS + ER.MINED_DISPLAY:
+            if col in g:
+                for dd in ds[g[col].to_numpy(bool)]:
+                    m.setdefault(dd, []).append(code)
+        out[tk] = {dd: ER._collapse_codes(cs) for dd, cs in m.items()}
+    return out
+
+
 def attach_latest(results: list) -> None:
     """Ultra rows: r['zyy'] (codes fired on the ticker's last DB bar or the one before), r['zyy_age'], r['zyy_info'].
     Used by /api/ultra-scan/results, /api/studio/ultra-from-db and /api/studio/ultra-preview (DB bars = last completed session)."""
     if not results:
         return
     zm = latest_map([r.get("ticker") for r in results])
+    hit = [t for t, f in zm.items() if f]
+    em = edge_codes_by_date(hit) if hit else {}
     for r in results:
-        f = zm.get((r.get("ticker") or "").upper())
+        tk = (r.get("ticker") or "").upper(); f = zm.get(tk)
         if f:
-            r["zyy"] = sorted({c for c, _, _ in f}); r["zyy_age"] = int(min(a for _, a, _ in f))
-            r["zyy_info"] = "; ".join(i for _, _, i in f)
+            r["zyy"] = sorted({c for c, *_ in f}); r["zyy_age"] = int(min(x[1] for x in f))
+            r["zyy_info"] = "; ".join(x[2] for x in f)
+            # BYY + EDGE (2026-11-23, user "Ultra-shi BYY + EDGE filtri daamate"): Edge codes in the 10 sessions BEFORE the BYY bar
+            ed = em.get(tk, {}); codes = []
+            for c, _, _, prior in f:
+                if c == "BYY":
+                    codes += [x for dd in prior for x in ed.get(dd, [])]
+            if codes:
+                r["byy_edge"] = sorted(set(codes))
