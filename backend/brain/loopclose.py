@@ -75,11 +75,12 @@ def _candidates() -> list:
         title = r.get("title") or sid
         ev = (f"ისტორია {r.get('ref_mean')} → რეესტრში შესვლის მერე {r.get('post_mean')} "
               f"[{r.get('post_lo')}, {r.get('post_hi')}], {r.get('post_days')} დღე · {r.get('reason')}")
-        if code == "broken":
+        cur = float((ov.get(sid) or {}).get("mult", 1.0))   # already applied → nothing to ask
+        if code == "broken" and cur > 0.0:
             out.append({"id": f"drift_pause_{sid}", "kind": "size_setup", "setup": sid, "mult": 0.0,
                         "ka": f"⛔ {title} გაფუჭდა (ზედიზედ 2 კვარტალი სანდოდ მინუსში) — შევაჩეროთ, სანამ არ გამოსწორდება?",
                         "evidence": ev, "source": "drift"})
-        elif code == "weakening" and r.get("post_hi") is not None and r["post_hi"] < 0:
+        elif code == "weakening" and cur > 0.5 and r.get("post_hi") is not None and r["post_hi"] < 0:
             out.append({"id": f"drift_half_{sid}", "kind": "size_setup", "setup": sid, "mult": 0.5,
                         "ka": f"🟡 {title} სანდოდ სუსტდება (ინტერვალი მთლიანად 0-ზე დაბლა) — ზომა ×0.5 გავხადოთ?",
                         "evidence": ev, "source": "drift"})
@@ -128,27 +129,50 @@ def _candidates() -> list:
     return out
 
 
+REOPEN_DAYS = 20   # a decided proposal whose condition is still / again live is asked again after this many days
+
+
+def _reopen(p: dict) -> bool:
+    """ask again? expired = its condition had gone, so it is a new situation → yes at once; approved / rejected
+    (a user 'wait') → only after REOPEN_DAYS, so a decision is not re-asked every evening."""
+    if p["status"] == "proposed":
+        return False
+    if p["status"] == "expired":
+        return True
+    try:
+        return (datetime.now() - datetime.strptime(p.get("closed", ""), "%Y-%m-%d %H:%M")).days >= REOPEN_DAYS
+    except ValueError:
+        return False
+
+
 @_rl_logged("loopclose.refresh")
 def refresh() -> dict:
     """add new proposals, keep decided ones, retire open ones whose condition is gone."""
     hist = _j(PROPOSALS, [])
-    by = {p["id"]: p for p in hist}
+    latest = {}                                    # newest entry per base id (a base id can be proposed again later)
+    for p in hist:
+        latest[p.get("base", p["id"])] = p
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     live = {c["id"]: c for c in _candidates()}
+    new = []
     for cid, c in live.items():
-        if cid not in by:
-            hist.append({**c, "created": now, "status": "proposed"})
-        elif by[cid]["status"] == "proposed":
-            by[cid].update({k: c[k] for k in ("ka", "evidence")})
+        p = latest.get(cid)
+        if p is None or _reopen(p):
+            nid = cid if p is None else f"{cid}#{now[:10]}"
+            if any(x["id"] == nid for x in hist):
+                continue
+            hist.append({**c, "id": nid, "base": cid, "created": now, "status": "proposed"}); new.append(nid)
+        elif p["status"] == "proposed":
+            p.update({k: c[k] for k in ("ka", "evidence")})
     for p in hist:
-        if p["status"] == "proposed" and p["id"] not in live:
+        if p["status"] == "proposed" and p.get("base", p["id"]) not in live:
             p["status"] = "expired"; p["closed"] = now
     _save(PROPOSALS, hist)
     open_ = [p for p in hist if p["status"] == "proposed"]
     recent = [p for p in hist if p["status"] in ("approved", "rejected", "expired")][-10:]
     os.makedirs(REPORT, exist_ok=True)
     _save(os.path.join(REPORT, "proposals.json"), {"built": now, "open": open_, "recent": recent, "overrides": overrides()})
-    return {"open": len(open_), "new": [c for c in live if c not in by], "overrides": overrides()}
+    return {"open": len(open_), "new": new, "overrides": overrides()}
 
 
 def decide(pid: str, approve: bool, by: str = "user") -> dict:
