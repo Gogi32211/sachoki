@@ -9,6 +9,8 @@ removed (lift within RSI × drawdown strata ≥ 1.8, average linkage) are ONE vo
 On a bar: K = voters with a fired side atom; EXP = Σ voter rate in the bar's RSI × drawdown stratum; SUR = K − EXP (agreement beyond
 what the state alone predicts). Description, outcome-free; the map (convergence_map.json) is built by
 research_out/convergence_v1/build_map.py from bar_signals of a ticker sample. Causal: RSI, drawdown and every atom use bars ≤ t.
+2026-11-23: the SWING voter (swing_type) was removed — it is stamped on the PIVOT bar, i.e. 3 bars before it is known (Superchart
+audit, user: only what is known at the bar's close). Swing chips still vote through 523 (wy523 carries them on pivot + 3); map rebuilt.
 """
 import json, os
 import numpy as np
@@ -18,7 +20,7 @@ MAP_PATH = os.path.join(H, "convergence_map.json")
 ROWF = {
     "TZ": ["tz"], "L": ["l", "l_sig"], "G": ["g"], "B": ["b"], "F": ["f"], "COMBO": ["combo"], "VABS": ["vabs"], "WICK": ["wick"],
     "W2": ["wk2"], "ULTRA": ["ultra"], "SETUP": ["setup"], "CTX": ["context"], "WYCK": ["wyck"], "523": ["wy523"], "⭐": ["fav"],
-    "EDGE": ["edges", "fly"], "TR": ["tr_ev"], "SWING": ["swing_type"], "UDN": ["u_sig", "dn_sig"], "LINE5": ["bar_line5"],
+    "EDGE": ["edges", "fly"], "TR": ["tr_ev"], "UDN": ["u_sig", "dn_sig"], "LINE5": ["bar_line5"],
     "GAP": ["bar_gap_range"], "BODY": ["bar_body_wick"], "SFX": ["tz_wlnbb_full_suffix"], "ANAT": ["anat_v"], "RTB": ["rtb_phase"],
     "VBZ": ["vbz_state"], "FURIE": ["fu_x4"], "VOL": ["vol_bucket"], "GOG": ["gog_tier"]}
 DR_ABS = {"ABS", "LOAD", "SQ", "BEST★", "CLM", "SC"}
