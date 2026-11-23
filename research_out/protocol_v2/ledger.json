@@ -170,6 +170,21 @@
   }
  },
  {
+  "dir": "ar_010_volume_return_dynamics",
+  "name": "AR_010_VOLUME_RETURN_DYNAMICS",
+  "sealed": "2026-11-23",
+  "seal": "bbfbf329a20d3500",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_ASYM_VOL_LOSER": "STOP",
+   "H2_LIQUID_VOL_LOSER": "STOP",
+   "verdict": "STOP"
+  }
+ },
+ {
   "dir": "base_build_v1",
   "name": "BASE_BUILD_V1",
   "sealed": "2026-10-22",
@@ -642,6 +657,22 @@
    "contrasts.REACTION.D5_volatility.": "exploratory",
    "contrasts.REACTION.D6_reclaim.": "exploratory",
    "contrasts.REACTION.D7_trend_damage.": "exploratory (arm < 30)"
+  }
+ },
+ {
+  "dir": "earn_e1_deep_v1",
+  "name": "EARN_E1_DEEP_V1",
+  "sealed": "2026-11-23",
+  "seal": "d531f1719fb627d3",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_E1_2004_12.": "SUPPORTED (eras: 2004-07)",
+   "tests.H2_AMC_minus_BMO.": "NULL",
+   "tests.H3_LOWLIQ_minus_HIGHLIQ.": "NULL",
+   "tests.H4_REPEAT_minus_FIRST.": "NULL"
   }
  },
  {

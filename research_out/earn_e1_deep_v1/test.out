@@ -1,0 +1,37 @@
+[    0s] E1 events 9842 dvr cuts from 2013-18 E1 variables 0.3588 0.6826
+[   37s] book; E1 with outcome 9842 {'FRESH': 2330, 'VERIFY': 5351, 'HOLDOUT': 1934}
+[   38s] H1 {"n": 2330, "days": 944, "tickers": 1081, "raw_mean": 0.967, "raw_median": 0.184, "mkt_mean": 0.875, "mkt_median": -1.108, "block_bound": 0.172, "years_sign": "8/9", "verdict": "SUPPORTED (eras: 2004-07)"}
+[   40s] H2_AMC_minus_BMO {"delta": -0.474, "arm_M": [0.629, 1.103], "arm_raw": [0.707, 1.208], "n": [1121, 1209], "days": [618, 651], "tickers": [485, 654], "block_bound": -1.757, "day_bound": -1.775, "years_pos": "4/9", "VERIFY_delta": null, "verdict": "NULL"}
+[   40s] H3_LOWLIQ_minus_HIGHLIQ {"delta": 0.063, "arm_M": [1.168, 1.105], "arm_raw": [1.231, 1.178], "n": [742, 759], "days": [492, 500], "tickers": [474, 398], "block_bound": -1.752, "day_bound": -1.68, "years_pos": "4/9", "VERIFY_delta": -0.924, "verdict": "NULL"}
+[   40s] H4_REPEAT_minus_FIRST {"delta": 1.051, "arm_M": [1.749, 0.698], "arm_raw": [1.296, 0.829], "n": [258, 2008], "days": [218, 879], "tickers": [198, 1046], "block_bound": -1.208, "day_bound": -1.1, "years_pos": "5/9", "VERIFY_delta": -0.106, "verdict": "NULL"}
+
+== FRESH: all {'n': 2330, 'days': 944, 'M': 0.875, 'M_med': -1.108, 'raw': 0.967, 'raw_med': 0.184, 'up': 50.6, 'day_bound90': 0.4}
+   drop_top20 {'n': 2249, 'days': 935, 'M': 0.274, 'M_med': -1.425, 'raw': 0.321, 'raw_med': -0.246, 'up': 49.4, 'day_bound90': -0.182}
+   shock (no report) {'n': 3604, 'days': 1413, 'M': -0.287, 'M_med': -1.505, 'raw': -0.278, 'raw_med': -0.072, 'up': 48.4, 'day_bound90': -0.76}
+   band: 0 M 1.81 med -1.591 n 711 | 1 M 0.557 med -0.942 n 1484 | 2 M -0.567 med -3.065 n 135
+   sess: AMC M 0.629 med -1.37 n 1121 | BMO M 1.103 med -1.046 n 1209
+   liq: LOW M 1.168 med -1.732 n 742 | MID M 0.401 med -1.445 n 829 | HIGH M 1.105 med -0.575 n 759
+   rep: REPEAT M 1.749 med -1.443 n 258 | FIRST M 0.698 med -1.139 n 2008 | unknown M 2.89 med 2.055 n 64
+   ar: 2.95-4 M 0.171 med -1.812 n 1212 | 4-6 M 0.946 med -0.877 n 831 | >=6 M 3.638 med 1.584 n 287
+   year: 2004:1.984 2005:1.83 2006:0.354 2007:1.041 2008:1.521 2009:-1.386 2010:0.833 2011:0.512 2012:0.863
+
+== VERIFY: all {'n': 5351, 'days': 1421, 'M': 1.314, 'M_med': -0.383, 'raw': 1.185, 'raw_med': 0.157, 'up': 50.5, 'day_bound90': 0.939}
+   drop_top20 {'n': 5256, 'days': 1410, 'M': 0.761, 'M_med': -0.414, 'raw': 0.592, 'raw_med': 0.079, 'up': 50.2, 'day_bound90': 0.433}
+   shock (no report) {'n': 6499, 'days': 2018, 'M': -1.698, 'M_med': -3.389, 'raw': -1.278, 'raw_med': -0.29, 'up': 42.3, 'day_bound90': -2.214}
+   band: 0 M 2.254 med -1.07 n 1095 | 1 M 0.953 med -0.405 n 3139 | 2 M 1.407 med 0.139 n 1117
+   sess: AMC M 1.614 med -0.388 n 3582 | BMO M 0.707 med -0.363 n 1769
+   liq: LOW M 1.468 med -0.598 n 1711 | MID M 0.082 med -1.463 n 1813 | HIGH M 2.393 med 0.768 n 1827
+   rep: REPEAT M 1.217 med -0.363 n 813 | FIRST M 1.323 med -0.388 n 4423 | unknown M 1.649 med -0.527 n 115
+   ar: 2.95-4 M 1.371 med -0.383 n 2462 | 4-6 M 0.911 med -0.503 n 1995 | >=6 M 2.056 med -0.105 n 894
+   year: 2013:2.322 2014:0.391 2015:1.132 2016:1.103 2017:2.215 2018:1.552 2019:-0.255 2020:1.039 2021:2.273 2022:1.491 2023:1.594
+
+== HOLDOUT: all {'n': 1934, 'days': 398, 'M': 0.511, 'M_med': -4.261, 'raw': 1.526, 'raw_med': -3.217, 'up': 44.6, 'day_bound90': -0.283}
+   drop_top20 {'n': 1879, 'days': 396, 'M': -0.887, 'M_med': -4.326, 'raw': 0.154, 'raw_med': -3.569, 'up': 43.9, 'day_bound90': -1.503}
+   shock (no report) {'n': 2271, 'days': 553, 'M': -3.428, 'M_med': -5.551, 'raw': -1.793, 'raw_med': -0.26, 'up': 45.8, 'day_bound90': -4.387}
+   band: 0 M 1.569 med -5.94 n 421 | 1 M 0.093 med -4.366 n 854 | 2 M 0.378 med -2.437 n 659
+   sess: AMC M 1.017 med -4.356 n 1453 | BMO M -1.016 med -4.206 n 481
+   liq: LOW M 1.251 med -4.63 n 579 | MID M -1.1 med -4.666 n 615 | HIGH M 1.271 med -2.684 n 740
+   rep: REPEAT M 1.18 med -4.436 n 315 | FIRST M 0.493 med -4.206 n 1581 | unknown M -4.277 med -5.47 n 38
+   ar: 2.95-4 M 0.395 med -4.206 n 769 | 4-6 M 0.163 med -4.326 n 776 | >=6 M 1.437 med -4.24 n 389
+   year: 2024:1.512 2025:-0.147 2026:-0.381
+[   40s] done
