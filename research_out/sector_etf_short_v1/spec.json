@@ -1,0 +1,32 @@
+{
+ "name": "SECTOR_ETF_SHORT_V1",
+ "sealed": "2026-11-23",
+ "protocol": "v3-adapted (own ETF frame, Book trail_v2_short mirror, raw short % after costs decides; MINE first test per hypothesis, MINE+VERIFY decide, HOLDOUT descriptive)",
+ "user_decision": "user 2026-11-23: after the stock TR-breakdown short descriptive (≈ random short −3.6 after costs) → 'ki, sektoruli short ETF-ze shevamowmot' → 5-line plan → 'ki, daaluqe'",
+ "question": "When a sector / industry ETF breaks down out of its own daily 🏛 TR box (SOW), does a short make money after ETF costs, and beat shorting the same ETF on its other days? Claimed side: short profitable (+).",
+ "honesty": "Seen before this seal: stock-level TR breakdown short MINE descriptive (E1 −3.64, E2 retest −3.11 after stock costs; random stock short −3.62); E1_SECTOR_HEDGE_V1 (sector-ETF short as a hedge −0.95); SHORT_BOOK_V1 STOP. build_etf.py and features.py ran before the seal and read no outcome: 32 ETFs, split seams none except SOXX 2026-11-04 (3:1, back-adjusted); GDX < 2006-05-22 and IHI < 2006-05-05 dropped (reused tickers). Event counts MINE / VERIFY / HOLDOUT: S1 439/549/361 (237/272/189 days), S2 159/187/122, S3 249/129/153 (120/50/63 days). The ETF list was fixed in the plan before any data was looked at.",
+ "data": {
+  "bars": "Massive grouped daily 1d /Volumes/QUANT_RESEARCH/source_data/massive/grouped_daily_1d (2003-09-10..2026-11-20, split-adjusted at source) → build_etf.py → data/etf_1d.parquet",
+  "features": "features.py → data/bars.parquet, data/events.parquet; backend/tr_range.compute(h, l, c) per ETF (causal)",
+  "etfs_sector": ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC"],
+  "etfs_industry": ["SMH", "SOXX", "IBB", "XBI", "KRE", "KBE", "XHB", "ITB", "XME", "XOP", "OIH", "XRT", "IYR", "IYT", "GDX", "XPH", "KIE", "IGV", "IHI", "XES", "IYZ"],
+  "regime": "SPY close vs EMA200(SPY close, span 200, adjust=False), from bar 200",
+  "repo_head_at_seal": "6930e06b"
+ },
+ "eligible": "ETF bar with >= 250 bars of that ETF's history",
+ "events": {
+  "S1": "breakdown bar t: tr_ev holds 'SOW→' (close below the live box floor); short at open t+1",
+  "S2": "first bar q in (t, t+15] after an S1 bar with high >= old floor and close < old floor, no earlier close back above the floor (failed retest = Wyckoff LPSY); short at open q+1",
+  "S3": "S1 AND SPY close(t) < EMA200(SPY)(t)"
+ },
+ "measure": "RS = short return % after costs: Book trail_v2_short (short next open less 15 bp, hard stop +15 %, trail clip(12 x ATR14 %, 15 %, 60 %) above the lowest low before the bar, 60-bar time stop, 15 bp on the cover) minus carry (borrow 0.5 %/yr + dividend 2 %/yr) x calendar days held / 365. ATR14 = Wilder.",
+ "base": "same ETF, all its other eligible bars in the same window (not an arm row). delta_e = RS_e − mean RS(base of that ETF in that window); reported as mean delta.",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-20"], "purge": "bar t in window and bar t+61 of the same ETF exists and is dated inside the window"},
+ "tests": {"S1": "short after the breakdown bar, side +", "S2": "short after the first failed retest, side +", "S3": "S1 in SPY < EMA200, side +", "k": 3, "alpha": 0.016667},
+ "first_test": "per hypothesis: STOP (final) if the MINE mean RS < 0",
+ "bar": "SUPPORTED = not STOPped AND pooled MINE+VERIFY mean RS >= +0.5 AND block bound of mean RS > 0 at alpha (stationary block bootstrap, mean block 20 trading days, 5000 draws, calendar = all SPY trading days of MINE+VERIFY) AND block bound of mean delta > 0 at alpha AND MINE and VERIFY mean RS > 0 AND >= 12 of the years 2004-2021 with yearly mean RS > 0 AND max positive-year share of summed RS <= 0.25 AND >= 15 ETFs with events AND max positive-ETF share of summed RS <= 0.25; WEAK = not STOPped AND mean RS >= +0.3 AND iid event-day bound > 0; else NULL. HOLDOUT 2022-26 reported, never decides.",
+ "bar_numbers": {"first_test": 0.0, "mean": 0.5, "weak_mean": 0.3, "years": 12, "max_year_share": 0.25, "etfs": 15, "max_etf_share": 0.25},
+ "action": "nothing changes in Brain / V4 / board / chart. SUPPORTED → propose a sector-short forward seal (paper) and a Superchart/ETF chip; NULL → shorts stay closed (long-side vetoes only).",
+ "descriptive": ["unconditional ETF short (all eligible ETF-days) and SPY short per window", "per ETF and sector vs industry", "mean vs median, hit rate", "S3 vs the same ETF's SPY<EMA200 days", "eras incl. HOLDOUT", "without 2008 (2008-01..2009-06 removed)"],
+ "seed": 20261124
+}
