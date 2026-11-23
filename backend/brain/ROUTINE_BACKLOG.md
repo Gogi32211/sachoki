@@ -133,3 +133,8 @@ the user's explicit yes — put the question in the notes and skip to the next i
   clustered _agg, pnl at $1k notional) and `censoring` {closed_stopouts_pct, note}. Re-run: passed MTM −4.13 day mean (−0.59 vs
   SPY, n 736, 14 d), vetoed −2.34 (+1.14 vs SPY). Monitor rules unchanged (written before data; changing them = user decision).
 
+- [x] 2026-11-23 — **Drift "lift" proposals said "recovered" while the setup was still negative** (found by the routine).
+  Evidence: drift_lift_d_l1_reversal / drift_lift_t1_rs_dip read "🟢 … გამოსწორდა" but post-registry means are −0.68 / −0.18
+  (11th / 18th percentile of own runs) — V2 🟢 only means "no longer significantly below own runs", 5 days after the user
+  approved the ×0.5 cuts (11-18). Fix: loopclose writes "აღარ არის სანდოდ სუსტი, მაგრამ ჯერ კიდევ მინუსშია (post) — მოვხსნათ
+  თუ დაველოდოთ?" when post mean < 0; the rule that raises the proposal is unchanged (user decides). Re-run: both open texts updated.

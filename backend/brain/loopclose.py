@@ -84,8 +84,14 @@ def _candidates() -> list:
                         "ka": f"🟡 {title} სანდოდ სუსტდება (ინტერვალი მთლიანად 0-ზე დაბლა) — ზომა ×0.5 გავხადოთ?",
                         "evidence": ev, "source": "drift"})
         elif code == "healthy" and sid in ov:
+            pm = r.get("post_mean")
+            if pm is not None and pm < 0:                  # 🟢 = no longer significantly below own runs, NOT recovered
+                ka = (f"🟢 {title} აღარ არის სანდოდ სუსტი, მაგრამ რეესტრის მერე ჯერ კიდევ მინუსშია ({pm:+.2f}) — "
+                      f"შემცირება/შეჩერება მოვხსნათ თუ დაველოდოთ?")
+            else:
+                ka = f"🟢 {title} გამოსწორდა — შემცირება/შეჩერება მოვხსნათ?"
             out.append({"id": f"drift_lift_{sid}", "kind": "size_setup", "setup": sid, "mult": 1.0,
-                        "ka": f"🟢 {title} გამოსწორდა — შემცირება/შეჩერება მოვხსნათ?", "evidence": ev, "source": "drift"})
+                        "ka": ka, "evidence": ev, "source": "drift"})
     try:                                                   # 📙 SHADOW book rules (brain/shadow.py monitor)
         from .shadow import monitor
         m = monitor()
