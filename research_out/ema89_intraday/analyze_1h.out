@@ -1,0 +1,100 @@
+events 1,072,971  touched 191,509  days 1201  tickers 914  2022-01-03..2026-10-28
+
+== touch rate (share of candidate days the level is touched)
+ lvl              EMA89  L+0.5ATR  L-0.5ATR
+side                                      
+RES(from below)  0.185     0.159     0.218
+SUP(from above)  0.175     0.210     0.148
+
+== by side × level  (rej_bar = touch bar closes back on the original side; hold_day = day closes on the original side;
+   whip = ≥2 closes across; pen = deepest move beyond the level after the touch, ATR; f = close vs level after k bars, ATR, + = original side)
+                              n  days  rej_bar  hold_day  whip   gap  pen_med     f4     f7    f14  f7med    h4    h7   h14
+side            lvl                                                                                                        
+RES(from below) EMA89     31538  1199     44.2      46.1  29.4  28.7    0.357 -0.089 -0.101 -0.099 -0.070  45.8  46.0  46.6
+                L+0.5ATR  32256  1200     44.7      46.4  28.7  27.9    0.353 -0.088 -0.101 -0.104 -0.071  46.4  46.4  46.4
+                L-0.5ATR  29956  1199     44.1      45.8  28.9  28.6    0.358 -0.093 -0.109 -0.113 -0.081  45.8  45.5  46.0
+SUP(from above) EMA89     32815  1200     44.9      46.8  29.6  26.3    0.366 -0.098 -0.102 -0.085 -0.046  46.8  47.5  48.3
+                L+0.5ATR  32372  1200     45.4      47.4  29.1  26.3    0.365 -0.093 -0.098 -0.078 -0.038  47.4  47.9  48.4
+                L-0.5ATR  32572  1200     44.9      46.6  29.7  26.2    0.364 -0.096 -0.106 -0.088 -0.056  46.5  46.8  48.5
+
+== FIRST TEST: hold_day(EMA89) − mean(hold_day placebo), pp [90% day-cluster CI]   STOP if < 3 pp on both sides
+  RES(from below)  hold_day (0.03, -0.5, 0.6, 31538)   rej_bar (-0.23, -0.78, 0.32, 31538)   whip (0.67, 0.14, 1.13, 31538)
+  SUP(from above)  hold_day (-0.16, -0.63, 0.39, 32815)   rej_bar (-0.27, -0.79, 0.31, 32815)   whip (0.24, -0.31, 0.73, 32815)
+
+== EMA89 − placebo by slope_b: hold_day Δ pp [CI] n_EMA89 · plus EMA89's own hold_day / whip / f-mid
+           side slope_b  Δhold    lo   hi     n  hold%  whip%     f7
+RES(from below)    EMA↑   0.51 -0.43 1.47  9709   46.7   30.7 -0.091
+RES(from below)    EMA↓  -0.18 -0.88 0.47 21829   45.9   28.9 -0.106
+           side slope_b  Δhold    lo   hi     n  hold%  whip%     f7
+SUP(from above)    EMA↑  -0.44 -0.99 0.21 23373   47.3   29.6 -0.096
+SUP(from above)    EMA↓   0.32 -0.71 1.39  9442   45.8   29.6 -0.117
+
+== EMA89 − placebo by e200: hold_day Δ pp [CI] n_EMA89 · plus EMA89's own hold_day / whip / f-mid
+           side    e200  Δhold    lo   hi     n  hold%  whip%     f7
+RES(from below) <EMA200   0.28 -0.50 1.08 16374   46.1   28.8 -0.117
+RES(from below) >EMA200  -0.23 -1.06 0.62 15164   46.2   30.1 -0.085
+           side    e200  Δhold    lo   hi     n  hold%  whip%     f7
+SUP(from above) <EMA200   0.18 -0.71 1.10  9341   45.7   30.1 -0.110
+SUP(from above) >EMA200  -0.33 -0.93 0.33 23474   47.3   29.5 -0.099
+
+== EMA89 − placebo by away_b: hold_day Δ pp [CI] n_EMA89 · plus EMA89's own hold_day / whip / f-mid
+           side           away_b  Δhold    lo    hi     n  hold%  whip%     f7
+RES(from below) 0 (touched yday)  -0.91 -1.88 -0.04 16604   45.5   29.7 -0.104
+RES(from below)              1-4   0.35 -1.18  1.46  7469   46.0   29.3 -0.101
+RES(from below)             5-19   1.84  0.34  3.21  4212   47.6   28.6 -0.076
+RES(from below)              20+   1.34 -0.25  2.91  3253   48.1   29.5 -0.120
+           side           away_b  Δhold    lo   hi     n  hold%  whip%     f7
+SUP(from above) 0 (touched yday)  -0.82 -1.73 0.10 16726   45.7   29.7 -0.105
+SUP(from above)              1-4   1.15  0.00 2.27  7767   47.4   28.7 -0.105
+SUP(from above)             5-19  -0.46 -1.81 0.95  4434   46.9   29.4 -0.121
+SUP(from above)              20+   1.44 -0.05 2.98  3888   50.5   31.8 -0.063
+
+== EMA89 − placebo by gap: hold_day Δ pp [CI] n_EMA89 · plus EMA89's own hold_day / whip / f-mid
+           side   gap  Δhold    lo   hi     n  hold%  whip%     f7
+RES(from below) False   0.08 -0.59 0.76 22495   50.4   31.3 -0.013
+RES(from below)  True   0.16 -0.93 1.15  9043   35.6   24.8 -0.320
+           side   gap  Δhold    lo   hi     n  hold%  whip%     f7
+SUP(from above) False  -0.18 -0.76 0.51 24174   51.1   31.1 -0.004
+SUP(from above)  True  -0.08 -1.01 0.95  8641   35.0   25.5 -0.377
+
+== EMA89 − placebo by hour: hold_day Δ pp [CI] n_EMA89 · plus EMA89's own hold_day / whip / f-mid
+           side  hour  Δhold    lo    hi     n  hold%  whip%     f7
+RES(from below)     0  -0.01 -0.78  0.63 23682   44.8   29.2 -0.130
+RES(from below)     1  -1.98 -3.78 -0.09  2564   49.0   38.4 -0.005
+RES(from below)     2  -1.90 -4.34  0.87  1458   49.5   39.2 -0.038
+RES(from below)     3   0.12 -2.40  3.03  1149   48.2   30.4  0.019
+RES(from below)     4   0.41 -2.84  3.66   988   49.4   27.2 -0.070
+RES(from below)     5   5.79  2.99  8.77   971   54.9   18.9 -0.035
+RES(from below)     6   4.22  1.07  7.83   726   54.5    0.0  0.052
+           side  hour  Δhold    lo    hi     n  hold%  whip%     f7
+SUP(from above)     0  -0.10 -0.63  0.47 24203   45.5   29.9 -0.136
+SUP(from above)     1   0.15 -1.78  2.06  2767   50.5   39.0 -0.022
+SUP(from above)     2  -0.33 -2.65  1.97  1618   53.7   37.0  0.032
+SUP(from above)     3  -1.33 -4.36  1.40  1178   47.7   32.6 -0.013
+SUP(from above)     4  -3.72 -7.15 -0.51  1095   49.0   25.2  0.001
+SUP(from above)     5   1.30 -1.62  4.16  1094   49.4   13.7 -0.061
+SUP(from above)     6   2.37 -1.04  5.28   860   51.4    0.0  0.034
+
+== EMA89 − placebo by band_b: hold_day Δ pp [CI] n_EMA89 · plus EMA89's own hold_day / whip / f-mid
+           side band_b  Δhold    lo   hi     n  hold%  whip%     f7
+RES(from below) $21-89   0.16 -0.82 1.13 11148   46.2   29.5 -0.107
+RES(from below)   <$21  -1.19 -3.18 0.73  2087   44.9   28.2 -0.126
+RES(from below)   ≥$89   0.10 -0.66 0.82 18303   46.2   29.5 -0.095
+           side band_b  Δhold    lo   hi     n  hold%  whip%     f7
+SUP(from above) $21-89   0.39 -0.55 1.29 11387   47.2   29.7 -0.089
+SUP(from above)   <$21   0.17 -1.96 2.13  2102   45.7   29.2 -0.106
+SUP(from above)   ≥$89  -0.52 -1.17 0.10 19326   46.7   29.6 -0.110
+
+== EMA89 − placebo by yr: hold_day Δ pp [CI] n_EMA89 · plus EMA89's own hold_day / whip / f-mid
+           side   yr  Δhold    lo   hi    n  hold%  whip%     f7
+RES(from below) 2022   0.33 -0.88 1.32 6547   45.2   30.2 -0.060
+RES(from below) 2023  -0.35 -1.52 0.81 6693   45.3   30.0 -0.116
+RES(from below) 2024  -0.62 -1.81 0.63 5713   46.5   28.5 -0.130
+RES(from below) 2025  -0.25 -1.43 1.05 6685   46.1   28.7 -0.112
+RES(from below) 2026   1.08 -0.19 2.43 5900   47.9   29.7 -0.090
+           side   yr  Δhold    lo   hi    n  hold%  whip%     f7
+SUP(from above) 2022   0.31 -0.91 1.49 6823   45.4   31.2 -0.154
+SUP(from above) 2023   0.54 -0.55 1.59 6794   48.0   29.9 -0.076
+SUP(from above) 2024   0.07 -1.30 1.30 6209   46.8   28.6 -0.115
+SUP(from above) 2025  -0.98 -1.95 0.10 6964   47.4   29.1 -0.111
+SUP(from above) 2026  -0.81 -2.12 0.41 6025   46.6   29.3 -0.048
