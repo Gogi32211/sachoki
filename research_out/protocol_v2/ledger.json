@@ -2886,6 +2886,22 @@
   }
  },
  {
+  "dir": "sector_etf_short_v1",
+  "name": "SECTOR_ETF_SHORT_V1",
+  "sealed": "2026-11-23",
+  "seal": "609a25314574c0d3",
+  "k": 3,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.S1.": "NULL (first-test STOP)",
+   "tests.S2.": "NULL (first-test STOP)",
+   "tests.S3.": "NULL (first-test STOP)",
+   "verdict": "0/3 SUPPORTED \u00b7 S1 NULL (first-test STOP) \u00b7 S2 NULL (first-test STOP) \u00b7 S3 NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "sector_mass_v1",
   "name": "SECTOR_MASS_V1",
   "sealed": "2026-10-23",
