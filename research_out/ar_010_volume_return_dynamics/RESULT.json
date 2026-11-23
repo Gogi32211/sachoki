@@ -1,0 +1,115 @@
+{
+ "name": "AR_010_VOLUME_RETURN_DYNAMICS",
+ "seal": "bbfbf329a20d3500",
+ "run_at": "2026-11-23 22:09",
+ "stages": {
+  "MINE_join": {
+   "H1_ASYM_VOL_LOSER": {
+    "events": 271848,
+    "on_frame": 271848,
+    "eligible": 96435
+   },
+   "H2_LIQUID_VOL_LOSER": {
+    "events": 222057,
+    "on_frame": 222057,
+    "eligible": 79908
+   }
+  },
+  "MINE": {
+   "H1_ASYM_VOL_LOSER": {
+    "n": 93853,
+    "n_base": 4860660,
+    "arm_A2": -0.018,
+    "base_A2": -0.0,
+    "delta": -0.018,
+    "median_arm": -3.369,
+    "median_base": -1.802,
+    "p_block": 0.46811,
+    "p_day": 0.3938,
+    "years": {
+     "2004": 1.005,
+     "2005": -0.846,
+     "2006": 0.644,
+     "2007": -0.882,
+     "2008": 0.822,
+     "2009": -0.425,
+     "2010": -0.126,
+     "2011": 0.235,
+     "2012": -0.471
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.321,
+    "days": 2219,
+    "tickers": 3940,
+    "delta_wo_top20": 0.152,
+    "delta_trim": -0.227,
+    "bands": {
+     "$8-21": [
+      50167,
+      0.128
+     ],
+     "$21-89": [
+      34757,
+      -0.072
+     ],
+     ">=$89": [
+      8929,
+      -0.618
+     ]
+    },
+    "screen": "STOP"
+   },
+   "H2_LIQUID_VOL_LOSER": {
+    "n": 77933,
+    "n_base": 4876580,
+    "arm_A2": 0.233,
+    "base_A2": -0.004,
+    "delta": 0.237,
+    "median_arm": -2.155,
+    "median_base": -1.82,
+    "p_block": 0.11438,
+    "p_day": 0.002,
+    "years": {
+     "2004": 0.817,
+     "2005": -0.055,
+     "2006": 1.366,
+     "2007": -0.739,
+     "2008": -0.475,
+     "2009": 1.048,
+     "2010": 0.234,
+     "2011": 0.13,
+     "2012": -0.066
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.38,
+    "days": 2206,
+    "tickers": 1690,
+    "delta_wo_top20": -0.008,
+    "delta_trim": 0.183,
+    "bands": {
+     "$8-21": [
+      21069,
+      0.043
+     ],
+     "$21-89": [
+      49952,
+      0.405
+     ],
+     ">=$89": [
+      6912,
+      -0.377
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_ASYM_VOL_LOSER": "STOP",
+  "H2_LIQUID_VOL_LOSER": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.010202
+}

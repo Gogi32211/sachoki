@@ -349,8 +349,13 @@
   "side": "H1 −1 (high-asym ∧ high-volume loser), H2 +1 (low-asym ∧ high-volume loser)",
   "novelty": "critic must check VOLUME_MAGNITUDE (single-bar 1D spike, inverted-U), 'buy quality dips' human edges and ATR matching; the interaction (asymmetry × volume × return sign) is untested by grep llorente → nothing.",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-11-22"
+  "status": "done",
+  "created": "2026-11-22",
+  "critic": "2026-11-23 accept: grep llorente/volume-return/high-volume loser → nothing; GEM1 T1-CapBounce and washout are bar-shape/VIX-conditioned signals, VOLUME_MAGNITUDE is L46-conditioned single-bar — none is the cross-sectional 5-day loser × abnormal 5-day volume × asymmetry interaction. Asymmetry proxy = day-tercile of 60-day median $-volume within the liquid set (no spread/share data pre-2010). Prior: H2 overlaps generic short-term reversal; H1 partly a size effect, harness matches price band × ATR only.",
+  "study": "ar_010_volume_return_dynamics",
+  "seal": "bbfbf329a20d3500",
+  "updated": "2026-11-23 22:11",
+  "verdict": "STOP"
  },
  {
   "id": "I021",
@@ -366,5 +371,35 @@
   "priority": 3,
   "status": "queued",
   "created": "2026-11-22"
+ },
+ {
+  "id": "I022",
+  "slug": "volume_shock_visibility",
+  "title": "Gervais-Kaniel-Mingelgrin high-volume return premium: abnormal-volume week WITHOUT a large price move → booster",
+  "mechanism": "A volume shock raises a stock's visibility; with short-sale constraints and limited attention the newly attracted buyers bid it up over the following month(s) — holders who sold into the unexplained volume (or ignored it) lose to visibility-driven demand. Price-neutral condition separates it from news/momentum.",
+  "source": "Gervais, Kaniel & Mingelgrin (2001) JF 'The high-volume return premium'; Kaniel-Ozoguz-Starks (2012) JFE international replication",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close, volume)"
+  ],
+  "side": "H1 +1 (top-decile 5d volume vs prior 50d, |r5| below the day's median)",
+  "novelty": "grep gervais/volume shock → nothing; critic must check VOLUME_MAGNITUDE (L46 single-bar, signal-conditioned) and I020 (losers only)",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-11-23"
+ },
+ {
+  "id": "I023",
+  "slug": "liquidity_shock",
+  "title": "Bali-Peng-Shen-Tang liquidity shock: Amihud illiquidity of the last month far above its 12-month average → veto",
+  "mechanism": "Investors under-react to a deterioration in a stock's liquidity; the lower liquidity is priced in only gradually, so holders who do not sell lose to those who exit early / demand a higher premium. Persists because liquidity changes are low-salience.",
+  "source": "Bali, Peng, Shen & Tang (2014) RFS 'Liquidity shocks and stock market reactions'",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close, volume)"
+  ],
+  "side": "H1 −1 (top-decile ΔILLIQ), H2 +1 (bottom-decile ΔILLIQ)",
+  "novelty": "grep amihud → check; critic must check I021 turnover CV (variability, not change) and price-band/ATR matching",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-23"
  }
 ]
