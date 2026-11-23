@@ -938,6 +938,11 @@ def _ultra_from_db(req: UltraDBScanRequest):
             _rcl(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db rsi-coil attach skipped", exc_info=True)
+        try:                    # BYY / SYY (2026-11-23, user "Ultra-shic BYY/SYY filtri davamatot"): zone-P89 follow-through, last 2 DB bars
+            from zone_p89_yy import attach_latest as _zyyl
+            _zyyl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db zyy attach skipped", exc_info=True)
         return _sanitize_for_json(result)
     except Exception as exc:
         log.exception("ultra_from_db failed")
@@ -998,6 +1003,11 @@ def ultra_preview(req: UltraDBScanRequest):
             _rcl(result.get("results") or [])
         except Exception:
             log.debug("ultra-preview rsi-coil attach skipped", exc_info=True)
+        try:                    # BYY / SYY (2026-11-23, user "Ultra-shic BYY/SYY filtri davamatot"): zone-P89 follow-through, last 2 DB bars
+            from zone_p89_yy import attach_latest as _zyyl
+            _zyyl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-preview zyy attach skipped", exc_info=True)
         return _sanitize_for_json(result)
     except Exception as exc:
         log.exception("ultra_preview failed")

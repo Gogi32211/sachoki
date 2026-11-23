@@ -20,11 +20,13 @@ import pandas as pd
 
 def _zones_v2(h, l, c, atrp):
     n = len(c); zid = np.full(n, -1)
+    rlo = pd.Series(l).rolling(20).min().to_numpy(); rhi = pd.Series(h).rolling(20).max().to_numpy()
+    c = c.tolist() if hasattr(c, "tolist") else c
     t = 19
     while t < n:
         if not (atrp[t] == atrp[t]):
             t += 1; continue
-        lo = l[t - 19:t + 1].min(); hi = h[t - 19:t + 1].max()
+        lo = rlo[t]; hi = rhi[t]
         if (hi - lo) / c[t] > 3.5 * atrp[t]:
             t += 1; continue
         bk = -1; j = t
@@ -39,6 +41,11 @@ def _zones_v2(h, l, c, atrp):
 
 
 def signals(o, h, l, c):
+    with np.errstate(all="ignore"):
+        return _signals(o, h, l, c)
+
+
+def _signals(o, h, l, c):
     o, h, l, c = (np.asarray(x, float) for x in (o, h, l, c))
     n = len(c)
     out = {}
@@ -74,3 +81,62 @@ def attach_bars(result: list) -> None:
         b = result[q]
         b["zyy"] = sorted({s for s, _, _ in lst})
         b["zyy_info"] = "; ".join(f"{s}: {k} bar(s) after the in-zone P89 of {str(result[t].get('date'))[:10]}" for s, k, t in lst)
+
+
+# ── Ultra (2026-11-23, user "Ultra-shic BYY/SYY filtri davamatot"): the same rule on each ticker's last `bars` daily bars of the app DB
+# (900 = the Superchart's default 300 shown + 600 warm-up, so the two agree). Cached per DB data date; ~0.3 ms per ticker.
+_DB = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__))),
+                                  "data", "studio_analytics.duckdb")
+_CACHE = {"stamp": None, "map": {}}
+
+
+def latest_map(tickers, bars: int = 900, lookback: int = 1) -> dict:
+    """{TICKER: [(code, age_bars, info)]} for BYY / SYY fired on the ticker's last bar (age 0) or the bar before (age 1)."""
+    import duckdb
+    from studio.db import UNIVERSE_PRIORITY_SQL as _UPS
+    tks = sorted({str(t).upper() for t in tickers if t})
+    if not tks:
+        return {}
+    con = duckdb.connect(_DB, read_only=True)
+    try:
+        stamp = str(con.execute("SELECT max(date) FROM bars WHERE universe <> 'index'").fetchone()[0])[:10]
+        if _CACHE["stamp"] != stamp:
+            _CACHE["stamp"], _CACHE["map"] = stamp, {}
+        todo = [t for t in tks if t not in _CACHE["map"]]
+        lo = str((pd.Timestamp(stamp) - pd.Timedelta(days=int(bars * 1.5) + 30)).date())
+        for i in range(0, len(todo), 800):
+            part = pd.DataFrame({"tk": todo[i:i + 800]})
+            con.register("TK", part)
+            df = con.execute(f"""SELECT ticker, date, open, high, low, close FROM bars JOIN TK ON bars.ticker = TK.tk
+                                 WHERE universe <> 'index' AND date >= '{lo}'
+                                 QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY {_UPS}) = 1
+                                 ORDER BY ticker, date""").fetchdf()
+            con.unregister("TK")
+            got = set()
+            for tk, g in df.groupby("ticker", sort=False):
+                g = g.tail(bars); got.add(tk)
+                sig = signals(g.open.to_numpy(float), g.high.to_numpy(float), g.low.to_numpy(float), g.close.to_numpy(float))
+                n = len(g); d = g.date.astype(str).str[:10].to_numpy(); fires = []
+                for q, lst in sig.items():
+                    age = int(n - 1 - q)
+                    if age <= lookback:
+                        fires += [(str(s), age, f"{s} {d[q]}: {int(k)} bar(s) after the in-zone P89 of {d[t]}") for s, k, t in lst]
+                _CACHE["map"][tk] = fires
+            for tk in set(todo[i:i + 800]) - got:
+                _CACHE["map"][tk] = []
+    finally:
+        con.close()
+    return {t: _CACHE["map"].get(t, []) for t in tks}
+
+
+def attach_latest(results: list) -> None:
+    """Ultra rows: r['zyy'] (codes fired on the ticker's last DB bar or the one before), r['zyy_age'], r['zyy_info'].
+    Used by /api/ultra-scan/results, /api/studio/ultra-from-db and /api/studio/ultra-preview (DB bars = last completed session)."""
+    if not results:
+        return
+    zm = latest_map([r.get("ticker") for r in results])
+    for r in results:
+        f = zm.get((r.get("ticker") or "").upper())
+        if f:
+            r["zyy"] = sorted({c for c, _, _ in f}); r["zyy_age"] = int(min(a for _, a, _ in f))
+            r["zyy_info"] = "; ".join(i for _, _, i in f)
