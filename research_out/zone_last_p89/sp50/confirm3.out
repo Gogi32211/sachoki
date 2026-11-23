@@ -1,0 +1,6 @@
+share GOOD | confirm 16.4 n 1194 | GOOD | no confirm 3.4 n 1281
+share BAD_LAST | confirm 4.8 | no confirm 22.7
+confirm (enter t+4 open)       n  1194  Book60 raw mean +2.74 median +2.78  market-excess +2.14  hit 52%
+no confirm                     n  1281  Book60 raw mean +2.82 median +2.39  market-excess +2.13  hit 51%
+all in-zone P89 (enter t+1)    n  2475  Book60 raw mean +2.53 median +1.89  market-excess +1.89  hit 51%
+P89-entry (t+1) for the confirmed ones: 4.42 | for the unconfirmed: 0.76
