@@ -1,0 +1,249 @@
+family,signal,n_good,good_%,other_%,ratio
+Superchart,tz_bull,234,100.0,100.0,1.0
+Superchart,sig_t,234,100.0,100.0,1.0
+Superchart,sig_p89,234,100.0,99.4,1.01
+Superchart,sig_any_p,234,100.0,99.7,1.0
+Superchart,price_gt_89,234,100.0,99.6,1.0
+Superchart,sig_not_ext,234,100.0,100.0,1.0
+Superchart,prebreak_v2,234,100.0,100.0,1.0
+Superchart,prebreak_v3,234,100.0,100.0,1.0
+Superchart,u_n,231,98.7,99.0,1.0
+Superchart,sig_tz,228,97.4,97.6,1.0
+Superchart,sig_conso,227,97.0,98.2,0.99
+Superchart,wt_valid_tr,208,88.9,81.2,1.09
+Superchart,price_gt_50,199,85.0,70.9,1.2
+bar,CLV ≥ 0.67,198,84.6,82.9,1.02
+Superchart,price_gt_20,197,84.2,70.5,1.19
+Superchart,w2_state,179,76.5,68.4,1.12
+Superchart,sig_p55,168,71.8,68.8,1.04
+Superchart,w2_accum,163,69.7,57.3,1.22
+Superchart,psar_bull,156,66.7,49.6,1.34
+combo,combo_sig=CONSO,155,66.2,60.6,1.09
+Superchart,sig_any_f,150,64.1,63.9,1.0
+Superchart,price_gt_200,150,64.1,66.6,0.96
+Superchart,sig_fly_bd,146,62.4,56.2,1.11
+combo,u_sig=U3,146,62.4,46.2,1.35
+Superchart,fly_bd,146,62.4,56.4,1.11
+Superchart,fly_cd,145,62.0,55.8,1.11
+Superchart,sig_fly_cd,145,62.0,55.6,1.11
+combo,fly_sig=FLY,141,60.3,53.6,1.12
+Superchart,sig_fly_ad,141,60.3,54.5,1.11
+Superchart,sig_fly_abcd,141,60.3,53.6,1.12
+Superchart,fly_abcd,141,60.3,53.8,1.12
+Superchart,fly_ad,140,59.8,54.6,1.1
+Superchart,sig_l3,126,53.8,49.4,1.09
+Superchart,bf_buy,123,52.6,42.7,1.23
+bar,vol < 1×,120,51.3,54.2,0.95
+Superchart,phys_s_net,104,44.4,47.7,0.93
+Superchart,sig_l2,103,44.0,47.3,0.93
+L,lsig=L3,99,42.3,36.5,1.16
+Superchart,sig_any_b,99,42.3,42.3,1.0
+L,lsig=L12,96,41.0,45.1,0.91
+Superchart,sig_l1,96,41.0,45.1,0.91
+EMA,P34 same bar,90,38.5,40.1,0.96
+Superchart,wt_lps,85,36.3,35.0,1.04
+Superchart,sig_tz2,85,36.3,37.2,0.98
+Superchart,price_lt_200,84,35.9,33.4,1.08
+combo,ult_sig=4BF,83,35.5,27.5,1.29
+Superchart,sig_be_any,80,34.2,35.8,0.96
+Superchart,psar_bear,78,33.3,50.4,0.66
+Superchart,d_surge_bull,73,31.2,29.7,1.05
+Superchart,pb_lvbo,68,29.1,19.1,1.52
+🏛 TR,🏛 phase B,66,28.2,30.8,0.92
+Superchart,sig_t2g,65,27.8,19.6,1.42
+TZ,tz=T2G,65,27.8,19.6,1.42
+Superchart,bo_up,63,26.9,25.0,1.08
+Superchart,sig_p3,59,25.2,27.7,0.91
+Superchart,pb_follow_confirm,59,25.2,19.5,1.3
+🏛 TR,🏛 phase C,59,25.2,23.2,1.09
+Superchart,be_up,57,24.4,22.9,1.06
+combo,u_sig=U9,54,23.1,27.0,0.85
+🏛 TR,🏛 phase D,52,22.2,20.2,1.1
+Superchart,sig_f7,51,21.8,15.2,1.43
+Superchart,sig_tz3,51,21.8,10.8,2.02
+Superchart,d_vd_div_bull,51,21.8,21.1,1.03
+Superchart,sig_f1,49,20.9,22.0,0.95
+Superchart,bx_up,49,20.9,20.7,1.01
+Superchart,eb_bull,46,19.7,20.4,0.96
+Superchart,sig_eb_up,46,19.7,20.6,0.95
+Superchart,sig_tz_flip,45,19.2,9.4,2.04
+Superchart,vbo_up,45,19.2,18.8,1.02
+Superchart,d_blast_bull,43,18.4,12.7,1.45
+combo,b_sig=B2,41,17.5,17.2,1.02
+Superchart,sig_b2,41,17.5,17.3,1.01
+Superchart,sig_ca,40,17.1,17.3,0.99
+Superchart,sig_f3,39,16.7,14.4,1.16
+Superchart,sweet_spot_active,38,16.2,10.2,1.59
+Superchart,sig_p66,38,16.2,15.1,1.07
+Superchart,hilo_buy,38,16.2,25.3,0.64
+TZ,tz=T1,37,15.8,14.8,1.07
+Superchart,sig_t1,37,15.8,14.8,1.07
+Superchart,gog1,37,15.8,17.3,0.91
+Superchart,d_flip_bull,37,15.8,12.2,1.3
+Superchart,price_lt_20,37,15.8,29.5,0.54
+bar,close above box top,36,15.4,7.5,2.05
+Superchart,price_lt_50,35,15.0,29.0,0.52
+Superchart,sig_flp_up,35,15.0,12.2,1.22
+Superchart,sig_cd,35,15.0,5.5,2.74
+TZ,tz=T4,34,14.5,15.9,0.92
+Superchart,sig_t4,34,14.5,15.9,0.92
+Superchart,sig_wk_up,34,14.5,13.2,1.1
+Superchart,sig_cci0r,34,14.5,10.1,1.44
+Superchart,sig_p50,32,13.7,11.9,1.15
+Superchart,svs,31,13.2,10.4,1.27
+combo,u_sig=U6,31,13.2,25.8,0.51
+Superchart,sig_l4,31,13.2,15.7,0.84
+Superchart,svs_raw,31,13.2,10.4,1.27
+Superchart,sig_l_any,31,13.2,15.7,0.84
+Superchart,sig_svs,31,13.2,10.4,1.27
+prev TZ,tz_prev=Z2G,30,12.8,12.7,1.01
+combo,ult_sig=EB↑ 4BF,29,12.4,11.9,1.04
+bar,vol 1.5-2.5×,28,12.0,10.4,1.15
+Superchart,g1l,28,12.0,11.1,1.08
+Superchart,l34,27,11.5,12.9,0.9
+Superchart,late_warning,27,11.5,8.6,1.34
+Superchart,ev_l34,27,11.5,12.9,0.9
+prev TZ,tz_prev=T2G,27,11.5,8.1,1.42
+TZ,tz=T2,27,11.5,14.9,0.77
+Superchart,sig_t2,27,11.5,14.9,0.77
+L,lsig=L34,27,11.5,12.9,0.9
+combo,b_sig=B7,26,11.1,7.6,1.47
+🏛 TR,🏛 LPSY (bar or 3 before),26,11.1,9.6,1.16
+Superchart,sig_b7,26,11.1,7.9,1.4
+Superchart,pb_fly_cd_c,25,10.7,8.9,1.2
+Superchart,para_prep,25,10.7,14.9,0.72
+Superchart,sig_para_prep,25,10.7,14.9,0.72
+Superchart,sig_abs,25,10.7,9.2,1.17
+🏛 TR,🏛 LPS (bar or 3 before),23,9.8,9.4,1.05
+Superchart,sig_p2,22,9.4,7.1,1.32
+Superchart,sig_seq_bcont,22,9.4,8.0,1.18
+combo,combo_sig=HILO↑ CONSO,21,9.0,13.9,0.65
+Superchart,load,21,9.0,9.8,0.92
+Superchart,pb_pp_rtv,21,9.0,11.3,0.8
+Superchart,sig_f6,20,8.5,6.5,1.31
+Superchart,sig_t3,20,8.5,9.5,0.9
+TZ,tz=T3,20,8.5,9.5,0.9
+Superchart,sig_t6,20,8.5,6.6,1.3
+TZ,tz=T6,20,8.5,6.6,1.3
+prev TZ,tz_prev=Z2,19,8.1,8.9,0.92
+Superchart,sig_f4,19,8.1,8.5,0.95
+Superchart,sig_pp,18,7.7,8.8,0.87
+combo,combo_sig=SVS CONSO,18,7.7,5.9,1.3
+Superchart,sig_clm,17,7.3,4.7,1.54
+prev TZ,tz_prev=T2,17,7.3,4.6,1.57
+Superchart,w2_break,16,6.8,11.1,0.62
+Superchart,sig_f11,16,6.8,7.3,0.93
+🏛 TR,🏛 SPRING (bar or 3 before),16,6.8,11.3,0.6
+🏛 TR,🏛 UT (bar or 3 before),15,6.4,5.0,1.27
+Superchart,sig_cci,15,6.4,6.4,1.0
+Superchart,d_vd_div_bear,15,6.4,5.7,1.12
+Superchart,sig_260308,14,6.0,4.1,1.47
+Superchart,sig_strong,14,6.0,5.7,1.05
+Superchart,um_2809,14,6.0,6.8,0.88
+Superchart,ad_fresh,14,6.0,12.7,0.47
+prev TZ,tz_prev=T3,14,6.0,5.2,1.14
+Superchart,sig_fbo_up,13,5.6,9.1,0.61
+Superchart,fbo_bull,13,5.6,9.0,0.62
+Superchart,d_strong_bull,13,5.6,2.6,2.16
+prev TZ,tz_prev=T9,13,5.6,4.7,1.18
+Superchart,sig_g11,13,5.6,4.9,1.13
+prev TZ,tz_prev=T1G,12,5.1,3.2,1.59
+Superchart,sig_rh,12,5.1,2.5,2.07
+Superchart,prebreak_watch,12,5.1,6.3,0.81
+Superchart,phys_e_release,11,4.7,4.8,0.99
+combo,ult_sig=FBO↑,11,4.7,6.7,0.7
+prev TZ,tz_prev=Z3,11,4.7,4.3,1.08
+Superchart,rtv,11,4.7,8.5,0.55
+TZ,tz=T9,10,4.3,6.1,0.7
+Superchart,sig_b1,10,4.3,6.7,0.64
+Superchart,ad_cluster,10,4.3,4.9,0.86
+combo,b_sig=B1,10,4.3,6.1,0.7
+Superchart,sig_t9,10,4.3,6.1,0.7
+combo,g_sig=G11,10,4.3,3.6,1.17
+TZ,tz=T1G,9,3.8,7.3,0.52
+Superchart,wt_spring,9,3.8,2.6,1.5
+prev TZ,tz_prev=Z1,9,3.8,5.0,0.76
+prev TZ,tz_prev=Z9,9,3.8,5.0,0.77
+Superchart,sig_va,9,3.8,3.5,1.11
+Superchart,sig_g1,9,3.8,3.5,1.1
+prev TZ,tz_prev=T5,9,3.8,3.8,1.02
+prev TZ,tz_prev=T1,9,3.8,5.4,0.71
+Superchart,prebreak_v4,9,3.8,3.6,1.06
+Superchart,sig_t1g,9,3.8,7.3,0.52
+🏛 TR,🏛 UT(B) (bar or 3 before),9,3.8,2.7,1.45
+combo,combo_sig=UM CONSO,8,3.4,3.5,0.98
+Superchart,para_start,8,3.4,3.8,0.9
+Superchart,sig_l5,8,3.4,2.3,1.49
+combo,combo_sig=RTV HILO↑ CONSO,8,3.4,7.1,0.48
+combo,ult_sig=EB↑ 4BF 260308,8,3.4,0.8,4.07
+prev TZ,tz_prev=T4,8,3.4,3.6,0.94
+Superchart,sig_para_start,8,3.4,3.8,0.9
+combo,ult_sig=EB↑,7,3.0,6.3,0.47
+🏛 TR,🏛 phase E,7,3.0,3.0,0.99
+prev TZ,tz_prev=Z1G,7,3.0,3.6,0.82
+Superchart,sig_para_plus,7,3.0,3.4,0.88
+prev TZ,tz_prev=Z4,7,3.0,5.2,0.58
+L,lsig=L25,7,3.0,1.9,1.56
+Superchart,sig_f10,7,3.0,4.1,0.73
+Superchart,para_plus,7,3.0,3.4,0.88
+combo,b_sig=B11,6,2.6,1.3,1.96
+combo,g_sig=G1,6,2.6,2.2,1.14
+Superchart,sig_best,6,2.6,2.3,1.1
+Superchart,d_cd_bear,6,2.6,3.0,0.84
+Superchart,bb_brk,6,2.6,1.1,2.29
+Superchart,sig_b3,6,2.6,3.0,0.84
+Superchart,g1c,6,2.6,5.2,0.49
+Superchart,sig_b11,6,2.6,1.5,1.72
+Superchart,wt_evr,6,2.6,2.8,0.93
+Superchart,sig_blue,6,2.6,3.3,0.77
+🏛 TR,🏛 SOS (bar or 3 before),5,2.1,0.9,2.41
+Superchart,sig_t12,5,2.1,0.6,3.52
+Superchart,wvf_spike,5,2.1,4.5,0.48
+Superchart,sig_b8,5,2.1,3.8,0.56
+prev TZ,tz_prev=Z5,5,2.1,2.5,0.85
+combo,b_sig=B3,5,2.1,3.0,0.72
+Superchart,d_div_bear,5,2.1,3.1,0.69
+Superchart,pb_wvf_confirm,5,2.1,4.3,0.5
+bar,vol ≥ 2.5×,5,2.1,1.4,1.48
+prev TZ,tz_prev=Z10,5,2.1,2.6,0.83
+prev TZ,tz_prev=T6,5,2.1,1.8,1.17
+prev TZ,tz_prev=Z11,5,2.1,2.3,0.93
+Superchart,sig_f2,5,2.1,5.7,0.38
+TZ,tz=T12,5,2.1,0.6,3.52
+combo,g_sig=G4,4,1.7,3.3,0.52
+🏛 TR,🏛 BC (bar or 3 before),4,1.7,0.7,2.44
+Superchart,sig_t5,4,1.7,2.8,0.61
+🏛 TR,🏛 ST(B) (bar or 3 before),4,1.7,2.1,0.81
+L,lsig=L46,4,1.7,2.7,0.64
+combo,fly_sig=FLY-CD,4,1.7,2.2,0.78
+Superchart,sig_nd_vabs,4,1.7,1.6,1.05
+Superchart,sig_g4,4,1.7,3.3,0.52
+prev TZ,tz_prev=Z7,4,1.7,0.9,1.93
+Superchart,sig_b10,4,1.7,2.1,0.8
+Superchart,sig_bc,4,1.7,1.4,1.22
+prev TZ,tz_prev=T10,4,1.7,1.7,1.02
+combo,b_sig=B8,4,1.7,3.5,0.49
+Superchart,sig_l6,4,1.7,2.7,0.64
+TZ,tz=T5,4,1.7,2.8,0.61
+Superchart,sig_cw,4,1.7,4.5,0.38
+Superchart,l43,4,1.7,2.7,0.64
+combo,combo_sig=BB↑ SVS CONSO,4,1.7,0.9,1.93
+Superchart,ub_early,4,1.7,1.6,1.08
+Superchart,ev_l43,4,1.7,2.7,0.64
+Superchart,seq_l34_eb,4,1.7,1.9,0.92
+Superchart,three_g,3,1.3,0.7,1.96
+Superchart,sig_para_retest,3,1.3,0.8,1.62
+🏛 TR,🏛 phase A,3,1.3,2.8,0.45
+Superchart,sig_3g,3,1.3,0.7,1.96
+prev TZ,tz_prev=Z6,3,1.3,3.2,0.4
+Superchart,vix_range,3,1.3,4.8,0.27
+Superchart,sig_ns_vabs,3,1.3,1.4,0.89
+combo,g_sig=G2,3,1.3,2.4,0.53
+Superchart,sig_g2,3,1.3,2.4,0.53
+combo,b_sig=B10,3,1.3,1.7,0.74
+Superchart,para_retest,3,1.3,0.8,1.62
+combo,ult_sig=4BF 260308,3,1.3,1.4,0.92
+Superchart,sig_ccib,3,1.3,1.0,1.31
+combo,combo_sig=HILO↑ UM CONSO,3,1.3,0.9,1.37
+Superchart,sig_fri43,3,1.3,0.7,1.83
+combo,g_sig=G1 G11,3,1.3,1.3,1.02
