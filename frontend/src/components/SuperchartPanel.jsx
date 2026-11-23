@@ -1153,7 +1153,7 @@ const ROWS = [
     getSigs: (b) => {
       const f = b.fly ?? []
       const fly = b.fly_fresh && f.length ? [`✦${f[0]}`, ...f.slice(1)] : f
-      // BYY / SYY (2026-11-23, user): in-zone P89 follow-through ≤ 3 bars — backend/zone_p89_yy.py, own field b.zyy, display only
+      // BYY / SYY / NYY (2026-11-23, user): in-zone P89 follow-through ≤ 3 bars — backend/zone_p89_yy.py, own field b.zyy, display only
       return [...fly, ...(b.edges ?? []), ...(b.zyy ?? [])]   // FLY leads whenever the bar has one
     },
     // ↺ (WEEKLY_CTX_V1 C, 2026-10-24): this setup ALREADY fired on the previous week's WEEKLY bar → the daily fire is
@@ -1167,6 +1167,10 @@ const ROWS = [
           + `${b?.zyy_info ?? ''}\nDisplay only, NOT a validated edge. 50 S&P names 2004-26 (survivor list, descriptive): 54 % of in-zone P89 get a BYY; `
           + `15 % of them are the zone's last P89 before an UP exit (3-5 % otherwise). Book60 from the BYY bar +2.4 % — no better than buying the P89 itself; `
           + `the difference is already in the price by then.`
+      if (s === 'NYY')
+        return `NYY — neither: within 3 bars of an in-zone P89 ONE bar both traded under the P89 bar's low and closed above its high `
+          + `(outside bar = spring + reclaim in one bar; often a new P89 itself, so read the next chip: NYY→BYY / NYY→SYY). ${b?.zyy_info ?? ''}\n`
+          + `Display only. Rare: 44 in 50 S&P names 2004-26 (~2 % of the chips); within 5 bars 18 → BYY, 2 → SYY, 22 nothing. Too few to judge.`
       if (s === 'SYY')
         return `SYY — the in-zone P89 failed: a close back under the P89 bar's low within 3 bars. ${b?.zyy_info ?? ''}\n`
           + `Display only, NOT a short. 50 S&P names 2004-26 (descriptive): 23 % of in-zone P89; 39 % of them are the last P89 before a DOWN zone exit `
@@ -1190,6 +1194,8 @@ const ROWS = [
     },
     chipCls: (s, b) => s === 'BYY'
       ? 'bg-sky-900 text-sky-200 ring-1 ring-sky-500/50'
+      : s === 'NYY'
+      ? 'bg-stone-800 text-amber-200 ring-1 ring-amber-400/40'
       : s === 'SYY'
       ? 'bg-rose-950 text-rose-200 ring-1 ring-rose-500/40'
       : s.startsWith('✦')

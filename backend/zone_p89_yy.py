@@ -7,6 +7,8 @@ P89 = open < EMA89(close) < close (span 89, adjust=False; first 200 bars ignored
 For an in-zone P89 on bar t, scan q = t+1..t+3:
   BYY  on the first q with close[q] > high[t] and no low below low[t] on t+1..q  (the P89 bar held and was taken out upward)
   SYY  on the first q with close[q] < low[t], before any BYY                    (closed back under the P89 bar)
+  NYY  on the first q that BOTH trades under low[t] and closes above high[t]    (outside bar: spring + reclaim in one bar; user
+       2026-11-23 "arc iqit da arc aqet" — neither; lets NYY→BYY / NYY→SYY sequences be read, the NYY bar is often a new P89)
 Stamped on bar q = known at q's close (no history rewritten). Computed on the bars the chart fetched (incl. the 600-bar warm-up),
 like 🏛 TR, so a zone near the very first fetched bar can differ with the window.
 
@@ -63,8 +65,8 @@ def _signals(o, h, l, c):
             q = t + k
             if q >= n:
                 break
-            if l[q] < l[t] and c[q] > h[t]:                      # outside bar: undercut and take-out on the same bar → neither
-                break
+            if l[q] < l[t] and c[q] > h[t]:                      # NYY: undercut AND take-out on the same bar (spring + reclaim, outside bar)
+                out.setdefault(q, []).append(("NYY", k, t)); break
             if c[q] > h[t] and not (l[t + 1:q + 1] < l[t]).any():
                 out.setdefault(q, []).append(("BYY", k, t)); break
             if c[q] < l[t]:
