@@ -1,5 +1,16 @@
 [
  {
+  "dir": "acc_veto_fwd",
+  "name": "ACC_VETO_FWD",
+  "sealed": "2026-11-22",
+  "seal": "8f96c382e6b71b62",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "acctr_fwd_v1",
   "name": "ACCTR_FWD_V1",
   "sealed": "2026-10-25",
@@ -141,6 +152,21 @@
    "H1_DNBETA_TOP": "STOP",
    "H2_DNBETA_BOTTOM": "NULL",
    "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "ar_009_long_term_reversal",
+  "name": "AR_009_LONG_TERM_REVERSAL",
+  "sealed": "2026-11-22",
+  "seal": "6edc421b018a6e16",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_LTR_LOSER": "STOP",
+   "H2_LTR_WINNER": "STOP",
+   "verdict": "STOP"
   }
  },
  {
@@ -1295,6 +1321,20 @@
   }
  },
  {
+  "dir": "gc_zone_up_v1",
+  "name": "GC_ZONE_UP_V1",
+  "sealed": "2026-11-22",
+  "seal": "8c64e2d4748e28cc",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP \u2014 not read)"
+  }
+ },
+ {
   "dir": "gex_fwd_v1",
   "name": "GEX_FWD_V1",
   "sealed": "2026-10-25",
@@ -1304,6 +1344,22 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "h1_inside_d_v1",
+  "name": "H1_INSIDE_D_V1",
+  "sealed": "2026-11-23",
+  "seal": "6531359081111925",
+  "k": 3,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL",
+   "tests.H3.": "NULL (first-test STOP)",
+   "verdict": "0/3 SUPPORTED \u00b7 H1 NULL (first-test STOP) \u00b7 H2 NULL \u00b7 H3 NULL (first-test STOP)"
+  }
  },
  {
   "dir": "hb15_hist_v1",
@@ -1321,6 +1377,17 @@
    "tests.H2_HB15_ATRQ5.pooled.": "WEAK",
    "tests.H2_HB15_ATRQ5.": "STOP"
   }
+ },
+ {
+  "dir": "heavy_breakdown_fwd",
+  "name": "HEAVY_BREAKDOWN_FWD",
+  "sealed": "2026-11-22",
+  "seal": "a78485c4b4de77d1",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
  },
  {
   "dir": "hhz_multi_v1",
@@ -1485,6 +1552,34 @@
   "verdicts": {
    "T1_series": "FAIL",
    "T2_trade": "FAIL"
+  }
+ },
+ {
+  "dir": "l34_cont_zone_v1",
+  "name": "L34_CONT_ZONE_V1",
+  "sealed": "2026-11-22",
+  "seal": "164c6dfc1d013fbd",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP \u2014 not read)"
+  }
+ },
+ {
+  "dir": "l34cont_hist_v1",
+  "name": "L34CONT_HIST_V1",
+  "sealed": "2026-11-22",
+  "seal": "4573fdba7af898c0",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP: data path)",
+   "tests.H2.": "NULL (first-test STOP \u2014 not read)"
   }
  },
  {
@@ -1860,6 +1955,20 @@
   }
  },
  {
+  "dir": "p89_p34_reclaim_v1",
+  "name": "P89_P34_RECLAIM_V1",
+  "sealed": "2026-11-22",
+  "seal": "20fd49f8b4e53085",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL",
+   "tests.H2.": "NULL"
+  }
+ },
+ {
   "dir": "pb_exhaust_v1",
   "name": "PB_EXHAUST_RECLAIM_V1",
   "sealed": "2026-10-26",
@@ -2120,6 +2229,20 @@
    "tests.H_F1.": "NULL (STOP: first test)",
    "tests.H_F2.": "NULL (STOP: first test)",
    "tests.H_F3.": "NULL (STOP: first test)"
+  }
+ },
+ {
+  "dir": "reacc_tight_v1",
+  "name": "REACC_TIGHT_V1",
+  "sealed": "2026-11-22",
+  "seal": "582d94bbc65f531f",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP \u2014 not read)"
   }
  },
  {
@@ -4079,6 +4202,23 @@
   }
  },
  {
+  "dir": "zone_accum_v1",
+  "name": "ZONE_ACCUM_V1",
+  "sealed": "2026-11-22",
+  "seal": "60b8d4bf66048b45",
+  "k": 5,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.": "NULL (data contract FAIL \u2014 not read)",
+   "tests.H5.": "NULL (data contract FAIL \u2014 not read)",
+   "tests.H2.": "NULL (first-test STOP)",
+   "tests.H3.": "NULL",
+   "tests.H4.": "WEAK"
+  }
+ },
+ {
   "dir": "zone_cv_v1",
   "name": "ZONE_CV_V1",
   "sealed": "2026-11-10",
@@ -4093,6 +4233,20 @@
   }
  },
  {
+  "dir": "zone_heavy_breakdown_v1",
+  "name": "ZONE_HEAVY_BREAKDOWN_V1",
+  "sealed": "2026-11-22",
+  "seal": "deea518224982d4f",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "SUPPORTED",
+   "tests.H2.": "NULL (H2 dropped: < 2 % of fires after a heavy breakdown)"
+  }
+ },
+ {
   "dir": "zone_p89_repeat_v1",
   "name": "ZONE_P89_REPEAT_V1",
   "sealed": "2026-11-21",
@@ -4104,6 +4258,31 @@
   "verdicts": {
    "tests.H1.": "NULL (first-test STOP)",
    "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
+  "dir": "zone_p89p34_fwd",
+  "name": "ZONE_P89P34_FWD",
+  "sealed": "2026-11-22",
+  "seal": "a8f2af3752f3009d",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "zone_spring_upctx_v1",
+  "name": "ZONE_SPRING_UPCTX_V1",
+  "sealed": "2026-11-22",
+  "seal": "9e8d3e4e8ae610ba",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL",
+   "tests.H2.": "NULL"
   }
  },
  {
