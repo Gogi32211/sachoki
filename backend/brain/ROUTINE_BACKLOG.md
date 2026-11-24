@@ -138,3 +138,8 @@ the user's explicit yes — put the question in the notes and skip to the next i
   (11th / 18th percentile of own runs) — V2 🟢 only means "no longer significantly below own runs", 5 days after the user
   approved the ×0.5 cuts (11-18). Fix: loopclose writes "აღარ არის სანდოდ სუსტი, მაგრამ ჯერ კიდევ მინუსშია (post) — მოვხსნათ
   თუ დაველოდოთ?" when post mean < 0; the rule that raises the proposal is unchanged (user decides). Re-run: both open texts updated.
+
+- [x] 2026-11-24 — **STORIES.md never named the prediction key** (found by the routine). Evidence: the playbook lists
+  `close_below {level, bars}` etc. but not the dict key; brain/stories.py validates `p["kind"]`, and today's run first wrote
+  `type` (would have been rejected by `record`). Fix: STORIES.md step 3 shows the exact shape (`{"kind": …, "level": …, "bars": …}`)
+  and that a wrong key is rejected. Verified: `stories record` → added 20, errors []. Doc-only change.

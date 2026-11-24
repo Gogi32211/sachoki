@@ -16,6 +16,8 @@ settle automatically. Report-only — stories never change a trade.
 3. Each story ends in ONE prediction (bars 1-10, counted after story_bar; levels relative to story_bar):
    `close_below` {level, bars} · `close_above` {level, bars} · `low_holds` {level, bars} · `return_over` {bars, pct} ·
    `return_under` {bars, pct}; level = "signal_low" | "signal_high" | "signal_open" | "signal_close" | a price.
+   Shape (the key is `kind`, not `type` — brain/stories.py validates it): `{"kind": "low_holds", "level": "signal_low", "bars": 5}`,
+   `{"kind": "return_over", "bars": 5, "pct": 3}`. A wrong key is rejected by `record` (`errors`), not silently fixed.
    The two predictions should be able to disagree (e.g. ours `low_holds` signal_low 5 vs contra `close_below` signal_low 5).
 4. `lean` ("ours" | "contra"), `confidence` 0.5-0.9, `why` (one sentence: the fact that tipped it).
 5. Write reports/brain_daily/stories_today.json as a JSON array of
