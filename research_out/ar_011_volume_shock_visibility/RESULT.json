@@ -1,0 +1,115 @@
+{
+ "name": "AR_011_VOLUME_SHOCK_VISIBILITY",
+ "seal": "7aea1b1df6ec734a",
+ "run_at": "2026-11-24 22:09",
+ "stages": {
+  "MINE_join": {
+   "H1_VOL_SHOCK_HIGH": {
+    "events": 83086,
+    "on_frame": 83086,
+    "eligible": 28190
+   },
+   "H2_VOL_SHOCK_LOW": {
+    "events": 166359,
+    "on_frame": 166359,
+    "eligible": 59329
+   }
+  },
+  "MINE": {
+   "H1_VOL_SHOCK_HIGH": {
+    "n": 27380,
+    "n_base": 4927133,
+    "arm_A2": 0.04,
+    "base_A2": -0.001,
+    "delta": 0.041,
+    "median_arm": -1.377,
+    "median_base": -1.829,
+    "p_block": 0.35273,
+    "p_day": 0.33333,
+    "years": {
+     "2004": -0.079,
+     "2005": -0.783,
+     "2006": 0.599,
+     "2007": -0.142,
+     "2008": 0.137,
+     "2009": -0.427,
+     "2010": 0.188,
+     "2011": 0.32,
+     "2012": 0.454
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.353,
+    "days": 441,
+    "tickers": 4703,
+    "delta_wo_top20": -0.109,
+    "delta_trim": 0.096,
+    "bands": {
+     "$8-21": [
+      9312,
+      0.218
+     ],
+     "$21-89": [
+      15939,
+      -0.043
+     ],
+     ">=$89": [
+      2129,
+      -0.109
+     ]
+    },
+    "screen": "STOP"
+   },
+   "H2_VOL_SHOCK_LOW": {
+    "n": 57797,
+    "n_base": 4896716,
+    "arm_A2": -0.1,
+    "base_A2": 0.001,
+    "delta": -0.101,
+    "median_arm": -1.822,
+    "median_base": -1.826,
+    "p_block": 0.15137,
+    "p_day": 0.07446,
+    "years": {
+     "2004": 0.188,
+     "2005": -0.252,
+     "2006": -0.534,
+     "2007": -0.071,
+     "2008": -0.24,
+     "2009": 0.605,
+     "2010": -0.256,
+     "2011": 0.007,
+     "2012": -0.155
+    },
+    "years_sign": "6/9",
+    "years_pos": 6,
+    "max_year_share": 0.354,
+    "days": 444,
+    "tickers": 4963,
+    "delta_wo_top20": 0.0,
+    "delta_trim": -0.087,
+    "bands": {
+     "$8-21": [
+      19952,
+      -0.086
+     ],
+     "$21-89": [
+      33377,
+      -0.086
+     ],
+     ">=$89": [
+      4468,
+      -0.28
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_VOL_SHOCK_HIGH": "STOP",
+  "H2_VOL_SHOCK_LOW": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.010202
+}

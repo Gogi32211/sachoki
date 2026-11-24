@@ -1,48 +1,19 @@
 {
- "at": "2026-11-23 22:11",
- "studies": 10,
+ "at": "2026-11-24 22:10",
+ "studies": 11,
  "verdicts": {
   "NULL": 4,
-  "STOP": 6
+  "STOP": 7
  },
  "queue": {
-  "done": 10,
+  "done": 11,
   "rejected_by_critic": 9,
-  "queued": 4
+  "queued": 3
  },
  "alpha_wealth": 0.010202,
  "verify_tests": 4,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-19 23:42",
-   "study": "ar_006_price_delay_neglect",
-   "name": "AR_006_PRICE_DELAY_NEGLECT",
-   "idea_id": "I014",
-   "question": "Do stocks in the day's top decile of Hou-Moskowitz price delay D1 (share of their 52-week return variance explained only by LAGGED market returns) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR quintile matched?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_DELAY_TOP": "STOP",
-    "H2_DELAY_BOTTOM": "STOP"
-   },
-   "mine": {
-    "H1_DELAY_TOP": {
-     "delta": -0.175,
-     "p_block": 0.78004,
-     "years_sign": "5/9",
-     "n": 423131
-    },
-    "H2_DELAY_BOTTOM": {
-     "delta": 0.11,
-     "p_block": 0.72226,
-     "years_sign": "4/9",
-     "n": 425045
-    }
-   },
-   "verify": null,
-   "wealth": 0.012761,
-   "minutes": 1.9
-  },
   {
    "at": "2026-11-20 22:10",
    "study": "ar_007_tax_loss_january_rebound",
@@ -159,6 +130,35 @@
    "verify": null,
    "wealth": 0.010202,
    "minutes": 1.7
+  },
+  {
+   "at": "2026-11-24 22:10",
+   "study": "ar_011_volume_shock_visibility",
+   "name": "AR_011_VOLUME_SHOCK_VISIBILITY",
+   "idea_id": "I022",
+   "question": "Among the day's liquid names on a Friday, do stocks whose last-week volume is in the top decile relative to their prior 10 weeks, while their 5-day price move is no larger than the day's median, out-perform (and bottom-decile volume names under-perform) the rest of the eligible universe over the Book 60-bar trade, with price band and ATR-quintile matched?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_VOL_SHOCK_HIGH": "STOP",
+    "H2_VOL_SHOCK_LOW": "STOP"
+   },
+   "mine": {
+    "H1_VOL_SHOCK_HIGH": {
+     "delta": 0.041,
+     "p_block": 0.35273,
+     "years_sign": "5/9",
+     "n": 27380
+    },
+    "H2_VOL_SHOCK_LOW": {
+     "delta": -0.101,
+     "p_block": 0.15137,
+     "years_sign": "6/9",
+     "n": 57797
+    }
+   },
+   "verify": null,
+   "wealth": 0.010202,
+   "minutes": 1.6
   }
  ]
 }

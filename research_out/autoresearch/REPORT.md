@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-10 studies · {'NULL': 4, 'STOP': 6} · queue {'done': 10, 'rejected_by_critic': 9, 'queued': 4} · alpha wealth 0.010202 (start 0.025) · VERIFY tests 4
+11 studies · {'NULL': 4, 'STOP': 7} · queue {'done': 11, 'rejected_by_critic': 9, 'queued': 3} · alpha wealth 0.010202 (start 0.025) · VERIFY tests 4
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-11-24 22:10 | ar_011_volume_shock_visibility | Among the day's liquid names on a Friday, do stocks whose last-week volume is in the top d | STOP | H1_VOL_SHOCK_HIGH 0.041/0.35273; H2_VOL_SHOCK_LOW -0.101/0.15137 |  |
 | 2026-11-23 22:11 | ar_010_volume_return_dynamics | Among the day's liquid 5-day losers (bottom decile) traded on abnormally high volume (top  | STOP | H1_ASYM_VOL_LOSER -0.018/0.46811; H2_LIQUID_VOL_LOSER 0.237/0.11438 |  |
 | 2026-11-22 22:11 | ar_009_long_term_reversal | Do stocks in the day's bottom decile of the 12-month return that ended one year ago (month | STOP | H1_LTR_LOSER -0.183/0.78684; H2_LTR_WINNER 0.424/0.96601 |  |
 | 2026-11-21 22:14 | ar_008_downside_beta | Do stocks in the day's top decile of 252-day downside-minus-upside beta (vs the equal-weig | NULL | H1_DNBETA_TOP -0.049/0.58328; H2_DNBETA_BOTTOM -0.32/0.09318 | H2_DNBETA_BOTTOM -0.027/0.45631 (0.002552) |
@@ -41,5 +42,5 @@
 | I019 | rejected_by_critic | Quarter-end window dressing: quarter-to-date loser decile on the last 5 sessions of Mar/Ju | 3 |
 | I020 | done | Llorente-Michaely-Saar-Wang: 5-day losers on abnormally HIGH volume in high-asymmetry name | 2 |
 | I021 | queued | Chordia-Subrahmanyam-Anshuman: high coefficient of variation of 12-month $-volume → lower  | 3 |
-| I022 | queued | Gervais-Kaniel-Mingelgrin high-volume return premium: abnormal-volume week WITHOUT a large | 2 |
+| I022 | done | Gervais-Kaniel-Mingelgrin high-volume return premium: abnormal-volume week WITHOUT a large | 2 |
 | I023 | queued | Bali-Peng-Shen-Tang liquidity shock: Amihud illiquidity of the last month far above its 12 | 3 |
