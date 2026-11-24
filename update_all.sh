@@ -71,7 +71,14 @@ SKIPPED=""
 
 # ── [1/2] 1D bars + ULTRA screener rescan (all 3 universes) ────────────────────
 echo "──── [1/2] 1D + ULTRA  (update_db.sh) ────"
-BACKEND_PORT="$PORT" ./update_db.sh || echo "  ⚠ update_db.sh returned non-zero"
+#   2026-11-24: a non-zero update_db.sh (1D delta worker SIGBUS, no bars written) only echoed a
+#   warning, so the run ended "STATUS: PASS" while every 1D-derived store was rebuilt on the old
+#   bars — and the lake contract's bars_fresh could not see it either (lake == app DB, both stale).
+#   No fresh 1D bars = the whole night is stale → FAILED, with the reason in the final line.
+if ! BACKEND_PORT="$PORT" ./update_db.sh; then
+  echo "  ❌ update_db.sh returned non-zero — 1D bars NOT updated; marking the run FAILED"
+  FAILED=1; FAIL_REASON="${FAIL_REASON:+$FAIL_REASON; }1D delta failed (bars not updated)"
+fi
 
 # MOVED AHEAD OF [2/2] (2026-07-28): options have NO history API, so a day missed here is
 # gone FOREVER — and that is not hypothetical: the 07-27 snapshot was lost when the nightly
@@ -439,6 +446,7 @@ else
   STATUS="PASS"; CODE=0
 fi
 echo "════════════════ $(date '+%F %T %Z') DONE — STATUS: $STATUS ════════════════"
+[ -n "${FAIL_REASON:-}" ] && echo "   reason: $FAIL_REASON"
 if [ "$INTRADAY_TRUSTED" != "1" ]; then
   echo "   1H/4H trust gate FAILED; skipped:${SKIPPED:- (none)}"
   echo "   The 1H/4H canonical and everything derived from it are LAST NIGHT'S. Independent"
