@@ -1,0 +1,9 @@
+[   92s] SPY 5839 2003-09-10 2026-11-23
+[   92s] risk-off share 2004-21 0.189
+[   94s] hist candidates 2203508
+[  179s] hist done
+[  180s] prod candidates 635928
+[  195s] prod done
+[  195s] first test {'alpha_riskoff_ann_pct_median': {'MINE': -13.297, 'VERIFY': -30.916}, 'riskoff_days': {'MINE': 627, 'VERIFY': 230}, 'beta_med_riskoff': 0.989, 'hedge_days_share': 0.189, 'STOP': True}
+[  195s] H1 HEDGE vs VT STOP {'vs': 'VT', 'sharpe_better': 0, 'sharpe_worse': 50, 'runs': 50, 'sharpe_med': [-0.088, 0.223], 'd_sharpe_med': -0.365, 'maxdd_med': [-49.7, -42.59], 'd_maxdd_med': -9.17, 'cagr_med': [-2.93, 2.41], 'd_cagr_med': -6.17} {'vs': 'VT', 'sharpe_better': 0, 'sharpe_worse': 50, 'runs': 50, 'sharpe_med': [0.017, 0.412], 'd_sharpe_med': -0.445, 'maxdd_med': [-52.3, -32.1], 'd_maxdd_med': -20.86, 'cagr_med': [-1.04, 5.49], 'd_cagr_med': -7.03}
+[  195s] done STOP
