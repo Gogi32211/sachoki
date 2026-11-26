@@ -34,12 +34,17 @@ def load(nm):
     return T
 
 
+def cellid(cols):
+    """integer cell id per row (groupby ngroup; pd.factorize(MultiIndex) crashed on the full frame, first run — no outcome printed)."""
+    df = pd.DataFrame({f"c{i}": pd.factorize(c)[0] for i, c in enumerate(cols)})
+    return df.groupby(list(df.columns), sort=False).ngroup().to_numpy()
+
+
 def deltas(T, cellcols, wmask):
     """Δ per arm row vs the control mean in its cell (same window); returns per-ticker-day Δ (mean over rows of that day)."""
     T = T[wmask[T.r.to_numpy()]]
     r = T.r.to_numpy()
-    cell = pd.MultiIndex.from_arrays([T[c].to_numpy() for c in cellcols] + [YR[r], bk.band[r], AQ[r]])
-    cid = pd.factorize(cell)[0]
+    cid = cellid([T[c].to_numpy() for c in cellcols] + [YR[r], bk.band[r], AQ[r]])
     ctl = ~T.arm.to_numpy()
     cm = pd.Series(M[r[ctl]]).groupby(cid[ctl]).mean()
     mu = cm.reindex(cid[~ctl]).to_numpy(); k = np.isfinite(mu)
@@ -99,7 +104,7 @@ def ex1(out, T, Tp, rr, dx, cellcols):
     big = Tp.setup.value_counts().index[:12]; res = {}
     for s in big:
         S = Tp[Tp.setup == s]; r = S.r.to_numpy()
-        cid = pd.factorize(pd.MultiIndex.from_arrays([S.agebin.to_numpy(), YR[r], bk.band[r], AQ[r]]))[0]; ctl = ~S.arm.to_numpy()
+        cid = cellid([S.agebin.to_numpy(), YR[r], bk.band[r], AQ[r]]); ctl = ~S.arm.to_numpy()
         cm = pd.Series(M[r[ctl]]).groupby(cid[ctl]).mean(); mu = cm.reindex(cid[~ctl]).to_numpy(); k = np.isfinite(mu)
         res[s] = summ(r[~ctl][k], M[r[~ctl][k]] - mu[k])
     out["setups"] = res
