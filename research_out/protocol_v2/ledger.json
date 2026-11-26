@@ -1433,6 +1433,20 @@
   }
  },
  {
+  "dir": "harmonic_limit_v1",
+  "name": "HARMONIC_LIMIT_V1",
+  "sealed": "2026-11-26",
+  "seal": "90f96ff330a18b5c",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "tests.H2.": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "hb15_hist_v1",
   "name": "HB15_HIST_V1",
   "sealed": "2026-11-06",

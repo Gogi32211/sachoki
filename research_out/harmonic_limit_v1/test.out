@@ -1,0 +1,7 @@
+[   40s] plans 178486 filled 44957 eligible trades 17994 {False: 10548, True: 7446}
+[   41s] H1 NULL (first-test STOP) {'MINE': 0.025, 'VERIFY': -0.048, 'HOLDOUT': -0.056} {'n': 5557, 'days': 2321, 'R': -0.014, 'R_median': -1.07, 'win': 33.237, 'pct': 0.301, 'block_bound': -0.113, 'years_pos': '10/18'}
+[   43s] H2 NULL (first-test STOP) {'MINE': -0.016, 'VERIFY': -0.008, 'HOLDOUT': 0.091} {'delta': -0.012, 'block_bound': -0.117, 'day_bound': -0.116} control {'MINE': 0.041, 'VERIFY': -0.04, 'HOLDOUT': -0.147}
+[   43s] by pattern {'Gartley': (0.111, -0.054, 46.933, -0.074), 'Butterfly': (-0.113, 0.024, 23.434, -0.069), 'Bat': (0.007, 0.026, 31.529, -0.19), 'Crab': (-0.27, -0.006, 17.526, 0.581)}
+[   43s] fill rate % {'True': 24.701, 'False': 25.512} exit mix (1 stop-loss, 3 stop after T1 / stop above fill, 2 targets/time) {1: 0.657, 2: 0.275, 3: 0.069}
+[   43s] bands {'<21': -0.022, '21-89': 0.007, '>=89': -0.104} HOLDOUT {'harmonic': -0.056, 'control': -0.147}
+[   43s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}
