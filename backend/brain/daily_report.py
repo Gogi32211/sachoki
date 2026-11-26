@@ -11,6 +11,8 @@ writes ONLY reports/brain_daily/*.json (one JSON array of row objects per dashbo
   decisions.json   the latest paper-loop auto-take result: taken / placed pullback orders / skipped
   closed.json      every closed paper trade (archive + current book)
   notes.json       the routine's own notes for today (reports/brain_daily/notes_today.json, written by the routine)
+  band.json        📏 "is this normal?" — p5/p25/p50/p75/p95 of the 2004-21 10-slot account after L sessions (and vs SPY),
+                   with both live books' paths since FULL_START (brain/band.py); compare/summary carry their percentiles
                    + brain learning-log entries of the last 7 days
 
 Usage:  backend/.venv/bin/python backend/brain/daily_report.py
@@ -404,6 +406,48 @@ def main() -> None:
         c_ = spy.get(dmax) if h["date"] == today else _spy_before(spy, h["date"])
         h["spy"] = c_
         h["equity_spy"] = round(10000.0 * c_ / spy0, 2) if c_ and spy0 else None
+    # 📏 "is this normal?" band (brain/band.py, 2026-11-26): where both books sit inside 20 years of the same 10-slot account
+    # (2004-21 replay) after the same number of sessions, started in the same SPY state (above / below its EMA200).
+    band = [{"L": 0, "cut": "—", "n": 0}]
+    try:
+        from brain import band as _band
+        import pandas as _pd
+        ks = sorted(spy)
+        d0 = max(k for k in ks if k < FULL_START)
+        _s = _pd.Series({k: spy[k] for k in ks}); _e = _s.ewm(span=200, adjust=False).mean()
+        cut_ = "down" if _s[d0] < _e[d0] else "up"
+        band = _band.band_rows(cut_)
+        sess = [k for k in ks if k > d0]
+        pos_of = {k: i + 1 for i, k in enumerate(sess)}             # session k → L (sessions since the start close)
+        by_L = {r["L"]: r for r in band}
+        base_strict = _base["📘 STRICT"]
+        for h in hist:
+            mark = dmax if h["date"] == today else max([k for k in ks if k < h["date"]], default=None)
+            L_ = pos_of.get(mark) if mark else None
+            if not L_ or L_ not in by_L or not h.get("spy") or not spy0:
+                continue
+            sp = (h["spy"] / spy0 - 1) * 100
+            row = by_L[L_]
+            if h.get("equity") and base_strict:
+                a = (h["equity"] / base_strict - 1) * 100
+                row["live_strict_abs"], row["live_strict_ex"] = round(a, 2), round(a - sp, 2)
+            if h.get("equity_full"):
+                a = (h["equity_full"] / 10000.0 - 1) * 100
+                row["live_full_abs"], row["live_full_ex"] = round(a, 2), round(a - sp, 2)
+        L_now = pos_of.get(dmax)
+        for r in compare:
+            if L_now and r.get("since_full_start_pct") is not None and spy_pct is not None:
+                lv = _band.live(100.0, 100.0 + r["since_full_start_pct"], 100.0, 100.0 + spy_pct, L_now, cut_)
+                r.update({"band_L": lv["L"], "band_cut": cut_, "band_pct": lv["pct_abs"], "band_pct_vs_spy": lv["pct_ex"],
+                          "band_p5": lv["abs_p5"], "band_p50": lv["abs_p50"], "band_p95": lv["abs_p95"],
+                          "band_vs_spy_p5": lv["ex_p5"], "band_vs_spy_p50": lv["ex_p50"], "band_vs_spy_p95": lv["ex_p95"]})
+        if L_now and summary:
+            st_ = next((r for r in compare if r["book"] == "📘 STRICT"), {})
+            summary[0].update({"band_L": L_now, "band_cut": cut_, "band_pct": st_.get("band_pct"),
+                               "band_pct_vs_spy": st_.get("band_pct_vs_spy")})
+        band = [r for r in band if r["L"] <= max(60, (L_now or 0) + 20)]
+    except Exception as e:
+        print(f"band failed: {e}"[:200])
     notes = [dict(n, source="routine") for n in _j(os.path.join(OUT, "notes_today.json"), [])]
     cut = (dt.date.today() - dt.timedelta(days=7)).isoformat()
     for e in _j(os.path.join(HERE, "learning.json"), []):
@@ -428,7 +472,7 @@ def main() -> None:
     for i, r in enumerate(closed):
         r["id"] = f"c{i + 1}"
     for name, rows in (("summary", summary), ("history", hist), ("health", health), ("positions", prow), ("decisions", dec),
-                       ("closed", closed), ("notes", notes), ("compare", compare), ("positions_full", prow_full)):
+                       ("closed", closed), ("notes", notes), ("compare", compare), ("positions_full", prow_full), ("band", band)):
         tmp = os.path.join(OUT, name + ".json.tmp")
         with open(tmp, "w") as f:
             json.dump(rows, f, ensure_ascii=False, default=str)

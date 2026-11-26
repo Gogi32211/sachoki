@@ -81,14 +81,16 @@ the loop's clock time never changes a fill price — the order of the steps (loo
    `{"date": "<today>", "kind": "<health|fix|backlog|observation>", "text": "<one sentence, Georgian>"}`
    for everything you checked, fixed or found. Then re-run step 1 so the notes are in notes.json.
 5. **Publish** to the dashboard (it holds no numbers in its page; only its data files change):
-   - upload each of the 8 files in reports/brain_daily/ (summary, history, health, positions, decisions, closed,
-     notes, compare .json — compare feeds the 📘 STRICT vs 📗 FULL block) with the Artifact tool: `action: publish`, `url` = the dashboard, `asset: true`, `file_path` = the
+   - upload each of the 9 files in reports/brain_daily/ (summary, history, health, positions, decisions, closed,
+     notes, compare, band .json — compare feeds the 📘 STRICT vs 📗 FULL block, band the 📏 "is this normal?" block:
+     the 2004-21 band from brain/band.py with both books' paths; data/brain_band.json is static, rebuild only with
+     `.venv/bin/python -m brain.band build` if the reference account changes) with the Artifact tool: `action: publish`, `url` = the dashboard, `asset: true`, `file_path` = the
      file — one call per file; keep each returned `/_blob/<id>` url.
    - ArtifactData `get` collection `datasets` for each id, then one `batch` of `update` writes (pin `if_version`):
      `{"source": {"kind": "file", "url": "/_blob/<id>", "name": "<file>.json"}, "updated": {"at": "<ISO now>", "by": "Claude (brain routine)"}}`.
    - ArtifactData `get` collection `data/users/me` doc `check` (up to 5 reads while `checking`); a `failed` check
      goes into the notes, do not loop on it.
-   - delete the previous day's superseded blobs of those 8 files (Artifact `delete`, `url` + `path` = old asset id)
+   - delete the previous day's superseded blobs of those 9 files (Artifact `delete`, `url` + `path` = old asset id)
      only after the new ones are referenced.
 6. **Reply** (the run's summary, Georgian): status, equity, what was fixed, which backlog item. Keep it under
    15 lines. **No questions by default.** Ask only when a Hard limit below requires the user's yes (exit or sizing
