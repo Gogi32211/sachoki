@@ -150,3 +150,7 @@ the user's explicit yes — put the question in the notes and skip to the next i
   Fix: paper_loop.sh waits for the volume in the mount table (no TCC file access), ≤ 30 min and never past 23:50, then skips
   with "data volume … not mounted after N min — skip"; daily_report + heartbeat name that skip instead of a generic IO error.
   Verified: bash -n; mounted → proceeds; fake volume with 0-min bound → skip line + "paper_loop done", no API call.
+- [x] 2026-11-26 — **Paper-loop health showed the start time of a run that waited for the nightly** (found by the routine, 19:29 run).
+  Evidence: 11-26 loop started 05:18, waited 387 min for update_all.sh, did auto-close/auto-take at 11:46 — health.json said
+  "last run 2026-11-26 05:18:57", which reads as the pre-nightly (stale-data) time. Fix: daily_report names the "paper_loop done"
+  time and the wait. Re-run: "last run 2026-11-26 11:46:57 (started 05:18:57, waited 387 min for the nightly)". Report-only change.

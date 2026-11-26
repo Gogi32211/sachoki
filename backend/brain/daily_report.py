@@ -197,7 +197,14 @@ def health_rows(dmax: str) -> list:
             else:
                 add("Paper loop", "WARN", f"{when}: auto-take reply empty/timed out — no backend END for that day in runs.jsonl")
         else:
-            add("Paper loop", "OK", f"last run {when}")
+            # 2026-11-26: a run that waited for the nightly (11-26: started 05:18, waited 387 min, worked 11:46) showed only
+            # its start time — name when the work finished and how long it waited.
+            done = [l for l in pl[last_start:] if "paper_loop done" in l]
+            waited = re.search(r"waited (\d+) min for the nightly", blk)
+            if waited and done:
+                add("Paper loop", "OK", f"last run {done[-1][1:20]} (started {when}, waited {waited.group(1)} min for the nightly)")
+            else:
+                add("Paper loop", "OK", f"last run {when}")
     # brain learn
     bl = _tail(os.path.join(LOGS, "sachoki_brainlearn.log"), 80)
     ls = max((i for i, l in enumerate(bl) if "brain_learn start" in l), default=None)
