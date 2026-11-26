@@ -1,0 +1,167 @@
+ticker,seam,level,fire,codes,where
+CRWD,2026-07-02,confirmed,2026-04-17,D+L1 G3²,before
+CRWD,2026-07-02,confirmed,2026-05-27,ATM,before
+CRWD,2026-07-02,confirmed,2026-06-04,ATM,before
+CRWD,2026-07-02,confirmed,2026-05-04,PAR,before
+CRWD,2026-07-02,confirmed,2026-07-01,PAR,before
+CRWD,2026-07-02,confirmed,2026-04-09,G3L46,before
+IESC,2026-08-24,confirmed,2026-07-06,🕐DR ZRT,before
+IESC,2026-08-24,confirmed,2026-07-14,D+L1,before
+IESC,2026-08-24,confirmed,2026-08-21,D+L1,before
+IESC,2026-08-24,confirmed,2026-07-16,ATM ENG ZRT 🎯4,before
+IESC,2026-08-24,confirmed,2026-07-17,ZRT 🎯4,before
+IESC,2026-08-24,confirmed,2026-08-24,RTB🟡,ON-SEAM
+IESC,2026-08-24,confirmed,2026-06-04,PAR,before
+IESC,2026-08-24,confirmed,2026-06-15,PAR,before
+IESC,2026-08-24,confirmed,2026-06-25,PAR,before
+IESC,2026-08-24,confirmed,2026-08-05,PAR,before
+IESC,2026-08-24,confirmed,2026-08-14,PAR,before
+IESC,2026-08-24,confirmed,2026-07-10,G3L46,before
+IESC,2026-08-24,confirmed,2026-07-07,🧊CF,before
+KLAC,2026-06-12,confirmed,2026-06-12,G3 ⚡G3A ATM WSH🔎 🎯3,ON-SEAM
+KLAC,2026-06-12,confirmed,2026-03-27,ATM,before
+KLAC,2026-06-12,confirmed,2026-04-28,ATM HB15,before
+KLAC,2026-06-12,confirmed,2026-04-30,ATM HB15,before
+KLAC,2026-06-12,confirmed,2026-05-12,ATM HB15,before
+KLAC,2026-06-12,confirmed,2026-05-19,ATM HB15,before
+KLAC,2026-06-12,confirmed,2026-03-19,HB15,before
+KLAC,2026-06-12,confirmed,2026-03-24,PAR,before
+KLAC,2026-06-12,confirmed,2026-04-06,PAR,before
+KLAC,2026-06-12,confirmed,2026-04-17,PAR,before
+KLAC,2026-06-12,confirmed,2026-04-29,PAR,before
+KLAC,2026-06-12,confirmed,2026-05-26,PAR,before
+KLAC,2026-06-12,confirmed,2026-06-04,PAR,before
+KLAC,2026-06-12,confirmed,2026-03-20,G3L46,before
+WLFC,2026-07-20,confirmed,2026-05-20,ZRT,before
+WLFC,2026-07-20,confirmed,2026-05-21,ZRT,before
+WLFC,2026-07-20,confirmed,2026-06-02,ZRT,before
+WLFC,2026-07-20,confirmed,2026-06-04,ZRT,before
+WLFC,2026-07-20,confirmed,2026-07-20,RTB🟡 G3RL,ON-SEAM
+WLFC,2026-07-20,confirmed,2026-06-05,P55,before
+WLFC,2026-07-20,confirmed,2026-06-11,P55,before
+WLFC,2026-07-20,confirmed,2026-05-05,PAR,before
+WLFC,2026-07-20,confirmed,2026-06-18,PAR,before
+WLFC,2026-07-20,confirmed,2026-06-30,PAR,before
+WLFC,2026-07-20,confirmed,2026-07-14,PAR,before
+WLFC,2026-07-20,confirmed,2026-05-15,🧊CF,before
+APH,2026-09-03,confirmed,2026-07-29,🕐DR G3²,before
+APH,2026-09-03,confirmed,2026-09-03,G3 ⚡G3A ATM,ON-SEAM
+APH,2026-09-03,confirmed,2026-06-26,ATM,before
+APH,2026-09-03,confirmed,2026-07-17,ATM,before
+APH,2026-09-03,confirmed,2026-08-06,ATM,before
+APH,2026-09-03,confirmed,2026-08-31,HB15,before
+APH,2026-09-03,confirmed,2026-09-02,HB15,before
+APH,2026-09-03,confirmed,2026-06-15,PAR,before
+APH,2026-09-03,confirmed,2026-06-25,PAR,before
+APH,2026-09-03,confirmed,2026-07-09,PAR,before
+APH,2026-09-03,confirmed,2026-08-04,PAR,before
+APH,2026-09-03,confirmed,2026-08-14,PAR,before
+APH,2026-09-03,confirmed,2026-07-30,G3²,before
+APH,2026-09-03,confirmed,2026-07-31,G3²,before
+APH,2026-09-03,confirmed,2026-07-08,G3L46,before
+AZN,2026-02-02,confirmed,2026-01-05,🕐DR ZRT HB15 ZRT🟢,before
+AZN,2026-02-02,confirmed,2026-01-21,🕐DR ZRT HB15,before
+AZN,2026-02-02,confirmed,2026-01-22,🕐DR ZRT,before
+AZN,2026-02-02,confirmed,2025-11-28,ATM,before
+AZN,2026-02-02,confirmed,2025-12-12,ATM HB15,before
+AZN,2026-02-02,confirmed,2026-01-28,ATM HB15,before
+AZN,2026-02-02,confirmed,2026-01-23,ZRT,before
+AZN,2026-02-02,confirmed,2025-11-10,PAR,before
+AZN,2026-02-02,confirmed,2025-11-21,PAR,before
+AZN,2026-02-02,confirmed,2025-12-03,PAR,before
+AZN,2026-02-02,confirmed,2026-01-06,PAR,before
+AZN,2026-02-02,confirmed,2026-01-20,G3RL,before
+AZN,2026-02-02,confirmed,2026-01-15,G3² G3L46,before
+AZN,2026-02-02,confirmed,2025-11-05,G3L46,before
+MLI,2026-07-01,confirmed,2026-06-02,🕐DR ZRT,before
+MLI,2026-07-01,confirmed,2026-06-23,ATM,before
+MLI,2026-07-01,confirmed,2026-04-06,ZRT 🎯3,before
+MLI,2026-07-01,confirmed,2026-06-29,RTB🟡 🧊CF,before
+MLI,2026-07-01,confirmed,2026-06-30,RTB🟡 💠L34C 🧊CF,before
+MLI,2026-07-01,confirmed,2026-07-01,RTB🟡,ON-SEAM
+MLI,2026-07-01,confirmed,2026-04-15,PAR,before
+MLI,2026-07-01,confirmed,2026-04-30,PAR,before
+MLI,2026-07-01,confirmed,2026-05-13,PAR,before
+MLI,2026-07-01,confirmed,2026-06-15,PAR,before
+MLI,2026-07-01,confirmed,2026-04-29,G3L46,before
+MLI,2026-07-01,confirmed,2026-05-07,G3L46,before
+MLI,2026-07-01,confirmed,2026-06-24,G3L46,before
+MLI,2026-07-01,confirmed,2026-06-26,🧊CF,before
+MLI,2026-07-01,confirmed,2026-05-29,🎯T3RS 🎬SVC,before
+SFBS,2026-08-20,confirmed,2026-05-28,ATM ZRT 🎯3 ZRT🟢,before
+SFBS,2026-08-20,confirmed,2026-08-07,ATM HB15,before
+SFBS,2026-08-20,confirmed,2026-06-02,ZRT 🎯3,before
+SFBS,2026-08-20,confirmed,2026-08-10,HB15,before
+SFBS,2026-08-20,confirmed,2026-06-04,P55,before
+SFBS,2026-08-20,confirmed,2026-06-09,PAR,before
+SFBS,2026-08-20,confirmed,2026-07-01,PAR,before
+SFBS,2026-08-20,confirmed,2026-07-14,PAR,before
+SFBS,2026-08-20,confirmed,2026-07-23,PAR,before
+SFBS,2026-08-20,confirmed,2026-08-03,PAR,before
+SFBS,2026-08-20,confirmed,2026-08-12,PAR,before
+SFBS,2026-08-20,confirmed,2026-08-20,G3RL,ON-SEAM
+AEHL,2026-11-05,probable,2026-10-15,ATM G3²,before
+AEHL,2026-11-05,probable,2026-09-01,G3²,before
+AEHL,2026-11-05,probable,2026-08-19,G3L46,before
+AEHL,2026-11-05,probable,2026-09-14,G3L46,before
+AEHL,2026-11-05,probable,2026-10-13,G3L46,before
+CDNL,2026-11-12,probable,2026-09-09,QZC,before
+CDNL,2026-11-12,probable,2026-09-14,QZC 🎯3,before
+CDNL,2026-11-12,probable,2026-09-17,QZC 🎯3,before
+CDNL,2026-11-12,probable,2026-09-23,QZC 🎯3,before
+CDNL,2026-11-12,probable,2026-09-29,QZC,before
+CDNL,2026-11-12,probable,2026-10-07,QZC,before
+CDNL,2026-11-12,probable,2026-10-08,QZC,before
+CDNL,2026-11-12,probable,2026-09-10,ATM 🎯3,before
+CDNL,2026-11-12,probable,2026-10-19,WSH🔎💥 ZRT,before
+CDNL,2026-11-12,probable,2026-10-23,WSH🔎💥,before
+CDNL,2026-11-12,probable,2026-10-26,WSH🔎💥 ZRT,before
+CDNL,2026-11-12,probable,2026-10-28,WSH🔎,before
+CDNL,2026-11-12,probable,2026-09-25,H1B,before
+CDNL,2026-11-12,probable,2026-09-04,ZRT,before
+CDNL,2026-11-12,probable,2026-09-11,ZRT 🎯3,before
+CDNL,2026-11-12,probable,2026-09-30,ZRT,before
+CDNL,2026-11-12,probable,2026-11-06,ZRT,before
+CDNL,2026-11-12,probable,2026-10-12,RTB🟡,before
+CDNL,2026-11-12,probable,2026-11-04,RTB🟡,before
+SENEA,2026-11-17,probable,2026-10-02,🕐DR ZRT,before
+SENEA,2026-11-17,probable,2026-10-08,🕐DR ZRT P55,before
+SENEA,2026-11-17,probable,2026-11-10,D+L1,before
+SENEA,2026-11-17,probable,2026-11-17,G3 ⚡G3A ATM 🎯3,ON-SEAM
+SENEA,2026-11-17,probable,2026-09-29,ATM ZRT ZRT🟢,before
+SENEA,2026-11-17,probable,2026-10-28,WSH🔎💥 ZRT RTB🟡,before
+SENEA,2026-11-17,probable,2026-09-22,ZRT,before
+SENEA,2026-11-17,probable,2026-09-24,ZRT,before
+SENEA,2026-11-17,probable,2026-09-28,ZRT,before
+SENEA,2026-11-17,probable,2026-10-05,ZRT,before
+SENEA,2026-11-17,probable,2026-10-22,ZRT,before
+SENEA,2026-11-17,probable,2026-09-08,HB15,before
+SENEA,2026-11-17,probable,2026-10-19,RTB🟡,before
+SENEA,2026-11-17,probable,2026-10-20,RTB🟡,before
+SENEA,2026-11-17,probable,2026-10-29,RTB🟡,before
+SENEA,2026-11-17,probable,2026-11-11,P55,before
+SENEA,2026-11-17,probable,2026-09-01,PAR,before
+SENEA,2026-11-17,probable,2026-10-16,🧊CF,before
+WHLR,2026-10-30,probable,2026-09-25,G3²,before
+EMBJ,2026-11-16,probable,2026-10-16,D+L1,before
+EMBJ,2026-11-16,probable,2026-09-14,ATM,before
+EMBJ,2026-11-16,probable,2026-11-13,ATM,before
+EMBJ,2026-11-16,probable,2026-10-12,ZRT 🎯T1RS,before
+EMBJ,2026-11-16,probable,2026-10-13,ZRT ZRT🟢,before
+EMBJ,2026-11-16,probable,2026-10-15,ZRT,before
+EMBJ,2026-11-16,probable,2026-10-23,ZRT 🎯T3RS,before
+EMBJ,2026-11-16,probable,2026-10-26,ZRT,before
+EMBJ,2026-11-16,probable,2026-09-21,PAR,before
+EMBJ,2026-11-16,probable,2026-11-04,PAR,before
+EMBJ,2026-11-16,probable,2026-11-10,G3²,before
+EMBJ,2026-11-16,probable,2026-09-15,G3L46,before
+EMBJ,2026-11-16,probable,2026-11-05,G3L46,before
+EMBJ,2026-11-16,probable,2026-10-07,🧊CF,before
+EMBJ,2026-11-16,probable,2026-10-09,🧊CF,before
+EMBJ,2026-11-16,probable,2026-10-22,🧊CF,before
+MNTN,2026-11-05,probable,2026-10-22,ATM,before
+MNTN,2026-11-05,probable,2026-10-05,ZRT,before
+MNTN,2026-11-05,probable,2026-10-07,ZRT,before
+MNTN,2026-11-05,probable,2026-10-15,ZRT,before
+MNTN,2026-11-05,probable,2026-10-28,ZRT,before
+MNTN,2026-11-05,probable,2026-11-03,ZRT,before
