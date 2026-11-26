@@ -1750,6 +1750,20 @@
   }
  },
  {
+  "dir": "liq_grab_bos_v1",
+  "name": "LIQ_GRAB_BOS_V1",
+  "sealed": "2026-11-26",
+  "seal": "0e6e402b54d8a8a0",
+  "k": 1,
+  "n_verdicts": 2,
+  "pass": 1,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL (first-test STOP)",
+   "descriptive.confirmed_grab.v3.": "SUPPORTED (eras: 2004-07, 2013-17)"
+  }
+ },
+ {
   "dir": "liq_grab_v1",
   "name": "LIQ_GRAB_V1",
   "sealed": "2026-11-26",
