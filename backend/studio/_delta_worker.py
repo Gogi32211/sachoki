@@ -25,6 +25,55 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["SACHOKI_BARS_ONLY"] = "1"
 
 
+def _split_repair(csv_path: str, universes: list) -> dict:
+    from studio.db import get_conn, STUDIO_DB_PATH
+    from studio import split_rebase as SR
+    from studio.enricher import _enrich_one_ticker
+    from studio.backfill_fwd import backfill_forward_returns
+    c = get_conn(read_only=False)
+    try:
+        rep = SR.repair_from_csv(c, csv_path)
+        c.commit()
+    finally:
+        c.close()
+    tks = sorted({r["ticker"] for r in rep["rebased"]})
+    print(f"[delta_worker] split repair: {len(tks)} tickers rebased, {len(rep['skipped'])} skipped", flush=True)
+    enr = {"ok": 0, "errors": []}
+    c = get_conn(read_only=True)
+    try:
+        pairs = c.execute("SELECT DISTINCT ticker, universe FROM bars WHERE ticker IN (SELECT unnest(?))", [tks]).fetchall() if tks else []
+    finally:
+        c.close()
+    for tk, uni in pairs:
+        _, n, err = _enrich_one_ticker((tk, uni, STUDIO_DB_PATH))
+        if err:
+            enr["errors"].append((tk, uni, err))
+        else:
+            enr["ok"] += 1
+    out = {"split_repair": rep, "enriched_pairs": enr, "tickers": tks}
+    try:
+        out["forward_backfill"] = backfill_forward_returns(lookback_days=400)
+    except Exception as e:
+        out["forward_backfill"] = {"error": str(e)[:300]}
+    if tks:
+        try:
+            from studio.ub_backfill import fill_ub
+            first = min(r["seam_date"] for r in rep["rebased"])
+            c = get_conn(read_only=False)
+            try:
+                out["ub_sig"] = fill_ub(c, since=first)
+            finally:
+                c.close()
+        except Exception as e:
+            out["ub_sig"] = {"error": str(e)[:300]}
+    c = get_conn(read_only=False)
+    try:
+        c.execute("CHECKPOINT")
+    finally:
+        c.close()
+    return out
+
+
 def main():
     universes = json.loads(sys.argv[1]) if len(sys.argv) > 1 else ["sp500", "nasdaq"]
     # optional argv[2]: ISO date — one-shot REPAIR mode. Bars with date >= refetch_from are
@@ -48,6 +97,12 @@ def main():
         kw["warmup_bars"] = int(opts["warmup_bars"])
     if kw:
         print(f"[delta_worker] subset load {kw}", flush=True)
+    if opts.get("split_repair_csv"):
+        # 🧬 one-time split-seam repair (2026-11-26, SPLIT_SEAM_AUDIT_1D): rebase in place, re-enrich only the rebased
+        # tickers, refill the cleared forward labels, recompute U/DN over the window. No Massive fetch.
+        res = _split_repair(opts["split_repair_csv"], universes)
+        print("RESULT_JSON:" + json.dumps(res, default=str))
+        return
     res = incremental_delta_refresh(universes=universes, refetch_from=refetch_from, **kw)
     try:
         from studio.backfill_fwd import backfill_forward_returns

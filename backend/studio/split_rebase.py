@@ -1,0 +1,150 @@
+"""studio/split_rebase.py — keep the 1D `bars` store on ONE price basis across stock splits.
+
+Why (SPLIT_SEAM_AUDIT_1D, 2026-11-26, research_out/split_seam_audit_1d/): the nightly delta fetches each ticker's full
+split-ADJUSTED history but stores only bars newer than the DB tail, so after a split every stored row stays on the old basis
+(CRWD 4:1 on 2026-07-02: stored 772.74 → 191.25). The enricher (rsi_14 / atr_14 / avg_vol_20d / swings / wyckoff levels), the
+forward-label backfill, edge_replay, the paper books and the analytics lake all recompute from the stored rows, so a seam turns
+into fake −75 % forward returns, fake gap fires and fake stops.
+
+The fix is a REBASE IN PLACE: rows before the seam get open/high/low/close ÷ f and volume × f, where f = old basis / new
+basis (forward k:1 split → f = k, reverse 1:k → f = 1/k). Nothing else is rewritten:
+  * every signal column written by api_bar_signals was computed on that night's own fetch (one basis) and is scale-free;
+  * enricher columns are recomputed from OHLCV for the whole ticker by the next enrich pass;
+  * forward labels (fwd_* / mfe_* / mae_*) of the rows within LABEL_DAYS before the seam are set NULL so the forward
+    backfill refills them from the rebased closes (the labels span the seam, everything older is untouched).
+Each rebase is written to `split_rebase_log` in the same DB file (it swaps atomically with the bars), which is how the paper
+books learn the factor for positions they hold through a split (brain/split_adjust.py).
+
+Two entry points:
+  tail_factor(stored, fetched)   nightly self-heal: the stored tail disagrees with tonight's fresh fetch by one constant factor
+  repair_from_csv(conn, path)    one-time repair of the seams listed by research_out/split_seam_audit_1d/detect.py
+"""
+from __future__ import annotations
+import logging
+import math
+from datetime import date, timedelta, datetime, timezone
+
+log = logging.getLogger(__name__)
+
+PRICE_COLS = ("open", "high", "low", "close")
+LABEL_COLS = ("fwd_1d", "fwd_3d", "fwd_5d", "fwd_10d", "fwd_20d", "fwd_30d", "fwd_60d", "fwd_90d",
+              "mfe_5d", "mfe_10d", "mfe_20d", "mfe_30d", "mfe_60d",
+              "mae_5d", "mae_10d", "mae_20d", "mae_30d",
+              "hit_5pct_5d", "hit_10pct_5d", "hit_20pct_5d", "hit_30pct_10d", "hit_50pct_20d", "hit_2x_60d",
+              "drop_10pct_5d", "drop_20pct_10d", "drop_30pct_20d")
+LABEL_DAYS = 140            # calendar days before the seam whose forward labels cross it (90 bars ≈ 130 days)
+MIN_LOG = math.log(1.2)     # a basis step smaller than ±20 % is never auto-rebased (splits-only adjustment; 3:2 = 1.5)
+MAX_SPREAD = 0.01           # the stored/fetched ratio must be the same on every overlapping day (±1 %)
+MIN_OVERLAP = 3
+SPLIT_FACTORS = (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 100)
+
+
+def ensure_log(conn) -> None:
+    conn.execute("""CREATE TABLE IF NOT EXISTS split_rebase_log (
+        ticker VARCHAR, seam_date DATE, factor DOUBLE, rows_rebased BIGINT, labels_cleared BIGINT,
+        source VARCHAR, applied_at TIMESTAMP)""")
+
+
+def tail_factor(stored: dict, fetched: list) -> float | None:
+    """stored {YYYY-MM-DD: close} (the DB tail) vs fetched bar dicts (tonight's adjusted fetch). Returns f = stored / fetched
+    when ≥ MIN_OVERLAP common dates agree on ONE ratio (spread ≤ MAX_SPREAD) that is ≥ 20 % away from 1, else None."""
+    r = []
+    for b in fetched or []:
+        d = str(b.get("date", ""))[:10]
+        sc = stored.get(d)
+        try:
+            fc = float(b.get("close"))
+        except (TypeError, ValueError):
+            continue
+        if sc and fc and sc > 0 and fc > 0:
+            r.append(sc / fc)
+    if len(r) < MIN_OVERLAP:
+        return None
+    r.sort()
+    med = r[len(r) // 2]
+    if abs(math.log(med)) < MIN_LOG:
+        return None
+    if r[-1] / r[0] - 1 > MAX_SPREAD:
+        return None
+    return med
+
+
+def snap_factor(f: float, tol: float = 0.03) -> float:
+    """snap a measured factor to an exact split ratio n or 1/n (any integer n ≥ 2; 1:9, 1:13, 1:35 exist) when within tol;
+    otherwise keep the measured value (3:2 = 1.5 and similar stay as measured)."""
+    x = f if f >= 1 else 1 / f
+    n = round(x)
+    if n >= 2 and abs(x / n - 1) <= tol:
+        return float(n) if f >= 1 else 1.0 / n
+    return f
+
+
+def already_applied(conn, ticker: str, seam_date: str) -> bool:
+    ensure_log(conn)
+    return conn.execute("SELECT count(*) FROM split_rebase_log WHERE ticker = ? AND seam_date = CAST(? AS DATE)",
+                        [ticker, seam_date]).fetchone()[0] > 0
+
+
+def rebase(conn, ticker: str, seam_date: str, factor: float, source: str) -> dict:
+    """Divide prices / multiply volume of every row of `ticker` (all universes) dated BEFORE seam_date by `factor`
+    (f = old / new basis), clear the forward labels that cross the seam, log it. Idempotent per (ticker, seam_date)."""
+    ensure_log(conn)
+    seam_date = str(seam_date)[:10]
+    if not (factor and factor > 0) or abs(math.log(factor)) < 1e-6:
+        return {"ticker": ticker, "skipped": "factor 1"}
+    if already_applied(conn, ticker, seam_date):
+        return {"ticker": ticker, "skipped": "already applied"}
+    f = float(factor)
+    sets = ", ".join(f"{c} = {c} / {f!r}" for c in PRICE_COLS)
+    n = conn.execute(f"SELECT count(*) FROM bars WHERE ticker = ? AND date < CAST(? AS DATE)", [ticker, seam_date]).fetchone()[0]
+    conn.execute(f"UPDATE bars SET {sets}, volume = CAST(round(volume * {f!r}) AS BIGINT) "
+                 f"WHERE ticker = ? AND date < CAST(? AS DATE)", [ticker, seam_date])
+    lo = (date.fromisoformat(seam_date) - timedelta(days=LABEL_DAYS)).isoformat()
+    have = set(conn.execute("DESCRIBE bars").fetchdf()["column_name"])
+    lab = [c for c in LABEL_COLS if c in have]
+    nl = 0
+    if lab:
+        nl = conn.execute("SELECT count(*) FROM bars WHERE ticker = ? AND date >= CAST(? AS DATE) AND date < CAST(? AS DATE)",
+                          [ticker, lo, seam_date]).fetchone()[0]
+        conn.execute(f"UPDATE bars SET {', '.join(c + ' = NULL' for c in lab)} "
+                     f"WHERE ticker = ? AND date >= CAST(? AS DATE) AND date < CAST(? AS DATE)", [ticker, lo, seam_date])
+    conn.execute("INSERT INTO split_rebase_log VALUES (?, CAST(? AS DATE), ?, ?, ?, ?, ?)",
+                 [ticker, seam_date, f, int(n), int(nl), source, datetime.now(timezone.utc).replace(tzinfo=None)])
+    log.warning("split_rebase: %s seam %s factor %.6g → %d rows rebased, %d labels cleared (%s)", ticker, seam_date, f, n, nl, source)
+    return {"ticker": ticker, "seam_date": seam_date, "factor": f, "rows": int(n), "labels_cleared": int(nl)}
+
+
+def stored_gap(conn, ticker: str, seam_date: str) -> float | None:
+    """open on seam_date / close of the stored bar before it (one row per date) — the step a rebase must remove."""
+    r = conn.execute("""WITH d AS (SELECT CAST(date AS DATE) d, any_value(open) o, any_value(close) c FROM bars
+                                   WHERE ticker = ? GROUP BY 1)
+                        SELECT (SELECT o FROM d WHERE d = CAST(? AS DATE)),
+                               (SELECT c FROM d WHERE d < CAST(? AS DATE) ORDER BY d DESC LIMIT 1)""",
+                     [ticker, seam_date, seam_date]).fetchone()
+    if not r or not r[0] or not r[1]:
+        return None
+    return float(r[0]) / float(r[1])
+
+
+def repair_from_csv(conn, path: str, source: str = "split_seam_audit_1d") -> dict:
+    """One-time repair. CSV columns ticker, date (first bar on the new basis), factor (old / new basis) and expect_gap (the
+    REAL open/prev-close move that day on one basis — from the research stitched frame; 1.0 when unknown). Seams are applied
+    newest first; each is re-checked on the stored bars right before it is applied (stored gap × factor must be within 7 % of
+    expect_gap), so a seam fixed in the meantime — or a real gap mislabelled — is skipped, never rebased twice."""
+    import pandas as pd
+    S = pd.read_csv(path).drop_duplicates(["ticker", "date"]).sort_values("date", ascending=False)
+    done, skipped = [], []
+    for r in S.itertuples():
+        f = float(r.factor)
+        eg = float(getattr(r, "expect_gap", 1.0) or 1.0)
+        g = stored_gap(conn, r.ticker, r.date)
+        if g is None:
+            skipped.append((r.ticker, r.date, "no bars")); continue
+        if abs(g * f / eg - 1) > 0.07:
+            skipped.append((r.ticker, r.date, f"step gone or factor off (stored gap {g:.4f}, f {f:.4g}, real {eg:.4f})")); continue
+        out = rebase(conn, r.ticker, r.date, f, source)
+        if out.get("skipped"):
+            skipped.append((r.ticker, r.date, out["skipped"]))
+        else:
+            done.append(out)
+    return {"rebased": done, "skipped": skipped}

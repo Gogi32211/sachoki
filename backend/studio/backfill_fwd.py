@@ -11,7 +11,8 @@ This module recomputes those columns with DuckDB window functions and writes the
 back, but ONLY into rows whose fwd_5d IS still NULL (i.e. previously-unlabelled
 trailing bars). Rows that already carry a value are NEVER touched, so the job is
 purely additive and cannot corrupt existing data. Formulas mirror importer exactly:
-    fwd_Nd = (LEAD(close,N) / close - 1) * 100
+    fwd_Nd = (LEAD(close,N) / close - 1) * 100      (window per universe × ticker — 2026-11-26: it was per ticker only,
+                                                    so a name listed in 3 universes looked ~N/3 bars ahead on interleaved rows)
     mfe_Nd = (MAX(high) over next N bars / close - 1) * 100
     mae_Nd = (MIN(low)  over next N bars / close - 1) * 100
 """
@@ -33,12 +34,12 @@ def _select_exprs() -> str:
         parts.append(f"(LEAD(close, {n}) OVER w / close - 1) * 100 AS fwd_{n}d")
     for n in _MFE_NS:
         parts.append(
-            f"(MAX(high) OVER (PARTITION BY ticker ORDER BY date "
+            f"(MAX(high) OVER (PARTITION BY universe, ticker ORDER BY date "
             f"ROWS BETWEEN 1 FOLLOWING AND {n} FOLLOWING) / close - 1) * 100 AS mfe_{n}d"
         )
     for n in _MAE_NS:
         parts.append(
-            f"(MIN(low) OVER (PARTITION BY ticker ORDER BY date "
+            f"(MIN(low) OVER (PARTITION BY universe, ticker ORDER BY date "
             f"ROWS BETWEEN 1 FOLLOWING AND {n} FOLLOWING) / close - 1) * 100 AS mae_{n}d"
         )
     return ",\n               ".join(parts)
@@ -85,7 +86,7 @@ def backfill_forward_returns(lookback_days: int = 150) -> dict:
         FROM (
             SELECT {_select_exprs()}
             FROM bars
-            WINDOW w AS (PARTITION BY ticker ORDER BY date)
+            WINDOW w AS (PARTITION BY universe, ticker ORDER BY date)
         ) AS c
         WHERE b.id = c.id
           AND b.fwd_5d IS NULL

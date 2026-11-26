@@ -729,6 +729,14 @@ def _auto_close(apply: bool = False, trail: float = 0.25, maxhold: int = 60,
     positions = journal.open_positions()
     con = duckdb.connect(tf_db_path("1d"), read_only=True)
     closed, kept = [], []
+    # 🧬 split basis (2026-11-26, SPLIT_SEAM_AUDIT_1D): the 1D store is rebased in place on a split; a position written
+    # before that still carries entry / stop / target on the old basis — bring it onto the store's basis first.
+    try:
+        from . import split_adjust as _SA
+        if _SA.adjust_positions(positions, con) and apply:
+            _doc = journal._load(); _doc["positions"] = positions; journal._save(_doc)
+    except Exception:
+        _SA = None
     for p in positions:
         tk = p["ticker"]; entry = float(p.get("entry") or 0); stop = float(p.get("stop") or 0)
         opened = str(p.get("opened", ""))[:10]
@@ -755,9 +763,14 @@ def _auto_close(apply: bool = False, trail: float = 0.25, maxhold: int = 60,
         if not bars:
             kept.append({"ticker": tk, "why": "no bars since open (opened today)"}); continue
         peak = entry; ex_px = ex_why = ex_date = None
+        seam_hold = False
         for i, (d, hi, lo, cl, op) in enumerate(bars):
             hi, lo, cl = float(hi), float(lo), float(cl)
             op = float(op) if op is not None else cl
+            # 🧬 an UNREBASED split step on the newest bar: hold one night — the nightly self-heal rebases it; a step that
+            # is still there tomorrow is a real gap and exits normally on this bar
+            if _SA and i == len(bars) - 1 and _SA.raw_seam(float(bars[i - 1][3]) if i else entry, op):
+                seam_hold = True; break
             # 2026-10-24 (execution audit): a bar that OPENS through a stop fills at the open, not at the stop —
             # booking the stop price on a gap-down overstated every gapped exit.
             if stop and lo <= stop:                       # the position's own stop first
@@ -771,6 +784,8 @@ def _auto_close(apply: bool = False, trail: float = 0.25, maxhold: int = 60,
                 ex_px, ex_why, ex_date = round(min(tstop, op), 4), f"trail-{pos_trail*100:.0f}%" + (" (gap)" if op < tstop else ""), d; break
             if i + 1 >= maxhold:                          # 60-bar time stop
                 ex_px, ex_why, ex_date = cl, "60-bar time", d; break
+        if seam_hold:
+            kept.append({"ticker": tk, "bars_held": len(bars), "why": "split-sized gap on the newest bar, not rebased yet — held"}); continue
         if ex_px is None:
             kept.append({"ticker": tk, "bars_held": len(bars), "peak": round(peak, 2),
                          "unrealized_pct": round((float(bars[-1][3]) / entry - 1) * 100, 2)}); continue

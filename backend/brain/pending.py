@@ -107,6 +107,11 @@ def check_fills(apply: bool = False) -> dict:
                  for p in (journal.open_positions() + journal.closed_trades())
                  if p.get("fire_date") and p.get("edge")}
     con = duckdb.connect(tf_db_path("1d"), read_only=True)
+    try:                                     # 🧬 orders placed before a split rebase of the 1D store: onto the store's basis
+        from . import split_adjust
+        split_adjust.adjust_orders(orders, con)
+    except Exception:
+        pass
     filled, expired, waiting, keep, sim = [], [], [], [], []   # sim = preview fills (not written to the book)
     for o in orders:
         tk, below = o["ticker"], float(o["below"])

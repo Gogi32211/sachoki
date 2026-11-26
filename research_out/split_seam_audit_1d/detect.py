@@ -5,7 +5,7 @@ Confirmation: the research stitched frame (one download, one basis) shows NO suc
 import duckdb, numpy as np, pandas as pd, sys, time
 t0=time.time()
 OUT=sys.argv[1]
-c=duckdb.connect("/Users/sachoki/Desktop/sachoki-desktop/data/studio_analytics.duckdb",read_only=True)
+c=duckdb.connect(sys.argv[2] if len(sys.argv)>2 else "/Users/sachoki/Desktop/sachoki-desktop/data/studio_analytics.duckdb",read_only=True)
 B=c.execute("select universe,ticker,date,open,close,volume from bars where universe<>'index' order by universe,ticker,date").fetchdf()
 print("rows",len(B),f"{time.time()-t0:.0f}s",flush=True)
 dup=B.duplicated(["universe","ticker","date"]).sum(); print("dup",dup)

@@ -1,0 +1,205 @@
+ticker,date,factor,expect_gap,level,kind,k,factor_src,pre_spread
+ABTC,2026-07-06,0.06666666666666667,0.9503056198445196,confirmed,rev,15.0,stitched median,0.0126
+AIFA,2026-06-12,0.16666666666666666,1.0316184351554127,confirmed,rev,6.0,stitched median,0.0231
+AIFU,2026-06-16,0.05,1.0511152416356877,confirmed,rev,20.0,stitched median,0.0018
+AMIX,2026-06-23,0.047619047619047616,1.0,confirmed,rev,20.0,stitched median,0.0233
+BANL,2026-07-20,0.07692307692307693,0.821947283485745,confirmed,rev,10.0,stitched median,0.025
+BIAF,2026-08-24,0.06666666666666667,1.0033333333333332,confirmed,rev,15.0,stitched median,0.0162
+BIYA,2026-07-13,0.1,0.9692307692307692,confirmed,rev,10.0,stitched median,0.0193
+BMGL,2026-06-22,0.08333333333333333,0.9344784745854264,confirmed,rev,12.0,stitched median,0.0137
+BNRG,2026-08-13,0.16666666666666666,1.106115749661029,confirmed,rev,7.0,stitched median,0.0216
+BOXL,2026-06-22,0.16666666666666666,1.007310675818963,confirmed,rev,6.0,stitched median,0.0122
+BRTX,2026-09-08,0.05,1.0,confirmed,rev,20.0,stitched median,0.0464
+BTOC,2026-10-15,0.0625,0.952021247240618,confirmed,rev,15.0,stitched median,0.0295
+BYAH,2026-08-06,0.125,1.0210542259921236,confirmed,rev,8.0,stitched median,0.028
+BYND,2026-08-14,0.03333333333333333,1.0,confirmed,rev,30.0,stitched median,0.0174
+CCHH,2026-07-13,0.1,0.8421052631578948,confirmed,rev,8.0,stitched median,0.0254
+CETX,2026-06-04,0.1,1.0096121416526138,confirmed,rev,10.0,stitched median,0.0087
+CGTL,2026-07-07,0.06666666666666667,0.9728090131080056,confirmed,rev,15.0,stitched median,0.0212
+CHGA,2026-08-31,0.05,0.9817671809256662,confirmed,rev,20.0,stitched median,0.0546
+CISS,2026-08-19,0.025,1.0182481751824817,confirmed,rev,40.0,stitched median,0.0733
+CMND,2026-10-05,0.125,1.0367132867132869,confirmed,rev,8.0,stitched median,0.0132
+COCH,2026-10-26,0.1,0.8581024349286315,confirmed,rev,8.0,stitched median,0.015
+CPOP,2026-07-13,0.1,0.9948453608247424,confirmed,rev,10.0,stitched median,0.0876
+CPOP,2026-09-14,0.06666666666666667,0.9527754763877384,confirmed,rev,15.0,stitched median,0.0266
+CRIS,2026-07-06,0.05,0.9420080784766302,confirmed,rev,20.0,stitched median,0.0255
+CRWD,2026-07-02,4.0,0.9900095763128608,confirmed,fwd,4.0,stitched median,0.0
+CSAI,2026-07-22,0.03333333333333333,0.9811046511627908,confirmed,rev,30.0,stitched median,0.0271
+CTSO,2026-09-08,0.05,0.9654384461582404,confirmed,rev,20.0,stitched median,0.0234
+CUPR,2026-05-26,0.125,0.8892182289736941,confirmed,rev,7.0,stitched median,0.0328
+CURX,2026-08-19,0.05,1.0495495495495497,confirmed,rev,20.0,stitched median,0.0521
+CXAI,2026-08-18,0.02,0.9775280898876404,confirmed,rev,50.0,stitched median,0.0458
+CYCU,2026-08-28,0.125,1.0175619834710743,confirmed,rev,8.0,stitched median,0.0157
+DAIC,2026-06-01,0.04,1.004996431120628,confirmed,rev,25.0,stitched median,0.0519
+DFLI,2026-10-12,0.125,0.9271031998304726,confirmed,rev,7.0,stitched median,0.0098
+DLXY,2026-09-28,0.2,1.220244048809762,confirmed,rev,6.0,stitched median,0.0158
+EHGO,2026-10-21,0.2,1.0270064663370104,confirmed,rev,5.0,stitched median,0.0152
+EPOW,2026-09-18,0.04,0.9695603156708004,confirmed,rev,25.0,stitched median,0.0266
+FCUV,2026-06-23,0.25,1.003683241252302,confirmed,rev,4.0,stitched median,0.0067
+FEMY,2026-06-08,0.05,0.9660574412532636,confirmed,rev,20.0,stitched median,0.0153
+FTFT,2026-07-13,0.25,1.0368431648882626,confirmed,rev,4.0,stitched median,0.0082
+FTFT,2026-08-31,0.25,0.9960338921939788,confirmed,rev,4.0,stitched median,0.0147
+GAUZ,2026-09-11,0.05,1.0246734397677797,confirmed,rev,20.0,stitched median,0.0221
+GCTK,2026-08-31,0.06666666666666667,0.9929078014184396,confirmed,rev,15.0,stitched median,0.0282
+GCTK,2026-10-26,0.5,1.0416666666666663,confirmed,rev,2.0,stitched median,0.0111
+GIPR,2026-07-10,0.1,1.0072463768115942,confirmed,rev,10.0,stitched median,0.0482
+GLMD,2026-08-19,0.125,1.200464119957158,confirmed,rev,10.0,stitched median,0.0123
+GMEX,2026-07-02,0.1111111111111111,1.0723192019950123,confirmed,rev,10.0,stitched median,0.015
+GNPX,2026-07-16,0.045454545454545456,0.8861275208800163,confirmed,rev,20.0,stitched median,0.0172
+GRML,2026-08-24,0.02,0.9304390725209668,confirmed,rev,50.0,stitched median,0.0461
+GTBP,2026-09-08,0.04,0.932780082987552,confirmed,rev,25.0,stitched median,0.0249
+GUTS,2026-10-05,0.08333333333333333,0.9837678307919332,confirmed,rev,12.0,stitched median,0.0173
+HCTI,2026-10-26,0.05,1.0208643815201193,confirmed,rev,20.0,stitched median,0.0258
+HCWB,2026-06-30,0.16666666666666666,1.0616438356164384,confirmed,rev,6.0,stitched median,0.0046
+HKPD,2026-10-26,0.05,1.045,confirmed,rev,20.0,stitched median,0.0927
+ICCM,2026-06-04,0.03333333333333333,0.9470446055811907,confirmed,rev,30.0,stitched median,0.0431
+IESC,2026-08-24,2.0,0.98851161975943,confirmed,fwd,2.0,stitched median,0.0
+IMCC,2026-08-27,0.03333333333333333,1.002393776181927,confirmed,rev,30.0,stitched median,0.0896
+IZM,2026-09-14,0.2,1.0241973010702652,confirmed,rev,5.0,stitched median,0.0414
+JBDI,2026-06-30,0.5,1.040983606557377,confirmed,rev,2.0,stitched median,0.0106
+JDZG,2026-06-01,0.1,1.0,confirmed,rev,10.0,stitched median,0.0
+KIDZ,2026-06-08,0.1,1.0012568077084207,confirmed,rev,10.0,stitched median,0.0237
+KIDZ,2026-08-13,0.06666666666666667,1.0451770451770452,confirmed,rev,15.0,stitched median,0.0204
+KITT,2026-09-25,0.16666666666666666,1.095286537809427,confirmed,rev,7.0,stitched median,0.0135
+KLAC,2026-06-12,10.0,0.9852216748768472,confirmed,fwd,10.0,stitched median,0.0
+KNDI,2026-10-16,0.1,1.006060606060606,confirmed,rev,10.0,stitched median,0.0141
+KUST,2026-10-01,0.1,1.0042533081285443,confirmed,rev,10.0,stitched median,0.0153
+LABT,2026-06-22,0.1,0.9893809893809892,confirmed,rev,10.0,stitched median,0.0156
+LEXX,2026-08-03,0.06666666666666667,1.0059676044330776,confirmed,rev,15.0,stitched median,0.0163
+LGHL,2026-07-14,0.1111111111111111,1.0492554410080184,confirmed,rev,10.0,stitched median,0.0269
+LGHL,2026-09-10,0.05,0.9987834549878346,confirmed,rev,20.0,stitched median,0.0183
+LHSW,2026-10-26,0.125,0.9791666666666669,confirmed,rev,8.0,stitched median,0.0077
+LIMN,2026-08-20,0.02,1.0188003581020593,confirmed,rev,50.0,stitched median,0.0564
+LMFA,2026-07-13,0.04,0.999242997728993,confirmed,rev,25.0,stitched median,0.0353
+LRHC,2026-09-08,0.16666666666666666,1.0287213476940071,confirmed,rev,6.0,stitched median,0.018
+MBAI,2026-08-13,0.14285714285714285,1.0573678290213724,confirmed,rev,7.0,stitched median,0.0042
+MDCX,2026-10-12,0.02,0.9120521172638436,confirmed,rev,50.0,stitched median,0.0456
+MQ,2026-07-01,0.25,1.001847290640394,confirmed,rev,4.0,stitched median,0.0
+MSGY,2026-08-11,0.125,1.188212927756654,confirmed,rev,10.0,stitched median,0.0289
+MVIS,2026-08-03,0.06666666666666667,1.0175438596491226,confirmed,rev,15.0,stitched median,0.0366
+MYPS,2026-10-01,0.1,0.9749420930722258,confirmed,rev,10.0,stitched median,0.019
+NCRA,2026-07-07,0.03333333333333333,0.9944190766108574,confirmed,rev,30.0,stitched median,0.1187
+NFE,2026-09-14,0.02,1.0157766990291262,confirmed,rev,50.0,stitched median,0.031
+NIVF,2026-07-06,0.3333333333333333,0.9910300925925928,confirmed,rev,3.0,stitched median,0.015
+NIVF,2026-09-01,0.3333333333333333,0.9710177155140464,confirmed,rev,3.0,stitched median,0.0164
+NIVF,2026-10-12,0.25,0.97122052704577,confirmed,rev,4.0,stitched median,0.0689
+NIVF,2026-10-23,0.125,0.998992612491605,confirmed,rev,8.0,stitched median,3.217
+NRSN,2026-09-14,0.05,0.97926267281106,confirmed,rev,20.0,stitched median,0.0142
+NTCL,2026-07-06,0.02,0.9393605292171996,confirmed,rev,50.0,stitched median,0.0513
+NUWE,2026-06-26,0.02857142857142857,1.0570824524312896,confirmed,rev,40.0,stitched median,0.09
+NUWE,2026-10-27,0.1111111111111111,1.0300623203849009,confirmed,rev,10.0,stitched median,0.0166
+NVVE,2026-07-06,0.05555555555555555,1.0364583333333333,confirmed,rev,20.0,stitched median,0.0274
+NXGL,2026-10-12,0.05,0.9885172241637544,confirmed,rev,20.0,stitched median,0.0468
+NXTT,2026-08-10,0.01,1.0,confirmed,rev,100.0,stitched median,0.0532
+NXXT,2026-09-14,0.1,1.0075394105551747,confirmed,rev,10.0,stitched median,0.0514
+OBAI,2026-10-19,0.05,0.9386152748037117,confirmed,rev,20.0,stitched median,0.0538
+OFAL,2026-07-22,0.1,0.9715004191114835,confirmed,rev,10.0,stitched median,0.0575
+OMH,2026-08-31,0.02,1.0085714285714285,confirmed,rev,50.0,stitched median,0.1079
+ONMD,2026-09-29,0.1,1.0,confirmed,rev,10.0,stitched median,0.0147
+ORIS,2026-06-22,0.25,1.0,confirmed,rev,4.0,stitched median,0.0114
+PASW,2026-10-23,0.025,1.005597014925373,confirmed,rev,40.0,stitched median,0.0739
+PAVS,2026-06-29,0.01,1.0136986301369864,confirmed,rev,100.0,stitched median,0.07
+PFSA,2026-07-07,0.04,1.0140350877192983,confirmed,rev,25.0,stitched median,0.0722
+PRHI,2026-06-02,0.14285714285714285,1.0335010335010335,confirmed,rev,7.0,stitched median,0.0138
+PRTS,2026-05-26,0.1,0.9510737929920878,confirmed,rev,10.0,stitched median,0.008
+QNCX,2026-06-30,0.05,1.0058657397349555,confirmed,rev,20.0,stitched median,0.0089
+REAX,2026-08-25,0.1,1.0045833333333334,confirmed,rev,10.0,stitched median,0.0
+REVB,2026-10-20,0.14285714285714285,1.0045356305744118,confirmed,rev,7.0,stitched median,0.0121
+RMTI,2026-07-01,0.1,0.9464123524069028,confirmed,rev,10.0,stitched median,0.006
+RPGL,2026-09-25,0.0625,0.969604532084105,confirmed,rev,15.0,stitched median,0.0072
+SBFM,2026-06-01,0.1,1.0153482880755609,confirmed,rev,10.0,stitched median,0.026
+SBFM,2026-10-26,0.05,1.02,confirmed,rev,20.0,stitched median,0.0341
+SCNX,2026-10-05,0.04,0.9798488664987406,confirmed,rev,25.0,stitched median,0.0331
+SCYX,2026-06-01,0.125,0.99468085106383,confirmed,rev,8.0,stitched median,0.0142
+SDOT,2026-05-26,0.05,0.9325842696629212,confirmed,rev,20.0,stitched median,0.046
+SDST,2026-10-22,1.2541946308724834,0.8522727272727272,confirmed,fwd,2.0,stitched median,0.1885
+SFWL,2026-09-08,0.06666666666666667,0.8079744480713208,confirmed,rev,12.0,stitched median,0.0061
+SHFS,2026-09-30,0.08333333333333333,1.0416666666666663,confirmed,rev,12.0,stitched median,0.045
+SILO,2026-06-03,0.06666666666666667,0.9521089212605922,confirmed,rev,15.0,stitched median,0.0203
+SKIN,2026-10-14,0.05,1.0257121716611173,confirmed,rev,20.0,stitched median,0.0106
+SLXN,2026-05-26,0.1,0.8400000000000001,confirmed,rev,8.0,stitched median,0.019
+SMSI,2026-06-04,0.2,0.9937888198757764,confirmed,rev,5.0,stitched median,0.0087
+SMXT,2026-08-13,0.08333333333333333,0.9438182143496152,confirmed,rev,12.0,stitched median,0.0268
+SNAL,2026-07-06,0.2,0.9692058346839548,confirmed,rev,5.0,stitched median,0.0151
+SUGP,2026-08-06,0.2,0.993723849372385,confirmed,rev,5.0,stitched median,0.0175
+SUGP,2026-10-07,0.16666666666666666,1.02885718970323,confirmed,rev,6.0,stitched median,0.0194
+SXTC,2026-10-26,0.01,1.0121951219512195,confirmed,rev,100.0,stitched median,0.1231
+TDIC,2026-06-15,0.04,1.1214627775359165,confirmed,rev,30.0,stitched median,0.031
+THH,2026-08-10,0.1,1.0082933216935837,confirmed,rev,10.0,stitched median,0.0282
+TNMG,2026-09-08,0.125,1.005944215820759,confirmed,rev,8.0,stitched median,0.0187
+TNON,2026-08-10,0.02857142857142857,1.1123227917121046,confirmed,rev,40.0,stitched median,0.0437
+TOMZ,2026-07-20,0.3333333333333333,1.021047054857198,confirmed,rev,3.0,stitched median,0.0092
+TPST,2026-01-30,0.5,0.99644128113879,confirmed,rev,2.0,stitched median,0.0074
+TRNR,2026-06-30,0.14285714285714285,1.0837438423645325,confirmed,rev,8.0,stitched median,0.0157
+TRUG,2026-09-29,0.1,0.9857035364936044,confirmed,rev,10.0,stitched median,0.0314
+TWG,2026-10-26,0.01,0.97,confirmed,rev,100.0,stitched median,0.1059
+UPLD,2026-06-17,0.1,1.0257255936675462,confirmed,rev,10.0,stitched median,0.0105
+VBIO,2026-08-31,0.04,0.9263854425144749,confirmed,rev,25.0,stitched median,0.0604
+VCIG,2026-08-24,0.06666666666666667,1.0427430718647253,confirmed,rev,15.0,stitched median,0.0346
+VMAR,2026-08-26,0.1,1.0526315789473684,confirmed,rev,10.0,stitched median,0.0135
+VRME,2026-09-29,0.1,0.8444444444444443,confirmed,rev,8.0,stitched median,0.0106
+VWAV,2026-09-22,0.05,1.0029022895840052,confirmed,rev,20.0,stitched median,0.0229
+VYNE,2026-07-27,0.02,1.0019646365422397,confirmed,rev,50.0,stitched median,0.0074
+WCT,2026-09-08,0.2,0.9958333333333332,confirmed,rev,5.0,stitched median,0.007
+WGRX,2026-05-26,0.02,0.9455864570737608,confirmed,rev,50.0,stitched median,0.0767
+WHLR,2026-07-22,0.2,1.0027472527472527,confirmed,rev,5.0,stitched median,0.0233
+WHLR,2026-08-27,0.25,1.0150375939849623,confirmed,rev,4.0,stitched median,0.0264
+WLFC,2026-07-20,3.0,1.0073055086384075,confirmed,fwd,3.0,stitched median,0.0
+WTO,2026-06-22,0.1,1.009315120470499,confirmed,rev,10.0,stitched median,0.0089
+WXM,2026-06-04,0.1,1.1685748124753257,confirmed,rev,12.0,stitched median,0.0163
+XAIR,2026-07-13,0.05,0.9580335731414868,confirmed,rev,20.0,stitched median,0.0195
+XPON,2026-07-20,0.08333333333333333,0.975292587776333,confirmed,rev,12.0,stitched median,0.0189
+XXII,2026-06-12,0.05,1.0158227848101264,confirmed,rev,20.0,stitched median,0.0267
+YAAS,2026-07-22,0.2,0.9699480583724956,confirmed,rev,5.0,stitched median,0.0089
+YMAT,2026-07-10,0.2,1.1473684210526318,confirmed,rev,6.0,stitched median,0.0101
+YYGH,2026-06-23,0.03333333333333333,0.9760589318600368,confirmed,rev,30.0,stitched median,0.0731
+ZCMD,2026-06-08,0.03225806451612903,0.9925558312655086,confirmed,rev,25.0,stitched median,0.2646
+ZCMD,2026-06-29,0.3333333333333333,1.011754827875735,confirmed,rev,3.0,stitched median,0.0188
+ZCMD,2026-10-02,0.5,1.026694045174538,confirmed,rev,2.0,stitched median,0.0077
+ZNB,2026-07-22,0.125,0.9371671991480298,confirmed,rev,7.0,stitched median,0.0241
+ZOOZ,2026-06-01,0.05,0.9177631578947368,confirmed,rev,20.0,stitched median,0.0281
+ALIT,2026-07-01,0.05,1.01875,confirmed,rev,20.0,stitched median,0.0155
+APH,2026-09-03,2.0,1.0097451274362816,confirmed,fwd,2.0,stitched median,0.0
+APUS,2026-03-26,10.0,1.0285714285714285,confirmed,fwd,10.0,stitched median,0.0
+AZN,2026-02-02,0.5,1.010563759836154,confirmed,rev,2.0,stitched median,0.0
+BRCC,2026-08-24,0.1,1.0455733606091602,confirmed,rev,10.0,stitched median,0.0106
+CANG,2026-07-20,0.1,0.9751972942502818,confirmed,rev,10.0,stitched median,0.0427
+CHOW,2026-10-26,0.1,0.9694619486185166,confirmed,rev,10.0,stitched median,0.0254
+CLDI,2026-07-22,0.0625,0.9547738693467336,confirmed,rev,15.0,stitched median,0.0631
+GORO,2026-07-20,0.25,1.0025062656641603,confirmed,rev,4.0,stitched median,0.005
+GPMT,2026-10-06,0.1,1.0005382855604898,confirmed,rev,10.0,stitched median,0.0096
+GPUS,2026-08-25,0.2,0.9619577308120132,confirmed,rev,5.0,stitched median,0.0645
+KAPA,2026-09-01,0.14285714285714285,1.0238095238095235,confirmed,rev,7.0,stitched median,0.0254
+MLI,2026-07-01,2.0,1.0068494265028878,confirmed,fwd,2.0,stitched median,0.0
+MPU,2026-09-16,0.05,1.0313662945241893,confirmed,rev,20.0,stitched median,0.0392
+MTNB,2026-09-28,0.06666666666666667,1.0291666666666668,confirmed,rev,15.0,stitched median,0.06
+NRDY,2026-08-19,0.06666666666666667,0.9328643523474536,confirmed,rev,15.0,stitched median,0.0129
+OPAD,2026-06-09,0.1,0.9627846695056472,confirmed,rev,10.0,stitched median,9.0118
+OPTT,2026-09-14,0.03333333333333333,1.0109546165884191,confirmed,rev,30.0,stitched median,0.0562
+POAS,2026-10-12,0.06666666666666667,1.0241545893719808,confirmed,rev,15.0,stitched median,0.0599
+PSQH,2026-07-13,0.06666666666666667,1.0258496732026143,confirmed,rev,15.0,stitched median,0.0142
+PW,2026-06-03,0.1,1.0361445783132528,confirmed,rev,10.0,stitched median,0.0142
+SBEV,2026-07-27,0.25,0.9882478632478632,confirmed,rev,4.0,stitched median,0.0753
+SFBS,2026-08-20,2.0,0.9948735475051264,confirmed,fwd,2.0,stitched median,0.0
+AIIO,2026-11-06,0.04,1.0,probable,rev,25.0,integer k (no stitched),
+BJDX,2026-11-03,0.25,1.0,probable,rev,4.0,integer k (no stitched),
+CDNL,2026-11-12,2.0,1.0,probable,fwd,2.0,integer k (no stitched),
+COSM,2026-11-13,0.05,1.0,probable,rev,20.0,integer k (no stitched),
+EDBL,2026-11-17,0.2,1.0,probable,rev,5.0,integer k (no stitched),
+HODO,2026-11-03,2.0,1.0,probable,fwd,2.0,integer k (no stitched),
+ISPC,2026-11-24,0.16666666666666666,1.0,probable,rev,6.0,integer k (no stitched),
+LICN,2026-11-19,2.0,1.0,probable,fwd,2.0,integer k (no stitched),
+MASK,2026-10-30,0.25,1.0,probable,rev,4.0,integer k (no stitched),
+MOBX,2026-11-17,0.14285714285714285,1.0,probable,rev,7.0,integer k (no stitched),
+MVST,2026-11-10,3.0,1.0,probable,fwd,3.0,integer k (no stitched),
+NTCL,2026-11-20,0.1,1.0,probable,rev,10.0,integer k (no stitched),
+RUBI,2026-10-30,0.04,1.0,probable,rev,25.0,integer k (no stitched),
+SENEA,2026-11-17,5.0,1.0,probable,fwd,5.0,integer k (no stitched),
+SLXN,2026-11-10,0.04,1.0,probable,rev,25.0,integer k (no stitched),
+YFOR,2026-11-17,2.0,1.0,probable,fwd,2.0,integer k (no stitched),
+EMBJ,2026-11-16,4.0,1.0,probable,fwd,4.0,integer k (no stitched),
+GNS,2026-11-20,0.125,1.0,probable,rev,8.0,integer k (no stitched),
+MNTN,2026-11-05,2.0,1.0,probable,fwd,2.0,integer k (no stitched),
+OPTT,2026-11-13,2.0,1.0,probable,fwd,2.0,integer k (no stitched),
+SOS,2026-11-20,0.06666666666666667,1.0,probable,rev,15.0,integer k (no stitched),
+TOPS,2026-11-06,0.1,1.0,probable,rev,10.0,integer k (no stitched),

@@ -144,6 +144,14 @@ def _vs_spy(spy: dict, d0: str, d1: str, ret_pct: float):
     return round(r, 3), round(ret_pct - r, 3)
 
 
+def _raw_seam_last(bs: list, entry: float) -> bool:
+    try:
+        from .split_adjust import raw_seam
+        return raw_seam(bs[-2][4] if len(bs) > 1 else entry, bs[-1][1])
+    except Exception:
+        return False
+
+
 def _close_pass(con, positions: list, today: str, spy: dict | None = None) -> tuple:
     spy = spy or {}
     bars = _bars(con, {p["ticker"]: p["opened"] for p in positions})
@@ -152,6 +160,8 @@ def _close_pass(con, positions: list, today: str, spy: dict | None = None) -> tu
         entry, stop, trail = p["entry"], p["stop"], p["trail"]
         peak, low_min, ex = entry, entry, None
         bs = bars.get(p["ticker"], [])
+        if bs and len(bs) and _raw_seam_last(bs, entry):                 # 🧬 unrebased split step on the newest bar: hold one night
+            bs = bs[:-1]
         for i, (d, op, hi, lo, cl, _) in enumerate(bs):
             if lo <= stop:                                         # hard stop first; a gap through it fills at the open
                 ex = (round(min(stop, op), 4), "hard stop" + (" (gap)" if op < stop else ""), d, i + 1); low_min = min(low_min, lo); break
@@ -304,6 +314,12 @@ def _observe(res, placed, apply):
     closed_all, exp_all = _lines(P_CLOSED), _lines(P_EXPIRED)
     con = duckdb.connect(tf_db_path("1d"), read_only=True)
     try:
+        try:                                                     # 🧬 split rebase of the 1D store → same basis here
+            from . import split_adjust
+            _lm = split_adjust.rebase_log(con)
+            split_adjust.adjust_positions(pos, con, _lm); split_adjust.adjust_orders(pend, con, _lm)
+        except Exception:
+            pass
         pos, closed = _close_pass(con, pos, today, _spy(con))
         held = {p["ticker"] for p in pos}
         pend, opened, expired = _fill_pass(con, pend, held, today)

@@ -25,7 +25,7 @@ import json
 import logging
 import os
 import time
-from datetime import date as _date, datetime, timezone
+from datetime import date as _date, datetime, timezone, timedelta
 from typing import Optional
 
 import pandas as pd
@@ -234,6 +234,7 @@ def incremental_delta_refresh(
     # universe loop. (api_bar_signals' OHLCV + TZ/L signals are price-derived, so
     # they don't depend on which universe is passed.)
     _bar_cache: dict[str, list] = {}
+    _rebased_today: set = set()          # 🧬 tickers rebased by the split self-heal this run (once, all universes)
 
     for universe in universes:
         log.info("incremental_delta: universe=%s", universe)
@@ -315,6 +316,50 @@ def incremental_delta_refresh(
                                         extra={"current_universe": universe,
                                                "new_rows": len(new_rows),
                                                "errors": len(errors)})
+
+        # ── 🧬 split self-heal (2026-11-26, SPLIT_SEAM_AUDIT_1D) ──────────────
+        # Tonight's fetch is adjusted as of today; the stored rows are adjusted as of their own write date. When the
+        # stored tail and the fetch disagree by ONE constant factor on the overlapping days, a split happened since the
+        # last write: rebase every stored row of the ticker onto the new basis BEFORE appending (studio/split_rebase.py).
+        if refetch_from is None:
+            try:
+                from studio import split_rebase as _SR
+                lo_d = (_date.today() - timedelta(days=30)).isoformat()
+                conn_t = get_conn(read_only=True)
+                try:
+                    tail = conn_t.execute(
+                        "SELECT ticker, CAST(date AS VARCHAR) d, close FROM bars WHERE universe = ? AND date >= CAST(? AS DATE)",
+                        [universe, lo_d]).fetchall()
+                finally:
+                    conn_t.close()
+                stored_tail: dict[str, dict] = {}
+                for tk_, d_, c_ in tail:
+                    stored_tail.setdefault(tk_, {})[str(d_)[:10]] = float(c_) if c_ is not None else None
+                heal = []
+                for tk_ in tickers:
+                    if tk_ in _rebased_today:
+                        continue
+                    f_ = _SR.tail_factor(stored_tail.get(tk_, {}), _bar_cache.get(tk_, []))
+                    if f_ is None:
+                        continue
+                    last_d = ticker_last.get(tk_, "1900-01-01")[:10]
+                    newer = sorted(str(b.get("date", ""))[:10] for b in _bar_cache.get(tk_, [])
+                                   if str(b.get("date", ""))[:10] > last_d)
+                    seam_d = newer[0] if newer else (_date.fromisoformat(last_d) + timedelta(days=1)).isoformat()
+                    heal.append((tk_, seam_d, _SR.snap_factor(f_)))
+                if heal:
+                    conn_h = get_conn(read_only=False)
+                    try:
+                        for tk_, seam_d, f_ in heal:
+                            out_ = _SR.rebase(conn_h, tk_, seam_d, f_, source=f"nightly_selfheal:{universe}")
+                            _rebased_today.add(tk_)
+                            overall.setdefault("split_rebased", []).append(out_)
+                        conn_h.commit()
+                    finally:
+                        conn_h.close()
+            except Exception as e:
+                log.exception("split self-heal failed for %s (non-fatal; seams stay until the next run)", universe)
+                errors.append({"stage": "split_selfheal", "error": str(e)[:300]})
 
         # ── Build rows (cheap, serial) from the cached bars ───────────────────
         for ticker in tickers:

@@ -32,7 +32,7 @@ def _rm(*paths):
 
 
 def run_swap(universes: list[str], refetch_from: str | None = None, only_tickers: list | None = None,
-             warmup_bars: int | None = None) -> dict:
+             warmup_bars: int | None = None, extra_opts: dict | None = None) -> dict:
     t0 = time.time()
     live, staging = ANALYTICS_DB, _STAGING
     if not os.path.exists(live):
@@ -47,7 +47,8 @@ def run_swap(universes: list[str], refetch_from: str | None = None, only_tickers
         proc = subprocess.run(
             [sys.executable, "-m", "studio._delta_worker", json.dumps(universes),
              refetch_from or "",
-             json.dumps({"only_tickers": list(only_tickers or []), "warmup_bars": warmup_bars}) if (only_tickers or warmup_bars) else ""],
+             json.dumps({"only_tickers": list(only_tickers or []), "warmup_bars": warmup_bars, **(extra_opts or {})})
+             if (only_tickers or warmup_bars or extra_opts) else ""],
             cwd=BACKEND_DIR, env=env, capture_output=True, text=True, timeout=_TIMEOUT)
     except subprocess.TimeoutExpired:
         _rm(staging, staging + ".wal")
@@ -90,7 +91,9 @@ if __name__ == "__main__":
     ap.add_argument("--universes", default="sp500,nasdaq,russell2k")
     ap.add_argument("--only", default="", help="comma tickers: one-time load of these names only")
     ap.add_argument("--warmup", type=int, default=0, help="bars to fetch per ticker (full history for a new name)")
+    ap.add_argument("--split-repair", default="", help="CSV of split seams (ticker,date,kind,k): one-time rebase, no fetch")
     a = ap.parse_args()
     only = [t.strip().upper() for t in a.only.split(",") if t.strip()] or None
+    extra = {"split_repair_csv": os.path.abspath(a.split_repair)} if a.split_repair else None
     print(json.dumps(run_swap([u.strip() for u in a.universes.split(",") if u.strip()], only_tickers=only,
-                              warmup_bars=a.warmup or None), indent=2)[:1500])
+                              warmup_bars=a.warmup or None, extra_opts=extra), indent=2)[:3000])

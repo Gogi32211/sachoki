@@ -7,6 +7,8 @@ Checks (each returns ok / detail; a check marked fatal fails the gate):
   bars_continuation  appended sessions: chain continuity — the first appended close vs the last stitched close of the same
                      chain within ±50 % for ≥ 99 % of chains (a larger jump = wrong chain mapping or a split seam)  fatal
   bars_fresh         last session = the app DB's last session                                          warn
+  bars_split_seams   split-sized step (≥ 1.8×, within 3 % of k or 1/k) between two APPENDED sessions = the app DB
+                     self-heal missed a split (studio/split_rebase.py)                                   warn
   marks_keys         every keys file: unique (ticker, d), sorted, rows == matrix rows                  fatal
   marks_parity       prod 2023 matrix == research_out/rs_rows_v1 X_2023 column sums (same code path)    warn (only while that copy exists)
   marks_join         ≥ 95 % of mark rows join a lake bar by (sym, d)                                     fatal
@@ -44,6 +46,20 @@ def check(stage="all", log=print):
         except Exception as e:
             dbl = f"? ({str(e)[:60]})"
         R["bars_fresh"] = _r(B.d.max() == dbl, f"lake last {B.d.max()} · app DB last {dbl}", fatal=False)
+        # 🧬 split seams inside the APPENDED part (2026-11-26, SPLIT_SEAM_AUDIT_1D): the app DB is rebased in place by the
+        # nightly self-heal, so a split-sized step (gap ≥ 1.8× within 3 % of k or 1/k, k = 2…100) left between two appended
+        # sessions means the self-heal did not run / did not catch it. Warn with the names; the lake rebuild picks up the
+        # rebased bars the night after the store is fixed.
+        A = B[B.d > S_last].sort_values(["ticker", "d"])
+        pc = A.groupby("ticker").close.shift(1)
+        g = (A.open / pc).replace([np.inf, -np.inf], np.nan)
+        x = np.where(g >= 1, g, 1 / g)
+        ks = np.array([2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 100], float)
+        near = np.isfinite(x) & (x >= 1.8) & (np.min(np.abs(x[:, None] / ks[None, :] - 1), axis=1, initial=9) <= 0.03)
+        hits = A.loc[near, ["ticker", "sym", "d"]]
+        R["bars_split_seams"] = _r(len(hits) == 0, f"split-sized steps in the appended sessions: {len(hits)} on {hits.ticker.nunique()} chains"
+                                   + (f" · e.g. {hits.tail(8).apply(lambda r: f'{r.sym} {r.d}', axis=1).tolist()}" if len(hits) else ""),
+                                   fatal=False)
     if stage in ("all", "marks") and os.path.isdir(paths.MARKS_DIR):
         bad_keys, rows_total, joined = [], 0, 0
         lake = None
