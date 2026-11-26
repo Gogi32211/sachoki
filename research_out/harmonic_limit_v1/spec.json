@@ -1,0 +1,27 @@
+{
+ "name": "HARMONIC_LIMIT_V1",
+ "sealed": "2026-11-26",
+ "protocol": "v3 spirit, trade unit = R (risk-normalised) because the exit is not Book60; see bar",
+ "user_decision": "user 2026-11-26: harmonic patterns chart → I cited the 2026-07-27 null (next-open entry, Book exit) → user: 'XABC needs no future, place limit orders at D with a small stop — I think it works, check' → 5-line plan → 'ki, daaluqe da daiwye'",
+ "question": "Do bullish Gartley / Butterfly / Bat / Crab traded as the user describes — limit buy at the projected D, tight stop, harmonic targets 0.382 / 0.618 AD — earn a positive expectancy after costs, and do the Fibonacci ratios beat the same XABC skeleton without them?",
+ "honesty": "Seen before: 2026-07-27 harmonic study (2021-26, $21-377, next-open entry, path-sim exit): Gartley −2.09, Bat −1.01, Alt-Bat +1.18 (n 422); the same skeleton without ratios was better on Gartley / Bat. STOP_MAP_V1: tighter stops lose; RR21/RR31 fixed 2:1 / 3:1 exits 10/10 FAIL. features.py ran before this seal and printed plan counts only (features.out: 71,334 harmonic + 107,152 control plans); no fill or exit has been simulated.",
+ "data": {"frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28", "features": "features.py → data/plans.parquet (definitions in its docstring)", "repo_head_at_seal": "2c459803"},
+ "definitions": {
+  "plans": "features.py docstring (fractal k=3 confirmed pivots, alternating zigzag, XABC at C confirmation, pattern ratios, control = same skeleton, b/c in 0.30-0.90, no pattern, type drawn with the harmonic frequencies)",
+  "order": "limit buy at D live from t0+1 for at most 30 bars; cancelled when price trades above C before a fill, or when a newer plan appears on the same chain (the old one stays live through the new plan's t0 bar)",
+  "fill": "first live bar with low <= D: fill = min(D, open)",
+  "exit": "stop at plan stop (gap: min(open, stop)); half at T1 = D + 0.382(A−D), half at T2 = D + 0.618(A−D) (gap: max(open, target)); time exit at the close of bar fill+20; on the fill bar a low <= stop stops the trade and no target is credited; on later bars stop before target when both are touched",
+  "costs": "10 bp of fill per trade + 10 bp extra on stop exits",
+  "R": "Σ halves (exit − fill)/(fill − stop) / 2 − costs/(fill − stop)",
+  "eligible": "fill bar liquid (Book21 liq: close >= $8, $ volume >= 3M) and not in a bad-print window"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "fill date >= lo and exit date <= hi; HOLDOUT descriptive"},
+ "tests": {"H1": "mean R of harmonic trades after costs, side +", "H2": "mean R harmonic − mean R control, side +", "k": 2, "alpha": 0.025},
+ "bounds": "H1: book2.block_bound on fill-day sums (mean block 20 d) and day_bound; H2: joint stationary block bootstrap over the union day calendar (5000, seed)",
+ "first_test": "per hypothesis STOP if the MINE value < +0.10 R (final; numbers still reported)",
+ "first_test_threshold": 0.10,
+ "bar": "SUPPORTED = pooled 2004-21 value >= +0.10 R AND block bound > 0 at alpha AND > 0 in MINE and VERIFY AND (H2: harmonic itself > 0 in both) AND >= 200 fill days and >= 100 tickers; WEAK = >= +0.05 R and day-cluster bound > 0; else NULL.",
+ "action": "nothing changes anywhere; result → user",
+ "descriptive": ["per pattern R / % return / win % / median", "share of plans filled, stopped, T1, T2, time exits", "price bands", "years", "HOLDOUT 2022-26"],
+ "seed": 20261124
+}

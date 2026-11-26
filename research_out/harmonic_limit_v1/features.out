@@ -1,0 +1,3 @@
+[   40s] XABC skeletons 200364 kept plans 178486 harmonic by kind {'Butterfly': 23238, 'Bat': 18862, 'Gartley': 16935, 'Crab': 12299} control by kind {'Butterfly': 38093, 'Bat': 26183, 'Gartley': 23396, 'Crab': 19480} type freq [0.264, 0.319, 0.255, 0.162]
+[   40s] plans by window (d_t0) {'MINE': 67711, 'VERIFY': 70328, 'HOLD': 38838}
+[   40s] done
