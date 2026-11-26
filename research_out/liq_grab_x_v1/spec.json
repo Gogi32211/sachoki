@@ -1,0 +1,40 @@
+{
+ "name": "LIQ_GRAB_X_V1",
+ "sealed": "2026-11-26",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-26 after LIQ_GRAB_V1 (1/2) and LIQ_GRAB_BOS_V1 (0/1): 'shevamocmot' on the two untested variants → 5-line plan (k=2: volume on the grab bar, 1H same-hour reclaim) → 'ki'",
+ "question": "Inside key-level liquidity grabs, (H1) is a grab on a volume burst (>= 2x the prior 20-day mean) better than one without, and (H2) is a grab whose piercing 1H bar already closed back above the level better than one reclaimed later in the day?",
+ "honesty": "Known before this seal: LIQ_GRAB_V1 key grab M +0.28 pooled (era-bound, median −1.2), LIQ_GRAB_BOS_V1 confirmation +0.02. Earlier nulls on volume: VSA video patterns ≈ coin-flip, 1H volume extremes predict volatility not direction (h1_quiet note), volume magnitude 1D inverted-U (2-3x) on some edges. features.py ran before the seal and printed coverage / shares only (features.out): vratio median 1.13, >= 2 share 12.2 %; 1H coverage 88.4 % of eligible 2004-21 key grabs, fast share 71.5 %, first-hour pierce 42.6 %. No outcome of these splits has been looked at.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28",
+  "features": "features.py → data/events.parquet (LIQ_GRAB_V1 key grabs + vratio + 1H reclaim flags)",
+  "intraday": "/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/hist_1h.duckdb (2004-2021), joined by raw symbol and date; H2 has no HOLDOUT",
+  "repo_head_at_seal": "ab60fb0f"
+ },
+ "definitions": {
+  "grab": "LIQ_GRAB_V1 key grab at bar g",
+  "vratio": "volume[g] / avg_vol_20d[g-1]",
+  "fast": "the first 1H bar of day g whose (basis-scaled) low < S closes above S; slow = it closes <= S (the daily close is above S by definition)",
+  "basis": "1H prices scaled by daily close / last 1H close of the day; |scale − 1| > 5 % excluded"
+ },
+ "universe": "event row with Book21.ok and finite M; H2 also h1_ok",
+ "measure": "M = Book60 raw % minus the same-day mean R2 of all eligible bars (Book21.market_excess). A2 descriptive.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window; HOLDOUT descriptive only (H1 only)"
+ },
+ "tests": {
+  "H1": "mean M of grabs with vratio >= 2 − mean M of grabs with vratio < 2, side +",
+  "H2": "mean M of fast grabs − mean M of slow grabs (h1_ok), side +",
+  "k": 2, "alpha": 0.025
+ },
+ "difference_bound": "stationary block bootstrap (mean block 20 d, 5000 draws, seed) over the union calendar of event days, both arms' day sums jointly; one-sided bound at alpha. Day-cluster (iid days) for WEAK.",
+ "first_test": "per hypothesis STOP if the MINE difference < +0.19 (final; numbers still reported)",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = pooled 2004-21 difference >= +0.19 AND joint block bound > 0 AND difference > 0 in MINE and VERIFY AND the claimed arm M > 0 in MINE and VERIFY AND each arm >= 200 days and >= 100 tickers; WEAK = difference >= +0.095 and day-cluster bound > 0; else NULL.",
+ "action": "nothing changes in Brain / V4 / chart; SUPPORTED → forward seal / chip proposed to the user.",
+ "descriptive": ["vratio ladder < 1 / 1-2 / 2-3 / 3+", "first-hour pierce vs later", "fast × vratio >= 2", "bands", "median / % up", "top-20 removed", "HOLDOUT for H1 arms"],
+ "seed": 20261124
+}

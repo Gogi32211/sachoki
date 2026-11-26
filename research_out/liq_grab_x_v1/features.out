@@ -1,0 +1,5 @@
+[   42s] key grabs 157977 vratio quantiles {0.1: 0.6, 0.25: 0.82, 0.5: 1.13, 0.75: 1.61, 0.9: 2.44}
+[   44s] 1H rows 562140 ticker-days 81160 of 120533
+[   49s] eligible 2004-21 58497 h1 coverage 88.4 % · fast share (of covered) 71.5 % · first-hour pierce 42.6 %
+[   49s] vratio >= 2 share 12.2 % · basis-mismatch 9
+[   49s] done
