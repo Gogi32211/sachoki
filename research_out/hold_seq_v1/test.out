@@ -1,0 +1,12 @@
+[   44s] book 32689523
+[   48s] h1 rows 819515 in book & eligible 767626
+[   52s] H1 setups {'Zone-Retest': (75101, -0.069), 'RTB-Base 🟡watch': (33784, -0.127), 'RTB-Base🧊CONSO': (31028, -0.091), 'Zone-Retest-E': (23312, 0.106), '🎯Confluence≥3': (20354, 0.063), 'QZ-Capit-Rev': (17047, 0.015), 'QZ-Capit🔵dwell': (15460, 0.107), 'Zone-Retest-DiT': (14873, 0.276), 'Atomic': (11015, -0.043), 'QZ-Capit🔑': (14137, -0.089), 'P55': (9029, -0.122), 'Parabola': (7309, 0.08)}
+[   52s] h1 NULL (first-test STOP) {'MINE_delta': 0.087, 'STOP': True} {'MINE': 0.087, 'VERIFY': -0.208, 'HOLDOUT': None} {'delta': -0.076, 'median': -1.176, 'block_bound': -0.324, 'day_bound': -0.166, 'years_pos': '8/18', 'days': 4383, 'tickers': 5728}
+[   52s] h1 arm/ctl M {'MINE': (0.407, 0.265), 'VERIFY': (-0.204, -0.271), 'HOLDOUT': (None, None)}
+[   52s] h1 bands {'<21': -0.032, '21-89': -0.098, '>=89': -0.05} lag {'1-5': (90139, -0.133), '6-10': (40622, 0.026), '11-20': (28705, -0.041)} top20rm -0.06
+[   56s] h2 rows 243181 in book & eligible 62657
+[   58s] H2 n_setups {'1': (2973, -0.916), '>=2': (27763, 0.242)}
+[   58s] h2 NULL (first-test STOP) {'MINE_delta': 0.195, 'STOP': True} {'MINE': 0.195, 'VERIFY': 0.073, 'HOLDOUT': None} {'delta': 0.13, 'median': -1.402, 'block_bound': -0.239, 'day_bound': -0.096, 'years_pos': '8/18', 'days': 4107, 'tickers': 5723}
+[   58s] h2 arm/ctl M {'MINE': (-0.257, -0.226), 'VERIFY': (-0.761, -1.348), 'HOLDOUT': (None, -0.387)}
+[   58s] h2 bands {'<21': 0.196, '21-89': 0.25, '>=89': -0.841} lag {'1-5': (19939, 0.283), '6-10': (6818, 0.003), '11-20': (3979, -0.42)} top20rm 0.133
+[   58s] done
