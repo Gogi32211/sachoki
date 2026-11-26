@@ -1,0 +1,29 @@
+{
+ "name": "CF_TR_PAIR_V1",
+ "sealed": "2026-11-26",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19); HOLDOUT-only confirmation of a descriptive 2004-21 finding",
+ "user_decision": "user 2026-11-26: one bar with 🧊CF + TR SPRING + CEIL×3 + C RA#2? → 'seizleba calcalke ar aqvt zala magram ertad aqvt' → descriptive pair scan on 2004-21 (13 combos) → proposal: confirm on 2022-26 only, k=2 → 'ki, daaluqe da daiwye'",
+ "question": "Inside 🧊 Coil-Floor fires, (H1) does a TR SPRING on the same bar add return, and (H2) does a ≥ 3-touch TR ceiling (CEIL) subtract return — on 2022-26, which the pair scan did not see?",
+ "honesty": "Seen before this seal (descriptive pair scan 2026-11-26, hist 🧊Coil-Floor fires 2004-21 = edge_hist_v1, 13 combinations, not sealed): CF alone M +0.63 (15/18); CF+SPRING +0.95 (+0.32 over CF, MINE +1.00 / VERIFY +0.89, 14/18, median −0.54); CF+CEIL +0.75 but every CEIL pair below its parts and CF+SPRING+CEIL+TR↑ −1.47 (n 193); CF+TR↑ +0.92. 2022-26 outcomes of any of these were NOT looked at (prod CF fires have no 2004-21 history; the scan's HOLD column was empty for CF). features.py printed counts only: eligible prod CF 2022+ 32,655 (1,073 days), with SPRING 792 (396 days), with CEIL 107 (89 days). H2 is underpowered: only a large veto can show.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (protocol_v2/book2.py), HOLDOUT window only",
+  "cf": "data/brain_edge_fires.parquet code '🧊CF' (prod edge_replay, 2021-09 →), joined by (sym, d)",
+  "tr": "research_out/tr_spring_v1/data/events.parquet (backend/tr_range.compute on the lake 1D frame, causal)",
+  "universe_caveat": "prod edge fires come from the app universe (current index members + liquidity) — both arms share it, so the within-CF contrast is matched; the CF level itself is survivor-flattered",
+  "repo_head_at_seal": "f2afb2cb"
+ },
+ "definitions": {"SPRING": "TR event string of the bar contains SPRING", "CEIL": "TR event contains CEIL or touch_ceil (≥ 3 tops at the ceiling known at the bar)"},
+ "universe": "prod 🧊CF fire rows with Book21.ok and finite M",
+ "measure": "M = Book60 raw % minus the same-day mean R2 of all eligible bars (Book21.market_excess).",
+ "windows": {"HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "Book21.in_window (60-bar horizon inside)"},
+ "tests": {
+  "H1": "mean M(CF ∧ SPRING) − mean M(CF ∧ ¬SPRING), side +",
+  "H2": "mean M(CF ∧ CEIL) − mean M(CF ∧ ¬CEIL), side −",
+  "k": 2, "alpha": 0.025
+ },
+ "difference_bound": "stationary block bootstrap (mean block 20 d, 5000 draws, seed) over the union calendar of event days, both arms jointly; one-sided at alpha on the claimed side. Day-cluster (iid days) for WEAK.",
+ "bar": "CONFIRMED = difference on the claimed side >= 0.19 in magnitude AND block bound beyond 0 AND the smaller arm >= 100 days (H2: >= 50 days, flagged underpowered); WEAK = >= 0.095 and day-cluster bound beyond 0; else NULL. Single window — no first-test STOP. A CONFIRMED H1 is a forward-seal candidate, not a Brain change.",
+ "action": "nothing changes in Brain / V4 / chart; result → user",
+ "descriptive": ["each arm's M / median / % up / days / tickers", "years 2022..2026", "price bands", "CF ∧ SPRING ∧ ¬CEIL", "top-20 removed"],
+ "seed": 20261124
+}
