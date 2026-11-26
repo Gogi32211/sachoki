@@ -1,0 +1,45 @@
+{
+ "name": "LIQ_GRAB_V1",
+ "sealed": "2026-11-26",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-26: 'liquidity grab shegvizlia rogorme vipovnot?' → 5-line plan (key-level grab ≤ 0.5 ATR + close back above; k=2; first test MINE < +0.19 or overlap with Spring/D+L1 > 80 % → STOP) → 'ki, daaluqe da daiwye'",
+ "question": "Does a shallow liquidity grab of a key level — the low pierces a support tested >= 2 times by at most 0.5 ATR and the bar closes back above it — beat the same-day market over the Book60 horizon, and does the pierce add anything over simply reaching the same kind of level without piercing it?",
+ "honesty": "Seen before this seal: 2026-07-15 sweep.py / keylvl.py on 2021-26 (edge_replay trail25 unit, not Book60 M, not sealed): raw 'wick below 25-bar support & close back above' med +0.33 (z +0.7), adds nothing beyond Spring/D+L1 (med +0.32, z −1.2); deep wick hurts (med −0.53); key-level (>= 2 tests) separates Spring/QZ-Capit/D+L1 holds from knives. 20 y (EDGE_HIST_V1): Spring +0.14, D+L1 −0.07, QZ-Capit🔑 +0.08..+0.10 FAILS. T1 low-sweep (sweep_scan.py) 2021-26 only: not a standalone edge. features.py ran before the seal and printed event counts and the Spring/D+L1 overlap only (features.out); no definition below has been measured against outcomes on 2004-26.",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28 (protocol_v2/book2.py)",
+  "features": "features.py → data/events.parquet (definitions in its docstring and below); joined by Book21.rows_of('ticker', ticker, d)",
+  "repo_head_at_seal": "df6d1559",
+  "overlap_source": "research_out/edge_hist_v1/fires.parquet setups 'Spring' and 'D+L1' (20-year production masks), same ticker (chain or raw symbol) and date"
+ },
+ "definitions": {
+  "support": "S_i = min low over bars i-27..i-3 (25 bars, the last two bars before i excluded)",
+  "touches": "bars j in i-27..i-3 with low[j] <= 1.01·S_i (the low bar counts); key level = touches >= 2",
+  "atr": "ATR14 of bar i-1",
+  "fresh": "low[i-2] > S and low[i-1] > S + 0.25·ATR (not pierced in the last two bars, approached from above)",
+  "depth": "(S − low[i]) / ATR",
+  "grab": "fresh, key, 0 < depth <= 0.5, close[i] > S",
+  "touch": "fresh, key, −0.25 <= depth <= 0 (S <= low[i] <= S + 0.25·ATR), close[i] > S",
+  "descriptive kinds": "grab_mid 0.5 < depth <= 1 & close > S; grab_deep depth > 1 & close > S; breakdown depth > 0 & close <= S; every kind also with touches == 1 (non-key)",
+  "entry": "next open (Book21)"
+ },
+ "universe": "event row with Book21.ok and finite M",
+ "measure": "M = Book60 raw % (R2: entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean R2 of all eligible bars (Book21.market_excess). A2 (date × band × ATR-quintile) descriptive.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi; HOLDOUT descriptive only"
+ },
+ "tests": {
+  "H1": "key grab: M, side +",
+  "H2": "mean M of key grab − mean M of key touch, side +",
+  "k": 2, "alpha": 0.025
+ },
+ "difference_bound": "H2: stationary block bootstrap (mean block 20 d, 5000 draws, seed) over the union calendar of event days, resampling both arms' day sums jointly; one-sided bound at alpha. Day-cluster version (iid days) for WEAK.",
+ "first_test": "STOP (final for both hypotheses) if the share of MINE key-grab events that are also a Spring or D+L1 fire > 80 %. Then per hypothesis STOP if the MINE value (H1 mean M; H2 difference) < +0.19 (numbers still reported).",
+ "first_test_threshold": 0.19,
+ "bar": "H1: verdict_v3 on MINE+VERIFY pooled (M >= +0.19, block bound > 0 at alpha, >= 200 days, >= 100 tickers) AND M > 0 in MINE and in VERIFY → SUPPORTED; verdict_v3 SUPPORTED/WEAK otherwise → WEAK; else NULL. H2: pooled difference >= +0.19 AND joint block bound > 0 AND difference > 0 in MINE and VERIFY AND each arm >= 200 days and >= 100 tickers → SUPPORTED; difference >= +0.095 and day-cluster bound > 0 → WEAK; else NULL.",
+ "action": "nothing changes in Brain / V4 / board / chart; SUPPORTED → forward seal / chip proposed to the user.",
+ "descriptive": ["depth ladder: touch / grab / grab_mid / grab_deep / breakdown, key and non-key", "touches ladder 1 / 2 / 3 / 4+ for grab", "grab not Spring and not D+L1", "raw mean / median / % up, A2 matched", "price bands", "years, eras (verdict_v3)", "top-20 tickers removed", "HOLDOUT 2022-26"],
+ "seed": 20261124
+}

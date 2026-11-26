@@ -1,0 +1,13 @@
+[   38s] frame 32689523 chains 21269 last date 2026-10-28
+[   40s] events {'breakdown': 335541, 'grab': 255979, 'grab_deep': 20951, 'grab_mid': 40064, 'touch': 598820}
+[   40s] eligible events by kind × key:
+key        False   True 
+kind                    
+breakdown  48448  100785
+grab       39588   76604
+grab_deep   2028    4758
+grab_mid    5138   10402
+touch      76306  141475
+[   40s] MINE key-grab n 26301 overlap Spring 0.24 % · D+L1 0.01 % · either 0.25 %
+[   40s] edge_hist_v1 Spring/D+L1 rows matched at all: 719 140
+[   40s] done
