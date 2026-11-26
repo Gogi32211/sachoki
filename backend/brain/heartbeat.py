@@ -210,6 +210,8 @@ def _paper_loop(C: _Checks, today: dt.date):
         seg = seg[:seg.rfind("\n", 0, nxt) + 1]
     if "backend" in seg and "down" in seg and "skip" in seg:
         C.add("paper_loop", "red", "paper loop skipped: backend was down at 18:35"); return
+    if "not mounted after" in seg:
+        C.add("paper_loop", "red", "paper loop skipped: data volume (QUANT_RESEARCH SSD) not mounted"); return
     if "paper_loop done" not in seg:
         C.add("paper_loop", "red", "paper loop started but never finished"); return
     errs = re.findall(r'\{"error":\s*"([^"]{0,120})', seg)

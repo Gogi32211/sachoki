@@ -23,6 +23,20 @@ while [ -e "$LOCK" ] && kill -0 "$(cat "$LOCK" 2>/dev/null)" 2>/dev/null; do
   sleep 60; waited=$((waited + 1))
 done
 [ $waited -gt 0 ] && echo "[$(ts)] waited ${waited} min for the nightly" >> "$LOG"
+# 2026-11-26 (routine): the stores live on the external SSD (data -> /Volumes/QUANT_RESEARCH). On 11-25 the Mac slept
+# through 18:35, launchd fired the loop on wake at 23:32 before the SSD was mounted, and both calls failed with
+# "studio_analytics.duckdb ... does not exist". Wait for the volume (mount table only — no TCC file access), bounded:
+# 30 min and never past 23:50 Tbilisi; still missing → skip with a clear line (the next in-window run catches up from bars).
+VOL="/Volumes/QUANT_RESEARCH"; vwait=0
+until mount | grep -q " on $VOL "; do
+  if [ $vwait -ge 30 ] || [ "$(date +%H%M)" -ge 2350 ]; then
+    echo "[$(ts)] data volume $VOL not mounted after ${vwait} min — skip" >> "$LOG"
+    echo "[$(ts)] paper_loop done" >> "$LOG"; exit 0
+  fi
+  [ $vwait -eq 0 ] && echo "[$(ts)] data volume $VOL not mounted — waiting for it" >> "$LOG"
+  sleep 60; vwait=$((vwait + 1))
+done
+[ $vwait -gt 0 ] && echo "[$(ts)] waited ${vwait} min for the data volume" >> "$LOG"
 # backend up?
 if ! curl -sf --max-time 5 "$BASE/regime" >/dev/null 2>&1; then
   echo "[$(ts)] backend :$PORT down — skip" >> "$LOG"; exit 0

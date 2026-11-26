@@ -143,3 +143,10 @@ the user's explicit yes — put the question in the notes and skip to the next i
   `close_below {level, bars}` etc. but not the dict key; brain/stories.py validates `p["kind"]`, and today's run first wrote
   `type` (would have been rejected by `record`). Fix: STORIES.md step 3 shows the exact shape (`{"kind": …, "level": …, "bars": …}`)
   and that a wrong key is rejected. Verified: `stories record` → added 20, errors []. Doc-only change.
+- [x] 2026-11-26 — **Paper loop fired before the data SSD was mounted** (found by the routine). Evidence: the Mac slept through
+  the 11-25 18:35 slot, launchd (ny_jobs) fired paperloop + heartbeat_day on wake at 23:32 (14:32 ET), and both auto-close and
+  auto-take failed with `studio_analytics.duckdb … does not exist` (data → /Volumes/QUANT_RESEARCH, not mounted yet); the
+  19:15 routine did not run either. The 11-24-bar auto-take is lost (the next in-window run catches fills/exits up from bars).
+  Fix: paper_loop.sh waits for the volume in the mount table (no TCC file access), ≤ 30 min and never past 23:50, then skips
+  with "data volume … not mounted after N min — skip"; daily_report + heartbeat name that skip instead of a generic IO error.
+  Verified: bash -n; mounted → proceeds; fake volume with 0-min bound → skip line + "paper_loop done", no API call.

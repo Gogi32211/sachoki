@@ -174,6 +174,8 @@ def health_rows(dmax: str) -> list:
         when = pl[last_start][1:20]
         if "down — skip" in blk:
             add("Paper loop", "FAIL", f"{when}: backend was down — skipped")
+        elif "not mounted after" in blk:
+            add("Paper loop", "FAIL", f"{when}: data volume (QUANT_RESEARCH SSD) not mounted — skipped")
         elif '"error"' in blk:
             err = re.findall(r'\{"error":\s*"([^"]+)"', blk)
             add("Paper loop", "FAIL", f"{when}: {err[0] if err else 'error'}")
