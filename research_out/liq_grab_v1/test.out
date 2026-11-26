@@ -1,0 +1,10 @@
+[   41s] events joined 1.0
+[   41s] eligible events 505532 {('breakdown', False): 48448, ('breakdown', True): 100785, ('grab', False): 39588, ('grab', True): 76604, ('grab_deep', False): 2028, ('grab_deep', True): 4758, ('grab_mid', False): 5138, ('grab_mid', True): 10402, ('touch', False): 76306, ('touch', True): 141475}
+[   41s] overlap Spring|D+L1 (MINE key grab) % 0.251
+[   43s] H1 SUPPORTED {'MINE': 0.459, 'VERIFY': 0.13, 'HOLDOUT': 0.471} bb 0.08 9/18
+[   46s] H2 NULL (first-test STOP) {'MINE': 0.177, 'VERIFY': 0.077, 'HOLDOUT': 0.341} {'delta': 0.12, 'block_bound': -0.045, 'day_bound': -0.037, 'years_pos': '12/18', 'A_days': 4220, 'A_tickers': 6206, 'B_days': 4361, 'B_tickers': 7124, 'years': {'2004': 0.692, '2005': 0.347, '2006': 0.026, '2007': 0.481, '2008': -0.22, '2009': 0.475, '2010': -0.615, '2011': 0.105, '2012': 0.372, '2013': 0.157, '2014': -0.5, '2015': 0.144, '2016': 0.684, '2017': -0.053, '2018': 0.045, '2019': -0.585, '2020': -0.134, '2021': 0.909}}
+[   46s] depth ladder M 2004-21 {'touch_key': 0.158, 'touch_nonkey': -0.308, 'grab_key': 0.278, 'grab_nonkey': -0.201, 'grab_mid_key': 0.035, 'grab_mid_nonkey': -0.406, 'grab_deep_key': -0.19, 'grab_deep_nonkey': -0.032, 'breakdown_key': 0.073, 'breakdown_nonkey': -0.167}
+[   46s] touches ladder {'t1': -0.201, 't2': 0.191, 't3': 0.08, 't4': 0.49}
+[   48s] grab {'n': 56613, 'days': 4220, 'tickers': 6206, 'M': 0.278, 'M_daymean': 0.079, 'M_median': -1.199, 'raw': 0.977, 'raw_median': -0.013, 'up': 49.962, 'A2_matched': 0.148} HOLDOUT 0.471 bands {'<21': 0.566, '21-89': 0.392, '>=89': -0.915} top20- 0.277
+[   51s] touch {'n': 105018, 'days': 4361, 'tickers': 7124, 'M': 0.158, 'M_daymean': 0.065, 'M_median': -1.424, 'raw': 0.899, 'raw_median': -0.202, 'up': 49.394, 'A2_matched': 0.064} HOLDOUT 0.13 bands {'<21': 0.484, '21-89': 0.252, '>=89': -1.1} top20- 0.166
+[   51s] done {'H1': 'SUPPORTED', 'H2': 'NULL (first-test STOP)'}

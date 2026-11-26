@@ -185,6 +185,21 @@
   }
  },
  {
+  "dir": "ar_011_volume_shock_visibility",
+  "name": "AR_011_VOLUME_SHOCK_VISIBILITY",
+  "sealed": "2026-11-24",
+  "seal": "7aea1b1df6ec734a",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_VOL_SHOCK_HIGH": "STOP",
+   "H2_VOL_SHOCK_LOW": "STOP",
+   "verdict": "STOP"
+  }
+ },
+ {
   "dir": "base_build_v1",
   "name": "BASE_BUILD_V1",
   "sealed": "2026-10-22",
@@ -611,6 +626,17 @@
    "T2.": "FAIL",
    "T3.": "FAIL"
   }
+ },
+ {
+  "dir": "e1_big_fwd_v1",
+  "name": "E1_BIG_FWD_V1",
+  "sealed": "2026-11-23",
+  "seal": "baebd7b42b0b592c",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
  },
  {
   "dir": "e1_sector_hedge_v1",
@@ -1421,6 +1447,19 @@
   "verdicts": {}
  },
  {
+  "dir": "hedge_v1",
+  "name": "HEDGE_V1",
+  "sealed": "2026-11-24",
+  "seal": "37fafe0f69395d28",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "STOP"
+  }
+ },
+ {
   "dir": "hhz_multi_v1",
   "name": "HHZ_MULTI_V1",
   "sealed": "2026-11-12",
@@ -1708,6 +1747,23 @@
    "H2.MINE+VERIFY.": "NULL",
    "H2.": "STOP",
    "H3.": "NULL"
+  }
+ },
+ {
+  "dir": "liq_grab_v1",
+  "name": "LIQ_GRAB_V1",
+  "sealed": "2026-11-26",
+  "seal": "ac9fd3188fca75d8",
+  "k": 2,
+  "n_verdicts": 5,
+  "pass": 3,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.v3_2004_21.": "SUPPORTED (eras: 2004-07, 2008-12)",
+   "tests.H1.": "SUPPORTED",
+   "tests.H2.": "NULL (first-test STOP)",
+   "descriptive.grab.v3.": "SUPPORTED (eras: 2004-07, 2008-12)",
+   "descriptive.touch.v3.": "WEAK (eras: 2004-07, 2008-12)"
   }
  },
  {
