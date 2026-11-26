@@ -1,0 +1,7 @@
+[   43s] eligible key grabs 76604 2004-21 56613 h1_ok 50103
+[   45s] vratio >= 2 − vratio < 2 NULL (first-test STOP) {'MINE': -0.403, 'VERIFY': 0.293, 'HOLDOUT': -0.171} {'MINE': (0.105, 0.508), 'VERIFY': (0.388, 0.095), 'HOLDOUT': (0.318, 0.489)} {'delta': -0.022, 'block_bound': -0.4, 'day_bound': -0.411, 'years_pos': '8/18', 'A_days': 2869, 'A_tickers': 3420, 'B_days': 4077, 'B_tickers': 6018}
+[   48s] fast 1H reclaim − slow NULL (first-test STOP) {'MINE': -0.019, 'VERIFY': 0.365, 'HOLDOUT': None} {'MINE': (0.485, 0.504), 'VERIFY': (0.15, -0.215), 'HOLDOUT': (None, None)} {'delta': 0.192, 'block_bound': -0.095, 'day_bound': -0.109, 'years_pos': '14/18', 'A_days': 4053, 'A_tickers': 5081, 'B_days': 3195, 'B_tickers': 3955}
+[   48s] vratio ladder {'<1': (0.189, -1.444, 0.385), '1-2': (0.354, -1.002, 0.582), '2-3': (0.506, -0.962, 0.341), '3+': (-0.17, -1.675, 0.269)}
+[   48s] first hour {'first': 0.262, 'later': 0.245} fast&vol2 0.322
+[   48s] bands {'vol2': {'<21': 1.217, '21-89': 0.148, '>=89': -1.302}, 'fast': {'<21': 0.769, '21-89': 0.351, '>=89': -0.936}} top20- {'vol2': 0.238, 'fast': 0.301}
+[   48s] done {'H1': 'NULL (first-test STOP)', 'H2': 'NULL (first-test STOP)'}
