@@ -1,0 +1,9 @@
+[    7s] frame 32689523 dup (ticker,d) 0
+[    8s] bases 544492 unmatched 0
+[    9s] live base bars 7402615
+[    9s] hold 282920 unmatched 0
+[   10s] fires 6240060 after dedup 6240060
+[   10s] fires unmatched 297079 (4.76 %)
+[   11s] H1 rows 819515 arm 417572 unique ticker-days 350869 arm ticker-days 176767
+[   26s] H2 rows 243181 arm 46062 same-bar edge HOLDs dropped 39739 HOLD age<0 (not live?) 0
+[   26s] done

@@ -1,0 +1,28 @@
+{
+ "name": "HOLD_SEQ_V1",
+ "sealed": "2026-11-26",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-26: 'zonashi es burtulebi shegvizlia chvens sxva signalaebs davukavSirot? igive barze albat ara, ufro edgebis tamnimdevrobisas' → 5-line plan → 'ki, daaluqe da daiwye'",
+ "question": "In SEQUENCE (not the same bar): H1 does an Edge fire that had a 🔵 HOLD of the same live GAP_ACC base on the 1-20 bars before it beat the same Edge firing inside a live base WITHOUT a prior HOLD; H2 does a HOLD that had any Edge fire on the 1-20 bars before it beat a HOLD without one?",
+ "honesty": "Seen before sealing: XIBLI family 0/12 (HOLD ≈ ordinary base day, HOLD level holds worse than a base-day low); XIBLI_V1 descriptive (all windows): HOLD near a named fire +0.31 vs away −0.39 — this is the H2 direction, already seen, so H2 is mildly contaminated. Counts seen (no outcomes): Edge fires with a HOLD in the prior ~20 bars 3-15 % per setup; H1 rows 819,515 (arm 417,572), 350,869 ticker-days (arm 176,767); H2 HOLDs 243,181 (arm 46,062). 4.76 % of Edge fires do not match the stitched frame (dropped).",
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame, protocol_v2/book2.py",
+  "features": "features.py → data/h1.parquet, data/h2.parquet from ../xibli_v1/data/{events,bases}.parquet (seal ceb13fccfba9b566) + ../edge_hist_v1/fires.parquet + ../edge_hist_v2/fires.parquet. Causal, no outcomes.",
+  "h1_sha256_16": "2ff5adc47f722540",
+  "h2_sha256_16": "e506321c8de3d3be"
+ },
+ "universe": "Book21.ok, finite M. H1: Edge fires on live base bars with base age >= 7 and no HOLD on the same bar. H2: HOLD bars with no Edge fire on the same bar.",
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars) minus the same-day mean of all eligible bars. H1: per (setup, ticker-day) arm row Δ = M − mean M of control rows (no prior HOLD) in its cell setup × year × price band × ATR% quintile × base-age bin (7-15 / 16-30 / 31+), same window; then ONE value per ticker-day = mean Δ over its setups. H2: per arm HOLD Δ = M − mean M of control HOLDs (no prior Edge) in cell year × band × ATR q × age bin (6-15 / 16-30 / 31+). No-control rows dropped and counted.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window (60-bar horizon inside). HOLDOUT descriptive only (most Edge setups were designed on 2022-26)."
+ },
+ "tests": {"H1": "Edge with prior HOLD − Edge in base without", "H2": "HOLD with prior Edge − HOLD without", "k": 2, "alpha": 0.025, "side": "+1"},
+ "first_test": {"rule": "per hypothesis: STOP (final for that hypothesis) if its MINE Δ < +0.25; numbers still reported", "mine_min": 0.25},
+ "bar": "per hypothesis on 2004-21 (MINE ∪ VERIFY): SUPPORTED = Δ >= +0.19 AND block bound (mean block 20 d) α 0.025 > 0 AND MINE Δ > 0 AND VERIFY Δ > 0 AND >= 12/18 years Δ > 0 AND >= 200 days AND >= 100 tickers; WEAK = Δ > 0 AND day-cluster bound > 0 (not STOP); else NULL.",
+ "action": "nothing changes in Brain / V4 / board / Pine; SUPPORTED → forward seal proposed to the user",
+ "descriptive": ["HOLDOUT Δ", "arm / control M per window", "lag 1-5 / 6-10 / 11-20", "price bands", "largest setups (H1) Δ", "H2 n_setups 1 vs >= 2", "top-20 tickers removed", "years"],
+ "seed": 20261124
+}
