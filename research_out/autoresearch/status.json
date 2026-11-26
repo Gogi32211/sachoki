@@ -1,78 +1,19 @@
 {
- "at": "2026-11-24 22:10",
- "studies": 11,
+ "at": "2026-11-26 22:13",
+ "studies": 12,
  "verdicts": {
   "NULL": 4,
-  "STOP": 7
+  "STOP": 8
  },
  "queue": {
-  "done": 11,
-  "rejected_by_critic": 9,
+  "done": 12,
+  "rejected_by_critic": 11,
   "queued": 3
  },
  "alpha_wealth": 0.010202,
  "verify_tests": 4,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-20 22:10",
-   "study": "ar_007_tax_loss_january_rebound",
-   "name": "AR_007_TAX_LOSS_JANUARY_REBOUND",
-   "idea_id": "I016",
-   "question": "Do liquid stocks in the bottom decile of tax-year return (YTD loss on December days from the 15th; completed prior-year loss on the first 3 January sessions), bought next open, out-perform the date × price-band × ATR-matched rest of the eligible universe over the Book 60-bar trade?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_TAXLOSS": "STOP"
-   },
-   "mine": {
-    "H1_TAXLOSS": {
-     "delta": -0.501,
-     "p_block": 0.78944,
-     "years_sign": "4/9",
-     "n": 24254
-    }
-   },
-   "verify": null,
-   "wealth": 0.012761,
-   "minutes": 1.4
-  },
-  {
-   "at": "2026-11-21 22:14",
-   "study": "ar_008_downside_beta",
-   "name": "AR_008_DOWNSIDE_BETA",
-   "idea_id": "I018",
-   "question": "Do stocks in the day's top decile of 252-day downside-minus-upside beta (vs the equal-weight liquid market) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with total volatility matched by the ATR-quintile cell?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_DNBETA_TOP": "STOP",
-    "H2_DNBETA_BOTTOM": "NULL"
-   },
-   "mine": {
-    "H1_DNBETA_TOP": {
-     "delta": -0.049,
-     "p_block": 0.58328,
-     "years_sign": "4/9",
-     "n": 452591
-    },
-    "H2_DNBETA_BOTTOM": {
-     "delta": -0.32,
-     "p_block": 0.09318,
-     "years_sign": "6/9",
-     "n": 454237
-    }
-   },
-   "verify": {
-    "H2_DNBETA_BOTTOM": {
-     "delta": -0.027,
-     "p_block": 0.45631,
-     "alpha_j": 0.002552,
-     "years_sign": "6/9",
-     "n": 559936
-    }
-   },
-   "wealth": 0.010202,
-   "minutes": 5.0
-  },
   {
    "at": "2026-11-22 22:11",
    "study": "ar_009_long_term_reversal",
@@ -159,6 +100,40 @@
    "verify": null,
    "wealth": 0.010202,
    "minutes": 1.6
+  },
+  {
+   "at": "2026-11-26 05:18",
+   "note": "guard busy: update_all.sh running (pid 45052), mem free 36%",
+   "status": "skipped"
+  },
+  {
+   "at": "2026-11-26 22:13",
+   "study": "ar_012_capital_gains_overhang",
+   "name": "AR_012_CAPITAL_GAINS_OVERHANG",
+   "idea_id": "I024",
+   "question": "Inside the same day's 12-1-month momentum quintile, do stocks in the top decile of Grinblatt-Han capital-gains overhang (price far above the volume-weighted cost basis) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR quintile matched?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_CGO_HIGH": "STOP",
+    "H2_CGO_LOW": "STOP"
+   },
+   "mine": {
+    "H1_CGO_HIGH": {
+     "delta": 0.047,
+     "p_block": 0.44511,
+     "years_sign": "5/9",
+     "n": 414531
+    },
+    "H2_CGO_LOW": {
+     "delta": 0.013,
+     "p_block": 0.5243,
+     "years_sign": "3/9",
+     "n": 423141
+    }
+   },
+   "verify": null,
+   "wealth": 0.010202,
+   "minutes": 1.7
   }
  ]
 }

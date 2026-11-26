@@ -1,9 +1,11 @@
 # 🤖 Autoresearch — journal
 
-11 studies · {'NULL': 4, 'STOP': 7} · queue {'done': 11, 'rejected_by_critic': 9, 'queued': 3} · alpha wealth 0.010202 (start 0.025) · VERIFY tests 4
+12 studies · {'NULL': 4, 'STOP': 8} · queue {'done': 12, 'rejected_by_critic': 11, 'queued': 3} · alpha wealth 0.010202 (start 0.025) · VERIFY tests 4
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-11-26 22:13 | ar_012_capital_gains_overhang | Inside the same day's 12-1-month momentum quintile, do stocks in the top decile of Grinbla | STOP | H1_CGO_HIGH 0.047/0.44511; H2_CGO_LOW 0.013/0.5243 |  |
+| 2026-11-26 05:18 | — | guard busy: update_all.sh running (pid 45052), mem free 36% | skipped | | |
 | 2026-11-24 22:10 | ar_011_volume_shock_visibility | Among the day's liquid names on a Friday, do stocks whose last-week volume is in the top d | STOP | H1_VOL_SHOCK_HIGH 0.041/0.35273; H2_VOL_SHOCK_LOW -0.101/0.15137 |  |
 | 2026-11-23 22:11 | ar_010_volume_return_dynamics | Among the day's liquid 5-day losers (bottom decile) traded on abnormally high volume (top  | STOP | H1_ASYM_VOL_LOSER -0.018/0.46811; H2_LIQUID_VOL_LOSER 0.237/0.11438 |  |
 | 2026-11-22 22:11 | ar_009_long_term_reversal | Do stocks in the day's bottom decile of the 12-month return that ended one year ago (month | STOP | H1_LTR_LOSER -0.183/0.78684; H2_LTR_WINNER 0.424/0.96601 |  |
@@ -35,7 +37,7 @@
 | I012 | rejected_by_critic | Post-split drift: after a forward split (ex-date detected from unadjusted raw-symbol bars) | 4 |
 | I013 | done | Betting against beta: top decile of 252-day beta vs the equal-weight liquid market → veto, | 1 |
 | I014 | done | Price delay: stocks whose returns load on LAGGED market returns (Hou-Moskowitz D1 over 52  | 2 |
-| I015 | queued | Momentum life cycle: past-6-month winners with LOW turnover continue, winners with HIGH tu | 3 |
+| I015 | rejected_by_critic | Momentum life cycle: past-6-month winners with LOW turnover continue, winners with HIGH tu | 3 |
 | I016 | done | Tax-loss selling rebound: bottom decile of calendar-YTD return on the last ~10 sessions of | 2 |
 | I017 | done | Long-term reversal: bottom decile of 24-month return skipping the last 1 month (losers) →  | 3 |
 | I018 | done | Downside beta: stocks whose returns co-move most with the market on DOWN-market days (252- | 2 |
@@ -43,4 +45,7 @@
 | I020 | done | Llorente-Michaely-Saar-Wang: 5-day losers on abnormally HIGH volume in high-asymmetry name | 2 |
 | I021 | queued | Chordia-Subrahmanyam-Anshuman: high coefficient of variation of 12-month $-volume → lower  | 3 |
 | I022 | done | Gervais-Kaniel-Mingelgrin high-volume return premium: abnormal-volume week WITHOUT a large | 2 |
-| I023 | queued | Bali-Peng-Shen-Tang liquidity shock: Amihud illiquidity of the last month far above its 12 | 3 |
+| I023 | rejected_by_critic | Bali-Peng-Shen-Tang liquidity shock: Amihud illiquidity of the last month far above its 12 | 3 |
+| I024 | done | Grinblatt-Han capital-gains overhang: within the same 12-month-momentum quintile, high CGO | 1 |
+| I025 | queued | Da-Liu-Schaumburg: short-term reversal of the INDUSTRY-RELATIVE 1-month return (residual)  | 2 |
+| I026 | queued | Brav-Jiang-Partnoy-Thomas: post-filing drift after an SC 13D (activist ≥ 5 % stake) on the | 2 |

@@ -261,8 +261,9 @@
   "side": "H1 +1 (winner ∧ low turnover), H2 −1 (winner ∧ high turnover)",
   "novelty": "volume-magnitude studies were single-bar spikes; MOM60 forward is plain momentum; critic must check overlap with MOM60 and volume-magnitude",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-11-17"
+  "status": "rejected_by_critic",
+  "created": "2026-11-17",
+  "critic": "2026-11-26 reject: no share count before 2010 (XBRL) → 'turnover' can only be $-volume (= size, matched away only by price band) or a volume change (= knob of AR_010/AR_011 5d/prior volume ratio, both STOP). The life-cycle mechanism needs true turnover; not computable causally for MINE."
  },
  {
   "id": "I016",
@@ -404,7 +405,59 @@
   "side": "H1 −1 (top-decile ΔILLIQ), H2 +1 (bottom-decile ΔILLIQ)",
   "novelty": "grep amihud → check; critic must check I021 turnover CV (variability, not change) and price-band/ATR matching",
   "priority": 3,
+  "status": "rejected_by_critic",
+  "created": "2026-11-23",
+  "critic": "2026-11-26 reject: ΔILLIQ (last-month Amihud vs 12-month) is dominated by the volume drop in the denominator → near-knob of AR_011 H2 (price-neutral low-volume week veto, Δ −0.10 STOP); third volume-ratio construct in a row, no distinct mechanism beyond 'volume fell'."
+ },
+ {
+  "id": "I024",
+  "slug": "capital_gains_overhang",
+  "title": "Grinblatt-Han capital-gains overhang: within the same 12-month-momentum quintile, high CGO (price far above the volume-weighted cost basis) → booster, low CGO → veto",
+  "mechanism": "Disposition investors sell winners too early and hold losers; their selling pressure keeps prices of stocks with large unrealized gains below fundamental value (and their reluctance to sell keeps losers above it), so the gap closes slowly — momentum traders and holders gain at the expense of disposition sellers. Persists because the disposition effect is a stable retail/fund behaviour and the cost basis is not observable.",
+  "source": "Grinblatt & Han (2005) JFE 'Prospect theory, mental accounting, and momentum'; Frazzini (2006) JF; Goetzmann-Massa; An (2016) RFS",
+  "data": [
+   "bars_hist_2026_stitched.parquet (close, volume)"
+  ],
+  "side": "H1 +1 (top CGO decile within r250 quintile), H2 −1 (bottom)",
+  "novelty": "grep overhang/disposition/grinblatt-han → only a citation in AR_007; momentum-neutral double sort separates it from MOM60/AR_007; turnover proxy needs a fixed scale (no share count)",
+  "priority": 1,
+  "status": "done",
+  "created": "2026-11-26",
+  "study": "ar_012_capital_gains_overhang",
+  "seal": "f518cc2f3e8ceba5",
+  "updated": "2026-11-26 22:13",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I025",
+  "slug": "industry_adjusted_reversal",
+  "title": "Da-Liu-Schaumburg: short-term reversal of the INDUSTRY-RELATIVE 1-month return (residual) → booster for within-industry losers",
+  "mechanism": "The industry component of a monthly return is information (diffuses, continues); the stock's deviation from its industry is mostly non-informational liquidity demand, so liquidity providers who buy the relative losers are paid by impatient sellers. Raw reversal mixes both and is weak in liquid names; the relative one isolates the liquidity part.",
+  "source": "Da, Liu & Schaumburg (2014) Management Science 'A closer look at the short-term return reversal'; Hameed-Mian (2015)",
+  "data": [
+   "bars_hist_2026_stitched.parquet",
+   "ar_003 static SIC map (copy, static not PIT)"
+  ],
+  "side": "H1 +1 (bottom decile r21 − industry r21), H2 −1 (top decile)",
+  "novelty": "grep industry-adjusted/within-industry → nothing; critic must check AR_003 (lead-lag of industry return, not residual reversal) and AR_010 H2 (raw loser reversal, +0.24 near miss — must not be a rescue of it)",
+  "priority": 2,
   "status": "queued",
-  "created": "2026-11-23"
+  "created": "2026-11-26"
+ },
+ {
+  "id": "I026",
+  "slug": "activist_13d_drift",
+  "title": "Brav-Jiang-Partnoy-Thomas: post-filing drift after an SC 13D (activist ≥ 5 % stake) on the subject company",
+  "mechanism": "An activist's 5 % stake signals intervention (board seats, payouts, sale) whose value the market prices only partly at filing; sellers on the filing day lose to holders as the campaign unfolds. Persists because outcomes are uncertain and the filing is low-salience for small/mid caps.",
+  "source": "Brav, Jiang, Partnoy & Thomas (2008) JF 'Hedge fund activism'; Bebchuk-Brav-Jiang (2015)",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (form SC 13D, filingDate; subject-company listing must be verified)",
+   "CIK→ticker map (survivorship risk for delisted)"
+  ],
+  "side": "H1 +1 (first SC 13D in 365 d, event on the next session after the filing date)",
+  "novelty": "grep 13D/activist → nothing; first use of submissions.zip as an event source; critic must check that subject filings appear in the company's submissions file and the CIK→chain match rate pre-2012",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-11-26"
  }
 ]

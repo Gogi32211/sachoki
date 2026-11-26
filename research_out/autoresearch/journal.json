@@ -340,5 +340,39 @@
   "verify": null,
   "wealth": 0.010202,
   "minutes": 1.6
+ },
+ {
+  "at": "2026-11-26 05:18",
+  "note": "guard busy: update_all.sh running (pid 45052), mem free 36%",
+  "status": "skipped"
+ },
+ {
+  "at": "2026-11-26 22:13",
+  "study": "ar_012_capital_gains_overhang",
+  "name": "AR_012_CAPITAL_GAINS_OVERHANG",
+  "idea_id": "I024",
+  "question": "Inside the same day's 12-1-month momentum quintile, do stocks in the top decile of Grinblatt-Han capital-gains overhang (price far above the volume-weighted cost basis) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR quintile matched?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_CGO_HIGH": "STOP",
+   "H2_CGO_LOW": "STOP"
+  },
+  "mine": {
+   "H1_CGO_HIGH": {
+    "delta": 0.047,
+    "p_block": 0.44511,
+    "years_sign": "5/9",
+    "n": 414531
+   },
+   "H2_CGO_LOW": {
+    "delta": 0.013,
+    "p_block": 0.5243,
+    "years_sign": "3/9",
+    "n": 423141
+   }
+  },
+  "verify": null,
+  "wealth": 0.010202,
+  "minutes": 1.7
  }
 ]
