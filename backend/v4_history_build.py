@@ -43,9 +43,20 @@ from studio import (lbal_store, lvx_store, ovdmap_store, pv_multi_store, shapect
 ROOT = os.path.dirname(HERE)
 VH = os.path.join(HERE, "v4_history")
 TR = os.path.join(HERE, "turn_rowseq")
-OUT = os.path.join(DATA_DIR, "v4_signals.parquet")
-META = os.path.join(DATA_DIR, "V4_SIGNALS_V1.json")
-PARTS = os.path.join(DATA_DIR, "_v4_parts")
+# --hist (2026-11-27, user "modi es mtel istoriaze avawyot"): the same V4 on the 20-year research DB (2003-09 → 2021-12).
+# Bars from studio_analytics_hist.duckdb, intraday REV sets from hist_{4h,1h,15m}.duckdb, display stores / ▽△ / scores from
+# data/hist/ when they exist there (built phase by phase); missing inputs are listed in the meta file, never faked.
+HIST = "--hist" in sys.argv
+HIST_DIR = os.path.join(DATA_DIR, "hist")
+MAIN_DB = ("/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb" if HIST
+           else db_path("studio_analytics.duckdb"))
+INTRA = ({tf: f"/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/hist_{tf}.duckdb" for tf in ("4h", "1h", "15m")} if HIST
+         else {tf: db_path(f"studio_{tf}.duckdb") for tf in ("4h", "1h", "15m")})
+STORE_DIR = HIST_DIR if HIST else DATA_DIR
+OUT = os.path.join(HIST_DIR, "v4_signals_hist.parquet") if HIST else os.path.join(DATA_DIR, "v4_signals.parquet")
+META = os.path.join(HIST_DIR, "V4_SIGNALS_HIST.json") if HIST else os.path.join(DATA_DIR, "V4_SIGNALS_V1.json")
+PARTS = os.path.join(HIST_DIR, "_v4_parts") if HIST else os.path.join(DATA_DIR, "_v4_parts")
+MISSING: list = []
 CHUNK = 60
 WARMUP_DAYS = 120          # extra calendar days loaded before --since so rolling rules see their history
 t0 = time.time()
@@ -72,7 +83,7 @@ def _rev_sets(tickers: list[str], since: str | None) -> dict:
     for tf in ("4h", "1h", "15m"):
         sets: dict = {}
         try:
-            c = duckdb.connect(db_path(f"studio_{tf}.duckdb"), read_only=True)
+            c = duckdb.connect(INTRA[tf], read_only=True)
             c.register("tkv", pd.DataFrame({"ticker": tickers}))
             w = f" AND b.date >= '{lo}'" if lo else ""
             df = c.execute(f"SELECT b.ticker, b.date, b.close, b.rsi_14 FROM bars b JOIN tkv USING (ticker) "
@@ -104,8 +115,11 @@ def _conf_sets(tickers: list[str], since: str | None) -> dict:
     out = {}
     for tf, v2c in (("4h", "prebreak_v2"), ("1h", "prebreak_v2"), ("15m", f"({prebreak_v2_score_sql()})")):
         sets: dict = {}
+        if HIST:                      # the 20-year intraday stores carry no prebreak_v2 inputs → no score confirmation
+            out[tf] = sets
+            continue
         try:
-            c = duckdb.connect(db_path(f"studio_{tf}.duckdb"), read_only=True)
+            c = duckdb.connect(INTRA[tf], read_only=True)
             c.register("tkv", pd.DataFrame({"ticker": tickers}))
             w = f" AND date >= '{lo}'" if lo else ""
             df = c.execute(f"SELECT DISTINCT ticker, strftime(CAST(date AS TIMESTAMP),'%Y-%m-%d') d FROM bars "
@@ -250,7 +264,7 @@ def main() -> None:
     need = sorted({f for v in deps.values() for f in v})
     log("catalog", len(cat["keys"]), "keys · weights hash", w_hash, "· fields", len(need))
 
-    con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+    con = duckdb.connect(MAIN_DB, read_only=True)
     bars_cols = {r[0] for r in con.execute("DESCRIBE bars").fetchall()}
     ui_from_db = {f: srcs[f][5:] for f in need if str(srcs.get(f, "")).startswith("bars:")}
     for f, c in {"tz_any_t": "sig_t", "tz_any_z": "sig_z", "tz_bull_flip": "sig_tz_flip",
@@ -276,19 +290,45 @@ def main() -> None:
     log(f"bars → {maxd}: {len(tickers)} tickers, {len(sel)} columns, since={since}")
 
     # EDGE codes + 📐 div_buy, exactly as the Superchart attaches them: (60, 3M) frame, same-day DISPLAY_SETUPS
-    import edge_replay
-    grp, _ = edge_replay._frame(60, 3_000_000)
     emap, divs = {}, {}
-    for tkr, g in grp.items():
-        for d, codes in edge_replay._edges_from_group(g).items():
-            emap[(tkr, d)] = codes
-        if "E_rsidiv_rs" in g:
-            dd = g["date"].astype(str).str[:10].to_numpy()[g["E_rsidiv_rs"].to_numpy(bool)]
-            divs[tkr] = set(dd)
-    del grp
-    edge_replay._CACHE.clear()                     # the frame is only needed for these two maps — free it
-    import gc; gc.collect()
+    if HIST:
+        ef = os.path.join(HIST_DIR, "edge_codes_hist.parquet")            # phase 2: Superchart codes from edge_hist fires
+        if os.path.exists(ef):
+            E = pd.read_parquet(ef)
+            for tkr, d, codes in zip(E.ticker, E.d.astype(str).str[:10], E.codes):
+                emap[(tkr, d)] = codes.split()
+        else:
+            MISSING.append("edges (data/hist/edge_codes_hist.parquet)")
+        dvf = os.path.join(HIST_DIR, "div_buy_hist.parquet")
+        if os.path.exists(dvf):
+            Dv = pd.read_parquet(dvf)
+            for tkr, d in zip(Dv.ticker, Dv.d.astype(str).str[:10]):
+                divs.setdefault(tkr, set()).add(d)
+        else:
+            MISSING.append("div_buy (data/hist/div_buy_hist.parquet)")
+    else:
+        import edge_replay
+        grp, _ = edge_replay._frame(60, 3_000_000)
+        for tkr, g in grp.items():
+            for d, codes in edge_replay._edges_from_group(g).items():
+                emap[(tkr, d)] = codes
+            if "E_rsidiv_rs" in g:
+                dd = g["date"].astype(str).str[:10].to_numpy()[g["E_rsidiv_rs"].to_numpy(bool)]
+                divs[tkr] = set(dd)
+        del grp
+        edge_replay._CACHE.clear()                     # the frame is only needed for these two maps — free it
+        import gc; gc.collect()
     log("edge map", len(emap), "· div tickers", len(divs))
+    scores = None
+    if HIST:
+        sp = sorted(glob.glob(os.path.join(HIST_DIR, "score_hist_part*.parquet")))
+        if sp:
+            scores = pd.concat([pd.read_parquet(p, columns=["ticker", "date", "buy_score"]) for p in sp], ignore_index=True)
+            scores["date"] = scores["date"].astype(str).str[:10]
+            scores = scores.drop_duplicates(["ticker", "date"])
+        else:
+            MISSING.append("buy_score (data/hist/score_hist_part*.parquet)")
+        MISSING.append("mtf_score_conf (no prebreak_v2 in the 20-year intraday stores)")
 
     stores = {"lbal_signals": (lbal_store, [f for f in need if f.startswith("lbal_")]),
               "lvx_signals": (lvx_store, [f for f in need if f.startswith("lvx_")]),
@@ -298,6 +338,14 @@ def main() -> None:
                                    + ["shape_dir_up", "shape_dir_dn", "shape"]),
               "vol7_signals": (vol7_store, [f for f in need if f.startswith("vol7_")] + ["vol7_sg", "vol7_mr"]),
               "vol_echo_signals": (vol_echo_store, [f for f in need if f.startswith("ve_")])}
+    if HIST:
+        for name in list(stores):
+            if stores[name][1] and not os.path.exists(os.path.join(STORE_DIR, name + ".parquet")):
+                MISSING.append(f"{name} ({len(stores[name][1])} fields)")
+                stores[name] = (stores[name][0], [])
+        if not os.path.exists(os.path.join(STORE_DIR, "anatomy_signals.parquet")):
+            MISSING.append("anatomy_signals (▽△)")
+        log("missing inputs (keys that need them stay unfired):", MISSING)
     tag = ("test_" if test else "") + (since or "full")
     con.close()
     for ci in range(0, len(tickers), CHUNK):
@@ -305,11 +353,14 @@ def main() -> None:
         if os.path.exists(part):
             continue
         # never hold the DB files during the nightly update (03:00 Tbilisi) — stop cleanly; parts resume
+        if HIST:                                   # one heavy job at a time: wait while the nightly update runs
+            while os.path.exists("/tmp/sachoki_update.lock"):
+                log("⏸ nightly update running (/tmp/sachoki_update.lock) — waiting 5 min"); time.sleep(300)
         _tb = pd.Timestamp.now(tz="Asia/Tbilisi")
-        if (_tb.hour, _tb.minute) >= (2, 45) and _tb.hour < 6 and not test and "--nightly" not in sys.argv:
+        if (_tb.hour, _tb.minute) >= (2, 45) and _tb.hour < 6 and not test and "--nightly" not in sys.argv and not HIST:
             log("⏸ 02:45-06:00 Tbilisi — nightly DB update window; stopping. Re-run to resume from chunk", ci // CHUNK + 1)
             return
-        con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+        con = duckdb.connect(MAIN_DB, read_only=True)
         TL = tickers[ci:ci + CHUNK]
         con.execute("DROP TABLE IF EXISTS tk")
         con.register("tkdf", pd.DataFrame({"ticker": TL}))
@@ -323,6 +374,8 @@ def main() -> None:
             con.close()
             continue
         df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
+        if scores is not None:
+            df = df.drop(columns=["buy_score"], errors="ignore").merge(scores[scores.ticker.isin(TL)], on=["ticker", "date"], how="left")
         for ui, dbc in ui_from_db.items():
             if ui != dbc:
                 df[ui] = df[dbc]
@@ -344,7 +397,7 @@ def main() -> None:
         for name, (mod, keep) in stores.items():
             if not keep:
                 continue
-            recs = con.execute(f"SELECT s.* FROM '{os.path.join(DATA_DIR, name)}.parquet' s JOIN tk USING (ticker) "
+            recs = con.execute(f"SELECT s.* FROM '{os.path.join(STORE_DIR, name)}.parquet' s JOIN tk USING (ticker) "
                                f"WHERE s.date >= '{load_from}'").fetchdf()
             if recs.empty:
                 continue
@@ -352,11 +405,12 @@ def main() -> None:
             sf = pd.DataFrame([{k: u.get(k) for k in keep} | {"ticker": r["ticker"], "date": r["date"]}
                                for r in recs.to_dict("records") for u in [mod._to_ui(r)]])
             df = df.merge(sf.drop_duplicates(["ticker", "date"]), on=["ticker", "date"], how="left")
-        an = con.execute(f"SELECT a.ticker, a.date, a.v anat_v, a.s anat_s, a.rs anat_rs FROM "
-                         f"'{DATA_DIR}/anatomy_signals.parquet' a JOIN tk USING (ticker) WHERE a.date >= '{load_from}'").fetchdf()
-        an["date"] = pd.to_datetime(an["date"]).dt.strftime("%Y-%m-%d")
-        an["anat_v"] = an["anat_v"].replace("", None)
-        df = df.merge(an.drop_duplicates(["ticker", "date"]), on=["ticker", "date"], how="left")
+        if os.path.exists(os.path.join(STORE_DIR, "anatomy_signals.parquet")):
+            an = con.execute(f"SELECT a.ticker, a.date, a.v anat_v, a.s anat_s, a.rs anat_rs FROM "
+                             f"'{STORE_DIR}/anatomy_signals.parquet' a JOIN tk USING (ticker) WHERE a.date >= '{load_from}'").fetchdf()
+            an["date"] = pd.to_datetime(an["date"]).dt.strftime("%Y-%m-%d")
+            an["anat_v"] = an["anat_v"].replace("", None)
+            df = df.merge(an.drop_duplicates(["ticker", "date"]), on=["ticker", "date"], how="left")
         df["edges"] = [emap.get(k, []) for k in zip(df.ticker, df.date)]
         df = _superchart_live(df, _rev_sets(TL, since and load_from), _conf_sets(TL, since and load_from), divs)
         df = _seq_ctx(df)
@@ -384,7 +438,7 @@ def main() -> None:
     parts = sorted(glob.glob(os.path.join(PARTS, f"{tag}_*.parquet")))
     new = pd.concat([pd.read_parquet(p) for p in parts], ignore_index=True)
     if test:
-        tout = os.path.join(DATA_DIR, "_v4_test.parquet")
+        tout = os.path.join(HIST_DIR if HIST else DATA_DIR, "_v4_test.parquet")
         new.to_parquet(tout, index=False)
         for p in parts:
             os.remove(p)
@@ -402,7 +456,8 @@ def main() -> None:
             "rows": int(len(new)), "tickers": int(new.ticker.nunique()),
             "first_date": str(new.date.min()), "last_date": str(new.date.max()),
             "weights_hash_at_build": w_hash, "catalog_keys": len(cat["keys"]),
-            "not_reproducible_keys": NOT_REPRODUCIBLE,
+            "not_reproducible_keys": NOT_REPRODUCIBLE, "missing_inputs": MISSING, "era": "hist" if HIST else "prod",
+            "db": MAIN_DB,
             "row_shape": "Superchart (api_bar_signals) — same as the Superchart V4 row and the CSV export",
             "note": "Re-sum V4_WEIGHTS over v4_keys to get the score for the CURRENT weights; v4_score_build is frozen."}
     json.dump(meta, open(META, "w"), indent=1)

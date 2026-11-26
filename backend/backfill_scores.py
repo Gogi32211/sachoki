@@ -82,20 +82,29 @@ def _stub_axes():
             uo._v3_axes_map = orig
 
 
-def compute(days: int | None = None, out_path: str = _PARQ) -> int:
+def compute(days: int | None = None, out_path: str = _PARQ, db: str | None = None, tickers: list | None = None,
+            one_row_per_date: bool = False) -> int:
     import duckdb, pandas as pd
     with _stub_axes():
-        return _compute_inner(days, out_path)
+        return _compute_inner(days, out_path, db or _DB, tickers, one_row_per_date)
 
 
-def _compute_inner(days, out_path):
+def _compute_inner(days, out_path, db=_DB, only=None, one_row_per_date=False):
+    """db: any bars DB with the app schema (2026-11-27: the 20-year research DB, studio_analytics_hist.duckdb, read-only).
+    one_row_per_date: a ticker listed in several universes is scored once per date (the scores do not depend on it)."""
     import duckdb, pandas as pd
     from studio.ultra_db_scan import _row_to_dict
-    con = duckdb.connect(_DB, read_only=True)
+    con = duckdb.connect(db, read_only=True)
     cols = {r[0] for r in con.execute("DESCRIBE bars").fetchall()}
     where = "" if days is None else \
         f"WHERE date >= (SELECT max(date) FROM bars) - INTERVAL {int(days)} DAY"
     tks = [r[0] for r in con.execute(f"SELECT DISTINCT ticker FROM bars {where} ORDER BY ticker").fetchall()]
+    if only:
+        tks = [t for t in tks if t in set(only)]
+    shard = os.environ.get("SCORE_SHARD")            # "i/n": this process scores every n-th ticker from i
+    if shard:
+        si, sn = (int(x) for x in shard.split("/"))
+        tks = tks[si::sn]
     total = con.execute(f"SELECT count(*) FROM bars {where}").fetchone()[0]
     log.info("compute: %s tickers, %s rows, window=%s", len(tks), total, days or "ALL")
     parts, done, t0 = [], 0, time.time()
@@ -106,6 +115,8 @@ def _compute_inner(days, out_path):
         df = con.execute(
             f"SELECT * FROM bars {where} {'AND' if where else 'WHERE'} ticker IN ({ph}) "
             f"ORDER BY ticker, date", chunk).fetchdf()
+        if one_row_per_date and "universe" in df.columns:
+            df = df.sort_values(["ticker", "date", "universe"]).drop_duplicates(["ticker", "date"]).reset_index(drop=True)
         recs = []
         for _, row in df.iterrows():
             try:
@@ -177,7 +188,10 @@ if __name__ == "__main__":
     if "--days" in sys.argv:
         days = int(sys.argv[sys.argv.index("--days") + 1])
     if mode == "compute":
-        compute(days=days)
+        _db = sys.argv[sys.argv.index("--db") + 1] if "--db" in sys.argv else None
+        _out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else _PARQ
+        _tk = sys.argv[sys.argv.index("--tickers") + 1].split(",") if "--tickers" in sys.argv else None
+        compute(days=days, out_path=_out, db=_db, tickers=_tk, one_row_per_date="--one-per-date" in sys.argv)
     elif mode == "apply":
         apply()
     elif mode == "incremental":
