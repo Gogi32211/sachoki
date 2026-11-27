@@ -283,15 +283,17 @@ def run(mode: str = "auto", now: dt.datetime | None = None, write: bool = True) 
             # before the 11:30 slot today's nightly (03:00) and brain_learn (11:00) are not due yet — judge the last
             # slot that was (10-28 02:25 routine run showed red "did not run today" for jobs hours away)
             today = today - dt.timedelta(days=1)
-        if today.weekday() in (1, 2, 3, 4, 5):          # Tue-Sat: a nightly run follows each session
+        # a nightly (and brain_learn) follows each NYSE session, so they are due the morning after one — not on fixed
+        # weekdays (2026-11-27: the day after Thanksgiving showed red "nightly did not finish today" for a skipped holiday)
+        if is_session(today - dt.timedelta(days=1)):
             _nightly(C, today)
             mx = _data_fresh(C, today)
             _stores(C, today, mx)
             _learn(C, today)
         else:
-            C.add("schedule", "green", "no nightly expected today")
+            C.add("schedule", "green", "no nightly expected today (no NYSE session yesterday)")
     else:
-        if today.weekday() in (1, 2, 3, 4):              # re-check a nightly that was late or failed at 11:30
+        if is_session(today - dt.timedelta(days=1)) and today.weekday() < 5:   # re-check a late / failed 11:30 nightly
             _nightly(C, today)
         if is_session(today):
             _paper_loop(C, today)
