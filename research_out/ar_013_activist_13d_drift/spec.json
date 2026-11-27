@@ -1,0 +1,50 @@
+{
+ "name": "AR_013_ACTIVIST_13D_DRIFT",
+ "sealed": "2026-11-27",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I026",
+ "question": "After an initial Schedule 13D (an investor crossing 5 % with intent to influence) is filed on a company, does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade, and more so in low-dollar-volume (low-salience) names?",
+ "mechanism": "An activist 5 % stake signals an intervention (board seats, payouts, a sale) whose value the market prices only partly at filing; holders who sell into the filing-day pop lose to those who hold while the campaign unfolds (Brav-Jiang-Partnoy-Thomas 2008). It persists because campaign outcomes are uncertain and the filing is low-salience, especially for small/mid caps that few analysts follow.",
+ "source": "Brav, Jiang, Partnoy & Thomas (2008) JF 'Hedge fund activism, corporate governance, and firm performance'; Bebchuk, Brav & Jiang (2015) Columbia LR 'The long-term effects of hedge fund activism'",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (form SC 13D / SCHEDULE 13D, filingDate, accessionNumber — listed under the subject company)",
+  "data/cik_map.parquet = research_out/delist_v1/data/ref_tickers.parquet ticker→CIK (incl. delisted, static)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Initial SC 13D filings (no amendments) listed under a CIK, excluding accessions whose filer-agent prefix = the CIK. Qualifying = no other initial 13D on that CIK in the prior 365 calendar days and < 4 in the prior 1095 days. Event d = first chain bar strictly after filingDate and ≤ filingDate + 7 days; Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M). H2 = H1 events in the bottom half of day d's eligible dollar-volume ranking (order by dv, sym).",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_13D": {
+    "side": 1,
+    "definition": "first initial SC 13D on the company in 365 d, event the first session after the filing date → booster"
+   },
+   "H2_13D_LOW": {
+    "side": 1,
+    "definition": "H1 events in the bottom half of the day's eligible dollar volume (low salience) → booster"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "e24a12e9a6447e108d035454f40b2cb495391ac33d1672a536f0d18db6f06c19",
+ "events_sha256": "40e507b7fbb665683afb21390307e8a619e5b0ce0767310e314fb5f0947d78f6",
+ "contract": "PASS 2026-11-27 22:11 causality {'cut': '2010-06-30', 'full_before_cut': 1282, 'until_before_cut': 1282, 'only_full': 0, 'only_until': 0}",
+ "critic": "novelty: grep 13D/activist across research_out SPEC/py = nothing; INSIDER_HIST_V1 = Form 4 officers, not 5 % blockholders; earn_stage0 uses 8-K 2.02 only. Not a knob of AR_001-012 (all price/volume shape). Known dilution: 13Ds are not hand-classified (merger parties, founders, passive-to-active switches included) → effect weaker than BJPT's activist sample. Entry the open after the first post-filing session skips the announcement jump (drift only). Static CIK map incl. delisted; filings for CIKs absent from the map are lost (match ≈ 25 % of qualifying filings reach a liquid event)."
+}
