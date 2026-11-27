@@ -59,9 +59,17 @@ def _year(V3, era, y, sig, idx, idx2, M, log):
             t = V.set_index("i").v4_keys.str.split(" ").explode(); t = t[t.fillna("") != ""]
             k = ("v4:" + t).map(idx).dropna()
             parts.append(sparse.csr_matrix((np.ones(len(k), np.int32), (k.index.to_numpy().astype(np.int64), k.to_numpy().astype(np.int64))), shape=(len(df), M)))
+        if era == "hist":
+            dc.execute(f"SET file_search_path='{V3.ROOT}'")
         for name, (path, sql) in V3.EXTRA.items():
-            if era == "hist" and ("'" in sql.split("from", 1)[-1].split("where")[0] or "p.bars" not in sql):
-                continue                                                         # hist: only rows that live in the DB bars
+            if era == "hist":
+                # a row read from a *_prod.parquet file whose 20-year twin exists (⛰ vbz_hist, 🔄W turnw_hist — build_vbz_turnw.py)
+                hs = sql.replace("_prod.parquet", "_hist.parquet")
+                f = hs.split("from '", 1)[-1].split("'", 1)[0] if hs != sql else ""
+                if f and os.path.exists(os.path.join(V3.ROOT, f)):
+                    sql = hs
+                elif "'" in sql.split("from", 1)[-1].split("where")[0] or "p.bars" not in sql:
+                    continue                                                     # hist: otherwise only rows that live in the DB bars
             try:
                 E = dc.execute(f"select ticker, cast(date as varchar) date, token from ({sql.format(p=path)}) where cast(date as varchar) between '{y}-01-01' and '{y}-12-31'").fetchdf()
             except Exception as e:                                               # a column absent in the hist DB → skip that row
