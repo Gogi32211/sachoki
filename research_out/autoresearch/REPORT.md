@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-12 studies · {'NULL': 4, 'STOP': 8} · queue {'done': 12, 'rejected_by_critic': 11, 'queued': 3} · alpha wealth 0.010202 (start 0.025) · VERIFY tests 4
+13 studies · {'NULL': 5, 'STOP': 8} · queue {'done': 13, 'rejected_by_critic': 12, 'queued': 3} · alpha wealth 0.008157 (start 0.025) · VERIFY tests 5
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-11-27 22:15 | ar_013_activist_13d_drift | After an initial Schedule 13D (an investor crossing 5 % with intent to influence) is filed | NULL | H1_13D 0.533/0.09818; H2_13D_LOW 0.347/0.29174 | H1_13D 0.545/0.15377 (0.00204) |
 | 2026-11-26 22:13 | ar_012_capital_gains_overhang | Inside the same day's 12-1-month momentum quintile, do stocks in the top decile of Grinbla | STOP | H1_CGO_HIGH 0.047/0.44511; H2_CGO_LOW 0.013/0.5243 |  |
 | 2026-11-26 05:18 | — | guard busy: update_all.sh running (pid 45052), mem free 36% | skipped | | |
 | 2026-11-24 22:10 | ar_011_volume_shock_visibility | Among the day's liquid names on a Friday, do stocks whose last-week volume is in the top d | STOP | H1_VOL_SHOCK_HIGH 0.041/0.35273; H2_VOL_SHOCK_LOW -0.101/0.15137 |  |
@@ -47,5 +48,7 @@
 | I022 | done | Gervais-Kaniel-Mingelgrin high-volume return premium: abnormal-volume week WITHOUT a large | 2 |
 | I023 | rejected_by_critic | Bali-Peng-Shen-Tang liquidity shock: Amihud illiquidity of the last month far above its 12 | 3 |
 | I024 | done | Grinblatt-Han capital-gains overhang: within the same 12-month-momentum quintile, high CGO | 1 |
-| I025 | queued | Da-Liu-Schaumburg: short-term reversal of the INDUSTRY-RELATIVE 1-month return (residual)  | 2 |
-| I026 | queued | Brav-Jiang-Partnoy-Thomas: post-filing drift after an SC 13D (activist ≥ 5 % stake) on the | 2 |
+| I025 | rejected_by_critic | Da-Liu-Schaumburg: short-term reversal of the INDUSTRY-RELATIVE 1-month return (residual)  | 2 |
+| I026 | done | Brav-Jiang-Partnoy-Thomas: post-filing drift after an SC 13D (activist ≥ 5 % stake) on the | 2 |
+| I027 | queued | Late-filing notice (NT 10-K / NT 10-Q, Rule 12b-25) → post-notice under-performance (veto) | 2 |
+| I028 | queued | 8-K Item 4.02 non-reliance (restatement announcement) → post-announcement drift (veto) | 3 |

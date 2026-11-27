@@ -374,5 +374,42 @@
   "verify": null,
   "wealth": 0.010202,
   "minutes": 1.7
+ },
+ {
+  "at": "2026-11-27 22:15",
+  "study": "ar_013_activist_13d_drift",
+  "name": "AR_013_ACTIVIST_13D_DRIFT",
+  "idea_id": "I026",
+  "question": "After an initial Schedule 13D (an investor crossing 5 % with intent to influence) is filed on a company, does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade, and more so in low-dollar-volume (low-salience) names?",
+  "verdict": "NULL",
+  "tests": {
+   "H1_13D": "NULL",
+   "H2_13D_LOW": "STOP"
+  },
+  "mine": {
+   "H1_13D": {
+    "delta": 0.533,
+    "p_block": 0.09818,
+    "years_sign": "5/9",
+    "n": 1129
+   },
+   "H2_13D_LOW": {
+    "delta": 0.347,
+    "p_block": 0.29174,
+    "years_sign": "5/9",
+    "n": 479
+   }
+  },
+  "verify": {
+   "H1_13D": {
+    "delta": 0.545,
+    "p_block": 0.15377,
+    "alpha_j": 0.00204,
+    "years_sign": "4/9",
+    "n": 1680
+   }
+  },
+  "wealth": 0.008157,
+  "minutes": 3.8
  }
 ]

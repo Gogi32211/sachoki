@@ -441,8 +441,9 @@
   "side": "H1 +1 (bottom decile r21 − industry r21), H2 −1 (top decile)",
   "novelty": "grep industry-adjusted/within-industry → nothing; critic must check AR_003 (lead-lag of industry return, not residual reversal) and AR_010 H2 (raw loser reversal, +0.24 near miss — must not be a rescue of it)",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-11-26"
+  "status": "rejected_by_critic",
+  "created": "2026-11-26",
+  "critic": "2026-11-27: AR_003 H1 (follower with r21 < its industry leaders' L21 in a hot industry) already holds most of the within-industry-loser set and its features note names short-term reversal as the confound; AR_003 MINE +0.46 → VERIFY +0.25 decayed. An unconditional industry-relative loser arm would be a re-cut of the same event set (rescue), not a new mechanism test."
  },
  {
   "id": "I026",
@@ -457,7 +458,43 @@
   "side": "H1 +1 (first SC 13D in 365 d, event on the next session after the filing date)",
   "novelty": "grep 13D/activist → nothing; first use of submissions.zip as an event source; critic must check that subject filings appear in the company's submissions file and the CIK→chain match rate pre-2012",
   "priority": 2,
+  "status": "done",
+  "created": "2026-11-26",
+  "critic": "2026-11-27 ACCEPTED: submissions.zip lists SC 13D/13D-A under the SUBJECT company (Herbalife, Dow checked); 10,255 ref_tickers CIKs incl. delisted → 640-880 initial SC 13D per year 2004-12, 750-1400 2013-21. Filer-side listings (company as investor) mitigated: drop accession prefix = own CIK (3 %) and CIKs with ≥ 4 initial 13Ds in the prior 3 years. Not classified activist vs passive-to-active/merger (BJPT hand-classify) → dilution stated. Entry = close of the first session AFTER filingDate (no acceptance-time trust). No overlap: grep 13D/activist = nothing; INSIDER_HIST_V1 = Form 4, not 13D.",
+  "study": "ar_013_activist_13d_drift",
+  "seal": "fbcbc7c728df5f31",
+  "updated": "2026-11-27 22:15",
+  "verdict": "NULL"
+ },
+ {
+  "id": "I027",
+  "slug": "late_filing_nt",
+  "title": "Late-filing notice (NT 10-K / NT 10-Q, Rule 12b-25) → post-notice under-performance (veto)",
+  "mechanism": "A firm that cannot file its periodic report on time is usually signalling accounting trouble (restatement, auditor dispute, weak controls). The notice is a terse, low-salience form; investors under-react and holders who don't read it lose to informed sellers as the bad news (restatement, delisting notice, 10-K with going-concern) arrives over the next weeks. Persists because shorting troubled small caps is costly.",
+  "source": "Alford, Jones & Zmijewski (1994) JAE 'Extensions and violations of the statutory SEC Form 10-K filing requirements'; Bartov & Konchitchki (2017) 'SEC filings, regulatory deadlines, and capital market consequences', Accounting Horizons",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (form NT 10-K / NT 10-Q, filingDate)",
+   "delist_v1 ref_tickers ticker→CIK"
+  ],
+  "side": "H1 −1 (first NT 10-K or NT 10-Q in 365 d, event the session after filingDate)",
+  "novelty": "grep NT 10/late filing → nothing (earn_stage0 uses 8-K 2.02 only). Critic: check count of liquid (≥ $8, ≥ 3 M) events in 2004-12 ≥ 300.",
+  "priority": 2,
   "status": "queued",
-  "created": "2026-11-26"
+  "created": "2026-11-27"
+ },
+ {
+  "id": "I028",
+  "slug": "restatement_8k_402",
+  "title": "8-K Item 4.02 non-reliance (restatement announcement) → post-announcement drift (veto)",
+  "mechanism": "A non-reliance 8-K says prior financials can no longer be trusted. The first-day drop prices the restatement, but the follow-on (SEC inquiry, class action, CFO exit, covenant breach) is priced slowly; retail holders anchored on prior earnings lose to informed sellers. Persists through limited attention and short constraints in small caps.",
+  "source": "Hennes, Leone & Miller (2008) TAR 'The importance of distinguishing errors from irregularities in restatement research'; Palmrose, Richardson & Scholz (2004) JAE",
+  "data": [
+   "submissions.zip (8-K items field, Item 4.02 exists from Aug 2004)"
+  ],
+  "side": "H1 −1 (8-K with item 4.02, first in 365 d, event the session after filingDate)",
+  "novelty": "grep 4.02/restatement → nothing. Critic: item field coverage in old submissions files (pre-2010 parts) and liquid count 2004-12.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-27"
  }
 ]

@@ -1,48 +1,19 @@
 {
- "at": "2026-11-26 22:13",
- "studies": 12,
+ "at": "2026-11-27 22:15",
+ "studies": 13,
  "verdicts": {
-  "NULL": 4,
+  "NULL": 5,
   "STOP": 8
  },
  "queue": {
-  "done": 12,
-  "rejected_by_critic": 11,
+  "done": 13,
+  "rejected_by_critic": 12,
   "queued": 3
  },
- "alpha_wealth": 0.010202,
- "verify_tests": 4,
+ "alpha_wealth": 0.008157,
+ "verify_tests": 5,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-22 22:11",
-   "study": "ar_009_long_term_reversal",
-   "name": "AR_009_LONG_TERM_REVERSAL",
-   "idea_id": "I017",
-   "question": "Do stocks in the day's bottom decile of the 12-month return that ended one year ago (months 13-24, last 12 months skipped) out-perform, and the top decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR-quintile matched?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_LTR_LOSER": "STOP",
-    "H2_LTR_WINNER": "STOP"
-   },
-   "mine": {
-    "H1_LTR_LOSER": {
-     "delta": -0.183,
-     "p_block": 0.78684,
-     "years_sign": "3/8",
-     "n": 364446
-    },
-    "H2_LTR_WINNER": {
-     "delta": 0.424,
-     "p_block": 0.96601,
-     "years_sign": "4/8",
-     "n": 363115
-    }
-   },
-   "verify": null,
-   "wealth": 0.010202,
-   "minutes": 1.8
-  },
   {
    "at": "2026-11-23 22:11",
    "study": "ar_010_volume_return_dynamics",
@@ -134,6 +105,43 @@
    "verify": null,
    "wealth": 0.010202,
    "minutes": 1.7
+  },
+  {
+   "at": "2026-11-27 22:15",
+   "study": "ar_013_activist_13d_drift",
+   "name": "AR_013_ACTIVIST_13D_DRIFT",
+   "idea_id": "I026",
+   "question": "After an initial Schedule 13D (an investor crossing 5 % with intent to influence) is filed on a company, does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade, and more so in low-dollar-volume (low-salience) names?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_13D": "NULL",
+    "H2_13D_LOW": "STOP"
+   },
+   "mine": {
+    "H1_13D": {
+     "delta": 0.533,
+     "p_block": 0.09818,
+     "years_sign": "5/9",
+     "n": 1129
+    },
+    "H2_13D_LOW": {
+     "delta": 0.347,
+     "p_block": 0.29174,
+     "years_sign": "5/9",
+     "n": 479
+    }
+   },
+   "verify": {
+    "H1_13D": {
+     "delta": 0.545,
+     "p_block": 0.15377,
+     "alpha_j": 0.00204,
+     "years_sign": "4/9",
+     "n": 1680
+    }
+   },
+   "wealth": 0.008157,
+   "minutes": 3.8
   }
  ]
 }
