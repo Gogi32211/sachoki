@@ -23,6 +23,21 @@ import numpy as np, pandas as pd, duckdb
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); BK = f"{ROOT}/backend"
 sys.path.insert(0, BK); os.chdir(BK)
 OUT = f"{H}/data_extra"; FIRST = "2021-07-01"
+# --hist (2026-11-27, user "mtel istoriaze avawyot"): the same rows on the 20-year build — stores from data/hist/ (built by
+# backend/hist_build/run_store.py with the app's own builders), DB rows from the 20-year DB + the 20-year score parts, V4 bins
+# from data/hist/v4_signals_hist.parquet, ▽△ from data/hist/anatomy_signals.parquet. studio.paths is pointed at the 20-year
+# DB / data/hist before anything imports it (same patch as run_store). Rows without a 20-year source are skipped
+# (⚖️W, 💥15m, 🧩LS/LSG, V5, 523). Output: data_extra/table_parts_hist/.
+HIST = "--hist" in sys.argv
+HDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"
+DSRC = f"{ROOT}/data/hist" if HIST else f"{ROOT}/data"
+APPDB = HDB if HIST else f"{ROOT}/data/studio_analytics.duckdb"
+if HIST:
+    FIRST = "2004-01-01"
+    import studio.paths as _P
+    _db0 = _P.db_path
+    _P.ANALYTICS_DB = HDB; _P.DATA_DIR = DSRC
+    _P.db_path = lambda n: HDB if str(n).replace("studio_", "").replace(".duckdb", "") in ("analytics", "studio_analytics") else _db0(n)
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
 STORES = [("UDN★", "lbal_signals", "lbal_store"), ("L-VX", "lvx_signals", "lvx_store"), ("OVD", "ovdmap_signals", "ovdmap_store"),
           ("PV", "pv_multi_signals", "pv_multi_store"), ("SHAPE", "shapectx_signals", "shapectx_store"), ("VOL7", "vol7_signals", "vol7_store"),
@@ -31,7 +46,7 @@ STORES = [("UDN★", "lbal_signals", "lbal_store"), ("L-VX", "lvx_signals", "lvx
 # helper counters (lbal_n_*, *_n15 …) are not shown and are left out
 INT_SHOWN = {"vol7_mr", "vol7_sg", "vol7_trans", "lvx_tier", "lvx_lv15", "lvx_lv1h", "shape_grade", "ve_rel_n", "ve_qn", "ve_rn",
              "ovdmap_event_k", "shape_cl_fam"}
-PARTS = f"{OUT}/table_parts"
+PARTS = f"{OUT}/table_parts_hist" if HIST else f"{OUT}/table_parts"
 SKIP_FIELDS = ("_text", "_top", "_bot", "_ratio", "_vr", "_pos20", "_rsi", "_rv_", "_handoff", "_reclaim", "_prior_move", "_bars")
 
 
@@ -40,7 +55,7 @@ def _tok_store(args):
     import importlib
     mod = importlib.import_module(f"studio.{modname}")
     c = duckdb.connect(); c.register("tk", pd.DataFrame({"ticker": tks}))
-    recs = c.execute(f"select s.* from '{ROOT}/data/{name}.parquet' s join tk using (ticker) where cast(s.date as varchar) >= '{FIRST}'").fetchdf().to_dict("records")
+    recs = c.execute(f"select s.* from '{DSRC}/{name}.parquet' s join tk using (ticker) where cast(s.date as varchar) >= '{FIRST}'").fetchdf().to_dict("records")
     out = []
     for r in recs:
         u = mod._to_ui(r)
@@ -68,7 +83,7 @@ def _tok_store(args):
 def stores():
     c = duckdb.connect()
     for row, name, mod in STORES:
-        tks = [r[0] for r in c.execute(f"select distinct ticker from '{ROOT}/data/{name}.parquet' order by 1").fetchall()]
+        tks = [r[0] for r in c.execute(f"select distinct ticker from '{DSRC}/{name}.parquet' order by 1").fetchall()]
         chunks = [(row, name, mod, tks[i:i + 100]) for i in range(0, len(tks), 100)]
         n = 0
         with Pool(6) as p:
@@ -78,8 +93,25 @@ def stores():
     return []
 
 
+_HB = None
+
+
+def _hist_bench():
+    """20-year SPY + sector ETFs from the 20-year DB's index rows (etf_px.parquet starts 2021-07) — same frame shape as anat_hl._bench."""
+    global _HB
+    if _HB is None:
+        import json
+        c = duckdb.connect(HDB, read_only=True)
+        Z = c.execute("SELECT ticker, CAST(date AS VARCHAR)[:10] d, any_value(close) c FROM bars WHERE universe = 'index' AND ticker IN "
+                      "('SPY','XLC','XLY','XLP','XLE','XLF','XLV','XLI','XLB','XLRE','XLK','XLU') GROUP BY 1, 2").fetchdf(); c.close()
+        _HB = (Z.pivot(index="d", columns="ticker", values="c").sort_index(), json.load(open(f"{ROOT}/data/sector_map.json")))
+    return _HB
+
+
 def _anat(tk):
     import anat_hl
+    if HIST:
+        anat_hl._bench = _hist_bench
     try:
         m = anat_hl.compute(tk)
     except Exception:
@@ -108,7 +140,7 @@ def _anat(tk):
 
 
 def anatomy():
-    tks = sorted(pd.read_parquet(f"{ROOT}/data/anatomy_signals.parquet", columns=["ticker"]).ticker.unique())
+    tks = sorted(pd.read_parquet(f"{DSRC}/anatomy_signals.parquet", columns=["ticker"]).ticker.unique())
     rows = []
     with Pool(6) as p:
         for o in p.imap_unordered(_anat, tks, chunksize=20):
@@ -118,8 +150,22 @@ def anatomy():
 
 
 def db_rows():
-    c = duckdb.connect(); c.execute(f"ATTACH '{ROOT}/data/studio_analytics.duckdb' AS p (READ_ONLY)")
+    c = duckdb.connect(); c.execute(f"ATTACH '{APPDB}' AS p (READ_ONLY)")
     B = "(select * from p.bars where universe <> 'index' and date >= DATE '2021-07-01' qualify row_number() over (partition by ticker, date order by universe) = 1)"
+    if HIST:                                  # the 20-year DB has no score columns filled: they come from backfill_scores' parts
+        c.execute(f"create temp table sc as select ticker, cast(date as varchar)[:10] d, any_value(buy_score) buy_score, any_value(ultra_score) ultra_score, "
+                  f"any_value(ultra_score_v3) ultra_score_v3 from read_parquet('{DSRC}/score_hist_part*.parquet') group by 1, 2")
+        B = (f"(select b.* exclude (buy_score, ultra_score, ultra_score_v3), s.buy_score, s.ultra_score, s.ultra_score_v3 from "
+             f"(select * from p.bars where universe <> 'index' and date >= DATE '{FIRST}' qualify row_number() over (partition by ticker, date order by universe) = 1) b "
+             f"left join sc s on s.ticker = b.ticker and s.d = cast(b.date as varchar)[:10])")
+    if HIST:                                  # 2026-11-27: the 14-way union over the 20-year window+join CTE hung DuckDB for 8 h
+        # (0 CPU, all threads waiting) — materialise the needed columns ONCE, spill to the research SSD
+        c.execute("SET temp_directory='/Volumes/QUANT_RESEARCH/tmp_duckdb_hist'"); c.execute("SET memory_limit='8GB'")
+        c.execute("SET preserve_insertion_order=false")
+        c.execute(f"create temp table bb as select ticker, date, buy_score, ultra_score, ultra_score_v3, final_bull_score, beta_zone, "
+                  f"prebreak_v2_band, prebreak_v3, rtb_phase, profile_score, profile_category, rsi_14, cci_20, w2_state, acc_exit_class from {B}")
+        log("hist bars materialised", c.execute("select count(*) from bb").fetchone()[0])
+        B = "bb"
     q = f"""select ticker, cast(date as varchar) date, rw as "row", token from (
       select ticker, date, 'BUY' rw, case when buy_score >= 80 then 'buy≥80' when buy_score >= 60 then 'buy60-79' when buy_score >= 40 then 'buy40-59' when buy_score is not null then 'buy<40' end token from {B}
       union all select ticker, date, 'UV3', case when ultra_score_v3 >= 30 then 'uv3≥30' when ultra_score_v3 >= 20 then 'uv3 20-29' when ultra_score_v3 >= 10 then 'uv3 10-19' when ultra_score_v3 is not null then 'uv3<10' end from {B}
@@ -165,6 +211,11 @@ def vol15():
 
 def misc():
     c = duckdb.connect(); parts = []
+    if HIST:                                  # only the V4 bins have a 20-year source
+        V = c.execute(f"select ticker, date, v4_score_build s from '{DSRC}/v4_signals_hist.parquet' where date >= '{FIRST}'").fetchdf()
+        b = pd.cut(V.s, [-1e9, -10, 0, 10, 25, 50, 1e9], labels=["<-10", "-10..0", "1-10", "11-25", "26-50", ">50"])
+        parts.append(pd.DataFrame({"ticker": V.ticker, "date": V.date, "row": "V4", "token": "V4 " + b.astype(str)}))
+        log("misc (hist: V4 bins)", sum(len(x) for x in parts)); return parts
     L = c.execute(f"""select ticker, cast(date as varchar) date, ls_pct, lsg_pct from '{ROOT}/data/layer_score_hist.parquet' where cast(date as varchar) >= '{FIRST}'""").fetchdf()
     for col, row in (("ls_pct", "🧩LS"), ("lsg_pct", "🧩LSG")):
         b = pd.cut(L[col], [-1, 10, 30, 70, 90, 101], labels=["≤10", "10-30", "30-70", "70-90", ">90"])
@@ -185,7 +236,7 @@ def misc():
 if __name__ == "__main__":
     import shutil
     shutil.rmtree(PARTS, ignore_errors=True); os.makedirs(PARTS)
-    for f in (db_rows, evidence_w, vol15, misc, anatomy, stores):
+    for f in ((db_rows, misc, anatomy, stores) if HIST else (db_rows, evidence_w, vol15, misc, anatomy, stores)):
         for k, P in enumerate(f() or []):
             P.to_parquet(f"{PARTS}/{f.__name__}_{k:03d}.parquet", index=False)
     c = duckdb.connect()

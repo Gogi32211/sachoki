@@ -14,6 +14,11 @@ from . import paths
 
 _V3D = os.path.join(paths.RESEARCH, "cooccur_v3")
 HIST_END = "2021-07-01"
+# 20-year Superchart build (2026-11-27): V4 catalogue keys and the Superchart TABLE rows now exist for 2003-21 too —
+# data/hist/v4_signals_hist.parquet (v4_history_build.py --hist) and cooccur_v3/data_extra/table_parts_hist (build_table_marks.py
+# --hist). Used for the hist era when present; marks keep their names, so a mark now carries both eras.
+HIST_V4 = os.path.join(os.path.dirname(paths.RESEARCH), "data", "hist", "v4_signals_hist.parquet")
+HIST_TABLE = os.path.join(_V3D, "data_extra", "table_parts_hist", "*.parquet")
 
 
 def _v3():
@@ -47,8 +52,9 @@ def _year(V3, era, y, sig, idx, idx2, M, log):
     cwd = os.getcwd(); os.chdir(_V3D)
     try:
         dc = V3._con() if era == "prod" else _hist_con()
-        if era == "prod":
-            V = dc.execute(f"select ticker, date, v4_keys from '{V3.DATA}/v4_signals.parquet' where date >= '{y}-01-01' and date <= '{y}-12-31'").fetchdf()
+        v4src = f"{V3.DATA}/v4_signals.parquet" if era == "prod" else HIST_V4
+        if era == "prod" or os.path.exists(HIST_V4):
+            V = dc.execute(f"select ticker, date, v4_keys from '{v4src}' where date >= '{y}-01-01' and date <= '{y}-12-31'").fetchdf()
             V["i"] = key.reindex(pd.MultiIndex.from_arrays([V.ticker, V.date])).to_numpy(); V = V.dropna(subset=["i"])
             t = V.set_index("i").v4_keys.str.split(" ").explode(); t = t[t.fillna("") != ""]
             k = ("v4:" + t).map(idx).dropna()
@@ -63,8 +69,9 @@ def _year(V3, era, y, sig, idx, idx2, M, log):
             E["i"] = key.reindex(pd.MultiIndex.from_arrays([E.ticker, E.date.str[:10]])).to_numpy(); E = E.dropna(subset=["i"])
             kk = (name + ":" + E.token.astype(str)).map(idx); m = kk.notna()
             parts.append(sparse.csr_matrix((np.ones(int(m.sum()), np.int32), (E.i[m].to_numpy().astype(np.int64), kk[m].to_numpy().astype(np.int64))), shape=(len(df), M)))
-        if era == "prod" and glob.glob(V3.TABLE):
-            E = dc.execute(f"select ticker, date, \"row\", token from '{V3.TABLE}' where date between '{y}-01-01' and '{y}-12-31'").fetchdf()
+        tsrc = V3.TABLE if era == "prod" else HIST_TABLE
+        if glob.glob(tsrc):
+            E = dc.execute(f"select ticker, date, \"row\", token from '{tsrc}' where date between '{y}-01-01' and '{y}-12-31'").fetchdf()
             E["i"] = key.reindex(pd.MultiIndex.from_arrays([E.ticker, E.date.str[:10]])).to_numpy(); E = E.dropna(subset=["i"])
             kk = ("T|" + E["row"] + "|" + E.token.astype(str)).map(idx); m = kk.notna()
             parts.append(sparse.csr_matrix((np.ones(int(m.sum()), np.int32), (E.i[m].to_numpy().astype(np.int64), kk[m].to_numpy().astype(np.int64))), shape=(len(df), M)))
