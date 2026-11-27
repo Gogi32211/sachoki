@@ -64,9 +64,11 @@ def _year(V3, era, y, sig, idx, idx2, M, log):
         for name, (path, sql) in V3.EXTRA.items():
             if era == "hist":
                 # a row read from a *_prod.parquet file whose 20-year twin exists (⛰ vbz_hist, 🔄W turnw_hist — build_vbz_turnw.py)
-                hs = sql.replace("_prod.parquet", "_hist.parquet")
+                # and TURN·58 / ⟲ROW / TOP·58 (turn_rowseq_hist.parquet is the 2021-05+ prod history; the 20-year shards are
+                # hist_build/run_turn_rowseq.py, same JS — 2021-H2 parity: turn_cand F1 1.00, rows agree 0.89-1.00)
+                hs = sql.replace("_prod.parquet", "_hist.parquet").replace("turn_rowseq_hist.parquet", "turn_rowseq_hist20_s*.parquet")
                 f = hs.split("from '", 1)[-1].split("'", 1)[0] if hs != sql else ""
-                if f and os.path.exists(os.path.join(V3.ROOT, f)):
+                if f and glob.glob(os.path.join(V3.ROOT, f)):
                     sql = hs
                 elif "'" in sql.split("from", 1)[-1].split("where")[0] or "p.bars" not in sql:
                     continue                                                     # hist: otherwise only rows that live in the DB bars

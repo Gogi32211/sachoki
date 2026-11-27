@@ -67,6 +67,10 @@ def main() -> None:
     if "--history" in sys.argv:
         OUT = os.path.join(_CWD0, sys.argv[sys.argv.index("--history") + 1]); META = None
         KEEP, CHUNK, hist_from = 100000, 150, "2021-05-01"
+        if "--from" in sys.argv:                     # 20-year build (hist_build/run_turn_rowseq.py): start of the window
+            hist_from = sys.argv[sys.argv.index("--from") + 1]
+        if "--chunk" in sys.argv:                    # 18 years per ticker → fewer tickers per node call (heap 6 GB)
+            CHUNK = int(sys.argv[sys.argv.index("--chunk") + 1])
     tmp = tempfile.mkdtemp(prefix="turn_rowseq_")
     bundle = _bundle(tmp)
     deps = json.loads(subprocess.run(["node", os.path.join(TR, "runner.mjs"), bundle, "deps"],
@@ -95,6 +99,9 @@ def main() -> None:
         cutoff = hist_from
     tickers = [r[0] for r in con.execute(f"SELECT DISTINCT ticker FROM bars WHERE date >= '{cutoff}' "
                                          "AND universe <> 'index' ORDER BY 1").fetchall()]
+    if "--shard" in sys.argv:                        # k/n: every n-th ticker from k — the 20-year run holds one shard's rows in RAM
+        k, n = map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))
+        tickers = tickers[k::n]
     log(f"bars {cutoff} → {maxd}: {len(tickers)} tickers, {len(sel)} columns")
 
     # EDGE codes — Ultra's semantics: same-day codes plus CODE·Nd for fires 1..5 calendar days back
