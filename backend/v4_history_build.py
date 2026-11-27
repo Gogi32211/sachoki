@@ -175,7 +175,9 @@ def _superchart_live(df: pd.DataFrame, rev: dict, conf: dict, divs: dict) -> pd.
                 k = sum(1 for s in (r4, r1, r15) if (d0 in s) or (d1 in s))
                 if k > 0:
                     turn_n[i] = k
-            if bs[i] == bs[i] and bs[i] >= 60:
+            # HIST: no prebreak_v2 confirmations exist in the 20-year intraday stores, so the count is UNKNOWN (None), not 0 —
+            # a 0 would fire x_mtf_conf_0 (−5, "hard skip") on every buy_score ≥ 60 bar (2026-11-27 parity: 41k vs prod 19k).
+            if bs[i] == bs[i] and bs[i] >= 60 and not HIST:
                 mconf[i] = sum(1 for s in (c4, c1, c15) if (d0 in s) or (d1 in s))
             div_buy[i] = d0 in dv
             if isl[i] and cl[i] < op[i]:
