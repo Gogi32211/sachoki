@@ -154,3 +154,12 @@ the user's explicit yes — put the question in the notes and skip to the next i
   Evidence: 11-26 loop started 05:18, waited 387 min for update_all.sh, did auto-close/auto-take at 11:46 — health.json said
   "last run 2026-11-26 05:18:57", which reads as the pre-nightly (stale-data) time. Fix: daily_report names the "paper_loop done"
   time and the wait. Re-run: "last run 2026-11-26 11:46:57 (started 05:18:57, waited 387 min for the nightly)". Report-only change.
+- [x] 2026-11-27 — **Heartbeat red on the day after Thanksgiving** (found by the routine). Evidence: health.json Heartbeat FAIL
+  "nightly update did not finish today (last DONE 2026-11-26)" + stores/brain_learn "not rebuilt today" on 11-27, but 11-26 had no
+  NYSE session, so no nightly / brain_learn was due. Cause: heartbeat.run morning checks were keyed on Tue-Sat weekdays. Fix:
+  due iff `is_session(today-1)` (morning) and the evening re-check likewise. Verified: 11-27 11:40 → green; 11-24/11-25/11-30 green;
+  11-28 (after the 11-27 session) still red when nothing ran. Commit e2b32b77.
+- [x] 2026-11-27 — **FULL log held 11-24's decisions twice** (found by the routine, weekly review). Evidence: full_log.json 260
+  entries, 20 (date, ticker) duplicates all on 11-24 (second copies "already open/pending" from a repeated in-window apply), so
+  status / weekly / decision-audit counts were inflated. Fix: fullbook.apply dedupes on load and logs one entry per (date, ticker);
+  dedupe_log() cleaned the file (260 → 240). Commit 7edf1a49.
