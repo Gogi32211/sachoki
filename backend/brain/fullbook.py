@@ -152,7 +152,8 @@ def _apply(dry: bool = False) -> dict:
     # file → no decisions; apply then only maintains the book (closes + fills), which is safe on any catch-up run.
     fresh = os.path.exists(DECS) and dt.date.fromtimestamp(os.path.getmtime(DECS)).isoformat() == today
     decs = _jload(DECS, []) if fresh else []
-    log = _jload(FULL_LOG, [])
+    log = dedupe_log(_jload(FULL_LOG, []))
+    _logged = {(e.get("date"), e.get("ticker")) for e in log}
     placed, skipped, errors = [], [], []
     with full_book():
         closes = auto_close(apply=not dry)
@@ -199,7 +200,10 @@ def _apply(dry: bool = False) -> dict:
                 else:
                     placed.append({"ticker": tk, "size": size, "shares": dec["shares"], "below": c["pullback"]["below"]})
                     entry["result"] = "order placed"; slots -= 1
-            log.append(entry)
+            # a second in-window apply the same day (11-24) re-read the same decisions file and logged every ticker twice,
+            # the copy with result "already open/pending" — keep the first decision per (date, ticker), it is the real one
+            if (entry.get("date"), entry.get("ticker")) not in _logged:
+                log.append(entry); _logged.add((entry.get("date"), entry.get("ticker")))
         acct = journal.account_state()
     autoans = None
     if not dry:
@@ -212,6 +216,17 @@ def _apply(dry: bool = False) -> dict:
     return {"dry": dry, "auto_answered": autoans, "closed": closes.get("closed"), "filled": fills.get("filled"), "expired": fills.get("expired"),
             "placed": placed, "skipped": skipped, "errors": errors, "account_full": acct,
             "decisions": "today" if fresh else "none (decisions file not written today — maintenance only)"}
+
+
+def dedupe_log(log: list) -> list:
+    """First entry per (date, ticker) — later same-day copies come from a repeated apply, not a new decision."""
+    seen, out = set(), []
+    for e in log:
+        k = (e.get("date"), e.get("ticker"))
+        if k in seen:
+            continue
+        seen.add(k); out.append(e)
+    return out
 
 
 def status() -> dict:
