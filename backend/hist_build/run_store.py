@@ -39,6 +39,27 @@ for f in ("sector_map.json",):                       # read-only inputs some bui
 
 name = sys.argv[1]
 t0 = time.time()
+# The 20-year 15m store (446 M bars) spills ~30+ GB during the L-code join: the internal disk has too little room
+# (2026-11-27 first run: OOM at 26 GiB temp). Every DuckDB connection this run opens spills to the research SSD instead,
+# under a fixed memory cap, without touching the builders' code.
+import duckdb as _dk
+SPILL = "/Volumes/QUANT_RESEARCH/tmp_duckdb_hist"
+os.makedirs(SPILL, exist_ok=True)
+_connect0 = _dk.connect
+
+
+def _connect(*a, **k):
+    con = _connect0(*a, **k)
+    for s in (f"SET temp_directory='{SPILL}'", "SET memory_limit='8GB'", "SET preserve_insertion_order=false",
+              "SET max_temp_directory_size='300GiB'"):
+        try:
+            con.execute(s)
+        except Exception:
+            pass
+    return con
+
+
+_dk.connect = _connect
 if name == "vol7":
     import vol7_build as M
     print(M.build_standalone())
