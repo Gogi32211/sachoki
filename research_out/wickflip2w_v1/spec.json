@@ -1,0 +1,47 @@
+{
+ "name": "WICKFLIP2W_V1",
+ "sealed": "2026-11-28",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-28: AMD 1W wick idea → descriptive WICKFLIP_DESC / WICKFLIP_1M_DESC on liquid-500 + today's S&P → 'ki, moamzade gegma 2W testistvis' → 5-line plan (H1/H2/H3, k=3, untouched universe) → 'ki, daluqe'",
+ "question": "On stocks never used in today's descriptive runs (liquid names outside the liquid-500 and outside today's S&P 500), does a 2W upper-wick run followed by a lower-wick flip, inside a tight 1D accumulation, beat the same-day market over 20 days — and beat accumulation alone; and does a non-flipping upper-wick run lag?",
+ "honesty": [
+  "The arm was chosen as the best of ~64 descriptive cells (research_out/mtf_nest_acc/wickflip.py, WICKFLIP_DESC, commit 9603243e) on the liquid-500 2004-26 and today's S&P 500 2004-26: 2W E ∧ ACC2 liquid-500 2004-21 M20 +0.80 (day-mean +0.55 [−0.22, +1.35], median +0.96, top-10 tickers out +0.43, 12/18), 2022-26 +0.44 (median −1.32); today's S&P +1.10 vs its survivor base +0.54. The same shape on 1W (+0.15) and 1M (−0.39) did not repeat it.",
+  "ACC2 (25-bar range <= 20 %, >= 3 Z-absorption days at the floor) was itself picked after a first run (MTF_NEST_ACC_DESC) showed the looser ACC covered 77 % of rows.",
+  "Non-flipping upper-wick run (H3) was seen negative on liquid-500 1W −0.34 and 2W −0.42 (2004-21).",
+  "Rows of the test universe were never measured today: liquid-500 rows are excluded by day, and every symbol on today's S&P 500 list is excluded on every day (today's S&P rows outside the liquid-500 entered the S&P descriptive run)."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28 (bars_hist_2026_stitched.parquet); 2W bars aggregated per chain from it (Monday-based week index since 1970, pairs = week // 2), stamped on the 2W bar's last trading day; entry next open",
+  "daily_z": "z_sig from /Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb (series join, <= 2021-12-31) and the app DB (symbol join, >= 2022-01-01); read-only",
+  "sp500_today": "app DB distinct ticker where universe = 'sp500' and date >= 2026-11-01 (591 symbols), matched on the raw symbol of the day",
+  "repo_head_at_seal": "13ea68cb"
+ },
+ "definitions": {
+  "wicks": "range = high − low of the 2W bar; up = (high − max(open, close)) / range; dn = (min(open, close) − low) / range; ATR14 = Wilder ATR on 2W bars",
+  "U": "up >= 0.30 and up >= 1.5 × dn",
+  "RUN": ">= 3 of the 4 previous 2W bars are U",
+  "FLIP": "dn >= 0.35 and up <= 0.10 and (min(open, close) − low) >= 0.25 × ATR14",
+  "ACC2": "on the stamp day t: 25-bar high/low − 1 <= 0.20 and >= 3 days in t−24..t with z_sig in {Z1,Z1G,Z2,Z2G,Z5,Z10,Z11} and low <= 1.06 × the 25-bar low",
+  "E": "RUN ∧ FLIP on the 2W bar"
+ },
+ "universe": "TEST = Book21.ok rows that are NOT in that day's liquid-500 (top 500 by close × avg_vol_20d among Book21.ok) and whose symbol is NOT on today's S&P 500 list, with a finite h20",
+ "measure": {
+  "h20_raw": "close[t+20] / open[t+1] − 1 in %, inside the stitched series",
+  "M": "h20_raw minus the same-day mean h20_raw of TEST rows not in the arm",
+  "PC_H2": "h20_raw of an E ∧ ACC2 event minus the same-day mean h20_raw of TEST rows with ACC2 and without E",
+  "descriptive": "raw mean / median / % up, Book60 A2, price bands <21 / 21-89 / >=89, top-20 tickers removed, eras, 1W and 1M versions of H1, loose ACC, HOLDOUT 2022-26"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"],
+             "purge": "Book21.in_window (60-bar horizon inside the window); HOLDOUT descriptive only"},
+ "tests": {
+  "H1": {"arm": "2W E ∧ ACC2", "measure": "M", "side": 1},
+  "H2": {"arm": "2W E ∧ ACC2", "measure": "PC_H2", "side": 1},
+  "H3": {"arm": "2W RUN ∧ ¬FLIP", "measure": "M", "side": -1},
+  "k": 3, "alpha": 0.016667
+ },
+ "first_test": "per hypothesis, MINE only: STOP if side × mean (its measure) < +0.19 — final for that hypothesis (numbers still reported)",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = not STOP AND pooled MINE+VERIFY side × mean >= +0.19 AND stationary block bound (mean block 20 d, 5000 draws) beyond 0 at alpha AND VERIFY side × mean > 0 AND >= 200 days AND >= 100 tickers; WEAK = not STOP AND side × mean >= +0.095 AND day-cluster bound beyond 0; else NULL. Eras reported, never required.",
+ "action": "nothing changes in the app or the Brain; a SUPPORTED H1+H2 would only justify a forward seal and a display chip, asked of the user",
+ "seed": 20261124
+}
