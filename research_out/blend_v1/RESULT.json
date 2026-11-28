@@ -1,0 +1,269 @@
+{
+ "name": "BLEND_V1",
+ "seal": "cfc556d56590878e",
+ "run": "2026-11-28T23:51:45",
+ "SYS": {
+  "B70": {
+   "MINE": {
+    "paths": 50,
+    "corr_med": 0.619,
+    "SAT_sharpe_med": 0.233,
+    "sharpe_med": 0.239,
+    "SPY_sharpe": 0.224,
+    "sharpe_better_n": 33,
+    "maxdd_med": -49.78,
+    "spy_volmatched_maxdd_med": -51.39,
+    "d_dd_vs_volmatched_med": 1.56,
+    "SPY_maxdd": -56.47,
+    "cagr_med": 2.76,
+    "SPY_cagr": 2.53,
+    "k_med": 0.88
+   },
+   "VERIFY": {
+    "paths": 50,
+    "corr_med": 0.577,
+    "SAT_sharpe_med": 0.682,
+    "sharpe_med": 0.902,
+    "SPY_sharpe": 0.878,
+    "sharpe_better_n": 34,
+    "maxdd_med": -29.99,
+    "spy_volmatched_maxdd_med": -31.68,
+    "d_dd_vs_volmatched_med": 1.83,
+    "SPY_maxdd": -34.1,
+    "cagr_med": 13.41,
+    "SPY_cagr": 14.01,
+    "k_med": 0.919
+   },
+   "HOLDOUT": {
+    "paths": 50,
+    "corr_med": 0.609,
+    "SAT_sharpe_med": 0.136,
+    "sharpe_med": 0.516,
+    "SPY_sharpe": 0.618,
+    "sharpe_better_n": 6,
+    "maxdd_med": -21.3,
+    "spy_volmatched_maxdd_med": -21.47,
+    "d_dd_vs_volmatched_med": 0.4,
+    "SPY_maxdd": -22.75,
+    "cagr_med": 7.35,
+    "SPY_cagr": 9.77,
+    "k_med": 0.931
+   }
+  },
+  "B50": {
+   "MINE": {
+    "paths": 50,
+    "corr_med": 0.619,
+    "SAT_sharpe_med": 0.233,
+    "sharpe_med": 0.244,
+    "SPY_sharpe": 0.224,
+    "sharpe_better_n": 32,
+    "maxdd_med": -45.46,
+    "spy_volmatched_maxdd_med": -49.48,
+    "d_dd_vs_volmatched_med": 4.08,
+    "SPY_maxdd": -56.47,
+    "cagr_med": 2.8,
+    "SPY_cagr": 2.53,
+    "k_med": 0.838
+   },
+   "VERIFY": {
+    "paths": 50,
+    "corr_med": 0.577,
+    "SAT_sharpe_med": 0.682,
+    "sharpe_med": 0.871,
+    "SPY_sharpe": 0.878,
+    "sharpe_better_n": 22,
+    "maxdd_med": -27.54,
+    "spy_volmatched_maxdd_med": -31.6,
+    "d_dd_vs_volmatched_med": 4.03,
+    "SPY_maxdd": -34.1,
+    "cagr_med": 12.89,
+    "SPY_cagr": 14.01,
+    "k_med": 0.916
+   },
+   "HOLDOUT": {
+    "paths": 50,
+    "corr_med": 0.609,
+    "SAT_sharpe_med": 0.136,
+    "sharpe_med": 0.409,
+    "SPY_sharpe": 0.618,
+    "sharpe_better_n": 5,
+    "maxdd_med": -24.11,
+    "spy_volmatched_maxdd_med": -21.64,
+    "d_dd_vs_volmatched_med": -2.01,
+    "SPY_maxdd": -22.75,
+    "cagr_med": 5.53,
+    "SPY_cagr": 9.77,
+    "k_med": 0.929
+   }
+  }
+ },
+ "BASE": {
+  "B70": {
+   "MINE": {
+    "paths": 50,
+    "corr_med": 0.868,
+    "SAT_sharpe_med": 0.099,
+    "sharpe_med": 0.187,
+    "SPY_sharpe": 0.224,
+    "sharpe_better_n": 6,
+    "maxdd_med": -59.08,
+    "spy_volmatched_maxdd_med": -56.97,
+    "d_dd_vs_volmatched_med": -1.98,
+    "SPY_maxdd": -56.47,
+    "cagr_med": 1.73,
+    "SPY_cagr": 2.53,
+    "k_med": 1.012
+   },
+   "VERIFY": {
+    "paths": 50,
+    "corr_med": 0.806,
+    "SAT_sharpe_med": 0.235,
+    "sharpe_med": 0.694,
+    "SPY_sharpe": 0.878,
+    "sharpe_better_n": 0,
+    "maxdd_med": -37.31,
+    "spy_volmatched_maxdd_med": -34.43,
+    "d_dd_vs_volmatched_med": -2.79,
+    "SPY_maxdd": -34.1,
+    "cagr_med": 10.7,
+    "SPY_cagr": 14.01,
+    "k_med": 1.011
+   },
+   "HOLDOUT": {
+    "paths": 50,
+    "corr_med": 0.725,
+    "SAT_sharpe_med": 0.295,
+    "sharpe_med": 0.557,
+    "SPY_sharpe": 0.618,
+    "sharpe_better_n": 12,
+    "maxdd_med": -24.15,
+    "spy_volmatched_maxdd_med": -22.74,
+    "d_dd_vs_volmatched_med": -0.31,
+    "SPY_maxdd": -22.75,
+    "cagr_med": 8.48,
+    "SPY_cagr": 9.77,
+    "k_med": 0.988
+   }
+  },
+  "B50": {
+   "MINE": {
+    "paths": 50,
+    "corr_med": 0.868,
+    "SAT_sharpe_med": 0.099,
+    "sharpe_med": 0.161,
+    "SPY_sharpe": 0.224,
+    "sharpe_better_n": 5,
+    "maxdd_med": -61.31,
+    "spy_volmatched_maxdd_med": -57.93,
+    "d_dd_vs_volmatched_med": -3.08,
+    "SPY_maxdd": -56.47,
+    "cagr_med": 1.09,
+    "SPY_cagr": 2.53,
+    "k_med": 1.036
+   },
+   "VERIFY": {
+    "paths": 50,
+    "corr_med": 0.806,
+    "SAT_sharpe_med": 0.235,
+    "sharpe_med": 0.558,
+    "SPY_sharpe": 0.878,
+    "sharpe_better_n": 0,
+    "maxdd_med": -39.49,
+    "spy_volmatched_maxdd_med": -35.43,
+    "d_dd_vs_volmatched_med": -3.99,
+    "SPY_maxdd": -34.1,
+    "cagr_med": 8.46,
+    "SPY_cagr": 14.01,
+    "k_med": 1.045
+   },
+   "HOLDOUT": {
+    "paths": 50,
+    "corr_med": 0.725,
+    "SAT_sharpe_med": 0.295,
+    "sharpe_med": 0.486,
+    "SPY_sharpe": 0.618,
+    "sharpe_better_n": 10,
+    "maxdd_med": -24.91,
+    "spy_volmatched_maxdd_med": -23.5,
+    "d_dd_vs_volmatched_med": -0.9,
+    "SPY_maxdd": -22.75,
+    "cagr_med": 7.34,
+    "SPY_cagr": 9.77,
+    "k_med": 1.012
+   }
+  }
+ },
+ "PLACEBO": {
+  "B70": {
+   "MINE": {
+    "paths": 50,
+    "corr_med": 0.628,
+    "SAT_sharpe_med": 0.111,
+    "sharpe_med": 0.213,
+    "SPY_sharpe": 0.236,
+    "sharpe_better_n": 15,
+    "maxdd_med": -52.86,
+    "spy_volmatched_maxdd_med": -51.3,
+    "d_dd_vs_volmatched_med": -1.63,
+    "SPY_maxdd": -56.47,
+    "cagr_med": 2.25,
+    "SPY_cagr": 2.79,
+    "k_med": 0.878
+   },
+   "VERIFY": {
+    "paths": 50,
+    "corr_med": 0.618,
+    "SAT_sharpe_med": 0.406,
+    "sharpe_med": 0.798,
+    "SPY_sharpe": 0.878,
+    "sharpe_better_n": 6,
+    "maxdd_med": -29.74,
+    "spy_volmatched_maxdd_med": -31.93,
+    "d_dd_vs_volmatched_med": 2.18,
+    "SPY_maxdd": -34.1,
+    "cagr_med": 11.74,
+    "SPY_cagr": 14.01,
+    "k_med": 0.927
+   },
+   "HOLDOUT": null
+  },
+  "B50": {
+   "MINE": {
+    "paths": 50,
+    "corr_med": 0.628,
+    "SAT_sharpe_med": 0.111,
+    "sharpe_med": 0.189,
+    "SPY_sharpe": 0.236,
+    "sharpe_better_n": 12,
+    "maxdd_med": -50.69,
+    "spy_volmatched_maxdd_med": -49.24,
+    "d_dd_vs_volmatched_med": -1.59,
+    "SPY_maxdd": -56.47,
+    "cagr_med": 1.79,
+    "SPY_cagr": 2.79,
+    "k_med": 0.832
+   },
+   "VERIFY": {
+    "paths": 50,
+    "corr_med": 0.618,
+    "SAT_sharpe_med": 0.406,
+    "sharpe_med": 0.7,
+    "SPY_sharpe": 0.878,
+    "sharpe_better_n": 1,
+    "maxdd_med": -28.37,
+    "spy_volmatched_maxdd_med": -31.73,
+    "d_dd_vs_volmatched_med": 3.39,
+    "SPY_maxdd": -34.1,
+    "cagr_med": 10.14,
+    "SPY_cagr": 14.01,
+    "k_med": 0.921
+   },
+   "HOLDOUT": null
+  }
+ },
+ "verdict": {
+  "H1": "NULL",
+  "H2": "NULL"
+ }
+}
