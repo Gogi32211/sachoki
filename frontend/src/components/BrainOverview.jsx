@@ -182,6 +182,27 @@ function ShadowCard({ s, onOpenChart }) {
         <span>never filled: <b className="text-slate-200">{s.expired}</b></span>
         <span>fill rate: passed {s.fill_rate?.passed ?? '—'}% · vetoed {s.fill_rate?.vetoed ?? '—'}%</span>
       </div>
+      {/* 🪓 right-edge censoring (2026-11-29, user ✅): until the 60-bar time stop has run, only −15 % stops can close, so the
+          closed table below is a stop-out sample. by_class_mtm = every FILLED trade (closed at its result, open marked to the last close). */}
+      {s.by_class_mtm && (
+        <table className="w-full text-[11px] mt-2">
+          <thead><tr className="text-slate-500">
+            <th className="text-left font-normal" title="closed trades at their result + open trades marked to the last close">all filled trades (open marked)</th><th className="text-right font-normal">n</th>
+            <th className="text-right font-normal">days</th><th className="text-right font-normal" title="mean of each fire day's mean return">day mean</th>
+            <th className="text-right font-normal">median</th><th className="text-right font-normal">win</th>
+            <th className="text-right font-normal" title="day mean net of SPY over each trade's own days">vs SPY</th>
+          </tr></thead>
+          <tbody>
+            <Agg label="✅ passed the gates" a={s.by_class_mtm.passed} />
+            <Agg label="⛔ vetoed by a gate (control)" a={s.by_class_mtm.vetoed} />
+          </tbody>
+        </table>
+      )}
+      {s.censoring?.closed_stopouts_pct != null && (
+        <div className="text-[10px] text-amber-300/80 mt-1">
+          დახურულებიდან {s.censoring.closed_stopouts_pct}% არის −15 % stop — 60 ბარამდე მხოლოდ stop-ებს შეუძლიათ დახურვა, ამიტომ ქვედა ცხრილი ჯერ შედეგს არ აჩვენებს; წაიკითხეთ ზედა (ღიაც შედის).
+        </div>
+      )}
       <table className="w-full text-[11px] mt-2">
         <thead><tr className="text-slate-500">
           <th className="text-left font-normal">closed trades</th><th className="text-right font-normal">n</th>
