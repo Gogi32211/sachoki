@@ -53,3 +53,8 @@ Liquid-500 2004-21 M20 (day-mean) · median · top-10 tickers out · years:
 Reading: 1W ≈ 0. 2W inside tight accumulation is the best cell of today (+0.8, not concentration-driven), but it is one of ~64 cells,
 ACC2 was chosen post-hoc and 2022-26 is flat → a candidate for an untouched-universe / forward check, not a finding.
 Side: an upper-wick run that does NOT flip leans negative on both TFs (−0.34 / −0.42).
+
+## WICKFLIP_1M_DESC — same definitions on 1M (wickflip_1m.py), 2026-11-28
+Liquid-500 2004-21: E −0.17 (day-mean −0.96, 8/17) ; ∧ ACC −0.24 ; ∧ ACC2 −0.39 (A2 −0.94) ; FLIP without RUN −0.23 (5/18).
+AMD 2026 does not fire on 1M: Mar up 54 % / dn 17 % (U), Apr up 0 % / dn 5 % (the 1W flip is a tiny lower wick inside the April bar).
+Reading: the pattern does not carry to 1M; 2W ∧ ACC2 stays the only positive cell.
