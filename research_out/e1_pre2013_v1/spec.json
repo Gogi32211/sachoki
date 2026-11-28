@@ -1,0 +1,27 @@
+{
+ "name": "E1_PRE2013_V1",
+ "sealed": "2026-11-29",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-28: '1 da 2 ertad' → new-information inventory (insiders / SI / options / 13D / NT / anomalies all NULL; E1 the only survivor) → 5-line plan (H1 E1 vs market, H2 E1 vs same-size shock without a report; MINE 2004-08 / VERIFY 2009-12) → 'ki, daluqe'",
+ "question": "Out of sample, 2004-2012 (years EARN_E123_V1 never measured): does buying the next open after an earnings reaction of >= 2.95 ATR over SPY (E1) beat the same-day market over the Book exit, and beat a same-size shock without a report?",
+ "honesty": [
+  "E1 was found and SUPPORTED on 2013-23 (EARN_E123_V1, SPEC d4bbd04, result e31f599: A2 +1.46, 11/11 years; E1s contrast +2.12 WEAK; HOLDOUT 2024-26 +0.41). Its AR cut 2.9523 was frozen on 2013-18 event variables and is used unchanged.",
+  "Per-event E1 outcomes on 2004-12 have never been computed. SYSTEM_V1 (seal a938dd9abd9b565d) ran an E1-only ACCOUNT arm on 2004-12 (median Sharpe 0.21 vs random-candidate placebo 0.11): an account-level view of the same years is therefore seen.",
+  "Earnings events 2004-12 come from the same earn_timing.parquet (SEC 8-K, timing class HIGH, 2004: 4,900 … 2012: 6,559 rows)."
+ ],
+ "data": {
+  "frame": "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026.parquet via Book2(first 2004-01-02, last 2013-06-28, hist=F26) — the EARN_E123_V1 frame and Book exit (entry open R+1 + 15 bp, 15 % stop, trail clip(12 × ATR%, 15, 60) %, 60 bars)",
+  "events": "research_out/earn_stage0_v1/data/earn_timing.parquet, timing_class HIGH, R = reaction_session, mapped by (ticker as of the event, R) to frame (sym, d); one event per frame row; bk.ok; finite AR",
+  "AR": "(close_R / close_{R−1} − 1 − SPY same-day return) / ATR%_{R−1}; SPY from earn_e123_v1/data/spy_1d.parquet",
+  "shock": "E1s control exactly as EARN_E123_V1: non-earnings bars with AR >= the cut, >= 20 series sessions from every anchor of any earnings event of that series, between two events <= 120 days apart",
+  "repo_head_at_seal": "4e873069"
+ },
+ "measure": {"M": "Book2 R2 (Book exit return, %) minus the same-day mean R2 of all eligible bars (market-excess, decides)", "descriptive": "A2 (date × price band × ATR-quintile cell), raw mean / median / % up, price bands, top-20 tickers removed, AMC vs BMO, yearly"},
+ "windows": {"MINE": ["2004-01-02", "2008-12-31"], "VERIFY": ["2009-01-02", "2012-12-31"], "purge": "Book2.in_window: event date >= lo and the 60-bar horizon ends <= hi"},
+ "tests": {"H1": {"arm": "E1", "measure": "mean M", "side": 1}, "H2": {"arm": "E1 minus shock", "measure": "mean M(E1) − mean M(shock)", "side": 1}, "k": 2, "alpha": 0.025},
+ "first_test": "per hypothesis, MINE only: STOP if its measure < +0.19 (final for that hypothesis; numbers still reported)",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = not STOP AND pooled MINE+VERIFY measure >= +0.19 AND stationary block bound (mean block 20 d, 5000 draws) > 0 at alpha AND VERIFY measure > 0 AND >= 200 event days AND >= 100 tickers (H2: per arm); WEAK = not STOP AND measure >= +0.095 AND day-cluster bound > 0; else NULL",
+ "action": "nothing changes; SUPPORTED makes E1 the one replicated information edge (input to the SYSTEM line); NULL means E1 is a 2013+ phenomenon",
+ "seed": 20261124
+}
