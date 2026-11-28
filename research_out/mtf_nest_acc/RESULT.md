@@ -1,0 +1,21 @@
+# MTF_NEST_ACC_DESC — 1W/2W Z→T turn × 1D accumulation, liquid-500 2004-26 (descriptive, not sealed), 2026-11-28
+
+build_codes.py: app engine on 1W / 2W for 4540 chains ever in the liquid-500 (AMD parity vs build_amd 100 %).
+ACC1D (fixed first, the Coil-Floor base) = 25-bar range ≤ 35 % and ≥ 2 Z-absorption days at the floor → covers 77 % of rows.
+ACC2 (post-hoc, tighter) = range ≤ 20 % and ≥ 3 → still 57 %. E0 = 1W Z→T ; E1 = E0 and the 2W bar ending that day is T.
+
+2004-21, M20 / day-mean / Book60 A2 / BIG(+40 % in 63 d) / years +:
+| arm | n | M20 | day-mean [95 %] | A2 | BIG | yrs |
+|---|---|---|---|---|---|---|
+| all weeks | 459k | 0.00 | 0.00 | +0.18 | 4.7 % | 9/18 |
+| ACC (any week) | 360k | +0.07 | 0.00 | +0.09 | 2.5 % | 12/18 |
+| E1 1W Z→T ∧ 2W T | 31k | +0.12 | −0.23 [−0.56, +0.11] | +0.29 | 5.1 % | 11/18 |
+| E1 ∧ ACC | 25k | +0.16 | +0.06 [−0.17, +0.36] | +0.07 | 2.6 % | 12/18 |
+| E1 ∧ ¬ACC | 6.4k | −0.04 | −0.78 [−1.43, −0.13] | +1.13 | 15.1 % | 8/18 |
+| E0 ∧ ACC2 | 71k | +0.17 | +0.11 [−0.08, +0.28] | +0.06 | 1.3 % | 15/18 |
+| ACC2 ∧ ¬E0 | 200k | +0.10 | −0.04 | +0.10 | 1.3 % | 11/18 |
+| E1 ∧ ACC2 | 19k | +0.18 | +0.11 [−0.19, +0.41] | −0.02 | 1.3 % | 14/18 |
+2022-26: every ACC arm negative (E1∧ACC −0.04, E1∧ACC2 −0.20, 2/5 yrs).
+Reading: the accumulation filter removes the volatile cases. Those are the worst by day-mean (−0.78) but also hold the big moves
+(BIG 15 % vs 2.6 %) and the best ATR-matched Book60 (+1.13). With accumulation the turn adds ≈ +0.1 over accumulation alone,
+below the +0.19 bar, CI spans 0, and it is gone in 2022-26. No edge; the filter trades big moves for calm.
