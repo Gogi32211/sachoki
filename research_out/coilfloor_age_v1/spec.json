@@ -1,0 +1,50 @@
+{
+ "name": "COILFLOOR_AGE_V1",
+ "sealed": "2026-11-28",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-28: AMD March zone → T9 / 3-bar / Z-absorption→T family descriptive nulls → 'ki, gavagrdzelot Coil-Floor zonebit' → COILFLOOR_WHY_DESC (liquid-500) → 5-line plan (H1 young zone, H2 SPY>EMA200, H3 RS held >60 d; k=3; untouched universe) → 'ki, daluqe'",
+ "question": "Inside 🧊Coil-Floor fires on stocks never used in today's descriptive runs (outside that day's liquid-500 and outside today's S&P 500), does a young zone (10-59 days in range) beat an old zone (>= 60 days) on the same day; do fires in an SPY up-regime beat fires in a down-regime vs the market; and does RS held > 60 days beat RS below on the same day — over 20 days?",
+ "honesty": [
+  "All three splits were read on the liquid-500 2004-26 in COILFLOOR_WHY_DESC (research_out/coilfloor_why, commit 1c780667) among ~30 descriptive cells: zone age 10-29 d M20 +0.78 / +2.91 / +0.58 and 30-59 d +0.97 / +0.91 / +1.21 vs >= 60 d +0.07 / +0.12 / −0.07 (2004-12 / 2013-21 / 2022-26); SPY > EMA200 +0.27 / +0.40 / +0.10 vs below −0.09 / −0.48 / −0.26; RS-vs-SPY held > 60 d +0.31 / +0.80 / +0.62 vs below +0.04 / −0.18 / −0.40.",
+  "Coil-Floor as a whole was measured on all tickers 2004-21 in the 20-year retest (research_out/edge_hist_v1: +0.56, 122k fires); none of these three splits was measured outside the liquid-500.",
+  "Rows of the test universe were never measured today: liquid-500 rows are excluded by day, every symbol on today's S&P 500 list is excluded on every day.",
+  "RS here is close / SPY vs its EMA200 (a proxy); the Coil-Floor fire itself already requires the sector RS intact (edge_replay E_coilfloor)."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2003-06-02..2026-10-28 (bars_hist_2026_stitched.parquet); entry next open",
+  "fires": "🧊Coil-Floor: research_out/edge_hist_v1/fires.parquet setup '🧊Coil-Floor' (hist series ids, d <= 2021-09-30, 133,419 rows, 0 duplicate (ticker,d)) joined by Book21.rows_of('series'); data/brain_edge_fires.parquet codes containing '🧊CF' (raw symbols, d >= 2021-10-01, 0 duplicates) joined by rows_of('sym')",
+  "spy": "SPY close from the hist DB (<= 2021-12-31) and the app DB (>= 2022-01-01); read-only",
+  "sp500_today": "app DB distinct ticker where universe = 'sp500' and date >= 2026-11-01",
+  "repo_head_at_seal": "1c780667"
+ },
+ "definitions": {
+  "range25": "prior-25-bar (t−25..t−1) high max / low min − 1, per chain",
+  "zone_age": "consecutive bars up to t−1 with range25 <= 0.35",
+  "YOUNG": "zone_age in 10..59", "OLD": "zone_age >= 60",
+  "UP": "SPY close > SPY EMA200 (span 200) on day t", "DOWN": "SPY close <= SPY EMA200",
+  "rs_age": "consecutive bars up to t with close/SPY > its EMA200 (span 200, min 150 bars), per chain",
+  "RS_HELD": "rs_age > 60", "RS_BELOW": "rs_age == 0"
+ },
+ "universe": "TEST = Book21.ok rows NOT in that day's liquid-500 (top 500 by close × avg_vol_20d among Book21.ok) and whose symbol is NOT on today's S&P 500 list, with a finite h20; CF = Coil-Floor fire rows inside TEST",
+ "measure": {
+  "h20_raw": "close[t+20] / open[t+1] − 1 in %, inside the stitched series",
+  "M": "h20_raw minus the same-day mean h20_raw of TEST rows (all, the arm excluded)",
+  "PC_H1": "h20_raw of a CF ∧ YOUNG fire minus the same-day mean h20_raw of CF ∧ OLD fires (days without an OLD fire drop out; coverage reported)",
+  "DIFF_H2": "mean M of CF ∧ UP fires minus mean M of CF ∧ DOWN fires in the window; bound by a stationary block bootstrap over calendar days (mean block 20 d, 5000 draws) resampling both groups together",
+  "PC_H3": "h20_raw of a CF ∧ RS_HELD fire minus the same-day mean h20_raw of CF ∧ RS_BELOW fires",
+  "descriptive": "M of each arm vs the market, raw mean / median / % up, A2, price bands, top-20 tickers removed, eras, HOLDOUT 2022-26, zone-age buckets <10 / 10-29 / 30-59 / >=60"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"],
+             "purge": "Book21.in_window (60-bar horizon inside the window); HOLDOUT descriptive only"},
+ "tests": {
+  "H1": {"arm": "CF ∧ YOUNG", "measure": "PC_H1", "side": 1},
+  "H2": {"arm": "CF ∧ UP vs CF ∧ DOWN", "measure": "DIFF_H2", "side": 1},
+  "H3": {"arm": "CF ∧ RS_HELD", "measure": "PC_H3", "side": 1},
+  "k": 3, "alpha": 0.016667
+ },
+ "first_test": "per hypothesis, MINE only: STOP if side × mean (its measure) < +0.19 — final for that hypothesis (numbers still reported)",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = not STOP AND pooled MINE+VERIFY side × mean >= +0.19 AND block bound (mean block 20 d, 5000 draws) beyond 0 at alpha AND VERIFY side × mean > 0 AND >= 200 days AND >= 100 tickers (H2: per group); WEAK = not STOP AND side × mean >= +0.095 AND day-cluster bound beyond 0 (H2: block bound at 0.05); else NULL. Eras reported, never required.",
+ "action": "nothing changes in the app or the Brain; a SUPPORTED result would justify asking the user about a Coil-Floor display label / forward seal",
+ "seed": 20261124
+}
