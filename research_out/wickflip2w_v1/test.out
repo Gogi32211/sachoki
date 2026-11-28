@@ -1,0 +1,14 @@
+[   46s] TEST rows 10537822 tickers 12021 | SP symbols 591
+[   53s] hist Z matched 1.0
+[   57s] prod Z matched 0.9623
+[   79s] ACC2 share of TEST 0.45
+[   88s] 2W bars 3465726 E 15936 RUN∧¬FLIP 237369
+[   88s] AMD 2W E dates (last 5) ['2019-08-30']
+[   96s] H1 MINE 0.892 VERIFY 0.216 pooled 0.518 bb -0.018 → WEAK (eras: 2004-07)
+[   96s] H2 MINE 0.588 VERIFY -0.043 pooled 0.238 bb -0.282 → NULL
+[   97s] H3 MINE -0.22 VERIFY -0.568 pooled -0.394 bb 0.009 → WEAK
+[  111s] 1W E∧ACC2 {'MINE': (1399, -0.02, -0.204), 'VERIFY': (1822, 0.246, 0.246), 'HOLDOUT': (744, 0.415, 0.225)}
+[  111s] 1M E∧ACC2 {'MINE': (298, -0.459, -0.584), 'VERIFY': (400, -0.292, -0.405), 'HOLDOUT': (103, 1.03, 0.041)}
+[  111s] 2W E∧ACC (loose) {'MINE': (1078, 0.546, 0.241), 'VERIFY': (1274, 0.339, 0.389), 'HOLDOUT': (490, 0.29, -0.482)}
+[  111s] 2W E (no ACC) {'MINE': (1451, 0.15, -0.187), 'VERIFY': (1732, -0.282, -0.161), 'HOLDOUT': (955, -0.23, -0.575)}
+[  111s] end
