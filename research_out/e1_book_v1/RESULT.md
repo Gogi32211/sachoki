@@ -47,3 +47,35 @@ Per-year table: why_2022.csv. Per-period means:
 - **The account lost to SPY because the average stock lost.** A random-candidate book with the same exits made −1.4 %/yr while SPY made +9.9 %. In 2023-24 SPY returned +24 % / +23 % while the average Book-exit trade made +0.8 % (the mega-cap index era). A stock-picking book of small names cannot keep up when the index is carried by its largest members.
 - **Warning: the tail is getting thinner.** The per-event median M fell to −3.5 (2022), −4.5 (2025) and −7.9 (2026 YTD), against about −1 earlier. The mean is held up by fewer and larger winners, so the edge is more fragile.
 - **Caveat on EW:** the equal-weight column in why_2022.csv is a daily-rebalanced mean over the lake universe. It is upward-biased (rebalancing / bounce; the 2022+ lake universe is the prod list), so it is not used for the conclusion.
+
+## ⚠️ Erratum (2026-11-29, after the run): benchmark and prior art
+
+### What was wrong
+
+1. **SPY was price-only (no dividends).** E1_ACCOUNT_V1 (2026-10-30, seal 7e33e82) used SPY total return. Recomputed with SPY total return (Massive dividends, research_out/e1_account_v1/data/spy_div.parquet):
+
+   | window | SPY Sharpe, price → total return | SPY CAGR, price → total return |
+   |---|---|---|
+   | MINE | 0.235 → 0.327 | 2.8 → 4.8 % |
+   | VERIFY | 0.893 → 1.012 | 14.3 → 16.5 % |
+
+2. **Against SPY total return the rule fails:**
+
+   | arm | MINE paths with Sharpe > SPY TR | VERIFY paths with Sharpe > SPY TR | CAGR vs SPY TR |
+   |---|---|---|---|
+   | E1_OVERLAY | 0/50 | 0/50 | below SPY TR in MINE; 17.3 vs 16.5 in VERIFY |
+   | E1_SLEEVE | 47/50 (via the 2008 drawdown) | 0/50 | below SPY TR in both windows |
+
+   **Corrected verdict: H1 NULL, H2 NULL.** The E1 book does not beat SPY once dividends are counted.
+   - Caveat: the E1 positions' own dividends are also missing; they are small for these names but non-zero.
+   - The overlay's SPY sleeve also lacks dividends (~15 % of capital).
+3. **The honesty block omitted E1_ACCOUNT_V1**, which had already found E1 accounts failing against SPY total return on 2013-26:
+   - hedged trade −0.70;
+   - K = 10 account 10.3 % vs SPY 14.8 %;
+   - every-E1 sleeve 8.7 %, DD −53 %.
+
+### Consequences
+
+- **What stands:** the E1 book ≫ random and report-less candidates.
+- **What does not:** the claim that it beats SPY.
+- **Forward read:** E1_BOOK_FWD (sealed on SPY price) must also be read against SPY total return before any decision.
