@@ -1,0 +1,30 @@
+# E1_BOOK_V1 — 2/2 SUPPORTED by the sealed rule: H1 OVERLAY · H2 SLEEVE (with strong caveats)
+
+**Seal:** 952b0ae573c84b61
+
+**Design.** Every E1 event gets a 2.5 % position, max 40 open, Book exit. Medians over 50 paths. Each cell is Sharpe (paths with Sharpe > SPY) · CAGR · maxDD.
+
+| arm (open positions) | MINE 2004-12 | VERIFY 2013-21 | HOLDOUT 2022-26 |
+|---|---|---|---|
+| **E1_OVERLAY** (34) | **0.271** (49/50) · 3.6 % · −56 % | **0.957** (50/50) · 17.3 % · −38 % | 0.159 (0/50) · 1.2 % · −30 % |
+| **E1_SLEEVE** (34) | **0.372** (50/50) · 4.7 % · −35 % | **0.957** (50/50) · 14.8 % · −27 % | 0.100 (0/50) · 0.2 % · −34 % |
+| SPY | 0.236 · 2.8 % · −56 % | 0.878 · 14.0 % · −34 % | 0.561 · 8.7 % · −25 % |
+| PLACEBO overlay / sleeve | 0.207 / 0.236 | 0.476 / 0.394 | −0.03 / −0.11 |
+| SHOCK overlay / sleeve | 0.104 / −0.082 | 0.592 / 0.342 | −0.27 / −0.54 |
+| E1_OVERLAY 1.5 % (66 max) | 0.299 (50/50) | 0.856 (10/50) | 0.149 |
+| E1_OVERLAY 5 % (20 max) | 0.216 (16/50) | 0.861 (20/50) | 0.209 |
+
+## What is real
+
+- The E1 account is far above the random-candidate placebo and the report-less shocks in every window. The information content of earnings is real, and buying many small E1 positions converts the right tail into account returns.
+
+## Caveats
+
+- **2022-26 fails badly** (0/50 paths, Sharpe 0.16 vs SPY 0.56, CAGR 1.2 vs 8.7). E1 per event had already compressed to +0.41 in 2024-26. The edge may be decaying.
+- **The out-of-sample window (MINE) margin is small for OVERLAY** (0.27 vs 0.24). SLEEVE's MINE advantage is mostly a smaller 2008 drawdown (−20 % vs −38 %).
+- **VERIFY 2013-21 is E1's discovery period**, so it is in-sample for the events.
+- **The size is a peak, not a plateau.** 1.5 % fails VERIFY (10/50) and 5 % fails both windows (16/50, 20/50). Only the sealed 2.5 % passes.
+
+## Next step
+
+Nothing changes. The honest next step is a forward paper book; a live change would need the user's ✅.
