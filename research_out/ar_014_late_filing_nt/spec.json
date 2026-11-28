@@ -1,0 +1,46 @@
+{
+ "name": "AR_014_LATE_FILING_NT",
+ "sealed": "2026-11-28",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I027",
+ "question": "After a company files its first late-filing notice in a year (NT 10-K / NT 10-Q, Rule 12b-25), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "A firm that cannot file its periodic report on time is usually signalling accounting trouble (restatement, auditor dispute, weak controls). The notice is a terse, low-salience form; investors under-react, and holders who do not read it lose to informed sellers as the bad news (restatement, delisting notice, going-concern opinion) arrives over the following weeks. It persists because shorting troubled small caps is costly.",
+ "source": "Alford, Jones & Zmijewski (1994) JAE 'Extensions and violations of the statutory SEC Form 10-K filing requirements'; Bartov & Konchitchki (2017) Accounting Horizons 'SEC filings, regulatory deadlines, and capital market consequences'",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (forms NT 10-K, NT 10-KSB, NT 10-Q, NT 10-QSB; filingDate)",
+  "data/cik_map.parquet = research_out/delist_v1/data/ref_tickers.parquet ticker→CIK (incl. delisted, static)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Original Rule 12b-25 notices (NT 10-K/10-KSB/10-Q/10-QSB, no amendments) listed under a CIK. Qualifying = no other such notice on the CIK in the prior 365 calendar days (same-day duplicates = one event). Event d = first chain bar strictly after filingDate and ≤ filingDate + 7 days; Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M).",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_NT": {
+    "side": -1,
+    "definition": "first late-filing notice on the company in 365 d, event the first session after the filing date → veto"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "9279b23525490e1df4766e06ebd3f0d2144a3e24025371b2e8574faa395967e4",
+ "events_sha256": "654e89a125f6fffebfcb6b28840f632465f765599e919207349637768430b675",
+ "contract": "PASS 2026-11-28 22:09 causality {'cut': '2010-06-30', 'full_before_cut': 402, 'until_before_cut': 402, 'only_full': 0, 'only_until': 0}",
+ "critic": "novelty: grep 12b-25/NT 10/late filing across research_out SPEC/py = nothing; earn_stage0 uses 8-K 2.02 only; AR_013 used submissions.zip for 13D (subject side), different form and opposite side. Not a knob of AR_001-013. Pre-seal count (features only, --until 2012-12-31): 452 liquid H1 events / 208 days / 398 tickers; concentrated 2005-07 (options-backdating restatement wave) and thin 2010 (8) → year-sign test is noisy. Annual-only arm dropped (215 < 300). Entry the open after the first post-filing session skips any announcement-day move (drift only)."
+}
