@@ -53,3 +53,32 @@ User 2026-11-28, from AMD 1D 2026-03-16 / 03-31: T9 in the Feb–Mar zone starte
 | codes + L (101 sequences, n ≥ 100 in each window) | +0.15 | +1.04 | +0.24 |
 
 Picking a 3-bar sequence on one decade keeps about 10-25 % of its effect in the next. This matches the earlier closed-null record for 3-bar sequences (RARE_SEQ_V1, SEQ_DSR14).
+
+## Rare T9 sequences (descriptive, user: "small repeat counts may still be good — collect many of them")
+
+### T5·L5 → Z4·L46 → T9·L34 (AMD 2026-03-31)
+
+63 events, 61 tickers, 53 days.
+
+| window | events | mean M20 | median | win | day-mean |
+|---|---|---|---|---|---|
+| 2004-12 | 28 | −1.73 | — | 32 % | — |
+| 2013-21 | 17 | +0.68 | — | 53 % | — |
+| 2022-26 | 18 | +4.23 | −0.66 | — | +1.17 |
+| all | 63 | — | −1.03 | 41 % | −0.15 |
+
+- In 2022-26, 4 of the 18 events are on one day, 2026-03-31 (AMD +57).
+- Positive years: 7/22.
+- Removing the top-3 events gives a mean of −1.28.
+
+### Rare-sequence basket
+
+Method: take the best 20 % of rare sequences in 2004-12 and track them in later windows.
+
+| rare sequences | 2004-12 mean | 2013-21 top basket | 2013-21 bottom basket | 2013-21 all T9 | 2022-26 top / bottom |
+|---|---|---|---|---|---|
+| with L, n 20-100 (500 sequences) | +2.27 | −0.38 | −0.05 | −0.02 | +0.14 / −0.25 |
+| with L, n 10-40 | +3.12 | −0.36 | — | — | −0.49 |
+| codes only, n 20-100 (8 sequences in the top 20 %) | — | +0.27 | −0.46 | — | +0.55 / +1.04 |
+
+The basket of past winners is worse than the bottom basket in the next decade. Same answer as the sealed RARE_SEQ_V1 (0/3).
