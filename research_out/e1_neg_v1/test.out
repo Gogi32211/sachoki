@@ -1,0 +1,12 @@
+[   18s] frame rows 32689523 eligible 14114915 bad prints 1841
+[   20s] AR finite 32663387
+[   36s] mapping {"HIGH": {"events": 172870, "mapped": 172391}, "MEDIUM": {"events": 120995, "mapped": 120737}, "hist_series_equal_frame_ticker": 1.0}
+[   36s] cuts (MINE variables only) {'AR_p90_frozen': 2.9523}
+[   37s] shock candidates 44582 shocks 4019
+[   39s] E1 events (all frame dates) 9762 shocks 4019
+[   39s] E1NEG events 8938 negative shocks 3102
+[   40s] H1 MINE -0.946 VERIFY -0.251 pooled -0.484 bb -0.014 db -0.115 yrs- 14/18 → SUPPORTED
+[   45s] hist fires 4189825 mapped 1.0
+[   53s] prod fires 764200 mapped 0.976
+[   57s] H2 {'MINE': -0.063, 'VERIFY': 0.189, 'HOLDOUT': -0.406} pooled 0.108 bb 0.376 db 0.216 yrs- 8/18 n {'MINE': 27198, 'VERIFY': 57778, 'HOLDOUT': 37560} → STOP (first test)
+[   57s] end
