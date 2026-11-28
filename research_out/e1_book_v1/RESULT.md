@@ -28,3 +28,22 @@
 ## Next step
 
 Nothing changes. The honest next step is a forward paper book; a live change would need the user's ✅.
+
+## Follow-up: why 2022-26 failed (why_2022.py, descriptive)
+
+Per-year table: why_2022.csv. Per-period means:
+
+| | SPY / yr | placebo book / yr | E1 overlay book / yr | E1 book − placebo | E1 per-event M (mean) |
+|---|---|---|---|---|---|
+| 2004-12 | +4.4 | +2.2 | +4.7 | +2.5 | +0.91 |
+| 2013-21 | +15.0 | +8.0 | +18.3 | +10.3 | +1.30 |
+| 2022-26 | +9.9 | **−1.4** | +2.4 | +3.8 | +0.93 |
+
+### Read
+
+- **The E1 edge over the average stock did not vanish.**
+  - Per-event mean M is +0.93 in 2022-26, the same as 2004-12.
+  - The E1 book still beats the random book by +3.8 pp a year.
+- **The account lost to SPY because the average stock lost.** A random-candidate book with the same exits made −1.4 %/yr while SPY made +9.9 %. In 2023-24 SPY returned +24 % / +23 % while the average Book-exit trade made +0.8 % (the mega-cap index era). A stock-picking book of small names cannot keep up when the index is carried by its largest members.
+- **Warning: the tail is getting thinner.** The per-event median M fell to −3.5 (2022), −4.5 (2025) and −7.9 (2026 YTD), against about −1 earlier. The mean is held up by fewer and larger winners, so the edge is more fragile.
+- **Caveat on EW:** the equal-weight column in why_2022.csv is a daily-rebalanced mean over the lake universe. It is upward-biased (rebalancing / bounce; the 2022+ lake universe is the prod list), so it is not used for the conclusion.
