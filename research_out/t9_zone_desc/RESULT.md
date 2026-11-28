@@ -29,3 +29,27 @@ User 2026-11-28, from AMD 1D 2026-03-16 / 03-31: T9 in the Feb–Mar zone starte
 - **AMD-like combination.** n = 3599 events, 1776 days, 869 tickers. It is post-hoc: picked from one ticker's 17 bars. It is not significant and turns negative in 2022-26. Removing the top-10 tickers leaves +0.04.
 - **T9 ∧ BUY🟢.** The raw −1.08 almost vanishes when ATR-matched (A2 +0.10). BUY🟢 fires on high-volatility oversold names whose cell lags anyway. This is not a T9-specific veto. The BUY🟢 lag in 2004-21 is a separate observation; it was positive in 2022-26.
 - **Price bands.** T9 is positive only below $21 (+0.6, the same as the base). It is ≤ 0 at $21-89 and at ≥ $89.
+
+## T9_SEQ3_DESC — 3-bar X → Z → T9 sequences from AMD (descriptive)
+
+**Scope.** 127,975 L500 T9 events that have two bars before them. They form 162 code sequences, or 2,500 sequences when the L code is included.
+
+**Base.** All T9: −0.28 (2004-12) / −0.02 (2013-21) / +0.03 (2022-26).
+
+**AMD's sequences flip sign between windows.**
+
+| AMD date | sequence | 2004-12 | 2013-21 | 2022-26 | positive years | note |
+|---|---|---|---|---|---|---|
+| 03-16 | Z2G·L46 → Z2·L5 → T9·L34 | +0.54 | −0.29 | +0.99 | 10/18 | |
+| 03-31 | T5·L5 → Z4·L46 → T9·L34 | — | — | — | — | only 63 cases in 20 years |
+| 03-31 | T5 → Z4 → T9 (codes only) | −0.50 | −0.46 | +1.02 | — | |
+| 08-31 | Z3·L46 → Z2G·L5 → T9·L12 | −0.73 | +0.09 | +7.22 | — | n = 35 in 2022-26 |
+
+**Persistence from 2004-12 to 2013-21.**
+
+| sequences compared | Spearman ρ | top-20 % in 2004-12 | same sequences in 2013-21 |
+|---|---|---|---|
+| codes only (65 sequences, n ≥ 200 in each window) | +0.13 | +0.65 | +0.07 |
+| codes + L (101 sequences, n ≥ 100 in each window) | +0.15 | +1.04 | +0.24 |
+
+Picking a 3-bar sequence on one decade keeps about 10-25 % of its effect in the next. This matches the earlier closed-null record for 3-bar sequences (RARE_SEQ_V1, SEQ_DSR14).
