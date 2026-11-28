@@ -1,0 +1,35 @@
+{
+ "name": "VOLTGT_SPY_V1",
+ "sealed": "2026-11-29",
+ "protocol": "account-level baseline study; decisions on paired daily returns",
+ "user_decision": "user 2026-11-29: after SYSTEM / BLEND / E1 accounts failed vs SPY total return → direction 1 'SPY + vol management as the baseline' → 5-line plan (H1 Sharpe, H2 drawdown vs constant exposure; k=2) → 'ki, daluqe'",
+ "question": "Does SPY held at a daily weight of min(1, 16 % / trailing 20-day realised vol) — the rest in cash at 0 % — have a higher Sharpe than SPY total return, and a smaller max drawdown than SPY held at the same AVERAGE constant weight, in 2004-12 and 2013-21?",
+ "honesty": [
+  "Never tested on SPY alone. Seen nearby: REGIME_EXPO_V1 (seal 5f23e076021c7a71) — the same 16 % vol-target rule on the Edge ACCOUNT's slot count was BETTER on 2004-21 (2008 −51 → −23 %); VOLTGT_FWD_V1 forward-tests that account rule; SPY15_FWD_V1 / CORE_SATELLITE_HIST_V1 / BLEND_V1 blend SPY with the Edge or SYSTEM book.",
+  "The SPY path (2008, 2020, 2022) is seen in many studies. Volatility management is a published effect (Moreira-Muir 2017) with contested out-of-sample strength (e.g. Cederburg et al. 2020). This is a baseline study, not a new-edge claim.",
+  "Cash earns 0 % (T-bills earned ~0-5 %), which biases CAGR against the managed series; Sharpe uses rf = 0 for both."
+ ],
+ "data": {
+  "spy": "SPY closes from /Volumes/QUANT_RESEARCH/source_data/massive/grouped_daily_1d (as REGIME_EXPO_V1)",
+  "dividends": "research_out/e1_account_v1/data/spy_div.parquet (Massive, ex-dates 2003-03-21 … 2026-09-18), added on the ex-date: r_tr = (close_t + div_t) / close_{t−1} − 1",
+  "repo_head_at_seal": "41940f7a"
+ },
+ "rule": {
+  "vol": "sigma_{t−1} = std(r_tr over the 20 sessions t−20..t−1) × sqrt(252)",
+  "weight": "w_t = min(1, 0.16 / sigma_{t−1}) applied to day t's r_tr (decided on the close of t−1)",
+  "cost": "0.0002 × |w_t − w_{t−1}| subtracted on day t",
+  "managed": "R_VT,t = w_t × r_tr,t − cost_t",
+  "constant_control": "R_C,t = wbar × r_tr,t, wbar = mean(w_t) over the window (same average exposure, no timing)"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-27"]},
+ "tests": {
+  "H1": "Sharpe(VT) − Sharpe(SPY TR) >= +0.05 in MINE and in VERIFY AND the stationary block bootstrap (paired daily returns, mean block 20, 5000 draws, seed 20261124) 2.5 % lower bound of the 2004-21 difference > 0",
+  "H2": "maxDD(VT) − maxDD(constant control) >= +10 pp (VT's drawdown at least 10 pp smaller) in MINE and in VERIFY",
+  "k": 2, "alpha": 0.025
+ },
+ "first_test": "MINE: Sharpe difference < +0.05 → STOP (final for both; numbers still reported)",
+ "bar": "per hypothesis SUPPORTED / NULL as defined; HOLDOUT and variants descriptive",
+ "descriptive": ["target 12 % / 20 %", "60-day vol", "monthly rebalance (weight set on the last session of the month)", "SPY < EMA200 → 50 %", "2008, 2020, 2022 returns", "average weight, turnover"],
+ "action": "nothing changes in the Brain; SUPPORTED makes the managed SPY the benchmark every future account must beat",
+ "seed": 20261124
+}
