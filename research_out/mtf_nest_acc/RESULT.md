@@ -27,3 +27,11 @@ mirror 1W ↓↑▼ −0.03 ; 1W T ∧ 2W T without W2 −0.04.
 BOTH 1W and 2W ↑↓▲ the same day (the AMD 04-02 case): n 202 / 117 days, +0.75 (+0.59 [−1.06, +2.70]), A2 +0.20, 11/18;
 median +0.42, top-10 tickers removed −0.56 → tail of a few names. 2022-26: n 73 on 29 days, mean +2.99 but day-mean −2.20.
 Reading: W2 on 1W / 2W ≈ 0 like on 1D; the double pattern is too rare and tail-driven to read.
+
+## MTF_W2_ACC_DESC — W2 on 1W / 2W only inside 1D accumulation (w2_acc.py, descriptive, 2026-11-28)
+Liquid-500 2004-21 M20 (day-mean) · A2 · BIG · years:
+- BOTH 1W+2W ↑↓▲ (AMD type): all +0.75 · A2 +0.20 ; ∧ ACC +0.22 (+0.60) · A2 −0.80 · 3.1 % · 10/18 ; ∧ ACC2 −0.31 · A2 −1.11 · 0 % ;
+  ∧ ¬ACC (n 41) +2.84 · A2 +4.14 · 14.6 %. Inside ACC: median +0.29, top-10 tickers removed −1.26.
+- 1W ↑↓▲ ∧ ACC +0.09, strict ∧ ACC +0.32 (day-mean −0.03), 2W ↑↓▲ ∧ ACC −0.01.
+- Side note (one of ~40 cells, ACC2 post-hoc): mirror 1W ↓↑▼ ∧ ACC2 +0.27, day-mean +0.42 [+0.03, +0.82], 13/18; 2022-26 −0.36.
+Reading: accumulation makes the W2 pattern worse, not better — the few big winners were the volatile, non-accumulation cases.
