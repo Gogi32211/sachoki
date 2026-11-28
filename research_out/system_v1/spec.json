@@ -1,0 +1,62 @@
+{
+ "name": "SYSTEM_V1",
+ "sealed": "2026-11-28",
+ "protocol": "account-level (REGIME_EXPO_V1 engine), 50 paired runs; Protocol v3 spirit — the account, not the signal, decides",
+ "user_decision": "user 2026-11-28: 'mokled axali analitikuri sistema gvchirdeba. ver artmev tavs signalebis ubralod tavmoyras' → three-layer system proposed → 'ki, 1 — sruli sistema, moamzade gegma' → 5-line plan (H1 vs current Edge account, H2 vs SPY, k=2) → 'ki, daluqe'",
+ "question": "Does a three-layer account — exposure set by SPY volatility (vol-target slots), buys only on information events (E1 earnings reaction) and on 🧊Coil-Floor in an SPY up-regime, Book exit, 10 slots — beat (H1) the current Edge account and (H2) SPY buy-and-hold on Sharpe and drawdown, 2004-21?",
+ "honesty": [
+  "Layer 1 (R2 vol-target) was SUPPORTED at account level on 2004-21 (REGIME_EXPO_V1, seal 5f23e076021c7a71): its numbers are seen.",
+  "Layer 3a Coil-Floor regime split was seen on 2004-26 (COILFLOOR_WHY_DESC liquid-500; COILFLOOR_AGE_V1 H2 SUPPORTED on the untouched universe, seal 4b0075c8913c749b).",
+  "Layer 3b E1 was measured on 2013-26 only (EARN_E123_V1, seal at SPEC d4bbd04: +1.46 pp, 11/11 years). Its AR cut 2.9523 was frozen on 2013-18 event variables. E1 on 2004-12 has never been measured by anyone: MINE is the only window where the event layer is out of sample.",
+  "The combination (these candidates, this priority, this exposure) has never been run. Candidate counts per year were printed by features.py before sealing (no outcome): E1 171-821 / year, CF_UP 52-6233 / year (2008: 52).",
+  "BASE is exactly REGIME_EXPO_V1's BASE (30 historical Edge setups, 10 slots, random daily order, Book exit)."
+ ],
+ "data": {
+  "frame": "Analytics lake bars_1d.parquet (/Volumes/QUANT_RESEARCH/source_data/analytics_lake) via Book21(hist=paths.BARS), lake rows = Store rows",
+  "candidates": "data/cands.parquet from features.py (commit with this spec): kind E1 / CF_UP / CF_DOWN, lake row, date",
+  "spy": "SPY closes from massive grouped_daily_1d (as REGIME_EXPO_V1) for exposure and the buy-and-hold control",
+  "repo_head_at_seal": "7b8c46bd"
+ },
+ "account": {
+  "engine": "REGIME_EXPO_V1 run.py sim() (Book exit: entry open t+1 + 15 bp, 15 % hard stop, trail clip(12 × ATR%, 15, 60) %, 60 bars, −15 bp at exit) and account() (book_equal: slot = 10 % of booked equity, one position per ticker, sector <= 40 %, excess positions sold at the open in random order), unchanged except the same-day order key",
+  "order": "SYS arms: E1 candidates enter before CF candidates on the same entry day; random order within a kind (seeded). BASE and placebo: random order as REGIME_EXPO_V1",
+  "exposure": "R2_VOLTARGET: slots = round(10 × clip(0.16 / SPY 20-day realised vol, 0.3, 1)), decided on the close of t−1; NOVT arms: always 10",
+  "runs": "10 seeds (20261124 + k) × 5 start offsets (0, 5, 10, 15, 20 sessions) = 50 paired runs per arm"
+ },
+ "arms": {
+  "SYS": "E1 ∪ CF_UP, R2 vol-target, E1 first",
+  "BASE": "30 historical Edge setups (analytics.n44_why.default_signals), always 10 slots",
+  "SYS_NOVT": "E1 ∪ CF_UP, always 10 slots (descriptive)",
+  "SYS_NOE1": "CF_UP only, R2 (descriptive)",
+  "SYS_NOCF": "E1 only, R2 (descriptive)",
+  "SYS_CFALL": "E1 ∪ CF_UP ∪ CF_DOWN, R2, E1 first (descriptive)",
+  "PLACEBO": "5 draws: on each entry day the same number of candidates as SYS, drawn at random from Book21.ok lake rows with finite ATR; R2; random order; seeds × offset 0 (descriptive)",
+  "SPY": "SPY buy-and-hold close-to-close curve (one path)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "lake end"
+  ],
+  "candidates_hist": "fire date 2004-01-02 .. 2021-09-30 with the 60-bar horizon ending <= 2021-12-31 (as REGIME_EXPO_V1); HOLDOUT uses fires >= 2022-01-03 (EDGEP / prod E1 / prod CF), descriptive"
+ },
+ "tests": {
+  "H1": "SYS vs BASE: Sharpe better in >= 40/50 paired runs AND median maxDD better (less negative) by >= 5 pp, in MINE and in VERIFY",
+  "H2": "SYS vs SPY: median SYS Sharpe >= SPY Sharpe in MINE and in VERIFY",
+  "k": 2
+ },
+ "first_test": "MINE: SYS Sharpe better than BASE in < 25/50 paired runs → STOP (final for both hypotheses; numbers still reported)",
+ "verdicts": "H1 BETTER / WORSE (<= 10/50 in both windows) / NO_CLEAR_DIFFERENCE; H2 PASS / FAIL. SYSTEM_V1 SUPPORTED = H1 BETTER AND H2 PASS; PARTIAL = exactly one",
+ "report": "Sharpe, CAGR, maxDD, slots used, yearly median returns, crises (GFC, 2008, 2009, COVID, 2020, 2022), every arm vs SYS, placebo distribution",
+ "action": "nothing changes in the Brain or the app; SUPPORTED → a forward paper book of SYSTEM_V1 from 2026-12 (user ✅)",
+ "seed": 20261124,
+ "bar": "SYS vs BASE: Sharpe better in >= 40/50 paired runs AND median maxDD better (less negative) by >= 5 pp, in MINE and in VERIFY ; SYS vs SPY: median SYS Sharpe >= SPY Sharpe in MINE and in VERIFY ; H1 BETTER / WORSE (<= 10/50 in both windows) / NO_CLEAR_DIFFERENCE; H2 PASS / FAIL. SYSTEM_V1 SUPPORTED = H1 BETTER AND H2 PASS; PARTIAL = exactly one"
+}
