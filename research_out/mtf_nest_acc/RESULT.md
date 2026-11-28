@@ -19,3 +19,11 @@ ACC2 (post-hoc, tighter) = range ≤ 20 % and ≥ 3 → still 57 %. E0 = 1W Z→
 Reading: the accumulation filter removes the volatile cases. Those are the worst by day-mean (−0.78) but also hold the big moves
 (BIG 15 % vs 2.6 %) and the best ATR-matched Book60 (+1.13). With accumulation the turn adds ≈ +0.1 over accumulation alone,
 below the +0.19 bar, CI spans 0, and it is gone in 2022-26. No edge; the filter trades big moves for calm.
+
+## MTF_W2_DESC — 🕯 W2 ↑↓▲ on 1W / 2W (w2_desc.py, descriptive, 2026-11-28)
+App wick2.compute on 1W / 2W bars of the same 4540 chains. Liquid-500 2004-21 M20 (day-mean [95 %]) · A2 · years:
+1W ↑↓▲ −0.01 (−0.31) · +0.23 · 7/18 ; strict +0.22 (−0.09) · +0.46 · 12/18 ; 2W ↑↓▲ −0.05 (−0.06) · +0.33 · 10/18 ;
+mirror 1W ↓↑▼ −0.03 ; 1W T ∧ 2W T without W2 −0.04.
+BOTH 1W and 2W ↑↓▲ the same day (the AMD 04-02 case): n 202 / 117 days, +0.75 (+0.59 [−1.06, +2.70]), A2 +0.20, 11/18;
+median +0.42, top-10 tickers removed −0.56 → tail of a few names. 2022-26: n 73 on 29 days, mean +2.99 but day-mean −2.20.
+Reading: W2 on 1W / 2W ≈ 0 like on 1D; the double pattern is too rare and tail-driven to read.
