@@ -51,12 +51,10 @@ v50p = G(vol).transform(lambda s: s.shift(10).rolling(50, min_periods=40).mean()
 VDRY = v10 / v50p
 cfp = G(CF.astype(float)).transform(lambda s: s.shift(1).rolling(25, min_periods=1).sum()).to_numpy()
 con = duckdb.connect()
-spy = pd.concat([con.execute("select cast(date as varchar) d, close from '/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb'.bars where ticker='SPY' and date<='2021-12-31'").fetchdf()
-                 if False else pd.DataFrame()])
 import studio.paths as P
 con.execute("ATTACH '/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb' AS hh (READ_ONLY)"); con.execute(f"ATTACH '{P.ANALYTICS_DB}' AS ap (READ_ONLY)")
-S = con.execute("select cast(date as varchar) d, any_value(close) close from hh.bars where ticker='SPY' group by 1 union all select cast(date as varchar) d, any_value(close) from ap.bars where ticker='SPY' and date >= '2022-01-01' group by 1").fetchdf()
-S = S.drop_duplicates("d").sort_values("d").set_index("d").close
+S = con.execute("select cast(date as varchar) d, any_value(close) cl from hh.bars where ticker='SPY' group by 1 union all select cast(date as varchar) d, any_value(close) cl from ap.bars where ticker='SPY' and date >= '2022-01-01' group by 1").fetchdf()
+S = S.drop_duplicates("d").sort_values("d").set_index("d").cl
 log("SPY bars", len(S), S.index.min(), S.index.max())
 spyc = S.reindex(D).to_numpy(float)
 mkt_up = (S > S.ewm(span=200, adjust=False).mean()).reindex(D).to_numpy()
