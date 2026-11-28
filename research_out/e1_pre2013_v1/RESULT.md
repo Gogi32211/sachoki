@@ -21,3 +21,11 @@
 - **The earnings-specific contrast (H2) does not replicate.** In 2009-12 a same-size shock without a report did as well (+0.95), during the post-2009 rebound.
 - **Price band:** $8-21 +1.81, $21-89 +0.57, ≥ $89 +0.26.
 - **Report timing:** AMC +1.59, BMO +3.19, no cue +0.74.
+
+## ⚠️ Erratum (2026-11-29, after the run)
+
+The spec's honesty line "per-event E1 outcomes on 2004-12 have never been computed" is **wrong**.
+
+- **What already existed.** EARN_E1_DEEP_V1 (2026-11-23, seal d531f1719fb627d3, result a8d5c933) had already read E1 on 2004-12: M +0.875, block bound +0.17, 8/9 years.
+- **Why it was missed.** The note was in memory, but its MEMORY.md index line was cut off because the index exceeded its size limit (fixed today).
+- **Consequence.** This study is a re-run of the same years with the same definition (+0.93, consistent), not new out-of-sample evidence. The 2004-12 replication of E1 stands on EARN_E1_DEEP_V1.
