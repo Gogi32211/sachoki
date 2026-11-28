@@ -1,0 +1,32 @@
+{
+ "name": "E1_COND_V1",
+ "sealed": "2026-11-29",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-29: next step 2 'E1-is gadzliereba, moamzade gegma' → 5-line plan (H1 prior 60-day return <= 0, H2 reaction volume >= 3×, H3 SPY > EMA200; k=3; BMO/AMC and price band descriptive only) → 'ki, daluqe'",
+ "question": "Within E1 events (earnings reaction >= 2.95 ATR over SPY, buy the next open, Book exit), do (H1) events after a flat/negative 60-day pre-report return, (H2) events with reaction-day volume >= 3× the prior 20-day average, (H3) events in an SPY up-regime beat the remaining E1 events?",
+ "honesty": [
+  "E1 overall is seen on 2004-26 (EARN_E123_V1 2013-26, E1_PRE2013_V1 2004-12 M +0.93, median −1.1; E1_BOOK_V1 account). None of the three splits H1-H3 has been computed for E1 by anyone.",
+  "Seen splits, reported descriptively only, never judged: report timing (E1_PRE2013_V1 AMC +1.59, BMO +3.19; EARN_E123_V1 AMC +1.78, BMO +0.49) and price band ($8-21 strongest in both).",
+  "H3 is motivated by COILFLOOR_AGE_V1 H2 (Coil-Floor in SPY up-regime), seen for Coil-Floor only."
+ ],
+ "data": {
+  "frame": "bars_hist_2026.parquet via Book2(first 2004-01-02, last 2026-10-28, hist=F26) — the EARN_E123_V1 / E1_PRE2013_V1 frame and Book exit",
+  "events": "earn_timing.parquet timing_class HIGH, R = reaction_session, mapped by (ticker as of the event, R) to (sym, d); AR >= 2.9523; bk.ok; finite AR; one per row (code copied from E1_PRE2013_V1)",
+  "features": "ret60_pre = close[R−1] / close[R−61] − 1 inside the series (NaN if shorter); volx = volume[R] / avg_vol_20d[R−1]; spy_up = backend/spy_regime.py flag on R (SPY close > EMA200 span 200)",
+  "repo_head_at_seal": "41176a4e"
+ },
+ "measure": {"M": "Book2 R2 minus the same-day mean R2 of all eligible bars (market-excess)", "contrast": "mean M(arm) − mean M(rest of E1 in the same window); bound = stationary block bootstrap over the union calendar of event days, resampling both groups together (mean block 20 d, 5000 draws)"},
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "Book2.in_window (60-bar horizon inside the window); HOLDOUT descriptive"},
+ "tests": {
+  "H1": {"arm": "E1 ∧ ret60_pre <= 0", "rest": "E1 ∧ ret60_pre > 0", "side": 1},
+  "H2": {"arm": "E1 ∧ volx >= 3", "rest": "E1 ∧ volx < 3", "side": 1},
+  "H3": {"arm": "E1 ∧ spy_up", "rest": "E1 ∧ ¬spy_up", "side": 1},
+  "k": 3, "alpha": 0.016667
+ },
+ "first_test": "per hypothesis, MINE only: STOP if the contrast < +0.19 (final for that hypothesis; numbers still reported)",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = not STOP AND pooled MINE+VERIFY contrast >= +0.19 AND block bound > 0 at alpha AND VERIFY contrast > 0 AND each group >= 200 event days and >= 100 tickers; WEAK = not STOP AND contrast >= +0.095 AND day-cluster bound > 0; else NULL",
+ "descriptive": ["each group vs market (M, median, top-20 removed)", "report timing AMC / BMO / none (seen)", "price band (seen)", "HOLDOUT 2022-26", "yearly contrast"],
+ "action": "nothing changes; a SUPPORTED condition becomes a candidate filter for the E1 book, forward-tested before any use",
+ "seed": 20261124
+}
