@@ -34,8 +34,10 @@ lsg = np.where(lsg == "", "–", lsg)
 
 yr = D.astype("U4").astype(int)
 ok2 = (i_ >= 2); ok2[2:] &= (tk[2:] == tk[:-2]) & (tk[2:] == tk[1:-1])
-c2, c1, c0 = np.r_[["", ""], code[:-2]], np.r_["", code[:-1]], code
-l2, l1, l0 = np.r_[["", ""], lsg[:-2]], np.r_["", lsg[:-1]], lsg
+def sh(a, k):
+    out = np.full(len(a), "", dtype=object); out[k:] = a[:-k]; return out
+c2, c1, c0 = sh(code, 2), sh(code, 1), code
+l2, l1, l0 = sh(lsg, 2), sh(lsg, 1), lsg
 base = ok2 & L500 & np.isfinite(M20)
 arms = {"exact T9·L34→Z5·L12→T4·L34": base & (c2 == "T9") & (l2 == "L34") & (c1 == "Z5") & (l1 == "L12") & (c0 == "T4") & (l0 == "L34"),
         "codes T9→Z5→T4": base & (c2 == "T9") & (c1 == "Z5") & (c0 == "T4"),
