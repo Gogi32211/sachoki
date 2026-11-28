@@ -35,3 +35,9 @@ Liquid-500 2004-21 M20 (day-mean) · A2 · BIG · years:
 - 1W ↑↓▲ ∧ ACC +0.09, strict ∧ ACC +0.32 (day-mean −0.03), 2W ↑↓▲ ∧ ACC −0.01.
 - Side note (one of ~40 cells, ACC2 post-hoc): mirror 1W ↓↑▼ ∧ ACC2 +0.27, day-mean +0.42 [+0.03, +0.82], 13/18; 2022-26 −0.36.
 Reading: accumulation makes the W2 pattern worse, not better — the few big winners were the volatile, non-accumulation cases.
+
+## MTF_W2_ACC_SP_DESC — same, today's S&P 500 list (w2_acc_sp.py, SURVIVOR-BIASED), 2026-11-28
+All S&P weeks 2004-21 +0.54 (day-mean +0.52, 17/18) = the survivor premium; read every arm against it.
+1W ↑↓▲ +0.50 · strict +0.69 · 2W ↑↓▲ +0.61 · BOTH +1.43 (day-mean +1.00 [−0.11, +2.18], 16/18) · BOTH ∧ ACC +1.11 (vs ACC base
++0.51; median +0.39, top-10 tickers removed −0.06) · BOTH ∧ ¬ACC (n 31) +3.11 · 1W T ∧ 2W T without W2 +0.43.
+Reading: over the survivor base the double W2 is +0.5..+0.9, tail-driven (top-10 removed falls below the base); ACC lowers it again.
