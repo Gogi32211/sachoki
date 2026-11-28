@@ -1,0 +1,54 @@
+{
+ "name": "V4_HIST20_V1",
+ "sealed": "2026-11-28",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-28: 'ki, moamzade gegma V4 sealed testistvis' → 5-line plan (H1 V4>=60, H2 V4>=90, H3 V4<0 veto; h20; liquid-500; MINE 2004-12 / VERIFY 2013-21; 2022-26 descriptive) → 'ki, daluqe'",
+ "question": "On 2004-2021 — years never used to build or weight the V4 score — does a high V4 beat the same-day market (and a negative V4 lag it)?",
+ "honesty": [
+  "V4 weights = frontend/src/lib/v4Weights.js (2026-10-07 dedup map, +5 bullish / −5 bearish / 0, one key +2; 666 keys). Set on 2021-26 data; 2004-21 was never used for any V4 weight or threshold. The 2004-21 V4 history (data/hist/v4_signals_hist.parquet, v4_history_build.py --hist, 18.07 M rows) was built 2026-11-27 for this purpose; parity vs prod on 2021-09..12: score corr 0.955, key recall 96.6 % / precision 94.7 %. Parity of v4_score_build with the weight map on 100k sampled hist rows: 100 % equal.",
+  "Known outcomes before this seal: V4_BOOK_WEIGHTS_V1 (2026-09-24, OLD 09-24 map, S&P 2021-26, in-sample) band staircase 40-60 +0.61 / 60-90 +1.22 / 90+ +2.11 pp fwd20 over base; V4_REWEIGHT_V1 MINE 2021-23 rank IC +0.0007; V4U_V1 V4 IC 0.001 (2021-23) / 0.044 (2024-26). No 2004-21 V4 outcome has been computed by anyone.",
+  "Correction after plan approval, before sealing (no outcome seen): the plan called V4>=60 'the green zone'; the app's green is V4 > 45 (SuperchartPanel chipCls, ScannerDataGrid). H1-H3 stay exactly as approved; '>45 app green' is added as a descriptive arm. Under the current map V4>=60 covers 38 % of prod bars / 49 % of hist bars, V4>=90 18 % / 25 %, V4<0 16 % / 9 % (the hist score distribution sits ~+10 higher; reported, not adjusted).",
+  "Hist V4 lacks mtf_score_conf (None), PT5/PT9 STRONG (False), 📶 options keys and the ve_*/uf_* weight-0 helpers are present but carry 0. A live V4 therefore runs slightly higher than the same setup in 2004-21."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame 2004-01-02..2026-10-28 (bars_hist_2026_stitched.parquet)",
+  "v4_hist": "data/hist/v4_signals_hist.parquet (ticker = series id; joined by Book21.rows_of('series'), sample join 100 %), used for d <= 2021-12-31",
+  "v4_prod": "data/v4_signals.parquet (ticker = raw symbol; joined by rows_of('sym'), sample join 96.8 %), used for d >= 2022-01-01 (HOLDOUT, descriptive)",
+  "weights": "frontend/src/lib/v4Weights.js parsed 'key: w,' lines (placebo / leave-out only; the score itself is v4_score_build)",
+  "contract": "both V4 files: 0 duplicate (ticker,date); v4_keys stamped on bar t from data through the close of t (Superchart no-hindsight rule); entry next open (Book21)",
+  "repo_head_at_seal": "b5758e00"
+ },
+ "universe": {
+  "primary": "liquid-500: Book21.ok rows ranked per day by close × avg_vol_20d, top 500 (point-in-time); row must have a V4 score and a finite h20",
+  "robustness": "all Book21.ok rows with a V4 score (descriptive)"
+ },
+ "measure": {
+  "h20_raw": "close[t+20] / open[t+1] − 1, in %, inside the same stitched series (NaN if the series ends first)",
+  "M": "h20_raw minus the same-day mean h20_raw of the BASE = universe rows NOT in the arm (per arm)",
+  "descriptive": "A2_h20 = h20_raw − same-day × price band × ATR-quintile cell mean of base rows; Book60 R2 market-excess (Book21.market_excess); h5 / h10 raw"
+ },
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window: event date >= lo and its 60-bar horizon ends <= hi (conservative for h20); HOLDOUT descriptive only (V4 weights were set on 2021-26)"
+ },
+ "tests": {
+  "H1": {"arm": "V4 >= 60", "side": 1},
+  "H2": {"arm": "V4 >= 90", "side": 1},
+  "H3": {"arm": "V4 < 0", "side": -1},
+  "k": 3, "alpha": 0.016667
+ },
+ "first_test": "per hypothesis, MINE only: STOP if side × mean M (h20) < +0.19 — final for that hypothesis (numbers still reported); if all three STOP, VERIFY is still computed descriptively but no verdict can pass",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = not STOP AND pooled MINE+VERIFY side × mean M >= +0.19 AND stationary block bound (mean block 20 d, 5000 draws) beyond 0 at alpha AND VERIFY side × mean M > 0 AND >= 200 days AND >= 100 tickers; WEAK = not STOP AND side × mean M >= +0.095 AND day-cluster bound beyond 0; else NULL. Eras 2004-07 / 08-12 / 13-17 / 18-21 reported, never required.",
+ "controls": {
+  "edge": "uf_edge_any key (≥1 Edge chip on the bar): arm ∧ edge, arm ∧ ¬edge, ¬arm ∧ edge — does V4 add beyond the Edge setups it contains",
+  "placebo": "20 seeded permutations of the weight multiset over the 666 keys; placebo score on the primary universe 2004-21; placebo arm = the same share of rows as the real arm (top share for H1/H2, bottom share for H3); report real M vs the placebo distribution (share of placebos >= real)",
+  "atr": "A2_h20 (matched date × band × ATR quintile) beside M",
+  "leave_out": "score minus the ▽△ anatomy keys (x_anat_*) and the turn-echo keys (x_turn_echo_*), arms re-cut at the same thresholds"
+ },
+ "descriptive": ["band table <0 / 0-10 / 10-25 / 25-45 / 45-60 / 60-90 / 90-120 / >=120 and '>45 app green'", "daily rank IC (Spearman V4 vs h20) mean / ICIR per window", "eras", "price bands <21 / 21-89 / >=89", "mean / median / % up", "top-20 tickers removed", "all-liquid universe", "Book60 M", "h5 / h10", "HOLDOUT 2022-26"],
+ "action": "nothing changes in V4 / Brain / chart; the result is reported to the user, who decides any relabelling",
+ "seed": 20261124
+}
