@@ -501,6 +501,13 @@ def main() -> None:
         _lc()
     except Exception as e:
         print(f"loopclose failed: {e}"[:200])
+    # 📈 E1 paper book + the latest E1 events list (2026-11-29, user ✅) — reports/brain_daily/e1book.json, read by the routine
+    try:
+        from brain.e1book import overview as _e1ov
+        with open(os.path.join(OUT, "e1book.json"), "w") as f:
+            json.dump(_e1ov(), f, ensure_ascii=False, default=str)
+    except Exception as e:
+        print(f"e1book report failed: {e}"[:200])
     print(json.dumps({"status": status, "equity": equity, "health": health, "decisions": len(dec), "notes": len(notes)}, ensure_ascii=False))
 
 

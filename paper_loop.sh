@@ -50,4 +50,7 @@ echo "[$(ts)] auto-take:" >> "$LOG"
 # --max-time 260 curl gave up and the log held an empty response while the backend finished the run on its own.
 curl -s --max-time 2400 "$BASE/auto-take?apply=true" >> "$LOG" 2>&1; rc=$?; echo "" >> "$LOG"
 [ $rc -ne 0 ] && echo "[$(ts)] auto-take curl exit $rc (28 = timeout; the backend may still finish — see reports/brain_daily/runs.jsonl)" >> "$LOG"
+# 📈 E1 paper book (2026-11-29, user ✅): books every complete session after the last one (idempotent, read-only DB, own file)
+echo "[$(ts)] e1book:" >> "$LOG"
+curl -s --max-time 300 "$BASE/e1book?update=true" | head -c 2000 >> "$LOG" 2>&1; echo "" >> "$LOG"
 echo "[$(ts)] paper_loop done" >> "$LOG"

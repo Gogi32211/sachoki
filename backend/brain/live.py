@@ -128,6 +128,13 @@ def _bar_states(tickers: list[str]) -> dict:
             st["month"] = int(str(g["date"].iloc[-1])[5:7])
         except Exception:
             pass
+        try:                                                 # 🧊 gate_cf_regime (report-only, 2026-11-29): SPY > EMA200 on the bar's date
+            from spy_regime import spy_up_flags
+            _su = spy_up_flags().get(str(g["date"].iloc[-1])[:10])
+            if _su is not None:
+                st["spy_up"] = bool(_su)
+        except Exception:
+            pass
         for span, key in ((9, "e9"), (20, "e20"), (50, "e50"), (200, "e200")):
             if len(g) >= span:
                 st[key] = float(c.ewm(span=span, adjust=False).mean().iloc[-1])

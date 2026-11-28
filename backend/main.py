@@ -4469,6 +4469,19 @@ def api_brain_auto_take(apply: bool = False, max_age: int = 1):
         return {"error": str(e)}
 
 
+@app.get("/api/brain/e1book")
+def api_brain_e1book(update: bool = False):
+    """📈 E1 paper book (2026-11-29, user "ki, A da B orive gaakete"): every E1 earnings-reaction event as a 2.5 % paper position
+    (max 40, Book exit), OVERLAY (idle → SPY) and SLEEVE (idle → cash) vs SPY. update=true books every complete session not yet
+    booked (idempotent; paper_loop.sh calls it after auto-take). Writes ONLY brain/book_e1.json. No broker, no real money."""
+    try:
+        from brain import e1book
+        res = e1book.update(apply=True) if update else None
+        return {"update": res, **e1book.overview()} if update else e1book.overview()
+    except Exception as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/brain/auto-close")
 def api_brain_auto_close(apply: bool = False):
     """🧠 Paper auto-EXIT: close open paper positions that hit the validated exit rule (structural
@@ -4630,6 +4643,11 @@ def api_brain_overview():
                  ("positions", []), ("positions_full", []), ("history", []), ("drift", []), ("shadow", {}), ("closed", [])):
         out[k], out[k + "_at"] = rd(k, d)
     out["routine_notes_at"] = rd("notes_today", [])[1]
+    try:                                                     # 📈 E1 paper book (E1_BOOK_V1 → forward E1_BOOK_FWD; user ✅ 2026-11-29)
+        from brain.e1book import overview as _e1ov
+        out["e1book"] = _e1ov()
+    except Exception as e:
+        out["e1book"] = {"error": str(e)[:200]}
     try:                                                     # 🌡 vol-target slots — shadow, report-only (REGIME_EXPO_V1)
         from brain.policy import vol_target_shadow as _vt
         out["vol_target"] = _vt()

@@ -126,6 +126,41 @@ function ShadowList({ s, onOpenChart }) {
   )
 }
 
+// 📈 E1 paper book (2026-11-29, user ✅ "A da B orive gaakete"): every E1 earnings-reaction event as a 2.5 % paper position,
+// max 40, Book exit; OVERLAY = idle capital in SPY, SLEEVE = idle in cash. backend/brain/e1book.py · forward E1_BOOK_FWD.
+function E1Card({ e, onOpenChart }) {
+  if (!e || e.error) return e?.error ? <div className="text-[11px] text-slate-500">📈 E1: {e.error}</div> : null
+  const q = e.equity
+  const tone = v => (v == null ? 'text-slate-300' : v >= 0 ? 'text-emerald-300' : 'text-red-300')
+  const ev = e.latest_events || {}
+  return (
+    <div className="rounded border border-sky-900/60 bg-slate-900/50 px-3 py-2">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-sm font-semibold text-slate-100">📈 E1 ანგარიში <span className="text-[11px] font-normal text-slate-400">paper · {e.rules}</span></span>
+        <span className="text-[11px] text-slate-400">{e.last_day ? `ბოლო დღე ${e.last_day}` : `იწყება ${e.start}`}</span>
+      </div>
+      {q ? (
+        <div className="text-[12px] text-slate-300 mt-1 flex flex-wrap gap-x-5 gap-y-0.5">
+          <span>{e.start}-დან: SPY-ში მომლოდინე <b className={tone(q.OVERLAY)}>{sgn(q.OVERLAY)}%</b></span>
+          <span>ნაღდში მომლოდინე <b className={tone(q.SLEEVE)}>{sgn(q.SLEEVE)}%</b></span>
+          <span>SPY <b className="text-slate-200">{sgn(q.SPY)}%</b></span>
+          <span>ღია <b className="text-slate-200">{e.open?.length ?? 0}</b>/40</span>
+          {e.closed_stats && <span>დახურული {e.closed_stats.n} · win {e.closed_stats.win_pct}% · საშ. {sgn(e.closed_stats.mean_ret)}% · მედ. {sgn(e.closed_stats.median_ret)}%</span>}
+        </div>
+      ) : <div className="text-[12px] text-slate-400 mt-1">ჯერ ჩანაწერი არ არის — პირველი შესვლა {e.start}-ის გახსნაზე.</div>}
+      {ev.session && (
+        <div className="text-[12px] text-slate-300 mt-1.5">
+          <span className="text-slate-400">ბოლო E1 მოვლენები ({ev.session}, {ev.n}):</span>{' '}
+          {(ev.tickers || []).slice(0, 30).map((x, i) => (
+            <span key={x.ticker} className="mr-2"><Tick t={x.ticker} onOpenChart={onOpenChart} cls="text-[12px]" /><span className="text-slate-500 text-[11px]"> {x.ar}</span></span>
+          ))}
+        </div>
+      )}
+      <div className="text-[10px] text-slate-500 mt-1">{e.seal} · E1 = მოგების ანგარიშზე რეაქცია ≥ 2.95 ATR SPY-ზე მეტი · მარჯვენა კუდის ზღვარი (მედიანა უარყოფითი)</div>
+    </div>
+  )
+}
+
 function ShadowCard({ s, onOpenChart }) {
   if (!s || !s.start) return (
     <div className="rounded border border-amber-800 bg-slate-900/50 px-3 py-2 text-[11px] text-slate-400">
@@ -883,6 +918,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
         <BookCard b={dv.full} accent="border-emerald-800" />
       </div>
       <BooksChart history={ov.history} />
+      <E1Card e={ov.e1book} onOpenChart={onOpenChart} />
       <ShadowCard s={ov.shadow} onOpenChart={onOpenChart} />
     </div>
   )

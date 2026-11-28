@@ -345,6 +345,15 @@ def _pinned(st):
     return False, 1.0, "not pinned"
 
 
+def _cf_regime(st):
+    # 🧊 Coil-Floor × SPY regime (2026-11-29, user "ki, A da B orive gaakete"): COILFLOOR_AGE_V1 H2 SUPPORTED — on an untouched
+    # universe Coil-Floor beat the market only with SPY > EMA200 (+0.75 / +0.76 vs +0.01 / −0.09, 2004-12 / 2013-21; diff +0.78,
+    # block bound +0.026 = thin, few bear episodes). REPORT ONLY until the forward read CF_REGIME_FWD_V1 (2029-01-02).
+    if st["spy_up"] is False:
+        return False, 1.0, ("⚠ SPY ≤ EMA200: Coil-Floor ≈ market in this regime (COILFLOOR_AGE_V1 H2) — REPORTED ONLY, no resize")
+    return False, 1.0, "SPY > EMA200: Coil-Floor's paying regime"
+
+
 def _split_seam(st):
     # 🧬 SPLIT SEAM (2026-11-18, routine backlog): the last 10 bars contain a split-sized gap (≥ 1.8×, within 4 % of 2-20:1 or
     # 1:2-1:20) — the stored bars sit on two price bases (SENEA 11-17: 179.31 → 35.57, an unadjusted 5:1 split). Levels, stops
@@ -378,6 +387,7 @@ GATES: list[Gate] = [
     Gate("gate_wk_repeat", "🗓 Already fired on last week's weekly bar", ("wk_repeat",), _wk_repeat),
     Gate("gate_pinned", "📌 Pinned-stock veto", ("pinned",), _pinned),
     Gate("gate_split_seam", "🧬 Split-seam data veto", ("split_seam",), _split_seam),
+    Gate("gate_cf_regime", "🧊 Coil-Floor × SPY regime", ("spy_up",), _cf_regime),
 ]
 
 # What each gate actually DOES today and on what evidence (Brain Map audit 2026-11-01 — the map reads this, never prose).
@@ -406,6 +416,7 @@ GATE_MODE = {
     "gate_macro_vix":         ("report", "does not move Sharpe (DSR lift 0/7)"),
     "gate_adx_trend":         ("report", "≈ 0 within setup on 2004-21"),
     "gate_evidence":          ("report", "ev ≤ 1 veto withdrawn 2026-10-26: +1.6 on 2004-21 (GATES_HIST_V1b)"),
+    "gate_cf_regime":         ("report", "Coil-Floor only: SPY ≤ EMA200 ≈ market (COILFLOOR_AGE_V1 H2 +0.78, bound +0.026); user ✅ 2026-11-29 report-only; forward CF_REGIME_FWD_V1 2029-01-02"),
 }
 
 
@@ -424,6 +435,7 @@ _CONSO_EXEMPT = {"engulfabs", "engulf_absorb_rev", "l43triple", "g3abs"}
 # Wyckoff Spring is the one documented setup that prefers a SMOOTH path (+0.11→+1.58 with
 # H>0.55) and is HURT by roughness (−0.57): a shakeout inside a controlled range.
 _HURST_EXEMPT = {"spring", "wyckoff_spring"}
+_CF_IDS = {"coil_floor"}
 # 🥇 the leader-in-laggard boost measured NEGATIVE on D+L1 (3/5 years, worst −3.88)
 # and the 🌡️ VIX-up context measured negative on L43 (worst +2.27 → −5.71).
 _LEAD_EXEMPT = {"dl1", "d_l1_reversal"}
@@ -453,6 +465,10 @@ def evaluate(state: dict, edge_id: str = "") -> dict:
         if g.fid == "gate_rs_dr_default" and edge_id not in _RSDR_FAMILY:
             checks.append({"id": g.fid, "title": g.title, "applicable": False, "veto": False,
                            "mult": 1.0, "note": "not one of the RS/DR-default setups"})
+            continue
+        if g.fid == "gate_cf_regime" and edge_id not in _CF_IDS:
+            checks.append({"id": g.fid, "title": g.title, "applicable": False, "veto": False,
+                           "mult": 1.0, "note": "Coil-Floor only"})
             continue
         if g.fid == "gate_hurst_rough" and edge_id in _HURST_EXEMPT:
             checks.append({"id": g.fid, "title": g.title, "applicable": False, "veto": False,
