@@ -1,0 +1,16 @@
+/Users/sachoki/Desktop/sachoki-desktop/research_out/voltgt_spy_v1/run.py:29: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  w = w.where(last.shift(1).fillna(True)).ffill()               # weight reset on the first session after a month end
+/Users/sachoki/Desktop/sachoki-desktop/research_out/voltgt_spy_v1/run.py:26: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  w = pd.Series(np.where((spy < ema).shift(1).fillna(False), 0.5, 1.0), index=r.index)
+SPY sessions 5841 2003-09-10 2026-11-25 | dividends 94 not on a session: 2
+MINE VT {'sharpe': 0.468, 'cagr': 5.632, 'maxdd': -36.115, 'vol': 13.745} | SPY_TR {'sharpe': 0.327, 'cagr': 4.782, 'maxdd': -55.201, 'vol': 21.117} | CONST {'sharpe': 0.327, 'cagr': 4.447, 'maxdd': -50.211, 'vol': 18.622} | avg w 0.882 | dSharpe 0.141 | DD vs const 14.1 | turnover/yr 2.32
+VERIFY VT {'sharpe': 1.159, 'cagr': 14.623, 'maxdd': -16.956, 'vol': 12.445} | SPY_TR {'sharpe': 1.012, 'cagr': 16.512, 'maxdd': -33.7, 'vol': 16.444} | CONST {'sharpe': 1.012, 'cagr': 15.497, 'maxdd': -31.852, 'vol': 15.415} | avg w 0.937 | dSharpe 0.147 | DD vs const 14.9 | turnover/yr 1.6
+HOLDOUT VT {'sharpe': 0.678, 'cagr': 9.012, 'maxdd': -19.787, 'vol': 14.21} | SPY_TR {'sharpe': 0.642, 'cagr': 10.219, 'maxdd': -24.497, 'vol': 17.557} | CONST {'sharpe': 0.642, 'cagr': 9.376, 'maxdd': -22.369, 'vol': 15.94} | avg w 0.908 | dSharpe 0.037 | DD vs const 2.58 | turnover/yr 2.44
+H1 {'d_sharpe': {'MINE': 0.141, 'VERIFY': 0.147}, 'bound_2004_21': -0.022, 'VERDICT': 'NULL'}
+H2 {'dd_vs_const_pp': {'MINE': 14.1, 'VERIFY': 14.9}, 'VERDICT': 'SUPPORTED'}
+years {'2008': {'VT': -22.1, 'SPY_TR': -36.8}, '2020': {'VT': 12.1, 'SPY_TR': 18.4}, '2022': {'VT': -16.0, 'SPY_TR': -18.2}}
+target 12 % {'MINE': (0.481, 5.03, -29.329), 'VERIFY': (1.153, 12.806, -13.517), 'HOLDOUT': (0.711, 8.203, -15.26)}
+target 20 % {'MINE': (0.464, 6.062, -40.105), 'VERIFY': (1.149, 15.602, -19.598), 'HOLDOUT': (0.669, 9.652, -21.876)}
+60-day vol {'MINE': (0.455, 5.571, -34.749), 'VERIFY': (1.067, 14.095, -22.209), 'HOLDOUT': (0.641, 8.704, -20.354)}
+monthly rebalance {'MINE': (0.51, 6.645, -35.546), 'VERIFY': (1.06, 14.358, -26.366), 'HOLDOUT': (0.681, 9.377, -20.282)}
+SPY<EMA200 → 50 % {'MINE': (0.357, 4.162, -38.085), 'VERIFY': (1.096, 14.479, -25.547), 'HOLDOUT': (0.653, 8.141, -21.322)}
