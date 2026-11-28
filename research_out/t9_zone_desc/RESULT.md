@@ -82,3 +82,14 @@ Method: take the best 20 % of rare sequences in 2004-12 and track them in later 
 | codes only, n 20-100 (8 sequences in the top 20 %) | — | +0.27 | −0.46 | — | +0.55 / +1.04 |
 
 The basket of past winners is worse than the bottom basket in the next decade. Same answer as the sealed RARE_SEQ_V1 (0/3).
+
+## T3 → Z4 → T9 (user 2026-11-29, SNDK 2026-03/04 screenshot) — lookup on t9_seq3_events.parquet, descriptive
+
+| sequence | 2004-12 | 2013-21 | 2022-26 |
+|---|---|---|---|
+| T3 → Z4 → T9 | −0.06 (n 753, median −0.46, 4/9 yrs) | −0.36 (n 684, median −0.69, 2/9) | +1.30 (n 263, CI −0.67..+3.81) |
+| T3·L12 → Z4·L46 → T9·L34 (exact screenshot) | −0.59 (n 108) | −1.07 (n 78) | +0.71 (n 35) |
+| any → Z4 → T9 | +0.31 | −0.14 | −0.12 |
+| all T9 | −0.28 | −0.02 | +0.03 |
+
+**Read.** Over 2004-21 the sequence is ≈ 0 to negative. It is positive only in 2022-26, the same recent-era pattern seen before. The SNDK rally is one case.
