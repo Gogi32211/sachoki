@@ -1,0 +1,9 @@
+[   17s] frame rows 32689523 eligible 5280846 bad prints 1841
+[   19s] AR finite 32663387
+[   36s] mapping {"HIGH": {"events": 172870, "mapped": 172391}, "MEDIUM": {"events": 120995, "mapped": 120737}, "hist_series_equal_frame_ticker": 1.0}
+[   36s] cuts (MINE variables only) {'AR_p90_frozen': 2.9523}
+[   38s] shock candidates 13380 shocks 1541
+[   39s] E1 events (all frame dates) 2572 shocks 1541
+[   39s] H1 MINE 1.339 VERIFY 0.344 pooled 0.931 bb 0.316 db 0.313 → SUPPORTED
+[   40s] H2 MINE 1.954 VERIFY -0.603 pooled 1.069 bb -0.203 → NULL
+[   40s] end
