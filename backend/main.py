@@ -4643,6 +4643,18 @@ def api_brain_overview():
                  ("positions", []), ("positions_full", []), ("history", []), ("drift", []), ("shadow", {}), ("closed", [])):
         out[k], out[k + "_at"] = rd(k, d)
     out["routine_notes_at"] = rd("notes_today", [])[1]
+    try:                                                     # 📏 managed SPY yardstick (VOLTGT_SPY_V1 H2 ✅; user ✅ 2026-11-29)
+        from brain.benchmark import managed_curve as _mc, current_weight as _cw
+        _h = out.get("history") or []
+        _anc = next((r["date"] for r in _h if r.get("equity_spy") == 10000.0), None)
+        if _anc:
+            _vt = _mc([r["date"] for r in _h], _anc)
+            for r in _h:
+                if r["date"] in _vt:
+                    r["equity_vt"] = _vt[r["date"]]
+        out["vt_weight"] = _cw()
+    except Exception as e:
+        out["vt_error"] = str(e)[:200]
     try:                                                     # 📈 E1 paper book (E1_BOOK_V1 → forward E1_BOOK_FWD; user ✅ 2026-11-29)
         from brain.e1book import overview as _e1ov
         out["e1book"] = _e1ov()
