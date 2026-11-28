@@ -479,8 +479,12 @@
   "side": "H1 −1 (first NT 10-K or NT 10-Q in 365 d, event the session after filingDate)",
   "novelty": "grep NT 10/late filing → nothing (earn_stage0 uses 8-K 2.02 only). Critic: check count of liquid (≥ $8, ≥ 3 M) events in 2004-12 ≥ 300.",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-11-27"
+  "status": "done",
+  "created": "2026-11-27",
+  "study": "ar_014_late_filing_nt",
+  "seal": "9d02236345045da5",
+  "updated": "2026-11-28 22:10",
+  "verdict": "STOP"
  },
  {
   "id": "I028",
@@ -496,5 +500,37 @@
   "priority": 3,
   "status": "queued",
   "created": "2026-11-27"
+ },
+ {
+  "id": "I029",
+  "slug": "auditor_change_8k_401",
+  "title": "8-K Item 4.01 change in certifying accountant (auditor resignation / dismissal) → post-filing under-performance (veto)",
+  "mechanism": "An auditor that resigns or is dismissed is often leaving over a disagreement, a fee/risk dispute or weak controls (opinion shopping). The 8-K is boiler-plate and low-salience; holders who do not read it lose to informed sellers as the follow-on news (late filing, restatement, qualified opinion) arrives. Persists through limited attention and costly shorting in small caps.",
+  "source": "Shu (2000) JAE 'Auditor resignations: clientele effects and legal liability'; Whisenant, Sankaraguruswamy & Raghunandan (2003) JAR; Krishnan & Krishnan (1997)",
+  "data": [
+   "submissions.zip (8-K items field contains 4.01; filingDate)",
+   "delist_v1 ref_tickers ticker→CIK"
+  ],
+  "side": "H1 −1 (first 8-K item 4.01 in 365 d, event the session after filingDate)",
+  "novelty": "grep 4.01/auditor → nothing (aabb_osc 4.01 = a number). Critic: same filing-event family as I027/I028 — accept only if I027 result does not already show the event set (overlap with NT notices); check items-field coverage pre-2010 and liquid count 2004-12 ≥ 300; Big-4 → small switches (2002-05 Andersen wave) excluded by date start 2004.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-11-28"
+ },
+ {
+  "id": "I030",
+  "slug": "issuer_tender_offer",
+  "title": "Issuer self-tender (SC TO-I, fixed-price / Dutch-auction buyback) → post-offer drift (booster)",
+  "mechanism": "A company that tenders for its own shares at a premium is buying what management believes is undervalued, with real cash at stake (a costly, credible signal). Shareholders who tender or sell after the offer lose to holders as the undervaluation corrects; the market under-reacts because offer terms look like a one-off capital event rather than information. Lakonishok-Vermaelen find abnormal returns after the offer expires.",
+  "source": "Lakonishok & Vermaelen (1990) JF 'Anomalous price behavior around repurchase tender offers'; Comment & Jarrell (1991) JF; Peyer & Vermaelen (2009) RFS 'The nature and persistence of buyback anomalies'",
+  "data": [
+   "submissions.zip (form SC TO-I, filingDate; amendments SC TO-I/A ignored)",
+   "delist_v1 ref_tickers ticker→CIK"
+  ],
+  "side": "H1 +1 (first SC TO-I in 365 d, event the session after filingDate)",
+  "novelty": "grep tender/buyback/repurchase/SC TO → nothing. Critic: SC TO-I also covers odd-lot offers, option exchanges (employee option repricing 2009!) and debt-like tenders → must exclude CIKs with exchange-offer pattern or accept dilution; liquid count 2004-12 ≥ 300 uncertain (≈ 100-200 equity self-tenders/yr).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-11-28"
  }
 ]

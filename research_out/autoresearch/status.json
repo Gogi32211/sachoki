@@ -1,48 +1,19 @@
 {
- "at": "2026-11-27 22:15",
- "studies": 13,
+ "at": "2026-11-28 22:10",
+ "studies": 14,
  "verdicts": {
   "NULL": 5,
-  "STOP": 8
+  "STOP": 9
  },
  "queue": {
-  "done": 13,
+  "done": 14,
   "rejected_by_critic": 12,
-  "queued": 3
+  "queued": 4
  },
  "alpha_wealth": 0.008157,
  "verify_tests": 5,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-23 22:11",
-   "study": "ar_010_volume_return_dynamics",
-   "name": "AR_010_VOLUME_RETURN_DYNAMICS",
-   "idea_id": "I020",
-   "question": "Among the day's liquid 5-day losers (bottom decile) traded on abnormally high volume (top tercile of 5-day / prior-60-day volume), do small-$-volume (high information asymmetry) names under-perform and large-$-volume (low asymmetry) names out-perform the rest of the eligible universe over the Book 60-bar trade, with price band and ATR-quintile matched?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_ASYM_VOL_LOSER": "STOP",
-    "H2_LIQUID_VOL_LOSER": "STOP"
-   },
-   "mine": {
-    "H1_ASYM_VOL_LOSER": {
-     "delta": -0.018,
-     "p_block": 0.46811,
-     "years_sign": "5/9",
-     "n": 93853
-    },
-    "H2_LIQUID_VOL_LOSER": {
-     "delta": 0.237,
-     "p_block": 0.11438,
-     "years_sign": "5/9",
-     "n": 77933
-    }
-   },
-   "verify": null,
-   "wealth": 0.010202,
-   "minutes": 1.7
-  },
   {
    "at": "2026-11-24 22:10",
    "study": "ar_011_volume_shock_visibility",
@@ -142,6 +113,28 @@
    },
    "wealth": 0.008157,
    "minutes": 3.8
+  },
+  {
+   "at": "2026-11-28 22:10",
+   "study": "ar_014_late_filing_nt",
+   "name": "AR_014_LATE_FILING_NT",
+   "idea_id": "I027",
+   "question": "After a company files its first late-filing notice in a year (NT 10-K / NT 10-Q, Rule 12b-25), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_NT": "STOP"
+   },
+   "mine": {
+    "H1_NT": {
+     "delta": -0.263,
+     "p_block": 0.36013,
+     "years_sign": "4/9",
+     "n": 441
+    }
+   },
+   "verify": null,
+   "wealth": 0.008157,
+   "minutes": 1.1
   }
  ]
 }

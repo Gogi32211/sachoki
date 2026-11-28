@@ -411,5 +411,27 @@
   },
   "wealth": 0.008157,
   "minutes": 3.8
+ },
+ {
+  "at": "2026-11-28 22:10",
+  "study": "ar_014_late_filing_nt",
+  "name": "AR_014_LATE_FILING_NT",
+  "idea_id": "I027",
+  "question": "After a company files its first late-filing notice in a year (NT 10-K / NT 10-Q, Rule 12b-25), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_NT": "STOP"
+  },
+  "mine": {
+   "H1_NT": {
+    "delta": -0.263,
+    "p_block": 0.36013,
+    "years_sign": "4/9",
+    "n": 441
+   }
+  },
+  "verify": null,
+  "wealth": 0.008157,
+  "minutes": 1.1
  }
 ]
