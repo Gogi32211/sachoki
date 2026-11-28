@@ -167,7 +167,7 @@ def overview() -> dict:
     """Dashboard / daily report: equity vs SPY, open positions, recent closes, the latest E1 events (today's list)."""
     st = _load(); cv = pd.DataFrame(st["curve"])
     out = {"start": st["start"], "last_day": st["last_day"], "rules": "2.5 % per E1 event · max 40 · Book exit · OVERLAY idle→SPY · SLEEVE idle→cash",
-           "seal": "E1_BOOK_V1 952b0ae573c84b61 · forward E1_BOOK_FWD 2028-03-01 / 2029-03-01", "open": [], "closed_recent": st["closed"][-15:][::-1]}
+           "seal": "E1_BOOK_V1 952b0ae573c84b61 (erratum: vs SPY total return NOT better) · forward E1_BOOK_FWD 2028-03-01 / 2029-03-01 · SPY shown = price only, without dividends (~−1.5 %/yr)", "open": [], "closed_recent": st["closed"][-15:][::-1]}
     if len(cv):
         days_, spy_ = _sessions((pd.Timestamp(st["start"]) - pd.Timedelta(days=10)).strftime("%Y-%m-%d"))
         prev = [d for d in days_ if d < st["start"]]
