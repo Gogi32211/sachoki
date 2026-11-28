@@ -1,0 +1,37 @@
+{
+ "name": "BLEND_V1",
+ "sealed": "2026-11-28",
+ "protocol": "account-level, 50 paired SYSTEM_V1 paths; SPY core + system satellite",
+ "user_decision": "user 2026-11-28: SYSTEM_V1 PARTIAL (≫ Edge account, < SPY; risk control) → option 1 'SPY + sistemis shereuli angarishi shevamowmot' → 5-line plan (H1 70/30, H2 50/50, k=2) → 'ki, daluqe'",
+ "question": "Does an SPY core with a SYSTEM_V1 satellite (fixed weights, month-end rebalance) have a higher Sharpe than SPY alone and a smaller max drawdown than SPY scaled to the same volatility, in 2004-12 and 2013-21?",
+ "honesty": [
+  "SYSTEM_V1 (seal a938dd9abd9b565d, result 81a7801f) medians are seen: Sharpe 0.233 / 0.682, maxDD −35.6 / −26.9 % (MINE / VERIFY); SPY 0.236 / 0.878, −56.5 / −34.1 %; crisis returns 2008 −18 vs −38 %, 2022 −10 vs −20 %.",
+  "The correlation of SYS and SPY daily returns has NOT been computed before this seal; it is computed by run.py together with the blends.",
+  "The SYS layers (vol-target, CF regime) were themselves seen on 2004-21; this test asks whether blending adds, not whether the layers are real. Independent evidence can only come from a forward paper book."
+ ],
+ "data": {
+  "paths": "SYSTEM_V1 engine (research_out/system_v1/run.py: sim, account, prep, sys_rows, LIMIT R2), same candidates (system_v1/data/cands.parquet), same 10 seeds × 5 offsets; daily equity curves are kept this time",
+  "spy": "SPY closes from massive grouped_daily_1d (as SYSTEM_V1), close-to-close daily returns, forward-filled on lake days",
+  "repo_head_at_seal": "81a7801f"
+ },
+ "blend": {
+  "weights": {"B70": [0.70, 0.30], "B50": [0.50, 0.50]},
+  "mechanics": "two sleeves (SPY, satellite) start at the weights on the first window day; each day sleeve values grow by their own daily return; on the last lake day of every month both sleeves are reset to the weights and 5 bp × turnover is charged; Sharpe = mean / std of daily blend returns × sqrt(252) (rf 0); maxDD on the blend value; CAGR",
+  "vol_matched_spy": "SPY daily returns × k, k = std(blend daily returns) / std(SPY daily returns) in the same window and path (cash at 0 for the rest) — its maxDD is the drawdown reference"
+ },
+ "arms": {
+  "SYS": "satellite = SYSTEM_V1 SYS (E1 ∪ CF_UP, R2 vol-target, E1 first)",
+  "BASE": "satellite = the current Edge account (30 historical setups, 10 slots) — control",
+  "PLACEBO": "satellite = SYSTEM_V1's placebo (5 random-candidate draws × 10 seeds, offset 0) — control"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "lake end"]},
+ "tests": {
+  "H1": "B70 with the SYS satellite: Sharpe > SPY Sharpe in >= 40/50 paths AND median (vol-matched SPY maxDD − blend maxDD) <= −5 pp, i.e. the blend's drawdown is at least 5 pp smaller, in MINE and in VERIFY",
+  "H2": "B50 with the SYS satellite: the same rule",
+  "k": 2
+ },
+ "first_test": "MINE: B70-SYS Sharpe > SPY Sharpe in < 25/50 paths → STOP (final for both; numbers still reported)",
+ "bar": "per hypothesis SUPPORTED = both windows meet the rule; WEAK = Sharpe rule met in both windows but the drawdown rule fails in one; NULL otherwise. Controls and HOLDOUT descriptive; the correlation SYS vs SPY reported per window",
+ "action": "nothing changes in the Brain; SUPPORTED → propose a forward paper book of SPY + SYSTEM_V1 from 2026-12 (user ✅)",
+ "seed": 20261124
+}
