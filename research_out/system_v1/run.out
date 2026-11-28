@@ -1,0 +1,20 @@
+[   86s] SPY closes 5841 2003-09-10 2026-11-25
+[   89s] breadth lower tercile 0.471 {'R1_TREND': 0.198, 'R2_VOLTARGET': 0.277, 'R3_BREADTH': 0.341, 'BASE': 0.0}
+[  125s] hist SYS candidates 75408 done
+[  127s] hist SYS_NOVT candidates 75408 done
+[  128s] hist SYS_NOE1 candidates 68539 done
+[  129s] hist SYS_NOCF candidates 6869 done
+[  131s] hist SYS_CFALL candidates 126860 done
+[  133s] placebo draw 0 rows 75408
+[  134s] placebo draw 1 rows 75408
+[  134s] placebo draw 2 rows 75408
+[  134s] placebo draw 3 rows 75408
+[  135s] placebo draw 4 rows 75408
+[  145s] prod SYS candidates 20683 done
+[  145s] prod SYS_NOVT candidates 20683 done
+[  146s] prod SYS_NOE1 candidates 17777 done
+[  146s] prod SYS_NOCF candidates 2906 done
+[  147s] prod SYS_CFALL candidates 36247 done
+[  147s] H1 BETTER {'sharpe_better': 44, 'runs': 50, 'sharpe_med': [0.233, 0.099], 'd_maxdd_med': 30.96, 'maxdd_med': [-35.6, -67.35], 'cagr_med': [2.63, -0.56], 'slots_used_med': 8.84} {'sharpe_better': 50, 'runs': 50, 'sharpe_med': [0.682, 0.235], 'd_maxdd_med': 22.0, 'maxdd_med': [-26.92, -50.16], 'cagr_med': [11.23, 2.71], 'slots_used_med': 8.84}
+[  147s] H2 FAIL {'MINE': {'SYS_sharpe_med': 0.233, 'SPY_sharpe': 0.236, 'SYS_maxdd_med': -35.6, 'SPY_maxdd': -56.474, 'SYS_cagr_med': 2.63, 'SPY_cagr': 2.787}, 'VERIFY': {'SYS_sharpe_med': 0.682, 'SPY_sharpe': 0.878, 'SYS_maxdd_med': -26.92, 'SPY_maxdd': -34.105, 'SYS_cagr_med': 11.23, 'SPY_cagr': 14.006}, 'verdict': 'FAIL'}
+[  147s] SYSTEM_V1 PARTIAL
