@@ -1,0 +1,234 @@
+"""SYSTEM_V1_FWD — forward read of the SYSTEM_V1 account (engine copied from research_out/system_v1/run.py up to its arms).
+usage: read.py <seal16> (final, once) · read.py --interim <seal16> · read.py --dry LO HI (pre-seal code / power check on PAST fires)
+SYSTEM_V1 docstring follows:
+SYSTEM_V1 — sealed account-level run (spec.json / SPEC.md). usage: backend/.venv/bin/python research_out/system_v1/run.py <seal16>
+Engine (sim, account, seg, one, regime inputs) copied from research_out/regime_expo_v1/run.py; the only change is the same-day order key (prio)."""
+import os, sys, json, hashlib, time, glob, gzip
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H))
+MODE = "dry" if sys.argv[1] == "--dry" else ("interim" if sys.argv[1] == "--interim" else "final")
+SYSD = os.path.join(ROOT, "research_out", "system_v1")
+if MODE == "dry":
+    FLO, FHI = sys.argv[2], sys.argv[3]; SEAL = None
+else:
+    SEAL = hashlib.sha256(open(f"{H}/spec.json", "rb").read()).hexdigest()[:16]; assert SEAL == sys.argv[-1], SEAL
+    FS = json.load(open(f"{H}/spec.json"))["windows"]
+    if MODE == "interim":
+        FLO, FHI = FS["interim_window"]; assert time.strftime("%Y-%m-%d") >= FS["interim_on_or_after"], "too early"
+    else:
+        FLO, FHI = FS["FORWARD"]; assert time.strftime("%Y-%m-%d") >= FS["read_on_or_after"], "too early"
+        assert not os.path.exists(f"{H}/READ_LEDGER.json"), "already read"
+sys.path.insert(0, os.path.join(ROOT, "backend")); sys.path.insert(0, os.path.join(ROOT, "research_out", "protocol_v2"))
+import numpy as np, pandas as pd
+from numba import njit
+from analytics import paths
+from analytics.engine import Store
+from analytics.n44_why import default_signals
+from book2 import Book21
+
+t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:5.0f}s]", *a, flush=True)
+SPEC = json.load(open(f"{SYSD}/spec.json")); S = 0.0015; MAX_SEC = 0.40
+SEEDS = [SPEC["seed"] + k for k in range(10)]; OFFS = [0, 5, 10, 15, 20]
+
+
+# exit engine copied verbatim from research_out/stop_map_v1/test.py (STOP_MAP_V1, seal 95401c9abf3b09af); BOOK parameters only
+@njit(cache=False)
+def sim(o, h, l, c, atrp, idx, ends_of, S, mode, val, trail, be, ch):
+    """same ordering as book2.trail_v2: per bar hard stop (open, low) → trail (open, low) → break-even (open, low) → chandelier (close);
+    the running high / break-even arm / highest close are updated after the tests. reason 0 time, 1 hard, 2 trail, 3 BE, 4 chandelier."""
+    n = len(idx); out = np.full(n, np.nan); xb = np.full(n, -1); why = np.full(n, -1)
+    for k in range(n):
+        b = idx[k]; jend = ends_of[b]
+        if b + 1 >= jend:
+            continue
+        e = o[b + 1] * (1 + S); a = atrp[b]
+        if not (e > 0) or not (a == a):
+            continue
+        X = val if mode == 1 else (min(max(val * a, 0.03), 0.60) if mode == 2 else 1.0)
+        hd = e * (1 - X) if mode > 0 else -1.0
+        tr = min(max(a * 12.0, max(X, 0.15)), 0.60)
+        pk = e; mc = e; arm = False; chd = 3.0 * a * e
+        end = min(b + 61, jend); r = np.nan; q = b + 1; rs = 0
+        for q in range(b + 1, end):
+            if mode > 0:
+                if q > b + 1 and o[q] <= hd:
+                    r = o[q] / e - 1 - S; rs = 1; break
+                if l[q] <= hd:
+                    r = hd / e - 1 - S; rs = 1; break
+            if trail == 1:
+                ts = pk * (1 - tr)
+                if q > b + 1 and o[q] <= ts:
+                    r = o[q] / e - 1 - S; rs = 2; break
+                if l[q] <= ts:
+                    r = ts / e - 1 - S; rs = 2; break
+            if be == 1 and arm:
+                if o[q] <= e:
+                    r = o[q] / e - 1 - S; rs = 3; break
+                if l[q] <= e:
+                    r = -S; rs = 3; break
+            if ch == 1:
+                if c[q] > mc:
+                    mc = c[q]
+                if c[q] < mc - chd:
+                    r = c[q] / e - 1 - S; rs = 4; break
+            if h[q] > pk:
+                pk = h[q]
+            if be == 1 and h[q] >= e * (1 + a):
+                arm = True
+        if r != r:
+            r = c[end - 1] / e - 1 - S; q = end - 1; rs = 0
+        out[k] = r * 100; xb[k] = q - b; why[k] = rs
+    return out, xb, why
+
+
+st = Store.get(); days = np.asarray(st.days); N = st.N; day = np.asarray(st.day).astype(np.int64); D = len(days); tid_all = np.asarray(st.tid)
+bk = Book21(first="2004-01-02", last=str(days[-1]), hist=paths.BARS); assert bk.n == N
+Dd = bk.D; he = bk.horizon_end; c = bk.c; o_ = bk.o
+smap = json.load(open(os.path.join(ROOT, "data", "sector_map.json")))
+sym = bk.B.sym.astype(str).str.split("~").str[0].to_numpy()
+
+# ── regime inputs (known at the close) ──
+px = {}
+for p in sorted(glob.glob("/Volumes/QUANT_RESEARCH/source_data/massive/grouped_daily_1d/*.json.gz")):
+    for r in json.load(gzip.open(p)):
+        if r["T"] == "SPY":
+            px[os.path.basename(p)[:10]] = r["c"]; break
+spy = pd.Series(px).sort_index(); log("SPY closes", len(spy), spy.index[0], spy.index[-1])
+ema = spy.ewm(span=200, adjust=False).mean(); rv = np.log(spy).diff().rolling(20).std() * np.sqrt(252)
+spy_d = spy.reindex(days).ffill().to_numpy(); ema_d = ema.reindex(days).ffill().to_numpy(); rv_d = rv.reindex(days).ffill().to_numpy()
+e50 = pd.Series(c).groupby(tid_all).transform(lambda s: s.ewm(span=50, adjust=False, min_periods=50).mean()).to_numpy()
+okb = np.isfinite(e50) & (c >= 5)
+breadth = np.bincount(day[okb], (c[okb] > e50[okb]).astype(float), D) / np.maximum(np.bincount(day[okb], minlength=D), 1); del e50
+cut = np.searchsorted(days, "2013-01-01"); b_lo = float(np.nanquantile(breadth[np.searchsorted(days, "2004-01-02"):cut], 1 / 3))
+sig = {"R1_TREND": np.where(spy_d < ema_d, 5, 10),
+       "R2_VOLTARGET": np.where(np.isfinite(rv_d), np.round(10 * np.clip(0.16 / np.maximum(rv_d, 1e-9), 0.3, 1.0)), 10).astype(int),
+       "R3_BREADTH": np.where(breadth <= b_lo, 5, 10)}
+LIMIT = {k: np.r_[10, v[:-1]].astype(int) for k, v in sig.items()}          # day t uses the close of t−1
+LIMIT["BASE"] = np.full(D, 10)
+log("breadth lower tercile", round(b_lo, 3), {k: round(float((v < 10).mean()), 3) for k, v in LIMIT.items()})
+
+
+def account(rows, R, xbar, sec_id, limit, cal_lo, cal_hi, seed, offset, prio=None):
+    ent = day[rows + 1]; xd = day[xbar]; tkr = tid_all[rows]
+    rng = np.random.default_rng(seed); tb = rng.random(len(rows)); o = np.lexsort((tb, ent)) if prio is None else np.lexsort((tb, prio, ent)); starts = np.searchsorted(ent[o], np.arange(cal_lo, cal_hi + 2))
+    booked = 1.0; open_ = {}; by_exit = {}; held = set(); secv = {}; curve = np.full(cal_hi - cal_lo + 1, np.nan); used = []
+    trims = 0
+    def close_pos(k, ret):
+        nonlocal booked
+        p = open_.pop(k); booked += p[1] * ret / 100.0; secv[p[3]] -= p[2]; held.discard(p[4])
+    for t in range(cal_lo + offset, cal_hi + 1):
+        for k in by_exit.pop(t, ()):
+            if k in open_:
+                close_pos(k, R[k])
+        L = int(limit[t])
+        if len(open_) > L:
+            ks = list(open_); rng.shuffle(ks)
+            for k in ks[: len(open_) - L]:
+                j = min(open_[k][5] + 1, xbar[k]); e0 = o_[rows[k] + 1]
+                close_pos(k, (o_[j] / (e0 * (1 + S)) - 1 - S) * 100); trims += 1
+        same_day = []
+        for k in o[starts[t - cal_lo]:starts[t - cal_lo + 1]]:
+            if len(open_) >= L:
+                break
+            if tkr[k] in held:
+                continue
+            val = booked / 10; s_ = sec_id[k]
+            if secv.get(s_, 0.0) + val > MAX_SEC * booked + 1e-12:
+                continue
+            e0 = o_[rows[k] + 1]; sh = val / e0
+            open_[k] = [sh, sh * e0 * (1 + S), val, s_, tkr[k], rows[k] + 1]; held.add(tkr[k]); secv[s_] = secv.get(s_, 0.0) + val
+            if int(xd[k]) <= t:
+                same_day.append(k)
+            else:
+                by_exit.setdefault(int(xd[k]), []).append(k)
+        for k in same_day:
+            close_pos(k, R[k])
+        mv = 0.0; bs = 0.0
+        for k, p in open_.items():
+            j = p[5]
+            while j < xbar[k] and day[j + 1] <= t:
+                j += 1
+            p[5] = j; mv += p[0] * c[j]; bs += p[1]
+        curve[t - cal_lo] = booked - bs + mv; used.append(len(open_))
+    return curve, float(np.mean(used)), trims
+
+
+def seg(curve, cal_lo, lo, hi):
+    i0 = max(np.searchsorted(days, lo) - cal_lo, 0); i1 = np.searchsorted(days, hi, side="right") - cal_lo
+    C = curve[i0:i1]; C = C[np.isfinite(C)]
+    if len(C) < 30:
+        return None
+    r = C[1:] / C[:-1] - 1; yrs = len(C) / 252
+    return {"sharpe": float(r.mean() / r.std() * np.sqrt(252)) if r.std() > 0 else np.nan, "maxdd": float((C / np.maximum.accumulate(C) - 1).min() * 100),
+            "cagr": float(((C[-1] / C[0]) ** (1 / yrs) - 1) * 100), "ret": float((C[-1] / C[0] - 1) * 100)}
+
+
+
+def one(rows, R, xb, sec, limit, lo, hi, sd, off, wins, cri, arm, prio=None):
+    cal_lo, cal_hi = int(np.searchsorted(days, lo)), int(np.searchsorted(days, hi, side="right") - 1)
+    cv, mu, tr = account(rows, R, xb, sec, limit, cal_lo, cal_hi, sd, off, prio)
+    rec = {"arm": arm, "seed": sd, "off": off, "slots_used": round(mu, 2), "trims": tr}
+    for w, (a, b) in {**wins, **cri}.items():
+        m = seg(cv, cal_lo, a, b)
+        if m:
+            rec.update({f"{w}_{k}": round(x, 4) for k, x in m.items()})
+    rec["yearly"] = {y: round(m["ret"], 2) for y in range(int(lo[:4]), int(hi[:4]) + 1) if (m := seg(cv, cal_lo, f"{y}-01-01", f"{y}-12-31"))}
+    return rec
+
+
+
+WINS = {"MINE": ("2004-01-02", "2012-12-31"), "VERIFY": ("2013-01-02", "2021-12-31")}
+CRI = {"GFC": ("2007-10-01", "2009-06-30"), "Y2008": ("2008-01-01", "2008-12-31"), "Y2009": ("2009-01-01", "2009-12-31"), "COVID": ("2020-02-19", "2020-04-30"), "Y2020": ("2020-01-01", "2020-12-31")}
+# forward candidates, built from the nightly stores (same definitions as system_v1/features.py)
+sys.path.insert(0, os.path.join(ROOT, "backend")); from spy_regime import spy_up_flags
+E1 = pd.read_parquet(os.path.join(ROOT, "data", "e1_events.parquet")); E1 = E1[E1.e1.astype(bool)]
+keymap = pd.Series(np.arange(N), index=pd.MultiIndex.from_arrays([bk.B.sym.astype(str).to_numpy(), Dd])); keymap = keymap[~keymap.index.duplicated()]
+e1r = keymap.reindex(pd.MultiIndex.from_arrays([E1.ticker.astype(str).to_numpy(), E1.d.astype(str).str[:10].to_numpy()])).dropna().astype(np.int64).to_numpy()
+cfr = st.atom_rows("EDGEP:🧊CF").astype(np.int64); fup = spy_up_flags(); upf = pd.Series(Dd[cfr]).map(fup).fillna(False).to_numpy(bool)
+C = pd.concat([pd.DataFrame({"row": e1r, "d": Dd[e1r], "kind": "E1"}), pd.DataFrame({"row": cfr, "d": Dd[cfr], "kind": np.where(upf, "CF_UP", "CF_DOWN")})], ignore_index=True)
+log("forward candidate store: E1", len(e1r), "CF", len(cfr), "lake last day", days[-1])
+
+
+def prep(r, lo, hi, he_max, kind_prio=None):
+    r = np.asarray(r, np.int64); keep = bk.ok[r] & np.isfinite(bk.atrp[r]) & (Dd[r] >= lo) & (Dd[r] <= hi) & (he[r] <= he_max) & (r + 1 < bk.ends_of[r])
+    r = r[keep]; pr = None if kind_prio is None else np.asarray(kind_prio)[keep]
+    R, XB, _ = sim(bk.o, bk.h, bk.l, bk.c, bk.atrp, r, bk.ends_of, S, 1, 0.15, 1, 0, 0)
+    k = np.isfinite(R); r, R, XB = r[k], R[k], XB[k]; pr = None if pr is None else pr[k]
+    sec = np.array([smap.get(s, "?" + s) or "?" + s for s in sym[r]]); _, sec_id = np.unique(sec, return_inverse=True)
+    return r, R, r + XB, sec_id, pr
+
+
+def sys_rows(kinds, lo, hi, he_max):
+    x = C[C.kind.isin(kinds)].copy(); x["p"] = np.where(x.kind == "E1", 0, 1)
+    x = x.sort_values(["row", "p"]).drop_duplicates("row")              # a row that is both E1 and CF counts as E1
+    return prep(x.row.to_numpy(), lo, hi, he_max, x.p.to_numpy())
+
+
+LIMIT_VT, LIMIT_10 = LIMIT["R2_VOLTARGET"], LIMIT["BASE"]
+HLO, HHI, HHE = "2004-01-02", "2021-09-30", "2021-12-31"
+PLO, PHI = "2022-01-03", str(days[-1])
+
+# ── the forward account: fires FLO..FHI, every position followed to its Book exit (60 bars) ──
+LIMIT_VT, LIMIT_10 = LIMIT["R2_VOLTARGET"], LIMIT["BASE"]
+last = str(days[-1]); ACC_HI = min(last, str(days[min(np.searchsorted(days, FHI, side="right") + 61, len(days) - 1)]))
+rS, RS, xS, sS, pS = sys_rows(["E1", "CF_UP"], FLO, FHI, last)
+names = [n for n in st.meta["names"] if n.startswith("EDGEP:")]
+rb = np.unique(np.concatenate([st.atom_rows(n) for n in names])); rB, RB, xB, sB, _ = prep(rb, FLO, FHI, last)
+W_ = {"FWD": (FLO, ACC_HI)}; recs = []
+for sd in SEEDS:
+    for off in OFFS:
+        recs.append(one(rS, RS, xS, sS, LIMIT_VT, FLO, ACC_HI, sd, off, W_, {}, "SYS", pS))
+        recs.append(one(rB, RB, xB, sB, LIMIT_10, FLO, ACC_HI, sd, off, W_, {}, "BASE"))
+DF = pd.DataFrame(recs); sp = seg(spy.reindex(days).ffill().to_numpy(), 0, FLO, ACC_HI)
+a = DF[DF.arm == "SYS"].sort_values(["seed", "off"]).reset_index(drop=True); b = DF[DF.arm == "BASE"].sort_values(["seed", "off"]).reset_index(drop=True)
+out = {"mode": MODE, "window_fires": [FLO, FHI], "account_to": ACC_HI, "lake_last_day": last, "candidates": {"SYS": int(len(rS)), "SYS_E1": int((pS == 0).sum()), "BASE": int(len(rB))},
+       "SYS": {k: round(float(a[f"FWD_{k}"].median()), 3) for k in ("sharpe", "cagr", "maxdd", "ret")},
+       "BASE": {k: round(float(b[f"FWD_{k}"].median()), 3) for k in ("sharpe", "cagr", "maxdd", "ret")},
+       "SPY": {k: round(float(v), 3) for k, v in (sp or {}).items()},
+       "SYS_sharpe_better_than_BASE": int((a.FWD_sharpe > b.FWD_sharpe).sum()), "SYS_sharpe_above_SPY": int((a.FWD_sharpe > (sp or {"sharpe": np.inf})["sharpe"]).sum()),
+       "slots_used_med": round(float(a.slots_used.median()), 2)}
+if MODE == "final":
+    s_ok = out["SYS_sharpe_above_SPY"] >= 40 and out["SYS_sharpe_better_than_BASE"] >= 40
+    out["verdict"] = "CONFIRMED" if s_ok else ("WEAK" if out["SYS"]["sharpe"] > out["SPY"].get("sharpe", np.inf) else "NULL")
+print(json.dumps(out, indent=1))
+if MODE == "final":
+    out["seal"] = SEAL; out["read"] = time.strftime("%FT%T"); json.dump(out, open(f"{H}/READ_LEDGER.json", "w"), indent=1)
