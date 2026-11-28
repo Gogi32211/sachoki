@@ -41,3 +41,15 @@ All S&P weeks 2004-21 +0.54 (day-mean +0.52, 17/18) = the survivor premium; read
 1W ↑↓▲ +0.50 · strict +0.69 · 2W ↑↓▲ +0.61 · BOTH +1.43 (day-mean +1.00 [−0.11, +2.18], 16/18) · BOTH ∧ ACC +1.11 (vs ACC base
 +0.51; median +0.39, top-10 tickers removed −0.06) · BOTH ∧ ¬ACC (n 31) +3.11 · 1W T ∧ 2W T without W2 +0.43.
 Reading: over the survivor base the double W2 is +0.5..+0.9, tail-driven (top-10 removed falls below the base); ACC lowers it again.
+
+## WICKFLIP_DESC — upper-wick run → lower-wick flip (wickflip.py, descriptive), 2026-11-28
+U = up wick ≥ 30 % of range and ≥ 1.5 × down wick; RUN = ≥ 3 U in the previous 4 bars; FLIP = down wick ≥ 35 %, up ≤ 10 %,
+down wick ≥ 0.25 ATR14w; E = RUN ∧ FLIP (AMD 2026-03-30 week; AMD E dates also 2004-07, 06-10, 09-04, 10-08, 12-03, 17-03, 23-03, 25-10).
+Liquid-500 2004-21 M20 (day-mean) · median · top-10 tickers out · years:
+- 1W: E −0.21 (−0.14) · 10/18 ; E ∧ ACC +0.14 (+0.43) ; E ∧ ACC2 +0.15 ; E ∧ ¬ACC −1.66 (4/18) ; RUN without FLIP −0.34 (day-mean −0.38 [−0.71, −0.03], 4/18).
+- 2W: E +0.03 ; E ∧ ACC +0.33 ; **E ∧ ACC2 +0.80 (+0.55 [−0.22, +1.35]) · median +0.96 · top-10 out +0.43 · 12/18**, A2 +0.93, BIG 0.9 %;
+  2022-26 +0.44 (day-mean +0.09, median −1.32). RUN without FLIP −0.42 (−0.52 [−0.91, −0.15]).
+- Today's S&P (survivor base +0.54): 2W E ∧ ACC2 +1.10, E ∧ white +1.10.
+Reading: 1W ≈ 0. 2W inside tight accumulation is the best cell of today (+0.8, not concentration-driven), but it is one of ~64 cells,
+ACC2 was chosen post-hoc and 2022-26 is flat → a candidate for an untouched-universe / forward check, not a finding.
+Side: an upper-wick run that does NOT flip leans negative on both TFs (−0.34 / −0.42).

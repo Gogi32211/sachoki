@@ -1,0 +1,71 @@
+[   61s] hist Z rows 5779513 matched 1.0
+[   66s] prod Z rows 1811582 matched 0.9623
+[   88s] ACC share of L500 rows 0.768 ACC2 0.569
+[   92s] 1W bars 2553348 U share 0.255 RUN 146856 FLIP 209510 E 10838
+[   94s] 2W bars 1278073 U share 0.262 RUN 76577 FLIP 97492 E 5134
+1W | L500 | all                        04-21 n= 459220 d= 930 tk= 3610 | M20 +0.00 dm +0.00 [-0.11, 0.17] med -0.03 top10out -0.03 | A2 +0.18 BIG  4.7% | yrs 9/18
+1W | L500 | all                        22-26 n= 116735 d= 242 tk= 1324 | M20 +0.00 dm -0.19 [-0.43, 0.0] med -0.34 top10out -0.09 | A2 +0.64 BIG  8.1% | yrs 1/5
+1W | L500 | RUN→FLIP (E)               04-21 n=   1674 d= 533 tk=  800 | M20 -0.21 dm -0.14 [-0.78, 0.47] med -0.13 top10out -0.54 | A2 +0.28 BIG  5.6% | yrs 10/18
+1W | L500 | RUN→FLIP (E)               22-26 n=    601 d= 128 tk=  392 | M20 -0.80 dm +0.49 [-1.33, 2.45] med -1.77 top10out -1.62 | A2 +0.18 BIG 10.8% | yrs 2/5
+1W | L500 | E ∧ white                  04-21 n=    808 d= 365 tk=  513 | M20 +0.16 dm -0.38 [-1.05, 0.36] med +0.36 top10out -0.36 | A2 +0.39 BIG  5.1% | yrs 11/18
+1W | L500 | E ∧ white                  22-26 n=    326 d=  85 tk=  246 | M20 -0.61 dm -0.58 [-2.28, 1.35] med -1.10 top10out -2.09 | A2 +1.24 BIG 10.1% | yrs 2/5
+1W | L500 | E ∧ ACC                    04-21 n=   1345 d= 485 tk=  670 | M20 +0.14 dm +0.43 [-0.13, 1.02] med +0.18 top10out -0.21 | A2 +0.37 BIG  3.3% | yrs 11/18
+1W | L500 | E ∧ ACC                    22-26 n=    374 d= 113 tk=  265 | M20 -0.33 dm -0.54 [-1.79, 0.94] med -1.54 top10out -1.43 | A2 +0.57 BIG  5.6% | yrs 1/5
+1W | L500 | E ∧ ACC2                   04-21 n=   1072 d= 425 tk=  556 | M20 +0.15 dm +0.14 [-0.45, 0.65] med +0.30 top10out -0.11 | A2 +0.16 BIG  1.5% | yrs 11/18
+1W | L500 | E ∧ ACC2                   22-26 n=    240 d=  95 tk=  186 | M20 -0.84 dm -1.16 [-2.68, 0.37] med -1.54 top10out -1.91 | A2 -0.34 BIG  2.5% | yrs 1/5
+1W | L500 | E ∧ ¬ACC                   04-21 n=    329 d= 175 tk=  277 | M20 -1.66 dm -1.53 [-3.34, 0.4] med -1.86 top10out -3.02 | A2 -0.10 BIG 15.1% | yrs 4/18
+1W | L500 | E ∧ ¬ACC                   22-26 n=    227 d=  67 tk=  172 | M20 -1.56 dm +1.66 [-1.92, 5.47] med -2.70 top10out -3.52 | A2 -0.45 BIG 19.4% | yrs 2/5
+1W | L500 | FLIP without RUN           04-21 n=  38545 d= 918 tk= 1869 | M20 +0.01 dm -0.12 [-0.31, 0.07] med -0.01 top10out -0.04 | A2 +0.36 BIG  4.3% | yrs 11/18
+1W | L500 | FLIP without RUN           22-26 n=   8943 d= 236 tk=  894 | M20 +0.13 dm -0.06 [-0.67, 0.57] med -0.31 top10out -0.04 | A2 +0.48 BIG  6.8% | yrs 4/5
+1W | L500 | RUN, no FLIP               04-21 n=  19239 d= 915 tk= 1622 | M20 -0.34 dm -0.38 [-0.71, -0.03] med -0.27 top10out -0.46 | A2 -0.21 BIG  5.3% | yrs 4/18
+1W | L500 | RUN, no FLIP               22-26 n=   5705 d= 234 tk=  821 | M20 -0.37 dm -0.92 [-1.67, -0.12] med -0.60 top10out -0.80 | A2 +0.59 BIG 11.8% | yrs 2/5
+1W | SP_today | all                    04-21 n= 389011 d= 924 tk=  583 | M20 +0.54 dm +0.52 [0.45, 0.59] med +0.37 top10out +0.51 | A2 +1.16 BIG  3.6% | yrs 17/18
+1W | SP_today | all                    22-26 n= 131662 d= 236 tk=  581 | M20 +0.21 dm +0.17 [-0.03, 0.34] med -0.19 top10out +0.12 | A2 +0.99 BIG  6.0% | yrs 4/5
+1W | SP_today | RUN→FLIP (E)           04-21 n=   1409 d= 474 tk=  461 | M20 +0.36 dm +0.49 [-0.04, 1.0] med +0.29 top10out +0.04 | A2 +0.59 BIG  3.8% | yrs 12/18
+1W | SP_today | RUN→FLIP (E)           22-26 n=    627 d= 131 tk=  381 | M20 -0.33 dm +1.20 [-0.35, 2.77] med -1.40 top10out -1.04 | A2 +0.89 BIG  7.9% | yrs 3/5
+1W | SP_today | E ∧ white              04-21 n=    725 d= 330 tk=  378 | M20 +0.49 dm +0.28 [-0.43, 0.93] med +0.55 top10out +0.04 | A2 +0.24 BIG  2.9% | yrs 11/18
+1W | SP_today | E ∧ white              22-26 n=    352 d=  92 tk=  254 | M20 -0.48 dm +0.05 [-1.36, 1.4] med -1.29 top10out -1.61 | A2 +1.89 BIG  8.0% | yrs 2/5
+1W | SP_today | E ∧ ACC                04-21 n=   1211 d= 450 tk=  434 | M20 +0.50 dm +0.49 [-0.04, 1.01] med +0.43 top10out +0.19 | A2 +0.68 BIG  2.1% | yrs 11/18
+1W | SP_today | E ∧ ACC                22-26 n=    449 d= 121 tk=  300 | M20 -0.36 dm +0.19 [-1.05, 1.56] med -1.33 top10out -1.18 | A2 +0.99 BIG  4.9% | yrs 1/5
+1W | SP_today | E ∧ ACC2               04-21 n=   1030 d= 404 tk=  403 | M20 +0.39 dm +0.14 [-0.36, 0.66] med +0.30 top10out +0.08 | A2 +0.44 BIG  1.2% | yrs 13/18
+1W | SP_today | E ∧ ACC2               22-26 n=    298 d= 105 tk=  221 | M20 -0.58 dm -0.30 [-1.72, 0.96] med -1.30 top10out -1.42 | A2 +0.18 BIG  3.0% | yrs 2/5
+1W | SP_today | E ∧ ¬ACC               04-21 n=    198 d= 114 tk=  159 | M20 -0.49 dm +0.23 [-1.33, 1.64] med -1.03 top10out -2.24 | A2 +0.03 BIG 13.6% | yrs 10/18
+1W | SP_today | E ∧ ¬ACC               22-26 n=    178 d=  58 tk=  136 | M20 -0.27 dm +3.40 [0.44, 7.15] med -2.05 top10out -2.30 | A2 +0.65 BIG 15.3% | yrs 4/5
+1W | SP_today | FLIP without RUN       04-21 n=  33275 d= 912 tk=  570 | M20 +0.50 dm +0.49 [0.3, 0.7] med +0.40 top10out +0.45 | A2 +1.26 BIG  3.4% | yrs 16/18
+1W | SP_today | FLIP without RUN       22-26 n=  10229 d= 229 tk=  579 | M20 +0.29 dm -0.01 [-0.5, 0.45] med -0.24 top10out +0.11 | A2 +0.83 BIG  5.0% | yrs 4/5
+1W | SP_today | RUN, no FLIP           04-21 n=  15759 d= 902 tk=  564 | M20 +0.45 dm +0.49 [0.27, 0.76] med +0.25 top10out +0.31 | A2 +1.12 BIG  4.2% | yrs 15/18
+1W | SP_today | RUN, no FLIP           22-26 n=   6240 d= 230 tk=  576 | M20 -0.00 dm -0.16 [-0.61, 0.28] med -0.28 top10out -0.33 | A2 +1.05 BIG  8.3% | yrs 2/5
+2W | L500 | all                        04-21 n= 230614 d= 468 tk= 3233 | M20 +0.00 dm -0.01 [-0.11, 0.13] med -0.04 top10out -0.03 | A2 +0.21 BIG  4.8% | yrs 9/18
+2W | L500 | all                        22-26 n=  57376 d= 118 tk= 1272 | M20 +0.00 dm +0.00 [0.0, 0.01] med -0.38 top10out -0.09 | A2 +0.70 BIG  8.3% | yrs 3/5
+2W | L500 | RUN→FLIP (E)               04-21 n=    902 d= 259 tk=  551 | M20 +0.03 dm -0.34 [-1.54, 0.94] med +0.49 top10out -0.40 | A2 +0.73 BIG  4.5% | yrs 10/18
+2W | L500 | RUN→FLIP (E)               22-26 n=    226 d=  73 tk=  195 | M20 +0.15 dm +1.87 [-0.91, 6.03] med -1.32 top10out -1.72 | A2 +0.66 BIG  8.8% | yrs 4/5
+2W | L500 | E ∧ white                  04-21 n=    461 d= 174 tk=  355 | M20 +0.36 dm +0.61 [-0.34, 1.69] med +0.57 top10out -0.27 | A2 +1.23 BIG  5.0% | yrs 11/18
+2W | L500 | E ∧ white                  22-26 n=     99 d=  49 tk=   91 | M20 +1.22 dm +1.50 [-1.71, 4.45] med -0.67 top10out -1.59 | A2 +2.33 BIG  9.1% | yrs 3/5
+2W | L500 | E ∧ ACC                    04-21 n=    713 d= 220 tk=  448 | M20 +0.33 dm +0.27 [-0.4, 1.19] med +0.71 top10out -0.01 | A2 +0.72 BIG  2.4% | yrs 10/18
+2W | L500 | E ∧ ACC                    22-26 n=    164 d=  61 tk=  143 | M20 +0.29 dm +0.08 [-1.95, 2.14] med -1.06 top10out -1.35 | A2 +0.35 BIG  4.9% | yrs 3/5
+2W | L500 | E ∧ ACC2                   04-21 n=    540 d= 183 tk=  341 | M20 +0.80 dm +0.55 [-0.22, 1.35] med +0.96 top10out +0.43 | A2 +0.93 BIG  0.9% | yrs 12/18
+2W | L500 | E ∧ ACC2                   22-26 n=    108 d=  50 tk=   98 | M20 +0.44 dm +0.09 [-1.35, 1.62] med -1.32 top10out -1.30 | A2 +0.42 BIG  2.8% | yrs 2/5
+2W | L500 | E ∧ ¬ACC                   04-21 n=    189 d=  99 tk=  168 | M20 -1.08 dm -1.35 [-4.2, 1.67] med -0.34 top10out -3.26 | A2 +0.77 BIG 12.2% | yrs 7/18
+2W | L500 | E ∧ ¬ACC                   22-26 n=     62 d=  36 tk=   60 | M20 -0.22 dm +3.49 [-2.65, 11.11] med -2.84 top10out -6.32 | A2 +1.47 BIG 19.4% | yrs 2/5
+2W | L500 | FLIP without RUN           04-21 n=  18886 d= 454 tk= 1601 | M20 +0.11 dm +0.13 [-0.17, 0.43] med +0.08 top10out +0.04 | A2 +0.38 BIG  4.1% | yrs 11/18
+2W | L500 | FLIP without RUN           22-26 n=   4374 d= 114 tk=  763 | M20 -0.13 dm -0.67 [-1.53, 0.17] med -0.55 top10out -0.36 | A2 +0.15 BIG  6.2% | yrs 3/5
+2W | L500 | RUN, no FLIP               04-21 n=  10534 d= 462 tk= 1347 | M20 -0.42 dm -0.52 [-0.91, -0.15] med -0.17 top10out -0.58 | A2 -0.22 BIG  4.8% | yrs 7/18
+2W | L500 | RUN, no FLIP               22-26 n=   2708 d= 115 tk=  643 | M20 -0.30 dm -0.60 [-1.55, 0.35] med -0.63 top10out -0.88 | A2 +0.42 BIG 11.8% | yrs 3/5
+2W | SP_today | all                    04-21 n= 195504 d= 465 tk=  583 | M20 +0.54 dm +0.51 [0.4, 0.6] med +0.35 top10out +0.51 | A2 +1.18 BIG  3.6% | yrs 17/18
+2W | SP_today | all                    22-26 n=  64697 d= 115 tk=  581 | M20 +0.16 dm +0.16 [-0.04, 0.36] med -0.23 top10out +0.06 | A2 +0.98 BIG  6.2% | yrs 4/5
+2W | SP_today | RUN→FLIP (E)           04-21 n=    759 d= 227 tk=  375 | M20 +0.94 dm +0.89 [0.18, 1.68] med +0.96 top10out +0.61 | A2 +1.93 BIG  2.4% | yrs 14/18
+2W | SP_today | RUN→FLIP (E)           22-26 n=    260 d=  78 tk=  211 | M20 +0.54 dm +1.86 [-1.05, 5.39] med -0.94 top10out -1.00 | A2 +1.37 BIG  7.7% | yrs 4/5
+2W | SP_today | E ∧ white              04-21 n=    397 d= 163 tk=  276 | M20 +1.10 dm +1.38 [0.47, 2.45] med +1.15 top10out +0.50 | A2 +2.52 BIG  3.3% | yrs 14/18
+2W | SP_today | E ∧ white              22-26 n=    122 d=  56 tk=  112 | M20 +1.18 dm +1.08 [-1.37, 3.54] med -0.35 top10out -0.95 | A2 +1.71 BIG  8.2% | yrs 4/5
+2W | SP_today | E ∧ ACC                04-21 n=    665 d= 213 tk=  349 | M20 +0.92 dm +0.77 [0.12, 1.53] med +1.02 top10out +0.58 | A2 +1.63 BIG  1.2% | yrs 12/18
+2W | SP_today | E ∧ ACC                22-26 n=    209 d=  69 tk=  176 | M20 +0.17 dm +0.26 [-1.4, 2.23] med -0.76 top10out -1.02 | A2 +1.90 BIG  5.3% | yrs 3/5
+2W | SP_today | E ∧ ACC2               04-21 n=    552 d= 189 tk=  306 | M20 +1.10 dm +0.97 [0.25, 1.69] med +1.27 top10out +0.75 | A2 +1.90 BIG  0.5% | yrs 13/18
+2W | SP_today | E ∧ ACC2               22-26 n=    152 d=  59 tk=  133 | M20 -0.12 dm +0.06 [-1.32, 1.56] med -1.18 top10out -1.38 | A2 +1.01 BIG  2.0% | yrs 3/5
+2W | SP_today | E ∧ ¬ACC               04-21 n=     94 d=  55 tk=   87 | M20 +1.04 dm +1.94 [-0.67, 5.15] med +0.60 top10out -1.34 | A2 +4.06 BIG 10.6% | yrs 11/16
+2W | SP_today | E ∧ ¬ACC               22-26 n=     51 d=  30 tk=   46 | M20 +2.04 dm +5.62 [-0.8, 15.22] med -2.61 top10out -4.90 | A2 -0.79 BIG 17.6% | yrs 3/5
+2W | SP_today | FLIP without RUN       04-21 n=  16727 d= 451 tk=  560 | M20 +0.66 dm +0.53 [0.21, 0.81] med +0.47 top10out +0.57 | A2 +1.38 BIG  3.3% | yrs 17/18
+2W | SP_today | FLIP without RUN       22-26 n=   5112 d= 113 tk=  574 | M20 -0.10 dm -0.29 [-0.77, 0.22] med -0.52 top10out -0.28 | A2 +0.29 BIG  4.5% | yrs 2/5
+2W | SP_today | RUN, no FLIP           04-21 n=   8490 d= 451 tk=  540 | M20 +0.42 dm +0.52 [0.12, 0.92] med +0.29 top10out +0.24 | A2 +0.88 BIG  3.7% | yrs 15/18
+2W | SP_today | RUN, no FLIP           22-26 n=   2898 d= 114 tk=  530 | M20 +0.26 dm -0.30 [-1.08, 0.4] med -0.26 top10out -0.13 | A2 +1.26 BIG  8.7% | yrs 3/5
+AMD_1W_E_dates ['2004-07-30', '2006-10-13', '2009-04-03', '2010-08-27', '2012-03-09', '2017-03-10', '2023-03-03', '2025-10-24', '2026-04-02']
+[   99s] end
