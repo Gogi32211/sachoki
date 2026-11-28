@@ -1,0 +1,12 @@
+[   19s] frame rows 32689523 eligible 14114915 bad prints 1841
+[   21s] AR finite 32663387
+[   37s] mapping {"HIGH": {"events": 172870, "mapped": 172391}, "MEDIUM": {"events": 120995, "mapped": 120737}, "hist_series_equal_frame_ticker": 1.0}
+[   37s] cuts (MINE variables only) {'AR_p90_frozen': 2.9523}
+[   39s] shock candidates 44582 shocks 4019
+[   40s] E1 events (all frame dates) 9762 shocks 4019
+[   40s] feature coverage {'ret60': 0.996, 'volx': 1.0, 'spyup': 1.0} arm shares {'H1': 0.38, 'H2': 0.782, 'H3': 0.893}
+[   41s] H1 {'MINE': -0.249, 'VERIFY': -1.234, 'HOLDOUT': 0.981, 'POOL': -0.906} bb -1.777 db -1.722 yrs 7/18 → STOP (first test)
+[   42s] H2 {'MINE': 0.655, 'VERIFY': 0.693, 'HOLDOUT': 0.812, 'POOL': 0.626} bb -0.474 db -0.344 yrs 11/18 → NULL
+[   44s] H3 {'MINE': 1.459, 'VERIFY': -0.93, 'HOLDOUT': -1.312, 'POOL': 0.545} bb -2.946 db -1.554 yrs 10/15 → NULL
+[   44s] timing {'AMC': 1.927, 'BMO': 2.258, 'NONE': 1.094} band {'$8-21': 2.085, '$21-89': 0.83, '>=$89': 1.476}
+[   44s] end
