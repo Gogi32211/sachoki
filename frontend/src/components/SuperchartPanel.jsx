@@ -1175,6 +1175,14 @@ const ROWS = [
         return `SYY — the in-zone P89 failed: a close back under the P89 bar's low within 3 bars. ${b?.zyy_info ?? ''}\n`
           + `Display only, NOT a short. 50 S&P names 2004-26 (descriptive): 23 % of in-zone P89; 39 % of them are the last P89 before a DOWN zone exit `
           + `(6 % for BYY) — but a LONG bought after the SYY made +3.4 % (Book60): mostly a shakeout. Short side tested: no edge (SECTOR_ETF_SHORT_V1, SHORT_BOOK_V1).`
+      // 🧊CF × SPY regime (2026-11-28, user "ki, gaakete 1 da 2"; COILFLOOR_AGE_V1 H2 SUPPORTED, forward CF_REGIME_FWD_V1)
+      if (s === '🧊CF' && b?.spy_up === false && !(b?.edges_wrep ?? []).includes(s))
+        return '🧊 Coil-Floor — ბაზარი ქვევითაა (SPY < EMA200). ასეთ დღეებში Coil-Floor ≈ ბაზარი: 20 დღეში +0.01 / −0.09 '
+          + '(2004-12 / 2013-21), ზევით ბაზარში +0.75 / +0.76. სხვაობა +0.78, დალუქული ტესტი COILFLOOR_AGE_V1 (SUPPORTED, ზღვარი თხელი — '
+          + 'ცოტა დათვური ეპიზოდი). მხოლოდ მინიშნება; Brain-ის წესი არ შეცვლილა. Forward-შემოწმება 2029-01.'
+      if (s === '🧊CF' && b?.spy_up === true && !(b?.edges_wrep ?? []).includes(s))
+        return '🧊 Coil-Floor — ბაზარი ზევითაა (SPY > EMA200): აქ Coil-Floor ბაზარს ჯობდა +0.75 / +0.76 (20 დღე, 2004-12 / 2013-21; '
+          + 'ქვევით ბაზარში ≈ 0). COILFLOOR_AGE_V1 H2 SUPPORTED.'
       if ((b?.edges_wrep ?? []).includes(s))
         return `↺ ${s} already fired on LAST WEEK's weekly bar — this daily fire comes late: −0.67 pp vs other fires (WEEKLY_CTX_V1, 2024-26, every year). The Brain sizes it ×0.8.`
       if (s.startsWith('✦'))
@@ -1206,6 +1214,9 @@ const ROWS = [
       ? 'bg-amber-600 text-amber-50 font-bold ring-1 ring-amber-300'
       : s.startsWith('🎯')
       ? 'bg-emerald-600 text-emerald-50 font-bold ring-1 ring-emerald-300'
+      // 🧊CF on an SPY down-regime day (COILFLOOR_AGE_V1 H2): muted grey — Coil-Floor ≈ market there
+      : (s === '🧊CF' && b?.spy_up === false)
+      ? 'bg-stone-800 text-stone-300 ring-1 ring-stone-500/40'
       // 🔇 quiet-tape qualifier (2026-07-30) — the SAME chip at a brighter tier, not a second
       // chip: L43🔇 is a strict subset of L43, so a separate entry would only repeat it. The
       // quiet variant is the validated one (+2.72→+3.43, pf 1.88→2.08, 6/6yr, worst +0.9→+0.1,

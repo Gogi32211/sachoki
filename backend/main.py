@@ -7800,6 +7800,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 _b["macro_vix_up"] = bool(_mv.get(str(_b.get("date"))[:10], False))
         except Exception:
             log.debug("macro_vix attach skipped", exc_info=True)
+        # SPY regime (2026-11-28, user "ki, gaakete 1 da 2"): b.spy_up = SPY close > EMA200 — COILFLOOR_AGE_V1 H2 SUPPORTED
+        # (Coil-Floor pays in the up-regime, ≈ market in the down-regime); the 🧊CF chip greys on a down day. Display only.
+        try:
+            from spy_regime import attach_bars as _spy_attach
+            _spy_attach(result)
+        except Exception:
+            log.debug("spy regime attach skipped", exc_info=True)
         # 🌊 MASS-BOTTOM day (2026-10-23, MASS_FIRE_DAY_V1): bottom setups fired on > 32.35 % of liquid names that
         # day — date-level, CTX-row chip + CSV MASS_BOTTOM / MASS_BOTTOM_SHARE. Display only.
         try:
