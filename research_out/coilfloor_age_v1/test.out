@@ -1,0 +1,15 @@
+[   51s] TEST rows 10537822 tickers 12021 | SP symbols 591
+[   56s] hist fires 133419 match 1.0
+[   60s] prod fires 37415 match 0.9794
+[   60s] CF in TEST 104806 tickers 4933
+[   67s] SPY 5842 2003-09-10 2026-11-27
+[   74s] CF∧TEST shares: YOUNG 0.201 OLD 0.762 UP 0.577 RS_HELD 0.541 RS_BELOW 0.202
+[   81s] H1 MINE 0.4 VERIFY 1.036 pooled 0.676 bb -0.032 db 0.347 yrs 14/18 share 0.319 → WEAK (eras: 2008-12, 2013-17, 2018-21)
+[   85s] H3 MINE -0.204 VERIFY 0.005 pooled -0.112 bb -0.616 db -0.411 yrs 12/18 share 0.222 → STOP (first test)
+[   90s] H2 MINE 0.743 VERIFY 0.848 pooled 0.776 bb 0.026 bb05 0.183 yrs 10/15 → SUPPORTED
+[  100s] CF vs market {'MINE': (44970, 0.356, 0.349, 0.46), 'VERIFY': (37720, 0.521, 0.332, 0.457), 'HOLDOUT': (21101, 1.275, 1.07, 1.309)}
+[  100s] zone age <10 vs market {'MINE': (1755, -0.786, -1.051, -0.058), 'VERIFY': (1256, 0.735, 0.279, 1.843), 'HOLDOUT': (911, 2.583, 1.463, 0.719)}
+[  100s] zone age 10-29 vs market {'MINE': (3966, 0.289, 0.651, 0.664), 'VERIFY': (3320, 1.121, 0.848, 1.735), 'HOLDOUT': (2405, 2.108, 1.446, 1.801)}
+[  100s] zone age 30-59 vs market {'MINE': (5151, -0.219, -0.238, -0.114), 'VERIFY': (3733, 1.375, 0.6, 1.503), 'HOLDOUT': (2238, 1.435, 0.589, 0.701)}
+[  100s] zone age >=60 vs market {'MINE': (34098, 0.507, 0.416, 0.549), 'VERIFY': (29411, 0.325, 0.275, 0.121), 'HOLDOUT': (15547, 1.018, 1.025, 1.355)}
+[  100s] end
