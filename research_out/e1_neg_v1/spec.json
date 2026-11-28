@@ -1,0 +1,30 @@
+{
+ "name": "E1_NEG_V1",
+ "sealed": "2026-11-29",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-11-29: next steps '1 da 3-is gegma' → 5-line plan (H1 buying after a big negative earnings reaction lags, H2 Edge fires within 60 sessions after one lag same-day Edge fires; k=2) → 'ki, daluqe'",
+ "question": "Does a large negative earnings reaction (AR <= −2.95 ATR vs SPY, the mirror of E1) mark a stock that lags: (H1) bought at the next open with the Book exit, vs the market; (H2) as a veto — Edge fires within 60 sessions after such an event vs same-day Edge fires without one?",
+ "honesty": [
+  "Large NEGATIVE reactions have never been measured. Seen nearby: E1 (positive side) +1.46 (2013-26) / +0.93 (2004-12); E3b (bad SUE without a drop) tail-made; E1_COND_V1 H1 (pre-report weakness inside positive E1) backwards; the short side in general is closed (SHORT_BOOK_V1 random short −3.5 %/trade).",
+  "Edge fires 2004-21 are the 20-year retest store (research_out/edge_hist_v1/fires.parquet, 30 setups, Edge-level results seen there); the after-negative-earnings split has never been computed."
+ ],
+ "data": {
+  "frame": "bars_hist_2026.parquet via Book2(first 2004-01-02, last 2026-10-28, hist=F26) — the E1_PRE2013_V1 / E1_COND_V1 frame, Book exit, AR definition and event mapping (code copied)",
+  "events": "earn_timing.parquet timing_class HIGH, AR <= −2.9523 (the frozen E1 cut, mirrored); bk.ok; one per row",
+  "shock_neg": "descriptive control: non-earnings bars with AR <= −2.9523, >= 20 sessions from every anchor of any earnings event of the series (E1s construction mirrored)",
+  "edge_fires": "edge_hist_v1/fires.parquet (all setups, d <= 2021-09-30, frame ticker = hist series) + data/brain_edge_fires.parquet (all codes, d >= 2021-10-01, by raw symbol); unique (row) — a ticker-day counts once",
+  "repo_head_at_seal": "7b87cea8"
+ },
+ "measure": {
+  "M": "Book2 R2 minus the same-day mean R2 of all eligible bars (market-excess)",
+  "H2_x": "M of an Edge fire with an E1NEG event of the same series 1..60 sessions before, minus the same-day mean M of Edge fires without one (days without such fires drop out; coverage reported)"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "Book2.in_window; HOLDOUT descriptive"},
+ "tests": {"H1": {"arm": "E1NEG", "measure": "mean M", "side": -1}, "H2": {"arm": "Edge fire with E1NEG in the prior 60 sessions", "measure": "mean H2_x", "side": -1}, "k": 2, "alpha": 0.025},
+ "first_test": "per hypothesis, MINE only: STOP if −(its measure) < +0.19 (final for that hypothesis; numbers still reported)",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = not STOP AND −pooled MINE+VERIFY measure >= +0.19 AND stationary block bound (mean block 20 d, 5000 draws) < 0 at alpha AND VERIFY measure < 0 AND >= 200 days AND >= 100 tickers; WEAK = not STOP AND −measure >= +0.095 AND day-cluster bound < 0; else NULL",
+ "descriptive": ["report-less negative shocks vs market", "median, top-20 worst tickers removed", "price bands", "report timing AMC / BMO", "HOLDOUT", "days since the event 1-20 / 21-60 for H2"],
+ "action": "nothing changes; H2 SUPPORTED → propose a report-only Brain gate 'E1−' (user ✅)",
+ "seed": 20261124
+}
