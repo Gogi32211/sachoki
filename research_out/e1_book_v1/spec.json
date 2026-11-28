@@ -1,0 +1,38 @@
+{
+ "name": "E1_BOOK_V1",
+ "sealed": "2026-11-29",
+ "protocol": "account-level, 50 paths (10 seeds × 5 start offsets); the account, not the event, decides",
+ "user_decision": "user 2026-11-29: E1_PRE2013_V1 H1 SUPPORTED (right-tail edge) → 'ki, moamzade gegma E1 angarishistvis' → 5-line plan (H1 OVERLAY vs SPY, H2 SLEEVE vs SPY, 2.5 % × max 40) → 'ki, daluqe'",
+ "question": "Does an account that opens a small position on EVERY E1 event (2.5 % of equity, max 40 open, Book exit) beat SPY buy-and-hold — as an SPY overlay (idle capital in SPY) on Sharpe and CAGR, and as a pure sleeve (idle capital in cash) on Sharpe — in 2004-12 and 2013-21?",
+ "honesty": [
+  "E1 per-event outcomes are seen on all of 2004-26: EARN_E123_V1 (2013-26, +1.46 A2) and E1_PRE2013_V1 (2004-12, M +0.93, median −1.1, seal c253e5b123fdbce9). This test checks the ACCOUNT construction, not the event selection.",
+  "SYSTEM_V1's E1-only 10-slot arm is seen: median Sharpe 0.21 (2004-12) / 0.67 (2013-21) vs SPY 0.24 / 0.88.",
+  "Position size 2.5 % / max 40 was fixed before any outcome of this construction, from E1 counts only (300-800 events / year, ~1.5-2 months held). Independent evidence can only come from a forward paper book."
+ ],
+ "data": {
+  "frame": "Analytics lake bars_1d.parquet via Book21(hist=paths.BARS) (the SYSTEM_V1 frame); Book exit = system_v1 sim(mode 1, 15 % stop, trail clip(12 × ATR%, 15, 60) %, 60 bars, 15 bp each side)",
+  "events": "E1 rows of research_out/system_v1/data/cands.parquet (kind E1: earn_timing HIGH, AR >= 2.9523, Book21.ok), all years",
+  "shock": "same-size shocks without a report, EARN_E123_V1 construction on bars_hist_2026 (>= 20 sessions from every anchor of any earnings event of the series), mapped to the lake by (sym, d)",
+  "spy": "SPY closes from massive grouped_daily_1d",
+  "repo_head_at_seal": "0c5fc9ae"
+ },
+ "account": {
+  "size": "each entry = 2.5 % of the account equity at the previous close; max 40 open positions; one per ticker; no sector cap; candidates of a day enter in a seeded random order; when 40 are open, later candidates are skipped",
+  "funding": "OVERLAY: idle capital is held in SPY (daily close-to-close return); an entry is funded from the SPY sleeve at the previous close value, exit proceeds return to it at the exit day's close. SLEEVE: idle capital earns 0",
+  "marking": "open positions are marked at each day's close; exit proceeds = entry value × (1 + Book return)"
+ },
+ "arms": {
+  "E1_OVERLAY": "E1, OVERLAY (H1)", "E1_SLEEVE": "E1, SLEEVE (H2)",
+  "PLACEBO_OVERLAY / PLACEBO_SLEEVE": "random Book21.ok lake rows with finite ATR, the same count per day as E1 (5 draws × 10 seeds, offset 0) — control",
+  "SHOCK_OVERLAY / SHOCK_SLEEVE": "report-less shocks — control",
+  "E1_OVERLAY_1.5 / E1_OVERLAY_5": "size 1.5 % (max 66) and 5 % (max 20) — descriptive"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "lake end"],
+             "rule": "one continuous account per path 2004-01-02 (+ offset) → lake end; window metrics are cut from that curve"},
+ "tests": {"H1": "E1_OVERLAY Sharpe > SPY Sharpe in >= 40/50 paths AND median CAGR > SPY CAGR, in MINE and in VERIFY",
+           "H2": "E1_SLEEVE median Sharpe >= SPY Sharpe in MINE and in VERIFY", "k": 2},
+ "first_test": "MINE: E1_OVERLAY Sharpe > SPY Sharpe in < 25/50 paths → STOP (final for both; numbers still reported)",
+ "bar": "H1 SUPPORTED / NULL; H2 SUPPORTED / NULL; controls and HOLDOUT descriptive",
+ "action": "nothing changes; SUPPORTED → propose a forward paper book (user ✅)",
+ "seed": 20261124
+}
