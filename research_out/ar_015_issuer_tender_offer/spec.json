@@ -1,0 +1,46 @@
+{
+ "name": "AR_015_ISSUER_TENDER_OFFER",
+ "sealed": "2026-11-29",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I030",
+ "question": "After a company files its first issuer tender offer statement in a year (SC TO-I: fixed-price or Dutch-auction self-tender for its own securities), does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "A company that tenders for its own shares at a premium is buying what management believes is undervalued, with real cash at stake (a costly, credible signal). Shareholders who tender or sell into the offer lose to holders as the undervaluation corrects; the market under-reacts because offer terms look like a one-off capital event rather than information about value.",
+ "source": "Lakonishok & Vermaelen (1990) JF 'Anomalous price behavior around repurchase tender offers'; Comment & Jarrell (1991) JF; Peyer & Vermaelen (2009) RFS 'The nature and persistence of buyback anomalies'",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (forms SC TO-I, SC 13E4; filingDate; amendments / SC TO-C / SC TO-T not used)",
+  "data/cik_map.parquet = research_out/delist_v1/data/ref_tickers.parquet ticker→CIK (incl. delisted, static)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Original issuer tender offer statements (SC TO-I, pre-2000 SC 13E4; no amendments) listed under a CIK. Qualifying = no other such statement on the CIK in the prior 365 calendar days (same-day duplicates = one event). Event d = first chain bar strictly after filingDate and ≤ filingDate + 7 days; Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M). Option-exchange / odd-lot / convertible tenders on SC TO-I are not separable from metadata and are kept (dilution toward 0).",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_TO": {
+    "side": 1,
+    "definition": "first issuer self-tender statement on the company in 365 d, event the first session after the filing date → booster"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "92c760374a0f5adc89342ca96aa143d278a742884d65d7b2837ee06aaa32ab2c",
+ "events_sha256": "fa44383aa0e1cd52f6dc90a58f2c183e3c12a1635dd8f5d4ca83c160c4aac487",
+ "contract": "PASS 2026-11-29 22:10 causality {'cut': '2010-06-30', 'full_before_cut': 278, 'until_before_cut': 278, 'only_full': 0, 'only_until': 0}",
+ "critic": "novelty: grep tender/buyback/repurchase/SC TO across research_out SPEC/py and LEDGER = nothing; AR_013 (13D, subject side) and AR_014 (NT notices) used submissions.zip for different forms. Not a knob of AR_001-014. Pre-seal count (features only, --until 2012-12-31): 343 liquid events 2004-12 (26-61/yr) — near the 300 floor, so k=1, no sub-arms. Known dilution: employee option-exchange offers (2009 wave, 45 events) cannot be filtered from submissions metadata. Entry the open after the first post-filing session: skips the announcement move (Lakonishok-Vermaelen drift is post-expiration, so a 60-bar trade covers the offer period + early post-expiry)."
+}
