@@ -1,0 +1,76 @@
+[   38s] outcomes {'A': 0.048, 'B': -0.047, 'C': -0.045}
+[   38s] rows 67 tokens 1415
+[   45s] ACC-exit {'tokens': 7, 'exclusive': True, 'events': 13524282} {'A': (1, 2), 'B': (1, 5), 'C': (0, 4)}
+[   47s] ANAT {'tokens': 21, 'exclusive': False, 'events': 29528587} {'A': (0, 0), 'B': (2, 0), 'C': (0, 0)}
+[   47s] B {'tokens': 11, 'exclusive': False, 'events': 2392770} {'A': (2, 0), 'B': (1, 0), 'C': (0, 0)}
+[   53s] BW {'tokens': 46, 'exclusive': False, 'events': 75253454} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   54s] CCI {'tokens': 9, 'exclusive': False, 'events': 4353111} {'A': (5, 0), 'B': (3, 0), 'C': (3, 0)}
+[   54s] CISD {'tokens': 7, 'exclusive': False, 'events': 572368} {'A': (4, 0), 'B': (3, 0), 'C': (4, 0)}
+[   56s] COMBO {'tokens': 16, 'exclusive': False, 'events': 28799191} {'A': (7, 0), 'B': (9, 0), 'C': (4, 0)}
+[   56s] CTX {'tokens': 11, 'exclusive': False, 'events': 3879350} {'A': (1, 0), 'B': (1, 0), 'C': (0, 0)}
+[   56s] D {'tokens': 6, 'exclusive': False, 'events': 2037856} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   59s] DCOL {'tokens': 4, 'exclusive': True, 'events': 399821} {'A': (0, 4), 'B': (0, 1), 'C': (0, 1)}
+[   59s] DSIG {'tokens': 15, 'exclusive': False, 'events': 7941951} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   64s] ECHO {'tokens': 88, 'exclusive': False, 'events': 53055971} {'A': (5, 0), 'B': (7, 0), 'C': (6, 0)}
+[   65s] EDGE {'tokens': 100, 'exclusive': False, 'events': 15443603} {'A': (28, 0), 'B': (20, 0), 'C': (6, 0)}
+[   70s] EMA {'tokens': 12, 'exclusive': False, 'events': 76546318} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   70s] F {'tokens': 11, 'exclusive': False, 'events': 4777792} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   72s] FLY {'tokens': 13, 'exclusive': False, 'events': 26034649} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   74s] FRI {'tokens': 3, 'exclusive': True, 'events': 313316} {'A': (0, 1), 'B': (0, 0), 'C': (0, 2)}
+[   74s] G {'tokens': 6, 'exclusive': False, 'events': 702353} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   74s] GOG {'tokens': 15, 'exclusive': False, 'events': 1934836} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   76s] GR {'tokens': 18, 'exclusive': False, 'events': 27506846} {'A': (4, 0), 'B': (1, 0), 'C': (1, 0)}
+[   83s] L {'tokens': 25, 'exclusive': False, 'events': 78294940} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[   83s] L34G {'tokens': 5, 'exclusive': False, 'events': 1397098} {'A': (1, 0), 'B': (2, 0), 'C': (0, 0)}
+[   87s] L5 {'tokens': 39, 'exclusive': False, 'events': 51713714} {'A': (12, 0), 'B': (9, 0), 'C': (7, 0)}
+[   89s] LBRK {'tokens': 6, 'exclusive': True, 'events': 91} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   89s] LEAD {'tokens': 4, 'exclusive': False, 'events': 21517} {'A': (3, 0), 'B': (2, 0), 'C': (0, 0)}
+[   94s] LVX {'tokens': 45, 'exclusive': False, 'events': 51416757} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[   94s] MTF {'tokens': 6, 'exclusive': False, 'events': 5453525} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   94s] OSC {'tokens': 6, 'exclusive': False, 'events': 2491510} {'A': (4, 0), 'B': (3, 0), 'C': (4, 0)}
+[   98s] OVD {'tokens': 54, 'exclusive': False, 'events': 43047941} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   98s] P {'tokens': 6, 'exclusive': False, 'events': 1529350} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   98s] PARA {'tokens': 8, 'exclusive': False, 'events': 3988140} {'A': (6, 0), 'B': (0, 0), 'C': (0, 0)}
+[  116s] PHYS {'tokens': 94, 'exclusive': False, 'events': 228703977} {'A': (10, 0), 'B': (9, 0), 'C': (8, 0)}
+[  119s] PV {'tokens': 60, 'exclusive': False, 'events': 40665700} {'A': (3, 0), 'B': (0, 0), 'C': (0, 0)}
+[  123s] R2 {'tokens': 4, 'exclusive': True, 'events': 9265851} {'A': (0, 6), 'B': (0, 4), 'C': (0, 0)}
+[  123s] RLH {'tokens': 5, 'exclusive': False, 'events': 2101401} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[  126s] RSI {'tokens': 4, 'exclusive': True, 'events': 5885083} {'A': (2, 8), 'B': (1, 7), 'C': (1, 6)}
+[  127s] SEQ/ENS {'tokens': 11, 'exclusive': False, 'events': 12369045} {'A': (3, 0), 'B': (2, 0), 'C': (2, 0)}
+[  132s] SFX {'tokens': 22, 'exclusive': False, 'events': 80985234} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  142s] SHAPE {'tokens': 181, 'exclusive': False, 'events': 117600106} {'A': (30, 0), 'B': (20, 0), 'C': (7, 0)}
+[  143s] TURN {'tokens': 4, 'exclusive': False, 'events': 5859604} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  146s] TZ {'tokens': 56, 'exclusive': False, 'events': 46597058} {'A': (3, 0), 'B': (3, 0), 'C': (3, 0)}
+[  151s] U/DN {'tokens': 18, 'exclusive': True, 'events': 2434651} {'A': (0, 49), 'B': (0, 40), 'C': (2, 27)}
+[  164s] UDN★ {'tokens': 65, 'exclusive': False, 'events': 168488393} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[  165s] ULT {'tokens': 17, 'exclusive': False, 'events': 10510448} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  166s] VABS {'tokens': 8, 'exclusive': False, 'events': 3468273} {'A': (2, 0), 'B': (1, 0), 'C': (0, 0)}
+[  166s] VOL {'tokens': 3, 'exclusive': False, 'events': 107615} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  175s] VOL7 {'tokens': 142, 'exclusive': False, 'events': 122416479} {'A': (14, 0), 'B': (6, 0), 'C': (3, 0)}
+[  177s] VOLB {'tokens': 10, 'exclusive': False, 'events': 26913550} {'A': (2, 0), 'B': (0, 0), 'C': (0, 0)}
+[  183s] W2 {'tokens': 6, 'exclusive': True, 'events': 13524282} {'A': (0, 26), 'B': (0, 8), 'C': (0, 8)}
+[  185s] WK {'tokens': 2, 'exclusive': True, 'events': 1812064} {'A': (1, 0), 'B': (0, 1), 'C': (0, 1)}
+[  190s] WYC {'tokens': 8, 'exclusive': True, 'events': 13524373} {'A': (4, 9), 'B': (2, 4), 'C': (2, 2)}
+[  192s] WYC2 {'tokens': 15, 'exclusive': False, 'events': 17081047} {'A': (4, 0), 'B': (3, 0), 'C': (1, 0)}
+[  192s] sig_260308 {'tokens': 1, 'exclusive': False, 'events': 277777} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_3g {'tokens': 1, 'exclusive': False, 'events': 24041} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_blue {'tokens': 2, 'exclusive': False, 'events': 508672} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_buy {'tokens': 1, 'exclusive': False, 'events': 209022} {'A': (1, 0), 'B': (1, 0), 'C': (1, 0)}
+[  192s] sig_ca {'tokens': 1, 'exclusive': False, 'events': 856523} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_cd {'tokens': 1, 'exclusive': False, 'events': 399360} {'A': (1, 0), 'B': (1, 0), 'C': (1, 0)}
+[  192s] sig_cw {'tokens': 1, 'exclusive': False, 'events': 269868} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_flp_up {'tokens': 1, 'exclusive': False, 'events': 608852} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_org_up {'tokens': 1, 'exclusive': False, 'events': 399821} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_seq_bcont {'tokens': 1, 'exclusive': False, 'events': 316146} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_svs {'tokens': 1, 'exclusive': False, 'events': 610535} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] sig_va {'tokens': 1, 'exclusive': False, 'events': 472858} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  193s] ⛰ {'tokens': 5, 'exclusive': False, 'events': 14627002} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  195s] ⟲ROW {'tokens': 19, 'exclusive': False, 'events': 24326855} {'A': (2, 0), 'B': (1, 0), 'C': (1, 0)}
+[  196s] 🔄W {'tokens': 20, 'exclusive': False, 'events': 5358950} {'A': (1, 0), 'B': (1, 0), 'C': (1, 0)}
+[  209s] A 2022-26 own-exit decile own-excess: [-0.427, -0.184, -0.247, nan, -0.132, nan, nan, 0.065, 0.468, 0.847] | top−bottom 1.27 | win 48.8 → 49.4
+[  213s] A 2004-21 (in-sample) own-exit decile own-excess: [-0.541, -0.367, -0.255, -0.144, nan, -0.049, 0.125, 0.177, 0.366, 0.779] | top−bottom 1.32 | win 50.1 → 53.2
+[  214s] B 2022-26 own-exit decile own-excess: [-0.566, -0.309, -0.038, -0.057, nan, nan, 0.098, nan, 0.345, 0.317] | top−bottom 0.88 | win 40.5 → 38.3
+[  217s] B 2004-21 (in-sample) own-exit decile own-excess: [-0.513, -0.296, -0.194, -0.134, 0.012, nan, 0.096, nan, 0.333, 0.572] | top−bottom 1.08 | win 44.4 → 44.4
+[  217s] C 2022-26 own-exit decile own-excess: [-0.307, 0.151, nan, nan, nan, -0.018, nan, nan, nan, 0.294] | top−bottom 0.6 | win 44.1 → 44.7
+[  220s] C 2004-21 (in-sample) own-exit decile own-excess: [-0.462, -0.243, nan, nan, nan, 0.033, nan, nan, nan, 0.349] | top−bottom 0.81 | win 45.6 → 47.9
+[  220s] end
