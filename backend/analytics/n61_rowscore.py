@@ -1,6 +1,7 @@
 """N6.1 — 🎚 row scores A / B / C (2026-11-29, user "1 da 2 ertad gaakete … B da C score mainc gvqondes").
 
-Applies the FROZEN points of research_out/row_score3/frozen_points.json (built once by research_out/row_score3/freeze.py from 2004-21
+Applies the FROZEN points of research_out/row_score3/frozen_points.json — since 2026-11-30 the v2 set (freeze_v2.py, all 20-year Table rows,
+86 rows; user "iyos axali"; v1 kept as frozen_points_v1.json) — built once from 2004-21
 only; RESULT_RAW.md) to every lake-eligible bar: row vote = the longest matching counted 2/3/4-bar sequence of an exclusive row, else
 Σ token tiers clipped to [−2, +2]; score = Σ row votes. Causal: a bar's score uses its own marks and the previous bars' marks only.
 Points never change here — a new point set is a new study. Writes analytics_lake/row_score.parquet and <repo>/data/row_score.parquet
@@ -83,3 +84,42 @@ def build(log=print):
 
 if __name__ == "__main__":
     build()
+
+
+def explain(sym: str, d: str | None = None, st=None) -> dict:
+    """Which rows / tokens / sequences make a bar's A / B / C score (same rules as scores(), LIQUID mask)."""
+    st = st or Store.get(); F = json.load(open(FROZEN))
+    B = pd.read_parquet(paths.BARS, columns=["sym", "d", "close", "avg_vol_20d", "atr_14"])
+    rows_ = np.flatnonzero(B.sym.to_numpy() == sym.upper())
+    if not len(rows_): return {"error": "no such symbol"}
+    ds = B.d.astype(str).to_numpy()[rows_]
+    i = int(rows_[-1] if d is None else rows_[np.searchsorted(ds, d, side="right") - 1])
+    c = B.close.to_numpy(float); liq = (c >= 8) & (c * B.avg_vol_20d.to_numpy(float) >= 3e6) & np.isfinite(B.atr_14.to_numpy(float))
+    tid = np.asarray(st.tid)
+    win = [i - k for k in range(3, -1, -1) if i - k >= 0 and tid[i - k] == tid[i] and liq[i - k]]   # oldest … t (liquid chain only)
+    out = {"sym": sym.upper(), "d": str(ds[np.searchsorted(rows_, i)]) if False else str(B.d.iat[i])[:10], "scores": {}, "rows": {}}
+    has = {}
+    for f, info in F["rows"].items():
+        present = {}
+        for j, n in enumerate(info["tokens"]):
+            if n not in st.idx: continue
+            r = st.atom_rows(n); hit = [x for x in win if np.searchsorted(r, x) < len(r) and r[np.searchsorted(r, x)] == x]
+            for x in hit: present.setdefault(x, []).append(j)
+        has[f] = present
+    for s in ("A", "B", "C"):
+        P = F["points"][s]; tot = 0; parts = []
+        for f, info in F["rows"].items():
+            toks = info["tokens"]; now = has[f].get(i, [])
+            tv = [(toks[j], P["tokens"].get(toks[j], 0)) for j in now]
+            vote = int(np.clip(sum(t for _, t in tv), -2, 2)); via = None
+            if info["exclusive"] and P["seqs"].get(f) and now:
+                last = {x: has[f].get(x, [None])[-1] for x in win}
+                for q in sorted(P["seqs"][f], key=lambda q: len(q["idx"])):
+                    L = len(q["idx"]); bars = win[-L:]
+                    if len(bars) == L and bars[-1] == i and all(last.get(x) == q["idx"][k] for k, x in enumerate(bars)):
+                        vote, via = q["tier"], q["seq"]
+            if vote or any(t for _, t in tv):
+                parts.append({"row": f, "vote": vote, "tokens": [[n.split(":", 1)[-1], t] for n, t in tv if t], "seq": via})
+            tot += vote
+        out["scores"][s] = tot; out["rows"][s] = sorted(parts, key=lambda p: -abs(p["vote"]))
+    return out
