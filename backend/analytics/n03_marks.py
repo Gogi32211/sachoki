@@ -83,7 +83,13 @@ def _year(V3, era, y, sig, idx, idx2, M, log):
         if glob.glob(tsrc):
             E = dc.execute(f"select ticker, date, \"row\", token from '{tsrc}' where date between '{y}-01-01' and '{y}-12-31'").fetchdf()
             E["i"] = key.reindex(pd.MultiIndex.from_arrays([E.ticker, E.date.str[:10]])).to_numpy(); E = E.dropna(subset=["i"])
-            kk = ("T|" + E["row"] + "|" + E.token.astype(str)).map(idx); m = kk.notna()
+            kk = ("T|" + E["row"] + "|" + E.token.astype(str)).map(idx)
+            # a hist TABLE part of a row that lives as an EXTRA row in prod (📶 / 📶W / P/D / CONF, rows_a_hist stage 5-6) →
+            # the prod mark name '<row>:<token>', so both eras land in ONE mark
+            ex = kk.isna() & E["row"].isin(list(V3.EXTRA))
+            if ex.any():
+                kk[ex] = (E["row"][ex] + ":" + E.token[ex].astype(str)).map(idx)
+            m = kk.notna()
             parts.append(sparse.csr_matrix((np.ones(int(m.sum()), np.int32), (E.i[m].to_numpy().astype(np.int64), kk[m].to_numpy().astype(np.int64))), shape=(len(df), M)))
         dc.close()
     finally:
