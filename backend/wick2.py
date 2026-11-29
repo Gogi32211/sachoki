@@ -58,10 +58,39 @@ def compute(o, h, l, c) -> list[dict | None]:
     return out
 
 
+# ⤒R (2026-11-29, user DAC/ADSK screenshots: "pirveli bari fitili gasrolili zemot, rejectioni … shemdegi kargi dadebiti bari"):
+# bar 1 = upper-wick rejection, bar 2 = full-bodied green bar closing above bar 1's high. Stamped on bar 2. Thresholds loosened
+# after ADSK 2026-06-25/26 (user "06.26 ic unda moxvedriliyo"): bar-1 range 0.8 → 0.5 ATR, bar-2 body 0.7 → 0.4 ATR.
+# Display only: the sealed UPWICK_RECLAIM_V1 (0.8 / 0.7 version, seal ea01c552d6a6362f) was 0/2 STOP — −0.32 vs the L500 market.
+UWR_WICK, UWR_BODY1, UWR_RNG1, UWR_BODY2, UWR_BODY2_ATR = 0.50, 0.35, 0.5, 0.60, 0.4
+
+
+def compute_uwr(o, h, l, c) -> list[dict | None]:
+    o, h, l, c = (np.asarray(x, float) for x in (o, h, l, c))
+    n = len(c); out: list[dict | None] = [None] * n
+    if n < 2:
+        return out
+    atr = _atr(h, l, c); R = h - l; body = np.abs(c - o); top = np.maximum(o, c)
+    for i in range(1, n):
+        j = i - 1
+        if not (R[i] > 0 and R[j] > 0 and atr[i] > 0 and atr[j] > 0) or not np.isfinite([o[i], h[i], l[i], c[i], o[j], h[j], l[j], c[j]]).all():
+            continue
+        w1 = (h[j] - top[j]) / R[j]
+        if w1 >= UWR_WICK and body[j] / R[j] <= UWR_BODY1 and R[j] >= UWR_RNG1 * atr[j] \
+                and c[i] > o[i] and body[i] / R[i] >= UWR_BODY2 and body[i] >= UWR_BODY2_ATR * atr[i] and c[i] > h[j]:
+            out[i] = {"uwr": True, "uwr_w1": int(round(100 * w1)), "uwr_b1": int(round(100 * body[j] / R[j])),
+                      "uwr_b2": int(round(100 * body[i] / R[i])), "uwr_hi1": round(float(h[j]), 4)}
+    return out
+
+
 def attach_bars(result: list, ticker: str | None = None) -> None:
     if len(result) < 2:
         return
     g = lambda k: [float(b.get(k) or np.nan) for b in result]
-    for b, d in zip(result, compute(g("open"), g("high"), g("low"), g("close"))):
+    o, h, l, c = g("open"), g("high"), g("low"), g("close")
+    for b, d in zip(result, compute(o, h, l, c)):
+        if d:
+            b.update(d)
+    for b, d in zip(result, compute_uwr(o, h, l, c)):
         if d:
             b.update(d)

@@ -1405,15 +1405,19 @@ const ROWS = [
     // wicks, relative rule (backend/wick2.py). The WICK row's WP↑ / WP↓ is the strict Pine 3112_2C version (wk2_strict).
     key: 'wick2',
     label: '🕯 W2',
-    getSigs: (b) => (b.wk2 ? [`${b.wk2}${b.wk2_pos}`] : []),
-    sigTitle: (s, b) => !b?.wk2 ? '' : `🕯 W2 — ორი ბარი საპირისპირო ფითილებით: ${b.wk2 === '↑↓'
+    getSigs: (b) => [...(b.wk2 ? [`${b.wk2}${b.wk2_pos}`] : []), ...(b.uwr ? ['⤒R'] : [])],
+    sigTitle: (s, b) => s === '⤒R' ? `⤒R — ზედა ფითილით უკუგდება, მერე დიდი მწვანე ბარი, რომელიც მას ზემოდან ხურავს\n`
+      + `1-ლი ბარი: ზედა ფითილი ${b.uwr_w1} % · სხეული ${b.uwr_b1} % · მე-2 ბარი: მწვანე, სხეული ${b.uwr_b2} %, დახურვა > ${b.uwr_hi1}\n`
+      + 'წესი: ფითილი ≥ 50 %, სხეული ≤ 35 %, დიაპაზონი ≥ 0.5 ATR → მწვანე, სხეული ≥ 60 % და ≥ 0.4 ATR, დახურვა 1-ლის მაქსიმუმზე მაღლა.\n'
+      + '⚠️ მხოლოდ ჩვენება: 20 წლის დალუქული ტესტი (UPWICK_RECLAIM_V1, მკაცრი 0.8/0.7 ვერსია) 0/2 — ბაზარზე −0.32 %, 18-დან 5 წელი +. CSV: UWR.'
+      : !b?.wk2 ? '' : `🕯 W2 — ორი ბარი საპირისპირო ფითილებით: ${b.wk2 === '↑↓'
       ? 'ჯერ ზედა ფითილი (ზემოთ უარყვეს), მერე ქვედა (ქვემოთ უარყვეს)' : 'ჯერ ქვედა ფითილი (ქვემოთ უარყვეს), მერე ზედა (ზემოთ უარყვეს)'}\n`
       + `ფითილები: 1-ლი ბარი ${b.wk2_w1} % · მე-2 ბარი ${b.wk2_w2} % (ბარის დიაპაზონიდან)\n`
       + `მე-2 ბარის სხეული: ${b.wk2_pos === '▲' ? 'მთლიანად 1-ლის სხეულის ზემოთ' : b.wk2_pos === '▼' ? 'მთლიანად 1-ლის სხეულის ქვემოთ' : 'ეფარება 1-ლის სხეულს'}`
       + ` · ფერები ${b.wk2_col === '++' ? 'ზრდა → ზრდა' : b.wk2_col === '−−' ? 'ვარდნა → ვარდნა' : b.wk2_col === '−+' ? 'ვარდნა → ზრდა' : 'ზრდა → ვარდნა'}\n`
       + `${b.wk2_strict ? 'მკაცრი წესიც (WICK row WP) ემთხვევა.\n' : 'მკაცრი WP არ ემთხვევა (ფითილი < 40 % ან სხეული > 55 %).\n'}`
       + 'წესი: ფითილი ≥ 1.5 × საპირისპიროზე, ≥ 20 % დიაპაზონის, ≥ 0.15 ATR. აღწერაა, გაუზომავი. CSV: W2*.',
-    chipCls: (s, b) => b?.wk2_strict ? 'bg-sky-800 text-sky-50 font-bold' : s.startsWith('↑↓') ? 'bg-sky-950 text-sky-300' : 'bg-rose-950 text-rose-300',
+    chipCls: (s, b) => s === '⤒R' ? 'bg-emerald-950 text-emerald-300' : b?.wk2_strict ? 'bg-sky-800 text-sky-50 font-bold' : s.startsWith('↑↓') ? 'bg-sky-950 text-sky-300' : 'bg-rose-950 text-rose-300',
   },
   // SETUP row (A / SM / N / MX from gog_engine) REMOVED 2026-07-30 — all four measured and
   // all four empty. Path-sim, 6yr, $21-377, baseline −0.63/win 48.4:
@@ -3318,7 +3322,7 @@ export default function SuperchartPanel({
       'FURIE128','FURIE128_R2','FURIE128_RMS','FURIE128_Z','FURIE128_SKILL','FURIE128_PER','FURIE128_PHASE','FURIE_X',
       'FURIE12','FURIE12_R2','FURIE12_RMS','FURIE12_Z','FURIE12_SKILL','FURIE64','FURIE64_R2','FURIE64_RMS','FURIE64_Z','FURIE64_SKILL','FURIE_X4',
       // 🕯 W2 (2026-11-04): opposite dominant wicks on two bars (↑↓ / ↓↑), bar-2 body vs bar-1 body, colours, wick %s, strict WP too
-      'W2','W2_POS','W2_COL','W2_W1','W2_W2','W2_STRICT',
+      'W2','W2_POS','W2_COL','W2_W1','W2_W2','W2_STRICT','UWR',
       // 📦 BOX (2026-11-08): wide high base — position third, first lower-third close, box high / low, range %, age
       'BOX','BOX_FIRST','BOX_HI','BOX_LO','BOX_RNG','BOX_AGE',
       // 〰 RSI coil (2026-11-12): 1D coil-retest signal, min 1H RSI over the retest days, 🌊 washout (< 25)
@@ -3647,7 +3651,7 @@ export default function SuperchartPanel({
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
-      b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '',
+      b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '', b.uwr ? 1 : '',
       b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
       b.rc ? 1 : '', b.rc_h1 ?? '', b.rc ? (b.rc_wash ? 1 : 0) : '', b.rc_h4 ?? '', b.rc ? (b.rc_wash4 ? 1 : 0) : '',
       b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '), b.tr_phase ?? '', b.tr_type ?? '',
