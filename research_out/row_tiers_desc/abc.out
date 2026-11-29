@@ -1,0 +1,39 @@
+[   37s] frame 32799271 eligible 14401620
+[   37s] B done
+[   38s] C done
+[   40s] bar_line5:PB 2161627
+[   41s] bar_line5:PB-R2D 1219193
+[   41s] bar_line5:PB-R2H 2748939
+[   41s] bar_line5:PB-R2L 565744
+[   41s] bar_line5:PB-R2X 297878
+[   41s] bar_line5:PS 1668911
+[   41s] bar_line5:PS-R2D 273489
+[   41s] bar_line5:PS-R2H 592048
+[   42s] bar_line5:PS-R2L 1068998
+[   42s] bar_line5:PS-R2X 666592
+[   42s] bar_line5:VR-PB 30235
+[   42s] bar_line5:VR-PB-R2D 7786
+[   42s] bar_line5:VR-PB-R2H 14400
+[   42s] bar_line5:VR-PB-R2L 20575
+[   42s] bar_line5:VR-PB-R2X 11707
+[   42s] bar_line5:VR-PS 340069
+[   42s] bar_line5:VR-PS-R2D 22023
+[   42s] bar_line5:VR-PS-R2H 31641
+[   42s] bar_line5:VR-PS-R2L 536187
+[   42s] bar_line5:VR-PS-R2X 283092
+[   42s] bar_line5:VX-PB 10513
+[   42s] bar_line5:VX-PB-R2D 6748
+[   42s] bar_line5:VX-PB-R2H 19217
+[   42s] bar_line5:VX-PB-R2L 16939
+[   42s] bar_line5:VX-PB-R2X 5653
+[   42s] bar_line5:VX-PS 47167
+[   42s] bar_line5:VX-PS-R2D 18964
+[   42s] bar_line5:VX-PS-R2H 1483
+[   42s] bar_line5:VX-PS-R2L 696978
+[   42s] bar_line5:VX-PS-R2X 139577
+[   42s] A5 {'tokens': 30, 'rho_0412_vs_1321': 0.6, 'rho_0421_vs_2226': 0.71, 'spread_0421': 0.87, 'ALL': {'04-12': {'n': 5076525, 'mean': -0.246, 'med': -0.184, 'win': 47.9, 'own': -0.0}, '13-21': {'n': 6068298, 'mean': -0.184, 'med': -0.153, 'win': 48.1, 'own': -0.0}, '22-26': {'n': 3242204, 'mean': -0.337, 'med': -0.284, 'win': 46.9, 'own': -0.0}}}
+[   42s] A10 {'tokens': 30, 'rho_0412_vs_1321': 0.73, 'rho_0421_vs_2226': 0.62, 'spread_0421': 1.25, 'ALL': {'04-12': {'n': 5070095, 'mean': -0.17, 'med': -0.006, 'win': 49.9, 'own': 0.0}, '13-21': {'n': 6061596, 'mean': -0.016, 'med': -0.002, 'win': 50.0, 'own': -0.0}, '22-26': {'n': 3237361, 'mean': -0.348, 'med': -0.283, 'win': 47.9, 'own': 0.0}}}
+[   42s] A20 {'tokens': 30, 'rho_0412_vs_1321': 0.64, 'rho_0421_vs_2226': 0.73, 'spread_0421': 1.56, 'ALL': {'04-12': {'n': 5057274, 'mean': -0.024, 'med': 0.288, 'win': 51.6, 'own': 0.0}, '13-21': {'n': 6048566, 'mean': 0.281, 'med': 0.263, 'win': 51.5, 'own': -0.0}, '22-26': {'n': 3228098, 'mean': -0.274, 'med': -0.376, 'win': 48.1, 'own': -0.0}}}
+[   42s] B {'tokens': 30, 'rho_0412_vs_1321': 0.68, 'rho_0421_vs_2226': 0.64, 'spread_0421': 1.29, 'ALL': {'04-12': {'n': 5057274, 'mean': -0.087, 'med': -1.136, 'win': 45.3, 'own': 0.0}, '13-21': {'n': 6048566, 'mean': 0.098, 'med': -0.928, 'win': 45.5, 'own': -0.0}, '22-26': {'n': 3228098, 'mean': -0.256, 'med': -2.82, 'win': 40.8, 'own': 0.0}}}
+[   42s] C {'tokens': 30, 'rho_0412_vs_1321': 0.69, 'rho_0421_vs_2226': 0.69, 'spread_0421': 1.1, 'ALL': {'04-12': {'n': 5057274, 'mean': 0.01, 'med': -0.777, 'win': 47.1, 'own': 0.0}, '13-21': {'n': 6048566, 'mean': 0.006, 'med': -0.6, 'win': 47.3, 'own': -0.0}, '22-26': {'n': 3228098, 'mean': -0.225, 'med': -2.118, 'win': 44.1, 'own': 0.0}}}
+[   42s] end
