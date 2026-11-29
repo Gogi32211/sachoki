@@ -1,0 +1,90 @@
+[   37s] ALL bars (years positive / counted): {'A': '11/18', 'B': '10/18', 'C': '11/18'}
+[   37s] rows 86 tokens 7744
+[   38s] 523 {'tokens': 14, 'exclusive': False} {'A': (2, 0), 'B': (0, 0), 'C': (0, 0)}
+[   38s] 89↺ {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   45s] ACC-exit {'tokens': 7, 'exclusive': True} {'A': (0, 3), 'B': (0, 3), 'C': (0, 4)}
+[   47s] ANAT {'tokens': 21, 'exclusive': False} {'A': (8, 0), 'B': (4, 0), 'C': (1, 0)}
+[   47s] B {'tokens': 11, 'exclusive': False} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[   53s] BW {'tokens': 46, 'exclusive': False} {'A': (2, 0), 'B': (2, 0), 'C': (2, 0)}
+[   53s] CCI {'tokens': 9, 'exclusive': False} {'A': (3, 0), 'B': (3, 0), 'C': (4, 0)}
+[   53s] CISD {'tokens': 7, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (1, 0)}
+[   55s] COMBO {'tokens': 16, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (0, 0)}
+[   55s] CTX {'tokens': 11, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (3, 0)}
+[   55s] D {'tokens': 6, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   58s] DCOL {'tokens': 4, 'exclusive': True} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   58s] DSIG {'tokens': 15, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   63s] ECHO {'tokens': 88, 'exclusive': False} {'A': (5, 0), 'B': (5, 0), 'C': (5, 0)}
+[   64s] EDGE {'tokens': 100, 'exclusive': False} {'A': (22, 0), 'B': (22, 0), 'C': (22, 0)}
+[   70s] EMA {'tokens': 12, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (1, 0)}
+[   70s] F {'tokens': 11, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[   72s] FLY {'tokens': 13, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   74s] FRI {'tokens': 3, 'exclusive': True} {'A': (2, 1), 'B': (1, 1), 'C': (2, 0)}
+[   74s] G {'tokens': 6, 'exclusive': False} {'A': (2, 0), 'B': (1, 0), 'C': (0, 0)}
+[   74s] GOG {'tokens': 15, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   76s] GR {'tokens': 18, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[   83s] L {'tokens': 25, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   83s] L34G {'tokens': 5, 'exclusive': False} {'A': (2, 0), 'B': (1, 0), 'C': (0, 0)}
+[   87s] L5 {'tokens': 39, 'exclusive': False} {'A': (7, 0), 'B': (2, 0), 'C': (4, 0)}
+[   89s] LBRK {'tokens': 6, 'exclusive': True} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   89s] LEAD {'tokens': 4, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   93s] LVX {'tokens': 45, 'exclusive': False} {'A': (22, 0), 'B': (3, 0), 'C': (3, 0)}
+[   93s] MTF {'tokens': 6, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[   93s] OSC {'tokens': 6, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (2, 0)}
+[   97s] OVD {'tokens': 54, 'exclusive': False} {'A': (28, 0), 'B': (18, 0), 'C': (6, 0)}
+[   97s] P {'tokens': 6, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (1, 0)}
+[   97s] P/D {'tokens': 6, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (1, 0)}
+[   97s] PARA {'tokens': 8, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  116s] PHYS {'tokens': 94, 'exclusive': False} {'A': (16, 0), 'B': (10, 0), 'C': (6, 0)}
+[  119s] PV {'tokens': 60, 'exclusive': False} {'A': (9, 0), 'B': (3, 0), 'C': (0, 0)}
+[  123s] R2 {'tokens': 4, 'exclusive': True} {'A': (1, 3), 'B': (0, 6), 'C': (1, 3)}
+[  123s] RLH {'tokens': 5, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (0, 0)}
+[  126s] RSI {'tokens': 4, 'exclusive': True} {'A': (2, 5), 'B': (0, 13), 'C': (0, 18)}
+[  127s] SEQ/ENS {'tokens': 11, 'exclusive': False} {'A': (2, 0), 'B': (0, 0), 'C': (0, 0)}
+[  133s] SFX {'tokens': 22, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  142s] SHAPE {'tokens': 181, 'exclusive': False} {'A': (28, 0), 'B': (18, 0), 'C': (26, 0)}
+[  143s] TURN {'tokens': 4, 'exclusive': False} {'A': (2, 0), 'B': (1, 0), 'C': (2, 0)}
+[  146s] TZ {'tokens': 56, 'exclusive': False} {'A': (7, 0), 'B': (0, 0), 'C': (2, 0)}
+[  149s] U/DN {'tokens': 18, 'exclusive': True} {'A': (1, 17), 'B': (0, 21), 'C': (1, 21)}
+[  162s] UDN★ {'tokens': 65, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  162s] ULT {'tokens': 17, 'exclusive': False} {'A': (6, 0), 'B': (3, 0), 'C': (2, 0)}
+[  163s] VABS {'tokens': 8, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (1, 0)}
+[  163s] VOL {'tokens': 3, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (1, 0)}
+[  172s] VOL7 {'tokens': 142, 'exclusive': False} {'A': (10, 0), 'B': (0, 0), 'C': (2, 0)}
+[  174s] VOLB {'tokens': 10, 'exclusive': False} {'A': (2, 0), 'B': (0, 0), 'C': (0, 0)}
+[  180s] W2 {'tokens': 6, 'exclusive': True} {'A': (0, 28), 'B': (0, 15), 'C': (0, 6)}
+[  181s] WICK {'tokens': 4, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (1, 0)}
+[  183s] WK {'tokens': 2, 'exclusive': True} {'A': (1, 1), 'B': (0, 1), 'C': (1, 0)}
+[  189s] WYC {'tokens': 8, 'exclusive': True} {'A': (0, 5), 'B': (2, 6), 'C': (0, 4)}
+[  190s] WYC2 {'tokens': 15, 'exclusive': False} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[  190s] sig_260308 {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  190s] sig_3g {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[  190s] sig_blue {'tokens': 2, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[  190s] sig_buy {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  190s] sig_ca {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  190s] sig_cd {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  190s] sig_cw {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  190s] sig_flp_up {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  190s] sig_org_up {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  191s] sig_seq_bcont {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  191s] sig_svs {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  191s] sig_va {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  192s] ⛰ {'tokens': 5, 'exclusive': False} {'A': (2, 0), 'B': (0, 0), 'C': (0, 0)}
+[  194s] ⟲ROW {'tokens': 19, 'exclusive': False} {'A': (11, 0), 'B': (6, 0), 'C': (3, 0)}
+[  220s] 〰 FURIE {'tokens': 1354, 'exclusive': True} {'A': (70, 429), 'B': (54, 323), 'C': (75, 360)}
+[  221s] 〰 FURIE ×4 {'tokens': 525, 'exclusive': False} {'A': (28, 0), 'B': (16, 0), 'C': (15, 0)}
+[  266s] 〰 FURIE·12 {'tokens': 867, 'exclusive': True} {'A': (44, 440), 'B': (16, 286), 'C': (34, 295)}
+[  268s] 〰 FURIE·128 {'tokens': 1506, 'exclusive': False} {'A': (52, 0), 'B': (32, 0), 'C': (34, 0)}
+[  286s] 〰 FURIE·64 {'tokens': 1498, 'exclusive': True} {'A': (63, 393), 'B': (40, 309), 'C': (34, 373)}
+[  287s] 〰 RSI-C {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  287s] 🎬 მოქმედება {'tokens': 12, 'exclusive': False} {'A': (5, 0), 'B': (3, 0), 'C': (2, 0)}
+[  290s] 🏆 RS დღე {'tokens': 4, 'exclusive': True} {'A': (0, 6), 'B': (0, 6), 'C': (0, 6)}
+[  291s] 🏛 TR {'tokens': 96, 'exclusive': False} {'A': (17, 0), 'B': (6, 0), 'C': (12, 0)}
+[  298s] 🏛 ფაზა·ტიპი {'tokens': 58, 'exclusive': True} {'A': (12, 82), 'B': (7, 96), 'C': (5, 95)}
+[  300s] 📈E1 {'tokens': 2, 'exclusive': True} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  302s] 📦 BOX {'tokens': 4, 'exclusive': True} {'A': (1, 9), 'B': (0, 10), 'C': (0, 7)}
+[  305s] 📶 {'tokens': 186, 'exclusive': False} {'A': (25, 0), 'B': (14, 0), 'C': (21, 0)}
+[  305s] 📶W {'tokens': 184, 'exclusive': False} {'A': (13, 0), 'B': (6, 0), 'C': (7, 0)}
+[  306s] 🔄W {'tokens': 20, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[  306s] 🕯 W2 {'tokens': 7, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[  320s] frozen written
+freeze rc=0
