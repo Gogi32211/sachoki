@@ -94,3 +94,53 @@ def attach_bars(result: list, ticker: str | None = None) -> None:
     for b, d in zip(result, compute_uwr(o, h, l, c)):
         if d:
             b.update(d)
+
+
+# ── Ultra rows (2026-11-29, user "ultra screenershic damimate es signali da aseve csv failshic") ──
+_UWR_STORE: list = [0.0, {}]
+
+
+def latest_uwr_map(ttl: int = 1800) -> dict:
+    """{TICKER: {bar-2 date: fields}} for ⤒R on the last ~6 daily sessions of the app DB (read-only; atr_14 column)."""
+    import time
+    if _UWR_STORE[1] and time.time() - _UWR_STORE[0] < ttl:
+        return _UWR_STORE[1]
+    out: dict = {}
+    try:
+        import duckdb
+        from studio.paths import ANALYTICS_DB
+        with duckdb.connect(ANALYTICS_DB, read_only=True) as con:
+            df = con.execute("""
+                with d as (select distinct date from bars where ticker = 'SPY' order by date desc limit 7)
+                select upper(ticker) t, cast(date as varchar)[:10] d, any_value(open) o, any_value(high) h, any_value(low) l,
+                       any_value(close) c, any_value(atr_14) a
+                from bars where date >= (select min(date) from d) group by 1, 2 order by 1, 2""").fetchdf()
+        t = df.t.to_numpy(); o, h, l, c, a = (df[k].to_numpy(float) for k in ("o", "h", "l", "c", "a"))
+        R = h - l; body = np.abs(c - o); top = np.maximum(o, c)
+        for i in range(1, len(df)):
+            j = i - 1
+            if t[i] != t[j] or not (R[i] > 0 and R[j] > 0 and a[i] > 0 and a[j] > 0):
+                continue
+            w1 = (h[j] - top[j]) / R[j]
+            if w1 >= UWR_WICK and body[j] / R[j] <= UWR_BODY1 and R[j] >= UWR_RNG1 * a[j] \
+                    and c[i] > o[i] and body[i] / R[i] >= UWR_BODY2 and body[i] >= UWR_BODY2_ATR * a[i] and c[i] > h[j]:
+                out.setdefault(str(t[i]), {})[df.d.iat[i]] = {"uwr_w1": int(round(100 * w1)), "uwr_b2": int(round(100 * body[i] / R[i]))}
+    except Exception:
+        pass
+    _UWR_STORE[0], _UWR_STORE[1] = time.time(), out
+    return out
+
+
+def attach_latest(results: list) -> list:
+    """Ultra rows: uwr = ⤒R fired on the row's own scan date (bar 2 = that day); without a scan date, the newest session."""
+    m = latest_uwr_map()
+    newest = max((d for v in m.values() for d in v), default="")
+    for r in results:
+        ev = m.get((r.get("ticker") or "").upper())
+        if not ev:
+            continue
+        sd = str(r.get("scan_date") or r.get("vol15_date") or "")[:10] or newest
+        e = ev.get(sd)
+        if e:
+            r.update({"uwr": True, "uwr_date": sd, **e})
+    return results
