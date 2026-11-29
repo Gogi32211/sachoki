@@ -1,0 +1,21 @@
+[   41s] A5 1 {'seqs': 30, 'ranked': 3, 'keep': 100.0, 'adds': 0, 'adds_keep': None}
+[   41s] A5 2 {'seqs': 213, 'ranked': 23, 'keep': 91.3, 'adds': 8, 'adds_keep': 87.5}
+[   42s] A5 3 {'seqs': 636, 'ranked': 78, 'keep': 71.8, 'adds': 37, 'adds_keep': 70.3}
+[   44s] A5 4 {'seqs': 1187, 'ranked': 161, 'keep': 65.2, 'adds': 71, 'adds_keep': 47.9}
+[   45s] A10 1 {'seqs': 30, 'ranked': 7, 'keep': 85.7, 'adds': 0, 'adds_keep': None}
+[   45s] A10 2 {'seqs': 213, 'ranked': 57, 'keep': 78.9, 'adds': 21, 'adds_keep': 71.4}
+[   45s] A10 3 {'seqs': 636, 'ranked': 163, 'keep': 66.3, 'adds': 76, 'adds_keep': 57.9}
+[   48s] A10 4 {'seqs': 1187, 'ranked': 294, 'keep': 62.6, 'adds': 143, 'adds_keep': 52.4}
+[   48s] A20 1 {'seqs': 30, 'ranked': 11, 'keep': 100.0, 'adds': 0, 'adds_keep': None}
+[   49s] A20 2 {'seqs': 213, 'ranked': 68, 'keep': 79.4, 'adds': 33, 'adds_keep': 66.7}
+[   49s] A20 3 {'seqs': 636, 'ranked': 182, 'keep': 73.6, 'adds': 99, 'adds_keep': 62.6}
+[   52s] A20 4 {'seqs': 1187, 'ranked': 350, 'keep': 69.7, 'adds': 202, 'adds_keep': 58.4}
+[   52s] B 1 {'seqs': 30, 'ranked': 8, 'keep': 87.5, 'adds': 0, 'adds_keep': None}
+[   53s] B 2 {'seqs': 213, 'ranked': 50, 'keep': 76.0, 'adds': 17, 'adds_keep': 58.8}
+[   53s] B 3 {'seqs': 636, 'ranked': 157, 'keep': 71.3, 'adds': 70, 'adds_keep': 67.1}
+[   56s] B 4 {'seqs': 1187, 'ranked': 315, 'keep': 65.7, 'adds': 170, 'adds_keep': 51.8}
+[   56s] C 1 {'seqs': 30, 'ranked': 6, 'keep': 100.0, 'adds': 0, 'adds_keep': None}
+[   57s] C 2 {'seqs': 213, 'ranked': 41, 'keep': 78.0, 'adds': 13, 'adds_keep': 84.6}
+[   57s] C 3 {'seqs': 636, 'ranked': 114, 'keep': 73.7, 'adds': 50, 'adds_keep': 74.0}
+[   60s] C 4 {'seqs': 1187, 'ranked': 229, 'keep': 67.2, 'adds': 116, 'adds_keep': 56.0}
+[   60s] end
