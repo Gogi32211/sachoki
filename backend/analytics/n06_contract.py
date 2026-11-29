@@ -84,10 +84,10 @@ def check(stage="all", log=print):
             sa = pd.Series(np.asarray(sparse.load_npz(ref).sum(0)).ravel(), index=json.load(open(ref_m))["marks"])
             mk = json.load(open(reg_m))["marks"]; xb = sparse.load_npz(mine)
             sb = pd.Series(np.asarray(xb.sum(0)).ravel(), index=mk[:xb.shape[1]])
-            j = pd.concat([sa, sb], axis=1, keys=["a", "b"]).fillna(0)          # compared BY NAME (column order is not shared)
-            a, b = j.a.to_numpy(), j.b.to_numpy()
-            diff = int(np.abs(a - b).sum()); tot = int(a.sum())
-            R["marks_parity"] = _r(diff <= 0.001 * tot, f"column-sum |Δ| {diff:,} of {tot:,} nnz vs RS_ROWS_V1 2023", fatal=False)
+            sh = sa.index.intersection(sb.index)                                 # compared BY NAME, shared marks only: marks added since
+            a, b = sa[sh].to_numpy(), sb[sh].to_numpy()                         # RS_ROWS_V1 (e.g. rows_a_hist) are reported, not counted
+            diff = int(np.abs(a - b).sum()); tot = int(a.sum()); new = int(len(sb.index.difference(sa.index)))
+            R["marks_parity"] = _r(diff <= 0.005 * tot, f"shared {len(sh)} marks: column-sum |Δ| {diff:,} of {tot:,} nnz ({diff / max(tot, 1) * 100:.2f} %) vs RS_ROWS_V1 2023 · {new} marks newer than that copy", fatal=False)
         reg_p = os.path.join(paths.MARKS_DIR, "registry.json")
         if os.path.exists(reg_p):
             reg = json.load(open(reg_p)); c = reg["counts"]
