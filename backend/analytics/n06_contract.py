@@ -94,6 +94,7 @@ def check(stage="all", log=print):
             if "hist_2021" in c and "prod_2021" in c:
                 h = np.array(c["hist_2021"]["per_mark"]) / max(c["hist_2021"]["rows"], 1)
                 p = np.array(c["prod_2021"]["per_mark"]) / max(c["prod_2021"]["rows"], 1)
+                n_ = len(reg["marks"]); h = np.pad(h, (0, n_ - len(h))); p = np.pad(p, (0, n_ - len(p)))   # eras rebuilt separately → shorter per_mark
                 both = (h > 0) & (p > 0); ratio = p[both] / h[both]
                 two = [reg["marks"][j] for j in np.flatnonzero(both) if not (0.5 <= p[j] / h[j] <= 2)]
                 reg["two_era"] = two; json.dump(reg, open(reg_p, "w"))
