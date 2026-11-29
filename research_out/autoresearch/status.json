@@ -1,48 +1,19 @@
 {
- "at": "2026-11-28 22:10",
- "studies": 14,
+ "at": "2026-11-29 22:11",
+ "studies": 15,
  "verdicts": {
   "NULL": 5,
-  "STOP": 9
+  "STOP": 10
  },
  "queue": {
-  "done": 14,
+  "done": 15,
   "rejected_by_critic": 12,
-  "queued": 4
+  "queued": 3
  },
  "alpha_wealth": 0.008157,
  "verify_tests": 5,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-24 22:10",
-   "study": "ar_011_volume_shock_visibility",
-   "name": "AR_011_VOLUME_SHOCK_VISIBILITY",
-   "idea_id": "I022",
-   "question": "Among the day's liquid names on a Friday, do stocks whose last-week volume is in the top decile relative to their prior 10 weeks, while their 5-day price move is no larger than the day's median, out-perform (and bottom-decile volume names under-perform) the rest of the eligible universe over the Book 60-bar trade, with price band and ATR-quintile matched?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_VOL_SHOCK_HIGH": "STOP",
-    "H2_VOL_SHOCK_LOW": "STOP"
-   },
-   "mine": {
-    "H1_VOL_SHOCK_HIGH": {
-     "delta": 0.041,
-     "p_block": 0.35273,
-     "years_sign": "5/9",
-     "n": 27380
-    },
-    "H2_VOL_SHOCK_LOW": {
-     "delta": -0.101,
-     "p_block": 0.15137,
-     "years_sign": "6/9",
-     "n": 57797
-    }
-   },
-   "verify": null,
-   "wealth": 0.010202,
-   "minutes": 1.6
-  },
   {
    "at": "2026-11-26 05:18",
    "note": "guard busy: update_all.sh running (pid 45052), mem free 36%",
@@ -135,6 +106,28 @@
    "verify": null,
    "wealth": 0.008157,
    "minutes": 1.1
+  },
+  {
+   "at": "2026-11-29 22:11",
+   "study": "ar_015_issuer_tender_offer",
+   "name": "AR_015_ISSUER_TENDER_OFFER",
+   "idea_id": "I030",
+   "question": "After a company files its first issuer tender offer statement in a year (SC TO-I: fixed-price or Dutch-auction self-tender for its own securities), does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_TO": "STOP"
+   },
+   "mine": {
+    "H1_TO": {
+     "delta": -0.005,
+     "p_block": 0.5027,
+     "years_sign": "5/9",
+     "n": 333
+    }
+   },
+   "verify": null,
+   "wealth": 0.008157,
+   "minutes": 1.3
   }
  ]
 }

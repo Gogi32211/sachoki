@@ -1,0 +1,65 @@
+{
+ "name": "AR_015_ISSUER_TENDER_OFFER",
+ "seal": "4e6a8aa58b38ce87",
+ "run_at": "2026-11-29 22:10",
+ "stages": {
+  "MINE_join": {
+   "H1_TO": {
+    "events": 593,
+    "on_frame": 593,
+    "eligible": 338
+   }
+  },
+  "MINE": {
+   "H1_TO": {
+    "n": 333,
+    "n_base": 4954180,
+    "arm_A2": -0.006,
+    "base_A2": -0.001,
+    "delta": -0.005,
+    "median_arm": -0.723,
+    "median_base": -1.826,
+    "p_block": 0.5027,
+    "p_day": 0.48576,
+    "years": {
+     "2004": -0.933,
+     "2005": -1.837,
+     "2006": -3.063,
+     "2007": 0.725,
+     "2008": 3.072,
+     "2009": -0.221,
+     "2010": 2.179,
+     "2011": 1.029,
+     "2012": 0.292
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.421,
+    "days": 294,
+    "tickers": 284,
+    "delta_wo_top20": -2.573,
+    "delta_trim": 0.042,
+    "bands": {
+     "$8-21": [
+      124,
+      -0.253
+     ],
+     "$21-89": [
+      195,
+      -0.139
+     ],
+     ">=$89": [
+      14,
+      null
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_TO": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.008157
+}

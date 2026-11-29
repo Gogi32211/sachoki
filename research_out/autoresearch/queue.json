@@ -530,7 +530,11 @@
   "side": "H1 +1 (first SC TO-I in 365 d, event the session after filingDate)",
   "novelty": "grep tender/buyback/repurchase/SC TO → nothing. Critic: SC TO-I also covers odd-lot offers, option exchanges (employee option repricing 2009!) and debt-like tenders → must exclude CIKs with exchange-offer pattern or accept dilution; liquid count 2004-12 ≥ 300 uncertain (≈ 100-200 equity self-tenders/yr).",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-11-28"
+  "status": "done",
+  "created": "2026-11-28",
+  "study": "ar_015_issuer_tender_offer",
+  "seal": "4e6a8aa58b38ce87",
+  "updated": "2026-11-29 22:11",
+  "verdict": "STOP"
  }
 ]

@@ -433,5 +433,27 @@
   "verify": null,
   "wealth": 0.008157,
   "minutes": 1.1
+ },
+ {
+  "at": "2026-11-29 22:11",
+  "study": "ar_015_issuer_tender_offer",
+  "name": "AR_015_ISSUER_TENDER_OFFER",
+  "idea_id": "I030",
+  "question": "After a company files its first issuer tender offer statement in a year (SC TO-I: fixed-price or Dutch-auction self-tender for its own securities), does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_TO": "STOP"
+  },
+  "mine": {
+   "H1_TO": {
+    "delta": -0.005,
+    "p_block": 0.5027,
+    "years_sign": "5/9",
+    "n": 333
+   }
+  },
+  "verify": null,
+  "wealth": 0.008157,
+  "minutes": 1.3
  }
 ]
