@@ -235,7 +235,14 @@ def misc():
 
 if __name__ == "__main__":
     import shutil
-    shutil.rmtree(PARTS, ignore_errors=True); os.makedirs(PARTS)
+    # 2026-11-29: delete ONLY this script's own parts — the dir also holds rowsA_* (research_out/rows_a_hist), conf20 / vol_tf / turn_tf /
+    # rank (build_extra_rows.py); the old rmtree of the whole dir would wipe them on every run (it now runs nightly, lake node N0.2)
+    import glob as _g
+    os.makedirs(PARTS, exist_ok=True)
+    for _f in (_g.glob(f"{PARTS}/db_rows_*.parquet") + _g.glob(f"{PARTS}/evidence_w_*.parquet") + _g.glob(f"{PARTS}/vol15_*.parquet")
+               + _g.glob(f"{PARTS}/misc_*.parquet") + _g.glob(f"{PARTS}/anatomy_*.parquet") + _g.glob(f"{PARTS}/stores_*.parquet")
+               + _g.glob(f"{PARTS}/store_*.parquet")):
+        os.remove(_f)
     for f in ((db_rows, misc, anatomy, stores) if HIST else (db_rows, evidence_w, vol15, misc, anatomy, stores)):
         for k, P in enumerate(f() or []):
             P.to_parquet(f"{PARTS}/{f.__name__}_{k:03d}.parquet", index=False)

@@ -5,6 +5,11 @@
 #   gate      true → a non-zero exit stops every downstream node (they keep the previous snapshot)
 #   nightly   args for the nightly run (empty = full build)
 nodes:
+  - id: n02_table
+    title: "N0.2 Superchart TABLE-row parts, prod era (build_table_marks + rows_a_hist) — before N0.3"
+    cmd: analytics.n02_table
+    deps: []
+    resource: heavy
   - id: n01_bars
     title: "N0.1 lake daily bars"
     cmd: analytics.n01_bars
