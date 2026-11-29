@@ -1,0 +1,91 @@
+[   38s] ALL bars (years positive / counted): {'A': '11/18', 'B': '10/18', 'C': '11/18'}
+[   38s] rows 67 tokens 1415
+[   45s] ACC-exit {'tokens': 7, 'exclusive': True} {'A': (0, 3), 'B': (0, 2), 'C': (0, 4)}
+[   47s] ANAT {'tokens': 21, 'exclusive': False} {'A': (8, 0), 'B': (4, 0), 'C': (1, 0)}
+[   47s] B {'tokens': 11, 'exclusive': False} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[   53s] BW {'tokens': 46, 'exclusive': False} {'A': (2, 0), 'B': (2, 0), 'C': (2, 0)}
+[   53s] CCI {'tokens': 9, 'exclusive': False} {'A': (3, 0), 'B': (3, 0), 'C': (4, 0)}
+[   53s] CISD {'tokens': 7, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (1, 0)}
+[   55s] COMBO {'tokens': 16, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (0, 0)}
+[   55s] CTX {'tokens': 11, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (3, 0)}
+[   56s] D {'tokens': 6, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   58s] DCOL {'tokens': 4, 'exclusive': True} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   58s] DSIG {'tokens': 15, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   62s] ECHO {'tokens': 88, 'exclusive': False} {'A': (5, 0), 'B': (5, 0), 'C': (5, 0)}
+[   64s] EDGE {'tokens': 100, 'exclusive': False} {'A': (22, 0), 'B': (22, 0), 'C': (22, 0)}
+[   69s] EMA {'tokens': 12, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (1, 0)}
+[   69s] F {'tokens': 11, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[   71s] FLY {'tokens': 13, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   73s] FRI {'tokens': 3, 'exclusive': True} {'A': (2, 1), 'B': (1, 1), 'C': (2, 0)}
+[   73s] G {'tokens': 6, 'exclusive': False} {'A': (2, 0), 'B': (1, 0), 'C': (0, 0)}
+[   73s] GOG {'tokens': 15, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   75s] GR {'tokens': 18, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[   81s] L {'tokens': 25, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   82s] L34G {'tokens': 5, 'exclusive': False} {'A': (2, 0), 'B': (1, 0), 'C': (0, 0)}
+[   86s] L5 {'tokens': 39, 'exclusive': False} {'A': (7, 0), 'B': (2, 0), 'C': (4, 0)}
+[   88s] LBRK {'tokens': 6, 'exclusive': True} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   88s] LEAD {'tokens': 4, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[   92s] LVX {'tokens': 45, 'exclusive': False} {'A': (22, 0), 'B': (3, 0), 'C': (3, 0)}
+[   92s] MTF {'tokens': 6, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[   93s] OSC {'tokens': 6, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (2, 0)}
+[   96s] OVD {'tokens': 54, 'exclusive': False} {'A': (28, 0), 'B': (18, 0), 'C': (6, 0)}
+[   96s] P {'tokens': 6, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (1, 0)}
+[   96s] PARA {'tokens': 8, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  114s] PHYS {'tokens': 94, 'exclusive': False} {'A': (16, 0), 'B': (10, 0), 'C': (6, 0)}
+[  117s] PV {'tokens': 60, 'exclusive': False} {'A': (9, 0), 'B': (3, 0), 'C': (0, 0)}
+[  121s] R2 {'tokens': 4, 'exclusive': True} {'A': (1, 3), 'B': (0, 6), 'C': (1, 3)}
+[  121s] RLH {'tokens': 5, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (0, 0)}
+[  124s] RSI {'tokens': 4, 'exclusive': True} {'A': (2, 5), 'B': (0, 13), 'C': (0, 18)}
+[  125s] SEQ/ENS {'tokens': 11, 'exclusive': False} {'A': (2, 0), 'B': (0, 0), 'C': (0, 0)}
+[  131s] SFX {'tokens': 22, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  141s] SHAPE {'tokens': 181, 'exclusive': False} {'A': (28, 0), 'B': (18, 0), 'C': (26, 0)}
+[  141s] TURN {'tokens': 4, 'exclusive': False} {'A': (2, 0), 'B': (1, 0), 'C': (2, 0)}
+[  145s] TZ {'tokens': 56, 'exclusive': False} {'A': (7, 0), 'B': (0, 0), 'C': (2, 0)}
+[  147s] U/DN {'tokens': 18, 'exclusive': True} {'A': (1, 17), 'B': (0, 21), 'C': (1, 21)}
+[  160s] UDN★ {'tokens': 65, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  161s] ULT {'tokens': 17, 'exclusive': False} {'A': (6, 0), 'B': (3, 0), 'C': (2, 0)}
+[  161s] VABS {'tokens': 8, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (1, 0)}
+[  161s] VOL {'tokens': 3, 'exclusive': False} {'A': (1, 0), 'B': (1, 0), 'C': (1, 0)}
+[  170s] VOL7 {'tokens': 142, 'exclusive': False} {'A': (10, 0), 'B': (0, 0), 'C': (2, 0)}
+[  172s] VOLB {'tokens': 10, 'exclusive': False} {'A': (2, 0), 'B': (0, 0), 'C': (0, 0)}
+[  178s] W2 {'tokens': 6, 'exclusive': True} {'A': (0, 28), 'B': (0, 15), 'C': (0, 6)}
+[  181s] WK {'tokens': 2, 'exclusive': True} {'A': (1, 1), 'B': (0, 1), 'C': (1, 0)}
+[  187s] WYC {'tokens': 8, 'exclusive': True} {'A': (0, 5), 'B': (2, 6), 'C': (0, 5)}
+[  188s] WYC2 {'tokens': 15, 'exclusive': False} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[  188s] sig_260308 {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_3g {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (1, 0), 'C': (0, 0)}
+[  188s] sig_blue {'tokens': 2, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_buy {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_ca {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_cd {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_cw {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_flp_up {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_org_up {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_seq_bcont {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_svs {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  188s] sig_va {'tokens': 1, 'exclusive': False} {'A': (0, 0), 'B': (0, 0), 'C': (0, 0)}
+[  189s] ⛰ {'tokens': 5, 'exclusive': False} {'A': (2, 0), 'B': (0, 0), 'C': (0, 0)}
+[  191s] ⟲ROW {'tokens': 19, 'exclusive': False} {'A': (11, 0), 'B': (6, 0), 'C': (3, 0)}
+[  192s] 🔄W {'tokens': 20, 'exclusive': False} {'A': (1, 0), 'B': (0, 0), 'C': (0, 0)}
+[  206s] A 2022 top +0.19 (49.4%) bot -20.13 (19.3%) Δ +20.32
+[  206s] A 2023 top +0.32 (49.7%) bot +0.97 (45.8%) Δ -0.65
+[  206s] A 2024 top +1.88 (56.4%) bot -0.91 (44.1%) Δ +2.79
+[  206s] A 2025 top +1.19 (52.9%) bot -1.20 (47.1%) Δ +2.38
+[  206s] A 2026 top +1.42 (52.7%) bot -1.96 (38.7%) Δ +3.37
+[  206s] A 2022-26 top +0.93 (52.0%) bot -5.75 (39.5%) Δ +6.68
+[  208s] A 2004-21 top +0.40 (53.3%) bot -0.67 (47.8%) Δ +1.07
+[  208s] B 2022 top -0.67 (38.7%) bot -2.79 (28.7%) Δ +2.12
+[  208s] B 2023 top +0.06 (43.7%) bot -0.74 (40.9%) Δ +0.79
+[  209s] B 2024 top +1.15 (49.9%) bot -0.60 (40.0%) Δ +1.75
+[  209s] B 2025 top +0.46 (44.5%) bot +0.42 (42.1%) Δ +0.04
+[  209s] B 2026 top +0.84 (43.8%) bot +0.05 (36.5%) Δ +0.78
+[  209s] B 2022-26 top +0.28 (43.8%) bot -0.51 (38.8%) Δ +0.79
+[  211s] B 2004-21 top +0.28 (45.9%) bot -0.47 (42.8%) Δ +0.75
+[  211s] C 2022 top -0.34 (43.1%) bot -2.17 (31.7%) Δ +1.83
+[  211s] C 2023 top -0.22 (44.5%) bot -0.35 (44.1%) Δ +0.13
+[  211s] C 2024 top +1.00 (52.3%) bot -0.54 (42.9%) Δ +1.54
+[  211s] C 2025 top +0.08 (46.2%) bot -0.20 (44.7%) Δ +0.28
+[  211s] C 2026 top +0.43 (46.6%) bot -0.23 (42.6%) Δ +0.66
+[  212s] C 2022-26 top +0.13 (46.2%) bot -0.55 (42.2%) Δ +0.68
+[  213s] C 2004-21 top +0.19 (47.9%) bot -0.36 (45.0%) Δ +0.55
+[  213s] end
