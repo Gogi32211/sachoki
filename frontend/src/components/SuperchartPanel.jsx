@@ -931,6 +931,33 @@ const ROWS = [
     chipCls: (s) => (s === 'E1' ? 'bg-emerald-600 text-emerald-50 font-bold' : 'bg-slate-800 text-slate-400'),
   },
   {
+    // 🧭 WHAT WORKS (2026-11-29, user "ki, gaakete Superchart-ze erti strikoni"): the three things that survived two days of
+    // sealed tests, on one line — 📏 managed-SPY weight (VOLTGT_SPY_V1 H2 ✅, b.vt_w from backend/spy_regime.py), 🧊 Coil-Floor
+    // with the SPY regime (COILFLOOR_AGE_V1 H2 ✅, b.edges + b.spy_up), 📈 E1 earnings reaction (E1 replicated 2004-26; does NOT
+    // beat SPY as an account). Display only, values known at the bar's close.
+    key: 'works',
+    label: '🧭',
+    getSigs: (b) => {
+      const out = []
+      if (b.vt_w != null) out.push(`📏${Math.round(b.vt_w * 100)}`)
+      if ((b.edges ?? []).includes('🧊CF')) out.push(b.spy_up === false ? '🧊↓' : '🧊↑')
+      if ((b.e1 ?? []).includes('E1')) out.push('📈E1')
+      return out
+    },
+    sigTitle: (s, b) => s.startsWith('📏')
+      ? `📏 მართული SPY-ის წილი ამ დახურვის შემდეგ: ${s.slice(2)} % = min(1, 16 % / SPY-ის 20-დღის ვოლატილობა). დაბალი წილი = ბაზარი ვოლატილურია, რისკი მაღალია. `
+        + `VOLTGT_SPY_V1: ვარდნა ~14 pp-ით ნაკლები 2004-21-ში (2008 −22 % vs −37 %). ეს ბაზისია, სიგნალი არა.`
+      : s === '🧊↑' ? '🧊 Coil-Floor ზევით ბაზარში (SPY > EMA200) — აქ Coil-Floor ბაზარს ჯობდა (+0.75 / +0.76, 20 დღე; COILFLOOR_AGE_V1 H2).'
+      : s === '🧊↓' ? '🧊 Coil-Floor ქვევით ბაზარში (SPY ≤ EMA200) — აქ ≈ ბაზარი (+0.01 / −0.09). მხოლოდ მინიშნება.'
+      : `📈 E1 — მოგების ანგარიშზე რეაქცია ${b?.e1_ar != null ? b.e1_ar.toFixed(2) + ' ' : ''}ATR SPY-ზე მეტი (≥ 2.95). საშუალო აქციას ჯობია (+0.9..+1.5, 2004-26), `
+        + 'მაგრამ მარჯვენა კუდით (მედიანა უარყოფითი) და ანგარიშად SPY-ს (დივიდენდებით) ვერ ჯობია.',
+    chipCls: (s, b) => s.startsWith('📏')
+      ? ((b?.vt_w ?? 1) >= 0.9 ? 'bg-slate-800/80 text-slate-400' : (b?.vt_w ?? 1) >= 0.6 ? 'bg-slate-800 text-amber-200' : 'bg-slate-800 text-rose-300')
+      : s === '🧊↑' ? 'bg-emerald-900 text-emerald-200 ring-1 ring-emerald-500/50'
+      : s === '🧊↓' ? 'bg-stone-800 text-stone-300'
+      : 'bg-emerald-600 text-emerald-50 font-bold',
+  },
+  {
     // ── the Studio pattern-builder's remaining bar-code lines (user 2026-11-01: "superchartze es monacemebi tableshi
     // ar gvaqvs?") — suffix, gap/range and line5 were searchable in Studio's exact-bar slots but never printed per bar.
     // Same fields Studio matches on: composite_full_suffix (studio DB), bar_gap_range and bar_line5 (/api/bar_signals).
