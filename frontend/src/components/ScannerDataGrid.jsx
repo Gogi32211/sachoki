@@ -668,6 +668,10 @@ export default function ScannerDataGrid({
             {variant === 'ultra' && (
               <SortTh col="v4_score" cls="text-right min-w-[42px]" title="V4 (2026-09-23, user-directed weights) — sum of per-signal points from src/lib/v4Weights.js over every SIG_GROUPS chip that fires TODAY. Most signals are still 0; the user is assigning weights one at a time. UNMEASURED: this is a running total, not a validated ranker. Hover a value to see which signals fired and their current weight.">V4</SortTh>
             )}
+            {/* 🎚 row scores A / B / C (2026-11-29, user) — frozen per-row points, backend/row_score.py; sorts by A */}
+            {variant === 'ultra' && (
+              <SortTh col="row_a" cls="text-center min-w-[64px]" title="🎚 A·B·C — new row scores (2026-11-29): every Superchart row's chips (and 2-4-bar sequences inside a row) carry frozen points −2…+2 from how often the stock itself rose after them in 2004-21; score = sum of row votes. A = price 20 days later, B = −8 % stop, C = +10 % / −7 %. Colour = today's decile (green 10, red 1). 2022-26 (never used for the points): A top − bottom decile +2.37 % per 20 days, 5/5 years; factor-free +0.46. Descriptive + forward test; not a Brain gate.">🎚A·B·C</SortTh>
+            )}
             {/* 🎲 — score AGREEMENT: how many rankers sit in their own measured good zone */}
             {variant === 'ultra' && (
               <SortTh col="score_hits" cls="text-center min-w-[40px]" title="🎲 SCORE-HITS (2026-07-27) — how many of our 6 rankers sit in THEIR OWN measured good zone (UV3-core >25 · ULTRA 9-22 · BUY 39-57 · V2 11-13 · V3 4-5 · CONF-n ≥5). UV3-core = UV3 without the 🏆RS/🎯cluster/🎋TLS/💥vol axes — the value the zone was derived on (SCORE_AUDIT_V1, 2026-09-07: with the axes the zone fired on 52% of rows instead of 6% and the served hits≥4 tier did not hold in 2025-26). Note these are NOT 'high is good': ULTRA and BUY are inverted-U, and high V2 is the single worst cell in the system (med −3.80). Each component alone is near-worthless — the AGREEMENT is the edge. Full 6yr path-sim: hits 0→5 = −1.06 · −0.67 · +0.00 · +1.05 · +2.12 · +3.79 (monotone); hits≥4 = 6/6yr with BOTH bear years positive. Zones picked on 2021-23 only and the ladder HELD out-of-sample on 2024-26 (+0.43 → +3.54, pf 2.28). hits=5 is rare (~400/yr universe-wide) — that rarity is the point.">🎲</SortTh>
@@ -884,6 +888,22 @@ export default function ScannerDataGrid({
                       <span className={`font-mono text-xs ${
                         r.v4_score > 45 ? 'text-green-400 font-bold' : r.v4_score < 0 ? 'text-red-400' : 'text-md-on-surface-var/70'
                       }`}>{r.v4_score}</span>
+                    ) : <span className="text-gray-700">—</span>}
+                  </td>
+                )}
+
+                {/* 🎚 row scores A / B / C — colour by today's decile */}
+                {variant === 'ultra' && (
+                  <td className="px-1 py-1 text-center font-mono text-[11px] whitespace-nowrap"
+                    title={r.row_a != null ? `🎚 A ${r.row_a} (decile ${r.row_ad}/10) · B ${r.row_b} (${r.row_bd}/10) · C ${r.row_c} (${r.row_cd}/10) · ${r.row_date ?? ''}` : ''}>
+                    {r.row_a != null ? (
+                      <span>
+                        <span className={r.row_ad === 10 ? 'text-emerald-300 font-bold' : r.row_ad === 9 ? 'text-emerald-400/80' : r.row_ad <= 2 ? 'text-rose-300' : 'text-md-on-surface-var/80'}>{r.row_a}</span>
+                        <span className="text-md-on-surface-var/40"> · </span>
+                        <span className={r.row_bd >= 9 ? 'text-emerald-400/70' : r.row_bd <= 2 ? 'text-rose-300/70' : 'text-md-on-surface-var/60'}>{r.row_b}</span>
+                        <span className="text-md-on-surface-var/40"> · </span>
+                        <span className={r.row_cd >= 9 ? 'text-emerald-400/70' : r.row_cd <= 2 ? 'text-rose-300/70' : 'text-md-on-surface-var/60'}>{r.row_c}</span>
+                      </span>
                     ) : <span className="text-gray-700">—</span>}
                   </td>
                 )}

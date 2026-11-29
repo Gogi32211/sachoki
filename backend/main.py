@@ -7795,6 +7795,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _w2_attach(result, ticker)
         except Exception:
             log.debug("wick2 attach skipped", exc_info=True)
+        # 🎚 row scores A / B / C (2026-11-29, user): frozen per-row points (research_out/row_score3), nightly data/row_score.parquet
+        try:
+            from row_score import attach_bars as _rs_attach
+            _rs_attach(result, ticker)
+        except Exception:
+            log.debug("row score attach skipped", exc_info=True)
         # 📈 E1 (EARN_E123_V1, 2026-10-29, user): earnings reaction ≥ 2.95 ATR over SPY → buy next open; ER = other reaction days.
         # Store data/e1_events.parquet (backend/earn_e1.py, nightly). Display layer, not wired into the Brain.
         try:
@@ -9836,6 +9842,11 @@ def api_ultra_scan_results(
                     _uwrl(results)
                 except Exception:
                     log.debug("ultra uwr attach skipped", exc_info=True)
+                try:                    # 🎚 row scores A / B / C of the scan date (row_score.py, nightly lake N6.1)
+                    from row_score import attach_latest as _rsl
+                    _rsl(results)
+                except Exception:
+                    log.debug("ultra row score attach skipped", exc_info=True)
                 try:                    # 〰 RSI-C: newest 1D coil-retest signal of the last 5 sessions + 1H / 4H washout (rsi_coil.py)
                     from rsi_coil import attach_latest as _rcl
                     _rcl(results)

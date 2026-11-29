@@ -47,6 +47,11 @@ nodes:
     cmd: analytics.n21_atoms
     deps: [n06_marks, n06_outcomes]
     resource: heavy
+  - id: n61_rowscore
+    title: "N6.1 🎚 row scores A / B / C (frozen points, research_out/row_score3) → data/row_score.parquet"
+    cmd: analytics.n61_rowscore
+    deps: [n21_atoms]
+    resource: heavy
   - id: n31_structure
     title: "N3.1 observable structure layer (swings, BOS/CHoCH, ranges, volume — words / ☁️ clouds / 🌊 scanner)"
     cmd: analytics.structure

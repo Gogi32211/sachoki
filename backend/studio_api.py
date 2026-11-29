@@ -938,6 +938,11 @@ def _ultra_from_db(req: UltraDBScanRequest):
             _uwrl(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db uwr attach skipped", exc_info=True)
+        try:                    # 🎚 row scores A / B / C (2026-11-29) of the scan date (row_score.py)
+            from row_score import attach_latest as _rsl
+            _rsl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db row score attach skipped", exc_info=True)
         try:                    # 〰 RSI-C (2026-11-13): newest 1D coil-retest signal of the last 5 sessions + 1H / 4H washout
             from rsi_coil import attach_latest as _rcl
             _rcl(result.get("results") or [])
@@ -1008,6 +1013,11 @@ def ultra_preview(req: UltraDBScanRequest):
             _uwrl(result.get("results") or [])
         except Exception:
             log.debug("ultra-preview uwr attach skipped", exc_info=True)
+        try:                    # 🎚 row scores A / B / C (2026-11-29) of the scan date (row_score.py)
+            from row_score import attach_latest as _rsl
+            _rsl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-preview row score attach skipped", exc_info=True)
         try:                    # 〰 RSI-C (2026-11-13), as on ultra-from-db
             from rsi_coil import attach_latest as _rcl
             _rcl(result.get("results") or [])

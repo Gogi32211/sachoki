@@ -958,6 +958,34 @@ const ROWS = [
       : 'bg-emerald-600 text-emerald-50 font-bold',
   },
   {
+    // 🎚 ROW SCORES A / B / C (2026-11-29, user: "sami score unda gavaketot axali A, B, C da yvela signali shesabamisi qulebit sheva"):
+    // every row's tokens (+ 2/3/4-bar sequences inside a row) got frozen points from the stock's OWN raw outcome by year, 2004-21
+    // only (research_out/row_score3, RESULT_RAW.md); score = Σ row votes. b.row_a/b/c + same-day decile b.row_ad/bd/cd from
+    // backend/row_score.py (nightly lake N6.1). Liquid bars only. Display + forward test, not a Brain gate.
+    key: 'rowscore',
+    label: '🎚',
+    getSigs: (b) => (b.row_a == null ? [] : [`A${b.row_a}`, `B${b.row_b}`, `C${b.row_c}`]),
+    sigTitle: (s, b) => {
+      const k = s[0]; const d = k === 'A' ? b?.row_ad : k === 'B' ? b?.row_bd : b?.row_cd
+      const rule = k === 'A' ? 'A = ფასი 20 დღის შემდეგ (სტოპის გარეშე)' : k === 'B' ? 'B = −8 % სტოპი, 20 დღე' : 'C = +10 % მიზანი / −7 % სტოპი, 20 დღე'
+      const res = k === 'A' ? '2022-26: ზედა 10 % +0.95 % vs ქვედა 10 % −1.42 % (20 დღე), 5/5 წელი; ცნობილი ფაქტორების გარეშე +0.46'
+        : k === 'B' ? '2022-26: ზედა − ქვედა ათეული +0.85, 5/5 წელი (სუსტი წლები 2023, 2025)'
+        : '2022-26: ზედა − ქვედა ათეული +0.64 (2023 ≈ 0)'
+      return `🎚 ${k}-ქულა ${s.slice(1)} · დღის ათეული ${d ?? '—'}/10\n${rule}.\n`
+        + 'ყოველი რიგის ჩიპს (და რიგის შიგნით 2-4-ბარიან მიმდევრობას) აქვს ქულა −2…+2: რამდენ წელს ავიდა თავად აქცია მის შემდეგ (2004-21). ქულა = რიგების ხმების ჯამი.\n'
+        + `${res}. აღწერითია; forward ტესტი მიმდინარეობს. Brain-ში არ შედის.`
+    },
+    chipCls: (s, b) => {
+      const k = s[0]; const d = k === 'A' ? b?.row_ad : k === 'B' ? b?.row_bd : b?.row_cd
+      const main = k === 'A'
+      return d === 10 ? (main ? 'bg-emerald-800 text-emerald-100 font-bold' : 'bg-emerald-950 text-emerald-300')
+        : d === 9 ? 'bg-emerald-950 text-emerald-300/90'
+        : d === 1 ? (main ? 'bg-rose-950 text-rose-300 font-semibold' : 'bg-rose-950/70 text-rose-300/80')
+        : d === 2 ? 'bg-rose-950/50 text-rose-300/70'
+        : (main ? 'bg-slate-800 text-slate-300' : 'bg-slate-800/70 text-slate-400')
+    },
+  },
+  {
     // ── the Studio pattern-builder's remaining bar-code lines (user 2026-11-01: "superchartze es monacemebi tableshi
     // ar gvaqvs?") — suffix, gap/range and line5 were searchable in Studio's exact-bar slots but never printed per bar.
     // Same fields Studio matches on: composite_full_suffix (studio DB), bar_gap_range and bar_line5 (/api/bar_signals).
@@ -3322,7 +3350,7 @@ export default function SuperchartPanel({
       'FURIE128','FURIE128_R2','FURIE128_RMS','FURIE128_Z','FURIE128_SKILL','FURIE128_PER','FURIE128_PHASE','FURIE_X',
       'FURIE12','FURIE12_R2','FURIE12_RMS','FURIE12_Z','FURIE12_SKILL','FURIE64','FURIE64_R2','FURIE64_RMS','FURIE64_Z','FURIE64_SKILL','FURIE_X4',
       // 🕯 W2 (2026-11-04): opposite dominant wicks on two bars (↑↓ / ↓↑), bar-2 body vs bar-1 body, colours, wick %s, strict WP too
-      'W2','W2_POS','W2_COL','W2_W1','W2_W2','W2_STRICT','UWR',
+      'W2','W2_POS','W2_COL','W2_W1','W2_W2','W2_STRICT','UWR','ROW_A','ROW_B','ROW_C','ROW_A_DEC','ROW_B_DEC','ROW_C_DEC',
       // 📦 BOX (2026-11-08): wide high base — position third, first lower-third close, box high / low, range %, age
       'BOX','BOX_FIRST','BOX_HI','BOX_LO','BOX_RNG','BOX_AGE',
       // 〰 RSI coil (2026-11-12): 1D coil-retest signal, min 1H RSI over the retest days, 🌊 washout (< 25)
@@ -3651,7 +3679,7 @@ export default function SuperchartPanel({
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
-      b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '', b.uwr ? 1 : '',
+      b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '', b.uwr ? 1 : '', b.row_a ?? '', b.row_b ?? '', b.row_c ?? '', b.row_ad ?? '', b.row_bd ?? '', b.row_cd ?? '',
       b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
       b.rc ? 1 : '', b.rc_h1 ?? '', b.rc ? (b.rc_wash ? 1 : 0) : '', b.rc_h4 ?? '', b.rc ? (b.rc_wash4 ? 1 : 0) : '',
       b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '), b.tr_phase ?? '', b.tr_type ?? '',

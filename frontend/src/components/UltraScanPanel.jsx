@@ -655,6 +655,14 @@ export const SIG_GROUPS = [
   { key: '_rc_w1', label: '〰🌊 1H washed in the retest (1H RSI < 25)', cls: 'text-cyan-300', noV4: true, custom: r => r.rc_age != null && !!r.rc_wash },
   { key: '_rc_w4', label: '〰🌊₄ 4H washed in the retest (4H RSI < 35.5)', cls: 'text-cyan-300', noV4: true, custom: r => r.rc_age != null && !!r.rc_wash4 },
   { key: '_rc_w14', label: '〰🌊🌊 both washed (+0.41 / +0.40 / +0.39)', cls: 'text-cyan-200 font-bold', noV4: true, custom: r => r.rc_age != null && !!r.rc_wash && !!r.rc_wash4 },
+  { divider: true, label: '🎚 row scores A · B · C (today\'s decile · descriptive)' },
+  // 2026-11-29 (user): frozen per-row points (research_out/row_score3), backend/row_score.py → r.row_a/b/c + r.row_ad/bd/cd (same-day decile)
+  { key: '_rowA10', label: '🎚 A top 10 %', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => r.row_ad === 10 },
+  { key: '_rowA9', label: '🎚 A top 20 %', cls: 'text-emerald-300', noV4: true, custom: r => (r.row_ad ?? 0) >= 9 },
+  { key: '_rowB9', label: '🎚 B top 20 %', cls: 'text-emerald-300/80', noV4: true, custom: r => (r.row_bd ?? 0) >= 9 },
+  { key: '_rowC9', label: '🎚 C top 20 %', cls: 'text-emerald-300/80', noV4: true, custom: r => (r.row_cd ?? 0) >= 9 },
+  { key: '_rowABC9', label: '🎚 A, B and C all top 20 %', cls: 'text-emerald-200 font-bold', noV4: true, custom: r => (r.row_ad ?? 0) >= 9 && (r.row_bd ?? 0) >= 9 && (r.row_cd ?? 0) >= 9 },
+  { key: '_rowA1', label: '🎚 A bottom 10 % (avoid)', cls: 'text-rose-300', noV4: true, custom: r => r.row_ad === 1 },
   { divider: true, label: '🕯 ⤒R (latest bar · display only)' },
   // 2026-11-29 (user DAC/ADSK): bar 1 upper-wick rejection (wick ≥ 50 %, body ≤ 35 %, ≥ 0.5 ATR) → bar 2 green, body ≥ 60 % and ≥ 0.4 ATR,
   //    close > bar 1 high, on the scan date (backend/wick2.py attach_latest). UPWICK_RECLAIM_V1 (0.8/0.7 version) 0/2 → display only.
@@ -1575,7 +1583,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','uwr','uwr_date','uwr_w1','uwr_b2',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
   'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
@@ -2698,6 +2706,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
       'rita',
       'uwr', 'uwr_w1', 'uwr_b2',
+      'row_a', 'row_b', 'row_c', 'row_ad', 'row_bd', 'row_cd',
       'rc_date', 'rc_h1', 'rc_h4',
       // PreBreakout v3 (additive cluster score + reasons)
       'prebreak_v3', 'prebreak_v3_reasons',
