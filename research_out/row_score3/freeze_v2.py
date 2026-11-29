@@ -1,4 +1,4 @@
-"""ROW_SCORE3 FREEZE v2 (2026-11-29, after ROWS_A_HIST: every group-A row with 20-year history; + V5 / ⚖️ excluded = aggregates of other rows) — writes frozen_points_v2.json (the exact build_raw.py rules, full atom names, sequences as
+"""ROW_SCORE3 FREEZE v2 (2026-11-29, after ROWS_A_HIST: every group-A row with 20-year history; + V5 / ⚖️ excluded = aggregates of other rows) — writes frozen_points_{TAG}.json (the exact build_raw.py rules, full atom names, sequences as
 chronological token-index lists) + data_scores_freeze.npz for parity. Original docstring:
 ROW_SCORE3_RAW — scores A / B / C, points from the stock's OWN RAW outcome by year (user 2026-11-29 "ki, 1 gaakete"; replaces the
 own-ticker-excess version whose period mean leaked the future). No market, no SPY, no ticker mean.
@@ -18,9 +18,10 @@ from analytics import paths
 from analytics.engine import Store
 from book2 import Book21
 H = os.path.dirname(os.path.abspath(__file__)); S = 0.0015
+TAG = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "v2"     # v3 = + group B rows (2026-11-30)
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:5.0f}s]", *a, flush=True)
 EXCL_PREFIX = ("V4", "V3", "v2", "SCORE", "ULTRA", "UV3", "BUY", "rtb", "β", "Cat", "Pf", "COMPOSITE", "PROFILE", "🧩LS", "CONF",
-               "📉CONF", "V5", "⚖️", "TOP·58", "TURN·58", "WHISPER", "PRE_PUMP")
+               "📉CONF", "V5", "⚖️", "TOP·58", "TURN·58", "WHISPER", "PRE_PUMP", "🏅")
 st = Store.get(); m = st.meta; names = m["names"]; fam = m["family"]; cov = m["coverage"]; kind = m["kind"]
 D_last = pd.read_parquet(paths.BARS, columns=["d"]).d.astype(str).max()
 bk = Book21(first="2004-01-02", last=D_last, hist=paths.BARS); assert bk.n == st.N
@@ -117,9 +118,9 @@ for f, toks in sorted(rows.items()):
             vote = np.where(seqL > 0, seqv, vote).astype(np.int8); SEQS[s][f] = counted
         TIERS[s][f] = tt; SCORE[s] += vote
     log(f, ROWINFO[f], {s: (sum(1 for v in TIERS[s][f].values() if v["tier"]), len(SEQS[s].get(f, []))) for s in R})
-np.savez_compressed(f"{H}/data_scores_freeze_v2.npz", el=el, yr=yr, A=SCORE["A"], B=SCORE["B"], C=SCORE["C"])
+np.savez_compressed(f"{H}/data_scores_freeze_{TAG}.npz", el=el, yr=yr, A=SCORE["A"], B=SCORE["B"], C=SCORE["C"])
 FROZEN = {"built": time.strftime("%Y-%m-%d"), "rule": __doc__, "excl_prefix": list(EXCL_PREFIX),
           "rows": {f: {"tokens": rows[f], "exclusive": ROWINFO[f]["exclusive"]} for f in rows},
           "points": {s: {"tokens": {n: d["tier"] for f in TIERS[s] for n, d in TIERS[s][f].items() if d["tier"]},
                          "seqs": {f: [{"idx": q["idx"], "tier": q["tier"], "seq": q["seq"]} for q in v] for f, v in SEQS[s].items() if v}} for s in R}}
-json.dump(FROZEN, open(f"{H}/frozen_points_v2.json", "w"), ensure_ascii=False, indent=0); log("frozen written")
+json.dump(FROZEN, open(f"{H}/frozen_points_{TAG}.json", "w"), ensure_ascii=False, indent=0); log("frozen written")
