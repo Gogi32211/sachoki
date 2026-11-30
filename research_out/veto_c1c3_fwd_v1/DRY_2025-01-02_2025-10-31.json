@@ -1,0 +1,114 @@
+{
+ "name": "VETO_C1C3_FWD_V1",
+ "seal": "647c596d8507020a",
+ "mode": "dry",
+ "window": [
+  "2025-01-02",
+  "2025-10-31"
+ ],
+ "read_on": "2026-11-30",
+ "lake_last_day": "2026-11-27",
+ "primary": "h20 market-excess M (raw − same-day mean of eligible bars)",
+ "H_C1": {
+  "events": 28303,
+  "first_test": {
+   "M_mean": -0.734,
+   "STOP": false
+  },
+  "n": 28303,
+  "days": 208,
+  "tickers": 1926,
+  "raw_mean": -0.223,
+  "raw_median": -0.1,
+  "up": 49.6,
+  "mkt_mean": -0.734,
+  "mkt_median": -0.998,
+  "a2_mean": -0.573,
+  "block_bound": 0.581,
+  "day_bound": -0.225,
+  "years_sign": "1/1",
+  "max_year_share": 1.0,
+  "verdict": "DESCRIPTIVE (dry)",
+  "halves_M": {
+   "half1": null,
+   "half2": null
+  },
+  "months_M": {
+   "2025-01": -8.953,
+   "2025-02": -2.811,
+   "2025-03": 2.265,
+   "2025-04": -4.871,
+   "2025-05": 1.428,
+   "2025-06": 2.335,
+   "2025-07": -1.703,
+   "2025-08": -0.417,
+   "2025-09": 0.274,
+   "2025-10": -3.168
+  },
+  "bands_M": {
+   "<$21": 1.298,
+   "$21-89": -1.23,
+   ">=$89": -4.458
+  },
+  "day_weighted_M": -1.601,
+  "book60_descriptive": {
+   "events": 28326,
+   "M": 1.686,
+   "A2": 0.541
+  }
+ },
+ "H_C3": {
+  "events": 30901,
+  "first_test": {
+   "M_mean": -1.31,
+   "STOP": false
+  },
+  "n": 30901,
+  "days": 208,
+  "tickers": 1934,
+  "raw_mean": -1.061,
+  "raw_median": -0.563,
+  "up": 47.4,
+  "mkt_mean": -1.31,
+  "mkt_median": -1.127,
+  "a2_mean": -1.396,
+  "block_bound": -0.564,
+  "day_bound": -1.011,
+  "years_sign": "1/1",
+  "max_year_share": 1.0,
+  "verdict": "DESCRIPTIVE (dry)",
+  "halves_M": {
+   "half1": null,
+   "half2": null
+  },
+  "months_M": {
+   "2025-01": -4.034,
+   "2025-02": 0.297,
+   "2025-03": 0.759,
+   "2025-04": -2.73,
+   "2025-05": -0.438,
+   "2025-06": 0.713,
+   "2025-07": -2.139,
+   "2025-08": -2.0,
+   "2025-09": -1.961,
+   "2025-10": -3.138
+  },
+  "bands_M": {
+   "<$21": -0.873,
+   "$21-89": -1.18,
+   ">=$89": -2.264
+  },
+  "day_weighted_M": -1.947,
+  "book60_descriptive": {
+   "events": 30910,
+   "M": -1.192,
+   "A2": -1.6
+  }
+ },
+ "overlap": {
+  "C1∩C3/C1": 0.322,
+  "C3∩S2D/C3": 0.527,
+  "C3_outside_S2D_M_h20": -1.131
+ },
+ "snapshot_vs_recompute": "NO_SNAPSHOT"
+}

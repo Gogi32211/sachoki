@@ -1,0 +1,59 @@
+{
+ "name": "VETO_C1C3_FWD_V1",
+ "sealed": "2026-11-30",
+ "protocol": "Protocol v3 FORWARD (raw shown, market-excess M decides at 0.19, A2 descriptive). Candidates from discovery batch 20261128_0532 (rows >= 2023 masked there), audited 2026-11-30 (research_out/discovery_audit_20261128/AUDIT.md) — the audit SAW 2004-26 incl. 2022-26, so only forward data is clean.",
+ "question": "Do two vetoes keep under-performing on unseen data: C1 = v2 BUY outside the Wyckoff MARKUP phase and not PHYS S3D; C3 = close < EMA200 with RSI in the top two 2004-12 quintiles (bear-market rally)?",
+ "arms": {
+  "C1": "T|v2|BUY AND NOT wyc_phase:MARKUP AND NOT v4:_ph_s3d",
+  "C3": "v4:_lt_ema200 AND P:rsi in {3,4}",
+  "code": "arms.py ARMS (analytics.engine.rows_for on the lake, eligible bars, bar-close marks)"
+ },
+ "data": "Analytics lake (atoms + outcomes.parquet, rebuilt nightly). Eligible = Book21 universe. PHYS / wyc marks are recomputed nightly (revisable): node N6.4 snapshots each night's fires (ALL firing lake rows — lake eligibility needs the 60-bar path, so it is known only later; read.py compares on (sym, d)) (append-only, hash-chained, research_out/veto_c1c3_fwd_v1/snap/); read.py reports snapshot vs recompute agreement (descriptive), the verdict uses the recompute.",
+ "outcome": "PRIMARY h20: R_h20 = raw % next-open entry, close after 20 bars (lake); M = R − same-day mean of R over all eligible bars with a finite R. Descriptive: Book60 M and A2, h20 A2.",
+ "base": "same-day mean of all eligible bars (market-excess, Protocol v3)",
+ "windows": {
+  "FORWARD": [
+   "2026-12-01",
+   "2028-11-30"
+  ],
+  "halves": [
+   [
+    "2026-12-01",
+    "2027-11-30"
+   ],
+   [
+    "2027-12-01",
+    "2028-11-30"
+   ]
+  ],
+  "interim_on_or_after": "2028-01-10",
+  "final_on_or_after": "2029-01-08",
+  "rule": "fire day in window, h20 matured by the lake's last day; interim = first half, DESCRIPTIVE, no verdict, nothing changes; final = ONE read"
+ },
+ "first_test": "per arm: STOP (NULL) if the pooled M over the window is >= 0 (wrong sign)",
+ "tests": {
+  "H_C1": "pooled event-mean M of C1 < 0 (veto)",
+  "H_C3": "pooled event-mean M of C3 < 0 (veto)",
+  "k": 2,
+  "alpha": "0.05/2 one-sided; book2.block_bound stationary block (mean 20 d, 5000 draws, seed 20261124)"
+ },
+ "bar": "per arm, book2.verdict_v3(side=-1): SUPPORTED = M <= -0.19 pp AND block bound < 0 at alpha AND >= 200 days AND >= 100 tickers, PLUS both 12-month halves with M < 0 (else downgraded to WEAK if M <= -0.095 and day bound < 0, else NULL); WEAK = M <= -0.095 AND day bound < 0; else NULL.",
+ "power": "POWER.json + user choice 2026-11-30: Book60 2 y gave P(SUPPORTED | true -1.0) C1 0.19 / C3 0.43; h20 2 y gives C1 0.37 / C3 0.58 (MDE 500 d: C1 1.61, C3 1.25) → user chose h20, 2 years. A NULL is NOT evidence the veto fails (underpowered for effects < ~1.2 pp).",
+ "descriptive": [
+  "raw mean / median / up %",
+  "A2 h20",
+  "Book60 M and A2",
+  "day-weighted M",
+  "by month",
+  "price bands",
+  "C1∩C3 and C3∩PHYS:S2D overlap, C3 outside S2D",
+  "snapshot vs recompute"
+ ],
+ "decision": "an arm SUPPORTED → brain-proposal (veto or size-down gate) for the user's ✅; nothing changes automatically. NULL → report; no live change (none was made).",
+ "history_for_context": "SEEN 2004-26 (combo-query, audit): C1 Book60 A2 -1.25, h20 day-mean -0.89, 3/23 yrs positive (h10), all 4 eras negative; C3 Book60 -1.15, h20 -0.72, 3/23 yrs, all eras negative; C3 outside S2D -1.12; overlap C1∩C3 = 36 % of C1, C3∩S2D = 53 % of C3.",
+ "frozen_code_sha256": {
+  "arms.py": "d3f801cd9515710a18872dc7c9b8f321b40439e1b0ca2b6ca84d1834241d50ff",
+  "read.py": "304549eab5b2fd6d72ad6643d5b29c3c1a12c6ef167aa719cbd668c1a68021d2"
+ },
+ "seed": 20261124
+}
