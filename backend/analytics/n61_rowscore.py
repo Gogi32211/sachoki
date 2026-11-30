@@ -1,7 +1,7 @@
 """N6.1 — 🎚 row scores A / B / C (2026-11-29, user "1 da 2 ertad gaakete … B da C score mainc gvqondes").
 
-Applies the FROZEN points of research_out/row_score3/frozen_points.json — since 2026-11-30 the v2 set (freeze_v2.py, all 20-year Table rows,
-86 rows; user "iyos axali"; v1 kept as frozen_points_v1.json) — built once from 2004-21
+Applies the FROZEN points of research_out/row_score3/frozen_points.json — since 2026-11-30 the v3 set (freeze_v2.py --out v3: all 20-year Table rows
+incl. the intraday group B, 94 rows; = v2 + 5 tokens; user "iyos axali"; v1 / v2 kept as frozen_points_v1/v2.json) — built once from 2004-21
 only; RESULT_RAW.md) to every lake-eligible bar: row vote = the longest matching counted 2/3/4-bar sequence of an exclusive row, else
 Σ token tiers clipped to [−2, +2]; score = Σ row votes. Causal: a bar's score uses its own marks and the previous bars' marks only.
 Points never change here — a new point set is a new study. Writes analytics_lake/row_score.parquet and <repo>/data/row_score.parquet
