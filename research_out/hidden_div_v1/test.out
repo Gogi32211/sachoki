@@ -1,0 +1,10 @@
+[   41s] frame 32689523 eligible 14331216
+[   49s] LOW pivots 2470562
+[   50s] HIGH pivots 2376282
+[   62s] joined {'pivots': 2470562, 'joined': 0.9162, 'shape_ok': 0.8778, 'events': 1260114} {'pivots': 2376282, 'joined': 0.9173, 'shape_ok': 0.8829, 'events': 1241433}
+[   62s] first test {'H1_MINE_delta': -0.032, 'STOP': True}
+[   65s] H1 STOPPED → NULL Δ 0.111 M/V/H -0.032 0.245 -0.082 bb -0.064 yrs 11/18
+[   69s] H2 STOPPED → NULL Δ 0.122 M/V/H -0.006 0.24 -0.191 bb -0.065 yrs 12/18
+[   72s] H3 STOPPED → NULL Δ 0.09 M/V/H 0.039 0.139 -0.326 bb -0.092 yrs 11/18
+[   76s] H4 WEAK Δ -0.175 M/V/H 0.005 -0.345 -0.025 bb 0.041 yrs 11/18
+[   76s] wrote RESULT.json

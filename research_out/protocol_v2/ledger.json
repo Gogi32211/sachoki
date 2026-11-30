@@ -1691,6 +1691,22 @@
   }
  },
  {
+  "dir": "hidden_div_v1",
+  "name": "HIDDEN_DIV_V1",
+  "sealed": "2026-12-01",
+  "seal": "ee864708c63793b9",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 1,
+  "verdicts": {
+   "tests.H1.": "STOPPED \u2192 NULL",
+   "tests.H2.": "STOPPED \u2192 NULL",
+   "tests.H3.": "STOPPED \u2192 NULL",
+   "tests.H4.": "WEAK"
+  }
+ },
+ {
   "dir": "hjw_ref_v1",
   "name": "ACCUM_HJW_V1",
   "sealed": "2026-10-26",
