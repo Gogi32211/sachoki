@@ -55,7 +55,8 @@ the loop's clock time never changes a fill price — the order of the steps (loo
      Use everything in the dossier AND the validated gates; you may take a candidate STRICT did not allocate and skip
      one it did. Write the real reason (the reasons are what gets audited later). No ticker outside the candidate list.
      Reading the dossier: the news `events` labels are keyword tags on headlines and fire on almost every ticker —
-     read the `headlines` themselves. `days_since_report` ≈ 84-99 = the next quarterly report is days away (the
+     read the `headlines` themselves, with their `date` / `age_d` (since 2026-11-30): a headline older than ~30 days is
+     background, never a `news_*` flag. `days_since_report` ≈ 84-99 = the next quarterly report is days away (the
      validated gate covers only the post-report window). Insider buys and Company Intel links are often empty.
      A FULL "take" STRICT did not allocate, or a "skip" of one it did, is the experiment — say why in the reason.
    - **🧑‍⚖️ Critic first** (skill `brain-full-critic`, playbook `backend/brain/CRITIC.md`): `python -m brain.critic_pack`,

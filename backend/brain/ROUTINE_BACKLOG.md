@@ -163,3 +163,10 @@ the user's explicit yes — put the question in the notes and skip to the next i
   entries, 20 (date, ticker) duplicates all on 11-24 (second copies "already open/pending" from a repeated in-window apply), so
   status / weekly / decision-audit counts were inflated. Fix: fullbook.apply dedupes on load and logs one entry per (date, ticker);
   dedupe_log() cleaned the file (260 → 240). Commit 7edf1a49.
+- [x] 2026-11-30 — **Dossier headlines carried no dates, so years-old news read as current** (found by the routine, via the critic).
+  Evidence: every `headlines[].date` in full_candidates.json was "" — dossier._news read `published_utc / published / date`,
+  the app feed's key is `published_at`. LPG's 8 headlines were 193-783 days old (2024 conference notices, a 2024 "Strong Sell"),
+  yet today's FULL take was flagged `news_positive` on them; the critic and story packs passed bare headline strings.
+  Fix: dossier reads `published_at` and adds `age_d`; critic_pack / stories pack prefix each headline with its date.
+  Verified: LPG 2026-05-21 (193 d) … 2024-10-08 (783 d), PSX 3-10 d, NEO 7-97 d. Today's full_candidates.json was built
+  before the fix (its decisions stand); from the next run a headline older than ~30 d is background, not a news flag.

@@ -11,6 +11,7 @@ insider forward read is 2027-06-01). FULL may use it to decide; STRICT never see
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import os
 import urllib.request
@@ -31,9 +32,17 @@ def _news(tk: str) -> dict:
     d = _get(f"/api/dashboard/ticker-news/{tk}")
     if "error" in d and "items" not in d:
         return d
-    items = [{"date": str(i.get("published_utc") or i.get("published") or i.get("date") or "")[:10],
+    # the app's feed names the publish time `published_at` (2026-11-30: the dossier read other keys, so every date was ""
+    # and 2024 headlines read as current news)
+    items = [{"date": str(i.get("published_at") or i.get("published_utc") or i.get("published") or i.get("date") or "")[:10],
               "headline": (i.get("headline") or i.get("title") or "")[:160],
               "source": i.get("publisher") or i.get("source") or ""} for i in (d.get("items") or [])[:8]]
+    today = _dt.date.today()
+    for it in items:                             # age in days, so a stale headline cannot pass for today's news
+        try:
+            it["age_d"] = (today - _dt.date.fromisoformat(it["date"])).days
+        except ValueError:
+            it["age_d"] = None
     return {"events": [{"type": e.get("event_type"), "risk": e.get("risk_level"), "when": e.get("urgency"), "label": e.get("label")}
                        for e in (d.get("news_events") or [])],
             "latest_at": d.get("latest_news_at"), "headlines": items}

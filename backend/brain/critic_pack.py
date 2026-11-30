@@ -52,7 +52,7 @@ def build() -> dict:
             "setup": {"id": eid, "title": c.get("edge_title"), "tier": c.get("tier"), "definition": (e.get("definition") or "")[:300],
                       "stats": e.get("stats"), "drift": {k: dr.get(k) for k in ("status", "reason", "ref_mean", "post_mean", "post_hi")}},
             "strict_allocated": c.get("strict_allocated"), "gate_trace": c.get("gate_trace"),
-            "headlines": [h.get("headline") for h in ((dos.get("news") or {}).get("headlines") or [])][:6],
+            "headlines": [(f"{h.get('date')} · " if h.get("date") else "") + (h.get("headline") or "") for h in ((dos.get("news") or {}).get("headlines") or [])][:6],
             "insider_buys_180d": (dos.get("insider") or {}).get("buys_180d"),
             "next_report": (reqs.get(tk) or {}).get("answer"),
         })

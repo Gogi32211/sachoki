@@ -84,7 +84,7 @@ def pack(limit: int = 20) -> dict:
         out.append({"ticker": c["ticker"], "setup": c.get("edge_title"), "signal_date": (c.get("pullback") or {}).get("fire_date"),
                     "story_bar": b[-1][0] if b else None,      # predictions count from the LAST known bar (no look-ahead)
                     "strict_allocated": c.get("strict_allocated"), "full_decision": decs.get(c["ticker"], {}).get("action"),
-                    "gate_trace": c.get("gate_trace"), "headlines": [h.get("headline") for h in ((dos.get("news") or {}).get("headlines") or [])][:5],
+                    "gate_trace": c.get("gate_trace"), "headlines": [(f"{h.get('date')} · " if h.get("date") else "") + (h.get("headline") or "") for h in ((dos.get("news") or {}).get("headlines") or [])][:5],
                     "last_bars": [{"d": x[0], "o": x[1], "h": x[2], "l": x[3], "c": x[4], "v": x[5]} for x in b]})
     p = {"built": datetime.now().strftime("%Y-%m-%d %H:%M"), "as_of": C.get("as_of"), "n": len(out), "candidates": out,
          "vocabulary": sorted(KINDS), "max_bars": MAX_BARS}
