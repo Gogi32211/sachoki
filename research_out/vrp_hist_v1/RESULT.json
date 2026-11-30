@@ -1,0 +1,138 @@
+{
+ "name": "VRP_HIST_V1",
+ "seal": "c72f8fca819cad0d",
+ "rows": 163221,
+ "tickers": 480,
+ "rule": "same-day quintiles (fallback)",
+ "shares_app": {
+  "COMPLACENT": 0.2841,
+  "EVENT": 0.0047
+ },
+ "state_share_by_year": {
+  "2024": {
+   "BALANCED": 0.6,
+   "COMPLACENT": 0.199,
+   "EVENT": 0.201
+  },
+  "2025": {
+   "BALANCED": 0.6,
+   "COMPLACENT": 0.199,
+   "EVENT": 0.201
+  },
+  "2026": {
+   "BALANCED": 0.6,
+   "COMPLACENT": 0.199,
+   "EVENT": 0.201
+  }
+ },
+ "universe_M_vs_market_note": "contrasts are inside the universe; A2 per state reported",
+ "tests": {
+  "H1_VOLX": {
+   "MINE": -10.005,
+   "VERIFY": -10.554,
+   "pooled": -10.274,
+   "side": 1,
+   "block_bound": -11.768,
+   "day_bound": -10.763,
+   "days": 405,
+   "tickers_arm": 478,
+   "n_arm": 30906,
+   "verdict": "FAIL",
+   "EVENT_minus_BALANCED_volx": 11.788
+  },
+  "H2_COMPLACENT_RET": {
+   "MINE": -0.032,
+   "VERIFY": -0.975,
+   "pooled": -0.495,
+   "side": -1,
+   "block_bound": 0.472,
+   "day_bound": -0.199,
+   "days": 405,
+   "tickers_arm": 478,
+   "n_arm": 30906,
+   "verdict": "STOPPED (H1 failed) — descriptive: WEAK"
+  },
+  "H3_EVENT_RET": {
+   "MINE": 0.888,
+   "VERIFY": 0.354,
+   "pooled": 0.626,
+   "side": -1,
+   "block_bound": 1.451,
+   "day_bound": 0.922,
+   "days": 405,
+   "tickers_arm": 478,
+   "n_arm": 31224,
+   "verdict": "NULL"
+  }
+ },
+ "descriptive": {
+  "R60_c": {
+   "COMPLACENT": -0.896,
+   "EVENT": -0.141
+  },
+  "M": {
+   "COMPLACENT": 0.228,
+   "EVENT": 0.502
+  },
+  "per_state": {
+   "BALANCED": {
+    "n": 93179,
+    "raw": 1.57,
+    "raw_med": 0.62,
+    "win": 52.765,
+    "A2": 1.444,
+    "M": -0.143,
+    "volx": 3.406
+   },
+   "COMPLACENT": {
+    "n": 30906,
+    "raw": 1.775,
+    "raw_med": 0.567,
+    "win": 52.521,
+    "A2": 1.802,
+    "M": 0.062,
+    "volx": -9.212
+   },
+   "EVENT": {
+    "n": 31224,
+    "raw": 2.08,
+    "raw_med": 0.672,
+    "win": 52.665,
+    "A2": 1.879,
+    "M": 0.366,
+    "volx": 16.274
+   }
+  },
+  "by_IV_quintile_R_c": {
+   "1.0": -0.031,
+   "2.0": -0.235,
+   "3.0": -0.15,
+   "4.0": -0.283,
+   "5.0": 0.696
+  },
+  "by_ATR_quintile_M": {
+   "1.0": -1.649,
+   "2.0": -1.076,
+   "3.0": -0.467,
+   "4.0": 0.657,
+   "5.0": 2.513
+  },
+  "bands_R_c": {
+   "COMPLACENT": {
+    "<$21": 1.462,
+    "$21-89": -0.346,
+    ">=$89": -0.901
+   },
+   "EVENT": {
+    "<$21": 1.731,
+    "$21-89": 1.034,
+    ">=$89": 0.265
+   },
+   "BALANCED": {
+    "<$21": -0.175,
+    "$21-89": 0.024,
+    ">=$89": -0.035
+   }
+  }
+ }
+}

@@ -4317,6 +4317,21 @@
   "verdicts": {}
  },
  {
+  "dir": "vrp_hist_v1",
+  "name": "VRP_HIST_V1",
+  "sealed": "2026-11-30",
+  "seal": "c72f8fca819cad0d",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1_VOLX.": "FAIL",
+   "tests.H2_COMPLACENT_RET.": "STOPPED (H1 failed) \u2014 descriptive: WEAK",
+   "tests.H3_EVENT_RET.": "NULL"
+  }
+ },
+ {
   "dir": "wave_pos_v1",
   "name": "WAVE_POS_V1",
   "sealed": "2026-10-17",
