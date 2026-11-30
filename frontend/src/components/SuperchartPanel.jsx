@@ -958,34 +958,6 @@ const ROWS = [
       : 'bg-emerald-600 text-emerald-50 font-bold',
   },
   {
-    // 🎚 ROW SCORES A / B / C (2026-11-29, user: "sami score unda gavaketot axali A, B, C da yvela signali shesabamisi qulebit sheva"):
-    // every row's tokens (+ 2/3/4-bar sequences inside a row) got frozen points from the stock's OWN raw outcome by year, 2004-21
-    // only (research_out/row_score3, RESULT_RAW.md); score = Σ row votes. b.row_a/b/c + same-day decile b.row_ad/bd/cd from
-    // backend/row_score.py (nightly lake N6.1). Liquid bars only. Display + forward test, not a Brain gate.
-    key: 'rowscore',
-    label: '🎚',
-    getSigs: (b) => (b.row_a == null ? [] : [`A${b.row_a}`, `B${b.row_b}`, `C${b.row_c}`]),
-    sigTitle: (s, b) => {
-      const k = s[0]; const d = k === 'A' ? b?.row_ad : k === 'B' ? b?.row_bd : b?.row_cd
-      const rule = k === 'A' ? 'A = ფასი 20 დღის შემდეგ (სტოპის გარეშე)' : k === 'B' ? 'B = −8 % სტოპი, 20 დღე' : 'C = +10 % მიზანი / −7 % სტოპი, 20 დღე'
-      const res = k === 'A' ? '2022-26: ზედა 10 % +0.95 % vs ქვედა 10 % −1.42 % (20 დღე), 5/5 წელი; ცნობილი ფაქტორების გარეშე +0.46'
-        : k === 'B' ? '2022-26: ზედა − ქვედა ათეული +0.85, 5/5 წელი (სუსტი წლები 2023, 2025)'
-        : '2022-26: ზედა − ქვედა ათეული +0.64 (2023 ≈ 0)'
-      return `🎚 ${k}-ქულა ${s.slice(1)} · დღის ათეული ${d ?? '—'}/10\n${rule}.\n`
-        + 'ყოველი რიგის ჩიპს (და რიგის შიგნით 2-4-ბარიან მიმდევრობას) აქვს ქულა −2…+2: რამდენ წელს ავიდა თავად აქცია მის შემდეგ (2004-21). ქულა = რიგების ხმების ჯამი.\n'
-        + `${res}. აღწერითია; forward ტესტი მიმდინარეობს. Brain-ში არ შედის.`
-    },
-    chipCls: (s, b) => {
-      const k = s[0]; const d = k === 'A' ? b?.row_ad : k === 'B' ? b?.row_bd : b?.row_cd
-      const main = k === 'A'
-      return d === 10 ? (main ? 'bg-emerald-800 text-emerald-100 font-bold' : 'bg-emerald-950 text-emerald-300')
-        : d === 9 ? 'bg-emerald-950 text-emerald-300/90'
-        : d === 1 ? (main ? 'bg-rose-950 text-rose-300 font-semibold' : 'bg-rose-950/70 text-rose-300/80')
-        : d === 2 ? 'bg-rose-950/50 text-rose-300/70'
-        : (main ? 'bg-slate-800 text-slate-300' : 'bg-slate-800/70 text-slate-400')
-    },
-  },
-  {
     // ── the Studio pattern-builder's remaining bar-code lines (user 2026-11-01: "superchartze es monacemebi tableshi
     // ar gvaqvs?") — suffix, gap/range and line5 were searchable in Studio's exact-bar slots but never printed per bar.
     // Same fields Studio matches on: composite_full_suffix (studio DB), bar_gap_range and bar_line5 (/api/bar_signals).
@@ -1279,6 +1251,43 @@ const ROWS = [
       : s.endsWith('🔇')
       ? 'bg-teal-500 text-teal-950 font-bold ring-2 ring-teal-200'
       : 'bg-emerald-900 text-emerald-200 ring-1 ring-emerald-500/50 font-semibold',
+  },
+  {
+    // 🎚 ROW SCORES A / B / C (2026-11-29, user: "sami score unda gavaketot axali A, B, C da yvela signali shesabamisi qulebit sheva"):
+    // every row's tokens (+ 2/3/4-bar sequences inside a row) got frozen points from the stock's OWN raw outcome by year, 2004-21
+    // only (research_out/row_score3, RESULT_RAW.md); score = Σ row votes. b.row_a/b/c + same-day decile b.row_ad/bd/cd from
+    // backend/row_score.py (nightly lake N6.1). Liquid bars only. Display + forward test, not a Brain gate.
+    key: 'rowscore',
+    label: '🎚',
+    getSigs: (b) => (b.row_a == null ? [] : [`A${b.row_a}`, `B${b.row_b}`, `C${b.row_c}`]),
+    sigTitle: (s, b) => {
+      const k = s[0]; const d = k === 'A' ? b?.row_ad : k === 'B' ? b?.row_bd : b?.row_cd
+      const rule = k === 'A' ? 'A = ფასი 20 დღის შემდეგ (სტოპის გარეშე)' : k === 'B' ? 'B = −8 % სტოპი, 20 დღე' : 'C = +10 % მიზანი / −7 % სტოპი, 20 დღე'
+      const res = k === 'A' ? '2022-26 (ნანახი): ზედა − ქვედა ათეული +2.31 % (20 დღე), 5/5 წელი'
+        : k === 'B' ? '2022-26 (ნანახი): ზედა − ქვედა ათეული +0.90, 5/5 წელი (სუსტი 2023, 2025)'
+        : '2022-26 (ნანახი): ზედა − ქვედა ათეული +0.65 (2023 ≈ 0)'
+      // breakdown (analytics/n62_rowwhy.py, last 300 sessions): "row␟vote␟detail" items joined by "␞", largest |vote| first
+      const why = k === 'A' ? b?.row_why_a : k === 'B' ? b?.row_why_b : b?.row_why_c
+      const items = why ? why.split('\u241e').map(x => x.split('\u241f')) : []
+      const plus = items.filter(x => Number(x[1]) > 0), minus = items.filter(x => Number(x[1]) < 0)
+      const line = (x) => `  ${x[1]}  ${x[0]}${x[2] ? ' — ' + x[2] : ''}`
+      const brk = items.length
+        ? `\nრა აძლევს ქულას (${items.length >= 10 ? 'უდიდესი 10 რიგი' : 'ყველა რიგი'}):\n`
+          + (plus.length ? plus.map(line).join('\n') + '\n' : '') + (minus.length ? minus.map(line).join('\n') + '\n' : '')
+        : (b?.row_a != null ? '\n(დაშლა მხოლოდ ბოლო 300 სესიაზეა)\n' : '')
+      return `🎚 ${k}-ქულა ${s.slice(1)} · დღის ათეული ${d ?? '—'}/10\n${rule}.\n${brk}\n`
+        + 'ყოველი რიგის ჩიპს (და რიგის შიგნით 2-4-ბარიან მიმდევრობას) აქვს ქულა −2…+2: რამდენ წელს ავიდა თავად აქცია მის შემდეგ (2004-21). ქულა = რიგების ხმების ჯამი.\n'
+        + `${res}. აღწერითია; ახალ მონაცემზე დალუქული ტესტი ROW_SCORE_FWD_V1 მიდის (2026-12 → 2027-11, შედეგი 2028-01). Brain-ში არ შედის.`
+    },
+    chipCls: (s, b) => {
+      const k = s[0]; const d = k === 'A' ? b?.row_ad : k === 'B' ? b?.row_bd : b?.row_cd
+      const main = k === 'A'
+      return d === 10 ? (main ? 'bg-emerald-800 text-emerald-100 font-bold' : 'bg-emerald-950 text-emerald-300')
+        : d === 9 ? 'bg-emerald-950 text-emerald-300/90'
+        : d === 1 ? (main ? 'bg-rose-950 text-rose-300 font-semibold' : 'bg-rose-950/70 text-rose-300/80')
+        : d === 2 ? 'bg-rose-950/50 text-rose-300/70'
+        : (main ? 'bg-slate-800 text-slate-300' : 'bg-slate-800/70 text-slate-400')
+    },
   },
   {
     // 🧬 SEQ row (2026-07-20): frozen-OOS 2-4-bar robust-sequence completed on this bar
@@ -2347,8 +2356,10 @@ const ROWS = [
     label: '🏅',
     getSigs: (b) => (b.rank_pct != null ? [String(b.rank_pct)] : []),
     sigTitle: (s, b) => `🏅 RANK ${b.rank_pct} — expected edge ${b.rank_edge >= 0 ? '+' : ''}${b.rank_edge} pp vs that day's median · family ${b.rank_fam} · ${b.rank_n} fires that day\n`
-                      + 'Sealed RANK_V1: state table (family × RSI band × conso × RS × price) — walk-forward top-10/day +4.57 vs pool +2.04 (2025-26, 5/5 yrs); '
-                      + 'adding display layers or scores LOWERED the head, so this is the plain table on purpose.',
+                      + 'RANK_V1 state table (family × RSI band × conso × RS × price).\n'
+                      + '⚠️ აღწერითია, არ ალაგებს: დალუქულმა B შემოწმებამ (2026-11-19, ახალი ფანჯარა 08-05…08-24, 6,895 ტიკერ-დღე) რიგითობა უკუღმა აჩვენა — '
+                      + 'Spearman −0.07, 0/14 დღე დადებითი, ზედა ათეული −4.5 pp საერთო ჯგუფთან. RANK_POOL_V1: ფაიერების შიგნით არაფერი ალაგებს. '
+                      + 'ფაიერებს შორის არჩევისთვის ნუ გამოიყენებ.',
     chipCls: (s) => {
       const n = Number(s)
       if (n >= 90) return 'bg-yellow-700 text-yellow-100 font-bold ring-1 ring-yellow-400'
@@ -2517,7 +2528,7 @@ const SC_LAYOUT_KEY = 'sc_row_layouts_v1'
 //   PV multi, SHAPE, TURN·58/TOP·58/⟲ROW, V4/V5, RTB) or duplicates (🔄W under 🔄+W, 30m/1H copies) or retired scores.
 const BUILTIN_LAYOUTS = {
   'Claude 261024': {
-    order: ['edges', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'e1', 'rank', 'turnplus', 'turnpct', 'turnplusw', 'volevt',
+    order: ['edges', 'rowscore', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'e1', 'rank', 'turnplus', 'turnpct', 'turnplusw', 'volevt',
             'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'conf20', 'h1', 'wyck', '523', 'g', 'vabs', 'lbal', 'lvx',
             'ovd', 'vol7', 'phys', 'cisd', 'close', 'rsi', 'cci',
             'v15all', 'vol30', 'vol60', 'turnw', 'vbz', 'tc', 'tcw', 'turn30', 'turn30p', 'turn60', 'turn60p', 'ub',
@@ -2534,7 +2545,7 @@ const BUILTIN_LAYOUTS = {
   // Pf, Cat, β, V3, v2, RTB; COOCCUR_V3 §7), V4 (replaced by V4-U, which counts each fact once) and the 30m/1H 🔄 copies
   // (≈ 🔄 / 🔄+, corr 0.998) and 🔄W (under 🔄+W). SVS shows once, in I (CTX repeats it). Nothing is deleted.
   'Unique 261102': {
-    order: ['edges', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'e1', 'rank', 'v4u', 'turnplus', 'turnpct', 'turnplusw',
+    order: ['edges', 'rowscore', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'e1', 'rank', 'v4u', 'turnplus', 'turnpct', 'turnplusw',
             'volevt', 'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'conf20', 'h1', 'wyck', '523', 'g', 'vabs',
             'lbal', 'lvx', 'ovd', 'vol7', 'phys', 'cisd', 'close', 'rsi', 'cci', 'v15all', 'vol30', 'vol60', 'turnw', 'vbz',
             'tc', 'tcw', 'turn30', 'turn30p', 'turn60', 'turn60p', 'ub', 'bodywick', 'vrp', 'pv', 've', 'shape', 'v4', 'v5',

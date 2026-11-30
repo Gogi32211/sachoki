@@ -10,6 +10,7 @@ import os
 import time
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "row_score.parquet")
+WHY = os.path.join(os.path.dirname(PATH), "row_why.parquet")          # N6.2 breakdown strings (row␟vote␟detail ␞ …)
 _LATEST: list = [0.0, 0.0, {}]          # loaded-at, file mtime, {SYM: (date, A, B, C, Ad, Bd, Cd)}
 
 
@@ -30,6 +31,13 @@ def attach_bars(result: list, ticker: str) -> None:
         v = m.get(str(b.get("date"))[:10])
         if v:
             b["row_a"], b["row_b"], b["row_c"], b["row_ad"], b["row_bd"], b["row_cd"] = (int(x) for x in v)
+    # 🎚 tooltip breakdown (2026-11-30, user): which rows make each score — analytics/n62_rowwhy.py, last 300 sessions
+    if os.path.exists(WHY):
+        w = {str(d)[:10]: v for d, *v in _q(f"SELECT d, A_why, B_why, C_why FROM '{WHY}' WHERE sym = ? AND d >= ?", [ticker.upper(), lo])}
+        for b in result:
+            v = w.get(str(b.get("date"))[:10])
+            if v and "row_a" in b:
+                b["row_why_a"], b["row_why_b"], b["row_why_c"] = v
 
 
 def latest_map(ttl: int = 1800) -> dict:

@@ -57,6 +57,11 @@ nodes:
     cmd: analytics.n61_rowscore
     deps: [n21_atoms]
     resource: heavy
+  - id: n62_rowwhy
+    title: "N6.2 🎚 row-score breakdown, last 300 sessions (Superchart tooltip) → data/row_why.parquet"
+    cmd: analytics.n62_rowwhy
+    deps: [n61_rowscore]
+    resource: heavy
   - id: n31_structure
     title: "N3.1 observable structure layer (swings, BOS/CHoCH, ranges, volume — words / ☁️ clouds / 🌊 scanner)"
     cmd: analytics.structure
