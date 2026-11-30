@@ -204,7 +204,7 @@ function VrpLine({ ticker }) {
             : g.vrp_state === 'COMPLACENT' ? 'text-violet-300' : 'text-md-on-surface-var/60'
   return (
     <span className={`text-xs ml-2 ${cls}`}
-      title={`⚖️ VRP = ATM IV ÷ ATR-realized vol. Calibrated on 40 liquid names (p25 0.77 · MEDIAN 0.81 · p75 1.31) — ATR is range-based, so 'fair' sits near 0.8, not 1.0. EVENT-PRICED ≥1.35: options expensive, a move is already priced in (earnings/news); IV deflates if nothing happens. COMPLACENT ≤0.65: the stock moves far more than options price in — often precedes a volatility expansion. 0.65-1.35 = the normal state, no signal. Snapshot only (no IV history — accumulating forward in gex_edge_log). Descriptive gauge, NOT a validated signal.`}>
+      title={`⚖️ VRP = ATM IV ÷ ATR-realized vol. Calibrated on 40 liquid names (p25 0.77 · MEDIAN 0.81 · p75 1.31) — ATR is range-based, so 'fair' sits near 0.8, not 1.0. EVENT-PRICED ≥1.35: options expensive, a move is already priced in (earnings/news); IV deflates if nothing happens. COMPLACENT ≤0.65: the stock moved far more than options price in. 0.65-1.35 = the normal state. VRP_HIST_V1 (2024-11..2026-07, 480 names, IV rebuilt from EOD option prices): realised vol moves TOWARD implied — after COMPLACENT it CONTRACTS (−10 pp over 20 d vs balanced), after EVENT-PRICED it EXPANDS (+12 pp); no reliable direction signal (COMPLACENT −0.50 weak, EVENT +0.63 not a veto). Snapshot only (no IV history — accumulating forward in gex_edge_log). Descriptive gauge, NOT a validated signal.`}>
       ⚖️ VRP {g.vrp.toFixed(2)} · IV {g.atm_iv}% vs real {g.rv_atr}%{g.vrp_state !== 'BALANCED' ? ` · ${g.vrp_state}` : ''}
     </span>
   )
@@ -273,7 +273,7 @@ function VrpRow({ bars, ticker }) {
       `A day is recorded when this ticker fired an edge, and — from 2026-10-09 — every session for ` +
       `liquid names ($20M+ 20-day dollar volume, the daily snapshot). An empty cell before that, or on an ` +
       `illiquid name, means nothing fired. Options history cannot be bought, only accumulated forward. ` +
-      `Amber = EVENT-PRICED (≥1.35) · violet = COMPLACENT (≤0.65). Descriptive, not a signal.`
+      `Amber = EVENT-PRICED (≥1.35) · violet = COMPLACENT (≤0.65).` + ` VRP_HIST_V1 (2024-11..2026-07, 480 names, IV rebuilt from EOD option prices): realised vol moves TOWARD implied — after COMPLACENT it CONTRACTS (−10 pp over 20 d vs balanced), after EVENT-PRICED it EXPANDS (+12 pp); no reliable direction signal (COMPLACENT −0.50 weak, EVENT +0.63 not a veto). Descriptive, not a signal.`
     : '⚖️ VRP — loading captured history…'
 
   return (
