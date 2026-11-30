@@ -663,6 +663,10 @@ export const SIG_GROUPS = [
   { key: '_rowC9', label: '🎚 C top 20 %', cls: 'text-emerald-300/80', noV4: true, custom: r => (r.row_cd ?? 0) >= 9 },
   { key: '_rowABC9', label: '🎚 A, B and C all top 20 %', cls: 'text-emerald-200 font-bold', noV4: true, custom: r => (r.row_ad ?? 0) >= 9 && (r.row_bd ?? 0) >= 9 && (r.row_cd ?? 0) >= 9 },
   { key: '_rowA1', label: '🎚 A bottom 10 % (avoid)', cls: 'text-rose-300', noV4: true, custom: r => r.row_ad === 1 },
+  // 2026-12-01 (user "daamate orive"): A_SCORE_SUCCESS_V1 (descriptive, 2022-26 seen) — A ≥ 30: h20 market-excess +0.78, win 53 %;
+  //   A deciles 1-2: −0.93 / −0.70 (on HV-zone breakouts −1.1…−2.5, A_SCORE_CONTEXT_V1) → the "not bottom 20 %" filter drops them
+  { key: '_rowA30', label: '🎚 A ≥ 30 (fixed level)', cls: 'text-emerald-200 font-semibold', noV4: true, custom: r => r.row_a != null && r.row_a >= 30 },
+  { key: '_rowAnot12', label: '🎚 A not bottom 20 % (drops deciles 1-2)', cls: 'text-md-on-surface-var', noV4: true, custom: r => r.row_ad != null && r.row_ad >= 3 },
   { divider: true, label: '🕯 ⤒R (latest bar · display only)' },
   // 2026-11-29 (user DAC/ADSK): bar 1 upper-wick rejection (wick ≥ 50 %, body ≤ 35 %, ≥ 0.5 ATR) → bar 2 green, body ≥ 60 % and ≥ 0.4 ATR,
   //    close > bar 1 high, on the scan date (backend/wick2.py attach_latest). UPWICK_RECLAIM_V1 (0.8/0.7 version) 0/2 → display only.
