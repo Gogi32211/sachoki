@@ -62,6 +62,10 @@ nodes:
     cmd: analytics.n62_rowwhy
     deps: [n61_rowscore]
     resource: heavy
+  - id: n63_rowsnap
+    title: "N6.3 🔒 ROW_SCORE_FWD_V1 nightly score snapshot (append-only, hash-chained) → research_out/row_score_fwd_v1/snap/"
+    cmd: analytics.n63_rowsnap
+    deps: [n61_rowscore]
   - id: n31_structure
     title: "N3.1 observable structure layer (swings, BOS/CHoCH, ranges, volume — words / ☁️ clouds / 🌊 scanner)"
     cmd: analytics.structure
