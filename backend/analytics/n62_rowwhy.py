@@ -18,12 +18,28 @@ WARM = 6              # extra sessions in front so 4-bar sequences see their pre
 US, RS_ = "␟", "␞"
 
 
+def _labels():
+    """readable names for catalogue keys (_gr_g2 → G2, x_seqctx_up → SEQ⤴ booster): the label comments of frontend/src/lib/v4Weights.js"""
+    import re
+    p = os.path.join(os.path.dirname(paths.RESEARCH), "frontend", "src", "lib", "v4Weights.js"); out = {}
+    if os.path.exists(p):
+        for m in re.finditer(r"^\s+(\w+):\s*-?\d+,\s*//\s*([^\[\n]+)", open(p, encoding="utf-8").read(), re.M):
+            out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+LAB = {}
+
+
 def _short(n):
-    return n.split("|")[-1] if n.startswith("T|") else n.split(":", 1)[-1]
+    k = n.split("|")[-1] if n.startswith("T|") else n.split(":", 1)[-1]
+    if k in LAB: return LAB[k]
+    if k.startswith("sig_"): return k[4:].upper()
+    return k
 
 
 def build(log=print):
-    t0 = time.time(); st = Store.get(); F = json.load(open(FROZEN))
+    t0 = time.time(); st = Store.get(); F = json.load(open(FROZEN)); LAB.update(_labels())
     B = pd.read_parquet(paths.BARS, columns=["sym", "d", "close", "avg_vol_20d", "atr_14"]); assert len(B) == st.N
     c = B.close.to_numpy(float); liq = (c >= 8) & (c * B.avg_vol_20d.to_numpy(float) >= 3e6) & np.isfinite(B.atr_14.to_numpy(float))
     day = np.asarray(st.day); nd = len(st.days); cut = nd - WINDOW
