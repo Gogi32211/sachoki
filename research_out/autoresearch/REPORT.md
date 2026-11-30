@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-15 studies · {'NULL': 5, 'STOP': 10} · queue {'done': 15, 'rejected_by_critic': 12, 'queued': 3} · alpha wealth 0.008157 (start 0.025) · VERIFY tests 5
+16 studies · {'NULL': 5, 'STOP': 11} · queue {'done': 16, 'rejected_by_critic': 12, 'queued': 2} · alpha wealth 0.008157 (start 0.025) · VERIFY tests 5
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-11-30 22:10 | ar_016_turnover_variability | On the first trading day of each month, among the day's liquid names, do stocks whose coef | STOP | H1_CV_HIGH -0.204/0.15877; H2_CV_LOW -0.142/0.84243 |  |
 | 2026-11-29 22:11 | ar_015_issuer_tender_offer | After a company files its first issuer tender offer statement in a year (SC TO-I: fixed-pr | STOP | H1_TO -0.005/0.5027 |  |
 | 2026-11-28 22:10 | ar_014_late_filing_nt | After a company files its first late-filing notice in a year (NT 10-K / NT 10-Q, Rule 12b- | STOP | H1_NT -0.263/0.36013 |  |
 | 2026-11-27 22:15 | ar_013_activist_13d_drift | After an initial Schedule 13D (an investor crossing 5 % with intent to influence) is filed | NULL | H1_13D 0.533/0.09818; H2_13D_LOW 0.347/0.29174 | H1_13D 0.545/0.15377 (0.00204) |
@@ -46,7 +47,7 @@
 | I018 | done | Downside beta: stocks whose returns co-move most with the market on DOWN-market days (252- | 2 |
 | I019 | rejected_by_critic | Quarter-end window dressing: quarter-to-date loser decile on the last 5 sessions of Mar/Ju | 3 |
 | I020 | done | Llorente-Michaely-Saar-Wang: 5-day losers on abnormally HIGH volume in high-asymmetry name | 2 |
-| I021 | queued | Chordia-Subrahmanyam-Anshuman: high coefficient of variation of 12-month $-volume → lower  | 3 |
+| I021 | done | Chordia-Subrahmanyam-Anshuman: high coefficient of variation of 12-month $-volume → lower  | 3 |
 | I022 | done | Gervais-Kaniel-Mingelgrin high-volume return premium: abnormal-volume week WITHOUT a large | 2 |
 | I023 | rejected_by_critic | Bali-Peng-Shen-Tang liquidity shock: Amihud illiquidity of the last month far above its 12 | 3 |
 | I024 | done | Grinblatt-Han capital-gains overhang: within the same 12-month-momentum quintile, high CGO | 1 |

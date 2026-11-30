@@ -1,24 +1,19 @@
 {
- "at": "2026-11-29 22:11",
- "studies": 15,
+ "at": "2026-11-30 22:10",
+ "studies": 16,
  "verdicts": {
   "NULL": 5,
-  "STOP": 10
+  "STOP": 11
  },
  "queue": {
-  "done": 15,
+  "done": 16,
   "rejected_by_critic": 12,
-  "queued": 3
+  "queued": 2
  },
  "alpha_wealth": 0.008157,
  "verify_tests": 5,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-26 05:18",
-   "note": "guard busy: update_all.sh running (pid 45052), mem free 36%",
-   "status": "skipped"
-  },
   {
    "at": "2026-11-26 22:13",
    "study": "ar_012_capital_gains_overhang",
@@ -128,6 +123,35 @@
    "verify": null,
    "wealth": 0.008157,
    "minutes": 1.3
+  },
+  {
+   "at": "2026-11-30 22:10",
+   "study": "ar_016_turnover_variability",
+   "name": "AR_016_TURNOVER_VARIABILITY",
+   "idea_id": "I021",
+   "question": "On the first trading day of each month, among the day's liquid names, do stocks whose coefficient of variation of the last 12 non-overlapping 21-bar dollar-volume blocks is in the top decile inside their dollar-volume-level quintile under-perform (and bottom-decile names out-perform) the rest of the eligible universe over the Book 60-bar trade, with price band and ATR-quintile matched?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_CV_HIGH": "STOP",
+    "H2_CV_LOW": "STOP"
+   },
+   "mine": {
+    "H1_CV_HIGH": {
+     "delta": -0.204,
+     "p_block": 0.15877,
+     "years_sign": "5/9",
+     "n": 20659
+    },
+    "H2_CV_LOW": {
+     "delta": -0.142,
+     "p_block": 0.84243,
+     "years_sign": "4/9",
+     "n": 21155
+    }
+   },
+   "verify": null,
+   "wealth": 0.008157,
+   "minutes": 1.7
   }
  ]
 }
