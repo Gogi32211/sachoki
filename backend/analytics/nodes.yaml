@@ -70,6 +70,10 @@ nodes:
     title: "N6.4 🔒 VETO_C1C3_FWD_V1 nightly fire snapshot (C1 v2 BUY outside MARKUP · C3 bear rally; append-only, hash-chained)"
     cmd: analytics.n64_vetosnap
     deps: [n21_atoms]
+  - id: n65_zbsnap
+    title: "N6.5 🔒 ZONE_BREAK_VETO_FWD_V1 nightly HV-zone breakout snapshot (flags WIDE/PRICE/EXT; append-only, hash-chained)"
+    cmd: analytics.n65_zbsnap
+    deps: [n21_atoms]
   - id: n31_structure
     title: "N3.1 observable structure layer (swings, BOS/CHoCH, ranges, volume — words / ☁️ clouds / 🌊 scanner)"
     cmd: analytics.structure

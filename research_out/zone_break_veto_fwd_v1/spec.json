@@ -1,0 +1,54 @@
+{
+ "name": "ZONE_BREAK_VETO_FWD_V1",
+ "sealed": "2026-11-30",
+ "protocol": "Protocol v3 FORWARD (market-excess M decides at 0.19). Flags and cuts come from ZONE_BREAK_FEATURES_V1 (descriptive discovery 2004-26, research_out/zone_break_features_v1) — 2004-26 SEEN, only forward data is clean.",
+ "question": "On HV-zone breakouts (frozen detector), do breakouts carrying a veto flag — wide zone (> 11.48 % of price), price >= $89, or close > 2.71 % above the zone top — keep under-performing the same day's other breakouts on unseen data?",
+ "detector": "detect.py (frozen, sha256 below): trigger bar volume >= 3 x avg20 within 120 bars; all closes since <= top; >= 6 bars; breakout = first close > top. Flags WIDE / PRICE / EXT, VETO = any.",
+ "data": "Analytics lake (bars_1d + outcomes, rebuilt nightly). Eligible (Book21) rows with a matured h20 outcome. Node N6.5 snapshots each night's breakouts + flags (append-only, hash-chained, snap/); read.py reports snapshot vs recompute (descriptive).",
+ "outcome": "PRIMARY h20 market-excess M = R_h20 (next-open entry, close after 20 bars) − same-day mean of all eligible bars. Book60 M descriptive.",
+ "base": "breakouts WITHOUT the flag on the same day (paired daily series: mean M(no flag) − mean M(flag), days with both groups)",
+ "windows": {
+  "FORWARD": [
+   "2026-12-01",
+   "2028-11-30"
+  ],
+  "halves": [
+   [
+    "2026-12-01",
+    "2027-11-30"
+   ],
+   [
+    "2027-12-01",
+    "2028-11-30"
+   ]
+  ],
+  "interim_on_or_after": "2028-01-10",
+  "final_on_or_after": "2029-01-08",
+  "rule": "interim = first half, DESCRIPTIVE, no verdict; final = ONE read"
+ },
+ "first_test": "per hypothesis: STOP (NULL) if the pooled paired delta (rest − flag) <= 0",
+ "tests": {
+  "H0_union": "rest − VETO > 0 (MAIN)",
+  "H1_wide": "rest − WIDE > 0",
+  "H2_price": "rest − PRICE > 0",
+  "H3_ext": "rest − EXT > 0",
+  "k": 4,
+  "alpha": "0.05/4 one-sided; book2.block_bound on the daily paired series (mean block 20 d, 5000 draws, seed 20261124)"
+ },
+ "bar": "SUPPORTED = delta >= +0.19 pp AND block bound > 0 AND >= 200 shared days AND both 12-month halves > 0; WEAK = delta >= +0.095 AND day bound > 0; else NULL.",
+ "power": "history (seen): 2004-21 daily paired delta +1.40 → P(SUPPORTED, 500 d) ≈ 0.43; 2022-26 +5.73 → ≈ 1.0. A NULL is not evidence the veto fails.",
+ "descriptive": [
+  "flag / rest mean and median M",
+  "Book60 delta",
+  "veto share",
+  "snapshot vs recompute",
+  "1/99-winsorised paired delta (tail / split-seam check)"
+ ],
+ "decision": "H0 SUPPORTED → ⛔ chip on the breakout bar (Superchart + zones tab) and a Brain proposal for the user's ✅; nothing changes automatically.",
+ "history_for_context": "SEEN: base breakout M −0.31 (2004-12) / −0.35 (2013-21) / −2.36 (2022-26); union-veto share 46 %; rest − veto event delta 2004-21 +1.16, 2022-26 +4.54; arms 2004-21 wide +1.70, price +1.76, ext +1.59. SEEN dry run of read.py on 2025-01-02..2025-10-31: H0 +6.49 (block +3.06), WIDE +10.30, PRICE +4.46, EXT +11.04 — tail-heavy, see medians + winsorised delta.",
+ "frozen_code_sha256": {
+  "detect.py": "c39db1a2bef606b455a21e39e13c008e27cb153a26cc450d8c31c58157608a44",
+  "read.py": "1343bfd5e2433da056990940b12868da9d6071981ecc16994c136e18b5c5f7de"
+ },
+ "seed": 20261124
+}
