@@ -1,0 +1,48 @@
+{
+ "name": "AR_016_TURNOVER_VARIABILITY",
+ "sealed": "2026-11-30",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I021",
+ "question": "On the first trading day of each month, among the day's liquid names, do stocks whose coefficient of variation of the last 12 non-overlapping 21-bar dollar-volume blocks is in the top decile inside their dollar-volume-level quintile under-perform (and bottom-decile names out-perform) the rest of the eligible universe over the Book 60-bar trade, with price band and ATR-quintile matched?",
+ "mechanism": "Stocks with erratic trading activity are the ones that receive episodic attention spikes: attention-driven buyers pay up during the bursts and lose to steady holders / liquidity providers when the burst fades, while steadily-traded names are held by a stable clientele and not overpriced. Chordia-Subrahmanyam-Anshuman found the CV of trading activity NEGATIVELY priced after controlling for its level — the opposite of a liquidity-risk premium — so it persists as a behavioural overpricing that short constraints protect.",
+ "source": "Chordia, Subrahmanyam & Anshuman (2001) JFE 'Trading activity and expected stock returns'; Pereira & Zhang (2010) JFQA 'Stock returns and the volatility of liquidity'",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, volume, avg_vol_20d)"
+ ],
+ "features": "First trading day of each calendar month only (monthly non-overlapping formation; market calendar = distinct bar dates). Per chain: dv21 = sum(close·volume) over t-20..t (21 positive-volume bars); 12 non-overlapping blocks ending t, t-21, …, t-231; cv12 = sample stddev / mean of the 12 blocks; lvl = their mean. Same-day ranks in the liquid cross-section (close ≥ 8, close·avg_vol_20d ≥ 3 M, ≥ 200 names, ties by sym): lq = quintile of lvl; cdec = decile of cv12 inside the day's lq. H1_CV_HIGH = cdec 10 → veto; H2_CV_LOW = cdec 1 → booster.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_CV_HIGH": {
+    "side": -1,
+    "definition": "first session of the month, 12-month CV of 21-bar dollar volume in the top decile inside the day's dollar-volume-level quintile → veto"
+   },
+   "H2_CV_LOW": {
+    "side": 1,
+    "definition": "first session of the month, 12-month CV of 21-bar dollar volume in the bottom decile inside the day's dollar-volume-level quintile → booster"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "d904bc9940cbc30895873616292f5e412a56899c88a04f6090aa0a0fe66047a0",
+ "events_sha256": "d6d8eca449ca5b7452ac2bf46075d7a575a78b84b0176f0f7030741ff979f1b0",
+ "contract": "PASS 2026-11-30 22:08 causality {'cut': '2010-06-30', 'full_before_cut': 30243, 'until_before_cut': 30243, 'only_full': 0, 'only_until': 0}",
+ "critic": "novelty: grep 'coefficient of variation' / turnover CV / cv_vol / vol_cv → nothing in research_out SPECs or code. Not a knob of earlier volume arms: AR_010 (Llorente) = abnormal 5-day volume on losers, AR_011 (GKM) = 1-week volume shock vs prior 10 weeks with a quiet price; both are short-horizon volume LEVEL shocks. This is the 12-month SECOND MOMENT of trading activity, ranked inside the level quintile, monthly formation. Overlap stated: a name with one large volume burst in the year has a high CV, so H1 partly holds post-attention names (AR_002 MAX was a 21-day return statistic, not volume). I015 turnover level and I023 ΔILLIQ were rejected earlier as knobs; this is the last volume-family idea accepted — a fail closes the family. Prior: the original effect is a monthly cross-sectional regression coefficient with size / BM controls on 1966-95 NYSE; the harness matches price band × ATR only, and CV correlates with ATR (matched) and recent IPO / event names; expected effect small."
+}
