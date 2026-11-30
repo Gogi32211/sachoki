@@ -1,0 +1,41 @@
+{
+  "name": "ROW_SCORE_FWD_V1",
+  "sealed": "2026-11-30",
+  "protocol": "Protocol v3 sealed FORWARD read (raw % shown; one pre-registered read). Points frozen from 2004-21 only; 2022-26 was SEEN (v1/v2/v3 chosen after the check) — the forward window is the first unseen data.",
+  "question": "Does the 🎚 row score (ROW_SCORE3, live v3 points) still separate the top from the bottom same-day decile of the liquid universe on data it has never seen?",
+  "frozen": {
+    "points": "research_out/row_score3/frozen_points.json",
+    "points_sha256": "780d9b955008b173935787e1a7d56b9da493f93565784cf0bb7f3c32af0a7be7",
+    "scorer": "backend/analytics/n61_rowscore.py",
+    "scorer_git_blob": "a656a752a0affc7198233c0a4a7138fc18d3b166",
+    "commit": "dc1f57bb",
+    "rule": "read.py refuses to run if either hash differs (fail-closed); a needed scorer change = a new forward study"
+  },
+  "data": "data/row_score.parquet (N6.1, rebuilt nightly from the N0.3 marks; sym, d, A, B, C) joined to analytics_lake/bars_1d.parquet (Book21 frame, hist=paths.BARS) for prices. Universe = the scored liquid bars (close >= 8, close x avg_vol_20d >= $3M, atr finite). Marks are bar-close causal; scores are recomputed from the frozen points at read time (no per-night snapshot exists — disclosed).",
+  "outcomes": {
+    "A": "raw % : entry open t+1 x (1 + 15 bp), exit close t+20 - 15 bp, no stop",
+    "B": "raw % : same entry, -8 % stop (gap-through at open), else close t+20",
+    "C": "raw % : same entry, +10 % target / -7 % stop (open gaps first, then low-before-high), else close t+20",
+    "code": "sim() copied verbatim from research_out/row_score3/check_any.py"
+  },
+  "windows": {
+    "FORWARD": ["2026-12-01", "2027-11-30"],
+    "interim": "on/after 2027-07-01, signal days 2026-12-01 .. last matured day — DESCRIPTIVE ONLY, no verdict, no change to anything",
+    "final": "ONE read on/after 2028-01-03 (every signal's 20-bar horizon matured)"
+  },
+  "measure": "per signal day with >= 100 scored bars with a matured outcome: equal-size deciles of score S in {A, B, C} (ties broken by uniform jitter < 1e-3, rng seed 20261124); day delta = mean outcome(top decile) - mean outcome(bottom decile), outcome = the S exit rule. Pooled delta = mean of day deltas (days equally weighted).",
+  "base": "the bottom same-day decile of the same score (top-vs-bottom, same day, same liquid universe) — market level cancels inside a day",
+  "first_test": "none (forward read of a frozen score; k = 3 pre-registered)",
+  "tests": {
+    "H_A": "pooled day delta of score A with exit A > 0, side + (MAIN)",
+    "H_B": "same for score B with exit B",
+    "H_C": "same for score C with exit C",
+    "k": 3,
+    "alpha": "0.05/3 one-sided; bound = stationary block bootstrap of the day-delta series (book2.block_bound, mean block 20 d, 5000 draws, seed 20261124)"
+  },
+  "bar": "SUPPORTED = delta >= +0.5 pp AND block bound > 0 at alpha AND >= 8 of the 12 signal months with a positive monthly mean day delta AND >= 200 signal days; WEAK = delta > 0 AND block bound > 0; else NULL (per hypothesis).",
+  "decision": "only if H_A is SUPPORTED: a Brain proposal (brain-proposal skill) for the user's ✅ — nothing changes automatically; NULL on H_A = report and propose keeping 🎚 as display only.",
+  "descriptive": ["decile curve 1-10 and win % per decile", "median top / bottom", "by month", "price bands ($8-21 / $21-89 / >= $89, deciles inside day x band)", "factor-free: deciles inside day x price band x ATR-quintile cells", "year-pooled deciles as in check_any.py (comparable to the 2022-26 history)", "days, tickers, bars per decile"],
+  "history_for_context": "SEEN 2022-26 year-pooled deciles (check_v3.out): A +2.31 (years +2.41 / +1.25 / +2.57 / +2.05 / +3.30), B +0.90, C +0.65; in-sample 2004-21 A +1.06 B +0.85 C +0.57. SEEN dry run of THIS read.py on 2025-01-02..2025-10-31 (same-day deciles, 209 days): A +1.49 (block bound +0.91, 10/10 months), B -0.04, C +0.01 — B / C are weak on recent data.",
+  "seed": 20261124
+}
