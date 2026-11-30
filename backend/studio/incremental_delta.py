@@ -34,6 +34,10 @@ log = logging.getLogger(__name__)
 
 # Per-bar Pine warm-up window — empirically: 50 = wrong scores, 150 = identical.
 _WARMUP_BARS = 200
+# 🧬 split self-heal (2026-11-30): stored tail compared with tonight's adjusted fetch over this many days; tickers whose stored
+# tail holds a split-sized open/prev-close step get the FULL fetched window (not the last ~12 bars), so a seam that is already in
+# the store (missed on its own night, e.g. SNDK 8:1 on 11-20) is still confirmed by the vendor and healed. Same single fetch.
+SPLIT_LOOKBACK_DAYS = 60
 _PROGRESS_FILE = "/tmp/studio_incremental_delta_progress.json"
 
 _T_NAMES = ["T1G", "T2G", "T1", "T2", "T3", "T4", "T5", "T6",
@@ -278,8 +282,27 @@ def incremental_delta_refresh(
         # keep only bars newer than the DB tail anyway. Full history is still
         # fetched (signals need the warm-up) but the per-bar matrix is skipped.
         # Big gaps / unseen tickers fall back to full assembly so no bar slips by.
+        # 🧬 split suspects: a split-sized step (open / previous close ≥ 1.8 or ≤ 0.55) in the stored tail → full window
+        _split_suspects: set = set()
+        if refetch_from is None:
+            try:
+                conn_s = get_conn(read_only=True)
+                try:
+                    _split_suspects = {r[0] for r in conn_s.execute(
+                        """WITH b AS (SELECT ticker, date, open, LAG(close) OVER (PARTITION BY ticker ORDER BY date) pc FROM bars
+                                      WHERE universe = ? AND date >= CAST(? AS DATE))
+                           SELECT DISTINCT ticker FROM b WHERE pc > 0 AND open > 0 AND (pc / open >= 1.8 OR pc / open <= 0.55)""",
+                        [universe, (_date.today() - timedelta(days=SPLIT_LOOKBACK_DAYS)).isoformat()]).fetchall()}
+                finally:
+                    conn_s.close()
+                log.info("split self-heal: %d suspect tickers in %s get the full window", len(_split_suspects), universe)
+            except Exception:
+                log.exception("split suspect scan failed (non-fatal)")
+
         def _last_only_ok(tk: str) -> bool:
             if refetch_from is not None:
+                return False
+            if tk in _split_suspects:
                 return False
             ld = ticker_last.get(tk, "1900-01-01")[:10]
             if ld <= "1901-01-01":
@@ -324,7 +347,7 @@ def incremental_delta_refresh(
         if refetch_from is None:
             try:
                 from studio import split_rebase as _SR
-                lo_d = (_date.today() - timedelta(days=30)).isoformat()
+                lo_d = (_date.today() - timedelta(days=SPLIT_LOOKBACK_DAYS)).isoformat()
                 conn_t = get_conn(read_only=True)
                 try:
                     tail = conn_t.execute(
@@ -339,13 +362,16 @@ def incremental_delta_refresh(
                 for tk_ in tickers:
                     if tk_ in _rebased_today:
                         continue
-                    f_ = _SR.tail_factor(stored_tail.get(tk_, {}), _bar_cache.get(tk_, []))
-                    if f_ is None:
+                    # 2026-11-30: rounding-tolerant + two-regime (catches a seam ALREADY in the store, e.g. SNDK 8:1 on 11-20)
+                    res_ = _SR.seam_from_overlap(stored_tail.get(tk_, {}), _bar_cache.get(tk_, []))
+                    if res_ is None:
                         continue
-                    last_d = ticker_last.get(tk_, "1900-01-01")[:10]
-                    newer = sorted(str(b.get("date", ""))[:10] for b in _bar_cache.get(tk_, [])
-                                   if str(b.get("date", ""))[:10] > last_d)
-                    seam_d = newer[0] if newer else (_date.fromisoformat(last_d) + timedelta(days=1)).isoformat()
+                    f_, seam_d = res_
+                    if seam_d is None:
+                        last_d = ticker_last.get(tk_, "1900-01-01")[:10]
+                        newer = sorted(str(b.get("date", ""))[:10] for b in _bar_cache.get(tk_, [])
+                                       if str(b.get("date", ""))[:10] > last_d)
+                        seam_d = newer[0] if newer else (_date.fromisoformat(last_d) + timedelta(days=1)).isoformat()
                     heal.append((tk_, seam_d, _SR.snap_factor(f_)))
                 if heal:
                     conn_h = get_conn(read_only=False)

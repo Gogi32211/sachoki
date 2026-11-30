@@ -69,6 +69,44 @@ def tail_factor(stored: dict, fetched: list) -> float | None:
     return med
 
 
+def _tol(sc: float) -> float:
+    """relative tolerance of one stored/fetched ratio: 1 % + the stored price's cent rounding (0.63 stored for 6.300 / 10 → ±0.8 %)."""
+    return 0.01 + 0.0051 / max(sc, 1e-9)
+
+
+def seam_from_overlap(stored: dict, fetched: list):
+    """(2026-11-30, the self-heal had never fired) stored {YYYY-MM-DD: close} vs tonight's adjusted fetch.
+    Finds the LAST seam inside the overlap: an older block whose stored/fetched ratio is one constant f (|log f| ≥ log 1.2, every point
+    within its rounding tolerance, ≥ MIN_OVERLAP points) followed by a newer block that agrees (ratio 1). Returns (f, seam_date) where
+    seam_date = first date of the agreeing block, or (f, None) when the whole overlap is on the old basis (split since the last write:
+    the caller uses the first new bar). None when the vendor data agrees with the store or no single factor explains it.
+    Rounding-tolerant: sub-$1 stocks are stored to the cent, so a flat 1 % spread rejected every reverse split (SGLY 1:10, SPRC 1:5)."""
+    pts = []
+    for b in fetched or []:
+        d = str(b.get("date", ""))[:10]; sc = stored.get(d)
+        try:
+            fc = float(b.get("close"))
+        except (TypeError, ValueError):
+            continue
+        if sc and fc and sc > 0 and fc > 0:
+            pts.append((d, sc, fc))
+    pts.sort()
+    if len(pts) < MIN_OVERLAP:
+        return None
+    k = len(pts)                                                     # newer block = pts[k:] agrees with the store (ratio ≈ 1)
+    while k > 0 and abs(pts[k - 1][1] / pts[k - 1][2] - 1) <= _tol(pts[k - 1][1]):
+        k -= 1
+    old = pts[:k]
+    if len(old) < MIN_OVERLAP:
+        return None
+    r = sorted(sc / fc for _, sc, fc in old); f = r[len(r) // 2]
+    if abs(math.log(f)) < MIN_LOG:
+        return None
+    if any(abs(sc / (fc * f) - 1) > _tol(sc) for _, sc, fc in old):  # one constant factor must explain every old-basis day
+        return None
+    return f, (pts[k][0] if k < len(pts) else None)
+
+
 def snap_factor(f: float, tol: float = 0.03) -> float:
     """snap a measured factor to an exact split ratio n or 1/n (any integer n ≥ 2; 1:9, 1:13, 1:35 exist) when within tol;
     otherwise keep the measured value (3:2 = 1.5 and similar stay as measured)."""
