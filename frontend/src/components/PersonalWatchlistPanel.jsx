@@ -43,7 +43,7 @@ export function pwlHas(ticker, tf) {
 const SIG_LABEL = {
   vol_spike_20x:'V×20', vol_spike_10x:'V×10', vol_spike_5x:'V×5',
   conso_2809:'CON', um_2809:'UM', svs_2809:'SVS', buy_2809:'BUY', rocket:'🚀',
-  sig3g:'3G', rtv:'RTV', hilo_buy:'HILO↑', atr_brk:'ATR↑', bb_brk:'BB↑',
+  sig3g:'3G', rtv:'RTV', hilo_buy:'HILO↑', bb_brk:'BB↑',
   bias_up:'↑BIAS', va:'VA', seq_bcont:'SBC', ca:'CA', cd:'CD', cw:'CW',
   best_sig:'BEST★', strong_sig:'STR', abs_sig:'ABS', climb_sig:'CLB',
   load_sig:'LD', vbo_up:'VBO↑', ns:'NS', sq:'SQ', sc:'SC',

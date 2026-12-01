@@ -337,7 +337,7 @@ def compute_gog_signals(df, wlnbb, sig_df, f_sigs, vabs, ultra260, ultraV2, comb
     tStep = T1 | T1G | T2 | T2G | T3 | T4 | T6 | T10 | T11 | T12 | F3 | F6 | F4 | F8 | F11
     finalStep = (
         VBO_UP | BO_UP | BX_UP | BE_UP | BUY_HERE | SIG_260308 | L88
-        | F3 | F6 | F8 | BB_BRK | ATR_BRK | THREE_G | ROCKET
+        | F3 | F6 | F8 | BB_BRK | THREE_G | ROCKET
     )
 
     zToL            = _f_stepOk(zStep,       supportStep, seq)
@@ -370,7 +370,7 @@ def compute_gog_signals(df, wlnbb, sig_df, f_sigs, vabs, ultra260, ultraV2, comb
     # -----------------------------------------------------------------------
     # ---- preTurnStructure --------------------------------------------------
     # -----------------------------------------------------------------------
-    comboStrongNow = BUY_HERE | BB_BRK | ATR_BRK | THREE_G | ROCKET | SVS
+    comboStrongNow = BUY_HERE | BB_BRK | THREE_G | ROCKET | SVS
     strBstContext  = comboStrongNow | SVS | SIG_260308 | L88
 
     preTurnStructure = (
@@ -457,14 +457,14 @@ def compute_gog_signals(df, wlnbb, sig_df, f_sigs, vabs, ultra260, ultraV2, comb
     )
     momentumClusterNow = (
         (VBO_UP | BUY_HERE | SIG_260308 | L88 | BE_UP | BO_UP
-         | F3 | F6 | F8 | BB_BRK | ATR_BRK | THREE_G | ROCKET)
+         | F3 | F6 | F8 | BB_BRK | THREE_G | ROCKET)
         & (T6 | T2G | T2 | F3 | F6 | F4 | F8
            | (df['close'] > df['high'].shift(1, fill_value=0))
-           | BB_BRK | ATR_BRK | THREE_G | ROCKET)
+           | BB_BRK | THREE_G | ROCKET)
     )
     continuationLadderNow = (
-        (BUY_HERE | SIG_260308 | L88 | VBO_UP | BB_BRK | ATR_BRK | THREE_G | ROCKET)
-        & (F3 | F6 | F8 | T6 | BE_UP | BO_UP | BB_BRK | ATR_BRK)
+        (BUY_HERE | SIG_260308 | L88 | VBO_UP | BB_BRK | THREE_G | ROCKET)
+        & (F3 | F6 | F8 | T6 | BE_UP | BO_UP | BB_BRK)
     )
 
     nnnStructureOk = (

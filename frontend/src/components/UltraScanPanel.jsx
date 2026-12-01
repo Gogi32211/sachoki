@@ -109,7 +109,6 @@ export const SIG_GROUPS = [
   { key: 'sig3g',      label: '3G',     cls: 'text-cyan-300'    },
   { key: 'rtv',        label: 'RTV',    cls: 'text-blue-300'    },
   { key: 'hilo_buy',   label: 'HILO↑', cls: 'text-green-300'   },
-  { key: 'atr_brk',    label: 'ATR↑',  cls: 'text-emerald-300' },
   { key: 'bb_brk',     label: 'BB↑',   cls: 'text-teal-300'    },
   { key: 'va',         label: 'VA',    cls: 'text-lime-300'    },
   { key: 'bias_up',    label: '↑BIAS', cls: 'text-green-400'   },
@@ -1161,7 +1160,7 @@ export const V4_ALL_GROUPS = [...SIG_GROUPS.filter(s => !s.noV4), ...V4_EXTRA_GR
 // reappear in Live mode. Verified against ultra_db_scan.py passthrough/alias maps.
 const LIVE_ONLY_SIGS = new Set([
   // 2809 combo
-  'rtv', 'atr_brk', 'bb_brk', 'um_2809',
+  'rtv', 'bb_brk', 'um_2809',
   // TZ transitional states
   'tz_attempt', 'tz_weak_bull',
   // CISD wick (only X2G lacks a DB column; X1/X2/X3/X1G are mapped)
@@ -2518,7 +2517,6 @@ export default function UltraScanPanel({ onSelectTicker }) {
     if (r.sig3g)     out.push('3G')
     if (r.rtv)       out.push('RTV')
     if (r.hilo_buy)  out.push('HILO↑')
-    if (r.atr_brk)   out.push('ATR↑')
     if (r.bb_brk)    out.push('BB↑')
     if (r.va)        out.push('VA')
     if (r.bias_up)   out.push('↑BIAS')
@@ -2734,7 +2732,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'vol_spike_5x','vol_spike_10x','vol_spike_20x',
       // Combo / 2809 / trend
       'buy_2809','rocket','sig3g','rtv','hilo_buy','hilo_sell',
-      'atr_brk','bb_brk','bias_up','bias_down','cons_atr',
+      'bb_brk','bias_up','bias_down','cons_atr',
       'um_2809','svs_2809','conso_2809',
       'pt5','pt5_class','pt5_h1_any','pt5_m15_any','pt5_strong',
       'pt5_h1_family','pt5_m15_clusters','pt5_m15_n','pt5_xr_volw_va',

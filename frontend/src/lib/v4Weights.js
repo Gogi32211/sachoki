@@ -46,7 +46,6 @@ export const V4_WEIGHTS = {
   sig3g: 5,  // 3G
   rtv: 5,  // RTV  [was 0 — bull +5, 2026-10-07]
   hilo_buy: 5,  // HILO↑
-  atr_brk: 5,  // ATR↑
   bb_brk: 5,  // BB↑
   va: 0,  // VA
   bias_up: 5,  // ↑BIAS  [was 0 — bull +5, 2026-10-07]

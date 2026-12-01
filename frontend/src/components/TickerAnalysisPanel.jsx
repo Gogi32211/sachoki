@@ -142,7 +142,6 @@ function SignalGrid({ r, ages, N }) {
         show('sig3g')     && ['sig3g',     '3G',    null],
         show('rtv')       && ['rtv',       'RTV',   null],
         show('hilo_buy')  && ['hilo_buy',  'HILO↑', null],
-        show('atr_brk')   && ['atr_brk',  'ATR↑',  null],
         show('bb_brk')    && ['bb_brk',   'BB↑',   null],
       ].filter(Boolean),
     },

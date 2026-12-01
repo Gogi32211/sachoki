@@ -41,7 +41,6 @@ const COMBO_BULL = [
   { key: 'sig3g',    label: '3G',     cls: 'bg-cyan-800 text-cyan-200' },
   { key: 'rtv',      label: 'RTV',    cls: 'bg-blue-800 text-blue-200' },
   { key: 'hilo_buy', label: 'HILO↑', cls: 'bg-green-800 text-green-200' },
-  { key: 'atr_brk',  label: 'ATR↑',  cls: 'bg-emerald-800 text-emerald-200' },
   { key: 'bb_brk',   label: 'BB↑',   cls: 'bg-teal-800 text-teal-200' },
 ]
 

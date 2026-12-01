@@ -5,7 +5,7 @@ const SIG_LABEL = {
   // Combo / 2809
   conso_2809: 'CON', um_2809: 'UM', svs_2809: 'SVS', buy_2809: 'BUY', rocket: '🚀',
   sig3g: '3G', rtv: 'RTV', hilo_buy: 'HILO↑', hilo_sell: 'HILO↓',
-  atr_brk: 'ATR↑', bb_brk: 'BB↑', bias_up: '↑BIAS', bias_down: '↓BIAS',
+  bb_brk: 'BB↑', bias_up: '↑BIAS', bias_down: '↓BIAS',
   cons_atr: 'CATR', seq_bcont: 'SBC', va: 'VA',
   ca: 'CA', cd: 'CD', cw: 'CW',
   // VABS

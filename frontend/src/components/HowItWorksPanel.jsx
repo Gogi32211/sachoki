@@ -131,7 +131,7 @@ export default function HowItWorksPanel() {
                 <ScoreRow engine="Combo (14)" signal="SBC (seqBContLite)" pts="+3" />
                 <ScoreRow engine="Combo (14)" signal="RTV" pts="+3" />
                 <ScoreRow engine="Combo (14)" signal="CW (Bear Weak + B)" pts="+2" />
-                <ScoreRow engine="Combo (14)" signal="ATR↑ / BB↑" pts="+2" />
+                <ScoreRow engine="Combo (14)" signal="BB↑" pts="+2" />
                 {/* L-structure — T/Z weights are profile-dependent */}
                 <ScoreRow engine="L-struct (17)" signal="T2G" pts="+8 (both)" />
                 <ScoreRow engine="L-struct (17)" signal="T1  [SP500]" pts="+7" />
@@ -535,7 +535,6 @@ export default function HowItWorksPanel() {
                   ['L88',     'raw_l88',       8],
                   ['BUY HERE','raw_buy_here',  8],
                   ['ROCKET',  'raw_rocket',    8],
-                  ['ATR Break','raw_atr_brk',  7],
                   ['BB Break', 'raw_bb_brk',   7],
                   ['260308',  'raw_sig260308', 7],
                   ['3G Gap',  'raw_three_g',   6],

@@ -6063,7 +6063,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         # Combo signals
         combo_map = [
             ("rocket", "ROCKET"), ("buy_2809", "BUY"), ("sig3g", "3G"),
-            ("bb_brk", "BB↑"), ("atr_brk", "ATR↑"), ("rtv", "RTV"),
+            ("bb_brk", "BB↑"), ("rtv", "RTV"),
             ("preup3", "P3"), ("preup2", "P2"), ("preup50", "P50"), ("preup89", "P89"),
             ("hilo_buy", "HILO↑"), ("hilo_sell", "HILO↓"),
             ("bias_up", "↑BIAS"), ("bias_down", "↓BIAS"),
@@ -6835,7 +6835,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         # here they never did: ICE 160 vs 100 traced to exactly VBO↑/HILO↑/BX↑/BE↑ (+20) and tLPS
         # (+5) among others. setdefault — never overwrite a key the dict already carries.
         _b_last = result[-1]
-        for _k in ("vbo_up", "bo_up", "bx_up", "be_up", "rocket", "rtv", "hilo_buy", "atr_brk",
+        for _k in ("vbo_up", "bo_up", "bx_up", "be_up", "rocket", "rtv", "hilo_buy",
                    "bb_brk", "um_2809", "bf_buy", "sq", "load_sig", "abs_sig", "climb_sig", "ns",
                    "sc", "svs_2809", "conso_2809", "fbo_bull", "eb_bull", "ultra_3up", "buy_2809",
                    "sig3g", "va", "cd", "ca", "cw", "seq_bcont"):

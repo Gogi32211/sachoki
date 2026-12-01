@@ -94,14 +94,8 @@ def compute_combo(df: pd.DataFrame) -> pd.DataFrame:
     bias_up   = cons_atr & (score >= 2)
     bias_down = cons_atr & (score <= -2)
 
-    atr10           = _atr(high, low, close, 10)
-    consol_atr      = atr10 < atr10.shift(1) * 0.6
-    avg_vol20       = volume.rolling(20, min_periods=1).mean().replace(0, np.nan)
-    highest_prev10  = high.shift(1).rolling(10, min_periods=1).max()
-    brk_conf_atr    = (close > highest_prev10) & (close.shift(1) <= highest_prev10.shift(1))
-    vol_ratio_atr   = volume / avg_vol20
-    vol_conf_atr    = _crossover(vol_ratio_atr, 2.0)
-    atr_brk         = consol_atr & brk_conf_atr & vol_conf_atr
+    # atr_brk REMOVED 2026-12-01 (user): `atr10 < atr10[1]*0.6` can never be true (RMA falls <= 10 %/bar) -> always False since 2026-03-25; column kept = 0 for schema/CSV compatibility
+    atr_brk         = pd.Series(False, index=close.index)
 
     vol_ma_boll      = volume.rolling(20, min_periods=1).mean().replace(0, np.nan)
     vol_ratio_boll   = volume / vol_ma_boll
@@ -173,7 +167,7 @@ def compute_combo(df: pd.DataFrame) -> pd.DataFrame:
 
 
 COMBO_SIGNAL_PRIORITY = [
-    "rocket", "buy_2809", "sig3g", "bb_brk", "atr_brk", "rtv",
+    "rocket", "buy_2809", "sig3g", "bb_brk", "rtv",
     "preup3", "preup2", "preup50", "preup89",
     "hilo_buy", "hilo_sell", "bias_up", "bias_down",
     "cons_atr", "um_2809", "svs_2809", "conso_2809",
@@ -184,7 +178,6 @@ COMBO_LABELS = {
     "buy_2809":  "BUY",
     "sig3g":     "3G",
     "bb_brk":    "BB↑",
-    "atr_brk":   "ATR↑",
     "rtv":       "RTV",
     "preup3":    "P3",
     "preup2":    "P2",

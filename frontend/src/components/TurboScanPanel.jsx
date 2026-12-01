@@ -62,7 +62,6 @@ const SIG_GROUPS = [
   { key: 'sig3g',      label: '3G',     cls: 'text-cyan-300'    },
   { key: 'rtv',        label: 'RTV',    cls: 'text-blue-300'    },
   { key: 'hilo_buy',   label: 'HILO↑', cls: 'text-green-300'   },
-  { key: 'atr_brk',    label: 'ATR↑',  cls: 'text-emerald-300' },
   { key: 'bb_brk',     label: 'BB↑',   cls: 'text-teal-300'    },
   { key: 'va',         label: 'VA',    cls: 'text-lime-300'    },
   { key: 'bias_up',    label: '↑BIAS', cls: 'text-green-400'   },
@@ -1702,7 +1701,6 @@ export default function TurboScanPanel({ onSelectTicker }) {
                     {r.sig3g     ? <Badge label="3G"    cls="bg-cyan-800 text-cyan-200" /> : null}
                     {r.rtv       ? <Badge label="RTV"   cls="bg-blue-800 text-blue-200" /> : null}
                     {r.hilo_buy  ? <Badge label="HILO↑" cls="bg-green-800 text-green-200" /> : null}
-                    {r.atr_brk   ? <Badge label="ATR↑"  cls="bg-emerald-800 text-emerald-200" /> : null}
                     {r.bb_brk    ? <Badge label="BB↑"   cls="bg-teal-800 text-teal-200" /> : null}
                     {r.va        ? <Badge label="VA"    cls="bg-lime-800/70 text-lime-200 ring-1 ring-lime-400" /> : null}
                     {r.bias_up   ? <Badge label="↑BIAS" cls="bg-green-900 text-green-300" /> : null}

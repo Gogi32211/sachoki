@@ -735,7 +735,7 @@ def _ext_score(last_sig: int, wlnbb_last, vabs_last, combo_last, wick_last) -> t
     if g(combo_last, "sig3g"):       bull += 2
     if g(combo_last, "rtv") or g(combo_last, "preup3") or g(combo_last, "preup2"):
         bull += 1
-    if g(combo_last, "atr_brk") or g(combo_last, "bb_brk"):
+    if g(combo_last, "bb_brk"):   # atr_brk removed 2026-12-01 (never fired)
         bull += 1
     if g(combo_last, "hilo_buy"):    bull += 1
     if g(combo_last, "hilo_sell"):   bear += 1
