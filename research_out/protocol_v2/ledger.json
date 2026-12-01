@@ -3142,6 +3142,36 @@
   }
  },
  {
+  "dir": "rsi_ema_cross_v1",
+  "name": "RSI_EMA_CROSS_V1",
+  "sealed": "2026-12-01",
+  "seal": "331efa2943d7b2a7",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "STOPPED \u2192 NULL",
+   "tests.H2.": "STOPPED \u2192 NULL",
+   "tests.H3.": "STOPPED \u2192 NULL"
+  }
+ },
+ {
+  "dir": "rsi_ema_cross_v2",
+  "name": "RSI_EMA_CROSS_V2",
+  "sealed": "2026-12-01",
+  "seal": "7e53c6a667145f0f",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "NULL",
+   "tests.H2.": "STOPPED \u2192 NULL",
+   "tests.H3.": "STOPPED \u2192 NULL"
+  }
+ },
+ {
   "dir": "rsi_flat_div_v1",
   "name": "RSI_FLAT_DIV_V1",
   "sealed": "2026-11-12",
@@ -4606,6 +4636,20 @@
    "tests.H1_A2_neg.": "NULL",
    "tests.H3_A2r_neg.": "NULL",
    "tests.H2_vs_Z10_neg.": "NULL"
+  }
+ },
+ {
+  "dir": "z2g_l46_er_v1",
+  "name": "Z2G_L46_ER_V1",
+  "sealed": "2026-12-01",
+  "seal": "76cdec66e6958bd6",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.": "STOPPED \u2192 NULL",
+   "tests.H2.": "STOPPED \u2192 NULL"
   }
  },
  {

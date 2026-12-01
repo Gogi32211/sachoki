@@ -1,0 +1,8 @@
+[   57s] features 1435019 matched to frame 1429123 (99.6 %)
+[   75s] eligible 14267776 L500 2829198 ER∩EL 1345850 arm∩EL 63830 arm∩L500 17437
+[   77s] H1 STOPPED → NULL Δ 0.147 M/V/H 0.056 0.27 0.19 bb -0.291 dbb -0.137 yrs 12/18 share 0.32 n 14050 days 2558 tk 1301
+[   79s] H2 STOPPED → NULL Δ 0.076 M/V/H 0.001 0.175 0.113 bb -0.366 dbb -0.205 yrs 10/18 share 0.36 n 14050 days 2558 tk 1301
+[   79s] raw MINE {'arm': {'n': 8014, 'h5': {'win%': 55.6, 'PF': 1.27, 'mean': 0.51, 'median': 0.62}, 'h10': {'win%': 54.0, 'PF': 1.18, 'mean': 0.48, 'median': 0.59}, 'h20': {'win%': 56.7, 'PF': 1.3, 'mean': 1.09, 'median': 1.41}}, 'base': {'n': 135545, 'h5': {'win%': 53.4, 'PF': 1.1, 'mean': 0.17, 'median': 0.28}, 'h10': {'win%': 53.8, 'PF': 1.1, 'mean': 0.23, 'median': 0.42}, 'h20': {'win%': 55.4, 'PF': 1.15, 'mean': 0.49, 'median': 0.89}}}
+[   79s] raw VERIFY {'arm': {'n': 6036, 'h5': {'win%': 57.5, 'PF': 1.32, 'mean': 0.51, 'median': 0.66}, 'h10': {'win%': 57.5, 'PF': 1.27, 'mean': 0.59, 'median': 0.94}, 'h20': {'win%': 60.5, 'PF': 1.58, 'mean': 1.6, 'median': 1.82}}, 'base': {'n': 129005, 'h5': {'win%': 54.5, 'PF': 1.15, 'mean': 0.21, 'median': 0.31}, 'h10': {'win%': 55.9, 'PF': 1.25, 'mean': 0.48, 'median': 0.6}, 'h20': {'win%': 57.5, 'PF': 1.42, 'mean': 1.08, 'median': 1.15}}}
+[   79s] raw HOLDOUT {'arm': {'n': 3167, 'h5': {'win%': 56.2, 'PF': 1.45, 'mean': 0.71, 'median': 0.58}, 'h10': {'win%': 59.6, 'PF': 1.69, 'mean': 1.46, 'median': 1.29}, 'h20': {'win%': 57.5, 'PF': 1.86, 'mean': 2.39, 'median': 1.52}}, 'base': {'n': 55909, 'h5': {'win%': 53.5, 'PF': 1.19, 'mean': 0.32, 'median': 0.32}, 'h10': {'win%': 54.3, 'PF': 1.29, 'mean': 0.67, 'median': 0.57}, 'h20': {'win%': 54.2, 'PF': 1.41, 'mean': 1.29, 'median': 0.82}}}
+[   79s] wrote RESULT.json
