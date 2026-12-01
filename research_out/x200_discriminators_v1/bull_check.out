@@ -1,0 +1,18 @@
+all       BULL (event + booster)   2004-12 n=   31929 tk= 3355 vsM +0.18 med +0.78 win 54.1 PF 1.09 yrs>0 6/9
+all       BULL (event + booster)   2013-21 n=   32860 tk= 3744 vsM +0.31 med +1.01 win 55.2 PF 1.24 yrs>0 7/9
+all       BULL (event + booster)   2022-26 n=   18919 tk= 2451 vsM +0.50 med +0.59 win 52.7 PF 1.28 yrs>0 5/5
+all       event without booster    2004-12 n=  167661 tk= 4674 vsM -0.18 med +0.58 win 52.9 PF 1.06 yrs>0 0/9
+all       event without booster    2013-21 n=  204733 tk= 5449 vsM -0.08 med +0.58 win 53.0 PF 1.14 yrs>0 2/9
+all       event without booster    2022-26 n=  119326 tk= 4513 vsM -0.02 med -0.22 win 48.9 PF 0.98 yrs>0 3/5
+all       all bars                 2004-12 n= 5057274 tk= 6330 vsM -0.00 med +0.59 win 53.0 PF 1.07 yrs>0 2/9
+all       all bars                 2013-21 n= 6048566 tk= 7750 vsM -0.00 med +0.56 win 53.2 PF 1.15 yrs>0 3/9
+all       all bars                 2022-26 n= 3230897 tk= 6447 vsM -0.00 med -0.08 win 49.5 PF 1.00 yrs>0 1/5
+liquid500 BULL (event + booster)   2004-12 n=    9055 tk=  929 vsM -0.09 med +1.04 win 55.7 PF 1.17 yrs>0 4/9
+liquid500 BULL (event + booster)   2013-21 n=    8213 tk=  893 vsM +0.49 med +1.31 win 57.2 PF 1.31 yrs>0 7/9
+liquid500 BULL (event + booster)   2022-26 n=    4766 tk=  652 vsM +0.54 med +0.28 win 51.5 PF 1.24 yrs>0 3/5
+liquid500 event without booster    2004-12 n=   35493 tk= 1231 vsM -0.34 med +0.78 win 53.9 PF 1.11 yrs>0 1/9
+liquid500 event without booster    2013-21 n=   34939 tk= 1229 vsM +0.05 med +0.98 win 55.6 PF 1.27 yrs>0 5/9
+liquid500 event without booster    2022-26 n=   19657 tk=  956 vsM +0.27 med +0.09 win 50.5 PF 1.06 yrs>0 4/5
+liquid500 all bars                 2004-12 n= 1128000 tk= 2563 vsM -0.07 med +0.71 win 54.0 PF 1.10 yrs>0 2/9
+liquid500 all bars                 2013-21 n= 1129000 tk= 2594 vsM +0.15 med +0.88 win 55.4 PF 1.26 yrs>0 7/9
+liquid500 all bars                 2022-26 n=  586888 tk= 1619 vsM +0.53 med +0.32 win 51.5 PF 1.16 yrs>0 4/5

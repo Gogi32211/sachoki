@@ -489,6 +489,7 @@ const RITA_TITLE = {
   '4BR': 'C · 4BR — 4H გარღვევა (ბოლო 8 4H ბარში) + 4H bullish მდგომარეობა',
   BR: 'C · BR — საბოლოო: 1H დადასტურება (ბოლო 12 1H ბარში) + D EMA9 იზრდება (ციკლი იხურება)',
   SELL: 'SELL — გადაჭიმული P89 ან EMA200-ის გარღვევა: P89 და (RSI>70 ან ≥3 ნიშანი), ან EMA200-ის გარღვევა და ≥3 ნიშანი. ნიშნები: RSI>70 · ATR% ≥4.7 · 20 დღეში ≥+8.6 % · EMA50-დან ≥2.35 ATR. 20 დღეში ბაზარს ჩამორჩება 1-5 პპ-ით სამივე პერიოდში (X200_DISCRIMINATORS_V1). ნუ იყიდი / აიღე მოგება — short-ად არ გამოდგება',
+  BULL: 'BULL — P89 ან EMA200-ის გარღვევა ბაზიდან / შთანთქმიდან: იმავე ან წინა 5 დღეში V4-ის ნიშანი lead-in-lag · Atomic · Z2G dual-reclaim · T3+RS edge. 20 დღეში ბაზართან +0.18 / +0.31 / +0.50 (2004-12 / 13-21 / 22-26), იგივე გარღვევა ამ ნიშნის გარეშე −0.18 / −0.08 / −0.02. ლიკვიდურ 500-ზე ≈ ბაზარი. აღწერითი, დაულუქავი. V4 მონაცემი 2021-05-დან',
 }
 const RITA_CLS = {
   BASE: 'bg-slate-700 text-cyan-200', COMP: 'bg-blue-900 text-blue-200', TEST: 'bg-amber-900 text-amber-200',
@@ -499,6 +500,7 @@ const RITA_CLS = {
   CMP: 'bg-sky-900 text-sky-200', DCL: 'bg-orange-800 text-orange-100', '4BR': 'bg-yellow-700 text-yellow-50',
   BR: 'bg-lime-600 text-lime-50 font-bold',
   SELL: 'bg-rose-800 text-rose-50 font-bold',
+  BULL: 'bg-emerald-700 text-emerald-50 font-bold',
 }
 
 // 〰 FURIE formula families (backend/furie.py)

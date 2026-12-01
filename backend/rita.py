@@ -25,7 +25,7 @@ import pandas as pd
 CODES_A = ("BASE", "COMP", "TEST", "LBR", "BRK", "BCONT", "TCPB", "TCR", "TCE", "TCBR")
 CODES_B = ("PB", "RC", "PCONT")
 CODES_C = ("CMP", "DCL", "4BR", "BR")
-CODES_S = ("SELL",)
+CODES_S = ("SELL", "BULL")
 ALL_CODES = CODES_A + CODES_B + CODES_C + CODES_S
 
 # S  SELL (2026-12-01, user "SELL signali gavaketot da ritashi damimate") — research X200_DISCRIMINATORS_V1 (research_out/
@@ -35,6 +35,13 @@ ALL_CODES = CODES_A + CODES_B + CODES_C + CODES_S
 #    −1…−5 pp in all three eras (2004-12 / 2013-21 / 2022-26). Meant as "don't buy / take profit", NOT a short (as a short the mean is
 #    positive but the median negative and 1 in 3 hits a +15 % stop).
 SELL_ATRP, SELL_RET20, SELL_E50 = 0.04695691949027465, 0.086, 2.3499
+# S  BULL (2026-12-01, user "kargi shemtxvevebi … yidvis signali davarqvat BULL") — the same P89 / EMA200 cross-up events, but with a
+#    base / absorption booster from the V4 store (data/v4_signals.parquet, 2021-05+) on t or the 5 bars before: lead_lag · lead_g3
+#    (EDGE lead-in-lag) · uf_edge_atm (Atomic) · uf_dr_z2g (Z2G dual reclaim) · uf_edge_t3rs (T3 + RS edge). Lake check 2004-26
+#    (research_out/x200_discriminators_v1/bull_check.out): h20 market-excess full universe +0.18 / +0.31 / +0.50 vs the same events
+#    without a booster −0.18 / −0.08 / −0.02; liquid-500 −0.09 / +0.49 / +0.54 (≈ all liquid bars). Descriptive, not sealed.
+#    Wyckoff C/D and PHYS AD★A boosters left out (tiny n / no clean source in the app).
+BULL_KEYS = frozenset({"lead_lag", "lead_g3", "uf_edge_atm", "uf_dr_z2g", "uf_edge_t3rs"})
 
 
 def _ema(x, n):
@@ -269,8 +276,9 @@ def _rma(x, n):
     return out
 
 
-def script_s(o, h, l, c):
-    """SELL — extended P89 / EMA200 cross-up (see CODES_S note). Causal: everything from bars ≤ t."""
+def script_s(o, h, l, c, v4keys=None):
+    """SELL — extended P89 / EMA200 cross-up; BULL — the same events with a V4 base/absorption booster in t-5..t
+    (see CODES_S notes). Causal: everything from bars ≤ t. v4keys: per-day sets of V4 keys (or None → no BULL)."""
     n = len(c); out = [[] for _ in range(n)]
     if n < 220:
         return out
@@ -292,11 +300,40 @@ def script_s(o, h, l, c):
     sell[:220] = False
     for i in np.flatnonzero(sell):
         out[i] = ["SELL"]
+    if v4keys is not None and len(v4keys) == n:
+        boost = np.array([bool(k and (k & BULL_KEYS)) for k in v4keys])
+        win = boost.copy()
+        for k in range(1, 6):
+            win[k:] |= boost[:-k]
+        bull = (p89 | x200) & win
+        bull[:220] = False
+        for i in np.flatnonzero(bull):
+            out[i] = out[i] + ["BULL"]
     return out
 
 
-def compute(days, o, h, l, c, v, h4=None, h1=None) -> list:
-    """days: daily ISO dates; h4 / h1: dict(d=dates per intraday bar, o, h, l, c) or None. Returns [codes] per day."""
+def v4_keys_for(tickers, path=None) -> dict:
+    """{ticker: {date: set(v4 keys)}} from data/v4_signals.parquet (2021-05+, nightly). Own duckdb connection, read-only."""
+    import os
+    import duckdb
+    path = path or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "v4_signals.parquet")
+    out: dict = {}
+    if not tickers or not os.path.exists(path):
+        return out
+    ph = ", ".join("?" * len(tickers))
+    with duckdb.connect() as cc:
+        rows = cc.execute(f"SELECT ticker, date, v4_keys FROM '{path}' WHERE ticker IN ({ph}) AND v4_keys IS NOT NULL",
+                          [t.upper() for t in tickers]).fetchall()
+    for t, d, k in rows:
+        ks = set((k or "").split()) & BULL_KEYS
+        if ks:
+            out.setdefault(t, {})[str(d)[:10]] = ks
+    return out
+
+
+def compute(days, o, h, l, c, v, h4=None, h1=None, v4=None) -> list:
+    """days: daily ISO dates; h4 / h1: dict(d=dates per intraday bar, o, h, l, c) or None; v4: {date: set(keys)} or None.
+    Returns [codes] per day."""
     days = [str(x)[:10] for x in days]
     if h4 is not None and len(h4["c"]):
         a4, c4 = h4_flags(h4["o"], h4["h"], h4["l"], h4["c"]); a4d, c4d = _per_day(h4["d"], [a4, c4], days)
@@ -309,7 +346,7 @@ def compute(days, o, h, l, c, v, h4=None, h1=None) -> list:
     A = script_a(o, h, l, c, v, a4d, a1d)
     B = script_b(o, h, l, c)
     C = script_c(days, c, c4d, c1d)
-    S = script_s(o, h, l, c)
+    S = script_s(o, h, l, c, [v4.get(d) for d in days] if v4 is not None else None)
     return [A[i] + B[i] + C[i] + S[i] for i in range(len(days))]
 
 
@@ -345,8 +382,12 @@ def for_ticker(ticker: str) -> dict:
     x = load(ticker); D = x["daily"]
     if D is None or len(D["c"]) == 0:
         return {}
+    try:
+        v4 = v4_keys_for([ticker]).get(ticker.upper(), {})
+    except Exception:
+        v4 = None
     ev = compute(D["d"], D["o"].astype(float), D["h"].astype(float), D["l"].astype(float), D["c"].astype(float),
-                 D["v"].astype(float), x.get("4h"), x.get("1h"))
+                 D["v"].astype(float), x.get("4h"), x.get("1h"), v4)
     return {d: e for d, e in zip(D["d"], ev) if e}
 
 

@@ -689,6 +689,7 @@ export const SIG_GROUPS = [
   { key: '_rita_4br', label: 'C · 4BR — 4H breakout after DCL', cls: 'text-yellow-300 font-semibold', noV4: true, custom: r => (r.rita ?? []).includes('4BR') },
   { key: '_rita_br', label: 'C · BR — final 1H-confirmed breakout', cls: 'text-lime-300 font-bold', noV4: true, custom: r => (r.rita ?? []).includes('BR') },
   { key: '_rita_sell', label: 'SELL — extended P89 / EMA200 cross (avoid · take profit)', cls: 'text-rose-300 font-bold', noV4: true, custom: r => (r.rita ?? []).includes('SELL') },
+  { key: '_rita_bull', label: 'BULL — P89 / EMA200 cross out of a base (lead-in-lag · Atomic · Z2G-DR · T3+RS)', cls: 'text-emerald-300 font-bold', noV4: true, custom: r => (r.rita ?? []).includes('BULL') },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.

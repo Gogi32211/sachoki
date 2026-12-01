@@ -54,10 +54,11 @@ def main() -> None:
     for k in range(0, len(tickers), CHUNK):
         part = tickers[k:k + CHUNK]
         h4, h1 = _intraday("4h", part), _intraday("1h", part)
+        v4 = rita.v4_keys_for(part)
         for t in part:
             g = groups[t]
             ev = rita.compute(g.d.to_numpy(), g.o.to_numpy(float), g.h.to_numpy(float), g.l.to_numpy(float),
-                              g.c.to_numpy(float), g.v.to_numpy(float), h4.get(t), h1.get(t))
+                              g.c.to_numpy(float), g.v.to_numpy(float), h4.get(t), h1.get(t), v4.get(t, {}))
             for d, e in zip(g.d.to_numpy(), ev):
                 if e:
                     rows_t.append(t); rows_d.append(d); rows_c.append(" ".join(e))
