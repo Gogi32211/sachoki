@@ -1,0 +1,57 @@
+//@version=6
+// 261201 EMA ZONE RETEST — visual marker only (CTAS Sep-Oct 2026 shape).
+// Research EMA_ZONE_RETEST_V1 (2026-12-01, 2004-26): no variant beats a plain EMA reclaim; the zone only has a shallower drawdown.
+// Everything is causal: every mark appears on the bar where it becomes known (no negative offsets, no pivots).
+indicator("261201 EMA Zone Retest", shorttitle="261201 EZR", overlay=true, max_labels_count=200)
+
+// ── inputs ───────────────────────────────────────────────────────────────────
+win      = input.int(15, "Episode window (bars)", minval=5)
+minZone  = input.int(3, "Min zone bars before reclaim", minval=1)
+touchAtr = input.float(0.5, "EMA200 touch = low ≤ EMA200 + x·ATR", step=0.1)
+showEma  = input.bool(true, "Show EMA 9/20/50/200")
+showBg   = input.bool(true, "Shade zone bars")
+showTch  = input.bool(true, "Mark EMA200 touches")
+
+// ── EMAs / context ───────────────────────────────────────────────────────────
+e9   = ta.ema(close, 9)
+e20  = ta.ema(close, 20)
+e50  = ta.ema(close, 50)
+e200 = ta.ema(close, 200)
+atr  = ta.atr(14)
+ctx  = e50 > e200 and e200 > e200[20] and close > e200          // uptrend: EMA50 above a rising EMA200
+
+// zone bar: dipped under EMA50 but closed above EMA200
+zone  = ctx and low < e50 and close > e200
+touch = zone and low <= e200 + touchAtr * atr
+
+// episode stats over the previous `win` bars (t-win .. t-1)
+nZone   = math.sum(zone ? 1 : 0, win)[1]
+nBroke  = math.sum(close < e200 ? 1 : 0, win)[1]
+nTouch  = math.sum(touch and not touch[1] ? 1 : 0, win)[1]   // separate touches
+
+// reclaim: close back above max(EMA9, EMA20, EMA50) after a zone episode with no close under EMA200
+mx      = math.max(e9, e20, e50)
+reclaim = ctx and close > mx and close[1] <= mx[1] and nZone >= minZone and nBroke == 0
+spread  = (math.max(e9, e20, e50) - math.min(e9, e20, e50))[1]
+quietV  = ta.sma(volume, 5)[1] <= 0.8 * ta.sma(volume, 20)[1]
+tight   = spread <= atr[1]
+
+// ── drawing (calm palette) ───────────────────────────────────────────────────
+plot(showEma ? e9   : na, "EMA9",   color=color.new(color.gray, 40), linewidth=1)
+plot(showEma ? e20  : na, "EMA20",  color=color.new(#C9A227, 30), linewidth=1)
+plot(showEma ? e50  : na, "EMA50",  color=color.new(#4A6FD1, 20), linewidth=1)
+plot(showEma ? e200 : na, "EMA200", color=color.new(#C0504D, 20), linewidth=2)
+
+bgcolor(showBg and zone ? color.new(#4A6FD1, 92) : na, title="Zone bar")
+plotshape(showTch and touch and not touch[1], "EMA200 touch", style=shape.circle, location=location.belowbar, size=size.tiny, color=color.new(#C0504D, 30))
+
+// reclaim marks: R = reclaim after zone · R1 = + ≥1 EMA200 touch · R2 = + ≥2 touches · R★ = + compression & quiet volume
+lvl = nTouch >= 2 ? 2 : nTouch >= 1 ? 1 : 0
+star = lvl >= 1 and tight and quietV
+txt = star ? "R★" : lvl == 2 ? "R2" : lvl == 1 ? "R1" : "R"
+if reclaim
+    label.new(bar_index, low, txt, style=label.style_label_up, size=size.tiny, textcolor=color.white,
+         color=color.new(star ? #2E8B57 : #4A6FD1, 20),
+         tooltip="Reclaim of EMA9/20/50 after " + str.tostring(nZone) + " zone bars, " + str.tostring(nTouch) + " EMA200 touch(es).\nVisual only — EMA_ZONE_RETEST_V1: no statistical edge over a plain reclaim (2004-26).")
+
+alertcondition(reclaim, "EMA zone reclaim", "{{ticker}} reclaimed EMA9/20/50 after an EMA50-200 zone episode")
