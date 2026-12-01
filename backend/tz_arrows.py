@@ -1,14 +1,12 @@
-"""T/Z arrows ↑ / ↓ (2026-12-02, user "ki, gaakete isrebi da forward testic daluqe").
+"""T/Z arrows ↑ / ↓ — v2 (2026-12-02, user: v1 "miafucheche" → "satitaod", one code at a time).
 
-Rules (tz_arrows_rules.json = research_out/tz_arrows_fwd_v1/rules.json, frozen): 15 TZ codes where TZ_MINE_ALL_V1 found signals far
-above chance; 43 ↑ atoms / 58 ↓ atoms that passed out of sample (chosen on 2004-12, same sign in 2013-21 and 2022-26) on ≥ 3 codes.
-On a code bar: '↓' if ≥ 6 distinct ↓ atoms (t or t-5..t); else '↑' if ≥ 2 ↑ atoms and ≤ 1 ↓ atom. 2004-26 (in-sample for the
-atoms): ↑ +0.34 / +0.45 / +0.75, none ≈ 0, ↓ −0.34 / −0.50 / −2.01 h20 vs market (2004-12 / 2013-21 / 2022-26).
-Forward test: TZ_ARROWS_FWD_V1 (research_out/tz_arrows_fwd_v1, sealed). Display only.
-
-Atoms come from the analytics lake (nightly), so the arrow for a day exists after the nightly lake + zone store.
-  build:  python tz_arrows.py build   → data/tz_arrows.parquet (ticker, date, code, arrow) for coded bars since 2021-01-01
-  app:    attach_bars(result, ticker) adds b['tz_arrow'] = 'up'|'dn' when the store's code equals the bar's tz."""
+Per code, rules approved one by one (backend/tz_arrows_v2_rules.json, exported from research_out/tz_arrows_v2/RESULT_<code>_auto.json):
+ATR × price-band matched; atoms selected on 2004-12 by day-clustered |t| with a shuffle-calibrated threshold; co-occurrence families
+(Jaccard ≥ 0.6); score = #up families − #down families on the bar; ↑ score ≥ +2, ↓ score ≤ −2; tested on 2013-21 / 2022-26.
+Only the arrows listed in a code's "show" are displayed. v1 (TZ_ARROWS_RULES_V1) is retired from the app; its sealed forward test
+(research_out/tz_arrows_fwd_v1) runs on its own frozen files.
+  build:  python tz_arrows.py build   → data/tz_arrows.parquet (ticker, date, code, arrow, score, n_up, n_dn) since 2021-01-01
+  app:    attach_bars(result, ticker) → b['tz_arrow'] ('up'|'dn'), b['tz_arrow_n'] = [up families, down families], b['tz_score']."""
 from __future__ import annotations
 
 import json
@@ -18,44 +16,54 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-RULES = json.load(open(os.path.join(HERE, "tz_arrows_rules.json")))
+RULES = json.load(open(os.path.join(HERE, "tz_arrows_v2_rules.json")))
 STORE = os.path.join(ROOT, "data", "tz_arrows.parquet")
 ZONE = "/Volumes/QUANT_RESEARCH/source_data/research_features/zone_pcross/daily.parquet"
 
 
 def compute(st, paths, since=None) -> pd.DataFrame:
-    """Same logic as research_out/tz_arrows_fwd_v1/arrows.py (frozen copy there)."""
     N = st.N; tid = np.asarray(st.tid)
+    codes = list(RULES["codes"])
     B = pd.read_parquet(paths.BARS, columns=["sym", "d"])
     sym = B.sym.astype(str).str.split("~").str[0].to_numpy(); dd = B.d.astype(str).str[:10].to_numpy(); del B
     zz = pd.read_parquet(ZONE, columns=["sym", "d", "tz"])
-    zz = zz[zz.tz.astype(str).isin(RULES["codes"])]; zz["sym"] = zz.sym.astype(str).str.split("~").str[0]; zz["d"] = zz.d.astype(str).str[:10]
+    zz = zz[zz.tz.astype(str).isin(codes)]; zz["sym"] = zz.sym.astype(str).str.split("~").str[0]; zz["d"] = zz.d.astype(str).str[:10]
     key = pd.DataFrame({"sym": sym, "d": dd, "i": np.arange(N)})
     if since:
         zz = zz[zz.d >= since]; key = key[key.d >= since]
     j = key.merge(zz[["sym", "d", "tz"]], on=["sym", "d"]).drop_duplicates("i")
-    ev = j.i.to_numpy(np.int64)
-    prevs = []
-    for k in range(1, 6):
-        i2 = ev - k; ok = i2 >= 0; i3 = np.where(ok, i2, 0); prevs.append((i3, ok & (tid[i3] == tid[ev])))
+    out = []
     buf = np.zeros(N, bool)
-
-    def count_of(lst):
-        out = np.zeros(len(ev), np.int16)
-        for nm, win in lst:
-            if nm not in st.idx:
-                continue
-            rows = st.atom_rows(nm); buf[rows] = True; h = buf[ev]
-            if win != "t":
-                h = h.copy()
-                for i3, okk in prevs:
-                    h |= okk & buf[i3]
-            buf[rows] = False; out += h
-        return out
-    nd_, nu_ = count_of(RULES["dn"]), count_of(RULES["up"])
-    arrow = np.where(nd_ >= RULES["dn_min"], "dn", np.where((nu_ >= RULES["up_min"]) & (nd_ <= RULES["up_dn_max"]), "up", ""))
-    return pd.DataFrame({"row": ev, "sym": j.sym.to_numpy(), "d": j.d.to_numpy(), "code": j.tz.astype(str).to_numpy(), "arrow": arrow,
-                         "n_up": nu_, "n_dn": nd_})
+    for code, R in RULES["codes"].items():
+        jj = j[j.tz.astype(str) == code]; ev = jj.i.to_numpy(np.int64)
+        if not len(ev):
+            continue
+        prevs = []
+        for k in range(1, 6):
+            i2 = ev - k; ok = i2 >= 0; i3 = np.where(ok, i2, 0); prevs.append((i3, ok & (tid[i3] == tid[ev])))
+        up = np.zeros(len(ev), np.int16); dn = np.zeros(len(ev), np.int16)
+        for f in R["families"]:
+            pres = np.zeros(len(ev), bool)
+            for nm, win in f["members"]:
+                if nm.startswith(("P:", "C:")):
+                    a, v = nm.split("="); pres |= np.asarray(st.dense_arr(a))[ev] == int(v); continue
+                if nm not in st.idx:
+                    continue
+                rows = st.atom_rows(nm); buf[rows] = True; h = buf[ev]
+                if win != "t":
+                    h = h.copy()
+                    for i3, okk in prevs:
+                        h |= okk & buf[i3]
+                buf[rows] = False; pres |= h
+            if f["sign"] > 0:
+                up += pres
+            else:
+                dn += pres
+        score = up - dn
+        arrow = np.where((score >= 2) & ("up" in R["show"]), "up", np.where((score <= -2) & ("dn" in R["show"]), "dn", ""))
+        out.append(pd.DataFrame({"row": ev, "sym": jj.sym.to_numpy(), "d": jj.d.to_numpy(), "code": code, "arrow": arrow,
+                                 "score": score, "n_up": up, "n_dn": dn}))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["row", "sym", "d", "code", "arrow", "score", "n_up", "n_dn"])
 
 
 def build(since: str = "2021-01-01") -> None:
@@ -66,10 +74,10 @@ def build(since: str = "2021-01-01") -> None:
     from analytics.engine import Store
     t0 = time.time()
     A = compute(Store.get(), paths, since)
-    out = A[A.arrow != ""][["sym", "d", "code", "arrow", "n_up", "n_dn"]].rename(columns={"sym": "ticker", "d": "date"})
+    out = A[["sym", "d", "code", "arrow", "score", "n_up", "n_dn"]].rename(columns={"sym": "ticker", "d": "date"})
     tmp = STORE + ".tmp"; out.to_parquet(tmp, index=False); os.replace(tmp, STORE)
-    print(f"tz arrows: {len(out)} rows (↑ {int((out.arrow == 'up').sum())} · ↓ {int((out.arrow == 'dn').sum())}) of {len(A)} coded bars since {since}"
-          f" · last {out.date.max()} · {time.time() - t0:.0f}s")
+    print(f"tz arrows v2: {len(out)} coded bars ({', '.join(RULES['codes'])}) · ↑ {int((out.arrow == 'up').sum())} · ↓ {int((out.arrow == 'dn').sum())}"
+          f" since {since} · last {out.date.max() if len(out) else '—'} · {time.time() - t0:.0f}s")
 
 
 def attach_bars(result: list, ticker: str) -> None:
@@ -77,12 +85,14 @@ def attach_bars(result: list, ticker: str) -> None:
         return
     import duckdb
     with duckdb.connect() as cc:                          # own connection (never the shared default)
-        rows = cc.execute(f"SELECT date, code, arrow, n_up, n_dn FROM '{STORE}' WHERE ticker = ?", [ticker.upper()]).fetchall()
-    m = {str(d)[:10]: (c, a, u, n) for d, c, a, u, n in rows}
+        rows = cc.execute(f"SELECT date, code, arrow, score, n_up, n_dn FROM '{STORE}' WHERE ticker = ?", [ticker.upper()]).fetchall()
+    m = {str(d)[:10]: (c, a, s, u, n) for d, c, a, s, u, n in rows}
     for b in result:
         v = m.get(str(b.get("date"))[:10])
         if v and v[0] == b.get("tz"):
-            b["tz_arrow"] = v[1]; b["tz_arrow_n"] = [int(v[2]), int(v[3])]
+            b["tz_score"] = int(v[2]); b["tz_arrow_n"] = [int(v[3]), int(v[4])]
+            if v[1]:
+                b["tz_arrow"] = v[1]
 
 
 if __name__ == "__main__":

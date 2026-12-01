@@ -445,10 +445,14 @@ const PD_SEQ_CLS = {
 }
 // ↑/↓ T/Z arrows (2026-12-02, backend/tz_arrows.py): the code chip carries the arrow of its bar.
 const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '')
+// v2 (2026-12-02): per-code approved rules (backend/tz_arrows_v2_rules.json) — today only Z6 ↑.
+const TZ_ARROW_INFO = {
+  Z6: 'Z6 ↑ — ამ ბარზე კარგი ნიშნების ოჯახები ცუდზე მინიმუმ 2-ით მეტია (Wyckoff E RD✗ / SOW→RD, კვირაში MA200-ის ქვემოთ, BUY ≥ 80, RS-ის ნიშნები, TOP·58 dr, 🎬2·RSI, CCI↓ …). ' +
+      'შემოწმება იმავე ATR-ისა და ფასის ზოლის Z6-ებთან, ნიშნები არჩეულია მხოლოდ 2004-12-ზე: 20 დღეში ისრის გარეშე Z6-ზე +0.27 (მედიანა +0.36) 2013-21 · +0.63 (+0.36) 2022-26, 14-დან 11 წელი; ლიკვიდურ 500-ზე +0.40 / +0.10. ' +
+      'აღწერითია — forward-ტესტი დალუქულია, Z6-ის ↓ ჯერ არ ჩანს (2024-26 აღარ მუშაობს).',
+}
 const TZ_ARROW_TITLE = (b) => b?.tz_arrow
-  ? `\n${b.tz_arrow === 'up' ? '↑' : '↓'} ისარი (TZ_ARROWS, აღწერითი, forward-ტესტი დალუქულია 2026-12-02): ბაზის/შთანთქმის ნიშნები ${b.tz_arrow_n?.[0] ?? '?'} · კლიმაქსის/საშიში ნიშნები ${b.tz_arrow_n?.[1] ?? '?'}.\n` +
-    `↑ = ≥ 2 ბაზის ნიშანი (BOX L⅓, SHAPE 🏆, Z2G-DR, Wyckoff D, LL💪🏆, CISD−…) და ≤ 1 საშიში · ↓ = ≥ 6 საშიში ნიშანი (HOT, მოცულობის კულმინაცია, VOL7 M0/M1, ACC-TR, SC…).\n` +
-    `2004-26 (20 დღე vs ბაზარი): ↑ +0.34 / +0.45 / +0.75 · ისრის გარეშე ≈ 0 · ↓ −0.34 / −0.50 / −2.01 (2004-12 / 13-21 / 22-26). 15 კოდზე; Z10, Z7, Z11, Z12, T4, T6, T10, T11, T12 — ისრის გარეშე (ხმაური).`
+  ? `\n${TZ_ARROW_INFO[b.tz] || ''}\nამ ბარზე: კარგი ოჯახები ${b.tz_arrow_n?.[0] ?? '?'} · ცუდი ${b.tz_arrow_n?.[1] ?? '?'} · ქულა ${b.tz_score ?? '?'}.`
   : ''
 const zAll = (b) => [
   b.tz?.startsWith('Z') ? [b.tz + tzArrow(b)] : [],
