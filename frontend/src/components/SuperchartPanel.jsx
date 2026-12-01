@@ -488,6 +488,7 @@ const RITA_TITLE = {
   DCL: 'C · DCL — ფასი ავიდა მთელი D EMA9/20/50 კლასტერის ზემოთ',
   '4BR': 'C · 4BR — 4H გარღვევა (ბოლო 8 4H ბარში) + 4H bullish მდგომარეობა',
   BR: 'C · BR — საბოლოო: 1H დადასტურება (ბოლო 12 1H ბარში) + D EMA9 იზრდება (ციკლი იხურება)',
+  SELL: 'SELL — გადაჭიმული P89 ან EMA200-ის გარღვევა: P89 და (RSI>70 ან ≥3 ნიშანი), ან EMA200-ის გარღვევა და ≥3 ნიშანი. ნიშნები: RSI>70 · ATR% ≥4.7 · 20 დღეში ≥+8.6 % · EMA50-დან ≥2.35 ATR. 20 დღეში ბაზარს ჩამორჩება 1-5 პპ-ით სამივე პერიოდში (X200_DISCRIMINATORS_V1). ნუ იყიდი / აიღე მოგება — short-ად არ გამოდგება',
 }
 const RITA_CLS = {
   BASE: 'bg-slate-700 text-cyan-200', COMP: 'bg-blue-900 text-blue-200', TEST: 'bg-amber-900 text-amber-200',
@@ -497,6 +498,7 @@ const RITA_CLS = {
   PB: 'bg-cyan-900 text-cyan-200', RC: 'bg-orange-900 text-orange-200', PCONT: 'bg-lime-700 text-lime-50 font-bold',
   CMP: 'bg-sky-900 text-sky-200', DCL: 'bg-orange-800 text-orange-100', '4BR': 'bg-yellow-700 text-yellow-50',
   BR: 'bg-lime-600 text-lime-50 font-bold',
+  SELL: 'bg-rose-800 text-rose-50 font-bold',
 }
 
 // 〰 FURIE formula families (backend/furie.py)

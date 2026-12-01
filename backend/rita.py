@@ -25,7 +25,16 @@ import pandas as pd
 CODES_A = ("BASE", "COMP", "TEST", "LBR", "BRK", "BCONT", "TCPB", "TCR", "TCE", "TCBR")
 CODES_B = ("PB", "RC", "PCONT")
 CODES_C = ("CMP", "DCL", "4BR", "BR")
-ALL_CODES = CODES_A + CODES_B + CODES_C
+CODES_S = ("SELL",)
+ALL_CODES = CODES_A + CODES_B + CODES_C + CODES_S
+
+# S  SELL (2026-12-01, user "SELL signali gavaketot da ritashi damimate") — research X200_DISCRIMINATORS_V1 (research_out/
+#    x200_discriminators_v1): a P89 bar (open < EMA89 < close) or an EMA200 cross-up (close > EMA200, prev close ≤ EMA200) that comes
+#    EXTENDED. Extension marks = the lake's frozen quintile-5 cuts (2004-12): RSI14 > 70 · ATR14/close ≥ 4.70 % · 20-day return ≥ 8.6 % ·
+#    (close − EMA50)/ATR14 ≥ 2.35. SELL = P89 & (RSI > 70 or ≥ 3 marks) or X200 & ≥ 3 marks. h20 market-excess with it vs without
+#    −1…−5 pp in all three eras (2004-12 / 2013-21 / 2022-26). Meant as "don't buy / take profit", NOT a short (as a short the mean is
+#    positive but the median negative and 1 in 3 hits a +15 % stop).
+SELL_ATRP, SELL_RET20, SELL_E50 = 0.04695691949027465, 0.086, 2.3499
 
 
 def _ema(x, n):
@@ -249,6 +258,43 @@ def script_c(days, c, h4_br, h1_conf):
     return ev
 
 
+def _rma(x, n):
+    """Pine ta.rma: seeded with the SMA of the first n values, then alpha = 1/n."""
+    out = np.full(len(x), np.nan)
+    if len(x) < n:
+        return out
+    out[n - 1] = np.nanmean(x[:n])
+    for i in range(n, len(x)):
+        out[i] = out[i - 1] + (x[i] - out[i - 1]) / n
+    return out
+
+
+def script_s(o, h, l, c):
+    """SELL — extended P89 / EMA200 cross-up (see CODES_S note). Causal: everything from bars ≤ t."""
+    n = len(c); out = [[] for _ in range(n)]
+    if n < 220:
+        return out
+    pc = np.r_[np.nan, c[:-1]]
+    tr = np.fmax(h - l, np.fmax(np.abs(h - pc), np.abs(l - pc))); tr[0] = h[0] - l[0]
+    atr = _rma(tr, 14)
+    d = np.r_[0.0, np.diff(c)]
+    up, dn = _rma(np.clip(d, 0, None)[1:], 14), _rma(np.clip(-d, 0, None)[1:], 14)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rsi = np.r_[np.nan, np.where(dn == 0, 100.0, 100 - 100 / (1 + up / dn))]
+    e50, e89, e200 = _ema(c, 50), _ema(c, 89), _ema(c, 200)
+    c20 = np.r_[np.full(20, np.nan), c[:-20]]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        marks = ((rsi > 70).astype(int) + (atr / c >= SELL_ATRP) + (c / c20 - 1 >= SELL_RET20)
+                 + ((c - e50) / atr >= SELL_E50))
+    p89 = (o < e89) & (c > e89)
+    x200 = (c > e200) & (pc <= np.r_[np.nan, e200[:-1]])
+    sell = (p89 & ((rsi > 70) | (marks >= 3))) | (x200 & (marks >= 3))
+    sell[:220] = False
+    for i in np.flatnonzero(sell):
+        out[i] = ["SELL"]
+    return out
+
+
 def compute(days, o, h, l, c, v, h4=None, h1=None) -> list:
     """days: daily ISO dates; h4 / h1: dict(d=dates per intraday bar, o, h, l, c) or None. Returns [codes] per day."""
     days = [str(x)[:10] for x in days]
@@ -263,7 +309,8 @@ def compute(days, o, h, l, c, v, h4=None, h1=None) -> list:
     A = script_a(o, h, l, c, v, a4d, a1d)
     B = script_b(o, h, l, c)
     C = script_c(days, c, c4d, c1d)
-    return [A[i] + B[i] + C[i] for i in range(len(days))]
+    S = script_s(o, h, l, c)
+    return [A[i] + B[i] + C[i] + S[i] for i in range(len(days))]
 
 
 def load(ticker: str):
