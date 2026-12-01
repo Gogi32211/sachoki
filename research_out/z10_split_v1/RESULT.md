@@ -29,3 +29,17 @@ Win % moves only 52 → 55-57 %. Descriptive, not sealed; groups chosen after se
 Inside 1H △: RSI 40-60 +0.04/+0.22/+0.47 (15/23) steadiest; CCI ≤ −100 +0.96 and BUY +1.24 only in 2022-26 (2004-12 −0.10 / −0.24);
 △ streak 1-4 days no pattern; △ yesterday only ≈ nothing. Liquid-500: no separation (neither +0.61 in 2022-26 ≈ all Z10 +0.64).
 → 1H △ ≈ half of the 4H effect, mostly 2013-26; the weak group is a Z10 with NO reversal on either TF (−0.41 in 2022-26, 7/23 yrs).
+
+## Turn-echo ①②③ (run_te.py, RESULT_TURNECHO.json) — the cyan circled digit in the BUY row = v4 turn_echo_n (0-3 intraday TFs
+4H / 1H / 15m with a strict REV-turn on D or D-1). Full universe, h20 vs mkt:
+
+| Z10 + turn-echo | 2004-12 | 2013-21 | 2022-26 | yrs > 0 |
+|---|---|---|---|---|
+| 0 | −0.05 | −0.03 | −0.44 | 8/23 |
+| ① | −0.12 | −0.01 | +0.05 | 9/23 |
+| ② | +0.08 | +0.19 | +0.58 | 15/23 |
+| ③ | +0.10 | +0.41 | +0.83 | 15/23 |
+| ② + RSI 40-60 / ③ + RSI 40-60 | +0.11 / +0.12 | +0.26 / +0.47 | +0.54 / +0.90 | 16 / 17 |
+
+Monotone, but it re-states the 4H/1H split: ③ ≈ 4H ▲ (20k of 20k), ② ≈ 1H △ (20k of 25k), 0 ≈ "no reversal". Liquid-500: ① worst
+(−0.18/−0.26/−0.01, 6/23), 0 ≈ market. RGTI 2025-09-04 / 09-08 = ② (with 1H △, RSI 48) → the mildly positive group.
