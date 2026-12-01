@@ -1,0 +1,33 @@
+reverse splits ≥2:1 16358 tickers 12681
+reverse splits matched to a lake bar 3264 (20.0 %)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/rsplit_pump_v1/run.py:60: RuntimeWarning: invalid value encountered in divide
+  rngp = np.where(hi > lo, (c - lo) / (hi - lo), 0.0)
+2004-12 all bars                             n= 5057274 tk= 6330 | h20 win 53.0 PF 1.07 med +0.59 vsM -0.00 (med -0.12, trim -0.03) ≥+30% 1.2 ≤−30% 1.5 | h5 -0.00 h10 -0.00
+2004-12 post reverse split (3-180 bars)      n=    6522 tk=   58 | h20 win 50.8 PF 1.12 med +0.27 vsM -0.09 (med -0.76, trim -0.44) ≥+30% 3.7 ≤−30% 3.1 | h5 -0.02 h10 -0.02
+2004-12 low-$vol micro (medDV≤15M, $0.2-50)  n= 2178491 tk= 4942 | h20 win 53.1 PF 1.1 med +0.61 vsM +0.08 (med -0.13, trim +0.03) ≥+30% 1.3 ≤−30% 1.5 | h5 +0.03 h10 +0.04
+2004-12 IGN, no recent RS                    n=   21545 tk= 3574 | h20 win 49.8 PF 0.94 med +0.00 vsM -0.25 (med -0.48, trim -0.35) ≥+30% 1.7 ≤−30% 2.2 | h5 -0.17 h10 -0.27
+2004-12 IGN after RS                         n=      24 tk=   13 | h20 win 50.0 PF 1.46 med -1.12 vsM +1.98 (med -0.75, trim +2.17) ≥+30% 12.5 ≤−30% 4.2 | h5 +0.70 h10 +3.17
+2004-12 IGN+BASE, no RS                      n=    7594 tk= 2313 | h20 win 52.4 PF 1.09 med +0.43 vsM +0.23 (med +0.01, trim +0.23) ≥+30% 0.3 ≤−30% 0.6 | h5 +0.24 h10 +0.21
+2004-12 IGN+BASE after RS n 9
+2013-21 all bars                             n= 6048566 tk= 7750 | h20 win 53.2 PF 1.15 med +0.56 vsM -0.00 (med -0.15, trim -0.14) ≥+30% 1.7 ≤−30% 1.5 | h5 +0.00 h10 -0.00
+2013-21 post reverse split (3-180 bars)      n=   27560 tk=  326 | h20 win 41.5 PF 0.75 med -2.57 vsM -3.10 (med -3.29, trim -4.12) ≥+30% 5.7 ≤−30% 8.8 | h5 -1.13 h10 -1.88
+2013-21 low-$vol micro (medDV≤15M, $0.2-50)  n= 2019127 tk= 5511 | h20 win 52.4 PF 1.17 med +0.44 vsM +0.07 (med -0.27, trim -0.10) ≥+30% 2.0 ≤−30% 1.6 | h5 +0.01 h10 +0.03
+2013-21 IGN, no recent RS                    n=   17755 tk= 3585 | h20 win 49.6 PF 1.08 med -0.04 vsM -0.11 (med -0.75, trim -0.53) ≥+30% 3.5 ≤−30% 3.1 | h5 -0.25 h10 -0.26
+2013-21 IGN after RS                         n=     166 tk=   88 | h20 win 44.6 PF 0.82 med -3.34 vsM -3.19 (med -4.28, trim -3.64) ≥+30% 15.1 ≤−30% 18.7 | h5 -3.01 h10 -2.22
+2013-21 IGN+BASE, no RS                      n=    6176 tk= 2089 | h20 win 51.5 PF 1.21 med +0.21 vsM +0.33 (med -0.21, trim +0.17) ≥+30% 1.0 ≤−30% 0.6 | h5 +0.14 h10 +0.20
+2013-21 IGN+BASE after RS n 11
+2022-26 all bars                             n= 3230897 tk= 6447 | h20 win 49.5 PF 1.0 med -0.08 vsM -0.00 (med -0.13, trim -0.11) ≥+30% 2.2 ≤−30% 2.1 | h5 +0.00 h10 -0.00
+2022-26 post reverse split (3-180 bars)      n=   31139 tk=  605 | h20 win 28.0 PF 0.35 med -14.50 vsM -13.71 (med -13.97, trim -15.52) ≥+30% 6.1 ≤−30% 30.4 | h5 -3.98 h10 -7.57
+2022-26 low-$vol micro (medDV≤15M, $0.2-50)  n=  891671 tk= 4244 | h20 win 47.9 PF 0.95 med -0.40 vsM -0.23 (med -0.49, trim -0.42) ≥+30% 2.8 ≤−30% 2.8 | h5 -0.07 h10 -0.13
+2022-26 IGN, no recent RS                    n=    7173 tk= 2215 | h20 win 46.1 PF 0.9 med -1.00 vsM -0.54 (med -1.15, trim -1.09) ≥+30% 5.4 ≤−30% 6.4 | h5 -0.44 h10 -0.49
+2022-26 IGN after RS                         n=     204 tk=  145 | h20 win 27.5 PF 0.42 med -24.93 vsM -15.87 (med -23.99, trim -18.99) ≥+30% 10.8 ≤−30% 42.2 | h5 -9.06 h10 -15.40
+2022-26 IGN+BASE, no RS                      n=    1453 tk=  811 | h20 win 48.0 PF 1.01 med -0.26 vsM +0.44 (med -0.21, trim +0.15) ≥+30% 1.1 ≤−30% 0.3 | h5 +0.20 h10 +0.17
+2022-26 IGN+BASE after RS n 2
+ALL all bars                             n=14336737 tk=12734 | h20 win 52.3 PF 1.09 med +0.44 vsM -0.00 (med -0.13, trim -0.10) ≥+30% 1.6 ≤−30% 1.6 | h5 +0.00 h10 -0.00
+ALL post reverse split (3-180 bars)      n=   65221 tk=  914 | h20 win 36.0 PF 0.49 med -5.97 vsM -7.87 (med -6.11, trim -9.16) ≥+30% 5.7 ≤−30% 18.6 | h5 -2.38 h10 -4.41
+ALL low-$vol micro (medDV≤15M, $0.2-50)  n= 5089289 tk=10270 | h20 win 51.9 PF 1.09 med +0.38 vsM +0.02 (med -0.24, trim -0.10) ≥+30% 1.9 ≤−30% 1.7 | h5 +0.00 h10 +0.01
+ALL IGN, no recent RS                    n=   46473 tk= 6909 | h20 win 49.2 PF 0.99 med -0.16 vsM -0.24 (med -0.65, trim -0.54) ≥+30% 3.0 ≤−30% 3.2 | h5 -0.24 h10 -0.30
+ALL IGN after RS                         n=     394 tk=  243 | h20 win 36.0 PF 0.55 med -9.32 vsM -9.44 (med -9.59, trim -11.07) ≥+30% 12.7 ≤−30% 29.9 | h5 -5.91 h10 -8.72
+ALL IGN+BASE, no RS                      n=   15223 tk= 3963 | h20 win 51.6 PF 1.13 med +0.25 vsM +0.29 (med -0.10, trim +0.19) ≥+30% 0.7 ≤−30% 0.5 | h5 +0.19 h10 +0.20
+ALL IGN+BASE after RS                    n=      22 tk=   17 | h20 win 50.0 PF 2.18 med -1.12 vsM +2.73 (med -0.14, trim +1.90) ≥+30% 9.1 ≤−30% 0.0 | h5 -1.29 h10 +1.04
+wrote
