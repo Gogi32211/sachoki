@@ -1,0 +1,55 @@
+liquid500 2004-12 V1 first zone day                n=  32967 tk= 1221 | h20 win 53.7 PF 1.12 med +0.68 vsM -0.20 | h5 -0.13 h10 -0.16 | up 5.1 dn -4.8 +10 21.2 -10 21.5
+liquid500 2004-12 V2 reclaim after zone            n=  17010 tk= 1066 | h20 win 54.9 PF 1.19 med +0.84 vsM +0.07 | h5 -0.03 h10 +0.00 | up 5.0 dn -4.3 +10 19.6 -10 19.5
+liquid500 2004-12 V3 reclaim + EMA200 retest       n=   5070 tk=  795 | h20 win 55.6 PF 1.18 med +0.99 vsM +0.16 | h5 +0.05 h10 +0.11 | up 5.1 dn -4.2 +10 19.8 -10 19.7
+liquid500 2004-12 V4 reclaim + 2 retests           n=   1964 tk=  601 | h20 win 53.2 PF 1.02 med +0.58 vsM -0.24 | h5 -0.01 h10 -0.06 | up 4.9 dn -4.4 +10 18.0 -10 20.7
+liquid500 2004-12 V5 V3 + compression + quiet vol  n=   1073 tk=  517 | h20 win 58.0 PF 1.32 med +1.49 vsM +0.32 | h5 +0.25 h10 +0.39 | up 5.6 dn -3.9 +10 23.4 -10 19.7
+liquid500 2004-12 CTRL reclaim, no zone            n=  27299 tk= 1298 | h20 win 54.2 PF 1.12 med +0.62 vsM +0.04 | h5 -0.02 h10 -0.01 | up 5.0 dn -4.3 +10 18.9 -10 19.1
+liquid500 2004-12 all bars                         n=1128000 tk= 2563 | h20 win 54.0 PF 1.1 med +0.71 vsM -0.07 | h5 -0.03 h10 -0.05 | up 5.6 dn -4.9 +10 23.6 -10 22.5
+liquid500 2013-21 V1 first zone day                n=  36402 tk= 1225 | h20 win 56.2 PF 1.32 med +1.06 vsM +0.42 | h5 +0.10 h10 +0.18 | up 5.0 dn -4.2 +10 19.1 -10 17.4
+liquid500 2013-21 V2 reclaim after zone            n=  20883 tk= 1095 | h20 win 56.1 PF 1.33 med +1.02 vsM +0.39 | h5 +0.06 h10 +0.16 | up 4.7 dn -3.9 +10 17.4 -10 15.6
+liquid500 2013-21 V3 reclaim + EMA200 retest       n=   5107 tk=  799 | h20 win 54.8 PF 1.15 med +0.87 vsM +0.05 | h5 -0.03 h10 +0.01 | up 4.6 dn -4.0 +10 16.9 -10 17.4
+liquid500 2013-21 V4 reclaim + 2 retests           n=   1777 tk=  567 | h20 win 56.6 PF 1.31 med +1.10 vsM +0.18 | h5 -0.10 h10 -0.02 | up 4.6 dn -4.0 +10 16.0 -10 15.4
+liquid500 2013-21 V5 V3 + compression + quiet vol  n=   1062 tk=  512 | h20 win 49.1 PF 0.9 med -0.14 vsM -0.57 | h5 -0.17 h10 -0.09 | up 4.4 dn -4.6 +10 17.6 -10 19.4
+liquid500 2013-21 CTRL reclaim, no zone            n=  32213 tk= 1344 | h20 win 55.5 PF 1.31 med +0.80 vsM +0.32 | h5 +0.04 h10 +0.13 | up 4.4 dn -4.0 +10 15.4 -10 14.9
+liquid500 2013-21 all bars                         n=1129000 tk= 2594 | h20 win 55.4 PF 1.26 med +0.88 vsM +0.15 | h5 +0.04 h10 +0.07 | up 5.0 dn -4.3 +10 20.0 -10 18.5
+liquid500 2022-26 V1 first zone day                n=  17613 tk=  928 | h20 win 50.9 PF 1.19 med +0.19 vsM +0.53 | h5 +0.15 h10 +0.25 | up 5.7 dn -5.5 +10 25.6 -10 24.3
+liquid500 2022-26 V2 reclaim after zone            n=   8690 tk=  773 | h20 win 49.7 PF 1.08 med -0.05 vsM +0.27 | h5 -0.00 h10 +0.13 | up 5.4 dn -5.5 +10 23.2 -10 24.6
+liquid500 2022-26 V3 reclaim + EMA200 retest       n=   2533 tk=  571 | h20 win 49.6 PF 1.05 med -0.05 vsM +0.14 | h5 +0.00 h10 +0.01 | up 5.2 dn -5.5 +10 21.8 -10 24.9
+liquid500 2022-26 V4 reclaim + 2 retests           n=    939 tk=  376 | h20 win 51.1 PF 1.04 med +0.23 vsM +0.37 | h5 +0.19 h10 +0.31 | up 5.4 dn -5.5 +10 21.9 -10 25.8
+liquid500 2022-26 V5 V3 + compression + quiet vol  n=    553 tk=  318 | h20 win 51.5 PF 1.07 med +0.17 vsM +0.14 | h5 -0.17 h10 -0.28 | up 5.5 dn -6.4 +10 24.8 -10 30.4
+liquid500 2022-26 CTRL reclaim, no zone            n=  13196 tk=  951 | h20 win 50.0 PF 1.07 med +0.01 vsM +0.54 | h5 +0.21 h10 +0.34 | up 5.3 dn -5.5 +10 23.3 -10 23.0
+liquid500 2022-26 all bars                         n= 586888 tk= 1619 | h20 win 51.5 PF 1.16 med +0.32 vsM +0.53 | h5 +0.15 h10 +0.28 | up 6.0 dn -5.6 +10 27.1 -10 24.9
+all       2004-12 V1 first zone day                n= 146182 tk= 4568 | h20 win 53.0 PF 1.08 med +0.57 vsM -0.01 | h5 -0.04 h10 -0.04 | up 5.6 dn -5.2 +10 24.1 -10 24.2
+all       2004-12 V2 reclaim after zone            n=  75773 tk= 4165 | h20 win 53.3 PF 1.09 med +0.60 vsM +0.08 | h5 -0.01 h10 +0.05 | up 5.2 dn -4.8 +10 22.5 -10 22.5
+all       2004-12 V3 reclaim + EMA200 retest       n=  23852 tk= 3419 | h20 win 53.0 PF 1.05 med +0.55 vsM +0.07 | h5 +0.00 h10 +0.08 | up 5.3 dn -4.9 +10 22.1 -10 23.2
+all       2004-12 V4 reclaim + 2 retests           n=   9108 tk= 2607 | h20 win 52.0 PF 0.99 med +0.36 vsM -0.12 | h5 -0.06 h10 +0.01 | up 5.2 dn -5.0 +10 21.6 -10 23.6
+all       2004-12 V5 V3 + compression + quiet vol  n=   6188 tk= 2548 | h20 win 53.4 PF 1.09 med +0.63 vsM -0.06 | h5 +0.01 h10 +0.06 | up 5.6 dn -5.0 +10 24.2 -10 23.9
+all       2004-12 CTRL reclaim, no zone            n= 114240 tk= 4596 | h20 win 53.5 PF 1.12 med +0.55 vsM +0.12 | h5 +0.04 h10 +0.07 | up 5.3 dn -4.7 +10 22.8 -10 21.4
+all       2004-12 all bars                         n=5057274 tk= 6330 | h20 win 53.0 PF 1.07 med +0.59 vsM -0.00 | h5 -0.00 h10 -0.00 | up 6.0 dn -5.5 +10 26.8 -10 25.6
+all       2013-21 V1 first zone day                n= 185996 tk= 5185 | h20 win 54.0 PF 1.18 med +0.72 vsM +0.25 | h5 +0.04 h10 +0.09 | up 5.3 dn -4.8 +10 22.8 -10 21.0
+all       2013-21 V2 reclaim after zone            n= 100553 tk= 4734 | h20 win 54.0 PF 1.22 med +0.67 vsM +0.37 | h5 +0.07 h10 +0.17 | up 5.1 dn -4.6 +10 21.9 -10 19.7
+all       2013-21 V3 reclaim + EMA200 retest       n=  28624 tk= 3950 | h20 win 53.2 PF 1.13 med +0.55 vsM +0.15 | h5 +0.03 h10 +0.09 | up 5.0 dn -4.6 +10 21.8 -10 20.6
+all       2013-21 V4 reclaim + 2 retests           n=  10669 tk= 3022 | h20 win 53.2 PF 1.18 med +0.55 vsM +0.21 | h5 +0.04 h10 +0.09 | up 5.0 dn -4.5 +10 21.1 -10 19.6
+all       2013-21 V5 V3 + compression + quiet vol  n=   7079 tk= 2887 | h20 win 50.5 PF 1.0 med +0.11 vsM -0.11 | h5 -0.09 h10 -0.07 | up 5.1 dn -5.0 +10 22.2 -10 22.8
+all       2013-21 CTRL reclaim, no zone            n= 150529 tk= 5185 | h20 win 53.9 PF 1.22 med +0.55 vsM +0.17 | h5 +0.03 h10 +0.09 | up 4.8 dn -4.6 +10 20.2 -10 18.8
+all       2013-21 all bars                         n=6048566 tk= 7750 | h20 win 53.2 PF 1.15 med +0.56 vsM -0.00 | h5 +0.00 h10 -0.00 | up 5.6 dn -5.2 +10 25.0 -10 23.6
+all       2022-26 V1 first zone day                n=  89573 tk= 3964 | h20 win 50.3 PF 1.14 med +0.07 vsM +0.47 | h5 +0.14 h10 +0.23 | up 6.1 dn -5.9 +10 28.4 -10 26.7
+all       2022-26 V2 reclaim after zone            n=  42855 tk= 3502 | h20 win 50.0 PF 1.1 med +0.00 vsM +0.43 | h5 +0.13 h10 +0.20 | up 5.9 dn -6.0 +10 28.2 -10 26.6
+all       2022-26 V3 reclaim + EMA200 retest       n=  14379 tk= 2814 | h20 win 49.5 PF 1.11 med -0.09 vsM +0.48 | h5 +0.15 h10 +0.23 | up 5.8 dn -6.0 +10 27.1 -10 26.4
+all       2022-26 V4 reclaim + 2 retests           n=   5627 tk= 2042 | h20 win 49.7 PF 1.11 med -0.05 vsM +0.56 | h5 +0.35 h10 +0.46 | up 6.0 dn -5.9 +10 28.1 -10 26.3
+all       2022-26 V5 V3 + compression + quiet vol  n=   3383 tk= 1749 | h20 win 49.3 PF 1.16 med -0.14 vsM +0.56 | h5 +0.00 h10 +0.04 | up 6.2 dn -6.6 +10 29.8 -10 29.5
+all       2022-26 CTRL reclaim, no zone            n=  61639 tk= 3963 | h20 win 48.8 PF 1.01 med -0.18 vsM +0.44 | h5 +0.16 h10 +0.25 | up 5.5 dn -6.0 +10 25.5 -10 26.7
+all       2022-26 all bars                         n=3230897 tk= 6447 | h20 win 49.5 PF 1.0 med -0.08 vsM -0.00 | h5 +0.00 h10 -0.00 | up 6.5 dn -6.5 +10 30.1 -10 29.3
+liquid500 V1 first zone day years above all bars: 13/23
+liquid500 V2 reclaim after zone years above all bars: 10/23
+liquid500 V3 reclaim + EMA200 retest years above all bars: 11/23
+liquid500 V4 reclaim + 2 retests years above all bars: 10/23
+liquid500 V5 V3 + compression + quiet vol years above all bars: 9/23
+liquid500 CTRL reclaim, no zone years above all bars: 13/23
+all V1 first zone day years above all bars: 16/23
+all V2 reclaim after zone years above all bars: 16/23
+all V3 reclaim + EMA200 retest years above all bars: 15/23
+all V4 reclaim + 2 retests years above all bars: 15/23
+all V5 V3 + compression + quiet vol years above all bars: 12/23
+all CTRL reclaim, no zone years above all bars: 16/23
+wrote
