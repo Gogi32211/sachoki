@@ -53,7 +53,10 @@ RS_LO, RS_HI = 3, 180
 #    Z10↑ = Z10 & 4H ▲ & CCI ≤ −100            (+0.21/+0.37/+0.99 with BUY · +0.13/+0.42/+0.44 without; 16/23 yrs)
 #    Z10↓ = Z10 & no 4H ▲ & (RSI < 40 or (CCI ≤ −100 & no BUY))   (−0.30/−0.06/−0.60 · −0.11/−0.17/−0.04)
 #    Small effects (win % 52 → 55-57), weaker on liquid-500; groups picked after seeing the table. V4 keys 2021-05+.
-Z10_KEYS = frozenset({"tz_z10", "x_h4_rev_today", "x_rev_buy_echo", "x_rev_buy_noecho", "x_brk_buy"})
+#    + Z10↓ also when a VOLUME CLIMAX sits on t or the 5 bars before (2026-12-01, user "ki, daamate Z10↓-shi";
+#      Z10_DISCRIMINATORS_V1: VOL7 M6 −0.96/−2.04/−13.7 · M5·σ3 −0.86/−0.92/−7.9 · MR+ −0.67/−1.13/−7.4 · 10× spike −0.67/−1.76/−9.9).
+CLIMAX_KEYS = frozenset({"vol7_m6", "x_vol7_m6_sg5", "x_vol7_m6_sg6", "x_vol7_m5_sg3", "vol7_mr_plus", "vol_spike_10x"})
+Z10_KEYS = frozenset({"tz_z10", "x_h4_rev_today", "x_rev_buy_echo", "x_rev_buy_noecho", "x_brk_buy"}) | CLIMAX_KEYS
 
 
 def rsplit_dates(tickers, path=None) -> dict:
@@ -383,8 +386,12 @@ def script_z10(o, h, l, c, v4keys=None):
     with np.errstate(divide="ignore", invalid="ignore"):
         rsi = np.r_[np.nan, np.where(dn == 0, 100.0, 100 - 100 / (1 + up / dn))]
     zu = z10 & h4 & (cci <= -100)
-    zd = z10 & ~h4 & ((rsi < 40) | ((cci <= -100) & ~buy))
-    for i in np.flatnonzero(zu):
+    clim = np.array([bool(k) and bool(k & CLIMAX_KEYS) for k in v4keys])
+    cw = clim.copy()
+    for k in range(1, 6):
+        cw[k:] |= clim[:-k]
+    zd = (z10 & ~h4 & ((rsi < 40) | ((cci <= -100) & ~buy))) | (z10 & cw)
+    for i in np.flatnonzero(zu & ~zd):                  # a climax Z10 is never shown as growth
         out[i] = ["Z10↑"]
     for i in np.flatnonzero(zd):
         out[i] = ["Z10↓"]
