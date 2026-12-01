@@ -1,0 +1,7 @@
+[   39s] frame 32689523 eligible 14331216
+[   50s] rsi done 50.40744357965063
+[   69s] eligible 13448790 liquid500 2769500 {'H1': 479535, 'H2': 264292, 'H3': 67304}
+[   72s] H1 NULL Δ 0.176 M/V/H 0.254 0.109 0.073 bb -0.267 yrs 9/18 n 82505
+[   74s] H2 STOPPED → NULL Δ -0.201 M/V/H -0.151 -0.253 -0.151 bb -0.642 yrs 8/18 n 38138
+[   76s] H3 STOPPED → NULL Δ 0.161 M/V/H 0.366 0.009 0.18 bb 0.909 yrs 9/18 n 12213
+[   76s] wrote RESULT.json
