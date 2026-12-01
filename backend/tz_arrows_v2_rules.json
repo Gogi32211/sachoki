@@ -305,6 +305,688 @@
      }
     }
    }
+  },
+  "Z2G": {
+   "threshold_t": 2.5,
+   "show": [
+    "up"
+   ],
+   "families": [
+    {
+     "sign": 1,
+     "lead": "T|🏛 TR|E RD✗ [t-5..t]",
+     "members": [
+      [
+       "T|🏛 TR|E RD✗",
+       "t-5..t"
+      ],
+      [
+       "T|🏛 ფაზა·ტიპი|E RD✗",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:🎯Cluster🧱OB [t-5..t]",
+     "members": [
+      [
+       "EDGE:🎯Cluster🧱OB",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|▽△|LL💪🏆 −10%- [t-5..t]",
+     "members": [
+      [
+       "T|▽△|LL💪🏆 −10%-",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:🔄DualReclaim🏆RS [t-5..t]",
+     "members": [
+      [
+       "EDGE:🔄DualReclaim🏆RS",
+       "t-5..t"
+      ],
+      [
+       "v4:uf_edge_dualrec",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_dualrec",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "v4:uf_edge_t1rs [t-5..t]",
+     "members": [
+      [
+       "v4:uf_edge_t1rs",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_t1rs",
+       "t-5..t"
+      ],
+      [
+       "EDGE:🎯T1-RS-Dip",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|🏛 ფაზა·ტიპი|D BASE? [t-5..t]",
+     "members": [
+      [
+       "T|🏛 ფაზა·ტიპი|D BASE?",
+       "t-5..t"
+      ],
+      [
+       "T|🏛 ფაზა·ტიპი|D BASE?",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|SHAPE|shape_legs=📍⛔ [t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍⛔",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=📍💨 [t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍💨",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=📍🧱⛔🏆🎯 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍🧱⛔🏆🎯",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=📍🏆 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍🏆",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=🏆 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=🏆",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "📶W:BB↓ [t-5..t]",
+     "members": [
+      [
+       "📶W:BB↓",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_p_gg3_dr [t]",
+     "members": [
+      [
+       "TOP·58:top_p_gg3_dr",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=📍🏆 [t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍🏆",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "sig_vol_10x [t-5..t]",
+     "members": [
+      [
+       "sig_vol_10x",
+       "t-5..t"
+      ],
+      [
+       "v4:vol_spike_10x",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=⛔🏆 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=⛔🏆",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|🏛 ფაზა·ტიპი|C D#2? [t-5..t]",
+     "members": [
+      [
+       "T|🏛 ფაზა·ტიპი|C D#2?",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|BUY|buy≥80 [t-5..t]",
+     "members": [
+      [
+       "T|BUY|buy≥80",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:⚡G3-Abs [t-5..t]",
+     "members": [
+      [
+       "EDGE:⚡G3-Abs",
+       "t-5..t"
+      ],
+      [
+       "v4:uf_edge_g3a",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_g3a",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|🏛 TR|C ↓U [t]",
+     "members": [
+      [
+       "T|🏛 TR|C ↓U",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|🏛 TR|ST(B) [t]",
+     "members": [
+      [
+       "T|🏛 TR|ST(B)",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_s_c3 [t]",
+     "members": [
+      [
+       "TOP·58:top_s_c3",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|SHAPE|shape_legs=📍🧱🎯 [t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍🧱🎯",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "sig_fri64 [t]",
+     "members": [
+      [
+       "sig_fri64",
+       "t"
+      ],
+      [
+       "v4:fri64",
+       "t"
+      ],
+      [
+       "sig_blue",
+       "t"
+      ],
+      [
+       "v4:blue",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=🧱🏆🔁 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=🧱🏆🔁",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:🎯Cluster🏆RS [t-5..t]",
+     "members": [
+      [
+       "EDGE:🎯Cluster🏆RS",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|ACC-exit|BO_NOW [t-5..t]",
+     "members": [
+      [
+       "T|ACC-exit|BO_NOW",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_p_flp_dr [t-5..t]",
+     "members": [
+      [
+       "TOP·58:top_p_flp_dr",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:ZRT🟢🔎iv [t-5..t]",
+     "members": [
+      [
+       "EDGE:ZRT🟢🔎iv",
+       "t-5..t"
+      ],
+      [
+       "EDGE:ZRT🟢L46🔵dw",
+       "t-5..t"
+      ],
+      [
+       "EDGE:ZRT🟢L46",
+       "t-5..t"
+      ],
+      [
+       "v4:uf_edge_zrt_l46",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_zrt_l46",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|🏛 ფაზა·ტიპი|C RA#2? [t]",
+     "members": [
+      [
+       "T|🏛 ფაზა·ტიპი|C RA#2?",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_p_gg3_dr [t-5..t]",
+     "members": [
+      [
+       "TOP·58:top_p_gg3_dr",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|🏛 ფაზა·ტიპი|C RD#2? [t-5..t]",
+     "members": [
+      [
+       "T|🏛 ფაზა·ტიპი|C RD#2?",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "v4:uf_comp_t5l46ed [t-5..t]",
+     "members": [
+      [
+       "v4:uf_comp_t5l46ed",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:🎯Confluence≥3 [t-5..t]",
+     "members": [
+      [
+       "EDGE:🎯Confluence≥3",
+       "t-5..t"
+      ],
+      [
+       "v4:uf_edge_conf3",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_conf3",
+       "t-5..t"
+      ],
+      [
+       "TOP·58:top_s_c3",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|📦 BOX|L⅓★ [t-5..t]",
+     "members": [
+      [
+       "T|📦 BOX|L⅓★",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "combo_sig:BB↑ [t-5..t]",
+     "members": [
+      [
+       "combo_sig:BB↑",
+       "t-5..t"
+      ],
+      [
+       "v4:bb_brk",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|🎬 მოქმედება|🎬2·RSI [t]",
+     "members": [
+      [
+       "T|🎬 მოქმედება|🎬2·RSI",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "sig_vol_5x [t-5..t]",
+     "members": [
+      [
+       "sig_vol_5x",
+       "t-5..t"
+      ],
+      [
+       "v4:vol_spike_5x",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:Zone-Retest🕐DR [t-5..t]",
+     "members": [
+      [
+       "EDGE:Zone-Retest🕐DR",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶W:MA50↑ [t-5..t]",
+     "members": [
+      [
+       "📶W:MA50↑",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_s_dr [t-5..t]",
+     "members": [
+      [
+       "TOP·58:top_s_dr",
+       "t-5..t"
+      ],
+      [
+       "v4:uf_edge_h1dr",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_h1dr",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶:MA200↓ [t]",
+     "members": [
+      [
+       "📶:MA200↓",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶:DMA21↑ [t-5..t]",
+     "members": [
+      [
+       "📶:DMA21↑",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "v4:uf_edge_cf [t-5..t]",
+     "members": [
+      [
+       "v4:uf_edge_cf",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_cf",
+       "t-5..t"
+      ],
+      [
+       "EDGE:🧊Coil-Floor",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|W2|w2_state=3 [t-5..t]",
+     "members": [
+      [
+       "T|W2|w2_state=3",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|💥30m|O≥lime [t]",
+     "members": [
+      [
+       "T|💥30m|O≥lime",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|💥15m|O≥3 lime [t]",
+     "members": [
+      [
+       "T|💥15m|O≥3 lime",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "sig_d66 [t-5..t]",
+     "members": [
+      [
+       "sig_d66",
+       "t-5..t"
+      ],
+      [
+       "v4:predn66",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "vol_bucket:VB [t-5..t]",
+     "members": [
+      [
+       "vol_bucket:VB",
+       "t-5..t"
+      ],
+      [
+       "v4:_vb_vb",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|🏆 RS დღე|🏆61+ [t-5..t]",
+     "members": [
+      [
+       "T|🏆 RS დღე|🏆61+",
+       "t-5..t"
+      ],
+      [
+       "T|🏆 RS დღე|🏆61+",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "C:rs=1 [t]",
+     "members": [
+      [
+       "C:rs=1",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "v4:ovdmap_cd30 [t]",
+     "members": [
+      [
+       "v4:ovdmap_cd30",
+       "t"
+      ],
+      [
+       "T|OVD|ovdmap_cd30",
+       "t"
+      ],
+      [
+       "T|OVD|ovdmap_tokens=CD·30",
+       "t"
+      ]
+     ]
+    }
+   ],
+   "test": {
+    "1": {
+     "up": {
+      "d_mean": 0.405,
+      "d_median": 0.352,
+      "win": 56.8,
+      "win_none": 53.2,
+      "n": 154702
+     },
+     "dn": {
+      "d_mean": -0.383,
+      "d_median": -0.441,
+      "win": 50.3,
+      "win_none": 53.2,
+      "n": 58592
+     }
+    },
+    "2": {
+     "up": {
+      "d_mean": 0.826,
+      "d_median": 0.593,
+      "win": 54.0,
+      "win_none": 49.8,
+      "n": 81399
+     },
+     "dn": {
+      "d_mean": -0.899,
+      "d_median": -0.557,
+      "win": 47.0,
+      "win_none": 49.8,
+      "n": 30917
+     }
+    }
+   }
   }
  }
 }
