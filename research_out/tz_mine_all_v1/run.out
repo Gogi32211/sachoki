@@ -1,0 +1,66 @@
+[    23s] codes 25 events 12688863
+[    23s] atoms 0 / 5227
+[   129s] atoms 500 / 5227
+[   195s] atoms 1000 / 5227
+[   262s] atoms 1500 / 5227
+[   351s] atoms 2000 / 5227
+[   379s] atoms 2500 / 5227
+[   408s] atoms 3000 / 5227
+[   436s] atoms 3500 / 5227
+[   470s] atoms 4000 / 5227
+[   498s] atoms 4500 / 5227
+[   529s] atoms 5000 / 5227
+[   555s] singles done
+[   560s] pairs T2G sel 30 pass 4 shuffled pass 2
+[   563s] pairs Z2G sel 23 pass 2 shuffled pass 0
+[   565s] pairs Z2 sel 5 pass 1 shuffled pass 4
+[   566s] pairs T2 sel 22 pass 2 shuffled pass 0
+[   567s] pairs Z3 sel 11 pass 0 shuffled pass 0
+[   568s] pairs T9 sel 1 pass 0 shuffled pass 0
+[   569s] pairs T1 sel 2 pass 2 shuffled pass 1
+[   570s] pairs Z4 sel 5 pass 0 shuffled pass 0
+[   571s] pairs T4 sel 3 pass 2 shuffled pass 0
+[   571s] pairs Z9 sel 3 pass 1 shuffled pass 1
+[   572s] pairs T3 sel 1 pass 0 shuffled pass 0
+[   573s] pairs Z1 sel 0 pass 0 shuffled pass 0
+[   573s] pairs Z5 sel 10 pass 4 shuffled pass 0
+[   574s] pairs T1G sel 5 pass 2 shuffled pass 0
+[   575s] pairs T5 sel 0 pass 0 shuffled pass 0
+[   576s] pairs Z1G sel 0 pass 0 shuffled pass 0
+[   576s] pairs Z6 sel 0 pass 0 shuffled pass 0
+[   576s] pairs Z10 sel 0 pass 0 shuffled pass 0
+[   577s] pairs T10 sel 1 pass 0 shuffled pass 0
+[   577s] pairs T6 sel 0 pass 0 shuffled pass 0
+[   577s] pairs Z11 sel 0 pass 0 shuffled pass 0
+[   578s] pairs Z7 sel 0 pass 0 shuffled pass 0
+[   578s] pairs T12 sel 0 pass 0 shuffled pass 0
+[   578s] pairs T11 sel 0 pass 0 shuffled pass 0
+[   578s] pairs Z12 sel 0 pass 0 shuffled pass 0
+
+code   events  | singles sel / PASS / shuffled-pass | pairs sel / PASS / shuffled-pass
+Z2G    1330413 |   496 /  135 /    2 |    23 /    2 /    0
+Z6      303848 |   709 /  137 /   25 |     0 /    0 /    0
+T5      425563 |   527 /  110 /   24 |     0 /    0 /    0
+Z1G     367651 |   567 /   99 /   21 |     0 /    0 /    0
+Z10     270536 |   666 /  113 /   44 |     0 /    0 /    0
+T2G    1512065 |   285 /   64 /    3 |    30 /    4 /    2
+T9      600593 |   440 /   73 /   13 |     1 /    0 /    0
+Z2      998775 |   397 /   65 /    6 |     5 /    1 /    4
+T1      597540 |   460 /   80 /   21 |     2 /    2 /    1
+Z1      487564 |   452 /   76 /   17 |     0 /    0 /    0
+T3      526176 |   504 /   67 /    9 |     1 /    0 /    0
+Z9      555882 |   352 /   74 /   17 |     3 /    1 /    1
+Z7      155076 |   812 /  110 /   55 |     0 /    0 /    0
+T2      936844 |   260 /   56 /    3 |    22 /    2 /    0
+Z5      472033 |   449 /   68 /   15 |    10 /    4 /    0
+Z4      584236 |   411 /   68 /   16 |     5 /    0 /    0
+T10     244829 |   642 /  101 /   50 |     1 /    0 /    0
+T12     115687 |   957 /  135 /   86 |     0 /    0 /    0
+T1G     464447 |   449 /   63 /   18 |     5 /    2 /    0
+T11      84316 |   753 /  102 /   60 |     0 /    0 /    0
+Z11     223363 |   681 /   98 /   58 |     0 /    0 /    0
+Z3      600921 |   354 /   49 /   15 |    11 /    0 /    0
+T4      560605 |   413 /   53 /   23 |     3 /    2 /    0
+T6      242320 |   608 /   72 /   42 |     0 /    0 /    0
+Z12      27580 |   658 /   61 /   53 |     0 /    0 /    0
+[   578s] wrote
