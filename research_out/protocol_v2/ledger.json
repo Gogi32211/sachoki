@@ -274,6 +274,21 @@
   }
  },
  {
+  "dir": "ar_017_overdue_earnings_report",
+  "name": "AR_017_OVERDUE_EARNINGS_REPORT",
+  "sealed": "2026-12-01",
+  "seal": "f2f53c20de3a860d",
+  "k": 1,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "stages.VERIFY.H1_OVERDUE.": "NULL",
+   "H1_OVERDUE": "NULL",
+   "verdict": "NULL"
+  }
+ },
+ {
   "dir": "base_build_v1",
   "name": "BASE_BUILD_V1",
   "sealed": "2026-10-22",
@@ -3311,6 +3326,17 @@
    "tests.H3_sector_beyond_SPY.": "NULL",
    "tests.H4_sector_breakout.": "NULL"
   }
+ },
+ {
+  "dir": "sell_bull_fwd_v1",
+  "name": "SELL_BULL_FWD_V1",
+  "sealed": "2026-12-01",
+  "seal": "d90c7ad2879a8385",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
  },
  {
   "dir": "seq14_zt1011_v1",
