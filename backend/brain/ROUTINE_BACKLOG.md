@@ -170,3 +170,9 @@ the user's explicit yes — put the question in the notes and skip to the next i
   Fix: dossier reads `published_at` and adds `age_d`; critic_pack / stories pack prefix each headline with its date.
   Verified: LPG 2026-05-21 (193 d) … 2024-10-08 (783 d), PSX 3-10 d, NEO 7-97 d. Today's full_candidates.json was built
   before the fix (its decisions stand); from the next run a headline older than ~30 d is background, not a news flag.
+- [x] 2026-12-01 — **URBN dossier said 82 days since report while Q3 was reported 11-25** (found by the routine, FULL review).
+  Evidence: full_candidates.json URBN `days_since_report` 82, headlines 11-25 "URBN Q3 Earnings Beat Estimates"; the report-date
+  feed (refreshed 11-28, fresh by FEED_MAX_AGE_D) has URBN 2026-04-01 / 06-09 / 09-09 only — the 10-Q dates; the 8-K item 2.02
+  release dates are missing for this ticker, so the 📅 window lags the real report by ~2 weeks and then reads ~80-90 d.
+  Cause is OUTSIDE the Brain (the feed builder) — not changed. Brain side: no code change (the gate acts only ≤ 5 d, URBN is
+  6 d past, so today's gate result is unaffected); FULL skipped URBN and said why. Proposal for the user is in the notes.
