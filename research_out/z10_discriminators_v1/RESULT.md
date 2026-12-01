@@ -16,3 +16,8 @@ turn-echo ② +0.11/+0.11/+0.59 · L34 +0.21/+0.02/+0.23 · ★★★ (half-up) 
 Negative: 💥15m O≥3 lime (opening-volume burst) −0.53/−0.33/−0.75 (≈15 % of Z10) · 🎨15m 🟪 −0.04/−0.06/−0.83 · PP / pre_pump
 −0.10/−0.07/−0.28 · PHYS S2U −0.15/−0.15/−0.08 · vol bucket L −0.06/−0.03/−0.13. Near-universal chips (score<30, ultra<15, β NEUTRAL,
 not_ext, ne/close suffix) not interpretable. ⚖️ ev4, 🧩LS/LSG = no 2004 history (not measurable).
+
+## RGTI 2025-09-08 bar (151 atoms, 46 new vs 09-04) — Z10 with vs without, same sign all eras
+New positive: ⟲ROW rs_mtf=1 +0.12/+0.19/+0.90 · UDN U·U+ / udn_c=U +0.02…0.10 / +0.14…0.17 / +0.82…0.86 · x_whisper +0.05/+0.03/+1.31.
+New negative: SHAPE dry (grade 0) −0.14/−0.14/−0.65 (26 % of Z10) · ECHO ve_q / ve_qr −0.18…−0.22 / −0.02…−0.28 / −0.03…−0.39.
+Both bars carry the strongest chips of each side: 🏛 D D#1? (+0.35/+0.55/+1.23) and 💥15m O≥3 lime (−0.53/−0.33/−0.75).
