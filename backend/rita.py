@@ -25,7 +25,7 @@ import pandas as pd
 CODES_A = ("BASE", "COMP", "TEST", "LBR", "BRK", "BCONT", "TCPB", "TCR", "TCE", "TCBR")
 CODES_B = ("PB", "RC", "PCONT")
 CODES_C = ("CMP", "DCL", "4BR", "BR")
-CODES_S = ("SELL", "BULL")
+CODES_S = ("SELL", "BULL", "RS↓")
 ALL_CODES = CODES_A + CODES_B + CODES_C + CODES_S
 
 # S  SELL (2026-12-01, user "SELL signali gavaketot da ritashi damimate") — research X200_DISCRIMINATORS_V1 (research_out/
@@ -42,6 +42,33 @@ SELL_ATRP, SELL_RET20, SELL_E50 = 0.04695691949027465, 0.086, 2.3499
 #    without a booster −0.18 / −0.08 / −0.02; liquid-500 −0.09 / +0.49 / +0.54 (≈ all liquid bars). Descriptive, not sealed.
 #    Wyckoff C/D and PHYS AD★A boosters left out (tiny n / no clean source in the app).
 BULL_KEYS = frozenset({"lead_lag", "lead_g3", "uf_edge_atm", "uf_dr_z2g", "uf_edge_t3rs"})
+# S  RS↓ (2026-12-01, user "RS↓ chipi daamate") — bars 3-180 after a ≥ 2:1 REVERSE split (data/splits_reverse.parquet, Massive
+#    2003-26, splits_update.py nightly; joined on the ticker symbol, so a reused symbol can mislabel). RSPLIT_PUMP_V1: h20 vs market
+#    −0.08 (2004-12, 59 tickers) / −3.08 (2013-21) / −13.70 (2022-26), median −14, ≤ −30 % in 30 %. A warning state, shown every bar
+#    of the window. Descriptive, not sealed.
+RS_LO, RS_HI = 3, 180
+
+
+def rsplit_dates(tickers, path=None) -> dict:
+    """{ticker: sorted reverse-split dates} from data/splits_reverse.parquet."""
+    import os
+    path = path or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "splits_reverse.parquet")
+    if not os.path.exists(path):
+        return {}
+    df = pd.read_parquet(path)
+    if tickers is not None:
+        df = df[df.ticker.isin([t.upper() for t in tickers])]
+    return {t: sorted(g.d.tolist()) for t, g in df.groupby("ticker")}
+
+
+def rs_flags(days, dates) -> np.ndarray:
+    """True on bars RS_LO..RS_HI after the bar on/after a reverse-split execution date (causal: split date ≤ bar date)."""
+    days = np.asarray([str(x)[:10] for x in days]); out = np.zeros(len(days), bool)
+    for sd in dates or []:
+        k = int(np.searchsorted(days, sd))           # first bar on/after the execution date
+        if k < len(days):
+            out[k + RS_LO:k + RS_HI + 1] = True
+    return out
 
 
 def _ema(x, n):
@@ -331,7 +358,7 @@ def v4_keys_for(tickers, path=None) -> dict:
     return out
 
 
-def compute(days, o, h, l, c, v, h4=None, h1=None, v4=None) -> list:
+def compute(days, o, h, l, c, v, h4=None, h1=None, v4=None, rsplits=None) -> list:
     """days: daily ISO dates; h4 / h1: dict(d=dates per intraday bar, o, h, l, c) or None; v4: {date: set(keys)} or None.
     Returns [codes] per day."""
     days = [str(x)[:10] for x in days]
@@ -347,7 +374,8 @@ def compute(days, o, h, l, c, v, h4=None, h1=None, v4=None) -> list:
     B = script_b(o, h, l, c)
     C = script_c(days, c, c4d, c1d)
     S = script_s(o, h, l, c, [v4.get(d) for d in days] if v4 is not None else None)
-    return [A[i] + B[i] + C[i] + S[i] for i in range(len(days))]
+    R = rs_flags(days, rsplits) if rsplits else np.zeros(len(days), bool)
+    return [A[i] + B[i] + C[i] + S[i] + (["RS↓"] if R[i] else []) for i in range(len(days))]
 
 
 def load(ticker: str):
@@ -386,8 +414,12 @@ def for_ticker(ticker: str) -> dict:
         v4 = v4_keys_for([ticker]).get(ticker.upper(), {})
     except Exception:
         v4 = None
+    try:
+        rsd = rsplit_dates([ticker]).get(ticker.upper())
+    except Exception:
+        rsd = None
     ev = compute(D["d"], D["o"].astype(float), D["h"].astype(float), D["l"].astype(float), D["c"].astype(float),
-                 D["v"].astype(float), x.get("4h"), x.get("1h"), v4)
+                 D["v"].astype(float), x.get("4h"), x.get("1h"), v4, rsd)
     return {d: e for d, e in zip(D["d"], ev) if e}
 
 

@@ -206,6 +206,9 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     nice -n 10 .venv/bin/python pd_seq_build.py || echo "  ⚠ P/D sequence store failed"
     # 🅡 RITA store (2026-10-25): the user's three Pine indicators (backend/rita.py) for every ticker and day →
     # data/rita_signals.parquet, read by the Ultra rows / filters / CSV and the RITA study. ~1 min, display layer.
+    # ✂ reverse-split store (2026-12-01): Massive /v3/reference/splits → data/splits_reverse.parquet, read by RITA RS↓. Seconds.
+    echo "──── ✂ reverse splits  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python splits_update.py || echo "  ⚠ splits update failed (RS↓ uses the previous list)"
     echo "──── 🅡 RITA store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python rita_build.py || echo "  ⚠ RITA store failed (Ultra RITA filters show the previous day)"
     # 📈 E1 store (EARN_E123_V1, 2026-10-29): earnings reaction days from the research table + live SEC 8-K item 2.02
