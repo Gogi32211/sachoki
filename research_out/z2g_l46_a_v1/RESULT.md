@@ -8,3 +8,11 @@ all 10/23; 2022-26 liquid 0/5. No dose-response across A≥30 / 20-29 / 10-19 / 
 Z2G·L46 as a whole is mildly above all bars (liquid h20 vs mkt +0.34 vs +0.13 2004-21; +0.65 vs +0.48 2022-26).
 
 Numbers: RESULT.json, run.out.
+
+## + EDGE + RS (run_edge_rs.py, RESULT_EDGE_RS.json) — A 1-9 band chosen POST-HOC from 2022-26
+
+- A 1-9 does not beat A ≥ 10 inside Z2G·L46 + EDGE + RS: 10/23 years (liquid), 9/23 (all); 2004-21 A ≥ 10 is better (PF 1.53 vs 1.42).
+- What IS consistent: Z2G·L46 inside EDGE + RS (any A) vs EDGE + RS elsewhere — h20 vs market liquid +0.42 vs +0.17 (2004-21),
+  +1.24 vs +0.68 (2022-26); better 18/23 years (liquid), 19/23 (all). Max down median −4.8 vs −5.1, first −10 % 18.8 % vs 22.0 % (2022-26).
+- Both EDGE and RS needed: A1-9 + RS without EDGE ≈ plain Z2G·L46; + EDGE without RS PF 1.14 (2004-21).
+Descriptive only — candidate for a sealed study (Z2G·L46 as a booster inside EDGE + RS).
