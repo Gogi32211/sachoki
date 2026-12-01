@@ -1,0 +1,6 @@
+Z10 270536 burst share by era [0.151, 0.153, 0.162] burst Δ by era [-0.53, -0.33, -0.75]
+tested 2696 FLIP (burst Δ ≥ +0.3 all eras) 3 | shuffled [9, 48, 26]
+  v4:d_vd_div_bull                                 t       Δ_burst +0.46 +0.89 +0.68 | burst cell +0.30 +0.99 +1.21 | n 560/641/252
+  RITA:BRK                                         t-5..t  Δ_burst +0.37 +0.44 +0.96 | burst cell +0.45 +0.43 +1.67 | n 589/709/291
+  T|🏛 TR|D ↑M                                      t-5..t  Δ_burst +0.32 +0.47 +2.13 | burst cell +0.35 +0.47 +2.35 | n 287/365/194
+wrote
