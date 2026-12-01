@@ -22,3 +22,17 @@ Reading
 - liquid-500 years: 2018 −1.4, 2020 −1.8, 2025 −0.5, 2026 −0.9 (2021-24 carry it). Threshold 20/25/30 and K 3/5/10 move it ±0.2.
 - AMD: all four P89 bars in Feb-Apr 2026 had A ≥ 25 in the 5 bars before; h20 −5.5 / −4.4 (02-09, 02-24) and +74 / +64 (04-01/02);
   the Book exit (wide trail) held even the Feb ones to +95 / +108 %.
+
+## Win / loss without the Book exit (user 2026-12-01: "bookit nu shevafasebt") — run_winloss.py → WINLOSS.json
+Entry next open, exit close t+5/10/20. win % = return > 0; beat % = return > same-day market mean; PF = sum wins / sum losses.
+
+| h20 | liquid-500 win % · PF · mean | big win / big loss (±10 %) | full universe win % · PF · mean | beat market, years < 50 % (full) |
+|---|---|---|---|---|
+| EVENT A≥20 → P89 | 52.6 · 1.19 · +0.66 | 13.8 / 11.8 | 52.0 · 1.15 · +0.60 | 3/9 |
+| P89 without high A | 51.9 · 1.06 · +0.25 | 14.4 / 14.9 | **48.6 · 0.93 · −0.38** | **9/9** |
+| high A, no P89 | **54.8 · 1.34 · +1.22** | 16.2 / 12.0 | 53.1 · 1.20 · +0.85 | 3/9 |
+| all bars | 53.2 · 1.20 · +0.75 | 14.7 / 12.7 | 50.9 · 1.06 · +0.27 | — |
+
+h5 / h10 the same order (liquid EVENT PF 1.00 / 1.06; full P89-without-A PF 0.93 / 0.94).
+Reading: on liquid-500 the A→P89 event is no better than an average liquid bar and worse than high A without P89; the one
+consistent pattern is P89 WITHOUT a high A in the 5 bars before — below the same-day market in 9/9 years (full universe).
