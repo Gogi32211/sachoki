@@ -30,3 +30,19 @@ Entry open t+1, exit close t+h. EDGE = any Edge fire on t (2004-21 hist replay a
 - RS is the part that helps: EDGE with RS vs without ≈ +2 pp win and PF +0.1 in both periods (pooled); by year RS adds to A+EDGE
   in 9/18 · 4/5 (liquid) and 11/18 · 3/5 (full) — consistent with the RS gate already in the Brain, not a new finding.
 - High A without EDGE stays weak in 2022-26 even with RS (50.8 %, PF 1.06).
+
+## Max up / max down within 20 days (user 2026-12-01) — run_mfe.py → RESULT_MFE.json
+Entry open t+1, bars t+1..t+20, high/low. Liquid-500.
+
+| | 2022-26 max up median · max down median | ≥ +10 % / ≤ −10 % reached | +10 % first / −10 % first / neither | 2004-21 +10 first / −10 first |
+|---|---|---|---|---|
+| A ≥ 20 + EDGE + RS | +5.8 · −5.0 | 27.0 / 23.0 | 25.5 / 21.4 / 53.1 | 20.3 / 19.3 |
+| EDGE + RS, A < 20 | +6.0 · −5.1 | 27.5 / 23.7 | 26.0 / 22.0 / 52.0 | 20.4 / 18.8 |
+| A ≥ 20 + EDGE, no RS | +5.8 · −5.2 | 27.6 / 24.0 | 26.3 / 22.5 / 51.2 | 20.1 / 18.6 |
+| EDGE, no RS, A < 20 | +5.9 · −5.3 | 27.8 / 24.6 | 26.3 / 22.9 / 50.8 | 20.6 / 18.6 |
+| A ≥ 20 + RS, no EDGE | +5.7 · −5.7 | 27.1 / 27.9 | 25.2 / 25.3 / 49.4 | 20.7 / 19.9 |
+| all bars | +6.0 · −5.7 | 29.6 / 28.0 | 27.4 / 25.6 / 47.0 | 21.9 / 20.1 |
+
+- The excursion ranges are nearly the same for every group; EDGE fires come with a slightly NARROWER path (fewer −10 % touches, but
+  also fewer +10 % ones). The up/down asymmetry: EDGE groups 2022-26 ≈ 1.18 (+10 % first vs −10 % first) vs 1.07 all bars; 2004-21 ≈ 1.05-1.10 everywhere.
+- A ≥ 20 changes nothing; A ≥ 20 + RS without EDGE is symmetric (25.2 / 25.3) with the widest downside.
