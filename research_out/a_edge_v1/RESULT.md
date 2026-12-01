@@ -14,3 +14,19 @@ Entry open t+1, exit close t+h. EDGE = any Edge fire on t (2004-21 hist replay a
 - EDGE is what helps: high A WITHOUT an EDGE fire is below average in 2022-26 (liquid 50.4 %, PF 1.05, more −10 % losses 14.6 %).
 - 2004-21: all four groups within ±1 pp of the base — EDGE hist fires themselves are weak there (20-year retest: core edges ~+0.5 Book only).
 - Confirms A_SCORE_CONTEXT_V1 (EDGE inside A dec10 +0.12 vs +0.61 outside, 0/5 years): A and EDGE are redundant, not additive.
+
+## + 🏆 RS (user "magali A + EDGE + RS?") — run_rs.py → RESULT_RS.json. RS = lake C:rs = 1 (48 % of eligible bars)
+
+| h20, liquid-500 | 2004-21 win % · PF · mean | 2022-26 win % · PF · mean · loss>10 % |
+|---|---|---|
+| A ≥ 20 + EDGE + RS | 56.5 · 1.27 · +0.80 | 54.9 · 1.34 · +1.08 · 10.3 |
+| EDGE + RS, A < 20 | 57.0 · 1.30 · +0.86 | 54.3 · 1.38 · +1.20 · 10.2 |
+| A ≥ 20 + EDGE, no RS | 54.4 · 1.15 · +0.48 | 52.8 · 1.23 · +0.79 |
+| EDGE, no RS, A < 20 | 55.0 · 1.20 · +0.61 | 52.2 · 1.24 · +0.81 |
+| A ≥ 20 + RS, no EDGE | 55.0 · 1.20 · +0.62 | 50.8 · 1.06 · +0.25 |
+| all bars | 55.0 · 1.21 · +0.67 | 51.4 · 1.14 · +0.56 |
+
+- A still adds nothing on top of EDGE + RS (A+EDGE+RS − EDGE+RS by year: 6/18 and 2/5 liquid; 9/18 and 3/5 full).
+- RS is the part that helps: EDGE with RS vs without ≈ +2 pp win and PF +0.1 in both periods (pooled); by year RS adds to A+EDGE
+  in 9/18 · 4/5 (liquid) and 11/18 · 3/5 (full) — consistent with the RS gate already in the Brain, not a new finding.
+- High A without EDGE stays weak in 2022-26 even with RS (50.8 %, PF 1.06).
