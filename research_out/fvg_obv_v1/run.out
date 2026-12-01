@@ -1,0 +1,73 @@
+liquid500 2004-12 FVG 50% first return      n=  124407 | h20 win 53.5 PF 1.08 med 0.67 vsM -0.07 | h5 -0.01 h10 -0.06 | up 5.7 dn -5.2
+liquid500 2004-12 FVG + close holds zone    n=   90884 | h20 win 53.6 PF 1.09 med 0.69 vsM -0.08 | h5 -0.02 h10 -0.07 | up 5.6 dn -5.1
+liquid500 2004-12 FVG big gap (≥0.5 ATR)    n=   43893 | h20 win 52.7 PF 1.05 med 0.56 vsM -0.15 | h5 +0.01 h10 -0.12 | up 5.7 dn -5.4
+liquid500 2004-12 FVG big + holds           n=   37625 | h20 win 53.0 PF 1.07 med 0.59 vsM -0.14 | h5 -0.00 h10 -0.12 | up 5.7 dn -5.3
+liquid500 2004-12 OBV silent accumulation   n=   75003 | h20 win 54.0 PF 1.07 med 0.68 vsM -0.08 | h5 -0.00 h10 -0.01 | up 5.5 dn -4.7
+liquid500 2004-12 CMF ≥ 0.10 flat           n=   59290 | h20 win 54.5 PF 1.1 med 0.74 vsM -0.07 | h5 +0.00 h10 -0.02 | up 5.3 dn -4.6
+liquid500 2004-12 OBV + CMF                 n=   29760 | h20 win 54.1 PF 1.11 med 0.66 vsM -0.10 | h5 +0.01 h10 -0.02 | up 5.3 dn -4.6
+liquid500 2004-12 FLAT price (control)      n=  171613 | h20 win 53.8 PF 1.07 med 0.69 vsM -0.07 | h5 -0.03 h10 -0.03 | up 5.6 dn -4.9
+liquid500 2004-12 all bars                  n= 1128000 | h20 win 54.0 PF 1.1 med 0.71 vsM -0.07 | h5 -0.03 h10 -0.05 | up 5.6 dn -4.9
+liquid500 2013-21 FVG 50% first return      n=  125595 | h20 win 55.2 PF 1.23 med 0.87 vsM +0.17 | h5 +0.08 h10 +0.09 | up 5.1 dn -4.4
+liquid500 2013-21 FVG + close holds zone    n=   91443 | h20 win 55.0 PF 1.21 med 0.85 vsM +0.16 | h5 +0.08 h10 +0.09 | up 5.0 dn -4.4
+liquid500 2013-21 FVG big gap (≥0.5 ATR)    n=   44356 | h20 win 54.4 PF 1.15 med 0.76 vsM +0.09 | h5 +0.10 h10 +0.06 | up 5.2 dn -4.6
+liquid500 2013-21 FVG big + holds           n=   37452 | h20 win 54.7 PF 1.18 med 0.81 vsM +0.12 | h5 +0.13 h10 +0.08 | up 5.2 dn -4.5
+liquid500 2013-21 OBV silent accumulation   n=   78008 | h20 win 55.1 PF 1.26 med 0.79 vsM +0.13 | h5 +0.02 h10 +0.05 | up 4.7 dn -4.1
+liquid500 2013-21 CMF ≥ 0.10 flat           n=   55908 | h20 win 55.6 PF 1.28 med 0.82 vsM +0.19 | h5 +0.08 h10 +0.10 | up 4.6 dn -3.9
+liquid500 2013-21 OBV + CMF                 n=   29268 | h20 win 55.5 PF 1.26 med 0.77 vsM +0.18 | h5 +0.04 h10 +0.07 | up 4.4 dn -3.9
+liquid500 2013-21 FLAT price (control)      n=  169326 | h20 win 55.4 PF 1.28 med 0.89 vsM +0.13 | h5 +0.03 h10 +0.06 | up 4.9 dn -4.3
+liquid500 2013-21 all bars                  n= 1129000 | h20 win 55.4 PF 1.26 med 0.88 vsM +0.15 | h5 +0.04 h10 +0.07 | up 5.0 dn -4.3
+liquid500 2022-26 FVG 50% first return      n=   68300 | h20 win 50.6 PF 1.09 med 0.15 vsM +0.49 | h5 +0.21 h10 +0.37 | up 6.1 dn -5.8
+liquid500 2022-26 FVG + close holds zone    n=   49393 | h20 win 50.9 PF 1.11 med 0.21 vsM +0.55 | h5 +0.23 h10 +0.41 | up 6.1 dn -5.7
+liquid500 2022-26 FVG big gap (≥0.5 ATR)    n=   25661 | h20 win 50.3 PF 1.06 med 0.09 vsM +0.48 | h5 +0.25 h10 +0.39 | up 6.3 dn -6.0
+liquid500 2022-26 FVG big + holds           n=   21767 | h20 win 50.6 PF 1.08 med 0.14 vsM +0.51 | h5 +0.26 h10 +0.40 | up 6.3 dn -5.9
+liquid500 2022-26 OBV silent accumulation   n=   38779 | h20 win 50.6 PF 1.09 med 0.14 vsM +0.49 | h5 +0.13 h10 +0.25 | up 5.7 dn -5.6
+liquid500 2022-26 CMF ≥ 0.10 flat           n=   28291 | h20 win 51.3 PF 1.18 med 0.24 vsM +0.70 | h5 +0.19 h10 +0.37 | up 5.6 dn -5.4
+liquid500 2022-26 OBV + CMF                 n=   14204 | h20 win 50.6 PF 1.12 med 0.12 vsM +0.67 | h5 +0.18 h10 +0.39 | up 5.4 dn -5.5
+liquid500 2022-26 FLAT price (control)      n=   87265 | h20 win 51.3 PF 1.16 med 0.29 vsM +0.52 | h5 +0.16 h10 +0.31 | up 6.0 dn -5.6
+liquid500 2022-26 all bars                  n=  586888 | h20 win 51.5 PF 1.16 med 0.32 vsM +0.53 | h5 +0.15 h10 +0.28 | up 6.0 dn -5.6
+all       2004-12 FVG 50% first return      n=  533779 | h20 win 52.7 PF 1.05 med 0.56 vsM +0.00 | h5 +0.01 h10 +0.00 | up 6.1 dn -5.6
+all       2004-12 FVG + close holds zone    n=  392910 | h20 win 52.8 PF 1.06 med 0.57 vsM -0.01 | h5 +0.02 h10 +0.00 | up 6.0 dn -5.5
+all       2004-12 FVG big gap (≥0.5 ATR)    n=  190640 | h20 win 52.4 PF 1.05 med 0.51 vsM +0.02 | h5 +0.05 h10 +0.01 | up 6.2 dn -5.8
+all       2004-12 FVG big + holds           n=  163471 | h20 win 52.6 PF 1.06 med 0.55 vsM +0.03 | h5 +0.06 h10 +0.02 | up 6.2 dn -5.7
+all       2004-12 OBV silent accumulation   n=  343247 | h20 win 53.1 PF 1.05 med 0.56 vsM -0.00 | h5 +0.03 h10 +0.04 | up 5.8 dn -5.2
+all       2004-12 CMF ≥ 0.10 flat           n=  285979 | h20 win 53.0 PF 1.06 med 0.56 vsM +0.00 | h5 +0.04 h10 +0.02 | up 5.6 dn -5.1
+all       2004-12 OBV + CMF                 n=  147051 | h20 win 52.8 PF 1.05 med 0.5 vsM -0.03 | h5 +0.04 h10 +0.02 | up 5.5 dn -5.1
+all       2004-12 FLAT price (control)      n=  765983 | h20 win 52.9 PF 1.05 med 0.56 vsM +0.01 | h5 +0.01 h10 +0.02 | up 6.0 dn -5.4
+all       2004-12 all bars                  n= 5057274 | h20 win 53.0 PF 1.07 med 0.59 vsM -0.00 | h5 -0.00 h10 -0.00 | up 6.0 dn -5.5
+all       2013-21 FVG 50% first return      n=  614793 | h20 win 53.1 PF 1.14 med 0.6 vsM +0.01 | h5 +0.04 h10 +0.01 | up 5.6 dn -5.2
+all       2013-21 FVG + close holds zone    n=  449435 | h20 win 53.0 PF 1.14 med 0.56 vsM +0.00 | h5 +0.04 h10 +0.01 | up 5.6 dn -5.2
+all       2013-21 FVG big gap (≥0.5 ATR)    n=  208388 | h20 win 52.7 PF 1.1 med 0.55 vsM -0.08 | h5 +0.03 h10 -0.05 | up 5.7 dn -5.4
+all       2013-21 FVG big + holds           n=  177129 | h20 win 52.7 PF 1.11 med 0.55 vsM -0.08 | h5 +0.04 h10 -0.04 | up 5.7 dn -5.4
+all       2013-21 OBV silent accumulation   n=  431523 | h20 win 53.0 PF 1.16 med 0.5 vsM +0.01 | h5 +0.00 h10 +0.00 | up 5.3 dn -5.0
+all       2013-21 CMF ≥ 0.10 flat           n=  302928 | h20 win 53.2 PF 1.16 med 0.51 vsM +0.03 | h5 +0.03 h10 +0.03 | up 5.0 dn -4.7
+all       2013-21 OBV + CMF                 n=  162227 | h20 win 53.0 PF 1.15 med 0.47 vsM +0.04 | h5 +0.02 h10 +0.03 | up 4.9 dn -4.7
+all       2013-21 FLAT price (control)      n=  910904 | h20 win 53.3 PF 1.17 med 0.6 vsM +0.01 | h5 +0.01 h10 +0.01 | up 5.5 dn -5.1
+all       2013-21 all bars                  n= 6048566 | h20 win 53.2 PF 1.15 med 0.56 vsM -0.00 | h5 +0.00 h10 -0.00 | up 5.6 dn -5.2
+all       2022-26 FVG 50% first return      n=  347968 | h20 win 49.2 PF 1.0 med -0.17 vsM +0.13 | h5 +0.06 h10 +0.10 | up 6.5 dn -6.5
+all       2022-26 FVG + close holds zone    n=  251189 | h20 win 49.2 PF 1.0 med -0.15 vsM +0.12 | h5 +0.08 h10 +0.11 | up 6.5 dn -6.4
+all       2022-26 FVG big gap (≥0.5 ATR)    n=  127384 | h20 win 49.3 PF 1.0 med -0.13 vsM +0.12 | h5 +0.09 h10 +0.13 | up 6.7 dn -6.5
+all       2022-26 FVG big + holds           n=  108011 | h20 win 49.5 PF 1.01 med -0.11 vsM +0.14 | h5 +0.10 h10 +0.15 | up 6.7 dn -6.5
+all       2022-26 OBV silent accumulation   n=  219300 | h20 win 48.5 PF 0.95 med -0.29 vsM -0.07 | h5 -0.02 h10 -0.06 | up 6.2 dn -6.5
+all       2022-26 CMF ≥ 0.10 flat           n=  146343 | h20 win 49.1 PF 1.03 med -0.17 vsM +0.21 | h5 +0.10 h10 +0.16 | up 6.1 dn -6.3
+all       2022-26 OBV + CMF                 n=   75025 | h20 win 48.4 PF 0.98 med -0.3 vsM +0.16 | h5 +0.10 h10 +0.15 | up 6.0 dn -6.3
+all       2022-26 FLAT price (control)      n=  488723 | h20 win 49.2 PF 1.01 med -0.16 vsM +0.05 | h5 +0.03 h10 +0.04 | up 6.4 dn -6.5
+all       2022-26 all bars                  n= 3230897 | h20 win 49.5 PF 1.0 med -0.08 vsM -0.00 | h5 +0.00 h10 -0.00 | up 6.5 dn -6.5
+liquid500 FVG 50% first return years above all bars: 9/23
+liquid500 FVG + close holds zone years above all bars: 11/23
+liquid500 FVG big gap (≥0.5 ATR) years above all bars: 8/23
+liquid500 FVG big + holds years above all bars: 10/23
+liquid500 OBV silent accumulation years above all bars: 9/23
+liquid500 CMF ≥ 0.10 flat years above all bars: 13/23
+liquid500 OBV + CMF years above all bars: 12/23
+liquid500 FLAT price (control) years above all bars: 14/23
+liquid500 all bars years above all bars: 0/23
+all FVG 50% first return years above all bars: 12/23
+all FVG + close holds zone years above all bars: 12/23
+all FVG big gap (≥0.5 ATR) years above all bars: 12/23
+all FVG big + holds years above all bars: 12/23
+all OBV silent accumulation years above all bars: 10/23
+all CMF ≥ 0.10 flat years above all bars: 14/23
+all OBV + CMF years above all bars: 14/23
+all FLAT price (control) years above all bars: 15/23
+all all bars years above all bars: 0/23
+wrote
