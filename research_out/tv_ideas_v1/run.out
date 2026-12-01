@@ -1,0 +1,58 @@
+/Users/sachoki/Desktop/sachoki-desktop/research_out/tv_ideas_v1/run.py:80: RuntimeWarning: divide by zero encountered in divide
+  ret1 = (c / prev(c) - 1) * 100; ret1[~samep] = np.nan
+/Users/sachoki/Desktop/sachoki-desktop/research_out/tv_ideas_v1/run.py:80: RuntimeWarning: invalid value encountered in divide
+  ret1 = (c / prev(c) - 1) * 100; ret1[~samep] = np.nan
+market-down days 1476 of 5843 | coverage SPY 5842 IWM 5842
+liquid500 2004-21 SA (absorbed, mkt down)    n=  23415 days= 1101 h20 win 56.6 PF 1.21 mean 0.65 med 1.14 vsM 0.26 | h5 (53.7, 1.14, 0.07) | h10 (54.1, 1.06, 0.15) | path 5.4 -4.6 21.0 21.2
+liquid500 2004-21 RS (up ≥0.5 %, mkt down)   n=  74171 days= 1128 h20 win 53.6 PF 1.13 mean 0.52 med 0.75 vsM -0.35 | h5 (52.0, 1.02, -0.23) | h10 (53.0, 1.07, -0.31) | path 6.2 -5.6 27.2 25.8
+liquid500 2004-21 RS+ (RS + heavy vol)       n=  20580 days= 1118 h20 win 53.4 PF 1.05 mean 0.22 med 0.66 vsM -0.45 | h5 (50.7, 0.96, -0.33) | h10 (52.1, 0.97, -0.37) | path 5.9 -5.6 25.1 26.0
+liquid500 2004-21 down with mkt (mkt down)   n= 441295 days= 1128 h20 win 56.5 PF 1.3 mean 1.01 med 1.21 vsM 0.16 | h5 (54.5, 1.19, 0.1) | h10 (55.8, 1.24, 0.12) | path 6.0 -4.9 26.0 22.6
+liquid500 2004-21 all bars, mkt-down day     n= 564000 days= 1128 h20 win 56.2 PF 1.27 mean 0.93 med 1.13 vsM 0.08 | h5 (54.2, 1.16, 0.04) | h10 (55.4, 1.21, 0.05) | path 5.9 -4.9 25.5 22.5
+liquid500 2004-21 AVWAP×EMA34 cross          n=  56643 days= 4485 h20 win 54.6 PF 1.17 mean 0.54 med 0.82 vsM 0.04 | h5 (53.2, 1.13, 0.02) | h10 (54.4, 1.17, 0.03) | path 5.2 -4.4 21.0 19.2
+liquid500 2004-21 TD buy setup 9             n=  24094 days= 3530 h20 win 54.6 PF 1.23 mean 0.84 med 0.87 vsM 0.17 | h5 (53.4, 1.18, 0.08) | h10 (52.5, 1.08, 0.09) | path 6.0 -5.3 25.3 24.4
+liquid500 2004-21 TD countdown 13            n=   7975 days= 2926 h20 win 55.2 PF 1.27 mean 1.03 med 1.01 vsM 0.08 | h5 (53.8, 1.25, 0.14) | h10 (55.5, 1.29, 0.17) | path 6.5 -5.4 28.5 25.4
+liquid500 2004-21 all bars                   n=2257000 days= 4514 h20 win 54.7 PF 1.18 mean 0.58 med 0.8 vsM 0.04 | h5 (52.4, 1.07, 0.01) | h10 (53.6, 1.12, 0.01) | path 5.3 -4.6 21.8 20.5
+liquid500 2022-26 SA (absorbed, mkt down)    n=   6128 days=  308 h20 win 55.7 PF 1.42 mean 1.19 med 1.02 vsM 0.24 | h5 (50.4, 1.07, -0.06) | h10 (53.0, 1.15, -0.08) | path 5.7 -4.9 24.2 20.3
+liquid500 2022-26 RS (up ≥0.5 %, mkt down)   n=  27220 days=  313 h20 win 49.3 PF 1.02 mean 0.1 med -0.13 vsM 0.09 | h5 (50.7, 1.02, -0.15) | h10 (49.1, 0.97, -0.12) | path 6.0 -6.1 26.8 26.4
+liquid500 2022-26 RS+ (RS + heavy vol)       n=   6311 days=  312 h20 win 51.5 PF 1.05 mean 0.22 med 0.3 vsM 0.02 | h5 (50.0, 0.98, -0.15) | h10 (49.5, 0.95, -0.29) | path 6.3 -6.1 27.9 26.2
+liquid500 2022-26 down with mkt (mkt down)   n= 113720 days=  313 h20 win 52.0 PF 1.21 mean 0.84 med 0.44 vsM 0.64 | h5 (51.9, 1.15, 0.21) | h10 (52.5, 1.18, 0.36) | path 6.5 -6.0 30.0 26.8
+liquid500 2022-26 all bars, mkt-down day     n= 154107 days=  313 h20 win 51.4 PF 1.17 mean 0.66 med 0.31 vsM 0.51 | h5 (51.7, 1.13, 0.13) | h10 (51.8, 1.13, 0.25) | path 6.3 -5.9 28.7 26.2
+liquid500 2022-26 AVWAP×EMA34 cross          n=  14677 days= 1177 h20 win 51.7 PF 1.15 mean 0.6 med 0.36 vsM 0.55 | h5 (51.1, 1.03, 0.13) | h10 (51.5, 1.08, 0.24) | path 5.9 -5.6 27.2 25.2
+liquid500 2022-26 TD buy setup 9             n=   6880 days=  958 h20 win 53.1 PF 1.3 mean 1.11 med 0.66 vsM 0.72 | h5 (51.8, 1.1, 0.1) | h10 (50.9, 1.13, 0.18) | path 6.4 -5.8 29.2 24.9
+liquid500 2022-26 TD countdown 13            n=   2313 days=  830 h20 win 49.5 PF 1.21 mean 0.88 med -0.09 vsM 0.91 | h5 (52.3, 1.25, 0.45) | h10 (51.4, 1.21, 0.58) | path 6.6 -6.4 30.8 29.1
+liquid500 2022-26 all bars                   n= 586888 days= 1192 h20 win 51.5 PF 1.16 mean 0.6 med 0.32 vsM 0.53 | h5 (51.4, 1.06, 0.15) | h10 (51.6, 1.09, 0.28) | path 6.0 -5.6 27.1 24.9
+all       2004-21 SA (absorbed, mkt down)    n= 105045 days= 1126 h20 win 55.3 PF 1.12 mean 0.43 med 0.96 vsM 0.16 | h5 (53.2, 1.11, 0.02) | h10 (54.0, 1.03, 0.08) | path 5.7 -4.9 23.9 23.4
+all       2004-21 RS (up ≥0.5 %, mkt down)   n= 381865 days= 1128 h20 win 52.3 PF 1.09 mean 0.43 med 0.53 vsM -0.38 | h5 (51.2, 1.03, -0.2) | h10 (52.1, 1.06, -0.26) | path 6.8 -6.3 31.3 29.4
+all       2004-21 RS+ (RS + heavy vol)       n=  98643 days= 1128 h20 win 51.9 PF 1.04 mean 0.17 med 0.43 vsM -0.48 | h5 (50.0, 0.97, -0.32) | h10 (51.1, 0.97, -0.37) | path 6.7 -6.5 29.8 29.9
+all       2004-21 down with mkt (mkt down)   n=2105274 days= 1128 h20 win 55.0 PF 1.21 mean 0.84 med 1.03 vsM 0.08 | h5 (53.6, 1.13, 0.04) | h10 (54.6, 1.17, 0.05) | path 6.5 -5.6 29.5 26.1
+all       2004-21 all bars, mkt-down day     n=2723751 days= 1128 h20 win 54.7 PF 1.19 mean 0.76 med 0.93 vsM -0.0 | h5 (53.2, 1.11, 0.0) | h10 (54.2, 1.15, -0.0) | path 6.4 -5.6 29.1 26.0
+all       2004-21 AVWAP×EMA34 cross          n= 280016 days= 4512 h20 win 52.9 PF 1.1 mean 0.38 med 0.55 vsM -0.01 | h5 (51.8, 1.06, -0.01) | h10 (52.7, 1.1, 0.0) | path 5.6 -5.1 24.8 23.1
+all       2004-21 TD buy setup 9             n= 125675 days= 4377 h20 win 53.0 PF 1.12 mean 0.54 med 0.67 vsM 0.09 | h5 (52.4, 1.14, 0.1) | h10 (51.5, 1.04, 0.07) | path 6.6 -6.2 29.1 28.5
+all       2004-21 TD countdown 13            n=  40703 days= 4289 h20 win 53.2 PF 1.15 mean 0.66 med 0.72 vsM -0.04 | h5 (51.9, 1.08, -0.02) | h10 (52.9, 1.11, -0.03) | path 6.9 -6.2 31.0 29.6
+all       2004-21 all bars                   n=11105840 days= 4514 h20 win 53.1 PF 1.12 mean 0.44 med 0.57 vsM -0.0 | h5 (51.4, 1.05, -0.0) | h10 (52.3, 1.08, -0.0) | path 5.7 -5.3 25.8 24.5
+all       2022-26 SA (absorbed, mkt down)    n=  32116 days=  313 h20 win 54.3 PF 1.26 mean 0.91 med 0.79 vsM 0.03 | h5 (50.1, 1.0, -0.07) | h10 (52.5, 1.08, -0.09) | path 6.2 -5.3 28.1 24.1
+all       2022-26 RS (up ≥0.5 %, mkt down)   n= 146802 days=  313 h20 win 47.8 PF 0.9 mean -0.57 med -0.5 vsM -0.58 | h5 (50.1, 0.98, -0.24) | h10 (48.1, 0.89, -0.41) | path 6.9 -7.2 31.7 31.8
+all       2022-26 RS+ (RS + heavy vol)       n=  33792 days=  313 h20 win 47.9 PF 0.8 mean -1.26 med -0.45 vsM -1.36 | h5 (48.5, 0.87, -0.48) | h10 (47.2, 0.8, -0.93) | path 7.1 -7.5 31.8 32.6
+all       2022-26 down with mkt (mkt down)   n= 627331 days=  313 h20 win 50.1 PF 1.06 mean 0.28 med 0.03 vsM 0.13 | h5 (51.0, 1.07, 0.06) | h10 (50.9, 1.07, 0.09) | path 7.0 -6.8 32.4 30.7
+all       2022-26 all bars, mkt-down day     n= 846852 days=  313 h20 win 49.7 PF 1.02 mean 0.11 med -0.04 vsM -0.0 | h5 (50.9, 1.05, 0.0) | h10 (50.4, 1.03, 0.0) | path 6.8 -6.7 31.5 30.3
+all       2022-26 AVWAP×EMA34 cross          n=  82053 days= 1183 h20 win 49.4 PF 0.99 mean -0.07 med -0.11 vsM -0.07 | h5 (49.7, 0.95, -0.05) | h10 (49.8, 0.97, -0.06) | path 6.4 -6.4 30.0 29.0
+all       2022-26 TD buy setup 9             n=  40101 days= 1167 h20 win 50.7 PF 1.07 mean 0.33 med 0.17 vsM 0.06 | h5 (50.3, 0.99, -0.03) | h10 (50.1, 1.03, 0.0) | path 7.1 -6.7 32.6 30.2
+all       2022-26 TD countdown 13            n=  14377 days= 1151 h20 win 48.6 PF 0.98 mean -0.09 med -0.33 vsM -0.12 | h5 (50.9, 1.08, 0.1) | h10 (50.3, 1.01, -0.03) | path 7.3 -7.2 33.4 32.3
+all       2022-26 all bars                   n=3230897 days= 1192 h20 win 49.5 PF 1.0 mean 0.02 med -0.08 vsM -0.0 | h5 (50.0, 0.98, -0.0) | h10 (50.0, 0.98, -0.0) | path 6.5 -6.5 30.1 29.3
+liquid500 SA (absorbed, mkt down) years vs mkt > 0: 14/23
+liquid500 RS (up ≥0.5 %, mkt down) years vs mkt > 0: 8/23
+liquid500 RS+ (RS + heavy vol) years vs mkt > 0: 8/23
+liquid500 down with mkt (mkt down) years vs mkt > 0: 16/23
+liquid500 all bars, mkt-down day years vs mkt > 0: 10/23
+liquid500 AVWAP×EMA34 cross years vs mkt > 0: 14/23
+liquid500 TD buy setup 9 years vs mkt > 0: 17/23
+liquid500 TD countdown 13 years vs mkt > 0: 16/23
+all SA (absorbed, mkt down) years vs mkt > 0: 13/23
+all RS (up ≥0.5 %, mkt down) years vs mkt > 0: 1/23
+all RS+ (RS + heavy vol) years vs mkt > 0: 1/23
+all down with mkt (mkt down) years vs mkt > 0: 22/23
+all all bars, mkt-down day years vs mkt > 0: 0/23
+all AVWAP×EMA34 cross years vs mkt > 0: 9/23
+all TD buy setup 9 years vs mkt > 0: 15/23
+all TD countdown 13 years vs mkt > 0: 9/23
+wrote
