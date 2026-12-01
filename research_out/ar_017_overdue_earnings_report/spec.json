@@ -1,0 +1,46 @@
+{
+ "name": "AR_017_OVERDUE_EARNINGS_REPORT",
+ "sealed": "2026-12-01",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I031",
+ "question": "When a regular quarterly reporter has still not furnished its earnings release (8-K Item 2.02) about 5 sessions after the date one year after its same-quarter release, does the stock — bought at the next open — under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "Managers release good news on time and delay bad news; a firm that misses its usual reporting date is on average hiding a miss. The absence of an event is not salient, so holders who do not track the calendar lose to informed sellers as the delayed, worse report arrives. It persists through limited attention to non-events and costly shorting.",
+ "source": "Chambers & Penman (1984) JAR 'Timeliness of reporting and the stock price reaction to earnings announcements'; Kross & Schroeder (1984) JAR; Bagnoli, Kross & Watts (2002) JAR 'The information in management's expected earnings report date: a day late, a penny short' (citation from memory, not web-verified)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (form 8-K, items contains '2.02', filingDate)",
+  "data/cik_map.parquet = research_out/delist_v1/data/ref_tickers.parquet ticker→CIK (incl. delisted, static)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Earnings releases = original 8-K filings with item 2.02. Reference f = a 2.02 filing with no other 2.02 on the CIK in (f, f+45 d]. Event d = first chain bar with f+372 < d ≤ f+379 calendar days, if no 2.02 filing on the CIK in [f+320, d] and ≥ 3 2.02 filings in [d−400, d] (all filings ≤ d). One event per ticker per 60 days (first). Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M).",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_OVERDUE": {
+    "side": -1,
+    "definition": "regular 2.02 reporter ≈5 sessions past its year-ago same-quarter release date with no release yet → veto"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "8025261b8294a744ca453395cf64722a224c3e318dcf22631cb29dedfff3efd6",
+ "events_sha256": "7553230e800615ff224410995380a52ecd17645cee5cf74bdf1c7d009a88ac7e",
+ "contract": "PASS 2026-12-01 22:10 causality {'cut': '2010-06-30', 'full_before_cut': 1053, 'until_before_cut': 1053, 'only_full': 0, 'only_until': 0}",
+ "critic": "I031 was queued on hist_1d/earnings_dates_hist.json, which starts 2010 with gaps (e.g. NETE 2016→2017-10) → would make MINE 2-3 years and fake overdue events; rebuilt on SEC 8-K Item 2.02 dates (items field filled from Aug 2004, 0 empty in a 600-CIK probe) — same mechanism, different data, decided before any outcome. Novelty: grep overdue/announcement delay/bagnoli/late announ = nothing; earn_stage0 uses 2.02 for release timing around the actual date, EARNINGS_PROXIMITY tests PRE/POST windows, AR_014 = NT 12b-25 notices (a filed document, overlap expected but different trigger: silence vs notice). Known confounds kept (honest test): pending-merger targets stop releasing (low-variance A2), fiscal-year changes, firms that switch to press release without 8-K. Pre-seal count (features only, --until 2012-12-31): 1344 events / 599 days / 803 tickers, 2005-12 (no 2004 year: needs a year-ago reference). Single arm (wealth 0.0082 → α_j ≈ 0.0016)."
+}
