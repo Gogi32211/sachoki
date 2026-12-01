@@ -3,7 +3,7 @@
  "payout": 0.025,
  "bet": 0.2,
  "cap": 0.01,
- "wealth": 0.008157,
+ "wealth": 0.006523,
  "tests": [
   {
    "at": "2026-11-05 22:22",
@@ -49,6 +49,15 @@
    "p_block": 0.15377,
    "rejected": false,
    "wealth_after": 0.008157
+  },
+  {
+   "at": "2026-12-01 22:13",
+   "study": "AR_017_OVERDUE_EARNINGS_REPORT",
+   "arm": "H1_OVERDUE",
+   "alpha_j": 0.001631,
+   "p_block": 0.05619,
+   "rejected": false,
+   "wealth_after": 0.006523
   }
  ]
 }

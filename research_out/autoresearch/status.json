@@ -1,48 +1,19 @@
 {
- "at": "2026-11-30 22:10",
- "studies": 16,
+ "at": "2026-12-01 22:13",
+ "studies": 17,
  "verdicts": {
-  "NULL": 5,
+  "NULL": 6,
   "STOP": 11
  },
  "queue": {
-  "done": 16,
+  "done": 17,
   "rejected_by_critic": 12,
-  "queued": 2
+  "queued": 4
  },
- "alpha_wealth": 0.008157,
- "verify_tests": 5,
+ "alpha_wealth": 0.006523,
+ "verify_tests": 6,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-26 22:13",
-   "study": "ar_012_capital_gains_overhang",
-   "name": "AR_012_CAPITAL_GAINS_OVERHANG",
-   "idea_id": "I024",
-   "question": "Inside the same day's 12-1-month momentum quintile, do stocks in the top decile of Grinblatt-Han capital-gains overhang (price far above the volume-weighted cost basis) out-perform, and the bottom decile under-perform, the rest of the eligible universe over the Book 60-bar trade, with price band and ATR quintile matched?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_CGO_HIGH": "STOP",
-    "H2_CGO_LOW": "STOP"
-   },
-   "mine": {
-    "H1_CGO_HIGH": {
-     "delta": 0.047,
-     "p_block": 0.44511,
-     "years_sign": "5/9",
-     "n": 414531
-    },
-    "H2_CGO_LOW": {
-     "delta": 0.013,
-     "p_block": 0.5243,
-     "years_sign": "3/9",
-     "n": 423141
-    }
-   },
-   "verify": null,
-   "wealth": 0.010202,
-   "minutes": 1.7
-  },
   {
    "at": "2026-11-27 22:15",
    "study": "ar_013_activist_13d_drift",
@@ -152,6 +123,36 @@
    "verify": null,
    "wealth": 0.008157,
    "minutes": 1.7
+  },
+  {
+   "at": "2026-12-01 22:13",
+   "study": "ar_017_overdue_earnings_report",
+   "name": "AR_017_OVERDUE_EARNINGS_REPORT",
+   "idea_id": "I031",
+   "question": "When a regular quarterly reporter has still not furnished its earnings release (8-K Item 2.02) about 5 sessions after the date one year after its same-quarter release, does the stock — bought at the next open — under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_OVERDUE": "NULL"
+   },
+   "mine": {
+    "H1_OVERDUE": {
+     "delta": -1.298,
+     "p_block": 0.0028,
+     "years_sign": "8/8",
+     "n": 1297
+    }
+   },
+   "verify": {
+    "H1_OVERDUE": {
+     "delta": -0.689,
+     "p_block": 0.05619,
+     "alpha_j": 0.001631,
+     "years_sign": "5/9",
+     "n": 1897
+    }
+   },
+   "wealth": 0.006523,
+   "minutes": 2.4
   }
  ]
 }

@@ -484,5 +484,35 @@
   "verify": null,
   "wealth": 0.008157,
   "minutes": 1.7
+ },
+ {
+  "at": "2026-12-01 22:13",
+  "study": "ar_017_overdue_earnings_report",
+  "name": "AR_017_OVERDUE_EARNINGS_REPORT",
+  "idea_id": "I031",
+  "question": "When a regular quarterly reporter has still not furnished its earnings release (8-K Item 2.02) about 5 sessions after the date one year after its same-quarter release, does the stock — bought at the next open — under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "NULL",
+  "tests": {
+   "H1_OVERDUE": "NULL"
+  },
+  "mine": {
+   "H1_OVERDUE": {
+    "delta": -1.298,
+    "p_block": 0.0028,
+    "years_sign": "8/8",
+    "n": 1297
+   }
+  },
+  "verify": {
+   "H1_OVERDUE": {
+    "delta": -0.689,
+    "p_block": 0.05619,
+    "alpha_j": 0.001631,
+    "years_sign": "5/9",
+    "n": 1897
+   }
+  },
+  "wealth": 0.006523,
+  "minutes": 2.4
  }
 ]

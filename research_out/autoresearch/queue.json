@@ -540,5 +540,57 @@
   "seal": "4e6a8aa58b38ce87",
   "updated": "2026-11-29 22:11",
   "verdict": "STOP"
+ },
+ {
+  "id": "I031",
+  "slug": "overdue_earnings_report",
+  "title": "Overdue earnings report (no announcement by last year's same-quarter date + grace) → under-performance until/through the report (veto)",
+  "mechanism": "Managers release good news on time and sit on bad news; a firm that has not reported by its usual date is, on average, hiding a miss. The absence of an event is not salient, so holders who do not track the calendar lose to informed sellers as the delayed (worse) report arrives. Persists through limited attention to non-events and costly shorting.",
+  "source": "Kross & Schroeder (1984) JAR; Chambers & Penman (1984) JAR; Bagnoli, Kross & Watts (2002) JAR 'A day late, a penny short' (citation from memory — not confirmed by tonight's web search, verify before sealing); Rice/Harvard-CG summaries of delay studies found by WebSearch 2026-11-30",
+  "data": [
+   "hist_1d/earnings_dates_hist.json (announcement dates per ticker)",
+   "bars_hist_2026_stitched.parquet"
+  ],
+  "side": "H1 −1 (event = first session on which the report is ≥ 5 sessions overdue vs the same-quarter date one year earlier and no announcement has been seen up to d; one event per quarter)",
+  "novelty": "grep late announc / announcement delay / bagnoli → only AR_014 (NT late FILING, a different document: 12b-25 notice vs silence on the earnings date) and QUALITY_POOL. EARNINGS_PROXIMITY tested PRE/POST windows around the actual date, not lateness. Critic must check: (1) earnings_dates_hist.json coverage 2004-12 and whether early-year dates are back-filled / survivor-biased; (2) 'no announcement up to d' must use only dates ≤ d (a missing date in the file would create false overdue events → require the ticker to have a later report within the file ONLY as a data-quality diagnostic, never as a filter = lookahead); (3) overlap with AR_014 NT events; (4) liquid MINE count ≥ 300 and ≥ 100 event days.",
+  "priority": 2,
+  "status": "done",
+  "created": "2026-11-30",
+  "study": "ar_017_overdue_earnings_report",
+  "seal": "f2f53c20de3a860d",
+  "updated": "2026-12-01 22:13",
+  "verdict": "NULL"
+ },
+ {
+  "id": "I032",
+  "slug": "geographic_lead_lag",
+  "title": "Geographic lead-lag: firms co-headquartered in the same city but OTHER industries lead the focal stock's next-month return (booster/veto)",
+  "mechanism": "City-level news (local economy, labour, real estate, local fund flows) hits every firm headquartered there, but sell-side analysts and many investors are organised by sector, not geography, so the move is priced first in some local firms and only later in co-located firms of other industries. Holders of the lagging firm (sector-specialised traders) sell/buy late to locally-informed traders. Persists because the analyst industry's sector structure is stable.",
+  "source": "Parsons, Sabbatucci & Titman (2020) RFS 33(10) 'Geographic Lead-Lag Effects' (5-6 %/yr risk-adjusted, unrelated to scrutiny proxies); Jin & Li (2020) establishment-level geo-peer predictability; Pirinsky & Wang (2006) JF local co-movement",
+  "data": [
+   "submissions.zip addresses.business city/state + sic (CURRENT address only — critic must estimate HQ-move error)",
+   "bars_hist_2026_stitched.parquet"
+  ],
+  "side": "H1 +1 = focal stock in top same-day quintile of its city's other-industry (2-digit SIC ≠ own) peers' past-21-session return (≥ 5 peers); H2 −1 = bottom quintile",
+  "novelty": "grep geograph/headquarter/city → to check. Same diffusion family as AR_003 industry lead-lag (NULL) but the paper shows the geographic channel is distinct (works in large, well-covered stocks where industry lead-lag fails) — critic must decide it is not a knob of AR_003 (peer set is cross-industry by construction). Point-in-time risk: address in submissions is today's; firms that moved HQ get the wrong city (likely small share; measure as features-only diagnostic via formerNames? no — accept as noise).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-01"
+ },
+ {
+  "id": "I033",
+  "slug": "underwritten_seo_424b",
+  "title": "Underwritten seasoned equity offering (424B1/424B4 prospectus of an already-listed firm) → post-issue under-performance (veto)",
+  "mechanism": "Managers issue equity when they believe shares are over-valued (market timing); buyers of the issue and holders who under-react to the issuance signal lose to the insiders/underwriters as the private information comes out over the following months. Persists because short-selling into an offering is restricted (Rule 105) and the issue is placed with clients by the underwriter.",
+  "source": "Loughran & Ritter (1995) JF 'The new issues puzzle'; Spiess & Affleck-Graves (1995) JFE; Lancaster 2011/13 study of 2,879 SEOs (underreaction to managers' private information, ~16 months); counter: Lyandres-Sun-Zhang (investment factor explains 37-46 %)",
+  "data": [
+   "submissions.zip forms 424B1/424B4 (firm-commitment prospectuses; 424B2/424B5 excluded = mostly debt/shelf takedowns), filingDate",
+   "bars_hist_2026_stitched.parquet (≥ 250 prior bars = seasoned, excludes IPOs)"
+  ],
+  "side": "H1 −1 (first 424B1/424B4 on the CIK in 365 d, ≥ 250 prior bars, event the session after filingDate)",
+  "novelty": "grep 424B/seasoned offering/SEO → nothing. I008 net_share_issuance was rejected for XBRL share-count coverage (starts 2009) — this uses filing events (2004+), a different data path. Critic: 424B4 also covers debt and secondary (selling-holder) offerings — no way to tell without text; check liquid MINE count ≥ 300 and fraction of filers that are banks/REITs (debt).",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-01"
  }
 ]

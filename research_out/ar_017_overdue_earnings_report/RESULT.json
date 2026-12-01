@@ -1,0 +1,119 @@
+{
+ "name": "AR_017_OVERDUE_EARNINGS_REPORT",
+ "seal": "f2f53c20de3a860d",
+ "run_at": "2026-12-01 22:10",
+ "stages": {
+  "MINE_join": {
+   "H1_OVERDUE": {
+    "events": 4199,
+    "on_frame": 4199,
+    "eligible": 1340
+   }
+  },
+  "MINE": {
+   "H1_OVERDUE": {
+    "n": 1297,
+    "n_base": 4953216,
+    "arm_A2": -1.298,
+    "base_A2": -0.0,
+    "delta": -1.298,
+    "median_arm": -3.069,
+    "median_base": -1.826,
+    "p_block": 0.0028,
+    "p_day": 0.0015,
+    "years": {
+     "2005": -0.965,
+     "2006": -0.465,
+     "2007": -0.852,
+     "2008": -2.673,
+     "2009": -2.181,
+     "2010": -1.633,
+     "2011": -0.972,
+     "2012": -0.145
+    },
+    "years_sign": "8/8",
+    "years_pos": 8,
+    "max_year_share": 0.27,
+    "days": 581,
+    "tickers": 779,
+    "delta_wo_top20": -0.459,
+    "delta_trim": -1.24,
+    "bands": {
+     "$8-21": [
+      442,
+      -1.23
+     ],
+     "$21-89": [
+      751,
+      -1.083
+     ],
+     ">=$89": [
+      104,
+      -3.139
+     ]
+    },
+    "screen": "PASS"
+   }
+  },
+  "VERIFY_join": {
+   "H1_OVERDUE": {
+    "events": 4199,
+    "on_frame": 4199,
+    "eligible": 3237
+   }
+  },
+  "VERIFY": {
+   "H1_OVERDUE": {
+    "n": 1897,
+    "n_base": 5862040,
+    "arm_A2": -0.688,
+    "base_A2": 0.0,
+    "delta": -0.689,
+    "median_arm": -1.922,
+    "median_base": -1.659,
+    "p_block": 0.05619,
+    "p_day": 0.08446,
+    "years": {
+     "2013": 1.495,
+     "2014": -1.369,
+     "2015": 1.498,
+     "2016": -1.884,
+     "2017": 0.005,
+     "2018": 0.61,
+     "2019": -1.134,
+     "2020": -2.856,
+     "2021": -0.739
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.358,
+    "days": 805,
+    "tickers": 1149,
+    "delta_wo_top20": -0.099,
+    "delta_trim": -0.703,
+    "bands": {
+     "$8-21": [
+      473,
+      -0.913
+     ],
+     "$21-89": [
+      1095,
+      -0.475
+     ],
+     ">=$89": [
+      329,
+      -1.077
+     ]
+    },
+    "alpha_j": 0.001631,
+    "alpha_rejected": false,
+    "verdict": "NULL"
+   }
+  }
+ },
+ "tests": {
+  "H1_OVERDUE": "NULL"
+ },
+ "verdict": "NULL",
+ "alpha_wealth": 0.006523
+}
