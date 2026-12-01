@@ -1,0 +1,28 @@
+{
+ "name": "TZ_ARROWS_V2_FWD",
+ "sealed": "2026-12-02",
+ "protocol": "Protocol v3 (market-excess decides at 0.19). FORWARD-ONLY: Z6 ↑ rule built with selection on 2004-12 and checked on 2013-21 / 2022-26 (TZ_ARROWS_V2 RESULT_Z6_auto.json) — those eras are now seen.",
+ "origin": "User 2026-12-02 'charte isrebi z6'. Rule frozen: rules_frozen.json + arrows_frozen.py (= backend/tz_arrows.py + backend/tz_arrows_v2_rules.json at seal). Z6: 23 families (14 ↑ / 9 ↓), score = #up − #down families, ↑ = score ≥ +2. Seen (NOT evidence): matched Δ ↑ vs no-arrow Z6 +0.27 / +0.36 med (2013-21), +0.63 / +0.36 (2022-26), 11/14 years.",
+ "question": "On a Z6 bar, does ↑ (score ≥ +2) out-perform the same-day Z6 bars without an arrow over the next 20 sessions, on data after the seal?",
+ "data": "Analytics lake (BARS, OUTCOMES.eligible, atoms; nightly) + zone_pcross daily TZ codes. Outcome r20 = close[t+20] / open[t+1] − 1; EX = r20 − same-day mean r20 of all eligible lake bars.",
+ "universe": "PRIMARY all eligible Z6 lake bars; liquid-500 point-in-time descriptive; ATR q × band matched Δ descriptive.",
+ "tests": {
+  "H1": "mean over Z6 ↑ bars of [EX − same-day mean EX of Z6 bars with score ≤ +1] > 0",
+  "k": 1,
+  "alpha": "0.05 one-sided"
+ },
+ "windows": {
+  "FORWARD": [
+   "2026-12-02",
+   null
+  ],
+  "READ": "2029-12-31 (verdict, ONCE); 2027-12-31 interim = descriptive only (test.py --interim)",
+  "rule": "only Z6 bars dated ≥ 2026-12-02 with a matured 20-day outcome"
+ },
+ "first_test": "≥ 300 days and ≥ 100 tickers in the arm at the 2029-12-31 read, else UNDERPOWERED (not NULL)",
+ "bar": "CONFIRMED = Δ ≥ +0.19 AND block bound (mean block 20 d) > 0 at alpha AND ≥ 100 days AND ≥ 100 tickers. WEAK = Δ ≥ +0.095 AND day-cluster bound > 0. Else NULL.",
+ "descriptive": "share of ↑; raw win %, mean, median; liquid-500 Δ; matched Δ; score dose-response; monthly Δ.",
+ "dry_run": "test.py <seal> --dry <from> <to> = pipeline check only.",
+ "seed": 20261124,
+ "power_note": "DRY 2025-01-02…2025-10-31: Δ +0.32 but block bound −0.33 (n 3,290 / 203 days) → one year cannot resolve a ~0.3 pp effect; verdict read set at 3 years before sealing."
+}
