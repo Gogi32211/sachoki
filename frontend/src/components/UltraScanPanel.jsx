@@ -691,6 +691,8 @@ export const SIG_GROUPS = [
   { key: '_rita_sell', label: 'SELL — extended P89 / EMA200 cross (avoid · take profit)', cls: 'text-rose-300 font-bold', noV4: true, custom: r => (r.rita ?? []).includes('SELL') },
   { key: '_rita_bull', label: 'BULL — P89 / EMA200 cross out of a base (lead-in-lag · Atomic · Z2G-DR · T3+RS)', cls: 'text-emerald-300 font-bold', noV4: true, custom: r => (r.rita ?? []).includes('BULL') },
   { key: '_rita_rsdn', label: 'RS↓ — 3-180 bars after a ≥2:1 reverse split (warning)', cls: 'text-rose-300', noV4: true, custom: r => (r.rita ?? []).includes('RS↓') },
+  { key: '_rita_z10up', label: 'Z10↑ — Z10 + 4H ▲ + CCI ≤ −100 (growth Z10)', cls: 'text-teal-300 font-semibold', noV4: true, custom: r => (r.rita ?? []).includes('Z10↑') },
+  { key: '_rita_z10dn', label: 'Z10↓ — oversold Z10 without 4H ▲ (falling knife)', cls: 'text-orange-300', noV4: true, custom: r => (r.rita ?? []).includes('Z10↓') },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.

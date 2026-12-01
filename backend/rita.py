@@ -25,7 +25,7 @@ import pandas as pd
 CODES_A = ("BASE", "COMP", "TEST", "LBR", "BRK", "BCONT", "TCPB", "TCR", "TCE", "TCBR")
 CODES_B = ("PB", "RC", "PCONT")
 CODES_C = ("CMP", "DCL", "4BR", "BR")
-CODES_S = ("SELL", "BULL", "RS↓")
+CODES_S = ("SELL", "BULL", "RS↓", "Z10↑", "Z10↓")
 ALL_CODES = CODES_A + CODES_B + CODES_C + CODES_S
 
 # S  SELL (2026-12-01, user "SELL signali gavaketot da ritashi damimate") — research X200_DISCRIMINATORS_V1 (research_out/
@@ -47,6 +47,13 @@ BULL_KEYS = frozenset({"lead_lag", "lead_g3", "uf_edge_atm", "uf_dr_z2g", "uf_ed
 #    −0.08 (2004-12, 59 tickers) / −3.08 (2013-21) / −13.70 (2022-26), median −14, ≤ −30 % in 30 %. A warning state, shown every bar
 #    of the window. Descriptive, not sealed.
 RS_LO, RS_HI = 3, 180
+# S  Z10↑ / Z10↓ (2026-12-01, user "Z10 zrdis da Z10 klebis … daamate ritashi") — research_out/z10_split_v1 (descriptive, full universe
+#    h20 vs market, eras 2004-12 / 2013-21 / 2022-26). Z10 = V4 key tz_z10 on the bar; 4H ▲ = x_h4_rev_today; BUY = x_rev_buy_echo ·
+#    x_rev_buy_noecho · x_brk_buy; CCI = CCI(20, hlc3); RSI = RSI14 (RMA).
+#    Z10↑ = Z10 & 4H ▲ & CCI ≤ −100            (+0.21/+0.37/+0.99 with BUY · +0.13/+0.42/+0.44 without; 16/23 yrs)
+#    Z10↓ = Z10 & no 4H ▲ & (RSI < 40 or (CCI ≤ −100 & no BUY))   (−0.30/−0.06/−0.60 · −0.11/−0.17/−0.04)
+#    Small effects (win % 52 → 55-57), weaker on liquid-500; groups picked after seeing the table. V4 keys 2021-05+.
+Z10_KEYS = frozenset({"tz_z10", "x_h4_rev_today", "x_rev_buy_echo", "x_rev_buy_noecho", "x_brk_buy"})
 
 
 def rsplit_dates(tickers, path=None) -> dict:
@@ -352,9 +359,35 @@ def v4_keys_for(tickers, path=None) -> dict:
         rows = cc.execute(f"SELECT ticker, date, v4_keys FROM '{path}' WHERE ticker IN ({ph}) AND v4_keys IS NOT NULL",
                           [t.upper() for t in tickers]).fetchall()
     for t, d, k in rows:
-        ks = set((k or "").split()) & BULL_KEYS
+        ks = set((k or "").split()) & (BULL_KEYS | Z10_KEYS)
         if ks:
             out.setdefault(t, {})[str(d)[:10]] = ks
+    return out
+
+
+def script_z10(o, h, l, c, v4keys=None):
+    """Z10↑ / Z10↓ (see the Z10 note above). Needs the V4 keys (tz_z10, 4H ▲, BUY); without them nothing fires."""
+    n = len(c); out = [[] for _ in range(n)]
+    if v4keys is None or len(v4keys) != n or n < 40:
+        return out
+    has = lambda key: np.array([bool(k) and key in k for k in v4keys])
+    z10, h4 = has("tz_z10"), has("x_h4_rev_today")
+    buy = has("x_rev_buy_echo") | has("x_rev_buy_noecho") | has("x_brk_buy")
+    tp = pd.Series((h + l + c) / 3.0)
+    sma = tp.rolling(20, min_periods=20).mean()
+    mad = tp.rolling(20, min_periods=20).apply(lambda x: np.abs(x - x.mean()).mean(), raw=True)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        cci = ((tp - sma) / (0.015 * mad)).to_numpy()
+    d = np.r_[0.0, np.diff(c)]
+    up, dn = _rma(np.clip(d, 0, None)[1:], 14), _rma(np.clip(-d, 0, None)[1:], 14)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rsi = np.r_[np.nan, np.where(dn == 0, 100.0, 100 - 100 / (1 + up / dn))]
+    zu = z10 & h4 & (cci <= -100)
+    zd = z10 & ~h4 & ((rsi < 40) | ((cci <= -100) & ~buy))
+    for i in np.flatnonzero(zu):
+        out[i] = ["Z10↑"]
+    for i in np.flatnonzero(zd):
+        out[i] = ["Z10↓"]
     return out
 
 
@@ -375,7 +408,8 @@ def compute(days, o, h, l, c, v, h4=None, h1=None, v4=None, rsplits=None) -> lis
     C = script_c(days, c, c4d, c1d)
     S = script_s(o, h, l, c, [v4.get(d) for d in days] if v4 is not None else None)
     R = rs_flags(days, rsplits) if rsplits else np.zeros(len(days), bool)
-    return [A[i] + B[i] + C[i] + S[i] + (["RS↓"] if R[i] else []) for i in range(len(days))]
+    Z = script_z10(o, h, l, c, [v4.get(d) for d in days] if v4 is not None else None)
+    return [A[i] + B[i] + C[i] + S[i] + Z[i] + (["RS↓"] if R[i] else []) for i in range(len(days))]
 
 
 def load(ticker: str):
