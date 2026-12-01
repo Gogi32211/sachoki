@@ -1,0 +1,52 @@
+{
+ "name": "EDGE_RS_SPY_FWD_V1",
+ "sealed": "2026-12-01",
+ "protocol": "Protocol v3 forward (raw shown; H1 raw decides the practical claim, H2 market-excess the edge claim)",
+ "origin": "Post-hoc from the EDGE+RS filter table (research_out/a_edge_v1/RESULT_FILTERS.json, 2026-12-01): inside EDGE ∧ RS, SPY↑ had the better h20 win % in only 1/15 (2004-21) and 0/4 (2022-26) years; liquid 2022-26 SPY↓ 58.6 % PF 1.85 vs SPY↑ 52.0 % PF 1.25. All history seen → only a forward read can decide. User 'ki, daluqe' 2026-12-01.",
+ "question": "Do EDGE + RS fires pay more (h20, next-open entry) on days when SPY is below its EMA200 than when it is above?",
+ "data": "Analytics lake (rebuilt nightly): EDGE:* ∪ v4:x_edges_any, C:rs, C:spy (n21_atoms: SPY close vs EMA200 × 20-d realised vol), outcomes R_h20 (raw %, next-open entry). Eligible lake rows. Nightly snapshot N6.6 stamps the fires as seen each night.",
+ "arms": {
+  "DOWN": "EDGE ∧ C:rs=1 ∧ C:spy ∈ {2,3}",
+  "UP": "EDGE ∧ C:rs=1 ∧ C:spy ∈ {0,1}"
+ },
+ "windows": {
+  "FORWARD": [
+   "2026-12-01",
+   "2028-11-30"
+  ],
+  "halves": [
+   [
+    "2026-12-01",
+    "2027-11-30"
+   ],
+   [
+    "2027-12-01",
+    "2028-11-30"
+   ]
+  ],
+  "interim_on_or_after": "2028-01-10",
+  "final_on_or_after": "2029-01-08"
+ },
+ "tests": {
+  "H1": "raw R_h20: day-mean over DOWN fire days − day-mean over UP fire days > 0 (what the user trades; includes the market move)",
+  "H2": "market-excess M_h20 (R − same-day mean of eligible rows): DOWN − UP > 0 (EDGE+RS's own edge, market move removed)",
+  "k": 2,
+  "alpha": "0.05/2 one-sided",
+  "block_mean_days": 60,
+  "H1_bar": 0.5,
+  "H2_bar": 0.19,
+  "min_down_days": 40,
+  "rule": "SUPPORTED = delta ≥ bar AND block lower bound (stationary bootstrap over fire days, mean block 60 — SPY regimes persist) > 0 AND both halves > 0 where measurable; WEAK = delta ≥ bar/2 and bound > −bar/2; else NULL; < 40 DOWN fire days → INCONCLUSIVE (SPY may never fall below its EMA200 in the window)."
+ },
+ "descriptive": [
+  "win %, PF, median per arm",
+  "SPY 4 sub-states",
+  "snapshot vs recompute"
+ ],
+ "decision": "H1 SUPPORTED (and H2 not negative) → Brain proposal: size EDGE+RS ×1.2 when SPY < EMA200 (user ✅). NULL → nothing. Nothing changes automatically.",
+ "frozen_code_sha256": {
+  "arms.py": "b0ba6860307cfdd88547f20aa72ede41136eb438c9c6cc67d77826708beef9ac",
+  "read.py": "bd0a4fdc468de73b505a5c0987750bcaf3891a2b8b2597d7f81ca3d460f0428e"
+ },
+ "seed": 20261124
+}
