@@ -1,0 +1,27 @@
+{
+ "name": "SELL_BULL_FWD_V1",
+ "sealed": "2026-12-01",
+ "protocol": "Protocol v3 (market-excess decides at 0.19; raw shown). FORWARD-ONLY: both rules were mined on 2004-26 (X200_DISCRIMINATORS_V1, all three eras seen and used for selection), so no historical window is a test.",
+ "origin": "RITA codes SELL / BULL added 2026-12-01 (backend/rita.py git blob 7432d3a114c8fd5a491981ac85e109d47d47f3e7, commits f50b7e04 + fd5288af). Rules frozen in research_out/sell_bull_fwd_v1/frozen_rules.py (parity-checked against rita.script_s on AMD / DIS / SMMT). Seen in-sample (descriptive, NOT evidence): SELL vs same events without −1…−5 pp h20; BULL full +0.18/+0.31/+0.50 vs without −0.18/−0.08/−0.02.",
+ "question": "On a P89 / EMA200 cross-up day, does SELL (extended) under-perform and does BULL (V4 base/absorption booster in t-5..t) out-perform the same-day P89/X200 events without the flag over the next 20 sessions, on data after the seal?",
+ "data": "Analytics lake bars (paths.BARS, nightly) and lake eligibility (paths.OUTCOMES.eligible); per ticker the frozen rules run on bars from 2023-01-02 (≥ 980 bars of EMA warm-up before the forward window; EMA200 seed weight < 1e-4). V4 keys: data/v4_signals.parquet joined on (raw symbol, date). Outcome r20 = close[t+20] / open[t+1] − 1 (%); EX = r20 − same-day mean r20 of all eligible lake bars.",
+ "events": "EV = frozen_rules.events (P89 or EMA200 cross-up). SELL / BULL = frozen_rules.script_s codes.",
+ "universe": "PRIMARY = all eligible lake bars (where the rules were mined); liquid-500 point-in-time descriptive.",
+ "tests": {
+  "H1": "SELL veto: mean over SELL events of [EX − same-day mean EX of EV events without SELL] < 0",
+  "H2": "BULL booster: mean over BULL events of [EX − same-day mean EX of EV events without BULL] > 0",
+  "k": 2,
+  "alpha": "0.05/2 one-sided"
+ },
+ "windows": {
+  "FORWARD": ["2026-12-02", null],
+  "READ_H1": "2027-12-31 (events 2026-12-02 … the last date whose t+20 is matured on the read day)",
+  "READ_H2": "2028-12-29 (same rule; BULL effect ≈ +0.4 pp needs ~2 years)",
+  "rule": "only events dated ≥ 2026-12-02 with a matured 20-day outcome; nothing before the seal counts"
+ },
+ "first_test": "at each read: n_days ≥ 100 and n_tickers ≥ 100 for the arm, else UNDERPOWERED (not NULL) and the read is repeated one year later once",
+ "bar": "CONFIRMED = claimed-side mean |Δ| ≥ 0.19 AND block bound (mean block 20 d) beyond 0 at alpha AND ≥ 100 days AND ≥ 100 tickers. WEAK = |Δ| ≥ 0.095 on the claimed side AND day-cluster bound beyond 0. Else NULL.",
+ "descriptive": "raw win %, PF, mean, median h20 for arm and control; liquid-500 Δ; h5 / h10 Δ; monthly Δ; share of SELL events with RSI > 70.",
+ "dry_run": "test.py --dry <from> <to> may be run on any past window to check the pipeline; it is labelled DRY, writes DRY_<from>_<to>.json and is never the read.",
+ "seed": 20261124
+}
