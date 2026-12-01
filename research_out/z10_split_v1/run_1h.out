@@ -1,0 +1,50 @@
+Z10 rows 489555 matched 489555
+/Users/sachoki/Desktop/sachoki-desktop/research_out/z10_split_v1/run_1h.py:26: RuntimeWarning: invalid value encountered in divide
+  cci = np.where(mad > 0, (tp - sma) / (0.015 * mad), np.nan)
+/Users/sachoki/Desktop/sachoki-desktop/research_out/z10_split_v1/run_1h.py:93: RuntimeWarning: Mean of empty slice
+  m5 = np.nanmean([r[p]['vsM5'] for p in PER if r.get(p)]); m10 = np.nanmean([r[p]['vsM10'] for p in PER if r.get(p)])
+/Users/sachoki/Desktop/sachoki-desktop/research_out/z10_split_v1/run_1h.py:93: RuntimeWarning: Mean of empty slice
+  m5 = np.nanmean([r[p]['vsM5'] for p in PER if r.get(p)]); m10 = np.nanmean([r[p]['vsM10'] for p in PER if r.get(p)])
+
+######## all  (h20 vs mkt · win% · n per era | h5 h10 vs mkt (all eras) · yrs>0)
+  A 4H▲+1H△                                   n<30      |      n<30      |      n<30      | h5 +nan h10 +nan | 0/0
+  A 4H▲ only                             +0.09 54% n26250 | +0.39 56% n28563 | +0.68 53% n14644 | h5 +0.11 h10 +0.20 | 16/23
+  A 1H△ only                             -0.02 53% n28531 | +0.13 54% n30398 | +0.58 50% n14490 | h5 +0.06 h10 +0.14 | 14/23
+  A neither                              -0.03 53% n45906 | -0.05 52% n54471 | -0.41 49% n27283 | h5 -0.09 h10 -0.14 | 7/23
+  B 1H△ only · CCI≤-100                  -0.10 54% n6563 | +0.10 54% n7576 | +0.96 55% n3540 | h5 +0.06 h10 +0.09 | 12/23
+  B 1H△ only · CCI -100..100             +0.00 52% n21891 | +0.15 54% n22750 | +0.46 49% n10920 | h5 +0.06 h10 +0.16 | 13/23
+  B 1H△ only · CCI≥100                   -0.59 53% n77 | -0.48 53% n72 | +1.02 57% n30 | h5 +0.16 h10 -0.06 | 11/23
+  C 1H△ only · RSI<40                    -0.34 53% n5134 | -0.02 54% n6208 | +0.87 56% n2929 | h5 +0.04 h10 +0.04 | 11/23
+  C 1H△ only · RSI 40-60                 +0.04 52% n21433 | +0.22 54% n21751 | +0.47 49% n10589 | h5 +0.06 h10 +0.15 | 15/23
+  C 1H△ only · RSI≥60                    +0.17 56% n1964 | -0.24 52% n2439 | +1.00 47% n972 | h5 +0.09 h10 +0.33 | 13/23
+  D 1H△ only · BUY                       -0.24 52% n2987 | +0.41 56% n3267 | +1.24 54% n1763 | h5 +0.19 h10 +0.20 | 15/23
+  D 1H△ only · noBUY                     +0.00 53% n25544 | +0.10 54% n27131 | +0.49 50% n12727 | h5 +0.04 h10 +0.13 | 14/23
+  E 1H△ streak 1 of t-3..t (no 4H)       -0.15 51% n7577 | +0.31 55% n7472 | +0.31 49% n3520 | h5 +0.04 h10 +0.12 | 13/23
+  E 1H△ streak 2 of t-3..t (no 4H)       +0.03 53% n12576 | +0.08 53% n13489 | +0.79 50% n6497 | h5 +0.08 h10 +0.18 | 16/23
+  E 1H△ streak 3 of t-3..t (no 4H)       +0.06 54% n5671 | +0.07 54% n6359 | +0.34 51% n2981 | h5 +0.04 h10 +0.07 | 13/23
+  E 1H△ streak 4 of t-3..t (no 4H)       -0.09 53% n2707 | +0.09 54% n3078 | +0.83 52% n1492 | h5 +0.06 h10 +0.13 | 13/23
+  F 1H△ yesterday, not today (no 4H)     +0.00 54% n2567 | -0.09 53% n2984 | +0.31 51% n1325 | h5 +0.06 h10 +0.16 | 11/23
+  G 4H▲ yesterday, not today             +0.41 53% n1208 | +0.07 55% n1205 | +1.14 57% n518 | h5 +0.10 h10 +0.35 | 14/23
+  ALL Z10                                +0.00 53% n100687 | +0.11 54% n113432 | +0.13 50% n56417 | h5 +0.00 h10 +0.02 | 14/23
+
+######## liquid500  (h20 vs mkt · win% · n per era | h5 h10 vs mkt (all eras) · yrs>0)
+  A 4H▲+1H△                                   n<30      |      n<30      |      n<30      | h5 +nan h10 +nan | 0/0
+  A 4H▲ only                             -0.15 54% n6373 | +0.37 57% n5882 | +0.58 53% n3255 | h5 +0.07 h10 +0.07 | 15/23
+  A 1H△ only                             -0.08 53% n7046 | +0.12 56% n6349 | +0.75 52% n3296 | h5 +0.08 h10 +0.13 | 14/23
+  A neither                              -0.07 53% n10418 | +0.03 55% n10317 | +0.61 52% n5199 | h5 +0.05 h10 +0.06 | 12/23
+  B 1H△ only · CCI≤-100                  -0.05 56% n1543 | +0.54 57% n1459 | +1.01 59% n766 | h5 +0.13 h10 +0.06 | 13/23
+  B 1H△ only · CCI -100..100             -0.08 53% n5486 | -0.01 55% n4878 | +0.67 50% n2521 | h5 +0.07 h10 +0.15 | 14/23
+  B 1H△ only · CCI≥100                        n<30      |      n<30      |      n<30      | h5 +nan h10 +nan | 7/18
+  C 1H△ only · RSI<40                    -0.07 56% n1174 | +0.31 55% n1189 | +0.78 58% n644 | h5 +0.14 h10 +0.09 | 15/23
+  C 1H△ only · RSI 40-60                 -0.15 52% n5359 | +0.14 56% n4573 | +0.71 50% n2383 | h5 +0.06 h10 +0.11 | 14/23
+  C 1H△ only · RSI≥60                    +0.57 57% n513 | -0.45 53% n587 | +0.99 49% n269 | h5 +0.15 h10 +0.50 | 12/23
+  D 1H△ only · BUY                       -0.06 53% n801 | -0.39 54% n702 | +1.51 55% n425 | h5 +0.20 h10 +0.14 | 11/23
+  D 1H△ only · noBUY                     -0.08 53% n6245 | +0.18 56% n5647 | +0.63 51% n2871 | h5 +0.07 h10 +0.13 | 13/23
+  E 1H△ streak 1 of t-3..t (no 4H)       -0.20 54% n1743 | +0.64 60% n1493 | +0.71 50% n761 | h5 +0.11 h10 +0.26 | 15/23
+  E 1H△ streak 2 of t-3..t (no 4H)       +0.09 53% n3278 | -0.03 54% n2868 | +0.97 51% n1504 | h5 +0.10 h10 +0.23 | 14/23
+  E 1H△ streak 3 of t-3..t (no 4H)       +0.03 54% n1368 | +0.12 55% n1312 | +0.09 54% n709 | h5 +0.12 h10 -0.04 | 12/23
+  E 1H△ streak 4 of t-3..t (no 4H)       -0.81 52% n657 | -0.41 53% n676 | +1.23 55% n322 | h5 -0.14 h10 -0.25 | 9/23
+  F 1H△ yesterday, not today (no 4H)     -0.11 57% n567 | +0.66 56% n577 | +2.72 57% n296 | h5 +0.39 h10 +0.91 | 14/23
+  G 4H▲ yesterday, not today             +0.33 55% n250 | -1.59 54% n246 | +1.60 67% n100 | h5 +0.32 h10 +0.04 | 12/23
+  ALL Z10                                -0.10 54% n23837 | +0.14 56% n22548 | +0.64 52% n11750 | h5 +0.07 h10 +0.08 | 13/23
+wrote
