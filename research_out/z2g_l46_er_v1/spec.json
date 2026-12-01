@@ -1,0 +1,28 @@
+{
+ "name": "Z2G_L46_ER_V1",
+ "sealed": "2026-12-01",
+ "protocol": "Protocol v3 (raw shown, market-excess decides at 0.19). Outcome = FIXED 20-day horizon (entry open t+1, exit close t+20, same chain) per the user's 2026-12-01 instruction 'bookit nu shevafasebt'; Book21 M2 reported descriptively only.",
+ "origin": "Descriptive research_out/z2g_l46_a_v1 (commits a1f61ed2, f58d9fd7): inside same-day EDGE + RS, Z2G·L46 bars beat other EDGE + RS bars 18/23 years (liquid h20 vs market +0.42 vs +0.17 2004-21, +1.24 vs +0.68 2022-26). ALL YEARS 2004-26 WERE SEEN before sealing — this is a confirmation of a seen pattern with exact matching and a fixed bar, not a fresh discovery. A (row score) is NOT used. Related closed: Z2G_T5_V1 (1db8d0d89623edb1, 0/3, different hypothesis: Z2G followed by T5).",
+ "question": "Among same-day EDGE + RS bars, does a Z2G·L46 bar (TZ code Z2G and L signal L46 on t) do better over 20 days than the other EDGE + RS bars? Booster (+).",
+ "data": "Book21 stitched frame (2004-01-02 … 2026-11-27). EDGE = any lake Edge atom on t (EDGE:* hist replay 2004-21 ∪ v4:x_edges_any prod 2021-07+), RS = lake dense C:rs == 1 on t (both from analytics.engine.Store), Z2G·L46 = zone_pcross daily store tz=='Z2G' and lsig=='L46' on t (causal, known at the close of t). Features written by features.py keyed by (raw sym, date), joined to the frame via Book21.rows_of('sym', ...); match rate reported.",
+ "outcome": "r20 = close[t+20] / open[t+1] − 1 (%), same chain; M20 = r20 − same-day mean r20 of all eligible frame bars (market-excess).",
+ "universe": "PRIMARY = point-in-time liquid-500 (top 500 by close × avg_vol_20d among eligible bars with finite r20, each day). Full eligible universe = robustness (descriptive).",
+ "arm": "ER & ZL  (ER = EDGE & RS on t; ZL = Z2G·L46 on t)",
+ "base": "ER & ~ZL in the same universe and window, cell-matched: residual = M20(arm event) − mean M20 of base bars in the same cell.",
+ "tests": {
+  "H1": "cell = price band (<$21 / $21-89 / ≥$89) × ATR quintile (Book21.aq); matched delta > 0",
+  "H2": "cell = price band × ATR quintile × ret5 quintile (5-day close-to-close return t-5..t, quintile among eligible bars of the same day); matched delta > 0 — is Z2G·L46 more than buying a short-term dip?",
+  "k": 2,
+  "alpha": "0.05/2 one-sided"
+ },
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-11-27"],
+  "rule": "purged with Book21.in_window (the 60-bar horizon ends inside the window — conservative for a 20-day outcome). HOLDOUT is DESCRIPTIVE only (seen in the descriptive study)."
+ },
+ "first_test": "per hypothesis, MINE liquid-500 matched delta < +0.19 → that hypothesis STOPS (NULL); still reported descriptively",
+ "bar": "SUPPORTED = MINE+VERIFY pooled delta ≥ +0.19 AND block bound (mean block 20 d) > 0 at alpha AND MINE > 0 AND VERIFY > 0 AND ≥ 12/18 years > 0 AND max single-year share of the summed positive yearly delta ≤ 0.25 AND ≥ 200 days AND ≥ 100 tickers. WEAK = delta ≥ +0.095 and day-cluster bound > 0 (or every SUPPORTED condition but the year-share). Else NULL.",
+ "descriptive": "HOLDOUT delta; full-universe delta; raw win %, PF, mean, median at h5/h10/h20 for arm and base; price bands; eras; Book21 M2 matched delta; events, days, tickers; arm share of ER.",
+ "seed": 20261124
+}
