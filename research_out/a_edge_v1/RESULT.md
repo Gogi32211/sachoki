@@ -46,3 +46,21 @@ Entry open t+1, bars t+1..t+20, high/low. Liquid-500.
 - The excursion ranges are nearly the same for every group; EDGE fires come with a slightly NARROWER path (fewer −10 % touches, but
   also fewer +10 % ones). The up/down asymmetry: EDGE groups 2022-26 ≈ 1.18 (+10 % first vs −10 % first) vs 1.07 all bars; 2004-21 ≈ 1.05-1.10 everywhere.
 - A ≥ 20 changes nothing; A ≥ 20 + RS without EDGE is symmetric (25.2 / 25.3) with the widest downside.
+
+## Filters on EDGE + RS (user 2026-12-01 "ki, gaushvi") — run_filters.py → RESULT_FILTERS.json
+Base = any EDGE fire ∧ C:rs = 1. Inside the base, WITH vs WITHOUT each filter; h20 win/loss (entry open t+1) + 20-day range.
+Liquid-500: base 2004-21 n 284,893 (56.6 % · PF 1.28), 2022-26 n 60,075 (54.0 % · PF 1.41, range +5.9 / −5.1, +10 first 26.0 / −10 first 21.7).
+
+| filter (share of base) | 2004-21 with vs without (win % · PF) | 2022-26 with vs without (win % · PF · mean) | years with better win (04-21 · 22-26) |
+|---|---|---|---|
+| RS age ≥ 21 d (72 %) | 56.7 · 1.30 vs 56.4 · 1.22 | 54.5 · 1.47 · +1.46 vs 52.8 · 1.26 · +0.87 | 11/18 · 4/5 (full 13/18 · 5/5) |
+| 🕐 1H-DR (17 %) | 57.9 · 1.35 vs 56.4 · 1.26 | 57.4 · 1.72 · +1.96 vs 53.3 · 1.35 · +1.14 | 11/18 · 5/5 (full 14/18 · 5/5) |
+| 🥇 lead-in-lag (1 %) | 56.0 · 1.13 vs 56.6 · 1.28 (full PF 0.95, mean −0.22) | **67.3 · 2.85 · +4.06** vs 53.8 · 1.39 (n 683, 235 days) | 12/18 · 5/5 — 2022-26 only; built on that era (post-hoc) |
+| ⛔ sub-200 rally (1 %) | 52.2 · 0.98 vs 56.7 · 1.28 | 52.3 · 1.04 vs 54.0 · 1.41 | 9/17 · 2/5 — veto confirmed (PF) |
+| 💎 $21-89 (66 % / 33 %) | 56.6 · 1.26 vs 56.7 · 1.31 | 54.8 · 1.48 vs 53.6 · 1.36 | 11/18 · 4/5 — mixed |
+| 🕯️ mid close (20 %) | 56.7 · 1.30 vs 56.6 · 1.27 | 53.5 · 1.36 vs 54.1 · 1.42 | 7/18 · 2/5 — nothing |
+| SPY↑ (77 % / 70 %) | 56.0 · 1.27 vs **58.8 · 1.29** | 52.0 · 1.25 vs **58.6 · 1.85** | **1/15 · 0/4** — EDGE+RS does better when SPY is DOWN (wider range: −5.7 vs −4.0 median max down 2004-21) |
+
+Reading: RS age ≥ 21 and 1H-DR (both already live in the Brain) are the two consistent add-ons; sub-200 veto holds; lead-in-lag looks
+huge only in 2022-26 (where it was designed) and is negative in 2004-21 → not trustworthy yet; $21-89 and mid close ≈ nothing;
+SPY regime: the dip-buying EDGE fires pay more in a falling market (post-hoc, consistent with the regime-timing notes).
