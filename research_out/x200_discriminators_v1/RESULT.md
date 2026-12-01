@@ -28,3 +28,15 @@ atoms (share > 50 %: their "without" group is a coverage gap) and aliases:
 
 Mining result, not a verdict: the clean candidate rule is a compact EXTENSION VETO on X200/P89 (ATR q5 / ret20 q5 / far above EMA50 /
 RSI > 70 / CCI ≥ 200 / volume climax) — needs a sealed test.
+
+## As a SHORT? (ext_short.py, descriptive) — short next open, +15 % hard stop, cover close t+20, cost 30 bp + 3 %/yr GC borrow
+
+| net short % | 2004-12 | 2013-21 | 2022-26 | median | win % | stop hit |
+|---|---|---|---|---|---|---|
+| random short | −0.93 | −1.00 | −0.62 | −1.0…−1.4 | 42-45 | 15-19 % |
+| X200 + ≥ 3 extension marks | −0.90 | +0.41 | +0.42 | −0.7…−1.4 | 43-47 | 22-28 % |
+| P89 + RSI > 70 | +0.76 | +1.20 | +1.77 | −0.8…−1.7 | 46 | 17-35 % |
+| P89 + ≥ 3 extension marks | +0.25 | +1.74 | +2.79 | −0.8…−2.4 | 45-48 | 28-39 % |
+
+Mean positive (first short signal positive in all three eras) but MEDIAN NEGATIVE everywhere, win < 50 %, 1 in 3 hits the 15 % stop in
+2022-26 → a tail bet on a few collapses; with hard-to-borrow costs (extended small caps, 20 %+/yr) most of it goes. ~1,000 events/era.
