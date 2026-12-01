@@ -1,0 +1,49 @@
+/Users/sachoki/Desktop/sachoki-desktop/research_out/rsik_wd_v1/run.py:59: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  W["wcond_prev"] = W.groupby("tid").wcond.shift(1).fillna(False).astype(bool)
+liquid500 2004-12 RSI-kernel ≤ median+1  n=   27975 | h20 win 54.4 PF 1.1 med 0.91 vsM +0.12 | h5 +0.08 h10 +0.09 | RSI 35.6 matched-resid +0.17
+liquid500 2004-12 RSI-kernel in IQR      n=   45328 | h20 win 53.7 PF 1.06 med 0.79 vsM -0.01 | h5 -0.01 h10 -0.03 | RSI 37.7 matched-resid +0.05
+liquid500 2004-12 W+D zone entry         n=    6095 | h20 win 53.8 PF 1.11 med 0.71 vsM +0.33 | h5 +0.00 h10 +0.11
+liquid500 2004-12 daily zone only        n=   15629 | h20 win 54.7 PF 1.24 med 0.87 vsM +0.05 | h5 -0.06 h10 -0.06
+liquid500 2004-12 weekly cond only       n=    7115 | h20 win 50.8 PF 0.87 med 0.13 vsM +0.18 | h5 -0.01 h10 +0.05
+liquid500 2004-12 all bars               n= 1128000 | h20 win 54.0 PF 1.1 med 0.71 vsM -0.07 | h5 -0.03 h10 -0.05
+liquid500 2013-21 RSI-kernel ≤ median+1  n=   29622 | h20 win 57.3 PF 1.36 med 1.28 vsM +0.42 | h5 +0.19 h10 +0.25 | RSI 35.1 matched-resid +0.20
+liquid500 2013-21 RSI-kernel in IQR      n=   51032 | h20 win 57.1 PF 1.36 med 1.25 vsM +0.31 | h5 +0.08 h10 +0.16 | RSI 37.6 matched-resid +0.08
+liquid500 2013-21 W+D zone entry         n=   13264 | h20 win 59.1 PF 1.54 med 1.41 vsM +0.53 | h5 +0.21 h10 +0.34
+liquid500 2013-21 daily zone only        n=   17787 | h20 win 57.7 PF 1.43 med 1.27 vsM +0.45 | h5 +0.15 h10 +0.28
+liquid500 2013-21 weekly cond only       n=   15955 | h20 win 56.4 PF 1.27 med 0.96 vsM +0.31 | h5 +0.02 h10 +0.19
+liquid500 2013-21 all bars               n= 1129000 | h20 win 55.4 PF 1.26 med 0.88 vsM +0.15 | h5 +0.04 h10 +0.07
+liquid500 2022-26 RSI-kernel ≤ median+1  n=   17218 | h20 win 54.4 PF 1.46 med 0.94 vsM +0.80 | h5 +0.30 h10 +0.48 | RSI 35.1 matched-resid +0.27
+liquid500 2022-26 RSI-kernel in IQR      n=   29311 | h20 win 53.7 PF 1.36 med 0.82 vsM +0.67 | h5 +0.26 h10 +0.38 | RSI 37.5 matched-resid +0.14
+liquid500 2022-26 W+D zone entry         n=    6322 | h20 win 51.9 PF 1.29 med 0.38 vsM +0.60 | h5 +0.19 h10 +0.31
+liquid500 2022-26 daily zone only        n=    8351 | h20 win 51.6 PF 1.32 med 0.33 vsM +0.81 | h5 +0.22 h10 +0.37
+liquid500 2022-26 weekly cond only       n=    7418 | h20 win 51.1 PF 1.2 med 0.23 vsM +0.61 | h5 +0.18 h10 +0.30
+liquid500 2022-26 all bars               n=  586888 | h20 win 51.5 PF 1.16 med 0.32 vsM +0.53 | h5 +0.15 h10 +0.28
+all       2004-12 RSI-kernel ≤ median+1  n=  122274 | h20 win 53.6 PF 1.06 med 0.79 vsM +0.10 | h5 +0.01 h10 +0.01 | RSI 35.5 matched-resid +0.08
+all       2004-12 RSI-kernel in IQR      n=  197074 | h20 win 53.1 PF 1.04 med 0.68 vsM +0.07 | h5 +0.00 h10 +0.02 | RSI 37.7 matched-resid +0.05
+all       2004-12 W+D zone entry         n=   23124 | h20 win 53.9 PF 1.06 med 0.76 vsM +0.34 | h5 +0.10 h10 +0.22
+all       2004-12 daily zone only        n=   66997 | h20 win 54.7 PF 1.19 med 0.89 vsM +0.13 | h5 +0.02 h10 +0.07
+all       2004-12 weekly cond only       n=   26976 | h20 win 49.9 PF 0.86 med 0.0 vsM +0.31 | h5 +0.10 h10 +0.18
+all       2004-12 all bars               n= 5057274 | h20 win 53.0 PF 1.07 med 0.59 vsM -0.00 | h5 -0.00 h10 -0.00
+all       2013-21 RSI-kernel ≤ median+1  n=  155662 | h20 win 55.0 PF 1.19 med 1.0 vsM +0.23 | h5 +0.10 h10 +0.15 | RSI 35.1 matched-resid +0.17
+all       2013-21 RSI-kernel in IQR      n=  266530 | h20 win 55.1 PF 1.23 med 1.02 vsM +0.19 | h5 +0.05 h10 +0.11 | RSI 37.6 matched-resid +0.12
+all       2013-21 W+D zone entry         n=   55013 | h20 win 56.5 PF 1.34 med 1.09 vsM +0.48 | h5 +0.15 h10 +0.24
+all       2013-21 daily zone only        n=   85490 | h20 win 55.3 PF 1.27 med 0.94 vsM +0.39 | h5 +0.11 h10 +0.16
+all       2013-21 weekly cond only       n=   67139 | h20 win 53.8 PF 1.15 med 0.6 vsM +0.23 | h5 +0.03 h10 +0.12
+all       2013-21 all bars               n= 6048566 | h20 win 53.2 PF 1.15 med 0.56 vsM -0.00 | h5 +0.00 h10 -0.00
+all       2022-26 RSI-kernel ≤ median+1  n=   94257 | h20 win 52.7 PF 1.26 med 0.64 vsM +0.42 | h5 +0.16 h10 +0.25 | RSI 35.1 matched-resid +0.47
+all       2022-26 RSI-kernel in IQR      n=  158696 | h20 win 51.9 PF 1.2 med 0.44 vsM +0.31 | h5 +0.15 h10 +0.21 | RSI 37.5 matched-resid +0.33
+all       2022-26 W+D zone entry         n=   25952 | h20 win 52.5 PF 1.35 med 0.52 vsM +0.83 | h5 +0.28 h10 +0.45
+all       2022-26 daily zone only        n=   39437 | h20 win 51.8 PF 1.29 med 0.37 vsM +0.81 | h5 +0.23 h10 +0.42
+all       2022-26 weekly cond only       n=   30292 | h20 win 50.9 PF 1.17 med 0.17 vsM +0.66 | h5 +0.25 h10 +0.37
+all       2022-26 all bars               n= 3230897 | h20 win 49.5 PF 1.0 med -0.08 vsM -0.00 | h5 +0.00 h10 -0.00
+liquid500 RSI-kernel ≤ median+1 years above all bars: 15/23
+liquid500 RSI-kernel in IQR years above all bars: 12/23
+liquid500 W+D zone entry years above all bars: 12/20
+liquid500 daily zone only years above all bars: 17/23
+liquid500 weekly cond only years above all bars: 13/20
+all RSI-kernel ≤ median+1 years above all bars: 19/23
+all RSI-kernel in IQR years above all bars: 18/23
+all W+D zone entry years above all bars: 17/20
+all daily zone only years above all bars: 19/23
+all weekly cond only years above all bars: 16/20
+wrote

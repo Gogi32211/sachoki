@@ -1,0 +1,40 @@
+global median pivot-RSI level 36.1
+liquid500 2004-12 KZ (ticker level)      n=   27975 | h20 win 54.4 PF 1.1 med 0.91 vsM +0.12 | h5 +0.08 h10 +0.09 | RSI 35.6 matched-resid -0.17
+liquid500 2004-12 FIX (global level)     n=   27197 | h20 win 54.2 PF 1.1 med 0.88 vsM +0.13 | h5 +0.11 h10 +0.13
+liquid500 2004-12 KZ not FIX             n=   12411 | h20 win 54.5 PF 1.16 med 0.95 vsM +0.14 | h5 +0.05 h10 +0.00 | RSI 37.1 matched-resid -0.14
+liquid500 2004-12 FIX not KZ             n=   11633 | h20 win 54.2 PF 1.17 med 0.9 vsM +0.16 | h5 +0.14 h10 +0.11
+liquid500 2004-12 all bars               n= 1128000 | h20 win 54.0 PF 1.1 med 0.71 vsM -0.07 | h5 -0.03 h10 -0.05
+liquid500 2013-21 KZ (ticker level)      n=   29622 | h20 win 57.3 PF 1.36 med 1.28 vsM +0.42 | h5 +0.19 h10 +0.25 | RSI 35.1 matched-resid -0.06
+liquid500 2013-21 FIX (global level)     n=   28600 | h20 win 57.1 PF 1.37 med 1.29 vsM +0.44 | h5 +0.20 h10 +0.28
+liquid500 2013-21 KZ not FIX             n=    9769 | h20 win 57.7 PF 1.38 med 1.36 vsM +0.40 | h5 +0.22 h10 +0.31 | RSI 36.8 matched-resid -0.03
+liquid500 2013-21 FIX not KZ             n=    8747 | h20 win 57.3 PF 1.41 med 1.44 vsM +0.47 | h5 +0.28 h10 +0.39
+liquid500 2013-21 all bars               n= 1129000 | h20 win 55.4 PF 1.26 med 0.88 vsM +0.15 | h5 +0.04 h10 +0.07
+liquid500 2022-26 KZ (ticker level)      n=   17218 | h20 win 54.4 PF 1.46 med 0.94 vsM +0.80 | h5 +0.30 h10 +0.48 | RSI 35.1 matched-resid +0.46
+liquid500 2022-26 FIX (global level)     n=   17105 | h20 win 54.0 PF 1.43 med 0.84 vsM +0.75 | h5 +0.27 h10 +0.44
+liquid500 2022-26 KZ not FIX             n=    5133 | h20 win 53.3 PF 1.4 med 0.69 vsM +0.75 | h5 +0.32 h10 +0.44 | RSI 36.5 matched-resid +0.33
+liquid500 2022-26 FIX not KZ             n=    5020 | h20 win 51.9 PF 1.31 med 0.43 vsM +0.57 | h5 +0.20 h10 +0.28
+liquid500 2022-26 all bars               n=  586888 | h20 win 51.5 PF 1.16 med 0.32 vsM +0.53 | h5 +0.15 h10 +0.28
+all       2004-12 KZ (ticker level)      n=  122274 | h20 win 53.6 PF 1.06 med 0.79 vsM +0.10 | h5 +0.01 h10 +0.01 | RSI 35.5 matched-resid -0.09
+all       2004-12 FIX (global level)     n=  119618 | h20 win 53.5 PF 1.06 med 0.77 vsM +0.11 | h5 +0.00 h10 +0.02
+all       2004-12 KZ not FIX             n=   57138 | h20 win 53.8 PF 1.1 med 0.82 vsM +0.13 | h5 +0.01 h10 +0.00 | RSI 36.9 matched-resid -0.07
+all       2004-12 FIX not KZ             n=   54482 | h20 win 53.5 PF 1.1 med 0.78 vsM +0.14 | h5 -0.01 h10 +0.03
+all       2004-12 all bars               n= 5057274 | h20 win 53.0 PF 1.07 med 0.59 vsM -0.00 | h5 -0.00 h10 -0.00
+all       2013-21 KZ (ticker level)      n=  155662 | h20 win 55.0 PF 1.19 med 1.0 vsM +0.23 | h5 +0.10 h10 +0.15 | RSI 35.1 matched-resid +0.11
+all       2013-21 FIX (global level)     n=  153090 | h20 win 54.6 PF 1.18 med 0.95 vsM +0.21 | h5 +0.10 h10 +0.15
+all       2013-21 KZ not FIX             n=   58357 | h20 win 55.1 PF 1.22 med 1.02 vsM +0.17 | h5 +0.09 h10 +0.15 | RSI 36.6 matched-resid +0.08
+all       2013-21 FIX not KZ             n=   55785 | h20 win 54.1 PF 1.19 med 0.88 vsM +0.11 | h5 +0.10 h10 +0.15
+all       2013-21 all bars               n= 6048566 | h20 win 53.2 PF 1.15 med 0.56 vsM -0.00 | h5 +0.00 h10 -0.00
+all       2022-26 KZ (ticker level)      n=   94257 | h20 win 52.7 PF 1.26 med 0.64 vsM +0.42 | h5 +0.16 h10 +0.25 | RSI 35.1 matched-resid +0.28
+all       2022-26 FIX (global level)     n=   94559 | h20 win 52.5 PF 1.24 med 0.61 vsM +0.34 | h5 +0.11 h10 +0.19
+all       2022-26 KZ not FIX             n=   33264 | h20 win 51.6 PF 1.18 med 0.36 vsM +0.35 | h5 +0.18 h10 +0.21 | RSI 36.4 matched-resid +0.23
+all       2022-26 FIX not KZ             n=   33566 | h20 win 51.2 PF 1.13 med 0.27 vsM +0.12 | h5 +0.04 h10 +0.04
+all       2022-26 all bars               n= 3230897 | h20 win 49.5 PF 1.0 med -0.08 vsM -0.00 | h5 +0.00 h10 -0.00
+liquid500 KZ (ticker level) years above all bars: 15/23
+liquid500 FIX (global level) years above all bars: 16/23
+liquid500 KZ not FIX years above all bars: 16/23
+liquid500 FIX not KZ years above all bars: 17/23
+all KZ (ticker level) years above all bars: 19/23
+all FIX (global level) years above all bars: 19/23
+all KZ not FIX years above all bars: 19/23
+all FIX not KZ years above all bars: 15/23
+wrote
