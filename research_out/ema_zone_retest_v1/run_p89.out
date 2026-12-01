@@ -1,0 +1,63 @@
+liquid500 2004-12 A P89 inside zone episode        n=   8488 tk=  944 | h20 win 56.2 PF 1.33 med +1.10 vsM +0.19 | h5 -0.07 h10 +0.01 | up 5.4 dn -4.5 +10 21.1 -10 18.9
+liquid500 2004-12 A2 P89 in zone + EMA compression n=   8136 tk=  933 | h20 win 56.3 PF 1.32 med +1.10 vsM +0.19 | h5 -0.06 h10 -0.00 | up 5.3 dn -4.5 +10 21.0 -10 18.9
+liquid500 2004-12 B P89 in uptrend, no zone        n=    112 tk=  100 | h20 win 52.7 PF 0.81 med +0.59 vsM -0.41 | h5 -0.58 h10 -0.47 | up 5.0 dn -4.3 +10 15.2 -10 20.5
+liquid500 2004-12 C all P89                        n=  27517 tk= 1173 | h20 win 54.7 PF 1.16 med +0.91 vsM -0.10 | h5 -0.09 h10 -0.07 | up 5.5 dn -4.9 +10 22.8 -10 21.4
+liquid500 2004-12 D zone-episode bar, no P89       n=  94979 tk= 1162 | h20 win 55.2 PF 1.27 med +0.92 vsM +0.08 | h5 -0.02 h10 +0.03 | up 5.3 dn -4.6 +10 22.2 -10 20.2
+liquid500 2004-12 E reclaim WITH P89 in last 10    n=   7106 tk=  875 | h20 win 56.3 PF 1.28 med +1.05 vsM +0.25 | h5 +0.05 h10 +0.08 | up 5.2 dn -4.1 +10 20.5 -10 18.6
+liquid500 2004-12 F reclaim WITHOUT P89            n=   9904 tk=  983 | h20 win 53.9 PF 1.12 med +0.72 vsM -0.06 | h5 -0.08 h10 -0.05 | up 4.9 dn -4.3 +10 19.0 -10 20.2
+liquid500 2004-12 all bars                         n=1128000 tk= 2563 | h20 win 54.0 PF 1.1 med +0.71 vsM -0.07 | h5 -0.03 h10 -0.05 | up 5.6 dn -4.9 +10 23.6 -10 22.5
+liquid500 2013-21 A P89 inside zone episode        n=  10010 tk=  956 | h20 win 56.3 PF 1.29 med +1.04 vsM +0.22 | h5 +0.01 h10 +0.06 | up 4.9 dn -4.1 +10 18.7 -10 16.8
+liquid500 2013-21 A2 P89 in zone + EMA compression n=   9502 tk=  942 | h20 win 56.4 PF 1.3 med +1.05 vsM +0.28 | h5 +0.03 h10 +0.10 | up 5.0 dn -4.0 +10 18.8 -10 16.8
+liquid500 2013-21 B P89 in uptrend, no zone        n=    165 tk=  148 | h20 win 57.0 PF 1.13 med +1.15 vsM +0.63 | h5 -0.10 h10 -0.13 | up 4.9 dn -3.6 +10 14.5 -10 15.2
+liquid500 2013-21 C all P89                        n=  27200 tk= 1157 | h20 win 55.9 PF 1.26 med +1.02 vsM +0.12 | h5 +0.05 h10 +0.07 | up 5.1 dn -4.2 +10 19.4 -10 18.4
+liquid500 2013-21 D zone-episode bar, no P89       n= 114476 tk= 1176 | h20 win 57.6 PF 1.44 med +1.24 vsM +0.41 | h5 +0.12 h10 +0.23 | up 5.1 dn -4.0 +10 19.7 -10 16.2
+liquid500 2013-21 E reclaim WITH P89 in last 10    n=   8559 tk=  909 | h20 win 55.9 PF 1.26 med +1.05 vsM +0.25 | h5 -0.01 h10 +0.01 | up 4.7 dn -3.9 +10 16.8 -10 16.2
+liquid500 2013-21 F reclaim WITHOUT P89            n=  12324 tk= 1017 | h20 win 56.2 PF 1.38 med +1.00 vsM +0.49 | h5 +0.11 h10 +0.27 | up 4.7 dn -4.0 +10 17.7 -10 15.2
+liquid500 2013-21 all bars                         n=1129000 tk= 2594 | h20 win 55.4 PF 1.26 med +0.88 vsM +0.15 | h5 +0.04 h10 +0.07 | up 5.0 dn -4.3 +10 20.0 -10 18.5
+liquid500 2022-26 A P89 inside zone episode        n=   4265 tk=  694 | h20 win 49.6 PF 1.16 med -0.06 vsM +0.59 | h5 +0.13 h10 +0.35 | up 5.7 dn -5.8 +10 24.4 -10 25.4
+liquid500 2022-26 A2 P89 in zone + EMA compression n=   4072 tk=  684 | h20 win 49.7 PF 1.17 med -0.05 vsM +0.64 | h5 +0.16 h10 +0.38 | up 5.7 dn -5.8 +10 24.4 -10 25.6
+liquid500 2022-26 B P89 in uptrend, no zone        n=    100 tk=   92 | h20 win 55.0 PF 1.57 med +1.27 vsM +0.81 | h5 +1.07 h10 +1.50 | up 5.9 dn -4.2 +10 28.0 -10 17.0
+liquid500 2022-26 C all P89                        n=  14832 tk=  905 | h20 win 50.5 PF 1.09 med +0.12 vsM +0.34 | h5 +0.09 h10 +0.17 | up 5.8 dn -5.7 +10 26.0 -10 26.2
+liquid500 2022-26 D zone-episode bar, no P89       n=  51095 tk=  871 | h20 win 51.4 PF 1.25 med +0.28 vsM +0.71 | h5 +0.14 h10 +0.32 | up 5.9 dn -5.5 +10 26.0 -10 24.4
+liquid500 2022-26 E reclaim WITH P89 in last 10    n=   3488 tk=  637 | h20 win 49.2 PF 1.08 med -0.12 vsM +0.37 | h5 +0.01 h10 +0.18 | up 5.4 dn -5.8 +10 23.6 -10 26.6
+liquid500 2022-26 F reclaim WITHOUT P89            n=   5202 tk=  712 | h20 win 50.1 PF 1.08 med +0.03 vsM +0.21 | h5 -0.01 h10 +0.09 | up 5.4 dn -5.3 +10 23.0 -10 23.3
+liquid500 2022-26 all bars                         n= 586888 tk= 1619 | h20 win 51.5 PF 1.16 med +0.32 vsM +0.53 | h5 +0.15 h10 +0.28 | up 6.0 dn -5.6 +10 27.1 -10 24.9
+all       2004-12 A P89 inside zone episode        n=  37743 tk= 3798 | h20 win 54.7 PF 1.23 med +0.85 vsM +0.26 | h5 +0.03 h10 +0.11 | up 5.6 dn -4.9 +10 24.5 -10 22.1
+all       2004-12 A2 P89 in zone + EMA compression n=  36258 tk= 3777 | h20 win 54.8 PF 1.23 med +0.86 vsM +0.27 | h5 +0.05 h10 +0.13 | up 5.6 dn -4.9 +10 24.5 -10 22.0
+all       2004-12 B P89 in uptrend, no zone        n=    543 tk=  487 | h20 win 51.9 PF 1.0 med +0.21 vsM -0.04 | h5 -0.17 h10 +0.12 | up 5.2 dn -4.7 +10 21.0 -10 23.0
+all       2004-12 C all P89                        n= 125827 tk= 4512 | h20 win 53.2 PF 1.07 med +0.63 vsM -0.05 | h5 -0.04 h10 -0.03 | up 5.8 dn -5.4 +10 25.6 -10 24.6
+all       2004-12 D zone-episode bar, no P89       n= 418172 tk= 4404 | h20 win 54.8 PF 1.22 med +0.89 vsM +0.19 | h5 +0.04 h10 +0.10 | up 5.7 dn -5.0 +10 25.3 -10 23.0
+all       2004-12 E reclaim WITH P89 in last 10    n=  31650 tk= 3636 | h20 win 54.1 PF 1.15 med +0.73 vsM +0.19 | h5 +0.02 h10 +0.09 | up 5.4 dn -4.7 +10 23.1 -10 21.9
+all       2004-12 F reclaim WITHOUT P89            n=  44123 tk= 3951 | h20 win 52.7 PF 1.05 med +0.52 vsM +0.00 | h5 -0.03 h10 +0.02 | up 5.2 dn -4.8 +10 22.0 -10 23.0
+all       2004-12 all bars                         n=5057274 tk= 6330 | h20 win 53.0 PF 1.07 med +0.59 vsM -0.00 | h5 -0.00 h10 -0.00 | up 6.0 dn -5.5 +10 26.8 -10 25.6
+all       2013-21 A P89 inside zone episode        n=  48113 tk= 4357 | h20 win 54.2 PF 1.2 med +0.75 vsM +0.23 | h5 +0.01 h10 +0.07 | up 5.3 dn -4.7 +10 22.7 -10 20.4
+all       2013-21 A2 P89 in zone + EMA compression n=  46049 tk= 4328 | h20 win 54.3 PF 1.21 med +0.76 vsM +0.25 | h5 +0.02 h10 +0.08 | up 5.3 dn -4.7 +10 22.7 -10 20.4
+all       2013-21 B P89 in uptrend, no zone        n=    840 tk=  730 | h20 win 52.6 PF 1.07 med +0.59 vsM +0.03 | h5 +0.04 h10 +0.08 | up 4.8 dn -4.7 +10 19.3 -10 19.3
+all       2013-21 C all P89                        n= 149602 tk= 5269 | h20 win 53.2 PF 1.14 med +0.61 vsM +0.01 | h5 -0.05 h10 -0.04 | up 5.4 dn -5.0 +10 23.7 -10 22.6
+all       2013-21 D zone-episode bar, no P89       n= 560520 tk= 4983 | h20 win 54.8 PF 1.27 med +0.85 vsM +0.37 | h5 +0.08 h10 +0.17 | up 5.4 dn -4.8 +10 23.7 -10 20.8
+all       2013-21 E reclaim WITH P89 in last 10    n=  41144 tk= 4166 | h20 win 54.0 PF 1.19 med +0.68 vsM +0.28 | h5 +0.02 h10 +0.11 | up 5.1 dn -4.6 +10 21.5 -10 20.0
+all       2013-21 F reclaim WITHOUT P89            n=  59409 tk= 4496 | h20 win 53.9 PF 1.24 med +0.66 vsM +0.43 | h5 +0.11 h10 +0.21 | up 5.1 dn -4.6 +10 22.1 -10 19.5
+all       2013-21 all bars                         n=6048566 tk= 7750 | h20 win 53.2 PF 1.15 med +0.56 vsM -0.00 | h5 +0.00 h10 -0.00 | up 5.6 dn -5.2 +10 25.0 -10 23.6
+all       2022-26 A P89 inside zone episode        n=  20987 tk= 3154 | h20 win 51.4 PF 1.22 med +0.30 vsM +0.76 | h5 +0.24 h10 +0.47 | up 6.3 dn -5.9 +10 29.3 -10 26.5
+all       2022-26 A2 P89 in zone + EMA compression n=  20173 tk= 3138 | h20 win 51.4 PF 1.23 med +0.30 vsM +0.77 | h5 +0.24 h10 +0.49 | up 6.3 dn -5.9 +10 29.4 -10 26.5
+all       2022-26 B P89 in uptrend, no zone        n=    516 tk=  472 | h20 win 48.4 PF 1.02 med -0.27 vsM -0.12 | h5 +0.25 h10 +0.07 | up 5.6 dn -5.5 +10 26.6 -10 26.0
+all       2022-26 C all P89                        n=  86008 tk= 4283 | h20 win 49.6 PF 1.02 med -0.07 vsM +0.08 | h5 +0.04 h10 +0.04 | up 6.3 dn -6.3 +10 29.3 -10 28.7
+all       2022-26 D zone-episode bar, no P89       n= 245150 tk= 3746 | h20 win 51.2 PF 1.24 med +0.26 vsM +0.76 | h5 +0.17 h10 +0.37 | up 6.3 dn -5.9 +10 29.8 -10 26.2
+all       2022-26 E reclaim WITH P89 in last 10    n=  17418 tk= 2954 | h20 win 50.4 PF 1.14 med +0.10 vsM +0.60 | h5 +0.22 h10 +0.34 | up 6.1 dn -6.0 +10 29.0 -10 26.9
+all       2022-26 F reclaim WITHOUT P89            n=  25437 tk= 3330 | h20 win 49.7 PF 1.07 med -0.05 vsM +0.32 | h5 +0.07 h10 +0.10 | up 5.8 dn -6.0 +10 27.6 -10 26.3
+all       2022-26 all bars                         n=3230897 tk= 6447 | h20 win 49.5 PF 1.0 med -0.08 vsM -0.00 | h5 +0.00 h10 -0.00 | up 6.5 dn -6.5 +10 30.1 -10 29.3
+liquid500 A P89 inside zone episode years above all bars: 13/23
+liquid500 A2 P89 in zone + EMA compression years above all bars: 16/23
+liquid500 B P89 in uptrend, no zone years above all bars: 12/23
+liquid500 C all P89 years above all bars: 9/23
+liquid500 D zone-episode bar, no P89 years above all bars: 16/23
+liquid500 E reclaim WITH P89 in last 10 years above all bars: 12/23
+liquid500 F reclaim WITHOUT P89 years above all bars: 10/23
+all A P89 inside zone episode years above all bars: 18/23
+all A2 P89 in zone + EMA compression years above all bars: 18/23
+all B P89 in uptrend, no zone years above all bars: 9/23
+all C all P89 years above all bars: 10/23
+all D zone-episode bar, no P89 years above all bars: 19/23
+all E reclaim WITH P89 in last 10 years above all bars: 17/23
+all F reclaim WITHOUT P89 years above all bars: 15/23
+wrote
