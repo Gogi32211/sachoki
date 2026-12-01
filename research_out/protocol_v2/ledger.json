@@ -4082,6 +4082,17 @@
   "verdicts": {}
  },
  {
+  "dir": "tz_arrows_v2_fwd",
+  "name": "TZ_ARROWS_V2_FWD",
+  "sealed": "2026-12-02",
+  "seal": "04ccc533e7e2a0e9",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "udn_confirm_v1",
   "name": "udn_confirm_v1",
   "sealed": "",
