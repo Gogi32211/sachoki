@@ -1,0 +1,702 @@
+{
+ "name": "DOWNDAY_RS_CTRL_V1",
+ "status": "DESCRIPTIVE (post-hoc finding control)",
+ "cells": {
+  "liquid500 | 2004-12 | RS": {
+   "n": 40401,
+   "days": 638,
+   "x1_mean": 3.18,
+   "h5": {
+    "raw_vs_mkt": -0.188,
+    "ctrl_vs_mkt": -0.278,
+    "resid": 0.09,
+    "resid_median": 0.006,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.243,
+    "ctrl_vs_mkt": -0.325,
+    "resid": 0.082,
+    "resid_median": -0.067,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.402,
+    "ctrl_vs_mkt": -0.423,
+    "resid": 0.021,
+    "resid_median": -0.115,
+    "matched": 1.0
+   },
+   "years_resid<0": "6/9",
+   "yearly": {
+    "2004": -0.02,
+    "2005": 0.13,
+    "2006": -0.4,
+    "2007": 1.01,
+    "2008": 0.38,
+    "2009": -0.25,
+    "2010": -0.44,
+    "2011": -0.22,
+    "2012": -0.34
+   },
+   "day_mean": -0.162,
+   "day_se": 0.171
+  },
+  "liquid500 | 2004-12 | RS+ heavy vol": {
+   "n": 11325,
+   "days": 635,
+   "x1_mean": 4.57,
+   "h5": {
+    "raw_vs_mkt": -0.224,
+    "ctrl_vs_mkt": -0.294,
+    "resid": 0.069,
+    "resid_median": -0.039,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.355,
+    "ctrl_vs_mkt": -0.361,
+    "resid": 0.006,
+    "resid_median": -0.179,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.497,
+    "ctrl_vs_mkt": -0.48,
+    "resid": -0.016,
+    "resid_median": -0.166,
+    "matched": 1.0
+   },
+   "years_resid<0": "6/9",
+   "yearly": {
+    "2004": 0.18,
+    "2005": -0.17,
+    "2006": -0.84,
+    "2007": 0.89,
+    "2008": 0.85,
+    "2009": -0.38,
+    "2010": -0.5,
+    "2011": -0.3,
+    "2012": -0.56
+   },
+   "day_mean": -0.196,
+   "day_se": 0.214
+  },
+  "liquid500 | 2004-12 | down-day non-RS": {
+   "n": 278599,
+   "days": 638,
+   "x1_mean": -0.41,
+   "h5": {
+    "raw_vs_mkt": 0.063,
+    "ctrl_vs_mkt": -0.027,
+    "resid": 0.09,
+    "resid_median": 0.019,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": 0.058,
+    "ctrl_vs_mkt": -0.065,
+    "resid": 0.123,
+    "resid_median": -0.004,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": 0.052,
+    "ctrl_vs_mkt": -0.093,
+    "resid": 0.145,
+    "resid_median": 0.028,
+    "matched": 1.0
+   },
+   "years_resid<0": "3/9",
+   "yearly": {
+    "2004": -0.13,
+    "2005": -0.04,
+    "2006": 0.07,
+    "2007": 0.57,
+    "2008": 0.4,
+    "2009": 0.26,
+    "2010": -0.14,
+    "2011": 0.15,
+    "2012": 0.0
+   },
+   "day_mean": 0.144,
+   "day_se": 0.042
+  },
+  "liquid500 | 2013-21 | RS": {
+   "n": 33836,
+   "days": 490,
+   "x1_mean": 3.28,
+   "h5": {
+    "raw_vs_mkt": -0.286,
+    "ctrl_vs_mkt": -0.114,
+    "resid": -0.172,
+    "resid_median": -0.216,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.385,
+    "ctrl_vs_mkt": -0.1,
+    "resid": -0.285,
+    "resid_median": -0.41,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.278,
+    "ctrl_vs_mkt": -0.079,
+    "resid": -0.198,
+    "resid_median": -0.43,
+    "matched": 1.0
+   },
+   "years_resid<0": "7/9",
+   "yearly": {
+    "2013": -1.0,
+    "2014": -0.03,
+    "2015": -0.88,
+    "2016": -1.0,
+    "2017": -0.34,
+    "2018": -0.22,
+    "2019": -0.37,
+    "2020": 0.97,
+    "2021": 0.22
+   },
+   "day_mean": -0.175,
+   "day_se": 0.205
+  },
+  "liquid500 | 2013-21 | RS+ heavy vol": {
+   "n": 9276,
+   "days": 483,
+   "x1_mean": 5.01,
+   "h5": {
+    "raw_vs_mkt": -0.449,
+    "ctrl_vs_mkt": -0.195,
+    "resid": -0.254,
+    "resid_median": -0.221,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.39,
+    "ctrl_vs_mkt": -0.238,
+    "resid": -0.152,
+    "resid_median": -0.304,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.381,
+    "ctrl_vs_mkt": -0.295,
+    "resid": -0.087,
+    "resid_median": -0.238,
+    "matched": 1.0
+   },
+   "years_resid<0": "6/9",
+   "yearly": {
+    "2013": -1.6,
+    "2014": -0.24,
+    "2015": -0.41,
+    "2016": -0.83,
+    "2017": -0.33,
+    "2018": 0.59,
+    "2019": 0.41,
+    "2020": 1.65,
+    "2021": -1.13
+   },
+   "day_mean": -0.4,
+   "day_se": 0.27
+  },
+  "liquid500 | 2013-21 | down-day non-RS": {
+   "n": 211164,
+   "days": 490,
+   "x1_mean": -0.39,
+   "h5": {
+    "raw_vs_mkt": 0.114,
+    "ctrl_vs_mkt": 0.051,
+    "resid": 0.063,
+    "resid_median": -0.044,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": 0.168,
+    "ctrl_vs_mkt": 0.077,
+    "resid": 0.091,
+    "resid_median": -0.079,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": 0.254,
+    "ctrl_vs_mkt": 0.141,
+    "resid": 0.112,
+    "resid_median": -0.162,
+    "matched": 1.0
+   },
+   "years_resid<0": "4/9",
+   "yearly": {
+    "2013": -0.23,
+    "2014": 0.01,
+    "2015": 0.23,
+    "2016": -0.31,
+    "2017": -0.47,
+    "2018": -0.15,
+    "2019": 0.28,
+    "2020": 0.81,
+    "2021": 0.38
+   },
+   "day_mean": 0.105,
+   "day_se": 0.066
+  },
+  "liquid500 | 2022-26 | RS": {
+   "n": 27225,
+   "days": 313,
+   "x1_mean": 3.34,
+   "h5": {
+    "raw_vs_mkt": -0.149,
+    "ctrl_vs_mkt": 0.111,
+    "resid": -0.259,
+    "resid_median": -0.273,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.118,
+    "ctrl_vs_mkt": 0.292,
+    "resid": -0.409,
+    "resid_median": -0.448,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": 0.083,
+    "ctrl_vs_mkt": 0.585,
+    "resid": -0.502,
+    "resid_median": -0.653,
+    "matched": 1.0
+   },
+   "years_resid<0": "5/5",
+   "yearly": {
+    "2022": -0.3,
+    "2023": -0.27,
+    "2024": -0.17,
+    "2025": -0.27,
+    "2026": -1.4
+   },
+   "day_mean": -0.639,
+   "day_se": 0.215
+  },
+  "liquid500 | 2022-26 | RS+ heavy vol": {
+   "n": 6312,
+   "days": 312,
+   "x1_mean": 5.21,
+   "h5": {
+    "raw_vs_mkt": -0.154,
+    "ctrl_vs_mkt": 0.014,
+    "resid": -0.167,
+    "resid_median": -0.222,
+    "matched": 0.999
+   },
+   "h10": {
+    "raw_vs_mkt": -0.297,
+    "ctrl_vs_mkt": 0.195,
+    "resid": -0.492,
+    "resid_median": -0.494,
+    "matched": 0.999
+   },
+   "h20": {
+    "raw_vs_mkt": 0.02,
+    "ctrl_vs_mkt": 0.395,
+    "resid": -0.375,
+    "resid_median": -0.45,
+    "matched": 0.999
+   },
+   "years_resid<0": "5/5",
+   "yearly": {
+    "2022": -0.18,
+    "2023": -0.01,
+    "2024": -0.08,
+    "2025": -0.56,
+    "2026": -1.17
+   },
+   "day_mean": -0.512,
+   "day_se": 0.356
+  },
+  "liquid500 | 2022-26 | down-day non-RS": {
+   "n": 126881,
+   "days": 313,
+   "x1_mean": -0.64,
+   "h5": {
+    "raw_vs_mkt": 0.187,
+    "ctrl_vs_mkt": 0.174,
+    "resid": 0.013,
+    "resid_median": -0.088,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": 0.331,
+    "ctrl_vs_mkt": 0.287,
+    "resid": 0.044,
+    "resid_median": -0.098,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": 0.598,
+    "ctrl_vs_mkt": 0.557,
+    "resid": 0.041,
+    "resid_median": -0.168,
+    "matched": 1.0
+   },
+   "years_resid<0": "2/5",
+   "yearly": {
+    "2022": -0.55,
+    "2023": 0.49,
+    "2024": 0.82,
+    "2025": 0.3,
+    "2026": -0.46
+   },
+   "day_mean": 0.022,
+   "day_se": 0.087
+  },
+  "all | 2004-12 | RS": {
+   "n": 189394,
+   "days": 638,
+   "x1_mean": 3.28,
+   "h5": {
+    "raw_vs_mkt": -0.158,
+    "ctrl_vs_mkt": -0.147,
+    "resid": -0.01,
+    "resid_median": -0.078,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.191,
+    "ctrl_vs_mkt": -0.171,
+    "resid": -0.02,
+    "resid_median": -0.176,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.344,
+    "ctrl_vs_mkt": -0.233,
+    "resid": -0.111,
+    "resid_median": -0.295,
+    "matched": 1.0
+   },
+   "years_resid<0": "7/9",
+   "yearly": {
+    "2004": -0.21,
+    "2005": -0.15,
+    "2006": -0.39,
+    "2007": 0.09,
+    "2008": 0.25,
+    "2009": -0.05,
+    "2010": -0.17,
+    "2011": -0.43,
+    "2012": -0.34
+   },
+   "day_mean": -0.305,
+   "day_se": 0.089
+  },
+  "all | 2004-12 | RS+ heavy vol": {
+   "n": 49767,
+   "days": 638,
+   "x1_mean": 4.89,
+   "h5": {
+    "raw_vs_mkt": -0.221,
+    "ctrl_vs_mkt": -0.188,
+    "resid": -0.033,
+    "resid_median": -0.099,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.251,
+    "ctrl_vs_mkt": -0.233,
+    "resid": -0.018,
+    "resid_median": -0.236,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.352,
+    "ctrl_vs_mkt": -0.317,
+    "resid": -0.036,
+    "resid_median": -0.275,
+    "matched": 1.0
+   },
+   "years_resid<0": "7/9",
+   "yearly": {
+    "2004": -0.21,
+    "2005": -0.25,
+    "2006": -0.33,
+    "2007": 0.24,
+    "2008": 0.77,
+    "2009": -0.26,
+    "2010": -0.1,
+    "2011": -0.47,
+    "2012": -0.33
+   },
+   "day_mean": -0.187,
+   "day_se": 0.115
+  },
+  "all | 2004-12 | down-day non-RS": {
+   "n": 1227206,
+   "days": 638,
+   "x1_mean": -0.51,
+   "h5": {
+    "raw_vs_mkt": 0.024,
+    "ctrl_vs_mkt": 0.012,
+    "resid": 0.012,
+    "resid_median": -0.054,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": 0.029,
+    "ctrl_vs_mkt": -0.001,
+    "resid": 0.03,
+    "resid_median": -0.111,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": 0.053,
+    "ctrl_vs_mkt": -0.012,
+    "resid": 0.065,
+    "resid_median": -0.092,
+    "matched": 1.0
+   },
+   "years_resid<0": "4/9",
+   "yearly": {
+    "2004": -0.04,
+    "2005": -0.07,
+    "2006": 0.02,
+    "2007": 0.03,
+    "2008": 0.31,
+    "2009": 0.17,
+    "2010": -0.01,
+    "2011": 0.08,
+    "2012": -0.04
+   },
+   "day_mean": 0.07,
+   "day_se": 0.013
+  },
+  "all | 2013-21 | RS": {
+   "n": 192471,
+   "days": 490,
+   "x1_mean": 3.52,
+   "h5": {
+    "raw_vs_mkt": -0.233,
+    "ctrl_vs_mkt": -0.131,
+    "resid": -0.102,
+    "resid_median": -0.253,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.327,
+    "ctrl_vs_mkt": -0.171,
+    "resid": -0.156,
+    "resid_median": -0.393,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.423,
+    "ctrl_vs_mkt": -0.249,
+    "resid": -0.174,
+    "resid_median": -0.59,
+    "matched": 1.0
+   },
+   "years_resid<0": "6/9",
+   "yearly": {
+    "2013": -0.21,
+    "2014": 0.03,
+    "2015": -0.85,
+    "2016": -0.66,
+    "2017": 0.2,
+    "2018": -0.2,
+    "2019": -0.53,
+    "2020": 0.6,
+    "2021": -0.0
+   },
+   "day_mean": -0.191,
+   "day_se": 0.112
+  },
+  "all | 2013-21 | RS+ heavy vol": {
+   "n": 48876,
+   "days": 490,
+   "x1_mean": 5.57,
+   "h5": {
+    "raw_vs_mkt": -0.427,
+    "ctrl_vs_mkt": -0.221,
+    "resid": -0.206,
+    "resid_median": -0.294,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.492,
+    "ctrl_vs_mkt": -0.3,
+    "resid": -0.193,
+    "resid_median": -0.375,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.616,
+    "ctrl_vs_mkt": -0.424,
+    "resid": -0.192,
+    "resid_median": -0.475,
+    "matched": 1.0
+   },
+   "years_resid<0": "6/9",
+   "yearly": {
+    "2013": -0.19,
+    "2014": 0.1,
+    "2015": -0.58,
+    "2016": -0.38,
+    "2017": 0.65,
+    "2018": -0.46,
+    "2019": -0.31,
+    "2020": 0.07,
+    "2021": -0.19
+   },
+   "day_mean": -0.284,
+   "day_se": 0.132
+  },
+  "all | 2013-21 | down-day non-RS": {
+   "n": 1113585,
+   "days": 490,
+   "x1_mean": -0.61,
+   "h5": {
+    "raw_vs_mkt": 0.04,
+    "ctrl_vs_mkt": 0.019,
+    "resid": 0.021,
+    "resid_median": -0.077,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": 0.057,
+    "ctrl_vs_mkt": 0.021,
+    "resid": 0.035,
+    "resid_median": -0.117,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": 0.073,
+    "ctrl_vs_mkt": 0.021,
+    "resid": 0.052,
+    "resid_median": -0.207,
+    "matched": 1.0
+   },
+   "years_resid<0": "4/9",
+   "yearly": {
+    "2013": -0.12,
+    "2014": -0.11,
+    "2015": 0.1,
+    "2016": 0.01,
+    "2017": -0.19,
+    "2018": -0.01,
+    "2019": 0.01,
+    "2020": 0.22,
+    "2021": 0.31
+   },
+   "day_mean": 0.05,
+   "day_se": 0.02
+  },
+  "all | 2022-26 | RS": {
+   "n": 146802,
+   "days": 313,
+   "x1_mean": 3.88,
+   "h5": {
+    "raw_vs_mkt": -0.245,
+    "ctrl_vs_mkt": -0.095,
+    "resid": -0.15,
+    "resid_median": -0.237,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.414,
+    "ctrl_vs_mkt": -0.125,
+    "resid": -0.289,
+    "resid_median": -0.419,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -0.587,
+    "ctrl_vs_mkt": -0.186,
+    "resid": -0.401,
+    "resid_median": -0.731,
+    "matched": 1.0
+   },
+   "years_resid<0": "4/5",
+   "yearly": {
+    "2022": 0.04,
+    "2023": -0.72,
+    "2024": -0.7,
+    "2025": -0.47,
+    "2026": -0.52
+   },
+   "day_mean": -0.462,
+   "day_se": 0.125
+  },
+  "all | 2022-26 | RS+ heavy vol": {
+   "n": 33792,
+   "days": 313,
+   "x1_mean": 6.83,
+   "h5": {
+    "raw_vs_mkt": -0.482,
+    "ctrl_vs_mkt": -0.286,
+    "resid": -0.196,
+    "resid_median": -0.21,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": -0.931,
+    "ctrl_vs_mkt": -0.451,
+    "resid": -0.48,
+    "resid_median": -0.461,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": -1.364,
+    "ctrl_vs_mkt": -0.764,
+    "resid": -0.6,
+    "resid_median": -0.73,
+    "matched": 1.0
+   },
+   "years_resid<0": "4/5",
+   "yearly": {
+    "2022": 0.15,
+    "2023": -0.67,
+    "2024": -0.58,
+    "2025": -1.23,
+    "2026": -1.01
+   },
+   "day_mean": -0.826,
+   "day_se": 0.193
+  },
+  "all | 2022-26 | down-day non-RS": {
+   "n": 699765,
+   "days": 313,
+   "x1_mean": -0.81,
+   "h5": {
+    "raw_vs_mkt": 0.051,
+    "ctrl_vs_mkt": -0.014,
+    "resid": 0.065,
+    "resid_median": -0.064,
+    "matched": 1.0
+   },
+   "h10": {
+    "raw_vs_mkt": 0.087,
+    "ctrl_vs_mkt": -0.036,
+    "resid": 0.123,
+    "resid_median": -0.119,
+    "matched": 1.0
+   },
+   "h20": {
+    "raw_vs_mkt": 0.123,
+    "ctrl_vs_mkt": -0.039,
+    "resid": 0.162,
+    "resid_median": -0.226,
+    "matched": 1.0
+   },
+   "years_resid<0": "1/5",
+   "yearly": {
+    "2022": 0.2,
+    "2023": -0.0,
+    "2024": 0.02,
+    "2025": 0.19,
+    "2026": 0.43
+   },
+   "day_mean": 0.147,
+   "day_se": 0.029
+  }
+ }
+}
