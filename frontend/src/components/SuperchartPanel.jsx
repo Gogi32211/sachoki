@@ -443,18 +443,26 @@ const PD_SEQ_CLS = {
   PU: 'bg-lime-700 text-lime-50 font-semibold', PUP: 'bg-cyan-700 text-cyan-50 font-semibold', PUU: 'bg-yellow-600 text-yellow-50 font-bold',
   DU: 'bg-red-800 text-red-100 font-semibold', DUU: 'bg-rose-950 text-rose-200 font-semibold', DUP: 'bg-orange-700 text-orange-50 font-semibold',
 }
+// ↑/↓ T/Z arrows (2026-12-02, backend/tz_arrows.py): the code chip carries the arrow of its bar.
+const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '')
+const TZ_ARROW_TITLE = (b) => b?.tz_arrow
+  ? `\n${b.tz_arrow === 'up' ? '↑' : '↓'} ისარი (TZ_ARROWS, აღწერითი, forward-ტესტი დალუქულია 2026-12-02): ბაზის/შთანთქმის ნიშნები ${b.tz_arrow_n?.[0] ?? '?'} · კლიმაქსის/საშიში ნიშნები ${b.tz_arrow_n?.[1] ?? '?'}.\n` +
+    `↑ = ≥ 2 ბაზის ნიშანი (BOX L⅓, SHAPE 🏆, Z2G-DR, Wyckoff D, LL💪🏆, CISD−…) და ≤ 1 საშიში · ↓ = ≥ 6 საშიში ნიშანი (HOT, მოცულობის კულმინაცია, VOL7 M0/M1, ACC-TR, SC…).\n` +
+    `2004-26 (20 დღე vs ბაზარი): ↑ +0.34 / +0.45 / +0.75 · ისრის გარეშე ≈ 0 · ↓ −0.34 / −0.50 / −2.01 (2004-12 / 13-21 / 22-26). 15 კოდზე; Z10, Z7, Z11, Z12, T4, T6, T10, T11, T12 — ისრის გარეშე (ხმაური).`
+  : ''
 const zAll = (b) => [
-  b.tz?.startsWith('Z') ? [b.tz] : [],
+  b.tz?.startsWith('Z') ? [b.tz + tzArrow(b)] : [],
   (b.combo ?? []).filter(s => PREUP_SET.has(s)),
 ]
 const tdAll = (b) => [
-  b.tz?.startsWith('T') ? [b.tz] : [],
+  b.tz?.startsWith('T') ? [b.tz + tzArrow(b)] : [],
   [b.sig_d66 && 'D66', b.sig_d55 && 'D55', b.sig_d89 && 'D89',
    b.sig_d50 && 'D50', b.sig_d3 && 'D3', b.sig_d2 && 'D2'].filter(Boolean),
 ]
 const cappedTitle = (all) => (s, b) => {
   const hidden = capRow(...all(b))[1]
-  return hidden.length ? `${s}\nასევე: ${hidden.join(' · ')}` : undefined
+  const arrow = /[↑↓]$/.test(s) && /^[TZ]/.test(s) ? TZ_ARROW_TITLE(b) : ''
+  return hidden.length || arrow ? `${s}${hidden.length ? `\nასევე: ${hidden.join(' · ')}` : ''}${arrow}` : undefined
 }
 
 // Row definitions — getSigs(bar) returns array of signal labels
@@ -491,8 +499,6 @@ const RITA_TITLE = {
   SELL: 'SELL — გადაჭიმული P89 ან EMA200-ის გარღვევა: P89 და (RSI>70 ან ≥3 ნიშანი), ან EMA200-ის გარღვევა და ≥3 ნიშანი. ნიშნები: RSI>70 · ATR% ≥4.7 · 20 დღეში ≥+8.6 % · EMA50-დან ≥2.35 ATR. 20 დღეში ბაზარს ჩამორჩება 1-5 პპ-ით სამივე პერიოდში (X200_DISCRIMINATORS_V1). ნუ იყიდი / აიღე მოგება — short-ად არ გამოდგება',
   BULL: 'BULL — P89 ან EMA200-ის გარღვევა ბაზიდან / შთანთქმიდან: იმავე ან წინა 5 დღეში V4-ის ნიშანი lead-in-lag · Atomic · Z2G dual-reclaim · T3+RS edge. 20 დღეში ბაზართან +0.18 / +0.31 / +0.50 (2004-12 / 13-21 / 22-26), იგივე გარღვევა ამ ნიშნის გარეშე −0.18 / −0.08 / −0.02. ლიკვიდურ 500-ზე ≈ ბაზარი. აღწერითი, დაულუქავი. V4 მონაცემი 2021-05-დან',
   'RS↓': 'RS↓ — reverse split-იდან (≥ 2:1) მე-3…180-ე ბარი. 20 დღეში ბაზართან −3.1 (2013-21) / −13.7 (2022-26), მედიანა −14 %, ყოველი მესამე ≤ −30 % (RSPLIT_PUMP_V1). გაფრთხილება: ნუ იყიდი, pump-ის მოლოდინი აქ არ მუშაობს. მონაცემი Massive splits, ticker-ით (გამოყენებული სიმბოლო შეიძლება აირიოს)',
-  'Z10↑': 'Z10↑ — Z10 + 4H შემობრუნება (▲) + CCI ≤ −100: ზრდის Z10. 20 დღეში ბაზართან +0.21 / +0.37 / +0.99 (BUY-ით) · +0.13 / +0.42 / +0.44 (BUY-ის გარეშე), 2004-12 / 13-21 / 22-26, 16/23 წელი. ეფექტი პატარაა, ლიკვიდურ 500-ზე სუსტი. აღწერითი (Z10_SPLIT_V1)',
-  'Z10↓': 'Z10↓ — კლების Z10, ორი შემთხვევა: (1) ვარდნილი დანა — 4H შემობრუნების გარეშე და (RSI < 40 ან CCI ≤ −100 BUY-ის გარეშე): 20 დღეში ბაზართან −0.30 / −0.06 / −0.60; (2) მოცულობის კულმინაციის (VOL7 M5/M6, MR+, 10× ნახტომი) შემდეგ ≤ 5 დღეში: −0.7…−2.0 (2004-21) და −7…−14 (2022-26). აღწერითი (Z10_SPLIT_V1, Z10_DISCRIMINATORS_V1)',
 }
 const RITA_CLS = {
   BASE: 'bg-slate-700 text-cyan-200', COMP: 'bg-blue-900 text-blue-200', TEST: 'bg-amber-900 text-amber-200',
@@ -505,8 +511,6 @@ const RITA_CLS = {
   SELL: 'bg-rose-800 text-rose-50 font-bold',
   BULL: 'bg-emerald-700 text-emerald-50 font-bold',
   'RS↓': 'bg-rose-950 text-rose-300 font-semibold',
-  'Z10↑': 'bg-teal-800 text-teal-50 font-semibold',
-  'Z10↓': 'bg-orange-950 text-orange-300 font-semibold',
 }
 
 // 〰 FURIE formula families (backend/furie.py)

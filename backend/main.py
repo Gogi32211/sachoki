@@ -7729,6 +7729,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _rita_attach(result, ticker)
         except Exception:
             log.debug("rita attach skipped", exc_info=True)
+        # ↑/↓ T/Z arrows (2026-12-02, user "isrebi … yvela T da Z signalze"): backend/tz_arrows.py, nightly store from the lake.
+        try:
+            from tz_arrows import attach_bars as _tza_attach
+            _tza_attach(result, ticker)
+        except Exception:
+            log.debug("tz arrows attach skipped", exc_info=True)
         # 🔺P(HL) (2026-11-04, user "superchartze da tableshic"): on a real-time candidate higher low, the 20-year chance the bar
         # becomes a confirmed HL pivot (and HL → HH), from its 3-bar TZ+L sequence — backend/phl.py. Context only:
         # EDGE_PROBABLE_HL_V1 0/3 NULL (calibrates, but buying on it does not beat the setup average).
