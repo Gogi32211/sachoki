@@ -15,8 +15,10 @@ waitfree() {
 for TF in 4h 1h; do
   waitfree; echo "$(date +%H:%M) $TF build" >> $D/batch.log
   $PY $D/build_intra.py $TF > $D/build_$TF.out 2>&1 || { echo "$(date +%H:%M) $TF build FAILED/contract" >> $D/batch.log; continue; }
-  waitfree; echo "$(date +%H:%M) $TF arrows" >> $D/batch.log
-  $PY $D/run_intra.py $TF $CODES > $D/run_$TF.out 2>&1 || echo "$(date +%H:%M) $TF run FAILED" >> $D/batch.log
+  echo "$(date +%H:%M) $TF arrows" >> $D/batch.log; : > $D/run_$TF.out
+  for C in $CODES; do                                   # one code per process → the nightly / Brain never overlaps a long run
+    waitfree; $PY $D/run_intra.py $TF $C >> $D/run_$TF.out 2>&1 || echo "$(date +%H:%M) $TF $C FAILED" >> $D/batch.log
+  done
   python3 research_out/tz_arrows_tf/classify_tf.py ../tz_arrows_intra/$TF >> $D/batch.log 2>&1
   $PY $D/phase_intra.py $TF > $D/phase_$TF.out 2>&1 || echo "$(date +%H:%M) $TF phase FAILED" >> $D/batch.log
   echo "$(date +%H:%M) $TF done" >> $D/batch.log
