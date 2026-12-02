@@ -4914,6 +4914,17 @@
   }
  },
  {
+  "dir": "zone_dryup_v1",
+  "name": "ZONE_DRYUP_V1",
+  "sealed": "2026-12-02",
+  "seal": "dedd89ea17fc401c",
+  "k": 4,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "zone_heavy_breakdown_v1",
   "name": "ZONE_HEAVY_BREAKDOWN_V1",
   "sealed": "2026-11-22",

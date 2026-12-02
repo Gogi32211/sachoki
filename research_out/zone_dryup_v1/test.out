@@ -1,0 +1,6 @@
+[    40s] flags built
+[    44s] H1 one_INSIDE STOP (first test) {'MINE': (1.083, -0.613, -0.081, 2748), 'VERIFY': (1.086, -0.639, 0.026, 2997), 'HOLDOUT': (1.044, -0.355, -0.416, 1981)}
+[    45s] H2 many_INSIDE STOP (first test) {'MINE': (1.02, -0.636, -0.068, 817), 'VERIFY': (1.021, -1.052, -0.041, 976), 'HOLDOUT': (1.122, 0.17, 0.08, 594)}
+[    47s] H3 one_ODD STOP (first test) {'MINE': (1.034, -0.771, -0.22, 1584), 'VERIFY': (1.047, -0.507, 0.041, 1775), 'HOLDOUT': (1.051, 1.036, 0.805, 1189)}
+[    48s] H4 many_ODD STOP (first test) {'MINE': (1.034, -1.437, -0.542, 441), 'VERIFY': (1.009, -1.283, -0.273, 427), 'HOLDOUT': (1.21, 1.396, 1.032, 349)}
+[    51s] DONE {'H1': ('STOP (first test)', '≈ zone days'), 'H2': ('STOP (first test)', '≈ zone days'), 'H3': ('STOP (first test)', '≈ zone days'), 'H4': ('STOP (first test)', '≈ zone days')}
