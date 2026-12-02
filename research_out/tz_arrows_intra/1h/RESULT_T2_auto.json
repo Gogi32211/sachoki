@@ -1,0 +1,378 @@
+{
+ "code": "T2",
+ "tf": "1h",
+ "horizon_bars": 20,
+ "min_n": 300,
+ "threshold": 2.5,
+ "auto_threshold": 2.5,
+ "tests": 2954,
+ "selected_atoms": 23,
+ "selected_atoms_shuffled": 0,
+ "families": [
+  {
+   "lead": "v4:_ph_acc [t-5..t]",
+   "d0": 0.525,
+   "sign": 1,
+   "members": [
+    "v4:_ph_acc [t-5..t]",
+    "PHYS:W:ACC-TR [t-5..t]",
+    "wyc_phase:ACC_TR [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|ACC-exit|BO_LATE [t]",
+   "d0": 0.475,
+   "sign": 1,
+   "members": [
+    "T|ACC-exit|BO_LATE [t]",
+    "T|ACC-exit|BO_LATE [t-5..t]"
+   ]
+  },
+  {
+   "lead": "combo_sig:CONS [t]",
+   "d0": 0.336,
+   "sign": 1,
+   "members": [
+    "combo_sig:CONS [t]"
+   ]
+  },
+  {
+   "lead": "v4:x_vol7_m1_sg3 [t-5..t]",
+   "d0": 0.319,
+   "sign": 1,
+   "members": [
+    "v4:x_vol7_m1_sg3 [t-5..t]",
+    "T|VOL7|vol7_label=M1·σ3 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=📍💨 [t-5..t]",
+   "d0": 0.303,
+   "sign": 1,
+   "members": [
+    "T|SHAPE|shape_legs=📍💨 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|BUY|buy≥80 [t]",
+   "d0": 0.294,
+   "sign": 1,
+   "members": [
+    "T|BUY|buy≥80 [t]"
+   ]
+  },
+  {
+   "lead": "📶W:HAM↑ [t-5..t]",
+   "d0": 0.263,
+   "sign": 1,
+   "members": [
+    "📶W:HAM↑ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_phys_k2_d [t]",
+   "d0": 0.26,
+   "sign": 1,
+   "members": [
+    "v4:x_phys_k2_d [t]",
+    "PHYS:K2D [t]"
+   ]
+  },
+  {
+   "lead": "⟲ROW:rs_pair=1 [t]",
+   "d0": 0.242,
+   "sign": 1,
+   "members": [
+    "⟲ROW:rs_pair=1 [t]"
+   ]
+  },
+  {
+   "lead": "T|🎬 მოქმედება|🎬2·RSI [t]",
+   "d0": 0.242,
+   "sign": 1,
+   "members": [
+    "T|🎬 მოქმედება|🎬2·RSI [t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|E BASE↑#2 [t]",
+   "d0": -0.228,
+   "sign": -1,
+   "members": [
+    "T|🏛 TR|E BASE↑#2 [t]",
+    "T|🏛 ფაზა·ტიპი|E BASE↑#2 [t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=📍 [t]",
+   "d0": 0.225,
+   "sign": 1,
+   "members": [
+    "T|SHAPE|shape_legs=📍 [t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 ფაზა·ტიპი|D A#2 [t-5..t]",
+   "d0": -0.217,
+   "sign": -1,
+   "members": [
+    "T|🏛 ფაზა·ტიპი|D A#2 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "CTX:SQB [t]",
+   "d0": 0.214,
+   "sign": 1,
+   "members": [
+    "CTX:SQB [t]"
+   ]
+  },
+  {
+   "lead": "EDGE:G3→G3🕐DR [t-5..t]",
+   "d0": 0.213,
+   "sign": 1,
+   "members": [
+    "EDGE:G3→G3🕐DR [t-5..t]"
+   ]
+  },
+  {
+   "lead": "sig_fri64 [t]",
+   "d0": 0.203,
+   "sign": 1,
+   "members": [
+    "sig_fri64 [t]",
+    "v4:fri64 [t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 16,
+  "up_fams": 14,
+  "dn_fams": 2,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.031,
+     "none": 0.969,
+     "dn": 0.0
+    },
+    "up": {
+     "n": 32979,
+     "days": 2207,
+     "d_mean": 0.409,
+     "d_median": 0.191,
+     "win": 53.2,
+     "win_none": 50.9,
+     "raw_vs_mkt": 0.346,
+     "raw_vs_mkt_none": -0.037,
+     "liquid_d_mean": 0.409,
+     "liquid_n": 32979
+    },
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.027,
+     "none": 0.973,
+     "dn": 0.0
+    },
+    "up": {
+     "n": 24355,
+     "days": 2182,
+     "d_mean": 0.009,
+     "d_median": -0.029,
+     "win": 51.8,
+     "win_none": 52.8,
+     "raw_vs_mkt": -0.008,
+     "raw_vs_mkt_none": -0.01,
+     "liquid_d_mean": 0.009,
+     "liquid_n": 24355
+    },
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.028,
+     "none": 0.972,
+     "dn": 0.0
+    },
+    "up": {
+     "n": 13330,
+     "days": 1140,
+     "d_mean": -0.029,
+     "d_median": -0.002,
+     "win": 51.5,
+     "win_none": 51.1,
+     "raw_vs_mkt": -0.026,
+     "raw_vs_mkt_none": 0.003,
+     "liquid_d_mean": -0.029,
+     "liquid_n": 13330
+    },
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     18716,
+     -0.21
+    ],
+    "0": [
+     927987,
+     -0.02
+    ],
+    "1": [
+     76398,
+     0.123
+    ],
+    "2": [
+     23969,
+     0.348
+    ],
+    "3": [
+     7206,
+     0.504
+    ],
+    "4": [
+     1804,
+     0.604
+    ]
+   },
+   "1": {
+    "-1": [
+     16520,
+     -0.002
+    ],
+    "0": [
+     788167,
+     -0.001
+    ],
+    "1": [
+     64477,
+     0.01
+    ],
+    "2": [
+     17696,
+     0.047
+    ],
+    "3": [
+     5380,
+     -0.182
+    ],
+    "4": [
+     1279,
+     0.274
+    ]
+   },
+   "2": {
+    "-1": [
+     9550,
+     0.077
+    ],
+    "0": [
+     425656,
+     -0.003
+    ],
+    "1": [
+     32644,
+     0.032
+    ],
+    "2": [
+     9328,
+     -0.074
+    ],
+    "3": [
+     3159,
+     -0.022
+    ],
+    "4": [
+     843,
+     0.454
+    ]
+   }
+  },
+  "years": {
+   "up": {
+    "2004": 0.47,
+    "2005": 0.1,
+    "2006": 0.18,
+    "2007": 0.36,
+    "2008": 0.96,
+    "2009": 0.36,
+    "2010": 0.1,
+    "2011": 0.32,
+    "2012": 0.11,
+    "2013": -0.1,
+    "2014": 0.05,
+    "2015": 0.19,
+    "2016": -0.25,
+    "2017": -0.13,
+    "2018": -0.02,
+    "2019": -0.21,
+    "2020": 0.1,
+    "2021": 0.41,
+    "2022": -0.2,
+    "2023": -0.04,
+    "2024": -0.02,
+    "2025": 0.22,
+    "2026": -0.03
+   },
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     1056080,
+     0.0
+    ]
+   },
+   "1": {
+    "0": [
+     893519,
+     -0.0
+    ]
+   },
+   "2": {
+    "0": [
+     481180,
+     0.0
+    ]
+   }
+  }
+ },
+ "forced": null
+}

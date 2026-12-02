@@ -1,0 +1,6 @@
+[    26s] universe days 2,848,645
+[    26s] rows to load 3,627,888
+[    29s] hist bars 5,298,958
+[    34s] bars total 6,699,254
+[    37s] contract {'compared_bars': 4194384, 'agree': 0.9999, 'agree_first_bin': 0.9997, 'agree_other_bins': 1.0, 'pass': True}
+[    39s] events 5,315,175 · with outcome 5,305,021 · codes {'T2G': 565782, 'Z2': 540819, 'T2': 540622, 'Z2G': 504438, 'T9': 348742, 'Z9': 330929, 'Z4': 282024, 'T4': 272233} · last day 2026-11-13

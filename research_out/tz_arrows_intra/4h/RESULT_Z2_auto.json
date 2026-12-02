@@ -1,0 +1,1062 @@
+{
+ "code": "Z2",
+ "tf": "4h",
+ "horizon_bars": 20,
+ "min_n": 300,
+ "threshold": 2.5,
+ "auto_threshold": 2.5,
+ "tests": 2961,
+ "selected_atoms": 131,
+ "selected_atoms_shuffled": 0,
+ "families": [
+  {
+   "lead": "T|🏛 TR|E RD#2 [t]",
+   "d0": 0.898,
+   "sign": 1,
+   "members": [
+    "T|🏛 TR|E RD#2 [t]",
+    "T|🏛 ფაზა·ტიპი|E RD#2 [t]",
+    "T|🏛 TR|E RD#2 [t-5..t]",
+    "T|🏛 ფაზა·ტიპი|E RD#2 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|BUY|buy≥80 [t]",
+   "d0": 0.884,
+   "sign": 1,
+   "members": [
+    "T|BUY|buy≥80 [t]"
+   ]
+  },
+  {
+   "lead": "T|💥1H|b🟦 [t]",
+   "d0": -0.843,
+   "sign": -1,
+   "members": [
+    "T|💥1H|b🟦 [t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 ფაზა·ტიპი|D RD#2 [t-5..t]",
+   "d0": 0.743,
+   "sign": 1,
+   "members": [
+    "T|🏛 ფაზა·ტიპი|D RD#2 [t-5..t]",
+    "T|🏛 TR|SOW→RD [t-5..t]"
+   ]
+  },
+  {
+   "lead": "⟲ROW:rs_pair=1 [t]",
+   "d0": 0.741,
+   "sign": 1,
+   "members": [
+    "⟲ROW:rs_pair=1 [t]"
+   ]
+  },
+  {
+   "lead": "sig_cisd_plus_struct [t-5..t]",
+   "d0": 0.705,
+   "sign": 1,
+   "members": [
+    "sig_cisd_plus_struct [t-5..t]",
+    "v4:_ci_ps [t-5..t]"
+   ]
+  },
+  {
+   "lead": "📶W:MA200↓ [t-5..t]",
+   "d0": 0.694,
+   "sign": 1,
+   "members": [
+    "📶W:MA200↓ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "📶:RBT↑q1 [t-5..t]",
+   "d0": -0.659,
+   "sign": -1,
+   "members": [
+    "📶:RBT↑q1 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|BUY|buy≥80 [t-5..t]",
+   "d0": 0.628,
+   "sign": 1,
+   "members": [
+    "T|BUY|buy≥80 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:uf_edge_atmr [t-5..t]",
+   "d0": 0.623,
+   "sign": 1,
+   "members": [
+    "v4:uf_edge_atmr [t-5..t]",
+    "v4:x_edge_atmr [t-5..t]",
+    "EDGE:Atomic-R [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🎬 მოქმედება|🎬3★ [t]",
+   "d0": 0.615,
+   "sign": 1,
+   "members": [
+    "T|🎬 მოქმედება|🎬3★ [t]"
+   ]
+  },
+  {
+   "lead": "📶:2BR↑ [t-5..t]",
+   "d0": 0.597,
+   "sign": 1,
+   "members": [
+    "📶:2BR↑ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=🏆 [t]",
+   "d0": 0.596,
+   "sign": 1,
+   "members": [
+    "T|SHAPE|shape_legs=🏆 [t]"
+   ]
+  },
+  {
+   "lead": "T|OVD|ovdmap_event_k=27 [t]",
+   "d0": 0.581,
+   "sign": 1,
+   "members": [
+    "T|OVD|ovdmap_event_k=27 [t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|D ↓M [t]",
+   "d0": -0.569,
+   "sign": -1,
+   "members": [
+    "T|🏛 TR|D ↓M [t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|E D✗ [t]",
+   "d0": 0.559,
+   "sign": 1,
+   "members": [
+    "T|🏛 TR|E D✗ [t]",
+    "T|🏛 ფაზა·ტიპი|E D✗ [t]",
+    "T|🏛 TR|E D✗ [t-5..t]",
+    "T|🏛 ფაზა·ტიპი|E D✗ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_vol7_m5_sg4 [t-5..t]",
+   "d0": -0.549,
+   "sign": -1,
+   "members": [
+    "v4:x_vol7_m5_sg4 [t-5..t]",
+    "T|VOL7|vol7_label=M5·σ4 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=🏆 [t-5..t]",
+   "d0": 0.543,
+   "sign": 1,
+   "members": [
+    "T|SHAPE|shape_legs=🏆 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|C ↓M [t]",
+   "d0": -0.54,
+   "sign": -1,
+   "members": [
+    "T|🏛 TR|C ↓M [t]"
+   ]
+  },
+  {
+   "lead": "v4:uf_edge_h1b [t-5..t]",
+   "d0": 0.534,
+   "sign": 1,
+   "members": [
+    "v4:uf_edge_h1b [t-5..t]",
+    "v4:x_edge_h1b [t-5..t]",
+    "EDGE:H1-bottom [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=🧱💨🏆 [t]",
+   "d0": -0.533,
+   "sign": -1,
+   "members": [
+    "T|SHAPE|shape_legs=🧱💨🏆 [t]"
+   ]
+  },
+  {
+   "lead": "TOP·58:top_p_gg3_dr [t]",
+   "d0": 0.514,
+   "sign": 1,
+   "members": [
+    "TOP·58:top_p_gg3_dr [t]"
+   ]
+  },
+  {
+   "lead": "📶W:OB↓q1 [t-5..t]",
+   "d0": -0.51,
+   "sign": -1,
+   "members": [
+    "📶W:OB↓q1 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_vol7_m2_sg0 [t-5..t]",
+   "d0": 0.506,
+   "sign": 1,
+   "members": [
+    "v4:x_vol7_m2_sg0 [t-5..t]",
+    "T|VOL7|vol7_label=M2·σ0 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "⟲ROW:rs_pair=1 [t-5..t]",
+   "d0": 0.497,
+   "sign": 1,
+   "members": [
+    "⟲ROW:rs_pair=1 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|💥1H|b🟦 [t-5..t]",
+   "d0": -0.49,
+   "sign": -1,
+   "members": [
+    "T|💥1H|b🟦 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "sig_sc [t-5..t]",
+   "d0": -0.486,
+   "sign": -1,
+   "members": [
+    "sig_sc [t-5..t]",
+    "v4:sc [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🎬 მოქმედება|🎬2·RSI [t]",
+   "d0": 0.474,
+   "sign": 1,
+   "members": [
+    "T|🎬 მოქმედება|🎬2·RSI [t]"
+   ]
+  },
+  {
+   "lead": "EDGE:Zone-Retest🕐DR [t]",
+   "d0": 0.468,
+   "sign": 1,
+   "members": [
+    "EDGE:Zone-Retest🕐DR [t]"
+   ]
+  },
+  {
+   "lead": "bar_line5:VR-PS-R2L [t]",
+   "d0": 0.465,
+   "sign": 1,
+   "members": [
+    "bar_line5:VR-PS-R2L [t]"
+   ]
+  },
+  {
+   "lead": "T|ACC-exit|BO_NOW [t-5..t]",
+   "d0": -0.454,
+   "sign": -1,
+   "members": [
+    "T|ACC-exit|BO_NOW [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|RSI|rsi<30 [t]",
+   "d0": 0.449,
+   "sign": 1,
+   "members": [
+    "T|RSI|rsi<30 [t]"
+   ]
+  },
+  {
+   "lead": "EDGE:🎯Confluence≥4 [t]",
+   "d0": 0.448,
+   "sign": 1,
+   "members": [
+    "EDGE:🎯Confluence≥4 [t]",
+    "v4:uf_edge_conf4 [t]",
+    "v4:x_edge_conf4 [t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|E RA✗ [t]",
+   "d0": -0.446,
+   "sign": -1,
+   "members": [
+    "T|🏛 TR|E RA✗ [t]",
+    "T|🏛 ფაზა·ტიპი|E RA✗ [t]",
+    "T|🏛 TR|E RA✗ [t-5..t]",
+    "T|🏛 ფაზა·ტიპი|E RA✗ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "📶W:IB↓q3 [t-5..t]",
+   "d0": -0.444,
+   "sign": -1,
+   "members": [
+    "📶W:IB↓q3 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_vol7_m3_sg6 [t-5..t]",
+   "d0": -0.44,
+   "sign": -1,
+   "members": [
+    "v4:x_vol7_m3_sg6 [t-5..t]",
+    "T|VOL7|vol7_label=M3·σ6 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=📍🧱💨 [t-5..t]",
+   "d0": 0.438,
+   "sign": 1,
+   "members": [
+    "T|SHAPE|shape_legs=📍🧱💨 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=🧱🎯 [t]",
+   "d0": -0.437,
+   "sign": -1,
+   "members": [
+    "T|SHAPE|shape_legs=🧱🎯 [t]"
+   ]
+  },
+  {
+   "lead": "bar_gap_range:G1-V [t-5..t]",
+   "d0": -0.434,
+   "sign": -1,
+   "members": [
+    "bar_gap_range:G1-V [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🎬 მოქმედება|🎬2·RSI [t-5..t]",
+   "d0": 0.429,
+   "sign": 1,
+   "members": [
+    "T|🎬 მოქმედება|🎬2·RSI [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=📍 [t]",
+   "d0": 0.428,
+   "sign": 1,
+   "members": [
+    "T|SHAPE|shape_legs=📍 [t]"
+   ]
+  },
+  {
+   "lead": "T|UV3|uv3≥30 [t]",
+   "d0": 0.411,
+   "sign": 1,
+   "members": [
+    "T|UV3|uv3≥30 [t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|C ↑U [t-5..t]",
+   "d0": -0.405,
+   "sign": -1,
+   "members": [
+    "T|🏛 TR|C ↑U [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 ფაზა·ტიპი|C RD#1? [t]",
+   "d0": -0.402,
+   "sign": -1,
+   "members": [
+    "T|🏛 ფაზა·ტიპი|C RD#1? [t]",
+    "T|🏛 ფაზა·ტიპი|C RD#1? [t-5..t]"
+   ]
+  },
+  {
+   "lead": "EDGE:🎯Confluence≥4 [t-5..t]",
+   "d0": 0.398,
+   "sign": 1,
+   "members": [
+    "EDGE:🎯Confluence≥4 [t-5..t]",
+    "v4:uf_edge_conf4 [t-5..t]",
+    "v4:x_edge_conf4 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=📍 [t-5..t]",
+   "d0": 0.386,
+   "sign": 1,
+   "members": [
+    "T|SHAPE|shape_legs=📍 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|RSI|rsi<30 [t-5..t]",
+   "d0": 0.383,
+   "sign": 1,
+   "members": [
+    "T|RSI|rsi<30 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "EDGE:ZRT🟢L46🔵dw [t-5..t]",
+   "d0": 0.382,
+   "sign": 1,
+   "members": [
+    "EDGE:ZRT🟢L46🔵dw [t-5..t]",
+    "v4:uf_edge_zrt_l46 [t-5..t]",
+    "v4:x_edge_zrt_l46 [t-5..t]",
+    "EDGE:ZRT🟢L46 [t-5..t]",
+    "EDGE:ZRT🟢🔎iv [t-5..t]"
+   ]
+  },
+  {
+   "lead": "TOP·58:top_s_dr [t]",
+   "d0": 0.377,
+   "sign": 1,
+   "members": [
+    "TOP·58:top_s_dr [t]"
+   ]
+  },
+  {
+   "lead": "v4:uf_edge_h1dr [t]",
+   "d0": 0.369,
+   "sign": 1,
+   "members": [
+    "v4:uf_edge_h1dr [t]",
+    "v4:x_edge_h1dr [t]"
+   ]
+  },
+  {
+   "lead": "v4:vol7_m6 [t-5..t]",
+   "d0": -0.365,
+   "sign": -1,
+   "members": [
+    "v4:vol7_m6 [t-5..t]",
+    "T|VOL7|vol7_m6 [t-5..t]",
+    "T|VOL7|vol7_mr=6 [t-5..t]",
+    "v4:x_vol7_m6_sg6 [t-5..t]",
+    "T|VOL7|vol7_label=M6·σ6 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "EDGE:🎯Confluence≥3 [t]",
+   "d0": 0.359,
+   "sign": 1,
+   "members": [
+    "EDGE:🎯Confluence≥3 [t]"
+   ]
+  },
+  {
+   "lead": "EDGE:🎯Cluster🏆RS [t-5..t]",
+   "d0": 0.354,
+   "sign": 1,
+   "members": [
+    "EDGE:🎯Cluster🏆RS [t-5..t]"
+   ]
+  },
+  {
+   "lead": "bar_gap_range:G3-C [t-5..t]",
+   "d0": -0.353,
+   "sign": -1,
+   "members": [
+    "bar_gap_range:G3-C [t-5..t]"
+   ]
+  },
+  {
+   "lead": "RITA:BRK [t]",
+   "d0": 0.352,
+   "sign": 1,
+   "members": [
+    "RITA:BRK [t]"
+   ]
+  },
+  {
+   "lead": "U/DN:DN9 [t-5..t]",
+   "d0": -0.35,
+   "sign": -1,
+   "members": [
+    "U/DN:DN9 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:d_spring [t-5..t]",
+   "d0": 0.344,
+   "sign": 1,
+   "members": [
+    "v4:d_spring [t-5..t]"
+   ]
+  },
+  {
+   "lead": "TOP·58:top_p_gg3_dr [t-5..t]",
+   "d0": 0.338,
+   "sign": 1,
+   "members": [
+    "TOP·58:top_p_gg3_dr [t-5..t]"
+   ]
+  },
+  {
+   "lead": "bar_line5:VR-PS-R2L [t-5..t]",
+   "d0": 0.338,
+   "sign": 1,
+   "members": [
+    "bar_line5:VR-PS-R2L [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=🧱⛔🎯 [t-5..t]",
+   "d0": -0.334,
+   "sign": -1,
+   "members": [
+    "T|SHAPE|shape_legs=🧱⛔🎯 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "ult_sig:260308 [t-5..t]",
+   "d0": -0.33,
+   "sign": -1,
+   "members": [
+    "ult_sig:260308 [t-5..t]",
+    "sig_260308 [t-5..t]",
+    "v4:sig_260308 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🎬 მოქმედება|🎬3★ [t-5..t]",
+   "d0": 0.329,
+   "sign": 1,
+   "members": [
+    "T|🎬 მოქმედება|🎬3★ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "⟲ROW:rs_ovd=2 [t]",
+   "d0": 0.322,
+   "sign": 1,
+   "members": [
+    "⟲ROW:rs_ovd=2 [t]"
+   ]
+  },
+  {
+   "lead": "🔄W:W9 [t-5..t]",
+   "d0": 0.318,
+   "sign": 1,
+   "members": [
+    "🔄W:W9 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "TOP·58:top_s_c3 [t]",
+   "d0": 0.316,
+   "sign": 1,
+   "members": [
+    "TOP·58:top_s_c3 [t]"
+   ]
+  },
+  {
+   "lead": "EDGE:🎯Confluence≥3 [t-5..t]",
+   "d0": 0.309,
+   "sign": 1,
+   "members": [
+    "EDGE:🎯Confluence≥3 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=🧱🎯 [t-5..t]",
+   "d0": -0.296,
+   "sign": -1,
+   "members": [
+    "T|SHAPE|shape_legs=🧱🎯 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "📶W:MA50✓↑ [t-5..t]",
+   "d0": -0.294,
+   "sign": -1,
+   "members": [
+    "📶W:MA50✓↑ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_vol7_m2_sg1 [t]",
+   "d0": 0.29,
+   "sign": 1,
+   "members": [
+    "v4:x_vol7_m2_sg1 [t]",
+    "T|VOL7|vol7_label=M2·σ1 [t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|UT [t-5..t]",
+   "d0": -0.286,
+   "sign": -1,
+   "members": [
+    "T|🏛 TR|UT [t-5..t]"
+   ]
+  },
+  {
+   "lead": "EDGE:QZ-Capit🔵dwell [t-5..t]",
+   "d0": 0.283,
+   "sign": 1,
+   "members": [
+    "EDGE:QZ-Capit🔵dwell [t-5..t]",
+    "EDGE:QZ-Capit-Rev [t-5..t]",
+    "v4:uf_edge_qzc [t-5..t]",
+    "v4:x_edge_qzc [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|UV3|uv3≥30 [t-5..t]",
+   "d0": 0.283,
+   "sign": 1,
+   "members": [
+    "T|UV3|uv3≥30 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:ovdmap_nm [t]",
+   "d0": 0.272,
+   "sign": 1,
+   "members": [
+    "v4:ovdmap_nm [t]",
+    "T|OVD|ovdmap_nm [t]",
+    "T|OVD|ovdmap_tokens=NM? [t]"
+   ]
+  },
+  {
+   "lead": "📶:BB↑ [t-5..t]",
+   "d0": 0.266,
+   "sign": 1,
+   "members": [
+    "📶:BB↑ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|SC… [t]",
+   "d0": 0.261,
+   "sign": 1,
+   "members": [
+    "T|🏛 TR|SC… [t]"
+   ]
+  },
+  {
+   "lead": "📶:CCI↑ [t]",
+   "d0": -0.261,
+   "sign": -1,
+   "members": [
+    "📶:CCI↑ [t]"
+   ]
+  },
+  {
+   "lead": "⟲ROW:rs_phys=1 [t]",
+   "d0": 0.255,
+   "sign": 1,
+   "members": [
+    "⟲ROW:rs_phys=1 [t]"
+   ]
+  },
+  {
+   "lead": "v4:uf_edge_h1dr [t-5..t]",
+   "d0": 0.247,
+   "sign": 1,
+   "members": [
+    "v4:uf_edge_h1dr [t-5..t]",
+    "v4:x_edge_h1dr [t-5..t]",
+    "EDGE:Zone-Retest🕐DR [t-5..t]",
+    "TOP·58:top_s_dr [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:_rsi_os [t-5..t]",
+   "d0": 0.235,
+   "sign": 1,
+   "members": [
+    "v4:_rsi_os [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|V4|V4 <-10 [t-5..t]",
+   "d0": 0.224,
+   "sign": 1,
+   "members": [
+    "T|V4|V4 <-10 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "P:rsi=0 [t]",
+   "d0": 0.21,
+   "sign": 1,
+   "members": [
+    "P:rsi=0 [t]"
+   ]
+  },
+  {
+   "lead": "📶:CCI↓ [t-5..t]",
+   "d0": 0.207,
+   "sign": 1,
+   "members": [
+    "📶:CCI↓ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:ovdmap_nm [t-5..t]",
+   "d0": 0.205,
+   "sign": 1,
+   "members": [
+    "v4:ovdmap_nm [t-5..t]",
+    "T|OVD|ovdmap_nm [t-5..t]",
+    "T|OVD|ovdmap_tokens=NM? [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_turn_echo_3 [t-5..t]",
+   "d0": 0.203,
+   "sign": 1,
+   "members": [
+    "v4:x_turn_echo_3 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "TOP·58:top_s_hilo [t]",
+   "d0": 0.201,
+   "sign": 1,
+   "members": [
+    "TOP·58:top_s_hilo [t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 85,
+  "up_fams": 59,
+  "dn_fams": 26,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.475,
+     "none": 0.46,
+     "dn": 0.065
+    },
+    "up": {
+     "n": 113852,
+     "days": 2248,
+     "d_mean": 0.199,
+     "d_median": 0.149,
+     "win": 54.5,
+     "win_none": 53.8,
+     "raw_vs_mkt": 0.204,
+     "raw_vs_mkt_none": 0.009,
+     "liquid_d_mean": 0.199,
+     "liquid_n": 113852
+    },
+    "dn": {
+     "n": 15546,
+     "days": 2011,
+     "d_mean": -0.567,
+     "d_median": -0.397,
+     "win": 50.8,
+     "win_none": 53.8,
+     "raw_vs_mkt": -0.556,
+     "raw_vs_mkt_none": 0.009,
+     "liquid_d_mean": -0.567,
+     "liquid_n": 15546
+    }
+   },
+   "1": {
+    "share": {
+     "up": 0.447,
+     "none": 0.489,
+     "dn": 0.064
+    },
+    "up": {
+     "n": 89226,
+     "days": 2251,
+     "d_mean": 0.053,
+     "d_median": 0.038,
+     "win": 56.0,
+     "win_none": 54.1,
+     "raw_vs_mkt": 0.083,
+     "raw_vs_mkt_none": 0.032,
+     "liquid_d_mean": 0.053,
+     "liquid_n": 89226
+    },
+    "dn": {
+     "n": 12715,
+     "days": 2065,
+     "d_mean": -0.166,
+     "d_median": -0.098,
+     "win": 53.0,
+     "win_none": 54.1,
+     "raw_vs_mkt": -0.142,
+     "raw_vs_mkt_none": 0.032,
+     "liquid_d_mean": -0.166,
+     "liquid_n": 12715
+    }
+   },
+   "2": {
+    "share": {
+     "up": 0.471,
+     "none": 0.471,
+     "dn": 0.058
+    },
+    "up": {
+     "n": 47402,
+     "days": 1193,
+     "d_mean": 0.008,
+     "d_median": 0.024,
+     "win": 53.5,
+     "win_none": 50.4,
+     "raw_vs_mkt": 0.017,
+     "raw_vs_mkt_none": -0.007,
+     "liquid_d_mean": 0.008,
+     "liquid_n": 47402
+    },
+    "dn": {
+     "n": 5855,
+     "days": 1039,
+     "d_mean": -0.345,
+     "d_median": -0.092,
+     "win": 49.3,
+     "win_none": 50.4,
+     "raw_vs_mkt": -0.342,
+     "raw_vs_mkt_none": -0.007,
+     "liquid_d_mean": -0.345,
+     "liquid_n": 5855
+    }
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-4": [
+     1363,
+     -1.052
+    ],
+    "-3": [
+     3661,
+     -0.746
+    ],
+    "-2": [
+     10522,
+     -0.528
+    ],
+    "-1": [
+     26181,
+     -0.231
+    ],
+    "0": [
+     49433,
+     -0.057
+    ],
+    "1": [
+     34753,
+     0.071
+    ],
+    "2": [
+     20901,
+     0.052
+    ],
+    "3": [
+     13933,
+     -0.06
+    ],
+    "4": [
+     79018,
+     0.201
+    ]
+   },
+   "1": {
+    "-4": [
+     1194,
+     -0.293
+    ],
+    "-3": [
+     2844,
+     -0.475
+    ],
+    "-2": [
+     8677,
+     -0.067
+    ],
+    "-1": [
+     22506,
+     -0.065
+    ],
+    "0": [
+     44758,
+     -0.003
+    ],
+    "1": [
+     30274,
+     0.009
+    ],
+    "2": [
+     17411,
+     0.07
+    ],
+    "3": [
+     11476,
+     0.082
+    ],
+    "4": [
+     60339,
+     0.023
+    ]
+   },
+   "2": {
+    "-4": [
+     519,
+     -1.701
+    ],
+    "-3": [
+     1313,
+     -0.286
+    ],
+    "-2": [
+     4023,
+     -0.166
+    ],
+    "-1": [
+     10532,
+     0.188
+    ],
+    "0": [
+     21764,
+     -0.021
+    ],
+    "1": [
+     15179,
+     -0.05
+    ],
+    "2": [
+     9178,
+     -0.076
+    ],
+    "3": [
+     6353,
+     -0.057
+    ],
+    "4": [
+     31871,
+     0.07
+    ]
+   }
+  },
+  "years": {
+   "up": {
+    "2004": 0.32,
+    "2005": -0.18,
+    "2006": 0.33,
+    "2007": -0.06,
+    "2008": 0.58,
+    "2009": 0.04,
+    "2010": 0.15,
+    "2011": 0.35,
+    "2012": 0.11,
+    "2013": -0.09,
+    "2014": -0.29,
+    "2015": 0.09,
+    "2016": 0.07,
+    "2017": -0.02,
+    "2018": 0.23,
+    "2019": 0.2,
+    "2020": -0.07,
+    "2021": 0.51,
+    "2022": 0.29,
+    "2023": 0.2,
+    "2024": -0.3,
+    "2025": 0.21,
+    "2026": -0.41
+   },
+   "dn": {
+    "2004": -0.36,
+    "2005": -0.85,
+    "2006": -0.06,
+    "2007": -0.44,
+    "2008": -1.49,
+    "2009": -0.82,
+    "2010": -0.68,
+    "2011": -0.27,
+    "2012": -0.51,
+    "2013": -0.34,
+    "2014": -0.1,
+    "2015": -0.17,
+    "2016": -0.12,
+    "2017": -0.03,
+    "2018": -0.19,
+    "2019": 0.24,
+    "2020": -0.09,
+    "2021": -0.66,
+    "2022": -0.29,
+    "2023": -0.13,
+    "2024": -0.81,
+    "2025": -0.08,
+    "2026": -0.41
+   }
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     239765,
+     0.0
+    ]
+   },
+   "1": {
+    "0": [
+     199479,
+     -0.0
+    ]
+   },
+   "2": {
+    "0": [
+     100732,
+     0.0
+    ]
+   }
+  }
+ },
+ "forced": null
+}

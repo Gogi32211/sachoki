@@ -1,0 +1,26 @@
+1h T1G  n=  317,358 pre  +1.13 pos  75.0 r +0.09 win 51.6 beat 5/23 | up n=632 pos 61 r +0.07 dn n=6,510 pos 68 r -0.14
+1h T1   n=  687,461 pre  +0.44 pos  62.7 r +0.11 win 51.8 beat 5/23 | up n=5,654 pos 20 r +0.08
+1h T2G  n=1,683,123 pre  +1.00 pos  72.7 r +0.12 win 51.8 beat 9/23 | up n=10,465 pos 68 r +0.22
+1h T2   n=2,424,812 pre  +0.86 pos  71.0 r +0.11 win 51.7 beat 7/23 | 
+1h T3   n=  756,369 pre  -0.14 pos  50.9 r +0.14 win 52.1 beat 15/23 | up n=36,973 pos 8 r +0.42
+1h T4   n=1,306,366 pre  +0.40 pos  62.7 r +0.11 win 51.8 beat 4/23 | 
+1h T5   n=  210,922 pre  -0.33 pos  46.1 r +0.13 win 52.3 beat 12/23 | 
+1h T6   n=  175,864 pre  +0.75 pos  71.2 r +0.09 win 51.6 beat 6/23 | dn n=5,496 pos 70 r +0.00
+1h T9   n=1,377,105 pre  -0.12 pos  51.4 r +0.11 win 51.8 beat 7/23 | up n=38,512 pos 7 r +0.38
+1h T10  n=   92,172 pre  +0.51 pos  66.1 r +0.11 win 52.1 beat 8/23 | up n=1,429 pos 82 r +0.09 dn n=338 pos 45 r -0.01
+1h T11  n=   32,426 pre  +0.39 pos  65.3 r +0.14 win 52.5 beat 10/23 | up n=5,255 pos 26 r +0.34
+1h T12  n=   91,993 pre  -0.28 pos  49.8 r +0.11 win 51.9 beat 10/23 | up n=1,304 pos 12 r -0.03 dn n=907 pos 18 r -0.01
+1h Z1G  n=  234,566 pre  -0.89 pos  37.2 r +0.11 win 51.7 beat 8/23 | up n=3,663 pos 0 r +0.34
+1h Z1   n=  614,472 pre  -0.11 pos  51.4 r +0.15 win 52.3 beat 17/23 | up n=9,858 pos 45 r +0.29
+1h Z2G  n=1,627,965 pre  -0.73 pos  38.7 r +0.15 win 52.2 beat 16/23 | up n=164,665 pos 0 r +0.39 dn n=12,240 pos 29 r +0.04
+1h Z2   n=2,395,205 pre  -0.56 pos  41.7 r +0.15 win 52.3 beat 18/23 | up n=179,387 pos 2 r +0.42 dn n=10,114 pos 48 r -0.06
+1h Z3   n=  787,464 pre  +0.46 pos  62.6 r +0.13 win 52.1 beat 15/23 | up n=18,533 pos 11 r +0.40
+1h Z4   n=1,228,691 pre  -0.08 pos  52.0 r +0.13 win 52.2 beat 13/23 | up n=21,938 pos 7 r +0.46
+1h Z5   n=  224,223 pre  +0.64 pos  67.8 r +0.08 win 51.5 beat 7/23 | 
+1h Z6   n=  298,443 pre  -0.23 pos  48.4 r +0.10 win 52.1 beat 7/23 | up n=3,975 pos 1 r +0.41
+1h Z7   n=  328,452 pre  +0.14 pos  59.4 r +0.08 win 52.1 beat 4/23 | up n=4,946 pos 19 r +0.33
+1h Z9   n=1,371,305 pre  +0.46 pos  63.0 r +0.11 win 51.8 beat 6/23 | up n=320 pos 62 r +0.48
+1h Z10  n=   96,123 pre  -0.14 pos  50.3 r +0.12 win 52.4 beat 9/23 | up n=3,189 pos 18 r +0.58
+1h Z11  n=  148,512 pre  +0.34 pos  59.9 r +0.09 win 51.6 beat 6/23 | up n=1,289 pos 9 r +0.11 dn n=414 pos 64 r -0.15
+1h Z12  n=   39,851 pre  -0.09 pos  51.8 r +0.09 win 52.0 beat 7/23 | up n=1,029 pos 58 r +0.08 dn n=3,143 pos 33 r -0.06
+market {'n': 18551243, 'pre': 0.16, 'pos': 56.9, 'low': 33.4, 'top': 31.2, 'r_med': 0.12, 'r_mean': 0.09, 'win': 52.0, 'worst': -1.24, 'best': 1.36, 'top_soon': 22.4, 'run_on': 7.3}
