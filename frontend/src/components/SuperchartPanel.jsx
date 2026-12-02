@@ -449,8 +449,9 @@ const PD_SEQ_CLS = {
 // ⇡ = ⚠️ Z10→T9 pair (2026-12-02, backend/tz_arrows.attach_pairs): display only, forward Z10T9_FWD_V1 reads 2029-12-31.
 // ★ (2026-12-02, user): 1D ↑ arrow on a bar whose ABC score A is in the top same-day decile (b.row_ad = 10) — 2021-26 descriptive:
 // ↑ alone +0.39, A10 alone +0.46, ↑ + A10 +0.83 (research_out/arrow_abc_desc); forward ARROW_ABC_FWD_V1.
-const tzStar = (b) => b.tz_arrow === 'up' && b.row_ad === 10
-const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '') + (b.tz_pair === 'Z10T9' ? '⇡' : '') + (tzStar(b) ? '★' : '')
+// user 2026-12-03: two levels by the raw ABC A score — ☆ A 15-19 (↑ +0.56), ★ A ≥ 20 (↑ +0.87); A 10-14 adds nothing (+0.35 vs +0.39 at 5-9).
+const tzStar = (b) => (b.tz_arrow !== 'up' || b.row_a == null ? '' : b.row_a >= 20 ? '★' : b.row_a >= 15 ? '☆' : '')
+const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '') + (b.tz_pair === 'Z10T9' ? '⇡' : '') + tzStar(b)
 // 🤫 ყუთი historical first-exit rates (2004-21, research_out/{zone,reacc}_dryup_v1/RESULT.json pooled): [up %, up % ordinary, down %, down % ordinary]
 // index 0 = the only quiet inside bar in 5 days (H1), 1 = the 2nd+ one (H2)
 const QBOX_STATS = {
@@ -482,7 +483,7 @@ const TZ_ARROW_INFO = {
 const TZ_ARROW_TITLE = (b) => (b?.tz_arrow
   ? `\n${(b.tz_arrow === 'up' && TZ_ARROW_INFO[b.tz]) || TZ_ARROW_GEN[b.tz]?.[b.tz_arrow] || ''}\nამ ბარზე: კარგი ოჯახები ${b.tz_arrow_n?.[0] ?? '?'} · ცუდი ${b.tz_arrow_n?.[1] ?? '?'} · ქულა ${b.tz_score ?? '?'}.`
   : '') + (b?.tz_pair && TZ_PAIR_INFO[b.tz_pair] ? `\n${TZ_PAIR_INFO[b.tz_pair]}` : '')
-  + (b && tzStar(b) ? `\n★ ABC A ზედა ათეულშია (A ${b.row_a}, ათეული 10). 2021-26 (აღწერითი, 20 დღე ბაზართან): ↑ მარტო +0.39 · A10 მარტო +0.46 · ↑ + A10 +0.83 (მედიანა +0.49), ყოველ წელს ↑ + A10 > ↑ დაბალი A-თი. forward-ტესტი ARROW_ABC_FWD_V1.` : '')
+  + (b && tzStar(b) ? `\n${tzStar(b)} ABC A = ${b.row_a} (ათეული ${b.row_ad ?? '?'}). 2021-26 (აღწერითი, 20 დღე ბაზართან), ↑ ისარი A-ს მიხედვით: A 5-9 +0.39 · A 10-14 +0.35 · ☆ A 15-19 +0.56 · ★ A ≥ 20 +0.87 (მედიანა +0.57). ↑ მე-10 ათეულში ყოველ წელს ჯობდა ↑-ს დაბალი A-თი. forward-ტესტი ARROW_ABC_FWD_V1 (მე-10 ათეული).` : '')
 const zAll = (b) => [
   b.tz?.startsWith('Z') ? [b.tz + tzArrow(b)] : [],
   (b.combo ?? []).filter(s => PREUP_SET.has(s)),
@@ -494,7 +495,7 @@ const tdAll = (b) => [
 ]
 const cappedTitle = (all) => (s, b) => {
   const hidden = capRow(...all(b))[1]
-  const arrow = /[↑↓⇡★]$/.test(s) && /^[TZ]/.test(s) ? TZ_ARROW_TITLE(b) : ''
+  const arrow = /[↑↓⇡★☆]$/.test(s) && /^[TZ]/.test(s) ? TZ_ARROW_TITLE(b) : ''
   return hidden.length || arrow ? `${s}${hidden.length ? `\nასევე: ${hidden.join(' · ')}` : ''}${arrow}` : undefined
 }
 
@@ -2559,7 +2560,9 @@ function ChipRow({ row, bars, hide }) {
                               ${row.chipCols === 2 && (si === 0 || [...s].length > 3) ? 'col-span-2' : ''} ${row.chipMark?.(s, b) ? row.chipMarkCls : row.chipCls(s, b)}`}
                   style={{ fontSize: row.chipCols === 2 ? 11 : 12 }}>
                   {row.chipMark?.(s, b) && <span className="mr-0.5 font-bold">{row.chipMark(s, b)}</span>}
-                  {s}
+                  {/[★☆]$/.test(s)
+                    ? <>{s.slice(0, -1)}<span className="text-amber-300 font-bold" style={{ fontSize: '1.45em', lineHeight: 0.8, marginLeft: 1 }}>{s.slice(-1)}</span></>
+                    : s}
                 </span>
               ))}
             </div>
