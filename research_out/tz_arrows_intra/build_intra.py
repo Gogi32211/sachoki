@@ -16,7 +16,8 @@ TF = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__)); ROOT = "/Users
 from analytics import paths
 from analytics.engine import Store
 from signal_engine import compute_signals, SIG_NAMES
-K_BACK, K_FWD = {"4h": (31, 11), "1h": (10, 4)}[TF]          # lake days loaded before / after a universe day (60-bar look-back, 20-bar outcome)
+K_BACK, K_FWD = {"4h": (31, 11), "1h": (10, 4), "15m": (4, 2)}[TF]   # lake days loaded before / after a universe day (60-bar look-back, 20-bar outcome)
+TOPN = {"4h": 500, "1h": 500, "15m": 150}[TF]   # 15m (2026-12-03, PLAN_15M.md): previous-day liquid-150 — 500 names would be ~73 M bars, too big for 16 GB
 HIST = f"/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/hist_{TF}.duckdb"; NEW = f"/Volumes/QUANT_RESEARCH/source_data/massive/bars_from_1m/{TF}"
 os.makedirs(f"{H}/data", exist_ok=True); t0 = time.time()
 def log(*a): print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)
@@ -26,7 +27,7 @@ elig = pd.read_parquet(paths.OUTCOMES, columns=["eligible"]).eligible.to_numpy(b
 B = pd.read_parquet(paths.BARS, columns=["sym", "close", "avg_vol_20d"])
 tick = B.sym.astype(str).str.split("~").str[0].to_numpy(); lc = B.close.to_numpy(float); av = B.avg_vol_20d.to_numpy(float); del B
 rk = pd.Series(lc * av).where(elig & np.isfinite(lc * av)).groupby(day).rank(ascending=False, method="first").to_numpy()
-L5 = elig & (rk <= 500)
+L5 = elig & (rk <= TOPN)
 same_next = np.r_[tid[1:] == tid[:-1], False]
 uni = np.zeros(N, bool); uni[1:] = L5[:-1] & same_next[:-1]            # universe day = the day AFTER a liquid-500 day (same chain)
 uni &= dstr[day] >= "2003-10-01"
