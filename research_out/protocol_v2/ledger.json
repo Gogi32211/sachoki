@@ -2607,6 +2607,17 @@
   }
  },
  {
+  "dir": "reacc_dryup_v1",
+  "name": "REACC_DRYUP_V1",
+  "sealed": "2026-12-02",
+  "seal": "e1d7afdfa9385612",
+  "k": 4,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "reacc_tight_v1",
   "name": "REACC_TIGHT_V1",
   "sealed": "2026-11-22",
