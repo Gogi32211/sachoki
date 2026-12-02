@@ -448,6 +448,12 @@ const PD_SEQ_CLS = {
 // ↑/↓ T/Z arrows (2026-12-02, backend/tz_arrows.py): the code chip carries the arrow of its bar.
 // ⇡ = ⚠️ Z10→T9 pair (2026-12-02, backend/tz_arrows.attach_pairs): display only, forward Z10T9_FWD_V1 reads 2029-12-31.
 const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '') + (b.tz_pair === 'Z10T9' ? '⇡' : '')
+// 🤫 ყუთი historical first-exit rates (2004-21, research_out/{zone,reacc}_dryup_v1/RESULT.json pooled): [up %, up % ordinary, down %, down % ordinary]
+// index 0 = the only quiet inside bar in 5 days (H1), 1 = the 2nd+ one (H2)
+const QBOX_STATS = {
+  fall: [[61.2, 56.4, 32.3, 37.8], [56.6, 55.5, 36.4, 38.8]],
+  reacc: [[64.5, 60.4, 26.9, 31.3], [62.0, 60.3, 28.4, 31.4]],
+}
 const TZ_PAIR_INFO = {
   Z10T9: '⚠️ Z10→T9 ⇡ — საცდელი. წინა ბარი Z10 (წითელი, სხეული წინა წითლის შიგნით), ეს ბარი T9 (მწვანე, სხეული Z10-ის შიგნით): ' +
       'ზოლი ვიწროვდება და სხეულის ძირი აღარ ეცემა. დალუქულ ტესტზე (ZFLOOR_COIL_V1) პირველივე შემოწმებაზე ჩავარდა: 2004-12-ში ცალ შიდა ბარს თითქმის არ ჯობდა (+0.03). ' +
@@ -694,6 +700,25 @@ const ROWS = [
       return pass ? 'bg-red-800 text-red-100 font-bold' : (z ? 'bg-red-900 text-red-200' : 'bg-green-900 text-green-200')
     },
   })),
+  // 🤫 ყუთი (2026-12-02, user "ki, chartze mianishnebad gamoachine"): a quiet inside bar (Z9 T10 Z10 T9, volume ≤ 0.6 × 20-day mean)
+  // inside a 15-day box after a fall or near the high (backend/quiet_box.py). Chip = how often the box's first exit was UP in 2004-21
+  // (ZONE_DRYUP_V1 / REACC_DRYUP_V1). Returns ≈ the box's ordinary days (both 0/4) — a direction hint, not a signal.
+  {
+    key: 'qbox',
+    label: '🤫 ყუთი',
+    getSigs: (b) => (b.qbox ? [`🤫${QBOX_STATS[b.qbox[0]][b.qbox[5] > 1 ? 1 : 0][0]}%`] : []),
+    sigTitle: (s, b) => {
+      if (!b?.qbox) return ''
+      const [kind, cd, rv, lo, hi, nth] = b.qbox; const [up, upx, dn, dnx] = QBOX_STATS[kind][nth > 1 ? 1 : 0]
+      const dt = new Date(`${String(b.date).slice(0, 10)}T12:00:00Z`); const mo = dt.getUTCMonth() + 1, dd = dt.getUTCDate()
+      const half = (mo === 11 && dt.getUTCDay() === 5 && dd >= 23 && dd <= 29) || (mo === 12 && dd === 24) || (mo === 7 && dd === 3)
+      return (half ? '⚠️ ნახევარი სავაჭრო დღეა — დაბალი მოცულობა კალენდრის ბრალია, არა მყიდველის/გამყიდველის.\n' : '') + `🤫 მშვიდი შიდა ბარი ${kind === 'fall' ? 'ვარდნის შემდეგ ზონაში' : 'ზრდის შემდეგ ბაზაში (მაქსიმუმთან ახლოს)'} — ${cd}, მოცულობა ${rv}× 20-დღიან საშუალოსთან${nth > 1 ? ` (${nth}-ე ასეთი ბარი 5 დღეში)` : ''}.\n` +
+        `ყუთი (15 დღის დახურვები): ${lo.toFixed(2)} – ${hi.toFixed(2)}.\n` +
+        `2004-21-ში ასეთი ბარის შემდეგ ყუთიდან პირველი გასვლა 20 დღეში: ზემოთ ${up}% (ჩვეულებრივ ${upx}%), ქვემოთ ${dn}% (ჩვეულებრივ ${dnx}%).\n` +
+        `20-დღიანი შედეგი ≈ ყუთის ჩვეულებრივი დღეები (${kind === 'fall' ? 'ZONE_DRYUP_V1' : 'REACC_DRYUP_V1'}, 0/4) — მიმართულების მინიშნება, არა სიგნალი.`
+    },
+    chipCls: (s, b) => (b?.qbox?.[0] === 'reacc' ? 'bg-emerald-950 text-emerald-200' : 'bg-slate-800 text-slate-200'),
+  },
   {
     key: 'l',
     label: 'L',
@@ -4450,6 +4475,7 @@ export default function SuperchartPanel({
                   add('tzm', 'TZ M', (tf === '1d' && ROWS.filter(r => r.key === 'tzm').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('tz4h', 'TZ 4H', (tf === '1d' && ROWS.filter(r => r.key === 'tz4h').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('tz1h', 'TZ 1H', (tf === '1d' && ROWS.filter(r => r.key === 'tz1h').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('qbox', '🤫 ყუთი', (tf === '1d' && ROWS.filter(r => r.key === 'qbox').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('l', 'L', ROWS.filter(r => r.key === 'l').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
                   /* ▭ sits directly under L, where it was asked for. Reads bars, not
                      barsPhys — bar_body_wick comes from /api/bar_signals already. */
@@ -4934,7 +4960,7 @@ export default function SuperchartPanel({
                      that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                      (2026-09-23) were both added with their own dedicated render line and BOTH
                      were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
-                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'tzw', 'tzm', 'tz4h', 'tz1h', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v4u', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'tzw', 'tzm', 'tz4h', 'tz1h', 'qbox', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v4u', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
                     add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} hide={rowLayout?.hideChips?.[row.key]} />)
                   /* ULTRA row — computed per-bar (independent confluence ranking) */
                   /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */

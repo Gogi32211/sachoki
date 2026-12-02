@@ -7749,6 +7749,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _tzai_attach(result, ticker)
         except Exception:
             log.debug("tz arrows 4H/1H attach skipped", exc_info=True)
+        # 🤫 ყუთი (2026-12-02, user "chartze mianishnebad gamoachine"): a quiet inside bar inside a box after a fall / near the high —
+        # the box's first exit leans up (ZONE_DRYUP_V1 / REACC_DRYUP_V1, both 0/4 on returns). backend/quiet_box.py, data/quiet_box.parquet.
+        try:
+            from quiet_box import attach_bars as _qbox_attach
+            _qbox_attach(result, ticker)
+        except Exception:
+            log.debug("quiet box attach skipped", exc_info=True)
         # 🔺P(HL) (2026-11-04, user "superchartze da tableshic"): on a real-time candidate higher low, the 20-year chance the bar
         # becomes a confirmed HL pivot (and HL → HH), from its 3-bar TZ+L sequence — backend/phl.py. Context only:
         # EDGE_PROBABLE_HL_V1 0/3 NULL (calibrates, but buying on it does not beat the setup average).

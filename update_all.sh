@@ -452,6 +452,11 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   echo "──── ↑↓ T/Z 4H·1H arrows store  ($(date '+%T')) ────"
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python tz_arrows_intra.py build | tail -1 ) \
     || echo "  ⚠ T/Z 4H·1H arrows store failed (yesterday's stays)"
+  # 🤫 ყუთი (2026-12-02, user 'chartze mianishnebad gamoachine'): quiet inside bars inside a box after a fall / near the high
+  # (ZONE_DRYUP_V1 / REACC_DRYUP_V1 direction hint) → data/quiet_box.parquet since 2018. ~25 s. Non-fatal.
+  echo "──── 🤫 quiet box store  ($(date '+%T')) ────"
+  ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python quiet_box.py build | tail -1 ) \
+    || echo "  ⚠ quiet box store failed (yesterday's stays)"
 fi
 
 # ── FINAL STATUS ──────────────────────────────────────────────────────────────────────────────
