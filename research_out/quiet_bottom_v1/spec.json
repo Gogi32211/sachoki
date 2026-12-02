@@ -1,0 +1,40 @@
+{
+ "name": "QUIET_BOTTOM_V1",
+ "sealed": "2026-12-02",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-02 on USAR (−80 % from the high, then 11-24 Z2G 0.78 · 11-25 T5 0.78 · 11-27 Z5 0.53 half-day · 11-30 T3 0.89, closes 6.59-6.75, then 12-01 T2G +8 % 1.40 and 12-02 +11.8 %): 'iqneb es unda vnaxot 4 mSvidi dge fskerze?' → 5-line plan → 'ki, daiwye'",
+ "question": "After a deep fall, do 4 quiet days in a row on stuck closes at the bottom (H1), and the first volume thrust out of such a base (H2), beat the market over 20 days — and beat the same deep-fall days / thrusts without a quiet base?",
+ "prior_art": [
+  "🧊 Coil-Floor (live WEAK edge): Z-absorption at the floor of a held 25-bar base + RS + RSI<40 — overlap reported, not tested.",
+  "REACC_TIGHT_V1 (0/2): narrow box after re-accumulation, MINE +0.85 → VERIFY +0.03.",
+  "MDRY_RALLY_V1 (0/3): dry (low-volume) rally NULL.",
+  "LOWVOL_BARS_V1 (today, 0/6): a single quiet bar → SMALLER next moves (lift 0.92), direction ≈ 0.",
+  "Deep falls rebound on their own ('buy weakness'), so the deep-fall control decides the first test."
+ ],
+ "data": "Analytics lake daily bars, same chain (Store.tid); codes = signal_engine on (t−1, t) pairs (T code for the thrust); events.py builds every flag WITHOUT outcomes. Universe = eligible lake rows with close >= $3 (not liquid-500: deep falls live in small names, e.g. USAR).",
+ "definitions": {
+  "deep_fall": "close[t] <= 0.70 × max(close t−60..t) AND (close − min60) / (max60 − min60) <= 0.10",
+  "rvol": "volume[t] / mean(volume t−20..t−1)",
+  "quiet": "rvol <= 0.9",
+  "half_days": "day after Thanksgiving, Dec 24, Jul 3 — NEUTRAL (skipped: neither counted nor breaking the streak)",
+  "tight": "max − min of the streak's closes <= 1 × atr_14[t]",
+  "H1_event": "the day a quiet tight streak first reaches 4 days (one per episode), deep_fall at t",
+  "C1_control": "deep_fall days (not half-days) whose quiet streak < 2",
+  "H2_event": "first day within 10 days after an H1 base with a T code, rvol >= 1.2 and close > the base's max close; deep_fall at t−1",
+  "C2_control": "T code, rvol >= 1.2, close > max of the previous 4 closes, deep_fall at t−1, no quiet streak >= 2 in t−10..t−1"
+ },
+ "measure": {
+  "h20": "close[t+20] / open[t+1] − 1 (%), same chain",
+  "M20": "h20 − same-day mean h20 of universe rows not in the arm (decides)",
+  "A20": "h20 − same-day × price band × ATR-quintile mean h20 of universe rows",
+  "D_ctrl": "mean over arm rows of (A20 − cell mean A20 of the control), cell = year × ATR quintile × price band"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-30"],
+             "note": "the 20-day horizon must end inside the window; HOLDOUT reported, not required (the idea came from a 2026 USAR chart)"},
+ "tests": {"H1": "quiet bottom base, 4th day: M20 > 0 (booster)", "H2": "first thrust out of a quiet bottom base: M20 > 0 (booster)", "k": 2, "alpha": 0.025},
+ "first_test": "MINE only, final per hypothesis: STOP if D_ctrl < +0.19",
+ "bar": "SUPPORTED = not STOP AND pooled MINE+VERIFY M20 >= +0.19 AND stationary block bound (mean block 20 d, 5000 draws) > 0 at alpha AND VERIFY M20 > 0 AND >= 200 days AND >= 100 tickers; WEAK = not STOP AND M20 >= +0.095 AND day-cluster bound > 0; else NULL. Label: 'adds over the deep-fall control' if pooled D_ctrl >= +0.19 and its block bound > 0 at alpha, else '≈ control'.",
+ "descriptive": "raw mean / median / % up; streak dose N = 1..5 (first reach of N, tight, deep fall); price bands <21 / 21-89 / >=89 (C:band); eras 2004-07 / 08-12 / 13-17 / 18-21 / 22-26; years; HOLDOUT; 🧊 Coil-Floor fire in t−5..t (hist fires ≤ 2021-09, Brain fires 🧊CF after); USAR 2026-11 as a sanity check (3 quiet days → no H1 by the rule).",
+ "action": "nothing changes in the app or the Brain; a SUPPORTED result would only justify a forward seal and a Superchart chip, both asked of the user",
+ "seed": 20261124
+}
