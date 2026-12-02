@@ -445,7 +445,14 @@ const PD_SEQ_CLS = {
   DU: 'bg-red-800 text-red-100 font-semibold', DUU: 'bg-rose-950 text-rose-200 font-semibold', DUP: 'bg-orange-700 text-orange-50 font-semibold',
 }
 // ↑/↓ T/Z arrows (2026-12-02, backend/tz_arrows.py): the code chip carries the arrow of its bar.
-const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '')
+// ⇡ = ⚠️ Z10→T9 pair (2026-12-02, backend/tz_arrows.attach_pairs): display only, forward Z10T9_FWD_V1 reads 2029-12-31.
+const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '') + (b.tz_pair === 'Z10T9' ? '⇡' : '')
+const TZ_PAIR_INFO = {
+  Z10T9: '⚠️ Z10→T9 ⇡ — საცდელი. წინა ბარი Z10 (წითელი, სხეული წინა წითლის შიგნით), ეს ბარი T9 (მწვანე, სხეული Z10-ის შიგნით): ' +
+      'ზოლი ვიწროვდება და სხეულის ძირი აღარ ეცემა. დალუქულ ტესტზე (ZFLOOR_COIL_V1) პირველივე შემოწმებაზე ჩავარდა: 2004-12-ში ცალ შიდა ბარს თითქმის არ ჯობდა (+0.03). ' +
+      'ნანახი შემდეგ (არა მტკიცება): ლიკვიდურ 500-ზე 20 დღეში ბაზარზე +1.01 (მედიანა +0.47) 2013-21 · +1.44 (+0.97) 2022-26, 23-დან 19 წელი პლიუსში; ' +
+      'ყველა აქციაზე +0.33 / +0.62. +20 %-იანი ზრდა უფრო ხშირი არ არის. Forward-ტესტი დალუქულია (Z10T9_FWD_V1, პასუხი 2029-12-31). ჩარტზე სანახავად — არა სიგნალად.',
+}
 // v2 (2026-12-02): per-code rules (backend/tz_arrows_v2_rules.json). Hand-written ↑ texts below; every other code/side from the generated
 // ../data/tz_arrow_info.json (research_out/tz_arrows_v2/export_all.py). ⚠️ საცდელი = exploratory, ⚠️ სუსტი = weak (BATCH_RULE.md).
 const TZ_ARROW_INFO = {
@@ -462,9 +469,9 @@ const TZ_ARROW_INFO = {
       '20 დღეში ისრის გარეშე Z5-ზე: +0.22 (მედიანა +0.16) 2013-21, 9-დან მხოლოდ 4 წელი, ლიკვიდურ 500-ზე +0.07 · +0.64 (+0.35) 2022-26, 5-დან 4, ლიკვიდურ 500-ზე +0.37. ' +
       'ჩარტზე სანახავად — არა სიგნალად.',
 }
-const TZ_ARROW_TITLE = (b) => b?.tz_arrow
+const TZ_ARROW_TITLE = (b) => (b?.tz_arrow
   ? `\n${(b.tz_arrow === 'up' && TZ_ARROW_INFO[b.tz]) || TZ_ARROW_GEN[b.tz]?.[b.tz_arrow] || ''}\nამ ბარზე: კარგი ოჯახები ${b.tz_arrow_n?.[0] ?? '?'} · ცუდი ${b.tz_arrow_n?.[1] ?? '?'} · ქულა ${b.tz_score ?? '?'}.`
-  : ''
+  : '') + (b?.tz_pair && TZ_PAIR_INFO[b.tz_pair] ? `\n${TZ_PAIR_INFO[b.tz_pair]}` : '')
 const zAll = (b) => [
   b.tz?.startsWith('Z') ? [b.tz + tzArrow(b)] : [],
   (b.combo ?? []).filter(s => PREUP_SET.has(s)),
@@ -476,7 +483,7 @@ const tdAll = (b) => [
 ]
 const cappedTitle = (all) => (s, b) => {
   const hidden = capRow(...all(b))[1]
-  const arrow = /[↑↓]$/.test(s) && /^[TZ]/.test(s) ? TZ_ARROW_TITLE(b) : ''
+  const arrow = /[↑↓⇡]$/.test(s) && /^[TZ]/.test(s) ? TZ_ARROW_TITLE(b) : ''
   return hidden.length || arrow ? `${s}${hidden.length ? `\nასევე: ${hidden.join(' · ')}` : ''}${arrow}` : undefined
 }
 

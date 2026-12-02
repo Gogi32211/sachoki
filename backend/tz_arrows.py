@@ -80,7 +80,17 @@ def build(since: str = "2021-01-01") -> None:
           f" since {since} · last {out.date.max() if len(out) else '—'} · {time.time() - t0:.0f}s")
 
 
+def attach_pairs(result: list) -> None:
+    """⚠️ Z10→T9 (2026-12-02, user 'ki, orive gaakete'): T9 bar whose previous bar is Z10 → b['tz_pair'] = 'Z10T9'.
+    Display only (ZFLOOR_COIL_V1 H4 STOPPED on its first test; later eras seen post-hoc; forward Z10T9_FWD_V1 seal
+    d5397e646af6a984, read 2029-12-31). Causal: uses bar t and t−1 only."""
+    for i in range(1, len(result)):
+        if result[i].get("tz") == "T9" and result[i - 1].get("tz") == "Z10":
+            result[i]["tz_pair"] = "Z10T9"
+
+
 def attach_bars(result: list, ticker: str) -> None:
+    attach_pairs(result)
     if not os.path.exists(STORE):
         return
     import duckdb
