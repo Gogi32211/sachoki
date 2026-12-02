@@ -1,0 +1,50 @@
+{
+ "name": "SECTOR_ROTATION_V2",
+ "sealed": "2026-12-03",
+ "kind": "account backtest (pre-registered main variant + a small descriptive grid; no parameter is picked after the run)",
+ "user_decision": "user 2026-12-03 after V1 (WORSE: momentum 'leaders' were stretched speculative names): 'ki, gaushvi udidesi kompaniebit' — leaders = the BIGGEST companies of the sector",
+ "question": "Same monthly rotation as V1, but the 5 'leaders' of each chosen sector are its 5 BIGGEST names by dollar volume (close × avg_vol_20d), not its momentum winners. Does that beat SPY?",
+ "data": {
+  "stocks": "Analytics lake daily bars (open, close, avg_vol_20d), chains = Store.tid, delisted names included; prices as stored (split-adjusted)",
+  "sectors": "data/sector_map.json ∪ sector_map_ext.json ∪ sector_map_delisted.json (11 sectors, SIC-based, today's mapping; unmapped names excluded — coverage by year reported first)",
+  "benchmarks": "SPY and XL* closes from Massive grouped_daily_1d (2003-09 → 2026-12); SPY is PRICE only → a +1.8 %/yr dividend approximation is reported beside it"
+ },
+ "rules": {
+  "calendar": "decide at each month-end close; trade at the next open; hold to the next month's first open",
+  "liquid": "that day's top 1000 lake series by close × avg_vol_20d, close >= $5",
+  "sector_strength": "mean over the sector's liquid names of close[t] / close[t−63] − 1 (names with a full 63-day history)",
+  "leaders": "within a chosen sector, the 5 liquid names with the largest close × avg_vol_20d at the month-end (size proxy)",
+  "weights": "equal at entry, buy-and-hold inside the month",
+  "costs": "10 bp per side on turnover (sum |w_new − w_drifted|)",
+  "delisting": "a series that ends inside the month is exited at its last close (cash until the next rebalance)"
+ },
+ "main_variant": "K = 2 sectors × 5 biggest names (10), sector lookback 63 days",
+ "grid_descriptive": "K ∈ {1, 2, 3} × sector lookback ∈ {63, 126}; reported side by side, never used to pick",
+ "benchmarks": [
+  "SPY buy-and-hold (price; price + 1.8 %/yr)",
+  "SECTOR_IDX: the same K chosen sectors held as their equal-weight liquid names (= sector timing without stock picking)",
+  "EW_ALL: all liquid names equal weight, monthly",
+  "BIG10_ALL: the 10 biggest liquid names overall by dollar volume, no sector choice (separates 'big names' from 'rotation')",
+  "BIG5_EACH: the 5 biggest names of EVERY sector (55), no rotation"
+ ],
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-11-30"
+  ]
+ },
+ "metrics": "CAGR, annual vol, Sharpe (rf 0), max drawdown per window; every calendar year; crises 2008, 2020-02-19..2020-03-23, 2022",
+ "verdict_rule": "BETTER than SPY = main variant CAGR AND Sharpe above SPY price+1.8 % in BOTH MINE and VERIFY; MIXED = one of the two windows; WORSE = neither. HOLDOUT reported.",
+ "contract": "sector coverage of the liquid set >= 85 % in every year, else report and continue with the label 'coverage gap'; constructed sector index vs its XL* ETF daily-return correlation reported (>= 0.80 expected where the ETF exists)",
+ "action": "nothing changes in the app or the Brain",
+ "seed": 20261124,
+ "note": "V2 is a second pre-registration after V1's result (interpretation of 'leading stock'); V1 stays the first answer."
+}
