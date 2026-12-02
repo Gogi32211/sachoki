@@ -574,8 +574,13 @@
   "side": "H1 +1 = focal stock in top same-day quintile of its city's other-industry (2-digit SIC ≠ own) peers' past-21-session return (≥ 5 peers); H2 −1 = bottom quintile",
   "novelty": "grep geograph/headquarter/city → to check. Same diffusion family as AR_003 industry lead-lag (NULL) but the paper shows the geographic channel is distinct (works in large, well-covered stocks where industry lead-lag fails) — critic must decide it is not a knob of AR_003 (peer set is cross-industry by construction). Point-in-time risk: address in submissions is today's; firms that moved HQ get the wrong city (likely small share; measure as features-only diagnostic via formerNames? no — accept as noise).",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-01"
+  "status": "done",
+  "created": "2026-12-01",
+  "critic": "critic 2026-12-02 ACCEPT: grep geograph/headquarter/addresses/business city → nothing in SPEC/py/LEDGER. Not a knob of AR_003 (industry lead-lag, same-SIC leaders→followers): the peer set here is same-city firms of OTHER 2-digit SICs (own industry excluded by construction) = a different information channel (local economy / local investors, Pirinsky-Wang, PST 2020). Data: submissions.zip addresses.business city+state and sic (100% city, ~93% sic in a 400-CIK probe), CURRENT address only = HQ-move noise and static ticker→CIK map (delist_v1 ref_tickers, same as AR_017) — accepted as noise biasing toward NULL. Causal: r21 backward per chain, same-day peer means, weekly formation (last session of each week) so MINE days ≈ 470 ≫ 100. US states only, SIC 67xx/99xx and no-SIC excluded.",
+  "study": "ar_018_geographic_lead_lag",
+  "seal": "6987ceb5608c7405",
+  "updated": "2026-12-02 22:13",
+  "verdict": "NULL"
  },
  {
   "id": "I033",

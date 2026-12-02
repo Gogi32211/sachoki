@@ -514,5 +514,42 @@
   },
   "wealth": 0.006523,
   "minutes": 2.4
+ },
+ {
+  "at": "2026-12-02 22:13",
+  "study": "ar_018_geographic_lead_lag",
+  "name": "AR_018_GEOGRAPHIC_LEAD_LAG",
+  "idea_id": "I032",
+  "question": "When a stock's same-city peers in OTHER industries (2-digit SIC ≠ own) rose (fell) most over the last 21 sessions, does the stock — bought at the next open on a Friday — out-perform (under-perform) the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "NULL",
+  "tests": {
+   "H1_GEO_UP": "NULL",
+   "H2_GEO_DOWN": "STOP"
+  },
+  "mine": {
+   "H1_GEO_UP": {
+    "delta": 0.279,
+    "p_block": 0.0218,
+    "years_sign": "7/9",
+    "n": 49501
+   },
+   "H2_GEO_DOWN": {
+    "delta": 0.385,
+    "p_block": 0.9994,
+    "years_sign": "1/9",
+    "n": 49855
+   }
+  },
+  "verify": {
+   "H1_GEO_UP": {
+    "delta": 0.395,
+    "p_block": 0.0018,
+    "alpha_j": 0.001305,
+    "years_sign": "7/9",
+    "n": 64851
+   }
+  },
+  "wealth": 0.005217,
+  "minutes": 3.3
  }
 ]

@@ -1,56 +1,19 @@
 {
- "at": "2026-12-01 22:13",
- "studies": 17,
+ "at": "2026-12-02 22:13",
+ "studies": 18,
  "verdicts": {
-  "NULL": 6,
+  "NULL": 7,
   "STOP": 11
  },
  "queue": {
-  "done": 17,
+  "done": 18,
   "rejected_by_critic": 12,
-  "queued": 4
+  "queued": 3
  },
- "alpha_wealth": 0.006523,
- "verify_tests": 6,
+ "alpha_wealth": 0.005217,
+ "verify_tests": 7,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-27 22:15",
-   "study": "ar_013_activist_13d_drift",
-   "name": "AR_013_ACTIVIST_13D_DRIFT",
-   "idea_id": "I026",
-   "question": "After an initial Schedule 13D (an investor crossing 5 % with intent to influence) is filed on a company, does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade, and more so in low-dollar-volume (low-salience) names?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_13D": "NULL",
-    "H2_13D_LOW": "STOP"
-   },
-   "mine": {
-    "H1_13D": {
-     "delta": 0.533,
-     "p_block": 0.09818,
-     "years_sign": "5/9",
-     "n": 1129
-    },
-    "H2_13D_LOW": {
-     "delta": 0.347,
-     "p_block": 0.29174,
-     "years_sign": "5/9",
-     "n": 479
-    }
-   },
-   "verify": {
-    "H1_13D": {
-     "delta": 0.545,
-     "p_block": 0.15377,
-     "alpha_j": 0.00204,
-     "years_sign": "4/9",
-     "n": 1680
-    }
-   },
-   "wealth": 0.008157,
-   "minutes": 3.8
-  },
   {
    "at": "2026-11-28 22:10",
    "study": "ar_014_late_filing_nt",
@@ -153,6 +116,43 @@
    },
    "wealth": 0.006523,
    "minutes": 2.4
+  },
+  {
+   "at": "2026-12-02 22:13",
+   "study": "ar_018_geographic_lead_lag",
+   "name": "AR_018_GEOGRAPHIC_LEAD_LAG",
+   "idea_id": "I032",
+   "question": "When a stock's same-city peers in OTHER industries (2-digit SIC ≠ own) rose (fell) most over the last 21 sessions, does the stock — bought at the next open on a Friday — out-perform (under-perform) the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_GEO_UP": "NULL",
+    "H2_GEO_DOWN": "STOP"
+   },
+   "mine": {
+    "H1_GEO_UP": {
+     "delta": 0.279,
+     "p_block": 0.0218,
+     "years_sign": "7/9",
+     "n": 49501
+    },
+    "H2_GEO_DOWN": {
+     "delta": 0.385,
+     "p_block": 0.9994,
+     "years_sign": "1/9",
+     "n": 49855
+    }
+   },
+   "verify": {
+    "H1_GEO_UP": {
+     "delta": 0.395,
+     "p_block": 0.0018,
+     "alpha_j": 0.001305,
+     "years_sign": "7/9",
+     "n": 64851
+    }
+   },
+   "wealth": 0.005217,
+   "minutes": 3.3
   }
  ]
 }
