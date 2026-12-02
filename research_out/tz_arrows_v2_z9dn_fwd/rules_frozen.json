@@ -1,0 +1,328 @@
+{
+ "version": "TZ_ARROWS_V2",
+ "rule": "score = #up − #down families; ↑ ≥ +2, ↓ ≤ −2",
+ "codes": {
+  "Z9": {
+   "threshold_t": 2.5,
+   "show": [
+    "dn"
+   ],
+   "families": [
+    {
+     "sign": 1,
+     "lead": "T|▽△|LL💪🏆 −10%- [t-5..t]",
+     "members": [
+      [
+       "T|▽△|LL💪🏆 −10%-",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:⚡G3-Abs🏆RS [t-5..t]",
+     "members": [
+      [
+       "EDGE:⚡G3-Abs🏆RS",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=📍🧱⛔🏆🎯 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍🧱⛔🏆🎯",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=📍🏆 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍🏆",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=⛔🏆 [t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=⛔🏆",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:QZ-Capit🎋TLS [t-5..t]",
+     "members": [
+      [
+       "EDGE:QZ-Capit🎋TLS",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=🏆 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=🏆",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "v4:uf_dr_z2g [t-5..t]",
+     "members": [
+      [
+       "v4:uf_dr_z2g",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "EDGE:Washout💥vol [t-5..t]",
+     "members": [
+      [
+       "EDGE:Washout💥vol",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "v4:x_phys_k2_u [t]",
+     "members": [
+      [
+       "v4:x_phys_k2_u",
+       "t"
+      ],
+      [
+       "PHYS:K2U",
+       "t"
+      ],
+      [
+       "v4:_ph_k2",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:⚡G3-Abs [t-5..t]",
+     "members": [
+      [
+       "EDGE:⚡G3-Abs",
+       "t-5..t"
+      ],
+      [
+       "v4:uf_edge_g3a",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_g3a",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:🎯Cluster🏆RS [t-5..t]",
+     "members": [
+      [
+       "EDGE:🎯Cluster🏆RS",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_p_gg3_dr [t-5..t]",
+     "members": [
+      [
+       "TOP·58:top_p_gg3_dr",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_p_hilo_gg3 [t]",
+     "members": [
+      [
+       "TOP·58:top_p_hilo_gg3",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|ACC-exit|BO_NOW [t-5..t]",
+     "members": [
+      [
+       "T|ACC-exit|BO_NOW",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "sig_fri43 [t-5..t]",
+     "members": [
+      [
+       "sig_fri43",
+       "t-5..t"
+      ],
+      [
+       "v4:fri43",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "sig_cisd_cplus_mm [t-5..t]",
+     "members": [
+      [
+       "sig_cisd_cplus_mm",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "v4:uf_edge_cf [t-5..t]",
+     "members": [
+      [
+       "v4:uf_edge_cf",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_cf",
+       "t-5..t"
+      ],
+      [
+       "EDGE:🧊Coil-Floor",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶W:MA50↑ [t-5..t]",
+     "members": [
+      [
+       "📶W:MA50↑",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_s_dr [t]",
+     "members": [
+      [
+       "TOP·58:top_s_dr",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_s_dr [t-5..t]",
+     "members": [
+      [
+       "TOP·58:top_s_dr",
+       "t-5..t"
+      ],
+      [
+       "v4:uf_edge_h1dr",
+       "t-5..t"
+      ],
+      [
+       "v4:x_edge_h1dr",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶:MA200✓↑ [t-5..t]",
+     "members": [
+      [
+       "📶:MA200✓↑",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "U/DN:U3 [t-5..t]",
+     "members": [
+      [
+       "U/DN:U3",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "v4:x_phys_s2_u [t]",
+     "members": [
+      [
+       "v4:x_phys_s2_u",
+       "t"
+      ],
+      [
+       "PHYS:S2U",
+       "t"
+      ]
+     ]
+    }
+   ],
+   "test": {
+    "1": {
+     "up": {
+      "d_mean": 0.282,
+      "d_median": 0.297,
+      "win": 57.3,
+      "win_none": 53.0,
+      "n": 11872
+     },
+     "dn": {
+      "d_mean": -0.209,
+      "d_median": -0.242,
+      "win": 52.0,
+      "win_none": 53.0,
+      "n": 21313
+     }
+    },
+    "2": {
+     "up": {
+      "d_mean": 0.946,
+      "d_median": 0.792,
+      "win": 57.8,
+      "win_none": 49.0,
+      "n": 6121
+     },
+     "dn": {
+      "d_mean": -0.395,
+      "d_median": -0.306,
+      "win": 46.8,
+      "win_none": 49.0,
+      "n": 12431
+     }
+    }
+   }
+  }
+ }
+}
