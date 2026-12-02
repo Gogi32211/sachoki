@@ -1,0 +1,50 @@
+{
+ "name": "AR_018_GEOGRAPHIC_LEAD_LAG",
+ "sealed": "2026-12-02",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I032",
+ "question": "When a stock's same-city peers in OTHER industries (2-digit SIC ≠ own) rose (fell) most over the last 21 sessions, does the stock — bought at the next open on a Friday — out-perform (under-perform) the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "City-level news (local economy, labour, real estate, local fund flows) hits every firm headquartered there, but analysts and most investors are organised by sector, not geography, so the news is priced first in some local firms and only later in co-located firms of other industries; sector-specialised holders of the laggard trade late against locally informed traders. Persists because the industry structure of coverage is stable.",
+ "source": "Parsons, Sabbatucci & Titman (2020) RFS 33(10) 'Geographic Lead-Lag Effects'; Pirinsky & Wang (2006) JF 'Does corporate headquarters location matter for stock returns?'; Jin & Li (2020)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (addresses.business city/stateOrCountry, sic — current values, static)",
+  "data/cik_map.parquet = research_out/delist_v1/data/ref_tickers.parquet ticker→CIK (static, incl. delisted)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "r21 = 21-session chain return ending at the close of d (no seam > |ln| 0.69). Fridays only. Liquid set = close ≥ 8, close·avg_vol_20d ≥ 3 M, one row per CIK (top $vol). US-state HQ only; SIC 67xx/99xx/missing excluded. G21 = equal mean r21 of same-day liquid firms in the same (city, state) with a different 2-digit SIC, ≥ 5 such peers. Same-day quintiles of G21 (order by G21, sym): H1 = top quintile, H2 = bottom quintile.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_GEO_UP": {
+    "side": 1,
+    "definition": "top same-day quintile of other-industry city-peer r21 → booster"
+   },
+   "H2_GEO_DOWN": {
+    "side": -1,
+    "definition": "bottom same-day quintile of other-industry city-peer r21 → veto"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "675ae943ba30e0726cf0db641513b788d2645e58f5779d75cfcfd7e158273ed9",
+ "events_sha256": "d650cc68e39c43b364fd1576386617a2684d26c9d432c2bcdfb9b93447ee8c71",
+ "contract": "PASS 2026-12-02 22:10 causality {'cut': '2010-06-30', 'full_before_cut': 77433, 'until_before_cut': 77433, 'only_full': 0, 'only_until': 0}",
+ "critic": "critic 2026-12-02 ACCEPT (see queue I032): peer set is cross-industry by construction = different channel from AR_003 industry lead-lag (NULL). Known noise kept: current HQ address and static ticker→CIK map (moves, renamed chains), big cities (NEW YORK, HOUSTON) dominate peer counts; size not matched by A2. Pre-seal count (features only, --until 2012-12-31): H1 52,845 / H2 53,226 events, 462 Fridays, ~1,190 tickers, mean 28 peers. Paper uses monthly portfolios of firms with ≥ 5 peers in the 20 largest economic areas; this uses city strings (no CBSA map) and weekly formation — decided before any outcome. Wealth 0.0065 → α_j ≈ 0.0013 per VERIFY test."
+}
