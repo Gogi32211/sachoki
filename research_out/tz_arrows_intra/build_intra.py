@@ -56,8 +56,24 @@ for t, g in new.groupby("ticker"):
 P = pd.concat(parts, ignore_index=True).sort_values(["row", "bin"]).reset_index(drop=True); del parts, P0
 log(f"bars total {len(P):,}")
 # ── rescale to the lake basis ──
+# Fix 2026-12-02 19:50 (before any outcome was read): a per-day factor (official close / last intraday close) differs by the auction
+# gap every day and broke the open-vs-previous-close ties at each day's first bar (4H contract 95.1 %, Z12 37 %). The factor is now
+# CARRIED along the chain and changes only on a jump ≥ 3 % (split / basis seam).
 r = P.row.to_numpy(np.int64); lastc = P.groupby("row").close.transform("last").to_numpy(float)
-fac = lc[r] / lastc; okf = np.isfinite(fac) & (fac > 0)
+ur, ui = np.unique(r, return_index=True); fu = lc[ur] / lastc[ui]
+
+
+@njit(cache=False)
+def carry(ur, fu, tid):
+    fc = fu.copy()
+    for k in range(1, len(ur)):
+        if tid[ur[k]] == tid[ur[k - 1]] and ur[k] == ur[k - 1] + 1 and np.isfinite(fc[k - 1]) and fc[k - 1] > 0 and abs(fu[k] / fc[k - 1] - 1) < 0.03:
+            fc[k] = fc[k - 1]
+    return fc
+
+
+fc = carry(ur, fu, tid)
+fac = fc[np.searchsorted(ur, r)]; okf = np.isfinite(fac) & (fac > 0)
 for c_ in ("open", "high", "low", "close"): P[c_] = P[c_].to_numpy(float) * np.where(okf, fac, np.nan)
 P = P[okf & np.isfinite(P.open.to_numpy())].reset_index(drop=True); r = P.row.to_numpy(np.int64); bn = P.bin.to_numpy(np.int64)
 # ── continuity: previous bar must be the immediately preceding one ──
@@ -71,10 +87,12 @@ yr_ = dstr[day[r]]
 cm = (P.app.to_numpy() != "NA") & uni[r] & (yr_ >= "2004-01-01") & prev_ok
 agree = float((code[cm] == P.app.to_numpy()[cm]).mean()) if cm.any() else 0.0
 pc = pd.DataFrame({"a": P.app.to_numpy()[cm], "m": code[cm]})
+fb = cm & (bn == 0); ob = cm & (bn > 0)
 CON = {"tf": TF, "compared_bars": int(cm.sum()), "agree": round(agree, 4),
+       "agree_first_bin": round(float((code[fb] == P.app.to_numpy()[fb]).mean()), 4), "agree_other_bins": round(float((code[ob] == P.app.to_numpy()[ob]).mean()), 4),
        "per_code": {k: round(float((g.a == g.m).mean()), 3) for k, g in pc.groupby("a") if len(g) >= 1000}, "pass": agree >= 0.95,
        "bars_per_day": P.groupby("row").size().value_counts().head(6).to_dict()}
-json.dump(CON, open(f"{H}/CONTRACT_{TF}.json", "w"), indent=1, default=str); log("contract", {k: CON[k] for k in ("compared_bars", "agree", "pass", "bars_per_day")})
+json.dump(CON, open(f"{H}/CONTRACT_{TF}.json", "w"), indent=1, default=str); log("contract", {k: CON[k] for k in ("compared_bars", "agree", "agree_first_bin", "agree_other_bins", "pass")})
 if not CON["pass"]:
     sys.exit(1)
 # ── outcome + phase features on the continuous segments ──

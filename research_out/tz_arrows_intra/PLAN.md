@@ -20,3 +20,8 @@ User 2026-12-02: "amas rom movrchebit mere minda rom igive logika gavaketot 4H d
    - Status rule: `tz_arrows_v2/BATCH_RULE.md` unchanged (via `tz_arrows_tf/classify_tf.py`).
    - Also reported: a move-phase atlas (`phase_intra.py`) and a five-TF comparison.
    - Nothing changes in the app until the user has seen the results.
+
+**Implementation fix, 2026-12-02 19:50, before any outcome was read.**
+- **Problem:** the first 4H build passed the contract at only 95.1 % (Z12 37 %, T11 80 %). A per-day price factor (official close / last intraday close) moved by the closing-auction gap every day. That broke the open-vs-previous-close ties on each day's first bar.
+- **Fix:** the factor is now carried along the chain and changes only on a jump of 3 % or more (a split or basis seam).
+- **Result:** contract 99.99 % (first bin 99.97 %, other bins 100 %). The partial 4H arrow files from the stopped run were deleted unread.
