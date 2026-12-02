@@ -1,0 +1,28 @@
+{
+ "name": "TZ_ARROWS_V2_Z9_FWD",
+ "sealed": "2026-12-02",
+ "protocol": "Protocol v3 (market-excess decides at 0.19). FORWARD-ONLY: Z9 ↑ rule built with selection on 2004-12 and checked on 2013-21 / 2022-26 (TZ_ARROWS_V2 RESULT_Z9_auto.json, RESULT_Z9.md) — those eras are now seen.",
+ "origin": "User 2026-12-02 'davamatot isrebi … mtavaria sachiro adgilas iyos' (Z9 ↑, same forward design as Z2G). Rule frozen: rules_frozen.json (Z9 only) + arrows_frozen.py (= backend/tz_arrows.py at seal). Z9: 24 families (18 ↑ / 6 ↓), score = #up − #down families, ↑ = score ≥ +2. Seen (NOT evidence): matched Δ ↑ vs no-arrow Z9 +0.28 / +0.30 med (2013-21, liquid +0.33, 7/9 yrs), +0.95 / +0.79 (2022-26, liquid +0.78, 4/5; 2025-26 carry it, 2022-24 ≈ +0.2); ~85 % of ↑ bars RS-intact, adds inside RS=1 (CHECK_RS, post-hoc).",
+ "question": "On a Z9 bar, does ↑ (score ≥ +2) out-perform the same-day Z9 bars without an arrow over the next 20 sessions, on data after the seal?",
+ "data": "Analytics lake (BARS, OUTCOMES.eligible, atoms; nightly) + zone_pcross daily TZ codes. Outcome r20 = close[t+20] / open[t+1] − 1; EX = r20 − same-day mean r20 of all eligible lake bars.",
+ "universe": "PRIMARY all eligible Z9 lake bars; liquid-500 point-in-time descriptive; ATR q × band matched Δ descriptive.",
+ "tests": {
+  "H1": "mean over Z9 ↑ bars of [EX − same-day mean EX of Z9 bars with score ≤ +1 (no arrow)] > 0",
+  "k": 1,
+  "alpha": "0.05 one-sided"
+ },
+ "windows": {
+  "FORWARD": [
+   "2026-12-02",
+   null
+  ],
+  "READ": "2029-12-31 (verdict, ONCE); 2027-12-31 interim = descriptive only (test.py --interim)",
+  "rule": "only Z9 bars dated ≥ 2026-12-02 with a matured 20-day outcome"
+ },
+ "first_test": "≥ 300 days and ≥ 100 tickers in the arm at the 2029-12-31 read, else UNDERPOWERED (not NULL)",
+ "bar": "CONFIRMED = Δ ≥ +0.19 AND block bound (mean block 20 d) > 0 at alpha AND ≥ 100 days AND ≥ 100 tickers. WEAK = Δ ≥ +0.095 AND day-cluster bound > 0. Else NULL.",
+ "descriptive": "share of ↑; raw win %, mean, median; liquid-500 Δ; matched Δ; score dose-response; monthly Δ.",
+ "dry_run": "test.py <seal> --dry <from> <to> = pipeline check only (2025 is inside the seen 2022-26 era); run after sealing (nightly was running at seal time).",
+ "seed": 20261124,
+ "design_note": "Same design and read dates as TZ_ARROWS_V2_FWD (Z6) and TZ_ARROWS_V2_Z2G_FWD. Z9 ↑ fires on ~5 % of Z9 bars (~1,200/yr) — fewer days than Z2G; the 300-day first test may bind."
+}
