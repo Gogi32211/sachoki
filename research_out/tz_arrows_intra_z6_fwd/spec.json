@@ -1,0 +1,17 @@
+{
+ "name": "Z6_1H_FWD_V1",
+ "sealed": "2026-12-02",
+ "protocol": "Protocol v3 (market-excess decides at +0.19). FORWARD-ONLY: the 1H Z6 ↑ rule was built with selection on 2004-12 and checked on 2013-21 / 2022-26 (research_out/tz_arrows_intra/1h/RESULT_Z6_auto.json) — those eras are now seen. PASSED under tz_arrows_v2/BATCH_RULE.md (the same rule that gave the 1D forward seals).",
+ "origin": "User 2026-12-02 'ki, samive gaakete' (option 2: seal a forward for 1H Z6 ↑, the only side passing on two TFs — 1D and 1H).",
+ "seen_not_evidence": "1H Z6 ↑ vs 1H Z6 without arrow (matched era × ATR q × band): 2013-21 +0.20 (median +0.12, n 1,218) · 2022-26 +0.30 (median +0.03, n 870), 12/14 years; 3 up families (E RD#2 Wyckoff phase on the previous day; bar_line5 VR-PS-R2L previous day; 🎬✗ in the previous 6 days).",
+ "question": "After the seal, on 1H Z6 bars of the previous day's liquid-500, do bars with the frozen ↑ arrow beat the same day's 1H Z6 bars without an arrow over the next 20 1H bars?",
+ "data": "1H bars 09:30-16:00 from bars_from_1m (nightly), rescaled to the lake basis with the carried factor; codes = signal_engine (build_frozen.py = frozen copy of tz_arrows_intra/build_intra.py); daily atoms from the Analytics lake (previous day). r20 = close[t+20] / open[t+1] − 1 in 1H bars; EX = r20 − same day × bin mean over universe bars.",
+ "rule": "rules_frozen.json (3 up families, ↑ = score ≥ +2)",
+ "tests": {"H1": "mean over 1H Z6 ↑ bars of [EX − same-day mean EX of 1H Z6 bars without an arrow] > 0", "k": 1, "alpha": "0.05/2/k one-sided bound (as TZ_ARROWS_V2_*_FWD)"},
+ "windows": {"FORWARD": ["2026-12-02", null], "READ": "2029-12-31 (verdict, ONCE); 2027-12-31 interim = descriptive only", "rule": "only universe days >= 2026-12-02 with a matured 20-bar outcome"},
+ "first_test": ">= 200 days (Protocol v3 standard; the dry run gives ~96 arrow days a year → ~290 by the read) and >= 100 tickers at the 2029-12-31 read, else UNDERPOWERED (not NULL)",
+ "bar": "CONFIRMED = Δ >= +0.19 AND block bound (mean block 20 d) > 0 at alpha AND >= 200 days AND >= 100 tickers. WEAK = Δ >= +0.095 AND day-cluster bound > 0. Else NULL.",
+ "action": "Nothing changes in the Brain or V4. The 1H chart arrow stays a display; a CONFIRMED read would only justify asking the user about promotion.",
+ "dry_run": "test.py <seal> --dry 2025-01-02 2025-10-31 = pipeline check only (inside the seen 2022-26 era).",
+ "seed": 20261124
+}

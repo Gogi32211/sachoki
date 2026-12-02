@@ -1,0 +1,53 @@
+{
+ "tf": "1h",
+ "code": "Z6",
+ "show": [
+  "up"
+ ],
+ "threshold_t": 3.5,
+ "families": [
+  {
+   "sign": 1,
+   "lead": "T|🏛 TR|E RD#2 [t]",
+   "members": [
+    [
+     "T|🏛 TR|E RD#2",
+     "t"
+    ],
+    [
+     "T|🏛 ფაზა·ტიპი|E RD#2",
+     "t"
+    ],
+    [
+     "T|🏛 TR|E RD#2",
+     "t-5..t"
+    ],
+    [
+     "T|🏛 ფაზა·ტიპი|E RD#2",
+     "t-5..t"
+    ]
+   ]
+  },
+  {
+   "sign": 1,
+   "lead": "bar_line5:VR-PS-R2L [t]",
+   "members": [
+    [
+     "bar_line5:VR-PS-R2L",
+     "t"
+    ]
+   ]
+  },
+  {
+   "sign": 1,
+   "lead": "T|🎬 მოქმედება|🎬✗ [t-5..t]",
+   "members": [
+    [
+     "T|🎬 მოქმედება|🎬✗",
+     "t-5..t"
+    ]
+   ]
+  }
+ ],
+ "rule": "family present if any member atom is on the PREVIOUS lake day [t] or within its previous 6 days [t-5..t]; score = #up − #down families; ↑ score ≥ +2"
+}
