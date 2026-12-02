@@ -34,7 +34,8 @@ liq = LIQ[ev]; yrs = yr[ev]; dd = day[ev]
 print(f"{CODE}: {E} bars · era n", [int((er == e).sum()) for e in range(3)], flush=True)
 # ---- CHECK_RS (2026-12-02, descriptive, after the Z2G auto run): is the Z2G ↑ just RS / Edge re-expressed?
 import re, tz_arrows
-R = json.load(open(f"{H}/RESULT_{CODE}_auto.json")); fams = []
+TAG = sys.argv[2] if len(sys.argv) > 2 else "auto"
+R = json.load(open(f"{H}/RESULT_{CODE}_{TAG}.json")); fams = []
 for f in R["families"]:
     fams.append({"sign": f["sign"], "lead": f["lead"], "members": [list(re.match(r"^(.*) \[(t|t-5\.\.t)\]$", m).groups()) for m in f["members"]]})
 def arrows(F):
