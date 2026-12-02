@@ -1,0 +1,34 @@
+{
+ "name": "ZONE_DRYUP_V1",
+ "sealed": "2026-12-02",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-02 after QUIET_BOTTOM_V1: 'maSin piroba unda shevcvalot. zona warmoiqmna vardnis shemdeg da daicyo accumulacia. amis mere breiqautis win tu xdeba ese volumis dacema ramodenime barSi an ert barshi im barebidan … z10, T9' → 5-line plan → 'ki, daiwye'",
+ "question": "Inside an accumulation zone that formed after a fall, does a volume dry-up on our codes — one quiet bar, or several within 5 days — precede an UP breakout more often, and beat the same zone's days without it over 20 days?",
+ "prior_art": [
+  "🧊 Coil-Floor (live WEAK edge): floor of a held base + Z-absorption + RS + RSI<40 — no volume condition.",
+  "ACC_EPISODE_V1, SHELF_BREAK_V1, ZONE1011_BREAK_V1: accumulation zones / breakouts themselves NULL.",
+  "LOWVOL_BARS_V1 (today): a quiet bar → smaller next move; QUIET_BOTTOM_V1 (today): quiet days at a deep-fall bottom (no zone) → keep bleeding (−0.71)."
+ ],
+ "data": "Analytics lake daily bars, same chain; codes = signal_engine on (t−1, t) pairs; events.py builds every flag WITHOUT outcomes. Universe = eligible lake rows with close >= $3 (liquid-500 descriptive).",
+ "definitions": {
+  "zone": "box = closes t−15..t−1; (box hi − box lo) / box lo <= 0.25; box low set >= 10 days ago (argmin in t−15..t−11); box hi <= 0.70 × max(close t−120..t−1); close[t] inside the box",
+  "quiet_bar": "code in the family AND rvol <= 0.6 (rvol = volume / mean volume t−20..t−1)",
+  "INSIDE": ["Z9", "T10", "Z10", "T9"], "ODD": ["T11", "T12", "T5", "Z5", "Z11", "Z12"],
+  "H_one": "zone day, t is a quiet family bar and the only one in t−4..t",
+  "H_many": "zone day, t is a quiet family bar and there are >= 2 in t−4..t",
+  "control": "zone days with no quiet bar of either family in t−4..t"
+ },
+ "measure": {
+  "BRK_UP": "within t+1..t+20 the first close beyond the event day's box: above box hi = up, below box lo = down, else none",
+  "lift_up": "arm up-breakout rate / expected rate from the control in the same year × ATR quintile × price band cell",
+  "h20": "close[t+20] / open[t+1] − 1 (%)", "M20": "h20 − same-day mean h20 of universe rows not in the arm (decides)",
+  "A20": "h20 − same-day × band × ATR-quintile mean of universe rows", "D_ctrl": "mean over arm rows of (A20 − cell mean A20 of the control)"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-30"], "note": "20-day horizon ends inside the window; HOLDOUT reported, not required"},
+ "tests": {"H1": "INSIDE · one quiet bar", "H2": "INSIDE · several quiet bars", "H3": "ODD · one quiet bar", "H4": "ODD · several quiet bars", "k": 4, "alpha": 0.0125},
+ "first_test": "MINE only, final per hypothesis: STOP if lift_up < 1.10 AND D_ctrl < +0.19",
+ "bar": "SUPPORTED = not STOP AND pooled MINE+VERIFY M20 >= +0.19 AND stationary block bound (mean block 20 d, 5000 draws) > 0 at alpha AND VERIFY M20 > 0 AND >= 200 days AND >= 100 tickers; WEAK = not STOP AND M20 >= +0.095 AND day-cluster bound > 0; else NULL. Labels: up-breakout lift; 'adds over zone days' if pooled D_ctrl >= +0.19 with block bound > 0.",
+ "descriptive": "BACKWARD (the user's literal question 'does the dry-up happen before the breakout?'): share of days with a quiet family bar in t−5..t−1 before (a) up-breakouts from a zone that worked (M20 > 0), (b) up-breakouts that failed, (c) down-breakouts, vs (d) all zone days; raw mean / median / % up; eras; years; price bands; liquid-500; app Wyckoff 🏛 TR overlap; USAR 2026-11 (no zone by the rule: fresh low, 40 % box).",
+ "action": "nothing changes in the app or the Brain; a SUPPORTED result would only justify a forward seal and a Superchart chip, both asked of the user",
+ "seed": 20261124
+}
