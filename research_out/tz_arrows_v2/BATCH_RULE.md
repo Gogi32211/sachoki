@@ -17,3 +17,11 @@ Per code (one at a time, order: Z2 Z3 Z1 Z7 Z1G Z11 Z12 Z10 · T2G T2 T4 T9 T1 T
    reproduced; new: Z9 ↓ PASSED, Z2G ↓ EXPLORATORY.
 5. App: rules exported with per-side status; tooltip generated from the result numbers; forward seals for PASSED sides not sealed yet.
 Live rules for codes already sealed (Z6 ↑, Z2G ↑, Z9 ↑) keep their frozen families unchanged.
+
+## Addendum 2026-12-02 13:45 — WEAK display tier (user, after the batch)
+User: "gamochndes bevrgan ra problemaa … gamoachine es isrebi yvelaze sadac gqonda logikurad cota mainc" (show the arrows everywhere the
+direction had at least a little logic; T2G ↑ on 38 % of T2G bars is fine). Added BEFORE recomputing, display only, no forward test:
+   - **WEAK** (⚠️ სუსტი label): not PASSED, not EXPLORATORY, but n(2013-26) ≥ 100 AND the n-weighted 2013-26 mean (eras with data) has
+     σ·mean > 0 AND at least one era (2013-21 or 2022-26) has σ·median > 0.
+   - Sides with the mean on the wrong side, fewer than 100 arrow bars, or no arrow bars at all stay NONE.
+PASSED / EXPLORATORY decisions are unchanged by this addendum.

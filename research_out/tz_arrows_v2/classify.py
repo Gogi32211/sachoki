@@ -26,6 +26,10 @@ def decide(code):
             if E1 is not None and E2 is not None: pooled = (E1["d_mean"] * E1["n"] + E2["d_mean"] * E2["n"]) / (E1["n"] + E2["n"])
             elif E2 is not None: pooled = E2["d_mean"]
             st = "exploratory" if (E2 is not None and E2["n"] >= 100 and sg * E2["d_mean"] > 0 and sg * E2["d_median"] > 0 and pooled is not None and sg * pooled > 0) else "none"
+            if st == "none":                                    # WEAK display tier (BATCH_RULE.md addendum 2026-12-02 13:45)
+                Es = [E for E in (E1, E2) if E is not None]; nn = sum(E["n"] for E in Es)
+                pm = sum(E["d_mean"] * E["n"] for E in Es) / nn if nn else None
+                if nn >= 100 and sg * pm > 0 and any(sg * E["d_median"] > 0 for E in Es): st = "weak"
         d["status"] = st; out["sides"][s] = d
     return out
 codes = sys.argv[1:] or sorted({f.split("_")[1] for f in os.listdir(H) if f.startswith("RESULT_") and f.endswith("_auto.json")})
