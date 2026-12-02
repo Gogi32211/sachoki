@@ -4796,6 +4796,22 @@
   }
  },
  {
+  "dir": "zfloor_coil_v1",
+  "name": "ZFLOOR_COIL_V1",
+  "sealed": "2026-12-02",
+  "seal": "053a4afaff222922",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "tests.H1.pooled.": "NULL",
+   "tests.H2.pooled.": "NULL",
+   "tests.H3.pooled.": "NULL",
+   "tests.H4.pooled.": "NULL"
+  }
+ },
+ {
   "dir": "zone1011_break_v1",
   "name": "ZONE1011_BREAK_V1",
   "sealed": "2026-10-30",
