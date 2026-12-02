@@ -1,0 +1,26 @@
+T1G  n= 442,450 pre20  +2.04 pos60  62.2 low 28.4 top 36.6 r20 +0.23 win 51.1 | up n=5,513 pos 74 r +0.70
+T1   n= 566,379 pre20  +1.29 pos60  57.3 low 32.2 top 32.9 r20 +0.15 win 50.6 | up n=16,247 pos 20 r +1.27 dn n=29,103 pos 67 r +0.22
+T2G  n=1,369,107 pre20  +3.52 pos60  70.5 low 23.1 top 42.9 r20 +0.15 win 50.6 | up n=365,783 pos 41 r +0.71 dn n=334,594 pos 100 r -0.18
+T2   n= 893,123 pre20  +2.97 pos60  66.5 low 25.8 top 40.0 r20 +0.00 win 49.9 | dn n=32,583 pos 77 r +0.26
+T3   n= 516,064 pre20  -0.65 pos60  45.0 low 41.2 top 22.6 r20 +0.18 win 50.7 | up n=4,993 pos 5 r +0.97 dn n=9,040 pos 58 r +0.35
+T4   n= 608,508 pre20  +1.06 pos60  54.8 low 34.0 top 31.2 r20 +0.00 win 49.7 | dn n=20,119 pos 73 r +0.21
+T5   n= 451,412 pre20  -1.35 pos60  39.7 low 45.1 top 18.6 r20 +0.12 win 50.5 | up n=34,363 pos 22 r +1.07
+T6   n= 258,437 pre20  +1.44 pos60  58.1 low 31.4 top 33.6 r20 +0.12 win 50.5 | 
+T9   n= 613,187 pre20  -0.78 pos60  44.4 low 41.8 top 22.9 r20 +0.09 win 50.3 | up n=19,210 pos 43 r +0.86
+T10  n= 252,571 pre20  +1.27 pos60  56.3 low 32.5 top 32.4 r20 +0.15 win 50.7 | up n=31,521 pos 40 r +1.07 dn n=410 pos 97 r +0.16
+T11  n=  91,816 pre20  +0.42 pos60  50.4 low 37.1 top 27.5 r20 +0.22 win 51.1 | up n=4,282 pos 93 r +0.48
+T12  n= 114,705 pre20  -0.57 pos60  44.8 low 41.3 top 22.7 r20 +0.27 win 51.3 | up n=13,511 pos 6 r +0.96 dn n=8,197 pos 85 r +0.52
+Z1G  n= 346,044 pre20  -2.02 pos60  37.1 low 47.1 top 16.5 r20 +0.37 win 51.7 | up n=1,918 pos 56 r +1.20
+Z1   n= 457,344 pre20  -0.94 pos60  43.6 low 42.1 top 20.3 r20 +0.21 win 50.8 | up n=2,435 pos 32 r +2.08
+Z2G  n=1,324,910 pre20  -3.25 pos60  30.7 low 51.9 top 12.1 r20 +0.21 win 50.8 | up n=244,114 pos 42 r +1.17 dn n=91,217 pos 40 r -0.23
+Z2   n=1,056,642 pre20  -2.82 pos60  32.5 low 50.5 top 14.3 r20 -0.07 win 49.4 | up n=10,235 pos 0 r +1.48 dn n=114,567 pos 51 r +0.00
+Z3   n= 579,022 pre20  +1.53 pos60  58.1 low 32.2 top 33.1 r20 +0.16 win 50.6 | up n=8,126 pos 40 r +1.24
+Z4   n= 609,129 pre20  -0.67 pos60  44.9 low 41.5 top 22.3 r20 +0.04 win 50.1 | up n=41,576 pos 7 r +1.00 dn n=3,988 pos 80 r +0.25
+Z5   n= 472,901 pre20  +1.84 pos60  60.6 low 30.0 top 35.3 r20 +0.20 win 50.9 | up n=8,105 pos 64 r +1.18
+Z6   n= 381,559 pre20  -1.31 pos60  39.5 low 45.3 top 19.8 r20 +0.00 win 49.5 | up n=50,860 pos 14 r +0.89 dn n=7,343 pos 76 r -0.07
+Z7   n= 316,765 pre20  +0.00 pos60  45.2 low 40.7 top 24.7 r20 +0.00 win 50.0 | up n=7,191 pos 48 r +0.40
+Z9   n= 551,432 pre20  +1.05 pos60  54.1 low 34.6 top 30.2 r20 +0.03 win 50.1 | up n=18,415 pos 44 r +1.42 dn n=34,403 pos 77 r +0.04
+Z10  n= 299,822 pre20  -1.28 pos60  40.9 low 44.4 top 20.5 r20 +0.00 win 49.9 | 
+Z11  n= 246,196 pre20  +0.27 pos60  50.4 low 37.2 top 27.8 r20 +0.02 win 50.1 | dn n=5,251 pos 64 r -0.23
+Z12  n=  42,537 pre20  -1.77 pos60  34.3 low 49.1 top 16.5 r20 -0.12 win 48.7 | 
+market {'n': 2885710, 'pre20': 0.05, 'pos60': 48.3, 'low': 38.6, 'top': 26.0, 'r20_med': 0.0, 'r20_mean': 0.38, 'win': 49.9, 'worst': -4.57, 'best': 4.43, 'top_soon': 23.3, 'run_on': 23.5}
