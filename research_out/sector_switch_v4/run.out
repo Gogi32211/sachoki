@@ -1,0 +1,8 @@
+/Users/sachoki/Desktop/sachoki-desktop/research_out/sector_switch_v4/run.py:30: RuntimeWarning: invalid value encountered in divide
+  R = C[t + 1:tn + 1] / C[t:tn] - 1
+[    17s] sector indices 2003-12-31 2026-11-30
+[    18s] SPY {'MINE': (4.64, 0.32, -55.4), 'VERIFY': (16.06, 0.99, -34.0), 'HOLDOUT': (11.12, 0.69, -24.3), 'ALL': (10.55, 0.63, -55.4)} {'2008': -36.6, 'covid': -34.0, '2022': -18.5}
+[    18s] VOLTGT {'MINE': (5.7, 0.47, -35.8), 'VERIFY': (14.27, 1.13, -17.6), 'HOLDOUT': (9.05, 0.68, -20.2), 'ALL': (9.87, 0.77, -35.8)} {'2008': -21.4, 'covid': -17.6, '2022': -16.9}
+[    18s] SWITCH_main {'MINE': (0.59, 0.11, -47.2), 'VERIFY': (10.77, 0.96, -19.0), 'HOLDOUT': (-1.74, -0.06, -36.1), 'ALL': (4.1, 0.38, -47.2)} {'2008': -26.1, 'covid': -7.6, '2022': -34.0}
+[    18s] SWITCH_x_VOLTGT {'MINE': (1.22, 0.17, -35.4), 'VERIFY': (9.4, 0.91, -16.6), 'HOLDOUT': (-0.65, 0.01, -29.4), 'ALL': (4.08, 0.42, -35.4)} {'2008': -20.1, 'covid': -7.6, '2022': -28.5}
+[    18s] VERDICT WORSE {'MINE': False, 'VERIFY': False}
