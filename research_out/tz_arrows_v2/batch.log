@@ -1,0 +1,61 @@
+09:32 Z2 start
+Z2 auto {'up': 'exploratory', 'dn': 'exploratory'}
+09:35 Z2 done (auto)
+09:35 Z3 start
+Z3 auto {'up': 'none', 'dn': 'none'}
+09:38 Z3 done (auto)
+09:38 Z1 start
+Z1 forced {'up': 'exploratory', 'dn': 'none'}
+09:42 Z1 done (forced)
+09:42 Z7 start
+Z7 forced {'up': 'exploratory', 'dn': 'none'}
+09:45 Z7 done (forced)
+09:45 Z1G start
+Z1G auto {'up': 'exploratory', 'dn': 'none'}
+09:48 Z1G done (auto)
+09:48 Z11 start
+Z11 forced {'up': 'none', 'dn': 'none'}
+09:52 Z11 done (forced)
+09:52 Z12 start
+Z12 forced {'up': 'none', 'dn': 'none'}
+09:55 Z12 done (forced)
+09:55 Z10 start
+Z10 auto {'up': 'none', 'dn': 'none'}
+09:57 Z10 done (auto)
+09:57 T2G start
+T2G auto {'up': 'exploratory', 'dn': 'none'}
+10:01 T2G done (auto)
+10:01 T2 start
+T2 auto {'up': 'none', 'dn': 'exploratory'}
+10:04 T2 done (auto)
+10:04 T4 start
+T4 auto {'up': 'none', 'dn': 'exploratory'}
+10:07 T4 done (auto)
+10:07 T9 start
+T9 auto {'up': 'exploratory', 'dn': 'none'}
+10:10 T9 done (auto)
+10:10 T1 start
+T1 auto {'up': 'passed', 'dn': 'exploratory'}
+10:13 T1 done (auto)
+10:13 T3 start
+T3 forced {'up': 'exploratory', 'dn': 'none'}
+10:17 T3 done (forced)
+10:17 T5 start
+T5 auto {'up': 'exploratory', 'dn': 'none'}
+10:19 T5 done (auto)
+10:19 T1G start
+T1G forced {'up': 'exploratory', 'dn': 'none'}
+10:24 T1G done (forced)
+10:24 T6 start
+T6 auto {'up': 'none', 'dn': 'none'}
+10:26 T6 done (auto)
+10:26 T10 start
+T10 auto {'up': 'exploratory', 'dn': 'none'}
+10:29 T10 done (auto)
+10:29 T12 start
+T12 forced {'up': 'exploratory', 'dn': 'none'}
+10:32 T12 done (forced)
+10:32 T11 start
+T11 forced {'up': 'exploratory', 'dn': 'none'}
+10:35 T11 done (forced)
+10:35 BATCH END

@@ -1,0 +1,33 @@
+T6: 242346 bars · era n [92031, 96894, 53421]
+families: all 4 · RS 0 · EDGE/TOP (non-RS) 1
+/Users/sachoki/Desktop/sachoki-desktop/research_out/tz_arrows_v2/check_rs.py:57: RuntimeWarning: Mean of empty slice.
+  print(f"\n== {nm}  RS share: ↑ {rs[E_ & up].mean():.0%} · none {rs[E_ & no].mean():.0%}")
+/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+
+== 2004-12  RS share: ↑ 45% · none 56%
+   all  ↑ vs none          : n<50
+   RS=1 ↑ vs none          : n<50
+   RS=0 ↑ vs none          : n<50
+   no-RS-families ↑ vs none: n<50
+     … inside RS=1         : n<50
+   no RS, no EDGE ↑ vs none: n<50 · share ↑ 0%
+   RS=1 alone vs RS=0      : Δ -0.21 med -0.05 n 51264/40767 · liquid -0.02
+
+== 2013-21  RS share: ↑ 32% · none 49%
+   all  ↑ vs none          : n<50
+   RS=1 ↑ vs none          : n<50
+   RS=0 ↑ vs none          : n<50
+   no-RS-families ↑ vs none: n<50
+     … inside RS=1         : n<50
+   no RS, no EDGE ↑ vs none: n<50 · share ↑ 0%
+   RS=1 alone vs RS=0      : Δ +0.15 med +0.12 n 47213/49681 · liquid +0.06
+
+== 2022-26  RS share: ↑ nan% · none 46%
+   all  ↑ vs none          : n<50
+   RS=1 ↑ vs none          : n<50
+   RS=0 ↑ vs none          : n<50
+   no-RS-families ↑ vs none: n<50
+     … inside RS=1         : n<50
+   no RS, no EDGE ↑ vs none: n<50 · share ↑ 0%
+   RS=1 alone vs RS=0      : Δ +0.65 med +0.29 n 24466/28955 · liquid +0.11

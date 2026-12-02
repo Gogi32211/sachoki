@@ -9,7 +9,7 @@ info = {}
 def short(lead):
     x = re.sub(r" \[(t|t-5\.\.t)\]$", "", lead); x = re.sub(r"^T\|[^|]+\|", "", x); x = re.sub(r"^(EDGE|v4|TOP·58|combo_sig|sig)[:_]", "", x)
     return x[:28]
-f2 = lambda v: f"{v:+.2f}"
+f2 = lambda v: "—" if v is None else f"{v:+.2f}"
 for code in sorted(D, key=lambda c: (c not in ORDER, ORDER.index(c) if c in ORDER else 0, c)):
     d = D[code]; show = [s for s in ("up", "dn") if d["sides"].get(s, {}).get("status") in ("passed", "exploratory")]
     if not show: continue
@@ -24,7 +24,7 @@ for code in sorted(D, key=lambda c: (c not in ORDER, ORDER.index(c) if c in ORDE
     info[code] = {}
     for s in show:
         x = d["sides"][s]; sg = 1 if s == "up" else -1; ar = "↑" if s == "up" else "↓"; E1, E2 = x["E1"], x["E2"]
-        leads = [short(f["lead"]) for f in R["families"] if f["sign"] == sg][:6]
+        leads = list(dict.fromkeys(short(f["lead"]) for f in R["families"] if f["sign"] == sg))[:6]
         expl = x["status"] == "exploratory"
         if d["tag"] == "forced":
             why = f"შერჩევა ვერ გაიარა — 2004-12-ზე {R['selected_atoms']} ნიშანი vs {R['selected_atoms_shuffled']} შემთხვევით"
@@ -33,7 +33,7 @@ for code in sorted(D, key=lambda c: (c not in ORDER, ORDER.index(c) if c in ORDE
             for nm, E in (("2013-21", E1), ("2022-26", E2)):
                 if E is None or E["n"] < 300: fail.append(f"{nm} ცოტაა"); continue
                 if sg * E["d_mean"] < 0.19 or sg * E["d_median"] <= 0: fail.append(f"{nm} სუსტია")
-                if sg * E["liquid_d_mean"] <= 0: fail.append(f"{nm} ლიკვიდურ 500-ზე არ მუშაობს")
+                if E["liquid_d_mean"] is None or sg * E["liquid_d_mean"] <= 0: fail.append(f"{nm} ლიკვიდურ 500-ზე არ მუშაობს")
             if x["years_ok"] < 9: fail.append(f"14-დან მხოლოდ {x['years_ok']} წელი")
             why = "; ".join(fail) or "წესი ვერ გაიარა"
         t = (("⚠️ " if expl else "") + f"{code} {ar} — " + ("საცდელი (" + why + "). " if expl else "") +

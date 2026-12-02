@@ -1,0 +1,29 @@
+T6: 242346 bars · era n [92031, 96894, 53421]
+  |t|≥2.5: real 30 · shuffled 6
+  |t|≥3.0: real 7 · shuffled 0
+  |t|≥3.5: real 1 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+threshold: 3.0
+tests 2694 · selected real 7 · shuffled 0
+selected atoms (2004-12): 7 real vs 0 shuffled · families 4 (↑ 2 / ↓ 2) vs shuffled 0
+
+== real
+  2004-12 (selection)  share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+== shuffled
+  2004-12 (selection)  share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+score levels (n, mean matched resid) by era: {0: {-1: [2709, -1.08], 0: [85854, 0.006], 1: [3422, 0.707]}, 1: {-1: [1940, -0.35], 0: [90937, -0.005], 1: [3976, 0.252]}, 2: {-1: [1211, -0.304], 0: [51449, -0.006], 1: [753, 0.965]}}
+
+per-year Δ (↑ − none): {}
+per-year Δ (↓ − none): {}
+
+families (lead · Δ 2004-12 · size):
+  ↓ 📶:RBT↑q1 [t-5..t]                                            -1.31  (1)
+  ↑ sig_gog_plus [t]                                             +1.15  (4)
+  ↓ T|▽△|score=2 [t-5..t]                                        -0.97  (1)
+  ↑ EDGE:ZRT🟢🔎iv [t-5..t]                                        +0.60  (1)

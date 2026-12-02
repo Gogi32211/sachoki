@@ -1,0 +1,29 @@
+Z12: 27580 bars · era n [11647, 11761, 4172]
+  |t|≥2.5: real 4 · shuffled 1
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+threshold rule gave None; FORCED to 2.5 by user (exploratory)
+threshold: 2.5
+tests 1816 · selected real 4 · shuffled 1
+selected atoms (2004-12): 4 real vs 1 shuffled · families 3 (↑ 1 / ↓ 2) vs shuffled 1
+
+== real
+  2004-12 (selection)  share ↑ 0.0% ↓ 0.7% | ↑ n<50 | ↓ Δ -3.04 med -1.74 win 39% vs 53% n82 d81
+  2013-21 TEST         share ↑ 0.0% ↓ 0.6% | ↑ n<50 | ↓ Δ -1.16 med -0.94 win 42% vs 52% n67 d62
+  2022-26 TEST         share ↑ 0.0% ↓ 0.5% | ↑ n<50 | ↓ n<50
+
+== shuffled
+  2004-12 (selection)  share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+score levels (n, mean matched resid) by era: {0: {-1: [1381, -0.703], 0: [9882, 0.06], 1: [302, 2.058]}, 1: {-1: [1336, -0.457], 0: [10078, 0.071], 1: [280, -0.082]}, 2: {-1: [434, -0.649], 0: [3619, 0.107]}}
+
+per-year Δ (↑ − none): {}
+per-year Δ (↓ − none): {}
+
+families (lead · Δ 2004-12 · size):
+  ↑ T|OVD|ovdmap_event_k=6 [t]                                   +1.40  (1)
+  ↓ 📶:OB↑q3 [t-5..t]                                             -1.25  (1)
+  ↓ v4:x_phys_e2_star [t-5..t]                                   -0.94  (2)

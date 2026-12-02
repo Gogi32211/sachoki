@@ -1,0 +1,25 @@
+T11: 84328 bars · era n [31569, 32559, 20200]
+  |t|≥2.5: real 15 · shuffled 1
+  |t|≥3.0: real 3 · shuffled 1
+  |t|≥3.5: real 1 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+threshold: None
+tests 2382 · selected real 0 · shuffled 0
+selected atoms (2004-12): 0 real vs 0 shuffled · families 0 (↑ 0 / ↓ 0) vs shuffled 0
+
+== real
+  2004-12 (selection)  share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+== shuffled
+  2004-12 (selection)  share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+score levels (n, mean matched resid) by era: {0: {0: [31569, 0.0]}, 1: {0: [32559, 0.0]}, 2: {0: [20200, 0.0]}}
+
+per-year Δ (↑ − none): {}
+per-year Δ (↓ − none): {}
+
+families (lead · Δ 2004-12 · size):

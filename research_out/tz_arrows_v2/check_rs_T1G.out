@@ -1,0 +1,29 @@
+T1G: 464636 bars · era n [168992, 195751, 99893]
+families: all 6 · RS 4 · EDGE/TOP (non-RS) 1
+
+== 2004-12  RS share: ↑ 93% · none 55%
+   all  ↑ vs none          : Δ +0.93 med +0.76 n 4198/164794 · liquid +1.40
+   RS=1 ↑ vs none          : Δ +0.91 med +0.71 n 3915/90657 · liquid +1.53
+   RS=0 ↑ vs none          : Δ +1.13 med +1.42 n 283/74137 · liquid +0.13
+   no-RS-families ↑ vs none: n<50
+     … inside RS=1         : n<50
+   no RS, no EDGE ↑ vs none: n<50 · share ↑ 0%
+   RS=1 alone vs RS=0      : Δ +0.04 med +0.02 n 94572/74420 · liquid +0.02
+
+== 2013-21  RS share: ↑ 92% · none 48%
+   all  ↑ vs none          : Δ +0.23 med +0.20 n 3872/191879 · liquid +0.21
+   RS=1 ↑ vs none          : Δ +0.08 med +0.13 n 3558/92788 · liquid +0.03
+   RS=0 ↑ vs none          : Δ +1.03 med +0.50 n 314/99091 · liquid +1.64
+   no-RS-families ↑ vs none: n<50
+     … inside RS=1         : n<50
+   no RS, no EDGE ↑ vs none: n<50 · share ↑ 0%
+   RS=1 alone vs RS=0      : Δ +0.17 med +0.11 n 96346/99405 · liquid +0.00
+
+== 2022-26  RS share: ↑ 89% · none 47%
+   all  ↑ vs none          : Δ +0.36 med +0.25 n 1560/98333 · liquid +0.36
+   RS=1 ↑ vs none          : Δ +0.25 med +0.12 n 1383/45874 · liquid +0.39
+   RS=0 ↑ vs none          : Δ -0.21 med +0.11 n 177/52459 · liquid +0.14
+   no-RS-families ↑ vs none: n<50
+     … inside RS=1         : n<50
+   no RS, no EDGE ↑ vs none: n<50 · share ↑ 0%
+   RS=1 alone vs RS=0      : Δ +0.38 med +0.30 n 47257/52636 · liquid +0.01

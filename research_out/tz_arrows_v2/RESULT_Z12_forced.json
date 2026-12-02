@@ -1,0 +1,200 @@
+{
+ "code": "Z12",
+ "threshold": 2.5,
+ "selected_atoms": 4,
+ "selected_atoms_shuffled": 1,
+ "families": [
+  {
+   "lead": "T|OVD|ovdmap_event_k=6 [t]",
+   "d0": 1.404,
+   "sign": 1,
+   "members": [
+    "T|OVD|ovdmap_event_k=6 [t]"
+   ]
+  },
+  {
+   "lead": "📶:OB↑q3 [t-5..t]",
+   "d0": -1.247,
+   "sign": -1,
+   "members": [
+    "📶:OB↑q3 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_phys_e2_star [t-5..t]",
+   "d0": -0.936,
+   "sign": -1,
+   "members": [
+    "v4:x_phys_e2_star [t-5..t]",
+    "PHYS:E2★ [t-5..t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 3,
+  "up_fams": 1,
+  "dn_fams": 2,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 0.993,
+     "dn": 0.007
+    },
+    "up": null,
+    "dn": {
+     "n": 82,
+     "days": 81,
+     "d_mean": -3.037,
+     "d_median": -1.739,
+     "win": 39.0,
+     "win_none": 53.4,
+     "raw_vs_mkt": -3.189,
+     "raw_vs_mkt_none": -0.041,
+     "liquid_d_mean": null,
+     "liquid_n": 12
+    }
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 0.994,
+     "dn": 0.006
+    },
+    "up": null,
+    "dn": {
+     "n": 67,
+     "days": 62,
+     "d_mean": -1.155,
+     "d_median": -0.936,
+     "win": 41.8,
+     "win_none": 51.8,
+     "raw_vs_mkt": -1.568,
+     "raw_vs_mkt_none": -0.272,
+     "liquid_d_mean": null,
+     "liquid_n": 7
+    }
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 0.995,
+     "dn": 0.005
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     1381,
+     -0.703
+    ],
+    "0": [
+     9882,
+     0.06
+    ],
+    "1": [
+     302,
+     2.058
+    ]
+   },
+   "1": {
+    "-1": [
+     1336,
+     -0.457
+    ],
+    "0": [
+     10078,
+     0.071
+    ],
+    "1": [
+     280,
+     -0.082
+    ]
+   },
+   "2": {
+    "-1": [
+     434,
+     -0.649
+    ],
+    "0": [
+     3619,
+     0.107
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 1,
+  "up_fams": 1,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     11004,
+     -0.078
+    ],
+    "1": [
+     643,
+     1.33
+    ]
+   },
+   "1": {
+    "0": [
+     11143,
+     -0.052
+    ],
+    "1": [
+     618,
+     0.935
+    ]
+   },
+   "2": {
+    "0": [
+     3931,
+     0.088
+    ],
+    "1": [
+     241,
+     -1.432
+    ]
+   }
+  }
+ },
+ "forced": 2.5
+}

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback, useMemo, useReducer, Fragment
 import { vol15Row, VOL15_ZONE_NAME, volTfRow, VOL_TH, vol15Flags } from '../lib/vol15'
 import { api } from '../api'
 import CodeCandleChart from './CodeCandleChart'
+import TZ_ARROW_GEN from '../data/tz_arrow_info.json'
 import SituationCloudBar from './SituationCloudBar'
 import { lbalPick } from '../lbalMode'
 import { atrForecast, computeAtr14, forecastCsvCells, FORECAST_CSV_HEADERS, fmtForecast } from '../atrForecast'
@@ -445,23 +446,24 @@ const PD_SEQ_CLS = {
 }
 // ↑/↓ T/Z arrows (2026-12-02, backend/tz_arrows.py): the code chip carries the arrow of its bar.
 const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '')
-// v2 (2026-12-02): per-code approved rules (backend/tz_arrows_v2_rules.json) — today only Z6 ↑.
+// v2 (2026-12-02): per-code rules (backend/tz_arrows_v2_rules.json). Hand-written ↑ texts below; every other code/side from the generated
+// ../data/tz_arrow_info.json (research_out/tz_arrows_v2/export_all.py). ⚠️ = exploratory (BATCH_RULE.md).
 const TZ_ARROW_INFO = {
   Z6: 'Z6 ↑ — ამ ბარზე კარგი ნიშნების ოჯახები ცუდზე მინიმუმ 2-ით მეტია (Wyckoff E RD✗ / SOW→RD, კვირაში MA200-ის ქვემოთ, BUY ≥ 80, RS-ის ნიშნები, TOP·58 dr, 🎬2·RSI, CCI↓ …). ' +
       'შემოწმება იმავე ATR-ისა და ფასის ზოლის Z6-ებთან, ნიშნები არჩეულია მხოლოდ 2004-12-ზე: 20 დღეში ისრის გარეშე Z6-ზე +0.27 (მედიანა +0.36) 2013-21 · +0.63 (+0.36) 2022-26, 14-დან 11 წელი; ლიკვიდურ 500-ზე +0.40 / +0.10. ' +
       'აღწერითია — forward-ტესტი დალუქულია, Z6-ის ↓ ჯერ არ ჩანს (2024-26 აღარ მუშაობს).',
   Z2G: 'Z2G ↑ — ამ ბარზე კარგი ნიშნების ოჯახები ცუდზე მინიმუმ 2-ით მეტია (52 ოჯახიდან: Wyckoff E RD✗, 🎯Cluster🧱OB, ▽△ LL💪🏆, 🔄DualReclaim🏆RS, SHAPE 📍🏆, BUY ≥ 80, ⚡G3-Abs, RS 🏆61+ …). ' +
       'შემოწმება იმავე ATR-ისა და ფასის ზოლის Z2G-ებთან, ნიშნები არჩეულია მხოლოდ 2004-12-ზე: 20 დღეში ისრის გარეშე Z2G-ზე +0.41 (მედიანა +0.35) 2013-21 · +0.83 (+0.59) 2022-26, 2013-21 9-დან 7 წელი, 2022-26 5-დან 5; ლიკვიდურ 500-ზე +0.37 / +0.45. ' +
-      'RS-ის გარეშეც მუშაობს (RS-ისა და Edge-ის ოჯახები რომ ამოვიღოთ, მაინც +0.28 / +0.57). აღწერითია — forward-ტესტი დალუქულია; Z2G-ის ↓ არ ჩანს (ლიკვიდურ 500-ზე არ მუშაობს).',
+      'RS-ის გარეშეც მუშაობს (RS-ისა და Edge-ის ოჯახები რომ ამოვიღოთ, მაინც +0.28 / +0.57). აღწერითია — forward-ტესტი დალუქულია; Z2G-ის ↓ მხოლოდ ⚠️ საცდელია (ლიკვიდურ 500-ზე არ მუშაობს).',
   Z9: 'Z9 ↑ — ამ ბარზე კარგი ნიშნების ოჯახები ცუდზე მინიმუმ 2-ით მეტია (24 ოჯახიდან: ▽△ LL💪🏆, ⚡G3-Abs🏆RS, SHAPE 📍🏆, QZ-Capit🎋TLS, TOP·58 dr, uf_edge_cf …); ისარი Z9-ის მხოლოდ ~5 %-ზეა. ' +
       'შემოწმება იმავე ATR-ისა და ფასის ზოლის Z9-ებთან, ნიშნები არჩეულია მხოლოდ 2004-12-ზე: 20 დღეში ისრის გარეშე Z9-ზე +0.28 (მედიანა +0.30) 2013-21, 9-დან 7 წელი · +0.95 (+0.79) 2022-26 (ძირითადად 2025-26; 2022-24 ≈ +0.2); ლიკვიდურ 500-ზე +0.33 / +0.78. ' +
-      '~85 % RS-იანია, მაგრამ RS-იან ბარებშიც ჯობია (+0.20 / +0.54). აღწერითია — forward-ტესტი დალუქულია; Z9-ის ↓ არ ჩანს (2013-21-ში სუსტია).',
+      '~85 % RS-იანია, მაგრამ RS-იან ბარებშიც ჯობია (+0.20 / +0.54). აღწერითია — forward-ტესტი დალუქულია; Z9-ის ↓ ცალკე ჩანს.',
   Z5: '⚠️ Z5 ↑ — საცდელი (შენი მოთხოვნით, შემოწმება ვერ გაიარა: 2004-12-ზე 11 ნიშანი vs 1 შემთხვევით). კარგი ოჯახები ცუდზე მინიმუმ 2-ით მეტია (10 ოჯახიდან: Wyckoff E RD✗, TOP·58 gg3 dr, G3→G3🕐DR, 🎯Cluster🏆RS, SHAPE 🏆, ZRT🟢L46); Z5-ის ~2-3 %. ' +
       '20 დღეში ისრის გარეშე Z5-ზე: +0.22 (მედიანა +0.16) 2013-21, 9-დან მხოლოდ 4 წელი, ლიკვიდურ 500-ზე +0.07 · +0.64 (+0.35) 2022-26, 5-დან 4, ლიკვიდურ 500-ზე +0.37. ' +
       'ჩარტზე სანახავად — არა სიგნალად.',
 }
 const TZ_ARROW_TITLE = (b) => b?.tz_arrow
-  ? `\n${TZ_ARROW_INFO[b.tz] || ''}\nამ ბარზე: კარგი ოჯახები ${b.tz_arrow_n?.[0] ?? '?'} · ცუდი ${b.tz_arrow_n?.[1] ?? '?'} · ქულა ${b.tz_score ?? '?'}.`
+  ? `\n${(b.tz_arrow === 'up' && TZ_ARROW_INFO[b.tz]) || TZ_ARROW_GEN[b.tz]?.[b.tz_arrow] || ''}\nამ ბარზე: კარგი ოჯახები ${b.tz_arrow_n?.[0] ?? '?'} · ცუდი ${b.tz_arrow_n?.[1] ?? '?'} · ქულა ${b.tz_score ?? '?'}.`
   : ''
 const zAll = (b) => [
   b.tz?.startsWith('Z') ? [b.tz + tzArrow(b)] : [],

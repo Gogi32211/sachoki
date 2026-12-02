@@ -1,0 +1,32 @@
+T1G: 464636 bars · era n [168992, 195751, 99893]
+  |t|≥2.5: real 7 · shuffled 1
+  |t|≥3.0: real 4 · shuffled 0
+  |t|≥3.5: real 2 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+threshold rule gave None; FORCED to 2.5 by user (exploratory)
+threshold: 2.5
+tests 2700 · selected real 7 · shuffled 1
+selected atoms (2004-12): 7 real vs 1 shuffled · families 6 (↑ 6 / ↓ 0) vs shuffled 1
+
+== real
+  2004-12 (selection)  share ↑ 2.5% ↓ 0.0% | ↑ Δ +0.93 med +0.76 win 53% vs 53% n4198 d1145 · liquid +1.40(n1175) | ↓ n<50
+  2013-21 TEST         share ↑ 2.0% ↓ 0.0% | ↑ Δ +0.23 med +0.20 win 54% vs 53% n3872 d1177 · liquid +0.21(n1098) | ↓ n<50
+  2022-26 TEST         share ↑ 1.6% ↓ 0.0% | ↑ Δ +0.36 med +0.25 win 56% vs 50% n1560 d550 · liquid +0.36(n415) | ↓ n<50
+
+== shuffled
+  2004-12 (selection)  share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+score levels (n, mean matched resid) by era: {0: {0: [158349, -0.047], 1: [6445, 0.558], 2: [2700, 0.637], 3: [1401, 1.295]}, 1: {0: [184598, -0.019], 1: [7281, 0.354], 2: [2571, 0.098], 3: [1190, 0.509], 4: [111, 0.188]}, 2: {0: [94887, -0.022], 1: [3446, 0.443], 2: [1058, 0.682], 3: [465, -0.47]}}
+
+per-year Δ (↑ − none): {2004: 0.93, 2005: -0.15, 2006: 1.1, 2007: 1.83, 2008: 3.14, 2009: -1.87, 2010: -0.0, 2011: -0.02, 2012: 0.0, 2013: 0.13, 2014: -0.03, 2015: 0.22, 2016: -0.52, 2017: 0.08, 2018: 0.32, 2019: -0.55, 2020: 1.6, 2021: 1.52, 2022: 0.53, 2023: -0.86, 2024: 0.32, 2025: 0.68, 2026: 1.19}
+per-year Δ (↓ − none): {}
+
+families (lead · Δ 2004-12 · size):
+  ↑ T|📈E1|E1 [t-5..t]                                            +1.17  (2)
+  ↑ EDGE:G3-Abs🕯️mid [t-5..t]                                    +1.10  (1)
+  ↑ T|SHAPE|shape_legs=🏆 [t]                                     +0.92  (1)
+  ↑ T|SHAPE|shape_legs=📍🏆 [t-5..t]                               +0.88  (1)
+  ↑ T|SHAPE|shape_legs=🏆 [t-5..t]                                +0.76  (1)
+  ↑ T|SHAPE|shape_legs=⛔🏆 [t-5..t]                               +0.72  (1)

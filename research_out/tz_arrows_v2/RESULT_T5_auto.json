@@ -1,0 +1,391 @@
+{
+ "code": "T5",
+ "threshold": 2.5,
+ "selected_atoms": 36,
+ "selected_atoms_shuffled": 1,
+ "families": [
+  {
+   "lead": "T|ECHO|ve_qn=6 [t-5..t]",
+   "d0": -1.093,
+   "sign": -1,
+   "members": [
+    "T|ECHO|ve_qn=6 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:lead_g3 [t-5..t]",
+   "d0": 0.96,
+   "sign": 1,
+   "members": [
+    "v4:lead_g3 [t-5..t]",
+    "v4:lead_lag [t-5..t]",
+    "v4:uf_edge_g3_lead [t-5..t]",
+    "v4:x_edge_g3_lead [t-5..t]",
+    "v4:lead_g3 [t]",
+    "v4:lead_lag [t]",
+    "v4:uf_edge_g3_lead [t]",
+    "v4:x_edge_g3_lead [t]",
+    "v4:lead_g3a [t-5..t]",
+    "v4:uf_edge_g3a_lead [t-5..t]",
+    "v4:x_edge_g3a_lead [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=📍🧱⛔🎯 [t-5..t]",
+   "d0": -0.906,
+   "sign": -1,
+   "members": [
+    "T|SHAPE|shape_legs=📍🧱⛔🎯 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "combo_sig:ROCKET [t-5..t]",
+   "d0": -0.837,
+   "sign": -1,
+   "members": [
+    "combo_sig:ROCKET [t-5..t]",
+    "v4:rocket [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|OVD|ovdmap_event_k=21 [t]",
+   "d0": 0.815,
+   "sign": 1,
+   "members": [
+    "T|OVD|ovdmap_event_k=21 [t]"
+   ]
+  },
+  {
+   "lead": "EDGE:G3→G3🕐DR [t-5..t]",
+   "d0": 0.793,
+   "sign": 1,
+   "members": [
+    "EDGE:G3→G3🕐DR [t-5..t]"
+   ]
+  },
+  {
+   "lead": "sig_fri43 [t]",
+   "d0": 0.64,
+   "sign": 1,
+   "members": [
+    "sig_fri43 [t]",
+    "v4:fri43 [t]",
+    "sig_fri43 [t-5..t]",
+    "v4:fri43 [t-5..t]",
+    "sig_blue [t]",
+    "v4:blue [t]"
+   ]
+  },
+  {
+   "lead": "T|🎬 მოქმედება|🎬2·RSI [t]",
+   "d0": 0.603,
+   "sign": 1,
+   "members": [
+    "T|🎬 მოქმედება|🎬2·RSI [t]"
+   ]
+  },
+  {
+   "lead": "T|SHAPE|shape_legs=🏆 [t-5..t]",
+   "d0": 0.575,
+   "sign": 1,
+   "members": [
+    "T|SHAPE|shape_legs=🏆 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_vol7_m4_sg6 [t]",
+   "d0": 0.549,
+   "sign": 1,
+   "members": [
+    "v4:x_vol7_m4_sg6 [t]",
+    "T|VOL7|vol7_label=M4·σ6 [t]"
+   ]
+  },
+  {
+   "lead": "TOP·58:top_p_gg3_dr [t-5..t]",
+   "d0": 0.525,
+   "sign": 1,
+   "members": [
+    "TOP·58:top_p_gg3_dr [t-5..t]"
+   ]
+  },
+  {
+   "lead": "EDGE:G3→L46 🕐 [t]",
+   "d0": 0.508,
+   "sign": 1,
+   "members": [
+    "EDGE:G3→L46 🕐 [t]",
+    "v4:uf_edge_g3l46 [t]",
+    "v4:x_edge_g3l46 [t]"
+   ]
+  },
+  {
+   "lead": "T|UV3|uv3≥30 [t]",
+   "d0": 0.503,
+   "sign": 1,
+   "members": [
+    "T|UV3|uv3≥30 [t]"
+   ]
+  },
+  {
+   "lead": "TOP·58:top_s_dr [t]",
+   "d0": 0.454,
+   "sign": 1,
+   "members": [
+    "TOP·58:top_s_dr [t]",
+    "v4:uf_edge_h1dr [t-5..t]",
+    "v4:x_edge_h1dr [t-5..t]"
+   ]
+  },
+  {
+   "lead": "TOP·58:top_s_dr [t-5..t]",
+   "d0": 0.419,
+   "sign": 1,
+   "members": [
+    "TOP·58:top_s_dr [t-5..t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 15,
+  "up_fams": 12,
+  "dn_fams": 3,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.143,
+     "none": 0.856,
+     "dn": 0.0
+    },
+    "up": {
+     "n": 22842,
+     "days": 2017,
+     "d_mean": 0.568,
+     "d_median": 0.449,
+     "win": 55.6,
+     "win_none": 53.5,
+     "raw_vs_mkt": 0.57,
+     "raw_vs_mkt_none": 0.037,
+     "liquid_d_mean": 0.479,
+     "liquid_n": 6358
+    },
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.126,
+     "none": 0.874,
+     "dn": 0.0
+    },
+    "up": {
+     "n": 21149,
+     "days": 2020,
+     "d_mean": 0.117,
+     "d_median": 0.24,
+     "win": 53.9,
+     "win_none": 53.1,
+     "raw_vs_mkt": 0.119,
+     "raw_vs_mkt_none": -0.041,
+     "liquid_d_mean": 0.279,
+     "liquid_n": 5562
+    },
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.123,
+     "none": 0.877,
+     "dn": 0.0
+    },
+    "up": {
+     "n": 12048,
+     "days": 1036,
+     "d_mean": 0.621,
+     "d_median": 0.486,
+     "win": 58.4,
+     "win_none": 50.5,
+     "raw_vs_mkt": 0.868,
+     "raw_vs_mkt_none": 0.221,
+     "liquid_d_mean": 0.157,
+     "liquid_n": 3159
+    },
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     3650,
+     -1.071
+    ],
+    "0": [
+     112203,
+     -0.097
+    ],
+    "1": [
+     20554,
+     0.183
+    ],
+    "2": [
+     12514,
+     0.335
+    ],
+    "3": [
+     5523,
+     0.407
+    ],
+    "4": [
+     4805,
+     0.975
+    ]
+   },
+   "1": {
+    "-1": [
+     3593,
+     -0.155
+    ],
+    "0": [
+     122244,
+     -0.015
+    ],
+    "1": [
+     21135,
+     0.009
+    ],
+    "2": [
+     11780,
+     0.028
+    ],
+    "3": [
+     5147,
+     0.203
+    ],
+    "4": [
+     4222,
+     0.183
+    ]
+   },
+   "2": {
+    "-1": [
+     1965,
+     -1.093
+    ],
+    "0": [
+     72101,
+     -0.131
+    ],
+    "1": [
+     11999,
+     0.416
+    ],
+    "2": [
+     7222,
+     0.521
+    ],
+    "3": [
+     3084,
+     0.519
+    ],
+    "4": [
+     1742,
+     0.686
+    ]
+   }
+  },
+  "years": {
+   "up": {
+    "2004": 0.02,
+    "2005": 0.11,
+    "2006": 0.72,
+    "2007": 1.16,
+    "2008": 1.06,
+    "2009": -0.1,
+    "2010": 0.02,
+    "2011": 0.97,
+    "2012": -0.07,
+    "2013": -0.37,
+    "2014": -0.5,
+    "2015": 0.67,
+    "2016": -0.31,
+    "2017": 0.31,
+    "2018": -0.06,
+    "2019": 0.2,
+    "2020": 0.36,
+    "2021": 0.68,
+    "2022": -0.06,
+    "2023": 0.51,
+    "2024": 1.14,
+    "2025": 0.42,
+    "2026": 1.47
+   },
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 1,
+  "up_fams": 0,
+  "dn_fams": 1,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     1065,
+     -0.919
+    ],
+    "0": [
+     158221,
+     0.006
+    ]
+   },
+   "1": {
+    "-1": [
+     1095,
+     0.099
+    ],
+    "0": [
+     167070,
+     -0.001
+    ]
+   },
+   "2": {
+    "-1": [
+     692,
+     -0.816
+    ],
+    "0": [
+     97441,
+     0.006
+    ]
+   }
+  }
+ },
+ "forced": null
+}
