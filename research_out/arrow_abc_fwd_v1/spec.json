@@ -1,0 +1,25 @@
+{
+ "name": "ARROW_ABC_FWD_V1",
+ "sealed": "2026-12-02",
+ "protocol": "Protocol v3 (market-excess decides at +0.19). FORWARD-ONLY: the stacking was seen descriptively on 2021-26 (research_out/arrow_abc_desc), so only data after this seal can test it.",
+ "origin": "User 2026-12-02 on AMD 2026: 'chvens ABC scoresac sheadare … tanxvedra saintereso iyos signalis gasazliereblad' → descriptive 2021-26 (↑ alone +0.39, A10 alone +0.46, ↑ + A10 +0.83) → 'esenic gamikete' (★ chip + this forward seal).",
+ "question": "After the seal, does a 1D ↑ arrow on a bar whose ABC score A is in the same-day top decile beat (H1) the ↑ arrows with A in deciles 1-7 and (H2) the coded bars without an arrow in A decile 10, over the next 20 sessions?",
+ "data": {
+  "arrows": "arrows_frozen.py + rules_frozen.json (frozen copy of backend/tz_arrows.py / tz_arrows_v2_rules.json, sha16 9aff5bb5b8f4b051): lake atoms + zone_pcross TZ codes",
+  "abc": "data/row_score.parquet A_dec (same-day decile among scored liquid bars, nightly N6.1) built from research_out/row_score3/frozen_points.json; the read asserts its sha16",
+  "abc_points_sha16": "780d9b955008b173",
+  "outcome": "r20 = close[t+20] / open[t+1] − 1 (%, clipped −95..300); EX = r20 − same-day mean r20 of all scored bars with a matured r20"
+ },
+ "tests": {
+  "H1": "mean over ↑ & A_dec 10 bars of [EX − same-day mean EX of ↑ & A_dec 1-7 bars] > 0 (A10 adds to the arrow)",
+  "H2": "mean over ↑ & A_dec 10 bars of [EX − same-day mean EX of coded bars without an arrow & A_dec 10] > 0 (the arrow adds to A10)",
+  "k": 2, "alpha": "0.05 / 2 / k one-sided bound (as TZ_ARROWS_V2_*_FWD)"
+ },
+ "windows": {"FORWARD": ["2026-12-02", null], "READ": "2027-12-31 (verdict, ONCE); 2027-07-01 interim = descriptive only", "rule": "only bars dated >= 2026-12-02 with a matured 20-day outcome"},
+ "first_test": ">= 200 days and >= 100 tickers per contrast at the read, else UNDERPOWERED (not NULL)",
+ "bar": "per contrast: CONFIRMED = Δ >= +0.19 AND block bound (mean block 20 d) > 0 at alpha AND >= 200 days AND >= 100 tickers; WEAK = Δ >= +0.095 AND day-cluster bound > 0; else NULL",
+ "seen_not_evidence": "2021-26 descriptive: ↑ & A1-7 +0.39 · A10 no arrow +0.46 · ↑ & A10 +0.83 (median +0.49); ↑A10 > ↑A1-7 every year 2021-26 (+0.66…+0.96 vs +0.31…+0.50).",
+ "action": "Nothing changes in the Brain, V4 or the frozen ABC points. The ★ chip stays a display; a CONFIRMED read would only justify asking the user about promotion.",
+ "dry_run": "test.py <seal> --dry 2025-01-02 2025-10-31 = pipeline check only (inside the seen period).",
+ "seed": 20261124
+}
