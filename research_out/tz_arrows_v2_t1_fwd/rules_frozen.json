@@ -1,0 +1,254 @@
+{
+ "version": "TZ_ARROWS_V2",
+ "rule": "score = #up − #down families; ↑ ≥ +2, ↓ ≤ −2",
+ "codes": {
+  "T1": {
+   "threshold_t": 2.5,
+   "show": [
+    "up"
+   ],
+   "families": [
+    {
+     "sign": -1,
+     "lead": "📶W:MA50✓↑ [t]",
+     "members": [
+      [
+       "📶W:MA50✓↑",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|🏛 TR|E RD✗ [t-5..t]",
+     "members": [
+      [
+       "T|🏛 TR|E RD✗",
+       "t-5..t"
+      ],
+      [
+       "T|🏛 ფაზა·ტიპი|E RD✗",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶W:MA50↑ [t]",
+     "members": [
+      [
+       "📶W:MA50↑",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=📍💨 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=📍💨",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶:FLG↑q4 [t-5..t]",
+     "members": [
+      [
+       "📶:FLG↑q4",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "v4:best_long [t-5..t]",
+     "members": [
+      [
+       "v4:best_long",
+       "t-5..t"
+      ],
+      [
+       "sig_best_up",
+       "t-5..t"
+      ],
+      [
+       "ult_sig:BEST↑",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "v4:x_vol7_m0_sg2 [t-5..t]",
+     "members": [
+      [
+       "v4:x_vol7_m0_sg2",
+       "t-5..t"
+      ],
+      [
+       "T|VOL7|vol7_label=M0·σ2",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=🏆 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=🏆",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=🏆 [t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=🏆",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "v4:sq [t]",
+     "members": [
+      [
+       "v4:sq",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "U/DN:U3 [t-5..t]",
+     "members": [
+      [
+       "U/DN:U3",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|🏛 TR|SOS→A [t-5..t]",
+     "members": [
+      [
+       "T|🏛 TR|SOS→A",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶W:MA50↑ [t-5..t]",
+     "members": [
+      [
+       "📶W:MA50↑",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "U/DN:DN6 [t-5..t]",
+     "members": [
+      [
+       "U/DN:DN6",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|ACC-exit|BO_NOW [t-5..t]",
+     "members": [
+      [
+       "T|ACC-exit|BO_NOW",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "U/DN:U3 [t]",
+     "members": [
+      [
+       "U/DN:U3",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "P:e200=0 [t]",
+     "members": [
+      [
+       "P:e200=0",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:Zone-Retest🕐DR [t-5..t]",
+     "members": [
+      [
+       "EDGE:Zone-Retest🕐DR",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:QZ-Capit🔑 [t-5..t]",
+     "members": [
+      [
+       "EDGE:QZ-Capit🔑",
+       "t-5..t"
+      ]
+     ]
+    }
+   ],
+   "test": {
+    "1": {
+     "up": {
+      "d_mean": 0.203,
+      "d_median": 0.416,
+      "win": 56.8,
+      "win_none": 53.3,
+      "n": 13266
+     },
+     "dn": {
+      "d_mean": -0.349,
+      "d_median": -0.356,
+      "win": 52.0,
+      "win_none": 53.3,
+      "n": 18038
+     }
+    },
+    "2": {
+     "up": {
+      "d_mean": 1.337,
+      "d_median": 0.095,
+      "win": 53.3,
+      "win_none": 49.6,
+      "n": 2577
+     },
+     "dn": {
+      "d_mean": -0.078,
+      "d_median": -0.098,
+      "win": 49.8,
+      "win_none": 49.6,
+      "n": 10442
+     }
+    }
+   }
+  }
+ }
+}
