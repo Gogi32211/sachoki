@@ -1,0 +1,4 @@
+[    49s] events built {'H1': 17169, 'H2': 4329, 'C1': 362804, 'C2': 5549}
+[    54s] H1 STOP (first test) ≈ control {'MINE': (-0.74, -0.905, 5246), 'VERIFY': (-0.69, -0.298, 6119), 'HOLDOUT': (-2.863, -1.647, 5465)} pooled -0.713 -0.578 bb -1.42
+[    56s] H2 STOP (first test) ≈ control {'MINE': (-1.131, -0.67, 1367), 'VERIFY': (-1.998, -0.625, 1577), 'HOLDOUT': (-2.118, 0.038, 1321)} pooled -1.595 -0.646 bb -2.337
+[    66s] DONE {'H1': ('STOP (first test)', '≈ control'), 'H2': ('STOP (first test)', '≈ control')}

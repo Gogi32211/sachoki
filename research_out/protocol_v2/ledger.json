@@ -2548,6 +2548,17 @@
   }
  },
  {
+  "dir": "quiet_bottom_v1",
+  "name": "QUIET_BOTTOM_V1",
+  "sealed": "2026-12-02",
+  "seal": "823d231863a5cf85",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "rank_pool_v1",
   "name": "RANK_POOL_V1",
   "sealed": "2026-11-01",
