@@ -4093,6 +4093,17 @@
   "verdicts": {}
  },
  {
+  "dir": "tz_arrows_v2_t1_fwd",
+  "name": "TZ_ARROWS_V2_T1_FWD",
+  "sealed": "2026-12-02",
+  "seal": "9ba2419e5af72537",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "tz_arrows_v2_z2g_fwd",
   "name": "TZ_ARROWS_V2_Z2G_FWD",
   "sealed": "2026-12-02",
@@ -4108,6 +4119,17 @@
   "name": "TZ_ARROWS_V2_Z9_FWD",
   "sealed": "2026-12-02",
   "seal": "202ffa1ef2cb5e47",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
+  "dir": "tz_arrows_v2_z9dn_fwd",
+  "name": "TZ_ARROWS_V2_Z9DN_FWD",
+  "sealed": "2026-12-02",
+  "seal": "a08ec9733d63ef52",
   "k": 1,
   "n_verdicts": 0,
   "pass": 0,
