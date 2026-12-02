@@ -1,0 +1,20 @@
+{
+ "name": "SECTOR_SWITCH_V4",
+ "sealed": "2026-12-03",
+ "kind": "account backtest (pre-registered main rule + descriptive grid)",
+ "user_decision": "user 2026-12-03 after SECTOR_CYCLE_V3 (WORSE on return, strong crash protection): proposed 'SPY normally, cash when the sector sensor says no sector is in a healthy cycle' → 'ki, gaushvi'",
+ "question": "Hold SPY, but go to cash when almost no sector is healthy (sector breadth). Does it keep SPY's growth while avoiding the crashes — beating SPY and the vol-targeted SPY yardstick (VOLTGT) on Sharpe?",
+ "data": "sector indices = SECTOR_CYCLE_V3 construction (EW daily return of each sector's month-start liquid names, ±50 % clip); SPY closes from Massive grouped daily; SPY price + 1.8 %/yr dividend approximation for every SPY-based account",
+ "rules": {
+  "breadth": "B(d) = number of the 11 sector indices whose close > their EMA50",
+  "main": "OFF (cash) when B(d) <= 2, else ON (SPY); decided at the close of d, applied from the close of d+1 (one-day delay, conservative: SPY opens are not cached)",
+  "costs": "5 bp per side at every switch",
+  "cash": "earns 0"
+ },
+ "grid_descriptive": "OFF threshold B <= 0 / 2 / 4 / 5; EMA50 vs EMA100",
+ "benchmarks": ["SPY buy-and-hold (+1.8 %)", "VOLTGT: SPY exposure = min(1, 16 % / annualised 20-day realized vol), applied with the same one-day delay (the house yardstick)", "SWITCH × VOLTGT (descriptive)"],
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-30"]},
+ "metrics": "CAGR, vol, Sharpe, maxDD per window; years; crises 2008 / Covid / 2022; time ON; number of switches",
+ "verdict_rule": "BETTER = main Sharpe above BOTH SPY and VOLTGT in MINE and in VERIFY; MIXED = in one window; WORSE = neither. CAGR and maxDD reported beside.",
+ "seed": 20261124
+}
