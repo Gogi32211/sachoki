@@ -1,0 +1,37 @@
+{
+ "name": "Z10T9_FWD_V1",
+ "sealed": "2026-12-02",
+ "protocol": "Protocol v3 (market-excess decides at +0.19). FORWARD-ONLY: ZFLOOR_COIL_V1 H4 (seal 053a4afaff222922, result commit 170781ca) STOPPED on its sealed first test (MINE 2004-12 D_ctrl +0.03, +20 % lift 0.74); the later eras were then seen post-hoc, so only data after this seal can test it.",
+ "origin": "User 2026-12-02: 'Z10 da mere T9, anu ufro da ufro viwrovdeba fasis zoli … qvemot veRar Camodis' → ZFLOOR_COIL_V1 0/4 → offered (1) forward seal of Z10→T9 (2) ⚠️ exploratory chart mark → user 'ki, orive gaakete'.",
+ "seen_not_evidence": "ZFLOOR_COIL_V1 H4, h20 market-excess M20: liquid-500 MINE +0.05 (n 477) · VERIFY +1.01 med +0.47 (n 445) · HOLDOUT +1.44 med +0.97 (n 217), 19/23 years > 0; ALL MINE +0.04 · VERIFY +0.33 med −0.04 · HOLDOUT +0.62 med +0.27 (n 1273, 511 days). Δ vs a single inside bar: L500 VERIFY +1.09 / HOLDOUT +1.27; ALL −0.08 / +0.14 / +0.77. +20 % runs not more frequent (lift 0.7-1.3).",
+ "question": "After the seal, does a T9 bar whose previous bar is a Z10 (same chain) beat the same-day market over the next 20 sessions?",
+ "data": "Analytics lake (BARS open/close/avg_vol_20d, Store tid/day, OUTCOMES.eligible; nightly). Codes recomputed from the lake's open/close with the frozen formulas below (ZFLOOR_COIL_V1 contract: 99.9-100 % agreement with the app's codes on app-coded rows). Outcome r20 = close[t+20] / open[t+1] − 1 (%, same chain); EX = r20 − same-day mean r20 of all eligible lake bars with a matured r20.",
+ "definitions": {
+  "body": "cTop = max(open, close), cBot = min(open, close); p* = the same for bar t−1 (same chain); p1Bear = close[t−1] <= open[t−1]",
+  "engOk": "|c−o| / max(|c1−o1|, 1e-10) >= 1.0 AND cTop >= pTop AND pBot >= cBot",
+  "insOk": "cTop <= pTop AND cBot >= pBot",
+  "Z10": "p1Bear AND red (close < open) AND insOk AND NOT engOk",
+  "T9": "p1Bear AND green (close > open) AND insOk AND NOT engOk",
+  "IN": "body inside the previous body AND NOT engOk (Z10 | T9 | T10 | Z9)",
+  "event": "T9[t] AND Z10[t−1], same chain; stamped on t, entry open t+1",
+  "control_descriptive": "IN[t] AND NOT IN[t−1] (a single inside bar)"
+ },
+ "universe": "H1 = all eligible lake bars (primary — liquid-500 alone has ~35 event days a year, too few by the read date); H2 = point-in-time liquid-500 (that day's top 500 by close × avg_vol_20d among eligible bars with a matured r20).",
+ "tests": {
+  "H1": "mean EX over event bars (ALL eligible) > 0",
+  "H2": "mean EX over event bars (liquid-500) > 0",
+  "k": 2,
+  "alpha": "0.05 / 2 / k one-sided bound (same convention as TZ_ARROWS_V2_*_FWD)"
+ },
+ "windows": {
+  "FORWARD": ["2026-12-02", null],
+  "READ": "2029-12-31 (verdict, ONCE); 2027-12-31 interim = descriptive only (test.py --interim)",
+  "rule": "only event bars dated >= 2026-12-02 with a matured 20-day outcome"
+ },
+ "first_test": "per arm: fewer than 200 event days or 100 tickers at the 2029-12-31 read → UNDERPOWERED (not NULL); H2 is expected to be underpowered and is then reported descriptively",
+ "bar": "per arm: CONFIRMED = mean EX >= +0.19 AND block bound (mean block 20 d, 5000 draws) > 0 at alpha AND >= 200 days AND >= 100 tickers. WEAK = mean EX >= +0.095 AND day-cluster bound > 0. Else NULL. Label beside: 'adds over a single inside bar' if mean (EX − same-day mean EX of the control) >= +0.19, else '≈ control' (descriptive).",
+ "descriptive": "raw win %, mean, median; median EX; Δ vs the single-inside-bar control; +20 % / −20 % touch rates vs control; price bands <21 / 21-89 / >=89; monthly mean EX; ALL and liquid-500 side by side.",
+ "action": "Nothing changes in the Brain or V4. The chart mark ⇡ (⚠️ exploratory) stays a display; a CONFIRMED read would only justify asking the user about promotion.",
+ "dry_run": "test.py <seal> --dry 2025-01-02 2025-10-31 = pipeline check only (inside the seen 2022-26 era).",
+ "seed": 20261124
+}
