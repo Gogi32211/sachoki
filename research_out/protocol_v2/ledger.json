@@ -2128,6 +2128,17 @@
   }
  },
  {
+  "dir": "lowvol_bars_v1",
+  "name": "LOWVOL_BARS_V1",
+  "sealed": "2026-12-02",
+  "seal": "629059a903e20c31",
+  "k": 6,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "ls_veto_v1",
   "name": "LS_VETO_V1",
   "sealed": "2026-11-03",
@@ -4082,6 +4093,17 @@
   "verdicts": {}
  },
  {
+  "dir": "tz_arrows_intra_z6_fwd",
+  "name": "Z6_1H_FWD_V1",
+  "sealed": "2026-12-02",
+  "seal": "482f304f56013c53",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "tz_arrows_v2_fwd",
   "name": "TZ_ARROWS_V2_FWD",
   "sealed": "2026-12-02",
@@ -4714,6 +4736,17 @@
    "tests.H2.": "NULL (first-test STOP)",
    "tests.H3.": "NULL"
   }
+ },
+ {
+  "dir": "z10t9_fwd_v1",
+  "name": "Z10T9_FWD_V1",
+  "sealed": "2026-12-02",
+  "seal": "d5397e646af6a984",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
  },
  {
   "dir": "z11_rsi6080_v1",

@@ -1,0 +1,11 @@
+[    12s] codes on 2846617 liquid-500 rows
+[    19s] contract 1D {'joined_app_coded': 234418, 'Z9': 1.0, 'T10': 1.0, 'Z10': 1.0, 'T9': 1.0, 'T11': 1.0, 'T12': 1.0, 'T5': 1.0, 'Z5': 1.0, 'Z11': 1.0, 'Z12': 1.0}
+[    28s] INSIDE size STOP (first test) {'MINE': (0.933, 12993), 'VERIFY': (0.905, 11855), 'HOLDOUT': (0.897, 4953)} | dir STOP (first test) ≈ control {'MINE': (-0.181, -0.156), 'VERIFY': (0.001, 0.148), 'HOLDOUT': (-1.105, -0.994)}
+[    38s] ODD size STOP (first test) {'MINE': (0.929, 8915), 'VERIFY': (0.907, 8642), 'HOLDOUT': (0.903, 3940)} | dir STOP (first test) ≈ control {'MINE': (0.077, 0.133), 'VERIFY': (-0.266, -0.09), 'HOLDOUT': (-0.549, -0.716)}
+[    44s] 1D done
+[    62s] 1H bars 22210481
+[    72s] contract 1H 1.0
+[    76s] 1H features 18531707
+[    83s] INSIDE 1H size STOP (first test) {'MINE': (1.082, 178015), 'VERIFY': (1.042, 142043), 'HOLDOUT': (1.048, 61985)}
+[    90s] ODD 1H size STOP (first test) {'MINE': (1.054, 47296), 'VERIFY': (1.023, 43863), 'HOLDOUT': (1.028, 23025)}
+[    90s] DONE {'H1': 'STOP (first test)', 'H2': 'STOP (first test)', 'H3': 'STOP (first test)', 'H4': 'STOP (first test)', 'H5': 'STOP (first test)', 'H6': 'STOP (first test)'}
