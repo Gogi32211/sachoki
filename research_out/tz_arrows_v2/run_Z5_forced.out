@@ -1,0 +1,36 @@
+Z5: 472402 bars · era n [169235, 199615, 103552]
+  |t|≥2.5: real 11 · shuffled 1
+  |t|≥3.0: real 2 · shuffled 1
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+threshold rule gave None; FORCED to 2.5 by user (exploratory)
+threshold: 2.5
+tests 2645 · selected real 11 · shuffled 1
+selected atoms (2004-12): 11 real vs 1 shuffled · families 10 (↑ 8 / ↓ 2) vs shuffled 1
+
+== real
+  2004-12 (selection)  share ↑ 4.1% ↓ 0.1% | ↑ Δ +0.81 med +0.59 win 54% vs 52% n6993 d1479 · liquid +0.72(n2044) | ↓ Δ -1.03 med -0.86 win 56% vs 52% n94 d71
+  2013-21 TEST         share ↑ 3.0% ↓ 0.1% | ↑ Δ +0.22 med +0.16 win 56% vs 53% n5973 d1410 · liquid +0.07(n1760) | ↓ Δ +0.35 med -0.40 win 48% vs 53% n101 d78
+  2022-26 TEST         share ↑ 1.9% ↓ 0.0% | ↑ Δ +0.64 med +0.35 win 60% vs 51% n2014 d574 · liquid +0.37(n626) | ↓ n<50
+
+== shuffled
+  2004-12 (selection)  share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         share ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+score levels (n, mean matched resid) by era: {0: {-1: [5760, -0.78], 0: [144251, -0.028], 1: [12137, 0.264], 2: [4826, 0.568], 3: [1557, 0.983], 4: [610, 1.859]}, 1: {-2: [101, 0.344], -1: [6350, -0.28], 0: [173953, -0.006], 1: [13238, 0.111], 2: [4124, 0.168], 3: [1319, 0.301], 4: [530, 0.389]}, 2: {-1: [4183, 0.544], 0: [93394, -0.051], 1: [3933, 0.301], 2: [1918, 0.607]}}
+
+per-year Δ (↑ − none): {2004: 0.38, 2005: -0.25, 2006: 0.52, 2007: 1.54, 2008: 2.04, 2009: -1.2, 2010: 0.45, 2011: 0.92, 2012: -0.0, 2013: -0.14, 2014: -0.04, 2015: 0.54, 2016: -0.09, 2017: 0.38, 2018: -0.19, 2019: 0.51, 2020: 1.06, 2021: -0.03, 2022: -1.04, 2023: 0.3, 2024: 0.84, 2025: 0.75, 2026: 2.1}
+per-year Δ (↓ − none): {}
+
+families (lead · Δ 2004-12 · size):
+  ↑ T|🏛 TR|E RD✗ [t-5..t]                                        +1.23  (2)
+  ↓ T|ECHO|ve_rn=11 [t-5..t]                                     -1.10  (1)
+  ↑ TOP·58:top_p_gg3_dr [t]                                      +0.79  (1)
+  ↑ EDGE:G3→G3🕐DR [t-5..t]                                       +0.71  (1)
+  ↑ TOP·58:top_p_gg3_dr [t-5..t]                                 +0.67  (1)
+  ↓ 📶W:SST↑ [t-5..t]                                             -0.66  (1)
+  ↑ T|SHAPE|shape_legs=⛔🏆 [t-5..t]                               +0.60  (1)
+  ↑ EDGE:🎯Cluster🏆RS [t-5..t]                                    +0.59  (1)
+  ↑ T|SHAPE|shape_legs=🏆 [t-5..t]                                +0.57  (1)
+  ↑ EDGE:ZRT🟢L46 [t-5..t]                                        +0.48  (1)

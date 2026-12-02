@@ -16,7 +16,7 @@ All rules fixed BEFORE looking at 2013-26:
  5 Test on 2013-21 and 2022-26 (never used above): ↑ − none and ↓ − none on the matched residual — mean, median, win %, n, days,
    per-year table; liquid-500 separately. Raw (unmatched) numbers shown beside.
  6 Chance: steps 2-5 repeated on residuals shuffled within era × ATR q × band.
-usage: run.py Z10"""
+usage: run_auto.py Z10 [--thr 2.5 = user-forced threshold → RESULT_<code>_forced.json, exploratory]"""
 import os, sys, json
 import numpy as np, pandas as pd
 from numba import njit
@@ -152,6 +152,9 @@ for thr in (2.5, 3.0, 3.5, 4.0):
     nr = sum(abs(t[3]) >= thr for t in TESTS["real"]); ns = sum(abs(t[3]) >= thr for t in TESTS["shuf"])
     print(f"  |t|≥{thr}: real {nr} · shuffled {ns}", flush=True)
     if THR is None and nr >= 5 and ns <= 0.05 * nr: THR = thr
+FORCED = None
+if "--thr" in sys.argv:                      # user override (2026-12-02 Z5: "mainc gamikete isrebi … chartze me tviton davatvaliereb") — EXPLORATORY
+    FORCED = float(sys.argv[sys.argv.index("--thr") + 1]); print(f"threshold rule gave {THR}; FORCED to {FORCED} by user (exploratory)", flush=True); THR = FORCED
 print("threshold:", THR, flush=True)
 for tag in ("real", "shuf"):
     cand[tag] = [(n, w, d) for n, w, d, t, p in TESTS[tag] if THR is not None and abs(t) >= THR]
@@ -168,7 +171,8 @@ fr = families(cand["real"]); fs = families(cand["shuf"])
 R = {"code": CODE, "threshold": THR, "selected_atoms": len(cand["real"]), "selected_atoms_shuffled": len(cand["shuf"]),
      "families": [{k: v for k, v in f.items() if k not in ("lead_h", "h")} for f in fr],
      "real": evaluate(fr, res_, "real"), "shuffled": evaluate(fs, res_s, "shuf")}
-json.dump(R, open(f"{H}/RESULT_{CODE}_auto.json", "w"), indent=1, ensure_ascii=False, default=str)
+R["forced"] = FORCED
+json.dump(R, open(f"{H}/RESULT_{CODE}_" + ("forced" if FORCED else "auto") + ".json", "w"), indent=1, ensure_ascii=False, default=str)
 print(f"selected atoms (2004-12): {R['selected_atoms']} real vs {R['selected_atoms_shuffled']} shuffled · families {len(fr)} (↑ {R['real']['up_fams']} / ↓ {R['real']['dn_fams']}) vs shuffled {len(fs)}")
 for tag in ("real", "shuffled"):
     print(f"\n== {tag}")

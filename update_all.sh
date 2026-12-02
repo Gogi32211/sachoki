@@ -437,7 +437,7 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   echo "──── 📦 zone P34/P89/TZL store  ($(date '+%T')) ────"
   ( cd "$ROOT" && set -o pipefail && nice -n 15 backend/.venv/bin/python research_out/zone_pcross_store/build.py | tail -2 | cut -c1-200 ) \
     || echo "  ⚠ zone P34/P89/TZL store rebuild failed (yesterday's store stays)"
-  # ↑/↓ T/Z arrows v2 (2026-12-02, per-code approved rules backend/tz_arrows_v2_rules.json; today Z6 ↑ + Z2G ↑ + Z9 ↑): lake atoms + zone TZ codes → data/tz_arrows.parquet, read by the
+  # ↑/↓ T/Z arrows v2 (2026-12-02, per-code approved rules backend/tz_arrows_v2_rules.json; today Z6 ↑ + Z2G ↑ + Z9 ↑ + Z5 ↑ exploratory): lake atoms + zone TZ codes → data/tz_arrows.parquet, read by the
   # Superchart T/Z rows. Needs both stores above; ~30 s. Non-fatal (yesterday's arrows stay). Forward test TZ_ARROWS_FWD_V1 reads the lake itself.
   echo "──── ↑↓ T/Z arrows store  ($(date '+%T')) ────"
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python tz_arrows.py build | tail -1 ) \

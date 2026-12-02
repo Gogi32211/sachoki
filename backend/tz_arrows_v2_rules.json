@@ -271,6 +271,7 @@
      ]
     }
    ],
+   "status": "passed",
    "test": {
     "1": {
      "up": {
@@ -953,6 +954,7 @@
      ]
     }
    ],
+   "status": "passed",
    "test": {
     "1": {
      "up": {
@@ -1275,6 +1277,7 @@
      ]
     }
    ],
+   "status": "passed",
    "test": {
     "1": {
      "up": {
@@ -1307,6 +1310,147 @@
       "win_none": 49.0,
       "n": 12431
      }
+    }
+   }
+  },
+  "Z5": {
+   "threshold_t": 2.5,
+   "show": [
+    "up"
+   ],
+   "families": [
+    {
+     "sign": 1,
+     "lead": "T|🏛 TR|E RD✗ [t-5..t]",
+     "members": [
+      [
+       "T|🏛 TR|E RD✗",
+       "t-5..t"
+      ],
+      [
+       "T|🏛 ფაზა·ტიპი|E RD✗",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "T|ECHO|ve_rn=11 [t-5..t]",
+     "members": [
+      [
+       "T|ECHO|ve_rn=11",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_p_gg3_dr [t]",
+     "members": [
+      [
+       "TOP·58:top_p_gg3_dr",
+       "t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:G3→G3🕐DR [t-5..t]",
+     "members": [
+      [
+       "EDGE:G3→G3🕐DR",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "TOP·58:top_p_gg3_dr [t-5..t]",
+     "members": [
+      [
+       "TOP·58:top_p_gg3_dr",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": -1,
+     "lead": "📶W:SST↑ [t-5..t]",
+     "members": [
+      [
+       "📶W:SST↑",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=⛔🏆 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=⛔🏆",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:🎯Cluster🏆RS [t-5..t]",
+     "members": [
+      [
+       "EDGE:🎯Cluster🏆RS",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "T|SHAPE|shape_legs=🏆 [t-5..t]",
+     "members": [
+      [
+       "T|SHAPE|shape_legs=🏆",
+       "t-5..t"
+      ]
+     ]
+    },
+    {
+     "sign": 1,
+     "lead": "EDGE:ZRT🟢L46 [t-5..t]",
+     "members": [
+      [
+       "EDGE:ZRT🟢L46",
+       "t-5..t"
+      ]
+     ]
+    }
+   ],
+   "status": "exploratory (user-forced threshold)",
+   "test": {
+    "1": {
+     "up": {
+      "d_mean": 0.224,
+      "d_median": 0.163,
+      "win": 55.5,
+      "win_none": 53.4,
+      "n": 5973
+     },
+     "dn": {
+      "d_mean": 0.35,
+      "d_median": -0.396,
+      "win": 48.5,
+      "win_none": 53.4,
+      "n": 101
+     }
+    },
+    "2": {
+     "up": {
+      "d_mean": 0.635,
+      "d_median": 0.349,
+      "win": 59.6,
+      "win_none": 50.9,
+      "n": 2014
+     },
+     "dn": null
     }
    }
   }
