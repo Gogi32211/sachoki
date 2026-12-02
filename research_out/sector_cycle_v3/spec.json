@@ -1,0 +1,22 @@
+{
+ "name": "SECTOR_CYCLE_V3",
+ "sealed": "2026-12-03",
+ "kind": "account backtest (pre-registered main variants + descriptive grid)",
+ "user_decision": "user 2026-12-03 after V1/V2: 'rotaciis principi gaqvs araswori. yvela seqtorshi xdeba acumulacia da mere breiqauti, swored breiqautisas unda gadavidet sxva seqtorshi, an acumulaciisas davagrovot pozicia' → plan → 'ki, daiwye'",
+ "question": "Event-driven sector cycle: buy a sector (its 5 biggest names) when it BREAKS OUT of an accumulation range (A), or build the position DURING accumulation (B); exit when the sector's trend ends; free money waits for the next sector's breakout. Does it beat SPY?",
+ "data": "lake daily bars (as SECTOR_ROTATION_V1); sector index = daily equal-weight return of the sector's liquid names (membership = month-end top-1000 by $vol, close >= $5; daily returns clipped ±50 %); SPY from Massive grouped daily",
+ "rules": {
+  "accumulation": "rng(d) = (max − min) / min of the sector index over d−39..d; acc(d) = rng(d) <= the 25th percentile of rng over the previous 756 days (min 252) — each sector by its own yardstick",
+  "breakout": "index close > max(index d−40..d−1) AND acc on any of d−10..d−1; box = [min, max] of d−40..d−1",
+  "A_breakout": "enter at the next open; at most 3 sectors at once, slot = min(cash, equity / 3); exit at the next open after a close below the index EMA50 or below the box low; no replacement when slots are full",
+  "B_accumulate": "while acc(d): buy 1/4 slot (equity / 12) at the next open, at most every 5 trading days, up to 4 tranches; at the breakout top up to the full slot; exit all on a close below the box low at the first tranche, or (after the breakout) below EMA50, or 60 trading days after the first tranche without a breakout; at most 3 sectors",
+  "names": "the sector's 5 biggest liquid names by close × avg_vol_20d on the first entry day; units fixed for the position (later tranches buy the same names); delisted → last close",
+  "costs": "10 bp per side",
+  "cash": "earns 0"
+ },
+ "main_variants": ["A_big5 (box 40 d, 25th pct)", "B_big5 (box 40 d, 25th pct)"],
+ "descriptive": ["A_index: A holding the sector index itself (entry at the close of d+1, conservative)", "grid A_big5: box 40/60 d × 25th/40th pct", "time in market, trades, average hold", "crises 2008 / Covid / 2022", "benchmarks: SPY (+1.8 %/yr div), SECTOR_ROTATION_V2 MAIN, BIG5_EACH (numbers from research_out/sector_rotation_v2/RESULT.json)"],
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-30"]},
+ "verdict_rule": "per main variant: BETTER than SPY = CAGR AND Sharpe above SPY (+1.8 %) in BOTH MINE and VERIFY; MIXED = one window; WORSE = neither",
+ "seed": 20261124
+}
