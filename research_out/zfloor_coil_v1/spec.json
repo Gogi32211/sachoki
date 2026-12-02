@@ -1,0 +1,67 @@
+{
+ "name": "ZFLOOR_COIL_V1",
+ "sealed": "2026-12-02",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-02: 'zrdis win gvaqvs Z10, Z11, orive miyolebit an baris gamotovebit, xSirad ori Z10 … RGTI … shuashi Z6' + 'Z10 da mere T9, fasis zoli viwrovdeba da qvemot veRar Camodis' → 5-line plan (H1-H4, k=4, liquid-500 first, controls = single Z10/Z11 / single inside bar) → 'ki, daiwye'",
+ "question": "Do bars where the floor holds while the range narrows — two Z10/Z11 bars close together (H1), Z10/Z11 · Z6 · Z10/Z11 (H2), two nested inside bars in a row (H3), exactly Z10 then T9 (H4) — precede a rise over the next 20 days, beyond the same-day market and beyond a single Z10/Z11 or a single inside bar?",
+ "prior_art": [
+  "SEQ14_ZT1011_V1 (seal 858e513, 0/3): density / repetition / alternation of Z10 Z11 T10 T11 in 14-bar windows vs n4 ≤ 1 → −0.04 / −0.14 / −0.45, NULL. This study differs: tight spacing (adjacent or one bar skipped), Z side only for H1/H2, the Z6 middle bar, nested inside bodies, a single-bar control, and the big-move tail.",
+  "ZONE1011_BREAK_V1 (seal d4145f1, 0/4): compressed 10/11 zones and their breakouts, NULL.",
+  "Z10_SPLIT_V1 (descriptive): Z10 alone ≈ market; Z-Absorb-Turn: Z10 as an anchor dead.",
+  "🧊 Coil-Floor (Z-absorption incl. Z10/Z11 at the floor of a held 25-bar base + RS + RSI<40) is a live WEAK edge; overlap is reported, not tested."
+ ],
+ "honesty": [
+  "The idea comes from the user's charts in 2022-26 (RGTI 2024-11-20 Z10 Z11 → +405 % in 20 d, 2025-09-08 Z10 Z6 Z10 → +174 %, 2025-12-02 Z10 Z2G Z10 → −7 %); those 3 outcomes were seen. HOLDOUT 2022-26 is descriptive only.",
+  "Before sealing only counts were looked at (no outcomes): all-universe 2004-26 H1 116,773 · H2 9,319 · H3 190,485 · H4 10,715 · Z10→Z10 8,896.",
+  "Definitions follow backend/signal_engine.py exactly (bodies, not wicks; min_body_ratio 1.0); nothing was tuned."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet) 2003-06-02..2026-10-28; entry next open",
+  "codes": "recomputed from the frame's open/close with the signal_engine formulas, same chain only; contract: agreement with the app's zone_pcross tz on joined rows of 2015 and 2024 must be ≥ 95 % for each of Z10 Z11 Z6 T9 T10 Z9, else the test aborts before any outcome",
+  "repo_head_at_seal": "f0d49e80"
+ },
+ "definitions": {
+  "body": "cTop = max(open, close), cBot = min(open, close); p* = the same for bar t−1; p1Bull = close[t−1] > open[t−1]; p1Bear = close[t−1] <= open[t−1]",
+  "engOk": "|c−o| / max(|c1−o1|, 1e-10) >= 1.0 AND cTop >= pTop AND pBot >= cBot",
+  "insOk": "cTop <= pTop AND cBot >= pBot",
+  "Z6": "p1Bear AND red AND engOk",
+  "Z10": "p1Bear AND red AND insOk AND NOT engOk",
+  "Z11": "p1Bear AND red AND open > open[t−1] AND (close > close[t−1] OR close > open[t−1]) AND NOT engOk",
+  "T9": "p1Bear AND green AND insOk AND NOT engOk",
+  "T10": "p1Bull AND green AND insOk AND NOT engOk",
+  "Z9": "p1Bull AND red AND insOk AND NOT engOk",
+  "Q": "Z10 OR Z11",
+  "IN": "Z10 OR T9 OR T10 OR Z9 (body inside the previous body)",
+  "H1_event": "Q[t] AND (Q[t−1] OR Q[t−2])",
+  "H2_event": "Q[t] AND Z6[t−1] AND Q[t−2]",
+  "H3_event": "IN[t] AND IN[t−1]",
+  "H4_event": "T9[t] AND Z10[t−1]",
+  "C12_control": "Q[t] AND NOT Q[t−1] AND NOT Q[t−2] (a lone Z10/Z11 as known at t) — control for H1, H2",
+  "C34_control": "IN[t] AND NOT IN[t−1] (a single inside bar as known at t) — control for H3, H4",
+  "all lags": "same chain (Book21.tk) only; events stamped on bar t, entry at open t+1"
+ },
+ "universe": "L500 = Book21.ok rows in that day's top 500 by close × avg_vol_20d among Book21.ok rows (decides); ALL = Book21.ok rows (robustness, descriptive)",
+ "measure": {
+  "h20": "close[t+20] / open[t+1] − 1, %, same series, t+20 before the series end",
+  "M20": "h20 minus the same-day mean h20 of L500 rows not in the arm (decides, verdict_v3)",
+  "A20": "h20 minus the same-day × price band × ATR-quintile mean h20 of L500 rows (matched)",
+  "D_ctrl": "mean A20 of the arm minus mean A20 of its control (C12 or C34), same window; stationary block bootstrap over days (mean block 20) for the bound",
+  "BIGUP": "max close over t+1..t+20 >= 1.20 × open[t+1]; BIGDN = min close over t+1..t+20 <= 0.80 × open[t+1]",
+  "lift": "observed BIGUP (BIGDN) count of the arm / expected from the control's rate in the same year × ATR quintile × price band cell (arm rows whose cell has no control row drop out)",
+  "descriptive": "Book60 M2 = Book21.R2 minus the same-day L500 mean; raw h20 mean/median/% up; years; eras (verdict_v3 era table over 2004-26); price bands <21 / 21-89 / >=89; ALL universe; context: pre20 (< −5 / −5..+5 / > +5 %), place in the 60-bar close range (thirds), wick floor held (low[t] >= low[t−2]), structural coil (25-bar high/low before t: range <= 35 % and close <= 1.06 × 25-bar low), 🧊 Coil-Floor fire on t or within the 5 bars before, SPY > EMA200; RGTI dates as a sanity check"
+ },
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"],
+             "purge": "Book21.in_window (60-bar horizon inside the window); HOLDOUT descriptive only"},
+ "tests": {
+  "H1": {"arm": "H1_event ∧ L500", "control": "C12_control ∧ L500", "side": 1},
+  "H2": {"arm": "H2_event ∧ L500", "control": "C12_control ∧ L500", "side": 1},
+  "H3": {"arm": "H3_event ∧ L500", "control": "C34_control ∧ L500", "side": 1},
+  "H4": {"arm": "H4_event ∧ L500", "control": "C34_control ∧ L500", "side": 1},
+  "k": 4, "alpha": 0.0125
+ },
+ "first_test": "MINE only, per hypothesis: STOP if D_ctrl < +0.19 AND BIGUP lift < 1.20 — final for that hypothesis (numbers still reported)",
+ "first_test_threshold": {"D_ctrl": 0.19, "lift_up": 1.2},
+ "bar": "SUPPORTED = not STOP AND pooled MINE+VERIFY M20 mean >= +0.19 AND stationary block bound (mean block 20 d, 5000 draws) > 0 at alpha AND VERIFY M20 mean > 0 AND >= 200 days AND >= 100 tickers (verdict_v3); WEAK = not STOP AND mean >= +0.095 AND day-cluster bound > 0; else NULL. Label beside the verdict: 'adds over control' if pooled D_ctrl >= +0.19 and its block bound > 0 at alpha, else '≈ control'. Eras and years reported, never required.",
+ "action": "nothing changes in the app or the Brain; a SUPPORTED result would only justify a forward seal and a Superchart chip, both asked of the user",
+ "seed": 20261124
+}
