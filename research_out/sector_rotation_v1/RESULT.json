@@ -1,0 +1,948 @@
+{
+ "name": "SECTOR_ROTATION_V1",
+ "coverage_pct_by_year": {
+  "2003": 50.3,
+  "2004": 50.9,
+  "2005": 52.4,
+  "2006": 53.9,
+  "2007": 56.5,
+  "2008": 59.8,
+  "2009": 61.1,
+  "2010": 61.7,
+  "2011": 62.8,
+  "2012": 64.2,
+  "2013": 66.2,
+  "2014": 67.0,
+  "2015": 70.3,
+  "2016": 72.4,
+  "2017": 74.8,
+  "2018": 78.4,
+  "2019": 81.4,
+  "2020": 83.7,
+  "2021": 86.0,
+  "2022": 89.6,
+  "2023": 92.4,
+  "2024": 94.3,
+  "2025": 95.6,
+  "2026": 97.2
+ },
+ "runs": {
+  "SPY_price": {
+   "MINE": {
+    "cagr": 2.79,
+    "vol": 21.1,
+    "sharpe": 0.24,
+    "maxdd": -56.5
+   },
+   "VERIFY": {
+    "cagr": 14.01,
+    "vol": 16.5,
+    "sharpe": 0.88,
+    "maxdd": -34.1
+   },
+   "HOLDOUT": {
+    "cagr": 9.16,
+    "vol": 17.6,
+    "sharpe": 0.59,
+    "maxdd": -25.4
+   },
+   "ALL": {
+    "cagr": 8.59,
+    "vol": 18.7,
+    "sharpe": 0.53,
+    "maxdd": -56.5
+   },
+   "years": {
+    "2004": 8.7,
+    "2005": 3.5,
+    "2006": 11.8,
+    "2007": 3.4,
+    "2008": -37.7,
+    "2009": 19.9,
+    "2010": 11.0,
+    "2011": -1.2,
+    "2012": 11.7,
+    "2013": 26.4,
+    "2014": 12.4,
+    "2015": -0.8,
+    "2016": 11.2,
+    "2017": 18.5,
+    "2018": -7.0,
+    "2019": 28.7,
+    "2020": 15.1,
+    "2021": 28.8,
+    "2022": -19.9,
+    "2023": 24.8,
+    "2024": 24.0,
+    "2025": 16.6,
+    "2026": 8.2
+   },
+   "crisis_2008": -37.7,
+   "crisis_covid": -34.1,
+   "crisis_2022": -19.9
+  },
+  "SPY_div1.8": {
+   "MINE": {
+    "cagr": 4.64,
+    "vol": 21.1,
+    "sharpe": 0.32,
+    "maxdd": -55.4
+   },
+   "VERIFY": {
+    "cagr": 16.06,
+    "vol": 16.5,
+    "sharpe": 0.99,
+    "maxdd": -34.0
+   },
+   "HOLDOUT": {
+    "cagr": 11.12,
+    "vol": 17.6,
+    "sharpe": 0.69,
+    "maxdd": -24.3
+   },
+   "ALL": {
+    "cagr": 10.55,
+    "vol": 18.7,
+    "sharpe": 0.63,
+    "maxdd": -55.4
+   },
+   "years": {
+    "2004": 10.6,
+    "2005": 5.4,
+    "2006": 13.8,
+    "2007": 5.3,
+    "2008": -36.6,
+    "2009": 22.0,
+    "2010": 12.9,
+    "2011": 0.6,
+    "2012": 13.7,
+    "2013": 28.7,
+    "2014": 14.4,
+    "2015": 1.0,
+    "2016": 13.2,
+    "2017": 20.6,
+    "2018": -5.4,
+    "2019": 31.0,
+    "2020": 17.2,
+    "2021": 31.1,
+    "2022": -18.5,
+    "2023": 27.0,
+    "2024": 26.2,
+    "2025": 18.7,
+    "2026": 9.9
+   },
+   "crisis_2008": -36.6,
+   "crisis_covid": -34.0,
+   "crisis_2022": -18.5
+  },
+  "MAIN_K2_L63_top5": {
+   "MINE": {
+    "cagr": -0.04,
+    "vol": 30.2,
+    "sharpe": 0.15,
+    "maxdd": -64.5
+   },
+   "VERIFY": {
+    "cagr": 8.21,
+    "vol": 37.1,
+    "sharpe": 0.4,
+    "maxdd": -59.2
+   },
+   "HOLDOUT": {
+    "cagr": -29.69,
+    "vol": 51.1,
+    "sharpe": -0.43,
+    "maxdd": -88.8
+   },
+   "ALL": {
+    "cagr": -4.29,
+    "vol": 38.2,
+    "sharpe": 0.08,
+    "maxdd": -93.2
+   },
+   "years": {
+    "2004": 19.5,
+    "2005": 12.4,
+    "2006": 0.9,
+    "2007": 57.1,
+    "2008": -34.6,
+    "2009": 8.8,
+    "2010": -26.3,
+    "2011": -18.3,
+    "2012": 3.0,
+    "2013": 57.1,
+    "2014": -2.7,
+    "2015": -14.8,
+    "2016": 8.5,
+    "2017": 20.5,
+    "2018": -27.2,
+    "2019": 23.7,
+    "2020": 82.0,
+    "2021": -22.5,
+    "2022": -4.6,
+    "2023": -23.5,
+    "2024": -30.0,
+    "2025": -42.8,
+    "2026": -37.9
+   },
+   "crisis_2008": -34.6,
+   "crisis_covid": -31.5,
+   "crisis_2022": -4.6
+  },
+  "SECTOR_IDX_K2_L63": {
+   "MINE": {
+    "cagr": 3.83,
+    "vol": 23.4,
+    "sharpe": 0.28,
+    "maxdd": -56.0
+   },
+   "VERIFY": {
+    "cagr": 11.24,
+    "vol": 19.1,
+    "sharpe": 0.65,
+    "maxdd": -32.0
+   },
+   "HOLDOUT": {
+    "cagr": -1.4,
+    "vol": 20.8,
+    "sharpe": 0.04,
+    "maxdd": -33.8
+   },
+   "ALL": {
+    "cagr": 5.56,
+    "vol": 21.3,
+    "sharpe": 0.36,
+    "maxdd": -56.0
+   },
+   "years": {
+    "2004": 14.5,
+    "2005": 2.1,
+    "2006": 15.6,
+    "2007": 17.9,
+    "2008": -43.0,
+    "2009": 41.2,
+    "2010": 9.8,
+    "2011": -9.8,
+    "2012": 4.3,
+    "2013": 31.4,
+    "2014": 11.5,
+    "2015": -9.6,
+    "2016": 10.6,
+    "2017": 23.5,
+    "2018": -7.6,
+    "2019": 17.8,
+    "2020": 38.2,
+    "2021": -0.4,
+    "2022": -6.7,
+    "2023": -2.4,
+    "2024": 1.1,
+    "2025": -2.0,
+    "2026": 1.8
+   },
+   "crisis_2008": -43.0,
+   "crisis_covid": -31.6,
+   "crisis_2022": -6.7
+  },
+  "EW_ALL": {
+   "MINE": {
+    "cagr": 3.07,
+    "vol": 24.9,
+    "sharpe": 0.25,
+    "maxdd": -62.3
+   },
+   "VERIFY": {
+    "cagr": 9.53,
+    "vol": 18.3,
+    "sharpe": 0.59,
+    "maxdd": -39.4
+   },
+   "HOLDOUT": {
+    "cagr": 2.79,
+    "vol": 19.6,
+    "sharpe": 0.24,
+    "maxdd": -28.7
+   },
+   "ALL": {
+    "cagr": 5.61,
+    "vol": 21.4,
+    "sharpe": 0.36,
+    "maxdd": -62.3
+   },
+   "years": {
+    "2004": 12.1,
+    "2005": 7.9,
+    "2006": 10.3,
+    "2007": 4.2,
+    "2008": -43.8,
+    "2009": 33.7,
+    "2010": 16.3,
+    "2011": -8.9,
+    "2012": 11.2,
+    "2013": 26.4,
+    "2014": 4.9,
+    "2015": -8.9,
+    "2016": 11.7,
+    "2017": 15.1,
+    "2018": -12.3,
+    "2019": 24.7,
+    "2020": 19.3,
+    "2021": 12.7,
+    "2022": -22.9,
+    "2023": 15.8,
+    "2024": 10.2,
+    "2025": 11.2,
+    "2026": 4.0
+   },
+   "crisis_2008": -43.8,
+   "crisis_covid": -39.4,
+   "crisis_2022": -22.9
+  }
+ },
+ "grid": {
+  "K1_L63": {
+   "MINE": {
+    "cagr": -4.56,
+    "vol": 34.7,
+    "sharpe": 0.04,
+    "maxdd": -79.0
+   },
+   "VERIFY": {
+    "cagr": -3.62,
+    "vol": 46.4,
+    "sharpe": 0.15,
+    "maxdd": -79.9
+   },
+   "HOLDOUT": {
+    "cagr": -43.96,
+    "vol": 65.5,
+    "sharpe": -0.56,
+    "maxdd": -97.5
+   },
+   "ALL": {
+    "cagr": -14.45,
+    "vol": 47.3,
+    "sharpe": -0.09,
+    "maxdd": -99.2
+   }
+  },
+  "K1_L126": {
+   "MINE": {
+    "cagr": -0.33,
+    "vol": 35.8,
+    "sharpe": 0.17,
+    "maxdd": -77.2
+   },
+   "VERIFY": {
+    "cagr": 7.0,
+    "vol": 48.3,
+    "sharpe": 0.38,
+    "maxdd": -68.9
+   },
+   "HOLDOUT": {
+    "cagr": -23.48,
+    "vol": 69.6,
+    "sharpe": -0.04,
+    "maxdd": -87.6
+   },
+   "ALL": {
+    "cagr": -3.04,
+    "vol": 49.6,
+    "sharpe": 0.19,
+    "maxdd": -91.3
+   }
+  },
+  "K2_L63": {
+   "MINE": {
+    "cagr": -0.04,
+    "vol": 30.2,
+    "sharpe": 0.15,
+    "maxdd": -64.5
+   },
+   "VERIFY": {
+    "cagr": 8.21,
+    "vol": 37.1,
+    "sharpe": 0.4,
+    "maxdd": -59.2
+   },
+   "HOLDOUT": {
+    "cagr": -29.69,
+    "vol": 51.1,
+    "sharpe": -0.43,
+    "maxdd": -88.8
+   },
+   "ALL": {
+    "cagr": -4.29,
+    "vol": 38.2,
+    "sharpe": 0.08,
+    "maxdd": -93.2
+   }
+  },
+  "K2_L126": {
+   "MINE": {
+    "cagr": 5.94,
+    "vol": 31.8,
+    "sharpe": 0.34,
+    "maxdd": -57.2
+   },
+   "VERIFY": {
+    "cagr": 8.37,
+    "vol": 36.4,
+    "sharpe": 0.4,
+    "maxdd": -63.0
+   },
+   "HOLDOUT": {
+    "cagr": -15.31,
+    "vol": 49.3,
+    "sharpe": -0.09,
+    "maxdd": -75.2
+   },
+   "ALL": {
+    "cagr": 1.98,
+    "vol": 37.9,
+    "sharpe": 0.24,
+    "maxdd": -86.4
+   }
+  },
+  "K3_L63": {
+   "MINE": {
+    "cagr": -1.61,
+    "vol": 28.2,
+    "sharpe": 0.08,
+    "maxdd": -60.9
+   },
+   "VERIFY": {
+    "cagr": 10.47,
+    "vol": 32.6,
+    "sharpe": 0.47,
+    "maxdd": -55.2
+   },
+   "HOLDOUT": {
+    "cagr": -22.01,
+    "vol": 44.9,
+    "sharpe": -0.33,
+    "maxdd": -78.8
+   },
+   "ALL": {
+    "cagr": -1.91,
+    "vol": 34.1,
+    "sharpe": 0.11,
+    "maxdd": -85.8
+   }
+  },
+  "K3_L126": {
+   "MINE": {
+    "cagr": 0.85,
+    "vol": 29.4,
+    "sharpe": 0.18,
+    "maxdd": -57.3
+   },
+   "VERIFY": {
+    "cagr": 13.62,
+    "vol": 33.4,
+    "sharpe": 0.55,
+    "maxdd": -52.5
+   },
+   "HOLDOUT": {
+    "cagr": -9.72,
+    "vol": 45.6,
+    "sharpe": 0.0,
+    "maxdd": -55.2
+   },
+   "ALL": {
+    "cagr": 3.3,
+    "vol": 35.0,
+    "sharpe": 0.27,
+    "maxdd": -71.6
+   }
+  }
+ },
+ "main_picks_last24": [
+  [
+   "2024-11-29",
+   [
+    "Financials",
+    "Technology"
+   ],
+   [
+    "BTCT",
+    "CORZ",
+    "WULF",
+    "HUT",
+    "UPST",
+    "RCAT",
+    "QUBT",
+    "IONQ",
+    "APP",
+    "AAOI"
+   ]
+  ],
+  [
+   "2024-12-31",
+   [
+    "Technology",
+    "Financials"
+   ],
+   [
+    "QUBT",
+    "RGTI",
+    "RCAT",
+    "KULR",
+    "LAES",
+    "UPST",
+    "SOFI",
+    "LMND",
+    "GGAL",
+    "MSTR"
+   ]
+  ],
+  [
+   "2025-01-31",
+   [
+    "Technology",
+    "Communication Services"
+   ],
+   [
+    "QUBT",
+    "RGTI",
+    "QBTS",
+    "LUNR",
+    "IONQ",
+    "FUBO",
+    "SPOT",
+    "NFLX",
+    "LYV",
+    "PLNT"
+   ]
+  ],
+  [
+   "2025-02-28",
+   [
+    "Communication Services",
+    "Technology"
+   ],
+   [
+    "SPOT",
+    "LYV",
+    "WBD",
+    "NFLX",
+    "FOXA",
+    "GRRR",
+    "RGTI",
+    "QUBT",
+    "KC",
+    "QBTS"
+   ]
+  ],
+  [
+   "2025-03-31",
+   [
+    "Energy",
+    "Utilities"
+   ],
+   [
+    "TPL",
+    "EQT",
+    "AR",
+    "RRC",
+    "CTRA",
+    "OKLO",
+    "TRGP",
+    "WMB",
+    "ETR",
+    "KMI"
+   ]
+  ],
+  [
+   "2025-04-30",
+   [
+    "Consumer Staples",
+    "Utilities"
+   ],
+   [
+    "SFM",
+    "PM",
+    "BTI",
+    "KR",
+    "BRBR",
+    "CNP",
+    "RSG",
+    "NRG",
+    "LNG",
+    "GFL"
+   ]
+  ],
+  [
+   "2025-05-30",
+   [
+    "Healthcare",
+    "Financials"
+   ],
+   [
+    "RGC",
+    "HIMS",
+    "IRTC",
+    "TMDX",
+    "CORT",
+    "ASST",
+    "SBET",
+    "DAVE",
+    "HOOD",
+    "DB"
+   ]
+  ],
+  [
+   "2025-06-30",
+   [
+    "Financials",
+    "Technology"
+   ],
+   [
+    "TRON",
+    "DAVE",
+    "HOOD",
+    "DB",
+    "XP",
+    "STNE",
+    "NBIS",
+    "QBTS",
+    "TEM",
+    "BBAI"
+   ]
+  ],
+  [
+   "2025-07-31",
+   [
+    "Technology",
+    "Industrials"
+   ],
+   [
+    "QBTS",
+    "NVTS",
+    "SMCI",
+    "CLS",
+    "PLTR",
+    "SEZL",
+    "SMR",
+    "JOBY",
+    "STRL",
+    "GEV"
+   ]
+  ],
+  [
+   "2025-08-29",
+   [
+    "Healthcare",
+    "Materials"
+   ],
+   [
+    "ABVX",
+    "CNTN",
+    "TLRY",
+    "ALNY",
+    "LQDA",
+    "MP",
+    "METC",
+    "UUUU",
+    "CDE",
+    "LEU"
+   ]
+  ],
+  [
+   "2025-09-30",
+   [
+    "Real Estate",
+    "Materials"
+   ],
+   [
+    "OPEN",
+    "BN",
+    "DLR",
+    "CBRE",
+    "JLL",
+    "LEU",
+    "UUUU",
+    "METC",
+    "CDE",
+    "USAR"
+   ]
+  ],
+  [
+   "2025-10-31",
+   [
+    "Energy",
+    "Healthcare"
+   ],
+   [
+    "NUAI",
+    "DINO",
+    "VLO",
+    "CVE",
+    "MPC",
+    "NEGG",
+    "ABVX",
+    "CELC",
+    "PRAX",
+    "QURE"
+   ]
+  ],
+  [
+   "2025-11-28",
+   [
+    "Healthcare",
+    "Technology"
+   ],
+   [
+    "ABVX",
+    "COGT",
+    "OLMA",
+    "PRAX",
+    "ARWR",
+    "SNDK",
+    "APLD",
+    "WDC",
+    "CLS",
+    "CRDO"
+   ]
+  ],
+  [
+   "2025-12-31",
+   [
+    "Healthcare",
+    "Materials"
+   ],
+   [
+    "ABVX",
+    "CELC",
+    "PRAX",
+    "COGT",
+    "ARWR",
+    "HYMC",
+    "HL",
+    "EQX",
+    "UUUU",
+    "IAG"
+   ]
+  ],
+  [
+   "2026-01-30",
+   [
+    "Healthcare",
+    "Materials"
+   ],
+   [
+    "ERAS",
+    "ALMS",
+    "PRAX",
+    "GPCR",
+    "CRVS",
+    "HYMC",
+    "HL",
+    "CRML",
+    "IAG",
+    "AG"
+   ]
+  ],
+  [
+   "2026-02-27",
+   [
+    "Materials",
+    "Energy"
+   ],
+   [
+    "HYMC",
+    "AG",
+    "HL",
+    "IAG",
+    "LBRT",
+    "RIG",
+    "VAL",
+    "SSRM",
+    "TPL",
+    "RGLD"
+   ]
+  ],
+  [
+   "2026-03-31",
+   [
+    "Energy",
+    "Utilities"
+   ],
+   [
+    "VIST",
+    "RIG",
+    "PTEN",
+    "VAL",
+    "YPF",
+    "TRGP",
+    "EIX",
+    "OKE",
+    "CLH",
+    "NEE"
+   ]
+  ],
+  [
+   "2026-04-30",
+   [
+    "Communication Services",
+    "Energy"
+   ],
+   [
+    "IRDM",
+    "GSAT",
+    "TIGO",
+    "VSAT",
+    "WBD",
+    "BTE",
+    "PTEN",
+    "PBR",
+    "RIG",
+    "VAL"
+   ]
+  ],
+  [
+   "2026-05-29",
+   [
+    "Technology",
+    "Financials"
+   ],
+   [
+    "ASTC",
+    "AXTI",
+    "SNDK",
+    "AAOI",
+    "MXL",
+    "HUT",
+    "KEEL",
+    "RIOT",
+    "USO",
+    "DGXX"
+   ]
+  ],
+  [
+   "2026-06-30",
+   [
+    "Technology",
+    "Industrials"
+   ],
+   [
+    "SNDK",
+    "MXL",
+    "RXT",
+    "ICHR",
+    "UCTT",
+    "FCEL",
+    "BE",
+    "ACMR",
+    "OUST",
+    "STRL"
+   ]
+  ],
+  [
+   "2026-07-31",
+   [
+    "Healthcare",
+    "Technology"
+   ],
+   [
+    "SYRE",
+    "FBRX",
+    "CORT",
+    "DVA",
+    "TWST",
+    "AXTI",
+    "MXL",
+    "DELL",
+    "AEHR",
+    "PENG"
+   ]
+  ],
+  [
+   "2026-08-31",
+   [
+    "Healthcare",
+    "Energy"
+   ],
+   [
+    "CORT",
+    "TWST",
+    "ABCL",
+    "MRNA",
+    "SLS",
+    "DINO",
+    "PBF",
+    "DK",
+    "MPC",
+    "VLO"
+   ]
+  ],
+  [
+   "2026-09-30",
+   [
+    "Energy",
+    "Healthcare"
+   ],
+   [
+    "DINO",
+    "MPC",
+    "PBF",
+    "DK",
+    "VLO",
+    "IOVA",
+    "TWST",
+    "MRNA",
+    "CORT",
+    "GRAL"
+   ]
+  ],
+  [
+   "2026-10-30",
+   [
+    "Energy",
+    "Healthcare"
+   ],
+   [
+    "PBF",
+    "MPC",
+    "DINO",
+    "VLO",
+    "PSX",
+    "MRNA",
+    "CDNA",
+    "SLN",
+    "GRAL",
+    "TWST"
+   ]
+  ]
+ ],
+ "main_top_sector_counts": {
+  "Healthcare": 60,
+  "Energy": 58,
+  "Technology": 34,
+  "Consumer Discretionary": 18,
+  "Financials": 18,
+  "Communication Services": 17,
+  "Real Estate": 16,
+  "Utilities": 16,
+  "Materials": 15,
+  "Consumer Staples": 13,
+  "Industrials": 10
+ },
+ "sector_index_vs_etf_corr": {
+  "Technology": 0.912,
+  "Financials": 0.943,
+  "Energy": 0.963,
+  "Healthcare": 0.856,
+  "Industrials": 0.929,
+  "Consumer Discretionary": 0.895,
+  "Consumer Staples": 0.86,
+  "Utilities": 0.921,
+  "Materials": 0.926,
+  "Real Estate": 0.93,
+  "Communication Services": 0.778
+ },
+ "verdict": "WORSE",
+ "beat": {
+  "MINE": false,
+  "VERIFY": false
+ }
+}
