@@ -1,0 +1,13 @@
+[    17s] matrices (5844, 21423) month-ends 276
+/Users/sachoki/Desktop/sachoki-desktop/research_out/sector_cycle_v3/run.py:42: RuntimeWarning: invalid value encountered in divide
+  R = C[t + 1:tn + 1] / C[t:tn] - 1
+[    17s] sector indices from 2003-12-31
+[    18s] A_big5 {'cagr': 1.82, 'vol': 10.1, 'sharpe': 0.23, 'maxdd': -25.4} in market 47.9 trades 273 win 36.6
+[    18s] B_big5 {'cagr': 3.07, 'vol': 9.9, 'sharpe': 0.35, 'maxdd': -21.4} in market 51.7 trades 471 win 35.0
+[    18s] A_index {'cagr': 0.77, 'vol': 8.5, 'sharpe': 0.13, 'maxdd': -32.9} in market 47.9 trades 273 win 34.4
+[    18s] A_box40_q25 {'cagr': 1.82, 'vol': 10.1, 'sharpe': 0.23, 'maxdd': -25.4}
+[    18s] A_box40_q40 {'cagr': 0.43, 'vol': 10.0, 'sharpe': 0.09, 'maxdd': -39.8}
+[    18s] A_box60_q25 {'cagr': 2.64, 'vol': 8.1, 'sharpe': 0.36, 'maxdd': -20.6}
+[    19s] A_box60_q40 {'cagr': 1.01, 'vol': 9.3, 'sharpe': 0.15, 'maxdd': -28.2}
+[    19s] A_big5 VERDICT WORSE {'MINE': False, 'VERIFY': False}
+[    19s] B_big5 VERDICT WORSE {'MINE': False, 'VERIFY': False}
