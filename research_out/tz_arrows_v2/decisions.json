@@ -48,7 +48,7 @@
     "years_ok": 9,
     "years_n": 14,
     "share_E2": 0.029,
-    "status": "none"
+    "status": "weak"
    }
   }
  },
@@ -185,7 +185,7 @@
     "years_ok": 11,
     "years_n": 14,
     "share_E2": 0.119,
-    "status": "none"
+    "status": "weak"
    },
    "dn": {
     "E1": {
@@ -207,7 +207,7 @@
     "years_ok": 7,
     "years_n": 14,
     "share_E2": 0.011,
-    "status": "none"
+    "status": "weak"
    }
   }
  },
@@ -337,7 +337,7 @@
     "years_ok": 7,
     "years_n": 14,
     "share_E2": 0.014,
-    "status": "none"
+    "status": "weak"
    },
    "dn": {
     "E1": null,
@@ -543,7 +543,7 @@
     "years_ok": 7,
     "years_n": 14,
     "share_E2": 0.03,
-    "status": "none"
+    "status": "weak"
    }
   }
  },
@@ -667,7 +667,7 @@
     "years_ok": 11,
     "years_n": 14,
     "share_E2": 0.274,
-    "status": "none"
+    "status": "weak"
    }
   }
  },
@@ -932,7 +932,7 @@
     "years_ok": 10,
     "years_n": 14,
     "share_E2": 0.027,
-    "status": "none"
+    "status": "weak"
    }
   }
  },
@@ -1088,7 +1088,7 @@
     "years_ok": 8,
     "years_n": 8,
     "share_E2": 0.003,
-    "status": "none"
+    "status": "weak"
    }
   }
  },
@@ -1141,7 +1141,7 @@
     "years_ok": 7,
     "years_n": 14,
     "share_E2": 0.115,
-    "status": "none"
+    "status": "weak"
    }
   }
  },
