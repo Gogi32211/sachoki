@@ -676,6 +676,24 @@ const ROWS = [
                : (z ? 'bg-red-950/60 text-red-300/70' : 'bg-green-950/60 text-green-300/70')
     },
   })),
+  // TZ 4H / TZ 1H (2026-12-02, user "ki, samive gaakete"): the 4H / 1H arrow bars of each day (regular session 09:30-16:00; the app's own
+  // 4h / 1h charts use clock bars with extended hours, so the research arrows live here). Chip = code + arrow + the bar's start hour
+  // (Z2G↑·13 = the 13:30 bar). Only arrow bars are listed (backend/tz_arrows_intra.py, TZ_ARROWS_INTRA; 1H Z6↑ passed, rest ⚠️).
+  ...[['tz4h', 'TZ 4H', '4h'], ['tz1h', 'TZ 1H', '1h']].map(([k, label, tfk]) => ({
+    key: k,
+    label,
+    getSigs: (b) => (b[k] ?? []).map(([cd, a, t]) => `${cd}${a === 'up' ? '↑' : '↓'}·${parseInt(t, 10)}`),
+    sigTitle: (s, b) => {
+      const e = (b[k] ?? []).find(([cd, a, t]) => s === `${cd}${a === 'up' ? '↑' : '↓'}·${parseInt(t, 10)}`)
+      if (!e) return ''
+      const [cd, a, t, u, n] = e
+      return `${tfk.toUpperCase()} ბარი ${t} (09:30-16:00 სესია)\n${TZ_ARROW_TF_INFO[tfk]?.[cd]?.[a] || ''}\nამ ბარზე: კარგი ოჯახები ${u} · ცუდი ${n}.`
+    },
+    chipCls: (s) => {
+      const z = s.startsWith('Z'); const pass = tfk === '1h' && s.startsWith('Z6↑')
+      return pass ? 'bg-red-800 text-red-100 font-bold' : (z ? 'bg-red-900 text-red-200' : 'bg-green-900 text-green-200')
+    },
+  })),
   {
     key: 'l',
     label: 'L',
@@ -4430,6 +4448,8 @@ export default function SuperchartPanel({
                   add('td', 'T/D', ROWS.filter(r => r.key === 'td').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
                   add('tzw', 'TZ W', (tf === '1d' && ROWS.filter(r => r.key === 'tzw').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('tzm', 'TZ M', (tf === '1d' && ROWS.filter(r => r.key === 'tzm').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('tz4h', 'TZ 4H', (tf === '1d' && ROWS.filter(r => r.key === 'tz4h').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('tz1h', 'TZ 1H', (tf === '1d' && ROWS.filter(r => r.key === 'tz1h').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('l', 'L', ROWS.filter(r => r.key === 'l').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
                   /* ▭ sits directly under L, where it was asked for. Reads bars, not
                      barsPhys — bar_body_wick comes from /api/bar_signals already. */
@@ -4914,7 +4934,7 @@ export default function SuperchartPanel({
                      that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                      (2026-09-23) were both added with their own dedicated render line and BOTH
                      were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
-                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'tzw', 'tzm', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v4u', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'tzw', 'tzm', 'tz4h', 'tz1h', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v4u', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
                     add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} hide={rowLayout?.hideChips?.[row.key]} />)
                   /* ULTRA row — computed per-bar (independent confluence ranking) */
                   /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */

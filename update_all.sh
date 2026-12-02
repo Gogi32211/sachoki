@@ -447,6 +447,11 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   echo "──── ↑↓ T/Z W·M arrows store  ($(date '+%T')) ────"
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python tz_arrows_tf.py build | tail -1 ) \
     || echo "  ⚠ T/Z W·M arrows store failed (yesterday's stays)"
+  # TZ 4H / TZ 1H rows (2026-12-02, user 'ki, samive gaakete'): regular-session 4H / 1H T/Z arrows (TZ_ARROWS_INTRA, 1H Z6↑ passed, rest ⚠️,
+  # backend/tz_arrows_intra_rules.json) from bars_from_1m (refreshed above) + previous-day lake atoms → data/tz_arrows_intra.parquet. ~70 s.
+  echo "──── ↑↓ T/Z 4H·1H arrows store  ($(date '+%T')) ────"
+  ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python tz_arrows_intra.py build | tail -1 ) \
+    || echo "  ⚠ T/Z 4H·1H arrows store failed (yesterday's stays)"
 fi
 
 # ── FINAL STATUS ──────────────────────────────────────────────────────────────────────────────
