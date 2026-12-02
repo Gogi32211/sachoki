@@ -1,0 +1,26 @@
+1m T1G  n=  14,676 pre  +7.14 pos  75.2 low 17.6 top 45.4 r +0.74 win 53.0 | 
+1m T1   n=  82,940 pre  +6.46 pos  69.5 low 20.8 top 40.7 r +0.57 win 51.7 | 
+1m T2G  n= 177,641 pre +14.08 pos  86.2 low 10.5 top 57.7 r +0.70 win 52.2 | 
+1m T2   n= 136,487 pre +12.84 pos  81.2 low 13.8 top 51.3 r +0.76 win 52.5 | 
+1m T3   n=  64,819 pre  -6.12 pos  33.7 low 49.5 top  9.7 r +0.92 win 52.4 | 
+1m T4   n=  72,761 pre  +5.11 pos  62.3 low 24.9 top 34.9 r +0.64 win 51.9 | 
+1m T5   n=  11,263 pre  -7.00 pos  28.2 low 55.2 top  6.2 r +0.74 win 52.1 | 
+1m T6   n=   9,475 pre  +5.80 pos  68.4 low 22.3 top 39.4 r +0.71 win 53.0 | 
+1m T9   n=  87,451 pre  -4.18 pos  37.1 low 46.4 top 12.6 r -0.03 win 49.6 | 
+1m T10  n=  10,158 pre  +4.66 pos  61.5 low 25.6 top 31.4 r +1.28 win 55.3 | 
+1m T11  n=   1,126 pre  +0.72 pos  51.2 low 33.2 top 21.9 r +0.03 win 50.2 | 
+1m T12  n=   1,087 pre  -1.60 pos  38.4 low 45.6 top 12.2 r +0.16 win 50.9 | 
+1m Z1G  n=   8,889 pre  -7.17 pos  25.5 low 57.2 top  4.4 r -0.07 win 49.6 | 
+1m Z1   n=  55,179 pre  -5.35 pos  30.0 low 53.0 top  4.1 r +0.13 win 50.3 | 
+1m Z2G  n= 126,927 pre -15.18 pos  13.9 low 71.1 top  1.6 r +0.19 win 50.3 | 
+1m Z2   n= 171,327 pre -13.94 pos  15.7 low 67.7 top  2.2 r -0.23 win 49.2 | 
+1m Z3   n=  85,588 pre  +5.77 pos  64.0 low 24.7 top 26.6 r +0.93 win 52.7 | 
+1m Z4   n=  94,234 pre  -4.66 pos  34.5 low 49.0 top  5.4 r +0.42 win 51.1 | 
+1m Z5   n=  15,606 pre  +6.95 pos  73.6 low 18.3 top 41.5 r +1.11 win 54.2 | 
+1m Z6   n=  15,193 pre  -5.80 pos  29.4 low 53.3 top  7.1 r +0.00 win 49.5 | 
+1m Z7   n=   7,695 pre  +0.00 pos  41.3 low 43.3 top 18.7 r +0.00 win 49.6 | 
+1m Z9   n=  69,415 pre  +4.94 pos  56.9 low 29.8 top 22.7 r +0.41 win 51.3 | 
+1m Z10  n=  12,238 pre  -5.00 pos  32.8 low 50.4 top  8.9 r +0.11 win 50.3 | up n=421 pos 51 r +4.90
+1m Z11  n=   2,574 pre  +0.79 pos  53.9 low 33.3 top 25.6 r +0.26 win 51.3 | 
+1m Z12  n=   1,335 pre  -5.93 pos  21.4 low 61.5 top  6.0 r -0.83 win 47.3 | 
+market {'n': 1336084, 'pre': 0.52, 'pos': 48.3, 'low': 38.2, 'top': 24.4, 'r_med': 0.46, 'r_mean': 1.83, 'win': 51.3, 'worst': -9.02, 'best': 9.48, 'top_soon': 23.6, 'run_on': 22.6}

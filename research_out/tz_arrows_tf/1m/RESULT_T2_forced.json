@@ -1,0 +1,145 @@
+{
+ "code": "T2",
+ "tf": "1m",
+ "horizon_days": 63,
+ "min_n": 100,
+ "threshold": 2.5,
+ "tests": 2723,
+ "selected_atoms": 1,
+ "selected_atoms_shuffled": 0,
+ "families": [
+  {
+   "lead": "bar_line5:VX-PS-R2D [t-5..t]",
+   "d0": 5.87,
+   "sign": 1,
+   "members": [
+    "bar_line5:VX-PS-R2D [t-5..t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 1,
+  "up_fams": 1,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     24807,
+     -0.05
+    ],
+    "1": [
+     213,
+     5.82
+    ]
+   },
+   "1": {
+    "0": [
+     28556,
+     0.016
+    ],
+    "1": [
+     353,
+     -1.322
+    ]
+   },
+   "2": {
+    "0": [
+     19223,
+     -0.023
+    ],
+    "1": [
+     173,
+     2.55
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     25020,
+     0.0
+    ]
+   },
+   "1": {
+    "0": [
+     28909,
+     0.0
+    ]
+   },
+   "2": {
+    "0": [
+     19396,
+     -0.0
+    ]
+   }
+  }
+ },
+ "forced": 2.5
+}

@@ -1,0 +1,164 @@
+{
+ "code": "T1G",
+ "tf": "1m",
+ "horizon_days": 63,
+ "min_n": 100,
+ "threshold": 2.5,
+ "tests": 1735,
+ "selected_atoms": 2,
+ "selected_atoms_shuffled": 0,
+ "families": [
+  {
+   "lead": "📶:CCI↓ [t-5..t]",
+   "d0": 4.903,
+   "sign": 1,
+   "members": [
+    "📶:CCI↓ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:_any_p [t]",
+   "d0": 4.069,
+   "sign": 1,
+   "members": [
+    "v4:_any_p [t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 2,
+  "up_fams": 2,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.017,
+     "none": 0.983,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.016,
+     "none": 0.984,
+     "dn": 0.0
+    },
+    "up": {
+     "n": 52,
+     "days": 32,
+     "d_mean": -2.854,
+     "d_median": -1.295,
+     "win": 46.2,
+     "win_none": 55.3,
+     "raw_vs_mkt": -1.533,
+     "raw_vs_mkt_none": 1.206,
+     "liquid_d_mean": null,
+     "liquid_n": 9
+    },
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.016,
+     "none": 0.984,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     2307,
+     -0.545
+    ],
+    "1": [
+     269,
+     3.798
+    ]
+   },
+   "1": {
+    "0": [
+     2906,
+     0.302
+    ],
+    "1": [
+     305,
+     -2.4
+    ]
+   },
+   "2": {
+    "0": [
+     1010,
+     -0.025
+    ],
+    "1": [
+     115,
+     0.439
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     2620,
+     -0.0
+    ]
+   },
+   "1": {
+    "0": [
+     3263,
+     0.0
+    ]
+   },
+   "2": {
+    "0": [
+     1143,
+     -0.0
+    ]
+   }
+  }
+ },
+ "forced": 2.5
+}

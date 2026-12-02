@@ -1,0 +1,150 @@
+{
+ "code": "Z4",
+ "tf": "1m",
+ "horizon_days": 63,
+ "min_n": 100,
+ "threshold": 2.5,
+ "tests": 2837,
+ "selected_atoms": 2,
+ "selected_atoms_shuffled": 1,
+ "families": [
+  {
+   "lead": "T|🏛 TR|E BASE↓#2 [t]",
+   "d0": 5.135,
+   "sign": 1,
+   "members": [
+    "T|🏛 TR|E BASE↓#2 [t]",
+    "T|🏛 ფაზა·ტიპი|E BASE↓#2 [t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 1,
+  "up_fams": 1,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     16565,
+     -0.033
+    ],
+    "1": [
+     106,
+     5.103
+    ]
+   },
+   "1": {
+    "0": [
+     21129,
+     0.007
+    ],
+    "1": [
+     136,
+     -1.06
+    ]
+   },
+   "2": {
+    "0": [
+     8638,
+     0.02
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 1,
+  "up_fams": 0,
+  "dn_fams": 1,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     104,
+     -4.407
+    ],
+    "0": [
+     16567,
+     0.028
+    ]
+   },
+   "1": {
+    "-1": [
+     117,
+     0.077
+    ],
+    "0": [
+     21148,
+     -0.0
+    ]
+   },
+   "2": {
+    "0": [
+     8662,
+     -0.024
+    ]
+   }
+  }
+ },
+ "forced": 2.5
+}

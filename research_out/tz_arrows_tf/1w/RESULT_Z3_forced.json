@@ -1,0 +1,201 @@
+{
+ "code": "Z3",
+ "tf": "1w",
+ "horizon_days": 20,
+ "min_n": 300,
+ "threshold": 2.5,
+ "tests": 2761,
+ "selected_atoms": 3,
+ "selected_atoms_shuffled": 4,
+ "families": [
+  {
+   "lead": "combo_sig:ROCKET [t-5..t]",
+   "d0": -1.882,
+   "sign": -1,
+   "members": [
+    "combo_sig:ROCKET [t-5..t]",
+    "v4:rocket [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|B ~↓U [t-5..t]",
+   "d0": -1.475,
+   "sign": -1,
+   "members": [
+    "T|🏛 TR|B ~↓U [t-5..t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 2,
+  "up_fams": 0,
+  "dn_fams": 2,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     1475,
+     -1.586
+    ],
+    "0": [
+     59430,
+     0.04
+    ]
+   },
+   "1": {
+    "-1": [
+     1606,
+     0.45
+    ],
+    "0": [
+     71573,
+     -0.01
+    ]
+   },
+   "2": {
+    "-1": [
+     624,
+     -0.404
+    ],
+    "0": [
+     34774,
+     0.007
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 2,
+  "up_fams": 0,
+  "dn_fams": 2,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 0.994,
+     "dn": 0.006
+    },
+    "up": null,
+    "dn": {
+     "n": 355,
+     "days": 212,
+     "d_mean": -1.397,
+     "d_median": -0.817,
+     "win": 55.5,
+     "win_none": 52.9,
+     "raw_vs_mkt": -0.268,
+     "raw_vs_mkt_none": 0.071
+    }
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 0.993,
+     "dn": 0.007
+    },
+    "up": null,
+    "dn": {
+     "n": 515,
+     "days": 238,
+     "d_mean": -0.381,
+     "d_median": -0.093,
+     "win": 47.8,
+     "win_none": 52.5,
+     "raw_vs_mkt": -0.612,
+     "raw_vs_mkt_none": -0.123
+    }
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 0.997,
+     "dn": 0.003
+    },
+    "up": null,
+    "dn": {
+     "n": 99,
+     "days": 67,
+     "d_mean": 1.16,
+     "d_median": 1.512,
+     "win": 53.5,
+     "win_none": 50.8,
+     "raw_vs_mkt": -2.868,
+     "raw_vs_mkt_none": 0.275
+    }
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-2": [
+     355,
+     -1.389
+    ],
+    "-1": [
+     491,
+     -1.071
+    ],
+    "0": [
+     60062,
+     0.017
+    ]
+   },
+   "1": {
+    "-2": [
+     515,
+     -0.378
+    ],
+    "-1": [
+     681,
+     0.067
+    ],
+    "0": [
+     71985,
+     0.002
+    ]
+   },
+   "2": {
+    "-1": [
+     261,
+     -2.187
+    ],
+    "0": [
+     35038,
+     0.013
+    ]
+   }
+  }
+ },
+ "forced": 2.5
+}

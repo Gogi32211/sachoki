@@ -1,0 +1,26 @@
+1w T1G  n= 121,890 pre  +3.27 pos  75.9 low 18.0 top 46.6 r +0.25 win 51.7 | 
+1w T1   n= 345,623 pre  +2.69 pos  68.9 low 21.0 top 41.1 r +0.12 win 50.5 | 
+1w T2G  n= 714,984 pre  +6.53 pos  88.2 low 10.7 top 58.4 r +0.15 win 50.7 | 
+1w T2   n= 640,474 pre  +6.03 pos  86.7 low 11.7 top 56.5 r +0.10 win 50.4 | 
+1w T3   n= 305,081 pre  -2.22 pos  37.3 low 46.1 top 14.5 r +0.04 win 50.1 | dn n=2,012 pos 19 r +0.11
+1w T4   n= 382,321 pre  +2.34 pos  67.6 low 22.2 top 40.0 r +0.03 win 50.1 | 
+1w T5   n= 128,903 pre  -2.99 pos  30.0 low 52.9 top  9.7 r +0.11 win 50.5 | dn n=895 pos 12 r +1.20
+1w T6   n= 101,806 pre  +2.76 pos  73.2 low 19.5 top 44.1 r +0.21 win 51.6 | dn n=451 pos 39 r -0.43
+1w T9   n= 374,877 pre  -2.02 pos  37.6 low 45.9 top 15.4 r +0.03 win 50.1 | 
+1w T10  n=  97,171 pre  +2.52 pos  69.3 low 21.7 top 39.8 r +0.20 win 51.5 | 
+1w T11  n=  20,696 pre  +0.41 pos  53.8 low 32.7 top 25.8 r +0.10 win 50.8 | 
+1w T12  n=  19,737 pre  -0.51 pos  42.4 low 41.7 top 17.1 r +0.10 win 50.6 | 
+1w Z1G  n=  94,092 pre  -3.37 pos  26.8 low 55.3 top  7.1 r +0.09 win 50.3 | up n=214 pos 52 r +2.06
+1w Z1   n= 279,476 pre  -2.43 pos  33.2 low 50.1 top  7.5 r +0.15 win 50.6 | up n=2,664 pos 6 r +1.38
+1w Z2G  n= 665,139 pre  -7.01 pos  13.2 low 67.9 top  3.0 r +0.16 win 50.5 | dn n=590 pos 12 r +1.25
+1w Z2   n= 677,538 pre  -6.52 pos  14.3 low 66.1 top  3.7 r +0.16 win 50.6 | 
+1w Z3   n= 349,313 pre  +2.47 pos  64.0 low 25.9 top 30.8 r +0.18 win 50.8 | 
+1w Z4   n= 377,335 pre  -2.24 pos  34.3 low 49.1 top  8.6 r +0.16 win 50.7 | up n=760 pos 24 r +2.32
+1w Z5   n= 132,063 pre  +2.91 pos  71.9 low 20.7 top 42.0 r +0.27 win 51.8 | 
+1w Z6   n= 130,318 pre  -2.68 pos  28.7 low 53.5 top  9.9 r +0.13 win 50.7 | 
+1w Z7   n= 102,679 pre  +0.11 pos  50.4 low 36.3 top 27.0 r +0.27 win 53.0 | 
+1w Z9   n= 363,996 pre  +2.21 pos  61.6 low 27.3 top 28.8 r +0.07 win 50.2 | 
+1w Z10  n= 104,211 pre  -2.76 pos  30.8 low 52.0 top 11.2 r +0.09 win 50.4 | up n=453 pos 17 r +0.20
+1w Z11  n=  45,030 pre  +0.27 pos  52.3 low 34.9 top 25.9 r +0.23 win 51.9 | 
+1w Z12  n=  15,542 pre  -2.48 pos  26.6 low 55.1 top  8.4 r +0.00 win 49.5 | dn n=321 pos 41 r -0.11
+market {'n': 6590295, 'pre': 0.21, 'pos': 50.3, 'low': 37.1, 'top': 27.0, 'r_med': 0.13, 'r_mean': 0.43, 'win': 50.6, 'worst': -4.44, 'best': 4.47, 'top_soon': 22.7, 'run_on': 23.9}

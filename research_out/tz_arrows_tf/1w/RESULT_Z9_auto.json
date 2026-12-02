@@ -1,0 +1,179 @@
+{
+ "code": "Z9",
+ "tf": "1w",
+ "horizon_days": 20,
+ "min_n": 300,
+ "threshold": 2.5,
+ "tests": 2774,
+ "selected_atoms": 9,
+ "selected_atoms_shuffled": 0,
+ "families": [
+  {
+   "lead": "v4:_ph_acc [t]",
+   "d0": 2.265,
+   "sign": 1,
+   "members": [
+    "v4:_ph_acc [t]",
+    "PHYS:W:ACC-TR [t]",
+    "wyc_phase:ACC_TR [t]",
+    "v4:_ph_acc [t-5..t]",
+    "PHYS:W:ACC-TR [t-5..t]",
+    "wyc_phase:ACC_TR [t-5..t]"
+   ]
+  },
+  {
+   "lead": "T|🏛 TR|B ~↑L [t-5..t]",
+   "d0": 1.885,
+   "sign": 1,
+   "members": [
+    "T|🏛 TR|B ~↑L [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:para_retest [t]",
+   "d0": -1.69,
+   "sign": -1,
+   "members": [
+    "v4:para_retest [t]",
+    "sig_para_retest [t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 3,
+  "up_fams": 2,
+  "dn_fams": 1,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     348,
+     -1.625
+    ],
+    "0": [
+     61042,
+     -0.02
+    ],
+    "1": [
+     884,
+     2.017
+    ]
+   },
+   "1": {
+    "-1": [
+     470,
+     0.065
+    ],
+    "0": [
+     65805,
+     -0.006
+    ],
+    "1": [
+     1009,
+     0.353
+    ]
+   },
+   "2": {
+    "-1": [
+     247,
+     -0.15
+    ],
+    "0": [
+     37636,
+     0.042
+    ],
+    "1": [
+     452,
+     -3.329
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     62274,
+     0.0
+    ]
+   },
+   "1": {
+    "0": [
+     67292,
+     0.0
+    ]
+   },
+   "2": {
+    "0": [
+     38336,
+     0.0
+    ]
+   }
+  }
+ },
+ "forced": null
+}

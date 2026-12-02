@@ -1,0 +1,145 @@
+{
+ "code": "T2",
+ "tf": "1w",
+ "horizon_days": 20,
+ "min_n": 300,
+ "threshold": 2.5,
+ "tests": 2704,
+ "selected_atoms": 1,
+ "selected_atoms_shuffled": 0,
+ "families": [
+  {
+   "lead": "📶:ISL↑ [t-5..t]",
+   "d0": 1.405,
+   "sign": 1,
+   "members": [
+    "📶:ISL↑ [t-5..t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 1,
+  "up_fams": 1,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     111721,
+     -0.011
+    ],
+    "1": [
+     891,
+     1.394
+    ]
+   },
+   "1": {
+    "0": [
+     128671,
+     -0.001
+    ],
+    "1": [
+     923,
+     0.101
+    ]
+   },
+   "2": {
+    "0": [
+     70262,
+     -0.003
+    ],
+    "1": [
+     524,
+     0.383
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     112612,
+     -0.0
+    ]
+   },
+   "1": {
+    "0": [
+     129594,
+     0.0
+    ]
+   },
+   "2": {
+    "0": [
+     70786,
+     0.0
+    ]
+   }
+  }
+ },
+ "forced": 2.5
+}

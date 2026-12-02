@@ -1,0 +1,552 @@
+1m: store ready 10s · marks 6389 · dense 13 · horizon 63 · min n 100
+
+1m Z6: 5346 bars · era n [1969, 2480, 897]
+  |t|≥2.5: real 0 · shuffled 2
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 1583 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z6 FORCED 2.5: 5346 bars · era n [1969, 2480, 897]
+  |t|≥2.5: real 0 · shuffled 2
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 1583 · threshold 2.5 · selected real 0 · shuffled 2
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z6 done 77s
+
+1m Z2G: 55365 bars · era n [20113, 19410, 15842]
+  |t|≥2.5: real 3 · shuffled 6
+  |t|≥3.0: real 0 · shuffled 2
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2870 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z2G FORCED 2.5: 55365 bars · era n [20113, 19410, 15842]
+  |t|≥2.5: real 3 · shuffled 6
+  |t|≥3.0: real 0 · shuffled 2
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2870 · threshold 2.5 · selected real 3 · shuffled 6
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z2G done 84s
+
+1m Z9: 33778 bars · era n [10732, 12706, 10340]
+  |t|≥2.5: real 3 · shuffled 1
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2619 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z9 FORCED 2.5: 33778 bars · era n [10732, 12706, 10340]
+  |t|≥2.5: real 3 · shuffled 1
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2619 · threshold 2.5 · selected real 3 · shuffled 1
+  2004-12 (selection)  ↑ 0.0% ↓ 0.1% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.1% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.1% | ↑ n<50 | ↓ n<50
+  Z9 done 80s
+
+1m Z4: 46621 bars · era n [16671, 21265, 8685]
+  |t|≥2.5: real 2 · shuffled 1
+  |t|≥3.0: real 0 · shuffled 1
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2837 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z4 FORCED 2.5: 46621 bars · era n [16671, 21265, 8685]
+  |t|≥2.5: real 2 · shuffled 1
+  |t|≥3.0: real 0 · shuffled 1
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2837 · threshold 2.5 · selected real 2 · shuffled 1
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z4 done 82s
+
+1m Z5: 6999 bars · era n [2724, 3351, 924]
+  |t|≥2.5: real 0 · shuffled 7
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 1780 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z5 FORCED 2.5: 6999 bars · era n [2724, 3351, 924]
+  |t|≥2.5: real 0 · shuffled 7
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 1780 · threshold 2.5 · selected real 0 · shuffled 7
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z5 done 79s
+
+1m Z2: 71635 bars · era n [24500, 31042, 16093]
+  |t|≥2.5: real 3 · shuffled 3
+  |t|≥3.0: real 2 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2888 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z2 FORCED 2.5: 71635 bars · era n [24500, 31042, 16093]
+  |t|≥2.5: real 3 · shuffled 3
+  |t|≥3.0: real 2 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2888 · threshold 2.5 · selected real 3 · shuffled 3
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z2 done 92s
+
+1m Z3: 44757 bars · era n [16963, 20299, 7495]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2800 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z3 FORCED 2.5: 44757 bars · era n [16963, 20299, 7495]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2800 · threshold 2.5 · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z3 done 99s
+
+1m Z1: 27700 bars · era n [8752, 10148, 8800]
+  |t|≥2.5: real 1 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2529 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z1 FORCED 2.5: 27700 bars · era n [8752, 10148, 8800]
+  |t|≥2.5: real 1 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2529 · threshold 2.5 · selected real 1 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z1 done 96s
+
+1m Z7: 1354 bars · era n [500, 616, 238]
+  |t|≥2.5: real 2 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 645 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z7 FORCED 2.5: 1354 bars · era n [500, 616, 238]
+  |t|≥2.5: real 2 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 645 · threshold 2.5 · selected real 2 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z7 done 92s
+
+1m Z1G: 3582 bars · era n [1125, 1267, 1190]
+  |t|≥2.5: real 0 · shuffled 3
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 1229 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z1G FORCED 2.5: 3582 bars · era n [1125, 1267, 1190]
+  |t|≥2.5: real 0 · shuffled 3
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 1229 · threshold 2.5 · selected real 0 · shuffled 3
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z1G done 94s
+
+1m Z11: 779 bars · era n [290, 359, 130]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 250 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z11 FORCED 2.5: 779 bars · era n [290, 359, 130]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 250 · threshold 2.5 · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z11 done 75s
+
+1m Z12: 248 bars · era n [95, 106, 47]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 0 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z12 FORCED 2.5: 248 bars · era n [95, 106, 47]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 0 · threshold 2.5 · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z12 done 77s
+
+1m Z10: 4371 bars · era n [1503, 1986, 882]
+  |t|≥2.5: real 10 · shuffled 1
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 1387 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m Z10 FORCED 2.5: 4371 bars · era n [1503, 1986, 882]
+  |t|≥2.5: real 10 · shuffled 1
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 1387 · threshold 2.5 · selected real 10 · shuffled 1
+  2004-12 (selection)  ↑10.8% ↓ 0.0% | ↑ Δ +5.46 med +3.76 win 71% vs 55% n162 · liquid +2.92(n54) | ↓ n<50
+  2013-21 TEST         ↑10.4% ↓ 0.0% | ↑ Δ -1.15 med -0.81 win 58% vs 50% n206 · liquid -3.41(n50) | ↓ n<50
+  2022-26 TEST         ↑ 9.1% ↓ 0.0% | ↑ Δ +4.04 med +3.69 win 64% vs 52% n80 | ↓ n<50
+  Z10 done 77s
+
+1m T2G: 104933 bars · era n [40687, 48002, 16244]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2673 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T2G FORCED 2.5: 104933 bars · era n [40687, 48002, 16244]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2673 · threshold 2.5 · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T2G done 100s
+
+1m T2: 73325 bars · era n [25020, 28909, 19396]
+  |t|≥2.5: real 1 · shuffled 0
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 1 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2723 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T2 FORCED 2.5: 73325 bars · era n [25020, 28909, 19396]
+  |t|≥2.5: real 1 · shuffled 0
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 1 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2723 · threshold 2.5 · selected real 1 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T2 done 89s
+
+1m T4: 35070 bars · era n [12405, 13938, 8727]
+  |t|≥2.5: real 2 · shuffled 3
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2538 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T4 FORCED 2.5: 35070 bars · era n [12405, 13938, 8727]
+  |t|≥2.5: real 2 · shuffled 3
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2538 · threshold 2.5 · selected real 2 · shuffled 3
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T4 done 82s
+
+1m T9: 39215 bars · era n [13315, 16798, 9102]
+  |t|≥2.5: real 1 · shuffled 2
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2654 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T9 FORCED 2.5: 39215 bars · era n [13315, 16798, 9102]
+  |t|≥2.5: real 1 · shuffled 2
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2654 · threshold 2.5 · selected real 1 · shuffled 2
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T9 done 83s
+
+1m T1: 45853 bars · era n [15795, 20257, 9801]
+  |t|≥2.5: real 2 · shuffled 2
+  |t|≥3.0: real 1 · shuffled 1
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2641 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T1 FORCED 2.5: 45853 bars · era n [15795, 20257, 9801]
+  |t|≥2.5: real 2 · shuffled 2
+  |t|≥3.0: real 1 · shuffled 1
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2641 · threshold 2.5 · selected real 2 · shuffled 2
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T1 done 84s
+
+1m T3: 31002 bars · era n [10361, 13159, 7482]
+  |t|≥2.5: real 3 · shuffled 1
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 2513 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T3 FORCED 2.5: 31002 bars · era n [10361, 13159, 7482]
+  |t|≥2.5: real 3 · shuffled 1
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 2513 · threshold 2.5 · selected real 3 · shuffled 1
+  2004-12 (selection)  ↑ 0.0% ↓ 0.2% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.1% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.2% | ↑ n<50 | ↓ n<50
+  T3 done 94s
+
+1m T5: 4144 bars · era n [1428, 1550, 1166]
+  |t|≥2.5: real 5 · shuffled 4
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 1361 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T5 FORCED 2.5: 4144 bars · era n [1428, 1550, 1166]
+  |t|≥2.5: real 5 · shuffled 4
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 1361 · threshold 2.5 · selected real 5 · shuffled 4
+  2004-12 (selection)  ↑ 0.0% ↓12.0% | ↑ n<50 | ↓ Δ -6.09 med -5.20 win 39% vs 57% n171
+  2013-21 TEST         ↑ 0.0% ↓11.2% | ↑ n<50 | ↓ Δ -0.37 med -1.85 win 64% vs 58% n174
+  2022-26 TEST         ↑ 0.0% ↓ 8.7% | ↑ n<50 | ↓ Δ +0.88 med -0.31 win 56% vs 50% n102
+  T5 done 84s
+
+1m T1G: 7026 bars · era n [2620, 3263, 1143]
+  |t|≥2.5: real 2 · shuffled 0
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 1735 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T1G FORCED 2.5: 7026 bars · era n [2620, 3263, 1143]
+  |t|≥2.5: real 2 · shuffled 0
+  |t|≥3.0: real 1 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 1735 · threshold 2.5 · selected real 2 · shuffled 0
+  2004-12 (selection)  ↑ 1.7% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 1.6% ↓ 0.0% | ↑ Δ -2.85 med -1.29 win 46% vs 55% n52 | ↓ n<50
+  2022-26 TEST         ↑ 1.6% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T1G done 80s
+
+1m T6: 3779 bars · era n [1316, 1439, 1024]
+  |t|≥2.5: real 0 · shuffled 1
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 1291 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T6 FORCED 2.5: 3779 bars · era n [1316, 1439, 1024]
+  |t|≥2.5: real 0 · shuffled 1
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 1291 · threshold 2.5 · selected real 0 · shuffled 1
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T6 done 80s
+
+1m T10: 4361 bars · era n [1568, 1506, 1287]
+  |t|≥2.5: real 0 · shuffled 1
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 1504 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T10 FORCED 2.5: 4361 bars · era n [1568, 1506, 1287]
+  |t|≥2.5: real 0 · shuffled 1
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 1504 · threshold 2.5 · selected real 0 · shuffled 1
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T10 done 78s
+
+1m T12: 374 bars · era n [148, 120, 106]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 0 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T12 FORCED 2.5: 374 bars · era n [148, 120, 106]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 0 · threshold 2.5 · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T12 done 78s
+
+1m T11: 315 bars · era n [108, 108, 99]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  tests 0 · threshold None · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+
+1m T11 FORCED 2.5: 315 bars · era n [108, 108, 99]
+  |t|≥2.5: real 0 · shuffled 0
+  |t|≥3.0: real 0 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  threshold rule gave None; FORCED to 2.5 (exploratory, BATCH_RULE.md)
+  tests 0 · threshold 2.5 · selected real 0 · shuffled 0
+  2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  T11 done 76s
+1m ALL DONE 2123s

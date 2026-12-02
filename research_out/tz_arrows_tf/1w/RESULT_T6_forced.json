@@ -1,0 +1,218 @@
+{
+ "code": "T6",
+ "tf": "1w",
+ "horizon_days": 20,
+ "min_n": 300,
+ "threshold": 2.5,
+ "tests": 2120,
+ "selected_atoms": 3,
+ "selected_atoms_shuffled": 3,
+ "families": [
+  {
+   "lead": "📶:CWB↑q1 [t-5..t]",
+   "d0": -1.867,
+   "sign": -1,
+   "members": [
+    "📶:CWB↑q1 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:_any_d [t]",
+   "d0": -1.772,
+   "sign": -1,
+   "members": [
+    "v4:_any_d [t]"
+   ]
+  },
+  {
+   "lead": "U/DN:DN5 [t-5..t]",
+   "d0": -1.364,
+   "sign": -1,
+   "members": [
+    "U/DN:DN5 [t-5..t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 3,
+  "up_fams": 0,
+  "dn_fams": 3,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 0.985,
+     "dn": 0.015
+    },
+    "up": null,
+    "dn": {
+     "n": 205,
+     "days": 97,
+     "d_mean": -2.422,
+     "d_median": -1.597,
+     "win": 45.4,
+     "win_none": 52.3,
+     "raw_vs_mkt": -2.547,
+     "raw_vs_mkt_none": 0.057,
+     "liquid_d_mean": -3.246,
+     "liquid_n": 54
+    }
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 0.99,
+     "dn": 0.01
+    },
+    "up": null,
+    "dn": {
+     "n": 147,
+     "days": 102,
+     "d_mean": -1.059,
+     "d_median": 0.271,
+     "win": 50.3,
+     "win_none": 54.3,
+     "raw_vs_mkt": -0.898,
+     "raw_vs_mkt_none": 0.265,
+     "liquid_d_mean": null,
+     "liquid_n": 25
+    }
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 0.988,
+     "dn": 0.012
+    },
+    "up": null,
+    "dn": {
+     "n": 99,
+     "days": 54,
+     "d_mean": -1.887,
+     "d_median": -0.242,
+     "win": 52.5,
+     "win_none": 50.0,
+     "raw_vs_mkt": -1.709,
+     "raw_vs_mkt_none": 0.163,
+     "liquid_d_mean": null,
+     "liquid_n": 13
+    }
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-2": [
+     194,
+     -2.53
+    ],
+    "-1": [
+     999,
+     -1.262
+    ],
+    "0": [
+     12723,
+     0.138
+    ]
+   },
+   "1": {
+    "-2": [
+     142,
+     -1.076
+    ],
+    "-1": [
+     921,
+     -0.095
+    ],
+    "0": [
+     13530,
+     0.018
+    ]
+   },
+   "2": {
+    "-1": [
+     563,
+     -0.009
+    ],
+    "0": [
+     7922,
+     0.024
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {
+    "2008": -1.43,
+    "2011": -2.43,
+    "2025": -2.99
+   }
+  }
+ },
+ "shuffled": {
+  "n_families": 2,
+  "up_fams": 0,
+  "dn_fams": 2,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 0.999,
+     "dn": 0.001
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 0.999,
+     "dn": 0.001
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 0.999,
+     "dn": 0.001
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     1269,
+     -1.064
+    ],
+    "0": [
+     12638,
+     0.111
+    ]
+   },
+   "1": {
+    "-1": [
+     1206,
+     -0.138
+    ],
+    "0": [
+     13376,
+     0.014
+    ]
+   },
+   "2": {
+    "-1": [
+     603,
+     -0.411
+    ],
+    "0": [
+     7969,
+     0.028
+    ]
+   }
+  }
+ },
+ "forced": 2.5
+}

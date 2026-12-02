@@ -1,0 +1,124 @@
+{
+ "code": "T1G",
+ "tf": "1w",
+ "horizon_days": 20,
+ "min_n": 300,
+ "threshold": null,
+ "tests": 2208,
+ "selected_atoms": 0,
+ "selected_atoms_shuffled": 0,
+ "families": [],
+ "real": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     18039,
+     -0.0
+    ]
+   },
+   "1": {
+    "0": [
+     22739,
+     0.0
+    ]
+   },
+   "2": {
+    "0": [
+     11066,
+     -0.0
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     18039,
+     -0.0
+    ]
+   },
+   "1": {
+    "0": [
+     22739,
+     0.0
+    ]
+   },
+   "2": {
+    "0": [
+     11066,
+     -0.0
+    ]
+   }
+  }
+ },
+ "forced": null
+}

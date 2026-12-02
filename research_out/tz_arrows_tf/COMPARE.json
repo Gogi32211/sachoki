@@ -1,0 +1,3852 @@
+{
+ "T1G": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     0.232,
+     0.197,
+     0.212,
+     3872
+    ],
+    "E2": [
+     0.356,
+     0.252,
+     0.362,
+     1560
+    ],
+    "years": "10/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     -2.854,
+     -1.295,
+     null,
+     52
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 442450,
+    "pre20": 2.04,
+    "pos60": 62.2,
+    "low": 28.4,
+    "top": 36.6,
+    "r20_med": 0.23,
+    "r20_mean": 0.73,
+    "win": 51.1,
+    "worst": -4.59,
+    "best": 4.71,
+    "top_soon": 22.5,
+    "run_on": 25.5
+   },
+   "1w": {
+    "n": 121890,
+    "pre": 3.27,
+    "pos": 75.9,
+    "low": 18.0,
+    "top": 46.6,
+    "r_med": 0.25,
+    "r_mean": 0.63,
+    "win": 51.7,
+    "worst": -3.84,
+    "best": 3.87,
+    "top_soon": 22.4,
+    "run_on": 22.5
+   },
+   "1m": {
+    "n": 14676,
+    "pre": 7.14,
+    "pos": 75.2,
+    "low": 17.6,
+    "top": 45.4,
+    "r_med": 0.74,
+    "r_mean": 2.24,
+    "win": 53.0,
+    "worst": -7.18,
+    "best": 7.93,
+    "top_soon": 22.9,
+    "run_on": 21.4
+   }
+  }
+ },
+ "T1": {
+  "1d": {
+   "up": {
+    "status": "passed",
+    "tag": "auto",
+    "E1": [
+     0.203,
+     0.416,
+     0.002,
+     13266
+    ],
+    "E2": [
+     1.337,
+     0.095,
+     0.349,
+     2577
+    ],
+    "years": "11/14"
+   },
+   "dn": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     -0.349,
+     -0.356,
+     -0.358,
+     18038
+    ],
+    "E2": [
+     -0.078,
+     -0.098,
+     0.063,
+     10442
+    ],
+    "years": "11/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 566379,
+    "pre20": 1.29,
+    "pos60": 57.3,
+    "low": 32.2,
+    "top": 32.9,
+    "r20_med": 0.15,
+    "r20_mean": 0.66,
+    "win": 50.6,
+    "worst": -4.82,
+    "best": 4.9,
+    "top_soon": 22.8,
+    "run_on": 25.9
+   },
+   "1w": {
+    "n": 345623,
+    "pre": 2.69,
+    "pos": 68.9,
+    "low": 21.0,
+    "top": 41.1,
+    "r_med": 0.12,
+    "r_mean": 0.45,
+    "win": 50.5,
+    "worst": -4.47,
+    "best": 4.31,
+    "top_soon": 23.1,
+    "run_on": 23.8
+   },
+   "1m": {
+    "n": 82940,
+    "pre": 6.46,
+    "pos": 69.5,
+    "low": 20.8,
+    "top": 40.7,
+    "r_med": 0.57,
+    "r_mean": 1.7,
+    "win": 51.7,
+    "worst": -8.24,
+    "best": 8.84,
+    "top_soon": 23.8,
+    "run_on": 22.7
+   }
+  }
+ },
+ "T2G": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     0.115,
+     0.105,
+     0.168,
+     237442
+    ],
+    "E2": [
+     0.135,
+     0.071,
+     -0.026,
+     119730
+    ],
+    "years": "9/14"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "auto",
+    "E1": [
+     -0.287,
+     -0.338,
+     -0.093,
+     163570
+    ],
+    "E2": [
+     0.007,
+     -0.06,
+     0.176,
+     85822
+    ],
+    "years": "11/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 1369107,
+    "pre20": 3.52,
+    "pos60": 70.5,
+    "low": 23.1,
+    "top": 42.9,
+    "r20_med": 0.15,
+    "r20_mean": 0.49,
+    "win": 50.6,
+    "worst": -4.66,
+    "best": 4.68,
+    "top_soon": 22.7,
+    "run_on": 25.5
+   },
+   "1w": {
+    "n": 714984,
+    "pre": 6.53,
+    "pos": 88.2,
+    "low": 10.7,
+    "top": 58.4,
+    "r_med": 0.15,
+    "r_mean": 0.47,
+    "win": 50.7,
+    "worst": -4.17,
+    "best": 4.12,
+    "top_soon": 22.7,
+    "run_on": 23.4
+   },
+   "1m": {
+    "n": 177641,
+    "pre": 14.08,
+    "pos": 86.2,
+    "low": 10.5,
+    "top": 57.7,
+    "r_med": 0.7,
+    "r_mean": 1.79,
+    "win": 52.2,
+    "worst": -7.77,
+    "best": 8.41,
+    "top_soon": 22.6,
+    "run_on": 22.6
+   }
+  }
+ },
+ "T2": {
+  "1d": {
+   "up": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     -0.003,
+     0.028,
+     0.168,
+     43670
+    ],
+    "E2": [
+     -0.016,
+     0.167,
+     -0.383,
+     27247
+    ],
+    "years": "6/14"
+   },
+   "dn": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     -0.32,
+     -0.243,
+     -0.312,
+     20925
+    ],
+    "E2": [
+     -0.041,
+     -0.01,
+     -0.189,
+     11026
+    ],
+    "years": "9/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 893123,
+    "pre20": 2.97,
+    "pos60": 66.5,
+    "low": 25.8,
+    "top": 40.0,
+    "r20_med": 0.0,
+    "r20_mean": 0.35,
+    "win": 49.9,
+    "worst": -4.69,
+    "best": 4.65,
+    "top_soon": 23.5,
+    "run_on": 24.7
+   },
+   "1w": {
+    "n": 640474,
+    "pre": 6.03,
+    "pos": 86.7,
+    "low": 11.7,
+    "top": 56.5,
+    "r_med": 0.1,
+    "r_mean": 0.28,
+    "win": 50.4,
+    "worst": -3.99,
+    "best": 3.89,
+    "top_soon": 22.8,
+    "run_on": 22.5
+   },
+   "1m": {
+    "n": 136487,
+    "pre": 12.84,
+    "pos": 81.2,
+    "low": 13.8,
+    "top": 51.3,
+    "r_med": 0.76,
+    "r_mean": 2.33,
+    "win": 52.5,
+    "worst": -7.9,
+    "best": 8.6,
+    "top_soon": 22.8,
+    "run_on": 22.4
+   }
+  }
+ },
+ "T3": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     0.023,
+     0.461,
+     0.546,
+     2929
+    ],
+    "E2": [
+     0.047,
+     0.02,
+     0.937,
+     1892
+    ],
+    "years": "6/14"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     -0.327,
+     -0.24,
+     -0.391,
+     5766
+    ],
+    "E2": [
+     -0.317,
+     0.094,
+     -0.044,
+     3106
+    ],
+    "years": "10/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     0.021,
+     -0.163,
+     0.313,
+     705
+    ],
+    "E2": [
+     -1.488,
+     -0.474,
+     -1.391,
+     639
+    ],
+    "years": "8/14"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 516064,
+    "pre20": -0.65,
+    "pos60": 45.0,
+    "low": 41.2,
+    "top": 22.6,
+    "r20_med": 0.18,
+    "r20_mean": 0.63,
+    "win": 50.7,
+    "worst": -4.96,
+    "best": 5.15,
+    "top_soon": 22.6,
+    "run_on": 26.4
+   },
+   "1w": {
+    "n": 305081,
+    "pre": -2.22,
+    "pos": 37.3,
+    "low": 46.1,
+    "top": 14.5,
+    "r_med": 0.04,
+    "r_mean": 0.27,
+    "win": 50.1,
+    "worst": -4.71,
+    "best": 4.73,
+    "top_soon": 23.0,
+    "run_on": 24.8
+   },
+   "1m": {
+    "n": 64819,
+    "pre": -6.12,
+    "pos": 33.7,
+    "low": 49.5,
+    "top": 9.7,
+    "r_med": 0.92,
+    "r_mean": 2.39,
+    "win": 52.4,
+    "worst": -9.39,
+    "best": 10.49,
+    "top_soon": 22.2,
+    "run_on": 23.4
+   }
+  }
+ },
+ "T4": {
+  "1d": {
+   "up": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     0.058,
+     -0.055,
+     0.131,
+     21406
+    ],
+    "E2": [
+     -0.623,
+     -0.203,
+     -0.222,
+     11840
+    ],
+    "years": "4/14"
+   },
+   "dn": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     -0.038,
+     -0.226,
+     -0.044,
+     12854
+    ],
+    "E2": [
+     -0.538,
+     -0.312,
+     -0.806,
+     6941
+    ],
+    "years": "10/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 608508,
+    "pre20": 1.06,
+    "pos60": 54.8,
+    "low": 34.0,
+    "top": 31.2,
+    "r20_med": 0.0,
+    "r20_mean": 0.46,
+    "win": 49.7,
+    "worst": -4.86,
+    "best": 4.79,
+    "top_soon": 23.5,
+    "run_on": 24.8
+   },
+   "1w": {
+    "n": 382321,
+    "pre": 2.34,
+    "pos": 67.6,
+    "low": 22.2,
+    "top": 40.0,
+    "r_med": 0.03,
+    "r_mean": 0.18,
+    "win": 50.1,
+    "worst": -4.29,
+    "best": 4.12,
+    "top_soon": 23.5,
+    "run_on": 22.8
+   },
+   "1m": {
+    "n": 72761,
+    "pre": 5.11,
+    "pos": 62.3,
+    "low": 24.9,
+    "top": 34.9,
+    "r_med": 0.64,
+    "r_mean": 2.09,
+    "win": 51.9,
+    "worst": -8.5,
+    "best": 9.24,
+    "top_soon": 23.4,
+    "run_on": 22.6
+   }
+  }
+ },
+ "T5": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     0.117,
+     0.24,
+     0.279,
+     21149
+    ],
+    "E2": [
+     0.621,
+     0.486,
+     0.157,
+     12048
+    ],
+    "years": "9/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     0.623,
+     0.583,
+     3.395,
+     417
+    ],
+    "E2": [
+     -1.14,
+     -2.263,
+     -2.473,
+     269
+    ],
+    "years": "4/8"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     -0.369,
+     -1.854,
+     null,
+     174
+    ],
+    "E2": [
+     0.875,
+     -0.31,
+     null,
+     102
+    ],
+    "years": "1/1"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 451412,
+    "pre20": -1.35,
+    "pos60": 39.7,
+    "low": 45.1,
+    "top": 18.6,
+    "r20_med": 0.12,
+    "r20_mean": 0.5,
+    "win": 50.5,
+    "worst": -4.87,
+    "best": 5.04,
+    "top_soon": 22.9,
+    "run_on": 26.1
+   },
+   "1w": {
+    "n": 128903,
+    "pre": -2.99,
+    "pos": 30.0,
+    "low": 52.9,
+    "top": 9.7,
+    "r_med": 0.11,
+    "r_mean": 0.53,
+    "win": 50.5,
+    "worst": -4.41,
+    "best": 4.68,
+    "top_soon": 22.1,
+    "run_on": 23.5
+   },
+   "1m": {
+    "n": 11263,
+    "pre": -7.0,
+    "pos": 28.2,
+    "low": 55.2,
+    "top": 6.2,
+    "r_med": 0.74,
+    "r_mean": 2.47,
+    "win": 52.1,
+    "worst": -8.68,
+    "best": 10.32,
+    "top_soon": 22.8,
+    "run_on": 22.1
+   }
+  }
+ },
+ "T6": {
+  "1d": {
+   "up": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     -1.059,
+     0.271,
+     null,
+     147
+    ],
+    "E2": [
+     -1.887,
+     -0.242,
+     null,
+     99
+    ],
+    "years": "1/1"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 258437,
+    "pre20": 1.44,
+    "pos60": 58.1,
+    "low": 31.4,
+    "top": 33.6,
+    "r20_med": 0.12,
+    "r20_mean": 0.52,
+    "win": 50.5,
+    "worst": -4.49,
+    "best": 4.62,
+    "top_soon": 23.0,
+    "run_on": 24.5
+   },
+   "1w": {
+    "n": 101806,
+    "pre": 2.76,
+    "pos": 73.2,
+    "low": 19.5,
+    "top": 44.1,
+    "r_med": 0.21,
+    "r_mean": 0.49,
+    "win": 51.6,
+    "worst": -3.67,
+    "best": 3.74,
+    "top_soon": 22.6,
+    "run_on": 21.7
+   },
+   "1m": {
+    "n": 9475,
+    "pre": 5.8,
+    "pos": 68.4,
+    "low": 22.3,
+    "top": 39.4,
+    "r_med": 0.71,
+    "r_mean": 2.8,
+    "win": 53.0,
+    "worst": -7.19,
+    "best": 8.13,
+    "top_soon": 22.5,
+    "run_on": 21.0
+   }
+  }
+ },
+ "T9": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     0.139,
+     0.169,
+     0.271,
+     13053
+    ],
+    "E2": [
+     0.492,
+     0.061,
+     -0.457,
+     5592
+    ],
+    "years": "10/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     0.19,
+     0.16,
+     0.259,
+     6797
+    ],
+    "E2": [
+     0.339,
+     0.074,
+     -0.25,
+     3545
+    ],
+    "years": "4/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     -0.647,
+     -0.767,
+     null,
+     99
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 613187,
+    "pre20": -0.78,
+    "pos60": 44.4,
+    "low": 41.8,
+    "top": 22.9,
+    "r20_med": 0.09,
+    "r20_mean": 0.65,
+    "win": 50.3,
+    "worst": -4.96,
+    "best": 5.05,
+    "top_soon": 22.8,
+    "run_on": 25.7
+   },
+   "1w": {
+    "n": 374877,
+    "pre": -2.02,
+    "pos": 37.6,
+    "low": 45.9,
+    "top": 15.4,
+    "r_med": 0.03,
+    "r_mean": 0.31,
+    "win": 50.1,
+    "worst": -4.62,
+    "best": 4.46,
+    "top_soon": 23.0,
+    "run_on": 23.8
+   },
+   "1m": {
+    "n": 87451,
+    "pre": -4.18,
+    "pos": 37.1,
+    "low": 46.4,
+    "top": 12.6,
+    "r_med": -0.03,
+    "r_mean": 1.32,
+    "win": 49.6,
+    "worst": -9.61,
+    "best": 9.11,
+    "top_soon": 24.8,
+    "run_on": 21.8
+   }
+  }
+ },
+ "T10": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     0.071,
+     0.189,
+     -0.004,
+     19245
+    ],
+    "E2": [
+     0.774,
+     0.587,
+     0.491,
+     11556
+    ],
+    "years": "10/14"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "auto",
+    "E1": [
+     -0.59,
+     -0.25,
+     -1.049,
+     269
+    ],
+    "E2": [
+     0.077,
+     0.648,
+     null,
+     140
+    ],
+    "years": "8/8"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 252571,
+    "pre20": 1.27,
+    "pos60": 56.3,
+    "low": 32.5,
+    "top": 32.4,
+    "r20_med": 0.15,
+    "r20_mean": 0.52,
+    "win": 50.7,
+    "worst": -4.54,
+    "best": 4.71,
+    "top_soon": 23.1,
+    "run_on": 25.1
+   },
+   "1w": {
+    "n": 97171,
+    "pre": 2.52,
+    "pos": 69.3,
+    "low": 21.7,
+    "top": 39.8,
+    "r_med": 0.2,
+    "r_mean": 0.57,
+    "win": 51.5,
+    "worst": -3.6,
+    "best": 3.75,
+    "top_soon": 21.9,
+    "run_on": 21.6
+   },
+   "1m": {
+    "n": 10158,
+    "pre": 4.66,
+    "pos": 61.5,
+    "low": 25.6,
+    "top": 31.4,
+    "r_med": 1.28,
+    "r_mean": 3.32,
+    "win": 55.3,
+    "worst": -7.2,
+    "best": 8.85,
+    "top_soon": 22.0,
+    "run_on": 22.5
+   }
+  }
+ },
+ "T11": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     -0.064,
+     -0.073,
+     0.269,
+     3053
+    ],
+    "E2": [
+     0.829,
+     0.699,
+     0.751,
+     1164
+    ],
+    "years": "8/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     0.046,
+     -0.152,
+     0.756,
+     1565
+    ],
+    "E2": [
+     0.914,
+     0.259,
+     0.971,
+     1284
+    ],
+    "years": "7/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 91816,
+    "pre20": 0.42,
+    "pos60": 50.4,
+    "low": 37.1,
+    "top": 27.5,
+    "r20_med": 0.22,
+    "r20_mean": 0.63,
+    "win": 51.1,
+    "worst": -4.43,
+    "best": 4.74,
+    "top_soon": 22.8,
+    "run_on": 25.0
+   },
+   "1w": {
+    "n": 20696,
+    "pre": 0.41,
+    "pos": 53.8,
+    "low": 32.7,
+    "top": 25.8,
+    "r_med": 0.1,
+    "r_mean": 0.32,
+    "win": 50.8,
+    "worst": -3.51,
+    "best": 3.66,
+    "top_soon": 21.5,
+    "run_on": 20.0
+   },
+   "1m": {
+    "n": 1126,
+    "pre": 0.72,
+    "pos": 51.2,
+    "low": 33.2,
+    "top": 21.9,
+    "r_med": 0.03,
+    "r_mean": 3.08,
+    "win": 50.2,
+    "worst": -6.69,
+    "best": 7.55,
+    "top_soon": 23.4,
+    "run_on": 20.5
+   }
+  }
+ },
+ "T12": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     0.019,
+     0.073,
+     0.156,
+     9412
+    ],
+    "E2": [
+     0.429,
+     0.506,
+     0.316,
+     3659
+    ],
+    "years": "9/14"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     -0.308,
+     -0.31,
+     -0.768,
+     4810
+    ],
+    "E2": [
+     0.445,
+     0.266,
+     -0.165,
+     3187
+    ],
+    "years": "7/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 114705,
+    "pre20": -0.57,
+    "pos60": 44.8,
+    "low": 41.3,
+    "top": 22.7,
+    "r20_med": 0.27,
+    "r20_mean": 0.51,
+    "win": 51.3,
+    "worst": -4.53,
+    "best": 4.75,
+    "top_soon": 22.8,
+    "run_on": 25.4
+   },
+   "1w": {
+    "n": 19737,
+    "pre": -0.51,
+    "pos": 42.4,
+    "low": 41.7,
+    "top": 17.1,
+    "r_med": 0.1,
+    "r_mean": 0.36,
+    "win": 50.6,
+    "worst": -3.8,
+    "best": 4.11,
+    "top_soon": 21.6,
+    "run_on": 21.5
+   },
+   "1m": {
+    "n": 1087,
+    "pre": -1.6,
+    "pos": 38.4,
+    "low": 45.6,
+    "top": 12.2,
+    "r_med": 0.16,
+    "r_mean": 2.23,
+    "win": 50.9,
+    "worst": -7.68,
+    "best": 8.15,
+    "top_soon": 23.2,
+    "run_on": 19.1
+   }
+  }
+ },
+ "Z1G": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     0.16,
+     0.478,
+     0.324,
+     1266
+    ],
+    "E2": [
+     0.816,
+     0.278,
+     0.748,
+     605
+    ],
+    "years": "8/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     -1.335,
+     -0.348,
+     null,
+     50
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     1.349,
+     1.587,
+     null,
+     138
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "1/1"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 346044,
+    "pre20": -2.02,
+    "pos60": 37.1,
+    "low": 47.1,
+    "top": 16.5,
+    "r20_med": 0.37,
+    "r20_mean": 0.64,
+    "win": 51.7,
+    "worst": -4.76,
+    "best": 5.07,
+    "top_soon": 22.3,
+    "run_on": 26.9
+   },
+   "1w": {
+    "n": 94092,
+    "pre": -3.37,
+    "pos": 26.8,
+    "low": 55.3,
+    "top": 7.1,
+    "r_med": 0.09,
+    "r_mean": 0.18,
+    "win": 50.3,
+    "worst": -4.67,
+    "best": 4.7,
+    "top_soon": 22.7,
+    "run_on": 24.3
+   },
+   "1m": {
+    "n": 8889,
+    "pre": -7.17,
+    "pos": 25.5,
+    "low": 57.2,
+    "top": 4.4,
+    "r_med": -0.07,
+    "r_mean": 1.56,
+    "win": 49.6,
+    "worst": -9.85,
+    "best": 9.91,
+    "top_soon": 24.2,
+    "run_on": 22.3
+   }
+  }
+ },
+ "Z1": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     0.941,
+     0.754,
+     1.5,
+     1685
+    ],
+    "E2": [
+     2.089,
+     1.33,
+     -0.074,
+     693
+    ],
+    "years": "13/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     0.911,
+     -0.023,
+     -1.692,
+     1068
+    ],
+    "E2": [
+     -2.183,
+     -0.798,
+     null,
+     419
+    ],
+    "years": "5/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     -0.071,
+     0.213,
+     1.062,
+     1224
+    ],
+    "E2": [
+     1.171,
+     0.211,
+     0.735,
+     522
+    ],
+    "years": "9/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 457344,
+    "pre20": -0.94,
+    "pos60": 43.6,
+    "low": 42.1,
+    "top": 20.3,
+    "r20_med": 0.21,
+    "r20_mean": 0.5,
+    "win": 50.8,
+    "worst": -4.91,
+    "best": 5.09,
+    "top_soon": 22.5,
+    "run_on": 26.6
+   },
+   "1w": {
+    "n": 279476,
+    "pre": -2.43,
+    "pos": 33.2,
+    "low": 50.1,
+    "top": 7.5,
+    "r_med": 0.15,
+    "r_mean": 0.35,
+    "win": 50.6,
+    "worst": -4.6,
+    "best": 4.85,
+    "top_soon": 22.3,
+    "run_on": 25.3
+   },
+   "1m": {
+    "n": 55179,
+    "pre": -5.35,
+    "pos": 30.0,
+    "low": 53.0,
+    "top": 4.1,
+    "r_med": 0.13,
+    "r_mean": 1.32,
+    "win": 50.3,
+    "worst": -9.8,
+    "best": 9.93,
+    "top_soon": 24.3,
+    "run_on": 22.8
+   }
+  }
+ },
+ "Z2G": {
+  "1d": {
+   "up": {
+    "status": "passed",
+    "tag": "auto",
+    "E1": [
+     0.405,
+     0.352,
+     0.374,
+     154702
+    ],
+    "E2": [
+     0.826,
+     0.593,
+     0.449,
+     81399
+    ],
+    "years": "12/14"
+   },
+   "dn": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     -0.383,
+     -0.441,
+     -0.033,
+     58592
+    ],
+    "E2": [
+     -0.899,
+     -0.557,
+     0.13,
+     30917
+    ],
+    "years": "13/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     -0.238,
+     0.118,
+     null,
+     222
+    ],
+    "E2": [
+     -0.554,
+     -0.332,
+     null,
+     131
+    ],
+    "years": "3/4"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 1324910,
+    "pre20": -3.25,
+    "pos60": 30.7,
+    "low": 51.9,
+    "top": 12.1,
+    "r20_med": 0.21,
+    "r20_mean": 0.63,
+    "win": 50.8,
+    "worst": -5.16,
+    "best": 5.42,
+    "top_soon": 22.7,
+    "run_on": 27.1
+   },
+   "1w": {
+    "n": 665139,
+    "pre": -7.01,
+    "pos": 13.2,
+    "low": 67.9,
+    "top": 3.0,
+    "r_med": 0.16,
+    "r_mean": 0.54,
+    "win": 50.5,
+    "worst": -5.21,
+    "best": 5.47,
+    "top_soon": 22.4,
+    "run_on": 26.1
+   },
+   "1m": {
+    "n": 126927,
+    "pre": -15.18,
+    "pos": 13.9,
+    "low": 71.1,
+    "top": 1.6,
+    "r_med": 0.19,
+    "r_mean": 1.73,
+    "win": 50.3,
+    "worst": -11.11,
+    "best": 12.0,
+    "top_soon": 23.8,
+    "run_on": 23.1
+   }
+  }
+ },
+ "Z2": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     0.14,
+     0.394,
+     0.109,
+     5731
+    ],
+    "E2": [
+     0.68,
+     0.227,
+     0.611,
+     4107
+    ],
+    "years": "8/14"
+   },
+   "dn": {
+    "status": "exploratory",
+    "tag": "auto",
+    "E1": [
+     -0.022,
+     -0.328,
+     0.06,
+     78013
+    ],
+    "E2": [
+     -0.078,
+     -0.332,
+     0.37,
+     35433
+    ],
+    "years": "10/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 1056642,
+    "pre20": -2.82,
+    "pos60": 32.5,
+    "low": 50.5,
+    "top": 14.3,
+    "r20_med": -0.07,
+    "r20_mean": 0.53,
+    "win": 49.4,
+    "worst": -5.43,
+    "best": 5.29,
+    "top_soon": 23.5,
+    "run_on": 25.7
+   },
+   "1w": {
+    "n": 677538,
+    "pre": -6.52,
+    "pos": 14.3,
+    "low": 66.1,
+    "top": 3.7,
+    "r_med": 0.16,
+    "r_mean": 0.5,
+    "win": 50.6,
+    "worst": -5.18,
+    "best": 5.29,
+    "top_soon": 22.4,
+    "run_on": 25.6
+   },
+   "1m": {
+    "n": 171327,
+    "pre": -13.94,
+    "pos": 15.7,
+    "low": 67.7,
+    "top": 2.2,
+    "r_med": -0.23,
+    "r_mean": 1.37,
+    "win": 49.2,
+    "worst": -11.54,
+    "best": 10.76,
+    "top_soon": 25.1,
+    "run_on": 22.3
+   }
+  }
+ },
+ "Z3": {
+  "1d": {
+   "up": {
+    "status": "weak",
+    "tag": "auto",
+    "E1": [
+     0.097,
+     0.15,
+     0.261,
+     6367
+    ],
+    "E2": [
+     -0.026,
+     -0.295,
+     -0.469,
+     1629
+    ],
+    "years": "7/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 579022,
+    "pre20": 1.53,
+    "pos60": 58.1,
+    "low": 32.2,
+    "top": 33.1,
+    "r20_med": 0.16,
+    "r20_mean": 0.76,
+    "win": 50.6,
+    "worst": -4.85,
+    "best": 5.02,
+    "top_soon": 22.6,
+    "run_on": 26.2
+   },
+   "1w": {
+    "n": 349313,
+    "pre": 2.47,
+    "pos": 64.0,
+    "low": 25.9,
+    "top": 30.8,
+    "r_med": 0.18,
+    "r_mean": 0.6,
+    "win": 50.8,
+    "worst": -4.43,
+    "best": 4.6,
+    "top_soon": 22.8,
+    "run_on": 24.6
+   },
+   "1m": {
+    "n": 85588,
+    "pre": 5.77,
+    "pos": 64.0,
+    "low": 24.7,
+    "top": 26.6,
+    "r_med": 0.93,
+    "r_mean": 2.37,
+    "win": 52.7,
+    "worst": -8.22,
+    "best": 9.46,
+    "top_soon": 22.2,
+    "run_on": 23.8
+   }
+  }
+ },
+ "Z4": {
+  "1d": {
+   "up": {
+    "status": "weak",
+    "tag": "auto",
+    "E1": [
+     0.275,
+     0.303,
+     0.28,
+     26534
+    ],
+    "E2": [
+     0.076,
+     -0.084,
+     -0.132,
+     13711
+    ],
+    "years": "11/14"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "auto",
+    "E1": [
+     -0.425,
+     -0.28,
+     -0.598,
+     2619
+    ],
+    "E2": [
+     0.33,
+     0.119,
+     -0.825,
+     1293
+    ],
+    "years": "7/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     0.785,
+     0.466,
+     -0.104,
+     282
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "3/4"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 609129,
+    "pre20": -0.67,
+    "pos60": 44.9,
+    "low": 41.5,
+    "top": 22.3,
+    "r20_med": 0.04,
+    "r20_mean": 0.57,
+    "win": 50.1,
+    "worst": -5.0,
+    "best": 5.07,
+    "top_soon": 22.9,
+    "run_on": 25.7
+   },
+   "1w": {
+    "n": 377335,
+    "pre": -2.24,
+    "pos": 34.3,
+    "low": 49.1,
+    "top": 8.6,
+    "r_med": 0.16,
+    "r_mean": 0.46,
+    "win": 50.7,
+    "worst": -4.59,
+    "best": 4.68,
+    "top_soon": 22.7,
+    "run_on": 24.6
+   },
+   "1m": {
+    "n": 94234,
+    "pre": -4.66,
+    "pos": 34.5,
+    "low": 49.0,
+    "top": 5.4,
+    "r_med": 0.42,
+    "r_mean": 1.42,
+    "win": 51.1,
+    "worst": -9.46,
+    "best": 9.62,
+    "top_soon": 23.8,
+    "run_on": 23.0
+   }
+  }
+ },
+ "Z5": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     0.224,
+     0.163,
+     0.068,
+     5973
+    ],
+    "E2": [
+     0.635,
+     0.349,
+     0.372,
+     2014
+    ],
+    "years": "8/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     0.35,
+     -0.396,
+     null,
+     101
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 472901,
+    "pre20": 1.84,
+    "pos60": 60.6,
+    "low": 30.0,
+    "top": 35.3,
+    "r20_med": 0.2,
+    "r20_mean": 0.72,
+    "win": 50.9,
+    "worst": -4.62,
+    "best": 4.74,
+    "top_soon": 22.6,
+    "run_on": 25.7
+   },
+   "1w": {
+    "n": 132063,
+    "pre": 2.91,
+    "pos": 71.9,
+    "low": 20.7,
+    "top": 42.0,
+    "r_med": 0.27,
+    "r_mean": 0.73,
+    "win": 51.8,
+    "worst": -3.8,
+    "best": 3.92,
+    "top_soon": 22.3,
+    "run_on": 22.5
+   },
+   "1m": {
+    "n": 15606,
+    "pre": 6.95,
+    "pos": 73.6,
+    "low": 18.3,
+    "top": 41.5,
+    "r_med": 1.11,
+    "r_mean": 2.71,
+    "win": 54.2,
+    "worst": -6.85,
+    "best": 7.88,
+    "top_soon": 21.8,
+    "run_on": 21.9
+   }
+  }
+ },
+ "Z6": {
+  "1d": {
+   "up": {
+    "status": "passed",
+    "tag": "auto",
+    "E1": [
+     0.268,
+     0.364,
+     0.397,
+     31485
+    ],
+    "E2": [
+     0.631,
+     0.365,
+     0.097,
+     17396
+    ],
+    "years": "11/14"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "auto",
+    "E1": [
+     -0.189,
+     -0.414,
+     -0.39,
+     5392
+    ],
+    "E2": [
+     0.0,
+     -0.286,
+     1.301,
+     1804
+    ],
+    "years": "9/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 381559,
+    "pre20": -1.31,
+    "pos60": 39.5,
+    "low": 45.3,
+    "top": 19.8,
+    "r20_med": 0.0,
+    "r20_mean": 0.55,
+    "win": 49.5,
+    "worst": -5.0,
+    "best": 4.77,
+    "top_soon": 23.3,
+    "run_on": 24.3
+   },
+   "1w": {
+    "n": 130318,
+    "pre": -2.68,
+    "pos": 28.7,
+    "low": 53.5,
+    "top": 9.9,
+    "r_med": 0.13,
+    "r_mean": 0.53,
+    "win": 50.7,
+    "worst": -4.41,
+    "best": 4.25,
+    "top_soon": 22.7,
+    "run_on": 23.0
+   },
+   "1m": {
+    "n": 15193,
+    "pre": -5.8,
+    "pos": 29.4,
+    "low": 53.3,
+    "top": 7.1,
+    "r_med": 0.0,
+    "r_mean": 1.46,
+    "win": 49.5,
+    "worst": -9.23,
+    "best": 8.43,
+    "top_soon": 25.6,
+    "run_on": 20.0
+   }
+  }
+ },
+ "Z7": {
+  "1d": {
+   "up": {
+    "status": "exploratory",
+    "tag": "forced",
+    "E1": [
+     0.31,
+     0.018,
+     0.336,
+     5447
+    ],
+    "E2": [
+     0.618,
+     0.11,
+     0.084,
+     1557
+    ],
+    "years": "11/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     -0.247,
+     -0.219,
+     -0.15,
+     2918
+    ],
+    "E2": [
+     0.933,
+     0.555,
+     0.757,
+     973
+    ],
+    "years": "7/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 316765,
+    "pre20": 0.0,
+    "pos60": 45.2,
+    "low": 40.7,
+    "top": 24.7,
+    "r20_med": 0.0,
+    "r20_mean": 0.48,
+    "win": 50.0,
+    "worst": -4.29,
+    "best": 3.92,
+    "top_soon": 23.4,
+    "run_on": 21.1
+   },
+   "1w": {
+    "n": 102679,
+    "pre": 0.11,
+    "pos": 50.4,
+    "low": 36.3,
+    "top": 27.0,
+    "r_med": 0.27,
+    "r_mean": 0.61,
+    "win": 53.0,
+    "worst": -2.78,
+    "best": 2.72,
+    "top_soon": 21.2,
+    "run_on": 17.5
+   },
+   "1m": {
+    "n": 7695,
+    "pre": 0.0,
+    "pos": 41.3,
+    "low": 43.3,
+    "top": 18.7,
+    "r_med": 0.0,
+    "r_mean": 2.02,
+    "win": 49.6,
+    "worst": -7.57,
+    "best": 7.13,
+    "top_soon": 25.2,
+    "run_on": 18.0
+   }
+  }
+ },
+ "Z9": {
+  "1d": {
+   "up": {
+    "status": "passed",
+    "tag": "auto",
+    "E1": [
+     0.282,
+     0.297,
+     0.329,
+     11872
+    ],
+    "E2": [
+     0.946,
+     0.792,
+     0.783,
+     6121
+    ],
+    "years": "11/14"
+   },
+   "dn": {
+    "status": "passed",
+    "tag": "auto",
+    "E1": [
+     -0.209,
+     -0.242,
+     -0.633,
+     21313
+    ],
+    "E2": [
+     -0.395,
+     -0.306,
+     -0.321,
+     12431
+    ],
+    "years": "10/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 551432,
+    "pre20": 1.05,
+    "pos60": 54.1,
+    "low": 34.6,
+    "top": 30.2,
+    "r20_med": 0.03,
+    "r20_mean": 0.51,
+    "win": 50.1,
+    "worst": -4.87,
+    "best": 4.92,
+    "top_soon": 23.3,
+    "run_on": 25.5
+   },
+   "1w": {
+    "n": 363996,
+    "pre": 2.21,
+    "pos": 61.6,
+    "low": 27.3,
+    "top": 28.8,
+    "r_med": 0.07,
+    "r_mean": 0.35,
+    "win": 50.2,
+    "worst": -4.26,
+    "best": 4.35,
+    "top_soon": 22.6,
+    "run_on": 23.7
+   },
+   "1m": {
+    "n": 69415,
+    "pre": 4.94,
+    "pos": 56.9,
+    "low": 29.8,
+    "top": 22.7,
+    "r_med": 0.41,
+    "r_mean": 1.89,
+    "win": 51.3,
+    "worst": -8.84,
+    "best": 9.41,
+    "top_soon": 24.0,
+    "run_on": 22.5
+   }
+  }
+ },
+ "Z10": {
+  "1d": {
+   "up": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     0.084,
+     -0.196,
+     -0.766,
+     430
+    ],
+    "E2": [
+     -0.448,
+     -0.053,
+     null,
+     199
+    ],
+    "years": "6/14"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "auto",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     0.716,
+     1.257,
+     null,
+     174
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "1/1"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     -1.151,
+     -0.81,
+     -3.412,
+     206
+    ],
+    "E2": [
+     4.045,
+     3.695,
+     null,
+     80
+    ],
+    "years": "1/2"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 299822,
+    "pre20": -1.28,
+    "pos60": 40.9,
+    "low": 44.4,
+    "top": 20.5,
+    "r20_med": 0.0,
+    "r20_mean": 0.65,
+    "win": 49.9,
+    "worst": -5.03,
+    "best": 4.89,
+    "top_soon": 23.3,
+    "run_on": 25.2
+   },
+   "1w": {
+    "n": 104211,
+    "pre": -2.76,
+    "pos": 30.8,
+    "low": 52.0,
+    "top": 11.2,
+    "r_med": 0.09,
+    "r_mean": 0.61,
+    "win": 50.4,
+    "worst": -4.52,
+    "best": 4.44,
+    "top_soon": 22.9,
+    "run_on": 23.3
+   },
+   "1m": {
+    "n": 12238,
+    "pre": -5.0,
+    "pos": 32.8,
+    "low": 50.4,
+    "top": 8.9,
+    "r_med": 0.11,
+    "r_mean": 1.71,
+    "win": 50.3,
+    "worst": -8.97,
+    "best": 8.39,
+    "top_soon": 24.6,
+    "run_on": 20.2
+   }
+  }
+ },
+ "Z11": {
+  "1d": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     2.25,
+     1.713,
+     null,
+     71
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     -0.611,
+     -0.782,
+     -0.39,
+     3782
+    ],
+    "E2": [
+     0.98,
+     0.142,
+     0.86,
+     1491
+    ],
+    "years": "7/14"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 246196,
+    "pre20": 0.27,
+    "pos60": 50.4,
+    "low": 37.2,
+    "top": 27.8,
+    "r20_med": 0.02,
+    "r20_mean": 0.72,
+    "win": 50.1,
+    "worst": -4.73,
+    "best": 4.65,
+    "top_soon": 23.1,
+    "run_on": 24.7
+   },
+   "1w": {
+    "n": 45030,
+    "pre": 0.27,
+    "pos": 52.3,
+    "low": 34.9,
+    "top": 25.9,
+    "r_med": 0.23,
+    "r_mean": 0.59,
+    "win": 51.9,
+    "worst": -3.57,
+    "best": 3.61,
+    "top_soon": 22.1,
+    "run_on": 20.9
+   },
+   "1m": {
+    "n": 2574,
+    "pre": 0.79,
+    "pos": 53.9,
+    "low": 33.3,
+    "top": 25.6,
+    "r_med": 0.26,
+    "r_mean": 0.75,
+    "win": 51.3,
+    "worst": -7.14,
+    "best": 6.84,
+    "top_soon": 24.1,
+    "run_on": 18.3
+   }
+  }
+ },
+ "Z12": {
+  "1d": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     -1.155,
+     -0.936,
+     null,
+     67
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1w": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "weak",
+    "tag": "forced",
+    "E1": [
+     -1.275,
+     -0.47,
+     null,
+     141
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "1m": {
+   "up": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   },
+   "dn": {
+    "status": "none",
+    "tag": "forced",
+    "E1": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "E2": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "years": "0/0"
+   }
+  },
+  "phase": {
+   "1d": {
+    "n": 42537,
+    "pre20": -1.77,
+    "pos60": 34.3,
+    "low": 49.1,
+    "top": 16.5,
+    "r20_med": -0.12,
+    "r20_mean": 0.41,
+    "win": 48.7,
+    "worst": -5.24,
+    "best": 4.83,
+    "top_soon": 24.1,
+    "run_on": 24.0
+   },
+   "1w": {
+    "n": 15542,
+    "pre": -2.48,
+    "pos": 26.6,
+    "low": 55.1,
+    "top": 8.4,
+    "r_med": 0.0,
+    "r_mean": 0.62,
+    "win": 49.5,
+    "worst": -4.14,
+    "best": 3.87,
+    "top_soon": 23.3,
+    "run_on": 20.4
+   },
+   "1m": {
+    "n": 1335,
+    "pre": -5.93,
+    "pos": 21.4,
+    "low": 61.5,
+    "top": 6.0,
+    "r_med": -0.83,
+    "r_mean": 0.42,
+    "win": 47.3,
+    "worst": -10.11,
+    "best": 8.65,
+    "top_soon": 28.7,
+    "run_on": 19.7
+   }
+  }
+ }
+}
