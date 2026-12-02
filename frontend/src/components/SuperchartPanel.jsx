@@ -447,7 +447,10 @@ const PD_SEQ_CLS = {
 }
 // ↑/↓ T/Z arrows (2026-12-02, backend/tz_arrows.py): the code chip carries the arrow of its bar.
 // ⇡ = ⚠️ Z10→T9 pair (2026-12-02, backend/tz_arrows.attach_pairs): display only, forward Z10T9_FWD_V1 reads 2029-12-31.
-const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '') + (b.tz_pair === 'Z10T9' ? '⇡' : '')
+// ★ (2026-12-02, user): 1D ↑ arrow on a bar whose ABC score A is in the top same-day decile (b.row_ad = 10) — 2021-26 descriptive:
+// ↑ alone +0.39, A10 alone +0.46, ↑ + A10 +0.83 (research_out/arrow_abc_desc); forward ARROW_ABC_FWD_V1.
+const tzStar = (b) => b.tz_arrow === 'up' && b.row_ad === 10
+const tzArrow = (b) => (b.tz_arrow === 'up' ? '↑' : b.tz_arrow === 'dn' ? '↓' : '') + (b.tz_pair === 'Z10T9' ? '⇡' : '') + (tzStar(b) ? '★' : '')
 // 🤫 ყუთი historical first-exit rates (2004-21, research_out/{zone,reacc}_dryup_v1/RESULT.json pooled): [up %, up % ordinary, down %, down % ordinary]
 // index 0 = the only quiet inside bar in 5 days (H1), 1 = the 2nd+ one (H2)
 const QBOX_STATS = {
@@ -479,6 +482,7 @@ const TZ_ARROW_INFO = {
 const TZ_ARROW_TITLE = (b) => (b?.tz_arrow
   ? `\n${(b.tz_arrow === 'up' && TZ_ARROW_INFO[b.tz]) || TZ_ARROW_GEN[b.tz]?.[b.tz_arrow] || ''}\nამ ბარზე: კარგი ოჯახები ${b.tz_arrow_n?.[0] ?? '?'} · ცუდი ${b.tz_arrow_n?.[1] ?? '?'} · ქულა ${b.tz_score ?? '?'}.`
   : '') + (b?.tz_pair && TZ_PAIR_INFO[b.tz_pair] ? `\n${TZ_PAIR_INFO[b.tz_pair]}` : '')
+  + (b && tzStar(b) ? `\n★ ABC A ზედა ათეულშია (A ${b.row_a}, ათეული 10). 2021-26 (აღწერითი, 20 დღე ბაზართან): ↑ მარტო +0.39 · A10 მარტო +0.46 · ↑ + A10 +0.83 (მედიანა +0.49), ყოველ წელს ↑ + A10 > ↑ დაბალი A-თი. forward-ტესტი ARROW_ABC_FWD_V1.` : '')
 const zAll = (b) => [
   b.tz?.startsWith('Z') ? [b.tz + tzArrow(b)] : [],
   (b.combo ?? []).filter(s => PREUP_SET.has(s)),
@@ -490,7 +494,7 @@ const tdAll = (b) => [
 ]
 const cappedTitle = (all) => (s, b) => {
   const hidden = capRow(...all(b))[1]
-  const arrow = /[↑↓⇡]$/.test(s) && /^[TZ]/.test(s) ? TZ_ARROW_TITLE(b) : ''
+  const arrow = /[↑↓⇡★]$/.test(s) && /^[TZ]/.test(s) ? TZ_ARROW_TITLE(b) : ''
   return hidden.length || arrow ? `${s}${hidden.length ? `\nასევე: ${hidden.join(' · ')}` : ''}${arrow}` : undefined
 }
 
@@ -669,11 +673,15 @@ const ROWS = [
   ...[['tzw', 'TZ W', '1w', 'კვირის'], ['tzm', 'TZ M', '1m', 'თვის']].map(([k, label, tfk, nm]) => ({
     key: k,
     label,
-    getSigs: (b) => (b[k] ? [b[k] + (b[`${k}_arrow`] === 'up' ? '↑' : b[`${k}_arrow`] === 'dn' ? '↓' : '')] : []),
+    // user 2026-12-02: one family → one arrow, two or more → two arrows (↑ / ↑↑, ↓ / ↓↓)
+    getSigs: (b) => (b[k] ? [b[k] + (b[`${k}_arrow`] === 'up' ? '↑' : b[`${k}_arrow`] === 'dn' ? '↓' : '').repeat(Math.min(Math.abs(b[`${k}_score`] ?? 1), 2))] : []),
     sigTitle: (s, b) => {
       const a = b[`${k}_arrow`]
       const head = `${nm} ${b[k]} (${tfk.toUpperCase()}) — ${tfk === '1w' ? 'კვირის' : 'თვის'} ბარის T/Z კოდი, ჩანს პერიოდის ბოლო სავაჭრო დღეზე (მიმდინარე პერიოდი არ ჩანს).`
-      const arr = a ? `\n${TZ_ARROW_TF_INFO[tfk]?.[b[k]]?.[a] || ''}\nამ ბარზე: კარგი ოჯახები ${b[`${k}_n`]?.[0] ?? '?'} · ცუდი ${b[`${k}_n`]?.[1] ?? '?'}.` : ''
+      const L = Math.min(Math.abs(b[`${k}_score`] ?? 1), 2); const lv = TZ_ARROW_TF_INFO.levels?.[tfk]?.[b[k]]?.[a]?.[String(L)]
+      const f2 = (x) => (x == null ? '—' : `${x > 0 ? '+' : ''}${x.toFixed(2)}`)
+      const arr = a ? `\n${L === 1 ? '⚠️ ერთი ოჯახი (↑/↓) — ახალი, დაბალი დონე (მომხმარებლის მოთხოვნით); ↑↑/↓↓ = 2+ ოჯახი, კვლევის წესი.\n' : ''}${TZ_ARROW_TF_INFO[tfk]?.[b[k]]?.[a] || ''}\n` +
+        `ამ დონეზე (${L === 1 ? '1 ოჯახი' : '2+ ოჯახი'}) ისრის გარეშე იმავე კოდთან: 2013-21 ${f2(lv?.[0])} · 2022-26 ${f2(lv?.[1])}.\nამ ბარზე: კარგი ოჯახები ${b[`${k}_n`]?.[0] ?? '?'} · ცუდი ${b[`${k}_n`]?.[1] ?? '?'}.` : ''
       return head + arr
     },
     chipCls: (s, b) => {

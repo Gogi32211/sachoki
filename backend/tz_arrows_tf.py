@@ -88,7 +88,8 @@ def compute(st, paths, since=None) -> pd.DataFrame:
                 else:
                     d_ += pres
             sc = u - d_
-            arrow[k] = np.where((sc >= 2) & ("up" in R["show"]), "up", np.where((sc <= -2) & ("dn" in R["show"]), "dn", ""))
+            # user 2026-12-02: one family is enough on W / M — ↑ at score >= 1, ↑↑ at >= 2 (the research rule); the UI draws the count
+            arrow[k] = np.where((sc >= 1) & ("up" in R["show"]), "up", np.where((sc <= -1) & ("dn" in R["show"]), "dn", ""))
             score[k] = sc; up[k] = u; dn[k] = d_
         out.append(pd.DataFrame({"row": P.row.to_numpy(), "ticker": P.sym.str.split("~").str[0].to_numpy(), "date": P.d.to_numpy(), "tf": tf,
                                  "code": P.code.to_numpy(), "arrow": arrow, "score": score, "n_up": up, "n_dn": dn}))
