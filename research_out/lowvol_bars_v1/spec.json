@@ -1,0 +1,49 @@
+{
+ "name": "LOWVOL_BARS_V1",
+ "sealed": "2026-12-02",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-02 (XAUUSD 1m chart, two Z9 and a T10 on very small volume): 'insaidbarebi … roca volumi zalian pataraa … gamyidvelisa da myidvelis naklebobas … haeris chasuntqva breiqautis win' → 5-line plan → 'ki, samive gaakete' + 'mesame kvlevashi barem T11, T12, T5, Z5, Z11, Z12 ic xom ar davamatot … cota ucnauri barebia … patara moculoba ras uketebs'",
+ "question": "Does a very-low-volume INSIDE bar (Z9 T10 Z10 T9) or ODD bar (T11 T12 T5 Z5 Z11 Z12) precede a bigger move (a breakout) than the same codes on normal volume — and in which direction?",
+ "prior_art": [
+  "⚡CHARGED (2026-07): days before +15 % spikes are LOUDER; requiring low volume SUBTRACTS — backward from spikes; this study is forward from the bar, size AND direction.",
+  "ZFLOOR_COIL_V1 H3 (seal 053a4afaff222922): two inside bars in a row, no volume condition, STOP (+0.07).",
+  "VSA video edges: no-demand / no-supply bars coin-flip raw.",
+  "Volatility clustering makes a SMALLER next move after a quiet bar the default expectation — the control (same code, normal volume) and the first test are built for that."
+ ],
+ "data": {
+  "1D": "Analytics lake bars (open/high/low/close/volume, atr_14, avg_vol_20d, eligible), same chain (Store.tid); codes = backend/signal_engine.compute_signals on (t−1, t) pairs; contract: agreement with the app's zone_pcross tz on app-coded rows of 2015 and 2024 >= 95 % for every family code, else abort before outcomes",
+  "1H": "regular-session 1H bars (hist_1h.duckdb 2003-21 READ_ONLY + bars_from_1m 2022+), previous day's liquid-500, carried price factor (tz_arrows_intra build fix), codes = signal_engine; contract: agreement with the stored t_sig/z_sig of hist_1h on 2004-21 >= 95 %, else the 1H hypotheses abort",
+  "repo_head_at_seal": "6cb9a7e2"
+ },
+ "definitions": {
+  "INSIDE": "code in {Z9, T10, Z10, T9} (body inside the previous body)",
+  "ODD": "code in {T11, T12, T5, Z5, Z11, Z12}",
+  "rvol_1D": "volume[t] / mean(volume[t−20..t−1]) same chain (all > 0)",
+  "rvol_1H": "volume of the bar / mean volume of the SAME bin over the previous 20 trading days of the same chain (>= 15 found)",
+  "LOW": "rvol <= 0.5 (decides); 0.3 and 0.7 reported as a plateau check",
+  "NORMAL": "0.8 <= rvol <= 1.25 (the control)",
+  "SIZE10_1D": "(max high[t+1..t+10] − min low[t+1..t+10]) / atr_14[t]",
+  "SIZE20_1H": "(max high over the next 20 1H bars − min low) / ATR14 of 1H bars at t (true range)",
+  "h20": "close[t+20] / open[t+1] − 1, %, same chain; M20 = h20 − same-day mean h20 of liquid-500 rows not in the arm; A20 = h20 − same-day × price band × ATR-quintile mean h20 of liquid-500 rows",
+  "cell": "1D: year × ATR quintile × price band × code; 1H: year × bin × code × previous-day ATR quintile × band",
+  "lift": "mean arm SIZE / mean of the arm rows' cell means of the control SIZE (rows whose cell has no control drop out)",
+  "D_dir": "mean over arm rows of (A20 − cell mean A20 of the control)"
+ },
+ "universe": "1D: point-in-time liquid-500 (that day's top 500 by close × avg_vol_20d among eligible lake rows); 1H: the previous day's liquid-500",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-11-13"],
+             "note": "horizon must end inside the window; HOLDOUT reported, not required (the idea came from a 2026 XAUUSD chart, not from 2022-26 stock data, but kept descriptive for consistency)"},
+ "tests": {
+  "H1": "INSIDE · 1D · size: lift of SIZE10 (LOW vs NORMAL) > 1",
+  "H2": "INSIDE · 1D · direction: M20 of LOW on the side claimed by MINE",
+  "H3": "INSIDE · 1H · size: lift of SIZE20 (LOW vs NORMAL) > 1",
+  "H4": "ODD · 1D · size",
+  "H5": "ODD · 1D · direction",
+  "H6": "ODD · 1H · size",
+  "k": 6, "alpha": 0.00833
+ },
+ "first_test": "MINE only, final per hypothesis: size → STOP if lift < 1.10; direction → side = sign(M20_MINE); STOP if |M20_MINE| < 0.19 AND |D_dir_MINE| < 0.19",
+ "bar": "SIZE SUPPORTED = not STOP AND pooled MINE+VERIFY lift >= 1.20 AND stationary block bound (mean block 20 d, 5000 draws) of (arm SIZE − its cell control mean) > 0 at alpha AND VERIFY lift > 1.0 AND >= 200 days AND >= 100 tickers; WEAK = not STOP AND lift >= 1.10 AND day-cluster bound > 0. DIRECTION SUPPORTED = not STOP AND side·pooled M20 >= +0.19 AND side·block bound > 0 at alpha/2 AND VERIFY side·M20 > 0 AND >= 200 days AND >= 100 tickers; WEAK = side·M20 >= +0.095 AND side·day bound > 0; label 'adds over normal volume' if side·D_dir >= +0.19. Else NULL.",
+ "descriptive": "raw h20 mean/median/% up; plateau 0.3 / 0.5 / 0.7; per code; breakout side (first close beyond the bar t−1 high / low within 10 bars: up %, down %, none %) LOW vs NORMAL; second control = LOW bars of all OTHER codes; eras 2004-07/08-12/13-17/18-21/22-26; years; price bands; HOLDOUT",
+ "action": "nothing changes in the app or the Brain; a SUPPORTED result would only justify a forward seal and a Superchart chip, both asked of the user",
+ "seed": 20261124
+}
