@@ -442,6 +442,11 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   echo "──── ↑↓ T/Z arrows store  ($(date '+%T')) ────"
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python tz_arrows.py build | tail -1 ) \
     || echo "  ⚠ T/Z arrows store failed (yesterday's arrows stay)"
+  # TZ W / TZ M rows (2026-12-02, user '9-ive gamoachine … calke xazi'): weekly / monthly T/Z codes + ⚠️ arrows (TZ_ARROWS_TF, none passed,
+  # backend/tz_arrows_tf_rules.json) from the lake → data/tz_arrows_tf.parquet, stamped on the period's last trading day. ~20 s. Non-fatal.
+  echo "──── ↑↓ T/Z W·M arrows store  ($(date '+%T')) ────"
+  ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python tz_arrows_tf.py build | tail -1 ) \
+    || echo "  ⚠ T/Z W·M arrows store failed (yesterday's stays)"
 fi
 
 # ── FINAL STATUS ──────────────────────────────────────────────────────────────────────────────

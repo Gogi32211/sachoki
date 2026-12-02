@@ -1,0 +1,796 @@
+{
+ "version": "TZ_ARROWS_TF",
+ "rule": "weekly (Mon-Fri) / monthly bars from the lake's daily bars, complete periods only, codes = signal_engine; stamped on the period's last trading day. score = #up families − #down families present (member atom on the period's last day [t] or its last 6 days [t-5..t]); ↑ score ≥ +2, ↓ ≤ −2. Status per side exploratory | weak (BATCH_RULE.md) — display only.",
+ "tf": {
+  "1w": {
+   "T3": {
+    "threshold_t": 2.5,
+    "tag": "forced",
+    "show": [
+     "dn"
+    ],
+    "families": [
+     {
+      "sign": 1,
+      "lead": "U/DN:U2 [t]",
+      "members": [
+       [
+        "U/DN:U2",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "bar_gap_range:G3-V [t]",
+      "members": [
+       [
+        "bar_gap_range:G3-V",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "📶:RSI↑ [t]",
+      "members": [
+       [
+        "📶:RSI↑",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "sig_cisd_plus_struct [t-5..t]",
+      "members": [
+       [
+        "sig_cisd_plus_struct",
+        "t-5..t"
+       ],
+       [
+        "v4:_ci_ps",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "v4:best_long [t-5..t]",
+      "members": [
+       [
+        "v4:best_long",
+        "t-5..t"
+       ],
+       [
+        "sig_best_up",
+        "t-5..t"
+       ],
+       [
+        "ult_sig:BEST↑",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "v4:fbo_bull [t]",
+      "members": [
+       [
+        "v4:fbo_bull",
+        "t"
+       ],
+       [
+        "sig_fbo_up",
+        "t"
+       ],
+       [
+        "ult_sig:FBO↑",
+        "t"
+       ],
+       [
+        "TURN·58:turn_n≥8",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "📶:TTP↓q1 [t-5..t]",
+      "members": [
+       [
+        "📶:TTP↓q1",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "combo_sig:RTV [t]",
+      "members": [
+       [
+        "combo_sig:RTV",
+        "t"
+       ],
+       [
+        "v4:rtv",
+        "t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "dn": "exploratory"
+    },
+    "test": {
+     "1": {
+      "up": null,
+      "dn": {
+       "d_mean": 0.021,
+       "d_median": -0.163,
+       "win": 55.2,
+       "win_none": 53.4,
+       "n": 705
+      }
+     },
+     "2": {
+      "up": null,
+      "dn": {
+       "d_mean": -1.488,
+       "d_median": -0.474,
+       "win": 55.6,
+       "win_none": 50.2,
+       "n": 639
+      }
+     }
+    }
+   },
+   "T5": {
+    "threshold_t": 2.5,
+    "tag": "forced",
+    "show": [
+     "dn"
+    ],
+    "families": [
+     {
+      "sign": -1,
+      "lead": "📶:RSI↑ [t]",
+      "members": [
+       [
+        "📶:RSI↑",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "v4:x_turn_echo_3 [t]",
+      "members": [
+       [
+        "v4:x_turn_echo_3",
+        "t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "dn": "exploratory"
+    },
+    "test": {
+     "1": {
+      "up": null,
+      "dn": {
+       "d_mean": 0.623,
+       "d_median": 0.583,
+       "win": 66.9,
+       "win_none": 53.4,
+       "n": 417
+      }
+     },
+     "2": {
+      "up": null,
+      "dn": {
+       "d_mean": -1.14,
+       "d_median": -2.263,
+       "win": 43.1,
+       "win_none": 52.1,
+       "n": 269
+      }
+     }
+    }
+   },
+   "T6": {
+    "threshold_t": 2.5,
+    "tag": "forced",
+    "show": [
+     "dn"
+    ],
+    "families": [
+     {
+      "sign": -1,
+      "lead": "📶:CWB↑q1 [t-5..t]",
+      "members": [
+       [
+        "📶:CWB↑q1",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "v4:_any_d [t]",
+      "members": [
+       [
+        "v4:_any_d",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "U/DN:DN5 [t-5..t]",
+      "members": [
+       [
+        "U/DN:DN5",
+        "t-5..t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "dn": "weak"
+    },
+    "test": {
+     "1": {
+      "up": null,
+      "dn": {
+       "d_mean": -1.059,
+       "d_median": 0.271,
+       "win": 50.3,
+       "win_none": 54.3,
+       "n": 147
+      }
+     },
+     "2": {
+      "up": null,
+      "dn": {
+       "d_mean": -1.887,
+       "d_median": -0.242,
+       "win": 52.5,
+       "win_none": 50.0,
+       "n": 99
+      }
+     }
+    }
+   },
+   "Z1": {
+    "threshold_t": 2.5,
+    "tag": "auto",
+    "show": [
+     "up"
+    ],
+    "families": [
+     {
+      "sign": 1,
+      "lead": "v4:_early [t]",
+      "members": [
+       [
+        "v4:_early",
+        "t"
+       ],
+       [
+        "v4:d_spring",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "T|BUY|buy≥80 [t-5..t]",
+      "members": [
+       [
+        "T|BUY|buy≥80",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "⟲ROW:rs_pair=1 [t-5..t]",
+      "members": [
+       [
+        "⟲ROW:rs_pair=1",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "T|🏛 ფაზა·ტიპი|C D#2? [t-5..t]",
+      "members": [
+       [
+        "T|🏛 ფაზა·ტიპი|C D#2?",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "v4:d_absorb_bull [t]",
+      "members": [
+       [
+        "v4:d_absorb_bull",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "CONF:conf≥10 [t-5..t]",
+      "members": [
+       [
+        "CONF:conf≥10",
+        "t-5..t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "up": "exploratory"
+    },
+    "test": {
+     "1": {
+      "up": {
+       "d_mean": -0.071,
+       "d_median": 0.213,
+       "win": 55.0,
+       "win_none": 53.2,
+       "n": 1224
+      },
+      "dn": null
+     },
+     "2": {
+      "up": {
+       "d_mean": 1.171,
+       "d_median": 0.211,
+       "win": 50.4,
+       "win_none": 48.5,
+       "n": 522
+      },
+      "dn": null
+     }
+    }
+   },
+   "Z10": {
+    "threshold_t": 2.5,
+    "tag": "forced",
+    "show": [
+     "up"
+    ],
+    "families": [
+     {
+      "sign": 1,
+      "lead": "v4:uf_edge_h1b [t-5..t]",
+      "members": [
+       [
+        "v4:uf_edge_h1b",
+        "t-5..t"
+       ],
+       [
+        "v4:x_edge_h1b",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "📶W:CCIx↑ [t]",
+      "members": [
+       [
+        "📶W:CCIx↑",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "TOP·58:top_p_gg3_dr [t-5..t]",
+      "members": [
+       [
+        "TOP·58:top_p_gg3_dr",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "bar_gap_range:G3-V [t-5..t]",
+      "members": [
+       [
+        "bar_gap_range:G3-V",
+        "t-5..t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "up": "weak"
+    },
+    "test": {
+     "1": {
+      "up": {
+       "d_mean": 0.716,
+       "d_median": 1.257,
+       "win": 58.6,
+       "win_none": 54.7,
+       "n": 174
+      },
+      "dn": null
+     },
+     "2": {
+      "up": null,
+      "dn": null
+     }
+    }
+   },
+   "Z12": {
+    "threshold_t": 2.5,
+    "tag": "forced",
+    "show": [
+     "dn"
+    ],
+    "families": [
+     {
+      "sign": -1,
+      "lead": "v4:x_vol7_m2 [t]",
+      "members": [
+       [
+        "v4:x_vol7_m2",
+        "t"
+       ],
+       [
+        "T|VOL7|vol7_mr=2",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "PHYS:M0 [t-5..t]",
+      "members": [
+       [
+        "PHYS:M0",
+        "t-5..t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "dn": "weak"
+    },
+    "test": {
+     "1": {
+      "up": null,
+      "dn": {
+       "d_mean": -1.275,
+       "d_median": -0.47,
+       "win": 48.9,
+       "win_none": 52.5,
+       "n": 141
+      }
+     },
+     "2": {
+      "up": null,
+      "dn": null
+     }
+    }
+   },
+   "Z1G": {
+    "threshold_t": 2.5,
+    "tag": "forced",
+    "show": [
+     "up"
+    ],
+    "families": [
+     {
+      "sign": -1,
+      "lead": "📶W:GAP↓ [t-5..t]",
+      "members": [
+       [
+        "📶W:GAP↓",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "TOP·58:top_p_gg3_dr [t-5..t]",
+      "members": [
+       [
+        "TOP·58:top_p_gg3_dr",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "T|📦 BOX|M⅓ [t-5..t]",
+      "members": [
+       [
+        "T|📦 BOX|M⅓",
+        "t-5..t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "up": "weak"
+    },
+    "test": {
+     "1": {
+      "up": {
+       "d_mean": 1.349,
+       "d_median": 1.587,
+       "win": 60.9,
+       "win_none": 53.7,
+       "n": 138
+      },
+      "dn": null
+     },
+     "2": {
+      "up": null,
+      "dn": null
+     }
+    }
+   },
+   "Z2G": {
+    "threshold_t": 2.5,
+    "tag": "auto",
+    "show": [
+     "dn"
+    ],
+    "families": [
+     {
+      "sign": -1,
+      "lead": "v4:_ph_spr [t]",
+      "members": [
+       [
+        "v4:_ph_spr",
+        "t"
+       ],
+       [
+        "PHYS:W:SPRING",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "T|🏛 ფაზა·ტიპი|C A#2? [t-5..t]",
+      "members": [
+       [
+        "T|🏛 ფაზა·ტიპი|C A#2?",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "l_sig:L3 [t]",
+      "members": [
+       [
+        "l_sig:L3",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "📶:GAP↓ [t]",
+      "members": [
+       [
+        "📶:GAP↓",
+        "t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "dn": "exploratory"
+    },
+    "test": {
+     "1": {
+      "up": null,
+      "dn": {
+       "d_mean": -0.238,
+       "d_median": 0.118,
+       "win": 59.5,
+       "win_none": 54.2,
+       "n": 222
+      }
+     },
+     "2": {
+      "up": null,
+      "dn": {
+       "d_mean": -0.554,
+       "d_median": -0.332,
+       "win": 48.9,
+       "win_none": 50.9,
+       "n": 131
+      }
+     }
+    }
+   },
+   "Z4": {
+    "threshold_t": 2.5,
+    "tag": "forced",
+    "show": [
+     "up"
+    ],
+    "families": [
+     {
+      "sign": 1,
+      "lead": "EDGE:🎯Cluster🏆RS [t]",
+      "members": [
+       [
+        "EDGE:🎯Cluster🏆RS",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "T|SHAPE|shape_legs=🏆 [t]",
+      "members": [
+       [
+        "T|SHAPE|shape_legs=🏆",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "EDGE:🎯Cluster🏆RS [t-5..t]",
+      "members": [
+       [
+        "EDGE:🎯Cluster🏆RS",
+        "t-5..t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "up": "weak"
+    },
+    "test": {
+     "1": {
+      "up": {
+       "d_mean": 0.785,
+       "d_median": 0.466,
+       "win": 59.6,
+       "win_none": 52.9,
+       "n": 282
+      },
+      "dn": null
+     },
+     "2": {
+      "up": null,
+      "dn": null
+     }
+    }
+   }
+  },
+  "1m": {
+   "Z10": {
+    "threshold_t": 2.5,
+    "tag": "forced",
+    "show": [
+     "up"
+    ],
+    "families": [
+     {
+      "sign": 1,
+      "lead": "TOP·58:top_s_fbo [t]",
+      "members": [
+       [
+        "TOP·58:top_s_fbo",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "v4:_ph_ad [t]",
+      "members": [
+       [
+        "v4:_ph_ad",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "v4:ovdmap_ho30 [t-5..t]",
+      "members": [
+       [
+        "v4:ovdmap_ho30",
+        "t-5..t"
+       ],
+       [
+        "T|OVD|ovdmap_ho30",
+        "t-5..t"
+       ],
+       [
+        "T|OVD|ovdmap_tokens=HO·30",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "v4:ovdmap_nm [t-5..t]",
+      "members": [
+       [
+        "v4:ovdmap_nm",
+        "t-5..t"
+       ],
+       [
+        "T|OVD|ovdmap_nm",
+        "t-5..t"
+       ],
+       [
+        "T|OVD|ovdmap_tokens=NM?",
+        "t-5..t"
+       ]
+      ]
+     },
+     {
+      "sign": 1,
+      "lead": "v4:x_h4_rev_today [t]",
+      "members": [
+       [
+        "v4:x_h4_rev_today",
+        "t"
+       ]
+      ]
+     },
+     {
+      "sign": -1,
+      "lead": "v4:_gr_c [t-5..t]",
+      "members": [
+       [
+        "v4:_gr_c",
+        "t-5..t"
+       ]
+      ]
+     }
+    ],
+    "status": {
+     "up": "weak"
+    },
+    "test": {
+     "1": {
+      "up": {
+       "d_mean": -1.151,
+       "d_median": -0.81,
+       "win": 57.8,
+       "win_none": 50.4,
+       "n": 206
+      },
+      "dn": null
+     },
+     "2": {
+      "up": {
+       "d_mean": 4.045,
+       "d_median": 3.695,
+       "win": 63.7,
+       "win_none": 52.4,
+       "n": 80
+      },
+      "dn": null
+     }
+    }
+   }
+  }
+ }
+}

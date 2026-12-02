@@ -3,6 +3,7 @@ import { vol15Row, VOL15_ZONE_NAME, volTfRow, VOL_TH, vol15Flags } from '../lib/
 import { api } from '../api'
 import CodeCandleChart from './CodeCandleChart'
 import TZ_ARROW_GEN from '../data/tz_arrow_info.json'
+import TZ_ARROW_TF_INFO from '../data/tz_arrow_tf_info.json'
 import SituationCloudBar from './SituationCloudBar'
 import { lbalPick } from '../lbalMode'
 import { atrForecast, computeAtr14, forecastCsvCells, FORECAST_CSV_HEADERS, fmtForecast } from '../atrForecast'
@@ -656,6 +657,25 @@ const ROWS = [
       return 'bg-green-900 text-green-300'   // T-signals
     },
   },
+  // TZ W / TZ M (2026-12-02, user "9-ive gamoachine … calke xazi … W da M isrebi … Sesabamis kvirisas"): the WEEKLY / MONTHLY T/Z code
+  // of a complete week / month on its last trading day (running period hidden), with its ⚠️ arrow (TZ_ARROWS_TF, none passed;
+  // backend/tz_arrows_tf.py). Plain codes muted, arrow chips full colour.
+  ...[['tzw', 'TZ W', '1w', 'კვირის'], ['tzm', 'TZ M', '1m', 'თვის']].map(([k, label, tfk, nm]) => ({
+    key: k,
+    label,
+    getSigs: (b) => (b[k] ? [b[k] + (b[`${k}_arrow`] === 'up' ? '↑' : b[`${k}_arrow`] === 'dn' ? '↓' : '')] : []),
+    sigTitle: (s, b) => {
+      const a = b[`${k}_arrow`]
+      const head = `${nm} ${b[k]} (${tfk.toUpperCase()}) — ${tfk === '1w' ? 'კვირის' : 'თვის'} ბარის T/Z კოდი, ჩანს პერიოდის ბოლო სავაჭრო დღეზე (მიმდინარე პერიოდი არ ჩანს).`
+      const arr = a ? `\n${TZ_ARROW_TF_INFO[tfk]?.[b[k]]?.[a] || ''}\nამ ბარზე: კარგი ოჯახები ${b[`${k}_n`]?.[0] ?? '?'} · ცუდი ${b[`${k}_n`]?.[1] ?? '?'}.` : ''
+      return head + arr
+    },
+    chipCls: (s, b) => {
+      const z = s.startsWith('Z'); const a = /[↑↓]$/.test(s)
+      return a ? (z ? 'bg-red-900 text-red-200 font-semibold' : 'bg-green-900 text-green-200 font-semibold')
+               : (z ? 'bg-red-950/60 text-red-300/70' : 'bg-green-950/60 text-green-300/70')
+    },
+  })),
   {
     key: 'l',
     label: 'L',
@@ -4408,6 +4428,8 @@ export default function SuperchartPanel({
                   add('ub', 'U/DN', (ROWS.filter(r => r.key === 'ub').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('z', 'Z', ROWS.filter(r => r.key === 'z').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
                   add('td', 'T/D', ROWS.filter(r => r.key === 'td').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
+                  add('tzw', 'TZ W', (tf === '1d' && ROWS.filter(r => r.key === 'tzw').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
+                  add('tzm', 'TZ M', (tf === '1d' && ROWS.filter(r => r.key === 'tzm').map(row => <ChipRow key={row.key} row={row} bars={bars} />)))
                   add('l', 'L', ROWS.filter(r => r.key === 'l').map(row => <ChipRow key={row.key} row={row} bars={bars} />))
                   /* ▭ sits directly under L, where it was asked for. Reads bars, not
                      barsPhys — bar_body_wick comes from /api/bar_signals already. */
@@ -4892,7 +4914,7 @@ export default function SuperchartPanel({
                      that once for 'phys'. Caught again 2026-09-23: 'pv' (2026-09-22) and 'v4'
                      (2026-09-23) were both added with their own dedicated render line and BOTH
                      were missing from this list, so PV·C/PV·O and V4 were each rendering twice. */
-                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v4u', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
+                  for (const row of ROWS.filter(r => !['ub', 'z', 'td', 'tzw', 'tzm', 'l', 'score', 'prebreak_v3', 'phys', 'bodywick', 'sfx', 'gaprng', 'line5', 'cisd', 'lbal', 'lvx', 'ovd', 'vol7', 'rank', 'shape', 'pv', 've', 'v4', 'v4u', 'v5', 'ls', 'lsg', 'turn', 'rowseq', 'top58'].includes(r.key)))
                     add(row.key, typeof row.label === 'string' ? row.label : row.key, <ChipRow key={row.key} row={row} bars={bars} hide={rowLayout?.hideChips?.[row.key]} />)
                   /* ULTRA row — computed per-bar (independent confluence ranking) */
                   /* UV3 row — ULTRA Score v3, reweighted ranker (oversold + price + earners) */

@@ -7735,6 +7735,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _tza_attach(result, ticker)
         except Exception:
             log.debug("tz arrows attach skipped", exc_info=True)
+        # TZ W / TZ M rows (2026-12-02, user "calke xazi … W da M isrebi"): weekly / monthly T/Z code + ⚠️ arrow on the period's
+        # last trading day — backend/tz_arrows_tf.py, nightly store data/tz_arrows_tf.parquet. Display only (TZ_ARROWS_TF: none passed).
+        try:
+            from tz_arrows_tf import attach_bars as _tzaf_attach
+            _tzaf_attach(result, ticker)
+        except Exception:
+            log.debug("tz arrows W/M attach skipped", exc_info=True)
         # 🔺P(HL) (2026-11-04, user "superchartze da tableshic"): on a real-time candidate higher low, the 20-year chance the bar
         # becomes a confirmed HL pivot (and HL → HH), from its 3-bar TZ+L sequence — backend/phl.py. Context only:
         # EDGE_PROBABLE_HL_V1 0/3 NULL (calibrates, but buying on it does not beat the setup average).
