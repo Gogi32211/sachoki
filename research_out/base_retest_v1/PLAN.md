@@ -57,4 +57,9 @@ The app's `for_ticker` merges later detections into earlier boxes, so a break th
 - **Outcome:** Book21 (entry open[t+1] + 15 bp, 15 % stop, ATR × 12 trail, 60 bars). Raw % is shown and market excess (A2 vs date × price band × ATR quintile) decides; purged `in_window`.
 - **Per event type** (break, retest 1, retest 2, reclaim, for outer and inner, plus FAIL as a context row): n, days, tickers, mean / median A2, win %, years 2004-12, price bands (< $21 / $21-89 / ≥ $89), L500 vs L1000.
 - **Within RETEST1:** feature bands (terciles cut on MINE) for every feature above, plus the Superchart context of the retest bar from the Analytics lake: TZ code / ↑ arrow, L34 / L46, CONSO, 🏆 RS age, ⚖️ ev, SPY regime.
+- **EMA angle and turn** (added 2026-12-03 on the user's request, BEFORE any outcome):
+  - EMA20 / 50 / 200 of the close, per chain, causal.
+  - Slope = (EMA_t − EMA_{t−10}) / (10 × ATR14_t). Angle = atan(slope) in degrees, so 1 ATR per bar = 45°.
+  - Turn = the bar where that slope changes sign. `turnN` = signed bars since the last turn: +n means rising for n bars, −n means falling for n bars.
+  - Stamped on the event bar (retest) and on its break bar. Read as terciles and as the rising / falling / fresh-turn (|turn| ≤ 10) split.
 - **Descriptive only.** VERIFY 2013-21 and HOLDOUT 2022-26 outcomes are NOT read in step 3. Step 4 picks ≤ 4 hypotheses from the atlas, and the user approves the 5-line sealed plan first.

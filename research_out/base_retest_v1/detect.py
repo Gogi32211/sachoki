@@ -162,18 +162,38 @@ if __name__ == "__main__":
         atr = B.atr_14.to_numpy(float)[sl]; atr = np.where(np.isfinite(atr) & (atr > 0), atr, np.nan)
         jobs.append((t, int(a), (B.open.to_numpy(float)[sl], B.high.to_numpy(float)[sl], B.low.to_numpy(float)[sl], B.close.to_numpy(float)[sl],
                                  B.volume.to_numpy(float)[sl], atr, B.avg_vol_20d.to_numpy(float)[sl], B.d.to_numpy()[sl])))
-    log("chains", len(jobs), "workers", W)
-    rows, errs = [], []
+    PART = os.path.join(H, "data", "parts_only" if only else "parts"); os.makedirs(PART, exist_ok=True)
+    done = set()
+    for f in sorted(os.listdir(PART)):                                       # resumable: chains already written are skipped
+        if f.endswith(".parquet"):
+            done |= set(pd.read_parquet(os.path.join(PART, f), columns=["chain"]).chain.unique())
+        elif f.endswith(".done"):
+            done |= set(open(os.path.join(PART, f)).read().split())
+    jobs = [j for j in jobs if j[0] not in done]
+    log("chains", len(jobs), "to do (already done", len(done), ") workers", W)
+    buf, errs, nfin, npart = [], [], 0, len([f for f in os.listdir(PART) if f.endswith(".parquet")])
+    names_done = []
+    def flush():
+        global_np = len([f for f in os.listdir(PART) if f.endswith(".parquet")])
+        if buf:
+            pd.concat(buf, ignore_index=True).to_parquet(os.path.join(PART, f"part_{global_np:04d}.parquet"), index=False)
+        open(os.path.join(PART, f"part_{global_np:04d}.done"), "w").write(" ".join(names_done))
+        buf.clear(); names_done.clear()
     with Pool(W) as P:
         for k, (t, base, ev, err) in enumerate(P.imap_unordered(_chain, jobs, chunksize=4)):
+            names_done.append(t)
             if err:
-                errs.append((t, err)); continue
-            for e in ev:
-                e["row"] = base + e.pop("i"); e["brk_row"] = base + e.pop("brk_i"); e["base_s_row"] = base + e.pop("base_s"); e["base_t_row"] = base + e.pop("base_t")
-                rows.append(e)
+                errs.append((t, err))
+            elif ev:
+                df = pd.DataFrame(ev)
+                for c_ in ("i", "brk_i", "base_s", "base_t"):
+                    df[c_] = df[c_].astype(np.int64) + base
+                df = df.rename(columns={"i": "row", "brk_i": "brk_row", "base_s": "base_s_row", "base_t": "base_t_row"})
+                df["chain"] = t; buf.append(df)
             if (k + 1) % 250 == 0:
-                log("done", k + 1, "/", len(jobs), "events", len(rows))
-    E = pd.DataFrame(rows)
+                flush(); log("done", k + 1, "/", len(jobs))
+        flush()
+    E = pd.concat([pd.read_parquet(os.path.join(PART, f)) for f in sorted(os.listdir(PART)) if f.endswith(".parquet")], ignore_index=True)
     E["ticker"] = tk[E.row]; E["sym"] = B.sym.to_numpy()[E.row]; E["series"] = B.series.to_numpy()[E.row]; E["d"] = B.d.to_numpy()[E.row].astype(str)
     E["L500"] = L500[E.row]; E["L1000"] = L1000[E.row]; E["close"] = B.close.to_numpy()[E.row]
     o = B.open.to_numpy(float); c = B.close.to_numpy(float)
