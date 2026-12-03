@@ -1,0 +1,341 @@
+{
+ "code": "Z12",
+ "tf": "15m",
+ "horizon_bars": 20,
+ "min_n": 300,
+ "threshold": 2.5,
+ "auto_threshold": 2.5,
+ "tests": 2804,
+ "selected_atoms": 20,
+ "selected_atoms_shuffled": 0,
+ "families": [
+  {
+   "lead": "v4:x_phys_k2_d [t]",
+   "d0": 0.355,
+   "sign": 1,
+   "members": [
+    "v4:x_phys_k2_d [t]",
+    "PHYS:K2D [t]"
+   ]
+  },
+  {
+   "lead": "📶:HAM↑ [t]",
+   "d0": -0.317,
+   "sign": -1,
+   "members": [
+    "📶:HAM↑ [t]"
+   ]
+  },
+  {
+   "lead": "U/DN:U1 [t]",
+   "d0": -0.286,
+   "sign": -1,
+   "members": [
+    "U/DN:U1 [t]"
+   ]
+  },
+  {
+   "lead": "📶W:MA21✓↓ [t]",
+   "d0": 0.274,
+   "sign": 1,
+   "members": [
+    "📶W:MA21✓↓ [t]"
+   ]
+  },
+  {
+   "lead": "📶:2BR↑ [t-5..t]",
+   "d0": 0.269,
+   "sign": 1,
+   "members": [
+    "📶:2BR↑ [t-5..t]"
+   ]
+  },
+  {
+   "lead": "sig_g6 [t-5..t]",
+   "d0": -0.24,
+   "sign": -1,
+   "members": [
+    "sig_g6 [t-5..t]",
+    "v4:g6 [t-5..t]"
+   ]
+  },
+  {
+   "lead": "v4:x_shape_cl4_up [t]",
+   "d0": -0.238,
+   "sign": -1,
+   "members": [
+    "v4:x_shape_cl4_up [t]",
+    "v4:shape_cl4 [t]",
+    "T|SHAPE|shape_code=CL4 [t]",
+    "T|SHAPE|shape_label=CL4 [t]",
+    "T|SHAPE|shape_s_coil [t]"
+   ]
+  },
+  {
+   "lead": "sig_eb_dn [t]",
+   "d0": 0.233,
+   "sign": 1,
+   "members": [
+    "sig_eb_dn [t]",
+    "ult_sig:EB↓ [t]",
+    "v4:eb_bear [t]"
+   ]
+  },
+  {
+   "lead": "TURN·58:turn_n5-7 [t]",
+   "d0": 0.232,
+   "sign": 1,
+   "members": [
+    "TURN·58:turn_n5-7 [t]"
+   ]
+  },
+  {
+   "lead": "T|V4|V4 -10..0 [t]",
+   "d0": 0.228,
+   "sign": 1,
+   "members": [
+    "T|V4|V4 -10..0 [t]"
+   ]
+  },
+  {
+   "lead": "T|V4|V4 <-10 [t]",
+   "d0": 0.207,
+   "sign": 1,
+   "members": [
+    "T|V4|V4 <-10 [t]"
+   ]
+  },
+  {
+   "lead": "v4:uf_comp_z2gl46ed [t]",
+   "d0": 0.203,
+   "sign": 1,
+   "members": [
+    "v4:uf_comp_z2gl46ed [t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 12,
+  "up_fams": 8,
+  "dn_fams": 4,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.034,
+     "none": 0.964,
+     "dn": 0.002
+    },
+    "up": {
+     "n": 1328,
+     "days": 791,
+     "d_mean": 0.371,
+     "d_median": 0.2,
+     "win": 52.1,
+     "win_none": 49.6,
+     "raw_vs_mkt": 0.348,
+     "raw_vs_mkt_none": -0.018,
+     "liquid_d_mean": 0.371,
+     "liquid_n": 1328
+    },
+    "dn": {
+     "n": 77,
+     "days": 70,
+     "d_mean": -0.432,
+     "d_median": -0.238,
+     "win": 39.0,
+     "win_none": 49.6,
+     "raw_vs_mkt": -0.446,
+     "raw_vs_mkt_none": -0.018,
+     "liquid_d_mean": -0.432,
+     "liquid_n": 77
+    }
+   },
+   "1": {
+    "share": {
+     "up": 0.032,
+     "none": 0.966,
+     "dn": 0.001
+    },
+    "up": {
+     "n": 791,
+     "days": 559,
+     "d_mean": -0.064,
+     "d_median": 0.028,
+     "win": 50.1,
+     "win_none": 51.6,
+     "raw_vs_mkt": -0.035,
+     "raw_vs_mkt_none": 0.021,
+     "liquid_d_mean": -0.064,
+     "liquid_n": 791
+    },
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.036,
+     "none": 0.963,
+     "dn": 0.001
+    },
+    "up": {
+     "n": 262,
+     "days": 202,
+     "d_mean": 0.086,
+     "d_median": 0.051,
+     "win": 49.2,
+     "win_none": 50.1,
+     "raw_vs_mkt": 0.083,
+     "raw_vs_mkt_none": -0.009,
+     "liquid_d_mean": 0.086,
+     "liquid_n": 262
+    },
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     2032,
+     -0.234
+    ],
+    "0": [
+     30312,
+     -0.025
+    ],
+    "1": [
+     5301,
+     0.149
+    ],
+    "2": [
+     1166,
+     0.301
+    ],
+    "3": [
+     150,
+     0.838
+    ]
+   },
+   "1": {
+    "-1": [
+     1290,
+     -0.053
+    ],
+    "0": [
+     19234,
+     -0.009
+    ],
+    "1": [
+     3081,
+     0.093
+    ],
+    "2": [
+     668,
+     -0.098
+    ],
+    "3": [
+     109,
+     0.139
+    ]
+   },
+   "2": {
+    "-1": [
+     370,
+     -0.177
+    ],
+    "0": [
+     5625,
+     -0.02
+    ],
+    "1": [
+     989,
+     0.161
+    ],
+    "2": [
+     219,
+     0.069
+    ]
+   }
+  },
+  "years": {
+   "up": {
+    "2004": 0.45,
+    "2005": 0.09,
+    "2006": 0.2,
+    "2007": 0.36,
+    "2008": 0.55,
+    "2009": 0.86,
+    "2010": 0.52,
+    "2011": 0.37,
+    "2012": 0.19,
+    "2013": -0.15,
+    "2014": -0.14,
+    "2015": -0.04,
+    "2016": -0.05,
+    "2017": -0.03,
+    "2018": 0.29,
+    "2019": -0.41,
+    "2020": 0.2,
+    "2021": -0.24,
+    "2022": 0.3,
+    "2023": 0.04,
+    "2024": -0.4,
+    "2025": 0.25
+   },
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     39050,
+     0.0
+    ]
+   },
+   "1": {
+    "0": [
+     24430,
+     0.0
+    ]
+   },
+   "2": {
+    "0": [
+     7255,
+     0.0
+    ]
+   }
+  }
+ },
+ "forced": null
+}

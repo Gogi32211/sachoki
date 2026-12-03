@@ -1,0 +1,170 @@
+{
+ "code": "Z7",
+ "tf": "15m",
+ "horizon_bars": 20,
+ "min_n": 300,
+ "threshold": 2.5,
+ "auto_threshold": 2.5,
+ "tests": 3006,
+ "selected_atoms": 6,
+ "selected_atoms_shuffled": 0,
+ "families": [
+  {
+   "lead": "v4:x_fly_fresh_abcd [t]",
+   "d0": -0.264,
+   "sign": -1,
+   "members": [
+    "v4:x_fly_fresh_abcd [t]",
+    "v4:x_fly_fresh_cd [t]",
+    "v4:x_fly_fresh [t]",
+    "v4:x_fly_fresh_bd [t]",
+    "v4:x_fly_fresh_ad [t]"
+   ]
+  },
+  {
+   "lead": "T|🎬 მოქმედება|🎬✗ [t]",
+   "d0": 0.259,
+   "sign": 1,
+   "members": [
+    "T|🎬 მოქმედება|🎬✗ [t]"
+   ]
+  }
+ ],
+ "real": {
+  "n_families": 2,
+  "up_fams": 1,
+  "dn_fams": 1,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "-1": [
+     2413,
+     -0.248
+    ],
+    "0": [
+     359734,
+     -0.0
+    ],
+    "1": [
+     2989,
+     0.257
+    ]
+   },
+   "1": {
+    "-1": [
+     1127,
+     -0.059
+    ],
+    "0": [
+     171875,
+     0.0
+    ],
+    "1": [
+     1188,
+     0.031
+    ]
+   },
+   "2": {
+    "-1": [
+     249,
+     0.071
+    ],
+    "0": [
+     43874,
+     -0.001
+    ],
+    "1": [
+     472,
+     0.054
+    ]
+   }
+  },
+  "years": {
+   "up": {},
+   "dn": {}
+  }
+ },
+ "shuffled": {
+  "n_families": 0,
+  "up_fams": 0,
+  "dn_fams": 0,
+  "eras": {
+   "0": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "1": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   },
+   "2": {
+    "share": {
+     "up": 0.0,
+     "none": 1.0,
+     "dn": 0.0
+    },
+    "up": null,
+    "dn": null
+   }
+  },
+  "score_levels": {
+   "0": {
+    "0": [
+     365136,
+     -0.0
+    ]
+   },
+   "1": {
+    "0": [
+     174190,
+     -0.0
+    ]
+   },
+   "2": {
+    "0": [
+     44595,
+     -0.0
+    ]
+   }
+  }
+ },
+ "forced": null
+}

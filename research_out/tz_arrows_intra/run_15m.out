@@ -1,0 +1,325 @@
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z6: 365,650 bars · era n [194657, 124510, 46483]
+  |t|≥2.5: real 18 · shuffled 0
+  |t|≥3.0: real 17 · shuffled 0
+  |t|≥3.5: real 14 · shuffled 0
+  |t|≥4.0: real 9 · shuffled 0
+  auto: threshold 2.5 · tests 2996 · selected real 18 · shuffled 0 · fams 10
+    2004-12 (selection)  ↑ 2.0% ↓ 0.1% | ↑ Δ +0.34 med +0.23 win 52% vs 50% n3971 | ↓ Δ -0.58 med -0.29 win 46% vs 50% n233
+    2013-21 TEST         ↑ 1.6% ↓ 0.1% | ↑ Δ +0.15 med +0.14 win 51% vs 51% n1963 | ↓ Δ -0.07 med -0.07 win 54% vs 51% n131
+    2022-26 TEST         ↑ 2.2% ↓ 0.1% | ↑ Δ +0.14 med +0.16 win 49% vs 51% n1036 | ↓ n<50
+  Z6 done 47s
+15m ALL DONE 48s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z2G: 1,766,642 bars · era n [606575, 705336, 454731]
+  |t|≥2.5: real 160 · shuffled 0
+  |t|≥3.0: real 157 · shuffled 0
+  |t|≥3.5: real 154 · shuffled 0
+  |t|≥4.0: real 147 · shuffled 0
+  auto: threshold 2.5 · tests 2957 · selected real 160 · shuffled 0 · fams 97
+    2004-12 (selection)  ↑46.4% ↓36.9% | ↑ Δ +0.20 med +0.16 win 51% vs 49% n281297 | ↓ Δ -0.11 med -0.08 win 49% vs 49% n223911
+    2013-21 TEST         ↑44.2% ↓37.8% | ↑ Δ +0.14 med +0.11 win 53% vs 51% n311712 | ↓ Δ -0.01 med -0.03 win 51% vs 51% n266966
+    2022-26 TEST         ↑45.4% ↓36.6% | ↑ Δ +0.11 med +0.08 win 51% vs 51% n206258 | ↓ Δ -0.07 med -0.06 win 51% vs 51% n166239
+  Z2G done 117s
+15m ALL DONE 118s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z9: 1,524,432 bars · era n [659019, 570381, 295032]
+  |t|≥2.5: real 59 · shuffled 0
+  |t|≥3.0: real 59 · shuffled 0
+  |t|≥3.5: real 55 · shuffled 0
+  |t|≥4.0: real 52 · shuffled 0
+  auto: threshold 2.5 · tests 2957 · selected real 59 · shuffled 0 · fams 37
+    2004-12 (selection)  ↑27.2% ↓10.4% | ↑ Δ +0.21 med +0.17 win 52% vs 50% n179421 | ↓ Δ -0.17 med -0.12 win 48% vs 50% n68518
+    2013-21 TEST         ↑24.9% ↓10.1% | ↑ Δ +0.09 med +0.09 win 52% vs 51% n141780 | ↓ Δ -0.08 med -0.06 win 51% vs 51% n57760
+    2022-26 TEST         ↑26.9% ↓ 9.2% | ↑ Δ +0.16 med +0.11 win 51% vs 51% n79390 | ↓ Δ -0.10 med -0.08 win 50% vs 51% n27025
+  Z9 done 111s
+15m ALL DONE 111s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z4: 1,500,653 bars · era n [650736, 558609, 291308]
+  |t|≥2.5: real 42 · shuffled 0
+  |t|≥3.0: real 40 · shuffled 0
+  |t|≥3.5: real 39 · shuffled 0
+  |t|≥4.0: real 36 · shuffled 0
+  auto: threshold 2.5 · tests 2969 · selected real 42 · shuffled 0 · fams 25
+    2004-12 (selection)  ↑17.5% ↓ 0.3% | ↑ Δ +0.25 med +0.18 win 52% vs 50% n114162 | ↓ Δ -0.42 med -0.26 win 46% vs 50% n1694
+    2013-21 TEST         ↑16.2% ↓ 0.2% | ↑ Δ +0.10 med +0.10 win 52% vs 52% n90707 | ↓ Δ -0.20 med -0.12 win 50% vs 52% n1219
+    2022-26 TEST         ↑17.7% ↓ 0.2% | ↑ Δ +0.12 med +0.11 win 51% vs 51% n51698 | ↓ Δ -0.06 med -0.08 win 50% vs 51% n592
+  Z4 done 110s
+15m ALL DONE 110s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z5: 200,414 bars · era n [77656, 78276, 44482]
+  |t|≥2.5: real 162 · shuffled 2
+  |t|≥3.0: real 133 · shuffled 1
+  |t|≥3.5: real 116 · shuffled 0
+  |t|≥4.0: real 103 · shuffled 0
+  auto: threshold 2.5 · tests 2983 · selected real 162 · shuffled 2 · fams 102
+    2004-12 (selection)  ↑37.7% ↓45.7% | ↑ Δ +0.16 med +0.12 win 50% vs 49% n29251 | ↓ Δ -0.16 med -0.11 win 49% vs 49% n35474
+    2013-21 TEST         ↑36.1% ↓46.3% | ↑ Δ +0.10 med +0.09 win 52% vs 51% n28295 | ↓ Δ -0.12 med -0.08 win 50% vs 51% n36203
+    2022-26 TEST         ↑36.3% ↓45.7% | ↑ Δ +0.14 med +0.09 win 51% vs 51% n16139 | ↓ Δ -0.09 med -0.10 win 50% vs 51% n20333
+  Z5 done 56s
+15m ALL DONE 57s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z2: 2,797,927 bars · era n [1200935, 1052218, 544774]
+  |t|≥2.5: real 101 · shuffled 0
+  |t|≥3.0: real 101 · shuffled 0
+  |t|≥3.5: real 98 · shuffled 0
+  |t|≥4.0: real 96 · shuffled 0
+  auto: threshold 2.5 · tests 2962 · selected real 101 · shuffled 0 · fams 62
+    2004-12 (selection)  ↑43.1% ↓18.3% | ↑ Δ +0.21 med +0.16 win 52% vs 50% n517570 | ↓ Δ -0.13 med -0.08 win 49% vs 50% n219718
+    2013-21 TEST         ↑41.1% ↓17.4% | ↑ Δ +0.12 med +0.09 win 53% vs 52% n432476 | ↓ Δ -0.03 med -0.03 win 51% vs 52% n183140
+    2022-26 TEST         ↑41.3% ↓18.2% | ↑ Δ +0.15 med +0.11 win 52% vs 51% n224892 | ↓ Δ -0.05 med -0.05 win 51% vs 51% n99298
+  Z2 done 169s
+15m ALL DONE 169s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z3: 844,637 bars · era n [274706, 349562, 220369]
+  |t|≥2.5: real 102 · shuffled 0
+  |t|≥3.0: real 97 · shuffled 0
+  |t|≥3.5: real 89 · shuffled 0
+  |t|≥4.0: real 82 · shuffled 0
+  auto: threshold 2.5 · tests 2952 · selected real 102 · shuffled 0 · fams 64
+    2004-12 (selection)  ↑38.9% ↓31.3% | ↑ Δ +0.17 med +0.14 win 51% vs 50% n106744 | ↓ Δ -0.16 med -0.11 win 49% vs 50% n85968
+    2013-21 TEST         ↑37.2% ↓31.4% | ↑ Δ +0.09 med +0.07 win 52% vs 51% n129880 | ↓ Δ -0.06 med -0.06 win 51% vs 51% n109749
+    2022-26 TEST         ↑37.9% ↓31.0% | ↑ Δ +0.10 med +0.10 win 51% vs 51% n83586 | ↓ Δ -0.08 med -0.06 win 51% vs 51% n68258
+  Z3 done 79s
+15m ALL DONE 79s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z1: 760,597 bars · era n [251420, 311780, 197397]
+  |t|≥2.5: real 129 · shuffled 0
+  |t|≥3.0: real 125 · shuffled 0
+  |t|≥3.5: real 111 · shuffled 0
+  |t|≥4.0: real 97 · shuffled 0
+  auto: threshold 2.5 · tests 2959 · selected real 129 · shuffled 0 · fams 79
+    2004-12 (selection)  ↑44.3% ↓38.8% | ↑ Δ +0.16 med +0.12 win 52% vs 50% n111301 | ↓ Δ -0.14 med -0.11 win 49% vs 50% n97649
+    2013-21 TEST         ↑42.3% ↓39.7% | ↑ Δ +0.12 med +0.09 win 53% vs 51% n131953 | ↓ Δ -0.03 med -0.03 win 51% vs 51% n123852
+    2022-26 TEST         ↑42.3% ↓38.7% | ↑ Δ +0.15 med +0.10 win 51% vs 50% n83532 | ↓ Δ -0.01 med -0.03 win 51% vs 50% n76466
+  Z1 done 80s
+15m ALL DONE 81s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z7: 583,921 bars · era n [365136, 174190, 44595]
+  |t|≥2.5: real 6 · shuffled 0
+  |t|≥3.0: real 6 · shuffled 0
+  |t|≥3.5: real 6 · shuffled 0
+  |t|≥4.0: real 5 · shuffled 0
+  auto: threshold 2.5 · tests 3006 · selected real 6 · shuffled 0 · fams 2
+    2004-12 (selection)  ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+    2013-21 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+    2022-26 TEST         ↑ 0.0% ↓ 0.0% | ↑ n<50 | ↓ n<50
+  Z7 done 74s
+15m ALL DONE 75s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z1G: 133,907 bars · era n [41483, 53365, 39059]
+  |t|≥2.5: real 293 · shuffled 5
+  |t|≥3.0: real 266 · shuffled 0
+  |t|≥3.5: real 222 · shuffled 0
+  |t|≥4.0: real 186 · shuffled 0
+  auto: threshold 2.5 · tests 2780 · selected real 293 · shuffled 5 · fams 172
+    2004-12 (selection)  ↑42.2% ↓49.9% | ↑ Δ +0.22 med +0.16 win 50% vs 48% n17519 | ↓ Δ -0.16 med -0.15 win 48% vs 48% n20712
+    2013-21 TEST         ↑41.5% ↓50.1% | ↑ Δ +0.20 med +0.15 win 52% vs 50% n22147 | ↓ Δ -0.04 med -0.06 win 51% vs 50% n26746
+    2022-26 TEST         ↑43.3% ↓47.9% | ↑ Δ +0.27 med +0.17 win 52% vs 49% n16915 | ↓ Δ +0.01 med -0.04 win 52% vs 49% n18722
+  Z1G done 55s
+15m ALL DONE 56s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z11: 77,469 bars · era n [30222, 30454, 16793]
+  |t|≥2.5: real 431 · shuffled 2
+  |t|≥3.0: real 408 · shuffled 0
+  |t|≥3.5: real 366 · shuffled 0
+  |t|≥4.0: real 315 · shuffled 0
+  auto: threshold 2.5 · tests 2617 · selected real 431 · shuffled 2 · fams 249
+    2004-12 (selection)  ↑44.5% ↓48.7% | ↑ Δ +0.36 med +0.23 win 50% vs 49% n13462 | ↓ Δ -0.18 med -0.16 win 48% vs 49% n14722
+    2013-21 TEST         ↑40.9% ↓51.6% | ↑ Δ +0.19 med +0.14 win 51% vs 50% n12453 | ↓ Δ -0.14 med -0.13 win 50% vs 50% n15727
+    2022-26 TEST         ↑41.4% ↓51.0% | ↑ Δ +0.16 med +0.10 win 50% vs 51% n6958 | ↓ Δ -0.19 med -0.21 win 49% vs 51% n8560
+  Z11 done 51s
+15m ALL DONE 52s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z12: 70,735 bars · era n [39050, 24430, 7255]
+  |t|≥2.5: real 20 · shuffled 0
+  |t|≥3.0: real 10 · shuffled 0
+  |t|≥3.5: real 0 · shuffled 0
+  |t|≥4.0: real 0 · shuffled 0
+  auto: threshold 2.5 · tests 2804 · selected real 20 · shuffled 0 · fams 12
+    2004-12 (selection)  ↑ 3.4% ↓ 0.2% | ↑ Δ +0.37 med +0.20 win 52% vs 50% n1328 | ↓ Δ -0.43 med -0.24 win 39% vs 50% n77
+    2013-21 TEST         ↑ 3.2% ↓ 0.1% | ↑ Δ -0.06 med +0.03 win 50% vs 52% n791 | ↓ n<50
+    2022-26 TEST         ↑ 3.6% ↓ 0.1% | ↑ Δ +0.09 med +0.05 win 49% vs 50% n262 | ↓ n<50
+  Z12 done 40s
+15m ALL DONE 41s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m Z10: 143,997 bars · era n [57320, 57553, 29124]
+  |t|≥2.5: real 29 · shuffled 6
+  |t|≥3.0: real 16 · shuffled 3
+  |t|≥3.5: real 9 · shuffled 0
+  |t|≥4.0: real 3 · shuffled 0
+  auto: threshold 3.5 · tests 2971 · selected real 9 · shuffled 0 · fams 6
+    2004-12 (selection)  ↑ 2.2% ↓ 0.0% | ↑ Δ +0.36 med +0.15 win 52% vs 50% n1278 | ↓ n<50
+    2013-21 TEST         ↑ 1.9% ↓ 0.0% | ↑ Δ +0.21 med +0.12 win 53% vs 51% n1112 | ↓ n<50
+    2022-26 TEST         ↑ 2.3% ↓ 0.0% | ↑ Δ -0.04 med +0.12 win 53% vs 51% n678 | ↓ n<50
+  Z10 done 51s
+15m ALL DONE 52s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T2G: 1,758,511 bars · era n [572063, 724670, 461778]
+  |t|≥2.5: real 122 · shuffled 0
+  |t|≥3.0: real 121 · shuffled 0
+  |t|≥3.5: real 114 · shuffled 0
+  |t|≥4.0: real 108 · shuffled 0
+  auto: threshold 2.5 · tests 2949 · selected real 122 · shuffled 0 · fams 79
+    2004-12 (selection)  ↑41.0% ↓42.3% | ↑ Δ +0.15 med +0.12 win 52% vs 50% n234811 | ↓ Δ -0.16 med -0.11 win 49% vs 50% n242055
+    2013-21 TEST         ↑39.2% ↓42.9% | ↑ Δ +0.03 med +0.06 win 52% vs 52% n284133 | ↓ Δ -0.10 med -0.06 win 50% vs 52% n311143
+    2022-26 TEST         ↑38.6% ↓42.9% | ↑ Δ +0.12 med +0.09 win 51% vs 50% n178472 | ↓ Δ -0.05 med -0.07 win 50% vs 50% n198260
+  T2G done 118s
+15m ALL DONE 119s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T2: 2,784,842 bars · era n [1191305, 1030992, 562545]
+  |t|≥2.5: real 61 · shuffled 0
+  |t|≥3.0: real 60 · shuffled 0
+  |t|≥3.5: real 59 · shuffled 0
+  |t|≥4.0: real 54 · shuffled 0
+  auto: threshold 2.5 · tests 2955 · selected real 61 · shuffled 0 · fams 38
+    2004-12 (selection)  ↑22.3% ↓25.4% | ↑ Δ +0.19 med +0.12 win 52% vs 50% n265749 | ↓ Δ -0.18 med -0.13 win 48% vs 50% n302615
+    2013-21 TEST         ↑20.0% ↓26.0% | ↑ Δ +0.05 med +0.06 win 51% vs 51% n206550 | ↓ Δ -0.08 med -0.06 win 50% vs 51% n267587
+    2022-26 TEST         ↑21.7% ↓25.5% | ↑ Δ +0.11 med +0.08 win 51% vs 51% n122066 | ↓ Δ -0.11 med -0.09 win 50% vs 51% n143622
+  T2 done 167s
+15m ALL DONE 168s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T4: 1,666,035 bars · era n [764964, 595645, 305426]
+  |t|≥2.5: real 27 · shuffled 0
+  |t|≥3.0: real 27 · shuffled 0
+  |t|≥3.5: real 25 · shuffled 0
+  |t|≥4.0: real 21 · shuffled 0
+  auto: threshold 2.5 · tests 2975 · selected real 27 · shuffled 0 · fams 16
+    2004-12 (selection)  ↑ 6.0% ↓ 0.1% | ↑ Δ +0.31 med +0.19 win 52% vs 50% n45992 | ↓ Δ -0.71 med -0.41 win 40% vs 50% n1147
+    2013-21 TEST         ↑ 5.4% ↓ 0.2% | ↑ Δ +0.08 med +0.09 win 51% vs 51% n31990 | ↓ Δ -0.25 med -0.14 win 49% vs 51% n937
+    2022-26 TEST         ↑ 7.1% ↓ 0.1% | ↑ Δ +0.15 med +0.13 win 52% vs 51% n21556 | ↓ Δ -0.13 med -0.24 win 48% vs 51% n388
+  T4 done 118s
+15m ALL DONE 118s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T9: 1,539,686 bars · era n [660631, 583515, 295540]
+  |t|≥2.5: real 82 · shuffled 0
+  |t|≥3.0: real 81 · shuffled 0
+  |t|≥3.5: real 74 · shuffled 0
+  |t|≥4.0: real 68 · shuffled 0
+  auto: threshold 2.5 · tests 2962 · selected real 82 · shuffled 0 · fams 50
+    2004-12 (selection)  ↑38.5% ↓13.6% | ↑ Δ +0.20 med +0.16 win 51% vs 49% n254592 | ↓ Δ -0.15 med -0.10 win 48% vs 49% n89709
+    2013-21 TEST         ↑36.7% ↓12.9% | ↑ Δ +0.09 med +0.09 win 52% vs 51% n214197 | ↓ Δ -0.07 med -0.05 win 50% vs 51% n75368
+    2022-26 TEST         ↑37.3% ↓13.1% | ↑ Δ +0.16 med +0.13 win 51% vs 51% n110333 | ↓ Δ -0.05 med -0.06 win 51% vs 51% n38628
+  T9 done 114s
+15m ALL DONE 114s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T1: 855,543 bars · era n [294359, 355623, 205561]
+  |t|≥2.5: real 64 · shuffled 0
+  |t|≥3.0: real 61 · shuffled 0
+  |t|≥3.5: real 53 · shuffled 0
+  |t|≥4.0: real 42 · shuffled 0
+  auto: threshold 2.5 · tests 2955 · selected real 64 · shuffled 0 · fams 39
+    2004-12 (selection)  ↑27.6% ↓29.6% | ↑ Δ +0.16 med +0.13 win 51% vs 50% n81323 | ↓ Δ -0.17 med -0.13 win 48% vs 50% n87261
+    2013-21 TEST         ↑25.3% ↓30.4% | ↑ Δ +0.07 med +0.07 win 52% vs 51% n90129 | ↓ Δ -0.08 med -0.07 win 50% vs 51% n108058
+    2022-26 TEST         ↑26.8% ↓29.7% | ↑ Δ +0.14 med +0.10 win 51% vs 51% n55173 | ↓ Δ -0.06 med -0.05 win 51% vs 51% n61148
+  T1 done 79s
+15m ALL DONE 80s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T3: 822,074 bars · era n [272816, 331041, 218217]
+  |t|≥2.5: real 179 · shuffled 0
+  |t|≥3.0: real 175 · shuffled 0
+  |t|≥3.5: real 168 · shuffled 0
+  |t|≥4.0: real 157 · shuffled 0
+  auto: threshold 2.5 · tests 2952 · selected real 179 · shuffled 0 · fams 102
+    2004-12 (selection)  ↑44.4% ↓40.1% | ↑ Δ +0.20 med +0.14 win 51% vs 50% n121215 | ↓ Δ -0.11 med -0.10 win 49% vs 50% n109510
+    2013-21 TEST         ↑42.1% ↓41.3% | ↑ Δ +0.10 med +0.09 win 52% vs 51% n139501 | ↓ Δ -0.04 med -0.04 win 51% vs 51% n136575
+    2022-26 TEST         ↑43.1% ↓40.1% | ↑ Δ +0.13 med +0.10 win 51% vs 50% n94090 | ↓ Δ -0.02 med -0.03 win 51% vs 50% n87492
+  T3 done 84s
+15m ALL DONE 85s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T5: 195,707 bars · era n [79603, 72997, 43107]
+  |t|≥2.5: real 130 · shuffled 7
+  |t|≥3.0: real 114 · shuffled 2
+  |t|≥3.5: real 92 · shuffled 2
+  |t|≥4.0: real 75 · shuffled 0
+  auto: threshold 3.0 · tests 2977 · selected real 114 · shuffled 2 · fams 66
+    2004-12 (selection)  ↑48.8% ↓22.6% | ↑ Δ +0.23 med +0.20 win 50% vs 49% n38866 | ↓ Δ -0.08 med -0.05 win 49% vs 49% n17976
+    2013-21 TEST         ↑46.9% ↓23.2% | ↑ Δ +0.12 med +0.12 win 51% vs 51% n34245 | ↓ Δ -0.04 med -0.03 win 51% vs 51% n16941
+    2022-26 TEST         ↑47.0% ↓23.2% | ↑ Δ +0.16 med +0.15 win 51% vs 51% n20251 | ↓ Δ -0.06 med -0.07 win 51% vs 51% n9998
+  T5 done 54s
+15m ALL DONE 55s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T1G: 226,096 bars · era n [87447, 90038, 48611]
+  |t|≥2.5: real 151 · shuffled 0
+  |t|≥3.0: real 145 · shuffled 0
+  |t|≥3.5: real 130 · shuffled 0
+  |t|≥4.0: real 113 · shuffled 0
+  auto: threshold 2.5 · tests 2969 · selected real 151 · shuffled 0 · fams 84
+    2004-12 (selection)  ↑34.6% ↓43.5% | ↑ Δ +0.15 med +0.14 win 52% vs 51% n30257 | ↓ Δ -0.17 med -0.13 win 49% vs 51% n38074
+    2013-21 TEST         ↑32.5% ↓45.0% | ↑ Δ +0.10 med +0.11 win 52% vs 52% n29276 | ↓ Δ -0.10 med -0.07 win 51% vs 52% n40509
+    2022-26 TEST         ↑32.9% ↓44.6% | ↑ Δ +0.12 med +0.10 win 51% vs 50% n15974 | ↓ Δ -0.17 med -0.12 win 50% vs 50% n21687
+  T1G done 56s
+15m ALL DONE 57s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T6: 165,450 bars · era n [70013, 61782, 33655]
+  |t|≥2.5: real 26 · shuffled 2
+  |t|≥3.0: real 19 · shuffled 0
+  |t|≥3.5: real 5 · shuffled 0
+  |t|≥4.0: real 1 · shuffled 0
+  auto: threshold 3.0 · tests 2989 · selected real 19 · shuffled 0 · fams 12
+    2004-12 (selection)  ↑ 2.2% ↓ 2.7% | ↑ Δ +0.45 med +0.22 win 54% vs 50% n1551 | ↓ Δ -0.27 med -0.24 win 47% vs 50% n1860
+    2013-21 TEST         ↑ 2.2% ↓ 2.5% | ↑ Δ +0.02 med +0.06 win 50% vs 51% n1343 | ↓ Δ -0.07 med -0.10 win 49% vs 51% n1524
+    2022-26 TEST         ↑ 2.4% ↓ 2.6% | ↑ Δ +0.23 med +0.21 win 55% vs 51% n796 | ↓ Δ -0.01 med -0.04 win 52% vs 51% n890
+  T6 done 49s
+15m ALL DONE 50s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T10: 138,691 bars · era n [56362, 53685, 28644]
+  |t|≥2.5: real 15 · shuffled 3
+  |t|≥3.0: real 10 · shuffled 2
+  |t|≥3.5: real 5 · shuffled 0
+  |t|≥4.0: real 4 · shuffled 0
+  auto: threshold 3.5 · tests 2957 · selected real 5 · shuffled 0 · fams 5
+    2004-12 (selection)  ↑ 3.8% ↓ 0.0% | ↑ Δ +0.33 med +0.18 win 52% vs 50% n2151 | ↓ n<50
+    2013-21 TEST         ↑ 3.2% ↓ 0.0% | ↑ Δ +0.06 med +0.04 win 50% vs 52% n1719 | ↓ n<50
+    2022-26 TEST         ↑ 3.9% ↓ 0.0% | ↑ Δ +0.26 med +0.24 win 54% vs 51% n1103 | ↓ n<50
+  T10 done 53s
+15m ALL DONE 54s
+15m: store ready 1s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T12: 43,322 bars · era n [15868, 16498, 10956]
+  |t|≥2.5: real 331 · shuffled 7
+  |t|≥3.0: real 273 · shuffled 1
+  |t|≥3.5: real 223 · shuffled 0
+  |t|≥4.0: real 178 · shuffled 0
+  auto: threshold 2.5 · tests 2200 · selected real 331 · shuffled 7 · fams 201
+    2004-12 (selection)  ↑45.0% ↓47.7% | ↑ Δ +0.40 med +0.20 win 50% vs 48% n7144 | ↓ Δ -0.14 med -0.16 win 48% vs 48% n7569
+    2013-21 TEST         ↑45.7% ↓46.4% | ↑ Δ +0.21 med +0.16 win 52% vs 52% n7532 | ↓ Δ -0.16 med -0.12 win 50% vs 52% n7648
+    2022-26 TEST         ↑48.2% ↓43.1% | ↑ Δ +0.20 med +0.17 win 51% vs 50% n5285 | ↓ Δ -0.15 med -0.11 win 53% vs 50% n4722
+  T12 done 54s
+15m ALL DONE 55s
+15m: store ready 0s · events 20,994,767 usable 20,983,532 · marks 5227 · dense 13+bin
+
+15m T11: 16,310 bars · era n [5775, 6051, 4484]
+  |t|≥2.5: real 105 · shuffled 2
+  |t|≥3.0: real 76 · shuffled 0
+  |t|≥3.5: real 55 · shuffled 0
+  |t|≥4.0: real 26 · shuffled 0
+  auto: threshold 2.5 · tests 1554 · selected real 105 · shuffled 2 · fams 49
+    2004-12 (selection)  ↑36.2% ↓46.7% | ↑ Δ +0.17 med +0.18 win 48% vs 49% n2090 | ↓ Δ -0.24 med -0.18 win 48% vs 49% n2699
+    2013-21 TEST         ↑35.7% ↓45.1% | ↑ Δ +0.16 med +0.16 win 50% vs 50% n2161 | ↓ Δ -0.04 med -0.03 win 50% vs 50% n2728
+    2022-26 TEST         ↑36.8% ↓44.4% | ↑ Δ +0.22 med +0.13 win 50% vs 50% n1650 | ↓ Δ -0.15 med -0.07 win 52% vs 50% n1992
+  T11 done 42s
+15m ALL DONE 43s

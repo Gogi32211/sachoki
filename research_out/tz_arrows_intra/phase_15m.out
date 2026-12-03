@@ -1,0 +1,26 @@
+15m T1G  n=  225,363 pre  +0.50 pos  73.0 r +0.02 win 50.7 beat 10/23 | up n=75,378 pos 42 r +0.04 dn n=100,084 pos 93 r +0.00
+15m T1   n=  854,338 pre  +0.18 pos  60.2 r +0.02 win 50.6 beat 5/23 | up n=226,527 pos 30 r +0.05 dn n=256,339 pos 83 r -0.00
+15m T2G  n=1,756,049 pre  +0.46 pos  70.9 r +0.02 win 50.6 beat 6/23 | up n=697,042 pos 43 r +0.05 dn n=751,015 pos 90 r +0.00
+15m T2   n=2,781,693 pre  +0.38 pos  68.9 r +0.02 win 50.3 beat 4/23 | up n=594,201 pos 37 r +0.05 dn n=713,675 pos 90 r -0.02
+15m T3   n=  820,859 pre  -0.12 pos  47.4 r +0.03 win 50.8 beat 8/23 | up n=354,641 pos 23 r +0.05 dn n=333,383 pos 72 r +0.01
+15m T4   n=1,663,871 pre  +0.14 pos  59.0 r +0.02 win 50.3 beat 3/23 | up n=99,521 pos 26 r +0.06 dn n=2,471 pos 82 r -0.16
+15m T5   n=  195,034 pre  -0.24 pos  42.3 r +0.02 win 50.6 beat 7/23 | up n=93,195 pos 17 r +0.03 dn n=44,810 pos 75 r +0.01
+15m T6   n=  164,962 pre  +0.24 pos  64.6 r +0.01 win 50.4 beat 4/23 | up n=3,689 pos 31 r +0.09 dn n=4,272 pos 86 r -0.03
+15m T9   n=1,537,604 pre  -0.10 pos  48.1 r +0.02 win 50.7 beat 6/23 | up n=578,929 pos 22 r +0.05 dn n=203,643 pos 75 r -0.01
+15m T10  n=  138,227 pre  +0.18 pos  62.3 r +0.02 win 50.6 beat 10/23 | up n=4,971 pos 25 r +0.06
+15m T11  n=   16,187 pre  +0.11 pos  59.9 r +0.00 win 49.7 beat 8/23 | up n=5,870 pos 24 r +0.00 dn n=7,394 pos 85 r +0.00
+15m T12  n=   43,142 pre  -0.37 pos  37.5 r +0.01 win 50.3 beat 9/23 | up n=19,907 pos 9 r +0.03 dn n=19,874 pos 68 r +0.00
+15m Z1G  n=  133,375 pre  -0.55 pos  31.6 r +0.02 win 50.5 beat 9/23 | up n=56,426 pos 6 r +0.04 dn n=66,036 pos 57 r +0.00
+15m Z1   n=  759,478 pre  -0.13 pos  47.1 r +0.04 win 51.1 beat 15/23 | up n=326,616 pos 23 r +0.06 dn n=297,800 pos 72 r +0.01
+15m Z2G  n=1,763,735 pre  -0.40 pos  36.0 r +0.04 win 51.0 beat 14/23 | up n=798,748 pos 14 r +0.06 dn n=656,672 pos 64 r +0.02
+15m Z2   n=2,794,399 pre  -0.32 pos  38.2 r +0.04 win 51.1 beat 19/23 | up n=1,174,566 pos 15 r +0.07 dn n=502,015 pos 67 r +0.01
+15m Z3   n=  843,457 pre  +0.17 pos  59.4 r +0.03 win 50.8 beat 9/23 | up n=320,062 pos 32 r +0.05 dn n=263,836 pos 83 r +0.00
+15m Z4   n=1,498,854 pre  -0.10 pos  48.2 r +0.03 win 50.9 beat 13/23 | up n=256,513 pos 18 r +0.07 dn n=3,501 pos 76 r -0.06
+15m Z5   n=  199,770 pre  +0.32 pos  66.2 r +0.01 win 50.3 beat 3/23 | up n=73,555 pos 35 r +0.03 dn n=91,847 pos 88 r +0.00
+15m Z6   n=  364,798 pre  -0.12 pos  46.0 r +0.02 win 50.5 beat 8/23 | up n=6,968 pos 10 r +0.05 dn n=408 pos 69 r -0.00
+15m Z7   n=  582,280 pre  +0.02 pos  54.3 r +0.01 win 50.1 beat 3/23 | 
+15m Z9   n=1,522,417 pre  +0.15 pos  59.2 r +0.02 win 50.6 beat 5/23 | up n=400,466 pos 29 r +0.06 dn n=153,266 pos 83 r -0.01
+15m Z10  n=  143,493 pre  -0.10 pos  47.7 r +0.02 win 50.7 beat 10/23 | up n=3,066 pos 16 r +0.08
+15m Z11  n=   77,067 pre  +0.27 pos  63.1 r +0.00 win 49.6 beat 3/23 | up n=32,781 pos 30 r +0.02 dn n=38,874 pos 88 r -0.02
+15m Z12  n=   70,631 pre  -0.11 pos  46.6 r +0.02 win 50.3 beat 8/23 | 
+market {'n': 20951083, 'pre': 0.03, 'pos': 53.7, 'low': 35.7, 'top': 29.3, 'r_med': 0.02, 'r_mean': 0.02, 'win': 50.7, 'worst': -0.59, 'best': 0.62, 'top_soon': 22.9, 'run_on': 1.7}
