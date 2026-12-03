@@ -33,6 +33,14 @@ const SEQ = {
   failed: { label: '✕ back in', text: 'out up, then closed back under ceiling − ½ATR (the break failed)' },
 }
 const LINE = { inside: 'rgba(251,191,36,0.9)', up: 'rgba(52,211,153,0.9)', down: 'rgba(251,113,133,0.9)' }
+// 🔁 retest quality on the LAST retest bar (user 2026-12-03 'ki, 1 da 2 gaakete'; backend bases._retest_quality). Display only:
+// BASE_RETEST_HIST_V1 0/3 — quality − other retests 2013-21 +0.85 (WEAK, block bound not clear), bad −0.67 (NULL); forward BASE_RETEST_FWD_V1.
+const RQ = { ok: { g: '✓', cls: 'text-emerald-300' }, bad: { g: '✕', cls: 'text-rose-300/90' }, mid: { g: '·', cls: 'text-slate-300' } }
+const yn = (v) => (v ? '✓' : '✗')
+const rqTitle = (q) => `რეტესტის ხარისხი (ბოლო რეტესტის ბარზე): CONSO ${yn(q.conso)} · ფასი < $89 ${yn(q.lt89)} · EMA200 იზრდება ${yn(q.ema200_up)} · 20 დღის ზრდა ${q.ret20 ?? '—'} % (≤ 9.5 % ${yn(q.ret20 != null && q.ret20 <= 9.5)})
+✓ = ოთხივე · ✕ = CONSO არა ∨ ≥ $89 ∨ EMA200 არ იზრდება · · = შუალედი
+მხოლოდ საჩვენებლად — დამტკიცებული არაა: 2013-21 ✓ სხვა რეტესტებს +0.85-ით სჯობდა (WEAK), ✕ −0.67 (NULL); forward-ტესტი 2028-12.
+✕ ≠ "არ იყიდო": დიდი შემობრუნებები (VEEV 2026-07, NTAP 2026-04 — EMA200 ჯერ ეცემოდა) ✕ ჯგუფის კუდშია.`
 const SORTS = {
   age:    { label: 'longest', fn: (a, b) => b.age - a.age },
   touch:  { label: 'most touches', fn: (a, b) => (b.floor_touches + b.ceil_touches) - (a.floor_touches + a.ceil_touches) || b.age - a.age },
@@ -326,6 +334,8 @@ function BasesView({ tf, switcher }) {
                   </span>
                   {r.seq && seqOn && <span className="text-[10px] font-mono text-sky-200/90" title={SEQ[r.seq]?.text}>
                     {SEQ[r.seq]?.label}{r.seq === 'retest' && r.retest_bars_ago != null ? ` ${r.retest_bars_ago}b ago` : ''}{r.seq === 'failed' && r.back_inside_date ? ` ${r.back_inside_date}` : ''}</span>}
+                  {r.retest_q?.q && <span className={`text-[10px] font-mono ${RQ[r.retest_q.q].cls}`} title={rqTitle(r.retest_q)}>
+                    🔁{RQ[r.retest_q.q].g}{r.retest_bars_ago != null ? ` ${r.retest_bars_ago}b` : ''}</span>}
                   {r._amd != null && <span className="text-[10px] font-mono text-amber-200/80"
                     title={`distance to AMD base ${sortKey === 'amd1' ? '① 2023-11 → 2024-12 (long, narrowed, broke down)' : '② 2024-11 → 2025-07 (three floor shakeouts, the run started here)'} in z-units — lower = more alike. Shape only; base exit direction was NULL on 20 years.`}>
                     ≈AMD{sortKey === 'amd1' ? '①' : '②'} {r._amd.toFixed(1)}</span>}

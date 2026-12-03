@@ -241,6 +241,33 @@ def _retest(b: dict, c: np.ndarray, h: np.ndarray, l: np.ndarray, i_exit: int, u
     return {"first": first, "last": last, "n": nret, "back": back}
 
 
+def _retest_quality(g: pd.DataFrame, c: np.ndarray, j: int) -> dict:
+    """🔁 ✓ / ✕ / · on the last retest bar j (BASE_RETEST_HIST_V1, seal eb1e4b8c7e59b044 → 0/3, H1 WEAK; forward BASE_RETEST_FWD_V1).
+    quality ✓ = app CONSO on the bar (combo_engine conso_2809, = lake combo_sig:CONSO) ∧ close < $89 ∧ EMA200 rising (EMA200 > its value
+    10 bars earlier) ∧ prior 20-bar return ≤ 9.5 %; bad ✕ = no CONSO ∨ close ≥ $89 ∨ EMA200 not rising; else ·. Display only:
+    2013-21 quality − other retests +0.85 (block bound did not clear), bad − others −0.67 (NULL); the big early-reversal winners
+    (VEEV 2026-07, NTAP 2026-04) sit in the ✕ group's tail. EMA200 here is warmed on the scan's 420 bars only."""
+    try:
+        import combo_engine as CE
+        df = g[["open", "high", "low", "close", "volume"]].iloc[:j + 1].reset_index(drop=True)
+        conso = bool(CE.compute_combo(df)["conso_2809"].iloc[-1])
+    except Exception:
+        conso = None
+    e = pd.Series(c[:j + 1]).ewm(span=200, adjust=False).mean().to_numpy()
+    up200 = bool(j >= 10 and e[j] > e[j - 10])
+    r20 = float(c[j] / c[j - 20] - 1) if j >= 20 and c[j - 20] > 0 else float("nan")
+    lt89 = bool(c[j] < 89)
+    if conso is None:
+        q = None
+    elif conso and lt89 and up200 and r20 <= 0.095:
+        q = "ok"
+    elif (not conso) or (not lt89) or (not up200):
+        q = "bad"
+    else:
+        q = "mid"
+    return {"q": q, "conso": conso, "lt89": lt89, "ema200_up": up200, "ret20": round(r20 * 100, 1) if np.isfinite(r20) else None}
+
+
 def _seq_stage(r: dict, rt: dict | None, n_last: int) -> str | None:
     """↓ shakeout → ↑ exit → retest (user 2026-11-09, ENLT): only bases with ≥ 1 run below the floor that came back.
     ready = still inside, price in the upper quarter · out = left up, no retest yet · retest = left up and came back to the old
@@ -317,7 +344,8 @@ def scan(tf: str = "1d", recent: int | None = None, as_of: str | None = None) ->
                   "retest_date": _ds(g, rt["first"]) if rt and rt["first"] is not None else None,
                   "retest_n": rt["n"] if rt else None,
                   "retest_bars_ago": int(n - 1 - rt["last"]) if rt and rt["last"] is not None else None,
-                  "back_inside_date": _ds(g, rt["back"]) if rt and rt["back"] is not None else None})
+                  "back_inside_date": _ds(g, rt["back"]) if rt and rt["back"] is not None else None,
+                  "retest_q": _retest_quality(g, c, rt["last"]) if rt and rt["last"] is not None and rt["back"] is None else None})
         r.update({"ticker": tk, "status": st, "close": round(float(c[-1]), 2),
                   "break_date": _ds(g, ex["i"]) if ex else None, "bars_since_break": int(n - 1 - ex["i"]) if ex else None,
                   "now_vs_box_pct": round((c[-1] / (r["ceil"] if st == "up" else r["floor"]) - 1) * 100, 1) if ex else None,
