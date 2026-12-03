@@ -1,0 +1,48 @@
+{
+ "name": "BASE_RETEST_FWD_V1",
+ "seal": "a7bdd6f52aedb32e",
+ "mode": "dry",
+ "window": [
+  "2025-01-02",
+  "2025-10-31"
+ ],
+ "lake_match": 1.0,
+ "events": {
+  "OUTER_BREAK": 838,
+  "O_FAIL": 747,
+  "DOWN_BREAK": 591,
+  "O_RETEST1": 566,
+  "O_RECLAIM": 273,
+  "O_RETEST2": 229,
+  "INNER_BREAK": 81,
+  "I_FAIL": 49,
+  "I_RETEST1": 41,
+  "I_RECLAIM": 19,
+  "I_RETEST2": 9
+ },
+ "H1": {
+  "n": 153,
+  "days": 69,
+  "tickers": 107,
+  "mean": -0.834,
+  "median": -1.968,
+  "block_bound": -3.823,
+  "day_bound": -4.202,
+  "verdict": "UNDERPOWERED",
+  "quality_M2": -0.909,
+  "other_M2": 0.052
+ },
+ "H3": {
+  "n": 480,
+  "days": 124,
+  "tickers": 411,
+  "mean": 0.81,
+  "median": 0.05,
+  "block_bound": -0.448,
+  "day_bound": -0.084,
+  "verdict": "UNDERPOWERED",
+  "break_M2": 0.356,
+  "retest_M2": 1.166
+ },
+ "secs": 547
+}

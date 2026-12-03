@@ -1,0 +1,37 @@
+{
+ "name": "BASE_RETEST_FWD_V1",
+ "sealed": "2026-12-03",
+ "protocol": "v3 forward (market-excess decides at +0.19, block bound)",
+ "user_decision": "user 2026-12-03 after BASE_RETEST_HIST_V1 (0/3: H1 WEAK +1.58 / +0.85 / +1.51, H3 WEAK +0.26 / +0.32 / +0.38, H2 NULL): 'ki, 1 da 2 gaakete' = forward-seal H1 + H3 and a display-only Bases chip",
+ "question": "On events after the seal, do first / second retests of a Bases accumulation base that are 'quality' (CONSO on the retest bar ∧ price < $89 ∧ EMA200 rising ∧ prior 20-day return ≤ 9.5 %) beat the other retests vs the market (H1), and is entering at the first retest better than at the break bar of the same base (H3)?",
+ "honesty": [
+  "Both hypotheses were chosen and measured on 2004-26 (BASE_RETEST_HIST_V1, seal eb1e4b8c7e59b044, result 78ec957b). They were WEAK there: same sign in all three windows, but the VERIFY block bound did not clear and the effects are era-bound.",
+  "This forward read is the only untouched sample."
+ ],
+ "data": {
+  "frame": "the app's nightly Analytics lake (analytics.paths.BARS) read as a Book21 frame (hist = lake): entry next open + 15 bp, Book exit (15 % stop, ATR × 12 trail, 60 bars), M2 = R2 minus the same-day mean of all eligible bars",
+  "detector": "detect_frozen.walk + bases_frozen (copies of research_out/base_retest_v1 at commit cca3d762); scales L / S, families, reclaim exactly as in BASE_RETEST_HIST_V1",
+  "frozen_sha16": {"bases_frozen.py": "f900fafa4cc6cd75", "detect_frozen.py": "97d1bde0e27d26e9"},
+  "atlas_sha16": "c310be03f68e6f25",
+  "conso": "lake atom combo_sig:CONSO on the retest bar, joined on (lake ticker, d)"
+ },
+ "definitions": {
+  "walk_start_years_before": 2,
+  "walk": "each chain with an L1000 day inside the window is walked from 2 years before the window start (base warm-up); events dated inside the window count",
+  "universe": "L1000 on the event day (lake $vol rank, close ≥ $5), Book-ok, purged in_window; primary events = the family's first break (fam_seq 1) and its retests; L / S duplicates once",
+  "quality": "conso ∧ close < 89 ∧ turn200 > 0 ∧ ret20 ≤ 0.095 (the sealed HIST definition)"
+ },
+ "windows": {"FORWARD": ["2026-12-04", "open"]},
+ "read": {"interim": "2027-12-31", "final": "2029-12-31", "power_note": "dry run 2025-01-02..2025-10-31 (mechanics only, a seen window): H1 69 days / 153 events, H3 124 days / 480 pairs in 10 months → ≥ 200 H1 days needs ~2.5-3 years; --interim may be run at any date after 2027-12-31 (descriptive)"},
+ "tests": {
+  "H1": "quality retests: M2 minus the same-day mean M2 of the other retests, side +1",
+  "H3": "paired M2(first retest, not after a reclaim) − M2(break) of the same family, dated on the retest day, side +1",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "none: both hypotheses are read once at the final read",
+ "bar": "CONFIRMED = mean ≥ +0.19 and block bound (mean block 20 days) > 0 at alpha, ≥ 200 days, ≥ 100 tickers; WEAK = ≥ +0.095 and day bound > 0; else NULL; fewer than 200 days or 100 tickers = UNDERPOWERED. The interim is descriptive only.",
+ "on_confirmed": "the Bases chip may say 'validated' and a Brain proposal (brain-proposal skill) can be prepared for the user's ✅",
+ "on_null": "the chip stays display-only with the NULL noted; nothing enters the Brain",
+ "seed": 20261124
+}
