@@ -341,6 +341,17 @@
   "verdicts": {}
  },
  {
+  "dir": "base_retest_fwd_v1",
+  "name": "BASE_RETEST_FWD_V1",
+  "sealed": "2026-12-03",
+  "seal": "447958da4ee934af",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "base_retest_hist_v1",
   "name": "BASE_RETEST_HIST_V1",
   "sealed": "2026-12-03",
