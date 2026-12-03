@@ -6,6 +6,7 @@ spine.decide() for a BUY/NO with its full chain. Read-only; isolated from the li
 """
 from __future__ import annotations
 
+REPORT_DUE_D = 80     # 📅 ≥ this many days since the last report = next quarterly report may have happened
 FEED_MAX_AGE_D = 10   # 📅 earnings_dates.json refreshes weekly; older than this = stale → gate_earnings abstains
 
 
@@ -239,6 +240,7 @@ def _bar_states(tickers: list[str]) -> dict:
         from earnings_feed import load as _eload, OUT as _eout
         _fresh = (_time.time() - _os.path.getmtime(_eout)) / 86400 <= FEED_MAX_AGE_D
         _ed = _eload() if _fresh else {}
+        _feed_day = _date.fromtimestamp(_os.path.getmtime(_eout))
         for t, st in out.items():
             ds = _ed.get(t) or []
             if not ds:
@@ -247,7 +249,13 @@ def _bar_states(tickers: list[str]) -> dict:
                 last_bar = _date.fromisoformat(str(grp[t]["date"].iloc[-1])[:10])
                 past = [d for d in ds if d <= last_bar.isoformat()]
                 if past:
-                    st["days_since_report"] = (last_bar - _date.fromisoformat(past[-1])).days
+                    _dsr = (last_bar - _date.fromisoformat(past[-1])).days
+                    # 2026-12-03 (routine): a report due (≥ REPORT_DUE_D) after the feed's last refresh is
+                    # invisible — CRDO reported 12-01, feed refreshed 11-28 → read 91 d. Unknowable → unset
+                    # (gate_earnings abstains) instead of a wrong "~90 d".
+                    if _dsr >= REPORT_DUE_D and last_bar > _feed_day:
+                        continue
+                    st["days_since_report"] = _dsr
             except Exception:
                 continue
     except Exception:

@@ -176,3 +176,11 @@ the user's explicit yes — put the question in the notes and skip to the next i
   release dates are missing for this ticker, so the 📅 window lags the real report by ~2 weeks and then reads ~80-90 d.
   Cause is OUTSIDE the Brain (the feed builder) — not changed. Brain side: no code change (the gate acts only ≤ 5 d, URBN is
   6 d past, so today's gate result is unaffected); FULL skipped URBN and said why. Proposal for the user is in the notes.
+- [x] 2026-12-03 — **📅 days_since_report read ~90 d for reports after the weekly feed refresh** (found by the routine, FULL review).
+  Evidence: CRDO dossier `days_since_report` 91 while the headlines say it reported 12-01/12-02 ("Why Credo Stock Tumbled Today");
+  data/earnings_dates.json was refreshed 11-28 (5.7 d, fresh by FEED_MAX_AGE_D 10) and its last CRDO date is 09-02. Every report
+  between the weekly refresh and the last bar is invisible, so exactly the stocks most likely inside the ≤ 5 d post-report window
+  read "~90 d". Fix (brain/live.py): when the computed value is ≥ REPORT_DUE_D (80) and the last bar is after the feed's refresh
+  day, the key stays unset (gate_earnings abstains, the dossier shows none) instead of a wrong number. Verified: CRDO 91 → unset,
+  URBN → unset, ALAB 28 / ANDG 20 / CNK 29 unchanged. gate_earnings is report-only, so no size changes. The backend process picks
+  it up at its next restart (not restarted today: report-only effect); CLI fullbook/critic packs use it from the next run.
