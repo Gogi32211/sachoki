@@ -3,6 +3,7 @@ Frame = Analytics-lake daily bars (stitched 2003-26 + app sessions; row order (t
   daily.parquet   one row per lake bar (2004-01-02 → newest), all columns CAUSAL (known at the close of d):
     tk sym d · ema34 ema89 (span N, adjust False, per chain) · p34 = open < EMA34 < close · p89 = open < EMA89 < close (= app _cross34 / _cross89)
     tz (t_sig, else z_sig) · lsig · tz_prev · gap (tz code contains 'G')   ← studio_analytics_hist.duckdb ≤ 2021 / data/studio_analytics.duckdb ≥ 2022
+    p50 = app sig_p50 (preup50: open < EMA50 < close AND NOT the same cross of EMA9 / EMA20) · cx50 = open < EMA50 < close (raw) · ema50 · p50_age k50 (added 2026-11-23)
     p34_age p89_age (bars since the last cross, 0 = today, cap 250, −1 never)
     zone (zones_v2 index active at d, −1 none; zid is set from Z0 on = causal) · z0_d · zlo zhi · zpos = (close − lo)/(hi − lo) · zage = bars since Z0
     k34 k89 (crosses counted from Z0−19 through d inside that zone) · ztype (ACC / REACC / OTHER / NA at Z0, zone_accum_v1 rule) · zdvs (down-candle volume share Z0−19..Z0)
@@ -51,9 +52,10 @@ def main():
     starts = np.r_[0, np.flatnonzero(tcode[1:] != tcode[:-1]) + 1].astype(np.int64)
     ends = np.r_[starts[1:], n].astype(np.int64); sid = np.repeat(np.arange(len(starts)), np.diff(np.r_[starts, n]))
     pos = idx - starts[sid]; log("frame", n, D.min(), D.max())
-    log("loaded"); ema = {s: pd.Series(c).groupby(sid).transform(lambda x: x.ewm(span=s, adjust=False).mean()).to_numpy() for s in (34, 89, 200)}
+    log("loaded"); ema = {s: pd.Series(c).groupby(sid).transform(lambda x: x.ewm(span=s, adjust=False).mean()).to_numpy() for s in (9, 20, 34, 50, 89, 200)}
     p34 = (o < ema[34]) & (c > ema[34]); p89 = (o < ema[89]) & (c > ema[89])
-    log("ema done")
+    cx = {s: (o < ema[s]) & (c > ema[s]) for s in (9, 20, 50)}; cx50 = cx[50]; p50 = cx50 & ~cx[9] & ~cx[20]   # = combo_engine preup50 = sig_p50
+    del ema[9], ema[20]; log("ema done")
     # ---- TZL codes from the two studio DBs (read-only), joined to the lake row number inside DuckDB
     con = duckdb.connect(); con.execute("SET memory_limit='3GB'"); con.execute("SET threads=4")
     con.execute("ATTACH '/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb' AS h (READ_ONLY)")
@@ -83,10 +85,12 @@ def main():
     pc = np.r_[np.nan, c[:-1]]; pc[starts] = np.nan; red = c < pc; csv = np.r_[0, np.cumsum(v)]; csr = np.r_[0, np.cumsum(v * red)]
     s0 = Z0 - 19; den = csv[Z0 + 1] - csv[s0]; zdvs = (csr[Z0 + 1] - csr[s0]) / np.where(den > 0, den, np.nan)
     log("zones done"); zk = np.maximum(zid, 0); inz = zid >= 0
-    c34 = np.r_[0, np.cumsum(p34)]; c89 = np.r_[0, np.cumsum(p89)]
+    c34 = np.r_[0, np.cumsum(p34)]; c89 = np.r_[0, np.cumsum(p89)]; c50 = np.r_[0, np.cumsum(p50)]
     k34 = np.where(inz, c34[idx + 1] - c34[s0[zk]], 0).astype(np.int16); k89 = np.where(inz, c89[idx + 1] - c89[s0[zk]], 0).astype(np.int16)
+    k50 = np.where(inz, c50[idx + 1] - c50[s0[zk]], 0).astype(np.int16)
     zr = np.where(inz, ZHI[zk] - ZLO[zk], np.nan)
     Dd = pd.DataFrame({"tk": tk, "sym": sym, "d": D, "ema34": ema[34].astype(np.float32), "ema89": ema[89].astype(np.float32), "p34": p34, "p89": p89,
+                       "ema50": ema[50].astype(np.float32), "p50": p50, "cx50": cx50, "p50_age": age_since(p50, starts, n), "k50": k50,
                        "tz": TZ, "lsig": LS, "tz_prev": TZp, "has_tzl": HAS,
                        "p34_age": age_since(p34, starts, n), "p89_age": age_since(p89, starts, n),
                        "zone": zid.astype(np.int32), "z0_d": np.where(inz, D[Z0[zk]], None), "zlo": np.where(inz, ZLO[zk], np.nan).astype(np.float32),
@@ -104,7 +108,7 @@ def main():
     log("written"); yr = Dd.d.str[:4]
     a = Dd[(Dd.sym == "AMD") & (Dd.d >= "2026-02-01") & (Dd.d <= "2026-04-10") & (Dd.p34 | Dd.p89)][["d", "p34", "p89", "tz", "lsig", "zone", "zpos", "k34", "k89"]]
     C = {"rows_daily": int(len(Dd)), "rows_zones": int(K), "first": Dd.d.min(), "last": Dd.d.max(), "dup_tk_d": int(Dd.duplicated(["tk", "d"]).sum()),
-         "dup_sym_d": int(Dd.duplicated(["sym", "d"]).sum()), "p34_rate": round(float(Dd.p34.mean()), 4), "p89_rate": round(float(Dd.p89.mean()), 4),
+         "dup_sym_d": int(Dd.duplicated(["sym", "d"]).sum()), "p34_rate": round(float(Dd.p34.mean()), 4), "p89_rate": round(float(Dd.p89.mean()), 4), "p50_rate": round(float(Dd.p50.mean()), 4), "cx50_rate": round(float(Dd.cx50.mean()), 4),
          "p34_and_p89_share_of_p89": round(float((Dd.p34 & Dd.p89).sum() / max(Dd.p89.sum(), 1)), 4),
          "tzl_coverage_by_year": Dd.has_tzl.groupby(yr).mean().round(3).to_dict(), "in_zone_share": round(float((Dd.zone >= 0).mean()), 4),
          "AMD_2026_crosses": a.astype(str).values.tolist(), "built": time.strftime("%Y-%m-%d %H:%M"), "secs": round(time.time() - t0_)}
