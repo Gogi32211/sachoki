@@ -289,6 +289,47 @@
   }
  },
  {
+  "dir": "ar_018_geographic_lead_lag",
+  "name": "AR_018_GEOGRAPHIC_LEAD_LAG",
+  "sealed": "2026-12-02",
+  "seal": "6987ceb5608c7405",
+  "k": 2,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "stages.VERIFY.H1_GEO_UP.": "NULL",
+   "H1_GEO_UP": "NULL",
+   "H2_GEO_DOWN": "STOP",
+   "verdict": "NULL"
+  }
+ },
+ {
+  "dir": "ar_019_underwritten_seo_424b",
+  "name": "AR_019_UNDERWRITTEN_SEO_424B",
+  "sealed": "2026-12-03",
+  "seal": "f838323225debe05",
+  "k": 1,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "H1_SEO": "STOP",
+   "verdict": "STOP"
+  }
+ },
+ {
+  "dir": "arrow_abc_fwd_v1",
+  "name": "ARROW_ABC_FWD_V1",
+  "sealed": "2026-12-02",
+  "seal": "00cbd1fce9b588fd",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {}
+ },
+ {
   "dir": "base_build_v1",
   "name": "BASE_BUILD_V1",
   "sealed": "2026-10-22",
@@ -298,6 +339,27 @@
   "pass": 0,
   "weak": 0,
   "verdicts": {}
+ },
+ {
+  "dir": "base_retest_hist_v1",
+  "name": "BASE_RETEST_HIST_V1",
+  "sealed": "2026-12-03",
+  "seal": "eb1e4b8c7e59b044",
+  "k": 3,
+  "n_verdicts": 9,
+  "pass": 3,
+  "weak": 5,
+  "verdicts": {
+   "windows.H1.MINE.": "SUPPORTED",
+   "windows.H1.VERIFY.": "WEAK (eras: 2013-17)",
+   "windows.H1.HOLDOUT.": "WEAK",
+   "windows.H2.MINE.": "SUPPORTED",
+   "windows.H2.VERIFY.": "NULL",
+   "windows.H2.HOLDOUT.": "SUPPORTED",
+   "windows.H3.MINE.": "WEAK (eras: 2008-12)",
+   "windows.H3.VERIFY.": "WEAK (eras: 2018-21)",
+   "windows.H3.HOLDOUT.": "WEAK"
+  }
  },
  {
   "dir": "basecomp_fwd_v1",
@@ -3313,6 +3375,20 @@
   }
  },
  {
+  "dir": "sector_cycle_v3",
+  "name": "SECTOR_CYCLE_V3",
+  "sealed": "2026-12-03",
+  "seal": "4027a872a5f10a22",
+  "k": null,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "runs.A_big5.": "WORSE",
+   "runs.B_big5.": "WORSE"
+  }
+ },
+ {
   "dir": "sector_etf_short_v1",
   "name": "SECTOR_ETF_SHORT_V1",
   "sealed": "2026-11-23",
@@ -3345,6 +3421,32 @@
   }
  },
  {
+  "dir": "sector_rotation_v1",
+  "name": "SECTOR_ROTATION_V1",
+  "sealed": "2026-12-03",
+  "seal": "77eabcce00af3cd9",
+  "k": null,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "WORSE"
+  }
+ },
+ {
+  "dir": "sector_rotation_v2",
+  "name": "SECTOR_ROTATION_V2",
+  "sealed": "2026-12-03",
+  "seal": "4c1ad5a4bdedddf3",
+  "k": null,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "MIXED"
+  }
+ },
+ {
   "dir": "sector_style_v1",
   "name": "SECTOR_STYLE_V1",
   "sealed": "2026-10-31",
@@ -3358,6 +3460,19 @@
    "tests.H2_sector_bull_lo_MOM.": "NULL",
    "tests.H3_sector_beyond_SPY.": "NULL",
    "tests.H4_sector_breakout.": "NULL"
+  }
+ },
+ {
+  "dir": "sector_switch_v4",
+  "name": "SECTOR_SWITCH_V4",
+  "sealed": "2026-12-03",
+  "seal": "095aab098d488e32",
+  "k": null,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "verdicts": {
+   "verdict": "WORSE"
   }
  },
  {
