@@ -595,7 +595,44 @@
   "side": "H1 −1 (first 424B1/424B4 on the CIK in 365 d, ≥ 250 prior bars, event the session after filingDate)",
   "novelty": "grep 424B/seasoned offering/SEO → nothing. I008 net_share_issuance was rejected for XBRL share-count coverage (starts 2009) — this uses filing events (2004+), a different data path. Critic: 424B4 also covers debt and secondary (selling-holder) offerings — no way to tell without text; check liquid MINE count ≥ 300 and fraction of filers that are banks/REITs (debt).",
   "priority": 3,
+  "status": "done",
+  "created": "2026-12-01",
+  "critic": "critic 2026-12-03 ACCEPT: grep 424B/seasoned offering/secondary offering/equity issu across research_out SPEC/py/LEDGER = nothing; I008 net share issuance rejected for XBRL coverage (2009+) — this is a filing-event data path covering 2004+. Different mechanism from AR_013/14/15 (activist / distress notice / self-tender): issuer market timing. Pre-seal features-only counts (--until 2012-12-31): 424B1/B4 alone 185 liquid events (< 300; B4 mostly IPOs; post-2008 SEOs go through shelf 424B5) → widened to 424B1/B4/B5 = external-financing event, 1262 events / 902 days / 777 syms 2004-12 (95-190/yr). Financial SIC 60-67 excluded pre-seal (~24 % of 424B filers in a 600-CIK probe = debt/preferred/trust units). k=1.",
+  "study": "ar_019_underwritten_seo_424b",
+  "seal": "f838323225debe05",
+  "updated": "2026-12-03 22:10",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I034",
+  "slug": "merger_arb_target",
+  "title": "Merger-arbitrage target: pending cash deal (DEFM14A merger proxy or SC TO-T third-party tender filed on the target) → the target earns the deal spread (booster)",
+  "mechanism": "Arbitrageurs who buy the target after a cash bid sell insurance against deal failure; long-only funds dump targets on announcement and arb capital is limited, so the spread is wider than the failure risk justifies. Arbs earn it from sellers who want out of the deal risk (Mitchell-Pulvino: returns like a short put). Persists through limited arb capital and the concave (crash-prone) payoff others will not hold.",
+  "source": "Mitchell & Pulvino (2001) JF 'Characteristics of risk and return in risk arbitrage'; Baker & Savasoglu (2002) JFE 'Limited arbitrage in mergers and acquisitions'; Jetley & Ji (2010) FAJ (spread decline post-2002 — the counter)",
+  "data": [
+   "submissions.zip forms DEFM14A, SC TO-T, SC 14D1 listed under the TARGET CIK (subject filings are listed, AR_013), filingDate",
+   "bars_hist_2026_stitched.parquet"
+  ],
+  "side": "H1 +1 (first DEFM14A or SC TO-T on the CIK in 365 d, liquid, event the session after filingDate)",
+  "novelty": "grep merger arb/DEFM14A/SC TO-T/risk arbitrage → only ar_015 comment (SC TO-T excluded there). Not a knob of AR_013 (13D activists, no bid) or AR_015 (issuer self-tender). Critic: (1) Book trail with 12×ATR% on a low-vol pinned stock rarely stops → A2 ≈ spread ≈ +2-5 % in 60 bars vs a matched cell — check ATR-quintile matching uses pre-deal ATR (jump inflates atr_14); (2) stock-for-stock deals carry the acquirer's beta (DEFM14A cannot tell cash vs stock) — accept as dilution; (3) delisting at deal close inside 60 bars: Book21 must handle exits on the last bar (check delist handling in the harness before sealing — if the trade is dropped, survivorship flips the sign); liquid MINE count ≥ 300.",
+  "priority": 2,
   "status": "queued",
-  "created": "2026-12-01"
+  "created": "2026-12-03"
+ },
+ {
+  "id": "I035",
+  "slug": "friday_earnings_inattention",
+  "title": "Friday earnings releases (8-K Item 2.02 filed on a Friday) under-react → drift in the direction of the release-day move (booster on positive, veto on negative)",
+  "mechanism": "Investors are less attentive on Fridays (weekend distraction), so the immediate price response to Friday earnings news is smaller and more of it arrives later as delayed drift. Inattentive holders sell good news / hold bad news too long and lose to attentive traders who trade the continuation. Persists because firms strategically release bad news on Fridays and attention is a scarce resource.",
+  "source": "DellaVigna & Pollet (2009) JF 'Investor inattention and Friday earnings announcements'; Hirshleifer, Lim & Teoh (2009) JF 'Driven to distraction' (many same-day announcements); Louis & Sun (2010) (Friday merger news)",
+  "data": [
+   "submissions.zip 8-K items 2.02 + filingDate (AR_017 path; items field from Aug 2004)",
+   "bars_hist_2026_stitched.parquet (release-day reaction = return from the close before the filing to the close of the first full session after it)"
+  ],
+  "side": "H1 +1 = Friday 2.02 release with reaction in the top same-day-pooled tercile (expanding, causal) of all 2.02 reactions; H2 −1 = Friday release with bottom-tercile reaction; event the session after the reaction day",
+  "novelty": "grep friday/dellavigna → only formation-day uses (AR_011/AR_018). EARNINGS_PROXIMITY (memory) tested PRE/POST windows for EDGE fires, not day-of-week × reaction sign. Critic: (1) after-close Friday releases react on Monday — define reaction session from filingDate only (acceptance time unknown) → reaction = close(filingDate−1) → close(first session > filingDate); (2) 8-K filing date can lag the press release by up to 4 business days → the 'Friday' tag is noisy (accept, bias to NULL); (3) the tercile cut must be expanding/causal, not full-sample; (4) liquid MINE Friday events ≥ 300 per arm (≈ 7-10 % of releases are Friday).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-03"
  }
 ]

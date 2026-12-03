@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-18 studies · {'NULL': 7, 'STOP': 11} · queue {'done': 18, 'rejected_by_critic': 12, 'queued': 3} · alpha wealth 0.005217 (start 0.025) · VERIFY tests 7
+19 studies · {'NULL': 7, 'STOP': 12} · queue {'done': 19, 'rejected_by_critic': 12, 'queued': 4} · alpha wealth 0.005217 (start 0.025) · VERIFY tests 7
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-03 22:10 | ar_019_underwritten_seo_424b | After a seasoned non-financial company files its first public-offering prospectus in a yea | STOP | H1_SEO 0.392/0.81704 |  |
 | 2026-12-02 22:13 | ar_018_geographic_lead_lag | When a stock's same-city peers in OTHER industries (2-digit SIC ≠ own) rose (fell) most ov | NULL | H1_GEO_UP 0.279/0.0218; H2_GEO_DOWN 0.385/0.9994 | H1_GEO_UP 0.395/0.0018 (0.001305) |
 | 2026-12-01 22:13 | ar_017_overdue_earnings_report | When a regular quarterly reporter has still not furnished its earnings release (8-K Item 2 | NULL | H1_OVERDUE -1.298/0.0028 | H1_OVERDUE -0.689/0.05619 (0.001631) |
 | 2026-11-30 22:10 | ar_016_turnover_variability | On the first trading day of each month, among the day's liquid names, do stocks whose coef | STOP | H1_CV_HIGH -0.204/0.15877; H2_CV_LOW -0.142/0.84243 |  |
@@ -61,4 +62,6 @@
 | I030 | done | Issuer self-tender (SC TO-I, fixed-price / Dutch-auction buyback) → post-offer drift (boos | 2 |
 | I031 | done | Overdue earnings report (no announcement by last year's same-quarter date + grace) → under | 2 |
 | I032 | done | Geographic lead-lag: firms co-headquartered in the same city but OTHER industries lead the | 2 |
-| I033 | queued | Underwritten seasoned equity offering (424B1/424B4 prospectus of an already-listed firm) → | 3 |
+| I033 | done | Underwritten seasoned equity offering (424B1/424B4 prospectus of an already-listed firm) → | 3 |
+| I034 | queued | Merger-arbitrage target: pending cash deal (DEFM14A merger proxy or SC TO-T third-party te | 2 |
+| I035 | queued | Friday earnings releases (8-K Item 2.02 filed on a Friday) under-react → drift in the dire | 2 |

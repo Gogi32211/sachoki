@@ -551,5 +551,27 @@
   },
   "wealth": 0.005217,
   "minutes": 3.3
+ },
+ {
+  "at": "2026-12-03 22:10",
+  "study": "ar_019_underwritten_seo_424b",
+  "name": "AR_019_UNDERWRITTEN_SEO_424B",
+  "idea_id": "I033",
+  "question": "After a seasoned non-financial company files its first public-offering prospectus in a year (424B1/424B4 underwritten, or 424B5 shelf take-down), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_SEO": "STOP"
+  },
+  "mine": {
+   "H1_SEO": {
+    "delta": 0.392,
+    "p_block": 0.81704,
+    "years_sign": "4/9",
+    "n": 1194
+   }
+  },
+  "verify": null,
+  "wealth": 0.005217,
+  "minutes": 1.1
  }
 ]
