@@ -1,0 +1,47 @@
+{
+ "name": "BASE_RETEST_HIST_V1",
+ "sealed": "2026-12-03",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-03: VEEV / NTAP 2026 base → break → retest → 5-step program ('ki, daiwye') → causal detector + contract PASS + MINE-only atlas (research_out/base_retest_v1) → 5-line plan (H1 quality retest, H2 bad-retest veto, H3 retest vs break entry; k = 3; VERIFY decides) → 'ki, daiwye'",
+ "question": "On 2013-21, among first / second retests of a Bases accumulation base (first break of its family, scales L/S), does the 'quality retest' (CONSO on the retest bar ∧ price < $89 ∧ EMA200 rising ∧ prior 20-day return ≤ 9.5 %) beat the other retests vs the market; is the 'bad retest' (no CONSO ∨ price ≥ $89 ∨ EMA200 not rising) a veto; and is entering at the first retest better than entering at the break bar of the same base?",
+ "honesty": [
+  "All conditions were chosen on MINE 2004-12 (research_out/base_retest_v1/ATLAS.json, COMBO_MINE.json, commit 9611fca9) among ~40 descriptive cells. MINE numbers are therefore NOT evidence and are reported only as the selection record.",
+  "MINE selection record: all retests −0.05; the 4-condition quality set +0.60 (computed with 6 conditions; leave-one-out showed 'narrow base' and 'close near level' add nothing, so they were dropped); no CONSO −1.39, ≥ $89 −2.32, EMA200 not rising −1.36; retest vs break, same families: −0.21 vs −0.46.",
+  "The prior family is NULL: SHELF_BREAK_V1 0/3 (retest MINE −0.42 / VERIFY +0.92, an era flip), SPIKE_RETEST_V1 0/3, ZONE_BREAK_FEATURES (breakouts lose; wide / ≥ $89 / extended vetoes). The VERIFY decision window is where SHELF_BREAK's retest was positive; this test does not discount that.",
+  "VERIFY 2013-21 and HOLDOUT 2022-26 outcomes of these events were never computed before the seal."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet, 2003-09-10..2026-10-28), entry next open + 15 bp, Book exit (15 % stop, ATR × 12 trail, 60 bars)",
+  "events": "research_out/base_retest_v1/data/events.parquet sha256[:16] 5771777102955c4e (detect.py at commit b730a2e7 + parts change cca3d762; contract PASS cf07a3f8: causality 300/300, exact duplicates 0)",
+  "lake": "Analytics lake (analytics.engine.Store) atom combo_sig:CONSO on the retest bar, joined on (raw symbol, d); unmatched events are excluded from H1/H2 (MINE match 0.946)",
+  "repo_head_at_seal": "4fca8fd4"
+ },
+ "definitions": {
+  "universe": "events with L1000 = true on the event day, seam = false, right_edge = false, Book21 ok, purged window membership (bk.in_window)",
+  "retests": "types O_RETEST1 and O_RETEST2 whose family break has fam_seq = 1; one row per (chain, d, type, round(level, 4)), scale L kept over S (the atlas dedupe)",
+  "quality": "conso ∧ close < 89 ∧ turn200 > 0 ∧ ret20 ≤ 0.095 — turn200 = signed bars since the sign flip of the EMA200 slope over 10 bars (atlas _ema_turn), ret20 = close / close[−20] − 1 at the retest bar",
+  "bad": "¬conso ∨ close ≥ 89 ∨ turn200 ≤ 0",
+  "pairs_H3": "families (chain, scale, fam) with fam_seq-1 OUTER_BREAK and an O_RETEST1 without after_rec, both rows Book21-ok, the RETEST row in the window; difference = M2(retest) − M2(break), dated on the retest day",
+  "outcome": "R2 = Book exit raw %; M2 = R2 minus the same-day mean R2 of all eligible bars (bk.market_excess)"
+ },
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "event date ≥ lo and its 60-bar horizon ends ≤ hi"
+ },
+ "tests": {
+  "H1": "quality retests: M2 minus the same-day mean M2 of the other retests (day_demean on the non-quality retests), side +1, VERIFY",
+  "H2": "bad retests: M2 minus the same-day mean M2 of the non-bad retests, side −1 (veto), VERIFY",
+  "H3": "paired M2(retest) − M2(break) of the same family, side +1, VERIFY",
+  "k": 3,
+  "alpha": 0.016667
+ },
+ "first_test": "H1 VERIFY mean difference < +0.19 → STOP: all three verdicts NULL (STOPPED); every number is still reported descriptively",
+ "first_test_threshold": 0.19,
+ "bar": "verdict_v3 on VERIFY: mean ≥ +0.19 on the claimed side and block bound (mean block 20 days) beyond 0 at alpha, ≥ 200 days, ≥ 100 tickers → SUPPORTED; ≥ +0.095 and day bound beyond 0 → WEAK; else NULL. HOLDOUT 2022-26 and the eras are reported; HOLDOUT sign opposite to VERIFY is flagged.",
+ "descriptive": ["raw mean / median / up %", "A2 matched excess", "price bands < $21 / $21-89 / ≥ $89", "years", "eras", "L vs S scale", "L500 subset", "VEEV / NTAP 2026 events and their H1 / H2 labels"],
+ "on_pass": "forward seal (new events from the seal date) + a Bases chip '🔁 retest ✓ / ✕' after the user's ✅",
+ "on_fail": "the vetoes stay display-only; nothing enters the Brain",
+ "seed": 20261124
+}
