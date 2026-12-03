@@ -41,6 +41,13 @@ The app's `for_ticker` merges later detections into earlier boxes, so a break th
 - **Retest:** bars since the break, depth (low / level − 1), the bar's own close location and volume ×.
 - **Flags:** seam inside the base window (|log open / prev close| ≥ log 3) and right-edge (60-bar horizon past the frame end).
 
+### Two scales, families, reclaim (added 2026-12-03 after the 3-chain calibration, BEFORE any outcome)
+- **Scale L** = the app's Bases (max_len 300). It does not see the user's NTAP Feb-Apr box: the 2025-05 … 2026-05 base (98-119.7) is longer.
+- **Scale S** = the same detector with max_len 120. It finds NTAP 95.7-107.4 (75 bars), break 2026-04-21, retest 04-23.
+- **Family:** a group that re-forms within 60 bars of a broken group and overlaps it ≥ 50 % keeps that family id. Each break raises `fam_seq`; VEEV 2026 re-broke 5 times on a rising ceiling.
+- **Atlas primary events** = fam_seq 1 and its own tracker. Later re-breaks are reported separately. L and S events with the same (chain, d, type, level) count once.
+- **After a RECLAIM** retest tracking restarts (away required again, 60 bars), flagged `after_rec`. VEEV 2026: break 06-01 → fail 06-05 → reclaim 07-01 → retest 07-09 → 07-22.
+
 ### Contract (`contract.py`, before any outcome)
 - No duplicate (chain, d, type).
 - **Causality self-test:** re-run the walk on data truncated at the event bar for a random sample of 300 events. It must reproduce the same event: same type, same level within 1e-9, 100 %.
