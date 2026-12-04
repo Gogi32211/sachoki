@@ -81,6 +81,32 @@ STATE_KEYS = ("ev_n", "evw_prev", "wk_repeat", "days_since_report", "rs_intact",
               "h1_dr", "no_vol_event", "gex_net", "month")
 
 
+import re as _re
+
+_RESULT_RX = _re.compile(r"\b(?:Q[1-4]|quarter(?:ly)?|fiscal)\b.*\b(?:earnings|results|revenue|sales|EPS)\b"
+                         r"|\b(?:earnings|EPS)\b.*\b(?:beat|beats|miss|misses|surpass\w*|top\w*|lag\w*|estimates)\b"
+                         r"|\breports?\b.*\bQ[1-4]\b", _re.I)
+_NOT_RESULT_RX = _re.compile(r"\b(?:preview|ahead of|to report|will report|what to expect|expected|set to|earnings call date|"
+                             r"scheduled|upcoming|before (?:the )?(?:report|earnings))\b", _re.I)
+
+
+def report_headline_age(tk: str, headlines: list[dict], name: str | None = None) -> int | None:
+    """Days since the newest headline that reads like this company's OWN quarterly result (a beat / miss / Q3 results line
+    naming "(TK)" or the company's first name word). 2026-12-04 (routine): the 📅 feed carries filing dates, so a report
+    released after the weekly refresh is invisible below REPORT_DUE_D too (VEEV reported 12-03, feed's last date 11-06 →
+    the dossier read 27 d). Report-only cross-check for FULL; the gate keeps the feed value."""
+    word = (name or "").split()[0].strip(",.").lower() if name else ""
+    best = None
+    for h in headlines or []:
+        txt, age = h.get("headline") or "", h.get("age_d")
+        if age is None or age < 0 or not _RESULT_RX.search(txt) or _NOT_RESULT_RX.search(txt):
+            continue
+        if f"({tk})".lower() not in txt.lower() and not (len(word) > 3 and _re.search(rf"\b{_re.escape(word)}", txt, _re.I)):
+            continue
+        best = age if best is None else min(best, age)
+    return best
+
+
 def build_many(tickers: list[str]) -> dict:
     """{ticker: dossier}. Loads the Brain's bar states once for all tickers."""
     states = {}
@@ -98,4 +124,14 @@ def build_many(tickers: list[str]) -> dict:
                    "sector": sec if isinstance(sec, str) else (sec or {}).get("sector") if isinstance(sec, dict) else None,
                    "state": {k: st.get(k) for k in STATE_KEYS if k in st},
                    "news": _news(tk), "insider": _insider(tk), "intel": _intel(tk)}
+        # 📅 headline cross-check: a result headline newer than the feed's report date = the feed missed this report
+        try:
+            rh = report_headline_age(tk, out[tk]["news"].get("headlines") or [], (out[tk]["intel"] or {}).get("name"))
+            dsr = out[tk]["state"].get("days_since_report")
+            if rh is not None and (dsr is None or rh < dsr):
+                out[tk]["state"]["report_headline_d"] = rh
+                out[tk]["state"]["report_note"] = (f"result headline {rh} d old; feed says {dsr} d" if dsr is not None
+                                                   else f"result headline {rh} d old; feed has no date")
+        except Exception:
+            pass
     return out

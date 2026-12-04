@@ -184,3 +184,12 @@ the user's explicit yes — put the question in the notes and skip to the next i
   day, the key stays unset (gate_earnings abstains, the dossier shows none) instead of a wrong number. Verified: CRDO 91 → unset,
   URBN → unset, ALAB 28 / ANDG 20 / CNK 29 unchanged. gate_earnings is report-only, so no size changes. The backend process picks
   it up at its next restart (not restarted today: report-only effect); CLI fullbook/critic packs use it from the next run.
+- [x] 2026-12-04 — **📅 a report released after the weekly feed refresh is invisible below REPORT_DUE_D too** (found by the
+  routine, FULL review). Evidence: VEEV dossier `days_since_report` 27 while the headlines dated 12-03 say "Veeva Systems (VEEV)
+  Surpasses Q3 Earnings and Revenue Estimates"; data/earnings_dates.json (refreshed 11-28) has VEEV's last date 2026-11-06 (a
+  filing date), so the 12-01 fix (≥ 80 d → unset) does not catch it. Fix (report-only, FULL side): brain/dossier.py
+  `report_headline_age()` finds the newest headline that reads like the company's OWN quarterly result (names "(TK)" or the
+  company's first name word; previews / "to report" excluded) and, when it is newer than the feed value, adds
+  `state.report_headline_d` + `report_note`; brain/critic_pack.py passes `report_age` to the critic. gate_earnings and STRICT
+  are unchanged (they keep the feed value). Verified on today's 20 candidates: only VEEV triggers (27 → headline 1 d); PHR's
+  "Misses Q3" headline in VEEV's feed is ignored (other ticker); a "to report … what to expect" headline is ignored.
