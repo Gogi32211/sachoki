@@ -1,41 +1,19 @@
 {
- "at": "2026-12-03 22:10",
- "studies": 19,
+ "at": "2026-12-04 22:10",
+ "studies": 20,
  "verdicts": {
   "NULL": 7,
-  "STOP": 12
+  "STOP": 13
  },
  "queue": {
-  "done": 19,
+  "done": 20,
   "rejected_by_critic": 12,
-  "queued": 4
+  "queued": 3
  },
  "alpha_wealth": 0.005217,
  "verify_tests": 7,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-11-29 22:11",
-   "study": "ar_015_issuer_tender_offer",
-   "name": "AR_015_ISSUER_TENDER_OFFER",
-   "idea_id": "I030",
-   "question": "After a company files its first issuer tender offer statement in a year (SC TO-I: fixed-price or Dutch-auction self-tender for its own securities), does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_TO": "STOP"
-   },
-   "mine": {
-    "H1_TO": {
-     "delta": -0.005,
-     "p_block": 0.5027,
-     "years_sign": "5/9",
-     "n": 333
-    }
-   },
-   "verify": null,
-   "wealth": 0.008157,
-   "minutes": 1.3
-  },
   {
    "at": "2026-11-30 22:10",
    "study": "ar_016_turnover_variability",
@@ -148,6 +126,28 @@
      "p_block": 0.81704,
      "years_sign": "4/9",
      "n": 1194
+    }
+   },
+   "verify": null,
+   "wealth": 0.005217,
+   "minutes": 1.1
+  },
+  {
+   "at": "2026-12-04 22:10",
+   "study": "ar_020_merger_arb_target",
+   "name": "AR_020_MERGER_ARB_TARGET",
+   "idea_id": "I034",
+   "question": "After a company becomes a takeover target (its first merger proxy PREM14A/DEFM14A, third-party tender SC TO-T, or its SC 14D9 response in a year), does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade (exit at last close if delisted at deal completion)?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_DEAL": "STOP"
+   },
+   "mine": {
+    "H1_DEAL": {
+     "delta": -0.304,
+     "p_block": 0.69166,
+     "years_sign": "3/9",
+     "n": 445
     }
    },
    "verify": null,

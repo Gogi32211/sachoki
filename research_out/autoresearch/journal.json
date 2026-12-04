@@ -573,5 +573,27 @@
   "verify": null,
   "wealth": 0.005217,
   "minutes": 1.1
+ },
+ {
+  "at": "2026-12-04 22:10",
+  "study": "ar_020_merger_arb_target",
+  "name": "AR_020_MERGER_ARB_TARGET",
+  "idea_id": "I034",
+  "question": "After a company becomes a takeover target (its first merger proxy PREM14A/DEFM14A, third-party tender SC TO-T, or its SC 14D9 response in a year), does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade (exit at last close if delisted at deal completion)?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_DEAL": "STOP"
+  },
+  "mine": {
+   "H1_DEAL": {
+    "delta": -0.304,
+    "p_block": 0.69166,
+    "years_sign": "3/9",
+    "n": 445
+   }
+  },
+  "verify": null,
+  "wealth": 0.005217,
+  "minutes": 1.1
  }
 ]

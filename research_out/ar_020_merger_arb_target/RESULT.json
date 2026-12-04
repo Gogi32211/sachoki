@@ -1,0 +1,65 @@
+{
+ "name": "AR_020_MERGER_ARB_TARGET",
+ "seal": "328d9107bafc6e1a",
+ "run_at": "2026-12-04 22:09",
+ "stages": {
+  "MINE_join": {
+   "H1_DEAL": {
+    "events": 1784,
+    "on_frame": 1784,
+    "eligible": 453
+   }
+  },
+  "MINE": {
+   "H1_DEAL": {
+    "n": 445,
+    "n_base": 4954068,
+    "arm_A2": -0.305,
+    "base_A2": -0.001,
+    "delta": -0.304,
+    "median_arm": -1.295,
+    "median_base": -1.827,
+    "p_block": 0.69166,
+    "p_day": 0.72414,
+    "years": {
+     "2004": -3.468,
+     "2005": -2.046,
+     "2006": 0.414,
+     "2007": -0.826,
+     "2008": 2.49,
+     "2009": -2.782,
+     "2010": -1.472,
+     "2011": 3.434,
+     "2012": -0.982
+    },
+    "years_sign": "3/9",
+    "years_pos": 3,
+    "max_year_share": 0.542,
+    "days": 382,
+    "tickers": 413,
+    "delta_wo_top20": -1.843,
+    "delta_trim": -0.238,
+    "bands": {
+     "$8-21": [
+      123,
+      0.16
+     ],
+     "$21-89": [
+      301,
+      -0.439
+     ],
+     ">=$89": [
+      21,
+      -1.092
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_DEAL": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.005217
+}
