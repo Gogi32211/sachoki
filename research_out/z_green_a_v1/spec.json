@@ -1,0 +1,51 @@
+{
+ "name": "Z_GREEN_A_V1",
+ "sealed": "2026-12-05",
+ "protocol": "v3 (raw % shown, market-excess / matched-control excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-05: 'xSirad magali qula Z bars aqvs ... magalquliani z baris Semdeg dadebiti santeli romlis A scorec > 10 ze. es xdeba tu ara shemobruneba' → frequency count + 5-line plan → 'ki, daiwye'",
+ "question": "After a Z bar (red; Superchart TZ code Z*) whose score A ≥ 20, does a green candle on the next session (TZ code T*) with A > 10 start a reversal — a better Book-exit return from the next open? Side + (booster).",
+ "honesty": [
+  "Prior expectation is NULL: A does not catch bottoms (A_SCORE_SUCCESS_V1: low = 20-bar minimum 13.8 % vs 13.6 % base); inside Z2G·L46, the most common high-A Z state, A does not separate (Z2G_L46_A_V1); waiting one bar after high A costs −0.28 pp (A_SCORE_CONTEXT_V1); the TZ 15m work found a 1-day reversal in daily states.",
+  "Counted before sealing (frequency only, no outcome): a high-A Z bar is followed by a green T bar about half the time (≈ any day), and ≈ 94 % of those T bars already have A > 10 — the A > 10 condition hardly filters (A is persistent). The real question is whether the green day adds anything to the high-A Z state.",
+  "A exists only from 2018-01-02 (data/row_score.parquet). Its frozen points were fitted on RAW own outcomes 2004-21 by year, so 2018-21 is in-sample for A → descriptive only. 2022-26 is out of sample for A's points and DECIDES; A's general 2022-26 level effect (top decile +0.50 h20) has been seen, which is why the decision is on matched-control DIFFERENCES (H1, H2), not on the absolute return (descriptive).",
+  "Even a SUPPORTED result here is a HOLDOUT-only result on a seen period for A; a forward seal would be needed before anything is built."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet, loaded 2004-01-02..2026-10-28); entry next open + 15 bp; Book exit (15 % stop, ATR×12 trail clip 15-60 %, 60 bars)",
+  "feat_sha16": "085c07448cde7c97",
+  "features": "research_out/z_green_a_v1/data/feat.parquet (features.py; (sym, d) 2017-12-01..2026-10-28): A, A_dec from data/row_score.parquet (sha16 7ed40d0798b968b0; N6.1 frozen points v3 sha 780d9b955008b173), tz from the zone_pcross daily store (sha16 367e09eab454e302), n_scored = scored rows of the symbol before t; joined to the frame by bk.rows_of('sym', sym, d)",
+  "contract": "CONTRACT.json PASS (second run; the first FAILED on a wrong rule — Z7 is the doji code — fixed before sealing): 0 duplicate (sym, d); join to the frame 100 % every year; liquid-500 coverage A 100 %, TZ code 85-97 %; T green 100 %, Z (without Z7) red 100 %, Z7 doji 99.9 %; every arm event is 1 session after its Z bar; warm-up drops 659 arm events; DECIDE arm 37,002 / 1,137 days / 887 tickers (c1 present on 1,117 of those days; a c2 cell for 36,049 arm rows); DESC arm 25,482 / 908 / 852",
+  "spy": "research_out/earn_e123_v1/data/spy_1d.parquet sha256[:16] 805c06ca8c4d8bd8 — descriptive only (regime split)"
+ },
+ "universe": "liquid-500 at bar t: each day the top 500 Book21-eligible rows (bk.ok) by close × avg_vol_20d (point-in-time); warm-up guard: chain age ≥ 120 bars and ≥ 20 scored rows of the symbol before t (row_score WARN: 45 % exact zeros of A on a symbol's first bars vs 12 % later); finite R2",
+ "signal": {
+  "hiZ": "the previous frame row of the same chain (t−1) has TZ code Z* and A ≥ 20",
+  "arm": "hiZ at t−1 AND bar t has TZ code T* (green) AND A(t) > 10 — event at the close of t, entry open t+1",
+  "c1": "hiZ at t−1 AND bar t has a known TZ code that is NOT T* (the high-A Z is not followed by a green bar)",
+  "c2": "bar t has TZ code T* AND A(t) > 10 AND bar t−1 has a known code and A AND bar t−1 is NOT (Z* with A ≥ 20)"
+ },
+ "outcome": "R2 = Book-exit raw %. H1/H2 decide on a matched-control difference; M_L500 = R2 − same-day liquid-500 mean is descriptive",
+ "windows": {"DESC_2018_21": ["2018-01-02", "2021-12-31"], "DECIDE_2022_26": ["2022-01-03", "2026-10-28"], "purge": "bk.in_window: event date ≥ lo and its 60-bar horizon ends ≤ hi"},
+ "decides": "DECIDE_2022_26",
+ "tests": {
+  "H1": "does the green bar add? per arm event x = R2 − mean R2 of the c1 events on the SAME day (days without c1 dropped); verdict_v3 on x, side +1",
+  "H2": "does the high-A Z before it add? per arm event x = R2 − mean R2 of the c2 events in the same day × A_dec(t) cell (same-day decile of A at bar t; cells without c2 dropped); verdict_v3 on x, side +1",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "H1 DECIDE_2022_26 mean < +0.19 → STOP: H1 NULL (STOPPED), H2 not tested (reported descriptively), 0/2",
+ "first_test_threshold": 0.19,
+ "bar": "verdict_v3 on DECIDE_2022_26: mean ≥ +0.19 and block bound (mean block 20 days) > 0 at alpha 0.025, ≥ 200 days, ≥ 100 tickers → SUPPORTED; ≥ +0.095 and day bound > 0 → WEAK; else NULL. DESC_2018_21 reported (A in-sample there).",
+ "descriptive": [
+  "H1 with the control restricted to the same day × same previous Z code",
+  "absolute lens M_L500 (raw mean / median / up %) for arm, c1, c2, T with A ≤ 10 after hiZ, and every next day after hiZ",
+  "turn = the two-bar low min(low t−1, low t) not broken by any low in t+1..t+10 / t+20 (strictly forward label): % for arm, c1, c2, all liquid-500 bars",
+  "fixed horizons h5 / h10 / h20: close t+k / (open t+1 × 1.0015) − 1 − 0.0015, raw mean / median / up %, and minus the same-day liquid-500 mean",
+  "price bands < $21 / $21-89 / ≥ $89 (H1 and absolute), years (H1, H2, absolute)",
+  "previous Z code (top 8) and T code of bar t (top 8)",
+  "A dose: A(t−1) 20-29 / 30-39 / ≥ 40 and A(t) 11-19 / 20-29 / ≥ 30",
+  "SPY regime: SPY close above / below its 200-day SMA on day t"
+ ],
+ "consequence": "Both SUPPORTED → offer a Superchart mark and a FORWARD seal (2022-26 is a seen period for A); nothing in the Brain or V4 changes without the user's ✅. Otherwise → ledger and memory; no new mark.",
+ "seed": 20261124
+}

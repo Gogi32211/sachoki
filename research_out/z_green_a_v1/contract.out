@@ -1,0 +1,18 @@
+[    1s] features {'rows': 13340950, 'dup_sym_d': 0, 'feat_sha16': '085c07448cde7c97', 'A_first': '2018-01-02', 'A_last': '2026-10-28'}
+[   47s] match all {'2017': 1.0, '2018': 1.0, '2019': 1.0, '2020': 1.0, '2021': 1.0, '2022': 1.0, '2023': 1.0, '2024': 1.0, '2025': 1.0, '2026': 1.0}
+[   47s] match A rows {'2018': 1.0, '2019': 1.0, '2020': 1.0, '2021': 1.0, '2022': 1.0, '2023': 1.0, '2024': 1.0, '2025': 1.0, '2026': 1.0}
+[   54s] L500 coverage {'2018': {'A': 1.0, 'tz': 0.8972}, '2019': {'A': 1.0, 'tz': 0.885}, '2020': {'A': 1.0, 'tz': 0.8705}, '2021': {'A': 1.0, 'tz': 0.854}, '2022': {'A': 1.0, 'tz': 0.918}, '2023': {'A': 1.0, 'tz': 0.9365}, '2024': {'A': 1.0, 'tz': 0.953}, '2025': {'A': 1.0, 'tz': 0.9614}, '2026': {'A': 1.0, 'tz': 0.9735}}
+[   70s] candle {'T_green': 1.0, 'Z_red_excl_Z7': 1.0, 'Z7_doji': 0.9992, 'Z_green_n': 32, 'T_doji': 0.0}
+[   84s] adjacency {'arm_prev_gap_sessions': {1: 63908}} warmup {'rule': 'chain age ≥ 120 bars and ≥ 20 scored rows of the symbol before t', 'arm_dropped_by_warmup': 659}
+[   86s] DESC_2018_21|arm {'n': 25482, 'days': 908, 'tickers': 852, 'per_day': 28.1}
+[   86s] DESC_2018_21|c1_hiZ_not_green {'n': 25289, 'days': 909, 'tickers': 819, 'per_day': 27.8}
+[   86s] DESC_2018_21|c2_green_A10_prev_not_hiZ {'n': 49677, 'days': 922, 'tickers': 979, 'per_day': 53.9}
+[   86s] DESC_2018_21|T_A_le10_after_hiZ {'n': 1634, 'days': 584, 'tickers': 545, 'per_day': 2.8}
+[   86s] DESC_2018_21|overlap {'days_with_arm_and_c1': 897, 'arm_cells_day_Adec': 3571, 'cells_with_c2': 3387, 'arm_rows_with_c2_cell': 24178}
+[   86s] DECIDE_2022_26|arm {'n': 37002, 'days': 1137, 'tickers': 887, 'per_day': 32.5}
+[   86s] DECIDE_2022_26|c1_hiZ_not_green {'n': 37788, 'days': 1142, 'tickers': 851, 'per_day': 33.1}
+[   86s] DECIDE_2022_26|c2_green_A10_prev_not_hiZ {'n': 73486, 'days': 1173, 'tickers': 965, 'per_day': 62.6}
+[   86s] DECIDE_2022_26|T_A_le10_after_hiZ {'n': 2132, 'days': 733, 'tickers': 626, 'per_day': 2.9}
+[   86s] DECIDE_2022_26|overlap {'days_with_arm_and_c1': 1117, 'arm_cells_day_Adec': 4214, 'cells_with_c2': 4072, 'arm_rows_with_c2_cell': 36049}
+[   87s] arm prev Z codes {'Z2G': 14656, 'Z2': 7331, 'Z1G': 3787, 'Z4': 2452, 'Z1': 2184, 'Z6': 1628, 'Z10': 1479, 'Z3': 951, 'Z5': 852, 'Z11': 817, 'Z9': 708, 'Z7': 121, 'Z12': 36}
+[   87s] CONTRACT PASS
