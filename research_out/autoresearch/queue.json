@@ -502,8 +502,12 @@
   "side": "H1 −1 (8-K with item 4.02, first in 365 d, event the session after filingDate)",
   "novelty": "grep 4.02/restatement → nothing. Critic: item field coverage in old submissions files (pre-2010 parts) and liquid count 2004-12.",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-11-27"
+  "status": "done",
+  "created": "2026-11-27",
+  "study": "ar_021_restatement_auditor_8k",
+  "seal": "2c084b069a002062",
+  "updated": "2026-12-05 22:14",
+  "verdict": "STOP"
  },
  {
   "id": "I029",
@@ -518,8 +522,11 @@
   "side": "H1 −1 (first 8-K item 4.01 in 365 d, event the session after filingDate)",
   "novelty": "grep 4.01/auditor → nothing (aabb_osc 4.01 = a number). Critic: same filing-event family as I027/I028 — accept only if I027 result does not already show the event set (overlap with NT notices); check items-field coverage pre-2010 and liquid count 2004-12 ≥ 300; Big-4 → small switches (2002-05 Andersen wave) excluded by date start 2004.",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-11-28"
+  "status": "merged",
+  "created": "2026-11-28",
+  "critic": "2026-12-05: merged into I028 study ar_021_restatement_auditor_8k as arm H2_AUDITOR (same submissions.zip 8-K items path, k=2).",
+  "study": "ar_021_restatement_auditor_8k",
+  "updated": "2026-12-05"
  },
  {
   "id": "I030",
@@ -636,7 +643,74 @@
   "side": "H1 +1 = Friday 2.02 release with reaction in the top same-day-pooled tercile (expanding, causal) of all 2.02 reactions; H2 −1 = Friday release with bottom-tercile reaction; event the session after the reaction day",
   "novelty": "grep friday/dellavigna → only formation-day uses (AR_011/AR_018). EARNINGS_PROXIMITY (memory) tested PRE/POST windows for EDGE fires, not day-of-week × reaction sign. Critic: (1) after-close Friday releases react on Monday — define reaction session from filingDate only (acceptance time unknown) → reaction = close(filingDate−1) → close(first session > filingDate); (2) 8-K filing date can lag the press release by up to 4 business days → the 'Friday' tag is noisy (accept, bias to NULL); (3) the tercile cut must be expanding/causal, not full-sample; (4) liquid MINE Friday events ≥ 300 per arm (≈ 7-10 % of releases are Friday).",
   "priority": 2,
+  "status": "rejected_by_critic",
+  "created": "2026-12-03",
+  "critic": "2026-12-05: H1 (Friday release, top-tercile reaction) is a weekday sub-cut of EARN_E123_V1 E1 (earnings reaction drift, SUPPORTED); the harness Δ vs universe∖arm cannot isolate Friday vs non-Friday at equal reaction → the arm would re-measure E1, not inattention.",
+  "updated": "2026-12-05"
+ },
+ {
+  "id": "I036",
+  "slug": "ipo_lockup_expiry",
+  "title": "IPO 180-day lock-up expiry approaching → under-performance (veto)",
+  "mechanism": "Insiders/VCs locked up for 180 days distribute into a downward-sloping demand curve at expiry; shorting low-float IPOs is costly so the predictable supply shock is not arbitraged; buyers of young IPOs lose to insiders.",
+  "source": "Field & Hanka (2001) JF; Ofek & Richardson (2000) JF; Brav & Gompers (2003) RFS",
+  "data": [
+   "submissions.zip 424B1/424B4",
+   "bars_hist_2026_stitched first bar"
+  ],
+  "side": "H1 −1",
+  "novelty": "grep lockup/IPO → nothing",
+  "priority": 2,
+  "status": "rejected_by_critic",
+  "created": "2026-12-05",
+  "critic": "2026-12-05 pre-contract features-only count: delist_v1 CIK map covers 2056 of 5330 new chains 2003-11..2012; 650 IPOs (424B1/B4 within −10..+5 d of first bar), only 203 liquid MINE events (< 300) → sure STOP. Re-open only with a fuller ticker→CIK history (e.g. EDGAR company_tickers by date)."
+ },
+ {
+  "id": "I037",
+  "slug": "acquirer_completed_deal",
+  "title": "Acquirer after completing an acquisition (8-K Item 2.01) → long-run under-performance (veto)",
+  "mechanism": "Acquirers overpay (hubris / empire building) and investors extrapolate announced synergies; as integration costs and goodwill write-downs arrive, holders lose to sellers who discount the deal. Persists because acquirers are large, liquid, story-driven and the drift is slow relative to arbitrage horizons.",
+  "source": "Loughran & Vijh (1997) JF; Rau & Vermaelen (1998) JFE; Moeller, Schlingemann & Stulz (2005) JF (citations from memory, not web-verified tonight)",
+  "data": [
+   "submissions.zip 8-K items 2.01 (completion of acquisition OR disposition) + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first 2.01 in 365 d, event the session after filingDate)",
+  "novelty": "grep acquir/2.01 → AR_020 is the TARGET side (merger arb). Critic: 2.01 also covers DISPOSITIONS (sellers) — not separable from metadata (dilution, bias to NULL); check liquid MINE count and 5/9 years (items field from 2004-08).",
+  "priority": 2,
   "status": "queued",
-  "created": "2026-12-03"
+  "created": "2026-12-05"
+ },
+ {
+  "id": "I038",
+  "slug": "pipe_unregistered_sale",
+  "title": "Private placement / unregistered equity sale (8-K Item 3.02, PIPE) → under-performance (veto)",
+  "mechanism": "PIPE issuers are firms that cannot raise public equity cheaply; the placement is priced at a discount to hedge funds that short the stock to lock in the discount; public holders lose to the placees as the short-hedging and resale overhang press the price for months.",
+  "source": "Hertzel, Lemmon, Linck & Rees (2002) JF; Brophy, Ouimet & Sialm (2009) RFS (hedge-fund PIPEs) (citations from memory)",
+  "data": [
+   "submissions.zip 8-K items 3.02 + filingDate"
+  ],
+  "side": "H1 −1 (first 3.02 in 365 d)",
+  "novelty": "grep 3.02/PIPE/private placement → nothing. Differs from AR_019 SEO (registered underwritten offer, REVERSED) by investor type and hedge-shorting channel. Critic: liquid (≥ $8, ≥ 3 M) PIPE issuers may be rare → count ≥ 300 MINE; 3.02 also covers option/warrant exercises and acquisition stock (dilution).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-05"
+ },
+ {
+  "id": "I039",
+  "slug": "peer_restatement_contagion",
+  "title": "Industry peers of a restating firm (same 3-digit SIC, ≥ $ liquid) → contagion under-performance (veto)",
+  "mechanism": "A restatement raises doubt about the earnings quality of the whole industry; investors re-price peers only gradually, especially high-accrual peers; holders of peers lose as the doubt is resolved through peers’ own disclosures.",
+  "source": "Gleason, Jenkins & Johnson (2008) TAR \"The contagion effects of accounting restatements\" (citation from memory)",
+  "data": [
+   "submissions.zip 8-K item 4.02 (AR_021 path)",
+   "company sic",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (peers in the same 3-digit SIC on the session after a first-in-365 d 4.02 filing; one event per peer per 21 sessions)",
+  "novelty": "cross-firm, different stocks from AR_021 H1. Critic: must be accepted on mechanism, NOT because of the AR_021 result (whatever it is); without accruals (XBRL from 2010) the high-accrual conditioning is impossible → whole-peer arm only; check it is not a knob of AR_003 industry lead-lag (different trigger: accounting doubt vs return momentum).",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-05"
  }
 ]

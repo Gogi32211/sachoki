@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-20 studies · {'NULL': 7, 'STOP': 13} · queue {'done': 20, 'rejected_by_critic': 12, 'queued': 3} · alpha wealth 0.005217 (start 0.025) · VERIFY tests 7
+21 studies · {'NULL': 7, 'STOP': 14} · queue {'done': 21, 'rejected_by_critic': 14, 'merged': 1, 'queued': 3} · alpha wealth 0.005217 (start 0.025) · VERIFY tests 7
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-05 22:14 | ar_021_restatement_auditor_8k | After a non-SPAC company files its first 8-K in a year announcing non-reliance on prior fi | STOP | H1_RESTATE 1.333/0.92581; H2_AUDITOR -0.494/0.24015 |  |
 | 2026-12-04 22:10 | ar_020_merger_arb_target | After a company becomes a takeover target (its first merger proxy PREM14A/DEFM14A, third-p | STOP | H1_DEAL -0.304/0.69166 |  |
 | 2026-12-03 22:10 | ar_019_underwritten_seo_424b | After a seasoned non-financial company files its first public-offering prospectus in a yea | STOP | H1_SEO 0.392/0.81704 |  |
 | 2026-12-02 22:13 | ar_018_geographic_lead_lag | When a stock's same-city peers in OTHER industries (2-digit SIC ≠ own) rose (fell) most ov | NULL | H1_GEO_UP 0.279/0.0218; H2_GEO_DOWN 0.385/0.9994 | H1_GEO_UP 0.395/0.0018 (0.001305) |
@@ -58,11 +59,15 @@
 | I025 | rejected_by_critic | Da-Liu-Schaumburg: short-term reversal of the INDUSTRY-RELATIVE 1-month return (residual)  | 2 |
 | I026 | done | Brav-Jiang-Partnoy-Thomas: post-filing drift after an SC 13D (activist ≥ 5 % stake) on the | 2 |
 | I027 | done | Late-filing notice (NT 10-K / NT 10-Q, Rule 12b-25) → post-notice under-performance (veto) | 2 |
-| I028 | queued | 8-K Item 4.02 non-reliance (restatement announcement) → post-announcement drift (veto) | 3 |
-| I029 | queued | 8-K Item 4.01 change in certifying accountant (auditor resignation / dismissal) → post-fil | 3 |
+| I028 | done | 8-K Item 4.02 non-reliance (restatement announcement) → post-announcement drift (veto) | 3 |
+| I029 | merged | 8-K Item 4.01 change in certifying accountant (auditor resignation / dismissal) → post-fil | 3 |
 | I030 | done | Issuer self-tender (SC TO-I, fixed-price / Dutch-auction buyback) → post-offer drift (boos | 2 |
 | I031 | done | Overdue earnings report (no announcement by last year's same-quarter date + grace) → under | 2 |
 | I032 | done | Geographic lead-lag: firms co-headquartered in the same city but OTHER industries lead the | 2 |
 | I033 | done | Underwritten seasoned equity offering (424B1/424B4 prospectus of an already-listed firm) → | 3 |
 | I034 | done | Merger-arbitrage target: pending cash deal (DEFM14A merger proxy or SC TO-T third-party te | 2 |
-| I035 | queued | Friday earnings releases (8-K Item 2.02 filed on a Friday) under-react → drift in the dire | 2 |
+| I035 | rejected_by_critic | Friday earnings releases (8-K Item 2.02 filed on a Friday) under-react → drift in the dire | 2 |
+| I036 | rejected_by_critic | IPO 180-day lock-up expiry approaching → under-performance (veto) | 2 |
+| I037 | queued | Acquirer after completing an acquisition (8-K Item 2.01) → long-run under-performance (vet | 2 |
+| I038 | queued | Private placement / unregistered equity sale (8-K Item 3.02, PIPE) → under-performance (ve | 2 |
+| I039 | queued | Industry peers of a restating firm (same 3-digit SIC, ≥ $ liquid) → contagion under-perfor | 3 |
