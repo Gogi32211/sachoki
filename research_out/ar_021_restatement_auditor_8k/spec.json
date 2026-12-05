@@ -1,0 +1,50 @@
+{
+ "name": "AR_021_RESTATEMENT_AUDITOR_8K",
+ "sealed": "2026-12-05",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I028",
+ "question": "After a non-SPAC company files its first 8-K in a year announcing non-reliance on prior financial statements (Item 4.02, restatement) or a change of its certifying accountant (Item 4.01), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "Both items reveal accounting trouble in a terse, low-salience 8-K. The first-day move prices the headline, but the follow-on (SEC inquiry, class action, officer exits, covenant breaches, qualified opinions, late filings) arrives over weeks; holders anchored on prior earnings and those who don't read boiler-plate items lose to informed sellers. Persists because shorting small troubled firms is costly and attention is limited.",
+ "source": "Palmrose, Richardson & Scholz (2004) JAE 'Determinants of market reactions to restatement announcements'; Hennes, Leone & Miller (2008) TAR; Shu (2000) JAE 'Auditor resignations: clientele effects and legal liability'; Whisenant, Sankaraguruswamy & Raghunandan (2003) JAR",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (8-K items field: 4.01, 4.02; filingDate; company sic)",
+  "data/cik_map.parquet = research_out/delist_v1/data/ref_tickers.parquet ticker→CIK (incl. delisted, static)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "8-K filings whose items field contains 4.02 (H1) or 4.01 (H2), listed under a CIK whose current SIC is not 6770 (blank check) and not missing. Qualifying = first such item on the CIK in the prior 365 calendar days (same-day duplicates = one). Event d = first stitched-chain bar strictly after filingDate and ≤ filingDate + 7 days, Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M). Item numbering starts 2004-08-23.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_RESTATE": {
+    "side": -1,
+    "definition": "first 8-K Item 4.02 (non-reliance / restatement) in 365 d, event the first session after the filing date → veto"
+   },
+   "H2_AUDITOR": {
+    "side": -1,
+    "definition": "first 8-K Item 4.01 (change in certifying accountant) in 365 d, event the first session after the filing date → veto"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "377a65f06ee13a46e7ee5d4c0941ee7aaac7c1e735931cf3fe4b8fdd3123a0fa",
+ "events_sha256": "faadecfb324755bcd673f3762293b8d99e5a8bd2428d65207dc029f6d4a4795d",
+ "contract": "PASS 2026-12-05 22:13 causality {'cut': '2010-06-30', 'full_before_cut': 673, 'until_before_cut': 673, 'only_full': 0, 'only_until': 0}",
+ "critic": "critic 2026-12-05 ACCEPT (I028 with I029 merged as two arms of one study, same data path): grep 4.02/4.01/restatement/auditor across research_out SPEC/py/LEDGER = nothing (aabb_osc '4.01' = a number). Same distress-filing family as AR_014 (NT 12b-25, STOP Δ −0.26 p 0.36) but a different document and mechanism (accounting error / auditor exit vs late filing), not a knob. Pre-seal features-only counts (--until 2012-12-31): H1 391 events / 292 days / 350 syms, H2 364 / 308 / 341; both concentrated 2005-07 (restatement wave) → 2008-12 thin (11-25/yr), year-consistency ≥ 5/9 is the binding risk (accepted, not redesigned). SIC 6770 excluded pre-seal (2021 SPAC warrant 4.02 wave = VERIFY contamination). Same night: I035 Friday earnings rejected (H1 = sub-cut of EARN_E123 E1 reaction drift by weekday; harness Δ vs universe cannot isolate Friday vs non-Friday), I036 IPO lock-up expiry rejected pre-contract (CIK map covers 2056/5330 new chains → 203 liquid MINE events < 300)."
+}
