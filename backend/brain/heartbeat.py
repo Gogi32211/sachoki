@@ -157,8 +157,13 @@ def _stores(C: _Checks, today: dt.date, db_max: str | None):
 
 
 def _learn(C: _Checks, today: dt.date):
-    txt = _tail(os.path.join(LOGS, "sachoki_brainlearn.log"), 60_000)
-    starts = [m.start() for m in re.finditer(r"\[(\d{4}-\d{2}-\d{2})[^\]]*\] brain_learn start", txt)]
+    # widen the tail until a run start is in it: the Saturday miner prints one ~50 KB JSON line, so a fixed 60 KB tail
+    # lost the 'start' line on 2026-12-05 and showed a clean run as 'no brain_learn run' (false red)
+    for n in (60_000, 600_000, 6_000_000):
+        txt = _tail(os.path.join(LOGS, "sachoki_brainlearn.log"), n)
+        starts = [m.start() for m in re.finditer(r"\[(\d{4}-\d{2}-\d{2})[^\]]*\] brain_learn start", txt)]
+        if starts:
+            break
     if not starts:
         C.add("learn", "red", "no brain_learn run in the log"); return
     last = txt[starts[-1]:]
