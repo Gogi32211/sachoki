@@ -1029,7 +1029,7 @@
    "flags": [
     "one year > 25 % of the edge"
    ],
-   "verdict": "SUPPORTED",
+   "verdict_v3_label": "SUPPORTED",
    "B2_M2": 0.205,
    "B2_M2_median": -1.591,
    "B1_M2": 0.041,
@@ -1119,7 +1119,7 @@
    "flags": [
     "works only in some eras"
    ],
-   "verdict": "WEAK (eras: 2013-17)",
+   "verdict_v3_label": "WEAK (eras: 2013-17)",
    "B2_M2": 0.159,
    "B2_M2_median": -1.019,
    "B1_M2": 0.117,
@@ -1169,5 +1169,14 @@
   "H2": "NULL (STOPPED; descriptive FAIL)"
  },
  "BUILD": false,
- "secs": 119
+ "secs": 119,
+ "final": {
+  "H1": {
+   "verdict": "NULL (STOPPED by the first test)"
+  },
+  "H2": {
+   "verdict": "NULL (STOPPED; descriptive FAIL)"
+  },
+  "note": "official sealed verdicts; per-window and descriptive verdict_v3 labels renamed verdict_v3_label (2026-12-05) so the ledger does not count a descriptive SUPPORTED / WEAK as a PASS"
+ }
 }
