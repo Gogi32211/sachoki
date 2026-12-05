@@ -1,0 +1,6 @@
+[    4s] features {'rows': 32689523, 'chains': 21269, 'buy': 425345, 'sell': 434357, 'self_parity': '20/20', 'd_min': '2003-09-10', 'd_max': '2026-10-28', 'st_sha16': 'd9e1a495ff2c4028', 'dup_ticker_d': 0}
+[   46s] align {'rows_equal': True, 'ticker_equal': True, 'd_equal': True}
+[   47s] causality {'checked': 300, 'mismatch': 0}
+[   62s] counts {'MINE_L500': {'fires': 15015, 'days': 1922, 'tickers': 1272, 'per_day': 7.8, 'bad_print_prior10': 12}, 'MINE_ALL': {'fires': 67579, 'days': 2185, 'tickers': 4958, 'per_day': 30.9, 'bad_print_prior10': 47}, 'VERIFY_L500': {'fires': 15865, 'days': 2050, 'tickers': 1230, 'per_day': 7.7, 'bad_print_prior10': 1}, 'VERIFY_ALL': {'fires': 80536, 'days': 2212, 'tickers': 5705, 'per_day': 36.4, 'bad_print_prior10': 8}, 'HOLDOUT_L500': {'fires': 8640, 'days': 1062, 'tickers': 913, 'per_day': 8.1, 'bad_print_prior10': 0}, 'HOLDOUT_ALL': {'fires': 46329, 'days': 1145, 'tickers': 4804, 'per_day': 40.5, 'bad_print_prior10': 30}}
+[   81s] cross_build {'L500_rows_2022_26': 572527, 'matched': 572527, 'close_identical': 1.0, 'trend_agree': 1.0, 'buy_agree_given_buy': 1.0}
+[   81s] PASS

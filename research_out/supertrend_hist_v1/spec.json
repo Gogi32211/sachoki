@@ -1,0 +1,41 @@
+{
+ "name": "SUPERTREND_HIST_V1",
+ "sealed": "2026-12-05",
+ "protocol": "v3 (raw % shown, market-excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-05 pasted the Pine v4 'Supertrend' (KivancOzbilgic) → explanation → 'ki, gatesté supertrend buy 20 wlianze' → 5-line plan → 'ki, daiwye'",
+ "question": "Does the Supertrend(10, 3, Wilder ATR, hl2) BUY flip — trend −1 → 1 at the close of bar t — give a better Book-exit return than the same day's liquid-500 market? Side + (booster).",
+ "honesty": [
+  "Prior expectation is NULL or negative: the flip fires after a ~3-ATR rise off a low (strength-chase); the book's entry-timing work found pullbacks win and strength-chase loses (project_entry_timing, CURVE_V1/POSTRUN_V1).",
+  "Supertrend has no parameter fitted on our data (defaults 10 / 3 from the user's script), so HOLDOUT 2022-26 is out of sample too; it is reported, VERIFY decides.",
+  "Arm sizes were counted before sealing (CONTRACT.json: VERIFY L500 15,865 fires / 2,050 days / 1,230 tickers) — no outcome read.",
+  "The planned TradingView parity was NOT run: TradingView was in active use (the chart symbol changed between calls) and the read-only community script could not be added as a temporary study; nothing in the user's layout was changed and the editor text was restored. Algorithmic parity is the self-parity of the numba loop against a plain line-by-line transliteration of the user's Pine (20/20 chains, exact). The cross-build check against the analytics lake is NOT independent (same price data: close identical 100 %)."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (bars_hist_2026_stitched.parquet, 2003-09-10..2026-10-28); entry next open + 15 bp; Book exit (15 % stop, ATR×12 trail clip 15-60 %, 60 bars)",
+  "features": "research_out/supertrend_hist_v1/data/st.parquet sha256[:16] d9e1a495ff2c4028 (features.py: the user's Pine v4 transliterated; tr(true), rma seeded by sma(10), nz semantics, na comparisons false); row-aligned with the Book21 frame",
+  "contract": "CONTRACT.json PASS: 0 duplicate (ticker, d); self-parity 20/20; causality 0/300 mismatches on series truncated at t; row alignment exact; bad print in the 10 bars before a VERIFY L500 flip: 1 of 15,865",
+  "spy": "research_out/earn_e123_v1/data/spy_1d.parquet sha256[:16] 805c06ca8c4d8bd8 (OHLC 2003-09-10..2026-10-28) — descriptive only (regime split, own-exit benchmark)"
+ },
+ "universe": "liquid-500: each day the top 500 Book21-eligible rows (bk.ok) by close × avg_vol_20d (point-in-time); the full eligible universe is descriptive",
+ "signal": "buy = trend[t] == 1 and trend[t−1] == −1, at least 50 bars into the ticker chain (warm-up)",
+ "outcome": "R2 = Book-exit raw %; DECIDES: M_L500 = R2 − the same-day mean R2 of all liquid-500 eligible rows; A2 (date × band × ATR-quintile) descriptive",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "bk.in_window: event date ≥ lo and its 60-bar horizon ends ≤ hi"},
+ "tests": {"H1": "Buy-flip L500 fires: verdict_v3 on M_L500, side +1, VERIFY decides", "k": 1, "alpha": 0.05},
+ "first_test": "H1 VERIFY mean M_L500 < +0.19 → STOP: H1 NULL (STOPPED); every number is still reported descriptively",
+ "first_test_threshold": 0.19,
+ "bar": "verdict_v3 on VERIFY: mean ≥ +0.19 and block bound (mean block 20 days) > 0 at alpha, ≥ 200 days, ≥ 100 tickers → SUPPORTED; ≥ +0.095 and day bound > 0 → WEAK; else NULL. MINE, HOLDOUT and the 5 eras are reported; HOLDOUT sign opposite to VERIFY is flagged.",
+ "descriptive": [
+  "MINE / HOLDOUT / ALL 2004-26 verdict_v3 numbers, eras, years, raw mean / median / up %, A2",
+  "price bands < $21 / $21-89 / ≥ $89, mean and median",
+  "full eligible universe (M2 = R2 − same-day mean of all eligible rows)",
+  "state lens: any L500 bar with trend == 1, and with trend == −1",
+  "development lens: bar 1 / 2 / 3 / 5 after the flip while still trend == 1",
+  "momentum-matched contrast: flip bars minus non-flip L500 bars in the same day × ATR-quintile × ret10-quintile cell (flip-weighted)",
+  "Sell flips (side −) on L500",
+  "SPY regime: SPY close above / below its 200-day SMA on day t",
+  "h20 fixed horizon: close t+20 / (open t+1 × 1.0015) − 1 − 0.0015 minus the same-day L500 mean",
+  "Supertrend's own exit on the same fires: entry next open + 15 bp, exit next open after the first Sell flip − 15 bp (cap 250 bars, series end → last close); raw, SPY open-to-open over the same dates, win %, median hold; Book exit raw on the same fires beside it"
+ ],
+ "consequence": "SUPPORTED → offer a Superchart / Ultra display mark and a forward seal; nothing in the Brain changes without the user's ✅. NULL → recorded in the ledger and memory; Supertrend stays a chart tool.",
+ "seed": 20261124
+}
