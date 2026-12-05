@@ -1,0 +1,15 @@
+[    34s] fires after vetoes from 2008-02 3942253
+[    36s] B1 setups 41 | B2 fires 1831006 B1 fires 1163799 | z missing on B2 0
+[    46s] H2 MINE B1 {'cagr': -3.17, 'sharpe': 0.008, 'max_dd': -50.42, 'n_trades': 262, 'mean_trade': -0.11, 'win': 45.0, 'avg_open': 9.7}
+[    46s] H2 MINE B2 {'cagr': -0.77, 'sharpe': 0.084, 'max_dd': -56.34, 'n_trades': 253, 'mean_trade': 0.03, 'win': 47.8, 'avg_open': 9.69}
+[    46s] H2 MINE B2_KALMAN {'cagr': -5.96, 'sharpe': -0.13, 'max_dd': -64.19, 'n_trades': 260, 'mean_trade': -0.76, 'win': 43.8, 'avg_open': 9.67}
+[    46s] H2 MINE VOLTGT {'sharpe': 0.282, 'cagr': 3.18, 'max_dd': -30.21} SPY {'sharpe': 0.159, 'cagr': 0.74, 'max_dd': -52.39} diff bp 0.69 lb -4.204 PASS False
+[    46s] H2 VERIFY B1 {'cagr': 3.55, 'sharpe': 0.279, 'max_dd': -35.75, 'n_trades': 424, 'mean_trade': 0.82, 'win': 50.0, 'avg_open': 9.74}
+[    46s] H2 VERIFY B2 {'cagr': 4.01, 'sharpe': 0.303, 'max_dd': -55.69, 'n_trades': 431, 'mean_trade': 1.1, 'win': 49.7, 'avg_open': 9.72}
+[    46s] H2 VERIFY B2_KALMAN {'cagr': 8.53, 'sharpe': 0.559, 'max_dd': -39.26, 'n_trades': 416, 'mean_trade': 2.19, 'win': 53.6, 'avg_open': 9.66}
+[    71s] H2 placebo {'cagr_p10_med_p90': [-0.11, 3.08, 7.51], 'sharpe_p10_med_p90': [0.091, 0.255, 0.48]}
+[    71s] H2 VERIFY VOLTGT {'sharpe': 0.959, 'cagr': 11.82, 'max_dd': -17.04} SPY {'sharpe': 0.844, 'cagr': 13.45, 'max_dd': -34.1} diff bp 0.177 lb -3.244 PASS False
+[   116s] H1 MINE {'n': 298780, 'days': 1173, 'tickers': 3578, 'mkt_mean': 0.21, 'mkt_median': -1.323, 'block_bound': 0.061, 'day_bound': 0.124, 'years_sign': '3/5', 'verdict': 'SUPPORTED', 'B2_M2': 0.205, 'B1_M2': 0.041, 'B2_only_x': 0.447, 'B2_shared_x': -0.008}
+[   119s] H1 VERIFY {'n': 662927, 'days': 2134, 'tickers': 5229, 'mkt_mean': 0.126, 'mkt_median': -0.928, 'block_bound': -0.003, 'day_bound': 0.058, 'years_sign': '6/9', 'verdict': 'WEAK (eras: 2013-17)', 'B2_M2': 0.159, 'B1_M2': 0.117, 'B2_only_x': 0.157, 'B2_shared_x': 0.089}
+[   119s] first test {'H1_VERIFY_mean': 0.126, 'threshold': 0.19, 'stop': True}
+[   119s] verdicts {'H1': 'NULL (STOPPED by the first test)', 'H2': 'NULL (STOPPED; descriptive FAIL)'} BUILD False
