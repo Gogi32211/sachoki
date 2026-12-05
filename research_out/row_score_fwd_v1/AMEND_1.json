@@ -1,0 +1,34 @@
+{
+ "name": "ROW_SCORE_FWD_V1 — AMENDMENT 1 (early decisive look)",
+ "sealed": "2026-12-05",
+ "parent_seal": "8848ee3034160b8a",
+ "user_decision": "user 2026-12-05: '2 weli lodini cota azrs moklebuli mechveneba' → proposal (make the 2027-07-01 read decisive, alpha split over two looks) → 'ki, daamate'",
+ "why_clean": "amended before any forward outcome exists: the first signal day is 2026-12-01 and its 20-bar exit matures about 2026-12-30; read.py has not been run on any forward day. The power check behind this amendment used only already-seen days 2022-01-03..2026-10-30.",
+ "change": "two looks instead of one. Everything else in spec.json (frozen points and scorer hashes, data, outcomes, measure, k = 3, H_A / H_B / H_C, decision) is unchanged.",
+ "alpha_per_look": 0.008333333333333333,
+ "alpha_rule": "Bonferroni over the two looks: 0.05 / 3 hypotheses / 2 looks, one-sided, for every block / day bound at both looks",
+ "early": {
+  "opens": "2027-07-01",
+  "signal_days": ["2026-12-01", "2027-05-31"],
+  "maturity": "read.py refuses unless the last signal day has 20 later sessions in the bars (every exit matured)",
+  "bar": "per hypothesis: SUPPORTED iff pooled day delta >= +0.5 pp AND block bound > 0 at alpha_per_look AND >= 4 of the 6 signal months with a positive monthly mean day delta AND >= 120 signal days; otherwise CONTINUE (no early NULL / WEAK, no futility stop)",
+  "months_pos_min": 4,
+  "days_min": 120,
+  "output": "EARLY.json"
+ },
+ "final": {
+  "opens": "2028-01-03",
+  "signal_days": ["2026-12-01", "2027-11-30"],
+  "bar": "a hypothesis SUPPORTED at the early look stays SUPPORTED (its final numbers are descriptive). Every other hypothesis: the original spec.json bar with alpha_per_look — SUPPORTED = delta >= +0.5 AND block bound > 0 AND >= 8/12 months AND >= 200 days; WEAK = delta > 0 AND block bound > 0; else NULL. If EARLY.json does not exist at the final read, alpha_per_look still applies.",
+  "output": "RESULT.json"
+ },
+ "interim": "the old descriptive --interim read (on/after 2027-07-01) is superseded by the early look on the same date",
+ "decision": "unchanged from spec.json: H_A SUPPORTED (early or final) → a Brain proposal (brain-proposal skill) for the user's ✅, nothing changes automatically; note beside it that A_EDGE_V1 (descriptive 2022-26) found A adds nothing inside EDGE fires.",
+ "power_seen_2022_26": {
+  "note": "descriptive, already-seen days, same measure as read.py (score A, exit A); effect = 2022-26 pooled day delta +1.44; 'half' = each window's series shifted down by half its mean",
+  "6_months_alpha_per_look": {"windows": 53, "pass_full": 0.943, "pass_half": 0.208, "only_fail_full": "start 2023-11: delta +0.44, bound -0.11"},
+  "12_months_alpha_per_look": {"windows": 47, "pass_full": 1.0, "pass_half": 0.489},
+  "12_months_original_alpha": {"pass_full": 1.0, "pass_half": 0.638},
+  "trade_off": "if the effect holds, the answer comes at month 7 instead of 13; if it halves, the overall chance of SUPPORTED drops from ~0.64 to ~0.5"
+ }
+}

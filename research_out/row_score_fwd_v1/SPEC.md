@@ -79,3 +79,38 @@ Dry run of this `read.py` on the seen window 2025-01-02 to 2025-10-31 (same-day 
 | C | +0.01 | | |
 
 B and C are weak on recent data.
+
+## Amendment 1 — early decisive look (sealed 2026-12-05, `AMEND_1.json`)
+
+**User:** "2 weli lodini cota azrs moklebuli mechveneba" → proposal → "ki, daamate".
+
+**Why it is clean.** It was made before any forward outcome existed. The first signal day is 2026-12-01, and its 20-bar exit matures
+about 2026-12-30. `read.py` has not been run on any forward day. `spec.json` and its seal `8848ee3034160b8a` are unchanged. The
+amendment has its own seal (sha256 of `AMEND_1.json`), which `read.py` asserts with `--amend <seal16>`.
+
+**Two looks instead of one.** Every bound at both looks uses α = 0.05 / 3 / 2 = 0.0083 one-sided (Bonferroni over the two looks).
+
+| Look | Opens | Signal days | Rule | Output |
+|---|---|---|---|---|
+| **Early** (`--early`) | 2027-07-01 | 2026-12-01 .. 2027-05-31 | SUPPORTED iff all of: Δ ≥ +0.5 pp, block bound > 0, ≥ 4/6 months positive, ≥ 120 days. Otherwise CONTINUE: there is no early NULL and no futility stop. Refuses unless every exit has matured. | `EARLY.json` |
+| **Final** (default) | 2028-01-03 | 2026-12-01 .. 2027-11-30 | Anything SUPPORTED early stays SUPPORTED. The rest use the original bar at α 0.0083. | `RESULT.json` |
+
+The old descriptive interim read on 2027-07-01 is superseded by the early look. Everything else is unchanged: the frozen points
+and scorer, data, outcomes, measure, k = 3, the hypotheses, and the decision. An H_A SUPPORTED result leads to a Brain proposal
+for the user's ✅. It notes that A_EDGE_V1 (descriptive) found that A adds nothing inside EDGE fires.
+
+**Power, from already-seen data.** The window is 2022-01..2026-10, using score A with exit A and the same measure. The pooled
+2022-26 effect is +1.44.
+- **6-month windows at α 0.0083:** 94 % pass at the full effect and 21 % at half. The only full-effect fail started in 2023-11 (+0.44, bound −0.11).
+- **12 months at α 0.0083:** 100 % / 49 %. The original single look at α 0.0167 gave 100 % / 64 %.
+- **Trade-off:** if the effect holds, the answer arrives at month 7 instead of 13. If it halves, the overall chance of SUPPORTED falls from about 0.64 to about 0.5.
+
+**Code check on seen days** (`DRY_2025-01-02_2025-06-30.json`, no verdict meaning):
+- A: Δ +1.28, bound +0.65, 6/6 months, 122 days → the early rule says SUPPORTED.
+- B: −0.03 → CONTINUE.
+- C: +0.19 → CONTINUE.
+
+**Refusal paths tested:**
+- `--amend` is missing.
+- The amendment seal is wrong.
+- `--early` is run before 2027-07-01.

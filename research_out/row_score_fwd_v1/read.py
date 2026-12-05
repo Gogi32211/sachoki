@@ -1,6 +1,8 @@
 """ROW_SCORE_FWD_V1 — forward read. usage:
-  backend/.venv/bin/python research_out/row_score_fwd_v1/read.py <seal16> [--interim | --dry LO HI]
-final (default) opens 2028-01-03 · --interim opens 2027-07-01 (descriptive) · --dry LO HI = code check on SEEN days (no verdict meaning)."""
+  backend/.venv/bin/python research_out/row_score_fwd_v1/read.py <seal16> --amend <amend16> [--early | --interim | --dry LO HI]
+final (default) opens 2028-01-03 · --early opens 2027-07-01 (AMEND_1: DECISIVE for SUPPORTED, signals 2026-12-01..2027-05-31)
+· --interim (descriptive, superseded by --early) · --dry LO HI = code check on SEEN days (no verdict meaning).
+AMEND_1.json (2026-12-05): two looks, alpha 0.05/3/2 at both; --amend <sha256(AMEND_1.json)[:16]> is required while it exists."""
 import os, sys, json, hashlib, time, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); RO = os.path.dirname(H); ROOT = os.path.dirname(RO)
 SEAL = hashlib.sha256(open(f"{H}/spec.json", "rb").read()).hexdigest()[:16]; assert SEAL == sys.argv[1], SEAL
@@ -15,15 +17,26 @@ from numba import njit
 from analytics import paths
 from book2 import Book21, block_bound, day_bound
 
+AM = None                                                                      # AMEND_1 (2026-12-05): early decisive look, alpha split
+if os.path.exists(f"{H}/AMEND_1.json"):
+    assert "--amend" in sys.argv, "AMEND_1.json exists → pass --amend <seal16>"
+    A16 = hashlib.sha256(open(f"{H}/AMEND_1.json", "rb").read()).hexdigest()[:16]
+    assert A16 == sys.argv[sys.argv.index("--amend") + 1], f"amendment seal mismatch ({A16})"
+    AM = json.load(open(f"{H}/AMEND_1.json")); assert AM["parent_seal"] == SEAL
+
 today = time.strftime("%Y-%m-%d")
-mode = "dry" if "--dry" in sys.argv else "interim" if "--interim" in sys.argv else "final"
+mode = "dry" if "--dry" in sys.argv else "early" if "--early" in sys.argv else "interim" if "--interim" in sys.argv else "final"
 if mode == "dry":
     lo, hi = sys.argv[sys.argv.index("--dry") + 1: sys.argv.index("--dry") + 3]
+elif mode == "early":
+    assert AM is not None, "--early needs AMEND_1.json"
+    assert today >= AM["early"]["opens"], f"early read opens {AM['early']['opens']}"; lo, hi = AM["early"]["signal_days"]
 elif mode == "interim":
     assert today >= "2027-07-01", "interim opens 2027-07-01"; lo, hi = SP["windows"]["FORWARD"]
 else:
     assert today >= "2028-01-03", "final read opens 2028-01-03"; lo, hi = SP["windows"]["FORWARD"]
-K = 3; ALPHA = 0.05 / K; S = 0.0015; SEED = 20261124
+K = 3; ALPHA = AM["alpha_per_look"] if AM else 0.05 / K; S = 0.0015; SEED = 20261124
+EARLY = json.load(open(f"{H}/EARLY.json")) if (AM and mode == "final" and os.path.exists(f"{H}/EARLY.json")) else None
 
 
 @njit(cache=False)
@@ -50,6 +63,9 @@ RS = pd.read_parquet(f"{ROOT}/data/row_score.parquet", columns=["sym", "d", "A",
 RS = RS[(RS.d >= lo) & (RS.d <= hi)].reset_index(drop=True)
 BR = pd.read_parquet(paths.BARS, columns=["sym", "d", "close", "atr_14"]); BR["d"] = BR.d.astype(str)
 D_last = BR.d.max()
+if mode == "early":                                                            # every exit of the early window must have matured
+    cal = np.sort(BR.d.unique()); k_hi = int(np.searchsorted(cal, hi, side="right")) - 1
+    assert k_hi + 20 <= len(cal) - 1, f"early window not matured (last bar {D_last})"
 bk = Book21(first="2004-01-02", last=D_last, hist=paths.BARS)
 assert len(bk.o) == len(BR), "Book21 rows not aligned with bars_1d"
 pos = pd.Series(np.arange(len(BR)), index=pd.MultiIndex.from_arrays([BR.sym, BR.d]))
@@ -81,8 +97,8 @@ def day_deltas(df, s, by=("d",)):
     return (g[9] - g[0]).dropna(), df
 
 
-out = {"name": SP["name"], "seal": SEAL, "mode": mode, "window": [lo, hi], "read_on": today, "data_last_bar": D_last,
-       "note": "scores recomputed at read time from the frozen points (no per-night snapshot)"}
+out = {"name": SP["name"], "seal": SEAL, "amend_seal": A16 if AM else None, "alpha": ALPHA, "mode": mode, "window": [lo, hi],
+       "read_on": today, "data_last_bar": D_last, "note": "scores recomputed at read time from the frozen points (no per-night snapshot)"}
 for s in "ABC":
     dd, df = day_deltas(RS, s)
     if len(dd) < 20:
@@ -108,8 +124,15 @@ for s in "ABC":
     b10 = np.minimum((q * 10).apply(np.floor), 9).astype(int); yp = sub.groupby(b10)["r" + s].mean()
     rec["year_pooled_delta"] = round(float(yp[9] - yp[0]), 3)
     need = 8                                                                   # of the 12 signal months
-    if mode != "final":
+    early_ok = bool(AM and mean >= 0.5 and bb > 0 and int((mon > 0).sum()) >= AM["early"]["months_pos_min"] and len(dd) >= AM["early"]["days_min"])
+    if AM:
+        rec["early_rule"] = "SUPPORTED" if early_ok else "CONTINUE"
+    if mode == "early":
+        rec["verdict"] = "SUPPORTED (early look)" if early_ok else "CONTINUE (decided at the final read)"
+    elif mode != "final":
         rec["verdict"] = f"DESCRIPTIVE ({mode})"
+    elif EARLY and str(EARLY.get("H_" + s, {}).get("verdict", "")).startswith("SUPPORTED"):
+        rec["verdict"] = "SUPPORTED (early look; final numbers descriptive)"
     elif mean >= 0.5 and bb > 0 and int((mon > 0).sum()) >= need and len(dd) >= 200:
         rec["verdict"] = "SUPPORTED"
     elif mean > 0 and bb > 0:
@@ -117,8 +140,8 @@ for s in "ABC":
     else:
         rec["verdict"] = "NULL"
     out["H_" + s] = rec
-    print(s, {k: rec[k] for k in ("days", "delta", "block_bound", "months_pos", "factor_free_delta", "year_pooled_delta", "verdict")}, flush=True)
+    print(s, {k: rec[k] for k in ("days", "delta", "block_bound", "months_pos", "factor_free_delta", "year_pooled_delta", "verdict")}, rec.get("early_rule"), flush=True)
 
-fn = {"final": "RESULT.json", "interim": "INTERIM.json", "dry": f"DRY_{lo}_{hi}.json"}[mode]
+fn = {"final": "RESULT.json", "early": "EARLY.json", "interim": "INTERIM.json", "dry": f"DRY_{lo}_{hi}.json"}[mode]
 json.dump(out, open(f"{H}/{fn}", "w"), indent=1, ensure_ascii=False)
 print("wrote", fn)
