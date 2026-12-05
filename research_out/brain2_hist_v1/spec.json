@@ -1,0 +1,46 @@
+{
+ "name": "BRAIN2_HIST_V1",
+ "sealed": "2026-12-05",
+ "protocol": "v3 (market-excess decides at +0.19, block bound, eras reported not required)",
+ "user_decision": "user 2026-12-05: 'momismine da brain2 rom gavaketot damatebit? sadac analiticsidanac aiRebs xolme codnas?' → 5-line plan (historical sealed test before building) → 'ki, daiwye'",
+ "question": "Does a 10-slot account whose setups are CHOSEN and ORDERED by the Analytics Center's point-in-time knowledge (Brain2: 20-year factor-free long-run level > 0, static class, ordered by the weather-aware F6 ensemble forecast) beat the Brain1 rule (today's registry live setups ordered by tier → registry median → ev_n) on the same 2004-21 hist fires with the same execution?",
+ "honesty": [
+  "Related closed tests: CORE_ACCOUNT_HIST_V1 (setup selection by the other half's mean, 0/3), RANK_POOL_V1 (nothing ranks inside the pool), REGIME_ANALOG_V1 (regime routing 0/6). New here: point-in-time Kalman beliefs on the factor-free outcome (A_idio), the static/variable class and the prequential F6 ensemble (regime + factor + context forecasters).",
+  "Brain1's registry and tiers were designed on 2021-26 → out of sample on 2013-21, like Brain2's beliefs (point-in-time).",
+  "F6_ensemble is today's tournament champion, chosen on the 2017-26 leaderboard, which overlaps VERIFY → a Kalman-ordered Brain2 variant is reported descriptively.",
+  "Nothing in this spec was tuned on outcomes: thresholds (longrun_idio > 0, days ≥ 100, static) are round a-priori values; the arm sizes were counted before sealing (VERIFY B2 775,649 ticker-days / 2,194 days / 5,677 tickers, B1 551,061; overlap 42.8 % of B2) — no outcome was read."
+ ],
+ "data": {
+  "fires": "research_out/phase2_hist_v1/gates_hist.parquet (setup × ticker × day, 5,628,009 rows, 2004-01-02..2021-09-30, 120 setups)",
+  "contract": "research_out/brain2_hist_v1/CONTRACT.json PASS (0 duplicates; 90/120 setups mapped to beliefs = 99.6 % of fires; beliefs point-in-time: 0 decreasing settled-day counts, 360/360 settled-only vs the lake atoms; F6 coverage 100 %; Book21 join by series 100 %)",
+  "vetoes": "shared execution layer for BOTH arms, exactly CORE_ACCOUNT_HIST_V1: G1 sub-200, G3 vol-extreme, G4 Hurst > 0.65, G5 pinned, no MTF echo (covered tickers), ev_n ≤ 1",
+  "beliefs": "analytics lake beliefs.parquet (N5.1 filtered Kalman, monthly snapshots from 2008-01-31), signal 'EDGE:<label>'; label map: exact, else strip ' 🟡watch'",
+  "forecast": "analytics lake tournament.parquet, F = F6_ensemble, columns mu / sd only (prequential walk-forward)",
+  "snapshot_rule": "a fire on day d uses the latest snapshot as_of < d"
+ },
+ "arms": {
+  "B1": "Brain1 rule: setups whose label is a registry live signal edge today (brain.live.er_registry_cols via edge_replay.SETUPS; 41 setups); ordering within a day: tier (core first), −registry median, −ev_n (= CORE_ACCOUNT_HIST_V1 'ALL')",
+  "B2": "Brain2 rule: any of the 120 setups whose EDGE belief at the snapshot has longrun_idio > 0 AND cls == 'static' AND days ≥ 100; ordering within a day: z = mu / sd of F6_ensemble at (snapshot, EDGE:label) descending, then −ev_n; a ticker-day in several eligible setups keeps its best z",
+  "start": "Brain2 exists from the first snapshot: fires from 2008-02-01"
+ },
+ "windows": {"MINE": ["2008-02-01", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"], "note": "VERIFY decides; MINE is descriptive (nothing is fitted on it); no HOLDOUT — the hist book ends 2021-09 and 2022-26 is Brain1's design period"},
+ "tests": {
+  "H1": "fire level, before slots: per B2 ticker-day (after vetoes, deduplicated), x = M2 minus the same-day mean M2 of the B1 ticker-days (Book21 stitched frame, join by series; Book exit, next open + 15 bp; M2 = R2 − same-day mean of all eligible bars; purged in_window); days without a B1 ticker-day are dropped; verdict_v3 side +1",
+  "H2": "account: CORE_ACCOUNT_HIST_V1 engine unchanged (HBook frame, pullback fill within 5 bars, Book exit, 10 equal slots, 20 live orders, 15 bp per side, start 100,000, open positions marked at the last day) run for B1 and B2 over 2013-01-01..2021-09-30. PASS iff Sharpe(B2) > Sharpe(B1) AND Sharpe(B2) > Sharpe(VOLTGT_SPY) AND the stationary block bootstrap (mean block 20 days, 5,000 draws, seed 20261124) one-sided lower bound at alpha of the mean daily return difference (B2 − B1) > 0",
+  "VOLTGT_SPY": "SPY close (hist duckdb, price), daily weight min(1, 0.16 / (20-day std × √252)) decided at the close of t−1, cash 0 %; a total-return version (spy_div.parquet) is descriptive",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "H1 VERIFY mean < +0.19 → STOP: both hypotheses NULL (Brain2 is not built); H2 is still run and reported descriptively",
+ "bar": "H1: verdict_v3 — SUPPORTED = mean ≥ +0.19 and block bound > 0 at alpha, ≥ 200 days, ≥ 100 tickers; WEAK = ≥ +0.095 and day bound > 0; else NULL. H2: PASS / FAIL as defined. Brain2 is BUILT only if H1 SUPPORTED and H2 PASS.",
+ "descriptive": [
+  "MINE 2008-02..2012-12 for H1 and H2 (fresh account start)",
+  "B2 ordering placebo: 20 random orderings of the B2 candidates (seeds 1..20), VERIFY CAGR / Sharpe p10 / median / p90",
+  "B2_KALMAN: B2 eligibility ordered by p_level_idio (the N5.1 Kalman belief) instead of F6",
+  "per-year returns of B1 / B2 / VOLTGT_SPY / SPY; max DD, trades, mean trade, average slots used",
+  "H1 by era, by price band (<21 / 21-89 / ≥89), mean vs median; B2-only ticker-days vs those shared with B1",
+  "B2 eligible setups per year (count and names)"
+ ],
+ "consequence": "BUILD (H1 SUPPORTED + H2 PASS): Brain2 is built as a PAPER book beside FULL / STRICT with its own forward seal; nothing in the live Brain changes without the user's ✅. Otherwise: Brain2 is not built; Analytics stays a display / research layer, and the report-only dossier line (option 2) is a separate decision.",
+ "seed": 20261124
+}

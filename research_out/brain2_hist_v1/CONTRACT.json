@@ -1,0 +1,79 @@
+{
+ "fires": {
+  "rows": 5628009,
+  "dup_setup_ticker_d": 0,
+  "d_min": "2004-01-02",
+  "d_max": "2021-09-30",
+  "setups": 120
+ },
+ "labels": {
+  "gates_setups": 120,
+  "belief_EDGE_signals": 90,
+  "mapped": 90,
+  "fire_share_mapped": 0.9957,
+  "unmapped": [
+   "D+L1🧱OB 🟡watch",
+   "Engulf-Abs🏆RS",
+   "Engulf-L46",
+   "L43-TRIPLE🕐DR",
+   "ND→SC→L46 🕐",
+   "T1-CapBounce🌀SC",
+   "Z-Absorb-Turn",
+   "Z-Absorb💎$21-89",
+   "Z11-T11🏆RS",
+   "coil_floor·🧱OB",
+   "engulf_absorb_rev·EVR",
+   "g3g3rl·15mZ",
+   "g3g3rl·CONF",
+   "g3g3rl·🏆RS",
+   "g3g3rl·🔑KEY",
+   "g3rl·🧱OB",
+   "gem1_capbounce·15mZ",
+   "gem1_capbounce·🏆RS",
+   "l34cont_rs·🧱OB",
+   "z11t11·15mZ",
+   "z1gcrown·15mZ",
+   "z1gcrown·🔑KEY",
+   "z1gt36·15mZ",
+   "z9hl·CONF",
+   "🌉Z1G→T4 🟡watch",
+   "🌉v2 Z1G→T3/T6 🟡watch",
+   "🏆L34→L34+RS",
+   "🥇L43·LEAD-in-LAG",
+   "🧲Z9-HL 🟡watch",
+   "🪨+ T1G-NB·L34pre"
+  ]
+ },
+ "beliefs": {
+  "snap_first": "2008-01-31",
+  "snap_last": "2026-12-04",
+  "snapshots": 228,
+  "days_decreasing_rows": 0,
+  "cls_values": [
+   "static",
+   "variable"
+  ],
+  "dup_asof_signal": 0,
+  "longrun_idio_nan_share": 0.0
+ },
+ "settled_check": {
+  "checked": 360,
+  "violations": [],
+  "n_violations": 0,
+  "note": "gates_hist and the lake are different builds of the hist book; the check is against the lake atoms the beliefs read"
+ },
+ "tournament": {
+  "F6_rows": 20520,
+  "belief_rows": 20520,
+  "F6_cover": 1.0,
+  "F6_cover_2013plus": 1.0,
+  "sd_nonpos": 0,
+  "first_F6": "2008-01-31"
+ },
+ "book21_join": {
+  "verify_ticker_days": 1359866,
+  "key": "series (the original series id = gates_hist ticker)",
+  "match_series": 1.0
+ },
+ "pass": true
+}

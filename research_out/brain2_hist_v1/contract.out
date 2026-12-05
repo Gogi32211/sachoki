@@ -1,0 +1,7 @@
+[    1s] fires {'rows': 5628009, 'dup_setup_ticker_d': 0, 'd_min': '2004-01-02', 'd_max': '2021-09-30', 'setups': 120}
+[    1s] labels {'gates_setups': 120, 'belief_EDGE_signals': 90, 'mapped': 90, 'fire_share_mapped': 0.9957}
+[    1s] beliefs {'snap_first': '2008-01-31', 'snap_last': '2026-12-04', 'snapshots': 228, 'days_decreasing_rows': 0, 'cls_values': ['static', 'variable'], 'dup_asof_signal': 0, 'longrun_idio_nan_share': 0.0}
+[    2s] settled {'checked': 360, 'violations': 0}
+[    2s] tournament {'F6_rows': 20520, 'belief_rows': 20520, 'F6_cover': 1.0, 'F6_cover_2013plus': 1.0, 'sd_nonpos': 0, 'first_F6': '2008-01-31'}
+[   44s] book21 {'verify_ticker_days': 1359866, 'key': 'series (the original series id = gates_hist ticker)', 'match_series': 1.0}
+[   44s] PASS 44
