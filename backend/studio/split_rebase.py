@@ -195,8 +195,24 @@ def reference_seams(conn, tickers, lookback_days: int = 60, ref_path: str = REF_
         g = stored_gap(conn, r.ticker, r.d)
         if g is None or g < 1.5 or not (0.5 <= g / k <= 1.5):
             continue
+        if max_history_gap_days(conn, r.ticker, r.d) > REUSED_GAP_DAYS:
+            # rebase() has no lower bound: on a reused symbol it would rescale the OLD company too (PARA ≤ 2025-08 = Paramount)
+            log.warning("reference_seams: %s %s 1:%g skipped — stored history has a > %d-day hole (reused symbol?)",
+                        r.ticker, r.d, k, REUSED_GAP_DAYS)
+            continue
         out.append((r.ticker, r.d, 1.0 / k, g))
     return out
+
+
+REUSED_GAP_DAYS = 90
+
+
+def max_history_gap_days(conn, ticker: str, before: str) -> int:
+    """Largest calendar hole between consecutive stored dates of `ticker` before `before` (0 when < 2 dates)."""
+    r = conn.execute("""WITH d AS (SELECT DISTINCT CAST(date AS DATE) d FROM bars WHERE ticker = ? AND date < CAST(? AS DATE))
+                        SELECT max(d - lag_d) FROM (SELECT d, lag(d) OVER (ORDER BY d) lag_d FROM d)""",
+                     [ticker, str(before)[:10]]).fetchone()
+    return int(r[0]) if r and r[0] is not None else 0
 
 
 def repair_from_csv(conn, path: str, source: str = "split_seam_audit_1d") -> dict:

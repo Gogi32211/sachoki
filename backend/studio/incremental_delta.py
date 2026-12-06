@@ -373,6 +373,20 @@ def incremental_delta_refresh(
                                        if str(b.get("date", ""))[:10] > last_d)
                         seam_d = newer[0] if newer else (_date.fromisoformat(last_d) + timedelta(days=1)).isoformat()
                     heal.append((tk_, seam_d, _SR.snap_factor(f_)))
+                # 2026-12-07: + reverse splits ON RECORD whose step is still stored — the overlap check misses two seams in
+                # one window (WHLR), a name that stopped updating (INM) and sub-penny tails (RCT, YFOR); 99 had piled up.
+                try:
+                    have_ = {h[0] for h in heal} | set(_rebased_today)
+                    conn_r = get_conn(read_only=True)
+                    try:
+                        ref_ = _SR.reference_seams(conn_r, [t for t in tickers if t not in have_])
+                    finally:
+                        conn_r.close()
+                    for tk_, seam_d, f_, _g in ref_:
+                        heal.append((tk_, seam_d, f_))
+                except Exception as e:
+                    log.exception("split self-heal: record check failed for %s (non-fatal)", universe)
+                    errors.append({"stage": "split_selfheal_record", "error": str(e)[:300]})
                 if heal:
                     conn_h = get_conn(read_only=False)
                     try:
