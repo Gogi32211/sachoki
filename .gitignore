@@ -60,3 +60,9 @@ backend/cache/global_grouped/
 
 # v3 re-run sandboxes (APFS clones of study folders, research_out/v3_rerun/run_all.py)
 research_out/*__v3/
+
+# 2026-12-06: study data dirs, v3 sandboxes and caches moved to /Volumes/QUANT_RESEARCH/offload_internal and replaced by
+# symlinks; the directory-only rules above (`data/`, `research_out/*__v3/`, `.../cache/`) do not match a symlink.
+research_out/*/data
+research_out/*__v3
+research_out/*/cache
