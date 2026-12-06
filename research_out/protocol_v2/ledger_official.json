@@ -1,0 +1,19 @@
+{
+ "_about": "Official per-test verdicts of older studies whose RESULT JSON does not carry them in a form the ledger walk can read (descriptive or per-window labels only, or no verdict field). Copied by hand on 2026-12-06 from each study's RESULT.md headline; no RESULT or spec file was changed. New studies write a top-level 'final' block in RESULT.json instead of an entry here.",
+ "base_retest_hist_v1": {"verdicts": {"H1": "WEAK", "H2": "NULL", "H3": "WEAK"},
+  "source": "RESULT.md: BASE_RETEST_HIST_V1 — 0/3 SUPPORTED (H1 WEAK · H2 NULL · H3 WEAK)"},
+ "box_lower_v1": {"verdicts": {"H1": "FORWARD_CANDIDATE", "H2": "NULL", "H3": "WEAK"},
+  "source": "RESULT.md: BOX_LOWER_V1 — H1 FORWARD_CANDIDATE (seen data), H2 NULL, H3 WEAK"},
+ "coilfloor_age_v1": {"verdicts": {"H1": "WEAK", "H2": "SUPPORTED", "H3": "STOP"},
+  "source": "RESULT.md: COILFLOOR_AGE_V1 — 1/3 SUPPORTED: H2 SUPPORTED · H1 WEAK · H3 STOP"},
+ "e1_book_v1": {"verdicts": {"H1": "SUPPORTED", "H2": "SUPPORTED"},
+  "source": "RESULT.md: E1_BOOK_V1 — 2/2 SUPPORTED by the sealed rule: H1 OVERLAY · H2 SLEEVE (later erratum: vs SPY total return the book fails; the sealed verdict stands as recorded)"},
+ "e1_neg_v1": {"verdicts": {"H1": "SUPPORTED", "H2": "STOP"},
+  "source": "RESULT.md: E1_NEG_V1 — 1/2: H1 SUPPORTED (lag) · H2 STOP (no veto value)"},
+ "e1_pre2013_v1": {"verdicts": {"H1": "SUPPORTED", "H2": "NULL"},
+  "source": "RESULT.md: E1_PRE2013_V1 — 1/2: H1 SUPPORTED · H2 NULL (erratum: 2004-12 was already read by EARN_E1_DEEP_V1, so this is a re-run, not new evidence)"},
+ "voltgt_spy_v1": {"verdicts": {"H1": "NULL", "H2": "SUPPORTED"},
+  "source": "RESULT.md: VOLTGT_SPY_V1 — 1/2: H1 NULL (Sharpe, bound just misses) · H2 SUPPORTED (drawdown)"},
+ "zrt_box_v1": {"verdicts": {"H1": "WEAK", "H2": "NULL"},
+  "source": "RESULT.md: ZRT_BOX_V1 — H1 WEAK, H2 NULL (not a forward candidate)"}
+}
