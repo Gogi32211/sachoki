@@ -1,0 +1,298 @@
+//@version=6
+// 🧩 Structure confluence — base box ▭ · triangle △ · sloped pivot trendline ╲ on one chart, and one mark on the bar where the
+// last of them broke, listing every same-direction break of the last N bars ("▭△╲ 3"). Sachoki app twin: Superchart 🧩 Struct
+// (backend/ai_journal/structure.py). Reading layer, not a signal: each piece alone tested NULL on 20 years of US stocks.
+//   ╲  pivot lines in the style of LuxAlgo "Trendlines with Breaks": pivot of `len` bars each side, known `len` bars later;
+//      line = pivot − ATR(len)/len·mult per bar; first close beyond = break; a newer pivot replaces an unbroken line.
+//   ▭  APPROXIMATION of the app's 📦 Bases: the longest of 8 windows (40…300 bars) whose 5th/95th-percentile low/high box
+//      is 6-45 % tall and 2.5-12 ATR, holds ≥ 88 % of closes (6th/94th close percentile inside box ± ½ATR), drifts ≤ ½ its
+//      height, and the bar closes inside it. Exit = first close beyond ceiling + ½ATR / floor − ½ATR after it.
+//   △  APPROXIMATION of the app's △ Triangles: last two k-pivot highs falling/flat and last two k-pivot lows rising/flat,
+//      converging, overlapping, ≥ N touches per line, ≤ 1 close beyond between anchors, apex ahead; break = first close
+//      beyond a line after the pattern is known.
+// Nothing is drawn or marked before it is knowable at the bar's close (lines are drawn from their pivot bar, as TV does).
+indicator("🧩 Structure confluence ▭△╲", shorttitle="🧩 Struct", overlay=true, max_lines_count=400, max_boxes_count=200, max_labels_count=400, max_bars_back=500)
+
+// ───────────────────────── inputs
+gTL   = "╲ sloped pivot lines"
+tlLen = input.int(14, "pivot length", minval=2, group=gTL)
+tlMul = input.float(1.0, "slope = ATR/len ×", minval=0.0, step=0.1, group=gTL)
+shTL  = input.bool(true, "show lines", group=gTL)
+gBx   = "▭ base box"
+shBox = input.bool(true, "show boxes", group=gBx)
+minH  = input.float(6.0, "min height %", group=gBx)
+maxH  = input.float(45.0, "max height %", group=gBx)
+gTr   = "△ triangle"
+trK   = input.int(3, "pivot half-window", minval=2, group=gTr)
+trMin = input.int(15, "min bars first → last anchor", group=gTr)
+trMax = input.int(250, "max bars", group=gTr)
+trTch = input.int(3, "touches per line ≥", minval=2, group=gTr)
+shTri = input.bool(true, "show triangles", group=gTr)
+gMk   = "mark"
+win   = input.int(3, "window (bars)", options=[3, 5, 10], group=gMk)
+shWk  = input.bool(true, "faint arrow when only ╲ broke", group=gMk)
+
+atr14 = ta.atr(14)
+cUp   = color.new(#34d399, 0)
+cDn   = color.new(#fb7185, 0)
+
+// ───────────────────────── ╲ sloped pivot lines
+ph    = ta.pivothigh(high, tlLen, tlLen)
+pl    = ta.pivotlow(low, tlLen, tlLen)
+slope = ta.atr(tlLen) / tlLen * tlMul
+
+var float uV = na
+var float uS = na
+var int   uB = na
+var bool  uLive = false
+var line  uLn = na
+var float lV = na
+var float lS = na
+var int   lB = na
+var bool  lLive = false
+var line  lLn = na
+bool tlUp = false
+bool tlDn = false
+
+if not na(ph)
+    if uLive and not na(uLn)
+        line.delete(uLn)
+    uV := ph
+    uS := slope
+    uB := bar_index - tlLen
+    uLive := true
+    if shTL
+        uLn := line.new(uB, uV, bar_index, uV - uS * tlLen, color=color.new(color.teal, 35), width=1)
+else if uLive
+    uNow = uV - uS * (bar_index - uB)
+    if shTL and not na(uLn)
+        line.set_xy2(uLn, bar_index, uNow)
+    if close > uNow
+        tlUp := true
+        uLive := false
+        if shTL and not na(uLn)
+            line.set_style(uLn, line.style_dashed)
+
+if not na(pl)
+    if lLive and not na(lLn)
+        line.delete(lLn)
+    lV := pl
+    lS := slope
+    lB := bar_index - tlLen
+    lLive := true
+    if shTL
+        lLn := line.new(lB, lV, bar_index, lV + lS * tlLen, color=color.new(color.orange, 40), width=1)
+else if lLive
+    lNow = lV + lS * (bar_index - lB)
+    if shTL and not na(lLn)
+        line.set_xy2(lLn, bar_index, lNow)
+    if close < lNow
+        tlDn := true
+        lLive := false
+        if shTL and not na(lLn)
+            line.set_style(lLn, line.style_dashed)
+
+// ───────────────────────── ▭ base box (approximation)
+f_base(simple int L) =>
+    fl  = ta.percentile_nearest_rank(low, L, 5)
+    ce  = ta.percentile_nearest_rank(high, L, 95)
+    c06 = ta.percentile_nearest_rank(close, L, 6)
+    c94 = ta.percentile_nearest_rank(close, L, 94)
+    drift = math.abs(ta.linreg(close, L, 0) - ta.linreg(close, L, L - 1))
+    h   = ce - fl
+    lo  = fl - 0.5 * atr14
+    hi  = ce + 0.5 * atr14
+    ok  = bar_index >= L and fl > 0 and h / fl * 100 >= minH and h / fl * 100 <= maxH and h / atr14 >= 2.5 and h / atr14 <= 12 and c06 >= lo and c94 <= hi and drift <= 0.5 * h and close >= lo and close <= hi
+    [ok, fl, ce]
+
+[ok300, f300, c300] = f_base(300)
+[ok250, f250, c250] = f_base(250)
+[ok200, f200, c200] = f_base(200)
+[ok160, f160, c160] = f_base(160)
+[ok120, f120, c120] = f_base(120)
+[ok90,  f90,  c90]  = f_base(90)
+[ok60,  f60,  c60]  = f_base(60)
+[ok40,  f40,  c40]  = f_base(40)
+
+int   bL  = ok300 ? 300 : ok250 ? 250 : ok200 ? 200 : ok160 ? 160 : ok120 ? 120 : ok90 ? 90 : ok60 ? 60 : ok40 ? 40 : 0
+float bFl = ok300 ? f300 : ok250 ? f250 : ok200 ? f200 : ok160 ? f160 : ok120 ? f120 : ok90 ? f90 : ok60 ? f60 : ok40 ? f40 : na
+float bCe = ok300 ? c300 : ok250 ? c250 : ok200 ? c200 : ok160 ? c160 : ok120 ? c120 : ok90 ? c90 : ok60 ? c60 : ok40 ? c40 : na
+
+var int   xS = na        // stored box: start bar, floor, ceiling, last bar it was alive
+var float xF = na
+var float xC = na
+var int   xE = na
+var box   xBx = na
+bool boxUp = false
+bool boxDn = false
+
+if bL > 0
+    st = bar_index - bL + 1
+    if na(xS) or st > xE          // a new base (no overlap with the stored one)
+        xS := st
+        if shBox
+            xBx := box.new(st, bCe, bar_index, bFl, border_color=color.new(#93c5fd, 30), bgcolor=color.new(#93c5fd, 92))
+    else if shBox and not na(xBx)
+        box.set_left(xBx, math.min(xS, st))
+        box.set_right(xBx, bar_index)
+        box.set_top(xBx, bCe)
+        box.set_bottom(xBx, bFl)
+    xS := math.min(xS, st)
+    xF := bFl
+    xC := bCe
+    xE := bar_index
+else if not na(xS)
+    if close > xC + 0.5 * atr14
+        boxUp := true
+    else if close < xF - 0.5 * atr14
+        boxDn := true
+    if boxUp or boxDn
+        if shBox and not na(xBx)
+            box.set_right(xBx, bar_index)
+            box.set_border_color(xBx, boxUp ? cUp : cDn)
+            box.set_bgcolor(xBx, color.new(boxUp ? #34d399 : #fb7185, 92))
+        xS := na
+        xBx := na
+    else if bar_index - xE > 60                      // never left → forget it
+        xS := na
+        xBx := na
+
+// ───────────────────────── △ triangle (approximation)
+tph = ta.pivothigh(high, trK, trK)
+tpl = ta.pivotlow(low, trK, trK)
+var array<int>   hB = array.new<int>()
+var array<float> hV = array.new<float>()
+var array<int>   aB = array.new<int>()
+var array<float> aV = array.new<float>()
+if not na(tph)
+    array.push(hB, bar_index - trK)
+    array.push(hV, tph)
+    if array.size(hB) > 16
+        array.shift(hB)
+        array.shift(hV)
+if not na(tpl)
+    array.push(aB, bar_index - trK)
+    array.push(aV, tpl)
+    if array.size(aB) > 16
+        array.shift(aB)
+        array.shift(aV)
+
+var bool  tLive = false
+var int   t0 = na
+var float uSl = na
+var float uI = na          // upper line: value(b) = uI + uSl * b
+var float dSl = na
+var float dI = na
+var line  tUl = na
+var line  tDl = na
+bool triUp = false
+bool triDn = false
+
+f_touch(array<int> bs, array<float> vs, float sl, float ic, int from, float tol) =>
+    int n = 0
+    if array.size(bs) > 0
+        for j = 0 to array.size(bs) - 1
+            b = array.get(bs, j)
+            if b >= from
+                ln = ic + sl * b
+                if math.abs(array.get(vs, j) / ln - 1) <= tol
+                    n += 1
+    n
+
+if not tLive and (not na(tph) or not na(tpl)) and array.size(hB) >= 2 and array.size(aB) >= 2
+    b1 = array.get(hB, array.size(hB) - 2)
+    b2 = array.get(hB, array.size(hB) - 1)
+    v1 = array.get(hV, array.size(hV) - 2)
+    v2 = array.get(hV, array.size(hV) - 1)
+    a1 = array.get(aB, array.size(aB) - 2)
+    a2 = array.get(aB, array.size(aB) - 1)
+    w1 = array.get(aV, array.size(aV) - 2)
+    w2 = array.get(aV, array.size(aV) - 1)
+    s0 = math.min(b1, a1)
+    s1 = math.max(b2, a2)
+    if b2 > b1 and a2 > a1 and v2 <= v1 * 1.03 and w2 >= w1 * 0.97 and not (math.abs(v2 / v1 - 1) <= 0.03 and math.abs(w2 / w1 - 1) <= 0.03) and s1 - s0 >= trMin and s1 - s0 <= trMax and a1 < b2 and b1 < a2
+        su = (v2 - v1) / (b2 - b1)
+        iu = v1 - su * b1
+        sd = (w2 - w1) / (a2 - a1)
+        idn = w1 - sd * a1
+        wS = (iu + su * s0) - (idn + sd * s0)
+        wN = (iu + su * bar_index) - (idn + sd * bar_index)
+        apexAhead = su - sd < 0 and (idn - iu) / (su - sd) > bar_index
+        tol = math.max(0.006, 0.55 * atr14 / close)
+        tu = f_touch(hB, hV, su, iu, s0, tol)
+        td = f_touch(aB, aV, sd, idn, s0, tol)
+        int beyond = 0
+        for k = 0 to bar_index - s0
+            if close[k] > iu + su * (bar_index - k) or close[k] < idn + sd * (bar_index - k)
+                beyond += 1
+        if wS > 0 and wN > 0 and wN < wS and apexAhead and tu >= trTch and td >= trTch and beyond <= 1
+            tLive := true
+            t0 := s0
+            uSl := su
+            uI := iu
+            dSl := sd
+            dI := idn
+            if shTri
+                tUl := line.new(s0, iu + su * s0, bar_index, iu + su * bar_index, color=color.new(#c4b5fd, 15), width=1)
+                tDl := line.new(s0, idn + sd * s0, bar_index, idn + sd * bar_index, color=color.new(#c4b5fd, 15), width=1)
+else if tLive
+    upNow = uI + uSl * bar_index
+    dnNow = dI + dSl * bar_index
+    if shTri and not na(tUl)
+        line.set_xy2(tUl, bar_index, upNow)
+        line.set_xy2(tDl, bar_index, dnNow)
+    if close > upNow
+        triUp := true
+    else if close < dnNow
+        triDn := true
+    if triUp or triDn or upNow <= dnNow or bar_index - t0 > trMax
+        tLive := false
+
+// ───────────────────────── the mark: every same-direction break of the last `win` bars, on the bar where the last one broke
+var int lbU = na
+var int ltU = na
+var int llU = na
+var int lbD = na
+var int ltD = na
+var int llD = na
+if boxUp
+    lbU := bar_index
+if triUp
+    ltU := bar_index
+if tlUp
+    llU := bar_index
+if boxDn
+    lbD := bar_index
+if triDn
+    ltD := bar_index
+if tlDn
+    llD := bar_index
+
+f_in(int b) => not na(b) and bar_index - b <= win
+
+bool strongUp = false
+bool strongDn = false
+if boxUp or triUp or tlUp
+    kb = f_in(lbU)
+    kt = f_in(ltU)
+    kl = f_in(llU)
+    n  = (kb ? 1 : 0) + (kt ? 1 : 0) + (kl ? 1 : 0)
+    if kb or kt
+        strongUp := true
+        txt = (kb ? "▭" : "") + (kt ? "△" : "") + (kl ? "╲" : "") + (n > 1 ? " " + str.tostring(n) : "")
+        label.new(bar_index, low, txt, yloc=yloc.belowbar, style=label.style_label_up, color=color.new(cUp, 15), textcolor=color.black, size=size.small)
+if boxDn or triDn or tlDn
+    kb = f_in(lbD)
+    kt = f_in(ltD)
+    kl = f_in(llD)
+    n  = (kb ? 1 : 0) + (kt ? 1 : 0) + (kl ? 1 : 0)
+    if kb or kt
+        strongDn := true
+        txt = (kb ? "▭" : "") + (kt ? "△" : "") + (kl ? "╱" : "") + (n > 1 ? " " + str.tostring(n) : "")
+        label.new(bar_index, high, txt, yloc=yloc.abovebar, style=label.style_label_down, color=color.new(cDn, 15), textcolor=color.black, size=size.small)
+
+plotshape(shWk and tlUp and not strongUp, "╲ up-break", shape.triangleup, location.belowbar, color.new(color.teal, 50), size=size.tiny)
+plotshape(shWk and tlDn and not strongDn, "╱ down-break", shape.triangledown, location.abovebar, color.new(color.orange, 50), size=size.tiny)
+
+alertcondition(strongUp, "🧩 structure up-break", "{{ticker}}: box / triangle broke UP (with the other pieces of the last bars)")
+alertcondition(strongDn, "🧩 structure down-break", "{{ticker}}: box / triangle broke DOWN")
