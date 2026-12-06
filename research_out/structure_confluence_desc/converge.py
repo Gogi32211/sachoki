@@ -9,8 +9,8 @@ sys.path.insert(0, os.path.join(H, "..", "..", "backend"))
 logging.disable(logging.WARNING)
 from ai_journal.spike_zones import _load
 from ai_journal.structure import box_causal, tri_causal
-from ai_journal.bases import for_ticker as bases_for
-from ai_journal.triangles import for_ticker as tri_for
+from ai_journal.bases import for_ticker_hindsight as bases_for          # the tab as it was until 2026-12-06
+from ai_journal.triangles import for_ticker_hindsight as tri_for
 
 N, LOOK, TOL = int(os.environ.get("N", 150)), 1400, 5
 G = _load("1d", None, LOOK)

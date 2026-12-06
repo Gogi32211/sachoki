@@ -108,172 +108,17 @@ BOX_COOL = 20      # a same-direction box exit within 20 bars of the last one is
 
 
 def box_causal(h, l, c, atr, cfg=BOX_CFG):
-    """▭ the Bases-tab detector (bases._base_at, unchanged) run at EVERY bar, tracked causally:
-    a detection that overlaps the tracked base (≥ 50 % of the shorter box, or floor and ceiling within 1.5 ATR) continues it
-    and the longest box seen is its exit box; a bar without a detection closes beyond that box ± ½ATR → exit (up / down).
-    After an exit, detections overlapping the exited box ≥ 50 % are the same structure seen again and are ignored
-    until a close is back inside that box (± ½ATR). A same-direction exit ≤ BOX_COOL bars after the last one is not marked.
-    Returns (bases, exits). Known at the bar's close; never revised later."""
-    from .bases import _base_at, _pivots
-    n = len(c)
+    """▭ = ai_journal.bases.track_causal (the Bases-tab detector at every bar, tracked causally — see its docstring).
+    Returns (bases, exits)."""
+    from .bases import track_causal, _pivots
     pl, ph = _pivots(l, cfg["k"], False), _pivots(h, cfg["k"], True)
-    cur, bases, exits, gone = None, [], [], None
-    last_mark = {"up": -10 ** 9, "down": -10 ** 9}
-    ovl = lambda b, r: min(b["t"], r["t"]) - max(b["s"], r["s"]) >= 0.5 * min(b["t"] - b["s"], r["t"] - r["s"])
-    for t in range(cfg["min_len"] - 1, n):
-        b = _base_at(h, l, c, atr, pl, ph, t, cfg)
-        if gone is not None and gone["floor"] - gone["tol"] <= c[t] <= gone["ceil"] + gone["tol"]:
-            gone = None                                  # price is back inside the exited box → it may be a base again
-        if b is not None and cur is None and gone is not None and ovl(b, gone):
-            b = None                                     # the structure that was just left, seen again → not a new base
-        if b is not None:
-            if cur is not None:
-                rep = cur["rep"]
-                ov = min(b["t"], rep["t"]) - max(b["s"], rep["s"])
-                same = (ov >= 0.5 * min(b["t"] - b["s"], rep["t"] - rep["s"])) or \
-                       (abs(b["floor"] - rep["floor"]) <= 1.5 * b["atr"] and abs(b["ceil"] - rep["ceil"]) <= 1.5 * b["atr"])
-            else:
-                same = False
-            if same:
-                cur["last"] = t
-                if b["t"] - b["s"] >= cur["rep"]["t"] - cur["rep"]["s"]:
-                    cur["rep"] = b
-            else:
-                if cur is not None:
-                    bases.append({**cur, "exit": None})
-                cur = {"first": t, "last": t, "rep": b}
-        elif cur is not None:
-            r = cur["rep"]
-            dr = "up" if c[t] > r["ceil"] + r["tol"] else "down" if c[t] < r["floor"] - r["tol"] else None
-            if dr:
-                if t - last_mark[dr] > BOX_COOL:
-                    exits.append({"i": t, "dir": dr, "kind": "box"}); last_mark[dr] = t
-                bases.append({**cur, "exit": (t, dr)})
-                gone, cur = r, None
-    if cur is not None:
-        bases.append({**cur, "exit": None})
-    return bases, exits
-
-
-def _tri_pivot_lists(v, k, high: bool):
-    """per bar t: the pivot list known at t (pivot p confirmed at p + k; a flat top/bottom = one pivot, the run's last bar)."""
-    n = len(v); piv = []; known = [None] * n
-    for t in range(n):
-        p = t - k
-        if p >= k:
-            w = v[p - k:p + k + 1]
-            if (v[p] >= w.max()) if high else (v[p] <= w.min()):
-                if piv and p - piv[-1] <= k and v[p] == v[piv[-1]]:
-                    piv[-1] = p
-                else:
-                    piv.append(p)
-        known[t] = len(piv)
-    return piv, known
+    return track_causal(h, l, c, atr, pl, ph, cfg, cool=BOX_COOL)
 
 
 def tri_causal(h, l, c, atr, k=TRI_K, min_len=TRI_MIN_LEN, max_len=TRI_MAX_LEN, last_j=TRI_LAST_J, min_touch=None):
-    """△ the Triangles-tab rules (triangles.py constants), searched causally: on a bar that confirms a new pivot and with no
-    live triangle, lines through two pivots of one side whose 2nd anchor is one of that side's `last_j` newest pivots,
-    ≤ 1 close beyond between the anchors, unbroken since, no pivot 2×tol beyond, touches = pivots within tol (anchors
-    included); every upper × lower pair that converges by the Triangles-tab rules is scored as there and the best one
-    goes live. tol = clip(½ × median ATR% of the last 120 bars AS OF THAT BAR, 0.5 %, 3 %). Live → first close beyond a
-    line by ½ tol = break (up / down); past the apex = expired. Returns (patterns, breaks)."""
-    from .triangles import FLAT, CONV_MAX, MIN_TOUCH, MIN_EACH, STALE, MAX_VIOL, MIN_GAP, START_GAP, MAX_HEIGHT, TOP_LINES
-    n = len(c)
-    PH, kh = _tri_pivot_lists(h, k, True)
-    PL, kl = _tri_pivot_lists(l, k, False)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        ap = atr / c
-    live, pats, brk = None, [], []
-    prev_kh = prev_kl = 0
-
-    def lines(P, m, v, upper, t, tol, pen):
-        piv = P[:m]
-        if len(piv) < 2:
-            return []
-        out = []
-        for jj in range(max(1, len(piv) - last_j), len(piv)):
-            J = piv[jj]
-            for ii in range(jj - 1, -1, -1):
-                I = piv[ii]
-                if J - I > max_len:
-                    break
-                if J - I < MIN_GAP:
-                    continue
-                sl = (v[J] - v[I]) / (J - I)
-                xs = np.arange(I + 1, t + 1)
-                ln = v[I] + sl * (xs - I)
-                bey = (c[I + 1:t + 1] > ln * (1 + pen)) if upper else (c[I + 1:t + 1] < ln * (1 - pen))
-                mid = xs < J
-                if bey[mid].sum() > MAX_VIOL or bey[~mid].any() or not (v[I] + sl * (t - I) > 0):
-                    continue
-                pp = np.array([p for p in piv if p >= I])
-                lp = v[I] + sl * (pp - I)
-                dev = (v[pp] - lp) / lp
-                if not upper:
-                    dev = -dev
-                if (dev > 2 * tol).any():
-                    continue
-                out.append((int((np.abs(dev) <= tol).sum()), J, I, float(v[I]), sl))
-        out.sort(key=lambda x: (-x[0], -x[1]))
-        return out[:TOP_LINES]
-
-    for t in range(n):
-        new_h, new_l = kh[t] > prev_kh, kl[t] > prev_kl
-        prev_kh, prev_kl = kh[t], kl[t]
-        if live is not None:
-            U = live["yu"] + live["su"] * (t - live["iu"]); D = live["yl"] + live["sl"] * (t - live["il"])
-            if c[t] > U * (1 + live["pen"]):
-                brk.append({"i": t, "dir": "up", "kind": "tri"}); live["end"] = (t, "up"); pats.append(live); live = None
-            elif c[t] < D * (1 - live["pen"]):
-                brk.append({"i": t, "dir": "down", "kind": "tri"}); live["end"] = (t, "down"); pats.append(live); live = None
-            elif t > live["apex"]:
-                live["end"] = (t, "expired"); pats.append(live); live = None
-            continue
-        if not (new_h or new_l) or t < 120:
-            continue
-        med = np.nanmedian(ap[t - 119:t + 1])
-        tol = float(np.clip(0.5 * med, 0.005, 0.03)) if np.isfinite(med) else 0.015
-        pen = 0.5 * tol
-        Ul = lines(PH, kh[t], h, True, t, tol, pen)
-        if not Ul:
-            continue
-        Dl = lines(PL, kl[t], l, False, t, tol, pen)
-        best = None
-        for tu, ju, iu, yu, su in Ul:
-            for tl_, jl, il, yl, sl in Dl:
-                s, a = min(iu, il), max(ju, jl)
-                if not (ju > il and jl > iu) or a - s < min_len or a - s > max_len or abs(iu - il) > START_GAP * (a - s):
-                    continue
-                if tu < MIN_EACH or tl_ < MIN_EACH or tu + tl_ < (min_touch or MIN_TOUCH) or (t - a) > STALE * (a - s):
-                    continue
-                den = su - sl
-                if den >= 0:
-                    continue
-                Us, Ls = yu + su * (s - iu), yl + sl * (s - il)
-                Ua, La = yu + su * (a - iu), yl + sl * (a - il)
-                w0, wa = Us - Ls, Ua - La
-                if not (w0 > 0 and wa > 0 and wa <= CONV_MAX * w0 and Ls > 0):
-                    continue
-                apex = (yl - yu + su * iu - sl * il) / den
-                if not (apex > a and t <= apex):
-                    continue
-                hs = max(iu, il)
-                Uh, Lh = yu + su * (hs - iu), yl + sl * (hs - il)
-                if not (Lh > 0):
-                    continue
-                height = (Uh - Lh) / Lh
-                if not (2.5 * tol <= height <= MAX_HEIGHT):
-                    continue
-                score = min(tu + tl_, 12) + 3.0 * (a - s) / max_len + 2.0 * (1 - wa / w0)
-                if best is None or score > best["score"]:
-                    best = dict(score=score, s=s, a=a, t0=t, apex=apex, pen=pen, tol=tol, iu=iu, yu=yu, su=su, il=il, yl=yl, sl=sl,
-                                tu=tu, tl=tl_)
-        if best is not None:
-            live = best
-    if live is not None:
-        live["end"] = None; pats.append(live)
-    return pats, brk
+    """△ = ai_journal.triangles.track_causal (the Triangles-tab rules searched causally — see its docstring)."""
+    from .triangles import track_causal
+    return track_causal(h, l, c, atr, k=k, min_len=min_len, max_len=max_len, last_j=last_j, min_touch=min_touch)
 
 
 def _marks(events, n_window=WINDOW):
@@ -300,8 +145,8 @@ def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, window: int = 
     hit = _CACHE.get(key)
     if hit and time.time() - hit[0] < _TTL:
         return hit[1]
-    from .bases import for_ticker as bases_for
-    from .triangles import for_ticker as tri_for, TF_CFG as TRI_CFG
+    from .bases import for_ticker_hindsight as bases_for          # algo=1: the old tab version (hindsight), for audits only
+    from .triangles import for_ticker_hindsight as tri_for, TF_CFG as TRI_CFG
 
     g = _load(tf, None, lookback, ticker.upper()).reset_index(drop=True)
     if len(g) < 3 * TL_LEN:

@@ -301,6 +301,7 @@ function TrianglesView({ tf, switcher }) {
             {pats.length > 0 && (
               <div className="mb-3 text-[11px] font-mono text-md-on-surface-var space-y-0.5">
                 <div className="text-md-on-surface">ამ აქციის ყველა სამკუთხედი ({tf.toUpperCase()}, {hist.first_bar} → დღემდე, {pats.length}) — დააჭირე, chart იქ გადავა:</div>
+                <div title="2026-12-06: ძველი სია ფიგურებს უკანა რიცხვით არჩევდა (საუკეთესო ქულა 800-ბარიან ფანჯარაში, tolerance მთელი ჩატვირთვის ბოლო 120 ბარიდან) — ზევით გარღვევა 20 ბარში +4.2 % vs მიზეზობრივი +1.4 %. ახლა იგივე ძებნაა, რაც 🧩 Struct-სა და TradingView-ში." className="text-[10px] text-md-on-surface-var">მიზეზობრივი ისტორია: ფიგურა ჩანს მხოლოდ თუ გარღვევამდე რომელიმე დღეს ცოცხალი სამკუთხედი იყო, იმ დღის tolerance-ით; apex-ს გადაცდენილი გარღვევის გარეშე არ ჩანს</div>
                 {pats.map(p => (
                   <div key={p.start} onClick={() => setFocus(p.start)}
                     className={`cursor-pointer hover:bg-white/5 rounded px-1 ${p.start === mainStart ? 'bg-white/10' : ''}`}

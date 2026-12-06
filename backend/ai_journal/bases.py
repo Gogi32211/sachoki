@@ -42,6 +42,7 @@ INSIDE, DRIFT, MIN_ATR_H, MAX_ATR_H = 0.88, 0.50, 2.5, 12.0
 INNER_MAX_RATIO, EXC_ATR, EXC_MAX_BARS = 0.50, 2.0, 15
 _TTL = 600
 _CACHE: dict = {}
+_FT_CACHE: dict = {}     # for_ticker (chart history), separate from the scan cache
 
 
 def _pivots(v: np.ndarray, k: int, is_high: bool) -> np.ndarray:
@@ -364,9 +365,113 @@ def scan(tf: str = "1d", recent: int | None = None, as_of: str | None = None) ->
     return res
 
 
+COOL = 20      # a same-direction exit ≤ 20 bars after the last MARKED one is not a new mark (exit, back in, out again)
+
+
+def track_causal(h, l, c, atr, pl, ph, cfg: dict, cool: int = COOL):
+    """The bases, CAUSALLY (2026-12-06 — the same tracking as the 🧩 Struct layer and the TradingView script
+    "261206 Structure Confluence"): _base_at at EVERY bar; a detection that overlaps the tracked base (≥ 50 % of the shorter box,
+    or floor and ceiling within 1.5 ATR) continues it and the longest box seen is its exit box; a bar without a detection that
+    closes beyond that box ± ½ATR is the exit. After an exit, detections overlapping the exited box ≥ 50 % are the same
+    structure seen again and are ignored until a close is back inside that box. Nothing is revised later.
+    Returns (bases, marks): bases = [{first, last, rep, latest, exit: (i, 'up'|'down') | None}] oldest first (a base without an
+    exit that is not the last one was replaced by a different box); marks = the exits, minus a same-direction exit ≤ cool bars
+    after the last marked one."""
+    n = len(c)
+    cur, bases, exits, gone = None, [], [], None
+    last_mark = {"up": -10 ** 9, "down": -10 ** 9}
+    ovl = lambda b, r: min(b["t"], r["t"]) - max(b["s"], r["s"]) >= 0.5 * min(b["t"] - b["s"], r["t"] - r["s"])
+    for t in range(cfg["min_len"] - 1, n):
+        b = _base_at(h, l, c, atr, pl, ph, t, cfg)
+        if gone is not None and gone["floor"] - gone["tol"] <= c[t] <= gone["ceil"] + gone["tol"]:
+            gone = None                                  # price is back inside the exited box → it may be a base again
+        if b is not None and cur is None and gone is not None and ovl(b, gone):
+            b = None                                     # the structure that was just left, seen again → not a new base
+        if b is not None:
+            if cur is not None:
+                rep = cur["rep"]
+                same = ovl(b, rep) or (abs(b["floor"] - rep["floor"]) <= 1.5 * b["atr"] and abs(b["ceil"] - rep["ceil"]) <= 1.5 * b["atr"])
+            else:
+                same = False
+            if same:
+                cur["last"] = t; cur["latest"] = b
+                if b["t"] - b["s"] >= cur["rep"]["t"] - cur["rep"]["s"]:
+                    cur["rep"] = b
+            else:
+                if cur is not None:
+                    bases.append({**cur, "exit": None})
+                cur = {"first": t, "last": t, "rep": b, "latest": b}
+        elif cur is not None:
+            r = cur["rep"]
+            dr = "up" if c[t] > r["ceil"] + r["tol"] else "down" if c[t] < r["floor"] - r["tol"] else None
+            if dr:
+                if t - last_mark[dr] > cool:
+                    exits.append({"i": t, "dir": dr, "kind": "box"}); last_mark[dr] = t
+                bases.append({**cur, "exit": (t, dr)})
+                gone, cur = r, None
+    if cur is not None:
+        bases.append({**cur, "exit": None})
+    return bases, exits
+
+
 def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, as_of: str | None = None) -> dict:
-    """Chart: every base of the ticker's last `lookback` bars (newest first) — the detector run as of every `hist_step`-th bar,
-    consecutive detections of one box merged; each base carries its final box and how it ended."""
+    """Chart + history list: every base of the ticker's last `lookback` bars (newest first), tracked CAUSALLY (track_causal) —
+    each base is shown as it was known on each bar; a breakout that failed and came back is an exit, and the price coming back
+    starts a new base. status: inside (still tracked) · up / down (exit) · ended (the detector moved to a different box with no
+    exit). Replaces the hindsight grouping (for_ticker_hindsight), whose historical exits were only the breakouts that kept
+    going: 150 liquid tickers 2021-26, raw 20 bars after the exit, up +8.3 % (81 % win) vs causal +1.6 % (53 %)."""
+    tf = tf if tf in TF_CFG else "1d"
+    cfg = TF_CFG[tf]
+    key = (ticker.upper(), tf, lookback, as_of)
+    hit = _FT_CACHE.get(key)
+    if hit and time.time() - hit[0] < _TTL:
+        return hit[1]
+    g = _load(tf, as_of, lookback, ticker.upper()).reset_index(drop=True)
+    n = len(g)
+    if n < cfg["min_len"] + 5:
+        return {"ticker": ticker.upper(), "tf": tf, "bars": n, "bases": []}
+    h, l, c, v, atr, pl, ph = _arrays(g, cfg["k"])
+    tracked, _ = track_causal(h, l, c, atr, pl, ph, cfg)
+    out = []
+    for i, tb in enumerate(tracked):
+        rep, lat = tb["rep"], tb["latest"]
+        b = {**rep, "t": tb["last"], "first_t": tb["first"]}
+        nar = lat if lat is not rep and (lat["ceil"] - lat["floor"]) <= 0.75 * (rep["ceil"] - rep["floor"]) else None
+        r = _describe(b, g, h, l, c, v, cfg)
+        ex = tb["exit"]
+        nxt = tracked[i + 1]["first"] if i + 1 < len(tracked) else None
+        st = ex[1] if ex else ("inside" if i == len(tracked) - 1 else "ended")
+        run_pct = None
+        if ex:
+            j = ex[0]; e = min(j + cfg["run"], n - 1)
+            if e > j:
+                run_pct = round(((h[j:e + 1].max() if st == "up" else l[j:e + 1].min()) / c[j] - 1) * 100, 1)
+            if st == "up":                               # retest window: up to the next base or 60 bars after the exit
+                nb = nxt if nxt is not None else n - 1
+                rt = _retest(b, c, h, l, j, min(n - 1, max(nb, j + 1), j + 60))
+                r.update({"retest_date": _ds(g, rt["first"]) if rt["first"] is not None else None, "retest_n": rt["n"],
+                          "back_inside_date": _ds(g, rt["back"]) if rt["back"] is not None else None,
+                          "shake_n": sum(1 for x in (r.get("excursions") or []) if x.get("dir") == "down")})
+        r.update({"seen_from": _ds(g, tb["first"]), "status": st, "break_date": _ds(g, ex[0]) if ex else None,
+                  "run_pct": run_pct, "next_base": _ds(g, nxt) if nxt is not None else None,
+                  "narrowed_to": None if nar is None else {"start": _ds(g, nar["s"]), "floor": round(nar["floor"], 4),
+                                                           "ceil": round(nar["ceil"], 4),
+                                                           "ratio": round((nar["ceil"] - nar["floor"]) / (rep["ceil"] - rep["floor"]), 2)}})
+        if nar is not None:
+            r["typeA"] = True
+        out.append(_py(r))
+    res = {"ticker": ticker.upper(), "tf": tf, "bars": n, "first_bar": _ds(g, 0), "bases": out[::-1], "causal": True}
+    if len(_FT_CACHE) > 64:                              # its own cache — never evicts the universe scan's
+        _FT_CACHE.clear()
+    _FT_CACHE[key] = (time.time(), res)
+    return res
+
+
+def for_ticker_hindsight(ticker: str, tf: str = "1d", lookback: int = 1000, as_of: str | None = None) -> dict:
+    """⚠️ HINDSIGHT — the pre-2026-12-06 chart history, kept only for audits (research_out/structure_confluence_desc/converge.py).
+    Every base of the ticker's last `lookback` bars (newest first) — the detector run as of every `hist_step`-th bar,
+    consecutive detections of one box merged; each base carries its final box and how it ended. The merge uses later
+    detections, so a failed breakout disappears into the base and only breakouts that kept going are labelled."""
     tf = tf if tf in TF_CFG else "1d"
     cfg = TF_CFG[tf]
     g = _load(tf, as_of, lookback, ticker.upper()).reset_index(drop=True)

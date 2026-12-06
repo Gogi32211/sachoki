@@ -327,8 +327,162 @@ def _shift(p: dict, off: int) -> dict:
 CHUNK, STEP = 800, 400   # history search: windows of 800 bars every 400 (one window would need a pairs × 5000-bar matrix)
 
 
+def _tri_pivot_lists(v, k, high: bool):
+    """per bar t: the pivot list known at t (pivot p confirmed at p + k; a flat top/bottom = one pivot, the run's last bar)."""
+    n = len(v); piv = []; known = [None] * n
+    for t in range(n):
+        p = t - k
+        if p >= k:
+            w = v[p - k:p + k + 1]
+            if (v[p] >= w.max()) if high else (v[p] <= w.min()):
+                if piv and p - piv[-1] <= k and v[p] == v[piv[-1]]:
+                    piv[-1] = p
+                else:
+                    piv.append(p)
+        known[t] = len(piv)
+    return piv, known
+
+
+def track_causal(h, l, c, atr, k=3, min_len=15, max_len=250, last_j=3, min_touch=None):
+    """△ the Triangles-tab rules, searched causally (2026-12-06 — the same search as the 🧩 Struct layer and the TradingView
+    script "261206 Structure Confluence"): on a bar that confirms a new pivot and with no
+    live triangle, lines through two pivots of one side whose 2nd anchor is one of that side's `last_j` newest pivots,
+    ≤ 1 close beyond between the anchors, unbroken since, no pivot 2×tol beyond, touches = pivots within tol (anchors
+    included); every upper × lower pair that converges by the Triangles-tab rules is scored as there and the best one
+    goes live. tol = clip(½ × median ATR% of the last 120 bars AS OF THAT BAR, 0.5 %, 3 %). Live → first close beyond a
+    line by ½ tol = break (up / down); past the apex = expired. Returns (patterns, breaks)."""
+    n = len(c)
+    PH, kh = _tri_pivot_lists(h, k, True)
+    PL, kl = _tri_pivot_lists(l, k, False)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ap = atr / c
+    live, pats, brk = None, [], []
+    prev_kh = prev_kl = 0
+
+    def lines(P, m, v, upper, t, tol, pen):
+        piv = P[:m]
+        if len(piv) < 2:
+            return []
+        out = []
+        for jj in range(max(1, len(piv) - last_j), len(piv)):
+            J = piv[jj]
+            for ii in range(jj - 1, -1, -1):
+                I = piv[ii]
+                if J - I > max_len:
+                    break
+                if J - I < MIN_GAP:
+                    continue
+                sl = (v[J] - v[I]) / (J - I)
+                xs = np.arange(I + 1, t + 1)
+                ln = v[I] + sl * (xs - I)
+                bey = (c[I + 1:t + 1] > ln * (1 + pen)) if upper else (c[I + 1:t + 1] < ln * (1 - pen))
+                mid = xs < J
+                if bey[mid].sum() > MAX_VIOL or bey[~mid].any() or not (v[I] + sl * (t - I) > 0):
+                    continue
+                pp = np.array([p for p in piv if p >= I])
+                lp = v[I] + sl * (pp - I)
+                dev = (v[pp] - lp) / lp
+                if not upper:
+                    dev = -dev
+                if (dev > 2 * tol).any():
+                    continue
+                out.append((int((np.abs(dev) <= tol).sum()), J, I, float(v[I]), sl))
+        out.sort(key=lambda x: (-x[0], -x[1]))
+        return out[:TOP_LINES]
+
+    for t in range(n):
+        new_h, new_l = kh[t] > prev_kh, kl[t] > prev_kl
+        prev_kh, prev_kl = kh[t], kl[t]
+        if live is not None:
+            U = live["yu"] + live["su"] * (t - live["iu"]); D = live["yl"] + live["sl"] * (t - live["il"])
+            if c[t] > U * (1 + live["pen"]):
+                brk.append({"i": t, "dir": "up", "kind": "tri"}); live["end"] = (t, "up"); pats.append(live); live = None
+            elif c[t] < D * (1 - live["pen"]):
+                brk.append({"i": t, "dir": "down", "kind": "tri"}); live["end"] = (t, "down"); pats.append(live); live = None
+            elif t > live["apex"]:
+                live["end"] = (t, "expired"); pats.append(live); live = None
+            continue
+        if not (new_h or new_l) or t < 120:
+            continue
+        med = np.nanmedian(ap[t - 119:t + 1])
+        tol = float(np.clip(0.5 * med, 0.005, 0.03)) if np.isfinite(med) else 0.015
+        pen = 0.5 * tol
+        Ul = lines(PH, kh[t], h, True, t, tol, pen)
+        if not Ul:
+            continue
+        Dl = lines(PL, kl[t], l, False, t, tol, pen)
+        best = None
+        for tu, ju, iu, yu, su in Ul:
+            for tl_, jl, il, yl, sl in Dl:
+                s, a = min(iu, il), max(ju, jl)
+                if not (ju > il and jl > iu) or a - s < min_len or a - s > max_len or abs(iu - il) > START_GAP * (a - s):
+                    continue
+                if tu < MIN_EACH or tl_ < MIN_EACH or tu + tl_ < (min_touch or MIN_TOUCH) or (t - a) > STALE * (a - s):
+                    continue
+                den = su - sl
+                if den >= 0:
+                    continue
+                Us, Ls = yu + su * (s - iu), yl + sl * (s - il)
+                Ua, La = yu + su * (a - iu), yl + sl * (a - il)
+                w0, wa = Us - Ls, Ua - La
+                if not (w0 > 0 and wa > 0 and wa <= CONV_MAX * w0 and Ls > 0):
+                    continue
+                apex = (yl - yu + su * iu - sl * il) / den
+                if not (apex > a and t <= apex):
+                    continue
+                hs = max(iu, il)
+                Uh, Lh = yu + su * (hs - iu), yl + sl * (hs - il)
+                if not (Lh > 0):
+                    continue
+                height = (Uh - Lh) / Lh
+                if not (2.5 * tol <= height <= MAX_HEIGHT):
+                    continue
+                score = min(tu + tl_, 12) + 3.0 * (a - s) / max_len + 2.0 * (1 - wa / w0)
+                if best is None or score > best["score"]:
+                    best = dict(score=score, s=s, a=a, t0=t, apex=apex, pen=pen, tol=tol, iu=iu, yu=yu, su=su, il=il, yl=yl, sl=sl,
+                                tu=tu, tl=tl_, height=height, conv=wa / w0)
+        if best is not None:
+            live = best
+    if live is not None:
+        live["end"] = None; pats.append(live)
+    return pats, brk
+
+
 def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, as_of: str | None = None, max_out: int = 60) -> dict:
-    """Chart: every non-overlapping triangle / wedge of the last `lookback` bars (newest first). Long histories are searched
+    """Chart + history list: every triangle / wedge of the last `lookback` bars (newest first), found CAUSALLY (track_causal) —
+    a pattern is shown only if it was a valid, live triangle on some bar before its break, with the tolerance known on that
+    bar; past the apex without a break = expired (not listed, as before). Replaces the hindsight selection
+    (for_ticker_hindsight: best-scoring patterns over 800-bar windows, tolerance from the last 120 bars of the whole load) whose
+    historical breaks flattered up-breaks: 150 liquid tickers 2021-26, raw 20 bars after the break +4.2 % vs causal +1.4 %."""
+    tf = tf if tf in TFS else "1d"
+    cfg = TF_CFG[tf]
+    g = _load(tf, as_of, lookback, ticker.upper())
+    if len(g) < cfg["min_len"] + 2 * cfg["k"] + 5:
+        return {"ticker": ticker.upper(), "tf": tf, "bars": int(len(g)), "patterns": []}
+    g = g.reset_index(drop=True)
+    n = len(g)
+    h, l, c, atr = (g[k].to_numpy(float) for k in ("high", "low", "close", "atr_14"))
+    pats, _ = track_causal(h, l, c, atr, k=cfg["k"], min_len=cfg["min_len"], max_len=cfg["max_len"])
+    picked = []
+    for p in pats:
+        end = p.get("end")
+        if end is not None and end[1] == "expired":
+            continue
+        b = end[0] if end is not None else n
+        st = end[1] if end is not None else "forming"
+        picked.append(dict(s=p["s"], e=b if b < n else n - 1, a=p["a"], apex=p["apex"], b=b,
+                           up=(p["iu"], p["yu"], p["su"], p["tu"], b if st == "up" else n),
+                           dn=(p["il"], p["yl"], p["sl"], p["tl"], b if st == "down" else n),
+                           conv=p["conv"], height=p["height"], score=p["score"]))
+    picked = picked[-max_out:]
+    out = sorted((_describe(p, g, tf) for p in picked), key=lambda r: r["start"], reverse=True)
+    return {"ticker": ticker.upper(), "tf": tf, "bars": n, "first_bar": str(g.date.iloc[0])[:16 if tf in INTRADAY else 10],
+            "tol_pct": round(_tol(g) * 100, 2), "patterns": out, "causal": True}
+
+
+def for_ticker_hindsight(ticker: str, tf: str = "1d", lookback: int = 1000, as_of: str | None = None, max_out: int = 60) -> dict:
+    """⚠️ HINDSIGHT — the pre-2026-12-06 chart history, kept only for audits (research_out/structure_confluence_desc/converge.py).
+    Chart: every non-overlapping triangle / wedge of the last `lookback` bars (newest first). Long histories are searched
     in overlapping windows; a pattern still unbroken at a window's end is taken only from the window that ends today."""
     tf = tf if tf in TFS else "1d"
     cfg = TF_CFG[tf]

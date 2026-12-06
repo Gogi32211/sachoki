@@ -17,6 +17,7 @@ const STATUS = {
   inside: { color: '#fbbf24', shape: '▭', label: 'inside', text: 'the base is alive at the last bar' },
   up:     { color: '#34d399', shape: '↑', label: 'left up', text: 'first close above ceiling + ½ATR in the last N bars' },
   down:   { color: '#fb7185', shape: '↓', label: 'left down', text: 'first close below floor − ½ATR in the last N bars' },
+  ended:  { color: '#94a3b8', shape: '◌', label: 'ended', text: 'history only: the detector moved to a different box before any exit' },
 }
 const ZONES = {
   floor:   { label: 'at floor', text: 'price in the lower quarter of the base' },
@@ -32,7 +33,7 @@ const SEQ = {
   retest: { label: '🔁 retest', text: 'out up, moved ≥ 1.5 ATR away, then a low came back within 3 % of the old ceiling with the close still above it' },
   failed: { label: '✕ back in', text: 'out up, then closed back under ceiling − ½ATR (the break failed)' },
 }
-const LINE = { inside: 'rgba(251,191,36,0.9)', up: 'rgba(52,211,153,0.9)', down: 'rgba(251,113,133,0.9)' }
+const LINE = { inside: 'rgba(251,191,36,0.9)', up: 'rgba(52,211,153,0.9)', down: 'rgba(251,113,133,0.9)', ended: 'rgba(148,163,184,0.7)' }
 // 🔁 retest quality on the LAST retest bar (user 2026-12-03 'ki, 1 da 2 gaakete'; backend bases._retest_quality). Display only:
 // BASE_RETEST_HIST_V1 0/3 — quality − other retests 2013-21 +0.85 (WEAK, block bound not clear), bad −0.67 (NULL); forward BASE_RETEST_FWD_V1.
 const RQ = { ok: { g: '✓', cls: 'text-emerald-300' }, bad: { g: '✕', cls: 'text-rose-300/90' }, mid: { g: '·', cls: 'text-slate-300' } }
@@ -256,7 +257,7 @@ function BasesView({ tf, switcher }) {
             რაც მუშაობს = ყიდვა სისუსტისას ბევრჯერ ნატესტ ფსკერთან (🧊 Coil-Floor).
           </div>
           <div className="flex flex-wrap gap-1.5 items-center text-[11px] text-md-on-surface-var">
-            {Object.entries(STATUS).map(([k, v]) => (
+            {Object.entries(STATUS).filter(([k]) => k !== 'ended').map(([k, v]) => (
               <button key={k} title={v.text} onClick={() => toggle(setStatusF)(k)}
                 className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${statusF[k] ? 'bg-md-surface-high border-white/30' : 'opacity-40 bg-md-surface border-white/10'}`}
                 style={statusF[k] ? { color: v.color } : {}}>{v.shape} {v.label}</button>
@@ -395,6 +396,7 @@ function BasesView({ tf, switcher }) {
             {bases.length > 0 && (
               <div className="mb-3 text-[11px] font-mono text-md-on-surface-var space-y-0.5">
                 <div className="text-md-on-surface">ამ აქციის ყველა ბაზა ({tf.toUpperCase()}, {hist.first_bar} → დღემდე, {bases.length}) — დააჭირე, chart იქ გადავა:</div>
+                <div title="2026-12-06: ძველი სია გასვლებს უკანა რიცხვით არჩევდა — ჩავარდნილი გარღვევა ბაზაში ქრებოდა და რჩებოდა მხოლოდ წარმატებული (20 ბარი შემდეგ +8.3 % vs მიზეზობრივი +1.6 %). ახლა იგივე ალგორითმია, რაც 🧩 Struct-სა და TradingView-ის 261206 Structure Confluence-ში." className="text-[10px] text-md-on-surface-var">მიზეზობრივი ისტორია: ყოველი ბაზა და გასვლა ისე, როგორც იმ დღეს ჩანდა — ჩავარდნილი გარღვევაც გასვლაა, ფასის დაბრუნება ახალ ბაზას იწყებს · ◌ ended = დეტექტორი სხვა ყუთზე გადავიდა გასვლის გარეშე</div>
                 {bases.map(b => (
                   <div key={b.start} onClick={() => setFocus(b.start)}
                     className={`cursor-pointer hover:bg-white/5 rounded px-1 ${b.start === mainStart ? 'bg-white/10' : ''}`}
