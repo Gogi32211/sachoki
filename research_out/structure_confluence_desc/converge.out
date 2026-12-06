@@ -1,0 +1,24 @@
+25/150 124s
+50/150 235s
+75/150 367s
+100/150 502s
+125/150 610s
+
+150 tickers, 1400 bars (~5.6 y each), match = same direction within ±5 bars
+| piece | tab marks / ticker-yr | v2 marks / ticker-yr | recall (tab found by v2) | precision (v2 also in tab) |
+|---|---|---|---|---|
+| box | 1.36 | 3.44 | 61% | 24% |
+| tri_6_15 | 1.14 | 6.22 | 74% | 15% |
+| tri_7_15 | 1.14 | 4.95 | 67% | 17% |
+| tri_8_15 | 1.14 | 3.45 | 56% | 20% |
+| tri_9_15 | 1.14 | 2.16 | 42% | 23% |
+
+AUDIT — raw 20-bar return from the next open (not market-adjusted): n · mean · median · win
+  tab_box_up        683 ·  +8.27 ·  +6.20 ·   81 %
+  tab_box_down      432 ·  -4.97 ·  -3.90 ·   32 %
+  v2_box_up        1510 ·  +1.62 ·  +0.77 ·   53 %
+  v2_box_down      1333 ·  +2.16 ·  +1.33 ·   56 %
+  tab_tri_up        427 ·  +4.19 ·  +3.42 ·   63 %
+  tab_tri_down      497 ·  -0.23 ·  -1.07 ·   45 %
+  v2_tri_up        2613 ·  +1.38 ·  +0.91 ·   54 %
+  v2_tri_down      2503 ·  +1.57 ·  +0.72 ·   53 %

@@ -2307,7 +2307,7 @@ export default function CodeCandleChart({
             </button>
             {/* 🧩 structure layer — box + triangle + sloped pivot lines together, one mark per break listing what broke */}
             <button onClick={() => setShowStruct(v => !v)}
-              title={"🧩 Structure: ▭ base box (Bases tab) + △ triangle (Triangles tab) + ╲ sloped pivot lines (LuxAlgo-style, 14 bars, ATR slope).\nMark on the bar where the last piece broke, listing every same-direction break of the last N bars: ▭△╲ 3.\nBright = a box or triangle broke; faint arrow = only a ╲ line. Reading layer — each piece alone tested NULL on 20 years. 1d/1w."}
+              title={"🧩 Structure v2 (causal — the same algorithm as the TradingView script 261206 Structure Confluence): ▭ base box (Bases-tab detector run at every bar) + △ triangle (Triangles-tab rules, searched as the bars come, ≥ 8 touches) + ╲ sloped pivot lines (LuxAlgo-style, 14 bars, ATR slope).\nMark on the bar where the last piece broke, listing every same-direction break of the last N bars: ▭△╲ 3. Never drawn before it was known, never revised.\nBright = a box or triangle broke; faint arrow = only a ╲ line. Reading layer — a causal exit says nothing about direction (2021-26 audit). 1d/1w."}
               className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${
                 showStruct
                   ? 'bg-violet-900/40 text-violet-200 border-violet-400'
