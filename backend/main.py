@@ -866,6 +866,18 @@ def bases_ticker(ticker: str, tf: str = "1d", lookback: int = 1000):
         return {"ticker": ticker.upper(), "bases": [], "error": str(e)}
 
 
+@app.get("/api/structure/{ticker}")
+def structure_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, window: int = 3):
+    """🧩 base box ▭ + △ triangle + ╲ sloped pivot trendline (LuxAlgo-style) on one chart, and one mark per bar listing which
+    of them broke in the same direction within the last `window` bars (backend/ai_journal/structure.py). Reading layer only."""
+    from ai_journal.structure import for_ticker
+    try:
+        return for_ticker(ticker, tf=tf, lookback=lookback, window=window)
+    except Exception as e:
+        log.warning("structure failed for %s: %s", ticker, e)
+        return {"ticker": ticker.upper(), "boxes": [], "triangles": [], "tl": [], "marks": [], "error": str(e)}
+
+
 @app.get("/api/furie/fit")
 def furie_fit(c: str, ahead: int = 5, n: int = 32):
     """〰 FURIE chart curves for one segment of n = 12 | 32 | 64 | 128 | 192 bars: c = comma-separated closes (oldest → newest); backend/furie.py.

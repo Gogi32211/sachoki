@@ -299,6 +299,12 @@ export default function CodeCandleChart({
   const [tlHeadline, setTlHeadline] = useState(null)
   const tlSeriesRef = useRef([])
   const ovlSeriesRef = useRef([])           // △ parent overlayLines
+  // 🧩 Structure layer (2026-12-06): base box ▭ + △ triangle + ╲ sloped pivot lines and one mark listing what broke together
+  const [showStruct, setShowStruct] = useState(false)
+  const [structWin, setStructWin] = useState(() => { try { return Number(localStorage.getItem('chart.structWin')) || 3 } catch { return 3 } })
+  const [structLoading, setStructLoading] = useState(false)
+  const [structMarks, setStructMarks] = useState([])
+  const structSeriesRef = useRef([])
   // ⬇ ACC_TR step zones (2026-10-25): dashed segment at each ACC_TR onset's low, until the next step (or 60 bars)
   const [showAcc, setShowAcc] = useState(false)
   const accSeriesRef = useRef([])
@@ -1389,6 +1395,41 @@ export default function CodeCandleChart({
     return () => { dead = true }
   }, [ticker, tf, showTrendlines, limit])
 
+  // 🧩 Structure layer — /api/structure: ▭ base box (floor/ceiling until the exit), △ triangle lines, ╲ sloped pivot lines
+  // (LuxAlgo-style, length 14, ATR slope) that broke or are still live. Marks are added in the markers effect below.
+  useEffect(() => {
+    const chart = chartRef.current
+    for (const s of structSeriesRef.current) { try { chart.removeSeries(s) } catch {} }
+    structSeriesRef.current = []
+    setStructMarks([])
+    if (!chart || !showStruct || !ticker || (tf !== '1d' && tf !== '1w')) return
+    setStructLoading(true)
+    let dead = false
+    const add = (pts, color, width, style) => {
+      if (!pts || pts.length < 2 || pts[0].time === pts[pts.length - 1].time) return
+      const s = chart.addLineSeries({ color, lineWidth: width, lineStyle: style, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false })
+      s.setData(pts.map(p => ({ time: String(p.time).slice(0, 10), value: p.value })))
+      structSeriesRef.current.push(s)
+    }
+    fetch(`/api/structure/${ticker}?tf=${tf}&lookback=${Math.min(Math.max(limit, 1000), 2500)}&window=${structWin}`)
+      .then(r => r.json())
+      .then(d => {
+        if (dead) return
+        const BOX = { up: 'rgba(52,211,153,0.75)', down: 'rgba(251,113,133,0.75)', inside: 'rgba(147,197,253,0.8)' }
+        for (const b of (d.boxes || [])) {
+          const end = b.break_date || b.end, col = BOX[b.status] || BOX.inside
+          add([{ time: b.start, value: b.floor }, { time: end, value: b.floor }], col, 2, 0)
+          add([{ time: b.start, value: b.ceil }, { time: end, value: b.ceil }], col, 2, 0)
+        }
+        for (const p of (d.triangles || [])) for (const ln of (p.lines || [])) add(ln.points, 'rgba(196,181,253,0.85)', 1, 0)
+        for (const ln of (d.tl || [])) add(ln.points, ln.side === 'upper' ? 'rgba(45,212,191,0.55)' : 'rgba(251,146,60,0.5)', 1, ln.broke ? 2 : 0)
+        setStructMarks(d.marks || [])
+      })
+      .catch(() => {})
+      .finally(() => { if (!dead) setStructLoading(false) })
+    return () => { dead = true }
+  }, [ticker, tf, showStruct, structWin, limit])
+
   // △ parent-supplied straight segments (Triangles tab: upper / lower line of each pattern). Intraday stamps → unix seconds.
   const overlayKey = JSON.stringify(overlayLines || [])
   useEffect(() => {
@@ -1614,10 +1655,17 @@ export default function CodeCandleChart({
     // ☁️ the situation's code fires: ▲ under the bar, coloured by inside / outside a cloud
     for (const m of (cloudMarks || [])) markers.push({ time: m.time, position: 'belowBar', shape: 'arrowUp', color: m.color, text: m.text })
     for (const m of (noteMarks || [])) markers.push({ time: m.time, position: m.position || 'aboveBar', shape: m.shape || 'circle', color: m.color, text: m.text })
+    // 🧩 structure breaks: bright when a box / triangle is among them, faint when only a ╲ line broke
+    for (const m of (structMarks || [])) {
+      const up = m.dir === 'up'
+      markers.push({ time: m.date, position: up ? 'belowBar' : 'aboveBar', shape: up ? 'arrowUp' : 'arrowDown',
+        color: m.structure ? (up ? '#34d399' : '#fb7185') : (up ? 'rgba(45,212,191,0.45)' : 'rgba(251,146,60,0.45)'),
+        text: m.structure ? m.text : '' })
+    }
     // setMarkers needs chronological order, else lightweight-charts warns.
     markers.sort((a, b) => String(a.time).localeCompare(String(b.time)))
     try { series.setMarkers(markers) } catch {}
-  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, noteMarks, dataTick])
+  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, noteMarks, structMarks, dataTick])
 
   // Journal trade price lines — horizontal entry (green) / exit (red) levels.
   useEffect(() => {
@@ -2257,6 +2305,22 @@ export default function CodeCandleChart({
                   : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
               {tlLoading ? '⏳' : '📉'} TL
             </button>
+            {/* 🧩 structure layer — box + triangle + sloped pivot lines together, one mark per break listing what broke */}
+            <button onClick={() => setShowStruct(v => !v)}
+              title={"🧩 Structure: ▭ base box (Bases tab) + △ triangle (Triangles tab) + ╲ sloped pivot lines (LuxAlgo-style, 14 bars, ATR slope).\nMark on the bar where the last piece broke, listing every same-direction break of the last N bars: ▭△╲ 3.\nBright = a box or triangle broke; faint arrow = only a ╲ line. Reading layer — each piece alone tested NULL on 20 years. 1d/1w."}
+              className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${
+                showStruct
+                  ? 'bg-violet-900/40 text-violet-200 border-violet-400'
+                  : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+              {structLoading ? '⏳' : '🧩'} Struct
+            </button>
+            {showStruct && (
+              <select value={structWin} title="window: breaks of the same direction counted together within this many bars"
+                onChange={e => { const v = Number(e.target.value); setStructWin(v); try { localStorage.setItem('chart.structWin', String(v)) } catch {} }}
+                className="px-1 py-0.5 rounded text-[10px] font-mono border bg-md-surface text-md-on-surface-var border-white/10">
+                {[3, 5, 10].map(v => <option key={v} value={v}>{v}b</option>)}
+              </select>
+            )}
             {/* ⬇ ACC_TR step zones (dashed; #1 orange, #2+ red) — display only, veto candidate */}
             <button onClick={() => setShowAcc(v => !v)}
               title="ACC_TR steps: a dashed line at each Wyckoff ACC_TR onset's low (#1 orange, #2+ red), until the next step or 60 bars. Research: 93 % close below it within 60 bars and fall a further −30 % (median) — a zone that usually breaks, not a support. 1d only."
