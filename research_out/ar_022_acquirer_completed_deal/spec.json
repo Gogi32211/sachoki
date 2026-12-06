@@ -1,0 +1,46 @@
+{
+ "name": "AR_022_ACQUIRER_COMPLETED_DEAL",
+ "sealed": "2026-12-06",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I037",
+ "question": "After a non-SPAC company files its first 8-K in a year reporting the completion of an acquisition or disposition of assets (Item 2.01), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "Acquirers overpay (hubris / empire building) and investors extrapolate the announced synergies; as integration costs, missed targets and goodwill write-downs arrive, holders lose to sellers who discounted the deal. Persists because acquirers are story-driven and the drift is slow relative to arbitrage horizons, and shorting a large firm on a slow drift ties up capital.",
+ "source": "Loughran & Vijh (1997) JF 'Do long-term shareholders benefit from corporate acquisitions?'; Rau & Vermaelen (1998) JFE 'Glamour, value and the post-acquisition performance of acquiring firms'; Moeller, Schlingemann & Stulz (2005) JF (citations from memory, not web-verified)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (8-K items field: 2.01; filingDate; company sic)",
+  "data/cik_map.parquet = research_out/delist_v1/data/ref_tickers.parquet ticker→CIK (incl. delisted, static; same copy as AR_021)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "8-K filings whose items field contains 2.01 (completion of acquisition or disposition of assets), listed under a CIK whose current SIC is not 6770 (blank check) and not missing. Qualifying = first 2.01 on the CIK in the prior 365 calendar days (same-day duplicates = one). Event d = first stitched-chain bar strictly after filingDate and ≤ filingDate + 7 days, Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M). Item numbering starts 2004-08-23. Dispositions (seller side) are not separable from metadata — accepted dilution.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_COMPLETED": {
+    "side": -1,
+    "definition": "first 8-K Item 2.01 (completed acquisition/disposition) in 365 d, event the first session after the filing date → veto"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "6a0314d268d6740dd63ba0907ee5f923051899cfce4a6cec990daf46bec8fdb0",
+ "events_sha256": "64fac3ebef0d4790f3d0bb2abe7cd14d4bec3d3d592e25dc0fc6f745769bfad5",
+ "contract": "PASS 2026-12-06 22:09 causality {'cut': '2010-06-30', 'full_before_cut': 1112, 'until_before_cut': 1112, 'only_full': 0, 'only_until': 0}",
+ "critic": "critic 2026-12-06 ACCEPT I037: grep acquir/2.01 across research_out SPEC/py/LEDGER → only AR_020 (merger-arb TARGET side, DEFM14A/SC TO-T, opposite party of the deal) and insider_hist_v1 (word 'acquired' in Form 4 codes) — not a knob. Pre-seal features-only counts (--until 2012-12-31): H1 1604 events / 1034 days / 1084 syms, every year 2005-12 ≥ 92 (2004 partial 80). Second arm H2 2.01∧3.02 (stock-paid deal) dropped pre-seal: 214 events < 300 → sure STOP; k = 1. Risks: 60-bar Book horizon vs multi-year drift in the literature (bias to NULL); dispositions dilute. I038 (PIPE 3.02) must later be checked for overlap with acquisition-stock 3.02 filings."
+}
