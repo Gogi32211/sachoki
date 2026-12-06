@@ -56,9 +56,25 @@ def check(stage="all", log=print):
         x = np.where(g >= 1, g, 1 / g)
         ks = np.array([2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 100], float)
         near = np.isfinite(x) & (x >= 1.8) & (np.min(np.abs(x[:, None] / ks[None, :] - 1), axis=1, initial=9) <= 0.03)
-        hits = A.loc[near, ["ticker", "sym", "d"]]
-        R["bars_split_seams"] = _r(len(hits) == 0, f"split-sized steps in the appended sessions: {len(hits)} on {hits.ticker.nunique()} chains"
-                                   + (f" · e.g. {hits.tail(8).apply(lambda r: f'{r.sym} {r.d}', axis=1).tolist()}" if len(hits) else ""),
+        # 2026-12-07: the ratio heuristic alone was ~80 % false alarms (29 hits: 5 real seams, the rest pump/crash days with
+        # 10-1000× volume and cent-tick steps at $0.01-0.04) and it missed seams whose split day itself moved > 3 % (AXG 1:200,
+        # NIVF 1:100, NXXT 1:10). Decide with the split RECORD (data/splits_reverse.parquet, Massive reference): a step on a
+        # reverse split's execution date with g / k in [0.5, 1.5] = a seam; heuristic hits without a record are reported, not warned.
+        sub_dime = np.minimum(A.open.to_numpy(), pc.to_numpy()) < 0.10
+        ref_p = os.path.join(paths.ROOT, "data", "splits_reverse.parquet")
+        seams = pd.DataFrame(columns=["ticker", "sym", "d"])
+        if os.path.exists(ref_p):
+            SR_ = pd.read_parquet(ref_p).drop_duplicates(["ticker", "d"])
+            m = A.assign(g=g.to_numpy()).merge(SR_.rename(columns={"ticker": "sym"}), on=["sym", "d"])
+            seams = m[(m.g >= 1.5) & (m.g / m.ratio).between(0.5, 1.5)][["ticker", "sym", "d"]]
+        hits = A.loc[near & ~sub_dime, ["ticker", "sym", "d"]]
+        unexplained = hits.merge(seams[["ticker", "d"]], how="left", indicator=True).query("_merge == 'left_only'")
+        R["bars_split_seams"] = _r(len(seams) == 0,
+                                   f"unrepaired reverse splits ON RECORD in the appended sessions: {len(seams)} on {seams.ticker.nunique()} chains"
+                                   + (f" · {seams.tail(8).apply(lambda r: f'{r.sym} {r.d}', axis=1).tolist()}" if len(seams) else "")
+                                   + f" · split-sized steps with no split on record (real gaps, reported only): {len(unexplained)}"
+                                   + f" · cent-tick steps under $0.10 ignored: {int((near & sub_dime).sum())}"
+                                   + ("" if os.path.exists(ref_p) else " · ⚠ splits_reverse.parquet missing"),
                                    fatal=False)
     if stage in ("all", "marks") and os.path.isdir(paths.MARKS_DIR):
         bad_keys, rows_total, joined = [], 0, 0

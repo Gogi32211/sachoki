@@ -1,0 +1,6 @@
+ticker,date,factor,expect_gap,level,kind,k,factor_src,pre_spread
+WHLR,2026-11-30,0.25,1.0,confirmed,rev,4.0,massive splits reference,
+WHLR,2026-10-30,0.16666666666666666,1.0,confirmed,rev,6.0,massive splits reference,
+RCT,2026-11-17,0.01,1.0,confirmed,rev,100.0,massive splits reference,
+YFOR,2026-11-19,0.02,1.0,confirmed,rev,50.0,massive splits reference,
+INM,2026-11-05,0.1,0.8,confirmed,rev,10.0,massive splits reference (stored step 8.0x = split day traded -20 %),

@@ -164,6 +164,41 @@ def stored_gap(conn, ticker: str, seam_date: str) -> float | None:
     return float(r[0]) / float(r[1])
 
 
+REF_PATH = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.dirname(
+    __import__("os").path.abspath(__file__)))), "data", "splits_reverse.parquet")
+
+
+def reference_seams(conn, tickers, lookback_days: int = 60, ref_path: str = REF_PATH) -> list:
+    """(2026-12-07, routine split check) reverse splits ON RECORD (Massive /v3/reference/splits via splits_update.py →
+    data/splits_reverse.parquet: ticker, d = execution date, ratio k ≥ 2) whose stored step is still there: open(d) / close(prev)
+    = g with g / k inside [0.5, 1.5] (one basis on each side would give g ≈ 1). Returns [(ticker, d, f = 1/k, g)].
+    Why: seam_from_overlap needs the vendor's adjusted fetch to disagree with the store by ONE factor; it misses a seam when a
+    second, older seam sits in the same 60-day window (WHLR 10-30 1:6 blocked WHLR 11-30 1:4), when the name stopped updating
+    (INM after 11-06), and on sub-penny tails (RCT 1:100, YFOR 1:50). The record + the stored step together are unambiguous."""
+    import os
+    import pandas as pd
+    if not os.path.exists(ref_path):
+        return []
+    R = pd.read_parquet(ref_path)
+    lo = (date.today() - timedelta(days=lookback_days)).isoformat()
+    want = {str(t).upper() for t in tickers}
+    R = R[(R.d >= lo) & (R.d <= date.today().isoformat()) & R.ticker.isin(want)]
+    try:                                                             # read-only safe (no CREATE on a reader connection)
+        done = {(t, str(d)[:10]) for t, d in conn.execute("SELECT ticker, seam_date FROM split_rebase_log").fetchall()}
+    except Exception:
+        done = set()
+    out = []
+    for r in R.drop_duplicates(["ticker", "d"]).itertuples():
+        k = float(r.ratio)
+        if not k or k < 2 or (r.ticker, r.d) in done:
+            continue
+        g = stored_gap(conn, r.ticker, r.d)
+        if g is None or g < 1.5 or not (0.5 <= g / k <= 1.5):
+            continue
+        out.append((r.ticker, r.d, 1.0 / k, g))
+    return out
+
+
 def repair_from_csv(conn, path: str, source: str = "split_seam_audit_1d") -> dict:
     """One-time repair. CSV columns ticker, date (first bar on the new basis), factor (old / new basis) and expect_gap (the
     REAL open/prev-close move that day on one basis — from the research stitched frame; 1.0 when unknown). Seams are applied
