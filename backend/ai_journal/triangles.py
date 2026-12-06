@@ -381,7 +381,8 @@ def track_causal(h, l, c, atr, k=3, min_len=15, max_len=250, last_j=3, min_touch
                     continue
                 pp = np.array([p for p in piv if p >= I])
                 lp = v[I] + sl * (pp - I)
-                dev = (v[pp] - lp) / lp
+                with np.errstate(invalid="ignore", divide="ignore"):   # a 0.0 low (bad print) → NaN = not a touch
+                    dev = (v[pp] - lp) / lp
                 if not upper:
                     dev = -dev
                 if (dev > 2 * tol).any():
