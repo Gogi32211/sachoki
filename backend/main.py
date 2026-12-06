@@ -7768,6 +7768,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _qbox_attach(result, ticker)
         except Exception:
             log.debug("quiet box attach skipped", exc_info=True)
+        # 🧩 STRUCT (2026-12-06, user "es axali signalebi momwons … tableshi erti xazi"): the Superchart 🧩 Struct marks — ▭ base exit,
+        # △ triangle break, ╲ sloped pivot line, same direction within 3 bars (STRUCT v2, causal = TradingView '261206 Structure
+        # Confluence') — backend/struct_signals.py, nightly store data/struct_signals.parquet (live when the store is older). Display only.
+        try:
+            from struct_signals import attach_bars as _struct_attach
+            _struct_attach(result, ticker)
+        except Exception:
+            log.debug("struct attach skipped", exc_info=True)
         # 🔺P(HL) (2026-11-04, user "superchartze da tableshic"): on a real-time candidate higher low, the 20-year chance the bar
         # becomes a confirmed HL pivot (and HL → HH), from its 3-bar TZ+L sequence — backend/phl.py. Context only:
         # EDGE_PROBABLE_HL_V1 0/3 NULL (calibrates, but buying on it does not beat the setup average).
@@ -9876,6 +9884,11 @@ def api_ultra_scan_results(
                     _ritl(results)
                 except Exception:
                     log.debug("ultra rita attach skipped", exc_info=True)
+                try:                    # 🧩 STRUCT marks of the scan date (data/struct_signals.parquet, nightly)
+                    from struct_signals import attach_latest as _stl
+                    _stl(results)
+                except Exception:
+                    log.debug("ultra struct attach skipped", exc_info=True)
                 try:                    # ⤒R upper-wick rejection → green reclaim bar on the scan date (wick2.py, display only)
                     from wick2 import attach_latest as _uwrl
                     _uwrl(results)

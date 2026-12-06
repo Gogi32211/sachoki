@@ -511,6 +511,26 @@ const E1_TITLE = (s, b) => {
     : `ER — ანგარიშის რეაქციის დღე, ${ar} ATR SPY-ზე ზევით, ${ses}. E1-ის ზღვარს (2.95) ქვემოთ ან არალიკვიდური — ცალკე ეჯი არ აქვს.`
 }
 
+// 🧩 STRUCT chips (backend/struct_signals.py): one chip per direction on a bar where something broke — every same-direction kind that
+// broke within the last 3 bars (▭ base exit · △ triangle · ╲ sloped pivot line), count when > 1. Mark = [dir, kinds, new, n].
+const STRUCT_GLYPH = { box: '▭', tri: '△', tl: '╲' }
+const STRUCT_NAME = { box: '▭ ბაზიდან გასვლა', tri: '△ სამკუთხედის გარღვევა (≥ 8 შეხება)', tl: '╲ დახრილი ხაზის გარღვევა (LuxAlgo, 14-ბარიანი პივოტები)' }
+const structChip = ([dir, kinds, , n]) => kinds.split(' ').map(k => STRUCT_GLYPH[k] || k).join('') + (n > 1 ? n : '') + (dir === 'up' ? '↑' : '↓')
+const structTitle = ([dir, kinds, nw, n]) =>
+  `🧩 ${dir === 'up' ? 'ზემოთ' : 'ქვემოთ'} — ბოლო 3 ბარში ერთი მიმართულებით გაირღვა:\n` +
+  kinds.split(' ').map(k => `  ${STRUCT_NAME[k] || k}${(nw || '').split(' ').includes(k) ? '  ← ამ ბარზე' : ''}`).join('\n') +
+  `\nSTRUCT v2 — მიზეზობრივი (ჩანს ისე, როგორც იმ დღეს), იგივე ნიშნები რაც ჩარტის 🧩 Struct-ს და TradingView-ის '261206 Structure Confluence'-ს.\n` +
+  `აღწერითი დათვლა (2021-26, 2,695 ლიკვიდური აქცია, structure_confluence_desc): ▭ გასვლამდე 10 ბარში ╲ ხაზი 56 %-ში ირღვევა ` +
+  `(შემთხვევით 19 %), △ — 27 %-ში (შემთხვევით 10 %). მომდევნო 20 დღე ≈ ბაზარი: ▭↑ +0.5 (მედიანა +0.1, მოგება 49 %), ╲-ით ` +
+  `+0.3-ით მეტი (top-500-ში 0); ▭↓-ის შემდეგ ფასი საშუალოდ იზრდება (+1.5 %). 20 წელზე გარღვევაზე ყიდვა NULL იყო ` +
+  `(TRIANGLE_V1 0/3, SHELF_BREAK_V1 0/3) — მხოლოდ ჩვენება, ყიდვის სიგნალი არ არის.`
+const structCls = ([dir, kinds, , n]) => {
+  const up = dir === 'up'; const solid = /box|tri/.test(kinds)
+  if (solid && n >= 2) return up ? 'bg-emerald-800 text-emerald-50 font-bold' : 'bg-rose-800 text-rose-50 font-bold'
+  if (solid) return up ? 'bg-emerald-900 text-emerald-200' : 'bg-rose-900 text-rose-200'
+  return up ? 'bg-slate-800 text-emerald-300' : 'bg-slate-800 text-rose-300'
+}
+
 // 🅡 RITA chip titles / colours (backend/rita.py). A = base + trend continuation, B = run-up pullback, C = MTF cycle.
 const RITA_TITLE = {
   BASE: 'A · BASE — ფასი ვიწრო დიაპაზონშია (30 ბარი, ≤18 %, ≥10 ბარი შიგნით); ციკლის დასაწყისი',
@@ -830,6 +850,16 @@ const ROWS = [
     getSigs: (b) => b.rita ?? [],
     sigTitle: (s) => RITA_TITLE[s] || s,
     chipCls: (s) => RITA_CLS[s] || 'bg-slate-800 text-slate-300',
+  },
+  {
+    // 🧩 STRUCT (2026-12-06, user "es axali signalebi momwons da minda rom tableshi erti xazi iyos"): the chart's 🧩 Struct marks —
+    // ▭ base exit · △ triangle break · ╲ sloped pivot line, same direction within 3 bars (STRUCT v2, causal = TradingView
+    // '261206 Structure Confluence'). backend/struct_signals.py, nightly store + live fallback. 1D only. Display only.
+    key: 'struct',
+    label: '🧩 STRUCT',
+    getSigs: (b) => (b.struct ?? []).map(structChip),
+    sigTitle: (s, b) => { const m = (b?.struct ?? []).find(x => structChip(x) === s); return m ? structTitle(m) : '' },
+    chipCls: (s, b) => { const m = (b?.struct ?? []).find(x => structChip(x) === s); return m ? structCls(m) : 'bg-slate-800 text-slate-300' },
   },
   {
     // 📦 BOX (2026-11-08, user "BOX-is gansazgvreba app-shi ar gvaqvs … BOX + zone retest"): wide high base on this tf's bars —
@@ -3471,6 +3501,8 @@ export default function SuperchartPanel({
       'ACC_STEP',
       // 🅡 RITA (2026-10-25): the user's three Pine indicators, space-separated codes (backend/rita.py)
       'RITA',
+      // 🧩 STRUCT (2026-12-06): Struct marks of the bar, e.g. "▭△╲3↑" (backend/struct_signals.py)
+      'STRUCT',
       // 🔺P(HL) (2026-11-04): candidate higher low → % chance of a confirmed HL / HL then HH (backend/phl.py), context only
       'P_HL','P_HL_HH',
       // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
@@ -3803,6 +3835,7 @@ export default function SuperchartPanel({
       b.pinned ? 1 : 0,
       b.acc_step ?? '',
       (b.rita ?? []).join(' '),
+      (b.struct ?? []).map(structChip).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',

@@ -64,8 +64,91 @@ def _touches(idx: np.ndarray) -> int:
     return n
 
 
+def _qrows(vals, sel, q):
+    """numpy's default (linear) quantile q, bit for bit, of the values picked by `sel` in each row.
+    vals = one window's values in ascending order; sel = rows × len(vals) booleans in that same order."""
+    R, n = sel.shape
+    cnt = sel.sum(1)
+    cs = (np.cumsum(sel, axis=1) + (np.arange(R) * (n + 1))[:, None]).ravel()
+    vi = (cnt - 1) * q                                        # numpy: (n - 1) * quantiles
+    lo = np.floor(vi)
+    gam = vi - lo
+    lo = lo.astype(np.intp)
+    top = vi >= cnt - 1                                       # one value only → that value
+    base = np.arange(R) * (n + 1)
+    j0 = np.searchsorted(cs, base + lo + 1) - np.arange(R) * n
+    j1 = np.searchsorted(cs, base + np.minimum(lo + 1, cnt - 1) + 1) - np.arange(R) * n
+    a, b = vals[np.clip(j0, 0, n - 1)], vals[np.clip(j1, 0, n - 1)]
+    gam = np.where(top, 1.0, gam); b = np.where(top, a, b)
+    d = b - a
+    out = a + d * gam
+    return np.where(gam >= 0.5, b - d * (1 - gam), out)       # numpy _lerp
+
+
 def _base_at(h, l, c, atr, pl, ph, t: int, cfg: dict):
-    """the longest base ending at bar t (inclusive), or None."""
+    """the longest base ending at bar t (inclusive), or None. Same answer as _base_at_ref bit for bit (2026-12-06): the
+    quantiles / ATR median of every candidate length are taken at once from one sort of the window, and only the lengths that
+    pass those checks go through the drift fit and the pivot touches, longest first. ~10× faster (Struct, Bases history)."""
+    Ls = np.arange(cfg["max_len"], cfg["min_len"] - 1, -cfg["step"])
+    Ls = Ls[Ls <= t + 1]
+    if len(Ls) == 0:
+        return None
+    Lw = int(Ls[0]); s0 = t + 1 - Lw
+    wc, wl, wh, wa = c[s0:t + 1], l[s0:t + 1], h[s0:t + 1], atr[s0:t + 1]
+    if np.isnan(wc).any() or np.isnan(wl).any() or np.isnan(wh).any():
+        return _base_at_ref(h, l, c, atr, pl, ph, t, cfg)
+    valid = np.arange(Lw)[None, :] >= (Lw - Ls)[:, None]        # rows = lengths (longest first), cols = window position
+    oc = np.argsort(wc, kind="stable"); vc = wc[oc]
+    sc = valid[:, oc]
+    q10, q90 = _qrows(vc, sc, 0.10), _qrows(vc, sc, 0.90)
+    core = valid & (wc[None, :] >= q10[:, None]) & (wc[None, :] <= q90[:, None])
+    ol = np.argsort(wl, kind="stable"); oh = np.argsort(wh, kind="stable")
+    floor = _qrows(wl[ol], core[:, ol], 0.05); ceil = _qrows(wh[oh], core[:, oh], 0.95)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ok = (floor > 0) & (ceil > floor)
+        hp = ceil / floor - 1
+        ok &= (cfg["min_h"] <= hp) & (hp <= cfg["max_h"])
+        an = ~np.isnan(wa)
+        oa = np.argsort(wa, kind="stable"); va = wa[oa]
+        sa = (valid & an[None, :])[:, oa]
+        na = sa.sum(1)
+        cs = (np.cumsum(sa, axis=1) + (np.arange(len(Ls)) * (Lw + 1))[:, None]).ravel()
+        base = np.arange(len(Ls)) * (Lw + 1)
+        mid = na // 2
+        jm = np.searchsorted(cs, base + mid + 1) - np.arange(len(Ls)) * Lw
+        jl = np.searchsorted(cs, base + np.maximum(mid, 1)) - np.arange(len(Ls)) * Lw
+        hi_, lo_ = va[np.clip(jm, 0, Lw - 1)], va[np.clip(jl, 0, Lw - 1)]
+        a = np.where(na == 0, np.nan, np.where(na % 2 == 1, hi_, (lo_ + hi_) / 2.0))   # numpy nanmedian
+        ok &= a > 0
+        rat = (ceil - floor) / a
+        ok &= (MIN_ATR_H <= rat) & (rat <= MAX_ATR_H)
+        tol = 0.5 * a
+        ok &= (floor - tol <= c[t]) & (c[t] <= ceil + tol)
+        inb = valid & (wc[None, :] >= (floor - tol)[:, None]) & (wc[None, :] <= (ceil + tol)[:, None])
+        ins = inb.sum(1) / Ls
+        ok &= ~(ins < INSIDE)
+    k = cfg["k"]
+    for r in np.flatnonzero(ok):                                 # longest first, exactly as the reference loop
+        L = int(Ls[r]); s = t + 1 - L
+        fl, ce, tl_ = float(floor[r]), float(ceil[r]), float(tol[r])
+        cw = c[s:t + 1]
+        x = np.arange(L, dtype=float); sl = np.polyfit(x, cw, 1)[0]
+        if abs(sl * (L - 1)) > DRIFT * (ce - fl):
+            continue
+        band = max(tl_, 0.02 * fl)
+        hi_end = t - k
+        pli = np.flatnonzero(pl[s:hi_end + 1] & (l[s:hi_end + 1] <= fl + band)) if hi_end >= s else np.zeros(0, int)
+        phi = np.flatnonzero(ph[s:hi_end + 1] & (h[s:hi_end + 1] >= ce - band)) if hi_end >= s else np.zeros(0, int)
+        tf_, tc_ = _touches(pli), _touches(phi)
+        if tf_ < 2 or tc_ < 2:
+            continue
+        return dict(s=s, t=t, floor=fl, ceil=ce, atr=float(a[r]), tol=tl_, inside=float(ins[r]), ft=tf_, ct=tc_,
+                    drift=float(sl * (L - 1) / (ce - fl)))
+    return None
+
+
+def _base_at_ref(h, l, c, atr, pl, ph, t: int, cfg: dict):
+    """the longest base ending at bar t (inclusive), or None — the reference loop (one length at a time)."""
     k = cfg["k"]
     for L in range(cfg["max_len"], cfg["min_len"] - 1, -cfg["step"]):
         s = t + 1 - L

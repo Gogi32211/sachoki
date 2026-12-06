@@ -68,6 +68,8 @@ const tzToday = (r, k) => {
   return (r._ages || {})[k] === 0 || !!r[k]
 }
 
+// 🧩 STRUCT (backend/struct_signals.py attach_latest): r.struct = [[dir, kinds, new, n], …] of the scan date. `test(kinds, n)`.
+const stHas = (r, dir, test = () => true) => (r.struct ?? []).some(([d, k, , n]) => d === dir && test(k, n))
 export const SIG_GROUPS = [
   // ── ★ COMPOSITE setups (backtested edge, 8M-bar fwd-return analysis) ──────
   //   Vol-Bull   = bias_up + volume spike (V×5/V×10)            → ~66-69% fwd_10d win
@@ -691,6 +693,23 @@ export const SIG_GROUPS = [
   { key: '_rita_sell', label: 'SELL — extended P89 / EMA200 cross (avoid · take profit)', cls: 'text-rose-300 font-bold', noV4: true, custom: r => (r.rita ?? []).includes('SELL') },
   { key: '_rita_bull', label: 'BULL — P89 / EMA200 cross out of a base (lead-in-lag · Atomic · Z2G-DR · T3+RS)', cls: 'text-emerald-300 font-bold', noV4: true, custom: r => (r.rita ?? []).includes('BULL') },
   { key: '_rita_rsdn', label: 'RS↓ — 3-180 bars after a ≥2:1 reverse split (warning)', cls: 'text-rose-300', noV4: true, custom: r => (r.rita ?? []).includes('RS↓') },
+  { divider: true, label: '🧩 STRUCT (scan date · same direction within 3 bars · = TradingView 261206 · next 20 d ≈ market, display only)' },
+  // 2026-12-06 (user "es axali signalebi momwons … ultra screenershi parametrebshi"): the Superchart 🧩 Struct marks — ▭ base exit,
+  //    △ triangle break (≥ 8 touches), ╲ sloped pivot line (LuxAlgo-style); nightly store data/struct_signals.parquet. Breakout buying
+  //    was NULL over 20 years (TRIANGLE_V1 0/3, SHELF_BREAK_V1 0/3, trendline cross); STRUCTURE_CONFLUENCE_DESC v2 (2021-26): ▭↑ next
+  //    20 d +0.5 excess (median +0.1), ╲ alongside +0.3 (top-500 0), ▭↓ followed by a RISE → a watchlist filter, not an entry.
+  { key: '_st_up', label: '↑ any 🧩 break (▭, △ or ╲)', cls: 'text-emerald-300', noV4: true, custom: r => stHas(r, 'up') },
+  { key: '_st_up_solid', label: '↑ ▭ or △ — a structure broke, not only a line', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => stHas(r, 'up', k => /box|tri/.test(k)) },
+  { key: '_st_up_box', label: '↑ ▭ base exit', cls: 'text-emerald-200', noV4: true, custom: r => stHas(r, 'up', k => k.includes('box')) },
+  { key: '_st_up_tri', label: '↑ △ triangle break', cls: 'text-emerald-200', noV4: true, custom: r => stHas(r, 'up', k => k.includes('tri')) },
+  { key: '_st_up_tl', label: '↑ ╲ sloped line break', cls: 'text-emerald-300/80', noV4: true, custom: r => stHas(r, 'up', k => k.includes('tl')) },
+  { key: '_st_up_2', label: '↑ 2+ together (▭△ · ▭╲ · △╲)', cls: 'text-emerald-200 font-bold', noV4: true, custom: r => stHas(r, 'up', (k, n) => n >= 2) },
+  { key: '_st_up_3', label: '↑ all three ▭△╲', cls: 'text-emerald-100 font-bold', noV4: true, custom: r => stHas(r, 'up', (k, n) => n >= 3) },
+  { key: '_st_dn', label: '↓ any 🧩 break (▭, △ or ╲)', cls: 'text-rose-300', noV4: true, custom: r => stHas(r, 'down') },
+  { key: '_st_dn_solid', label: '↓ ▭ or △ — a structure broke, not only a line', cls: 'text-rose-300 font-semibold', noV4: true, custom: r => stHas(r, 'down', k => /box|tri/.test(k)) },
+  { key: '_st_dn_box', label: '↓ ▭ base exit', cls: 'text-rose-200', noV4: true, custom: r => stHas(r, 'down', k => k.includes('box')) },
+  { key: '_st_dn_tri', label: '↓ △ triangle break', cls: 'text-rose-200', noV4: true, custom: r => stHas(r, 'down', k => k.includes('tri')) },
+  { key: '_st_dn_2', label: '↓ 2+ together', cls: 'text-rose-200 font-bold', noV4: true, custom: r => stHas(r, 'down', (k, n) => n >= 2) },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.
@@ -1589,7 +1608,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
   'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
@@ -2709,7 +2728,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
-      'rita',
+      'rita', 'struct',
       'uwr', 'uwr_w1', 'uwr_b2',
       'row_a', 'row_b', 'row_c', 'row_ad', 'row_bd', 'row_cd',
       'rc_date', 'rc_h1', 'rc_h4',
@@ -2975,6 +2994,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
       // doesn't mangle them.
       for (const k of CORE_FIELDS)      flat[k] = r[k]
       for (const k of RAW_TURBO_FIELDS) flat[k] = r[k]
+      // 🧩 STRUCT marks [[dir, kinds, new, n], …] → "▭△╲3↑ ╲↓" (same text as the Superchart chip)
+      flat.struct = (r.struct ?? []).map(([d, k, , n]) => k.split(' ').map(x => ({ box: '▭', tri: '△', tl: '╲' })[x] || x).join('') + (n > 1 ? n : '') + (d === 'up' ? '↑' : '↓')).join(' ')
 
       // RT%/PM% live in pmData (external Massive cache), not the row — inject them
       const _pm = pmData[r.ticker] || {}

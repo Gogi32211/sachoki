@@ -459,12 +459,14 @@ def latest_map(ttl: int = 1800) -> dict:
 def attach_latest(results: list) -> list:
     """Ultra rows: `rita` = codes of the row's own scan date only (a code from an older day is not today's signal)."""
     m = latest_map()
+    last = max((v[0] for v in m.values()), default="")
     for r in results:
         st = m.get((r.get("ticker") or "").upper())
         if not st:
             continue
-        sd = str(r.get("scan_date") or r.get("vol15_date") or "")[:10]
-        if sd and sd != st[0]:
+        # no date on the row → the store's last day (2026-12-06: an empty date used to let a months-old code through as today's)
+        sd = str(r.get("scan_date") or r.get("vol15_date") or "")[:10] or last
+        if sd != st[0]:
             continue
         r["rita"] = st[1].split(); r["rita_date"] = st[0]
     return results

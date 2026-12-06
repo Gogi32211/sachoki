@@ -211,6 +211,11 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     nice -n 10 .venv/bin/python splits_update.py || echo "  ⚠ splits update failed (RS↓ uses the previous list)"
     echo "──── 🅡 RITA store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python rita_build.py || echo "  ⚠ RITA store failed (Ultra RITA filters show the previous day)"
+    # 🧩 STRUCT store (2026-12-06): the Superchart 🧩 Struct marks (▭ base exit · △ triangle · ╲ sloped line, STRUCT v2 causal =
+    # TradingView '261206 Structure Confluence') for every ticker and day → data/struct_signals.parquet, read by the Superchart
+    # 🧩 STRUCT row and the Ultra 🧩 filters. 4 workers, ~10 min. Display layer.
+    echo "──── 🧩 STRUCT store  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python struct_signals.py build 4 || echo "  ⚠ STRUCT store failed (Superchart computes live, Ultra 🧩 filters show the previous day)"
     # 📈 E1 store (EARN_E123_V1, 2026-10-29): earnings reaction days from the research table + live SEC 8-K item 2.02
     # (EDGAR daily index → submissions, last 12 days) → data/e1_events.parquet for the Superchart E1 row. ~10 min (SEC rate).
     echo "──── 📈 E1 earnings store  ($(date '+%T')) ────"
