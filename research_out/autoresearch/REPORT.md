@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-21 studies · {'NULL': 7, 'STOP': 14} · queue {'done': 21, 'rejected_by_critic': 14, 'merged': 1, 'queued': 3} · alpha wealth 0.005217 (start 0.025) · VERIFY tests 7
+22 studies · {'NULL': 7, 'STOP': 15} · queue {'done': 22, 'rejected_by_critic': 14, 'merged': 1, 'queued': 4} · alpha wealth 0.005217 (start 0.025) · VERIFY tests 7
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-06 22:10 | ar_022_acquirer_completed_deal | After a non-SPAC company files its first 8-K in a year reporting the completion of an acqu | STOP | H1_COMPLETED -0.394/0.12757 |  |
 | 2026-12-05 22:14 | ar_021_restatement_auditor_8k | After a non-SPAC company files its first 8-K in a year announcing non-reliance on prior fi | STOP | H1_RESTATE 1.333/0.92581; H2_AUDITOR -0.494/0.24015 |  |
 | 2026-12-04 22:10 | ar_020_merger_arb_target | After a company becomes a takeover target (its first merger proxy PREM14A/DEFM14A, third-p | STOP | H1_DEAL -0.304/0.69166 |  |
 | 2026-12-03 22:10 | ar_019_underwritten_seo_424b | After a seasoned non-financial company files its first public-offering prospectus in a yea | STOP | H1_SEO 0.392/0.81704 |  |
@@ -68,6 +69,8 @@
 | I034 | done | Merger-arbitrage target: pending cash deal (DEFM14A merger proxy or SC TO-T third-party te | 2 |
 | I035 | rejected_by_critic | Friday earnings releases (8-K Item 2.02 filed on a Friday) under-react → drift in the dire | 2 |
 | I036 | rejected_by_critic | IPO 180-day lock-up expiry approaching → under-performance (veto) | 2 |
-| I037 | queued | Acquirer after completing an acquisition (8-K Item 2.01) → long-run under-performance (vet | 2 |
+| I037 | done | Acquirer after completing an acquisition (8-K Item 2.01) → long-run under-performance (vet | 2 |
 | I038 | queued | Private placement / unregistered equity sale (8-K Item 3.02, PIPE) → under-performance (ve | 2 |
 | I039 | queued | Industry peers of a restating firm (same 3-digit SIC, ≥ $ liquid) → contagion under-perfor | 3 |
+| I040 | queued | Material impairment disclosed outside earnings (8-K Item 2.06) → under-performance (veto) | 2 |
+| I041 | queued | Termination of a material definitive agreement (8-K Item 1.02, lost customer/supplier/lice | 2 |

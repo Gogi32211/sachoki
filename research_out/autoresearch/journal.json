@@ -624,5 +624,27 @@
   "verify": null,
   "wealth": 0.005217,
   "minutes": 1.7
+ },
+ {
+  "at": "2026-12-06 22:10",
+  "study": "ar_022_acquirer_completed_deal",
+  "name": "AR_022_ACQUIRER_COMPLETED_DEAL",
+  "idea_id": "I037",
+  "question": "After a non-SPAC company files its first 8-K in a year reporting the completion of an acquisition or disposition of assets (Item 2.01), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_COMPLETED": "STOP"
+  },
+  "mine": {
+   "H1_COMPLETED": {
+    "delta": -0.394,
+    "p_block": 0.12757,
+    "years_sign": "7/9",
+    "n": 1530
+   }
+  },
+  "verify": null,
+  "wealth": 0.005217,
+  "minutes": 1.1
  }
 ]

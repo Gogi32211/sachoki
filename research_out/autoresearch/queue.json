@@ -678,8 +678,12 @@
   "side": "H1 −1 (first 2.01 in 365 d, event the session after filingDate)",
   "novelty": "grep acquir/2.01 → AR_020 is the TARGET side (merger arb). Critic: 2.01 also covers DISPOSITIONS (sellers) — not separable from metadata (dilution, bias to NULL); check liquid MINE count and 5/9 years (items field from 2004-08).",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-05"
+  "status": "done",
+  "created": "2026-12-05",
+  "study": "ar_022_acquirer_completed_deal",
+  "seal": "967d044386de0501",
+  "updated": "2026-12-06 22:10",
+  "verdict": "STOP"
  },
  {
   "id": "I038",
@@ -712,5 +716,37 @@
   "priority": 3,
   "status": "queued",
   "created": "2026-12-05"
+ },
+ {
+  "id": "I040",
+  "slug": "impairment_8k_206",
+  "title": "Material impairment disclosed outside earnings (8-K Item 2.06) → under-performance (veto)",
+  "mechanism": "Managers delay write-downs until the deterioration can no longer be hidden; a stand-alone 2.06 8-K is a terse, low-salience admission that the asset base (often an earlier acquisition) earns less than book. Holders anchored on reported earnings lose to informed sellers as cuts to guidance and analyst estimates follow over weeks; persists through limited attention and costly shorting of fallen firms.",
+  "source": "Francis, Hanna & Vincent (1996) JAR 'Causes and effects of discretionary asset write-offs'; Bartov, Lindahl & Ricks (1998) JAAF post-write-off drift (citations from memory)",
+  "data": [
+   "submissions.zip 8-K items 2.06 + filingDate (AR_021 path)",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first 2.06 in 365 d; optional H2 = 2.06 filed NOT together with 2.02 results, i.e. outside earnings)",
+  "novelty": "grep 2.06/impairment → only numeric hits. Related to AR_022 acquirer overpayment (goodwill) but a different event and party timing; must be accepted on its own mechanism. Critic: liquid count ≥ 300 (2.06 is rare, many filed with 2.02); 2008-09 goodwill wave = year concentration risk.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-06"
+ },
+ {
+  "id": "I041",
+  "slug": "contract_termination_102",
+  "title": "Termination of a material definitive agreement (8-K Item 1.02, lost customer/supplier/licence) → under-performance (veto)",
+  "mechanism": "Loss of a material contract is disclosed in a boiler-plate item, not a press headline; investors under-react to economic-link news (customer/supplier) and price the revenue loss only when it shows in the next quarter's results. Holders lose to informed sellers; persists via limited attention.",
+  "source": "Cohen & Frazzini (2008) JF 'Economic links and predictable returns'; Lee, Mucklow & Ready-type 8-K under-reaction literature (Lerman & Livnat 2010 RAS 'The new Form 8-K disclosures') (citations from memory)",
+  "data": [
+   "submissions.zip 8-K items 1.02 + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first 1.02 in 365 d)",
+  "novelty": "grep 1.02/termination → check before build. Dilution: 1.02 also covers refinancing (old credit agreement terminated when a new one is signed, usually filed with 1.01 + 2.03) — H1 should exclude filings that also contain 1.01 or 2.03 (decided pre-seal from mechanism, not from outcomes).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-06"
  }
 ]

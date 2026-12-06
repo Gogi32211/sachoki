@@ -1,0 +1,65 @@
+{
+ "name": "AR_022_ACQUIRER_COMPLETED_DEAL",
+ "seal": "967d044386de0501",
+ "run_at": "2026-12-06 22:09",
+ "stages": {
+  "MINE_join": {
+   "H1_COMPLETED": {
+    "events": 5106,
+    "on_frame": 5106,
+    "eligible": 1598
+   }
+  },
+  "MINE": {
+   "H1_COMPLETED": {
+    "n": 1530,
+    "n_base": 4952983,
+    "arm_A2": -0.394,
+    "base_A2": -0.0,
+    "delta": -0.394,
+    "median_arm": -1.735,
+    "median_base": -1.826,
+    "p_block": 0.12757,
+    "p_day": 0.12294,
+    "years": {
+     "2004": 2.317,
+     "2005": -0.75,
+     "2006": -0.358,
+     "2007": -0.677,
+     "2008": -0.379,
+     "2009": -1.171,
+     "2010": 0.632,
+     "2011": -0.811,
+     "2012": -1.052
+    },
+    "years_sign": "7/9",
+    "years_pos": 7,
+    "max_year_share": 0.225,
+    "days": 994,
+    "tickers": 1045,
+    "delta_wo_top20": 0.144,
+    "delta_trim": -0.279,
+    "bands": {
+     "$8-21": [
+      451,
+      0.231
+     ],
+     "$21-89": [
+      950,
+      -0.612
+     ],
+     ">=$89": [
+      129,
+      -0.971
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_COMPLETED": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.005217
+}
