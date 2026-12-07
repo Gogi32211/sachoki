@@ -697,8 +697,12 @@
   "side": "H1 −1 (first 3.02 in 365 d)",
   "novelty": "grep 3.02/PIPE/private placement → nothing. Differs from AR_019 SEO (registered underwritten offer, REVERSED) by investor type and hedge-shorting channel. Critic: liquid (≥ $8, ≥ 3 M) PIPE issuers may be rare → count ≥ 300 MINE; 3.02 also covers option/warrant exercises and acquisition stock (dilution).",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-05"
+  "status": "done",
+  "created": "2026-12-05",
+  "study": "ar_023_pipe_unregistered_sale",
+  "seal": "4d1d2057dae7e8d0",
+  "updated": "2026-12-07 22:10",
+  "verdict": "STOP"
  },
  {
   "id": "I039",

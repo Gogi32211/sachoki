@@ -646,5 +646,34 @@
   "verify": null,
   "wealth": 0.005217,
   "minutes": 1.1
+ },
+ {
+  "at": "2026-12-07 22:10",
+  "study": "ar_023_pipe_unregistered_sale",
+  "name": "AR_023_PIPE_UNREGISTERED_SALE",
+  "idea_id": "I038",
+  "question": "After a non-SPAC company files its first 8-K in a year reporting an unregistered sale of equity securities (Item 3.02, a private placement / PIPE, not acquisition stock), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_PIPE": "STOP",
+   "H2_PIPE_SPA": "STOP"
+  },
+  "mine": {
+   "H1_PIPE": {
+    "delta": -0.608,
+    "p_block": 0.14617,
+    "years_sign": "7/9",
+    "n": 813
+   },
+   "H2_PIPE_SPA": {
+    "delta": -0.57,
+    "p_block": 0.21216,
+    "years_sign": "6/9",
+    "n": 573
+   }
+  },
+  "verify": null,
+  "wealth": 0.005217,
+  "minutes": 1.7
  }
 ]

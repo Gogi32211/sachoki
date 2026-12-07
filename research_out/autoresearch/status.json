@@ -1,57 +1,20 @@
 {
- "at": "2026-12-06 22:10",
- "studies": 22,
+ "at": "2026-12-07 22:10",
+ "studies": 23,
  "verdicts": {
   "NULL": 7,
-  "STOP": 15
+  "STOP": 16
  },
  "queue": {
-  "done": 22,
+  "done": 23,
   "rejected_by_critic": 14,
   "merged": 1,
-  "queued": 4
+  "queued": 3
  },
  "alpha_wealth": 0.005217,
  "verify_tests": 7,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-02 22:13",
-   "study": "ar_018_geographic_lead_lag",
-   "name": "AR_018_GEOGRAPHIC_LEAD_LAG",
-   "idea_id": "I032",
-   "question": "When a stock's same-city peers in OTHER industries (2-digit SIC ≠ own) rose (fell) most over the last 21 sessions, does the stock — bought at the next open on a Friday — out-perform (under-perform) the matched opportunity set over the Book 60-bar trade?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_GEO_UP": "NULL",
-    "H2_GEO_DOWN": "STOP"
-   },
-   "mine": {
-    "H1_GEO_UP": {
-     "delta": 0.279,
-     "p_block": 0.0218,
-     "years_sign": "7/9",
-     "n": 49501
-    },
-    "H2_GEO_DOWN": {
-     "delta": 0.385,
-     "p_block": 0.9994,
-     "years_sign": "1/9",
-     "n": 49855
-    }
-   },
-   "verify": {
-    "H1_GEO_UP": {
-     "delta": 0.395,
-     "p_block": 0.0018,
-     "alpha_j": 0.001305,
-     "years_sign": "7/9",
-     "n": 64851
-    }
-   },
-   "wealth": 0.005217,
-   "minutes": 3.3
-  },
   {
    "at": "2026-12-03 22:10",
    "study": "ar_019_underwritten_seo_424b",
@@ -146,6 +109,35 @@
    "verify": null,
    "wealth": 0.005217,
    "minutes": 1.1
+  },
+  {
+   "at": "2026-12-07 22:10",
+   "study": "ar_023_pipe_unregistered_sale",
+   "name": "AR_023_PIPE_UNREGISTERED_SALE",
+   "idea_id": "I038",
+   "question": "After a non-SPAC company files its first 8-K in a year reporting an unregistered sale of equity securities (Item 3.02, a private placement / PIPE, not acquisition stock), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_PIPE": "STOP",
+    "H2_PIPE_SPA": "STOP"
+   },
+   "mine": {
+    "H1_PIPE": {
+     "delta": -0.608,
+     "p_block": 0.14617,
+     "years_sign": "7/9",
+     "n": 813
+    },
+    "H2_PIPE_SPA": {
+     "delta": -0.57,
+     "p_block": 0.21216,
+     "years_sign": "6/9",
+     "n": 573
+    }
+   },
+   "verify": null,
+   "wealth": 0.005217,
+   "minutes": 1.7
   }
  ]
 }
