@@ -115,6 +115,11 @@ def build_many(tickers: list[str]) -> dict:
         states = _bar_states(list(tickers))
     except Exception as e:
         states = {"_error": str(e)[:160]}
+    try:                                     # 🕳️ frame coverage (report-only, 2026-12-07): share of the last 60 sessions in the $3M frame
+        from .live import frame_coverage
+        cov = frame_coverage(list(tickers))
+    except Exception:
+        cov = {}
     smap = _sector_map()
     out = {}
     for tk in tickers:
@@ -124,6 +129,12 @@ def build_many(tickers: list[str]) -> dict:
                    "sector": sec if isinstance(sec, str) else (sec or {}).get("sector") if isinstance(sec, dict) else None,
                    "state": {k: st.get(k) for k in STATE_KEYS if k in st},
                    "news": _news(tk), "insider": _insider(tk), "intel": _intel(tk)}
+        if tk in cov:
+            out[tk]["state"]["frame_cov"] = cov[tk]
+            if cov[tk] < 0.9:
+                out[tk]["state"]["frame_note"] = (f"only {int(round(cov[tk] * 60))} of the last 60 sessions clear the $3M/day frame "
+                                                  "floor: RS, EMA and other gate states ride a gappy series"
+                                                  + (" — no gate state at all (< 60 kept bars)" if not out[tk]["state"].get("ev_n") and cov[tk] < 0.5 else ""))
         # 📅 headline cross-check: a result headline newer than the feed's report date = the feed missed this report
         try:
             rh = report_headline_age(tk, out[tk]["news"].get("headlines") or [], (out[tk]["intel"] or {}).get("name"))

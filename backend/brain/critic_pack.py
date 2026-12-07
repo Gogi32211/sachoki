@@ -56,6 +56,7 @@ def build() -> dict:
             "insider_buys_180d": (dos.get("insider") or {}).get("buys_180d"),
             "next_report": (reqs.get(tk) or {}).get("answer"),
             "report_age": {k: (dos.get("state") or {}).get(k) for k in ("days_since_report", "report_headline_d", "report_note")},
+            "frame": {k: (dos.get("state") or {}).get(k) for k in ("frame_cov", "frame_note")},
         })
     out = {"built": datetime.now().strftime("%Y-%m-%d %H:%M"), "takes": len(packs), "packs": packs, "rules": rules}
     os.makedirs(REPORT, exist_ok=True)

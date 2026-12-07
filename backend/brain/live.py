@@ -102,6 +102,36 @@ def _gex_states(tickers: list[str]) -> dict:
     return out
 
 
+def frame_coverage(tickers: list[str], window: int = 60) -> dict:
+    """{ticker: share of the last `window` market sessions present in the WARM edge_replay frame} (report-only, 2026-12-07).
+
+    edge_replay._pull keeps a bar only when THAT day's close*volume >= $3M, so a thin name's series has holes: its EMAs,
+    ret20, rs_age and the frame's own rs_intact / lead_in_lag run on a calendar that can span years (BWFG kept 129 of 1,309
+    bars in 5 y), and a name with < 60 kept bars (FMAO 12-07) gets no state at all, so all 24 gates abstain. This helper
+    only MEASURES it for the dossier / critic; _bar_states and the gates are unchanged. Calendar = the dates of the most
+    liquid names in the frame (always above the floor)."""
+    import edge_replay as er
+    try:
+        grp, _ = er._frame(60, 3_000_000)
+    except Exception:
+        return {}
+    cal = set()
+    for ref in ("AAPL", "MSFT", "NVDA", "AMZN"):
+        g = grp.get(ref)
+        if g is not None:
+            cal.update(str(d)[:10] for d in g["date"])
+    cal = sorted(cal)[-window:]
+    if len(cal) < window:
+        return {}
+    lo = cal[0]
+    out = {}
+    for t in tickers:
+        g = grp.get(t)
+        n = 0 if g is None else int(sum(1 for d in g["date"] if str(d)[:10] >= lo))
+        out[t] = round(min(n, window) / window, 2)
+    return out
+
+
 def _bar_states(tickers: list[str]) -> dict:
     """{ticker: state dict} for brain.gates, taken from the WARM edge_replay frame.
 

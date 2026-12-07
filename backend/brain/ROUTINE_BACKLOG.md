@@ -193,3 +193,15 @@ the user's explicit yes — put the question in the notes and skip to the next i
   `state.report_headline_d` + `report_note`; brain/critic_pack.py passes `report_age` to the critic. gate_earnings and STRICT
   are unchanged (they keep the feed value). Verified on today's 20 candidates: only VEEV triggers (27 → headline 1 d); PHR's
   "Misses Q3" headline in VEEV's feed is ignored (other ticker); a "to report … what to expect" headline is ignored.
+- [x] 2026-12-07 — **Thin names' gate state rides a gappy series; < 60 kept bars = no state at all** (found by the routine,
+  FULL review: FMAO's dossier state was `{}` and its gate trace "0 applied, 24 abstained" → gates ×1.0, a BIGGER multiplier
+  than the gated banks next to it at ×0.25-0.6). Cause: edge_replay._pull keeps a bar only when that day's close·volume ≥ $3M,
+  so `_bar_states` (EMAs, ret20, rs_age, and the frame's rs_intact / lead_in_lag) runs on holes. Counted in the DB for today's
+  20 candidates over the last 60 sessions: FMAO 7, PLBC 35, BWFG 39, ACNB 45, ALRS 48, CHMG 51 kept (5 y: BWFG 129 of 1,309).
+  Fix (report-only, Brain side): `brain.live.frame_coverage()` measures the share of the last 60 market sessions in the frame;
+  the dossier adds `state.frame_cov` (+ `frame_note` below 0.9) and the critic pack passes `frame`. _bar_states / gates /
+  STRICT unchanged. Verified: FMAO 0.12, BWFG 0.65, PLBC 0.58, VEEV 1.0 = the DB counts.
+- [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
+  not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
+  edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate
+  policy = the user's decision; proposal is in the notes of 2026-12-07.
