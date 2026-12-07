@@ -1,0 +1,5 @@
+[   38s] 1D up events (liquid-500, ok, M known) 92118 {'MINE': 35693, 'VERIFY': 36354, 'DESC': 18057}
+[   40s] H1 1h {'STOP': True, 'STOP_reason': 'MINE Δ < +0.25', 'VERIFY_delta': -0.344, 'block_bound': -0.759, 'iid_bound': -0.704, 'verdict': 'NULL (first-test STOP: MINE Δ < +0.25)'} MINE 0.073 0.767
+[   41s] H2 15m {'STOP': True, 'STOP_reason': ' · confirmed share > 0.80', 'VERIFY_delta': 0.498, 'block_bound': -0.694, 'iid_bound': -0.666, 'verdict': 'NULL (first-test STOP: confirmed share > 0.80)'} MINE 0.305 0.983
+[   41s] both vs neither {'MINE': -0.151, 'VERIFY': -0.323, 'DESC': 0.03}
+[   41s] done {'H1': 'NULL (first-test STOP: MINE Δ < +0.25)', 'H2': 'NULL (first-test STOP: confirmed share > 0.80)'}
