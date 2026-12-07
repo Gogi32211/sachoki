@@ -524,6 +524,24 @@ const structTitle = ([dir, kinds, nw, n]) =>
   `(შემთხვევით 19 %), △ — 27 %-ში (შემთხვევით 10 %). მომდევნო 20 დღე ≈ ბაზარი: ▭↑ +0.5 (მედიანა +0.1, მოგება 49 %), ╲-ით ` +
   `+0.3-ით მეტი (top-500-ში 0); ▭↓-ის შემდეგ ფასი საშუალოდ იზრდება (+1.5 %). 20 წელზე გარღვევაზე ყიდვა NULL იყო ` +
   `(TRIANGLE_V1 0/3, SHELF_BREAK_V1 0/3) — მხოლოდ ჩვენება, ყიდვის სიგნალი არ არის.`
+// ⛓ ▭ CHAIN chips (2026-12-07, user GIS 1W "gadadebuli zonebis mozebna" → ✅): b.st_chain = [[ev, dir, n, trend], …] —
+// join = a new overlapping box makes the chain ≥ 3 (on the bar it appears) · exit = that chain's box is left · now = last bar, the
+// current box belongs to a chain. ai_journal.structure.box_chains (causal). 1D and 1W. Display / search only.
+const CHAIN_ARROW = { up: '↗', flat: '→', down: '↘' }
+const CHAIN_WORD = { up: 'ზემოთ საფეხურებად', flat: 'გვერდულად (ერთ დონეზე)', down: 'ქვემოთ საფეხურებად' }
+const chainChip = ([ev, dir, n, tr]) => `⛓${n}${CHAIN_ARROW[tr] ?? ''}` + (ev === 'exit' ? (dir === 'up' ? '↑' : '↓') : ev === 'now' ? ' ახლა' : '')
+const chainTitle = ([ev, dir, n, tr]) =>
+  (ev === 'join' ? `⛓ ▭ ჯაჭვი — ამ ბარზე გამოჩნდა ${n}-ე გადაბმული ყუთი` :
+   ev === 'exit' ? `⛓ ▭ ჯაჭვი — ${n}-ყუთიანი ჯაჭვის ბოლო ყუთიდან გასვლა ${dir === 'up' ? 'ზემოთ ↑' : 'ქვემოთ ↓'}` :
+   `⛓ ▭ ჯაჭვი — ფასი ახლა ${n}-ყუთიანი ჯაჭვის ბოლო ყუთშია`) +
+  `, მიმართულება: ${CHAIN_WORD[tr] ?? tr}.\n` +
+  `ჯაჭვი = ზედიზედ ▭ ყუთები, რომლებიც ფასში ერთმანეთს ფარავენ (პატარა ყუთის ≥ ⅓); იგივე ყუთის ხელახლა დანახვა ახალ რგოლად არ ითვლება. ` +
+  `↗ / ↘ = ბოლო ყუთის შუა პირველზე ≥ ½ ყუთის სიმაღლით მაღლა / დაბლა.\n` +
+  `მიზეზობრივი — ჩანს ისე, როგორც იმ ბარზე. ძებნისა და წაკითხვის ფენა: შემოსავალზე არ გატესტილა ` +
+  `(▭ გარღვევაზე ყიდვა 20 წელზე NULL იყო, SHELF_BREAK_V1 0/3).`
+const chainCls = ([ev, dir]) =>
+  ev === 'exit' ? (dir === 'up' ? 'bg-emerald-900 text-emerald-200 font-semibold' : 'bg-rose-900 text-rose-200')
+  : ev === 'now' ? 'bg-sky-900 text-sky-100 font-semibold' : 'bg-slate-800 text-sky-300'
 const structCls = ([dir, kinds, , n]) => {
   const up = dir === 'up'; const solid = /box|tri/.test(kinds)
   if (solid && n >= 2) return up ? 'bg-emerald-800 text-emerald-50 font-bold' : 'bg-rose-800 text-rose-50 font-bold'
@@ -855,11 +873,18 @@ const ROWS = [
     // 🧩 STRUCT (2026-12-06, user "es axali signalebi momwons da minda rom tableshi erti xazi iyos"): the chart's 🧩 Struct marks —
     // ▭ base exit · △ triangle break · ╲ sloped pivot line, same direction within 3 bars (STRUCT v2, causal = TradingView
     // '261206 Structure Confluence'). backend/struct_signals.py, nightly store + live fallback. 1D only. Display only.
+    // + ⛓ ▭ chain chips (2026-12-07) on 1D and 1W (b.st_chain).
     key: 'struct',
     label: '🧩 STRUCT',
-    getSigs: (b) => (b.struct ?? []).map(structChip),
-    sigTitle: (s, b) => { const m = (b?.struct ?? []).find(x => structChip(x) === s); return m ? structTitle(m) : '' },
-    chipCls: (s, b) => { const m = (b?.struct ?? []).find(x => structChip(x) === s); return m ? structCls(m) : 'bg-slate-800 text-slate-300' },
+    getSigs: (b) => [...(b.struct ?? []).map(structChip), ...(b.st_chain ?? []).map(chainChip)],
+    sigTitle: (s, b) => {
+      const m = (b?.struct ?? []).find(x => structChip(x) === s); if (m) return structTitle(m)
+      const c = (b?.st_chain ?? []).find(x => chainChip(x) === s); return c ? chainTitle(c) : ''
+    },
+    chipCls: (s, b) => {
+      const m = (b?.struct ?? []).find(x => structChip(x) === s); if (m) return structCls(m)
+      const c = (b?.st_chain ?? []).find(x => chainChip(x) === s); return c ? chainCls(c) : 'bg-slate-800 text-slate-300'
+    },
   },
   {
     // 📦 BOX (2026-11-08, user "BOX-is gansazgvreba app-shi ar gvaqvs … BOX + zone retest"): wide high base on this tf's bars —
@@ -3503,6 +3528,8 @@ export default function SuperchartPanel({
       'RITA',
       // 🧩 STRUCT (2026-12-06): Struct marks of the bar, e.g. "▭△╲3↑" (backend/struct_signals.py)
       'STRUCT',
+      // ⛓ ▭ CHAIN (2026-12-07): chain chips of the bar, e.g. "⛓4↗↑" (backend/struct_signals.py)
+      'STRUCT_CHAIN',
       // 🔺P(HL) (2026-11-04): candidate higher low → % chance of a confirmed HL / HL then HH (backend/phl.py), context only
       'P_HL','P_HL_HH',
       // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
@@ -3836,6 +3863,7 @@ export default function SuperchartPanel({
       b.acc_step ?? '',
       (b.rita ?? []).join(' '),
       (b.struct ?? []).map(structChip).join(' '),
+      (b.st_chain ?? []).map(chainChip).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',

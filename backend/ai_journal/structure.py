@@ -121,6 +121,72 @@ def tri_causal(h, l, c, atr, k=TRI_K, min_len=TRI_MIN_LEN, max_len=TRI_MAX_LEN, 
     return track_causal(h, l, c, atr, k=k, min_len=min_len, max_len=max_len, last_j=last_j, min_touch=min_touch)
 
 
+# ▭ CHAIN (2026-12-07, user on GIS 1W 2010-13: "ai eseti gadadebuli zonebis mozebna rom Segvezlos damatebit kargi iqneboda") —
+# consecutive ▭ boxes that overlap each other, stepping up (↗), sideways (→) or down (↘). Calibrated on that GIS example (weekly
+# boxes 34.3-37.5 → 34.9-38.4 → 36.8-40.5 → 37.6-40.8, up exit 2013-01-25: a 4-step ↗ chain) and on 400 liquid names 2021-26:
+#   link     the next tracked box overlaps the previous one by ≥ ⅓ of the smaller box's height and starts ≤ 20 bars after the
+#            previous one ended (in practice they overlap in time — the detector's boxes reach back);
+#   step     a linked box counts as a new step unless it is the previous box seen again (price IoU ≥ 0.8: the re-detection after a
+#            failed exit), which keeps the chain without adding to it;
+#   trend    (mid of the newest box − mid of the first) / mean box height: ≥ +0.5 ↗ · ≤ −0.5 ↘ · else →.
+# Causal: a box's link is decided with the box as known at that bar — as first seen (rep0) on the bar it appears, as finally
+# drawn on its exit bar, as of the last bar while it is still current; the earlier boxes are closed by then. Nothing is revised.
+# Sample rates (400 liquid, 1D): a chain ≥ 3 is current in ~25 % of names (↗ ~4 %), up exits from a ≥ 3 chain ~0.9 / name-year;
+# 1W: ~13 % (↗ ~4 %), ~0.08 / name-year. A READING / search layer: not tested on returns (▭ breakouts alone: SHELF_BREAK_V1 0/3).
+CHAIN_OV, CHAIN_SAME, CHAIN_GAP, CHAIN_MIN, CHAIN_TREND = 0.33, 0.8, 20, 3, 0.5
+
+
+def _chain_link(r, pr):
+    lo, hi = max(r["floor"], pr["floor"]), min(r["ceil"], pr["ceil"])
+    ovf = (hi - lo) / max(min(r["ceil"] - r["floor"], pr["ceil"] - pr["floor"]), 1e-12)
+    iou = max(hi - lo, 0.0) / max(max(r["ceil"], pr["ceil"]) - min(r["floor"], pr["floor"]), 1e-12)
+    return ovf >= CHAIN_OV, iou >= CHAIN_SAME
+
+
+def box_chains(bases):
+    """bases from box_causal (oldest first) → (events, state).
+    events: {"i", "ev": "join" (a new step makes the chain ≥ 3, on the bar the box first appears) | "exit" (the box of a ≥ 3 chain
+    is left, on the exit bar), "dir": up/down/None, "n": steps, "trend": up/flat/down, "net"}.
+    state: the current box (price still inside) with its chain — {"n", "trend", "net", "floor", "ceil", "i0"} — or None."""
+    nf, sf = [], []                                         # final step count / chain start of every box (its final rep)
+
+    def at(i, rep):
+        if i == 0:
+            return 1, 0, False
+        p = bases[i - 1]
+        pend = p["exit"][0] if p["exit"] else p["last"]
+        lk, same = _chain_link(rep, p["rep"])
+        if not lk or rep["s"] - pend > CHAIN_GAP:
+            return 1, i, False
+        return nf[i - 1] + (0 if same else 1), sf[i - 1], same
+
+    def trend(s, i, rep):
+        reps = [bases[j]["rep"] for j in range(s, i)] + [rep]
+        net = ((reps[-1]["floor"] + reps[-1]["ceil"]) - (reps[0]["floor"] + reps[0]["ceil"])) / 2 / \
+            max(float(np.mean([r["ceil"] - r["floor"] for r in reps])), 1e-12)
+        return ("up" if net >= CHAIN_TREND else "down" if net <= -CHAIN_TREND else "flat"), round(float(net), 2)
+
+    events = []
+    for i, b in enumerate(bases):
+        r0 = b.get("rep0", b["rep"])
+        n0, s0, same0 = at(i, r0)
+        if n0 >= CHAIN_MIN and not same0:
+            tr = trend(s0, i, r0)
+            events.append({"i": b["first"], "ev": "join", "dir": None, "n": n0, "trend": tr[0], "net": tr[1]})
+        n1, s1, _ = at(i, b["rep"])
+        nf.append(n1); sf.append(s1)
+        if b["exit"] and n1 >= CHAIN_MIN:
+            tr = trend(s1, i, b["rep"])
+            events.append({"i": b["exit"][0], "ev": "exit", "dir": b["exit"][1], "n": n1, "trend": tr[0], "net": tr[1]})
+    state = None
+    if bases and bases[-1]["exit"] is None and nf[-1] >= 2:
+        b = bases[-1]; tr = trend(sf[-1], len(bases) - 1, b["rep"])
+        state = {"n": nf[-1], "trend": tr[0], "net": tr[1], "floor": round(float(b["rep"]["floor"]), 4),
+                 "ceil": round(float(b["rep"]["ceil"]), 4), "i0": b["first"]}
+    events.sort(key=lambda e: e["i"])
+    return events, state
+
+
 def _marks(events, n_window=WINDOW):
     """one mark per (bar, direction) that has a break: all same-direction kinds in the last n_window bars."""
     out = []
@@ -150,16 +216,21 @@ def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, window: int = 
 
     g = _load(tf, None, lookback, ticker.upper()).reset_index(drop=True)
     if len(g) < 3 * TL_LEN:
-        return {"ticker": ticker.upper(), "tf": tf, "bars": int(len(g)), "boxes": [], "triangles": [], "tl": [], "marks": []}
+        return {"ticker": ticker.upper(), "tf": tf, "bars": int(len(g)), "boxes": [], "triangles": [], "tl": [], "marks": [],
+                "chains": [], "chain_state": None}
     d = [str(x)[:10] for x in g["date"]]
     pos = {x: i for i, x in enumerate(d)}
     h, l, c = (g[k].to_numpy(float) for k in ("high", "low", "close"))
     events = []
 
-    boxes, tris = [], []
+    boxes, tris, chains, chain_state = [], [], [], None
     if algo == 2:
         atr = g["atr_14"].to_numpy(float)
         bs, bx = box_causal(h, l, c, atr)
+        ch_ev, ch_st = box_chains(bs)
+        chains = [{"date": d[e["i"]], **{k: e[k] for k in ("ev", "dir", "n", "trend", "net")}} for e in ch_ev]
+        if ch_st:
+            chain_state = {**{k: v for k, v in ch_st.items() if k != "i0"}, "since": d[ch_st["i0"]], "bar": d[-1]}
         for b in bs:
             r = b["rep"]; ex = b["exit"]
             boxes.append({"start": d[r["s"]], "end": d[ex[0]] if ex else d[b["last"]], "floor": round(r["floor"], 4),
@@ -198,7 +269,7 @@ def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, window: int = 
     segs, tl_brk = tl_lines(d, h, l, c)
     events += tl_brk
     out = {"ticker": ticker.upper(), "tf": tf, "bars": int(len(g)), "first_bar": d[0], "last_bar": d[-1],
-           "boxes": boxes, "triangles": tris, "tl": segs, "marks": _marks(events, window),
+           "boxes": boxes, "triangles": tris, "tl": segs, "marks": _marks(events, window), "chains": chains, "chain_state": chain_state,
            "events": [{k: e[k] for k in ("date", "dir", "kind")} for e in sorted(events, key=lambda e: e["i"])],
            "params": {"tl_len": TL_LEN, "tl_mult": TL_MULT, "window": window, "algo": algo}}
     _CACHE[key] = (time.time(), out)

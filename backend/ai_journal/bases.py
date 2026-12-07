@@ -457,7 +457,7 @@ def track_causal(h, l, c, atr, pl, ph, cfg: dict, cool: int = COOL):
     or floor and ceiling within 1.5 ATR) continues it and the longest box seen is its exit box; a bar without a detection that
     closes beyond that box ± ½ATR is the exit. After an exit, detections overlapping the exited box ≥ 50 % are the same
     structure seen again and are ignored until a close is back inside that box. Nothing is revised later.
-    Returns (bases, marks): bases = [{first, last, rep, latest, exit: (i, 'up'|'down') | None}] oldest first (a base without an
+    Returns (bases, marks): bases = [{first, last, rep, latest, rep0, exit: (i, 'up'|'down') | None}] oldest first (a base without an
     exit that is not the last one was replaced by a different box); marks = the exits, minus a same-direction exit ≤ cool bars
     after the last marked one."""
     n = len(c)
@@ -483,7 +483,7 @@ def track_causal(h, l, c, atr, pl, ph, cfg: dict, cool: int = COOL):
             else:
                 if cur is not None:
                     bases.append({**cur, "exit": None})
-                cur = {"first": t, "last": t, "rep": b, "latest": b}
+                cur = {"first": t, "last": t, "rep": b, "latest": b, "rep0": b}   # rep0 = the box as first seen (▭ chain, known at `first`)
         elif cur is not None:
             r = cur["rep"]
             dr = "up" if c[t] > r["ceil"] + r["tol"] else "down" if c[t] < r["floor"] - r["tol"] else None

@@ -7917,6 +7917,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _cv_attach(result, ticker)
         except Exception:
             log.warning("convergence attach skipped", exc_info=True)
+    # ⛓ ▭ CHAIN on 1W (2026-12-07, user GIS 1W "gadadebuli zonebi" → ✅): overlapping ▭ boxes ↗/→/↘ as chips on the 🧩 STRUCT row
+    # (1D runs inside struct_signals.attach_bars above). backend/struct_signals.py, nightly store + live fallback. Display only.
+    if tf == "1w" and result:
+        try:
+            from struct_signals import attach_bars as _struct_attach_w
+            _struct_attach_w(result, ticker, "1w")
+        except Exception:
+            log.debug("struct chain 1w attach skipped", exc_info=True)
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result
