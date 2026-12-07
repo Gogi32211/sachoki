@@ -1,0 +1,31 @@
+{
+ "name": "STRUCT_MTF_V1",
+ "sealed": "2026-12-07",
+ "protocol": "v3 (market-excess decides at +0.19); two pre-registered difference tests, MINE first-test screen → VERIFY confirm",
+ "user_decision": "user 2026-12-07: 'da kidev ra mainteresebs es axali logika rac gavaketet 1H da 15min teimfreimebzec rom gavimeorot sheizleba mtf kargi signali gamovides' → 5-line plan (question · first test STOP MINE Δ < +0.25 or > 80 % confirmed · k=2 H1 1H / H2 15m α 0.025 · base = the same 1D mark unconfirmed, liquid-500 · Protocol v3, 2004-12 / 2013-21 decide, 2022-26 descriptive) → 'ki, gaasworo 100 da mere daiwye MTF'",
+ "question": "Does a 1D 🧩↑ STRUCT mark (a bar with an UP break of any kind: ▭ base exit, △ triangle break, ╲ sloped pivot-line break; causal STRUCT v2) that the SAME STRUCT logic run on 1H (H1) or 15m (H2) bars confirms — an intraday up break on the mark day or the previous session — beat the same 1D mark without that confirmation over Book60? Side + (booster).",
+ "honesty": "Seen before the seal, features only (no outcome column was read or computed): 1D up events on liquid-500 days 92,118 (2,443 tickers, 3.26 % of liquid-500 rows; 3.2-4.9 k per year); kinds tl 45,078 · tri 21,175 · box 18,877 · tl,tri 2,901 · box,tri 2,199 · box,tl 1,665 · all three 223. Coverage (known) 1H 0.998 / 0.997 / 0.913 and 15m 1.000 / 0.999 / 0.946 for 2004-12 / 2013-21 / 2022-26. Confirmed share of known: 1H 0.767 / 0.757 / 0.752; 15m 0.983 / 0.981 / 0.978 → H2 will STOP on the pre-registered > 0.80 rule (known from features before the seal; k stays 2 as approved). Validation (12 random series 1H, 6 on 15m): sliced windows = full-history run on 100 % of events (confirm and kinds). Intraday→1D rescale: 0.160 % of 7.02 M intraday days differ > 2 % from the 1D close (seam / basis days; rescaled). conf_{tf}.parquet got ticker + d columns after the run (join by row unchanged, for the contract check). Priors: STRUCT 1D confluence is real (56 % vs 19 % chance) but its returns ≈ market (project_auto_trendlines); SHELF_BREAK_V1 0/3, TRIANGLE_V1 0/3, trendline breaks NULL; the July cross-TF echo law did not replicate at 20 y; 15m TZ arrows = yesterday's daily state; RSI_COIL_MTF 15m adds ≈ 0. Expectation: NULL.",
+ "data": {
+  "frame": "Book21 (protocol_v2/book2.py, stitched hist frame), first 2004-01-02, last 2026-10-28",
+  "universe": "liquid-500: each day the top 500 Book21-eligible (bk.ok) names by close × avg_vol_20d (point-in-time)",
+  "intraday": "2004-21: /Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/{1h,15m}/<series>.parquet; 2022+: massive/bars_from_1m/{1h,15m}/<sym>.parquet (descriptive era only)",
+  "features": "features.py (1d → data/events_1d.parquet; 1h / 15m → data/conf_{tf}.parquet; validate → data/validate.json) — no outcome column is read",
+  "repo_head_at_seal": "ec0ca5a5"
+ },
+ "features": {
+  "event": "1D bar t of a Book21 chain with an UP break from ai_journal.structure (box_causal, tri_causal at TRI_TOUCH = 8, tl_lines L=14) run causally on the chain's full 1D history (frame atr_14), on a liquid-500 day",
+  "intraday_bars": "each intraday day rescaled to the 1D basis (× 1D close / last intraday close of the day); ATR for ▭/△ = Wilder 14 on the intraday bars; same detector parameters in bars as 1D; run on merged windows [t − WU sessions, t], WU = 60 (1H, 420 bars) / 20 (15m, 520 bars)",
+  "confirm_1h": "an intraday UP break (any kind) on any 1H bar of day t or of the previous 1D session of the chain",
+  "confirm_15m": "the same on 15m bars",
+  "known": "the intraday file has bars on t and on the previous session (consecutive in the file) and ≥ WU sessions before t; unknown events are excluded from that test"
+ },
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars; Book21) minus the same-day mean of all eligible bars (bk.market_excess()). Δ(tf) = mean M of known events with confirm_tf − mean M of known events without it. A2 (date × band × ATR-quintile matched) Δ reported beside it, not deciding.",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "DESC": ["2022-01-03", "2026-10-28"], "purge": "Book21.in_window (60-bar horizon ends inside the window)"},
+ "first_test": "per hypothesis, on MINE: STOP if Δ < +0.25, or if the confirmed share of known events > 0.80 (no contrast). A STOP is final for that hypothesis; its VERIFY numbers are still reported descriptively.",
+ "tests": {"H1": "1H confirm: VERIFY Δ(1h), side +", "H2": "15m confirm: VERIFY Δ(15m), side +", "k": 2, "alpha": 0.025},
+ "difference_bound": "stationary block bootstrap (mean block 20 d, 5000 draws, seed 20261124) over the union day calendar of both arms, day sums resampled jointly; one-sided at alpha. iid-day version for WEAK.",
+ "bar": "per hypothesis (not stopped): SUPPORTED = VERIFY Δ ≥ +0.19 AND joint block bound > 0 at α AND the confirmed arm ≥ 200 days and ≥ 100 tickers; WEAK = Δ ≥ +0.095 and iid-day bound > 0; else NULL. Eras / years are reported, not required (v3).",
+ "action": "nothing changes in Superchart / Ultra / Brain / V4. SUPPORTED → propose to the user a 1H / 15m confirm tag on the 🧩 STRUCT row and a forward seal on live data. NULL → MTF STRUCT closed; the 🧩 row stays a reading layer.",
+ "descriptive": ["arm stats (n, days, tickers, raw mean, M mean / median, A2, % up) per window and for DESC 2022-26", "Δ by year and by era (2004-07, 2008-12, 2013-17, 2018-21, 2022-26)", "price bands <21 / 21-89 / ≥89", "Δ inside same-day ATR quintiles (volatility confound)", "1D mark kind: ▭/△ involved vs ╲ only", "structural-only intraday confirm (▭/△ intraday, not ╲) vs unconfirmed and vs ╲-only confirm", "both 1H and 15m vs neither", "1D marks vs all liquid-500 bars (does the 1D mark itself differ from the market)"],
+ "seed": 20261124
+}

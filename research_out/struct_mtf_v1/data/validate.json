@@ -1,0 +1,40 @@
+{
+ "1h": {
+  "series": [
+   "C",
+   "GLW",
+   "HBAN",
+   "HDI",
+   "HTZ",
+   "MHFI",
+   "P",
+   "PFE",
+   "TRIP",
+   "UPL",
+   "VOD",
+   "V~1"
+  ],
+  "events": 943,
+  "both_known": 938,
+  "confirm_agree": 1.0,
+  "kinds_agree": 1.0,
+  "confirm_share_sliced": 0.775,
+  "confirm_share_full": 0.775
+ },
+ "15m": {
+  "series": [
+   "HBAN",
+   "MHFI",
+   "PFE",
+   "TRIP",
+   "UPL",
+   "V~1"
+  ],
+  "events": 467,
+  "both_known": 467,
+  "confirm_agree": 1.0,
+  "kinds_agree": 1.0,
+  "confirm_share_sliced": 0.985,
+  "confirm_share_full": 0.985
+ }
+}
