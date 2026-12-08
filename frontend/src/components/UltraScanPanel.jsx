@@ -715,7 +715,8 @@ export const SIG_GROUPS = [
   { key: '_st_dn_2', label: '↓ 2+ together', cls: 'text-rose-200 font-bold', noV4: true, custom: r => stHas(r, 'down', (k, n) => n >= 2) },
   // 2026-12-07 (user, GIS 1W "gadadebuli zonebis mozebna" → ✅ "sami rekomendacia miigheba"): ⛓ ▭ chain = consecutive ▭ boxes that
   //    overlap by ≥ ⅓ of the smaller one (ai_journal.structure.box_chains, causal); ↗ = the newest box's middle ≥ ½ box height above
-  //    the first one's. 1W from the weekly bars. Today's state only (scan date = the store's last bar). Not tested on returns.
+  //    the first one's. 1W from the weekly bars. Today's state only (scan date = the store's last bar). Tested CHAIN_BREAK_V1 (12-08):
+  //    1D chain break WEAK (VERIFY +0.66, not significant, 2022-26 −0.52), 1W chain break worse than a plain 1W ▭ break → search only.
   { key: '_stc_up_1d', label: '⛓ 1D ▭ chain ≥ 3 ↗ — now inside the 3rd+ overlapping box, stepping up', cls: 'text-sky-300', noV4: true, custom: r => chainNow(r, '1d', c => c.n >= 3 && c.trend === 'up') },
   { key: '_stc_brk_1d', label: '⛓ 1D break up from a ▭ chain (≥ 3 boxes) today', cls: 'text-sky-200 font-semibold', noV4: true, custom: r => chainNow(r, '1d', c => !!c.brk) },
   { key: '_stc_up_1w', label: '⛓ 1W ▭ chain ≥ 3 ↗ — weekly boxes stepping up', cls: 'text-sky-300', noV4: true, custom: r => chainNow(r, '1w', c => c.n >= 3 && c.trend === 'up') },
