@@ -122,9 +122,16 @@ if __name__ == "__main__":
     print(json.dumps(capture(), indent=1, default=str))
     # 🆓 parity pass (2026-08-03): same fires through the free Cboe source, own parquet.
     # Non-fatal — a Cboe hiccup must never break the paid log while it is still primary.
+    # Probe first (2026-12-08): since 2026-11-20 the Cboe CDN answers 403 to every symbol,
+    # and the pass sent ~1,100 refused requests a night. Two liquid names must answer
+    # before the full pass runs; otherwise skip it (no workaround of the block).
     try:
-        print(json.dumps(capture(source="cboe",
-                                 out_path=_LOG_PATH.replace(".parquet", "_cboe.parquet")),
-                         indent=1, default=str))
+        from data_options_cboe import _fetch_raw as _cboe_raw
+        if _cboe_raw("SPY") is None and _cboe_raw("AAPL") is None:
+            print("cboe parity pass skipped: Cboe CDN refuses SPY and AAPL (403 since 2026-11-20)")
+        else:
+            print(json.dumps(capture(source="cboe",
+                                     out_path=_LOG_PATH.replace(".parquet", "_cboe.parquet")),
+                             indent=1, default=str))
     except Exception as e:
         print(f"cboe parity pass failed (non-fatal): {e}")
