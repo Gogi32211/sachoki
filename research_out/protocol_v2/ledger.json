@@ -344,6 +344,35 @@
   }
  },
  {
+  "dir": "ar_022_acquirer_completed_deal",
+  "name": "AR_022_ACQUIRER_COMPLETED_DEAL",
+  "sealed": "2026-12-06",
+  "seal": "967d044386de0501",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_COMPLETED": "STOP"
+  }
+ },
+ {
+  "dir": "ar_023_pipe_unregistered_sale",
+  "name": "AR_023_PIPE_UNREGISTERED_SALE",
+  "sealed": "2026-12-07",
+  "seal": "4d1d2057dae7e8d0",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_PIPE": "STOP",
+   "H2_PIPE_SPA": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -540,6 +569,22 @@
   "verdicts": {
    "tests.H1": "NULL",
    "tests.H2": "NULL"
+  }
+ },
+ {
+  "dir": "chain_break_v1",
+  "name": "CHAIN_BREAK_V1",
+  "sealed": "2026-12-08",
+  "seal": "d223dcd931413324",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 1,
+  "source": "walk",
+  "verdicts": {
+   "tests.H1": "WEAK",
+   "tests.H2": "NULL (first-test STOP: MINE \u0394 < +0.25)",
+   "tests.H3": "NULL (first-test STOP: MINE \u0394 < +0.25)"
   }
  },
  {
@@ -4149,6 +4194,21 @@
    "tests.H1_additivity": "WEAK",
    "tests.H2_ladder": "WEAK",
    "tests.H3_E1_x_RS": "WEAK"
+  }
+ },
+ {
+  "dir": "struct_mtf_v1",
+  "name": "STRUCT_MTF_V1",
+  "sealed": "2026-12-07",
+  "seal": "1f570c5630f42a3a",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "tests.H1": "NULL (first-test STOP: MINE \u0394 < +0.25)",
+   "tests.H2": "NULL (first-test STOP: confirmed share > 0.80)"
   }
  },
  {

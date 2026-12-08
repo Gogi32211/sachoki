@@ -1,0 +1,6 @@
+[   37s] 1d up exits (liquid-500, ok, M known) 31374
+[   37s] 1w up exits (liquid-500, ok, M known) 6188
+[   38s] H1 1d {'STOP': False, 'STOP_reason': '', 'VERIFY_delta': 0.659, 'VERIFY_arm_M': 0.695, 'block_bound': -0.06, 'iid_bound': 0.077, 'verdict': 'WEAK'} MINE 0.273 0.323
+[   39s] H2 1d {'STOP': True, 'STOP_reason': 'MINE Δ < +0.25', 'VERIFY_delta': 0.422, 'VERIFY_arm_M': 0.458, 'block_bound': -1.11, 'iid_bound': -0.641, 'verdict': 'NULL (first-test STOP: MINE Δ < +0.25)'} MINE 0.093 0.081
+[   39s] H3 1w {'STOP': True, 'STOP_reason': 'MINE Δ < +0.25', 'VERIFY_delta': -0.707, 'VERIFY_arm_M': 0.734, 'block_bound': -2.036, 'iid_bound': -1.877, 'verdict': 'NULL (first-test STOP: MINE Δ < +0.25)'} MINE -0.55 0.141
+[   39s] done {'H1': 'WEAK', 'H2': 'NULL (first-test STOP: MINE Δ < +0.25)', 'H3': 'NULL (first-test STOP: MINE Δ < +0.25)'}
