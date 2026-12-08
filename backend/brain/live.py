@@ -652,6 +652,12 @@ def preflight() -> dict:
         con.close()
     except Exception as e:
         return {"ok": False, "reason": f"cannot read the 1D store: {e}"[:200], "expected": expected, "data_session": None}
+    # 2026-12-08: a heal run fetched during the open US session and wrote PARTIAL 12-08 bars (1,115 tickers) — the store then
+    # "passed" (12-08 ≥ 12-07) while the loop would read an unfinished bar. A bar dated after the last complete session is
+    # an unfinished session: stop too.
+    if dmax > expected:
+        return {"ok": False, "data_session": dmax, "expected": expected,
+                "reason": f"PARTIAL DATA: 1D store has bars for {dmax}, after the last complete session {expected} (fetched during the open session) — no orders placed"}
     ok = dmax >= expected
     return {"ok": ok, "data_session": dmax, "expected": expected,
             "reason": "" if ok else f"STALE DATA: latest 1D bar {dmax} < expected last session {expected} — nightly update missing/failed; no orders placed"}
