@@ -181,6 +181,10 @@ def health_rows(dmax: str) -> list:
         elif '"error"' in blk:
             err = re.findall(r'\{"error":\s*"([^"]+)"', blk)
             add("Paper loop", "FAIL", f"{when}: {err[0] if err else 'error'}")
+        elif _last_take(pl[last_start:]).get("blocked"):
+            # 2026-12-08: preflight blocked the auto-take (stale 1D bars after a failed nightly) — the loop ran but placed
+            # nothing; the check used to say "OK, last run" because the reply was valid JSON.
+            add("Paper loop", "FAIL", f"{when}: auto-take BLOCKED — {_last_take(pl[last_start:])['blocked'][:160]}")
         elif "auto-take curl exit" in blk or not _last_take(pl):
             # 2026-11-02: curl gave up at 260 s while the backend finished — an empty reply is not "OK, no candidates".
             # 2026-11-03: judge the run by runs.jsonl (the backend's own START/END for that day), not by "today": the check
@@ -247,6 +251,15 @@ def health_rows(dmax: str) -> list:
             stale.append(f"earnings_dates refreshed {age} d ago (📅 gate abstains)")
     except OSError:
         stale.append("earnings_dates missing")
+    # 2026-12-08: the stores were compared only with the DB's own last date, so a DB stuck on 12-04 after a failed
+    # nightly read "all live stores current". Compare the DB with the last complete US session too (live.preflight).
+    try:
+        from brain.live import preflight
+        pf = preflight()
+        if not pf.get("ok"):
+            stale.insert(0, f"1D DB behind the last session {pf.get('expected')} (auto-take blocked)")
+    except Exception as e:
+        stale.insert(0, f"session check failed: {e}"[:120])
     add("Data freshness", "OK" if not stale else "WARN", f"DB last session {dmax}" + (" · behind: " + ", ".join(stale) if stale else " · all live stores current"))
     # 🫀 heartbeat (brain/heartbeat.py, launchd 11:30 / 20:30)
     hb = _j(os.path.join(OUT, "heartbeat.json"), {})
