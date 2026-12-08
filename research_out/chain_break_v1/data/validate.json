@@ -1,0 +1,28 @@
+{
+ "1d": {
+  "window": [
+   "2024-01-01",
+   "2026-10-28"
+  ],
+  "store_events": 4455,
+  "study_events": 5085,
+  "both": 4375,
+  "store_found_in_study": 0.982,
+  "study_found_in_store": 0.86,
+  "week_shift_days": null,
+  "note": "study runs on the chain's full stitched history, the store on the Studio DB from 2021-05 (1D) / 2021-06 (1W): chains that started before the store's history and price-basis differences cause the gap"
+ },
+ "1w": {
+  "window": [
+   "2024-01-01",
+   "2026-10-28"
+  ],
+  "store_events": 202,
+  "study_events": 236,
+  "both": 121,
+  "store_found_in_study": 0.599,
+  "study_found_in_store": 0.513,
+  "week_shift_days": 0,
+  "note": "study runs on the chain's full stitched history, the store on the Studio DB from 2021-05 (1D) / 2021-06 (1W): chains that started before the store's history and price-basis differences cause the gap"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "full_history": {
+  "study_events": 840,
+  "store_events": 944,
+  "both": 708,
+  "store_found_in_study": 0.75,
+  "study_found_in_store": 0.843
+ },
+ "from_2021-06": {
+  "study_events": 880,
+  "store_events": 944,
+  "both": 861,
+  "store_found_in_study": 0.912,
+  "study_found_in_store": 0.978
+ }
+}

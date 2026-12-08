@@ -1,0 +1,62 @@
+{
+ "name": "CHAIN_BREAK_V1",
+ "sealed": "2026-12-08",
+ "protocol": "v3 (market-excess decides at +0.19); three pre-registered difference tests, MINE first-test screen → VERIFY confirm",
+ "user_decision": "user 2026-12-07 built ⛓ ▭ chain (GIS 1W 2010-13 'gadadebuli zonebis mozebna') → 'ki, gavtestot jachvidan gartghveva sealed testit' → 5-line plan (question · first test STOP MINE Δ < +0.25 / arm share > 0.80 / 1W < 100 weeks · k=3 H1 1D any chain, H2 1D ↗ chain, H3 1W chain, α 0.0167 · base = ▭↑ exits NOT in a chain (n ≤ 2), same TF, liquid-500 · bar VERIFY Δ ≥ +0.19, block bound > 0, arm M > 0, ≥200 days / ≥100 tickers; WEAK Δ ≥ +0.095 + iid bound; 2022-26 descriptive) → 'ki, daiwye'",
+ "question": "Is an UP exit from a ▭ box that is the newest link of a chain of ≥ 3 overlapping boxes (the ⛓ chips / Ultra '⛓ break up from a chain' of the Superchart 🧩 STRUCT row) followed by a better Book60 than an UP exit from a ▭ box that is NOT in such a chain (n ≤ 2)? On 1D (H1 any chain, H2 ↗ chains only) and 1W (H3). Side + (booster).",
+ "honesty": "Built before the seal, no outcome read (data/summary.json, data/validate.json, data/validate_1w_diag.json). 1D: 31,374 up exits on liquid-500 days, 1,929 tickers; chain ≥ 3 share MINE 0.326 / VERIFY 0.344 / DESC 0.369 (≪ 0.80); ↗ chain ≥ 3 share 0.085. H1 arm MINE 3,980 events / 1,440 days / 823 tickers, VERIFY 4,349 / 1,630 / 804; H2 arm MINE 1,017 / 690 / 393, VERIFY 1,095 / 758 / 396; 1D base (n ≤ 2) MINE 8,242 / 1,796 / 1,104, VERIFY 8,287 / 1,898 / 1,101. 1W: 6,188 up exits, 1,236 tickers; chain ≥ 3 share MINE 0.146 / VERIFY 0.241; H3 arm MINE 316 events / 174 weeks / 187 tickers (≥ 100 weeks), VERIFY 661 / 298 / 344; 1W base MINE 1,851 / 347 / 733, VERIFY 2,082 / 415 / 726. (Counts before the Book21 ok / finite-M / in_window purge the test applies.) App parity 2024-01..2026-10 vs data/struct_chain.parquet (n ≥ 3 up exits): 1D store marks found in the study 98.2 %, study marks found in the store 86.0 %. 1W raw 59.9 % / 51.3 % — two causes, both checked (diag_1w.py): the first check compared liquid-500-only study events to all store events, and the store's 1W history starts 2021-06 while boxes are 40-300 weeks long. All up exits for the store's tickers: full history 75.0 % / 84.3 %; with the study cut to the store's 2021-06 start 91.2 % / 97.8 % → same detector, the study (full stitched history) is the more complete one. Data contract (check_frame.py --features): events_1d PASS (0 duplicate ticker-days); events_1w PASS with 1 WARN = thin 2009 (answered in SPEC.md: the 2008 crash broke the ≥ 40-week boxes; 1D 2009 is the busiest year, no feed gap).",
+ "data": {
+  "frame": "Book21 (protocol_v2/book2.py, stitched hist frame), first 2004-01-02, last 2026-10-28",
+  "universe": "liquid-500: each day the top 500 Book21-eligible (bk.ok) names by close × avg_vol_20d (point-in-time); 1W events need it on the week's last session",
+  "features": "features.py (1d → data/events_1d.parquet; 1w → data/events_1w.parquet; validate → data/validate.json; summary → data/summary.json) — no outcome column is read",
+  "repo_head_at_seal": "ace3b1fa"
+ },
+ "features": {
+  "box": "ai_journal.structure.box_causal = bases.track_causal (BOX_CFG k=3 min_len 40 max_len 300 step 5 min_h 0.06 max_h 0.45; causal) on the chain's full history; exit UP = the first bar without a detection that closes above the tracked box's ceiling + its tol (½ ATR) — the Superchart ▭ exit",
+  "chain": "ai_journal.structure.box_chains, the app's rule (CHAIN_OV 0.33 overlap of the smaller box height, CHAIN_SAME 0.8 IoU = same box re-seen, no new step; CHAIN_GAP 20 bars; trend = (mid newest − mid first) / mean height: ≥ +0.5 up, ≤ −0.5 down, else flat). n and trend of the exited box with its final rep (known at the exit bar). CHAIN_MIN set to 1 in features.py only so every exit carries n.",
+  "event_1d": "1D bar of an UP box exit on a liquid-500 day (frame atr_14)",
+  "event_1w": "weekly bars from the chain's daily rows (Saturday..Friday week; open first, high max, low min, close last; Wilder ATR 14 on weekly bars; same detector parameters in bars, as the app's 1W pass); the event is stamped on the week's LAST session and Book21 enters at the next open",
+  "arms": "H1: 1D n ≥ 3 · H2: 1D n ≥ 3 and trend up · H3: 1W n ≥ 3 · base (each TF): n ≤ 2",
+  "repeat_exits": "every exit counts, as the app's chips and Ultra filter do (a box left, re-entered, re-seen and left again = two events); 'marked' = the app's BOX_COOL first-in-20-bars exit, descriptive"
+ },
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars; Book21) minus the same-day mean of all eligible bars (bk.market_excess()). Δ = mean M of the arm − mean M of the base (same TF, same window). A2 (date × band × ATR-quintile matched) Δ reported beside it, not deciding.",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "DESC": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21.in_window (60-bar horizon ends inside the window)"
+ },
+ "first_test": "per hypothesis, on MINE: STOP if Δ < +0.25, or if the arm is > 0.80 of all UP exits of its TF (no contrast), or (H3) if the 1W arm has < 100 distinct event weeks in MINE. A STOP is final for that hypothesis; its VERIFY numbers are still reported descriptively.",
+ "tests": {
+  "H1": "1D chain ≥ 3 up exit vs 1D n ≤ 2 up exit: VERIFY Δ, side +",
+  "H2": "1D ↗ chain ≥ 3 up exit vs 1D n ≤ 2 up exit: VERIFY Δ, side +",
+  "H3": "1W chain ≥ 3 up exit vs 1W n ≤ 2 up exit: VERIFY Δ, side +",
+  "k": 3,
+  "alpha": 0.0167
+ },
+ "difference_bound": "stationary block bootstrap (mean block 20 event-days, 5000 draws, seed 20261124) over the union day calendar of both arms, day sums resampled jointly; one-sided at alpha. iid-day version for WEAK.",
+ "bar": "per hypothesis (not stopped): SUPPORTED = VERIFY Δ ≥ +0.19 AND joint block bound > 0 at α AND the arm's own VERIFY M mean > 0 (beats the market) AND the arm ≥ 200 distinct days and ≥ 100 tickers in VERIFY; WEAK = Δ ≥ +0.095 and iid-day bound > 0; else NULL. Eras / years are reported, not required (v3).",
+ "action": "nothing changes in Superchart / Ultra / Brain / V4. SUPPORTED → propose to the user a ⛓ tooltip line with the measured numbers and a forward seal on live data. NULL → the ⛓ chips stay a reading / search layer and the tooltip says 'tested, no edge (CHAIN_BREAK_V1)'.",
+ "descriptive": [
+  "arm and base stats (n, days, tickers, raw, M mean / median, A2, % up) per window and DESC 2022-26",
+  "all up exits of each TF vs the market",
+  "Δ by year and era (2004-07, 2008-12, 2013-17, 2018-21, 2022-26)",
+  "price bands <21 / 21-89 / ≥89",
+  "Δ inside same-day ATR quintiles",
+  "marked (BOX_COOL first exit) only",
+  "chain length n = 3 / 4 / 5+ and trend up / flat / down vs base",
+  "box height terciles",
+  "Δ without the arm's top-20 tickers"
+ ],
+ "priors": "▭↑ exits ≈ market (STRUCTURE_CONFLUENCE_DESC 2021-26 +0.52 mean / +0.11 median; STRUCT_MTF_V1: 1D 🧩↑ MINE −0.19 / VERIFY +0.45); SHELF_BREAK_V1 0/3; BASE_RETEST_HIST_V1 0/3 (quality retest WEAK +0.85); ZONE_BREAK_FEATURES: HV-zone breakouts lose; Wyckoff Spring: buy the shakeout not the breakout. The chain rule was calibrated on frequencies (400 liquid names 2021-26) and the user's GIS 1W picture (2010-13), never on returns. Expectation: NULL.",
+ "seed": 20261124
+}
