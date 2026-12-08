@@ -412,8 +412,12 @@ def incremental_delta_refresh(
                     # one-time overwrite mode: keep already-stored trailing bars
                     if bdate < refetch_from:
                         continue
-                elif bdate <= last_date:
-                    # daily append mode: only bars strictly newer than the DB tail
+                elif bdate < last_date:
+                    # daily append mode: bars newer than the DB tail PLUS the tail bar itself.
+                    # 2026-12-08: a delta that ran past 09:30 ET stored a PARTIAL bar for the open
+                    # session (1,140 russell2k/index names, ~5 % of a day's volume). With the old
+                    # `<=` rule the next night skipped that date forever. Re-taking the tail bar
+                    # (DELETE-then-INSERT below) lets every run overwrite an unfinished last bar.
                     continue
                 try:
                     row = _bar_to_db_row(ticker, b, universe, db_cols)
