@@ -675,5 +675,49 @@
   "verify": null,
   "wealth": 0.005217,
   "minutes": 1.7
+ },
+ {
+  "at": "2026-12-08 22:12",
+  "study": "ar_024_impairment_8k_206",
+  "name": "AR_024_IMPAIRMENT_8K_206",
+  "idea_id": "I040",
+  "question": "After a company files its first 8-K in a year reporting a material impairment (Item 2.06), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade; and more so when the impairment is disclosed outside the earnings release (no Item 2.02 in the same 8-K)?",
+  "verdict": "NULL",
+  "tests": {
+   "H1_IMPAIR": "NULL",
+   "H2_IMPAIR_STANDALONE": "NULL"
+  },
+  "mine": {
+   "H1_IMPAIR": {
+    "delta": -1.725,
+    "p_block": 0.014,
+    "years_sign": "5/9",
+    "n": 424
+   },
+   "H2_IMPAIR_STANDALONE": {
+    "delta": -1.433,
+    "p_block": 0.05819,
+    "years_sign": "7/9",
+    "n": 330
+   }
+  },
+  "verify": {
+   "H1_IMPAIR": {
+    "delta": -0.368,
+    "p_block": 0.34993,
+    "alpha_j": 0.001043,
+    "years_sign": "5/9",
+    "n": 290
+   },
+   "H2_IMPAIR_STANDALONE": {
+    "delta": -1.434,
+    "p_block": 0.10958,
+    "alpha_j": 0.000835,
+    "years_sign": "5/9",
+    "n": 236
+   }
+  },
+  "wealth": 0.003338,
+  "minutes": 3.3
  }
 ]

@@ -734,8 +734,12 @@
   "side": "H1 −1 (first 2.06 in 365 d; optional H2 = 2.06 filed NOT together with 2.02 results, i.e. outside earnings)",
   "novelty": "grep 2.06/impairment → only numeric hits. Related to AR_022 acquirer overpayment (goodwill) but a different event and party timing; must be accepted on its own mechanism. Critic: liquid count ≥ 300 (2.06 is rare, many filed with 2.02); 2008-09 goodwill wave = year concentration risk.",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-06"
+  "status": "done",
+  "created": "2026-12-06",
+  "study": "ar_024_impairment_8k_206",
+  "seal": "5fa6d786b3367852",
+  "updated": "2026-12-08 22:12",
+  "verdict": "NULL"
  },
  {
   "id": "I041",
@@ -752,5 +756,53 @@
   "priority": 2,
   "status": "queued",
   "created": "2026-12-06"
+ },
+ {
+  "id": "I042",
+  "slug": "proxy_contest_defc14a",
+  "title": "Target of a contested proxy solicitation (DEFC14A / DFAN14A filed by a dissident) → out-performance (booster)",
+  "mechanism": "A proxy contest is the escalation stage of activism: the dissident has committed costs and a dated vote forces management to concede payouts, board seats or a sale. Passive holders and arbitrage-constrained investors underweight the probability of these concessions; the selling side (holders fleeing a 'troubled' firm) loses to the dissident and followers. Persists because the outcome is binary, uncertain and months away.",
+  "source": "Mulherin & Poulsen (1998) JFE 'Proxy contests and corporate change'; Fos (2017) 'The disciplinary effects of proxy contests' (citations from memory)",
+  "data": [
+   "submissions.zip forms DEFC14A/DFAN14A/PREC14A listed under the subject CIK + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 +1 (first contested-solicitation filing on the CIK in 365 d)",
+  "novelty": "grep DEFC14A/DFAN14A/proxy contest → nothing (proxy hits are unrelated wording). Critic: overlap with AR_013 activist 13D (many contests follow a 13D) — must be accepted as a different stage (contest vs stake); check the form list is filed under the SUBJECT CIK (as 13D was) and liquid MINE count ≥ 300.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-08"
+ },
+ {
+  "id": "I043",
+  "slug": "exec_turnover_cluster_502",
+  "title": "Management turmoil: ≥ 2 separate 8-K Item 5.02 filings within 90 days → under-performance (veto)",
+  "mechanism": "Repeated officer/director departures in a short window signal internal conflict or bad news insiders see first (executives leave before the problems surface). Investors treat each 5.02 as routine boiler-plate; holders lose to informed sellers as the cause emerges. Persists through limited attention to non-headline items.",
+  "source": "Mian (2001) 'On the choice and replacement of chief financial officers' JFE; Bushman, Dai & Wang (2010) JFE 'Risk and CEO turnover' (citations from memory)",
+  "data": [
+   "submissions.zip 8-K items 5.02 + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (event = second distinct-date 5.02 within 90 d, first such cluster in 365 d; 5.02 co-filed with 5.07 annual-meeting results excluded = routine board elections)",
+  "novelty": "grep 5.02/departure/CFO → only insider_hist (officer BUYS, different channel). Critic: 5.02 is very common and mixes appointments with departures (metadata cannot separate) → dilution; check event count is not so large the arm ≈ universe.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-08"
+ },
+ {
+  "id": "I044",
+  "slug": "debt_acceleration_204",
+  "title": "Triggering event accelerating a direct financial obligation (8-K Item 2.04: default / covenant breach) → under-performance (veto)",
+  "mechanism": "A disclosed acceleration/covenant default transfers control toward creditors; equity holders anchored on going-concern value lose to creditors and informed sellers as waivers, dilutive refinancing or bankruptcy follow. Distress risk is mispriced (distressed stocks earn LOW returns) and shorting distressed names is costly, so it persists.",
+  "source": "Campbell, Hilscher & Szilagyi (2008) JF 'In search of distress risk'; Dichev (1998) JF (citations from memory)",
+  "data": [
+   "submissions.zip 8-K items 2.04 + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first 2.04 in 365 d)",
+  "novelty": "grep 2.04/accelerat → nothing; covenant appears only in AR_021 mechanism text. Critic: liquid (≥ $8, ≥ 3 M) 2.04 filers may be rare → count ≥ 300 MINE events pre-seal; 2008-09 concentration risk.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-08"
  }
 ]

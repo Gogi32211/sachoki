@@ -1,0 +1,221 @@
+{
+ "name": "AR_024_IMPAIRMENT_8K_206",
+ "seal": "5fa6d786b3367852",
+ "run_at": "2026-12-08 22:09",
+ "stages": {
+  "MINE_join": {
+   "H1_IMPAIR": {
+    "events": 863,
+    "on_frame": 863,
+    "eligible": 439
+   },
+   "H2_IMPAIR_STANDALONE": {
+    "events": 696,
+    "on_frame": 696,
+    "eligible": 344
+   }
+  },
+  "MINE": {
+   "H1_IMPAIR": {
+    "n": 424,
+    "n_base": 4954089,
+    "arm_A2": -1.725,
+    "base_A2": -0.0,
+    "delta": -1.725,
+    "median_arm": -2.782,
+    "median_base": -1.826,
+    "p_block": 0.014,
+    "p_day": 0.0025,
+    "years": {
+     "2004": -1.484,
+     "2005": -2.61,
+     "2006": 1.254,
+     "2007": -3.15,
+     "2008": -2.494,
+     "2009": -4.708,
+     "2010": 0.621,
+     "2011": 0.597,
+     "2012": 0.21
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.326,
+    "days": 374,
+    "tickers": 333,
+    "delta_wo_top20": -0.383,
+    "delta_trim": -1.533,
+    "bands": {
+     "$8-21": [
+      151,
+      -2.481
+     ],
+     "$21-89": [
+      253,
+      -1.046
+     ],
+     ">=$89": [
+      20,
+      -4.6
+     ]
+    },
+    "screen": "PASS"
+   },
+   "H2_IMPAIR_STANDALONE": {
+    "n": 330,
+    "n_base": 4954183,
+    "arm_A2": -1.434,
+    "base_A2": -0.001,
+    "delta": -1.433,
+    "median_arm": -2.326,
+    "median_base": -1.826,
+    "p_block": 0.05819,
+    "p_day": 0.02649,
+    "years": {
+     "2004": -2.173,
+     "2005": -3.109,
+     "2006": 2.514,
+     "2007": -2.951,
+     "2008": -1.105,
+     "2009": -1.963,
+     "2010": -0.801,
+     "2011": -1.646,
+     "2012": 0.715
+    },
+    "years_sign": "7/9",
+    "years_pos": 7,
+    "max_year_share": 0.226,
+    "days": 296,
+    "tickers": 269,
+    "delta_wo_top20": 0.279,
+    "delta_trim": -1.283,
+    "bands": {
+     "$8-21": [
+      123,
+      -1.498
+     ],
+     "$21-89": [
+      193,
+      -1.238
+     ],
+     ">=$89": [
+      14,
+      null
+     ]
+    },
+    "screen": "PASS"
+   }
+  },
+  "VERIFY_join": {
+   "H1_IMPAIR": {
+    "events": 863,
+    "on_frame": 863,
+    "eligible": 729
+   },
+   "H2_IMPAIR_STANDALONE": {
+    "events": 696,
+    "on_frame": 696,
+    "eligible": 580
+   }
+  },
+  "VERIFY": {
+   "H1_IMPAIR": {
+    "n": 290,
+    "n_base": 5863647,
+    "arm_A2": -0.368,
+    "base_A2": 0.0,
+    "delta": -0.368,
+    "median_arm": -1.41,
+    "median_base": -1.659,
+    "p_block": 0.34993,
+    "p_day": 0.35332,
+    "years": {
+     "2013": -0.458,
+     "2014": 3.72,
+     "2015": 3.46,
+     "2016": 1.771,
+     "2017": -4.74,
+     "2018": -7.747,
+     "2019": -1.042,
+     "2020": 2.017,
+     "2021": -0.492
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.535,
+    "days": 268,
+    "tickers": 228,
+    "delta_wo_top20": 1.944,
+    "delta_trim": -0.114,
+    "bands": {
+     "$8-21": [
+      71,
+      1.465
+     ],
+     "$21-89": [
+      185,
+      -1.57
+     ],
+     ">=$89": [
+      34,
+      2.344
+     ]
+    },
+    "alpha_j": 0.001043,
+    "alpha_rejected": false,
+    "verdict": "NULL"
+   },
+   "H2_IMPAIR_STANDALONE": {
+    "n": 236,
+    "n_base": 5863701,
+    "arm_A2": -1.434,
+    "base_A2": 0.0,
+    "delta": -1.434,
+    "median_arm": -2.249,
+    "median_base": -1.659,
+    "p_block": 0.10958,
+    "p_day": 0.09295,
+    "years": {
+     "2013": -2.314,
+     "2014": 5.41,
+     "2015": 1.278,
+     "2016": 1.707,
+     "2017": -6.934,
+     "2018": -9.059,
+     "2019": -1.525,
+     "2020": 1.744,
+     "2021": -2.217
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.411,
+    "days": 220,
+    "tickers": 186,
+    "delta_wo_top20": 1.14,
+    "delta_trim": -1.175,
+    "bands": {
+     "$8-21": [
+      54,
+      -0.14
+     ],
+     "$21-89": [
+      155,
+      -2.408
+     ],
+     ">=$89": [
+      27,
+      1.572
+     ]
+    },
+    "alpha_j": 0.000835,
+    "alpha_rejected": false,
+    "verdict": "NULL"
+   }
+  }
+ },
+ "tests": {
+  "H1_IMPAIR": "NULL",
+  "H2_IMPAIR_STANDALONE": "NULL"
+ },
+ "verdict": "NULL",
+ "alpha_wealth": 0.003338
+}
