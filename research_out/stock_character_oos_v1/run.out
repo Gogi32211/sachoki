@@ -1,0 +1,25 @@
+[    3s] universe 500 (top-500 2023 median $ volume, ≥ 400 early bars)
+/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+[    6s] typed early 499 | with ≥ 3 late rallies 498 | both 497 | early type counts {'🎢 HYPE': 143, '🏗 TREND': 142, '🏦 QUIET': 118, '💥 SQUEEZE': 96}
+[    6s] H1 {'diff': 0.2, 'ci95': [-2.65, 2.94], 'n': [143, 142]} | H2 {'diff': 1.82, 'ci95': [-0.27, 3.96], 'n': [238, 259]}
+[    6s] H3 {'partial_rho': 0.003, 'ci95': [-0.089, 0.093], 'plain_rho': 0.019, 'n': 497} | H4 {'ratio': 1.39, 'ci95': [1.24, 1.63], 'n': [95, 402]}
+[    6s] VERDICT {'H1': False, 'H2': False, 'H3': False, 'H4': False}
+[    6s] late medians by EARLY type:
+           atr_pct  pullback_med  collapse_share  shallow_share  fast50_share  rally_vol_max  blowoff_share  ll_held_share  spikes_yr
+type                                                                                                                                 
+🎢 HYPE         3.0          54.1            27.8           46.7          25.0            2.3            4.5           35.7        0.0
+🏗 TREND        2.5          53.6            29.4           43.9          25.0            1.9            0.0           36.9        0.0
+🏦 QUIET        2.1          52.8            28.6           46.7          25.0            2.0            0.0           38.5        0.0
+💥 SQUEEZE      3.2          54.5            33.3           43.8          27.8            2.8            5.6           35.3        0.0
+[    7s] persistence early → late (plain ρ · partial ρ beyond ATR %): {'pullback_med': (0.095, 0.068), 'collapse_share': (0.019, 0.003), 'shallow_share': (0.051, 0.02), 'fast50_share': (-0.043, -0.049), 'rally_vol_max': (0.378, 0.264), 'blowoff_share': (0.08, 0.027), 'll_held_share': (0.06, 0.047), 'spikes_yr': (0.511, 0.431), 'atr_pct': (0.859, None)}
+[    7s] transition early (rows) → late (cols):
+type       🎢 HYPE  🏗 TREND  🏦 QUIET  💥 SQUEEZE
+type                                          
+🎢 HYPE         43       30       27         43
+🏗 TREND        37       44       40         21
+🏦 QUIET        20       32       46         19
+💥 SQUEEZE      31       17       13         34 
+same type 33.6 % · same class 63.0 %
+[    7s] within early ATR-% terciles: {'high: HYPE − SQUEEZE collapse': {'diff': -2.77, 'ci95': [-6.83, 1.36], 'n': [71, 51]}, 'high: SQUEEZE / HYPE rally_vol_max': {'ratio': 1.32, 'ci95': [1.06, 1.59], 'n': [51, 71]}, 'low: TREND − QUIET shallow': {'diff': -0.12, 'ci95': [-5.15, 4.78], 'n': [44, 81]}, 'mid: TREND − others collapse': {'diff': -1.31, 'ci95': [-5.31, 2.68], 'n': [62, 103]}}
+[    7s] done

@@ -1,0 +1,256 @@
+{
+ "universe": 500,
+ "typed_early": 499,
+ "both": 497,
+ "early_type_counts": {
+  "🎢 HYPE": 143,
+  "🏗 TREND": 142,
+  "🏦 QUIET": 118,
+  "💥 SQUEEZE": 96
+ },
+ "H1_collapse_HYPE_minus_TREND": {
+  "diff": 0.2,
+  "ci95": [
+   -2.65,
+   2.94
+  ],
+  "n": [
+   143,
+   142
+  ]
+ },
+ "H2_collapse_HIGH_minus_LOW": {
+  "diff": 1.82,
+  "ci95": [
+   -0.27,
+   3.96
+  ],
+  "n": [
+   238,
+   259
+  ]
+ },
+ "H3_collapse_persistence_beyond_ATR": {
+  "partial_rho": 0.003,
+  "ci95": [
+   -0.089,
+   0.093
+  ],
+  "plain_rho": 0.019,
+  "n": 497
+ },
+ "H4_rally_vol_max_SQUEEZE_over_rest": {
+  "ratio": 1.39,
+  "ci95": [
+   1.24,
+   1.63
+  ],
+  "n": [
+   95,
+   402
+  ]
+ },
+ "verdict": {
+  "H1": false,
+  "H2": false,
+  "H3": false,
+  "H4": false
+ },
+ "late_medians_by_early_type": {
+  "🎢 HYPE": {
+   "atr_pct": 3.0,
+   "pullback_med": 54.1,
+   "collapse_share": 27.8,
+   "shallow_share": 46.7,
+   "fast50_share": 25.0,
+   "rally_vol_max": 2.3,
+   "blowoff_share": 4.5,
+   "ll_held_share": 35.7,
+   "spikes_yr": 0.0
+  },
+  "🏗 TREND": {
+   "atr_pct": 2.5,
+   "pullback_med": 53.6,
+   "collapse_share": 29.4,
+   "shallow_share": 43.9,
+   "fast50_share": 25.0,
+   "rally_vol_max": 1.9,
+   "blowoff_share": 0.0,
+   "ll_held_share": 36.9,
+   "spikes_yr": 0.0
+  },
+  "🏦 QUIET": {
+   "atr_pct": 2.1,
+   "pullback_med": 52.8,
+   "collapse_share": 28.6,
+   "shallow_share": 46.7,
+   "fast50_share": 25.0,
+   "rally_vol_max": 2.0,
+   "blowoff_share": 0.0,
+   "ll_held_share": 38.5,
+   "spikes_yr": 0.0
+  },
+  "💥 SQUEEZE": {
+   "atr_pct": 3.2,
+   "pullback_med": 54.5,
+   "collapse_share": 33.3,
+   "shallow_share": 43.8,
+   "fast50_share": 27.8,
+   "rally_vol_max": 2.8,
+   "blowoff_share": 5.6,
+   "ll_held_share": 35.3,
+   "spikes_yr": 0.0
+  }
+ },
+ "persistence_plain_and_partial": {
+  "pullback_med": {
+   "partial_rho": 0.068,
+   "ci95": [
+    -0.02,
+    0.155
+   ],
+   "plain_rho": 0.095,
+   "n": 497
+  },
+  "collapse_share": {
+   "partial_rho": 0.003,
+   "ci95": [
+    -0.097,
+    0.103
+   ],
+   "plain_rho": 0.019,
+   "n": 497
+  },
+  "shallow_share": {
+   "partial_rho": 0.02,
+   "ci95": [
+    -0.064,
+    0.107
+   ],
+   "plain_rho": 0.051,
+   "n": 497
+  },
+  "fast50_share": {
+   "partial_rho": -0.049,
+   "ci95": [
+    -0.135,
+    0.032
+   ],
+   "plain_rho": -0.043,
+   "n": 497
+  },
+  "rally_vol_max": {
+   "partial_rho": 0.264,
+   "ci95": [
+    0.184,
+    0.344
+   ],
+   "plain_rho": 0.378,
+   "n": 497
+  },
+  "blowoff_share": {
+   "partial_rho": 0.027,
+   "ci95": [
+    -0.062,
+    0.119
+   ],
+   "plain_rho": 0.08,
+   "n": 497
+  },
+  "ll_held_share": {
+   "partial_rho": 0.047,
+   "ci95": [
+    -0.034,
+    0.139
+   ],
+   "plain_rho": 0.06,
+   "n": 497
+  },
+  "spikes_yr": {
+   "partial_rho": 0.431,
+   "ci95": [
+    0.267,
+    0.58
+   ],
+   "plain_rho": 0.511,
+   "n": 497
+  },
+  "atr_pct": {
+   "plain_rho": 0.859
+  }
+ },
+ "transition": {
+  "🎢 HYPE": {
+   "🎢 HYPE": 43,
+   "🏗 TREND": 37,
+   "🏦 QUIET": 20,
+   "💥 SQUEEZE": 31
+  },
+  "🏗 TREND": {
+   "🎢 HYPE": 30,
+   "🏗 TREND": 44,
+   "🏦 QUIET": 32,
+   "💥 SQUEEZE": 17
+  },
+  "🏦 QUIET": {
+   "🎢 HYPE": 27,
+   "🏗 TREND": 40,
+   "🏦 QUIET": 46,
+   "💥 SQUEEZE": 13
+  },
+  "💥 SQUEEZE": {
+   "🎢 HYPE": 43,
+   "🏗 TREND": 21,
+   "🏦 QUIET": 19,
+   "💥 SQUEEZE": 34
+  }
+ },
+ "same_type_%": 33.6,
+ "same_class_%": 63.0,
+ "within_atr_tercile": {
+  "high: HYPE − SQUEEZE collapse": {
+   "diff": -2.77,
+   "ci95": [
+    -6.83,
+    1.36
+   ],
+   "n": [
+    71,
+    51
+   ]
+  },
+  "high: SQUEEZE / HYPE rally_vol_max": {
+   "ratio": 1.32,
+   "ci95": [
+    1.06,
+    1.59
+   ],
+   "n": [
+    51,
+    71
+   ]
+  },
+  "low: TREND − QUIET shallow": {
+   "diff": -0.12,
+   "ci95": [
+    -5.15,
+    4.78
+   ],
+   "n": [
+    44,
+    81
+   ]
+  },
+  "mid: TREND − others collapse": {
+   "diff": -1.31,
+   "ci95": [
+    -5.31,
+    2.68
+   ],
+   "n": [
+    62,
+    103
+   ]
+  }
+ }
+}
