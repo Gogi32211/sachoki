@@ -1,0 +1,56 @@
+[   52s] LL→HL1 events 351505 {'REAL': 118968, 'FAKE': 219810, 'no 120 bars': 12727, 'too short': 0}
+[   52s] events used 338778 real % {'MINE': 35.7, 'VERIFY': 37.1, 'HOLDOUT': 31.1} by distance [19.7, 35.0, 54.1]
+[   52s] typical path (median REAL vs FAKE): {'bars_LL_to_H': (7.0, 5.0), 'bars_H_to_HL1': (3.0, 3.0), 'rally_atr': (3.888, 3.056), 'retrace': (0.526, 0.677), 'hl1_height_atr': (1.761, 0.928), 'vol_rally_vs_pullback': (1.171, 1.155), 'vol_LL_climax': (1.204, 1.174), 'upclose_share_rally': (0.75, 0.75), 'upclose_share_pullback': (0.333, 0.333)}
+[   53s] path features (matched top − bottom tercile, MINE / VERIFY / HOLDOUT): {'bars_LL_to_H': (8.3, 3.9, 4.6, True), 'bars_H_to_HL1': (0.2, 0.5, 1.9, False), 'rally_atr': (7.0, 6.0, 8.3, True), 'retrace': (-10.7, -7.5, -8.6, True), 'hl1_height_atr': (12.0, 5.9, 10.6, True), 'vol_rally_vs_pullback': (-1.5, 1.0, 3.3, False), 'vol_LL_climax': (1.8, 2.5, 4.8, False), 'upclose_share_rally': (-1.0, 0.2, -2.8, False), 'upclose_share_pullback': (0.6, 0.9, 1.2, False)}
+[   53s] lake join 338778 of 338778
+[  535s] signal tests 8248 tangible 110
+[  535s] TANGIBLE HL1 v4:x_phys_k2_u MINE 12.4 VER 16.1 HOLD 17.4 n 2004 2647 1186 q 0.0
+[  535s] TANGIBLE HL1 PHYS:K2U MINE 12.4 VER 16.0 HOLD 17.2 n 2004 2648 1257 q 0.0
+[  535s] TANGIBLE HL1 T|〰 FURIE|〰99 MINE 11.5 VER 15.5 HOLD 15.6 n 660 1150 407 q 0.0
+[  535s] TANGIBLE HL1 v4:_ph_k2 MINE 10.8 VER 14.8 HOLD 16.2 n 2343 2983 1317 q 0.0
+[  535s] TANGIBLE H T|〰 FURIE|∿98 MINE 13.0 VER 10.6 HOLD 12.6 n 211 310 140 q 0.0006
+[  535s] TANGIBLE HL1 T|RSI|rsi>70 MINE 9.3 VER 12.6 HOLD 14.4 n 5664 8006 2987 q 0.0
+[  535s] TANGIBLE HL1 T|〰 FURIE|ℒ97 MINE 9.3 VER 11.2 HOLD 11.9 n 267 391 192 q 0.0081
+[  535s] TANGIBLE HL1 v4:_rsi_ob MINE 9.1 VER 12.5 HOLD 14.5 n 5785 8176 2927 q 0.0
+[  535s] TANGIBLE HL1 T|〰 FURIE|◎98 MINE 8.8 VER 13.7 HOLD 14.1 n 210 356 143 q 0.0304
+[  535s] TANGIBLE H 📶W:BB↓ MINE 8.1 VER 9.3 HOLD 9.0 n 662 895 366 q 0.0002
+[  535s] TANGIBLE H T|〰 FURIE|◎98 MINE 8.1 VER 9.7 HOLD 10.6 n 219 295 119 q 0.0429
+[  535s] TANGIBLE HL1 P:pos20=0 MINE -8.9 VER -7.6 HOLD -8.3 n 6478 7477 4827 q 0.0
+[  535s] TANGIBLE H v4:x_phys_k2_u MINE 7.2 VER 10.3 HOLD 10.4 n 5574 7745 3195 q 0.0
+[  535s] TANGIBLE H PHYS:K2U MINE 7.2 VER 10.3 HOLD 10.6 n 5574 7745 3433 q 0.0
+[  535s] TANGIBLE LL C:spy=2 MINE 14.1 VER 19.6 HOLD 7.1 n 9797 846 6399 q 0.0
+[  535s] TANGIBLE LL v4:x_vol7_m6_sg5 MINE 6.9 VER 7.4 HOLD 8.4 n 676 770 308 q 0.0006
+[  535s] TANGIBLE HL1 📶W:IB↓q4 MINE 6.9 VER 8.2 HOLD 10.3 n 388 607 273 q 0.0273
+[  535s] TANGIBLE LL T|VOL7|vol7_label=M6·σ5 MINE 6.9 VER 7.4 HOLD 8.3 n 676 770 320 q 0.0006
+[  535s] TANGIBLE HL1 📶:RSI↓ MINE 6.8 VER 8.0 HOLD 9.2 n 2864 3953 1459 q 0.0
+[  535s] TANGIBLE HL1 📶:PNT↑q2 MINE 6.7 VER 6.6 HOLD 7.3 n 327 361 166 q 0.0515
+[  535s] TANGIBLE H T|🏛 TR|C ~↑L MINE -7.4 VER -6.9 HOLD -6.2 n 200 268 93 q 0.0601
+[  535s] TANGIBLE H v4:_ph_k2 MINE 6.1 VER 9.5 HOLD 10.3 n 6658 8933 3718 q 0.0
+[  535s] TANGIBLE HL1 T|〰 FURIE|〰98 MINE 5.7 VER 8.7 HOLD 7.1 n 2971 4429 1827 q 0.0
+[  535s] TANGIBLE LL v4:x_vol7_m6_sg4 MINE 8.5 VER 5.6 HOLD 9.9 n 386 420 128 q 0.0013
+[  535s] TANGIBLE H 📶W:FLG↑q3 MINE -5.6 VER -7.1 HOLD -10.4 n 438 675 236 q 0.0464
+[  535s] TANGIBLE LL T|VOL7|vol7_label=M6·σ4 MINE 8.5 VER 5.6 HOLD 10.6 n 386 420 131 q 0.0013
+[  535s] TANGIBLE HL1 T|〰 FURIE|ℒ96 MINE 8.8 VER 5.6 HOLD 12.6 n 450 540 290 q 0.0006
+[  535s] TANGIBLE HL1 bar_line5:VX-PB-R2L MINE -6.6 VER -5.5 HOLD -6.6 n 288 346 164 q 0.0622
+[  535s] TANGIBLE HL1 T|UDN★|lbal_colour_src=1d MINE 13.2 VER 6.0 HOLD 5.5 n 113771 135179 55285 q 0.0
+[  535s] TANGIBLE HL1 T|UDN★|lbal_mode=V MINE 13.2 VER 6.0 HOLD 5.5 n 113771 135179 55285 q 0.0
+[  535s] TANGIBLE LL C:spy=3 MINE 7.9 VER 12.3 HOLD 5.4 n 35285 23323 18991 q 0.0
+[  535s] TANGIBLE HL1 P:ret20=4 MINE 9.6 VER 11.2 HOLD 5.4 n 21506 24533 14582 q 0.0
+[  535s] TANGIBLE HL1 bar_line5:VX-PS MINE 5.3 VER 7.5 HOLD 9.3 n 601 879 254 q 0.0312
+[  535s] TANGIBLE HL1 P:e20=4 MINE 5.3 VER 7.4 HOLD 6.6 n 21151 25787 12783 q 0.0
+[  535s] TANGIBLE H T|〰 FURIE|∿97 MINE 6.2 VER 5.2 HOLD 5.6 n 365 531 207 q 0.0459
+[  535s] TANGIBLE HL1 P:rsi=4 MINE 5.2 VER 8.0 HOLD 8.2 n 18041 23995 10669 q 0.0
+[  535s] TANGIBLE H T|〰 FURIE·12|♨99 MINE 6.3 VER 5.0 HOLD 10.7 n 373 643 185 q 0.0461
+[  535s] TANGIBLE H T|〰 FURIE·12|／95 MINE 5.0 VER 5.1 HOLD 7.8 n 453 710 276 q 0.0952
+[  535s] TANGIBLE LL T|〰 FURIE ×4|→↑↑→ MINE -7.3 VER -4.9 HOLD -8.0 n 213 339 98 q 0.0665
+[  535s] TANGIBLE H T|〰 FURIE|〰99 MINE 4.9 VER 12.2 HOLD 6.3 n 764 1128 458 q 0.0199
+[  535s] FREQ LL [('v4:_l5_any', 96.0, 36.0, 48.1), ('v4:_not_ext', 96.0, 36.0, 48.1), ('v4:_wl_any', 96.0, 36.0, 48.1), ('T|UDN★|lbal_colour_src=1d', 96.0, 36.0, 48.1), ('T|UDN★|lbal_mode=V', 96.0, 36.0, 48.1), ('T|ACC-exit|NOT_ACC', 95.3, 36.0, 45.3), ('T|ULTRA|ultra<15', 95.2, 35.9, 47.5), ('v4:tz_any_t', 95.0, 36.0, 44.7), ('T|UDN★|lbal_colour=GREEN', 95.0, 36.0, 44.7), ('sig_l2', 93.4, 35.8, 45.0), ('v4:_wl_l2', 93.4, 35.8, 45.0), ('T|SCORE|score<30', 93.4, 35.7, 47.1)]
+[  535s] FREQ H [('v4:_l5_any', 98.1, 36.3, 41.9), ('v4:_not_ext', 98.1, 36.3, 41.9), ('v4:_wl_any', 98.1, 36.3, 41.9), ('T|UDN★|lbal_colour_src=1d', 98.1, 36.3, 41.9), ('T|UDN★|lbal_mode=V', 98.1, 36.3, 41.9), ('T|ULTRA|ultra<15', 97.8, 36.3, 41.8), ('T|ACC-exit|NOT_ACC', 97.5, 36.4, 38.1), ('T|SCORE|score<30', 97.1, 36.3, 41.5), ('v4:tz_any_t', 92.4, 36.4, 36.9), ('T|UDN★|lbal_colour=GREEN', 92.3, 36.4, 37.0), ('wick_suffix:U', 91.9, 36.5, 35.7), ('bar_gap_range:N', 91.9, 36.3, 38.0)]
+[  535s] FREQ HL1 [('v4:_l5_any', 99.7, 36.5, 30.2), ('v4:_not_ext', 99.7, 36.5, 30.2), ('v4:_wl_any', 99.7, 36.5, 30.2), ('T|UDN★|lbal_colour_src=1d', 99.7, 36.5, 30.2), ('T|UDN★|lbal_mode=V', 99.7, 36.5, 30.2), ('T|ACC-exit|NOT_ACC', 99.0, 36.5, 27.5), ('T|ULTRA|ultra<15', 99.0, 36.4, 38.8), ('v4:tz_any_t', 98.4, 36.6, 29.5), ('T|UDN★|lbal_colour=GREEN', 98.4, 36.6, 29.5), ('T|SCORE|score<30', 97.7, 36.2, 45.7), ('bar_gap_range:N', 96.5, 36.3, 40.8), ('v4:_gr_n', 96.5, 36.3, 40.8)]
+[  583s] EXAMPLE WDAY 2022-11-04 REAL H 2022-11-15 HL1 2022-11-22 tangible present ['HL1:T|UDN★|lbal_colour_src=1d', 'HL1:T|UDN★|lbal_mode=V', 'HL1:v4:x_anat_cont', 'HL1:T|▽△|v=cont', 'HL1:v4:_l5_any', 'HL1:v4:_not_ext', 'HL1:v4:_wl_any', 'HL1:close_suffix:A', 'HL1:⛰:▲above']
+[  583s] EXAMPLE WDAY 2022-10-13 FAKE H 2022-10-18 HL1 2022-10-21 tangible present ['HL1:T|UDN★|lbal_colour_src=1d', 'HL1:T|UDN★|lbal_mode=V', 'HL1:v4:x_anat_cont', 'HL1:T|▽△|v=cont', 'HL1:v4:_l5_any', 'HL1:v4:_not_ext', 'HL1:v4:_wl_any', 'HL1:close_suffix:A', 'HL1:📶:GAP↑', 'LL:⟲ROW:rs_phys=2', 'HL1:T|🏛 TR|UT(B)']
+[  583s] EXAMPLE WDAY 2026-04-09 REAL H 2026-04-21 HL1 2026-04-23 tangible present ['HL1:T|UDN★|lbal_colour_src=1d', 'HL1:T|UDN★|lbal_mode=V', 'HL1:v4:_l5_any', 'HL1:v4:_not_ext', 'HL1:v4:_wl_any', 'HL1:close_suffix:A', 'HL1:⛰:▲above', 'LL:⟲ROW:rs_phys=2']
+[  583s] EXAMPLE MSFT 2022-11-04 REAL H 2022-11-11 HL1 2022-11-17 tangible present ['HL1:📶:PNT↑q2', 'HL1:T|UDN★|lbal_colour_src=1d', 'HL1:T|UDN★|lbal_mode=V', 'HL1:v4:x_anat_cont', 'HL1:T|▽△|v=cont', 'HL1:📶:FLG↑q3', 'HL1:v4:_l5_any', 'HL1:v4:_not_ext', 'HL1:v4:_wl_any', 'HL1:close_suffix:A', 'HL1:⛰:▲above', 'LL:⟲ROW:rs_phys=2', 'HL1:v4:x_phys_k1_u', 'LL:PHYS:W:SPRING', 'HL1:PHYS:K1U']
+[  583s] EXAMPLE MSFT 2022-10-13 FAKE H 2022-10-25 HL1 2022-10-27 tangible present ['HL1:T|UDN★|lbal_colour_src=1d', 'HL1:T|UDN★|lbal_mode=V', 'H:T|🏆 RS დღე|🏆6-20', 'HL1:v4:_l5_any', 'HL1:v4:_not_ext', 'HL1:v4:_wl_any', 'HL1:close_suffix:A', 'HL1:⛰:▲above', 'LL:⟲ROW:rs_phys=2', 'LL:PHYS:W:SPRING']
+[  583s] EXAMPLE MSFT 2025-04-07 REAL H 2025-04-14 HL1 2025-04-21 tangible present ['HL1:T|UDN★|lbal_colour_src=1d', 'HL1:T|UDN★|lbal_mode=V', 'HL1:v4:x_anat_cont', 'HL1:T|▽△|v=cont', 'H:T|🏆 RS დღე|🏆6-20', 'HL1:v4:_l5_any', 'HL1:v4:_not_ext', 'HL1:v4:_wl_any', 'HL1:T|🏆 RS დღე|🏆6-20', 'HL1:close_suffix:A', 'H:📶W:OB↑q3', 'HL1:⛰:▲above', 'HL1:📶:GAP↑', 'LL:⟲ROW:rs_phys=2']
+[  583s] done
