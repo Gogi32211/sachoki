@@ -373,6 +373,21 @@
   }
  },
  {
+  "dir": "ar_024_impairment_8k_206",
+  "name": "AR_024_IMPAIRMENT_8K_206",
+  "sealed": "2026-12-08",
+  "seal": "5fa6d786b3367852",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_IMPAIR": "NULL",
+   "H2_IMPAIR_STANDALONE": "NULL"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -2496,6 +2511,22 @@
   "verdicts": {
    "tests.H1": "STOP",
    "tests.H2": "STOP"
+  }
+ },
+ {
+  "dir": "naked_poc_v1",
+  "name": "NAKED_POC_V1",
+  "sealed": "2026-12-09",
+  "seal": "c5adc1f1b170428b",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "tests.H1": "NULL (first-test STOP: MINE \u0394 < +0.25)",
+   "tests.H2": "NULL (first-test STOP: MINE \u0394 < +0.25)",
+   "tests.H3": "NULL (first-test STOP: MINE \u0394 > \u22120.25)"
   }
  },
  {

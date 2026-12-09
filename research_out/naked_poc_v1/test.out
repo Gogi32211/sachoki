@@ -1,0 +1,6 @@
+[   39s] event rows (liquid-500, ok, M known) 505484
+[   41s] H1 1d above {'STOP': True, 'STOP_reason': 'MINE Δ < +0.25', 'VERIFY_delta': -0.168, 'VERIFY_arm_M': 0.341, 'block_bound': -0.406, 'iid_bound': -0.423, 'verdict': 'NULL (first-test STOP: MINE Δ < +0.25)'} MINE -0.068 HOLDOUT 0.19
+[   42s] H2 1w above {'STOP': True, 'STOP_reason': 'MINE Δ < +0.25', 'VERIFY_delta': -0.057, 'VERIFY_arm_M': 0.515, 'block_bound': -0.397, 'iid_bound': -0.44, 'verdict': 'NULL (first-test STOP: MINE Δ < +0.25)'} MINE 0.21 HOLDOUT 0.233
+[   44s] H3 1d below {'STOP': True, 'STOP_reason': 'MINE Δ > −0.25', 'VERIFY_delta': -0.114, 'VERIFY_arm_M': 0.047, 'block_bound': 0.178, 'iid_bound': 0.158, 'verdict': 'NULL (first-test STOP: MINE Δ > −0.25)'} MINE 0.18 HOLDOUT 0.206
+[   45s] revisit {'1d': {'POC_1': 0.726, 'POC_-1': 0.783, 'MID_1': 0.733, 'MID_-1': 0.781, 'n': 2146217}, '1w': {'POC_1': 0.669, 'POC_-1': 0.737, 'MID_1': 0.698, 'MID_-1': 0.744, 'n': 753278}}
+[   45s] done {'H1': 'NULL (first-test STOP: MINE Δ < +0.25)', 'H2': 'NULL (first-test STOP: MINE Δ < +0.25)', 'H3': 'NULL (first-test STOP: MINE Δ > −0.25)'}
