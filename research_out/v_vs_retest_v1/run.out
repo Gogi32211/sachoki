@@ -1,0 +1,6 @@
+[   44s] deep-low → HL1 events 168419 {'NONE': 6542, 'V': 34106, 'RETEST': 17279, 'FAIL': 68626, 'PRE_BROKEN': 41866}
+[   47s] liquid500 n 8652 pre-broken 3035 {'V': 35.6, 'RETEST': 10.9, 'FAIL': 48.0, 'NONE': 5.6} P(V|success) 76.6 
+   {'depth': (76.0, 76.9, 0.9, False), 'll_run': (76.3, 76.2, -0.1, False), 'drop60': (76.9, 76.3, -0.6, False), 'vol_climax': (74.9, 76.7, 1.8, False), 'hl1_height': (58.8, 88.9, 30.1, True), 'mkt_dd': (82.8, 72.3, -10.5, False)}
+[   47s] all_eligible n 48633 pre-broken 17295 {'V': 32.7, 'RETEST': 11.4, 'FAIL': 50.7, 'NONE': 5.2} P(V|success) 74.2 
+   {'depth': (74.1, 73.8, -0.3, False), 'll_run': (74.0, 74.1, 0.1, False), 'drop60': (74.3, 74.4, 0.1, False), 'vol_climax': (72.9, 74.1, 1.2, False), 'hl1_height': (56.3, 88.0, 31.7, True), 'mkt_dd': (81.0, 68.9, -12.1, False)}
+[   47s] done
