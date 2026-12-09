@@ -529,6 +529,9 @@ export default function CodeCandleChart({
       .catch(() => {})
   }, [ticker, showSector])
 
+  // ↕ price-axis wheel zoom state (user 2026-12-10): the manual price range while the scale is stretched / squeezed
+  const priceZoomRef = useRef({ range: null })
+
   // init chart once
   useEffect(() => {
     if (!containerRef.current) return
@@ -555,6 +558,58 @@ export default function CodeCandleChart({
     chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.85, bottom: 0 } })
     chart.timeScale().subscribeVisibleLogicalRangeChange(() => renderOverlay())
 
+    // ↕ price-axis zoom like TradingView (user 2026-12-10: "rogor tradinviewshi … fasis zolshi ori titit zemot qvemot mozraobisas
+    // grafikic iSleba mchidrovdeba"): a two-finger / wheel scroll OVER THE PRICE SCALE stretches or squeezes the chart vertically
+    // around the middle of the view (log scale: around the geometric middle); double-click on the price scale = back to auto-fit.
+    // The wheel anywhere else keeps the library's time zoom. Range is fed through autoscaleInfoProvider so panning keeps it.
+    const pzProvider = (orig) => {
+      const r = priceZoomRef.current.range
+      return r ? { priceRange: { minValue: r.lo, maxValue: r.hi } } : orig()
+    }
+    series.applyOptions({ autoscaleInfoProvider: pzProvider })
+    const overPriceAxis = (e) => {
+      const el = containerRef.current
+      if (!el) return false
+      const rect = el.getBoundingClientRect()
+      let psw = 0
+      try { psw = chart.priceScale('right').width() } catch { return false }
+      const w = el.clientWidth || rect.width
+      return w > 0 && (e.clientX - rect.left) / rect.width >= (w - psw) / w
+    }
+    const onPriceWheel = (e) => {
+      if (!interactive || !overPriceAxis(e) || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return
+      e.preventDefault(); e.stopPropagation()
+      const ps = chart.priceScale('right'); const opt = ps.options()
+      let H = 0
+      try { H = chart.paneSize().height } catch { H = (containerRef.current?.clientHeight || 0) - chart.timeScale().height() }
+      if (!(H > 0)) return
+      const mt = opt.scaleMargins?.top ?? 0.2, mb = opt.scaleMargins?.bottom ?? 0.1
+      // the range the provider must return to reproduce the CURRENT view (also after a drag on the axis)
+      let hi = series.coordinateToPrice(mt * H), lo = series.coordinateToPrice((1 - mb) * H)
+      if (hi == null || lo == null || !(hi > lo)) return
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+      const f = Math.exp(Math.max(-80, Math.min(80, dy)) * 0.004)          // up = stretch, down = squeeze
+      if (opt.mode === 1 && lo > 0) {
+        const mid = Math.sqrt(lo * hi), half = Math.log(hi / lo) / 2 * f
+        lo = mid * Math.exp(-half); hi = mid * Math.exp(half)
+      } else {
+        const mid = (lo + hi) / 2, half = (hi - lo) / 2 * f
+        lo = mid - half; hi = mid + half
+      }
+      priceZoomRef.current.range = { lo, hi }
+      ps.applyOptions({ autoScale: true })
+      series.applyOptions({ autoscaleInfoProvider: (o) => pzProvider(o) })   // new identity → the scale recomputes now
+    }
+    const onPriceDblClick = (e) => {
+      if (!overPriceAxis(e) || !priceZoomRef.current.range) return
+      priceZoomRef.current.range = null
+      chart.priceScale('right').applyOptions({ autoScale: true })
+      series.applyOptions({ autoscaleInfoProvider: (o) => pzProvider(o) })
+    }
+    const pzEl = containerRef.current
+    pzEl.addEventListener('wheel', onPriceWheel, { passive: false, capture: true })
+    pzEl.addEventListener('dblclick', onPriceDblClick, true)
+
     chartRef.current = chart
     seriesRef.current = series
     volRef.current = vol
@@ -565,7 +620,10 @@ export default function CodeCandleChart({
     const ro = new ResizeObserver(() => requestAnimationFrame(renderOverlay))
     ro.observe(containerRef.current)
 
-    return () => { ro.disconnect(); chart.remove(); onChartReady?.(null) }
+    return () => {
+      pzEl.removeEventListener('wheel', onPriceWheel, { capture: true }); pzEl.removeEventListener('dblclick', onPriceDblClick, true)
+      ro.disconnect(); chart.remove(); onChartReady?.(null)
+    }
     // height / interactive are fixed per mount; tf-driven options are applied below
   }, [])  // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -768,6 +826,7 @@ export default function CodeCandleChart({
       volRef.current?.setData(volumes)
       // If zones already loaded before candles, recolour the triggers now.
       if (hvZones?.length) applyZoneColors(hvZones)
+      priceZoomRef.current.range = null   // ↕ a new ticker / timeframe starts auto-fitted
       chartRef.current.priceScale('right').applyOptions({ autoScale: true })
       fitContentPadded(chartRef.current)
       requestAnimationFrame(renderOverlay)
@@ -818,6 +877,7 @@ export default function CodeCandleChart({
       setDataTick(t => t + 1)            // re-apply overlay markers after this data load
       volRef.current?.setData(volumes)
       if (hvZones?.length) applyZoneColors(hvZones)
+      priceZoomRef.current.range = null   // ↕ a new ticker / timeframe starts auto-fitted
       chartRef.current.priceScale('right').applyOptions({ autoScale: true })
       fitContentPadded(chartRef.current)
       applyLbal()                        // ★ L-BAL line, if its map already arrived for this ticker
