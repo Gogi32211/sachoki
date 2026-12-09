@@ -1,0 +1,67 @@
+{
+ "name": "NAKED_POC_V1",
+ "sealed": "2026-12-09",
+ "protocol": "v3 (market-excess decides at +0.19); three pre-registered difference tests, MINE first-test screen → VERIFY confirm, HOLDOUT 2022-26 reported",
+ "user_decision": "user 2026-12-09 'POC sadme gvaqvs chven doned?' → answer: 🗺 Landscape (120-bar mode, no edge), Physics land_dist_mode_atr, WIDE_BOX_VOL POC-only ≈ 0; no session POC / naked POC → 'ki, naked POC gavtestot, gegma momwere' → 5-line plan (question: first touch from above of an untouched old POC vs the same source's untouched MID, booster + · first test STOP MINE Δ < +0.25, POC≈MID in > 80 % of sources, < 200 days · k=3 H1 daily POC from above, H2 weekly POC from above, H3 daily POC from below = veto, α 0.0167 · contrast = same-source naked MID first touch, same age / side, liquid-500, A2 date × band × ATR · bar VERIFY Δ ≥ +0.19, block bound > 0, arm M > 0, ≥ 200 days / ≥ 100 tickers; WEAK Δ ≥ +0.095 + iid bound; 2022-26 a real HOLDOUT · POC from 15m bars, 50 bins, position mapped onto the daily split basis) → 'ki, daiwye'",
+ "question": "When price comes back for the FIRST time to an old session POC (point of control of the volume-at-price profile) that has stayed untouched ('naked') since, is the Book60 that follows a buy at the next open better than after the first touch of an equally old, equally untouched level of the SAME source session that is not a volume peak (its MID = (high + low) / 2)? Daily POC touched from above (H1, booster +), weekly POC touched from above (H2, booster +), daily POC touched from below (H3, veto −).",
+ "honesty": "Built before the seal, no outcome read (features.py never imports R2 / A2 / returns). Contract check_frame.py on data/events.parquet --features --key key --date d: PASS — 505,484 rows (touch session × tf × side), 0 duplicate (key, d), no outcome column, 2,745 tickers, 2004-01-02..2026-10-01 (Book21 ok needs 61 sessions ahead for series still trading). Valid source sessions on liquid-500 rows 0.953 (by year 0.997 in 2004 → 0.873 in 2021 → 0.986 in 2026; an invalid session only means no level from it). Distinct share (|POC − MID| ≥ 0.20 × range): 1D 0.518 of 10.57 M sources, 1W 0.476 of 2.14 M → the 'POC ≈ MID' STOP cannot fire. MINE arm size: H1 2,162 days / 1,401 tickers, H2 1,956 / 1,226, H3 2,204 / 1,375 → the '< 200 days' STOP cannot fire; only the MINE Δ screen can stop a hypothesis. Five random 1D POCs read against the raw 15m bars (IBRX 2024-05-06, IFF 2017-12-11, MU 2019-06-06, ACC 2015-09-09, PFSI 2017-10-30): each POC sits in the session's heaviest traded price area. Some pre-2022 15m volumes are small for the name (IFF 2017 ≈ 5 k per bar) — the profile uses only the within-session distribution, so a per-session volume scale cannot move the POC.",
+ "data": {
+  "frame": "Book21 (protocol_v2/book2.py, stitched hist frame), first 2004-01-02, last 2026-10-28",
+  "universe": "liquid-500: each day the top 500 Book21-eligible (bk.ok) names by close × avg_vol_20d (point-in-time), required on the TOUCH session; source sessions may be any session of the chain",
+  "intraday": "15m regular-session bars: ≤ 2021-12-31 source_data/hist_1d/intraday/15m/<sym>.parquet (UTC → America/New_York, 09:30 ≤ t < 16:00); ≥ 2022-01-01 source_data/massive/bars_from_1m/15m/<sym>.parquet (ET day, bin b → 09:30 + 15 b); joined to the chain's rows by (raw sym, ET day)",
+  "features": "features.py build → data/levels.parquet, data/events.parquet, data/valid_days.parquet, data/distinct.json; summary → data/summary.json — no outcome column is read",
+  "repo_head_at_seal": "2fa295d6"
+ },
+ "features": {
+  "basis": "each 15m bar of session d × (frame close / last 15m close of d); volume ÷ the same ratio. Session VALID = ≥ 13 bars and the rescaled 15m high / low within 1 % of the frame high / low (else no POC that session — feed or split-basis problem)",
+  "daily_profile": "50 equal bins over the frame [low, high] of the session; each 15m bar's volume spread evenly over the bins its [low, high] covers; POC = centre of the fullest bin (first on ties); MID = (high + low) / 2",
+  "weekly_profile": "Saturday..Friday week whose every chain session is VALID; 50 bins over the week [low, high] from all its sessions' rescaled bars; stamped on the week's last session; MID = (week high + week low) / 2",
+  "distinct": "a source is used only if |POC − MID| ≥ 0.20 × its range — for BOTH kinds (POC and MID levels come from the same distinct sources)",
+  "naked_side": "1D: decided by the next session (low > level → ABOVE, high < level → BELOW, else traded through at once → never naked). 1W: decided by the first session after the source week",
+  "first_touch": "ABOVE: the first later session with low ≤ level (a gap through counts); BELOW: the first with high ≥ level. 1D age = sessions since the source, event if 5..250; 1W age = weeks since the source week, event if 2..52 (week w+1 untouched). Look-ahead cap 250 / 275 sessions. Known at the touch session's close; Book21 enters at the next open",
+  "event_day": "one row per touch session × tf × side: n_poc / n_mid levels first-touched that session, youngest ages, held (closes back on the original side)",
+  "arms": "H1: 1D ABOVE sessions with n_poc ≥ 1 · contrast: 1D ABOVE sessions with n_mid ≥ 1 and n_poc = 0. H2: the same for 1W. H3: 1D BELOW sessions with n_poc ≥ 1 vs 1D BELOW n_mid ≥ 1 and n_poc = 0"
+ },
+ "measure": "M = Book60 raw % (entry next open, 15 % stop, ATR×12 trail, 60 bars; Book21) minus the same-day mean of all eligible bars (bk.market_excess()). Δ = mean M of the arm − mean M of the contrast (same tf, side, window). A2 (date × band × ATR-quintile matched) Δ and the ATR-quintile-matched Δ reported beside it, not deciding.",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21.in_window (60-bar horizon ends inside the window)"
+ },
+ "first_test": "per hypothesis, on MINE: STOP if Δ is not on the claimed side by 0.25 (H1 / H2: Δ < +0.25; H3: Δ > −0.25), or if the distinct share of its tf's sources is < 0.20 (POC ≈ MID: no contrast), or if the arm has < 200 distinct days in MINE. A STOP is final for that hypothesis; its VERIFY and HOLDOUT numbers are still reported descriptively.",
+ "tests": {
+  "H1": "1D naked POC first touched from ABOVE vs same-source naked MID first touched from ABOVE: VERIFY Δ, side +",
+  "H2": "1W naked POC first touched from ABOVE vs same-source naked MID first touched from ABOVE: VERIFY Δ, side +",
+  "H3": "1D naked POC first touched from BELOW vs same-source naked MID first touched from BELOW: VERIFY Δ, side − (veto)",
+  "k": 3,
+  "alpha": 0.0167
+ },
+ "difference_bound": "stationary block bootstrap (mean block 20 event-days, 5000 draws, seed 20261124) over the union day calendar of both arms, day sums resampled jointly; one-sided at alpha on the claimed side (H1/H2 lower bound, H3 upper bound). iid-day version for WEAK.",
+ "bar": "per hypothesis (not stopped): SUPPORTED = VERIFY Δ on the claimed side by ≥ 0.19 AND joint block bound beyond 0 at α AND the arm's own VERIFY M on the claimed side of 0 (H1/H2 > 0, H3 < 0) AND the arm ≥ 200 distinct days and ≥ 100 tickers in VERIFY; WEAK = Δ on the claimed side by ≥ 0.095 and iid-day bound beyond 0; else NULL. HOLDOUT 2022-26 Δ is reported with its sign agreement (the feature was never built or tuned on any window, so it is a genuine out-of-sample read) — not part of the verdict. Eras / years reported, not required (v3).",
+ "action": "nothing changes in Superchart / Ultra / Brain / V4. SUPPORTED (+ HOLDOUT on the same side) → propose to the user a naked-POC display (levels on the chart) and a forward seal on live data. WEAK / NULL → record; the 🗺 Landscape tooltip may get one line on the result with the user's ✅.",
+ "descriptive": [
+  "arm and contrast stats (n, days, tickers, raw, M mean / median, A2, % up) per window incl. HOLDOUT",
+  "all touch sessions per tf × side vs the market",
+  "Δ by year (claimed-side count) and era (2004-07, 2008-12, 2013-17, 2018-21, 2022-26)",
+  "price bands <21 / 21-89 / ≥89",
+  "Δ inside ATR quintiles and their mean (ATR-matched)",
+  "age buckets (1D 5-10 / 11-30 / 31-90 / 91-250; 1W 2-4 / 5-12 / 13-52 weeks) vs the contrast",
+  "held (close back on the original side) vs broke",
+  "POC distance from MID terciles",
+  "≥ 2 POCs touched the same session",
+  "Δ without the arm's top-20 tickers",
+  "revisit ('magnet') rate without outcomes: of distinct levels still naked at the age floor, share first-touched within 60 sessions (1D) / 12 weeks (1W), POC vs MID, both sides"
+ ],
+ "priors": "level-retest family mostly NULL: HHZ_RETEST_V1 0/3, BASE_RETEST_HIST_V1 0/3 (quality retest WEAK +0.85), SPIKE_ZONE2_V1 0/3, LIQ_GRAB ×3, WIDE_BOX_VOL_V1 0/2 (POC in the upper half alone ≈ 0); 🗺 Landscape FREE FLIGHT Δ −0.004 twice; ZONE_BREAK_FEATURES: HV-zone breakouts lose. The 🔑 Key-level gate (support tested ≥ 2×) helped only as a conditioner of reversal edges, on 2021-26 data, never a 20-year sealed result. A naked POC differs: a volume-defined level that has NOT been retested. Expectation: NULL; a pullback-into-support effect, if any, should show in BOTH arms and cancel in Δ.",
+ "seed": 20261124
+}

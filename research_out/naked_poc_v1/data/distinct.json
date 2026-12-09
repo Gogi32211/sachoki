@@ -1,0 +1,12 @@
+{
+ "1d": {
+  "sources": 10573944,
+  "distinct": 5472242,
+  "distinct_share": 0.518
+ },
+ "1w": {
+  "sources": 2135464,
+  "distinct": 1017208,
+  "distinct_share": 0.476
+ }
+}
