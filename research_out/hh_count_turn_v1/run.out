@@ -1,0 +1,10 @@
+[   46s] frame 32689523 high events 3397369 {'HH': 1539445, 'LH': 1564074, 'EQH': 293850}
+[   46s] liquid500 A {'n': 67433, 'share_%': {'1': 45.5, '2': 25.1, '3': 13.5, '4': 7.4, '5+': 8.4}} 
+  B {'HH1': (66827, 47.3), 'HH2': (36489, 48.2), 'HH3': (19706, 48.3), 'HH4': (10613, 48.5), 'HH5+': (11994, 49.2), 'HH3+': (42313, 48.6)} diff -1.3 
+  height {'low': -1.9, 'mid': -4.0, 'high': -1.7, 'no_LL_or_ATR': -11.8} 
+  criterion {'diffs_eras_then_bands': [-0.6, -2.0, -1.6, 0.1, -1.4, -1.7], 'diffs_height_terciles': [-1.9, -4.0, -1.7], 'count_matters': False, 'beyond_height': False}
+[   47s] all_eligible A {'n': 343788, 'share_%': {'1': 47.5, '2': 25.4, '3': 13.1, '4': 6.8, '5+': 7.1}} 
+  B {'HH1': (342799, 48.9), 'HH2': (179894, 49.7), 'HH3': (93000, 49.7), 'HH4': (47936, 49.6), 'HH5+': (50488, 49.5), 'HH3+': (191424, 49.6)} diff -0.7 
+  height {'low': -2.0, 'mid': -2.6, 'high': -0.7, 'no_LL_or_ATR': 1.4} 
+  criterion {'diffs_eras_then_bands': [-0.2, -1.0, -1.3, -0.5, -1.0, -0.4], 'diffs_height_terciles': [-2.0, -2.6, -0.7], 'count_matters': False, 'beyond_height': False}
+[   47s] done
