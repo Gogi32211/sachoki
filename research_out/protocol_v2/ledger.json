@@ -2570,6 +2570,18 @@
   }
  },
  {
+  "dir": "orderly_recovery_v1",
+  "name": "ORDERLY_RECOVERY_V1",
+  "sealed": "2026-12-09",
+  "seal": "9de62c612e6ae5b2",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "source": "none",
+  "verdicts": {}
+ },
+ {
   "dir": "ott_v1",
   "name": "OTT_V1",
   "sealed": "2026-11-15",

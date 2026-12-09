@@ -1,0 +1,6 @@
+[   48s] events (ok at c, M known) 65928
+[   51s] lake join 65928 of 65928
+[   51s] u cuts [0.378, 0.686] | arm shares {'H1': 78.4, 'H2': 17.9}
+[   54s] H1 {'MINE': (0.342, 0.549, -0.798, 1666), 'VERIFY': (0.744, 0.513, -0.437, 1896), 'HOLDOUT': (0.957, 1.095, None, 1038)} → NULL (stage-1 STOP)
+[   56s] H2 {'MINE': (-0.871, -0.5, -0.087, 1099), 'VERIFY': (0.802, 0.276, 1.672, 1347), 'HOLDOUT': (-0.309, -0.978, None, 777)} → NULL (stage-1 STOP)
+[   56s] done
