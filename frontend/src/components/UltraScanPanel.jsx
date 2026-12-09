@@ -721,7 +721,7 @@ export const SIG_GROUPS = [
   { key: '_stc_brk_1d', label: '⛓ 1D break up from a ▭ chain (≥ 3 boxes) today', cls: 'text-sky-200 font-semibold', noV4: true, custom: r => chainNow(r, '1d', c => !!c.brk) },
   { key: '_stc_up_1w', label: '⛓ 1W ▭ chain ≥ 3 ↗ — weekly boxes stepping up', cls: 'text-sky-300', noV4: true, custom: r => chainNow(r, '1w', c => c.n >= 3 && c.trend === 'up') },
   { key: '_stc_brk_1w', label: '⛓ 1W break up from a ▭ chain (≥ 3 boxes) this week', cls: 'text-sky-200 font-semibold', noV4: true, custom: r => chainNow(r, '1w', c => !!c.brk) },
-  { divider: true, label: '🛤 PATH (LL → HL1 → HL2 · % of such LLs that held the next 120 bars · description, not an entry)' },
+  { divider: true, label: '🛤 PATH (LL → HL1 → HL2 and ↓ HH → LH1 → LH2 · % that held the next 120 bars · description, not an entry or exit)' },
   // 2026-12-09 (user "superchartze chveneba gvinda namdvilad … tableshic rom chandes"): the Superchart 🛤 PATH row's current state —
   //    the path open at the last 1D bar (≤ 120 bars after its HL1 / HL2, LL not broken), nightly store data/swing_path.parquet.
   //    leg 1 good = LL → H1 ≥ 4 ATR and the pullback to HL1 < 50 %; leg 2 good = H2 > H1 and the pullback to HL2 < 50 %.
@@ -731,6 +731,10 @@ export const SIG_GROUPS = [
   { key: '_sp_hl1_ok', label: '🛤1✓ HL1 — first leg good (58 % held · all HL1 36 %)', cls: 'text-emerald-300', noV4: true, custom: r => r.spath?.st === 1 && !!r.spath.s1 },
   { key: '_sp_weak', label: '🛤 weak path — HL1 ✗ (31 %) or HL2 ✗✗ (39 %)', cls: 'text-rose-300', noV4: true, custom: r => !!r.spath && !r.spath.s1 && (r.spath.st === 1 || !r.spath.s2) },
   { key: '_sp_fresh', label: '🛤 fresh — the HL1 / HL2 was confirmed ≤ 5 bars ago', cls: 'text-sky-300', noV4: true, custom: r => !!r.spath && r.spath.age <= 5 },
+  // ↓ HH side (2026-12-09): HH → LH1 → LH2 (HH_LH_PATH_V1) — % of such HHs not exceeded for 120 bars; Book60 after it ≈ 0 (not an exit rule)
+  { key: '_spt_lh2_ok', label: '🛤↓✓✓ LH2 — both legs top-like (74 % of such HHs not exceeded)', cls: 'text-orange-200 font-bold', noV4: true, custom: r => r.spath_t?.st === 2 && !!r.spath_t.s1 && !!r.spath_t.s2 },
+  { key: '_spt_lh1_ok', label: '🛤↓1✓ LH1 — first leg top-like (48 % · all LH1 29 %)', cls: 'text-orange-300', noV4: true, custom: r => r.spath_t?.st === 1 && !!r.spath_t.s1 },
+  { key: '_spt_weak', label: '🛤↓ weak top — LH1 ✗ (22 %) or LH2 ✗✗ (32 %): the HH is usually exceeded', cls: 'text-sky-300', noV4: true, custom: r => !!r.spath_t && !r.spath_t.s1 && (r.spath_t.st === 1 || !r.spath_t.s2) },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.
@@ -1629,7 +1633,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
   'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
@@ -2750,7 +2754,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
-      'rita', 'struct', 'st_chain', 'spath',
+      'rita', 'struct', 'st_chain', 'spath', 'spath_t',
       'uwr', 'uwr_w1', 'uwr_b2',
       'row_a', 'row_b', 'row_c', 'row_ad', 'row_bd', 'row_cd',
       'rc_date', 'rc_h1', 'rc_h4',
@@ -3023,6 +3027,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
 
       // 🛤 PATH {st, s1, s2, p, age} → "🛤✓✓74 · 3d" (same chip as the Superchart row, + bars since the HL)
       flat.spath = r.spath ? `🛤${r.spath.st === 2 ? `${r.spath.s1 ? '✓' : '✗'}${r.spath.s2 ? '✓' : '✗'}` : `1${r.spath.s1 ? '✓' : '✗'}`}${r.spath.p} · ${r.spath.age}d` : ''
+      flat.spath_t = r.spath_t ? `🛤↓${r.spath_t.st === 2 ? `${r.spath_t.s1 ? '✓' : '✗'}${r.spath_t.s2 ? '✓' : '✗'}` : `1${r.spath_t.s1 ? '✓' : '✗'}`}${r.spath_t.p} · ${r.spath_t.age}d` : ''
 
       // RT%/PM% live in pmData (external Massive cache), not the row — inject them
       const _pm = pmData[r.ticker] || {}

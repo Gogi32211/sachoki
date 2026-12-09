@@ -553,6 +553,30 @@ const spathTitle = (e) => {
   return `🛤✗LL — ფასი LL-ის (${e.ll}) ქვემოთ ჩავიდა HL1-ის შემდეგ: ეს გზა ჩაიშალა`
     + ` (იყო ${e.s2 == null ? `HL1 ${e.s1 ? '✓' : '✗'}` : `${e.s1 ? '✓' : '✗'}${e.s2 ? '✓' : '✗'}`}).`
 }
+// 🛤↓ top side (2026-12-09, user "imave striqonshi gaakete ↓ nishnit"): b.spath_t = {ev: lh1 | lh2 | brk_t, s1, s2, p, d1, b1, bl,
+// b2, bars, hh, lh1, lh2} — HH → L1 → LH1 → L2 → LH2, % of such HHs NOT exceeded the next 120 bars (HH_LH_PATH_V1). Description only.
+const SPATH_T_ERAS = { lh1: { true: '49 / 47 / 50', false: '23 / 21 / 24' },
+  lh2: { 'true,true': '74 / 74 / 70', 'true,false': '57 / 53 / 56', 'false,true': '58 / 57 / 56', 'false,false': '33 / 31 / 34' } }
+const spathChipT = (e) => (e.ev === 'lh1' ? `🛤↓1${e.s1 ? '✓' : '✗'}${e.p}`
+  : e.ev === 'lh2' ? `🛤↓${e.s1 ? '✓' : '✗'}${e.s2 ? '✓' : '✗'}${e.p}` : '🛤✗HH')
+const spathTitleT = (e) => {
+  if (!e) return ''
+  const tail = '\nკვლევა: HH_LH_PATH_V1 (20 წელი, Book21; ზღვრები 2004-12-ზე არჩეული, 2013-21 / 2022-26-ზე წაკითხული). '
+    + 'აღწერაა, გაყიდვის სიგნალი არ არის: ამ პროფილის შემდეგ აქცია ბაზარს არ ჩამორჩა (Book60 +0.1 / −0.3 / −0.5).'
+  const leg1 = `ჩამოსვლა-1: HH → L1 = ${e.d1} ATR, აბრუნება LH1-მდე ${e.b1} % (მწვერვალისებური < 55 %), LH1 HH-ზე ${e.bl} ATR-ით დაბლა (≥ 1.7)`
+  if (e.ev === 'lh1') {
+    return `🛤↓ მწვერვალის გზა — LH1 დადასტურდა (HH ${e.hh}, LH1 ${e.lh1}).\n${leg1} → პირველი მონაკვეთი ${e.s1 ? 'მწვერვალისებურია ✓' : 'არ არის ✗'}.\n`
+      + `ასეთი HH 120 ბარში აღარ გადაიხსნა ${e.p} %-ში (2004-12 / 2013-21 / 2022-26: ${SPATH_T_ERAS.lh1[e.s1]}; ყველა LH1 — 29 %).` + tail
+  }
+  if (e.ev === 'lh2') {
+    return `🛤↓ მწვერვალის გზა — LH2 დადასტურდა (HH ${e.hh}, LH1 ${e.lh1}, LH2 ${e.lh2}).\n${leg1} → ${e.s1 ? '✓' : '✗'}\n`
+      + `ჩამოსვლა-2: აბრუნება LH2-მდე ${e.b2} % (< 56 %), HH-დან LH2-მდე ${e.bars} ბარი (≥ 23) → მეორე მონაკვეთი ${e.s2 ? 'მწვერვალისებურია ✓' : 'არ არის ✗'}.\n`
+      + `ასეთი HH 120 ბარში აღარ გადაიხსნა ${e.p} %-ში (2004-12 / 2013-21 / 2022-26: ${SPATH_T_ERAS.lh2[`${e.s1},${e.s2}`]}).\n`
+      + 'ყველა ვარიანტი: ✓✓ 74 % · ✓✗ 55 % · ✗✓ 58 % · ✗✗ 32 %.' + tail
+  }
+  return `🛤✗HH — ფასი HH-ის (${e.hh}) ზემოთ ავიდა LH1-ის შემდეგ: მწვერვალის გზა ჩაიშალა`
+    + ` (იყო ${e.s2 == null ? `LH1 ${e.s1 ? '✓' : '✗'}` : `${e.s1 ? '✓' : '✗'}${e.s2 ? '✓' : '✗'}`}).`
+}
 const CHAIN_ARROW = { up: '↗', flat: '→', down: '↘' }
 const CHAIN_WORD ={ up: 'ზემოთ საფეხურებად', flat: 'გვერდულად (ერთ დონეზე)', down: 'ქვემოთ საფეხურებად' }
 const chainChip = ([ev, dir, n, tr]) => `⛓${n}${CHAIN_ARROW[tr] ?? ''}` + (ev === 'exit' ? (dir === 'up' ? '↑' : '↓') : ev === 'now' ? ' ახლა' : '')
@@ -1797,9 +1821,13 @@ const ROWS = [
     // Description only — trading the HL / the 50 % pullback did not beat a placebo (BOTTOM_STRUCT_TRADE_V1, PULLBACK_ENTRY_V1).
     key: 'spath',
     label: '🛤 PATH',
-    getSigs: (b) => (b.spath ? [spathChip(b.spath)] : []),
-    sigTitle: (s, b) => spathTitle(b?.spath),
-    chipCls: (s) => (s.includes('LL') ? 'bg-rose-950 text-rose-300'
+    // ↓ chips (2026-12-09) = the HH side: HH → LH1 → LH2, number = % of such HHs not exceeded for 120 bars (b.spath_t)
+    getSigs: (b) => [...(b.spath ? [spathChip(b.spath)] : []), ...(b.spath_t ? [spathChipT(b.spath_t)] : [])],
+    sigTitle: (s, b) => (s.startsWith('🛤↓') || s === '🛤✗HH' ? spathTitleT(b?.spath_t) : spathTitle(b?.spath)),
+    chipCls: (s) => (s === '🛤✗HH' ? 'bg-sky-950 text-sky-300'
+      : s.startsWith('🛤↓') ? (s.includes('✓✓') ? 'bg-orange-800 text-orange-50 font-bold'
+        : /🛤↓(1✓|✓✗|✗✓)/.test(s) ? 'bg-orange-950 text-orange-200' : 'bg-slate-800 text-slate-300')
+      : s.includes('LL') ? 'bg-rose-950 text-rose-300'
       : s.includes('✓✓') ? 'bg-emerald-800 text-emerald-50 font-bold'
       : /🛤(1✓|✓✗|✗✓)/.test(s) ? 'bg-emerald-950 text-emerald-200'
       : 'bg-slate-800 text-slate-300'),
@@ -3574,7 +3602,7 @@ export default function SuperchartPanel({
       'STRUCT_CHAIN',
       // 🔺P(HL) (2026-11-04): candidate higher low → % chance of a confirmed HL / HL then HH (backend/phl.py), context only
       'P_HL','P_HL_HH',
-      // 🛤 PATH (2026-12-09): leg quality on the HL1 / HL2 confirmation bar + % of such LLs that held 120 bars, e.g. "🛤✓✓74" (swing_path.py)
+      // 🛤 PATH (2026-12-09): leg quality on the HL1 / HL2 (and ↓ LH1 / LH2) confirmation bar + % that held 120 bars, e.g. "🛤✓✓74 🛤↓✓✗55" (swing_path.py)
       'PATH',
       // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
       'FURIE','FURIE_R2','FURIE_RMS','FURIE_Z','FURIE_SKILL','FURIE_PER','FURIE_PHASE',
@@ -3906,7 +3934,7 @@ export default function SuperchartPanel({
       (b.struct ?? []).map(structChip).join(' '),
       (b.st_chain ?? []).map(chainChip).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
-      b.spath ? spathChip(b.spath) : '',
+      [b.spath ? spathChip(b.spath) : '', b.spath_t ? spathChipT(b.spath_t) : ''].filter(Boolean).join(' '),
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',

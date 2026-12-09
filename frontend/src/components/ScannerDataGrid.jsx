@@ -674,7 +674,7 @@ export default function ScannerDataGrid({
             )}
             {/* 🛤 PATH (2026-12-09, user "ki, svetic daamate ultra tableshi") — the LL → HL1 → HL2 path open at the scan date */}
             {variant === 'ultra' && (
-              <SortTh col="spath" cls="text-center min-w-[52px]" title="🛤 PATH — the path LL → H1 → HL1 → H2 → HL2 open today (≤ 120 bars after its HL, LL not broken). ✓ / ✗ = leg 1 (LL → H1 ≥ 4 ATR and the pullback to HL1 < 50 %) · leg 2 (H2 > H1 and the pullback to HL2 < 50 %); 1✓ / 1✗ = only the HL1 so far. Number = % of such LLs that held the next 120 bars over 20 years (✓✓ 74 · ✓✗ 64 · ✗✓ 59 · ✗✗ 39 · 1✓ 58 · 1✗ 31); ·Nd = bars since the HL. Sorts by that %. Description only — buying the HL / pullback did not beat a placebo.">🛤</SortTh>
+              <SortTh col="spath" cls="text-center min-w-[52px]" title="🛤 PATH — the path LL → H1 → HL1 → H2 → HL2 open today (≤ 120 bars after its HL, LL not broken). ✓ / ✗ = leg 1 (LL → H1 ≥ 4 ATR and the pullback to HL1 < 50 %) · leg 2 (H2 > H1 and the pullback to HL2 < 50 %); 1✓ / 1✗ = only the HL1 so far. Number = % of such LLs that held the next 120 bars over 20 years (✓✓ 74 · ✓✗ 64 · ✗✓ 59 · ✗✗ 39 · 1✓ 58 · 1✗ 31); ·Nd = bars since the HL. ↓ (orange) = the HH side, HH → LH1 → LH2: % of such HHs not exceeded for 120 bars (↓✓✓ 74 · ↓✓✗ 55 · ↓✗✓ 58 · ↓✗✗ 32 · ↓1✓ 48 · ↓1✗ 22). Sorts by the LL-side %. Description only — buying the HL / pullback did not beat a placebo.">🛤</SortTh>
             )}
             {/* 🎲 — score AGREEMENT: how many rankers sit in their own measured good zone */}
             {variant === 'ultra' && (
@@ -912,19 +912,31 @@ export default function ScannerDataGrid({
                   </td>
                 )}
 
-                {/* 🛤 PATH — leg quality + % of such LLs that held 120 bars, bars since the HL */}
+                {/* 🛤 PATH — LL side (green) and ↓ HH side (orange): leg quality + % that held 120 bars, bars since the HL / LH */}
                 {variant === 'ultra' && (
                   <td className="px-1 py-1 text-center font-mono text-[11px] whitespace-nowrap"
-                    title={r.spath ? `🛤 ${r.spath.st === 2 ? 'HL2' : 'HL1'} confirmed ${r.spath.conf} (${r.spath.age} bars ago), LL ${r.spath.ll}\n`
-                      + `leg 1 ${r.spath.s1 ? '✓ good' : '✗ weak'}${r.spath.st === 2 ? ` · leg 2 ${r.spath.s2 ? '✓ good' : '✗ weak'}` : ' · leg 2 not yet (no HL2)'}\n`
-                      + `${r.spath.p} % of such LLs held the next 120 bars (20 years). Description only, not an entry.` : ''}>
-                    {r.spath ? (
+                    title={[r.spath ? `🛤 LL side: ${r.spath.st === 2 ? 'HL2' : 'HL1'} confirmed ${r.spath.conf} (${r.spath.age} bars ago), LL ${r.spath.ll} · `
+                      + `leg 1 ${r.spath.s1 ? '✓' : '✗'}${r.spath.st === 2 ? ` · leg 2 ${r.spath.s2 ? '✓' : '✗'}` : ''} → ${r.spath.p} % of such LLs held 120 bars` : '',
+                      r.spath_t ? `🛤↓ HH side: ${r.spath_t.st === 2 ? 'LH2' : 'LH1'} confirmed ${r.spath_t.conf} (${r.spath_t.age} bars ago), HH ${r.spath_t.hh} · `
+                      + `leg 1 ${r.spath_t.s1 ? '✓' : '✗'}${r.spath_t.st === 2 ? ` · leg 2 ${r.spath_t.s2 ? '✓' : '✗'}` : ''} → ${r.spath_t.p} % of such HHs were not exceeded for 120 bars` : '',
+                      (r.spath || r.spath_t) ? 'Description only, not an entry or exit.' : ''].filter(Boolean).join('\n')}>
+                    {r.spath || r.spath_t ? (
                       <span>
-                        <span className={r.spath.st === 2 && r.spath.s1 && r.spath.s2 ? 'text-emerald-300 font-bold'
-                          : r.spath.s1 || r.spath.s2 ? 'text-emerald-400/80' : 'text-rose-300/70'}>
-                          {r.spath.st === 2 ? `${r.spath.s1 ? '✓' : '✗'}${r.spath.s2 ? '✓' : '✗'}` : `1${r.spath.s1 ? '✓' : '✗'}`}{r.spath.p}
-                        </span>
-                        <span className="text-md-on-surface-var/40">·{r.spath.age}d</span>
+                        {r.spath && (<>
+                          <span className={r.spath.st === 2 && r.spath.s1 && r.spath.s2 ? 'text-emerald-300 font-bold'
+                            : r.spath.s1 || r.spath.s2 ? 'text-emerald-400/80' : 'text-rose-300/70'}>
+                            {r.spath.st === 2 ? `${r.spath.s1 ? '✓' : '✗'}${r.spath.s2 ? '✓' : '✗'}` : `1${r.spath.s1 ? '✓' : '✗'}`}{r.spath.p}
+                          </span>
+                          <span className="text-md-on-surface-var/40">·{r.spath.age}d</span>
+                        </>)}
+                        {r.spath && r.spath_t && <span className="text-md-on-surface-var/30"> </span>}
+                        {r.spath_t && (<>
+                          <span className={r.spath_t.st === 2 && r.spath_t.s1 && r.spath_t.s2 ? 'text-orange-300 font-bold'
+                            : r.spath_t.s1 || r.spath_t.s2 ? 'text-orange-300/80' : 'text-md-on-surface-var/60'}>
+                            ↓{r.spath_t.st === 2 ? `${r.spath_t.s1 ? '✓' : '✗'}${r.spath_t.s2 ? '✓' : '✗'}` : `1${r.spath_t.s1 ? '✓' : '✗'}`}{r.spath_t.p}
+                          </span>
+                          <span className="text-md-on-surface-var/40">·{r.spath_t.age}d</span>
+                        </>)}
                       </span>
                     ) : <span className="text-gray-700">—</span>}
                   </td>
