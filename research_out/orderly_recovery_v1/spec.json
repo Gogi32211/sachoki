@@ -1,0 +1,37 @@
+{
+ "name": "ORDERLY_RECOVERY_V1",
+ "sealed": "2026-12-09",
+ "protocol": "v3 (market-excess decides at +0.19); two-stage: STAGE 1 retrospective (IN-SAMPLE — the features were selected on 2004-26 structural outcomes in research_out/bottom_fingerprint_v1), STAGE 2 a forward read that decides",
+ "user_decision": "user 2026-12-09: after BOTTOM_FINGERPRINT_V1 ('modi es shevamowmot') → 5-line plan (H1 orderly recovery K0 + M1 booster, H2 RSI lowest quintile at the HL1 veto, k=2, α 0.025; Book60 market excess, entry next open after the HL1 confirmation, compared inside u-terciles; stage 1 retrospective in-sample, stage 2 forward 2026-12-10 … 2027-12-31 read ≥ 2028-04-01; gate ≥ +0.19 / ≤ −0.19 in MINE and VERIFY with block bound beyond 0) → 'ki, daiwye'",
+ "question": "After a deep low, at the confirmation of the first higher low (HL1): does an ORDERLY recovery — PHYS K0 (close back near EMA20) and PHYS M1 (momentum class 1) both printed between the low and the HL1 confirmation — earn more over Book60 than other HL1s at the same price position (H1, booster +)? Does an RSI still in its lowest quintile on the HL1 confirmation bar earn less (H2, veto −)?",
+ "honesty": "The two features were picked AFTER looking at structural outcomes (target before the low breaks) in all three windows (2004-12, 2013-21, 2022-26) of research_out/bottom_fingerprint_v1 (control_position residual lifts: K0 +5.4 / +4.1 / +3.0, M1 +6.0 / +5.1 / +3.9, RSI lowest quintile −5.4 / −3.5 / −2.4). Returns (Book60) were never looked at for these events. Stage 1 is therefore in-sample for selection and can at most say IN-SAMPLE SUPPORTED; only the stage-2 forward read on events after the seal decides.",
+ "data": {
+  "frame": "Book21 (protocol_v2/book2.py, stitched hist frame), first 2004-01-02, last 2026-10-28",
+  "events": "research_out/v_vs_retest_v1 events: deep low = typed LL pivot (app swing chips, 3-3, known on pivot + 3) that is the lowest low of 120 bars and ≤ 75 % of the 250-bar high; event = the HL1 that directly follows; state bar c = the HL1 confirmation bar; ALL such events with Book21 ok at c (no structural outcome filter)",
+  "atoms": "Analytics lake (/Volumes/QUANT_RESEARCH/source_data/analytics_lake): sparse marks 'PHYS:K0', 'PHYS:M1' present on any bar from the low L to c; dense 'P:rsi' (quintile, cuts frozen 2004-12) = 0 on c. Joined by (ticker, date) via bars_1d.parquet file row numbers",
+  "universe": "all Book21-eligible events (primary); liquid-500 (top 500 by close × avg_vol_20d of the day) reported",
+  "repo_head_at_seal": "8cfb234e"
+ },
+ "features": {
+  "u": "price position at c: u = (close_c − low_L) / (T − low_L), T = max(last pivot high before L, low_L + 4 ATR_L), clipped to [0, 1.5]; terciles cut on MINE events",
+  "H1_arm": "K0 AND M1 both present in [L, c]",
+  "H2_arm": "P:rsi = 0 on c"
+ },
+ "measure": "M = Book60 market excess at c (Book21: entry next open, 15 % stop, ATR×12 trail, 60 bars, minus the same-day mean of all eligible bars; bk.market_excess()). Δ = Σ_t w_t (mean M arm in u-tercile t − mean M contrast in t), w_t = arm share of tercile t; contrast = events of the same window without the arm.",
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "Book21.in_window (60-bar horizon ends inside the window)"
+ },
+ "tests": {
+  "H1": "orderly recovery (K0 + M1) vs the rest, u-matched Δ, side +",
+  "H2": "RSI lowest quintile at c vs the rest, u-matched Δ, side −",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "STAGE 1 gate, per hypothesis: MINE AND VERIFY each have Δ on the claimed side by ≥ 0.19 AND a one-sided stationary block-bootstrap bound (mean block 20 event-days, 5000 draws, seed 20261124, day sums of the six arm/contrast × tercile cells resampled jointly) beyond 0 at α. Pass → stage 2 forward seal (same definitions, events 2026-12-10 … 2027-12-31, read ≥ 2028-04-01, SUPPORTED = same rule on the forward window with ≥ 100 arm days). Fail → STOP, recorded NULL.",
+ "bar": "Stage 1 label: IN-SAMPLE SUPPORTED (gate passed) / NULL. No live change from stage 1 under any result.",
+ "descriptive": ["raw (unmatched) M arm vs contrast", "arm / contrast n, days, tickers, raw %, M mean / median, % up", "HOLDOUT 2022-26 Δ", "price bands <21 / 21-89 / ≥89", "liquid-500 Δ", "years (claimed-side count)", "structural success (target before the low) arm vs contrast inside u-terciles"],
+ "seed": 20261124
+}
