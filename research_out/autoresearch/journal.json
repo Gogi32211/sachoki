@@ -719,5 +719,27 @@
   },
   "wealth": 0.003338,
   "minutes": 3.3
+ },
+ {
+  "at": "2026-12-09 22:10",
+  "study": "ar_025_contract_termination_102",
+  "name": "AR_025_CONTRACT_TERMINATION_102",
+  "idea_id": "I041",
+  "question": "After a company files its first 8-K in a year reporting the termination of a material definitive agreement (Item 1.02) that is NOT a refinancing (no Item 1.01 or 2.03 in the same 8-K), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_TERMINATE": "STOP"
+  },
+  "mine": {
+   "H1_TERMINATE": {
+    "delta": 0.965,
+    "p_block": 0.93041,
+    "years_sign": "2/9",
+    "n": 570
+   }
+  },
+  "verify": null,
+  "wealth": 0.003338,
+  "minutes": 1.3
  }
 ]

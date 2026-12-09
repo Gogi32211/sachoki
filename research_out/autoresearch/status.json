@@ -1,42 +1,20 @@
 {
- "at": "2026-12-08 22:12",
- "studies": 24,
+ "at": "2026-12-09 22:10",
+ "studies": 25,
  "verdicts": {
   "NULL": 8,
-  "STOP": 16
+  "STOP": 17
  },
  "queue": {
-  "done": 24,
+  "done": 25,
   "rejected_by_critic": 14,
   "merged": 1,
-  "queued": 5
+  "queued": 4
  },
  "alpha_wealth": 0.003338,
  "verify_tests": 9,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-04 22:10",
-   "study": "ar_020_merger_arb_target",
-   "name": "AR_020_MERGER_ARB_TARGET",
-   "idea_id": "I034",
-   "question": "After a company becomes a takeover target (its first merger proxy PREM14A/DEFM14A, third-party tender SC TO-T, or its SC 14D9 response in a year), does the stock — bought at the open of the second session after the filing date — out-perform the matched opportunity set over the Book 60-bar trade (exit at last close if delisted at deal completion)?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_DEAL": "STOP"
-   },
-   "mine": {
-    "H1_DEAL": {
-     "delta": -0.304,
-     "p_block": 0.69166,
-     "years_sign": "3/9",
-     "n": 445
-    }
-   },
-   "verify": null,
-   "wealth": 0.005217,
-   "minutes": 1.1
-  },
   {
    "at": "2026-12-05 22:14",
    "study": "ar_021_restatement_auditor_8k",
@@ -160,6 +138,28 @@
    },
    "wealth": 0.003338,
    "minutes": 3.3
+  },
+  {
+   "at": "2026-12-09 22:10",
+   "study": "ar_025_contract_termination_102",
+   "name": "AR_025_CONTRACT_TERMINATION_102",
+   "idea_id": "I041",
+   "question": "After a company files its first 8-K in a year reporting the termination of a material definitive agreement (Item 1.02) that is NOT a refinancing (no Item 1.01 or 2.03 in the same 8-K), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_TERMINATE": "STOP"
+   },
+   "mine": {
+    "H1_TERMINATE": {
+     "delta": 0.965,
+     "p_block": 0.93041,
+     "years_sign": "2/9",
+     "n": 570
+    }
+   },
+   "verify": null,
+   "wealth": 0.003338,
+   "minutes": 1.3
   }
  ]
 }

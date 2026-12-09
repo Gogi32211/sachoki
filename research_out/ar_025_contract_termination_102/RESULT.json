@@ -1,0 +1,65 @@
+{
+ "name": "AR_025_CONTRACT_TERMINATION_102",
+ "seal": "6b75a4510c4a22b8",
+ "run_at": "2026-12-09 22:09",
+ "stages": {
+  "MINE_join": {
+   "H1_TERMINATE": {
+    "events": 1481,
+    "on_frame": 1481,
+    "eligible": 583
+   }
+  },
+  "MINE": {
+   "H1_TERMINATE": {
+    "n": 570,
+    "n_base": 4953943,
+    "arm_A2": 0.965,
+    "base_A2": -0.001,
+    "delta": 0.965,
+    "median_arm": -1.123,
+    "median_base": -1.826,
+    "p_block": 0.93041,
+    "p_day": 0.94453,
+    "years": {
+     "2004": 0.121,
+     "2005": 2.22,
+     "2006": 2.386,
+     "2007": -1.696,
+     "2008": -0.309,
+     "2009": 0.401,
+     "2010": 0.643,
+     "2011": 1.428,
+     "2012": 4.926
+    },
+    "years_sign": "2/9",
+    "years_pos": 2,
+    "max_year_share": 0.846,
+    "days": 481,
+    "tickers": 475,
+    "delta_wo_top20": 2.069,
+    "delta_trim": 0.932,
+    "bands": {
+     "$8-21": [
+      195,
+      0.201
+     ],
+     "$21-89": [
+      333,
+      1.23
+     ],
+     ">=$89": [
+      42,
+      2.415
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_TERMINATE": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.003338
+}

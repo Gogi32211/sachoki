@@ -754,8 +754,12 @@
   "side": "H1 −1 (first 1.02 in 365 d)",
   "novelty": "grep 1.02/termination → check before build. Dilution: 1.02 also covers refinancing (old credit agreement terminated when a new one is signed, usually filed with 1.01 + 2.03) — H1 should exclude filings that also contain 1.01 or 2.03 (decided pre-seal from mechanism, not from outcomes).",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-06"
+  "status": "done",
+  "created": "2026-12-06",
+  "study": "ar_025_contract_termination_102",
+  "seal": "6b75a4510c4a22b8",
+  "updated": "2026-12-09 22:10",
+  "verdict": "STOP"
  },
  {
   "id": "I042",

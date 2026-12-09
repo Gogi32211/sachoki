@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-24 studies · {'NULL': 8, 'STOP': 16} · queue {'done': 24, 'rejected_by_critic': 14, 'merged': 1, 'queued': 5} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
+25 studies · {'NULL': 8, 'STOP': 17} · queue {'done': 25, 'rejected_by_critic': 14, 'merged': 1, 'queued': 4} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-09 22:10 | ar_025_contract_termination_102 | After a company files its first 8-K in a year reporting the termination of a material defi | STOP | H1_TERMINATE 0.965/0.93041 |  |
 | 2026-12-08 22:12 | ar_024_impairment_8k_206 | After a company files its first 8-K in a year reporting a material impairment (Item 2.06), | NULL | H1_IMPAIR -1.725/0.014; H2_IMPAIR_STANDALONE -1.433/0.05819 | H1_IMPAIR -0.368/0.34993 (0.001043); H2_IMPAIR_STANDALONE -1.434/0.10958 (0.000835) |
 | 2026-12-07 22:10 | ar_023_pipe_unregistered_sale | After a non-SPAC company files its first 8-K in a year reporting an unregistered sale of e | STOP | H1_PIPE -0.608/0.14617; H2_PIPE_SPA -0.57/0.21216 |  |
 | 2026-12-06 22:10 | ar_022_acquirer_completed_deal | After a non-SPAC company files its first 8-K in a year reporting the completion of an acqu | STOP | H1_COMPLETED -0.394/0.12757 |  |
@@ -75,7 +76,7 @@
 | I038 | done | Private placement / unregistered equity sale (8-K Item 3.02, PIPE) → under-performance (ve | 2 |
 | I039 | queued | Industry peers of a restating firm (same 3-digit SIC, ≥ $ liquid) → contagion under-perfor | 3 |
 | I040 | done | Material impairment disclosed outside earnings (8-K Item 2.06) → under-performance (veto) | 2 |
-| I041 | queued | Termination of a material definitive agreement (8-K Item 1.02, lost customer/supplier/lice | 2 |
+| I041 | done | Termination of a material definitive agreement (8-K Item 1.02, lost customer/supplier/lice | 2 |
 | I042 | queued | Target of a contested proxy solicitation (DEFC14A / DFAN14A filed by a dissident) → out-pe | 2 |
 | I043 | queued | Management turmoil: ≥ 2 separate 8-K Item 5.02 filings within 90 days → under-performance  | 3 |
 | I044 | queued | Triggering event accelerating a direct financial obligation (8-K Item 2.04: default / cove | 3 |
