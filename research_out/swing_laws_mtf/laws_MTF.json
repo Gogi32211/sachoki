@@ -1,0 +1,974 @@
+{
+ "1D_legs_by_1W_state": {
+  "up": {
+   "UP": {
+    "n": 83609,
+    "share_%": 38.9,
+    "retr_median": 94.5,
+    "start_holds_%_by_era": [
+     19.1,
+     20.9,
+     17.2
+    ],
+    "end_holds_%_by_era": [
+     20.4,
+     21.8,
+     19.1
+    ],
+    "big_legs_≥4ATR_start_holds_%": 39.7
+   },
+   "DOWN": {
+    "n": 50553,
+    "share_%": 23.5,
+    "retr_median": 92.6,
+    "start_holds_%_by_era": [
+     22.4,
+     21.6,
+     18.4
+    ],
+    "end_holds_%_by_era": [
+     23.4,
+     21.4,
+     18.7
+    ],
+    "big_legs_≥4ATR_start_holds_%": 43.1
+   },
+   "EXPAND": {
+    "n": 38377,
+    "share_%": 17.9,
+    "retr_median": 92.9,
+    "start_holds_%_by_era": [
+     20.8,
+     23.9,
+     19.9
+    ],
+    "end_holds_%_by_era": [
+     22.4,
+     24.7,
+     20.4
+    ],
+    "big_legs_≥4ATR_start_holds_%": 44.0
+   },
+   "CONTRACT": {
+    "n": 38213,
+    "share_%": 17.8,
+    "retr_median": 92.9,
+    "start_holds_%_by_era": [
+     21.7,
+     21.0,
+     18.3
+    ],
+    "end_holds_%_by_era": [
+     22.3,
+     22.3,
+     19.1
+    ],
+    "big_legs_≥4ATR_start_holds_%": 41.5
+   }
+  },
+  "down": {
+   "UP": {
+    "n": 86388,
+    "share_%": 38.7,
+    "retr_median": 104.3,
+    "start_holds_%_by_era": [
+     14.6,
+     12.4,
+     13.7
+    ],
+    "end_holds_%_by_era": [
+     15.4,
+     13.1,
+     13.9
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.8
+   },
+   "DOWN": {
+    "n": 52874,
+    "share_%": 23.7,
+    "retr_median": 103.8,
+    "start_holds_%_by_era": [
+     13.8,
+     13.1,
+     14.8
+    ],
+    "end_holds_%_by_era": [
+     14.3,
+     14.0,
+     15.8
+    ],
+    "big_legs_≥4ATR_start_holds_%": 34.7
+   },
+   "EXPAND": {
+    "n": 39834,
+    "share_%": 17.8,
+    "retr_median": 105.0,
+    "start_holds_%_by_era": [
+     14.0,
+     12.1,
+     15.2
+    ],
+    "end_holds_%_by_era": [
+     14.7,
+     12.8,
+     15.7
+    ],
+    "big_legs_≥4ATR_start_holds_%": 33.6
+   },
+   "CONTRACT": {
+    "n": 39791,
+    "share_%": 17.8,
+    "retr_median": 103.3,
+    "start_holds_%_by_era": [
+     14.7,
+     13.1,
+     14.8
+    ],
+    "end_holds_%_by_era": [
+     15.3,
+     13.7,
+     14.2
+    ],
+    "big_legs_≥4ATR_start_holds_%": 34.4
+   }
+  }
+ },
+ "1D_legs_by_own_1D_state": {
+  "up": {
+   "UP": {
+    "n": 77439,
+    "share_%": 36.0,
+    "retr_median": 96.3,
+    "start_holds_%_by_era": [
+     18.5,
+     20.2,
+     16.7
+    ],
+    "end_holds_%_by_era": [
+     21.0,
+     22.0,
+     17.6
+    ],
+    "big_legs_≥4ATR_start_holds_%": 39.2
+   },
+   "DOWN": {
+    "n": 58355,
+    "share_%": 27.2,
+    "retr_median": 90.2,
+    "start_holds_%_by_era": [
+     22.9,
+     23.8,
+     19.8
+    ],
+    "end_holds_%_by_era": [
+     22.2,
+     23.3,
+     21.5
+    ],
+    "big_legs_≥4ATR_start_holds_%": 44.2
+   },
+   "EXPAND": {
+    "n": 39112,
+    "share_%": 18.2,
+    "retr_median": 92.9,
+    "start_holds_%_by_era": [
+     20.6,
+     21.3,
+     18.6
+    ],
+    "end_holds_%_by_era": [
+     21.0,
+     22.1,
+     19.1
+    ],
+    "big_legs_≥4ATR_start_holds_%": 41.1
+   },
+   "CONTRACT": {
+    "n": 39705,
+    "share_%": 18.5,
+    "retr_median": 93.7,
+    "start_holds_%_by_era": [
+     20.6,
+     21.2,
+     18.3
+    ],
+    "end_holds_%_by_era": [
+     22.6,
+     21.6,
+     18.6
+    ],
+    "big_legs_≥4ATR_start_holds_%": 42.0
+   }
+  },
+  "down": {
+   "UP": {
+    "n": 79057,
+    "share_%": 35.4,
+    "retr_median": 103.2,
+    "start_holds_%_by_era": [
+     14.4,
+     12.6,
+     15.6
+    ],
+    "end_holds_%_by_era": [
+     15.1,
+     13.2,
+     15.4
+    ],
+    "big_legs_≥4ATR_start_holds_%": 33.3
+   },
+   "DOWN": {
+    "n": 59988,
+    "share_%": 26.9,
+    "retr_median": 105.2,
+    "start_holds_%_by_era": [
+     14.7,
+     13.0,
+     13.3
+    ],
+    "end_holds_%_by_era": [
+     15.5,
+     14.0,
+     14.1
+    ],
+    "big_legs_≥4ATR_start_holds_%": 34.1
+   },
+   "EXPAND": {
+    "n": 41573,
+    "share_%": 18.6,
+    "retr_median": 103.4,
+    "start_holds_%_by_era": [
+     14.8,
+     12.9,
+     13.4
+    ],
+    "end_holds_%_by_era": [
+     14.7,
+     13.5,
+     14.2
+    ],
+    "big_legs_≥4ATR_start_holds_%": 33.1
+   },
+   "CONTRACT": {
+    "n": 42463,
+    "share_%": 19.0,
+    "retr_median": 104.3,
+    "start_holds_%_by_era": [
+     14.2,
+     12.7,
+     15.8
+    ],
+    "end_holds_%_by_era": [
+     15.3,
+     13.3,
+     15.8
+    ],
+    "big_legs_≥4ATR_start_holds_%": 34.2
+   }
+  }
+ },
+ "4H_legs_by_1D_state": {
+  "up": {
+   "UP": {
+    "n": 147365,
+    "share_%": 35.7,
+    "retr_median": 95.5,
+    "start_holds_%_by_era": [
+     17.7,
+     19.5,
+     16.7
+    ],
+    "end_holds_%_by_era": [
+     19.3,
+     20.8,
+     17.4
+    ],
+    "big_legs_≥4ATR_start_holds_%": 37.4
+   },
+   "DOWN": {
+    "n": 111477,
+    "share_%": 27.0,
+    "retr_median": 91.9,
+    "start_holds_%_by_era": [
+     21.7,
+     22.3,
+     18.6
+    ],
+    "end_holds_%_by_era": [
+     21.8,
+     22.2,
+     20.2
+    ],
+    "big_legs_≥4ATR_start_holds_%": 42.0
+   },
+   "EXPAND": {
+    "n": 76328,
+    "share_%": 18.5,
+    "retr_median": 94.1,
+    "start_holds_%_by_era": [
+     19.9,
+     20.7,
+     17.8
+    ],
+    "end_holds_%_by_era": [
+     21.2,
+     21.3,
+     18.6
+    ],
+    "big_legs_≥4ATR_start_holds_%": 41.0
+   },
+   "CONTRACT": {
+    "n": 76284,
+    "share_%": 18.5,
+    "retr_median": 94.3,
+    "start_holds_%_by_era": [
+     19.7,
+     20.2,
+     17.9
+    ],
+    "end_holds_%_by_era": [
+     20.7,
+     21.2,
+     18.6
+    ],
+    "big_legs_≥4ATR_start_holds_%": 38.9
+   }
+  },
+  "down": {
+   "UP": {
+    "n": 149404,
+    "share_%": 35.6,
+    "retr_median": 102.0,
+    "start_holds_%_by_era": [
+     13.9,
+     12.7,
+     16.1
+    ],
+    "end_holds_%_by_era": [
+     15.1,
+     13.1,
+     16.4
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.9
+   },
+   "DOWN": {
+    "n": 113310,
+    "share_%": 27.0,
+    "retr_median": 104.0,
+    "start_holds_%_by_era": [
+     14.2,
+     12.5,
+     13.3
+    ],
+    "end_holds_%_by_era": [
+     14.7,
+     13.4,
+     13.9
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.3
+   },
+   "EXPAND": {
+    "n": 78388,
+    "share_%": 18.7,
+    "retr_median": 102.6,
+    "start_holds_%_by_era": [
+     14.7,
+     12.5,
+     14.3
+    ],
+    "end_holds_%_by_era": [
+     14.9,
+     13.3,
+     15.4
+    ],
+    "big_legs_≥4ATR_start_holds_%": 32.5
+   },
+   "CONTRACT": {
+    "n": 77902,
+    "share_%": 18.5,
+    "retr_median": 102.6,
+    "start_holds_%_by_era": [
+     13.8,
+     12.4,
+     15.2
+    ],
+    "end_holds_%_by_era": [
+     14.5,
+     13.4,
+     15.9
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.5
+   }
+  }
+ },
+ "4H_legs_by_own_state": {
+  "up": {
+   "UP": {
+    "n": 143529,
+    "share_%": 34.8,
+    "retr_median": 95.3,
+    "start_holds_%_by_era": [
+     18.3,
+     19.3,
+     17.0
+    ],
+    "end_holds_%_by_era": [
+     19.4,
+     20.2,
+     18.7
+    ],
+    "big_legs_≥4ATR_start_holds_%": 37.9
+   },
+   "DOWN": {
+    "n": 113693,
+    "share_%": 27.6,
+    "retr_median": 92.5,
+    "start_holds_%_by_era": [
+     21.1,
+     22.6,
+     17.9
+    ],
+    "end_holds_%_by_era": [
+     22.1,
+     22.9,
+     18.9
+    ],
+    "big_legs_≥4ATR_start_holds_%": 41.6
+   },
+   "EXPAND": {
+    "n": 77833,
+    "share_%": 18.9,
+    "retr_median": 93.5,
+    "start_holds_%_by_era": [
+     19.2,
+     20.9,
+     18.3
+    ],
+    "end_holds_%_by_era": [
+     20.4,
+     21.6,
+     18.3
+    ],
+    "big_legs_≥4ATR_start_holds_%": 40.0
+   },
+   "CONTRACT": {
+    "n": 77195,
+    "share_%": 18.7,
+    "retr_median": 94.5,
+    "start_holds_%_by_era": [
+     19.9,
+     20.0,
+     17.9
+    ],
+    "end_holds_%_by_era": [
+     20.7,
+     21.0,
+     18.8
+    ],
+    "big_legs_≥4ATR_start_holds_%": 39.4
+   }
+  },
+  "down": {
+   "UP": {
+    "n": 143992,
+    "share_%": 34.3,
+    "retr_median": 102.5,
+    "start_holds_%_by_era": [
+     14.0,
+     12.7,
+     15.4
+    ],
+    "end_holds_%_by_era": [
+     14.8,
+     13.2,
+     16.3
+    ],
+    "big_legs_≥4ATR_start_holds_%": 32.3
+   },
+   "DOWN": {
+    "n": 115276,
+    "share_%": 27.4,
+    "retr_median": 103.3,
+    "start_holds_%_by_era": [
+     14.1,
+     12.5,
+     14.2
+    ],
+    "end_holds_%_by_era": [
+     15.0,
+     13.2,
+     14.7
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.3
+   },
+   "EXPAND": {
+    "n": 80019,
+    "share_%": 19.0,
+    "retr_median": 102.8,
+    "start_holds_%_by_era": [
+     13.9,
+     12.5,
+     14.8
+    ],
+    "end_holds_%_by_era": [
+     14.8,
+     13.4,
+     15.3
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.6
+   },
+   "CONTRACT": {
+    "n": 80544,
+    "share_%": 19.2,
+    "retr_median": 102.5,
+    "start_holds_%_by_era": [
+     14.5,
+     12.4,
+     14.6
+    ],
+    "end_holds_%_by_era": [
+     14.8,
+     13.4,
+     15.1
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.9
+   }
+  }
+ },
+ "1H_legs_by_1D_state": {
+  "up": {
+   "UP": {
+    "n": 487082,
+    "share_%": 35.4,
+    "retr_median": 95.4,
+    "start_holds_%_by_era": [
+     17.7,
+     19.5,
+     17.9
+    ],
+    "end_holds_%_by_era": [
+     18.8,
+     20.5,
+     18.6
+    ],
+    "big_legs_≥4ATR_start_holds_%": 36.7
+   },
+   "DOWN": {
+    "n": 372299,
+    "share_%": 27.1,
+    "retr_median": 93.7,
+    "start_holds_%_by_era": [
+     20.9,
+     22.0,
+     19.5
+    ],
+    "end_holds_%_by_era": [
+     21.8,
+     22.7,
+     20.7
+    ],
+    "big_legs_≥4ATR_start_holds_%": 40.9
+   },
+   "EXPAND": {
+    "n": 256514,
+    "share_%": 18.6,
+    "retr_median": 95.3,
+    "start_holds_%_by_era": [
+     19.1,
+     20.6,
+     19.0
+    ],
+    "end_holds_%_by_era": [
+     20.2,
+     21.5,
+     20.2
+    ],
+    "big_legs_≥4ATR_start_holds_%": 39.1
+   },
+   "CONTRACT": {
+    "n": 255695,
+    "share_%": 18.6,
+    "retr_median": 94.6,
+    "start_holds_%_by_era": [
+     19.7,
+     20.5,
+     18.5
+    ],
+    "end_holds_%_by_era": [
+     20.4,
+     21.5,
+     19.7
+    ],
+    "big_legs_≥4ATR_start_holds_%": 38.4
+   }
+  },
+  "down": {
+   "UP": {
+    "n": 488767,
+    "share_%": 35.4,
+    "retr_median": 100.0,
+    "start_holds_%_by_era": [
+     15.3,
+     14.8,
+     16.8
+    ],
+    "end_holds_%_by_era": [
+     16.0,
+     15.5,
+     17.3
+    ],
+    "big_legs_≥4ATR_start_holds_%": 32.4
+   },
+   "DOWN": {
+    "n": 373470,
+    "share_%": 27.0,
+    "retr_median": 101.3,
+    "start_holds_%_by_era": [
+     14.9,
+     14.2,
+     15.1
+    ],
+    "end_holds_%_by_era": [
+     15.7,
+     15.0,
+     15.6
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.8
+   },
+   "EXPAND": {
+    "n": 258316,
+    "share_%": 18.7,
+    "retr_median": 100.0,
+    "start_holds_%_by_era": [
+     15.8,
+     14.6,
+     15.4
+    ],
+    "end_holds_%_by_era": [
+     16.2,
+     15.3,
+     15.9
+    ],
+    "big_legs_≥4ATR_start_holds_%": 32.2
+   },
+   "CONTRACT": {
+    "n": 256992,
+    "share_%": 18.6,
+    "retr_median": 100.7,
+    "start_holds_%_by_era": [
+     15.0,
+     14.5,
+     16.5
+    ],
+    "end_holds_%_by_era": [
+     15.8,
+     15.3,
+     17.4
+    ],
+    "big_legs_≥4ATR_start_holds_%": 32.3
+   }
+  }
+ },
+ "1H_legs_by_own_state": {
+  "up": {
+   "UP": {
+    "n": 470208,
+    "share_%": 34.2,
+    "retr_median": 95.8,
+    "start_holds_%_by_era": [
+     18.3,
+     20.0,
+     18.2
+    ],
+    "end_holds_%_by_era": [
+     19.4,
+     21.1,
+     19.4
+    ],
+    "big_legs_≥4ATR_start_holds_%": 37.6
+   },
+   "DOWN": {
+    "n": 399596,
+    "share_%": 29.0,
+    "retr_median": 93.5,
+    "start_holds_%_by_era": [
+     20.4,
+     21.4,
+     19.1
+    ],
+    "end_holds_%_by_era": [
+     21.2,
+     22.0,
+     20.1
+    ],
+    "big_legs_≥4ATR_start_holds_%": 39.9
+   },
+   "EXPAND": {
+    "n": 246225,
+    "share_%": 17.9,
+    "retr_median": 94.1,
+    "start_holds_%_by_era": [
+     19.4,
+     21.0,
+     19.3
+    ],
+    "end_holds_%_by_era": [
+     19.9,
+     21.7,
+     19.6
+    ],
+    "big_legs_≥4ATR_start_holds_%": 39.3
+   },
+   "CONTRACT": {
+    "n": 259591,
+    "share_%": 18.9,
+    "retr_median": 95.5,
+    "start_holds_%_by_era": [
+     18.7,
+     20.1,
+     18.4
+    ],
+    "end_holds_%_by_era": [
+     20.2,
+     21.3,
+     19.8
+    ],
+    "big_legs_≥4ATR_start_holds_%": 38.0
+   }
+  },
+  "down": {
+   "UP": {
+    "n": 459728,
+    "share_%": 33.3,
+    "retr_median": 99.6,
+    "start_holds_%_by_era": [
+     15.8,
+     14.5,
+     16.1
+    ],
+    "end_holds_%_by_era": [
+     16.3,
+     15.3,
+     16.5
+    ],
+    "big_legs_≥4ATR_start_holds_%": 32.6
+   },
+   "DOWN": {
+    "n": 409879,
+    "share_%": 29.7,
+    "retr_median": 101.2,
+    "start_holds_%_by_era": [
+     14.8,
+     14.5,
+     15.8
+    ],
+    "end_holds_%_by_era": [
+     15.5,
+     15.3,
+     16.6
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.9
+   },
+   "EXPAND": {
+    "n": 246214,
+    "share_%": 17.8,
+    "retr_median": 100.0,
+    "start_holds_%_by_era": [
+     15.5,
+     14.8,
+     16.3
+    ],
+    "end_holds_%_by_era": [
+     16.0,
+     15.1,
+     16.5
+    ],
+    "big_legs_≥4ATR_start_holds_%": 32.5
+   },
+   "CONTRACT": {
+    "n": 265771,
+    "share_%": 19.2,
+    "retr_median": 101.1,
+    "start_holds_%_by_era": [
+     14.8,
+     14.5,
+     15.8
+    ],
+    "end_holds_%_by_era": [
+     15.9,
+     15.3,
+     16.7
+    ],
+    "big_legs_≥4ATR_start_holds_%": 31.9
+   }
+  }
+ },
+ "nesting_1h_pivots_per_daily_leg": {
+  "<2": {
+   "median": 6.0,
+   "p25_p75": [
+    5.0,
+    9.0
+   ],
+   "per_daily_bar": 2.0
+  },
+  "2-3": {
+   "median": 7.0,
+   "p25_p75": [
+    5.0,
+    10.0
+   ],
+   "per_daily_bar": 1.75
+  },
+  "3-4": {
+   "median": 9.0,
+   "p25_p75": [
+    6.0,
+    14.0
+   ],
+   "per_daily_bar": 1.64
+  },
+  "4-6": {
+   "median": 13.0,
+   "p25_p75": [
+    8.0,
+    18.0
+   ],
+   "per_daily_bar": 1.56
+  },
+  "6-8": {
+   "median": 17.0,
+   "p25_p75": [
+    11.0,
+    23.0
+   ],
+   "per_daily_bar": 1.5
+  },
+  "≥8": {
+   "median": 20.0,
+   "p25_p75": [
+    13.0,
+    28.0
+   ],
+   "per_daily_bar": 1.47
+  }
+ },
+ "daily_legs_by_1h_state_at_C_day_end": {
+  "up": {
+   "UP": {
+    "n": 6178,
+    "share_%": 3.1,
+    "daily_start_holds_%_by_era": [
+     22.7,
+     26.3,
+     20.3
+    ],
+    "daily_end_holds_%_by_era": [
+     20.3,
+     22.5,
+     19.6
+    ]
+   },
+   "DOWN": {
+    "n": 135752,
+    "share_%": 67.8,
+    "daily_start_holds_%_by_era": [
+     19.6,
+     20.5,
+     17.3
+    ],
+    "daily_end_holds_%_by_era": [
+     22.0,
+     22.3,
+     19.2
+    ]
+   },
+   "EXPAND": {
+    "n": 47782,
+    "share_%": 23.9,
+    "daily_start_holds_%_by_era": [
+     22.9,
+     23.7,
+     20.6
+    ],
+    "daily_end_holds_%_by_era": [
+     21.5,
+     22.5,
+     19.8
+    ]
+   },
+   "CONTRACT": {
+    "n": 10518,
+    "share_%": 5.3,
+    "daily_start_holds_%_by_era": [
+     22.7,
+     23.9,
+     21.5
+    ],
+    "daily_end_holds_%_by_era": [
+     21.1,
+     23.3,
+     19.8
+    ]
+   }
+  },
+  "down": {
+   "UP": {
+    "n": 142527,
+    "share_%": 68.8,
+    "daily_start_holds_%_by_era": [
+     13.5,
+     11.8,
+     13.5
+    ],
+    "daily_end_holds_%_by_era": [
+     14.6,
+     13.0,
+     14.4
+    ]
+   },
+   "DOWN": {
+    "n": 6290,
+    "share_%": 3.0,
+    "daily_start_holds_%_by_era": [
+     16.7,
+     15.1,
+     17.4
+    ],
+    "daily_end_holds_%_by_era": [
+     15.0,
+     13.1,
+     15.4
+    ]
+   },
+   "EXPAND": {
+    "n": 44716,
+    "share_%": 21.6,
+    "daily_start_holds_%_by_era": [
+     15.5,
+     12.9,
+     14.7
+    ],
+    "daily_end_holds_%_by_era": [
+     16.2,
+     13.3,
+     14.8
+    ]
+   },
+   "CONTRACT": {
+    "n": 13538,
+    "share_%": 6.5,
+    "daily_start_holds_%_by_era": [
+     16.8,
+     15.0,
+     17.6
+    ],
+    "daily_end_holds_%_by_era": [
+     14.3,
+     13.4,
+     14.2
+    ]
+   }
+  }
+ }
+}

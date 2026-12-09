@@ -1,0 +1,11 @@
+[   52s] 4h universe 1752 symbols
+[   60s]   200/1752 symbols, 1,365,783 bars
+[   66s]   400/1752 symbols, 2,697,145 bars
+[   72s]   600/1752 symbols, 4,160,072 bars
+[   78s]   800/1752 symbols, 5,509,882 bars
+[   84s]   1000/1752 symbols, 6,758,848 bars
+[   89s]   1200/1752 symbols, 8,090,161 bars
+[   95s]   1400/1752 symbols, 9,351,977 bars
+[  101s]   1600/1752 symbols, 10,734,725 bars
+[  106s] 4h arrays 11699214 bars, 1714 series, liquid bars 5193201 | dropped bars (no daily close) 56641
+[  121s] 4h done
