@@ -1,0 +1,62 @@
+[   40s] after an HL1, the next low pivot is (%): {'MINE': {'HL2': 54.0, 'lower_than_HL1_above_LL': 24.7, 'below_LL': 21.0, 'none_yet': 0.2}, 'VERIFY': {'HL2': 53.0, 'lower_than_HL1_above_LL': 26.0, 'below_LL': 20.8, 'none_yet': 0.2}, 'HOLDOUT': {'HL2': 50.9, 'lower_than_HL1_above_LL': 25.0, 'below_LL': 23.9, 'none_yet': 0.2}}
+[   41s] HL2 events 179392 {'REAL': 82526, 'FAKE': 89982, 'no 120 bars': 6884, 'too short': 0}
+[   41s] FIRST CHECK (HL2 state vs HL1 state, same distance × LL number): {'MINE': {'HL1_stage_real_%': 35.7, 'HL2_stage_real_%': 47.8, 'HL2_minus_HL1_same_distance_pp': 1.8, 'median_distance_atr': [2.71, 4.14]}, 'VERIFY': {'HL1_stage_real_%': 37.1, 'HL2_stage_real_%': 50.3, 'HL2_minus_HL1_same_distance_pp': 1.7, 'median_distance_atr': [2.74, 4.2]}, 'HOLDOUT': {'HL1_stage_real_%': 31.1, 'HL2_stage_real_%': 43.8, 'HL2_minus_HL1_same_distance_pp': 1.7, 'median_distance_atr': [2.64, 4.1]}}
+[   41s] HL2 stage real % {'MINE': 47.8, 'VERIFY': 50.3, 'HOLDOUT': 43.8} HL1 holds % {'MINE': 32.3, 'VERIFY': 34.5, 'HOLDOUT': 30.0} by distance [31.2, 48.9, 66.5]
+[   41s] typical path (median REAL vs FAKE): {'bars_LL_to_H1': (6.0, 5.0), 'bars_H1_to_HL1': (3.0, 3.0), 'rally1_atr': (3.666, 3.06), 'retrace1': (0.565, 0.681), 'hl1_height_atr': (1.517, 0.918), 'bars_HL1_to_H2': (6.0, 5.0), 'bars_H2_to_HL2': (3.0, 3.0), 'rally2_atr': (3.419, 2.887), 'retrace2': (0.591, 0.691), 'h2_minus_h1_atr': (1.361, 0.888), 'hl2_over_hl1_atr': (1.328, 0.837), 'vol_rally2_vs_pullback2': (1.141, 1.13), 'vol_rally2_vs_rally1': (0.932, 0.92), 'vol_HL2_bar': (0.86, 0.859), 'upclose_share_rally2': (0.75, 0.75), 'upclose_share_pullback2': (0.333, 0.333), 'bars_LL_to_HL2': (21.0, 19.0)}
+[   41s] path features (matched top − bottom tercile, MINE / VERIFY / HOLDOUT): {'bars_LL_to_H1': (8.5, 2.4, 1.9, False), 'bars_H1_to_HL1': (0.0, -0.0, 1.6, False), 'rally1_atr': (None, None, None, False), 'retrace1': (-9.6, -8.2, -9.1, True), 'hl1_height_atr': (8.9, 6.3, 6.9, True), 'bars_HL1_to_H2': (5.1, 4.8, 5.4, True), 'bars_H2_to_HL2': (-1.9, 1.5, -0.3, False), 'rally2_atr': (0.9, 3.7, 0.6, False), 'retrace2': (-8.7, -9.4, -10.1, True), 'h2_minus_h1_atr': (4.9, 5.2, 3.6, True), 'hl2_over_hl1_atr': (6.0, 6.6, 6.3, True), 'vol_rally2_vs_pullback2': (-0.4, 0.7, 0.2, False), 'vol_rally2_vs_rally1': (-0.2, -2.1, -3.2, False), 'vol_HL2_bar': (0.4, -1.8, -0.2, False), 'upclose_share_rally2': (-0.9, 1.3, -0.5, False), 'upclose_share_pullback2': (-0.7, 0.7, 1.3, False), 'bars_LL_to_HL2': (7.9, 5.2, 6.1, True)}
+[   41s] H2 > H1 share 77.6 | real % HH vs LH {'MINE': [49.8, 40.6], 'VERIFY': [52.6, 42.2], 'HOLDOUT': [46.0, 36.1]} | matched {'MINE': 4.3, 'VERIFY': 5.4, 'HOLDOUT': 3.0}
+[   41s] pullback-2 first 50 % touch → real %: {'MINE': {'never': [59.5, 16687], 'bar1': [40.7, 18251], 'bar2': [44.1, 10381], 'bar3': [46.1, 5793], 'bar4+': [45.1, 7801]}, 'VERIFY': {'never': [62.3, 20645], 'bar1': [42.2, 23099], 'bar2': [44.7, 10764], 'bar3': [50.4, 6499], 'bar4+': [49.8, 8741]}, 'HOLDOUT': {'never': [57.5, 10368], 'bar1': [35.4, 11936], 'bar2': [38.2, 6101], 'bar3': [39.9, 3237], 'bar4+': [45.0, 4767]}} | bar1-2 vs never matched {'MINE': -7.2, 'VERIFY': -9.2, 'HOLDOUT': -8.6}
+[   41s] PROFILE: {'seg1 good + seg2 good': {'MINE': (73.7, 10.3, 2873), 'VERIFY': (74.6, 7.6, 3813), 'HOLDOUT': (73.4, 12.6, 1834)}, 'seg1 good only': {'MINE': (63.2, 3.5, 8859), 'VERIFY': (64.8, 1.5, 10883), 'HOLDOUT': (58.8, 1.6, 4708)}, 'seg2 good only': {'MINE': (57.2, 7.1, 12719), 'VERIFY': (60.0, 6.9, 15626), 'HOLDOUT': (54.5, 6.8, 7856)}, 'neither': {'MINE': (38.1, -9.4, 34462), 'VERIFY': (40.0, -8.9, 39426), 'HOLDOUT': (34.3, -8.1, 22011)}}
+[   41s] lake join 172508 of 172508
+[  229s] signal tests 4536 tangible 121 | real-side 68 fake-side 53
+[  229s] TANGIBLE HL2 T|〰 FURIE|〰99 MINE 10.8 VER 10.3 HOLD 16.6 n 603 1021 349 q 0.0
+[  229s] TANGIBLE HL2 T|〰 FURIE|♨95 MINE 12.4 VER 11.4 HOLD 10.1 n 255 370 114 q 0.0004
+[  229s] TANGIBLE H2 T|〰 FURIE|〰99 MINE 9.7 VER 11.2 HOLD 15.2 n 562 1030 313 q 0.0
+[  229s] TANGIBLE H2 T|〰 FURIE|∿98 MINE 11.7 VER 8.8 HOLD 10.0 n 218 371 132 q 0.0026
+[  229s] TANGIBLE HL2 T|〰 FURIE|ℒ97 MINE 9.4 VER 8.4 HOLD 19.5 n 244 343 122 q 0.0141
+[  229s] TANGIBLE HL2 P:rsi=0 MINE -7.9 VER -8.7 HOLD -8.7 n 687 840 461 q 0.0001
+[  229s] TANGIBLE HL2 T|SHAPE|shape_legs=📍🧱⛔🎯 MINE -7.2 VER -7.6 HOLD -10.6 n 218 258 145 q 0.0848
+[  229s] TANGIBLE H2 T|🏛 TR|B ↓L MINE -9.2 VER -8.3 HOLD -7.2 n 381 398 218 q 0.0013
+[  229s] TANGIBLE HL2 P:pos20=0 MINE -8.4 VER -7.2 HOLD -7.4 n 1161 1432 917 q 0.0
+[  229s] TANGIBLE H2 T|〰 FURIE|◎98 MINE 7.1 VER 8.8 HOLD 19.1 n 221 359 124 q 0.0969
+[  229s] TANGIBLE HL2 T|〰 FURIE|〰98 MINE 7.0 VER 6.9 HOLD 12.1 n 2372 3446 1421 q 0.0
+[  229s] TANGIBLE H2 📶:CCI↓ MINE -6.6 VER -6.4 HOLD -10.1 n 341 416 154 q 0.0434
+[  229s] TANGIBLE HL2 T|SHAPE|shape_legs=📍🧱⛔ MINE -6.4 VER -6.6 HOLD -8.3 n 2165 2703 1362 q 0.0
+[  229s] TANGIBLE HL2 T|UDN★|lbal_colour_src=1d MINE 15.9 VER 10.1 HOLD 6.4 n 58818 69627 27922 q 0.0164
+[  229s] TANGIBLE HL2 T|UDN★|lbal_mode=V MINE 15.9 VER 10.1 HOLD 6.4 n 58818 69627 27922 q 0.0164
+[  229s] TANGIBLE HL2 P:e20=0 MINE -7.7 VER -6.2 HOLD -6.5 n 519 564 317 q 0.0018
+[  229s] TANGIBLE H2 T|〰 FURIE|∿96 MINE 8.7 VER 6.0 HOLD 9.1 n 482 652 238 q 0.0007
+[  229s] TANGIBLE H2 📶W:CCIx↓ MINE -8.6 VER -6.5 HOLD -5.9 n 460 550 185 q 0.0013
+[  229s] TANGIBLE H2 bar_line5:VR-PS-R2X MINE -9.4 VER -5.8 HOLD -11.0 n 283 302 131 q 0.0054
+[  229s] TANGIBLE H2 v4:rtv MINE -7.9 VER -7.6 HOLD -5.6 n 781 917 340 q 0.0001
+[  229s] TANGIBLE HL2 v4:x_anat_cont MINE 5.4 VER 5.5 HOLD 6.0 n 38150 41501 18899 q 0.0
+[  229s] TANGIBLE HL2 T|▽△|v=cont MINE 5.4 VER 5.5 HOLD 5.9 n 38148 41500 18920 q 0.0
+[  229s] TANGIBLE H2 combo_sig:RTV MINE -7.9 VER -7.6 HOLD -5.3 n 781 917 369 q 0.0001
+[  229s] TANGIBLE HL2 v4:_ph_k2 MINE 7.0 VER 5.2 HOLD 11.6 n 1544 1976 946 q 0.0
+[  229s] TANGIBLE HL2 v4:x_phys_k2_u MINE 7.1 VER 5.2 HOLD 11.6 n 1526 1958 942 q 0.0
+[  229s] TANGIBLE HL2 PHYS:K2U MINE 7.1 VER 5.2 HOLD 12.4 n 1526 1958 1026 q 0.0
+[  229s] TANGIBLE HL2 T|🏛 TR|B ↓L MINE -10.1 VER -9.9 HOLD -5.2 n 769 727 385 q 0.0
+[  229s] TANGIBLE H2 combo_sig:CONS MINE 12.1 VER 4.8 HOLD 8.0 n 269 299 93 q 0.0002
+[  229s] TANGIBLE HL2 T|SHAPE|shape_legs=📍🧱🎯🔁 MINE -8.1 VER -5.8 HOLD -4.8 n 208 284 108 q 0.0554
+[  229s] TANGIBLE H2 T|🏛 ფაზა·ტიპი|D RA✗ MINE -7.1 VER -4.8 HOLD -9.0 n 469 556 193 q 0.01
+[  229s] TANGIBLE HL2 T|SHAPE|shape_legs=📍🧱 MINE -4.7 VER -5.2 HOLD -5.0 n 3508 4611 2483 q 0.0
+[  229s] TANGIBLE H2 T|〰 FURIE|◎97 MINE 5.6 VER 4.7 HOLD 8.6 n 416 616 228 q 0.069
+[  229s] TANGIBLE HL2 T|〰 FURIE·64|〰98 MINE 5.9 VER 4.7 HOLD 13.8 n 1016 1614 603 q 0.0013
+[  229s] TANGIBLE HL2 v4:_ph_ad2 MINE -4.6 VER -4.6 HOLD -4.6 n 2721 3243 1611 q 0.0
+[  229s] TANGIBLE HL2 T|〰 FURIE|〰68 MINE -4.6 VER -7.9 HOLD -6.2 n 550 619 276 q 0.0883
+[  229s] TANGIBLE HL2 v4:uf_edge_zrt MINE -5.8 VER -9.6 HOLD -4.5 n 5531 8081 2522 q 0.0
+[  229s] TANGIBLE HL2 v4:x_edge_zrt MINE -5.8 VER -9.6 HOLD -4.5 n 5531 8081 2522 q 0.0
+[  229s] TANGIBLE H2 T|〰 FURIE·12|◎57 MINE -7.5 VER -8.6 HOLD -4.5 n 212 213 110 q 0.0791
+[  229s] TANGIBLE H2 v4:_l5_vr MINE -7.5 VER -4.4 HOLD -5.2 n 1185 1493 670 q 0.0
+[  229s] TANGIBLE HL2 v4:shape_floor MINE -5.7 VER -6.3 HOLD -4.4 n 9137 10728 4906 q 0.0
+[  229s] TANGIBLE HL2 📶W:MACD↓ MINE -9.0 VER -4.4 HOLD -5.3 n 626 841 288 q 0.0
+[  229s] TANGIBLE HL2 PHYS:AD★★ MINE -4.6 VER -4.6 HOLD -4.4 n 2721 3244 1690 q 0.0
+[  229s] TANGIBLE H2 T|〰 FURIE·12|♨98 MINE 5.6 VER 4.4 HOLD 8.1 n 478 747 262 q 0.0521
+[  229s] TANGIBLE HL2 v4:_rsi_ob MINE 4.3 VER 6.2 HOLD 9.7 n 5484 7620 2902 q 0.0
+[  229s] TANGIBLE HL2 U/DN:DN2 MINE -4.9 VER -4.5 HOLD -4.3 n 2026 2511 907 q 0.0001
+[  229s] FREQ H2 [('v4:_l5_any', 99.8, 49.1, 43.2), ('v4:_not_ext', 99.8, 49.1, 43.2), ('v4:_wl_any', 99.8, 49.1, 43.2), ('T|UDN★|lbal_colour_src=1d', 99.8, 49.1, 43.2), ('T|UDN★|lbal_mode=V', 99.8, 49.1, 43.2), ('T|ULTRA|ultra<15', 99.6, 49.1, 46.3), ('T|ACC-exit|NOT_ACC', 99.2, 49.2, 37.6), ('T|SCORE|score<30', 98.6, 49.1, 50.4), ('T|BUY|buy<40', 95.0, 49.8, 36.9), ('v4:tz_any_t', 94.3, 49.1, 48.8), ('T|UDN★|lbal_colour=GREEN', 94.3, 49.1, 48.9), ('wick_suffix:U', 94.2, 49.2, 47.1)]
+[  229s] FREQ HL2 [('v4:_l5_any', 99.8, 49.1, 38.8), ('v4:_not_ext', 99.8, 49.1, 38.8), ('v4:_wl_any', 99.8, 49.1, 38.8), ('T|UDN★|lbal_colour_src=1d', 99.8, 49.1, 39.4), ('T|UDN★|lbal_mode=V', 99.8, 49.1, 39.4), ('T|ULTRA|ultra<15', 99.5, 49.1, 48.3), ('T|ACC-exit|NOT_ACC', 99.2, 49.2, 37.1), ('v4:tz_any_t', 98.7, 49.2, 42.5), ('T|UDN★|lbal_colour=GREEN', 98.7, 49.2, 42.5), ('T|SCORE|score<30', 98.1, 49.0, 56.0), ('bar_gap_range:N', 97.1, 48.9, 54.7), ('v4:_gr_n', 97.1, 48.9, 54.7)]
+[  229s] EXAMPLE {'ticker': 'WDAY', 'LL': '2022-11-04', 'H1': '2022-11-15', 'HL1': '2022-11-22', 'H2': '2022-11-23', 'HL2': '2022-11-29', 'outcome': 'REAL', 'HL1_holds': True, 'bars_LL_to_H1': 7.0, 'bars_H1_to_HL1': 5.0, 'rally1_atr': 4.907, 'retrace1': 0.63, 'hl1_height_atr': 1.815, 'bars_HL1_to_H2': 1.0, 'bars_H2_to_HL2': 3.0, 'rally2_atr': 1.544, 'retrace2': 0.914, 'h2_minus_h1_atr': -1.547, 'hl2_over_hl1_atr': 0.132, 'vol_rally2_vs_pullback2': 0.628, 'vol_rally2_vs_rally1': 0.561, 'vol_HL2_bar': 1.482, 'upclose_share_rally2': 1.0, 'upclose_share_pullback2': 0.0, 'bars_LL_to_HL2': 16.0, 'touch50_bar2': 2.0}
+[  229s] EXAMPLE {'ticker': 'MSFT', 'LL': '2022-11-04', 'H1': '2022-11-11', 'HL1': '2022-11-17', 'H2': '2022-11-25', 'HL2': '2022-11-29', 'outcome': 'REAL', 'HL1_holds': False, 'bars_LL_to_H1': 5.0, 'bars_H1_to_HL1': 4.0, 'rally1_atr': 4.167, 'retrace1': 0.3, 'hl1_height_atr': 2.918, 'bars_HL1_to_H2': 5.0, 'bars_H2_to_HL2': 2.0, 'rally2_atr': 1.335, 'retrace2': 0.948, 'h2_minus_h1_atr': 0.086, 'hl2_over_hl1_atr': 0.07, 'vol_rally2_vs_pullback2': 0.958, 'vol_rally2_vs_rally1': 0.601, 'vol_HL2_bar': 0.621, 'upclose_share_rally2': 0.6, 'upclose_share_pullback2': 0.0, 'bars_LL_to_HL2': 16.0, 'touch50_bar2': 1.0}
+[  229s] EXAMPLE {'ticker': 'MSFT', 'LL': '2025-04-07', 'H1': '2025-04-14', 'HL1': '2025-04-21', 'H2': '2025-04-29', 'HL2': '2025-04-30', 'outcome': 'REAL', 'HL1_holds': True, 'bars_LL_to_H1': 5.0, 'bars_H1_to_HL1': 4.0, 'rally1_atr': 4.675, 'retrace1': 0.782, 'hl1_height_atr': 1.02, 'bars_HL1_to_H2': 6.0, 'bars_H2_to_HL2': 1.0, 'rally2_atr': 3.697, 'retrace2': 0.27, 'h2_minus_h1_atr': 0.042, 'hl2_over_hl1_atr': 2.698, 'vol_rally2_vs_pullback2': 0.516, 'vol_rally2_vs_rally1': 0.564, 'vol_HL2_bar': 1.386, 'upclose_share_rally2': 0.833, 'upclose_share_pullback2': 1.0, 'bars_LL_to_HL2': 16.0, 'touch50_bar2': 99.0}
+[  229s] done
