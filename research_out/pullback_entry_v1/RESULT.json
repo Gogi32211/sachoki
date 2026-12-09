@@ -1,0 +1,699 @@
+{
+ "spec": "seal c543bcf8e5227546",
+ "LLs": 630459,
+ "variants": {
+  "A2": {
+   "setups": 146948,
+   "traded": 137351,
+   "MINE": {
+    "n": 48157,
+    "days": 2077,
+    "R": -0.074,
+    "placebo_R": -0.113,
+    "delta": 0.04,
+    "bound": 0.024,
+    "win_%": 61.545,
+    "stop_%": 38.283,
+    "timeout_%": 0.172,
+    "win_R": 0.568,
+    "loss_R": -1.108,
+    "pct_%": -0.229
+   },
+   "VERIFY": {
+    "n": 57033,
+    "days": 2151,
+    "R": -0.082,
+    "placebo_R": -0.114,
+    "delta": 0.031,
+    "bound": 0.015,
+    "win_%": 62.237,
+    "stop_%": 37.54,
+    "timeout_%": 0.224,
+    "win_R": 0.539,
+    "loss_R": -1.115,
+    "pct_%": -0.197
+   },
+   "HOLDOUT": {
+    "n": 28754,
+    "days": 1143,
+    "R": -0.075,
+    "placebo_R": -0.111,
+    "delta": 0.037,
+    "bound": null,
+    "win_%": 60.626,
+    "stop_%": 39.205,
+    "timeout_%": 0.168,
+    "win_R": 0.594,
+    "loss_R": -1.11,
+    "pct_%": -0.214
+   },
+   "years_positive": "16/18",
+   "bands": {
+    "<21": 0.039,
+    "21-89": 0.03,
+    ">=89": 0.056
+   },
+   "liquid500": 0.047,
+   "eras": {
+    "2004-07": 0.046,
+    "2008-12": 0.034,
+    "2013-17": 0.026,
+    "2018-21": 0.035,
+    "2022-26": 0.037
+   },
+   "verdict": "NULL"
+  },
+  "A1": {
+   "setups": 70583,
+   "traded": 49636,
+   "MINE": {
+    "n": 16829,
+    "days": 1853,
+    "R": -0.059,
+    "placebo_R": -0.108,
+    "delta": 0.049,
+    "bound": 0.02,
+    "win_%": 58.155,
+    "stop_%": 41.525,
+    "timeout_%": 0.321,
+    "win_R": 0.705,
+    "loss_R": -1.132,
+    "pct_%": -0.127
+   },
+   "VERIFY": {
+    "n": 21556,
+    "days": 2002,
+    "R": -0.102,
+    "placebo_R": -0.122,
+    "delta": 0.019,
+    "bound": -0.01,
+    "win_%": 56.955,
+    "stop_%": 42.752,
+    "timeout_%": 0.292,
+    "win_R": 0.671,
+    "loss_R": -1.134,
+    "pct_%": -0.177
+   },
+   "HOLDOUT": {
+    "n": 10200,
+    "days": 1040,
+    "R": -0.078,
+    "placebo_R": -0.105,
+    "delta": 0.027,
+    "bound": null,
+    "win_%": 56.333,
+    "stop_%": 43.402,
+    "timeout_%": 0.265,
+    "win_R": 0.724,
+    "loss_R": -1.124,
+    "pct_%": -0.212
+   },
+   "years_positive": "15/18",
+   "bands": {
+    "<21": 0.043,
+    "21-89": 0.033,
+    ">=89": 0.004
+   },
+   "liquid500": 0.025,
+   "eras": {
+    "2004-07": 0.049,
+    "2008-12": 0.043,
+    "2013-17": 0.014,
+    "2018-21": 0.023,
+    "2022-26": 0.027
+   },
+   "verdict": "NULL"
+  },
+  "B3": {
+   "setups": 219993,
+   "traded": 219993,
+   "MINE": {
+    "n": 74697,
+    "days": 2167,
+    "R": 2.904,
+    "placebo_R": -0.188,
+    "delta": 3.099,
+    "bound": 0.131,
+    "win_%": 27.656,
+    "stop_%": 71.364,
+    "timeout_%": 0.98,
+    "win_R": 13.298,
+    "loss_R": -1.103,
+    "pct_%": 9.134
+   },
+   "VERIFY": {
+    "n": 88711,
+    "days": 2212,
+    "R": -0.013,
+    "placebo_R": -0.142,
+    "delta": 0.123,
+    "bound": 0.085,
+    "win_%": 29.004,
+    "stop_%": 69.882,
+    "timeout_%": 1.114,
+    "win_R": 2.589,
+    "loss_R": -1.112,
+    "pct_%": -0.041
+   },
+   "HOLDOUT": {
+    "n": 50045,
+    "days": 1185,
+    "R": -0.065,
+    "placebo_R": -0.174,
+    "delta": 0.114,
+    "bound": null,
+    "win_%": 25.006,
+    "stop_%": 74.18,
+    "timeout_%": 0.814,
+    "win_R": 3.005,
+    "loss_R": -1.116,
+    "pct_%": -0.203
+   },
+   "years_positive": "18/18",
+   "bands": {
+    "<21": 0.165,
+    "21-89": 2.334,
+    ">=89": 0.107
+   },
+   "liquid500": 0.142,
+   "eras": {
+    "2004-07": 6.344,
+    "2008-12": 0.188,
+    "2013-17": 0.088,
+    "2018-21": 0.169,
+    "2022-26": 0.114
+   },
+   "verdict": "SUPPORTED (IN-SAMPLE)"
+  },
+  "B5": {
+   "setups": 219993,
+   "traded": 219993,
+   "MINE": {
+    "n": 74697,
+    "days": 2167,
+    "R": 1.797,
+    "placebo_R": -0.107,
+    "delta": 1.908,
+    "bound": 0.084,
+    "win_%": 37.481,
+    "stop_%": 60.124,
+    "timeout_%": 2.395,
+    "win_R": 6.482,
+    "loss_R": -1.077,
+    "pct_%": 9.243
+   },
+   "VERIFY": {
+    "n": 88711,
+    "days": 2212,
+    "R": 0.03,
+    "placebo_R": -0.061,
+    "delta": 0.087,
+    "bound": 0.058,
+    "win_%": 39.253,
+    "stop_%": 57.79,
+    "timeout_%": 2.958,
+    "win_R": 1.635,
+    "loss_R": -1.084,
+    "pct_%": 0.156
+   },
+   "HOLDOUT": {
+    "n": 50045,
+    "days": 1185,
+    "R": -0.041,
+    "placebo_R": -0.107,
+    "delta": 0.07,
+    "bound": null,
+    "win_%": 33.863,
+    "stop_%": 64.195,
+    "timeout_%": 1.943,
+    "win_R": 1.89,
+    "loss_R": -1.08,
+    "pct_%": -0.212
+   },
+   "years_positive": "18/18",
+   "bands": {
+    "<21": 0.115,
+    "21-89": 1.438,
+    ">=89": 0.08
+   },
+   "liquid500": 0.098,
+   "eras": {
+    "2004-07": 3.884,
+    "2008-12": 0.137,
+    "2013-17": 0.063,
+    "2018-21": 0.118,
+    "2022-26": 0.07
+   },
+   "verdict": "WEAK (IN-SAMPLE)"
+  },
+  "B7": {
+   "setups": 219993,
+   "traded": 219993,
+   "MINE": {
+    "n": 74697,
+    "days": 2167,
+    "R": 1.305,
+    "placebo_R": -0.067,
+    "delta": 1.375,
+    "bound": 0.059,
+    "win_%": 43.879,
+    "stop_%": 51.494,
+    "timeout_%": 4.626,
+    "win_R": 4.194,
+    "loss_R": -1.064,
+    "pct_%": 9.32
+   },
+   "VERIFY": {
+    "n": 88711,
+    "days": 2212,
+    "R": 0.046,
+    "placebo_R": -0.021,
+    "delta": 0.064,
+    "bound": 0.041,
+    "win_%": 45.935,
+    "stop_%": 48.532,
+    "timeout_%": 5.533,
+    "win_R": 1.205,
+    "loss_R": -1.069,
+    "pct_%": 0.328
+   },
+   "HOLDOUT": {
+    "n": 50045,
+    "days": 1185,
+    "R": -0.031,
+    "placebo_R": -0.073,
+    "delta": 0.045,
+    "bound": null,
+    "win_%": 40.01,
+    "stop_%": 56.146,
+    "timeout_%": 3.844,
+    "win_R": 1.39,
+    "loss_R": -1.063,
+    "pct_%": -0.218
+   },
+   "years_positive": "18/18",
+   "bands": {
+    "<21": 0.084,
+    "21-89": 1.036,
+    ">=89": 0.063
+   },
+   "liquid500": 0.072,
+   "eras": {
+    "2004-07": 2.789,
+    "2008-12": 0.105,
+    "2013-17": 0.045,
+    "2018-21": 0.088,
+    "2022-26": 0.045
+   },
+   "verdict": "WEAK (IN-SAMPLE)"
+  },
+  "BATR": {
+   "setups": 219993,
+   "traded": 219993,
+   "MINE": {
+    "n": 74697,
+    "days": 2167,
+    "R": -0.027,
+    "placebo_R": -0.196,
+    "delta": 0.169,
+    "bound": 0.132,
+    "win_%": 27.228,
+    "stop_%": 71.845,
+    "timeout_%": 0.927,
+    "win_R": 2.771,
+    "loss_R": -1.109,
+    "pct_%": 9.147
+   },
+   "VERIFY": {
+    "n": 88711,
+    "days": 2212,
+    "R": -0.031,
+    "placebo_R": -0.166,
+    "delta": 0.131,
+    "bound": 0.093,
+    "win_%": 27.154,
+    "stop_%": 71.805,
+    "timeout_%": 1.041,
+    "win_R": 2.813,
+    "loss_R": -1.126,
+    "pct_%": 0.051
+   },
+   "HOLDOUT": {
+    "n": 50045,
+    "days": 1185,
+    "R": -0.07,
+    "placebo_R": -0.181,
+    "delta": 0.114,
+    "bound": null,
+    "win_%": 25.672,
+    "stop_%": 73.603,
+    "timeout_%": 0.725,
+    "win_R": 2.874,
+    "loss_R": -1.113,
+    "pct_%": -0.29
+   },
+   "years_positive": "18/18",
+   "bands": {
+    "<21": 0.157,
+    "21-89": 0.153,
+    ">=89": 0.111
+   },
+   "liquid500": 0.145,
+   "eras": {
+    "2004-07": 0.16,
+    "2008-12": 0.179,
+    "2013-17": 0.123,
+    "2018-21": 0.146,
+    "2022-26": 0.114
+   },
+   "verdict": "SUPPORTED (IN-SAMPLE)"
+  },
+  "Bp3": {
+   "setups": 142030,
+   "traded": 142030,
+   "MINE": {
+    "n": 51946,
+    "days": 2102,
+    "R": 0.016,
+    "placebo_R": -0.166,
+    "delta": 0.181,
+    "bound": 0.136,
+    "win_%": 27.502,
+    "stop_%": 71.455,
+    "timeout_%": 1.043,
+    "win_R": 2.87,
+    "loss_R": -1.103,
+    "pct_%": 0.05
+   },
+   "VERIFY": {
+    "n": 59930,
+    "days": 2155,
+    "R": 0.011,
+    "placebo_R": -0.143,
+    "delta": 0.149,
+    "bound": 0.101,
+    "win_%": 28.338,
+    "stop_%": 70.428,
+    "timeout_%": 1.234,
+    "win_R": 2.749,
+    "loss_R": -1.113,
+    "pct_%": 0.033
+   },
+   "HOLDOUT": {
+    "n": 26295,
+    "days": 1153,
+    "R": -0.048,
+    "placebo_R": -0.17,
+    "delta": 0.131,
+    "bound": null,
+    "win_%": 24.164,
+    "stop_%": 75.172,
+    "timeout_%": 0.663,
+    "win_R": 3.227,
+    "loss_R": -1.119,
+    "pct_%": -0.15
+   },
+   "years_positive": "18/18",
+   "bands": {
+    "<21": 0.205,
+    "21-89": 0.156,
+    ">=89": 0.12
+   },
+   "liquid500": 0.154,
+   "eras": {
+    "2004-07": 0.141,
+    "2008-12": 0.211,
+    "2013-17": 0.106,
+    "2018-21": 0.206,
+    "2022-26": 0.131
+   },
+   "verdict": "SUPPORTED (IN-SAMPLE)"
+  },
+  "Bp5": {
+   "setups": 142030,
+   "traded": 142030,
+   "MINE": {
+    "n": 51946,
+    "days": 2102,
+    "R": 0.038,
+    "placebo_R": -0.084,
+    "delta": 0.121,
+    "bound": 0.085,
+    "win_%": 37.128,
+    "stop_%": 60.257,
+    "timeout_%": 2.616,
+    "win_R": 1.804,
+    "loss_R": -1.078,
+    "pct_%": 0.193
+   },
+   "VERIFY": {
+    "n": 59930,
+    "days": 2155,
+    "R": 0.055,
+    "placebo_R": -0.055,
+    "delta": 0.107,
+    "bound": 0.068,
+    "win_%": 38.493,
+    "stop_%": 58.138,
+    "timeout_%": 3.369,
+    "win_R": 1.734,
+    "loss_R": -1.085,
+    "pct_%": 0.281
+   },
+   "HOLDOUT": {
+    "n": 26295,
+    "days": 1153,
+    "R": -0.021,
+    "placebo_R": -0.099,
+    "delta": 0.086,
+    "bound": null,
+    "win_%": 33.13,
+    "stop_%": 65.011,
+    "timeout_%": 1.859,
+    "win_R": 2.016,
+    "loss_R": -1.082,
+    "pct_%": -0.109
+   },
+   "years_positive": "18/18",
+   "bands": {
+    "<21": 0.137,
+    "21-89": 0.111,
+    ">=89": 0.082
+   },
+   "liquid500": 0.107,
+   "eras": {
+    "2004-07": 0.085,
+    "2008-12": 0.148,
+    "2013-17": 0.066,
+    "2018-21": 0.158,
+    "2022-26": 0.086
+   },
+   "verdict": "SUPPORTED (IN-SAMPLE)"
+  },
+  "Bp7": {
+   "setups": 142030,
+   "traded": 142030,
+   "MINE": {
+    "n": 51946,
+    "days": 2102,
+    "R": 0.04,
+    "placebo_R": -0.048,
+    "delta": 0.087,
+    "bound": 0.058,
+    "win_%": 43.204,
+    "stop_%": 51.67,
+    "timeout_%": 5.126,
+    "win_R": 1.331,
+    "loss_R": -1.065,
+    "pct_%": 0.286
+   },
+   "VERIFY": {
+    "n": 59930,
+    "days": 2155,
+    "R": 0.072,
+    "placebo_R": -0.014,
+    "delta": 0.084,
+    "bound": 0.052,
+    "win_%": 45.183,
+    "stop_%": 48.475,
+    "timeout_%": 6.342,
+    "win_R": 1.276,
+    "loss_R": -1.07,
+    "pct_%": 0.511
+   },
+   "HOLDOUT": {
+    "n": 26295,
+    "days": 1153,
+    "R": -0.018,
+    "placebo_R": -0.068,
+    "delta": 0.056,
+    "bound": null,
+    "win_%": 39.054,
+    "stop_%": 56.988,
+    "timeout_%": 3.957,
+    "win_R": 1.477,
+    "loss_R": -1.066,
+    "pct_%": -0.126
+   },
+   "years_positive": "18/18",
+   "bands": {
+    "<21": 0.108,
+    "21-89": 0.078,
+    ">=89": 0.074
+   },
+   "liquid500": 0.079,
+   "eras": {
+    "2004-07": 0.051,
+    "2008-12": 0.115,
+    "2013-17": 0.049,
+    "2018-21": 0.128,
+    "2022-26": 0.056
+   },
+   "verdict": "WEAK (IN-SAMPLE)"
+  },
+  "BpATR": {
+   "setups": 142030,
+   "traded": 142030,
+   "MINE": {
+    "n": 51946,
+    "days": 2102,
+    "R": 0.018,
+    "placebo_R": -0.17,
+    "delta": 0.187,
+    "bound": 0.142,
+    "win_%": 27.406,
+    "stop_%": 71.586,
+    "timeout_%": 1.008,
+    "win_R": 2.899,
+    "loss_R": -1.108,
+    "pct_%": 0.082
+   },
+   "VERIFY": {
+    "n": 59930,
+    "days": 2155,
+    "R": -0.0,
+    "placebo_R": -0.173,
+    "delta": 0.169,
+    "bound": 0.122,
+    "win_%": 26.815,
+    "stop_%": 71.956,
+    "timeout_%": 1.229,
+    "win_R": 2.96,
+    "loss_R": -1.127,
+    "pct_%": 0.17
+   },
+   "HOLDOUT": {
+    "n": 26295,
+    "days": 1153,
+    "R": -0.052,
+    "placebo_R": -0.181,
+    "delta": 0.138,
+    "bound": null,
+    "win_%": 25.115,
+    "stop_%": 74.181,
+    "timeout_%": 0.704,
+    "win_R": 3.032,
+    "loss_R": -1.113,
+    "pct_%": -0.191
+   },
+   "years_positive": "18/18",
+   "bands": {
+    "<21": 0.194,
+    "21-89": 0.178,
+    ">=89": 0.137
+   },
+   "liquid500": 0.164,
+   "eras": {
+    "2004-07": 0.17,
+    "2008-12": 0.2,
+    "2013-17": 0.145,
+    "2018-21": 0.2,
+    "2022-26": 0.138
+   },
+   "verdict": "SUPPORTED (IN-SAMPLE)"
+  }
+ },
+ "audit_post_hoc": {
+  "verdict_after_audit": "ARTEFACT — 0/10 (entry mechanics: intraday limit fill vs next-open placebo; one bad print)",
+  "bad_print": "ASEI 2007-08-09 fill $0.01 → +690,326 %; top-20 trades = 101 % of the B3 MINE sum; B3 MINE Δ with target < 3× fill = +0.161",
+  "touch_only_share_%": 11.3,
+  "BATR_touch_only_delta": {
+   "MINE": 0.601,
+   "VERIFY": 0.587,
+   "HOLDOUT": 0.555
+  },
+  "BATR_trade_through": {
+   "MINE": {
+    "R": -0.102,
+    "delta": 0.109
+   },
+   "VERIFY": {
+    "R": -0.101,
+    "delta": 0.075
+   },
+   "HOLDOUT": {
+    "R": -0.128,
+    "delta": 0.06
+   }
+  },
+  "next_open_delta": {
+   "B3": [
+    -0.02,
+    -0.004,
+    0.013
+   ],
+   "B5": [
+    -0.006,
+    -0.005,
+    0.002
+   ],
+   "B7": [
+    -0.004,
+    -0.006,
+    -0.008
+   ],
+   "BATR": [
+    -0.018,
+    -0.011,
+    0.011
+   ],
+   "Bp3": [
+    -0.013,
+    0.003,
+    0.036
+   ],
+   "Bp5": [
+    -0.009,
+    0.005,
+    0.017
+   ],
+   "Bp7": [
+    -0.011,
+    0.002,
+    0.007
+   ],
+   "BpATR": [
+    -0.008,
+    0.005,
+    0.028
+   ]
+  },
+  "files": [
+   "audit.py",
+   "audit.out"
+  ]
+ },
+ "final": {
+  "A2": "NULL",
+  "A1": "NULL",
+  "B3": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open Δ ≈ 0)",
+  "B5": "ARTEFACT (sealed WEAK (IN-SAMPLE); next-open Δ ≈ 0)",
+  "B7": "ARTEFACT (sealed WEAK (IN-SAMPLE); next-open Δ ≈ 0)",
+  "BATR": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open Δ ≈ 0)",
+  "Bp3": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open Δ ≈ 0)",
+  "Bp5": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open Δ ≈ 0)",
+  "Bp7": "ARTEFACT (sealed WEAK (IN-SAMPLE); next-open Δ ≈ 0)",
+  "BpATR": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open Δ ≈ 0)",
+  "note": "post-hoc audit: B edge = intraday limit fill vs next-open placebo + touch-only fills; see RESULT.md"
+ }
+}

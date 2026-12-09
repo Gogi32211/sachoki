@@ -1,0 +1,30 @@
+B3 MINE top trades by %:
+    ASEI 2007-08-09 fill 0.01 target 69.25 R 219479.7 pct 690326 % kind 1
+    ETP 2011-11-09 fill 14.3 target 15.9 R 67.3 pct 212 % kind 1
+    ITMN 2010-11-26 fill 12.72 target 16.06 R 38.6 pct 121 % kind 1
+    ZION 2009-04-21 fill 9.05 target 15.61 R 22.9 pct 72 % kind 1
+    ZION 2009-04-21 fill 9.05 target 15.61 R 22.9 pct 72 % kind 1
+    CELL 2006-01-03 fill 18.67 target 30.82 R 20.5 pct 65 % kind 1
+    KOSP 2006-10-11 fill 47.6 target 51.44 R 19.5 pct 61 % kind 1
+    SFY 2009-07-08 fill 61.95 target 99.75 R 19.2 pct 61 % kind 1
+    JAZZ 2010-08-23 fill 7.61 target 11.9 R 17.8 pct 56 % kind 1
+    JAZZ 2010-08-23 fill 7.61 target 11.9 R 17.8 pct 56 % kind 1
+    SYKE 2010-08-03 fill 10.86 target 16.7 R 17.0 pct 53 % kind 1
+    GMXR 2009-05-14 fill 153.2 target 234.0 R 16.6 pct 52 % kind 1
+B3 MINE pct share from top-20 trades: 101.1 % | median pct -3.29 | median R -1.046
+B3 target < 3× fill | MINE n 74676 R -0.028 pl -0.188 Δ +0.161 pct -0.09 · VERIFY n 88685 R -0.019 pl -0.142 Δ +0.123 pct -0.06 · HOLDOUT n 50024 R -0.060 pl -0.174 Δ +0.113 pct -0.19
+B5 target < 3× fill | MINE n 74676 R +0.004 pl -0.108 Δ +0.111 pct +0.02 · VERIFY n 88685 R +0.027 pl -0.061 Δ +0.087 pct +0.14 · HOLDOUT n 50024 R -0.037 pl -0.107 Δ +0.070 pct -0.19
+B7 target < 3× fill | MINE n 74676 R +0.013 pl -0.067 Δ +0.081 pct +0.10 · VERIFY n 88685 R +0.043 pl -0.021 Δ +0.064 pct +0.31 · HOLDOUT n 50024 R -0.028 pl -0.073 Δ +0.045 pct -0.20
+BATR target < 3× fill | MINE n 74676 R -0.028 pl -0.196 Δ +0.168 pct -0.07 · VERIFY n 88685 R -0.035 pl -0.167 Δ +0.131 pct +0.03 · HOLDOUT n 50024 R -0.066 pl -0.181 Δ +0.114 pct -0.27
+BATR touch-only share (low within 0.05 ATR of the fill): 11.3 %
+BATR touch-only | MINE n 8985 R +0.516 pl -0.085 Δ +0.601 · VERIFY n 9789 R +0.494 pl -0.094 Δ +0.587 · HOLDOUT n 5451 R +0.435 pl -0.120 Δ +0.555
+BATR trade-through | MINE n 65712 R -0.102 pl -0.211 Δ +0.109 · VERIFY n 78922 R -0.101 pl -0.175 Δ +0.075 · HOLDOUT n 44594 R -0.128 pl -0.188 Δ +0.060
+BATR fill bar closes above the fill: 53.5 %
+B3 NEXT-OPEN (target<3×) | MINE n 74383 R -0.094 pl -0.074 Δ -0.020 pct -0.30 · VERIFY n 88457 R -0.034 pl -0.029 Δ -0.004 pct -0.11 · HOLDOUT n 49843 R -0.045 pl -0.058 Δ +0.013 pct -0.14
+B5 NEXT-OPEN (target<3×) | MINE n 74383 R -0.037 pl -0.031 Δ -0.006 pct -0.19 · VERIFY n 88457 R +0.007 pl +0.011 Δ -0.005 pct +0.03 · HOLDOUT n 49843 R -0.018 pl -0.020 Δ +0.002 pct -0.09
+B7 NEXT-OPEN (target<3×) | MINE n 74383 R -0.017 pl -0.012 Δ -0.004 pct -0.12 · VERIFY n 88457 R +0.023 pl +0.029 Δ -0.006 pct +0.16 · HOLDOUT n 49843 R -0.015 pl -0.007 Δ -0.008 pct -0.11
+BATR NEXT-OPEN (target<3×) | MINE n 74383 R -0.091 pl -0.073 Δ -0.018 pct -0.29 · VERIFY n 88457 R -0.049 pl -0.038 Δ -0.011 pct -0.04 · HOLDOUT n 49843 R -0.049 pl -0.060 Δ +0.011 pct -0.18
+Bp3 NEXT-OPEN (target<3×) | MINE n 51727 R -0.059 pl -0.046 Δ -0.013 pct -0.19 · VERIFY n 59925 R -0.005 pl -0.009 Δ +0.003 pct -0.02 · HOLDOUT n 26204 R -0.035 pl -0.071 Δ +0.036 pct -0.11
+Bp5 NEXT-OPEN (target<3×) | MINE n 51727 R -0.009 pl -0.001 Δ -0.009 pct -0.05 · VERIFY n 59925 R +0.031 pl +0.027 Δ +0.005 pct +0.16 · HOLDOUT n 26204 R -0.015 pl -0.032 Δ +0.017 pct -0.08
+Bp7 NEXT-OPEN (target<3×) | MINE n 51727 R +0.004 pl +0.015 Δ -0.011 pct +0.03 · VERIFY n 59925 R +0.046 pl +0.044 Δ +0.002 pct +0.33 · HOLDOUT n 26204 R -0.010 pl -0.017 Δ +0.007 pct -0.07
+BpATR NEXT-OPEN (target<3×) | MINE n 51727 R -0.050 pl -0.042 Δ -0.008 pct -0.14 · VERIFY n 59925 R -0.021 pl -0.026 Δ +0.005 pct +0.07 · HOLDOUT n 26204 R -0.044 pl -0.072 Δ +0.028 pct -0.13
