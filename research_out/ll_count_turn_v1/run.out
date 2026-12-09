@@ -1,0 +1,10 @@
+[   46s] frame 32689523 low events 3569088 {'HL': 1703101, 'LL': 1519391, 'EQL': 346596}
+[   47s] liquid500 A {'n': 69257, 'share_%': {'1': 54.2, '2': 26.0, '3': 11.4, '4': 4.9, '5+': 3.6}} 
+  B {'LL1': (67795, 54.4), 'LL2': (30997, 56.8), 'LL3': (13515, 57.8), 'LL4': (5740, 57.5), 'LL5+': (4270, 57.2), 'LL3+': (23525, 57.6)} diff -3.2 
+  depth {'shallow': -2.8, 'mid': -3.9, 'deep': -4.1, 'no_HH_or_ATR': -6.3} 
+  criterion {'diffs_eras_then_bands': [-3.5, -2.7, -4.4, -1.9, -3.8, -2.9], 'diffs_depth_terciles': [-2.8, -3.9, -4.1], 'count_matters': False, 'beyond_depth': False}
+[   47s] all_eligible A {'n': 351547, 'share_%': {'1': 54.5, '2': 25.7, '3': 11.4, '4': 4.8, '5+': 3.6}} 
+  B {'LL1': (349829, 53.9), 'LL2': (158956, 55.9), 'LL3': (69375, 56.9), 'LL4': (29487, 56.9), 'LL5+': (21749, 56.8), 'LL3+': (120611, 56.9)} diff -3.0 
+  depth {'shallow': -3.6, 'mid': -3.8, 'deep': -3.1, 'no_HH_or_ATR': -1.9} 
+  criterion {'diffs_eras_then_bands': [-3.4, -2.7, -3.1, -2.8, -3.2, -2.5], 'diffs_depth_terciles': [-3.6, -3.8, -3.1], 'count_matters': False, 'beyond_depth': False}
+[   47s] done
