@@ -2410,6 +2410,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
           : col === 'gex' ? gexSortVal(r.ticker)
           : col === 'vrp' ? vrpSortVal(r.ticker)
           : col === 'seq' ? seqSortVal(r)
+          : col === 'spath' ? (r.spath ? r.spath.p + (r.spath.st === 2 ? 0.5 : 0) : -1)
           : (r[col] ?? (_STR_SORT_COLS.has(col) ? '' : 0))
         const av = getVal(a)
         const bv = getVal(b)

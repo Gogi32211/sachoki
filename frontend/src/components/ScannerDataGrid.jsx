@@ -623,7 +623,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) - (SHOW_OLD_SCORES ? 0 : (variant === 'ultra' ? 4 : 3)) + 1 + 1 + 1 + 1 + 1 + (variant === 'ultra' ? 3 : 0)  // +3 SFX·G/R·L5 (2026-11-01) · ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
+  const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) - (SHOW_OLD_SCORES ? 0 : (variant === 'ultra' ? 4 : 3)) + 1 + 1 + 1 + 1 + 1 + (variant === 'ultra' ? 4 : 0)  // +1 🛤 PATH (2026-12-09) · +3 SFX·G/R·L5 (2026-11-01) · ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const SortTh = ({ col, children, cls = '' }) => (
@@ -671,6 +671,10 @@ export default function ScannerDataGrid({
             {/* 🎚 row scores A / B / C (2026-11-29, user) — frozen per-row points, backend/row_score.py; sorts by A */}
             {variant === 'ultra' && (
               <SortTh col="row_a" cls="text-center min-w-[64px]" title="🎚 A·B·C — new row scores (2026-11-29): every Superchart row's chips (and 2-4-bar sequences inside a row) carry frozen points −2…+2 from how often the stock itself rose after them in 2004-21; score = sum of row votes. A = price 20 days later, B = −8 % stop, C = +10 % / −7 %. Colour = today's decile (green 10, red 1). 2022-26 (not used for the points, but seen when the v3 set was chosen): A top − bottom decile +2.31 % per 20 days, 5/5 years; B +0.90, C +0.65. Descriptive; the sealed forward test ROW_SCORE_FWD_V1 runs on 2026-12 → 2027-11 (read 2028-01). Not a Brain gate.">🎚A·B·C</SortTh>
+            )}
+            {/* 🛤 PATH (2026-12-09, user "ki, svetic daamate ultra tableshi") — the LL → HL1 → HL2 path open at the scan date */}
+            {variant === 'ultra' && (
+              <SortTh col="spath" cls="text-center min-w-[52px]" title="🛤 PATH — the path LL → H1 → HL1 → H2 → HL2 open today (≤ 120 bars after its HL, LL not broken). ✓ / ✗ = leg 1 (LL → H1 ≥ 4 ATR and the pullback to HL1 < 50 %) · leg 2 (H2 > H1 and the pullback to HL2 < 50 %); 1✓ / 1✗ = only the HL1 so far. Number = % of such LLs that held the next 120 bars over 20 years (✓✓ 74 · ✓✗ 64 · ✗✓ 59 · ✗✗ 39 · 1✓ 58 · 1✗ 31); ·Nd = bars since the HL. Sorts by that %. Description only — buying the HL / pullback did not beat a placebo.">🛤</SortTh>
             )}
             {/* 🎲 — score AGREEMENT: how many rankers sit in their own measured good zone */}
             {variant === 'ultra' && (
@@ -903,6 +907,24 @@ export default function ScannerDataGrid({
                         <span className={r.row_bd >= 9 ? 'text-emerald-400/70' : r.row_bd <= 2 ? 'text-rose-300/70' : 'text-md-on-surface-var/60'}>{r.row_b}</span>
                         <span className="text-md-on-surface-var/40"> · </span>
                         <span className={r.row_cd >= 9 ? 'text-emerald-400/70' : r.row_cd <= 2 ? 'text-rose-300/70' : 'text-md-on-surface-var/60'}>{r.row_c}</span>
+                      </span>
+                    ) : <span className="text-gray-700">—</span>}
+                  </td>
+                )}
+
+                {/* 🛤 PATH — leg quality + % of such LLs that held 120 bars, bars since the HL */}
+                {variant === 'ultra' && (
+                  <td className="px-1 py-1 text-center font-mono text-[11px] whitespace-nowrap"
+                    title={r.spath ? `🛤 ${r.spath.st === 2 ? 'HL2' : 'HL1'} confirmed ${r.spath.conf} (${r.spath.age} bars ago), LL ${r.spath.ll}\n`
+                      + `leg 1 ${r.spath.s1 ? '✓ good' : '✗ weak'}${r.spath.st === 2 ? ` · leg 2 ${r.spath.s2 ? '✓ good' : '✗ weak'}` : ' · leg 2 not yet (no HL2)'}\n`
+                      + `${r.spath.p} % of such LLs held the next 120 bars (20 years). Description only, not an entry.` : ''}>
+                    {r.spath ? (
+                      <span>
+                        <span className={r.spath.st === 2 && r.spath.s1 && r.spath.s2 ? 'text-emerald-300 font-bold'
+                          : r.spath.s1 || r.spath.s2 ? 'text-emerald-400/80' : 'text-rose-300/70'}>
+                          {r.spath.st === 2 ? `${r.spath.s1 ? '✓' : '✗'}${r.spath.s2 ? '✓' : '✗'}` : `1${r.spath.s1 ? '✓' : '✗'}`}{r.spath.p}
+                        </span>
+                        <span className="text-md-on-surface-var/40">·{r.spath.age}d</span>
                       </span>
                     ) : <span className="text-gray-700">—</span>}
                   </td>
