@@ -1,0 +1,101 @@
+[   38s] baseline any high pivot holds % {'MINE': 15.2, 'VERIFY': 14.1, 'HOLDOUT': 16.5} A2 {'MINE': -0.1, 'VERIFY': -0.1, 'HOLDOUT': -0.1}
+[   39s] HH → LH1 events 343738 {'REAL top': 96956, 'FAKE': 233892, 'no 120 bars': 12890, 'too short': 0}
+[   39s] after an LH1, the next high pivot is (%): {'MINE': {'LH2': 47.5, 'above_LH1_below_HH': 25.5, 'above_HH': 26.8, 'EQ_or_none': 0.2}, 'VERIFY': {'LH2': 46.6, 'above_LH1_below_HH': 25.8, 'above_HH': 27.4, 'EQ_or_none': 0.2}, 'HOLDOUT': {'LH2': 49.7, 'above_LH1_below_HH': 25.6, 'above_HH': 24.5, 'EQ_or_none': 0.2}}
+[   39s] STAGE 1 real top % {'MINE': 29.7, 'VERIFY': 27.7, 'HOLDOUT': 31.8} by distance [13.2, 25.2, 47.6] A2 all {'MINE': -0.1, 'VERIFY': 0.0, 'HOLDOUT': -0.1}
+[   39s]   A2 real vs fake (hindsight): {'MINE': [-7.9, 3.2], 'VERIFY': [-9.2, 3.5], 'HOLDOUT': [-9.4, 4.3]}
+[   39s]   typical path (median REAL vs FAKE): {'bars_HH_to_L1': [6.0, 5.0], 'bars_L1_to_LH1': [3.0, 3.0], 'drop1_atr': [4.169, 3.064], 'bounce1': [0.546, 0.71], 'lh1_below_hh_atr': [1.826, 0.841], 'vol_drop1_vs_bounce1': [1.161, 1.138], 'vol_HH_bar': [1.169, 1.101], 'downclose_share_drop1': [0.75, 0.75], 'upclose_share_bounce1': [0.667, 0.667], 'gapdown_bars_drop1': [0.0, 0.0]}
+[   39s]   features stage 1 (matched top−bottom tercile, 9 strata M/V/H | 27 strata M/V/H): {'bars_HH_to_L1': (3.9, 5.3, 2.9, '|', 1.2, 3.3, 1.1, False), 'bars_L1_to_LH1': (-0.4, 2.0, -0.4, '|', -2.2, 1.1, -1.5, False), 'drop1_atr': (9.1, 8.9, 8.8, '|', None, None, None, True), 'bounce1': (-7.8, -7.0, -9.0, '|', -7.1, -6.2, -8.0, True), 'lh1_below_hh_atr': (8.1, 10.3, 12.0, '|', 6.5, 12.0, 14.6, True), 'vol_drop1_vs_bounce1': (0.5, 1.3, 2.1, '|', 0.1, 0.7, 1.6, False), 'vol_HH_bar': (4.0, 3.9, 5.2, '|', 3.7, 3.5, 4.9, True), 'downclose_share_drop1': (-0.4, 0.2, 0.9, '|', -0.7, -0.1, 0.7, False), 'upclose_share_bounce1': (-0.4, -0.3, -0.4, '|', -1.1, -0.9, -0.7, False), 'gapdown_bars_drop1': (None, None, None, '|', None, None, None, False)}
+[   39s]   bounce-1 first 50 % touch → real %: {'MINE': {'never': [47.8, 29369], 'bar1': [20.3, 37902], 'bar2': [23.3, 18632], 'bar3': [25.5, 11100], 'bar4+': [29.2, 15366]}, 'VERIFY': {'never': [45.8, 34451], 'bar1': [17.9, 45603], 'bar2': [21.4, 21799], 'bar3': [24.5, 12331], 'bar4+': [27.3, 18823]}, 'HOLDOUT': {'never': [49.3, 20625], 'bar1': [21.6, 22227], 'bar2': [24.7, 11318], 'bar3': [26.7, 6397], 'bar4+': [29.6, 9790]}} | bar1-2 vs never {'MINE': -8.1, 'VERIFY': -7.6, 'HOLDOUT': -10.7}
+[   39s] BRANCHES after LH1: {'LH2': {'own_high_holds_%': {'MINE': 14.7, 'VERIFY': 13.5, 'HOLDOUT': 15.4}, 'vs_any_high_pivot_same_distance_pp': {'MINE': -0.2, 'VERIFY': -0.1, 'HOLDOUT': -0.4}, 'HH_holds_%': {'MINE': 43.2, 'VERIFY': 40.5, 'HOLDOUT': 43.8}, 'A2': {'MINE': 0.1, 'VERIFY': -0.1, 'HOLDOUT': -0.1}}, 'above LH1, below HH': {'own_high_holds_%': {'MINE': 14.7, 'VERIFY': 13.6, 'HOLDOUT': 16.3}, 'vs_any_high_pivot_same_distance_pp': {'MINE': -0.4, 'VERIFY': -0.4, 'HOLDOUT': -0.1}, 'HH_holds_%': {'MINE': 30.0, 'VERIFY': 28.5, 'HOLDOUT': 32.6}, 'A2': {'MINE': 0.0, 'VERIFY': -0.0, 'HOLDOUT': -0.1}}, 'above HH (new high)': {'own_high_holds_%': {'MINE': 15.2, 'VERIFY': 14.0, 'HOLDOUT': 16.9}, 'vs_any_high_pivot_same_distance_pp': {'MINE': -0.7, 'VERIFY': -0.7, 'HOLDOUT': -0.4}, 'HH_holds_%': {'MINE': 6.4, 'VERIFY': 5.8, 'HOLDOUT': 7.1}, 'A2': {'MINE': -0.4, 'VERIFY': 0.1, 'HOLDOUT': 0.3}}}
+[   40s] FIRST CHECK (LH2 state vs LH1 state, same distance × HH number): {'MINE': {'LH1_stage_real_%': 29.7, 'LH2_stage_real_%': 43.2, 'LH2_minus_LH1_same_distance_pp': 0.9, 'median_distance_atr': [2.6, 4.1]}, 'VERIFY': {'LH1_stage_real_%': 27.7, 'LH2_stage_real_%': 40.5, 'LH2_minus_LH1_same_distance_pp': 1.5, 'median_distance_atr': [2.6, 4.0]}, 'HOLDOUT': {'LH1_stage_real_%': 31.8, 'LH2_stage_real_%': 43.8, 'LH2_minus_LH1_same_distance_pp': 0.5, 'median_distance_atr': [2.8, 4.2]}}
+[   40s] STAGE 2 real top % {'MINE': 43.2, 'VERIFY': 40.5, 'HOLDOUT': 43.8} LH1 holds % {'MINE': 29.8, 'VERIFY': 27.7, 'HOLDOUT': 30.2} by distance [22.2, 39.7, 64.3] A2 all {'MINE': 0.1, 'VERIFY': -0.1, 'HOLDOUT': -0.1}
+[   40s]   typical path (median REAL vs FAKE): {'bars_HH_to_L1': [6.0, 5.0], 'bars_L1_to_LH1': [3.0, 3.0], 'drop1_atr': [3.864, 3.085], 'bounce1': [0.593, 0.715], 'lh1_below_hh_atr': [1.502, 0.831], 'vol_drop1_vs_bounce1': [1.132, 1.119], 'vol_HH_bar': [1.152, 1.103], 'downclose_share_drop1': [0.75, 0.75], 'upclose_share_bounce1': [0.667, 0.667], 'gapdown_bars_drop1': [0.0, 0.0], 'bars_LH1_to_L2': [6.0, 5.0], 'bars_L2_to_LH2': [3.0, 3.0], 'drop2_atr': [3.685, 2.967], 'l2_vs_l1_atr': [-1.419, -0.881], 'bounce2': [0.608, 0.722], 'lh2_below_lh1_atr': [1.36, 0.78], 'vol_drop2_vs_bounce2': [1.116, 1.109], 'vol_drop2_vs_drop1': [0.999, 0.965], 'vol_LH2_bar': [0.851, 0.85], 'downclose_share_drop2': [0.75, 0.75], 'bars_HH_to_LH2': [21.0, 18.0]}
+[   40s]   features stage 2 (9 strata M/V/H | 27 strata M/V/H): {'bars_HH_to_L1': (3.1, 4.2, 3.2, '|', 2.1, 3.4, 1.7, True), 'bars_L1_to_LH1': (-1.1, 1.8, -0.4, '|', -2.5, 1.3, -1.5, False), 'drop1_atr': (4.8, 3.4, 3.8, '|', None, None, None, True), 'bounce1': (-8.5, -7.9, -9.0, '|', -7.5, -6.8, -7.6, True), 'lh1_below_hh_atr': (6.4, 5.5, 7.2, '|', 7.0, 10.9, 9.4, True), 'vol_drop1_vs_bounce1': (0.3, 1.5, 1.9, '|', 0.2, 1.1, 1.6, False), 'vol_HH_bar': (4.7, 3.9, 5.3, '|', 4.5, 3.6, 5.1, True), 'downclose_share_drop1': (-1.3, -0.7, 0.0, '|', -1.6, -0.8, -0.1, False), 'upclose_share_bounce1': (-0.4, -0.2, -0.8, '|', -0.7, -0.4, -1.0, False), 'gapdown_bars_drop1': (None, None, None, '|', None, None, None, False), 'bars_LH1_to_L2': (2.8, 3.4, 2.3, '|', 4.3, 4.3, 3.9, False), 'bars_L2_to_LH2': (-2.4, 1.2, -0.5, '|', -2.4, 1.2, -0.4, False), 'drop2_atr': (1.0, -0.8, -4.2, '|', 3.5, 1.6, -0.1, False), 'l2_vs_l1_atr': (-2.6, -0.6, 1.4, '|', -2.0, -0.8, -1.1, False), 'bounce2': (-8.1, -7.0, -5.3, '|', -8.8, -7.6, -6.2, True), 'lh2_below_lh1_atr': (2.7, 2.5, -0.2, '|', 4.4, 5.7, 4.7, False), 'vol_drop2_vs_bounce2': (-0.9, -0.3, 1.2, '|', -1.0, -0.2, 1.2, False), 'vol_drop2_vs_drop1': (0.2, -2.1, -2.7, '|', 1.5, -0.7, -0.3, False), 'vol_LH2_bar': (-0.0, -1.5, -3.9, '|', 0.4, -1.2, -3.2, False), 'downclose_share_drop2': (-1.1, 1.0, -0.7, '|', -1.0, 1.1, -0.6, False), 'bars_HH_to_LH2': (5.6, 8.1, 4.4, '|', 3.9, 7.2, 2.4, True)}
+[   40s]   bounce-2 50 % touch: {'MINE': {'never': [58.9, 12358], 'bar1': [36.5, 17543], 'bar2': [38.1, 8853], 'bar3': [37.7, 5012], 'bar4+': [42.7, 6658]}, 'VERIFY': {'never': [56.4, 13979], 'bar1': [32.8, 20386], 'bar2': [34.1, 9983], 'bar3': [38.1, 5634], 'bar4+': [41.7, 8307]}, 'HOLDOUT': {'never': [56.8, 9219], 'bar1': [37.2, 10651], 'bar2': [38.9, 5680], 'bar3': [40.1, 3130], 'bar4+': [41.8, 4620]}} | bar1-2 vs never {'MINE': -8.0, 'VERIFY': -7.8, 'HOLDOUT': -5.4} | L2<L1 share 74.9 matched {'MINE': 0.4, 'VERIFY': -0.7, 'HOLDOUT': 0.4}
+[   40s] PROFILE selected on MINE: {'leg1': [('bounce1', 'low', [0.554, 0.778]), ('lh1_below_hh_atr', 'high', [0.611, 1.714])], 'leg2': [('bounce2', 'low', [0.561, 0.782]), ('bars_HH_to_LH2', 'high', [17.0, 23.0])]}
+[   40s] PROFILE read: {'both legs top-like': {'MINE': (73.5, 10.9, 0.1, 2703), 'VERIFY': (73.6, 14.9, -0.3, 3116), 'HOLDOUT': (70.4, 10.8, -0.5, 2053)}, 'leg 1 only': {'MINE': (57.0, 2.8, -0.0, 10943), 'VERIFY': (52.8, 1.8, -0.0, 12749), 'HOLDOUT': (56.1, 4.3, -0.3, 7956)}, 'leg 2 only': {'MINE': (58.3, 3.8, -0.0, 5196), 'VERIFY': (57.0, 4.9, -0.9, 5461), 'HOLDOUT': (55.7, 2.1, -0.1, 3242)}, 'neither': {'MINE': (33.4, -9.3, 0.2, 31582), 'VERIFY': (30.9, -9.3, 0.1, 36963), 'HOLDOUT': (34.3, -9.3, 0.0, 20049)}, 'both legs opposite (bounce-like)': {'MINE': (19.6, -7.0, 0.5, 2459), 'VERIFY': (19.1, -5.7, 0.1, 3082), 'HOLDOUT': (21.1, -7.4, -0.2, 1455)}}
+[   41s] lake join 330848 of 330848
+[  514s] STAGE 1 signal tests 8133 tangible 505 top-side 289 bounce-side 216
+[  514s]   T1 LH1 sig_bias_dn 29.3 37.2 41.8 n 270 406 283 q 0.0
+[  514s]   T1 LH1 combo_sig:↓BIAS 29.3 37.2 41.8 n 270 406 283 q 0.0
+[  514s]   T1 LH1 C:junk=3 23.3 31.8 39.5 n 383 587 679 q 0.0
+[  514s]   T1 HH v4:x_vol7_m6_sg3 22.7 22.2 35.4 n 209 801 619 q 0.0
+[  514s]   T1 HH T|VOL7|vol7_label=M6·σ3 22.7 22.2 35.2 n 209 801 613 q 0.0
+[  514s]   T1 LH1 combo_sig:CONS 22.0 27.0 37.8 n 499 712 356 q 0.0
+[  514s]   T1 L1 combo_sig:CONS 18.7 24.0 37.4 n 212 311 183 q 0.0
+[  514s]   T1 LH1 PHYS:K2D 27.4 21.5 16.8 n 1500 2281 940 q 0.0
+[  514s]   T1 HH sig_vol_20x 16.3 20.8 33.7 n 328 740 416 q 0.0
+[  514s]   T1 HH v4:vol_spike_20x 16.3 20.8 34.0 n 328 740 414 q 0.0
+[  514s]   T1 LH1 v4:x_phys_k2_d 27.4 21.5 16.3 n 1500 2281 876 q 0.0
+[  514s]   T1 L1 v4:x_vol7_m6_sg5 15.9 17.1 23.7 n 471 559 179 q 0.0
+[  514s]   T1 L1 T|VOL7|vol7_label=M6·σ5 15.9 17.1 23.2 n 471 559 185 q 0.0
+[  514s]   T1 LH1 T|v2|HOT 17.8 15.7 21.2 n 784 971 779 q 0.0
+[  514s]   T1 L1 sig_vol_20x 14.9 22.3 34.6 n 209 260 177 q 0.0
+[  514s]   T1 L1 v4:vol_spike_20x 14.9 22.3 35.1 n 209 260 174 q 0.0
+[  514s]   T1 LH1 P:dd60=0 15.3 14.7 15.3 n 22334 23224 18216 q 0.0
+[  514s]   T1 LH1 v4:_ph_k2 23.7 18.6 14.6 n 1742 2669 990 q 0.0
+[  514s]   T1 L1 v4:x_vol7_m6_sg4 14.5 23.0 26.5 n 238 336 100 q 0.0
+[  514s]   T1 LH1 T|RSI|rsi<30 22.0 19.2 14.5 n 3751 4978 2383 q 0.0
+[  514s]   T1 L1 T|VOL7|vol7_label=M6·σ4 14.5 23.0 26.4 n 238 336 101 q 0.0
+[  514s]   T1 LH1 v4:x_vol7_m5_sg3 14.1 15.1 28.6 n 635 943 374 q 0.0
+[  514s]   T1 LH1 T|VOL7|vol7_label=M5·σ3 14.1 15.1 28.1 n 635 943 382 q 0.0
+[  514s]   T1 LH1 sig_cisd_plus_struct 16.7 19.2 13.7 n 989 586 1334 q 0.0
+[  514s]   T1 HH v4:x_vol7_m6_sg4 13.7 21.2 26.5 n 329 573 202 q 0.0
+[  514s]   T1 HH T|VOL7|vol7_label=M6·σ4 13.7 21.2 26.3 n 329 573 201 q 0.0
+[  514s]   T1 LH1 v4:_ci_ps 16.7 19.2 13.6 n 989 586 1313 q 0.0
+[  514s]   T1 L1 v4:x_phys_k2_d 20.3 17.6 13.0 n 5039 6826 2530 q 0.0
+[  514s]   T1 L1 PHYS:K2D 20.3 17.6 12.9 n 5039 6826 2730 q 0.0
+[  514s]   T1 HH v4:x_phys_k2_d 22.7 19.5 12.7 n 850 1398 545 q 0.0
+[  514s]   T1 HH sig_cisd_cplus_minus 12.8 12.1 16.4 n 226 162 257 q 0.0
+[  514s]   T1 HH PHYS:K2D 22.7 19.5 11.9 n 850 1398 572 q 0.0
+[  514s]   T1 LH1 P:ret20=0 14.5 14.3 11.8 n 25405 26185 18166 q 0.0
+[  514s]   T1 HH v4:x_vol7_m6_sg5 11.1 17.2 23.9 n 642 962 319 q 0.0
+[  514s]   T1 HH T|VOL7|vol7_label=M6·σ5 11.1 17.2 23.5 n 642 962 327 q 0.0
+[  514s]   T1 HH sig_vol_10x 10.8 15.5 27.5 n 1279 1752 705 q 0.0
+[  514s]   T1 HH v4:vol_spike_10x 10.8 15.5 27.7 n 1279 1752 692 q 0.0
+[  514s]   T1 L1 v4:_ph_k2 16.5 14.4 10.7 n 6258 8593 3126 q 0.0
+[  514s]   T1 L1 T|v2|HOT 12.7 10.7 20.9 n 1069 1294 941 q 0.0
+[  514s]   T1 LH1 v4:vol7_mr_plus 10.3 12.8 25.5 n 922 1328 683 q 0.0
+[  515s] lake join 149238 of 149238
+[  690s] STAGE 2 signal tests 4543 tangible 374 top-side 142 bounce-side 232
+[  690s]   T2 LH2 sig_bias_dn 25.1 24.0 30.9 n 285 372 230 q 0.0
+[  690s]   T2 LH2 combo_sig:↓BIAS 25.1 24.0 30.9 n 285 372 230 q 0.0
+[  690s]   T2 L2 combo_sig:CONS 23.0 24.3 25.1 n 234 360 204 q 0.0
+[  690s]   T2 LH2 combo_sig:CONS 21.8 22.9 27.8 n 413 514 274 q 0.0
+[  690s]   T2 LH2 P:dd60=0 18.7 15.3 16.0 n 15925 15600 12391 q 0.0
+[  690s]   T2 L2 T|v2|HOT 16.3 16.3 14.5 n 548 538 401 q 0.0
+[  690s]   T2 L2 v4:_ph_acc 14.0 16.7 16.8 n 263 339 231 q 0.0
+[  690s]   T2 L2 PHYS:W:ACC-TR 14.0 16.7 16.4 n 263 339 235 q 0.0
+[  690s]   T2 L2 wyc_phase:ACC_TR 13.9 16.8 17.2 n 262 343 231 q 0.0
+[  690s]   T2 LH2 T|v2|HOT 13.5 17.0 17.3 n 536 537 425 q 0.0
+[  690s]   T2 LH2 T|ACC-exit|BO_LATE 13.4 18.4 20.5 n 463 698 370 q 0.0
+[  690s]   T2 LH2 wyc_phase:ACC_TR 12.9 18.7 21.6 n 352 452 295 q 0.0
+[  690s]   T2 LH2 v4:_ph_acc 12.9 18.7 21.0 n 352 452 288 q 0.0
+[  690s]   T2 LH2 PHYS:W:ACC-TR 12.9 18.7 21.4 n 352 452 296 q 0.0
+[  690s]   T2 L2 T|ACC-exit|BO_LATE 12.7 14.0 16.0 n 352 532 293 q 0.0
+[  690s]   T2 LH2 v4:_ph_k2 12.9 11.5 12.1 n 1130 1445 601 q 0.0
+[  690s]   T2 LH2 v4:x_phys_k2_d 13.0 11.5 12.2 n 1124 1436 595 q 0.0
+[  690s]   T2 LH2 P:ret60=0 13.7 11.9 11.4 n 14685 14524 10903 q 0.0
+[  690s]   T2 LH2 T|〰 FURIE|〰99 11.3 16.5 15.3 n 331 414 218 q 0.0002
+[  690s]   T2 LH2 C:atrq=4 15.4 10.8 13.2 n 11826 11145 8932 q 0.0
+[  690s]   T2 LH2 sig_vol_10x 10.6 12.6 17.2 n 232 229 92 q 0.004
+[  690s]   T2 LH2 v4:vol_spike_10x 10.6 12.6 17.7 n 232 229 91 q 0.004
+[  690s]   T2 LH2 PHYS:K2D 13.0 11.5 10.6 n 1124 1436 654 q 0.0
+[  690s]   T2 LH2 sig_cisd_plus_struct 10.5 16.7 11.4 n 863 430 1158 q 0.0
+[  690s]   T2 LH2 v4:_ci_ps 10.5 16.7 11.6 n 863 430 1141 q 0.0
+[  690s]   T2 LH2 v4:x_vol7_m5_sg3 10.4 12.0 22.6 n 230 275 103 q 0.0055
+[  690s]   T2 LH2 T|VOL7|vol7_label=M5·σ3 10.4 12.0 21.8 n 230 275 104 q 0.0055
+[  690s]   T2 LH2 T|v2|WATCH -12.4 -11.0 -10.3 n 39598 48454 21266 q 0.0
+[  690s]   T2 LH2 sig_conso -12.4 -10.5 -10.1 n 39723 48616 21329 q 0.0
+[  690s]   T2 LH2 combo_sig:CONSO -12.4 -10.5 -10.1 n 39723 48616 21329 q 0.0
+[  690s]   T2 L2 T|〰 FURIE|〰99 10.0 13.4 10.8 n 417 559 253 q 0.0002
+[  690s]   T2 LH2 T|RSI|rsi<30 12.5 12.4 9.8 n 3456 4166 2061 q 0.0
+[  690s]   T2 L2 v4:vol7_mr_plus 9.7 10.4 17.2 n 437 491 190 q 0.0002
+[  690s]   T2 L2 T|VOL7|vol7_cons=MR+ 9.7 10.4 16.7 n 437 491 196 q 0.0002
+[  690s]   T2 L2 T|VOL7|vol7_marks=MR+ 9.7 10.4 16.7 n 437 491 196 q 0.0002
+[  690s]   T2 L2 T|VOL7|vol7_mr_plus 9.7 10.4 16.7 n 437 491 196 q 0.0002
+[  690s]   T2 LH2 📶W:IB↑q4 11.0 14.4 9.4 n 204 240 78 q 0.0059
+[  690s]   T2 L2 T|v2|WATCH -9.9 -9.4 -10.3 n 37627 46346 20038 q 0.0
+[  690s]   T2 L2 v4:x_vol7_m5_sg3 9.3 10.9 18.7 n 301 365 106 q 0.004
+[  690s]   T2 LH2 T|UDN★|lbal_colour_src=1d -21.6 -21.2 -9.3 n 50334 58075 25357 q 0.0
+[  690s] done
