@@ -1,115 +1,172 @@
-"""BOTTOM_FINGERPRINT_V1 — spec sealed; stage 'frame' builds the cache, 'run' computes MINE+VERIFY (VERIFY read once)."""
-import os, sys, json, hashlib, time
-import numpy as np, pandas as pd, duckdb, pyarrow.parquet as pq, pyarrow.compute as pc
-H = os.path.dirname(os.path.abspath(__file__)); S = os.path.dirname(H); R = "/Users/sachoki/Desktop/sachoki-desktop"
-SEAL = hashlib.sha256(open(f"{H}/spec.json", "rb").read()).hexdigest()[:16]; assert SEAL == sys.argv[1], SEAL
-STAGE = sys.argv[2]
-sys.path.insert(0, f"{R}/backend")
-from studio.paths import db_path
-from studio.db import UNIVERSE_PRIORITY_SQL as U
-t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:5.0f}s]", *a, flush=True)
-cache = f"{H}/frame.parquet"
-if STAGE == "frame":
-    a = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
-    tk = [r[0] for r in a.execute("SELECT DISTINCT ticker FROM bars WHERE universe='sp500'").fetchall()]
-    D = a.execute(f"""SELECT ticker, CAST(date AS VARCHAR)[:10] d, low l, close c, atr_14 atr, coalesce(bar_line5,'') l5
-        FROM bars WHERE ticker IN (SELECT DISTINCT ticker FROM bars WHERE universe='sp500') AND universe<>'index'
-        QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY {U}) = 1 ORDER BY ticker, date""").fetchdf()
-    Kf = a.execute(f"""SELECT ticker, CAST(date AS VARCHAR)[:10] d FROM bars WHERE close>=5 AND universe<>'index'
-      QUALIFY row_number() OVER (PARTITION BY ticker,date ORDER BY {U})=1 ORDER BY ticker,date""").fetchdf()
-    a.close(); log("db rows", len(D), "tickers", D.ticker.nunique())
-    g = D.groupby("ticker", sort=False)
-    prev10 = g.l.transform(lambda s: s.shift(1).rolling(10, min_periods=10).min())
-    D["cand"] = D.l < prev10
-    fmin5 = g.l.transform(lambda s: s[::-1].rolling(5, min_periods=5).min()[::-1].shift(-1))
-    fmax20 = g.c.transform(lambda s: s[::-1].rolling(20, min_periods=20).max()[::-1].shift(-1))
-    D["y"] = ((fmin5 > D.l) & (fmax20 >= D.l + 2 * D.atr)).astype(float)
-    D.loc[fmin5.isna() | fmax20.isna() | D.atr.isna(), "y"] = np.nan
-    hi20 = g.c.transform(lambda s: s.rolling(20, min_periods=20).max()); lo20 = g.l.transform(lambda s: s.rolling(20, min_periods=20).min())
-    D["pos20"] = (D.c - lo20) / (hi20 - lo20); D["atrp"] = D.atr / D.c
-    D["r2x"] = D.l5.str.contains("R2X").astype(np.int8)
-    D = D[D.cand & (D.c >= 21) & (D.d >= "2021-10-01")].drop(columns=["cand", "l5"]).reset_index(drop=True)
-    log("candidates", len(D), "censored", int(D.y.isna().sum()))
-    T = pq.read_table(f"{S}/turn_sig/frame.parquet", filters=[("ticker", "in", tk)]).to_pandas()
-    T = T.drop(columns=["c", "pp", "pos20", "xbook"]) if "xbook" in T.columns else T
-    D = D.merge(T, on=["ticker", "d"], how="left"); log("signals joined", D.shape)
-    CS = pd.read_parquet(f"{S}/conf_oos/scored.parquet", columns=["d", "hav", "xbook", "conf_mine"])
-    ix = CS.index.to_numpy(); assert (Kf.d.to_numpy()[ix] == CS.d.astype(str).str[:10].to_numpy()).mean() > 0.999
-    CS["ticker"] = Kf.ticker.to_numpy()[ix]; CS["d"] = CS.d.astype(str).str[:10]
-    D = D.merge(CS[CS.hav][["ticker", "d", "xbook", "conf_mine"]], on=["ticker", "d"], how="left")
-    TP = pd.read_parquet(f"{R}/data/turn_pct.parquet", columns=["ticker", "date", "turn_plus"]); TP["d"] = TP.date.astype(str).str[:10]
-    D = D.merge(TP[["ticker", "d", "turn_plus"]], on=["ticker", "d"], how="left")
-    MR = pd.read_parquet(f"{R}/data/mtf_rev_signals.parquet"); MR["d"] = MR.date.astype(str).str[:10]
-    MR["echo"] = (MR.rev_4h.fillna(False).astype(bool) & MR.rev_1h.fillna(False).astype(bool) & MR.mature_4h & MR.mature_1h).astype(np.int8)
-    D = D.merge(MR[["ticker", "d", "echo"]], on=["ticker", "d"], how="left")
-    D.to_parquet(cache, index=False); log("frame cached", D.shape); sys.exit()
+"""BOTTOM_FINGERPRINT_V1 — descriptive mining (no returns): which app signals (Analytics lake atoms, 2004-26) present between a deep
+low and its first HL1 go with bottoms that HOLD (V or retest) vs bottoms that FAIL? User 2026-12-09 ("warmatebul SemtxvevebSi romeli
+signalebebis ertoblioba gvaqvs xolme chveni appidan"), 5-line plan approved ("ki, daiwye").
 
-D = pd.read_parquet(cache)
-sigcols = [c for c in D.columns if c.startswith(("sig_", "T=", "Z=", "L=", "VOL=", "U=", "DN=", "EDGE=")) or c in
-           ("bo_up","bx_up","be_up","vbo_up","fbo_bull","fbo_bear","load","bf_buy","bf_sell","rocket","hilo_buy","best_long","tz_bull",
-            "w2_sc","w2_ar","w2_st","w2_spring","w2_sos","w2_jac","w2_lps","w2_evr","w2_accum","w2_break","wt_sos","wt_spring","wt_lps","wt_evr",
-            "ad_fresh","ad_cluster","prebreak_prime","prebreak_ready","prebreak_watch","pb_lvbo","pb_wvf_confirm","pb_pp_rtv","pb_fly_cd_c",
-            "pb_follow_confirm","wyc_spring","wyc_sos","wyc_in_tr","wyc_sow")]
-for c in sigcols: D[c] = D[c].fillna(0).astype(np.int8)
-edge_any = (D[[c for c in sigcols if c.startswith("EDGE=")]].sum(1) > 0).astype(np.int8)
-X = {"CONF>=10": (D.conf_mine.fillna(-99) >= 10).astype(np.int8), "TURNP>=50": (D.turn_plus.fillna(-1) >= 50).astype(np.int8), "R2X": D.r2x, "REV_ECHO": D.echo.fillna(0).astype(float).astype(np.int8)}
-X["V1 ZRT&R2X"] = D["EDGE=ZRT"] & X["R2X"]; X["V2 T3RS&ZRT"] = D["EDGE=🎯T3-RS-Dip"] & D["EDGE=ZRT"]
-X["V3 R2X&CONF"] = X["R2X"] & X["CONF>=10"]; X["V4 ECHO&ZRT"] = X["REV_ECHO"] & D["EDGE=ZRT"]
-X["V5 CONF&EDGE"] = X["CONF>=10"] & edge_any; X["V6 ZRT&ECHO&CONF"] = D["EDGE=ZRT"] & X["REV_ECHO"] & X["CONF>=10"]
-for k, v in X.items(): D[k] = v.astype(np.int8)
-D = D[D.y.notna()].reset_index(drop=True)
-d = D.d.to_numpy(); yr = np.array([x[:4] for x in d]); MINE = (d <= "2023-12-31"); VER = ~MINE
-pq_ = np.quantile(D.pos20[MINE].dropna(), [.2, .4, .6, .8]); aq = np.quantile(D.atrp[MINE].dropna(), [1/3, 2/3])
-D["st"] = np.digitize(D.pos20.fillna(0), pq_) * 100 + np.digitize(D.atrp.fillna(0), aq) * 10 + (yr.astype(int) - 2021)
-y = D.y.to_numpy(); xb = D.xbook.to_numpy(); st = D.st.to_numpy(); tk = D.ticker.to_numpy()
-days, dix = np.unique(d, return_inverse=True)
-base = {}
-for name, m in (("MINE", MINE), ("VER", VER)):
-    e = pd.Series(y[m]).groupby(st[m]).mean(); base[name] = pd.Series(st).map(e).to_numpy()
-for yy in ("2022", "2023", "2024", "2025", "2026"):
-    m = yr == yy; e = pd.Series(y[m]).groupby(st[m]).mean(); base[yy] = pd.Series(st).map(e).to_numpy()
-cells = [c for c in sigcols if D.loc[MINE, c].sum() >= 300] + list(X)
-k = len(cells); Q = 0.05 / k / 2 * 100; rng = np.random.default_rng(1012)
-log("candidates", len(D), "MINE", int(MINE.sum()), "VERIFY", int(VER.sum()), "base rate MINE %.3f VER %.3f" % (y[MINE].mean(), y[VER].mean()), "k =", k)
-def lift(mask, bname):
-    e = base[bname]; s = mask & np.isfinite(e)
-    return y[s].sum() / max(e[s].sum(), 1e-9)
-def lift_ci(mask, bname):
-    e = base[bname]; s = mask & np.isfinite(e)
-    ys = np.bincount(dix[s], weights=y[s], minlength=len(days)); es = np.bincount(dix[s], weights=e[s], minlength=len(days))
-    keep = es > 0; ys, es = ys[keep], es[keep]
-    I = rng.integers(0, len(ys), (1000, len(ys))); bs = ys[I].sum(1) / es[I].sum(1)
-    return np.percentile(bs, [Q, 100 - Q])
-def xdiff(mask, win):
-    """same-stratum xbook diff (cell − rest), weighted; day-clustered CI."""
-    ok = win & np.isfinite(xb); Z = pd.DataFrame({"st": st[ok], "g": mask[ok].astype(int), "x": xb[ok], "dd": dix[ok]})
-    scs, sidx = np.unique(Z.st, return_inverse=True); dd, ddx = np.unique(Z.dd, return_inverse=True)
-    ss = np.zeros((len(dd), len(scs), 2)); nn = np.zeros_like(ss)
-    np.add.at(ss, (ddx, sidx, Z.g), Z.x); np.add.at(nn, (ddx, sidx, Z.g), 1)
-    def est(Sx, Nx):
-        mA = Sx[..., 1] / np.maximum(Nx[..., 1], 1); mB = Sx[..., 0] / np.maximum(Nx[..., 0], 1)
-        w = np.where((Nx[..., 1] > 0) & (Nx[..., 0] > 0), Nx[..., 1] * Nx[..., 0] / np.maximum(Nx[..., 1] + Nx[..., 0], 1), 0)
-        return ((mA - mB) * w).sum(-1) / np.maximum(w.sum(-1), 1e-12)
-    pt = est(ss.sum(0), nn.sum(0)); I = rng.integers(0, len(ss), (300, len(ss)))
-    bs = np.array([est(ss[i].sum(0), nn[i].sum(0)) for i in I]); lo, hi = np.percentile(bs, [Q, 100 - Q])
-    return pt * 100, lo * 100, hi * 100
-rows = []
-for c in cells:
-    m = D[c].to_numpy().astype(bool)
-    nM, nV = int((m & MINE).sum()), int((m & VER).sum())
-    r = {"cell": c, "nM": nM, "nV": nV, "rawM": y[m & MINE].mean() if nM else np.nan, "liftM": lift(m & MINE, "MINE") if nM else np.nan}
-    if nV >= 20:
-        lo, hi = lift_ci(m & VER, "VER"); r.update(rawV=y[m & VER].mean(), liftV=lift(m & VER, "VER"), lo=lo, hi=hi)
-        for yy in ("2022", "2023", "2024", "2025", "2026"): r[yy] = lift(m & (yr == yy), yy) if (m & (yr == yy)).sum() >= 20 else np.nan
-        r["flood"] = pd.Series(tk[m & VER]).value_counts(normalize=True).iloc[0]
-        r["xdV"], r["xlo"], r["xhi"] = xdiff(m, VER)
-        yrs = [r[yy] for yy in ("2022", "2023", "2024", "2025", "2026") if np.isfinite(r[yy])]
-        r["PASS"] = bool(lo > 1 and sum(v > 1 for v in yrs) >= 4 and nV >= 200 and r["flood"] <= 0.2)
-        r["ANTI"] = bool(hi < 1 and sum(v < 1 for v in yrs) >= 4 and nV >= 200 and r["flood"] <= 0.2)
-    rows.append(r)
-T = pd.DataFrame(rows); T.to_parquet(f"{H}/result.parquet", index=False)
-T = T.sort_values("liftV", ascending=False)
-pd.set_option("display.width", 260); pd.set_option("display.max_rows", 500)
-print("k =", k, "Q% =", round(Q, 4)); print(T.round(3).to_string(index=False))
-print("PASS", int(T.PASS.sum()), "ANTI", int(T.ANTI.sum()))
-json.dump({"k": k, "n_cand": len(D), "base_M": float(y[MINE].mean()), "base_V": float(y[VER].mean()), "PASS": int(T.PASS.sum()), "ANTI": int(T.ANTI.sum())}, open(f"{H}/summary.json", "w"), indent=1)
+Events = research_out/v_vs_retest_v1 (deep low: typed LL, lowest low of 120 bars, ≤ 75 % of the 250-bar high; HL1 that directly
+follows; target max(last pivot high, low + 4 ATR); zone low + 1 ATR; 120 bars). Kept: V / RETEST (= success) and FAIL; NONE and
+PRE_BROKEN (target hit before the HL1 confirmed — the outcome is already known at the state time) are dropped.
+Atom present = in any bar from the low L to the HL1 confirmation bar c (all knowable at c); dense P:/C: atoms = their value at c.
+Only atoms with a hist history (coverage.hist). Events are joined to lake rows by (ticker, date) (match rate logged).
+Pre-registered (written before the run):
+  single atom: MINE (c in 2004-12) lift = P(success | present) − P(success | absent) ≥ +8 pp (≤ −8 for a FAILURE fingerprint)
+  with BH-FDR q ≤ 0.10 over all MINE-tested atoms (n present ≥ 100), AND VERIFY (2013-21) lift ≥ +5 pp same sign, n ≥ 100,
+  AND inside each HL1-height tercile (V_VS_RETEST cuts 0.5518 / 1.3032 ATR, MINE + VERIFY pooled) lift ≥ +3 pp same sign,
+  AND liquid-500 events (MINE + VERIFY pooled) lift ≥ +3 pp same sign. HOLDOUT 2022-26 reported only.
+  pairs: the 50 atoms with the largest MINE |lift| (n ≥ 100) → all 1,225 pairs (both present), same rule, own FDR family;
+  a pair's interaction = its lift − the larger single lift (reported).
+usage (repo root): nice -n 10 backend/.venv/bin/python research_out/bottom_fingerprint_v1/run.py
+"""
+import json
+import os
+import sys
+import time
+from itertools import combinations
+
+import numpy as np
+import pandas as pd
+
+H = os.path.dirname(os.path.abspath(__file__)); RO = os.path.dirname(H)
+sys.path.insert(0, f"{RO}/v_vs_retest_v1")
+import run as VR  # noqa: E402
+
+LAKE_A = "/Volumes/QUANT_RESEARCH/source_data/analytics_lake/atoms"
+t0 = time.time()
+log = lambda *a: print(f"[{time.time() - t0:5.0f}s]", *a, flush=True)
+CUTS_H = [0.5518, 1.3032]
+WIN = {"MINE": ("2004", "2012"), "VERIFY": ("2013", "2021"), "HOLDOUT": ("2022", "2026")}
+
+
+def bh(p):
+    p = np.asarray(p, float); n = len(p); o = np.argsort(p); q = np.empty(n)
+    r = p[o] * n / (np.arange(n) + 1); q[o] = np.minimum.accumulate(r[::-1])[::-1]
+    return np.minimum(q, 1.0)
+
+
+def ztest(s1, n1, s0, n0):
+    from math import erf, sqrt
+    if n1 == 0 or n0 == 0:
+        return 1.0
+    p = (s1 + s0) / (n1 + n0)
+    se = sqrt(max(p * (1 - p) * (1 / n1 + 1 / n0), 1e-12))
+    z = (s1 / n1 - s0 / n0) / se
+    return 2 * (1 - 0.5 * (1 + erf(abs(z) / sqrt(2))))
+
+
+def main():
+    bk = VR.Book21(first="2004-01-02", last="2026-10-28")
+    tk = bk.tk; starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; ends = np.r_[starts[1:], len(tk)]
+    dv = bk.c * bk.B.avg_vol_20d.to_numpy(float)
+    rk = pd.Series(np.where(bk.ok, dv, np.nan)).groupby(bk.D).rank(ascending=False, method="first").to_numpy()
+    L5 = bk.ok & (rk <= 500)
+    oL, oH, oC, oB, oR = VR.events(bk.h, bk.l, starts, ends)
+    atrL = bk.atrp[oL] * bk.c[oL]; zone = bk.l[oL] + atrL; tgt = np.maximum(bk.h[oB], bk.l[oL] + 4 * atrL)
+    res, when = VR.outcomes(bk.h, bk.l, bk.ends_of, oL, oC, tgt, zone)
+    keep = bk.ok[oC] & np.isin(res, (1, 2, 3))
+    oL, oC, oH, res = oL[keep], oC[keep], oH[keep], res[keep]
+    succ = res != 3
+    yr = bk.D[oC].astype("U4"); liq = L5[oC]
+    h3 = np.digitize((bk.l[oH] - bk.l[oL]) / (bk.atrp[oL] * bk.c[oL]), CUTS_H)
+    win = {w: (yr >= a) & (yr <= b) for w, (a, b) in WIN.items()}
+    log("events kept", len(oL), "success", int(succ.sum()), {w: int(m.sum()) for w, m in win.items()}, "liquid-500", int(liq.sum()))
+    # ── lake join: the lake (built nightly) has more rows than this Book21 frame, so rows are matched by (ticker, date) through
+    #    the lake's own bars_1d.parquet file row numbers; a window counts only if both ends match and span the same bar count.
+    import duckdb
+    ev = pd.DataFrame({"k": np.arange(len(oL)), "tkL": bk.tk[oL], "dL": bk.D[oL], "dC": bk.D[oC], "span": oC - oL})
+    con = duckdb.connect()
+    con.register("ev", ev)
+    lake = "/Volumes/QUANT_RESEARCH/source_data/analytics_lake/bars_1d.parquet"
+    J = con.execute(f"""WITH b AS (SELECT ticker, CAST(d AS VARCHAR) d, file_row_number AS rid FROM read_parquet('{lake}', file_row_number = true)
+                          WHERE ticker IN (SELECT DISTINCT tkL FROM ev))
+                        SELECT ev.k, l.rid AS rL, c.rid AS rC FROM ev
+                        JOIN b l ON l.ticker = ev.tkL AND l.d = ev.dL
+                        JOIN b c ON c.ticker = ev.tkL AND c.d = ev.dC""").fetchdf()
+    con.close()
+    rL = np.full(len(oL), -1, np.int64); rC = np.full(len(oL), -1, np.int64)
+    rL[J.k.to_numpy()] = J.rL.to_numpy(); rC[J.k.to_numpy()] = J.rC.to_numpy()
+    okj = (rL >= 0) & (rC >= 0) & ((rC - rL) == (oC - oL))
+    log("lake join: matched", int(okj.sum()), "of", len(oL), f"({okj.mean() * 100:.2f} %)",
+        "| by window", {w: round(float(okj[m].mean()) * 100, 2) for w, m in win.items()})
+    oL, oC, oH, res, succ, yr, liq, h3, rL, rC = (x[okj] for x in (oL, oC, oH, res, succ, yr, liq, h3, rL, rC))
+    win = {w: m[okj] for w, m in win.items()}
+    meta = json.load(open(f"{LAKE_A}/atoms.json"))
+    names = meta["names"]; cov = meta["coverage"]; indptr = np.load(f"{LAKE_A}/indptr.npy"); rows = np.load(f"{LAKE_A}/rows.npy", mmap_mode="r")
+    two_era = set(meta.get("two_era", []))
+    # ── presence matrix (events × atoms), sparse atoms: any lake row in [L, c]
+    cols, keys = [], []
+    for j, nm in enumerate(names):
+        if not (cov.get(nm) or {}).get("hist"):
+            continue
+        R = np.asarray(rows[indptr[j]:indptr[j + 1]])
+        if len(R) < 500:
+            continue
+        pres = np.searchsorted(R, rC, side="right") > np.searchsorted(R, rL, side="left")
+        if pres.sum() >= 100:
+            cols.append(pres); keys.append(nm)
+    dn = sorted(f[:-4] for f in os.listdir(f"{LAKE_A}/dense") if f.endswith(".npy"))
+    for nm in dn:
+        x = np.load(f"{LAKE_A}/dense/{nm}.npy", mmap_mode="r")
+        v = np.asarray(x[rC])
+        for val in sorted(set(v.tolist()) - {-1}):
+            pres = v == val
+            if pres.sum() >= 100:
+                cols.append(pres); keys.append(f"{nm}={val}")
+    P = np.column_stack(cols); log("atoms tested", P.shape[1], "(sparse hist + dense values, ≥ 100 events)")
+
+    def lift(pres, m):
+        a = m & pres; b = m & ~pres
+        n1, n0 = int(a.sum()), int(b.sum())
+        if n1 == 0 or n0 == 0:
+            return None, n1, 1.0
+        s1, s0 = int(succ[a].sum()), int(succ[b].sum())
+        return (s1 / n1 - s0 / n0) * 100, n1, ztest(s1, n1, s0, n0)
+
+    def evaluate(pres_list, labels, family):
+        mi = [lift(p, win["MINE"]) for p in pres_list]
+        tested = [i for i, (l_, n1, _) in enumerate(mi) if l_ is not None and n1 >= 100]
+        q = np.ones(len(pres_list)); q[tested] = bh([mi[i][2] for i in tested])
+        out = []
+        dec = win["MINE"] | win["VERIFY"]
+        for i in tested:
+            lm, nm_, _ = mi[i]
+            lv, nv, _ = lift(pres_list[i], win["VERIFY"])
+            lh, nh, _ = lift(pres_list[i], win["HOLDOUT"])
+            th = [lift(pres_list[i], dec & (h3 == t))[0] for t in range(3)]
+            ll, nl, _ = lift(pres_list[i], dec & liq)
+            sg = 1 if lm > 0 else -1
+            ok = (abs(lm) >= 8 and q[i] <= 0.10 and lv is not None and sg * lv >= 5 and nv >= 100
+                  and all(t is not None and sg * t >= 3 for t in th) and ll is not None and sg * ll >= 3)
+            out.append({"atom": labels[i], "mine_lift": round(lm, 1), "mine_n": nm_, "q": round(float(q[i]), 4),
+                        "verify_lift": None if lv is None else round(lv, 1), "verify_n": nv,
+                        "holdout_lift": None if lh is None else round(lh, 1), "holdout_n": nh,
+                        "h_terciles": [None if t is None else round(t, 1) for t in th],
+                        "liquid500_lift": None if ll is None else round(ll, 1), "liquid500_n": nl,
+                        "two_era": labels[i] in two_era, "passes": bool(ok), "side": "success" if sg > 0 else "failure"})
+        log(family, "tested", len(tested), "pass", sum(o["passes"] for o in out))
+        return out
+
+    singles = evaluate([P[:, i] for i in range(P.shape[1])], keys, "singles")
+    top = sorted([o for o in singles], key=lambda o: -abs(o["mine_lift"]))[:50]
+    idx = {k: i for i, k in enumerate(keys)}
+    pair_pres, pair_lab = [], []
+    for a, b in combinations([o["atom"] for o in top], 2):
+        pair_pres.append(P[:, idx[a]] & P[:, idx[b]]); pair_lab.append(f"{a} & {b}")
+    pairs = evaluate(pair_pres, pair_lab, "pairs")
+    sl = {o["atom"]: o["mine_lift"] for o in singles}
+    for o in pairs:
+        a, b = o["atom"].split(" & ")
+        o["interaction_mine"] = round(o["mine_lift"] - (max(sl[a], sl[b]) if o["mine_lift"] > 0 else min(sl[a], sl[b])), 1)
+    base = {w: round(float(succ[m].mean()) * 100, 1) for w, m in win.items()}
+    R = {"events": int(len(oL)), "base_success_%": base, "atoms_tested": len(keys),
+         "singles_pass": [o for o in singles if o["passes"]], "pairs_pass": [o for o in pairs if o["passes"]],
+         "top_singles_by_mine_lift": sorted(singles, key=lambda o: -o["mine_lift"])[:25],
+         "bottom_singles_by_mine_lift": sorted(singles, key=lambda o: o["mine_lift"])[:25],
+         "top_pairs_by_mine_lift": sorted(pairs, key=lambda o: -o["mine_lift"])[:25]}
+    json.dump(R, open(f"{H}/RESULT.json", "w"), indent=1, ensure_ascii=False)
+    log("base success %", base)
+    for o in R["singles_pass"] + R["pairs_pass"]:
+        log("PASS", o["side"], o["atom"], "MINE", o["mine_lift"], "VER", o["verify_lift"], "HOLD", o["holdout_lift"], "H3", o["h_terciles"], "L5", o["liquid500_lift"])
+    log("done")
+
+
+if __name__ == "__main__":
+    main()

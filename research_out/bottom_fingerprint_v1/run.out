@@ -1,0 +1,1218 @@
+[   44s] events kept 46084 success 21409 {'MINE': 15390, 'VERIFY': 16716, 'HOLDOUT': 13978} liquid-500 8171
+[   44s] lake join: matched 46084 of 46084 (100.00 %) | by window {'MINE': 100.0, 'VERIFY': 100.0, 'HOLDOUT': 100.0}
+[  112s] atoms tested 3036 (sparse hist + dense values, ≥ 100 events)
+[  116s] singles tested 2479 pass 381
+[  117s] pairs tested 886 pass 830
+[  117s] base success % {'MINE': 45.0, 'VERIFY': 47.7, 'HOLDOUT': 46.6}
+[  117s] PASS success sig_eb_up MINE 9.5 VER 10.0 HOLD 9.5 H3 [7.2, 5.8, 5.7] L5 9.5
+[  117s] PASS success sig_fbo_dn MINE 13.8 VER 10.9 HOLD 11.8 H3 [6.8, 5.4, 7.2] L5 14.0
+[  117s] PASS success sig_cci0r MINE 23.3 VER 18.2 HOLD 15.1 H3 [10.3, 11.9, 11.7] L5 21.3
+[  117s] PASS success sig_rh MINE 28.1 VER 19.7 HOLD 19.9 H3 [24.7, 17.3, 15.0] L5 24.2
+[  117s] PASS success sig_b7 MINE 9.1 VER 10.2 HOLD 4.6 H3 [6.0, 6.4, 5.4] L5 9.9
+[  117s] PASS success sig_fly_abcd MINE 8.8 VER 12.3 HOLD 4.9 H3 [5.4, 7.4, 10.7] L5 13.9
+[  117s] PASS success sig_fly_cd MINE 9.5 VER 13.0 HOLD 5.5 H3 [5.1, 9.3, 10.7] L5 14.7
+[  117s] PASS success sig_fly_bd MINE 10.8 VER 15.0 HOLD 5.2 H3 [6.4, 9.9, 13.4] L5 17.0
+[  117s] PASS success sig_fly_ad MINE 9.0 VER 13.4 HOLD 5.6 H3 [6.1, 7.5, 11.6] L5 14.5
+[  117s] PASS success sig_wk_up MINE 8.6 VER 8.5 HOLD 9.0 H3 [4.3, 6.1, 5.9] L5 8.5
+[  117s] PASS success sig_tz3 MINE 30.9 VER 25.2 HOLD 17.9 H3 [25.4, 20.1, 17.8] L5 27.8
+[  117s] PASS success sig_tz2 MINE 28.1 VER 26.5 HOLD 19.3 H3 [21.8, 20.9, 22.1] L5 28.5
+[  117s] PASS success sig_tz_flip MINE 31.8 VER 25.9 HOLD 18.3 H3 [28.3, 21.4, 18.0] L5 28.8
+[  117s] PASS failure sig_bias_dn MINE -13.3 VER -30.2 HOLD -31.7 H3 [-18.5, -19.3, -14.0] L5 -19.7
+[  117s] PASS success sig_p2 MINE 22.0 VER 13.6 HOLD 15.5 H3 [16.2, 16.2, 7.5] L5 18.7
+[  117s] PASS success sig_p3 MINE 19.8 VER 19.5 HOLD 18.9 H3 [22.4, 14.0, 8.7] L5 25.5
+[  117s] PASS success sig_p50 MINE 30.4 VER 25.7 HOLD 19.6 H3 [25.4, 20.6, 17.7] L5 28.6
+[  117s] PASS success sig_p55 MINE 22.3 VER 26.6 HOLD 16.7 H3 [24.0, 13.1, 13.7] L5 28.2
+[  117s] PASS success sig_p66 MINE 14.4 VER 16.8 HOLD 16.8 H3 [16.0, 4.2, 7.9] L5 22.2
+[  117s] PASS success sig_p89 MINE 26.4 VER 27.6 HOLD 18.9 H3 [25.1, 14.7, 16.2] L5 29.4
+[  117s] PASS success sig_d3 MINE 13.8 VER 8.2 HOLD 3.9 H3 [5.2, 3.7, 3.1] L5 12.7
+[  117s] PASS success sig_d50 MINE 18.9 VER 17.0 HOLD 12.4 H3 [10.3, 5.2, 9.6] L5 19.5
+[  117s] PASS success sig_conso MINE 27.9 VER 12.8 HOLD 13.4 H3 [13.0, 15.4, 14.6] L5 23.1
+[  117s] PASS success sig_cd MINE 29.8 VER 26.3 HOLD 16.8 H3 [21.1, 19.7, 17.2] L5 32.6
+[  117s] PASS success sig_ca MINE 22.8 VER 21.4 HOLD 18.0 H3 [18.1, 15.2, 15.3] L5 22.7
+[  117s] PASS success sig_t2g MINE 8.3 VER 12.7 HOLD 4.0 H3 [5.6, 4.3, 9.9] L5 7.1
+[  117s] PASS success sig_l3 MINE 12.3 VER 14.8 HOLD 5.8 H3 [9.8, 11.9, 8.2] L5 18.1
+[  117s] PASS success l_sig:L3 MINE 17.1 VER 14.4 HOLD 9.0 H3 [10.1, 12.3, 12.7] L5 17.8
+[  117s] PASS failure combo_sig:CONS MINE -9.9 VER -26.9 HOLD -28.2 H3 [-18.2, -17.9, -9.9] L5 -17.1
+[  117s] PASS success combo_sig:CONSO MINE 27.9 VER 12.8 HOLD 13.4 H3 [13.0, 15.4, 14.6] L5 23.1
+[  117s] PASS failure combo_sig:↓BIAS MINE -13.3 VER -30.2 HOLD -31.7 H3 [-18.5, -19.3, -14.0] L5 -19.7
+[  117s] PASS success combo_sig:BB↑ MINE 21.6 VER 15.6 HOLD 12.8 H3 [24.0, 18.2, 6.6] L5 13.7
+[  117s] PASS success ult_sig:4BF MINE 22.5 VER 20.9 HOLD 10.2 H3 [15.3, 14.9, 14.5] L5 21.9
+[  117s] PASS success ult_sig:EB↑ MINE 9.5 VER 10.0 HOLD 9.5 H3 [7.2, 5.8, 5.7] L5 9.5
+[  117s] PASS success ult_sig:FBO↓ MINE 13.8 VER 10.9 HOLD 11.8 H3 [6.8, 5.4, 7.2] L5 14.0
+[  117s] PASS failure bar_line5:VR-PS-R2H MINE -11.2 VER -14.8 HOLD -13.5 H3 [-11.6, -12.0, -7.7] L5 -12.8
+[  117s] PASS success bar_line5:PB MINE 11.3 VER 14.2 HOLD 9.3 H3 [3.7, 5.1, 7.4] L5 13.2
+[  117s] PASS success bar_line5:PB-R2D MINE 13.7 VER 15.2 HOLD 7.7 H3 [3.9, 7.5, 10.4] L5 15.2
+[  117s] PASS success bar_line5:PB-R2H MINE 23.1 VER 22.9 HOLD 15.4 H3 [16.7, 17.0, 15.6] L5 24.3
+[  117s] PASS failure bar_line5:VR-PS MINE -15.6 VER -7.1 HOLD -7.0 H3 [-9.8, -8.6, -3.0] L5 -11.9
+[  117s] PASS failure bar_line5:VR-PB-R2X MINE -15.1 VER -5.2 HOLD -4.3 H3 [-5.5, -11.3, -7.2] L5 -14.9
+[  117s] PASS success rsi2_state:R2H MINE 24.4 VER 20.0 HOLD 9.9 H3 [15.6, 17.5, 14.4] L5 23.9
+[  117s] PASS success v4:_any_d MINE 16.1 VER 9.8 HOLD 8.8 H3 [4.3, 7.9, 5.6] L5 15.0
+[  117s] PASS success v4:_any_p MINE 26.8 VER 19.9 HOLD 18.8 H3 [18.4, 17.9, 15.9] L5 24.6
+[  117s] PASS success v4:_cross3 MINE 13.1 VER 12.3 HOLD 6.4 H3 [4.9, 8.0, 13.1] L5 14.1
+[  117s] PASS success v4:_cross4 MINE 12.0 VER 8.7 HOLD 9.0 H3 [6.0, 7.6, 7.5] L5 9.6
+[  117s] PASS success v4:_early MINE 20.4 VER 16.5 HOLD 12.8 H3 [11.8, 9.6, 13.0] L5 17.3
+[  117s] PASS success v4:_gt_ema20 MINE 30.8 VER 28.0 HOLD 20.4 H3 [22.9, 23.5, 25.4] L5 30.6
+[  117s] PASS success v4:_gt_ema200 MINE 17.7 VER 16.9 HOLD 14.0 H3 [14.8, 4.2, 10.1] L5 21.5
+[  117s] PASS success v4:_gt_ema50 MINE 30.1 VER 26.8 HOLD 20.3 H3 [26.3, 21.5, 18.4] L5 29.6
+[  117s] PASS success v4:_gt_ema89 MINE 27.2 VER 28.4 HOLD 18.2 H3 [25.2, 16.1, 17.1] L5 30.3
+[  117s] PASS success v4:_l5_pb MINE 20.7 VER 21.2 HOLD 11.5 H3 [14.8, 13.2, 15.6] L5 21.3
+[  117s] PASS success v4:_l5_r2h MINE 24.4 VER 19.9 HOLD 8.8 H3 [15.5, 17.4, 14.5] L5 24.2
+[  117s] PASS success v4:_ph_c1 MINE 14.3 VER 12.0 HOLD 6.5 H3 [6.0, 12.4, 15.1] L5 17.2
+[  117s] PASS success v4:_ph_c2 MINE 14.0 VER 12.2 HOLD 10.4 H3 [8.0, 10.7, 14.3] L5 14.9
+[  117s] PASS success v4:_ph_k0 MINE 31.2 VER 26.3 HOLD 9.6 H3 [20.5, 24.4, 20.7] L5 34.0
+[  117s] PASS failure v4:_ph_k2 MINE -16.8 VER -9.8 HOLD -8.2 H3 [-14.2, -16.1, -12.8] L5 -15.5
+[  117s] PASS success v4:_ph_u MINE 30.8 VER 28.0 HOLD 20.4 H3 [22.9, 23.5, 25.4] L5 30.6
+[  117s] PASS failure v4:_rsi_os MINE -12.6 VER -6.5 HOLD -1.9 H3 [-8.4, -8.8, -9.2] L5 -8.5
+[  117s] PASS success v4:_wl_l3 MINE 12.3 VER 14.7 HOLD 4.7 H3 [9.7, 11.7, 8.4] L5 19.1
+[  117s] PASS success v4:bb_brk MINE 21.6 VER 15.9 HOLD 12.2 H3 [24.5, 18.2, 6.7] L5 13.7
+[  117s] PASS success v4:be_up MINE 9.3 VER 8.2 HOLD 8.3 H3 [6.9, 6.9, 7.1] L5 8.7
+[  117s] PASS success v4:bf_buy MINE 22.5 VER 20.8 HOLD 9.0 H3 [15.3, 14.8, 14.6] L5 22.2
+[  117s] PASS success v4:bo_up MINE 10.6 VER 10.8 HOLD 7.6 H3 [6.5, 8.1, 10.0] L5 9.2
+[  117s] PASS success v4:ca MINE 22.8 VER 21.4 HOLD 17.5 H3 [18.1, 15.2, 15.3] L5 22.6
+[  117s] PASS success v4:cci_0_retest MINE 23.3 VER 18.2 HOLD 15.3 H3 [10.3, 11.8, 11.7] L5 21.3
+[  117s] PASS success v4:cci_ready MINE 10.2 VER 5.0 HOLD 6.8 H3 [10.2, 9.7, 6.3] L5 11.1
+[  117s] PASS success v4:cd MINE 29.8 VER 26.3 HOLD 16.9 H3 [21.1, 19.7, 17.2] L5 32.6
+[  117s] PASS success v4:conso_2809 MINE 27.9 VER 12.8 HOLD 13.0 H3 [13.0, 15.3, 14.6] L5 23.1
+[  117s] PASS success v4:d_strong_bull MINE 12.7 VER 8.1 HOLD 2.7 H3 [8.1, 6.5, 4.5] L5 7.9
+[  117s] PASS success v4:eb_bull MINE 9.4 VER 10.1 HOLD 9.5 H3 [7.2, 5.9, 5.6] L5 9.6
+[  117s] PASS success v4:fbo_bear MINE 13.7 VER 11.0 HOLD 12.1 H3 [6.5, 5.5, 7.2] L5 14.1
+[  117s] PASS success v4:fly_abcd MINE 8.5 VER 12.4 HOLD 4.6 H3 [5.2, 7.3, 10.7] L5 14.6
+[  117s] PASS success v4:fly_ad MINE 8.9 VER 13.4 HOLD 4.7 H3 [5.8, 7.3, 12.0] L5 15.8
+[  117s] PASS success v4:fly_bd MINE 10.8 VER 14.9 HOLD 4.5 H3 [6.3, 9.7, 13.7] L5 17.8
+[  117s] PASS success v4:fly_cd MINE 9.5 VER 13.0 HOLD 4.7 H3 [5.0, 9.3, 10.8] L5 15.6
+[  117s] PASS success v4:fuchsia_rh MINE 28.1 VER 19.9 HOLD 20.0 H3 [24.9, 17.4, 15.0] L5 24.4
+[  117s] PASS success v4:gog_g1c MINE 10.9 VER 13.6 HOLD 10.2 H3 [11.7, 11.4, 8.0] L5 13.9
+[  117s] PASS success v4:predn3 MINE 13.8 VER 8.2 HOLD 3.6 H3 [5.2, 3.7, 3.1] L5 12.7
+[  117s] PASS success v4:predn50 MINE 18.9 VER 16.9 HOLD 12.0 H3 [10.3, 5.2, 9.5] L5 19.5
+[  117s] PASS success v4:preup2 MINE 22.0 VER 13.6 HOLD 15.3 H3 [16.1, 16.2, 7.5] L5 18.8
+[  117s] PASS success v4:preup3 MINE 19.8 VER 19.5 HOLD 18.3 H3 [22.4, 14.0, 8.7] L5 25.5
+[  117s] PASS success v4:preup50 MINE 30.4 VER 25.6 HOLD 19.9 H3 [25.4, 20.6, 17.6] L5 28.6
+[  117s] PASS success v4:preup55 MINE 22.3 VER 26.6 HOLD 16.8 H3 [24.0, 13.1, 13.7] L5 28.2
+[  117s] PASS success v4:preup66 MINE 14.4 VER 16.9 HOLD 17.0 H3 [16.0, 4.2, 8.0] L5 22.2
+[  117s] PASS success v4:preup89 MINE 26.4 VER 27.6 HOLD 18.8 H3 [25.1, 14.7, 16.2] L5 29.4
+[  117s] PASS success v4:pv_c_up4 MINE 9.5 VER 8.0 HOLD 4.4 H3 [8.4, 4.7, 3.3] L5 8.9
+[  117s] PASS success v4:pv_c_upp MINE 9.5 VER 9.6 HOLD 5.8 H3 [7.0, 7.4, 5.0] L5 8.7
+[  117s] PASS success v4:pv_o_up4 MINE 9.7 VER 8.3 HOLD 6.2 H3 [6.3, 5.4, 4.0] L5 5.8
+[  117s] PASS success v4:pv_o_upp MINE 9.0 VER 9.1 HOLD 7.6 H3 [4.8, 6.7, 5.5] L5 7.5
+[  117s] PASS success v4:pv_veto_c MINE 8.2 VER 11.5 HOLD 5.0 H3 [6.3, 6.9, 6.0] L5 11.0
+[  117s] PASS success v4:pv_veto_o MINE 9.7 VER 10.1 HOLD 5.3 H3 [5.9, 6.1, 5.9] L5 10.8
+[  117s] PASS failure v4:shape_floor MINE -10.9 VER -8.7 HOLD -1.3 H3 [-3.3, -5.2, -3.2] L5 -7.8
+[  117s] PASS failure v4:shape_veto MINE -13.3 VER -17.0 HOLD -11.3 H3 [-13.0, -15.1, -13.5] L5 -21.2
+[  117s] PASS success v4:tz_bull_flip MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.7
+[  117s] PASS success v4:tz_t2g MINE 8.3 VER 12.7 HOLD 3.5 H3 [5.6, 4.3, 10.0] L5 7.6
+[  117s] PASS success v4:uf_edge_dl1 MINE 11.7 VER 17.8 HOLD 22.4 H3 [7.2, 10.8, 5.5] L5 12.3
+[  117s] PASS success v4:uf_edge_p55 MINE 21.6 VER 26.6 HOLD 17.0 H3 [27.0, 11.3, 13.3] L5 26.1
+[  117s] PASS failure v4:uf_edge_wsh_iv MINE -11.9 VER -7.7 HOLD -2.8 H3 [-10.6, -12.1, -4.5] L5 -12.0
+[  117s] PASS success v4:vbo_up MINE 13.4 VER 12.2 HOLD 7.4 H3 [8.5, 8.0, 7.6] L5 12.4
+[  117s] PASS success v4:ve_bo MINE 13.8 VER 11.3 HOLD 11.7 H3 [9.6, 7.1, 6.9] L5 9.0
+[  117s] PASS success v4:ve_bov MINE 15.5 VER 12.8 HOLD 10.2 H3 [12.6, 9.4, 7.3] L5 10.1
+[  117s] PASS failure v4:vol7_mr_plus MINE -10.1 VER -16.7 HOLD -19.9 H3 [-15.1, -13.1, -14.7] L5 -8.8
+[  117s] PASS success v4:w2_spring MINE 8.2 VER 5.7 HOLD 3.5 H3 [10.8, 5.6, 4.1] L5 9.5
+[  117s] PASS success v4:wick_bull MINE 8.6 VER 8.6 HOLD 8.8 H3 [4.3, 6.1, 5.9] L5 8.7
+[  117s] PASS success v4:wt_evr MINE 12.4 VER 8.7 HOLD 7.9 H3 [9.5, 7.7, 6.2] L5 10.2
+[  117s] PASS success v4:wt_lps MINE 18.2 VER 13.5 HOLD 12.3 H3 [12.7, 11.0, 10.4] L5 17.6
+[  117s] PASS success v4:wt_spring MINE 14.6 VER 15.4 HOLD 11.0 H3 [14.0, 11.2, 10.8] L5 17.3
+[  117s] PASS success v4:wt_valid_tr MINE 10.5 VER 6.7 HOLD 7.1 H3 [4.7, 5.8, 5.7] L5 11.6
+[  117s] PASS success v4:x_anat_cont MINE 30.3 VER 24.5 HOLD 25.3 H3 [21.7, 20.5, 18.2] L5 27.0
+[  117s] PASS failure v4:x_anat_shake MINE -14.0 VER -8.5 HOLD 1.3 H3 [-4.1, -5.9, -7.0] L5 -11.1
+[  117s] PASS success v4:x_brk_buy MINE 18.2 VER 17.2 HOLD 15.5 H3 [15.2, 10.6, 7.9] L5 21.0
+[  117s] PASS success v4:x_edge_dl1 MINE 11.7 VER 17.8 HOLD 22.4 H3 [7.2, 10.8, 5.5] L5 12.3
+[  117s] PASS success v4:x_edge_p55 MINE 21.6 VER 26.6 HOLD 17.0 H3 [27.0, 11.3, 13.3] L5 26.1
+[  117s] PASS failure v4:x_edge_wsh_iv MINE -11.9 VER -7.7 HOLD -2.8 H3 [-10.6, -12.1, -4.5] L5 -12.0
+[  117s] PASS success v4:x_phys_k1_u MINE 30.0 VER 23.7 HOLD 22.7 H3 [28.7, 19.9, 15.7] L5 27.8
+[  117s] PASS failure v4:x_phys_k2_d MINE -17.0 VER -10.0 HOLD -8.3 H3 [-14.2, -16.1, -13.0] L5 -15.7
+[  117s] PASS success v4:x_phys_ra_u MINE 24.0 VER 22.1 HOLD 16.1 H3 [15.9, 14.4, 16.6] L5 25.1
+[  117s] PASS success v4:x_phys_rf_u MINE 25.6 VER 22.6 HOLD 18.6 H3 [19.3, 19.0, 15.7] L5 25.7
+[  117s] PASS success v4:x_phys_rn_u MINE 27.3 VER 24.6 HOLD 18.3 H3 [19.7, 19.1, 20.6] L5 26.9
+[  117s] PASS success v4:x_phys_s2_d MINE 17.1 VER 15.9 HOLD 14.5 H3 [3.5, 8.5, 14.6] L5 16.9
+[  117s] PASS success v4:x_profile_building MINE 15.0 VER 9.1 HOLD 12.8 H3 [7.8, 10.1, 9.3] L5 13.6
+[  117s] PASS success v4:x_profile_sweet_spot MINE 19.5 VER 11.3 HOLD 14.4 H3 [14.2, 14.7, 8.0] L5 15.4
+[  117s] PASS success v4:x_turn_echo_1 MINE 13.6 VER 13.4 HOLD 9.6 H3 [7.9, 10.1, 4.5] L5 16.4
+[  117s] PASS success v4:x_vol7_m2_sg1 MINE 10.2 VER 14.3 HOLD 4.1 H3 [7.7, 10.9, 13.2] L5 15.2
+[  117s] PASS success v4:x_vol7_m3_sg5 MINE 8.7 VER 8.0 HOLD 3.3 H3 [5.9, 9.4, 8.8] L5 10.4
+[  117s] PASS failure v4:x_vol7_m5_sg3 MINE -12.7 VER -19.2 HOLD -20.6 H3 [-17.1, -16.2, -16.9] L5 -17.6
+[  117s] PASS failure v4:x_vol7_m6_sg4 MINE -19.7 VER -23.2 HOLD -30.7 H3 [-24.6, -22.2, -22.7] L5 -26.0
+[  117s] PASS failure v4:x_vol7_m6_sg5 MINE -16.7 VER -13.3 HOLD -20.4 H3 [-16.2, -17.4, -13.1] L5 -16.3
+[  117s] PASS success U/DN:U1 MINE 21.7 VER 13.4 HOLD 15.2 H3 [16.3, 16.5, 7.0] L5 18.4
+[  117s] PASS success U/DN:U2 MINE 29.6 VER 25.1 HOLD 19.2 H3 [27.3, 21.9, 16.0] L5 29.0
+[  117s] PASS success U/DN:U3 MINE 24.0 VER 22.4 HOLD 18.9 H3 [20.8, 11.0, 14.6] L5 23.0
+[  117s] PASS success U/DN:DN5 MINE 20.9 VER 15.9 HOLD 13.5 H3 [14.4, 7.5, 8.6] L5 18.5
+[  117s] PASS success P/D:PU MINE 26.4 VER 21.5 HOLD 19.5 H3 [22.3, 17.2, 14.9] L5 24.4
+[  117s] PASS success P/D:DUP MINE 12.7 VER 9.3 HOLD 6.1 H3 [3.4, 5.2, 4.5] L5 12.3
+[  117s] PASS success P/D:PUP MINE 26.9 VER 20.6 HOLD 18.6 H3 [18.8, 18.2, 15.1] L5 24.3
+[  117s] PASS success 🔄%:pct40-49 MINE 13.5 VER 10.4 HOLD 10.9 H3 [11.5, 4.6, 4.9] L5 14.2
+[  117s] PASS success 📶:HGM↓ MINE 9.1 VER 7.9 HOLD 4.7 H3 [4.3, 5.1, 4.1] L5 6.3
+[  117s] PASS success 📶:MOM↑ MINE 20.4 VER 16.6 HOLD 9.9 H3 [13.8, 14.2, 6.7] L5 21.6
+[  117s] PASS failure 📶:IB↑q4 MINE -8.7 VER -6.5 HOLD -3.0 H3 [-8.1, -9.0, -9.1] L5 -9.9
+[  117s] PASS success 📶:TMA↑ MINE 22.7 VER 18.9 HOLD 14.7 H3 [10.6, 12.3, 13.9] L5 21.5
+[  117s] PASS success 📶:MKST↑ MINE 21.3 VER 7.7 HOLD 15.7 H3 [8.8, 11.0, 7.7] L5 20.4
+[  117s] PASS failure 📶:FLG↓q3 MINE -9.4 VER -12.3 HOLD -6.8 H3 [-6.5, -9.6, -14.1] L5 -12.8
+[  117s] PASS success 📶:WPR↑ MINE 23.2 VER 22.0 HOLD 14.2 H3 [18.0, 16.9, 6.2] L5 29.2
+[  117s] PASS success 📶:CCI↑ MINE 28.0 VER 24.2 HOLD 18.8 H3 [22.5, 21.6, 17.5] L5 27.3
+[  117s] PASS success 📶:GAP↑ MINE 9.2 VER 12.2 HOLD 10.0 H3 [9.2, 6.4, 6.2] L5 10.8
+[  117s] PASS success 📶:KST↑ MINE 14.0 VER 11.7 HOLD 7.2 H3 [7.5, 6.6, 6.4] L5 15.0
+[  117s] PASS success 📶:CCIx↓ MINE 19.8 VER 15.4 HOLD 8.4 H3 [6.1, 8.9, 10.3] L5 18.9
+[  117s] PASS success 📶:MA21↑ MINE 29.0 VER 27.2 HOLD 19.3 H3 [21.9, 22.7, 22.8] L5 31.0
+[  117s] PASS failure 📶:PNT↓q3 MINE -17.9 VER -15.6 HOLD -0.9 H3 [-11.1, -12.7, -16.9] L5 -18.8
+[  117s] PASS success 📶:CWB↑q1 MINE 11.2 VER 6.1 HOLD 10.9 H3 [8.7, 9.7, 5.4] L5 6.1
+[  117s] PASS success 📶:MA200↑ MINE 13.1 VER 17.1 HOLD 16.2 H3 [10.7, 5.2, 7.3] L5 16.0
+[  117s] PASS success 📶:UBO↑q1 MINE 19.6 VER 16.6 HOLD 14.9 H3 [19.0, 14.4, 9.2] L5 14.8
+[  117s] PASS success 📶:MA50↓ MINE 19.8 VER 11.2 HOLD 7.0 H3 [3.4, 4.8, 9.2] L5 16.7
+[  117s] PASS success 📶:MA200✓↑ MINE 13.0 VER 15.9 HOLD 17.0 H3 [10.8, 3.7, 7.3] L5 15.6
+[  117s] PASS success 📶:RBT↑q1 MINE 29.8 VER 23.1 HOLD 12.4 H3 [30.5, 14.8, 15.1] L5 22.2
+[  117s] PASS success 📶:MA21✓↑ MINE 26.5 VER 18.8 HOLD 18.0 H3 [16.8, 16.7, 14.9] L5 22.9
+[  117s] PASS success 📶:RBT↑q2 MINE 33.0 VER 22.6 HOLD 17.2 H3 [36.4, 22.0, 15.6] L5 31.3
+[  117s] PASS success 📶:BTW↑q1 MINE 17.9 VER 6.6 HOLD 11.9 H3 [14.4, 12.0, 9.1] L5 10.6
+[  117s] PASS success 📶:UBO↑q2 MINE 21.7 VER 12.2 HOLD 9.5 H3 [26.9, 12.0, 7.8] L5 17.5
+[  117s] PASS success 📶:UBO↑q0 MINE 24.9 VER 14.3 HOLD 11.4 H3 [16.5, 17.6, 11.0] L5 20.7
+[  117s] PASS success 📶:BB↓ MINE 26.2 VER 16.4 HOLD 18.1 H3 [26.1, 19.0, 10.0] L5 20.3
+[  117s] PASS success 📶:MA50✓↑ MINE 25.6 VER 25.0 HOLD 16.2 H3 [25.7, 15.4, 14.8] L5 26.6
+[  117s] PASS success 📶:MA50↑ MINE 32.7 VER 25.9 HOLD 20.3 H3 [29.7, 21.8, 19.2] L5 30.1
+[  117s] PASS success 📶:BTW↑q2 MINE 13.1 VER 8.7 HOLD 13.0 H3 [17.7, 8.8, 4.3] L5 9.6
+[  117s] PASS success 📶:RBT↑q0 MINE 31.5 VER 28.0 HOLD 28.4 H3 [17.2, 32.2, 15.4] L5 30.7
+[  117s] PASS failure 📶W:MACD↓ MINE -14.1 VER -8.7 HOLD -11.5 H3 [-11.0, -13.3, -6.2] L5 -11.3
+[  117s] PASS failure 📶W:TTW↓q2 MINE -14.0 VER -10.9 HOLD -2.9 H3 [-15.9, -6.0, -10.1] L5 -14.0
+[  117s] PASS success 📶W:ENG↑ MINE 16.1 VER 9.7 HOLD 8.6 H3 [9.5, 9.5, 7.5] L5 15.1
+[  117s] PASS success 📶W:HGM↓ MINE 20.4 VER 17.9 HOLD 17.1 H3 [8.0, 4.0, 15.2] L5 19.9
+[  117s] PASS success 📶W:MOM↑ MINE 20.2 VER 18.9 HOLD 12.1 H3 [19.2, 12.1, 9.6] L5 20.9
+[  117s] PASS failure 📶W:IB↑q4 MINE -15.5 VER -9.6 HOLD -10.4 H3 [-14.4, -15.9, -11.4] L5 -10.5
+[  117s] PASS success 📶W:MA21↑ MINE 26.5 VER 30.8 HOLD 21.0 H3 [28.3, 13.6, 16.1] L5 34.7
+[  117s] PASS success 📶W:CCIx↑ MINE 26.6 VER 18.3 HOLD 15.6 H3 [16.2, 15.9, 14.0] L5 23.9
+[  117s] PASS success 📶W:MA50✓↑ MINE 18.0 VER 14.1 HOLD 18.6 H3 [11.7, 4.7, 10.4] L5 19.9
+[  117s] PASS success 📶W:WPR↑ MINE 24.2 VER 27.0 HOLD 20.5 H3 [18.4, 11.2, 13.9] L5 28.2
+[  117s] PASS success 📶W:MA50↑ MINE 18.5 VER 15.2 HOLD 19.3 H3 [11.4, 5.1, 10.8] L5 20.8
+[  117s] PASS success 📶W:MACD↑ MINE 26.4 VER 18.7 HOLD 12.7 H3 [14.6, 15.5, 12.5] L5 24.3
+[  117s] PASS success 📶W:STO↑ MINE 17.9 VER 15.0 HOLD 14.0 H3 [10.1, 8.3, 4.8] L5 18.5
+[  117s] PASS success 📶W:SST↑ MINE 16.4 VER 15.2 HOLD 12.6 H3 [3.4, 5.3, 7.1] L5 17.0
+[  117s] PASS success 📶W:OB↓q2 MINE 19.3 VER 13.6 HOLD 14.6 H3 [12.5, 6.5, 13.4] L5 21.3
+[  117s] PASS success 📶W:MA21✓↑ MINE 24.2 VER 34.8 HOLD 12.4 H3 [38.6, 24.1, 15.4] L5 39.7
+[  117s] PASS success GOG:G1C MINE 10.9 VER 13.5 HOLD 10.8 H3 [11.7, 11.5, 7.9] L5 13.9
+[  117s] PASS success RITA:LBR MINE 20.6 VER 14.5 HOLD 22.1 H3 [24.1, 8.0, 7.6] L5 23.2
+[  117s] PASS success RITA:PB MINE 26.6 VER 21.3 HOLD 14.8 H3 [12.0, 9.7, 12.3] L5 31.9
+[  117s] PASS success RITA:PCONT MINE 27.0 VER 27.5 HOLD 13.5 H3 [25.1, 15.1, 15.5] L5 34.9
+[  117s] PASS success RITA:DCL MINE 15.7 VER 25.3 HOLD 9.9 H3 [17.2, 5.3, 11.6] L5 26.6
+[  117s] PASS success RITA:4BR MINE 13.7 VER 23.7 HOLD 10.7 H3 [14.9, 7.1, 11.5] L5 28.3
+[  117s] PASS success PHYS:S2D MINE 17.1 VER 15.9 HOLD 14.6 H3 [3.5, 8.4, 14.6] L5 16.9
+[  117s] PASS success PHYS:M1 MINE 21.8 VER 18.0 HOLD 10.7 H3 [11.4, 16.1, 17.9] L5 24.3
+[  117s] PASS success PHYS:H1 MINE 16.9 VER 12.1 HOLD 9.2 H3 [5.7, 8.0, 14.8] L5 15.4
+[  117s] PASS success PHYS:RF·U MINE 25.6 VER 22.6 HOLD 19.0 H3 [19.3, 19.0, 15.6] L5 25.6
+[  117s] PASS success PHYS:C1 MINE 14.3 VER 11.9 HOLD 7.5 H3 [6.0, 12.5, 15.0] L5 16.9
+[  117s] PASS success PHYS:K0 MINE 31.2 VER 26.6 HOLD 11.0 H3 [20.6, 24.7, 20.7] L5 34.0
+[  117s] PASS success PHYS:RA·U MINE 24.0 VER 22.2 HOLD 16.1 H3 [15.9, 14.5, 16.6] L5 25.1
+[  117s] PASS success PHYS:K1U MINE 30.0 VER 23.6 HOLD 22.6 H3 [28.7, 19.9, 15.7] L5 27.8
+[  117s] PASS failure PHYS:K2D MINE -17.0 VER -10.1 HOLD -8.0 H3 [-14.3, -16.1, -13.0] L5 -15.9
+[  117s] PASS success PHYS:C2 MINE 14.0 VER 12.2 HOLD 10.6 H3 [8.1, 10.7, 14.2] L5 14.8
+[  117s] PASS success PHYS:RN·U MINE 27.3 VER 24.7 HOLD 19.1 H3 [19.7, 19.2, 20.6] L5 27.0
+[  117s] PASS success PHYS:M0 MINE 25.7 VER 20.2 HOLD 16.6 H3 [11.1, 16.0, 18.5] L5 23.6
+[  117s] PASS success TOP·58:top_p_fbo_p MINE 12.6 VER 6.0 HOLD 13.7 H3 [4.6, 8.2, 3.9] L5 10.8
+[  117s] PASS success ⛰:⇅flip↑ MINE 11.4 VER 12.5 HOLD 8.8 H3 [6.3, 7.9, 6.4] L5 10.1
+[  117s] PASS success ⛰:▲above MINE 12.7 VER 13.1 HOLD 9.0 H3 [6.7, 8.8, 7.1] L5 10.7
+[  117s] PASS failure 🔄W:W1 MINE -12.1 VER -15.0 HOLD -6.8 H3 [-6.6, -6.1, -7.6] L5 -15.3
+[  117s] PASS success 🔄W:W3 MINE 24.0 VER 25.7 HOLD 16.7 H3 [9.3, 5.4, 11.9] L5 30.1
+[  117s] PASS success 🔄W:W7 MINE 22.5 VER 24.6 HOLD 14.8 H3 [24.9, 13.8, 11.0] L5 26.7
+[  117s] PASS success 🔄W:W+5 MINE 8.3 VER 11.2 HOLD 8.4 H3 [4.5, 6.1, 7.1] L5 10.7
+[  117s] PASS success 🔄W:W+7 MINE 10.9 VER 9.0 HOLD 7.7 H3 [5.5, 9.8, 6.7] L5 12.1
+[  117s] PASS success 🔄W:W6 MINE 11.0 VER 7.8 HOLD 7.8 H3 [5.7, 5.1, 4.3] L5 8.3
+[  117s] PASS success T|523|acc H_BREAK MINE 16.8 VER 19.7 HOLD 11.6 H3 [19.5, 9.3, 12.6] L5 13.3
+[  117s] PASS success T|523|acc H_REBREAK MINE 13.3 VER 22.3 HOLD 10.4 H3 [16.0, 4.0, 9.4] L5 23.3
+[  117s] PASS success T|523|acc H_WICK MINE 8.8 VER 18.7 HOLD 8.1 H3 [8.9, 5.0, 7.9] L5 16.9
+[  117s] PASS success T|523|acc L_RECOVER MINE 13.5 VER 13.2 HOLD 8.5 H3 [9.6, 9.3, 10.1] L5 14.7
+[  117s] PASS success T|523|acc L_WICK_BREACH MINE 10.6 VER 9.4 HOLD 6.5 H3 [7.0, 5.1, 7.7] L5 11.6
+[  117s] PASS success T|523|acc M_UP MINE 16.4 VER 17.4 HOLD 13.1 H3 [14.0, 10.9, 9.1] L5 16.8
+[  117s] PASS success T|BUY|buy40-59 MINE 24.4 VER 21.0 HOLD 13.5 H3 [16.6, 17.8, 17.2] L5 25.8
+[  117s] PASS success T|BUY|buy<40 MINE 30.7 VER 19.0 HOLD 17.0 H3 [18.2, 19.6, 17.0] L5 27.4
+[  117s] PASS success T|CCI|cci100..200 MINE 34.2 VER 23.6 HOLD 24.7 H3 [27.8, 27.0, 18.3] L5 28.5
+[  117s] PASS failure T|CCI|cci≤-200 MINE -9.5 VER -5.8 HOLD -4.3 H3 [-8.4, -11.3, -8.4] L5 -9.5
+[  117s] PASS success T|Cat|BUILDING MINE 15.0 VER 9.1 HOLD 12.5 H3 [7.8, 10.2, 9.3] L5 13.5
+[  117s] PASS success T|Cat|SWEET_SPOT MINE 19.5 VER 11.3 HOLD 14.3 H3 [14.2, 14.7, 8.1] L5 15.2
+[  117s] PASS success T|Cat|WATCH MINE 13.8 VER 14.0 HOLD 6.5 H3 [7.7, 11.2, 9.4] L5 15.6
+[  117s] PASS success T|ECHO|ve_bo MINE 13.8 VER 11.3 HOLD 11.6 H3 [9.5, 7.2, 6.9] L5 8.9
+[  117s] PASS success T|ECHO|ve_bov MINE 15.5 VER 12.8 HOLD 9.8 H3 [12.5, 9.5, 7.4] L5 10.1
+[  117s] PASS success T|PV|pv_c=UP4 MINE 9.5 VER 7.9 HOLD 4.3 H3 [8.3, 4.7, 3.3] L5 8.9
+[  117s] PASS success T|PV|pv_c=UPP MINE 9.5 VER 9.6 HOLD 5.9 H3 [6.9, 7.4, 5.0] L5 8.6
+[  117s] PASS success T|PV|pv_c_up4 MINE 9.5 VER 7.9 HOLD 4.3 H3 [8.3, 4.7, 3.3] L5 8.9
+[  117s] PASS success T|PV|pv_c_upp MINE 9.5 VER 9.6 HOLD 5.9 H3 [6.9, 7.4, 5.0] L5 8.6
+[  117s] PASS success T|PV|pv_o=UP4 MINE 9.7 VER 8.3 HOLD 6.2 H3 [6.3, 5.4, 4.0] L5 5.9
+[  117s] PASS success T|PV|pv_o=UPP MINE 9.0 VER 9.0 HOLD 7.7 H3 [4.8, 6.6, 5.5] L5 7.4
+[  117s] PASS success T|PV|pv_o_up4 MINE 9.7 VER 8.3 HOLD 6.2 H3 [6.3, 5.4, 4.0] L5 5.9
+[  117s] PASS success T|PV|pv_o_upp MINE 9.0 VER 9.0 HOLD 7.7 H3 [4.8, 6.6, 5.5] L5 7.4
+[  117s] PASS success T|PV|pv_veto_c MINE 8.2 VER 11.5 HOLD 5.4 H3 [6.3, 6.9, 6.0] L5 10.8
+[  117s] PASS success T|PV|pv_veto_o MINE 9.7 VER 10.1 HOLD 5.7 H3 [5.9, 6.1, 5.9] L5 10.5
+[  117s] PASS success T|Pf|pf30-49 MINE 13.9 VER 14.2 HOLD 6.4 H3 [7.8, 11.2, 9.7] L5 15.5
+[  117s] PASS success T|Pf|pf50-69 MINE 17.2 VER 10.3 HOLD 13.6 H3 [9.7, 12.1, 9.9] L5 14.9
+[  117s] PASS success T|RSI|rsi60-70 MINE 31.8 VER 28.0 HOLD 20.0 H3 [23.9, 25.0, 17.1] L5 28.2
+[  117s] PASS failure T|RSI|rsi<30 MINE -12.1 VER -9.2 HOLD -4.5 H3 [-12.0, -11.7, -10.4] L5 -12.5
+[  117s] PASS success T|SCORE|score30-49 MINE 17.4 VER 14.8 HOLD 9.5 H3 [10.0, 12.1, 12.3] L5 14.5
+[  117s] PASS success T|SCORE|score50-69 MINE 20.3 VER 12.6 HOLD 14.0 H3 [13.3, 14.2, 10.8] L5 18.0
+[  117s] PASS success T|SCORE|score≥70 MINE 18.2 VER 10.4 HOLD 16.9 H3 [15.3, 17.4, 4.1] L5 8.5
+[  117s] PASS success T|SHAPE|shape_band=50-60 MINE 28.7 VER 24.2 HOLD 21.2 H3 [23.5, 20.0, 18.4] L5 27.9
+[  117s] PASS failure T|SHAPE|shape_band=<35 MINE -8.1 VER -8.7 HOLD -3.0 H3 [-7.3, -7.4, -4.9] L5 -7.6
+[  117s] PASS success T|SHAPE|shape_band=>=60 MINE 30.9 VER 28.3 HOLD 21.2 H3 [25.6, 23.0, 17.0] L5 30.0
+[  117s] PASS failure T|SHAPE|shape_floor MINE -10.9 VER -9.1 HOLD -0.9 H3 [-3.5, -5.5, -3.3] L5 -8.7
+[  117s] PASS failure T|SHAPE|shape_knife MINE -8.1 VER -8.7 HOLD -3.0 H3 [-7.3, -7.4, -4.9] L5 -7.6
+[  117s] PASS failure T|SHAPE|shape_legs=📍🎯 MINE -9.6 VER -7.4 HOLD -1.5 H3 [-7.0, -6.8, -8.3] L5 -14.0
+[  117s] PASS failure T|SHAPE|shape_legs=📍🧱⛔ MINE -11.6 VER -12.1 HOLD -10.3 H3 [-7.2, -4.0, -4.0] L5 -13.9
+[  117s] PASS failure T|SHAPE|shape_legs=📍🧱⛔🎯 MINE -9.9 VER -17.1 HOLD -3.7 H3 [-5.5, -9.1, -18.7] L5 -12.3
+[  117s] PASS success T|SHAPE|shape_legs=🔁 MINE 16.5 VER 22.1 HOLD 18.0 H3 [12.6, 12.0, 9.2] L5 20.3
+[  117s] PASS success T|SHAPE|shape_legs=🧱 MINE 15.2 VER 10.7 HOLD 10.7 H3 [15.9, 12.4, 4.5] L5 11.3
+[  117s] PASS success T|SHAPE|shape_legs=🧱🎯 MINE 13.5 VER 5.1 HOLD 13.2 H3 [8.6, 6.0, 4.7] L5 10.1
+[  117s] PASS success T|SHAPE|shape_legs=🧱💨 MINE 15.4 VER 7.8 HOLD 6.6 H3 [8.7, 12.5, 5.5] L5 17.1
+[  117s] PASS failure T|SHAPE|shape_veto MINE -13.3 VER -17.1 HOLD -11.3 H3 [-13.0, -15.2, -13.5] L5 -21.2
+[  117s] PASS success T|ULTRA|ultra≥50 MINE 19.2 VER 11.3 HOLD 16.7 H3 [14.0, 14.6, 9.4] L5 15.6
+[  117s] PASS success T|V3|v3 15-24 MINE 16.6 VER 12.4 HOLD 6.0 H3 [9.1, 7.9, 9.6] L5 15.5
+[  117s] PASS success T|V3|v3 25-39 MINE 18.7 VER 10.9 HOLD 12.3 H3 [11.0, 10.0, 10.8] L5 15.0
+[  117s] PASS success T|V3|v3≥40 MINE 16.5 VER 8.6 HOLD 6.7 H3 [10.7, 8.2, 8.8] L5 11.1
+[  117s] PASS failure T|V4|V4 <-10 MINE -8.1 VER -5.8 HOLD -2.3 H3 [-6.4, -4.4, -7.7] L5 -8.0
+[  117s] PASS success T|V4|V4 >50 MINE 10.5 VER 13.1 HOLD 6.6 H3 [8.0, 7.8, 8.3] L5 7.8
+[  117s] PASS success T|V5|V5≥+3 MINE 16.3 VER 17.2 HOLD 10.0 H3 [12.6, 14.0, 10.1] L5 17.5
+[  117s] PASS failure T|VOL7|vol7_cons=MR+ MINE -10.1 VER -16.7 HOLD -20.0 H3 [-15.2, -13.1, -14.7] L5 -8.9
+[  117s] PASS success T|VOL7|vol7_label=M2·σ1 MINE 10.2 VER 14.2 HOLD 4.1 H3 [7.7, 10.9, 13.1] L5 15.2
+[  117s] PASS success T|VOL7|vol7_label=M3·σ5 MINE 8.7 VER 8.0 HOLD 3.3 H3 [5.9, 9.4, 8.8] L5 10.5
+[  117s] PASS failure T|VOL7|vol7_label=M5·σ3 MINE -12.7 VER -19.2 HOLD -20.6 H3 [-17.2, -16.2, -16.9] L5 -17.8
+[  117s] PASS failure T|VOL7|vol7_label=M6·σ4 MINE -19.7 VER -23.4 HOLD -30.7 H3 [-24.7, -22.2, -22.7] L5 -26.4
+[  117s] PASS failure T|VOL7|vol7_label=M6·σ5 MINE -16.7 VER -13.4 HOLD -20.2 H3 [-16.3, -17.4, -13.1] L5 -16.6
+[  117s] PASS failure T|VOL7|vol7_marks=MR+ MINE -10.1 VER -16.7 HOLD -20.0 H3 [-15.2, -13.1, -14.7] L5 -8.9
+[  117s] PASS failure T|VOL7|vol7_mr_plus MINE -10.1 VER -16.7 HOLD -20.0 H3 [-15.2, -13.1, -14.7] L5 -8.9
+[  117s] PASS success T|rtb|A MINE 16.2 VER 9.7 HOLD 7.6 H3 [6.2, 9.5, 9.0] L5 17.3
+[  117s] PASS success T|rtb|C MINE 14.9 VER 10.2 HOLD 10.7 H3 [9.2, 8.0, 6.9] L5 10.8
+[  117s] PASS success T|rtb|D MINE 15.3 VER 14.5 HOLD 8.8 H3 [11.1, 10.2, 10.9] L5 13.5
+[  117s] PASS success T|v2|WATCH MINE 28.3 VER 13.5 HOLD 13.6 H3 [13.7, 15.9, 15.0] L5 23.4
+[  117s] PASS success T|β|BUILDING MINE 10.6 VER 6.4 HOLD 4.1 H3 [5.8, 6.8, 5.6] L5 10.2
+[  117s] PASS success T|β|SHORT_WATCH MINE 14.2 VER 14.0 HOLD 8.2 H3 [10.3, 9.4, 10.1] L5 12.9
+[  117s] PASS success T|▽△|v=cont MINE 30.3 VER 24.5 HOLD 25.3 H3 [21.7, 20.5, 18.2] L5 27.0
+[  117s] PASS failure T|▽△|v=shake MINE -14.0 VER -8.5 HOLD 1.2 H3 [-4.1, -5.9, -7.0] L5 -11.1
+[  117s] PASS success T|🔄1H|pct30-39 MINE 8.2 VER 9.3 HOLD 8.2 H3 [4.5, 6.3, 5.2] L5 8.4
+[  117s] PASS success T|🔄1H|pct40-49 MINE 12.8 VER 10.6 HOLD 10.2 H3 [11.8, 4.6, 4.5] L5 13.7
+[  117s] PASS success T|🔄30m|pct30-39 MINE 8.2 VER 9.3 HOLD 8.4 H3 [4.4, 6.7, 5.8] L5 9.1
+[  117s] PASS success T|🔄30m|pct40-49 MINE 12.8 VER 10.4 HOLD 10.6 H3 [11.4, 5.1, 3.7] L5 12.8
+[  117s] PASS success T|WICK|WC↑ MINE 8.7 VER 8.5 HOLD 8.9 H3 [4.3, 6.2, 6.1] L5 8.7
+[  117s] PASS success T|〰 FURIE ×4|↑↑↑↑ MINE 15.7 VER 17.7 HOLD 9.6 H3 [11.6, 9.4, 10.8] L5 15.9
+[  117s] PASS success T|〰 FURIE ×4|↑↑↑→ MINE 12.7 VER 11.4 HOLD 12.5 H3 [10.4, 8.0, 5.5] L5 14.6
+[  117s] PASS success T|〰 FURIE ×4|↑↑→↑ MINE 13.5 VER 8.7 HOLD 7.2 H3 [8.5, 5.5, 7.3] L5 6.6
+[  117s] PASS success T|〰 FURIE ×4|↑↑↓↑ MINE 11.3 VER 7.4 HOLD 5.1 H3 [6.1, 5.2, 5.8] L5 11.5
+[  117s] PASS success T|〰 FURIE ×4|↑→↑↑ MINE 11.7 VER 8.8 HOLD 5.7 H3 [4.2, 9.1, 5.7] L5 8.5
+[  117s] PASS success T|〰 FURIE ×4|↑↓↓↑⇈2 MINE 23.0 VER 6.2 HOLD 19.2 H3 [18.2, 9.5, 11.0] L5 25.6
+[  117s] PASS failure T|〰 FURIE ×4|↓↑↓↓ MINE -8.6 VER -10.3 HOLD -0.1 H3 [-5.5, -8.7, -6.9] L5 -12.0
+[  117s] PASS success T|〰 FURIE|ℒ68 MINE 11.2 VER 14.3 HOLD 12.8 H3 [6.5, 13.9, 11.1] L5 10.6
+[  117s] PASS success T|〰 FURIE|ℒ72 MINE 14.8 VER 11.3 HOLD 5.8 H3 [11.6, 10.8, 10.7] L5 11.7
+[  117s] PASS success T|〰 FURIE|ℒ74 MINE 9.8 VER 9.1 HOLD -2.9 H3 [8.4, 8.2, 8.8] L5 4.7
+[  117s] PASS success T|〰 FURIE|ℒ78 MINE 14.3 VER 5.4 HOLD 3.4 H3 [12.6, 9.0, 3.7] L5 6.0
+[  117s] PASS success T|〰 FURIE|∿84 MINE 9.0 VER 5.6 HOLD 14.9 H3 [4.8, 11.9, 6.1] L5 7.9
+[  117s] PASS success T|〰 FURIE|◎63 MINE 12.8 VER 9.3 HOLD 5.9 H3 [19.5, 8.4, 3.7] L5 12.7
+[  117s] PASS success T|〰 FURIE|◎67 MINE 15.9 VER 5.7 HOLD 3.4 H3 [14.0, 14.9, 5.0] L5 12.1
+[  117s] PASS success T|〰 FURIE|◎68 MINE 15.2 VER 6.0 HOLD 9.3 H3 [10.8, 10.4, 7.7] L5 12.7
+[  117s] PASS success T|〰 FURIE|◎69 MINE 9.9 VER 7.5 HOLD 11.4 H3 [7.4, 7.2, 9.6] L5 12.2
+[  117s] PASS success T|〰 FURIE|◎70 MINE 8.6 VER 6.7 HOLD 9.4 H3 [6.1, 6.7, 7.6] L5 4.3
+[  117s] PASS success T|〰 FURIE|◎71 MINE 10.8 VER 10.5 HOLD 13.6 H3 [9.5, 11.5, 12.6] L5 7.6
+[  117s] PASS success T|〰 FURIE|◎73 MINE 9.8 VER 8.4 HOLD 16.5 H3 [7.8, 11.0, 7.9] L5 4.0
+[  117s] PASS success T|〰 FURIE|◎74 MINE 8.8 VER 8.3 HOLD 17.1 H3 [5.0, 11.2, 9.4] L5 11.2
+[  117s] PASS success T|〰 FURIE|◎75 MINE 8.3 VER 6.2 HOLD 8.6 H3 [6.9, 6.3, 8.3] L5 10.2
+[  117s] PASS success T|〰 FURIE|◎78 MINE 13.5 VER 8.6 HOLD 12.9 H3 [10.7, 12.5, 6.3] L5 20.6
+[  117s] PASS failure T|〰 FURIE|◎98 MINE -18.4 VER -11.8 HOLD -17.2 H3 [-17.0, -13.8, -7.8] L5 -11.8
+[  117s] PASS success T|〰 FURIE|〰63 MINE 15.9 VER 6.7 HOLD 8.7 H3 [8.3, 5.5, 12.1] L5 11.7
+[  117s] PASS success T|〰 FURIE|〰65 MINE 24.4 VER 12.8 HOLD 4.2 H3 [13.3, 16.7, 17.5] L5 14.5
+[  117s] PASS success T|〰 FURIE|〰66 MINE 26.4 VER 6.1 HOLD 9.3 H3 [9.4, 17.2, 18.0] L5 12.7
+[  117s] PASS success T|〰 FURIE|〰67 MINE 18.3 VER 10.6 HOLD 4.4 H3 [3.6, 19.7, 15.3] L5 12.9
+[  117s] PASS success T|〰 FURIE|〰68 MINE 16.9 VER 6.8 HOLD 5.2 H3 [7.4, 13.6, 9.8] L5 10.8
+[  117s] PASS success T|〰 FURIE|〰69 MINE 21.0 VER 9.4 HOLD 3.7 H3 [8.7, 12.9, 16.0] L5 17.9
+[  117s] PASS success T|〰 FURIE|〰70 MINE 19.8 VER 10.2 HOLD 6.6 H3 [19.6, 7.1, 14.5] L5 13.2
+[  117s] PASS success T|〰 FURIE|〰71 MINE 13.8 VER 9.2 HOLD 5.8 H3 [8.1, 7.4, 11.7] L5 19.2
+[  117s] PASS success T|〰 FURIE|〰74 MINE 16.9 VER 6.8 HOLD 8.9 H3 [7.5, 14.5, 8.0] L5 15.7
+[  117s] PASS success T|〰 FURIE|〰75 MINE 14.8 VER 8.7 HOLD 5.9 H3 [10.2, 9.9, 8.9] L5 14.9
+[  117s] PASS success T|〰 FURIE|〰76 MINE 13.8 VER 6.3 HOLD 4.3 H3 [11.5, 4.7, 9.3] L5 12.5
+[  117s] PASS success T|〰 FURIE|〰77 MINE 14.8 VER 8.8 HOLD 8.9 H3 [10.2, 9.8, 9.7] L5 14.3
+[  117s] PASS success T|〰 FURIE|〰78 MINE 17.9 VER 7.2 HOLD 8.5 H3 [11.3, 10.0, 10.3] L5 13.9
+[  117s] PASS failure T|〰 FURIE|〰97↓ MINE -13.9 VER -12.3 HOLD -11.7 H3 [-10.7, -8.1, -21.1] L5 -16.6
+[  117s] PASS failure T|〰 FURIE|〰99 MINE -12.7 VER -10.4 HOLD -15.2 H3 [-8.8, -15.3, -14.3] L5 -15.5
+[  117s] PASS success T|〰 FURIE·128|↑↑ MINE 15.5 VER 14.8 HOLD 7.3 H3 [8.5, 9.7, 11.3] L5 16.2
+[  117s] PASS success T|〰 FURIE·128|↑→ MINE 9.9 VER 7.8 HOLD 7.5 H3 [6.5, 6.3, 4.8] L5 11.5
+[  117s] PASS failure T|〰 FURIE·128|〰75↓ MINE -14.0 VER -7.1 HOLD -2.7 H3 [-19.6, -3.9, -9.2] L5 -5.9
+[  117s] PASS failure T|〰 FURIE·128|〰77↓ MINE -15.0 VER -5.2 HOLD -0.3 H3 [-15.3, -12.4, -7.2] L5 -3.4
+[  117s] PASS failure T|〰 FURIE·128|〰80↓ MINE -9.5 VER -6.8 HOLD -1.3 H3 [-6.5, -12.3, -8.2] L5 -4.6
+[  117s] PASS success T|〰 FURIE·64|∿81 MINE 17.3 VER 7.4 HOLD 3.8 H3 [12.6, 12.2, 7.9] L5 10.5
+[  117s] PASS success T|〰 FURIE·64|∿82 MINE 14.4 VER 8.4 HOLD -1.9 H3 [6.1, 13.6, 14.1] L5 16.7
+[  117s] PASS success T|〰 FURIE·64|◎76 MINE 12.1 VER 5.3 HOLD 3.8 H3 [3.9, 9.1, 11.3] L5 8.4
+[  117s] PASS success T|〰 FURIE·64|◎79 MINE 15.8 VER 6.6 HOLD 4.9 H3 [7.4, 13.0, 10.2] L5 10.4
+[  117s] PASS success T|〰 FURIE·64|◎81 MINE 11.6 VER 8.7 HOLD 0.3 H3 [12.6, 10.9, 9.4] L5 14.8
+[  117s] PASS failure T|〰 FURIE·64|〰99 MINE -10.1 VER -7.3 HOLD -7.8 H3 [-8.7, -7.8, -5.3] L5 -17.2
+[  117s] PASS success T|〰 RSI-C|〰 MINE 18.0 VER 14.0 HOLD 10.5 H3 [20.4, 12.2, 7.5] L5 22.2
+[  117s] PASS success T|🏛 TR|B ~↓M MINE 20.0 VER 6.8 HOLD 5.5 H3 [19.6, 13.0, 9.4] L5 17.2
+[  117s] PASS success T|🏛 TR|B ~↓U MINE 31.5 VER 16.1 HOLD 14.3 H3 [21.1, 25.1, 12.8] L5 32.3
+[  117s] PASS failure T|🏛 TR|B ↓M MINE -13.6 VER -7.7 HOLD 1.1 H3 [-7.5, -8.9, -8.8] L5 -13.3
+[  117s] PASS failure T|🏛 TR|BC… MINE -16.3 VER -6.4 HOLD -15.7 H3 [-14.4, -12.3, -12.9] L5 -12.7
+[  117s] PASS success T|🏛 TR|C ↓M MINE 17.3 VER 11.8 HOLD 8.8 H3 [14.1, 17.3, 12.3] L5 19.6
+[  117s] PASS success T|🏛 TR|CEIL×3 MINE 15.1 VER 7.8 HOLD 9.9 H3 [4.5, 12.7, 12.0] L5 10.3
+[  117s] PASS success T|🏛 TR|D ↓M MINE 24.8 VER 9.5 HOLD 11.9 H3 [20.7, 15.6, 9.7] L5 15.3
+[  117s] PASS success T|🏛 TR|D ↓U MINE 24.5 VER 17.9 HOLD 19.5 H3 [34.6, 13.0, 12.0] L5 19.8
+[  117s] PASS success T|🏛 TR|E A#2 MINE 16.5 VER 12.2 HOLD 12.0 H3 [25.8, 5.5, 3.8] L5 5.5
+[  117s] PASS success T|🏛 TR|SOS→A MINE 17.1 VER 12.2 HOLD 18.1 H3 [28.9, 4.8, 4.8] L5 7.4
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2 MINE 16.9 VER 12.5 HOLD 16.9 H3 [28.7, 5.3, 4.8] L5 6.5
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? MINE 31.7 VER 18.7 HOLD 22.0 H3 [26.7, 26.3, 15.8] L5 30.5
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D RD#2? MINE 20.9 VER 8.5 HOLD 5.1 H3 [18.7, 16.2, 12.2] L5 7.2
+[  117s] PASS success T|🏛 ფაზა·ტიპი|E A#2 MINE 16.5 VER 12.2 HOLD 12.0 H3 [25.8, 5.5, 3.8] L5 5.5
+[  117s] PASS success T|🕯 W2|⤒R MINE 8.6 VER 9.9 HOLD 5.3 H3 [7.4, 6.8, 5.7] L5 7.6
+[  117s] PASS failure C:junk=3 MINE -23.3 VER -26.4 HOLD -31.5 H3 [-22.5, -15.7, -7.6] L5 -29.3
+[  117s] PASS failure P:dd60=0 MINE -23.7 VER -15.1 HOLD -16.5 H3 [-18.2, -14.8, -11.1] L5 -18.8
+[  117s] PASS success P:dd60=2 MINE 27.4 VER 19.7 HOLD 20.9 H3 [24.7, 19.8, 12.5] L5 23.4
+[  117s] PASS success P:dd60=3 MINE 32.0 VER 32.3 HOLD 27.1 H3 [47.3, 18.4, 20.0] L5 25.1
+[  117s] PASS failure P:e20=0 MINE -37.2 VER -32.4 HOLD -32.6 H3 [-27.1, -29.8, -32.2] L5 -36.9
+[  117s] PASS failure P:e20=1 MINE -15.7 VER -17.8 HOLD -20.2 H3 [-8.0, -13.1, -22.9] L5 -16.4
+[  117s] PASS success P:e20=3 MINE 31.4 VER 28.7 HOLD 28.7 H3 [33.0, 27.9, 18.8] L5 28.8
+[  117s] PASS success P:e20=4 MINE 37.8 VER 33.7 HOLD 33.6 H3 [42.7, 34.7, 22.4] L5 33.2
+[  117s] PASS failure P:e200=0 MINE -11.8 VER -15.9 HOLD -12.2 H3 [-10.3, -9.2, -10.0] L5 -16.3
+[  117s] PASS success P:e200=1 MINE 11.0 VER 14.8 HOLD 13.1 H3 [11.7, 10.0, 7.5] L5 13.0
+[  117s] PASS success P:e200=2 MINE 26.9 VER 23.3 HOLD 18.9 H3 [35.6, 14.6, 13.4] L5 28.0
+[  117s] PASS failure P:e50=0 MINE -31.5 VER -31.0 HOLD -28.8 H3 [-28.1, -24.0, -26.7] L5 -31.4
+[  117s] PASS success P:e50=2 MINE 34.2 VER 30.2 HOLD 29.0 H3 [38.3, 28.4, 19.5] L5 31.3
+[  117s] PASS success P:e50=3 MINE 42.8 VER 40.2 HOLD 34.1 H3 [53.0, 43.4, 26.1] L5 40.1
+[  117s] PASS failure P:pos20=0 MINE -37.5 VER -35.0 HOLD -37.1 H3 [-26.4, -30.1, -25.3] L5 -37.9
+[  117s] PASS failure P:pos20=1 MINE -24.0 VER -22.2 HOLD -20.2 H3 [-8.4, -20.9, -33.0] L5 -25.6
+[  117s] PASS success P:pos20=3 MINE 23.9 VER 21.1 HOLD 21.9 H3 [29.3, 19.8, 7.9] L5 23.2
+[  117s] PASS success P:pos20=4 MINE 35.0 VER 31.8 HOLD 30.2 H3 [34.1, 28.9, 22.3] L5 31.8
+[  117s] PASS failure P:ret20=0 MINE -31.3 VER -21.3 HOLD -21.6 H3 [-21.4, -20.8, -21.1] L5 -29.1
+[  117s] PASS success P:ret20=2 MINE 16.5 VER 9.7 HOLD 12.4 H3 [17.9, 11.5, 4.9] L5 15.8
+[  117s] PASS success P:ret20=3 MINE 24.9 VER 14.8 HOLD 18.7 H3 [22.4, 18.3, 7.0] L5 21.2
+[  117s] PASS success P:ret20=4 MINE 30.1 VER 25.1 HOLD 21.9 H3 [30.8, 21.5, 14.0] L5 29.2
+[  117s] PASS failure P:ret5=0 MINE -26.0 VER -15.5 HOLD -21.4 H3 [-22.2, -20.2, -17.0] L5 -21.1
+[  117s] PASS failure P:ret5=1 MINE -9.2 VER -12.9 HOLD -13.6 H3 [-13.2, -10.2, -11.4] L5 -11.8
+[  117s] PASS success P:ret5=3 MINE 8.7 VER 6.3 HOLD 6.5 H3 [5.9, 6.6, 8.0] L5 6.8
+[  117s] PASS success P:ret5=4 MINE 17.7 VER 18.0 HOLD 17.9 H3 [23.6, 18.1, 15.3] L5 19.6
+[  117s] PASS failure P:ret60=0 MINE -16.8 VER -14.7 HOLD -11.6 H3 [-14.3, -10.8, -9.0] L5 -17.9
+[  117s] PASS success P:ret60=1 MINE 13.4 VER 10.2 HOLD 8.0 H3 [11.9, 10.0, 4.2] L5 14.5
+[  117s] PASS success P:ret60=2 MINE 22.3 VER 19.7 HOLD 17.6 H3 [24.3, 10.2, 12.1] L5 20.8
+[  117s] PASS failure P:rsi=0 MINE -34.8 VER -32.5 HOLD -32.2 H3 [-27.0, -27.7, -31.0] L5 -35.6
+[  117s] PASS success P:rsi=2 MINE 23.7 VER 22.8 HOLD 22.0 H3 [28.1, 20.9, 11.1] L5 25.3
+[  117s] PASS success P:rsi=3 MINE 37.3 VER 30.7 HOLD 32.4 H3 [42.0, 31.8, 20.4] L5 31.6
+[  117s] PASS success P:rsi=4 MINE 39.3 VER 39.7 HOLD 39.5 H3 [29.1, 42.4, 25.9] L5 37.0
+[  117s] PASS failure P:volr=0 MINE -8.5 VER -7.9 HOLD -7.3 H3 [-11.8, -11.5, -8.2] L5 -7.8
+[  117s] PASS success P:e50=3 & P:e20=4 MINE 41.9 VER 39.6 HOLD 34.9 H3 [53.0, 45.8, 24.7] L5 36.5
+[  117s] PASS success P:e50=3 & P:rsi=3 MINE 42.4 VER 39.8 HOLD 31.5 H3 [63.3, 37.8, 25.2] L5 40.9
+[  117s] PASS success P:e50=3 & P:pos20=4 MINE 42.3 VER 39.9 HOLD 37.4 H3 [52.5, 43.5, 25.6] L5 39.5
+[  117s] PASS success P:e50=3 & T|CCI|cci100..200 MINE 47.0 VER 37.0 HOLD 38.0 H3 [57.7, 43.0, 26.2] L5 39.7
+[  117s] PASS success P:e50=3 & 📶:MA50↑ MINE 42.7 VER 40.3 HOLD 35.6 H3 [51.7, 44.9, 26.0] L5 39.9
+[  117s] PASS success P:e50=3 & sig_tz_flip MINE 43.7 VER 40.0 HOLD 34.9 H3 [49.4, 44.6, 26.5] L5 40.7
+[  117s] PASS success P:e50=3 & v4:tz_bull_flip MINE 43.7 VER 39.9 HOLD 37.1 H3 [49.4, 44.6, 26.5] L5 40.7
+[  117s] PASS success P:e50=3 & T|RSI|rsi60-70 MINE 42.7 VER 40.7 HOLD 36.7 H3 [48.0, 47.0, 26.3] L5 38.2
+[  117s] PASS success P:e50=3 & v4:_ph_k0 MINE 43.4 VER 40.0 HOLD 36.5 H3 [54.0, 44.3, 26.1] L5 40.1
+[  117s] PASS success P:e50=3 & PHYS:K0 MINE 43.4 VER 40.1 HOLD 34.7 H3 [54.0, 44.3, 26.1] L5 40.1
+[  117s] PASS success P:e50=3 & sig_tz3 MINE 43.3 VER 40.0 HOLD 35.1 H3 [49.4, 44.6, 26.3] L5 40.7
+[  117s] PASS success P:e50=3 & T|SHAPE|shape_band=>=60 MINE 43.3 VER 40.3 HOLD 36.6 H3 [48.0, 43.9, 26.7] L5 39.2
+[  117s] PASS success P:e50=3 & v4:_gt_ema20 MINE 42.8 VER 40.2 HOLD 37.2 H3 [52.2, 44.9, 26.0] L5 40.1
+[  117s] PASS success P:e50=3 & v4:_ph_u MINE 42.8 VER 40.2 HOLD 37.2 H3 [52.2, 44.9, 26.0] L5 40.1
+[  117s] PASS success P:e50=3 & T|BUY|buy<40 MINE 42.8 VER 40.2 HOLD 37.0 H3 [52.2, 44.9, 26.0] L5 40.1
+[  117s] PASS success P:e50=3 & sig_p50 MINE 44.7 VER 40.1 HOLD 34.5 H3 [53.9, 42.4, 26.9] L5 40.8
+[  117s] PASS success P:e50=3 & v4:preup50 MINE 44.7 VER 40.1 HOLD 35.5 H3 [53.9, 42.4, 26.9] L5 40.8
+[  117s] PASS success P:e50=3 & v4:x_anat_cont MINE 43.0 VER 39.2 HOLD 38.1 H3 [53.5, 43.2, 25.5] L5 39.7
+[  117s] PASS success P:e50=3 & T|▽△|v=cont MINE 43.0 VER 39.2 HOLD 38.1 H3 [53.5, 43.2, 25.5] L5 39.7
+[  117s] PASS success P:e50=3 & v4:_gt_ema50 MINE 42.8 VER 40.2 HOLD 37.2 H3 [52.2, 44.9, 26.0] L5 40.1
+[  117s] PASS success P:e50=3 & P:ret20=4 MINE 41.8 VER 40.1 HOLD 34.4 H3 [44.1, 37.5, 26.3] L5 38.6
+[  117s] PASS success P:e50=3 & v4:x_phys_k1_u MINE 42.7 VER 40.4 HOLD 37.0 H3 [54.8, 44.9, 25.9] L5 39.8
+[  117s] PASS success P:e50=3 & PHYS:K1U MINE 42.7 VER 40.4 HOLD 35.3 H3 [54.8, 44.9, 25.9] L5 39.8
+[  117s] PASS success P:e50=3 & sig_cd MINE 43.5 VER 41.9 HOLD 34.1 H3 [52.9, 48.5, 26.9] L5 42.1
+[  117s] PASS success P:e50=3 & v4:cd MINE 43.5 VER 41.9 HOLD 34.1 H3 [52.9, 48.5, 26.9] L5 42.1
+[  117s] PASS success P:e50=3 & U/DN:U2 MINE 45.7 VER 40.4 HOLD 35.1 H3 [60.1, 46.6, 26.9] L5 41.8
+[  117s] PASS success P:e50=3 & 📶:MA21↑ MINE 43.4 VER 40.8 HOLD 34.9 H3 [54.4, 44.7, 26.6] L5 40.8
+[  117s] PASS success P:e50=3 & T|SHAPE|shape_band=50-60 MINE 44.3 VER 40.0 HOLD 34.6 H3 [59.0, 43.0, 26.4] L5 42.4
+[  117s] PASS success P:e50=3 & T|v2|WATCH MINE 44.2 VER 40.3 HOLD 35.9 H3 [60.2, 44.7, 26.3] L5 40.1
+[  117s] PASS success P:e50=3 & sig_rh MINE 46.0 VER 44.1 HOLD 33.8 H3 [57.2, 44.9, 29.8] L5 39.7
+[  117s] PASS success P:e50=3 & sig_tz2 MINE 45.0 VER 40.5 HOLD 35.4 H3 [59.9, 45.0, 26.8] L5 41.6
+[  117s] PASS success P:e50=3 & v4:fuchsia_rh MINE 46.0 VER 44.1 HOLD 36.5 H3 [57.2, 44.9, 29.8] L5 39.7
+[  117s] PASS success P:e50=3 & 📶:CCI↑ MINE 45.3 VER 39.8 HOLD 36.5 H3 [52.5, 45.9, 26.8] L5 39.5
+[  117s] PASS success P:rsi=4 & P:e20=4 MINE 38.8 VER 40.1 HOLD 39.3 H3 [29.1, 42.1, 26.1] L5 36.2
+[  117s] PASS success P:rsi=4 & P:pos20=4 MINE 39.3 VER 39.4 HOLD 39.8 H3 [35.6, 41.0, 25.3] L5 37.4
+[  117s] PASS success P:rsi=4 & 📶:MA50↑ MINE 40.1 VER 40.1 HOLD 42.0 H3 [32.2, 44.4, 26.0] L5 38.2
+[  117s] PASS success P:rsi=4 & sig_tz_flip MINE 39.6 VER 39.1 HOLD 41.5 H3 [26.0, 40.6, 25.9] L5 37.1
+[  117s] PASS success P:rsi=4 & v4:tz_bull_flip MINE 39.6 VER 39.1 HOLD 41.5 H3 [26.0, 40.6, 25.9] L5 37.1
+[  117s] PASS success P:rsi=4 & T|RSI|rsi60-70 MINE 39.3 VER 39.9 HOLD 42.0 H3 [29.1, 42.4, 26.1] L5 37.0
+[  117s] PASS success P:rsi=4 & v4:_ph_k0 MINE 41.3 VER 39.7 HOLD 41.2 H3 [35.6, 43.8, 26.0] L5 37.0
+[  117s] PASS success P:rsi=4 & PHYS:K0 MINE 41.3 VER 39.7 HOLD 41.2 H3 [35.6, 43.8, 26.0] L5 37.0
+[  117s] PASS success P:rsi=4 & sig_tz3 MINE 38.8 VER 39.1 HOLD 41.5 H3 [26.0, 40.6, 25.5] L5 37.1
+[  117s] PASS success P:rsi=4 & T|SHAPE|shape_band=>=60 MINE 38.8 VER 38.7 HOLD 42.3 H3 [32.2, 40.2, 25.0] L5 36.8
+[  117s] PASS success P:rsi=4 & v4:_gt_ema20 MINE 39.3 VER 39.5 HOLD 42.0 H3 [29.1, 42.4, 25.8] L5 37.0
+[  117s] PASS success P:rsi=4 & v4:_ph_u MINE 39.3 VER 39.5 HOLD 42.0 H3 [29.1, 42.4, 25.8] L5 37.0
+[  117s] PASS success P:rsi=4 & T|BUY|buy<40 MINE 39.3 VER 39.5 HOLD 42.0 H3 [29.1, 42.4, 25.8] L5 37.0
+[  117s] PASS success P:rsi=4 & v4:x_anat_cont MINE 41.7 VER 38.9 HOLD 40.8 H3 [40.5, 40.2, 25.6] L5 38.7
+[  117s] PASS success P:rsi=4 & T|▽△|v=cont MINE 41.7 VER 38.9 HOLD 40.8 H3 [40.5, 40.2, 25.6] L5 38.7
+[  117s] PASS success P:rsi=4 & v4:_gt_ema50 MINE 39.3 VER 39.4 HOLD 42.0 H3 [25.1, 42.4, 25.8] L5 37.0
+[  117s] PASS success P:rsi=4 & v4:x_phys_k1_u MINE 39.3 VER 39.9 HOLD 41.8 H3 [32.2, 42.4, 25.7] L5 36.7
+[  117s] PASS success P:rsi=4 & PHYS:K1U MINE 39.3 VER 39.9 HOLD 41.8 H3 [32.2, 42.4, 25.7] L5 36.7
+[  117s] PASS success P:rsi=4 & 📶:MA21↑ MINE 41.7 VER 40.4 HOLD 41.6 H3 [32.2, 44.1, 27.0] L5 38.4
+[  117s] PASS success P:rsi=4 & T|SHAPE|shape_band=50-60 MINE 42.7 VER 39.1 HOLD 40.4 H3 [42.2, 40.6, 25.9] L5 38.5
+[  117s] PASS success P:rsi=4 & T|v2|WATCH MINE 39.9 VER 39.7 HOLD 41.6 H3 [33.9, 42.1, 25.7] L5 37.0
+[  117s] PASS success P:rsi=4 & sig_tz2 MINE 43.0 VER 40.4 HOLD 41.6 H3 [52.9, 42.8, 26.3] L5 39.7
+[  117s] PASS success P:rsi=4 & 📶:CCI↑ MINE 40.3 VER 39.2 HOLD 42.0 H3 [29.1, 41.4, 26.1] L5 37.0
+[  117s] PASS success P:e20=4 & P:rsi=3 MINE 37.0 VER 29.9 HOLD 31.7 H3 [44.3, 33.4, 18.9] L5 31.4
+[  117s] PASS success P:e20=4 & P:pos20=4 MINE 39.8 VER 34.5 HOLD 35.3 H3 [43.6, 36.7, 23.2] L5 35.1
+[  117s] PASS success P:e20=4 & T|CCI|cci100..200 MINE 42.3 VER 31.1 HOLD 36.3 H3 [44.2, 35.8, 23.8] L5 32.6
+[  117s] PASS success P:e20=4 & P:e50=2 MINE 35.7 VER 29.1 HOLD 32.1 H3 [41.1, 32.4, 18.8] L5 30.1
+[  117s] PASS success P:e20=4 & 📶:MA50↑ MINE 41.1 VER 35.2 HOLD 35.7 H3 [46.0, 37.7, 23.8] L5 33.5
+[  117s] PASS success P:e20=4 & sig_tz_flip MINE 38.7 VER 33.7 HOLD 34.6 H3 [40.5, 32.6, 23.6] L5 33.5
+[  117s] PASS success P:e20=4 & v4:tz_bull_flip MINE 38.7 VER 33.7 HOLD 35.6 H3 [40.5, 32.6, 23.6] L5 33.5
+[  117s] PASS success P:e20=4 & T|RSI|rsi60-70 MINE 38.7 VER 36.0 HOLD 36.5 H3 [40.3, 36.4, 23.5] L5 31.5
+[  117s] PASS success P:e20=4 & v4:_ph_k0 MINE 38.2 VER 33.7 HOLD 35.0 H3 [42.1, 35.1, 22.5] L5 33.0
+[  117s] PASS success P:e20=4 & PHYS:K0 MINE 38.2 VER 33.6 HOLD 34.8 H3 [42.1, 34.8, 22.5] L5 33.0
+[  117s] PASS success P:e20=4 & sig_tz3 MINE 38.5 VER 33.5 HOLD 34.6 H3 [40.5, 32.2, 23.4] L5 33.5
+[  117s] PASS success P:e20=4 & T|SHAPE|shape_band=>=60 MINE 37.8 VER 34.8 HOLD 36.3 H3 [41.6, 33.1, 22.7] L5 31.5
+[  117s] PASS success P:e20=4 & v4:_gt_ema20 MINE 37.9 VER 33.7 HOLD 35.2 H3 [42.5, 34.8, 22.5] L5 33.1
+[  117s] PASS success P:e20=4 & v4:_ph_u MINE 37.9 VER 33.7 HOLD 35.2 H3 [42.5, 34.8, 22.5] L5 33.1
+[  117s] PASS success P:e20=4 & T|BUY|buy<40 MINE 38.9 VER 33.3 HOLD 36.0 H3 [42.3, 34.8, 22.7] L5 32.6
+[  117s] PASS success P:e20=4 & sig_p50 MINE 39.0 VER 34.3 HOLD 33.7 H3 [43.6, 33.8, 23.4] L5 35.3
+[  117s] PASS success P:e20=4 & v4:preup50 MINE 39.0 VER 34.3 HOLD 34.1 H3 [43.6, 33.8, 23.4] L5 35.3
+[  117s] PASS success P:e20=4 & v4:x_anat_cont MINE 39.3 VER 33.5 HOLD 37.9 H3 [46.2, 35.2, 22.0] L5 34.2
+[  117s] PASS success P:e20=4 & T|▽△|v=cont MINE 39.3 VER 33.5 HOLD 37.9 H3 [46.2, 35.2, 22.0] L5 34.2
+[  117s] PASS success P:e20=4 & v4:_gt_ema50 MINE 38.3 VER 33.8 HOLD 35.4 H3 [43.8, 34.5, 22.3] L5 32.3
+[  117s] PASS success P:e20=4 & P:ret20=4 MINE 40.5 VER 33.0 HOLD 35.7 H3 [39.7, 33.6, 22.6] L5 30.7
+[  117s] PASS success P:e20=4 & v4:x_phys_k1_u MINE 37.9 VER 33.8 HOLD 35.1 H3 [42.9, 34.8, 22.4] L5 33.0
+[  117s] PASS success P:e20=4 & PHYS:K1U MINE 37.9 VER 33.7 HOLD 34.9 H3 [42.9, 34.6, 22.4] L5 33.0
+[  117s] PASS success P:e20=4 & sig_cd MINE 40.9 VER 36.8 HOLD 31.9 H3 [36.7, 41.7, 24.2] L5 38.1
+[  117s] PASS success P:e20=4 & v4:cd MINE 40.9 VER 36.8 HOLD 31.3 H3 [36.7, 41.7, 24.2] L5 38.1
+[  117s] PASS success P:e20=4 & U/DN:U2 MINE 38.1 VER 34.5 HOLD 33.4 H3 [44.4, 32.7, 23.2] L5 34.5
+[  117s] PASS success P:e20=4 & 📶:MA21↑ MINE 38.1 VER 34.0 HOLD 34.4 H3 [43.1, 34.6, 22.7] L5 33.3
+[  117s] PASS success P:e20=4 & T|SHAPE|shape_band=50-60 MINE 39.2 VER 33.3 HOLD 34.5 H3 [45.5, 34.3, 22.4] L5 34.5
+[  117s] PASS success P:e20=4 & T|v2|WATCH MINE 39.7 VER 33.0 HOLD 36.0 H3 [43.6, 34.7, 22.8] L5 32.4
+[  117s] PASS success P:e20=4 & sig_rh MINE 42.9 VER 38.6 HOLD 35.9 H3 [48.1, 38.7, 27.0] L5 37.8
+[  117s] PASS success P:e20=4 & sig_tz2 MINE 38.6 VER 33.7 HOLD 35.2 H3 [43.3, 34.5, 22.8] L5 33.2
+[  117s] PASS success P:e20=4 & v4:fuchsia_rh MINE 42.9 VER 38.9 HOLD 36.5 H3 [48.1, 39.4, 27.0] L5 37.8
+[  117s] PASS success P:e20=4 & 📶:CCI↑ MINE 39.1 VER 33.0 HOLD 35.5 H3 [41.7, 34.6, 22.9] L5 32.9
+[  117s] PASS failure P:pos20=0 & P:e20=0 MINE -38.0 VER -35.2 HOLD -37.1 H3 [-26.0, -31.0, -37.2] L5 -38.6
+[  117s] PASS failure P:pos20=0 & P:rsi=0 MINE -37.7 VER -34.9 HOLD -37.5 H3 [-25.8, -30.9, -34.9] L5 -38.3
+[  117s] PASS failure P:pos20=0 & P:e50=0 MINE -37.3 VER -35.3 HOLD -37.1 H3 [-26.2, -30.3, -31.1] L5 -38.2
+[  117s] PASS failure P:pos20=0 & P:ret20=0 MINE -37.3 VER -35.2 HOLD -37.0 H3 [-25.6, -30.4, -47.9] L5 -38.9
+[  117s] PASS failure P:pos20=0 & v4:_ph_k0 MINE -33.9 VER -31.6 HOLD -33.4 H3 [-22.0, -25.4, -13.9] L5 -33.5
+[  117s] PASS failure P:pos20=0 & PHYS:K0 MINE -33.9 VER -31.7 HOLD -32.7 H3 [-22.0, -25.5, -13.9] L5 -33.5
+[  117s] PASS failure P:pos20=0 & v4:_gt_ema20 MINE -31.9 VER -29.3 HOLD -29.1 H3 [-21.5, -23.2, -17.7] L5 -31.1
+[  117s] PASS failure P:pos20=0 & v4:_ph_u MINE -31.9 VER -29.4 HOLD -29.2 H3 [-21.5, -23.2, -17.7] L5 -31.1
+[  117s] PASS failure P:pos20=0 & T|BUY|buy<40 MINE -26.1 VER -28.8 HOLD -26.3 H3 [-17.6, -18.5, -17.7] L5 -23.7
+[  117s] PASS failure P:pos20=0 & 📶:MA21↑ MINE -33.4 VER -28.2 HOLD -32.3 H3 [-21.4, -25.7, -17.7] L5 -28.8
+[  117s] PASS failure P:pos20=0 & T|v2|WATCH MINE -30.4 VER -30.3 HOLD -33.3 H3 [-19.1, -23.9, -17.3] L5 -31.5
+[  117s] PASS failure P:pos20=0 & sig_tz2 MINE -31.2 VER -28.9 HOLD -29.9 H3 [-20.9, -23.9, -17.7] L5 -30.8
+[  117s] PASS success P:rsi=3 & P:pos20=4 MINE 37.9 VER 32.2 HOLD 34.4 H3 [41.1, 33.3, 21.6] L5 33.8
+[  117s] PASS success P:rsi=3 & T|CCI|cci100..200 MINE 39.4 VER 29.6 HOLD 34.7 H3 [42.9, 34.1, 20.9] L5 31.6
+[  117s] PASS success P:rsi=3 & P:e50=2 MINE 37.0 VER 30.2 HOLD 31.3 H3 [41.0, 32.3, 19.9] L5 31.1
+[  117s] PASS success P:rsi=3 & 📶:MA50↑ MINE 40.5 VER 32.5 HOLD 32.9 H3 [45.9, 34.0, 22.6] L5 33.8
+[  117s] PASS success P:rsi=3 & sig_tz_flip MINE 38.0 VER 31.9 HOLD 28.8 H3 [41.4, 31.9, 21.7] L5 32.2
+[  117s] PASS success P:rsi=3 & v4:tz_bull_flip MINE 38.0 VER 31.9 HOLD 29.1 H3 [41.4, 31.9, 21.7] L5 32.2
+[  117s] PASS success P:rsi=3 & T|RSI|rsi60-70 MINE 37.1 VER 30.9 HOLD 30.4 H3 [45.4, 31.0, 18.9] L5 27.6
+[  117s] PASS success P:rsi=3 & 📶:RBT↑q0 MINE 39.6 VER 34.2 HOLD 37.7 H3 [27.2, 38.6, 22.3] L5 31.7
+[  117s] PASS success P:rsi=3 & P:e20=3 MINE 34.9 VER 29.1 HOLD 31.0 H3 [39.3, 29.1, 18.6] L5 29.7
+[  117s] PASS success P:rsi=3 & v4:_ph_k0 MINE 37.3 VER 30.8 HOLD 32.8 H3 [41.7, 32.0, 20.5] L5 31.6
+[  117s] PASS success P:rsi=3 & PHYS:K0 MINE 37.3 VER 30.8 HOLD 32.9 H3 [41.7, 31.9, 20.5] L5 31.6
+[  117s] PASS success P:rsi=3 & sig_tz3 MINE 38.0 VER 31.8 HOLD 28.7 H3 [41.4, 31.7, 21.7] L5 32.2
+[  117s] PASS success P:rsi=3 & T|SHAPE|shape_band=>=60 MINE 37.7 VER 31.5 HOLD 31.1 H3 [48.5, 29.1, 19.6] L5 30.4
+[  117s] PASS success P:rsi=3 & v4:_gt_ema20 MINE 37.3 VER 30.9 HOLD 32.7 H3 [41.9, 31.9, 20.5] L5 31.5
+[  117s] PASS success P:rsi=3 & v4:_ph_u MINE 37.3 VER 30.9 HOLD 32.7 H3 [41.9, 31.9, 20.5] L5 31.5
+[  117s] PASS success P:rsi=3 & T|BUY|buy<40 MINE 38.1 VER 30.8 HOLD 32.9 H3 [42.5, 32.1, 20.7] L5 31.6
+[  117s] PASS success P:rsi=3 & sig_p50 MINE 38.0 VER 31.4 HOLD 30.0 H3 [41.9, 32.3, 21.1] L5 31.3
+[  117s] PASS success P:rsi=3 & v4:preup50 MINE 38.0 VER 31.4 HOLD 29.8 H3 [41.9, 32.3, 21.1] L5 31.3
+[  117s] PASS success P:rsi=3 & v4:x_anat_cont MINE 38.0 VER 31.4 HOLD 34.8 H3 [44.0, 32.8, 20.4] L5 32.9
+[  117s] PASS success P:rsi=3 & T|▽△|v=cont MINE 38.0 VER 31.4 HOLD 34.8 H3 [44.0, 32.8, 20.4] L5 32.9
+[  117s] PASS success P:rsi=3 & v4:_gt_ema50 MINE 38.9 VER 32.1 HOLD 31.5 H3 [44.3, 33.5, 21.5] L5 32.2
+[  117s] PASS success P:rsi=3 & P:ret20=4 MINE 37.1 VER 30.2 HOLD 30.0 H3 [42.8, 33.7, 18.4] L5 30.7
+[  117s] PASS success P:rsi=3 & v4:x_phys_k1_u MINE 36.8 VER 31.5 HOLD 32.6 H3 [43.6, 32.2, 20.1] L5 31.7
+[  117s] PASS success P:rsi=3 & PHYS:K1U MINE 36.8 VER 31.4 HOLD 32.7 H3 [43.6, 32.1, 20.1] L5 31.7
+[  117s] PASS success P:rsi=3 & sig_cd MINE 36.7 VER 33.4 HOLD 25.8 H3 [36.5, 36.1, 20.7] L5 36.4
+[  117s] PASS success P:rsi=3 & v4:cd MINE 36.7 VER 33.4 HOLD 25.5 H3 [36.5, 36.1, 20.7] L5 36.4
+[  117s] PASS success P:rsi=3 & 📶:RBT↑q1 MINE 36.8 VER 32.3 HOLD 27.0 H3 [49.4, 34.0, 19.0] L5 34.3
+[  117s] PASS success P:rsi=3 & U/DN:U2 MINE 37.8 VER 30.4 HOLD 30.5 H3 [41.3, 32.6, 20.1] L5 32.7
+[  117s] PASS success P:rsi=3 & 📶:MA21↑ MINE 37.0 VER 31.1 HOLD 32.9 H3 [42.5, 31.5, 20.5] L5 31.8
+[  117s] PASS success P:rsi=3 & T|SHAPE|shape_band=50-60 MINE 37.7 VER 31.0 HOLD 31.8 H3 [42.5, 32.3, 20.6] L5 33.5
+[  117s] PASS success P:rsi=3 & T|v2|WATCH MINE 38.3 VER 30.7 HOLD 33.2 H3 [42.3, 32.2, 20.9] L5 31.5
+[  117s] PASS success P:rsi=3 & sig_rh MINE 39.7 VER 32.6 HOLD 32.0 H3 [49.1, 33.2, 21.9] L5 33.3
+[  117s] PASS success P:rsi=3 & sig_tz2 MINE 37.1 VER 30.9 HOLD 32.8 H3 [40.2, 32.1, 20.7] L5 31.0
+[  117s] PASS success P:rsi=3 & v4:fuchsia_rh MINE 39.7 VER 32.7 HOLD 32.5 H3 [49.1, 33.5, 21.9] L5 33.3
+[  117s] PASS success P:rsi=3 & 📶:CCI↑ MINE 37.5 VER 29.9 HOLD 32.9 H3 [41.5, 31.3, 20.1] L5 31.2
+[  117s] PASS failure P:e20=0 & P:rsi=0 MINE -37.3 VER -32.4 HOLD -32.7 H3 [-27.1, -29.8, -31.7] L5 -36.8
+[  117s] PASS failure P:e20=0 & P:e50=0 MINE -37.3 VER -32.4 HOLD -32.6 H3 [-27.1, -29.9, -32.4] L5 -36.9
+[  117s] PASS failure P:e20=0 & P:ret20=0 MINE -37.1 VER -31.6 HOLD -32.8 H3 [-26.5, -29.4, -32.3] L5 -37.0
+[  117s] PASS failure P:e20=0 & v4:_ph_k0 MINE -33.6 VER -28.4 HOLD -29.9 H3 [-23.1, -27.0, -32.1] L5 -31.6
+[  117s] PASS failure P:e20=0 & PHYS:K0 MINE -33.6 VER -28.4 HOLD -29.1 H3 [-23.1, -26.9, -32.1] L5 -31.7
+[  117s] PASS failure P:e20=0 & v4:_gt_ema20 MINE -30.0 VER -29.1 HOLD -30.2 H3 [-20.5, -26.2, -33.3] L5 -30.7
+[  117s] PASS failure P:e20=0 & v4:_ph_u MINE -30.0 VER -29.2 HOLD -30.2 H3 [-20.6, -26.2, -33.3] L5 -30.7
+[  117s] PASS failure P:e20=0 & T|BUY|buy<40 MINE -21.1 VER -26.0 HOLD -27.3 H3 [-16.1, -19.1, -26.3] L5 -20.1
+[  117s] PASS failure P:e20=0 & v4:x_anat_cont MINE -13.4 VER -17.9 HOLD -27.7 H3 [-12.5, -19.0, -13.5] L5 -3.5
+[  117s] PASS failure P:e20=0 & T|▽△|v=cont MINE -13.4 VER -17.9 HOLD -27.7 H3 [-12.5, -19.0, -13.5] L5 -3.5
+[  117s] PASS failure P:e20=0 & 📶:MA21↑ MINE -31.1 VER -27.7 HOLD -30.6 H3 [-19.7, -26.3, -35.6] L5 -31.2
+[  117s] PASS failure P:e20=0 & T|SHAPE|shape_band=50-60 MINE -24.8 VER -29.2 HOLD -32.2 H3 [-18.4, -25.7, -22.8] L5 -28.6
+[  117s] PASS failure P:e20=0 & T|v2|WATCH MINE -24.8 VER -26.8 HOLD -28.6 H3 [-17.7, -22.2, -24.9] L5 -24.8
+[  117s] PASS failure P:e20=0 & sig_tz2 MINE -29.3 VER -29.6 HOLD -30.3 H3 [-21.1, -26.1, -30.8] L5 -30.8
+[  117s] PASS success P:pos20=4 & T|CCI|cci100..200 MINE 41.3 VER 34.5 HOLD 36.4 H3 [43.3, 37.8, 24.4] L5 36.2
+[  117s] PASS success P:pos20=4 & P:e50=2 MINE 37.2 VER 31.7 HOLD 32.7 H3 [38.0, 31.9, 21.8] L5 32.4
+[  117s] PASS success P:pos20=4 & 📶:MA50↑ MINE 41.8 VER 35.9 HOLD 35.6 H3 [43.7, 37.3, 25.4] L5 37.6
+[  117s] PASS success P:pos20=4 & sig_tz_flip MINE 39.5 VER 35.6 HOLD 33.4 H3 [37.8, 34.1, 24.9] L5 36.2
+[  117s] PASS success P:pos20=4 & v4:tz_bull_flip MINE 39.5 VER 35.6 HOLD 33.7 H3 [37.8, 34.1, 24.9] L5 36.2
+[  117s] PASS success P:pos20=4 & T|RSI|rsi60-70 MINE 41.0 VER 37.1 HOLD 38.3 H3 [42.4, 39.9, 24.3] L5 34.4
+[  117s] PASS success P:pos20=4 & 📶:RBT↑q0 MINE 38.2 VER 34.4 HOLD 41.8 H3 [11.6, 38.3, 21.6] L5 30.8
+[  117s] PASS success P:pos20=4 & P:e20=3 MINE 32.6 VER 29.8 HOLD 29.7 H3 [33.0, 27.1, 19.4] L5 29.5
+[  117s] PASS success P:pos20=4 & v4:_ph_k0 MINE 35.0 VER 32.0 HOLD 31.2 H3 [33.9, 29.1, 22.4] L5 31.8
+[  117s] PASS success P:pos20=4 & PHYS:K0 MINE 35.0 VER 32.0 HOLD 31.1 H3 [33.9, 29.0, 22.4] L5 31.8
+[  117s] PASS success P:pos20=4 & sig_tz3 MINE 39.2 VER 35.5 HOLD 33.1 H3 [37.8, 33.8, 24.7] L5 36.0
+[  117s] PASS success P:pos20=4 & T|SHAPE|shape_band=>=60 MINE 41.1 VER 37.0 HOLD 38.9 H3 [43.4, 37.9, 24.5] L5 33.8
+[  117s] PASS success P:pos20=4 & v4:_gt_ema20 MINE 35.1 VER 32.2 HOLD 31.7 H3 [34.7, 29.3, 22.5] L5 32.0
+[  117s] PASS success P:pos20=4 & v4:_ph_u MINE 35.1 VER 32.2 HOLD 31.7 H3 [34.7, 29.3, 22.5] L5 32.0
+[  117s] PASS success P:pos20=4 & T|BUY|buy<40 MINE 36.5 VER 32.3 HOLD 32.7 H3 [35.9, 31.3, 22.2] L5 32.2
+[  117s] PASS success P:pos20=4 & sig_p50 MINE 39.4 VER 33.3 HOLD 33.3 H3 [40.0, 33.2, 23.1] L5 35.2
+[  117s] PASS success P:pos20=4 & v4:preup50 MINE 39.4 VER 33.3 HOLD 33.3 H3 [40.0, 33.2, 23.1] L5 35.2
+[  117s] PASS success P:pos20=4 & v4:x_anat_cont MINE 38.0 VER 32.0 HOLD 35.4 H3 [38.1, 31.2, 22.5] L5 32.2
+[  117s] PASS success P:pos20=4 & T|▽△|v=cont MINE 38.0 VER 32.0 HOLD 35.4 H3 [38.1, 31.2, 22.5] L5 32.2
+[  117s] PASS success P:pos20=4 & v4:_gt_ema50 MINE 40.5 VER 34.7 HOLD 35.6 H3 [40.4, 35.1, 24.6] L5 35.9
+[  117s] PASS success P:pos20=4 & P:ret20=4 MINE 36.4 VER 31.2 HOLD 30.0 H3 [39.9, 30.3, 19.6] L5 31.5
+[  117s] PASS success P:pos20=4 & v4:x_phys_k1_u MINE 37.6 VER 34.2 HOLD 36.0 H3 [41.9, 33.5, 22.7] L5 34.3
+[  117s] PASS success P:pos20=4 & PHYS:K1U MINE 37.6 VER 34.1 HOLD 36.0 H3 [41.9, 33.4, 22.7] L5 34.3
+[  117s] PASS success P:pos20=4 & sig_cd MINE 38.0 VER 38.1 HOLD 29.2 H3 [34.7, 38.1, 24.2] L5 37.8
+[  117s] PASS success P:pos20=4 & v4:cd MINE 38.0 VER 38.1 HOLD 28.9 H3 [34.7, 38.1, 24.2] L5 37.8
+[  117s] PASS success P:pos20=4 & 📶:RBT↑q1 MINE 37.2 VER 33.8 HOLD 24.9 H3 [42.2, 30.4, 21.5] L5 26.8
+[  117s] PASS success P:pos20=4 & U/DN:U2 MINE 39.5 VER 32.3 HOLD 33.4 H3 [38.7, 33.8, 22.5] L5 34.7
+[  117s] PASS success P:pos20=4 & 📶:MA21↑ MINE 34.3 VER 32.0 HOLD 31.2 H3 [34.1, 28.6, 22.1] L5 31.7
+[  117s] PASS success P:pos20=4 & T|SHAPE|shape_band=50-60 MINE 36.5 VER 32.0 HOLD 32.3 H3 [36.0, 30.8, 22.2] L5 33.0
+[  117s] PASS success P:pos20=4 & T|v2|WATCH MINE 36.8 VER 32.3 HOLD 32.4 H3 [35.7, 31.9, 22.3] L5 31.8
+[  117s] PASS success P:pos20=4 & sig_rh MINE 39.0 VER 34.6 HOLD 35.7 H3 [44.4, 33.8, 23.3] L5 34.2
+[  117s] PASS success P:pos20=4 & sig_tz2 MINE 35.2 VER 32.2 HOLD 31.7 H3 [34.7, 29.5, 22.3] L5 32.0
+[  117s] PASS success P:pos20=4 & v4:fuchsia_rh MINE 39.0 VER 34.7 HOLD 35.9 H3 [44.4, 34.1, 23.3] L5 34.2
+[  117s] PASS success P:pos20=4 & 📶:CCI↑ MINE 34.8 VER 31.3 HOLD 31.3 H3 [34.1, 29.2, 21.8] L5 31.1
+[  117s] PASS failure P:rsi=0 & P:e50=0 MINE -35.4 VER -32.6 HOLD -32.2 H3 [-27.0, -27.7, -32.8] L5 -36.0
+[  117s] PASS failure P:rsi=0 & P:ret20=0 MINE -34.7 VER -31.1 HOLD -31.9 H3 [-26.1, -26.9, -30.1] L5 -36.0
+[  117s] PASS failure P:rsi=0 & v4:_ph_k0 MINE -28.4 VER -26.7 HOLD -26.1 H3 [-19.0, -22.6, -29.8] L5 -28.5
+[  117s] PASS failure P:rsi=0 & PHYS:K0 MINE -28.4 VER -26.7 HOLD -25.9 H3 [-19.0, -22.6, -29.7] L5 -28.6
+[  117s] PASS failure P:rsi=0 & v4:_gt_ema20 MINE -25.8 VER -24.7 HOLD -26.9 H3 [-18.8, -21.3, -26.3] L5 -26.7
+[  117s] PASS failure P:rsi=0 & v4:_ph_u MINE -25.8 VER -24.7 HOLD -26.9 H3 [-18.8, -21.3, -26.3] L5 -26.7
+[  117s] PASS failure P:rsi=0 & T|BUY|buy<40 MINE -16.5 VER -22.7 HOLD -22.7 H3 [-14.3, -15.3, -19.8] L5 -17.1
+[  117s] PASS failure P:rsi=0 & 📶:MA21↑ MINE -25.9 VER -24.0 HOLD -26.1 H3 [-17.4, -20.0, -30.7] L5 -25.5
+[  117s] PASS failure P:rsi=0 & T|SHAPE|shape_band=50-60 MINE -22.7 VER -25.3 HOLD -26.9 H3 [-19.7, -21.1, -15.0] L5 -25.3
+[  117s] PASS failure P:rsi=0 & T|v2|WATCH MINE -19.6 VER -24.5 HOLD -25.7 H3 [-14.0, -19.2, -22.0] L5 -20.6
+[  117s] PASS failure P:rsi=0 & sig_tz2 MINE -25.0 VER -25.3 HOLD -27.8 H3 [-18.7, -21.8, -25.3] L5 -26.9
+[  117s] PASS failure P:rsi=0 & 📶:CCI↑ MINE -23.3 VER -20.9 HOLD -33.6 H3 [-16.5, -16.6, -19.3] L5 -17.1
+[  117s] PASS success T|CCI|cci100..200 & P:e50=2 MINE 35.3 VER 28.3 HOLD 32.0 H3 [40.5, 32.2, 17.5] L5 26.6
+[  117s] PASS success T|CCI|cci100..200 & 📶:MA50↑ MINE 35.5 VER 24.5 HOLD 25.3 H3 [30.7, 28.1, 18.2] L5 29.0
+[  117s] PASS success T|CCI|cci100..200 & sig_tz_flip MINE 36.0 VER 23.8 HOLD 22.3 H3 [29.3, 28.1, 17.8] L5 29.3
+[  117s] PASS success T|CCI|cci100..200 & v4:tz_bull_flip MINE 36.0 VER 23.7 HOLD 22.9 H3 [29.3, 28.1, 17.7] L5 29.3
+[  117s] PASS success T|CCI|cci100..200 & T|RSI|rsi60-70 MINE 34.6 VER 26.3 HOLD 18.9 H3 [28.8, 28.8, 17.1] L5 28.3
+[  117s] PASS success T|CCI|cci100..200 & P:e20=3 MINE 35.9 VER 30.4 HOLD 31.9 H3 [37.8, 30.8, 21.0] L5 33.2
+[  117s] PASS success T|CCI|cci100..200 & v4:_ph_k0 MINE 34.1 VER 23.4 HOLD 24.6 H3 [27.4, 26.8, 18.2] L5 28.4
+[  117s] PASS success T|CCI|cci100..200 & PHYS:K0 MINE 34.1 VER 23.4 HOLD 24.4 H3 [27.4, 26.8, 18.2] L5 28.4
+[  117s] PASS success T|CCI|cci100..200 & sig_tz3 MINE 35.7 VER 23.6 HOLD 22.5 H3 [28.9, 27.9, 17.6] L5 29.3
+[  117s] PASS success T|CCI|cci100..200 & T|SHAPE|shape_band=>=60 MINE 34.1 VER 27.2 HOLD 18.8 H3 [30.8, 27.5, 17.5] L5 28.6
+[  117s] PASS success T|CCI|cci100..200 & v4:_gt_ema20 MINE 34.3 VER 23.5 HOLD 24.7 H3 [28.0, 27.0, 18.2] L5 28.7
+[  117s] PASS success T|CCI|cci100..200 & v4:_ph_u MINE 34.3 VER 23.5 HOLD 24.8 H3 [28.0, 27.0, 18.2] L5 28.7
+[  117s] PASS success T|CCI|cci100..200 & T|BUY|buy<40 MINE 34.3 VER 23.5 HOLD 24.9 H3 [27.4, 27.0, 18.4] L5 28.6
+[  117s] PASS success T|CCI|cci100..200 & sig_p50 MINE 35.6 VER 21.7 HOLD 24.5 H3 [26.9, 27.4, 17.0] L5 28.8
+[  117s] PASS success T|CCI|cci100..200 & v4:preup50 MINE 35.6 VER 21.7 HOLD 24.8 H3 [26.9, 27.4, 17.0] L5 28.8
+[  117s] PASS success T|CCI|cci100..200 & v4:x_anat_cont MINE 35.2 VER 25.6 HOLD 26.7 H3 [28.4, 28.8, 18.9] L5 30.4
+[  117s] PASS success T|CCI|cci100..200 & T|▽△|v=cont MINE 35.2 VER 25.6 HOLD 26.7 H3 [28.4, 28.8, 18.9] L5 30.4
+[  117s] PASS success T|CCI|cci100..200 & v4:_gt_ema50 MINE 35.5 VER 24.4 HOLD 24.4 H3 [30.1, 28.9, 17.7] L5 28.2
+[  117s] PASS success T|CCI|cci100..200 & P:ret20=4 MINE 36.9 VER 32.1 HOLD 26.9 H3 [38.5, 36.5, 19.7] L5 30.9
+[  117s] PASS success T|CCI|cci100..200 & v4:x_phys_k1_u MINE 34.9 VER 24.3 HOLD 25.5 H3 [29.6, 28.5, 17.8] L5 29.1
+[  117s] PASS success T|CCI|cci100..200 & PHYS:K1U MINE 34.9 VER 24.4 HOLD 25.4 H3 [29.6, 28.5, 17.9] L5 29.1
+[  117s] PASS success T|CCI|cci100..200 & sig_cd MINE 35.1 VER 27.1 HOLD 16.7 H3 [24.4, 30.7, 17.8] L5 36.8
+[  117s] PASS success T|CCI|cci100..200 & v4:cd MINE 35.1 VER 27.1 HOLD 17.0 H3 [24.4, 30.7, 17.8] L5 36.8
+[  117s] PASS success T|CCI|cci100..200 & U/DN:U2 MINE 35.1 VER 24.0 HOLD 26.4 H3 [31.8, 28.3, 17.1] L5 28.2
+[  117s] PASS success T|CCI|cci100..200 & 📶:MA21↑ MINE 33.9 VER 23.7 HOLD 24.8 H3 [27.7, 26.7, 18.4] L5 28.7
+[  117s] PASS success T|CCI|cci100..200 & T|SHAPE|shape_band=50-60 MINE 34.2 VER 24.0 HOLD 24.2 H3 [27.9, 27.3, 18.2] L5 29.1
+[  117s] PASS success T|CCI|cci100..200 & T|v2|WATCH MINE 34.5 VER 23.6 HOLD 24.9 H3 [28.4, 27.2, 18.2] L5 28.9
+[  117s] PASS success T|CCI|cci100..200 & sig_rh MINE 35.5 VER 26.7 HOLD 23.4 H3 [33.3, 27.7, 19.9] L5 34.2
+[  117s] PASS success T|CCI|cci100..200 & sig_tz2 MINE 34.8 VER 23.5 HOLD 24.6 H3 [29.1, 26.7, 18.3] L5 29.6
+[  117s] PASS success T|CCI|cci100..200 & v4:fuchsia_rh MINE 35.5 VER 26.7 HOLD 23.9 H3 [33.3, 27.7, 19.9] L5 34.2
+[  117s] PASS success T|CCI|cci100..200 & 📶:CCI↑ MINE 34.2 VER 24.0 HOLD 24.8 H3 [27.9, 27.2, 18.4] L5 28.6
+[  117s] PASS success P:e50=2 & 📶:RBT↑q2 MINE 37.3 VER 19.8 HOLD 27.3 H3 [49.4, 20.1, 14.9] L5 24.0
+[  117s] PASS success P:e50=2 & 📶:MA50↑ MINE 36.7 VER 30.6 HOLD 28.7 H3 [42.6, 29.4, 20.3] L5 32.2
+[  117s] PASS success P:e50=2 & sig_tz_flip MINE 34.0 VER 28.8 HOLD 26.6 H3 [35.1, 27.9, 18.7] L5 29.4
+[  117s] PASS success P:e50=2 & v4:tz_bull_flip MINE 34.0 VER 28.8 HOLD 26.7 H3 [35.1, 27.9, 18.7] L5 29.4
+[  117s] PASS success P:e50=2 & T|RSI|rsi60-70 MINE 31.3 VER 29.4 HOLD 25.7 H3 [37.1, 25.1, 16.4] L5 25.8
+[  117s] PASS success P:e50=2 & 📶:RBT↑q0 MINE 35.9 VER 32.4 HOLD 33.6 H3 [27.2, 37.8, 18.9] L5 29.0
+[  117s] PASS success P:e50=2 & P:e20=3 MINE 34.7 VER 28.7 HOLD 28.3 H3 [36.6, 29.4, 18.7] L5 29.5
+[  117s] PASS success P:e50=2 & v4:_ph_k0 MINE 34.1 VER 30.3 HOLD 29.5 H3 [37.9, 28.7, 19.6] L5 31.2
+[  117s] PASS success P:e50=2 & PHYS:K0 MINE 34.1 VER 30.3 HOLD 29.6 H3 [37.9, 28.7, 19.6] L5 31.2
+[  117s] PASS success P:e50=2 & sig_tz3 MINE 33.9 VER 28.6 HOLD 26.4 H3 [34.8, 27.4, 18.7] L5 29.4
+[  117s] PASS success P:e50=2 & T|SHAPE|shape_band=>=60 MINE 30.1 VER 29.6 HOLD 26.1 H3 [37.5, 23.5, 16.2] L5 27.0
+[  117s] PASS success P:e50=2 & v4:_gt_ema20 MINE 34.1 VER 30.4 HOLD 29.5 H3 [38.1, 28.6, 19.7] L5 31.3
+[  117s] PASS success P:e50=2 & v4:_ph_u MINE 34.1 VER 30.4 HOLD 29.5 H3 [38.1, 28.6, 19.7] L5 31.3
+[  117s] PASS success P:e50=2 & T|BUY|buy<40 MINE 34.8 VER 30.1 HOLD 29.5 H3 [38.4, 28.7, 19.7] L5 31.2
+[  117s] PASS success P:e50=2 & sig_p50 MINE 34.2 VER 29.6 HOLD 27.7 H3 [38.7, 29.0, 18.4] L5 29.8
+[  117s] PASS success P:e50=2 & v4:preup50 MINE 34.2 VER 29.6 HOLD 27.7 H3 [38.7, 29.0, 18.4] L5 29.8
+[  117s] PASS success P:e50=2 & v4:x_anat_cont MINE 35.3 VER 31.4 HOLD 32.3 H3 [39.8, 29.8, 20.2] L5 31.8
+[  117s] PASS success P:e50=2 & T|▽△|v=cont MINE 35.3 VER 31.4 HOLD 32.3 H3 [39.8, 29.8, 20.2] L5 31.8
+[  117s] PASS success P:e50=2 & v4:_gt_ema50 MINE 34.7 VER 30.4 HOLD 29.0 H3 [40.0, 28.8, 19.4] L5 30.6
+[  117s] PASS success P:e50=2 & P:ret20=4 MINE 35.5 VER 30.6 HOLD 27.1 H3 [38.8, 35.3, 17.6] L5 28.5
+[  117s] PASS success P:e50=2 & v4:x_phys_k1_u MINE 34.9 VER 30.5 HOLD 30.4 H3 [40.6, 31.4, 18.5] L5 30.2
+[  117s] PASS success P:e50=2 & PHYS:K1U MINE 34.9 VER 30.5 HOLD 30.6 H3 [40.6, 31.4, 18.5] L5 30.2
+[  117s] PASS success P:e50=2 & sig_cd MINE 32.1 VER 29.1 HOLD 21.9 H3 [27.8, 26.6, 18.2] L5 34.2
+[  117s] PASS success P:e50=2 & v4:cd MINE 32.1 VER 29.1 HOLD 22.0 H3 [27.8, 26.6, 18.2] L5 34.2
+[  117s] PASS success P:e50=2 & 📶:RBT↑q1 MINE 36.6 VER 27.8 HOLD 24.7 H3 [48.0, 26.4, 17.7] L5 33.5
+[  117s] PASS success P:e50=2 & U/DN:U2 MINE 34.6 VER 28.0 HOLD 28.0 H3 [38.1, 29.4, 17.4] L5 30.2
+[  117s] PASS success P:e50=2 & 📶:MA21↑ MINE 34.1 VER 30.5 HOLD 29.7 H3 [38.4, 28.7, 19.6] L5 31.6
+[  117s] PASS success P:e50=2 & T|SHAPE|shape_band=50-60 MINE 34.0 VER 30.1 HOLD 29.1 H3 [38.7, 28.9, 18.9] L5 31.7
+[  117s] PASS success P:e50=2 & T|v2|WATCH MINE 34.9 VER 30.0 HOLD 29.3 H3 [38.0, 28.8, 19.7] L5 31.2
+[  117s] PASS success P:e50=2 & sig_rh MINE 37.6 VER 32.6 HOLD 31.8 H3 [41.9, 33.2, 21.3] L5 33.2
+[  117s] PASS success P:e50=2 & sig_tz2 MINE 33.9 VER 30.0 HOLD 29.7 H3 [36.9, 28.0, 19.5] L5 30.6
+[  117s] PASS success P:e50=2 & v4:fuchsia_rh MINE 37.6 VER 32.6 HOLD 31.9 H3 [41.9, 33.2, 21.3] L5 33.2
+[  117s] PASS success P:e50=2 & 📶:CCI↑ MINE 35.0 VER 29.9 HOLD 30.2 H3 [39.4, 29.9, 19.1] L5 30.3
+[  117s] PASS success 📶:RBT↑q2 & 📶:MA50↑ MINE 33.0 VER 22.6 HOLD 17.2 H3 [36.4, 22.0, 15.6] L5 31.3
+[  117s] PASS success 📶:RBT↑q2 & sig_tz_flip MINE 35.5 VER 20.3 HOLD 5.4 H3 [40.3, 24.9, 13.7] L5 32.9
+[  117s] PASS success 📶:RBT↑q2 & v4:tz_bull_flip MINE 35.5 VER 20.3 HOLD 8.5 H3 [40.3, 24.9, 13.7] L5 32.9
+[  117s] PASS success 📶:RBT↑q2 & v4:_ph_k0 MINE 32.9 VER 22.5 HOLD 18.5 H3 [35.9, 21.6, 15.6] L5 31.3
+[  117s] PASS success 📶:RBT↑q2 & PHYS:K0 MINE 32.9 VER 22.5 HOLD 16.5 H3 [35.9, 21.6, 15.6] L5 31.3
+[  117s] PASS success 📶:RBT↑q2 & sig_tz3 MINE 35.5 VER 20.3 HOLD 5.4 H3 [40.3, 24.9, 13.7] L5 32.9
+[  117s] PASS success 📶:RBT↑q2 & v4:_gt_ema20 MINE 33.0 VER 22.6 HOLD 19.3 H3 [36.4, 22.0, 15.6] L5 31.3
+[  117s] PASS success 📶:RBT↑q2 & v4:_ph_u MINE 33.0 VER 22.6 HOLD 19.3 H3 [36.4, 22.0, 15.6] L5 31.3
+[  117s] PASS success 📶:RBT↑q2 & T|BUY|buy<40 MINE 32.6 VER 22.6 HOLD 19.3 H3 [34.6, 22.0, 15.6] L5 31.0
+[  117s] PASS success 📶:RBT↑q2 & sig_p50 MINE 33.4 VER 20.5 HOLD 13.7 H3 [32.6, 22.8, 13.9] L5 32.9
+[  117s] PASS success 📶:RBT↑q2 & v4:preup50 MINE 33.4 VER 20.5 HOLD 15.9 H3 [32.6, 22.8, 13.9] L5 32.9
+[  117s] PASS success 📶:RBT↑q2 & v4:x_anat_cont MINE 35.9 VER 24.9 HOLD 20.2 H3 [43.0, 27.7, 16.2] L5 32.3
+[  117s] PASS success 📶:RBT↑q2 & T|▽△|v=cont MINE 35.9 VER 24.9 HOLD 20.2 H3 [43.0, 27.7, 16.2] L5 32.3
+[  117s] PASS success 📶:RBT↑q2 & v4:_gt_ema50 MINE 35.4 VER 22.5 HOLD 14.8 H3 [39.8, 24.3, 15.4] L5 32.3
+[  117s] PASS success 📶:RBT↑q2 & v4:x_phys_k1_u MINE 33.8 VER 24.4 HOLD 19.3 H3 [35.6, 28.1, 15.3] L5 30.1
+[  117s] PASS success 📶:RBT↑q2 & PHYS:K1U MINE 33.8 VER 24.4 HOLD 17.8 H3 [35.6, 28.1, 15.3] L5 30.1
+[  117s] PASS success 📶:RBT↑q2 & U/DN:U2 MINE 35.0 VER 25.3 HOLD 15.1 H3 [43.9, 26.1, 16.0] L5 34.1
+[  117s] PASS success 📶:RBT↑q2 & 📶:MA21↑ MINE 32.8 VER 23.0 HOLD 16.5 H3 [35.3, 22.0, 15.8] L5 31.3
+[  117s] PASS success 📶:RBT↑q2 & T|SHAPE|shape_band=50-60 MINE 32.8 VER 22.9 HOLD 18.5 H3 [34.7, 22.4, 15.7] L5 33.3
+[  117s] PASS success 📶:RBT↑q2 & T|v2|WATCH MINE 33.4 VER 22.5 HOLD 17.4 H3 [35.3, 22.0, 15.9] L5 32.3
+[  117s] PASS success 📶:RBT↑q2 & sig_tz2 MINE 32.8 VER 22.3 HOLD 18.3 H3 [34.6, 22.0, 15.4] L5 31.3
+[  117s] PASS success 📶:RBT↑q2 & 📶:CCI↑ MINE 34.1 VER 24.3 HOLD 17.2 H3 [35.7, 24.6, 16.3] L5 30.8
+[  117s] PASS success 📶:MA50↑ & P:dd60=3 MINE 34.3 VER 32.9 HOLD 29.2 H3 [51.9, 23.1, 20.1] L5 25.0
+[  117s] PASS success 📶:MA50↑ & sig_tz_flip MINE 33.5 VER 27.0 HOLD 19.6 H3 [29.0, 22.0, 19.4] L5 30.3
+[  117s] PASS success 📶:MA50↑ & v4:tz_bull_flip MINE 33.5 VER 27.0 HOLD 20.0 H3 [29.0, 22.0, 19.3] L5 30.3
+[  117s] PASS success 📶:MA50↑ & T|RSI|rsi60-70 MINE 32.5 VER 29.2 HOLD 21.0 H3 [25.1, 25.2, 18.2] L5 29.5
+[  117s] PASS success 📶:MA50↑ & 📶:RBT↑q0 MINE 31.5 VER 28.0 HOLD 28.4 H3 [17.2, 32.2, 15.4] L5 30.7
+[  117s] PASS success 📶:MA50↑ & T|🏛 TR|B ~↓U MINE 35.9 VER 19.7 HOLD 13.1 H3 [31.5, 29.7, 14.1] L5 39.7
+[  117s] PASS success 📶:MA50↑ & P:e20=3 MINE 37.6 VER 30.1 HOLD 27.7 H3 [41.7, 29.5, 20.8] L5 32.5
+[  117s] PASS success 📶:MA50↑ & v4:_ph_k0 MINE 32.5 VER 25.8 HOLD 20.3 H3 [29.5, 21.5, 19.0] L5 30.1
+[  117s] PASS success 📶:MA50↑ & PHYS:K0 MINE 32.5 VER 25.8 HOLD 20.2 H3 [29.5, 21.5, 19.0] L5 30.1
+[  117s] PASS success 📶:MA50↑ & sig_tz3 MINE 33.3 VER 27.0 HOLD 19.5 H3 [28.7, 21.8, 19.4] L5 30.3
+[  117s] PASS success 📶:MA50↑ & T|SHAPE|shape_band=>=60 MINE 31.4 VER 29.5 HOLD 21.8 H3 [24.8, 23.5, 18.2] L5 31.1
+[  117s] PASS success 📶:MA50↑ & v4:_gt_ema20 MINE 32.8 VER 25.9 HOLD 20.5 H3 [30.1, 21.9, 19.1] L5 30.2
+[  117s] PASS success 📶:MA50↑ & v4:_ph_u MINE 32.8 VER 25.9 HOLD 20.5 H3 [30.1, 21.9, 19.1] L5 30.2
+[  117s] PASS success 📶:MA50↑ & T|BUY|buy<40 MINE 32.8 VER 25.7 HOLD 20.8 H3 [28.8, 21.8, 19.2] L5 30.3
+[  117s] PASS success 📶:MA50↑ & sig_p50 MINE 32.0 VER 26.6 HOLD 20.8 H3 [26.6, 21.3, 18.8] L5 30.2
+[  117s] PASS success 📶:MA50↑ & v4:preup50 MINE 32.0 VER 26.6 HOLD 21.2 H3 [26.6, 21.3, 18.8] L5 30.1
+[  117s] PASS success 📶:MA50↑ & v4:x_anat_cont MINE 34.2 VER 27.0 HOLD 24.8 H3 [30.5, 23.6, 19.5] L5 31.7
+[  117s] PASS success 📶:MA50↑ & T|▽△|v=cont MINE 34.2 VER 27.0 HOLD 24.8 H3 [30.5, 23.6, 19.5] L5 31.7
+[  117s] PASS success 📶:MA50↑ & v4:_gt_ema50 MINE 32.0 VER 27.3 HOLD 21.3 H3 [28.6, 22.1, 19.4] L5 30.0
+[  117s] PASS success 📶:MA50↑ & P:ret20=4 MINE 35.3 VER 33.0 HOLD 27.2 H3 [41.6, 31.3, 19.9] L5 32.7
+[  117s] PASS success 📶:MA50↑ & v4:x_phys_k1_u MINE 34.2 VER 27.2 HOLD 24.0 H3 [32.1, 25.2, 18.9] L5 30.2
+[  117s] PASS success 📶:MA50↑ & PHYS:K1U MINE 34.2 VER 27.2 HOLD 23.8 H3 [32.1, 25.2, 18.9] L5 30.3
+[  117s] PASS success 📶:MA50↑ & sig_cd MINE 32.5 VER 28.2 HOLD 17.3 H3 [22.4, 21.7, 19.1] L5 36.1
+[  117s] PASS success 📶:MA50↑ & v4:cd MINE 32.5 VER 28.1 HOLD 17.6 H3 [22.4, 21.7, 19.1] L5 36.0
+[  117s] PASS success 📶:MA50↑ & 📶:RBT↑q1 MINE 29.8 VER 23.1 HOLD 12.4 H3 [30.5, 14.8, 15.1] L5 22.2
+[  117s] PASS success 📶:MA50↑ & U/DN:U2 MINE 31.4 VER 25.3 HOLD 19.7 H3 [29.2, 21.5, 17.2] L5 29.7
+[  117s] PASS success 📶:MA50↑ & 📶:MA21↑ MINE 32.6 VER 26.0 HOLD 20.8 H3 [30.5, 21.8, 19.0] L5 30.5
+[  117s] PASS success 📶:MA50↑ & T|SHAPE|shape_band=50-60 MINE 32.5 VER 25.7 HOLD 19.9 H3 [30.8, 22.1, 18.2] L5 31.2
+[  117s] PASS success 📶:MA50↑ & T|v2|WATCH MINE 32.9 VER 25.7 HOLD 20.5 H3 [29.3, 21.6, 19.2] L5 30.3
+[  117s] PASS success 📶:MA50↑ & sig_rh MINE 35.3 VER 28.2 HOLD 24.3 H3 [33.6, 25.6, 19.8] L5 31.1
+[  117s] PASS success 📶:MA50↑ & sig_tz2 MINE 33.1 VER 25.6 HOLD 20.6 H3 [29.3, 21.5, 19.2] L5 29.7
+[  117s] PASS success 📶:MA50↑ & v4:fuchsia_rh MINE 35.3 VER 28.2 HOLD 24.9 H3 [33.6, 25.6, 19.8] L5 31.1
+[  117s] PASS success 📶:MA50↑ & 📶:CCI↑ MINE 35.3 VER 28.4 HOLD 22.5 H3 [32.5, 27.0, 20.4] L5 32.6
+[  117s] PASS success P:dd60=3 & sig_tz_flip MINE 34.0 VER 33.0 HOLD 31.3 H3 [60.6, 18.0, 19.9] L5 22.0
+[  117s] PASS success P:dd60=3 & v4:tz_bull_flip MINE 34.0 VER 32.9 HOLD 34.4 H3 [60.6, 18.0, 19.8] L5 22.0
+[  117s] PASS success P:dd60=3 & v4:_ph_k0 MINE 31.9 VER 31.9 HOLD 30.4 H3 [43.9, 17.9, 20.0] L5 25.1
+[  117s] PASS success P:dd60=3 & PHYS:K0 MINE 31.9 VER 31.9 HOLD 27.8 H3 [43.9, 17.9, 20.1] L5 25.1
+[  117s] PASS success P:dd60=3 & sig_tz3 MINE 33.2 VER 32.7 HOLD 30.9 H3 [60.6, 16.4, 19.6] L5 22.0
+[  117s] PASS success P:dd60=3 & v4:_gt_ema20 MINE 32.5 VER 32.5 HOLD 30.6 H3 [48.6, 19.3, 20.0] L5 25.1
+[  117s] PASS success P:dd60=3 & v4:_ph_u MINE 32.5 VER 32.5 HOLD 30.6 H3 [48.6, 19.3, 20.0] L5 25.1
+[  117s] PASS success P:dd60=3 & T|BUY|buy<40 MINE 32.5 VER 32.2 HOLD 30.6 H3 [48.6, 18.4, 20.1] L5 25.1
+[  117s] PASS success P:dd60=3 & v4:x_anat_cont MINE 36.5 VER 36.1 HOLD 34.4 H3 [67.2, 31.1, 21.1] L5 31.3
+[  117s] PASS success P:dd60=3 & T|▽△|v=cont MINE 36.5 VER 36.1 HOLD 34.4 H3 [67.2, 31.1, 21.1] L5 31.3
+[  117s] PASS success P:dd60=3 & v4:_gt_ema50 MINE 34.1 VER 34.5 HOLD 33.0 H3 [55.3, 24.2, 20.8] L5 25.4
+[  117s] PASS success P:dd60=3 & v4:x_phys_k1_u MINE 34.0 VER 35.7 HOLD 32.6 H3 [56.7, 32.5, 20.0] L5 25.0
+[  117s] PASS success P:dd60=3 & PHYS:K1U MINE 34.0 VER 35.8 HOLD 30.5 H3 [56.7, 32.5, 20.1] L5 25.0
+[  117s] PASS success P:dd60=3 & U/DN:U2 MINE 34.2 VER 32.1 HOLD 32.0 H3 [49.6, 25.1, 19.1] L5 25.5
+[  117s] PASS success P:dd60=3 & 📶:MA21↑ MINE 32.6 VER 32.9 HOLD 29.0 H3 [47.9, 20.1, 20.3] L5 26.0
+[  117s] PASS success P:dd60=3 & T|SHAPE|shape_band=50-60 MINE 33.3 VER 33.4 HOLD 28.1 H3 [49.4, 19.1, 21.1] L5 26.3
+[  117s] PASS success P:dd60=3 & T|v2|WATCH MINE 32.0 VER 32.2 HOLD 28.0 H3 [45.4, 18.4, 20.1] L5 25.1
+[  117s] PASS success P:dd60=3 & sig_tz2 MINE 35.0 VER 32.0 HOLD 28.8 H3 [46.6, 17.2, 21.1] L5 25.7
+[  117s] PASS success P:dd60=3 & 📶:CCI↑ MINE 34.9 VER 33.9 HOLD 35.5 H3 [50.6, 23.0, 21.2] L5 23.0
+[  117s] PASS success sig_tz_flip & v4:tz_bull_flip MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.7
+[  117s] PASS success sig_tz_flip & T|RSI|rsi60-70 MINE 32.9 VER 28.6 HOLD 18.2 H3 [24.8, 23.3, 18.0] L5 30.1
+[  117s] PASS success sig_tz_flip & 📶:RBT↑q0 MINE 33.5 VER 31.4 HOLD 25.8 H3 [9.3, 36.3, 18.3] L5 31.9
+[  117s] PASS success sig_tz_flip & P:e20=3 MINE 35.3 VER 31.3 HOLD 25.2 H3 [36.2, 29.3, 20.6] L5 32.4
+[  117s] PASS success sig_tz_flip & v4:_ph_k0 MINE 31.6 VER 25.9 HOLD 18.2 H3 [28.0, 21.2, 17.9] L5 28.7
+[  117s] PASS success sig_tz_flip & PHYS:K0 MINE 31.6 VER 25.9 HOLD 18.1 H3 [28.0, 21.2, 17.9] L5 28.7
+[  117s] PASS success sig_tz_flip & sig_tz3 MINE 31.8 VER 25.9 HOLD 18.3 H3 [28.3, 21.4, 18.0] L5 28.8
+[  117s] PASS success sig_tz_flip & T|SHAPE|shape_band=>=60 MINE 32.5 VER 28.9 HOLD 19.5 H3 [28.1, 22.4, 17.9] L5 31.5
+[  117s] PASS success sig_tz_flip & v4:_gt_ema20 MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.8
+[  117s] PASS success sig_tz_flip & v4:_ph_u MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.8
+[  117s] PASS success sig_tz_flip & T|BUY|buy<40 MINE 32.0 VER 25.8 HOLD 18.1 H3 [27.9, 21.0, 18.1] L5 28.9
+[  117s] PASS success sig_tz_flip & sig_p50 MINE 31.9 VER 25.9 HOLD 17.1 H3 [29.6, 21.2, 17.5] L5 28.8
+[  117s] PASS success sig_tz_flip & v4:preup50 MINE 31.9 VER 25.9 HOLD 17.3 H3 [29.6, 21.2, 17.5] L5 28.7
+[  117s] PASS success sig_tz_flip & v4:x_anat_cont MINE 32.4 VER 26.8 HOLD 20.1 H3 [28.8, 23.5, 17.6] L5 31.0
+[  117s] PASS success sig_tz_flip & T|▽△|v=cont MINE 32.4 VER 26.8 HOLD 20.2 H3 [28.8, 23.5, 17.6] L5 31.0
+[  117s] PASS success sig_tz_flip & v4:_gt_ema50 MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.7
+[  117s] PASS success sig_tz_flip & P:ret20=4 MINE 36.6 VER 34.7 HOLD 26.5 H3 [37.3, 35.5, 21.2] L5 34.3
+[  117s] PASS success sig_tz_flip & v4:x_phys_k1_u MINE 32.1 VER 26.0 HOLD 20.0 H3 [30.1, 22.2, 17.3] L5 28.9
+[  117s] PASS success sig_tz_flip & PHYS:K1U MINE 32.1 VER 26.0 HOLD 19.7 H3 [30.1, 22.2, 17.3] L5 29.0
+[  117s] PASS success sig_tz_flip & sig_cd MINE 30.5 VER 26.8 HOLD 16.9 H3 [23.0, 20.5, 17.5] L5 33.6
+[  117s] PASS success sig_tz_flip & v4:cd MINE 30.5 VER 26.8 HOLD 16.9 H3 [23.0, 20.5, 17.5] L5 33.5
+[  117s] PASS success sig_tz_flip & 📶:RBT↑q1 MINE 28.5 VER 26.5 HOLD 7.6 H3 [26.5, 7.6, 17.5] L5 25.4
+[  117s] PASS success sig_tz_flip & U/DN:U2 MINE 31.9 VER 25.2 HOLD 17.2 H3 [31.1, 21.3, 16.9] L5 28.5
+[  117s] PASS success sig_tz_flip & 📶:MA21↑ MINE 31.4 VER 26.0 HOLD 18.3 H3 [28.4, 21.2, 17.8] L5 28.6
+[  117s] PASS success sig_tz_flip & T|SHAPE|shape_band=50-60 MINE 31.7 VER 25.7 HOLD 17.8 H3 [29.5, 21.4, 17.4] L5 29.6
+[  117s] PASS success sig_tz_flip & T|v2|WATCH MINE 32.0 VER 25.6 HOLD 18.0 H3 [27.5, 20.9, 18.1] L5 29.1
+[  117s] PASS success sig_tz_flip & sig_rh MINE 36.8 VER 30.2 HOLD 20.9 H3 [33.8, 27.9, 20.7] L5 34.7
+[  117s] PASS success sig_tz_flip & sig_tz2 MINE 31.6 VER 25.8 HOLD 18.1 H3 [27.2, 20.3, 17.9] L5 28.8
+[  117s] PASS success sig_tz_flip & v4:fuchsia_rh MINE 36.8 VER 30.2 HOLD 22.1 H3 [33.8, 27.9, 20.7] L5 34.7
+[  117s] PASS success sig_tz_flip & 📶:CCI↑ MINE 33.0 VER 27.4 HOLD 19.6 H3 [28.2, 24.1, 18.8] L5 31.2
+[  117s] PASS success v4:tz_bull_flip & T|RSI|rsi60-70 MINE 32.9 VER 28.5 HOLD 19.0 H3 [24.8, 23.3, 17.9] L5 30.1
+[  117s] PASS success v4:tz_bull_flip & 📶:RBT↑q0 MINE 33.5 VER 31.4 HOLD 24.0 H3 [9.3, 36.3, 18.3] L5 31.9
+[  117s] PASS success v4:tz_bull_flip & P:e20=3 MINE 35.3 VER 31.3 HOLD 25.5 H3 [36.2, 29.3, 20.6] L5 32.4
+[  117s] PASS success v4:tz_bull_flip & v4:_ph_k0 MINE 31.6 VER 25.8 HOLD 18.2 H3 [28.0, 21.2, 17.9] L5 28.7
+[  117s] PASS success v4:tz_bull_flip & PHYS:K0 MINE 31.6 VER 25.8 HOLD 18.2 H3 [28.0, 21.2, 17.9] L5 28.7
+[  117s] PASS success v4:tz_bull_flip & sig_tz3 MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.7
+[  117s] PASS success v4:tz_bull_flip & T|SHAPE|shape_band=>=60 MINE 32.5 VER 28.9 HOLD 20.3 H3 [28.1, 22.4, 17.8] L5 31.5
+[  117s] PASS success v4:tz_bull_flip & v4:_gt_ema20 MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.7
+[  117s] PASS success v4:tz_bull_flip & v4:_ph_u MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.7
+[  117s] PASS success v4:tz_bull_flip & T|BUY|buy<40 MINE 32.0 VER 25.8 HOLD 18.1 H3 [27.9, 21.0, 18.1] L5 28.9
+[  117s] PASS success v4:tz_bull_flip & sig_p50 MINE 31.9 VER 25.9 HOLD 17.3 H3 [29.6, 21.2, 17.5] L5 28.7
+[  117s] PASS success v4:tz_bull_flip & v4:preup50 MINE 31.9 VER 25.9 HOLD 17.3 H3 [29.6, 21.2, 17.5] L5 28.7
+[  117s] PASS success v4:tz_bull_flip & v4:x_anat_cont MINE 32.4 VER 26.8 HOLD 20.1 H3 [28.8, 23.5, 17.6] L5 31.0
+[  117s] PASS success v4:tz_bull_flip & T|▽△|v=cont MINE 32.4 VER 26.8 HOLD 20.2 H3 [28.8, 23.5, 17.6] L5 31.0
+[  117s] PASS success v4:tz_bull_flip & v4:_gt_ema50 MINE 31.8 VER 25.9 HOLD 18.4 H3 [28.3, 21.4, 18.0] L5 28.7
+[  117s] PASS success v4:tz_bull_flip & P:ret20=4 MINE 36.6 VER 34.7 HOLD 26.3 H3 [37.3, 35.5, 21.2] L5 34.3
+[  117s] PASS success v4:tz_bull_flip & v4:x_phys_k1_u MINE 32.1 VER 26.0 HOLD 20.0 H3 [30.1, 22.2, 17.3] L5 28.9
+[  117s] PASS success v4:tz_bull_flip & PHYS:K1U MINE 32.1 VER 26.0 HOLD 20.0 H3 [30.1, 22.2, 17.3] L5 28.9
+[  117s] PASS success v4:tz_bull_flip & sig_cd MINE 30.5 VER 26.8 HOLD 16.9 H3 [23.0, 20.5, 17.5] L5 33.5
+[  117s] PASS success v4:tz_bull_flip & v4:cd MINE 30.5 VER 26.8 HOLD 16.9 H3 [23.0, 20.5, 17.5] L5 33.5
+[  117s] PASS success v4:tz_bull_flip & 📶:RBT↑q1 MINE 28.5 VER 26.4 HOLD 8.6 H3 [26.5, 7.6, 17.5] L5 25.0
+[  117s] PASS success v4:tz_bull_flip & U/DN:U2 MINE 31.9 VER 25.2 HOLD 17.5 H3 [31.1, 21.3, 16.8] L5 28.5
+[  117s] PASS success v4:tz_bull_flip & 📶:MA21↑ MINE 31.4 VER 26.0 HOLD 18.5 H3 [28.4, 21.2, 17.8] L5 28.5
+[  117s] PASS success v4:tz_bull_flip & T|SHAPE|shape_band=50-60 MINE 31.7 VER 25.7 HOLD 17.7 H3 [29.5, 21.4, 17.4] L5 29.5
+[  117s] PASS success v4:tz_bull_flip & T|v2|WATCH MINE 32.0 VER 25.6 HOLD 18.2 H3 [27.5, 20.9, 18.0] L5 29.0
+[  117s] PASS success v4:tz_bull_flip & sig_rh MINE 36.8 VER 30.2 HOLD 22.1 H3 [33.8, 27.9, 20.7] L5 34.7
+[  117s] PASS success v4:tz_bull_flip & sig_tz2 MINE 31.6 VER 25.7 HOLD 18.2 H3 [27.2, 20.3, 17.9] L5 28.8
+[  117s] PASS success v4:tz_bull_flip & v4:fuchsia_rh MINE 36.8 VER 30.2 HOLD 22.1 H3 [33.8, 27.9, 20.7] L5 34.7
+[  117s] PASS success v4:tz_bull_flip & 📶:CCI↑ MINE 33.0 VER 27.4 HOLD 19.9 H3 [28.2, 24.1, 18.7] L5 31.1
+[  117s] PASS success T|RSI|rsi60-70 & 📶:RBT↑q0 MINE 34.0 VER 33.3 HOLD 24.2 H3 [24.3, 39.8, 18.4] L5 26.3
+[  117s] PASS success T|RSI|rsi60-70 & P:e20=3 MINE 33.7 VER 29.9 HOLD 23.3 H3 [47.2, 20.6, 17.0] L5 26.5
+[  117s] PASS success T|RSI|rsi60-70 & v4:_ph_k0 MINE 31.9 VER 27.9 HOLD 19.8 H3 [23.2, 24.6, 17.0] L5 28.4
+[  117s] PASS success T|RSI|rsi60-70 & PHYS:K0 MINE 31.9 VER 27.9 HOLD 19.4 H3 [23.2, 24.6, 17.0] L5 28.4
+[  117s] PASS success T|RSI|rsi60-70 & sig_tz3 MINE 32.6 VER 28.3 HOLD 18.4 H3 [24.8, 22.9, 17.7] L5 30.1
+[  117s] PASS success T|RSI|rsi60-70 & T|SHAPE|shape_band=>=60 MINE 31.1 VER 28.8 HOLD 20.9 H3 [24.5, 24.7, 17.2] L5 30.2
+[  117s] PASS success T|RSI|rsi60-70 & v4:_gt_ema20 MINE 31.8 VER 27.9 HOLD 20.4 H3 [23.9, 25.0, 17.0] L5 28.2
+[  117s] PASS success T|RSI|rsi60-70 & v4:_ph_u MINE 31.8 VER 27.9 HOLD 20.4 H3 [23.9, 25.0, 17.0] L5 28.2
+[  117s] PASS success T|RSI|rsi60-70 & T|BUY|buy<40 MINE 31.8 VER 27.9 HOLD 20.4 H3 [23.9, 25.0, 17.1] L5 28.2
+[  117s] PASS success T|RSI|rsi60-70 & sig_p50 MINE 32.6 VER 28.6 HOLD 17.5 H3 [27.3, 22.8, 17.6] L5 31.2
+[  117s] PASS success T|RSI|rsi60-70 & v4:preup50 MINE 32.6 VER 28.6 HOLD 17.6 H3 [27.3, 22.8, 17.6] L5 31.2
+[  117s] PASS success T|RSI|rsi60-70 & v4:x_anat_cont MINE 32.5 VER 28.7 HOLD 21.0 H3 [25.6, 26.3, 17.4] L5 28.8
+[  117s] PASS success T|RSI|rsi60-70 & T|▽△|v=cont MINE 32.5 VER 28.7 HOLD 21.0 H3 [25.6, 26.3, 17.4] L5 28.8
+[  117s] PASS success T|RSI|rsi60-70 & v4:_gt_ema50 MINE 32.1 VER 28.3 HOLD 20.5 H3 [24.3, 24.9, 17.5] L5 28.6
+[  117s] PASS success T|RSI|rsi60-70 & P:ret20=4 MINE 36.6 VER 33.9 HOLD 27.7 H3 [37.3, 35.3, 20.5] L5 30.7
+[  117s] PASS success T|RSI|rsi60-70 & v4:x_phys_k1_u MINE 31.5 VER 28.0 HOLD 20.5 H3 [24.3, 25.1, 16.9] L5 27.9
+[  117s] PASS success T|RSI|rsi60-70 & PHYS:K1U MINE 31.5 VER 28.0 HOLD 20.1 H3 [24.3, 25.1, 16.9] L5 27.9
+[  117s] PASS success T|RSI|rsi60-70 & sig_cd MINE 33.0 VER 30.2 HOLD 16.8 H3 [18.6, 28.2, 18.0] L5 35.7
+[  117s] PASS success T|RSI|rsi60-70 & v4:cd MINE 33.0 VER 30.2 HOLD 17.2 H3 [18.6, 28.2, 18.0] L5 35.7
+[  117s] PASS success T|RSI|rsi60-70 & 📶:RBT↑q1 MINE 28.4 VER 30.0 HOLD 17.9 H3 [11.6, 7.2, 16.9] L5 27.3
+[  117s] PASS success T|RSI|rsi60-70 & U/DN:U2 MINE 32.4 VER 28.1 HOLD 19.6 H3 [32.1, 23.0, 16.7] L5 29.5
+[  117s] PASS success T|RSI|rsi60-70 & 📶:MA21↑ MINE 31.6 VER 27.9 HOLD 19.9 H3 [24.2, 24.4, 17.0] L5 28.2
+[  117s] PASS success T|RSI|rsi60-70 & T|SHAPE|shape_band=50-60 MINE 32.1 VER 28.0 HOLD 20.0 H3 [25.6, 25.0, 16.7] L5 29.8
+[  117s] PASS success T|RSI|rsi60-70 & T|v2|WATCH MINE 32.4 VER 27.8 HOLD 20.2 H3 [25.7, 24.7, 17.1] L5 28.1
+[  117s] PASS success T|RSI|rsi60-70 & sig_rh MINE 35.3 VER 31.6 HOLD 20.8 H3 [30.1, 28.4, 19.8] L5 32.6
+[  117s] PASS success T|RSI|rsi60-70 & sig_tz2 MINE 32.4 VER 28.0 HOLD 19.7 H3 [24.8, 24.9, 17.1] L5 28.8
+[  117s] PASS success T|RSI|rsi60-70 & v4:fuchsia_rh MINE 35.3 VER 31.6 HOLD 21.8 H3 [30.1, 28.4, 19.8] L5 32.6
+[  117s] PASS success T|RSI|rsi60-70 & 📶:CCI↑ MINE 33.0 VER 28.0 HOLD 20.4 H3 [23.9, 28.1, 17.1] L5 29.0
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & v4:_ph_k0 MINE 31.5 VER 18.7 HOLD 21.7 H3 [26.7, 26.3, 15.6] L5 30.5
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & PHYS:K0 MINE 31.5 VER 18.7 HOLD 22.0 H3 [26.7, 26.3, 15.6] L5 30.5
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & v4:_gt_ema20 MINE 34.7 VER 21.8 HOLD 22.6 H3 [34.6, 29.5, 15.8] L5 31.9
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & v4:_ph_u MINE 34.7 VER 21.8 HOLD 22.6 H3 [34.6, 29.5, 15.8] L5 31.9
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & T|BUY|buy<40 MINE 33.3 VER 19.4 HOLD 21.0 H3 [30.1, 26.9, 15.3] L5 28.9
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & 📶:MA21↑ MINE 35.0 VER 23.2 HOLD 24.2 H3 [41.2, 29.2, 15.1] L5 33.4
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & T|SHAPE|shape_band=50-60 MINE 36.2 VER 21.8 HOLD 21.6 H3 [38.3, 30.6, 15.7] L5 32.3
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & T|v2|WATCH MINE 31.0 VER 18.0 HOLD 21.4 H3 [23.3, 26.4, 15.1] L5 28.9
+[  117s] PASS success T|🏛 ფაზა·ტიპი|D A#2? & sig_tz2 MINE 33.3 VER 22.5 HOLD 23.5 H3 [33.3, 30.0, 14.9] L5 32.3
+[  117s] PASS success 📶:RBT↑q0 & P:e20=3 MINE 37.6 VER 35.2 HOLD 36.0 H3 [50.5, 34.5, 21.2] L5 34.9
+[  117s] PASS success 📶:RBT↑q0 & v4:_ph_k0 MINE 31.4 VER 28.0 HOLD 27.0 H3 [17.2, 32.2, 15.3] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & PHYS:K0 MINE 31.4 VER 28.0 HOLD 28.1 H3 [17.2, 32.2, 15.3] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & sig_tz3 MINE 33.5 VER 31.4 HOLD 25.8 H3 [9.3, 36.3, 18.3] L5 31.9
+[  117s] PASS success 📶:RBT↑q0 & v4:_gt_ema20 MINE 31.5 VER 28.0 HOLD 27.3 H3 [17.2, 32.2, 15.4] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & v4:_ph_u MINE 31.5 VER 28.0 HOLD 27.3 H3 [17.2, 32.2, 15.4] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & T|BUY|buy<40 MINE 31.8 VER 27.8 HOLD 27.4 H3 [17.2, 32.5, 15.4] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & sig_p50 MINE 31.5 VER 31.5 HOLD 28.7 H3 [10.0, 33.7, 17.8] L5 31.8
+[  117s] PASS success 📶:RBT↑q0 & v4:preup50 MINE 31.5 VER 31.5 HOLD 27.5 H3 [10.0, 33.7, 17.8] L5 31.8
+[  117s] PASS success 📶:RBT↑q0 & v4:x_anat_cont MINE 31.3 VER 27.6 HOLD 28.8 H3 [15.3, 28.9, 15.6] L5 31.3
+[  117s] PASS success 📶:RBT↑q0 & T|▽△|v=cont MINE 31.3 VER 27.6 HOLD 28.8 H3 [15.3, 28.9, 15.6] L5 31.3
+[  117s] PASS success 📶:RBT↑q0 & v4:_gt_ema50 MINE 32.3 VER 29.7 HOLD 26.0 H3 [11.6, 35.3, 16.6] L5 29.8
+[  117s] PASS success 📶:RBT↑q0 & v4:x_phys_k1_u MINE 34.2 VER 29.4 HOLD 29.1 H3 [17.2, 37.1, 16.9] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & PHYS:K1U MINE 34.2 VER 29.4 HOLD 30.3 H3 [17.2, 37.1, 16.9] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & sig_cd MINE 31.9 VER 29.1 HOLD 30.2 H3 [7.2, 27.9, 16.1] L5 32.7
+[  117s] PASS success 📶:RBT↑q0 & v4:cd MINE 31.9 VER 29.1 HOLD 28.5 H3 [7.2, 27.9, 16.1] L5 32.7
+[  117s] PASS success 📶:RBT↑q0 & U/DN:U2 MINE 32.2 VER 31.1 HOLD 27.4 H3 [6.3, 37.0, 17.7] L5 32.0
+[  117s] PASS success 📶:RBT↑q0 & 📶:MA21↑ MINE 31.4 VER 27.8 HOLD 28.0 H3 [18.7, 32.2, 15.0] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & T|SHAPE|shape_band=50-60 MINE 31.5 VER 27.6 HOLD 28.9 H3 [17.2, 32.0, 15.0] L5 31.7
+[  117s] PASS success 📶:RBT↑q0 & T|v2|WATCH MINE 31.8 VER 28.0 HOLD 28.1 H3 [17.2, 32.9, 15.4] L5 30.7
+[  117s] PASS success 📶:RBT↑q0 & sig_rh MINE 35.8 VER 31.3 HOLD 30.9 H3 [17.2, 37.0, 19.2] L5 29.7
+[  117s] PASS success 📶:RBT↑q0 & sig_tz2 MINE 31.5 VER 28.1 HOLD 27.9 H3 [15.7, 31.8, 15.6] L5 30.9
+[  117s] PASS success 📶:RBT↑q0 & v4:fuchsia_rh MINE 35.8 VER 31.3 HOLD 30.4 H3 [17.2, 37.0, 19.2] L5 29.7
+[  117s] PASS success 📶:RBT↑q0 & 📶:CCI↑ MINE 32.1 VER 29.4 HOLD 29.9 H3 [19.2, 30.3, 16.7] L5 31.0
+[  117s] PASS success T|🏛 TR|B ~↓U & v4:_ph_k0 MINE 31.4 VER 15.9 HOLD 15.6 H3 [21.1, 24.9, 12.7] L5 32.3
+[  117s] PASS success T|🏛 TR|B ~↓U & PHYS:K0 MINE 31.4 VER 15.9 HOLD 14.3 H3 [21.1, 24.9, 12.7] L5 32.3
+[  117s] PASS success T|🏛 TR|B ~↓U & v4:_gt_ema20 MINE 31.5 VER 15.9 HOLD 15.6 H3 [21.1, 25.1, 12.7] L5 32.3
+[  117s] PASS success T|🏛 TR|B ~↓U & v4:_ph_u MINE 31.5 VER 15.9 HOLD 15.6 H3 [21.1, 25.1, 12.7] L5 32.3
+[  117s] PASS success T|🏛 TR|B ~↓U & T|BUY|buy<40 MINE 31.9 VER 15.6 HOLD 16.1 H3 [20.2, 25.8, 12.7] L5 31.4
+[  117s] PASS success T|🏛 TR|B ~↓U & v4:x_anat_cont MINE 30.9 VER 16.2 HOLD 17.7 H3 [5.4, 27.7, 13.4] L5 30.2
+[  117s] PASS success T|🏛 TR|B ~↓U & T|▽△|v=cont MINE 30.9 VER 16.2 HOLD 17.7 H3 [5.4, 27.7, 13.4] L5 30.2
+[  117s] PASS success T|🏛 TR|B ~↓U & v4:_gt_ema50 MINE 34.0 VER 23.3 HOLD 12.1 H3 [21.8, 33.7, 14.1] L5 38.6
+[  117s] PASS success T|🏛 TR|B ~↓U & v4:x_phys_k1_u MINE 32.8 VER 15.8 HOLD 16.9 H3 [14.3, 27.8, 14.5] L5 31.1
+[  117s] PASS success T|🏛 TR|B ~↓U & PHYS:K1U MINE 32.8 VER 15.8 HOLD 16.0 H3 [14.3, 27.8, 14.5] L5 31.1
+[  117s] PASS success T|🏛 TR|B ~↓U & 📶:MA21↑ MINE 30.8 VER 15.7 HOLD 14.0 H3 [21.1, 24.3, 12.2] L5 32.0
+[  117s] PASS success T|🏛 TR|B ~↓U & T|SHAPE|shape_band=50-60 MINE 31.7 VER 15.8 HOLD 13.5 H3 [18.3, 27.0, 12.0] L5 31.0
+[  117s] PASS success T|🏛 TR|B ~↓U & T|v2|WATCH MINE 31.9 VER 15.8 HOLD 14.3 H3 [20.3, 26.1, 12.4] L5 31.4
+[  117s] PASS success T|🏛 TR|B ~↓U & sig_tz2 MINE 32.4 VER 16.2 HOLD 13.5 H3 [20.4, 26.1, 13.0] L5 33.1
+[  117s] PASS success T|🏛 TR|B ~↓U & 📶:CCI↑ MINE 32.4 VER 15.9 HOLD 16.9 H3 [14.7, 28.6, 12.9] L5 32.9
+[  117s] PASS failure P:e50=0 & P:ret20=0 MINE -32.7 VER -26.4 HOLD -26.9 H3 [-23.6, -22.8, -27.6] L5 -32.3
+[  117s] PASS failure P:e50=0 & v4:_ph_k0 MINE -22.0 VER -21.5 HOLD -18.1 H3 [-12.9, -16.2, -24.3] L5 -21.1
+[  117s] PASS failure P:e50=0 & PHYS:K0 MINE -22.0 VER -21.5 HOLD -18.1 H3 [-12.9, -16.2, -24.3] L5 -21.2
+[  117s] PASS failure P:e50=0 & v4:x_phys_k1_u MINE -8.2 VER -17.4 HOLD -14.3 H3 [-9.4, -15.1, -18.5] L5 -6.9
+[  117s] PASS failure P:e50=0 & PHYS:K1U MINE -8.2 VER -17.6 HOLD -13.9 H3 [-9.4, -15.3, -18.7] L5 -6.9
+[  117s] PASS failure P:e50=0 & 📶:MA21↑ MINE -8.3 VER -10.6 HOLD -10.7 H3 [-3.2, -5.8, -17.2] L5 -7.7
+[  117s] PASS failure P:e50=0 & T|v2|WATCH MINE -9.2 VER -19.2 HOLD -14.5 H3 [-7.8, -9.6, -21.1] L5 -11.4
+[  117s] PASS success P:e20=3 & P:ret20=0 MINE 9.6 VER 25.9 HOLD 15.5 H3 [24.2, 13.8, 18.3] L5 33.1
+[  117s] PASS success P:e20=3 & v4:_ph_k0 MINE 31.4 VER 29.0 HOLD 28.3 H3 [33.2, 28.1, 19.0] L5 28.8
+[  117s] PASS success P:e20=3 & PHYS:K0 MINE 31.4 VER 29.1 HOLD 28.0 H3 [33.2, 28.1, 19.0] L5 28.8
+[  117s] PASS success P:e20=3 & sig_tz3 MINE 35.2 VER 31.2 HOLD 24.9 H3 [35.7, 29.0, 20.6] L5 32.4
+[  117s] PASS success P:e20=3 & T|SHAPE|shape_band=>=60 MINE 36.2 VER 31.9 HOLD 24.1 H3 [58.1, 24.3, 18.9] L5 32.5
+[  117s] PASS success P:e20=3 & v4:_gt_ema20 MINE 31.4 VER 29.0 HOLD 28.3 H3 [33.1, 28.1, 19.0] L5 28.8
+[  117s] PASS success P:e20=3 & v4:_ph_u MINE 31.4 VER 29.0 HOLD 28.3 H3 [33.1, 28.1, 19.0] L5 28.8
+[  117s] PASS success P:e20=3 & T|BUY|buy<40 MINE 33.3 VER 28.1 HOLD 28.9 H3 [33.9, 28.2, 18.6] L5 28.5
+[  117s] PASS success P:e20=3 & sig_p50 MINE 35.6 VER 29.5 HOLD 26.6 H3 [37.2, 30.5, 18.8] L5 29.0
+[  117s] PASS success P:e20=3 & v4:preup50 MINE 35.6 VER 29.5 HOLD 26.9 H3 [37.2, 30.5, 18.8] L5 29.0
+[  117s] PASS success P:e20=3 & v4:x_anat_cont MINE 33.4 VER 28.8 HOLD 32.4 H3 [32.7, 27.4, 19.0] L5 29.4
+[  117s] PASS success P:e20=3 & T|▽△|v=cont MINE 33.4 VER 28.8 HOLD 32.4 H3 [32.7, 27.4, 19.0] L5 29.4
+[  117s] PASS success P:e20=3 & v4:_gt_ema50 MINE 36.0 VER 30.8 HOLD 28.5 H3 [38.0, 31.6, 19.9] L5 31.5
+[  117s] PASS success P:e20=3 & P:ret20=4 MINE 30.2 VER 28.8 HOLD 24.4 H3 [32.8, 26.8, 15.2] L5 30.9
+[  117s] PASS success P:e20=3 & v4:x_phys_k1_u MINE 32.8 VER 29.1 HOLD 29.2 H3 [39.3, 27.8, 17.4] L5 29.2
+[  117s] PASS success P:e20=3 & PHYS:K1U MINE 32.8 VER 29.1 HOLD 28.9 H3 [39.3, 27.8, 17.4] L5 29.2
+[  117s] PASS success P:e20=3 & sig_cd MINE 32.5 VER 32.1 HOLD 22.8 H3 [26.9, 27.9, 19.9] L5 36.1
+[  117s] PASS success P:e20=3 & v4:cd MINE 32.5 VER 32.1 HOLD 23.2 H3 [26.9, 27.9, 19.9] L5 36.1
+[  117s] PASS success P:e20=3 & 📶:RBT↑q1 MINE 37.5 VER 26.7 HOLD 23.1 H3 [37.2, 28.4, 17.6] L5 28.9
+[  117s] PASS success P:e20=3 & U/DN:U2 MINE 35.5 VER 27.6 HOLD 27.1 H3 [34.2, 31.7, 17.5] L5 30.3
+[  117s] PASS success P:e20=3 & 📶:MA21↑ MINE 31.1 VER 29.0 HOLD 28.0 H3 [33.1, 27.9, 18.9] L5 28.9
+[  117s] PASS success P:e20=3 & T|SHAPE|shape_band=50-60 MINE 31.9 VER 27.8 HOLD 27.8 H3 [32.8, 27.8, 18.4] L5 28.8
+[  117s] PASS success P:e20=3 & T|v2|WATCH MINE 33.2 VER 28.1 HOLD 28.3 H3 [33.5, 28.5, 18.6] L5 28.3
+[  117s] PASS success P:e20=3 & sig_rh MINE 33.7 VER 28.0 HOLD 28.3 H3 [40.2, 25.5, 18.6] L5 26.3
+[  117s] PASS success P:e20=3 & sig_tz2 MINE 31.2 VER 28.8 HOLD 27.7 H3 [32.3, 27.8, 18.9] L5 28.8
+[  117s] PASS success P:e20=3 & v4:fuchsia_rh MINE 33.7 VER 27.9 HOLD 29.0 H3 [40.2, 25.5, 18.6] L5 26.3
+[  117s] PASS success P:e20=3 & 📶:CCI↑ MINE 31.4 VER 28.3 HOLD 25.9 H3 [34.1, 28.1, 17.3] L5 28.0
+[  117s] PASS failure P:ret20=0 & v4:_ph_k0 MINE -23.0 VER -12.4 HOLD -12.7 H3 [-10.3, -13.9, -18.6] L5 -20.2
+[  117s] PASS failure P:ret20=0 & PHYS:K0 MINE -23.0 VER -12.5 HOLD -12.5 H3 [-10.3, -14.0, -18.6] L5 -20.4
+[  117s] PASS failure P:ret20=0 & T|v2|WATCH MINE -9.4 VER -15.7 HOLD -11.7 H3 [-8.2, -10.1, -14.9] L5 -12.3
+[  117s] PASS success v4:_ph_k0 & PHYS:K0 MINE 31.2 VER 26.3 HOLD 9.6 H3 [20.5, 24.4, 20.7] L5 34.0
+[  117s] PASS success v4:_ph_k0 & sig_tz3 MINE 31.2 VER 25.4 HOLD 17.9 H3 [27.0, 20.5, 17.7] L5 28.4
+[  117s] PASS success v4:_ph_k0 & T|SHAPE|shape_band=>=60 MINE 30.9 VER 28.2 HOLD 21.1 H3 [24.8, 22.5, 17.0] L5 30.0
+[  117s] PASS success v4:_ph_k0 & v4:_gt_ema20 MINE 30.4 VER 27.7 HOLD 20.2 H3 [22.6, 23.2, 24.7] L5 30.5
+[  117s] PASS success v4:_ph_k0 & v4:_ph_u MINE 30.4 VER 27.8 HOLD 20.3 H3 [22.6, 23.2, 24.7] L5 30.5
+[  117s] PASS success v4:_ph_k0 & T|BUY|buy<40 MINE 30.4 VER 18.9 HOLD 16.8 H3 [18.1, 19.4, 16.7] L5 27.4
+[  117s] PASS success v4:_ph_k0 & sig_p50 MINE 30.3 VER 25.6 HOLD 19.8 H3 [24.9, 20.4, 17.6] L5 28.7
+[  117s] PASS success v4:_ph_k0 & v4:preup50 MINE 30.3 VER 25.6 HOLD 19.8 H3 [24.9, 20.4, 17.6] L5 28.7
+[  117s] PASS success v4:_ph_k0 & v4:x_anat_cont MINE 30.1 VER 24.5 HOLD 25.2 H3 [21.5, 20.5, 18.0] L5 26.9
+[  117s] PASS success v4:_ph_k0 & T|▽△|v=cont MINE 30.1 VER 24.5 HOLD 25.3 H3 [21.5, 20.5, 18.0] L5 26.9
+[  117s] PASS success v4:_ph_k0 & v4:_gt_ema50 MINE 29.9 VER 26.7 HOLD 20.1 H3 [25.9, 21.3, 18.3] L5 29.6
+[  117s] PASS success v4:_ph_k0 & P:ret20=4 MINE 30.3 VER 25.8 HOLD 22.5 H3 [33.7, 21.6, 14.4] L5 29.4
+[  117s] PASS success v4:_ph_k0 & v4:x_phys_k1_u MINE 29.9 VER 23.6 HOLD 22.6 H3 [28.5, 19.7, 15.6] L5 27.8
+[  117s] PASS success v4:_ph_k0 & PHYS:K1U MINE 29.9 VER 23.6 HOLD 22.6 H3 [28.5, 19.7, 15.6] L5 27.8
+[  117s] PASS success v4:_ph_k0 & sig_cd MINE 30.0 VER 26.4 HOLD 16.7 H3 [22.7, 19.7, 17.1] L5 32.8
+[  117s] PASS success v4:_ph_k0 & v4:cd MINE 30.0 VER 26.4 HOLD 16.7 H3 [22.7, 19.7, 17.1] L5 32.7
+[  117s] PASS success v4:_ph_k0 & 📶:RBT↑q1 MINE 29.7 VER 23.1 HOLD 12.6 H3 [30.5, 14.8, 15.1] L5 22.2
+[  117s] PASS success v4:_ph_k0 & U/DN:U2 MINE 29.5 VER 25.1 HOLD 19.2 H3 [27.0, 21.7, 15.9] L5 29.1
+[  117s] PASS success v4:_ph_k0 & 📶:MA21↑ MINE 28.9 VER 27.1 HOLD 18.4 H3 [21.7, 22.6, 22.8] L5 31.2
+[  117s] PASS success v4:_ph_k0 & T|SHAPE|shape_band=50-60 MINE 28.5 VER 24.1 HOLD 20.8 H3 [23.2, 19.8, 18.3] L5 27.9
+[  117s] PASS success v4:_ph_k0 & T|v2|WATCH MINE 29.4 VER 15.9 HOLD 14.4 H3 [16.2, 17.3, 15.4] L5 25.8
+[  117s] PASS success v4:_ph_k0 & sig_rh MINE 27.8 VER 19.9 HOLD 19.9 H3 [24.7, 17.2, 15.0] L5 24.4
+[  117s] PASS success v4:_ph_k0 & sig_tz2 MINE 28.0 VER 26.5 HOLD 18.6 H3 [21.9, 20.7, 21.9] L5 28.8
+[  117s] PASS success v4:_ph_k0 & v4:fuchsia_rh MINE 27.8 VER 19.9 HOLD 19.9 H3 [24.7, 17.2, 15.0] L5 24.4
+[  117s] PASS success v4:_ph_k0 & 📶:CCI↑ MINE 28.0 VER 24.3 HOLD 18.9 H3 [22.5, 21.7, 17.3] L5 27.4
+[  117s] PASS success PHYS:K0 & sig_tz3 MINE 31.2 VER 25.4 HOLD 17.7 H3 [27.0, 20.5, 17.7] L5 28.4
+[  117s] PASS success PHYS:K0 & T|SHAPE|shape_band=>=60 MINE 30.9 VER 28.2 HOLD 20.6 H3 [24.8, 22.5, 17.0] L5 30.0
+[  117s] PASS success PHYS:K0 & v4:_gt_ema20 MINE 30.4 VER 27.7 HOLD 20.2 H3 [22.6, 23.2, 24.7] L5 30.5
+[  117s] PASS success PHYS:K0 & v4:_ph_u MINE 30.4 VER 27.8 HOLD 20.3 H3 [22.6, 23.2, 24.7] L5 30.5
+[  117s] PASS success PHYS:K0 & T|BUY|buy<40 MINE 30.4 VER 18.9 HOLD 16.8 H3 [18.1, 19.4, 16.7] L5 27.4
+[  117s] PASS success PHYS:K0 & sig_p50 MINE 30.3 VER 25.6 HOLD 19.5 H3 [24.9, 20.4, 17.6] L5 28.7
+[  117s] PASS success PHYS:K0 & v4:preup50 MINE 30.3 VER 25.6 HOLD 19.8 H3 [24.9, 20.4, 17.6] L5 28.7
+[  117s] PASS success PHYS:K0 & v4:x_anat_cont MINE 30.1 VER 24.5 HOLD 25.2 H3 [21.5, 20.5, 18.0] L5 26.9
+[  117s] PASS success PHYS:K0 & T|▽△|v=cont MINE 30.1 VER 24.5 HOLD 25.3 H3 [21.5, 20.5, 18.0] L5 26.9
+[  117s] PASS success PHYS:K0 & v4:_gt_ema50 MINE 29.9 VER 26.7 HOLD 20.1 H3 [25.9, 21.3, 18.3] L5 29.6
+[  117s] PASS success PHYS:K0 & P:ret20=4 MINE 30.3 VER 25.7 HOLD 22.7 H3 [33.7, 21.6, 14.3] L5 29.4
+[  117s] PASS success PHYS:K0 & v4:x_phys_k1_u MINE 29.9 VER 23.6 HOLD 22.6 H3 [28.5, 19.7, 15.6] L5 27.8
+[  117s] PASS success PHYS:K0 & PHYS:K1U MINE 29.9 VER 23.5 HOLD 22.4 H3 [28.5, 19.7, 15.6] L5 27.8
+[  117s] PASS success PHYS:K0 & sig_cd MINE 30.0 VER 26.4 HOLD 16.6 H3 [22.7, 19.7, 17.1] L5 32.8
+[  117s] PASS success PHYS:K0 & v4:cd MINE 30.0 VER 26.4 HOLD 16.7 H3 [22.7, 19.7, 17.1] L5 32.7
+[  117s] PASS success PHYS:K0 & 📶:RBT↑q1 MINE 29.7 VER 23.1 HOLD 12.4 H3 [30.5, 14.8, 15.1] L5 22.2
+[  117s] PASS success PHYS:K0 & U/DN:U2 MINE 29.5 VER 25.1 HOLD 19.1 H3 [27.0, 21.7, 15.9] L5 29.1
+[  117s] PASS success PHYS:K0 & 📶:MA21↑ MINE 28.9 VER 27.1 HOLD 19.3 H3 [21.7, 22.7, 22.7] L5 31.1
+[  117s] PASS success PHYS:K0 & T|SHAPE|shape_band=50-60 MINE 28.5 VER 24.2 HOLD 21.2 H3 [23.3, 19.8, 18.3] L5 27.9
+[  117s] PASS success PHYS:K0 & T|v2|WATCH MINE 29.4 VER 16.0 HOLD 14.8 H3 [16.2, 17.4, 15.4] L5 25.8
+[  117s] PASS success PHYS:K0 & sig_rh MINE 27.8 VER 19.7 HOLD 19.8 H3 [24.5, 17.1, 14.9] L5 24.2
+[  117s] PASS success PHYS:K0 & sig_tz2 MINE 28.0 VER 26.5 HOLD 19.4 H3 [22.0, 20.8, 21.8] L5 28.8
+[  117s] PASS success PHYS:K0 & v4:fuchsia_rh MINE 27.8 VER 19.9 HOLD 19.9 H3 [24.7, 17.2, 15.0] L5 24.4
+[  117s] PASS success PHYS:K0 & 📶:CCI↑ MINE 28.0 VER 24.3 HOLD 18.7 H3 [22.5, 21.7, 17.3] L5 27.3
+[  117s] PASS success sig_tz3 & T|SHAPE|shape_band=>=60 MINE 32.2 VER 28.8 HOLD 19.7 H3 [28.1, 22.4, 17.6] L5 31.5
+[  117s] PASS success sig_tz3 & v4:_gt_ema20 MINE 31.4 VER 25.8 HOLD 18.4 H3 [28.1, 20.8, 17.8] L5 28.7
+[  117s] PASS success sig_tz3 & v4:_ph_u MINE 31.4 VER 25.8 HOLD 18.4 H3 [28.1, 20.8, 17.8] L5 28.7
+[  117s] PASS success sig_tz3 & T|BUY|buy<40 MINE 31.7 VER 25.5 HOLD 17.9 H3 [27.0, 20.6, 17.9] L5 28.7
+[  117s] PASS success sig_tz3 & sig_p50 MINE 31.9 VER 25.9 HOLD 17.0 H3 [29.6, 21.1, 17.5] L5 28.8
+[  117s] PASS success sig_tz3 & v4:preup50 MINE 31.9 VER 25.9 HOLD 17.3 H3 [29.6, 21.1, 17.5] L5 28.7
+[  117s] PASS success sig_tz3 & v4:x_anat_cont MINE 32.2 VER 26.7 HOLD 20.3 H3 [28.8, 23.2, 17.5] L5 30.9
+[  117s] PASS success sig_tz3 & T|▽△|v=cont MINE 32.2 VER 26.7 HOLD 20.3 H3 [28.8, 23.2, 17.5] L5 30.9
+[  117s] PASS success sig_tz3 & v4:_gt_ema50 MINE 31.6 VER 25.8 HOLD 18.4 H3 [28.3, 20.9, 17.9] L5 28.7
+[  117s] PASS success sig_tz3 & P:ret20=4 MINE 36.5 VER 34.6 HOLD 26.4 H3 [37.3, 35.5, 21.1] L5 33.8
+[  117s] PASS success sig_tz3 & v4:x_phys_k1_u MINE 32.0 VER 25.8 HOLD 20.1 H3 [30.1, 21.9, 17.1] L5 28.9
+[  117s] PASS success sig_tz3 & PHYS:K1U MINE 32.0 VER 25.9 HOLD 19.9 H3 [30.1, 21.9, 17.2] L5 29.0
+[  117s] PASS success sig_tz3 & sig_cd MINE 29.8 VER 26.3 HOLD 16.8 H3 [21.1, 19.7, 17.2] L5 32.6
+[  117s] PASS success sig_tz3 & v4:cd MINE 29.8 VER 26.3 HOLD 16.9 H3 [21.1, 19.7, 17.2] L5 32.6
+[  117s] PASS success sig_tz3 & 📶:RBT↑q1 MINE 28.7 VER 25.9 HOLD 7.6 H3 [26.5, 7.6, 17.1] L5 25.4
+[  117s] PASS success sig_tz3 & U/DN:U2 MINE 31.8 VER 25.0 HOLD 17.2 H3 [31.1, 20.8, 16.8] L5 28.5
+[  117s] PASS success sig_tz3 & 📶:MA21↑ MINE 31.0 VER 25.9 HOLD 18.3 H3 [27.9, 20.7, 17.8] L5 28.6
+[  117s] PASS success sig_tz3 & T|SHAPE|shape_band=50-60 MINE 31.4 VER 25.6 HOLD 17.9 H3 [29.2, 20.9, 17.3] L5 29.6
+[  117s] PASS success sig_tz3 & T|v2|WATCH MINE 31.2 VER 25.0 HOLD 17.7 H3 [25.0, 19.8, 17.9] L5 28.1
+[  117s] PASS success sig_tz3 & sig_rh MINE 36.8 VER 30.0 HOLD 20.9 H3 [33.8, 27.6, 20.6] L5 34.7
+[  117s] PASS success sig_tz3 & sig_tz2 MINE 31.2 VER 25.6 HOLD 18.0 H3 [27.1, 19.8, 17.8] L5 28.7
+[  117s] PASS success sig_tz3 & v4:fuchsia_rh MINE 36.8 VER 30.0 HOLD 22.1 H3 [33.8, 27.6, 20.6] L5 34.7
+[  117s] PASS success sig_tz3 & 📶:CCI↑ MINE 32.9 VER 27.3 HOLD 19.4 H3 [28.0, 24.0, 18.6] L5 31.0
+[  117s] PASS success T|SHAPE|shape_band=>=60 & v4:_gt_ema20 MINE 30.9 VER 28.2 HOLD 21.5 H3 [25.6, 23.0, 17.0] L5 30.0
+[  117s] PASS success T|SHAPE|shape_band=>=60 & v4:_ph_u MINE 30.9 VER 28.2 HOLD 21.5 H3 [25.6, 23.0, 17.0] L5 30.0
+[  117s] PASS success T|SHAPE|shape_band=>=60 & T|BUY|buy<40 MINE 30.9 VER 28.2 HOLD 21.5 H3 [25.6, 23.0, 17.0] L5 30.0
+[  117s] PASS success T|SHAPE|shape_band=>=60 & sig_p50 MINE 31.7 VER 28.5 HOLD 19.2 H3 [29.0, 20.4, 17.3] L5 32.5
+[  117s] PASS success T|SHAPE|shape_band=>=60 & v4:preup50 MINE 31.7 VER 28.5 HOLD 19.2 H3 [29.0, 20.4, 17.3] L5 32.5
+[  117s] PASS success T|SHAPE|shape_band=>=60 & v4:x_anat_cont MINE 31.5 VER 28.9 HOLD 22.6 H3 [25.8, 24.1, 17.3] L5 30.0
+[  117s] PASS success T|SHAPE|shape_band=>=60 & T|▽△|v=cont MINE 31.5 VER 28.9 HOLD 22.6 H3 [25.8, 24.1, 17.3] L5 30.0
+[  117s] PASS success T|SHAPE|shape_band=>=60 & v4:_gt_ema50 MINE 30.8 VER 28.6 HOLD 21.4 H3 [25.2, 23.0, 17.2] L5 30.2
+[  117s] PASS success T|SHAPE|shape_band=>=60 & P:ret20=4 MINE 36.8 VER 34.2 HOLD 28.2 H3 [42.3, 31.2, 20.9] L5 33.9
+[  117s] PASS success T|SHAPE|shape_band=>=60 & v4:x_phys_k1_u MINE 31.0 VER 28.4 HOLD 21.3 H3 [26.1, 23.7, 16.9] L5 29.9
+[  117s] PASS success T|SHAPE|shape_band=>=60 & PHYS:K1U MINE 31.0 VER 28.4 HOLD 20.9 H3 [26.1, 23.7, 17.0] L5 29.9
+[  117s] PASS success T|SHAPE|shape_band=>=60 & sig_cd MINE 32.6 VER 31.0 HOLD 18.6 H3 [24.4, 27.2, 18.3] L5 35.9
+[  117s] PASS success T|SHAPE|shape_band=>=60 & v4:cd MINE 32.6 VER 31.0 HOLD 18.9 H3 [24.4, 27.2, 18.3] L5 35.9
+[  117s] PASS success T|SHAPE|shape_band=>=60 & U/DN:U2 MINE 31.5 VER 27.8 HOLD 21.5 H3 [32.9, 20.6, 16.3] L5 31.3
+[  117s] PASS success T|SHAPE|shape_band=>=60 & 📶:MA21↑ MINE 30.9 VER 28.3 HOLD 21.1 H3 [25.5, 22.5, 17.1] L5 30.2
+[  117s] PASS success T|SHAPE|shape_band=>=60 & T|SHAPE|shape_band=50-60 MINE 31.9 VER 28.0 HOLD 20.8 H3 [24.7, 22.7, 17.2] L5 30.4
+[  117s] PASS success T|SHAPE|shape_band=>=60 & T|v2|WATCH MINE 31.8 VER 28.0 HOLD 21.4 H3 [28.2, 22.7, 17.0] L5 29.9
+[  117s] PASS success T|SHAPE|shape_band=>=60 & sig_rh MINE 34.9 VER 31.2 HOLD 22.0 H3 [26.7, 27.3, 19.5] L5 33.5
+[  117s] PASS success T|SHAPE|shape_band=>=60 & sig_tz2 MINE 31.8 VER 28.1 HOLD 20.7 H3 [25.4, 22.5, 17.1] L5 30.6
+[  117s] PASS success T|SHAPE|shape_band=>=60 & v4:fuchsia_rh MINE 34.9 VER 31.2 HOLD 22.8 H3 [26.7, 27.3, 19.5] L5 33.5
+[  117s] PASS success T|SHAPE|shape_band=>=60 & 📶:CCI↑ MINE 32.5 VER 28.3 HOLD 20.9 H3 [26.6, 25.4, 17.3] L5 30.6
+[  117s] PASS success v4:_gt_ema20 & v4:_ph_u MINE 30.8 VER 28.0 HOLD 20.4 H3 [22.8, 23.5, 25.4] L5 30.6
+[  117s] PASS success v4:_gt_ema20 & T|BUY|buy<40 MINE 30.9 VER 22.1 HOLD 19.2 H3 [21.0, 20.8, 18.0] L5 28.6
+[  117s] PASS success v4:_gt_ema20 & sig_p50 MINE 30.5 VER 25.7 HOLD 19.9 H3 [25.5, 20.7, 17.6] L5 28.6
+[  117s] PASS success v4:_gt_ema20 & v4:preup50 MINE 30.5 VER 25.7 HOLD 19.9 H3 [25.5, 20.7, 17.6] L5 28.6
+[  117s] PASS success v4:_gt_ema20 & v4:x_anat_cont MINE 30.2 VER 24.6 HOLD 25.3 H3 [22.2, 20.7, 18.0] L5 26.8
+[  117s] PASS success v4:_gt_ema20 & T|▽△|v=cont MINE 30.2 VER 24.6 HOLD 25.4 H3 [22.2, 20.7, 18.0] L5 26.8
+[  117s] PASS success v4:_gt_ema20 & v4:_gt_ema50 MINE 30.1 VER 26.8 HOLD 20.3 H3 [26.4, 21.5, 18.4] L5 29.6
+[  117s] PASS success v4:_gt_ema20 & P:ret20=4 MINE 30.6 VER 26.2 HOLD 23.2 H3 [35.0, 23.1, 14.4] L5 30.0
+[  117s] PASS success v4:_gt_ema20 & v4:x_phys_k1_u MINE 30.0 VER 23.7 HOLD 22.7 H3 [28.7, 19.9, 15.7] L5 27.8
+[  117s] PASS success v4:_gt_ema20 & PHYS:K1U MINE 30.0 VER 23.7 HOLD 22.7 H3 [28.7, 19.9, 15.7] L5 27.8
+[  117s] PASS success v4:_gt_ema20 & sig_cd MINE 30.1 VER 26.5 HOLD 16.9 H3 [23.0, 20.0, 17.2] L5 33.1
+[  117s] PASS success v4:_gt_ema20 & v4:cd MINE 30.1 VER 26.5 HOLD 16.9 H3 [23.0, 20.0, 17.2] L5 33.0
+[  117s] PASS success v4:_gt_ema20 & 📶:RBT↑q1 MINE 29.8 VER 23.1 HOLD 12.6 H3 [30.5, 14.8, 15.1] L5 22.2
+[  117s] PASS success v4:_gt_ema20 & U/DN:U2 MINE 29.6 VER 25.1 HOLD 19.3 H3 [27.3, 21.9, 16.0] L5 29.0
+[  117s] PASS success v4:_gt_ema20 & 📶:MA21↑ MINE 29.7 VER 27.9 HOLD 20.7 H3 [23.0, 23.1, 23.7] L5 31.4
+[  117s] PASS success v4:_gt_ema20 & T|SHAPE|shape_band=50-60 MINE 28.7 VER 24.2 HOLD 20.8 H3 [23.5, 20.0, 18.4] L5 28.0
+[  117s] PASS success v4:_gt_ema20 & T|v2|WATCH MINE 31.1 VER 21.4 HOLD 19.0 H3 [20.8, 20.7, 17.8] L5 28.1
+[  117s] PASS success v4:_gt_ema20 & sig_rh MINE 28.7 VER 20.9 HOLD 20.8 H3 [26.8, 18.1, 15.3] L5 25.1
+[  117s] PASS success v4:_gt_ema20 & sig_tz2 MINE 28.3 VER 26.7 HOLD 18.8 H3 [22.3, 21.0, 22.2] L5 29.0
+[  117s] PASS success v4:_gt_ema20 & v4:fuchsia_rh MINE 28.7 VER 20.9 HOLD 20.8 H3 [26.8, 18.1, 15.3] L5 25.1
+[  117s] PASS success v4:_gt_ema20 & 📶:CCI↑ MINE 28.5 VER 24.9 HOLD 19.3 H3 [23.7, 22.2, 17.6] L5 27.7
+[  117s] PASS success v4:_ph_u & T|BUY|buy<40 MINE 30.9 VER 22.1 HOLD 19.3 H3 [21.1, 20.8, 18.0] L5 28.6
+[  117s] PASS success v4:_ph_u & sig_p50 MINE 30.5 VER 25.7 HOLD 19.9 H3 [25.5, 20.7, 17.6] L5 28.6
+[  117s] PASS success v4:_ph_u & v4:preup50 MINE 30.5 VER 25.7 HOLD 19.9 H3 [25.5, 20.7, 17.6] L5 28.6
+[  117s] PASS success v4:_ph_u & v4:x_anat_cont MINE 30.2 VER 24.6 HOLD 25.4 H3 [22.2, 20.7, 18.0] L5 26.8
+[  117s] PASS success v4:_ph_u & T|▽△|v=cont MINE 30.2 VER 24.6 HOLD 25.4 H3 [22.2, 20.7, 18.0] L5 26.8
+[  117s] PASS success v4:_ph_u & v4:_gt_ema50 MINE 30.1 VER 26.8 HOLD 20.3 H3 [26.4, 21.5, 18.4] L5 29.6
+[  117s] PASS success v4:_ph_u & P:ret20=4 MINE 30.6 VER 26.2 HOLD 23.2 H3 [35.0, 23.1, 14.4] L5 30.0
+[  117s] PASS success v4:_ph_u & v4:x_phys_k1_u MINE 30.0 VER 23.7 HOLD 22.7 H3 [28.7, 19.9, 15.7] L5 27.8
+[  117s] PASS success v4:_ph_u & PHYS:K1U MINE 30.0 VER 23.7 HOLD 22.7 H3 [28.7, 19.9, 15.7] L5 27.8
+[  117s] PASS success v4:_ph_u & sig_cd MINE 30.1 VER 26.5 HOLD 16.9 H3 [23.0, 20.0, 17.2] L5 33.1
+[  117s] PASS success v4:_ph_u & v4:cd MINE 30.1 VER 26.5 HOLD 16.9 H3 [23.0, 20.0, 17.2] L5 33.0
+[  117s] PASS success v4:_ph_u & 📶:RBT↑q1 MINE 29.8 VER 23.1 HOLD 12.6 H3 [30.5, 14.8, 15.1] L5 22.2
+[  117s] PASS success v4:_ph_u & U/DN:U2 MINE 29.6 VER 25.1 HOLD 19.3 H3 [27.3, 21.9, 16.0] L5 29.0
+[  117s] PASS success v4:_ph_u & 📶:MA21↑ MINE 29.7 VER 27.9 HOLD 20.7 H3 [23.0, 23.1, 23.7] L5 31.4
+[  117s] PASS success v4:_ph_u & T|SHAPE|shape_band=50-60 MINE 28.7 VER 24.2 HOLD 20.8 H3 [23.5, 20.0, 18.4] L5 28.0
+[  117s] PASS success v4:_ph_u & T|v2|WATCH MINE 31.1 VER 21.5 HOLD 19.0 H3 [20.8, 20.7, 17.8] L5 28.1
+[  117s] PASS success v4:_ph_u & sig_rh MINE 28.7 VER 20.9 HOLD 20.7 H3 [26.7, 18.1, 15.3] L5 25.1
+[  117s] PASS success v4:_ph_u & sig_tz2 MINE 28.3 VER 26.7 HOLD 18.8 H3 [22.2, 21.0, 22.2] L5 28.9
+[  117s] PASS success v4:_ph_u & v4:fuchsia_rh MINE 28.7 VER 20.9 HOLD 20.7 H3 [26.7, 18.1, 15.3] L5 25.1
+[  117s] PASS success v4:_ph_u & 📶:CCI↑ MINE 28.5 VER 24.9 HOLD 19.3 H3 [23.7, 22.2, 17.6] L5 27.7
+[  117s] PASS success T|BUY|buy<40 & sig_p50 MINE 30.5 VER 25.6 HOLD 19.8 H3 [25.4, 20.2, 17.7] L5 28.7
+[  117s] PASS success T|BUY|buy<40 & v4:preup50 MINE 30.5 VER 25.6 HOLD 19.8 H3 [25.4, 20.2, 17.7] L5 28.7
+[  117s] PASS success T|BUY|buy<40 & v4:x_anat_cont MINE 31.0 VER 24.2 HOLD 24.5 H3 [22.6, 21.4, 17.4] L5 28.2
+[  117s] PASS success T|BUY|buy<40 & T|▽△|v=cont MINE 31.0 VER 24.2 HOLD 24.6 H3 [22.6, 21.4, 17.4] L5 28.2
+[  117s] PASS success T|BUY|buy<40 & v4:_gt_ema50 MINE 30.5 VER 26.7 HOLD 20.2 H3 [26.2, 21.2, 18.6] L5 29.9
+[  117s] PASS success T|BUY|buy<40 & P:ret20=4 MINE 31.2 VER 26.7 HOLD 25.1 H3 [35.1, 24.5, 14.7] L5 31.0
+[  117s] PASS success T|BUY|buy<40 & v4:x_phys_k1_u MINE 30.4 VER 23.5 HOLD 22.7 H3 [28.7, 19.6, 15.7] L5 27.8
+[  117s] PASS success T|BUY|buy<40 & PHYS:K1U MINE 30.4 VER 23.5 HOLD 22.7 H3 [28.7, 19.6, 15.7] L5 27.8
+[  117s] PASS success T|BUY|buy<40 & sig_cd MINE 30.4 VER 26.5 HOLD 16.8 H3 [22.2, 19.9, 17.3] L5 33.1
+[  117s] PASS success T|BUY|buy<40 & v4:cd MINE 30.4 VER 26.5 HOLD 16.8 H3 [22.2, 19.9, 17.3] L5 33.1
+[  117s] PASS success T|BUY|buy<40 & 📶:RBT↑q1 MINE 29.9 VER 23.0 HOLD 12.7 H3 [30.5, 14.4, 15.2] L5 21.9
+[  117s] PASS success T|BUY|buy<40 & U/DN:U2 MINE 30.0 VER 24.9 HOLD 19.3 H3 [27.5, 21.4, 16.1] L5 29.1
+[  117s] PASS success T|BUY|buy<40 & 📶:MA21↑ MINE 29.7 VER 21.3 HOLD 18.8 H3 [20.5, 20.2, 16.1] L5 27.9
+[  117s] PASS success T|BUY|buy<40 & T|SHAPE|shape_band=50-60 MINE 29.1 VER 22.3 HOLD 19.9 H3 [22.1, 19.2, 16.9] L5 27.4
+[  117s] PASS success T|BUY|buy<40 & T|v2|WATCH MINE 30.7 VER 18.7 HOLD 16.9 H3 [18.1, 19.5, 16.6] L5 27.1
+[  117s] PASS success T|BUY|buy<40 & sig_rh MINE 29.9 VER 20.6 HOLD 20.7 H3 [26.1, 18.5, 15.3] L5 25.2
+[  117s] PASS success T|BUY|buy<40 & sig_tz2 MINE 30.2 VER 22.0 HOLD 18.8 H3 [21.3, 20.2, 17.2] L5 27.9
+[  117s] PASS success T|BUY|buy<40 & v4:fuchsia_rh MINE 29.9 VER 20.6 HOLD 20.7 H3 [26.1, 18.5, 15.3] L5 25.2
+[  117s] PASS success T|BUY|buy<40 & 📶:CCI↑ MINE 29.4 VER 23.9 HOLD 20.1 H3 [23.0, 22.3, 16.9] L5 27.8
+[  117s] PASS success sig_p50 & v4:preup50 MINE 30.4 VER 25.6 HOLD 19.9 H3 [25.4, 20.6, 17.6] L5 28.6
+[  117s] PASS success sig_p50 & v4:x_anat_cont MINE 31.3 VER 26.8 HOLD 22.4 H3 [25.1, 22.9, 17.6] L5 30.3
+[  117s] PASS success sig_p50 & T|▽△|v=cont MINE 31.3 VER 26.8 HOLD 22.4 H3 [25.1, 22.9, 17.6] L5 30.3
+[  117s] PASS success sig_p50 & v4:_gt_ema50 MINE 30.4 VER 25.6 HOLD 19.9 H3 [25.4, 20.6, 17.6] L5 28.6
+[  117s] PASS success sig_p50 & P:ret20=4 MINE 36.6 VER 34.2 HOLD 24.6 H3 [50.2, 36.4, 20.2] L5 35.3
+[  117s] PASS success sig_p50 & v4:x_phys_k1_u MINE 31.8 VER 25.5 HOLD 21.9 H3 [27.7, 22.9, 16.7] L5 29.1
+[  117s] PASS success sig_p50 & PHYS:K1U MINE 31.8 VER 25.5 HOLD 21.7 H3 [27.7, 22.9, 16.7] L5 29.2
+[  117s] PASS success sig_p50 & sig_cd MINE 30.1 VER 27.5 HOLD 16.0 H3 [21.9, 20.0, 17.6] L5 33.7
+[  117s] PASS success sig_p50 & v4:cd MINE 30.1 VER 27.5 HOLD 16.0 H3 [21.9, 20.0, 17.6] L5 33.6
+[  117s] PASS success sig_p50 & 📶:RBT↑q1 MINE 28.0 VER 25.1 HOLD 14.2 H3 [21.8, 9.3, 16.1] L5 21.3
+[  117s] PASS success sig_p50 & U/DN:U2 MINE 30.2 VER 25.0 HOLD 19.0 H3 [26.8, 21.9, 16.1] L5 28.5
+[  117s] PASS success sig_p50 & 📶:MA21↑ MINE 30.1 VER 25.9 HOLD 19.8 H3 [25.5, 20.4, 17.6] L5 28.7
+[  117s] PASS success sig_p50 & T|SHAPE|shape_band=50-60 MINE 30.3 VER 25.6 HOLD 19.2 H3 [26.1, 20.8, 17.1] L5 29.3
+[  117s] PASS success sig_p50 & T|v2|WATCH MINE 30.8 VER 25.4 HOLD 19.4 H3 [25.3, 20.4, 17.7] L5 28.7
+[  117s] PASS success sig_p50 & sig_rh MINE 35.5 VER 28.8 HOLD 23.6 H3 [30.5, 25.6, 19.8] L5 32.9
+[  117s] PASS success sig_p50 & sig_tz2 MINE 30.5 VER 25.4 HOLD 19.5 H3 [24.0, 20.2, 17.6] L5 28.8
+[  117s] PASS success sig_p50 & v4:fuchsia_rh MINE 35.5 VER 28.8 HOLD 24.7 H3 [30.5, 25.6, 19.8] L5 32.9
+[  117s] PASS success sig_p50 & 📶:CCI↑ MINE 32.5 VER 27.6 HOLD 20.8 H3 [27.4, 24.2, 18.7] L5 30.5
+[  117s] PASS success v4:preup50 & v4:x_anat_cont MINE 31.3 VER 26.8 HOLD 22.4 H3 [25.1, 22.9, 17.6] L5 30.3
+[  117s] PASS success v4:preup50 & T|▽△|v=cont MINE 31.3 VER 26.8 HOLD 22.4 H3 [25.1, 22.9, 17.6] L5 30.3
+[  117s] PASS success v4:preup50 & v4:_gt_ema50 MINE 30.4 VER 25.6 HOLD 19.9 H3 [25.4, 20.6, 17.6] L5 28.6
+[  117s] PASS success v4:preup50 & P:ret20=4 MINE 36.6 VER 34.2 HOLD 24.6 H3 [50.2, 36.4, 20.2] L5 35.3
+[  117s] PASS success v4:preup50 & v4:x_phys_k1_u MINE 31.8 VER 25.5 HOLD 21.9 H3 [27.7, 22.9, 16.7] L5 29.1
+[  117s] PASS success v4:preup50 & PHYS:K1U MINE 31.8 VER 25.5 HOLD 21.9 H3 [27.7, 22.9, 16.7] L5 29.1
+[  117s] PASS success v4:preup50 & sig_cd MINE 30.1 VER 27.5 HOLD 16.0 H3 [21.9, 20.0, 17.6] L5 33.6
+[  117s] PASS success v4:preup50 & v4:cd MINE 30.1 VER 27.5 HOLD 16.0 H3 [21.9, 20.0, 17.6] L5 33.6
+[  117s] PASS success v4:preup50 & 📶:RBT↑q1 MINE 28.0 VER 24.9 HOLD 14.0 H3 [21.8, 9.3, 16.0] L5 20.9
+[  117s] PASS success v4:preup50 & U/DN:U2 MINE 30.2 VER 25.0 HOLD 19.3 H3 [26.8, 21.9, 16.0] L5 28.4
+[  117s] PASS success v4:preup50 & 📶:MA21↑ MINE 30.1 VER 25.9 HOLD 20.1 H3 [25.5, 20.4, 17.6] L5 28.6
+[  117s] PASS success v4:preup50 & T|SHAPE|shape_band=50-60 MINE 30.3 VER 25.6 HOLD 19.3 H3 [26.1, 20.8, 17.1] L5 29.3
+[  117s] PASS success v4:preup50 & T|v2|WATCH MINE 30.8 VER 25.4 HOLD 19.7 H3 [25.3, 20.4, 17.7] L5 28.7
+[  117s] PASS success v4:preup50 & sig_rh MINE 35.5 VER 28.8 HOLD 24.7 H3 [30.5, 25.6, 19.8] L5 32.9
+[  117s] PASS success v4:preup50 & sig_tz2 MINE 30.5 VER 25.4 HOLD 19.9 H3 [24.0, 20.2, 17.6] L5 28.7
+[  117s] PASS success v4:preup50 & v4:fuchsia_rh MINE 35.5 VER 28.8 HOLD 24.7 H3 [30.5, 25.6, 19.8] L5 32.9
+[  117s] PASS success v4:preup50 & 📶:CCI↑ MINE 32.5 VER 27.6 HOLD 21.1 H3 [27.4, 24.2, 18.7] L5 30.5
+[  117s] PASS success v4:x_anat_cont & T|▽△|v=cont MINE 30.3 VER 24.5 HOLD 25.3 H3 [21.7, 20.5, 18.2] L5 27.0
+[  117s] PASS success v4:x_anat_cont & v4:_gt_ema50 MINE 31.6 VER 27.8 HOLD 23.6 H3 [27.1, 23.5, 18.5] L5 30.9
+[  117s] PASS success v4:x_anat_cont & P:ret20=4 MINE 32.3 VER 28.3 HOLD 27.9 H3 [35.8, 26.5, 16.1] L5 32.4
+[  117s] PASS success v4:x_anat_cont & v4:x_phys_k1_u MINE 31.0 VER 24.5 HOLD 25.0 H3 [29.3, 21.5, 15.7] L5 28.5
+[  117s] PASS success v4:x_anat_cont & PHYS:K1U MINE 31.0 VER 24.5 HOLD 25.0 H3 [29.3, 21.5, 15.7] L5 28.5
+[  117s] PASS success v4:x_anat_cont & sig_cd MINE 31.0 VER 28.2 HOLD 18.2 H3 [25.3, 23.9, 17.0] L5 35.0
+[  117s] PASS success v4:x_anat_cont & v4:cd MINE 31.0 VER 28.2 HOLD 18.2 H3 [25.3, 23.9, 17.0] L5 35.0
+[  117s] PASS success v4:x_anat_cont & 📶:RBT↑q1 MINE 29.0 VER 25.7 HOLD 16.2 H3 [28.2, 13.1, 16.3] L5 24.4
+[  117s] PASS success v4:x_anat_cont & U/DN:U2 MINE 30.9 VER 26.4 HOLD 22.5 H3 [29.2, 24.1, 16.1] L5 30.3
+[  117s] PASS success v4:x_anat_cont & 📶:MA21↑ MINE 29.7 VER 24.5 HOLD 25.3 H3 [22.3, 20.4, 17.6] L5 27.1
+[  117s] PASS success v4:x_anat_cont & T|SHAPE|shape_band=50-60 MINE 30.3 VER 24.3 HOLD 24.5 H3 [24.5, 20.5, 17.0] L5 27.4
+[  117s] PASS success v4:x_anat_cont & T|v2|WATCH MINE 31.1 VER 23.9 HOLD 24.5 H3 [22.5, 21.3, 17.3] L5 27.8
+[  117s] PASS success v4:x_anat_cont & sig_rh MINE 31.5 VER 23.2 HOLD 24.7 H3 [29.6, 21.8, 15.5] L5 26.4
+[  117s] PASS success v4:x_anat_cont & sig_tz2 MINE 30.0 VER 24.5 HOLD 24.9 H3 [21.8, 20.9, 17.4] L5 27.3
+[  117s] PASS success v4:x_anat_cont & v4:fuchsia_rh MINE 31.5 VER 23.2 HOLD 24.7 H3 [29.6, 21.8, 15.5] L5 26.4
+[  117s] PASS success v4:x_anat_cont & 📶:CCI↑ MINE 31.7 VER 26.2 HOLD 23.4 H3 [26.1, 24.9, 17.5] L5 30.0
+[  117s] PASS success T|▽△|v=cont & v4:_gt_ema50 MINE 31.6 VER 27.8 HOLD 23.6 H3 [27.1, 23.5, 18.5] L5 30.9
+[  117s] PASS success T|▽△|v=cont & P:ret20=4 MINE 32.3 VER 28.3 HOLD 28.0 H3 [35.8, 26.5, 16.1] L5 32.4
+[  117s] PASS success T|▽△|v=cont & v4:x_phys_k1_u MINE 31.0 VER 24.5 HOLD 25.0 H3 [29.3, 21.5, 15.7] L5 28.5
+[  117s] PASS success T|▽△|v=cont & PHYS:K1U MINE 31.0 VER 24.5 HOLD 25.1 H3 [29.3, 21.5, 15.7] L5 28.5
+[  117s] PASS success T|▽△|v=cont & sig_cd MINE 31.0 VER 28.2 HOLD 18.2 H3 [25.3, 23.9, 17.0] L5 35.0
+[  117s] PASS success T|▽△|v=cont & v4:cd MINE 31.0 VER 28.2 HOLD 18.2 H3 [25.3, 23.9, 17.0] L5 35.0
+[  117s] PASS success T|▽△|v=cont & 📶:RBT↑q1 MINE 29.0 VER 25.7 HOLD 16.2 H3 [28.2, 13.1, 16.3] L5 24.4
+[  117s] PASS success T|▽△|v=cont & U/DN:U2 MINE 30.9 VER 26.4 HOLD 22.6 H3 [29.2, 24.1, 16.1] L5 30.3
+[  117s] PASS success T|▽△|v=cont & 📶:MA21↑ MINE 29.7 VER 24.5 HOLD 25.4 H3 [22.3, 20.4, 17.6] L5 27.1
+[  117s] PASS success T|▽△|v=cont & T|SHAPE|shape_band=50-60 MINE 30.3 VER 24.3 HOLD 24.6 H3 [24.5, 20.5, 17.0] L5 27.4
+[  117s] PASS success T|▽△|v=cont & T|v2|WATCH MINE 31.1 VER 23.9 HOLD 24.6 H3 [22.5, 21.3, 17.3] L5 27.8
+[  117s] PASS success T|▽△|v=cont & sig_rh MINE 31.5 VER 23.2 HOLD 24.7 H3 [29.6, 21.8, 15.5] L5 26.4
+[  117s] PASS success T|▽△|v=cont & sig_tz2 MINE 30.0 VER 24.5 HOLD 24.9 H3 [21.8, 20.9, 17.4] L5 27.3
+[  117s] PASS success T|▽△|v=cont & v4:fuchsia_rh MINE 31.5 VER 23.2 HOLD 24.7 H3 [29.6, 21.8, 15.5] L5 26.4
+[  117s] PASS success T|▽△|v=cont & 📶:CCI↑ MINE 31.7 VER 26.2 HOLD 23.5 H3 [26.1, 24.9, 17.5] L5 30.0
+[  117s] PASS success v4:_gt_ema50 & P:ret20=4 MINE 36.4 VER 32.5 HOLD 26.4 H3 [44.2, 34.2, 19.6] L5 33.0
+[  117s] PASS success v4:_gt_ema50 & v4:x_phys_k1_u MINE 32.0 VER 26.5 HOLD 22.4 H3 [29.1, 24.4, 17.4] L5 29.6
+[  117s] PASS success v4:_gt_ema50 & PHYS:K1U MINE 32.0 VER 26.5 HOLD 22.4 H3 [29.1, 24.4, 17.4] L5 29.6
+[  117s] PASS success v4:_gt_ema50 & sig_cd MINE 30.3 VER 26.7 HOLD 16.9 H3 [23.0, 20.2, 17.4] L5 33.5
+[  117s] PASS success v4:_gt_ema50 & v4:cd MINE 30.3 VER 26.7 HOLD 16.9 H3 [23.0, 20.2, 17.4] L5 33.5
+[  117s] PASS success v4:_gt_ema50 & 📶:RBT↑q1 MINE 28.6 VER 24.5 HOLD 13.8 H3 [28.2, 11.3, 15.6] L5 22.3
+[  117s] PASS success v4:_gt_ema50 & U/DN:U2 MINE 29.6 VER 25.1 HOLD 19.3 H3 [27.3, 21.9, 15.9] L5 29.0
+[  117s] PASS success v4:_gt_ema50 & 📶:MA21↑ MINE 29.7 VER 26.9 HOLD 20.5 H3 [26.7, 21.5, 18.1] L5 29.7
+[  117s] PASS success v4:_gt_ema50 & T|SHAPE|shape_band=50-60 MINE 30.0 VER 26.5 HOLD 19.7 H3 [26.6, 21.6, 17.7] L5 30.2
+[  117s] PASS success v4:_gt_ema50 & T|v2|WATCH MINE 30.7 VER 26.4 HOLD 20.1 H3 [26.1, 21.4, 18.4] L5 29.8
+[  117s] PASS success v4:_gt_ema50 & sig_rh MINE 36.0 VER 28.7 HOLD 24.9 H3 [29.1, 27.3, 20.2] L5 33.0
+[  117s] PASS success v4:_gt_ema50 & sig_tz2 MINE 30.4 VER 26.4 HOLD 20.6 H3 [24.9, 21.2, 18.4] L5 29.4
+[  117s] PASS success v4:_gt_ema50 & v4:fuchsia_rh MINE 36.0 VER 28.7 HOLD 24.9 H3 [29.1, 27.3, 20.2] L5 33.0
+[  117s] PASS success v4:_gt_ema50 & 📶:CCI↑ MINE 33.2 VER 28.0 HOLD 22.0 H3 [28.8, 25.6, 19.4] L5 31.4
+[  117s] PASS success P:ret20=4 & v4:x_phys_k1_u MINE 33.3 VER 30.0 HOLD 26.3 H3 [39.7, 28.1, 17.3] L5 30.6
+[  117s] PASS success P:ret20=4 & PHYS:K1U MINE 33.3 VER 30.0 HOLD 26.4 H3 [39.7, 28.1, 17.3] L5 30.6
+[  117s] PASS success P:ret20=4 & sig_cd MINE 36.8 VER 36.1 HOLD 25.7 H3 [28.3, 41.4, 21.5] L5 37.3
+[  117s] PASS success P:ret20=4 & v4:cd MINE 36.8 VER 36.1 HOLD 25.6 H3 [28.3, 41.4, 21.5] L5 37.3
+[  117s] PASS success P:ret20=4 & 📶:RBT↑q1 MINE 37.4 VER 30.9 HOLD 30.2 H3 [47.2, 40.5, 18.0] L5 26.8
+[  117s] PASS success P:ret20=4 & U/DN:U2 MINE 36.3 VER 33.4 HOLD 25.6 H3 [49.8, 35.5, 19.5] L5 35.3
+[  117s] PASS success P:ret20=4 & 📶:MA21↑ MINE 29.6 VER 26.0 HOLD 23.2 H3 [33.3, 21.1, 14.2] L5 29.8
+[  117s] PASS success P:ret20=4 & T|SHAPE|shape_band=50-60 MINE 31.6 VER 27.3 HOLD 23.7 H3 [37.0, 25.9, 15.0] L5 32.7
+[  117s] PASS success P:ret20=4 & T|v2|WATCH MINE 31.2 VER 26.5 HOLD 24.8 H3 [37.9, 23.9, 14.5] L5 30.0
+[  117s] PASS success P:ret20=4 & sig_rh MINE 34.4 VER 31.5 HOLD 28.9 H3 [43.8, 30.7, 18.1] L5 29.4
+[  117s] PASS success P:ret20=4 & sig_tz2 MINE 31.0 VER 26.1 HOLD 23.7 H3 [38.8, 22.6, 14.4] L5 30.3
+[  117s] PASS success P:ret20=4 & v4:fuchsia_rh MINE 34.4 VER 31.6 HOLD 29.5 H3 [43.8, 30.7, 18.2] L5 29.4
+[  117s] PASS success P:ret20=4 & 📶:CCI↑ MINE 32.4 VER 27.2 HOLD 25.1 H3 [33.9, 25.8, 15.7] L5 30.3
+[  117s] PASS success v4:x_phys_k1_u & PHYS:K1U MINE 30.0 VER 23.7 HOLD 22.7 H3 [28.7, 19.9, 15.7] L5 27.8
+[  117s] PASS success v4:x_phys_k1_u & sig_cd MINE 31.0 VER 27.2 HOLD 18.8 H3 [25.8, 21.8, 17.1] L5 32.9
+[  117s] PASS success v4:x_phys_k1_u & v4:cd MINE 31.0 VER 27.2 HOLD 18.8 H3 [25.8, 21.8, 17.1] L5 32.9
+[  117s] PASS success v4:x_phys_k1_u & 📶:RBT↑q1 MINE 28.7 VER 25.4 HOLD 15.3 H3 [33.1, 14.4, 15.6] L5 21.8
+[  117s] PASS success v4:x_phys_k1_u & U/DN:U2 MINE 31.1 VER 25.4 HOLD 21.9 H3 [30.1, 23.4, 15.7] L5 29.3
+[  117s] PASS success v4:x_phys_k1_u & 📶:MA21↑ MINE 29.6 VER 23.7 HOLD 22.7 H3 [29.1, 19.6, 15.5] L5 27.9
+[  117s] PASS success v4:x_phys_k1_u & T|SHAPE|shape_band=50-60 MINE 30.0 VER 23.2 HOLD 22.2 H3 [28.9, 19.7, 15.1] L5 28.3
+[  117s] PASS success v4:x_phys_k1_u & T|v2|WATCH MINE 30.7 VER 23.4 HOLD 22.9 H3 [29.1, 19.8, 15.7] L5 27.8
+[  117s] PASS success v4:x_phys_k1_u & sig_rh MINE 33.2 VER 25.5 HOLD 24.7 H3 [33.0, 22.8, 17.3] L5 29.6
+[  117s] PASS success v4:x_phys_k1_u & sig_tz2 MINE 30.3 VER 23.2 HOLD 22.7 H3 [27.9, 19.6, 15.7] L5 27.7
+[  117s] PASS success v4:x_phys_k1_u & v4:fuchsia_rh MINE 33.2 VER 25.5 HOLD 24.7 H3 [33.0, 22.8, 17.3] L5 29.6
+[  117s] PASS success v4:x_phys_k1_u & 📶:CCI↑ MINE 31.3 VER 25.1 HOLD 22.4 H3 [29.0, 22.3, 17.0] L5 29.9
+[  117s] PASS success PHYS:K1U & sig_cd MINE 31.0 VER 27.2 HOLD 18.9 H3 [25.8, 21.8, 17.1] L5 33.0
+[  117s] PASS success PHYS:K1U & v4:cd MINE 31.0 VER 27.2 HOLD 18.8 H3 [25.8, 21.8, 17.1] L5 32.9
+[  117s] PASS success PHYS:K1U & 📶:RBT↑q1 MINE 28.7 VER 25.5 HOLD 14.7 H3 [33.1, 14.4, 15.7] L5 22.2
+[  117s] PASS success PHYS:K1U & U/DN:U2 MINE 31.1 VER 25.4 HOLD 21.8 H3 [30.1, 23.4, 15.8] L5 29.3
+[  117s] PASS success PHYS:K1U & 📶:MA21↑ MINE 29.6 VER 23.7 HOLD 22.6 H3 [29.1, 19.5, 15.5] L5 27.9
+[  117s] PASS success PHYS:K1U & T|SHAPE|shape_band=50-60 MINE 30.0 VER 23.2 HOLD 22.1 H3 [28.9, 19.7, 15.1] L5 28.3
+[  117s] PASS success PHYS:K1U & T|v2|WATCH MINE 30.7 VER 23.4 HOLD 22.7 H3 [29.1, 19.8, 15.7] L5 27.9
+[  117s] PASS success PHYS:K1U & sig_rh MINE 33.2 VER 25.3 HOLD 24.5 H3 [33.0, 22.7, 17.2] L5 29.6
+[  117s] PASS success PHYS:K1U & sig_tz2 MINE 30.3 VER 23.2 HOLD 22.5 H3 [27.9, 19.5, 15.7] L5 27.8
+[  117s] PASS success PHYS:K1U & v4:fuchsia_rh MINE 33.2 VER 25.5 HOLD 24.7 H3 [33.0, 22.8, 17.3] L5 29.6
+[  117s] PASS success PHYS:K1U & 📶:CCI↑ MINE 31.3 VER 25.1 HOLD 22.2 H3 [29.0, 22.2, 17.0] L5 29.9
+[  117s] PASS success sig_cd & v4:cd MINE 29.8 VER 26.3 HOLD 16.9 H3 [21.1, 19.7, 17.2] L5 32.6
+[  117s] PASS success sig_cd & 📶:RBT↑q1 MINE 32.0 VER 29.8 HOLD 11.2 H3 [17.2, 14.8, 19.3] L5 42.6
+[  117s] PASS success sig_cd & U/DN:U2 MINE 30.7 VER 26.3 HOLD 14.4 H3 [27.4, 21.0, 16.6] L5 32.8
+[  117s] PASS success sig_cd & 📶:MA21↑ MINE 30.0 VER 26.6 HOLD 16.9 H3 [23.0, 19.9, 17.3] L5 33.1
+[  117s] PASS success sig_cd & T|SHAPE|shape_band=50-60 MINE 30.1 VER 26.1 HOLD 16.6 H3 [22.9, 19.6, 16.9] L5 34.3
+[  117s] PASS success sig_cd & T|v2|WATCH MINE 30.1 VER 26.3 HOLD 16.6 H3 [21.0, 19.5, 17.3] L5 33.0
+[  117s] PASS success sig_cd & sig_rh MINE 36.4 VER 31.1 HOLD 22.4 H3 [25.3, 29.5, 20.1] L5 37.7
+[  117s] PASS success sig_cd & sig_tz2 MINE 29.8 VER 26.4 HOLD 16.8 H3 [19.0, 19.2, 17.1] L5 33.0
+[  117s] PASS success sig_cd & v4:fuchsia_rh MINE 36.4 VER 31.1 HOLD 23.2 H3 [25.3, 29.5, 20.1] L5 37.7
+[  117s] PASS success sig_cd & 📶:CCI↑ MINE 31.1 VER 28.9 HOLD 17.4 H3 [24.5, 23.8, 17.9] L5 34.9
+[  117s] PASS success v4:cd & 📶:RBT↑q1 MINE 32.0 VER 29.6 HOLD 12.1 H3 [17.2, 14.8, 19.2] L5 42.4
+[  117s] PASS success v4:cd & U/DN:U2 MINE 30.7 VER 26.3 HOLD 14.5 H3 [27.4, 21.0, 16.5] L5 32.7
+[  117s] PASS success v4:cd & 📶:MA21↑ MINE 30.0 VER 26.6 HOLD 17.0 H3 [23.0, 19.9, 17.3] L5 33.1
+[  117s] PASS success v4:cd & T|SHAPE|shape_band=50-60 MINE 30.1 VER 26.1 HOLD 16.2 H3 [22.9, 19.6, 16.9] L5 34.3
+[  117s] PASS success v4:cd & T|v2|WATCH MINE 30.1 VER 26.3 HOLD 16.7 H3 [21.0, 19.5, 17.3] L5 32.9
+[  117s] PASS success v4:cd & sig_rh MINE 36.4 VER 31.1 HOLD 23.2 H3 [25.3, 29.5, 20.1] L5 37.7
+[  117s] PASS success v4:cd & sig_tz2 MINE 29.8 VER 26.4 HOLD 16.8 H3 [19.0, 19.2, 17.1] L5 33.0
+[  117s] PASS success v4:cd & v4:fuchsia_rh MINE 36.4 VER 31.1 HOLD 23.2 H3 [25.3, 29.5, 20.1] L5 37.7
+[  117s] PASS success v4:cd & 📶:CCI↑ MINE 31.1 VER 28.9 HOLD 17.5 H3 [24.5, 23.8, 17.9] L5 34.8
+[  117s] PASS success 📶:RBT↑q1 & U/DN:U2 MINE 28.1 VER 23.1 HOLD 15.4 H3 [35.1, 10.8, 13.9] L5 18.5
+[  117s] PASS success 📶:RBT↑q1 & 📶:MA21↑ MINE 29.6 VER 23.0 HOLD 12.4 H3 [30.5, 14.8, 15.0] L5 22.2
+[  117s] PASS success 📶:RBT↑q1 & T|SHAPE|shape_band=50-60 MINE 29.9 VER 22.6 HOLD 11.8 H3 [28.4, 15.6, 14.8] L5 24.6
+[  117s] PASS success 📶:RBT↑q1 & T|v2|WATCH MINE 29.4 VER 22.9 HOLD 12.2 H3 [29.1, 14.2, 15.0] L5 22.2
+[  117s] PASS success 📶:RBT↑q1 & sig_rh MINE 32.2 VER 28.8 HOLD 19.8 H3 [25.1, 27.0, 17.1] L5 18.4
+[  117s] PASS success 📶:RBT↑q1 & sig_tz2 MINE 30.3 VER 23.1 HOLD 11.9 H3 [32.6, 14.4, 15.1] L5 22.8
+[  117s] PASS success 📶:RBT↑q1 & v4:fuchsia_rh MINE 32.2 VER 28.8 HOLD 20.9 H3 [25.1, 27.0, 17.1] L5 18.4
+[  117s] PASS success 📶:RBT↑q1 & 📶:CCI↑ MINE 29.7 VER 25.5 HOLD 15.2 H3 [25.8, 17.3, 16.0] L5 22.6
+[  117s] PASS success U/DN:U2 & 📶:MA21↑ MINE 29.1 VER 25.1 HOLD 19.4 H3 [27.0, 21.6, 15.8] L5 28.9
+[  117s] PASS success U/DN:U2 & T|SHAPE|shape_band=50-60 MINE 29.9 VER 24.7 HOLD 18.6 H3 [27.1, 22.0, 15.7] L5 29.8
+[  117s] PASS success U/DN:U2 & T|v2|WATCH MINE 29.9 VER 24.8 HOLD 19.1 H3 [27.0, 21.5, 16.1] L5 29.3
+[  117s] PASS success U/DN:U2 & sig_rh MINE 35.5 VER 28.6 HOLD 24.4 H3 [31.2, 27.3, 19.4] L5 33.0
+[  117s] PASS success U/DN:U2 & sig_tz2 MINE 30.1 VER 24.9 HOLD 19.5 H3 [26.0, 22.1, 16.1] L5 28.8
+[  117s] PASS success U/DN:U2 & v4:fuchsia_rh MINE 35.5 VER 28.6 HOLD 25.1 H3 [31.2, 27.3, 19.4] L5 33.0
+[  117s] PASS success U/DN:U2 & 📶:CCI↑ MINE 32.3 VER 26.6 HOLD 20.9 H3 [30.3, 24.1, 17.7] L5 30.5
+[  117s] PASS success 📶:MA21↑ & T|SHAPE|shape_band=50-60 MINE 27.9 VER 24.2 HOLD 21.3 H3 [23.4, 19.7, 17.8] L5 27.9
+[  117s] PASS success 📶:MA21↑ & T|v2|WATCH MINE 29.6 VER 20.3 HOLD 18.8 H3 [19.9, 19.5, 15.8] L5 27.2
+[  117s] PASS success 📶:MA21↑ & sig_rh MINE 27.9 VER 20.5 HOLD 20.3 H3 [25.6, 17.5, 15.1] L5 24.7
+[  117s] PASS success 📶:MA21↑ & sig_tz2 MINE 28.0 VER 26.9 HOLD 20.1 H3 [22.5, 21.3, 21.8] L5 30.1
+[  117s] PASS success 📶:MA21↑ & v4:fuchsia_rh MINE 27.9 VER 20.6 HOLD 20.4 H3 [25.7, 17.6, 15.1] L5 24.8
+[  117s] PASS success 📶:MA21↑ & 📶:CCI↑ MINE 27.5 VER 24.2 HOLD 18.7 H3 [22.4, 21.4, 17.1] L5 27.4
+[  117s] PASS success T|SHAPE|shape_band=50-60 & T|v2|WATCH MINE 29.2 VER 22.1 HOLD 20.0 H3 [22.0, 19.4, 16.8] L5 27.2
+[  117s] PASS success T|SHAPE|shape_band=50-60 & sig_rh MINE 29.9 VER 22.2 HOLD 22.2 H3 [27.2, 19.8, 16.0] L5 26.2
+[  117s] PASS success T|SHAPE|shape_band=50-60 & sig_tz2 MINE 28.2 VER 24.0 HOLD 20.6 H3 [23.3, 19.3, 18.0] L5 27.6
+[  117s] PASS success T|SHAPE|shape_band=50-60 & v4:fuchsia_rh MINE 29.9 VER 22.3 HOLD 22.4 H3 [27.2, 19.8, 16.0] L5 26.3
+[  117s] PASS success T|SHAPE|shape_band=50-60 & 📶:CCI↑ MINE 29.2 VER 25.2 HOLD 19.3 H3 [24.9, 23.3, 17.1] L5 28.5
+[  117s] PASS success T|v2|WATCH & sig_rh MINE 29.9 VER 20.3 HOLD 20.5 H3 [25.7, 18.4, 15.2] L5 25.0
+[  117s] PASS success T|v2|WATCH & sig_tz2 MINE 29.9 VER 21.4 HOLD 19.0 H3 [20.4, 20.0, 16.9] L5 27.1
+[  117s] PASS success T|v2|WATCH & v4:fuchsia_rh MINE 29.9 VER 20.3 HOLD 20.6 H3 [25.7, 18.4, 15.3] L5 25.0
+[  117s] PASS success T|v2|WATCH & 📶:CCI↑ MINE 29.5 VER 23.8 HOLD 19.7 H3 [23.0, 22.5, 16.8] L5 27.4
+[  117s] PASS success sig_rh & sig_tz2 MINE 29.2 VER 21.2 HOLD 20.6 H3 [27.4, 17.8, 15.7] L5 25.2
+[  117s] PASS success sig_rh & v4:fuchsia_rh MINE 28.1 VER 19.9 HOLD 20.0 H3 [24.9, 17.4, 15.0] L5 24.4
+[  117s] PASS success sig_rh & 📶:CCI↑ MINE 31.2 VER 25.7 HOLD 22.5 H3 [29.3, 23.3, 17.5] L5 28.3
+[  117s] PASS success sig_tz2 & v4:fuchsia_rh MINE 29.2 VER 21.3 HOLD 20.8 H3 [27.5, 17.9, 15.8] L5 25.3
+[  117s] PASS success sig_tz2 & 📶:CCI↑ MINE 28.7 VER 25.1 HOLD 19.0 H3 [23.9, 22.4, 17.5] L5 28.0
+[  117s] PASS success v4:fuchsia_rh & 📶:CCI↑ MINE 31.2 VER 25.8 HOLD 22.6 H3 [29.4, 23.4, 17.5] L5 28.3
+[  117s] done
