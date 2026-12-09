@@ -490,6 +490,22 @@
   "verdicts": {}
  },
  {
+  "dir": "bottom_struct_trade_v1",
+  "name": "BOTTOM_STRUCT_TRADE_V1",
+  "sealed": "2026-12-09",
+  "seal": "4e23711e9fbfdca7",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "tests.A": "NULL",
+   "tests.H1": "NULL",
+   "tests.H2": "NULL"
+  }
+ },
+ {
   "dir": "box_lower_v1",
   "name": "BOX_LOWER_V1",
   "sealed": "2026-11-08",

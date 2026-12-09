@@ -1,0 +1,7 @@
+[   52s] events 65928 traded 55770 skipped (gap beyond S or T) 10158
+[   71s] placebo trades 278845 events with a placebo 55769
+[   72s] lake join 65928 of 65928
+[   74s] A {'MINE': (0.039, -0.01, -0.018, -0.058), 'VERIFY': (0.009, -0.028, 0.075, 0.066), 'HOLDOUT': (-0.006, None, 0.014, 0.019)} 11/18 → NULL
+[   76s] H1 {'MINE': (0.077, -0.042), 'VERIFY': (0.031, -0.08), 'HOLDOUT': (0.069, None)} → NULL
+[   79s] H2 {'MINE': (-0.18, -0.017), 'VERIFY': (-0.048, 0.107), 'HOLDOUT': (-0.05, None)} → NULL
+[   79s] done
