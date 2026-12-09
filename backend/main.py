@@ -6902,6 +6902,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             result[-1].setdefault("prebreak_v3", 0)
             result[-1].setdefault("prebreak_v3_reasons", "")
 
+    # SACHOKI_BARS_ONLY (2026-12-09): the nightly 1D delta worker only WRITES `bars` (_bar_to_db_row keeps DB columns).
+    # The display layers gated by `_disp` below have no `bars` column, read stores / DBs that do not yet hold the new
+    # session at 02:30, and were ~3/4 of the worker's time. Skipped there only; Superchart / Ultra / CSV unchanged.
+    # Verified DB-row identical with and without them (scratchpad conf_skip_dbrow_test, session 83672b11).
+    _disp = not (tf == "1d" and os.environ.get("SACHOKI_BARS_ONLY") == "1")
+
     # ── ✦ FLY-fresh (validated 2026-07-19, flyfresh.py): the FIRST FLY after a ≥15-bar
     # absence — blind-F1 +0.84%/PF1.13/+4.3σ/5-6yr, TRAIN +0.30 & TEST +1.37 both positive.
     # NOTE the tested-and-rejected refinement: waiting for the SECOND appearance (after the
@@ -6923,7 +6929,9 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     # 1d reads the analytics DB; intraday TFs read their studio DB (matched by epoch).
     try:
         import duckdb as _dk
-        if tf == "1d":
+        if tf == "1d" and not _disp:
+            pass
+        elif tf == "1d":
             _ac = _dk.connect(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                            "data", "studio_analytics.duckdb"), read_only=True)
             _ldf = _ac.execute(
@@ -7295,7 +7303,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
 
     # ── 🧬 SEQ fires per bar (2026-07-20): frozen-OOS 3/4-bar robust-sequence completions,
     # same quality gate as the Ultra 🧬SEQ chip (OOS✓ · depth≥3 · win≥60 · ps_med>0).
-    if tf == "1d":
+    if tf == "1d" and _disp:
         try:
             from seq_scan import ticker_seq_hits
             _sqm = ticker_seq_hits(ticker.upper())
@@ -7387,7 +7395,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     # real thing (+1.17%/win46 both-TF, +1.09 any, 6/6yr); one with NO intraday echo is a
     # validated VETO (−1.07%/win39, 0/6yr). Daily view only; intraday DBs are nightly, so
     # today's forming day may lack echo data — D-1 still covers it. Best-effort.
-    if tf == "1d":
+    if tf == "1d" and _disp:
         try:
             import duckdb as _dk
             from studio.paths import db_path as _dbp
@@ -7659,7 +7667,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     # DU/PU/PUP/PUU/DUU/DUP (user's Pine, 2026-10-14): the P/D EMA-cross family with RSI + follow-through
     # context, computed live on the ticker's FULL daily history (the sequences carry unbounded memory,
     # a DU arms them until a PU), same pd_seq.compute as the nightly store the Ultra rows read.
-    if tf == "1d" and result:
+    if tf == "1d" and result and _disp:
         try:
             import duckdb as _dkp
             import pd_seq as _pds
@@ -7684,7 +7692,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     # ⚖️ evidence count (BOTTOM_EVIDENCE_V1, 2026-10-13): how many independent validated axes agree in
     # t-2..t — edges, CONF, ▽△ 🔻💪, 4H∧1H echo, 🔄+, volume climax, structure, quality. Reads the
     # fields this endpoint already computed, so it runs last and never changes any of them.
-    if tf == "1d" and result:
+    if tf == "1d" and result and _disp:
         try:
             from evidence import attach_bars as _ev_attach
             _ev_attach(result, ticker)
