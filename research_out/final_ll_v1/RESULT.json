@@ -1,0 +1,1007 @@
+{
+ "events": 609568,
+ "final_share_%": {
+  "MINE": 20.0,
+  "VERIFY": 21.4,
+  "HOLDOUT": 17.4
+ },
+ "cuts": {
+  "bounce_atr": [
+   1.082,
+   1.85
+  ],
+  "clv": [
+   0.416,
+   0.755
+  ]
+ },
+ "P_final_by_m": {
+  "LL1": 19.7,
+  "LL2": 22.0,
+  "LL3+": 22.2
+ },
+ "P_final_by_bounce_tercile": [
+  10.0,
+  19.9,
+  32.6
+ ],
+ "P_final_by_clv_tercile": [
+  19.5,
+  19.9,
+  23.0
+ ],
+ "intermediate_pullback": {
+  "bars_to_next_LL_median": 11.0,
+  "bounce_atr_median": 2.68,
+  "bounce_pct_median": 9.1
+ },
+ "final_rise_atr_median": 12.05,
+ "atoms_tested": 3210,
+ "passed": [
+  {
+   "atom": "C:spy=2",
+   "MINE": [
+    8.5,
+    11287
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    29.4,
+    289
+   ],
+   "HOLDOUT": [
+    3.7,
+    8590
+   ],
+   "raw_mine": 6.0,
+   "bounce_terciles": [
+    7.2,
+    9.0,
+    8.3
+   ],
+   "liquid500": 10.6,
+   "q": 0.0,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "T|〰 FURIE·128|〰90↑",
+   "MINE": [
+    4.3,
+    1467
+   ],
+   "p": 0.00025974676947382314,
+   "VERIFY": [
+    10.4,
+    1465
+   ],
+   "HOLDOUT": [
+    0.7,
+    756
+   ],
+   "raw_mine": 12.9,
+   "bounce_terciles": [
+    4.9,
+    3.1,
+    8.3
+   ],
+   "liquid500": 6.4,
+   "q": 0.0013,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "T|UDN★|lbal_colour_src=1d",
+   "MINE": [
+    7.1,
+    206523
+   ],
+   "p": 4.17497134295175e-05,
+   "VERIFY": [
+    9.1,
+    237591
+   ],
+   "HOLDOUT": [
+    3.2,
+    102079
+   ],
+   "raw_mine": 7.6,
+   "bounce_terciles": [
+    5.7,
+    11.5,
+    8.8
+   ],
+   "liquid500": 16.9,
+   "q": 0.0003,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "T|UDN★|lbal_mode=V",
+   "MINE": [
+    7.1,
+    206523
+   ],
+   "p": 4.17497134295175e-05,
+   "VERIFY": [
+    9.1,
+    237591
+   ],
+   "HOLDOUT": [
+    3.2,
+    102079
+   ],
+   "raw_mine": 7.6,
+   "bounce_terciles": [
+    5.7,
+    11.5,
+    8.8
+   ],
+   "liquid500": 16.9,
+   "q": 0.0003,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "v4:_l5_any",
+   "MINE": [
+    7.2,
+    206534
+   ],
+   "p": 3.7397413469753005e-05,
+   "VERIFY": [
+    8.7,
+    237692
+   ],
+   "HOLDOUT": [
+    1.8,
+    105897
+   ],
+   "raw_mine": 7.7,
+   "bounce_terciles": [
+    5.3,
+    11.2,
+    8.8
+   ],
+   "liquid500": 16.9,
+   "q": 0.0002,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "v4:_not_ext",
+   "MINE": [
+    7.2,
+    206534
+   ],
+   "p": 3.7397413469753005e-05,
+   "VERIFY": [
+    8.7,
+    237692
+   ],
+   "HOLDOUT": [
+    1.8,
+    105897
+   ],
+   "raw_mine": 7.7,
+   "bounce_terciles": [
+    5.3,
+    11.2,
+    8.8
+   ],
+   "liquid500": 16.9,
+   "q": 0.0002,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "v4:_wl_any",
+   "MINE": [
+    7.2,
+    206532
+   ],
+   "p": 2.9083439490040774e-05,
+   "VERIFY": [
+    8.7,
+    237692
+   ],
+   "HOLDOUT": [
+    1.8,
+    105890
+   ],
+   "raw_mine": 7.8,
+   "bounce_terciles": [
+    5.3,
+    11.2,
+    8.9
+   ],
+   "liquid500": 16.9,
+   "q": 0.0002,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "v4:x_vol7_m6_sg3",
+   "MINE": [
+    14.0,
+    295
+   ],
+   "p": 1.6063350649631047e-10,
+   "VERIFY": [
+    8.2,
+    523
+   ],
+   "HOLDOUT": [
+    -4.9,
+    451
+   ],
+   "raw_mine": 12.2,
+   "bounce_terciles": [
+    6.1,
+    8.6,
+    17.3
+   ],
+   "liquid500": 15.5,
+   "q": 0.0,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "T|VOL7|vol7_label=M6·σ3",
+   "MINE": [
+    14.0,
+    295
+   ],
+   "p": 1.6063350649631047e-10,
+   "VERIFY": [
+    8.2,
+    523
+   ],
+   "HOLDOUT": [
+    -4.9,
+    451
+   ],
+   "raw_mine": 12.2,
+   "bounce_terciles": [
+    6.1,
+    8.6,
+    17.3
+   ],
+   "liquid500": 15.5,
+   "q": 0.0,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "T|〰 FURIE·128|〰91↑",
+   "MINE": [
+    3.8,
+    1645
+   ],
+   "p": 0.0007566252181550048,
+   "VERIFY": [
+    7.9,
+    1622
+   ],
+   "HOLDOUT": [
+    1.3,
+    798
+   ],
+   "raw_mine": 12.5,
+   "bounce_terciles": [
+    4.7,
+    4.1,
+    6.2
+   ],
+   "liquid500": 5.2,
+   "q": 0.0033,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "📶W:MA200↑",
+   "MINE": [
+    6.0,
+    991
+   ],
+   "p": 2.3608202933012024e-05,
+   "VERIFY": [
+    6.5,
+    1110
+   ],
+   "HOLDOUT": [
+    14.5,
+    179
+   ],
+   "raw_mine": 13.9,
+   "bounce_terciles": [
+    5.2,
+    3.9,
+    7.1
+   ],
+   "liquid500": 6.8,
+   "q": 0.0002,
+   "side": "final",
+   "passes": true
+  },
+  {
+   "atom": "T|〰 FURIE·128|〰99",
+   "MINE": [
+    -4.8,
+    574
+   ],
+   "p": 0.004329867106285246,
+   "VERIFY": [
+    -3.2,
+    818
+   ],
+   "HOLDOUT": [
+    -0.2,
+    329
+   ],
+   "raw_mine": -3.6,
+   "bounce_terciles": [
+    -3.5,
+    -3.5,
+    -4.2
+   ],
+   "liquid500": -4.7,
+   "q": 0.0153,
+   "side": "intermediate",
+   "passes": true
+  }
+ ],
+ "evidence_atoms": [],
+ "top_raw_mine": [
+  {
+   "atom": "v4:x_phys_k2_u",
+   "MINE": [
+    22.4,
+    927
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    26.4,
+    1273
+   ],
+   "HOLDOUT": [
+    20.2,
+    724
+   ],
+   "raw_mine": 32.6,
+   "bounce_terciles": [
+    null,
+    null,
+    25.2
+   ],
+   "liquid500": 31.4,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "PHYS:K2U",
+   "MINE": [
+    22.4,
+    927
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    26.4,
+    1273
+   ],
+   "HOLDOUT": [
+    20.3,
+    758
+   ],
+   "raw_mine": 32.6,
+   "bounce_terciles": [
+    null,
+    null,
+    25.2
+   ],
+   "liquid500": 31.4,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|📈E1|E1",
+   "MINE": [
+    15.0,
+    575
+   ],
+   "p": 8.215650382226158e-15,
+   "VERIFY": [
+    20.7,
+    1014
+   ],
+   "HOLDOUT": [
+    20.2,
+    659
+   ],
+   "raw_mine": 25.5,
+   "bounce_terciles": [
+    null,
+    null,
+    19.2
+   ],
+   "liquid500": 25.4,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|🏛 ფაზა·ტიპი|D BASE↑#2",
+   "MINE": [
+    14.8,
+    244
+   ],
+   "p": 5.102425115754983e-07,
+   "VERIFY": [
+    15.3,
+    299
+   ],
+   "HOLDOUT": [
+    12.3,
+    132
+   ],
+   "raw_mine": 25.1,
+   "bounce_terciles": [
+    null,
+    null,
+    15.2
+   ],
+   "liquid500": 14.3,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|🏛 TR|SOS→BASE↑",
+   "MINE": [
+    13.9,
+    337
+   ],
+   "p": 2.6702347000195914e-08,
+   "VERIFY": [
+    15.4,
+    410
+   ],
+   "HOLDOUT": [
+    13.6,
+    183
+   ],
+   "raw_mine": 24.3,
+   "bounce_terciles": [
+    null,
+    null,
+    15.0
+   ],
+   "liquid500": 16.2,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|〰 FURIE ×4|↑↑↑↑⇈3",
+   "MINE": [
+    12.5,
+    743
+   ],
+   "p": 1.4988010832439613e-13,
+   "VERIFY": [
+    24.7,
+    978
+   ],
+   "HOLDOUT": [
+    15.0,
+    544
+   ],
+   "raw_mine": 23.2,
+   "bounce_terciles": [
+    null,
+    -6.8,
+    20.1
+   ],
+   "liquid500": 22.8,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|〰 FURIE·128|↑↑⇈",
+   "MINE": [
+    11.7,
+    1011
+   ],
+   "p": 1.1102230246251565e-15,
+   "VERIFY": [
+    22.6,
+    1351
+   ],
+   "HOLDOUT": [
+    15.5,
+    721
+   ],
+   "raw_mine": 22.3,
+   "bounce_terciles": [
+    null,
+    -3.9,
+    18.5
+   ],
+   "liquid500": 20.3,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|CCI|cci≥200",
+   "MINE": [
+    11.8,
+    2036
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    16.8,
+    2804
+   ],
+   "HOLDOUT": [
+    13.6,
+    1383
+   ],
+   "raw_mine": 21.9,
+   "bounce_terciles": [
+    -2.4,
+    -7.0,
+    15.4
+   ],
+   "liquid500": 17.0,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "v4:wt_sos",
+   "MINE": [
+    11.9,
+    1236
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    15.7,
+    1214
+   ],
+   "HOLDOUT": [
+    13.3,
+    593
+   ],
+   "raw_mine": 21.7,
+   "bounce_terciles": [
+    5.8,
+    -5.6,
+    14.5
+   ],
+   "liquid500": 16.6,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|🏛 ფაზა·ტიპი|D A#2",
+   "MINE": [
+    10.5,
+    579
+   ],
+   "p": 5.0983395061265924e-08,
+   "VERIFY": [
+    12.2,
+    711
+   ],
+   "HOLDOUT": [
+    8.9,
+    399
+   ],
+   "raw_mine": 20.8,
+   "bounce_terciles": [
+    null,
+    null,
+    12.0
+   ],
+   "liquid500": 7.7,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|🏛 TR|SOS→A",
+   "MINE": [
+    10.5,
+    1042
+   ],
+   "p": 2.2870594307278225e-13,
+   "VERIFY": [
+    12.0,
+    1369
+   ],
+   "HOLDOUT": [
+    8.1,
+    678
+   ],
+   "raw_mine": 20.4,
+   "bounce_terciles": [
+    null,
+    -2.4,
+    12.0
+   ],
+   "liquid500": 8.9,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|〰 FURIE ×4|↑↑↑↑⇈2",
+   "MINE": [
+    9.6,
+    1522
+   ],
+   "p": 6.661338147750939e-16,
+   "VERIFY": [
+    17.4,
+    1951
+   ],
+   "HOLDOUT": [
+    15.1,
+    961
+   ],
+   "raw_mine": 20.2,
+   "bounce_terciles": [
+    null,
+    -8.9,
+    14.8
+   ],
+   "liquid500": 14.3,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|🏛 ფაზა·ტიპი|D A✗",
+   "MINE": [
+    10.5,
+    421
+   ],
+   "p": 2.5551300937287635e-06,
+   "VERIFY": [
+    10.7,
+    583
+   ],
+   "HOLDOUT": [
+    7.6,
+    247
+   ],
+   "raw_mine": 20.0,
+   "bounce_terciles": [
+    null,
+    3.2,
+    11.2
+   ],
+   "liquid500": 8.7,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "sig_rh",
+   "MINE": [
+    10.2,
+    3010
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    7.1,
+    3473
+   ],
+   "HOLDOUT": [
+    8.5,
+    1938
+   ],
+   "raw_mine": 19.9,
+   "bounce_terciles": [
+    1.3,
+    -0.1,
+    9.4
+   ],
+   "liquid500": 9.8,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "v4:fuchsia_rh",
+   "MINE": [
+    10.2,
+    3010
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    7.1,
+    3473
+   ],
+   "HOLDOUT": [
+    8.7,
+    1872
+   ],
+   "raw_mine": 19.9,
+   "bounce_terciles": [
+    1.3,
+    -0.1,
+    9.4
+   ],
+   "liquid500": 9.8,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "📶:BB↓",
+   "MINE": [
+    9.7,
+    2975
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    12.1,
+    4025
+   ],
+   "HOLDOUT": [
+    9.8,
+    2037
+   ],
+   "raw_mine": 19.6,
+   "bounce_terciles": [
+    -3.4,
+    -3.9,
+    11.7
+   ],
+   "liquid500": 13.9,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|〰 FURIE·64|〰66↑",
+   "MINE": [
+    11.6,
+    230
+   ],
+   "p": 7.78304515463013e-05,
+   "VERIFY": [
+    3.0,
+    291
+   ],
+   "HOLDOUT": [
+    2.8,
+    139
+   ],
+   "raw_mine": 19.6,
+   "bounce_terciles": [
+    null,
+    2.5,
+    8.0
+   ],
+   "liquid500": 8.9,
+   "q": 0.0004,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|〰 FURIE ×4|↑↑↑↓⇈3",
+   "MINE": [
+    8.5,
+    1497
+   ],
+   "p": 1.6711076966657856e-12,
+   "VERIFY": [
+    14.4,
+    1474
+   ],
+   "HOLDOUT": [
+    8.2,
+    743
+   ],
+   "raw_mine": 19.5,
+   "bounce_terciles": [
+    null,
+    -6.3,
+    12.1
+   ],
+   "liquid500": 9.5,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|RSI|rsi>70",
+   "MINE": [
+    10.6,
+    1982
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    13.5,
+    2894
+   ],
+   "HOLDOUT": [
+    12.4,
+    1240
+   ],
+   "raw_mine": 19.3,
+   "bounce_terciles": [
+    -1.4,
+    -2.0,
+    14.1
+   ],
+   "liquid500": 16.7,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "v4:_rsi_ob",
+   "MINE": [
+    10.4,
+    2034
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    13.4,
+    2955
+   ],
+   "HOLDOUT": [
+    12.2,
+    1225
+   ],
+   "raw_mine": 19.1,
+   "bounce_terciles": [
+    -1.0,
+    -1.7,
+    13.9
+   ],
+   "liquid500": 16.4,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "📶:IB↓q4",
+   "MINE": [
+    8.2,
+    892
+   ],
+   "p": 1.0906736624960445e-07,
+   "VERIFY": [
+    13.1,
+    932
+   ],
+   "HOLDOUT": [
+    7.5,
+    438
+   ],
+   "raw_mine": 18.9,
+   "bounce_terciles": [
+    null,
+    -4.1,
+    11.1
+   ],
+   "liquid500": 10.3,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "📶W:2BR↑",
+   "MINE": [
+    7.5,
+    405
+   ],
+   "p": 0.0011929759624162983,
+   "VERIFY": [
+    9.0,
+    410
+   ],
+   "HOLDOUT": [
+    13.0,
+    218
+   ],
+   "raw_mine": 18.8,
+   "bounce_terciles": [
+    null,
+    null,
+    8.2
+   ],
+   "liquid500": 8.7,
+   "q": 0.005,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|🏛 TR|BC",
+   "MINE": [
+    8.8,
+    3604
+   ],
+   "p": 0.0,
+   "VERIFY": [
+    12.8,
+    4521
+   ],
+   "HOLDOUT": [
+    11.1,
+    1933
+   ],
+   "raw_mine": 18.7,
+   "bounce_terciles": [
+    -7.3,
+    -6.5,
+    11.4
+   ],
+   "liquid500": 9.9,
+   "q": 0.0,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "📶:BTW↑q3",
+   "MINE": [
+    8.8,
+    475
+   ],
+   "p": 2.6589598361770328e-05,
+   "VERIFY": [
+    13.0,
+    511
+   ],
+   "HOLDOUT": [
+    12.1,
+    251
+   ],
+   "raw_mine": 18.6,
+   "bounce_terciles": [
+    null,
+    -5.2,
+    12.1
+   ],
+   "liquid500": 13.5,
+   "q": 0.0002,
+   "side": "final",
+   "passes": false
+  },
+  {
+   "atom": "T|〰 FURIE·128|〰75↑",
+   "MINE": [
+    9.2,
+    389
+   ],
+   "p": 5.807049874162473e-05,
+   "VERIFY": [
+    8.3,
+    381
+   ],
+   "HOLDOUT": [
+    7.0,
+    182
+   ],
+   "raw_mine": 18.6,
+   "bounce_terciles": [
+    -0.7,
+    7.1,
+    9.5
+   ],
+   "liquid500": 13.4,
+   "q": 0.0003,
+   "side": "final",
+   "passes": false
+  }
+ ]
+}
