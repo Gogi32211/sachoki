@@ -10,6 +10,7 @@ import os
 import time
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "row_score.parquet")
+HIST = os.path.join(os.path.dirname(PATH), "hist", "row_score_hist.parquet")   # 2003-2017, hist_build/hist_arrows_rowscore.py
 WHY = os.path.join(os.path.dirname(PATH), "row_why.parquet")          # N6.2 breakdown strings (row␟vote␟detail ␞ …)
 _LATEST: list = [0.0, 0.0, {}]          # loaded-at, file mtime, {SYM: (date, A, B, C, Ad, Bd, Cd)}
 
@@ -26,6 +27,8 @@ def attach_bars(result: list, ticker: str) -> None:
         return
     lo = str(result[0].get("date"))[:10]
     rows = _q(f"SELECT d, A, B, C, A_dec, B_dec, C_dec FROM '{PATH}' WHERE sym = ? AND d >= ?", [ticker.upper(), lo])
+    if lo < "2018-01-02" and os.path.exists(HIST):      # 2003-2017 (2026-12-10): hist_build/hist_arrows_rowscore.py, same frozen points
+        rows += _q(f"SELECT d, A, B, C, A_dec, B_dec, C_dec FROM '{HIST}' WHERE sym = ? AND d >= ?", [ticker.upper(), lo])
     m = {str(d)[:10]: v for d, *v in rows}
     for b in result:
         v = m.get(str(b.get("date"))[:10])

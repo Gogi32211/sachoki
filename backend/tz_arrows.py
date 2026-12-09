@@ -18,6 +18,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 RULES = json.load(open(os.path.join(HERE, "tz_arrows_v2_rules.json")))
 STORE = os.path.join(ROOT, "data", "tz_arrows.parquet")
+HIST = os.path.join(ROOT, "data", "hist", "tz_arrows_hist.parquet")      # 2004-2020, hist_build/hist_arrows_rowscore.py
 ZONE = "/Volumes/QUANT_RESEARCH/source_data/research_features/zone_pcross/daily.parquet"
 
 
@@ -96,6 +97,9 @@ def attach_bars(result: list, ticker: str) -> None:
     import duckdb
     with duckdb.connect() as cc:                          # own connection (never the shared default)
         rows = cc.execute(f"SELECT date, code, arrow, score, n_up, n_dn FROM '{STORE}' WHERE ticker = ?", [ticker.upper()]).fetchall()
+        # history 2004-2020 (2026-12-10, user "db bazashi sheinaxe rom arsebobdes"): hist_build/hist_arrows_rowscore.py, same rules
+        if result and str(result[0].get("date"))[:10] < "2021-01-01" and os.path.exists(HIST):
+            rows += cc.execute(f"SELECT date, code, arrow, score, n_up, n_dn FROM '{HIST}' WHERE ticker = ?", [ticker.upper()]).fetchall()
     m = {str(d)[:10]: (c, a, s, u, n) for d, c, a, s, u, n in rows}
     for b in result:
         v = m.get(str(b.get("date"))[:10])

@@ -18,6 +18,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 RULES = json.load(open(os.path.join(HERE, "tz_arrows_intra_rules.json")))
 STORE = os.path.join(ROOT, "data", "tz_arrows_intra.parquet")
+HIST = os.path.join(ROOT, "data", "hist", "tz_arrows_intra_hist.parquet")   # 2022-01 … 2025-05, hist_build/hist_arrows_rowscore.py
 SRC = "/Volumes/QUANT_RESEARCH/source_data/massive/bars_from_1m"
 TIMES = {"4h": ["09:30", "13:30"], "1h": ["09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:30"]}
 
@@ -121,6 +122,10 @@ def attach_bars(result: list, ticker: str) -> None:
     with duckdb.connect() as cc:                          # own connection (never the shared default)
         rows = cc.execute(f"SELECT date, tf, bin, code, arrow, n_up, n_dn FROM '{STORE}' WHERE ticker = ? ORDER BY date, tf, bin",
                           [ticker.upper()]).fetchall()
+        # history 2022-01 … the live store's start (2026-12-10): hist_build/hist_arrows_rowscore.py intra, same rules
+        if result and str(result[0].get("date"))[:10] < "2025-06-01" and os.path.exists(HIST):
+            rows += cc.execute(f"SELECT date, tf, bin, code, arrow, n_up, n_dn FROM '{HIST}' WHERE ticker = ? ORDER BY date, tf, bin",
+                               [ticker.upper()]).fetchall()
     m: dict = {}
     for d, tf, bn, cd, a, u, n in rows:
         m.setdefault((str(d)[:10], tf), []).append([cd, a, TIMES[tf][int(bn)] if int(bn) < len(TIMES[tf]) else f"#{bn}", int(u), int(n)])
