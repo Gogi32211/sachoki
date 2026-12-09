@@ -1,0 +1,46 @@
+{
+ "name": "BOTTOM_STRUCT_TRADE_V1",
+ "sealed": "2026-12-09",
+ "protocol": "v3 spirit (decision on a pre-registered effect size with a block-bootstrap bound, MINE and VERIFY each); the measuring unit is the setup's OWN trade (structural stop / target), not Book60, at the user's request",
+ "user_decision": "user 2026-12-09 after ORDERLY_RECOVERY_V1 ('me mgoni ragac ver vqenit kargad … isev 60 dgiani bookit?' → 'ara, tavidan shevamowmot sxva logikit') → 5-line plan: buy the first HL1 after a deep low with structural management (entry next open, stop 0.1 ATR under the low, target max(last swing high, low + 4 ATR), 120 bars), R and % after costs; (a) setup vs a same-day placebo with the same ATR geometry, (b) K0 + M1 booster / RSI-lowest-quintile veto u-matched; thresholds +0.10 R with bounds in MINE and VERIFY, ≥ 12/18 years for (a) → 'ki, daiwye'",
+ "question": "(a) Does buying the first higher low (HL1) after a deep low, with the stop under the low and the target at the swing high, earn more than a placebo trade with the same geometry (same-day, same price band and ATR quintile, stop and target at the same ATR distances)? (b) Inside the setup, at the same price position, does an orderly recovery (PHYS K0 + M1 between the low and the HL1) earn more (H1 +) and an RSI still in its lowest quintile on the HL1 bar earn less (H2 −)?",
+ "honesty": "(a) is new: no placebo-trade outcome was ever computed for these events. (b) uses features picked on structural outcomes (target before the low) in all eras (research_out/bottom_fingerprint_v1, research_out/orderly_recovery_v1), and the structural trade outcome is close to that binary outcome, so (b) is IN-SAMPLE by construction: at most 'IN-SAMPLE SUPPORTED', never a basis for a live change. Book60 was looked at for (b) in ORDERLY_RECOVERY_V1 (NULL).",
+ "data": {
+  "frame": "Book21 (protocol_v2/book2.py, stitched hist frame), first 2004-01-02, last 2026-10-28",
+  "events": "research_out/v_vs_retest_v1 events: deep low L = typed LL (app swing chips, 3-3, known on pivot + 3), lowest low of 120 bars, ≤ 75 % of the 250-bar high; event = the HL1 that directly follows; state bar c = its confirmation bar; all events with Book21 ok at c",
+  "atoms": "Analytics lake: 'PHYS:K0' and 'PHYS:M1' present on any bar from L to c; dense 'P:rsi' = 0 on c; joined by (ticker, date)",
+  "universe": "all Book21-eligible events (primary); liquid-500 reported",
+  "repo_head_at_seal": "f7f06c39"
+ },
+ "trade": {
+  "entry": "open of c + 1, × (1 + 0.0015) (Book cost convention: 0.15 % per side)",
+  "stop": "S = low_L − 0.1 × ATR_L (ATR_L = atr_14 on the low bar)",
+  "target": "T = max(high of the last pivot high before L, low_L + 4 × ATR_L)",
+  "skip": "no trade when the entry open is ≤ S or ≥ T (counted)",
+  "path": "bars c + 1 … c + 120 (or the series end): a gap open beyond S or T exits at that open; else low ≤ S exits at S, high ≥ T exits at T; both on one bar = stop first; else exit at the last close. Exit × (1 − 0.0015)",
+  "R": "(exit − entry) / (entry − S) after costs; % = exit / entry − 1 after costs",
+  "placebo": "for each event 5 draws (seed 20261124) among Book21-ok rows of the same day, price band and ATR quintile (bk.band, bk.aq), other tickers: entry = its next open, stop / target at the event's distances in ATR units ((entry − S) / ATR_L, (T − entry) / ATR_L) × the placebo's own ATR; same path rules. Placebo R = mean of the draws"
+ },
+ "features": {
+  "u": "u = (close_c − low_L) / (T − low_L), clipped to [0, 1.5]; terciles cut on MINE events",
+  "H1_arm": "K0 AND M1 present in [L, c]",
+  "H2_arm": "P:rsi = 0 on c"
+ },
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "event date in the window and the 120-bar trade horizon (bar c + 121, capped at the series end) on or before the window end"
+ },
+ "tests": {
+  "A": "setup R − placebo R (paired per event), side +",
+  "H1": "orderly recovery vs the rest, u-matched R difference, side +",
+  "H2": "RSI lowest quintile vs the rest, u-matched R difference, side −",
+  "k": 3,
+  "alpha": 0.0167
+ },
+ "first_test": "none separate — the bar below is applied per test",
+ "bar": "A SUPPORTED: MINE and VERIFY each mean(R − placebo R) ≥ +0.10 with a one-sided stationary block-bootstrap bound (mean block 20 event-days, 5000 draws, seed 20261124, day sums) above 0 at α, AND ≥ 12 of the 18 years 2004-2021 with a positive yearly mean; else NULL (WEAK if both windows ≥ +0.05 with bounds above 0). H1 / H2: MINE and VERIFY each u-matched Δ ≥ +0.10 (H1) / ≤ −0.10 (H2) with the bound beyond 0 at α → IN-SAMPLE SUPPORTED, else NULL. HOLDOUT reported.",
+ "descriptive": ["win rate, mean win R / loss R, time-outs, mean bars held", "% returns after costs", "Book60 market excess and raw 20 / 60 / 120-bar close returns of the same events beside", "price bands, liquid-500, eras, years", "skipped trades (gap beyond S or T)"],
+ "seed": 20261124
+}
