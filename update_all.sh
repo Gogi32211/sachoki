@@ -219,6 +219,17 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     # data/seq_outcomes.parquet. ~10 s.
     echo "──── 🎯 sequence targets  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python seq_outcome_labels.py || echo "  ⚠ sequence targets failed (Exact Sequence shows the previous day)"
+    # ▽△ BOTTOM-ANATOMY first (moved here 2026-12-09): EVIDENCE's A axis reads data/anatomy_signals.parquet, and with the
+    # rebuild further down every night's newest session went into ev_n WITHOUT its ▽△ reversals (256 tickers on 12-08).
+    # Needs 1D + 1H (both updated above). Full comment at the MT5+ block below.
+    if [ "$INTRADAY_TRUSTED" = "1" ]; then
+      echo "──── ▽△ BOTTOM-ANATOMY rebuild  ($(date '+%T')) ────"
+      nice -n 10 .venv/bin/python anatomy_build.py || echo "  ⚠ anatomy rebuild failed"
+    else
+      echo "  ⏭  skipping ▽△ BOTTOM-ANATOMY — anatomy_build reads studio_1h"
+      SKIPPED="$SKIPPED anatomy"
+    fi
+    # ⚖️ EVIDENCE: incremental CONF since 2026-12-09 (data/evidence_conf_cache.parquet; --full rebuilds it) — see evidence_build.py
     echo "──── ⚖️ EVIDENCE store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python evidence_build.py || { echo "  ⚠ EVIDENCE store failed"; DEGRADED=1; }
     # 🗓 weekly context (WEEKLY_CTX_V1, 2026-10-24): previous-week ⚖️W + weekly-bar Edge codes → data/weekly_ctx.parquet,
@@ -260,9 +271,8 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     #   DESCRIPTIVE ONLY: a DETECTOR (1.37x lift, 76 % recall, 33 % precision). Never a ranking input.
     #   ⚠️ 1H DEPENDENT (verified 2026-09-22): anatomy_build opens studio_1h for the 1H session
     #   shape (low_early, z_first/t_last, the late hi-vol T-reversal).
+    #   (2026-12-09: the anatomy_build call itself now runs BEFORE the EVIDENCE store, above.)
     if [ "$INTRADAY_TRUSTED" = "1" ]; then
-      echo "──── ▽△ BOTTOM-ANATOMY rebuild  ($(date '+%T')) ────"
-      nice -n 10 .venv/bin/python anatomy_build.py || echo "  ⚠ anatomy rebuild failed"
       # MT5+ (1D T5 echoed by 1H AND 15m T5 the same session) → data/mt5_signals.parquet, read by the Ultra
       # MT5+ chip. 2026-10-23 audit: it was never in the nightly, so the store stopped at 09-01 and the chip
       # could not fire on any newer bar. ~2 s. Search-exposed candidate, display only (mt5_build.py docstring).
@@ -273,9 +283,6 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
       # dead. ~3 s, atomic replace. Read by edge_replay._load_h1 (per frame build) and the three scans.
       echo "──── 🕐 1H capit events  ($(date '+%T')) ────"
       nice -n 10 .venv/bin/python h1_capit_build.py || { echo "  ⚠ 1H capit events failed"; DEGRADED=1; }
-    else
-      echo "  ⏭  skipping ▽△ BOTTOM-ANATOMY — anatomy_build reads studio_1h"
-      SKIPPED="$SKIPPED anatomy"
     fi
   fi
 else
@@ -465,7 +472,7 @@ fi
 # Reads only the 1D Studio bars. ~20 min with 4 workers, so it runs LAST (it was after RITA and pushed every later stage back);
 # until it finishes the Superchart row computes live and the Ultra filters show yesterday. Non-fatal, display layer.
 echo "──── 🧩 STRUCT store  ($(date '+%T')) ────"
-( cd "$ROOT/backend" && set -o pipefail && nice -n 10 .venv/bin/python struct_signals.py build 4 2>&1 | tail -2 ) \
+( cd "$ROOT/backend" && set -o pipefail && nice -n 10 .venv/bin/python struct_signals.py build 8 2>&1 | tail -2 ) \
   || echo "  ⚠ STRUCT store failed (Superchart computes live, Ultra 🧩 filters show the previous day)"
 
 # ── FINAL STATUS ──────────────────────────────────────────────────────────────────────────────

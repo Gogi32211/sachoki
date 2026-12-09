@@ -19,11 +19,26 @@ a per-ticker rolling/row-wise computation, so chunking by whole tickers changes 
 Peak ≈ edge frame, then < 1 GB. Read-only inputs, atomic replace.
 
 Descriptive layer (BOTTOM_EVIDENCE_V1): identification + veto, never a direction, never a ranking input.
+
+INCREMENTAL CONF (2026-12-09, user "shevinaxot da meore dghes naklebi gvaqneba dasatvleli"): the C axis was ~90 % of this
+build (the gray ext tier aggregated over every bar of every ticker, every night). CONF of a bar depends only on that
+ticker's rows up to the bar (verified: truncating 1 / 5 / 30 rows changes 0 core / ext values and 0 features), and the
+aggregate is row-wise, so a bar's C never changes unless the ticker's history does. data/evidence_conf_cache.parquet keeps
+(ticker, d, h = hash of the bar's input row, c); a ticker whose cached rows are an unchanged prefix of today's rows only
+gets its NEW rows aggregated, anything else (split rebase, repair, < 30 rows, new ticker) is recomputed whole. The cache
+is rebuilt from scratch when conf_score.py / its cell files / this rule change (CODE_KEY) or with --full. Every
+incremental run re-computes 100 random tickers in full and compares; one mismatch → the whole build reruns --full.
+C rule: served CONF rounded to 1e-9 > 0 — a sum that is mathematically 0 (bull + bear cancel) used to land on ±1e-14
+depending on summation order (17 of 627k bars); rounding makes full and incremental bit-identical.
+Every other axis is still recomputed for every bar every night (cheap).
 """
 from __future__ import annotations
 
 import gc
+import hashlib
+import json
 import os
+import random
 import sys
 import time
 
@@ -33,8 +48,12 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
 ROOT = os.path.dirname(HERE); DATA = os.path.join(ROOT, "data")
-OUT = os.path.join(DATA, "evidence.parquet")
+OUT = os.environ.get("EVIDENCE_OUT") or os.path.join(DATA, "evidence.parquet")
+CACHE = os.environ.get("EVIDENCE_CACHE") or os.path.join(DATA, "evidence_conf_cache.parquet")
+CACHE_META = CACHE + ".meta.json"
 CHUNK = 150
+PARITY_N = 100
+C_RULE = "served-core-else-ext round(9) > 0; v1"
 from studio.paths import db_path                       # noqa: E402
 from studio.db import UNIVERSE_PRIORITY_SQL as U       # noqa: E402
 from evidence import AXES                               # noqa: E402
@@ -46,6 +65,35 @@ LETTERS = np.array([c for c, _ in AXES])
 
 def _ema(x: np.ndarray, span: int) -> np.ndarray:
     return pd.Series(x).ewm(span=span, adjust=False).mean().to_numpy()
+
+
+def _code_key() -> str:
+    """changes whenever the CONF definition can change → the cache is rebuilt in full."""
+    import conf_score
+    h = hashlib.sha256(C_RULE.encode())
+    for f in (conf_score.__file__, os.path.join(os.path.dirname(conf_score.__file__), "data", "allpairs_qualified.csv"),
+              os.path.join(os.path.dirname(conf_score.__file__), "data", "allpairs_all.csv")):
+        with open(f, "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:16]
+
+
+def _served_pos(sc, ext) -> np.ndarray:
+    s = np.round(np.asarray(sc, float), 9); e = np.round(np.asarray(ext, float), 9)
+    return np.where(s != 0, s, e) > 0
+
+
+def _conf_c(D: pd.DataFrame, need: np.ndarray) -> np.ndarray:
+    """C (served CONF > 0) on the rows of `need`; features are built on the whole frame (EMAs need the history)."""
+    import conf_score
+    Q, E = conf_score.cells(), conf_score.ext_cells()
+    F = conf_score.build_features(D, set(Q.a) | set(Q.b) | set(E.a) | set(E.b))
+    if not need.all():
+        F = {k: np.asarray(v)[need] for k, v in F.items()}
+    m = int(need.sum())
+    sc, _ = conf_score._aggregate(Q, F, m, 1)
+    ext, _ = conf_score._aggregate(E, F, m, 1)
+    return _served_pos(sc, ext)
 
 
 def _edge_hits() -> pd.MultiIndex:
@@ -61,8 +109,8 @@ def _edge_hits() -> pd.MultiIndex:
     return pd.MultiIndex.from_tuples(hits) if hits else pd.MultiIndex.from_tuples([("", "")])
 
 
-def _chunk(con, tickers: list, rawsel: str, spym: dict, EH, AN, MCOV, MBOTH, TP) -> pd.DataFrame:
-    import conf_score
+def _chunk(con, tickers: list, rawsel: str, spym: dict, EH, AN, MCOV, MBOTH, TP, cache_path=None, stats=None):
+    """→ (evidence rows, cache rows (ticker, d, h, c)). cache_path = the previous night's CONF cache (None = full)."""
     ph = ", ".join("?" * len(tickers))
     D = con.execute(f"""SELECT ticker, CAST(date AS VARCHAR)[:10] d, open, high, low, close, volume, atr_14, rsi_14, cci_20,
             coalesce(t_sig,'') tt, coalesce(z_sig,'') zz, coalesce(l_sig,'') ll,
@@ -74,20 +122,46 @@ def _chunk(con, tickers: list, rawsel: str, spym: dict, EH, AN, MCOV, MBOTH, TP)
         QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY {U}) = 1 ORDER BY ticker, date""", tickers).fetchdf()
     n = len(D)
     if n == 0:
-        return pd.DataFrame(columns=["ticker", "date", "ev_n", "ev_ax", "m_cov"])
+        return (pd.DataFrame(columns=["ticker", "date", "ev_n", "ev_ax", "m_cov"]),
+                pd.DataFrame({"ticker": pd.Series([], dtype=str), "d": pd.Series([], dtype=str),
+                              "h": pd.Series([], dtype=np.uint64), "c": pd.Series([], dtype=bool)}))
     tk = D.ticker.to_numpy(); starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; ends = np.r_[starts[1:], n]
     close = D.close.to_numpy(float); high = D.high.to_numpy(float); low = D.low.to_numpy(float); vol = D.volume.to_numpy(float)
     spyv = np.array([spym.get(d, np.nan) for d in D.d], float)
     per = np.zeros((n, len(AXES)), dtype=bool)
-    # C — CONF (conf_score computes its EMAs per ticker internally; chunk = whole tickers)
+    # C — CONF (conf_score computes its EMAs per ticker internally; chunk = whole tickers). Incremental: rows whose ticker
+    # history is an unchanged prefix of the cache take the cached C; only new rows / changed tickers are aggregated.
+    hcols = [x for x in D.columns if x not in ("ticker", "d")]
+    hrow = pd.util.hash_pandas_object(D[hcols], index=False).to_numpy(np.uint64)
+    need = np.ones(n, bool); cknown = np.zeros(n, bool)
+    if cache_path:
+        with duckdb.connect() as cc:
+            Cc = cc.execute(f"SELECT ticker, d, h, c FROM read_parquet(?) WHERE ticker IN ({ph}) ORDER BY ticker, d",
+                            [cache_path] + list(tickers)).fetchdf()
+        if len(Cc):
+            loc = pd.MultiIndex.from_arrays([Cc.ticker, Cc.d]).get_indexer(pd.MultiIndex.from_arrays([D.ticker, D.d]))
+            hit = loc >= 0
+            hok = np.zeros(n, bool); hok[hit] = Cc.h.to_numpy(np.uint64)[loc[hit]] == hrow[hit]
+            cval = np.zeros(n, bool); cval[hit] = Cc.c.to_numpy(bool)[loc[hit]]
+            mc = Cc.groupby("ticker").size()
+            for s, e in zip(starts, ends):
+                m_ = int(mc.get(tk[s], 0))
+                if 30 <= m_ <= e - s and hok[s:s + m_].all():
+                    need[s:s + m_] = False; cknown[s:s + m_] = cval[s:s + m_]
     try:
-        sc, _, ext, _ = conf_score.compute(D, with_ext=True)
-        c = np.where(np.asarray(sc) != 0, np.asarray(sc), np.asarray(ext)); per[:, 1] = c > 0
+        if need.any():
+            cn = _conf_c(D, need)
+            per[need, 1] = cn
+        per[~need, 1] = cknown[~need]
     except Exception as exc:
         log("⚠ CONF chunk failed:", exc)
+        per[:, 1] = False
     for s, e in zip(starts, ends):
         if e - s < 30:
             per[s:e, 1] = False
+    if stats is not None:
+        stats["rows"] += n; stats["computed"] += int(need.sum())
+        stats["tk_full"] += int(sum(need[s] for s in starts)); stats["tk_append"] += int(sum(not need[s] for s in starts))
     # V, S, Q — per ticker
     for s, e in zip(starts, ends):
         c_ = close[s:e]; h_ = high[s:e]; l_ = low[s:e]; v_ = vol[s:e]; m = e - s
@@ -118,14 +192,30 @@ def _chunk(con, tickers: list, rawsel: str, spym: dict, EH, AN, MCOV, MBOTH, TP)
         ok = np.zeros(n, bool); ok[k:] = tk[k:] == tk[:-k]
         sh[~ok] = False; sh[:, 4] = False
         win |= sh
-    return pd.DataFrame({"ticker": tk, "date": D.d.to_numpy(), "ev_n": win.sum(1).astype(np.int8),
-                         "ev_ax": ["".join(LETTERS[w]) for w in win], "m_cov": mcov})
+    ev = pd.DataFrame({"ticker": tk, "date": D.d.to_numpy(), "ev_n": win.sum(1).astype(np.int8),
+                       "ev_ax": ["".join(LETTERS[w]) for w in win], "m_cov": mcov})
+    return ev, pd.DataFrame({"ticker": tk, "d": D.d.to_numpy(), "h": hrow, "c": per[:, 1].copy()})
 
 
-def main() -> None:
+def _cache_ok():
+    """the previous night's CONF cache when it was built by the same CONF definition, else None (→ full)."""
+    try:
+        with open(CACHE_META) as f:
+            m = json.load(f)
+    except Exception:
+        return None
+    return CACHE if m.get("key") == _code_key() and os.path.exists(CACHE) else None
+
+
+def main(full: bool = False) -> None:
     import conf_score
+    import pyarrow as pa
+    import pyarrow.parquet as pq
     raw = conf_score.needed_raw_columns()
     rawsel = ", ".join(f'coalesce(CAST("{c}" AS TINYINT),0) AS "{c}"' for c in raw)
+    key = _code_key()
+    prev = None if full else _cache_ok()
+    log("CONF mode", "FULL" if prev is None else "incremental", "| key", key)
     EH = _edge_hits()
     con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
     spy = con.execute("SELECT CAST(date AS VARCHAR)[:10] d, close FROM bars WHERE universe='index' AND ticker='SPY'").fetchdf()
@@ -141,16 +231,50 @@ def main() -> None:
     TP = pd.Series(T.turn_plus.to_numpy(float), index=pd.MultiIndex.from_arrays([T.ticker, T.date.astype(str).str[:10]])); del T
     TP = TP[~TP.index.duplicated()]
     log("stores: anatomy", len(AN), "echo covered", len(MCOV), "both", len(MBOTH), "turn", len(TP), "| tickers", len(tickers))
+    stats = {"rows": 0, "computed": 0, "tk_full": 0, "tk_append": 0}
+    sample = set(random.Random(time.strftime("%Y%m%d")).sample(tickers, min(PARITY_N, len(tickers)))) if prev else set()
+    kept: dict = {}
+    schema = pa.schema([("ticker", pa.string()), ("d", pa.string()), ("h", pa.uint64()), ("c", pa.bool_())])
+    ctmp = CACHE + ".tmp"
+    writer = pq.ParquetWriter(ctmp, schema)
     parts = []
-    for i in range(0, len(tickers), CHUNK):
-        parts.append(_chunk(con, tickers[i:i + CHUNK], rawsel, spym, EH, AN, MCOV, MBOTH, TP))
-        if (i // CHUNK) % 10 == 0:
-            log("chunk", i // CHUNK + 1, "/", (len(tickers) + CHUNK - 1) // CHUNK)
+    try:
+        for i in range(0, len(tickers), CHUNK):
+            ev, cr = _chunk(con, tickers[i:i + CHUNK], rawsel, spym, EH, AN, MCOV, MBOTH, TP, cache_path=prev, stats=stats)
+            parts.append(ev)
+            writer.write_table(pa.Table.from_pandas(cr, schema=schema, preserve_index=False))
+            if sample:
+                for t_, g in cr[cr.ticker.isin(sample)].groupby("ticker"):
+                    kept[t_] = (g.d.to_numpy(), g.c.to_numpy(bool))
+            if (i // CHUNK) % 10 == 0:
+                log("chunk", i // CHUNK + 1, "/", (len(tickers) + CHUNK - 1) // CHUNK)
+    finally:
+        writer.close()
+    if prev:
+        # fail-closed parity: the sampled tickers recomputed in FULL must give the same C on every bar
+        S = sorted(kept); bad = []
+        for j in range(0, len(S), CHUNK):
+            _, cr = _chunk(con, S[j:j + CHUNK], rawsel, spym, EH, AN, MCOV, MBOTH, TP)
+            for t_, g in cr.groupby("ticker"):
+                d0, c0 = kept[t_]
+                if not (np.array_equal(d0, g.d.to_numpy()) and np.array_equal(c0, g.c.to_numpy(bool))):
+                    bad.append(t_)
+        log("parity:", len(S), "tickers recomputed in full,", len(bad), "mismatched", bad[:5])
+        if bad:
+            con.close(); os.remove(ctmp)
+            log("⚠ incremental CONF parity FAILED → full rebuild")
+            return main(full=True)
     con.close()
     out = pd.concat(parts, ignore_index=True)
     tmp = OUT + ".tmp"; out.to_parquet(tmp, index=False); os.replace(tmp, OUT)
-    log("saved", len(out), "→", OUT, "| ev_n share %:", (out.ev_n.value_counts(normalize=True).sort_index() * 100).round(1).to_dict())
+    os.replace(ctmp, CACHE)
+    with open(CACHE_META + ".tmp", "w") as f:
+        json.dump({"key": key, "built": time.strftime("%Y-%m-%d %H:%M"), "mode": "full" if prev is None else "incremental",
+                   **stats}, f)
+    os.replace(CACHE_META + ".tmp", CACHE_META)
+    log("saved", len(out), "→", OUT, "| CONF", stats, "| ev_n share %:",
+        (out.ev_n.value_counts(normalize=True).sort_index() * 100).round(1).to_dict())
 
 
 if __name__ == "__main__":
-    main()
+    main(full="--full" in sys.argv)
