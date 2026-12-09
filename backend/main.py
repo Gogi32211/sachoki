@@ -7309,7 +7309,11 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     # ── CONF score per bar (2026-07-21): the all-vs-all confluence ranker — 812
     # dual-gate-qualified signal pairs aggregated per bar (validated: monotone decile
     # ladder D0 −3.07% → D9 +3.63%, both 5%-tails era-robust all 6 years).
-    if tf == "1d":
+    # SACHOKI_BARS_ONLY (2026-12-09): skipped in the nightly 1D delta worker. Neither CONF nor the ⚖️ EV built on it
+    # has a column in `bars` (_bar_to_db_row keeps DB columns only), so the worker computed them and threw them away —
+    # ~2/3 of its wall time. Every EV reader uses data/evidence.parquet (evidence_build.py scores CONF itself, after
+    # the insert). Verified: DB rows identical with and without this block.
+    if tf == "1d" and os.environ.get("SACHOKI_BARS_ONLY") != "1":
         try:
             from conf_score import compute as _confc, needed_raw_columns as _confcols
             import duckdb as _dk
@@ -7346,23 +7350,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                         _b["conf_ext"] = round(_v[2], 1)
                         if _v[3]:
                             _b["conf_ext_top"] = _v[3]
-                # 📉CONF20 (2026-10-30): 20-feature score fit on 2004-12 only — display only,
-                # weak veto candidate, forward-sealed CONF20_FWD_V1 (see conf20.py)
-                try:
-                    from conf20 import compute as _c20
-                    _s20, _t20, _top20 = _c20(_cdf)
-                    _m20 = {str(_d2)[:10]: _i2 for _i2, _d2 in enumerate(_cdf["date"])}
-                    for _b in result:
-                        _i2 = _m20.get(str(_b.get("date"))[:10])
-                        if _i2 is None:
-                            continue
-                        _b["conf20"] = round(float(_s20[_i2]), 2)
-                        if _t20[_i2]:
-                            _b["conf20_tail"] = str(_t20[_i2])
-                        if _top20[_i2]:
-                            _b["conf20_top"] = _top20[_i2]
-                except Exception:
-                    log.debug("conf20 attach skipped", exc_info=True)
+                # 📉CONF20 row removed 2026-12-09 (user): display only, unused; conf20.py stays for the sealed CONF20_FWD_V1 read
         except Exception:
             log.debug("conf attach skipped", exc_info=True)
 

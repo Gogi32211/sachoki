@@ -1541,19 +1541,7 @@ const ROWS = [
       return 'bg-md-surface-high text-md-on-surface-var'
     },
   },
-  {
-    // 📉CONF20 (2026-10-30): 20-feature score fit on 2004-12 ONLY (CONF20_V1). On unseen 2013-21 it ranked bars every
-    // year (IC +0.048) and its bottom decile ran −0.83 pp, but noise-trained placebo models reach −0.3..−0.5 there →
-    // WEAK veto candidate, display only, forward-sealed CONF20_FWD_V1 (read ≥ 2027-07-01). Chips only in the tails.
-    key: 'conf20',
-    label: '📉CONF20',
-    // user 2026-10-30: show every value — bottom tail (the weak-veto candidate) in rose, all other values gray '·'
-    getSigs: (b) => b.conf20 == null ? [] : b.conf20_tail === 'LO' ? ['▼' + b.conf20] : ['·' + b.conf20],
-    sigTitle: (s, b) => `CONF20 ${b.conf20} — ${s.startsWith('▼') ? 'ქვედა 10 % (≤ −0.94): სუსტი veto-კანდიდატი' : 'ნაცრისფერი = ქვედა 10 %-ს ზემოთ; 2013-21-ის კიბე: 2-10 მეათედი +0.07…+0.28 pp, ანუ ≈ ნეიტრალური, ზედა 10 % (≥ 0.04) ბუსტერად ვერ გავიდა'}. `
-      + `20 ნიშანი, ნასწავლი მხოლოდ 2004-12-ზე; 2013-21-ზე ქვედა 10 % −0.83 pp (9/9 წელი), მაგრამ შემთხვევითი (placebo) მოდელებიც −0.3…−0.5-ს იძლევიან → საკუთარი წვლილი ≈ −0.4…−0.5. `
-      + `მხოლოდ საჩვენებელია, Brain არ იყენებს; forward წაკითხვა ≥ 2027-07-01. მთავარი წვლილი: ${b.conf20_top ?? '—'}`,
-    chipCls: (s) => s.startsWith('▼') ? 'bg-rose-950 text-rose-300 ring-1 ring-rose-500/50' : 'bg-md-surface-high text-zinc-500',
-  },
+  // 📉CONF20 row removed 2026-12-09 (user: unused, display only). backend/conf20.py stays for the sealed CONF20_FWD_V1 read.
   {
     key: 'g',
     label: 'G',
@@ -2703,7 +2691,7 @@ const SC_LAYOUT_KEY = 'sc_row_layouts_v1'
 const BUILTIN_LAYOUTS = {
   'Claude 261024': {
     order: ['edges', 'rowscore', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'e1', 'rank', 'turnplus', 'turnpct', 'turnplusw', 'volevt',
-            'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'conf20', 'h1', 'wyck', '523', 'g', 'vabs', 'lbal', 'lvx',
+            'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'h1', 'wyck', '523', 'g', 'vabs', 'lbal', 'lvx',
             'ovd', 'vol7', 'phys', 'cisd', 'close', 'rsi', 'cci',
             'v15all', 'vol30', 'vol60', 'turnw', 'vbz', 'tc', 'tcw', 'turn30', 'turn30p', 'turn60', 'turn60p', 'ub',
             'bodywick', 'vrp', 'pv', 've', 'shape', 'v4', 'v5', 'ls', 'turn', 'rowseq', 'top58', 'score',
@@ -2720,7 +2708,7 @@ const BUILTIN_LAYOUTS = {
   // (≈ 🔄 / 🔄+, corr 0.998) and 🔄W (under 🔄+W). SVS shows once, in I (CTX repeats it). Nothing is deleted.
   'Unique 261102': {
     order: ['edges', 'rowscore', 'evidence', 'evidencew', 'buy', 'h4', 'rita', 'e1', 'rank', 'v4u', 'turnplus', 'turnpct', 'turnplusw',
-            'volevt', 'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'conf20', 'h1', 'wyck', '523', 'g', 'vabs',
+            'volevt', 'context', 'anat', 'uv3', 'lsg', 'td', 'z', 'l', 'conf', 'h1', 'wyck', '523', 'g', 'vabs',
             'lbal', 'lvx', 'ovd', 'vol7', 'phys', 'cisd', 'close', 'rsi', 'cci', 'v15all', 'vol30', 'vol60', 'turnw', 'vbz',
             'tc', 'tcw', 'turn30', 'turn30p', 'turn60', 'turn60p', 'ub', 'bodywick', 'vrp', 'pv', 've', 'shape', 'v4', 'v5',
             'ls', 'turn', 'rowseq', 'top58', 'score', 'ultra_score', 'beta', 'v2', 'prebreak_v3', 'rtb', 'pf', 'cat', 'seq',
@@ -3508,7 +3496,7 @@ export default function SuperchartPanel({
       'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
-      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP', 'CONF20', 'CONF20_TAIL', 'CONF20_TOP',
+      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
       'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
@@ -3835,9 +3823,6 @@ export default function SuperchartPanel({
       b.conf_top ?? '',
       b.conf_ext ?? '',
       b.conf_ext_top ?? '',
-      b.conf20 ?? '',
-      b.conf20_tail ?? '',
-      b.conf20_top ?? '',
       b.l_sig ?? '',
       b.l34_grade ?? '',
       b.bar_body_wick ?? '',
