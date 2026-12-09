@@ -466,6 +466,14 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
     || echo "  ⚠ quiet box store failed (yesterday's stays)"
 fi
 
+# ── 🛤 PATH store (2026-12-09) ──────────────────────────────────────────────────────────────────────────────────────────
+# The Superchart 🛤 PATH row's current state per ticker (LL → HL1 → HL2 leg quality, path open ≤ 120 bars after its HL) →
+# data/swing_path.parquet, read by the Ultra 🛤 filters. Reads only the 1D Studio bars (~1-2 min). Non-fatal, display layer; the
+# Superchart row computes live from the chart's own bars.
+echo "──── 🛤 PATH store  ($(date '+%T')) ────"
+( cd "$ROOT/backend" && set -o pipefail && nice -n 10 .venv/bin/python swing_path.py build 2>&1 | tail -1 ) \
+  || echo "  ⚠ PATH store failed (Ultra 🛤 filters show the previous day)"
+
 # ── 🧩 STRUCT store (2026-12-06) ─────────────────────────────────────────────────────────────────────────────────────
 # The Superchart 🧩 Struct marks (▭ base exit · △ triangle · ╲ sloped line; STRUCT v2 causal = TradingView '261206 Structure
 # Confluence') for every ticker and day → data/struct_signals.parquet, read by the Superchart 🧩 STRUCT row and the Ultra 🧩 filters.

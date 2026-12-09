@@ -527,8 +527,34 @@ const structTitle = ([dir, kinds, nw, n]) =>
 // ⛓ ▭ CHAIN chips (2026-12-07, user GIS 1W "gadadebuli zonebis mozebna" → ✅): b.st_chain = [[ev, dir, n, trend], …] —
 // join = a new overlapping box makes the chain ≥ 3 (on the bar it appears) · exit = that chain's box is left · now = last bar, the
 // current box belongs to a chain. ai_journal.structure.box_chains (causal). 1D and 1W. Display / search only.
+// 🛤 PATH (backend/swing_path.py, 2026-12-09): b.spath = {ev: hl1 | hl2 | brk, s1, s2, p, r1, pb1, r2, pb2, hh, ll, hl1, hl2}.
+// ✓ / ✗ = leg 1 (LL → H1 ≥ 4 ATR and the pullback to HL1 < 50 %) · leg 2 (H2 > H1 and the pullback to HL2 < 50 %); the number =
+// % of such LLs that held the next 120 bars over 20 years. Description only.
+const SPATH_ERAS = { hl1: { true: '57 / 58 / 53', false: '30 / 31 / 26' },
+  hl2: { 'true,true': '74 / 75 / 73', 'true,false': '63 / 65 / 59', 'false,true': '57 / 60 / 55', 'false,false': '38 / 40 / 34' } }
+const spathChip = (e) => (e.ev === 'hl1' ? `🛤1${e.s1 ? '✓' : '✗'}${e.p}`
+  : e.ev === 'hl2' ? `🛤${e.s1 ? '✓' : '✗'}${e.s2 ? '✓' : '✗'}${e.p}` : '🛤✗LL')
+const spathTitle = (e) => {
+  if (!e) return ''
+  const tail = '\nკვლევა: LL_HL1_PATH_V1 / LL_HL2_PATH_V1 (20 წელი, Book21). ეს აღწერაა, ყიდვის სიგნალი არ არის: HL-ზე ან 50 %-იან '
+    + 'ჩამოსვლაზე ყიდვამ შემთხვევით აქციას ვერ აჯობა (BOTTOM_STRUCT_TRADE_V1 0/3, PULLBACK_ENTRY_V1 0/10).'
+  const leg1 = `ასვლა-1: LL → H1 = ${e.r1} ATR (კარგი ≥ 4), ჩამოსვლა HL1-მდე ${e.pb1} % (კარგი < 50 %)`
+  if (e.ev === 'hl1') {
+    return `🛤 გზა — HL1 დადასტურდა (LL ${e.ll}, HL1 ${e.hl1}).\n${leg1} → პირველი მონაკვეთი ${e.s1 ? 'კარგია ✓' : 'სუსტია ✗'}.\n`
+      + `ასეთი LL 120 ბარში შენარჩუნდა ${e.p} %-ში (2004-12 / 2013-21 / 2022-26: ${SPATH_ERAS.hl1[e.s1]}; ყველა HL1 — 36 %).` + tail
+  }
+  if (e.ev === 'hl2') {
+    return `🛤 გზა — HL2 დადასტურდა (LL ${e.ll}, HL1 ${e.hl1}, HL2 ${e.hl2}).\n${leg1} → ${e.s1 ? '✓' : '✗'}\n`
+      + `ასვლა-2: HL1 → H2 = ${e.r2} ATR, H2 ${e.hh ? 'H1-ზე მაღლაა (HH)' : 'H1-ზე დაბლაა (LH)'}, ჩამოსვლა HL2-მდე ${e.pb2} % `
+      + `→ მეორე მონაკვეთი ${e.s2 ? 'კარგია ✓' : 'სუსტია ✗'} (კარგი = HH და < 50 %).\n`
+      + `ასეთი LL 120 ბარში შენარჩუნდა ${e.p} %-ში (2004-12 / 2013-21 / 2022-26: ${SPATH_ERAS.hl2[`${e.s1},${e.s2}`]}).\n`
+      + 'ყველა ვარიანტი: ✓✓ 74 % · ✓✗ 64 % · ✗✓ 59 % · ✗✗ 39 %.' + tail
+  }
+  return `🛤✗LL — ფასი LL-ის (${e.ll}) ქვემოთ ჩავიდა HL1-ის შემდეგ: ეს გზა ჩაიშალა`
+    + ` (იყო ${e.s2 == null ? `HL1 ${e.s1 ? '✓' : '✗'}` : `${e.s1 ? '✓' : '✗'}${e.s2 ? '✓' : '✗'}`}).`
+}
 const CHAIN_ARROW = { up: '↗', flat: '→', down: '↘' }
-const CHAIN_WORD = { up: 'ზემოთ საფეხურებად', flat: 'გვერდულად (ერთ დონეზე)', down: 'ქვემოთ საფეხურებად' }
+const CHAIN_WORD ={ up: 'ზემოთ საფეხურებად', flat: 'გვერდულად (ერთ დონეზე)', down: 'ქვემოთ საფეხურებად' }
 const chainChip = ([ev, dir, n, tr]) => `⛓${n}${CHAIN_ARROW[tr] ?? ''}` + (ev === 'exit' ? (dir === 'up' ? '↑' : '↓') : ev === 'now' ? ' ახლა' : '')
 const chainTitle = ([ev, dir, n, tr]) =>
   (ev === 'join' ? `⛓ ▭ ჯაჭვი — ამ ბარზე გამოჩნდა ${n}-ე გადაბმული ყუთი` :
@@ -1763,6 +1789,20 @@ const ROWS = [
       const v = Number((s.match(/(\d+)%$/) || [])[1])
       return v >= 40 ? 'bg-emerald-800 text-emerald-50 font-bold' : v >= 28 ? 'bg-slate-700 text-slate-200' : 'bg-rose-950 text-rose-300'
     },
+  },
+  {
+    // 🛤 PATH (2026-12-09, user "superchartze chveneba gvinda namdvilad … tableshic rom chandes"): quality of the two legs of
+    // LL → H1 → HL1 → H2 → HL2 on the bar the HL1 / HL2 becomes known (pivot + 3), with the 20-year share of such LLs that held the
+    // next 120 bars (LL_HL1_PATH_V1 / LL_HL2_PATH_V1); 🛤✗LL = the first bar below the LL after an HL1. backend/swing_path.py.
+    // Description only — trading the HL / the 50 % pullback did not beat a placebo (BOTTOM_STRUCT_TRADE_V1, PULLBACK_ENTRY_V1).
+    key: 'spath',
+    label: '🛤 PATH',
+    getSigs: (b) => (b.spath ? [spathChip(b.spath)] : []),
+    sigTitle: (s, b) => spathTitle(b?.spath),
+    chipCls: (s) => (s.includes('LL') ? 'bg-rose-950 text-rose-300'
+      : s.includes('✓✓') ? 'bg-emerald-800 text-emerald-50 font-bold'
+      : /🛤(1✓|✓✗|✗✓)/.test(s) ? 'bg-emerald-950 text-emerald-200'
+      : 'bg-slate-800 text-slate-300'),
   },
   furieRow('fu12', 12, 'furie12', 'bg-rose-800 text-rose-50'),
   {
@@ -3534,6 +3574,8 @@ export default function SuperchartPanel({
       'STRUCT_CHAIN',
       // 🔺P(HL) (2026-11-04): candidate higher low → % chance of a confirmed HL / HL then HH (backend/phl.py), context only
       'P_HL','P_HL_HH',
+      // 🛤 PATH (2026-12-09): leg quality on the HL1 / HL2 confirmation bar + % of such LLs that held 120 bars, e.g. "🛤✓✓74" (swing_path.py)
+      'PATH',
       // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
       'FURIE','FURIE_R2','FURIE_RMS','FURIE_Z','FURIE_SKILL','FURIE_PER','FURIE_PHASE',
       'FURIE128','FURIE128_R2','FURIE128_RMS','FURIE128_Z','FURIE128_SKILL','FURIE128_PER','FURIE128_PHASE','FURIE_X',
@@ -3864,6 +3906,7 @@ export default function SuperchartPanel({
       (b.struct ?? []).map(structChip).join(' '),
       (b.st_chain ?? []).map(chainChip).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
+      b.spath ? spathChip(b.spath) : '',
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',

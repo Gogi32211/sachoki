@@ -7785,6 +7785,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _phl_attach(result, ticker)
         except Exception:
             log.debug("phl attach skipped", exc_info=True)
+        # 🛤 PATH (2026-12-09, user "superchartze chveneba gvinda namdvilad … tableshic"): leg quality of LL → H1 → HL1 → H2 → HL2 and the
+        # 20-year share of such LLs that held 120 bars (LL_HL1_PATH_V1 / LL_HL2_PATH_V1) — backend/swing_path.py. Description only:
+        # trading the HL / the pullback did not beat a placebo (BOTTOM_STRUCT_TRADE_V1 0/3, PULLBACK_ENTRY_V1 0/10).
+        try:
+            from swing_path import attach_bars as _spath_attach
+            _spath_attach(result, ticker)
+        except Exception:
+            log.debug("swing path attach skipped", exc_info=True)
         # 〰 FURIE (2026-11-04, user): how well the Churchill & Brown formulas (Fourier · heat · wave · Bessel · Legendre) describe the
         # last 32 bars, and how far the last bar sits from them — backend/furie.py. Description only, any tf.
         try:
@@ -9898,6 +9906,11 @@ def api_ultra_scan_results(
                     _stl(results)
                 except Exception:
                     log.debug("ultra struct attach skipped", exc_info=True)
+                try:                    # 🛤 PATH open at the store's last bar (data/swing_path.parquet, nightly, display only)
+                    from swing_path import attach_latest as _spl
+                    _spl(results)
+                except Exception:
+                    log.debug("ultra swing path attach skipped", exc_info=True)
                 try:                    # ⤒R upper-wick rejection → green reclaim bar on the scan date (wick2.py, display only)
                     from wick2 import attach_latest as _uwrl
                     _uwrl(results)
