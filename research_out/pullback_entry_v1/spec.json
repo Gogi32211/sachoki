@@ -1,0 +1,40 @@
+{
+ "name": "PULLBACK_ENTRY_V1",
+ "sealed": "2026-12-09",
+ "protocol": "v3 spirit; the measuring unit is each variant's own trade in R, against a same-day same-geometry placebo",
+ "user_decision": "user 2026-12-09 after LL_HL1_PATH_V1: 'sheamowme es wesi struqturuli vachrobit … vyidulobT ukan rom chamodis retestze 50% … stoploss 3-7%' → bars/volume and pullback-speed checks → 'maSin aq unda shesvlis wertili ganvsazRvrot' → plan with A1 / A2 / B (4 stops) / B+ (4 stops), k = 10 → 'ki, daiwye'",
+ "question": "After a lower low (LL) whose first rally reaches ≥ 4 ATR, does buying the pullback earn more than a placebo trade with the same geometry? A: the pullback never touches the 50 % level of the rally — A1 enters after the higher low (HL1) is confirmed, A2 on the first bar that closes above the previous bar's high; B: a limit buy at the 50 % level with a 3 / 5 / 7 % or 1-ATR stop; B+: B only when the rally took ≥ 6 bars, the LL had a volume event and the 50 % level is first touched on the 3rd pullback bar or later.",
+ "honesty": "The 4-ATR rally, the 50 % level, the 6-bar rally, the volume event and the touch-speed rule were all looked at on structural outcomes (LL holds 120 bars) over 2004-26 in research_out/ll_hl1_path_v1 and the follow-up checks (bars beyond rally size, volume extremes, touch speed) — no trade returns. The 50 % limit and the 3-7 % stops are the user's own idea. Every SUPPORTED here is IN-SAMPLE SUPPORTED at most; only a forward read could decide. Previous: BOTTOM_STRUCT_TRADE_V1 (HL1 after a deep low, stop under the LL) = placebo.",
+ "data": {
+  "frame": "Book21 (protocol_v2/book2.py, stitched hist frame), 2004-01-02 … 2026-10-28",
+  "LL": "typed LL pivot p of the app's swing chips (3-3; same scan as research_out/ll_count_turn_v1, parity 60/60) with a known LL run (≥ 1), known on c0 = p + 3; Book21 ok on c0",
+  "volume_event": "Analytics lake atom 'v4:_l5_any' (any L-signal) present on any bar p … p + 3, joined by (ticker, date)",
+  "universe": "all Book21-eligible LLs (primary); liquid-500 reported",
+  "repo_head_at_seal": "0700ed3b"
+ },
+ "rules": {
+  "rally": "H = the highest high since p (updated bar by bar), hI its bar; ARMED once H − low_p ≥ 4 ATR_p (ATR_p = atr_14 on p) on a bar ≥ c0. Monitoring from c0 + 1 for at most 120 bars after p. A low below low_p before an entry cancels the LL. If the pullback already reached the 50 % level by c0 the LL is skipped for A and B.",
+  "level": "L50 = H − 0.5 (H − low_p), moves with H",
+  "A1": "the next non-equal low pivot after p is an HL q (the app's HL1), the highest high between p and q ≥ low_p + 4 ATR_p and low_q > L50 of that high; entry open of q + 4 (the bar after its confirmation); stop low_q − 0.1 ATR_p; target = that high",
+  "A2": "while ARMED and the pullback low since hI stays above L50: the first bar j ≥ hI + 2 with close_j > high_(j−1) → entry open of j + 1; stop = pullback low − 0.1 ATR_p; target = H. A touch of L50 first kills A2 for this LL",
+  "B": "while ARMED: a bar that makes a new high moves H and cannot fill; otherwise low_j ≤ L50 fills at min(open_j, L50); stop = fill × (1 − s), s ∈ {3, 5, 7} %, or fill − 1 ATR_p; target = H at the fill; no fill within 60 bars of arming cancels",
+  "B_plus": "B and: hI − p ≥ 6 at the fill, the volume event at the LL, and the fill bar is the 3rd bar after hI or later",
+  "trade": "60 bars from the entry bar; on the entry bar (after the entry): low ≤ stop exits at the stop, high ≥ target exits at the target, both = stop; later bars: a gap open beyond a level exits at the open; time-out at the last close; costs 0.15 % per side; R = (exit − entry) / (entry − stop) after costs; no trade when the entry is already beyond the stop or the target",
+  "placebo": "5 draws (seed 20261124) among Book21-ok rows of the decision day (entry bar − 1), same price band and ATR quintile, other tickers; entry at their next open; stop and target at the event's distances (ATR units; the B % stops keep their %); same trade rules. Placebo R = mean of the draws"
+ },
+ "windows": {
+  "MINE": ["2004-01-02", "2012-12-31"],
+  "VERIFY": ["2013-01-02", "2021-12-31"],
+  "HOLDOUT": ["2022-01-03", "2026-10-28"],
+  "purge": "entry date in the window and the 60-bar horizon on or before the window end"
+ },
+ "tests": {
+  "A1": "+", "A2": "+", "B3": "+", "B5": "+", "B7": "+", "BATR": "+", "Bp3": "+", "Bp5": "+", "Bp7": "+", "BpATR": "+",
+  "k": 10,
+  "alpha": 0.005
+ },
+ "first_test": "none separate",
+ "bar": "per variant: SUPPORTED (IN-SAMPLE) = MINE and VERIFY each mean(R − placebo R) ≥ +0.10 with a one-sided stationary block-bootstrap bound (mean block 20 entry-days, 5000 draws, seed 20261124) above 0 at α, and ≥ 12 of the 18 years 2004-2021 positive; WEAK = both ≥ +0.05 with bounds above 0; else NULL. HOLDOUT reported.",
+ "descriptive": ["trades, win / stop / time-out %, mean win and loss R, mean R and %", "placebo R", "B vs B+ difference", "bands, liquid-500, eras, years"],
+ "seed": 20261124
+}
