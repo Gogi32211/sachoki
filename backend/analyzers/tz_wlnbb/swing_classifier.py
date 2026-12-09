@@ -191,4 +191,29 @@ def confirmed_swing_chips(df: pd.DataFrame, pivot_right: int = 3) -> list:
                 out[c] = [rec]
             else:
                 out[c].append(rec)
+    number_swings(out)
     return out
+
+
+def number_swings(chips: list) -> tuple:
+    """HL1, HL2 … after a lower low and LH1, LH2 … after a higher high (user 2026-12-09: "LL-is pirveli HL da meore HL").
+    Walks the chips in the order they become known (confirmation bar, then pivot) and sets rec["n"] on every HL / LH:
+    LL and LL·sHL restart the HL count, EQL leaves it as it is (an equal low neither raises nor breaks the sequence);
+    mirror for highs (HH / HH·sLH restart, EQH neutral). Before the first LL (HH) of the frame the count is unknown, so
+    those HL (LH) chips get no number. Returns per-bar running counts (hl, lh) KNOWN at each bar — None while unknown.
+    Idempotent; uses only chips confirmed up to each bar (no lookahead)."""
+    hl = lh = None
+    run_hl: list = []; run_lh: list = []
+    for v in chips:
+        for r in sorted(v or [], key=lambda x: x["piv"]):
+            c = r["chip"]; r.pop("n", None)
+            if c in ("LL", "LL·sHL"):
+                hl = 0
+            elif c == "HL" and hl is not None:
+                hl += 1; r["n"] = hl
+            elif c in ("HH", "HH·sLH"):
+                lh = 0
+            elif c == "LH" and lh is not None:
+                lh += 1; r["n"] = lh
+        run_hl.append(hl); run_lh.append(lh)
+    return run_hl, run_lh

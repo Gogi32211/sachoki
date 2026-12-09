@@ -1751,14 +1751,16 @@ const ROWS = [
     // TZ+L sequence (backend/phl.py). Structure context only: EDGE_PROBABLE_HL_V1 = 0/3 NULL.
     key: 'phl',
     label: '🔺P(HL)',
-    getSigs: (b) => (b.phl != null ? [`HL${b.phl}%`] : []),
+    // HL{n}· — the number this low would get if it holds (hl_run = HLs since the last LL known at this bar, + 1; user 2026-12-09)
+    getSigs: (b) => (b.phl != null ? [`HL${b.hl_run != null ? b.hl_run + 1 : ''}·${b.phl}%`] : []),
     sigTitle: (s, b) => `🔺 Candidate higher low — this bar is at/below the last 3 lows but above the last confirmed pivot low.\n`
+      + (b?.hl_run != null ? `If it holds it becomes HL #${b.hl_run + 1} since the last lower low (LL).\n` : '')
       + `P(becomes a confirmed HL) ${b?.phl} % · P(HL and then a higher high) ${b?.phl_hh} % (20 y base 32 % / 20 %; `
       + `${b?.phl_n ? `${b.phl_n} past bars with this 3-bar sequence` : 'sequence unseen — base rate'}).\n`
       + 'Out of sample the ranking holds (top third → HL 46 %, bottom third 23 %), but buying on it does NOT pay: '
       + 'EDGE_PROBABLE_HL_V1 0/3 NULL, HL_EARLY_ENTRY_V1 0/3 NULL. Trend-structure context, not a signal. CSV: P_HL / P_HL_HH.',
     chipCls: (s) => {
-      const v = Number(s.replace(/\D/g, ''))
+      const v = Number((s.match(/(\d+)%$/) || [])[1])
       return v >= 40 ? 'bg-emerald-800 text-emerald-50 font-bold' : v >= 28 ? 'bg-slate-700 text-slate-200' : 'bg-rose-950 text-rose-300'
     },
   },
@@ -1849,7 +1851,13 @@ const ROWS = [
     label: '523',
     // ⬇ ACC#n (2026-10-25, user "ACC#1 ACC#2 da zolis xazic"): numbered ACC_TR onsets (backend/acc_steps.py); the zone
     // line (onset low) is the chart's ⬇ ACC toggle. Display only — CHIP_CENSUS_V1 veto candidate, forward ACCTR_FWD_V1.
-    getSigs: (b) => [...(b.acc_step ? [`ACC#${b.acc_step}`] : []), ...(b.wy523 ?? [])],
+    // HL1, HL2 … after a lower low / LH1, LH2 … after a higher high (user 2026-12-09): the number comes from swing_conf.n
+    // (backend number_swings — LL restarts the HL count, EQL is neutral, mirror for highs); wy523 itself keeps the plain chip
+    getSigs: (b) => [...(b.acc_step ? [`ACC#${b.acc_step}`] : []), ...(b.wy523 ?? []).map(s => {
+      if (s !== 'HL' && s !== 'LH') return s
+      const r = (b.swing_conf ?? []).find(x => x.chip === s)
+      return r?.n ? `${s}${r.n}` : s
+    })],
     sigTitle: (s, b) => s.startsWith('ACC#')
       ? `⬇ ${s} — ACC_TR step ${b?.acc_step} (zone = this bar's low ${b?.acc_zone}). Research (descriptive): onsets did −2.9 (#1) / `
         + `−4.1 (#2) / −5.4 (#3+) pp vs control, ~70 % stopped out at −15 %; 93 % closed below the zone within 60 bars and fell a further `
@@ -1857,11 +1865,15 @@ const ROWS = [
         + `A repeat is NOT a bottom. Veto candidate, forward read ACCTR_FWD_V1 ≥ 2027-10-01. CSV: ACC_STEP.`
       : (() => {
         // swing chips sit on the bar they became KNOWN (pivot + 3 bars), not on the pivot candle itself
-        const r = (b?.swing_conf ?? []).find(x => x.chip === s)
+        const base = s.replace(/^(HL|LH)\d+$/, '$1')
+        const r = (b?.swing_conf ?? []).find(x => x.chip === base)
         if (!r) return s
-        const side = /L$/.test(s) || s.startsWith('LL') ? 'low' : 'high'
+        const side = /L$/.test(base) || base.startsWith('LL') ? 'low' : 'high'
         return `${s} — 3-3 pivot ${side} ${r.price} on ${r.piv_date}, confirmed on this bar (3 bars later: the label is `
           + `shown where it was really knowable).`
+          + (r.n ? (base === 'HL' ? ` Higher low #${r.n} since the last lower low (LL).` : ` Lower high #${r.n} since the last higher high (HH).`)
+            + ' The count restarts at every LL / HH (also LL·sHL / HH·sLH); an equal low / high (EQL / EQH) neither counts nor restarts it.'
+            : '')
           + (r.ref_date ? (s === 'LL·sHL'
             ? ` Lower than the previous pivot low, but still above ${r.ref_price} (${r.ref_date}) — the low that launched the `
               + `last higher high, never broken since → internal LL, structural HL.`
@@ -1900,10 +1912,10 @@ const ROWS = [
       if (s === 'FLY-C')    return 'bg-lime-900/60 text-lime-200 font-semibold'
       if (s === 'FOLLOW')   return 'bg-green-900/60 text-green-200 font-semibold'
       // Swing classification
-      if (s === 'HL')       return 'bg-emerald-900/60 text-emerald-300 font-semibold'
+      if (/^HL\d*$/.test(s)) return 'bg-emerald-900/60 text-emerald-300 font-semibold'
       if (s === 'LL')       return 'bg-sky-900/60 text-sky-300'
       if (s === 'HH')       return 'bg-lime-900/40 text-lime-200'
-      if (s === 'LH')       return 'bg-red-900/60 text-red-300 font-semibold'
+      if (/^LH\d*$/.test(s)) return 'bg-red-900/60 text-red-300 font-semibold'
       // internal LL above the protected low = structural HL (and mirror) — green/red outline of the structure it keeps
       if (s === 'LL·sHL')   return 'bg-sky-900/60 text-sky-200 ring-1 ring-emerald-400 font-semibold'
       if (s === 'HH·sLH')   return 'bg-lime-900/40 text-lime-200 ring-1 ring-red-400 font-semibold'

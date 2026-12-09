@@ -5831,11 +5831,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     _swing_prev_arr      = _wy523_arr("swing_ret_from_prev", None)
     # swing chips on the CONFIRMATION bar (pivot + 3), with the LL·sHL / HH·sLH structure suffix (user 2026-11-01)
     try:
-        from analyzers.tz_wlnbb.swing_classifier import confirmed_swing_chips as _sw_conf_fn
+        from analyzers.tz_wlnbb.swing_classifier import confirmed_swing_chips as _sw_conf_fn, number_swings as _sw_num_fn
         _swing_conf_arr = _sw_conf_fn(_wy523_df) if _wy523_df is not None else [None] * len(df)
+        # HL n since the last LL / LH n since the last HH, known at each bar (user 2026-12-09) — 🔺P(HL) shows HL{n+1}
+        _hl_run_arr, _lh_run_arr = _sw_num_fn(_swing_conf_arr)
     except Exception as _e:
         log.warning("bar_signals: confirmed swing chips failed for %s: %s", ticker, _e)
         _swing_conf_arr = [None] * len(df)
+        _hl_run_arr = _lh_run_arr = [None] * len(df)
     _bar_dates = [int(t.timestamp()) if tf in ("4h", "1h", "30m", "15m") else str(t)[:10] for t in df.index]
 
     # GOG engine — provides SETUP, GOG_TIER, CONTEXT, GOG_SCORE per bar
@@ -6405,7 +6408,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         _swc = []
         for _r in (_swing_conf_arr[i] or []):
             wy523_list.append(_r["chip"])
-            _swc.append({"chip": _r["chip"], "piv_date": _bar_dates[_r["piv"]], "price": round(_r["price"], 4),
+            _swc.append({"chip": _r["chip"], "n": _r.get("n"), "piv_date": _bar_dates[_r["piv"]], "price": round(_r["price"], 4),
                          "ref_date": _bar_dates[_r["ref"][0]] if _r["ref"] else None,
                          "ref_price": round(_r["ref"][1], 4) if _r["ref"] else None})
 
@@ -6500,6 +6503,8 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             "pb_macro_penalty": bool(_pb_macro_pen_arr[i]),
             "swing_type":       str(_swing_type_arr[i] or ""),
             "swing_conf":       _swc,
+            "hl_run":           _hl_run_arr[i],
+            "lh_run":           _lh_run_arr[i],
             "gog_score":      _gog_score_val,
             "gog1": 1 if _gog_tier_val.startswith("G1") else 0,
             "gog2": 1 if _gog_tier_val.startswith("G2") else 0,

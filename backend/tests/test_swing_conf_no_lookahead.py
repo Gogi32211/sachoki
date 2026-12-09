@@ -42,3 +42,31 @@ def test_oklo_like_internal_ll_is_structural_hl():
     assert not any(r["piv"] == i for r in out[i] or [])            # nothing about this low on the low's own bar
     assert [r["chip"] for r in out[i + 3]] == ["LL·sHL"]
     assert out[i + 3][0]["ref"][1] == 44.5
+
+
+def _numbered(df):
+    out = confirmed_swing_chips(classify_swings(df))
+    from analyzers.tz_wlnbb.swing_classifier import number_swings
+    hl, lh = number_swings(out)
+    return [sorted((r["chip"], r.get("n")) for r in (v or [])) for v in out], hl, lh
+
+
+def test_hl_lh_numbering_does_not_read_the_future_and_restarts():
+    for seed in (1, 2, 3, 4):
+        base = _frame(seed, 260)
+        full, hl, lh = _numbered(base)
+        for t in range(30, len(base), 7):
+            ct, ht, lt = _numbered(base.iloc[:t + 1])
+            assert ct[t] == full[t] and ht[t] == hl[t] and lt[t] == lh[t], (seed, t)
+        # the HL count restarts at every LL and climbs by one per HL; unknown (None) before the first LL
+        cnt = None
+        for v in full:
+            for chip, n in v:
+                if chip in ("LL", "LL·sHL"):
+                    cnt = 0
+                elif chip == "HL":
+                    if cnt is None:
+                        assert n is None
+                    else:
+                        cnt += 1
+                        assert n == cnt
