@@ -46,3 +46,23 @@ probability. The 2026 cases have no HL2 yet or no 120 bars.
 
 Caveat: this is P(the LL holds), not returns — PULLBACK_ENTRY_V1 and BOTTOM_STRUCT_TRADE_V1 showed hold-probability from shape
 did not become profit at the entry. Any trade test needs the same entry mechanics in the placebo.
+
+## Branches after the HL1 (branches.py / BRANCHES.json, descriptive)
+
+The next low after the HL1: A = HL2, B = below HL1 but above the LL (Gartley's point-4 zone), C = below the LL. OWN = the
+branch's own new low holds 120 bars; baseline = every confirmed low pivot at the same distance of the confirmation close from
+its low (18 / 20 / 16 % hold, A2 −0.16). A2 = Book60 market-excess (pp).
+
+| branch | share | OWN holds % | vs any low, same distance (pp) | LL holds % | A2 mean |
+|---|---|---|---|---|---|
+| A HL2 | 52-55 % | 16.5 / 18.0 / 15.5 | −1.4 / −1.1 / −1.0 | 48 / 51 / 44 | −0.27 / −0.09 / −0.15 |
+| B D-branch | 24-25 % | 18.3 / 18.5 / 15.2 | 0.0 / −1.1 / −1.1 | 35 / 37 / 30 | −0.14 / −0.16 / −0.25 |
+| B Gartley-like (H2 < H1, 0.70-0.886) | 4.4 % | 18.3 / 18.4 / 14.3 | +0.2 / −0.9 / −1.7 | 28 / 30 / 23 | −0.29 / −0.47 / −1.22 |
+| C undercut | 21-24 % | 20.2 / 22.4 / 19.3 | +1.3 / +1.9 / +2.8 | — | +0.15 / −0.23 / −0.22 |
+| C-wick (undercut bar closes above the LL) | 7 % | 21.1 / 22.6 / 18.2 | +1.3 / +1.4 / +0.7 | — | +0.36 / −0.22 / −0.20 |
+| C-rej (above the LL by the confirmation) | 12-13 % | 23.7 / 25.2 / 21.0 | +1.9 / +1.5 / +1.4 | — | +0.18 / −0.29 / +0.10 |
+| C-no (still below the LL) | 9-10 % | 15.5 / 18.7 / 17.2 | +0.5 / +2.4 / +4.5 | — | +0.10 / −0.14 / −0.63 |
+
+LL holds at the same distance from the original LL, minus HL2: D-branch −0.5 / −1.6 / −0.6, Gartley-like −1.2 / −1.8 / −2.4
+(the D-branch's lower LL-hold rate = its low sits closer to the LL). C-rej A2 by year: 11 of 23 years positive. Every branch
+≈ any swing low at the same distance; consistent with LIQ_GRAB (4 axes closed) and the harmonic nulls.
