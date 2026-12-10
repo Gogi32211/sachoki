@@ -1,0 +1,1233 @@
+{
+ "seal": "0ce0a7faad759468",
+ "main": {
+  "MINE": {
+   "delta": 0.413,
+   "arms_pos": "52/73",
+   "trader_on_mean": 0.56,
+   "trader_always_mean": 0.254,
+   "on_share_fires": 0.315,
+   "yearly": {
+    "2005": 1.322,
+    "2006": 1.537,
+    "2007": 0.433,
+    "2008": 3.398,
+    "2009": 1.666,
+    "2010": 0.755,
+    "2011": 1.49,
+    "2012": 0.911
+   },
+   "per_arm": {
+    "Atomic": {
+     "on_minus_off": -0.428,
+     "n_on": 16473,
+     "n_off": 73203
+    },
+    "Atomic-R": {
+     "on_minus_off": -0.241,
+     "n_on": 832,
+     "n_off": 4733
+    },
+    "Atomic🌀SC": {
+     "on_minus_off": 0.129,
+     "n_on": 7655,
+     "n_off": 15975
+    },
+    "Atomic🏆RS💎": {
+     "on_minus_off": -0.615,
+     "n_on": 5176,
+     "n_off": 24582
+    },
+    "D+L1": {
+     "on_minus_off": 0.246,
+     "n_on": 4283,
+     "n_off": 4720
+    },
+    "D+L1🌀SC": {
+     "on_minus_off": 0.448,
+     "n_on": 1744,
+     "n_off": 2157
+    },
+    "D+L1🏆RS": {
+     "on_minus_off": 1.136,
+     "n_on": 1456,
+     "n_off": 2558
+    },
+    "D+L1🔑": {
+     "on_minus_off": 0.902,
+     "n_on": 2304,
+     "n_off": 1635
+    },
+    "D+L1🔵dwell": {
+     "on_minus_off": 0.639,
+     "n_on": 1011,
+     "n_off": 2479
+    },
+    "D+L1🧱OB": {
+     "on_minus_off": 1.533,
+     "n_on": 277,
+     "n_off": 126
+    },
+    "FailedBear-Turn": {
+     "on_minus_off": 0.487,
+     "n_on": 882,
+     "n_off": 588
+    },
+    "G3+RL": {
+     "on_minus_off": 0.216,
+     "n_on": 2813,
+     "n_off": 2681
+    },
+    "G3-Abs🎋TLS": {
+     "on_minus_off": 0.412,
+     "n_on": 630,
+     "n_off": 663
+    },
+    "G3-Abs🕯️mid": {
+     "on_minus_off": 0.371,
+     "n_on": 545,
+     "n_off": 3745
+    },
+    "G3-gap": {
+     "on_minus_off": -0.101,
+     "n_on": 8846,
+     "n_off": 22995
+    },
+    "G3→G3": {
+     "on_minus_off": -0.272,
+     "n_on": 18296,
+     "n_off": 21554
+    },
+    "G3→G3→RL": {
+     "on_minus_off": 1.102,
+     "n_on": 738,
+     "n_off": 802
+    },
+    "G3→L46 🕐": {
+     "on_minus_off": -0.238,
+     "n_on": 17191,
+     "n_off": 37927
+    },
+    "L34camp→REV": {
+     "on_minus_off": 0.465,
+     "n_on": 449,
+     "n_off": 214
+    },
+    "L43-TRIPLE": {
+     "on_minus_off": 1.12,
+     "n_on": 794,
+     "n_off": 1897
+    },
+    "L43-TRIPLE🏆RS": {
+     "on_minus_off": 0.831,
+     "n_on": 52,
+     "n_off": 469
+    },
+    "L43-TRIPLE🕯️mid": {
+     "on_minus_off": 0.905,
+     "n_on": 127,
+     "n_off": 256
+    },
+    "L43🔵dwell": {
+     "on_minus_off": -0.258,
+     "n_on": 556,
+     "n_off": 1456
+    },
+    "ND→SC→L46 🕐": {
+     "on_minus_off": 2.204,
+     "n_on": 237,
+     "n_off": 101
+    },
+    "NS→SC": {
+     "on_minus_off": -0.524,
+     "n_on": 842,
+     "n_off": 602
+    },
+    "P55": {
+     "on_minus_off": -0.014,
+     "n_on": 16506,
+     "n_off": 36529
+    },
+    "Parabola": {
+     "on_minus_off": -0.043,
+     "n_on": 73772,
+     "n_off": 102351
+    },
+    "RTB-Base 🟡watch": {
+     "on_minus_off": 0.442,
+     "n_on": 50325,
+     "n_off": 77225
+    },
+    "RTB-Base🏆RS": {
+     "on_minus_off": 1.342,
+     "n_on": 2460,
+     "n_off": 16207
+    },
+    "RTB-Base🧊CONSO": {
+     "on_minus_off": 0.616,
+     "n_on": 52201,
+     "n_off": 62716
+    },
+    "RTB-Base🧱OB": {
+     "on_minus_off": 1.322,
+     "n_on": 923,
+     "n_off": 355
+    },
+    "Spring": {
+     "on_minus_off": -0.105,
+     "n_on": 1815,
+     "n_off": 2762
+    },
+    "Spring🌀SC": {
+     "on_minus_off": 0.056,
+     "n_on": 1315,
+     "n_off": 834
+    },
+    "Spring🏆RS": {
+     "on_minus_off": 1.929,
+     "n_on": 295,
+     "n_off": 591
+    },
+    "Spring🔑": {
+     "on_minus_off": -0.398,
+     "n_on": 1142,
+     "n_off": 1122
+    },
+    "T1-CapBounce": {
+     "on_minus_off": -0.206,
+     "n_on": 177,
+     "n_off": 303
+    },
+    "T1-CapBounce🌀SC": {
+     "on_minus_off": -0.821,
+     "n_on": 41,
+     "n_off": 74
+    },
+    "Washout": {
+     "on_minus_off": 0.452,
+     "n_on": 30527,
+     "n_off": 21095
+    },
+    "Washout🌀SC": {
+     "on_minus_off": 0.936,
+     "n_on": 4915,
+     "n_off": 5325
+    },
+    "Washout🏆RS": {
+     "on_minus_off": 0.033,
+     "n_on": 1097,
+     "n_off": 7640
+    },
+    "Washout🧊CONSO": {
+     "on_minus_off": 0.497,
+     "n_on": 10967,
+     "n_off": 8250
+    },
+    "Z-Absorb-Turn": {
+     "on_minus_off": -5.78,
+     "n_on": 56,
+     "n_off": 9
+    },
+    "Z11-T11": {
+     "on_minus_off": -1.747,
+     "n_on": 392,
+     "n_off": 305
+    },
+    "Z11-T11🏆RS": {
+     "on_minus_off": 2.037,
+     "n_on": 15,
+     "n_off": 79
+    },
+    "ZRT🟢L46": {
+     "on_minus_off": 0.43,
+     "n_on": 5074,
+     "n_off": 13412
+    },
+    "ZRT🟢L46🔵dw": {
+     "on_minus_off": 0.133,
+     "n_on": 4054,
+     "n_off": 10305
+    },
+    "Zone-Retest": {
+     "on_minus_off": 0.23,
+     "n_on": 76902,
+     "n_off": 292331
+    },
+    "Zone-Retest-DiT": {
+     "on_minus_off": 0.535,
+     "n_on": 22992,
+     "n_off": 54367
+    },
+    "ppr×NS 🕐24-26 🟡watch": {
+     "on_minus_off": 0.4,
+     "n_on": 2550,
+     "n_off": 8246
+    },
+    "⚡G3-Abs": {
+     "on_minus_off": 0.016,
+     "n_on": 3147,
+     "n_off": 11724
+    },
+    "⚡G3-Abs🏆RS": {
+     "on_minus_off": 1.767,
+     "n_on": 1530,
+     "n_off": 3366
+    },
+    "🌉Z1G→T4 🟡watch": {
+     "on_minus_off": 1.027,
+     "n_on": 8,
+     "n_off": 21
+    },
+    "🌉v2 Z1G→T3/T6 🟡watch": {
+     "on_minus_off": -2.486,
+     "n_on": 12,
+     "n_off": 2
+    },
+    "🎬StopVol-Confirm": {
+     "on_minus_off": -0.616,
+     "n_on": 3985,
+     "n_off": 3791
+    },
+    "🎬StopVol-Deep": {
+     "on_minus_off": 1.07,
+     "n_on": 1423,
+     "n_off": 1026
+    },
+    "🎯T1-RS-Dip": {
+     "on_minus_off": 1.693,
+     "n_on": 2581,
+     "n_off": 3158
+    },
+    "🎯T3-RS-Dip": {
+     "on_minus_off": -0.174,
+     "n_on": 1025,
+     "n_off": 10284
+    },
+    "🏆L34→L34": {
+     "on_minus_off": 0.728,
+     "n_on": 179,
+     "n_off": 277
+    },
+    "🏆L34→L34+RS": {
+     "on_minus_off": 0.583,
+     "n_on": 88,
+     "n_off": 132
+    },
+    "👑Z1G-CROWN 🟡watch": {
+     "on_minus_off": 0.862,
+     "n_on": 180,
+     "n_off": 563
+    },
+    "📐RSI-Div🏆RS": {
+     "on_minus_off": 0.263,
+     "n_on": 1784,
+     "n_off": 1774
+    },
+    "📐RSI-Div🏆RS deep": {
+     "on_minus_off": 0.541,
+     "n_on": 1168,
+     "n_off": 673
+    },
+    "🔄DualReclaim deep": {
+     "on_minus_off": 1.487,
+     "n_on": 628,
+     "n_off": 902
+    },
+    "🔄DualReclaim🏆RS": {
+     "on_minus_off": 1.416,
+     "n_on": 2721,
+     "n_off": 3242
+    },
+    "🥇G3A·LEAD-in-LAG": {
+     "on_minus_off": -0.305,
+     "n_on": 227,
+     "n_off": 746
+    },
+    "🥇G3·LEAD-in-LAG": {
+     "on_minus_off": 0.286,
+     "n_on": 319,
+     "n_off": 1499
+    },
+    "🥇L43·LEAD-in-LAG": {
+     "on_minus_off": 4.602,
+     "n_on": 13,
+     "n_off": 41
+    },
+    "🥪T2G-Sandwich🏆RS": {
+     "on_minus_off": -0.536,
+     "n_on": 222,
+     "n_off": 223
+    },
+    "🧊Coil-Floor": {
+     "on_minus_off": 1.484,
+     "n_on": 7763,
+     "n_off": 56535
+    },
+    "🧲Z9-HL 🟡watch": {
+     "on_minus_off": 1.263,
+     "n_on": 41,
+     "n_off": 49
+    },
+    "🧺SEQ-20 🟡watch": {
+     "on_minus_off": 0.212,
+     "n_on": 352,
+     "n_off": 295
+    },
+    "🪨+ T1G-NB·L34pre": {
+     "on_minus_off": 2.017,
+     "n_on": 66,
+     "n_off": 86
+    },
+    "🪨T1G-NB🏆RS": {
+     "on_minus_off": 0.182,
+     "n_on": 398,
+     "n_off": 406
+    }
+   },
+   "block_bound": 0.12513265051777067,
+   "days": 1977,
+   "day_bound": 0.17900780255326018
+  },
+  "VERIFY": {
+   "delta": 0.221,
+   "arms_pos": "40/74",
+   "trader_on_mean": 0.414,
+   "trader_always_mean": 0.3,
+   "on_share_fires": 0.322,
+   "yearly": {
+    "2013": 0.72,
+    "2014": 1.72,
+    "2015": 1.177,
+    "2016": 0.756,
+    "2017": 0.388,
+    "2018": 1.404,
+    "2019": 0.232,
+    "2020": 1.353,
+    "2021": 0.997
+   },
+   "per_arm": {
+    "Atomic": {
+     "on_minus_off": 0.166,
+     "n_on": 37383,
+     "n_off": 76293
+    },
+    "Atomic-R": {
+     "on_minus_off": -0.55,
+     "n_on": 2873,
+     "n_off": 4000
+    },
+    "Atomic🌀SC": {
+     "on_minus_off": 0.184,
+     "n_on": 11159,
+     "n_off": 19866
+    },
+    "Atomic🏆RS💎": {
+     "on_minus_off": 0.121,
+     "n_on": 6299,
+     "n_off": 21450
+    },
+    "D+L1": {
+     "on_minus_off": -0.531,
+     "n_on": 4054,
+     "n_off": 7149
+    },
+    "D+L1🌀SC": {
+     "on_minus_off": -0.692,
+     "n_on": 1665,
+     "n_off": 3068
+    },
+    "D+L1🏆RS": {
+     "on_minus_off": 0.707,
+     "n_on": 1146,
+     "n_off": 2457
+    },
+    "D+L1🔑": {
+     "on_minus_off": -0.448,
+     "n_on": 2204,
+     "n_off": 3290
+    },
+    "D+L1🔵dwell": {
+     "on_minus_off": -0.099,
+     "n_on": 1568,
+     "n_off": 3219
+    },
+    "D+L1🧱OB": {
+     "on_minus_off": 1.493,
+     "n_on": 326,
+     "n_off": 33
+    },
+    "FailedBear-Turn": {
+     "on_minus_off": 0.236,
+     "n_on": 796,
+     "n_off": 1798
+    },
+    "G3+RL": {
+     "on_minus_off": -0.072,
+     "n_on": 4369,
+     "n_off": 4585
+    },
+    "G3-Abs🎋TLS": {
+     "on_minus_off": -0.135,
+     "n_on": 714,
+     "n_off": 552
+    },
+    "G3-Abs🕯️mid": {
+     "on_minus_off": 0.169,
+     "n_on": 3494,
+     "n_off": 2965
+    },
+    "G3-gap": {
+     "on_minus_off": 0.077,
+     "n_on": 20237,
+     "n_off": 21654
+    },
+    "G3→G3": {
+     "on_minus_off": 1.143,
+     "n_on": 37833,
+     "n_off": 15747
+    },
+    "G3→G3→RL": {
+     "on_minus_off": -0.18,
+     "n_on": 2307,
+     "n_off": 439
+    },
+    "G3→L46 🕐": {
+     "on_minus_off": 0.171,
+     "n_on": 30438,
+     "n_off": 35234
+    },
+    "L34camp→REV": {
+     "on_minus_off": 0.075,
+     "n_on": 375,
+     "n_off": 659
+    },
+    "L43-TRIPLE": {
+     "on_minus_off": -1.019,
+     "n_on": 1430,
+     "n_off": 2668
+    },
+    "L43-TRIPLE🏆RS": {
+     "on_minus_off": -1.045,
+     "n_on": 236,
+     "n_off": 527
+    },
+    "L43-TRIPLE🕯️mid": {
+     "on_minus_off": 0.752,
+     "n_on": 191,
+     "n_off": 460
+    },
+    "L43🔵dwell": {
+     "on_minus_off": -0.65,
+     "n_on": 1187,
+     "n_off": 2207
+    },
+    "ND→SC→L46 🕐": {
+     "on_minus_off": 1.989,
+     "n_on": 245,
+     "n_off": 202
+    },
+    "NS→SC": {
+     "on_minus_off": 0.765,
+     "n_on": 1065,
+     "n_off": 386
+    },
+    "P55": {
+     "on_minus_off": 0.224,
+     "n_on": 17865,
+     "n_off": 49096
+    },
+    "Parabola": {
+     "on_minus_off": 0.164,
+     "n_on": 77073,
+     "n_off": 167239
+    },
+    "RTB-Base 🟡watch": {
+     "on_minus_off": -0.225,
+     "n_on": 82356,
+     "n_off": 121413
+    },
+    "RTB-Base🏆RS": {
+     "on_minus_off": -0.071,
+     "n_on": 4042,
+     "n_off": 17125
+    },
+    "RTB-Base🧊CONSO": {
+     "on_minus_off": -0.156,
+     "n_on": 86154,
+     "n_off": 104128
+    },
+    "RTB-Base🧱OB": {
+     "on_minus_off": -0.822,
+     "n_on": 875,
+     "n_off": 1122
+    },
+    "Spring": {
+     "on_minus_off": 0.118,
+     "n_on": 2958,
+     "n_off": 2089
+    },
+    "Spring🌀SC": {
+     "on_minus_off": -0.355,
+     "n_on": 1339,
+     "n_off": 1214
+    },
+    "Spring🏆RS": {
+     "on_minus_off": 2.695,
+     "n_on": 156,
+     "n_off": 221
+    },
+    "Spring🔑": {
+     "on_minus_off": 0.77,
+     "n_on": 1487,
+     "n_off": 1371
+    },
+    "T1-CapBounce": {
+     "on_minus_off": -0.176,
+     "n_on": 266,
+     "n_off": 326
+    },
+    "T1-CapBounce🌀SC": {
+     "on_minus_off": -0.329,
+     "n_on": 114,
+     "n_off": 99
+    },
+    "Washout": {
+     "on_minus_off": -0.308,
+     "n_on": 26568,
+     "n_off": 44015
+    },
+    "Washout🌀SC": {
+     "on_minus_off": -0.078,
+     "n_on": 6847,
+     "n_off": 8960
+    },
+    "Washout🏆RS": {
+     "on_minus_off": 0.929,
+     "n_on": 1904,
+     "n_off": 6088
+    },
+    "Washout🧊CONSO": {
+     "on_minus_off": -0.061,
+     "n_on": 14926,
+     "n_off": 19498
+    },
+    "Z-Absorb-Turn": {
+     "on_minus_off": 0.157,
+     "n_on": 92,
+     "n_off": 81
+    },
+    "Z-Absorb💎$21-89": {
+     "on_minus_off": 4.267,
+     "n_on": 8,
+     "n_off": 14
+    },
+    "Z11-T11": {
+     "on_minus_off": -1.502,
+     "n_on": 478,
+     "n_off": 436
+    },
+    "Z11-T11🏆RS": {
+     "on_minus_off": 1.004,
+     "n_on": 34,
+     "n_off": 22
+    },
+    "ZRT🟢L46": {
+     "on_minus_off": 0.027,
+     "n_on": 8877,
+     "n_off": 18876
+    },
+    "ZRT🟢L46🔵dw": {
+     "on_minus_off": -0.118,
+     "n_on": 8640,
+     "n_off": 13624
+    },
+    "Zone-Retest": {
+     "on_minus_off": 0.22,
+     "n_on": 107893,
+     "n_off": 420829
+    },
+    "Zone-Retest-DiT": {
+     "on_minus_off": 0.619,
+     "n_on": 22703,
+     "n_off": 92772
+    },
+    "ppr×NS 🕐24-26 🟡watch": {
+     "on_minus_off": -0.175,
+     "n_on": 3016,
+     "n_off": 11840
+    },
+    "⚡G3-Abs": {
+     "on_minus_off": 0.403,
+     "n_on": 10000,
+     "n_off": 11833
+    },
+    "⚡G3-Abs🏆RS": {
+     "on_minus_off": 0.445,
+     "n_on": 1966,
+     "n_off": 3695
+    },
+    "🌉Z1G→T4 🟡watch": {
+     "on_minus_off": -2.677,
+     "n_on": 52,
+     "n_off": 42
+    },
+    "🌉v2 Z1G→T3/T6 🟡watch": {
+     "on_minus_off": 2.56,
+     "n_on": 23,
+     "n_off": 12
+    },
+    "🎬StopVol-Confirm": {
+     "on_minus_off": 0.165,
+     "n_on": 3493,
+     "n_off": 6805
+    },
+    "🎬StopVol-Deep": {
+     "on_minus_off": -0.174,
+     "n_on": 986,
+     "n_off": 1713
+    },
+    "🎯T1-RS-Dip": {
+     "on_minus_off": 0.365,
+     "n_on": 666,
+     "n_off": 4404
+    },
+    "🎯T3-RS-Dip": {
+     "on_minus_off": 0.459,
+     "n_on": 2161,
+     "n_off": 8405
+    },
+    "🏆L34→L34": {
+     "on_minus_off": -0.788,
+     "n_on": 533,
+     "n_off": 467
+    },
+    "🏆L34→L34+RS": {
+     "on_minus_off": -0.559,
+     "n_on": 226,
+     "n_off": 255
+    },
+    "👑Z1G-CROWN 🟡watch": {
+     "on_minus_off": 1.349,
+     "n_on": 453,
+     "n_off": 656
+    },
+    "📐RSI-Div🏆RS": {
+     "on_minus_off": 0.768,
+     "n_on": 925,
+     "n_off": 2705
+    },
+    "📐RSI-Div🏆RS deep": {
+     "on_minus_off": -1.297,
+     "n_on": 702,
+     "n_off": 1219
+    },
+    "🔄DualReclaim deep": {
+     "on_minus_off": 1.491,
+     "n_on": 1146,
+     "n_off": 411
+    },
+    "🔄DualReclaim🏆RS": {
+     "on_minus_off": -0.207,
+     "n_on": 2855,
+     "n_off": 2685
+    },
+    "🥇G3A·LEAD-in-LAG": {
+     "on_minus_off": 1.314,
+     "n_on": 498,
+     "n_off": 1323
+    },
+    "🥇G3·LEAD-in-LAG": {
+     "on_minus_off": 1.298,
+     "n_on": 623,
+     "n_off": 2289
+    },
+    "🥇L43·LEAD-in-LAG": {
+     "on_minus_off": -1.57,
+     "n_on": 17,
+     "n_off": 77
+    },
+    "🥪T2G-Sandwich🏆RS": {
+     "on_minus_off": 0.754,
+     "n_on": 326,
+     "n_off": 374
+    },
+    "🧊Coil-Floor": {
+     "on_minus_off": -0.169,
+     "n_on": 3770,
+     "n_off": 53683
+    },
+    "🧲Z9-HL 🟡watch": {
+     "on_minus_off": 2.332,
+     "n_on": 58,
+     "n_off": 72
+    },
+    "🧺SEQ-20 🟡watch": {
+     "on_minus_off": -0.422,
+     "n_on": 587,
+     "n_off": 311
+    },
+    "🪨+ T1G-NB·L34pre": {
+     "on_minus_off": 1.156,
+     "n_on": 56,
+     "n_off": 260
+    },
+    "🪨T1G-NB🏆RS": {
+     "on_minus_off": -0.112,
+     "n_on": 337,
+     "n_off": 747
+    }
+   },
+   "block_bound": -0.02222195819227246,
+   "days": 2194,
+   "day_bound": 0.00819898792144991
+  },
+  "first_test_STOP": false,
+  "VERDICT": "WEAK"
+ },
+ "descriptive": {
+  "placebo (circular shift, 1000)": {
+   "MINE": {
+    "p95": 0.333,
+    "p5": -0.253,
+    "mean": 0.069,
+    "observed_pct": 98.6
+   },
+   "VERIFY": {
+    "p95": 0.327,
+    "p5": -0.251,
+    "mean": 0.06,
+    "observed_pct": 79.3
+   }
+  },
+  "L=6": {
+   "MINE": {
+    "delta": 0.403,
+    "arms_pos": "45/69",
+    "trader_on_mean": 0.627,
+    "trader_always_mean": 0.361,
+    "on_share_fires": 0.394
+   },
+   "VERIFY": {
+    "delta": 0.058,
+    "arms_pos": "34/69",
+    "trader_on_mean": 0.424,
+    "trader_always_mean": 0.363,
+    "on_share_fires": 0.359
+   }
+  },
+  "L=24": {
+   "MINE": {
+    "delta": 0.29,
+    "arms_pos": "42/73",
+    "trader_on_mean": 0.407,
+    "trader_always_mean": 0.199,
+    "on_share_fires": 0.225
+   },
+   "VERIFY": {
+    "delta": 0.215,
+    "arms_pos": "39/73",
+    "trader_on_mean": 0.317,
+    "trader_always_mean": 0.244,
+    "on_share_fires": 0.24
+   }
+  },
+  "families (31)": {
+   "MINE": {
+    "delta": 0.098,
+    "arms_pos": "20/31",
+    "trader_on_mean": 0.296,
+    "trader_always_mean": 0.144,
+    "on_share_fires": 0.305,
+    "yearly": {
+     "2005": 1.53,
+     "2006": 1.842,
+     "2007": 0.386,
+     "2008": 2.858,
+     "2009": 3.009,
+     "2010": 0.582,
+     "2011": 0.886,
+     "2012": 0.959
+    },
+    "per_arm": {
+     "Atomic": {
+      "on_minus_off": -0.428,
+      "n_on": 16473,
+      "n_off": 73203
+     },
+     "Coil-Floor": {
+      "on_minus_off": 1.484,
+      "n_on": 7763,
+      "n_off": 56535
+     },
+     "D+L1": {
+      "on_minus_off": 0.246,
+      "n_on": 4283,
+      "n_off": 4720
+     },
+     "DualReclaim": {
+      "on_minus_off": 1.565,
+      "n_on": 2729,
+      "n_off": 3719
+     },
+     "FailedBear": {
+      "on_minus_off": 0.487,
+      "n_on": 882,
+      "n_off": 588
+     },
+     "G3": {
+      "on_minus_off": -0.368,
+      "n_on": 44601,
+      "n_off": 71087
+     },
+     "L34camp→REV": {
+      "on_minus_off": 0.465,
+      "n_on": 449,
+      "n_off": 214
+     },
+     "L34→L34": {
+      "on_minus_off": 0.728,
+      "n_on": 179,
+      "n_off": 277
+     },
+     "L43": {
+      "on_minus_off": 1.12,
+      "n_on": 794,
+      "n_off": 1897
+     },
+     "LEAD-in-LAG": {
+      "on_minus_off": 0.248,
+      "n_on": 322,
+      "n_off": 1522
+     },
+     "ND→SC→L46": {
+      "on_minus_off": 2.204,
+      "n_on": 237,
+      "n_off": 101
+     },
+     "NS→SC": {
+      "on_minus_off": -0.524,
+      "n_on": 842,
+      "n_off": 602
+     },
+     "P55": {
+      "on_minus_off": -0.014,
+      "n_on": 16506,
+      "n_off": 36529
+     },
+     "Parabola": {
+      "on_minus_off": -0.043,
+      "n_on": 73772,
+      "n_off": 102351
+     },
+     "RS-Dip": {
+      "on_minus_off": 0.542,
+      "n_on": 2145,
+      "n_off": 14903
+     },
+     "RSI-Div": {
+      "on_minus_off": 0.263,
+      "n_on": 1784,
+      "n_off": 1774
+     },
+     "RTB-Base": {
+      "on_minus_off": 0.442,
+      "n_on": 50325,
+      "n_off": 77225
+     },
+     "SEQ-20": {
+      "on_minus_off": 0.212,
+      "n_on": 352,
+      "n_off": 295
+     },
+     "Spring": {
+      "on_minus_off": -0.105,
+      "n_on": 1815,
+      "n_off": 2762
+     },
+     "StopVol": {
+      "on_minus_off": -0.616,
+      "n_on": 3985,
+      "n_off": 3791
+     },
+     "T1-CapBounce": {
+      "on_minus_off": -0.206,
+      "n_on": 177,
+      "n_off": 303
+     },
+     "T1G-NB": {
+      "on_minus_off": 0.182,
+      "n_on": 398,
+      "n_off": 406
+     },
+     "T2G-Sandwich": {
+      "on_minus_off": -0.536,
+      "n_on": 222,
+      "n_off": 223
+     },
+     "Washout": {
+      "on_minus_off": 0.452,
+      "n_on": 30527,
+      "n_off": 21095
+     },
+     "Z-Absorb": {
+      "on_minus_off": -5.78,
+      "n_on": 56,
+      "n_off": 9
+     },
+     "Z11-T11": {
+      "on_minus_off": -1.747,
+      "n_on": 392,
+      "n_off": 305
+     },
+     "Z1G-CROWN": {
+      "on_minus_off": 0.862,
+      "n_on": 180,
+      "n_off": 563
+     },
+     "Z1G-bridge": {
+      "on_minus_off": 0.006,
+      "n_on": 136,
+      "n_off": 44
+     },
+     "Z9-HL": {
+      "on_minus_off": 1.263,
+      "n_on": 41,
+      "n_off": 49
+     },
+     "Zone-Retest": {
+      "on_minus_off": 0.23,
+      "n_on": 76902,
+      "n_off": 292331
+     },
+     "ppr×NS": {
+      "on_minus_off": 0.4,
+      "n_on": 2550,
+      "n_off": 8246
+     }
+    }
+   },
+   "VERIFY": {
+    "delta": 0.194,
+    "arms_pos": "18/31",
+    "trader_on_mean": 0.285,
+    "trader_always_mean": 0.171,
+    "on_share_fires": 0.305,
+    "yearly": {
+     "2013": 1.098,
+     "2014": 3.025,
+     "2015": 0.875,
+     "2016": 1.286,
+     "2017": 0.411,
+     "2018": 1.759,
+     "2019": 0.16,
+     "2020": 1.984,
+     "2021": 0.929
+    },
+    "per_arm": {
+     "Atomic": {
+      "on_minus_off": 0.166,
+      "n_on": 37383,
+      "n_off": 76293
+     },
+     "Coil-Floor": {
+      "on_minus_off": -0.169,
+      "n_on": 3770,
+      "n_off": 53683
+     },
+     "D+L1": {
+      "on_minus_off": -0.531,
+      "n_on": 4054,
+      "n_off": 7149
+     },
+     "DualReclaim": {
+      "on_minus_off": 0.534,
+      "n_on": 2860,
+      "n_off": 3255
+     },
+     "FailedBear": {
+      "on_minus_off": 0.236,
+      "n_on": 796,
+      "n_off": 1798
+     },
+     "G3": {
+      "on_minus_off": 0.195,
+      "n_on": 83564,
+      "n_off": 63031
+     },
+     "L34camp→REV": {
+      "on_minus_off": 0.075,
+      "n_on": 375,
+      "n_off": 659
+     },
+     "L34→L34": {
+      "on_minus_off": -0.788,
+      "n_on": 533,
+      "n_off": 467
+     },
+     "L43": {
+      "on_minus_off": -1.019,
+      "n_on": 1430,
+      "n_off": 2668
+     },
+     "LEAD-in-LAG": {
+      "on_minus_off": 1.361,
+      "n_on": 521,
+      "n_off": 2441
+     },
+     "ND→SC→L46": {
+      "on_minus_off": 1.989,
+      "n_on": 245,
+      "n_off": 202
+     },
+     "NS→SC": {
+      "on_minus_off": 0.765,
+      "n_on": 1065,
+      "n_off": 386
+     },
+     "P55": {
+      "on_minus_off": 0.224,
+      "n_on": 17865,
+      "n_off": 49096
+     },
+     "Parabola": {
+      "on_minus_off": 0.164,
+      "n_on": 77073,
+      "n_off": 167239
+     },
+     "RS-Dip": {
+      "on_minus_off": -0.078,
+      "n_on": 2321,
+      "n_off": 13315
+     },
+     "RSI-Div": {
+      "on_minus_off": 0.768,
+      "n_on": 925,
+      "n_off": 2705
+     },
+     "RTB-Base": {
+      "on_minus_off": -0.225,
+      "n_on": 82356,
+      "n_off": 121413
+     },
+     "SEQ-20": {
+      "on_minus_off": -0.422,
+      "n_on": 587,
+      "n_off": 311
+     },
+     "Spring": {
+      "on_minus_off": 0.118,
+      "n_on": 2958,
+      "n_off": 2089
+     },
+     "StopVol": {
+      "on_minus_off": 0.165,
+      "n_on": 3493,
+      "n_off": 6805
+     },
+     "T1-CapBounce": {
+      "on_minus_off": -0.176,
+      "n_on": 266,
+      "n_off": 326
+     },
+     "T1G-NB": {
+      "on_minus_off": -0.112,
+      "n_on": 337,
+      "n_off": 747
+     },
+     "T2G-Sandwich": {
+      "on_minus_off": 0.754,
+      "n_on": 326,
+      "n_off": 374
+     },
+     "Washout": {
+      "on_minus_off": -0.308,
+      "n_on": 26568,
+      "n_off": 44015
+     },
+     "Z-Absorb": {
+      "on_minus_off": 0.157,
+      "n_on": 92,
+      "n_off": 81
+     },
+     "Z11-T11": {
+      "on_minus_off": -1.502,
+      "n_on": 478,
+      "n_off": 436
+     },
+     "Z1G-CROWN": {
+      "on_minus_off": 1.349,
+      "n_on": 453,
+      "n_off": 656
+     },
+     "Z1G-bridge": {
+      "on_minus_off": -0.043,
+      "n_on": 185,
+      "n_off": 134
+     },
+     "Z9-HL": {
+      "on_minus_off": 2.332,
+      "n_on": 58,
+      "n_off": 72
+     },
+     "Zone-Retest": {
+      "on_minus_off": 0.22,
+      "n_on": 107893,
+      "n_off": 420829
+     },
+     "ppr×NS": {
+      "on_minus_off": -0.175,
+      "n_on": 3016,
+      "n_off": 11840
+     }
+    }
+   }
+  },
+  "Book60 outcome under the h20 states": {
+   "MINE": -0.052,
+   "VERIFY": 0.212
+  },
+  "liquid-500 (states + outcome on liquid fires)": {
+   "MINE": {
+    "delta": 0.218,
+    "arms_pos": "45/63",
+    "trader_on_mean": 0.252,
+    "trader_always_mean": 0.207,
+    "on_share_fires": 0.379
+   },
+   "VERIFY": {
+    "delta": -0.051,
+    "arms_pos": "37/62",
+    "trader_on_mean": -0.046,
+    "trader_always_mean": -0.072,
+    "on_share_fires": 0.433
+   }
+  }
+ },
+ "final": {
+  "verdict": "WEAK (1/1 WEAK, not SUPPORTED)",
+  "delta_L12": {
+   "MINE": 0.413,
+   "VERIFY": 0.221
+  },
+  "block_bound": {
+   "MINE": 0.12513265051777067,
+   "VERIFY": -0.02222195819227246
+  },
+  "day_bound_VERIFY": 0.00819898792144991,
+  "arms_pos": {
+   "MINE": "52/73",
+   "VERIFY": "40/74"
+  },
+  "why_not_supported": "VERIFY block bound −0.022 (≤ 0) and 40/74 setups positive (< 2/3); VERIFY Δ at the 79th percentile of the circular-shift placebo (p95 +0.33)",
+  "descriptive": {
+   "liquid500": "MINE +0.22 / VERIFY −0.05",
+   "families": "MINE +0.10 / VERIFY +0.19 (18/31)",
+   "L6": "+0.40 / +0.06",
+   "L24": "+0.29 / +0.22",
+   "Book60_under_h20_states": "−0.05 / +0.21",
+   "trader_ON_vs_always_VERIFY": "+0.41 vs +0.30",
+   "yearly": "every year 2005-21 Δ > 0 within the year (descriptive)"
+  },
+  "brain_change": "none"
+ }
+}

@@ -1,0 +1,19 @@
+[   52s] frame ready
+[   63s] fires (ok, guarded) 3870984 | setups 76 | families 31
+[   70s] arm arrays ready
+[   71s] SETUPS L=12 MINE   Δ +0.413 | arms + 52/73 | ON +0.560 vs always +0.254 | ON share 0.315 | years {'2005': 1.322, '2006': 1.537, '2007': 0.433, '2008': 3.398, '2009': 1.666, '2010': 0.755, '2011': 1.49, '2012': 0.911}
+[   71s] SETUPS L=12 VERIFY Δ +0.221 | arms + 40/74 | ON +0.414 vs always +0.300 | ON share 0.322 | years {'2013': 0.72, '2014': 1.72, '2015': 1.177, '2016': 0.756, '2017': 0.388, '2018': 1.404, '2019': 0.232, '2020': 1.353, '2021': 0.997}
+[   72s] MINE block bound 0.125 day bound 0.179 days 1977
+[   73s] VERIFY block bound -0.022 day bound 0.008 days 2194
+[   73s] VERDICT WEAK
+[   74s] placebo {'MINE': {'p95': 0.333, 'p5': -0.253, 'mean': 0.069, 'observed_pct': 98.6}, 'VERIFY': {'p95': 0.327, 'p5': -0.251, 'mean': 0.06, 'observed_pct': 79.3}}
+[   74s] SETUPS L=6 MINE   Δ +0.403 | arms + 45/69 | ON +0.627 vs always +0.361 | ON share 0.394
+[   74s] SETUPS L=6 VERIFY Δ +0.058 | arms + 34/69 | ON +0.424 vs always +0.363 | ON share 0.359
+[   74s] SETUPS L=24 MINE   Δ +0.290 | arms + 42/73 | ON +0.407 vs always +0.199 | ON share 0.225
+[   75s] SETUPS L=24 VERIFY Δ +0.215 | arms + 39/73 | ON +0.317 vs always +0.244 | ON share 0.24
+[   75s] FAMILIES L=12 MINE   Δ +0.098 | arms + 20/31 | ON +0.296 vs always +0.144 | ON share 0.305 | years {'2005': 1.53, '2006': 1.842, '2007': 0.386, '2008': 2.858, '2009': 3.009, '2010': 0.582, '2011': 0.886, '2012': 0.959}
+[   75s] FAMILIES L=12 VERIFY Δ +0.194 | arms + 18/31 | ON +0.285 vs always +0.171 | ON share 0.305 | years {'2013': 1.098, '2014': 3.025, '2015': 0.875, '2016': 1.286, '2017': 0.411, '2018': 1.759, '2019': 0.16, '2020': 1.984, '2021': 0.929}
+[   75s] Book60 under h20 states {'MINE': -0.052, 'VERIFY': 0.212}
+[   75s] LIQUID-500 L=12 MINE   Δ +0.218 | arms + 45/63 | ON +0.252 vs always +0.207 | ON share 0.379
+[   75s] LIQUID-500 L=12 VERIFY Δ -0.051 | arms + 37/62 | ON -0.046 vs always -0.072 | ON share 0.433
+[   75s] end
