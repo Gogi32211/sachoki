@@ -26,22 +26,24 @@ export default function BlindReplayPanel() {
   const [busy, setBusy] = useState(false)
   const [xs, setXs] = useState({})                           // bar index → x pixel, for the marks rows
   const shownAt = useRef(0)
+  const [mode, setMode] = useState(() => localStorage.getItem('br_mode') || 'general')   // 'general' | 'zone' (▭ box exit)
+  const Z = mode === 'zone'
 
   const loadStats = useCallback(() => {
-    fetch(BASE + '/api/blind_replay/stats').then(r => r.json()).then(setStats).catch(() => {})
-  }, [])
+    fetch(BASE + `/api/blind_replay/stats?mode=${mode}`).then(r => r.json()).then(setStats).catch(() => {})
+  }, [mode])
 
   const next = useCallback(async () => {
     setBusy(true); setErr(''); setReveal(null); setReasons([]); setConf(null)
     try {
-      const r = await fetch(BASE + '/api/blind_replay/next')
+      const r = await fetch(BASE + `/api/blind_replay/next?mode=${mode}`)
       if (!r.ok) throw new Error(await r.text())
       setSample(await r.json()); shownAt.current = Date.now()
     } catch (e) { setErr(String(e.message || e)) }
     setBusy(false)
-  }, [])
+  }, [mode])
 
-  useEffect(() => { next(); loadStats() }, [next, loadStats])
+  useEffect(() => { localStorage.setItem('br_mode', mode); next(); loadStats() }, [mode, next, loadStats])
 
   // chart
   useEffect(() => {
@@ -67,6 +69,13 @@ export default function BlindReplayPanel() {
     if (sample.arm === 'B') {
       cs.setMarkers(sample.marks.filter(m => m.rows['9']).map(m => ({ time: tOf(m.i), position: 'belowBar', shape: 'arrowUp', color: '#fcd34d',
         text: m.rows['9'].length > 1 ? `${m.rows['9'][0].slice(2)}+` : m.rows['9'][0].slice(2) })))
+    }
+    if (sample.box) {
+      const bx = sample.box, col = 'rgba(253,224,71,0.75)'
+      for (const lv of [bx.lo, bx.hi]) {
+        const ln = ch.addLineSeries({ color: col, lineWidth: 2, lineStyle: 0, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false })
+        ln.setData([{ time: tOf(bx.from), value: lv }, { time: tOf(0), value: lv }])
+      }
     }
     chartRef.current = ch; candleRef.current = cs; futRef.current = null
     const upd = () => {
@@ -108,13 +117,15 @@ export default function BlindReplayPanel() {
     const h = (e) => {
       if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'range') return
       if (!reveal && CONF_KEYS[e.key]) { e.preventDefault(); setConf(CONF_KEYS[e.key]); setErr('') }
-      else if (!reveal && (e.key === 'ArrowUp' || e.key === 'l')) { e.preventDefault(); decide('LONG') }
-      else if (!reveal && (e.key === 'ArrowDown' || e.key === 's')) { e.preventDefault(); decide('SHORT') }
+      else if (!reveal && !Z && (e.key === 'ArrowUp' || e.key === 'l')) { e.preventDefault(); decide('LONG') }
+      else if (!reveal && !Z && (e.key === 'ArrowDown' || e.key === 's')) { e.preventDefault(); decide('SHORT') }
+      else if (!reveal && Z && e.key === 'r') { e.preventDefault(); decide('REAL') }
+      else if (!reveal && Z && e.key === 'f') { e.preventDefault(); decide('FAKE') }
       else if (!reveal && (e.key === 'k' || e.key === ' ')) { e.preventDefault(); decide('SKIP') }
       else if (reveal && e.key === 'Enter') { e.preventDefault(); next() }
     }
     window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h)
-  }, [reveal, decide, next])
+  }, [reveal, decide, next, Z])
 
   const toggle = (r) => setReasons(v => v.includes(r) ? v.filter(x => x !== r) : [...v, r])
   const S = stats || {}
@@ -135,21 +146,30 @@ export default function BlindReplayPanel() {
     <div className="ads p-3" style={{ maxWidth: 1400 }}>
       <div className="flex items-baseline gap-3 mb-2">
         <h2>🙈 Blind Replay</h2>
+        {[['general', 'ზოგადი'], ['zone', '▭ ზონის გასვლა']].map(([m, lab]) => (
+          <button key={m} onClick={() => !busy && setMode(m)} className={mode === m ? 'text-slate-100' : 'text-slate-500'}
+                  style={{ borderBottom: mode === m ? '2px solid #93c5fd' : '2px solid transparent', paddingBottom: 2 }}>{lab}</button>))}
         <span className="text-slate-500">
-          ისტორიული გრაფიკი 2004-21 · ტიკერი, თარიღი და ფასი დამალულია · შესვლა მომდევნო open-ზე, გასვლა 20-ე სესიის close-ზე
+          {Z ? 'ბოლო ბარი ყუთიდან გასვლაა · ცრუ = close 5 სესიაში ყუთში ბრუნდება · ' : ''}ისტორიული გრაფიკი 2004-21 · ტიკერი, თარიღი და ფასი დამალულია
         </span>
       </div>
       {err && <div className="text-red-300 mb-2">{err}</div>}
       {sample && (
         <div className="text-slate-500 mb-1">
           ხედი {sample.arm === 'A' ? 'A — სუფთა გრაფიკი' : 'B — გრაფიკი + Superchart-ის ნიშნები'} · გადაწყვეტილებები: {S.n || 0}
+          {sample.box && <> · გასვლა <b className="text-slate-300">{sample.box.dir === 'up' ? 'ზემოთ ↑' : 'ქვემოთ ↓'}</b></>}
         </div>
       )}
       {!reveal && sample && (
         <div className="mb-3 flex flex-wrap items-start gap-6">
           <div className="flex gap-2">
-            <button disabled={busy || conf === null} onClick={() => decide('LONG')} className="px-4 py-2 rounded border border-emerald-700 text-emerald-300">LONG ↑</button>
-            <button disabled={busy || conf === null} onClick={() => decide('SHORT')} className="px-4 py-2 rounded border border-red-800 text-red-300">SHORT ↓</button>
+            {Z ? <>
+              <button disabled={busy || conf === null} onClick={() => decide('REAL')} className="px-4 py-2 rounded border border-emerald-700 text-emerald-300">ნამდვილი ✓</button>
+              <button disabled={busy || conf === null} onClick={() => decide('FAKE')} className="px-4 py-2 rounded border border-red-800 text-red-300">ცრუ ✗</button>
+            </> : <>
+              <button disabled={busy || conf === null} onClick={() => decide('LONG')} className="px-4 py-2 rounded border border-emerald-700 text-emerald-300">LONG ↑</button>
+              <button disabled={busy || conf === null} onClick={() => decide('SHORT')} className="px-4 py-2 rounded border border-red-800 text-red-300">SHORT ↓</button>
+            </>}
             <button disabled={busy} onClick={() => decide('SKIP')} className="px-4 py-2 rounded border border-slate-600 text-slate-300">SKIP</button>
           </div>
           <div style={{ minWidth: 220 }}>
@@ -169,7 +189,7 @@ export default function BlindReplayPanel() {
                 </label>))}
             </div>
           </div>
-          <div className="text-slate-500" style={{ fontSize: 12 }}>კლავიშები: 1-5 დარწმუნებულობა · ↑ / L — LONG · ↓ / S — SHORT · K / space — SKIP · Enter — შემდეგი</div>
+          <div className="text-slate-500" style={{ fontSize: 12 }}>კლავიშები: 1-5 დარწმუნებულობა · {Z ? 'R — ნამდვილი · F — ცრუ' : '↑ / L — LONG · ↓ / S — SHORT'} · K / space — SKIP · Enter — შემდეგი</div>
         </div>
       )}
 
@@ -180,9 +200,14 @@ export default function BlindReplayPanel() {
             {reveal.correct === true && <span className="text-emerald-300"> — სწორი</span>}
             {reveal.correct === false && <span className="text-red-300"> — არასწორი</span>}
           </div>
-          <div className="font-mono">20 სესია {fmt(reveal.outcome.h20)} % · 5 {fmt(reveal.outcome.h5)} · 10 {fmt(reveal.outcome.h10)} ·
-            MFE {fmt(reveal.outcome.mfe)} · MAE {fmt(reveal.outcome.mae)} · ბაზართან {fmt(reveal.outcome.a20)}</div>
-          <div className="text-slate-400">{reveal.ticker} · {reveal.date} · {reveal.stratum === 'fire' ? 'Edge fire-ის ნიმუში' : 'შემთხვევითი ნიმუში'}{reveal.edge_fire_t ? ' · ამ ბარზე Edge ანთია' : ''}</div>
+          {reveal.mode === 'zone' ? <>
+            <div>{reveal.fake ? <span className="text-red-300">ცრუ — close ყუთში დაბრუნდა {reveal.k} სესიაში</span>
+                              : <span className="text-emerald-300">ნამდვილი — 5 სესიაში ყუთში არ დაბრუნებულა{reveal.k < 99 ? ` (დაბრუნდა ${reveal.k}-ე სესიაზე)` : ''}</span>}</div>
+            <div className="font-mono">გასვლის მიმართულებით: 5 {fmt(reveal.outcome.h5_dir)} · 20 {fmt(reveal.outcome.h20_dir)} %</div>
+          </> : (
+            <div className="font-mono">20 სესია {fmt(reveal.outcome.h20)} % · 5 {fmt(reveal.outcome.h5)} · 10 {fmt(reveal.outcome.h10)} ·
+              MFE {fmt(reveal.outcome.mfe)} · MAE {fmt(reveal.outcome.mae)} · ბაზართან {fmt(reveal.outcome.a20)}</div>)}
+          <div className="text-slate-400">{reveal.ticker} · {reveal.date}{reveal.mode !== 'zone' ? (reveal.stratum === 'fire' ? ' · Edge fire-ის ნიმუში' : ' · შემთხვევითი ნიმუში') : ''}{reveal.edge_fire_t ? ' · ამ ბარზე Edge ანთია' : ''}</div>
           <button onClick={next} className="px-4 py-2 rounded border border-sky-700 text-slate-100">შემდეგი →</button>
         </div>
       )}
@@ -209,7 +234,33 @@ export default function BlindReplayPanel() {
       })()}
 
 
-      {S.n > 0 && (
+      {Z && S.n > 0 && (
+        <div className="mt-5">
+          <h3 className="mb-1">შედეგები — ზონის გასვლა (ცრუ = 5 სესიაში ყუთში დაბრუნება)</h3>
+          <table className="text-sm">
+            <thead><tr className="text-slate-500">
+              <th className="text-left pr-3">ჯგუფი</th><th className="text-left pr-3">ნანახი</th><th className="text-left pr-3">ნამდვ. / ცრუ / skip</th>
+              <th className="text-left pr-3">ბაზა: ცრუ %</th><th className="text-left pr-3">„ნამდვილი“ → შენარჩუნდა %</th><th className="text-left pr-3">„ცრუ“ → მართლა ცრუ %</th>
+              <th className="text-left pr-3">სიზუსტე % / შემთხვევით %</th><th className="text-left pr-3">20 სესია (გასვლის მხარეს): ნამდვ. / ცრუ</th>
+            </tr></thead>
+            <tbody>
+              {[['ყველა', S.all], ['A — სუფთა', S.by_arm?.A], ['B — ნიშნებით', S.by_arm?.B], ['ზემოთ გასვლა', S.by_dir?.up], ['ქვემოთ გასვლა', S.by_dir?.down]].map(([lab, b]) => b ? (
+                <tr key={lab} className="border-t border-slate-800">
+                  <td className="py-1 pr-3 text-slate-400">{lab}</td><td className="py-1 pr-3 font-mono">{b.shown}</td>
+                  <td className="py-1 pr-3 font-mono">{b.real} / {b.fake_calls} / {b.skip}</td><td className="py-1 pr-3 font-mono">{b['base_fake_%']}</td>
+                  <td className="py-1 pr-3 font-mono">{b['real_held_%'] ?? '—'}</td><td className="py-1 pr-3 font-mono">{b['fake_right_%'] ?? '—'}</td>
+                  <td className="py-1 pr-3 font-mono">{b['accuracy_%'] ?? '—'} / {b['null_%'] ?? '—'}</td>
+                  <td className="py-1 pr-3 font-mono">{fmt(b.real_h20_dir)} / {fmt(b.fake_h20_dir)}</td>
+                </tr>) : null)}
+            </tbody>
+          </table>
+          {S.calibration && (
+            <div className="mt-2 text-slate-400">კალიბრაცია: {Object.entries(S.calibration).map(([b, v]) => `${b} % → ${v['win_%']} % (${v.n})`).join(' · ')}</div>
+          )}
+          <div className="text-slate-500 mt-1">ისტორიული ბაზა (FAKE_BREAK_V1): ზემოთ გასვლის ~29 % ცრუა, ქვემოთ ~37 %. „ნამდვილი“ ამ ბაზაზე უკეთ უნდა შენარჩუნდეს.</div>
+        </div>
+      )}
+      {!Z && S.n > 0 && (
         <div className="mt-5">
           <h3 className="mb-1">შედეგები (h20 &gt; 0 = მოგება LONG-ზე)</h3>
           <table className="text-sm">

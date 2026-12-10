@@ -18,7 +18,9 @@ from pydantic import BaseModel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(HERE, "..", "data", "blind_replay")
-POOL, STATE, DEC = (os.path.join(DIR, f) for f in ("pool.parquet", "state.json", "decisions.jsonl"))
+POOL, STATE, DEC, ZDEC = (os.path.join(DIR, f) for f in ("pool.parquet", "state.json", "decisions.jsonl", "zone_decisions.jsonl"))
+ZPOOL = os.path.join(HERE, "..", "research_out", "fake_break_v1", "data", "exits_real.parquet")   # app ▭ box exits (FAKE_BREAK_V1)
+ZFAKE = 5
 VIEW, WARM, FWD, GAP = 150, 260, 20, 60
 EMAS = (9, 20, 50, 89, 200)
 REASONS = ["Signal sequence", "Volume behavior", "Seller exhaustion", "Support / Resistance", "Trend structure",
@@ -98,6 +100,30 @@ def _pool():
     return _C["pool"]
 
 
+def _zpool():
+    """▭ box exits 2004-01 … 2021-11 on liquid-500 days; k = sessions until the close is back inside the box (99 = not within 20)."""
+    if "zpool" not in _C:
+        Z = pd.read_parquet(ZPOOL, columns=["tk", "d", "up", "floor", "ceil", "blen", "k", "dist", "hpct"])
+        _C["zpool"] = Z[(Z.d >= "2004-01-02") & (Z.d <= "2021-11-30")].reset_index(drop=True)
+    return _C["zpool"]
+
+
+def _fresh(S, tk, d):
+    for t_, d_ in S["shown"]:
+        if t_ == tk and abs((pd.Timestamp(d_) - pd.Timestamp(d)).days) <= GAP * 1.5:
+            return False
+    return True
+
+
+def _zpick(S):
+    Z = _zpool(); rng = np.random.default_rng()
+    for _ in range(200):
+        i = int(rng.integers(len(Z))); row = Z.iloc[i]
+        if _fresh(S, row.tk, row.d):
+            return row
+    raise HTTPException(500, "no fresh zone exit found")
+
+
 def _read(env, a, b):
     """lake bars rows a … b−1."""
     off = env["off"]; g0 = int(np.searchsorted(off, a, side="right") - 1); g1 = int(np.searchsorted(off, b - 1, side="right") - 1)
@@ -156,20 +182,26 @@ def build_router():
     r = APIRouter()
 
     @r.get("/api/blind_replay/next")
-    def nxt():
-        env = _env()
+    def nxt(mode: str = "general"):
+        env = _env(); zone = mode == "zone"; zr = None
         with _LOCK:
-            S = _load_state(); tk, d, stratum = _pick(S)
-            sid = secrets.token_hex(8); arm = "B" if secrets.randbits(1) else "A"
-            S["shown"].append([tk, d]); S["pending"][sid] = {"ticker": tk, "d": d, "stratum": "fire" if stratum else "random", "arm": arm,
-                                                           "t_shown": time.time()}
+            S = _load_state(); sid = secrets.token_hex(8); arm = "B" if secrets.randbits(1) else "A"
+            if zone:
+                zr = _zpick(S); tk, d = zr.tk, zr.d
+                p = {"mode": "zone", "ticker": tk, "d": d, "arm": arm, "up": bool(zr.up), "floor": float(zr.floor), "ceil": float(zr.ceil),
+                     "blen": int(zr.blen), "k": int(zr.k), "dist": float(zr.dist), "hpct": float(zr.hpct), "t_shown": time.time()}
+            else:
+                tk, d, stratum = _pick(S)
+                p = {"mode": "general", "ticker": tk, "d": d, "stratum": "fire" if stratum else "random", "arm": arm, "t_shown": time.time()}
+            S["shown"].append([tk, d]); S["pending"][sid] = p
             _save_state(S)
         s, e, k, B = _locate(env, tk, d)
-        a = max(0, k - WARM - VIEW + 1)
+        view = min(320, max(VIEW, int(zr.blen) + 30)) if zone else VIEW
+        a = max(0, k - WARM - view + 1)
         W = B.iloc[a:k + 1].reset_index(drop=True)              # bars up to t only — the future is not read into the payload
         c = W.close.to_numpy(float); base = c[-1]
-        em = {str(sp): (_ema(c, sp) / base * 100)[-VIEW:].round(3).tolist() for sp in EMAS}
-        V = W.iloc[-VIEW:]; vmed = float(np.nanmedian(V.volume.to_numpy(float))) or 1.0
+        em = {str(sp): (_ema(c, sp) / base * 100)[-view:].round(3).tolist() for sp in EMAS}
+        V = W.iloc[-view:]; vmed = float(np.nanmedian(V.volume.to_numpy(float))) or 1.0
         bars = [{"i": int(j - len(V) + 1), "o": round(o / base * 100, 3), "h": round(h / base * 100, 3), "l": round(l / base * 100, 3),
                  "c": round(cc / base * 100, 3), "v": round(v / vmed, 3)}
                 for j, (o, h, l, cc, v) in enumerate(zip(V.open, V.high, V.low, V.close, V.volume))]
@@ -181,7 +213,11 @@ def build_router():
                 for o_, l_ in v:
                     rows.setdefault(str(o_), []).append(l_)
                 marks.append({"i": int(j - len(V) + 1), "rows": rows})
-        return {"id": sid, "arm": arm, "bars": bars, "ema": em, "marks": marks, "reasons": REASONS, "horizon": FWD}
+        out = {"id": sid, "arm": arm, "mode": "zone" if zone else "general", "bars": bars, "ema": em, "marks": marks, "reasons": REASONS, "horizon": FWD}
+        if zone:                                                    # the box only — never k (the outcome)
+            out["box"] = {"lo": round(zr.floor / base * 100, 3), "hi": round(zr.ceil / base * 100, 3), "from": int(max(-int(zr.blen), -(len(V) - 1))),
+                          "dir": "up" if zr.up else "down", "fake_within": ZFAKE}
+        return out
 
     class Decision(BaseModel):
         id: str
@@ -192,14 +228,17 @@ def build_router():
 
     @r.post("/api/blind_replay/decide")
     def decide(x: Decision):
-        if x.decision not in ("LONG", "SHORT", "SKIP"):
-            raise HTTPException(400, "decision must be LONG / SHORT / SKIP")
+        if x.decision not in ("LONG", "SHORT", "SKIP", "REAL", "FAKE"):
+            raise HTTPException(400, "decision must be LONG / SHORT / REAL / FAKE / SKIP")
         env = _env()
         with _LOCK:
-            S = _load_state(); p = S["pending"].pop(x.id, None)
+            S = _load_state(); p = S["pending"].get(x.id)
             if p is None:
                 raise HTTPException(409, "unknown or already decided chart")
-            _save_state(S)
+            zone = p.get("mode") == "zone"
+            if (zone and x.decision in ("LONG", "SHORT")) or (not zone and x.decision in ("REAL", "FAKE")):
+                raise HTTPException(400, "decision does not fit this chart's mode")
+            S["pending"].pop(x.id); _save_state(S)
         s, e, k, B = _locate(env, p["ticker"], p["d"])
         c0 = float(B.close.iat[k]); F = B.iloc[k + 1:k + 1 + FWD]
         ent = float(F.open.iat[0]); cl = F.close.to_numpy(float)
@@ -209,22 +248,32 @@ def build_router():
         lab = _labels(env, s, k - 4, k)
         lab = {i: [l_ for _, l_ in v] for i, v in lab.items()}
         fire_t = any(l.startswith("E·") for l in lab.get(4, []))
-        correct = None if x.decision == "SKIP" else bool(h["h20"] > 0) if x.decision == "LONG" else bool(h["h20"] < 0)
-        rec = {"id": x.id, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "ticker": p["ticker"], "d": p["d"], "arm": p["arm"], "stratum": p["stratum"],
+        if zone:
+            fake = p["k"] <= ZFAKE; sgn = 1.0 if p["up"] else -1.0
+            correct = None if x.decision == "SKIP" else (fake if x.decision == "FAKE" else not fake)
+            h_dir = {f"{k_}_dir": round(sgn * v_, 3) for k_, v_ in h.items()}
+        else:
+            correct = None if x.decision == "SKIP" else bool(h["h20"] > 0) if x.decision == "LONG" else bool(h["h20"] < 0)
+            h_dir = {}
+        rec = {"id": x.id, "mode": p.get("mode", "general"), "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "ticker": p["ticker"], "d": p["d"],
+               "arm": p["arm"], "stratum": p.get("stratum"), **({k_: p[k_] for k_ in ("up", "floor", "ceil", "blen", "k", "dist", "hpct")} if zone else {}), **h_dir,
                "decision": x.decision, "confidence": x.confidence if x.decision != "SKIP" else None, "reasons": x.reasons,
                "ms": x.ms, "sec_on_screen": round(time.time() - p["t_shown"], 1), **h, "mfe": mfe, "mae": mae, "a20": a20,
                "correct": correct, "edge_fire_t": fire_t, "marks_t": lab.get(4, []), "marks_t4_t": {str(i - 4): v for i, v in lab.items()},
                "lake_built": env["built"]}
         with _LOCK:
-            with open(DEC, "a") as f:
+            with open(ZDEC if zone else DEC, "a") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         fut = [{"i": j + 1, "o": round(o / c0 * 100, 3), "h": round(hh / c0 * 100, 3), "l": round(l / c0 * 100, 3), "c": round(cc / c0 * 100, 3)}
                for j, (o, hh, l, cc) in enumerate(zip(F.open, F.high, F.low, F.close))]
-        return {"ticker": p["ticker"], "date": p["d"], "stratum": p["stratum"], "arm": p["arm"], "entry": round(ent / c0 * 100, 3), "future": fut,
-                "outcome": {**h, "mfe": mfe, "mae": mae, "a20": a20}, "correct": correct, "edge_fire_t": fire_t}
+        return {"ticker": p["ticker"], "date": p["d"], "stratum": p.get("stratum"), "arm": p["arm"], "mode": p.get("mode", "general"),
+                "entry": round(ent / c0 * 100, 3), "future": fut, "outcome": {**h, **h_dir, "mfe": mfe, "mae": mae, "a20": a20},
+                "correct": correct, "edge_fire_t": fire_t, "k": p.get("k"), "fake": (p["k"] <= ZFAKE) if zone else None}
 
     @r.get("/api/blind_replay/stats")
-    def stats():
+    def stats(mode: str = "general"):
+        if mode == "zone":
+            return _zstats()
         if not os.path.exists(DEC):
             return {"n": 0}
         D = pd.DataFrame([json.loads(l) for l in open(DEC) if l.strip()])
@@ -258,3 +307,33 @@ def build_router():
         return out
 
     return r
+
+
+def _zstats():
+    if not os.path.exists(ZDEC):
+        return {"n": 0}
+    D = pd.DataFrame([json.loads(l) for l in open(ZDEC) if l.strip()])
+    D["fake"] = D.k <= ZFAKE
+
+    def block(X):
+        if not len(X):
+            return None
+        R = X[X.decision == "REAL"]; F_ = X[X.decision == "FAKE"]; N = X[X.decision != "SKIP"]
+        base = float(X.fake.mean() * 100)
+        pF = float((N.decision == "FAKE").mean()) if len(N) else 0.0
+        null = (pF * N.fake.mean() + (1 - pF) * (1 - N.fake.mean())) * 100 if len(N) else None
+        return {"shown": int(len(X)), "real": int(len(R)), "fake_calls": int(len(F_)), "skip": int((X.decision == "SKIP").sum()),
+                "base_fake_%": round(base, 1),
+                "real_held_%": round(float((~R.fake).mean() * 100), 1) if len(R) else None,
+                "fake_right_%": round(float(F_.fake.mean() * 100), 1) if len(F_) else None,
+                "accuracy_%": round(float(N.correct.mean() * 100), 1) if len(N) else None,
+                "null_%": round(null, 1) if null is not None else None,
+                "real_h20_dir": round(float(R.h20_dir.mean()), 2) if len(R) else None,
+                "fake_h20_dir": round(float(F_.h20_dir.mean()), 2) if len(F_) else None}
+    out = {"n": int(len(D)), "all": block(D), "by_arm": {a: block(D[D.arm == a]) for a in ("A", "B")},
+           "by_dir": {"up": block(D[D.up]), "down": block(D[~D.up])}}
+    N = D[D.decision != "SKIP"].copy()
+    if len(N):
+        N["bucket"] = pd.cut(N.confidence.astype(float), [49, 59, 69, 79, 89, 100], labels=["50-59", "60-69", "70-79", "80-89", "90-100"])
+        out["calibration"] = {str(b): {"n": int(len(g)), "win_%": round(float(g.correct.mean() * 100), 1)} for b, g in N.groupby("bucket", observed=True)}
+    return out
