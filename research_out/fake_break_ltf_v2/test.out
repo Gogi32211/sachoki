@@ -1,0 +1,16 @@
+[   42s] frame ready
+[   42s] exits in the universe 52043 | by src {'hist': 40587, 'massive': 11456}
+[   42s] MINE H1 {'n': 20891, 'days': 2188, 'fake_by_q': {0: 29.6, 1: 31.4, 2: 33.8, 3: 35.0, 4: 37.4}, 'fake_Q5_minus_Q1_pp': 7.86, 'delta': 0.509, 'delta_raw': 1.038, 'years_pos': '8/9'}
+[   42s]    by_dir {'up': {'fake_by_q': {0: 26.3, 1: 28.2, 2: 29.2, 3: 30.3, 4: 31.9}, 'delta': 0.692, 'n': 11523}, 'down': {'fake_by_q': {0: 33.6, 1: 35.3, 2: 39.5, 3: 40.7, 4: 44.3}, 'delta': 0.285, 'n': 9368}} | by_band {'<21': 1.374, '21-89': 0.316, '>=89': 0.325}
+[   42s] MINE H2 {'n': 20890, 'days': 2188, 'fake_by_tercile': {0: 45.8, 1: 32.4, 2: 22.1}, 'fake_top_minus_bottom_pp': -23.75, 'fake_top_minus_bottom_pp_without_k1': -17.41, 'delta': -0.249, 'delta_raw': 0.105, 'years_pos': '3/9'}
+[   42s]    by_dir {'up': {'fake_by_tercile': {0: 40.7, 1: 28.1, 2: 18.8}, 'delta': -0.199}, 'down': {'fake_by_tercile': {0: 52.1, 1: 37.8, 2: 26.1}, 'delta': -0.31}} | by_band {'<21': -0.564, '21-89': -0.294, '>=89': 0.779}
+[   43s] VERIFY H1 {'n': 19382, 'days': 2183, 'fake_by_q': {0: 29.7, 1: 31.9, 2: 31.7, 3: 31.2, 4: 34.5}, 'fake_Q5_minus_Q1_pp': 4.82, 'delta': 0.049, 'delta_raw': 0.412, 'block_bound': -0.326, 'day_bound': -0.364, 'years_pos': '6/9'}
+[   43s]    by_dir {'up': {'fake_by_q': {0: 25.7, 1: 27.3, 2: 27.3, 3: 26.7, 4: 28.6}, 'delta': 0.031, 'n': 11167}, 'down': {'fake_by_q': {0: 35.1, 1: 38.1, 2: 37.8, 3: 37.3, 4: 42.5}, 'delta': 0.074, 'n': 8215}} | by_band {'<21': 1.504, '21-89': 0.204, '>=89': -0.589}
+[   43s] VERIFY H2 {'n': 19380, 'days': 2183, 'fake_by_tercile': {0: 44.6, 1: 30.1, 2: 20.6}, 'fake_top_minus_bottom_pp': -23.98, 'fake_top_minus_bottom_pp_without_k1': -17.32, 'delta': -0.205, 'delta_raw': 0.133, 'block_bound': -0.602, 'day_bound': -0.483, 'years_pos': '3/9'}
+[   43s]    by_dir {'up': {'fake_by_tercile': {0: 39.9, 1: 25.0, 2: 16.4}, 'delta': -0.16}, 'down': {'fake_by_tercile': {0: 51.0, 1: 37.0, 2: 26.4}, 'delta': -0.266}} | by_band {'<21': 1.148, '21-89': -0.234, '>=89': -0.452}
+[   43s] PROD H1 {'n': 11456, 'days': 1128, 'fake_by_q': {0: 30.4, 1: 33.3, 2: 31.7, 3: 33.7, 4: 33.6}, 'fake_Q5_minus_Q1_pp': 3.22, 'delta': -0.148, 'delta_raw': -0.137, 'years_pos': '3/5'}
+[   43s]    by_dir {'up': {'fake_by_q': {0: 28.6, 1: 31.4, 2: 31.8, 3: 32.8, 4: 31.8}, 'delta': 0.157, 'n': 6161}, 'down': {'fake_by_q': {0: 32.5, 1: 35.5, 2: 31.7, 3: 34.9, 4: 35.7}, 'delta': -0.501, 'n': 5295}} | by_band {'<21': -0.429, '21-89': -0.67, '>=89': 0.226}
+[   43s] PROD H2 {'n': 11456, 'days': 1128, 'fake_by_tercile': {0: 45.8, 1: 30.9, 2: 20.9}, 'fake_top_minus_bottom_pp': -24.89, 'fake_top_minus_bottom_pp_without_k1': -16.47, 'delta': -0.507, 'delta_raw': -0.36, 'years_pos': '1/5'}
+[   43s]    by_dir {'up': {'fake_by_tercile': {0: 44.0, 1: 29.5, 2: 20.4}, 'delta': -0.362}, 'down': {'fake_by_tercile': {0: 48.0, 1: 32.6, 2: 21.6}, 'delta': -0.676}} | by_band {'<21': -1.017, '21-89': -0.835, '>=89': -0.247}
+[   43s] VERDICTS {'H1': 'NULL', 'H2': 'NULL'}
+[   43s] end
