@@ -1,4 +1,4 @@
-# P89_LADDER_V1 — RESULT: STOP (first test), 0/17 screen survivors
+# P89_LADDER_V1 — RESULT: STOP (first test), 0/16 screen survivors (17 arms with H_L)
 
 Seal `d80559701207e099` (spec commit 3bea89f7). Run 2026-12-10. Liquid-500, h20, PC = M − the same-cell base mean.
 
@@ -31,3 +31,5 @@ Seal `d80559701207e099` (spec commit 3bea89f7). Run 2026-12-10. Liquid-500, h20,
 - **The extreme tier** (count3 ≥ 9, like AMD's 11 / 12) is noise: MINE +1.07 (n 105), VERIFY −0.98 (n 93).
 - **Co-signals without a P89 vs with one** (same bar, M vs market): no consistent sign. The marks carry no stable extra value on a P89.
 - **P89 itself ≈ 0** again: +0.03 / −0.04 / −0.11.
+- **Counting note (2026-12-10):** the sealed spec text says "17 items". The listed screen items are 16: 13 co-signals + P3_SAME + BREADTH + COUNT.
+  With H_L that makes 17 arms. The test ran exactly the listed items.

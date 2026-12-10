@@ -15130,7 +15130,7 @@
    "HOLDOUT": 0.179,
    "HOLDOUT_median": -0.243
   },
-  "screen": "0/17 passed (best MINE: BREADTH +0.226 median −0.141 3/9 yrs; HL_STRONG +0.203 6/9 neighbour +0.155; FRI34 +0.166 median −0.31)",
+  "screen": "0/16 passed (spec text said 17; 16 listed items) (best MINE: BREADTH +0.226 median −0.141 3/9 yrs; HL_STRONG +0.203 6/9 neighbour +0.155; FRI34 +0.166 median −0.31)",
   "post_hoc": [
    "COUNT (count3 ≥ 7 vs ≤ 3) MINE −0.29 / VERIFY +0.16 / HOLDOUT +1.21 (median +1.17); by year + only 2020-23 and 2026 → era / design-period effect, not testable on 2004-21",
    "U3 on the P89 window MINE −0.69 (1/9 yrs) / VERIFY −0.33 / HOLDOUT +0.37 — negative 2004-20, flips 2021-26",

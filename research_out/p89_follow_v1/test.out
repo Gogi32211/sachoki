@@ -1,0 +1,16 @@
+[   49s] events (liquid, guarded) 70976 | months 272 from 2004-01
+[   49s] breadth p90 (MINE days) 0.056 | arm sizes {'H_L': 18181, 'L34': 18692, 'FRI34': 1544, 'HILO': 32362, 'T9': 10708, 'BEST': 2527, 'HL_STRONG': 8286, 'U3': 33174, 'PU': 34606, 'VBO': 21802, 'G1L': 14956, 'FLY': 44911, 'T2G': 25278, 'G6': 736, 'P3_SAME': 12709, 'BREADTH': 18099, 'COUNT': 3368}
+[   49s] ON share of decided months (L=12) {'H_L': 0.56, 'L34': 0.47, 'FRI34': 0.52, 'HILO': 0.62, 'T9': 0.58, 'BEST': 0.36, 'HL_STRONG': 0.61, 'U3': 0.36, 'PU': 0.58, 'VBO': 0.51, 'G1L': 0.49, 'FLY': 0.4, 'T2G': 0.41, 'G6': 0.66, 'P3_SAME': 0.68, 'BREADTH': 0.54, 'COUNT': 0.57}
+[   49s] MINE    Δ -0.085 | arms + 7/17 | ON -0.055 vs always -0.013 | years {'2005': -0.089, '2006': -0.715, '2007': -0.281, '2008': -3.067, '2009': -0.19, '2010': -1.969, '2011': -0.964, '2012': -0.753}
+[   49s] VERIFY  Δ -0.510 | arms + 4/17 | ON -0.220 vs always -0.004 | years {'2013': -0.777, '2014': -0.866, '2015': -0.359, '2016': -1.131, '2017': -0.526, '2018': -0.824, '2019': -0.272, '2020': -3.794, '2021': -0.145}
+[   49s] HOLDOUT Δ -0.188 | arms + 4/17 | ON +0.167 vs always +0.254 | years {'2022': -0.365, '2023': -0.287, '2024': -0.375, '2025': -1.373, '2026': -0.238}
+[   50s] MINE block bound -0.315 day bound -0.291
+[   50s] VERIFY block bound -0.788 day bound -0.732
+[   50s] VERDICT STOP (first test)
+[   60s] placebo {'MINE': {'p95': 0.198, 'mean': -0.038, 'observed_pct': 38.4}, 'VERIFY': {'p95': 0.205, 'mean': -0.029, 'observed_pct': 0.0}}
+[   60s] L=6 {'MINE': {'delta': -0.287, 'arms_pos': '3/16'}, 'VERIFY': {'delta': -0.675, 'arms_pos': '1/17'}, 'HOLDOUT': {'delta': 0.69, 'arms_pos': '7/17'}}
+[   60s] L=24 {'MINE': {'delta': -0.452, 'arms_pos': '1/17'}, 'VERIFY': {'delta': -0.467, 'arms_pos': '2/17'}, 'HOLDOUT': {'delta': -0.21, 'arms_pos': '5/17'}}
+[   60s] Book60 {'MINE': -0.165, 'VERIFY': -0.391, 'HOLDOUT': 0.162}
+[   60s] ALL P89 {'MINE': {'on_minus_off': 0.038, 'n_on': 12089, 'n_off': 13310}, 'VERIFY': {'on_minus_off': -0.215, 'n_on': 12341, 'n_off': 14462}, 'HOLDOUT': {'on_minus_off': -0.435, 'n_on': 7648, 'n_off': 6399}}
+[   60s] PC version {'MINE': {'delta': -0.128, 'arms_pos': '6/17'}, 'VERIFY': {'delta': -0.343, 'arms_pos': '0/17'}, 'HOLDOUT': {'delta': -0.322, 'arms_pos': '6/17'}}
+[   60s] end
