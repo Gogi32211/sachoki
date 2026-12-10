@@ -1,0 +1,45 @@
+[   55s] Book21 32689523 | visible reversal bottoms (all rows) 1247108 | share of ok bars 2.89 %
+[   97s] signals ready
+[   97s] == liquid-500: bars 2257000 | visible bottoms 54938 | base precision 6.83 %
+[   97s] P89                fires    57141 (  6.4/stock-yr) | recall  13.0 vs chance  14.4 | precision  8.68 lift 1.27 | late 0.25 left 10.4 | raw +0.58 win 54.9 mkt +0.60 M -0.02
+[   98s] P2                 fires    61807 (  6.9/stock-yr) | recall  10.9 vs chance  16.7 | precision  6.65 lift 0.97 | late 0.36 left 9.0 | raw +0.61 win 55.0 mkt +0.46 M +0.15
+[   98s] L34                fires   191056 ( 21.3/stock-yr) | recall  43.8 vs chance  47.2 | precision  6.06 lift 0.89 | late 0.09 left 13.3 | raw +0.63 win 55.2 mkt +0.61 M +0.03
+[   98s] FRI34              fires    12882 (  1.4/stock-yr) | recall   5.8 vs chance   3.9 | precision  9.47 lift 1.39 | late 0.07 left 14.0 | raw +0.55 win 54.9 mkt +0.58 M -0.03
+[   99s] T9                 fires   104198 ( 11.6/stock-yr) | recall  31.9 vs chance  29.1 | precision  8.44 lift 1.24 | late 0.09 left 13.3 | raw +0.64 win 54.9 mkt +0.62 M +0.01
+[   99s] T1                 fires   108762 ( 12.1/stock-yr) | recall  29.8 vs chance  30.0 | precision  8.48 lift 1.24 | late 0.2 left 11.6 | raw +0.58 win 54.6 mkt +0.59 M -0.01
+[   99s] T6                 fires    42440 (  4.7/stock-yr) | recall   7.1 vs chance  12.5 | precision  4.75 lift 0.7 | late 0.19 left 11.4 | raw +0.45 win 55.3 mkt +0.44 M +0.01
+[  100s] BEST               fires    24526 (  2.7/stock-yr) | recall   7.2 vs chance   6.8 | precision  7.66 lift 1.12 | late 0.07 left 13.3 | raw +0.51 win 54.9 mkt +0.53 M -0.02
+[  100s] HILO↑              fires   228701 ( 25.5/stock-yr) | recall  95.3 vs chance  58.2 | precision 14.55 lift 2.13 | late 0.14 left 12.5 | raw +0.75 win 55.2 mkt +0.69 M +0.06
+[  100s] HL💪🏆               fires   150517 ( 16.8/stock-yr) | recall  12.8 vs chance  16.0 | precision  4.44 lift 0.65 | late 0.13 left 11.8 | raw +0.71 win 56.7 mkt +0.62 M +0.09
+[  101s] U3                 fires    40425 (  4.5/stock-yr) | recall   3.1 vs chance   9.2 | precision  3.40 lift 0.5 | late 0.39 left 9.0 | raw +0.43 win 54.5 mkt +0.66 M -0.23
+[  101s] G1L                fires   118030 ( 13.2/stock-yr) | recall  28.2 vs chance  30.6 | precision  9.09 lift 1.33 | late 0.31 left 10.0 | raw +0.32 win 54.2 mkt +0.43 M -0.11
+[  102s] FLY                fires   507948 ( 56.7/stock-yr) | recall  62.7 vs chance  73.5 | precision  6.62 lift 0.97 | late 0.24 left 10.9 | raw +0.44 win 54.4 mkt +0.46 M -0.03
+[  102s] T2G                fires   278198 ( 31.1/stock-yr) | recall  43.7 vs chance  56.2 | precision  7.24 lift 1.06 | late 0.3 left 10.0 | raw +0.38 win 54.1 mkt +0.46 M -0.07
+[  103s] CLM                fires    80331 (  9.0/stock-yr) | recall  25.6 vs chance  22.4 | precision  7.61 lift 1.12 | late 0.05 left 13.7 | raw +0.47 win 54.1 mkt +0.53 M -0.06
+[  103s] Edge any           fires   555302 ( 62.0/stock-yr) | recall  91.2 vs chance  79.3 | precision 11.96 lift 1.75 | late 0.06 left 13.6 | raw +0.63 win 55.5 mkt +0.59 M +0.04
+[  104s] 🧊Coil-Floor        fires    33652 (  3.8/stock-yr) | recall  19.5 vs chance   6.1 | precision 22.46 lift 3.29 | late 0.01 left 14.2 | raw +1.71 win 60.5 mkt +1.46 M +0.25
+[  104s] Washout fam        fires    27742 (  3.1/stock-yr) | recall  28.4 vs chance   6.7 | precision 30.04 lift 4.4 | late 0.05 left 14.8 | raw +0.53 win 55.0 mkt +0.64 M -0.11
+[  104s] Zone-Retest fam    fires   222186 ( 24.8/stock-yr) | recall  72.7 vs chance  34.9 | precision 15.98 lift 2.34 | late 0.16 left 11.9 | raw +0.72 win 56.0 mkt +0.59 M +0.13
+[  105s] any of the 15 marks fires  1082587 (120.9/stock-yr) | recall  98.6 vs chance  98.3 | precision  7.17 lift 1.05 | late 0.11 left 12.9 | raw +0.53 win 54.7 mkt +0.54 M -0.01
+[  105s] == all eligible: bars 11155511 | visible bottoms 322365 | base precision 7.89 %
+[  105s] P89                fires   291598 (  6.6/stock-yr) | recall  13.1 vs chance  14.7 | precision  9.83 lift 1.24 | late 0.27 left 10.5 | raw +0.37 win 52.9 mkt +0.41 M -0.04
+[  106s] P2                 fires   318823 (  7.2/stock-yr) | recall  10.9 vs chance  17.3 | precision  7.39 lift 0.94 | late 0.37 left 9.3 | raw +0.52 win 53.5 mkt +0.40 M +0.12
+[  106s] L34                fires  1032513 ( 23.3/stock-yr) | recall  45.4 vs chance  50.2 | precision  7.02 lift 0.89 | late 0.09 left 13.8 | raw +0.53 win 53.6 mkt +0.48 M +0.06
+[  107s] FRI34              fires    80656 (  1.8/stock-yr) | recall   6.0 vs chance   5.0 | precision  9.25 lift 1.17 | late 0.06 left 14.3 | raw +0.62 win 53.9 mkt +0.46 M +0.16
+[  107s] T9                 fires   520814 ( 11.8/stock-yr) | recall  31.9 vs chance  29.1 | precision  9.73 lift 1.23 | late 0.08 left 13.9 | raw +0.56 win 53.4 mkt +0.52 M +0.04
+[  107s] T1                 fires   516550 ( 11.7/stock-yr) | recall  28.2 vs chance  28.9 | precision  9.80 lift 1.24 | late 0.19 left 12.4 | raw +0.54 win 53.3 mkt +0.52 M +0.02
+[  108s] T6                 fires   204219 (  4.6/stock-yr) | recall   7.0 vs chance  12.1 | precision  5.45 lift 0.69 | late 0.18 left 12.0 | raw +0.50 win 54.0 mkt +0.40 M +0.09
+[  108s] BEST               fires   179465 (  4.0/stock-yr) | recall  10.2 vs chance   9.6 | precision  8.74 lift 1.11 | late 0.07 left 14.2 | raw +0.63 win 54.1 mkt +0.47 M +0.16
+[  109s] HILO↑              fires  1121649 ( 25.3/stock-yr) | recall  92.7 vs chance  57.4 | precision 16.50 lift 2.09 | late 0.13 left 13.2 | raw +0.63 win 53.8 mkt +0.55 M +0.08
+[  109s] HL💪🏆               fires   623852 ( 14.1/stock-yr) | recall  11.3 vs chance  14.1 | precision  5.21 lift 0.66 | late 0.11 left 12.6 | raw +0.61 win 55.3 mkt +0.46 M +0.15
+[  109s] U3                 fires   208692 (  4.7/stock-yr) | recall   3.3 vs chance   9.4 | precision  4.01 lift 0.51 | late 0.42 left 8.8 | raw +0.27 win 52.6 mkt +0.53 M -0.26
+[  110s] G1L                fires   576594 ( 13.0/stock-yr) | recall  24.4 vs chance  30.0 | precision  9.11 lift 1.15 | late 0.3 left 10.4 | raw +0.37 win 53.2 mkt +0.39 M -0.02
+[  110s] FLY                fires  2466841 ( 55.7/stock-yr) | recall  60.9 vs chance  71.6 | precision  7.65 lift 0.97 | late 0.23 left 11.5 | raw +0.40 win 53.0 mkt +0.40 M -0.00
+[  111s] T2G                fires  1301745 ( 29.4/stock-yr) | recall  40.2 vs chance  53.6 | precision  8.14 lift 1.03 | late 0.3 left 10.4 | raw +0.36 win 52.7 mkt +0.41 M -0.05
+[  111s] CLM                fires   392454 (  8.9/stock-yr) | recall  25.7 vs chance  22.1 | precision  9.27 lift 1.18 | late 0.04 left 14.5 | raw +0.45 win 53.2 mkt +0.42 M +0.04
+[  111s] Edge any           fires  2361148 ( 53.3/stock-yr) | recall  84.9 vs chance  71.5 | precision 13.87 lift 1.76 | late 0.06 left 14.1 | raw +0.50 win 54.3 mkt +0.41 M +0.09
+[  112s] 🧊Coil-Floor        fires   129109 (  2.9/stock-yr) | recall  14.5 vs chance   4.8 | precision 24.23 lift 3.07 | late 0.01 left 14.8 | raw +1.33 win 58.5 mkt +0.94 M +0.39
+[  112s] Washout fam        fires   132130 (  3.0/stock-yr) | recall  26.3 vs chance   6.5 | precision 33.34 lift 4.22 | late 0.04 left 15.6 | raw +0.33 win 54.0 mkt +0.32 M +0.01
+[  113s] Zone-Retest fam    fires   956977 ( 21.6/stock-yr) | recall  65.6 vs chance  31.6 | precision 18.62 lift 2.36 | late 0.15 left 12.5 | raw +0.61 win 54.9 mkt +0.44 M +0.16
+[  113s] any of the 15 marks fires  5229661 (118.1/stock-yr) | recall  96.7 vs chance  96.7 | precision  8.27 lift 1.05 | late 0.1 left 13.7 | raw +0.47 win 53.3 mkt +0.45 M +0.02
+[  113s] done
