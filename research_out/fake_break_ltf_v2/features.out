@@ -1,0 +1,3 @@
+[   13s] 2004-21 features 41154
+[   43s] 2022-26 features 11582 | exits without 15m 451
+[   43s] saved 52736 | basis |log f| p50 / p99 by src {'hist': [0.0002, 0.0048], 'massive': [0.0002, 0.0018]}
