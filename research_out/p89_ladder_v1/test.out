@@ -1,0 +1,45 @@
+[   47s] cells 243 | cuts {'atrp': [0.0227, 0.0344], 'pos60': [0.4645, 0.6152], 'd89': [0.1756, 0.4329], 'body': [0.5012, 0.8449]} | events with a NaN cell var (LIQ) 467
+[   47s] breadth cuts (MINE days) {80: 0.04, 90: 0.056} | MINE days 2134
+[   47s] H_L ladder {'MINE': (7137, -0.231, -0.336, '3/9'), 'VERIFY': (6383, 0.07, 0.073, '6/9'), 'HOLDOUT': (3395, 0.179, -0.243, '3/5')} | MINE ≥ +0.19: False
+[   47s] screen L34       n   7323 mean   0.109 median  -0.109 yrs 5/9 | neighbour -0.005 | top20out -0.098 → -
+[   47s] screen FRI34     n    597 mean   0.166 median   -0.31 yrs 6/9 | neighbour 0.137 | top20out -0.786 → -
+[   47s] screen HILO      n  12019 mean  -0.017 median  -0.176 yrs 4/9 | neighbour -0.022 | top20out -0.213 → -
+[   47s] screen T9        n   4263 mean  -0.067 median  -0.269 yrs 3/9 | neighbour -0.22 | top20out -0.352 → -
+[   47s] screen BEST      n    937 mean  -0.118 median  -0.171 yrs 5/9 | neighbour -0.09 | top20out -0.724 → -
+[   47s] screen HL_STRONG n   3957 mean   0.203 median   0.152 yrs 6/9 | neighbour 0.155 | top20out -0.181 → -
+[   47s] screen U3        n  10951 mean  -0.693 median  -0.734 yrs 1/9 | neighbour -0.68 | top20out -0.889 → -
+[   47s] screen PU        n  12884 mean  -0.088 median  -0.098 yrs 4/9 | neighbour -0.02 | top20out -0.286 → -
+[   47s] screen VBO       n   8596 mean   0.076 median  -0.172 yrs 5/9 | neighbour 0.022 | top20out -0.171 → -
+[   47s] screen G1L       n   6015 mean  -0.086 median  -0.248 yrs 3/9 | neighbour -0.182 | top20out -0.358 → -
+[   47s] screen FLY       n  16398 mean  -0.241 median   -0.37 yrs 2/9 | neighbour -0.056 | top20out -0.417 → -
+[   47s] screen T2G       n   9121 mean  -0.171 median  -0.256 yrs 3/9 | neighbour -0.03 | top20out -0.379 → -
+[   47s] screen G6        n    252 mean   0.046 median  -0.604 yrs 4/9 | neighbour -0.188 | top20out -1.692 → -
+[   47s] screen P3_SAME   n   5071 mean   0.008 median  -0.009 yrs 6/9 | neighbour -0.042 | top20out -0.266 → -
+[   47s] screen BREADTH   n   8544 mean   0.226 median  -0.141 yrs 3/9 | neighbour 0.08 | top20out -0.045 → -
+[   47s] screen COUNT     n   1333 mean  -0.291 median  -0.353 yrs 2/9 | neighbour -0.695 | top20out -0.776 → -
+[   47s] survivors [] | H_L carried False | STOP True
+[   48s] H_L       desc    {'MINE': (7137, -0.231, -0.336), 'VERIFY': (6383, 0.07, 0.073), 'HOLDOUT': (3395, 0.179, -0.243)} | VERIFY bb -0.197 db -0.13 yrs 6/9 days 1809 → STOP (first test)
+[   50s] L34       desc    {'MINE': (7323, 0.109, -0.109), 'VERIFY': (6725, -0.107, -0.151), 'HOLDOUT': (3433, -0.114, -0.538)} | VERIFY bb -0.291 db -0.27 yrs 3/9 days 1872 → not carried (screen) — VERIFY descriptive
+[   50s] FRI34     desc    {'MINE': (597, 0.166, -0.31), 'VERIFY': (561, -0.003, 0.008), 'HOLDOUT': (319, 0.794, 0.394)} | VERIFY bb -0.548 db -0.525 yrs 4/9 days 461 → not carried (screen) — VERIFY descriptive
+[   51s] HILO      desc    {'MINE': (12019, -0.017, -0.176), 'VERIFY': (11494, 0.18, 0.076), 'HOLDOUT': (5479, 0.299, -0.091)} | VERIFY bb -0.003 db 0.026 yrs 6/9 days 1929 → not carried (screen) — VERIFY descriptive
+[   52s] T9        desc    {'MINE': (4263, -0.067, -0.269), 'VERIFY': (3974, -0.01, -0.044), 'HOLDOUT': (1876, 0.854, 0.339)} | VERIFY bb -0.298 db -0.243 yrs 5/9 days 1493 → not carried (screen) — VERIFY descriptive
+[   52s] BEST      desc    {'MINE': (937, -0.118, -0.171), 'VERIFY': (947, -0.445, -0.326), 'HOLDOUT': (531, -0.178, -0.48)} | VERIFY bb -0.844 db -0.85 yrs 2/9 days 690 → not carried (screen) — VERIFY descriptive
+[   53s] HL_STRONG desc    {'MINE': (3957, 0.203, 0.152), 'VERIFY': (2660, -0.173, -0.192), 'HOLDOUT': (1342, 0.897, 0.635)} | VERIFY bb -0.583 db -0.447 yrs 4/9 days 1039 → not carried (screen) — VERIFY descriptive
+[   54s] U3        desc    {'MINE': (10951, -0.693, -0.734), 'VERIFY': (9523, -0.333, -0.27), 'HOLDOUT': (4582, 0.372, 0.178)} | VERIFY bb -0.551 db -0.49 yrs 3/9 days 1921 → not carried (screen) — VERIFY descriptive
+[   55s] PU        desc    {'MINE': (12884, -0.088, -0.098), 'VERIFY': (11752, 0.132, 0.087), 'HOLDOUT': (5983, 0.142, -0.33)} | VERIFY bb -0.07 db -0.017 yrs 5/9 days 2017 → not carried (screen) — VERIFY descriptive
+[   56s] VBO       desc    {'MINE': (8596, 0.076, -0.172), 'VERIFY': (7631, -0.043, -0.097), 'HOLDOUT': (3989, 0.547, 0.199)} | VERIFY bb -0.262 db -0.225 yrs 3/9 days 1839 → not carried (screen) — VERIFY descriptive
+[   57s] G1L       desc    {'MINE': (6015, -0.086, -0.248), 'VERIFY': (5296, 0.049, 0.009), 'HOLDOUT': (2719, 0.447, 0.107)} | VERIFY bb -0.201 db -0.165 yrs 5/9 days 1668 → not carried (screen) — VERIFY descriptive
+[   59s] FLY       desc    {'MINE': (16398, -0.241, -0.37), 'VERIFY': (14984, -0.181, -0.161), 'HOLDOUT': (6996, 0.045, -0.307)} | VERIFY bb -0.362 db -0.311 yrs 4/9 days 2060 → not carried (screen) — VERIFY descriptive
+[   60s] T2G       desc    {'MINE': (9121, -0.171, -0.256), 'VERIFY': (9451, -0.048, -0.076), 'HOLDOUT': (4697, -0.079, -0.227)} | VERIFY bb -0.252 db -0.218 yrs 4/9 days 1901 → not carried (screen) — VERIFY descriptive
+[   60s] G6        desc    {'MINE': (252, 0.046, -0.604), 'VERIFY': (283, 0.353, 0.224), 'HOLDOUT': (158, 1.432, -0.01)} | VERIFY bb -0.305 db -0.565 yrs 6/9 days 225 → not carried (screen) — VERIFY descriptive
+[   61s] P3_SAME   desc    {'MINE': (5071, 0.008, -0.009), 'VERIFY': (4310, 0.233, 0.174), 'HOLDOUT': (2296, 0.145, -0.326)} | VERIFY bb -0.038 db -0.008 yrs 6/9 days 1498 → not carried (screen) — VERIFY descriptive
+[   61s] BREADTH   desc    {'MINE': (8544, 0.226, -0.141), 'VERIFY': (5433, 0.164, 0.111), 'HOLDOUT': (2904, 0.714, 0.125)} | VERIFY bb -0.024 db -0.098 yrs 6/9 days 150 → not carried (screen) — VERIFY descriptive
+[   61s] COUNT     desc    {'MINE': (1333, -0.291, -0.353), 'VERIFY': (1075, 0.156, 0.013), 'HOLDOUT': (611, 1.205, 1.165)} | VERIFY bb -0.165 db -0.225 yrs 7/9 days 713 → not carried (screen) — VERIFY descriptive
+[   62s] H_L robustness {'PC h5': {'MINE': -0.011, 'VERIFY': 0.025, 'HOLDOUT': -0.082}, 'PC h10': {'MINE': -0.058, 'VERIFY': 0.045, 'HOLDOUT': -0.0}, 'PC Book60': {'MINE': -0.58, 'VERIFY': 0.241, 'HOLDOUT': 0.647}, 'ALL universe PC h20': {'MINE': -0.191, 'VERIFY': -0.066, 'HOLDOUT': 0.006}}
+[   62s] count3 tiers M {0: {'MINE': (536, 0.668), 'VERIFY': (622, 0.301)}, 1: {'MINE': (2647, -0.086), 'VERIFY': (2701, 0.141)}, 2: {'MINE': (4928, 0.333), 'VERIFY': (4979, -0.037)}, 3: {'MINE': (6483, 0.036), 'VERIFY': (6090, 0.029)}, 4: {'MINE': (5746, -0.01), 'VERIFY': (5380, -0.147)}, 5: {'MINE': (4212, -0.038), 'VERIFY': (3695, -0.154)}, 6: {'MINE': (2551, -0.219), 'VERIFY': (2192, -0.218)}, 7: {'MINE': (1038, -0.314), 'VERIFY': (827, 0.088)}, 8: {'MINE': (303, -0.131), 'VERIFY': (224, 1.037)}, 9: {'MINE': (105, 1.074), 'VERIFY': (93, -0.983)}}
+[   62s] all P89 M vs market (LIQ) {'MINE': (28549, 0.034, -0.084), 'VERIFY': (26803, -0.04, -0.037), 'HOLDOUT': (14047, -0.112, -0.499)}
+[   62s] P89 after a P89 on t-3..t-1 (PC) {'MINE': (5569, -0.124, -0.352), 'VERIFY': (5147, 0.106, 0.079), 'HOLDOUT': (2676, 0.018, -0.338)}
+[   62s] AMD-like: ladder ∧ count3 ≥ hi3 ∧ breadth ≥ p90 (PC) {'MINE': (175, -0.33, -1.415), 'VERIFY': (78, 0.617, 0.828), 'HOLDOUT': (59, 1.894, 0.528)}
+[   62s] ladder ∧ count3 ≥ hi3 (PC) {'MINE': (547, -0.169, -0.558), 'VERIFY': (390, 0.263, 0.205), 'HOLDOUT': (280, 1.308, 1.04)}
+[   66s] alone vs with P89 {'L34': {'MINE': (0.028, -0.044), 'VERIFY': (0.022, -0.222), 'HOLDOUT': (-0.12, -0.045)}, 'FRI34': {'MINE': (0.114, -0.662), 'VERIFY': (-0.087, 0.116), 'HOLDOUT': (-0.122, -0.631)}, 'HILO': {'MINE': (0.061, 0.049), 'VERIFY': (0.051, 0.242), 'HOLDOUT': (0.145, -0.052)}, 'T9': {'MINE': (-0.018, -0.032), 'VERIFY': (0.053, 0.218), 'HOLDOUT': (0.025, 0.242)}, 'BEST': {'MINE': (-0.032, 0.136), 'VERIFY': (0.005, -0.386), 'HOLDOUT': (-0.035, -1.497)}, 'HL_STRONG': {'MINE': (0.038, 0.102), 'VERIFY': (0.156, -0.248), 'HOLDOUT': (-0.121, 0.525)}, 'U3': {'MINE': (-0.278, -0.258), 'VERIFY': (-0.105, -0.287), 'HOLDOUT': (0.211, -0.187)}, 'PU': {'MINE': (0.008, -0.088), 'VERIFY': (0.04, -0.026), 'HOLDOUT': (-0.152, -0.045)}, 'VBO': {'MINE': (-0.094, 0.033), 'VERIFY': (-0.077, -0.123), 'HOLDOUT': (0.202, 0.084)}, 'G1L': {'MINE': (-0.076, -0.099), 'VERIFY': (-0.156, -0.096), 'HOLDOUT': (0.308, -0.02)}, 'FLY': {'MINE': (-0.06, -0.057), 'VERIFY': (-0.005, -0.127), 'HOLDOUT': (0.034, -0.233)}, 'T2G': {'MINE': (-0.111, -0.037), 'VERIFY': (-0.064, -0.217), 'HOLDOUT': (0.131, -0.172)}, 'G6': {'MINE': (-0.066, -0.426), 'VERIFY': (-0.201, 0.218), 'HOLDOUT': (0.206, 2.046)}}
+[   66s] end
