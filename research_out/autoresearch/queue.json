@@ -774,8 +774,9 @@
   "side": "H1 +1 (first contested-solicitation filing on the CIK in 365 d)",
   "novelty": "grep DEFC14A/DFAN14A/proxy contest → nothing (proxy hits are unrelated wording). Critic: overlap with AR_013 activist 13D (many contests follow a 13D) — must be accepted as a different stage (contest vs stake); check the form list is filed under the SUBJECT CIK (as 13D was) and liquid MINE count ≥ 300.",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-08"
+  "status": "rejected_by_critic",
+  "created": "2026-12-08",
+  "critic": "2026-12-10 REJECTED pre-build: contest filings (PREC14A/DEFC14A/DFAN14A/PREN14A/DEFN14A) ARE listed under the subject CIK, but first-in-365 d episodes give only ~172 liquid MINE events 2004-12 (10-26/yr) < 300 screen floor = sure STOP; no honest way to enlarge."
  },
  {
   "id": "I043",
@@ -790,8 +791,13 @@
   "side": "H1 −1 (event = second distinct-date 5.02 within 90 d, first such cluster in 365 d; 5.02 co-filed with 5.07 annual-meeting results excluded = routine board elections)",
   "novelty": "grep 5.02/departure/CFO → only insider_hist (officer BUYS, different channel). Critic: 5.02 is very common and mixes appointments with departures (metadata cannot separate) → dilution; check event count is not so large the arm ≈ universe.",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-08"
+  "status": "done",
+  "created": "2026-12-08",
+  "critic": "2026-12-10 ACCEPTED (see spec critic): no prior 5.02 use; distinct from Form-4 insider buys; ~3000 MINE events.",
+  "study": "ar_026_exec_turnover_cluster_502",
+  "seal": "1387cfa3b5746f15",
+  "updated": "2026-12-10 22:10",
+  "verdict": "STOP"
  },
  {
   "id": "I044",
@@ -808,5 +814,70 @@
   "priority": 3,
   "status": "queued",
   "created": "2026-12-08"
+ },
+ {
+  "id": "I045",
+  "slug": "frog_in_the_pan",
+  "title": "Frog-in-the-pan: 12-1 winners whose gain came in many small moves (low information discreteness) → out-performance (booster)",
+  "mechanism": "Investors under-react to information that arrives continuously in small amounts (it does not grab attention) more than to discrete jumps; holders who sell a quietly rising stock lose to those who hold while the drift completes. Persists through limited attention and the absence of a salient catalyst for arbitrageurs.",
+  "source": "Da, Gurun & Warachka (2014) RFS 'Frog in the pan: continuous information and momentum' (citation from memory; replicated in international samples)",
+  "data": [
+   "bars_hist_2026_stitched (daily close)"
+  ],
+  "side": "H1 +1 (top 12-1 momentum quintile of the day's liquid cross-section × lowest ID tercile within it, ID = sign(r12-1)·(%neg days − %pos days), weekly formation ≥ 2/month to keep MINE days ≥ 100)",
+  "novelty": "grep frog/discreteness → nothing. Critic: momentum family (RESID_MOM 0/3, CURVE_V1 null, AR_016 monthly-formation day floor) — must be accepted as a path-composition mechanism, not a momentum knob; H1−plain-winner contrast is the actual test.",
+  "priority": 2,
+  "status": "rejected_by_critic",
+  "created": "2026-12-10",
+  "critic": "2026-12-10 REJECTED: grep 'frog' → xibli_strain_v1 already measured path smoothness U (Da-Gurun-Warachka) and STRAIN U came out reversed; a momentum-conditioned cut would be a knob of a closed arm."
+ },
+ {
+  "id": "I046",
+  "slug": "intra_industry_transfer_overreaction",
+  "title": "Late announcers whose price co-moved with early same-industry earnings announcers → reversal at own report (Thomas-Zhang)",
+  "mechanism": "When early reporters in an industry announce, investors extrapolate the news to not-yet-reported peers and over-react; the late announcer's own report corrects the over-reaction. Who loses: traders who bid up/down late peers on the early peers' news. Persists because the correction is spread across many small firms around their own dates.",
+  "source": "Thomas & Zhang (2008) JAR 'Overreaction to intra-industry information transfers?'; Foster (1981) JAE (citations from memory)",
+  "data": [
+   "submissions.zip 8-K item 2.02 filingDate (earnings release dates, 2004-08+)",
+   "company sic",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (late announcer: own 2.02 still pending, ≥ 3 same-SIC3 peers reported in the quarter, own return over the peers' window in the top quintile → veto entered the session before its expected report date is NOT allowed (date unknown) → entry the session after own 2.02); design must be fixed pre-seal",
+  "novelty": "cross-firm, opposite sign to AR_003 industry lead-lag continuation; different trigger (peer earnings dates). Critic: EARN_E123 / earnings-proximity are own-firm only; check own-report timing is causal (event after own filingDate).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-10"
+ },
+ {
+  "id": "I047",
+  "slug": "sec_comment_letter_release",
+  "title": "Public release of an SEC comment-letter correspondence (UPLOAD/CORRESP) on a 10-K → under-performance (veto)",
+  "mechanism": "SEC staff comments flag disclosure/accounting weaknesses; insiders know months before the public release (Dechow-Lawrence-Ryans 2016) and outside holders discount the issues only as they resurface in restatements or revisions. Persists through the low salience of EDGAR correspondence.",
+  "source": "Dechow, Lawrence & Ryans (2016) TAR 'SEC comment letters and insider sales'; Cassell, Dreher & Myers (2013) (citations from memory)",
+  "data": [
+   "submissions.zip forms UPLOAD/CORRESP + filingDate (public dissemination date; released from 2005)"
+  ],
+  "side": "H1 −1 (first UPLOAD release in 365 d)",
+  "novelty": "grep CORRESP/comment letter → nothing. Critic: filing-event family 11 tries 0 candidates; release is ≥ 20 business days after review completion (old news) → mechanism weak; check filingDate = public date in submissions.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-10"
+ },
+ {
+  "id": "I048",
+  "slug": "industry_ipo_competition",
+  "title": "Incumbents of an industry hit by an IPO wave (≥ 2 new listings in the same SIC3 within 90 d) → under-performance (veto)",
+  "mechanism": "Newly public rivals arrive with fresh capital, an information advantage from the IPO process and aggressive growth; incumbents' margins and market share erode, but investors price the competitive threat slowly. Holders of incumbents lose to the new entrants' capital. Persists because IPO waves are read as sector 'validation' (positive sentiment) rather than as competition.",
+  "source": "Hsu, Reed & Rocholl (2010) JF 'The new game in town: competitive effects of IPOs'; Chemmanur & He (2011) (citations from memory)",
+  "data": [
+   "submissions.zip form 424B4/S-1 first filing + sic (new registrants)",
+   "bars_hist_2026_stitched first bar of a chain",
+   "cik_map"
+  ],
+  "side": "H1 −1 (liquid incumbents ≥ 250 bars old in a SIC3 with ≥ 2 first-listing IPO chains in the prior 90 days; one event per incumbent per 63 sessions)",
+  "novelty": "grep Hsu/competitive/IPO wave → nothing; cross-firm. Critic: I036 found the CIK map covers only ~40 % of new chains → IPO counts undercounted (noise, not bias?); AR_019 SEO used issuer side only; must check MINE events/days and year spread (1999-2000 outside window; 2004-07 + 2010-12 waves).",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-10"
  }
 ]

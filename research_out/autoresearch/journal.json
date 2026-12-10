@@ -741,5 +741,27 @@
   "verify": null,
   "wealth": 0.003338,
   "minutes": 1.3
+ },
+ {
+  "at": "2026-12-10 22:10",
+  "study": "ar_026_exec_turnover_cluster_502",
+  "name": "AR_026_EXEC_TURNOVER_CLUSTER_502",
+  "idea_id": "I043",
+  "question": "When a company files its second separate 8-K Item 5.02 (officer/director departure or appointment) within 90 days — a cluster of leadership changes — does the stock, bought at the open of the second session after the filing date, under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_TURMOIL": "STOP"
+  },
+  "mine": {
+   "H1_TURMOIL": {
+    "delta": -0.017,
+    "p_block": 0.45811,
+    "years_sign": "4/9",
+    "n": 2937
+   }
+  },
+  "verify": null,
+  "wealth": 0.003338,
+  "minutes": 1.3
  }
 ]
