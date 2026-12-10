@@ -1,0 +1,8 @@
+[   42s] frame ready
+[   42s] breaks in the universe 195039 | up / down 109364 85675
+[   42s] swing MINE up {"n": 44504, "days": 2136, "adj_by_tercile": {"0": 0.14, "1": 0.047, "2": -0.187}, "weak_minus_strong": 0.327, "weak_S1030_raw_excess": -0.08, "strong_S1030_raw_excess": -0.406, "years_pos": "6/9", "day_bound": 0.081}
+[   42s] swing MINE down {"n": 35259, "days": 2118, "adj_by_tercile": {"0": 0.304, "1": 0.072, "2": -0.376}, "weak_minus_strong": 0.68, "weak_S1030_raw_excess": -0.082, "strong_S1030_raw_excess": -0.761, "years_pos": "8/9", "day_bound": 0.326}
+[   43s] swing VERIFY up {"n": 42391, "days": 2175, "adj_by_tercile": {"0": 0.05, "1": 0.027, "2": -0.076}, "weak_minus_strong": 0.126, "weak_S1030_raw_excess": 0.117, "strong_S1030_raw_excess": -0.009, "years_pos": "7/9", "day_bound": -0.142}
+[   43s] swing VERIFY down {"n": 31352, "days": 2127, "adj_by_tercile": {"0": 0.334, "1": 0.118, "2": -0.451}, "weak_minus_strong": 0.785, "weak_S1030_raw_excess": -0.06, "strong_S1030_raw_excess": -0.845, "years_pos": "8/9", "day_bound": 0.414}
+[   43s] swing PROD up {"n": 21676, "days": 1120, "adj_by_tercile": {"0": 0.488, "1": 0.057, "2": -0.543}, "weak_minus_strong": 1.031, "weak_S1030_raw_excess": 1.167, "strong_S1030_raw_excess": 0.136, "years_pos": "5/5", "day_bound": 0.508}
+[   43s] swing PROD down {"n": 18652, "days": 1102, "adj_by_tercile": {"0": 0.437, "1": 0.072, "2": -0.508}, "weak_minus_strong": 0.944, "weak_S1030_raw_excess": -0.494, "strong_S1030_raw_excess": -1.439, "years_pos": "5/5", "day_bound": 0.333}

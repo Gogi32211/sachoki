@@ -1,0 +1,8 @@
+[   42s] frame ready
+[   42s] exits in the universe 52043 | by src {'hist': 40587, 'massive': 11456}
+[   42s] box MINE up {"n": 11523, "days": 1900, "adj_by_tercile": {"0": 0.171, "1": 0.028, "2": -0.199}, "weak_minus_strong": 0.37, "weak_S1030_raw_excess": 0.076, "strong_S1030_raw_excess": -0.294, "years_pos": "7/9", "day_bound": -0.005}
+[   42s] box MINE down {"n": 9367, "days": 1605, "adj_by_tercile": {"0": 0.332, "1": -0.022, "2": -0.31}, "weak_minus_strong": 0.642, "weak_S1030_raw_excess": 0.024, "strong_S1030_raw_excess": -0.618, "years_pos": "7/9", "day_bound": 0.1}
+[   42s] box VERIFY up {"n": 11165, "days": 1972, "adj_by_tercile": {"0": 0.208, "1": -0.047, "2": -0.16}, "weak_minus_strong": 0.368, "weak_S1030_raw_excess": 0.25, "strong_S1030_raw_excess": -0.118, "years_pos": "7/9", "day_bound": -0.069}
+[   42s] box VERIFY down {"n": 8215, "days": 1642, "adj_by_tercile": {"0": 0.305, "1": -0.039, "2": -0.266}, "weak_minus_strong": 0.571, "weak_S1030_raw_excess": -0.198, "strong_S1030_raw_excess": -0.77, "years_pos": "7/9", "day_bound": -0.042}
+[   42s] box PROD up {"n": 6161, "days": 1015, "adj_by_tercile": {"0": 0.149, "1": 0.214, "2": -0.362}, "weak_minus_strong": 0.511, "weak_S1030_raw_excess": 1.008, "strong_S1030_raw_excess": 0.497, "years_pos": "3/5", "day_bound": -0.233}
+[   42s] box PROD down {"n": 5295, "days": 888, "adj_by_tercile": {"0": 0.569, "1": 0.109, "2": -0.676}, "weak_minus_strong": 1.245, "weak_S1030_raw_excess": -0.498, "strong_S1030_raw_excess": -1.743, "years_pos": "5/5", "day_bound": 0.303}
