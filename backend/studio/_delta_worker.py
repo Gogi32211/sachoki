@@ -123,6 +123,22 @@ def main():
     except Exception as e:
         res["ub_sig"] = {"error": str(e)[:200]}
 
+    # Keep `bars` ordered by (ticker, date, universe) — studio/sort_bars.py (2026-12-10): appends since the last order put
+    # one ticker into 14-16 row groups of 444 columns and a Superchart ticker switch read 2-4 GB from the USB SSD.
+    # Transactional and verified (rows, columns, fingerprint of every row); a failure rolls back and the night goes on.
+    if os.environ.get("STUDIO_SORT_BARS", "1") != "0":
+        try:
+            from studio.sort_bars import sort_bars
+            c = get_conn(read_only=False)
+            try:
+                res["sort_bars"] = sort_bars(c, temp_dir=os.path.join(os.path.dirname(os.path.abspath(tgt)), "sort_tmp"))
+            finally:
+                c.close()
+            print(f"[delta_worker] bars re-ordered: {res['sort_bars']}", flush=True)
+        except Exception as e:
+            res["sort_bars"] = {"error": str(e)[:300]}
+            print(f"[delta_worker] bars re-order skipped: {e}", flush=True)
+
     # force a checkpoint so the staging .duckdb is self-contained (no lingering .wal)
     # before the parent swaps it over the live DB.
     try:

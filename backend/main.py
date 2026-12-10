@@ -5717,7 +5717,11 @@ def api_atr_forecast(ticker: str):
 _BAR_SIGNALS_WARMUP = 600   # extra history bars computed but not returned (EMA200 weight of seed ≈ e^-6)
 
 
+from duck_reuse import reuse_connections as _reuse_duck_connections   # noqa: E402  (2026-12-10: one DuckDB connection per file per call)
+
+
 @app.get("/api/bar_signals/{ticker}")
+@_reuse_duck_connections
 def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str = "sp500",
                     _df=None, _last_only=False):
     """Per-bar signal matrix for SuperChart view.
