@@ -477,10 +477,11 @@ echo "──── 🛤 PATH store  ($(date '+%T')) ────"
 # ── 🧩 STRUCT store (2026-12-06) ─────────────────────────────────────────────────────────────────────────────────────
 # The Superchart 🧩 Struct marks (▭ base exit · △ triangle · ╲ sloped line; STRUCT v2 causal = TradingView '261206 Structure
 # Confluence') for every ticker and day → data/struct_signals.parquet, read by the Superchart 🧩 STRUCT row and the Ultra 🧩 filters.
-# Reads only the 1D Studio bars. ~20 min with 4 workers, so it runs LAST (it was after RITA and pushed every later stage back);
+# Reads only the 1D Studio bars. Full ~15 min (8 workers); EXACT INCREMENTAL since 2026-12-10 (data/struct_cache: _base_at answers
+# reused up to each ticker's first changed bar, 100-ticker fail-closed parity → full on any mismatch) ~3-4 min. Runs LAST;
 # until it finishes the Superchart row computes live and the Ultra filters show yesterday. Non-fatal, display layer.
 echo "──── 🧩 STRUCT store  ($(date '+%T')) ────"
-( cd "$ROOT/backend" && set -o pipefail && nice -n 10 .venv/bin/python struct_signals.py build 8 2>&1 | tail -2 ) \
+( cd "$ROOT/backend" && set -o pipefail && nice -n 10 .venv/bin/python struct_signals.py build 8 2>&1 | grep -v "^  1[dw] [0-9]*/" | tail -6 ) \
   || echo "  ⚠ STRUCT store failed (Superchart computes live, Ultra 🧩 filters show the previous day)"
 
 # ── FINAL STATUS ──────────────────────────────────────────────────────────────────────────────

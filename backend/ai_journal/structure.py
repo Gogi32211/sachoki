@@ -107,12 +107,12 @@ TRI_TOUCH = 8      # △ touches of both lines (Triangles tab 6): 6 → 6.2 mark
 BOX_COOL = 20      # a same-direction box exit within 20 bars of the last one is not a new mark (exit, back in, out again)
 
 
-def box_causal(h, l, c, atr, cfg=BOX_CFG):
+def box_causal(h, l, c, atr, cfg=BOX_CFG, base_fn=None):
     """▭ = ai_journal.bases.track_causal (the Bases-tab detector at every bar, tracked causally — see its docstring).
-    Returns (bases, exits)."""
+    Returns (bases, exits). base_fn: the nightly store's memo of bases._base_at (None = compute every bar)."""
     from .bases import track_causal, _pivots
     pl, ph = _pivots(l, cfg["k"], False), _pivots(h, cfg["k"], True)
-    return track_causal(h, l, c, atr, pl, ph, cfg, cool=BOX_COOL)
+    return track_causal(h, l, c, atr, pl, ph, cfg, cool=BOX_COOL, base_fn=base_fn)
 
 
 def tri_causal(h, l, c, atr, k=TRI_K, min_len=TRI_MIN_LEN, max_len=TRI_MAX_LEN, last_j=TRI_LAST_J, min_touch=None):

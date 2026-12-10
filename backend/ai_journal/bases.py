@@ -451,7 +451,7 @@ def scan(tf: str = "1d", recent: int | None = None, as_of: str | None = None) ->
 COOL = 20      # a same-direction exit ≤ 20 bars after the last MARKED one is not a new mark (exit, back in, out again)
 
 
-def track_causal(h, l, c, atr, pl, ph, cfg: dict, cool: int = COOL):
+def track_causal(h, l, c, atr, pl, ph, cfg: dict, cool: int = COOL, base_fn=None):
     """The bases, CAUSALLY (2026-12-06 — the same tracking as the 🧩 Struct layer and the TradingView script
     "261206 Structure Confluence"): _base_at at EVERY bar; a detection that overlaps the tracked base (≥ 50 % of the shorter box,
     or floor and ceiling within 1.5 ATR) continues it and the longest box seen is its exit box; a bar without a detection that
@@ -459,13 +459,16 @@ def track_causal(h, l, c, atr, pl, ph, cfg: dict, cool: int = COOL):
     structure seen again and are ignored until a close is back inside that box. Nothing is revised later.
     Returns (bases, marks): bases = [{first, last, rep, latest, rep0, exit: (i, 'up'|'down') | None}] oldest first (a base without an
     exit that is not the last one was replaced by a different box); marks = the exits, minus a same-direction exit ≤ cool bars
-    after the last marked one."""
+    after the last marked one.
+    base_fn: replaces _base_at (same signature) — the nightly 🧩 STRUCT store passes a memo of last night's results (_base_at at
+    bar t depends only on bars ≤ t); None = _base_at (the chart / live path)."""
     n = len(c)
     cur, bases, exits, gone = None, [], [], None
     last_mark = {"up": -10 ** 9, "down": -10 ** 9}
     ovl = lambda b, r: min(b["t"], r["t"]) - max(b["s"], r["s"]) >= 0.5 * min(b["t"] - b["s"], r["t"] - r["s"])
+    bfn = base_fn or _base_at
     for t in range(cfg["min_len"] - 1, n):
-        b = _base_at(h, l, c, atr, pl, ph, t, cfg)
+        b = bfn(h, l, c, atr, pl, ph, t, cfg)
         if gone is not None and gone["floor"] - gone["tol"] <= c[t] <= gone["ceil"] + gone["tol"]:
             gone = None                                  # price is back inside the exited box → it may be a base again
         if b is not None and cur is None and gone is not None and ovl(b, gone):
