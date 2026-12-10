@@ -484,6 +484,17 @@ echo "──── 🧩 STRUCT store  ($(date '+%T')) ────"
 ( cd "$ROOT/backend" && set -o pipefail && nice -n 10 .venv/bin/python struct_signals.py build 8 2>&1 | grep -v "^  1[dw] [0-9]*/" | tail -6 ) \
   || echo "  ⚠ STRUCT store failed (Superchart computes live, Ultra 🧩 filters show the previous day)"
 
+# ── 🗂 intraday DB re-order, WEEKLY on Saturday (2026-12-10, user "ki, 3 da 4 gaakete") ─────────────────────────────────
+# update_intraday_db.py rewrites an overlap window IN PLACE every night, so each day lands in row groups that hold every
+# ticker; one ticker had spread over 16 / 36 / 72 row groups of 4h / 1h / 15m and a Superchart switch read ~1 GB from them.
+# studio/sort_intraday.py: copy → re-order by (ticker, date, universe) keeping the DDL / PRIMARY KEY / index, verified
+# (rows, columns, constraints, sum(hash(row))) → live unchanged check → atomic replace. Non-fatal: a failure leaves the store as it was.
+if [ "$(date +%u)" = "6" ]; then
+  echo "──── 🗂 intraday re-order 4h·1h·15m (weekly)  ($(date '+%T')) ────"
+  ( cd "$ROOT/backend" && set -o pipefail && taskpolicy -t2 -l2 nice -n 10 .venv/bin/python -m studio.sort_intraday 4h 1h 15m 2>&1 | tail -3 ) \
+    || echo "  ⚠ intraday re-order failed (stores untouched)"
+fi
+
 # ── FINAL STATUS ──────────────────────────────────────────────────────────────────────────────
 # One unambiguous word, because "DONE" next to a skipped critical branch is how 2026-09-22 read.
 if [ "$FAILED" = "1" ]; then

@@ -5720,7 +5720,6 @@ _BAR_SIGNALS_WARMUP = 600   # extra history bars computed but not returned (EMA2
 from duck_reuse import reuse_connections as _reuse_duck_connections   # noqa: E402  (2026-12-10: one DuckDB connection per file per call)
 
 
-@app.get("/api/bar_signals/{ticker}")
 @_reuse_duck_connections
 def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str = "sp500",
                     _df=None, _last_only=False):
@@ -7941,6 +7940,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result
+
+
+@app.get("/api/bar_signals/{ticker}")
+def api_bar_signals_route(ticker: str, tf: str = "1d", bars: int = 150, universe: str = "sp500"):
+    """HTTP route of the Superchart matrix (2026-12-10): the same JSON as api_bar_signals, kept by bar_signals_cache until
+    today's date, the input files or the Massive OHLCV change. Internal callers keep calling api_bar_signals directly."""
+    import bar_signals_cache
+    return bar_signals_cache.serve(ticker, tf, bars, universe)
 
 
 # ── Stock Stat — bulk per-bar signal CSV for entire universe ──────────────────
