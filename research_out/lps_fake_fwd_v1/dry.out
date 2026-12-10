@@ -1,0 +1,5 @@
+[    3s] lake rows in range 7455180 | lake last day 2025-10-28
+[  573s] box exits on liquid-500 days 11647 | fake re-entries up / down 1877 1830
+[  576s] H2_booster_spring_LPS {'n': 166, 'days': 119, 'tickers': 127, 'mean_PC': 1.194, 'median_PC': 0.619, 'raw_mean': 3.131, 'M_vs_market': 1.437, 'bound': 0.196, 'day_bound': -0.282, 'yearly': {'2023': 0.594, '2024': 1.522, '2025': 1.565}, 'verdict': 'DRY (no verdict) — would be SUPPORTED'}
+[  576s] H1_veto_upthrust_LPS {'n': 223, 'days': 153, 'tickers': 142, 'mean_PC': -1.683, 'median_PC': -0.861, 'raw_mean': -0.274, 'M_vs_market': -1.403, 'bound': -0.57, 'day_bound': -0.434, 'yearly': {'2023': -1.744, '2024': -0.883, '2025': -3.248}, 'verdict': 'DRY (no verdict) — would be SUPPORTED'}
+[  576s] end
