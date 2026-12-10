@@ -8,9 +8,9 @@ overlap window IN PLACE, so every day lands in mixed row groups: ODFL sat in 16 
 
 HOW — the same pattern as the nightly 1D swap, per file:
   1. copy live → <file>.sortswap          (the backend keeps reading the live file)
-  2. in the copy, ONE transaction: CREATE TABLE bars__sorted with the ORIGINAL DDL (PRIMARY KEY, NOT NULL kept),
-     INSERT … SELECT * ORDER BY ticker, date, universe, compare rows / columns / sum(hash(row)) with the original,
-     DROP the original, RENAME, re-create every index of the table from its own SQL; any difference → ROLLBACK
+  2. in the copy: CREATE TABLE bars__sorted AS SELECT * … ORDER BY ticker, date, universe; add back NOT NULL and the
+     PRIMARY KEY (one bulk build), compare rows / columns (+ nullability) / constraints / sum(hash(row)) with the original,
+     DROP the original, RENAME, re-create every index from its own SQL; any difference → the copy is deleted
   3. CHECKPOINT; abort if the copy left a .wal
   4. abort if the live file changed meanwhile (mtime / size / a .wal) — the live file is never written by this script
   5. os.replace(copy → live)
@@ -42,41 +42,47 @@ def _cons(con, table):
     return sorted(r[0] for r in con.execute("SELECT constraint_text FROM duckdb_constraints() WHERE table_name = ?", [table]).fetchall())
 
 
-def sort_table(con, table: str = "bars", order: str = ORDER, memory_limit: str = "5GB", threads: int = 6,
+def sort_table(con, table: str = "bars", order: str = ORDER, memory_limit: str = "5GB", threads: int = 4,
                temp_dir: str | None = None) -> dict:
-    """Re-order `table` in place keeping its exact DDL, constraints and indexes (one transaction, verified)."""
+    """Re-order `table` keeping its exact columns, constraints and indexes (verified). Runs on a COPY of the live file
+    (sort_file) — that copy, not a transaction, is the safety net: on any failure it is deleted and the live file is untouched.
+    The ordered table is built WITHOUT constraints (CREATE TABLE AS … ORDER BY: a sort that spills to disk), then NOT NULL and
+    the PRIMARY KEY are added in one bulk build (ALTER TABLE) and the other indexes re-created from their own SQL. Inserting
+    row by row into a table that already has its PRIMARY KEY grew the key index in memory and ran out of it on 1h / 15m
+    (2026-12-10; 4h with 7.7 M rows had fitted)."""
     t0 = time.time()
     con.execute(f"SET memory_limit='{memory_limit}'"); con.execute(f"SET threads={int(threads)}")
     con.execute("SET preserve_insertion_order = true")
     if temp_dir:
         os.makedirs(temp_dir, exist_ok=True); con.execute(f"SET temp_directory='{temp_dir}'")
-    ddl = con.execute("SELECT sql FROM duckdb_tables() WHERE table_name = ?", [table]).fetchone()[0]
     idx = [r[0] for r in con.execute("SELECT sql FROM duckdb_indexes() WHERE table_name = ?", [table]).fetchall()]
+    cons = con.execute("SELECT constraint_type, constraint_column_names FROM duckdb_constraints() WHERE table_name = ?", [table]).fetchall()
+    known = {"PRIMARY KEY", "NOT NULL"}
+    if any(t not in known for t, _ in cons):
+        raise RuntimeError(f"constraint types this script does not rebuild: {sorted({t for t, _ in cons} - known)}")
+    nn = [c[0] for t, c in cons if t == "NOT NULL"]
+    pk = [c for t, c in cons if t == "PRIMARY KEY"]
     tmp = f"{table}__sorted"
-    ddl_tmp, k = re.subn(rf"^CREATE TABLE {re.escape(table)}\s*\(", f"CREATE TABLE {tmp}(", ddl.strip())
-    if k != 1:
-        raise RuntimeError(f"unexpected DDL head: {ddl[:80]}")
     n0, h0 = _fp(con, table); c0 = _cols(con, table); k0 = _cons(con, table)
-    con.execute("BEGIN TRANSACTION")
-    try:
-        con.execute(f"DROP TABLE IF EXISTS {tmp}")
-        con.execute(ddl_tmp)
-        con.execute(f"INSERT INTO {tmp} SELECT * FROM {table} ORDER BY {order}")
-        n1, h1 = _fp(con, tmp); c1 = _cols(con, tmp); k1 = _cons(con, tmp)
-        if (n1, h1) != (n0, h0) or c1 != c0 or k1 != k0:
-            raise RuntimeError(f"sorted copy differs: rows {n0}→{n1}, fingerprint {h0 == h1}, columns {c0 == c1}, constraints {k0 == k1}")
-        con.execute(f"DROP TABLE {table}")
-        con.execute(f"ALTER TABLE {tmp} RENAME TO {table}")
-        for s in idx:
-            con.execute(s)
-        con.execute("COMMIT")
-    except Exception:
-        con.execute("ROLLBACK")
-        raise
+    con.execute(f"DROP TABLE IF EXISTS {tmp}")
+    con.execute(f"CREATE TABLE {tmp} AS SELECT * FROM {table} ORDER BY {order}")
+    t_sort = time.time() - t0
+    for col in nn:
+        con.execute(f'ALTER TABLE {tmp} ALTER COLUMN "{col}" SET NOT NULL')
+    for cols in pk:
+        con.execute(f"ALTER TABLE {tmp} ADD PRIMARY KEY ({', '.join(chr(34) + x + chr(34) for x in cols)})")
+    n1, h1 = _fp(con, tmp); c1 = _cols(con, tmp); k1 = _cons(con, tmp)
+    if (n1, h1) != (n0, h0) or c1 != c0 or k1 != k0:
+        raise RuntimeError(f"sorted copy differs: rows {n0}→{n1}, fingerprint {h0 == h1}, columns {c0 == c1}, constraints {k0} → {k1}")
+    con.execute(f"DROP TABLE {table}")
+    con.execute(f"ALTER TABLE {tmp} RENAME TO {table}")
+    for s in idx:
+        con.execute(s)
     after = sorted(r[0] for r in con.execute("SELECT sql FROM duckdb_indexes() WHERE table_name = ?", [table]).fetchall())
-    if after != sorted(idx):
-        raise RuntimeError(f"indexes differ after the swap: {idx} → {after}")
-    return {"table": table, "rows": int(n0), "columns": len(c0), "indexes": len(idx), "seconds": round(time.time() - t0, 1)}
+    if after != sorted(idx) or _cons(con, table) != k0:
+        raise RuntimeError(f"indexes / constraints differ after the swap: {idx} → {after}")
+    return {"table": table, "rows": int(n0), "columns": len(c0), "indexes": len(idx), "sort_s": round(t_sort, 1),
+            "seconds": round(time.time() - t0, 1)}
 
 
 def sort_file(live: str, test_copy: bool = False) -> dict:
