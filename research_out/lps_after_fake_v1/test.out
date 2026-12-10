@@ -1,0 +1,12 @@
+[   41s] frame ready
+[   42s] events 20973 | fake_up 1787 | fake_down 2183 | base 17107
+[   42s] H1 {'MINE': (684, -0.058, 0.21, '3/9'), 'VERIFY': (668, -0.559, -0.451, '2/9'), 'HOLDOUT': (390, -0.232, -0.715, '2/5')} | cov {'MINE': 1.0, 'VERIFY': 1.0, 'HOLDOUT': 1.0} | pooled -0.306 bb -0.858 db -0.816 → STOP (first test)
+[   42s]    M vs market {'MINE': (-0.118, 0.289), 'VERIFY': (-0.358, -0.211), 'HOLDOUT': (-0.265, -1.397)} | Book60 PC {'MINE': -0.076, 'VERIFY': -0.826, 'HOLDOUT': 0.342} | bands VERIFY {'<21': [0.542, 57], '21-89': [-0.729, 391], '>=89': [-0.543, 220]}
+[   43s] H2 {'MINE': (985, -0.459, -0.324, '4/9'), 'VERIFY': (769, 0.28, 0.431, '6/9'), 'HOLDOUT': (384, 1.025, 0.403, '4/5')} | cov {'MINE': 1.0, 'VERIFY': 1.0, 'HOLDOUT': 1.0} | pooled -0.135 bb -0.639 db -0.541 → STOP (first test)
+[   43s]    M vs market {'MINE': (-0.567, -0.395), 'VERIFY': (0.438, 0.539), 'HOLDOUT': (1.045, 0.438)} | Book60 PC {'MINE': -0.829, 'VERIFY': 1.448, 'HOLDOUT': 3.807} | bands VERIFY {'<21': [1.87, 53], '21-89': [-0.19, 416], '>=89': [0.651, 300]}
+[   43s] LPS base vs market {'MINE': (7022, 0.035), 'VERIFY': (6533, 0.167), 'HOLDOUT': (3260, 0.036)}
+[   43s] held_up before LPS {'MINE': (962, -0.07), 'VERIFY': (1149, -0.632), 'HOLDOUT': (523, 0.425)}
+[   43s] held_down before LPS {'MINE': (821, -0.599), 'VERIFY': (615, -0.583), 'HOLDOUT': (399, 0.931)}
+[   43s] fake UP at its re-entry bar {'MINE': (3243, -0.131), 'VERIFY': (3090, -0.25), 'HOLDOUT': (1914, -0.598)}
+[   43s] fake DOWN at its re-entry bar {'MINE': (3521, 0.18), 'VERIFY': (3297, 0.003), 'HOLDOUT': (1786, -0.055)}
+[   43s] end
