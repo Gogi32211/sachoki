@@ -3,8 +3,8 @@
 Design (user-approved):
   • a random liquid-500 bar from 2004-01 … 2021-11 (data/blind_replay/pool.parquet, blind_replay_pool.py); stratum 50/50:
     any bar · a bar with a hist Edge fire;
-  • view arm 50/50: A = clean chart (candles, volume, EMA 9/20/50/89/200) · B = the same + Superchart marks (T/Z, P, L, VABS,
-    HILO, U3, G1L, FLY, ▽△ HL, Edge fires);
+  • view arm 50/50: A = clean chart (candles, volume, EMA 9/20/50/89/200) · B = the same + the Superchart's main rows (T/Z · P/D ·
+    L · VABS/ULT · U/DN · GOG/combo · B/F · ▽△/Wyckoff · RITA · Edge, bullish and bearish; Edge fires also as arrows on the candles);
   • ticker, dates and price level hidden (prices rebased so the last close = 100, volume relative to its window median);
   • the FUTURE NEVER LEAVES THE SERVER before the decision is stored; a chart within ±60 bars of an earlier one on the same
     ticker is never shown again;
@@ -28,25 +28,49 @@ _C: dict = {}
 
 
 def _marks_spec(names):
-    """(atom, label, order) for arm B."""
-    out = []
-    for nm in names:
-        if nm.startswith("sig_t") and nm[5:].rstrip("g").isdigit() or nm in ("sig_t1g", "sig_t2g"):
-            out.append((nm, nm[4:].upper(), 0))
-        elif nm.startswith("sig_z") and (nm[5:].rstrip("g").isdigit()):
-            out.append((nm, nm[4:].upper(), 0))
-    out += [("sig_p2", "P2", 1), ("sig_p3", "P3", 1), ("sig_p50", "P50", 1), ("sig_p89", "P89", 1),
-            ("l_sig:L34", "L34", 2), ("l_sig:L46", "L46", 2), ("sig_best", "BEST", 3), ("sig_clm", "CLM", 3), ("sig_fri34", "F34", 3),
-            ("v4:hilo_buy", "HILO↑", 4), ("U/DN:U3", "U3", 4), ("GOG:G1L", "G1L", 4), ("sig_fly_abcd", "FLY", 4),
-            ("T|▽△|HL💪🏆 <10%", "HL💪", 4), ("T|▽△|HL💪🏆 +10%+", "HL💪", 4)]
+    """(atom, label, row) for arm B — the Superchart's main rows, bullish and bearish alike.
+    rows: 0 T/Z · 1 P/D · 2 L (+FRI) · 3 VABS / ULT · 4 U/DN · 5 GOG / combo · 6 B/F · 7 ▽△ / Wyckoff · 8 RITA · 9 Edge"""
+    L_LAB = {"PRE_PUMP": "PUMP", "CCI_READY": "CCI", "CCI_0_RETEST_OK": "CCI0", "FUCHSIA_RH": "FRH", "FUCHSIA_RL": "FRL",
+             "BO_UP": "BO↑", "BO_DN": "BO↓", "BE_UP": "BE↑", "BE_DN": "BE↓", "BX_UP": "BX↑", "BX_DN": "BX↓"}
+    VABS = {"sig_best": "BEST", "sig_strong": "STR", "sig_abs": "ABS", "sig_clm": "CLM", "sig_ns_vabs": "NS", "sig_nd_vabs": "ND",
+            "sig_sc": "SC", "sig_bc": "BC"}
+    COMBO_SKIP = {"combo_sig:CONSO", "combo_sig:UM"}                    # on a third / a tenth of all bars — noise in a row
+    WYC = {"wyc_phase:SPRING": "SPRING", "wyc_phase:SOS": "SOS", "wyc_phase:UTAD": "UTAD", "wyc_phase:ACC_TR": "ACC", "wyc_phase:DIST_TR": "DIST"}
+    TRI = {"T|▽△|v=rev": "rev", "T|▽△|v=shake": "shake", "T|▽△|HL💪🏆 <10%": "HL💪", "T|▽△|HL💪🏆 +10%+": "HL💪",
+           "T|▽△|LL💪🏆 >−10%": "LL💪", "T|▽△|LL💪🏆 −10%-": "LL💪"}
     fam = (("Coil-Floor", "CF"), ("Washout", "WSH"), ("Zone-Retest", "ZRT"), ("ZRT", "ZRT"), ("QZ-Capit", "QZC"), ("RTB-Base", "RTB"),
            ("Parabola", "PAR"), ("Atomic", "ATM"), ("G3", "G3"), ("P55", "P55"), ("D+L1", "DL1"), ("Spring", "SPR"), ("L43", "L43"),
            ("Cluster", "CLU"), ("Confluence", "CNF"), ("DualReclaim", "DR"), ("RSI-Div", "DIV"), ("StopVol", "SVC"), ("H1-bottom", "H1B"),
            ("HighBase", "HB15"), ("Engulf", "ENG"), ("FailedBear", "FBT"), ("Z11-T11", "Z11"), ("T1-CapBounce", "CAP"))
+    out = []
     for nm in names:
-        if nm.startswith("EDGE:"):
-            lab = next((s for k, s in fam if k in nm), nm[5:9])
-            out.append((nm, "E·" + lab, 5))
+        tail = nm[5:]
+        if nm[:5] in ("sig_t", "sig_z") and tail.rstrip("g").isdigit():
+            out.append((nm, nm[4:].upper(), 0))
+        elif nm[:5] in ("sig_p", "sig_d") and tail.isdigit():
+            out.append((nm, nm[4:].upper(), 1))
+        elif nm.startswith("l_sig:"):
+            out.append((nm, L_LAB.get(nm[6:], nm[6:]), 2))
+        elif nm in ("sig_fri34", "sig_fri43", "sig_fri64"):
+            out.append((nm, "F" + nm[-2:], 2))
+        elif nm in VABS:
+            out.append((nm, VABS[nm], 3))
+        elif nm.startswith("ult_sig:"):
+            out.append((nm, nm[8:], 3))
+        elif nm.startswith("U/DN:"):
+            out.append((nm, nm[5:], 4))
+        elif nm.startswith("GOG:") or (nm.startswith("combo_sig:") and nm not in COMBO_SKIP):
+            out.append((nm, nm.split(":", 1)[1], 5))
+        elif nm[:5] in ("sig_b", "sig_f") and tail.isdigit():
+            out.append((nm, nm[4:].upper(), 6))
+        elif nm in TRI:
+            out.append((nm, TRI[nm], 7))
+        elif nm in WYC:
+            out.append((nm, WYC[nm], 7))
+        elif nm.startswith("RITA:"):
+            out.append((nm, nm[5:], 8))
+        elif nm.startswith("EDGE:"):
+            out.append((nm, "E·" + next((s for k, s in fam if k in nm), nm[5:9]), 9))
     return out
 
 
@@ -109,7 +133,7 @@ def _labels(env, s, t0, t1):
         r = env["st"].atom_rows(atom); a = np.searchsorted(r, s + t0); b = np.searchsorted(r, s + t1, side="right")
         for x in r[a:b]:
             out.setdefault(int(x - s - t0), []).append((order, lab))
-    return {k: sorted(set(v)) for k, v in out.items()}                  # [(row, label)], row 0 T/Z · 1 P · 2 L · 3 VABS · 4 other · 5 Edge
+    return {k: sorted(set(v)) for k, v in out.items()}                  # [(row, label)] — rows as in _marks_spec
 
 
 def _pick(S):

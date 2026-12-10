@@ -10,14 +10,16 @@ const BASE = import.meta.env.VITE_API_URL || ''
 const T0 = 1_000_000_000, DAY = 86400
 const tOf = (i) => T0 + (i + 1000) * DAY                       // fake, evenly spaced times — no real dates reach the browser
 const EMA_COL = { 9: '#7dd3fc', 20: '#a5b4fc', 50: '#fcd34d', 89: '#f9a8d4', 200: '#cbd5e1' }
-const ROWS = [['0', 'T/Z'], ['1', 'P'], ['2', 'L'], ['3', 'VABS'], ['4', 'other'], ['5', 'Edge']]
+const ROWS = [['0', 'T/Z', 26], ['1', 'P/D', 28], ['2', 'L', 30], ['3', 'VABS', 36], ['4', 'U/DN', 26], ['5', 'GOG·combo', 40],
+              ['6', 'B/F', 26], ['7', '▽△·wyc', 40], ['8', 'RITA', 40], ['9', 'Edge', 40]]
+const CONF_KEYS = { 1: 55, 2: 65, 3: 75, 4: 85, 5: 95 }
 const fmt = (x, d = 2) => (x === null || x === undefined ? '—' : `${x > 0 ? '+' : ''}${Number(x).toFixed(d)}`)
 
 export default function BlindReplayPanel() {
   const box = useRef(null), chartRef = useRef(null), candleRef = useRef(null), futRef = useRef(null)
   const [sample, setSample] = useState(null)
   const [reveal, setReveal] = useState(null)
-  const [conf, setConf] = useState(65)
+  const [conf, setConf] = useState(null)
   const [reasons, setReasons] = useState([])
   const [stats, setStats] = useState(null)
   const [err, setErr] = useState('')
@@ -30,7 +32,7 @@ export default function BlindReplayPanel() {
   }, [])
 
   const next = useCallback(async () => {
-    setBusy(true); setErr(''); setReveal(null); setReasons([])
+    setBusy(true); setErr(''); setReveal(null); setReasons([]); setConf(null)
     try {
       const r = await fetch(BASE + '/api/blind_replay/next')
       if (!r.ok) throw new Error(await r.text())
@@ -45,7 +47,7 @@ export default function BlindReplayPanel() {
   useEffect(() => {
     if (!sample || !box.current) return
     const ch = createChart(box.current, {
-      height: 460, layout: { background: { color: 'transparent' }, textColor: '#b9b9cb', fontSize: 12 },
+      height: 420, layout: { background: { color: 'transparent' }, textColor: '#b9b9cb', fontSize: 12 },
       grid: { vertLines: { color: 'rgba(148,163,184,0.06)' }, horzLines: { color: 'rgba(148,163,184,0.06)' } },
       rightPriceScale: { borderColor: 'rgba(148,163,184,0.2)' },
       timeScale: { borderColor: 'rgba(148,163,184,0.2)', rightOffset: 24, barSpacing: 12,
@@ -62,6 +64,10 @@ export default function BlindReplayPanel() {
       const ls = ch.addLineSeries({ color: EMA_COL[sp], lineWidth: sp === '200' ? 2 : 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false })
       ls.setData(arr.map((v, k) => ({ time: tOf(sample.bars[k].i), value: v })))
     }
+    if (sample.arm === 'B') {
+      cs.setMarkers(sample.marks.filter(m => m.rows['9']).map(m => ({ time: tOf(m.i), position: 'belowBar', shape: 'arrowUp', color: '#fcd34d',
+        text: m.rows['9'].length > 1 ? `${m.rows['9'][0].slice(2)}+` : m.rows['9'][0].slice(2) })))
+    }
     chartRef.current = ch; candleRef.current = cs; futRef.current = null
     const upd = () => {
       const m = {}
@@ -77,7 +83,8 @@ export default function BlindReplayPanel() {
 
   const decide = useCallback(async (decision) => {
     if (!sample || reveal || busy) return
-    setBusy(true)
+    if (decision !== 'SKIP' && conf === null) { setErr('ჯერ დარწმუნებულობა აირჩიე (1-5)'); return }
+    setBusy(true); setErr('')
     try {
       const r = await fetch(BASE + '/api/blind_replay/decide', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: sample.id, decision, confidence: decision === 'SKIP' ? null : conf, reasons, ms: Date.now() - shownAt.current }) })
@@ -100,7 +107,8 @@ export default function BlindReplayPanel() {
   useEffect(() => {
     const h = (e) => {
       if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'range') return
-      if (!reveal && (e.key === 'ArrowUp' || e.key === 'l')) { e.preventDefault(); decide('LONG') }
+      if (!reveal && CONF_KEYS[e.key]) { e.preventDefault(); setConf(CONF_KEYS[e.key]); setErr('') }
+      else if (!reveal && (e.key === 'ArrowUp' || e.key === 'l')) { e.preventDefault(); decide('LONG') }
       else if (!reveal && (e.key === 'ArrowDown' || e.key === 's')) { e.preventDefault(); decide('SHORT') }
       else if (!reveal && (e.key === 'k' || e.key === ' ')) { e.preventDefault(); decide('SKIP') }
       else if (reveal && e.key === 'Enter') { e.preventDefault(); next() }
@@ -137,37 +145,20 @@ export default function BlindReplayPanel() {
           ხედი {sample.arm === 'A' ? 'A — სუფთა გრაფიკი' : 'B — გრაფიკი + Superchart-ის ნიშნები'} · გადაწყვეტილებები: {S.n || 0}
         </div>
       )}
-      <div ref={box} style={{ width: '100%', position: 'relative' }} />
-      {sample && sample.arm === 'B' && (() => {
-        const xv = Object.values(xs).sort((a, b) => a - b); const gaps = xv.slice(1).map((x, k) => x - xv[k]).sort((a, b) => a - b)
-        const sp = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0, tight = sp < 10
-        const H = { '0': 28, '1': 28, '2': 28, '3': 32, '4': 40, '5': 40 }
-        let top = 0
-        return (
-          <div style={{ position: 'relative', height: ROWS.reduce((a, [k]) => a + H[k], 0) + 4, overflow: 'hidden', borderTop: '1px solid rgba(148,163,184,0.15)' }}>
-            {ROWS.map(([key, name]) => { const y = top; top += H[key]; return (
-              <div key={key} style={{ position: 'absolute', top: y, left: 0, right: 0, height: H[key], borderBottom: '1px solid rgba(148,163,184,0.06)' }}>
-                <span className="text-slate-500" style={{ position: 'absolute', right: 6, top: 4, fontSize: 11 }}>{name}</span>
-                {sample.marks.filter(m => m.rows[key] && xs[m.i] !== undefined).map(m => (
-                  <span key={m.i} title={m.rows[key].join(' ')} style={{ position: 'absolute', left: xs[m.i], top: 2, transform: 'translateX(-50%)',
-                    fontSize: 10, lineHeight: 1, writingMode: tight ? 'horizontal-tb' : 'vertical-rl', whiteSpace: 'nowrap',
-                    color: key === '5' ? '#fcd34d' : key === '0' ? '#c7d2fe' : '#b9b9cb' }}>
-                    {tight ? '•' : key === '0' ? m.rows[key][0] : m.rows[key].length > 1 ? `${m.rows[key][0]}+` : m.rows[key][0]}
-                  </span>))}
-              </div>) })}
-          </div>)
-      })()}
-
       {!reveal && sample && (
-        <div className="mt-3 flex flex-wrap items-start gap-6">
+        <div className="mb-3 flex flex-wrap items-start gap-6">
           <div className="flex gap-2">
-            <button disabled={busy} onClick={() => decide('LONG')} className="px-4 py-2 rounded border border-emerald-700 text-emerald-300">LONG ↑</button>
-            <button disabled={busy} onClick={() => decide('SHORT')} className="px-4 py-2 rounded border border-red-800 text-red-300">SHORT ↓</button>
+            <button disabled={busy || conf === null} onClick={() => decide('LONG')} className="px-4 py-2 rounded border border-emerald-700 text-emerald-300">LONG ↑</button>
+            <button disabled={busy || conf === null} onClick={() => decide('SHORT')} className="px-4 py-2 rounded border border-red-800 text-red-300">SHORT ↓</button>
             <button disabled={busy} onClick={() => decide('SKIP')} className="px-4 py-2 rounded border border-slate-600 text-slate-300">SKIP</button>
           </div>
           <div style={{ minWidth: 220 }}>
-            <div className="text-slate-400">დარწმუნებულობა: <span className="font-mono text-slate-100">{conf} %</span></div>
-            <input type="range" min={50} max={100} step={5} value={conf} onChange={e => setConf(Number(e.target.value))} style={{ width: 220 }} />
+            <div className="text-slate-400">დარწმუნებულობა: {conf === null
+              ? <span className="text-amber-300">აირჩიე — კლავიშები 1-5</span>
+              : <span className="font-mono text-slate-100">{conf} %</span>}</div>
+            <input type="range" min={50} max={100} step={5} value={conf ?? 50} onChange={e => { setConf(Number(e.target.value)); setErr('') }}
+                   style={{ width: 220, opacity: conf === null ? 0.4 : 1 }} />
+            <div className="text-slate-500" style={{ fontSize: 12 }}>1 = 55 · 2 = 65 · 3 = 75 · 4 = 85 · 5 = 95</div>
           </div>
           <div>
             <div className="text-slate-400 mb-1">მიზეზი (რამდენიც გინდა)</div>
@@ -178,12 +169,12 @@ export default function BlindReplayPanel() {
                 </label>))}
             </div>
           </div>
-          <div className="text-slate-500" style={{ fontSize: 12 }}>კლავიშები: ↑ / L — LONG · ↓ / S — SHORT · K / space — SKIP · Enter — შემდეგი</div>
+          <div className="text-slate-500" style={{ fontSize: 12 }}>კლავიშები: 1-5 დარწმუნებულობა · ↑ / L — LONG · ↓ / S — SHORT · K / space — SKIP · Enter — შემდეგი</div>
         </div>
       )}
 
       {reveal && (
-        <div className="mt-3 flex flex-wrap items-center gap-6">
+        <div className="mb-3 flex flex-wrap items-center gap-6">
           <div>
             <span className="text-slate-400">შენი არჩევანი: </span><b>{reveal.decision}</b>
             {reveal.correct === true && <span className="text-emerald-300"> — სწორი</span>}
@@ -195,6 +186,28 @@ export default function BlindReplayPanel() {
           <button onClick={next} className="px-4 py-2 rounded border border-sky-700 text-slate-100">შემდეგი →</button>
         </div>
       )}
+
+      <div ref={box} style={{ width: '100%', position: 'relative' }} />
+      {sample && sample.arm === 'B' && (() => {
+        const xv = Object.values(xs).sort((a, b) => a - b); const gaps = xv.slice(1).map((x, k) => x - xv[k]).sort((a, b) => a - b)
+        const sp = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0, tight = sp < 10
+        const H = Object.fromEntries(ROWS.map(([k, , h]) => [k, h]))
+        let top = 0
+        return (
+          <div style={{ position: 'relative', height: ROWS.reduce((a, [k]) => a + H[k], 0) + 4, overflow: 'hidden', borderTop: '1px solid rgba(148,163,184,0.15)' }}>
+            {ROWS.map(([key, name]) => { const y = top; top += H[key]; return (
+              <div key={key} style={{ position: 'absolute', top: y, left: 0, right: 0, height: H[key], borderBottom: '1px solid rgba(148,163,184,0.06)' }}>
+                <span className="text-slate-500" style={{ position: 'absolute', right: 6, top: 4, fontSize: 11 }}>{name}</span>
+                {sample.marks.filter(m => m.rows[key] && xs[m.i] !== undefined).map(m => (
+                  <span key={m.i} title={m.rows[key].join(' ')} style={{ position: 'absolute', left: xs[m.i], top: 2, transform: 'translateX(-50%)',
+                    fontSize: 10, lineHeight: 1, writingMode: tight ? 'horizontal-tb' : 'vertical-rl', whiteSpace: 'nowrap',
+                    color: key === '9' ? '#fcd34d' : key === '0' ? '#c7d2fe' : '#b9b9cb' }}>
+                    {tight ? '•' : key === '0' ? m.rows[key][0] : m.rows[key].length > 1 ? `${m.rows[key][0]}+` : m.rows[key][0]}
+                  </span>))}
+              </div>) })}
+          </div>)
+      })()}
+
 
       {S.n > 0 && (
         <div className="mt-5">
