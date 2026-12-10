@@ -1,0 +1,19 @@
+{
+ "name": "LPS_FAKE_FWD_V1",
+ "sealed": "2026-12-11",
+ "protocol": "v3 forward read (market-excess decides at ±0.19), read ONCE",
+ "question": "On live data never seen: H2 (booster) — does a 🏛 TR LPS within 40 sessions after a fake ▭ box exit DOWN (spring → LPS, the AMD 2026 path) beat LPS events with no fake exit, in the same price band × ATR cell, over 20 sessions? H1 (veto) — does an LPS after a fake exit UP (upthrust → LPS) do worse?",
+ "origin": "LPS_AFTER_FAKE_V1 (seal e1bb2405090dd313, 0/2 STOP): H1 −0.06 / −0.56 / −0.23 (negative in every era from 2008); H2 −0.46 / +0.28 (top-20-driven) / +1.03 (2022-26, Book60 +3.81) = the 2013 era shift. User 2026-12-11: 'ki, orive forward daბeჭde'.",
+ "code": {"read.py": "842b84680215cca6 (research_out/lps_fake_fwd_v1/read.py)", "box exits": "research_out/fake_break_v1/features.py exits_of 7a6029dc642863b0 (ai_journal/structure.py box_causal bcd57db6f646f5e5)",
+          "LPS": "backend/tr_range.py 62982870c43d29f6 via the nightly lake atom 'T|🏛 TR|LPS'", "repo_head_at_seal": "8f5d53b5"},
+ "events": {"from": "2026-12-14", "to": "2029-12-31", "universe": "liquid-500 days on the lake (close ≥ 8, close × avg_vol_20d ≥ 3 M, top 500 by close × avg_vol_20d); the series' fake re-entry (exit row + k, k ≤ 5) in t−40 … t−1; finite h20; no |log close step| > 0.35 on t−20 … t+21"},
+ "cells": {"definition": "price band (<21 / 21-89 / ≥89) × ATR% quintile", "atr_quintile_cuts": [0.019676, 0.025896, 0.033541, 0.046957], "source": "Book21 (2004-21 hist control) qs, frozen"},
+ "outcome": {"h20": "close[t+20] / open[t+1] − 1, %", "M": "h20 − the same-day mean h20 of liquid-500 days", "PC": "M − the mean M of base LPS events (no fake up / down in the window) of the same cell over the whole forward window (cells with < 20 base events dropped)"},
+ "tests": {"H2_booster_spring_LPS": {"side": 1}, "H1_veto_upthrust_LPS": {"side": -1}, "k": 2, "alpha": 0.025},
+ "first_test": "none (a forward read decides directly); fewer than 20 events in an arm → NOT_SHOWN",
+ "bar": "H2: SUPPORTED = mean PC ≥ +0.19 AND block bound (stationary, mean block 20 d, 5000 draws) > 0 at 0.025 AND ≥ 100 days; WEAK = ≥ +0.095 AND day bound > 0. H1 mirrored on the negative side (≤ −0.19, upper bound < 0). Else NULL.",
+ "read": {"interim": "2028-01-03 — DESCRIPTIVE only: read.py <seal> --dry 2026-12-14 2027-12-31", "final": "2030-04-01 — read.py <seal> (once) → RESULT.json",
+          "power": "~80 events / year / arm (LPS_AFTER_FAKE_V1 rates) → ~250 by 2029-12; only effects of roughly ≥ 1 pp are confirmable (H2 HOLDOUT +1.03). A NULL is not a refutation."},
+ "on_pass": "brain-proposal for the user's ✅ (H2 booster on LPS / H1 veto); nothing changes before that",
+ "seed": 20261124
+}
