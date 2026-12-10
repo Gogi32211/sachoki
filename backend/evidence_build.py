@@ -133,21 +133,28 @@ def _chunk(con, tickers: list, rawsel: str, spym: dict, EH, AN, MCOV, MBOTH, TP,
     # history is an unchanged prefix of the cache take the cached C; only new rows / changed tickers are aggregated.
     hcols = [x for x in D.columns if x not in ("ticker", "d")]
     hrow = pd.util.hash_pandas_object(D[hcols], index=False).to_numpy(np.uint64)
-    need = np.ones(n, bool); cknown = np.zeros(n, bool)
+    need = np.ones(n, bool); cknown = np.zeros(n, bool); tail = np.zeros(len(starts), np.int64)
     if cache_path:
         with duckdb.connect() as cc:
             Cc = cc.execute(f"SELECT ticker, d, h, c FROM read_parquet(?) WHERE ticker IN ({ph}) ORDER BY ticker, d",
                             [cache_path] + list(tickers)).fetchdf()
         if len(Cc):
-            loc = pd.MultiIndex.from_arrays([Cc.ticker, Cc.d]).get_indexer(pd.MultiIndex.from_arrays([D.ticker, D.d]))
-            hit = loc >= 0
-            hok = np.zeros(n, bool); hok[hit] = Cc.h.to_numpy(np.uint64)[loc[hit]] == hrow[hit]
-            cval = np.zeros(n, bool); cval[hit] = Cc.c.to_numpy(bool)[loc[hit]]
-            mc = Cc.groupby("ticker").size()
-            for s, e in zip(starts, ends):
-                m_ = int(mc.get(tk[s], 0))
-                if 30 <= m_ <= e - s and hok[s:s + m_].all():
-                    need[s:s + m_] = False; cknown[s:s + m_] = cval[s:s + m_]
+            # TAIL rule (2026-12-10): C of a bar depends only on the ticker's rows up to it, so the cached C stays exact up to
+            # the FIRST row that differs (changed hash, inserted / removed date); from there on it is recomputed. The old rule
+            # recomputed the whole ticker on any difference — on 12-10 that was 2,831 of 5,985 tickers (revised recent bars).
+            ct = Cc.ticker.to_numpy(); cs_ = np.r_[0, np.flatnonzero(ct[1:] != ct[:-1]) + 1]; ce_ = np.r_[cs_[1:], len(ct)]
+            cidx = {ct[a]: (a, b) for a, b in zip(cs_, ce_)}
+            cd = Cc.d.to_numpy(); chh = Cc.h.to_numpy(np.uint64); cv = Cc.c.to_numpy(bool); dd = D.d.to_numpy()
+            for i_, (s, e) in enumerate(zip(starts, ends)):
+                ab = cidx.get(tk[s])
+                if ab is None:
+                    continue
+                a, b = ab; k = min(b - a, e - s)
+                ok = (cd[a:a + k] == dd[s:s + k]) & (chh[a:a + k] == hrow[s:s + k])
+                j = k if ok.all() else int(np.argmin(ok))          # first changed / inserted / removed row
+                if j >= 30:
+                    need[s:s + j] = False; cknown[s:s + j] = cv[a:a + j]
+                    tail[i_] = (b - a) - j                          # cached rows that are recomputed (0 = pure append)
     try:
         if need.any():
             cn = _conf_c(D, need)
@@ -161,7 +168,11 @@ def _chunk(con, tickers: list, rawsel: str, spym: dict, EH, AN, MCOV, MBOTH, TP,
             per[s:e, 1] = False
     if stats is not None:
         stats["rows"] += n; stats["computed"] += int(need.sum())
-        stats["tk_full"] += int(sum(need[s] for s in starts)); stats["tk_append"] += int(sum(not need[s] for s in starts))
+        full_ = np.array([need[s] for s in starts], bool)
+        stats["tk_full"] += int(full_.sum()); stats["tk_append"] += int((~full_ & (tail == 0)).sum())
+        stats["tk_tail"] = stats.get("tk_tail", 0) + int((~full_ & (tail > 0)).sum())
+        stats["tail_rows"] = stats.get("tail_rows", 0) + int(tail[~full_].sum())
+        stats["tail_max"] = max(stats.get("tail_max", 0), int(tail[~full_].max()) if (~full_).any() else 0)
     # V, S, Q — per ticker
     for s, e in zip(starts, ends):
         c_ = close[s:e]; h_ = high[s:e]; l_ = low[s:e]; v_ = vol[s:e]; m = e - s
@@ -231,7 +242,7 @@ def main(full: bool = False) -> None:
     TP = pd.Series(T.turn_plus.to_numpy(float), index=pd.MultiIndex.from_arrays([T.ticker, T.date.astype(str).str[:10]])); del T
     TP = TP[~TP.index.duplicated()]
     log("stores: anatomy", len(AN), "echo covered", len(MCOV), "both", len(MBOTH), "turn", len(TP), "| tickers", len(tickers))
-    stats = {"rows": 0, "computed": 0, "tk_full": 0, "tk_append": 0}
+    stats = {"rows": 0, "computed": 0, "tk_full": 0, "tk_append": 0, "tk_tail": 0, "tail_rows": 0, "tail_max": 0}
     sample = set(random.Random(time.strftime("%Y%m%d")).sample(tickers, min(PARITY_N, len(tickers)))) if prev else set()
     kept: dict = {}
     schema = pa.schema([("ticker", pa.string()), ("d", pa.string()), ("h", pa.uint64()), ("c", pa.bool_())])
