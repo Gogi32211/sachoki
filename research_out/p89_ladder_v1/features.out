@@ -1,0 +1,66 @@
+[   79s] Book21 32689523 rows | lake rows 32841039 | lake (sym,d) duplicates 0 | Book21 rows found in the lake 1.0 | ok rows found 1.0
+[   82s] ok-row lake coverage by year {'2004': 1.0, '2005': 1.0, '2006': 1.0, '2007': 1.0, '2008': 1.0, '2009': 1.0, '2010': 1.0, '2011': 1.0, '2012': 1.0, '2013': 1.0, '2014': 1.0, '2015': 1.0, '2016': 1.0, '2017': 1.0, '2018': 1.0, '2019': 1.0, '2020': 1.0, '2021': 1.0, '2022': 1.0, '2023': 1.0, '2024': 1.0, '2025': 1.0, '2026': 1.0}
+[   82s] P89       rows    371063 | in ok rows   364532
+[   82s] P2        rows    400110 | in ok rows   393371
+[   82s] P3        rows    175988 | in ok rows   173015
+[   82s] P50       rows    228280 | in ok rows   224246
+[   82s] L34       rows   1307700 | in ok rows  1281248
+[   82s] FRI34     rows    105653 | in ok rows   101922
+[   82s] HILO      rows   1411220 | in ok rows  1386249
+[   82s] T9        rows    647994 | in ok rows   637749
+[   82s] BEST      rows    230059 | in ok rows   222123
+[   82s] HL_STRONG rows    731610 | in ok rows   719218
+[   82s] U3        rows    269411 | in ok rows   264989
+[   82s] PU        rows    797485 | in ok rows   782689
+[   82s] VBO       rows   1011224 | in ok rows   996671
+[   82s] G1L       rows    717192 | in ok rows   706892
+[   82s] FLY       rows   3105849 | in ok rows  3053539
+[   82s] T2G       rows   1638878 | in ok rows  1610479
+[   82s] G6        rows     27763 | in ok rows    27235
+[   99s] breadth (P89 share of the liquid-500) median 0.02 p90 0.05 | days 5821 | median names 500
+[  116s] P89 events 364532 | liquid-500 71339 | ladder share (L500) 0.256 | p3_same 0.179 | p89_prev 0.201
+[  116s] L500 events by year {'2004': 3168, '2005': 3120, '2006': 3240, '2007': 3253, '2008': 3584, '2009': 3447, '2010': 3395, '2011': 3181, '2012': 3198, '2013': 2702, '2014': 2974, '2015': 3433, '2016': 3446, '2017': 2654, '2018': 3346, '2019': 3157, '2020': 3121, '2021': 2821, '2022': 3139, '2023': 3235, '2024': 2531, '2025': 3286, '2026': 1908}
+[  116s] L500 co-signal share w3 {'L34': 0.263, 'FRI34': 0.022, 'HILO': 0.456, 'T9': 0.151, 'BEST': 0.036, 'HL_STRONG': 0.117, 'U3': 0.467, 'PU': 0.487, 'VBO': 0.307, 'G1L': 0.211, 'FLY': 0.633, 'T2G': 0.356, 'G6': 0.01}
+[  116s] L500 co-signal share w5 {'L34': 0.393, 'FRI34': 0.034, 'HILO': 0.619, 'T9': 0.237, 'BEST': 0.056, 'HL_STRONG': 0.147, 'U3': 0.468, 'PU': 0.567, 'VBO': 0.397, 'G1L': 0.276, 'FLY': 0.74, 'T2G': 0.481, 'G6': 0.015}
+[  116s] L500 count3 dist {0: 1583, 1: 6847, 2: 12694, 3: 16119, 4: 14417, 5: 10135, 6: 6160, 7: 2431, 8: 696, 9: 223, 10: 28, 11: 5, 12: 1} | count5 {0: 431, 1: 2801, 2: 7150, 3: 12257, 4: 14912, 5: 13993, 6: 10509, 7: 5997, 8: 2365, 9: 728, 10: 172, 11: 23, 12: 1}
+[  116s] NaN cell vars (L500) {'atrp': 0, 'pos60': 242, 'd89': 467, 'body': 0, 'breadth': 0}
+[  116s] d89 / body quantiles (L500) [0.003, 0.174, 0.442, 1.715] [0.077, 0.494, 0.843, 2.196]
+[  116s] AMD case rows
+                   18295       18296
+row              1436208     1436209
+d             2026-04-01  2026-04-02
+tk                   AMD         AMD
+sym                  AMD         AMD
+close             210.21       217.5
+ok                  True        True
+L500                True        True
+ladder              True        True
+ladder_p2           True        True
+ladder_p3          False       False
+ladder_p50         False        True
+p89_prev           False        True
+p3_same            False        True
+L34_w3              True        True
+FRI34_w3           False       False
+HILO_w3             True        True
+T9_w3               True        True
+BEST_w3             True        True
+HL_STRONG_w3        True        True
+U3_w3               True        True
+PU_w3               True        True
+VBO_w3              True        True
+G1L_w3              True        True
+FLY_w3              True        True
+T2G_w3              True        True
+G6_w3              False        True
+count3                11          12
+count5                11          12
+breadth            0.026        0.08
+breadth_n            500         500
+breadth_all     0.027093     0.07175
+band                   2           2
+atrp            0.047659    0.048407
+pos60           0.279274    0.371857
+d89             0.169663    0.834878
+body             0.26202    1.277492
+[  116s] done
