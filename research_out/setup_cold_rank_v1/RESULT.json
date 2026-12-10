@@ -1,0 +1,344 @@
+{
+ "seal": "c43bdb923175e309",
+ "main": {
+  "MINE": {
+   "delta": -0.092,
+   "median_dayD": 0.003,
+   "days": 1938,
+   "years_pos": "4/8",
+   "yearly": {
+    "2005": -0.263,
+    "2006": 0.405,
+    "2007": 0.271,
+    "2008": -0.079,
+    "2009": -0.843,
+    "2010": 0.375,
+    "2011": -0.629,
+    "2012": 0.07
+   },
+   "fires_cold": 244749,
+   "fires_warm": 604348,
+   "cells_both": 18770,
+   "cold_mean_M": 0.217,
+   "warm_mean_M": 0.102,
+   "all_classified_mean_M": 0.135,
+   "block_bound": -0.371,
+   "day_bound": -0.229
+  },
+  "VERIFY": {
+   "delta": -0.073,
+   "median_dayD": -0.082,
+   "days": 2162,
+   "years_pos": "5/9",
+   "yearly": {
+    "2013": -0.559,
+    "2014": 0.011,
+    "2015": 0.106,
+    "2016": 0.01,
+    "2017": 0.2,
+    "2018": -0.197,
+    "2019": -0.301,
+    "2020": 0.221,
+    "2021": -0.165
+   },
+   "fires_cold": 312975,
+   "fires_warm": 817558,
+   "cells_both": 24566,
+   "cold_mean_M": 0.174,
+   "warm_mean_M": 0.13,
+   "all_classified_mean_M": 0.142,
+   "block_bound": -0.269,
+   "day_bound": -0.202
+  },
+  "first_test_STOP": true,
+  "VERDICT": "STOP (first test)"
+ },
+ "descriptive": {
+  "placebo (circular shift, 1000)": {
+   "MINE": {
+    "p95": 0.248,
+    "mean": -0.029,
+    "observed_pct": 34.2
+   },
+   "VERIFY": {
+    "p95": 0.112,
+    "mean": -0.06,
+    "observed_pct": 49.9
+   }
+  },
+  "same day only (no band × ATR cell)": {
+   "MINE": {
+    "delta": -0.036,
+    "median_dayD": -0.108,
+    "days": 1943,
+    "years_pos": "5/8",
+    "yearly": {
+     "2005": 0.039,
+     "2006": 0.508,
+     "2007": -0.207,
+     "2008": 0.168,
+     "2009": -0.796,
+     "2010": 0.225,
+     "2011": -0.449,
+     "2012": 0.301
+    },
+    "fires_cold": 244749,
+    "fires_warm": 604348,
+    "cells_both": 1943,
+    "cold_mean_M": 0.217,
+    "warm_mean_M": 0.102,
+    "all_classified_mean_M": 0.135
+   },
+   "VERIFY": {
+    "delta": 0.015,
+    "median_dayD": -0.057,
+    "days": 2162,
+    "years_pos": "5/9",
+    "yearly": {
+     "2013": -0.436,
+     "2014": 0.146,
+     "2015": -0.175,
+     "2016": 0.433,
+     "2017": 0.035,
+     "2018": -0.216,
+     "2019": -0.232,
+     "2020": 0.246,
+     "2021": 0.453
+    },
+    "fires_cold": 312975,
+    "fires_warm": 817558,
+    "cells_both": 2162,
+    "cold_mean_M": 0.174,
+    "warm_mean_M": 0.13,
+    "all_classified_mean_M": 0.142
+   }
+  },
+  "liquid-500 fires only": {
+   "MINE": {
+    "delta": 0.189,
+    "median_dayD": 0.023,
+    "days": 1806,
+    "years_pos": "5/8",
+    "yearly": {
+     "2005": 0.067,
+     "2006": 0.94,
+     "2007": -0.587,
+     "2008": 0.254,
+     "2009": -0.05,
+     "2010": 0.453,
+     "2011": -0.176,
+     "2012": 0.819
+    },
+    "fires_cold": 58453,
+    "fires_warm": 152959,
+    "cells_both": 10140,
+    "cold_mean_M": 0.178,
+    "warm_mean_M": -0.062,
+    "all_classified_mean_M": 0.004
+   },
+   "VERIFY": {
+    "delta": -0.168,
+    "median_dayD": -0.164,
+    "days": 2037,
+    "years_pos": "1/9",
+    "yearly": {
+     "2013": -0.217,
+     "2014": -0.246,
+     "2015": -0.245,
+     "2016": -0.088,
+     "2017": -0.004,
+     "2018": -0.411,
+     "2019": -0.153,
+     "2020": 0.145,
+     "2021": -0.24
+    },
+    "fires_cold": 64800,
+    "fires_warm": 180970,
+    "cells_both": 12037,
+    "cold_mean_M": 0.257,
+    "warm_mean_M": 0.187,
+    "all_classified_mean_M": 0.205
+   }
+  },
+  "Book60 outcome": {
+   "MINE": {
+    "delta": -0.107,
+    "median_dayD": -0.363,
+    "days": 1938,
+    "years_pos": "2/8",
+    "yearly": {
+     "2005": -0.821,
+     "2006": 0.53,
+     "2007": 1.234,
+     "2008": -0.113,
+     "2009": -0.25,
+     "2010": -0.08,
+     "2011": -1.064,
+     "2012": -0.355
+    },
+    "fires_cold": 244749,
+    "fires_warm": 604348,
+    "cells_both": 18770,
+    "cold_mean_M": 0.211,
+    "warm_mean_M": 0.2,
+    "all_classified_mean_M": 0.203
+   },
+   "VERIFY": {
+    "delta": -0.249,
+    "median_dayD": -0.289,
+    "days": 2162,
+    "years_pos": "2/9",
+    "yearly": {
+     "2013": -1.016,
+     "2014": -0.514,
+     "2015": -0.83,
+     "2016": -0.326,
+     "2017": 1.116,
+     "2018": -0.43,
+     "2019": -0.282,
+     "2020": 0.61,
+     "2021": -0.624
+    },
+    "fires_cold": 312975,
+    "fires_warm": 817558,
+    "cells_both": 24566,
+    "cold_mean_M": 0.284,
+    "warm_mean_M": 0.137,
+    "all_classified_mean_M": 0.177
+   }
+  },
+  "L=6": {
+   "MINE": {
+    "delta": -0.162,
+    "median_dayD": -0.164,
+    "days": 1917,
+    "years_pos": "5/8",
+    "yearly": {
+     "2005": 0.051,
+     "2006": 0.303,
+     "2007": -0.573,
+     "2008": 0.068,
+     "2009": -0.69,
+     "2010": 0.201,
+     "2011": -0.619,
+     "2012": 0.005
+    },
+    "fires_cold": 305558,
+    "fires_warm": 520796,
+    "cells_both": 19862,
+    "cold_mean_M": 0.149,
+    "warm_mean_M": 0.125,
+    "all_classified_mean_M": 0.134
+   },
+   "VERIFY": {
+    "delta": 0.148,
+    "median_dayD": -0.012,
+    "days": 2155,
+    "years_pos": "6/9",
+    "yearly": {
+     "2013": -0.336,
+     "2014": 0.458,
+     "2015": 0.231,
+     "2016": 0.17,
+     "2017": -0.094,
+     "2018": 0.144,
+     "2019": 0.487,
+     "2020": 0.4,
+     "2021": -0.19
+    },
+    "fires_cold": 366832,
+    "fires_warm": 756178,
+    "cells_both": 24535,
+    "cold_mean_M": 0.122,
+    "warm_mean_M": 0.154,
+    "all_classified_mean_M": 0.144
+   }
+  },
+  "L=24": {
+   "MINE": {
+    "delta": 0.011,
+    "median_dayD": -0.023,
+    "days": 1683,
+    "years_pos": "4/7",
+    "yearly": {
+     "2006": 0.531,
+     "2007": -0.061,
+     "2008": 0.079,
+     "2009": 0.119,
+     "2010": 0.039,
+     "2011": -0.239,
+     "2012": -0.504
+    },
+    "fires_cold": 134095,
+    "fires_warm": 586221,
+    "cells_both": 15438,
+    "cold_mean_M": 0.13,
+    "warm_mean_M": 0.156,
+    "all_classified_mean_M": 0.151
+   },
+   "VERIFY": {
+    "delta": -0.348,
+    "median_dayD": -0.262,
+    "days": 2183,
+    "years_pos": "0/9",
+    "yearly": {
+     "2013": -0.702,
+     "2014": -0.385,
+     "2015": -0.213,
+     "2016": -0.413,
+     "2017": -0.16,
+     "2018": -0.123,
+     "2019": -0.345,
+     "2020": -0.681,
+     "2021": -0.042
+    },
+    "fires_cold": 215726,
+    "fires_warm": 941762,
+    "cells_both": 24420,
+    "cold_mean_M": 0.043,
+    "warm_mean_M": 0.163,
+    "all_classified_mean_M": 0.14
+   }
+  },
+  "PROD day-level Δ": {
+   "delta": 0.037,
+   "median_dayD": 0.012,
+   "days": 685,
+   "years_pos": "3/5",
+   "yearly": {
+    "2022": 0.528,
+    "2023": 0.822,
+    "2024": -0.698,
+    "2025": 0.188,
+    "2026": -0.318
+   },
+   "fires_cold": 10627,
+   "fires_warm": 499575,
+   "cells_both": 2851,
+   "cold_mean_M": 0.963,
+   "warm_mean_M": 0.582,
+   "all_classified_mean_M": 0.589,
+   "block_bound": -0.579,
+   "day_bound": -0.527
+  },
+  "PROD month-level Δ vs total-preserving permutation": {
+   "observed": -0.081,
+   "months": 48,
+   "perm_mean (selection-induced part)": -0.087,
+   "perm_p95": 0.124,
+   "observed_minus_perm_mean": 0.006,
+   "observed_pct": 52.1
+  }
+ },
+ "final": {
+  "verdict": "STOP (first test) — 0/1",
+  "delta": {
+   "MINE": -0.092,
+   "VERIFY": -0.073
+  },
+  "unmatched_pooled": "COLD fires +0.217 / +0.174 vs WARM +0.102 / +0.130 (MINE / VERIFY) — the CONTRA time-series lift; inside the same day × band × ATR cell it vanishes (−0.09 / −0.07, placebo 34 / 50 pct)",
+  "reading": "the after-a-bad-year lift is a timing / composition effect (all setups do better in the months after weak trailing years), not a setup-specific ranker; nothing to rank the Brain pool with",
+  "prod": "cold fires rare (10.6 k vs 500 k warm — setups built on 2021-26); day-level +0.04 (bb −0.58); month-level −0.08 vs total-preserving permutation mean −0.09 (52nd pct)",
+  "brain_change": "none"
+ }
+}

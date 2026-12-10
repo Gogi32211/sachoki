@@ -1,0 +1,16 @@
+[   68s] frame ready
+[   70s] hist: pairs 3870984 | codes 76 | ticker-days 2343211
+[   72s] hist classes {'COLD': 568234, 'WARM': 1438573, 'excluded': 336404} | COLD share of stated code-months 0.372
+[   74s] MINE   Δ -0.092 (median +0.003) | days 1938 | yrs + 4/8 | bb -0.371 db -0.229 | COLD 244749 +0.217 vs WARM 604348 +0.102 | yearly {'2005': -0.263, '2006': 0.405, '2007': 0.271, '2008': -0.079, '2009': -0.843, '2010': 0.375, '2011': -0.629, '2012': 0.07}
+[   75s] VERIFY Δ -0.073 (median -0.082) | days 2162 | yrs + 5/9 | bb -0.269 db -0.202 | COLD 312975 +0.174 vs WARM 817558 +0.130 | yearly {'2013': -0.559, '2014': 0.011, '2015': 0.106, '2016': 0.01, '2017': 0.2, '2018': -0.197, '2019': -0.301, '2020': 0.221, '2021': -0.165}
+[   75s] VERDICT STOP (first test)
+[  227s] placebo {'MINE': {'p95': 0.248, 'mean': -0.029, 'observed_pct': 34.2}, 'VERIFY': {'p95': 0.112, 'mean': -0.06, 'observed_pct': 49.9}}
+[  227s] same day only (no band × ATR cell) {'MINE': (-0.036, '5/8'), 'VERIFY': (0.015, '5/9')}
+[  227s] liquid-500 {'MINE': (0.189, 1806, '5/8'), 'VERIFY': (-0.168, 2037, '1/9')}
+[  228s] Book60 {'MINE': (-0.107, '2/8'), 'VERIFY': (-0.249, '2/9')}
+[  230s] L=6 {'MINE': (-0.162, '5/8'), 'VERIFY': (0.148, '6/9')}
+[  232s] L=24 {'MINE': (0.011, '4/7'), 'VERIFY': (-0.348, '0/9')}
+[  232s] prod: pairs 974527 | codes 54 | ticker-days 653475
+[  233s] PROD day-level {'delta': 0.037, 'days': 685, 'years_pos': '3/5', 'block_bound': -0.579, 'day_bound': -0.527, 'fires_cold': 10627, 'fires_warm': 499575, 'cold_mean_M': 0.963, 'warm_mean_M': 0.582, 'yearly': {'2022': 0.528, '2023': 0.822, '2024': -0.698, '2025': 0.188, '2026': -0.318}}
+[  235s] PROD month-level {'observed': -0.081, 'months': 48, 'perm_mean (selection-induced part)': -0.087, 'perm_p95': 0.124, 'observed_minus_perm_mean': 0.006, 'observed_pct': 52.1}
+[  235s] end
