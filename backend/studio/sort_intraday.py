@@ -99,7 +99,9 @@ def sort_file(live: str, test_copy: bool = False) -> dict:
     copied = time.time() - t0
     con = duckdb.connect(tmp)
     try:
-        res = sort_table(con, temp_dir=os.path.join(os.path.dirname(live), "sort_tmp"))
+        big = os.path.basename(live).startswith("studio_15m")   # 97 M rows: the PRIMARY KEY build ran out of 5 GB (2026-12-10)
+        res = sort_table(con, memory_limit="8GB" if big else "5GB", threads=2 if big else 4,
+                         temp_dir=os.path.join(os.path.dirname(live), "sort_tmp"))
         con.execute("CHECKPOINT")
     except Exception:
         con.close(); os.remove(tmp)
