@@ -1,0 +1,17 @@
+[   50s] TEST-eligible h20 bars 10533166 | S&P symbols 593
+[   51s] s1 values {0: 61838, 1: 23065} | cells 522 | seam-guarded TEST events 2.03 %
+[   52s] H1 coverage {'MINE': 0.992, 'VERIFY': 0.994, 'HOLDOUT': 0.996} | MINE 0.299 VERIFY 0.474 HOLDOUT 0.679 | pooled 0.385 median 0.134 bb 0.062 db 0.147 yrs 9/18 share 0.188 → SUPPORTED (eras: 2004-07, 2013-17)
+[   52s] H1 eras [('2004-07', 0.682, 'works'), ('2008-12', -0.015, 'flat'), ('2013-17', 0.601, 'works'), ('2018-21', 0.294, 'flat'), ('2022-26', None, None)]
+[   52s] H1 arm vs market {'MINE': (3193, 0.511, 0.332), 'VERIFY': (3032, 0.581, 0.297), 'HOLDOUT': (1400, 0.978, 0.451)} | base vs market {'MINE': (80315, 0.179), 'VERIFY': (100390, 0.127), 'HOLDOUT': (54033, 0.429)}
+[   52s] CF vs no-Edge LH1 {'MINE': (3114, 0.22, 0.012), 'VERIFY': (2980, 0.5, 0.265), 'HOLDOUT': (1381, 0.962, 0.452)}
+[   52s] other Edge (no CF) vs no-Edge LH1 {'MINE': (25811, 0.175, -0.046), 'VERIFY': (35222, 0.07, -0.201), 'HOLDOUT': (17007, 0.627, 0.306)}
+[   52s] PC h5 {'MINE': (3179, 0.252, 0.036), 'VERIFY': (3028, 0.054, -0.058), 'HOLDOUT': (1395, 0.388, 0.381)}
+[   53s] PC h10 {'MINE': (3174, 0.278, 0.194), 'VERIFY': (3022, 0.064, -0.035), 'HOLDOUT': (1395, 0.467, 0.389)}
+[   53s] PC Book60 {'MINE': (3180, 0.207, -1.163), 'VERIFY': (3030, 1.063, -0.327), 'HOLDOUT': (1396, 0.992, -1.155)}
+[   53s] no guard {'MINE': (3178, 0.302), 'VERIFY': (3037, 0.455), 'HOLDOUT': (1401, 1.186)}
+[   53s] liquid-500 PC h20 {'MINE': (1391, 0.152, 0.148), 'VERIFY': (1214, 0.884, 0.82), 'HOLDOUT': (588, 0.064, 0.22)}
+[   53s] liquid-500 PC Book60 {'MINE': (1397, 0.524, -1.084), 'VERIFY': (1216, 1.571, 0.943), 'HOLDOUT': (589, 0.927, -0.586)}
+[   53s] CF at own fire {'MINE': {'n': 44933, 'mean': 0.336, 'median': 0.321, 'raw': 1.082}, 'VERIFY': {'n': 37713, 'mean': 0.51, 'median': 0.324, 'raw': 1.148}, 'HOLDOUT': {'n': 20815, 'mean': 1.273, 'median': 1.072, 'raw': 2.403}}
+[   53s] FMB {'all': {'b': 0.154, 'nw_t': 0.81, 'days': 1892}, 'MINE': {'b': 0.413, 'nw_t': 1.18, 'days': 707}, 'VERIFY': {'b': -0.022, 'nw_t': -0.08, 'days': 790}, 'HOLDOUT': {'b': 0.042, 'nw_t': 0.12, 'days': 395}, 'years_pos': '11/23'}
+[   53s] power {'hist_days': 1732, 'hist_mean': 0.307, 'MDE': 1.431, 'MDE_by_days': {250: 1.431, 500: 1.012, 750: 0.826, 1000: 0.716}}
+[   53s] end
