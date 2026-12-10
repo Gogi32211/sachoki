@@ -1,0 +1,35 @@
+[   47s] MINE breaks 84356 | fake % up / down 56.4 61.0 | cuts {'dist': [0.12, 0.25, 0.43, 0.72], 'depth': [1.7, 2.31], 'back': [3.0, 5.0]}
+[   50s] speed up: fake % by arrival tercile (fast→slow) real {0: 54.5, 1: 56.6, 2: 57.5} | null {0: 51.2, 1: 52.6, 2: 52.6} | cuts [3.0, 5.0]
+[   50s] speed down: fake % by arrival tercile (fast→slow) real {0: 57.5, 1: 62.3, 2: 61.9} | null {0: 51.9, 1: 54.8, 2: 54.7} | cuts [3.0, 5.0]
+[   50s] MINE breaks with 15m 81071
+[   50s] up (HH)   vol_last_hour        hi−lo fake   +2.8 pp | eras {'04-08': 3.5, '09-12': 3.0} | n 30188
+[   50s] up (HH)   vol_first_hour       hi−lo fake   -2.4 pp | eras {'04-08': -1.5, '09-12': -3.5} | n 30188
+[   50s] up (HH)   last_hour            hi−lo fake   -0.1 pp | eras {'04-08': 1.0, '09-12': -1.7} | n 30188
+[   50s] up (HH)   first_hour           hi−lo fake   -3.3 pp | eras {'04-08': -3.2, '09-12': -3.3} | n 30188
+[   50s] up (HH)   t_extreme            hi−lo fake   +1.4 pp | eras {'04-08': 1.7, '09-12': 0.6} | n 30188
+[   50s] up (HH)   max_beyond           hi−lo fake   -6.0 pp | eras {'04-08': -7.1, '09-12': -4.6} | n 30188
+[   50s] up (HH)   giveback             hi−lo fake   -0.7 pp | eras {'04-08': -2.1, '09-12': 0.9} | n 30188
+[   50s] up (HH)   retest_hold          hi−lo fake   +6.1 pp | eras {'04-08': 5.5, '09-12': 6.7} | n 45262
+[   50s] up (HH)   gap_open             hi−lo fake   -2.6 pp | eras {'04-08': -2.1, '09-12': -2.9} | n 30188
+[   50s] up (HH)   bins_beyond          hi−lo fake   -3.8 pp | eras {'04-08': -3.7, '09-12': -3.5} | n 30188
+[   50s] up (HH)   vol_cross_bin        hi−lo fake   -2.1 pp | eras {'04-08': -1.1, '09-12': -3.2} | n 30188
+[   50s] up (HH)   NEXT_first_hour      hi−lo fake  -31.1 pp | eras {'04-08': -30.1, '09-12': -32.1} | n 30187
+[   50s] up (HH)   NEXT_back_in_box_1h  hi−lo fake  +32.3 pp | eras {'04-08': 31.3, '09-12': 33.7} | n 45260
+[   50s] up (HH)   NEXT_gap             hi−lo fake  -22.7 pp | eras {'04-08': -21.2, '09-12': -24.5} | n 30187
+[   50s] up (HH) late_score Q1→Q5 fake % {0: 53.4, 1: 55.5, 2: 56.7, 3: 56.7, 4: 58.8} | eras {'04-08': {0: 53.9, 1: 55.3, 2: 57.1, 3: 57.4, 4: 58.6}, '09-12': {0: 52.7, 1: 55.8, 2: 56.2, 3: 55.9, 4: 59.0}} | exit-direction excess {0: -0.103, 1: -0.221, 2: -0.209, 3: -0.066, 4: -0.251}
+[   50s] down (LL) vol_last_hour        hi−lo fake   +4.9 pp | eras {'04-08': 3.4, '09-12': 6.6} | n 23889
+[   50s] down (LL) vol_first_hour       hi−lo fake   -3.9 pp | eras {'04-08': -3.8, '09-12': -4.0} | n 23889
+[   50s] down (LL) last_hour            hi−lo fake   +4.8 pp | eras {'04-08': 7.1, '09-12': 1.4} | n 23889
+[   50s] down (LL) first_hour           hi−lo fake   -5.2 pp | eras {'04-08': -3.8, '09-12': -7.1} | n 23889
+[   50s] down (LL) t_extreme            hi−lo fake   +3.5 pp | eras {'04-08': 2.9, '09-12': 4.5} | n 23889
+[   50s] down (LL) max_beyond           hi−lo fake   -9.0 pp | eras {'04-08': -8.8, '09-12': -8.4} | n 23889
+[   50s] down (LL) giveback             hi−lo fake   -4.7 pp | eras {'04-08': -4.6, '09-12': -4.4} | n 23889
+[   50s] down (LL) retest_hold          hi−lo fake   +8.2 pp | eras {'04-08': 8.7, '09-12': 8.0} | n 35809
+[   50s] down (LL) gap_open             hi−lo fake   -0.9 pp | eras {'04-08': -1.7, '09-12': -0.4} | n 23889
+[   50s] down (LL) bins_beyond          hi−lo fake   -5.9 pp | eras {'04-08': -5.7, '09-12': -6.9} | n 23889
+[   50s] down (LL) vol_cross_bin        hi−lo fake   -3.6 pp | eras {'04-08': -3.1, '09-12': -4.4} | n 23889
+[   50s] down (LL) NEXT_first_hour      hi−lo fake  -27.8 pp | eras {'04-08': -27.7, '09-12': -27.9} | n 23888
+[   50s] down (LL) NEXT_back_in_box_1h  hi−lo fake  +28.4 pp | eras {'04-08': 27.4, '09-12': 29.9} | n 35806
+[   51s] down (LL) NEXT_gap             hi−lo fake  -20.3 pp | eras {'04-08': -20.0, '09-12': -20.8} | n 23888
+[   51s] down (LL) late_score Q1→Q5 fake % {0: 56.1, 1: 59.3, 2: 61.1, 3: 62.7, 4: 66.1} | eras {'04-08': {0: 56.0, 1: 58.1, 2: 60.2, 3: 60.6, 4: 66.7}, '09-12': {0: 56.1, 1: 61.0, 2: 62.5, 3: 65.7, 4: 65.5}} | exit-direction excess {0: 0.101, 1: 0.055, 2: -0.427, 3: -0.416, 4: -0.438}
+[   51s] done
