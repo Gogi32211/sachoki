@@ -1,0 +1,11 @@
+[   74s] LPS atom rows 117407 | mapped to Book21 116976
+[   83s] LPS ok events 114776 | liquid-500 21074 | with fake UP in 40 1796 | fake DOWN 2192 | both 105 | neither fake 17191
+[   83s] liquid-500 by year (fake_up / fake_down) {'2004': {'fake_up': 70, 'fake_down': 90}, '2005': {'fake_up': 75, 'fake_down': 99}, '2006': {'fake_up': 65, 'fake_down': 113}, '2007': {'fake_up': 89, 'fake_down': 119}, '2008': {'fake_up': 82, 'fake_down': 183}, '2009': {'fake_up': 95, 'fake_down': 47}, '2010': {'fake_up': 58, 'fake_down': 148}, '2011': {'fake_up': 82, 'fake_down': 123}, '2012': {'fake_up': 105, 'fake_down': 92}, '2013': {'fake_up': 73, 'fake_down': 80}, '2014': {'fake_up': 56, 'fake_down': 72}, '2015': {'fake_up': 114, 'fake_down': 158}, '2016': {'fake_up': 71, 'fake_down': 81}, '2017': {'fake_up': 70, 'fake_down': 72}, '2018': {'fake_up': 60, 'fake_down': 99}, '2019': {'fake_up': 55, 'fake_down': 104}, '2020': {'fake_up': 110, 'fake_down': 37}, '2021': {'fake_up': 76, 'fake_down': 90}, '2022': {'fake_up': 64, 'fake_down': 113}, '2023': {'fake_up': 111, 'fake_down': 62}, '2024': {'fake_up': 77, 'fake_down': 54}, '2025': {'fake_up': 86, 'fake_down': 83}, '2026': {'fake_up': 52, 'fake_down': 73}}
+[   83s] AMD LPS 2025-11 … 2026-04
+         d  close  L500  fake_up  fake_down  held_up  held_down
+2025-12-08 221.11  True    False      False     True      False
+2026-01-02 223.47  True    False       True    False      False
+2026-03-12 197.74  True    False       True    False      False
+2026-03-18 199.46  True    False       True    False      False
+2026-03-24 205.37  True    False       True    False      False
+2026-04-02 217.50  True    False       True    False      False
