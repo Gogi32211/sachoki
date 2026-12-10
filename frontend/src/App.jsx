@@ -33,6 +33,7 @@ const EdgeReplayPanel       = lazy(() => import('./components/EdgeReplayPanel'))
 const SeqRulesPanel         = lazy(() => import('./components/SeqRulesPanel'))
 const SectorAnalysisPanel   = lazy(() => import('./components/SectorAnalysisPanel'))
 const ReplayPanel           = lazy(() => import('./components/ReplayPanel'))
+const BlindReplayPanel      = lazy(() => import('./components/BlindReplayPanel'))
 // Analytic Studio · semantics island (TypeScript, strict). Additive: nothing existing changes.
 const N0Screen              = lazy(() => import('./studio/pages/N0Screen').then(m => ({ default: m.N0Screen })))
 // 🔬 Research — one home for the measurement work. It hosts ComboLabScreen, the column
@@ -115,6 +116,7 @@ const TAB_GROUPS = [
       { id: 'sigreplay',      label: '🧪 Pump Research' },
       { id: 'pumplog',        label: '🔥 Pump Log' },
       { id: 'replay',         label: '🔬 Replay' },
+      { id: 'blindreplay',    label: '🙈 Blind Replay' },
       { id: 'tzlstats',       label: '📈 T/Z × L Stats' },
       { id: 'corr',           label: '📊 Corr' },
       { id: 'tzintelligence', label: '🧠 TZ Intel' },
@@ -170,7 +172,7 @@ const TF_OPTIONS = ['1w', '1d', '4h', '1h', '30m', '15m']
 
 // Tabs that manage their own chart or don't need the global chart
 // superchart now embeds its own unified CodeCandleChart, so hide the global one there
-const NO_CHART_TABS = new Set(['turbo', 'dashboard', 'brain', 'analytics', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'sitscan', 'studies', 'triangles', 'bases', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
+const NO_CHART_TABS = new Set(['blindreplay', 'turbo', 'dashboard', 'brain', 'analytics', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'sitscan', 'studies', 'triangles', 'bases', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
 
 export default function App() {
   const [watchlist, setWatchlist] = useState(
@@ -403,6 +405,7 @@ export default function App() {
           {activeTab === 'globalmkts'     && <GlobalMarketsPanel onOpenChart={handleOpenChart} />}
           {activeTab === 'analyze'        && <TickerAnalysisPanel onAddToWatchlist={handleAddTicker} onChartChange={setAnalyzeChart} />}
           {activeTab === 'replay'         && <ReplayPanel />}
+          {activeTab === 'blindreplay'    && <BlindReplayPanel />}
           {activeTab === 'tzwlnbb'        && <TZWLNBBPanel />}
           {activeTab === 'tzintelligence' && <TZIntelligencePanel onSelectTicker={handleSelect} />}
           {activeTab === 'rarereversal'   && <RareReversalPanel />}

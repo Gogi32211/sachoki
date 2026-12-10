@@ -389,6 +389,12 @@ try:
 except Exception as _e:                                              # noqa: BLE001
     print(f"landscape surface unavailable: {_e}", flush=True)
 try:
+    # 🙈 Blind Replay — the user's chart reading on hidden-future 2004-21 charts (decisions → data/blind_replay/)
+    from blind_replay_api import build_router as _blind_replay_router
+    app.include_router(_blind_replay_router())
+except Exception as _e:                                              # noqa: BLE001
+    print(f"blind replay surface unavailable: {_e}", flush=True)
+try:
     # Edge Replay 2 — the same edge_replay computation (shared cache key) plus evidence
     # passports, deflation columns and a k counter. Labels, not a second engine.
     from edge_replay2_api import build_router as _replay2_router
