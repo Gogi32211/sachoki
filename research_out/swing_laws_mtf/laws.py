@@ -47,7 +47,7 @@ def atr_ema(h, l, c, starts, ends):
 def pivots(h, l, starts, ends):
     """all pivots in confirmation order: series, pivot bar, side (+1 high / −1 low), type, price, run (LL run for lows, HH run for highs,
     HL number since the last LL for HL, LH number since the last HH for LH; −1 unknown)."""
-    cap = len(h) // 3 + 10
+    cap = len(h) + 10        # ≤ 1 pivot per bar (+ the first both-pivot bar); was n // 3 → overflow on flat (merger-pinned) series, 2026-12-10
     S = np.empty(cap, np.int64); P = np.empty(cap, np.int64); SD = np.empty(cap, np.int8); T = np.empty(cap, np.int8)
     PR = np.empty(cap, np.float64); RN = np.empty(cap, np.int32); k = 0
     for si in range(len(starts)):

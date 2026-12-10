@@ -18,7 +18,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 RULES = json.load(open(os.path.join(HERE, "tz_arrows_intra_rules.json")))
 STORE = os.path.join(ROOT, "data", "tz_arrows_intra.parquet")
-HIST = os.path.join(ROOT, "data", "hist", "tz_arrows_intra_hist.parquet")   # 2022-01 … 2025-05, hist_build/hist_arrows_rowscore.py
+HIST = os.path.join(ROOT, "data", "hist", "tz_arrows_intra_hist.parquet")   # 2004-01 … 2025-05 (≤ 2021 from hist_{tf}.duckdb, intra_hist), hist_build/hist_arrows_rowscore.py
 SRC = "/Volumes/QUANT_RESEARCH/source_data/massive/bars_from_1m"
 TIMES = {"4h": ["09:30", "13:30"], "1h": ["09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:30"]}
 

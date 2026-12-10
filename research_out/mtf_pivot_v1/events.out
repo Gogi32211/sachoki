@@ -1,0 +1,6 @@
+[   44s] Book21 32689523 rows, 21269 series, liquid-500 rows 2829527
+[   53s] 1D real 472602 liquid events {'HH': 145945, 'HL1': 69257, 'HL2': 37524, 'LH1': 67433, 'LH2': 29965, 'LL': 122478} | hold % (matured) {'HH': 13.5, 'HL1': 38.4, 'HL2': 52.2, 'LH1': 27.1, 'LH2': 40.2, 'LL': 21.5}
+[   59s] 1W real 90109 liquid events {'HH': 29634, 'HL1': 13096, 'HL2': 7373, 'LH1': 11608, 'LH2': 4930, 'LL': 23468} | hold % (matured) {'HH': 12.8, 'HL1': 41.9, 'HL2': 53.6, 'LH1': 25.3, 'LH2': 38.1, 'LL': 24.8}
+[   63s] 1D null 472331 liquid events {'HH': 135084, 'HL1': 70814, 'HL2': 35898, 'LH1': 65392, 'LH2': 30485, 'LL': 134658} | hold % (matured) {'HH': 13.7, 'HL1': 34.9, 'HL2': 48.6, 'LH1': 26.8, 'LH2': 39.9, 'LL': 19.0}
+[   69s] 1W null 89274 liquid events {'HH': 27205, 'HL1': 12886, 'HL2': 6851, 'LH1': 12335, 'LH2': 5482, 'LL': 24515} | hold % (matured) {'HH': 11.6, 'HL1': 40.6, 'HL2': 54.8, 'LH1': 23.3, 'LH2': 35.3, 'LL': 22.4}
+[   69s] done

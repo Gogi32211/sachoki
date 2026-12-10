@@ -5,6 +5,7 @@
   rowscore  🎚 row scores A / B / C (+ same-day deciles; ★ = a 1D ↑ arrow with A ≥ 20, ☆ 15-19) for 2004-01-02 … 2017-12-29 →
             data/hist/row_score_hist.parquet, via analytics.n61_rowscore.scores() UNCHANGED (frozen points, liquid mask as build())
   intra     4H / 1H T/Z arrows (tz_arrows_intra.compute) for 2022-01-01 … the live store's first day → data/hist/tz_arrows_intra_hist.parquet
+  intra_hist  4H / 1H arrows 2004-2021 from the research intraday code tables (same rules) → merged into the same file
 Every part checks parity against the live store on an overlap window before writing. Research caveat: the arrow families were selected
 on 2004-12 and the row-score points on 2004-21 — history inside those windows is in-sample for any study.
 usage (from backend/): nice -n 10 .venv/bin/python hist_build/hist_arrows_rowscore.py arrows1d rowscore [intra]"""
@@ -89,7 +90,58 @@ def intra():
     write(h, "tz_arrows_intra_hist.parquet")
 
 
+def _year_bars(con, lo, hi):
+    """all tickers' regular-session bars between two ET days from a hist duckdb, as {ticker: frame(day, b, open, high, low, close)}."""
+    h = con.execute(f"""SELECT ticker, date, open, high, low, close FROM bars
+                        WHERE date >= TIMESTAMP '{lo} 00:00:00' AND date <= TIMESTAMP '{hi} 23:59:59'
+                        QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe) = 1""").fetchdf()
+    ts = pd.to_datetime(h.date).dt.tz_localize("UTC").dt.tz_convert("America/New_York")
+    h["day"] = ts.dt.strftime("%Y-%m-%d"); h = h.sort_values(["ticker", "date"]); h["b"] = h.groupby(["ticker", "day"]).cumcount()
+    return {t: g[["day", "b", "open", "high", "low", "close"]].reset_index(drop=True) for t, g in h.groupby("ticker", sort=False)}
+
+
+def intra_hist(until="2021-12-31"):
+    """4H / 1H arrows 2004-01 … 2021-12 with tz_arrows_intra.compute's own code path, the bars read year by year from hist_{tf}.duckdb
+    (UTC → ET day, bins by time order) instead of bars_from_1m (the research tables' prev_row ids belong to an older lake build and cannot
+    be re-mapped). Merged into data/hist/tz_arrows_intra_hist.parquet (which already holds 2022-01 … 2025-05). No overlap exists for a
+    parity check (the duckdb ends 2021-12); checked instead: arrow bars per day 2021 vs 2022."""
+    import duckdb
+    import tz_arrows_intra as TI
+    st = Store.get()
+    out = []
+    orig_read, orig_exists = TI.pd.read_parquet, TI.os.path.exists
+    for tf in ("4h", "1h"):
+        con = duckdb.connect(f"/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/hist_{tf}.duckdb", read_only=True)
+        for y in range(2004, int(until[:4]) + 1):
+            bars = _year_bars(con, f"{y - 1}-12-01", f"{y}-12-31")
+            empty = pd.DataFrame(columns=["day", "b", "open", "high", "low", "close"])
+            def fake_read(f, columns=None, **k):
+                if isinstance(f, str) and f.startswith(TI.SRC):
+                    return bars.get(os.path.basename(f)[:-8], empty)
+                return orig_read(f, columns=columns, **k)
+            def fake_exists(f):
+                if isinstance(f, str) and f.startswith(TI.SRC):
+                    return os.path.basename(f)[:-8] in bars
+                return orig_exists(f)
+            TI.pd.read_parquet = fake_read; TI.os.path.exists = fake_exists
+            try:
+                A = TI.compute(st, paths, tf, f"{y}-01-01")
+            finally:
+                TI.pd.read_parquet = orig_read; TI.os.path.exists = orig_exists
+            if len(A):
+                A = A[A.date <= f"{y}-12-31"].drop(columns=["row"])
+                out.append(A)
+            log(tf, y, "arrow bars", len(A), "tickers with bars", len(bars))
+            del bars
+        con.close()
+    A = pd.concat(out, ignore_index=True)
+    H = pd.read_parquet(os.path.join(OUT, "tz_arrows_intra_hist.parquet"))
+    H = H[H.date >= "2022-01-01"]
+    r21 = (A[A.date >= "2021-01-01"].groupby("tf").size() / 252).round(0).to_dict(); r22 = (H[H.date < "2023-01-01"].groupby("tf").size() / 252).round(0).to_dict()
+    log("arrow bars per day 2021 (duckdb) vs 2022 (bars_from_1m):", r21, r22)
+    write(pd.concat([A, H], ignore_index=True).sort_values(["ticker", "date", "tf", "bin"]).reset_index(drop=True), "tz_arrows_intra_hist.parquet")
+
 if __name__ == "__main__":
     for part in sys.argv[1:]:
-        {"arrows1d": arrows1d, "rowscore": rowscore, "intra": intra}[part]()
+        {"arrows1d": arrows1d, "rowscore": rowscore, "intra": intra, "intra_hist": intra_hist}[part]()
     log("done")
