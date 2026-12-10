@@ -2,7 +2,7 @@
  "name": "P89_FOLLOW_V1",
  "sealed": "2026-12-10",
  "protocol": "v3 (Book21 rename-stitched frame, market-excess M decides at +0.19, eras reported not required)",
- "question": "The user's rule 'use what works while it works' (2026-12-10: 'rac mushaobs ragac periodi is unda avitvisot'): on the 18 P89 arms of P89_LADDER_V1, does trading an arm only in months when its own trailing-12-month market-excess result is positive beat the same arm in the months when it is not (+)? The RULE is tested, not an arm — every arm is in, none was picked.",
+ "question": "The user's rule 'use what works while it works' (2026-12-10: 'rac mushaobs ragac periodi is unda avitvisot'): on the 17 P89 arms of P89_LADDER_V1, does trading an arm only in months when its own trailing-12-month market-excess result is positive beat the same arm in the months when it is not (+)? The RULE is tested, not an arm — every arm is in, none was picked.",
  "origin": "P89_LADDER_V1 (seal d80559701207e099, STOP 0/17): COUNT ≥ 7 worked only 2020-23 + 2026; the user: algorithms change, use what works in a period, the stop-loss sells when it stops working. Prior: SIG_MEMORY_V1 (52 signals, trailing 6/12 m → next 3 m) IC 0.06, +0.07 pp, WEAK.",
  "data": {"frame": "Book21(first=2004-01-02, last=2026-10-28), entry next open",
           "events": "research_out/p89_ladder_v1/data/p89_events.parquet (sha256[:16] ebeb63595db0ac7c) + flags.npz (0d121f8985958e90), built by p89_ladder_v1/features.py (506633c804261f99); no outcome columns; data contract in p89_ladder_v1/SPEC.md",
@@ -11,7 +11,7 @@
  "arms": {"H_L": "ladder (P2 / P3 / P50 on t−3 … t−1)",
           "co-signals (13)": "L34, FRI34, HILO, T9, BEST, HL_STRONG, U3, PU, VBO, G1L, FLY, T2G, G6 — each fired on t−2 … t (w3)",
           "P3_SAME": "P3 on t", "BREADTH": "day breadth ≥ p90 of MINE days (P89_LADDER cut, outcome-free)", "COUNT": "count3 ≥ 7",
-          "n_arms": 18, "note": "arms overlap (one P89 can sit in many arms); each arm is a set of events"},
+          "n_arms": 17, "note": "arms overlap (one P89 can sit in many arms); each arm is a set of events"},
  "outcome": {"M": "h20 (close[t+20] / open[t+1] − 1, %) − the same-day mean h20 of liquid-500 eligible bars"},
  "rule": {"decision": "monthly, on the first calendar day d0 of each month; the state applies to every arm event dated in that month",
           "trailing": "T_a(m) = mean M of arm-a events dated in [d0 − L months, d0) whose h20 had MATURED before d0 (the exit close t+20 is dated < d0); L = 12 decides, 6 and 24 reported (plateau)",
@@ -22,7 +22,7 @@
  "tests": {"H1": {"measure": "Δ (L = 12)", "side": 1}, "k": 1, "alpha": 0.05},
  "first_test": "MINE Δ < +0.19 → STOP (final; numbers still reported)",
  "first_test_threshold": 0.19,
- "bar": "SUPPORTED = not STOP AND VERIFY Δ ≥ +0.19 AND block bound (stationary bootstrap over days, mean block 20 d, 5000 draws; all arms resampled together) > 0 at alpha AND ≥ 12 of the 18 arms with ON − OFF > 0 in VERIFY; WEAK = not STOP AND VERIFY Δ ≥ +0.095 AND day-cluster bound > 0; else NULL. Eras reported, never required.",
+ "bar": "SUPPORTED = not STOP AND VERIFY Δ ≥ +0.19 AND block bound (stationary bootstrap over days, mean block 20 d, 5000 draws; all arms resampled together) > 0 at alpha AND ≥ 12 of the 17 arms with ON − OFF > 0 in VERIFY; WEAK = not STOP AND VERIFY Δ ≥ +0.095 AND day-cluster bound > 0; else NULL. Eras reported, never required.",
  "controls": ["OFF months of the same arms (the deciding contrast)",
               "placebo: each arm's monthly ON/OFF series circularly shifted by one random offset (≥ 12 months, the same for all arms), 1000 shifts → Δ p95 and the observed percentile, MINE and VERIFY (reported, not a gate)"],
  "descriptive": ["L = 6 and L = 24", "per-arm ON − OFF and ON share by window", "per-year Δ",
@@ -31,5 +31,6 @@
                  "Book60 (R2, Book exit with the 15 % stop + ATR trail) market-excess of ON vs OFF, h20-decided states",
                  "the PC version (arm vs the rest of P89, P89_LADDER cells) as the trailing signal and outcome",
                  "HOLDOUT 2022-26"],
+ "amendment_1": "2026-12-10, before any outcome was computed: the first seal (b5f3ada33d28bad5, commit 8e2ab3d4) said 18 arms; the arm list itself (unchanged) has 17 — H_L + 13 co-signals + P3_SAME + BREADTH + COUNT. test.py's own assertion stopped the run at load (traceback in the commit message). Bar kept at ≥ 12 arms (now of 17).",
  "seed": 20261124
 }

@@ -1,4 +1,4 @@
-# P89_FOLLOW_V1 — "use what works while it works" on the 18 P89 arms (sealed, Protocol v3)
+# P89_FOLLOW_V1 — "use what works while it works" on the 17 P89 arms (sealed, Protocol v3)
 
 ## Data contract
 - **Inputs:** the same P89 event table and flags as P89_LADDER_V1 (sha-checked in test.py).
@@ -11,7 +11,7 @@
 
 ## Question
 The user's rule: trade an arm only while its own trailing-12-month market-excess result is positive. Does that beat the same arm's
-other months? All 18 arms of P89_LADDER_V1 are in; none was selected:
+other months? All 17 arms of P89_LADDER_V1 are in; none was selected:
 - the ladder;
 - 13 co-signals (w3);
 - P3 same bar;
@@ -25,7 +25,7 @@ other months? All 18 arms of P89_LADDER_V1 are in; none was selected:
 
 ## Test (k = 1, α = 0.05 one-sided)
 - **First test:** MINE 2005-12 Δ < +0.19 → STOP.
-- **SUPPORTED:** VERIFY 2013-21 Δ ≥ +0.19, block bound > 0 (stationary bootstrap over days, mean block 20, all arms together), and ≥ 12/18 arms ON > OFF.
+- **SUPPORTED:** VERIFY 2013-21 Δ ≥ +0.19, block bound > 0 (stationary bootstrap over days, mean block 20, all arms together), and ≥ 12/17 arms ON > OFF.
 - **WEAK:** Δ ≥ +0.095 and day bound > 0.
 - Otherwise NULL.
 
@@ -34,3 +34,7 @@ other months? All 18 arms of P89_LADDER_V1 are in; none was selected:
 - **Plateau:** L = 6 / 24.
 - **Breakdowns:** per arm, per year, ON vs always (what a trader gets).
 - **Other versions:** the rule on all liquid P89; Book60 (with the stop) under h20-decided states; the PC version; HOLDOUT.
+
+## Amendment 1 (2026-12-10, before any outcome)
+- The first seal b5f3ada33d28bad5 (8e2ab3d4) said 18 arms. The arm list (unchanged) has 17.
+- test.py's own assertion stopped the run at load, before any outcome was computed. The bar is kept at ≥ 12 arms.
