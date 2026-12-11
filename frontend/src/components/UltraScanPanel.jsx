@@ -76,7 +76,7 @@ const CHAIN_ARROW = { up: '↗', flat: '→', down: '↘' }
 const chainNow = (r, tf, test) => { const c = r.st_chain?.[tf]; return !!c && test(c) }
 // 〽️ EW (2026-12-11): r.ew = {"1d" | "1w": {d ↑/↓, w 1-5/A/B/C, nx HH/HL/LH/LL, ok decided, p %, guess, inv, since, age}}
 const ewIs = (r, tf, test) => { const e = r.ew?.[tf]; return !!e && test(e) }
-const ewChip = (e) => e ? `${e.d}${e.w}·${e.nx}${e.ok ? '✓' : e.guess ? '?' : ''}${!e.ok && e.p != null ? ` ${e.p}%` : ''}` : ''
+const ewChip = (e) => e ? `${e.d}${e.w}${e.hg ? '⌛' : ''}·${e.nx}${e.ok ? '✓' : e.guess ? '?' : ''}${!e.ok && e.p != null ? ` ${e.p}%` : ''}` : ''
 export const SIG_GROUPS = [
   // ── ★ COMPOSITE setups (backtested edge, 8M-bar fwd-return analysis) ──────
   //   Vol-Bull   = bias_up + volume spike (V×5/V×10)            → ~66-69% fwd_10d win

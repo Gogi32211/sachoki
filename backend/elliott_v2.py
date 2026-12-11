@@ -91,6 +91,8 @@ def run_v2(h: np.ndarray, l: np.ndarray, c: np.ndarray, k: float = E.K, from_bar
     """Per-bar v2 records for bars ≥ from_bar (the state machine runs from bar 0), pivots, last state."""
     T = table_v2(k) if T is None else T
     piv, dirn, ei, ep, npv = E.zigzag(h, l, c, k)
+    rv = _rv_max(_rv(h, l, dirn, ep, E.atr14(h, l, c), k), npv, ei)   # ⌛: deepest reversal since the running extreme (share of K×ATR)
+    RC = (resume_table().get(tf) or {}).get(str(int(k)))
     n_bars = len(c)
     recs = [None] * n_bars
     trend, prot, seen = 0, None, 0
@@ -151,6 +153,14 @@ def run_v2(h: np.ndarray, l: np.ndarray, c: np.ndarray, k: float = E.K, from_bar
         if ch["dg"]:
             rec["dg"] = 1
         rec["k"] = k
+        if np.isfinite(rv[t]):
+            rec["rv"] = round(float(rv[t]), 2)
+            cell = RC[min(int(rv[t] * RV_BINS), RV_BINS - 1)] if RC else None
+            pr = cell[1] / cell[0] if cell and cell[0] >= 200 else None
+            if pr is not None:
+                rec["pr"] = round(100 * pr)             # P(the running leg still makes a new extreme), 2004-21 at this reversal share
+            if (pr < 0.5) if pr is not None else (rv[t] >= 0.6):
+                rec["hg"] = 1                           # ⌛ more likely over than not — the zigzag has not confirmed it yet
         recs[t] = rec
         if t == n_bars - 1:
             last = {**st, "mode": ch["mode"], "dg": ch["dg"]}
@@ -167,16 +177,15 @@ def run_v2(h: np.ndarray, l: np.ndarray, c: np.ndarray, k: float = E.K, from_bar
 
 
 def run_auto(h, l, c, from_bar: int = 0, tf: str = "1d"):
-    """#5: per bar the largest K (2 / 3 / 5 × ATR) whose count is past its second leg; else the K = 2 record."""
+    """#5: per bar the largest K (2 / 3 / 5 × ATR) whose count is past its second leg AND whose running leg is not ⌛ (more likely
+    already over — user 2026-12-12 "daamate ⌛ da autoc shecvale", AAPL 2026-03-12: 5× still said ↑3 at 98 % of its reversal while
+    3× had confirmed ↓3); if every such degree is ⌛, the largest one; else the K = 2 record."""
     per = {k: run_v2(h, l, c, k=k, from_bar=from_bar, tf=tf)[0] for k in KS_AUTO}
     out = [None] * len(c)
+    order = sorted(KS_AUTO, reverse=True)
     for t in range(from_bar, len(c)):
-        best = None
-        for k in sorted(KS_AUTO, reverse=True):
-            r = per[k][t]
-            if r and r.get("n", 0) >= 3:
-                best = r
-                break
+        best = next((per[k][t] for k in order if per[k][t] and per[k][t].get("n", 0) >= 3 and not per[k][t].get("hg")), None) \
+            or next((per[k][t] for k in order if per[k][t] and per[k][t].get("n", 0) >= 3), None)
         out[t] = best or per[2.0][t]
     return out
 
@@ -186,6 +195,102 @@ TABLE_V2 = E.os.path.join(E.ROOT, "data", "elliott_table_v2_k{}.json")
 
 
 _TCACHE: dict = {}
+RESUME = E.os.path.join(E.ROOT, "data", "elliott_resume.json")
+RV_BINS = 10
+
+
+def _rv(h, l, dirn, ep, a, k):
+    """Per bar: the reversal of the running zigzag leg as a share of its confirmation threshold K×ATR (0 … <1; NaN undecided)."""
+    rv = np.full(len(h), np.nan)
+    thr = k * a
+    up, dn = (dirn == 1) & (thr > 0), (dirn == -1) & (thr > 0)
+    rv[up] = (ep[up] - l[up]) / thr[up]
+    rv[dn] = (h[dn] - ep[dn]) / thr[dn]
+    return np.clip(rv, 0, 0.999)
+
+
+def _rv_max(rv, npv, ei):
+    """Sticky ⌛ (2026-12-12): the deepest reversal reached since the running leg's last extreme — a bounce back toward the extreme
+    does not erase it; a new extreme or a confirmed pivot starts a new segment. Causal (running max inside the segment)."""
+    out = rv.copy()
+    for t in range(1, len(rv)):
+        if npv[t] == npv[t - 1] and ei[t] == ei[t - 1] and np.isfinite(out[t - 1]) and np.isfinite(out[t]):
+            out[t] = max(out[t], out[t - 1])
+    return out
+
+
+def resume_table() -> dict:
+    try:
+        mt = E.os.path.getmtime(RESUME)
+        hit = _TCACHE.get(RESUME)
+        if hit and hit[0] == mt:
+            return hit[1]
+        import json
+        with open(RESUME) as f:
+            R = json.load(f)
+        _TCACHE[RESUME] = (mt, R)
+        return R
+    except Exception:
+        return {}
+
+
+def _scan_resume(args):
+    """[bin] → (bars, bars whose running leg still made a new extreme later) over the kept bars of one series."""
+    h, l, c, keep, k = args
+    piv, dirn, ei, ep, npv = E.zigzag(h, l, c, k)
+    rv = _rv_max(_rv(h, l, dirn, ep, E.atr14(h, l, c), k), npv, ei)
+    n = len(c)
+    ends = np.r_[np.flatnonzero(npv[1:] != npv[:-1]), n - 1]
+    gl = np.repeat(ends, np.diff(np.r_[-1, ends]))           # each bar → the last bar of its leg (same confirmed-pivot count)
+    ok = keep & (dirn != 0) & (gl != n - 1) & np.isfinite(rv)  # leg still open at the series end → unknown, dropped
+    res = ei[gl] != ei
+    b = np.minimum((np.nan_to_num(rv) * RV_BINS).astype(int), RV_BINS - 1)
+    out = np.zeros((RV_BINS, 2))
+    np.add.at(out[:, 0], b[ok], 1)
+    np.add.at(out[:, 1], b[ok], res[ok])
+    return out
+
+
+def _lake_series():
+    """Lake 1D + weekly arrays, liquid 2004-21 keep masks, series bounds (the same universe as build_v2)."""
+    import pandas as pd, pyarrow.parquet as pq
+    T = pq.read_table("/Volumes/QUANT_RESEARCH/source_data/analytics_lake/bars_1d.parquet", columns=["ticker", "d", "high", "low", "close", "volume"],
+                      read_dictionary=["ticker"]).to_pandas()
+    T["d"] = pd.to_datetime(T.d)
+    tk = T.ticker.cat.codes.to_numpy()
+    h = T.high.to_numpy(float); l = T.low.to_numpy(float); c = T.close.to_numpy(float); v = T.volume.to_numpy(float)
+    yr = T.d.dt.year.to_numpy()
+    st = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; en = np.r_[st[1:], len(T)]
+    keep = (yr >= 2004) & (yr <= 2021) & (c >= 3) & (c * v >= 1e6)
+    day = T.d.values.astype("datetime64[D]").astype("int64")
+    wk = (day + 3) // 7
+    brk = np.r_[True, (tk[1:] != tk[:-1]) | (wk[1:] != wk[:-1])]
+    ws = np.flatnonzero(brk); we = np.r_[ws[1:], len(T)] - 1
+    W = (np.maximum.reduceat(h, ws), np.minimum.reduceat(l, ws), c[we])
+    Wdv = np.add.reduceat(c * v, ws); Wtk = tk[ws]; Wyr = yr[we]
+    Wkeep = (Wyr >= 2004) & (Wyr <= 2021) & (W[2] >= 3) & (Wdv >= 5e6)
+    W_st = np.r_[0, np.flatnonzero(Wtk[1:] != Wtk[:-1]) + 1]; W_en = np.r_[W_st[1:], len(Wtk)]
+    return {"1d": (h, l, c, keep, st, en, 60), "1w": (*W, Wkeep, W_st, W_en, 30)}
+
+
+def build_resume(workers: int = 5) -> None:
+    """data/elliott_resume.json: per tf × K, per 10 % bin of the running leg's reversal (share of K×ATR), how often the leg still
+    made a new extreme before it was confirmed (2004-21 liquid lake). ⌛ = that share < 50 %."""
+    import json, time, multiprocessing as mp
+    t0 = time.time()
+    S = _lake_series()
+    out = {"built": time.strftime("%Y-%m-%d %H:%M"), "bins": RV_BINS, "note": "[bars, resumed] per bin; 2004-21"}
+    for tf, (h, l, c, keep, st, en, ml) in S.items():
+        out[tf] = {}
+        for k in KS_AUTO:
+            jobs = [(h[s:e], l[s:e], c[s:e], keep[s:e], k) for s, e in zip(st, en) if keep[s:e].any() and e - s >= ml]
+            with mp.get_context("fork").Pool(workers) as pool:
+                tot = sum(pool.map(_scan_resume, jobs, chunksize=50))
+            out[tf][str(int(k))] = [[int(a_), int(b_)] for a_, b_ in tot]
+            print(tf, f"k{k:g}", " ".join(f"{10 * i}-{10 * i + 10}%:{b_ / max(a_, 1):.0%}" for i, (a_, b_) in enumerate(tot)), f"({time.time() - t0:.0f}s)", flush=True)
+    with open(RESUME + ".tmp", "w") as f:
+        json.dump(out, f)
+    E.os.replace(RESUME + ".tmp", RESUME)
 
 
 def table_v2(k: float) -> dict:
@@ -306,6 +411,8 @@ def build_v2(workers: int = 5, k: float = 2.0) -> None:
 
 if __name__ == "__main__":
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "resume":
+        build_resume(int(sys.argv[2]) if len(sys.argv) > 2 else 5)
     if len(sys.argv) > 1 and sys.argv[1] == "build":
         for kk in (2.0, 3.0, 5.0):
             build_v2(int(sys.argv[2]) if len(sys.argv) > 2 else 5, k=kk)

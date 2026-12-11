@@ -163,3 +163,38 @@ Ideas taken from the TradingView review (TV_REVIEW.md). The swing source is the 
 - |Δ| ≤ 3.3 pp at 2× (≤ 6.1 at 3×, ≤ 8.7 at 5×).
 - The sign follows direction: ↑ counts +2 … +6, ↓ counts −2 … −9. That is the market's upward drift, not wave information.
 - The phase still adds ≈ nothing beyond distance + direction. The % in the app are descriptive frequencies.
+
+## ⌛ + auto change (2026-12-12, user "daamate ⌛ da autoc shecvale")
+- **Trigger case:** AAPL 2026-03-12. Auto (5×) still said ↑3 HH 43 % while the reversal from 280.9 was 98 % of 5×ATR; 2× and 3× had already turned down. It flipped to ↓C one day later.
+- **⌛ (elliott_resume.json, `python elliott_v2.py resume`, 20 s):**
+  - Per 10 % bin of the running leg's reversal (share of K×ATR, causal), we measure P(the leg still makes a new extreme) over 2004-21.
+  - ⌛ = P < 50 %. That starts at 80 % of K for 2×, 70 % for 3×, 60 % for 5× (1D; 1W the same).
+  - At 90-100 %, P = 40 / 24 / 13 %.
+- **Auto now** = the largest K with a count past wave 2 whose running leg is NOT ⌛ (else the largest; else 2×).
+- **LAG (lag_check.py, 4,000 series):** at the zigzag confirmation, the next leg (the correction) is already 74 / 70 / 67 % done (median, 2× / 3× / 5×).
+
+| | 2× | 3× | 5× |
+|---|---|---|---|
+| next leg done at confirmation | 73.7 % | 70.1 % | 67.2 % |
+| legs where ⌛ was right before confirmation | 62 % | 85 % | 96 % |
+| next leg done at the first right ⌛ | 54.7 % | 49.1 % | 42.2 % |
+| bars earlier (median) | 1 | 3 | 9 |
+| legs with a FALSE ⌛ first | 34 % | 36 % | 41 % |
+
+- A zigzag count is always about two thirds of a leg late. ⌛ moves the warning to about the middle of the leg, at the price of a false alarm in a third of legs.
+- Wave numbers stay a map (structure, invalidation, Fib), not timing. The phase adds ≈ 0 over distance (EW_DISTANCE).
+
+### ⌛ made sticky (same day) — the first version flickered
+- First ⌛ (current reversal) made auto noisy: 12.4 phase changes / 100 bars (old auto 4.8).
+- ⌛ now uses the DEEPEST reversal since the running extreme (`_rv_max`). It stays until a new extreme or the confirmation.
+- The table was rebuilt on that definition. ⌛ thresholds: 2× 80 %, 3× 80 %, 5× 70 % (P(resume) < 50 %).
+- Auto: 10.5 changes / 100 bars. That is still about 2× the old auto: the price of switching degree when the big leg is stale. For a calm view, use 3× (6.2).
+- Lag (sticky):
+
+| | 2× | 3× | 5× |
+|---|---|---|---|
+| next leg done at confirmation | 73.7 % | 70.1 % | 67.2 % |
+| ⌛ right before confirmation | 62 % | 72 % | 94 % |
+| next leg done at the first right ⌛ | 54.7 % | 53.8 % | 47.8 % |
+| bars earlier (median) | 1 | 2 | 7 |
+| legs with a false ⌛ first | 34 % | 25 % | 31 % |

@@ -474,7 +474,7 @@ def _one_state(job):
     while k - 1 >= fb and same(recs[k - 1]):
         k -= 1
     return (tk, d[-1], r["d"], r["w"], r["nx"], int(r.get("ok", 0)), r.get("p"), int(r.get("guess", 0)), r["inv"], d[k], len(c) - 1 - k,
-            r.get("m", "imp"), int(r.get("dg", 0)), float(r.get("k", _K)))
+            r.get("m", "imp"), int(r.get("dg", 0)), float(r.get("k", _K)), r.get("rv"), r.get("pr"), int(r.get("hg", 0)))
 
 
 def store(workers: int = 6) -> None:
@@ -508,7 +508,9 @@ def store(workers: int = 6) -> None:
             meta[f"tickers_{tf}_k{int(kk)}"] = len(got)
             print(f"{tf} k{kk:g}: {len(jobs):,} tickers → {len(got):,} counts ({time.time() - t0:.0f}s)", flush=True)
         del G
-    df = pd.DataFrame(rows, columns=["k", "tf", "ticker", "bar", "d", "w", "nx", "ok", "p", "guess", "inv", "since", "age", "m", "dg", "ka"])
+    df = pd.DataFrame(rows, columns=["k", "tf", "ticker", "bar", "d", "w", "nx", "ok", "p", "guess", "inv", "since", "age", "m", "dg", "ka",
+                                     "rv", "pr", "hg"])
+    df["pr"] = df["pr"].astype("Int16")
     df["p"] = df["p"].astype("Int16")
     df.to_parquet(STORE + ".tmp", index=False)
     os.replace(STORE + ".tmp", STORE)
@@ -539,6 +541,12 @@ def latest_map(ttl: int = 1800):
                     e["m"] = "corr"
                 if int(getattr(r, "dg", 0) or 0):
                     e["dg"] = 1
+                if int(getattr(r, "hg", 0) or 0):
+                    e["hg"] = 1                              # ⌛ the running leg is more likely already over (2026-12-12)
+                for f_ in ("rv", "pr"):
+                    v_ = getattr(r, f_, None)
+                    if v_ is not None and str(v_) not in ("nan", "<NA>"):
+                        e[f_] = float(v_) if f_ == "rv" else int(v_)
                 ka = getattr(r, "ka", None)
                 if ka is not None and str(ka) not in ("nan", "<NA>"):
                     e["k"] = float(ka)

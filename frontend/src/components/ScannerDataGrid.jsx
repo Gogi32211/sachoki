@@ -952,7 +952,7 @@ export default function ScannerDataGrid({
                   <td className="px-1 py-1 text-center font-mono text-[11px] whitespace-nowrap leading-tight"
                     title={['1d', '1w'].filter(tf => r.ew?.[tf]).map(tf => {
                       const e = r.ew[tf]
-                      return `${tf.toUpperCase()}${e.k ? ` (${e.k}×ATR)` : ''}: ${e.d === '↑' ? 'up' : 'down'} ${e.m === 'corr' ? 'correction against the protected swing (A-B-C, no impulse)' : 'count'}, wave ${e.w}${e.dg ? ' ◇ diagonal' : ''} since ${e.since} (${e.age} ${tf === '1d' ? 'bars' : 'weeks'}) · `
+                      return `${tf.toUpperCase()}${e.k ? ` (${e.k}×ATR)` : ''}: ${e.d === '↑' ? 'up' : 'down'} ${e.m === 'corr' ? 'correction against the protected swing (A-B-C, no impulse)' : 'count'}, wave ${e.w}${e.dg ? ' ◇ diagonal' : ''}${e.hg ? ` ⌛ (the running leg is probably over: reversal ${Math.round((e.rv ?? 0) * 100)} % of K×ATR, it resumes only ${e.pr ?? '?'} % of the time)` : ''} since ${e.since} (${e.age} ${tf === '1d' ? 'bars' : 'weeks'}) · `
                         + `next swing ${e.nx}${e.ok ? ' — already decided' : e.p != null ? ` — ${e.p} % in 2004-21${e.guess ? ' (no Elliott rule, the more frequent one)' : ''}` : ''} · `
                         + `count fails at ${e.inv}`
                     }).concat(r.ew ? ['Description only — one possible count.'] : []).join('\n')}>
@@ -965,7 +965,7 @@ export default function ScannerDataGrid({
                           return (
                             <span key={tf} className={tf === '1w' ? 'text-md-on-surface-var/70' : ''}>
                               {tf === '1w' && <span className="text-md-on-surface-var/40">W </span>}
-                              <span className={e.d === '↑' ? 'text-emerald-300' : 'text-rose-300'}>{e.d}{e.w}{e.dg ? '◇' : ''}</span>
+                              <span className={e.d === '↑' ? 'text-emerald-300' : 'text-rose-300'}>{e.d}{e.w}{e.dg ? '◇' : ''}{e.hg ? '⌛' : ''}</span>
                               <span className={good ? 'text-emerald-400/80' : 'text-rose-400/80'}>·{e.nx}{e.ok ? '✓' : e.guess ? '?' : ''}</span>
                               {!e.ok && e.p != null && <span className="text-md-on-surface-var/50"> {e.p}</span>}
                             </span>

@@ -1875,7 +1875,7 @@ const ROWS = [
       const pe = prev?.[ewField(k)]
       const isNew = !pe || `${pe.d}${pe.w}` !== ph
       const nx = `${e.nx}${e.ok ? '✓' : e.guess ? '?' : ''}${!e.ok && e.p != null ? ` ${e.p}%` : ''}`
-      return [`${isNew ? '▸' : ''}${ph}${e.dg ? '◇' : ''}${k === 0 && e.k ? ` ${e.k}×` : ''}`, nx, ...abc]
+      return [`${isNew ? '▸' : ''}${ph}${e.dg ? '◇' : ''}${e.hg ? '⌛' : ''}${k === 0 && e.k ? ` ${e.k}×` : ''}`, nx, ...abc]
     },
     sigTitle: (s, b, k = 2) => {
       const e = b?.[ewField(k)]
@@ -1900,6 +1900,10 @@ const ROWS = [
       return `〽️ ელიოტი — ავტომატური დათვლა (ზიგზაგი ${k === 0 ? `ავტო → ${e.k ?? 2}×ATR` : `${k}×ATR`}, მხოლოდ ამ ბარამდე ცნობილი სვინგები)\n`
         + `${cnt} · ${wave}${s.startsWith('▸') ? ' — ამ ბარზე დაიწყო' : ''}\n`
         + `შემდეგი სვინგი: ${e.nx} — ${why}\n`
+        + (e.rv != null ? `მიმდინარე სვლის შემობრუნება: ${Math.round(e.rv * 100)}% დადასტურებამდე (${e.k ?? k}×ATR)`
+          + (e.pr != null ? ` — ასეთ მომენტში სვლა თავის ბოლო ექსტრემუმს კიდევ გადააჭარბებს ${e.pr}%-ში (2004-21)` : '') + '\n' : '')
+        + (e.hg ? '⌛ ეს სვლა სავარაუდოდ უკვე დასრულდა — ზიგზაგი ამას დაადასტურებს, როცა შემობრუნება 100%-ს მიაღწევს. '
+          + 'ტალღის ნომერი მანამდე ძველია. (20 წელზე: ⌛ საშუალოდ 1 / 2 / 7 ბარით ადრე ჩნდება 2× / 3× / 5×-ზე; 25-34%-ში ჯერ ცრუ განგაშია.)\n' : '')
         + (e.inv != null ? `დათვლა უქმდება: ${e.inv}\n` : '')
         + (fib ? `ფიბონაჩის ზონები:\n${fib}\n` : '')
         + 'ეს ერთ-ერთი შესაძლო დათვლაა და არა სიგნალი. ფიბო დონეები ჩვეულებრივ სვინგის დონეებზე უკეთ არ მუშაობს (FIB_SR_V1). '
@@ -4023,9 +4027,9 @@ export default function SuperchartPanel({
       (b.hold ?? []).map(holdChip).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
       [b.spath ? spathChip(b.spath) : '', b.spath_t ? spathChipT(b.spath_t) : ''].filter(Boolean).join(' '),
-      b.ew?.w ? `${b.ew.d}${b.ew.w}` : '', b.ew?.nx ? `${b.ew.nx}${b.ew.ok ? '✓' : b.ew.guess ? '?' : ''}` : '', b.ew?.w && !b.ew.ok ? (b.ew.p ?? '') : '', b.ew?.inv ?? '', b.ew?.abc ? `${b.ew.abc}ABC` : '',
-      b.ew3?.w ? `${b.ew3.d}${b.ew3.w}` : '', b.ew3?.nx ? `${b.ew3.nx}${b.ew3.ok ? '✓' : b.ew3.guess ? '?' : ''}` : '', b.ew3?.w && !b.ew3.ok ? (b.ew3.p ?? '') : '', b.ew3?.inv ?? '', b.ew3?.abc ? `${b.ew3.abc}ABC` : '',
-      b.ewa?.w ? `${b.ewa.d}${b.ewa.w}${b.ewa.dg ? '◇' : ''}` : '', b.ewa?.k ?? '', b.ewa?.m ?? '', b.ewa?.nx ? `${b.ewa.nx}${b.ewa.ok ? '✓' : b.ewa.guess ? '?' : ''}` : '', b.ewa?.w && !b.ewa.ok ? (b.ewa.p ?? '') : '', b.ewa?.inv ?? '',
+      b.ew?.w ? `${b.ew.d}${b.ew.w}${b.ew.hg ? '⌛' : ''}` : '', b.ew?.nx ? `${b.ew.nx}${b.ew.ok ? '✓' : b.ew.guess ? '?' : ''}` : '', b.ew?.w && !b.ew.ok ? (b.ew.p ?? '') : '', b.ew?.inv ?? '', b.ew?.abc ? `${b.ew.abc}ABC` : '',
+      b.ew3?.w ? `${b.ew3.d}${b.ew3.w}${b.ew3.hg ? '⌛' : ''}` : '', b.ew3?.nx ? `${b.ew3.nx}${b.ew3.ok ? '✓' : b.ew3.guess ? '?' : ''}` : '', b.ew3?.w && !b.ew3.ok ? (b.ew3.p ?? '') : '', b.ew3?.inv ?? '', b.ew3?.abc ? `${b.ew3.abc}ABC` : '',
+      b.ewa?.w ? `${b.ewa.d}${b.ewa.w}${b.ewa.dg ? '◇' : ''}${b.ewa.hg ? '⌛' : ''}` : '', b.ewa?.k ?? '', b.ewa?.m ?? '', b.ewa?.nx ? `${b.ewa.nx}${b.ewa.ok ? '✓' : b.ewa.guess ? '?' : ''}` : '', b.ewa?.w && !b.ewa.ok ? (b.ewa.p ?? '') : '', b.ewa?.inv ?? '',
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
@@ -5201,7 +5205,7 @@ export default function SuperchartPanel({
                                         label: (
                                           <span onClick={() => pickEwK(nextEwK(ewK))}
                                                 className="cursor-pointer select-none hover:text-md-on-surface"
-                                                title={`〽️ EW — ზიგზაგი: ${ewKName(ewK)}. დააჭირე → ${ewKName(nextEwK(ewK))} (იგივე არჩევანი გრაფიკზე და Ultra-ში). 3× = ორჯერ გრძელი ტალღები და ორჯერ ნაკლები ცვლილება; A = ყველაზე მშვიდი (4.8 ცვლილება 100 ბარზე).`}>
+                                                title={`〽️ EW — ზიგზაგი: ${ewKName(ewK)}. დააჭირე → ${ewKName(nextEwK(ewK))} (იგივე არჩევანი გრაფიკზე და Ultra-ში). 3× = ორჯერ გრძელი ტალღები და ორჯერ ნაკლები ცვლილება; A = უდიდესი ზიგზაგი, რომლის მიმდინარე სვლა ⌛-ში არ არის. ⌛ = სვლა სავარაუდოდ უკვე დასრულდა, ჯერ დაუდასტურებელია.`}>
                                             〽️ EW<span className="text-[9px] ml-0.5 px-1 py-px rounded bg-white/10 text-md-on-surface-var">{ewKLabel(ewK)}</span>
                                           </span>
                                         ),

@@ -1800,7 +1800,7 @@ export default function CodeCandleChart({
         const n = c.waves.length - 1
         const isHigh = (c.d === '↑') === (n % 2 === 1)
         markers.push({ time: tw.date, position: isHigh ? 'aboveBar' : 'belowBar', shape: isHigh ? 'arrowDown' : 'arrowUp',
-          color: '#60a5fa', text: `${c.d}${tw.label}… → ${c.nx}${c.ok ? '✓' : c.guess ? '?' : ''}${!c.ok && c.p != null ? ' ' + c.p + '%' : ''}` })
+          color: '#60a5fa', text: `${c.d}${tw.label}${c.hg ? '⌛' : '…'} → ${c.nx}${c.ok ? '✓' : c.guess ? '?' : ''}${!c.ok && c.p != null ? ' ' + c.p + '%' : ''}` })
       }
     }
     // setMarkers needs chronological order, else lightweight-charts warns.
@@ -2437,7 +2437,7 @@ export default function CodeCandleChart({
                 className={`px-1.5 py-0.5 rounded font-mono border text-[10px] ${
                   showEW ? 'bg-blue-900/50 text-blue-200 border-blue-400'
                          : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
-                〽️ EW{showEW && ew?.count ? ` ${ew.count.d}${ew.count.w}` : ''}
+                〽️ EW{showEW && ew?.count ? ` ${ew.count.d}${ew.count.w}${ew.count.hg ? '⌛' : ''}` : ''}
               </button>
             )}
             {(tf === '1d' || tf === '1w') && (

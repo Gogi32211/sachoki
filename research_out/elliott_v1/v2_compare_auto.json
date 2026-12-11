@@ -1,0 +1,24 @@
+[
+ {
+  "variant": "auto",
+  "phase_chg_per_100": 10.47,
+  "anchor_chg_per_100": null,
+  "abc_events_per_1000_bars": 0.61,
+  "pivot_labels": 487635,
+  "share_ABC_pct": 35.3,
+  "share_corrective_mode_pct": 10.2,
+  "rule_fail_pct": 32.7,
+  "labels": {
+   "imp:3": 181815,
+   "imp:4": 60074,
+   "imp:A": 52716,
+   "imp:5": 51018,
+   "corr:C": 48247,
+   "imp:B": 36376,
+   "imp:C": 33150,
+   "imp:2": 13563,
+   "imp:1": 9112,
+   "corr:A": 1564
+  }
+ }
+]

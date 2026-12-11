@@ -107,9 +107,10 @@ if __name__ == "__main__":
     pick = rng.choice(len(series), min(4000, len(series)), replace=False)      # 4,000 random series (speed); same sample for all
     jobs = [(h[s:e], l[s:e], c[s:e], keep[s:e]) for s, e in (series[i] for i in sorted(pick))]
     out = []
-    for var in VARIANTS:
+    only = sys.argv[1] if len(sys.argv) > 1 else None          # e.g. "auto" (2026-12-12 rerun after the ⌛ auto change)
+    for var in [v for v in VARIANTS if not only or v[0] == only]:
         r = run_variant(var, jobs)
         out.append(r)
         print(json.dumps({k_: v for k_, v in r.items() if k_ != "labels"}, ensure_ascii=False), f"({time.time() - t0:.0f}s)", flush=True)
         print("   labels", r["labels"], flush=True)
-    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "v2_compare.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"v2_compare{'_' + only if only else ''}.json"), "w"), indent=1, ensure_ascii=False)
