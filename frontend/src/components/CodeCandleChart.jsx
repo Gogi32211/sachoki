@@ -4,6 +4,7 @@ import { zoneColor as zColor } from '../utils/zoneColors'
 import { createChart } from 'lightweight-charts'
 import { api } from '../api'
 import { lbalPick } from '../lbalMode'
+import MarketTimeChart from './MarketTimeChart'
 
 // Volume-bucket colours (shared palette)
 const BUCKET_HEX = { W: '#c3c0d3', L: '#0099ff', N: '#ffd000', B: '#e48100', VB: '#b02020' }
@@ -310,6 +311,8 @@ export default function CodeCandleChart({
   // next swing (backend/elliott.py, /api/elliott). 1D and 1W. Pivots sit on their pivot bars = today's view; per-bar history is the
   // Superchart 〽️ EW row (known at each bar's close). Description only.
   const [showEW, setShowEW] = useState(false)
+  const [showMT, setShowMT] = useState(false)     // ⏱ market-time panel (volume clock, 2026-12-12)
+  const volsRef = useRef([])                        // the volume rows of the loaded bars (for ⏱)
   const [ewK, pickEwK] = useEwK()                  // 2× / 3× ATR, shared with the Superchart row and Ultra
   const [ew, setEw] = useState(null)
   const ewLinesRef = useRef([])
@@ -835,6 +838,7 @@ export default function CodeCandleChart({
       seriesRef.current.setMarkers([])
       setDataTick(t => t + 1)            // re-apply overlay markers after this data load
       volRef.current?.setData(volumes)
+      volsRef.current = volumes
       // If zones already loaded before candles, recolour the triggers now.
       if (hvZones?.length) applyZoneColors(hvZones)
       priceZoomRef.current.range = null   // ↕ a new ticker / timeframe starts auto-fitted
@@ -887,6 +891,7 @@ export default function CodeCandleChart({
       seriesRef.current.setMarkers([])
       setDataTick(t => t + 1)            // re-apply overlay markers after this data load
       volRef.current?.setData(volumes)
+      volsRef.current = volumes
       if (hvZones?.length) applyZoneColors(hvZones)
       priceZoomRef.current.range = null   // ↕ a new ticker / timeframe starts auto-fitted
       chartRef.current.priceScale('right').applyOptions({ autoScale: true })
@@ -2448,6 +2453,14 @@ export default function CodeCandleChart({
                 {ewKLabel(ewK)}{ewK === 0 && ew?.k_atr ? `${ew.k_atr}` : ''}
               </button>
             )}
+            {/* ⏱ market time — the same bars on the volume clock (Clark): candle width = V / V̄, noise cone in market time */}
+            <button onClick={() => setShowMT(v => !v)}
+              title="⏱ ბაზრის დრო — იგივე ბარები ბაზრის საკუთარ საათზე: სანთლის სიგანე = მოცულობა / წინა 50 ბარის საშუალო (intraday √). Clark-ის შემოწმება: 1D-ზე „მსხვილი კუდები“ ~7-ჯერ მცირდება (ექსცესი 14.1 → 2.0). კონუსი = ±1σ / ±2σ ხმაური ბაზრის დროში ანკერიდან (დააჭირე სანთელს). ფერები: ყვითელი შთანთქმა · ლურჯი მსუბუქი სვლა · თეთრი იმპულსი. აღწერაა, არა სიგნალი."
+              className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${
+                showMT ? 'bg-violet-900/40 text-violet-200 border-violet-400'
+                       : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+              ⏱ დრო
+            </button>
             {/* Gann parallel grid — ascending red + descending cyan */}
             <button onClick={() => setShowGannGrid(v => !v)}
               title="Gann parallel grid — ascending (red) + descending (cyan) channels from all-time low→high"
@@ -2555,6 +2568,7 @@ export default function CodeCandleChart({
         </div>
       )}
       {chartBody}
+      {showMT && <MarketTimeChart candles={candlesRef.current} volumes={volsRef.current} tf={tf} tick={dataTick} highlightTime={highlightTime} />}
       {showFooter && (
         <div className="px-4 py-1.5 text-[11px] text-md-on-surface-var border-t border-md-outline-var">
           {srcIsDb
