@@ -1,0 +1,113 @@
+rows 32,846,265  load 15s
+/Users/sachoki/Desktop/sachoki-desktop/research_out/sec_events_v1/describe.py:53: RuntimeWarning: invalid value encountered in divide
+  F = np.where(cl > 0, raw / cl, np.nan)                     # raw/adj factor on t
+/Users/sachoki/Desktop/sachoki-desktop/research_out/sec_events_v1/describe.py:55: RuntimeWarning: invalid value encountered in divide
+  ret = cl / pc - 1
+/Users/sachoki/Desktop/sachoki-desktop/research_out/sec_events_v1/describe.py:64: RuntimeWarning: invalid value encountered in divide
+  atrp = shift(atr, -1) / pc                                  # ATR% known at t−1
+/Users/sachoki/Desktop/sachoki-desktop/research_out/sec_events_v1/describe.py:172: RuntimeWarning: invalid value encountered in divide
+  nx = shift(cl, 1) / cl - 1
+
+A. gainers ≥+20 %: 75,162 events · 5,692 days · 10,863 chains · mapped 89%
+   by band: {'<$1': 16468, '$1-5': 31547, '$5-20': 18825, '≥$20': 8322}
+   all gainers (trimmed mean %, median %): {'gap1': (0.11, 0.0), 'c1': (-1.19, -2.24), 'c5': (-3.02, -5.11), 'o1c5': (-3.05, -4.81)} | P(c5<0) 0.617
+
+   state at close t                                   n  share |  c5 med P(c5<0) | Δ gap1  Δ c1   Δ c5 [95% CI]    Δ o1c5  (vs ¬state, same cells, trimmed %)
+   mapped (CIK found)                            66,988  89.1% |    -4.9   0.615 |  +0.2  +0.2  +0.4 [-0.3,+1.3]  +0.2   yrs −/+ 8/15
+   foreign filer (6-K/20-F)                       9,625  12.8% |    -8.6   0.671 |  -0.7  -0.8  -1.8 [-2.4,-1.1]  -1.1   yrs −/+ 20/3
+   SHELF effective ≤3y                           35,710  47.5% |    -5.6   0.620 |  +0.4  -0.0  -0.1 [-0.7,+0.3]  -0.5   yrs −/+ 13/8
+   S-1/F-1 effective ≤1y                         14,291  19.0% |    -9.2   0.678 |  -0.0  -0.7  -1.3 [-2.2,-0.6]  -1.3   yrs −/+ 14/7
+   424B any ≤90d                                 14,501  19.3% |    -8.0   0.657 |  +0.6  -0.3  -0.9 [-1.5,-0.3]  -1.4   yrs −/+ 13/10
+   424B5 takedown ≤90d                            6,226   8.3% |    -7.3   0.644 |  +0.8  +0.0  -0.2 [-1.0,+0.6]  -1.0   yrs −/+ 14/9
+   registration pending                           4,766   6.3% |    -8.8   0.664 |  +0.0  -0.5  -1.8 [-2.8,-0.8]  -1.8   yrs −/+ 20/3
+   SUPPLY any (shelf|S-1≤1y|424B≤90|pending)     46,166  61.4% |    -6.0   0.628 |  +0.4  -0.0  -0.3 [-0.8,+0.2]  -0.7   yrs −/+ 15/8
+   8-K 3.02 PIPE ≤180d                           15,468  20.6% |    -7.9   0.653 |  +0.4  -0.0  -0.3 [-0.8,+0.3]  -0.7   yrs −/+ 11/12
+   8-K 3.01 deficiency ≤180d                     15,882  21.1% |    -9.0   0.667 |  +0.5  +0.0  -0.3 [-1.0,+0.4]  -0.9   yrs −/+ 13/10
+   NT late filing ≤180d                           9,613  12.8% |    -9.4   0.681 |  -0.2  -0.1  -1.1 [-1.6,-0.4]  -1.0   yrs −/+ 15/8
+   reverse split 6-365d                           8,492  11.3% |   -11.8   0.702 |  -0.7  -1.2  -2.5 [-3.5,-1.6]  -1.9   yrs −/+ 11/7
+   filing on t (8-K/6-K)                         14,639  19.5% |    -1.2   0.554 |  -0.2  +0.9  +1.8 [+1.3,+2.3]  +2.0   yrs −/+ 2/21
+     before the open of t                         9,934  13.2% |    -1.0   0.547 |  -0.1  +1.1  +2.0 [+1.4,+2.5]  +2.1   yrs −/+ 3/20
+     8-K 1.01 agreement on t                      3,514   4.7% |    -0.2   0.525 |  +0.2  +1.1  +2.3 [+1.6,+3.1]  +2.1   yrs −/+ 4/19
+     8-K 7.01/8.01 PR on t                        7,168   9.5% |    -0.7   0.546 |  +0.0  +1.1  +2.2 [+1.5,+2.7]  +2.1   yrs −/+ 4/19
+     8-K 2.02 results on t                        5,429   7.2% |    -0.2   0.505 |  -0.2  +1.1  +2.7 [+2.1,+3.4]  +2.9   yrs −/+ 2/21
+   no 8-K/6-K in 30d                             15,841  21.1% |    -6.2   0.631 |  +0.0  -0.4  -0.9 [-1.6,-0.4]  -0.9   yrs −/+ 17/6
+   shares <5M                                     5,381   7.2% |   -12.2   0.717 |  -0.9  -1.6  -3.2 [-4.4,-1.8]  -2.4   yrs −/+ 13/3
+   shares 5-20M                                  11,072  14.7% |    -7.2   0.647 |  -0.5  -0.5  -0.3 [-1.0,+0.4]  +0.1   yrs −/+ 8/8
+   shares 20-100M                                18,194  24.2% |    -3.3   0.588 |  +0.4  +0.9  +1.9 [+1.4,+2.5]  +1.5   yrs −/+ 3/14
+   shares ≥100M                                   6,441   8.6% |    -2.8   0.573 |  +1.4  +1.0  +1.8 [+1.0,+2.6]  +0.5   yrs −/+ 4/13
+   mcap(t−1) <$10M                                6,942   9.2% |   -13.0   0.726 |  -1.3  -1.9  -2.8 [-3.6,-1.9]  -1.8   yrs −/+ 15/1
+   mcap $10-50M                                  11,644  15.5% |    -7.8   0.655 |  +0.1  +0.2  +0.3 [-0.3,+0.9]  +0.2   yrs −/+ 7/9
+   mcap $50-300M                                 12,412  16.5% |    -3.6   0.583 |  +0.7  +1.0  +2.1 [+1.5,+2.8]  +1.5   yrs −/+ 2/14
+   mcap ≥$300M                                   10,090  13.4% |    -1.0   0.544 |  +0.7  +0.7  +1.6 [+1.1,+2.1]  +0.9   yrs −/+ 3/14
+   rotation(t) <0.3                              28,296  37.6% |    -3.3   0.588 |  +0.6  +0.8  +2.4 [+1.8,+3.0]  +1.8   yrs −/+ 2/15
+   rotation 0.3-1                                 5,420   7.2% |    -7.0   0.636 |  +0.2  +0.0  +0.2 [-0.7,+1.0]  +0.1   yrs −/+ 8/9
+   rotation 1-3                                   3,078   4.1% |   -12.3   0.692 |  -0.1  -0.0  -0.4 [-1.8,+0.9]  -0.6   yrs −/+ 10/5
+   rotation ≥3 (float traded 3×)                  4,294   5.7% |   -17.6   0.746 |  -1.2  -1.7  -4.1 [-5.3,-2.8]  -2.9   yrs −/+ 11/1
+   listed <1y (chain age)                        12,352  16.4% |    -8.2   0.660 |  +0.1  +0.1  -0.4 [-1.1,+0.2]  -0.4   yrs −/+ 12/11
+
+B. pre-spike, any day: 27,620,272 rows · base P(+20 %) 0.226% · P(−20 %) 0.142%
+   per band P(+20)/P(−20): {'<$1': (2.314, 1.319), '$1-5': (0.801, 0.418), '$5-20': (0.162, 0.113), '≥$20': (0.058, 0.053)}
+   state at close t                                  n rows | UP lift DN lift  UP/DN | P(+20) P(−20)
+   mapped (CIK found)                            25,086,755 |    0.99    1.00   0.99 | 0.223% 0.142%
+   foreign filer (6-K/20-F)                       1,997,338 |    1.04    1.26   0.83 | 0.375% 0.267%
+   SHELF effective ≤3y                           10,189,206 |    1.11    1.12   0.99 | 0.301% 0.186%
+   S-1/F-1 effective ≤1y                          1,610,464 |    1.74    1.99   0.87 | 0.740% 0.496%
+   424B any ≤90d                                  3,063,991 |    1.33    1.44   0.92 | 0.415% 0.272%
+   424B5 takedown ≤90d                            1,474,856 |    1.13    1.19   0.95 | 0.378% 0.238%
+   registration pending                             687,135 |    1.55    2.08   0.75 | 0.586% 0.463%
+   SUPPLY any (shelf|S-1≤1y|424B≤90|pending)     12,183,365 |    1.20    1.24   0.96 | 0.323% 0.205%
+   8-K 3.02 PIPE ≤180d                            1,927,693 |    1.54    1.61   0.95 | 0.667% 0.406%
+   8-K 3.01 deficiency ≤180d                        878,254 |    1.68    1.77   0.95 | 1.429% 0.858%
+   NT late filing ≤180d                             896,675 |    1.74    2.03   0.86 | 0.844% 0.569%
+   reverse split 6-365d                             398,132 |    2.65    3.48   0.76 | 1.721% 1.262%
+   filing on t (8-K/6-K)                          1,245,840 |    1.80    2.87   0.63 | 0.475% 0.466%
+     before the open of t                           758,426 |    1.40    1.70   0.82 | 0.368% 0.276%
+     8-K 1.01 agreement on t                        165,749 |    2.16    2.70   0.80 | 0.648% 0.490%
+     8-K 7.01/8.01 PR on t                          478,864 |    2.03    2.99   0.68 | 0.515% 0.469%
+     8-K 2.02 results on t                          335,278 |    2.66    4.83   0.55 | 0.578% 0.664%
+   no 8-K/6-K in 30d                             10,162,216 |    0.82    0.79   1.03 | 0.164% 0.102%
+   shares <5M                                       311,481 |    3.45    4.24   0.81 | 1.269% 0.905%
+   shares 5-20M                                   2,095,844 |    1.59    1.52   1.05 | 0.394% 0.233%
+   shares 20-100M                                 6,577,042 |    0.98    0.99   0.99 | 0.245% 0.152%
+   shares ≥100M                                   4,458,430 |    0.65    0.62   1.05 | 0.141% 0.086%
+   mcap(t−1) <$10M                                  152,389 |    2.21    2.80   0.79 | 3.076% 2.175%
+   mcap $10-50M                                     540,921 |    1.46    1.31   1.12 | 1.623% 0.805%
+   mcap $50-300M                                  2,547,602 |    0.91    0.87   1.05 | 0.446% 0.241%
+   mcap ≥$300M                                   10,201,885 |    0.83    0.90   0.92 | 0.096% 0.076%
+   rotation(t) <0.3                              13,373,012 |    0.96    0.89   1.08 | 0.227% 0.131%
+   rotation 0.3-1                                    42,061 |    5.42    6.53   0.83 | 5.254% 3.559%
+   rotation 1-3                                      14,185 |    6.83   11.30   0.60 | 7.395% 6.845%
+   rotation ≥3 (float traded 3×)                     13,539 |    6.97   19.05   0.37 | 7.386% 11.301%
+   listed <1y (chain age)                         1,954,836 |    1.94    2.12   0.91 | 0.502% 0.339%
+
+Today's gainers on 2026-12-10 (SEC state from filings ≤ 2026-10-27):
+   CNEY     cik  1780785 shares     5.0M rot  71.02 mcap(t−1) $    1.5M | SHELF effective ≤3y, foreign filer (6-K/20-F)
+   YSXT     cik  1993463 shares    24.1M rot   1.84 mcap(t−1) $   12.8M | SHELF effective ≤3y, foreign filer (6-K/20-F)
+   OLOX     cik  1023994 shares     1.7M rot 396.36 mcap(t−1) $    0.2M | S-1/F-1 effective ≤1y, 8-K 3.02 PIPE ≤180d, 8-K 3.01 deficiency ≤180d, reverse split 6-365d
+   TOPP~p   cik  1960847 shares     4.9M rot  26.79 mcap(t−1) $    2.1M | SHELF effective ≤3y, reverse split 6-365d
+   JUNS     cik  1679628 shares     0.8M rot  50.01 mcap(t−1) $    0.4M | SHELF effective ≤3y, S-1/F-1 effective ≤1y, registration pending, 8-K 3.02 PIPE ≤180d, 8-K 3.01 deficiency ≤180d, reverse split 6-365d
+   AURE     cik  1765850 shares     nanM rot    nan mcap(t−1) $    nanM | SHELF effective ≤3y, reverse split 6-365d, foreign filer (6-K/20-F)
+   GIG~3    cik  2023730 shares    71.5M rot   0.07 mcap(t−1) $   15.7M | S-1/F-1 effective ≤1y
+   YDKG     cik  1413745 shares     5.5M rot   1.48 mcap(t−1) $    2.4M | SHELF effective ≤3y, foreign filer (6-K/20-F)
+   LICN~p   cik  1876766 shares     nanM rot    nan mcap(t−1) $    nanM | SHELF effective ≤3y, reverse split 6-365d, foreign filer (6-K/20-F)
+   NXL~1    cik  1527352 shares     0.7M rot  23.81 mcap(t−1) $    0.9M | SHELF effective ≤3y, S-1/F-1 effective ≤1y, 8-K 3.02 PIPE ≤180d, 8-K 3.01 deficiency ≤180d, reverse split 6-365d
+   SPWR~p   cik  1838987 shares     6.0M rot   0.20 mcap(t−1) $   30.8M | SHELF effective ≤3y, S-1/F-1 effective ≤1y, 424B any ≤90d, 8-K 3.02 PIPE ≤180d, 8-K 3.01 deficiency ≤180d, reverse split 6-365d
+   NCT~p    cik  2018529 shares     nanM rot    nan mcap(t−1) $    nanM | SHELF effective ≤3y, S-1/F-1 effective ≤1y, 424B any ≤90d, reverse split 6-365d, foreign filer (6-K/20-F)
+   WHLRL~p  cik  1527541 shares     1.9M rot   0.00 mcap(t−1) $  212.5M | 424B any ≤90d, 8-K 3.02 PIPE ≤180d
+   APUS~1   cik  1894525 shares     1.5M rot   4.15 mcap(t−1) $    4.8M | reverse split 6-365d
+   AXG~p    cik  1959224 shares     nanM rot    nan mcap(t−1) $    nanM | SHELF effective ≤3y, 424B any ≤90d, reverse split 6-365d, foreign filer (6-K/20-F)
+   VNDA     cik  1347178 shares    60.5M rot   0.44 mcap(t−1) $  258.2M | SHELF effective ≤3y
+   SDA~2    cik  1936804 shares     nanM rot    nan mcap(t−1) $    nanM | SHELF effective ≤3y, foreign filer (6-K/20-F)
+   AIOK~p   cik  2095591 shares     nanM rot    nan mcap(t−1) $    nanM | registration pending, foreign filer (6-K/20-F)
+   FEI      cik    39020 shares    11.3M rot   0.09 mcap(t−1) $  684.7M | SHELF effective ≤3y
+   NANO~1   cik  2101833 shares     nanM rot    nan mcap(t−1) $    nanM | 424B any ≤90d, 8-K 3.02 PIPE ≤180d
+   BIOA~1   cik  1709941 shares    45.9M rot   0.09 mcap(t−1) $  245.5M | SHELF effective ≤3y
+   XHLD     cik  2030954 shares     4.0M rot   0.49 mcap(t−1) $    3.3M | SHELF effective ≤3y, S-1/F-1 effective ≤1y, 424B any ≤90d, registration pending, 8-K 3.01 deficiency ≤180d
+   GIBO     cik  2034520 shares     0.2M rot   0.02 mcap(t−1) $    7.8M | reverse split 6-365d, foreign filer (6-K/20-F)
+   VHC      cik  1082324 shares     4.2M rot   0.01 mcap(t−1) $   31.6M | SHELF effective ≤3y, 424B any ≤90d
+   NTHI     cik  1979414 shares    25.9M rot   0.04 mcap(t−1) $   60.4M | SHELF effective ≤3y, S-1/F-1 effective ≤1y
+   MATW     cik    63296 shares    31.2M rot   0.07 mcap(t−1) $  526.6M | SHELF effective ≤3y
+   TRNR     cik  1785056 shares     1.6M rot   1.19 mcap(t−1) $    0.5M | SHELF effective ≤3y, 8-K 3.02 PIPE ≤180d, reverse split 6-365d
+   LBGJ     cik  1896425 shares     nanM rot    nan mcap(t−1) $    nanM | SHELF effective ≤3y, reverse split 6-365d, foreign filer (6-K/20-F)
+
+done 78s

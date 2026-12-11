@@ -1,0 +1,35 @@
+14:22:38 lake rows 32846265 1 s
+14:22:43 segments 33930 syms 31281
+14:22:44 mapped rows 0.8976
+14:22:47 split factors 5600 chains 3512 | reverse 3333
+14:22:48 EFFECT 61179 linked 0.839 | shelf 34268 s1 21257
+14:22:50   shelf: events 30831, rows with any 0.4336
+14:22:52   s1_effect: events 20174, rows with any 0.2588
+14:22:53   424B: events 150461, rows with any 0.655
+14:22:55   424B5: events 46865, rows with any 0.3422
+14:22:57   8-K 3.02: events 74618, rows with any 0.3571
+14:22:59   8-K 3.01: events 27138, rows with any 0.2266
+14:23:01   NT late: events 83582, rows with any 0.2757
+14:23:04   8-K/6-K: events 2044611, rows with any 0.8409
+14:23:26 pending registrations 44969 | rows with pending 0.0268
+14:23:32 shares as-of 0.5031 | usable 0.4837
+14:23:41 daily written 32846265 rows, 64 s
+14:23:41 {"built": "2026-12-11T14:23:40", "rows": 32846265, "lake_last_day": "2026-12-10", "sec_submissions_asof": "2026-10-28", "mapped_share_cs_by_year": {"2003": 0.817, "2004": 0.837, "2005": 0.871, "2006": 0.901, "2007": 0.908, "2008": 0.911, "2009": 0.914, "2010": 0.918, "2011": 0.92, "2012": 0.923, "2013": 0.925, "2014": 0.926, "2015": 0.929, "2016": 0.932, "2017": 0.934, "2018": 0.933, "2019": 0.938, "2020": 0.948, "2021": 0.946, "2022": 0.939, "2023": 0.929, "2024": 0.918, "2025": 0.962, "2026": 0.965}, "mapped_share_cs_by_rawband": {"<1": 0.914, "1-5": 0.913, "5-20": 0.934, ">=20": 0.915}, "shares_usable_mapped": 0.539, "rows_with_shelf_le_3y": 0.3454, "timezone": "acceptanceDateTime is UTC (MSFT 2.02 8-K 20:0xZ summer / 21:0xZ winter = 16:0x ET)"}
+       64.40 real        56.28 user         6.74 sys
+          4512137216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2341344  page reclaims
+                  83  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 409  voluntary context switches
+              150796  involuntary context switches
+        552799833434  instructions retired
+        254566024343  cycles elapsed
+         12971322528  peak memory footprint

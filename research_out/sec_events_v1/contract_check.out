@@ -1,0 +1,17 @@
+/Users/sachoki/Desktop/sachoki-desktop/.claude/skills/data-contract-check/scripts/check_frame.py:85: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  last = X.groupby(key)._d.max(); first = X.groupby(key)._d.min(); end = X._d.max()
+/Users/sachoki/Desktop/sachoki-desktop/.claude/skills/data-contract-check/scripts/check_frame.py:101: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  X = X.sort_values([key, dcol]); pos = X.groupby(key).cumcount().to_numpy()
+/Users/sachoki/Desktop/sachoki-desktop/.claude/skills/data-contract-check/scripts/check_frame.py:123: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  lr = np.log(X[pc].where(X[pc] > 0)).groupby(X[key]).diff().abs()
+── data contract · /Volumes/QUANT_RESEARCH/source_data/research_features/sec_events/daily.parquet
+   rows 32,846,265 · cols 24 · key ticker · date d
+   dates 2003-09-10 .. 2026-12-10
+   duplicate (ticker,d) rows: 0
+   keys 21,468
+   rows/keys by year: 2003:405k/5407 2004:1329k/5919 2005:1370k/6127 2006:1388k/6207 2007:1410k/6434 2008:1410k/6389 2009:1348k/6256 2010:1330k/5994 2011:1324k/5849 2012:1302k/5794 2013:1319k/5842 2014:1365k/6000 2015:1396k/6168 2016:1384k/6228 2017:1370k/6202 2018:1374k/6214 2019:1376k/6182 2020:1395k/6295 2021:1567k/7329 2022:1656k/7516 2023:1575k/7344 2024:1527k/6965 2025:1504k/6851 2026:1410k/7031
+   keys ending > 30 d before data end: 74.9% · keys starting late: 75.5%
+   |log price step| > 0.3 on raw_close: 53,255 rows (0.162%) in 10097 keys
+   WARN  thin years (< 50 % of median rows): [2003] — partial first/last year or a feed gap
+   WARN  53255 price steps > 35 % on raw_close, e.g. [{'ticker': 'A', 'd': datetime.date(2014, 11, 3), 'raw_close': 40.84000015258789}, {'ticker': 'AA', 'd': datetime.date(2016, 10, 6), 'raw_close': 31.780025482177734}, {'ticker': 'AAA', 'd': datetime.date(2007, 5, 15), 'raw_close': 27.219999313354492}] — check against splits
+   RESULT PASS with warnings

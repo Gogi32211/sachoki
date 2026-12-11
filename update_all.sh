@@ -469,6 +469,15 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   echo "──── 🤫 quiet box store  ($(date '+%T')) ────"
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python quiet_box.py build | tail -1 ) \
     || echo "  ⚠ quiet box store failed (yesterday's stays)"
+  # ── 🏛 SEC events store (2026-12-11, user "ki, daiwye orive") ──
+  # research_features/sec_events/: EDGAR daily form index since the last stored filing → per-CIK submissions JSON (free, ≤ 9 req/s,
+  # User-Agent = SEC_USER_AGENT from backend/.env via sec_contact.py; without it the fetch is skipped) → filings / shares, then
+  # daily.parquet = point-in-time SEC state per lake row (8-K items / 6-K on the session, shelf / S-1 / 424B / pending registration
+  # ages, PIPE, deficiency, NT, reverse split, shares → mcap / rotation). Fetch ~1-3 min + daily rebuild ~1 min (peak RSS ~4.5 GB),
+  # after the lake, atomic, non-fatal. Research store only — the app never reads it (research_out/sec_events_v1/README.md).
+  echo "──── 🏛 SEC events store  ($(date '+%T')) ────"
+  ( cd "$ROOT/backend" && set -o pipefail && nice -n 15 .venv/bin/python sec_events.py update 2>&1 | grep -e "update:" -e "daily written" -e "Error" | cut -c1-200 ) \
+    || echo "  ⚠ SEC events store failed (yesterday's store stays)"
 fi
 
 # ── 🛤 PATH store (2026-12-09) ──────────────────────────────────────────────────────────────────────────────────────────
