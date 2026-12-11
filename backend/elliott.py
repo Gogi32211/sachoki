@@ -325,7 +325,7 @@ def chart(ticker: str, limit: int = 700, tf: str = "1d", k: float = K) -> dict:
     first = d[max(0, len(d) - limit)]
     pivots = []
     last_kind = {1: None, -1: None}
-    for k, (pi, ci, pr, kd) in enumerate(piv):
+    for ix, (pi, ci, pr, kd) in enumerate(piv):
         prev = last_kind[kd]
         name = None if prev is None else (("HH" if pr > prev else "LH") if kd == 1 else ("HL" if pr > prev else "LL"))
         last_kind[kd] = pr
