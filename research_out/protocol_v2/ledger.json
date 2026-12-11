@@ -388,6 +388,34 @@
   }
  },
  {
+  "dir": "ar_025_contract_termination_102",
+  "name": "AR_025_CONTRACT_TERMINATION_102",
+  "sealed": "2026-12-09",
+  "seal": "6b75a4510c4a22b8",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_TERMINATE": "STOP"
+  }
+ },
+ {
+  "dir": "ar_026_exec_turnover_cluster_502",
+  "name": "AR_026_EXEC_TURNOVER_CLUSTER_502",
+  "sealed": "2026-12-10",
+  "seal": "1387cfa3b5746f15",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_TURMOIL": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -573,6 +601,20 @@
   "verdicts": {
    "tests.H1": "NULL (first-test STOP)",
    "tests.H2": "NULL (first-test STOP)"
+  }
+ },
+ {
+  "dir": "cf_lh1_v1",
+  "name": "CF_LH1_V1",
+  "sealed": "2026-12-10",
+  "seal": "d120de0e0d02d0a8",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 1,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "SUPPORTED"
   }
  },
  {
@@ -883,6 +925,22 @@
   "weak": 0,
   "source": "none",
   "verdicts": {}
+ },
+ {
+  "dir": "contra_setup_v1",
+  "name": "CONTRA_SETUP_V1",
+  "sealed": "2026-12-10",
+  "seal": "0ce0a7faad759468",
+  "k": 1,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 1,
+  "source": "final",
+  "verdicts": {
+   "verdict": "WEAK (1/1 WEAK, not SUPPORTED)",
+   "why_not_supported": "VERIFY block bound \u22120.022 (\u2264 0) and 40/74 setups positive (< 2/3); VERIFY \u0394 at the 79th percentile of the circular-shift placebo (p95 +0.33)",
+   "brain_change": "none"
+  }
  },
  {
   "dir": "core_account_hist_v1",
@@ -1523,6 +1581,38 @@
   "weak": 0,
   "source": "none",
   "verdicts": {}
+ },
+ {
+  "dir": "fake_break_ltf_v2",
+  "name": "FAKE_BREAK_LTF_V2",
+  "sealed": "2026-12-11",
+  "seal": "78a75bdedfc53836",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "verdict": "0/2 \u2014 H1 NULL, H2 NULL (both first tests passed: the fake/real separation replicates; the money side does not)",
+   "post_hoc": "from the t+1 10:30 entry the WEAK first hour (bottom tercile) beats the strong one in all three windows: adj bottom/top MINE +0.24/\u22120.25, VERIFY +0.25/\u22120.21, PROD +0.34/\u22120.51 \u2014 the opposite of the claimed side, i.e. a pullback-entry effect (strength-chase loses); a fake/real label at 5 sessions is not a 20-session return",
+   "brain_change": "none"
+  }
+ },
+ {
+  "dir": "fib_sr_v1",
+  "name": "FIB_SR_V1",
+  "sealed": "2026-12-11",
+  "seal": "6f9eed046cfc1a3c",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "verdict": "0/2 \u2014 H1 STOP, H2 STOP (first test)",
+   "reading": "hold rate is flat across 33-85 % retracements (~47 %, fib = neighbours); any swing level holds ~2-3 pp more than in a random walk (not Fibonacci-specific); no zone-to-zone magnet (travel real \u2248 null); dollar Fibonacci numbers = round numbers = odd numbers",
+   "brain_change": "none"
+  }
  },
  {
   "dir": "fly_bd_v1",
@@ -2393,6 +2483,33 @@
   "verdicts": {}
  },
  {
+  "dir": "lps_after_fake_v1",
+  "name": "LPS_AFTER_FAKE_V1",
+  "sealed": "2026-12-11",
+  "seal": "e1bb2405090dd313",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "verdict": "0/2 \u2014 both STOP (first test)",
+   "brain_change": "none"
+  }
+ },
+ {
+  "dir": "lps_fake_fwd_v1",
+  "name": "LPS_FAKE_FWD_V1",
+  "sealed": "2026-12-11",
+  "seal": "d4fcf27748104253",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "source": "none",
+  "verdicts": {}
+ },
+ {
   "dir": "ls_veto_v1",
   "name": "LS_VETO_V1",
   "sealed": "2026-11-03",
@@ -2614,6 +2731,38 @@
   }
  },
  {
+  "dir": "p89_follow_v1",
+  "name": "P89_FOLLOW_V1",
+  "sealed": "2026-12-10",
+  "seal": "2dc643d6c790f1ba",
+  "k": 1,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "verdict": "STOP (first test) \u2014 0/1; the claimed side (+) fails, the rule is ANTI-predictive",
+   "years_negative": "MINE 8/8, VERIFY 9/9, HOLDOUT 5/5 years with \u0394 < 0",
+   "brain_change": "none"
+  }
+ },
+ {
+  "dir": "p89_ladder_v1",
+  "name": "P89_LADDER_V1",
+  "sealed": "2026-12-10",
+  "seal": "d80559701207e099",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "verdict": "STOP (first test) \u2014 0/0 carried",
+   "screen": "0/16 passed (spec text said 17; 16 listed items) (best MINE: BREADTH +0.226 median \u22120.141 3/9 yrs; HL_STRONG +0.203 6/9 neighbour +0.155; FRI34 +0.166 median \u22120.31)",
+   "brain_change": "none"
+  }
+ },
+ {
   "dir": "p89_p34_reclaim_v1",
   "name": "P89_P34_RECLAIM_V1",
   "sealed": "2026-11-22",
@@ -2780,6 +2929,22 @@
   "verdicts": {}
  },
  {
+  "dir": "pivot_ltf_v2",
+  "name": "PIVOT_LTF_V2",
+  "sealed": "2026-12-11",
+  "seal": "d642e4a5b6c6dc72",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "verdict": "0/3 NULL \u2014 classification replicates (H1 +6.1 pp, H2 41 vs 72 % fake), money does not",
+   "reading": "same as FAKE_BREAK_LTF_V2: 15m anatomy predicts whether a new HH / LL holds 5 sessions; it does not predict 20-session excess; a strong next-morning follow-through is again a worse entry (\u22120.27 / \u22120.24 / \u22120.53) = pullback > chase; a late-push LL is not a long out of sample (MINE +0.25 \u2192 VERIFY \u22120.05 \u2192 PROD \u22120.14)",
+   "brain_change": "none"
+  }
+ },
+ {
   "dir": "portfolio_risk_v1",
   "name": "PORTFOLIO_RISK_V1",
   "sealed": "2026-10-24",
@@ -2824,6 +2989,29 @@
    "H1": "NULL",
    "H2": "PASS",
    "H3": "NULL"
+  }
+ },
+ {
+  "dir": "pullback_entry_v1",
+  "name": "PULLBACK_ENTRY_V1",
+  "sealed": "2026-12-09",
+  "seal": "c543bcf8e5227546",
+  "k": 10,
+  "n_verdicts": 10,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "A2": "NULL",
+   "A1": "NULL",
+   "B3": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open \u0394 \u2248 0)",
+   "B5": "ARTEFACT (sealed WEAK (IN-SAMPLE); next-open \u0394 \u2248 0)",
+   "B7": "ARTEFACT (sealed WEAK (IN-SAMPLE); next-open \u0394 \u2248 0)",
+   "BATR": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open \u0394 \u2248 0)",
+   "Bp3": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open \u0394 \u2248 0)",
+   "Bp5": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open \u0394 \u2248 0)",
+   "Bp7": "ARTEFACT (sealed WEAK (IN-SAMPLE); next-open \u0394 \u2248 0)",
+   "BpATR": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open \u0394 \u2248 0)"
   }
  },
  {
@@ -3672,6 +3860,18 @@
   }
  },
  {
+  "dir": "sec_gainers_fwd_v1",
+  "name": "SEC_GAINERS_FWD_V1",
+  "sealed": "2026-12-11",
+  "seal": "d76cc4d9d98f8d34",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "source": "none",
+  "verdicts": {}
+ },
+ {
   "dir": "sector_cycle_v3",
   "name": "SECTOR_CYCLE_V3",
   "sealed": "2026-12-03",
@@ -3926,6 +4126,24 @@
   "verdicts": {
    "selected.UP": "FORWARD_CANDIDATE",
    "selected.DN": "FORWARD_CANDIDATE"
+  }
+ },
+ {
+  "dir": "setup_cold_rank_v1",
+  "name": "SETUP_COLD_RANK_V1",
+  "sealed": "2026-12-10",
+  "seal": "c43bdb923175e309",
+  "k": 1,
+  "n_verdicts": 5,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "verdict": "STOP (first test) \u2014 0/1",
+   "unmatched_pooled": "COLD fires +0.217 / +0.174 vs WARM +0.102 / +0.130 (MINE / VERIFY) \u2014 the CONTRA time-series lift; inside the same day \u00d7 band \u00d7 ATR cell it vanishes (\u22120.09 / \u22120.07, placebo 34 / 50 pct)",
+   "reading": "the after-a-bad-year lift is a timing / composition effect (all setups do better in the months after weak trailing years), not a setup-specific ranker; nothing to rank the Brain pool with",
+   "prod": "cold fires rare (10.6 k vs 500 k warm \u2014 setups built on 2021-26); day-level +0.04 (bb \u22120.58); month-level \u22120.08 vs total-preserving permutation mean \u22120.09 (52nd pct)",
+   "brain_change": "none"
   }
  },
  {
@@ -5033,6 +5251,22 @@
    "tests.H1_VOLX": "FAIL",
    "tests.H2_COMPLACENT_RET": "STOPPED (H1 failed) \u2014 descriptive: WEAK",
    "tests.H3_EVENT_RET": "NULL"
+  }
+ },
+ {
+  "dir": "washout_day_v1",
+  "name": "WASHOUT_DAY_V1",
+  "sealed": "2026-12-10",
+  "seal": "64155818fe7bf91a",
+  "k": 2,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "verdict": "0/2 \u2014 H1 NULL, H2 STOP (first test)",
+   "reading": "on BUSY days the fire basket beats the equal-weight stock universe (+0.24 / +0.23 / +0.58) but not SPY (+0.23 / \u22120.38 / \u22120.07): the busy-day return is the market rebound, and in 2013-21 large caps (SPY) led it; Book exit raw R2 BUSY +0.66 / +0.98 vs ordinary +0.91 / +1.71 \u2014 the waterfall busy-day premium (2021-26 live) does not replicate in 2004-21; account overlay \u2248 SPY, VOLTGT_SPY best Sharpe",
+   "brain_change": "none"
   }
  },
  {

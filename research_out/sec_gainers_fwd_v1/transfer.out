@@ -1,0 +1,8 @@
+[   16s] rows 32,846,265 | lake last day 2026-12-10 | mode transfer 2004-01-02..2026-12-03 gain [0.1, 0.2)
+[   19s] events 275,196 · days 5,766 · chains 13,771 · mapped 89.9% · shares known 52.9%
+[   19s] knowability check: arm with a filing in its session 100.0% · base without 100.0%
+[   25s] H1_filing_on_t {"n": 35037, "days": 5397, "tickers": 8991, "mean_PC": 0.433, "median_PC": -0.231, "block_bound": 0.244, "years_with_side": "19/23", "STOP": false, "verdict": null}
+[   25s]    control {"n": 33218, "mean_PC": 0.456, "block_bound": 0.271}
+[   25s] H2_rotation_ge3 {"n": 1193, "days": 786, "tickers": 563, "mean_PC": -4.721, "median_PC": -6.766, "block_bound": -3.272, "years_with_side": "13/16", "STOP": false, "verdict": null}
+[   25s]    control {"n": 213, "mean_PC": -2.562, "block_bound": -0.276}
+[   25s] wrote TRANSFER.json
