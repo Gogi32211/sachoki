@@ -100,3 +100,22 @@ Choices (asked): ATR zigzag · Elliott rule + 20-year % · chart = wave numbers 
   - Shown as: Superchart chip ↺↑ABC / ↺↓ABC, CSV EW_ABC, and a yellow chart marker "↺ 1-2-3 = ABC". NVDA 2021-26: 8 events.
 - A/B/C as wave labels still appear only after a counted 5-wave impulse. A stand-alone 3-wave counter-trend move shows as 1-2-3
   until the ↺ABC bar.
+
+## 2×ATR vs 3×ATR (k_compare.py, 2026-12-11, user "3 atr gaakete da Seadare tu jobia"; lake 2004-21, 15.1 M bars)
+
+| | 2×ATR | 3×ATR |
+|---|---|---|
+| bars per leg | 8.7 | 18.1 |
+| pivot labels 1 / 2 / 3 / 4 / 5 (%) | 13.9 / 22.1 / 39.2 / 5.5 / 5.9 | 14.0 / 22.1 / 38.8 / 5.6 / 5.9 |
+| A / B / C (%) | 5.6 / 4.1 / 3.8 | 5.7 / 4.1 / 3.8 |
+| completed impulses per 1000 legs | 58.6 | 59.2 |
+| ↺ABC per 100 legs | 3.1 | 3.4 |
+| re-anchors per 100 bars | 5.35 | 2.52 |
+| phase changes per 100 bars | 12.3 | 5.8 |
+| max \|Δ\| vs distance-matched base | 1.1 pp | 2.4 pp |
+
+- **Per leg the counts are identical.** The share of legs reaching wave 5 or C does not change with the swing size; the structure
+  is scale-free, a fractal. 3×ATR does NOT give "more complete" counts; my earlier expectation was wrong.
+- **Per bar 3×ATR is half as noisy:** half the re-anchors and phase changes, and half the labels on the chart.
+- **Information stays ≈ 0 over distance.**
+- **Choice = degree, not quality.**
