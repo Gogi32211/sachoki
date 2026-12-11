@@ -1934,12 +1934,13 @@ def api_seq_scan_live(limit: int = 60):
 
 
 @app.get("/api/elliott/{ticker}")
-def api_elliott(ticker: str, limit: int = 700):
+def api_elliott(ticker: str, limit: int = 700, tf: str = "1d"):
     """〽️ EW chart overlay (2026-12-11): today's automatic Elliott count on the 1D 2×ATR zigzag — pivots with HH / HL / LH / LL,
     wave numbers of the current count, Fibonacci zones, the invalidation price and the likely next swing. Description only."""
     from elliott import chart
     try:
-        return _scan_cached(f"elliott:{ticker.upper()}:{limit}", lambda: chart(ticker, limit=limit), ttl=900)
+        _tf = tf if tf in ("1d", "1w") else "1d"
+        return _scan_cached(f"elliott:{ticker.upper()}:{_tf}:{limit}", lambda: chart(ticker, limit=limit, tf=_tf), ttl=900)
     except Exception as e:
         log.exception("elliott failed")
         return {"ticker": ticker, "pivots": [], "count": None, "error": str(e)}
@@ -7963,6 +7964,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _struct_attach_w(result, ticker, "1w")
         except Exception:
             log.debug("struct chain 1w attach skipped", exc_info=True)
+        # 〽️ EW on 1W (2026-12-11, user "gaakete orive"): the same automatic Elliott count on the weekly bars (elliott.py, 1W table)
+        try:
+            from elliott import attach_bars as _ew_attach_w
+            _ew_attach_w(result, ticker, "1w")
+        except Exception:
+            log.debug("elliott 1w attach skipped", exc_info=True)
     if _warm and len(result) > bars:
         result = result[-bars:]
     return result
@@ -9948,6 +9955,11 @@ def api_ultra_scan_results(
                     _spl(results)
                 except Exception:
                     log.debug("ultra swing path attach skipped", exc_info=True)
+                try:                    # 〽️ EW 1D / 1W state at the store's last bar (data/elliott_state.parquet, nightly, display only)
+                    from elliott import attach_latest as _ewl
+                    _ewl(results)
+                except Exception:
+                    log.debug("ultra elliott attach skipped", exc_info=True)
                 try:                    # ⤒R upper-wick rejection → green reclaim bar on the scan date (wick2.py, display only)
                     from wick2 import attach_latest as _uwrl
                     _uwrl(results)

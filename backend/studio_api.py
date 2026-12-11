@@ -943,6 +943,11 @@ def _ultra_from_db(req: UltraDBScanRequest):
             _spl(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db swing path attach skipped", exc_info=True)
+        try:                    # 〽️ EW 1D / 1W state at the store's last bar (elliott.py, nightly store, display only)
+            from elliott import attach_latest as _ewl
+            _ewl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db elliott attach skipped", exc_info=True)
         try:                    # ⤒R (2026-11-29) upper-wick rejection → green reclaim bar on the scan date (wick2.py, display only)
             from wick2 import attach_latest as _uwrl
             _uwrl(result.get("results") or [])

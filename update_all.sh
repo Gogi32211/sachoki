@@ -488,6 +488,13 @@ echo "──── 🛤 PATH store  ($(date '+%T')) ────"
 ( cd "$ROOT/backend" && set -o pipefail && nice -n 10 .venv/bin/python swing_path.py build 2>&1 | tail -1 ) \
   || echo "  ⚠ PATH store failed (Ultra 🛤 filters show the previous day)"
 
+# ── 〽️ EW store (2026-12-11, user "gaakete orive") ─────────────────────────────────────────────────────────────────────────
+# The Superchart 〽️ EW row's current state per ticker, 1D and 1W (automatic Elliott phase, likely next swing, invalidation) →
+# data/elliott_state.parquet, read by the Ultra 〽️ column and filters. Reads the 1D + 1W Studio bars (~1-2 min). Non-fatal, display layer.
+echo "──── 〽️ EW store  ($(date '+%T')) ────"
+( cd "$ROOT/backend" && set -o pipefail && nice -n 10 .venv/bin/python elliott.py store 2>&1 | tail -1 ) \
+  || echo "  ⚠ EW store failed (Ultra 〽️ filters show the previous day)"
+
 # ── 🧩 STRUCT store (2026-12-06) ─────────────────────────────────────────────────────────────────────────────────────
 # The Superchart 🧩 Struct marks (▭ base exit · △ triangle · ╲ sloped line; STRUCT v2 causal = TradingView '261206 Structure
 # Confluence') for every ticker and day → data/struct_signals.parquet, read by the Superchart 🧩 STRUCT row and the Ultra 🧩 filters.

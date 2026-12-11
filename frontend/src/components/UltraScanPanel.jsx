@@ -73,6 +73,9 @@ const stHas = (r, dir, test = () => true) => (r.struct ?? []).some(([d, k, , n])
 // ⛓ ▭ CHAIN (struct_signals.attach_latest): r.st_chain = {1d|1w: {n, trend, brk: [n, trend] | null}} — today's state only.
 const CHAIN_ARROW = { up: '↗', flat: '→', down: '↘' }
 const chainNow = (r, tf, test) => { const c = r.st_chain?.[tf]; return !!c && test(c) }
+// 〽️ EW (2026-12-11): r.ew = {"1d" | "1w": {d ↑/↓, w 1-5/A/B/C, nx HH/HL/LH/LL, ok decided, p %, guess, inv, since, age}}
+const ewIs = (r, tf, test) => { const e = r.ew?.[tf]; return !!e && test(e) }
+const ewChip = (e) => e ? `${e.d}${e.w}·${e.nx}${e.ok ? '✓' : e.guess ? '?' : ''}${!e.ok && e.p != null ? ` ${e.p}%` : ''}` : ''
 export const SIG_GROUPS = [
   // ── ★ COMPOSITE setups (backtested edge, 8M-bar fwd-return analysis) ──────
   //   Vol-Bull   = bias_up + volume spike (V×5/V×10)            → ~66-69% fwd_10d win
@@ -737,6 +740,32 @@ export const SIG_GROUPS = [
   { key: '_spt_lh2_ok', label: '🛤↓✓✓ LH2 — both legs top-like (74 % of such HHs not exceeded)', cls: 'text-orange-200 font-bold', noV4: true, custom: r => r.spath_t?.st === 2 && !!r.spath_t.s1 && !!r.spath_t.s2 },
   { key: '_spt_lh1_ok', label: '🛤↓1✓ LH1 — first leg top-like (48 % · all LH1 29 %)', cls: 'text-orange-300', noV4: true, custom: r => r.spath_t?.st === 1 && !!r.spath_t.s1 },
   { key: '_spt_weak', label: '🛤↓ weak top — LH1 ✗ (22 %) or LH2 ✗✗ (32 %): the HH is usually exceeded', cls: 'text-sky-300', noV4: true, custom: r => !!r.spath_t && !r.spath_t.s1 && (r.spath_t.st === 1 || !r.spath_t.s2) },
+  { divider: true, label: '〽️ EW — automatic Elliott count (1D / 1W) · phase + likely next swing · description, not an entry or exit' },
+  // 2026-12-11 (user "gaakete orive"): the Superchart 〽️ EW row's state at each ticker's last bar — causal 2×ATR zigzag, Elliott rules,
+  //    next swing = Elliott's expectation with its 2004-21 frequency (↑2→HL 73 %, ↑4→HL 92 %, undecided ↑3→HH 44 %, ↑C→LL 39 %).
+  //    Nightly store data/elliott_state.parquet (elliott.py store). FIB_SR_V1 0/2 — Fibonacci levels ≈ any swing level.
+  { key: '_ew_up_imp', label: '〽️ 1D ↑ impulse in progress (↑1–↑5)', cls: 'text-emerald-300', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↑' && /[1-5]/.test(e.w)) },
+  { key: '_ew_up_pull', label: '〽️ 1D ↑2 / ↑4 — pullback inside an up count (next HL 73 % / 92 %)', cls: 'text-emerald-200 font-semibold', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↑' && (e.w === '2' || e.w === '4')) },
+  { key: '_ew_up_3', label: '〽️ 1D ↑3 — wave 3 (HH✓ = already above wave 1)', cls: 'text-emerald-200', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↑' && e.w === '3') },
+  { key: '_ew_up_5', label: '〽️ 1D ↑5 — fifth wave (late in the up count)', cls: 'text-amber-300', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↑' && e.w === '5') },
+  { key: '_ew_up_abc', label: '〽️ 1D ↑A / ↑B / ↑C — correction after an up impulse', cls: 'text-amber-200', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↑' && /[ABC]/.test(e.w)) },
+  { key: '_ew_dn_imp', label: '〽️ 1D ↓ impulse in progress (↓1–↓5)', cls: 'text-rose-300', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↓' && /[1-5]/.test(e.w)) },
+  { key: '_ew_dn_bounce', label: '〽️ 1D ↓2 / ↓4 — bounce inside a down count (next LH 69 % / 91 %)', cls: 'text-rose-200', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↓' && (e.w === '2' || e.w === '4')) },
+  { key: '_ew_dn_abc', label: '〽️ 1D ↓A / ↓B / ↓C — correction after a down impulse', cls: 'text-sky-300', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↓' && /[ABC]/.test(e.w)) },
+  { key: '_ew_nx_hh', label: '〽️ 1D next swing HH', cls: 'text-emerald-300', noV4: true, custom: r => ewIs(r, '1d', e => e.nx === 'HH') },
+  { key: '_ew_nx_hl', label: '〽️ 1D next swing HL', cls: 'text-emerald-300', noV4: true, custom: r => ewIs(r, '1d', e => e.nx === 'HL') },
+  { key: '_ew_nx_lh', label: '〽️ 1D next swing LH', cls: 'text-rose-300', noV4: true, custom: r => ewIs(r, '1d', e => e.nx === 'LH') },
+  { key: '_ew_nx_ll', label: '〽️ 1D next swing LL', cls: 'text-rose-300', noV4: true, custom: r => ewIs(r, '1d', e => e.nx === 'LL') },
+  { key: '_ew_ok', label: '〽️ 1D decided ✓ — price already past the previous swing', cls: 'text-sky-200', noV4: true, custom: r => ewIs(r, '1d', e => !!e.ok) },
+  { key: '_ew_p70', label: '〽️ 1D next swing ≥ 70 % in 2004-21 (not yet decided)', cls: 'text-sky-200 font-semibold', noV4: true, custom: r => ewIs(r, '1d', e => !e.ok && (e.p ?? 0) >= 70) },
+  { key: '_ew_fresh', label: '〽️ 1D wave started ≤ 3 bars ago', cls: 'text-sky-300', noV4: true, custom: r => ewIs(r, '1d', e => e.age <= 3) },
+  { key: '_ew_w_up_imp', label: '〽️ 1W ↑ impulse in progress (↑1–↑5)', cls: 'text-emerald-300', noV4: true, custom: r => ewIs(r, '1w', e => e.d === '↑' && /[1-5]/.test(e.w)) },
+  { key: '_ew_w_up_pull', label: '〽️ 1W ↑2 / ↑4 — weekly pullback inside an up count', cls: 'text-emerald-200 font-semibold', noV4: true, custom: r => ewIs(r, '1w', e => e.d === '↑' && (e.w === '2' || e.w === '4')) },
+  { key: '_ew_w_up_3', label: '〽️ 1W ↑3 — weekly wave 3', cls: 'text-emerald-200', noV4: true, custom: r => ewIs(r, '1w', e => e.d === '↑' && e.w === '3') },
+  { key: '_ew_w_up_abc', label: '〽️ 1W ↑A / ↑B / ↑C — weekly correction after an up impulse', cls: 'text-amber-200', noV4: true, custom: r => ewIs(r, '1w', e => e.d === '↑' && /[ABC]/.test(e.w)) },
+  { key: '_ew_w_dn_imp', label: '〽️ 1W ↓ impulse in progress (↓1–↓5)', cls: 'text-rose-300', noV4: true, custom: r => ewIs(r, '1w', e => e.d === '↓' && /[1-5]/.test(e.w)) },
+  { key: '_ew_w_dn_abc', label: '〽️ 1W ↓A / ↓B / ↓C — weekly correction after a down impulse', cls: 'text-sky-300', noV4: true, custom: r => ewIs(r, '1w', e => e.d === '↓' && /[ABC]/.test(e.w)) },
+  { key: '_ew_both_up', label: '〽️ 1D and 1W both in an ↑ count', cls: 'text-emerald-100 font-bold', noV4: true, custom: r => ewIs(r, '1d', e => e.d === '↑') && ewIs(r, '1w', e => e.d === '↑') },
   { divider: true, label: 'L1 · L code' },
   // ── Line 1 — L code (l_sig = "L" + fired digits, ascending; e.g. L46 = L4+L6).
   //    Single digits match PRESENCE (L4 fires inside L46/L34/L4); combos are exact.
@@ -1635,7 +1664,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
   'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
@@ -2417,6 +2446,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
           : col === 'vrp' ? vrpSortVal(r.ticker)
           : col === 'seq' ? seqSortVal(r)
           : col === 'spath' ? (r.spath ? r.spath.p + (r.spath.st === 2 ? 0.5 : 0) : -1)
+          : col === 'ew' ? (r.ew?.['1d'] ? (r.ew['1d'].d === '↑' ? 100 : 0) + (r.ew['1d'].ok ? 50 : (r.ew['1d'].p ?? 0) / 2) : -1)
           : (r[col] ?? (_STR_SORT_COLS.has(col) ? '' : 0))
         const av = getVal(a)
         const bv = getVal(b)
@@ -2756,7 +2786,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
-      'rita', 'struct', 'st_chain', 'spath', 'spath_t',
+      'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew',
       'uwr', 'uwr_w1', 'uwr_b2',
       'row_a', 'row_b', 'row_c', 'row_ad', 'row_bd', 'row_cd',
       'rc_date', 'rc_h1', 'rc_h4',
@@ -3030,6 +3060,9 @@ export default function UltraScanPanel({ onSelectTicker }) {
       // 🛤 PATH {st, s1, s2, p, age} → "🛤✓✓74 · 3d" (same chip as the Superchart row, + bars since the HL)
       flat.spath = r.spath ? `🛤${r.spath.st === 2 ? `${r.spath.s1 ? '✓' : '✗'}${r.spath.s2 ? '✓' : '✗'}` : `1${r.spath.s1 ? '✓' : '✗'}`}${r.spath.p} · ${r.spath.age}d` : ''
       flat.spath_t = r.spath_t ? `🛤↓${r.spath_t.st === 2 ? `${r.spath_t.s1 ? '✓' : '✗'}${r.spath_t.s2 ? '✓' : '✗'}` : `1${r.spath_t.s1 ? '✓' : '✗'}`}${r.spath_t.p} · ${r.spath_t.age}d` : ''
+
+      // 〽️ EW {1d|1w: {d, w, nx, ok, p}} → "1D ↑3·HH 44% · 1W ↑5·HH✓" (same chip as the Superchart row)
+      flat.ew = Object.entries(r.ew ?? {}).map(([tf, e]) => `${tf.toUpperCase()} ${ewChip(e)}`).join(' · ')
 
       // RT%/PM% live in pmData (external Massive cache), not the row — inject them
       const _pm = pmData[r.ticker] || {}

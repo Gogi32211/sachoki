@@ -52,3 +52,28 @@ Choices (asked): ATR zigzag · Elliott rule + 20-year % · chart = wave numbers 
 - The trend legs that have NOT yet passed their reference (3, 5, C) reach it only 37–45 % of the time. The automatic count
   expects more than happens, so read their % rather than the rule.
 - Description only, not a signal. No edge is claimed or tested. Fibonacci levels ≈ any swing level in our data (FIB_SR_V1 0/2).
+
+## 1W + Ultra (2026-12-11, user "gaakete orive")
+- **1W.** The same engine on the Studio 1W bars, which are dated by their week start (Sunday).
+  - Superchart 1W 〽️ EW row; chart button on 1W (`/api/elliott/{t}?tf=1w`, with Massive's forming week when the basis agrees).
+  - 1W table on lake weeks (Mon-Sun; close ≥ 3, weekly $vol ≥ 5 M; 1.59 M undecided weekly bars, 2004-21). It reads like 1D:
+
+| 1W | expects | P 2004-21 | 2022-26 |
+|---|---|---|---|
+| ↑2 | HL | 72.0 % | 71.1 |
+| ↑3 (not yet above 1) | HH | 47.1 % | 44.7 |
+| ↑4 | HL | 91.5 % | 92.3 |
+| ↑5 (not yet above 3) | HH | 48.0 % | 48.0 |
+| ↑B | LH | 60.1 % | 63.9 |
+| ↑C (not yet below A) | LL | 37.9 % | 43.4 |
+| ↓2 | LH | 68.7 % | 73.0 |
+| ↓3 | LL | 36.5 % | 39.2 |
+| ↓4 | LH | 90.6 % | 93.2 |
+| ↓B | HL | 73.9 % | 66.4 |
+
+- **Ultra.**
+  - Nightly store: `data/elliott_state.parquet` (`python elliott.py store`, 8 s; update_all.sh step after 🛤 PATH). One row per tf + ticker: bar, d, w, nx, ok, p, guess, inv, since, age.
+  - `attach_latest`: r["ew"]["1d"] only when the row's scan date is the store bar; r["ew"]["1w"] when the weekly bar is 0-14 days before the scan date.
+  - Column 〽️ (1D on top, W below) with the tooltip; sorted ↑ first.
+  - 22 filters: 1D phase groups, next swing HH / HL / LH / LL, decided ✓, ≥ 70 %, fresh ≤ 3 bars; 1W phase groups; 1D and 1W both ↑.
+  - CSV column `ew`.

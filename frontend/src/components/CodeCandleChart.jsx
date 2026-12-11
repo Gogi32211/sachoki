@@ -306,7 +306,7 @@ export default function CodeCandleChart({
   const [structMarks, setStructMarks] = useState([])
   // 〽️ EW (2026-12-11, user "vaswavlot fibonachi … calke grafikzec iyos gamoCenis saShualeba"): today's automatic Elliott count —
   // zigzag pivots with HH / HL / LH / LL, the current count's wave numbers, Fibonacci zones, the invalidation line and the likely
-  // next swing (backend/elliott.py, /api/elliott). 1D only. Pivots sit on their pivot bars = today's view; per-bar history is the
+  // next swing (backend/elliott.py, /api/elliott). 1D and 1W. Pivots sit on their pivot bars = today's view; per-bar history is the
   // Superchart 〽️ EW row (known at each bar's close). Description only.
   const [showEW, setShowEW] = useState(false)
   const [ew, setEw] = useState(null)
@@ -1501,11 +1501,11 @@ export default function CodeCandleChart({
   }, [ticker, tf, showStruct, structWin, limit])
 
   // △ parent-supplied straight segments (Triangles tab: upper / lower line of each pattern). Intraday stamps → unix seconds.
-  // 〽️ EW fetch (1D only)
+  // 〽️ EW fetch (1D / 1W)
   useEffect(() => {
-    if (!showEW || !ticker || tf !== '1d') { setEw(null); return }
+    if (!showEW || !ticker || (tf !== '1d' && tf !== '1w')) { setEw(null); return }
     let dead = false
-    fetch(`/api/elliott/${ticker}?limit=${Math.max(300, limit || 700)}`)
+    fetch(`/api/elliott/${ticker}?tf=${tf}&limit=${Math.max(300, limit || 700)}`)
       .then(r => r.json()).then(d => { if (!dead) setEw(d) })
       .catch(() => { if (!dead) setEw(null) })
     return () => { dead = true }
@@ -2410,10 +2410,10 @@ export default function CodeCandleChart({
                 swg
               </button>
             </div>
-            {/* 〽️ EW — automatic Elliott count (1D): HH/HL, waves, Fibonacci zones, invalidation, likely next swing */}
-            {tf === '1d' && (
+            {/* 〽️ EW — automatic Elliott count (1D / 1W): HH/HL, waves, Fibonacci zones, invalidation, likely next swing */}
+            {(tf === '1d' || tf === '1w') && (
               <button onClick={() => setShowEW(v => !v)}
-                title={'〽️ ელიოტის ავტომატური დათვლა (1D, ზიგზაგი 2×ATR): სვინგები HH / HL / LH / LL, მიმდინარე დათვლის ტალღები (ლურჯი ხაზი), '
+                title={'〽️ ელიოტის ავტომატური დათვლა (1D / 1W, ზიგზაგი 2×ATR): სვინგები HH / HL / LH / LL, მიმდინარე დათვლის ტალღები (ლურჯი ხაზი), '
                   + 'ფიბონაჩის ზონები (იისფერი), დათვლის გაუქმების ხაზი (წითელი) და სავარაუდო შემდეგი სვინგი ბოლო ბარზე. '
                   + 'ეს დღევანდელი დათვლაა; ბარ-ბარ ისტორია (რაც თითოეულ ბარზე იყო ცნობილი) — Superchart-ის 〽️ EW რიგი. აღწერაა, არა სიგნალი.'}
                 className={`px-1.5 py-0.5 rounded font-mono border text-[10px] ${

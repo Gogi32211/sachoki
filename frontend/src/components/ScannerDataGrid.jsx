@@ -676,6 +676,9 @@ export default function ScannerDataGrid({
             {variant === 'ultra' && (
               <SortTh col="spath" cls="text-center min-w-[52px]" title="🛤 PATH — the path LL → H1 → HL1 → H2 → HL2 open today (≤ 120 bars after its HL, LL not broken). ✓ / ✗ = leg 1 (LL → H1 ≥ 4 ATR and the pullback to HL1 < 50 %) · leg 2 (H2 > H1 and the pullback to HL2 < 50 %); 1✓ / 1✗ = only the HL1 so far. Number = % of such LLs that held the next 120 bars over 20 years (✓✓ 74 · ✓✗ 64 · ✗✓ 59 · ✗✗ 39 · 1✓ 58 · 1✗ 31); ·Nd = bars since the HL. ↓ (orange) = the HH side, HH → LH1 → LH2: % of such HHs not exceeded for 120 bars (↓✓✓ 74 · ↓✓✗ 55 · ↓✗✓ 58 · ↓✗✗ 32 · ↓1✓ 48 · ↓1✗ 22). Sorts by the LL-side %. Description only — buying the HL / pullback did not beat a placebo.">🛤</SortTh>
             )}
+              {variant === 'ultra' && (
+                <SortTh col="ew" cls="text-center min-w-[64px]" title="〽️ EW — automatic Elliott count at the last bar (causal 2×ATR zigzag; Superchart 〽️ EW row). Top = 1D, bottom = 1W. ↑ / ↓ = up / down count, 1-5 = impulse wave, A-B-C = correction; then the likely next swing: HH / HL / LH / LL with its 2004-21 frequency (✓ = already decided, ? = no Elliott rule for this wave). Sorts ↑ counts first. Description only — one possible count, not an entry or exit.">〽️</SortTh>
+              )}
             {/* 🎲 — score AGREEMENT: how many rankers sit in their own measured good zone */}
             {variant === 'ultra' && (
               <SortTh col="score_hits" cls="text-center min-w-[40px]" title="🎲 SCORE-HITS (2026-07-27) — how many of our 6 rankers sit in THEIR OWN measured good zone (UV3-core >25 · ULTRA 9-22 · BUY 39-57 · V2 11-13 · V3 4-5 · CONF-n ≥5). UV3-core = UV3 without the 🏆RS/🎯cluster/🎋TLS/💥vol axes — the value the zone was derived on (SCORE_AUDIT_V1, 2026-09-07: with the axes the zone fired on 52% of rows instead of 6% and the served hits≥4 tier did not hold in 2025-26). Note these are NOT 'high is good': ULTRA and BUY are inverted-U, and high V2 is the single worst cell in the system (med −3.80). Each component alone is near-worthless — the AGREEMENT is the edge. Full 6yr path-sim: hits 0→5 = −1.06 · −0.67 · +0.00 · +1.05 · +2.12 · +3.79 (monotone); hits≥4 = 6/6yr with BOTH bear years positive. Zones picked on 2021-23 only and the ladder HELD out-of-sample on 2024-26 (+0.43 → +3.54, pf 2.28). hits=5 is rare (~400/yr universe-wide) — that rarity is the point.">🎲</SortTh>
@@ -938,6 +941,35 @@ export default function ScannerDataGrid({
                           <span className="text-md-on-surface-var/40">·{r.spath_t.age}d</span>
                         </>)}
                       </span>
+                    ) : <span className="text-gray-700">—</span>}
+                  </td>
+                )}
+
+                {/* 〽️ EW — 1D (top) and 1W (bottom) automatic Elliott phase + likely next swing */}
+                {variant === 'ultra' && (
+                  <td className="px-1 py-1 text-center font-mono text-[11px] whitespace-nowrap leading-tight"
+                    title={['1d', '1w'].filter(tf => r.ew?.[tf]).map(tf => {
+                      const e = r.ew[tf]
+                      return `${tf.toUpperCase()}: ${e.d === '↑' ? 'up' : 'down'} count, wave ${e.w} since ${e.since} (${e.age} ${tf === '1d' ? 'bars' : 'weeks'}) · `
+                        + `next swing ${e.nx}${e.ok ? ' — already decided' : e.p != null ? ` — ${e.p} % in 2004-21${e.guess ? ' (no Elliott rule, the more frequent one)' : ''}` : ''} · `
+                        + `count fails at ${e.inv}`
+                    }).concat(r.ew ? ['Description only — one possible count.'] : []).join('\n')}>
+                    {r.ew ? (
+                      <div className="flex flex-col items-center">
+                        {['1d', '1w'].map(tf => {
+                          const e = r.ew[tf]
+                          if (!e) return <span key={tf} className="text-gray-700">{tf === '1w' ? 'W —' : '—'}</span>
+                          const good = e.nx === 'HH' || e.nx === 'HL'
+                          return (
+                            <span key={tf} className={tf === '1w' ? 'text-md-on-surface-var/70' : ''}>
+                              {tf === '1w' && <span className="text-md-on-surface-var/40">W </span>}
+                              <span className={e.d === '↑' ? 'text-emerald-300' : 'text-rose-300'}>{e.d}{e.w}</span>
+                              <span className={good ? 'text-emerald-400/80' : 'text-rose-400/80'}>·{e.nx}{e.ok ? '✓' : e.guess ? '?' : ''}</span>
+                              {!e.ok && e.p != null && <span className="text-md-on-surface-var/50"> {e.p}</span>}
+                            </span>
+                          )
+                        })}
+                      </div>
                     ) : <span className="text-gray-700">—</span>}
                   </td>
                 )}
