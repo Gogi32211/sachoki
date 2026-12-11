@@ -85,6 +85,14 @@ r = json.load(sys.stdin).get('results', {}) or {}
 for u, d in (r.get('universes') or {}).items():
     print(f\"  {u:10}+{d['new_rows_inserted']:>5} rows · {d['errors']} err · {d['affected_tickers']} tickers\")
 print(f\"  duration: {r.get('duration_sec')}s\")
+# 🗂 studio/sort_bars.py runs inside the delta worker; its outcome only reaches us through the status payload (12-11)
+sb = r.get('sort_bars')
+if isinstance(sb, dict) and 'error' not in sb:
+    print(f\"  🗂 bars re-ordered: {sb.get('rows', 0):,} rows · {sb.get('columns')} cols · {sb.get('seconds')}s\")
+elif isinstance(sb, dict):
+    print(f\"  ⚠ bars re-order skipped: {sb['error'][:200]}\")
+elif not r.get('error'):
+    print('  ⚠ bars re-order: not reported (STUDIO_SORT_BARS=0 or an older worker)')
 " 2>/dev/null
 
 # 5) ვამოწმებ ბოლო თარიღს — და ვადარებ განახლებამდელს
