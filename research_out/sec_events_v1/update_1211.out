@@ -1,0 +1,20 @@
+16:24:23 update: 30 daily indexes from 2026-10-22, CIKs known 6426, unseen 834
+16:45:08 update: +21801 filings (last day 2026-12-11), new listed CIKs 207
+16:45:09 update: shares +3648 from frames ['CY2026Q4I', 'CY2026Q3I']
+16:45:11 lake rows 32846265 1 s
+16:45:15 segments 33949 syms 31297
+16:45:17 mapped rows 0.8977
+16:45:20 split factors 5600 chains 3512 | reverse 3333
+16:45:20 EFFECT 61559 linked 0.839 | shelf 34546 s1 21373
+16:45:22   shelf: events 31074, rows with any 0.4336
+16:45:24   s1_effect: events 20277, rows with any 0.2588
+16:45:26   424B: events 151431, rows with any 0.655
+16:45:28   424B5: events 47202, rows with any 0.3422
+16:45:30   8-K 3.02: events 75087, rows with any 0.3571
+16:45:31   8-K 3.01: events 27370, rows with any 0.2266
+16:45:33   NT late: events 83865, rows with any 0.2757
+16:45:36   8-K/6-K: events 2056797, rows with any 0.8409
+16:45:54 pending registrations 45221 | rows with pending 0.0268
+16:45:59 shares as-of 0.5031 | usable 0.4696
+16:46:06 daily written 32846265 rows, 57 s
+16:46:06 {"built": "2026-12-11T16:46:06", "rows": 32846265, "lake_last_day": "2026-12-10", "sec_submissions_asof": "2026-10-28", "mapped_share_cs_by_year": {"2003": 0.818, "2004": 0.837, "2005": 0.871, "2006": 0.901, "2007": 0.908, "2008": 0.911, "2009": 0.914, "2010": 0.918, "2011": 0.92, "2012": 0.923, "2013": 0.925, "2014": 0.926, "2015": 0.929, "2016": 0.932, "2017": 0.934, "2018": 0.933, "2019": 0.939, "2020": 0.948, "2021": 0.946, "2022": 0.939, "2023": 0.929, "2024": 0.918, "2025": 0.962, "2026": 0.966}, "mapped_share_cs_by_rawband": {"<1": 0.914, "1-5": 0.913, "5-20": 0.934, ">=20": 0.915}, "shares_usable_mapped": 0.523, "rows_with_shelf_le_3y": 0.3454, "timezone": "acceptanceDateTime is UTC (MSFT 2.02 8-K 20:0xZ summer / 21:0xZ winter = 16:0x ET)"}

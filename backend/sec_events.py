@@ -395,7 +395,9 @@ def build_daily():
     cand_acc = (acc.dt.normalize() + pd.to_timedelta(late, unit="D")).values.astype("datetime64[D]").astype("int64")
     cand = np.where(acc.notna(), cand_acc, Fl.fday.to_numpy().astype("int64") + 1)
     ki = np.clip(np.searchsorted(cal, cand, side="left"), 0, len(cal) - 1)
-    Fl["ks"] = np.where(cand < cal[0], cand, cal[ki])           # before the lake starts: keep the calendar day
+    # before the lake starts: keep the calendar day; after the last lake day: keep the future day (no lake row sees it yet,
+    # instead of clipping an after-close filing onto the last session = right-edge lookahead, fixed 2026-12-11)
+    Fl["ks"] = np.where((cand < cal[0]) | (cand > cal[-1]), cand, cal[ki])
     intraday = acc.notna() & (acc.dt.normalize().values.astype("datetime64[D]").astype("int64") == Fl.ks.values) & \
         ((acc.dt.hour * 60 + acc.dt.minute) >= 570) & (acc.dt.hour < 16)
     Fl["pre"] = ~intraday
@@ -462,8 +464,9 @@ def build_daily():
     # shares (known at the filing's acceptance → ks; fallback filed + 1)
     S = pd.read_parquet(f"{OUT}/shares.parquet")
     S = S.merge(Fl[["acc", "ks"]].drop_duplicates("acc"), on="acc", how="left")
-    fb = np.clip(np.searchsorted(cal, day_int(S.filed) + 1, side="left"), 0, len(cal) - 1)
-    S["ks"] = np.where(S.ks.notna(), S.ks, cal[fb]).astype("int64")
+    fcand = day_int(S.filed) + 1
+    fb = np.clip(np.searchsorted(cal, fcand, side="left"), 0, len(cal) - 1)
+    S["ks"] = np.where(S.ks.notna(), S.ks, np.where(fcand > cal[-1], fcand, cal[fb])).astype("int64")
     S["eday"] = day_int(S.end)
     S = S[S.eday > 0].sort_values(["cik", "ks", "eday"]).drop_duplicates(["cik", "ks"], keep="last")
     sk = S.cik.to_numpy() * BIG + S.ks.to_numpy()
@@ -499,6 +502,7 @@ def build_daily():
     rb = np.digitize(raw_close, [1, 5, 20])
     con = {"built": datetime.now().isoformat(timespec="seconds"), "rows": int(n), "lake_last_day": str(np.datetime64(today, "D")),
            "sec_submissions_asof": time.strftime("%Y-%m-%d", time.localtime(os.path.getmtime(f"{SEC}/submissions.zip"))),
+           "filings_last_accept_et": str(pd.to_datetime(Fl.acc_et).max()),                 # moves with the nightly SEC update
            "mapped_share_cs_by_year": {int(y): round(float(hit[cs & (yr == y)].mean()), 3) for y in np.unique(yr)},
            "mapped_share_cs_by_rawband": {["<1", "1-5", "5-20", ">=20"][b]: round(float(hit[cs & (rb == b)].mean()), 3) for b in range(4)},
            "shares_usable_mapped": round(float(np.isfinite(sh_tb[hit]).mean()), 3),
@@ -540,6 +544,9 @@ def update(overlap_days=4):
             if r.status_code == 404:
                 return None
             if r.status_code == 403:
+                # a missing Archives file (holiday daily-index, e.g. Veterans Day) is S3 "AccessDenied" XML, not 404
+                if "<Code>AccessDenied</Code>" in r.text[:400]:
+                    return None
                 raise RuntimeError(f"SEC 403 (User-Agent refused?) for {url[:90]}")
             if r.status_code in (429, 503):
                 time.sleep(5 + 10 * k); continue

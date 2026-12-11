@@ -41,6 +41,15 @@ for the latest share counts; then `daily` rebuild (~1 min, peak RSS 4.5 GB).
 - **Shares:** XBRL exists from ~2009-11, so mcap / rotation are blank before that (usable on 47 % of rows).
   - Blanked: ADRs (the ADS ratio is unknown), counts older than 500 days (AXG 801 d missed later dilution), and < 10 k or > 50 B shares.
 - **Freshness:** the SEC bulk files are from 2026-10-28. Descriptive windows end 2026-10-23 until the first `update` run.
+- **First live update 2026-12-11** (`update_1211.out`): 30 daily indexes from 10-22, 6,426 known + 834 unseen CIKs →
+  +21,801 filings (last accepted 2026-12-11 07:35 ET), 207 new listed CIKs, +3,648 share counts (frames CY2026Q3I/Q4I).
+  - Fixed on that run: a missing Archives file (holiday index, 11-11 Veterans Day) answers 403 S3 "AccessDenied", not 404 →
+    now skipped instead of aborting.
+  - Fixed right-edge lookahead: a filing accepted after the close of the LAST lake day (or a share count filed after it) was
+    clipped onto that last session (NTHI 8-K accepted 12-10 17:00 showed on the 12-10 row). It now keeps its future day and
+    no lake row sees it until that session exists. History before the last lake day was never affected (the descriptive
+    window ended 10-23, filings then ended 10-28).
+  - CONTRACT.json now carries `filings_last_accept_et` (sec_submissions_asof is only the bulk-zip date).
 - **Prior studies on SEC events** (autoresearch, Book60, eligible universe): AR_013 13D NULL, AR_014 NT STOP,
   AR_019 SEO 424B STOP, AR_023 PIPE 3.02 STOP, AR_025 1.02 STOP, AR_026 5.02 STOP. Those asked about 60-day drift after
   an event. This store asks about direction after (and before) a +20 % day on a 1-5 day horizon, in all price bands.
@@ -84,3 +93,13 @@ split in the last 5 days. Status: **description, not a verdict.** About 30 state
   - rotation ≥ 3: UP lift 7.0 vs DN lift 19.1 (ratio 0.37);
   - reverse split: 0.76; registration pending: 0.75.
 - This is the same law as CHARGED / GAINERS_PRE: energy forecasts size, not sign.
+
+## 12-10 gainers after the update (`check_gainers_1210.py` → `.out`, descriptive)
+
+- 6/28 (21 %) had an 8-K/6-K knowable in the 12-10 session — the same share as all 75 k historical gainers (19.5 %);
+  the base rate on any mapped day (2025-26) is 5.3 %. So a filing makes a spike ~4× likelier, but 4 of 5 spikes have none.
+  - Same-session filings: TOPP 1.01 · NXL 1.01+7.01 (and an S-1 on 12-08) · SPWR 1.01+3.02 PIPE with a 424B3 ·
+    SDA 6-K pre-open · MATW 1.01 · TRNR 1.01+5.03.
+- Supply in the days before: CNEY (+600 %) 424B5 offering + 6-K on 12-04; WHLRL 424B3 ×6 + 8-K 3.02 on 12-07/08;
+  OLOX 8-K 3.02 PIPE on 12-04; NXL S-1 on 12-08.
+- 11/28 had no filing at all 12-04..12-11 (YSXT +530 %, JUNS +111 % among them): no SEC catalyst is visible for them.
