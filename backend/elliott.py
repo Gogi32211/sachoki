@@ -315,13 +315,24 @@ def chart(ticker: str, limit: int = 700, tf: str = "1d") -> dict:
     first = d[max(0, len(d) - limit)]
     pivots = []
     last_kind = {1: None, -1: None}
-    for (pi, ci, pr, kd) in piv:
+    for k, (pi, ci, pr, kd) in enumerate(piv):
         prev = last_kind[kd]
         name = None if prev is None else (("HH" if pr > prev else "LH") if kd == 1 else ("HL" if pr > prev else "LL"))
         last_kind[kd] = pr
-        if d[pi] >= first:
-            pivots.append({"date": d[pi], "price": round(pr, 4), "kind": kd, "hl": name, "known": d[ci]})
-    out = {"ticker": ticker.upper(), "tf": tf, "last": d[t], "k_atr": K, "pivots": pivots, "count": None}
+        if d[pi] < first:
+            continue
+        rec = {"date": d[pi], "price": round(pr, 4), "kind": kd, "hl": name, "known": d[ci]}
+        # the wave this pivot got from the count on the bar it was confirmed (ci) — fixed then, never relabelled later
+        sc = state_at(piv, k + 1, int(dirn[ci]), int(ei[ci]), float(ep[ci]))
+        if sc is not None:
+            pos = sc["n"] - 1                          # the confirmed pivot is the point just before the running extreme
+            rec["wave"] = "0" if pos == 0 else WAVE[pos]
+            rec["wd"] = "↑" if sc["s"] == 1 else "↓"
+        pivots.append(rec)
+    zig = [{"date": x["date"], "price": x["price"]} for x in pivots]
+    if dirn[t] != 0 and (not zig or d[int(ei[t])] > zig[-1]["date"]):
+        zig.append({"date": d[int(ei[t])], "price": round(float(ep[t]), 4)})
+    out = {"ticker": ticker.upper(), "tf": tf, "last": d[t], "k_atr": K, "pivots": pivots, "zig": zig, "count": None}
     if st is not None:
         rec = describe(st, T, tf)
         waves = []

@@ -312,6 +312,7 @@ export default function CodeCandleChart({
   const [ew, setEw] = useState(null)
   const ewLinesRef = useRef([])
   const ewSeriesRef = useRef(null)
+  const ewZigRef = useRef(null)
   const structSeriesRef = useRef([])
   // ⬇ ACC_TR step zones (2026-10-25): dashed segment at each ACC_TR onset's low, until the next step (or 60 bars)
   const [showAcc, setShowAcc] = useState(false)
@@ -1517,8 +1518,18 @@ export default function CodeCandleChart({
     for (const ln of ewLinesRef.current) { try { series.removePriceLine(ln) } catch {} }
     ewLinesRef.current = []
     if (ewSeriesRef.current) { try { chart.removeSeries(ewSeriesRef.current) } catch {} ; ewSeriesRef.current = null }
+    if (ewZigRef.current) { try { chart.removeSeries(ewZigRef.current) } catch {} ; ewZigRef.current = null }
+    if (!showEW || !ew) return
+    // the whole zigzag (thin) — every pivot of the visible span joined, ending at the current leg's running extreme
+    const zig = (ew.zig || []).map(z => ({ time: z.date, value: z.price }))
+    if (zig.length >= 2) {
+      const zs = chart.addLineSeries({ color: 'rgba(148,163,184,0.75)', lineWidth: 1, priceLineVisible: false, lastValueVisible: false,
+        crosshairMarkerVisible: false })
+      zs.setData(zig)
+      ewZigRef.current = zs
+    }
     const c = ew?.count
-    if (!showEW || !c) return
+    if (!c) return
     for (const [lab, v] of (c.fib || [])) {
       ewLinesRef.current.push(series.createPriceLine({ price: v, color: '#a78bfa', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: lab }))
     }
@@ -1768,14 +1779,13 @@ export default function CodeCandleChart({
     // 〽️ EW: HH / HL / LH / LL on today's zigzag pivots (with the wave number when the pivot is in the current count) and, on the
     // running extreme of the current leg, the wave in progress + the likely next swing
     if (showEW && ew) {
-      const wv = new Map((ew.count?.waves || []).filter(w => !w.tentative).map(w => [w.date, w]))
+      // every pivot: the wave the count gave it on its confirmation bar (fixed, never relabelled) + HH / HL / LH / LL;
+      // blue = it was counted in an ↑ count, orange = in a ↓ count, grey = no valid count then
       for (const p of (ew.pivots || [])) {
-        const w = wv.get(p.date)
-        const txt = [w ? w.label : null, p.hl].filter(Boolean).join(' · ')
+        const txt = [p.wave, p.hl].filter(Boolean).join('·')
         if (!txt) continue
-        const good = p.hl === 'HH' || p.hl === 'HL'
         markers.push({ time: p.date, position: p.kind === 1 ? 'aboveBar' : 'belowBar', shape: 'circle',
-          color: w ? '#93c5fd' : (good ? '#34d39999' : '#fb718599'), text: txt })
+          color: p.wd === '↑' ? '#60a5fa' : p.wd === '↓' ? '#fb923c' : '#94a3b8', text: txt })
       }
       const c = ew.count
       const tw = c?.waves?.at(-1)
@@ -2413,7 +2423,8 @@ export default function CodeCandleChart({
             {/* 〽️ EW — automatic Elliott count (1D / 1W): HH/HL, waves, Fibonacci zones, invalidation, likely next swing */}
             {(tf === '1d' || tf === '1w') && (
               <button onClick={() => setShowEW(v => !v)}
-                title={'〽️ ელიოტის ავტომატური დათვლა (1D / 1W, ზიგზაგი 2×ATR): სვინგები HH / HL / LH / LL, მიმდინარე დათვლის ტალღები (ლურჯი ხაზი), '
+                title={'〽️ ელიოტის ავტომატური დათვლა (1D / 1W, ზიგზაგი 2×ATR): ყველა პივოტზე ტალღის ნომერი / ასო (რაც დათვლამ მას დადასტურების დღეს მიანიჭა — ლურჯი = ↑ დათვლა, ნარინჯისფერი = ↓) და HH / HL / LH / LL; '
+                  + 'თხელი ხაზი = მთელი ზიგზაგი, მსხვილი ლურჯი = მიმდინარე დათვლა; 1 → 2 → 1 → 2 გამეორება = ოვერლაპი, იმპულსი არ ჩანს (დიაპაზონი). '
                   + 'ფიბონაჩის ზონები (იისფერი), დათვლის გაუქმების ხაზი (წითელი) და სავარაუდო შემდეგი სვინგი ბოლო ბარზე. '
                   + 'ეს დღევანდელი დათვლაა; ბარ-ბარ ისტორია (რაც თითოეულ ბარზე იყო ცნობილი) — Superchart-ის 〽️ EW რიგი. აღწერაა, არა სიგნალი.'}
                 className={`px-1.5 py-0.5 rounded font-mono border text-[10px] ${
