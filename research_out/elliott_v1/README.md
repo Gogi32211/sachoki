@@ -119,3 +119,19 @@ Choices (asked): ATR zigzag · Elliott rule + 20-year % · chart = wave numbers 
 - **Per bar 3×ATR is half as noisy:** half the re-anchors and phase changes, and half the labels on the chart.
 - **Information stays ≈ 0 over distance.**
 - **Choice = degree, not quality.**
+
+## Step 1 — SUB35: does the 1H 3-vs-5 subdivision of a 1D leg carry information? (sub35_test.py; STOP)
+- Method: for every 1D zigzag leg (2× and 3×ATR, daily bars built from the same 1H bars), count the waves inside the leg on 1H
+  (zigzag at θ = 0.15 or 0.236 × the leg).
+- Outcomes: full = the next leg goes beyond the leg's start; cont = the following leg goes beyond its end.
+- Contrast: n3 − n5, matched in cells of size (ATR) × duration × direction × with-trend; month-cluster bootstrap.
+- Pre-stated STOP: |Δ| < 3 pp on both outcomes.
+
+| data | legs | Δ full (n3 − n5), 4 variants | Δ cont | verdict |
+|---|---|---|---|---|
+| 1H 2022-26 (bars_from_1m) | 365 k | −1.1 … −2.4 pp | −0.3 … −0.6 | STOP |
+| 1H 2004-21 (hist_1h) | 1.15 M | −1.2 … −2.7 pp (17/18 years negative) | −0.4 … +0.5 | STOP |
+
+- 3-wave legs are fully retraced slightly LESS often than 5-wave legs, the opposite of Elliott. Continuation ≈ equal.
+- Full retracement rises with the number of sub-waves: choppier and longer legs get retraced more.
+- Conclusion: the subdivision is not used for counting. It is at most a label.
