@@ -1933,6 +1933,18 @@ def api_seq_scan_live(limit: int = 60):
         return {"rows": [], "count": 0, "error": str(e)}
 
 
+@app.get("/api/elliott/{ticker}")
+def api_elliott(ticker: str, limit: int = 700):
+    """〽️ EW chart overlay (2026-12-11): today's automatic Elliott count on the 1D 2×ATR zigzag — pivots with HH / HL / LH / LL,
+    wave numbers of the current count, Fibonacci zones, the invalidation price and the likely next swing. Description only."""
+    from elliott import chart
+    try:
+        return _scan_cached(f"elliott:{ticker.upper()}:{limit}", lambda: chart(ticker, limit=limit), ttl=900)
+    except Exception as e:
+        log.exception("elliott failed")
+        return {"ticker": ticker, "pivots": [], "count": None, "error": str(e)}
+
+
 @app.get("/api/trendlines/{ticker}")
 def api_trendlines(ticker: str, tf: str = "1d", limit: int = 700):
     """Auto pivot-based trendlines + sloped zones for the chart overlay (percent-tolerance,
@@ -7802,6 +7814,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _spath_attach(result, ticker)
         except Exception:
             log.debug("swing path attach skipped", exc_info=True)
+        # 〽️ EW (2026-12-11, user "modi exla chvens apps vaswavlot fibonachi … calke xazi … HH, LL, LH, HL … tableshic"): automatic
+        # Elliott phase on a causal 2×ATR zigzag, the likely next swing (Elliott rule + its 2004-21 frequency) and the Fibonacci zones of
+        # the current leg — backend/elliott.py. Description only: one possible count; FIB_SR_V1 0/2 (Fib levels ≈ any swing level).
+        try:
+            from elliott import attach_bars as _ew_attach
+            _ew_attach(result, ticker)
+        except Exception:
+            log.debug("elliott attach skipped", exc_info=True)
         # 〰 FURIE (2026-11-04, user): how well the Churchill & Brown formulas (Fourier · heat · wave · Bessel · Legendre) describe the
         # last 32 bars, and how far the last bar sits from them — backend/furie.py. Description only, any tf.
         try:

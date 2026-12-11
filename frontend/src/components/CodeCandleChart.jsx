@@ -304,6 +304,14 @@ export default function CodeCandleChart({
   const [structWin, setStructWin] = useState(() => { try { return Number(localStorage.getItem('chart.structWin')) || 3 } catch { return 3 } })
   const [structLoading, setStructLoading] = useState(false)
   const [structMarks, setStructMarks] = useState([])
+  // 〽️ EW (2026-12-11, user "vaswavlot fibonachi … calke grafikzec iyos gamoCenis saShualeba"): today's automatic Elliott count —
+  // zigzag pivots with HH / HL / LH / LL, the current count's wave numbers, Fibonacci zones, the invalidation line and the likely
+  // next swing (backend/elliott.py, /api/elliott). 1D only. Pivots sit on their pivot bars = today's view; per-bar history is the
+  // Superchart 〽️ EW row (known at each bar's close). Description only.
+  const [showEW, setShowEW] = useState(false)
+  const [ew, setEw] = useState(null)
+  const ewLinesRef = useRef([])
+  const ewSeriesRef = useRef(null)
   const structSeriesRef = useRef([])
   // ⬇ ACC_TR step zones (2026-10-25): dashed segment at each ACC_TR onset's low, until the next step (or 60 bars)
   const [showAcc, setShowAcc] = useState(false)
@@ -1493,6 +1501,39 @@ export default function CodeCandleChart({
   }, [ticker, tf, showStruct, structWin, limit])
 
   // △ parent-supplied straight segments (Triangles tab: upper / lower line of each pattern). Intraday stamps → unix seconds.
+  // 〽️ EW fetch (1D only)
+  useEffect(() => {
+    if (!showEW || !ticker || tf !== '1d') { setEw(null); return }
+    let dead = false
+    fetch(`/api/elliott/${ticker}?limit=${Math.max(300, limit || 700)}`)
+      .then(r => r.json()).then(d => { if (!dead) setEw(d) })
+      .catch(() => { if (!dead) setEw(null) })
+    return () => { dead = true }
+  }, [ticker, tf, showEW, limit])
+  // 〽️ EW drawing: the count as a blue zigzag line, Fibonacci zones (violet dashed) and the invalidation price (red)
+  useEffect(() => {
+    const series = seriesRef.current, chart = chartRef.current
+    if (!series || !chart) return
+    for (const ln of ewLinesRef.current) { try { series.removePriceLine(ln) } catch {} }
+    ewLinesRef.current = []
+    if (ewSeriesRef.current) { try { chart.removeSeries(ewSeriesRef.current) } catch {} ; ewSeriesRef.current = null }
+    const c = ew?.count
+    if (!showEW || !c) return
+    for (const [lab, v] of (c.fib || [])) {
+      ewLinesRef.current.push(series.createPriceLine({ price: v, color: '#a78bfa', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: lab }))
+    }
+    if (c.inv != null) {
+      ewLinesRef.current.push(series.createPriceLine({ price: c.inv, color: '#f87171', lineWidth: 1, lineStyle: 1, axisLabelVisible: true, title: '✕ დათვლა უქმდება' }))
+    }
+    const pts = (c.waves || []).map(w => ({ time: w.date, value: w.price }))
+    if (pts.length >= 2) {
+      const ls = chart.addLineSeries({ color: 'rgba(96,165,250,0.9)', lineWidth: 2, priceLineVisible: false, lastValueVisible: false,
+        crosshairMarkerVisible: false })
+      ls.setData(pts)
+      ewSeriesRef.current = ls
+    }
+  }, [ew, showEW, dataTick])
+
   const overlayKey = JSON.stringify(overlayLines || [])
   useEffect(() => {
     const chart = chartRef.current
@@ -1724,10 +1765,31 @@ export default function CodeCandleChart({
         color: m.structure ? (up ? '#34d399' : '#fb7185') : (up ? 'rgba(45,212,191,0.45)' : 'rgba(251,146,60,0.45)'),
         text: m.structure ? m.text : '' })
     }
+    // 〽️ EW: HH / HL / LH / LL on today's zigzag pivots (with the wave number when the pivot is in the current count) and, on the
+    // running extreme of the current leg, the wave in progress + the likely next swing
+    if (showEW && ew) {
+      const wv = new Map((ew.count?.waves || []).filter(w => !w.tentative).map(w => [w.date, w]))
+      for (const p of (ew.pivots || [])) {
+        const w = wv.get(p.date)
+        const txt = [w ? w.label : null, p.hl].filter(Boolean).join(' · ')
+        if (!txt) continue
+        const good = p.hl === 'HH' || p.hl === 'HL'
+        markers.push({ time: p.date, position: p.kind === 1 ? 'aboveBar' : 'belowBar', shape: 'circle',
+          color: w ? '#93c5fd' : (good ? '#34d39999' : '#fb718599'), text: txt })
+      }
+      const c = ew.count
+      const tw = c?.waves?.at(-1)
+      if (c && tw?.tentative) {
+        const n = c.waves.length - 1
+        const isHigh = (c.d === '↑') === (n % 2 === 1)
+        markers.push({ time: tw.date, position: isHigh ? 'aboveBar' : 'belowBar', shape: isHigh ? 'arrowDown' : 'arrowUp',
+          color: '#60a5fa', text: `${c.d}${tw.label}… → ${c.nx}${c.ok ? '✓' : c.guess ? '?' : ''}${!c.ok && c.p != null ? ' ' + c.p + '%' : ''}` })
+      }
+    }
     // setMarkers needs chronological order, else lightweight-charts warns.
     markers.sort((a, b) => String(a.time).localeCompare(String(b.time)))
     try { series.setMarkers(markers) } catch {}
-  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, noteMarks, structMarks, dataTick])
+  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, noteMarks, structMarks, showEW, ew, dataTick])
 
   // Journal trade price lines — horizontal entry (green) / exit (red) levels.
   useEffect(() => {
@@ -2348,6 +2410,18 @@ export default function CodeCandleChart({
                 swg
               </button>
             </div>
+            {/* 〽️ EW — automatic Elliott count (1D): HH/HL, waves, Fibonacci zones, invalidation, likely next swing */}
+            {tf === '1d' && (
+              <button onClick={() => setShowEW(v => !v)}
+                title={'〽️ ელიოტის ავტომატური დათვლა (1D, ზიგზაგი 2×ATR): სვინგები HH / HL / LH / LL, მიმდინარე დათვლის ტალღები (ლურჯი ხაზი), '
+                  + 'ფიბონაჩის ზონები (იისფერი), დათვლის გაუქმების ხაზი (წითელი) და სავარაუდო შემდეგი სვინგი ბოლო ბარზე. '
+                  + 'ეს დღევანდელი დათვლაა; ბარ-ბარ ისტორია (რაც თითოეულ ბარზე იყო ცნობილი) — Superchart-ის 〽️ EW რიგი. აღწერაა, არა სიგნალი.'}
+                className={`px-1.5 py-0.5 rounded font-mono border text-[10px] ${
+                  showEW ? 'bg-blue-900/50 text-blue-200 border-blue-400'
+                         : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+                〽️ EW{showEW && ew?.count ? ` ${ew.count.d}${ew.count.w}` : ''}
+              </button>
+            )}
             {/* Gann parallel grid — ascending red + descending cyan */}
             <button onClick={() => setShowGannGrid(v => !v)}
               title="Gann parallel grid — ascending (red) + descending (cyan) channels from all-time low→high"

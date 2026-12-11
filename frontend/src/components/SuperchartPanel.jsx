@@ -1856,6 +1856,47 @@ const ROWS = [
       : /🛤(1✓|✓✗|✗✓)/.test(s) ? 'bg-emerald-950 text-emerald-200'
       : 'bg-slate-800 text-slate-300'),
   },
+  {
+    // 〽️ EW (2026-12-11, user "modi exla chvens apps vaswavlot fibonachi … calke xazi … romel fazaSi imyofeba … HH, LL, LH, HL …
+    // tableshic"): automatic Elliott phase on a causal 2×ATR zigzag + the likely next swing (Elliott rule + its 2004-21 frequency,
+    // data/elliott_table.json) + the Fibonacci zones and invalidation of the current leg — backend/elliott.py. Known at the bar's close.
+    // Chip 1 = phase (▸ on the bar it starts), chip 2 = the next swing. Description only (FIB_SR_V1 0/2: Fib ≈ any swing level).
+    key: 'ew',
+    label: '〽️ EW',
+    getSigs: (b, prev) => {
+      const e = b.ew
+      if (!e) return []
+      const ph = `${e.d}${e.w}`
+      const pe = prev?.ew
+      const isNew = !pe || `${pe.d}${pe.w}` !== ph
+      const nx = `${e.nx}${e.ok ? '✓' : e.guess ? '?' : ''}${!e.ok && e.p != null ? ` ${e.p}%` : ''}`
+      return [`${isNew ? '▸' : ''}${ph}`, nx]
+    },
+    sigTitle: (s, b) => {
+      const e = b?.ew
+      if (!e) return ''
+      const cnt = e.d === '↑' ? 'აღმავალი დათვლა (იმპულსი ზემოთ)' : 'დაღმავალი დათვლა (იმპულსი ქვემოთ)'
+      const wave = /[1-5]/.test(e.w) ? `იმპულსის ტალღა ${e.w}` : `კორექციის ტალღა ${e.w}`
+      const why = e.ok ? 'უკვე გადაწყვეტილია — ფასი წინა სვინგს გასცდა'
+        : e.guess ? `ელიოტის წესი ამ ტალღისთვის არ არსებობს; ისტორიულად უფრო ხშირი${e.p != null ? ` — ${e.p}% (2004-21, ${e.np?.toLocaleString?.() ?? e.np} ბარი)` : ''}`
+        : `ელიოტის მოლოდინი${e.p != null ? `; 2004-21-ში ასე დასრულდა ${e.p}% შემთხვევაში (${e.np?.toLocaleString?.() ?? e.np} ბარი)` : ''}`
+      const fib = (e.fib ?? []).map(([l, v]) => `  ${l}: ${v}`).join('\n')
+      return `〽️ ელიოტი — ავტომატური დათვლა (ზიგზაგი 2×ATR, მხოლოდ ამ ბარამდე ცნობილი სვინგები)\n`
+        + `${cnt} · ${wave}${s.startsWith('▸') ? ' — ამ ბარზე დაიწყო' : ''}\n`
+        + `შემდეგი სვინგი: ${e.nx} — ${why}\n`
+        + (e.inv != null ? `დათვლა უქმდება: ${e.inv}\n` : '')
+        + (fib ? `ფიბონაჩის ზონები:\n${fib}\n` : '')
+        + 'ეს ერთ-ერთი შესაძლო დათვლაა და არა სიგნალი. ფიბო დონეები ჩვეულებრივ სვინგის დონეებზე უკეთ არ მუშაობს (FIB_SR_V1). '
+        + 'გრაფიკზე: 〽️ ღილაკი.'
+    },
+    chipCls: (s) => {
+      if (/^▸?[↑↓]/.test(s)) {
+        const up = s.includes('↑')
+        return s.startsWith('▸') ? (up ? 'bg-emerald-900 text-emerald-50 font-bold' : 'bg-rose-900 text-rose-50 font-bold') : 'text-slate-400'
+      }
+      return /^(HH|HL)/.test(s) ? 'text-emerald-300' : 'text-rose-300'
+    },
+  },
   furieRow('fu12', 12, 'furie12', 'bg-rose-800 text-rose-50'),
   {
     // 〰 FURIE (2026-11-04, user "calkeuli ubnebis aRwera … ramdenad emtxveva da ramdenia gadaxra"): the Churchill & Brown formulas
@@ -3630,6 +3671,8 @@ export default function SuperchartPanel({
       'P_HL','P_HL_HH',
       // 🛤 PATH (2026-12-09): leg quality on the HL1 / HL2 (and ↓ LH1 / LH2) confirmation bar + % that held 120 bars, e.g. "🛤✓✓74 🛤↓✓✗55" (swing_path.py)
       'PATH',
+      // 〽️ EW (2026-12-11): automatic Elliott phase (↑3 …), likely next swing (HH✓ = decided), its 2004-21 %, invalidation (elliott.py)
+      'EW','EW_NEXT','EW_P','EW_INV',
       // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
       'FURIE','FURIE_R2','FURIE_RMS','FURIE_Z','FURIE_SKILL','FURIE_PER','FURIE_PHASE',
       'FURIE128','FURIE128_R2','FURIE128_RMS','FURIE128_Z','FURIE128_SKILL','FURIE128_PER','FURIE128_PHASE','FURIE_X',
@@ -3962,6 +4005,7 @@ export default function SuperchartPanel({
       (b.hold ?? []).map(holdChip).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
       [b.spath ? spathChip(b.spath) : '', b.spath_t ? spathChipT(b.spath_t) : ''].filter(Boolean).join(' '),
+      b.ew ? `${b.ew.d}${b.ew.w}` : '', b.ew?.nx ? `${b.ew.nx}${b.ew.ok ? '✓' : b.ew.guess ? '?' : ''}` : '', b.ew && !b.ew.ok ? (b.ew.p ?? '') : '', b.ew?.inv ?? '',
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
