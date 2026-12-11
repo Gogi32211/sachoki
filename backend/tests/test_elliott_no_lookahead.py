@@ -42,3 +42,31 @@ def test_rules_hold_in_every_count():
         x = [st["s"] * p[1] for p in st["pts"]]
         assert all(v >= x[0] for v in x[2::2]), "the anchor is not the extreme of the count"
         assert E._valid(x, st["n"])
+
+
+def test_v2_and_auto_are_causal():
+    import elliott_v2 as V
+    h, l, c = _walk(n=1300, seed=5)
+    full, _, _ = V.run_v2(h, l, c, k=2.0, T={})
+    auto = V.run_auto(h, l, c)
+    for cut in (300, 640, 999, 1299):
+        part, _, _ = V.run_v2(h[:cut], l[:cut], c[:cut], k=2.0, T={})
+        assert part == full[:cut], f"v2 records changed after cut {cut}"
+        assert V.run_auto(h[:cut], l[:cut], c[:cut]) == auto[:cut], f"auto records changed after cut {cut}"
+
+
+def test_v2_counts_obey_their_rules():
+    import elliott_v2 as V
+    h, l, c = _walk(seed=9)
+    recs, piv, _ = V.run_v2(h, l, c, k=2.0, T={})
+    seen = 0
+    for r in recs:
+        if not r or "w" not in r:
+            continue
+        seen += 1
+        assert r["m"] in ("imp", "corr")
+        if r["m"] == "corr":
+            assert r["w"] in ("A", "B", "C")
+        if r.get("dg"):
+            assert r["m"] == "imp" and r["w"] not in ("1", "2", "3")      # a diagonal impulse keeps ◇ through its A-B-C
+    assert seen > 500

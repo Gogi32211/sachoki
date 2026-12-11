@@ -135,3 +135,31 @@ Choices (asked): ATR zigzag · Elliott rule + 20-year % · chart = wave numbers 
 - 3-wave legs are fully retraced slightly LESS often than 5-wave legs, the opposite of Elliott. Continuation ≈ equal.
 - Full retracement rises with the number of sub-waves: choppier and longer legs get retraced more.
 - Conclusion: the subdivision is not used for counting. It is at most a label.
+
+## Steps 2-5 — EW v2 counting (backend/elliott_v2.py, in the app since 2026-12-12)
+Ideas taken from the TradingView review (TV_REVIEW.md). The swing source is the same causal ATR zigzag; only the count choice changes:
+- **#2 protected swing (MQLSoftware).** In an up-trend, the low before each new HH is protected. The trend flips only on a close beyond it.
+  A count against that trend, while it has ≤ 3 legs, is read as an A-B-C correction instead of 1-2-3 (m = corr).
+- **#3 count lock.** The previous bar's anchor is kept while it still gives a valid reading.
+- **#4 contracting diagonal.** Wave 4 may enter wave 1's zone if wave 4 stays beyond wave 2, L4 ≤ L2, L3 ≤ 1.15·L1 and L5 ≤ 1.15·L3 (dg = 1, ◇).
+  W-X-Y and triangles are not added: they need ≥ 5 more legs and were rare in all the scripts reviewed.
+- **#5 auto degree (FEELS).** Among 2 / 3 / 5×ATR, the largest whose count is past wave 2 (field ewa, k).
+- **#1 (1H 3-vs-5) STOPPED**, see above, so it is not used.
+
+### v1 vs v2 (v2_compare.py: 4,000 random lake series, 2004-21)
+| | v1 2× | v2 2× | v1 3× | v2 3× | auto |
+|---|---|---|---|---|---|
+| share of pivots labelled A/B/C | 13.5 % | 28.0 % | 13.6 % | 27.1 % | 33.5 % |
+| read as a correction (protected swing) | 0 | 9.3 % | 0 | 8.4 % | 9.6 % |
+| phase changes per 100 bars | 12.2 | 13.1 | 5.8 | 6.2 | 4.8 |
+| pivot fails Elliott's expectation | 22.4 % | 23.0 % | 22.4 % | 23.0 % | (other scale) |
+| wave 4 / 5 labels (thousands) | 27 / 29 | 42 / 40 | 13 / 13 | 20 / 18 | — |
+
+- A-B-C is twice as frequent, which is what the user asked for. Diagonals keep waves 4-5 alive instead of restarting.
+- Rule consistency is unchanged (77 %). Auto is the calmest variant.
+
+### v2 tables (elliott_table_v2_k{2,3,5}.json, build_v2.out): distance check
+- Per (mode × direction × leg), P(the leg ends beyond its reference) vs the distance-matched base of all legs.
+- |Δ| ≤ 3.3 pp at 2× (≤ 6.1 at 3×, ≤ 8.7 at 5×).
+- The sign follows direction: ↑ counts +2 … +6, ↓ counts −2 … −9. That is the market's upward drift, not wave information.
+- The phase still adds ≈ nothing beyond distance + direction. The % in the app are descriptive frequencies.

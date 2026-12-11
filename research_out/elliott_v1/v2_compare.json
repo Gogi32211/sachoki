@@ -1,0 +1,108 @@
+[
+ {
+  "variant": "v1 2×",
+  "phase_chg_per_100": 12.23,
+  "anchor_chg_per_100": 5.33,
+  "abc_events_per_1000_bars": 3.88,
+  "pivot_labels": 487635,
+  "share_ABC_pct": 13.5,
+  "share_corrective_mode_pct": 0.0,
+  "rule_fail_pct": 22.4,
+  "labels": {
+   "imp:3": 190588,
+   "imp:2": 107915,
+   "imp:1": 67440,
+   "imp:5": 28651,
+   "imp:A": 27664,
+   "imp:4": 27072,
+   "imp:B": 19814,
+   "imp:C": 18491
+  }
+ },
+ {
+  "variant": "v1 3×",
+  "phase_chg_per_100": 5.77,
+  "anchor_chg_per_100": 2.5,
+  "abc_events_per_1000_bars": 2.09,
+  "pivot_labels": 226370,
+  "share_ABC_pct": 13.6,
+  "share_corrective_mode_pct": 0.0,
+  "rule_fail_pct": 22.4,
+  "labels": {
+   "imp:3": 87610,
+   "imp:2": 49926,
+   "imp:1": 31681,
+   "imp:5": 13475,
+   "imp:A": 12910,
+   "imp:4": 12824,
+   "imp:B": 9299,
+   "imp:C": 8645
+  }
+ },
+ {
+  "variant": "v2 2×",
+  "phase_chg_per_100": 13.13,
+  "anchor_chg_per_100": null,
+  "abc_events_per_1000_bars": 3.74,
+  "pivot_labels": 487635,
+  "share_ABC_pct": 28.0,
+  "share_corrective_mode_pct": 9.3,
+  "rule_fail_pct": 23.0,
+  "labels": {
+   "imp:3": 134431,
+   "imp:2": 83788,
+   "imp:1": 51095,
+   "imp:4": 42268,
+   "imp:5": 39597,
+   "imp:A": 37866,
+   "corr:C": 34206,
+   "imp:B": 27960,
+   "imp:C": 25372,
+   "corr:A": 11052
+  }
+ },
+ {
+  "variant": "v2 3×",
+  "phase_chg_per_100": 6.24,
+  "anchor_chg_per_100": null,
+  "abc_events_per_1000_bars": 2.0,
+  "pivot_labels": 226370,
+  "share_ABC_pct": 27.1,
+  "share_corrective_mode_pct": 8.4,
+  "rule_fail_pct": 23.0,
+  "labels": {
+   "imp:3": 62381,
+   "imp:2": 38896,
+   "imp:1": 25361,
+   "imp:4": 19816,
+   "imp:5": 18494,
+   "imp:A": 17578,
+   "corr:C": 15160,
+   "imp:B": 12989,
+   "imp:C": 11760,
+   "corr:A": 3935
+  }
+ },
+ {
+  "variant": "auto",
+  "phase_chg_per_100": 4.81,
+  "anchor_chg_per_100": null,
+  "abc_events_per_1000_bars": 0.74,
+  "pivot_labels": 487635,
+  "share_ABC_pct": 33.5,
+  "share_corrective_mode_pct": 9.6,
+  "rule_fail_pct": 32.9,
+  "labels": {
+   "imp:3": 193060,
+   "imp:4": 56119,
+   "imp:5": 52626,
+   "imp:A": 50904,
+   "corr:C": 45482,
+   "imp:B": 33926,
+   "imp:C": 31279,
+   "imp:2": 13563,
+   "imp:1": 9112,
+   "corr:A": 1564
+  }
+ }
+]

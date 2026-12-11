@@ -1,5 +1,5 @@
 import { useState, useEffect, useReducer } from 'react'
-import { useEwK } from '../lib/ewK'
+import { useEwK, nextEwK, ewKLabel } from '../lib/ewK'
 import { pwlHas } from './PersonalWatchlistPanel'
 import SharedSignalChip from './SignalChip'
 import SignalChipList from './SignalChipList'
@@ -679,7 +679,7 @@ export default function ScannerDataGrid({
               <SortTh col="spath" cls="text-center min-w-[52px]" title="🛤 PATH — the path LL → H1 → HL1 → H2 → HL2 open today (≤ 120 bars after its HL, LL not broken). ✓ / ✗ = leg 1 (LL → H1 ≥ 4 ATR and the pullback to HL1 < 50 %) · leg 2 (H2 > H1 and the pullback to HL2 < 50 %); 1✓ / 1✗ = only the HL1 so far. Number = % of such LLs that held the next 120 bars over 20 years (✓✓ 74 · ✓✗ 64 · ✗✓ 59 · ✗✗ 39 · 1✓ 58 · 1✗ 31); ·Nd = bars since the HL. ↓ (orange) = the HH side, HH → LH1 → LH2: % of such HHs not exceeded for 120 bars (↓✓✓ 74 · ↓✓✗ 55 · ↓✗✓ 58 · ↓✗✗ 32 · ↓1✓ 48 · ↓1✗ 22). Sorts by the LL-side %. Description only — buying the HL / pullback did not beat a placebo.">🛤</SortTh>
             )}
               {variant === 'ultra' && (
-                <SortTh col="ew" cls="text-center min-w-[64px]" title="〽️ EW — automatic Elliott count at the last bar (causal 2×ATR zigzag; Superchart 〽️ EW row). Top = 1D, bottom = 1W. ↑ / ↓ = up / down count, 1-5 = impulse wave, A-B-C = correction; then the likely next swing: HH / HL / LH / LL with its 2004-21 frequency (✓ = already decided, ? = no Elliott rule for this wave). Sorts ↑ counts first. Description only — one possible count, not an entry or exit."><span title="〽️ EW — automatic Elliott count at the last bar (Superchart 〽️ EW row). Top = 1D, bottom = 1W; ↑/↓ count, 1-5 impulse, A-B-C correction, then the likely next swing with its 2004-21 frequency (✓ decided, ? no Elliott rule). Description only.">〽️</span><button onClick={e => { e.stopPropagation(); pickEwK(ewK === 3 ? 2 : 3) }} className="ml-1 px-1 rounded bg-white/10 text-[9px] font-mono hover:text-white" title="zigzag size: click to switch 2×ATR ↔ 3×ATR (same choice as the Superchart row and chart)">{ewK}×</button></SortTh>
+                <SortTh col="ew" cls="text-center min-w-[64px]" title="〽️ EW — automatic Elliott count at the last bar (causal 2×ATR zigzag; Superchart 〽️ EW row). Top = 1D, bottom = 1W. ↑ / ↓ = up / down count, 1-5 = impulse wave, A-B-C = correction; then the likely next swing: HH / HL / LH / LL with its 2004-21 frequency (✓ = already decided, ? = no Elliott rule for this wave). Sorts ↑ counts first. Description only — one possible count, not an entry or exit."><span title="〽️ EW — automatic Elliott count at the last bar (Superchart 〽️ EW row). Top = 1D, bottom = 1W; ↑/↓ count, 1-5 impulse, A-B-C correction, then the likely next swing with its 2004-21 frequency (✓ decided, ? no Elliott rule). Description only.">〽️</span><button onClick={e => { e.stopPropagation(); pickEwK(nextEwK(ewK)) }} className="ml-1 px-1 rounded bg-white/10 text-[9px] font-mono hover:text-white" title="zigzag size: click to switch 2×ATR → 3×ATR → A (auto: the largest of 2/3/5×ATR whose count is past wave 2) — same choice as the Superchart row and chart">{ewKLabel(ewK)}</button></SortTh>
               )}
             {/* 🎲 — score AGREEMENT: how many rankers sit in their own measured good zone */}
             {variant === 'ultra' && (
@@ -952,7 +952,7 @@ export default function ScannerDataGrid({
                   <td className="px-1 py-1 text-center font-mono text-[11px] whitespace-nowrap leading-tight"
                     title={['1d', '1w'].filter(tf => r.ew?.[tf]).map(tf => {
                       const e = r.ew[tf]
-                      return `${tf.toUpperCase()}: ${e.d === '↑' ? 'up' : 'down'} count, wave ${e.w} since ${e.since} (${e.age} ${tf === '1d' ? 'bars' : 'weeks'}) · `
+                      return `${tf.toUpperCase()}${e.k ? ` (${e.k}×ATR)` : ''}: ${e.d === '↑' ? 'up' : 'down'} ${e.m === 'corr' ? 'correction against the protected swing (A-B-C, no impulse)' : 'count'}, wave ${e.w}${e.dg ? ' ◇ diagonal' : ''} since ${e.since} (${e.age} ${tf === '1d' ? 'bars' : 'weeks'}) · `
                         + `next swing ${e.nx}${e.ok ? ' — already decided' : e.p != null ? ` — ${e.p} % in 2004-21${e.guess ? ' (no Elliott rule, the more frequent one)' : ''}` : ''} · `
                         + `count fails at ${e.inv}`
                     }).concat(r.ew ? ['Description only — one possible count.'] : []).join('\n')}>
@@ -965,7 +965,7 @@ export default function ScannerDataGrid({
                           return (
                             <span key={tf} className={tf === '1w' ? 'text-md-on-surface-var/70' : ''}>
                               {tf === '1w' && <span className="text-md-on-surface-var/40">W </span>}
-                              <span className={e.d === '↑' ? 'text-emerald-300' : 'text-rose-300'}>{e.d}{e.w}</span>
+                              <span className={e.d === '↑' ? 'text-emerald-300' : 'text-rose-300'}>{e.d}{e.w}{e.dg ? '◇' : ''}</span>
                               <span className={good ? 'text-emerald-400/80' : 'text-rose-400/80'}>·{e.nx}{e.ok ? '✓' : e.guess ? '?' : ''}</span>
                               {!e.ok && e.p != null && <span className="text-md-on-surface-var/50"> {e.p}</span>}
                             </span>

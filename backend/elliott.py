@@ -20,6 +20,10 @@ Next swing = the pivot that will end the current leg, named against the previous
 HL / LL for lows). Elliott's expectation: 2 → HL, 3 → HH, 4 → HL, 5 → HH, B → LH, C → LL (mirrored in a ↓ count); 1 and A have
 no rule. "✓" = already decided (the running extreme is past the reference). % = how often that happened, 2004-2021, all
 liquid lake stocks, undecided bars only (data/elliott_table.json, python elliott.py build).
+
+2026-12-12: the APP uses the v2 counting (elliott_v2.py: protected-swing corrections, count lock, contracting diagonals, AUTO
+degree 2/3/5×ATR) for b.ew (2×) / b.ew3 (3×) / b.ewa (auto), the chart (k = 0 → auto) and the Ultra store, with its own tables
+(data/elliott_table_v2_k{2,3,5}.json, python elliott_v2.py build). run()/state_at() here stay as v1 (comparison, tests).
 """
 from __future__ import annotations
 
@@ -277,8 +281,9 @@ def attach_bars(result: list, ticker: str = "", tf: str = "1d") -> None:
         return
     if np.isnan(h).any() or np.isnan(l).any():
         return
-    for kk, field in ((2.0, "ew"), (3.0, "ew3")):
-        recs, _, _ = run(h, l, c, from_bar=k, tf=tf, k=kk)
+    import elliott_v2 as V                               # 2026-12-12: v2 counting (protected swing, lock, diagonal) + AUTO degree
+    for field, recs in (("ew", V.run_v2(h, l, c, k=2.0, from_bar=k, tf=tf)[0]), ("ew3", V.run_v2(h, l, c, k=3.0, from_bar=k, tf=tf)[0]),
+                        ("ewa", V.run_auto(h, l, c, from_bar=k, tf=tf))):
         for i, b in enumerate(result):
             r = recs[k + i]
             if r is not None:
@@ -317,11 +322,16 @@ def chart(ticker: str, limit: int = 700, tf: str = "1d", k: float = K) -> dict:
         return {"ticker": ticker.upper(), "pivots": [], "error": "no bars"}
     d, h, l, c = H
     d, h, l, c = _with_live(ticker, d, h, l, c, tf)
-    k = 3.0 if float(k) == 3.0 else 2.0
-    T = _table(k)
+    import elliott_v2 as V                               # 2026-12-12: v2 counting; k = 0 → AUTO (the K the last bar's auto record uses)
+    auto = float(k) == 0
+    if auto:
+        ra = V.run_auto(h, l, c, from_bar=len(c) - 1, tf=tf)[-1]
+        k = float(ra["k"]) if ra and ra.get("k") else 2.0
+    else:
+        k = float(k) if float(k) in (2.0, 3.0, 5.0) else 2.0
     piv, dirn, ei, ep, npv = zigzag(h, l, c, k)
     t = len(c) - 1
-    st = state_at(piv, int(npv[t]), int(dirn[t]), int(ei[t]), float(ep[t]))
+    recs, _, st = V.run_v2(h, l, c, k=k, from_bar=max(0, len(c) - limit - 1), tf=tf)
     first = d[max(0, len(d) - limit)]
     pivots = []
     last_kind = {1: None, -1: None}
@@ -335,22 +345,25 @@ def chart(ticker: str, limit: int = 700, tf: str = "1d", k: float = K) -> dict:
         # the wave its own leg was counted as while it was running (the last bar before the confirmation, when this pivot was the
         # leg's extreme) — known then, never relabelled later
         b = ci - 1
-        sc = state_at(piv, int(npv[b]), int(dirn[b]), int(ei[b]), float(ep[b])) if b >= 0 and int(ei[b]) == pi else None
-        if sc is not None:
-            rec["wave"] = WAVE[sc["n"]]
-            rec["wd"] = "↑" if sc["s"] == 1 else "↓"
+        sc = recs[b] if b >= 0 and int(ei[b]) == pi else None
+        if sc is not None and sc.get("w"):
+            rec["wave"] = sc["w"]
+            rec["wd"] = sc["d"]
+            if sc.get("m") == "corr":
+                rec["corr"] = 1
         pivots.append(rec)
     zig = [{"date": x["date"], "price": x["price"]} for x in pivots]
     if dirn[t] != 0 and (not zig or d[int(ei[t])] > zig[-1]["date"]):
         zig.append({"date": d[int(ei[t])], "price": round(float(ep[t]), 4)})
-    recs, _, _ = run(h, l, c, from_bar=max(1, len(c) - limit - 1), T=T, tf=tf, k=k)
     abc = [{"date": d[i], "d": r["abc"]} for i, r in enumerate(recs) if r and r.get("abc") and d[i] >= first]
-    out = {"ticker": ticker.upper(), "tf": tf, "last": d[t], "k_atr": k, "pivots": pivots, "zig": zig, "abc": abc, "count": None}
-    if st is not None:
-        rec = describe(st, T, tf)
+    out = {"ticker": ticker.upper(), "tf": tf, "last": d[t], "k_atr": k, "auto": auto, "engine": "v2", "pivots": pivots, "zig": zig,
+           "abc": abc, "count": None}
+    if st is not None and recs[t] is not None and recs[t].get("w"):
+        rec = {kk: v for kk, v in recs[t].items() if kk != "abc"}
+        lab = V.CORR if st.get("mode") == "corr" else WAVE
         waves = []
         for j, (bi, pr, kd) in enumerate(st["pts"]):
-            waves.append({"date": d[bi], "price": round(pr, 4), "label": "0" if j == 0 else WAVE[j], "tentative": j == len(st["pts"]) - 1})
+            waves.append({"date": d[bi], "price": round(pr, 4), "label": "0" if j == 0 else lab[j], "tentative": j == len(st["pts"]) - 1})
         out["count"] = {**rec, "waves": waves, "ext_date": d[int(ei[t])], "ext": round(float(ep[t]), 4)}
     return out
 
@@ -450,14 +463,18 @@ _LAT: list = [0.0, None, None]
 
 def _one_state(job):
     tk, d, h, l, c = job
-    recs, _, _ = run(h, l, c, from_bar=max(0, len(c) - 80), T=_TBL, tf=_TF, k=_K)
+    import elliott_v2 as V
+    fb = max(0, len(c) - 80)
+    recs = V.run_auto(h, l, c, from_bar=fb, tf=_TF) if _K == 0 else V.run_v2(h, l, c, k=_K, from_bar=fb, T=_TBL, tf=_TF)[0]
     r = recs[-1]
     if r is None or "w" not in r:
         return None
     k = len(c) - 1
-    while k - 1 >= 0 and recs[k - 1] is not None and "w" in recs[k - 1] and recs[k - 1]["d"] == r["d"] and recs[k - 1]["w"] == r["w"]:
+    same = lambda q: q is not None and "w" in q and q["d"] == r["d"] and q["w"] == r["w"] and q.get("k") == r.get("k")
+    while k - 1 >= fb and same(recs[k - 1]):
         k -= 1
-    return (tk, d[-1], r["d"], r["w"], r["nx"], int(r.get("ok", 0)), r.get("p"), int(r.get("guess", 0)), r["inv"], d[k], len(c) - 1 - k)
+    return (tk, d[-1], r["d"], r["w"], r["nx"], int(r.get("ok", 0)), r.get("p"), int(r.get("guess", 0)), r["inv"], d[k], len(c) - 1 - k,
+            r.get("m", "imp"), int(r.get("dg", 0)), float(r.get("k", _K)))
 
 
 def store(workers: int = 6) -> None:
@@ -481,8 +498,9 @@ def store(workers: int = 6) -> None:
                 g = G.iloc[idx]
                 jobs.append((tk, g.date.tolist(), g.high.to_numpy(float), g.low.to_numpy(float), g.close.to_numpy(float)))
         _TF = tf
-        for kk in KS:
-            _K, _TBL = kk, _table(kk)
+        import elliott_v2 as V
+        for kk in (2.0, 3.0, 0.0):                         # 0 = AUTO
+            _K, _TBL = kk, (V.table_v2(kk) if kk else None)
             with mp.get_context("fork").Pool(workers) as pool:
                 res = pool.map(_one_state, jobs, chunksize=20)
             got = [(int(kk), tf, *r) for r in res if r]
@@ -490,11 +508,11 @@ def store(workers: int = 6) -> None:
             meta[f"tickers_{tf}_k{int(kk)}"] = len(got)
             print(f"{tf} k{kk:g}: {len(jobs):,} tickers → {len(got):,} counts ({time.time() - t0:.0f}s)", flush=True)
         del G
-    df = pd.DataFrame(rows, columns=["k", "tf", "ticker", "bar", "d", "w", "nx", "ok", "p", "guess", "inv", "since", "age"])
+    df = pd.DataFrame(rows, columns=["k", "tf", "ticker", "bar", "d", "w", "nx", "ok", "p", "guess", "inv", "since", "age", "m", "dg", "ka"])
     df["p"] = df["p"].astype("Int16")
     df.to_parquet(STORE + ".tmp", index=False)
     os.replace(STORE + ".tmp", STORE)
-    meta.update({"built": time.strftime("%Y-%m-%d %H:%M"), "rows": len(df), "secs": round(time.time() - t0)})
+    meta.update({"built": time.strftime("%Y-%m-%d %H:%M"), "rows": len(df), "secs": round(time.time() - t0), "engine": "v2"})
     with open(META + ".tmp", "w") as f:
         json.dump(meta, f)
     os.replace(META + ".tmp", META)
@@ -517,6 +535,13 @@ def latest_map(ttl: int = 1800):
                     e["p"] = int(r.p)
                 if int(r.guess):
                     e["guess"] = 1
+                if getattr(r, "m", "imp") == "corr":
+                    e["m"] = "corr"
+                if int(getattr(r, "dg", 0) or 0):
+                    e["dg"] = 1
+                ka = getattr(r, "ka", None)
+                if ka is not None and str(ka) not in ("nan", "<NA>"):
+                    e["k"] = float(ka)
                 m[(int(getattr(r, "k", 2)), r.tf, str(r.ticker).upper())] = e
             with open(META) as f:
                 meta = json.load(f)
@@ -537,7 +562,7 @@ def attach_latest(results: list) -> list:
     for r in results:
         tk = (r.get("ticker") or "").upper()
         sd = str(r.get("scan_date") or r.get("vol15_date") or "")[:10] or last
-        for kk, field in ((2, "ew"), (3, "ew3")):
+        for kk, field in ((2, "ew"), (3, "ew3"), (0, "ewa")):
             out = {}
             e = m.get((kk, "1d", tk))
             if e and sd == e["bar"]:

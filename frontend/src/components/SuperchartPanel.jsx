@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback, useMemo, useReducer, Fragment
 import { vol15Row, VOL15_ZONE_NAME, volTfRow, VOL_TH, vol15Flags } from '../lib/vol15'
 import { api } from '../api'
 import CodeCandleChart from './CodeCandleChart'
-import { useEwK } from '../lib/ewK'
+import { useEwK, ewField, nextEwK, ewKLabel, ewKName } from '../lib/ewK'
 import TZ_ARROW_GEN from '../data/tz_arrow_info.json'
 import TZ_ARROW_TF_INFO from '../data/tz_arrow_tf_info.json'
 import SituationCloudBar from './SituationCloudBar'
@@ -1864,20 +1864,21 @@ const ROWS = [
     // Chip 1 = phase (▸ on the bar it starts), chip 2 = the next swing. Description only (FIB_SR_V1 0/2: Fib ≈ any swing level).
     key: 'ew',
     label: '〽️ EW',
-    // k = the shared 2× / 3× ATR choice (lib/ewK.js): b.ew = 2×ATR, b.ew3 = 3×ATR
+    // k = the shared choice (lib/ewK.js): b.ew = 2×ATR, b.ew3 = 3×ATR, b.ewa = AUTO. 2026-12-12 v2 counting (backend/elliott_v2.py):
+    // protected-swing corrections (m = 'corr'), count lock, contracting diagonals (dg), auto degree.
     getSigs: (b, prev, k = 2) => {
-      const e = k === 3 ? b.ew3 : b.ew
+      const e = b[ewField(k)]
       if (!e) return []
       const abc = e.abc ? [`↺${e.abc}ABC`] : []
       if (!e.w) return abc
       const ph = `${e.d}${e.w}`
-      const pe = k === 3 ? prev?.ew3 : prev?.ew
+      const pe = prev?.[ewField(k)]
       const isNew = !pe || `${pe.d}${pe.w}` !== ph
       const nx = `${e.nx}${e.ok ? '✓' : e.guess ? '?' : ''}${!e.ok && e.p != null ? ` ${e.p}%` : ''}`
-      return [`${isNew ? '▸' : ''}${ph}`, nx, ...abc]
+      return [`${isNew ? '▸' : ''}${ph}${e.dg ? '◇' : ''}${k === 0 && e.k ? ` ${e.k}×` : ''}`, nx, ...abc]
     },
     sigTitle: (s, b, k = 2) => {
-      const e = k === 3 ? b?.ew3 : b?.ew
+      const e = b?.[ewField(k)]
       if (!e) return ''
       if (s.startsWith('↺')) {
         const up = e.abc === '↑'
@@ -1886,13 +1887,17 @@ const ROWS = [
           + `და დიდი მოძრაობა სავარაუდოდ ${up ? 'ქვემოთ' : 'ზემოთ'} გრძელდება. ცნობილია ამ ბარის დახურვაზე; აღწერაა, არა სიგნალი.`
       }
       if (!e.w) return ''
-      const cnt = e.d === '↑' ? 'აღმავალი დათვლა (იმპულსი ზემოთ)' : 'დაღმავალი დათვლა (იმპულსი ქვემოთ)'
-      const wave = /[1-5]/.test(e.w) ? `იმპულსის ტალღა ${e.w}` : `კორექციის ტალღა ${e.w}`
+      const corr = e.m === 'corr'
+      const cnt = corr
+        ? (e.d === '↑' ? 'აღმავალი კორექცია დაღმავალ ტრენდში (A-B-C ზემოთ, იმპულსის გარეშე)' : 'დაღმავალი კორექცია აღმავალ ტრენდში (A-B-C ქვემოთ, იმპულსის გარეშე)')
+        : (e.d === '↑' ? 'აღმავალი დათვლა (იმპულსი ზემოთ)' : 'დაღმავალი დათვლა (იმპულსი ქვემოთ)')
+      const wave = (/[1-5]/.test(e.w) ? `იმპულსის ტალღა ${e.w}` : `კორექციის ტალღა ${e.w}`)
+        + (e.dg ? ' · ◇ დიაგონალი (ტალღა 4 ტალღა 1-ის ზონაშია, მაგრამ ფორმა ვიწროვდება)' : '')
       const why = e.ok ? 'უკვე გადაწყვეტილია — ფასი წინა სვინგს გასცდა'
         : e.guess ? `ელიოტის წესი ამ ტალღისთვის არ არსებობს; ისტორიულად უფრო ხშირი${e.p != null ? ` — ${e.p}% (2004-21, ${e.np?.toLocaleString?.() ?? e.np} ბარი)` : ''}`
         : `ელიოტის მოლოდინი${e.p != null ? `; 2004-21-ში ასე დასრულდა ${e.p}% შემთხვევაში (${e.np?.toLocaleString?.() ?? e.np} ბარი)` : ''}`
       const fib = (e.fib ?? []).map(([l, v]) => `  ${l}: ${v}`).join('\n')
-      return `〽️ ელიოტი — ავტომატური დათვლა (ზიგზაგი ${k}×ATR, მხოლოდ ამ ბარამდე ცნობილი სვინგები)\n`
+      return `〽️ ელიოტი — ავტომატური დათვლა (ზიგზაგი ${k === 0 ? `ავტო → ${e.k ?? 2}×ATR` : `${k}×ATR`}, მხოლოდ ამ ბარამდე ცნობილი სვინგები)\n`
         + `${cnt} · ${wave}${s.startsWith('▸') ? ' — ამ ბარზე დაიწყო' : ''}\n`
         + `შემდეგი სვინგი: ${e.nx} — ${why}\n`
         + (e.inv != null ? `დათვლა უქმდება: ${e.inv}\n` : '')
@@ -3685,7 +3690,7 @@ export default function SuperchartPanel({
       // 🛤 PATH (2026-12-09): leg quality on the HL1 / HL2 (and ↓ LH1 / LH2) confirmation bar + % that held 120 bars, e.g. "🛤✓✓74 🛤↓✓✗55" (swing_path.py)
       'PATH',
       // 〽️ EW (2026-12-11): automatic Elliott phase (↑3 …), likely next swing (HH✓ = decided), its 2004-21 %, invalidation (elliott.py)
-      'EW','EW_NEXT','EW_P','EW_INV','EW_ABC','EW3','EW3_NEXT','EW3_P','EW3_INV','EW3_ABC',
+      'EW','EW_NEXT','EW_P','EW_INV','EW_ABC','EW3','EW3_NEXT','EW3_P','EW3_INV','EW3_ABC','EWA','EWA_K','EWA_MODE','EWA_NEXT','EWA_P','EWA_INV',
       // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
       'FURIE','FURIE_R2','FURIE_RMS','FURIE_Z','FURIE_SKILL','FURIE_PER','FURIE_PHASE',
       'FURIE128','FURIE128_R2','FURIE128_RMS','FURIE128_Z','FURIE128_SKILL','FURIE128_PER','FURIE128_PHASE','FURIE_X',
@@ -4020,6 +4025,7 @@ export default function SuperchartPanel({
       [b.spath ? spathChip(b.spath) : '', b.spath_t ? spathChipT(b.spath_t) : ''].filter(Boolean).join(' '),
       b.ew?.w ? `${b.ew.d}${b.ew.w}` : '', b.ew?.nx ? `${b.ew.nx}${b.ew.ok ? '✓' : b.ew.guess ? '?' : ''}` : '', b.ew?.w && !b.ew.ok ? (b.ew.p ?? '') : '', b.ew?.inv ?? '', b.ew?.abc ? `${b.ew.abc}ABC` : '',
       b.ew3?.w ? `${b.ew3.d}${b.ew3.w}` : '', b.ew3?.nx ? `${b.ew3.nx}${b.ew3.ok ? '✓' : b.ew3.guess ? '?' : ''}` : '', b.ew3?.w && !b.ew3.ok ? (b.ew3.p ?? '') : '', b.ew3?.inv ?? '', b.ew3?.abc ? `${b.ew3.abc}ABC` : '',
+      b.ewa?.w ? `${b.ewa.d}${b.ewa.w}${b.ewa.dg ? '◇' : ''}` : '', b.ewa?.k ?? '', b.ewa?.m ?? '', b.ewa?.nx ? `${b.ewa.nx}${b.ewa.ok ? '✓' : b.ewa.guess ? '?' : ''}` : '', b.ewa?.w && !b.ewa.ok ? (b.ewa.p ?? '') : '', b.ewa?.inv ?? '',
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
@@ -5193,10 +5199,10 @@ export default function SuperchartPanel({
                                  row={{ ...row,
                                         // 2× / 3× ATR switch ON the row (shared with the chart button and Ultra)
                                         label: (
-                                          <span onClick={() => pickEwK(ewK === 3 ? 2 : 3)}
+                                          <span onClick={() => pickEwK(nextEwK(ewK))}
                                                 className="cursor-pointer select-none hover:text-md-on-surface"
-                                                title={`〽️ EW — ზიგზაგი ${ewK}×ATR. დააჭირე ${ewK === 3 ? '2' : '3'}×ATR-ზე გადასართავად (იგივე არჩევანი გრაფიკზე და Ultra-ში). 3× = ორჯერ გრძელი ტალღები და ორჯერ ნაკლები ცვლილება; დათვლის ხარისხი იგივეა.`}>
-                                            〽️ EW<span className="text-[9px] ml-0.5 px-1 py-px rounded bg-white/10 text-md-on-surface-var">{ewK}×</span>
+                                                title={`〽️ EW — ზიგზაგი: ${ewKName(ewK)}. დააჭირე → ${ewKName(nextEwK(ewK))} (იგივე არჩევანი გრაფიკზე და Ultra-ში). 3× = ორჯერ გრძელი ტალღები და ორჯერ ნაკლები ცვლილება; A = ყველაზე მშვიდი (4.8 ცვლილება 100 ბარზე).`}>
+                                            〽️ EW<span className="text-[9px] ml-0.5 px-1 py-px rounded bg-white/10 text-md-on-surface-var">{ewKLabel(ewK)}</span>
                                           </span>
                                         ),
                                         getSigs: (b, prev) => row.getSigs(b, prev, ewK),

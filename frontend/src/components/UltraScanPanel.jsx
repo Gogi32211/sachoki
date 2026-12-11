@@ -1665,7 +1665,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','ew3','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','ew3','ewa','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
   'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
@@ -2268,7 +2268,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
     const withVar = allResults.map(r => {
       const v = mtfEmaMap[r.ticker], a = mtfEmaAgeMap[r.ticker]
       return (v || a) ? { ...r, mtf_ema_variants: v || r.mtf_ema_variants, mtf_ema_ages: a } : r
-    }).map(r => (ewK === 3 && (r.ew3 || r.ew)) ? { ...r, ew: r.ew3, ew2: r.ew } : r)   // 〽️ EW 3×ATR chosen → its state drives the column / filters
+    }).map(r => ewK === 3 && (r.ew3 || r.ew) ? { ...r, ew: r.ew3, ew2: r.ew }
+      : ewK === 0 && (r.ewa || r.ew) ? { ...r, ew: r.ewa, ew2: r.ew } : r)   // 〽️ EW 3×ATR / AUTO chosen → its state drives the column / filters
     const filtered = withVar.filter(r => {
       // score band filter (multi-select)
       const score = r[effectiveScoreCol] ?? r.turbo_score ?? 0
@@ -2788,7 +2789,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
-      'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew', 'ew3',
+      'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew', 'ew3', 'ewa',
       'uwr', 'uwr_w1', 'uwr_b2',
       'row_a', 'row_b', 'row_c', 'row_ad', 'row_bd', 'row_cd',
       'rc_date', 'rc_h1', 'rc_h4',

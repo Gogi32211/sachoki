@@ -1940,7 +1940,7 @@ def api_elliott(ticker: str, limit: int = 700, tf: str = "1d", k: float = 2.0):
     from elliott import chart
     try:
         _tf = tf if tf in ("1d", "1w") else "1d"
-        _k = 3.0 if float(k) == 3.0 else 2.0
+        _k = float(k) if float(k) in (0.0, 2.0, 3.0, 5.0) else 2.0   # 0 = AUTO (2026-12-12, v2 counting)
         return _scan_cached(f"elliott:{ticker.upper()}:{_tf}:{_k:g}:{limit}", lambda: chart(ticker, limit=limit, tf=_tf, k=_k), ttl=900)
     except Exception as e:
         log.exception("elliott failed")
