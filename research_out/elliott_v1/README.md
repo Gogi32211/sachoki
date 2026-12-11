@@ -77,3 +77,14 @@ Choices (asked): ATR zigzag · Elliott rule + 20-year % · chart = wave numbers 
   - Column 〽️ (1D on top, W below) with the tooltip; sorted ↑ first.
   - 22 filters: 1D phase groups, next swing HH / HL / LH / LL, decided ✓, ≥ 70 %, fresh ≤ 3 bars; 1W phase groups; 1D and 1W both ↑.
   - CSV column `ew`.
+
+## Does the phase add anything? check_distance.py (2026-12-11, descriptive, 2004-21, 8.0 M undecided bars)
+- Compared each phase's P(HH/HL) with the P of ALL legs at the same distance to the reference.
+  - Distance = ATRs between the running extreme and the previous same-kind pivot.
+  - Buckets: 0-0.5 / 0.5-1 / 1-2 / 2-3 / 3-5 / 5+.
+- **Δ (phase − distance-matched) is within ±1.3 pp for all 14 phases.**
+  - ↑4 HL 92.1 % vs 91.4 %; ↑3 HH 43.8 vs 43.3; ↑C HL 61.4 vs 62.0; ↓4 HH 9.2 vs 10.2.
+  - The % on the chip is "how far price is from the previous swing", not Elliott information.
+  - Falling legs: P(HL) 43 → 58 → 71 → 83 → 92 → 98 % with distance. Rising legs: P(HH) 59 → 47 → 34 → 20 → 11 → 3 %.
+- **Reading.** EW stays a map: structure, invalidation level, Fibonacci zones. Its probabilities add nothing over the plain zigzag
+  distance. Trading value is untested; the priors are NULL (FIB_SR_V1, HARMONIC_LIMIT_V1, PB_ENTRY 0/10).
