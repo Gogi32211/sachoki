@@ -1,0 +1,8 @@
+[   17s] rows 32,846,265 | lake last day 2026-12-10 | mode dry 2024-01-02..2025-06-30 gain [0.2, 10.0)
+[   18s] events 10,710 · days 374 · chains 2,853 · mapped 84.4% · shares known 65.6%
+[   19s] knowability check: arm with a filing in its session 100.0% · base without 99.7%
+[   19s] H1_filing_on_t {"n": 1834, "days": 362, "tickers": 1324, "mean_PC": 2.522, "median_PC": 0.574, "block_bound": 1.311, "years_with_side": "2/2", "STOP": null, "verdict": null}
+[   19s]    control {"n": 1610, "mean_PC": 2.484, "block_bound": 1.343}
+[   19s] H2_rotation_ge3 {"n": 783, "days": 335, "tickers": 381, "mean_PC": -4.651, "median_PC": -9.435, "block_bound": -2.264, "years_with_side": "2/2", "STOP": null, "verdict": null}
+[   19s]    control {"n": 117, "mean_PC": -3.093, "block_bound": 2.217}
+[   19s] wrote DRY.json

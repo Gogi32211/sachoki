@@ -1,0 +1,82 @@
+{
+ "name": "SEC_GAINERS_FWD_V1",
+ "sealed": "2026-12-11",
+ "protocol": "v3 forward read (raw % shown; decision on market-excess contrast vs base gainers, bar ±0.19); transfer first test can only STOP",
+ "question": "After a +20 % day (t), entering at the t+1 open and exiting at the t+5 close: H1 (booster) — does a gainer whose 8-K/6-K was knowable in session t fade LESS than gainers with no filing? H2 (veto) — does a gainer that traded ≥ 3× its shares outstanding on t (rotation ≥ 3) fade MORE than gainers with rotation < 3?",
+ "origin": "SEC_GAINERS_DESC_V1 (descriptive, research_out/sec_events_v1, commit 6838a824): 2004-26 seen. filing on t Δc5 +1.8 [+1.3,+2.3], Δo1c5 +2.0, 21/23 yrs; rotation ≥3 Δc5 −4.1 [−5.3,−2.8], Δo1c5 −2.9, 11/12 yrs negative. User 2026-12-11 'ki' to the 5-line plan.",
+ "data": {
+  "lake": "/Volumes/QUANT_RESEARCH/source_data/analytics_lake/bars_1d.parquet",
+  "sec_store": "/Volumes/QUANT_RESEARCH/source_data/research_features/sec_events",
+  "contract": "sec_events CONTRACT.json + research_out/sec_events_v1/README.md (check_frame PASS with warnings, answered); read.py re-checks lake/daily alignment and knowability on 300 + 300 events fail-closed"
+ },
+ "code": {
+  "read.py": "acf44129fcd62483",
+  "sec_events.py": "3ce270e57f387e42",
+  "repo_head_at_seal": "7cd0f450"
+ },
+ "universe": "lake rows (CS/CS*/ADRC) with raw prev close ≥ $0.10, close × volume ≥ $100k, previous session ≤ 6 days back, no reverse split in the last 0-5 days, finite open[t+1] > 0 and close[t+5]",
+ "events": "gainer day t: close/prev close − 1 ≥ 0.20 and ≤ 10 (forward); 0.10 ≤ ret < 0.20 (transfer first test)",
+ "arms": {
+  "H1_filing_on_t": "arm = CIK mapped AND an 8-K/8-K/A/6-K/6-K/A accepted in [16:00 ET of the previous session, 16:00 ET of t) (daily.news_t > 0); base = CIK mapped AND none",
+  "H2_rotation_ge3": "arm = rotation(t) = adjusted volume / shares on today's basis ≥ 3 (shares known: XBRL dei count as-of its acceptance, ≤ 500 days old, not ADR); base = shares known AND rotation < 3"
+ },
+ "outcome": {
+  "x": "close[t+5] / open[t+1] − 1, %, winsorised at the 1st / 99th percentile of the read's event population",
+  "M": "x − the same-day mean x of the whole eligible universe (universe x winsorised 1/99 over the window)",
+  "PC": "M − the mean M of BASE events in the same cell over the read window; cells = calendar year × raw prev-close band (<1 / 1-5 / 5-20 / ≥20) × gain bucket (forward 20-40 / 40-100 / ≥100 %; transfer 10-15 / 15-20 %) × ATR%(t−1) tercile within band over the event population; cells with < 20 base events dropped"
+ },
+ "tests": {
+  "H1_filing_on_t": {
+   "side": 1
+  },
+  "H2_rotation_ge3": {
+   "side": -1
+  },
+  "k": 2,
+  "alpha": "0.025 one-sided per test, split 0.005 interim / 0.022 final"
+ },
+ "first_test": {
+  "what": "TRANSFER to the never-examined +10-20 % days, same code and definitions",
+  "window": [
+   "2004-01-02",
+   "2026-12-03"
+  ],
+  "rule": "STOP a hypothesis if its mean PC is on the wrong side (H1 ≤ 0, H2 ≥ 0). A pass does NOT confirm (same era); the forward read decides.",
+  "run": "read.py <seal> --transfer right after the seal commit → TRANSFER.json (committed)"
+ },
+ "bar": {
+  "min_abs": 0.19,
+  "min_days": 150,
+  "min_tickers": 100,
+  "text": "SUPPORTED = side × mean PC ≥ 0.19 AND side × block bound (stationary, mean block 20 event days, 5000 draws) > 0 at α AND ≥ 150 event days AND ≥ 100 tickers. Interim: SUPPORTED at α 0.005, else CONTINUE. Final: SUPPORTED at α 0.022; WEAK = side × mean ≥ 0.19 with ≥ 150 days / 100 tickers but the bound not clear; else NULL."
+ },
+ "read": {
+  "interim": {
+   "date": "2028-01-03",
+   "events": [
+    "2026-12-14",
+    "2027-12-22"
+   ],
+   "alpha": 0.005
+  },
+  "final": {
+   "date": "2029-01-02",
+   "events": [
+    "2026-12-14",
+    "2028-12-22"
+   ],
+   "alpha": 0.022
+  }
+ },
+ "power": "2021-25 yearly Δc5 of 'filing on t' +3.0 / +3.0 / +1.3 / +3.2 / +1.2 (sd ≈ 1.0) → 2 years SE ≈ 0.7 vs effect ≈ 2 (≈ 3σ). Rotation ≥ 3: ~250 events / year, 2021-26 yearly −1.6 … −5.4; the interim is mostly a sign check for H2.",
+ "descriptive": [
+  "raw mean / median x of arm and base",
+  "P(x < 0)",
+  "market-excess M of arm and base",
+  "yearly / quarterly mean PC",
+  "price bands",
+  "control: H1 without a 424B or 8-K 3.02 knowable on t (both arm and base); H2 among caps ≥ $10M (t−1) without a reverse split 6-365 d (both arm and base)"
+ ],
+ "not_changed": "No Brain / V4 / UI change. A Superchart chip only after SUPPORTED and the user's ✅.",
+ "seed": 20261124
+}
