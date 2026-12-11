@@ -11,7 +11,7 @@
    · a ticker with a split executed after its last stored bar is re-fetched completely (all years), because Massive's
      adjusted=true bars are adjusted as of the download day — mixing old and new downloads would leave a basis seam.
 Works on Stocks Starter (5 years of history, minute aggregates, unlimited calls). Non-fatal in update_all.sh.
-usage: .venv/bin/python m1_daily_update.py [--threads 16] [--no-grouped] [--no-1m]"""
+usage: .venv/bin/python m1_daily_update.py [--threads 16] [--no-grouped] [--no-1m] [--no-wait] [--wait-max 30]"""
 from __future__ import annotations
 
 import os, sys, time, glob, shutil, datetime
@@ -31,6 +31,20 @@ def _last_complete() -> str:
     now = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
     d = now.date() if (now.hour, now.minute) >= (20, 15) else now.date() - datetime.timedelta(days=1)
     return d.isoformat()
+
+
+def _wait_post_market(max_min: int = 30) -> None:
+    """2026-12-11 (user "ki, gadaitane"): after the 12-09 nightly speedups this step started at 19:56 ET — 19 min before the
+    20:15 cut-off of _last_complete — so the 12-10 session was skipped and 1m / bars_from_1m / the TZ 4H·1H arrows lagged a
+    day. update_all.sh now runs the step later (after the lake); as a guard, if it still starts on a weekday between 16:00 and
+    20:15 ET and the cut-off is ≤ max_min away, wait for it. Further away → no wait, yesterday as before (never a trading day)."""
+    import zoneinfo
+    now = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
+    cut = now.replace(hour=20, minute=15, second=0, microsecond=0)
+    if now.weekday() < 5 and now.hour >= 16 and now < cut and (cut - now).total_seconds() <= max_min * 60:
+        s = (cut - now).total_seconds() + 30
+        print(f"waiting {s / 60:.0f} min for the 20:15 ET post-market cut-off (else today's session would be skipped)", flush=True)
+        time.sleep(s)
 
 
 def grouped(last: str) -> dict:
@@ -109,6 +123,8 @@ def refetch(task) -> tuple[str, int]:
 
 def main():
     a = sys.argv[1:]; thr = int(a[a.index("--threads") + 1]) if "--threads" in a else 16
+    if "--no-wait" not in a:
+        _wait_post_market(int(a[a.index("--wait-max") + 1]) if "--wait-max" in a else 30)
     last = _last_complete(); t0 = time.time()
     if "--no-grouped" not in a:
         g = grouped(last); print("grouped daily:", g or "up to date", flush=True)

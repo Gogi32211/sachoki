@@ -300,25 +300,7 @@ curl -sf -X POST --max-time 1500 "http://127.0.0.1:$PORT/api/studio/edge-refresh
   || { echo "  ⚠ edge re-warm failed (intraday flags on the newest bar stay missing until the next night)"; DEGRADED=1; }
 echo
 
-# ── 🗄️ research archives top-up (2026-10-29, user: "1m ukve gamis ganaxlebashi") ─────────────────────────────
-# grouped daily + 1-minute (intraday_1m/B prod tickers + ETFs, live C census names) through yesterday, on the research
-# SSD; split tickers are re-fetched whole (no basis seam). ~4 min, runs last so it never overlaps the intraday writer.
-# Non-fatal: a failure only leaves the archive one night behind (the next run catches up from the last stored day).
-if [ -d /Volumes/QUANT_RESEARCH/source_data/massive/intraday_1m ]; then
-  echo "──── 🗄️ 1m + grouped-daily archive top-up  ($(date '+%T')) ────"
-  ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && nice -n 10 .venv/bin/python m1_daily_update.py --threads 16 ) \
-    || echo "  ⚠ archive top-up failed (1m / grouped daily stay one night behind)"
-  # ── ⏱ 15m / 1H / 4H research bar store from the fresh 1m (2026-11-22, user "1 gaakete") ──
-  # bars_from_1m/{15m,1h,4h}/<sym>.parquet (RTH bins + Wilder RSI14) so 2022+ intraday studies read bars in seconds instead
-  # of rebuilding from 1m. Append-only: only days from the last cached day are rebuilt; a symbol whose older 1m history
-  # changed (split re-fetch) or whose overlap day disagrees is rebuilt whole. Research store only — the app never reads it.
-  # ~5-10 min, 4 workers, non-fatal (a failure leaves the store one night behind; the next run catches up).
-  echo "──── ⏱ 15m/1H/4H bar store from 1m  ($(date '+%T')) ────"
-  ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && set -o pipefail && nice -n 15 .venv/bin/python intraday_bars_cache.py --workers 4 | tail -4 ) \
-    || echo "  ⚠ 15m/1H/4H bar store update failed (research store stays one night behind)"
-else
-  echo "  (archive top-up skipped — QUANT_RESEARCH volume not mounted)"
-fi
+# (🗄️ 1m archive top-up + ⏱ 15m/1H/4H store moved down, before ↑↓ T/Z 4H·1H arrows — 2026-12-11, see there)
 
 # ── 🔷 SHAPE × CONTEXT (2026-09-10) ───────────────────────────────────────────
 # The TradingView "260910_SHAPE_CTX" script ported for display: the seven body-nest shapes under
@@ -454,6 +436,29 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   echo "──── ↑↓ T/Z W·M arrows store  ($(date '+%T')) ────"
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python tz_arrows_tf.py build | tail -1 ) \
     || echo "  ⚠ T/Z W·M arrows store failed (yesterday's stays)"
+  # MOVED HERE 2026-12-11 (user 'ki, gadaitane'): m1_daily_update stores TODAY only after 20:15 ET (post-market ends 20:00), else
+  # yesterday. After the 12-09 speedups the step ran at 04:56 Tbilisi = 19:56 ET → 12-10 skipped, so 1m / bars_from_1m and the
+  # TZ 4H·1H arrows lagged a day. Here (after the lake, ~06:15 Tbilisi = ~21:15 ET winter) it is past the cut-off; the script
+  # also waits ≤ 30 min if it still starts between 16:00 and 20:15 ET. Nothing between the old and new place reads these stores.
+  # ── 🗄️ research archives top-up (2026-10-29, user: "1m ukve gamis ganaxlebashi") ─────────────────────────────
+  # grouped daily + 1-minute (intraday_1m/B prod tickers + ETFs, live C census names) through yesterday, on the research
+  # SSD; split tickers are re-fetched whole (no basis seam). ~4 min, runs after the intraday writer so it never overlaps it.
+  # Non-fatal: a failure only leaves the archive one night behind (the next run catches up from the last stored day).
+  if [ -d /Volumes/QUANT_RESEARCH/source_data/massive/intraday_1m ]; then
+    echo "──── 🗄️ 1m + grouped-daily archive top-up  ($(date '+%T')) ────"
+    ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && nice -n 10 .venv/bin/python m1_daily_update.py --threads 16 ) \
+      || echo "  ⚠ archive top-up failed (1m / grouped daily stay one night behind)"
+    # ── ⏱ 15m / 1H / 4H research bar store from the fresh 1m (2026-11-22, user "1 gaakete") ──
+    # bars_from_1m/{15m,1h,4h}/<sym>.parquet (RTH bins + Wilder RSI14) so 2022+ intraday studies read bars in seconds instead
+    # of rebuilding from 1m. Append-only: only days from the last cached day are rebuilt; a symbol whose older 1m history
+    # changed (split re-fetch) or whose overlap day disagrees is rebuilt whole. Research store only — the app never reads it.
+    # ~5-10 min, 4 workers, non-fatal (a failure leaves the store one night behind; the next run catches up).
+    echo "──── ⏱ 15m/1H/4H bar store from 1m  ($(date '+%T')) ────"
+    ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && set -o pipefail && nice -n 15 .venv/bin/python intraday_bars_cache.py --workers 4 | tail -4 ) \
+      || echo "  ⚠ 15m/1H/4H bar store update failed (research store stays one night behind)"
+  else
+    echo "  (archive top-up skipped — QUANT_RESEARCH volume not mounted)"
+  fi
   # TZ 4H / TZ 1H rows (2026-12-02, user 'ki, samive gaakete'): regular-session 4H / 1H T/Z arrows (TZ_ARROWS_INTRA, 1H Z6↑ passed, rest ⚠️,
   # backend/tz_arrows_intra_rules.json) from bars_from_1m (refreshed above) + previous-day lake atoms → data/tz_arrows_intra.parquet. ~70 s.
   echo "──── ↑↓ T/Z 4H·1H arrows store  ($(date '+%T')) ────"
