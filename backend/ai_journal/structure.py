@@ -15,6 +15,9 @@ TradingView "261206 Structure Confluence ▭△╲"); checked on 10 tickers in T
   ╲ tl      sloped pivot lines in the style of LuxAlgo "Trendlines with Breaks" (length 14, slope = ATR(14) / 14 × 1):
             a pivot high (14 bars each side) is known 14 bars later; from then the line h[p] − slope·(t − p) is tested
             and the first close above it is an up-break; a newer pivot high replaces the line. Pivot lows mirror it.
+  △↺ rv    tri_reverse — after a △ breaks one way its OPPOSITE line is extended (same line, same penetration test) for
+            min(triangle length, 60) bars; the first close beyond it is a break the other way (user 2026-12-11, LNT 1D: the
+            wedge 06-01 → 09-14 broke down, the extended upper line was closed above on 10-06 — "es trendlaini ratom mtavrdeba").
   mark      on a bar with a break, every break of the SAME direction in the last W bars (that bar included) is listed:
             "▭△╲ 3" — so the mark appears when the last piece broke, never earlier.
 WHY v2: the Bases / Triangles tabs choose their historical exits with hindsight (a failed breakout that came back into the
@@ -34,7 +37,8 @@ from .spike_zones import _load
 log = logging.getLogger(__name__)
 
 TL_LEN, TL_MULT, WINDOW = 14, 1.0, 3
-GLYPH = {"box": "▭", "tri": "△", "tl": "╲"}
+GLYPH = {"box": "▭", "tri": "△", "rv": "△↺", "tl": "╲"}
+RV_MAX = 60                      # △↺: the opposite line is watched for min(triangle length, RV_MAX) bars after the break
 _CACHE: dict = {}
 _TTL = 1800
 
@@ -121,6 +125,42 @@ def tri_causal(h, l, c, atr, k=TRI_K, min_len=TRI_MIN_LEN, max_len=TRI_MAX_LEN, 
     return track_causal(h, l, c, atr, k=k, min_len=min_len, max_len=max_len, last_j=last_j, min_touch=min_touch)
 
 
+def tri_reverse(ps, c, max_bars=RV_MAX):
+    """△↺ — ps from tri_causal (oldest first) → (events [{"i", "dir", "kind": "rv"}], ext aligned with ps: None or
+    {"side": "upper" | "lower", "e": break bar, "to": hit bar or the last watched bar, "hit": bool}).
+    A △ that broke DOWN watches its upper line, one that broke UP its lower line, from the bar after the break for
+    min(length, max_bars) bars; the line and the penetration (pen) are the triangle's own, fixed on the break bar — causal."""
+    ev, ext = [], []
+    n = len(c)
+    for p in ps:
+        end = p.get("end")
+        if not end or end[1] not in ("up", "down"):
+            ext.append(None)
+            continue
+        e, dr = end
+        dn = dr == "down"
+        y0, s0, i0 = (p["yu"], p["su"], p["iu"]) if dn else (p["yl"], p["sl"], p["il"])
+        last = min(e + max(min(e - p["s"], max_bars), 1), n - 1)
+        hit = None
+        for j in range(e + 1, last + 1):
+            v = y0 + s0 * (j - i0)
+            if v <= 0:
+                last = j - 1
+                break
+            if (c[j] > v * (1 + p["pen"])) if dn else (c[j] < v * (1 - p["pen"])):
+                hit = j
+                break
+        if last <= e:
+            ext.append(None)
+            continue
+        ext.append({"side": "upper" if dn else "lower", "e": e, "to": hit if hit is not None else last, "hit": hit is not None,
+                    "y0": y0, "s0": s0, "i0": i0})
+        if hit is not None:
+            ev.append({"i": hit, "dir": "up" if dn else "down", "kind": "rv"})
+    ev.sort(key=lambda x: x["i"])
+    return ev, ext
+
+
 # ▭ CHAIN (2026-12-07, user on GIS 1W 2010-13: "ai eseti gadadebuli zonebis mozebna rom Segvezlos damatebit kargi iqneboda") —
 # consecutive ▭ boxes that overlap each other, stepping up (↗), sideways (→) or down (↘). Calibrated on that GIS example (weekly
 # boxes 34.3-37.5 → 34.9-38.4 → 36.8-40.5 → 37.6-40.8, up exit 2013-01-25: a 4-step ↗ chain) and on 400 liquid names 2021-26:
@@ -194,11 +234,11 @@ def _marks(events, n_window=WINDOW):
         ev = sorted((e for e in events if e["dir"] == dr), key=lambda e: e["i"])
         for t in sorted({e["i"] for e in ev}):
             win = [e for e in ev if t - n_window <= e["i"] <= t]
-            kinds = [k for k in ("box", "tri", "tl") if any(e["kind"] == k for e in win)]
+            kinds = [k for k in ("box", "tri", "rv", "tl") if any(e["kind"] == k for e in win)]
             now = [k for k in kinds if any(e["kind"] == k and e["i"] == t for e in win)]
             out.append({"date": next(e["date"] for e in ev if e["i"] == t), "dir": dr, "kinds": kinds, "new": now,
                         "n": len(kinds), "text": "".join(GLYPH[k] for k in kinds) + (f" {len(kinds)}" if len(kinds) > 1 else ""),
-                        "structure": any(k in ("box", "tri") for k in kinds)})
+                        "structure": any(k in ("box", "tri", "rv") for k in kinds)})
     out.sort(key=lambda m: m["date"])
     return out
 
@@ -238,7 +278,8 @@ def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, window: int = 
                           "seen_from": d[b["first"]], "height_pct": round((r["ceil"] / r["floor"] - 1) * 100, 1)})
         events += [{**e, "date": d[e["i"]]} for e in bx]
         ps, tb = tri_causal(h, l, c, atr, min_touch=TRI_TOUCH)
-        for p in ps:
+        rv_ev, rv_ext = tri_reverse(ps, c)
+        for p, x in zip(ps, rv_ext):
             e = p["end"][0] if p.get("end") else len(c) - 1
             st = p["end"][1] if p.get("end") else "forming"
             lu = lambda x: p["yu"] + p["su"] * (x - p["iu"]); ld = lambda x: p["yl"] + p["sl"] * (x - p["il"])
@@ -246,7 +287,13 @@ def for_ticker(ticker: str, tf: str = "1d", lookback: int = 1000, window: int = 
                          "break_date": d[e] if st in ("up", "down") else None, "touches": [p["tu"], p["tl"]],
                          "lines": [{"side": "upper", "points": [{"time": d[p["s"]], "value": round(lu(p["s"]), 4)}, {"time": d[e], "value": round(lu(e), 4)}]},
                                    {"side": "lower", "points": [{"time": d[p["s"]], "value": round(ld(p["s"]), 4)}, {"time": d[e], "value": round(ld(e), 4)}]}]})
+            if x:                                                  # △↺ the watched opposite line (dashed), to the hit or the watch end
+                fx = lambda z: x["y0"] + x["s0"] * (z - x["i0"])
+                tris[-1]["lines"].append({"side": x["side"], "ext": True, "hit": x["hit"],
+                                          "points": [{"time": d[x["e"]], "value": round(fx(x["e"]), 4)}, {"time": d[x["to"]], "value": round(fx(x["to"]), 4)}]})
+                tris[-1]["reverse_date"] = d[x["to"]] if x["hit"] else None
         events += [{**e, "date": d[e["i"]]} for e in tb]
+        events += [{**e, "date": d[e["i"]]} for e in rv_ev]
     else:
         try:
             for b in bases_for(ticker, tf=tf, lookback=lookback).get("bases", []):

@@ -51,13 +51,13 @@ BF = ("s", "t", "floor", "ceil", "atr", "tol", "inside", "ft", "ct", "drift")   
 LOOK_W = 2500                    # ≥ the whole 1W history (2021-06 →)
 TREND_ARROW = {"up": "↗", "flat": "→", "down": "↘"}
 LOOK = 2500                      # ≥ the whole Studio 1D history (2021-05 →, = the chart's max); live and store share the start
-GLYPH = {"box": "▭", "tri": "△", "tl": "╲"}
+GLYPH = {"box": "▭", "tri": "△", "rv": "△↺", "tl": "╲"}
 
 
 def _marks_of(g, marks: bool = True, base_fn=None):
     """one ticker's bars (oldest first, columns date/high/low/close/atr_14) →
     ([(date, dir, kinds str, new str, n)], [(date, ev, dir, n, trend, net)] chain chips, (bar, n, trend, net, floor, ceil, since) | None)."""
-    from ai_journal.structure import box_causal, tri_causal, tl_lines, _marks, box_chains, TRI_TOUCH, WINDOW
+    from ai_journal.structure import box_causal, tri_causal, tri_reverse, tl_lines, _marks, box_chains, TRI_TOUCH, WINDOW
     if len(g) < 60:
         return [], [], None
     d = [str(x)[:10] for x in g["date"]]
@@ -68,9 +68,10 @@ def _marks_of(g, marks: bool = True, base_fn=None):
     state = (d[-1], st["n"], st["trend"], st["net"], st["floor"], st["ceil"], d[st["i0"]]) if st else None
     if not marks:
         return [], chains, state
-    _, tb = tri_causal(h, l, c, a, min_touch=TRI_TOUCH)
+    ps, tb = tri_causal(h, l, c, a, min_touch=TRI_TOUCH)
+    rv, _ = tri_reverse(ps, c)
     _, tl = tl_lines(d, h, l, c)
-    ev = [{**e, "date": d[e["i"]]} for e in bx] + [{**e, "date": d[e["i"]]} for e in tb] + tl
+    ev = [{**e, "date": d[e["i"]]} for e in bx] + [{**e, "date": d[e["i"]]} for e in tb] + [{**e, "date": d[e["i"]]} for e in rv] + tl
     return [(m["date"], m["dir"], " ".join(m["kinds"]), " ".join(m["new"]), m["n"]) for m in _marks(ev, WINDOW)], chains, state
 
 
@@ -322,6 +323,7 @@ def chain_for_ticker(ticker: str, tf: str = "1d", last_bar: str | None = None):
 
 def attach_bars(result: list, ticker: str, tf: str = "1d") -> None:
     """Superchart /api/bar_signals: `struct` = [[dir, kinds, new, n], …] on the bars that carry a mark (1D);
+    `hold` = [[k sw|box, dir, p %, st day|am, from, lvl, dist ATR, base %, p_day], …] ↩ break-hold chips (1D, break_hold.py);
     `st_chain` = [[ev, dir, n, trend], …] ⛓ chain chips (1D and 1W) — ev join / exit, and "now" on the last bar while the current
     box belongs to a chain of ≥ 2 boxes."""
     if not result:
@@ -333,6 +335,15 @@ def attach_bars(result: list, ticker: str, tf: str = "1d") -> None:
             e = m.get(str(b.get("date"))[:10])
             if e:
                 b["struct"] = e
+        try:                                             # ↩ BREAK_HOLD chips (backend/break_hold.py): P(back across the level in 5 d)
+            import break_hold
+            hd = break_hold.for_ticker(ticker)
+            for b in result:
+                e = hd.get(str(b.get("date"))[:10])
+                if e:
+                    b["hold"] = [[x["k"], x["dir"], x["p"], x["st"], x.get("from"), x["lvl"], x.get("dist"), x.get("base"), x.get("p_day")] for x in e]
+        except Exception:
+            log.debug("break_hold attach failed", exc_info=True)
     try:
         ch, st = chain_for_ticker(ticker, tf, last)
     except Exception:

@@ -1481,7 +1481,9 @@ export default function CodeCandleChart({
           add([{ time: b.start, value: b.floor }, { time: end, value: b.floor }], col, 2, 0)
           add([{ time: b.start, value: b.ceil }, { time: end, value: b.ceil }], col, 2, 0)
         }
-        for (const p of (d.triangles || [])) for (const ln of (p.lines || [])) add(ln.points, 'rgba(196,181,253,0.85)', 1, 0)
+        // △ lines solid; △↺ = the broken triangle's opposite line, extended (dashed): bright when price crossed it, faint when not
+        for (const p of (d.triangles || [])) for (const ln of (p.lines || []))
+          add(ln.points, ln.ext ? (ln.hit ? 'rgba(196,181,253,0.8)' : 'rgba(196,181,253,0.35)') : 'rgba(196,181,253,0.85)', 1, ln.ext ? 2 : 0)
         for (const ln of (d.tl || [])) add(ln.points, ln.side === 'upper' ? 'rgba(45,212,191,0.55)' : 'rgba(251,146,60,0.5)', 1, ln.broke ? 2 : 0)
         setStructMarks(d.marks || [])
       })

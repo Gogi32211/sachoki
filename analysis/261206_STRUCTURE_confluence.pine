@@ -14,6 +14,8 @@
 //      ≤ 1 close beyond between anchors, unbroken since, no pivot 2×tol beyond; best converging upper × lower pair by the
 //      Triangles-tab rules goes live; first close beyond a line by ½ tol = break; past the apex = expired.
 //      tol = clip(½ × median ATR% of the last 120 bars, 0.5 %, 3 %).
+//   △↺ after a △ breaks one way its OPPOSITE line is extended (same line, same ½ tol penetration) for min(triangle length, 60)
+//      bars; the first close beyond it = a reverse break the other way (structure.tri_reverse; user 2026-12-11, LNT 1D).
 //   ╲  pivot lines in the style of LuxAlgo "Trendlines with Breaks" (14 bars, slope ATR(14)/14): first close beyond = break.
 indicator("261206 Structure Confluence ▭△╲", shorttitle="261206 Str", overlay=true, max_lines_count=500, max_boxes_count=300, max_labels_count=500, max_bars_back=600)
 
@@ -558,46 +560,107 @@ if calc
                     tuLn := line.new(bS0, tYu + tSu * (bS0 - tIu), bar_index, tYu + tSu * (bar_index - tIu), color=color.new(#c4b5fd, 15), width=1)
                     tdLn := line.new(bS0, tYl + tSl * (bS0 - tIl), bar_index, tYl + tSl * (bar_index - tIl), color=color.new(#c4b5fd, 15), width=1)
 
+// ───────────────────────── △↺ reverse break (structure.tri_reverse): watch the broken △'s opposite line
+var array<float> rvY = array.new<float>()
+var array<float> rvS = array.new<float>()
+var array<int>   rvI = array.new<int>()
+var array<float> rvP = array.new<float>()
+var array<bool>  rvW = array.new<bool>()       // true = broke down → watch the upper line for a close above
+var array<int>   rvE = array.new<int>()        // last watched bar
+var array<line>  rvL = array.new<line>()
+bool rvUp = false
+bool rvDn = false
+if calc
+    if array.size(rvY) > 0
+        for q = array.size(rvY) - 1 to 0
+            v = array.get(rvY, q) + array.get(rvS, q) * (bar_index - array.get(rvI, q))
+            w = array.get(rvW, q)
+            ln_ = array.get(rvL, q)
+            bool done = false
+            if v <= 0
+                done := true
+            else
+                if not na(ln_)
+                    line.set_xy2(ln_, bar_index, v)
+                if w ? close > v * (1 + array.get(rvP, q)) : close < v * (1 - array.get(rvP, q))
+                    if w
+                        rvUp := true
+                    else
+                        rvDn := true
+                    if not na(ln_)
+                        line.set_color(ln_, color.new(#c4b5fd, 20))
+                    done := true
+                else if bar_index >= array.get(rvE, q)
+                    done := true
+            if done
+                array.remove(rvY, q)
+                array.remove(rvS, q)
+                array.remove(rvI, q)
+                array.remove(rvP, q)
+                array.remove(rvW, q)
+                array.remove(rvE, q)
+                array.remove(rvL, q)
+    if triUp or triDn
+        y0 = triDn ? tYu : tYl
+        s0 = triDn ? tSu : tSl
+        i0 = triDn ? tIu : tIl
+        array.push(rvY, y0)
+        array.push(rvS, s0)
+        array.push(rvI, i0)
+        array.push(rvP, tPen)
+        array.push(rvW, triDn)
+        array.push(rvE, bar_index + math.max(math.min(bar_index - tS0, 60), 1))
+        v0 = y0 + s0 * (bar_index - i0)
+        array.push(rvL, shTri ? line.new(bar_index, v0, bar_index, v0, color=color.new(#c4b5fd, 65), width=1, style=line.style_dashed) : na)
+
 // ───────────────────────── the mark (structure._marks)
 var int lbU = na
 var int ltU = na
+var int lrU = na
 var int llU = na
 var int lbD = na
 var int ltD = na
+var int lrD = na
 var int llD = na
 if boxUp
     lbU := bar_index
 if triUp
     ltU := bar_index
+if rvUp
+    lrU := bar_index
 if tlUp
     llU := bar_index
 if boxDn
     lbD := bar_index
 if triDn
     ltD := bar_index
+if rvDn
+    lrD := bar_index
 if tlDn
     llD := bar_index
 f_in(int b) => not na(b) and bar_index - b <= win
 bool strongUp = false
 bool strongDn = false
-if boxUp or triUp or tlUp
+if boxUp or triUp or rvUp or tlUp
     kb = f_in(lbU)
     kt = f_in(ltU)
+    kr = f_in(lrU)
     kl = f_in(llU)
-    n  = (kb ? 1 : 0) + (kt ? 1 : 0) + (kl ? 1 : 0)
-    if kb or kt
+    n  = (kb ? 1 : 0) + (kt ? 1 : 0) + (kr ? 1 : 0) + (kl ? 1 : 0)
+    if kb or kt or kr
         strongUp := true
-        label.new(bar_index, low, (kb ? "▭" : "") + (kt ? "△" : "") + (kl ? "╲" : "") + (n > 1 ? " " + str.tostring(n) : ""), yloc=yloc.belowbar, style=label.style_label_up, color=color.new(cUp, 15), textcolor=color.black, size=size.small)
-if boxDn or triDn or tlDn
+        label.new(bar_index, low, (kb ? "▭" : "") + (kt ? "△" : "") + (kr ? "△↺" : "") + (kl ? "╲" : "") + (n > 1 ? " " + str.tostring(n) : ""), yloc=yloc.belowbar, style=label.style_label_up, color=color.new(cUp, 15), textcolor=color.black, size=size.small)
+if boxDn or triDn or rvDn or tlDn
     kb = f_in(lbD)
     kt = f_in(ltD)
+    kr = f_in(lrD)
     kl = f_in(llD)
-    n  = (kb ? 1 : 0) + (kt ? 1 : 0) + (kl ? 1 : 0)
-    if kb or kt
+    n  = (kb ? 1 : 0) + (kt ? 1 : 0) + (kr ? 1 : 0) + (kl ? 1 : 0)
+    if kb or kt or kr
         strongDn := true
-        label.new(bar_index, high, (kb ? "▭" : "") + (kt ? "△" : "") + (kl ? "╱" : "") + (n > 1 ? " " + str.tostring(n) : ""), yloc=yloc.abovebar, style=label.style_label_down, color=color.new(cDn, 15), textcolor=color.black, size=size.small)
+        label.new(bar_index, high, (kb ? "▭" : "") + (kt ? "△" : "") + (kr ? "△↺" : "") + (kl ? "╱" : "") + (n > 1 ? " " + str.tostring(n) : ""), yloc=yloc.abovebar, style=label.style_label_down, color=color.new(cDn, 15), textcolor=color.black, size=size.small)
 
 plotshape(shWk and tlUp and not strongUp, "╲ up-break", shape.triangleup, location.belowbar, color.new(color.teal, 50), size=size.tiny)
 plotshape(shWk and tlDn and not strongDn, "╱ down-break", shape.triangledown, location.abovebar, color.new(color.orange, 50), size=size.tiny)
-alertcondition(strongUp, "🧩 structure up-break", "{{ticker}}: box / triangle broke UP")
-alertcondition(strongDn, "🧩 structure down-break", "{{ticker}}: box / triangle broke DOWN")
+alertcondition(strongUp, "🧩 structure up-break", "{{ticker}}: box / triangle (or △↺ reverse) broke UP")
+alertcondition(strongDn, "🧩 structure down-break", "{{ticker}}: box / triangle (or △↺ reverse) broke DOWN")

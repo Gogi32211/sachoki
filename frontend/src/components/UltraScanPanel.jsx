@@ -705,6 +705,7 @@ export const SIG_GROUPS = [
   { key: '_st_up_solid', label: '↑ ▭ or △ — a structure broke, not only a line', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => stHas(r, 'up', k => /box|tri/.test(k)) },
   { key: '_st_up_box', label: '↑ ▭ base exit', cls: 'text-emerald-200', noV4: true, custom: r => stHas(r, 'up', k => k.includes('box')) },
   { key: '_st_up_tri', label: '↑ △ triangle break', cls: 'text-emerald-200', noV4: true, custom: r => stHas(r, 'up', k => k.includes('tri')) },
+  { key: '_st_up_rv', label: '↑ △↺ reverse break — a triangle that broke down, its extended upper line crossed', cls: 'text-emerald-200', noV4: true, custom: r => stHas(r, 'up', k => k.split(' ').includes('rv')) },
   { key: '_st_up_tl', label: '↑ ╲ sloped line break', cls: 'text-emerald-300/80', noV4: true, custom: r => stHas(r, 'up', k => k.includes('tl')) },
   { key: '_st_up_2', label: '↑ 2+ together (▭△ · ▭╲ · △╲)', cls: 'text-emerald-200 font-bold', noV4: true, custom: r => stHas(r, 'up', (k, n) => n >= 2) },
   { key: '_st_up_3', label: '↑ all three ▭△╲', cls: 'text-emerald-100 font-bold', noV4: true, custom: r => stHas(r, 'up', (k, n) => n >= 3) },
@@ -712,6 +713,7 @@ export const SIG_GROUPS = [
   { key: '_st_dn_solid', label: '↓ ▭ or △ — a structure broke, not only a line', cls: 'text-rose-300 font-semibold', noV4: true, custom: r => stHas(r, 'down', k => /box|tri/.test(k)) },
   { key: '_st_dn_box', label: '↓ ▭ base exit', cls: 'text-rose-200', noV4: true, custom: r => stHas(r, 'down', k => k.includes('box')) },
   { key: '_st_dn_tri', label: '↓ △ triangle break', cls: 'text-rose-200', noV4: true, custom: r => stHas(r, 'down', k => k.includes('tri')) },
+  { key: '_st_dn_rv', label: '↓ △↺ reverse break — a triangle that broke up, its extended lower line crossed', cls: 'text-rose-200', noV4: true, custom: r => stHas(r, 'down', k => k.split(' ').includes('rv')) },
   { key: '_st_dn_2', label: '↓ 2+ together', cls: 'text-rose-200 font-bold', noV4: true, custom: r => stHas(r, 'down', (k, n) => n >= 2) },
   // 2026-12-07 (user, GIS 1W "gadadebuli zonebis mozebna" → ✅ "sami rekomendacia miigheba"): ⛓ ▭ chain = consecutive ▭ boxes that
   //    overlap by ≥ ⅓ of the smaller one (ai_journal.structure.box_chains, causal); ↗ = the newest box's middle ≥ ½ box height above

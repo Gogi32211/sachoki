@@ -513,8 +513,8 @@ const E1_TITLE = (s, b) => {
 
 // 🧩 STRUCT chips (backend/struct_signals.py): one chip per direction on a bar where something broke — every same-direction kind that
 // broke within the last 3 bars (▭ base exit · △ triangle · ╲ sloped pivot line), count when > 1. Mark = [dir, kinds, new, n].
-const STRUCT_GLYPH = { box: '▭', tri: '△', tl: '╲' }
-const STRUCT_NAME = { box: '▭ ბაზიდან გასვლა', tri: '△ სამკუთხედის გარღვევა (≥ 8 შეხება)', tl: '╲ დახრილი ხაზის გარღვევა (LuxAlgo, 14-ბარიანი პივოტები)' }
+const STRUCT_GLYPH = { box: '▭', tri: '△', rv: '△↺', tl: '╲' }
+const STRUCT_NAME = { box: '▭ ბაზიდან გასვლა', tri: '△ სამკუთხედის გარღვევა (≥ 8 შეხება)', rv: '△↺ უკუგარღვევა — გარღვეული △-ის მოპირდაპირე ხაზი (გაგრძელებული, ≤ 60 ბარი) გადაკვეთა საპირისპიროდ', tl: '╲ დახრილი ხაზის გარღვევა (LuxAlgo, 14-ბარიანი პივოტები)' }
 const structChip = ([dir, kinds, , n]) => kinds.split(' ').map(k => STRUCT_GLYPH[k] || k).join('') + (n > 1 ? n : '') + (dir === 'up' ? '↑' : '↓')
 const structTitle = ([dir, kinds, nw, n]) =>
   `🧩 ${dir === 'up' ? 'ზემოთ' : 'ქვემოთ'} — ბოლო 3 ბარში ერთი მიმართულებით გაირღვა:\n` +
@@ -524,6 +524,28 @@ const structTitle = ([dir, kinds, nw, n]) =>
   `(შემთხვევით 19 %), △ — 27 %-ში (შემთხვევით 10 %). მომდევნო 20 დღე ≈ ბაზარი: ▭↑ +0.5 (მედიანა +0.1, მოგება 49 %), ╲-ით ` +
   `+0.3-ით მეტი (top-500-ში 0); ▭↓-ის შემდეგ ფასი საშუალოდ იზრდება (+1.5 %). 20 წელზე გარღვევაზე ყიდვა NULL იყო ` +
   `(TRIANGLE_V1 0/3, SHELF_BREAK_V1 0/3) — მხოლოდ ჩვენება, ყიდვის სიგნალი არ არის.`
+// ↩ BREAK_HOLD chips (2026-12-11, user "🧩 Struct რიგში"): b.hold = [[k sw|box, dir, p, st day|am, from, lvl, dist, base, p_day], …] —
+// P(close back across the level within 5 sessions) for a swing HH / LL break or a ▭ exit; day = the break bar (distance only),
+// am = the next bar after 10:30 (+ the first hour, 15m 2022→). backend/break_hold.py, research_out/break_hold_v1. Display only.
+const HOLD_NAME = (k, dir) => k === 'box' ? `▭${dir === 'up' ? '↑' : '↓'}` : (dir === 'up' ? 'HH' : 'LL')
+const holdChip = ([k, dir, p, st]) => st === 'am' ? `→↩${p}` : `${HOLD_NAME(k, dir)}↩${p}`
+const holdTitle = ([k, dir, p, st, from, lvl, dist, base, pday]) => {
+  const what = k === 'box' ? `▭ ბაზიდან გასვლა ${dir === 'up' ? 'ზემოთ (ჭერი' : 'ქვემოთ (იატაკი'} ${lvl})`
+    : dir === 'up' ? `ბოლო სვინგის მაქსიმუმის (${lvl}) გარღვევა ზემოთ — ახალი HH-ის მცდელობა` : `ბოლო სვინგის მინიმუმის (${lvl}) გარღვევა ქვემოთ — ახალი LL-ის მცდელობა`
+  const back = k === 'box' ? 'ყუთში დაბრუნდება' : 'დონის უკან დაიხურება'
+  return (st === 'am'
+    ? `↩ ${from}-ის გარღვევა, დღეს 10:30-ის მდგომარეობით: ${what}.
+5 სესიაში ${back} ≈ ${p} % (გარღვევის დღეს ${pday} %, ბაზა ${base} %).
+დილის პირველი საათი უმატებს ინფორმაციას: 2022-26 გარეთ შემოწმებაზე სიზუსტე +12-17 %.`
+    : `↩ ${what}; დახურვა დონის მიღმა ${dist} ATR.
+5 სესიაში ${back} ≈ ${p} % (ამ ტიპის ბაზა ${base} %).
+დღის % = მხოლოდ მანძილი დონიდან: 15-წუთიანი ბოლო საათი 2022-26-ში ამაზე მეტს ვერაფერს მატებდა. ხვალ 10:30-ზე → ჩიპი დააზუსტებს.`) +
+    `
+კალიბრაცია: 2004-21-ზე აწყობილი, 2022-26-ზე გარეთ შემოწმებული — დეცილებში ცდომილება ≤ ~8 პ.პ.; ქვემოთ გარღვევებზე ~3-5 პ.პ.-ით მაღლა ითვლის.
+` +
+    `≥ 65 % = დიდი შანსი უკან დაბრუნების, ≤ 45 % = უფრო ხშირად რჩება. ფული: ყველა ტესტი NULL (FAKE_BREAK_LTF_V2, PIVOT_LTF_V2) — მხოლოდ წაკითხვა, ყიდვა/გაყიდვის სიგნალი არ არის.`
+}
+const holdCls = ([, , p]) => p >= 65 ? 'text-amber-300' : p <= 45 ? 'text-emerald-300' : 'text-slate-400'
 // ⛓ ▭ CHAIN chips (2026-12-07, user GIS 1W "gadadebuli zonebis mozebna" → ✅): b.st_chain = [[ev, dir, n, trend], …] —
 // join = a new overlapping box makes the chain ≥ 3 (on the bar it appears) · exit = that chain's box is left · now = last bar, the
 // current box belongs to a chain. ai_journal.structure.box_chains (causal). 1D and 1W. Display / search only.
@@ -925,17 +947,19 @@ const ROWS = [
     // 🧩 STRUCT (2026-12-06, user "es axali signalebi momwons da minda rom tableshi erti xazi iyos"): the chart's 🧩 Struct marks —
     // ▭ base exit · △ triangle break · ╲ sloped pivot line, same direction within 3 bars (STRUCT v2, causal = TradingView
     // '261206 Structure Confluence'). backend/struct_signals.py, nightly store + live fallback. 1D only. Display only.
-    // + ⛓ ▭ chain chips (2026-12-07) on 1D and 1W (b.st_chain).
+    // + ⛓ ▭ chain chips (2026-12-07) on 1D and 1W (b.st_chain). + ↩ break-hold chips (2026-12-11, 1D, b.hold) and △↺ marks.
     key: 'struct',
     label: '🧩 STRUCT',
-    getSigs: (b) => [...(b.struct ?? []).map(structChip), ...(b.st_chain ?? []).map(chainChip)],
+    getSigs: (b) => [...(b.struct ?? []).map(structChip), ...(b.st_chain ?? []).map(chainChip), ...(b.hold ?? []).map(holdChip)],
     sigTitle: (s, b) => {
       const m = (b?.struct ?? []).find(x => structChip(x) === s); if (m) return structTitle(m)
-      const c = (b?.st_chain ?? []).find(x => chainChip(x) === s); return c ? chainTitle(c) : ''
+      const c = (b?.st_chain ?? []).find(x => chainChip(x) === s); if (c) return chainTitle(c)
+      const h = (b?.hold ?? []).find(x => holdChip(x) === s); return h ? holdTitle(h) : ''
     },
     chipCls: (s, b) => {
       const m = (b?.struct ?? []).find(x => structChip(x) === s); if (m) return structCls(m)
-      const c = (b?.st_chain ?? []).find(x => chainChip(x) === s); return c ? chainCls(c) : 'bg-slate-800 text-slate-300'
+      const c = (b?.st_chain ?? []).find(x => chainChip(x) === s); if (c) return chainCls(c)
+      const h = (b?.hold ?? []).find(x => holdChip(x) === s); return h ? holdCls(h) : 'bg-slate-800 text-slate-300'
     },
   },
   {
@@ -3600,6 +3624,8 @@ export default function SuperchartPanel({
       'STRUCT',
       // ⛓ ▭ CHAIN (2026-12-07): chain chips of the bar, e.g. "⛓4↗↑" (backend/struct_signals.py)
       'STRUCT_CHAIN',
+      // ↩ BREAK_HOLD (2026-12-11): P(back across the level in 5 sessions) on swing HH / LL breaks and ▭ exits, e.g. "HH↩59 →↩41" (break_hold.py)
+      'STRUCT_HOLD',
       // 🔺P(HL) (2026-11-04): candidate higher low → % chance of a confirmed HL / HL then HH (backend/phl.py), context only
       'P_HL','P_HL_HH',
       // 🛤 PATH (2026-12-09): leg quality on the HL1 / HL2 (and ↓ LH1 / LH2) confirmation bar + % that held 120 bars, e.g. "🛤✓✓74 🛤↓✓✗55" (swing_path.py)
@@ -3933,6 +3959,7 @@ export default function SuperchartPanel({
       (b.rita ?? []).join(' '),
       (b.struct ?? []).map(structChip).join(' '),
       (b.st_chain ?? []).map(chainChip).join(' '),
+      (b.hold ?? []).map(holdChip).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
       [b.spath ? spathChip(b.spath) : '', b.spath_t ? spathChipT(b.spath_t) : ''].filter(Boolean).join(' '),
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
