@@ -1,0 +1,113 @@
+{
+ "name": "AR_027_INTRA_INDUSTRY_TRANSFER_OVERREACTION",
+ "seal": "3079c23218aca6fb",
+ "run_at": "2026-12-11 22:10",
+ "stages": {
+  "MINE_join": {
+   "H1_TR_HIGH": {
+    "events": 12898,
+    "on_frame": 12898,
+    "eligible": 2923
+   },
+   "H2_TR_LOW": {
+    "events": 13177,
+    "on_frame": 13177,
+    "eligible": 3090
+   }
+  },
+  "MINE": {
+   "H1_TR_HIGH": {
+    "n": 2822,
+    "n_base": 4951691,
+    "arm_A2": 0.052,
+    "base_A2": -0.001,
+    "delta": 0.053,
+    "median_arm": -2.098,
+    "median_base": -1.826,
+    "p_block": 0.53949,
+    "p_day": 0.54673,
+    "years": {
+     "2005": 1.719,
+     "2006": -1.342,
+     "2007": 0.376,
+     "2008": -0.055,
+     "2009": -0.436,
+     "2010": -0.438,
+     "2011": 1.998,
+     "2012": -0.401
+    },
+    "years_sign": "5/8",
+    "years_pos": 5,
+    "max_year_share": 0.502,
+    "days": 934,
+    "tickers": 1014,
+    "delta_wo_top20": 0.575,
+    "delta_trim": -0.187,
+    "bands": {
+     "$8-21": [
+      955,
+      0.163
+     ],
+     "$21-89": [
+      1629,
+      -0.134
+     ],
+     ">=$89": [
+      238,
+      0.885
+     ]
+    },
+    "screen": "STOP"
+   },
+   "H2_TR_LOW": {
+    "n": 2985,
+    "n_base": 4951528,
+    "arm_A2": 0.12,
+    "base_A2": -0.001,
+    "delta": 0.12,
+    "median_arm": -2.175,
+    "median_base": -1.826,
+    "p_block": 0.37852,
+    "p_day": 0.32034,
+    "years": {
+     "2005": -4.81,
+     "2006": 0.138,
+     "2007": -0.208,
+     "2008": 0.995,
+     "2009": -0.276,
+     "2010": 0.226,
+     "2011": 0.544,
+     "2012": 0.407
+    },
+    "years_sign": "5/8",
+    "years_pos": 5,
+    "max_year_share": 0.431,
+    "days": 918,
+    "tickers": 986,
+    "delta_wo_top20": -0.589,
+    "delta_trim": 0.129,
+    "bands": {
+     "$8-21": [
+      1070,
+      0.108
+     ],
+     "$21-89": [
+      1688,
+      0.397
+     ],
+     ">=$89": [
+      227,
+      -1.877
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_TR_HIGH": "STOP",
+  "H2_TR_LOW": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.003338
+}

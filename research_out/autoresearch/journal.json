@@ -763,5 +763,34 @@
   "verify": null,
   "wealth": 0.003338,
   "minutes": 1.3
+ },
+ {
+  "at": "2026-12-11 22:11",
+  "study": "ar_027_intra_industry_transfer_overreaction",
+  "name": "AR_027_INTRA_INDUSTRY_TRANSFER_OVERREACTION",
+  "idea_id": "I046",
+  "question": "When a regular quarterly reporter has not yet released earnings but ≥ 3 same-SIC3 peers already have, does its market-adjusted return on the peers' release sessions predict a reversal — top quintile (rose with peers' news) under-performs and bottom quintile out-performs the matched opportunity set over the Book 60-bar trade, entered 1-2 weeks before its expected report?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_TR_HIGH": "STOP",
+   "H2_TR_LOW": "STOP"
+  },
+  "mine": {
+   "H1_TR_HIGH": {
+    "delta": 0.053,
+    "p_block": 0.53949,
+    "years_sign": "5/8",
+    "n": 2822
+   },
+   "H2_TR_LOW": {
+    "delta": 0.12,
+    "p_block": 0.37852,
+    "years_sign": "5/8",
+    "n": 2985
+   }
+  },
+  "verify": null,
+  "wealth": 0.003338,
+  "minutes": 1.7
  }
 ]

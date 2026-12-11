@@ -845,8 +845,13 @@
   "side": "H1 −1 (late announcer: own 2.02 still pending, ≥ 3 same-SIC3 peers reported in the quarter, own return over the peers' window in the top quintile → veto entered the session before its expected report date is NOT allowed (date unknown) → entry the session after own 2.02); design must be fixed pre-seal",
   "novelty": "cross-firm, opposite sign to AR_003 industry lead-lag continuation; different trigger (peer earnings dates). Critic: EARN_E123 / earnings-proximity are own-firm only; check own-report timing is causal (event after own filingDate).",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-10"
+  "status": "done",
+  "created": "2026-12-10",
+  "critic": "2026-12-11 ACCEPT: grep thomas/intra-industry/information transfer → only the Brav-Jiang-Partnoy-THOMAS citation in AR_013 (unrelated). Not a knob of AR_003 (industry momentum continuation, r21 of leaders) or AR_017 (own silence): trigger = PEER earnings-release dates, feature = the late firm's own market-adjusted return on those peer-release sessions, claim = REVERSAL. Queue design 'entry after own 2.02' rejected pre-build: the correction happens AT the own report, so entry must precede it → expected date = year-ago same-quarter twin (f+364), trigger 7-14 calendar days before. Known confound kept: TR correlates with short-term momentum / industry move (ATR cell does not match momentum). Pre-seal count (features only, --until 2012-12-31): H1 2928 events / 967 days / 1048 tickers, H2 3097 / 949 / 1005, 2005-12 (no 2004). k = 2.",
+  "study": "ar_027_intra_industry_transfer_overreaction",
+  "seal": "3079c23218aca6fb",
+  "updated": "2026-12-11 22:11",
+  "verdict": "STOP"
  },
  {
   "id": "I047",

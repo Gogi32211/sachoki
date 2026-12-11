@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-26 studies · {'NULL': 8, 'STOP': 18} · queue {'done': 26, 'rejected_by_critic': 16, 'merged': 1, 'queued': 5} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
+27 studies · {'NULL': 8, 'STOP': 19} · queue {'done': 27, 'rejected_by_critic': 16, 'merged': 1, 'queued': 4} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-11 22:11 | ar_027_intra_industry_transfer_overreaction | When a regular quarterly reporter has not yet released earnings but ≥ 3 same-SIC3 peers al | STOP | H1_TR_HIGH 0.053/0.53949; H2_TR_LOW 0.12/0.37852 |  |
 | 2026-12-10 22:10 | ar_026_exec_turnover_cluster_502 | When a company files its second separate 8-K Item 5.02 (officer/director departure or appo | STOP | H1_TURMOIL -0.017/0.45811 |  |
 | 2026-12-09 22:10 | ar_025_contract_termination_102 | After a company files its first 8-K in a year reporting the termination of a material defi | STOP | H1_TERMINATE 0.965/0.93041 |  |
 | 2026-12-08 22:12 | ar_024_impairment_8k_206 | After a company files its first 8-K in a year reporting a material impairment (Item 2.06), | NULL | H1_IMPAIR -1.725/0.014; H2_IMPAIR_STANDALONE -1.433/0.05819 | H1_IMPAIR -0.368/0.34993 (0.001043); H2_IMPAIR_STANDALONE -1.434/0.10958 (0.000835) |
@@ -82,6 +83,6 @@
 | I043 | done | Management turmoil: ≥ 2 separate 8-K Item 5.02 filings within 90 days → under-performance  | 3 |
 | I044 | queued | Triggering event accelerating a direct financial obligation (8-K Item 2.04: default / cove | 3 |
 | I045 | rejected_by_critic | Frog-in-the-pan: 12-1 winners whose gain came in many small moves (low information discret | 2 |
-| I046 | queued | Late announcers whose price co-moved with early same-industry earnings announcers → revers | 2 |
+| I046 | done | Late announcers whose price co-moved with early same-industry earnings announcers → revers | 2 |
 | I047 | queued | Public release of an SEC comment-letter correspondence (UPLOAD/CORRESP) on a 10-K → under- | 3 |
 | I048 | queued | Incumbents of an industry hit by an IPO wave (≥ 2 new listings in the same SIC3 within 90  | 3 |
