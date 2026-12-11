@@ -1,0 +1,29 @@
+{
+ "name": "VOLUME_CLOCK_CONE_V1",
+ "sealed": "2026-12-12",
+ "protocol": "Protocol v3 (Book21 stitched frame, trail_v2 Book60 exit, entry next open; DECIDES on market-excess M = R2 − same-day mean of eligible bars, bar +0.19 pp, WEAK +0.095; eras reported, not required); SPEC.md",
+ "question": "Among 60-bar moves of the same CALENDAR size (z_cal), does a move that was QUIET in market time (Clark volume clock dτ = V/V̄: high rho = z_tau / z_cal, i.e. little volume) behave differently over the next Book60 trade than a LOUD one (low rho)? Lee & Swaminathan (2000): low-volume winners continue, high-volume winners reverse.",
+ "data": "Book21 stitched frame 2003-09..2026-10-28; features.py (causal, no outcomes) → data/features.parquet; decision universe = point-in-time liquid-500 (top 500 eligible bars of the day by close × avg_vol_20d); full Book21-eligible universe = robustness (descriptive)",
+ "features": {
+  "q": "V_t / mean(V_{t-50..t-1}), clipped 0.05..20, >= 40 valid volumes",
+  "z_cal": "ln(c_t / c_{t-60}) / (sigma_cal(t-60) * sqrt(60)); sigma_cal = RMS daily log return over the 100 bars ending at t-60 (>= 60 valid, |r| < 0.4)",
+  "z_tau": "ln(c_t / c_{t-60}) / (sigma_tau(t-60) * sqrt(sum q over (t-60, t])); sigma_tau = RMS of r / sqrt(q) over the same 100 bars",
+  "rho": "z_tau / z_cal = (sigma_cal / sigma_tau) * sqrt(60 / tau60)  (QUIET = high, LOUD = low)",
+  "seam_guard": "no |r| >= 0.4 inside (t-60, t]"
+ },
+ "events": "transition + 20-bar cooldown per chain ticker: UP = z_cal crosses up through +1.5; DOWN = z_cal crosses down through -1.5; event bar t, Book entry t+1 open",
+ "arms": "per side, rho terciles cut on MINE liquid-500 events of that side and frozen: QUIET = rho >= p66.7, LOUD = rho <= p33.3",
+ "contrast": "x_i = M_i(QUIET event) − mean M of LOUD events in the same cell (year × price band × ATR quintile × z_cal quintile of that side, quintile cuts on MINE); QUIET events with no LOUD event in their cell are dropped",
+ "base": "LOUD events of the same side, same cell (see contrast); each arm's M vs all eligible bars is reported descriptively",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "Book21.in_window: the whole 60-bar horizon inside the window"},
+ "tests": {
+  "H1_UP_QUIET": "UP events: mean x (QUIET − LOUD) > 0, side +",
+  "H2_DN_QUIET": "DOWN events: mean x (QUIET − LOUD) < 0, side − (quiet bleeding worse than loud capitulation)",
+  "k": 2, "alpha": "0.05/2 = 0.025 one-sided"
+ },
+ "first_test": "per arm: STOP if MINE mean x on the claimed side < +0.19 pp (STOP is final for that hypothesis; numbers still reported)",
+ "bar": "SUPPORTED = verdict_v3 SUPPORTED on pooled MINE+VERIFY (claimed-side mean x >= +0.19, block bound (mean block 20 d) beyond 0 at alpha 0.025, >= 200 days, >= 100 tickers) AND VERIFY mean x on the claimed side; WEAK = pooled >= +0.095 with day-cluster bound beyond 0; else NULL. HOLDOUT 2022-26 descriptive only.",
+ "descriptive": ["full Book21-eligible universe", "h20 market-excess", "raw %, median, up %, A2", "eras 2004-07 / 08-12 / 13-17 / 18-21 / 22-26", "price bands", "each arm vs all eligible bars", "rho vs relvol60 correlation", "overlap of DOWN events with EDGE:Washout* / EDGE:QZ-Capit* fires (same ticker, event bar or the 5 bars before; lake atoms joined on sym + date)"],
+ "data_contract": "check_frame.py --features: PASS with 3 WARNs answered in SPEC.md",
+ "seed": 20261124
+}
