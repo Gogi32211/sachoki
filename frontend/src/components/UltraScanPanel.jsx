@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { useEwK } from '../lib/ewK'
 import { api } from '../api'
 import { pwlAdd, pwlHas, pwlRemove } from './PersonalWatchlistPanel'
 import { idbGet, idbSet, getCacheBackend } from '../turboCache'
@@ -1664,7 +1665,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','ew3','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
   'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
@@ -2260,13 +2261,14 @@ export default function UltraScanPanel({ onSelectTicker }) {
   }, [allResults, v4Store])
 
   // ── Client-side filter + sort ──────────────────────────────────────────────
+  const [ewK] = useEwK()                           // 〽️ EW 2× / 3× ATR (shared with the grid header toggle)
   const results = useMemo(() => {
     // Attach DB-computed MTF-EMA variants (today, for display) + per-variant AGES (last 12
     // sessions) so the 📐 SIG chips honor the "last N bars" selector like the DB signals do.
     const withVar = allResults.map(r => {
       const v = mtfEmaMap[r.ticker], a = mtfEmaAgeMap[r.ticker]
       return (v || a) ? { ...r, mtf_ema_variants: v || r.mtf_ema_variants, mtf_ema_ages: a } : r
-    })
+    }).map(r => (ewK === 3 && (r.ew3 || r.ew)) ? { ...r, ew: r.ew3, ew2: r.ew } : r)   // 〽️ EW 3×ATR chosen → its state drives the column / filters
     const filtered = withVar.filter(r => {
       // score band filter (multi-select)
       const score = r[effectiveScoreCol] ?? r.turbo_score ?? 0
@@ -2455,7 +2457,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       })
     }
     return filtered
-  }, [allResults, v4Store, mtfEmaMap, mtfEmaAgeMap, pmData, scoreBands, direction, selSigs, lookbackN, sortBy, sortDir, gexTick, anatTick, anatFilter, effectiveScoreCol, volMin, volMax, priceMin, priceMax, secFilter, sectorMap, rtbPhase, sweetSpotFilter, buyFilter, buildingFilter, watchFilter, adFreshFilter, adClusterFilter, wycPhaseFilter, swingTypeFilter, prebreakTier, pbLvbo, pbStopCause, pbWvfConfirm, pbPpRtv, pbFlyCdC, pbFollow, pbMacroPen, wycInTr, zoneTiers, zoneTierSets, gannFilter, gannSet, vbwFilter, atomicFilter, shortFilter, capFilter, momFilter, postCapitFilter, vol3t5Filter, vol3t9Filter, vol3t12Filter, seqSlots, seqActive])
+  }, [ewK, allResults, v4Store, mtfEmaMap, mtfEmaAgeMap, pmData, scoreBands, direction, selSigs, lookbackN, sortBy, sortDir, gexTick, anatTick, anatFilter, effectiveScoreCol, volMin, volMax, priceMin, priceMax, secFilter, sectorMap, rtbPhase, sweetSpotFilter, buyFilter, buildingFilter, watchFilter, adFreshFilter, adClusterFilter, wycPhaseFilter, swingTypeFilter, prebreakTier, pbLvbo, pbStopCause, pbWvfConfirm, pbPpRtv, pbFlyCdC, pbFollow, pbMacroPen, wycInTr, zoneTiers, zoneTierSets, gannFilter, gannSet, vbwFilter, atomicFilter, shortFilter, capFilter, momFilter, postCapitFilter, vol3t5Filter, vol3t9Filter, vol3t12Filter, seqSlots, seqActive])
 
   const toggleSort = (col) => {
     if (sortBy === col) setSortDir(d => d === 'desc' ? 'asc' : 'desc')
@@ -2786,7 +2788,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
-      'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew',
+      'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew', 'ew3',
       'uwr', 'uwr_w1', 'uwr_b2',
       'row_a', 'row_b', 'row_c', 'row_ad', 'row_bd', 'row_cd',
       'rc_date', 'rc_h1', 'rc_h4',

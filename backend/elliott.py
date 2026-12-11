@@ -32,7 +32,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TABLE = os.path.join(ROOT, "data", "elliott_table.json")
-K = 2.0                    # reversal size in ATR14
+TABLE_K3 = os.path.join(ROOT, "data", "elliott_table_k3.json")
+K = 2.0                    # reversal size in ATR14 (default); 3.0 = the calmer, bigger-degree variant (user 2026-12-11: both, selectable)
+KS = (2.0, 3.0)
 LOOK = 2500                # history used for the count (the Superchart 1D depth)
 MAXLEG = 8
 WAVE = {1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "A", 7: "B", 8: "C"}
@@ -185,9 +187,9 @@ def state_at(piv: list, j: int, d: int, ext_i: int, ext: float):
             "dec": dec, "fib": fib, "inv": inv}
 
 
-def _table() -> dict:
+def _table(k: float = K) -> dict:
     try:
-        with open(TABLE) as f:
+        with open(TABLE if k == 2.0 else TABLE_K3) as f:
             return json.load(f)
     except Exception:
         return {}
@@ -215,10 +217,10 @@ def describe(st: dict, T: dict, tf: str = "1d") -> dict:
     return out
 
 
-def run(h: np.ndarray, l: np.ndarray, c: np.ndarray, from_bar: int = 0, T: dict | None = None, tf: str = "1d"):
+def run(h: np.ndarray, l: np.ndarray, c: np.ndarray, from_bar: int = 0, T: dict | None = None, tf: str = "1d", k: float = K):
     """Per-bar records for bars >= from_bar, plus the zigzag pivots and the last bar's full state (for the chart)."""
-    T = _table() if T is None else T
-    piv, dirn, ei, ep, npv = zigzag(h, l, c)
+    T = _table(k) if T is None else T
+    piv, dirn, ei, ep, npv = zigzag(h, l, c, k)
     recs = [None] * len(c)
     last = None
     for t in range(from_bar, len(c)):
@@ -275,11 +277,12 @@ def attach_bars(result: list, ticker: str = "", tf: str = "1d") -> None:
         return
     if np.isnan(h).any() or np.isnan(l).any():
         return
-    recs, _, _ = run(h, l, c, from_bar=k, tf=tf)
-    for i, b in enumerate(result):
-        r = recs[k + i]
-        if r is not None:
-            b["ew"] = r
+    for kk, field in ((2.0, "ew"), (3.0, "ew3")):
+        recs, _, _ = run(h, l, c, from_bar=k, tf=tf, k=kk)
+        for i, b in enumerate(result):
+            r = recs[k + i]
+            if r is not None:
+                b[field] = r
 
 
 def _with_live(ticker: str, d: list, h, l, c, tf: str = "1d"):
@@ -305,7 +308,7 @@ def _with_live(ticker: str, d: list, h, l, c, tf: str = "1d"):
         return d, h, l, c
 
 
-def chart(ticker: str, limit: int = 700, tf: str = "1d") -> dict:
+def chart(ticker: str, limit: int = 700, tf: str = "1d", k: float = K) -> dict:
     """Today's count for the chart overlay: zigzag pivots (HH/HL/LH/LL), wave numbers of the current count, Fibonacci zones,
     invalidation line and the likely next swing at the last bar. Pivots sit on their pivot bars (today's view, not history)."""
     tf = tf if tf in ("1d", "1w") else "1d"
@@ -314,8 +317,9 @@ def chart(ticker: str, limit: int = 700, tf: str = "1d") -> dict:
         return {"ticker": ticker.upper(), "pivots": [], "error": "no bars"}
     d, h, l, c = H
     d, h, l, c = _with_live(ticker, d, h, l, c, tf)
-    T = _table()
-    piv, dirn, ei, ep, npv = zigzag(h, l, c)
+    k = 3.0 if float(k) == 3.0 else 2.0
+    T = _table(k)
+    piv, dirn, ei, ep, npv = zigzag(h, l, c, k)
     t = len(c) - 1
     st = state_at(piv, int(npv[t]), int(dirn[t]), int(ei[t]), float(ep[t]))
     first = d[max(0, len(d) - limit)]
@@ -339,9 +343,9 @@ def chart(ticker: str, limit: int = 700, tf: str = "1d") -> dict:
     zig = [{"date": x["date"], "price": x["price"]} for x in pivots]
     if dirn[t] != 0 and (not zig or d[int(ei[t])] > zig[-1]["date"]):
         zig.append({"date": d[int(ei[t])], "price": round(float(ep[t]), 4)})
-    recs, _, _ = run(h, l, c, from_bar=max(1, len(c) - limit - 1), T=T, tf=tf)
+    recs, _, _ = run(h, l, c, from_bar=max(1, len(c) - limit - 1), T=T, tf=tf, k=k)
     abc = [{"date": d[i], "d": r["abc"]} for i, r in enumerate(recs) if r and r.get("abc") and d[i] >= first]
-    out = {"ticker": ticker.upper(), "tf": tf, "last": d[t], "k_atr": K, "pivots": pivots, "zig": zig, "abc": abc, "count": None}
+    out = {"ticker": ticker.upper(), "tf": tf, "last": d[t], "k_atr": k, "pivots": pivots, "zig": zig, "abc": abc, "count": None}
     if st is not None:
         rec = describe(st, T, tf)
         waves = []
@@ -354,8 +358,8 @@ def chart(ticker: str, limit: int = 700, tf: str = "1d") -> dict:
 # ── 20-year table ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 def _scan_ticker(args):
     """Counts (s, n, era, higher) over the undecided bars of one series whose leg end is known."""
-    h, l, c, keep, era = args
-    piv, dirn, ei, ep, npv = zigzag(h, l, c)
+    h, l, c, keep, era, k = args
+    piv, dirn, ei, ep, npv = zigzag(h, l, c, k)
     out: dict = {}
     for t in np.flatnonzero(keep):
         j = int(npv[t])
@@ -370,10 +374,10 @@ def _scan_ticker(args):
     return out
 
 
-def _cells(h, l, c, keep, era, starts, ends, workers: int, min_len: int = 60):
+def _cells(h, l, c, keep, era, starts, ends, workers: int, min_len: int = 60, k: float = K):
     """(direction, wave) → P(the leg ends beyond its reference), fitted on 2004-21 with per-era rates (2022-26 shown only)."""
     import multiprocessing as mp
-    jobs = [(h[s:e], l[s:e], c[s:e], keep[s:e], era[s:e]) for s, e in zip(starts, ends) if keep[s:e].any() and e - s >= min_len]
+    jobs = [(h[s:e], l[s:e], c[s:e], keep[s:e], era[s:e], k) for s, e in zip(starts, ends) if keep[s:e].any() and e - s >= min_len]
     with mp.get_context("fork").Pool(workers) as pool:
         res = pool.map(_scan_ticker, jobs, chunksize=50)
     tot: dict = {}
@@ -396,7 +400,7 @@ def _cells(h, l, c, keep, era, starts, ends, workers: int, min_len: int = 60):
     return cells, sum(v for (s_, n_, e_, hi), v in tot.items() if e_ < 2)
 
 
-def build(workers: int = 6) -> None:
+def build(workers: int = 6, k: float = K) -> None:
     """Fit P(the leg ends beyond its reference) per (direction, wave) on the analytics lake, 2004-2021 (also 2022-26 shown)."""
     import pandas as pd
     import pyarrow.parquet as pq
@@ -411,7 +415,7 @@ def build(workers: int = 6) -> None:
     yr = T.d.dt.year.to_numpy()
     era = np.where(yr <= 2012, 0, np.where(yr <= 2021, 1, 2)).astype(np.int8)
     print(f"lake {len(T):,} rows, {len(starts):,} series, kept bars {keep.sum():,} ({time.time() - t0:.0f}s)", flush=True)
-    cells, fit_bars = _cells(h, l, c, keep, era, starts, ends, workers)
+    cells, fit_bars = _cells(h, l, c, keep, era, starts, ends, workers, k=k)
     # 1W: the same lake bars grouped into Monday-Sunday weeks (high = max, low = min, close = the week's last close)
     day = T.d.values.astype("datetime64[D]").astype("int64")
     wk = (day + 3) // 7
@@ -424,12 +428,13 @@ def build(workers: int = 6) -> None:
     Wera = np.where(Wyr <= 2012, 0, np.where(Wyr <= 2021, 1, 2)).astype(np.int8)
     W_st = np.r_[0, np.flatnonzero(Wtk[1:] != Wtk[:-1]) + 1]; W_en = np.r_[W_st[1:], len(Wtk)]
     print(f"1W: {len(Wtk):,} weekly bars, kept {Wkeep.sum():,} ({time.time() - t0:.0f}s)", flush=True)
-    cells_w, fit_w = _cells(Wh, Wl, Wc, Wkeep, Wera, W_st, W_en, workers, min_len=30)
-    out = {"built": time.strftime("%Y-%m-%d %H:%M"), "k_atr": K, "fit": "2004-01-02..2021-12-31, lake close >= 3, $vol >= 1M "
+    cells_w, fit_w = _cells(Wh, Wl, Wc, Wkeep, Wera, W_st, W_en, workers, min_len=30, k=k)
+    out = {"built": time.strftime("%Y-%m-%d %H:%M"), "k_atr": k, "fit": "2004-01-02..2021-12-31, lake close >= 3, $vol >= 1M "
            "(1W: weekly $vol >= 5M), undecided bars", "bars": int(fit_bars), "cells": cells, "bars_1w": int(fit_w), "cells_1w": cells_w}
-    with open(TABLE + ".tmp", "w") as f:
+    path = TABLE if k == 2.0 else TABLE_K3
+    with open(path + ".tmp", "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
-    os.replace(TABLE + ".tmp", TABLE)
+    os.replace(path + ".tmp", path)
     print(json.dumps(out, indent=1, ensure_ascii=False))
     print(f"done {time.time() - t0:.0f}s", flush=True)
 
@@ -439,12 +444,13 @@ STORE = os.path.join(ROOT, "data", "elliott_state.parquet")
 META = os.path.join(ROOT, "data", "elliott_state.meta.json")
 _TBL: dict = {}
 _TF = "1d"
+_K = K
 _LAT: list = [0.0, None, None]
 
 
 def _one_state(job):
     tk, d, h, l, c = job
-    recs, _, _ = run(h, l, c, from_bar=max(0, len(c) - 80), T=_TBL, tf=_TF)
+    recs, _, _ = run(h, l, c, from_bar=max(0, len(c) - 80), T=_TBL, tf=_TF, k=_K)
     r = recs[-1]
     if r is None or "w" not in r:
         return None
@@ -456,14 +462,13 @@ def _one_state(job):
 
 def store(workers: int = 6) -> None:
     """data/elliott_state.parquet: tf, ticker, bar, d, w, nx, ok, p, guess, inv, since (first bar of this wave), age (bars)."""
-    global _TBL, _TF
+    global _TBL, _TF, _K
     import multiprocessing as mp
     import sys
     import pandas as pd
     sys.path.insert(0, HERE)
     from ai_journal.spike_zones import _load
     t0 = time.time()
-    _TBL = _table()
     rows, meta = [], {}
     for tf in ("1d", "1w"):
         G = _load(tf, None, LOOK).sort_values(["ticker", "date"]).reset_index(drop=True)
@@ -476,14 +481,16 @@ def store(workers: int = 6) -> None:
                 g = G.iloc[idx]
                 jobs.append((tk, g.date.tolist(), g.high.to_numpy(float), g.low.to_numpy(float), g.close.to_numpy(float)))
         _TF = tf
-        with mp.get_context("fork").Pool(workers) as pool:
-            res = pool.map(_one_state, jobs, chunksize=20)
-        got = [(tf, *r) for r in res if r]
-        rows += got
-        meta[f"tickers_{tf}"] = len(got)
-        print(f"{tf}: {len(jobs):,} tickers → {len(got):,} counts ({time.time() - t0:.0f}s)", flush=True)
+        for kk in KS:
+            _K, _TBL = kk, _table(kk)
+            with mp.get_context("fork").Pool(workers) as pool:
+                res = pool.map(_one_state, jobs, chunksize=20)
+            got = [(int(kk), tf, *r) for r in res if r]
+            rows += got
+            meta[f"tickers_{tf}_k{int(kk)}"] = len(got)
+            print(f"{tf} k{kk:g}: {len(jobs):,} tickers → {len(got):,} counts ({time.time() - t0:.0f}s)", flush=True)
         del G
-    df = pd.DataFrame(rows, columns=["tf", "ticker", "bar", "d", "w", "nx", "ok", "p", "guess", "inv", "since", "age"])
+    df = pd.DataFrame(rows, columns=["k", "tf", "ticker", "bar", "d", "w", "nx", "ok", "p", "guess", "inv", "since", "age"])
     df["p"] = df["p"].astype("Int16")
     df.to_parquet(STORE + ".tmp", index=False)
     os.replace(STORE + ".tmp", STORE)
@@ -510,7 +517,7 @@ def latest_map(ttl: int = 1800):
                     e["p"] = int(r.p)
                 if int(r.guess):
                     e["guess"] = 1
-                m[(r.tf, str(r.ticker).upper())] = e
+                m[(int(getattr(r, "k", 2)), r.tf, str(r.ticker).upper())] = e
             with open(META) as f:
                 meta = json.load(f)
     except Exception:
@@ -530,26 +537,28 @@ def attach_latest(results: list) -> list:
     for r in results:
         tk = (r.get("ticker") or "").upper()
         sd = str(r.get("scan_date") or r.get("vol15_date") or "")[:10] or last
-        out = {}
-        e = m.get(("1d", tk))
-        if e and sd == e["bar"]:
-            out["1d"] = e
-        w = m.get(("1w", tk))
-        if w and sd:
-            try:
-                gap = (_date.fromisoformat(sd) - _date.fromisoformat(str(w["bar"])[:10])).days
-            except ValueError:
-                gap = -1
-            if 0 <= gap <= 14:                         # the Studio 1W bar is dated by its week start (Sunday)
-                out["1w"] = w
-        if out:
-            r["ew"] = out
+        for kk, field in ((2, "ew"), (3, "ew3")):
+            out = {}
+            e = m.get((kk, "1d", tk))
+            if e and sd == e["bar"]:
+                out["1d"] = e
+            w = m.get((kk, "1w", tk))
+            if w and sd:
+                try:
+                    gap = (_date.fromisoformat(sd) - _date.fromisoformat(str(w["bar"])[:10])).days
+                except ValueError:
+                    gap = -1
+                if 0 <= gap <= 14:                     # the Studio 1W bar is dated by its week start (Sunday)
+                    out["1w"] = w
+            if out:
+                r[field] = out
     return results
 
 
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "build":
-        build(int(sys.argv[2]) if len(sys.argv) > 2 else 6)
+        for kk in ([float(sys.argv[3])] if len(sys.argv) > 3 else KS):
+            build(int(sys.argv[2]) if len(sys.argv) > 2 else 6, k=kk)
     elif len(sys.argv) > 1 and sys.argv[1] == "store":
         store(int(sys.argv[2]) if len(sys.argv) > 2 else 6)

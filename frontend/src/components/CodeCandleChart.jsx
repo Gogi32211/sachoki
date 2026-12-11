@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEwK } from '../lib/ewK'
 import { zoneColor as zColor } from '../utils/zoneColors'
 import { createChart } from 'lightweight-charts'
 import { api } from '../api'
@@ -309,6 +310,7 @@ export default function CodeCandleChart({
   // next swing (backend/elliott.py, /api/elliott). 1D and 1W. Pivots sit on their pivot bars = today's view; per-bar history is the
   // Superchart 〽️ EW row (known at each bar's close). Description only.
   const [showEW, setShowEW] = useState(false)
+  const [ewK, pickEwK] = useEwK()                  // 2× / 3× ATR, shared with the Superchart row and Ultra
   const [ew, setEw] = useState(null)
   const ewLinesRef = useRef([])
   const ewSeriesRef = useRef(null)
@@ -1506,11 +1508,11 @@ export default function CodeCandleChart({
   useEffect(() => {
     if (!showEW || !ticker || (tf !== '1d' && tf !== '1w')) { setEw(null); return }
     let dead = false
-    fetch(`/api/elliott/${ticker}?tf=${tf}&limit=${Math.max(300, limit || 700)}`)
+    fetch(`/api/elliott/${ticker}?tf=${tf}&k=${ewK}&limit=${Math.max(300, limit || 700)}`)
       .then(r => r.json()).then(d => { if (!dead) setEw(d) })
       .catch(() => { if (!dead) setEw(null) })
     return () => { dead = true }
-  }, [ticker, tf, showEW, limit])
+  }, [ticker, tf, showEW, limit, ewK])
   // 〽️ EW drawing: the count as a blue zigzag line, Fibonacci zones (violet dashed) and the invalidation price (red)
   useEffect(() => {
     const series = seriesRef.current, chart = chartRef.current
@@ -2436,6 +2438,14 @@ export default function CodeCandleChart({
                   showEW ? 'bg-blue-900/50 text-blue-200 border-blue-400'
                          : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
                 〽️ EW{showEW && ew?.count ? ` ${ew.count.d}${ew.count.w}` : ''}
+              </button>
+            )}
+            {(tf === '1d' || tf === '1w') && (
+              <button onClick={() => pickEwK(ewK === 3 ? 2 : 3)}
+                title={`〽️ EW ზიგზაგის ზომა: ახლა ${ewK}×ATR. დააჭირე ${ewK === 3 ? '2' : '3'}×ATR-ზე გადასართავად (იგივე არჩევანი Superchart-ის რიგში და Ultra-ში).`}
+                className={`-ml-1 px-1 py-0.5 rounded font-mono border text-[10px] ${
+                  showEW ? 'bg-blue-900/30 text-blue-200 border-blue-400/60' : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+                {ewK}×
               </button>
             )}
             {/* Gann parallel grid — ascending red + descending cyan */}

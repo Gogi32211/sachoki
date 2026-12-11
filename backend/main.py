@@ -1934,13 +1934,14 @@ def api_seq_scan_live(limit: int = 60):
 
 
 @app.get("/api/elliott/{ticker}")
-def api_elliott(ticker: str, limit: int = 700, tf: str = "1d"):
+def api_elliott(ticker: str, limit: int = 700, tf: str = "1d", k: float = 2.0):
     """〽️ EW chart overlay (2026-12-11): today's automatic Elliott count on the 1D 2×ATR zigzag — pivots with HH / HL / LH / LL,
     wave numbers of the current count, Fibonacci zones, the invalidation price and the likely next swing. Description only."""
     from elliott import chart
     try:
         _tf = tf if tf in ("1d", "1w") else "1d"
-        return _scan_cached(f"elliott:{ticker.upper()}:{_tf}:{limit}", lambda: chart(ticker, limit=limit, tf=_tf), ttl=900)
+        _k = 3.0 if float(k) == 3.0 else 2.0
+        return _scan_cached(f"elliott:{ticker.upper()}:{_tf}:{_k:g}:{limit}", lambda: chart(ticker, limit=limit, tf=_tf, k=_k), ttl=900)
     except Exception as e:
         log.exception("elliott failed")
         return {"ticker": ticker, "pivots": [], "count": None, "error": str(e)}

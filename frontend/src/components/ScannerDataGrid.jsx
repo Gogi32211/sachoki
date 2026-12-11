@@ -1,4 +1,5 @@
 import { useState, useEffect, useReducer } from 'react'
+import { useEwK } from '../lib/ewK'
 import { pwlHas } from './PersonalWatchlistPanel'
 import SharedSignalChip from './SignalChip'
 import SignalChipList from './SignalChipList'
@@ -626,6 +627,7 @@ export default function ScannerDataGrid({
   const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) - (SHOW_OLD_SCORES ? 0 : (variant === 'ultra' ? 4 : 3)) + 1 + 1 + 1 + 1 + 1 + (variant === 'ultra' ? 4 : 0)  // +1 🛤 PATH (2026-12-09) · +3 SFX·G/R·L5 (2026-11-01) · ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
+  const [ewK, pickEwK] = useEwK()                 // 〽️ EW 2× / 3× ATR (shared choice)
   const SortTh = ({ col, children, cls = '' }) => (
     <th
       className={`px-2 py-1.5 font-medium cursor-pointer select-none hover:text-white transition-colors whitespace-nowrap ${cls}`}
@@ -677,7 +679,7 @@ export default function ScannerDataGrid({
               <SortTh col="spath" cls="text-center min-w-[52px]" title="🛤 PATH — the path LL → H1 → HL1 → H2 → HL2 open today (≤ 120 bars after its HL, LL not broken). ✓ / ✗ = leg 1 (LL → H1 ≥ 4 ATR and the pullback to HL1 < 50 %) · leg 2 (H2 > H1 and the pullback to HL2 < 50 %); 1✓ / 1✗ = only the HL1 so far. Number = % of such LLs that held the next 120 bars over 20 years (✓✓ 74 · ✓✗ 64 · ✗✓ 59 · ✗✗ 39 · 1✓ 58 · 1✗ 31); ·Nd = bars since the HL. ↓ (orange) = the HH side, HH → LH1 → LH2: % of such HHs not exceeded for 120 bars (↓✓✓ 74 · ↓✓✗ 55 · ↓✗✓ 58 · ↓✗✗ 32 · ↓1✓ 48 · ↓1✗ 22). Sorts by the LL-side %. Description only — buying the HL / pullback did not beat a placebo.">🛤</SortTh>
             )}
               {variant === 'ultra' && (
-                <SortTh col="ew" cls="text-center min-w-[64px]" title="〽️ EW — automatic Elliott count at the last bar (causal 2×ATR zigzag; Superchart 〽️ EW row). Top = 1D, bottom = 1W. ↑ / ↓ = up / down count, 1-5 = impulse wave, A-B-C = correction; then the likely next swing: HH / HL / LH / LL with its 2004-21 frequency (✓ = already decided, ? = no Elliott rule for this wave). Sorts ↑ counts first. Description only — one possible count, not an entry or exit.">〽️</SortTh>
+                <SortTh col="ew" cls="text-center min-w-[64px]" title="〽️ EW — automatic Elliott count at the last bar (causal 2×ATR zigzag; Superchart 〽️ EW row). Top = 1D, bottom = 1W. ↑ / ↓ = up / down count, 1-5 = impulse wave, A-B-C = correction; then the likely next swing: HH / HL / LH / LL with its 2004-21 frequency (✓ = already decided, ? = no Elliott rule for this wave). Sorts ↑ counts first. Description only — one possible count, not an entry or exit."><span title="〽️ EW — automatic Elliott count at the last bar (Superchart 〽️ EW row). Top = 1D, bottom = 1W; ↑/↓ count, 1-5 impulse, A-B-C correction, then the likely next swing with its 2004-21 frequency (✓ decided, ? no Elliott rule). Description only.">〽️</span><button onClick={e => { e.stopPropagation(); pickEwK(ewK === 3 ? 2 : 3) }} className="ml-1 px-1 rounded bg-white/10 text-[9px] font-mono hover:text-white" title="zigzag size: click to switch 2×ATR ↔ 3×ATR (same choice as the Superchart row and chart)">{ewK}×</button></SortTh>
               )}
             {/* 🎲 — score AGREEMENT: how many rankers sit in their own measured good zone */}
             {variant === 'ultra' && (
