@@ -416,6 +416,21 @@
   }
  },
  {
+  "dir": "ar_027_intra_industry_transfer_overreaction",
+  "name": "AR_027_INTRA_INDUSTRY_TRANSFER_OVERREACTION",
+  "sealed": "2026-12-11",
+  "seal": "3079c23218aca6fb",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_TR_HIGH": "STOP",
+   "H2_TR_LOW": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -5235,6 +5250,21 @@
   "verdicts": {
    "H1": "NULL",
    "H2": "SUPPORTED"
+  }
+ },
+ {
+  "dir": "volume_clock_cone_v1",
+  "name": "VOLUME_CLOCK_CONE_V1",
+  "sealed": "2026-12-12",
+  "seal": "82edf68bec22bec0",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "NULL",
+   "H2": "NULL"
   }
  },
  {
