@@ -1787,6 +1787,11 @@ export default function CodeCandleChart({
         markers.push({ time: p.date, position: p.kind === 1 ? 'aboveBar' : 'belowBar', shape: 'circle',
           color: p.wd === '↑' ? '#60a5fa' : p.wd === '↓' ? '#fb923c' : '#94a3b8', text: txt })
       }
+      // ↺ABC: on the bar a wave 4 entered wave 1's zone — the "1-2-3" was an A-B-C (known on that bar)
+      for (const a of (ew.abc || [])) {
+        markers.push({ time: a.date, position: a.d === '↑' ? 'aboveBar' : 'belowBar', shape: 'square', color: '#facc15',
+          text: `↺ ${a.d}1-2-3 = ABC` })
+      }
       const c = ew.count
       const tw = c?.waves?.at(-1)
       if (c && tw?.tentative) {

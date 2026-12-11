@@ -227,6 +227,12 @@ def run(h: np.ndarray, l: np.ndarray, c: np.ndarray, from_bar: int = 0, T: dict 
             recs[t] = describe(st, T, tf)
         if t == len(c) - 1:
             last = st
+    # ↺ABC (known on bar t): the bar before was wave 4 and bar t entered wave 1's zone — rule 3 broke, so the "1-2-3" was not an
+    # impulse; in Elliott's reading it was an A-B-C correction (the "3 or C?" dilemma resolved in favour of C)
+    for t in range(max(from_bar, 1), len(c)):
+        p = recs[t - 1]
+        if p and p["w"] == "4" and p["inv"] is not None and ((p["d"] == "↑" and l[t] <= p["inv"]) or (p["d"] == "↓" and h[t] >= p["inv"])):
+            recs[t] = {**(recs[t] or {}), "abc": p["d"]}
     return recs, piv, last
 
 
@@ -322,17 +328,20 @@ def chart(ticker: str, limit: int = 700, tf: str = "1d") -> dict:
         if d[pi] < first:
             continue
         rec = {"date": d[pi], "price": round(pr, 4), "kind": kd, "hl": name, "known": d[ci]}
-        # the wave this pivot got from the count on the bar it was confirmed (ci) — fixed then, never relabelled later
-        sc = state_at(piv, k + 1, int(dirn[ci]), int(ei[ci]), float(ep[ci]))
+        # the wave its own leg was counted as while it was running (the last bar before the confirmation, when this pivot was the
+        # leg's extreme) — known then, never relabelled later
+        b = ci - 1
+        sc = state_at(piv, int(npv[b]), int(dirn[b]), int(ei[b]), float(ep[b])) if b >= 0 and int(ei[b]) == pi else None
         if sc is not None:
-            pos = sc["n"] - 1                          # the confirmed pivot is the point just before the running extreme
-            rec["wave"] = "0" if pos == 0 else WAVE[pos]
+            rec["wave"] = WAVE[sc["n"]]
             rec["wd"] = "↑" if sc["s"] == 1 else "↓"
         pivots.append(rec)
     zig = [{"date": x["date"], "price": x["price"]} for x in pivots]
     if dirn[t] != 0 and (not zig or d[int(ei[t])] > zig[-1]["date"]):
         zig.append({"date": d[int(ei[t])], "price": round(float(ep[t]), 4)})
-    out = {"ticker": ticker.upper(), "tf": tf, "last": d[t], "k_atr": K, "pivots": pivots, "zig": zig, "count": None}
+    recs, _, _ = run(h, l, c, from_bar=max(1, len(c) - limit - 1), T=T, tf=tf)
+    abc = [{"date": d[i], "d": r["abc"]} for i, r in enumerate(recs) if r and r.get("abc") and d[i] >= first]
+    out = {"ticker": ticker.upper(), "tf": tf, "last": d[t], "k_atr": K, "pivots": pivots, "zig": zig, "abc": abc, "count": None}
     if st is not None:
         rec = describe(st, T, tf)
         waves = []
@@ -437,10 +446,10 @@ def _one_state(job):
     tk, d, h, l, c = job
     recs, _, _ = run(h, l, c, from_bar=max(0, len(c) - 80), T=_TBL, tf=_TF)
     r = recs[-1]
-    if r is None:
+    if r is None or "w" not in r:
         return None
     k = len(c) - 1
-    while k - 1 >= 0 and recs[k - 1] is not None and recs[k - 1]["d"] == r["d"] and recs[k - 1]["w"] == r["w"]:
+    while k - 1 >= 0 and recs[k - 1] is not None and "w" in recs[k - 1] and recs[k - 1]["d"] == r["d"] and recs[k - 1]["w"] == r["w"]:
         k -= 1
     return (tk, d[-1], r["d"], r["w"], r["nx"], int(r.get("ok", 0)), r.get("p"), int(r.get("guess", 0)), r["inv"], d[k], len(c) - 1 - k)
 

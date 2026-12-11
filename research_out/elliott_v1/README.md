@@ -88,3 +88,15 @@ Choices (asked): ATR zigzag · Elliott rule + 20-year % · chart = wave numbers 
   - Falling legs: P(HL) 43 → 58 → 71 → 83 → 92 → 98 % with distance. Rising legs: P(HH) 59 → 47 → 34 → 20 → 11 → 3 %.
 - **Reading.** EW stays a map: structure, invalidation level, Fibonacci zones. Its probabilities add nothing over the plain zigzag
   distance. Trading value is untested; the priors are NULL (FIB_SR_V1, HARMONIC_LIMIT_V1, PB_ENTRY 0/10).
+
+## Pivot labels + ↺ABC (2026-12-11, user "da ABC?")
+- **Pivot labels.** A chart pivot now carries the wave its own leg was counted as while it was running, on the last bar before
+  its confirmation. The label is known then and never changed.
+  - The previous labelling used the count on the confirmation bar. There the C pivot never appeared: the count already ran past
+    8 legs and re-anchored.
+  - 7 tickers 2021-26: C 0 → 38, A 63, B 42.
+- **↺ABC.** On the bar where a wave 4 enters wave 1's zone (rule 3), the "1-2-3" was not an impulse; Elliott reads it as an A-B-C.
+  - This resolves the "3 or C?" dilemma towards C. Known on that bar.
+  - Shown as: Superchart chip ↺↑ABC / ↺↓ABC, CSV EW_ABC, and a yellow chart marker "↺ 1-2-3 = ABC". NVDA 2021-26: 8 events.
+- A/B/C as wave labels still appear only after a counted 5-wave impulse. A stand-alone 3-wave counter-trend move shows as 1-2-3
+  until the ↺ABC bar.

@@ -1866,15 +1866,24 @@ const ROWS = [
     getSigs: (b, prev) => {
       const e = b.ew
       if (!e) return []
+      const abc = e.abc ? [`↺${e.abc}ABC`] : []
+      if (!e.w) return abc
       const ph = `${e.d}${e.w}`
       const pe = prev?.ew
       const isNew = !pe || `${pe.d}${pe.w}` !== ph
       const nx = `${e.nx}${e.ok ? '✓' : e.guess ? '?' : ''}${!e.ok && e.p != null ? ` ${e.p}%` : ''}`
-      return [`${isNew ? '▸' : ''}${ph}`, nx]
+      return [`${isNew ? '▸' : ''}${ph}`, nx, ...abc]
     },
     sigTitle: (s, b) => {
       const e = b?.ew
       if (!e) return ''
+      if (s.startsWith('↺')) {
+        const up = e.abc === '↑'
+        return `↺ ${up ? 'აღმავალი' : 'დაღმავალი'} 1-2-3 არ იყო იმპულსი: ტალღა 4 ამ ბარზე ტალღა 1-ის ზონაში შევიდა (მე-3 წესი დაირღვა).\n`
+          + `ელიოტის მიხედვით ${up ? 'ზემოთ' : 'ქვემოთ'} წასული 3 ტალღა A-B-C კორექცია იყო — ე.ი. „3“ სინამდვილეში „C“ აღმოჩნდა `
+          + `და დიდი მოძრაობა სავარაუდოდ ${up ? 'ქვემოთ' : 'ზემოთ'} გრძელდება. ცნობილია ამ ბარის დახურვაზე; აღწერაა, არა სიგნალი.`
+      }
+      if (!e.w) return ''
       const cnt = e.d === '↑' ? 'აღმავალი დათვლა (იმპულსი ზემოთ)' : 'დაღმავალი დათვლა (იმპულსი ქვემოთ)'
       const wave = /[1-5]/.test(e.w) ? `იმპულსის ტალღა ${e.w}` : `კორექციის ტალღა ${e.w}`
       const why = e.ok ? 'უკვე გადაწყვეტილია — ფასი წინა სვინგს გასცდა'
@@ -1890,6 +1899,7 @@ const ROWS = [
         + 'გრაფიკზე: 〽️ ღილაკი.'
     },
     chipCls: (s) => {
+      if (s.startsWith('↺')) return s.includes('↑') ? 'bg-rose-950 text-rose-200 font-bold' : 'bg-emerald-950 text-emerald-200 font-bold'
       if (/^▸?[↑↓]/.test(s)) {
         const up = s.includes('↑')
         return s.startsWith('▸') ? (up ? 'bg-emerald-900 text-emerald-50 font-bold' : 'bg-rose-900 text-rose-50 font-bold') : 'text-slate-400'
@@ -3672,7 +3682,7 @@ export default function SuperchartPanel({
       // 🛤 PATH (2026-12-09): leg quality on the HL1 / HL2 (and ↓ LH1 / LH2) confirmation bar + % that held 120 bars, e.g. "🛤✓✓74 🛤↓✓✗55" (swing_path.py)
       'PATH',
       // 〽️ EW (2026-12-11): automatic Elliott phase (↑3 …), likely next swing (HH✓ = decided), its 2004-21 %, invalidation (elliott.py)
-      'EW','EW_NEXT','EW_P','EW_INV',
+      'EW','EW_NEXT','EW_P','EW_INV','EW_ABC',
       // 〰 FURIE (2026-11-04): best formula on the last 32 bars, R² %, deviation %, last-bar σ, out-of-sample skill %, period / phase
       'FURIE','FURIE_R2','FURIE_RMS','FURIE_Z','FURIE_SKILL','FURIE_PER','FURIE_PHASE',
       'FURIE128','FURIE128_R2','FURIE128_RMS','FURIE128_Z','FURIE128_SKILL','FURIE128_PER','FURIE128_PHASE','FURIE_X',
@@ -4005,7 +4015,7 @@ export default function SuperchartPanel({
       (b.hold ?? []).map(holdChip).join(' '),
       b.phl ?? '', b.phl_hh ?? '',
       [b.spath ? spathChip(b.spath) : '', b.spath_t ? spathChipT(b.spath_t) : ''].filter(Boolean).join(' '),
-      b.ew ? `${b.ew.d}${b.ew.w}` : '', b.ew?.nx ? `${b.ew.nx}${b.ew.ok ? '✓' : b.ew.guess ? '?' : ''}` : '', b.ew && !b.ew.ok ? (b.ew.p ?? '') : '', b.ew?.inv ?? '',
+      b.ew?.w ? `${b.ew.d}${b.ew.w}` : '', b.ew?.nx ? `${b.ew.nx}${b.ew.ok ? '✓' : b.ew.guess ? '?' : ''}` : '', b.ew?.w && !b.ew.ok ? (b.ew.p ?? '') : '', b.ew?.inv ?? '', b.ew?.abc ? `${b.ew.abc}ABC` : '',
       b.fu ?? '', b.fu_r2 ?? '', b.fu_rms ?? '', b.fu_z ?? '', b.fu_sk ?? '', b.fu_per ?? '', b.fu_ph ?? '',
       b.fu2 ?? '', b.fu2_r2 ?? '', b.fu2_rms ?? '', b.fu2_z ?? '', b.fu2_sk ?? '', b.fu2_per ?? '', b.fu2_ph ?? '', b.fu_x ?? '',
       b.fu12 ?? '', b.fu12_r2 ?? '', b.fu12_rms ?? '', b.fu12_z ?? '', b.fu12_sk ?? '', b.fu64 ?? '', b.fu64_r2 ?? '', b.fu64_rms ?? '', b.fu64_z ?? '', b.fu64_sk ?? '', b.fu_x4 ?? '',
