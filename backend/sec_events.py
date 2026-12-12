@@ -562,27 +562,38 @@ def update(overlap_days=4):
     known = set(meta.cik)
     want_known, want_new = set(), set()
     d = start
-    nidx = 0
+    nidx, missing = 0, []
     while d <= date.today():
         if d.weekday() < 5:
-            r = get(f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{(d.month - 1) // 3 + 1}/form.{d:%Y%m%d}.idx")
-            if r is not None:
+            # company.YYYYMMDD.idx (Company · Form · CIK · Date · File): EDGAR stopped writing form.*.idx / crawler.*.idx
+            # from 2026-12-07 (only company.*.idx + index.*.json since), and a missing file answers 403 AccessDenied,
+            # so the old form.idx loop read every new day as a holiday (12-12 nightly: 0 indexes, 0 filings, no alarm).
+            # Same rows as form.idx (12-04: 3,637 both); the form type is the 4th field from the right.
+            r = get(f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{(d.month - 1) // 3 + 1}/company.{d:%Y%m%d}.idx")
+            if r is None:
+                if d < date.today():
+                    missing.append(d.isoformat())
+            else:
                 nidx += 1
                 body = r.text.split("\n")
                 k0 = next((i for i, ln in enumerate(body) if ln.startswith("-----")), len(body))
                 for ln in body[k0 + 1:]:
                     p = re.split(r"\s{2,}", ln.strip())
-                    if len(p) < 5 or p[0] not in KEEP:
+                    if len(p) < 5 or p[-4] not in KEEP:
                         continue
                     c = int(p[-3]) if p[-3].isdigit() else None
                     if c is None:
                         continue
                     if c in known:
                         want_known.add(c)
-                    elif p[0] in NEWS | PROS | {"S-1", "F-1", "EFFECT", "10-Q", "10-K", "20-F"}:
+                    elif p[-4] in NEWS | PROS | {"S-1", "F-1", "EFFECT", "10-Q", "10-K", "20-F"}:
                         want_new.add(c)
         d += timedelta(days=1)
     log(f"update: {nidx} daily indexes from {start}, CIKs known {len(want_known)}, unseen {len(want_new)}")
+    if missing:
+        # one missing weekday = a market holiday; two or more in a short window = the index moved again → say it loudly
+        log(f"update: {'⚠ ' if len(missing) > 1 else ''}no daily index for weekday(s) {missing}"
+            + (" — more than one: check EDGAR daily-index file names" if len(missing) > 1 else " (holiday?)"))
 
     rows, newmap, tick_upd = [], [], {}
     have = set(F.acc.to_numpy().tolist())
