@@ -1,0 +1,23 @@
+{
+ "name": "EXPLOSIVE_BREAK_V1",
+ "sealed": "2026-12-13",
+ "protocol": "Protocol v3 (Book21 stitched 1D frame, trail_v2 Book exit: next open + 15 bp, 15 % stop, ATR x 12 trail clipped 15-60 %, 60 bars; M2 = R2 minus the same-day mean R2 of all eligible bars decides; raw % shown); SPEC.md",
+ "plan_approved": "user 2026-12-13 'ki, daiwye am gegmit' on the 5-line EXPLOSIVE_BREAK_V1 plan",
+ "question": "Is an 'explosive' up exit of the app's ▭ zone (exit close >= 1.4 ATR above the ceiling AND exit-bar volume >= 1.5 x the 20-day average) a better buy at the next open than the other up exits, vs the market — on a universe never examined?",
+ "why_transfer": "The rule was described from liquid-500 exits 2004-26 (BOX_RETEST_PATH_V1 runaway profile, commit f789abe2: runaway medians dist 1.42 ATR, volume 1.46x; E1 by predicted-runaway quintile was seen on every window). Liquid-500 history is therefore spent; the historical test runs on the liquidity ranks 501-2000, whose exits were never computed before this seal. The liquid-500 rule continues as a separate sealed forward read (EXPLOSIVE_BREAK_FWD_V1).",
+ "data": "Book21 stitched 1D frame 2004-01-02 .. 2026-10-28; events from features.py (box_causal on every chain with a rank-501..2000 day; no outcome read)",
+ "events": {"universe": "Book21-eligible rows with point-in-time rank 501..2000 by close x avg_vol_20d among eligible rows of the day", "zone": "ai_journal.structure.box_causal (= bases.track_causal, BOX_CFG, frame atr_14), full chain history", "event": "a drawn up exit (after BOX_COOL 20) on a transfer-universe day", "arm": "explosive = dist >= 1.4 AND volx >= 1.5; dist = (close - ceil) / atr_14; volx = volume / avg_vol_20d of the previous bar", "base": "every other drawn up exit of the transfer universe (not explosive)"},
+ "outcome": "R2 (raw %) and M2 (market-excess %) of the exit row (entry next open); eligible rows only; window membership purged (Book21.in_window)",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "note": "HOLDOUT descriptive"},
+ "tests": {
+  "H1_EXPLOSIVE": {"side": "+", "statistic": "D = mean M2(explosive) - mean M2(other up exits) in the window; raw D on R2 reported beside it",
+                   "inference": "joint stationary block bootstrap over the trading-day calendar (mean block 20, 5000 draws), both arms on the same day draws; day-cluster bound = block 1",
+                   "first_test": "STOP if MINE D < +0.25",
+                   "SUPPORTED": "VERIFY D >= +0.5 AND VERIFY raw D > 0 AND VERIFY block lower bound > 0 at alpha AND >= 12/18 calendar years 2004-21 with D > 0 AND explosive arm 2004-21 >= 200 days and >= 100 tickers",
+                   "WEAK": "VERIFY D >= +0.25 AND VERIFY day-cluster lower bound > 0 at alpha", "else": "NULL"},
+  "k": 1, "alpha": "0.05 one-sided"},
+ "first_test": "H1 MINE D < +0.25 -> STOP",
+ "bar": "see tests.H1_EXPLOSIVE",
+ "descriptive": ["components: dist-only (dist >= 1.4, volx < 1.5), vol-only, neither — M2 and raw", "D by year, era (2004-07 / 2008-12 / 2013-17 / 2018-21), price band", "HOLDOUT 2022-26", "explosive share of exits by year"],
+ "seed": 20261124
+}

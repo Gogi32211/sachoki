@@ -1,0 +1,15 @@
+{
+ "name": "EXPLOSIVE_BREAK_FWD_V1",
+ "sealed": "2026-12-13",
+ "protocol": "Protocol v3 forward read (analytics-lake Book60 = Book21 trail_v2 exit; market excess = R_book60 minus the same-day mean R_book60 of eligible rows); SPEC.md",
+ "plan_approved": "user 2026-12-13 'ki, daiwye am gegmit' (line 5 of the EXPLOSIVE_BREAK_V1 plan: the same rule sealed forward on liquid-500)",
+ "question": "On liquid-500 days after the seal, is an 'explosive' up exit of the app's ▭ zone (close >= 1.4 ATR above the ceiling AND volume >= 1.5 x the previous 20-day average) a better buy at the next open than the other up exits, vs the market?",
+ "events": {"window": ["2026-12-14", "2027-12-31"], "universe": "lake rows with eligible = true and point-in-time rank <= 500 by close x avg_vol_20d among eligible rows of the day", "zone": "ai_journal.structure.box_causal on the ticker's full lake history (atr_14 of the lake)", "event": "drawn up exit (BOX_COOL 20) on a liquid-500 day in the window", "arm": "explosive = dist >= 1.4 AND volx >= 1.5 (dist = (close - ceil)/atr_14, volx = volume / avg_vol_20d of the previous bar)", "base": "other drawn up exits"},
+ "outcome": "R_book60 from analytics_lake/outcomes.parquet (matured on the read date); market excess = R minus the same-day mean of eligible rows with a finite R",
+ "read": {"not_before": "2028-04-03", "once": true, "script": "read.py <seal16>"},
+ "tests": {"H1_EXPLOSIVE_FWD": {"side": "+", "statistic": "D = mean M(explosive) - mean M(other up exits); raw D beside it", "inference": "joint stationary block bootstrap over event days (mean block 20, 5000 draws)",
+            "CONFIRMED": "D >= +0.5 AND raw D > 0 AND block lower bound > 0 at alpha AND explosive arm >= 100 events", "WEAK": "D >= +0.25 AND day-cluster lower bound > 0", "else": "NULL (underpowered: a NULL is not a refutation)"},
+           "k": 1, "alpha": "0.05 one-sided"},
+ "first_test": "none (forward)", "bar": "see tests",
+ "seed": 20261124
+}

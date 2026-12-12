@@ -1,0 +1,27 @@
+[   47s] frame 32689523 ok 14331216 transfer rows (rank 501-2000) 8444295 days 5658
+[   47s] chains with a transfer day 10583 bars 24329911
+[   49s] chains 0 up exits 0
+[  191s] chains 500 up exits 7655
+[  331s] chains 1000 up exits 14909
+[  492s] chains 1500 up exits 22889
+[  657s] chains 2000 up exits 30891
+[  831s] chains 2500 up exits 39328
+[  996s] chains 3000 up exits 47141
+[ 1186s] chains 3500 up exits 55784
+[ 1349s] chains 4000 up exits 63475
+[ 1516s] chains 4500 up exits 71272
+[ 1693s] chains 5000 up exits 79318
+[ 1873s] chains 5500 up exits 87386
+[ 2053s] chains 6000 up exits 95540
+[ 2268s] chains 6500 up exits 103697
+[ 2470s] chains 7000 up exits 111458
+[ 2666s] chains 7500 up exits 119027
+[ 2873s] chains 8000 up exits 126460
+[ 3066s] chains 8500 up exits 134396
+[ 3249s] chains 9000 up exits 142176
+[ 3468s] chains 9500 up exits 149914
+[ 3683s] chains 10000 up exits 158557
+[ 3852s] chains 10500 up exits 166334
+[ 3884s] events 66371 tickers 6307 explosive share 0.201 dist-only 0.128 vol-only 0.215
+[ 3884s] by year {'2004': 3243, '2005': 2964, '2006': 3008, '2007': 2817, '2008': 1966, '2009': 3241, '2010': 3244, '2011': 2679, '2012': 3057, '2013': 3389, '2014': 2833, '2015': 2458, '2016': 3141, '2017': 3047, '2018': 2544, '2019': 3096, '2020': 3386, '2021': 2851, '2022': 2346, '2023': 3173, '2024': 3133, '2025': 2754, '2026': 2001}
+[ 3884s] explosive by year {'2004': 744, '2005': 744, '2006': 724, '2007': 695, '2008': 321, '2009': 540, '2010': 683, '2011': 496, '2012': 613, '2013': 628, '2014': 523, '2015': 494, '2016': 545, '2017': 675, '2018': 515, '2019': 581, '2020': 642, '2021': 577, '2022': 359, '2023': 586, '2024': 713, '2025': 590, '2026': 357}
