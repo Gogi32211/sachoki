@@ -1856,6 +1856,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
 
   // ── Pre-market cache: { TICKER: { pm_price, pm_chg_pct, pm_vol } } ────────
   const [pmData,    setPmData]    = useState({})
+  // pre | regular | post | closed (from /api/premarket) — the PM% column reads AH% in post / closed
+  const [pmSession, setPmSession] = useState(null)
   const pmTimerRef = useRef(null)
   const [lookbackN,  setLookbackN]  = useState(1)
   const [pickedTickers, setPickedTickers] = useState(new Set())  // individually selected rows
@@ -2209,6 +2211,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
         const merged = {}
         results.forEach(r => Object.assign(merged, r.data || {}))
         setPmData(merged)
+        setPmSession(results.find(r => r?.session)?.session ?? null)
       })
       .catch(() => {})
   }, [allResults])
@@ -4435,6 +4438,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
         universe={universe}
         variant="ultra"
         pmData={pmData}
+        pmSession={pmSession}
         allPicked={results.length > 0 && results.every(r => pickedTickers.has(r.ticker))}
         onPickAll={checked => {
           if (checked) setPickedTickers(new Set(results.map(r => r.ticker)))

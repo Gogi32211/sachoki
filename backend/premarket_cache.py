@@ -49,6 +49,46 @@ def _regular_session_open() -> bool:
         return False
     return _dtime(9, 30) <= now.time() <= _dtime(16, 0)
 
+def ext_session() -> str:
+    """'pre' (Mon–Fri 04:00–09:30 ET) · 'regular' (09:30–16:00) · 'post' (16:00–20:00) · 'closed' (nights + weekends).
+    Holidays are not handled (they read as a normal weekday: the TTL refresh just finds no new prints)."""
+    if _ET is None:
+        return "regular"
+    now = datetime.now(_ET)
+    if now.weekday() >= 5:
+        return "closed"
+    t = now.time()
+    if _dtime(4, 0) <= t < _dtime(9, 30):
+        return "pre"
+    if _dtime(9, 30) <= t <= _dtime(16, 0):
+        return "regular"
+    if _dtime(16, 0) < t < _dtime(20, 0):
+        return "post"
+    return "closed"
+
+
+def _closed_since() -> Optional[float]:
+    """While the market is closed: unix time of the last extended-hours end (most recent weekday 20:05 ET — 5 min
+    for the last after-hours prints to land). A snapshot fetched after it cannot change until 04:00 ET, so it stays
+    fresh all night / all weekend (2026-12-12: the Ultra tab's 15-min poll re-fetched every ticker from Massive
+    on a Saturday — 1,896 refreshes, ~3,000 vendor calls since the backend start, none with new data).
+    None while any session (pre / regular / post) is live → the normal 15-min TTL applies."""
+    if _ET is None or ext_session() != "closed":
+        return None
+    from datetime import timedelta
+    now = datetime.now(_ET)
+    if now.weekday() < 5 and _dtime(20, 0) <= now.time() < _dtime(20, 5):
+        return None   # last after-hours prints still landing → keep the TTL until 20:05
+    d = now
+    for _ in range(8):
+        if d.weekday() < 5:
+            mark = d.replace(hour=20, minute=5, second=0, microsecond=0)
+            if mark <= now:
+                return mark.timestamp()
+        d = d - timedelta(days=1)
+    return None
+
+
 _CACHE_TTL   = 900   # 15 minutes
 _BATCH_SIZE  = 100   # Massive snapshot allows up to ~300; 100 is safe
 _REQUEST_TIMEOUT = (5, 20)
@@ -228,9 +268,14 @@ def get_premarket(tickers: list[str]) -> dict[str, dict]:
     # the others wait on _refresh_lock and then find the entries fresh.
     with _refresh_lock:
         now = time.time()
+        closed_mark = _closed_since()
         with _lock:
-            stale = [t for t in tickers_upper
-                     if now - _fetched_at.get(t, 0) > _CACHE_TTL]
+            if closed_mark is None:
+                stale = [t for t in tickers_upper
+                         if now - _fetched_at.get(t, 0) > _CACHE_TTL]
+            else:   # market closed: refetch only what was fetched before the last after-hours end
+                stale = [t for t in tickers_upper
+                         if _fetched_at.get(t, 0) < closed_mark]
         if stale:
             log.info("premarket_cache: refreshing %d stale tickers", len(stale))
             raw_snaps: dict[str, dict] = {}

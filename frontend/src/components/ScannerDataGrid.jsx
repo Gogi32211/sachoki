@@ -613,6 +613,7 @@ export default function ScannerDataGrid({
   universe = 'sp500',
   variant = 'turbo',
   pmData = {},
+  pmSession = null,        // pre | regular | post | closed — post / closed → the PM% column is after-hours (AH%)
   onPickAll,
   allPicked = false,
   handleRowEnter,
@@ -752,9 +753,13 @@ export default function ScannerDataGrid({
             )}
             {/* Pre-market (ultra only) */}
             {variant === 'ultra' && (
-              <SortTh col="pm_chg_pct" cls="text-right min-w-[72px] text-violet-300"
-                title="Pre-market % change vs prev close · refreshes every 15 min · null = no PM trades yet">
-                PM%
+              <SortTh col="pm_chg_pct" cls="text-right min-w-[72px] text-violet-300">
+                {/* SortTh drops `title`, so the tooltip rides on the label itself */}
+                <span title={(pmSession === 'post' || pmSession === 'closed')
+                  ? "AH% — after-hours: ბოლო გარიგება წინა სესიის დახურვის შემდეგ (16:00–20:00 ET), იმავე დღის დახურვასთან. ბაზარი დახურულია — ციფრი არ შეიცვლება premarket-ის დაწყებამდე (ორშ–პარ 04:00 ET = 13:00 თბილისი)"
+                  : "PM% — pre-market: ბოლო გარიგება 04:00–09:30 ET, წინა დახურვასთან · ახლდება 15 წუთში ერთხელ · — = PM გარიგება ჯერ არ ყოფილა"}>
+                  {(pmSession === 'post' || pmSession === 'closed') ? 'AH%' : 'PM%'}
+                </span>
               </SortTh>
             )}
             {/* Split (only for split universe) */}
@@ -1378,7 +1383,7 @@ export default function ScannerDataGrid({
                             :              'text-rose-400'
                   return (
                     <td className={`px-2 py-1 text-right font-mono text-xs ${clr}`}
-                        title={`PM: $${pm.pm_price}${pct != null ? ` (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)` : ''}`}>
+                        title={`${(pmSession === 'post' || pmSession === 'closed') ? 'AH' : 'PM'}: $${pm.pm_price}${pct != null ? ` (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)` : ''}`}>
                       {pct != null ? `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%` : `$${pm.pm_price}`}
                     </td>
                   )

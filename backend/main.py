@@ -10825,15 +10825,17 @@ def _run_pivot_swing_bg(
 def api_premarket(tickers: str = Query("", description="Comma-separated ticker list")):
     """Return pre-market price and % change for given tickers (TTL 15 min).
 
-    Response: { "data": { "AAPL": { pm_price, pm_chg_pct, pm_vol, prev_close }, ... } }
+    Response: { "data": { "AAPL": { pm_price, pm_chg_pct, pm_vol, prev_close }, ... }, "session": "pre|regular|post|closed" }
+    While the market is closed (20:05 ET → 04:00 ET, weekends) a snapshot fetched after the close is served from cache.
     """
     ticker_list = [t.strip().upper() for t in tickers.split(",") if t.strip()]
     if not ticker_list:
         return {"data": {}, "count": 0}
     try:
-        from premarket_cache import get_premarket
+        from premarket_cache import get_premarket, ext_session
         data = get_premarket(ticker_list)
-        return {"data": data, "count": len(data)}
+        # session: pre | regular | post | closed — the Ultra PM% column reads "AH%" (after-hours) in post / closed
+        return {"data": data, "count": len(data), "session": ext_session()}
     except Exception as exc:
         log.warning("api_premarket error: %s", exc)
         return {"data": {}, "count": 0, "error": str(exc)}
