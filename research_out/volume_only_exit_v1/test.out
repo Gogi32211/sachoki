@@ -1,0 +1,6 @@
+[   43s] liquid-500 exits 22939 VOL_ONLY 4431 NEITHER 11195
+[   58s] H1 MINE {'D': -0.214, 'raw_D': -1.022, 'block_ub': 0.519, 'day_ub': 0.445}
+[   74s] H1 VERIFY {'D': -0.841, 'raw_D': -0.312, 'block_ub': -0.156, 'day_ub': -0.066}
+[   83s] H1 HOLDOUT {'D': -0.231, 'raw_D': -0.178, 'block_ub': 1.105, 'day_ub': 1.054}
+[  114s] H1 2004-21 {'D': -0.526, 'raw_D': -0.658, 'block_ub': -0.015, 'day_ub': -0.022}
+[  197s] done {'H1_VOL_ONLY': {'verdict': 'NULL'}, 'note': 'liquid-500 MINE D -0.214 (first test STOP); VERIFY D -0.841 raw -0.312 block ub -0.156'}

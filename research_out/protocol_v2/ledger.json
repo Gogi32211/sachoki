@@ -5337,6 +5337,20 @@
   }
  },
  {
+  "dir": "volume_only_exit_v1",
+  "name": "VOLUME_ONLY_EXIT_V1",
+  "sealed": "2026-12-13",
+  "seal": "514bdb3291cd3962",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_VOL_ONLY": "NULL"
+  }
+ },
+ {
   "dir": "vrp_hist_v1",
   "name": "VRP_HIST_V1",
   "sealed": "2026-11-30",
