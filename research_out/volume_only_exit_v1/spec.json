@@ -1,0 +1,21 @@
+{
+ "name": "VOLUME_ONLY_EXIT_V1",
+ "sealed": "2026-12-13",
+ "protocol": "Protocol v3 (Book21 stitched 1D frame, trail_v2 Book exit: next open + 15 bp, 15 % stop, ATR x 12 trail clipped 15-60 %, 60 bars; M2 = R2 minus the same-day mean R2 of all eligible bars decides; raw % shown); SPEC.md",
+ "plan_approved": "user 2026-12-13 'ki, daiwye am gegmit' on the 5-line VOLUME_ONLY_EXIT_V1 plan",
+ "question": "Is a ▭ zone up exit with heavy volume (>= 1.5 x the previous 20-day average) but a close less than 1.4 ATR above the ceiling ('volume-only') worse than an exit at the same distance with normal volume, vs the market? (veto side)",
+ "origin": "post-hoc observation in EXPLOSIVE_BREAK_V1 (ranks 501-2000, 2004-21): volume-only -0.54 vs market, neither +0.15; HOLDOUT +0.06 / +0.44. Replication sample = liquid-500 exits (BOX_RETEST_PATH_V1 events), where this cell was never computed (only the all-exit E1 means and runaway-model quintiles were seen).",
+ "data": "research_out/box_retest_path_v1/data/events.parquet (22,939 drawn ▭ up exits on liquid-500 days 2004-01 .. 2026-09, from FAKE_BREAK_V1 exits_real; data contract PASS 2026-12-13); columns used: row_b, ticker, d_b, brk_vol (= volume / avg_vol_20d of the previous bar), brk_dist (= (close - ceil) / atr_14), brk_clv, box_h; the status column is future information and is used only descriptively",
+ "arms": {"VOL_ONLY": "brk_vol >= 1.5 AND brk_dist < 1.4", "NEITHER": "brk_vol < 1.5 AND brk_dist < 1.4"},
+ "outcome": "R2 / M2 of the exit row (entry next open); Book21-eligible rows; purged window membership (Book21.in_window)",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "note": "HOLDOUT descriptive"},
+ "tests": {"H1_VOL_ONLY": {"side": "-", "statistic": "D = mean M2(VOL_ONLY) - mean M2(NEITHER); raw D on R2 beside it",
+                            "inference": "joint stationary block bootstrap over the trading-day calendar (mean block 20, 5000 draws), both arms on the same day draws; day-cluster = block 1; the bound is the upper (1 - alpha) quantile",
+                            "first_test": "STOP if MINE D > -0.25",
+                            "SUPPORTED": "VERIFY D <= -0.5 AND VERIFY raw D < 0 AND VERIFY block upper bound < 0 AND >= 12/18 calendar years 2004-21 with D < 0 AND VOL_ONLY 2004-21 >= 200 days and >= 100 tickers",
+                            "WEAK": "VERIFY D <= -0.25 AND VERIFY day-cluster upper bound < 0", "else": "NULL"},
+           "k": 1, "alpha": "0.05 one-sided"},
+ "first_test": "H1 MINE D > -0.25 -> STOP", "bar": "see tests.H1_VOL_ONLY",
+ "descriptive": ["volume steps 1.5-2 / 2-3 / >= 3 x distance bins < 0.7 / 0.7-1.0 / 1.0-1.4 / >= 1.4 ATR: M2 mean and n (2004-21, HOLDOUT)", "VOL_ONLY split by close position (clv < 0.5 / >= 0.5)", "later status shares (RETEST / FAIL / NONE) by arm — mechanism, hindsight", "D by year, era, price band", "transfer universe (ranks 501-2000, EXPLOSIVE_BREAK_V1 events) with the same contrast, all windows — the origin sample, descriptive"],
+ "seed": 20261124
+}
