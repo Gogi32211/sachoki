@@ -579,6 +579,20 @@
   }
  },
  {
+  "dir": "box_retest_path_v1",
+  "name": "BOX_RETEST_PATH_V1",
+  "sealed": "2026-12-13",
+  "seal": "9ee98ca9df775de6",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H2_PATH_COMBO": "NULL"
+  }
+ },
+ {
   "dir": "brain2_hist_v1",
   "name": "BRAIN2_HIST_V1",
   "sealed": "2026-12-05",
