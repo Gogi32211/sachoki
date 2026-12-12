@@ -1,0 +1,6 @@
+[   38s] eligible events 66371 explosive 13345
+[   57s] H1 MINE {'D': 0.751, 'raw_D': 0.748, 'block_lb': 0.37, 'day_lb': 0.303}
+[   76s] H1 VERIFY {'D': 0.438, 'raw_D': 0.646, 'block_lb': -0.21, 'day_lb': -0.061}
+[   86s] H1 HOLDOUT {'D': -0.56, 'raw_D': -0.407, 'block_lb': -1.275, 'day_lb': -1.228}
+[  125s] H1 2004-21 {'D': 0.586, 'raw_D': 0.671, 'block_lb': 0.228, 'day_lb': 0.242}
+[  125s] done {'H1_EXPLOSIVE': {'verdict': 'NULL'}, 'note': 'MINE D 0.751 (first test pass); VERIFY D 0.438 raw 0.646 block -0.21'}

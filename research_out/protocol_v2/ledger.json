@@ -1614,6 +1614,32 @@
   "verdicts": {}
  },
  {
+  "dir": "explosive_break_fwd_v1",
+  "name": "EXPLOSIVE_BREAK_FWD_V1",
+  "sealed": "2026-12-13",
+  "seal": "4e124c7465ff5bfc",
+  "k": 1,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "source": "none",
+  "verdicts": {}
+ },
+ {
+  "dir": "explosive_break_v1",
+  "name": "EXPLOSIVE_BREAK_V1",
+  "sealed": "2026-12-13",
+  "seal": "03cf468634da2da1",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_EXPLOSIVE": "NULL"
+  }
+ },
+ {
   "dir": "failed_ignition_v1",
   "name": "FAILED_IGNITION_V1",
   "sealed": "2026-10-22",
