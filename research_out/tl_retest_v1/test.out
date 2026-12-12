@@ -1,0 +1,12 @@
+[   41s] events 46489 {'RETEST': 24496, 'NONE': 11227, 'FAIL': 10766}
+[   45s] entries 2004-21 {'E1': 0.231, 'E2': 0.216, 'E3': 0.149, 'E4': 0.265}
+[  174s] H1 {'MINE': -0.086, 'VERIFY': 0.096, 'HOLDOUT': -0.36, '2004-21': -0.016} NULL
+[  174s] H2 universe 24403 MINE 9636 conditions 2446
+[  174s] H2 selected ['R|sig_para_prep'] MINE score 1.741
+[  174s] placebo 0 1.67
+[  177s] placebo 20 1.679
+[  180s] placebo 40 2.329
+[  183s] placebo 60 1.282
+[  186s] placebo 80 1.534
+[  268s] H2 NULL VERIFY {'D2': -0.116, 'block_lb': -1.186, 'day_lb': -1.158, 'n_in': 605, 'days_in': 487, 'tickers_in': 398, 'share_in': 0.064, 'M2_in': 0.513, 'M2_out': 0.629, 'raw_in': 1.558, 'raw_med_in': 1.29, 'win_in': 54.2}
+[  268s] done {'H1_RETEST_ENTRY': {'verdict': 'NULL'}, 'H2_PATH_COMBO': {'verdict': 'NULL'}, 'note': 'H1 MINE D1 -0.086 (first test STOP); H2 MINE score 1.741 vs placebo p95 2.197 (STOP)'}

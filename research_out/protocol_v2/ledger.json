@@ -431,6 +431,20 @@
   }
  },
  {
+  "dir": "ar_028_industry_ipo_competition",
+  "name": "AR_028_INDUSTRY_IPO_COMPETITION",
+  "sealed": "2026-12-12",
+  "seal": "66a471fee33fc964",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_IPO_WAVE": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -4700,6 +4714,21 @@
   "weak": 0,
   "source": "none",
   "verdicts": {}
+ },
+ {
+  "dir": "tl_retest_v1",
+  "name": "TL_RETEST_V1",
+  "sealed": "2026-12-13",
+  "seal": "5cf69e641dca6dd7",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_RETEST_ENTRY": "NULL",
+   "H2_PATH_COMBO": "NULL"
+  }
  },
  {
   "dir": "tr_spring_v1",
