@@ -1,0 +1,40 @@
+{
+ "name": "TL_RETEST_V1",
+ "sealed": "2026-12-13",
+ "protocol": "Protocol v3 (Book21 stitched 1D frame, trail_v2 Book exit: next open + 15 bp, 15 % stop, ATR x 12 trail clipped 15-60 %, 60 bars; M2 = R2 minus the same-day mean R2 of all eligible bars decides; raw % shown); SPEC.md",
+ "question": "After an UP break of a descending STRUCT v2 trendline (the app's ╲ line), is buying the retest of the broken line better than buying the break, and which combination of signals between the break and the retest separates good retests from bad ones?",
+ "plan_approved": "user 2026-12-13 'kargi gaakete kargebic da cudebic' on the 5-line plan of 2026-12-13",
+ "data": "Book21 stitched 1D frame 2004-01-02 .. 2026-10-28; events from features.py (no outcome read); analytics lake atoms built 2026-12-12 (dense context + sparse Superchart marks with hist coverage, '〰 FURIE*' families excluded)",
+ "events": {
+  "line": "ai_journal.structure.tl_lines upper side (pivot high, L = 14 each side, known at p + 14; value v - s*(t - p), s = ATR14(t0)/14; break = first close above) — numba copy, parity 40/40 chains identical",
+  "universe": "break bar on a liquid-500 day (point-in-time top 500 Book21-eligible names by close x avg_vol_20d); per chain a break within 20 bars of the previous kept break is skipped",
+  "status": "bars b+1..b+20: FAIL = first close < line - 0.5 ATR; RETEST = first bar j >= b+2 with low <= line + 0.25 ATR and close > line (r = j); NONE otherwise (ATR = frame atr_14)",
+  "entries": {"E1": "decision bar b (break) -> next open", "E2": "decision bar r (retest touch closing above the line) -> next open", "E3": "first k in r+1..r+5 with close > high(r), no FAIL close before -> next open (descriptive)", "E4": "first k in r+1..r+20 with close > high(b), no FAIL close before -> next open (descriptive)", "E2L": "resting limit line(j) + 0.25 ATR(j-1) from b+2, filled at min(open, limit) on the first bar whose low reaches it; fills include later failures; trail_v2 rules from the fill bar; market reference = mean R2 of eligible bars dated the session before the fill (entry at the fill day's open) (descriptive)"}
+ },
+ "outcome": "R2 (raw %) and M2 (market-excess %) of the entry row; an entry counts only if the row is Book21-eligible and its 60-bar horizon ends inside the window (Book21.in_window)",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "note": "HOLDOUT descriptive only (the app's struct layer was designed on 2021-26 data)"},
+ "tests": {
+  "H1_RETEST_ENTRY": {"side": "+", "statistic": "D1 = mean M2 over E2 entries - mean M2 over E1 entries (all kept breaks) in the window",
+                       "inference": "joint stationary block bootstrap over the trading-day calendar (mean block 20, 5000 draws): both sets are resampled on the same day draws; day-cluster bound = the same with block 1",
+                       "first_test": "STOP if MINE D1 < +0.25",
+                       "SUPPORTED": "pooled 2004-21 D1 >= +0.25 AND block lower bound > 0 at alpha AND MINE > 0 AND VERIFY > 0 AND >= 12/18 calendar years with D1 > 0 AND E2 >= 200 days and >= 100 tickers",
+                       "WEAK": "pooled 2004-21 D1 >= +0.125 AND day-cluster lower bound > 0 at alpha", "else": "NULL"},
+  "H2_PATH_COMBO": {"side": "+", "universe": "RETEST events with an eligible E2 entry and lake rows for every bar b..r",
+                     "statistic": "D2 = mean M2 of E2 entries WITH the selected combination - mean M2 of E2 entries WITHOUT it",
+                     "selection_on_MINE_only": {
+                        "conditions": {
+                           "primitives": "brk_vol, brk_clv, brk_dist, brk_gap, line_len, brk_rsi, pre_dd, pb_bars, run_up, pb_depth, pb_vol, r_clv, r_vol, r_wick, r_rsi, r_pen -> low / mid / high tercile, cuts = MINE-universe 1/3 and 2/3 quantiles of the feature (no outcome)",
+                           "context_at_r": "C:rs in {1}, {0}; C:spy = each of 0..3; P:e200, P:ret60, P:dd60 = each quintile 0..4",
+                           "marks": "each kept lake atom at position B (bar b), P (any bar b+1..r-1), R (bar r) as 'present', if present in 3 %..60 % of the MINE universe"},
+                        "support": "a condition or combination must cover >= 5 % of the MINE universe and >= 150 distinct entry days",
+                        "score": "MINE D2 (in - out)",
+                        "beam": "singles with support and analytic day-cluster bound (D - 1.645 SE, SE from per-day sums of each side) > 0 -> top 12 by score; all AND pairs of the top 12 with support -> top 12 pairs; triples = top-12 pairs x top-12 singles (not already in the pair) with support; selected = the highest score over eligible singles, pairs and triples (ties -> fewer terms)",
+                        "placebo": "the whole selection repeated on 100 copies of the MINE universe with M2 permuted within calendar year (seed 20261124); p95 of the selected score"},
+                     "first_test": "STOP if the selected MINE score <= placebo p95",
+                     "decides": "VERIFY 2013-21 read, once",
+                     "SUPPORTED": "VERIFY D2 >= +0.5 AND VERIFY block lower bound > 0 at alpha AND >= 12/18 calendar years 2004-21 with D2 > 0 AND combo arm (2004-21) >= 200 days and >= 100 tickers AND VERIFY combo arm >= 100 days",
+                     "WEAK": "VERIFY D2 >= +0.25 AND VERIFY day-cluster lower bound > 0 at alpha", "else": "NULL"},
+  "k": 2, "alpha": "0.05/2 = 0.025 one-sided"},
+ "descriptive": ["status shares RETEST / FAIL / NONE by window", "entries E1 E2 E3 E4 E2L: raw mean / median / win % and M2 by window, year, era, price band", "paired E2 - E1 on breaks that retested", "M2 of E1 by later status (hindsight lens)", "good vs bad profile: top vs bottom tercile M2 of E2 entries 2004-21 — primitive medians, context shares, the 25 marks with the largest frequency ratio (min 5 %)", "selected combo on HOLDOUT 2022-26", "12 chart examples from HOLDOUT retests (6 top-tercile, 6 bottom-tercile M2, seed 20261124)"],
+ "seed": 20261124
+}
