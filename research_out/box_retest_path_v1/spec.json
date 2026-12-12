@@ -1,0 +1,72 @@
+{
+ "name": "BOX_RETEST_PATH_V1",
+ "sealed": "2026-12-13",
+ "protocol": "Protocol v3 (Book21 stitched 1D frame, trail_v2 Book exit: next open + 15 bp, 15 % stop, ATR x 12 trail clipped 15-60 %, 60 bars; M2 = R2 minus the same-day mean R2 of all eligible bars decides; raw % shown); SPEC.md",
+ "question": "After an UP exit of the app's ▭ box (zone), which combination of signals between the exit and the retest of the box ceiling separates good retests from bad ones; where is the entry best (descriptive)?",
+ "plan_approved": "user 2026-12-13 'kargi, exla zonebis gargvevit igive gaakete' — the TL_RETEST_V1 plan (approved 'kargi gaakete kargebic da cudebic') applied to the app's ▭ zones",
+ "data": "Book21 stitched 1D frame 2004-01-02 .. 2026-10-28; events = FAKE_BREAK_V1 data/exits_real.parquet up & marked exits (only as-of-t columns read: row, up, marked, floor, ceil, tol, blen, hpct); analytics lake atoms built 2026-12-12 (dense context + sparse marks with hist coverage, '〰 FURIE*' excluded)",
+ "events": {
+  "zone": "ai_journal.structure.box_causal (= bases.track_causal, BOX_CFG): up exit = close > ceiling + tol (½ ATR); drawn exits only (BOX_COOL 20); exit bar on a liquid-500 day",
+  "status": "bars b+1..b+20: FAIL = first close < ceil - 0.5 ATR; RETEST = first bar j >= b+2 with low <= ceil + 0.25 ATR and close > ceil (r = j); NONE otherwise (ATR = frame atr_14)",
+  "entries": {
+   "E1": "decision bar b (break) -> next open",
+   "E2": "decision bar r (retest touch closing above the line) -> next open",
+   "E3": "first k in r+1..r+5 with close > high(r), no FAIL close before -> next open (descriptive)",
+   "E4": "first k in r+1..r+20 with close > high(b), no FAIL close before -> next open (descriptive)",
+   "E2L": "resting limit ceil + 0.25 ATR(j-1) from b+2, filled at min(open, limit) on the first bar whose low reaches it; fills include later failures; trail_v2 rules from the fill bar; market reference = mean R2 of eligible bars dated the session before the fill (entry at the fill day's open) (descriptive)"
+  }
+ },
+ "outcome": "R2 (raw %) and M2 (market-excess %) of the entry row; an entry counts only if the row is Book21-eligible and its 60-bar horizon ends inside the window (Book21.in_window)",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "note": "HOLDOUT descriptive only (the app's struct layer was designed on 2021-26 data)"
+ },
+ "tests": {
+  "H2_PATH_COMBO": {
+   "side": "+",
+   "universe": "RETEST events with an eligible E2 entry and lake rows for every bar b..r",
+   "statistic": "D2 = mean M2 of E2 entries WITH the selected combination - mean M2 of E2 entries WITHOUT it",
+   "selection_on_MINE_only": {
+    "conditions": {
+     "primitives": "box_h, box_len, brk_vol, brk_clv, brk_dist, brk_gap, brk_rsi, pre_dd, pb_bars, run_up, pb_depth, pb_vol, r_clv, r_vol, r_wick, r_rsi, r_pen -> low / mid / high tercile, cuts = MINE-universe 1/3 and 2/3 quantiles (no outcome)",
+     "context_at_r": "C:rs in {1}, {0}; C:spy = each of 0..3; P:e200, P:ret60, P:dd60 = each quintile 0..4",
+     "marks": "each kept lake atom at position B (bar b), P (any bar b+1..r-1), R (bar r) as 'present', if present in 3 %..60 % of the MINE universe"
+    },
+    "support": "a condition or combination must cover >= 5 % of the MINE universe and >= 150 distinct entry days",
+    "score": "MINE D2 (in - out)",
+    "beam": "singles with support and analytic day-cluster bound (D - 1.645 SE, SE from per-day sums of each side) > 0 -> top 12 by score; all AND pairs of the top 12 with support -> top 12 pairs; triples = top-12 pairs x top-12 singles (not already in the pair) with support; selected = the highest score over eligible singles, pairs and triples (ties -> fewer terms)",
+    "placebo": "the whole selection repeated on 100 copies of the MINE universe with M2 permuted within calendar year (seed 20261124); p95 of the selected score"
+   },
+   "first_test": "STOP if the selected MINE score <= placebo p95",
+   "decides": "VERIFY 2013-21 read, once",
+   "SUPPORTED": "VERIFY D2 >= +0.5 AND VERIFY block lower bound > 0 at alpha AND >= 12/18 calendar years 2004-21 with D2 > 0 AND combo arm (2004-21) >= 200 days and >= 100 tickers AND VERIFY combo arm >= 100 days",
+   "WEAK": "VERIFY D2 >= +0.25 AND VERIFY day-cluster lower bound > 0 at alpha",
+   "else": "NULL"
+  },
+  "k": 1,
+  "alpha": "0.05 one-sided"
+ },
+ "descriptive": [
+  "H1-style contrast E2 - E1 with the TL_RETEST_V1 bootstrap, by window / year / band — DESCRIPTIVE (already tested as BASE_RETEST_HIST_V1 H3)",
+  "status shares RETEST / FAIL / NONE by window",
+  "entries E1 E2 E3 E4 E2L: raw mean / median / win % and M2 by window, year, era, price band",
+  "paired E2 - E1 on breaks that retested",
+  "M2 of E1 by later status (hindsight lens)",
+  "good vs bad profile: top vs bottom tercile M2 of E2 entries 2004-21 — primitive medians, context shares, the 25 marks with the largest frequency ratio (min 5 %)",
+  "selected combo on HOLDOUT 2022-26",
+  "12 chart examples from HOLDOUT retests (6 top-tercile, 6 bottom-tercile M2, seed 20261124)"
+ ],
+ "seed": 20261124,
+ "prior": "BASE_RETEST_HIST_V1 (seal eb1e4b8c7e59b044, Bases detector): retest − break, same family, VERIFY +0.32 WEAK; quality retest (CONSO ∧ <$89 ∧ EMA200 rising ∧ ret20 ≤ 9.5 %) VERIFY +0.85 WEAK; forward BASE_RETEST_FWD_V1 sealed (reads 2027-12-31 / 2029-12-31). Therefore the retest-vs-break contrast is NOT re-sealed here (it would be a second test of an already tested question) — it is reported descriptively with the TL_RETEST_V1 machinery. FAKE_BREAK_V1 (same events) closed NULL for returns. TL_RETEST_V1 (descending trendline) 0/2 NULL."
+}
