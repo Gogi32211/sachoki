@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-27 studies · {'NULL': 8, 'STOP': 19} · queue {'done': 27, 'rejected_by_critic': 16, 'merged': 1, 'queued': 4} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
+28 studies · {'NULL': 8, 'STOP': 20} · queue {'done': 28, 'rejected_by_critic': 16, 'merged': 1, 'queued': 3} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-12 22:13 | ar_028_industry_ipo_competition | When an industry (SIC3) is hit by an abnormal IPO wave (≥ 2 new listings in 90 days and ≥  | STOP | H1_IPO_WAVE 0.423/0.85943 |  |
 | 2026-12-11 22:11 | ar_027_intra_industry_transfer_overreaction | When a regular quarterly reporter has not yet released earnings but ≥ 3 same-SIC3 peers al | STOP | H1_TR_HIGH 0.053/0.53949; H2_TR_LOW 0.12/0.37852 |  |
 | 2026-12-10 22:10 | ar_026_exec_turnover_cluster_502 | When a company files its second separate 8-K Item 5.02 (officer/director departure or appo | STOP | H1_TURMOIL -0.017/0.45811 |  |
 | 2026-12-09 22:10 | ar_025_contract_termination_102 | After a company files its first 8-K in a year reporting the termination of a material defi | STOP | H1_TERMINATE 0.965/0.93041 |  |
@@ -85,4 +86,4 @@
 | I045 | rejected_by_critic | Frog-in-the-pan: 12-1 winners whose gain came in many small moves (low information discret | 2 |
 | I046 | done | Late announcers whose price co-moved with early same-industry earnings announcers → revers | 2 |
 | I047 | queued | Public release of an SEC comment-letter correspondence (UPLOAD/CORRESP) on a 10-K → under- | 3 |
-| I048 | queued | Incumbents of an industry hit by an IPO wave (≥ 2 new listings in the same SIC3 within 90  | 3 |
+| I048 | done | Incumbents of an industry hit by an IPO wave (≥ 2 new listings in the same SIC3 within 90  | 3 |

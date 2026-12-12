@@ -882,7 +882,11 @@
   "side": "H1 −1 (liquid incumbents ≥ 250 bars old in a SIC3 with ≥ 2 first-listing IPO chains in the prior 90 days; one event per incumbent per 63 sessions)",
   "novelty": "grep Hsu/competitive/IPO wave → nothing; cross-firm. Critic: I036 found the CIK map covers only ~40 % of new chains → IPO counts undercounted (noise, not bias?); AR_019 SEO used issuer side only; must check MINE events/days and year spread (1999-2000 outside window; 2004-07 + 2010-12 waves).",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-10"
+  "status": "done",
+  "created": "2026-12-10",
+  "study": "ar_028_industry_ipo_competition",
+  "seal": "66a471fee33fc964",
+  "updated": "2026-12-12 22:13",
+  "verdict": "STOP"
  }
 ]

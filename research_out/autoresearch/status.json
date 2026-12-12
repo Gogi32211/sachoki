@@ -1,49 +1,20 @@
 {
- "at": "2026-12-11 22:11",
- "studies": 27,
+ "at": "2026-12-12 22:13",
+ "studies": 28,
  "verdicts": {
   "NULL": 8,
-  "STOP": 19
+  "STOP": 20
  },
  "queue": {
-  "done": 27,
+  "done": 28,
   "rejected_by_critic": 16,
   "merged": 1,
-  "queued": 4
+  "queued": 3
  },
  "alpha_wealth": 0.003338,
  "verify_tests": 9,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-07 22:10",
-   "study": "ar_023_pipe_unregistered_sale",
-   "name": "AR_023_PIPE_UNREGISTERED_SALE",
-   "idea_id": "I038",
-   "question": "After a non-SPAC company files its first 8-K in a year reporting an unregistered sale of equity securities (Item 3.02, a private placement / PIPE, not acquisition stock), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_PIPE": "STOP",
-    "H2_PIPE_SPA": "STOP"
-   },
-   "mine": {
-    "H1_PIPE": {
-     "delta": -0.608,
-     "p_block": 0.14617,
-     "years_sign": "7/9",
-     "n": 813
-    },
-    "H2_PIPE_SPA": {
-     "delta": -0.57,
-     "p_block": 0.21216,
-     "years_sign": "6/9",
-     "n": 573
-    }
-   },
-   "verify": null,
-   "wealth": 0.005217,
-   "minutes": 1.7
-  },
   {
    "at": "2026-12-08 22:12",
    "study": "ar_024_impairment_8k_206",
@@ -160,6 +131,28 @@
    "verify": null,
    "wealth": 0.003338,
    "minutes": 1.7
+  },
+  {
+   "at": "2026-12-12 22:13",
+   "study": "ar_028_industry_ipo_competition",
+   "name": "AR_028_INDUSTRY_IPO_COMPETITION",
+   "idea_id": "I048",
+   "question": "When an industry (SIC3) is hit by an abnormal IPO wave (≥ 2 new listings in 90 days and ≥ 2× its trailing 3-year rate), do its seasoned liquid incumbents under-perform the matched opportunity set over the Book 60-bar trade entered the session after the wave-confirming IPO filing?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_IPO_WAVE": "STOP"
+   },
+   "mine": {
+    "H1_IPO_WAVE": {
+     "delta": 0.423,
+     "p_block": 0.85943,
+     "years_sign": "2/9",
+     "n": 5478
+    }
+   },
+   "verify": null,
+   "wealth": 0.003338,
+   "minutes": 1.1
   }
  ]
 }

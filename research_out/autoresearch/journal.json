@@ -792,5 +792,27 @@
   "verify": null,
   "wealth": 0.003338,
   "minutes": 1.7
+ },
+ {
+  "at": "2026-12-12 22:13",
+  "study": "ar_028_industry_ipo_competition",
+  "name": "AR_028_INDUSTRY_IPO_COMPETITION",
+  "idea_id": "I048",
+  "question": "When an industry (SIC3) is hit by an abnormal IPO wave (≥ 2 new listings in 90 days and ≥ 2× its trailing 3-year rate), do its seasoned liquid incumbents under-perform the matched opportunity set over the Book 60-bar trade entered the session after the wave-confirming IPO filing?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_IPO_WAVE": "STOP"
+  },
+  "mine": {
+   "H1_IPO_WAVE": {
+    "delta": 0.423,
+    "p_block": 0.85943,
+    "years_sign": "2/9",
+    "n": 5478
+   }
+  },
+  "verify": null,
+  "wealth": 0.003338,
+  "minutes": 1.1
  }
 ]

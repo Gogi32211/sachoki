@@ -1,0 +1,65 @@
+{
+ "name": "AR_028_INDUSTRY_IPO_COMPETITION",
+ "seal": "66a471fee33fc964",
+ "run_at": "2026-12-12 22:12",
+ "stages": {
+  "MINE_join": {
+   "H1_IPO_WAVE": {
+    "events": 20058,
+    "on_frame": 20058,
+    "eligible": 5523
+   }
+  },
+  "MINE": {
+   "H1_IPO_WAVE": {
+    "n": 5478,
+    "n_base": 4949035,
+    "arm_A2": 0.422,
+    "base_A2": -0.001,
+    "delta": 0.423,
+    "median_arm": -1.368,
+    "median_base": -1.827,
+    "p_block": 0.85943,
+    "p_day": 0.84708,
+    "years": {
+     "2004": -0.411,
+     "2005": 1.464,
+     "2006": -1.549,
+     "2007": 1.974,
+     "2008": 0.297,
+     "2009": 2.17,
+     "2010": 1.081,
+     "2011": 0.214,
+     "2012": 0.312
+    },
+    "years_sign": "2/9",
+    "years_pos": 2,
+    "max_year_share": 0.79,
+    "days": 278,
+    "tickers": 1676,
+    "delta_wo_top20": 0.728,
+    "delta_trim": 0.406,
+    "bands": {
+     "$8-21": [
+      1617,
+      1.169
+     ],
+     "$21-89": [
+      3300,
+      0.17
+     ],
+     ">=$89": [
+      561,
+      -0.243
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_IPO_WAVE": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.003338
+}
