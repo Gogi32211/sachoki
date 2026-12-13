@@ -53,4 +53,8 @@ curl -s --max-time 2400 "$BASE/auto-take?apply=true" >> "$LOG" 2>&1; rc=$?; echo
 # 📈 E1 paper book (2026-11-29, user ✅): books every complete session after the last one (idempotent, read-only DB, own file)
 echo "[$(ts)] e1book:" >> "$LOG"
 curl -s --max-time 300 "$BASE/e1book?update=true" | head -c 2000 >> "$LOG" 2>&1; echo "" >> "$LOG"
+# 🌡 SLOTS paper book (2026-12-14, user ✅): STRICT's own trades with the vol-target slot limit — mirrors book.json AFTER
+# auto-close / auto-take have booked the day (idempotent, read-only DB, own file brain/book_slots.json; STRICT is not touched)
+echo "[$(ts)] slotbook:" >> "$LOG"
+curl -s --max-time 300 "$BASE/slotbook?update=true" | head -c 2000 >> "$LOG" 2>&1; echo "" >> "$LOG"
 echo "[$(ts)] paper_loop done" >> "$LOG"

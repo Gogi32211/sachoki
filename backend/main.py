@@ -4514,6 +4514,20 @@ def api_brain_e1book(update: bool = False):
         return {"error": str(e)}
 
 
+@app.get("/api/brain/slotbook")
+def api_brain_slotbook(update: bool = False):
+    """🌡 SLOTS paper book (2026-12-14, user "ki, daamate mesame wigni"): 📘 STRICT's own trades with the vol-target slot limit
+    (REGIME_EXPO_V1 R2: round(10 × clip(16 % / SPY 20-day vol at the previous close, 0.3, 1)); excess sold at the open, new fills
+    copied only while there is room). update=true books every complete session not yet booked (idempotent; paper_loop.sh calls
+    it after auto-take). Reads brain/book.json, writes ONLY brain/book_slots.json. STRICT / FULL are not touched. No broker."""
+    try:
+        from brain import slotbook
+        res = slotbook.update(apply=True) if update else None
+        return {"update": res, **slotbook.overview()} if update else slotbook.overview()
+    except Exception as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/brain/auto-close")
 def api_brain_auto_close(apply: bool = False):
     """🧠 Paper auto-EXIT: close open paper positions that hit the validated exit rule (structural
@@ -4692,6 +4706,11 @@ def api_brain_overview():
         out["e1book"] = _e1ov()
     except Exception as e:
         out["e1book"] = {"error": str(e)[:200]}
+    try:                                                     # 🌡 SLOTS paper book — STRICT's trades with the vol-target slot limit (user ✅ 2026-12-14)
+        from brain.slotbook import overview as _sbov
+        out["slotbook"] = _sbov()
+    except Exception as e:
+        out["slotbook"] = {"error": str(e)[:200]}
     try:                                                     # 🌡 vol-target slots — shadow, report-only (REGIME_EXPO_V1)
         from brain.policy import vol_target_shadow as _vt
         out["vol_target"] = _vt()

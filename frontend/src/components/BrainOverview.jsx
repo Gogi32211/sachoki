@@ -161,6 +161,68 @@ function E1Card({ e, onOpenChart }) {
   )
 }
 
+// 🌡 SLOTS paper book (2026-12-14, user ✅ "ki, daamate mesame wigni"): 📘 STRICT's own trades with the vol-target slot limit
+// (REGIME_EXPO_V1 R2). Excess positions are sold at the open, new fills are copied only while there is room. backend/brain/slotbook.py
+// reads book.json and writes only book_slots.json — STRICT / FULL are not changed. Forward VOLTGT_FWD_V1 (2028-02-07) decides the rule.
+function SlotCard({ b, onOpenChart }) {
+  if (!b || b.error) return b?.error ? <div className="text-[11px] text-slate-500">🌡 SLOTS: {b.error}</div> : null
+  if (!b.start) return (
+    <div className="rounded border border-slate-700 bg-slate-900/50 px-3 py-2 text-[11px] text-slate-400">
+      <span className="text-sm font-semibold text-slate-100">🌡 SLOTS</span> — STRICT-ის ვაჭრობები სლოტების ლიმიტით. პირველი ჩანაწერი მომდევნო paper loop-ზე.
+    </div>
+  )
+  const tone = v => (v == null ? 'text-slate-300' : v >= 0 ? 'text-emerald-300' : 'text-red-300')
+  const nl = b.next_limit
+  const List = ({ rows, label, hint }) => !rows?.length ? null : (
+    <div className="text-[12px] text-slate-300 mt-1" title={hint}>
+      <span className="text-slate-400">{label}:</span>{' '}
+      {rows.map((x, i) => (
+        <span key={x.ticker + x.d + i} className="mr-3 whitespace-nowrap">
+          <Tick t={x.ticker} onOpenChart={onOpenChart} cls="text-[12px]" />
+          <span className="text-slate-500 text-[11px]"> {x.d.slice(5)} @ {x.px}</span>
+          {x.after_pct != null && <span className={`text-[11px] ${tone(-x.after_pct)}`}> → STRICT-ში მას შემდეგ {sgn(x.after_pct)}%{x.still_open ? ' (ღია)' : ''}</span>}
+        </span>
+      ))}
+    </div>
+  )
+  return (
+    <div className="rounded border border-slate-700 bg-slate-900/50 px-3 py-2">
+      <div className="flex items-baseline justify-between gap-2 flex-wrap">
+        <span className="text-sm font-semibold text-slate-100">🌡 SLOTS <span className="text-[11px] font-normal text-slate-400">paper · STRICT-ის ვაჭრობები სლოტების ლიმიტით (SPY-ის ვოლატილობის მიხედვით)</span></span>
+        <span className="text-[11px] text-slate-400">{b.start}-დან · ბოლო დღე {b.last_day}</span>
+      </div>
+      <div className="text-[12px] text-slate-300 mt-1 flex flex-wrap gap-x-5 gap-y-0.5">
+        <span>ეს წიგნი <b className={tone(b.ret_pct)}>{sgn(b.ret_pct)}%</b></span>
+        <span>STRICT <b className={tone(b.strict_ret_pct)}>{sgn(b.strict_ret_pct)}%</b></span>
+        <span title="ეს წიგნი − STRICT, დაწყებიდან. + ნიშნავს, რომ ლიმიტმა დაეხმარა.">სხვაობა <b className={tone(b.diff_pp)}>{sgn(b.diff_pp)} pp</b> <span className="text-slate-500">(${b.diff_dollars})</span></span>
+        {b.spy_ret_pct != null && <span>SPY <b className="text-slate-200">{sgn(b.spy_ret_pct)}%</b></span>}
+        <span>ღია <b className="text-slate-200">{b.n_open}</b>{b.last_limit != null && <> / ლიმიტი {b.last_limit}</>}</span>
+        <span>ლიმიტმა გაყიდა <b className="text-slate-200">{b.n_trimmed}</b> · გამოტოვა <b className="text-slate-200">{b.n_skipped}</b></span>
+      </div>
+      {nl && (
+        <div className="text-[12px] text-slate-300 mt-1">
+          მომდევნო სესიის ლიმიტი: <b className={nl.slots < 10 ? 'text-amber-300' : 'text-slate-200'}>{nl.slots}</b> / 10
+          <span className="text-slate-500"> (SPY 20-დღიანი ვოლატილობა {(nl.rv20 * 100).toFixed(1)} % · {nl.as_of})</span>
+          {b.n_open > nl.slots && <span className="text-amber-300/90"> — გახსნაზე გაიყიდება {b.n_open - nl.slots} პოზიცია</span>}
+        </div>
+      )}
+      {b.open?.length > 0 && (
+        <div className="text-[12px] text-slate-300 mt-1">
+          <span className="text-slate-400">ღია:</span>{' '}
+          {b.open.map(x => (
+            <span key={x.ticker} className="mr-2 whitespace-nowrap"><Tick t={x.ticker} onOpenChart={onOpenChart} cls="text-[12px]" /><span className={`text-[11px] ${tone(x.ret_pct)}`}> {sgn(x.ret_pct)}%</span></span>
+          ))}
+        </div>
+      )}
+      <List rows={b.trimmed} label="ლიმიტმა გაყიდა" hint="რა გააკეთა ამ პოზიციამ STRICT-ში გაყიდვის შემდეგ. მწვანე = ლიმიტმა ზარალი აგვაცილა, წითელი = მოგება გამოვტოვეთ." />
+      <List rows={b.skipped} label="ლიმიტმა გამოტოვა" hint="რა გააკეთა ამ პოზიციამ STRICT-ში შესვლის შემდეგ. მწვანე = ლიმიტმა ზარალი აგვაცილა, წითელი = მოგება გამოვტოვეთ." />
+      <div className="text-[10px] text-slate-500 mt-1">
+        ლიმიტი = 10 × (16 % / SPY-ის 20-დღიანი ვოლატილობა), 3-დან 10-მდე. 2004-21-ზე ვარდნა შეამცირა (2008: −51 → −23 %), 2022-26-ზე უარესი იყო. STRICT და FULL არ იცვლება · {b.study} · forward {b.forward}
+      </div>
+    </div>
+  )
+}
+
 function ShadowCard({ s, onOpenChart }) {
   if (!s || !s.start) return (
     <div className="rounded border border-amber-800 bg-slate-900/50 px-3 py-2 text-[11px] text-slate-400">
@@ -942,6 +1004,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
         <BookCard b={dv.full} accent="border-emerald-800" />
       </div>
       <BooksChart history={ov.history} vtWeight={ov.vt_weight} />
+      <SlotCard b={ov.slotbook} onOpenChart={onOpenChart} />
       <E1Card e={ov.e1book} onOpenChart={onOpenChart} />
       <ShadowCard s={ov.shadow} onOpenChart={onOpenChart} />
     </div>
