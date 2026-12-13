@@ -1,0 +1,55 @@
+[   39s] frame 32689523
+[   41s] events 529147
+[   41s] entry ≤ stop dropped 6836 stopped % 59.2
+[   44s] base {'R_mean': 0.081, 'win_%': 34.1, 'ret_mean_%': 0.2, 'ret_median_%': -1.89, 'stopped_%': 59.2, 'risk_median_%': 4.13, 'M2_book_mean': 0.097, 'R2_book_mean': 0.793, 'big20_%': 2.66}
+[   46s] feature map done
+[   51s] lake match 1.0
+[  253s] marks 1327
+{
+ "n_events": 529147,
+ "n_traded": 522311,
+ "tickers": 8968,
+ "events_by_era": {
+  "2004-12": 178413,
+  "2013-21": 226495,
+  "2022-26": 124239
+ },
+ "all": {
+  "R_mean": 0.081,
+  "win_%": 34.1,
+  "ret_mean_%": 0.2,
+  "ret_median_%": -1.89,
+  "stopped_%": 59.2,
+  "risk_median_%": 4.13,
+  "M2_book_mean": 0.097,
+  "R2_book_mean": 0.793,
+  "big20_%": 2.66
+ },
+ "by_era": {
+  "2004-12": {
+   "R_mean": 0.085,
+   "ret_mean_%": -0.04,
+   "win_%": 33.9,
+   "M2_book_mean": 0.113,
+   "big20_%": 2.26
+  },
+  "2013-21": {
+   "R_mean": 0.093,
+   "ret_mean_%": 0.44,
+   "win_%": 35.1,
+   "M2_book_mean": 0.1,
+   "big20_%": 2.59
+  },
+  "2022-26": {
+   "R_mean": 0.054,
+   "ret_mean_%": 0.13,
+   "win_%": 32.3,
+   "M2_book_mean": 0.067,
+   "big20_%": 3.36
+  }
+ },
+ "marks_tested": 1327,
+ "marks_stable_R_up": 40,
+ "marks_stable_R_down": 24
+}
+[  254s] done
