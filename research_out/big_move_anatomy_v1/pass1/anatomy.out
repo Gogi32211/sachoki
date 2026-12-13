@@ -1,0 +1,32 @@
+[   39s] frame 32689523 ok 14331216
+[   43s] seam/bad bars 561
+[   43s] big-move days 411347 share of ok % 2.87
+[   43s] events 44802 tickers 7530
+[   45s] controls 446677 events with controls 44787 pool 3071721 prior p0 0.01438 events 'held' 0.89
+[   55s] features built (491479, 33)
+[   59s] lake match 1.0
+[  273s] marks evaluated 3855
+{
+ "n_events": 44802,
+ "n_tickers": 7530,
+ "n_controls": 446677,
+ "pool_rows": 3071721,
+ "prior_P_big_%": 1.438,
+ "events_held_next5_%": 89.0,
+ "events_by_era": {
+  "2013-21": 17700,
+  "2004-12": 14686,
+  "2022-26": 12416
+ },
+ "events_by_band": {
+  "<$21": 19230,
+  "$21-89": 19980,
+  "≥$89": 5592
+ },
+ "gain_%_median": 33.6,
+ "gain_%_p90": 65.7,
+ "earnings_ignited_%": 3.7,
+ "earnings_ignited_lookalike_%": 2.0
+}
+stable pre10 marks up: 48 down: 364
+[  280s] done
