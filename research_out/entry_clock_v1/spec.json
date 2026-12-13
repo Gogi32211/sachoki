@@ -1,0 +1,23 @@
+{
+ "name": "ENTRY_CLOCK_V1",
+ "sealed": "2026-12-13",
+ "protocol": "v3 (Book21 Book exit; paired difference vs the next-open entry decides at 0.19 pp; block bound; >= 200 days, >= 100 tickers)",
+ "question": "On the entry day after a live-family Edge fire (decision bar b, entry day b+1), does a different intraday entry beat the next-open entry, with the SAME Book exit? P1 limit open - 0.25 ATR (fallback: buy the b+1 close), P2 limit open - 0.5 ATR (fallback: close), P3 buy at the 10:30 price.",
+ "data": {"signals": "data/signals.parquet (features.py): loud_window_veto_v1 events (live families, after the live vol-extreme gate), decision row b, entry day b+1 liquid-500 with clean 1m day, Book21 basis",
+          "placebo": "data/placebo.parquet: every liquid-500 decision row with the same entry-day data (same mechanics, same days)",
+          "outcome": "Book exit (trail_v2 rules: hard -15 %, ATR x 12 trail clipped 15-60 %, 60 bars, cost S_) re-run from each policy's entry price; P0 must reproduce Book21 R2"},
+ "policies": {"P0": "open of b+1 (= Book21 entry)",
+              "P1": "limit L = open - 0.25 x ATR14(b); filled only on a TRADE-THROUGH (day low <= L - 0.02 x ATR); entry-day peak after the fill = max(L, close b+1); not filled (incl. touch-only) -> buy the close of b+1, trail from b+2",
+              "P2": "same with 0.5 x ATR",
+              "P3": "buy at the 10:30 price (1m close of 10:29); entry-day high / low after the fill = post-10:30 high / low"},
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"], "PROD": ["2021-10-01", "2026-10-28"]},
+ "tests": {"H1": "P1 - P0", "H2": "P2 - P0", "H3": "P3 - P0", "k": 3, "alpha": 0.0167, "side": 1,
+           "weighting": "family-balanced (each family equal total weight) within the window", "unit": "percentage points of the Book exit return, paired on the same signal"},
+ "first_test": "per policy: STOP if the family-balanced MINE (2004-12) mean of (policy - P0) < +0.10 pp",
+ "bar": "verdict_v3(raw = mkt = weighted paired difference, alpha 0.0167, side +1) on pooled MINE + VERIFY (purged, bk.in_window on b): SUPPORTED = mean >= +0.19 and block bound > 0 and >= 200 days and >= 100 tickers; WEAK = mean >= +0.095 and day bound > 0",
+ "descriptive": ["fill rates; touch-only fills counted as fills (the limit-fill trap, shown apart)", "no-fallback variants (not filled = no trade = 0)",
+                 "placebo: same policies on ordinary liquid-500 stock-days -> edge-specific part = signal difference - same-day placebo difference",
+                 "eras, price bands, per family, PROD 2021-26"],
+ "notes": "Motivation DAY_STATS_MAP_V1 (41 % of day lows in the first 30 min). Rules: feedback-limit-fill-placebo (trade-through only, same-mechanics placebo, same clock: both entries on day b+1 so the same-day market move is shared). The multi-day pullback entry (gate_pullback_entry) is a different question and stays live.",
+ "seed": 20261124
+}
