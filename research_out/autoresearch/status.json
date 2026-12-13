@@ -1,64 +1,20 @@
 {
- "at": "2026-12-12 22:13",
- "studies": 28,
+ "at": "2026-12-13 22:13",
+ "studies": 29,
  "verdicts": {
   "NULL": 8,
-  "STOP": 20
+  "STOP": 21
  },
  "queue": {
-  "done": 28,
-  "rejected_by_critic": 16,
+  "done": 29,
+  "rejected_by_critic": 17,
   "merged": 1,
-  "queued": 3
+  "queued": 4
  },
  "alpha_wealth": 0.003338,
  "verify_tests": 9,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-08 22:12",
-   "study": "ar_024_impairment_8k_206",
-   "name": "AR_024_IMPAIRMENT_8K_206",
-   "idea_id": "I040",
-   "question": "After a company files its first 8-K in a year reporting a material impairment (Item 2.06), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade; and more so when the impairment is disclosed outside the earnings release (no Item 2.02 in the same 8-K)?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_IMPAIR": "NULL",
-    "H2_IMPAIR_STANDALONE": "NULL"
-   },
-   "mine": {
-    "H1_IMPAIR": {
-     "delta": -1.725,
-     "p_block": 0.014,
-     "years_sign": "5/9",
-     "n": 424
-    },
-    "H2_IMPAIR_STANDALONE": {
-     "delta": -1.433,
-     "p_block": 0.05819,
-     "years_sign": "7/9",
-     "n": 330
-    }
-   },
-   "verify": {
-    "H1_IMPAIR": {
-     "delta": -0.368,
-     "p_block": 0.34993,
-     "alpha_j": 0.001043,
-     "years_sign": "5/9",
-     "n": 290
-    },
-    "H2_IMPAIR_STANDALONE": {
-     "delta": -1.434,
-     "p_block": 0.10958,
-     "alpha_j": 0.000835,
-     "years_sign": "5/9",
-     "n": 236
-    }
-   },
-   "wealth": 0.003338,
-   "minutes": 3.3
-  },
   {
    "at": "2026-12-09 22:10",
    "study": "ar_025_contract_termination_102",
@@ -148,6 +104,28 @@
      "p_block": 0.85943,
      "years_sign": "2/9",
      "n": 5478
+    }
+   },
+   "verify": null,
+   "wealth": 0.003338,
+   "minutes": 1.1
+  },
+  {
+   "at": "2026-12-13 22:13",
+   "study": "ar_029_peer_restatement_contagion",
+   "name": "AR_029_PEER_RESTATEMENT_CONTAGION",
+   "idea_id": "I039",
+   "question": "When a company announces a restatement (first 8-K Item 4.02 non-reliance in 365 days), do the OTHER liquid listed firms in its 3-digit SIC industry, bought at the open of the second session after the filing date, under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_PEER_ALL": "STOP"
+   },
+   "mine": {
+    "H1_PEER_ALL": {
+     "delta": -0.295,
+     "p_block": 0.11858,
+     "years_sign": "5/9",
+     "n": 22792
     }
    },
    "verify": null,

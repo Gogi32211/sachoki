@@ -718,8 +718,12 @@
   "side": "H1 −1 (peers in the same 3-digit SIC on the session after a first-in-365 d 4.02 filing; one event per peer per 21 sessions)",
   "novelty": "cross-firm, different stocks from AR_021 H1. Critic: must be accepted on mechanism, NOT because of the AR_021 result (whatever it is); without accruals (XBRL from 2010) the high-accrual conditioning is impossible → whole-peer arm only; check it is not a knob of AR_003 industry lead-lag (different trigger: accounting doubt vs return momentum).",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-05"
+  "status": "done",
+  "created": "2026-12-05",
+  "study": "ar_029_peer_restatement_contagion",
+  "seal": "ede6f0b31cbd462d",
+  "updated": "2026-12-13 22:13",
+  "verdict": "STOP"
  },
  {
   "id": "I040",
@@ -812,8 +816,9 @@
   "side": "H1 −1 (first 2.04 in 365 d)",
   "novelty": "grep 2.04/accelerat → nothing; covenant appears only in AR_021 mechanism text. Critic: liquid (≥ $8, ≥ 3 M) 2.04 filers may be rare → count ≥ 300 MINE events pre-seal; 2008-09 concentration risk.",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-08"
+  "status": "rejected_by_critic",
+  "created": "2026-12-08",
+  "critic": "2026-12-13 REJECTED pre-contract (features-only count, no outcome): first-in-365 d 8-K 2.04 (2.01/5.01 change-of-control co-filings excluded) = 809 filing dates total, only 196 liquid MINE events (2004-12) < 300 floor; ~16/yr after 2008."
  },
  {
   "id": "I045",
@@ -888,5 +893,53 @@
   "seal": "66a471fee33fc964",
   "updated": "2026-12-12 22:13",
   "verdict": "STOP"
+ },
+ {
+  "id": "I049",
+  "slug": "name_change_rebrand",
+  "title": "Company name change (submissions formerNames 'to' date) → under-performance of the rebranded stock (veto)",
+  "mechanism": "Firms rename toward fashionable themes (dot-com, blockchain, AI, cannabis, EV) to catch attention; inattentive/retail buyers pay for the label, insiders and issuers sell into it, and the premium reverses as fundamentals fail to follow. Persists because retail attention to names is cheap to exploit and shorting small renamed names is costly.",
+  "source": "Cooper, Dimitrov & Rau (2001) JF 'A rose.com by any other name'; Cooper, Gulen & Rau (2005) JF (mutual-fund names); Akyildirim et al. (2020) blockchain names (citations from memory)",
+  "data": [
+   "submissions.zip formerNames (name, from, to dates) — check that 'to' ≈ public date (8-K 5.03 / filing under the new name) and coverage 2004-21",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first name change in 3 y; event = first session after the first filing under the new name)",
+  "novelty": "grep name change/formerNames/rebrand → nothing. Critic: formerNames dates may be EDGAR conformed-name update dates (could lag the real announcement) → use the first filing date under the new name as public date; mergers/reverse-mergers rename too → exclude 2.01/5.01 within ±30 d; liquid count ≥ 300 MINE?",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-13"
+ },
+ {
+  "id": "I050",
+  "slug": "bankruptcy_peer_contagion_103",
+  "title": "Same-SIC3 peers of a firm filing 8-K Item 1.03 bankruptcy → contagion under-performance (veto) in leveraged industries",
+  "mechanism": "A rival's bankruptcy reveals industry-wide distress (demand, costs, credit) and tightens lenders toward the whole industry; peer holders anchored on firm-specific stories re-price slowly. Lang-Stulz: contagion dominates the competitive (market-share) gain except in concentrated industries. Persists through limited attention to cross-firm spillovers.",
+  "source": "Lang & Stulz (1992) JFE 'Contagion and competitive intra-industry effects of bankruptcy announcements'; Jorion & Zhang (2007) JFE credit contagion (citations from memory)",
+  "data": [
+   "submissions.zip 8-K item 1.03 + filingDate + sic",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1",
+  "novelty": "grep bankruptcy/1.03 → nothing sealed. Critic: same peer-construction as AR_029 (restatement contagion) → accept only as a different TRIGGER mechanism (economic distress vs accounting doubt), never as a re-cut; must be judged on mechanism regardless of AR_029's result; 2008-09 concentration; leverage split impossible pre-2010 (XBRL).",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-13"
+ },
+ {
+  "id": "I051",
+  "slug": "poison_pill_303",
+  "title": "Shareholder-rights-plan adoption / material modification of holders' rights (8-K Item 3.03) → under-performance (veto)",
+  "mechanism": "A poison pill entrenches management and blocks the takeover market's discipline; the pill is often adopted after a hostile approach or activist stake, so it also destroys a takeover option that outsiders had priced. Holders lose to entrenched managers' private benefits. Persists because governance effects are slow and diffuse (Gompers-Ishii-Metrick).",
+  "source": "Malatesta & Walkling (1988) JFE; Ryngaert (1988) JFE poison pills; Gompers, Ishii & Metrick (2003) QJE (citations from memory)",
+  "data": [
+   "submissions.zip 8-K item 3.03 + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first 3.03 in 365 d)",
+  "novelty": "grep poison/rights plan/3.03 → nothing. Critic: 3.03 also covers reverse-split/charter amendments and 2020 COVID NOL pills (different motive); filing-event family 12 tries 0 candidates; liquid count ≥ 300 MINE?",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-13"
  }
 ]

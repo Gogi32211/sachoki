@@ -814,5 +814,27 @@
   "verify": null,
   "wealth": 0.003338,
   "minutes": 1.1
+ },
+ {
+  "at": "2026-12-13 22:13",
+  "study": "ar_029_peer_restatement_contagion",
+  "name": "AR_029_PEER_RESTATEMENT_CONTAGION",
+  "idea_id": "I039",
+  "question": "When a company announces a restatement (first 8-K Item 4.02 non-reliance in 365 days), do the OTHER liquid listed firms in its 3-digit SIC industry, bought at the open of the second session after the filing date, under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_PEER_ALL": "STOP"
+  },
+  "mine": {
+   "H1_PEER_ALL": {
+    "delta": -0.295,
+    "p_block": 0.11858,
+    "years_sign": "5/9",
+    "n": 22792
+   }
+  },
+  "verify": null,
+  "wealth": 0.003338,
+  "minutes": 1.1
  }
 ]

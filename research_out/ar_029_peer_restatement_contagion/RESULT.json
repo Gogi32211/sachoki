@@ -1,0 +1,65 @@
+{
+ "name": "AR_029_PEER_RESTATEMENT_CONTAGION",
+ "seal": "ede6f0b31cbd462d",
+ "run_at": "2026-12-13 22:12",
+ "stages": {
+  "MINE_join": {
+   "H1_PEER_ALL": {
+    "events": 69466,
+    "on_frame": 69466,
+    "eligible": 23037
+   }
+  },
+  "MINE": {
+   "H1_PEER_ALL": {
+    "n": 22792,
+    "n_base": 4931721,
+    "arm_A2": -0.295,
+    "base_A2": 0.001,
+    "delta": -0.295,
+    "median_arm": -2.029,
+    "median_base": -1.825,
+    "p_block": 0.11858,
+    "p_day": 0.11444,
+    "years": {
+     "2004": -2.02,
+     "2005": 0.117,
+     "2006": 0.393,
+     "2007": -0.634,
+     "2008": -0.464,
+     "2009": -0.907,
+     "2010": -2.136,
+     "2011": 0.683,
+     "2012": 0.921
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.347,
+    "days": 749,
+    "tickers": 2616,
+    "delta_wo_top20": -0.127,
+    "delta_trim": -0.281,
+    "bands": {
+     "$8-21": [
+      7092,
+      -0.177
+     ],
+     "$21-89": [
+      13449,
+      -0.352
+     ],
+     ">=$89": [
+      2251,
+      -0.327
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_PEER_ALL": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.003338
+}
