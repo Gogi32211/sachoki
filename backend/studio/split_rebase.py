@@ -164,44 +164,106 @@ def stored_gap(conn, ticker: str, seam_date: str) -> float | None:
     return float(r[0]) / float(r[1])
 
 
-REF_PATH = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.dirname(
-    __import__("os").path.abspath(__file__)))), "data", "splits_reverse.parquet")
+_DATA_DIR = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.dirname(
+    __import__("os").path.abspath(__file__)))), "data")
+REF_PATH = __import__("os").path.join(_DATA_DIR, "splits_record.parquet")      # every split (forward + reverse), k = from / to
+REF_PATH_REVERSE = __import__("os").path.join(_DATA_DIR, "splits_reverse.parquet")  # fallback: reverse only (ticker, d, ratio)
+REF_SEARCH_BARS = 3          # the step may sit up to 3 stored bars before/after the record date (APUS: vendor date 2 bars late)
+
+
+def _record_frame(ref_path: str):
+    import os
+    import pandas as pd
+    for p in ([ref_path] if ref_path else []) + ([REF_PATH_REVERSE] if ref_path == REF_PATH else []):
+        if p and os.path.exists(p):
+            R = pd.read_parquet(p)
+            if "k" not in R.columns:
+                R = R.rename(columns={"ratio": "k"})
+            return R[["ticker", "d", "k"]]
+    return None
 
 
 def reference_seams(conn, tickers, lookback_days: int = 60, ref_path: str = REF_PATH) -> list:
-    """(2026-12-07, routine split check) reverse splits ON RECORD (Massive /v3/reference/splits via splits_update.py →
-    data/splits_reverse.parquet: ticker, d = execution date, ratio k ≥ 2) whose stored step is still there: open(d) / close(prev)
-    = g with g / k inside [0.5, 1.5] (one basis on each side would give g ≈ 1). Returns [(ticker, d, f = 1/k, g)].
-    Why: seam_from_overlap needs the vendor's adjusted fetch to disagree with the store by ONE factor; it misses a seam when a
-    second, older seam sits in the same 60-day window (WHLR 10-30 1:6 blocked WHLR 11-30 1:4), when the name stopped updating
-    (INM after 11-06), and on sub-penny tails (RCT 1:100, YFOR 1:50). The record + the stored step together are unambiguous."""
-    import os
-    import pandas as pd
-    if not os.path.exists(ref_path):
+    """Splits ON RECORD whose step is still in the store → [(ticker, seam_date, f = 1/k, stored gap g)].
+
+    Record = Massive /v3/reference/splits via splits_update.py → data/splits_record.parquet (ticker, d = execution date,
+    k = split_from / split_to: k > 1 reverse, k < 1 forward). A seam = a stored open/prev-close step g that is CLOSER TO k
+    THAN TO 1 (|ln g − ln k| < 0.35·|ln k|; for reverse splits the 2026-12-07 rule 0.5 ≤ g/k ≤ 1.5 with g ≥ 1.5 also counts),
+    searched on the stored bars within ±REF_SEARCH_BARS of the record date; the matching bar is the seam date.
+    History: 2026-12-07 reverse-only version (WHLR / INM / RCT / YFOR — the overlap check misses two seams in one window, a name
+    that stopped updating and sub-penny tails). 2026-12-13: it still missed forward splits (MNST 2:1, SNEX / RUSHA / RUSHB 3:2,
+    CLBK 11:5 — the record held reverse splits only), a vendor date 2 bars late (APUS 1:10) and a record date with no stored bar
+    (GIBO 1:25 on 06-29, first bar 06-30). tests/test_split_reference_seams.py."""
+    R = _record_frame(ref_path)
+    if R is None or R.empty:
         return []
-    R = pd.read_parquet(ref_path)
     lo = (date.today() - timedelta(days=lookback_days)).isoformat()
     want = {str(t).upper() for t in tickers}
     R = R[(R.d >= lo) & (R.d <= date.today().isoformat()) & R.ticker.isin(want)]
+    R = R[(R.k > 0) & (R.k.apply(lambda k: abs(math.log(k)) >= math.log(1.2)))]
     try:                                                             # read-only safe (no CREATE on a reader connection)
         done = {(t, str(d)[:10]) for t, d in conn.execute("SELECT ticker, seam_date FROM split_rebase_log").fetchall()}
     except Exception:
         done = set()
     out = []
     for r in R.drop_duplicates(["ticker", "d"]).itertuples():
-        k = float(r.ratio)
-        if not k or k < 2 or (r.ticker, r.d) in done:
+        k = float(r.k); lk = math.log(k)
+        if (r.ticker, r.d) in done:
             continue
-        g = stored_gap(conn, r.ticker, r.d)
-        if g is None or g < 1.5 or not (0.5 <= g / k <= 1.5):
+        rows = conn.execute("""SELECT CAST(date AS DATE) d, any_value(open) o, any_value(close) c FROM bars
+                               WHERE ticker = ? AND date BETWEEN CAST(? AS DATE) - INTERVAL 20 DAY AND CAST(? AS DATE) + INTERVAL 12 DAY
+                               GROUP BY 1 ORDER BY 1""", [r.ticker, r.d, r.d]).fetchall()
+        dates = [str(x[0])[:10] for x in rows]
+        if len(dates) < 2:
             continue
-        if max_history_gap_days(conn, r.ticker, r.d) > REUSED_GAP_DAYS:
+        import bisect
+        i0 = bisect.bisect_left(dates, r.d)                          # first stored bar on/after the record date
+        best = None
+        for i in range(max(1, i0 - REF_SEARCH_BARS), min(len(rows), i0 + REF_SEARCH_BARS + 1)):
+            o, pc = rows[i][1], rows[i - 1][2]
+            if not o or not pc:
+                continue
+            g = float(o) / float(pc); lg = math.log(g)
+            near_k = abs(lg - lk) < 0.35 * abs(lk) or (k >= 2 and g >= 1.5 and 0.5 <= g / k <= 1.5)
+            if near_k and (best is None or abs(lg - lk) < abs(math.log(best[1]) - lk)):
+                best = (dates[i], g)
+        if best is None or (r.ticker, best[0]) in done:
+            continue
+        seam_d, g = best
+        if max_history_gap_days(conn, r.ticker, seam_d) > REUSED_GAP_DAYS:
             # rebase() has no lower bound: on a reused symbol it would rescale the OLD company too (PARA ≤ 2025-08 = Paramount)
-            log.warning("reference_seams: %s %s 1:%g skipped — stored history has a > %d-day hole (reused symbol?)",
-                        r.ticker, r.d, k, REUSED_GAP_DAYS)
+            log.warning("reference_seams: %s %s k=%g skipped — stored history has a > %d-day hole (reused symbol?)",
+                        r.ticker, seam_d, k, REUSED_GAP_DAYS)
             continue
-        out.append((r.ticker, r.d, 1.0 / k, g))
+        out.append((r.ticker, seam_d, 1.0 / k, g))
     return out
+
+
+def confirm_with_fetch(stored: dict, fetched: list, seam_date: str, f: float, tol: float = 0.1):
+    """Vendor check for a record seam (2026-12-13). `stored` {date: close} = app DB, `fetched` [{date, close}] = tonight's
+    adjusted fetch (ONE basis). median(stored/fetched) before the seam ÷ after it = the stored step the fetch does not have.
+    True  = that ratio ≈ f → the step exists only in the store → rebase.
+    False = ratio ≈ 1 → the vendor's own adjusted series has the same step (a real move on the split date, or a vendor-level
+            gap: HUBC 2023, PRFX 2024, IBG 2025, SXTP 2026 matched the record but the stitched frame showed the same step).
+    None  = fewer than 2 overlapping days on a side, or neither → caller decides (strict record rule only)."""
+    fc = {str(b.get("date", ""))[:10]: b.get("close") for b in (fetched or [])}
+    pairs = [(d, float(c) / float(fc[d])) for d, c in (stored or {}).items() if c and fc.get(d)]
+    bef = sorted(r for d, r in pairs if d < seam_date); aft = sorted(r for d, r in pairs if d >= seam_date)
+    if len(bef) < 2 or len(aft) < 2:
+        return None
+    med = lambda v: v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+    step = math.log(med(bef) / med(aft))
+    if abs(step - math.log(f)) < tol:
+        return True
+    if abs(step) < tol:
+        return False
+    return None
+
+
+def strict_record_match(g: float, f: float) -> bool:
+    """g = stored step, k = 1/f: closer to k than to 1 by the 0.35·|ln k| margin (without the looser 2026-12-07 g/k rule)."""
+    lk = -math.log(f)
+    return abs(math.log(g) - lk) < 0.35 * abs(lk)
 
 
 REUSED_GAP_DAYS = 90

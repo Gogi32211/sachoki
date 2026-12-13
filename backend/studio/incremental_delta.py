@@ -383,6 +383,14 @@ def incremental_delta_refresh(
                     finally:
                         conn_r.close()
                     for tk_, seam_d, f_, _g in ref_:
+                        # 2026-12-13: the record + ±3-bar search also matches REAL moves on a split date (HUBC, PRFX, IBG,
+                        # SXTP); tonight's adjusted fetch is the referee — rebase only a step the vendor's series does not have.
+                        conf_ = _SR.confirm_with_fetch(stored_tail.get(tk_, {}), _bar_cache.get(tk_, []), seam_d, f_)
+                        if conf_ is False or (conf_ is None and not _SR.strict_record_match(_g, f_)):
+                            log.warning("split self-heal: record seam %s %s f=%.4g NOT applied (fetch confirms=%s, step %.4g)",
+                                        tk_, seam_d, f_, conf_, _g)
+                            overall.setdefault("split_record_skipped", []).append((tk_, seam_d, f_, conf_))
+                            continue
                         heal.append((tk_, seam_d, f_))
                 except Exception as e:
                     log.exception("split self-heal: record check failed for %s (non-fatal)", universe)
