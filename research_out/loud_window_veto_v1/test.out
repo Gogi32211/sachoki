@@ -1,0 +1,342 @@
+[   41s] frame 32689523
+[   49s] fires with outcome 3892222 {('MINE', False): 858103, ('MINE', True): 599608, ('PROD', False): 488251, ('PROD', True): 319968, ('VERIFY', False): 939924, ('VERIFY', True): 686368}
+[   50s] loud fires with >= 3 controls 1603548
+[   55s] H1 {'first_test_MINE_family_balanced': -0.275, 'STOP': False, 'MINE': -0.275, 'VERIFY': -0.173, 'PROD_descriptive': 0.213} NULL
+[   58s] H2 {'first_test_MINE_family_balanced': -0.415, 'STOP': False, 'MINE': -0.415, 'VERIFY': -0.471, 'PROD_descriptive': 1.479} WEAK (eras: 2018-21)
+{
+ "seal": "e83dcdb66e698413",
+ "n_fires_with_outcome": 3892222,
+ "n_loud_with_controls": 1603548,
+ "loud_share_by_window": {
+  "MINE": 0.411,
+  "VERIFY": 0.422,
+  "PROD": 0.396
+ },
+ "H1": {
+  "first_test_MINE_family_balanced": -0.275,
+  "STOP": false,
+  "MINE": -0.275,
+  "VERIFY": -0.173,
+  "PROD_descriptive": 0.213,
+  "unweighted_pooled": -0.023,
+  "families": 28,
+  "verdict": {
+   "n": 1200482,
+   "days": 4383,
+   "tickers": 6903,
+   "raw_mean": -0.82,
+   "raw_median": -0.422,
+   "up": 45.7,
+   "mkt_mean": -0.219,
+   "mkt_median": -0.344,
+   "a2_mean": null,
+   "block_bound": 0.059,
+   "day_bound": 0.018,
+   "years_sign": "10/18",
+   "max_year_share": 0.308,
+   "eras": [
+    {
+     "era": "2004-07",
+     "n": 295976,
+     "days": 1002,
+     "mkt": -0.42,
+     "raw": -0.092,
+     "raw_median": -0.259,
+     "up": 47.0,
+     "state": "works"
+    },
+    {
+     "era": "2008-12",
+     "n": 267010,
+     "days": 1240,
+     "mkt": -0.092,
+     "raw": -0.946,
+     "raw_median": -0.979,
+     "up": 43.2,
+     "state": "flat"
+    },
+    {
+     "era": "2013-17",
+     "n": 378357,
+     "days": 1254,
+     "mkt": 0.062,
+     "raw": 0.364,
+     "raw_median": -0.069,
+     "up": 49.1,
+     "state": "flat"
+    },
+    {
+     "era": "2018-21",
+     "n": 259139,
+     "days": 887,
+     "mkt": -0.53,
+     "raw": -3.251,
+     "raw_median": -1.136,
+     "up": 41.9,
+     "state": "flat"
+    },
+    {
+     "era": "2022-26",
+     "n": 0
+    }
+   ],
+   "works_in": [
+    "2004-07"
+   ],
+   "against_in": [],
+   "flags": [
+    "one year > 25 % of the edge",
+    "works only in some eras"
+   ],
+   "verdict": "NULL"
+  },
+  "per_family": {
+   "Atomic": {
+    "n_loud": 98411,
+    "MINE": 0.02,
+    "VERIFY": -0.08,
+    "PROD": -0.74
+   },
+   "Cluster/Confluence": {
+    "n_loud": 108232,
+    "MINE": 0.23,
+    "VERIFY": 0.15,
+    "PROD": -0.44
+   },
+   "Coil-Floor": {
+    "n_loud": 59776,
+    "MINE": -0.15,
+    "VERIFY": 0.05,
+    "PROD": -1.21
+   },
+   "D+L1": {
+    "n_loud": 6378,
+    "MINE": -0.45,
+    "VERIFY": 0.51,
+    "PROD": -0.54
+   },
+   "DualReclaim": {
+    "n_loud": 7000,
+    "MINE": -0.27,
+    "VERIFY": 0.17,
+    "PROD": 1.39
+   },
+   "Engulf": {
+    "n_loud": 1457,
+    "MINE": 0.29,
+    "VERIFY": -0.52,
+    "PROD": -2.24
+   },
+   "FailedBear": {
+    "n_loud": 1500,
+    "MINE": -0.09,
+    "VERIFY": -0.59,
+    "PROD": -1.47
+   },
+   "G3-chain": {
+    "n_loud": 128481,
+    "MINE": -0.05,
+    "VERIFY": 0.13,
+    "PROD": -1.07
+   },
+   "G3-gap": {
+    "n_loud": 40302,
+    "MINE": -0.09,
+    "VERIFY": 0.49,
+    "PROD": -0.69
+   },
+   "H1-bottom": {
+    "n_loud": 19790,
+    "MINE": -0.44,
+    "VERIFY": -0.5,
+    "PROD": 0.32
+   },
+   "HighBase-15mDip": {
+    "n_loud": 69867,
+    "MINE": 0.1,
+    "VERIFY": -0.11,
+    "PROD": -0.55
+   },
+   "L34→L34": {
+    "n_loud": 722,
+    "MINE": -1.52,
+    "VERIFY": -1.29,
+    "PROD": 0.98
+   },
+   "L43-TRIPLE": {
+    "n_loud": 3382,
+    "MINE": 0.41,
+    "VERIFY": -0.35,
+    "PROD": -1.49
+   },
+   "LEAD-in-LAG": {
+    "n_loud": 3329,
+    "MINE": 0.51,
+    "VERIFY": 0.42,
+    "PROD": 0.31
+   },
+   "P55": {
+    "n_loud": 47127,
+    "MINE": -0.21,
+    "VERIFY": 0.03,
+    "PROD": -0.43
+   },
+   "Parabola": {
+    "n_loud": 257319,
+    "MINE": 0.12,
+    "VERIFY": -0.03,
+    "PROD": -0.17
+   },
+   "QZ-Capit": {
+    "n_loud": 99418,
+    "MINE": -0.01,
+    "VERIFY": -0.08,
+    "PROD": -0.28
+   },
+   "RS-Dip": {
+    "n_loud": 16032,
+    "MINE": -0.02,
+    "VERIFY": -0.46,
+    "PROD": 0.52
+   },
+   "RSI-Div": {
+    "n_loud": 2341,
+    "MINE": -0.77,
+    "VERIFY": -2.1,
+    "PROD": null
+   },
+   "RTB-Base": {
+    "n_loud": 123666,
+    "MINE": -0.48,
+    "VERIFY": 0.25,
+    "PROD": null
+   },
+   "Sandwich": {
+    "n_loud": 541,
+    "MINE": -2.71,
+    "VERIFY": -1.34,
+    "PROD": null
+   },
+   "Spring": {
+    "n_loud": 2466,
+    "MINE": -0.83,
+    "VERIFY": -0.84,
+    "PROD": 0.09
+   },
+   "T1-CapBounce": {
+    "n_loud": 211,
+    "MINE": -3.8,
+    "VERIFY": -3.15,
+    "PROD": 1.31
+   },
+   "T1G-NB": {
+    "n_loud": 892,
+    "MINE": 2.92,
+    "VERIFY": 0.72,
+    "PROD": -1.55
+   },
+   "Washout": {
+    "n_loud": 41331,
+    "MINE": -0.26,
+    "VERIFY": 0.19,
+    "PROD": -0.82
+   },
+   "Z-Absorb": {
+    "n_loud": 26,
+    "MINE": null,
+    "VERIFY": null,
+    "PROD": null
+   },
+   "Z11-T11": {
+    "n_loud": 708,
+    "MINE": -1.41,
+    "VERIFY": 2.93,
+    "PROD": 0.84
+   },
+   "Zone-Retest": {
+    "n_loud": 360175,
+    "MINE": -0.23,
+    "VERIFY": 0.03,
+    "PROD": -0.09
+   }
+  },
+  "components_pooled_2004_21": {
+   "sig_sc": {
+    "share_of_loud_%": 15.3,
+    "xM_when_present": 0.013
+   },
+   "T|VOL7|vol7_vb2": {
+    "share_of_loud_%": 12.5,
+    "xM_when_present": -0.234
+   },
+   "T|VOL7|vol7_label=M6·σ6": {
+    "share_of_loud_%": 13.5,
+    "xM_when_present": -0.281
+   },
+   "bar_gap_range:G3-V": {
+    "share_of_loud_%": 40.9,
+    "xM_when_present": 0.202
+   },
+   "T|🏛 TR|BC": {
+    "share_of_loud_%": 12.2,
+    "xM_when_present": -0.265
+   },
+   "T|📈E1|ER": {
+    "share_of_loud_%": 18.3,
+    "xM_when_present": 0.141
+   }
+  },
+  "bands_2004_21": {
+   "<$21": -0.205,
+   "$21-89": 0.013,
+   ">=$89": 0.091
+  }
+ },
+ "H2": {
+  "first_test_MINE_family_balanced": -0.415,
+  "STOP": false,
+  "MINE": -0.415,
+  "VERIFY": -0.471,
+  "PROD_descriptive": 1.479,
+  "unweighted_pooled": -0.031,
+  "families": 13,
+  "verdict": {
+   "n": 289344,
+   "days": 4332,
+   "tickers": 5896,
+   "raw_mean": -1.171,
+   "raw_median": -0.859,
+   "up": 44.6,
+   "mkt_mean": -0.457,
+   "mkt_median": -0.49,
+   "a2_mean": null,
+   "block_bound": 0.067,
+   "day_bound": -0.037,
+   "years_sign": "10/18",
+   "max_year_share": 0.268,
+   "eras": [
+    {
+     "era": "2004-07",
+     "n": 65091,
+     "days": 1002,
+     "mkt": -0.571,
+     "raw": -0.185,
+     "raw_median": -0.401,
+     "up": 47.0,
+     "state": "flat"
+    },
+    {
+     "era": "2008-12",
+     "n": 70258,
+     "days": 1197,
+     "mkt": -0.328,
+     "raw": -1.717,
+     "raw_median": -2.011,
+     "up": 41.3,
+     "state": "flat"
+    },
+    {
+     "era": "2013-17",
+     "n": 86678,
+     "da
+[   58s] done
