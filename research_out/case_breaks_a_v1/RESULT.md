@@ -30,3 +30,22 @@ Notes:
 
 **Conclusion.** The 10-ticker case-study patterns were anecdote. Non-A tickers remain untouched; nothing here earns a
 sealed test except possibly H3, which is already known. Screen, not a ledger experiment.
+
+## CORRECTION 2026-12-13 (same day) — the jump exclusion was wrong; the pre-registered sample is the "all" read
+The 320 dropped breaks were removed on the belief that > 35 % one-day jumps were unadjusted reverse splits. Checked against
+the Massive split record (splits_all.parquet): of 1,952 such jumps on A-tickers only **1** is a split seam (APUS 2026-07-22,
+not an eligible event); the rest are real microcap pumps/crashes (median volume 16× on the day) or sub-$1 tick noise.
+The exclusion was also not in PREREG.md. So the pre-registered reading is RESULT_all.json (6,520 breaks):
+
+| H | diff | 95 % CI | verdict |
+|---|---|---|---|
+| H1 drop+⚖️≥4 | −0.83 | [−3.21, +1.42] | DIRECTION |
+| H2 drop+⚖️≤3 | **−4.69** | [−8.42, −1.04] | **REVERSED (significant)** |
+| H3 ext ≥ 4.5 (r60x) | −1.50 | [−3.04, +0.08] | DIRECTION (r20x −0.99, CI < 0) |
+| H4 explosive ∨ event (r60x) | **−2.25** | [−4.00, −0.40] | **HOLDS** |
+| H5 quiet fails less | FAIL +3.6 pp | [+0.8, +6.5] | REVERSED |
+| H6 uptrend | r20x −0.04 / r60x +0.98 | incl. 0 | REVERSED / DIRECTION |
+
+**1/6 HOLDS: explosive/earnings-day breaks end lower at 60 bars (−2.25 vs other breaks).** Fragile: it rests on the 5 % of
+breaks near very large moves (without them −1.30, CI incl. 0) — a tail effect, matching EXPLOSIVE_BREAK_V1 (tail-driven,
+fading by era). Candidate for a sealed test on non-A tickers, with that fragility stated up front.
