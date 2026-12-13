@@ -1,0 +1,90 @@
+[    66s] daily candidates {'CTRL': 30695, 'LNB': 17602, 'SETUP': 8827} SETUP h1 2566
+[    68s] 2004 candidates 1240 with a 1m file 1240 days read 1202 with a trigger bar 1042
+[    69s] 2005 candidates 1049 with a 1m file 1048 days read 1010 with a trigger bar 896
+[    71s] 2006 candidates 1371 with a 1m file 1367 days read 1334 with a trigger bar 1166
+[    74s] 2007 candidates 1708 with a 1m file 1707 days read 1622 with a trigger bar 1407
+[    79s] 2008 candidates 2402 with a 1m file 2400 days read 2373 with a trigger bar 2079
+[    84s] 2009 candidates 3780 with a 1m file 3777 days read 3771 with a trigger bar 3336
+[    86s] 2010 candidates 1487 with a 1m file 1486 days read 1484 with a trigger bar 1287
+[    89s] 2011 candidates 1229 with a 1m file 1224 days read 1224 with a trigger bar 1065
+[    91s] 2012 candidates 1375 with a 1m file 1375 days read 1375 with a trigger bar 1205
+[    93s] 2013 candidates 1373 with a 1m file 1372 days read 1369 with a trigger bar 1196
+[    95s] 2014 candidates 1591 with a 1m file 1587 days read 1585 with a trigger bar 1373
+[    98s] 2015 candidates 2179 with a 1m file 2173 days read 2173 with a trigger bar 1920
+[   101s] 2016 candidates 2042 with a 1m file 2039 days read 2039 with a trigger bar 1813
+[   103s] 2017 candidates 2182 with a 1m file 2181 days read 2179 with a trigger bar 1893
+[   107s] 2018 candidates 2688 with a 1m file 2685 days read 2685 with a trigger bar 2361
+[   109s] 2019 candidates 2117 with a 1m file 2116 days read 2113 with a trigger bar 1881
+[   117s] 2020 candidates 6346 with a 1m file 6338 days read 6333 with a trigger bar 5497
+[   123s] 2021 candidates 5047 with a 1m file 5012 days read 5011 with a trigger bar 4389
+[   128s] 2022 candidates 2613 with a 1m file 2575 days read 2574 with a trigger bar 2249
+[   132s] 2023 candidates 2501 with a 1m file 2486 days read 2486 with a trigger bar 2160
+[   136s] 2024 candidates 3107 with a 1m file 3073 days read 3070 with a trigger bar 2626
+[   141s] 2025 candidates 3953 with a 1m file 3903 days read 3902 with a trigger bar 3396
+[   147s] 2026 candidates 3744 with a 1m file 3718 days read 3718 with a trigger bar 3164
+{
+ "built": "2026-12-14T02:34:21",
+ "seed": 20261214,
+ "candidates": {
+  "CTRL": 30695,
+  "LNB": 17602,
+  "SETUP": 8827
+ },
+ "setup_h1": 2566,
+ "with_1m": {
+  "CTRL": 30422,
+  "LNB": 17467,
+  "SETUP": 8743
+ },
+ "basis_ok": {
+  "CTRL": 29673,
+  "LNB": 16969,
+  "SETUP": 8349
+ },
+ "with_trigger_bar": {
+  "CTRL": 25936,
+  "LNB": 14706,
+  "SETUP": 7381
+ },
+ "dropped_thin_session_%": {
+  "CTRL": 1.4,
+  "LNB": 1.2,
+  "SETUP": 2.5
+ },
+ "dropped_open_mismatch_%": {
+  "CTRL": 1.1,
+  "LNB": 1.7,
+  "SETUP": 2.2
+ },
+ "match_rate_1m_by_era_%": {
+  "2004-12": 98.4,
+  "2013-21": 99.7,
+  "2022-26": 98.9
+ },
+ "setup_trigger_by_year": {
+  "2004": 147,
+  "2005": 142,
+  "2006": 182,
+  "2007": 213,
+  "2008": 301,
+  "2009": 614,
+  "2010": 187,
+  "2011": 155,
+  "2012": 168,
+  "2013": 192,
+  "2014": 208,
+  "2015": 275,
+  "2016": 264,
+  "2017": 269,
+  "2018": 338,
+  "2019": 261,
+  "2020": 949,
+  "2021": 686,
+  "2022": 306,
+  "2023": 291,
+  "2024": 384,
+  "2025": 440,
+  "2026": 409
+ }
+}
+[   147s] done
