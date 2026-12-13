@@ -1,0 +1,158 @@
+{
+ "seal": "de7fa09ffb1a966b",
+ "HA": {
+  "n": 293085,
+  "long_share_%": 51.3,
+  "MINE": {
+   "n": 69004,
+   "E_R_cost05": -0.0837,
+   "E_R_cost15": -0.2132,
+   "E_R_gross": -0.0189,
+   "median_R": 0.116,
+   "P_near_first_given_resolved_%": 74.2,
+   "geometry_gamblers_ruin_%": 73.3,
+   "neither_%": 13.2,
+   "long_E_R": -0.1055,
+   "short_E_R": -0.0588
+  },
+  "VERIFY": {
+   "n": 106823,
+   "E_R_cost05": -0.0872,
+   "E_R_cost15": -0.2383,
+   "E_R_gross": -0.0116,
+   "median_R": 0.124,
+   "P_near_first_given_resolved_%": 73.2,
+   "geometry_gamblers_ruin_%": 72.0,
+   "neither_%": 11.3,
+   "long_E_R": -0.1075,
+   "short_E_R": -0.0654
+  },
+  "PROD": {
+   "n": 117258,
+   "E_R_cost05": -0.0712,
+   "E_R_cost15": -0.2119,
+   "E_R_gross": -0.0008,
+   "median_R": 0.147,
+   "P_near_first_given_resolved_%": 73.0,
+   "geometry_gamblers_ruin_%": 71.4,
+   "neither_%": 8.5,
+   "long_E_R": -0.0699,
+   "short_E_R": -0.0725
+  },
+  "first_test_MINE": -0.0837,
+  "STOP": true,
+  "verdict": {
+   "verdict": "NULL (first-test STOP)"
+  },
+  "by_near_far_ratio_2004_21": {
+   "(0.0, 0.25]": {
+    "n": 90278,
+    "E_R": -0.0621,
+    "P_win_resolved_%": 88.7,
+    "geometry_%": 87.0
+   },
+   "(0.25, 0.5]": {
+    "n": 94440,
+    "E_R": -0.0877,
+    "P_win_resolved_%": 74.6,
+    "geometry_%": 73.3
+   },
+   "(0.5, 0.75]": {
+    "n": 63357,
+    "E_R": -0.0986,
+    "P_win_resolved_%": 62.6,
+    "geometry_%": 61.9
+   },
+   "(0.75, 1.0]": {
+    "n": 45010,
+    "E_R": -0.115,
+    "P_win_resolved_%": 53.3,
+    "geometry_%": 53.7
+   }
+  }
+ },
+ "HB": {
+  "n": 125679,
+  "partial_share_%": 52.4,
+  "MINE": 0.118,
+  "MINE_unweighted": 0.261,
+  "VERIFY": -0.713,
+  "VERIFY_unweighted": -0.516,
+  "PROD": -0.661,
+  "PROD_unweighted": -0.759,
+  "first_test_MINE": 0.118,
+  "STOP": false,
+  "verdict": {
+   "n": 74913,
+   "days": 4229,
+   "tickers": 1308,
+   "raw_mean": -0.384,
+   "raw_median": 0.0,
+   "up": 26.3,
+   "mkt_mean": -0.384,
+   "mkt_median": 0.0,
+   "a2_mean": null,
+   "block_bound": -0.974,
+   "day_bound": -0.714,
+   "years_sign": "8/18",
+   "max_year_share": 0.366,
+   "eras": [
+    {
+     "era": "2004-07",
+     "n": 7198,
+     "days": 956,
+     "mkt": -0.159,
+     "raw": -0.159,
+     "raw_median": 0.0,
+     "up": 27.8,
+     "state": "flat"
+    },
+    {
+     "era": "2008-12",
+     "n": 23645,
+     "days": 1171,
+     "mkt": 0.172,
+     "raw": 0.172,
+     "raw_median": 0.0,
+     "up": 29.3,
+     "state": "flat"
+    },
+    {
+     "era": "2013-17",
+     "n": 21579,
+     "days": 1234,
+     "mkt": -0.677,
+     "raw": -0.677,
+     "raw_median": 0.0,
+     "up": 22.1,
+     "state": "against"
+    },
+    {
+     "era": "2018-21",
+     "n": 22491,
+     "days": 868,
+     "mkt": -0.76,
+     "raw": -0.76,
+     "raw_median": 0.0,
+     "up": 26.8,
+     "state": "against"
+    },
+    {
+     "era": "2022-26",
+     "n": 0
+    }
+   ],
+   "works_in": [],
+   "against_in": [
+    "2013-17",
+    "2018-21"
+   ],
+   "flags": [
+    "one year > 25 % of the edge"
+   ],
+   "verdict": "NULL"
+  },
+  "partial_leg_mean_%": 0.653,
+  "book_leg_mean_on_partial_signals_%": 1.423
+ }
+}
