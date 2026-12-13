@@ -1,0 +1,98 @@
+[   41s] frame 32689523
+[   43s] lake rows 32851488 RS-intact share 0.356
+[   53s] book→lake match 1.0
+[   53s] events by RS group {'broken': 313077, 'RS>60': 99222, 'fresh1-20': 59922, 'RS21-60': 56926}
+[   54s] no-low RS21-60 rows 683298
+{
+ "FIRST_TEST_pooled_2004_21": {
+  "label": "low ∧ RS21-60 minus no-low RS21-60, 2004-21 (decides the STOP)",
+  "n": 38655,
+  "days": 3609,
+  "M_low": 0.646,
+  "M_nolow_same_cells": 0.729,
+  "interaction_M": -0.083,
+  "day_bootstrap_95%": [
+   -0.727,
+   0.006
+  ],
+  "interaction_A2": -0.083,
+  "by_era": {
+   "2004-12": -0.03,
+   "2013-21": -0.131,
+   "2022-26": NaN
+  },
+  "years_positive_2004_21": "10/18"
+ },
+ "first_test_2022_26": {
+  "label": "same, 2022-26",
+  "n": 10022,
+  "days": 1013,
+  "M_low": 0.896,
+  "M_nolow_same_cells": 1.008,
+  "interaction_M": -0.112,
+  "day_bootstrap_95%": [
+   -1.335,
+   0.229
+  ],
+  "interaction_A2": -0.112,
+  "by_era": {
+   "2004-12": NaN,
+   "2013-21": NaN,
+   "2022-26": -0.112
+  },
+  "years_positive_2004_21": "0/18"
+ },
+ "STOP": true,
+ "H1_desc_M_RS21-60_vs_fresh_or_broken_within_lows": {
+  "diff": 0.629,
+  "cells": 20942,
+  "2004-12": -0.025,
+  "2013-21": 0.906,
+  "2022-26": 1.205
+ },
+ "H2_desc_R_RS21-60_vs_fresh_or_broken_within_lows": {
+  "diff": 0.031,
+  "cells": 20752,
+  "2004-12": 0.015,
+  "2013-21": 0.007,
+  "2022-26": 0.105
+ },
+ "group_means": {
+  "RS21-60": {
+   "n": 56926,
+   "M": 0.651,
+   "R": 0.124,
+   "win_%": 34.7
+  },
+  "fresh1-20": {
+   "n": 59922,
+   "M": 0.26,
+   "R": 0.081,
+   "win_%": 38.4
+  },
+  "broken": {
+   "n": 313077,
+   "M": -0.137,
+   "R": 0.065,
+   "win_%": 32.3
+  },
+  "RS>60": {
+   "n": 99222,
+   "M": 0.466,
+   "R": 0.107,
+   "win_%": 34.4
+  },
+  "unknown": {
+   "n": 0,
+   "M": NaN,
+   "R": NaN,
+   "win_%": NaN
+  }
+ },
+ "power_inputs": {
+  "events_RS21-60_per_year": 2475.0,
+  "sd_M_event": 16.77,
+  "decision_days_per_year": 208.0
+ }
+}
+[   55s] done
