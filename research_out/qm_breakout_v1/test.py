@@ -13,7 +13,7 @@ S, CAP, RISK, WCAP = 0.0015, 120, 0.01, 0.25; SD_FLOOR = RISK / WCAP
 bk = Book21(first="2004-01-02", last="2026-10-28"); n = bk.n; o, h, l, c = bk.o, bk.h, bk.l, bk.c; D = bk.D.astype(str); ends = bk.ends_of
 sma = lambda w: pd.Series(c).rolling(w, min_periods=w).mean().to_numpy()
 SMA10, SMA20 = sma(10), sma(20)
-LAST = D.max(); days_all = np.unique(D); alive_cut = days_all[-11]                # a series whose last bar is after this is "still trading"
+days_all = np.unique(D); LAST = days_all[-1]; alive_cut = days_all[-11]                # a series whose last bar is after this is "still trading"
 C = pd.read_parquet(f"{H}/data/cands.parquet")
 C["valid"] = C.has_1m & C.basis_ok & C.emi.notna() & C.lod.notna()
 C["entry_m"] = np.maximum(C.trig, C.eo); C["sd"] = (C.entry_m - C.lod) / C.entry_m

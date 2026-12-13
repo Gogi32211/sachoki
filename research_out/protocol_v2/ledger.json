@@ -445,6 +445,20 @@
   }
  },
  {
+  "dir": "ar_029_peer_restatement_contagion",
+  "name": "AR_029_PEER_RESTATEMENT_CONTAGION",
+  "sealed": "2026-12-13",
+  "seal": "ede6f0b31cbd462d",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_PEER_ALL": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -1508,6 +1522,22 @@
   }
  },
  {
+  "dir": "entry_clock_v1",
+  "name": "ENTRY_CLOCK_V1",
+  "sealed": "2026-12-13",
+  "seal": "f24788d0ac1f49bf",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1.verdict": "NULL (first-test STOP)",
+   "H2.verdict": "NULL (first-test STOP)",
+   "H3.verdict": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "evidence_edge_v1",
   "name": "evidence_edge_v1",
   "sealed": "",
@@ -2540,6 +2570,21 @@
   }
  },
  {
+  "dir": "loud_window_veto_v1",
+  "name": "LOUD_WINDOW_VETO_V1",
+  "sealed": "2026-12-13",
+  "seal": "e83dcdb66e698413",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 1,
+  "source": "walk",
+  "verdicts": {
+   "H1.verdict": "NULL",
+   "H2.verdict": "WEAK (eras: 2018-21)"
+  }
+ },
+ {
   "dir": "lowvol_bars_v1",
   "name": "LOWVOL_BARS_V1",
   "sealed": "2026-12-02",
@@ -3014,6 +3059,21 @@
   }
  },
  {
+  "dir": "pm_magnet_target_v1",
+  "name": "PM_MAGNET_TARGET_V1",
+  "sealed": "2026-12-13",
+  "seal": "de7fa09ffb1a966b",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "HA.verdict": "NULL (first-test STOP)",
+   "HB.verdict": "NULL"
+  }
+ },
+ {
   "dir": "portfolio_risk_v1",
   "name": "PORTFOLIO_RISK_V1",
   "sealed": "2026-10-24",
@@ -3081,6 +3141,21 @@
    "Bp5": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open \u0394 \u2248 0)",
    "Bp7": "ARTEFACT (sealed WEAK (IN-SAMPLE); next-open \u0394 \u2248 0)",
    "BpATR": "ARTEFACT (sealed SUPPORTED (IN-SAMPLE); next-open \u0394 \u2248 0)"
+  }
+ },
+ {
+  "dir": "qm_breakout_v1",
+  "name": "QM_BREAKOUT_V1",
+  "sealed": "2026-12-14",
+  "seal": "618728f8e79bd09d",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_LITERAL": "NULL",
+   "H2_WIDE": "NULL"
   }
  },
  {
