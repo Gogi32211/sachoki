@@ -849,11 +849,23 @@ const ROWS = [
     getSigs: (b) => {
       const ev = (b.l ?? []).filter(s => !HIDDEN_L_SIGS.has(s))
       const sup = ['', '¹', '²', '³']
-      const tag = b.l_sig === 'L34' && b.l34_grade > 0 ? `·L34${sup[b.l34_grade] ?? '³'}` : (b.l_sig ? `·${b.l_sig}` : null)
+      // ·L46▲ (2026-12-14, user ✅): a ·L46 bar with a GREEN body is the hidden L43 event
+      // (L6 & L4 & close > open). Only the glyph is added — the bar's own data, nothing looked ahead.
+      const l43 = b.l_sig === 'L46' && Number(b.close) > Number(b.open)
+      const tag = b.l_sig === 'L34' && b.l34_grade > 0 ? `·L34${sup[b.l34_grade] ?? '³'}` : (b.l_sig ? `·${b.l_sig}${l43 ? '▲' : ''}` : null)
       const base = tag && !ev.includes(b.l_sig) ? [tag] : []
       return [...base, ...ev]
     },
     sigTitle: (s, b) => {
+      if (s.startsWith('·L46') && b) {
+        if (s.endsWith('▲'))
+          return 'L43 — ·L46 მწვანე სანთლით: მოცულობა გაიზარდა, დახურვა გუშინდელზე დაბალია, მაგრამ გახსნაზე მაღლა (დაბლა გაიხსნა და იყიდეს). '
+            + '·L46-ების დაახლოებით ყოველი მერვე. 1D, 2004-26: როცა ბარი 11 ბარის ყველაზე დაბალ დახურვაზეა, ბაზართან +0.3; '
+            + 'თუ მეორე დღეს ·L34 მოჰყვა, +0.7 — მაგრამ ეს დაუმტკიცებელია (წელიწადში ≈ 140 შემთხვევა, რამდენიმე დიდ მოგებაზე დგას). დაკვირვების ნიშანია, არა ყიდვის სიგნალი.'
+        if (Number(b.close) < Number(b.open))
+          return 'L64 — ·L46 წითელი სანთლით: მოცულობა გაიზარდა, დახურვა გუშინდელზე და გახსნაზე დაბალია (ჩვეულებრივი გაყიდვა). ·L46-ების ≈ 87 %. მწვანე სანთლიანი ვარიანტი (L43) ▲-ით არის მონიშნული.'
+        return undefined
+      }
       if (!s.startsWith('·L34') || !b) return undefined
       const red = Number(b.close) < Number(b.open)
       if (red && b.rev_buy && b.h4_rev_today)
@@ -876,6 +888,8 @@ const ROWS = [
       // ·L46 in blue (2026-07-29, user request) — it is the other absorption line and was
       // lost in the muted `·` styling. Placed AFTER the red-L34 amber rules so the validated
       // grade colouring keeps priority, and before the generic muted rule.
+      // ·L46▲ = green-body ·L46 (L43): same calm sky family, one step brighter, no ring.
+      if (s.startsWith('·L46') && s.endsWith('▲')) return 'bg-sky-800 text-sky-100 font-semibold'
       if (s.startsWith('·L46')) return 'bg-sky-900 text-sky-300 font-semibold'
       if (s.startsWith('·')) return 'bg-slate-800/80 text-slate-300'   // the bar's own l_sig (muted)
       // L34 event chip in green (2026-07-29, user request). Only this one — the bar's own
