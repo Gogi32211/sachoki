@@ -7,10 +7,11 @@
   "M_nolow_same_cells": 0.729,
   "interaction_M": -0.083,
   "day_bootstrap_95%": [
-   -0.727,
-   0.006
+   -0.372,
+   0.197
   ],
   "interaction_A2": -0.083,
+  "interaction_M_equal_per_day": -0.374,
   "by_era": {
    "2004-12": -0.03,
    "2013-21": -0.131,
@@ -26,10 +27,11 @@
   "M_nolow_same_cells": 1.008,
   "interaction_M": -0.112,
   "day_bootstrap_95%": [
-   -1.335,
-   0.229
+   -0.676,
+   0.52
   ],
   "interaction_A2": -0.112,
+  "interaction_M_equal_per_day": -0.562,
   "by_era": {
    "2004-12": NaN,
    "2013-21": NaN,

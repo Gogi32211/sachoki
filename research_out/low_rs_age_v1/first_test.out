@@ -1,8 +1,8 @@
-[   41s] frame 32689523
-[   43s] lake rows 32851488 RS-intact share 0.356
-[   53s] book→lake match 1.0
-[   53s] events by RS group {'broken': 313077, 'RS>60': 99222, 'fresh1-20': 59922, 'RS21-60': 56926}
-[   54s] no-low RS21-60 rows 683298
+[   37s] frame 32689523
+[   38s] lake rows 32851488 RS-intact share 0.356
+[   49s] book→lake match 1.0
+[   49s] events by RS group {'broken': 313077, 'RS>60': 99222, 'fresh1-20': 59922, 'RS21-60': 56926}
+[   50s] no-low RS21-60 rows 683298
 {
  "FIRST_TEST_pooled_2004_21": {
   "label": "low ∧ RS21-60 minus no-low RS21-60, 2004-21 (decides the STOP)",
@@ -12,10 +12,11 @@
   "M_nolow_same_cells": 0.729,
   "interaction_M": -0.083,
   "day_bootstrap_95%": [
-   -0.727,
-   0.006
+   -0.372,
+   0.197
   ],
   "interaction_A2": -0.083,
+  "interaction_M_equal_per_day": -0.374,
   "by_era": {
    "2004-12": -0.03,
    "2013-21": -0.131,
@@ -31,10 +32,11 @@
   "M_nolow_same_cells": 1.008,
   "interaction_M": -0.112,
   "day_bootstrap_95%": [
-   -1.335,
-   0.229
+   -0.676,
+   0.52
   ],
   "interaction_A2": -0.112,
+  "interaction_M_equal_per_day": -0.562,
   "by_era": {
    "2004-12": NaN,
    "2013-21": NaN,
@@ -95,4 +97,4 @@
   "decision_days_per_year": 208.0
  }
 }
-[   55s] done
+[   50s] done

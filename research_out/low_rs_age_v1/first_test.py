@@ -73,11 +73,15 @@ def interaction(sub, lab):
     x["ctrl_M"] = x.cell.map(cm); x["ctrl_A2"] = x.cell.map(ca); x["ctrl_n"] = x.cell.map(cn)
     x = x[x.ctrl_n >= 3]
     d = x.M - x.ctrl_M; da = x.A2 - x.ctrl_A2
-    days_ = pd.Series(d.to_numpy()).groupby(x.cell.to_numpy() // 15).mean()
-    rng = np.random.default_rng(20261213); bs = [rng.choice(days_.to_numpy(), len(days_)).mean() for _ in range(1000)]
+    dayid = x.cell.to_numpy() // 15
+    sums = pd.Series(d.to_numpy()).groupby(dayid).sum().to_numpy(); cnts = pd.Series(d.to_numpy()).groupby(dayid).size().to_numpy()
+    days_ = pd.Series(sums / cnts)
+    rng = np.random.default_rng(20261213); bs = []
+    for _ in range(2000):                                               # day-cluster bootstrap of the EVENT-weighted mean (fixed 2026-12-13)
+        k = rng.integers(0, len(sums), len(sums)); bs.append(sums[k].sum() / cnts[k].sum())
     return {"label": lab, "n": int(len(x)), "days": int(len(days_)), "M_low": round(float(x.M.mean()), 3), "M_nolow_same_cells": round(float(x.ctrl_M.mean()), 3),
             "interaction_M": round(float(d.mean()), 3), "day_bootstrap_95%": [round(float(np.percentile(bs, 2.5)), 3), round(float(np.percentile(bs, 97.5)), 3)],
-            "interaction_A2": round(float(da.mean()), 3),
+            "interaction_A2": round(float(da.mean()), 3), "interaction_M_equal_per_day": round(float(days_.mean()), 3),
             "by_era": {e_: round(float(d[(x.yr >= a) & (x.yr <= b_)].mean()), 3) for e_, (a, b_) in {"2004-12": (2004, 2012), "2013-21": (2013, 2021), "2022-26": (2022, 2026)}.items()},
             "years_positive_2004_21": f"{int((d.groupby(x.yr).mean().loc[2004:2021] > 0).sum())}/18"}
 
