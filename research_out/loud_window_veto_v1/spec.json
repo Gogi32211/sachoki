@@ -1,0 +1,23 @@
+{
+ "name": "LOUD_WINDOW_VETO_V1",
+ "sealed": "2026-12-13",
+ "protocol": "v3 (Book21; market excess M decides at 0.19; block bound; >= 200 days, >= 100 tickers)",
+ "question": "Do the Brain's live Edge fires do WORSE when the 10 lake bars t-9..t contain a LOUD event (K2 of BIG_MOVE_ANATOMY_V1: SC, VOL7 VB2 / M4s3 / M5s3-5 / M6s6, G3-V gap-range, TR BC, E1 earnings reaction)? Veto side.",
+ "data": {"events": "analytics lake EDGE:<setup> atoms (hist 2004-01-02..2021-09-30) grouped into base families (features.py FAM; variants merged; watch setups excluded), one row per (family, ticker, day); EDGEP prod fires 2021-09-28.. descriptive only",
+          "population": "fires with NO vol-extreme suppressor on the fire bar (sig_bias_dn|sig_vol_5x|sig_vol_10x|sig_vol_20x) = what the live gate_vol_adjacency leaves",
+          "outcome": "Book21 M2 (market excess of the Book exit, entry next open) and R2 (raw) at the fire row",
+          "seam_guard": "fires whose Book21 rows t-60..t+62 hold a non-REAL row of research_out/stitched_seam_audit/seams.csv are dropped",
+          "join": "lake (ticker, d) -> Book21 (chain id, d); lake ticker = Book21 chain id (100 % match in LOW_RS_AGE_V1)"},
+ "features": "features.py (no outcomes) -> data/events.parquet: family, group (bottom / other / loud-by-design), loud10, component flags",
+ "base": "control = fires of the SAME family without the loud window, same cell = year x ATR quintile (Book21 qs) x price band; >= 3 controls; arm value = M2(event) - mean M2(controls in its cell) (raw likewise with R2)",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"], "PROD": ["2021-10-01", "2026-10-28"]},
+ "tests": {"H1": "all families of groups bottom + other (loud-by-design excluded), family-balanced weights (each family = equal total weight), pooled MINE+VERIFY (purged)",
+           "H2": "group bottom only (Coil-Floor, QZ-Capit, T1-CapBounce, Cluster/Confluence, RS-Dip, Z-Absorb, D+L1, Washout, H1-bottom, Spring, RSI-Div, DualReclaim, FailedBear), family-balanced, pooled MINE+VERIFY",
+           "k": 2, "alpha": 0.025, "side": -1},
+ "first_test": {"overlap": "STOP all if > 80 % of loud-window fires are already killed by the live vol-extreme gate on the fire bar (features.py: 0.56 % -> pass, recorded in data/meta.json BEFORE sealing)",
+                "mine": "per hypothesis: STOP if the family-balanced MINE (2004-12) mean of the arm value > -0.10"},
+ "bar": "verdict_v3(raw, mkt, d, tk, alpha=0.025, side=-1) on the family-balanced arm values (values scaled by weight so their mean = the weighted mean): SUPPORTED = mean <= -0.19 and block bound < 0 and >= 200 days and >= 100 tickers; WEAK = mean <= -0.095 and day bound < 0",
+ "descriptive": ["per family arm vs control", "loud components one at a time", "eras 2004-12 / 2013-21 / PROD 2021-26 (EDGEP)", "price bands", "loud-by-design group", "share of fires vetoed"],
+ "notes": "K2 was found on the same 2004-26 history (all liquid rows, P(big move) outcome); Edge fires are a subset and the veto on Edge fires was never looked at. Chase veto NOT tested: already live (gate_pullback_entry, law_extension_avoid).",
+ "seed": 20261124
+}
