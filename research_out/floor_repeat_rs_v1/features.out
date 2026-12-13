@@ -1,0 +1,53 @@
+[   53s] frame rows 32689523 matched to the lake % 100.0
+{
+ "built": "2026-12-14T03:33:02",
+ "ok_rows": 14331216,
+ "lake_match_%": 100.0,
+ "pass_%": {
+  "green": 49.7,
+  "floor": 27.6,
+  "rep": 36.3,
+  "rep_lt": 25.4,
+  "rs21": 31.1
+ },
+ "FULL": {
+  "n": 194561,
+  "2004-12": 79569,
+  "2013-21": 79306,
+  "2022-26": 35686,
+  "tickers": 7010,
+  "days": 5572
+ },
+ "control_pool_green_rs21_not_full": 2056730,
+ "user_examples": {
+  "PLTR 2026-07-31": {
+   "green": true,
+   "floor": true,
+   "rep": true,
+   "rep_lt": false,
+   "rs21": false
+  },
+  "ENVA 2026-05-29": {
+   "green": true,
+   "floor": true,
+   "rep": true,
+   "rep_lt": true,
+   "rs21": true
+  },
+  "ENVA 2026-03-31": {
+   "green": true,
+   "floor": true,
+   "rep": true,
+   "rep_lt": false,
+   "rs21": true
+  },
+  "ENVA 2025-11-28": {
+   "green": true,
+   "floor": false,
+   "rep": false,
+   "rep_lt": false,
+   "rs21": true
+  }
+ }
+}
+[   65s] done
