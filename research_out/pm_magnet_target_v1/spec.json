@@ -1,0 +1,18 @@
+{
+ "name": "PM_MAGNET_TARGET_V1",
+ "sealed": "2026-12-13",
+ "protocol": "v3-style (A: expectancy in R of a day trade, block bound by day; B: Book21 paired difference)",
+ "question": "DAY_STATS_MAP_V1 found the overnight/premarket high-low range pulls price beyond geometry (+4.9 pp 'either touched'). Does it work as a TARGET? A: day trade from the RTH open toward the NEARER overnight extreme (target = nearer extreme, stop = farther extreme, else exit at the close). B: on our Edge trades, sell half at the entry-day overnight high when touched, rest Book exit, vs full Book exit.",
+ "data": {"A": "data/a_days.parquet (features.py): clean liquid-500 days with >= 30 premarket minutes, open strictly inside the overnight range; outcomes (first RTH touch minute of on_h / on_l, close) read only in test.py from DAY_STATS_MAP_V1 days",
+          "B": "data/b_signals.parquet: ENTRY_CLOCK_V1 signals with >= 30 premarket minutes on the entry day; on_h in the Book21 basis; Book exit = Book21 R2 at b"},
+ "rules": {"A": "near = the closer of (on_h - open, open - on_l); both distances >= 0.05 ATR (else skipped; ties skipped); long if near is the high, short if the low; R = the far distance; win = near / far R; loss = -1 R (a same-minute touch of both = loss); neither touched = (close - open) / far signed; cost 0.05 % of the open per side in R (also reported at 0.15 %)",
+           "B": "if on_h_B > the b+1 open and on_h is touched in RTH on b+1: half sold at on_h_B (cost S_ = 0.15 % per side, entry at open x (1+S)), half = Book exit; else full Book exit; difference vs full Book exit in pp"},
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-09-30"], "PROD": ["2021-10-01", "2026-10-28"]},
+ "tests": {"HA": "A expectancy (R per trade, after 0.05 % cost), unweighted", "HB": "B paired difference, family-balanced", "k": 2, "alpha": 0.025, "side": 1},
+ "first_test": {"HA": "STOP if MINE mean < +0.03 R", "HB": "STOP if MINE family-balanced mean < +0.10 pp"},
+ "bar": {"HA": "verdict_v3 with bar 0.05 on R values: SUPPORTED = mean >= +0.05 R, block bound > 0, >= 200 days, >= 100 tickers (pooled MINE + VERIFY)",
+         "HB": "verdict_v3 bar 0.19 on the weighted paired difference (pooled MINE + VERIFY, purged on b)"},
+ "descriptive": ["A: actual P(near first | resolved) vs gambler's-ruin geometry far / (near + far); share neither touched; by distance ratio and era; long vs short side", "B: share with a partial, the partial leg vs the Book leg"],
+ "notes": "Expectation stated before the run: A near 0 (a two-sided magnet gives no direction); B negative (selling early cuts the slow-trend winners).",
+ "seed": 20261124
+}
