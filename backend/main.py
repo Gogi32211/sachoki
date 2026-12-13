@@ -7868,6 +7868,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _rc_attach(result, ticker, tf)
         except Exception:
             log.debug("rsi coil attach skipped", exc_info=True)
+        # 🔭 big-move odds (2026-12-13, user "ki, pirveli — 🔭 rigi aps davamate da csv-shic"): count of the 4 quiet axes (calming ATR,
+        # quiet volume, no recent earnings, deep below the 52-week high) + the 20-year chance of a big move vs the ATR-quintile chance
+        # (BIG_MOVE_ANATOMY_V1 ladder) — backend/bigmove_odds.py, 1D only, causal. Odds, NOT a trade signal (more axes = worse stop-trade).
+        try:
+            from bigmove_odds import attach_bars as _bm_attach
+            _bm_attach(result, ticker, tf)
+        except Exception:
+            log.debug("bigmove odds attach skipped", exc_info=True)
         # ⭐ my favourites row (2026-11-08, user "chveni Sercheuli situaciebi da signalebi … Sesabamis barebSi … romeli emtxveva
         # ertmanets"): saved situations / combinations marked 📊 in Analytics → 📁 Saved; b.fav = ids on this bar — analytics/fav_row.py
         try:

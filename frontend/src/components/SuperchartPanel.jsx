@@ -1821,6 +1821,29 @@ const ROWS = [
     chipCls: (s) => (s.includes('🌊🌊') ? 'bg-cyan-800 text-cyan-50 font-bold' : s.includes('🌊') ? 'bg-cyan-950 text-cyan-200' : 'bg-slate-800 text-slate-300'),
   },
   {
+    // 🔭 big-move odds (2026-12-13, user "ki, pirveli — 🔭 rigi aps davamate da csv-shic iyos"): count of 4 quiet axes (calming ATR, quiet
+    // volume, no recent earnings, deep below the 52-week high) + the 20-year chance of a big up-move vs the ATR-quintile chance
+    // (BIG_MOVE_ANATOMY_V1). backend/bigmove_odds.py; b.bm / b.bm_p / b.bm_exp / b.bm_x. Chip only at 3-4 axes and at 0 (half the odds).
+    // ODDS, not a trade signal: more axes raised the odds but made a stop-trade worse (trade check, IGNITION_MAP_V1, LOUD_WINDOW_VETO_V1).
+    key: 'bmodds',
+    label: '🔭 BIG',
+    getSigs: (b) => (b.bm == null ? [] : b.bm >= 3 ? [`🔭${b.bm}`] : b.bm === 0 ? ['🔭0'] : []),
+    sigTitle: (s, b) => {
+      const ax = String(b?.bm_ax ?? '').split(' ')
+      const yes = (k) => (ax.includes(k) ? '✓' : '✗')
+      return `🔭 დიდი ზრდის შანსი 20 დღეში (+25 % და ≥ 6 ATR): ${b?.bm_p ?? '—'} %. ამ ცვალებადობის აქციებისთვის ჩვეულებრივ ${b?.bm_exp ?? '—'} % `
+        + `(×${b?.bm_x ?? '—'}).\n`
+        + `წყნარი ღერძები ${b?.bm ?? '—'}/4:\n`
+        + `  ${yes('ATR')} ცვალებადობა მშვიდდება: ATR 20 დღის წინანდელის ×${b?.bm_atrchg ?? '—'} (≤ 0.91)\n`
+        + `  ${yes('VOL')} წყნარი მოცულობა: 10 დღის მაქსიმუმი საშუალოს ×${b?.bm_volmax ?? '—'} (≤ 1.51)\n`
+        + `  ${yes('ERN')} ბოლო 10 დღეში ანგარიში არ ყოფილა\n`
+        + `  ${yes('52W')} 52-კვირიან high-ზე ${b?.bm_off52 ?? '—'} % (≤ −39.9 %)\n`
+        + '20 წელი (2004-26): 0 ღერძი ×0.48, 4 ღერძი ×1.31 ცვალებადობიდან მოსალოდნელთან; ძალიან ცვალებად აქციებზე კიბე თითქმის ბრტყელია.\n'
+        + '⚠️ შანსია და არა სიგნალი: მეტი ღერძი = მეტი დიდი ზრდა, მაგრამ უარესი ვაჭრობა stop-ით (BIG_MOVE_ANATOMY_V1).'
+    },
+    chipCls: (s) => (s === '🔭4' ? 'bg-slate-700 text-slate-100 font-semibold' : s === '🔭3' ? 'bg-slate-800 text-slate-300' : 'bg-slate-900 text-slate-500'),
+  },
+  {
     // 🔺P(HL) (2026-11-04, user "superchartze da tableshic aucileblad"): on a real-time CANDIDATE higher low (low ≤ the last 3
     // lows and above the last CONFIRMED pivot low) — the 20-year chance this bar becomes a confirmed HL pivot, from its 3-bar
     // TZ+L sequence (backend/phl.py). Structure context only: EDGE_PROBABLE_HL_V1 = 0/3 NULL.
@@ -3705,6 +3728,7 @@ export default function SuperchartPanel({
       'BOX','BOX_FIRST','BOX_HI','BOX_LO','BOX_RNG','BOX_AGE',
       // 〰 RSI coil (2026-11-12): 1D coil-retest signal, min 1H RSI over the retest days, 🌊 washout (< 25)
       'RCOIL','RCOIL_H1MIN','RCOIL_WASH','RCOIL_H4MIN','RCOIL_WASH4',
+      'BIGMOVE_AXES','BIGMOVE_AX_LIST','BIGMOVE_P','BIGMOVE_EXP','BIGMOVE_X','BIGMOVE_ATRQ','BIGMOVE_ATRCHG','BIGMOVE_VOLMAX','BIGMOVE_OFF52',
       // 🏛 TR (2026-11-08): Wyckoff range — context, kind, low / high, touch ceiling / floor, third, age, the bar's events
       'TR_DIR','TR_KIND','TR_LO','TR_HI','TR_CEIL','TR_FLOOR','TR_POS','TR_AGE','TR_EV','TR_PHASE','TR_TYPE',
       // 📈 E1 (EARN_E123_V1, 2026-10-29): E1 / ER on earnings reaction days, the reaction in ATR over SPY, BMO / AMC
@@ -4036,6 +4060,7 @@ export default function SuperchartPanel({
       b.wk2 ?? '', b.wk2_pos ?? '', b.wk2_col ?? '', b.wk2_w1 ?? '', b.wk2_w2 ?? '', b.wk2 ? (b.wk2_strict ? 1 : 0) : '', b.uwr ? 1 : '', b.row_a ?? '', b.row_b ?? '', b.row_c ?? '', b.row_ad ?? '', b.row_bd ?? '', b.row_cd ?? '',
       b.box_pos ?? '', b.box_pos ? (b.box_first ? 1 : 0) : '', b.box_hi ?? '', b.box_lo ?? '', b.box_rng ?? '', b.box_age ?? '',
       b.rc ? 1 : '', b.rc_h1 ?? '', b.rc ? (b.rc_wash ? 1 : 0) : '', b.rc_h4 ?? '', b.rc ? (b.rc_wash4 ? 1 : 0) : '',
+      b.bm ?? '', b.bm_ax ?? '', b.bm_p ?? '', b.bm_exp ?? '', b.bm_x ?? '', b.bm_q ?? '', b.bm_atrchg ?? '', b.bm_volmax ?? '', b.bm_off52 ?? '',
       b.tr_dir ?? (b.tr_wait ? b.tr_wait + '…' : ''), b.tr_kind ?? '', b.tr_lo ?? '', b.tr_hi ?? '', b.tr_ceil ?? '', b.tr_floor ?? '', b.tr_pos ?? '', b.tr_age ?? '', (b.tr_ev ?? []).join(' '), b.tr_phase ?? '', b.tr_type ?? '',
       (b.e1 ?? []).join(' '), b.e1_ar ?? '', b.e1_sess ?? '',
       b.ev_n ?? '', b.ev_ax ?? '',

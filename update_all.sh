@@ -232,6 +232,10 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     # ⚖️ EVIDENCE: incremental CONF since 2026-12-09 (data/evidence_conf_cache.parquet; --full rebuilds it) — see evidence_build.py
     echo "──── ⚖️ EVIDENCE store  ($(date '+%T')) ────"
     nice -n 10 .venv/bin/python evidence_build.py || { echo "  ⚠ EVIDENCE store failed"; DEGRADED=1; }
+    # 🔭 big-move odds snapshot (2026-12-13, user "csv-shic iyos rom istoriac sheiqmnas"): today's 🔭 axes / chance for every ticker →
+    # research_out/bigmove_odds_fwd/snap/<YYYY-MM>.parquet + MANIFEST.jsonl (point-in-time history, never recomputed). ~1 min. Display only.
+    echo "──── 🔭 big-move odds snapshot  ($(date '+%T')) ────"
+    nice -n 10 .venv/bin/python bigmove_odds.py snapshot || echo "  ⚠ 🔭 snapshot failed (history misses today)"
     # 🗓 weekly context (WEEKLY_CTX_V1, 2026-10-24): previous-week ⚖️W + weekly-bar Edge codes → data/weekly_ctx.parquet,
     # read by the Brain's gate_wk_evidence (×1.1) / gate_wk_repeat (×0.8). Needs the EVIDENCE store above. ~1.5 min.
     echo "──── 🗓 weekly context store  ($(date '+%T')) ────"
