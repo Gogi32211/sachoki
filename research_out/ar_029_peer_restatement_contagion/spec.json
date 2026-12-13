@@ -1,0 +1,46 @@
+{
+ "name": "AR_029_PEER_RESTATEMENT_CONTAGION",
+ "sealed": "2026-12-13",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I039",
+ "question": "When a company announces a restatement (first 8-K Item 4.02 non-reliance in 365 days), do the OTHER liquid listed firms in its 3-digit SIC industry, bought at the open of the second session after the filing date, under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "A restatement raises doubt about the earnings quality of the whole industry (shared accounting practices, common pressures). Investors re-price peers only gradually, as doubt is resolved through peers' own later disclosures; holders of peers lose to faster informed sellers. Persists through limited attention to industry-level spillovers of a firm-specific filing.",
+ "source": "Gleason, Jenkins & Johnson (2008) The Accounting Review 'The contagion effects of accounting restatements'; Xu, Najand & Ziegenfuss (2006) (citations from memory)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (8-K items field, filingDate, current sic)",
+  "data/cik_map.parquet = delist_v1 ref_tickers ticker→CIK (incl. delisted, static)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Restatement trigger t = filingDate of an 8-K (not /A) with Item 4.02, first 4.02 on the CIK in the prior 365 calendar days; SIC 6770 / no-SIC excluded. Peers = every other mapped CIK with the same first 3 SIC digits (current SIC, static caveat); a peer that itself filed 4.02 within ±7 days is dropped. Peer event d = the peer chain's first bar strictly after t and ≤ t + 7 days, Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M). One event per peer chain per 21 of its own sessions (greedy in time).",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_PEER_ALL": {
+    "side": -1,
+    "definition": "liquid same-SIC3 peers of a first-in-365 d 8-K 4.02 restater, event the first session after the restater's filing date (≤ 1 per peer per 21 sessions) → veto"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing (global)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "5ac6d5738504e18e2463ca0d6e459a8012a39fa366e05285a79825ab1ee33e71",
+ "events_sha256": "1202e25c7a8f8c5d71823320061e3c4209779c374a49295caa641984b35d1a5a",
+ "contract": "PASS 2026-12-13 22:11 causality {'cut': '2010-06-30', 'full_before_cut': 18599, 'until_before_cut': 18599, 'only_full': 0, 'only_until': 0}",
+ "critic": "2026-12-13 ACCEPTED on mechanism (Gleason et al. contagion), NOT because of AR_021 H1 (restaters themselves rebounded, which neither supports nor refutes peer contagion). grep contagion/peer_restat → nothing sealed. Different stocks and different trigger from AR_003 industry lead-lag (accounting doubt from a filing vs return momentum of leaders) and AR_027 (peer earnings releases). High-accrual conditioning impossible (XBRL from 2010) → whole-peer arm. Pre-seal redesign (features-only counts, no outcome): H2 'restater fell ≤ −5 %' 68 MINE days < 100; H2 'visible (liquid) restater' 172 VERIFY days < 200 → both dropped, k = 1. Large N chosen because alpha wealth 0.0033 → α_j ≈ 0.0007 needs a large-N arm. Known dilution: big SIC3s (software 737, pharma 283) give many weakly related peers; 2005-06 lease-accounting and 2021 SPAC-warrant restatement waves concentrate events. Same night I044 debt acceleration 2.04 REJECTED pre-contract: 196 liquid MINE events < 300."
+}
