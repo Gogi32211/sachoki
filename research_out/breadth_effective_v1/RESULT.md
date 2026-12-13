@@ -22,3 +22,8 @@
 - N_eff = (sd / SE)², SE of the event-weighted mean from a cluster bootstrap: by day, by 20 and by 60 consecutive market days (2,000 draws). Raw: sd 16.73, SE naive 0.0096 / day 0.107 / 20-d 0.383 / 60-d 0.537 → N_eff 24,650 / 1,910 / 972. Market excess: sd 15.28, SE 0.0175 / 0.0477 / 0.0592 → N_eff 760,427 / 102,568 / 66,590.
 - Same-day correlation = ANOVA intraclass correlation by entry day (raw 0.171, market excess 0.005); by ISO week 0.160 / 0.004. k same-day positions ≈ 1 / (1/k + (1 − 1/k)·ρ) independent bets.
 - Fires per fire-day: median 482, p90 895, max 1,987.
+
+## ⚠️ დაზუსტება (იმავე დღეს): „ბაზრის გამოკლებით" ≠ ინდექსზე დაზღვეული
+ამ ფაილში „ბაზრის გამოკლებით" ნიშნავს: იმავე დღის **საშუალო ლიკვიდურ აქციასთან შედარებით, იმავე Book გასვლით** (პროტოკოლის M). ეს ინვესტირებადი ინდექსი არ არის.
+ნამდვილი დაზღვევა უკვე ორჯერ არის დალუქულად შემოწმებული და ჩავარდა: MARKET_NEUTRAL_HIST_V1 (ყველა სიგნალი long − SPY: დაზღვეული ვაჭრობა **−0.75 pp**, 5/18 წელი, Sharpe −0.24 / −0.84), IWM_NEUTRAL_HIST_V1 (−0.78 pp), HEDGE_V1 (0/1).
+ანუ +0.28 = „შემთხვევით აქციაზე უკეთესი", არა „ინდექსზე უკეთესი". Grinold-ის გათვლა (≈ 3,000 დაზღვეული ვაჭრობა → 1.0) თეორიული ჭერია ამ უინვესტირებადი საზომის მიმართ და პრაქტიკაში არ მიიღწევა.
