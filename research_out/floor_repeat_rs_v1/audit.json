@@ -1,0 +1,127 @@
+{
+ "H2 as sealed (2004-21)": {
+  "n": 153519,
+  "mean": 0.243,
+  "median": -1.377,
+  "day_CI95": [
+   0.136,
+   0.352
+  ],
+  "block_bound_2.5%": 0.035,
+  "trim_1_99": 0.082,
+  "drop_top20_tickers": 0.096,
+  "drop_top50_tickers": -0.042,
+  "equal_per_day": 0.177,
+  "MINE": 0.353,
+  "VERIFY": 0.134,
+  "years_pos": "14/18"
+ },
+ "placebo same-size random control rows": {
+  "mean": 0.013,
+  "after_drop_top20": -0.095,
+  "drop_size": 0.108,
+  "sd_of_mean": 0.022
+ },
+ "H2 first bar of an episode only": {
+  "n": 52986,
+  "mean": 0.216,
+  "median": -1.268,
+  "day_CI95": [
+   0.065,
+   0.374
+  ],
+  "block_bound_2.5%": 0.032,
+  "trim_1_99": 0.071,
+  "drop_top20_tickers": 0.098,
+  "drop_top50_tickers": -0.025,
+  "equal_per_day": 0.02,
+  "MINE": 0.285,
+  "VERIFY": 0.148,
+  "years_pos": "13/18"
+ },
+ "REP vs no REP inside RS+GREEN+FLOOR, same cells": {
+  "n": 109322,
+  "mean": 0.155,
+  "median": -1.013,
+  "day_CI95": [
+   0.002,
+   0.305
+  ],
+  "block_bound_2.5%": -0.094,
+  "trim_1_99": 0.015,
+  "drop_top20_tickers": -0.022,
+  "drop_top50_tickers": -0.168,
+  "equal_per_day": 0.144,
+  "MINE": 0.193,
+  "VERIFY": 0.112,
+  "years_pos": "9/18"
+ },
+ "... HOLDOUT 2022-26": {
+  "n": 26141,
+  "mean": 0.437,
+  "median": -1.526,
+  "day_CI95": [
+   0.063,
+   0.807
+  ],
+  "block_bound_2.5%": -0.27,
+  "trim_1_99": 0.174,
+  "drop_top20_tickers": -0.13,
+  "drop_top50_tickers": -0.664,
+  "equal_per_day": 0.636,
+  "MINE": NaN,
+  "VERIFY": NaN,
+  "years_pos": "4/5"
+ },
+ "REP vs no REP inside RS+GREEN, NOT at the floor": {
+  "n": 602796,
+  "mean": 0.04,
+  "median": -1.06,
+  "day_CI95": [
+   -0.016,
+   0.096
+  ],
+  "block_bound_2.5%": -0.064,
+  "trim_1_99": -0.082,
+  "drop_top20_tickers": -0.06,
+  "drop_top50_tickers": -0.157,
+  "equal_per_day": 0.004,
+  "MINE": 0.006,
+  "VERIFY": 0.072,
+  "years_pos": "9/18"
+ },
+ "REP via L34/T9 only vs no REP (RS+GREEN+FLOOR)": {
+  "n": 80306,
+  "mean": 0.205,
+  "median": -1.061,
+  "day_CI95": [
+   0.028,
+   0.374
+  ],
+  "block_bound_2.5%": -0.081,
+  "trim_1_99": 0.068,
+  "drop_top20_tickers": 0.002,
+  "drop_top50_tickers": -0.175,
+  "equal_per_day": 0.272,
+  "MINE": 0.247,
+  "VERIFY": 0.16,
+  "years_pos": "11/18"
+ },
+ "REP that needs L43 vs no REP (RS+GREEN+FLOOR)": {
+  "n": 29016,
+  "mean": 0.015,
+  "median": -0.866,
+  "day_CI95": [
+   -0.214,
+   0.233
+  ],
+  "block_bound_2.5%": -0.308,
+  "trim_1_99": -0.135,
+  "drop_top20_tickers": -0.24,
+  "drop_top50_tickers": -0.468,
+  "equal_per_day": -0.203,
+  "MINE": 0.052,
+  "VERIFY": -0.03,
+  "years_pos": "10/18"
+ }
+}

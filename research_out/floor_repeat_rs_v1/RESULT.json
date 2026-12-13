@@ -1,0 +1,742 @@
+{
+ "seal": "abbdc935d6da40e2",
+ "counts": {
+  "FULL": 194561,
+  "FULL_in_decision_window": 155566,
+  "control_pool": 2056730,
+  "H2_cell_coverage_%": 98.8
+ },
+ "H1_FULL_vs_MARKET": {
+  "first_test_MINE": 0.227,
+  "n_MINE": 77877,
+  "STOP": false,
+  "MINE": {
+   "n": 77877,
+   "days": 2142,
+   "tickers": 4073,
+   "mean": 0.227,
+   "median": -1.789,
+   "CI95": [
+    0.014,
+    0.43
+   ],
+   "equal_per_day": 0.159
+  },
+  "VERIFY": {
+   "n": 77689,
+   "days": 2188,
+   "tickers": 4402,
+   "mean": 0.641,
+   "median": -1.173,
+   "CI95": [
+    0.466,
+    0.827
+   ],
+   "equal_per_day": 0.7
+  },
+  "HOLDOUT_2022_26": {
+   "n": 35686,
+   "days": 1145,
+   "tickers": 2646,
+   "mean": 1.644,
+   "median": -1.942,
+   "CI95": [
+    1.311,
+    1.968
+   ],
+   "equal_per_day": 1.732
+  },
+  "verdict_v3": {
+   "n": 155566,
+   "days": 4330,
+   "tickers": 6236,
+   "raw_mean": 1.407,
+   "raw_median": -0.103,
+   "up": 49.7,
+   "mkt_mean": 0.434,
+   "mkt_median": -1.503,
+   "a2_mean": 0.497,
+   "block_bound": 0.038,
+   "day_bound": 0.286,
+   "years_sign": "12/18",
+   "max_year_share": 0.185,
+   "eras": [
+    {
+     "era": "2004-07",
+     "n": 35628,
+     "days": 942,
+     "mkt": 0.87,
+     "raw": 1.865,
+     "raw_median": 0.917,
+     "up": 52.9,
+     "state": "works"
+    },
+    {
+     "era": "2008-12",
+     "n": 42249,
+     "days": 1200,
+     "mkt": -0.316,
+     "raw": -0.44,
+     "raw_median": -3.983,
+     "up": 43.8,
+     "state": "against"
+    },
+    {
+     "era": "2013-17",
+     "n": 45614,
+     "days": 1242,
+     "mkt": 0.663,
+     "raw": 2.239,
+     "raw_median": 1.419,
+     "up": 54.6,
+     "state": "works"
+    },
+    {
+     "era": "2018-21",
+     "n": 32075,
+     "days": 946,
+     "mkt": 0.611,
+     "raw": 2.148,
+     "raw_median": -1.211,
+     "up": 47.0,
+     "state": "works"
+    },
+    {
+     "era": "2022-26",
+     "n": 0
+    }
+   ],
+   "works_in": [
+    "2004-07",
+    "2013-17",
+    "2018-21"
+   ],
+   "against_in": [
+    "2008-12"
+   ],
+   "flags": [
+    "works only in some eras"
+   ],
+   "verdict": "SUPPORTED (eras: 2004-07, 2013-17, 2018-21)"
+  },
+  "verdict": "SUPPORTED",
+  "yearly": {
+   "2004": [
+    6078,
+    0.72
+   ],
+   "2005": [
+    11028,
+    1.64
+   ],
+   "2006": [
+    9295,
+    -0.15
+   ],
+   "2007": [
+    9227,
+    1.08
+   ],
+   "2008": [
+    12767,
+    -0.19
+   ],
+   "2009": [
+    8288,
+    -2.54
+   ],
+   "2010": [
+    8102,
+    -0.12
+   ],
+   "2011": [
+    8537,
+    0.98
+   ],
+   "2012": [
+    4555,
+    0.59
+   ],
+   "2013": [
+    7772,
+    1.47
+   ],
+   "2014": [
+    8151,
+    -0.13
+   ],
+   "2015": [
+    10220,
+    1.2
+   ],
+   "2016": [
+    9521,
+    -0.36
+   ],
+   "2017": [
+    9950,
+    1.11
+   ],
+   "2018": [
+    10757,
+    0.05
+   ],
+   "2019": [
+    6916,
+    0.55
+   ],
+   "2020": [
+    6455,
+    0.91
+   ],
+   "2021": [
+    7947,
+    1.19
+   ]
+  },
+  "bands": {
+   "<21": {
+    "n": 35916,
+    "days": 4068,
+    "tickers": 3256,
+    "mean": 0.813,
+    "median": -2.166,
+    "CI95": [
+     0.551,
+     1.074
+    ],
+    "equal_per_day": 0.886
+   },
+   "21-89": {
+    "n": 98692,
+    "days": 4269,
+    "tickers": 4717,
+    "mean": 0.399,
+    "median": -1.249,
+    "CI95": [
+     0.25,
+     0.545
+    ],
+    "equal_per_day": 0.429
+   },
+   ">=89": {
+    "n": 20958,
+    "days": 3622,
+    "tickers": 1528,
+    "mean": -0.049,
+    "median": -1.546,
+    "CI95": [
+     -0.331,
+     0.243
+    ],
+    "equal_per_day": -0.162
+   }
+  },
+  "top20_tickers_removed_mean": 0.287,
+  "win_%": 49.7,
+  "raw_mean_%": 1.407,
+  "raw_median_%": -0.103
+ },
+ "H2_FULL_vs_RS_GREEN": {
+  "first_test_MINE": 0.353,
+  "n_MINE": 76772,
+  "STOP": false,
+  "MINE": {
+   "n": 76772,
+   "days": 2135,
+   "tickers": 4057,
+   "mean": 0.353,
+   "median": -1.422,
+   "CI95": [
+    0.213,
+    0.494
+   ],
+   "equal_per_day": 0.321
+  },
+  "VERIFY": {
+   "n": 76747,
+   "days": 2186,
+   "tickers": 4389,
+   "mean": 0.134,
+   "median": -1.326,
+   "CI95": [
+    -0.026,
+    0.296
+   ],
+   "equal_per_day": 0.037
+  },
+  "HOLDOUT_2022_26": {
+   "n": 35399,
+   "days": 1138,
+   "tickers": 2644,
+   "mean": 0.858,
+   "median": -1.869,
+   "CI95": [
+    0.576,
+    1.134
+   ],
+   "equal_per_day": 0.885
+  },
+  "verdict_v3": {
+   "n": 153519,
+   "days": 4321,
+   "tickers": 6215,
+   "raw_mean": 0.243,
+   "raw_median": -1.377,
+   "up": 44.3,
+   "mkt_mean": 0.243,
+   "mkt_median": -1.377,
+   "a2_mean": null,
+   "block_bound": 0.035,
+   "day_bound": 0.136,
+   "years_sign": "14/18",
+   "max_year_share": 0.195,
+   "eras": [
+    {
+     "era": "2004-07",
+     "n": 35256,
+     "days": 941,
+     "mkt": 0.405,
+     "raw": 0.405,
+     "raw_median": -1.237,
+     "up": 46.3,
+     "state": "works"
+    },
+    {
+     "era": "2008-12",
+     "n": 41516,
+     "days": 1194,
+     "mkt": 0.309,
+     "raw": 0.309,
+     "raw_median": -1.562,
+     "up": 41.3,
+     "state": "works"
+    },
+    {
+     "era": "2013-17",
+     "n": 45047,
+     "days": 1242,
+     "mkt": 0.189,
+     "raw": 0.189,
+     "raw_median": -0.878,
+     "up": 46.7,
+     "state": "works"
+    },
+    {
+     "era": "2018-21",
+     "n": 31700,
+     "days": 944,
+     "mkt": 0.055,
+     "raw": 0.055,
+     "raw_median": -2.014,
+     "up": 42.5,
+     "state": "flat"
+    },
+    {
+     "era": "2022-26",
+     "n": 0
+    }
+   ],
+   "works_in": [
+    "2004-07",
+    "2008-12",
+    "2013-17"
+   ],
+   "against_in": [],
+   "flags": [
+    "works only in some eras"
+   ],
+   "verdict": "SUPPORTED (eras: 2004-07, 2008-12, 2013-17)"
+  },
+  "verdict": "SUPPORTED",
+  "yearly": {
+   "2004": [
+    6002,
+    0.43
+   ],
+   "2005": [
+    10933,
+    0.82
+   ],
+   "2006": [
+    9218,
+    0.43
+   ],
+   "2007": [
+    9103,
+    -0.15
+   ],
+   "2008": [
+    12589,
+    -0.08
+   ],
+   "2009": [
+    8148,
+    0.55
+   ],
+   "2010": [
+    7966,
+    0.5
+   ],
+   "2011": [
+    8386,
+    0.62
+   ],
+   "2012": [
+    4427,
+    0.04
+   ],
+   "2013": [
+    7679,
+    0.31
+   ],
+   "2014": [
+    7986,
+    0.02
+   ],
+   "2015": [
+    10142,
+    0.16
+   ],
+   "2016": [
+    9365,
+    0.24
+   ],
+   "2017": [
+    9875,
+    0.21
+   ],
+   "2018": [
+    10632,
+    -0.25
+   ],
+   "2019": [
+    6828,
+    -0.57
+   ],
+   "2020": [
+    6325,
+    0.66
+   ],
+   "2021": [
+    7915,
+    0.52
+   ]
+  },
+  "bands": {
+   "<21": {
+    "n": 35289,
+    "days": 4011,
+    "tickers": 3245,
+    "mean": -0.203,
+    "median": -2.49,
+    "CI95": [
+     -0.431,
+     0.024
+    ],
+    "equal_per_day": -0.307
+   },
+   "21-89": {
+    "n": 98406,
+    "days": 4263,
+    "tickers": 4712,
+    "mean": 0.344,
+    "median": -1.151,
+    "CI95": [
+     0.224,
+     0.467
+    ],
+    "equal_per_day": 0.307
+   },
+   ">=89": {
+    "n": 19824,
+    "days": 3402,
+    "tickers": 1516,
+    "mean": 0.54,
+    "median": -0.709,
+    "CI95": [
+     0.25,
+     0.843
+    ],
+    "equal_per_day": 0.549
+   }
+  },
+  "top20_tickers_removed_mean": 0.096,
+  "win_%": 49.7,
+  "raw_mean_%": 1.409,
+  "raw_median_%": -0.098
+ },
+ "descriptive": {
+  "alone": {
+   "GREEN": {
+    "n": 5384596,
+    "days": 4510,
+    "tickers": 10460,
+    "mean": 0.016,
+    "median": -1.639,
+    "CI95": [
+     -0.01,
+     0.041
+    ],
+    "equal_per_day": -0.05
+   },
+   "FLOOR": {
+    "n": 2877073,
+    "days": 4493,
+    "tickers": 9161,
+    "mean": -0.005,
+    "median": -2.114,
+    "CI95": [
+     -0.05,
+     0.039
+    ],
+    "equal_per_day": 0.02
+   },
+   "REP": {
+    "n": 4115412,
+    "days": 4493,
+    "tickers": 8117,
+    "mean": 0.122,
+    "median": -1.477,
+    "CI95": [
+     0.104,
+     0.139
+    ],
+    "equal_per_day": 0.075
+   },
+   "RS": {
+    "n": 3524207,
+    "days": 4449,
+    "tickers": 7857,
+    "mean": 0.343,
+    "median": -1.401,
+    "CI95": [
+     0.29,
+     0.396
+    ],
+    "equal_per_day": 0.33
+   },
+   "all ok rows": {
+    "n": 10833344,
+    "days": 4512,
+    "tickers": 10615,
+    "mean": 0.001,
+    "median": -1.732,
+    "CI95": [
+     0.0,
+     0.001
+    ],
+    "equal_per_day": -0.003
+   }
+  },
+  "pairs_with_RS": {
+   "RS & GREEN (the H2 pool incl. FULL)": {
+    "n": 1783107,
+    "days": 4444,
+    "tickers": 7781,
+    "mean": 0.336,
+    "median": -1.352,
+    "CI95": [
+     0.273,
+     0.4
+    ],
+    "equal_per_day": 0.263
+   },
+   "RS & FLOOR": {
+    "n": 681557,
+    "days": 4431,
+    "tickers": 7262,
+    "mean": 0.301,
+    "median": -1.757,
+    "CI95": [
+     0.209,
+     0.389
+    ],
+    "equal_per_day": 0.346
+   },
+   "RS & REP": {
+    "n": 1365566,
+    "days": 4429,
+    "tickers": 6881,
+    "mean": 0.411,
+    "median": -1.178,
+    "CI95": [
+     0.353,
+     0.468
+    ],
+    "equal_per_day": 0.361
+   }
+  },
+  "leave_one_out": {
+   "not GREEN (red day), rest true": {
+    "arm": {
+     "n": 143019,
+     "days": 4342,
+     "tickers": 6156,
+     "mean": 0.372,
+     "median": -1.479,
+     "CI95": [
+      0.229,
+      0.51
+     ],
+     "equal_per_day": 0.401
+    },
+    "FULL_minus_it": {
+     "diff": 0.062,
+     "CI95": [
+      -0.1,
+      0.217
+     ],
+     "MINE": 0.08,
+     "VERIFY": 0.04
+    }
+   },
+   "not FLOOR, rest true": {
+    "arm": {
+     "n": 627459,
+     "days": 4394,
+     "tickers": 6772,
+     "mean": 0.421,
+     "median": -1.062,
+     "CI95": [
+      0.354,
+      0.489
+     ],
+     "equal_per_day": 0.274
+    },
+    "FULL_minus_it": {
+     "diff": 0.013,
+     "CI95": [
+      -0.13,
+      0.142
+     ],
+     "MINE": 0.143,
+     "VERIFY": -0.091
+    }
+   },
+   "not REP, rest true": {
+    "arm": {
+     "n": 148330,
+     "days": 4364,
+     "tickers": 6775,
+     "mean": 0.226,
+     "median": -1.974,
+     "CI95": [
+      0.09,
+      0.361
+     ],
+     "equal_per_day": 0.09
+    },
+    "FULL_minus_it": {
+     "diff": 0.208,
+     "CI95": [
+      0.072,
+      0.343
+     ],
+     "MINE": 0.268,
+     "VERIFY": 0.127
+    }
+   },
+   "not RS, rest true": {
+    "arm": {
+     "n": 485690,
+     "days": 4392,
+     "tickers": 7409,
+     "mean": 0.051,
+     "median": -1.902,
+     "CI95": [
+      -0.033,
+      0.137
+     ],
+     "equal_per_day": -0.012
+    },
+    "FULL_minus_it": {
+     "diff": 0.383,
+     "CI95": [
+      0.212,
+      0.551
+     ],
+     "MINE": -0.035,
+     "VERIFY": 0.753
+    }
+   }
+  },
+  "REP_L34_T9_only": {
+   "FULL_LT": {
+    "n": 114179,
+    "days": 4302,
+    "tickers": 5988,
+    "mean": 0.453,
+    "median": -1.658,
+    "CI95": [
+     0.296,
+     0.612
+    ],
+    "equal_per_day": 0.35
+   },
+   "FULL_LT_HOLDOUT": {
+    "n": 24029,
+    "days": 1139,
+    "tickers": 2486,
+    "mean": 1.568,
+    "median": -2.395,
+    "CI95": [
+     1.247,
+     1.893
+    ],
+    "equal_per_day": 1.67
+   },
+   "FULL_LT_minus_RS_GREEN_not_FULL_LT": {
+    "diff": 0.125,
+    "CI95": [
+     -0.021,
+     0.271
+    ],
+    "MINE": 0.222,
+    "VERIFY": 0.024
+   }
+  },
+  "FULL_A2": {
+   "n": 155566,
+   "days": 4330,
+   "tickers": 6236,
+   "mean": 0.497,
+   "median": -1.467,
+   "CI95": [
+    0.369,
+    0.618
+   ],
+   "equal_per_day": 0.557
+  },
+  "FULL_raw": {
+   "n": 155566,
+   "days": 4330,
+   "tickers": 6236,
+   "mean": 1.407,
+   "median": -0.103,
+   "CI95": [
+    1.046,
+    1.762
+   ],
+   "equal_per_day": 1.546
+  },
+  "HOLDOUT_FULL_minus_RS_GREEN": {
+   "diff": 0.757,
+   "CI95": [
+    0.454,
+    1.069
+   ],
+   "MINE": NaN,
+   "VERIFY": NaN
+  }
+ },
+ "final": {
+  "H1_FULL_vs_MARKET": {
+   "verdict": "SUPPORTED"
+  },
+  "H2_FULL_vs_RS_GREEN": {
+   "verdict": "SUPPORTED"
+  },
+  "note": "H1_FULL_vs_MARKET: pooled 0.434, block bound 0.038; H2_FULL_vs_RS_GREEN: pooled 0.243, block bound 0.035"
+ }
+}

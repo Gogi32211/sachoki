@@ -1714,6 +1714,21 @@
   }
  },
  {
+  "dir": "floor_repeat_rs_v1",
+  "name": "FLOOR_REPEAT_RS_V1",
+  "sealed": "2026-12-14",
+  "seal": "abbdc935d6da40e2",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 2,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_FULL_vs_MARKET": "SUPPORTED",
+   "H2_FULL_vs_RS_GREEN": "SUPPORTED"
+  }
+ },
+ {
   "dir": "fly_bd_v1",
   "name": "fly_bd_v1",
   "sealed": "",
