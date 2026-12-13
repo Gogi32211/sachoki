@@ -163,3 +163,34 @@ By era, 0 → 5: 0.70 → 2.46 / 0.70 → 1.57 / 0.64 → 1.69.
 - **Earnings coverage.** earn_timing HIGH / MEDIUM only; 8 % of days are within 10 bars after a reaction.
 - **Multiple comparisons.** Marks were screened from 3,720 mark × window rows. The stable filter (same side in all three eras) limits but does not remove chance.
 - **Next step (needs a plan):** a money test of the real-time ladder on unseen ranks 501-2000 (2004-21) and/or a sealed forward.
+
+### Trade check after the user's remark (2026-12-13, post-hoc, inline computation on data/anchors.npz + the stitched frame)
+"The gray look-alikes also end in profit; add a stop." The look-alikes were selected as lows whose next 5 closes did not go lower.
+
+| look-alikes | result |
+|---|---|
+| t0 close → day 25 (hindsight) | median +5.7 % |
+| of which the first 5 days | **+5.2 %** (= the selection itself) |
+
+Real trade: buy the t0+6 open, stop at the lowest low of t0 … t0+5, exit at the t0+25 close or the stop.
+
+| | mean | median | win | mean R |
+|---|---|---|---|---|
+| look-alikes | **−1.04 %** | −2.68 % | 37 % | −0.08 |
+| big moves | +15.9 % | | 81 % | |
+| real-world mix (1.44 % big) | −0.79 % | | | −0.05 |
+
+Look-alikes by era: −0.37 / −1.02 / −1.85 %.
+
+By quiet-axes count (look-alike mean / win; real-world mix):
+
+| axes | look-alike mean | win | real-world mix |
+|---|---|---|---|
+| 0 | −0.69 % | 39 % | −0.54 % |
+| 1 | −0.76 % | 38 % | −0.55 % |
+| 2 | −1.04 % | 37 % | −0.78 % |
+| 3 | −1.35 % | 35 % | −1.04 % |
+| 4 | −2.34 % | 32 % | −1.90 % |
+| 5 | −3.53 % | 26 % | −2.96 % |
+
+**More quiet axes = more big moves AND a worse trade.** The tail grows, the body sinks (tight stops in calm regimes, deep-below-high names keep rolling over). A lottery profile, like P55 big-growth.
