@@ -250,8 +250,9 @@ def _scan(min_price: float, min_avg_vol10: float) -> dict:
             # 2026-12-15 (user ✅ "chamowie 50-mde"): K0 / SMX scored 80 / 78 on the July 5-yr raw path-sim
             # (+1.74 / +1.52, no same-day control). MTF_TANGLE_V1 (seal 8d47578a2b6ad60c, 2004-21) read both
             # NEGATIVE vs same-day matched stocks after 2012 (K0 +0.30 / -0.55 / -0.40, SMX +0.21 / -0.42 / -0.37)
-            # → both scored like the rest (50). ORANGE untested on 20 years, unchanged.
-            base = 62 if "ORANGE" in fired else 50
+            # → both scored like the rest (50). MTF_ORANGE_V1 (seal a2b78740041c6e3c): ORANGE / LL / UP / UPUP all STOP on
+            # 2004-12 (−0.11 / −0.13 / −0.15 / +0.13) → ORANGE 62 → 50 too (user ✅ 2026-12-15). Every variant is display only.
+            base = 50
             rows.append({"ticker": tk, "universe": str(d["universe"]),
                          "close": round(price, 2), "price": round(price, 2),
                          "rsi": round(float(d["rsi"]), 0) if pd.notna(d["rsi"]) else None,
@@ -267,7 +268,7 @@ def _scan(min_price: float, min_avg_vol10: float) -> dict:
                          "15m+1H+4H EMA(9/20/50/200) geometry, Daily RSI/vol base, completed "
                          "session-anchored bars. ⛔ MTF_TANGLE_V1 (2004-21, 2026-12-15): K0 and SMX lose to same-day "
                          "matched stocks after 2012 (K0 −0.55 / SMX −0.42 pp in 2013-21, −0.40 / −0.37 in 2022-26); "
-                         "worked only 2008-12. Display only — not an edge.")}
+                         "worked only 2008-12; ORANGE / LL / UP / UPUP STOP on 2004-12 (MTF_ORANGE_V1). Display only — not an edge.")}
     try:
         with open(_CACHE_PATH, "w") as f:
             json.dump(out, f)
