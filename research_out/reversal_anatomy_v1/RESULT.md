@@ -157,4 +157,11 @@ class "green, heavier volume, no new high" as the least-late turn bar (small, un
   candidates, not findings. 2022-26 is in-sample for most lake marks.
 - The label is strict (+3 ATR before any close under the zone low); a looser label would raise the base rate, not create a
   separation that the atlas does not show.
+- **Scope of "all signals" (user's question 2026-12-14, checked).** H3 used the lake atoms with 20-year history only. NOT in the
+  model: the Superchart rows TZ 4H / TZ 1H (intraday T/Z codes with ↑ ↓ arrows; app store from 2025-06, research
+  `tz_arrows_intra` 2004-26), TZ W / TZ M (store from 2018), the daily ↑ ↓ arrows themselves (store from 2021; they are a
+  score of lake atoms that WERE in the model), prod-only atoms (EDGEP, ⚖️, 🧩LS, 🏅, CONF20), and the FURIE rows. Lower-timeframe
+  information that WAS in: 1H / 4H reversal today (△ ▲), MTF echo, turn echo, 🔄1H / 🔄30m, 💥15m / 30m / 1H, 🎨15m, ▽△ anatomy
+  (1H shape + 15m absorption) — together about 5 % of the model's gain. So the H3 sentence reads "every 20-year daily-lake
+  signal", and whether 4H / 1H arrows around a daily bottom zone separate real from failed lows is NOT answered here.
 - No live rule changed.
