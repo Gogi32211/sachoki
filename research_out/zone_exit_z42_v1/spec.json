@@ -1,0 +1,79 @@
+{
+ "name": "ZONE_EXIT_Z42_V1",
+ "sealed": "2026-12-14",
+ "protocol": "Protocol v3 measuring unit (Book21 stitched frame; M = market excess with the Book exit); SPEC.md",
+ "question": "The user (2026-12-14): look further at the zone created by Z4 / Z2 bars (with EDGE + row score A >= 20) and study the exit from it. Which side does price leave the zone, and does the exit pay?",
+ "data": "Book21 stitched frame; rows = liquid-500 EVAL rows (>=60 bars, no close step >35 % into t-19..t) with code Z4 or Z2 (lake sig_z4 / sig_z2, one-hot), dates <= 2021-12-31 (the EDGE hist atoms end there; there is no 2022-26 window). research_out/zone_exit_z42_v1/features.py -> data/rows.parquet (no outcome).",
+ "features": {
+  "ZONE": "[low[t], high[t]] of the signal bar",
+  "edgeA": "any lake EDGE:* fire on t AND row score A[t] >= 20 (data/hist/row_score_hist.parquet + data/row_score.parquet)",
+  "ordinary": "the other Z4 / Z2 rows (control)",
+  "EXIT": "computed in test.py only, strictly forward: the first close in t+1..t+20 above high[t] (up exit, y=1) or below low[t] (down exit, y=0); no exit = unknown (left out)",
+  "ENTRY_for_money": "the open after the exit bar (Book21 entry for the exit bar's own row); Book exit; M = market excess",
+  "false_break": "descriptive: one of the next 3 closes after the exit is back inside the zone"
+ },
+ "base": "H1 label and H2 money residualised on additive day effects (H1: the event date, H2: the exit date) and cell effects: year x ATR quintile x price band x pos20 bucket x 10-bar range/ATR bucket x zone width/ATR bucket x close position inside the zone x code (Z4/Z2). The close position and the width are in the cell because the walk starts at the close and a close near the zone's low exits down more easily (the lesson of the parent studies' reviews).",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "purge": "Book21 in_window (H2 by the exit row)",
+  "decision": "pooled MINE + VERIFY"
+ },
+ "tests": {
+  "H1_edgeA_zone_exits_up_more": "P(up exit) of edgeA zones minus ordinary Z4 / Z2 zones; side +",
+  "H2_up_exit_entry_pays": "M of the entry after an UP exit, edgeA minus ordinary; side +",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "H1: STOP (final NULL) when the MINE difference < +0.05. H2: STOP when the MINE difference < +0.19 pp.",
+ "first_test_min_diff": 0.05,
+ "first_test_min_money": 0.19,
+ "bar": "H1 SUPPORTED = pooled difference >= +0.05 AND block-bootstrap lower bound > 0 AND MINE > 0 AND VERIFY > 0 AND >= 200 days AND >= 100 tickers in the arm; WEAK = >= +0.025 AND day bound > 0. H2 the same with +0.19 pp (WEAK +0.095).",
+ "descriptive": [
+  "exit profile: exits %, up-exit share, exit within 1 bar, median bars to exit, false breaks, for edgeA / ordinary / Z4 / Z2",
+  "H1 and H2 per code",
+  "long after a DOWN exit",
+  "by band and era"
+ ],
+ "census": {
+  "rows": 261757,
+  "edgeA": {
+   "2004-12": 14837,
+   "2013-21": 12438
+  },
+  "ordinary": {
+   "2004-12": 121499,
+   "2013-21": 112983
+  },
+  "edgeA_Z4": {
+   "2004-12": 2210,
+   "2013-21": 2399
+  },
+  "edgeA_Z2": {
+   "2004-12": 12627,
+   "2013-21": 10039
+  },
+  "ordinary_Z4": {
+   "2004-12": 46737,
+   "2013-21": 45669
+  },
+  "ordinary_Z2": {
+   "2004-12": 74762,
+   "2013-21": 67314
+  },
+  "edgeA_tickers": 1399,
+  "edgeA_days": 3422
+ },
+ "pre_seal_review": "no independent agent this time (helpers, residualisation and verdict code reviewed in the parent studies; the zone-exit function is short). Self-check added the close-in-zone and width terms to the cell. The contract warning 'green constant' is the Z codes being always red.",
+ "seed": 20261214,
+ "inputs_sha256": {
+  "zone_exit_z42_v1/features.py": "442118e70129c5f0",
+  "zone_exit_z42_v1/data/rows.parquet": "103160c5fbef92a8"
+ }
+}
