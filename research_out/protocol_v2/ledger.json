@@ -1579,6 +1579,21 @@
   "verdicts": {}
  },
  {
+  "dir": "ema200_retest_v1",
+  "name": "EMA200_RETEST_V1",
+  "sealed": "2026-12-15",
+  "seal": "5f4d545257d42f63",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 1,
+  "source": "final",
+  "verdicts": {
+   "H1_V2UP_vs_UPTREND": "NULL (first-test STOP)",
+   "H2_V2UP_vs_V2FLAT": "WEAK"
+  }
+ },
+ {
   "dir": "ema34_89_v1",
   "name": "EMA34_89_V1",
   "sealed": "2026-11-09",
