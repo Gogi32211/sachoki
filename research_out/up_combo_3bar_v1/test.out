@@ -1,0 +1,42 @@
+[   56s] rows 2788545 | label known 2182005 | P(up) % 54.31 | by window {'MINE': 1083733, 'VERIFY': 1081085, 'HOLDOUT': 565290}
+[   78s] REAL singles with a positive t 1545 | kept t-2 / t-1 / t: 40 40 40
+[   85s] REAL candidates evaluated 939 | passing the MINE filters 199
+[   89s] REAL C01 NULL T|UV3|uv3≥30 @p2 ∧ T|UV3|uv3≥30 @p ∧ close_suffix:O @t | MINE 4.61 | VERIFY 0.0055 | HOLD 0.0031
+[   91s] REAL C02 NULL v4:ovdmap_cd60 @p2 ∧ T|💥15m|peak<2.5 @p ∧ T|UV3|uv3≥30 @t | MINE 5.27 | VERIFY -0.0037 | HOLD None
+[   94s] REAL C03 NULL v4:ovdmap_cd60 @p2 ∧ T|UV3|uv3≥30 @p ∧ v4:ovdmap_cd30 @t | MINE 3.59 | VERIFY 0.0054 | HOLD 0.0117
+[   96s] REAL C04 NULL v4:ovdmap_cd60 @p2 ∧ bar_line5:VR-PS-R2L @p ∧ T|UDN★|lbal_colour=RED @t | MINE 3.59 | VERIFY 0.0093 | HOLD 0.0
+[   99s] REAL C05 NULL v4:ovdmap_cd60 @p2 ∧ T|UV3|uv3≥30 @p ∧ close_suffix:O @t | MINE 4.0 | VERIFY 0.0083 | HOLD 0.011
+[  103s] REAL C06 NULL T|UV3|uv3≥30 @p2 ∧ v4:ovdmap_cd30 @p ∧ close_suffix:O @t | MINE 4.36 | VERIFY 0.0025 | HOLD -0.0041
+[  105s] REAL C07 NULL v4:ovdmap_cd30 @p2 ∧ T|UV3|uv3≥30 @p ∧ T|UV3|uv3≥30 @t | MINE 3.56 | VERIFY 0.0036 | HOLD 0.011
+[  108s] REAL C08 NULL T|UV3|uv3≥30 @p2 ∧ v4:x_vol7_sg3 @p ∧ T|UV3|uv3≥30 @t | MINE 3.79 | VERIFY 0.0051 | HOLD 0.0086
+[  111s] REAL C09 NULL T|UV3|uv3≥30 @p2 ∧ T|UDN★|lbal_all_udn_c=D @p ∧ T|UV3|uv3≥30 @t | MINE 3.67 | VERIFY 0.0014 | HOLD 0.0022
+[  114s] REAL C10 NULL v4:ovdmap_cd60 @p2 ∧ bar_line5:VR-PS-R2L @p ∧ v4:ovdmap_cd30 @t | MINE 3.33 | VERIFY 0.0143 | HOLD -0.0037
+[  114s] placebo label coverage % 87.4
+[  131s] PLACEBO singles with a positive t 1913 | kept t-2 / t-1 / t: 40 40 40
+[  136s] PLACEBO candidates evaluated 536 | passing the MINE filters 3
+[  137s] PLACEBO C01 NULL l_sig:L5 @p2 ∧ v4:_cross2 @p ∧ T|UDN★|lbal_all_udn=N @t | MINE 3.14 | VERIFY 0.003 | HOLD -0.002
+[  137s] PLACEBO C02 NULL P:ret5=3 @p2 ∧ v4:d_cd_bull @p ∧ T|💥1H|C>1.3× norm @t | MINE 3.24 | VERIFY 0.0027 | HOLD 0.0161
+[  138s] PLACEBO C03 NULL v4:_cross2 @p2 ∧ v4:ve_r @p ∧ T|L-VX|lvx_lv1h=0 @t | MINE 3.21 | VERIFY 0.0103 | HOLD 0.0034
+{
+ "supported": 0,
+ "weak": 0,
+ "placebo": {
+  "singles_positive": 1913,
+  "singles_kept": 120,
+  "candidates": 536,
+  "passing_MINE_filters": 3,
+  "n_supported": 0,
+  "n_weak": 0,
+  "frozen_VERIFY_effects_pp": [
+   0.3,
+   0.27,
+   1.03
+  ],
+  "frozen_MINE_effects_pp": [
+   3.14,
+   3.24,
+   3.21
+  ]
+ }
+}
+[  138s] done
