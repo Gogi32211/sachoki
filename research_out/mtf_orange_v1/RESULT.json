@@ -1,0 +1,261 @@
+{
+ "seal": "a2b78740041c6e3c",
+ "H1_ORANGE": {
+  "n_arm": 113762,
+  "n_with_cell": 113748,
+  "n_control": 11697925,
+  "first_test_MINE": -0.113,
+  "STOP": true,
+  "MINE": {
+   "n": 41557,
+   "days": 2013,
+   "tickers": 4099,
+   "mean": -0.113,
+   "median": -2.163,
+   "CI95": [
+    -0.312,
+    0.09
+   ],
+   "equal_per_day": -0.125
+  },
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H2_LL": {
+  "n_arm": 62119,
+  "n_with_cell": 62107,
+  "n_control": 11831933,
+  "first_test_MINE": -0.125,
+  "STOP": true,
+  "MINE": {
+   "n": 23052,
+   "days": 1837,
+   "tickers": 3885,
+   "mean": -0.125,
+   "median": -1.564,
+   "CI95": [
+    -0.332,
+    0.084
+   ],
+   "equal_per_day": -0.173
+  },
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H3_UP": {
+  "n_arm": 210650,
+  "n_with_cell": 210583,
+  "n_control": 11629886,
+  "first_test_MINE": -0.148,
+  "STOP": true,
+  "MINE": {
+   "n": 76548,
+   "days": 2040,
+   "tickers": 4415,
+   "mean": -0.148,
+   "median": -1.52,
+   "CI95": [
+    -0.284,
+    -0.015
+   ],
+   "equal_per_day": -0.36
+  },
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H4_UPUP": {
+  "n_arm": 15979,
+  "n_with_cell": 15977,
+  "n_control": 11883561,
+  "first_test_MINE": 0.133,
+  "STOP": true,
+  "MINE": {
+   "n": 5848,
+   "days": 1272,
+   "tickers": 2619,
+   "mean": 0.133,
+   "median": -1.882,
+   "CI95": [
+    -0.281,
+    0.534
+   ],
+   "equal_per_day": -0.557
+  },
+  "verdict": "NULL (first-test STOP)"
+ },
+ "descriptive": {
+  "raw_fixed_horizon (decision window)": {
+   "ORANGE episode": {
+    "20d": {
+     "n": 90142,
+     "up_%": 53.4,
+     "median_%": 0.7,
+     "mean_%": 0.44
+    },
+    "60d": {
+     "n": 89815,
+     "up_%": 53.6,
+     "median_%": 1.38,
+     "mean_%": 1.06
+    }
+   },
+   "LL episode": {
+    "20d": {
+     "n": 50370,
+     "up_%": 53.4,
+     "median_%": 0.58,
+     "mean_%": 0.43
+    },
+    "60d": {
+     "n": 49875,
+     "up_%": 55.2,
+     "median_%": 1.6,
+     "mean_%": 1.57
+    }
+   },
+   "UP episode": {
+    "20d": {
+     "n": 169739,
+     "up_%": 53.3,
+     "median_%": 0.5,
+     "mean_%": 0.44
+    },
+    "60d": {
+     "n": 167565,
+     "up_%": 54.8,
+     "median_%": 1.45,
+     "mean_%": 1.52
+    }
+   },
+   "UPUP episode": {
+    "20d": {
+     "n": 12689,
+     "up_%": 53.3,
+     "median_%": 0.72,
+     "mean_%": 0.6
+    },
+    "60d": {
+     "n": 12625,
+     "up_%": 53.5,
+     "median_%": 1.37,
+     "mean_%": 1.13
+    }
+   },
+   "covered rows": {
+    "20d": {
+     "n": 9556454,
+     "up_%": 53.8,
+     "median_%": 0.68,
+     "mean_%": 0.55
+    },
+    "60d": {
+     "n": 9483028,
+     "up_%": 55.0,
+     "median_%": 1.69,
+     "mean_%": 1.65
+    }
+   }
+  },
+  "Dec_Mar_vs_rest": {
+   "orange": [
+    -0.04,
+    -0.724
+   ],
+   "ll": [
+    0.099,
+    0.145
+   ],
+   "up": [
+    -0.158,
+    0.194
+   ],
+   "upup": [
+    0.359,
+    -0.503
+   ]
+  },
+  "HOLDOUT": {
+   "orange": {
+    "n": 20448,
+    "days": 934,
+    "tickers": 2726,
+    "mean": -0.539,
+    "median": -3.037,
+    "CI95": [
+     -0.93,
+     -0.161
+    ],
+    "equal_per_day": -1.117
+   },
+   "ll": {
+    "n": 10187,
+    "days": 884,
+    "tickers": 2589,
+    "mean": -0.236,
+    "median": -2.474,
+    "CI95": [
+     -0.615,
+     0.141
+    ],
+    "equal_per_day": -0.7
+   },
+   "up": {
+    "n": 35178,
+    "days": 940,
+    "tickers": 2949,
+    "mean": 0.19,
+    "median": -2.165,
+    "CI95": [
+     -0.049,
+     0.438
+    ],
+    "equal_per_day": -0.126
+   },
+   "upup": {
+    "n": 2810,
+    "days": 669,
+    "tickers": 1630,
+    "mean": -0.206,
+    "median": -2.759,
+    "CI95": [
+     -0.971,
+     0.532
+    ],
+    "equal_per_day": -0.742
+   }
+  },
+  "overlap_with_K0_%": {
+   "orange": 0.0,
+   "ll": 0.0,
+   "up": 0.0,
+   "upup": 0.0
+  }
+ },
+ "final": {
+  "H1_ORANGE": {
+   "verdict": "NULL (first-test STOP)",
+   "MINE": -0.113,
+   "VERIFY": null,
+   "pooled": null,
+   "block_bound": null
+  },
+  "H2_LL": {
+   "verdict": "NULL (first-test STOP)",
+   "MINE": -0.125,
+   "VERIFY": null,
+   "pooled": null,
+   "block_bound": null
+  },
+  "H3_UP": {
+   "verdict": "NULL (first-test STOP)",
+   "MINE": -0.148,
+   "VERIFY": null,
+   "pooled": null,
+   "block_bound": null
+  },
+  "H4_UPUP": {
+   "verdict": "NULL (first-test STOP)",
+   "MINE": 0.133,
+   "VERIFY": null,
+   "pooled": null,
+   "block_bound": null
+  }
+ }
+}

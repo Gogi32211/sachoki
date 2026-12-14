@@ -2910,6 +2910,23 @@
   }
  },
  {
+  "dir": "mtf_orange_v1",
+  "name": "MTF_ORANGE_V1",
+  "sealed": "2026-12-15",
+  "seal": "a2b78740041c6e3c",
+  "k": 4,
+  "n_verdicts": 4,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_ORANGE": "NULL (first-test STOP)",
+   "H2_LL": "NULL (first-test STOP)",
+   "H3_UP": "NULL (first-test STOP)",
+   "H4_UPUP": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "mtf_tangle_v1",
   "name": "MTF_TANGLE_V1",
   "sealed": "2026-12-15",
