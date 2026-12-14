@@ -1,0 +1,110 @@
+[   49s] anchors 556825 | label known 556502 | base rate % 16.26 | by window {'MINE': 217901, 'VERIFY': 205679, 'HOLDOUT': 120986}
+[   57s] H1 NULL (first-test STOP) {'n_top': 167797, 'n_bot': 27500, 'days': 2208, 'est': 0.9859, 'block_bound': 0.9513, 'CI95': [0.9513, 1.0251], 'day_bound': 0.9609} | money {'n_top': 167797, 'n_bot': 27500, 'days': 2208, 'est': -0.204, 'block_bound': -0.5363, 'CI95': [-0.5363, 0.1273], 'day_bound': -0.3984}
+[   73s] descriptive pairs done
+[   76s] placebo done 0.9825
+[  174s] model ALL (REVERSAL_ANATOMY_V1) fit (556825, 3079)
+[  270s] model ALL + TZ rows fit (556825, 3237)
+[  281s] geometry models fit
+[  382s] H2 NULL {'delta': 0.0016, 'block_bound': -0.0022, 'CI95': [-0.0022, 0.0054]}
+{
+ "first_test": {
+  "VERIFY_lift": 0.9859,
+  "min": 1.1,
+  "STOP": true
+ },
+ "H1_up_arrows_identify": {
+  "verdict": "NULL (first-test STOP)",
+  "VERIFY_lift": {
+   "n_top": 167797,
+   "n_bot": 27500,
+   "days": 2208,
+   "est": 0.9859,
+   "block_bound": 0.9513,
+   "CI95": [
+    0.9513,
+    1.0251
+   ],
+   "day_bound": 0.9609
+  },
+  "VERIFY_money": {
+   "n_top": 167797,
+   "n_bot": 27500,
+   "days": 2208,
+   "est": -0.204,
+   "block_bound": -0.5363,
+   "CI95": [
+    -0.5363,
+    0.1273
+   ],
+   "day_bound": -0.3984
+  },
+  "MINE_lift(in-sample for the arrow rules)": 0.9541,
+  "HOLDOUT_lift": 0.9286,
+  "HOLDOUT_money": 0.0259
+ },
+ "bottom_specific": {
+  "VERIFY_lift_anchor_minus_placebo": 0.0034
+ }
+}
+{
+ "verdict": "NULL",
+ "rows": {
+  "train_MINE": 215759,
+  "VERIFY": 205345,
+  "HOLDOUT": 116215
+ },
+ "VERIFY_delta_AUC": {
+  "delta": 0.0016,
+  "block_bound": -0.0022,
+  "CI95": [
+   -0.0022,
+   0.0054
+  ]
+ },
+ "HOLDOUT_delta_AUC": {
+  "delta": -0.0005,
+  "block_bound": -0.0055,
+  "CI95": [
+   -0.0055,
+   0.0032
+  ]
+ },
+ "VERIFY_geometry_plus_TZ_minus_geometry": {
+  "delta": 0.0027,
+  "block_bound": -0.0028,
+  "CI95": [
+   -0.0028,
+   0.0087
+  ]
+ },
+ "AUC": {
+  "MINE(in-sample)": {
+   "ALL": 0.7883,
+   "ALL + TZ rows": 0.7916,
+   "G0": 0.7168,
+   "G0 + TZ rows": 0.7357
+  },
+  "VERIFY": {
+   "ALL": 0.5923,
+   "ALL + TZ rows": 0.594,
+   "G0": 0.5857,
+   "G0 + TZ rows": 0.5884
+  },
+  "HOLDOUT": {
+   "ALL": 0.5835,
+   "ALL + TZ rows": 0.5829,
+   "G0": 0.5715,
+   "G0 + TZ rows": 0.5767
+  }
+ },
+ "tz_columns": 158,
+ "tz_gain_share_%": 6.09,
+ "tz_gain_by_row_%": {
+  "TZ 1D": 0.42,
+  "TZ 1H": 0.36,
+  "TZ 4H": 0.53,
+  "TZ M": 2.16,
+  "TZ W": 2.62
+ }
+}
+[  385s] done

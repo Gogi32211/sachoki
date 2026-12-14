@@ -164,4 +164,6 @@ class "green, heavier volume, no new high" as the least-late turn bar (small, un
   information that WAS in: 1H / 4H reversal today (△ ▲), MTF echo, turn echo, 🔄1H / 🔄30m, 💥15m / 30m / 1H, 🎨15m, ▽△ anatomy
   (1H shape + 15m absorption) — together about 5 % of the model's gain. So the H3 sentence reads "every 20-year daily-lake
   signal", and whether 4H / 1H arrows around a daily bottom zone separate real from failed lows is NOT answered here.
+  **Closed the same day:** the rows were added to the lake and tested in `research_out/reversal_anatomy_ltf_v1` — 0/2 NULL (↑ arrow on
+  4H / 1H: lift 0.986; the 158 TZ columns: Δ AUC +0.0016).
 - No live rule changed.

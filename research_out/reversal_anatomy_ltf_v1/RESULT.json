@@ -1,0 +1,1922 @@
+{
+ "study": "REVERSAL_ANATOMY_LTF_V1",
+ "seal": "792e1902e0df266f",
+ "alpha": 0.025,
+ "anchors": 556825,
+ "coverage_%": {
+  "MINE": {
+   "4H and 1H": 99.1,
+   "4H, 1H and 1D": 99.1
+  },
+  "VERIFY": {
+   "4H and 1H": 99.9,
+   "4H, 1H and 1D": 99.9
+  },
+  "HOLDOUT": {
+   "4H and 1H": 96.1,
+   "4H, 1H and 1D": 96.1
+  }
+ },
+ "arm_share_of_covered_%": {
+  "U3 (↑ on 4H or 1H in t-2..t)": 82.2,
+  "no arrow": 13.0,
+  "only ↓": 4.8
+ },
+ "H1_pairs": {
+  "name": "↑ arrow on TZ 4H or TZ 1H in t-2..t  vs  no 4H / 1H arrow",
+  "MINE": {
+   "n_arm": 179802,
+   "n_ctl": 26566,
+   "base_%": 15.37,
+   "raw_rate_arm_%": 15.28,
+   "raw_rate_ctl_%": 16.87,
+   "lift": {
+    "n_top": 179802,
+    "n_bot": 26566,
+    "days": 2216,
+    "est": 0.9541,
+    "block_bound": 0.9157,
+    "CI95": [
+     0.9157,
+     0.9937
+    ],
+    "day_bound": 0.927
+   },
+   "money": {
+    "n_top": 179802,
+    "n_bot": 26566,
+    "days": 2216,
+    "est": 0.1032,
+    "block_bound": -0.2096,
+    "CI95": [
+     -0.2096,
+     0.4194
+    ],
+    "day_bound": -0.0738
+   },
+   "M_arm_raw": 0.164,
+   "M_ctl_raw": 0.222,
+   "days_arm": 2213,
+   "tickers_arm": 1419
+  },
+  "VERIFY": {
+   "n_arm": 167797,
+   "n_ctl": 27500,
+   "base_%": 17.62,
+   "raw_rate_arm_%": 17.58,
+   "raw_rate_ctl_%": 18.31,
+   "lift": {
+    "n_top": 167797,
+    "n_bot": 27500,
+    "days": 2208,
+    "est": 0.9859,
+    "block_bound": 0.9513,
+    "CI95": [
+     0.9513,
+     1.0251
+    ],
+    "day_bound": 0.9609
+   },
+   "money": {
+    "n_top": 167797,
+    "n_bot": 27500,
+    "days": 2208,
+    "est": -0.204,
+    "block_bound": -0.5363,
+    "CI95": [
+     -0.5363,
+     0.1273
+    ],
+    "day_bound": -0.3984
+   },
+   "M_arm_raw": 0.239,
+   "M_ctl_raw": 0.552,
+   "days_arm": 2202,
+   "tickers_arm": 1354
+  },
+  "HOLDOUT": {
+   "n_arm": 94712,
+   "n_ctl": 15559,
+   "base_%": 15.51,
+   "raw_rate_arm_%": 15.57,
+   "raw_rate_ctl_%": 16.11,
+   "lift": {
+    "n_top": 94712,
+    "n_bot": 15559,
+    "days": 1171,
+    "est": 0.9286,
+    "block_bound": 0.8779,
+    "CI95": [
+     0.8779,
+     0.9796
+    ],
+    "day_bound": 0.8948
+   },
+   "money": {
+    "n_top": 94712,
+    "n_bot": 15559,
+    "days": 1171,
+    "est": 0.0259,
+    "block_bound": -0.6342,
+    "CI95": [
+     -0.6342,
+     0.6258
+    ],
+    "day_bound": -0.3234
+   },
+   "M_arm_raw": 0.828,
+   "M_ctl_raw": 0.958,
+   "days_arm": 1165,
+   "tickers_arm": 889
+  }
+ },
+ "first_test": {
+  "VERIFY_lift": 0.9859,
+  "min": 1.1,
+  "STOP": true
+ },
+ "arm_vs_market_VERIFY": {
+  "n": 167797,
+  "days": 2202,
+  "tickers": 1354,
+  "raw_mean": 2.038,
+  "raw_median": 1.378,
+  "up": 53.8,
+  "mkt_mean": 0.239,
+  "mkt_median": -0.778,
+  "a2_mean": null,
+  "block_bound": -0.285,
+  "day_bound": 0.069,
+  "years_sign": "3/9",
+  "max_year_share": 0.543,
+  "eras": [
+   {
+    "era": "2004-07",
+    "n": 0
+   },
+   {
+    "era": "2008-12",
+    "n": 0
+   },
+   {
+    "era": "2013-17",
+    "n": 98270,
+    "days": 1254,
+    "mkt": -0.252,
+    "raw": 1.622,
+    "raw_median": 1.759,
+    "up": 55.4,
+    "state": "against"
+   },
+   {
+    "era": "2018-21",
+    "n": 69527,
+    "days": 948,
+    "mkt": 0.934,
+    "raw": 2.626,
+    "raw_median": 0.662,
+    "up": 51.4,
+    "state": "works"
+   },
+   {
+    "era": "2022-26",
+    "n": 0
+   }
+  ],
+  "works_in": [
+   "2018-21"
+  ],
+  "against_in": [
+   "2013-17"
+  ],
+  "flags": [
+   "one year > 25 % of the edge",
+   "works only in some eras"
+  ],
+  "verdict": "WEAK (eras: 2018-21)"
+ },
+ "H1_up_arrows_identify": {
+  "verdict": "NULL (first-test STOP)",
+  "VERIFY_lift": {
+   "n_top": 167797,
+   "n_bot": 27500,
+   "days": 2208,
+   "est": 0.9859,
+   "block_bound": 0.9513,
+   "CI95": [
+    0.9513,
+    1.0251
+   ],
+   "day_bound": 0.9609
+  },
+  "VERIFY_money": {
+   "n_top": 167797,
+   "n_bot": 27500,
+   "days": 2208,
+   "est": -0.204,
+   "block_bound": -0.5363,
+   "CI95": [
+    -0.5363,
+    0.1273
+   ],
+   "day_bound": -0.3984
+  },
+  "MINE_lift(in-sample for the arrow rules)": 0.9541,
+  "HOLDOUT_lift": 0.9286,
+  "HOLDOUT_money": 0.0259
+ },
+ "descriptive_pairs": [
+  {
+   "name": "↓ arrow only (4H / 1H, t-2..t) vs no arrow",
+   "MINE": {
+    "n_arm": 9520,
+    "n_ctl": 26566,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 12.8,
+    "raw_rate_ctl_%": 16.87,
+    "lift": {
+     "n_top": 9520,
+     "n_bot": 26566,
+     "days": 2162,
+     "est": 0.8721,
+     "block_bound": 0.8117,
+     "CI95": [
+      0.8117,
+      0.9316
+     ],
+     "day_bound": 0.8258
+    },
+    "money": {
+     "n_top": 9520,
+     "n_bot": 26566,
+     "days": 2162,
+     "est": -0.1621,
+     "block_bound": -0.6437,
+     "CI95": [
+      -0.6437,
+      0.2567
+     ],
+     "day_bound": -0.4877
+    },
+    "M_arm_raw": -0.088,
+    "M_ctl_raw": 0.222,
+    "days_arm": 1906,
+    "tickers_arm": 1035
+   },
+   "VERIFY": {
+    "n_arm": 10052,
+    "n_ctl": 27500,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 16.37,
+    "raw_rate_ctl_%": 18.31,
+    "lift": {
+     "n_top": 10052,
+     "n_bot": 27500,
+     "days": 2165,
+     "est": 0.9747,
+     "block_bound": 0.9305,
+     "CI95": [
+      0.9305,
+      1.0232
+     ],
+     "day_bound": 0.9355
+    },
+    "money": {
+     "n_top": 10052,
+     "n_bot": 27500,
+     "days": 2165,
+     "est": -0.1663,
+     "block_bound": -0.6262,
+     "CI95": [
+      -0.6262,
+      0.2868
+     ],
+     "day_bound": -0.4627
+    },
+    "M_arm_raw": 0.358,
+    "M_ctl_raw": 0.552,
+    "days_arm": 1959,
+    "tickers_arm": 982
+   },
+   "HOLDOUT": {
+    "n_arm": 5984,
+    "n_ctl": 15559,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 14.05,
+    "raw_rate_ctl_%": 16.11,
+    "lift": {
+     "n_top": 5984,
+     "n_bot": 15559,
+     "days": 1151,
+     "est": 0.9024,
+     "block_bound": 0.8255,
+     "CI95": [
+      0.8255,
+      0.9892
+     ],
+     "day_bound": 0.8479
+    },
+    "money": {
+     "n_top": 5984,
+     "n_bot": 15559,
+     "days": 1151,
+     "est": -0.4715,
+     "block_bound": -1.2957,
+     "CI95": [
+      -1.2957,
+      0.2775
+     ],
+     "day_bound": -1.132
+    },
+    "M_arm_raw": 0.628,
+    "M_ctl_raw": 0.958,
+    "days_arm": 1048,
+    "tickers_arm": 689
+   }
+  },
+  {
+   "name": "↑ and ↓ both vs no arrow",
+   "MINE": {
+    "n_arm": 22357,
+    "n_ctl": 26566,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 13.59,
+    "raw_rate_ctl_%": 16.87,
+    "lift": {
+     "n_top": 22357,
+     "n_bot": 26566,
+     "days": 2188,
+     "est": 0.8759,
+     "block_bound": 0.8265,
+     "CI95": [
+      0.8265,
+      0.9285
+     ],
+     "day_bound": 0.8417
+    },
+    "money": {
+     "n_top": 22357,
+     "n_bot": 26566,
+     "days": 2188,
+     "est": -0.1321,
+     "block_bound": -0.5213,
+     "CI95": [
+      -0.5213,
+      0.2773
+     ],
+     "day_bound": -0.3647
+    },
+    "M_arm_raw": -0.119,
+    "M_ctl_raw": 0.222,
+    "days_arm": 2103,
+    "tickers_arm": 1191
+   },
+   "VERIFY": {
+    "n_arm": 22143,
+    "n_ctl": 27500,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 16.91,
+    "raw_rate_ctl_%": 18.31,
+    "lift": {
+     "n_top": 22143,
+     "n_bot": 27500,
+     "days": 2186,
+     "est": 0.9614,
+     "block_bound": 0.9179,
+     "CI95": [
+      0.9179,
+      1.0053
+     ],
+     "day_bound": 0.9258
+    },
+    "money": {
+     "n_top": 22143,
+     "n_bot": 27500,
+     "days": 2186,
+     "est": -0.4368,
+     "block_bound": -0.8841,
+     "CI95": [
+      -0.8841,
+      0.0661
+     ],
+     "day_bound": -0.7054
+    },
+    "M_arm_raw": -0.038,
+    "M_ctl_raw": 0.552,
+    "days_arm": 2119,
+    "tickers_arm": 1109
+   },
+   "HOLDOUT": {
+    "n_arm": 12250,
+    "n_ctl": 15559,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 14.44,
+    "raw_rate_ctl_%": 16.11,
+    "lift": {
+     "n_top": 12250,
+     "n_bot": 15559,
+     "days": 1158,
+     "est": 0.8813,
+     "block_bound": 0.8239,
+     "CI95": [
+      0.8239,
+      0.9486
+     ],
+     "day_bound": 0.8362
+    },
+    "money": {
+     "n_top": 12250,
+     "n_bot": 15559,
+     "days": 1158,
+     "est": -0.1375,
+     "block_bound": -0.8906,
+     "CI95": [
+      -0.8906,
+      0.6248
+     ],
+     "day_bound": -0.6344
+    },
+    "M_arm_raw": 0.662,
+    "M_ctl_raw": 0.958,
+    "days_arm": 1124,
+    "tickers_arm": 743
+   }
+  },
+  {
+   "name": "↑ only vs no arrow",
+   "MINE": {
+    "n_arm": 157445,
+    "n_ctl": 26566,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 15.51,
+    "raw_rate_ctl_%": 16.87,
+    "lift": {
+     "n_top": 157445,
+     "n_bot": 26566,
+     "days": 2213,
+     "est": 0.9652,
+     "block_bound": 0.924,
+     "CI95": [
+      0.924,
+      1.0038
+     ],
+     "day_bound": 0.9372
+    },
+    "money": {
+     "n_top": 157445,
+     "n_bot": 26566,
+     "days": 2213,
+     "est": 0.1366,
+     "block_bound": -0.1745,
+     "CI95": [
+      -0.1745,
+      0.4555
+     ],
+     "day_bound": -0.0426
+    },
+    "M_arm_raw": 0.204,
+    "M_ctl_raw": 0.222,
+    "days_arm": 2210,
+    "tickers_arm": 1400
+   },
+   "VERIFY": {
+    "n_arm": 145654,
+    "n_ctl": 27500,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 17.68,
+    "raw_rate_ctl_%": 18.31,
+    "lift": {
+     "n_top": 145654,
+     "n_bot": 27500,
+     "days": 2208,
+     "est": 0.9896,
+     "block_bound": 0.9552,
+     "CI95": [
+      0.9552,
+      1.0309
+     ],
+     "day_bound": 0.9631
+    },
+    "money": {
+     "n_top": 145654,
+     "n_bot": 27500,
+     "days": 2208,
+     "est": -0.1686,
+     "block_bound": -0.4903,
+     "CI95": [
+      -0.4903,
+      0.1876
+     ],
+     "day_bound": -0.3604
+    },
+    "M_arm_raw": 0.281,
+    "M_ctl_raw": 0.552,
+    "days_arm": 2202,
+    "tickers_arm": 1331
+   },
+   "HOLDOUT": {
+    "n_arm": 82462,
+    "n_ctl": 15559,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 15.74,
+    "raw_rate_ctl_%": 16.11,
+    "lift": {
+     "n_top": 82462,
+     "n_bot": 15559,
+     "days": 1168,
+     "est": 0.9356,
+     "block_bound": 0.8862,
+     "CI95": [
+      0.8862,
+      0.9876
+     ],
+     "day_bound": 0.9036
+    },
+    "money": {
+     "n_top": 82462,
+     "n_bot": 15559,
+     "days": 1168,
+     "est": 0.0502,
+     "block_bound": -0.5753,
+     "CI95": [
+      -0.5753,
+      0.6299
+     ],
+     "day_bound": -0.3185
+    },
+    "M_arm_raw": 0.853,
+    "M_ctl_raw": 0.958,
+    "days_arm": 1162,
+    "tickers_arm": 875
+   }
+  },
+  {
+   "name": "↑ on TZ 4H vs no arrow",
+   "MINE": {
+    "n_arm": 165097,
+    "n_ctl": 26566,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 15.25,
+    "raw_rate_ctl_%": 16.87,
+    "lift": {
+     "n_top": 165097,
+     "n_bot": 26566,
+     "days": 2211,
+     "est": 0.9576,
+     "block_bound": 0.9199,
+     "CI95": [
+      0.9199,
+      0.997
+     ],
+     "day_bound": 0.9318
+    },
+    "money": {
+     "n_top": 165097,
+     "n_bot": 26566,
+     "days": 2211,
+     "est": 0.1239,
+     "block_bound": -0.178,
+     "CI95": [
+      -0.178,
+      0.4373
+     ],
+     "day_bound": -0.0528
+    },
+    "M_arm_raw": 0.196,
+    "M_ctl_raw": 0.222,
+    "days_arm": 2208,
+    "tickers_arm": 1393
+   },
+   "VERIFY": {
+    "n_arm": 151798,
+    "n_ctl": 27500,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 17.62,
+    "raw_rate_ctl_%": 18.31,
+    "lift": {
+     "n_top": 151798,
+     "n_bot": 27500,
+     "days": 2206,
+     "est": 0.9906,
+     "block_bound": 0.9526,
+     "CI95": [
+      0.9526,
+      1.0319
+     ],
+     "day_bound": 0.9643
+    },
+    "money": {
+     "n_top": 151798,
+     "n_bot": 27500,
+     "days": 2206,
+     "est": -0.2057,
+     "block_bound": -0.5401,
+     "CI95": [
+      -0.5401,
+      0.1401
+     ],
+     "day_bound": -0.3985
+    },
+    "M_arm_raw": 0.229,
+    "M_ctl_raw": 0.552,
+    "days_arm": 2200,
+    "tickers_arm": 1323
+   },
+   "HOLDOUT": {
+    "n_arm": 85016,
+    "n_ctl": 15559,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 15.56,
+    "raw_rate_ctl_%": 16.11,
+    "lift": {
+     "n_top": 85016,
+     "n_bot": 15559,
+     "days": 1169,
+     "est": 0.9336,
+     "block_bound": 0.8867,
+     "CI95": [
+      0.8867,
+      0.9885
+     ],
+     "day_bound": 0.8988
+    },
+    "money": {
+     "n_top": 85016,
+     "n_bot": 15559,
+     "days": 1169,
+     "est": 0.0324,
+     "block_bound": -0.6107,
+     "CI95": [
+      -0.6107,
+      0.6331
+     ],
+     "day_bound": -0.3287
+    },
+    "M_arm_raw": 0.8,
+    "M_ctl_raw": 0.958,
+    "days_arm": 1162,
+    "tickers_arm": 875
+   }
+  },
+  {
+   "name": "↑ on TZ 1H vs no arrow",
+   "MINE": {
+    "n_arm": 109447,
+    "n_ctl": 26566,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 15.03,
+    "raw_rate_ctl_%": 16.87,
+    "lift": {
+     "n_top": 109447,
+     "n_bot": 26566,
+     "days": 2210,
+     "est": 0.942,
+     "block_bound": 0.8997,
+     "CI95": [
+      0.8997,
+      0.986
+     ],
+     "day_bound": 0.912
+    },
+    "money": {
+     "n_top": 109447,
+     "n_bot": 26566,
+     "days": 2210,
+     "est": 0.0531,
+     "block_bound": -0.3167,
+     "CI95": [
+      -0.3167,
+      0.4108
+     ],
+     "day_bound": -0.1233
+    },
+    "M_arm_raw": 0.052,
+    "M_ctl_raw": 0.222,
+    "days_arm": 2206,
+    "tickers_arm": 1360
+   },
+   "VERIFY": {
+    "n_arm": 103406,
+    "n_ctl": 27500,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 17.33,
+    "raw_rate_ctl_%": 18.31,
+    "lift": {
+     "n_top": 103406,
+     "n_bot": 27500,
+     "days": 2207,
+     "est": 0.9712,
+     "block_bound": 0.9319,
+     "CI95": [
+      0.9319,
+      1.0124
+     ],
+     "day_bound": 0.9445
+    },
+    "money": {
+     "n_top": 103406,
+     "n_bot": 27500,
+     "days": 2207,
+     "est": -0.2865,
+     "block_bound": -0.669,
+     "CI95": [
+      -0.669,
+      0.1232
+     ],
+     "day_bound": -0.4845
+    },
+    "M_arm_raw": 0.131,
+    "M_ctl_raw": 0.552,
+    "days_arm": 2198,
+    "tickers_arm": 1300
+   },
+   "HOLDOUT": {
+    "n_arm": 60485,
+    "n_ctl": 15559,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 15.63,
+    "raw_rate_ctl_%": 16.11,
+    "lift": {
+     "n_top": 60485,
+     "n_bot": 15559,
+     "days": 1163,
+     "est": 0.9089,
+     "block_bound": 0.8595,
+     "CI95": [
+      0.8595,
+      0.9682
+     ],
+     "day_bound": 0.8711
+    },
+    "money": {
+     "n_top": 60485,
+     "n_bot": 15559,
+     "days": 1163,
+     "est": 0.047,
+     "block_bound": -0.7315,
+     "CI95": [
+      -0.7315,
+      0.7296
+     ],
+     "day_bound": -0.3441
+    },
+    "M_arm_raw": 0.828,
+    "M_ctl_raw": 0.958,
+    "days_arm": 1155,
+    "tickers_arm": 859
+   }
+  },
+  {
+   "name": "↓ on TZ 4H vs no arrow",
+   "MINE": {
+    "n_arm": 8450,
+    "n_ctl": 26566,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 12.26,
+    "raw_rate_ctl_%": 16.87,
+    "lift": {
+     "n_top": 8450,
+     "n_bot": 26566,
+     "days": 2159,
+     "est": 0.8564,
+     "block_bound": 0.7989,
+     "CI95": [
+      0.7989,
+      0.9123
+     ],
+     "day_bound": 0.8108
+    },
+    "money": {
+     "n_top": 8450,
+     "n_bot": 26566,
+     "days": 2159,
+     "est": -0.1401,
+     "block_bound": -0.6902,
+     "CI95": [
+      -0.6902,
+      0.3028
+     ],
+     "day_bound": -0.4623
+    },
+    "M_arm_raw": -0.074,
+    "M_ctl_raw": 0.222,
+    "days_arm": 1848,
+    "tickers_arm": 1005
+   },
+   "VERIFY": {
+    "n_arm": 9084,
+    "n_ctl": 27500,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 16.26,
+    "raw_rate_ctl_%": 18.31,
+    "lift": {
+     "n_top": 9084,
+     "n_bot": 27500,
+     "days": 2162,
+     "est": 0.9743,
+     "block_bound": 0.9255,
+     "CI95": [
+      0.9255,
+      1.021
+     ],
+     "day_bound": 0.9306
+    },
+    "money": {
+     "n_top": 9084,
+     "n_bot": 27500,
+     "days": 2162,
+     "est": -0.0917,
+     "block_bound": -0.5689,
+     "CI95": [
+      -0.5689,
+      0.3832
+     ],
+     "day_bound": -0.4146
+    },
+    "M_arm_raw": 0.465,
+    "M_ctl_raw": 0.552,
+    "days_arm": 1918,
+    "tickers_arm": 965
+   },
+   "HOLDOUT": {
+    "n_arm": 5370,
+    "n_ctl": 15559,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 13.78,
+    "raw_rate_ctl_%": 16.11,
+    "lift": {
+     "n_top": 5370,
+     "n_bot": 15559,
+     "days": 1150,
+     "est": 0.8883,
+     "block_bound": 0.8041,
+     "CI95": [
+      0.8041,
+      0.99
+     ],
+     "day_bound": 0.83
+    },
+    "money": {
+     "n_top": 5370,
+     "n_bot": 15559,
+     "days": 1150,
+     "est": -0.5797,
+     "block_bound": -1.3573,
+     "CI95": [
+      -1.3573,
+      0.2181
+     ],
+     "day_bound": -1.2764
+    },
+    "M_arm_raw": 0.513,
+    "M_ctl_raw": 0.958,
+    "days_arm": 1020,
+    "tickers_arm": 675
+   }
+  },
+  {
+   "name": "↓ on TZ 1H vs no arrow",
+   "MINE": {
+    "n_arm": 1463,
+    "n_ctl": 26566,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 14.97,
+    "raw_rate_ctl_%": 16.87,
+    "lift": {
+     "n_top": 1463,
+     "n_bot": 26566,
+     "days": 2138,
+     "est": 0.9217,
+     "block_bound": 0.7922,
+     "CI95": [
+      0.7922,
+      1.0651
+     ],
+     "day_bound": 0.8117
+    },
+    "money": {
+     "n_top": 1463,
+     "n_bot": 26566,
+     "days": 2138,
+     "est": -0.061,
+     "block_bound": -0.9231,
+     "CI95": [
+      -0.9231,
+      0.8781
+     ],
+     "day_bound": -0.7742
+    },
+    "M_arm_raw": 0.007,
+    "M_ctl_raw": 0.222,
+    "days_arm": 906,
+    "tickers_arm": 543
+   },
+   "VERIFY": {
+    "n_arm": 1420,
+    "n_ctl": 27500,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 16.97,
+    "raw_rate_ctl_%": 18.31,
+    "lift": {
+     "n_top": 1420,
+     "n_bot": 27500,
+     "days": 2148,
+     "est": 0.9892,
+     "block_bound": 0.8683,
+     "CI95": [
+      0.8683,
+      1.1174
+     ],
+     "day_bound": 0.8854
+    },
+    "money": {
+     "n_top": 1420,
+     "n_bot": 27500,
+     "days": 2148,
+     "est": -0.8926,
+     "block_bound": -1.8373,
+     "CI95": [
+      -1.8373,
+      -0.0201
+     ],
+     "day_bound": -1.5286
+    },
+    "M_arm_raw": -0.559,
+    "M_ctl_raw": 0.552,
+    "days_arm": 929,
+    "tickers_arm": 495
+   },
+   "HOLDOUT": {
+    "n_arm": 911,
+    "n_ctl": 15559,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 15.48,
+    "raw_rate_ctl_%": 16.11,
+    "lift": {
+     "n_top": 911,
+     "n_bot": 15559,
+     "days": 1136,
+     "est": 0.9625,
+     "block_bound": 0.7971,
+     "CI95": [
+      0.7971,
+      1.1435
+     ],
+     "day_bound": 0.8256
+    },
+    "money": {
+     "n_top": 911,
+     "n_bot": 15559,
+     "days": 1136,
+     "est": 0.0467,
+     "block_bound": -1.5743,
+     "CI95": [
+      -1.5743,
+      1.5052
+     ],
+     "day_bound": -1.0416
+    },
+    "M_arm_raw": 1.113,
+    "M_ctl_raw": 0.958,
+    "days_arm": 538,
+    "tickers_arm": 341
+   }
+  },
+  {
+   "name": "daily ↑ arrow on t vs no daily arrow on t",
+   "MINE": {
+    "n_arm": 55776,
+    "n_ctl": 154004,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 15.98,
+    "raw_rate_ctl_%": 15.31,
+    "lift": {
+     "n_top": 55776,
+     "n_bot": 154004,
+     "days": 2218,
+     "est": 1.0565,
+     "block_bound": 1.0308,
+     "CI95": [
+      1.0308,
+      1.0839
+     ],
+     "day_bound": 1.03
+    },
+    "money": {
+     "n_top": 55776,
+     "n_bot": 154004,
+     "days": 2218,
+     "est": 0.3012,
+     "block_bound": 0.0973,
+     "CI95": [
+      0.0973,
+      0.503
+     ],
+     "day_bound": 0.1339
+    },
+    "M_arm_raw": 0.426,
+    "M_ctl_raw": 0.094,
+    "days_arm": 2178,
+    "tickers_arm": 1332
+   },
+   "VERIFY": {
+    "n_arm": 50356,
+    "n_ctl": 146975,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 18.88,
+    "raw_rate_ctl_%": 17.42,
+    "lift": {
+     "n_top": 50356,
+     "n_bot": 146975,
+     "days": 2208,
+     "est": 1.0353,
+     "block_bound": 1.0137,
+     "CI95": [
+      1.0137,
+      1.0547
+     ],
+     "day_bound": 1.0129
+    },
+    "money": {
+     "n_top": 50356,
+     "n_bot": 146975,
+     "days": 2208,
+     "est": 0.1784,
+     "block_bound": -0.018,
+     "CI95": [
+      -0.018,
+      0.3858
+     ],
+     "day_bound": 0.0128
+    },
+    "M_arm_raw": 0.479,
+    "M_ctl_raw": 0.221,
+    "days_arm": 2166,
+    "tickers_arm": 1249
+   },
+   "HOLDOUT": {
+    "n_arm": 26121,
+    "n_ctl": 86028,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 16.59,
+    "raw_rate_ctl_%": 15.38,
+    "lift": {
+     "n_top": 26121,
+     "n_bot": 86028,
+     "days": 1173,
+     "est": 1.0428,
+     "block_bound": 1.0083,
+     "CI95": [
+      1.0083,
+      1.0799
+     ],
+     "day_bound": 1.0079
+    },
+    "money": {
+     "n_top": 26121,
+     "n_bot": 86028,
+     "days": 1173,
+     "est": 0.1459,
+     "block_bound": -0.1592,
+     "CI95": [
+      -0.1592,
+      0.4467
+     ],
+     "day_bound": -0.1469
+    },
+    "M_arm_raw": 1.036,
+    "M_ctl_raw": 0.8,
+    "days_arm": 1130,
+    "tickers_arm": 838
+   }
+  },
+  {
+   "name": "daily ↓ arrow on t vs no daily arrow on t",
+   "MINE": {
+    "n_arm": 7544,
+    "n_ctl": 154004,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 11.6,
+    "raw_rate_ctl_%": 15.31,
+    "lift": {
+     "n_top": 7544,
+     "n_bot": 154004,
+     "days": 2212,
+     "est": 0.9089,
+     "block_bound": 0.8607,
+     "CI95": [
+      0.8607,
+      0.9584
+     ],
+     "day_bound": 0.861
+    },
+    "money": {
+     "n_top": 7544,
+     "n_bot": 154004,
+     "days": 2212,
+     "est": -0.5548,
+     "block_bound": -0.8967,
+     "CI95": [
+      -0.8967,
+      -0.2161
+     ],
+     "day_bound": -0.881
+    },
+    "M_arm_raw": -0.507,
+    "M_ctl_raw": 0.094,
+    "days_arm": 1796,
+    "tickers_arm": 1061
+   },
+   "VERIFY": {
+    "n_arm": 8200,
+    "n_ctl": 146975,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 13.48,
+    "raw_rate_ctl_%": 17.42,
+    "lift": {
+     "n_top": 8200,
+     "n_bot": 146975,
+     "days": 2208,
+     "est": 0.9712,
+     "block_bound": 0.932,
+     "CI95": [
+      0.932,
+      1.0099
+     ],
+     "day_bound": 0.9294
+    },
+    "money": {
+     "n_top": 8200,
+     "n_bot": 146975,
+     "days": 2208,
+     "est": 0.1137,
+     "block_bound": -0.2739,
+     "CI95": [
+      -0.2739,
+      0.5533
+     ],
+     "day_bound": -0.2392
+    },
+    "M_arm_raw": 0.23,
+    "M_ctl_raw": 0.221,
+    "days_arm": 1906,
+    "tickers_arm": 992
+   },
+   "HOLDOUT": {
+    "n_arm": 4377,
+    "n_ctl": 86028,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 12.95,
+    "raw_rate_ctl_%": 15.38,
+    "lift": {
+     "n_top": 4377,
+     "n_bot": 86028,
+     "days": 1173,
+     "est": 1.0202,
+     "block_bound": 0.9542,
+     "CI95": [
+      0.9542,
+      1.085
+     ],
+     "day_bound": 0.9554
+    },
+    "money": {
+     "n_top": 4377,
+     "n_bot": 86028,
+     "days": 1173,
+     "est": -0.3446,
+     "block_bound": -1.0381,
+     "CI95": [
+      -1.0381,
+      0.4326
+     ],
+     "day_bound": -0.8906
+    },
+    "M_arm_raw": 0.229,
+    "M_ctl_raw": 0.8,
+    "days_arm": 968,
+    "tickers_arm": 659
+   }
+  },
+  {
+   "name": "daily ↑ arrow in t-2..t vs none",
+   "MINE": {
+    "n_arm": 111510,
+    "n_ctl": 88353,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 15.89,
+    "raw_rate_ctl_%": 15.17,
+    "lift": {
+     "n_top": 111510,
+     "n_bot": 88353,
+     "days": 2217,
+     "est": 1.0394,
+     "block_bound": 1.0081,
+     "CI95": [
+      1.0081,
+      1.0712
+     ],
+     "day_bound": 1.0182
+    },
+    "money": {
+     "n_top": 111510,
+     "n_bot": 88353,
+     "days": 2217,
+     "est": 0.1719,
+     "block_bound": -0.0937,
+     "CI95": [
+      -0.0937,
+      0.4425
+     ],
+     "day_bound": 0.027
+    },
+    "M_arm_raw": 0.264,
+    "M_ctl_raw": 0.11,
+    "days_arm": 2209,
+    "tickers_arm": 1369
+   },
+   "VERIFY": {
+    "n_arm": 100954,
+    "n_ctl": 85634,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 18.76,
+    "raw_rate_ctl_%": 16.89,
+    "lift": {
+     "n_top": 100954,
+     "n_bot": 85634,
+     "days": 2208,
+     "est": 1.0401,
+     "block_bound": 1.0132,
+     "CI95": [
+      1.0132,
+      1.0679
+     ],
+     "day_bound": 1.0207
+    },
+    "money": {
+     "n_top": 100954,
+     "n_bot": 85634,
+     "days": 2208,
+     "est": 0.2043,
+     "block_bound": -0.0296,
+     "CI95": [
+      -0.0296,
+      0.4586
+     ],
+     "day_bound": 0.0699
+    },
+    "M_arm_raw": 0.424,
+    "M_ctl_raw": 0.122,
+    "days_arm": 2198,
+    "tickers_arm": 1299
+   },
+   "HOLDOUT": {
+    "n_arm": 54023,
+    "n_ctl": 52275,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 16.56,
+    "raw_rate_ctl_%": 14.86,
+    "lift": {
+     "n_top": 54023,
+     "n_bot": 52275,
+     "days": 1172,
+     "est": 1.0523,
+     "block_bound": 1.0136,
+     "CI95": [
+      1.0136,
+      1.0896
+     ],
+     "day_bound": 1.0199
+    },
+    "money": {
+     "n_top": 54023,
+     "n_bot": 52275,
+     "days": 1172,
+     "est": 0.3679,
+     "block_bound": 0.0092,
+     "CI95": [
+      0.0092,
+      0.7764
+     ],
+     "day_bound": 0.117
+    },
+    "M_arm_raw": 1.126,
+    "M_ctl_raw": 0.66,
+    "days_arm": 1159,
+    "tickers_arm": 858
+   }
+  },
+  {
+   "name": "most recent completed week = T code vs Z code",
+   "MINE": {
+    "n_arm": 29109,
+    "n_ctl": 188492,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 15.06,
+    "raw_rate_ctl_%": 15.42,
+    "lift": {
+     "n_top": 29109,
+     "n_bot": 188492,
+     "days": 2218,
+     "est": 0.9861,
+     "block_bound": 0.9522,
+     "CI95": [
+      0.9522,
+      1.0215
+     ],
+     "day_bound": 0.9584
+    },
+    "money": {
+     "n_top": 29109,
+     "n_bot": 188492,
+     "days": 2218,
+     "est": -0.1521,
+     "block_bound": -0.4197,
+     "CI95": [
+      -0.4197,
+      0.0854
+     ],
+     "day_bound": -0.3272
+    },
+    "M_arm_raw": 0.085,
+    "M_ctl_raw": 0.179,
+    "days_arm": 2059,
+    "tickers_arm": 1197
+   },
+   "VERIFY": {
+    "n_arm": 31036,
+    "n_ctl": 173708,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 17.35,
+    "raw_rate_ctl_%": 17.67,
+    "lift": {
+     "n_top": 31036,
+     "n_bot": 173708,
+     "days": 2202,
+     "est": 0.9824,
+     "block_bound": 0.9477,
+     "CI95": [
+      0.9477,
+      1.0175
+     ],
+     "day_bound": 0.9568
+    },
+    "money": {
+     "n_top": 31036,
+     "n_bot": 173708,
+     "days": 2202,
+     "est": 0.0626,
+     "block_bound": -0.2437,
+     "CI95": [
+      -0.2437,
+      0.3989
+     ],
+     "day_bound": -0.1744
+    },
+    "M_arm_raw": 0.493,
+    "M_ctl_raw": 0.263,
+    "days_arm": 2091,
+    "tickers_arm": 1138
+   },
+   "HOLDOUT": {
+    "n_arm": 16156,
+    "n_ctl": 99139,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 15.54,
+    "raw_rate_ctl_%": 15.62,
+    "lift": {
+     "n_top": 16156,
+     "n_bot": 99139,
+     "days": 1174,
+     "est": 1.0027,
+     "block_bound": 0.9444,
+     "CI95": [
+      0.9444,
+      1.0639
+     ],
+     "day_bound": 0.9628
+    },
+    "money": {
+     "n_top": 16156,
+     "n_bot": 99139,
+     "days": 1174,
+     "est": -0.2869,
+     "block_bound": -0.6872,
+     "CI95": [
+      -0.6872,
+      0.139
+     ],
+     "day_bound": -0.5822
+    },
+    "M_arm_raw": 0.417,
+    "M_ctl_raw": 0.932,
+    "days_arm": 1088,
+    "tickers_arm": 764
+   }
+  },
+  {
+   "name": "most recent completed month = T code vs Z code",
+   "MINE": {
+    "n_arm": 90256,
+    "n_ctl": 126408,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 15.28,
+    "raw_rate_ctl_%": 15.41,
+    "lift": {
+     "n_top": 90256,
+     "n_bot": 126408,
+     "days": 2199,
+     "est": 0.9555,
+     "block_bound": 0.9154,
+     "CI95": [
+      0.9154,
+      0.9964
+     ],
+     "day_bound": 0.9342
+    },
+    "money": {
+     "n_top": 90256,
+     "n_bot": 126408,
+     "days": 2199,
+     "est": -0.1297,
+     "block_bound": -0.477,
+     "CI95": [
+      -0.477,
+      0.2846
+     ],
+     "day_bound": -0.3007
+    },
+    "M_arm_raw": 0.175,
+    "M_ctl_raw": 0.15,
+    "days_arm": 2163,
+    "tickers_arm": 1351
+   },
+   "VERIFY": {
+    "n_arm": 90071,
+    "n_ctl": 114905,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 18.05,
+    "raw_rate_ctl_%": 17.3,
+    "lift": {
+     "n_top": 90071,
+     "n_bot": 114905,
+     "days": 2202,
+     "est": 1.0016,
+     "block_bound": 0.9662,
+     "CI95": [
+      0.9662,
+      1.041
+     ],
+     "day_bound": 0.9786
+    },
+    "money": {
+     "n_top": 90071,
+     "n_bot": 114905,
+     "days": 2202,
+     "est": 0.2647,
+     "block_bound": -0.1939,
+     "CI95": [
+      -0.1939,
+      0.6952
+     ],
+     "day_bound": 0.1107
+    },
+    "M_arm_raw": 0.615,
+    "M_ctl_raw": 0.042,
+    "days_arm": 2185,
+    "tickers_arm": 1310
+   },
+   "HOLDOUT": {
+    "n_arm": 48139,
+    "n_ctl": 67105,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 14.76,
+    "raw_rate_ctl_%": 16.23,
+    "lift": {
+     "n_top": 48139,
+     "n_bot": 67105,
+     "days": 1172,
+     "est": 1.0127,
+     "block_bound": 0.9545,
+     "CI95": [
+      0.9545,
+      1.0701
+     ],
+     "day_bound": 0.9796
+    },
+    "money": {
+     "n_top": 48139,
+     "n_bot": 67105,
+     "days": 1172,
+     "est": -0.8048,
+     "block_bound": -1.6269,
+     "CI95": [
+      -1.6269,
+      -0.0213
+     ],
+     "day_bound": -1.1376
+    },
+    "M_arm_raw": 0.207,
+    "M_ctl_raw": 1.33,
+    "days_arm": 1133,
+    "tickers_arm": 850
+   }
+  },
+  {
+   "name": "↑ on 4H / 1H AND daily ↑ on t vs no arrow anywhere",
+   "MINE": {
+    "n_arm": 48323,
+    "n_ctl": 19727,
+    "base_%": 15.37,
+    "raw_rate_arm_%": 15.9,
+    "raw_rate_ctl_%": 16.92,
+    "lift": {
+     "n_top": 48323,
+     "n_bot": 19727,
+     "days": 2190,
+     "est": 1.0044,
+     "block_bound": 0.9549,
+     "CI95": [
+      0.9549,
+      1.0561
+     ],
+     "day_bound": 0.968
+    },
+    "money": {
+     "n_top": 48323,
+     "n_bot": 19727,
+     "days": 2190,
+     "est": 0.3384,
+     "block_bound": -0.0223,
+     "CI95": [
+      -0.0223,
+      0.7224
+     ],
+     "day_bound": 0.1211
+    },
+    "M_arm_raw": 0.459,
+    "M_ctl_raw": 0.262,
+    "days_arm": 2157,
+    "tickers_arm": 1300
+   },
+   "VERIFY": {
+    "n_arm": 43192,
+    "n_ctl": 20572,
+    "base_%": 17.62,
+    "raw_rate_arm_%": 18.7,
+    "raw_rate_ctl_%": 18.08,
+    "lift": {
+     "n_top": 43192,
+     "n_bot": 20572,
+     "days": 2193,
+     "est": 1.0158,
+     "block_bound": 0.9763,
+     "CI95": [
+      0.9763,
+      1.0593
+     ],
+     "day_bound": 0.9794
+    },
+    "money": {
+     "n_top": 43192,
+     "n_bot": 20572,
+     "days": 2193,
+     "est": -0.0296,
+     "block_bound": -0.4126,
+     "CI95": [
+      -0.4126,
+      0.3823
+     ],
+     "day_bound": -0.2825
+    },
+    "M_arm_raw": 0.44,
+    "M_ctl_raw": 0.504,
+    "days_arm": 2153,
+    "tickers_arm": 1204
+   },
+   "HOLDOUT": {
+    "n_arm": 22318,
+    "n_ctl": 11981,
+    "base_%": 15.51,
+    "raw_rate_arm_%": 16.38,
+    "raw_rate_ctl_%": 15.67,
+    "lift": {
+     "n_top": 22318,
+     "n_bot": 11981,
+     "days": 1154,
+     "est": 0.9648,
+     "block_bound": 0.8995,
+     "CI95": [
+      0.8995,
+      1.04
+     ],
+     "day_bound": 0.9182
+    },
+    "money": {
+     "n_top": 22318,
+     "n_bot": 11981,
+     "days": 1154,
+     "est": 0.1589,
+     "block_bound": -0.5143,
+     "CI95": [
+      -0.5143,
+      0.8502
+     ],
+     "day_bound": -0.3087
+    },
+    "M_arm_raw": 0.971,
+    "M_ctl_raw": 0.864,
+    "days_arm": 1119,
+    "tickers_arm": 820
+   }
+  }
+ ],
+ "placebo_ordinary_days": {
+  "name": "PLACEBO ordinary days: ↑ arrow on 4H / 1H in t-2..t vs no arrow (covered rows)",
+  "MINE": {
+   "n_arm": 259223,
+   "n_ctl": 399265,
+   "base_%": 24.4,
+   "raw_rate_arm_%": 22.61,
+   "raw_rate_ctl_%": 25.65,
+   "lift": {
+    "n_top": 259223,
+    "n_bot": 399265,
+    "days": 2225,
+    "est": 1.0154,
+    "block_bound": 0.9939,
+    "CI95": [
+     0.9939,
+     1.0363
+    ],
+    "day_bound": 1.0052
+   },
+   "money": {
+    "n_top": 259223,
+    "n_bot": 399265,
+    "days": 2225,
+    "est": 0.2099,
+    "block_bound": 0.0241,
+    "CI95": [
+     0.0241,
+     0.3927
+    ],
+    "day_bound": 0.1266
+   },
+   "M_arm_raw": 0.142,
+   "M_ctl_raw": -0.14,
+   "days_arm": 2212,
+   "tickers_arm": 1606
+  },
+  "VERIFY": {
+   "n_arm": 251141,
+   "n_ctl": 421226,
+   "base_%": 26.07,
+   "raw_rate_arm_%": 24.71,
+   "raw_rate_ctl_%": 26.8,
+   "lift": {
+    "n_top": 251141,
+    "n_bot": 421226,
+    "days": 2237,
+    "est": 0.9825,
+    "block_bound": 0.9606,
+    "CI95": [
+     0.9606,
+     1.0057
+    ],
+    "day_bound": 0.9718
+   },
+   "money": {
+    "n_top": 251141,
+    "n_bot": 421226,
+    "days": 2237,
+    "est": -0.144,
+    "block_bound": -0.4457,
+    "CI95": [
+     -0.4457,
+     0.1459
+    ],
+    "day_bound": -0.2487
+   },
+   "M_arm_raw": 0.269,
+   "M_ctl_raw": 0.592,
+   "days_arm": 2202,
+   "tickers_arm": 1540
+  },
+  "HOLDOUT": {
+   "n_arm": 125819,
+   "n_ctl": 193880,
+   "base_%": 26.65,
+   "raw_rate_arm_%": 25.41,
+   "raw_rate_ctl_%": 27.37,
+   "lift": {
+    "n_top": 125819,
+    "n_bot": 193880,
+    "days": 1181,
+    "est": 0.9904,
+    "block_bound": 0.9586,
+    "CI95": [
+     0.9586,
+     1.0218
+    ],
+    "day_bound": 0.9757
+   },
+   "money": {
+    "n_top": 125819,
+    "n_bot": 193880,
+    "days": 1181,
+    "est": 0.0158,
+    "block_bound": -0.4685,
+    "CI95": [
+     -0.4685,
+     0.481
+    ],
+    "day_bound": -0.1615
+   },
+   "M_arm_raw": 0.763,
+   "M_ctl_raw": 0.884,
+   "days_arm": 1169,
+   "tickers_arm": 944
+  }
+ },
+ "bottom_specific": {
+  "VERIFY_lift_anchor_minus_placebo": 0.0034
+ },
+ "H2_tz_rows_add": {
+  "verdict": "NULL",
+  "rows": {
+   "train_MINE": 215759,
+   "VERIFY": 205345,
+   "HOLDOUT": 116215
+  },
+  "VERIFY_delta_AUC": {
+   "delta": 0.0016,
+   "block_bound": -0.0022,
+   "CI95": [
+    -0.0022,
+    0.0054
+   ]
+  },
+  "HOLDOUT_delta_AUC": {
+   "delta": -0.0005,
+   "block_bound": -0.0055,
+   "CI95": [
+    -0.0055,
+    0.0032
+   ]
+  },
+  "VERIFY_geometry_plus_TZ_minus_geometry": {
+   "delta": 0.0027,
+   "block_bound": -0.0028,
+   "CI95": [
+    -0.0028,
+    0.0087
+   ]
+  },
+  "AUC": {
+   "MINE(in-sample)": {
+    "ALL": 0.7883,
+    "ALL + TZ rows": 0.7916,
+    "G0": 0.7168,
+    "G0 + TZ rows": 0.7357
+   },
+   "VERIFY": {
+    "ALL": 0.5923,
+    "ALL + TZ rows": 0.594,
+    "G0": 0.5857,
+    "G0 + TZ rows": 0.5884
+   },
+   "HOLDOUT": {
+    "ALL": 0.5835,
+    "ALL + TZ rows": 0.5829,
+    "G0": 0.5715,
+    "G0 + TZ rows": 0.5767
+   }
+  },
+  "tz_columns": 158,
+  "tz_gain_share_%": 6.09,
+  "tz_gain_by_row_%": {
+   "TZ 1D": 0.42,
+   "TZ 1H": 0.36,
+   "TZ 4H": 0.53,
+   "TZ M": 2.16,
+   "TZ W": 2.62
+  },
+  "top_tz_features": [
+   {
+    "feature": "T|TZ M|Z2G@w",
+    "gain_%": 1.054
+   },
+   {
+    "feature": "T|TZ W|Z2@w",
+    "gain_%": 0.888
+   },
+   {
+    "feature": "T|TZ W|Z2G@t",
+    "gain_%": 0.427
+   },
+   {
+    "feature": "T|TZ M|Z3@w",
+    "gain_%": 0.378
+   },
+   {
+    "feature": "T|TZ M|Z2@w",
+    "gain_%": 0.25
+   },
+   {
+    "feature": "T|TZ W|Z4@w",
+    "gain_%": 0.248
+   },
+   {
+    "feature": "T|TZ W|Z1↑@w",
+    "gain_%": 0.193
+   },
+   {
+    "feature": "T|TZ M|Z3@t",
+    "gain_%": 0.181
+   },
+   {
+    "feature": "T|TZ W|Z2G@w",
+    "gain_%": 0.176
+   },
+   {
+    "feature": "NOT T|TZ 4H|Z2G↑@w",
+    "gain_%": 0.161
+   },
+   {
+    "feature": "T|TZ W|Z1@w",
+    "gain_%": 0.124
+   },
+   {
+    "feature": "T|TZ W|T9@w",
+    "gain_%": 0.107
+   },
+   {
+    "feature": "T|TZ W|T5↓@w",
+    "gain_%": 0.082
+   },
+   {
+    "feature": "T|TZ M|Z2G@t",
+    "gain_%": 0.062
+   },
+   {
+    "feature": "T|TZ M|T2G@w",
+    "gain_%": 0.06
+   },
+   {
+    "feature": "NOT T|TZ 4H|↑@w",
+    "gain_%": 0.058
+   },
+   {
+    "feature": "T|TZ 1H|Z2G↑@w",
+    "gain_%": 0.055
+   },
+   {
+    "feature": "T|TZ M|Z4@w",
+    "gain_%": 0.053
+   },
+   {
+    "feature": "T|TZ M|Z9@w",
+    "gain_%": 0.053
+   },
+   {
+    "feature": "T|TZ 1D|Z2↑@w",
+    "gain_%": 0.052
+   }
+  ]
+ },
+ "top_decile_VERIFY": {
+  "ALL": {
+   "label_%": 27.48,
+   "n": 20535,
+   "raw_mean": 2.235,
+   "mkt_mean": 0.472,
+   "block_bound": -0.043,
+   "day_bound": 0.237,
+   "years_sign": "7/9"
+  },
+  "ALL + TZ rows": {
+   "label_%": 27.48,
+   "n": 20535,
+   "raw_mean": 1.942,
+   "mkt_mean": 0.383,
+   "block_bound": -0.115,
+   "day_bound": 0.145,
+   "years_sign": "6/9"
+  }
+ },
+ "final": {
+  "H1_up_arrows_identify": {
+   "verdict": "NULL (first-test STOP)"
+  },
+  "H2_tz_rows_add": {
+   "verdict": "NULL"
+  }
+ },
+ "twoway_convergence": {
+  "fits": 4,
+  "max_sweeps": 66,
+  "worst_max_abs_day_mean": 9.634031283960638e-10
+ },
+ "runtime_s": 385
+}
