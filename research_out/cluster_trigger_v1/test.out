@@ -1,0 +1,12 @@
+[   40s] code rows 229099 | by window {'MINE': 93471, 'VERIFY': 88088, 'HOLDOUT': 42715}
+[   44s] H1 NULL (first-test STOP) {'n_top': 1066, 'n_bot': 1811, 'days': 1882, 'est': -0.0002, 'block_bound': -0.028, 'CI95': [-0.028, 0.0269], 'day_bound': -0.0305}
+[   54s] H2 NULL (first-test STOP) {'n_top': 1066, 'n_bot': 44872, 'days': 4015, 'est': -0.0048, 'block_bound': -0.0277, 'CI95': [-0.0277, 0.0179], 'day_bound': -0.0301}
+{
+ "H1_T4_vs_Z4_after_cluster": {
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H2_cluster_adds_to_T4": {
+  "verdict": "NULL (first-test STOP)"
+ }
+}
+[   73s] done

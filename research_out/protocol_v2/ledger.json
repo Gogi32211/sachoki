@@ -829,6 +829,21 @@
   }
  },
  {
+  "dir": "cluster_trigger_v1",
+  "name": "CLUSTER_TRIGGER_V1",
+  "sealed": "2026-12-14",
+  "seal": "59f558d345466d7e",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_T4_vs_Z4_after_cluster": "NULL (first-test STOP)",
+   "H2_cluster_adds_to_T4": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "code_level_cluster_base_v1",
   "name": "CODE_LEVEL_CLUSTER_BASE_V1",
   "sealed": "2026-12-14",

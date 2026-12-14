@@ -1,0 +1,950 @@
+{
+ "study": "CLUSTER_TRIGGER_V1",
+ "seal": "59f558d345466d7e",
+ "alpha": 0.025,
+ "code_rows": 229099,
+ "H1_T4_vs_Z4_after_cluster": {
+  "verdict": "NULL (first-test STOP)",
+  "pairs": {
+   "MINE": {
+    "n_arm": 537,
+    "n_ctl": 859,
+    "P_up_arm_%": 55.31,
+    "P_up_ctl_%": 56.81,
+    "diff": {
+     "n_top": 537,
+     "n_bot": 859,
+     "days": 918,
+     "est": -0.0022,
+     "block_bound": -0.0449,
+     "CI95": [
+      -0.0449,
+      0.0371
+     ],
+     "day_bound": -0.0471
+    },
+    "money": {
+     "n_top": 537,
+     "n_bot": 859,
+     "days": 918,
+     "est": -0.9676,
+     "block_bound": -2.1661,
+     "CI95": [
+      -2.1661,
+      0.2154
+     ],
+     "day_bound": -2.3492
+    },
+    "M_arm_raw": -0.327,
+    "M_ctl_raw": 0.922,
+    "days_arm": 411,
+    "tickers_arm": 368
+   },
+   "VERIFY": {
+    "n_arm": 529,
+    "n_ctl": 952,
+    "P_up_arm_%": 54.82,
+    "P_up_ctl_%": 56.09,
+    "diff": {
+     "n_top": 529,
+     "n_bot": 952,
+     "days": 964,
+     "est": 0.0009,
+     "block_bound": -0.0363,
+     "CI95": [
+      -0.0363,
+      0.0385
+     ],
+     "day_bound": -0.0454
+    },
+    "money": {
+     "n_top": 529,
+     "n_bot": 952,
+     "days": 964,
+     "est": -0.656,
+     "block_bound": -2.1353,
+     "CI95": [
+      -2.1353,
+      0.8025
+     ],
+     "day_bound": -1.9279
+    },
+    "M_arm_raw": -0.016,
+    "M_ctl_raw": 0.635,
+    "days_arm": 425,
+    "tickers_arm": 368
+   },
+   "HOLDOUT": {
+    "n_arm": 264,
+    "n_ctl": 409,
+    "P_up_arm_%": 53.79,
+    "P_up_ctl_%": 56.48,
+    "diff": {
+     "n_top": 264,
+     "n_bot": 409,
+     "days": 482,
+     "est": 0.0056,
+     "block_bound": -0.0456,
+     "CI95": [
+      -0.0456,
+      0.0549
+     ],
+     "day_bound": -0.0612
+    },
+    "money": {
+     "n_top": 264,
+     "n_bot": 409,
+     "days": 482,
+     "est": 0.3817,
+     "block_bound": -2.6525,
+     "CI95": [
+      -2.6525,
+      3.1265
+     ],
+     "day_bound": -2.4448
+    },
+    "M_arm_raw": 1.162,
+    "M_ctl_raw": 1.803,
+    "days_arm": 221,
+    "tickers_arm": 212
+   },
+   "DECISION": {
+    "n_arm": 1066,
+    "n_ctl": 1811,
+    "P_up_arm_%": 55.07,
+    "P_up_ctl_%": 56.43,
+    "diff": {
+     "n_top": 1066,
+     "n_bot": 1811,
+     "days": 1882,
+     "est": -0.0002,
+     "block_bound": -0.028,
+     "CI95": [
+      -0.028,
+      0.0269
+     ],
+     "day_bound": -0.0305
+    },
+    "money": {
+     "n_top": 1066,
+     "n_bot": 1811,
+     "days": 1882,
+     "est": -0.7988,
+     "block_bound": -1.7115,
+     "CI95": [
+      -1.7115,
+      0.1505
+     ],
+     "day_bound": -1.7603
+    },
+    "M_arm_raw": -0.172,
+    "M_ctl_raw": 0.771,
+    "days_arm": 836,
+    "tickers_arm": 594
+   }
+  }
+ },
+ "H2_cluster_adds_to_T4": {
+  "verdict": "NULL (first-test STOP)",
+  "pairs": {
+   "MINE": {
+    "n_arm": 537,
+    "n_ctl": 23522,
+    "P_up_arm_%": 55.31,
+    "P_up_ctl_%": 53.17,
+    "diff": {
+     "n_top": 537,
+     "n_bot": 23522,
+     "days": 1986,
+     "est": 0.0024,
+     "block_bound": -0.0303,
+     "CI95": [
+      -0.0303,
+      0.0344
+     ],
+     "day_bound": -0.0325
+    },
+    "money": {
+     "n_top": 537,
+     "n_bot": 23522,
+     "days": 1986,
+     "est": -0.4972,
+     "block_bound": -1.5197,
+     "CI95": [
+      -1.5197,
+      0.5135
+     ],
+     "day_bound": -1.5257
+    },
+    "M_arm_raw": -0.327,
+    "M_ctl_raw": 0.173,
+    "days_arm": 411,
+    "tickers_arm": 368
+   },
+   "VERIFY": {
+    "n_arm": 529,
+    "n_ctl": 21350,
+    "P_up_arm_%": 54.82,
+    "P_up_ctl_%": 54.78,
+    "diff": {
+     "n_top": 529,
+     "n_bot": 21350,
+     "days": 2029,
+     "est": -0.0121,
+     "block_bound": -0.0455,
+     "CI95": [
+      -0.0455,
+      0.02
+     ],
+     "day_bound": -0.0479
+    },
+    "money": {
+     "n_top": 529,
+     "n_bot": 21350,
+     "days": 2029,
+     "est": -0.5659,
+     "block_bound": -1.6879,
+     "CI95": [
+      -1.6879,
+      0.5449
+     ],
+     "day_bound": -1.6597
+    },
+    "M_arm_raw": -0.016,
+    "M_ctl_raw": 0.721,
+    "days_arm": 425,
+    "tickers_arm": 368
+   },
+   "HOLDOUT": {
+    "n_arm": 264,
+    "n_ctl": 11266,
+    "P_up_arm_%": 53.79,
+    "P_up_ctl_%": 52.07,
+    "diff": {
+     "n_top": 264,
+     "n_bot": 11266,
+     "days": 1076,
+     "est": 0.0172,
+     "block_bound": -0.0291,
+     "CI95": [
+      -0.0291,
+      0.0605
+     ],
+     "day_bound": -0.034
+    },
+    "money": {
+     "n_top": 264,
+     "n_bot": 11266,
+     "days": 1076,
+     "est": 0.1821,
+     "block_bound": -2.4091,
+     "CI95": [
+      -2.4091,
+      2.6963
+     ],
+     "day_bound": -1.988
+    },
+    "M_arm_raw": 1.162,
+    "M_ctl_raw": 1.556,
+    "days_arm": 221,
+    "tickers_arm": 212
+   },
+   "DECISION": {
+    "n_arm": 1066,
+    "n_ctl": 44872,
+    "P_up_arm_%": 55.07,
+    "P_up_ctl_%": 53.93,
+    "diff": {
+     "n_top": 1066,
+     "n_bot": 44872,
+     "days": 4015,
+     "est": -0.0048,
+     "block_bound": -0.0277,
+     "CI95": [
+      -0.0277,
+      0.0179
+     ],
+     "day_bound": -0.0301
+    },
+    "money": {
+     "n_top": 1066,
+     "n_bot": 44872,
+     "days": 4015,
+     "est": -0.5333,
+     "block_bound": -1.2774,
+     "CI95": [
+      -1.2774,
+      0.2235
+     ],
+     "day_bound": -1.2799
+    },
+    "M_arm_raw": -0.172,
+    "M_ctl_raw": 0.433,
+    "days_arm": 836,
+    "tickers_arm": 594
+   }
+  }
+ },
+ "first_test_min_diff": 0.05,
+ "Z4_side_cluster_vs_ordinary_Z4 (P_up should be LOWER if the user is right: diff negative)": {
+  "MINE": {
+   "n_arm": 859,
+   "n_ctl": 25484,
+   "P_up_arm_%": 56.81,
+   "P_up_ctl_%": 55.69,
+   "diff": {
+    "n_top": 859,
+    "n_bot": 25484,
+    "days": 2018,
+    "est": -0.0018,
+    "block_bound": -0.0296,
+    "CI95": [
+     -0.0296,
+     0.0238
+    ],
+    "day_bound": -0.0284
+   },
+   "money": {
+    "n_top": 859,
+    "n_bot": 25484,
+    "days": 2018,
+    "est": 0.4589,
+    "block_bound": -0.4829,
+    "CI95": [
+     -0.4829,
+     1.4367
+    ],
+    "day_bound": -0.4513
+   },
+   "M_arm_raw": 0.922,
+   "M_ctl_raw": 0.342,
+   "days_arm": 583,
+   "tickers_arm": 495
+  },
+  "VERIFY": {
+   "n_arm": 952,
+   "n_ctl": 24697,
+   "P_up_arm_%": 56.09,
+   "P_up_ctl_%": 55.69,
+   "diff": {
+    "n_top": 952,
+    "n_bot": 24697,
+    "days": 2052,
+    "est": -0.0133,
+    "block_bound": -0.0395,
+    "CI95": [
+     -0.0395,
+     0.0117
+    ],
+    "day_bound": -0.0419
+   },
+   "money": {
+    "n_top": 952,
+    "n_bot": 24697,
+    "days": 2052,
+    "est": -0.0245,
+    "block_bound": -0.8117,
+    "CI95": [
+     -0.8117,
+     0.7704
+    ],
+    "day_bound": -0.8392
+   },
+   "M_arm_raw": 0.635,
+   "M_ctl_raw": 0.851,
+   "days_arm": 630,
+   "tickers_arm": 524
+  },
+  "HOLDOUT": {
+   "n_arm": 409,
+   "n_ctl": 12103,
+   "P_up_arm_%": 56.48,
+   "P_up_ctl_%": 53.39,
+   "diff": {
+    "n_top": 409,
+    "n_bot": 12103,
+    "days": 1051,
+    "est": 0.0096,
+    "block_bound": -0.0289,
+    "CI95": [
+     -0.0289,
+     0.0484
+    ],
+    "day_bound": -0.0304
+   },
+   "money": {
+    "n_top": 409,
+    "n_bot": 12103,
+    "days": 1051,
+    "est": -0.2539,
+    "block_bound": -2.1088,
+    "CI95": [
+     -2.1088,
+     1.6861
+    ],
+    "day_bound": -1.9461
+   },
+   "M_arm_raw": 1.803,
+   "M_ctl_raw": 1.305,
+   "days_arm": 305,
+   "tickers_arm": 287
+  },
+  "DECISION": {
+   "n_arm": 1811,
+   "n_ctl": 50181,
+   "P_up_arm_%": 56.43,
+   "P_up_ctl_%": 55.69,
+   "diff": {
+    "n_top": 1811,
+    "n_bot": 50181,
+    "days": 4070,
+    "est": -0.008,
+    "block_bound": -0.0265,
+    "CI95": [
+     -0.0265,
+     0.0103
+    ],
+    "day_bound": -0.028
+   },
+   "money": {
+    "n_top": 1811,
+    "n_bot": 50181,
+    "days": 4070,
+    "est": 0.2049,
+    "block_bound": -0.4007,
+    "CI95": [
+     -0.4007,
+     0.8261
+    ],
+    "day_bound": -0.3907
+   },
+   "M_arm_raw": 0.771,
+   "M_ctl_raw": 0.592,
+   "days_arm": 1213,
+   "tickers_arm": 795
+  }
+ },
+ "ordinary_T4_vs_ordinary_Z4 (the code bars' own gap)": {
+  "MINE": {
+   "n_arm": 23522,
+   "n_ctl": 25484,
+   "P_up_arm_%": 53.17,
+   "P_up_ctl_%": 55.69,
+   "diff": {
+    "n_top": 23522,
+    "n_bot": 25484,
+    "days": 2180,
+    "est": -0.0064,
+    "block_bound": -0.0131,
+    "CI95": [
+     -0.0131,
+     0.0007
+    ],
+    "day_bound": -0.0131
+   },
+   "money": {
+    "n_top": 23522,
+    "n_bot": 25484,
+    "days": 2180,
+    "est": -0.0115,
+    "block_bound": -0.1999,
+    "CI95": [
+     -0.1999,
+     0.1923
+    ],
+    "day_bound": -0.2315
+   },
+   "M_arm_raw": 0.173,
+   "M_ctl_raw": 0.342,
+   "days_arm": 1981,
+   "tickers_arm": 1299
+  },
+  "VERIFY": {
+   "n_arm": 21350,
+   "n_ctl": 24697,
+   "P_up_arm_%": 54.78,
+   "P_up_ctl_%": 55.69,
+   "diff": {
+    "n_top": 21350,
+    "n_bot": 24697,
+    "days": 2187,
+    "est": -0.0002,
+    "block_bound": -0.0076,
+    "CI95": [
+     -0.0076,
+     0.0072
+    ],
+    "day_bound": -0.0082
+   },
+   "money": {
+    "n_top": 21350,
+    "n_bot": 24697,
+    "days": 2187,
+    "est": -0.1146,
+    "block_bound": -0.3412,
+    "CI95": [
+     -0.3412,
+     0.0947
+    ],
+    "day_bound": -0.3577
+   },
+   "M_arm_raw": 0.721,
+   "M_ctl_raw": 0.851,
+   "days_arm": 2024,
+   "tickers_arm": 1238
+  },
+  "HOLDOUT": {
+   "n_arm": 11266,
+   "n_ctl": 12103,
+   "P_up_arm_%": 52.07,
+   "P_up_ctl_%": 53.39,
+   "diff": {
+    "n_top": 11266,
+    "n_bot": 12103,
+    "days": 1150,
+    "est": -0.002,
+    "block_bound": -0.012,
+    "CI95": [
+     -0.012,
+     0.0088
+    ],
+    "day_bound": -0.0136
+   },
+   "money": {
+    "n_top": 11266,
+    "n_bot": 12103,
+    "days": 1150,
+    "est": -0.0544,
+    "block_bound": -0.4314,
+    "CI95": [
+     -0.4314,
+     0.3365
+    ],
+    "day_bound": -0.5075
+   },
+   "M_arm_raw": 1.556,
+   "M_ctl_raw": 1.305,
+   "days_arm": 1074,
+   "tickers_arm": 816
+  },
+  "DECISION": {
+   "n_arm": 44872,
+   "n_ctl": 50181,
+   "P_up_arm_%": 53.93,
+   "P_up_ctl_%": 55.69,
+   "diff": {
+    "n_top": 44872,
+    "n_bot": 50181,
+    "days": 4367,
+    "est": -0.0034,
+    "block_bound": -0.0084,
+    "CI95": [
+     -0.0084,
+     0.0015
+    ],
+    "day_bound": -0.0087
+   },
+   "money": {
+    "n_top": 44872,
+    "n_bot": 50181,
+    "days": 4367,
+    "est": -0.0606,
+    "block_bound": -0.2016,
+    "CI95": [
+     -0.2016,
+     0.0866
+    ],
+    "day_bound": -0.2215
+   },
+   "M_arm_raw": 0.433,
+   "M_ctl_raw": 0.592,
+   "days_arm": 4005,
+   "tickers_arm": 1847
+  }
+ },
+ "difference_in_differences_T4_minus_Z4": {
+  "MINE": 0.0042,
+  "VERIFY": 0.0011,
+  "HOLDOUT": 0.0076,
+  "DECISION": 0.0032
+ },
+ "ALL_set_clusters_(descriptive, with the inside-bar codes)": {
+  "T4_vs_Z4": {
+   "MINE": {
+    "n_arm": 6905,
+    "n_ctl": 7016,
+    "P_up_arm_%": 53.87,
+    "P_up_ctl_%": 55.6,
+    "diff": {
+     "n_top": 6905,
+     "n_bot": 7016,
+     "days": 2077,
+     "est": 0.0006,
+     "block_bound": -0.0129,
+     "CI95": [
+      -0.0129,
+      0.0137
+     ],
+     "day_bound": -0.0133
+    },
+    "money": {
+     "n_top": 6905,
+     "n_bot": 7016,
+     "days": 2077,
+     "est": -0.1806,
+     "block_bound": -0.5618,
+     "CI95": [
+      -0.5618,
+      0.1967
+     ],
+     "day_bound": -0.5978
+    },
+    "M_arm_raw": 0.029,
+    "M_ctl_raw": 0.285,
+    "days_arm": 1611,
+    "tickers_arm": 1031
+   },
+   "VERIFY": {
+    "n_arm": 6487,
+    "n_ctl": 7570,
+    "P_up_arm_%": 55.37,
+    "P_up_ctl_%": 57.21,
+    "diff": {
+     "n_top": 6487,
+     "n_bot": 7570,
+     "days": 2104,
+     "est": -0.0054,
+     "block_bound": -0.0191,
+     "CI95": [
+      -0.0191,
+      0.0079
+     ],
+     "day_bound": -0.0201
+    },
+    "money": {
+     "n_top": 6487,
+     "n_bot": 7570,
+     "days": 2104,
+     "est": 0.2741,
+     "block_bound": -0.1739,
+     "CI95": [
+      -0.1739,
+      0.7075
+     ],
+     "day_bound": -0.1417
+    },
+    "M_arm_raw": 0.969,
+    "M_ctl_raw": 0.565,
+    "days_arm": 1632,
+    "tickers_arm": 994
+   },
+   "HOLDOUT": {
+    "n_arm": 3435,
+    "n_ctl": 3522,
+    "P_up_arm_%": 52.9,
+    "P_up_ctl_%": 53.83,
+    "diff": {
+     "n_top": 3435,
+     "n_bot": 3522,
+     "days": 1099,
+     "est": 0.0101,
+     "block_bound": -0.0097,
+     "CI95": [
+      -0.0097,
+      0.0295
+     ],
+     "day_bound": -0.0092
+    },
+    "money": {
+     "n_top": 3435,
+     "n_bot": 3522,
+     "days": 1099,
+     "est": 0.635,
+     "block_bound": -0.1816,
+     "CI95": [
+      -0.1816,
+      1.5092
+     ],
+     "day_bound": -0.2153
+    },
+    "M_arm_raw": 1.817,
+    "M_ctl_raw": 1.085,
+    "days_arm": 870,
+    "tickers_arm": 692
+   },
+   "DECISION": {
+    "n_arm": 13392,
+    "n_ctl": 14586,
+    "P_up_arm_%": 54.6,
+    "P_up_ctl_%": 56.44,
+    "diff": {
+     "n_top": 13392,
+     "n_bot": 14586,
+     "days": 4181,
+     "est": -0.0026,
+     "block_bound": -0.0119,
+     "CI95": [
+      -0.0119,
+      0.0065
+     ],
+     "day_bound": -0.0128
+    },
+    "money": {
+     "n_top": 13392,
+     "n_bot": 14586,
+     "days": 4181,
+     "est": 0.0453,
+     "block_bound": -0.2617,
+     "CI95": [
+      -0.2617,
+      0.337
+     ],
+     "day_bound": -0.2556
+    },
+    "M_arm_raw": 0.485,
+    "M_ctl_raw": 0.43,
+    "days_arm": 3243,
+    "tickers_arm": 1473
+   }
+  },
+  "T4_vs_ordinary_T4": {
+   "MINE": {
+    "n_arm": 6905,
+    "n_ctl": 23522,
+    "P_up_arm_%": 53.87,
+    "P_up_ctl_%": 53.17,
+    "diff": {
+     "n_top": 6905,
+     "n_bot": 23522,
+     "days": 2030,
+     "est": -0.0004,
+     "block_bound": -0.0109,
+     "CI95": [
+      -0.0109,
+      0.0109
+     ],
+     "day_bound": -0.0112
+    },
+    "money": {
+     "n_top": 6905,
+     "n_bot": 23522,
+     "days": 2030,
+     "est": -0.2261,
+     "block_bound": -0.6075,
+     "CI95": [
+      -0.6075,
+      0.1402
+     ],
+     "day_bound": -0.5611
+    },
+    "M_arm_raw": 0.029,
+    "M_ctl_raw": 0.173,
+    "days_arm": 1611,
+    "tickers_arm": 1031
+   },
+   "VERIFY": {
+    "n_arm": 6487,
+    "n_ctl": 21350,
+    "P_up_arm_%": 55.37,
+    "P_up_ctl_%": 54.78,
+    "diff": {
+     "n_top": 6487,
+     "n_bot": 21350,
+     "days": 2076,
+     "est": -0.0023,
+     "block_bound": -0.0131,
+     "CI95": [
+      -0.0131,
+      0.0088
+     ],
+     "day_bound": -0.0146
+    },
+    "money": {
+     "n_top": 6487,
+     "n_bot": 21350,
+     "days": 2076,
+     "est": 0.1646,
+     "block_bound": -0.2265,
+     "CI95": [
+      -0.2265,
+      0.5247
+     ],
+     "day_bound": -0.2232
+    },
+    "M_arm_raw": 0.969,
+    "M_ctl_raw": 0.721,
+    "days_arm": 1632,
+    "tickers_arm": 994
+   },
+   "HOLDOUT": {
+    "n_arm": 3435,
+    "n_ctl": 11266,
+    "P_up_arm_%": 52.9,
+    "P_up_ctl_%": 52.07,
+    "diff": {
+     "n_top": 3435,
+     "n_bot": 11266,
+     "days": 1095,
+     "est": 0.0068,
+     "block_bound": -0.0079,
+     "CI95": [
+      -0.0079,
+      0.0206
+     ],
+     "day_bound": -0.0089
+    },
+    "money": {
+     "n_top": 3435,
+     "n_bot": 11266,
+     "days": 1095,
+     "est": 0.3361,
+     "block_bound": -0.2953,
+     "CI95": [
+      -0.2953,
+      0.9947
+     ],
+     "day_bound": -0.2892
+    },
+    "M_arm_raw": 1.817,
+    "M_ctl_raw": 1.556,
+    "days_arm": 870,
+    "tickers_arm": 692
+   },
+   "DECISION": {
+    "n_arm": 13392,
+    "n_ctl": 44872,
+    "P_up_arm_%": 54.6,
+    "P_up_ctl_%": 53.93,
+    "diff": {
+     "n_top": 13392,
+     "n_bot": 44872,
+     "days": 4106,
+     "est": -0.0013,
+     "block_bound": -0.0093,
+     "CI95": [
+      -0.0093,
+      0.0068
+     ],
+     "day_bound": -0.0093
+    },
+    "money": {
+     "n_top": 13392,
+     "n_bot": 44872,
+     "days": 4106,
+     "est": -0.0377,
+     "block_bound": -0.3017,
+     "CI95": [
+      -0.3017,
+      0.2108
+     ],
+     "day_bound": -0.2867
+    },
+    "M_arm_raw": 0.485,
+    "M_ctl_raw": 0.433,
+    "days_arm": 3243,
+    "tickers_arm": 1473
+   }
+  }
+ },
+ "by_band": {
+  "H1": {
+   "<21": {
+    "DECISION": {
+     "n_arm": 162,
+     "diff": 0.0086
+    }
+   },
+   "21-89": {
+    "DECISION": {
+     "n_arm": 697,
+     "diff": -0.0078
+    }
+   },
+   ">=89": {
+    "DECISION": {
+     "n_arm": 207,
+     "diff": 0.0176
+    }
+   }
+  },
+  "H2": {
+   "<21": {
+    "DECISION": {
+     "n_arm": 162,
+     "diff": -0.0139
+    }
+   },
+   "21-89": {
+    "DECISION": {
+     "n_arm": 697,
+     "diff": -0.0015
+    }
+   },
+   ">=89": {
+    "DECISION": {
+     "n_arm": 207,
+     "diff": -0.0082
+    }
+   }
+  }
+ },
+ "by_era": {
+  "H1": {
+   "2004-07": {
+    "n_arm": 261,
+    "diff": -0.0114
+   },
+   "2008-12": {
+    "n_arm": 276,
+    "diff": 0.0101
+   },
+   "2013-17": {
+    "n_arm": 304,
+    "diff": -0.0045
+   },
+   "2018-21": {
+    "n_arm": 225,
+    "diff": 0.0082
+   }
+  },
+  "H2": {
+   "2004-07": {
+    "n_arm": 261,
+    "diff": 0.0164
+   },
+   "2008-12": {
+    "n_arm": 276,
+    "diff": -0.0109
+   },
+   "2013-17": {
+    "n_arm": 304,
+    "diff": -0.0181
+   },
+   "2018-21": {
+    "n_arm": 225,
+    "diff": -0.004
+   }
+  }
+ },
+ "resolution_%": {
+  "T4_after_cluster": 78.6,
+  "Z4_after_cluster": 79.7,
+  "ordinary_T4": 77.4,
+  "ordinary_Z4": 78.8
+ },
+ "holdout_note": "2022-26 is reported, not decisive",
+ "final": {
+  "H1_T4_vs_Z4_after_cluster": {
+   "verdict": "NULL (first-test STOP)"
+  },
+  "H2_cluster_adds_to_T4": {
+   "verdict": "NULL (first-test STOP)"
+  }
+ },
+ "twoway_convergence": {
+  "fits": 2,
+  "max_sweeps": 80,
+  "worst_max_abs_day_mean": 9.659603977095383e-10
+ },
+ "runtime_s": 73
+}
