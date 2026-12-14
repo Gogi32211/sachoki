@@ -1,0 +1,163 @@
+{
+ "name": "EMA_ZONE_V1",
+ "sealed": "2026-12-14",
+ "protocol": "Protocol v3 (market excess decides at +0.19; raw shown)",
+ "question": "The user (MU 2025-07..09): in a strong uptrend, the EMA arrangement EMA50 >= 1.5 ATR above EMA200, EMA20 > EMA50, EMA9 within 0.7 ATR of EMA20, close between EMA50 and EMA20 — does its first day beat other uptrend stocks (H1), and does an Edge fire on that day add to it (H2)? Side +.",
+ "data": "Book21 stitched frame 2004-26, ok rows; research_out/ema_zone_v1/features.py (no outcome). H1 arm {'2004-12': 121715, '2013-21': 161289, '2022-26': 63993} (7,844 tickers), control {'2004-12': 2240784, '2013-21': 2897803, '2022-26': 1241577}; H2 arm {'2004-12': 21019, '2013-21': 25776, '2022-26': 10070}, control {'2004-12': 198616, '2013-21': 269172, '2022-26': 111642}.",
+ "data_contract": "flags.parquet PASS with one warning: 'clean' False on the first 200 bars of a chain by construction (no arm row there). Inputs known at the close of t; entry next open for arm and control. Zone thresholds were read off MU's prices only (no outcome looked at). The zone flickers: first days are 2.4 % of rows (re-entries counted as new first days, as approved).",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window",
+  "decision": "MINE first test, then MINE ∪ VERIFY pooled; HOLDOUT descriptive"
+ },
+ "tests": {
+  "H1": "ZFIRST vs CTX not ZONE, same day x ATR quintile x price band cell",
+  "H2": "ZFIRST ∧ EDGE vs ZONE ∧ not EDGE, same cell",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "per hypothesis: MINE mean x >= +0.19, else STOP for that hypothesis.",
+ "bar_number": 0.19,
+ "bar": "verdict_v3 on MINE ∪ VERIFY at alpha 0.025: SUPPORTED = mean >= +0.19 AND block bound > 0 AND >= 200 days AND >= 100 tickers; plus MINE > 0, VERIFY > 0 and above the placebo p95 (200 same-cell draws). WEAK = >= +0.095 and day bound > 0. Else NULL. A SUPPORTED goes to a forward read before any Brain use.",
+ "descriptive": [
+  "first-day and uptrend market excess",
+  "any zone day vs uptrend",
+  "Edge fires outside the zone vs uptrend non-Edge",
+  "yearly, bands, top-20 removed, trim, raw"
+ ],
+ "pre_seal_review": "no new independent agent: EMAs / guard / Edge mapping copied from reviewed code (pb_exhaust, code_edge_a_v1), the test is the PB_RS_V1 structure; rehearsed on noise before the real run.",
+ "seed": 20261124,
+ "census": {
+  "built": "2026-12-14T23:30:51",
+  "ok_rows": 14331216,
+  "lake_match_%": 100.0,
+  "share_%": {
+   "ctx": 49.84,
+   "zone": 4.97,
+   "zfirst": 2.43,
+   "edge": 20.2,
+   "clean": 92.88
+  },
+  "H1_arm_zfirst": {
+   "2004-12": 121715,
+   "2013-21": 161289,
+   "2022-26": 63993
+  },
+  "H1_arm_tickers": 7844,
+  "H1_arm_days": 5504,
+  "H1_control_ctx_not_zone": {
+   "2004-12": 2240784,
+   "2013-21": 2897803,
+   "2022-26": 1241577
+  },
+  "H2_arm_zfirst_edge": {
+   "2004-12": 21019,
+   "2013-21": 25776,
+   "2022-26": 10070
+  },
+  "H2_control_zone_not_edge": {
+   "2004-12": 198616,
+   "2013-21": 269172,
+   "2022-26": 111642
+  }
+ },
+ "MU_2025_zone_days": [
+  [
+   "2025-07-14",
+   "True",
+   "False"
+  ],
+  [
+   "2025-07-16",
+   "True",
+   "True"
+  ],
+  [
+   "2025-07-17",
+   "False",
+   "False"
+  ],
+  [
+   "2025-07-18",
+   "False",
+   "False"
+  ],
+  [
+   "2025-07-21",
+   "False",
+   "False"
+  ],
+  [
+   "2025-07-24",
+   "True",
+   "True"
+  ],
+  [
+   "2025-07-25",
+   "False",
+   "True"
+  ],
+  [
+   "2025-07-28",
+   "False",
+   "False"
+  ],
+  [
+   "2025-07-29",
+   "False",
+   "False"
+  ],
+  [
+   "2025-07-30",
+   "False",
+   "False"
+  ],
+  [
+   "2025-08-07",
+   "True",
+   "False"
+  ],
+  [
+   "2025-08-20",
+   "True",
+   "False"
+  ],
+  [
+   "2025-08-21",
+   "False",
+   "False"
+  ],
+  [
+   "2025-08-22",
+   "False",
+   "False"
+  ],
+  [
+   "2025-08-25",
+   "False",
+   "False"
+  ],
+  [
+   "2025-08-26",
+   "False",
+   "False"
+  ]
+ ],
+ "inputs_sha256": {
+  "ema_zone_v1/features.py": "6db9ad61d3ba2c5b",
+  "ema_zone_v1/data/flags.parquet": "a85690c532cf1b3f",
+  "ema_zone_v1/test.py": "acafbbb52de288f5",
+  "protocol_v2/book2.py": "3619e74396b62374"
+ }
+}

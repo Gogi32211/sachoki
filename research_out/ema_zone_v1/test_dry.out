@@ -1,0 +1,5 @@
+[   56s] H1 FIRST TEST MINE 0.028 pass
+[   65s] H1 NULL | MINE 0.028 VERIFY 0.022 | pooled 0.025 block -0.024 | placebo p95 0.0347
+[   66s] H2 FIRST TEST MINE 0.107 pass
+[   73s] H2 NULL | MINE 0.107 VERIFY -0.154 | pooled -0.039 block -0.177 | placebo p95 0.0954
+[   78s] done
