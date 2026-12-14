@@ -19,6 +19,12 @@ Atom families: Superchart marks (`sig_*`, `T|<row>|<token>`, `v4:*`, `CTX:*`, `G
 2004-12) and `C:rs` (1 intact) · `C:spy` (0 SPY↑ quiet · 1 SPY↑ volatile · 2 SPY↓ quiet · 3 SPY↓ volatile) · `C:band` (0 <$21 · 1
 $21-89 · 2 ≥$89) · `C:atrq` (0-4). Check `hist` in the search result: a mark without it exists only from 2021-07.
 
+Lower / higher-timeframe T/Z rows (in the lake since 2026-12-14, all with 2004+ history): `T|TZ 4H|…` and `T|TZ 1H|…` (`↑`, `↓` = any
+arrow bar of the day; `Z2↑`, `Z2G↓` … = code + arrow), `T|TZ W|…` and `T|TZ M|…` (the completed week's / month's code on its LAST
+trading day: `Z1G`, `T3` …, plus `<code>↑/↓`), `T|TZ 1D|…` (the daily chip's arrow: `↑`, `↓`, `T12↑` …). To say "an ↑ on 4H in the
+last three days" use `{"atom": "T|TZ 4H|↑", "lag": 0, "window": 2}`. The newest day's TZ rows arrive one night late (the arrow
+stores are built from the lake itself).
+
 Term shapes: `{"atom": A}` · `{"atom": A, "lag": k}` (on t−k) · `{"atom": A, "lag": k, "window": w}` (any of t−k..t−k−w) ·
 `{"atom": "C:rs", "in": [1]}` · `{"seq": [A, B, C], "within": w}` (each next 1..w bars after the previous, last on t) · `"not": true`.
 

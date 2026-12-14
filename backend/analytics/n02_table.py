@@ -5,12 +5,16 @@ SHAPE, UDN★, L-VX, OVD, ECHO, 💥15m, ⚖️W …) stopped at that date in th
   1. research_out/cooccur_v3/build_table_marks.py           (prod; deletes only its own parts)
   2. research_out/rows_a_hist/build.py / build_s2 / build_s3 / build_s4 prod   (📦 BOX · 🏛 TR · 🏛 ფაზა·ტიპი · 🕯 W2 · WICK · 89↺ ·
      🎬 მოქმედება · 〰 RSI-C · 〰 FURIE ×5 · 🏆 RS დღე · 523 ACC# · 📈E1 — the 20-year twins are in table_parts_hist, built once)
+  3. research_out/tz_rows_lake/build.py prod   (2026-12-14: TZ 1D ↑↓ arrows · TZ W · TZ M · TZ 4H · TZ 1H from the app's arrow stores
+     data/tz_arrows*.parquet; hist twins built once. Those stores are written AFTER this node — they read the lake — so the newest
+     day's TZ rows enter the lake one night later.)
 Each step is independent; a failed step keeps its previous parts. Exit 1 if any step failed (N0.3 does not depend on this node)."""
 import os, subprocess, sys, time
 from . import paths
 
 ROOT = os.path.dirname(paths.RESEARCH)
 STEPS = [["research_out/cooccur_v3/build_table_marks.py"]] + [[f"research_out/rows_a_hist/{f}", "prod"] for f in ("build.py", "build_s2.py", "build_s3.py", "build_s4.py")]
+STEPS += [["research_out/tz_rows_lake/build.py", "prod"]]
 
 
 def main():

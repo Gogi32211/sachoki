@@ -61,15 +61,29 @@ def main():
     con.execute("ATTACH '/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb' AS h (READ_ONLY)")
     con.execute(f"ATTACH '{ROOT}/data/studio_analytics.duckdb' AS p (READ_ONLY)")
     SEL = "ticker sym, CAST(date AS VARCHAR)[:10] d, coalesce(nullif(t_sig,''), nullif(z_sig,'')) tz, nullif(l_sig,'') lsig"
+    # 2026-12-14: hist-era studio rows carry the SERIES id ('MS~1', 1,152 of 8,608 series); the old join on the raw symbol alone dropped
+    # the T/Z / L codes of every recycled-symbol series ≤ 2021 (MS, V, DAL, GM … — up to 14.6 % of liquid rows in 2020). A lake row now
+    # takes the studio row of its series id first, of its raw symbol otherwise.
     X = con.execute(f"""WITH L AS (SELECT file_row_number AS i, sym, CAST(d AS VARCHAR)[:10] d FROM read_parquet('{LAKE_BARS}', file_row_number = true)),
                         S AS (SELECT * FROM (SELECT {SEL} FROM h.bars WHERE universe <> 'index' AND date <= '2021-12-31'
                                 QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe, t_sig, z_sig, l_sig) = 1
                               UNION ALL SELECT {SEL} FROM p.bars WHERE universe <> 'index' AND date >= '2022-01-01'
                                 QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe, t_sig, z_sig, l_sig) = 1)),
                         J AS (SELECT min(L.i) i, S.sym, S.d FROM L JOIN S USING (sym, d) GROUP BY S.sym, S.d)
-                        SELECT J.i, S.tz, S.lsig FROM J JOIN S USING (sym, d)""").fetch_arrow_table(); con.close()
+                        SELECT J.i, S.tz, S.lsig FROM J JOIN S USING (sym, d)""").fetch_arrow_table()
+    # second, small pass (one big two-way join ran out of the 3 GB DuckDB limit): lake rows ≤ 2021 whose series id differs from the raw
+    # symbol, matched to the hist studio row of that SERIES id. It overrides the symbol match of the same lake row.
+    X2 = con.execute(f"""WITH L AS (SELECT file_row_number AS i, series, CAST(d AS VARCHAR)[:10] d FROM read_parquet('{LAKE_BARS}', file_row_number = true)
+                                   WHERE series <> sym AND CAST(d AS VARCHAR)[:10] <= '2021-12-31'),
+                        S AS (SELECT {SEL} FROM h.bars WHERE universe <> 'index' AND date <= '2021-12-31'
+                                QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe, t_sig, z_sig, l_sig) = 1)
+                        SELECT L.i, S.tz, S.lsig FROM L JOIN S ON L.series = S.sym AND L.d = S.d""").fetch_arrow_table(); con.close()
     ri = X.column("i").to_numpy(); TZ = np.full(n, None, object); LS = np.full(n, None, object); HAS = np.zeros(n, bool)
     TZ[ri] = np.asarray(X.column("tz").to_pylist(), object); LS[ri] = np.asarray(X.column("lsig").to_pylist(), object); HAS[ri] = True
+    r2 = X2.column("i").to_numpy(); n_sym_only = int(HAS[r2].sum())
+    assert len(np.unique(r2)) == len(r2), "two hist studio rows for one (series, day)"
+    TZ[r2] = np.asarray(X2.column("tz").to_pylist(), object); LS[r2] = np.asarray(X2.column("lsig").to_pylist(), object); HAS[r2] = True
+    log("series-id pass: lake rows", len(r2), "| of them already matched by the raw symbol (now overridden)", n_sym_only); del X2, r2
     TZp = np.r_[None, TZ[:-1]]; TZp[starts] = None
     log("studio rows matched to lake", len(ri)); del X, ri
     # ---- zones v2 + causal zone fields

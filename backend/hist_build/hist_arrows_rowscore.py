@@ -96,8 +96,14 @@ def _year_bars(con, lo, hi):
                         WHERE date >= TIMESTAMP '{lo} 00:00:00' AND date <= TIMESTAMP '{hi} 23:59:59'
                         QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe) = 1""").fetchdf()
     ts = pd.to_datetime(h.date).dt.tz_localize("UTC").dt.tz_convert("America/New_York")
-    h["day"] = ts.dt.strftime("%Y-%m-%d"); h = h.sort_values(["ticker", "date"]); h["b"] = h.groupby(["ticker", "day"]).cumcount()
-    return {t: g[["day", "b", "open", "high", "low", "close"]].reset_index(drop=True) for t, g in h.groupby("ticker", sort=False)}
+    # 2026-12-14: the hist DB ticker is the SERIES id ('MS~1'); tz_arrows_intra.compute looks bars up by the lake's raw symbol ('MS'),
+    # so every recycled-symbol series had no 4H / 1H arrows at all. Key by the raw symbol; two series never share a symbol on one bar.
+    h["day"] = ts.dt.strftime("%Y-%m-%d"); h["sym"] = h.ticker.astype(str).str.split("~").str[0]
+    h = h.sort_values(["sym", "date", "ticker"]); dup = h.duplicated(["sym", "date"], keep=False)   # two series on one (symbol, bar): ambiguous →
+    if dup.any():                                                                                   # no bar at all rather than the other company's
+        log("  ambiguous (symbol, bar) rows dropped", int(dup.sum()), "of", len(h)); h = h[~dup]
+    h["b"] = h.groupby(["sym", "day"]).cumcount()
+    return {t: g[["day", "b", "open", "high", "low", "close"]].reset_index(drop=True) for t, g in h.groupby("sym", sort=False)}
 
 
 def intra_hist(until="2021-12-31"):
