@@ -1,0 +1,78 @@
+{
+ "name": "CODE_EDGE_A_V1",
+ "sealed": "2026-12-14",
+ "protocol": "Protocol v3 measuring unit (Book21 stitched frame; M = market excess, entry next open, Book exit); SPEC.md",
+ "question": "On the base set 'EDGE fire + row score A >= 20' (liquid-500): do the codes Z4, Z2 and T3 add anything — M of the code rows vs the rest of the base set (the user's 'ki' on the sealed three-candidate test, 2026-12-14)?",
+ "data": "Book21 stitched frame 2004-2026; base rows = liquid-500 EVAL rows (>=60 bars, no close step >35 % into t-19..t) with A[t] >= 20 (data/hist/row_score_hist + data/row_score) AND an EDGE fire: lake EDGE:* for dates <= 2021-06-30, EDGEP:* (prod codes) for dates >= 2021-07-01 (the hist EDGE atoms end 2021-06-30); codes = lake sig_z4 / sig_z2 / sig_t3 (one-hot). features.py -> data/rows.parquet (no outcome).",
+ "features": {
+  "base": "EDGE fire and A >= 20",
+  "arms": "z4 / z2 / t3 flags of the same row",
+  "control": "the rest of the base set (rows without that code)"
+ },
+ "EXPOSURE": "the three candidates were picked from descriptive tables over 2004-12 and 2013-21 (T/Z code x EDGE x A >= 20, 25 codes) — selection used both windows. No window is clean for the pick except 2021-07..2026 (HOLDOUT, a different EDGE source: EDGEP). A pass is therefore only a FORWARD_CANDIDATE; a NULL is decisive.",
+ "base": "M residualised on additive day effects and cell effects (year x ATR quintile x price band x pos20 bucket x 10-bar range/ATR bucket); statistic = mean residual M of the arm minus the control (pp), bootstrapped by days (block 20).",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-06-30"
+  ],
+  "HOLDOUT": [
+   "2021-07-01",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window",
+  "decision": "VERIFY decides; HOLDOUT must keep the sign"
+ },
+ "tests": {
+  "H1_Z4": "M of Z4 rows minus the rest of the base set; side +",
+  "H2_Z2": "same for Z2 (the main one: biggest sample)",
+  "H3_T3": "same for T3",
+  "k": 3,
+  "alpha": 0.0167
+ },
+ "first_test": "each hypothesis separately: STOP (its verdict is a final NULL) when its MINE difference < +0.19 pp.",
+ "first_test_min_money": 0.19,
+ "bar": "FORWARD_CANDIDATE — SUPPORTED = VERIFY difference >= +0.19 pp AND block-bootstrap lower bound > 0 AND MINE > 0 AND HOLDOUT > 0 AND VERIFY >= 200 days AND >= 100 tickers in the arm; FORWARD_CANDIDATE — WEAK = VERIFY >= +0.095 AND day bound > 0; else NULL.",
+ "descriptive": [
+  "Z4 or Z2 together",
+  "by price band (VERIFY, HOLDOUT)",
+  "raw return and win %"
+ ],
+ "census": {
+  "base_rows": {
+   "2004-12": 126121,
+   "2013-21H1": 111452,
+   "2021H2-26": 65336
+  },
+  "z4": {
+   "2004-12": 2210,
+   "2013-21H1": 2315,
+   "2021H2-26": 1213
+  },
+  "z2": {
+   "2004-12": 12627,
+   "2013-21H1": 9757,
+   "2021H2-26": 5596
+  },
+  "t3": {
+   "2004-12": 11433,
+   "2013-21H1": 9505,
+   "2021H2-26": 6435
+  },
+  "tickers": 2086,
+  "days": 5590,
+  "z4_tickers": 1080,
+  "z2_tickers": 1552,
+  "t3_tickers": 1644
+ },
+ "pre_seal_review": "no independent agent: helpers, residualisation and bootstrap are those reviewed in the parent studies; the new code is the arm / control split and the verdict.",
+ "seed": 20261214,
+ "inputs_sha256": {
+  "code_edge_a_v1/features.py": "9123f75986048741",
+  "code_edge_a_v1/data/rows.parquet": "eeb6bdec0fc16331"
+ }
+}
