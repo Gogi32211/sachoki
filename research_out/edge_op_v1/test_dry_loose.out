@@ -1,0 +1,7 @@
+[   42s] fires 683237 | by window {'MINE': 189492, 'VERIFY': 159902, 'HOLDOUT': 134976} | with OP 329743 | DRY
+[   42s] FIRST TEST MINE top − bot -0.0258 | years {'2010': 0.052, '2011': 0.14, '2012': -0.271, '2013': -0.003, '2014': -0.091, '2015': 0.097} | pass
+[   43s] REAL MINE top − bot -0.0258 | block bound -0.1601 | n 39541 34272
+[   44s] REAL VERIFY top − bot 0.0183 | block bound -0.1204 | n 39260 32910
+[   44s] REAL HOLDOUT top − bot 0.0009 | block bound -0.1468 | n 33404 27550
+[   63s] VERDICT NULL | placebo VERIFY mean / p95 / max 0.0106 0.1273 0.2662
+[   63s] done

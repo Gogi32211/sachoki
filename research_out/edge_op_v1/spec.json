@@ -1,0 +1,116 @@
+{
+ "name": "EDGE_OP_V1",
+ "sealed": "2026-12-14",
+ "protocol": "one pre-registered hypothesis, MINE first test → VERIFY once (Protocol v3 unit: market excess M)",
+ "question": "Among Edge fires of the same setup on the same day, do companies with a high operating profitability (OperatingIncomeLoss / Assets of the last filed 10-K) do better than those with a low one? Side +. Origin: QUALITY_POOL_V1 (2026-11-01) left operating profitability as the one single factor with a steady sign (rank IC MINE / VERIFY / HOLDOUT +0.016 / +0.056 / +0.064) 'worth a separate sealed test' — that was a POST-HOC observation on 2010-26, hence the verdict cap below.",
+ "data": "Fires, setups and pairs = research_out/edge_booster_v1 (liquid-500 Edge fires, reviewed today), used from 2010-01-04: 496,212 fires, 66.5 % with an OP ({'2010': 36, '2011': 56, '2012': 65, '2013': 67, '2014': 67, '2015': 69, '2016': 70, '2017': 69, '2018': 70, '2019': 71, '2020': 72, '2021': 71, '2022': 70, '2023': 71, '2024': 71, '2025': 71, '2026': 69} by year: XBRL was phased in 2009-11, and a quarter of filers — banks, insurers — report no OperatingIncomeLoss). OP from SEC XBRL companyfacts (fund_annual.parquet, values as reported in each 10-K / 10-K/A). research_out/edge_op_v1/features.py (no outcome).",
+ "data_contract": "op.parquet PASS (0 duplicate (sym, d)). Knowability: a filing is used from the first session AFTER its filing date (merge_asof strictly filed < d), at most 400 calendar days old; values are those of the filing itself (no restated history). CIK via the earnings-timing table per series (a series with several CIKs takes the CIK of the nearest event). Universe = point-in-time liquid-500 of each day. Entry clock = next open for arm and benchmark (Book21 M). Sector map is today's, used only in a descriptive line.",
+ "features": {
+  "OUTCOME": "test.py only: Book21 market excess M, percent",
+  "arms": "TOP = OP tercile 2, BOT = OP tercile 0; terciles of the day's cross-section of all liquid-500 rows with an OP (median cut values over days: lower 0.0558, upper 0.1206)",
+  "residual": "as in EDGE_BOOSTER_V1: (fire, setup) pairs residualised on the (setup, day) group (>= 2 pairs) and on year x ATR quintile x price band x window; fire residual = mean over its pairs; all fires of the window enter the fit"
+ },
+ "windows": {
+  "MINE": [
+   "2010-01-04",
+   "2015-12-31"
+  ],
+  "VERIFY": [
+   "2016-01-04",
+   "2021-06-30"
+  ],
+  "HOLDOUT": [
+   "2021-07-01",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window",
+  "decision": "VERIFY, read once and only if the first test passes; HOLDOUT must keep the sign"
+ },
+ "tests": {
+  "H1": "VERIFY: mean fire residual TOP minus BOT; side +",
+  "k": 1,
+  "alpha": 0.05
+ },
+ "first_test": "MINE (2010-15): TOP − BOT >= +0.15 pp AND at least 4 of the 6 years positive (a year with fewer than 50 fires in an arm does not count as positive). Otherwise STOP: no VERIFY / HOLDOUT contrast is computed, printed or written (the residual array exists in memory for all windows; its cells do not cross windows). Pre-seal review: MINE is where coverage is thinnest and +0.15 is about 1.8 noise sd, so a true +0.15..+0.20 passes only about half the time — a STOP is recorded as 'H1 not tested', not as a NULL.",
+ "first_test_numbers": {
+  "min_diff": 0.15,
+  "min_positive_years": 4
+ },
+ "bar_numbers": {
+  "candidate": 0.3,
+  "weak": 0.15
+ },
+ "bar": "Best possible verdict = FORWARD_CANDIDATE (the factor was noticed post hoc on 2010-26): VERIFY TOP − BOT >= +0.30 pp AND block-bootstrap lower bound (mean block 20 days, one-sided alpha 0.05) > 0 AND HOLDOUT > 0 AND >= 200 days and >= 100 tickers in each arm AND above the 95th percentile of the placebo draws AND the sector-neutral contrast on VERIFY (terciles inside day x sector, today's sector map) > 0. WEAK = >= +0.15 pp AND day-bootstrap bound > 0 AND above the placebo 95th percentile (the tercile is a firm trait — 78-82 % of ticker-years keep it — so day resampling understates the noise and only the placebo carries firm-level noise). Else NULL. Nothing enters the Brain from this study.",
+ "controls_n_placebo": 40,
+ "controls": "PLACEBO x 40: the same contrast on outcomes moved between tickers of the same volatility class and similar row count (the EDGE_BOOSTER_V1 placebo, reviewed); the OP terciles stay with the fire. Gives the measuring unit (mean, sd, p95) and an empirical p-value.",
+ "descriptive": [
+  "tercile ladder: residual and raw M of top / middle / bottom / no-OP fires",
+  "by year, by price band",
+  "sector-neutral terciles (today's sector map — not point in time)",
+  "above RS (RS intact added to the cell), inside RS-intact and RS-broken fires, RS share of each arm",
+  "loss makers (OP < 0) against profitable",
+  "without the 20 most frequent TOP tickers",
+  "medians",
+  "ATR quintile of each arm"
+ ],
+ "known_limits": "(1) Sector tilt: Utilities + Real Estate + Financials are 32 % of BOT fires and 3 % of TOP, Consumer Discretionary 18 % of TOP and 3 % of BOT; the residual has no sector term, hence the sector-neutral condition. (2) Attenuation: only the outcome is residualised on the (setup, day) group and TOP fires sit in groups richer in TOP, so a true +0.30 reads about +0.27 (x 0.89-0.92) — conservative. (3) CIK map from the earnings-timing table: 162 of 329,743 OP fires carry a disagreeing CIK against cik_intervals; stale CIKs cost 1-3 % of rows a year; GOOGL has no OP before 2016. (4) Fires: last VERIFY fire 2021-04-26, first HOLDOUT fire 2021-09-28 (prod setups). (5) January-February 2010 cross-sections hold only 18-34 names.",
+ "seed": 20261124,
+ "pre_seal_review": "one independent agent read features.py, test.py and the spec before sealing (noise only). No code defect: it recomputed opv / filing age / both terciles for all 496,212 fires and they match; point in time holds (minimum filing age 1 day; AAPL 2015-10-28 carries FY2014, 10-29 FY2015); values are per accession; the multi-CIK and sector assignments are aligned; swapping non-MINE outcomes leaves the MINE estimate unchanged; OP coverage of series that later stop equals that of live ones. Changed before sealing on its design points: WEAK and FORWARD_CANDIDATE need the placebo p95 (firm clustering), FORWARD_CANDIDATE also needs the sector-neutral contrast > 0, a STOP is recorded as 'not tested', the attenuation / sector tilt / CIK-map limits are stated, test.py and book2.py are hashed in the spec.",
+ "census": {
+  "built": "2026-12-14T21:45:18",
+  "liquid_rows_2010+": 2046633,
+  "liquid_rows_with_cik_%": 92.9,
+  "liquid_rows_with_OP_%": 67.2,
+  "series_with_several_ciks": 383,
+  "fires_2010+": 496212,
+  "fires_with_OP_%": 66.5,
+  "fires_with_OP_%_by_year": {
+   "2010": 36,
+   "2011": 56,
+   "2012": 65,
+   "2013": 67,
+   "2014": 67,
+   "2015": 69,
+   "2016": 70,
+   "2017": 69,
+   "2018": 70,
+   "2019": 71,
+   "2020": 72,
+   "2021": 71,
+   "2022": 70,
+   "2023": 71,
+   "2024": 71,
+   "2025": 71,
+   "2026": 69
+  },
+  "fires_by_tercile": {
+   "-1": 166469,
+   "0": 98465,
+   "1": 114580,
+   "2": 116698
+  },
+  "fires_by_sector_tercile": {
+   "-1": 221729,
+   "0": 79649,
+   "1": 92020,
+   "2": 102814
+  },
+  "tercile_cut_values_median_over_days": {
+   "lower": 0.0558,
+   "upper": 0.1206
+  },
+  "filing_age_days_median": 177.0,
+  "tickers_with_OP": 1336
+ },
+ "inputs_sha256": {
+  "edge_op_v1/test.py": "dad8e1817eebab4e",
+  "protocol_v2/book2.py": "3619e74396b62374",
+  "edge_op_v1/features.py": "49df6449e04f0969",
+  "edge_op_v1/data/op.parquet": "af5c432bb884035d",
+  "edge_booster_v1/data/fires.parquet": "d82227e0fb17a778",
+  "edge_booster_v1/data/pairs.parquet": "4aa53d7d3a56cd65",
+  "edge_booster_v1/data/inc.npz": "0d21bf2a0e0f8402",
+  "edge_booster_v1/data/atoms.json": "a3208cdc59ac606a",
+  "up_combo_mine_v1/data/rows.parquet": "e9a70dd9f3975461"
+ }
+}
