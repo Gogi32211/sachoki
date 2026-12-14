@@ -1,0 +1,128 @@
+{
+ "name": "EDGE_BOOSTER_V1",
+ "sealed": "2026-12-14",
+ "protocol": "mine on MINE only → freeze → definition audit → one read on VERIFY (k = 1); Protocol v3 measuring unit (market excess M)",
+ "question": "The user (2026-12-14): to make what the Brain already trades work better we need the additional correlation with the signals we own, even if the gain is very small. Claim (side +): among Edge fires, a score = (helper signals on the bar) − (harmer signals on the bar), with the signals picked on 2004-12 only, separates better from worse fires of the SAME setup on the SAME day out of sample.",
+ "data": "Fires = liquid-500 EVAL rows with an Edge fire (lake EDGE:* to 2021-06-30, EDGEP:* from 2021-07-01; 🟡 watch and 🧱OB setups left out): 683,237 fires, 1,440,125 (fire, setup) pairs, 140 setups, 2,507 tickers, 5,636 days; 24.5 % of liquid rows fire. Signals = 1,203 lake atoms on bar t with 20-year coverage + dense context values, on/off >= 3,000 MINE-date fires and on >= 300 fires from 2021-07 (excluded before any outcome: arrow marks, the families shape_arrow / ⟲ROW / TOP·58 / TURN·58 and the Edge setup flags v4:uf_edge_* / v4:x_edge_* — 247 atoms; day-constant marks without a contrast inside a day: ['C:spy=0', 'C:spy=1', 'C:spy=2', 'C:spy=3']). Hist fires end 2021-06-30, prod fires start 2021-09-28. research_out/edge_booster_v1/features.py (no outcome).",
+ "data_contract": "fires.parquet PASS (0 duplicate (sym, d)). pairs.parquet PASS with one warning (survivor universe) that is an artefact of passing the setup id as the date column — pairs carry no dates of their own; 0 duplicate (fire, setup). Universe = PIT liquid-500 per day, not a present-day list. Every signal is a lake mark on bar t (known at the close of t); entry is the next open for the arm and for the benchmark (Book21 M).",
+ "features": {
+  "OUTCOME": "test.py only: Book21 market excess M of the fire, percent (entry next open, Book exit; minus the same-day mean of all ok rows)",
+  "residual": "on (fire, setup) pairs: M minus additive effects of (a) the pair's (setup, day) group — groups with a single pair dropped — and (b) year x ATR quintile x price band x window (alternating projections to convergence); fire residual = mean over its pairs. Effects are therefore 'against the other fires of the same setup that day, at matched ATR and price'. The group mean includes the fire itself (shrinks a contrast slightly; conservative)."
+ },
+ "mining": {
+  "window": "MINE fires only (2004-01-02..2012-12-31, purged)",
+  "min_events": 2500,
+  "min_half": 500,
+  "n_pick": 10,
+  "procedure": "every atom on >= 2,500 and off >= 2,500 MINE fires with >= 500 on-fires in each half (2004-08, 2009-12): day-clustered t = sum(r) / sqrt(sum over days of (day sum)^2) of the centred fire residual. HELPERS = the 10 highest positive t whose arm residual is positive in both halves; HARMERS = the 10 lowest negative t, negative in both halves. Greedy: an atom is skipped when its MINE fires overlap an already chosen atom of its list by Jaccard > 0.5; a harmer is also skipped when it is the complement of a chosen helper (Jaccard(not harmer, helper) > 0.5 AND Jaccard(harmer, not helper) > 0.5). No thresholds tuned, no negated atoms, no combinations."
+ },
+ "score": {
+  "definition": "score = number of helpers on the bar − number of harmers on the bar",
+  "tail_share": 0.2,
+  "cuts": "from MINE fires only: c_hi = the integer whose share(score >= c) is closest to 20 % (not the minimum score); c_lo = the integer below c_hi whose share(score <= c) is closest to 20 %. TOP = score >= c_hi, BOT = score <= c_lo."
+ },
+ "audit": "After the mine stage and BEFORE any VERIFY number exists, the code definition of each frozen atom is read and data/audit.json is written and committed with data/frozen.json. An atom is DROPPED (no replacement; score and cuts recomputed from the remaining ones on MINE) only if (i) its value on bar t uses any information after the close of t, or (ii) its definition was fitted, tuned or selected with outcomes from 2013-01-02..2021-06-30. Atoms designed on 2022-26 stay (their HOLDOUT read is then in-sample for them and is flagged). The placebo draws use their own lists without an audit.",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-06-30"
+  ],
+  "HOLDOUT": [
+   "2021-07-01",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window (whole 60-bar horizon inside the window)",
+  "decision": "VERIFY, read once. HOLDOUT (prod-era EDGEP setups, most marks designed on these years) must keep the sign."
+ },
+ "tests": {
+  "H1": "VERIFY: mean fire residual of TOP minus BOT; side +",
+  "k": 1,
+  "alpha": 0.05
+ },
+ "first_test": "the mine stage: if fewer than 3 helpers or fewer than 3 harmers pass the MINE filters — or remain after the audit — the study stops (STOP, no VERIFY read); enforced in test.py.",
+ "first_test_min_list": 3,
+ "bar_numbers": {
+  "supported": 0.3,
+  "weak": 0.15
+ },
+ "bar": "SUPPORTED = VERIFY TOP − BOT >= +0.30 pp AND block-bootstrap lower bound (mean block 20 days, one-sided alpha 0.05) > 0 AND HOLDOUT TOP − BOT > 0 AND >= 200 days and >= 100 tickers in each arm AND the VERIFY estimate above the 95th percentile of the placebo draws. WEAK = >= +0.15 pp AND day-bootstrap bound > 0. Else NULL. Even SUPPORTED is a candidate for a FORWARD sizing test, never a live rule.",
+ "controls_n_placebo": 40,
+ "controls": "PLACEBO x 40: the whole pipeline (residual → mine → score → cuts → read) on outcomes moved between tickers — fire (ticker i, day d) gets the outcome of (p(i), d) from all liquid rows, p a random fixed-point-free bijection of the year's tickers inside blocks of 20 tickers of the same volatility class (mean ATR quintile of the ticker that year, rounded) and similar row count. Keeps day effects and the outcome's serial dependence, removes the link signal → outcome. Its VERIFY estimates are the measuring unit (mean, sd, p95, max) and give the empirical p-value of the real read; its MINE estimates show what the search alone produces in sample. Known limit (pre-seal review): a fire of a sporadically liquid ticker finds a partner outcome less often (coverage is reported by ATR quintile, and the sd of the placebo residual against the real one) — the placebo percentile is therefore somewhat optimistic and the block bound is the main guard; SUPPORTED needs both. Thresholds are applied to estimates rounded to 4 decimals.",
+ "descriptive": [
+  "score ladder (residual and raw M per score value) in each window",
+  "helpers-only and harmers-only counts",
+  "per-atom VERIFY / HOLDOUT effects of the 20 frozen atoms (unadjusted)",
+  "by year, by price band",
+  "inside RS-intact fires only (is it more than the RS gate?)",
+  "without the 20 most frequent TOP tickers",
+  "medians (tail check)",
+  "above the evidence count ⚖️ ev_n — HOLDOUT only (the app store is full from 2021-05): the contrast with ev_n added to the cell",
+  "rank correlation over ALL atoms of the day-clustered t in MINE vs VERIFY, against the same in the placebo draws (is there any persistent helper / harmer structure at all, beyond the top-10 count?)",
+  "two-era marks in the score"
+ ],
+ "seed": 20261124,
+ "pre_seal_review": "one independent agent read features.py, test.py and the spec before sealing (noise rehearsal only, no real outcome). Fixed before sealing: (1) the complement rule for harmers was one-sided and barred most atoms once a common helper was chosen → both-sided; (2) 36 Edge setup flags v4:uf_edge_* / v4:x_edge_* were among the signals (13 identical to EDGE setups) → excluded; (3) day-constant marks (C:spy) dropped; (4) placebo partners now from the same volatility class, coverage and residual sd reported, its limit stated; (5) the STOP rule is enforced in code; (6) the window is part of the residual cell; (7) the ev_n read is HOLDOUT-only (the store is empty before 2021-05); (8) prod fires start 2021-09-28; (9) the read is saved before the descriptive block. Added on the reviewer's proposal: the descriptive rank correlation of atom t MINE vs VERIFY against placebo. Verified by the reviewer: lake mapping (0 duplicates, no ~ series lost), incidence lists, EDGE / EDGEP split, group key, windows (no overlap), mining statistic, cuts, verdict block, placebo lookup.",
+ "census": {
+  "built": "2026-12-14T20:50:56",
+  "liquid_rows": 2788545,
+  "fires": 683237,
+  "fires_by_period": {
+   "2004-12": 284621,
+   "2013-21H1": 263640,
+   "2021H2-26": 134976
+  },
+  "pairs": 1440125,
+  "setups": 140,
+  "setups_left_out": [
+   "EDGE:D+L1🧱OB",
+   "EDGE:FailedBear🧱OB",
+   "EDGE:G3→G3→RL🧱OB",
+   "EDGE:QZ-Capit🧱OB",
+   "EDGE:RTB-Base 🟡watch",
+   "EDGE:RTB-Base🧱OB",
+   "EDGE:ppr×NS 🕐24-26 🟡watch",
+   "EDGE:🌀Engulf-AbsRev🟡",
+   "EDGE:🌉Z1G→T4 🟡watch",
+   "EDGE:🌉v2 Z1G→T3/T6 🟡watch",
+   "EDGE:🎯Cluster🧱OB",
+   "EDGE:👑Z1G-CROWN 🟡watch",
+   "EDGE:🧲Z9-HL 🟡watch",
+   "EDGE:🧺SEQ-20 🟡watch",
+   "EDGEP:G3²RL🟡",
+   "EDGEP:RTB🟡",
+   "EDGEP:🌉Z1G4🟡",
+   "EDGEP:🌉v2🟡",
+   "EDGEP:👑Z1G🟡",
+   "EDGEP:🧲Z9HL🟡",
+   "EDGEP:🧺SEQ🟡"
+  ],
+  "setups_per_fire_mean": 2.11,
+  "share_of_liquid_rows_that_fire_%": 24.5,
+  "tickers": 2507,
+  "days": 5636,
+  "lake_atoms_considered": 2129,
+  "atoms_banned_arrow_fitted_or_setup_flag": 247,
+  "atoms_dropped_day_constant": [
+   "C:spy=0",
+   "C:spy=1",
+   "C:spy=2",
+   "C:spy=3"
+  ],
+  "atoms_kept": 1203,
+  "first_prod_fire": "2021-09-28",
+  "last_hist_fire": "2021-06-30"
+ },
+ "inputs_sha256": {
+  "edge_booster_v1/features.py": "97207dae3e4816ff",
+  "edge_booster_v1/data/fires.parquet": "d82227e0fb17a778",
+  "edge_booster_v1/data/pairs.parquet": "4aa53d7d3a56cd65",
+  "edge_booster_v1/data/setups.json": "2774d9f08f91a3b4",
+  "edge_booster_v1/data/inc.npz": "0d21bf2a0e0f8402",
+  "edge_booster_v1/data/atoms.json": "a3208cdc59ac606a",
+  "up_combo_mine_v1/data/rows.parquet": "e9a70dd9f3975461"
+ }
+}

@@ -1,0 +1,181 @@
+[   43s] fires 683237 | outcome known 683237 | by window {'MINE': 276169, 'VERIFY': 258159, 'HOLDOUT': 134976} | atoms 1203 | mode mine | DRY
+[   44s] REAL atoms with a statistic 1203 | helpers 10 | harmers 10 | MINE fires used 272428
+{
+ "study": "EDGE_BOOSTER_V1",
+ "seal": "d1cb9f4219071481",
+ "atoms_with_a_statistic": 1203,
+ "MINE_fires_used": 272428,
+ "helpers": [
+  {
+   "atom": "v4:x_vol7_m3_sg3",
+   "n_MINE": 66539,
+   "effect_pp": 0.16,
+   "t_day": 3.14,
+   "arm_resid_2004-08": 0.165,
+   "arm_resid_2009-12": 0.058
+  },
+  {
+   "atom": "sig_para_start",
+   "n_MINE": 49710,
+   "effect_pp": 0.016,
+   "t_day": 2.75,
+   "arm_resid_2004-08": 0.007,
+   "arm_resid_2009-12": 0.02
+  },
+  {
+   "atom": "T|V5|V5≥+3",
+   "n_MINE": 45544,
+   "effect_pp": 0.145,
+   "t_day": 2.73,
+   "arm_resid_2004-08": 0.073,
+   "arm_resid_2009-12": 0.194
+  },
+  {
+   "atom": "📶:DBO↓q2",
+   "n_MINE": 3214,
+   "effect_pp": 0.519,
+   "t_day": 2.7,
+   "arm_resid_2004-08": 0.318,
+   "arm_resid_2009-12": 0.813
+  },
+  {
+   "atom": "U/DN:U4",
+   "n_MINE": 6232,
+   "effect_pp": 0.399,
+   "t_day": 2.7,
+   "arm_resid_2004-08": 0.286,
+   "arm_resid_2009-12": 0.54
+  },
+  {
+   "atom": "bar_body_wick:XJ",
+   "n_MINE": 4211,
+   "effect_pp": 0.471,
+   "t_day": 2.7,
+   "arm_resid_2004-08": 0.146,
+   "arm_resid_2009-12": 0.868
+  },
+  {
+   "atom": "T|🕯 W2|↑↓▲",
+   "n_MINE": 9148,
+   "effect_pp": 0.286,
+   "t_day": 2.51,
+   "arm_resid_2004-08": 0.189,
+   "arm_resid_2009-12": 0.408
+  },
+  {
+   "atom": "sig_ca",
+   "n_MINE": 13672,
+   "effect_pp": 0.241,
+   "t_day": 2.44,
+   "arm_resid_2004-08": 0.228,
+   "arm_resid_2009-12": 0.231
+  },
+  {
+   "atom": "bar_line5:PS",
+   "n_MINE": 33192,
+   "effect_pp": 0.154,
+   "t_day": 2.38,
+   "arm_resid_2004-08": 0.21,
+   "arm_resid_2009-12": 0.024
+  },
+  {
+   "atom": "bar_body_wick:MF",
+   "n_MINE": 3544,
+   "effect_pp": 0.443,
+   "t_day": 2.36,
+   "arm_resid_2004-08": 0.28,
+   "arm_resid_2009-12": 0.706
+  }
+ ],
+ "harmers": [
+  {
+   "atom": "T|β|BUILDING",
+   "n_MINE": 25239,
+   "effect_pp": -0.234,
+   "t_day": -3.21,
+   "arm_resid_2004-08": -0.269,
+   "arm_resid_2009-12": -0.12
+  },
+  {
+   "atom": "vol_bucket:B",
+   "n_MINE": 53581,
+   "effect_pp": -0.163,
+   "t_day": -3.07,
+   "arm_resid_2004-08": -0.191,
+   "arm_resid_2009-12": -0.039
+  },
+  {
+   "atom": "🎨15m:r🩵",
+   "n_MINE": 8902,
+   "effect_pp": -0.331,
+   "t_day": -2.84,
+   "arm_resid_2004-08": -0.49,
+   "arm_resid_2009-12": -0.082
+  },
+  {
+   "atom": "v4:x_vol7_m4_sg5",
+   "n_MINE": 19712,
+   "effect_pp": -0.237,
+   "t_day": -2.79,
+   "arm_resid_2004-08": -0.289,
+   "arm_resid_2009-12": -0.104
+  },
+  {
+   "atom": "sig_svs",
+   "n_MINE": 17996,
+   "effect_pp": -0.214,
+   "t_day": -2.65,
+   "arm_resid_2004-08": -0.231,
+   "arm_resid_2009-12": -0.145
+  },
+  {
+   "atom": "P:ret5=4",
+   "n_MINE": 26398,
+   "effect_pp": -0.167,
+   "t_day": -2.63,
+   "arm_resid_2004-08": -0.125,
+   "arm_resid_2009-12": -0.181
+  },
+  {
+   "atom": "T|L-VX|lvx_lv1h=1",
+   "n_MINE": 6763,
+   "effect_pp": -0.371,
+   "t_day": -2.61,
+   "arm_resid_2004-08": -0.346,
+   "arm_resid_2009-12": -0.385
+  },
+  {
+   "atom": "v4:x_shape_wrp_dn",
+   "n_MINE": 3591,
+   "effect_pp": -0.465,
+   "t_day": -2.45,
+   "arm_resid_2004-08": -0.147,
+   "arm_resid_2009-12": -0.911
+  },
+  {
+   "atom": "v4:pv_c_upr",
+   "n_MINE": 13650,
+   "effect_pp": -0.233,
+   "t_day": -2.38,
+   "arm_resid_2004-08": -0.309,
+   "arm_resid_2009-12": -0.085
+  },
+  {
+   "atom": "v4:_ph_ra",
+   "n_MINE": 64768,
+   "effect_pp": -0.118,
+   "t_day": -2.36,
+   "arm_resid_2004-08": -0.101,
+   "arm_resid_2009-12": -0.073
+  }
+ ],
+ "STOP": false,
+ "c_hi": 2,
+ "c_lo": -2,
+ "MINE_in_sample": {
+  "top_share_%": 11.7,
+  "bot_share_%": 13.8,
+  "top_minus_bot_pp (in sample, selected)": 0.605
+ }
+}
+[   44s] mine stage done

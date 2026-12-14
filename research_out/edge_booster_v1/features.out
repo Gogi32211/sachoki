@@ -1,0 +1,52 @@
+[    5s] fires 683237 | pairs 1440125 | setups 140 | MINE-date fires 284621
+{
+ "built": "2026-12-14T20:50:56",
+ "liquid_rows": 2788545,
+ "fires": 683237,
+ "fires_by_period": {
+  "2004-12": 284621,
+  "2013-21H1": 263640,
+  "2021H2-26": 134976
+ },
+ "pairs": 1440125,
+ "setups": 140,
+ "setups_left_out": [
+  "EDGE:D+L1🧱OB",
+  "EDGE:FailedBear🧱OB",
+  "EDGE:G3→G3→RL🧱OB",
+  "EDGE:QZ-Capit🧱OB",
+  "EDGE:RTB-Base 🟡watch",
+  "EDGE:RTB-Base🧱OB",
+  "EDGE:ppr×NS 🕐24-26 🟡watch",
+  "EDGE:🌀Engulf-AbsRev🟡",
+  "EDGE:🌉Z1G→T4 🟡watch",
+  "EDGE:🌉v2 Z1G→T3/T6 🟡watch",
+  "EDGE:🎯Cluster🧱OB",
+  "EDGE:👑Z1G-CROWN 🟡watch",
+  "EDGE:🧲Z9-HL 🟡watch",
+  "EDGE:🧺SEQ-20 🟡watch",
+  "EDGEP:G3²RL🟡",
+  "EDGEP:RTB🟡",
+  "EDGEP:🌉Z1G4🟡",
+  "EDGEP:🌉v2🟡",
+  "EDGEP:👑Z1G🟡",
+  "EDGEP:🧲Z9HL🟡",
+  "EDGEP:🧺SEQ🟡"
+ ],
+ "setups_per_fire_mean": 2.11,
+ "share_of_liquid_rows_that_fire_%": 24.5,
+ "tickers": 2507,
+ "days": 5636,
+ "lake_atoms_considered": 2129,
+ "atoms_banned_arrow_fitted_or_setup_flag": 247,
+ "atoms_dropped_day_constant": [
+  "C:spy=0",
+  "C:spy=1",
+  "C:spy=2",
+  "C:spy=3"
+ ],
+ "atoms_kept": 1203,
+ "first_prod_fire": "2021-09-28",
+ "last_hist_fire": "2021-06-30"
+}
+[   50s] done
