@@ -1,0 +1,28 @@
+{
+ "study": "EDGE_OP_V1",
+ "seal": "b24b7a8c737ad6e4",
+ "alpha": 0.05,
+ "fires": 683237,
+ "first_test": {
+  "MINE_top_minus_bot_pp": -0.3479,
+  "n_top": 39541,
+  "n_bot": 34272,
+  "by_year": {
+   "2010": -0.368,
+   "2011": 1.708,
+   "2012": -1.553,
+   "2013": 0.149,
+   "2014": -1.126,
+   "2015": -0.65
+  },
+  "positive_years": 2,
+  "STOP": true,
+  "raw_M_top": 0.452,
+  "raw_M_bot": 0.638
+ },
+ "final": {
+  "H1": {
+   "verdict": "STOP — H1 NOT TESTED (first test: MINE top − bot -0.348, positive years 2 of 6; the first test has about even odds of stopping a true +0.15..+0.20, so this is not a NULL)"
+  }
+ }
+}

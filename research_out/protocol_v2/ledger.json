@@ -1480,6 +1480,20 @@
   }
  },
  {
+  "dir": "edge_op_v1",
+  "name": "EDGE_OP_V1",
+  "sealed": "2026-12-14",
+  "seal": "b24b7a8c737ad6e4",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "STOP \u2014 H1 NOT TESTED (first test: MINE top \u2212 bot -0.348, positive years 2 of 6; the first test has about even odds of stopping a true +0.15..+0.20, so this is not a NULL)"
+  }
+ },
+ {
   "dir": "edge_probable_hl_v1",
   "name": "EDGE_PROBABLE_HL_V1",
   "sealed": "2026-11-04",
