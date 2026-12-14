@@ -1,0 +1,96 @@
+{
+ "name": "CODE_LEVEL_CLUSTER_V1",
+ "sealed": "2026-12-14",
+ "protocol": "Protocol v3 measuring unit (Book21 stitched frame, market excess M with the Book exit for the money columns); SPEC.md",
+ "question": "The user's picture (NFLX 2024-11 / 2025-04 / 2025-06, AMD 2026-02): T9 / T5 bars appear several times at about one price inside a few bars; that cluster is a level after which price leaves up or down; a later T9 slightly higher than the previous one = rising trend. (H1) Does a T9/T5 cluster make the direction of the next 2-ATR move predictable? (H2) Inside clusters, does 'rising' beat 'falling'? (H3) Do clusters that exist only once the inside-bar codes Z10 T10 T12 Z5 Z9 Z11 are added behave the same?",
+ "data": "Book21 stitched frame 2004-01-02..2026-10-28; EVAL rows = liquid-500 ok rows (2,788,545), >=60 bars of history, no close step >35 % into t-19..t; marks from the analytics lake (sig_t9, sig_t5, sig_z10, sig_t10, sig_t12, sig_z5, sig_z9, sig_z11; match 100 %). research_out/code_level_cluster_v1/features.py -> data/rows.parquet (no outcome inside).",
+ "features": {
+  "S": "CORE = T9, T5; ALL = CORE + Z10, T10, T12, Z5, Z9, Z11 (codes are one-hot per bar)",
+  "CLUSTER": "f[t] (bar t carries a code of S) and >= 3 S-bars among t-9..t (t included) and the closes of ALL S-bars of the window within 1.0 x ATR14[t] of each other",
+  "EVENT": "CLUSTER at t and no CLUSTER of the same set on t-5..t-1",
+  "SLOPE": "sign of (close[t] - close of the nearest earlier S-bar in t-9..t-1)/ATR14[t], 0.1 band: +1 rising, -1 falling, 0 flat",
+  "arm_H1": "CORE events",
+  "ctrl": "EVAL rows with no ALL cluster on t-5..t (ordinary rows)",
+  "arm_H2": "CORE events with SLOPE +1 (rising) vs SLOPE -1 (falling); flat events left out",
+  "arm_H3": "ALL events with no CORE cluster on t-5..t",
+  "OUTCOME": "computed in test.py only, strictly forward, the same barriers for every row: y = 1 when in t+1..t+20 a close >= close[t] + 2 x ATR14[t] comes before any close <= close[t] - 2 x ATR14[t]; y = 0 when the lower barrier comes first; unknown (row left out) when neither is touched or the series ends. The cluster price m is only a definition (pre-seal review: barriers around m give a cluster row the mechanical offset d = (close[t]-m)/ATR).",
+  "descriptive_control": "codectl = a CORE code bar with no CORE cluster on t-5..t (isolates the cluster from the code bar itself)"
+ },
+ "base": "Label and M are residualised on additive day effects and cell effects (year x ATR quintile x price band x candle colour x pos20 bucket x 10-bar range/ATR bucket); statistic = difference of mean residual label (arm - control) in probability points, bootstrapped by days (block 20 days).",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window",
+  "decision": "pooled MINE + VERIFY; HOLDOUT is reported, not decisive"
+ },
+ "tests": {
+  "H1_cluster_sets_a_level": "P(up) of CORE events minus ordinary rows; side +",
+  "H2_rising_vs_falling": "P(up) of rising CORE events minus falling; side +",
+  "H3_inside_bars_add": "P(up) of ALL-only events minus ordinary rows; side +",
+  "k": 3,
+  "alpha": 0.0167
+ },
+ "first_test": "each hypothesis separately: STOP (its verdict is a final NULL) when its MINE difference is < +0.05 (5 probability points).",
+ "first_test_min_diff": 0.05,
+ "bar": "SUPPORTED = pooled difference >= +0.05 AND block-bootstrap lower bound (mean block 20 days, one-sided alpha) > 0 AND MINE > 0 AND VERIFY > 0 AND >= 200 days AND >= 100 tickers in the arm; WEAK = >= +0.025 AND day-bootstrap bound > 0; else NULL. A direction claim is a claim about P(up); the money columns (M of the same pair) are descriptive and decide nothing.",
+ "descriptive": [
+  "every pair by price band and by era",
+  "money (M) of every pair",
+  "resolved share by arm",
+  "mean offset d of cluster rows",
+  "cluster vs ordinary code bars (codectl)",
+  "HOLDOUT 2022-26"
+ ],
+ "census": {
+  "eval_rows": 2788545,
+  "ev_core": {
+   "2004-12": 3032,
+   "2013-21": 3150,
+   "2022-26": 1448
+  },
+  "ev_all": {
+   "2004-12": 30764,
+   "2013-21": 30869,
+   "2022-26": 14709
+  },
+  "ev_allonly": {
+   "2004-12": 29613,
+   "2013-21": 29678,
+   "2022-26": 14183
+  },
+  "ctrl": {
+   "2004-12": 876837,
+   "2013-21": 871298,
+   "2022-26": 452818
+  },
+  "codectl": {
+   "2004-12": 86692,
+   "2013-21": 85264,
+   "2022-26": 41627
+  },
+  "ev_core_slope": {
+   "-1": 3872,
+   "0": 1279,
+   "1": 2479
+  },
+  "ev_core_days": 3392,
+  "ev_core_tickers": 1389,
+  "ev_allonly_tickers": 2385
+ },
+ "pre_seal_review": "independent agent 2026-12-14: one severe defect (barriers around the cluster mean gave cluster rows a mechanical P(up) offset, largest in H2 because 'rising' forces close[t] above the mean) → barriers around close[t] for every row; resolved-share selection → 10-bar range/ATR bucket added to the cell and resolved share reported by arm; control is every ordinary row → ordinary-code-bar comparison added; deterministic noise seed; helpers byte-identical to the reviewed reversal_anatomy_v1 test.",
+ "seed": 20261214,
+ "inputs_sha256": {
+  "code_level_cluster_v1/features.py": "81b08aedae012456",
+  "code_level_cluster_v1/data/rows.parquet": "d69a2a3ce48007c1"
+ }
+}
