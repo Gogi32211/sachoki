@@ -5995,6 +5995,21 @@
   "verdicts": {}
  },
  {
+  "dir": "zone_exit_z42_v1",
+  "name": "ZONE_EXIT_Z42_V1",
+  "sealed": "2026-12-14",
+  "seal": "5885cf2881a1cf88",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_edgeA_zone_exits_up_more": "NULL (first-test STOP)",
+   "H2_up_exit_entry_pays": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "zone_heavy_breakdown_v1",
   "name": "ZONE_HEAVY_BREAKDOWN_V1",
   "sealed": "2026-11-22",

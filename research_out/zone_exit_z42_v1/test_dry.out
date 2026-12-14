@@ -1,0 +1,12 @@
+[   42s] rows 261757 | exits found % 99.9 | by window {'MINE': 132521, 'VERIFY': 122206}
+[   47s] H1 NULL (first-test STOP) {'n_top': 26689, 'n_bot': 227653, 'days': 4384, 'est': -0.0032, 'block_bound': -0.0068, 'CI95': [-0.0068, 0.0004], 'day_bound': -0.0068}
+[   52s] H2 NULL (first-test STOP) {'n_top': 10597, 'n_bot': 89722, 'days': 4280, 'est': -0.0105, 'block_bound': -0.1558, 'CI95': [-0.1558, 0.1285], 'day_bound': -0.1464}
+{
+ "H1_edgeA_zone_exits_up_more": {
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H2_up_exit_entry_pays": {
+  "verdict": "NULL (first-test STOP)"
+ }
+}
+[   56s] done
