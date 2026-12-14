@@ -1,0 +1,44 @@
+[    5s] rows 2788545 | MINE-date rows 1113158
+[   18s] atoms seen 500 kept 398
+[   24s] atoms seen 1000 kept 693
+[   29s] atoms seen 1500 kept 935
+[   40s] atoms seen 2000 kept 1295
+{
+ "built": "2026-12-14T19:24:12",
+ "rows": 2788545,
+ "mine_date_rows": 1113158,
+ "lake_atoms_considered": 2376,
+ "atoms_kept": 1527,
+ "nnz": 386864510,
+ "tz_row_atoms_kept": 44,
+ "dense_atoms_kept": 61,
+ "families_top": {
+  "v4": 434,
+  "T|SHAPE": 72,
+  "📶": 66,
+  "T|VOL7": 57,
+  "P": 55,
+  "T|UDN★": 53,
+  "T|🏛 TR": 45,
+  "T|OVD": 45,
+  "T|PV": 39,
+  "PHYS": 36,
+  "T|ECHO": 33,
+  "📶W": 31,
+  "T|L-VX": 28,
+  "T|🏛 ფაზა·ტიპი": 27,
+  "🔄W": 20,
+  "TOP·58": 20,
+  "⟲ROW": 18,
+  "RITA": 17,
+  "bar_line5": 15,
+  "bar_body_wick": 15,
+  "U/DN": 14,
+  "T|▽△": 13,
+  "T|TZ W": 12,
+  "T|TZ 1D": 11,
+  "T|523": 10
+ }
+}
+[   47s] done
+exit 0

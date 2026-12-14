@@ -1,0 +1,72 @@
+{
+ "name": "UP_COMBO_MINE_V1",
+ "sealed": "2026-12-14",
+ "protocol": "mine on MINE only → freeze ten → one read on VERIFY (Protocol v3 measuring unit for the descriptive money column); SPEC.md",
+ "question": "The user (2026-12-14): find a combination of signals on ONE bar after which the probability of a rise is higher than of a fall. Base rate first: an ordinary liquid bar already leaves upward ~54-55 % of the time, so the target is a combination ABOVE the base, that repeats on a period the search never saw.",
+ "data": "Rows = the 2,788,545 liquid-500 EVAL rows of research_out/code_level_cluster_v1 (2004-26). Signals = 1,527 atoms on bar t: every 20-year lake atom (FURIE excluded; the TZ 4H / 1H / W / M / 1D rows included) and the dense context as one atom per value (P:* quintiles, C:rs, C:spy), each on >= 5,000 and <= 60 % of the MINE-date rows. research_out/up_combo_mine_v1/features.py -> data/rows.parquet, data/inc.npz, data/atoms.json (no outcome).",
+ "features": {
+  "OUTCOME": "computed in test.py only, strictly forward, the same for every row: y = 1 when in t+1..t+20 a close >= close[t] + 2 x ATR14[t] comes before any close <= close[t] - 2 x ATR14[t]; 0 when the lower barrier comes first; unknown (left out) otherwise",
+  "effect": "arm minus rest of the residualised y (day effects + cell effects: year x ATR quintile x price band x pos20 bucket x 10-bar range/ATR bucket), in probability points"
+ },
+ "mining": {
+  "window": "MINE rows only (2004-01-02..2012-12-31, purged)",
+  "min_events": 5000,
+  "min_effect": 0.03,
+  "singles_pool": 250,
+  "singles_kept": 80,
+  "pairs_for_triples": 40,
+  "n_frozen": 10,
+  "procedure": "(1) every atom: n, effect, day-clustered t = sum(r) / sqrt(sum over days of (day sum)^2), effect in each half (2004-08, 2009-12); (2) the 250 atoms with the highest positive t, greedily de-duplicated (Jaccard of MINE rows > 0.8 dropped), first 80 kept; (3) every pair of the 80; (4) the 40 pairs with the highest t x every third atom of the 80; (5) candidates need n >= 5,000 (and >= 5,000 rows outside), >= 500 arm rows in each half, effect >= +0.03, a positive arm residual in BOTH halves; (6) sorted by t, the first ten are FROZEN, skipping a candidate whose MINE rows overlap an already chosen one by Jaccard > 0.5 or that shares > 80 % of the smaller of the two row sets (no nested refinements). No negated atoms, no thresholds tuned on anything but MINE.",
+  "excluded_atoms": "every TZ-row atom that carries an arrow (T|TZ 1D|…, T|TZ 1H|…, T|TZ 4H|… and the ↑ ↓ tokens of TZ W / TZ M): the arrows were selected on 2004-12 outcomes and read on 2013-21 already. Plain TZ W / TZ M codes stay. Day-constant atoms (zero day sums after day-demeaning) are skipped. A frozen combination with a member of a fitted family (shape_arrow, ⟲ROW, TOP·58, TURN·58) is flagged."
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window",
+  "decision": "VERIFY, read once for the ten frozen combinations; HOLDOUT must keep the sign (most lake marks were designed on 2021-26, so it is not clean)"
+ },
+ "tests": {
+  "C01..C10": "for each frozen combination: VERIFY effect (arm minus rest); side +",
+  "k": 10,
+  "alpha": 0.005
+ },
+ "first_test": "the MINE filters themselves (effect >= +0.03 in MINE and positive in both halves): a combination that does not pass them is never read on VERIFY.",
+ "verify_min_diff": 0.03,
+ "bar": "SUPPORTED = VERIFY effect >= +0.03 AND block-bootstrap lower bound (mean block 20 days, one-sided alpha = 0.05/10) > 0 AND HOLDOUT effect > 0 AND >= 200 days AND >= 100 tickers in the arm AND, in raw terms on VERIFY, P(up) of the arm > P(up) of the rest AND > 50 %; WEAK = VERIFY effect >= +0.015 AND block bound > 0; else NULL. The effect is cross-sectional (same day, same cell) and conditional on a resolved label; the resolved share is reported per arm.",
+ "controls": "PLACEBO: the whole pipeline (mine → freeze → verify) is repeated on labels moved between tickers — row (ticker i, day d) gets the label of (p(i), d), p a random bijection of the year's tickers inside blocks of 20 of similar row count; this keeps day effects and the label's serial dependence (a within-day shuffle would not: pre-seal review). It must give 0 SUPPORTED; if it gives one, every real verdict is marked UNRELIABLE. Its frozen MINE effects show what the search alone produces.",
+ "descriptive": [
+  "money: M (market excess, next open, Book exit) arm minus rest, residualised the same way",
+  "raw P(up) of arm and rest",
+  "the 25 best single atoms on MINE (no VERIFY read)",
+  "HOLDOUT",
+  "each frozen combination against the rows of its members that are not the combination (VERIFY)",
+  "resolved-label share per arm"
+ ],
+ "census": {
+  "rows": 2788545,
+  "mine_date_rows": 1113158,
+  "lake_atoms_considered": 2376,
+  "atoms_kept": 1527,
+  "nnz": 386864510,
+  "tz_row_atoms_kept": 44,
+  "dense_atoms_kept": 61
+ },
+ "seed": 20261214,
+ "pre_seal_review": "independent agent 2026-12-14: no VERIFY / HOLDOUT leak into the selection, no crash path; fixed before sealing — the within-day shuffle control replaced by a dependence-preserving ticker placebo; arrow atoms (mined on the same MINE window, already read on VERIFY) excluded; WEAK needs the block bound; raw P(up) conditions added to SUPPORTED; nested refinements barred from the ten; day-constant atoms skipped; frame / rows assertion.",
+ "inputs_sha256": {
+  "up_combo_mine_v1/features.py": "805cbc8547f834fc",
+  "up_combo_mine_v1/data/rows.parquet": "e9a70dd9f3975461",
+  "up_combo_mine_v1/data/inc.npz": "5fa50bf0de7cd65c",
+  "up_combo_mine_v1/data/atoms.json": "c785465a092def87"
+ }
+}
