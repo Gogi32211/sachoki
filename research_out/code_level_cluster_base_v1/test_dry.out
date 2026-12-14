@@ -1,0 +1,12 @@
+[   61s] EVAL rows 2788545 | by window {'MINE': 1083733, 'VERIFY': 1081085, 'HOLDOUT': 565290}
+[   73s] H1 NULL (first-test STOP) {'n_top': 3260, 'n_bot': 849284, 'days': 4450, 'est': -0.011, 'block_bound': -0.0227, 'CI95': [-0.0227, 0.0009], 'day_bound': -0.0224}
+[   77s] H2 NULL (first-test STOP) {'n_top': 1078, 'n_bot': 1626, 'days': 1636, 'est': 0.0148, 'block_bound': -0.0152, 'CI95': [-0.0152, 0.0456], 'day_bound': -0.0127}
+{
+ "H1_cluster_sets_a_level": {
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H2_rising_vs_falling": {
+  "verdict": "NULL (first-test STOP)"
+ }
+}
+[   87s] done
