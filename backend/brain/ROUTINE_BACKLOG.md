@@ -201,6 +201,15 @@ the user's explicit yes — put the question in the notes and skip to the next i
   Fix (report-only, Brain side): `brain.live.frame_coverage()` measures the share of the last 60 market sessions in the frame;
   the dossier adds `state.frame_cov` (+ `frame_note` below 0.9) and the critic pack passes `frame`. _bar_states / gates /
   STRICT unchanged. Verified: FMAO 0.12, BWFG 0.65, PLBC 0.58, VEEV 1.0 = the DB counts.
+- [x] 2026-12-14 — **📅 headline cross-check took another company's estimate-cut headline for a quarterly result** (found by
+  the routine, FULL review + critic). Evidence: CNI's dossier said `report_headline_d` 12, "result headline 12 d old; feed has no
+  date" and CP's "12 d old; feed says 43 d" — both from "Canadian Pacific EPS Estimates Southbound: Should You Avoid the Stock?"
+  (12-02): an estimate-revision article, and for CNI another company (name word "Canadian"). The critic downsized CNI citing that
+  note. Fix (brain/dossier.py, report-only): a bare "EPS … estimates" no longer counts as a result (a beat / miss / top verb or
+  "Q3 … earnings" is needed); "since last / third-quarter earnings …" look-backs and "estimates southbound / revised / cut" are
+  excluded; a generic first name word (Canadian, American, United, First, National …) needs the second word too. Verified on
+  today's 20 candidates: CNI 12 → none, CP 12 → 47 (its real Q3 line, older than the feed → no note); VEEV 12-03 test line still 1 d,
+  FBIZ / UFCS result lines still match, CGNX's line in AME's feed ignored. Today's CNI downsize stands (its feed date IS missing).
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate

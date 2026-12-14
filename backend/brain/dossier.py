@@ -84,10 +84,16 @@ STATE_KEYS = ("ev_n", "evw_prev", "wk_repeat", "days_since_report", "rs_intact",
 import re as _re
 
 _RESULT_RX = _re.compile(r"\b(?:Q[1-4]|quarter(?:ly)?|fiscal)\b.*\b(?:earnings|results|revenue|sales|EPS)\b"
-                         r"|\b(?:earnings|EPS)\b.*\b(?:beat|beats|miss|misses|surpass\w*|top\w*|lag\w*|estimates)\b"
+                         r"|\b(?:earnings|EPS)\b.*\b(?:beat|beats|miss|misses|surpass\w*|top\w*|lag\w*)\b"
                          r"|\breports?\b.*\bQ[1-4]\b", _re.I)
 _NOT_RESULT_RX = _re.compile(r"\b(?:preview|ahead of|to report|will report|what to expect|expected|set to|earnings call date|"
-                             r"scheduled|upcoming|before (?:the )?(?:report|earnings))\b", _re.I)
+                             r"scheduled|upcoming|before (?:the )?(?:report|earnings)|"
+                             r"since (?:the |its )?(?:last |latest |[\w-]+ (?:20\d\d )?)?earnings|"      # "Up 4 % since last earnings report" = a look back
+                             r"estimates? (?:southbound|northbound|moving|revis\w*|cut|rais\w*|ris\w*|fall\w*))\b", _re.I)
+# 2026-12-14 (routine): a first name word shared by many companies ("Canadian" National vs Pacific) needs the second word too
+_GENERIC_NAME = {"canadian", "american", "united", "first", "national", "general", "international", "global", "western", "eastern",
+                 "northern", "southern", "central", "pacific", "atlantic", "royal", "bank", "banco", "china", "great", "home",
+                 "summit", "premier", "universal", "liberty", "capital", "community", "citizens", "southwest", "northwest"}
 
 
 def report_headline_age(tk: str, headlines: list[dict], name: str | None = None) -> int | None:
@@ -95,7 +101,10 @@ def report_headline_age(tk: str, headlines: list[dict], name: str | None = None)
     naming "(TK)" or the company's first name word). 2026-12-04 (routine): the 📅 feed carries filing dates, so a report
     released after the weekly refresh is invisible below REPORT_DUE_D too (VEEV reported 12-03, feed's last date 11-06 →
     the dossier read 27 d). Report-only cross-check for FULL; the gate keeps the feed value."""
-    word = (name or "").split()[0].strip(",.").lower() if name else ""
+    parts = [w.strip(",.").lower() for w in (name or "").split()]
+    word = parts[0] if parts else ""
+    if word in _GENERIC_NAME:
+        word = " ".join(parts[:2]) if len(parts) > 1 else ""
     best = None
     for h in headlines or []:
         txt, age = h.get("headline") or "", h.get("age_d")
