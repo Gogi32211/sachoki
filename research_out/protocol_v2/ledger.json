@@ -3491,6 +3491,22 @@
   }
  },
  {
+  "dir": "reversal_anatomy_v1",
+  "name": "REVERSAL_ANATOMY_V1",
+  "sealed": "2026-12-14",
+  "seal": "99e39220a51dc2e5",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_ladder_identifies": "NULL (first-test STOP)",
+   "H2_ladder_pays": "NULL (first-test STOP)",
+   "H3_signals_add": "NULL"
+  }
+ },
+ {
   "dir": "rgti_basket_fwd_v1",
   "name": "RGTI_BASKET_FWD_V1",
   "sealed": "2026-11-07",

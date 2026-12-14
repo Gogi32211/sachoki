@@ -1,0 +1,332 @@
+[   40s] DRY RUN — outcomes are noise
+[   41s] anchors 556825 | label known 556502 | base rate % 15.02 | by window {'MINE': 217901, 'VERIFY': 205679, 'HOLDOUT': 120986}
+[   53s] ladder N {'MINE': (0.9921, -0.0025), 'VERIFY': (0.9953, -0.0271), 'DECISION': (0.9936, -0.0146), 'HOLDOUT': (1.0103, 0.0104)}
+[   55s] H1 NULL (first-test STOP) {'n_top': 53089, 'n_bot': 203697, 'days': 4413, 'est': 0.9936, 'block_bound': 0.9719, 'CI95': [0.9738, 1.0129], 'day_bound': 0.9717} | H2 NULL (first-test STOP) {'n_top': 53089, 'n_bot': 203697, 'days': 4413, 'est': -0.0146, 'block_bound': -0.0999, 'CI95': [-0.0946, 0.0684], 'day_bound': -0.112}
+[   66s] ladder N5 (no ax2) {'MINE': (0.9877, 0.041), 'VERIFY': (0.9848, -0.0385), 'DECISION': (0.9863, 0.0021), 'HOLDOUT': (0.9965, 0.065)}
+[  116s] descriptive tables done
+[  129s] PLACEBO ladder {'MINE': (0.9981, -0.0176), 'VERIFY': (0.9951, -0.0771), 'DECISION': (0.9965, -0.0477), 'HOLDOUT': (0.9957, 0.0198)}
+[  129s] atlas done
+[  135s] model G0 fit
+[  138s] model G0+G1 fit
+[  219s] model ALL fit (556825, 3079)
+[  335s] H3 NULL {'delta': -0.0008, 'block_bound': -0.0053, 'CI95': [-0.005, 0.0037]}
+{
+ "first_test": {
+  "MINE_lift": 0.9921,
+  "min": 1.1,
+  "STOP": true
+ },
+ "H1_ladder_identifies": {
+  "verdict": "NULL (first-test STOP)",
+  "pooled_lift": {
+   "n_top": 53089,
+   "n_bot": 203697,
+   "days": 4413,
+   "est": 0.9936,
+   "block_bound": 0.9719,
+   "CI95": [
+    0.9738,
+    1.0129
+   ],
+   "day_bound": 0.9717
+  },
+  "MINE": 0.9921,
+  "VERIFY": 0.9953,
+  "HOLDOUT": 1.0103
+ },
+ "H2_ladder_pays": {
+  "verdict": "NULL (first-test STOP)",
+  "pooled_diff": {
+   "n_top": 53089,
+   "n_bot": 203697,
+   "days": 4413,
+   "est": -0.0146,
+   "block_bound": -0.0999,
+   "CI95": [
+    -0.0946,
+    0.0684
+   ],
+   "day_bound": -0.112
+  },
+  "MINE": -0.0025,
+  "VERIFY": -0.0271,
+  "HOLDOUT": 0.0104,
+  "top_rung_M_vs_market": -0.01,
+  "top_rung_block_bound": -0.098
+ },
+ "bottom_specific": {
+  "lift_anchor_minus_placebo": -0.0029,
+  "money_anchor_minus_placebo": 0.0331,
+  "flag_not_bottom_specific": true
+ }
+}
+{
+ "features": {
+  "G0": 22,
+  "G1": 5,
+  "AXES": 7,
+  "SIG": 3045
+ },
+ "train_MINE_n": 217758,
+ "AUC": {
+  "MINE(in-sample)": {
+   "G0": 0.7559,
+   "G0+G1": 0.7577,
+   "ALL": 0.8246
+  },
+  "VERIFY": {
+   "G0": 0.498,
+   "G0+G1": 0.4994,
+   "ALL": 0.4972
+  },
+  "HOLDOUT": {
+   "G0": 0.4977,
+   "G0+G1": 0.4972,
+   "ALL": 0.5002
+  }
+ },
+ "verdict": "NULL",
+ "VERIFY_ALL_minus_G0": {
+  "delta": -0.0008,
+  "block_bound": -0.0053,
+  "CI95": [
+   -0.005,
+   0.0037
+  ]
+ },
+ "HOLDOUT_ALL_minus_G0": {
+  "delta": 0.0025,
+  "block_bound": -0.0032,
+  "CI95": [
+   -0.0024,
+   0.0075
+  ]
+ },
+ "VERIFY_context_minus_G0": {
+  "delta": 0.0014,
+  "block_bound": -0.0014,
+  "CI95": [
+   -0.0012,
+   0.0043
+  ]
+ },
+ "VERIFY_ALL_minus_context": {
+  "delta": -0.0022,
+  "block_bound": -0.0067,
+  "CI95": [
+   -0.0062,
+   0.0026
+  ]
+ },
+ "gain_share_%": {
+  "G0": 15.5,
+  "G1": 0.5,
+  "AXES": 0.6,
+  "SIG": 83.4
+ },
+ "top_signal_features": [
+  {
+   "feature": "NOT v4:_ph_rn@t",
+   "gain_%": 0.188
+  },
+  {
+   "feature": "🎨15m:f🟪@w",
+   "gain_%": 0.179
+  },
+  {
+   "feature": "⟲ROW:rs_delta=1@w",
+   "gain_%": 0.179
+  },
+  {
+   "feature": "v4:lbal_half_dn_a@w",
+   "gain_%": 0.165
+  },
+  {
+   "feature": "v4:lbal_half_up_a@w",
+   "gain_%": 0.159
+  },
+  {
+   "feature": "NOT v4:bo_dn@w",
+   "gain_%": 0.158
+  },
+  {
+   "feature": "sig_abs@w",
+   "gain_%": 0.158
+  },
+  {
+   "feature": "v4:ovdmap_ho60@w",
+   "gain_%": 0.153
+  },
+  {
+   "feature": "⟲ROW:rs_pv=2@w",
+   "gain_%": 0.152
+  },
+  {
+   "feature": "v4:x_whisper@t",
+   "gain_%": 0.151
+  },
+  {
+   "feature": "T|🔄30m|pct40-49@w",
+   "gain_%": 0.148
+  },
+  {
+   "feature": "NOT bar_body_wick:X@w",
+   "gain_%": 0.147
+  },
+  {
+   "feature": "v4:x_bw2_tb@w",
+   "gain_%": 0.146
+  },
+  {
+   "feature": "T|🔄1H|pct30-39@w",
+   "gain_%": 0.142
+  },
+  {
+   "feature": "NOT T|V4|V4 11-25@w",
+   "gain_%": 0.142
+  },
+  {
+   "feature": "NOT v4:x_seqens_fires@t",
+   "gain_%": 0.141
+  },
+  {
+   "feature": "NOT bar_body_wick:S@w",
+   "gain_%": 0.14
+  },
+  {
+   "feature": "⟲ROW:rs_ovd=1@t",
+   "gain_%": 0.14
+  },
+  {
+   "feature": "sig_clm@w",
+   "gain_%": 0.14
+  },
+  {
+   "feature": "v4:x_phys_e1@w",
+   "gain_%": 0.139
+  },
+  {
+   "feature": "v4:x_turn_echo_2@w",
+   "gain_%": 0.135
+  },
+  {
+   "feature": "v4:x_seqctx_up@t",
+   "gain_%": 0.132
+  },
+  {
+   "feature": "⟲ROW:rs_pv=1@t",
+   "gain_%": 0.131
+  },
+  {
+   "feature": "l_sig:L34@w",
+   "gain_%": 0.131
+  },
+  {
+   "feature": "NOT v4:uf_comp_z2gl46ed@w",
+   "gain_%": 0.131
+  },
+  {
+   "feature": "T|🔄1H|plus30-39@w",
+   "gain_%": 0.13
+  },
+  {
+   "feature": "T|523|acc L_WICK_TOUCH@w",
+   "gain_%": 0.129
+  },
+  {
+   "feature": "🎨15m:y🟨@t",
+   "gain_%": 0.128
+  },
+  {
+   "feature": "TOP·58:top_p_gg3_zrt@w",
+   "gain_%": 0.127
+  },
+  {
+   "feature": "NOT T|UV3|uv3 10-19@t",
+   "gain_%": 0.127
+  },
+  {
+   "feature": "NOT T|W2|w2_state=0@t",
+   "gain_%": 0.126
+  },
+  {
+   "feature": "v4:d_surge_bull@w",
+   "gain_%": 0.125
+  },
+  {
+   "feature": "NOT v4:uf_edge_any@t",
+   "gain_%": 0.125
+  },
+  {
+   "feature": "T|ECHO|ve_qn=2@w",
+   "gain_%": 0.123
+  },
+  {
+   "feature": "v4:_bw_tb@w",
+   "gain_%": 0.123
+  },
+  {
+   "feature": "NOT T|ULTRA|ultra15-29@w",
+   "gain_%": 0.121
+  },
+  {
+   "feature": "v4:x_phys_e0@t",
+   "gain_%": 0.12
+  },
+  {
+   "feature": "T|UDN★|lbal_all_half_dn@w",
+   "gain_%": 0.119
+  },
+  {
+   "feature": "NOT T|BUY|buy40-59@w",
+   "gain_%": 0.118
+  },
+  {
+   "feature": "T|523|acc L_WICK_TOUCH@t",
+   "gain_%": 0.118
+  }
+ ],
+ "signal_gain_by_family_%": {
+  "v4": 26.77,
+  "📶": 3.83,
+  "T|UDN★": 3.44,
+  "T|SHAPE": 3.33,
+  "T|VOL7": 2.44,
+  "PHYS": 2.43,
+  "⟲ROW": 2.37,
+  "T|OVD": 2.24,
+  "T|ECHO": 1.93,
+  "TOP·58": 1.66,
+  "📶W": 1.38,
+  "T|PV": 1.36,
+  "T|L-VX": 1.33,
+  "T|🏛 TR": 1.26,
+  "bar_body_wick": 1.05,
+  "T|▽△": 1.04,
+  "bar_line5": 1.04,
+  "🔄W": 0.99,
+  "T|523": 0.89,
+  "T|🔄1H": 0.71,
+  "T|💥15m": 0.7,
+  "T|🏛 ფაზა·ტიპი": 0.69,
+  "T|🔄30m": 0.65,
+  "🔄%": 0.62,
+  "T|V4": 0.58,
+  "T|💥30m": 0.56,
+  "T|🕯 W2": 0.55,
+  "T|W2": 0.52,
+  "bar_gap_range": 0.52,
+  "T|💥1H": 0.5,
+  "l_sig": 0.49,
+  "RITA": 0.48,
+  "vol_bucket": 0.47,
+  "CTX": 0.46,
+  "T|🎬 მოქმედება": 0.46,
+  "U/DN": 0.46,
+  "T|UV3": 0.43,
+  "🎨15m": 0.43,
+  "⛰": 0.42,
+  "T|WICK": 0.38
+ }
+}
+[  346s] done

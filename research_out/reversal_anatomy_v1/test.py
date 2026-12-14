@@ -351,6 +351,7 @@ RES["missed_real_bottoms_VERIFY"] = {"real_bottoms": int(rb.sum()), "caught_top3
                                      "by_market_future_quintile_caught_%": [round(100 * float((sA[rb & (mq == k)] >= thr).mean()), 1) for k in range(5)],
                                      "precision_top30%_%": round(100 * float(y[ve & (sA >= thr)].mean()), 1), "base_%": round(100 * float(y[ve].mean()), 1)}
 RES["twoway_convergence"] = {"fits": len(TW), "max_sweeps": max(x["sweeps"] for x in TW), "worst_max_abs_day_mean": max(x["max_abs_day_mean"] for x in TW)}
+RES["final"] = {"H1_ladder_identifies": {"verdict": v1}, "H2_ladder_pays": {"verdict": v2}, "H3_signals_add": {"verdict": v3}}   # the ledger reads only this block
 RES["runtime_s"] = round(time.time() - t0)
 json.dump(RES, open(f"{H}/RESULT_DRY.json" if DRY else f"{H}/RESULT.json", "w"), indent=1, ensure_ascii=False)
 print(json.dumps({k_: RES[k_] for k_ in ("first_test", "H1_ladder_identifies", "H2_ladder_pays", "bottom_specific")}, indent=1, ensure_ascii=False))
