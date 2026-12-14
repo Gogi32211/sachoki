@@ -5890,6 +5890,21 @@
   }
  },
  {
+  "dir": "z4_t9_seq_v1",
+  "name": "Z4_T9_SEQ_V1",
+  "sealed": "2026-12-14",
+  "seal": "811c511fdf56d9d4",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_Z4_then_T9_vs_ordinary_T9": "NULL (first-test STOP)",
+   "H2_wait_for_T9_vs_enter_at_Z4": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "z7_slide_veto_v1",
   "name": "Z7_SLIDE_VETO_V1",
   "sealed": "2026-11-03",

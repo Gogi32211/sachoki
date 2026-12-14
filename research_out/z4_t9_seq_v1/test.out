@@ -1,0 +1,12 @@
+[   45s] base rows 132125 | by window {'MINE': 53021, 'VERIFY': 49785, 'HOLDOUT': 26625}
+[   53s] H1_Z4_then_T9_vs_ordinary_T9 NULL (first-test STOP)
+[   53s] H2_wait_for_T9_vs_enter_at_Z4 NULL (first-test STOP)
+{
+ "H1_Z4_then_T9_vs_ordinary_T9": {
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H2_wait_for_T9_vs_enter_at_Z4": {
+  "verdict": "NULL (first-test STOP)"
+ }
+}
+[   55s] done
