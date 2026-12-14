@@ -1,0 +1,92 @@
+{
+ "name": "CLUSTER_TRIGGER_V1",
+ "sealed": "2026-12-14",
+ "protocol": "Protocol v3 measuring unit (Book21 stitched frame, market excess M for the descriptive money columns); SPEC.md",
+ "question": "The user (2026-12-14): after a T9 / T5 cluster, the first T4 means a break upward and the first Z4 a break downward. (H1) After a cluster, is the P(up) of the first T4 higher than that of the first Z4? (H2) Does the cluster add to a T4 bar (T4 after a cluster vs ordinary T4 bars)?",
+ "data": "Book21 stitched frame 2004-01-02..2026-10-28, EVAL rows = liquid-500 ok rows that carry T4 or Z4 (229,099), >=60 bars, no step >35 % into t-19..t; marks from the lake (match 100 %). research_out/cluster_trigger_v1/features.py -> data/rows.parquet (no outcome).",
+ "features": {
+  "codes": "T4 = side +1 (always a green bar), Z4 = side -1 (always red) — one-hot lake codes sig_t4 / sig_z4",
+  "CLUSTER / EVENT": "as research_out/code_level_cluster_v1 (CORE = T9, T5; >=3 S-bars in 10 bars within 1 ATR; first bar of an episode)",
+  "TRIGGER": "at t1 (T4 or Z4 bar): a CLUSTER EVENT at some t0 in t1-10..t1-1 (the most recent) and no T4 / Z4 bar between t0 and t1 (exclusive); known at the close of t1; logic brute-force checked on synthetic data (0 mismatches)",
+  "arms": "T4c / Z4c = CORE-cluster trigger with T4 / Z4; ordinary T4 / Z4 = code bars with no ALL-set cluster on t1-10..t1-1",
+  "OUTCOME": "computed in test.py only, strictly forward, barriers around close[t1] for every row: y = 1 when in t1+1..t1+20 a close >= close[t1] + 2 ATR14 comes before any close <= close[t1] - 2 ATR14; 0 when the lower barrier comes first; unknown otherwise",
+  "ALL_set_clusters": "with the inside-bar codes Z10 T10 T12 Z5 Z9 Z11 — descriptive only (it has the sample)"
+ },
+ "base": "Label and M residualised on additive day effects and cell effects (year x ATR quintile x price band x pos20 bucket x 10-bar range/ATR bucket). The candle colour is NOT in the cell: T4 is always green and Z4 always red, so colour = code and H1 keeps the code bars' own gap; that gap is reported separately (ordinary T4 vs ordinary Z4) together with the difference-in-differences.",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window",
+  "decision": "pooled MINE + VERIFY; HOLDOUT reported"
+ },
+ "tests": {
+  "H1_T4_vs_Z4_after_cluster": "P(up) of T4c minus Z4c; side +",
+  "H2_cluster_adds_to_T4": "P(up) of T4c minus ordinary T4; side +",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "each hypothesis separately: STOP when its MINE difference < +0.05.",
+ "first_test_min_diff": 0.05,
+ "bar": "SUPPORTED = pooled difference >= +0.05 AND block-bootstrap lower bound > 0 AND MINE > 0 AND VERIFY > 0 AND >= 200 days AND >= 100 tickers in the arm; WEAK = >= +0.025 AND day bound > 0; else NULL. H1 alone is NOT the user's claim if it only reflects the code bars' own gap: the claim needs H2 (and the difference-in-differences) too. Money is descriptive.",
+ "descriptive": [
+  "Z4 after a cluster vs ordinary Z4 (should be lower if the user is right)",
+  "ordinary T4 vs ordinary Z4",
+  "difference-in-differences",
+  "ALL-set clusters",
+  "by band and era",
+  "resolved share"
+ ],
+ "census": {
+  "code_rows": 229099,
+  "T4_rows": 110119,
+  "Z4_rows": 118980,
+  "core_trigger_T4": {
+   "2004-12": 718,
+   "2013-21": 690,
+   "2022-26": 318
+  },
+  "core_trigger_Z4": {
+   "2004-12": 1112,
+   "2013-21": 1233,
+   "2022-26": 501
+  },
+  "all_trigger_T4": {
+   "2004-12": 9301,
+   "2013-21": 8525,
+   "2022-26": 4242
+  },
+  "all_trigger_Z4": {
+   "2004-12": 9197,
+   "2013-21": 9770,
+   "2022-26": 4312
+  },
+  "ordinary_T4": {
+   "2004-12": 31958,
+   "2013-21": 28230,
+   "2022-26": 14062
+  },
+  "ordinary_Z4": {
+   "2004-12": 33675,
+   "2013-21": 32331,
+   "2022-26": 15001
+  },
+  "core_trigger_tickers": 1186,
+  "core_trigger_days": 2797
+ },
+ "pre_seal_review": "no new independent agent: outcome, helpers, residualisation and verdict code are those reviewed on CODE_LEVEL_CLUSTER_V1; new code = trigger (brute-force checked) and the pair() on code rows.",
+ "seed": 20261214,
+ "inputs_sha256": {
+  "cluster_trigger_v1/features.py": "21bc882d2977da47",
+  "cluster_trigger_v1/data/rows.parquet": "32c687a7b56f4061"
+ }
+}
