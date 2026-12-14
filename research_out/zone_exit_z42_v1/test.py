@@ -49,7 +49,7 @@ def zone_exit(c, h, l, rows, ends_of):
 
 def windows_of(rows):
     w = np.full(len(rows), "", dtype=object)
-    for name in ("MINE", "VERIFY", "HOLDOUT"):
+    for name in ("MINE", "VERIFY"):                      # no HOLDOUT window here (EDGE history ends 2021-12-31)
         w[bk.in_window(rows, *W[name])] = name
     return w
 
