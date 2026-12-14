@@ -1,0 +1,63 @@
+[   52s] rows 2788545 | label known 2182005 | P(up) % 14.96 | by window {'MINE': 1083733, 'VERIFY': 1081085, 'HOLDOUT': 565290}
+[   71s] REAL singles with a positive t 1348 | kept: previous bar 60 decision bar 60
+[   76s] REAL candidates evaluated 1343 | passing the MINE filters 1094
+[   80s] REAL C01 NULL P:pos20=2 @p ∧ sig_l1 @p ∧ T|💥15m|peak<2.5 @t | MINE 2.14 | VERIFY 0.0081 | HOLD 0.0141
+[   83s] REAL C02 NULL T|V5|V5≥+3 @p ∧ v4:bf_buy @t ∧ T|UDN★|V U·U+ @t | MINE 1.17 | VERIFY 0.0037 | HOLD 0.0017
+[   86s] REAL C03 NULL P:e50=3 @p ∧ T|523|acc H_REBREAK @t ∧ P:e20=4 @t | MINE 1.79 | VERIFY -0.0008 | HOLD -0.0096
+[   89s] REAL C04 NULL T|V5|V5≥+3 @p ∧ T|SCORE|score30-49 @p ∧ ne_suffix:E @t | MINE 1.02 | VERIFY -0.0009 | HOLD -0.0031
+[   92s] REAL C05 NULL T|▽△|score=5 @p ∧ T|L-VX|lvx_label=L46 @t ∧ vol_bucket:L @t | MINE 1.39 | VERIFY -0.0004 | HOLD 0.0018
+[   95s] REAL C06 NULL P:pos20=2 @p ∧ P:dd60=3 @p ∧ T|💥15m|peak<2.5 @t | MINE 1.29 | VERIFY 0.0118 | HOLD -0.0129
+[   98s] REAL C07 NULL sig_l2 @p ∧ P:dd60=3 @p ∧ T|💥15m|peak<2.5 @t | MINE 1.13 | VERIFY 0.009 | HOLD 0.003
+[  101s] REAL C08 NULL T|V5|V5≥+3 @p ∧ sig_l1 @p ∧ v4:pv_o_vup @t | MINE 1.06 | VERIFY -0.0005 | HOLD 0.0021
+[  104s] REAL C09 NULL ne_suffix:N @p ∧ T|ECHO|ve_rn=1 @p ∧ vol_bucket:L @t | MINE 1.59 | VERIFY -0.0029 | HOLD 0.0021
+[  107s] REAL C10 NULL 🔄W:W2 @p ∧ ne_suffix:E @t | MINE 1.41 | VERIFY 0.0031 | HOLD -0.0019
+[  107s] placebo label coverage % 87.4
+[  126s] PLACEBO singles with a positive t 1409 | kept: previous bar 60 decision bar 60
+[  131s] PLACEBO candidates evaluated 1635 | passing the MINE filters 1311
+[  132s] PLACEBO C01 NULL v4:x_vol7_m2_sg3 @p ∧ P:volr=1 @t ∧ ⛰:▲above @t | MINE 1.49 | VERIFY 0.0023 | HOLD 0.0052
+[  132s] PLACEBO C02 NULL P:atrchg=0 @p ∧ T|UDN★|lbal_all_udn=U @t ∧ ⛰:▲above @t | MINE 0.93 | VERIFY -0.0018 | HOLD 0.0029
+[  133s] PLACEBO C03 NULL v4:x_phys_s2_d @p ∧ wyc_phase:MKDN @p ∧ bar_gap_range:G2-N @t | MINE 1.91 | VERIFY 0.0021 | HOLD 0.0012
+[  134s] PLACEBO C04 NULL v4:fbo_bull @p ∧ T|▽△|v=rev @p ∧ bar_line5:PS @t | MINE 1.9 | VERIFY 0.0054 | HOLD -0.0073
+[  134s] PLACEBO C05 NULL T|🔄1H|plus≥50 @p ∧ T|SHAPE|shape_grade=1 @p ∧ T|🏛 ფაზა·ტიპი|A @t | MINE 1.49 | VERIFY 0.0028 | HOLD -0.0019
+[  135s] PLACEBO C06 NULL P:atrchg=0 @p ∧ C:rs=0 @p ∧ ⛰:▲above @t | MINE 0.89 | VERIFY 0.0013 | HOLD 0.0047
+[  135s] PLACEBO C07 NULL v4:lbal_star_a @p ∧ P:e200=0 @t ∧ ⛰:▲above @t | MINE 1.68 | VERIFY 0.0036 | HOLD 0.0073
+[  136s] PLACEBO C08 NULL TURN·58:turn_cand @p ∧ T|SHAPE|shape_grade=1 @p ∧ bar_line5:PS @t | MINE 1.53 | VERIFY 0.0025 | HOLD -0.0033
+[  136s] PLACEBO C09 NULL v4:lbal_star_a @p ∧ T|UDN★|lbal_all_udn=U @t ∧ P:e200=0 @t | MINE 1.38 | VERIFY 0.0018 | HOLD 0.0015
+[  137s] PLACEBO C10 NULL ⟲ROW:rs_pv=1 @p ∧ bar_line5:PS @t ∧ P:ret5=2 @t | MINE 1.66 | VERIFY 0.006 | HOLD 0.0044
+{
+ "supported": 0,
+ "weak": 0,
+ "placebo": {
+  "singles_positive": 1409,
+  "singles_kept": 120,
+  "candidates": 1635,
+  "passing_MINE_filters": 1311,
+  "n_supported": 0,
+  "n_weak": 0,
+  "frozen_VERIFY_effects_pp": [
+   0.23,
+   -0.18,
+   0.21,
+   0.54,
+   0.28,
+   0.13,
+   0.36,
+   0.25,
+   0.18,
+   0.6
+  ],
+  "frozen_MINE_effects_pp": [
+   1.49,
+   0.93,
+   1.91,
+   1.9,
+   1.49,
+   0.89,
+   1.68,
+   1.53,
+   1.38,
+   1.66
+  ]
+ }
+}
+[  137s] done

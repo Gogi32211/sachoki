@@ -1,0 +1,36 @@
+[   51s] rows 2788545 | label known 2182005 | P(up) % 54.31 | by window {'MINE': 1083733, 'VERIFY': 1081085, 'HOLDOUT': 565290}
+[   70s] REAL singles with a positive t 1211 | kept: previous bar 60 decision bar 60
+[   78s] REAL candidates evaluated 3761 | passing the MINE filters 308
+[   82s] REAL C01 NULL v4:_ph_c0 @p ∧ T|🏆 RS დღე|🏆61+ @t ∧ T|🏛 ფაზა·ტიპი|B RA/D? @t | MINE 5.35 | VERIFY 0.0114 | HOLD 0.0295
+[   85s] REAL C02 NULL T|🏛 ფაზა·ტიპი|A @p ∧ rsi2_state:R2L @t ∧ v4:_ph_h0 @t | MINE 3.57 | VERIFY 0.006 | HOLD 0.0151
+[   88s] REAL C03 NULL v4:_ph_c0 @p ∧ rsi2_state:R2L @t ∧ v4:_ph_h0 @t | MINE 3.2 | VERIFY 0.0109 | HOLD 0.0117
+[   91s] REAL C04 NULL T|🏛 ფაზა·ტიპი|A @p ∧ v4:x_h1_rev_today @t ∧ v4:_ph_h0 @t | MINE 3.07 | VERIFY -0.0008 | HOLD 0.0148
+[   94s] REAL C05 NULL v4:_ph_c0 @p ∧ C:rs=1 @t ∧ rsi2_state:R2L @t | MINE 3.26 | VERIFY 0.0118 | HOLD 0.023
+[   97s] REAL C06 NULL T|🏛 ფაზა·ტიპი|A @p ∧ v4:ovdmap_cd60 @t ∧ v4:_ph_h0 @t | MINE 3.46 | VERIFY 0.005 | HOLD 0.0199
+[  101s] REAL C07 NULL T|🏆 RS დღე|🏆61+ @p ∧ v4:_ph_c0 @p ∧ v4:x_h1_rev_today @t | MINE 4.4 | VERIFY 0.0168 | HOLD 0.0407
+[  104s] REAL C08 NULL v4:ovdmap_cd60 @p ∧ rsi2_state:R2L @t ∧ v4:_ph_h0 @t | MINE 3.17 | VERIFY 0.0092 | HOLD 0.0173
+[  107s] REAL C09 NULL v4:_ph_c0 @p ∧ v4:ovdmap_cd60 @t ∧ v4:_ph_h0 @t | MINE 3.05 | VERIFY 0.011 | HOLD 0.0073
+[  110s] REAL C10 NULL v4:_ph_c0 @p ∧ T|🏛 ფაზა·ტიპი|A @p ∧ rsi2_state:R2L @t | MINE 3.04 | VERIFY 0.0088 | HOLD 0.0133
+[  110s] placebo label coverage % 87.4
+[  129s] PLACEBO singles with a positive t 1469 | kept: previous bar 60 decision bar 60
+[  137s] PLACEBO candidates evaluated 3857 | passing the MINE filters 5
+[  138s] PLACEBO C01 NULL v4:wt_valid_tr @p ∧ v4:wt_valid_tr @t ∧ T|🏛 TR|UT(B) @t | MINE 3.17 | VERIFY 0.0177 | HOLD 0.0023
+{
+ "supported": 0,
+ "weak": 0,
+ "placebo": {
+  "singles_positive": 1469,
+  "singles_kept": 120,
+  "candidates": 3857,
+  "passing_MINE_filters": 5,
+  "n_supported": 0,
+  "n_weak": 0,
+  "frozen_VERIFY_effects_pp": [
+   1.77
+  ],
+  "frozen_MINE_effects_pp": [
+   3.17
+  ]
+ }
+}
+[  138s] done

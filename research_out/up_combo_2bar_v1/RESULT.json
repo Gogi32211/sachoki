@@ -1,0 +1,1260 @@
+{
+ "study": "UP_COMBO_2BAR_V1",
+ "seal": "55427c4377a641e7",
+ "alpha": 0.005,
+ "rows": 2788545,
+ "atoms": 3054,
+ "base_P_up_%": {
+  "MINE": 54.08,
+  "VERIFY": 55.32,
+  "HOLDOUT": 52.7
+ },
+ "real": {
+  "singles_positive": 1211,
+  "singles_kept": 120,
+  "candidates": 3761,
+  "passing_MINE_filters": 308,
+  "frozen": [
+   {
+    "id": "C01",
+    "combo": [
+     "v4:_ph_c0 @p",
+     "T|🏆 RS დღე|🏆61+ @t",
+     "T|🏛 ფაზა·ტიპი|B RA/D? @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 6104,
+     "effect_pp": 5.35,
+     "t_day": 9.4,
+     "arm_mean_resid_2004-08_pp": 7.59,
+     "arm_mean_resid_2009-12_pp": 2.3
+    },
+    "VERIFY": {
+     "n": 6208,
+     "P_up_arm_%": 56.23,
+     "P_up_rest_%": 55.31,
+     "diff": {
+      "n_top": 6208,
+      "n_bot": 838176,
+      "days": 2235,
+      "est": 0.0114,
+      "block_bound": -0.0224,
+      "CI95": [
+       -0.0147,
+       0.0371
+      ],
+      "day_bound": -0.0055
+     },
+     "resolved_share_arm_%": 77.7,
+     "resolved_share_rest_%": 78.1,
+     "days": 1868,
+     "tickers": 741,
+     "money_pp": {
+      "n_top": 6208,
+      "n_bot": 838176,
+      "days": 2235,
+      "est": 0.4375,
+      "block_bound": -0.8499,
+      "CI95": [
+       -0.5466,
+       1.433
+      ],
+      "day_bound": -0.17
+     },
+     "M_arm_raw": 1.379
+    },
+    "HOLDOUT": {
+     "n": 2564,
+     "P_up_arm_%": 52.69,
+     "P_up_rest_%": 52.7,
+     "diff": {
+      "n_top": 2564,
+      "n_bot": 451219,
+      "days": 1183,
+      "est": 0.0295,
+      "block_bound": -0.0249,
+      "CI95": [
+       -0.012,
+       0.0706
+      ],
+      "day_bound": 0.0027
+     },
+     "resolved_share_arm_%": 79.8,
+     "resolved_share_rest_%": 80.3,
+     "days": 912,
+     "tickers": 412,
+     "money_pp": {
+      "n_top": 2564,
+      "n_bot": 451219,
+      "days": 1183,
+      "est": -0.018,
+      "block_bound": -2.0267,
+      "CI95": [
+       -1.6147,
+       1.6632
+      ],
+      "day_bound": -1.1537
+     },
+     "M_arm_raw": 1.121
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "T|🏆 RS დღე|🏆61+ @t",
+     "diff": {
+      "n_top": 6208,
+      "n_bot": 185064,
+      "days": 2197,
+      "est": 0.0055,
+      "block_bound": -0.0263,
+      "CI95": [
+       -0.0179,
+       0.0302
+      ],
+      "day_bound": -0.0085
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C02",
+    "combo": [
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "rsi2_state:R2L @t",
+     "v4:_ph_h0 @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 19597,
+     "effect_pp": 3.57,
+     "t_day": 8.72,
+     "arm_mean_resid_2004-08_pp": 4.78,
+     "arm_mean_resid_2009-12_pp": 1.41
+    },
+    "VERIFY": {
+     "n": 19477,
+     "P_up_arm_%": 56.68,
+     "P_up_rest_%": 55.28,
+     "diff": {
+      "n_top": 19477,
+      "n_bot": 824907,
+      "days": 2235,
+      "est": 0.006,
+      "block_bound": -0.0107,
+      "CI95": [
+       -0.0061,
+       0.0173
+      ],
+      "day_bound": -0.0043
+     },
+     "resolved_share_arm_%": 78.6,
+     "resolved_share_rest_%": 78.1,
+     "days": 2024,
+     "tickers": 1126,
+     "money_pp": {
+      "n_top": 19477,
+      "n_bot": 824907,
+      "days": 2235,
+      "est": -0.33,
+      "block_bound": -0.9984,
+      "CI95": [
+       -0.8794,
+       0.1885
+      ],
+      "day_bound": -0.8057
+     },
+     "M_arm_raw": 0.42
+    },
+    "HOLDOUT": {
+     "n": 10253,
+     "P_up_arm_%": 55.75,
+     "P_up_rest_%": 52.63,
+     "diff": {
+      "n_top": 10253,
+      "n_bot": 443530,
+      "days": 1183,
+      "est": 0.0151,
+      "block_bound": -0.0068,
+      "CI95": [
+       -0.0021,
+       0.0338
+      ],
+      "day_bound": -0.0006
+     },
+     "resolved_share_arm_%": 78.9,
+     "resolved_share_rest_%": 80.3,
+     "days": 1050,
+     "tickers": 754,
+     "money_pp": {
+      "n_top": 10253,
+      "n_bot": 443530,
+      "days": 1183,
+      "est": 0.3658,
+      "block_bound": -0.6621,
+      "CI95": [
+       -0.3838,
+       1.1257
+      ],
+      "day_bound": -0.2955
+     },
+     "M_arm_raw": 1.616
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "rsi2_state:R2L @t",
+     "diff": {
+      "n_top": 19477,
+      "n_bot": 149185,
+      "days": 2197,
+      "est": 0.004,
+      "block_bound": -0.0118,
+      "CI95": [
+       -0.007,
+       0.0151
+      ],
+      "day_bound": -0.0079
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C03",
+    "combo": [
+     "v4:_ph_c0 @p",
+     "rsi2_state:R2L @t",
+     "v4:_ph_h0 @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 23615,
+     "effect_pp": 3.2,
+     "t_day": 8.54,
+     "arm_mean_resid_2004-08_pp": 4.36,
+     "arm_mean_resid_2009-12_pp": 1.12
+    },
+    "VERIFY": {
+     "n": 23201,
+     "P_up_arm_%": 57.35,
+     "P_up_rest_%": 55.26,
+     "diff": {
+      "n_top": 23201,
+      "n_bot": 821183,
+      "days": 2235,
+      "est": 0.0109,
+      "block_bound": -0.0049,
+      "CI95": [
+       -0.001,
+       0.0222
+      ],
+      "day_bound": 0.0019
+     },
+     "resolved_share_arm_%": 78.7,
+     "resolved_share_rest_%": 78.1,
+     "days": 2056,
+     "tickers": 1184,
+     "money_pp": {
+      "n_top": 23201,
+      "n_bot": 821183,
+      "days": 2235,
+      "est": 0.0824,
+      "block_bound": -0.6572,
+      "CI95": [
+       -0.4994,
+       0.6686
+      ],
+      "day_bound": -0.3493
+     },
+     "M_arm_raw": 0.815
+    },
+    "HOLDOUT": {
+     "n": 12152,
+     "P_up_arm_%": 55.9,
+     "P_up_rest_%": 52.61,
+     "diff": {
+      "n_top": 12152,
+      "n_bot": 441631,
+      "days": 1183,
+      "est": 0.0117,
+      "block_bound": -0.0089,
+      "CI95": [
+       -0.0045,
+       0.0288
+      ],
+      "day_bound": -0.0031
+     },
+     "resolved_share_arm_%": 78.8,
+     "resolved_share_rest_%": 80.3,
+     "days": 1093,
+     "tickers": 777,
+     "money_pp": {
+      "n_top": 12152,
+      "n_bot": 441631,
+      "days": 1183,
+      "est": 0.2194,
+      "block_bound": -0.7149,
+      "CI95": [
+       -0.5573,
+       1.0078
+      ],
+      "day_bound": -0.4084
+     },
+     "M_arm_raw": 1.353
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "rsi2_state:R2L @t",
+     "diff": {
+      "n_top": 23201,
+      "n_bot": 145461,
+      "days": 2197,
+      "est": 0.0096,
+      "block_bound": -0.0033,
+      "CI95": [
+       -0.0012,
+       0.0212
+      ],
+      "day_bound": 0.0006
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C04",
+    "combo": [
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "v4:x_h1_rev_today @t",
+     "v4:_ph_h0 @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 22399,
+     "effect_pp": 3.07,
+     "t_day": 8.22,
+     "arm_mean_resid_2004-08_pp": 3.91,
+     "arm_mean_resid_2009-12_pp": 1.66
+    },
+    "VERIFY": {
+     "n": 22312,
+     "P_up_arm_%": 55.61,
+     "P_up_rest_%": 55.31,
+     "diff": {
+      "n_top": 22312,
+      "n_bot": 822072,
+      "days": 2235,
+      "est": -0.0008,
+      "block_bound": -0.0161,
+      "CI95": [
+       -0.0122,
+       0.0098
+      ],
+      "day_bound": -0.0096
+     },
+     "resolved_share_arm_%": 78.3,
+     "resolved_share_rest_%": 78.1,
+     "days": 2082,
+     "tickers": 1156,
+     "money_pp": {
+      "n_top": 22312,
+      "n_bot": 822072,
+      "days": 2235,
+      "est": -0.2923,
+      "block_bound": -0.954,
+      "CI95": [
+       -0.7871,
+       0.1965
+      ],
+      "day_bound": -0.7038
+     },
+     "M_arm_raw": 0.525
+    },
+    "HOLDOUT": {
+     "n": 11303,
+     "P_up_arm_%": 54.45,
+     "P_up_rest_%": 52.66,
+     "diff": {
+      "n_top": 11303,
+      "n_bot": 442480,
+      "days": 1183,
+      "est": 0.0148,
+      "block_bound": -0.0065,
+      "CI95": [
+       -0.0004,
+       0.0312
+      ],
+      "day_bound": 0.0005
+     },
+     "resolved_share_arm_%": 79.0,
+     "resolved_share_rest_%": 80.3,
+     "days": 1094,
+     "tickers": 758,
+     "money_pp": {
+      "n_top": 11303,
+      "n_bot": 442480,
+      "days": 1183,
+      "est": 0.3827,
+      "block_bound": -0.6706,
+      "CI95": [
+       -0.4853,
+       1.2344
+      ],
+      "day_bound": -0.1843
+     },
+     "M_arm_raw": 1.569
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "v4:x_h1_rev_today @t",
+     "diff": {
+      "n_top": 22312,
+      "n_bot": 148021,
+      "days": 2197,
+      "est": -0.0044,
+      "block_bound": -0.0198,
+      "CI95": [
+       -0.0158,
+       0.0064
+      ],
+      "day_bound": -0.0134
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C05",
+    "combo": [
+     "v4:_ph_c0 @p",
+     "C:rs=1 @t",
+     "rsi2_state:R2L @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 17679,
+     "effect_pp": 3.26,
+     "t_day": 7.86,
+     "arm_mean_resid_2004-08_pp": 4.65,
+     "arm_mean_resid_2009-12_pp": 1.31
+    },
+    "VERIFY": {
+     "n": 15822,
+     "P_up_arm_%": 58.08,
+     "P_up_rest_%": 55.26,
+     "diff": {
+      "n_top": 15822,
+      "n_bot": 828562,
+      "days": 2235,
+      "est": 0.0118,
+      "block_bound": -0.0044,
+      "CI95": [
+       -0.0006,
+       0.0236
+      ],
+      "day_bound": 0.0007
+     },
+     "resolved_share_arm_%": 78.4,
+     "resolved_share_rest_%": 78.1,
+     "days": 1915,
+     "tickers": 1166,
+     "money_pp": {
+      "n_top": 15822,
+      "n_bot": 828562,
+      "days": 2235,
+      "est": 0.197,
+      "block_bound": -0.3631,
+      "CI95": [
+       -0.1789,
+       0.6059
+      ],
+      "day_bound": -0.1313
+     },
+     "M_arm_raw": 0.978
+    },
+    "HOLDOUT": {
+     "n": 7718,
+     "P_up_arm_%": 56.18,
+     "P_up_rest_%": 52.64,
+     "diff": {
+      "n_top": 7718,
+      "n_bot": 446065,
+      "days": 1183,
+      "est": 0.023,
+      "block_bound": -0.0019,
+      "CI95": [
+       0.0052,
+       0.0413
+      ],
+      "day_bound": 0.0054
+     },
+     "resolved_share_arm_%": 81.3,
+     "resolved_share_rest_%": 80.3,
+     "days": 1032,
+     "tickers": 734,
+     "money_pp": {
+      "n_top": 7718,
+      "n_bot": 446065,
+      "days": 1183,
+      "est": 0.4214,
+      "block_bound": -0.6758,
+      "CI95": [
+       -0.4609,
+       1.2279
+      ],
+      "day_bound": -0.2702
+     },
+     "M_arm_raw": 1.743
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "C:rs=1 @t",
+     "diff": {
+      "n_top": 15822,
+      "n_bot": 413640,
+      "days": 2235,
+      "est": 0.0094,
+      "block_bound": -0.0073,
+      "CI95": [
+       -0.0025,
+       0.0212
+      ],
+      "day_bound": -0.0
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C06",
+    "combo": [
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "v4:ovdmap_cd60 @t",
+     "v4:_ph_h0 @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 15986,
+     "effect_pp": 3.46,
+     "t_day": 7.84,
+     "arm_mean_resid_2004-08_pp": 5.26,
+     "arm_mean_resid_2009-12_pp": 0.81
+    },
+    "VERIFY": {
+     "n": 18279,
+     "P_up_arm_%": 56.14,
+     "P_up_rest_%": 55.3,
+     "diff": {
+      "n_top": 18279,
+      "n_bot": 826105,
+      "days": 2235,
+      "est": 0.005,
+      "block_bound": -0.0112,
+      "CI95": [
+       -0.0073,
+       0.0172
+      ],
+      "day_bound": -0.0052
+     },
+     "resolved_share_arm_%": 78.9,
+     "resolved_share_rest_%": 78.1,
+     "days": 2002,
+     "tickers": 1069,
+     "money_pp": {
+      "n_top": 18279,
+      "n_bot": 826105,
+      "days": 2235,
+      "est": -0.0215,
+      "block_bound": -0.8728,
+      "CI95": [
+       -0.6627,
+       0.607
+      ],
+      "day_bound": -0.4295
+     },
+     "M_arm_raw": 0.788
+    },
+    "HOLDOUT": {
+     "n": 9080,
+     "P_up_arm_%": 57.48,
+     "P_up_rest_%": 52.6,
+     "diff": {
+      "n_top": 9080,
+      "n_bot": 444703,
+      "days": 1183,
+      "est": 0.0199,
+      "block_bound": -0.0021,
+      "CI95": [
+       0.0029,
+       0.0377
+      ],
+      "day_bound": 0.0063
+     },
+     "resolved_share_arm_%": 77.3,
+     "resolved_share_rest_%": 80.3,
+     "days": 1076,
+     "tickers": 703,
+     "money_pp": {
+      "n_top": 9080,
+      "n_bot": 444703,
+      "days": 1183,
+      "est": 0.6849,
+      "block_bound": -0.3208,
+      "CI95": [
+       -0.1542,
+       1.4964
+      ],
+      "day_bound": 0.1128
+     },
+     "M_arm_raw": 1.877
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "v4:ovdmap_cd60 @t",
+     "diff": {
+      "n_top": 18279,
+      "n_bot": 134499,
+      "days": 2156,
+      "est": 0.0029,
+      "block_bound": -0.0143,
+      "CI95": [
+       -0.0093,
+       0.0151
+      ],
+      "day_bound": -0.006
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C07",
+    "combo": [
+     "T|🏆 RS დღე|🏆61+ @p",
+     "v4:_ph_c0 @p",
+     "v4:x_h1_rev_today @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 8850,
+     "effect_pp": 4.4,
+     "t_day": 7.83,
+     "arm_mean_resid_2004-08_pp": 6.44,
+     "arm_mean_resid_2009-12_pp": 1.48
+    },
+    "VERIFY": {
+     "n": 7780,
+     "P_up_arm_%": 57.11,
+     "P_up_rest_%": 55.3,
+     "diff": {
+      "n_top": 7780,
+      "n_bot": 836604,
+      "days": 2235,
+      "est": 0.0168,
+      "block_bound": -0.0093,
+      "CI95": [
+       -0.0031,
+       0.0357
+      ],
+      "day_bound": 0.0014
+     },
+     "resolved_share_arm_%": 79.2,
+     "resolved_share_rest_%": 78.1,
+     "days": 1807,
+     "tickers": 899,
+     "money_pp": {
+      "n_top": 7780,
+      "n_bot": 836604,
+      "days": 2235,
+      "est": 0.6058,
+      "block_bound": -0.2885,
+      "CI95": [
+       -0.0503,
+       1.3214
+      ],
+      "day_bound": 0.1232
+     },
+     "M_arm_raw": 1.353
+    },
+    "HOLDOUT": {
+     "n": 3531,
+     "P_up_arm_%": 57.83,
+     "P_up_rest_%": 52.66,
+     "diff": {
+      "n_top": 3531,
+      "n_bot": 450252,
+      "days": 1183,
+      "est": 0.0407,
+      "block_bound": 0.0029,
+      "CI95": [
+       0.0117,
+       0.0711
+      ],
+      "day_bound": 0.0162
+     },
+     "resolved_share_arm_%": 81.0,
+     "resolved_share_rest_%": 80.3,
+     "days": 919,
+     "tickers": 543,
+     "money_pp": {
+      "n_top": 3531,
+      "n_bot": 450252,
+      "days": 1183,
+      "est": 0.3784,
+      "block_bound": -1.4953,
+      "CI95": [
+       -1.0327,
+       1.9131
+      ],
+      "day_bound": -0.6212
+     },
+     "M_arm_raw": 1.524
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "T|🏆 RS დღე|🏆61+ @p",
+     "diff": {
+      "n_top": 7780,
+      "n_bot": 183288,
+      "days": 2197,
+      "est": 0.0109,
+      "block_bound": -0.0096,
+      "CI95": [
+       -0.0057,
+       0.0263
+      ],
+      "day_bound": -0.0032
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C08",
+    "combo": [
+     "v4:ovdmap_cd60 @p",
+     "rsi2_state:R2L @t",
+     "v4:_ph_h0 @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 16468,
+     "effect_pp": 3.17,
+     "t_day": 7.78,
+     "arm_mean_resid_2004-08_pp": 4.16,
+     "arm_mean_resid_2009-12_pp": 1.58
+    },
+    "VERIFY": {
+     "n": 17621,
+     "P_up_arm_%": 57.12,
+     "P_up_rest_%": 55.28,
+     "diff": {
+      "n_top": 17621,
+      "n_bot": 826763,
+      "days": 2235,
+      "est": 0.0092,
+      "block_bound": -0.0066,
+      "CI95": [
+       -0.0029,
+       0.0208
+      ],
+      "day_bound": -0.001
+     },
+     "resolved_share_arm_%": 80.7,
+     "resolved_share_rest_%": 78.1,
+     "days": 1928,
+     "tickers": 1066,
+     "money_pp": {
+      "n_top": 17621,
+      "n_bot": 826763,
+      "days": 2235,
+      "est": 0.1433,
+      "block_bound": -0.4615,
+      "CI95": [
+       -0.3578,
+       0.6391
+      ],
+      "day_bound": -0.2327
+     },
+     "M_arm_raw": 0.854
+    },
+    "HOLDOUT": {
+     "n": 9316,
+     "P_up_arm_%": 56.64,
+     "P_up_rest_%": 52.62,
+     "diff": {
+      "n_top": 9316,
+      "n_bot": 444467,
+      "days": 1183,
+      "est": 0.0173,
+      "block_bound": -0.0046,
+      "CI95": [
+       0.0006,
+       0.035
+      ],
+      "day_bound": 0.0016
+     },
+     "resolved_share_arm_%": 79.4,
+     "resolved_share_rest_%": 80.3,
+     "days": 1034,
+     "tickers": 701,
+     "money_pp": {
+      "n_top": 9316,
+      "n_bot": 444467,
+      "days": 1183,
+      "est": 0.1911,
+      "block_bound": -0.7273,
+      "CI95": [
+       -0.5662,
+       0.9433
+      ],
+      "day_bound": -0.4289
+     },
+     "M_arm_raw": 1.383
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "rsi2_state:R2L @t",
+     "diff": {
+      "n_top": 17621,
+      "n_bot": 151041,
+      "days": 2197,
+      "est": 0.0074,
+      "block_bound": -0.007,
+      "CI95": [
+       -0.0044,
+       0.0183
+      ],
+      "day_bound": -0.0026
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C09",
+    "combo": [
+     "v4:_ph_c0 @p",
+     "v4:ovdmap_cd60 @t",
+     "v4:_ph_h0 @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 19512,
+     "effect_pp": 3.05,
+     "t_day": 7.61,
+     "arm_mean_resid_2004-08_pp": 4.66,
+     "arm_mean_resid_2009-12_pp": 0.62
+    },
+    "VERIFY": {
+     "n": 21126,
+     "P_up_arm_%": 57.01,
+     "P_up_rest_%": 55.27,
+     "diff": {
+      "n_top": 21126,
+      "n_bot": 823258,
+      "days": 2235,
+      "est": 0.011,
+      "block_bound": -0.0036,
+      "CI95": [
+       -0.0007,
+       0.0227
+      ],
+      "day_bound": 0.0016
+     },
+     "resolved_share_arm_%": 79.4,
+     "resolved_share_rest_%": 78.1,
+     "days": 2065,
+     "tickers": 1107,
+     "money_pp": {
+      "n_top": 21126,
+      "n_bot": 823258,
+      "days": 2235,
+      "est": 0.233,
+      "block_bound": -0.5367,
+      "CI95": [
+       -0.3853,
+       0.846
+      ],
+      "day_bound": -0.1485
+     },
+     "M_arm_raw": 1.031
+    },
+    "HOLDOUT": {
+     "n": 10769,
+     "P_up_arm_%": 56.1,
+     "P_up_rest_%": 52.62,
+     "diff": {
+      "n_top": 10769,
+      "n_bot": 443014,
+      "days": 1183,
+      "est": 0.0073,
+      "block_bound": -0.0149,
+      "CI95": [
+       -0.0094,
+       0.0238
+      ],
+      "day_bound": -0.0063
+     },
+     "resolved_share_arm_%": 78.3,
+     "resolved_share_rest_%": 80.3,
+     "days": 1107,
+     "tickers": 723,
+     "money_pp": {
+      "n_top": 10769,
+      "n_bot": 443014,
+      "days": 1183,
+      "est": 0.2346,
+      "block_bound": -0.83,
+      "CI95": [
+       -0.5948,
+       1.0197
+      ],
+      "day_bound": -0.2362
+     },
+     "M_arm_raw": 1.331
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "v4:ovdmap_cd60 @t",
+     "diff": {
+      "n_top": 21126,
+      "n_bot": 131652,
+      "days": 2156,
+      "est": 0.0098,
+      "block_bound": -0.0071,
+      "CI95": [
+       -0.0032,
+       0.0214
+      ],
+      "day_bound": 0.0014
+     }
+    },
+    "verdict": "NULL"
+   },
+   {
+    "id": "C10",
+    "combo": [
+     "v4:_ph_c0 @p",
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "rsi2_state:R2L @t"
+    ],
+    "fitted_family_member": false,
+    "MINE": {
+     "n": 19205,
+     "effect_pp": 3.04,
+     "t_day": 7.46,
+     "arm_mean_resid_2004-08_pp": 4.5,
+     "arm_mean_resid_2009-12_pp": 0.69
+    },
+    "VERIFY": {
+     "n": 20230,
+     "P_up_arm_%": 56.85,
+     "P_up_rest_%": 55.28,
+     "diff": {
+      "n_top": 20230,
+      "n_bot": 824154,
+      "days": 2235,
+      "est": 0.0088,
+      "block_bound": -0.0083,
+      "CI95": [
+       -0.0039,
+       0.0213
+      ],
+      "day_bound": -0.0016
+     },
+     "resolved_share_arm_%": 77.2,
+     "resolved_share_rest_%": 78.1,
+     "days": 2003,
+     "tickers": 1124,
+     "money_pp": {
+      "n_top": 20230,
+      "n_bot": 824154,
+      "days": 2235,
+      "est": -0.1608,
+      "block_bound": -0.8436,
+      "CI95": [
+       -0.7231,
+       0.3669
+      ],
+      "day_bound": -0.6603
+     },
+     "M_arm_raw": 0.547
+    },
+    "HOLDOUT": {
+     "n": 10386,
+     "P_up_arm_%": 57.76,
+     "P_up_rest_%": 52.58,
+     "diff": {
+      "n_top": 10386,
+      "n_bot": 443397,
+      "days": 1183,
+      "est": 0.0133,
+      "block_bound": -0.0072,
+      "CI95": [
+       -0.0033,
+       0.0316
+      ],
+      "day_bound": -0.0007
+     },
+     "resolved_share_arm_%": 76.3,
+     "resolved_share_rest_%": 80.4,
+     "days": 1062,
+     "tickers": 758,
+     "money_pp": {
+      "n_top": 10386,
+      "n_bot": 443397,
+      "days": 1183,
+      "est": 0.2393,
+      "block_bound": -0.8964,
+      "CI95": [
+       -0.663,
+       0.9912
+      ],
+      "day_bound": -0.3835
+     },
+     "M_arm_raw": 1.563
+    },
+    "VERIFY_combo_minus_member_only_rows (smallest over members)": {
+     "member": "rsi2_state:R2L @t",
+     "diff": {
+      "n_top": 20230,
+      "n_bot": 148432,
+      "days": 2197,
+      "est": 0.007,
+      "block_bound": -0.0092,
+      "CI95": [
+       -0.0042,
+       0.0186
+      ],
+      "day_bound": -0.0031
+     }
+    },
+    "verdict": "NULL"
+   }
+  ],
+  "top_previous_bar_singles_MINE": [
+   {
+    "atom": "T|SHAPE|shape_legs=🏆 @p",
+    "n": 9374,
+    "effect_pp": 3.5,
+    "t_day": 6.6
+   },
+   {
+    "atom": "v4:ovdmap_cd60 @p",
+    "n": 142025,
+    "effect_pp": 0.82,
+    "t_day": 4.81
+   },
+   {
+    "atom": "v4:x_h1_rev_today @p",
+    "n": 177903,
+    "effect_pp": 0.79,
+    "t_day": 4.76
+   },
+   {
+    "atom": "T|🏆 RS დღე|🏆61+ @p",
+    "n": 197713,
+    "effect_pp": 1.14,
+    "t_day": 4.75
+   },
+   {
+    "atom": "P:e200=4 @p",
+    "n": 157006,
+    "effect_pp": 1.17,
+    "t_day": 4.59
+   },
+   {
+    "atom": "T|SHAPE|shape_legs=📍 @p",
+    "n": 14144,
+    "effect_pp": 2.25,
+    "t_day": 4.58
+   },
+   {
+    "atom": "v4:uf_edge_rtb @p",
+    "n": 25970,
+    "effect_pp": 1.66,
+    "t_day": 4.54
+   },
+   {
+    "atom": "T|🏛 TR|E RD#2 @p",
+    "n": 8935,
+    "effect_pp": 2.58,
+    "t_day": 4.53
+   },
+   {
+    "atom": "bar_line5:VR-PS-R2L @p",
+    "n": 31813,
+    "effect_pp": 1.53,
+    "t_day": 4.5
+   },
+   {
+    "atom": "T|🏛 TR|B ↓L @p",
+    "n": 12646,
+    "effect_pp": 1.94,
+    "t_day": 4.43
+   },
+   {
+    "atom": "T|🏛 ფაზა·ტიპი|D RA#1? @p",
+    "n": 5170,
+    "effect_pp": 2.93,
+    "t_day": 4.42
+   },
+   {
+    "atom": "T|UV3|uv3≥30 @p",
+    "n": 30572,
+    "effect_pp": 1.44,
+    "t_day": 4.36
+   }
+  ],
+  "top_pairs_MINE": [
+   {
+    "pair": [
+     "v4:_l5_ps @p",
+     "v4:_ph_h0 @t"
+    ],
+    "n": 131341,
+    "effect_pp": 1.73,
+    "t_day": 9.03
+   },
+   {
+    "pair": [
+     "rsi2_state:R2L @p",
+     "v4:_ph_h0 @t"
+    ],
+    "n": 57263,
+    "effect_pp": 2.09,
+    "t_day": 8.09
+   },
+   {
+    "pair": [
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "rsi2_state:R2L @t"
+    ],
+    "n": 39970,
+    "effect_pp": 2.25,
+    "t_day": 7.75
+   },
+   {
+    "pair": [
+     "v4:_ph_c0 @p",
+     "T|🏆 RS დღე|🏆61+ @t"
+    ],
+    "n": 51113,
+    "effect_pp": 2.27,
+    "t_day": 7.71
+   },
+   {
+    "pair": [
+     "v4:_ph_c0 @p",
+     "rsi2_state:R2L @t"
+    ],
+    "n": 45081,
+    "effect_pp": 2.12,
+    "t_day": 7.69
+   },
+   {
+    "pair": [
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "close_suffix:O @t"
+    ],
+    "n": 72959,
+    "effect_pp": 1.69,
+    "t_day": 7.61
+   },
+   {
+    "pair": [
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "v4:x_h1_rev_today @t"
+    ],
+    "n": 42003,
+    "effect_pp": 2.0,
+    "t_day": 7.48
+   },
+   {
+    "pair": [
+     "v4:_ph_c0 @p",
+     "v4:ovdmap_cd30 @t"
+    ],
+    "n": 41231,
+    "effect_pp": 2.07,
+    "t_day": 7.48
+   },
+   {
+    "pair": [
+     "v4:_ph_c0 @p",
+     "v4:ovdmap_cd60 @t"
+    ],
+    "n": 37104,
+    "effect_pp": 2.18,
+    "t_day": 7.41
+   },
+   {
+    "pair": [
+     "v4:_ph_c0 @p",
+     "v4:x_h1_rev_today @t"
+    ],
+    "n": 44369,
+    "effect_pp": 1.95,
+    "t_day": 7.4
+   },
+   {
+    "pair": [
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "v4:ovdmap_cd60 @t"
+    ],
+    "n": 33554,
+    "effect_pp": 2.15,
+    "t_day": 7.34
+   },
+   {
+    "pair": [
+     "T|🏛 ფაზა·ტიპი|A @p",
+     "v4:ovdmap_cd30 @t"
+    ],
+    "n": 37633,
+    "effect_pp": 1.97,
+    "t_day": 7.22
+   }
+  ],
+  "n_supported": 0,
+  "n_weak": 0
+ },
+ "placebo_label_coverage_%": 87.4,
+ "placebo_control": {
+  "singles_positive": 1469,
+  "singles_kept": 120,
+  "candidates": 3857,
+  "passing_MINE_filters": 5,
+  "n_supported": 0,
+  "n_weak": 0,
+  "frozen_VERIFY_effects_pp": [
+   1.77
+  ],
+  "frozen_MINE_effects_pp": [
+   3.17
+  ]
+ },
+ "control_failed": false,
+ "final": {
+  "C01": {
+   "verdict": "NULL"
+  },
+  "C02": {
+   "verdict": "NULL"
+  },
+  "C03": {
+   "verdict": "NULL"
+  },
+  "C04": {
+   "verdict": "NULL"
+  },
+  "C05": {
+   "verdict": "NULL"
+  },
+  "C06": {
+   "verdict": "NULL"
+  },
+  "C07": {
+   "verdict": "NULL"
+  },
+  "C08": {
+   "verdict": "NULL"
+  },
+  "C09": {
+   "verdict": "NULL"
+  },
+  "C10": {
+   "verdict": "NULL"
+  }
+ },
+ "twoway_convergence": {
+  "fits": 3,
+  "max_sweeps": 35,
+  "worst_max_abs_day_mean": 9.387290671632764e-10
+ },
+ "runtime_s": 138
+}

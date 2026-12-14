@@ -5198,6 +5198,29 @@
   }
  },
  {
+  "dir": "up_combo_2bar_v1",
+  "name": "UP_COMBO_2BAR_V1",
+  "sealed": "2026-12-14",
+  "seal": "55427c4377a641e7",
+  "k": 10,
+  "n_verdicts": 10,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "C01": "NULL",
+   "C02": "NULL",
+   "C03": "NULL",
+   "C04": "NULL",
+   "C05": "NULL",
+   "C06": "NULL",
+   "C07": "NULL",
+   "C08": "NULL",
+   "C09": "NULL",
+   "C10": "NULL"
+  }
+ },
+ {
   "dir": "up_combo_mine_v1",
   "name": "UP_COMBO_MINE_V1",
   "sealed": "2026-12-14",
