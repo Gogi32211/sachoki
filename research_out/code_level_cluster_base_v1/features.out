@@ -1,0 +1,25 @@
+{
+ "built": "2026-12-14T16:41:57",
+ "base_share_of_rows_%": 62.58,
+ "ev_core_in_base": {
+  "2004-12": 1951,
+  "2013-21": 2107,
+  "2022-26": 874
+ },
+ "ev_core_in_base_share_%": 64.6,
+ "rising_in_base": 1631,
+ "falling_in_base": 2490,
+ "ctrl_in_base": {
+  "2004-12": 523310,
+  "2013-21": 571852,
+  "2022-26": 246603
+ },
+ "codectl_in_base": {
+  "2004-12": 51725,
+  "2013-21": 55774,
+  "2022-26": 22747
+ },
+ "ev_core_in_base_tickers": 1052,
+ "ev_core_in_base_days": 2673
+}
+[   46s] brute-force mismatches 0 done

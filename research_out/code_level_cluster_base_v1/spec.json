@@ -1,0 +1,76 @@
+{
+ "name": "CODE_LEVEL_CLUSTER_BASE_V1",
+ "sealed": "2026-12-14",
+ "protocol": "Protocol v3 measuring unit (Book21 stitched frame, market excess M with the Book exit for the money columns); SPEC.md",
+ "question": "CODE_LEVEL_CLUSTER_V1 was 0/3 with clusters anywhere. The user (2026-12-14): add the condition that the cluster sits in a BASE / zone. (H1) Inside bases, does a T9/T5 cluster make the direction of the next 2-ATR move predictable vs ordinary base rows? (H2) Inside base clusters, does 'rising' beat 'falling'?",
+ "data": "Same rows, events, ordinary rows, label, cells and helpers as CODE_LEVEL_CLUSTER_V1 (research_out/code_level_cluster_v1, seal 6146ad2b2520ec02); plus the BASE flag from research_out/code_level_cluster_base_v1/features.py (data/base.parquet, brute-force checked).",
+ "features": {
+  "S": "CORE = T9, T5; ALL = CORE + Z10, T10, T12, Z5, Z9, Z11 (codes are one-hot per bar)",
+  "CLUSTER": "f[t] (bar t carries a code of S) and >= 3 S-bars among t-9..t (t included) and the closes of ALL S-bars of the window within 1.0 x ATR14[t] of each other",
+  "EVENT": "CLUSTER at t and no CLUSTER of the same set on t-5..t-1",
+  "SLOPE": "sign of (close[t] - close of the nearest earlier S-bar in t-9..t-1)/ATR14[t], 0.1 band: +1 rising, -1 falling, 0 flat",
+  "arm_H1": "CORE events inside BASE",
+  "ctrl": "ordinary rows (no ALL cluster on t-5..t) inside BASE",
+  "arm_H2": "CORE events inside BASE: rising vs falling",
+  "OUTCOME": "computed in test.py only, strictly forward, the same barriers for every row: y = 1 when in t+1..t+20 a close >= close[t] + 2 x ATR14[t] comes before any close <= close[t] - 2 x ATR14[t]; y = 0 when the lower barrier comes first; unknown (row left out) when neither is touched or the series ends. The cluster price m is only a definition (pre-seal review: barriers around m give a cluster row the mechanical offset d = (close[t]-m)/ATR).",
+  "descriptive_control": "codectl inside BASE (a CORE code bar with no CORE cluster)",
+  "BASE": "at t: (max high - min low over t-24..t) / close[t] <= 0.20 AND no new 60-bar low in the last 10 bars (min low over t-9..t > min low over t-59..t-10). 0.35 was tried first and covered 76 % of rows (a census, no outcome read) → the tight 0.20 variant, fixed here. It covers 62.6 % of rows: the filter is mild and a large change is not expected. The zones_v2 variant of 'zone' is NOT tested."
+ },
+ "base": "Label and M are residualised on additive day effects and cell effects (year x ATR quintile x price band x candle colour x pos20 bucket x 10-bar range/ATR bucket); statistic = difference of mean residual label (arm - control) in probability points, bootstrapped by days (block 20 days).",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window",
+  "decision": "pooled MINE + VERIFY; HOLDOUT is reported, not decisive"
+ },
+ "tests": {
+  "H1_cluster_sets_a_level": "P(up) of CORE events in BASE minus ordinary BASE rows; side +",
+  "H2_rising_vs_falling": "P(up) of rising CORE events in BASE minus falling; side +",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "each hypothesis separately: STOP (its verdict is a final NULL) when its MINE difference is < +0.05 (5 probability points).",
+ "first_test_min_diff": 0.05,
+ "bar": "SUPPORTED = pooled difference >= +0.05 AND block-bootstrap lower bound (mean block 20 days, one-sided alpha) > 0 AND MINE > 0 AND VERIFY > 0 AND >= 200 days AND >= 100 tickers in the arm; WEAK = >= +0.025 AND day-bootstrap bound > 0; else NULL. A direction claim is a claim about P(up); the money columns (M of the same pair) are descriptive and decide nothing.",
+ "descriptive": [
+  "every pair by price band and by era",
+  "money (M) of every pair",
+  "resolved share by arm",
+  "cluster vs ordinary code bars in BASE",
+  "HOLDOUT 2022-26"
+ ],
+ "census": {
+  "base_share_of_rows_%": 62.58,
+  "ev_core_in_base": {
+   "2004-12": 1951,
+   "2013-21": 2107,
+   "2022-26": 874
+  },
+  "rising_in_base": 1631,
+  "falling_in_base": 2490,
+  "ctrl_in_base": {
+   "2004-12": 523310,
+   "2013-21": 571852,
+   "2022-26": 246603
+  },
+  "ev_core_in_base_tickers": 1052,
+  "ev_core_in_base_days": 2673
+ },
+ "pre_seal_review": "no new independent read: the outcome, cells, helpers and verdict code are those reviewed on CODE_LEVEL_CLUSTER_V1 (one defect fixed there); the only new code is the BASE flag (brute-force check on 3 series: 0 mismatches) and the restriction masks. H3 of the parent study is dropped (it was 0 there).",
+ "seed": 20261214,
+ "inputs_sha256": {
+  "code_level_cluster_v1/data/rows.parquet": "d69a2a3ce48007c1",
+  "code_level_cluster_base_v1/features.py": "e6f25fb8f6d58208",
+  "code_level_cluster_base_v1/data/base.parquet": "40e11ec07a063b91"
+ }
+}
