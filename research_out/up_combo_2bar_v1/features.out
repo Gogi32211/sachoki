@@ -1,0 +1,7 @@
+[    8s] @t store copied 1527
+[    8s] atoms 0 kept @p 1
+[   20s] atoms 400 kept @p 401
+[   27s] atoms 800 kept @p 801
+[   39s] atoms 1200 kept @p 1201
+{"built": "2026-12-14T19:51:45", "rows": 2788545, "atoms_t": 1527, "atoms_p": 1527, "nnz_p": 387102495}
+[   47s] done
