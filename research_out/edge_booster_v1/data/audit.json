@@ -1,0 +1,29 @@
+{
+ "written": "2026-12-14, after the mine stage and before any VERIFY / HOLDOUT number of this study existed",
+ "rule": "spec.json 'audit': drop only if (i) not causal at the close of t, or (ii) fitted / tuned / selected with outcomes from 2013-01-02..2021-06-30. No replacement.",
+ "limit": "definitions were read in the app / prod builders named below; the 20-year twins in the lake (table_parts_hist, hist V4 build) are assumed to follow them (their own parity checks were run when they were built) and were not re-derived here.",
+ "dropped": {
+  "T|🏆 RS დღე|🏆1-5": "rule (ii): the row's bins (1-5 / 6-20 / 21-60 / 61+) were designed after RS_AGE_V1 (sealed 2026-11, read on MINE, VERIFY 2013-21 and HOLDOUT: fresh RS is worse) — research_out/rows_a_hist/build_s4.py:4 'RS_AGE_V1 cut at 21'. That fresh RS is a harmer on 2013-21 is already known; keeping it would credit the score with a known result."
+ },
+ "notes": {
+  "v4:w2_accum": "helper. Wyckoff V2 state machine in states 1-4 (selling climax confirmed … spring, before the SOS breakout). backend/wyckoff_v2_engine.py:13,238. Pivot stages are stamped on the confirmation bar (pivotLen 6 bars after the pivot) → causal. Translation of a 2026 Pine; no outcome fit.",
+  "T|W2|w2_state=1": "helper. Same engine, state 1 only = a selling climax is confirmed and no automatic rally yet. backend/wyckoff_v2_engine.py:7,232. Causal. Subset of w2_accum (kept by the Jaccard rule: both count).",
+  "v4:x_phys_e1": "helper. bar_physics E axis = 'spring energy': how far ATR14 sits below its EMA50, averaged over 15 bars, against its own 50-bar median; E1 = middle class (neither loaded > 1.6x median nor E0 < 0.5x), without the release star. backend/studio/bar_physics.py:201-209. Rolling, causal. Constants from the Pine, no outcome fit.",
+  "v4:x_phys_e0": "harmer. Same axis, E0 = compression below half its median, i.e. ATR is NOT compressed (at / above its EMA50 base: expanded volatility). backend/studio/bar_physics.py:207. Causal.",
+  "T|SHAPE|shape_band=35-50": "helper. RSI14 in [35, 50). backend/shape_ctx_build.py:225-230. Causal.",
+  "P:ret20=1": "helper. 20-day return in the second-lowest quintile (cuts from the 2004-12 distribution of the feature, not of outcomes). backend/analytics/n21_atoms.py:50.",
+  "P:atrchg=1": "helper. ATR14[t] / ATR14[t-20] in the second-lowest quintile = volatility easing. backend/analytics/n21_atoms.py:57.",
+  "P:atrchg=3": "harmer. Same ratio, fourth quintile = volatility rising.",
+  "P:atrchg=4": "harmer. Same ratio, top quintile = volatility rising fast.",
+  "T|CCI|cci-200..-100": "helper. CCI(20) between -200 and -100. research_out/cooccur_v3/build_table_marks.py:181. Causal.",
+  "v4:ovdmap_cd30": "helper. OVD map 'close dominance under a 5-day decline': close < close[5], the last 30 minutes on above-normal relative volume and closing at / above the first 30 minutes' open. backend/ovd_map_build.py. Same-day intraday bars, known at the close. Designed 2026.",
+  "P:rsi=1": "helper. RSI14 in the second-lowest quintile. backend/analytics/n21_atoms.py.",
+  "bar_line5:PS-R2L": "helper. L5 line code PS with RSI-2 low (R2L). backend/combo_tokens_spec.py:245. Causal.",
+  "P:e200=2": "harmer. (close - EMA200) / ATR in the middle quintile = sitting at the EMA200. backend/analytics/n21_atoms.py:14.",
+  "T|💥15m|O≥3 lime": "harmer. Volume of the first 15-minute bar >= 3.0x the mean of the day's middle bars. research_out/cooccur_v3/build_table_marks.py:206; whole session of day t, known at the close. Threshold set by hand (2026), no outcome fit.",
+  "T|💥1H|O≥lime": "harmer. Volume of the first hour >= 2.35x the mean of the day's middle hours. research_out/cooccur_v3/build_extra_rows.py:29,109. The 2.35 is frequency-matched to the 15m threshold on the 2021-08..2023-12 volume distribution (backend/vol_tf_calib.py) — a distribution match, not an outcome fit.",
+  "v4:_gt_ema50": "harmer. close > EMA50 (frontend label 'P>50').",
+  "v4:x_phys_s2_u": "harmer. bar_physics S axis: exactly two of the three EMA alignments (9 > 20, 20 > 50, 50 > 200) point up. backend/studio/bar_physics.py:222-229. Causal.",
+  "🎨15m:y🟨": "harmer. 15-minute volume profile is flat: the opening, the midday peak and the closing bar are within 0.8 of each other (in units of the middle-bar mean). research_out/cooccur_v3/run.py:41-45. Same-day, known at the close."
+ }
+}
