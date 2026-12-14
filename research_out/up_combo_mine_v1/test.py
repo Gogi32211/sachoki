@@ -108,6 +108,7 @@ import re
 # pre-seal review: the ↑ ↓ arrow marks were themselves selected on 2004-12 outcomes and already read on 2013-21 → not minable here
 BANNED = np.array([bool(re.match(r"^T\|TZ (1D|1H|4H|W|M)\|.*[↑↓]$", x)) for x in NAMES]); FITTED = ("shape_arrow", "⟲ROW", "TOP·58", "TURN·58")
 P = SPEC["mining"]; MIN_N, MIN_E, TOP1, MAX_S, TOP2, N_PICK = P["min_events"], P["min_effect"], P["singles_pool"], P["singles_kept"], P["pairs_for_triples"], P["n_frozen"]
+if DRY and os.environ.get("RA_DRY_LOOSE") == "1": MIN_E = -1.0        # rehearsal only: let ten noise combinations through so that the verify path is exercised too
 RES = {"study": "UP_COMBO_MINE_V1", "seal": SEAL, "alpha": ALPHA, "rows": int(nR), "atoms": NA, "base_P_up_%": {w_: round(100 * float(np.nanmean(Y[win == w_])), 2) for w_ in ("MINE", "VERIFY", "HOLDOUT")}}
 
 
