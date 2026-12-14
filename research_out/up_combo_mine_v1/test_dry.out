@@ -1,0 +1,63 @@
+[   48s] rows 2788545 | label known 2182005 | P(up) % 14.96 | by window {'MINE': 1083733, 'VERIFY': 1081085, 'HOLDOUT': 565290}
+[   57s] REAL singles with a positive t 620 | kept after de-duplication 80
+[   60s] REAL candidates evaluated 1241 | passing the MINE filters 938
+[   63s] REAL C01 NULL P:e20=4 ∧ T|SHAPE|shape_band=>=60 ∧ T|V5|V5 +1..2 | MINE 0.76 | VERIFY -0.002 | HOLD 0.0033
+[   66s] REAL C02 NULL T|L-VX|lvx_tier=0 ∧ v4:pv_o_rup ∧ v4:x_vol7_m2 | MINE 1.85 | VERIFY -0.0017 | HOLD -0.0033
+[   69s] REAL C03 NULL ⟲ROW:rs_mtf=1 ∧ T|💥15m|peak<2.5 | MINE 0.73 | VERIFY 0.0053 | HOLD 0.018
+[   72s] REAL C04 NULL v4:d_cd_bull ∧ ⛰:▼below ∧ vol_bucket:L | MINE 1.74 | VERIFY 0.0113 | HOLD -0.0032
+[   75s] REAL C05 NULL T|V5|V5≤-3 ∧ ⛰:▼below ∧ vol_bucket:L | MINE 0.94 | VERIFY -0.0002 | HOLD -0.0006
+[   78s] REAL C06 NULL v4:bo_dn ∧ vol_bucket:L ∧ T|SHAPE|shape_band=35-50 | MINE 1.29 | VERIFY -0.0036 | HOLD 0.0022
+[   80s] REAL C07 NULL T|SHAPE|shape_band=35-50 ∧ bar_line5:PS-R2H | MINE 1.29 | VERIFY -0.0068 | HOLD 0.0001
+[   84s] REAL C08 NULL ⛰:▼below ∧ vol_bucket:L ∧ T|SHAPE|shape_dir_dn | MINE 0.48 | VERIFY -0.0007 | HOLD 0.0012
+[   87s] REAL C09 NULL v4:bf_buy ∧ T|RSI|rsi60-70 ∧ T|V5|V5 +1..2 | MINE 0.78 | VERIFY 0.0026 | HOLD 0.001
+[   90s] REAL C10 NULL P:e20=4 ∧ ne_suffix:E ∧ T|UDN★|V U·U+ | MINE 0.48 | VERIFY 0.0019 | HOLD 0.0009
+[   90s] placebo label coverage % 87.4
+[   98s] PLACEBO singles with a positive t 669 | kept after de-duplication 80
+[  100s] PLACEBO candidates evaluated 902 | passing the MINE filters 702
+[  101s] PLACEBO C01 NULL v4:x_phys_s2_d ∧ 📶:MA50✓↓ | MINE 1.89 | VERIFY 0.0022 | HOLD 0.0001
+[  101s] PLACEBO C02 NULL P:e200=0 ∧ v4:x_phys_s2_d | MINE 0.88 | VERIFY -0.0026 | HOLD -0.0003
+[  102s] PLACEBO C03 NULL 📶:OB↑q1 | MINE 1.63 | VERIFY -0.0031 | HOLD 0.005
+[  102s] PLACEBO C04 NULL bar_line5:PS ∧ P:ret5=2 | MINE 0.77 | VERIFY -0.0004 | HOLD -0.0023
+[  103s] PLACEBO C05 NULL T|UDN★|lbal_all_udn=U ∧ v4:_ph_h2 ∧ TOP·58:top_s_rtv | MINE 1.41 | VERIFY -0.0001 | HOLD -0.0027
+[  103s] PLACEBO C06 NULL P:e200=0 ∧ ⛰:▲above | MINE 0.73 | VERIFY 0.0041 | HOLD 0.0014
+[  104s] PLACEBO C07 NULL TOP·58:top_s_hilo ∧ v4:x_phys_rf_d ∧ v4:_ph_h2 | MINE 1.59 | VERIFY -0.0022 | HOLD -0.0007
+[  104s] PLACEBO C08 NULL T|L-VX|lvx_colour=GREEN ∧ P:ret5=2 | MINE 0.96 | VERIFY 0.0001 | HOLD -0.0038
+[  105s] PLACEBO C09 NULL P:volr=1 ∧ v4:x_phys_s2_d ∧ T|💥1H|M>sky | MINE 1.63 | VERIFY 0.0036 | HOLD -0.0065
+[  105s] PLACEBO C10 NULL T|UDN★|lbal_all_udn=U ∧ v4:x_phys_s2_d ∧ penetration_suffix:P | MINE 1.4 | VERIFY 0.0007 | HOLD 0.009
+{
+ "supported": 0,
+ "weak": 0,
+ "placebo": {
+  "singles_positive": 669,
+  "singles_kept": 80,
+  "candidates": 902,
+  "passing_MINE_filters": 702,
+  "n_supported": 0,
+  "n_weak": 0,
+  "frozen_VERIFY_effects_pp": [
+   0.22,
+   -0.26,
+   -0.31,
+   -0.04,
+   -0.01,
+   0.41,
+   -0.22,
+   0.01,
+   0.36,
+   0.07
+  ],
+  "frozen_MINE_effects_pp": [
+   1.89,
+   0.88,
+   1.63,
+   0.77,
+   1.41,
+   0.73,
+   1.59,
+   0.96,
+   1.63,
+   1.4
+  ]
+ }
+}
+[  105s] done

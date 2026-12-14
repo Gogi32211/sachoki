@@ -1,0 +1,36 @@
+[   47s] rows 2788545 | label known 2182005 | P(up) % 54.31 | by window {'MINE': 1083733, 'VERIFY': 1081085, 'HOLDOUT': 565290}
+[   55s] REAL singles with a positive t 590 | kept after de-duplication 80
+[   61s] REAL candidates evaluated 2959 | passing the MINE filters 251
+[   65s] REAL C01 NULL v4:_ph_s3u ∧ P:e50=4 ∧ v4:_l5_ps | MINE 3.39 | VERIFY -0.0033 | HOLD 0.0294
+[   67s] REAL C02 NULL rsi2_state:R2L ∧ v4:_ph_h0 ∧ v4:_ph_c0 | MINE 3.33 | VERIFY 0.0127 | HOLD 0.0164
+[   70s] REAL C03 NULL T|🏆 RS დღე|🏆61+ ∧ T|🏛 ფაზა·ტიპი|B RA/D? ∧ v4:_ph_c0 | MINE 5.13 | VERIFY 0.01 | HOLD 0.0168
+[   73s] REAL C04 NULL rsi2_state:R2L ∧ T|🏛 ფაზა·ტიპი|A ∧ v4:_ph_h0 | MINE 3.56 | VERIFY 0.0044 | HOLD 0.019
+[   76s] REAL C05 NULL C:rs=1 ∧ rsi2_state:R2L ∧ P:e50=4 | MINE 5.53 | VERIFY 0.012 | HOLD 0.0354
+[   79s] REAL C06 NULL P:ret5=1 ∧ v4:_ph_s3u ∧ P:e50=4 | MINE 3.96 | VERIFY 0.0066 | HOLD 0.0271
+[   82s] REAL C07 NULL v4:ovdmap_cd30 ∧ v4:_ph_h0 ∧ v4:_ph_c0 | MINE 3.2 | VERIFY 0.0135 | HOLD 0.0128
+[   85s] REAL C08 NULL v4:x_h1_rev_today ∧ T|🏛 ფაზა·ტიპი|A ∧ v4:_ph_h0 | MINE 3.1 | VERIFY -0.0016 | HOLD 0.0153
+[   87s] REAL C09 NULL v4:ovdmap_cd60 ∧ T|🏛 ფაზა·ტიპი|A ∧ v4:_ph_h0 | MINE 3.57 | VERIFY 0.0058 | HOLD 0.0222
+[   91s] REAL C10 NULL P:e200=4 ∧ v4:_ph_c0 ∧ v4:_l5_ps | MINE 3.72 | VERIFY 0.0076 | HOLD 0.0283
+[   91s] placebo label coverage % 87.4
+[   98s] PLACEBO singles with a positive t 760 | kept after de-duplication 80
+[  102s] PLACEBO candidates evaluated 2539 | passing the MINE filters 2
+[  103s] PLACEBO C01 NULL v4:wt_valid_tr ∧ T|🏛 TR|UT(B) | MINE 3.15 | VERIFY 0.0156 | HOLD 0.0019
+{
+ "supported": 0,
+ "weak": 0,
+ "placebo": {
+  "singles_positive": 760,
+  "singles_kept": 80,
+  "candidates": 2539,
+  "passing_MINE_filters": 2,
+  "n_supported": 0,
+  "n_weak": 0,
+  "frozen_VERIFY_effects_pp": [
+   1.56
+  ],
+  "frozen_MINE_effects_pp": [
+   3.15
+  ]
+ }
+}
+[  103s] done
