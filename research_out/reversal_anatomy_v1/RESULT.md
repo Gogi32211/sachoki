@@ -96,7 +96,8 @@ most of that is the label (a real bottom cannot make a lower close, so its next 
 | BASE (floor already there 5+ bars ago, within 1 ATR) | 53.6 % | 16.9 | +1.45 | +0.26 | 52.1 | 47.1 % |
 | GRIND (the rest) | 42.8 % | 16.3 | +1.54 | +0.22 | 51.4 | 35.3 % |
 
-Panic bottoms are the worst on every column and the ones the model never flags. The ladder does nothing inside any type
+Panic bottoms are the worst on every column in 2004-21 and the ones the model never flags. **Not a stable veto:** in 2022-26 the
+V type has the same low reversal rate (12.0 %) but M +0.76 (BASE +0.66, GRIND +0.83) — the sign of the money flips. The ladder does nothing inside any type
 (lift 0.81 / 0.97 / 0.95).
 
 ## 5. H3 — one model with everything (LightGBM, trained 2004-12, read on 2013-21)
@@ -142,7 +143,7 @@ The six "trend is changing" signs of the seven bars before a turn do not separat
 do not pay (−0.02), and the picture before the low is statistically the same in both groups. Every signal we own, in one model,
 adds +0.007 AUC to the plain geometry of the bar. The signals are sufficient to SEE a bottom zone and insufficient to tell which
 zone will hold; what is missing is not on the bar: (1) the market's own next weeks, (2) the stock-specific reason (about 80 % of
-the variance, unexplained), (3) for panic bottoms, nothing we have works. What is worth keeping: BASE-type zones over V-type; the
+the variance, unexplained), (3) for panic bottoms, nothing we have works. What is worth keeping: V-type zones turn least often in every era (their money sign is not stable); the
 class "green, heavier volume, no new high" as the least-late turn bar (small, unconfirmed money); T9·L34 as its best member.
 
 ## Honesty notes
