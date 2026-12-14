@@ -1,0 +1,100 @@
+{
+ "built": "2026-12-14T22:23:12",
+ "ok_rows": 14331216,
+ "share_%": {
+  "ctx": 49.84,
+  "pb": 0.28,
+  "pb0": 1.28,
+  "rs21": 31.06,
+  "clean": 92.88
+ },
+ "ARM_pb_rs21": {
+  "2004-12": 10691,
+  "2013-21": 10911,
+  "2022-26": 5783
+ },
+ "ARM_tickers": 6150,
+ "ARM_days": 4580,
+ "CONTROL_ctx_rs21_not_pb": {
+  "2004-12": 1541161,
+  "2013-21": 1699568,
+  "2022-26": 761012
+ },
+ "pb_any_rs": {
+  "2004-12": 14088,
+  "2013-21": 16772,
+  "2022-26": 8380
+ },
+ "rs21_share_of_pb_%": 69.8,
+ "MU_2025_examples": {
+  "MU 2025-08-01": {
+   "ctx": true,
+   "pb": false,
+   "pb0": false,
+   "rs21": false
+  },
+  "MU 2025-08-12": {
+   "ctx": true,
+   "pb": false,
+   "pb0": false,
+   "rs21": false
+  },
+  "MU 2025-08-22": {
+   "ctx": true,
+   "pb": false,
+   "pb0": false,
+   "rs21": false
+  },
+  "MU 2025-09-02": {
+   "ctx": true,
+   "pb": false,
+   "pb0": false,
+   "rs21": false
+  }
+ },
+ "MU_2025_Q3_triggers": [
+  [
+   "2025-07-08",
+   "False",
+   "True",
+   "True"
+  ],
+  [
+   "2025-07-24",
+   "False",
+   "True",
+   "False"
+  ],
+  [
+   "2025-07-29",
+   "True",
+   "False",
+   "False"
+  ],
+  [
+   "2025-08-08",
+   "False",
+   "True",
+   "False"
+  ],
+  [
+   "2025-08-27",
+   "False",
+   "True",
+   "False"
+  ],
+  [
+   "2025-08-28",
+   "True",
+   "False",
+   "False"
+  ],
+  [
+   "2025-09-29",
+   "False",
+   "True",
+   "True"
+  ]
+ ]
+}
+[   63s] done

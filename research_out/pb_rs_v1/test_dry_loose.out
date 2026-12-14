@@ -1,0 +1,4 @@
+[   61s] ARM rows 27385 | with a control cell % 99.8 | control pool 4001741
+[   61s] FIRST TEST MINE -0.029 pass
+[   68s] H1 NULL | MINE -0.029 VERIFY -0.041 | pooled -0.035 block -0.176 | placebo p95 0.1235
+[   72s] done
