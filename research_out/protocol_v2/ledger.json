@@ -844,6 +844,22 @@
   }
  },
  {
+  "dir": "code_edge_a_v1",
+  "name": "CODE_EDGE_A_V1",
+  "sealed": "2026-12-14",
+  "seal": "a17ee4a5a472f65a",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_Z4": "NULL",
+   "H2_Z2": "NULL (first-test STOP)",
+   "H3_T3": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "code_level_cluster_base_v1",
   "name": "CODE_LEVEL_CLUSTER_BASE_V1",
   "sealed": "2026-12-14",

@@ -1,0 +1,16 @@
+[   40s] base rows 302909 | by window {'MINE': 122167, 'VERIFY': 109405, 'HOLDOUT': 65336}
+[   45s] H1_Z4 NULL (first-test STOP) {'MINE': 0.0562, 'VERIFY': -0.1153, 'HOLDOUT': -0.4467, 'DECISION': -0.0326}
+[   51s] H2_Z2 NULL (first-test STOP) {'MINE': 0.1581, 'VERIFY': 0.0874, 'HOLDOUT': -0.1435, 'DECISION': 0.1267}
+[   56s] H3_T3 NULL {'MINE': 0.1913, 'VERIFY': 0.0469, 'HOLDOUT': -0.0519, 'DECISION': 0.1252}
+{
+ "H1_Z4": {
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H2_Z2": {
+  "verdict": "NULL (first-test STOP)"
+ },
+ "H3_T3": {
+  "verdict": "NULL"
+ }
+}
+[   59s] done
