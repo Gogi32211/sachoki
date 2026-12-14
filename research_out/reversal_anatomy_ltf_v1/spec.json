@@ -1,0 +1,121 @@
+{
+ "name": "REVERSAL_ANATOMY_LTF_V1",
+ "sealed": "2026-12-14",
+ "protocol": "Protocol v3 measuring unit (Book21 stitched frame, market excess M with the Book exit for the money columns); label, anchors, windows, cells, residualisation, bootstrap and model of REVERSAL_ANATOMY_V1 (seal 99e39220a51dc2e5); SPEC.md",
+ "question": "REVERSAL_ANATOMY_V1 did not hold the Superchart rows TZ 4H, TZ 1H, TZ W, TZ M and the daily arrows (user 2026-12-14). In a bottom zone of a liquid-500 stock: (H1) does an ↑ arrow on TZ 4H or TZ 1H in the last three days separate real reversals from failed ones, and (H2) do these rows, added to the same model, raise its AUC.",
+ "data": "Anchors (556,825) and placebo rows (2,231,720) of REVERSAL_ANATOMY_V1, unchanged. The TZ rows are lake marks 'T|TZ …|…' since 2026-12-14 (research_out/tz_rows_lake: the app's arrow stores, 153 marks). The stores were rebuilt the same day after the pre-seal review found that every recycled-symbol series (hist series id with '~': MS, V, DAL, GM …) had no daily / 4H / 1H arrows in 2004-21 (two joins on the raw symbol instead of the series id). research_out/reversal_anatomy_ltf_v1/features.py -> data/tz_flags.parquet, data/tz_X.npz (158 columns); no outcome inside.",
+ "features": {
+  "U3": ">= 1 ↑ arrow on TZ 4H or TZ 1H on t, t-1 or t-2 (lake marks 'T|TZ 4H|↑', 'T|TZ 1H|↑')",
+  "D3": ">= 1 ↓ arrow on TZ 4H or TZ 1H on t, t-1 or t-2",
+  "arm": "U3 and covI (a ↓ arrow may also be present)",
+  "control": "no 4H / 1H arrow of either side in t-2..t (not U3 and not D3) and covI",
+  "left_out_of_H1": "rows with only ↓ arrows (reported separately) and rows without coverage (counted)",
+  "tz_X": "every 'T|TZ …' lake mark as 'on t' and 'any of t-7..t-1', kept when it fires on 0.5 %..99.5 % of the MINE-period anchors; a column true on more than half of the anchors is stored as its complement",
+  "LABEL": "REVERSAL_ANATOMY_V1: in bars t+1..t+20 a close >= close[t] + 3 x ATR14[t] comes before any close below the zone's lowest close; unknown when the series ends inside the 20 bars with no barrier touched",
+  "coverage": "cov4 / cov1 / covd = the chain has at least one TZ 4H / TZ 1H / TZ 1D arrow mark on its last 250 bars up to t (trailing; a data-availability flag, never a feature). covI = cov4 and cov1; covA = covI and covd. 'No arrow' must not mean 'no data'.",
+  "W_M": "descriptive flags use the MOST RECENT completed week's / month's code (first stamp found walking back 5 / 23 bars)"
+ },
+ "knowability": "a 4H / 1H arrow of day d = that day's regular-session bars (rescaled with the day's own close, so it is known at the close of d) + the PREVIOUS day's lake marks; a W / M code is stamped on the last trading day of a complete period; a daily arrow uses lake marks of bars <= t. EXPOSURE: the arrow families were selected on 2004-12 outcomes, and WHICH sides are shown (and therefore exist in the stores and the lake) was decided with 2013-21 and 2022-26 post-arrow returns (tz_arrows_v2/BATCH_RULE.md, tz_arrows_intra/export_intra.py). No window is clean for the arrows: a pass here would be selection-favoured, so only a NULL is decisive.",
+ "base": "arm and control are both anchors; label and M are residualised on additive day effects and the REVERSAL_ANATOMY_V1 cell (year x ATR quintile x price band x candle colour x (j, dist bucket) x run length); lift = (p + r_arm) / (p + r_control), p = the window's base rate. The base rate p and the two-way fit use every anchor of the window with a known label (covered or not); arm and control are compared inside covered rows.",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window: the 60-bar horizon ends inside the window",
+  "decision": "VERIFY only (MINE is in-sample for the arrow families); HOLDOUT is reported. A non-NULL result is recorded as FORWARD_CANDIDATE, never as a confirmation."
+ },
+ "tests": {
+  "H1_up_arrows_identify": "VERIFY lift of the arm over the control; side +",
+  "H2_tz_rows_add": "VERIFY AUC of the REVERSAL_ANATOMY_V1 model (geometry + context + six signs + 3,045 signal columns) with the 158 TZ columns added, minus the same model without them; both trained on MINE and read on VERIFY on covA rows only, same parameters and seed; side +",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "H1: STOP (final NULL) if the VERIFY lift is < 1.10. H2 has no first test (two fits, one read).",
+ "first_test_min_lift": 1.1,
+ "bar": "H1 = VERIFY lift >= 1.25 AND block-bootstrap lower bound (mean block 20 days, one-sided alpha) > 1 AND >= 200 days AND >= 100 tickers in the arm → 'FORWARD_CANDIDATE — SUPPORTED'; lift >= 1.125 AND day-bootstrap bound > 1 → 'FORWARD_CANDIDATE — WEAK'; else NULL. H2 = VERIFY delta-AUC >= +0.02 AND block-bootstrap lower bound (1000 resamples) > 0 → 'FORWARD_CANDIDATE — SUPPORTED'; >= +0.01 AND bound > 0 → 'FORWARD_CANDIDATE — WEAK'; else NULL. A first-test STOP is a final NULL. Because the shown arrow sides were chosen with 2013-26 returns, a non-NULL result is only a candidate for a forward test; a NULL is decisive. Estimates are compared after rounding to 4 decimals.",
+ "model": {
+  "library": "lightgbm LGBMClassifier, no tuning, no early stopping, trained on MINE anchors only",
+  "params": {
+   "n_estimators": 400,
+   "learning_rate": 0.05,
+   "num_leaves": 31,
+   "min_child_samples": 200,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "reg_lambda": 5.0,
+   "max_bin": 63
+  },
+  "colsample_bytree": {
+   "ALL": 0.3,
+   "ALL + TZ rows": 0.3,
+   "G0": 0.8,
+   "G0 + TZ rows": 0.8
+  }
+ },
+ "descriptive": [
+  "money (M) of the arm vs the control",
+  "↓ only / ↑ and ↓ / ↑ only vs no arrow",
+  "per timeframe (4H, 1H)",
+  "the daily arrow on t and in t-2..t",
+  "most recent completed week's and month's code side (T vs Z)",
+  "↑ on 4H / 1H together with a daily ↑",
+  "placebo: the same arm and control on ordinary liquid-500 days",
+  "gain share and top features of the TZ columns",
+  "geometry + TZ rows vs geometry",
+  "top score decile",
+  "MINE and HOLDOUT"
+ ],
+ "seed": 20261214,
+ "census": {
+  "covered_4H_and_1H_%": {
+   "2004-12": 99.16,
+   "2013-21": 99.91,
+   "2022-26": 96.11
+  },
+  "covered_4H_1H_1D_%": {
+   "2004-12": 99.11,
+   "2013-21": 99.91,
+   "2022-26": 96.07
+  },
+  "H1_arm_U3_covered": {
+   "2004-12": 185468,
+   "2013-21": 172037,
+   "2022-26": 94724
+  },
+  "H1_control_no_arrow_covered": {
+   "2004-12": 27300,
+   "2013-21": 28778,
+   "2022-26": 15567
+  },
+  "no_arrow_rows_not_covered_left_out": {
+   "2004-12": 688,
+   "2013-21": 89,
+   "2022-26": 4671
+  },
+  "only_down_arrow_left_out": {
+   "2004-12": 10077,
+   "2013-21": 10343,
+   "2022-26": 5994
+  }
+ },
+ "pre_seal_review": "independent agent, two passes on 2026-12-14. Pass 1 (blocking): the arrow stores had no daily / 4H / 1H arrows for recycled-symbol series in 2004-21, ~44 % of the would-be H1 control in 2013-21 was 'no data' → sources fixed (zone_pcross_store join on the series id; hist_arrows_rowscore bars keyed by the raw symbol), stores, lake columns and atoms rebuilt, coverage flags added, arms / controls / model rows restricted to covered rows; knowability corrected (verdict capped at FORWARD_CANDIDATE); W / M flags take the most recent stamp. Pass 2: no blocking defect in the fixes; coverage made trailing (no bar after t).",
+ "inputs_sha256": {
+  "reversal_anatomy_v1/data/anchors.parquet": "3ee363795744ac88",
+  "reversal_anatomy_v1/data/placebo.parquet": "feeedcd767e9a416",
+  "reversal_anatomy_v1/data/sig_X.npz": "2741ff7684d9cbe6",
+  "reversal_anatomy_v1/data/sig_cols.json": "46a5588c405fcbbd",
+  "reversal_anatomy_ltf_v1/features.py": "4597f5f38277607c",
+  "reversal_anatomy_ltf_v1/data/tz_flags.parquet": "40b9b66c314d8a53",
+  "reversal_anatomy_ltf_v1/data/tz_X.npz": "2577b874827dfe88",
+  "reversal_anatomy_ltf_v1/data/tz_cols.json": "c010f2cc810eaf9b"
+ }
+}
