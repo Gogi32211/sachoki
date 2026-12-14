@@ -1,0 +1,46 @@
+{
+ "name": "AR_030_BANKRUPTCY_PEER_CONTAGION_103",
+ "sealed": "2026-12-14",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I050",
+ "question": "When a company files an 8-K Item 1.03 (bankruptcy or receivership), do its liquid same-3-digit-SIC peers, bought at the open of the second session after the filing date, under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "A rival's bankruptcy reveals industry-wide distress (demand, input costs, credit supply) and makes lenders tighten toward the whole industry; holders of the peers, anchored on firm-specific stories, re-price the common shock slowly and lose to informed creditors/short sellers. Lang-Stulz: contagion dominates the competitive market-share gain on average. Persists through limited attention to cross-firm spillovers.",
+ "source": "Lang & Stulz (1992) JFE 'Contagion and competitive intra-industry effects of bankruptcy announcements'; Jorion & Zhang (2007) JFE 'Good and bad credit contagion' (citations from memory)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (8-K items field, filingDate, sic; ALL registrants for triggers)",
+  "data/cik_map.parquet = delist_v1 ref_tickers ticker→CIK (incl. delisted, static)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Trigger t = filing date of an 8-K (not 8-K/A) containing Item 1.03, first 1.03 on the CIK in 365 d, any registrant with a SIC ≠ 6770. Peers = other mapped CIKs with the same first 3 SIC digits (current SIC), without an own 1.03 in [t−365 d, t]. Event d = the peer chain's first bar strictly after t and ≤ t + 7 days; Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M); one event per peer chain per 21 of its own sessions (greedy in time).",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_PEER_ALL": {
+    "side": -1,
+    "definition": "liquid same-SIC3 peer of a first-in-365 d 8-K Item 1.03 bankruptcy filer, event the peer's first session after the filing date, ≤ 1 per peer per 21 sessions → veto"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "642a0ffceb0ee1056ac6c8adf53df3652212715bb72405e9595cf15520fbb4fc",
+ "events_sha256": "6a77d86e60435859d9bbc3f99ddae937069773e9ff0f48805baba75fcf61b2a7",
+ "contract": "PASS 2026-12-14 22:12 causality {'cut': '2010-06-30', 'full_before_cut': 12457, 'until_before_cut': 12457, 'only_full': 0, 'only_until': 0}",
+ "critic": "2026-12-14 ACCEPTED: grep bankrupt/1.03/chapter 11 across research_out SPEC/py = no sealed bankruptcy study (hits are numeric 1.03 / unrelated wording). Same peer construction as AR_029 (restatement contagion) but a different TRIGGER and mechanism (economic/credit distress vs accounting doubt) — judged on mechanism, not on AR_029's near-miss; not a knob (no parameter of AR_029 varied to chase its result: 3-digit SIC, 7-day window, 21-session de-dup kept identical by convention). Peer self-exclusion made causal (own 1.03 in the 365 d up to t, no forward window). Known caveats: current (static) SIC; 2008-09 concentration (banks, SIC 602); Item 1.03 mixes Chapter 11 with Chapter 7/receivership (Jorion-Zhang: opposite peer effects) — not separable from metadata. Pre-seal redesign (counts only): H2 'second distinct bankrupt CIK in the SIC3 within 90 d' had 175 VERIFY days < 200 → dropped, k = 1. Counts H1: MINE ≈ 17.3k events / 694 days, VERIFY ≈ 16.8k / 450 days. Same night I049 name-change rebrand rejected (113 liquid MINE events)."
+}
