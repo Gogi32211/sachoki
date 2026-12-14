@@ -829,6 +829,22 @@
   }
  },
  {
+  "dir": "code_level_cluster_v1",
+  "name": "CODE_LEVEL_CLUSTER_V1",
+  "sealed": "2026-12-14",
+  "seal": "6146ad2b2520ec02",
+  "k": 3,
+  "n_verdicts": 3,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_cluster_sets_a_level": "NULL (first-test STOP)",
+   "H2_rising_vs_falling": "NULL (first-test STOP)",
+   "H3_inside_bars_add": "NULL (first-test STOP)"
+  }
+ },
+ {
   "dir": "coil250_fwd_v1",
   "name": "COIL250_FWD_V1",
   "sealed": "2026-11-11",
