@@ -1301,6 +1301,20 @@
   }
  },
  {
+  "dir": "edge_booster_v1",
+  "name": "EDGE_BOOSTER_V1",
+  "sealed": "2026-12-14",
+  "seal": "d1cb9f4219071481",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "NULL"
+  }
+ },
+ {
   "dir": "edge_dist_v1",
   "name": "EDGE_DIST_V1",
   "sealed": "2026-11-03",

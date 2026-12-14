@@ -1,0 +1,12 @@
+[   42s] fires 683237 | outcome known 683237 | by window {'MINE': 276169, 'VERIFY': 258159, 'HOLDOUT': 134976} | atoms 1203 | mode verify 
+[   43s] REAL atoms with a statistic 1203 | helpers 10 | harmers 10 | MINE fires used 272428
+[   45s] REAL MINE top − bot 0.966 | block bound 0.6921 | n 54327 65480
+[   46s] REAL VERIFY top − bot 0.0215 | block bound -0.2443 | n 50304 59017
+[   47s] REAL HOLDOUT top − bot -0.2324 | block bound -0.6363 | n 27896 29872
+[   48s] REAL rank correlation of atom t, MINE vs VERIFY (0.0995, 1196)
+[   49s] PLACEBO draw 0 {'draw': 0, 'coverage_%': 86.2, 'helpers': 10, 'harmers': 10, 'MINE': 0.6506, 'VERIFY': -0.0827, 'HOLDOUT': 0.1832, 'sd_resid_vs_real_VERIFY': 1.015, 'rank_rho_MINE_VERIFY': 0.0019, 'coverage_by_ATR_quintile_%': {'0': 90.2, '1': 87.8, '2': 85.4, '3': 82.0, '4': 76.1}}
+[   65s] PLACEBO draw 10 {'draw': 10, 'coverage_%': 86.2, 'helpers': 10, 'harmers': 10, 'MINE': 0.8215, 'VERIFY': -0.0848, 'HOLDOUT': -0.2035, 'sd_resid_vs_real_VERIFY': 1.02, 'rank_rho_MINE_VERIFY': -0.0087}
+[   81s] PLACEBO draw 20 {'draw': 20, 'coverage_%': 86.3, 'helpers': 10, 'harmers': 10, 'MINE': 0.7017, 'VERIFY': 0.0801, 'HOLDOUT': 0.4758, 'sd_resid_vs_real_VERIFY': 0.993, 'rank_rho_MINE_VERIFY': -0.0693}
+[   97s] PLACEBO draw 30 {'draw': 30, 'coverage_%': 86.3, 'helpers': 10, 'harmers': 10, 'MINE': 0.9282, 'VERIFY': -0.145, 'HOLDOUT': -0.2401, 'sd_resid_vs_real_VERIFY': 1.007, 'rank_rho_MINE_VERIFY': -0.1017}
+[  113s] VERDICT NULL | placebo VERIFY mean / p95 / max 0.0302 0.2713 0.2919
+[  116s] done
