@@ -247,10 +247,11 @@ def _scan(min_price: float, min_avg_vol10: float) -> dict:
                            price, float(d["rsi"]) if pd.notna(d["rsi"]) else None)
         fired = [k for k, ok in v.items() if ok]
         if fired:
-            # score by 5yr path-sim rank (validate_mtf_ema 2026-07-03 + validate_mtf_mid
-            # 2026-07-06): K0 best (+1.74/PF1.25/TR+0.71) > SMX (+1.52/PF1.22) > ORANGE; the
-            # milestone ladder declines monotonically, so the earliest geometry outranks all.
-            base = 80 if "K0" in fired else 78 if "SMX" in fired else 62 if "ORANGE" in fired else 50
+            # 2026-12-15 (user ✅ "chamowie 50-mde"): K0 / SMX scored 80 / 78 on the July 5-yr raw path-sim
+            # (+1.74 / +1.52, no same-day control). MTF_TANGLE_V1 (seal 8d47578a2b6ad60c, 2004-21) read both
+            # NEGATIVE vs same-day matched stocks after 2012 (K0 +0.30 / -0.55 / -0.40, SMX +0.21 / -0.42 / -0.37)
+            # → both scored like the rest (50). ORANGE untested on 20 years, unchanged.
+            base = 62 if "ORANGE" in fired else 50
             rows.append({"ticker": tk, "universe": str(d["universe"]),
                          "close": round(price, 2), "price": round(price, 2),
                          "rsi": round(float(d["rsi"]), 0) if pd.notna(d["rsi"]) else None,
@@ -264,10 +265,9 @@ def _scan(min_price: float, min_avg_vol10: float) -> dict:
            "ages": ages,
            "edge_note": ("Multi-TF EMA-stack signals (1412_SMX + 0912_RGTI Pine ports + K0): "
                          "15m+1H+4H EMA(9/20/50/200) geometry, Daily RSI/vol base, completed "
-                         "session-anchored bars. K0 = earliest recovery geometry, family best "
-                         "(+1.74/PF1.25; the SMX→ORANGE ladder declines — earlier is better; "
-                         "confirmation-waiting costs). WATCH-TIER: medians negative raw; family "
-                         "pays mainly Apr-Jun+Sep-Nov (K0×season med +3.25/PF1.96) and dies Dec-Mar.")}
+                         "session-anchored bars. ⛔ MTF_TANGLE_V1 (2004-21, 2026-12-15): K0 and SMX lose to same-day "
+                         "matched stocks after 2012 (K0 −0.55 / SMX −0.42 pp in 2013-21, −0.40 / −0.37 in 2022-26); "
+                         "worked only 2008-12. Display only — not an edge.")}
     try:
         with open(_CACHE_PATH, "w") as f:
             json.dump(out, f)
