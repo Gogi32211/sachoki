@@ -1626,6 +1626,21 @@
   }
  },
  {
+  "dir": "ema_zone_v1",
+  "name": "EMA_ZONE_V1",
+  "sealed": "2026-12-14",
+  "seal": "2147fca6c361401b",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_ZONE_vs_UPTREND": "NULL (first-test STOP)",
+   "H2_ZONE_EDGE_vs_ZONE": "NULL"
+  }
+ },
+ {
   "dir": "entry_clock_v1",
   "name": "ENTRY_CLOCK_V1",
   "sealed": "2026-12-13",
