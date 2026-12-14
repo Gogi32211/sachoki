@@ -907,8 +907,9 @@
   "side": "H1 −1 (first name change in 3 y; event = first session after the first filing under the new name)",
   "novelty": "grep name change/formerNames/rebrand → nothing. Critic: formerNames dates may be EDGAR conformed-name update dates (could lag the real announcement) → use the first filing date under the new name as public date; mergers/reverse-mergers rename too → exclude 2.01/5.01 within ±30 d; liquid count ≥ 300 MINE?",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-13"
+  "status": "rejected_by_critic",
+  "created": "2026-12-13",
+  "critic": "2026-12-14 REJECTED pre-build (counts only, no outcomes): full-rebrand name changes (zero shared core name tokens old vs new, formerNames 'to' date) give 249 MINE chain events, only 113 Book21-liquid (81 seasoned > 250 bars) < 300 floor; widening to ANY formerNames change (382 liquid) is mostly punctuation/suffix edits (INC → , Inc.) = no mechanism."
  },
  {
   "id": "I050",
@@ -923,8 +924,12 @@
   "side": "H1 −1",
   "novelty": "grep bankruptcy/1.03 → nothing sealed. Critic: same peer-construction as AR_029 (restatement contagion) → accept only as a different TRIGGER mechanism (economic distress vs accounting doubt), never as a re-cut; must be judged on mechanism regardless of AR_029's result; 2008-09 concentration; leverage split impossible pre-2010 (XBRL).",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-13"
+  "status": "done",
+  "created": "2026-12-13",
+  "study": "ar_030_bankruptcy_peer_contagion_103",
+  "seal": "d91c3e8d6dedac07",
+  "updated": "2026-12-14 22:13",
+  "verdict": "STOP"
  },
  {
   "id": "I051",

@@ -1,0 +1,65 @@
+{
+ "name": "AR_030_BANKRUPTCY_PEER_CONTAGION_103",
+ "seal": "d91c3e8d6dedac07",
+ "run_at": "2026-12-14 22:12",
+ "stages": {
+  "MINE_join": {
+   "H1_PEER_ALL": {
+    "events": 47721,
+    "on_frame": 47721,
+    "eligible": 17130
+   }
+  },
+  "MINE": {
+   "H1_PEER_ALL": {
+    "n": 16548,
+    "n_base": 4937965,
+    "arm_A2": -0.082,
+    "base_A2": -0.0,
+    "delta": -0.081,
+    "median_arm": -2.109,
+    "median_base": -1.825,
+    "p_block": 0.37293,
+    "p_day": 0.36782,
+    "years": {
+     "2004": 0.8,
+     "2005": -0.132,
+     "2006": 0.113,
+     "2007": -0.177,
+     "2008": 1.1,
+     "2009": 0.013,
+     "2010": -0.624,
+     "2011": -0.719,
+     "2012": -1.141
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.408,
+    "days": 676,
+    "tickers": 2298,
+    "delta_wo_top20": 0.125,
+    "delta_trim": -0.133,
+    "bands": {
+     "$8-21": [
+      5937,
+      0.05
+     ],
+     "$21-89": [
+      9182,
+      -0.203
+     ],
+     ">=$89": [
+      1429,
+      0.159
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_PEER_ALL": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.003338
+}

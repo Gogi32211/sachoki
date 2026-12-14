@@ -836,5 +836,27 @@
   "verify": null,
   "wealth": 0.003338,
   "minutes": 1.1
+ },
+ {
+  "at": "2026-12-14 22:13",
+  "study": "ar_030_bankruptcy_peer_contagion_103",
+  "name": "AR_030_BANKRUPTCY_PEER_CONTAGION_103",
+  "idea_id": "I050",
+  "question": "When a company files an 8-K Item 1.03 (bankruptcy or receivership), do its liquid same-3-digit-SIC peers, bought at the open of the second session after the filing date, under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_PEER_ALL": "STOP"
+  },
+  "mine": {
+   "H1_PEER_ALL": {
+    "delta": -0.081,
+    "p_block": 0.37293,
+    "years_sign": "5/9",
+    "n": 16548
+   }
+  },
+  "verify": null,
+  "wealth": 0.003338,
+  "minutes": 1.3
  }
 ]

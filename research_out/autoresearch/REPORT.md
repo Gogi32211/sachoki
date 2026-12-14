@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-29 studies · {'NULL': 8, 'STOP': 21} · queue {'done': 29, 'rejected_by_critic': 17, 'merged': 1, 'queued': 4} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
+30 studies · {'NULL': 8, 'STOP': 22} · queue {'done': 30, 'rejected_by_critic': 18, 'merged': 1, 'queued': 2} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-14 22:13 | ar_030_bankruptcy_peer_contagion_103 | When a company files an 8-K Item 1.03 (bankruptcy or receivership), do its liquid same-3-d | STOP | H1_PEER_ALL -0.081/0.37293 |  |
 | 2026-12-13 22:13 | ar_029_peer_restatement_contagion | When a company announces a restatement (first 8-K Item 4.02 non-reliance in 365 days), do  | STOP | H1_PEER_ALL -0.295/0.11858 |  |
 | 2026-12-12 22:13 | ar_028_industry_ipo_competition | When an industry (SIC3) is hit by an abnormal IPO wave (≥ 2 new listings in 90 days and ≥  | STOP | H1_IPO_WAVE 0.423/0.85943 |  |
 | 2026-12-11 22:11 | ar_027_intra_industry_transfer_overreaction | When a regular quarterly reporter has not yet released earnings but ≥ 3 same-SIC3 peers al | STOP | H1_TR_HIGH 0.053/0.53949; H2_TR_LOW 0.12/0.37852 |  |
@@ -88,6 +89,6 @@
 | I046 | done | Late announcers whose price co-moved with early same-industry earnings announcers → revers | 2 |
 | I047 | queued | Public release of an SEC comment-letter correspondence (UPLOAD/CORRESP) on a 10-K → under- | 3 |
 | I048 | done | Incumbents of an industry hit by an IPO wave (≥ 2 new listings in the same SIC3 within 90  | 3 |
-| I049 | queued | Company name change (submissions formerNames 'to' date) → under-performance of the rebrand | 2 |
-| I050 | queued | Same-SIC3 peers of a firm filing 8-K Item 1.03 bankruptcy → contagion under-performance (v | 3 |
+| I049 | rejected_by_critic | Company name change (submissions formerNames 'to' date) → under-performance of the rebrand | 2 |
+| I050 | done | Same-SIC3 peers of a firm filing 8-K Item 1.03 bankruptcy → contagion under-performance (v | 3 |
 | I051 | queued | Shareholder-rights-plan adoption / material modification of holders' rights (8-K Item 3.03 | 3 |

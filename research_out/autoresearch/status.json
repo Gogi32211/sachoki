@@ -1,42 +1,20 @@
 {
- "at": "2026-12-13 22:13",
- "studies": 29,
+ "at": "2026-12-14 22:13",
+ "studies": 30,
  "verdicts": {
   "NULL": 8,
-  "STOP": 21
+  "STOP": 22
  },
  "queue": {
-  "done": 29,
-  "rejected_by_critic": 17,
+  "done": 30,
+  "rejected_by_critic": 18,
   "merged": 1,
-  "queued": 4
+  "queued": 2
  },
  "alpha_wealth": 0.003338,
  "verify_tests": 9,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-09 22:10",
-   "study": "ar_025_contract_termination_102",
-   "name": "AR_025_CONTRACT_TERMINATION_102",
-   "idea_id": "I041",
-   "question": "After a company files its first 8-K in a year reporting the termination of a material definitive agreement (Item 1.02) that is NOT a refinancing (no Item 1.01 or 2.03 in the same 8-K), does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_TERMINATE": "STOP"
-   },
-   "mine": {
-    "H1_TERMINATE": {
-     "delta": 0.965,
-     "p_block": 0.93041,
-     "years_sign": "2/9",
-     "n": 570
-    }
-   },
-   "verify": null,
-   "wealth": 0.003338,
-   "minutes": 1.3
-  },
   {
    "at": "2026-12-10 22:10",
    "study": "ar_026_exec_turnover_cluster_502",
@@ -131,6 +109,28 @@
    "verify": null,
    "wealth": 0.003338,
    "minutes": 1.1
+  },
+  {
+   "at": "2026-12-14 22:13",
+   "study": "ar_030_bankruptcy_peer_contagion_103",
+   "name": "AR_030_BANKRUPTCY_PEER_CONTAGION_103",
+   "idea_id": "I050",
+   "question": "When a company files an 8-K Item 1.03 (bankruptcy or receivership), do its liquid same-3-digit-SIC peers, bought at the open of the second session after the filing date, under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_PEER_ALL": "STOP"
+   },
+   "mine": {
+    "H1_PEER_ALL": {
+     "delta": -0.081,
+     "p_block": 0.37293,
+     "years_sign": "5/9",
+     "n": 16548
+    }
+   },
+   "verify": null,
+   "wealth": 0.003338,
+   "minutes": 1.3
   }
  ]
 }
