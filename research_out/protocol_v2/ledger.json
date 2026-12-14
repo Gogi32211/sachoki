@@ -459,6 +459,20 @@
   }
  },
  {
+  "dir": "ar_030_bankruptcy_peer_contagion_103",
+  "name": "AR_030_BANKRUPTCY_PEER_CONTAGION_103",
+  "sealed": "2026-12-14",
+  "seal": "d91c3e8d6dedac07",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_PEER_ALL": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -3010,6 +3024,20 @@
    "variants.H1": "WEAK",
    "variants.H2": "WEAK",
    "variants.H3": "FAIL"
+  }
+ },
+ {
+  "dir": "pb_rs_v1",
+  "name": "PB_RS_V1",
+  "sealed": "2026-12-14",
+  "seal": "936fc3d43d8728cc",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "NULL (first-test STOP)"
   }
  },
  {

@@ -1,0 +1,33 @@
+{
+ "seal": "936fc3d43d8728cc",
+ "counts": {
+  "ARM": 27385,
+  "ARM_with_cell": 27332,
+  "ARM_in_decision_window": 20920,
+  "control_pool": 4001741
+ },
+ "H1": {
+  "first_test_MINE": -0.071,
+  "n_MINE": 10411,
+  "STOP": true,
+  "MINE": {
+   "n": 10411,
+   "days": 1676,
+   "tickers": 3201,
+   "mean": -0.071,
+   "median": -2.805,
+   "CI95": [
+    -0.444,
+    0.301
+   ],
+   "equal_per_day": 0.044
+  },
+  "verdict": "NULL (first-test STOP)"
+ },
+ "final": {
+  "H1": {
+   "verdict": "NULL (first-test STOP)",
+   "MINE": -0.071
+  }
+ }
+}
