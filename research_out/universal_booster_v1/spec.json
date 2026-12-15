@@ -1,0 +1,120 @@
+{
+ "name": "UNIVERSAL_BOOSTER_V1",
+ "sealed": "2026-12-15",
+ "protocol": "Protocol v3 measuring unit (Book21 market excess M); per-setup contrasts inside (setup, day) groups; MINE first test → VERIFY read once; HOLDOUT descriptive (most setups/marks designed on 2022-26)",
+ "question": "The user (2026-12-15): components alone say little, but some conditions (RS, 🕐DR, Coil-Floor) improve MANY setups. Claim (side +): a context condition B, on the bar of an Edge fire, improves the fires of most different setups (same setup, same day, matched ATR and price). Second claim (H9, the user's fractal 'a' coefficient): the boosters help more on ROUGH paths (low Hurst) than on SMOOTH ones.",
+ "data": "Fires and (fire, setup) pairs = research_out/edge_booster_v1/data unchanged (683,237 liquid-500 Edge fires, 1,440,125 pairs, 140 setups; lake EDGE:* <= 2021-06-30, EDGEP:* from 2021-09-28). Boosters and character per fire = research_out/universal_booster_v1/features.py (no outcome; daily lake bars of the same series up to t, lake atoms on bar t; SPY from the lake's own C:spy source).",
+ "data_contract": "fx.parquet PASS with one warning: atrp 'filled on first bars' — atr_14 comes from the lake bars and fires exist only on rows with >= 60 bars of history (rows.parquet eligibility), so no fire sits on a warm-up bar. bar match 99.91 %. 0 duplicate (sym, d). Second warning: B8_known is 0 on early-2004 bars by design (SPY EMA200 warm-up → B8 unknown, those fires leave the B8 read).",
+ "features": {
+  "B1": "two-level RS: C:rs == 1 AND stock 60-bar return > SPY 60-bar return",
+  "B2": "close >= 0.85 x 252-bar highest high",
+  "B3": "EMA200(t) > EMA200(t-20)",
+  "B4": "held base: 25-bar max high / min low - 1 <= 0.35 AND low(t) <= 1.06 x 25-bar min low",
+  "B5": "any T|🔄30m|* lake mark (30m dual reclaim; the lake has no 15m dual-reclaim row — planned '15m' substituted BEFORE any outcome)",
+  "B6": "T|💥15m|peak4-6 or peak≥6",
+  "B7": "(close-low)/(high-low) > 0.67",
+  "B8": "SPY > its EMA200 AND share of the day's liquid-500 rows above their EMA50 > 0.5 (day-constant → groups (setup, quarter))",
+  "C1": "positive control: RS age >= 21 (T|🏆 RS დღე|🏆21-60 or 🏆61+)",
+  "C2": "positive control: 1H 🕐DR (v4:uf_edge_h1dr)",
+  "hurst": "variance-ratio Hurst, lags 1,2,4,8, trailing 60 bars",
+  "atrp": "atr_14/close",
+  "ac20": "lag-1 autocorrelation of daily log returns, 20 bars",
+  "tail": "max |daily log return| of 60 bars / atrp",
+  "OUTCOME": "test.py only: Book21 M (entry next open, Book exit, minus same-day mean of ok rows), percent"
+ },
+ "census_on_share": {
+  "B1": 0.3406,
+  "B2": 0.5512,
+  "B3": 0.6177,
+  "B4": 0.7039,
+  "B5": 0.2923,
+  "B6": 0.4734,
+  "B7": 0.4994,
+  "B8": 0.5807,
+  "C1": 0.3262,
+  "C2": 0.0839
+ },
+ "step0_persistence_no_outcome": {
+  "hurst": {
+   "median_rho": 0.098,
+   "min": -0.024,
+   "max": 0.284,
+   "n_pairs_of_years": 22
+  },
+  "atrp": {
+   "median_rho": 0.826,
+   "min": 0.6,
+   "max": 0.902,
+   "n_pairs_of_years": 22
+  },
+  "ac20": {
+   "median_rho": 0.09,
+   "min": 0.0,
+   "max": 0.184,
+   "n_pairs_of_years": 22
+  },
+  "tail": {
+   "median_rho": 0.296,
+   "min": 0.19,
+   "max": 0.455,
+   "n_pairs_of_years": 22
+  }
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-06-30"
+  ],
+  "HOLDOUT": [
+   "2021-07-01",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window"
+ },
+ "min_pairs_per_arm": 30,
+ "n_placebo": 200,
+ "tests": {
+  "H1-H8": "booster B1..B8: VERIFY median over eligible setups of Δ_s (on − off residual) ; side +",
+  "H9": "mean over B1..B8 of [pooled Δ in the low-Hurst tercile − pooled Δ in the high-Hurst tercile] (tercile cuts on MINE fires); side +",
+  "k": 9,
+  "alpha": 0.0056
+ },
+ "first_test": "per booster on MINE: share of eligible setups with Δ_s > 0 >= 0.60 AND median Δ_s >= +0.25, else STOP (no verdict). H9: MINE statistic > 0, else STOP. Controls C1/C2 get no verdict; if neither shows MINE share >= 0.55 the harness is suspect and is reported so.",
+ "bar_numbers": {
+  "mine_share": 0.6,
+  "mine_median": 0.25,
+  "supported_median": 0.19,
+  "weak_share": 0.55
+ },
+ "bar": "SUPPORTED (booster) = VERIFY median Δ_s >= +0.19 AND share >= 0.60 AND pooled-Δ block-bootstrap lower bound (mean block 20 d, alpha 0.0056) > 0 AND VERIFY median above the p95 of 200 placebo draws (booster permuted among the fires of the same day / quarter). WEAK = VERIFY median > 0 AND share >= 0.55 AND day-bootstrap bound > 0. Else NULL. H9 SUPPORTED = VERIFY >= +0.19 AND block bound > 0; WEAK = VERIFY > 0. Even SUPPORTED is a candidate for a forward test, never a live rule.",
+ "descriptive": [
+  "per-setup Δ in every window",
+  "HOLDOUT read",
+  "map: every booster/control x tercile of hurst / atrp / ac20 / tail (pooled Δ, three windows)",
+  "plain % change from the close of t at 1/5/10/20 days, on vs off, 2004-21 (user's request)",
+  "booster correlation matrix",
+  "by year (raw M on − off)",
+  "step 0 persistence (already known before the outcome: Hurst rho 0.10, ATR% 0.83, tail 0.30, ac20 0.09 → only ATR% is a trait)"
+ ],
+ "known_limits": [
+  "B4 is loose (on 70 % of fires) — the base part of Coil-Floor only",
+  "several setups already contain RS / 🕐DR in their definition → no contrast there (not eligible)",
+  "H9 direction from the edge_replay note (2026-07-30, 2021-26 data) — a 2004-21 read is out of sample for it",
+  "rehearsal slip (before sealing): the plain % table of the control C1 printed real prices once (C1 on 1d/5d/10d/20d +0.05/+0.28/+0.43/+0.87 vs off +0.03/+0.20/+0.27/+0.57). C1 has no verdict; plain % is descriptive; fixed (DRY now replaces it with noise).",
+  "the MINE gate has low power (reviewer): a NULL here means 'not a broad booster at the +0.25 level', not 'no effect at all'."
+ ],
+ "seed": 20261124,
+ "inputs_sha256": {
+  "universal_booster_v1/data/fx.parquet": "8ff5b1683f3cc608",
+  "universal_booster_v1/data/persist.json": "b110ce9c590c8470",
+  "universal_booster_v1/features.py": "e654e8a134b1d5fb",
+  "edge_booster_v1/data/fires.parquet": "d82227e0fb17a778",
+  "edge_booster_v1/data/pairs.parquet": "4aa53d7d3a56cd65",
+  "edge_booster_v1/data/setups.json": "2774d9f08f91a3b4"
+ },
+ "pre_seal_review": "one independent agent read features.py, test.py and spec (no outcome). No lookahead / join / indexing bug found. Fixed before sealing: (1) B8 placebo now permutes whole DAYS within the quarter (fire-level shuffle broke its day clustering); (2) B8 bootstrap mean block 63 days; (3) the controls' harness check is computed (harness_suspect); (4) B8 is unknown (not off) during the SPY warm-up. Reviewer note kept as a known limit: the share gate filters little under noise (0.25-0.66), the median gate (+0.25 ≈ 2 noise sd) does the work; a true effect at the VERIFY bar (+0.19) passes MINE less than half the time — low power by design (false positives are the bigger risk here)."
+}

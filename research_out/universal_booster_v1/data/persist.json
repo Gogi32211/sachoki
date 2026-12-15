@@ -1,0 +1,26 @@
+{
+ "hurst": {
+  "median_rho": 0.098,
+  "min": -0.024,
+  "max": 0.284,
+  "n_pairs_of_years": 22
+ },
+ "atrp": {
+  "median_rho": 0.826,
+  "min": 0.6,
+  "max": 0.902,
+  "n_pairs_of_years": 22
+ },
+ "ac20": {
+  "median_rho": 0.09,
+  "min": 0.0,
+  "max": 0.184,
+  "n_pairs_of_years": 22
+ },
+ "tail": {
+  "median_rho": 0.296,
+  "min": 0.19,
+  "max": 0.455,
+  "n_pairs_of_years": 22
+ }
+}
