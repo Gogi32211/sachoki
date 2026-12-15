@@ -1,0 +1,84 @@
+{
+ "name": "CROWD_13F_V1",
+ "sealed": "2026-12-15",
+ "protocol": "v3 (raw % shown, market excess decides)",
+ "question": "Does institutional crowding from public 13F holdings predict Book21 market excess after the filing deadline? H1: a record holder share (veto, side \u2212). H2: the biggest quarterly increase in holder share (booster, side +).",
+ "data": {
+  "source": "SEC Form 13F structured data sets (13F-HR, non-amended, latest per filer x period; SH lines, no PUT/CALL), periods 2013Q2..2026Q2. Only filings dated on or before the event day count (16,030 late filings dropped); one filing per (CIK, period) across zips.",
+  "measure": "holders = distinct filers holding the CUSIP; filers = all 13F filers in the period; sf = holders / filers (removes the Q4 filer-count jump and the 2023 value-unit change)",
+  "mapping": "CUSIP -> issuer CIK by normalised-name vote against Form 3/4/5 issuer names (point in time, keeps delisted issuers); symbol = the CIK's most used Form 3/4/5 trading symbol over the 4 quarters up to t; joined to Book21 by raw sym + date. Fallback: OpenFIGI current ticker -> Book21 chain whose last symbol matches (7 % of events). Where both exist they agree on the chain in 99.4 % of rows. Review fixes: per (CIK, period) only the top-vote CUSIP carries the PIT match; a PIT match is rejected when OpenFIGI maps the CUSIP to another chain (381); ETF/fund chains excluded; symbol window = 4 quarters BEFORE the quarter of t.",
+  "knowable": "event day t = first trading day strictly after period end + 45 days (the statutory 13F deadline); entry next open (Book21)",
+  "universe": "liquid-500 EVAL rows (research_out/up_combo_mine_v1/data/rows.parquet) on t; one CUSIP per chain-period (most held)",
+  "coverage": "measured share of liquid-500 rows per event day 0.876..0.965 (rule: >= 0.85 every event day, else not run) -> met"
+ },
+ "features": {
+  "H1": "run >= 8 consecutive prior quarters AND sf >= max(sf over previous 8 quarters) AND sf >= 1.2 x sf 4 quarters back",
+  "H2": "dsf = sf - previous-quarter sf (run >= 1); TOP = top quintile of dsf within the event day among rows with dsf known",
+  "run": "consecutive prior quarters on the SAME CUSIP (a CUSIP switch resets run and leaves dsf empty)"
+ },
+ "base": {
+  "H1": "events with run >= 8 (H1 could fire) and no H1, same cell",
+  "H2": "has-dsf events outside the top quintile in the same cell",
+  "cell": "event day x ATR quintile x price band; >= 3 control events, else the event is dropped"
+ },
+ "outcome": "Book21 market_excess M (entry next open, Book exit, minus the same-day mean), %",
+ "windows": {
+  "MINE": [
+   "2013-07-01",
+   "2019-12-31"
+  ],
+  "VERIFY": [
+   "2020-01-02",
+   "2023-12-29"
+  ],
+  "HOLDOUT": [
+   "2024-01-02",
+   "2026-12-31"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": -1
+  },
+  "H2": {
+   "side": 1
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap over event days (mean block 2 quarters) + day bootstrap, 5000 draws"
+ },
+ "first_test": "MINE mean x: H1 <= -0.25, H2 >= +0.25; otherwise STOP for that hypothesis (VERIFY reported descriptively only)",
+ "bar_numbers": {
+  "first_test": 0.25,
+  "supported": 0.19,
+  "weak": 0.1
+ },
+ "bar": "SUPPORTED = VERIFY claimed-side |x| >= 0.19 AND block bound beyond 0 at alpha AND beyond the placebo p95 (p5 for side -). WEAK = >= 0.10 and day bound beyond 0. Else NULL.",
+ "n_placebo": 200,
+ "placebo": "arm flag permuted within the event day among ok pool rows",
+ "descriptive": [
+  "HOLDOUT 2024-26 (descriptive)",
+  "by year",
+  "by price band",
+  "plain % 1/5/10/20/60 d from close of t",
+  "10-bar +-1 ATR first touch"
+ ],
+ "known_weakness": "Few independent dates: MINE has ~25 event days (H1 only from 2015-08, since it needs 8 prior quarters), VERIFY ~16. Quarter-level bootstrap is wide by construction.",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "crowd_13f_v1/data/events.parquet": "f7c5b9831b67c2fc",
+  "crowd_13f_v1/features.py": "65ffdeef2ab853f2",
+  "/Volumes/QUANT_RESEARCH/source_data/sec/form13f/panel/holdings_q.parquet": "aca8e81541eedb50",
+  "/Volumes/QUANT_RESEARCH/source_data/sec/form13f/panel/cusip_cik.parquet": "56cd3ad0b9d541ab",
+  "/Volumes/QUANT_RESEARCH/source_data/sec/form13f/panel/cik_sym_q.parquet": "c6336ff9cb933dad",
+  "/Volumes/QUANT_RESEARCH/source_data/sec/form13f/panel/cusip_map.parquet": "aba3b095ad277b6f"
+ },
+ "data_contract": {
+  "rows": 23715,
+  "keys": 1414,
+  "event_days": 53,
+  "dup_sym_d": 0,
+  "verdict": "PASS with warnings (2013 thin: 2 event days, partial first year)"
+ },
+ "review": "independent review 2026-12-15: 1 blocker (identity) + 3 should-fix (CUSIP switch, late filings, H1 pool) + notes (symbol window, global dedupe, funds) all applied before sealing"
+}
