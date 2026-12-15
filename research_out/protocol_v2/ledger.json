@@ -473,6 +473,21 @@
   }
  },
  {
+  "dir": "ar_031_last_hour_institutional_flow",
+  "name": "AR_031_LAST_HOUR_INSTITUTIONAL_FLOW",
+  "sealed": "2026-12-15",
+  "seal": "bdb1c503e33eac99",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_LH_BOTTOM": "STOP",
+   "H2_LH_TOP": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -3053,6 +3068,21 @@
   "weak": 0,
   "source": "none",
   "verdicts": {}
+ },
+ {
+  "dir": "osc3_w_v1",
+  "name": "OSC3_W_V1",
+  "sealed": "2026-12-16",
+  "seal": "d0ecdb8822e89a76",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "STOP"
+  }
  },
  {
   "dir": "ott_v1",
