@@ -1,0 +1,77 @@
+{
+ "name": "CROWD_RESID_V1",
+ "sealed": "2026-12-15",
+ "protocol": "v3",
+ "parent": "CROWD_13F_V1 (seal 697ae9016f0f3e5a) H2",
+ "question": "Does the top quintile of the quarterly rise in 13F holder share (within the event day) still beat the rest once momentum (60-day return tercile, sector RS >= 21 days, EMA200 rising) is held equal? Side +.",
+ "data": {
+  "events": "crowd_13f_v1/data/events.parquet (unchanged, already sealed)",
+  "momentum": "data/mom.parquet: r60 (Book21 chain close/close 60 bars back), rs21 (lake atom \ud83c\udfc621-60/61+ on t), rs_known (C:rs>=0), e200u (EMA200 > EMA200 20 bars back, >=220 bars) \u2014 all known at the close of t",
+  "meta": {
+   "events": 23715,
+   "lake_match": 1.0,
+   "rs_known": 0.9964,
+   "rs21_share": 0.3141,
+   "r60_known": 1.0,
+   "e200u_share": 0.6463,
+   "dup": 0,
+   "e200_unknown_share": 0.0103,
+   "abs_r60_gt3 (basis seams)": 20
+  }
+ },
+ "pool": "events with dsf known AND rs_known",
+ "arm": "TOP = top quintile of dsf within the event day (pool)",
+ "cell": "event day x ATR quintile x price band x r60 tercile (within day, pool) x rs21 x e200u (0/1/2 = unknown, < 220 bars); control = non-TOP pool events in the cell, >= 3",
+ "outcome": "Book21 market_excess M (%)",
+ "windows": {
+  "POOL": [
+   "2013-07-01",
+   "2023-12-29"
+  ],
+  "MINE": [
+   "2013-07-01",
+   "2019-12-31"
+  ],
+  "VERIFY": [
+   "2020-01-02",
+   "2023-12-29"
+  ],
+  "HOLDOUT": [
+   "2024-01-02",
+   "2026-12-31"
+  ]
+ },
+ "tests": {
+  "H": {
+   "side": 1
+  },
+  "k": 1,
+  "alpha": 0.05,
+  "bounds": "stationary block bootstrap over event days (mean 2 quarters) + day bootstrap"
+ },
+ "first_test": "(a) share of TOP (POOL window) with r60 top tercile OR rs21 > 0.80 \u2192 STOP; (b) controlled POOL effect < +0.25 \u2192 STOP",
+ "bar_numbers": {
+  "overlap_max": 0.8,
+  "first_test": 0.25,
+  "candidate": 0.19
+ },
+ "bar": "FORWARD_CANDIDATE = controlled POOL >= +0.19 AND block bound > 0 at alpha 0.05 AND above placebo p95 (200 within-day permutations). Not SUPPORTED: these events' outcomes were already seen in CROWD_13F_V1. Else NULL \u2192 H2 closed.",
+ "n_placebo": 200,
+ "descriptive": [
+  "MINE / VERIFY split",
+  "HOLDOUT 2024-26 controlled and uncontrolled",
+  "uncontrolled POOL (CROWD_13F_V1 cell) for comparison",
+  "by year / band / momentum cell",
+  "plain % 1/5/10/20/60 d",
+  "10-bar \u00b11 ATR"
+ ],
+ "known_weakness": "Same events as CROWD_13F_V1 (outcome seen) \u2192 a kill test; ~40 quarters in POOL; the finer cell drops events whose cell has < 3 controls (share reported).",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "crowd_13f_v1/data/events.parquet": "f7c5b9831b67c2fc",
+  "crowd_resid_v1/data/mom.parquet": "e3374e4da6e18fdc",
+  "crowd_resid_v1/features.py": "b6ed98c687ff61ad",
+  "crowd_resid_v1/test.py": "61e33c2846ba1fb4"
+ },
+ "review": "independent review 2026-12-15: no blocker; applied \u2014 test.py hashed, EMA200 unknown as its own state, seam count + per-momentum cell coverage reported, breakdowns on POOL only, labels"
+}

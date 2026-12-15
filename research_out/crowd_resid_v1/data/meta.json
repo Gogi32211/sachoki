@@ -1,0 +1,11 @@
+{
+ "events": 23715,
+ "lake_match": 1.0,
+ "rs_known": 0.9964,
+ "rs21_share": 0.3141,
+ "r60_known": 1.0,
+ "e200u_share": 0.6463,
+ "dup": 0,
+ "e200_unknown_share": 0.0103,
+ "abs_r60_gt3 (basis seams)": 20
+}
