@@ -1,0 +1,146 @@
+{
+ "name": "OSC3_W_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "On WEEKLY bars, after an oscillator extreme, do all three oscillator families (A = RSI/CCI, B = AO/MACD/WaveTrend, C = Stoch RSI — the user's six TradingView oscillators, layout NOV 26) turning up within 3 weeks beat a single-family turn (H1 money, Book21 market excess) and raise the 130-session breakout rate (H2)?",
+ "data": {
+  "bars": "Book21 stitched daily frame aggregated to weekly bars per chain (Mon..Fri), stamped on the week's last session; entry next open",
+  "oscillators": "RSI 14 + SMA55 · CCI 20 hlc3 + SMA14 · AO 5/34 hl2 · Stoch RSI 3,3,14,14 · MACD 12/26 + SMA9 · WaveTrend 10/21 (wt2 = SMA4)",
+  "families": "from the descriptive correlation run 2026-12-16 (600 liquid tickers, no outcomes): weekly-change Spearman RSI-CCI 0.79, AO-MACD 0.81, MACD-WT 0.85, Stoch 0.25-0.63 with the rest",
+  "events": "turn-up = RSI x SMA55, CCI x SMA14, AO turns up, K x D, MACD x signal, wt1 x wt2; LOW = any of RSI<40, CCI<-100, K<20, wt1<-53 in weeks j-6..j; family = member turn in weeks j-2..j; G = 0..3",
+  "arms": "arm3 = LOW & G=3 & G(j-1)<3 · on2 = LOW & G=2 & G(j-1)<2 · ctl1 = LOW & G=1 & a turn this week",
+  "universe": "liquid-500 EVAL rows (up_combo_mine_v1/data/rows.parquet) that are week-end rows; 90-week warm-up per chain",
+  "meta": {
+   "weekly_bars": 6907150,
+   "chains": 21269,
+   "rows_liquid_weekend": 516961,
+   "tickers": 2606,
+   "d_min": "2005-06-03",
+   "d_max": "2026-10-02",
+   "dup_tk_d": 0,
+   "rate_per_week": {
+    "LOW": 0.5669,
+    "arm3": 0.0373,
+    "on2": 0.0412,
+    "ctl1": 0.0701,
+    "e_RSI": 0.0615,
+    "e_CCI": 0.0736,
+    "e_AO": 0.0856,
+    "e_STOCH": 0.1215,
+    "e_MACD": 0.0436,
+    "e_WT": 0.076
+   },
+   "arm3_by_year": {
+    "2005": 460,
+    "2006": 788,
+    "2007": 909,
+    "2008": 1122,
+    "2009": 796,
+    "2010": 918,
+    "2011": 1092,
+    "2012": 766,
+    "2013": 931,
+    "2014": 901,
+    "2015": 966,
+    "2016": 970,
+    "2017": 884,
+    "2018": 912,
+    "2019": 1033,
+    "2020": 617,
+    "2021": 791,
+    "2022": 1093,
+    "2023": 1007,
+    "2024": 800,
+    "2025": 914,
+    "2026": 603
+   },
+   "ctl1_by_year": {
+    "2005": 871,
+    "2006": 1594,
+    "2007": 1773,
+    "2008": 2444,
+    "2009": 1253,
+    "2010": 1695,
+    "2011": 1944,
+    "2012": 1500,
+    "2013": 1289,
+    "2014": 1792,
+    "2015": 2097,
+    "2016": 1623,
+    "2017": 1522,
+    "2018": 2080,
+    "2019": 1599,
+    "2020": 1538,
+    "2021": 1576,
+    "2022": 2015,
+    "2023": 1642,
+    "2024": 1421,
+    "2025": 1961,
+    "2026": 1029
+   }
+  }
+ },
+ "cell": "day x ATR half (quintile 0-2 / 3-4) x r60 tercile among the day's arm3+on2+ctl1 rows (3 = unknown); control = ctl1 rows, >= 2 per cell",
+ "outcome": {
+  "H1": "Book21 market_excess M (%)",
+  "H2": "breakout130 = max high next 130 sessions > max high prior 252 sessions (pp); path must end inside the window"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-02"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": 1,
+   "arm": "arm3",
+   "control": "ctl1"
+  },
+  "H2": {
+   "side": 1,
+   "arm": "arm3",
+   "control": "ctl1"
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap over days (mean 20) + day bootstrap, 5000"
+ },
+ "first_test": "gates both: MINE H1 x(arm3) < +0.25 -> STOP; or not 0 < x(on2) < x(arm3) in MINE (no 1->2->3 ladder) -> STOP",
+ "bar_numbers": {
+  "first_test": 0.25,
+  "supported": 0.19,
+  "weak": 0.1,
+  "supported_bo_pp": 3.0,
+  "weak_bo_pp": 1.5
+ },
+ "bar": "SUPPORTED = VERIFY >= bar, MINE > 0, block bound > 0, VERIFY beyond placebo p95 (200 within-day arm/control label shuffles). WEAK = >= weak and day bound > 0. Else NULL. H1 bar 0.19 pp, H2 bar 3.0 pp (weak 1.5).",
+ "n_placebo": 200,
+ "descriptive": [
+  "HOLDOUT 2022-26",
+  "on2 vs ctl1 ladder",
+  "2-family pairs AB/AC/BC",
+  "control by family",
+  "by year / band / median",
+  "plain % 5/20/60/130 d",
+  "breakout130 %, MFE130",
+  "10-bar ±1 ATR"
+ ],
+ "known_weakness": "H2 drops series ending within 130 sessions (applied to both arms; mild survivor tilt). ctl1 is not an onset (repeats within an episode; dilutes, does not bias). LOW is loose (57 % of liquid weeks: Stoch K<20 is common) — it is the pre-registered definition from the approved plan. Data effectively start 2005-06 (90-week warm-up). Oscillator family (RSI/CCI) was tested on 1D before (RSI_CCI_DIV_V1 0/6, RSICCI_CROSS_V1 0/3); weekly multi-family timing is the new element. Weekly arms overlap the 60-bar Book horizon (consecutive weeks) — block bootstrap over days handles dependence.",
+ "warn_answers": "contract WARN 'rolling column filled on first 5 bars' — warm-up is per chain (90 weekly bars before any row is valid); liquid rows start later, so the first liquid rows already carry full windows.",
+ "review": "independent review 2026-12-16: 2 blockers fixed (r60 rank pool documented as arm3+on2+ctl1 (on2 needs the same cutpoints for the ladder); row/frame alignment assert); H2 now masked by Book21 ok; survivor + ctl1-repeat notes added",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "osc3_w_v1/data/rows.parquet": "cea1913158fc9472",
+  "osc3_w_v1/features.py": "00f2e4b27041d369",
+  "osc3_w_v1/test.py": "805984bf8d946111"
+ }
+}
