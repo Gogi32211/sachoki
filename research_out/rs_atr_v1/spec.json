@@ -1,0 +1,62 @@
+{
+ "name": "RS_ATR_V1",
+ "sealed": "2026-12-15",
+ "protocol": "Protocol v3 unit (Book21 M); MINE first test → VERIFY read once; HOLDOUT descriptive",
+ "question": "Post-hoc look after UNIVERSAL_BOOSTER_V1 (Edge fires): the RS >= 21 gain lived in high-ATR stocks in all three windows. Claim (side +) on rows NOT seen in that look (liquid-500 non-fire rows): the RS >= 21 effect is larger in the high-ATR tercile than in the low (H1), and positive in the high tercile (H2).",
+ "data": "research_out/rs_atr_v1/features.py: liquid-500 EVAL rows of up_combo_mine_v1 minus all edge_booster_v1 fires minus rows with C:rs unknown → 2,079,783 rows; rs21 = lake T|🏆 RS დღე|🏆21-60 or 🏆61+ (34.9 %); control = the rest (RS fresh 1-20 d or broken).",
+ "data_contract": "PASS (0 duplicate (sym,d), 2,959 tickers, PIT universe). Note: 5,230 rs21 rows (0.25 %) have lake C:rs = 0 (the RS-age row and C:rs are computed separately); they stay rs21 — the Brain gate reads the age.",
+ "census": {
+  "liquid_rows": 2788545,
+  "fires_removed": 683237,
+  "rs_unknown_removed": 25525,
+  "rows": 2079783,
+  "rs21_share": 0.3487,
+  "rs21_on_rs_broken_rows (should be 0)": 5230
+ },
+ "cell": "day x ATR tercile x ret60 tercile x price band; tercile cuts from MINE rows; x = M − mean M of control rows in the cell (>= 3 controls)",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ],
+  "purge": "Book21 in_window"
+ },
+ "tests": {
+  "H1": "VERIFY: mean x of rs21 rows in the high ATR tercile − in the low tercile; side +",
+  "H2": "VERIFY: mean x of rs21 rows in the high ATR tercile; side +",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "MINE H1 < +0.25 → STOP (both hypotheses; VERIFY / HOLDOUT reported descriptively only)",
+ "bar_numbers": {
+  "first_test": 0.25,
+  "supported": 0.19,
+  "weak": 0.1
+ },
+ "n_placebo": 200,
+ "bar": "H1 SUPPORTED = VERIFY H1 >= +0.19 AND day-block bootstrap (mean block 60) lower bound > 0 at alpha 0.025 AND >= 12/18 years 2004-21 with H1 > 0 AND VERIFY H1 above p95 of 200 placebo draws (rs21 label permuted within day x ATR tercile). WEAK = >= +0.10 AND day bound > 0. H2 SUPPORTED = VERIFY high >= +0.19 AND block bound > 0; WEAK = >= +0.10 AND day bound > 0. A SUPPORTED result only leads to a FORWARD seal of 'RS gate in high ATR only' — no Brain change without the user's ✅.",
+ "descriptive": [
+  "HOLDOUT",
+  "plain % 1/5/10/20 d and 10-bar ±1 ATR first touch, rs21 vs control, low vs high ATR, 2004-21",
+  "years"
+ ],
+ "known_limits": [
+  "same years and the same market factor as the post-hoc look that suggested it → not fully independent; the forward read is the clean judge",
+  "RS >= 21 is itself a momentum exposure: 2009/2016/2020-type reversal years are expected to hurt",
+  "the >= 3 controls per cell rule scores fewer high-ATR rs21 rows (strongest-momentum cells drop out) — coverage is in RESULT."
+ ],
+ "seed": 20261124,
+ "inputs_sha256": {
+  "rs_atr_v1/data/rows.parquet": "85f5facab115fd52",
+  "rs_atr_v1/features.py": "a751c81f5eda0a48"
+ },
+ "pre_seal_review": "one independent agent (no outcome): no lookahead, no blocking bug. Fixed before sealing: NaN ATR no longer falls in the high tercile and the placebo permutes only ok rows; tercile cuts on ok MINE rows; descriptive 10-bar / 20-d tables only on rows with >= 20 bars ahead; block bootstrap mean block 60 (= horizon) instead of 20; coverage by tercile reported (the >= 3-controls rule drops ~19 % of high-ATR rs21 rows in VERIFY vs ~5 % low — the most momentum-heavy cells; known limit)."
+}
