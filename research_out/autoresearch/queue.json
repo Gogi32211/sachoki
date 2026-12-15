@@ -946,5 +946,56 @@
   "priority": 3,
   "status": "queued",
   "created": "2026-12-13"
+ },
+ {
+  "id": "I052",
+  "slug": "last_hour_institutional_flow",
+  "title": "21-day cumulative LAST-HOUR return minus rest-of-session return (stock-level 'smart money' flow) → low decile veto / high decile booster",
+  "mechanism": "Institutions execute near the close (VWAP/close benchmarks, index and fund flows) while retail trades the open and midday. A stock that keeps falling in the last hour while holding up earlier is being distributed by institutions to retail; retail holders lose as the supply continues. Persists because closing-flow imbalance is invisible on daily bars.",
+  "source": "Bogousslavsky & Muravyev (2023) 'Who trades at the close?'; Gao, Han, Li & Zhou (2018) JFE intraday momentum; Lou, Polk & Skouras (2019) JFE tug of war (citations from memory)",
+  "data": [
+   "hist_1d/intraday 1h DuckDB (2003-21)",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (bottom decile of last-hour-minus-rest 21-d sum), H2 +1 (top decile)",
+  "novelty": "grep last hour/smart money/closing auction → only t6_h1rs (1H RS), wick/zone anatomy (unrelated). Critic: must differ from AR_001 overnight-vs-intraday tug (this splits INSIDE the session; check correlation of the two sorts < 0.5 pre-seal, counts only); 1h store coverage/half-days; weekly formation to keep days ≥ 100.",
+  "priority": 2,
+  "status": "done",
+  "created": "2026-12-14",
+  "study": "ar_031_last_hour_institutional_flow",
+  "seal": "bdb1c503e33eac99",
+  "updated": "2026-12-15 22:12",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I053",
+  "slug": "anchor_52w_high_nearness",
+  "title": "Nearness to the 52-week high (George-Hwang) inside the day's 12-1 momentum quintile → booster near the high, veto far from it",
+  "mechanism": "Traders anchor on the 52-week high: near it they are reluctant to bid higher on good news, so news is under-incorporated and the stock drifts up after the anchor breaks; far below it they hold out for a rebound. Anchored sellers lose to patient buyers. Persists as a perception bias, not a risk.",
+  "source": "George & Hwang (2004) JF 'The 52-week high and momentum investing'; Li & Yu (2012) JFE (citations from memory)",
+  "data": [
+   "bars_hist_2026_stitched (split-adjusted close/high)"
+  ],
+  "side": "H1 +1 (top decile nearness), H2 −1 (bottom decile)",
+  "novelty": "grep 52-week high/George-Hwang → only big_move_anatomy ladder (descriptive). Critic: likely overlaps RS gate / High-Base (≤ 15 % off high) / AR_012 CGO → accept only if conditioned inside the momentum quintile AND shown (counts) not to be the RS sort; else reject as RS knob.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-14"
+ },
+ {
+  "id": "I054",
+  "slug": "new_blockholder_13g",
+  "title": "First initial SC 13G on the subject CIK in 365 d (new passive ≥ 5 % institutional blockholder) → booster",
+  "mechanism": "A new 5 % passive block reveals sustained institutional accumulation by an informed long-horizon investor; the purchase was spread over weeks and the filing (≤ 45 days after year-end or 10 days after crossing) discloses it late, so dispersed holders who sold to the institution lose as monitoring and follow-on buying continue. Persists because 13G is treated as routine.",
+  "source": "Brav, Jiang, Partnoy & Thomas (2008) JF (13D vs 13G contrast); Edmans (2009) JF blockholder trading; Clifford (2008) JCF (citations from memory)",
+  "data": [
+   "submissions.zip SC 13G (subject filings) + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 +1",
+  "novelty": "grep 13G → nothing. Critic: filing-event family 12 tries 0 candidates; February year-end 13G wave (index funds) = pure calendar clustering → exclude Feb 1-20 filings or reject; AR_013 13D arm was right-tail only.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-14"
  }
 ]

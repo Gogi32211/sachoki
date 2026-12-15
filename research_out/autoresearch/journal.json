@@ -858,5 +858,34 @@
   "verify": null,
   "wealth": 0.003338,
   "minutes": 1.3
+ },
+ {
+  "at": "2026-12-15 22:12",
+  "study": "ar_031_last_hour_institutional_flow",
+  "name": "AR_031_LAST_HOUR_INSTITUTIONAL_FLOW",
+  "idea_id": "I052",
+  "question": "Does the persistence of the LAST-30-MINUTE return over 21 sessions (closing-flow drift, t-like Σ/√Σ²) rank next-60-bar Book excess: bottom decile (persistent closing selling) under-performs, top decile (persistent closing buying) out-performs?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_LH_BOTTOM": "STOP",
+   "H2_LH_TOP": "STOP"
+  },
+  "mine": {
+   "H1_LH_BOTTOM": {
+    "delta": 0.239,
+    "p_block": 0.9888,
+    "years_sign": "2/9",
+    "n": 463261
+   },
+   "H2_LH_TOP": {
+    "delta": -0.341,
+    "p_block": 0.9992,
+    "years_sign": "2/9",
+    "n": 461188
+   }
+  },
+  "verify": null,
+  "wealth": 0.003338,
+  "minutes": 1.8
  }
 ]
