@@ -146,7 +146,7 @@ def universe():
 
 @router.get("/ticker/{ticker}")
 def ticker_detail(ticker: str):
-    """Everything the drawer shows: meta + latest bar signals + positions + insider."""
+    """Everything the drawer shows: meta + latest bar signals + positions + insider + 13F institutional holders."""
     import duckdb
     from .db import ANALYTICS_DB_PATH
     ensure_schema()
@@ -174,8 +174,14 @@ def ticker_detail(ticker: str):
             latest = {k: (None if str(v) == 'nan' else v) for k, v in r.iloc[0].to_dict().items()}
     except Exception as e:
         log.warning("ticker_detail bars failed for %s: %s", tk, e)
+    inst13f = []
+    try:
+        import inst13f as _i13
+        inst13f = _i13.for_ticker(tk, 12)
+    except Exception as e:
+        log.warning("ticker_detail 13F failed for %s: %s", tk, e)
     return {"ticker": tk, "meta": meta[0] if meta else None, "latest": latest,
-            "positions": positions, "insider": insider}
+            "positions": positions, "insider": insider, "inst13f": inst13f}
 
 
 class SessionReq(BaseModel):

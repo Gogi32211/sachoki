@@ -109,6 +109,27 @@ export default function TickerDrawer({ ticker, onClose }) {
               ))}
             </Section>}
 
+            {/* 13F institutions */}
+            {d.inst13f?.length > 0 && <Section title="Institutions (13F)">
+              <div className="text-xs text-md-on-surface-var mb-1.5">
+                holders = 13F filers holding it · share = holders / all 13F filers · public = quarter end + 45 d
+              </div>
+              <table className="w-full text-xs"><thead><tr className="text-md-on-surface-var">
+                <th className="text-left font-normal pb-1">quarter</th><th className="text-left font-normal pb-1">public</th>
+                <th className="text-right font-normal pb-1">holders</th><th className="text-right font-normal pb-1">Δ</th>
+                <th className="text-right font-normal pb-1">share</th><th className="text-right font-normal pb-1">Δ pp</th>
+              </tr></thead><tbody>{d.inst13f.map((x,i)=>(
+                <tr key={i} className="border-b border-white/5">
+                  <td className="py-0.5 pr-2 font-mono">{x.quarter.slice(0,7)}</td>
+                  <td className="py-0.5 pr-2 font-mono text-md-on-surface-var">{x.public_from}</td>
+                  <td className="py-0.5 pr-2 text-right font-mono">{x.holders.toLocaleString()}</td>
+                  <td className={`py-0.5 pr-2 text-right font-mono ${x.d_holders==null?'text-md-on-surface-var':x.d_holders>=0?'text-emerald-300':'text-rose-300'}`}>{x.d_holders==null?'—':`${x.d_holders>=0?'+':''}${x.d_holders}`}</td>
+                  <td className="py-0.5 pr-2 text-right font-mono">{x.share_pct.toFixed(1)}%</td>
+                  <td className={`py-0.5 text-right font-mono ${x.d_share_pp==null?'text-md-on-surface-var':x.d_share_pp>=0?'text-emerald-300':'text-rose-300'}`}>{x.d_share_pp==null?'—':`${x.d_share_pp>=0?'+':''}${x.d_share_pp.toFixed(2)}`}</td>
+                </tr>))}</tbody></table>
+              <div className="text-[11px] text-md-on-surface-var mt-1.5">Descriptive only — CROWD_13F_V1 / CROWD_RESID_V1 found no edge beyond momentum.</div>
+            </Section>}
+
             {/* Insider */}
             {d.insider?.length > 0 && <Section title={`Insider (Form 4) — ${d.insider.length}`}>
               <table className="w-full text-xs"><tbody>{d.insider.map((x,i)=>(
