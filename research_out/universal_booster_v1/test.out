@@ -1,0 +1,14 @@
+[   41s] fires 683237 | outcome known 683237 | windows {'MINE': 276169, 'VERIFY': 258159, 'HOLDOUT': 134976} 
+[   42s] pairs with residual: day groups 1355713 | quarter groups 1376994
+[   42s] B1 MINE {'setups': 75, 'share_pos': 0.4667, 'median_d': -0.0208, 'pooled_d': -0.018} | VERIFY {'share_pos': 0.3803, 'median_d': -0.2398, 'pooled_d': -0.0777} | STOP
+[   43s] B2 MINE {'setups': 75, 'share_pos': 0.6, 'median_d': 0.0967, 'pooled_d': 0.0125} | VERIFY {'share_pos': 0.6364, 'median_d': 0.104, 'pooled_d': 0.181} | STOP
+[   43s] B3 MINE {'setups': 75, 'share_pos': 0.64, 'median_d': 0.1726, 'pooled_d': 0.0265} | VERIFY {'share_pos': 0.5844, 'median_d': 0.217, 'pooled_d': 0.3331} | STOP
+[   43s] B4 MINE {'setups': 71, 'share_pos': 0.6338, 'median_d': 0.216, 'pooled_d': 0.0907} | VERIFY {'share_pos': 0.4265, 'median_d': -0.1694, 'pooled_d': -0.0895} | STOP
+[   43s] B5 MINE {'setups': 72, 'share_pos': 0.5417, 'median_d': 0.0295, 'pooled_d': -0.0081} | VERIFY {'share_pos': 0.6164, 'median_d': 0.2002, 'pooled_d': 0.0813} | STOP
+[   43s] B6 MINE {'setups': 74, 'share_pos': 0.5946, 'median_d': 0.1291, 'pooled_d': 0.0029} | VERIFY {'share_pos': 0.4133, 'median_d': -0.0748, 'pooled_d': -0.085} | STOP
+[   43s] B7 MINE {'setups': 68, 'share_pos': 0.4265, 'median_d': -0.041, 'pooled_d': -0.0238} | VERIFY {'share_pos': 0.4, 'median_d': -0.0912, 'pooled_d': -0.0668} | STOP
+[   43s] B8 MINE {'setups': 79, 'share_pos': 0.3165, 'median_d': -0.1274, 'pooled_d': -0.0476} | VERIFY {'share_pos': 0.8101, 'median_d': 0.3478, 'pooled_d': 0.4019} | STOP
+[   43s] C1 MINE {'setups': 74, 'share_pos': 0.8378, 'median_d': 0.4133, 'pooled_d': 0.1985} | VERIFY {'share_pos': 0.5205, 'median_d': 0.0237, 'pooled_d': 0.0186} | control
+[   43s] C2 MINE {'setups': 68, 'share_pos': 0.8088, 'median_d': 0.3355, 'pooled_d': 0.1371} | VERIFY {'share_pos': 0.4516, 'median_d': -0.0297, 'pooled_d': -0.0394} | control
+[   44s] H9 {'MINE': -0.2006, 'MINE_per_booster': [-0.6666, -0.6147, -0.4096, 0.3428, 0.0358, -0.0627, -0.0569, -0.1727], 'first_test_pass': False, 'verdict': 'STOP'}
+[   51s] done
