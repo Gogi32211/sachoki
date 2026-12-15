@@ -144,6 +144,13 @@ def universe():
             "sector_counts": sector_counts, "bucket_stats": bucket_stats, "sector_stats": sector_stats}
 
 
+@router.get("/inst13f/{ticker}")
+def inst13f_rows(ticker: str, n: int = 12):
+    """13F institutional holders per quarter (Superchart 🏛 13F button; light — reads one parquet)."""
+    import inst13f as _i13
+    return {"ticker": ticker.upper(), "rows": _i13.for_ticker(ticker, max(1, min(n, 60)))}
+
+
 @router.get("/ticker/{ticker}")
 def ticker_detail(ticker: str):
     """Everything the drawer shows: meta + latest bar signals + positions + insider + 13F institutional holders."""

@@ -286,6 +286,16 @@ export default function CodeCandleChart({
   const [showFibMacro, setShowFibMacro] = useState(false)
   const [showFibSwing, setShowFibSwing] = useState(false)
   const fibLinesRef = useRef([])
+  // 🏛 13F institutional holders (SEC 13F, quarterly) — table under the chart. Descriptive only (CROWD_13F_V1 / CROWD_RESID_V1 NULL).
+  const [show13f, setShow13f] = useState(false)
+  const [inst13f, setInst13f] = useState(null)
+  useEffect(() => {
+    if (!show13f || !ticker) { setInst13f(null); return }
+    let dead = false
+    fetch(`/api/journal/inst13f/${encodeURIComponent(ticker)}?n=12`).then(r => r.json())
+      .then(d => { if (!dead) setInst13f(d?.rows || []) }).catch(() => { if (!dead) setInst13f([]) })
+    return () => { dead = true }
+  }, [ticker, show13f])
   // 💠 GEX (options gamma-exposure) level overlay — isolated options module (2026-07-22).
   const [showGex, setShowGex] = useState(false)
   const [gexInfo, setGexInfo] = useState(null)   // {available, regime, atm_iv, ...} for the badge
@@ -2390,6 +2400,15 @@ export default function CodeCandleChart({
                 <span className="text-amber-300">{insiderMarks.length}</span>
               )}
             </div>
+            {/* 🏛 13F — institutional holders per quarter, table under the chart */}
+            <button onClick={() => setShow13f(v => !v)}
+              title="13F institutional holders per quarter: how many 13F filers hold it, share of all 13F filers, quarterly change; public = quarter end + 45 days. Descriptive only."
+              className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${
+                show13f
+                  ? 'bg-sky-900/40 text-sky-200 border-sky-500'
+                  : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+              🏛 13F
+            </button>
             {/* HV/Gann Zone lines toggle */}
             {tf === '1d' && (
               <button onClick={() => setShowZones(v => !v)}
@@ -2568,6 +2587,7 @@ export default function CodeCandleChart({
         </div>
       )}
       {chartBody}
+      {show13f && <Inst13fTable rows={inst13f} ticker={ticker} />}
       {showMT && <MarketTimeChart candles={candlesRef.current} volumes={volsRef.current} tf={tf} tick={dataTick} highlightTime={highlightTime} />}
       {showFooter && (
         <div className="px-4 py-1.5 text-[11px] text-md-on-surface-var border-t border-md-outline-var">
@@ -2727,6 +2747,35 @@ function FullscreenSidePanel({ ticker, hvZones, candles, historyHvTier, historyH
           })}</tbody>
         </table>
       </div>
+    </div>
+  )
+}
+
+
+function Inst13fTable({ rows, ticker }) {
+  const sgn = (v, d = 0) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${Number(v).toFixed(d)}`)
+  const tone = (v) => (v == null ? 'text-md-on-surface-var' : v >= 0 ? 'text-emerald-300' : 'text-rose-300')
+  return (
+    <div className="px-4 py-2 border-t border-md-outline-var text-xs">
+      <div className="flex items-baseline gap-2 mb-1">
+        <span className="font-semibold text-md-on-surface">🏛 13F institutions · {ticker}</span>
+        <span className="text-md-on-surface-var">holders = 13F filers holding it · share = holders / all 13F filers · public = quarter end + 45 d · descriptive only</span>
+      </div>
+      {rows == null ? <div className="text-md-on-surface-var">loading…</div>
+        : rows.length === 0 ? <div className="text-md-on-surface-var">no 13F data for this ticker</div>
+        : <table className="font-mono"><thead><tr className="text-md-on-surface-var">
+            <th className="text-left font-normal pr-4">quarter</th><th className="text-left font-normal pr-4">public</th>
+            <th className="text-right font-normal pr-4">holders</th><th className="text-right font-normal pr-4">Δ</th>
+            <th className="text-right font-normal pr-4">share</th><th className="text-right font-normal">Δ pp</th>
+          </tr></thead><tbody>{rows.map((x, i) => (
+            <tr key={i}>
+              <td className="pr-4">{x.quarter.slice(0, 7)}</td>
+              <td className="pr-4 text-md-on-surface-var">{x.public_from}</td>
+              <td className="pr-4 text-right">{x.holders.toLocaleString()}</td>
+              <td className={`pr-4 text-right ${tone(x.d_holders)}`}>{sgn(x.d_holders)}</td>
+              <td className="pr-4 text-right">{x.share_pct.toFixed(1)}%</td>
+              <td className={`text-right ${tone(x.d_share_pp)}`}>{sgn(x.d_share_pp, 2)}</td>
+            </tr>))}</tbody></table>}
     </div>
   )
 }
