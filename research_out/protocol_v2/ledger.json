@@ -2459,6 +2459,21 @@
   }
  },
  {
+  "dir": "insider_opp_v1",
+  "name": "INSIDER_OPP_V1",
+  "sealed": "2026-12-15",
+  "seal": "0fdaf1e2b26f519f",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "STOP"
+  }
+ },
+ {
   "dir": "iwm_neutral_hist_v1",
   "name": "IWM_NEUTRAL_HIST_V1",
   "sealed": "2026-10-26",
