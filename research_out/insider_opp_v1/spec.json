@@ -1,0 +1,129 @@
+{
+ "name": "INSIDER_OPP_V1",
+ "sealed": "2026-12-15",
+ "protocol": "v3",
+ "question": "Cohen-Malloy-Pomorski split: do OPPORTUNISTIC officer/director open-market buys predict market excess (side +), and opportunistic sells (side \u2212)? Prior NULLs (INSIDER_BUY_V1, INSIDER_HIST_V1) pooled routine and opportunistic insiders.",
+ "data": {
+  "source": "SEC Form 4 (not /A) open-market lines, sec/form345/form345_ps.parquet, filings 2006-01..2026-03-31",
+  "class": "per insider and calendar year Y, from trade months of Y-1..Y-3 (all issuers): ROUTINE = a month traded in all 3 years; OPPORTUNISTIC = traded every one of the 3 years but no common month; else unclassified \u2014 a (year, month) counts for class Y only if first filed before Jan 1 of Y",
+  "event": "filing with buy (P, acquired) or sell (S), value >= $10k, stamped on filing date t; entry next open (Book21)",
+  "join": "cleaned issuer symbol (exchange prefix, .OB/.PK, first of several, '-' \u2192 '.') on t; per (symbol, year) only the issuer CIK with most filings; exact duplicate lines dropped",
+  "universe": "liquid-500 rows",
+  "meta": {
+   "filings_events": 851984,
+   "sym_match_by_year": {
+    "2006": 0.871,
+    "2007": 0.878,
+    "2008": 0.881,
+    "2009": 0.893,
+    "2010": 0.912,
+    "2011": 0.916,
+    "2012": 0.934,
+    "2013": 0.951,
+    "2014": 0.951,
+    "2015": 0.958,
+    "2016": 0.967,
+    "2017": 0.97,
+    "2018": 0.971,
+    "2019": 0.974,
+    "2020": 0.976,
+    "2021": 0.974,
+    "2022": 0.977,
+    "2023": 0.976,
+    "2024": 0.98,
+    "2025": 0.98,
+    "2026": 0.987
+   },
+   "liquid_rows": 2788545,
+   "liquid_rows_2009+": 2170999,
+   "any_buy": 7001,
+   "opp_buy": 1166,
+   "rout_buy": 540,
+   "any_sell": 106718,
+   "opp_sell": 25733,
+   "rout_sell": 28317,
+   "opp_share_of_buys": 0.1665,
+   "opp_share_of_sells": 0.2411,
+   "class_counts_insider_years": {
+    "U": 328624,
+    "O": 47669,
+    "R": 27323
+   },
+   "data_end_filing": "2026-03-31",
+   "dup": 0,
+   "opp_buy_by_year": {
+    "2009": 69,
+    "2010": 60,
+    "2011": 60,
+    "2012": 46,
+    "2013": 93,
+    "2014": 76,
+    "2015": 94,
+    "2016": 75,
+    "2017": 59,
+    "2018": 73,
+    "2019": 87,
+    "2020": 83,
+    "2021": 60,
+    "2022": 81,
+    "2023": 66,
+    "2024": 38,
+    "2025": 35,
+    "2026": 11
+   }
+  }
+ },
+ "cell": "day x ATR quintile x price band x r60 tercile within day (3 = unknown); control rows: no officer/director buy (H1) / sell (H2) filed that day; >= 3",
+ "outcome": "Book21 market_excess M (%)",
+ "windows": {
+  "MINE": [
+   "2009-01-02",
+   "2015-12-31"
+  ],
+  "VERIFY": [
+   "2016-01-04",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-03-31"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": 1
+  },
+  "H2": {
+   "side": -1
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap over days (mean 20) + day bootstrap, 5000"
+ },
+ "first_test": "(a) opportunistic share of buys/sells (MINE+VERIFY) > 0.85 \u2192 STOP; (b) MINE H1 < +0.25 / H2 > \u22120.25 \u2192 STOP",
+ "bar_numbers": {
+  "overlap_max": 0.85,
+  "first_test": 0.25,
+  "supported": 0.19,
+  "weak": 0.1
+ },
+ "bar": "SUPPORTED = VERIFY claimed side >= 0.19, block bound beyond 0, beyond placebo p95/p5 (200 within-day permutations). WEAK = >= 0.10 and day bound beyond 0. Else NULL.",
+ "n_placebo": 200,
+ "descriptive": [
+  "HOLDOUT 2022-26Q1",
+  "routine and all-insider arms",
+  "by year / band",
+  "median",
+  "plain % 1/5/10/20/60 d",
+  "10-bar \u00b11 ATR"
+ ],
+ "known_weakness": "Opportunistic buys on liquid-500 are rare (~60-90 a year); the insider data ends 2026-03-31 (HOLDOUT short). The INSIDER family was tested twice (pooled) \u2014 this split is the only new element. MINE H1 n \u2248 440, SE \u2248 0.57 pp: the +0.25 first-test bar is \u2248 0.4 SE (close to a coin flip).",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "insider_opp_v1/data/rows.parquet": "1cf933d99f083545",
+  "insider_opp_v1/features.py": "bc1e79ac912ac941",
+  "insider_opp_v1/test.py": "3a0a35ff6a368ae3"
+ },
+ "windows_note": "HOLDOUT is purged to horizon end <= 2026-03-31, so its events end around 2025-12",
+ "review": "independent review 2026-12-15: no blocker; applied \u2014 no late-filing leak in classes, symbol cleaning + issuer-CIK guard, duplicate lines dropped; HOLDOUT end and MINE power labelled"
+}
