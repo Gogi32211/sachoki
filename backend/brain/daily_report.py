@@ -36,6 +36,15 @@ LOGS = os.path.expanduser("~/Library/Logs")
 DATA = os.path.join(ROOT, "data")
 
 
+
+def _eligible_today(as_of):
+    """How many candidates the rule book saw on the paper loop's session (full_candidates.json, same as_of).
+    summary.candidates is n_allocated, which reads 0 on a day the slots are full; this keeps the eligible count visible."""
+    fc = _j(os.path.join(OUT, "full_candidates.json"), {})
+    if not as_of or fc.get("as_of") != as_of:
+        return None
+    return fc.get("n", len(fc.get("candidates") or []))
+
 def _j(path, default):
     try:
         with open(path) as f:
@@ -384,8 +393,11 @@ def main() -> None:
     summary = [{"as_of": today, "db_session": dmax, "status": status, "equity": equity, "start_capital": start,
                 "realized": realized, "unrealized": round(unreal, 2), "open_positions": len(pos), "closed_trades": len(closed),
                 "wins": sum(1 for t in closed if t["pnl"] > 0), "candidates": take.get("n_allocated"),
+                "eligible": _eligible_today(take.get("as_of")),   # rule-book candidates incl. slot-blocked (full_candidates.json)
                 "taken_today": len(take.get("taken", []) or []), "orders_placed": len(take.get("placed", []) or []),
-                "full_equity": full_acct.get("equity"), "full_open": full_acct.get("open_positions"),
+                # 2026-12-15: MTM like STRICT's equity / compare / history (account_state's "equity" is realized-only)
+                "full_equity": full_acct.get("equity_mtm", full_acct.get("equity")),
+                "full_equity_realized": full_acct.get("equity"), "full_open": full_acct.get("open_positions"),
                 "full_closed": full_acct.get("n_closed"), "full_realized": full_acct.get("realized_pnl"),
                 "full_decisions_today": len(full_today),
                 "closed_current": sum(1 for t in closed if t["book"] == "current"),   # realized counts these only

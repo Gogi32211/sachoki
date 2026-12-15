@@ -210,6 +210,13 @@ the user's explicit yes — put the question in the notes and skip to the next i
   excluded; a generic first name word (Canadian, American, United, First, National …) needs the second word too. Verified on
   today's 20 candidates: CNI 12 → none, CP 12 → 47 (its real Q3 line, older than the feed → no note); VEEV 12-03 test line still 1 d,
   FBIZ / UFCS result lines still match, CGNX's line in AME's feed ignored. Today's CNI downsize stands (its feed date IS missing).
+- [x] 2026-12-15 — **summary.full_equity was realized-only while every other equity is marked to market** (found by the
+  routine). Evidence: today's summary said FULL 9,546.33 (start + realized) next to STRICT 9,706.94 (MTM), while compare.json /
+  history.json showed FULL 9,388.50 (MTM) — the summary over-stated FULL by the open loss (−157.83). Also `candidates` is
+  n_allocated, so the summary read "0 candidates" on a day the rule book saw 20 (all blocked by full slots). Fix
+  (brain/daily_report.py, report-only): `full_equity` = account_state's `equity_mtm` (realized kept as `full_equity_realized`);
+  new `eligible` = full_candidates.json `n` when its as_of equals the paper loop's. Verified: full_equity 9,388.5 = compare row,
+  eligible 20, candidates 0. No other reader of full_equity in backend/ or frontend/.
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate
