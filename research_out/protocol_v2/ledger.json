@@ -1123,6 +1123,21 @@
   }
  },
  {
+  "dir": "crowd_13f_v1",
+  "name": "CROWD_13F_V1",
+  "sealed": "2026-12-15",
+  "seal": "697ae9016f0f3e5a",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "NULL"
+  }
+ },
+ {
   "dir": "curve_v1",
   "name": "curve_v1",
   "sealed": "",
@@ -3932,6 +3947,18 @@
   }
  },
  {
+  "dir": "rs_atr_v1",
+  "name": "RS_ATR_V1",
+  "sealed": "2026-12-15",
+  "seal": "06818287f0d050b9",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "source": "none",
+  "verdicts": {}
+ },
+ {
   "dir": "rs_dr_default_fwd_v1",
   "name": "RS_DR_DEFAULT_FWD_V1",
   "sealed": "2026-11-04",
@@ -5300,6 +5327,28 @@
    "B1": "NULL",
    "A2": "PASS",
    "A3": "PASS"
+  }
+ },
+ {
+  "dir": "universal_booster_v1",
+  "name": "UNIVERSAL_BOOSTER_V1",
+  "sealed": "2026-12-15",
+  "seal": "6961fecda745378e",
+  "k": 9,
+  "n_verdicts": 9,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "boosters.B1": "STOP",
+   "boosters.B2": "STOP",
+   "boosters.B3": "STOP",
+   "boosters.B4": "STOP",
+   "boosters.B5": "STOP",
+   "boosters.B6": "STOP",
+   "boosters.B7": "STOP",
+   "boosters.B8": "STOP",
+   "H9": "STOP"
   }
  },
  {

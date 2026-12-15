@@ -1,0 +1,4 @@
+[   41s] events 23715 | ok 22791 | H1 1429 | TOP 4461 | by window {'MINE': 11287, 'VERIFY': 6835, 'HOLDOUT': 4669} 
+[   41s] H1 {'side': -1, 'MINE': 0.061, 'n_MINE': 435, 'first_test_pass': False, 'verdict': 'STOP', 'VERIFY_descriptive_not_a_verdict': 0.0023, 'HOLDOUT_descriptive': 1.0774}
+[   42s] H2 {'side': 1, 'MINE': 0.5686, 'n_MINE': 2167, 'first_test_pass': True, 'VERIFY': 0.3753, 'n_VERIFY': 1354, 'event_days': 15, 'block_bound': -1.1562, 'day_bound': -1.6183, 'placebo': {'mean': 0.0095, 'sd': 0.4962, 'p95_claimed_side': 0.8513}, 'verdict': 'NULL', 'HOLDOUT_descriptive': 3.3278}
+[   42s] done
