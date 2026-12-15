@@ -1138,6 +1138,20 @@
   }
  },
  {
+  "dir": "crowd_resid_v1",
+  "name": "CROWD_RESID_V1",
+  "sealed": "2026-12-15",
+  "seal": "2fa21823380ec75d",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "verdict": "NULL"
+  }
+ },
+ {
   "dir": "curve_v1",
   "name": "curve_v1",
   "sealed": "",

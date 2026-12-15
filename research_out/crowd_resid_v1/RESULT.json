@@ -1,0 +1,141 @@
+{
+ "seal": "2fa21823380ec75d",
+ "dry": false,
+ "overlap_TOP_momentum": 0.6352,
+ "overlap_rest_momentum": 0.405,
+ "uncontrolled_POOL_rsknown_pool": 0.6396,
+ "controlled_POOL": 0.354,
+ "n": 2544,
+ "note_MINE_VERIFY": "each purged separately: events whose horizon crosses 2019-12-31 are in POOL only",
+ "controlled_MINE": 0.3122,
+ "controlled_VERIFY": 0.2097,
+ "first_test_a_pass": true,
+ "first_test_b_pass": true,
+ "event_days": 40,
+ "block_bound": -0.234,
+ "day_bound": -0.2871,
+ "placebo": {
+  "mean": 0.0293,
+  "sd": 0.2818,
+  "p95": 0.4494
+ },
+ "verdict": "NULL",
+ "HOLDOUT_descriptive": 2.4686,
+ "HOLDOUT_uncontrolled": 3.3936,
+ "by_year": {
+  "2013": [
+   1.361,
+   69
+  ],
+  "2014": [
+   -0.154,
+   228
+  ],
+  "2015": [
+   0.655,
+   230
+  ],
+  "2016": [
+   0.834,
+   287
+  ],
+  "2017": [
+   -0.679,
+   285
+  ],
+  "2018": [
+   1.626,
+   243
+  ],
+  "2019": [
+   0.202,
+   283
+  ],
+  "2020": [
+   -0.125,
+   257
+  ],
+  "2021": [
+   -2.471,
+   255
+  ],
+  "2022": [
+   1.525,
+   204
+  ],
+  "2023": [
+   2.679,
+   203
+  ]
+ },
+ "by_band": {
+  "0": 1.227,
+  "1": 0.378,
+  "2": 0.309
+ },
+ "by_momentum": {
+  "r60t0_rs0": [
+   0.482,
+   538
+  ],
+  "r60t1_rs0": [
+   0.838,
+   457
+  ],
+  "r60t1_rs1": [
+   0.189,
+   411
+  ],
+  "r60t2_rs0": [
+   -0.186,
+   194
+  ],
+  "r60t2_rs1": [
+   0.293,
+   935
+  ]
+ },
+ "cells_used_share": 0.7041,
+ "cells_used_share_by_momentum": {
+  "r60t0_rs0": 0.706,
+  "r60t0_rs1": 0.058,
+  "r60t1_rs0": 0.822,
+  "r60t1_rs1": 0.653,
+  "r60t2_rs0": 0.614,
+  "r60t2_rs1": 0.782,
+  "r60t3_rs0": 0.0,
+  "r60t3_rs1": 0.0
+ },
+ "descriptive_plain": {
+  "TOP": {
+   "n": 4512,
+   "1d_mean%": 0.017,
+   "1d_up%": 51.4,
+   "5d_mean%": -0.403,
+   "5d_up%": 51.4,
+   "10d_mean%": 0.683,
+   "10d_up%": 55.7,
+   "20d_mean%": -0.197,
+   "20d_up%": 50.6,
+   "60d_mean%": 2.635,
+   "60d_up%": 55.6,
+   "10bar_up_first%": 48.2,
+   "10bar_down_first%": 47.9
+  },
+  "rest": {
+   "n": 17904,
+   "1d_mean%": 0.009,
+   "1d_up%": 48.8,
+   "5d_mean%": -0.417,
+   "5d_up%": 49.4,
+   "10d_mean%": 0.215,
+   "10d_up%": 53.8,
+   "20d_mean%": -0.544,
+   "20d_up%": 50.2,
+   "60d_mean%": 1.47,
+   "60d_up%": 54.7,
+   "10bar_up_first%": 46.7,
+   "10bar_down_first%": 48.9
+  }
+ }
+}
