@@ -1,0 +1,49 @@
+{
+ "name": "AR_031_LAST_HOUR_INSTITUTIONAL_FLOW",
+ "sealed": "2026-12-15",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I052",
+ "question": "Does the persistence of the LAST-30-MINUTE return over 21 sessions (closing-flow drift, t-like Σ/√Σ²) rank next-60-bar Book excess: bottom decile (persistent closing selling) under-performs, top decile (persistent closing buying) out-performs?",
+ "mechanism": "Institutions execute near the close (VWAP/close benchmarks, index and fund flows, MOC orders) while retail trades the open and midday. A stock that keeps being sold in the last 30 minutes for weeks is being distributed by institutions to the less-informed holders; persistent closing buying is accumulation. Retail holders lose as the institutional supply/demand continues. Persists because the closing-flow imbalance is invisible on daily bars.",
+ "source": "Bogousslavsky & Muravyev (2023) 'Who trades at the close? Implications for price discovery and liquidity'; Gao, Han, Li & Zhou (2018) JFE 'Market intraday momentum'; Lou, Polk & Skouras (2019) JFE tug of war (citations from memory)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/hist_1h.duckdb (bars, 7 bins/day, 7th = 15:30-16:00 ET; read-only)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d for Book21 eligibility)"
+ ],
+ "features": "Per raw symbol and full session day (exactly 7 1h bins spanning 6 h; half-days skipped): LH = ln(close_bin7 / close_bin6) = last-30-minute return. Over the last 21 valid days (span ≤ 35 calendar days, no |LH| > 0.2): LHT = Σ21 LH / sqrt(Σ21 LH²). Daily deciles within the liquid cross-section (stitched close ≥ 8, close·avg_vol_20d ≥ 3 M, ≥ 200 names), ties by sym. Within-day ratios only (no corp-action basis issue); backward windows only.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_LH_BOTTOM": {
+    "side": -1,
+    "definition": "LHT bottom decile of the day (persistent last-30-min selling = institutional distribution) → veto"
+   },
+   "H2_LH_TOP": {
+    "side": 1,
+    "definition": "LHT top decile of the day (persistent last-30-min buying = accumulation) → booster"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "c10b43c33c3e039224476c1621f4b0fac2d3ae608c219c219b90d6e9c8e25edd",
+ "events_sha256": "e502b5d449622ca0b91107ca839b29b67d7edc8cb041beb79b8c649c8feb6f53",
+ "contract": "PASS 2026-12-15 22:10 causality {'cut': '2010-06-30', 'full_before_cut': 720040, 'until_before_cut': 720040, 'only_full': 0, 'only_until': 0}",
+ "critic": "2026-12-15 ACCEPTED: grep last hour/smart money/closing auction/intraday momentum/Bogousslavsky across research_out SPEC/py/LEDGER → only fake_break_ltf / t6_h1rs / pivot_ltf / morning_fwd (unrelated LTF shape work). Not a knob of AR_001 tug (overnight vs whole-session): this isolates the last 30 min INSIDE the session; pre-seal overlap (counts only, no outcomes) LH_BOTTOM∩TUG_TOP 13.6 % and LH_TOP∩TUG_BOTTOM 16.6 % of arm events vs 10 % random = weak association. Design choices fixed pre-seal: 1h store's 7th bin is 15:30-16:00 (no true last-hour bin without the 15m store) → last 30 min, as in Gao et al. / B-M; scale-free t-form so the sort is not a volatility sort; the card's 'minus rest-of-session' leg dropped because Σ rest ≈ AR_001's intraday leg (would re-create the tug sort). Daily formation (≈ 4.5k days, ~1 M events/arm). Caveat: 1h bins are built from trades, closing-auction print may sit outside bin 7."
+}
