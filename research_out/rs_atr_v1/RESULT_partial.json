@@ -1,0 +1,65 @@
+{
+ "coverage_by_tercile": {
+  "MINE": {
+   "0": {
+    "rs21_rows": 103101,
+    "scored": 89977
+   },
+   "1": {
+    "rs21_rows": 103813,
+    "scored": 87267
+   },
+   "2": {
+    "rs21_rows": 86898,
+    "scored": 64218
+   }
+  },
+  "VERIFY": {
+   "0": {
+    "rs21_rows": 154417,
+    "scored": 141912
+   },
+   "1": {
+    "rs21_rows": 79181,
+    "scored": 65232
+   },
+   "2": {
+    "rs21_rows": 55992,
+    "scored": 37705
+   }
+  },
+  "HOLDOUT": {
+   "0": {
+    "rs21_rows": 45828,
+    "scored": 41545
+   },
+   "1": {
+    "rs21_rows": 45655,
+    "scored": 42213
+   },
+   "2": {
+    "rs21_rows": 37756,
+    "scored": 33997
+   }
+  }
+ },
+ "seal": "06818287f0d050b9",
+ "dry": false,
+ "atr_cuts": [
+  0.02263,
+  0.03469
+ ],
+ "ret60_cuts": [
+  -0.0225,
+  0.1044
+ ],
+ "MINE": {
+  "low": 0.1659,
+  "mid": 0.8895,
+  "high": -0.3476,
+  "H1": -0.5136,
+  "n_high": 64218,
+  "n_low": 89977
+ },
+ "first_test_pass": false
+}

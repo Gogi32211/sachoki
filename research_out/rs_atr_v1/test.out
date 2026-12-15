@@ -1,0 +1,4 @@
+[   41s] rows 2079783 | ok 2035255 | rs21 share 0.35 | atr cuts [0.0226 0.0347] 
+[   41s] MINE {'low': 0.1659, 'mid': 0.8895, 'high': -0.3476, 'H1': -0.5136, 'n_high': 64218, 'n_low': 89977} | first test False
+[   41s] verdicts STOP STOP None None None
+[   41s] done

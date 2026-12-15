@@ -1,0 +1,137 @@
+{
+ "coverage_by_tercile": {
+  "MINE": {
+   "0": {
+    "rs21_rows": 103101,
+    "scored": 89977
+   },
+   "1": {
+    "rs21_rows": 103813,
+    "scored": 87267
+   },
+   "2": {
+    "rs21_rows": 86898,
+    "scored": 64218
+   }
+  },
+  "VERIFY": {
+   "0": {
+    "rs21_rows": 154417,
+    "scored": 141912
+   },
+   "1": {
+    "rs21_rows": 79181,
+    "scored": 65232
+   },
+   "2": {
+    "rs21_rows": 55992,
+    "scored": 37705
+   }
+  },
+  "HOLDOUT": {
+   "0": {
+    "rs21_rows": 45828,
+    "scored": 41545
+   },
+   "1": {
+    "rs21_rows": 45655,
+    "scored": 42213
+   },
+   "2": {
+    "rs21_rows": 37756,
+    "scored": 33997
+   }
+  }
+ },
+ "seal": "06818287f0d050b9",
+ "dry": false,
+ "atr_cuts": [
+  0.02263,
+  0.03469
+ ],
+ "ret60_cuts": [
+  -0.0225,
+  0.1044
+ ],
+ "MINE": {
+  "low": 0.1659,
+  "mid": 0.8895,
+  "high": -0.3476,
+  "H1": -0.5136,
+  "n_high": 64218,
+  "n_low": 89977
+ },
+ "first_test_pass": false,
+ "verdict_H1": "STOP",
+ "verdict_H2": "STOP",
+ "VERIFY_descriptive_not_a_verdict": {
+  "low": 0.3444,
+  "mid": 0.2689,
+  "high": 0.9145,
+  "H1": 0.5701,
+  "n_high": 37705,
+  "n_low": 141912
+ },
+ "HOLDOUT": {
+  "low": 1.0765,
+  "mid": 1.1657,
+  "high": 3.0162,
+  "H1": 1.9396,
+  "n_high": 33997,
+  "n_low": 41545
+ },
+ "descriptive_plain_2004_21": {
+  "rs21_lowATR": {
+   "n": 254321,
+   "1d_mean%": 0.032,
+   "1d_up%": 51.9,
+   "5d_mean%": 0.151,
+   "5d_up%": 54.5,
+   "10d_mean%": 0.317,
+   "10d_up%": 55.9,
+   "20d_mean%": 0.568,
+   "20d_up%": 57.3,
+   "10bar_up_first%": 51.1,
+   "10bar_down_first%": 45.0
+  },
+  "ctrl_lowATR": {
+   "n": 404622,
+   "1d_mean%": 0.028,
+   "1d_up%": 51.2,
+   "5d_mean%": 0.108,
+   "5d_up%": 52.9,
+   "10d_mean%": 0.234,
+   "10d_up%": 54.0,
+   "20d_mean%": 0.398,
+   "20d_up%": 55.1,
+   "10bar_up_first%": 50.7,
+   "10bar_down_first%": 46.3
+  },
+  "rs21_highATR": {
+   "n": 142577,
+   "1d_mean%": 0.049,
+   "1d_up%": 50.5,
+   "5d_mean%": 0.211,
+   "5d_up%": 51.5,
+   "10d_mean%": 0.503,
+   "10d_up%": 52.1,
+   "20d_mean%": 1.172,
+   "20d_up%": 53.0,
+   "10bar_up_first%": 49.3,
+   "10bar_down_first%": 47.5
+  },
+  "ctrl_highATR": {
+   "n": 293478,
+   "1d_mean%": 0.031,
+   "1d_up%": 49.7,
+   "5d_mean%": 0.127,
+   "5d_up%": 50.7,
+   "10d_mean%": 0.304,
+   "10d_up%": 51.7,
+   "20d_mean%": 0.752,
+   "20d_up%": 52.5,
+   "10bar_up_first%": 48.2,
+   "10bar_down_first%": 47.4
+  }
+ }
+}
