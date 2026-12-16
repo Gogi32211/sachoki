@@ -1,0 +1,133 @@
+{
+ "seal": "2eb96fae59ab08ef",
+ "dry": false,
+ "H1": {
+  "MINE": 0.00156,
+  "first_test_pass": false,
+  "years_pos_MV": "10/17",
+  "verdict": "STOP",
+  "VERIFY_descriptive_not_a_verdict": 0.00107,
+  "HOLDOUT_descriptive": -0.00285,
+  "by_year": {
+   "2005": -0.0008,
+   "2006": -0.0007,
+   "2007": 0.0038,
+   "2008": -0.0075,
+   "2009": 0.0079,
+   "2010": 0.005,
+   "2011": 0.0,
+   "2012": 0.0049,
+   "2013": 0.0049,
+   "2014": 0.0062,
+   "2015": 0.0097,
+   "2016": 0.0049,
+   "2017": 0.0024,
+   "2018": -0.0017,
+   "2019": 0.0023,
+   "2020": -0.0078,
+   "2021": -0.0115,
+   "2022": -0.0059,
+   "2023": -0.0034,
+   "2024": -0.0049,
+   "2025": 0.0003,
+   "2026": 0.0015
+  },
+  "spread_top_bottom_decile_bp": {
+   "MINE": 2.99,
+   "VERIFY": 0.07,
+   "HOLDOUT": -2.32
+  },
+  "IC_by_band_MV": {
+   "0": 0.00647,
+   "1": 0.00151,
+   "2": 0.00128
+  },
+  "raw_dpct_IC": {
+   "MINE": -0.00183,
+   "VERIFY": -0.001,
+   "HOLDOUT": -0.00341
+  },
+  "candle_dpct_IC": {
+   "MINE": -0.00539,
+   "VERIFY": -0.00138,
+   "HOLDOUT": -0.00101
+  }
+ },
+ "H2": {
+  "MINE": 0.00472,
+  "first_test_pass": false,
+  "years_pos_MV": "14/17",
+  "verdict": "STOP",
+  "VERIFY_descriptive_not_a_verdict": 0.00702,
+  "HOLDOUT_descriptive": -0.00204,
+  "by_year": {
+   "2005": 0.0048,
+   "2006": 0.0005,
+   "2007": -0.0018,
+   "2008": 0.003,
+   "2009": 0.0031,
+   "2010": 0.0054,
+   "2011": 0.0083,
+   "2012": 0.0145,
+   "2013": 0.0108,
+   "2014": 0.0079,
+   "2015": 0.016,
+   "2016": 0.0147,
+   "2017": 0.0114,
+   "2018": 0.0041,
+   "2019": 0.0048,
+   "2020": -0.0048,
+   "2021": -0.0019,
+   "2022": -0.0077,
+   "2023": -0.002,
+   "2024": -0.0074,
+   "2025": 0.0014,
+   "2026": 0.0111
+  },
+  "spread_top_bottom_decile_bp": {
+   "MINE": 3.91,
+   "VERIFY": 2.97,
+   "HOLDOUT": -0.87
+  },
+  "IC_by_band_MV": {
+   "0": 0.00459,
+   "1": 0.00611,
+   "2": 0.00863
+  },
+  "raw_dpct_IC": {
+   "MINE": 0.0019,
+   "VERIFY": 0.00424,
+   "HOLDOUT": 0.001
+  },
+  "candle_dpct_IC": {
+   "MINE": 0.00116,
+   "VERIFY": 0.00238,
+   "HOLDOUT": 0.00455
+  }
+ },
+ "overnight_IC_descriptive": {
+  "MINE": -0.00425,
+  "VERIFY": -0.01686,
+  "HOLDOUT": -0.00033
+ },
+ "overnight_spread_bp": {
+  "MINE": -0.89,
+  "VERIFY": -1.79,
+  "HOLDOUT": 0.42
+ },
+ "extreme_rows_r3_mean_%": {
+  "hidden_buy_z>=2_MINE": 0.043,
+  "hidden_buy_z>=2_VERIFY": 0.062,
+  "hidden_buy_z>=2_HOLDOUT": 0.001,
+  "hidden_sell_z<=-2_MINE": 0.047,
+  "hidden_sell_z<=-2_VERIFY": 0.025,
+  "hidden_sell_z<=-2_HOLDOUT": 0.089,
+  "all_MINE": 0.037,
+  "all_VERIFY": 0.102,
+  "all_HOLDOUT": 0.099
+ },
+ "final": {
+  "H1": "STOP",
+  "H2": "STOP"
+ }
+}
