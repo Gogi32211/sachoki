@@ -1,0 +1,97 @@
+{
+ "name": "RESID_DELTA_SHORT_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "Does residual 1m volume delta (hidden buying/selling not explained by the day's candle) at the close of t rank the next 1-3 sessions? Claimed +: hidden buying → higher. H1: 3 sessions o[t+1]→c[t+3]; H2: 1 session o[t+1]→c[t+1]. Executable entry at the next open.",
+ "origin": "user 2026-12-16 after RESID_DELTA_V1 0/2 at the 60-day Book horizon — horizon mismatch (delta is minute information). Literature: daily order imbalance continues next day (Chordia & Subrahmanyam 2004). Short horizon never examined.",
+ "data": {
+  "signal": "resid_z from resid_delta_v1/build.py --l500 (TV intrabar polarity on Massive 1m, regular session; residual vs causal 250-day OLS on candle features)",
+  "universe": "liquid-500 EVAL rows",
+  "meta": {
+   "rows": 2614457,
+   "dup_row": 0,
+   "syms": 2727,
+   "d_min": "2004-09-29",
+   "d_max": "2026-10-02",
+   "names_per_day_median": 480,
+   "rows_by_year": {
+    "2004": 29461,
+    "2005": 119144,
+    "2006": 118529,
+    "2007": 118947,
+    "2008": 121619,
+    "2009": 122147,
+    "2010": 123105,
+    "2011": 121622,
+    "2012": 120338,
+    "2013": 120887,
+    "2014": 120670,
+    "2015": 121418,
+    "2016": 122549,
+    "2017": 121538,
+    "2018": 120117,
+    "2019": 119758,
+    "2020": 116819,
+    "2021": 113618,
+    "2022": 118097,
+    "2023": 119326,
+    "2024": 118112,
+    "2025": 116805,
+    "2026": 69831
+   }
+  }
+ },
+ "outcome": "Book21 stitched frame, same chain: r3 = c[t+3]/o[t+1] − 1, r1 = c[t+1]/o[t+1] − 1; valid = liquid, t+3 in chain, no bad-print window, |log r| ≤ 0.7",
+ "statistic": "daily Spearman rank IC over the day's rows (≥ 50 names) — cross-sectional, market move removed",
+ "windows": {
+  "MINE": [
+   "2005-01-03",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-02"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": 1,
+   "y": "r3"
+  },
+  "H2": {
+   "side": 1,
+   "y": "r1"
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap of daily IC (mean 20) + day bootstrap, 5000",
+  "alpha_note": "0.025 = 0.05 / k (k = 2), one-sided, per hypothesis"
+ },
+ "first_test": "each H separately: MINE mean IC < +0.01 → STOP",
+ "bar_numbers": {
+  "first_test": 0.01,
+  "supported": 0.01,
+  "weak": 0.005
+ },
+ "bar": "SUPPORTED = VERIFY IC ≥ 0.01 & MINE > 0 & block bound > 0 & ≥ 12 of the 2005-21 years positive. WEAK = VERIFY ≥ 0.005 & day bound > 0. Else NULL.",
+ "descriptive": [
+  "HOLDOUT 2022-26 (short horizon unseen; 6-ticker 2025-26 charts seen)",
+  "IC of raw 1m delta share and of our candle delta",
+  "overnight c[t]→o[t+1] IC (NOT executable from a close signal)",
+  "top−bottom decile spread bp/day vs ~10 bp round trip",
+  "years, price bands, |z| ≥ 2 rows"
+ ],
+ "known_weakness": "r3 overlaps across consecutive days (block bootstrap). 1m data stores were fetched split-adjusted Oct 2026; frame is the Book21 stitched frame (close agreement checked in RESID_DELTA_V1 review: median ratio 1.0000). Short-horizon reversal (bid-ask bounce) works against continuation at 1 day; H2 entry at the open avoids the close print. H2 uses the same valid rows as H1 (t+3 inside the chain, r3 filter). t+1 = next frame bar of the chain (rare missing bars stretch the horizon). Decile spread is descriptive and not restricted to ≥ 50-name days.",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "resid_delta_short_v1/data/rows.parquet": "3b9af28fa23f4b1e",
+  "resid_delta_short_v1/features.py": "8c54f4c40913953a",
+  "resid_delta_short_v1/test.py": "b81465963ceb2baf",
+  "resid_delta_v1/data/l500_daily.parquet": "3c01e9a85089e3c8"
+ },
+ "review": "independent review 2026-12-16: no blocker (timing: 1m ET session = frame day; OLS excludes t; outcome indices, purge, daily_ic verified against pandas Spearman on synthetic data). Applied: explicit ('rs','rr') label; α note; H2 shares H1's valid rows; t+1 = next chain bar."
+}
