@@ -1,0 +1,110 @@
+{
+ "name": "STOCH2_W_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "On weekly bars, is the SECOND Stoch RSI (3,3,14,14) up-cross — previous up-cross from oversold (K min < 30) ≤ 16 weeks earlier and price's 6-week low not lower than at that cross — better than other weekly up-crosses: in money (H1, Book21 market excess) and in reaching +10 % before the 6-week-low stop within 130 sessions (H2, the user's target)?",
+ "origin": "user's CRM weekly charts 2026-12-16 (arrows 2016-12/2017-01, 2017-07/08, 2021-04/05, 2022-11/2023-01). Descriptive CRM check (1 ticker): second-follow 63 % hit +10 % before stop vs 49-56 % other crosses; any CRM week reaches +10 % in 26 w 80 % without a stop.",
+ "data": {
+  "bars": "Book21 stitched daily → weekly per chain, stamped on the week's last session; entry next open",
+  "indicator": "Stoch RSI 3,3,14,14 on weekly Wilder RSI 14 (osc3_w_v1 kernel)",
+  "universe": "liquid-500 EVAL week-end rows ONLY — non-liquid names deliberately left unseen for a later confirmation study (user 2026-12-16)",
+  "meta": {
+   "weekly_bars": 6907150,
+   "chains": 21269,
+   "crosses_liquid": 67037,
+   "tickers": 2223,
+   "d_min": "2004-06-18",
+   "d_max": "2026-09-25",
+   "dup_tk_d": 0,
+   "n_arm": 19393,
+   "n_ctl": 47644,
+   "n_div1": 7685,
+   "arm_by_year": {
+    "2004": 391,
+    "2005": 821,
+    "2006": 1003,
+    "2007": 988,
+    "2008": 671,
+    "2009": 867,
+    "2010": 1138,
+    "2011": 895,
+    "2012": 682,
+    "2013": 1110,
+    "2014": 965,
+    "2015": 918,
+    "2016": 823,
+    "2017": 948,
+    "2018": 835,
+    "2019": 941,
+    "2020": 708,
+    "2021": 925,
+    "2022": 666,
+    "2023": 916,
+    "2024": 927,
+    "2025": 715,
+    "2026": 540
+   }
+  }
+ },
+ "cell": "day × ATR half × r60 tercile among the day's arm+ctl rows; ≥ 2 control rows",
+ "outcome": {
+  "H1": "Book21 market_excess M (%)",
+  "H2": "hit10 = +10 % above entry open before low ≤ stop (6-week low) within 130 sessions; same-session both = stop; path inside the window (pp)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-02"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": 1,
+   "arm": "arm",
+   "control": "ctl"
+  },
+  "H2": {
+   "side": 1,
+   "arm": "arm",
+   "control": "ctl"
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap over days (mean 20) + day bootstrap, 5000"
+ },
+ "first_test": "gates both: MINE H1 x(arm) < +0.25 → STOP",
+ "bar_numbers": {
+  "first_test": 0.25,
+  "supported": 0.19,
+  "weak": 0.1,
+  "supported_hit_pp": 5.0,
+  "weak_hit_pp": 2.5
+ },
+ "bar": "SUPPORTED = VERIFY ≥ bar, MINE > 0, block bound > 0, VERIFY beyond placebo p95 (200 within-day label shuffles). WEAK = ≥ weak and day bound > 0. Else NULL. H1 bar 0.19, H2 bar 5.0 pp (weak 2.5).",
+ "n_placebo": 200,
+ "descriptive": [
+  "HOLDOUT 2022-26",
+  "div1 (arrow 1, price divergence) vs other controls",
+  "by year / band / median",
+  "plain % 5/20/60/130",
+  "hit10 %, MFE130",
+  "10-bar ±1 ATR"
+ ],
+ "known_weakness": "The arm is common (29 % of liquid up-crosses) and fires repeatedly in uptrends (e.g. CRM 2018) — it is the rule as the user described it ('on the others price follows'). Weekly crosses overlap the 60-bar Book horizon; block bootstrap handles dependence. hit10 ignores what happens after the stop (re-entries). CRM examples (2016-23) were seen — 1 of ~2,200 tickers. Prior: OSC3_W_V1 (weekly oscillator turns incl. Stoch K×D) 0/2, HIDDEN_DIV_V1 0/4, RSI_CCI_DIV_V1 0/6. H2 depends mechanically on the stop distance (the arm requires a higher 6-week low, which is the stop) — median (close − stop)/ATR per group is reported. H2 drops chains ending within 130 sessions (delistings) for both arms. gap ≤ 16 counts weekly bars (stretches over data gaps).",
+ "warn_answers": "contract WARN right-censoring (130 sessions after 2024-03): H2 path must end inside the window; H1 uses bk.in_window + bk.ok.",
+ "review": "independent review 2026-12-16: no blocker. Fixed: DRY run now masks MFE / 10-bar descriptives (real outcomes) — the earlier DRY descriptives were deleted unread; added stop-distance-in-ATR descriptive + known_weakness lines (H2 stop confound, delisting drop, bar-count gap).",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "stoch2_w_v1/data/rows.parquet": "d38f9bd0c7d8bf41",
+  "stoch2_w_v1/features.py": "3d0595b686b0c28a",
+  "stoch2_w_v1/test.py": "dfb0e9289d6bb87a"
+ }
+}
