@@ -342,7 +342,7 @@ export const V4_WEIGHTS = {
   d_blast_bull: 5,  // ΔΔ↑  [was 0 — bull +5, 2026-10-07]
   d_surge_bull: 5,  // Δ↑  [was 0 — bull +5, 2026-10-07]
   d_strong_bull: 5,  // B/S↑  [was 0 — bull +5, 2026-10-07]
-  d_absorb_bull: 5,  // Ab↑
+  d_absorb_bull: 0,  // Ab↑  [was 5 — removed 2026-12-16, DELTA_SIG_V1 NULL]
   d_spring: 0,  // dSPR  [was 5 — AND: = AND of 5 signals (fires on 100% of their joint bars): _l5_any, d_absorb_bull, d_div_bull]
   d_div_bull: 5,  // T↓  [was 0 — bull +5, 2026-10-07]
   d_vd_div_bull: 5,  // NS  [was 0 — bull +5, 2026-10-07]

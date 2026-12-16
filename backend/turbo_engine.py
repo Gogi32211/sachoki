@@ -429,7 +429,7 @@ def _calc_turbo_score(r: dict, profile: str = "sp500") -> float:
     if r.get("d_blast_bull"):        dlt += 5   # Avg3=2.46
     elif r.get("d_surge_bull"):      dlt += 5   # Avg3=2.43 (RAISE 4→5)
     if r.get("d_strong_bull"):       dlt += 4   # Avg3=2.03 (RAISE 2→4)
-    if r.get("d_absorb_bull"):       dlt += 6   # Avg3=2.99 #3 overall
+    # d_absorb_bull +6 removed 2026-12-16 (user ✅): DELTA_SIG_V1 NULL (20 y, VERIFY +0.14, HOLDOUT −0.17)
     if r.get("d_spring"):            dlt += 6   # Avg3=3.36 #1 overall
     elif r.get("d_div_bull"):        dlt += 5   # Avg3=2.54 (RAISE 4→5)
     if r.get("d_vd_div_bull"):       dlt += 3

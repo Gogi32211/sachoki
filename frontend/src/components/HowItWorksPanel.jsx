@@ -156,7 +156,7 @@ export default function HowItWorksPanel() {
                 <ScoreRow engine="L-struct (17)" signal="T5" pts="+1" />
                 {/* Delta */}
                 <ScoreRow engine="Delta (12)" signal="dSPR — d_spring  [Avg3 3.36% 🥇 #1]" pts="+6" />
-                <ScoreRow engine="Delta (12)" signal="Ab↑ — d_absorb_bull  [Avg3 2.99% 🥉 #3]" pts="+6" />
+                <ScoreRow engine="Delta (12)" signal="Ab↑ — d_absorb_bull  [removed 2026-12-16: 20-year test NULL]" pts="0" />
                 <ScoreRow engine="Delta (12)" signal="ΔΔ↑ — d_blast_bull  [Avg3 2.46%]" pts="+5" />
                 <ScoreRow engine="Delta (12)" signal="Δ↑ — d_surge_bull  [Avg3 2.43%]" pts="+5" />
                 <ScoreRow engine="Delta (12)" signal="T↓ — d_div_bull  [Avg3 2.54%]" pts="+5" />

@@ -709,7 +709,7 @@ def compute_ultra_score_v3(row: dict) -> dict:
         earn = 0
         if "BX_UP" in sigs:                     earn += 12; reasons.append("BX↑")
         if "STR" in sigs:                       earn += 8;  reasons.append("STR")
-        if _truthy(row.get("d_absorb_bull")):   earn += 15; reasons.append("ABSORB")
+        # d_absorb_bull +15 removed 2026-12-16 (user ✅): DELTA_SIG_V1 NULL — MINE +0.20 / VERIFY +0.14 / HOLDOUT −0.17, block bound −0.12
         earn = min(earn, 25)
         # ── oversold (RSI) — the strongest ignored ranker ──
         rsi = _safe_float(row.get("rsi"), default=50.0)
