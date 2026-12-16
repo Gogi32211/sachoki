@@ -1,0 +1,2870 @@
+{
+ "seal": "286e4467dffc8a80",
+ "dry": false,
+ "H1": {
+  "MINE": 0.1994,
+  "n_MINE": 229626,
+  "atoms_MINE": 91,
+  "side": 1,
+  "first_test_pass": false,
+  "n_VERIFY": 251371,
+  "atoms_VERIFY": 91,
+  "days_MV": 4277,
+  "tickers_MV": 5535,
+  "by_year": {
+   "2004": -0.135,
+   "2005": 0.143,
+   "2006": -0.523,
+   "2007": 0.646,
+   "2008": -0.247,
+   "2009": 0.815,
+   "2010": 1.64,
+   "2011": -0.404,
+   "2012": -0.232,
+   "2013": 0.024,
+   "2014": 0.922,
+   "2015": 0.032,
+   "2016": -1.774,
+   "2017": -0.118,
+   "2018": 0.731,
+   "2019": -0.247,
+   "2020": 0.335,
+   "2021": -0.467
+  },
+  "years_with_side": 9,
+  "verdict": "STOP",
+  "VERIFY_descriptive_not_a_verdict": 0.0111,
+  "per_atom": {
+   "EDGE:Atomic": {
+    "MINE": [
+     -0.036,
+     8538
+    ],
+    "VERIFY": [
+     -0.317,
+     8709
+    ],
+    "M_arm": -0.085,
+    "M_ctl": 0.152,
+    "share_arm": 0.0922
+   },
+   "EDGE:Atomic-R": {
+    "MINE": [
+     0.084,
+     560
+    ],
+    "VERIFY": [
+     -0.421,
+     489
+    ],
+    "M_arm": 0.234,
+    "M_ctl": 0.56,
+    "share_arm": 0.0917
+   },
+   "EDGE:Atomic\ud83c\udf00SC": {
+    "MINE": [
+     0.237,
+     2551
+    ],
+    "VERIFY": [
+     -0.753,
+     2554
+    ],
+    "M_arm": -0.206,
+    "M_ctl": 0.33,
+    "share_arm": 0.101
+   },
+   "EDGE:Atomic\ud83c\udfc6RS\ud83d\udc8e": {
+    "MINE": [
+     -0.521,
+     2849
+    ],
+    "VERIFY": [
+     -0.33,
+     1977
+    ],
+    "M_arm": -0.204,
+    "M_ctl": 0.381,
+    "share_arm": 0.0886
+   },
+   "EDGE:D+L1": {
+    "MINE": [
+     -0.131,
+     870
+    ],
+    "VERIFY": [
+     0.298,
+     897
+    ],
+    "M_arm": -0.005,
+    "M_ctl": 0.071,
+    "share_arm": 0.0961
+   },
+   "EDGE:D+L1\ud83c\udf00SC": {
+    "MINE": [
+     -0.098,
+     396
+    ],
+    "VERIFY": [
+     1.497,
+     379
+    ],
+    "M_arm": 0.487,
+    "M_ctl": 0.188,
+    "share_arm": 0.0999
+   },
+   "EDGE:D+L1\ud83c\udfc6RS": {
+    "MINE": [
+     -0.712,
+     354
+    ],
+    "VERIFY": [
+     -0.681,
+     245
+    ],
+    "M_arm": -0.226,
+    "M_ctl": 0.632,
+    "share_arm": 0.0836
+   },
+   "EDGE:D+L1\ud83d\udd11": {
+    "MINE": [
+     -0.265,
+     371
+    ],
+    "VERIFY": [
+     -0.265,
+     450
+    ],
+    "M_arm": -0.361,
+    "M_ctl": -0.047,
+    "share_arm": 0.0952
+   },
+   "EDGE:D+L1\ud83d\udd35dwell": {
+    "MINE": [
+     -0.845,
+     419
+    ],
+    "VERIFY": [
+     0.501,
+     482
+    ],
+    "M_arm": 0.033,
+    "M_ctl": 0.248,
+    "share_arm": 0.1194
+   },
+   "EDGE:D+L1\ud83e\uddf1OB": {
+    "MINE": [
+     -2.396,
+     27
+    ],
+    "VERIFY": [
+     -2.951,
+     22
+    ],
+    "M_arm": -2.313,
+    "M_ctl": -0.934,
+    "share_arm": 0.0852
+   },
+   "EDGE:Engulf-Abs": {
+    "MINE": [
+     -0.769,
+     71
+    ],
+    "VERIFY": [
+     1.41,
+     66
+    ],
+    "M_arm": -0.334,
+    "M_ctl": -0.183,
+    "share_arm": 0.0651
+   },
+   "EDGE:Engulf-Abs-L\u207f": {
+    "MINE": [
+     -0.679,
+     49
+    ],
+    "VERIFY": [
+     0.577,
+     46
+    ],
+    "M_arm": -0.685,
+    "M_ctl": -0.28,
+    "share_arm": 0.0662
+   },
+   "EDGE:Engulf-Abs\ud83c\udfc6RS": {
+    "MINE": [
+     null,
+     9
+    ],
+    "VERIFY": [
+     null,
+     2
+    ],
+    "M_arm": -7.457,
+    "M_ctl": 0.015,
+    "share_arm": 0.0429
+   },
+   "EDGE:Engulf-L46": {
+    "MINE": [
+     2.215,
+     14
+    ],
+    "VERIFY": [
+     -0.005,
+     21
+    ],
+    "M_arm": -3.167,
+    "M_ctl": -1.051,
+    "share_arm": 0.0798
+   },
+   "EDGE:FailedBear-Turn": {
+    "MINE": [
+     3.505,
+     199
+    ],
+    "VERIFY": [
+     -0.028,
+     234
+    ],
+    "M_arm": 1.162,
+    "M_ctl": 0.57,
+    "share_arm": 0.1235
+   },
+   "EDGE:FailedBear\ud83e\uddf1OB": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     2
+    ],
+    "M_arm": null,
+    "M_ctl": 0.957,
+    "share_arm": 0.0909
+   },
+   "EDGE:G3+RL": {
+    "MINE": [
+     0.52,
+     450
+    ],
+    "VERIFY": [
+     0.589,
+     679
+    ],
+    "M_arm": 0.676,
+    "M_ctl": 0.139,
+    "share_arm": 0.0873
+   },
+   "EDGE:G3-Abs\ud83c\udf8bTLS": {
+    "MINE": [
+     0.153,
+     97
+    ],
+    "VERIFY": [
+     -1.104,
+     71
+    ],
+    "M_arm": -0.741,
+    "M_ctl": 0.169,
+    "share_arm": 0.0783
+   },
+   "EDGE:G3-Abs\ud83d\udd6f\ufe0fmid": {
+    "MINE": [
+     1.085,
+     375
+    ],
+    "VERIFY": [
+     -0.658,
+     430
+    ],
+    "M_arm": 0.252,
+    "M_ctl": 0.433,
+    "share_arm": 0.0834
+   },
+   "EDGE:G3-gap": {
+    "MINE": [
+     0.272,
+     2626
+    ],
+    "VERIFY": [
+     -0.135,
+     2725
+    ],
+    "M_arm": 0.102,
+    "M_ctl": 0.252,
+    "share_arm": 0.0793
+   },
+   "EDGE:G3\u2192G3": {
+    "MINE": [
+     -0.26,
+     3833
+    ],
+    "VERIFY": [
+     -0.404,
+     3921
+    ],
+    "M_arm": -1.033,
+    "M_ctl": -0.461,
+    "share_arm": 0.0897
+   },
+   "EDGE:G3\u2192G3\u2192RL": {
+    "MINE": [
+     1.188,
+     129
+    ],
+    "VERIFY": [
+     0.389,
+     178
+    ],
+    "M_arm": 0.425,
+    "M_ctl": -0.234,
+    "share_arm": 0.0811
+   },
+   "EDGE:G3\u2192G3\u2192RL\ud83e\uddf1OB": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": null,
+    "share_arm": 0.0
+   },
+   "EDGE:G3\u2192G3\ud83d\udd50DR": {
+    "MINE": [
+     -0.719,
+     493
+    ],
+    "VERIFY": [
+     -0.396,
+     361
+    ],
+    "M_arm": -0.234,
+    "M_ctl": 0.621,
+    "share_arm": 0.0749
+   },
+   "EDGE:G3\u2192L46 \ud83d\udd50": {
+    "MINE": [
+     0.045,
+     5257
+    ],
+    "VERIFY": [
+     -0.062,
+     5095
+    ],
+    "M_arm": -0.082,
+    "M_ctl": 0.046,
+    "share_arm": 0.0933
+   },
+   "EDGE:H1-bottom": {
+    "MINE": [
+     0.653,
+     1547
+    ],
+    "VERIFY": [
+     0.355,
+     1588
+    ],
+    "M_arm": 0.637,
+    "M_ctl": 0.116,
+    "share_arm": 0.0893
+   },
+   "EDGE:H1-bottom\ud83c\udf00SC": {
+    "MINE": [
+     0.232,
+     193
+    ],
+    "VERIFY": [
+     0.224,
+     286
+    ],
+    "M_arm": 0.06,
+    "M_ctl": 0.081,
+    "share_arm": 0.0739
+   },
+   "EDGE:HighBase-15mDip": {
+    "MINE": [
+     -0.477,
+     5929
+    ],
+    "VERIFY": [
+     -0.285,
+     6136
+    ],
+    "M_arm": 0.013,
+    "M_ctl": 0.424,
+    "share_arm": 0.0944
+   },
+   "EDGE:L34camp\u2192REV": {
+    "MINE": [
+     -1.239,
+     37
+    ],
+    "VERIFY": [
+     1.405,
+     78
+    ],
+    "M_arm": 0.345,
+    "M_ctl": -0.187,
+    "share_arm": 0.0985
+   },
+   "EDGE:L43-TRIPLE": {
+    "MINE": [
+     -0.46,
+     197
+    ],
+    "VERIFY": [
+     1.093,
+     260
+    ],
+    "M_arm": 0.736,
+    "M_ctl": 0.436,
+    "share_arm": 0.0768
+   },
+   "EDGE:L43-TRIPLE\ud83c\udfc6RS": {
+    "MINE": [
+     0.343,
+     19
+    ],
+    "VERIFY": [
+     -3.549,
+     19
+    ],
+    "M_arm": -0.093,
+    "M_ctl": 1.042,
+    "share_arm": 0.0404
+   },
+   "EDGE:L43-TRIPLE\ud83d\udd07QUIET": {
+    "MINE": [
+     -1.103,
+     118
+    ],
+    "VERIFY": [
+     1.214,
+     169
+    ],
+    "M_arm": 0.797,
+    "M_ctl": 0.551,
+    "share_arm": 0.0732
+   },
+   "EDGE:L43-TRIPLE\ud83d\udd50DR": {
+    "MINE": [
+     -1.566,
+     11
+    ],
+    "VERIFY": [
+     -4.213,
+     18
+    ],
+    "M_arm": -1.576,
+    "M_ctl": 1.262,
+    "share_arm": 0.0468
+   },
+   "EDGE:L43-TRIPLE\ud83d\udd6f\ufe0fmid": {
+    "MINE": [
+     1.597,
+     20
+    ],
+    "VERIFY": [
+     0.118,
+     31
+    ],
+    "M_arm": 1.297,
+    "M_ctl": 0.585,
+    "share_arm": 0.0725
+   },
+   "EDGE:L43\ud83d\udd35dwell": {
+    "MINE": [
+     -1.698,
+     162
+    ],
+    "VERIFY": [
+     0.137,
+     235
+    ],
+    "M_arm": 0.192,
+    "M_ctl": 0.63,
+    "share_arm": 0.0848
+   },
+   "EDGE:ND\u2192SC\u2192L46 \ud83d\udd50": {
+    "MINE": [
+     -4.446,
+     19
+    ],
+    "VERIFY": [
+     -4.787,
+     16
+    ],
+    "M_arm": -1.535,
+    "M_ctl": -0.675,
+    "share_arm": 0.0872
+   },
+   "EDGE:NS\u2192SC": {
+    "MINE": [
+     -0.156,
+     104
+    ],
+    "VERIFY": [
+     -0.838,
+     83
+    ],
+    "M_arm": -1.134,
+    "M_ctl": -0.164,
+    "share_arm": 0.0834
+   },
+   "EDGE:P55": {
+    "MINE": [
+     0.041,
+     5466
+    ],
+    "VERIFY": [
+     -0.39,
+     5442
+    ],
+    "M_arm": -0.022,
+    "M_ctl": 0.141,
+    "share_arm": 0.1003
+   },
+   "EDGE:Parabola": {
+    "MINE": [
+     -0.058,
+     22831
+    ],
+    "VERIFY": [
+     0.206,
+     24197
+    ],
+    "M_arm": 0.317,
+    "M_ctl": 0.229,
+    "share_arm": 0.1202
+   },
+   "EDGE:QZ-Capit-Rev": {
+    "MINE": [
+     0.241,
+     8318
+    ],
+    "VERIFY": [
+     -0.177,
+     9953
+    ],
+    "M_arm": 0.185,
+    "M_ctl": 0.268,
+    "share_arm": 0.1024
+   },
+   "EDGE:QZ-Capit\ud83c\udf8bTLS": {
+    "MINE": [
+     0.816,
+     416
+    ],
+    "VERIFY": [
+     -0.034,
+     355
+    ],
+    "M_arm": 0.226,
+    "M_ctl": 0.079,
+    "share_arm": 0.1025
+   },
+   "EDGE:QZ-Capit\ud83c\udfc6RS": {
+    "MINE": [
+     -0.176,
+     2188
+    ],
+    "VERIFY": [
+     0.385,
+     1889
+    ],
+    "M_arm": 0.25,
+    "M_ctl": 0.443,
+    "share_arm": 0.0732
+   },
+   "EDGE:QZ-Capit\ud83c\udfdb\ufe0fBOS": {
+    "MINE": [
+     -0.345,
+     361
+    ],
+    "VERIFY": [
+     -0.771,
+     399
+    ],
+    "M_arm": -0.127,
+    "M_ctl": 0.467,
+    "share_arm": 0.122
+   },
+   "EDGE:QZ-Capit\ud83d\udd11": {
+    "MINE": [
+     0.314,
+     6148
+    ],
+    "VERIFY": [
+     -0.107,
+     7488
+    ],
+    "M_arm": 0.142,
+    "M_ctl": 0.234,
+    "share_arm": 0.1002
+   },
+   "EDGE:QZ-Capit\ud83d\udd35dwell": {
+    "MINE": [
+     0.489,
+     6526
+    ],
+    "VERIFY": [
+     -0.067,
+     9505
+    ],
+    "M_arm": 0.263,
+    "M_ctl": 0.264,
+    "share_arm": 0.1098
+   },
+   "EDGE:QZ-Capit\ud83d\udd50DR": {
+    "MINE": [
+     0.82,
+     901
+    ],
+    "VERIFY": [
+     -0.565,
+     612
+    ],
+    "M_arm": 0.471,
+    "M_ctl": 0.445,
+    "share_arm": 0.0715
+   },
+   "EDGE:QZ-Capit\ud83e\uddf1OB": {
+    "MINE": [
+     -1.303,
+     129
+    ],
+    "VERIFY": [
+     1.331,
+     100
+    ],
+    "M_arm": 0.014,
+    "M_ctl": 0.308,
+    "share_arm": 0.0815
+   },
+   "EDGE:RTB-Base \ud83d\udfe1watch": {
+    "MINE": [
+     0.233,
+     12439
+    ],
+    "VERIFY": [
+     0.016,
+     14637
+    ],
+    "M_arm": -0.013,
+    "M_ctl": 0.001,
+    "share_arm": 0.0908
+   },
+   "EDGE:RTB-Base\ud83c\udfc6RS": {
+    "MINE": [
+     -0.358,
+     1138
+    ],
+    "VERIFY": [
+     0.196,
+     778
+    ],
+    "M_arm": 0.16,
+    "M_ctl": 0.839,
+    "share_arm": 0.0505
+   },
+   "EDGE:RTB-Base\ud83d\udd50DR": {
+    "MINE": [
+     -0.288,
+     611
+    ],
+    "VERIFY": [
+     0.967,
+     382
+    ],
+    "M_arm": 0.488,
+    "M_ctl": 0.867,
+    "share_arm": 0.0499
+   },
+   "EDGE:RTB-Base\ud83e\uddcaCONSO": {
+    "MINE": [
+     0.251,
+     11058
+    ],
+    "VERIFY": [
+     -0.153,
+     13639
+    ],
+    "M_arm": -0.087,
+    "M_ctl": 0.016,
+    "share_arm": 0.0898
+   },
+   "EDGE:RTB-Base\ud83e\uddf1OB": {
+    "MINE": [
+     -0.594,
+     48
+    ],
+    "VERIFY": [
+     1.66,
+     70
+    ],
+    "M_arm": -0.217,
+    "M_ctl": -0.31,
+    "share_arm": 0.058
+   },
+   "EDGE:Spring": {
+    "MINE": [
+     0.83,
+     490
+    ],
+    "VERIFY": [
+     -1.001,
+     454
+    ],
+    "M_arm": 0.198,
+    "M_ctl": 0.239,
+    "share_arm": 0.1096
+   },
+   "EDGE:Spring\ud83c\udf00SC": {
+    "MINE": [
+     0.861,
+     209
+    ],
+    "VERIFY": [
+     -1.91,
+     234
+    ],
+    "M_arm": 0.03,
+    "M_ctl": 0.526,
+    "share_arm": 0.1075
+   },
+   "EDGE:Spring\ud83c\udfc6RS": {
+    "MINE": [
+     -0.132,
+     84
+    ],
+    "VERIFY": [
+     -0.361,
+     23
+    ],
+    "M_arm": -2.1,
+    "M_ctl": -0.09,
+    "share_arm": 0.0965
+   },
+   "EDGE:Spring\ud83d\udd11": {
+    "MINE": [
+     0.859,
+     246
+    ],
+    "VERIFY": [
+     0.203,
+     283
+    ],
+    "M_arm": 0.222,
+    "M_ctl": 0.121,
+    "share_arm": 0.1152
+   },
+   "EDGE:T1-CapBounce": {
+    "MINE": [
+     2.41,
+     32
+    ],
+    "VERIFY": [
+     1.313,
+     37
+    ],
+    "M_arm": 0.659,
+    "M_ctl": -0.034,
+    "share_arm": 0.1055
+   },
+   "EDGE:T1-CapBounce\ud83c\udf00SC": {
+    "MINE": [
+     null,
+     5
+    ],
+    "VERIFY": [
+     2.671,
+     10
+    ],
+    "M_arm": 1.57,
+    "M_ctl": 0.953,
+    "share_arm": 0.1146
+   },
+   "EDGE:Washout": {
+    "MINE": [
+     0.527,
+     3150
+    ],
+    "VERIFY": [
+     0.183,
+     3377
+    ],
+    "M_arm": 0.244,
+    "M_ctl": -0.027,
+    "share_arm": 0.0577
+   },
+   "EDGE:Washout\ud83c\udf00SC": {
+    "MINE": [
+     0.635,
+     558
+    ],
+    "VERIFY": [
+     0.684,
+     695
+    ],
+    "M_arm": 0.645,
+    "M_ctl": 0.095,
+    "share_arm": 0.0524
+   },
+   "EDGE:Washout\ud83c\udfc6RS": {
+    "MINE": [
+     -0.117,
+     363
+    ],
+    "VERIFY": [
+     1.945,
+     212
+    ],
+    "M_arm": 0.819,
+    "M_ctl": 0.395,
+    "share_arm": 0.0365
+   },
+   "EDGE:Washout\ud83d\udca5vol": {
+    "MINE": [
+     -0.679,
+     657
+    ],
+    "VERIFY": [
+     0.399,
+     1399
+    ],
+    "M_arm": 0.244,
+    "M_ctl": 0.105,
+    "share_arm": 0.0519
+   },
+   "EDGE:Washout\ud83d\udd0eiv": {
+    "MINE": [
+     0.479,
+     2999
+    ],
+    "VERIFY": [
+     0.088,
+     3201
+    ],
+    "M_arm": 0.185,
+    "M_ctl": -0.022,
+    "share_arm": 0.0577
+   },
+   "EDGE:Washout\ud83d\udd50DR": {
+    "MINE": [
+     -0.61,
+     256
+    ],
+    "VERIFY": [
+     2.009,
+     124
+    ],
+    "M_arm": 0.452,
+    "M_ctl": 0.343,
+    "share_arm": 0.0338
+   },
+   "EDGE:Washout\ud83e\uddcaCONSO": {
+    "MINE": [
+     0.119,
+     1288
+    ],
+    "VERIFY": [
+     0.031,
+     1828
+    ],
+    "M_arm": 0.109,
+    "M_ctl": 0.14,
+    "share_arm": 0.0625
+   },
+   "EDGE:Z-Absorb-Turn": {
+    "MINE": [
+     null,
+     8
+    ],
+    "VERIFY": [
+     null,
+     2
+    ],
+    "M_arm": 0.355,
+    "M_ctl": -1.018,
+    "share_arm": 0.0948
+   },
+   "EDGE:Z-Absorb\ud83d\udc8e$21-89": {
+    "MINE": [
+     null,
+     1
+    ],
+    "VERIFY": [
+     null,
+     1
+    ],
+    "M_arm": 4.198,
+    "M_ctl": -0.907,
+    "share_arm": 0.0935
+   },
+   "EDGE:Z11-T11": {
+    "MINE": [
+     -0.38,
+     60
+    ],
+    "VERIFY": [
+     0.047,
+     61
+    ],
+    "M_arm": -0.237,
+    "M_ctl": -0.105,
+    "share_arm": 0.0901
+   },
+   "EDGE:Z11-T11\ud83c\udfc6RS": {
+    "MINE": [
+     6.229,
+     10
+    ],
+    "VERIFY": [
+     null,
+     1
+    ],
+    "M_arm": -2.109,
+    "M_ctl": 0.646,
+    "share_arm": 0.0545
+   },
+   "EDGE:ZRT\ud83d\udfe2L46": {
+    "MINE": [
+     0.345,
+     2153
+    ],
+    "VERIFY": [
+     -0.321,
+     2616
+    ],
+    "M_arm": 0.172,
+    "M_ctl": 0.27,
+    "share_arm": 0.1098
+   },
+   "EDGE:ZRT\ud83d\udfe2L46\ud83d\udd35dw": {
+    "MINE": [
+     0.554,
+     1835
+    ],
+    "VERIFY": [
+     -0.37,
+     2302
+    ],
+    "M_arm": 0.3,
+    "M_ctl": 0.338,
+    "share_arm": 0.1194
+   },
+   "EDGE:ZRT\ud83d\udfe2\ud83d\udd0eiv": {
+    "MINE": [
+     0.32,
+     1970
+    ],
+    "VERIFY": [
+     -0.393,
+     2412
+    ],
+    "M_arm": 0.151,
+    "M_ctl": 0.291,
+    "share_arm": 0.1093
+   },
+   "EDGE:Zone-Retest": {
+    "MINE": [
+     0.397,
+     44531
+    ],
+    "VERIFY": [
+     -0.025,
+     50938
+    ],
+    "M_arm": 0.374,
+    "M_ctl": 0.241,
+    "share_arm": 0.1138
+   },
+   "EDGE:Zone-Retest-DiT": {
+    "MINE": [
+     0.717,
+     7205
+    ],
+    "VERIFY": [
+     -0.22,
+     9134
+    ],
+    "M_arm": 0.57,
+    "M_ctl": 0.441,
+    "share_arm": 0.0909
+   },
+   "EDGE:Zone-Retest-E": {
+    "MINE": [
+     0.176,
+     13638
+    ],
+    "VERIFY": [
+     -0.18,
+     15153
+    ],
+    "M_arm": 0.138,
+    "M_ctl": 0.131,
+    "share_arm": 0.1066
+   },
+   "EDGE:Zone-Retest\ud83d\udd50DR": {
+    "MINE": [
+     0.365,
+     4073
+    ],
+    "VERIFY": [
+     0.084,
+     3571
+    ],
+    "M_arm": 0.572,
+    "M_ctl": 0.384,
+    "share_arm": 0.0826
+   },
+   "EDGE:ppr\u00d7NS \ud83d\udd5024-26 \ud83d\udfe1watch": {
+    "MINE": [
+     0.282,
+     1290
+    ],
+    "VERIFY": [
+     -0.481,
+     1440
+    ],
+    "M_arm": 0.173,
+    "M_ctl": 0.258,
+    "share_arm": 0.1148
+   },
+   "EDGE:\u26a1G3-Abs": {
+    "MINE": [
+     0.5,
+     1323
+    ],
+    "VERIFY": [
+     -0.547,
+     1427
+    ],
+    "M_arm": -0.066,
+    "M_ctl": 0.344,
+    "share_arm": 0.082
+   },
+   "EDGE:\u26a1G3-Abs\ud83c\udfc6RS": {
+    "MINE": [
+     -0.99,
+     354
+    ],
+    "VERIFY": [
+     0.346,
+     210
+    ],
+    "M_arm": -0.343,
+    "M_ctl": 0.618,
+    "share_arm": 0.0589
+   },
+   "EDGE:\ud83c\udf00Engulf-AbsRev\ud83d\udfe1": {
+    "MINE": [
+     -0.579,
+     953
+    ],
+    "VERIFY": [
+     0.278,
+     676
+    ],
+    "M_arm": -0.218,
+    "M_ctl": 0.163,
+    "share_arm": 0.0981
+   },
+   "EDGE:\ud83c\udf09Z1G\u2192T4 \ud83d\udfe1watch": {
+    "MINE": [
+     null,
+     5
+    ],
+    "VERIFY": [
+     null,
+     5
+    ],
+    "M_arm": 0.651,
+    "M_ctl": 0.94,
+    "share_arm": 0.0912
+   },
+   "EDGE:\ud83c\udf09v2 Z1G\u2192T3/T6 \ud83d\udfe1watch": {
+    "MINE": [
+     null,
+     4
+    ],
+    "VERIFY": [
+     null,
+     4
+    ],
+    "M_arm": -0.642,
+    "M_ctl": -0.969,
+    "share_arm": 0.1013
+   },
+   "EDGE:\ud83c\udfacStopVol-Confirm": {
+    "MINE": [
+     -0.49,
+     886
+    ],
+    "VERIFY": [
+     -0.106,
+     902
+    ],
+    "M_arm": -0.241,
+    "M_ctl": 0.375,
+    "share_arm": 0.1049
+   },
+   "EDGE:\ud83c\udfacStopVol-Deep": {
+    "MINE": [
+     -2.094,
+     204
+    ],
+    "VERIFY": [
+     -0.69,
+     163
+    ],
+    "M_arm": -1.245,
+    "M_ctl": 0.714,
+    "share_arm": 0.078
+   },
+   "EDGE:\ud83c\udfafCluster\ud83c\udfc6RS": {
+    "MINE": [
+     0.764,
+     2034
+    ],
+    "VERIFY": [
+     -0.54,
+     1291
+    ],
+    "M_arm": -0.044,
+    "M_ctl": 0.256,
+    "share_arm": 0.0611
+   },
+   "EDGE:\ud83c\udfafCluster\ud83e\uddf1OB": {
+    "MINE": [
+     0.137,
+     394
+    ],
+    "VERIFY": [
+     -1.639,
+     313
+    ],
+    "M_arm": -0.613,
+    "M_ctl": -0.318,
+    "share_arm": 0.0707
+   },
+   "EDGE:\ud83c\udfafConfluence\u22653": {
+    "MINE": [
+     0.53,
+     8492
+    ],
+    "VERIFY": [
+     -0.837,
+     9819
+    ],
+    "M_arm": -0.215,
+    "M_ctl": 0.201,
+    "share_arm": 0.087
+   },
+   "EDGE:\ud83c\udfafConfluence\u22654": {
+    "MINE": [
+     0.896,
+     3187
+    ],
+    "VERIFY": [
+     -0.822,
+     3491
+    ],
+    "M_arm": -0.087,
+    "M_ctl": 0.276,
+    "share_arm": 0.078
+   },
+   "EDGE:\ud83c\udfafConfluence\ud83d\udc8e89+": {
+    "MINE": [
+     1.948,
+     525
+    ],
+    "VERIFY": [
+     -1.165,
+     1237
+    ],
+    "M_arm": -0.635,
+    "M_ctl": -0.337,
+    "share_arm": 0.0793
+   },
+   "EDGE:\ud83c\udfafT1-RS-Dip": {
+    "MINE": [
+     0.475,
+     296
+    ],
+    "VERIFY": [
+     2.572,
+     159
+    ],
+    "M_arm": 0.643,
+    "M_ctl": 0.268,
+    "share_arm": 0.0459
+   },
+   "EDGE:\ud83c\udfafT3-RS-Dip": {
+    "MINE": [
+     -1.247,
+     797
+    ],
+    "VERIFY": [
+     0.375,
+     467
+    ],
+    "M_arm": -0.58,
+    "M_ctl": 0.557,
+    "share_arm": 0.0613
+   },
+   "EDGE:\ud83c\udfc6L34\u2192L34": {
+    "MINE": [
+     0.635,
+     46
+    ],
+    "VERIFY": [
+     -0.55,
+     78
+    ],
+    "M_arm": -0.551,
+    "M_ctl": 0.485,
+    "share_arm": 0.1088
+   },
+   "EDGE:\ud83c\udfc6L34\u2192L34+RS": {
+    "MINE": [
+     4.772,
+     29
+    ],
+    "VERIFY": [
+     -0.367,
+     32
+    ],
+    "M_arm": 0.944,
+    "M_ctl": 0.47,
+    "share_arm": 0.1098
+   },
+   "EDGE:\ud83d\udc51Z1G-CROWN \ud83d\udfe1watch": {
+    "MINE": [
+     -0.473,
+     63
+    ],
+    "VERIFY": [
+     -1.859,
+     86
+    ],
+    "M_arm": -0.894,
+    "M_ctl": 0.134,
+    "share_arm": 0.1056
+   },
+   "EDGE:\ud83d\udcd0RSI-Div\ud83c\udfc6RS": {
+    "MINE": [
+     1.901,
+     307
+    ],
+    "VERIFY": [
+     -0.018,
+     226
+    ],
+    "M_arm": 0.698,
+    "M_ctl": -0.324,
+    "share_arm": 0.0814
+   },
+   "EDGE:\ud83d\udcd0RSI-Div\ud83c\udfc6RS deep": {
+    "MINE": [
+     3.055,
+     101
+    ],
+    "VERIFY": [
+     1.016,
+     71
+    ],
+    "M_arm": 0.866,
+    "M_ctl": -0.978,
+    "share_arm": 0.0535
+   },
+   "EDGE:\ud83d\udd04DualReclaim deep": {
+    "MINE": [
+     0.06,
+     37
+    ],
+    "VERIFY": [
+     2.465,
+     12
+    ],
+    "M_arm": 0.514,
+    "M_ctl": -0.598,
+    "share_arm": 0.0184
+   },
+   "EDGE:\ud83d\udd04DualReclaim\ud83c\udfc6RS": {
+    "MINE": [
+     2.232,
+     184
+    ],
+    "VERIFY": [
+     1.275,
+     79
+    ],
+    "M_arm": 1.356,
+    "M_ctl": -0.109,
+    "share_arm": 0.0243
+   },
+   "EDGE:\ud83e\udd47G3A\u00b7LEAD-in-LAG": {
+    "MINE": [
+     0.244,
+     66
+    ],
+    "VERIFY": [
+     0.766,
+     49
+    ],
+    "M_arm": 1.689,
+    "M_ctl": 0.617,
+    "share_arm": 0.0521
+   },
+   "EDGE:\ud83e\udd47G3\u00b7LEAD-in-LAG": {
+    "MINE": [
+     0.532,
+     112
+    ],
+    "VERIFY": [
+     0.927,
+     84
+    ],
+    "M_arm": 2.281,
+    "M_ctl": 0.954,
+    "share_arm": 0.0484
+   },
+   "EDGE:\ud83e\udd47L43\u00b7LEAD-in-LAG": {
+    "MINE": [
+     null,
+     3
+    ],
+    "VERIFY": [
+     null,
+     4
+    ],
+    "M_arm": 5.928,
+    "M_ctl": 1.072,
+    "share_arm": 0.0424
+   },
+   "EDGE:\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS": {
+    "MINE": [
+     -1.67,
+     45
+    ],
+    "VERIFY": [
+     -0.376,
+     53
+    ],
+    "M_arm": -0.657,
+    "M_ctl": 0.486,
+    "share_arm": 0.1049
+   },
+   "EDGE:\ud83e\uddcaCoil-Floor": {
+    "MINE": [
+     0.011,
+     4570
+    ],
+    "VERIFY": [
+     0.029,
+     2464
+    ],
+    "M_arm": 0.249,
+    "M_ctl": 0.59,
+    "share_arm": 0.0608
+   },
+   "EDGE:\ud83e\uddf2Z9-HL \ud83d\udfe1watch": {
+    "MINE": [
+     null,
+     3
+    ],
+    "VERIFY": [
+     null,
+     6
+    ],
+    "M_arm": 0.35,
+    "M_ctl": -0.048,
+    "share_arm": 0.1035
+   },
+   "EDGE:\ud83e\uddfaSEQ-20 \ud83d\udfe1watch": {
+    "MINE": [
+     0.482,
+     59
+    ],
+    "VERIFY": [
+     -3.622,
+     75
+    ],
+    "M_arm": -1.428,
+    "M_ctl": 0.37,
+    "share_arm": 0.1085
+   },
+   "EDGE:\ud83e\udea8+ T1G-NB\u00b7L34pre": {
+    "MINE": [
+     -1.888,
+     11
+    ],
+    "VERIFY": [
+     3.823,
+     14
+    ],
+    "M_arm": 0.806,
+    "M_ctl": 1.038,
+    "share_arm": 0.1145
+   },
+   "EDGE:\ud83e\udea8T1G-NB\ud83c\udfc6RS": {
+    "MINE": [
+     1.473,
+     76
+    ],
+    "VERIFY": [
+     2.172,
+     82
+    ],
+    "M_arm": 1.926,
+    "M_ctl": 0.687,
+    "share_arm": 0.0992
+   }
+  }
+ },
+ "H2": {
+  "MINE": 0.3066,
+  "n_MINE": 89755,
+  "atoms_MINE": 73,
+  "side": 1,
+  "first_test_pass": true,
+  "n_VERIFY": 100497,
+  "atoms_VERIFY": 70,
+  "days_MV": 4153,
+  "tickers_MV": 4517,
+  "by_year": {
+   "2004": -0.495,
+   "2005": 0.189,
+   "2006": 0.505,
+   "2007": 0.436,
+   "2008": -0.264,
+   "2009": 1.756,
+   "2010": 0.532,
+   "2011": -0.597,
+   "2012": 0.01,
+   "2013": 0.36,
+   "2014": -0.743,
+   "2015": -0.142,
+   "2016": -1.385,
+   "2017": -0.837,
+   "2018": 0.928,
+   "2019": -0.643,
+   "2020": 0.244,
+   "2021": -1.942
+  },
+  "years_with_side": 9,
+  "VERIFY": -0.4844,
+  "days": 2137,
+  "tickers": 3100,
+  "block_bound": -1.0605,
+  "day_bound": -0.9855,
+  "placebo_side": {
+   "mean": -0.0123,
+   "p95": 0.319
+  },
+  "verdict": "NULL",
+  "per_atom": {
+   "EDGE:Atomic": {
+    "MINE": [
+     0.885,
+     2141
+    ],
+    "VERIFY": [
+     -0.545,
+     2222
+    ],
+    "M_arm": -0.042,
+    "M_ctl": 0.066,
+    "share_arm": 0.0233
+   },
+   "EDGE:Atomic-R": {
+    "MINE": [
+     0.944,
+     245
+    ],
+    "VERIFY": [
+     -1.843,
+     206
+    ],
+    "M_arm": 0.516,
+    "M_ctl": 0.597,
+    "share_arm": 0.0399
+   },
+   "EDGE:Atomic\ud83c\udf00SC": {
+    "MINE": [
+     0.3,
+     664
+    ],
+    "VERIFY": [
+     -1.132,
+     789
+    ],
+    "M_arm": -0.521,
+    "M_ctl": 0.331,
+    "share_arm": 0.029
+   },
+   "EDGE:Atomic\ud83c\udfc6RS\ud83d\udc8e": {
+    "MINE": [
+     1.496,
+     167
+    ],
+    "VERIFY": [
+     -2.31,
+     71
+    ],
+    "M_arm": -0.126,
+    "M_ctl": 0.688,
+    "share_arm": 0.0047
+   },
+   "EDGE:D+L1": {
+    "MINE": [
+     -3.821,
+     21
+    ],
+    "VERIFY": [
+     0.002,
+     24
+    ],
+    "M_arm": -0.259,
+    "M_ctl": -0.3,
+    "share_arm": 0.0041
+   },
+   "EDGE:D+L1\ud83c\udf00SC": {
+    "MINE": [
+     -11.354,
+     11
+    ],
+    "VERIFY": [
+     -7.251,
+     10
+    ],
+    "M_arm": -0.843,
+    "M_ctl": 0.188,
+    "share_arm": 0.0061
+   },
+   "EDGE:D+L1\ud83c\udfc6RS": {
+    "MINE": [
+     null,
+     2
+    ],
+    "VERIFY": [
+     null,
+     6
+    ],
+    "M_arm": 3.008,
+    "M_ctl": -0.468,
+    "share_arm": 0.0037
+   },
+   "EDGE:D+L1\ud83d\udd11": {
+    "MINE": [
+     null,
+     9
+    ],
+    "VERIFY": [
+     -2.617,
+     10
+    ],
+    "M_arm": -2.351,
+    "M_ctl": 0.139,
+    "share_arm": 0.0052
+   },
+   "EDGE:D+L1\ud83d\udd35dwell": {
+    "MINE": [
+     null,
+     9
+    ],
+    "VERIFY": [
+     -1.578,
+     19
+    ],
+    "M_arm": -2.287,
+    "M_ctl": -0.305,
+    "share_arm": 0.0073
+   },
+   "EDGE:D+L1\ud83e\uddf1OB": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": 0.731,
+    "share_arm": 0.0092
+   },
+   "EDGE:Engulf-Abs": {
+    "MINE": [
+     -1.938,
+     39
+    ],
+    "VERIFY": [
+     1.938,
+     42
+    ],
+    "M_arm": -0.282,
+    "M_ctl": -0.808,
+    "share_arm": 0.0433
+   },
+   "EDGE:Engulf-Abs-L\u207f": {
+    "MINE": [
+     -3.85,
+     21
+    ],
+    "VERIFY": [
+     -0.739,
+     32
+    ],
+    "M_arm": -1.046,
+    "M_ctl": -0.808,
+    "share_arm": 0.0417
+   },
+   "EDGE:Engulf-Abs\ud83c\udfc6RS": {
+    "MINE": [
+     null,
+     4
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": -1.598,
+    "share_arm": 0.0156
+   },
+   "EDGE:Engulf-L46": {
+    "MINE": [
+     null,
+     5
+    ],
+    "VERIFY": [
+     -2.787,
+     12
+    ],
+    "M_arm": -5.411,
+    "M_ctl": -1.786,
+    "share_arm": 0.0456
+   },
+   "EDGE:FailedBear-Turn": {
+    "MINE": [
+     1.133,
+     63
+    ],
+    "VERIFY": [
+     -0.475,
+     107
+    ],
+    "M_arm": 0.338,
+    "M_ctl": 0.357,
+    "share_arm": 0.0533
+   },
+   "EDGE:FailedBear\ud83e\uddf1OB": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     1
+    ],
+    "M_arm": null,
+    "M_ctl": 3.302,
+    "share_arm": 0.0152
+   },
+   "EDGE:G3+RL": {
+    "MINE": [
+     -0.124,
+     213
+    ],
+    "VERIFY": [
+     -1.227,
+     347
+    ],
+    "M_arm": -0.992,
+    "M_ctl": 0.033,
+    "share_arm": 0.0449
+   },
+   "EDGE:G3-Abs\ud83c\udf8bTLS": {
+    "MINE": [
+     -1.127,
+     14
+    ],
+    "VERIFY": [
+     null,
+     8
+    ],
+    "M_arm": -2.244,
+    "M_ctl": 0.296,
+    "share_arm": 0.0177
+   },
+   "EDGE:G3-Abs\ud83d\udd6f\ufe0fmid": {
+    "MINE": [
+     1.88,
+     186
+    ],
+    "VERIFY": [
+     -1.466,
+     250
+    ],
+    "M_arm": -0.066,
+    "M_ctl": 0.587,
+    "share_arm": 0.0475
+   },
+   "EDGE:G3-gap": {
+    "MINE": [
+     0.291,
+     1520
+    ],
+    "VERIFY": [
+     -0.422,
+     1645
+    ],
+    "M_arm": 0.087,
+    "M_ctl": 0.307,
+    "share_arm": 0.0468
+   },
+   "EDGE:G3\u2192G3": {
+    "MINE": [
+     0.309,
+     678
+    ],
+    "VERIFY": [
+     -1.433,
+     821
+    ],
+    "M_arm": -1.291,
+    "M_ctl": -0.094,
+    "share_arm": 0.0173
+   },
+   "EDGE:G3\u2192G3\u2192RL": {
+    "MINE": [
+     1.211,
+     58
+    ],
+    "VERIFY": [
+     0.94,
+     100
+    ],
+    "M_arm": 0.281,
+    "M_ctl": -0.367,
+    "share_arm": 0.0461
+   },
+   "EDGE:G3\u2192G3\u2192RL\ud83e\uddf1OB": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": null,
+    "share_arm": 0.0
+   },
+   "EDGE:G3\u2192G3\ud83d\udd50DR": {
+    "MINE": [
+     2.161,
+     27
+    ],
+    "VERIFY": [
+     -1.039,
+     18
+    ],
+    "M_arm": 1.062,
+    "M_ctl": 1.35,
+    "share_arm": 0.0045
+   },
+   "EDGE:G3\u2192L46 \ud83d\udd50": {
+    "MINE": [
+     0.292,
+     1471
+    ],
+    "VERIFY": [
+     -0.2,
+     1439
+    ],
+    "M_arm": -0.084,
+    "M_ctl": 0.187,
+    "share_arm": 0.0263
+   },
+   "EDGE:H1-bottom": {
+    "MINE": [
+     0.702,
+     1395
+    ],
+    "VERIFY": [
+     0.02,
+     1381
+    ],
+    "M_arm": 0.498,
+    "M_ctl": 0.1,
+    "share_arm": 0.079
+   },
+   "EDGE:H1-bottom\ud83c\udf00SC": {
+    "MINE": [
+     0.342,
+     132
+    ],
+    "VERIFY": [
+     -0.814,
+     203
+    ],
+    "M_arm": -0.567,
+    "M_ctl": 0.238,
+    "share_arm": 0.0521
+   },
+   "EDGE:HighBase-15mDip": {
+    "MINE": [
+     0.262,
+     208
+    ],
+    "VERIFY": [
+     -1.628,
+     223
+    ],
+    "M_arm": -0.355,
+    "M_ctl": 0.372,
+    "share_arm": 0.0036
+   },
+   "EDGE:L34camp\u2192REV": {
+    "MINE": [
+     5.956,
+     20
+    ],
+    "VERIFY": [
+     -1.921,
+     38
+    ],
+    "M_arm": -0.674,
+    "M_ctl": 0.005,
+    "share_arm": 0.0669
+   },
+   "EDGE:L43-TRIPLE": {
+    "MINE": [
+     -0.225,
+     151
+    ],
+    "VERIFY": [
+     0.739,
+     201
+    ],
+    "M_arm": 0.774,
+    "M_ctl": 0.57,
+    "share_arm": 0.0618
+   },
+   "EDGE:L43-TRIPLE\ud83c\udfc6RS": {
+    "MINE": [
+     0.594,
+     10
+    ],
+    "VERIFY": [
+     null,
+     7
+    ],
+    "M_arm": 0.792,
+    "M_ctl": 1.488,
+    "share_arm": 0.0206
+   },
+   "EDGE:L43-TRIPLE\ud83d\udd07QUIET": {
+    "MINE": [
+     -1.247,
+     87
+    ],
+    "VERIFY": [
+     1.401,
+     132
+    ],
+    "M_arm": 1.37,
+    "M_ctl": 0.703,
+    "share_arm": 0.0583
+   },
+   "EDGE:L43-TRIPLE\ud83d\udd50DR": {
+    "MINE": [
+     null,
+     6
+    ],
+    "VERIFY": [
+     null,
+     7
+    ],
+    "M_arm": -0.095,
+    "M_ctl": 2.154,
+    "share_arm": 0.0228
+   },
+   "EDGE:L43-TRIPLE\ud83d\udd6f\ufe0fmid": {
+    "MINE": [
+     4.642,
+     14
+    ],
+    "VERIFY": [
+     0.205,
+     26
+    ],
+    "M_arm": 2.335,
+    "M_ctl": 1.04,
+    "share_arm": 0.0586
+   },
+   "EDGE:L43\ud83d\udd35dwell": {
+    "MINE": [
+     -1.403,
+     128
+    ],
+    "VERIFY": [
+     -0.02,
+     188
+    ],
+    "M_arm": 0.311,
+    "M_ctl": 0.859,
+    "share_arm": 0.0692
+   },
+   "EDGE:ND\u2192SC\u2192L46 \ud83d\udd50": {
+    "MINE": [
+     -1.627,
+     11
+    ],
+    "VERIFY": [
+     null,
+     5
+    ],
+    "M_arm": -1.69,
+    "M_ctl": -0.856,
+    "share_arm": 0.047
+   },
+   "EDGE:NS\u2192SC": {
+    "MINE": [
+     -0.617,
+     27
+    ],
+    "VERIFY": [
+     -3.87,
+     26
+    ],
+    "M_arm": -1.779,
+    "M_ctl": -0.338,
+    "share_arm": 0.0349
+   },
+   "EDGE:P55": {
+    "MINE": [
+     -7.52,
+     10
+    ],
+    "VERIFY": [
+     -1.304,
+     23
+    ],
+    "M_arm": -1.131,
+    "M_ctl": -0.518,
+    "share_arm": 0.0007
+   },
+   "EDGE:Parabola": {
+    "MINE": [
+     null,
+     2
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": -0.262,
+    "M_ctl": 2.217,
+    "share_arm": 0.0
+   },
+   "EDGE:QZ-Capit-Rev": {
+    "MINE": [
+     0.564,
+     4839
+    ],
+    "VERIFY": [
+     -0.386,
+     5858
+    ],
+    "M_arm": 0.139,
+    "M_ctl": 0.232,
+    "share_arm": 0.0599
+   },
+   "EDGE:QZ-Capit\ud83c\udf8bTLS": {
+    "MINE": [
+     -0.795,
+     80
+    ],
+    "VERIFY": [
+     0.964,
+     82
+    ],
+    "M_arm": -0.327,
+    "M_ctl": -0.315,
+    "share_arm": 0.0268
+   },
+   "EDGE:QZ-Capit\ud83c\udfc6RS": {
+    "MINE": [
+     -0.369,
+     638
+    ],
+    "VERIFY": [
+     -0.069,
+     438
+    ],
+    "M_arm": -0.044,
+    "M_ctl": 0.593,
+    "share_arm": 0.0195
+   },
+   "EDGE:QZ-Capit\ud83c\udfdb\ufe0fBOS": {
+    "MINE": [
+     -0.857,
+     258
+    ],
+    "VERIFY": [
+     -0.013,
+     304
+    ],
+    "M_arm": -0.274,
+    "M_ctl": 0.365,
+    "share_arm": 0.0928
+   },
+   "EDGE:QZ-Capit\ud83d\udd11": {
+    "MINE": [
+     0.703,
+     4041
+    ],
+    "VERIFY": [
+     -0.317,
+     4947
+    ],
+    "M_arm": 0.168,
+    "M_ctl": 0.239,
+    "share_arm": 0.0661
+   },
+   "EDGE:QZ-Capit\ud83d\udd35dwell": {
+    "MINE": [
+     0.868,
+     4453
+    ],
+    "VERIFY": [
+     -0.359,
+     6334
+    ],
+    "M_arm": 0.161,
+    "M_ctl": 0.206,
+    "share_arm": 0.0738
+   },
+   "EDGE:QZ-Capit\ud83d\udd50DR": {
+    "MINE": [
+     0.607,
+     228
+    ],
+    "VERIFY": [
+     -0.396,
+     126
+    ],
+    "M_arm": 0.543,
+    "M_ctl": 0.48,
+    "share_arm": 0.0174
+   },
+   "EDGE:QZ-Capit\ud83e\uddf1OB": {
+    "MINE": [
+     -1.024,
+     81
+    ],
+    "VERIFY": [
+     0.209,
+     66
+    ],
+    "M_arm": 0.696,
+    "M_ctl": 0.338,
+    "share_arm": 0.0581
+   },
+   "EDGE:RTB-Base \ud83d\udfe1watch": {
+    "MINE": [
+     0.275,
+     10583
+    ],
+    "VERIFY": [
+     -0.035,
+     12251
+    ],
+    "M_arm": -0.083,
+    "M_ctl": -0.06,
+    "share_arm": 0.0765
+   },
+   "EDGE:RTB-Base\ud83c\udfc6RS": {
+    "MINE": [
+     -0.391,
+     664
+    ],
+    "VERIFY": [
+     -0.532,
+     397
+    ],
+    "M_arm": 0.142,
+    "M_ctl": 0.955,
+    "share_arm": 0.028
+   },
+   "EDGE:RTB-Base\ud83d\udd50DR": {
+    "MINE": [
+     -0.198,
+     381
+    ],
+    "VERIFY": [
+     -0.618,
+     194
+    ],
+    "M_arm": 0.544,
+    "M_ctl": 0.895,
+    "share_arm": 0.0292
+   },
+   "EDGE:RTB-Base\ud83e\uddcaCONSO": {
+    "MINE": [
+     0.298,
+     9255
+    ],
+    "VERIFY": [
+     -0.218,
+     11304
+    ],
+    "M_arm": -0.166,
+    "M_ctl": -0.046,
+    "share_arm": 0.0748
+   },
+   "EDGE:RTB-Base\ud83e\uddf1OB": {
+    "MINE": [
+     -0.224,
+     46
+    ],
+    "VERIFY": [
+     1.938,
+     63
+    ],
+    "M_arm": -0.065,
+    "M_ctl": -0.347,
+    "share_arm": 0.0542
+   },
+   "EDGE:Spring": {
+    "MINE": [
+     0.632,
+     191
+    ],
+    "VERIFY": [
+     -1.893,
+     177
+    ],
+    "M_arm": -0.014,
+    "M_ctl": 0.242,
+    "share_arm": 0.0434
+   },
+   "EDGE:Spring\ud83c\udf00SC": {
+    "MINE": [
+     -2.83,
+     56
+    ],
+    "VERIFY": [
+     -1.641,
+     74
+    ],
+    "M_arm": -1.296,
+    "M_ctl": 0.74,
+    "share_arm": 0.0379
+   },
+   "EDGE:Spring\ud83c\udfc6RS": {
+    "MINE": [
+     -2.832,
+     14
+    ],
+    "VERIFY": [
+     null,
+     2
+    ],
+    "M_arm": -2.281,
+    "M_ctl": -0.103,
+    "share_arm": 0.0223
+   },
+   "EDGE:Spring\ud83d\udd11": {
+    "MINE": [
+     -0.472,
+     102
+    ],
+    "VERIFY": [
+     -0.468,
+     109
+    ],
+    "M_arm": -0.781,
+    "M_ctl": 0.18,
+    "share_arm": 0.0494
+   },
+   "EDGE:T1-CapBounce": {
+    "MINE": [
+     null,
+     8
+    ],
+    "VERIFY": [
+     null,
+     7
+    ],
+    "M_arm": -0.256,
+    "M_ctl": -0.248,
+    "share_arm": 0.0462
+   },
+   "EDGE:T1-CapBounce\ud83c\udf00SC": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": 3.439,
+    "M_ctl": 0.169,
+    "share_arm": 0.0463
+   },
+   "EDGE:Washout": {
+    "MINE": [
+     0.5,
+     2612
+    ],
+    "VERIFY": [
+     0.053,
+     2725
+    ],
+    "M_arm": 0.152,
+    "M_ctl": -0.02,
+    "share_arm": 0.0472
+   },
+   "EDGE:Washout\ud83c\udf00SC": {
+    "MINE": [
+     0.702,
+     289
+    ],
+    "VERIFY": [
+     0.043,
+     419
+    ],
+    "M_arm": 0.163,
+    "M_ctl": 0.168,
+    "share_arm": 0.0296
+   },
+   "EDGE:Washout\ud83c\udfc6RS": {
+    "MINE": [
+     1.734,
+     200
+    ],
+    "VERIFY": [
+     -0.483,
+     98
+    ],
+    "M_arm": 1.318,
+    "M_ctl": 0.24,
+    "share_arm": 0.0192
+   },
+   "EDGE:Washout\ud83d\udca5vol": {
+    "MINE": [
+     -1.145,
+     525
+    ],
+    "VERIFY": [
+     0.385,
+     1103
+    ],
+    "M_arm": 0.078,
+    "M_ctl": 0.093,
+    "share_arm": 0.0412
+   },
+   "EDGE:Washout\ud83d\udd0eiv": {
+    "MINE": [
+     0.468,
+     2482
+    ],
+    "VERIFY": [
+     -0.084,
+     2590
+    ],
+    "M_arm": 0.078,
+    "M_ctl": -0.014,
+    "share_arm": 0.0472
+   },
+   "EDGE:Washout\ud83d\udd50DR": {
+    "MINE": [
+     0.379,
+     148
+    ],
+    "VERIFY": [
+     0.044,
+     61
+    ],
+    "M_arm": 0.016,
+    "M_ctl": 0.143,
+    "share_arm": 0.0187
+   },
+   "EDGE:Washout\ud83e\uddcaCONSO": {
+    "MINE": [
+     -0.163,
+     898
+    ],
+    "VERIFY": [
+     -0.316,
+     1298
+    ],
+    "M_arm": -0.186,
+    "M_ctl": 0.123,
+    "share_arm": 0.0441
+   },
+   "EDGE:Z-Absorb-Turn": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": -2.4,
+    "share_arm": 0.0086
+   },
+   "EDGE:Z-Absorb\ud83d\udc8e$21-89": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": -0.559,
+    "share_arm": 0.0047
+   },
+   "EDGE:Z11-T11": {
+    "MINE": [
+     -0.833,
+     31
+    ],
+    "VERIFY": [
+     -1.005,
+     37
+    ],
+    "M_arm": -0.028,
+    "M_ctl": -0.072,
+    "share_arm": 0.0643
+   },
+   "EDGE:Z11-T11\ud83c\udfc6RS": {
+    "MINE": [
+     null,
+     1
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": 0.107,
+    "share_arm": 0.0273
+   },
+   "EDGE:ZRT\ud83d\udfe2L46": {
+    "MINE": [
+     1.169,
+     810
+    ],
+    "VERIFY": [
+     -0.903,
+     965
+    ],
+    "M_arm": 0.012,
+    "M_ctl": -0.008,
+    "share_arm": 0.041
+   },
+   "EDGE:ZRT\ud83d\udfe2L46\ud83d\udd35dw": {
+    "MINE": [
+     1.435,
+     685
+    ],
+    "VERIFY": [
+     -1.172,
+     865
+    ],
+    "M_arm": 0.065,
+    "M_ctl": 0.077,
+    "share_arm": 0.045
+   },
+   "EDGE:ZRT\ud83d\udfe2\ud83d\udd0eiv": {
+    "MINE": [
+     1.11,
+     753
+    ],
+    "VERIFY": [
+     -0.759,
+     905
+    ],
+    "M_arm": 0.116,
+    "M_ctl": 0.021,
+    "share_arm": 0.0415
+   },
+   "EDGE:Zone-Retest": {
+    "MINE": [
+     0.81,
+     15783
+    ],
+    "VERIFY": [
+     -0.123,
+     17071
+    ],
+    "M_arm": 0.307,
+    "M_ctl": -0.013,
+    "share_arm": 0.0392
+   },
+   "EDGE:Zone-Retest-DiT": {
+    "MINE": [
+     1.211,
+     2585
+    ],
+    "VERIFY": [
+     -0.615,
+     3210
+    ],
+    "M_arm": 0.514,
+    "M_ctl": 0.326,
+    "share_arm": 0.0322
+   },
+   "EDGE:Zone-Retest-E": {
+    "MINE": [
+     0.526,
+     4373
+    ],
+    "VERIFY": [
+     -0.359,
+     4425
+    ],
+    "M_arm": 0.031,
+    "M_ctl": -0.122,
+    "share_arm": 0.0326
+   },
+   "EDGE:Zone-Retest\ud83d\udd50DR": {
+    "MINE": [
+     0.982,
+     529
+    ],
+    "VERIFY": [
+     -0.048,
+     302
+    ],
+    "M_arm": 1.043,
+    "M_ctl": 0.346,
+    "share_arm": 0.0091
+   },
+   "EDGE:ppr\u00d7NS \ud83d\udd5024-26 \ud83d\udfe1watch": {
+    "MINE": [
+     1.304,
+     143
+    ],
+    "VERIFY": [
+     0.624,
+     151
+    ],
+    "M_arm": 0.825,
+    "M_ctl": 0.274,
+    "share_arm": 0.014
+   },
+   "EDGE:\u26a1G3-Abs": {
+    "MINE": [
+     1.051,
+     705
+    ],
+    "VERIFY": [
+     -1.538,
+     817
+    ],
+    "M_arm": -0.26,
+    "M_ctl": 0.482,
+    "share_arm": 0.0455
+   },
+   "EDGE:\u26a1G3-Abs\ud83c\udfc6RS": {
+    "MINE": [
+     0.966,
+     88
+    ],
+    "VERIFY": [
+     -2.656,
+     39
+    ],
+    "M_arm": 0.134,
+    "M_ctl": 1.054,
+    "share_arm": 0.0143
+   },
+   "EDGE:\ud83c\udf00Engulf-AbsRev\ud83d\udfe1": {
+    "MINE": [
+     0.414,
+     34
+    ],
+    "VERIFY": [
+     null,
+     9
+    ],
+    "M_arm": -2.546,
+    "M_ctl": 0.875,
+    "share_arm": 0.0044
+   },
+   "EDGE:\ud83c\udf09Z1G\u2192T4 \ud83d\udfe1watch": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": -2.121,
+    "share_arm": 0.0098
+   },
+   "EDGE:\ud83c\udf09v2 Z1G\u2192T3/T6 \ud83d\udfe1watch": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": 1.432,
+    "share_arm": 0.0132
+   },
+   "EDGE:\ud83c\udfacStopVol-Confirm": {
+    "MINE": [
+     -4.316,
+     32
+    ],
+    "VERIFY": [
+     -0.338,
+     24
+    ],
+    "M_arm": -0.008,
+    "M_ctl": 1.014,
+    "share_arm": 0.0038
+   },
+   "EDGE:\ud83c\udfacStopVol-Deep": {
+    "MINE": [
+     -3.633,
+     31
+    ],
+    "VERIFY": [
+     -0.402,
+     23
+    ],
+    "M_arm": 0.513,
+    "M_ctl": 1.059,
+    "share_arm": 0.013
+   },
+   "EDGE:\ud83c\udfafCluster\ud83c\udfc6RS": {
+    "MINE": [
+     0.568,
+     563
+    ],
+    "VERIFY": [
+     -2.445,
+     298
+    ],
+    "M_arm": -0.504,
+    "M_ctl": 0.243,
+    "share_arm": 0.0162
+   },
+   "EDGE:\ud83c\udfafCluster\ud83e\uddf1OB": {
+    "MINE": [
+     0.54,
+     183
+    ],
+    "VERIFY": [
+     -1.828,
+     147
+    ],
+    "M_arm": -0.442,
+    "M_ctl": -0.062,
+    "share_arm": 0.0343
+   },
+   "EDGE:\ud83c\udfafConfluence\u22653": {
+    "MINE": [
+     0.42,
+     4618
+    ],
+    "VERIFY": [
+     -1.132,
+     5486
+    ],
+    "M_arm": -0.448,
+    "M_ctl": 0.184,
+    "share_arm": 0.048
+   },
+   "EDGE:\ud83c\udfafConfluence\u22654": {
+    "MINE": [
+     0.922,
+     2106
+    ],
+    "VERIFY": [
+     -1.25,
+     2412
+    ],
+    "M_arm": -0.218,
+    "M_ctl": 0.319,
+    "share_arm": 0.0528
+   },
+   "EDGE:\ud83c\udfafConfluence\ud83d\udc8e89+": {
+    "MINE": [
+     4.186,
+     260
+    ],
+    "VERIFY": [
+     -2.11,
+     642
+    ],
+    "M_arm": -1.448,
+    "M_ctl": -0.823,
+    "share_arm": 0.0414
+   },
+   "EDGE:\ud83c\udfafT1-RS-Dip": {
+    "MINE": [
+     3.794,
+     96
+    ],
+    "VERIFY": [
+     0.531,
+     55
+    ],
+    "M_arm": 1.73,
+    "M_ctl": -0.516,
+    "share_arm": 0.016
+   },
+   "EDGE:\ud83c\udfafT3-RS-Dip": {
+    "MINE": [
+     0.18,
+     255
+    ],
+    "VERIFY": [
+     -0.514,
+     111
+    ],
+    "M_arm": -0.531,
+    "M_ctl": 0.171,
+    "share_arm": 0.0182
+   },
+   "EDGE:\ud83c\udfc6L34\u2192L34": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": -3.244,
+    "M_ctl": 1.002,
+    "share_arm": 0.0144
+   },
+   "EDGE:\ud83c\udfc6L34\u2192L34+RS": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": null,
+    "share_arm": 0.0073
+   },
+   "EDGE:\ud83d\udc51Z1G-CROWN \ud83d\udfe1watch": {
+    "MINE": [
+     null,
+     5
+    ],
+    "VERIFY": [
+     2.559,
+     17
+    ],
+    "M_arm": 0.558,
+    "M_ctl": 0.062,
+    "share_arm": 0.0338
+   },
+   "EDGE:\ud83d\udcd0RSI-Div\ud83c\udfc6RS": {
+    "MINE": [
+     -0.363,
+     58
+    ],
+    "VERIFY": [
+     3.537,
+     25
+    ],
+    "M_arm": 0.446,
+    "M_ctl": -0.654,
+    "share_arm": 0.0163
+   },
+   "EDGE:\ud83d\udcd0RSI-Div\ud83c\udfc6RS deep": {
+    "MINE": [
+     0.163,
+     24
+    ],
+    "VERIFY": [
+     1.129,
+     18
+    ],
+    "M_arm": -1.599,
+    "M_ctl": -1.219,
+    "share_arm": 0.0165
+   },
+   "EDGE:\ud83d\udd04DualReclaim deep": {
+    "MINE": [
+     3.592,
+     19
+    ],
+    "VERIFY": [
+     null,
+     6
+    ],
+    "M_arm": 1.627,
+    "M_ctl": -1.049,
+    "share_arm": 0.0092
+   },
+   "EDGE:\ud83d\udd04DualReclaim\ud83c\udfc6RS": {
+    "MINE": [
+     3.765,
+     49
+    ],
+    "VERIFY": [
+     12.637,
+     16
+    ],
+    "M_arm": 4.34,
+    "M_ctl": 0.106,
+    "share_arm": 0.0062
+   },
+   "EDGE:\ud83e\udd47G3A\u00b7LEAD-in-LAG": {
+    "MINE": [
+     0.474,
+     22
+    ],
+    "VERIFY": [
+     -5.904,
+     11
+    ],
+    "M_arm": 2.912,
+    "M_ctl": 0.679,
+    "share_arm": 0.0176
+   },
+   "EDGE:\ud83e\udd47G3\u00b7LEAD-in-LAG": {
+    "MINE": [
+     0.968,
+     36
+    ],
+    "VERIFY": [
+     1.887,
+     23
+    ],
+    "M_arm": 3.477,
+    "M_ctl": 1.023,
+    "share_arm": 0.0166
+   },
+   "EDGE:\ud83e\udd47L43\u00b7LEAD-in-LAG": {
+    "MINE": [
+     null,
+     2
+    ],
+    "VERIFY": [
+     null,
+     1
+    ],
+    "M_arm": null,
+    "M_ctl": 1.774,
+    "share_arm": 0.0254
+   },
+   "EDGE:\ud83e\udd6aT2G-Sandwich\ud83c\udfc6RS": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": null,
+    "share_arm": 0.0
+   },
+   "EDGE:\ud83e\uddcaCoil-Floor": {
+    "MINE": [
+     0.369,
+     2191
+    ],
+    "VERIFY": [
+     -0.993,
+     910
+    ],
+    "M_arm": -0.029,
+    "M_ctl": 0.599,
+    "share_arm": 0.0268
+   },
+   "EDGE:\ud83e\uddf2Z9-HL \ud83d\udfe1watch": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": 1.304,
+    "share_arm": 0.0082
+   },
+   "EDGE:\ud83e\uddfaSEQ-20 \ud83d\udfe1watch": {
+    "MINE": [
+     null,
+     1
+    ],
+    "VERIFY": [
+     null,
+     1
+    ],
+    "M_arm": 6.294,
+    "M_ctl": -1.489,
+    "share_arm": 0.0119
+   },
+   "EDGE:\ud83e\udea8+ T1G-NB\u00b7L34pre": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": null,
+    "share_arm": 0.004
+   },
+   "EDGE:\ud83e\udea8T1G-NB\ud83c\udfc6RS": {
+    "MINE": [
+     null,
+     0
+    ],
+    "VERIFY": [
+     null,
+     0
+    ],
+    "M_arm": null,
+    "M_ctl": -2.249,
+    "share_arm": 0.0022
+   }
+  }
+ },
+ "final": {
+  "H1": "STOP",
+  "H2": "NULL"
+ }
+}

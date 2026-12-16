@@ -1,0 +1,4 @@
+[   47s] fires 5155190 | C10 486654 CF10 193841 | atoms 107 
+[   58s] H1 {'MINE': 0.1994, 'n_MINE': 229626, 'atoms_MINE': 91, 'side': 1, 'first_test_pass': False, 'n_VERIFY': 251371, 'atoms_VERIFY': 91, 'days_MV': 4277, 'tickers_MV': 5535, 'years_with_side': 9, 'verdict': 'STOP', 'VERIFY_descriptive_not_a_verdict': 0.0111}
+[  147s] H2 {'MINE': 0.3066, 'n_MINE': 89755, 'atoms_MINE': 73, 'side': 1, 'first_test_pass': True, 'n_VERIFY': 100497, 'atoms_VERIFY': 70, 'days_MV': 4153, 'tickers_MV': 4517, 'years_with_side': 9, 'VERIFY': -0.4844, 'days': 2137, 'tickers': 3100, 'block_bound': -1.0605, 'day_bound': -0.9855, 'placebo_side': {'mean': -0.0123, 'p95': 0.319}, 'verdict': 'NULL'}
+[  147s] done {'H1': 'STOP', 'H2': 'NULL'}
