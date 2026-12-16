@@ -1,0 +1,109 @@
+{
+ "name": "DIV1_NL_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "On weekly bars, does the first Stoch RSI (3,3,14,14) up-cross with price divergence (div1: 6-week low lower than at the previous up-cross, K's 6-week low higher \u2014 the user's CRM arrow 1) reach +10 % before its 6-week-low stop within 130 sessions more often than other up-crosses, on the RESERVED never-examined NON-liquid universe?",
+ "origin": "post-hoc cell of STOCH2_W_V1 (seal 0e9567f4f14dcab7, liquid-500, seen): div1 vs other controls H2 +5.1 / +3.4 / +3.8 pp (MINE / VERIFY / HOLDOUT), hit10 51.8 %, money H1 +0.89 / -0.02 / -0.19. User approved the confirmation on the reserved universe 2026-12-16 ('ki, daluqe da gaushvi').",
+ "data": {
+  "bars": "Book21 stitched daily -> weekly per chain, stamped on the week's last session; entry next open",
+  "indicator": "Stoch RSI 3,3,14,14 on weekly Wilder RSI 14 \u2014 kernel identical to stoch2_w_v1 (liquid counts reproduce: div1 7,685, crosses 67,037)",
+  "universe": "DECISION = Book21-ok rows that are NOT liquid-500 EVAL rows and NOT point-in-time top-500 (close x avg_vol_20d among Book21-liq rows). Never examined in any oscillator study (reserved by the user 2026-12-16).",
+  "meta": {
+   "weekly_bars": 6907150,
+   "chains": 21269,
+   "crosses_all": 755987,
+   "crosses_nonliq_ok": 266872,
+   "tickers_nonliq": 9124,
+   "d_min": "2004-06-15",
+   "d_max": "2026-10-28",
+   "dup_tk_d": 0,
+   "n_div1_nonliq": 32012,
+   "n_ctl_nonliq": 158802,
+   "n_arm2_nonliq": 76058,
+   "check_liq_counts_match_stoch2": {
+    "div1": 7685,
+    "crosses": 67037
+   },
+   "div1_nonliq_by_year": {
+    "2004": 305,
+    "2005": 969,
+    "2006": 1147,
+    "2007": 1579,
+    "2008": 2100,
+    "2009": 460,
+    "2010": 1002,
+    "2011": 1763,
+    "2012": 826,
+    "2013": 788,
+    "2014": 1580,
+    "2015": 1985,
+    "2016": 1176,
+    "2017": 1264,
+    "2018": 1856,
+    "2019": 1811,
+    "2020": 897,
+    "2021": 1656,
+    "2022": 2946,
+    "2023": 1487,
+    "2024": 1509,
+    "2025": 1839,
+    "2026": 1067
+   }
+  }
+ },
+ "arm": "div1 = up-cross with a previous up-cross p in the chain & plow6[j] < plow6[p] & kmin6[j] > kmin6[p]",
+ "control": "ctl = every other up-cross that is neither div1 nor the STOCH2 arm2 (kmin6[p] < 30 & j-p <= 16 & plow6[j] >= plow6[p]) \u2014 exactly the post-hoc cell's control",
+ "cell": "day x ATR half x r60 tercile (ranked within the day's non-liquid pool) ; >= 2 control rows",
+ "outcome": {
+  "H2": "hit10 = +10 % above entry open before low <= stop (6-week low at the signal) within 130 sessions; same-session both = stop; path ends inside the window (pp)",
+  "H1_money": "Book21 market excess M (%), DESCRIPTIVE only"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-02"
+  ]
+ },
+ "tests": {
+  "H2": {
+   "side": 1,
+   "arm": "div1 non-liquid",
+   "control": "ctl non-liquid"
+  },
+  "k": 1,
+  "alpha": 0.05,
+  "bounds": "stationary block bootstrap over days (mean 20) + day bootstrap, 5000"
+ },
+ "first_test": "MINE H2 x(div1) < +2.5 pp -> STOP",
+ "bar_numbers": {
+  "first_test_pp": 2.5,
+  "supported_pp": 3.0,
+  "weak_pp": 1.5
+ },
+ "bar": "SUPPORTED = VERIFY >= +3.0 pp & MINE > 0 & block bound > 0 & VERIFY beyond placebo p95 (200 within-day label shuffles). WEAK = VERIFY >= +1.5 pp & day bound > 0. Else NULL. HOLDOUT 2022-26 descriptive (seen in liquid-500 only, not here).",
+ "n_placebo": 200,
+ "descriptive": [
+  "H1 money (Book21 M) MINE / VERIFY / HOLDOUT + bounds",
+  "HOLDOUT 2022-26",
+  "liquid-500 SEEN numbers for comparison",
+  "by year / band / median",
+  "plain % 5/20/60/130, hit10 %, MFE130, stop distance in ATR, 10-bar +-1 ATR"
+ ],
+ "known_weakness": "Post-hoc origin: div1 was noticed after STOCH2_W_V1 in liquid-500; this test is its first look at unseen names. H2 depends mechanically on the stop distance (div1 has the tighter stop, 2.8 vs 3.0 ATR in liquid \u2014 a tighter stop makes H2 harder, not easier); stop distance per group is reported. +10 % is easy for volatile small names \u2014 the cell holds the day and the ATR half. hit10 ignores the trade after the stop. H2 drops chains ending within 130 sessions (delistings) for both arms. Money (H1) was ~0 in liquid VERIFY \u2014 a SUPPORTED H2 says 'reaches +10 % before the stop more often', not 'earns more'. Priors: OSC3_W_V1 0/2, HIDDEN_DIV_V1 0/4, RSI_CCI_DIV_V1 0/6, STOCH2_W_V1 0/2.",
+ "warn_answers": "contract WARN right-censoring (25,114 rows after 2026-02-17 with < 130 sessions): the H2 path must end inside the window and inside the chain; H1 uses bk.in_window + bk.ok. Bad prints: bk.ok guards t..t+61 only; test.py additionally drops (both arms) any row with a bad print on r..r+131 (hbook definition).",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "div1_nl_v1/data/rows.parquet": "a0f3f0ddc341d9af",
+  "div1_nl_v1/features.py": "453a55a171f434bb",
+  "div1_nl_v1/test.py": "e918c51e1dccdf33"
+ },
+ "review": "independent review 2026-12-16: no blocker. Fixed before sealing: (1) bad-print guard extended to the 130-session H2 path; (2) r60 tercile pool = ok rows only; (3) plain descriptives on ok rows only; (4) log counts ok rows; (5) descriptive split div1 on chains ever vs never liquid-500 (seen overlap). Added median ATR % per group. by_year includes HOLDOUT years (descriptive)."
+}
