@@ -1,0 +1,550 @@
+{
+ "seal": "c2235e8d1af8cc95",
+ "dry": false,
+ "H1": {
+  "MINE": {
+   "months": 65,
+   "CAGR": 9.1,
+   "SPY_CAGR": 12.17,
+   "excess_CAGR": -3.07,
+   "Sharpe": 0.708,
+   "SPY_Sharpe": 1.034,
+   "maxDD": -14.5,
+   "SPY_maxDD": -13.5,
+   "months_beat_%": 46.2,
+   "avg_names": 20.0,
+   "turnover_per_yr": 8.71
+  },
+  "VERIFY": {
+   "months": 59,
+   "CAGR": 16.63,
+   "SPY_CAGR": 17.75,
+   "excess_CAGR": -1.12,
+   "Sharpe": 0.816,
+   "SPY_Sharpe": 1.048,
+   "maxDD": -30.3,
+   "SPY_maxDD": -22.9,
+   "months_beat_%": 49.2,
+   "avg_names": 20.0,
+   "turnover_per_yr": 9.38
+  },
+  "HOLDOUT": {
+   "months": 58,
+   "CAGR": 7.88,
+   "SPY_CAGR": 11.89,
+   "excess_CAGR": -4.01,
+   "Sharpe": 0.453,
+   "SPY_Sharpe": 0.822,
+   "maxDD": -25.0,
+   "SPY_maxDD": -19.7,
+   "months_beat_%": 46.6,
+   "avg_names": 19.5,
+   "turnover_per_yr": 7.97
+  },
+  "first_test_pass": false,
+  "bound_mean_monthly_excess_pp": -0.535,
+  "verdict": "STOP",
+  "by_year": {
+   "2004": [
+    8.6,
+    8.6
+   ],
+   "2005": [
+    4.7,
+    4.7
+   ],
+   "2006": [
+    15.2,
+    15.2
+   ],
+   "2007": [
+    4.9,
+    4.9
+   ],
+   "2008": [
+    -36.8,
+    -36.8
+   ],
+   "2009": [
+    27.1,
+    27.1
+   ],
+   "2010": [
+    17.9,
+    15.0
+   ],
+   "2011": [
+    4.3,
+    2.9
+   ],
+   "2012": [
+    5.9,
+    16.1
+   ],
+   "2013": [
+    28.6,
+    29.3
+   ],
+   "2014": [
+    14.2,
+    14.4
+   ],
+   "2015": [
+    1.0,
+    -0.8
+   ],
+   "2016": [
+    2.9,
+    14.6
+   ],
+   "2017": [
+    28.5,
+    21.3
+   ],
+   "2018": [
+    -9.5,
+    -6.4
+   ],
+   "2019": [
+    18.9,
+    34.0
+   ],
+   "2020": [
+    28.8,
+    18.1
+   ],
+   "2021": [
+    23.8,
+    28.6
+   ],
+   "2022": [
+    -26.9,
+    -18.0
+   ],
+   "2023": [
+    5.3,
+    24.7
+   ],
+   "2024": [
+    21.8,
+    26.4
+   ],
+   "2025": [
+    28.8,
+    17.7
+   ],
+   "2026": [
+    19.4,
+    13.1
+   ]
+  },
+  "years_beat_MV": "4/11",
+  "top5_names_MV": {
+   "NVAX": 10.8,
+   "ADBE": 8.4,
+   "CAR": 6.0,
+   "ORLY": 5.5,
+   "HD": 4.5
+  },
+  "MV_excess_CAGR_top5_names_replaced_by_SPY": -4.76
+ },
+ "H2": {
+  "MINE": {
+   "months": 65,
+   "CAGR": 6.46,
+   "SPY_CAGR": 12.17,
+   "excess_CAGR": -5.72,
+   "Sharpe": 0.495,
+   "SPY_Sharpe": 1.034,
+   "maxDD": -22.4,
+   "SPY_maxDD": -13.5,
+   "months_beat_%": 49.2,
+   "avg_names": 18.0,
+   "turnover_per_yr": 7.38
+  },
+  "VERIFY": {
+   "months": 59,
+   "CAGR": 14.99,
+   "SPY_CAGR": 17.75,
+   "excess_CAGR": -2.76,
+   "Sharpe": 0.727,
+   "SPY_Sharpe": 1.048,
+   "maxDD": -36.8,
+   "SPY_maxDD": -22.9,
+   "months_beat_%": 44.1,
+   "avg_names": 16.6,
+   "turnover_per_yr": 7.32
+  },
+  "HOLDOUT": {
+   "months": 58,
+   "CAGR": 16.46,
+   "SPY_CAGR": 11.89,
+   "excess_CAGR": 4.56,
+   "Sharpe": 0.905,
+   "SPY_Sharpe": 0.822,
+   "maxDD": -16.3,
+   "SPY_maxDD": -19.7,
+   "months_beat_%": 58.6,
+   "avg_names": 17.8,
+   "turnover_per_yr": 8.21
+  },
+  "first_test_pass": false,
+  "bound_mean_monthly_excess_pp": -0.598,
+  "verdict": "STOP",
+  "by_year": {
+   "2004": [
+    8.6,
+    8.6
+   ],
+   "2005": [
+    4.7,
+    4.7
+   ],
+   "2006": [
+    15.2,
+    15.2
+   ],
+   "2007": [
+    4.9,
+    4.9
+   ],
+   "2008": [
+    -36.8,
+    -36.8
+   ],
+   "2009": [
+    27.1,
+    27.1
+   ],
+   "2010": [
+    15.0,
+    15.0
+   ],
+   "2011": [
+    -7.6,
+    2.9
+   ],
+   "2012": [
+    9.6,
+    16.1
+   ],
+   "2013": [
+    27.5,
+    29.3
+   ],
+   "2014": [
+    6.6,
+    14.4
+   ],
+   "2015": [
+    0.8,
+    -0.8
+   ],
+   "2016": [
+    6.2,
+    14.6
+   ],
+   "2017": [
+    29.1,
+    21.3
+   ],
+   "2018": [
+    -12.3,
+    -6.4
+   ],
+   "2019": [
+    16.3,
+    34.0
+   ],
+   "2020": [
+    25.9,
+    18.1
+   ],
+   "2021": [
+    24.0,
+    28.6
+   ],
+   "2022": [
+    -9.8,
+    -18.0
+   ],
+   "2023": [
+    10.7,
+    24.7
+   ],
+   "2024": [
+    24.8,
+    26.4
+   ],
+   "2025": [
+    40.8,
+    17.7
+   ],
+   "2026": [
+    19.1,
+    13.1
+   ]
+  },
+  "years_beat_MV": "3/11",
+  "top5_names_MV": {
+   "ADBE": 5.7,
+   "HCA~1": 4.8,
+   "AMAT": 4.4,
+   "FB": 4.3,
+   "SWKS": 3.8
+  },
+  "MV_excess_CAGR_top5_names_replaced_by_SPY": -5.89
+ },
+ "descriptive": {
+  "H1_react_up": {
+   "MINE": {
+    "months": 65,
+    "CAGR": 9.59,
+    "SPY_CAGR": 12.17,
+    "excess_CAGR": -2.59,
+    "Sharpe": 0.709,
+    "SPY_Sharpe": 1.034,
+    "maxDD": -17.1,
+    "SPY_maxDD": -13.5,
+    "months_beat_%": 52.3,
+    "avg_names": 20.0,
+    "turnover_per_yr": 9.4
+   },
+   "VERIFY": {
+    "months": 59,
+    "CAGR": 10.29,
+    "SPY_CAGR": 17.75,
+    "excess_CAGR": -7.46,
+    "Sharpe": 0.58,
+    "SPY_Sharpe": 1.048,
+    "maxDD": -36.1,
+    "SPY_maxDD": -22.9,
+    "months_beat_%": 44.1,
+    "avg_names": 20.0,
+    "turnover_per_yr": 9.64
+   },
+   "HOLDOUT": {
+    "months": 58,
+    "CAGR": 6.05,
+    "SPY_CAGR": 11.89,
+    "excess_CAGR": -5.84,
+    "Sharpe": 0.389,
+    "SPY_Sharpe": 0.822,
+    "maxDD": -20.4,
+    "SPY_maxDD": -19.7,
+    "months_beat_%": 43.1,
+    "avg_names": 19.4,
+    "turnover_per_yr": 8.27
+   }
+  },
+  "H1_react_down": {
+   "MINE": {
+    "months": 65,
+    "CAGR": 4.33,
+    "SPY_CAGR": 12.17,
+    "excess_CAGR": -7.85,
+    "Sharpe": 0.376,
+    "SPY_Sharpe": 1.034,
+    "maxDD": -19.5,
+    "SPY_maxDD": -13.5,
+    "months_beat_%": 40.0,
+    "avg_names": 20.0,
+    "turnover_per_yr": 9.64
+   },
+   "VERIFY": {
+    "months": 59,
+    "CAGR": 21.87,
+    "SPY_CAGR": 17.75,
+    "excess_CAGR": 4.12,
+    "Sharpe": 0.941,
+    "SPY_Sharpe": 1.048,
+    "maxDD": -25.3,
+    "SPY_maxDD": -22.9,
+    "months_beat_%": 49.2,
+    "avg_names": 20.0,
+    "turnover_per_yr": 9.93
+   },
+   "HOLDOUT": {
+    "months": 58,
+    "CAGR": 9.48,
+    "SPY_CAGR": 11.89,
+    "excess_CAGR": -2.42,
+    "Sharpe": 0.513,
+    "SPY_Sharpe": 0.822,
+    "maxDD": -26.3,
+    "SPY_maxDD": -19.7,
+    "months_beat_%": 39.7,
+    "avg_names": 19.4,
+    "turnover_per_yr": 9.09
+   }
+  },
+  "H1_top50": {
+   "MINE": {
+    "months": 65,
+    "CAGR": 6.48,
+    "SPY_CAGR": 12.17,
+    "excess_CAGR": -5.69,
+    "Sharpe": 0.545,
+    "SPY_Sharpe": 1.034,
+    "maxDD": -16.9,
+    "SPY_maxDD": -13.5,
+    "months_beat_%": 41.5,
+    "avg_names": 50.0,
+    "turnover_per_yr": 7.43
+   },
+   "VERIFY": {
+    "months": 59,
+    "CAGR": 18.51,
+    "SPY_CAGR": 17.75,
+    "excess_CAGR": 0.76,
+    "Sharpe": 0.912,
+    "SPY_Sharpe": 1.048,
+    "maxDD": -25.9,
+    "SPY_maxDD": -22.9,
+    "months_beat_%": 54.2,
+    "avg_names": 50.0,
+    "turnover_per_yr": 7.75
+   },
+   "HOLDOUT": {
+    "months": 58,
+    "CAGR": 9.04,
+    "SPY_CAGR": 11.89,
+    "excess_CAGR": -2.85,
+    "Sharpe": 0.527,
+    "SPY_Sharpe": 0.822,
+    "maxDD": -19.9,
+    "SPY_maxDD": -19.7,
+    "months_beat_%": 39.7,
+    "avg_names": 48.4,
+    "turnover_per_yr": 6.6
+   }
+  },
+  "H1_filed_by_month_end": {
+   "MINE": {
+    "months": 65,
+    "CAGR": 9.16,
+    "SPY_CAGR": 12.17,
+    "excess_CAGR": -3.01,
+    "Sharpe": 0.69,
+    "SPY_Sharpe": 1.034,
+    "maxDD": -14.9,
+    "SPY_maxDD": -13.5,
+    "months_beat_%": 46.2,
+    "avg_names": 20.0,
+    "turnover_per_yr": 10.8
+   },
+   "VERIFY": {
+    "months": 59,
+    "CAGR": 15.71,
+    "SPY_CAGR": 17.75,
+    "excess_CAGR": -2.04,
+    "Sharpe": 0.76,
+    "SPY_Sharpe": 1.048,
+    "maxDD": -35.0,
+    "SPY_maxDD": -22.9,
+    "months_beat_%": 47.5,
+    "avg_names": 20.0,
+    "turnover_per_yr": 10.54
+   },
+   "HOLDOUT": {
+    "months": 58,
+    "CAGR": 9.03,
+    "SPY_CAGR": 11.89,
+    "excess_CAGR": -2.87,
+    "Sharpe": 0.497,
+    "SPY_Sharpe": 0.822,
+    "maxDD": -23.9,
+    "SPY_maxDD": -19.7,
+    "months_beat_%": 50.0,
+    "avg_names": 19.5,
+    "turnover_per_yr": 8.79
+   }
+  },
+  "H1_sue_le_10": {
+   "MINE": {
+    "months": 65,
+    "CAGR": 7.73,
+    "SPY_CAGR": 12.17,
+    "excess_CAGR": -4.44,
+    "Sharpe": 0.628,
+    "SPY_Sharpe": 1.034,
+    "maxDD": -15.1,
+    "SPY_maxDD": -13.5,
+    "months_beat_%": 44.6,
+    "avg_names": 20.0,
+    "turnover_per_yr": 8.51
+   },
+   "VERIFY": {
+    "months": 59,
+    "CAGR": 18.28,
+    "SPY_CAGR": 17.75,
+    "excess_CAGR": 0.53,
+    "Sharpe": 0.898,
+    "SPY_Sharpe": 1.048,
+    "maxDD": -27.1,
+    "SPY_maxDD": -22.9,
+    "months_beat_%": 49.2,
+    "avg_names": 20.0,
+    "turnover_per_yr": 9.23
+   },
+   "HOLDOUT": {
+    "months": 58,
+    "CAGR": 7.61,
+    "SPY_CAGR": 11.89,
+    "excess_CAGR": -4.29,
+    "Sharpe": 0.448,
+    "SPY_Sharpe": 0.822,
+    "maxDD": -25.1,
+    "SPY_maxDD": -19.7,
+    "months_beat_%": 50.0,
+    "avg_names": 19.5,
+    "turnover_per_yr": 8.05
+   }
+  },
+  "H2_filed_by_month_end": {
+   "MINE": {
+    "months": 65,
+    "CAGR": 6.98,
+    "SPY_CAGR": 12.17,
+    "excess_CAGR": -5.2,
+    "Sharpe": 0.54,
+    "SPY_Sharpe": 1.034,
+    "maxDD": -20.3,
+    "SPY_maxDD": -13.5,
+    "months_beat_%": 47.7,
+    "avg_names": 16.5,
+    "turnover_per_yr": 8.18
+   },
+   "VERIFY": {
+    "months": 59,
+    "CAGR": 14.19,
+    "SPY_CAGR": 17.75,
+    "excess_CAGR": -3.56,
+    "Sharpe": 0.705,
+    "SPY_Sharpe": 1.048,
+    "maxDD": -36.1,
+    "SPY_maxDD": -22.9,
+    "months_beat_%": 45.8,
+    "avg_names": 15.7,
+    "turnover_per_yr": 7.65
+   },
+   "HOLDOUT": {
+    "months": 58,
+    "CAGR": 15.78,
+    "SPY_CAGR": 11.89,
+    "excess_CAGR": 3.89,
+    "Sharpe": 0.882,
+    "SPY_Sharpe": 0.822,
+    "maxDD": -15.8,
+    "SPY_maxDD": -19.7,
+    "months_beat_%": 60.3,
+    "avg_names": 17.4,
+    "turnover_per_yr": 8.48
+   }
+  }
+ },
+ "final": {
+  "H1": "STOP",
+  "H2": "STOP"
+ }
+}
