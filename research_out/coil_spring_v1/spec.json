@@ -1,0 +1,264 @@
+{
+ "name": "COIL_SPRING_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "After oscillator compression at a base floor (daily RSI 20-bar range in the lowest 5 % of its own history, RSI 1H/4H/1D/1W tangled ≤ 30th own percentile, close in the lowest 20 % of the 60-day range), does a shallow false breakdown (close below the 20-bar box low, low ≤ 1 ATR under it) that closes back inside within ≤ 2 bars beat the market (H1), and beat the same spring after a NON-compressed floor (H2)?",
+ "origin": "descriptive look 2026-12-16 at 16 hand-picked 2022-26 names (AMD, SOFI, IONQ, LAES, NVDA, TSLA, PLTR, MU, SMCI, RKLB, HOOD, COIN, AFRM, MARA, RIVN, SNAP): 14 reclaims ≤2 d → 40-d plain median +19.6 % vs 6 no-reclaims −15 %. 2022-26 is in-sample.",
+ "data": {
+  "frame": "Book21 stitched daily (protocol v2.1), entry next open, Book exit 60 bars",
+  "intraday": "RSI 14 at the day's last 1H/4H bar: hist_{1h,4h}.duckdb ≤2021 (read-only), bars_from_1m/{1h,4h}/<sym>.parquet ≥2022, joined on (raw sym, date)",
+  "definitions": "see features.py docstring",
+  "universe": "event bars that are liquid-500 EVAL rows (up_combo_mine_v1/data/rows.parquet)",
+  "meta": {
+   "chains": 3038,
+   "frame_rows": 9573095,
+   "events": 10294,
+   "dup_tk_d": 0,
+   "counts": {
+    "arm": 873,
+    "late": 1111,
+    "ctl": 7241,
+    "up": 1069
+   },
+   "arm_by_year": {
+    "2004": 29,
+    "2005": 38,
+    "2006": 25,
+    "2007": 50,
+    "2008": 107,
+    "2009": 36,
+    "2010": 22,
+    "2011": 38,
+    "2012": 35,
+    "2013": 26,
+    "2014": 28,
+    "2015": 40,
+    "2016": 31,
+    "2017": 29,
+    "2018": 31,
+    "2019": 18,
+    "2020": 22,
+    "2021": 38,
+    "2022": 50,
+    "2023": 58,
+    "2024": 39,
+    "2025": 39,
+    "2026": 44
+   },
+   "ctl_by_year": {
+    "2004": 219,
+    "2005": 331,
+    "2006": 322,
+    "2007": 334,
+    "2008": 400,
+    "2009": 298,
+    "2010": 354,
+    "2011": 338,
+    "2012": 295,
+    "2013": 250,
+    "2014": 285,
+    "2015": 382,
+    "2016": 288,
+    "2017": 260,
+    "2018": 386,
+    "2019": 266,
+    "2020": 194,
+    "2021": 325,
+    "2022": 432,
+    "2023": 378,
+    "2024": 305,
+    "2025": 352,
+    "2026": 247
+   },
+   "intraday_coverage_by_year": {
+    "2003": {
+     "h1": 0.992,
+     "h4": 0.988,
+     "all4": 0.087
+    },
+    "2004": {
+     "h1": 0.991,
+     "h4": 0.988,
+     "all4": 0.972
+    },
+    "2005": {
+     "h1": 0.983,
+     "h4": 0.981,
+     "all4": 0.969
+    },
+    "2006": {
+     "h1": 0.97,
+     "h4": 0.968,
+     "all4": 0.955
+    },
+    "2007": {
+     "h1": 0.959,
+     "h4": 0.958,
+     "all4": 0.947
+    },
+    "2008": {
+     "h1": 0.946,
+     "h4": 0.945,
+     "all4": 0.94
+    },
+    "2009": {
+     "h1": 0.936,
+     "h4": 0.935,
+     "all4": 0.931
+    },
+    "2010": {
+     "h1": 0.926,
+     "h4": 0.925,
+     "all4": 0.919
+    },
+    "2011": {
+     "h1": 0.914,
+     "h4": 0.913,
+     "all4": 0.906
+    },
+    "2012": {
+     "h1": 0.908,
+     "h4": 0.907,
+     "all4": 0.898
+    },
+    "2013": {
+     "h1": 0.904,
+     "h4": 0.903,
+     "all4": 0.893
+    },
+    "2014": {
+     "h1": 0.897,
+     "h4": 0.896,
+     "all4": 0.887
+    },
+    "2015": {
+     "h1": 0.891,
+     "h4": 0.89,
+     "all4": 0.881
+    },
+    "2016": {
+     "h1": 0.886,
+     "h4": 0.885,
+     "all4": 0.879
+    },
+    "2017": {
+     "h1": 0.88,
+     "h4": 0.879,
+     "all4": 0.872
+    },
+    "2018": {
+     "h1": 0.874,
+     "h4": 0.873,
+     "all4": 0.866
+    },
+    "2019": {
+     "h1": 0.864,
+     "h4": 0.863,
+     "all4": 0.856
+    },
+    "2020": {
+     "h1": 0.853,
+     "h4": 0.852,
+     "all4": 0.843
+    },
+    "2021": {
+     "h1": 0.843,
+     "h4": 0.843,
+     "all4": 0.833
+    },
+    "2022": {
+     "h1": 0.817,
+     "h4": 0.817,
+     "all4": 0.814
+    },
+    "2023": {
+     "h1": 0.851,
+     "h4": 0.851,
+     "all4": 0.849
+    },
+    "2024": {
+     "h1": 0.885,
+     "h4": 0.885,
+     "all4": 0.881
+    },
+    "2025": {
+     "h1": 0.914,
+     "h4": 0.914,
+     "all4": 0.911
+    },
+    "2026": {
+     "h1": 0.95,
+     "h4": 0.95,
+     "all4": 0.949
+    }
+   },
+   "d_min": "2004-04-21",
+   "d_max": "2026-09-11"
+  }
+ },
+ "arms": {
+  "arm": "compressed floor start → break ≤ 1 ATR → reclaim ≤ 2 bars (COIL_SPRING)",
+  "ctl": "not-compressed floor start (ampP ≥ 20) → same spring rule",
+  "late": "compressed, reclaimed but > 2 bars or > 1 ATR deep (descriptive)",
+  "up": "compressed, first exit up (descriptive, stamped on the up-break bar)"
+ },
+ "outcome": {
+  "H1": "Book21 market_excess M (%)",
+  "H2": "M(arm) − mean M(ctl) in cell month × ATR half (≥ 2 ctl)"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-02"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": 1,
+   "arm": "arm",
+   "control": "market (same-day mean); placebo = same-day random liquid floor rows (pos60<0.2)"
+  },
+  "H2": {
+   "side": 1,
+   "arm": "arm",
+   "control": "ctl"
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap over event days (mean 20) + day bootstrap, 5000"
+ },
+ "first_test": "gates both: MINE mean M(arm) < +0.25 → STOP",
+ "bar_numbers": {
+  "first_test": 0.25,
+  "supported": 0.19,
+  "weak": 0.1
+ },
+ "bar": "SUPPORTED = VERIFY ≥ 0.19 & MINE > 0 & block bound (VERIFY) > 0 & VERIFY > placebo p95 (200 draws) & ≥ 200 days & ≥ 100 tickers (MINE ∪ VERIFY). WEAK = VERIFY ≥ 0.10 & day bound > 0. Else NULL.",
+ "n_placebo": 200,
+ "descriptive": [
+  "HOLDOUT 2022-26",
+  "late / up / ctl groups",
+  "rsi new low below the box's RSI min vs holds",
+  "by year / band / median",
+  "plain % 5/10/20/40/60 from next open",
+  "MFE40 / MAE40",
+  "10-bar ±1 ATR"
+ ],
+ "known_weakness": "Rule was shaped on 16 hand-picked 2022-26 winners (survivor + in-sample) → HOLDOUT is descriptive only. The onset needs compression AND floor on the same bar (changed from the exploration's 'onset of compression, then floor' before any 20-y outcome was seen; AMD 2026-03 is caught as an UP-first episode). Own-history percentiles are expanding from 2004 (exploration used 2022+). Weekly RSI = last completed week (exploration used a 1-2 week stale value). Intraday RSI can carry corp-action seams around splits (RSI is scale-free except on the seam bar). ~830 MINE∪VERIFY∪HOLDOUT arms; MINE ~380 events → wide bounds. H2 control cell is month × ATR half (events too sparse for same-day cells). The ≥2022 intraday RSI (bars_from_1m) restarts on 2022-01-03 (first-week 1H/4H RSI not warmed up) and mixes a second source into the expanding tang percentile — affects HOLDOUT (descriptive) only. ctl starts do not require the four intraday RSIs (arm starts do; coverage 81-98 %).",
+ "warn_answers": "contract WARN right-censored rows after 2026-04-23: excluded by bk.in_window (60-bar horizon must end inside the window) and bk.ok. Intraday all-4 coverage of frame rows 81-98 % per year (meta) — rows without all four RSIs cannot start an episode.",
+ "review": "independent review 2026-12-16: no blocker. Fixed: off-grid 1H/4H hist bars (20:00/20:15 UTC, start after the close, ~4k in 2008) excluded via minute(date)=30 → features rebuilt. Noted: 2022 intraday RSI restart, ctl does not need intraday RSI.",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "coil_spring_v1/data/events.parquet": "954b89c8f6c942da",
+  "coil_spring_v1/features.py": "c12a3f503aac1d4b",
+  "coil_spring_v1/test.py": "305ef8f40fb73f33"
+ }
+}
