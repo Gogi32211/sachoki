@@ -1,0 +1,15 @@
+{
+ "raw_MINE": 0.345,
+ "raw_VERIFY": 0.616,
+ "raw_HOLDOUT": 0.535,
+ "winsor_1_99_MINE": 0.297,
+ "winsor_1_99_VERIFY": 0.492,
+ "winsor_1_99_HOLDOUT": 0.57,
+ "VERIFY_ex2020": 0.194,
+ "MV_ex_2008_09_2020": 0.106,
+ "MV_drop_top20_syms": 0.061,
+ "MV_hit_rate_x_pos%": 47.2,
+ "MV_share_from_top_5pct_rows": 4.16,
+ "absorb_bull_not_spring_MV_vs_nonspring": 0.066,
+ "div_bull_not_spring_MV": 0.132
+}
