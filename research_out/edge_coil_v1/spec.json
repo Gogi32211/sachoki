@@ -1,0 +1,92 @@
+{
+ "name": "EDGE_COIL_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "Inside existing historical Edge fires (107 lake EDGE:* atoms, 2004-21), does oscillator compression on the fire bar or the 10 bars before (H1), or compression at the floor (H2), change the Edge's own Book21 result — booster or veto (two-sided)?",
+ "origin": "user 2026-12-16 after COIL_SPRING_V1 / COIL_UP_V1 (compression ≈ no direction, no size beyond ATR): does it add to signals that already work? Priors: EDGE_BOOSTER_V1 0/1, UNIVERSAL_BOOSTER_V1 0/9, COIL_W_V1 0 SUPPORTED inside Coil-Floor.",
+ "data": {
+  "fires": "lake atoms EDGE:* → lake bars_1d (sym, d) → Book21 rows_of('sym'); kept Book21 ok & all four RSIs present on the fire bar",
+  "compression": "identical to coil_up_v1/features.py (sealed 7b730a027e78ab5c): comp = ampP ≤ 5 & tangP ≤ 30; C10 = comp in t−10..t; CF10 = C10 & pos60 < 0.2",
+  "meta": {
+   "state_rows": 12005526,
+   "fires": 5155190,
+   "atoms": 107,
+   "dup_atom_row": 0,
+   "share_C10": 0.0944,
+   "share_CF10": 0.0376,
+   "lake_to_book21_match_min": 1.0,
+   "lake_to_book21_match_median": 1.0,
+   "all4_coverage_by_year": {
+    "2003": 0.075,
+    "2004": 0.835,
+    "2005": 0.826,
+    "2006": 0.813,
+    "2007": 0.797,
+    "2008": 0.788,
+    "2009": 0.785,
+    "2010": 0.772,
+    "2011": 0.757,
+    "2012": 0.745,
+    "2013": 0.737,
+    "2014": 0.73,
+    "2015": 0.728,
+    "2016": 0.726,
+    "2017": 0.717,
+    "2018": 0.706,
+    "2019": 0.696,
+    "2020": 0.682,
+    "2021": 0.634,
+    "2022": 0.61,
+    "2023": 0.671,
+    "2024": 0.734,
+    "2025": 0.798,
+    "2026": 0.869
+   },
+   "d_min": "2004-06-29",
+   "d_max": "2021-09-30"
+  },
+  "kept": "Book21 ok, all four RSIs on the fire bar, and the compression state known (finite ampP, tangP) on every bar t−10..t — both arms"
+ },
+ "outcome": "x = M − mean M of the same atom's controls in cell atom × month × ATR split (top-2 ATR quintiles vs rest), ≥ 2 controls; pooled with equal weight per atom (atoms with ≥ 20 arm fires in the window)",
+ "arms": {
+  "H1": "arm C10, control same atom not C10",
+  "H2": "arm CF10, control same atom not C10 with pos60 < 0.2"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ]
+ },
+ "tests": {
+  "k": 2,
+  "alpha": 0.025,
+  "sides": "two-sided: side fixed by the MINE sign",
+  "bounds": "weighted stationary block bootstrap over fire days (mean 20) + day bootstrap, 5000"
+ },
+ "first_test": "per hypothesis: MINE |Δ| < 0.25 → STOP",
+ "bar_numbers": {
+  "first_test": 0.25,
+  "supported": 0.19,
+  "weak": 0.1
+ },
+ "bar": "SUPPORTED = side·Δ_VERIFY ≥ 0.19 & block bound beyond 0 & ≥ 12/18 years (2004-21) with the side & side·Δ_VERIFY > placebo p95 (200 within-cell label shuffles) & ≥ 200 days & ≥ 100 tickers. WEAK = side·Δ_VERIFY ≥ 0.10 & day bound beyond 0. Else NULL.",
+ "n_placebo": 200,
+ "descriptive": [
+  "per-atom Δ MINE / VERIFY, M arm vs control, share compressed",
+  "by year"
+ ],
+ "known_weakness": "Edge atoms overlap (variants of one family, e.g. Zone-Retest / -E / -DiT) — equal weight per atom, not per family, so large families count several times. No HOLDOUT (historical Edge atoms end 2021-09). Fires without all four intraday RSIs (coverage 63-84 %/yr) are dropped from both arms. Compression was shown to carry no direction / size on its own (COIL_SPRING_V1, COIL_UP_V1, magnitude check) — prior for a conditioner is null. EDGE atom causality relies on edge_hist_v1/v2 (not re-audited here).",
+ "warn_answers": "contract (unique fire rows) PASS with warnings: the table's own right edge (2021-07..09) — outcomes come from Book21 (data to 2026-10) and bk.in_window purges them; 0 duplicate (tk, d).",
+ "review": "independent review 2026-12-16: no blocker. SHOULD-FIX applied: 'not C10' also contained unknown state (young listings / missing intraday) → fires now need a known state on all of t−10..t for both arms; features rebuilt (5,155,190 fires). Noted: EDGE atom stamps come from edge_hist_v1/v2 (causality audited for OB/DR; other setups not re-audited here); year count 2004-21 includes the MINE years that set the side; k = 2 at α 0.025 each.",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "edge_coil_v1/data/fires.parquet": "d88ecd01f7c242f2",
+  "edge_coil_v1/features.py": "584d5487dc80804a",
+  "edge_coil_v1/test.py": "4fb618e747a66a32"
+ }
+}
