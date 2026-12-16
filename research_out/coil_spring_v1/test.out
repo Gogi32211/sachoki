@@ -1,0 +1,6 @@
+[   44s] events 10294 | arm 873 ctl 7241 late 1111 up 1069 
+[   54s] floor placebo pool 464790
+[   54s] first test {'M_arm_MINE': 1.7968, 'n_arm_MINE': 375, 'pass': True}
+[   54s] H1 {'MINE': 1.7968, 'n_MINE': 375, 'n_VERIFY': 252, 'days_MV': 474, 'tickers_MV': 409, 'VERIFY': -0.6642, 'days': 205, 'tickers': 200, 'block_bound': -2.5896, 'day_bound': -2.4381, 'placebo': {'mean': -0.2946, 'sd': 0.9905, 'p95': 1.3098}, 'verdict': 'NULL', 'HOLDOUT_descriptive': 2.5333, 'by_band': {0: [2.985, 139], 1: [-0.012, 503], 2: [3.178, 210]}, 'median_x_MV': -0.9586}
+[   55s] H2 {'MINE': 2.2992, 'n_MINE': 368, 'n_VERIFY': 246, 'share_arm_no_ctl_cell_MV': 0.0207, 'days_MV': 461, 'tickers_MV': 405, 'VERIFY': -1.7269, 'days': 199, 'tickers': 199, 'block_bound': -4.493, 'day_bound': -3.8331, 'placebo': {'mean': -0.1313, 'sd': 1.2174, 'p95': 1.8841}, 'verdict': 'NULL', 'HOLDOUT_descriptive': 2.3957, 'by_band': {0: [2.779, 138], 1: [0.252, 493], 2: [2.176, 208]}, 'median_x_MV': -0.0324}
+[   55s] done {'H1': 'NULL', 'H2': 'NULL', 'note': 'first test pass'}
