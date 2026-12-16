@@ -1,0 +1,152 @@
+{
+ "name": "COIL_UP_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "After oscillator compression at a base floor (daily RSI 20-bar range ≤ 5th own-history percentile, RSI 1H/4H/1D/1W spread ≤ 30th, close in the lowest 20 % of the 60-day range), does the FIRST exit being a close above the 20-bar box top (within 40 bars, before any close below the box) beat the market (H1) and beat the same first-up exit from a NOT-compressed floor (H2)?",
+ "origin": "post-hoc cell of COIL_SPRING_V1 (seal 3a3b70b78d5d86b8): liquid-500 'up' group M +1.06 / +0.99 / +2.34 (MINE / VERIFY / HOLDOUT) — SEEN. Decision therefore on the unseen non-liquid-500 universe; liquid-500 gets a sealed forward read.",
+ "data": {
+  "frame": "Book21 stitched daily, entry next open, Book exit 60 bars",
+  "indicators": "identical to coil_spring_v1/features.py; see coil_up_v1/features.py docstring",
+  "universe": "DECISION: Book21-eligible (ok) event bars that are NOT liquid-500 EVAL rows (up_combo_mine_v1) AND NOT in the point-in-time top 500 by close × avg_vol_20d among Book21-liq rows that day. Descriptive: liquid-500 (seen).",
+  "meta": {
+   "chains": 12914,
+   "events": 52990,
+   "dup_tk_d": 0,
+   "dup_row": 0,
+   "counts": {
+    "arm_liq": 1069,
+    "arm_nonliq": 8206,
+    "ctl_liq": 5510,
+    "ctl_nonliq": 38205
+   },
+   "starts_by_src_kind (1 up, 2 down, 0 none)": {
+    "('comp', 0)": 1838,
+    "('comp', 1)": 9312,
+    "('comp', 2)": 30418,
+    "('ctl', 0)": 18744,
+    "('ctl', 1)": 45366,
+    "('ctl', 2)": 188433
+   },
+   "arm_nonliq_by_year": {
+    "2004": 221,
+    "2005": 444,
+    "2006": 418,
+    "2007": 354,
+    "2008": 279,
+    "2009": 466,
+    "2010": 383,
+    "2011": 258,
+    "2012": 310,
+    "2013": 285,
+    "2014": 296,
+    "2015": 309,
+    "2016": 266,
+    "2017": 372,
+    "2018": 341,
+    "2019": 403,
+    "2020": 353,
+    "2021": 348,
+    "2022": 342,
+    "2023": 402,
+    "2024": 415,
+    "2025": 414,
+    "2026": 527
+   },
+   "all4_coverage_by_year": {
+    "2003": 0.075,
+    "2004": 0.835,
+    "2005": 0.826,
+    "2006": 0.813,
+    "2007": 0.797,
+    "2008": 0.788,
+    "2009": 0.785,
+    "2010": 0.772,
+    "2011": 0.757,
+    "2012": 0.745,
+    "2013": 0.737,
+    "2014": 0.73,
+    "2015": 0.728,
+    "2016": 0.726,
+    "2017": 0.717,
+    "2018": 0.706,
+    "2019": 0.696,
+    "2020": 0.682,
+    "2021": 0.634,
+    "2022": 0.61,
+    "2023": 0.671,
+    "2024": 0.734,
+    "2025": 0.798,
+    "2026": 0.869
+   },
+   "d_min": "2004-04-20",
+   "d_max": "2026-10-28"
+  }
+ },
+ "outcome": {
+  "H1": "Book21 market_excess M (%)",
+  "H2": "M(arm) − mean M(ctl) in cell month × ATR split (Book21 ATR quintile top-2 vs bottom-3), ≥ 2 ctl"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": 1,
+   "arm": "arm non-liquid",
+   "control": "market; placebo = same-day random NON-liquid eligible floor rows (pos60<0.2), 200"
+  },
+  "H2": {
+   "side": 1,
+   "arm": "arm non-liquid",
+   "control": "ctl non-liquid (first-up exit after ampP ≥ 20 floor start)"
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap over event days (mean 20) + day bootstrap, 5000"
+ },
+ "first_test": "gates both: MINE mean M(arm, non-liquid) < +0.25 → STOP",
+ "bar_numbers": {
+  "first_test": 0.25,
+  "supported": 0.19,
+  "weak": 0.1
+ },
+ "bar": "SUPPORTED = VERIFY ≥ 0.19 & MINE > 0 & block bound (VERIFY) > 0 & VERIFY > placebo p95 & ≥ 200 days & ≥ 100 tickers (MINE ∪ VERIFY). WEAK = VERIFY ≥ 0.10 & day bound > 0. Else NULL.",
+ "forward": {
+  "script": "fwd_read.py",
+  "universe": "point-in-time top 500 by close × avg_vol_20d among Book21-liq rows each day (differs slightly from the EVAL list, which also needs ≥ 60 bars of history and no > 35 % step)",
+  "data": "rebuild the stitched frame (delist_v1/stitch.py) and re-run the frozen features.py before each read; fwd_read.py asserts the frozen hashes, the read date and the frame end",
+  "interim": "read ≥ 2027-12-20, events 2026-12-17..2027-09-15, frame ≥ 2027-12-17 — descriptive",
+  "final": "read ≥ 2028-12-18, events 2026-12-17..2028-09-15, frame ≥ 2028-12-15: FWD_CONFIRMED if mean M(arm) ≥ +0.19 AND day-bootstrap bound (α 0.05) > 0 AND ≥ 60 arm events; else FWD_NOT_CONFIRMED",
+  "note": "runs regardless of the historical verdict; nothing live changes before FWD_CONFIRMED + user ✅"
+ },
+ "n_placebo": 200,
+ "descriptive": [
+  "HOLDOUT 2022-26",
+  "liquid-500 arm/ctl (SEEN)",
+  "by year / band / median",
+  "plain % 5/10/20/40/60 from next open",
+  "MFE40 / MAE40",
+  "10-bar ±1 ATR"
+ ],
+ "known_weakness": "The cell was found post hoc on liquid-500 (seen in all windows) → liquid-500 is descriptive; non-liquid names share the market/era with it (not fully independent). Non-liquid = Book21 liq (close ≥ $8, $vol ≥ $3M) minus the daily top-500 EVAL list: smaller, noisier names. Intraday coverage of all four RSIs 61-87 % of frame rows per year (lowest 2021-22); both arms need all four on the start bar. ≥2022 intraday RSI restarts 2022-01-03 (HOLDOUT only). Prior family: breakouts lose (ACCUM_HJW −0.22, ZONE_BREAK −0.31, SHELF_BREAK 0/3) — this test asks whether compression at the floor changes that. H2 cell month × ATR split (top-40 % ATR vs rest; same code as COIL_SPRING_V1 where it was labelled 'half').",
+ "warn_answers": "contract WARN right-censored rows after 2026-08-05: excluded by bk.in_window + bk.ok. Events 2026-10-03..10-28 carry liq=False because the EVAL list ends 2026-10-02 — outside every purged window; the PIT top-500 exclusion covers them anyway.",
+ "review": "independent review 2026-12-16: blockers fixed — stale fwd_read.py hash re-hashed; forward data path specified (stitched-frame rebuild) with read-date / frame-end / frozen-hash asserts and fixed event windows. Should-fix applied: decision universe also excludes PIT top-500 rows; forward universe wording (liq-ranked); ATR label.",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "coil_up_v1/data/events.parquet": "4ae7e14b00b1b120",
+  "coil_up_v1/features.py": "f9d85cf36aea320f",
+  "coil_up_v1/test.py": "8f499a412d15169a",
+  "coil_up_v1/fwd_read.py": "04440f5d8dd8e900"
+ }
+}
