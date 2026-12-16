@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-31 studies · {'NULL': 8, 'STOP': 23} · queue {'done': 31, 'rejected_by_critic': 18, 'merged': 1, 'queued': 4} · alpha wealth 0.003338 (start 0.025) · VERIFY tests 9
+32 studies · {'NULL': 9, 'STOP': 23} · queue {'done': 32, 'rejected_by_critic': 19, 'merged': 1, 'queued': 2} · alpha wealth 0.00267 (start 0.025) · VERIFY tests 10
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-16 22:12 | ar_032_new_blockholder_13g | Does the first initial Schedule 13G (new passive ≥ 5 % blockholder) on a company in 365 da | NULL | H1_13G 0.451/0.08098 | H1_13G 0.676/0.06239 (0.000668) |
 | 2026-12-15 22:12 | ar_031_last_hour_institutional_flow | Does the persistence of the LAST-30-MINUTE return over 21 sessions (closing-flow drift, t- | STOP | H1_LH_BOTTOM 0.239/0.9888; H2_LH_TOP -0.341/0.9992 |  |
 | 2026-12-14 22:13 | ar_030_bankruptcy_peer_contagion_103 | When a company files an 8-K Item 1.03 (bankruptcy or receivership), do its liquid same-3-d | STOP | H1_PEER_ALL -0.081/0.37293 |  |
 | 2026-12-13 22:13 | ar_029_peer_restatement_contagion | When a company announces a restatement (first 8-K Item 4.02 non-reliance in 365 days), do  | STOP | H1_PEER_ALL -0.295/0.11858 |  |
@@ -94,5 +95,5 @@
 | I050 | done | Same-SIC3 peers of a firm filing 8-K Item 1.03 bankruptcy → contagion under-performance (v | 3 |
 | I051 | queued | Shareholder-rights-plan adoption / material modification of holders' rights (8-K Item 3.03 | 3 |
 | I052 | done | 21-day cumulative LAST-HOUR return minus rest-of-session return (stock-level 'smart money' | 2 |
-| I053 | queued | Nearness to the 52-week high (George-Hwang) inside the day's 12-1 momentum quintile → boos | 3 |
-| I054 | queued | First initial SC 13G on the subject CIK in 365 d (new passive ≥ 5 % institutional blockhol | 3 |
+| I053 | rejected_by_critic | Nearness to the 52-week high (George-Hwang) inside the day's 12-1 momentum quintile → boos | 3 |
+| I054 | done | First initial SC 13G on the subject CIK in 365 d (new passive ≥ 5 % institutional blockhol | 3 |

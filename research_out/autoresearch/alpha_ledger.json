@@ -3,7 +3,7 @@
  "payout": 0.025,
  "bet": 0.2,
  "cap": 0.01,
- "wealth": 0.003338,
+ "wealth": 0.00267,
  "tests": [
   {
    "at": "2026-11-05 22:22",
@@ -85,6 +85,15 @@
    "p_block": 0.10958,
    "rejected": false,
    "wealth_after": 0.003338
+  },
+  {
+   "at": "2026-12-16 22:12",
+   "study": "AR_032_NEW_BLOCKHOLDER_13G",
+   "arm": "H1_13G",
+   "alpha_j": 0.000668,
+   "p_block": 0.06239,
+   "rejected": false,
+   "wealth_after": 0.00267
   }
  ]
 }

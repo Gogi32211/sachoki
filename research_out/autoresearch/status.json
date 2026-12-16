@@ -1,49 +1,20 @@
 {
- "at": "2026-12-15 22:12",
- "studies": 31,
+ "at": "2026-12-16 22:12",
+ "studies": 32,
  "verdicts": {
-  "NULL": 8,
+  "NULL": 9,
   "STOP": 23
  },
  "queue": {
-  "done": 31,
-  "rejected_by_critic": 18,
+  "done": 32,
+  "rejected_by_critic": 19,
   "merged": 1,
-  "queued": 4
+  "queued": 2
  },
- "alpha_wealth": 0.003338,
- "verify_tests": 9,
+ "alpha_wealth": 0.00267,
+ "verify_tests": 10,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-11 22:11",
-   "study": "ar_027_intra_industry_transfer_overreaction",
-   "name": "AR_027_INTRA_INDUSTRY_TRANSFER_OVERREACTION",
-   "idea_id": "I046",
-   "question": "When a regular quarterly reporter has not yet released earnings but ≥ 3 same-SIC3 peers already have, does its market-adjusted return on the peers' release sessions predict a reversal — top quintile (rose with peers' news) under-performs and bottom quintile out-performs the matched opportunity set over the Book 60-bar trade, entered 1-2 weeks before its expected report?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_TR_HIGH": "STOP",
-    "H2_TR_LOW": "STOP"
-   },
-   "mine": {
-    "H1_TR_HIGH": {
-     "delta": 0.053,
-     "p_block": 0.53949,
-     "years_sign": "5/8",
-     "n": 2822
-    },
-    "H2_TR_LOW": {
-     "delta": 0.12,
-     "p_block": 0.37852,
-     "years_sign": "5/8",
-     "n": 2985
-    }
-   },
-   "verify": null,
-   "wealth": 0.003338,
-   "minutes": 1.7
-  },
   {
    "at": "2026-12-12 22:13",
    "study": "ar_028_industry_ipo_competition",
@@ -138,6 +109,36 @@
    "verify": null,
    "wealth": 0.003338,
    "minutes": 1.8
+  },
+  {
+   "at": "2026-12-16 22:12",
+   "study": "ar_032_new_blockholder_13g",
+   "name": "AR_032_NEW_BLOCKHOLDER_13G",
+   "idea_id": "I054",
+   "question": "Does the first initial Schedule 13G (new passive ≥ 5 % blockholder) on a company in 365 days, filed OUTSIDE the Jan 15 – Feb 20 qualified-institution year-end wave, predict next-60-bar Book excess above the matched opportunity set (booster)?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_13G": "NULL"
+   },
+   "mine": {
+    "H1_13G": {
+     "delta": 0.451,
+     "p_block": 0.08098,
+     "years_sign": "6/9",
+     "n": 2441
+    }
+   },
+   "verify": {
+    "H1_13G": {
+     "delta": 0.676,
+     "p_block": 0.06239,
+     "alpha_j": 0.000668,
+     "years_sign": "6/9",
+     "n": 3031
+    }
+   },
+   "wealth": 0.00267,
+   "minutes": 2.6
   }
  ]
 }

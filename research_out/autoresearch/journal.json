@@ -887,5 +887,35 @@
   "verify": null,
   "wealth": 0.003338,
   "minutes": 1.8
+ },
+ {
+  "at": "2026-12-16 22:12",
+  "study": "ar_032_new_blockholder_13g",
+  "name": "AR_032_NEW_BLOCKHOLDER_13G",
+  "idea_id": "I054",
+  "question": "Does the first initial Schedule 13G (new passive ≥ 5 % blockholder) on a company in 365 days, filed OUTSIDE the Jan 15 – Feb 20 qualified-institution year-end wave, predict next-60-bar Book excess above the matched opportunity set (booster)?",
+  "verdict": "NULL",
+  "tests": {
+   "H1_13G": "NULL"
+  },
+  "mine": {
+   "H1_13G": {
+    "delta": 0.451,
+    "p_block": 0.08098,
+    "years_sign": "6/9",
+    "n": 2441
+   }
+  },
+  "verify": {
+   "H1_13G": {
+    "delta": 0.676,
+    "p_block": 0.06239,
+    "alpha_j": 0.000668,
+    "years_sign": "6/9",
+    "n": 3031
+   }
+  },
+  "wealth": 0.00267,
+  "minutes": 2.6
  }
 ]
