@@ -1,0 +1,181 @@
+{
+ "name": "EGROW_SPY_V1",
+ "sealed": "2026-12-17",
+ "protocol": "v3-account",
+ "question": "Goal = beat SPY total return. Does a monthly book of the 20 liquid-500 names with the strongest recent earnings (H1: top SUE; H2: 3 consecutive YoY EPS gains, accelerating, top by EPS change / price) beat SPY TR after costs?",
+ "origin": "user 2026-12-17: goal = beat SPY; AMD Apr-Jun 2026 (+180 % vs SPY +14 %) had 4 quarters of accelerating EPS growth and SUE 3.5 known on 04-01 (but fell −17 % on that report). Prior: QUALITY_POOL / OP (levels) STOP; E1 beats matched stocks but not SPY; E3a fragile. Earnings growth as a SPY-beating book never tested.",
+ "data": {
+  "signals": "earn_stage0_v1 earn_sue.parquet (XBRL EPS vs same quarter a year earlier, sd8; sue_primary), known from the reaction session; latest event ≤ 120 days",
+  "universe": "liquid-500 EVAL rows at the last EVAL session of each month (PIT, delisted included); SUE coverage ≈ 50 % of the universe from 2012",
+  "prices": "Book21 stitched frame (price-only, split-adjusted)",
+  "benchmark": "SPY open→open + dividends (earn_e123_v1 spy_1d, e1_account_v1 spy_div)",
+  "meta": {
+   "rows": 133567,
+   "months": 274,
+   "d_min": "2004-01-30",
+   "d_max": "2026-10-02",
+   "dup": 0,
+   "coverage_by_year": {
+    "2004": {
+     "n": 5906,
+     "sue_cov": 0.0,
+     "accel_share": 0.0
+    },
+    "2005": {
+     "n": 5912,
+     "sue_cov": 0.0,
+     "accel_share": 0.0
+    },
+    "2006": {
+     "n": 5908,
+     "sue_cov": 0.0,
+     "accel_share": 0.0
+    },
+    "2007": {
+     "n": 5921,
+     "sue_cov": 0.0,
+     "accel_share": 0.0
+    },
+    "2008": {
+     "n": 5906,
+     "sue_cov": 0.0,
+     "accel_share": 0.0
+    },
+    "2009": {
+     "n": 5945,
+     "sue_cov": 0.0,
+     "accel_share": 0.0
+    },
+    "2010": {
+     "n": 5953,
+     "sue_cov": 0.118,
+     "accel_share": 0.0
+    },
+    "2011": {
+     "n": 5923,
+     "sue_cov": 0.387,
+     "accel_share": 0.039
+    },
+    "2012": {
+     "n": 5928,
+     "sue_cov": 0.477,
+     "accel_share": 0.038
+    },
+    "2013": {
+     "n": 5931,
+     "sue_cov": 0.5,
+     "accel_share": 0.048
+    },
+    "2014": {
+     "n": 5912,
+     "sue_cov": 0.487,
+     "accel_share": 0.045
+    },
+    "2015": {
+     "n": 5935,
+     "sue_cov": 0.503,
+     "accel_share": 0.045
+    },
+    "2016": {
+     "n": 5947,
+     "sue_cov": 0.488,
+     "accel_share": 0.033
+    },
+    "2017": {
+     "n": 5942,
+     "sue_cov": 0.492,
+     "accel_share": 0.056
+    },
+    "2018": {
+     "n": 5928,
+     "sue_cov": 0.497,
+     "accel_share": 0.052
+    },
+    "2019": {
+     "n": 5917,
+     "sue_cov": 0.497,
+     "accel_share": 0.052
+    },
+    "2020": {
+     "n": 5802,
+     "sue_cov": 0.496,
+     "accel_share": 0.028
+    },
+    "2021": {
+     "n": 5769,
+     "sue_cov": 0.506,
+     "accel_share": 0.068
+    },
+    "2022": {
+     "n": 5927,
+     "sue_cov": 0.461,
+     "accel_share": 0.033
+    },
+    "2023": {
+     "n": 5948,
+     "sue_cov": 0.466,
+     "accel_share": 0.043
+    },
+    "2024": {
+     "n": 5924,
+     "sue_cov": 0.477,
+     "accel_share": 0.057
+    },
+    "2025": {
+     "n": 5917,
+     "sue_cov": 0.467,
+     "accel_share": 0.052
+    },
+    "2026": {
+     "n": 3466,
+     "sue_cov": 0.48,
+     "accel_share": 0.083
+    }
+   }
+  }
+ },
+ "book": "N = 20 equal weight, entry next open after month-end, exit next open after the next month-end (chain end → last close); empty slots = SPY; 10 bp/side on traded weight",
+ "windows": {
+  "MINE": [
+   "2011-07-01",
+   "2016-12-31"
+  ],
+  "VERIFY": [
+   "2017-01-01",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-01",
+   "2026-10-31"
+  ]
+ },
+ "tests": {
+  "H1": "top 20 by sue",
+  "H2": "accel, top 20 by g",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "each H: MINE excess CAGR vs SPY TR < +2.0 %/yr → STOP",
+ "bar_numbers": {
+  "first_test": 2.0
+ },
+ "bar": "SUPPORTED = MINE and VERIFY excess CAGR > 0, maxDD not worse than SPY by > 10 pp in either, block-bootstrap (6-month blocks) lower bound of mean monthly excess over MINE+VERIFY > 0 (α 0.025). WEAK = both > 0, bound ≤ 0. Else NULL.",
+ "descriptive": [
+  "HOLDOUT 2022-26 (AMD 2026 seen)",
+  "by year book vs SPY",
+  "top-5 contributing names and the result with them replaced by SPY",
+  "H1 split by reaction up / down",
+  "H1 top 50",
+  "turnover",
+  "H1 / H2 with filed ≤ month-end",
+  "H1 with SUE ≤ 10"
+ ],
+ "known_weakness": "Stock returns are price-only while SPY is total return (handicap ≈ dividend yield of the picks). XBRL EPS is GAAP vs a year earlier, not vs analyst consensus. SUE coverage ~50 % of liquid-500; MINE starts 2011-07 (XBRL begins 2009, sd8 needs 8 quarters). Monthly windows: ~66 MINE / 60 VERIFY months → low power; block bootstrap on months. EPS is knowable from the 8-K release at the reaction session; ~10 % of picks use an XBRL value filed after the month-end (descriptive variant requires filed ≤ month-end). H2 often has < 20 qualifiers (empty slots = SPY → dilutes H2 toward 0); avg_names reported. SUE explodes when sd8 ≈ 0 (descriptive variant SUE ≤ 10). Names delisted between decision and entry are replaced by SPY. Turnover ignores SPY-slot changes.",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "egrow_spy_v1/data/rows.parquet": "35be0deed5c99c2d",
+  "egrow_spy_v1/features.py": "d7f0f7079f6d42f8",
+  "egrow_spy_v1/test.py": "ef6bb2c46c9ac239"
+ },
+ "review": "independent review 2026-12-17: no blocker (merge_asof backward ≤ month-end; sd8 causal; series join 99.9 % / rows_of ~100 % 2010-21; stock_ret and SPY TR mechanics checked; SUE coverage ≈ 49 %, median 240 names/month). Applied: filed ≤ month-end and SUE ≤ 10 descriptive variants; dividend window (a, b]; weaknesses stated."
+}
