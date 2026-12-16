@@ -1,0 +1,5 @@
+[   47s] rows 67037 | arm 19393 ctl 47644 div1 7685 
+[   47s] first test {'x_arm_MINE': 0.2557, 'n_arm_MINE': 6580, 'pass': True}
+[   50s] H1 {'MINE': 0.2557, 'VERIFY': 0.0513, 'n_VERIFY': 7285, 'days': 421, 'tickers': 1006, 'block_bound': -0.525, 'day_bound': -0.4366, 'placebo': {'mean': -0.0152, 'sd': 0.2355, 'p95': 0.3415}, 'verdict': 'NULL', 'HOLDOUT_descriptive': -0.1749, 'div1_vs_rest_ctl_descriptive': {'MINE': 0.8871, 'VERIFY': -0.0235, 'HOLDOUT': -0.1882}, 'by_band': {0: 0.932, 1: 0.196, 2: -0.385}, 'median_x_MV': -0.3466, 'share_arm_dropped_no_ctl_cell': 0.0873}
+[   54s] H2 {'MINE': 1.8596, 'VERIFY': 0.0819, 'n_VERIFY': 6889, 'days': 405, 'tickers': 940, 'block_bound': -2.0267, 'day_bound': -1.5711, 'placebo': {'mean': -0.0695, 'sd': 0.7927, 'p95': 1.1959}, 'verdict': 'NULL', 'HOLDOUT_descriptive': 0.8538, 'div1_vs_rest_ctl_descriptive': {'MINE': 5.0647, 'VERIFY': 3.3556, 'HOLDOUT': 3.7818}, 'by_band': {0: 5.606, 1: 0.673, 2: -0.201}, 'median_x_MV': 0.0, 'share_arm_dropped_no_ctl_cell': 0.0891}
+[   54s] done
