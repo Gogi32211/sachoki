@@ -1,0 +1,147 @@
+{
+ "name": "DELTA_SIG_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "Do the app's candle-delta signals earn the points the live scores give them? H1 d_absorb_bull (ULTRA +15, V4 +5, TURBO +6), H2 d_spring (TURBO +6, its #1). Booster side (+).",
+ "origin": "user 2026-12-16 after RESID_DELTA_V1 (0/2) showed the candle delta reproduces only ~half of real 1m delta. Prior unsealed: ULTRA v3 audit (6 y) d_absorb earned points only in $21-89; m1 spike map: d_absorb_bull as veto −0.8..−1.3 in a BYY context. No sealed delta study in LEDGER.",
+ "data": {
+  "signals": "backend/delta_engine.compute_delta default parameters (imb 3, stack 3, abs_vol 1.5×avg20, body<30 %, surge 1.5×, blast 5×, div_len 3) per Book21 chain on the stitched split-adjusted 1D frame; first 20 bars of a chain blank",
+  "universe": "liquid-500 EVAL rows (up_combo_mine_v1/data/rows.parquet)",
+  "meta": {
+   "rows": 2788545,
+   "dup_row": 0,
+   "syms": 3017,
+   "d_min": "2004-01-02",
+   "d_max": "2026-10-02",
+   "fire_rate_%": {
+    "strong_bull": 2.334,
+    "absorb_bull": 1.326,
+    "div_bull": 3.252,
+    "cd_bull": 5.074,
+    "surge_bull": 12.571,
+    "blast_bull": 5.369,
+    "vd_div_bull": 9.956,
+    "spring": 0.339,
+    "absorb_bear": 1.198,
+    "upthrust": 0.268
+   },
+   "n": {
+    "strong_bull": 65077,
+    "absorb_bull": 36973,
+    "div_bull": 90674,
+    "cd_bull": 141491,
+    "surge_bull": 350540,
+    "blast_bull": 149724,
+    "vd_div_bull": 277614,
+    "spring": 9452,
+    "absorb_bear": 33405,
+    "upthrust": 7482
+   },
+   "absorb_bull_by_year": {
+    "2004": 1502,
+    "2005": 1390,
+    "2006": 1605,
+    "2007": 1852,
+    "2008": 2215,
+    "2009": 1223,
+    "2010": 1728,
+    "2011": 1706,
+    "2012": 1494,
+    "2013": 1519,
+    "2014": 1697,
+    "2015": 1734,
+    "2016": 1734,
+    "2017": 1715,
+    "2018": 1682,
+    "2019": 1475,
+    "2020": 1838,
+    "2021": 1488,
+    "2022": 1648,
+    "2023": 1524,
+    "2024": 1611,
+    "2025": 1726,
+    "2026": 867
+   },
+   "spring_by_year": {
+    "2004": 406,
+    "2005": 358,
+    "2006": 414,
+    "2007": 497,
+    "2008": 654,
+    "2009": 292,
+    "2010": 565,
+    "2011": 521,
+    "2012": 392,
+    "2013": 380,
+    "2014": 440,
+    "2015": 427,
+    "2016": 447,
+    "2017": 373,
+    "2018": 432,
+    "2019": 328,
+    "2020": 390,
+    "2021": 406,
+    "2022": 462,
+    "2023": 342,
+    "2024": 325,
+    "2025": 403,
+    "2026": 198
+   },
+   "dpct_match_%": 99.26
+  }
+ },
+ "base": "same universe, signal not firing",
+ "cell": "day × Book21 price band × ATR quintile × r60 tercile; ≥ 2 control rows",
+ "outcome": "Book21 market_excess M (%), entry next open, Book exit",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-02"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": 1,
+   "arm": "absorb_bull"
+  },
+  "H2": {
+   "side": 1,
+   "arm": "spring"
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap over days (mean 20) + day bootstrap, 5000"
+ },
+ "first_test": "each hypothesis separately: MINE x < +0.19 → STOP",
+ "bar_numbers": {
+  "first_test": 0.19,
+  "supported": 0.19,
+  "weak": 0.1
+ },
+ "bar": "SUPPORTED = VERIFY x ≥ 0.19 & MINE > 0 & block bound > 0 & VERIFY > placebo p95 (200 within-day label shuffles). WEAK = ≥ 0.10 & day bound > 0. Else NULL.",
+ "n_placebo": 200,
+ "descriptive": [
+  "other 6 TURBO bull signals (strong, div, cd, surge, blast, vd_div) side +, absorb_bear / upthrust side −; family bounds at α/8 (0.025/4 one-sided)",
+  "HOLDOUT 2022-26 (TURBO weights tuned on 2021-26)",
+  "years, bands ($21-89 = band 1), median",
+  "plain 5/20/60 %, 10-bar ±1 ATR",
+  "real 1m delta share + residual z on fire days"
+ ],
+ "known_weakness": "spring ⊂ absorb_bull (H1/H2 overlap). Frame volume/OHLC are split-adjusted stitched bars; the app computes on its own DB bars — same formula. Cells are fine (4 dims); a few arm rows lose their cell (reported via counts). Signals fire repeatedly on consecutive days (no cooldown, as the app uses them); block bootstrap handles dependence.",
+ "warn_answers": "inputs are the frame itself (Book21 contract) + causal rolling/shift(+k) only; 20-bar warm-up.",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "delta_sig_v1/data/rows.parquet": "26895c71ae2c19e1",
+  "delta_sig_v1/features.py": "2f3a75fceeaba093",
+  "delta_sig_v1/test.py": "b48217c66609a2d3"
+ },
+ "review": "independent review 2026-12-16: no blocker. Parity with the app DB (sp500 2026-01..10, 48,641 rows): absorb_bull 99.97 %, spring 99.99 % agreement; compute_delta on DB bars reproduces stored d_absorb_bull 100 %. Applied: arm rows without a control cell counted per window; plain-% comparison groups not_absorb_bull and not_spring. Descriptive signals carry no placebo check; family bound = α 0.05/8. Stitched chains treat rename gaps as adjacent bars (as the app)."
+}
