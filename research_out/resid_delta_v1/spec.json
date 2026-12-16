@@ -1,0 +1,141 @@
+{
+ "name": "RESID_DELTA_V1",
+ "sealed": "2026-12-16",
+ "protocol": "v3",
+ "question": "Does residual volume delta — the 1m-polarity delta (TradingView intrabar method) NOT explained by the day's own candle — predict money? H1 (+): hidden accumulation, 20-session cumulative residual first ≥ +2. H2 (−, veto): near the 60-session high while the cumulative residual first falls ≤ −2 (hidden distribution).",
+ "origin": "user 2026-12-16 after the TradingView volume-delta survey (130 scripts; residual-delta idea from 'Volume Delta Footprint Zones Heatmap'); 6-ticker charts 2025-12..2026-12 seen (NVDA divergence inspired H2).",
+ "data": {
+  "source": "Massive 1m (intraday_1m A 2003-21 per hist series, B/C 2022-26), regular session 09:30-16:00 ET, days with ≥ 200 1m bars",
+  "delta": "per 1m bar: c>o buy, c<o sell, equal → vs previous close, equal → previous status; dpct = (buy − sell)/volume per day",
+  "residual": "dpct − OLS fit on the previous 250 days (t excluded) of dpct ~ 1 + day move/ATR14(t−1) + close location + body/ATR14(t−1); resid_z = residual / fit residual sd",
+  "universe": "liquid-500 EVAL rows (up_combo_mine_v1/data/rows.parquet), joined by (raw sym, date); build.py --l500",
+  "meta": {
+   "rows": 2599636,
+   "dup_row": 0,
+   "syms": 2700,
+   "d_min": "2004-10-26",
+   "d_max": "2026-10-02",
+   "n_a1": 15465,
+   "n_c1": 2472942,
+   "n_a2": 7289,
+   "n_c2": 968869,
+   "a1_by_year": {
+    "2004": 88,
+    "2005": 545,
+    "2006": 560,
+    "2007": 439,
+    "2008": 482,
+    "2009": 658,
+    "2010": 723,
+    "2011": 676,
+    "2012": 831,
+    "2013": 756,
+    "2014": 696,
+    "2015": 833,
+    "2016": 854,
+    "2017": 871,
+    "2018": 754,
+    "2019": 821,
+    "2020": 750,
+    "2021": 749,
+    "2022": 918,
+    "2023": 691,
+    "2024": 755,
+    "2025": 563,
+    "2026": 452
+   },
+   "a2_by_year": {
+    "2004": 66,
+    "2005": 470,
+    "2006": 395,
+    "2007": 442,
+    "2008": 129,
+    "2009": 294,
+    "2010": 377,
+    "2011": 263,
+    "2012": 382,
+    "2013": 475,
+    "2014": 409,
+    "2015": 288,
+    "2016": 410,
+    "2017": 506,
+    "2018": 337,
+    "2019": 401,
+    "2020": 188,
+    "2021": 323,
+    "2022": 139,
+    "2023": 305,
+    "2024": 316,
+    "2025": 240,
+    "2026": 134
+   },
+   "n_raw_a1": 14897,
+   "n_cand_a1": 11204,
+   "n_raw_a2": 4232,
+   "n_cand_a2": 1356,
+   "overlap_a1_raw_a1": 0.197,
+   "overlap_a1_cand_a1": 0.006
+  }
+ },
+ "features": "cr20 = Σ resid_z last 20 sessions /√20; first = none beyond threshold in the 10 previous sessions; nearhi = c ≥ 0.95 × max h of 60 sessions (series' own 1m daily bars); r60 series · windows count stored rows of the series (days with < 200 1m bars are dropped, so 20 rows can span a few more sessions) · first-cross needs all 10 previous rows known",
+ "base": {
+  "H1": "c1 = cr20 < +2 (same universe)",
+  "H2": "c2 = near high & cr20 > −2"
+ },
+ "cell": "day × Book21 price band × r60 tercile within the day's arm+control rows; ≥ 2 control rows",
+ "outcome": "Book21 market_excess M (%), entry next open, Book exit",
+ "windows": {
+  "MINE": [
+   "2005-01-03",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-02"
+  ]
+ },
+ "tests": {
+  "H1": {
+   "side": 1,
+   "arm": "a1",
+   "control": "c1"
+  },
+  "H2": {
+   "side": -1,
+   "arm": "a2",
+   "control": "c2"
+  },
+  "k": 2,
+  "alpha": 0.025,
+  "bounds": "stationary block bootstrap over days (mean 20) + day bootstrap, 5000, on the claimed side"
+ },
+ "first_test": "each hypothesis separately: MINE claimed-side x < +0.19 → STOP (final for that hypothesis)",
+ "bar_numbers": {
+  "first_test": 0.19,
+  "supported": 0.19,
+  "weak": 0.1
+ },
+ "bar": "SUPPORTED = VERIFY claimed-side x ≥ 0.19 & MINE > 0 & block bound > 0 & VERIFY beyond placebo p95 (200 within-day label shuffles). WEAK = ≥ 0.10 & day bound > 0. Else NULL.",
+ "n_placebo": 200,
+ "descriptive": [
+  "HOLDOUT 2022-26 (H2 idea came from 2026 NVDA chart — seen)",
+  "same rules on raw 1m delta and on our candle delta",
+  "by year, years with claimed sign, band, median",
+  "plain % 5/20/60, 10-bar ±1 ATR"
+ ],
+ "known_weakness": "2004 has little residual (250-day warm-up from 2003-09) so MINE starts 2005. A series and B series of the same sym are concatenated at 2022 (1m fetched split-adjusted in Oct 2026, same basis). Rows of a cr20 episode overlap the 60-bar horizon; first-cross rule + block bootstrap. Prior: our candle delta had no edge (D+delta −0.43, 'delta leads price' failed); no sealed delta study in LEDGER. The residual model's R² falls 0.42 → 0.21 over the years (polarity less explained by candles).",
+ "warn_answers": "contract: PASS with warnings — thin 2003 (warm-up, outside windows); 0.08 % price steps > 35 % are series boundaries / real moves: residual is fit within one series only and Book21 bad-print guard applies to M.",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "resid_delta_v1/data/l500_daily.parquet": "3c01e9a85089e3c8",
+  "resid_delta_v1/data/rows.parquet": "0868d830e5fb16c3",
+  "resid_delta_v1/build.py": "2c6f1a110c9881da",
+  "resid_delta_v1/features.py": "5cf1b4e9f1f14666",
+  "resid_delta_v1/test.py": "58ae16436f863208"
+ },
+ "review": "independent review 2026-12-16: no blocker (lookahead, alignment — close vs Book21 median ratio 1.0000, nearhi 99.74 % agree, r60 ρ 0.997 — side handling clean). Applied: first rule needs 10 known prior rows; l500_daily.parquet hashed; row-count window stated; HOLDOUT is reported descriptively by protocol v3; B-only syms start ~1 y into 2022+ (fit warm-up) — HOLDOUT arm counts by year in by_year."
+}
