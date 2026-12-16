@@ -1,0 +1,6 @@
+[   46s] events 52990 | arm non-liq 8173 ctl non-liq 38064 | arm liq 1102 
+[   57s] floor placebo pool 2103790
+[   57s] first test {'M_arm_MINE': 0.0131, 'n_arm_MINE': 1562, 'pass': False}
+[   57s] H1 {'MINE': 0.0131, 'n_MINE': 1562, 'n_VERIFY': 1590, 'days_MV': 1761, 'tickers_MV': 2023, 'verdict': 'STOP', 'VERIFY_descriptive_not_a_verdict': -0.9657, 'HOLDOUT_descriptive': -0.1327, 'by_band': {0: [-0.02, 1333], 1: [-0.282, 2222], 2: [-1.832, 538]}, 'median_x_MV': -2.5633}
+[   57s] H2 {'MINE': -0.3787, 'n_MINE': 1559, 'n_VERIFY': 1587, 'share_arm_no_ctl_cell_MV': 0.0019, 'days_MV': 1758, 'tickers_MV': 2020, 'verdict': 'STOP', 'VERIFY_descriptive_not_a_verdict': -0.065, 'HOLDOUT_descriptive': -0.0709, 'by_band': {0: [0.221, 1330], 1: [-0.119, 2218], 2: [-1.466, 538]}, 'median_x_MV': -2.2617}
+[   57s] done {'H1': 'STOP', 'H2': 'STOP', 'note': 'first test STOP'}
