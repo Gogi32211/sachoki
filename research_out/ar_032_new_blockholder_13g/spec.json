@@ -1,0 +1,46 @@
+{
+ "name": "AR_032_NEW_BLOCKHOLDER_13G",
+ "sealed": "2026-12-16",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I054",
+ "question": "Does the first initial Schedule 13G (new passive ≥ 5 % blockholder) on a company in 365 days, filed OUTSIDE the Jan 15 – Feb 20 qualified-institution year-end wave, predict next-60-bar Book excess above the matched opportunity set (booster)?",
+ "mechanism": "A new 5 % passive block reveals sustained accumulation by a long-horizon investor; the buying was spread over weeks and the 13G discloses it late (≤ 10 days after crossing for 13d-1(c) filers), so the dispersed holders who sold to the institution lose as monitoring and follow-on buying continue. Persists because 13G is treated as routine paperwork, unlike the activist 13D.",
+ "source": "Brav, Jiang, Partnoy & Thomas (2008) JF (13D vs 13G contrast); Edmans (2009) JF blockholder trading and monitoring; Clifford (2008) JCF (citations from memory)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (forms SC 13G / SCHEDULE 13G initial, filingDate; subject-company listings)",
+  "data/cik_map.parquet (static copy of AR_013's delist_v1 ticker→CIK map)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Initial 'SC 13G'/'SCHEDULE 13G' (no /A) listed under the subject CIK, filer-agent prefix ≠ CIK. Filings dated Jan 15 – Feb 20 dropped first (QII year-end calendar wave). Qualifying = no other out-of-window initial 13G on the CIK in the prior 365 calendar days and < 8 in the prior 1095 days; same-day groups = one event. Event day = chain's first bar strictly after filingDate (≤ +7 cal days), Book21-eligible (close ≥ 8, close·avg_vol_20d ≥ 3 M). H1_13G = every qualifying event.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_13G": {
+    "side": 1,
+    "definition": "first out-of-window initial 13G on the subject CIK in 365 d, first session after the filing date → booster"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "79bcafdf3c9447367dbc25f92447ec32a006ddeafa70d4491fa1c0261fe616db",
+ "events_sha256": "d7b0e7b9959af97a1c96349458867e873fdebf44470770338ea1eb81225ddc14",
+ "contract": "PASS 2026-12-16 22:09 causality {'cut': '2010-06-30', 'full_before_cut': 2024, 'until_before_cut': 2024, 'only_full': 0, 'only_until': 0}",
+ "critic": "2026-12-16 ACCEPTED: grep 13G/blockholder across research_out SPEC/py/LEDGER → only AR_013 (13D, activist — different form, different filer obligation, different mechanism: campaign vs passive accumulation) and AR_015/020 (tender/merger forms). Not a knob of AR_013: 13G filers certify NO control intent. February QII wave dropped pre-count (card critic); frequent-lister cap 8/1095 d chosen pre-count (13G subjects have more holders than 13D subjects). Counts only before seal: 8,986 events 2003-26, ~2.5k MINE, ~3.2k VERIFY. Filing-event family 12 tries 0 candidates — this is the first booster with a large N in that family. I053 rejected same night (B2 ≤ 15 % off 52w high = universal_booster_v1 STOP; RS/High-Base overlap)."
+}
