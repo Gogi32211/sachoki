@@ -1,0 +1,67 @@
+{
+ "name": "CORE_SAT_V1",
+ "sealed": "2026-12-18",
+ "protocol": "v3-account",
+ "question": "Goal = beat SPY total return. Money sits in SPY; when one of the surviving edge families fires (Coil-Floor, 🏆RS, 🕐DR), 5 % of equity moves into that stock with the Book exit and returns to SPY afterwards (max 10 positions). Does this beat holding SPY?",
+ "origin": "user 2026-12-18 'ki, CORE_SAT_V1-it daviwyot'. Prior: CORE_SATELLITE_HIST_V1 (fixed 80/20 yearly) FAIL, BLEND_V1 0/2, MARKET_NEUTRAL (fires vs SPY −0.75 pp/trade, all setups), LARGECAP (edge is small/mid-cap). New here: dynamic SPY↔stock switching, only the three surviving families, the as-traded universe (2026-12-17) and fires on the newly included bars.",
+ "data": {
+  "fires": "core_sat_v1/data/fires.parquet (features.py): hist 2004-21 edge_hist_v1/v2 + edge_fires_traded; prod 2021-10..2026-12 brain_edge_fires codes 🧊CF 🕐DR 🔄DR 🎯T1RS 🎯T3RS + any 🏆 code",
+  "frame": "Book21 stitched, price_basis=traded (default from 2026-12-17)",
+  "spy": "earn_e123_v1 spy_1d (open/close) + e1_account_v1 spy_div"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-02"
+  ]
+ },
+ "tests": {
+  "H1": "trade level: x = R2 − SPY TR (SPY open entry session → close exit session, divs in (entry, exit]); first test MINE mean x < +0.5 → STOP; SUPPORTED = verdict_v2 SUPPORTED on MINE∪VERIFY and MINE > 0 and VERIFY > 0",
+  "H2": "account (5 %/position, 10 slots, one per chain, random order per path, 50 paths) vs SPY TR; first test MINE median-path excess CAGR < +1.0 → STOP; SUPPORTED = median excess ≥ +1.0 in MINE and VERIFY, median maxDD not worse than SPY by > 5 pp in either, median excess > placebo median in both; WEAK = excess > 0 in both",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "placebo": "same engine, same number of candidates per signal day drawn from eligible non-arm bars, 50 paths",
+ "costs": "15 bp per side on the stock leg (Book standard, inside R2); SPY leg free",
+ "descriptive": [
+  "HOLDOUT 2022-26 (prod fires)",
+  "by family CF / RS / DR",
+  "years",
+  "path-0 yearly account vs SPY",
+  "A2 of the arm"
+ ],
+ "known_weakness": [
+  "The three families were named from 2004-21 results (20-year retest 2026-10 and the 2026-12-17 audit), so MINE/VERIFY are not clean for family SELECTION; the outcome measured here (vs SPY, account) was not looked at.",
+  "Account timing: money leaves SPY at the signal close and the stock is entered at the next open — the SPY overnight between is not earned (small bias against the satellite).",
+  "Stops fill intraday while the SPY leg uses the exit-session close.",
+  "Stock prices are price-only (no dividends) while SPY is total return — bias against the satellite (~1-2 %/yr of the invested part)."
+ ],
+ "inputs_sha256": {
+  "core_sat_v1/test.py": "c8236f70d0144248",
+  "core_sat_v1/features.py": "f8f5ed05d9f43a7a",
+  "core_sat_v1/data/fires.parquet": "e068a3246fc10739",
+  "earn_e123_v1/data/spy_1d.parquet": "805c06ca8c4d8bd8",
+  "e1_account_v1/data/spy_div.parquet": "88cda83566d3144e",
+  "protocol_v2/book2.py": "3dab0c14687dc14c",
+  "protocol_v2/traded_price.py": "a5af63c171f7e549",
+  "hist_1d_v1/hbook.py": "e03d4e756423d1d4"
+ },
+ "seed": 20261218,
+ "first_test": {
+  "H1": "MINE mean (R2 − SPY TR) < +0.5 pp → STOP",
+  "H2": "MINE median-path excess CAGR vs SPY TR < +1.0 %/yr → STOP"
+ },
+ "bar": {
+  "H1": "verdict_v2 SUPPORTED on MINE∪VERIFY (mean ≥ +0.5, block bound > 0, ≥12/18 yrs, share ≤ 0.25, ≥200 days, ≥100 tickers) + MINE>0 + VERIFY>0; else WEAK/NULL",
+  "H2": "median excess ≥ +1.0 in MINE and VERIFY, maxDD not worse than SPY by > 5 pp, > placebo median; WEAK = excess > 0 in both"
+ },
+ "review": "independent review 2026-12-18: fixed H1 downgrade, DRY A2 leak, PROTOCOL_V3 guard, hist series-first join; VERIFY last quarter on prod fires (noted)"
+}
