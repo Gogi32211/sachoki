@@ -1,0 +1,402 @@
+{
+ "name": "SECTOR_CYCLE_SPY_V5",
+ "seal": "a41711cc496848f0",
+ "dry": false,
+ "runs": {
+  "SPY_TR": {
+   "MINE": {
+    "cagr": 4.79,
+    "vol": 21.1,
+    "sharpe": 0.33,
+    "maxdd": -55.2
+   },
+   "VERIFY": {
+    "cagr": 16.19,
+    "vol": 16.4,
+    "sharpe": 1.0,
+    "maxdd": -33.7
+   },
+   "HOLDOUT": {
+    "cagr": 10.59,
+    "vol": 17.6,
+    "sharpe": 0.66,
+    "maxdd": -24.5
+   },
+   "ALL": {
+    "cagr": 10.54,
+    "vol": 18.6,
+    "sharpe": 0.63,
+    "maxdd": -55.2
+   },
+   "years": {
+    "2004": 10.4,
+    "2005": 5.3,
+    "2006": 13.2,
+    "2007": 5.3,
+    "2008": -36.2,
+    "2009": 22.7,
+    "2010": 13.1,
+    "2011": 0.8,
+    "2012": 14.2,
+    "2013": 29.0,
+    "2014": 14.6,
+    "2015": 1.3,
+    "2016": 13.6,
+    "2017": 20.8,
+    "2018": -5.2,
+    "2019": 31.1,
+    "2020": 17.3,
+    "2021": 30.5,
+    "2022": -18.6,
+    "2023": 26.7,
+    "2024": 25.6,
+    "2025": 18.0,
+    "2026": 9.0
+   },
+   "crisis_2008": -36.2,
+   "crisis_covid": -33.7,
+   "crisis_2022": -18.6
+  },
+  "H1_A_big5": {
+   "MINE": {
+    "cagr": 3.81,
+    "vol": 21.5,
+    "sharpe": 0.28,
+    "maxdd": -53.8,
+    "excess_cagr": -0.98
+   },
+   "VERIFY": {
+    "cagr": 11.83,
+    "vol": 17.6,
+    "sharpe": 0.72,
+    "maxdd": -35.0,
+    "excess_cagr": -4.36
+   },
+   "HOLDOUT": {
+    "cagr": 14.19,
+    "vol": 19.8,
+    "sharpe": 0.77,
+    "maxdd": -22.7,
+    "excess_cagr": 3.6
+   },
+   "ALL": {
+    "cagr": 9.19,
+    "vol": 19.7,
+    "sharpe": 0.55,
+    "maxdd": -53.8,
+    "excess_cagr": -1.35
+   },
+   "years": {
+    "2003": 0.0,
+    "2004": 10.4,
+    "2005": 4.9,
+    "2006": 8.4,
+    "2007": 7.9,
+    "2008": -34.0,
+    "2009": 21.7,
+    "2010": 8.9,
+    "2011": 3.9,
+    "2012": 4.2,
+    "2013": 18.3,
+    "2014": 13.3,
+    "2015": -1.7,
+    "2016": 5.7,
+    "2017": 12.2,
+    "2018": -5.5,
+    "2019": 15.8,
+    "2020": 20.5,
+    "2021": 30.7,
+    "2022": 4.6,
+    "2023": 22.9,
+    "2024": 35.8,
+    "2025": 3.9,
+    "2026": 7.6
+   },
+   "crisis_2008": -34.0,
+   "crisis_covid": -35.0,
+   "crisis_2022": 4.6,
+   "time_in_sector": 47.7,
+   "n_trades": 273,
+   "trade_mean%": 0.64,
+   "trade_spy_same_days_mean%": 0.74,
+   "trade_beats_spy%": 40.3,
+   "trade_minus_spy_by_sector": {
+    "Communication Services": [
+     0.82,
+     23
+    ],
+    "Consumer Discretionary": [
+     -0.79,
+     26
+    ],
+    "Consumer Staples": [
+     -1.06,
+     27
+    ],
+    "Energy": [
+     3.51,
+     24
+    ],
+    "Financials": [
+     0.23,
+     24
+    ],
+    "Healthcare": [
+     0.94,
+     25
+    ],
+    "Industrials": [
+     1.05,
+     21
+    ],
+    "Materials": [
+     -3.1,
+     19
+    ],
+    "Real Estate": [
+     -2.09,
+     31
+    ],
+    "Technology": [
+     0.7,
+     21
+    ],
+    "Utilities": [
+     -0.7,
+     32
+    ]
+   },
+   "bound_monthly_excess_pp": -0.403,
+   "first_test_pass": false,
+   "verdict": "STOP"
+  },
+  "H2_B_big5": {
+   "MINE": {
+    "cagr": 3.74,
+    "vol": 21.5,
+    "sharpe": 0.28,
+    "maxdd": -53.3,
+    "excess_cagr": -1.05
+   },
+   "VERIFY": {
+    "cagr": 15.23,
+    "vol": 17.6,
+    "sharpe": 0.89,
+    "maxdd": -33.8,
+    "excess_cagr": -0.96
+   },
+   "HOLDOUT": {
+    "cagr": 9.88,
+    "vol": 19.0,
+    "sharpe": 0.59,
+    "maxdd": -25.3,
+    "excess_cagr": -0.71
+   },
+   "ALL": {
+    "cagr": 9.54,
+    "vol": 19.5,
+    "sharpe": 0.57,
+    "maxdd": -53.3,
+    "excess_cagr": -1.0
+   },
+   "years": {
+    "2003": 0.0,
+    "2004": 10.4,
+    "2005": 0.4,
+    "2006": 6.7,
+    "2007": 8.0,
+    "2008": -34.5,
+    "2009": 23.0,
+    "2010": 17.8,
+    "2011": 1.6,
+    "2012": 3.4,
+    "2013": 33.4,
+    "2014": 25.8,
+    "2015": 1.0,
+    "2016": 12.4,
+    "2017": 19.8,
+    "2018": -6.2,
+    "2019": 12.8,
+    "2020": 17.3,
+    "2021": 25.6,
+    "2022": 11.1,
+    "2023": 21.1,
+    "2024": 13.3,
+    "2025": -0.4,
+    "2026": 5.1
+   },
+   "crisis_2008": -34.5,
+   "crisis_covid": -33.7,
+   "crisis_2022": 11.1,
+   "time_in_sector": 51.4,
+   "n_trades": 471,
+   "trade_mean%": 0.05,
+   "trade_spy_same_days_mean%": 0.9,
+   "trade_beats_spy%": 35.5,
+   "trade_minus_spy_by_sector": {
+    "Communication Services": [
+     -0.08,
+     80
+    ],
+    "Consumer Discretionary": [
+     -0.15,
+     60
+    ],
+    "Consumer Staples": [
+     -1.25,
+     76
+    ],
+    "Energy": [
+     0.19,
+     54
+    ],
+    "Financials": [
+     -2.18,
+     51
+    ],
+    "Healthcare": [
+     -1.45,
+     39
+    ],
+    "Industrials": [
+     -2.53,
+     21
+    ],
+    "Materials": [
+     -2.02,
+     21
+    ],
+    "Real Estate": [
+     -3.1,
+     25
+    ],
+    "Technology": [
+     3.84,
+     19
+    ],
+    "Utilities": [
+     -1.12,
+     25
+    ]
+   },
+   "bound_monthly_excess_pp": -0.293,
+   "first_test_pass": false,
+   "verdict": "STOP"
+  },
+  "D_A_index": {
+   "MINE": {
+    "cagr": 5.55,
+    "vol": 21.5,
+    "sharpe": 0.36,
+    "maxdd": -52.9,
+    "excess_cagr": 0.76
+   },
+   "VERIFY": {
+    "cagr": 8.88,
+    "vol": 16.7,
+    "sharpe": 0.59,
+    "maxdd": -33.5,
+    "excess_cagr": -7.31
+   },
+   "HOLDOUT": {
+    "cagr": 10.91,
+    "vol": 17.8,
+    "sharpe": 0.67,
+    "maxdd": -20.2,
+    "excess_cagr": 0.32
+   },
+   "ALL": {
+    "cagr": 8.08,
+    "vol": 19.0,
+    "sharpe": 0.5,
+    "maxdd": -52.9,
+    "excess_cagr": -2.46
+   },
+   "years": {
+    "2003": 0.0,
+    "2004": 10.4,
+    "2005": 5.3,
+    "2006": 14.5,
+    "2007": 9.3,
+    "2008": -32.9,
+    "2009": 24.6,
+    "2010": 12.0,
+    "2011": 0.7,
+    "2012": 9.1,
+    "2013": 22.8,
+    "2014": 8.0,
+    "2015": -2.0,
+    "2016": 3.3,
+    "2017": 7.6,
+    "2018": -9.2,
+    "2019": 16.6,
+    "2020": 17.2,
+    "2021": 20.9,
+    "2022": -1.1,
+    "2023": 23.1,
+    "2024": 17.0,
+    "2025": 10.2,
+    "2026": 6.8
+   },
+   "crisis_2008": -32.9,
+   "crisis_covid": -33.5,
+   "crisis_2022": -1.1,
+   "time_in_sector": 47.7,
+   "n_trades": 273,
+   "trade_mean%": 0.35,
+   "trade_spy_same_days_mean%": 0.74,
+   "trade_beats_spy%": 37.4,
+   "trade_minus_spy_by_sector": {
+    "Communication Services": [
+     -0.49,
+     23
+    ],
+    "Consumer Discretionary": [
+     -0.7,
+     26
+    ],
+    "Consumer Staples": [
+     -0.75,
+     27
+    ],
+    "Energy": [
+     2.74,
+     24
+    ],
+    "Financials": [
+     -0.62,
+     24
+    ],
+    "Healthcare": [
+     -0.34,
+     25
+    ],
+    "Industrials": [
+     0.1,
+     21
+    ],
+    "Materials": [
+     -2.1,
+     19
+    ],
+    "Real Estate": [
+     -1.44,
+     31
+    ],
+    "Technology": [
+     1.01,
+     21
+    ],
+    "Utilities": [
+     -1.17,
+     32
+    ]
+   },
+   "bound_monthly_excess_pp": -0.438
+  }
+ },
+ "final": {
+  "H1_A_big5": "STOP",
+  "H2_B_big5": "STOP"
+ }
+}

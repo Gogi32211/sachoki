@@ -488,6 +488,20 @@
   }
  },
  {
+  "dir": "ar_032_new_blockholder_13g",
+  "name": "AR_032_NEW_BLOCKHOLDER_13G",
+  "sealed": "2026-12-16",
+  "seal": "84f97c47b9163bd1",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_13G": "NULL"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -932,6 +946,36 @@
   "verdicts": {}
  },
  {
+  "dir": "coil_spring_v1",
+  "name": "COIL_SPRING_V1",
+  "sealed": "2026-12-16",
+  "seal": "3a3b70b78d5d86b8",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "NULL",
+   "H2": "NULL"
+  }
+ },
+ {
+  "dir": "coil_up_v1",
+  "name": "COIL_UP_V1",
+  "sealed": "2026-12-16",
+  "seal": "7b730a027e78ab5c",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "STOP"
+  }
+ },
+ {
   "dir": "coil_w_v1",
   "name": "COIL_W_V1",
   "sealed": "2026-10-26",
@@ -1212,6 +1256,35 @@
   }
  },
  {
+  "dir": "delta_sig_v1",
+  "name": "DELTA_SIG_V1",
+  "sealed": "2026-12-16",
+  "seal": "1a9335afbe1a4af3",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 1,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "NULL",
+   "H2": "SUPPORTED"
+  }
+ },
+ {
+  "dir": "div1_nl_v1",
+  "name": "DIV1_NL_V1",
+  "sealed": "2026-12-16",
+  "seal": "1abede2ae1809fd4",
+  "k": 1,
+  "n_verdicts": 1,
+  "pass": 0,
+  "weak": 1,
+  "source": "final",
+  "verdicts": {
+   "H2": "WEAK"
+  }
+ },
+ {
   "dir": "e1_account_v1",
   "name": "E1_ACCOUNT_V1",
   "sealed": "2026-10-30",
@@ -1370,6 +1443,21 @@
   "source": "final",
   "verdicts": {
    "H1": "NULL"
+  }
+ },
+ {
+  "dir": "edge_coil_v1",
+  "name": "EDGE_COIL_V1",
+  "sealed": "2026-12-16",
+  "seal": "286e4467dffc8a80",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "NULL"
   }
  },
  {
@@ -1608,6 +1696,21 @@
   "verdicts": {
    "tests.H1": "NULL (first-test STOP)",
    "tests.H2": "NULL (first-test STOP)"
+  }
+ },
+ {
+  "dir": "egrow_spy_v1",
+  "name": "EGROW_SPY_V1",
+  "sealed": "2026-12-17",
+  "seal": "c2235e8d1af8cc95",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "STOP"
   }
  },
  {
@@ -3730,6 +3833,36 @@
   }
  },
  {
+  "dir": "resid_delta_short_v1",
+  "name": "RESID_DELTA_SHORT_V1",
+  "sealed": "2026-12-16",
+  "seal": "2eb96fae59ab08ef",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "STOP"
+  }
+ },
+ {
+  "dir": "resid_delta_v1",
+  "name": "RESID_DELTA_V1",
+  "sealed": "2026-12-16",
+  "seal": "65968d7477e178fb",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "STOP"
+  }
+ },
+ {
   "dir": "resid_mom_v1",
   "name": "RESID_MOM_V1",
   "sealed": "2026-11-11",
@@ -4329,6 +4462,21 @@
   "verdicts": {}
  },
  {
+  "dir": "sector_cycle_spy_v5",
+  "name": "SECTOR_CYCLE_SPY_V5",
+  "sealed": "2026-12-17",
+  "seal": "a41711cc496848f0",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1_A_big5": "STOP",
+   "H2_B_big5": "STOP"
+  }
+ },
+ {
   "dir": "sector_cycle_v3",
   "name": "SECTOR_CYCLE_V3",
   "sealed": "2026-12-03",
@@ -4870,6 +5018,21 @@
   "source": "walk",
   "verdicts": {
    "T0": "STOP"
+  }
+ },
+ {
+  "dir": "stoch2_w_v1",
+  "name": "STOCH2_W_V1",
+  "sealed": "2026-12-16",
+  "seal": "0e9567f4f14dcab7",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "NULL",
+   "H2": "NULL"
   }
  },
  {
