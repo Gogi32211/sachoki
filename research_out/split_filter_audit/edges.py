@@ -60,7 +60,10 @@ add = ok_new & ~ok_old; rem = ok_old & ~ok_new; both = ok_old & ok_new
 def setmask(keys, dates):
     i = bk.rows_of("sym", keys, dates); i = i[i >= 0]; m = np.zeros(n, bool); m[i] = True; return m
 fires = {}
-H = pd.concat([pd.read_parquet(f"{OUT}/../edge_hist_v1/fires.parquet"), pd.read_parquet(f"{OUT}/../edge_hist_v2/fires.parquet")])
+import glob as _g
+H = pd.concat([pd.read_parquet(f"{OUT}/../edge_hist_v1/fires.parquet"), pd.read_parquet(f"{OUT}/../edge_hist_v2/fires.parquet")]
+              + ([pd.read_parquet(f, columns=["setup", "ticker", "d"]) for f in sorted(_g.glob(f"{OUT}/../edge_fires_traded/fires_added_v*.parquet"))]
+                 if os.environ.get("ADDED_FIRES") == "1" else [])).drop_duplicates()
 H["d"] = H.d.astype(str).str[:10]
 for nm, g in H.groupby("setup"):
     if len(g) >= 2000: fires["H:" + nm] = setmask(g.ticker.to_numpy(), g.d.to_numpy())
@@ -83,6 +86,6 @@ for nm, m in fires.items():
 T = pd.DataFrame(out); T["dA2"] = T.A2_new - T.A2_old
 T = T.sort_values("dA2"); pd.set_option("display.width", 250); pd.set_option("display.max_rows", 300)
 log("\n" + T.round(2).to_string(index=False))
-T.to_csv(f"{OUT}/edges_both.csv", index=False)
+T.to_csv(f"{OUT}/edges_both" + ("_full" if os.environ.get("ADDED_FIRES") == "1" else "") + ".csv", index=False)
 log("MEAN over setups:", T[["dA2","d_removeonly","d_bandonly","d_addonly"]].mean().round(3).to_dict())
 log("H only:", T[T.setup.str.startswith("H:")][["dA2","d_removeonly","d_bandonly","d_addonly"]].mean().round(3).to_dict(), "P only:", T[T.setup.str.startswith("P:")][["dA2","d_removeonly","d_bandonly","d_addonly"]].mean().round(3).to_dict())

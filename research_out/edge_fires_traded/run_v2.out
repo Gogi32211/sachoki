@@ -1,0 +1,13 @@
+setups no longer in edge_replay (skipped): ['QZ-Capit🧱OB', '🎯Cluster🧱OB']
+[   53s] _load_qzcap size 2 [8551307, 7426684]
+[   70s] _load_m15_zdom size 11894196 
+[   82s] _load_h1_quiet size 8802806 
+[  166s] _load_h1_dr size 2265983 
+[  206s] _load_intraday_lines size 5 [14273969, 15489657, 17681386, 8914053, 1750452]
+[  206s] m15rsi 18162263 h1 capit tickers 8597
+[  299s] refs ready; ETF rows 5855
+[  916s] chunk 2004-01-02..2008-12-31: rows 3,129,834, OB days 247,810, fires 536,391
+[ 1342s] chunk 2009-01-01..2012-12-31: rows 2,785,107, OB days 274,627, fires 365,745
+[ 1925s] chunk 2013-01-01..2016-12-31: rows 3,120,847, OB days 164,198, fires 528,654
+[ 2589s] chunk 2017-01-03..2021-09-30: rows 4,136,321, OB days 311,522, fires 611,766
+v2: all fires 2,042,556 · on bars below the adjusted $5 floor 4,380 · tickers 136 · {'Zone-Retest-E': 1657, 'Washout🔎iv': 907, 'HighBase-15mDip': 817, 'H1-bottom': 279, 'Washout💥vol': 238, 'RTB-Base🕐DR': 161, 'Washout🕐DR': 136, 'G3→G3🕐DR': 107, 'H1-bottom🌀SC': 38, 'L43-TRIPLE🔇QUIET': 33, 'L43-TRIPLE🕐DR': 7}

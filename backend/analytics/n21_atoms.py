@@ -103,8 +103,12 @@ def _sparse(B, tid, log):
     fam = list(reg["family"])
     # edge fires: hist setups (sym, d) and prod codes (sym, d)
     lake = pd.Series(np.arange(len(B)), index=pd.MultiIndex.from_arrays([B.sym, B.d])); lake = lake[~lake.index.duplicated()]
+    # + fires on bars below the old ADJUSTED $5 floor of edge_replay._pull (later splitters' early years), same producer code
+    #   (research_out/edge_fires_traded, 2026-12-17, user ✅) — the sealed edge_hist fires files are not modified
+    extra = [pd.read_parquet(f, columns=["setup", "ticker", "d"])
+             for f in sorted(glob.glob(os.path.join(paths.RESEARCH, "edge_fires_traded", "fires_added_v*.parquet")))]
     H = pd.concat([pd.read_parquet(os.path.join(paths.RESEARCH, "edge_hist_v1", "fires.parquet")),
-                   pd.read_parquet(os.path.join(paths.RESEARCH, "edge_hist_v2", "fires.parquet"))])
+                   pd.read_parquet(os.path.join(paths.RESEARCH, "edge_hist_v2", "fires.parquet"))] + extra).drop_duplicates()
     H["d"] = H.d.astype(str).str[:10]
     P = pd.read_parquet(os.path.join(paths.ROOT, "data", "brain_edge_fires.parquet")); P["d"] = P.d.astype(str).str[:10]
     P = P.assign(code=P.codes.str.split(" ")).explode("code"); P = P[P.code.fillna("") != ""]

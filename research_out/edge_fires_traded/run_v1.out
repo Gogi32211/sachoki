@@ -1,0 +1,7 @@
+setups no longer in edge_replay (skipped): ['D+L1🧱OB', 'FailedBear🧱OB', 'G3→G3→RL🧱OB', 'RTB-Base🧱OB']
+[   68s] refs ready; ETF rows 5855
+[  183s] chunk 2004-01-02..2008-12-31: rows 3,129,834, OB days 247,810, fires 1,136,221
+[  266s] chunk 2009-01-01..2012-12-31: rows 2,785,107, OB days 274,627, fires 789,728
+[  399s] chunk 2013-01-01..2016-12-31: rows 3,120,847, OB days 164,198, fires 1,071,163
+[  552s] chunk 2017-01-03..2021-09-30: rows 4,136,321, OB days 311,522, fires 1,214,545
+v1: all fires 4,211,657 · on bars below the adjusted $5 floor 20,495 · tickers 168 · {'Zone-Retest': 4967, 'Parabola': 2779, 'RTB-Base 🟡watch': 1789, 'RTB-Base🧊CONSO': 1496, 'Atomic': 1141, 'Zone-Retest-DiT': 1069, '🧊Coil-Floor': 1067, 'Washout': 967, 'G3→L46 🕐': 932, 'P55': 917, 'G3→G3': 768, 'G3-gap': 533}
