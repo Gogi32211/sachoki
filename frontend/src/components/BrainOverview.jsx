@@ -308,11 +308,11 @@ function ShadowCard({ s, onOpenChart }) {
 }
 
 // mark-to-market equity of both books from history.json (one point per report day)
-function BooksChart({ history, vtWeight }) {
+function BooksChart({ history, vtWeight, lvWeight }) {
   const h = (history || []).filter(r => r.equity != null)
   if (h.length < 2) return null
   const W = 640, H = 110, P = 8
-  const vals = h.flatMap(r => [r.equity, r.equity_full, r.equity_spy, r.equity_vt].filter(v => v != null)).concat([10000])
+  const vals = h.flatMap(r => [r.equity, r.equity_full, r.equity_spy, r.equity_vt, r.equity_lv].filter(v => v != null)).concat([10000])
   const lo = Math.min(...vals), hi = Math.max(...vals), span = (hi - lo) || 1
   const x = i => P + i * (W - 2 * P) / Math.max(1, h.length - 1)
   const y = v => H - P - (v - lo) * (H - 2 * P) / span
@@ -325,6 +325,7 @@ function BooksChart({ history, vtWeight }) {
         <span><span className="inline-block w-3 h-0.5 bg-emerald-400 align-middle mr-1" />📗 FULL</span>
         <span title="SPY as $10,000 on the FULL start day — the yardstick"><span className="inline-block w-3 h-0.5 bg-slate-400 align-middle mr-1" />SPY</span>
         {h.some(r => r.equity_vt != null) && <span title={`📏 მართული SPY (VOLTGT_SPY_V1): წილი = min(1, 16 % / 20-დღის ვოლატილობა), დანარჩენი ნაღდში. ვარდნა ~14 pp-ით ნაკლები (2004-21). ეს არის ბაზისი, რომელსაც ანგარიშმა უნდა აჯობოს.${vtWeight != null ? ` დღევანდელი წილი ${Math.round(vtWeight * 100)} %.` : ''}`}><span className="inline-block w-3 h-0.5 bg-amber-400 align-middle mr-1" />📏 მართული SPY{vtWeight != null && <span className="text-slate-500"> ({Math.round(vtWeight * 100)}%)</span>}</span>}
+        {h.some(r => r.equity_lv != null) && <span title={`⚖️ მართული SPY ბერკეტით (LEVER_VT_V1 H1, WEAK): წილი = min(1.5, 16 % / 20-დღის ვოლატილობა); 100 %-ს ზემოთ ნაწილი იხდის T-bill + 1 %-ს. 2004-21-ში ≈ SPY-ის შემოსავალი (+1.5 / +0.2 %/წელი) თითქმის ნახევარი ვარდნით (−37 vs −55, −19 vs −34). ჩვენებისთვის; forward ტესტი LEVER_VT_FWD_V1.${lvWeight != null ? ` დღევანდელი წილი ${Math.round(lvWeight * 100)} %.` : ''}`}><span className="inline-block w-3 h-0.5 bg-violet-400 align-middle mr-1" />⚖️ ბერკეტით{lvWeight != null && <span className="text-slate-500"> ({Math.round(lvWeight * 100)}%)</span>}</span>}
         <span className="text-slate-500">{h[0].date} → {h[h.length - 1].date}</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ maxHeight: 110 }}>
@@ -332,6 +333,7 @@ function BooksChart({ history, vtWeight }) {
         <text x={W - P - 2} y={y(10000) - 3} textAnchor="end" fontSize="9" fill="#64748b">$10k</text>
         <polyline points={line('equity_spy')} fill="none" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="5 3" />
         <polyline points={line('equity_vt')} fill="none" stroke="#fbbf24" strokeWidth="1.4" strokeDasharray="2 3" />
+        <polyline points={line('equity_lv')} fill="none" stroke="#a78bfa" strokeWidth="1.4" strokeDasharray="6 2 1 2" />
         <polyline points={line('equity')} fill="none" stroke="#38bdf8" strokeWidth="1.8" />
         <polyline points={line('equity_full')} fill="none" stroke="#34d399" strokeWidth="1.8" />
         {h.map((r, i) => (
@@ -340,6 +342,7 @@ function BooksChart({ history, vtWeight }) {
             {r.equity_full != null && <circle cx={x(i)} cy={y(r.equity_full)} r="2.4" fill="#34d399"><title>{`${r.date} · FULL ${fmt$(r.equity_full)}`}</title></circle>}
             {r.equity_spy != null && <circle cx={x(i)} cy={y(r.equity_spy)} r="1.8" fill="#94a3b8"><title>{`${r.date} · SPY as ${fmt$(r.equity_spy)}`}</title></circle>}
             {r.equity_vt != null && <circle cx={x(i)} cy={y(r.equity_vt)} r="1.6" fill="#fbbf24"><title>{`${r.date} · 📏 managed SPY as ${fmt$(r.equity_vt)}`}</title></circle>}
+            {r.equity_lv != null && <circle cx={x(i)} cy={y(r.equity_lv)} r="1.6" fill="#a78bfa"><title>{`${r.date} · ⚖️ managed SPY 150 % cap as ${fmt$(r.equity_lv)}`}</title></circle>}
           </g>
         ))}
       </svg>
@@ -1003,7 +1006,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
         <BookCard b={dv.strict} accent="border-sky-800" />
         <BookCard b={dv.full} accent="border-emerald-800" />
       </div>
-      <BooksChart history={ov.history} vtWeight={ov.vt_weight} />
+      <BooksChart history={ov.history} vtWeight={ov.vt_weight} lvWeight={ov.lv_weight} />
       <SlotCard b={ov.slotbook} onOpenChart={onOpenChart} />
       <E1Card e={ov.e1book} onOpenChart={onOpenChart} />
       <ShadowCard s={ov.shadow} onOpenChart={onOpenChart} />

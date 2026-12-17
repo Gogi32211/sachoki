@@ -4695,10 +4695,14 @@ def api_brain_overview():
         _anc = next((r["date"] for r in _h if r.get("equity_spy") == 10000.0), None)
         if _anc:
             _vt = _mc([r["date"] for r in _h], _anc)
+            _lv = _mc([r["date"] for r in _h], _anc, cap=1.5)    # ⚖️ LEVER_VT_V1 H1 line (cap 150 %; user ✅ 2026-12-18)
             for r in _h:
                 if r["date"] in _vt:
                     r["equity_vt"] = _vt[r["date"]]
+                if r["date"] in _lv:
+                    r["equity_lv"] = _lv[r["date"]]
         out["vt_weight"] = _cw()
+        out["lv_weight"] = _cw(1.5)
     except Exception as e:
         out["vt_error"] = str(e)[:200]
     try:                                                     # 📈 E1 paper book (E1_BOOK_V1 → forward E1_BOOK_FWD; user ✅ 2026-11-29)
