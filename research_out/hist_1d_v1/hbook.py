@@ -34,7 +34,7 @@ def trail_fixed(o, h, l, c, idx, ends_of, tr):
 
 
 class HBook:
-    def __init__(self, seed, first="2003-09-01", last="2021-12-31", cols=(), hist=HIST):
+    def __init__(self, seed, first="2003-09-01", last="2021-12-31", cols=(), hist=HIST, price_basis=None):
         self.rng = np.random.default_rng(seed)
         B = pd.read_parquet(hist, columns=["ticker", "sym", "d", "open", "high", "low", "close", "volume", "atr_14", "rsi_14", "avg_vol_20d", *cols])
         B = B.sort_values(["ticker", "d"]).reset_index(drop=True); self.B = B
@@ -53,9 +53,22 @@ class HBook:
         bad = same & ((self.o < 0.5 * lo_ref) | (self.o > 2 * hi_ref) | (self.l < 0.5 * lo_ref) | (self.h > 2 * hi_ref))
         cs = np.r_[0, np.cumsum(bad)]; j1 = np.minimum(np.arange(n) + 62, self.ends_of)
         self.bad_window = (cs[j1] - cs[np.arange(n)]) > 0; self.n_bad = int(bad.sum())
-        self.liq = (self.c >= 8) & (self.c * B.avg_vol_20d.to_numpy(float) >= 3e6) & np.isfinite(self.atrp)
+        # PRICE BASIS (2026-12-17, SPLIT_FILTER_AUDIT, user ✅): the $8 floor and the $21 / $89 bands use the AS-TRADED close
+        # (adjusted close × later splits, traded_price.py). On adjusted closes they selected on the future (later splitters dropped,
+        # later reverse-splitters kept; A2 of the Edge book −0.22 on average). price_basis="adjusted" (or env BOOK_PRICE_BASIS=adjusted)
+        # reproduces every study sealed before 2026-12-17. Dollar volume is split-invariant; exits use the adjusted bars as before.
+        self.price_basis = price_basis or os.environ.get("BOOK_PRICE_BASIS", "traded")
+        if self.price_basis == "traded":
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "protocol_v2"))
+            from traded_price import traded_close
+            self.c_px, self.split_stats = traded_close(B.sym.to_numpy(), D.astype(str), self.c, self.ends_of, frame_path=hist)
+        elif self.price_basis == "adjusted":
+            self.c_px, self.split_stats = self.c, {}
+        else:
+            raise ValueError(f"price_basis {self.price_basis!r}")
+        self.liq = (self.c_px >= 8) & (self.c * B.avg_vol_20d.to_numpy(float) >= 3e6) & np.isfinite(self.atrp)
         self.ok = self.liq & (D >= first) & (D <= last) & (np.arange(n) + 61 < self.ends_of) & ~recon & ~self.bad_window
-        self.band = np.where(self.c >= 89, 2, np.where(self.c >= 21, 1, 0))
+        self.band = np.where(self.c_px >= 89, 2, np.where(self.c_px >= 21, 1, 0))
         ctrl = np.concatenate([np.arange(s + self.rng.integers(40), e, 40) for s, e in zip(starts, ends)]); self.ctrl = ctrl[self.ok[ctrl]]
         self.qs = np.quantile(self.atrp[self.ctrl], [0.2, 0.4, 0.6, 0.8])
         C = pd.DataFrame({"d": D[self.ctrl], "b": self.band[self.ctrl], "q": self.aq(self.ctrl), "r": self.ret(self.ctrl)}).dropna()

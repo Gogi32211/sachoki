@@ -39,3 +39,12 @@ The user's decision: "change A2 so the rise is visible and not 0 · lower the ba
 | 10 | Book60 for everything | the **horizon is chosen in the spec** (h5 / h10 / h20 / Book60) to match the signal; raw, M and A2 are reported for it |
 
 `verdict_v3(raw, mkt, d, tk, alpha, side, a2=…)` in book2.py implements this. Sealed v2 studies keep their v2 verdicts; they can be RE-READ descriptively under v3, but never re-sealed with their own data.
+
+
+## Amendment 2026-12-17 — price basis of the universe (SPLIT_FILTER_AUDIT, user ✅)
+The liquid floor (close ≥ $8) and the price bands ($21 / $89) now use the **as-traded close** = adjusted close × every later split
+of the same series (Massive split record; `traded_price.py`). On adjusted closes they selected on the future: later splitters
+(NVDA, NFLX, KLAC …, R2 +6.0) were dropped and later reverse-splitters (SIRI, FCEL, NVAX …, R2 −4.9) kept; the Edge book's A2 fell
+−0.22 on average when corrected (research_out/split_filter_audit). Dollar volume is split-invariant; exits are unchanged.
+Default for HBook / Book2 / Book21 from 2026-12-17: `price_basis="traded"`. Reproduce a study sealed earlier with
+`price_basis="adjusted"` or env `BOOK_PRICE_BASIS=adjusted`.

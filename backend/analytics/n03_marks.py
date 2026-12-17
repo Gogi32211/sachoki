@@ -28,6 +28,48 @@ def _v3():
     return m
 
 
+TRADED = os.path.join(paths.LAKE, "traded_px.parquet")
+
+
+def traded_table(log=print):
+    """(key, d, c_px) for every lake bar, key = raw symbol AND series id: the AS-TRADED close (adjusted close × later splits,
+    research_out/protocol_v2/traded_price.py). Rebuilt when the lake bars are newer than the table."""
+    if os.path.exists(TRADED) and os.path.getmtime(TRADED) >= os.path.getmtime(paths.BARS):
+        return TRADED
+    sys.path.insert(0, os.path.join(paths.RESEARCH, "protocol_v2"))
+    from traded_price import traded_close
+    B = pd.read_parquet(paths.BARS, columns=["ticker", "sym", "series", "d", "close"]).sort_values(["ticker", "d"]).reset_index(drop=True)
+    tk = B.ticker.to_numpy(); n = len(B)
+    starts = np.r_[0, np.flatnonzero(tk[1:] != tk[:-1]) + 1]; ends = np.r_[starts[1:], n]
+    ends_of = np.repeat(ends, ends - starts).astype(np.int64)
+    c_px, st = traded_close(B.sym.to_numpy(), B.d.astype(str).to_numpy(), B.close.to_numpy(float), ends_of, frame_path=paths.BARS)
+    T = pd.concat([pd.DataFrame({"k": B.sym, "d": B.d.astype(str), "c_px": c_px}),
+                   pd.DataFrame({"k": B.series, "d": B.d.astype(str), "c_px": c_px})]).drop_duplicates(["k", "d"])
+    T.to_parquet(TRADED + ".tmp", index=False); os.replace(TRADED + ".tmp", TRADED)
+    log("N0.3 traded_px", len(T), st)
+    return TRADED
+
+
+def _load_union(V2):
+    """V2.load with the liquid floor on EITHER price basis (2026-12-17, SPLIT_FILTER_AUDIT): a bar is kept when its adjusted close
+    OR its as-traded close is ≥ $8 (dollar volume and ATR as before). The union keeps every row an older consumer used (the frozen
+    row score computes its own adjusted-close filter) and adds the rows the adjusted floor dropped (NVDA / NFLX / KLAC … before
+    their splits). Which rows are MEASURED is decided by N1.1 eligibility (Book21, as-traded)."""
+    tpath = traded_table()
+    def load(db, y, sig):
+        cols = ", ".join([f"coalesce(b.{c},0)<>0 as {c}" for c in sig] + [f"b.{c}" for c in V2.CATS])
+        src = "bars" if db == V2.HIST else ("(select * from (select *, row_number() over (partition by ticker, date order by universe) rn "
+                                            f"from bars where universe <> 'index' and year(date) = {y}) where rn = 1)")
+        q = (f"select b.ticker, cast(b.date as varchar) d, b.close, b.atr_14 / b.close atrp, {cols} from {src} b "
+             f"left join (select k, d, c_px from '{tpath}' where d like '{y}-%') t on t.k = b.ticker and t.d = cast(b.date as varchar)[1:10] "
+             f"where b.universe <> 'index' and year(b.date) = {y} and (b.close >= 8 or coalesce(t.c_px, 0) >= 8) "
+             f"and b.close * b.avg_vol_20d >= 3e6 and b.atr_14 > 0")
+        con = duckdb.connect(db, read_only=True); con.execute("SET memory_limit='5GB'; SET threads=6")
+        df = con.execute(q).fetchdf(); con.close()
+        return df
+    return load
+
+
 def _hist_con():
     c = duckdb.connect(); c.execute(f"ATTACH '{paths.HIST_DB}' AS p (READ_ONLY)"); return c
 
@@ -104,6 +146,7 @@ def build(years=None, eras=("hist", "prod"), log=print):
     """years=None → every year; nightly passes years=[current year], eras=('prod',)."""
     t0 = time.time(); paths.ensure()
     V3 = _v3()
+    V3.V2.load = _load_union(V3.V2)                                      # as-traded union floor (2026-12-17)
     sig, marks_now, fam_now = V3.registry()
     # COLUMN ORDER IS FROZEN: V3.registry() returns its marks in no stable order (DISTINCT without ORDER BY) — the master list is
     # the stored registry; marks that appear later are APPENDED (older files simply lack those columns: width = len at build time)

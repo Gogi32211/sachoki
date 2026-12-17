@@ -113,7 +113,7 @@ class Book2(HBook):
         el = np.flatnonzero(self.ok)
         r, xb = trail_v2_short(self.o, self.h, self.l, self.c, self.atrp, el.astype(np.int64), self.ends_of, S_)
         dvol = self.c * self.B.avg_vol_20d.to_numpy(float)
-        htb = (self.c < 15) | (dvol < 10e6)
+        htb = (self.c_px < 15) | (dvol < 10e6)          # as-traded price (2026-12-17)
         days = (pd.to_datetime(pd.Series(self.D[np.maximum(xb, 0)])) - pd.to_datetime(pd.Series(self.D[el]))).dt.days.to_numpy()
         carry = (np.where(htb[el], SHORT_HTB, SHORT_GC) + SHORT_DIV) * np.maximum(days, 1) / 365.0
         self.RS2 = np.full(self.n, np.nan); self.RS2[el] = (r - carry) * 100
@@ -233,7 +233,9 @@ class Book21(Book2):
     (delist_v1/stitch.py: 1,056 renames joined, e.g. FB → META~1, indicators recomputed) + ended-series signals with last-quote exit.
     `ticker` is the chain id (the root series), `series` the original series id, `sym` the raw symbol of the day.
     Join external data on (sym, d) with `rows_of("sym", ...)` — a raw symbol is unique per day.
-    Use this for every NEW study; Book2 stays for reproducing studies sealed before 2026-10-30."""
+    Use this for every NEW study; Book2 stays for reproducing studies sealed before 2026-10-30.
+    PRICE BASIS (2026-12-17, SPLIT_FILTER_AUDIT): the $8 floor and the $21 / $89 bands use the AS-TRADED close (hbook.py,
+    traded_price.py). Studies sealed before 2026-12-17 are reproduced with price_basis="adjusted" (or env BOOK_PRICE_BASIS=adjusted)."""
     def __init__(self, *a, hist=STITCHED, cols=(), **kw):
         super().__init__(*a, ended_ok=True, hist=hist, cols=tuple(cols) + (("series",) if hist == STITCHED else ()), **kw)
 
