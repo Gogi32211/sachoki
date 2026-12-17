@@ -1,0 +1,58 @@
+{
+ "name": "SECTOR_CYCLE_SPY_V5",
+ "sealed": "2026-12-17",
+ "protocol": "v3-account",
+ "goal": "beat SPY total return (user 2026-12-17)",
+ "question": "The user's sector cycle (accumulation → breakout → 5 biggest names → exit when the trend ends → next sector) with idle money held in SPY instead of cash: does it beat SPY total return?",
+ "origin": "user 2026-12-17 restated the sector-cycle idea; SECTOR_CYCLE_V3 (2026-12-03) ran the same rules with idle money in CASH: CAGR +1.8 % (A) / +3.1 % (B) vs SPY +10.6 %, in market ~50 %, 63-65 % of trades lost, strong crash protection. The SPY-idle form was never tested. Rules and data are V3's (seen); only the idle-money change and the benchmark are new.",
+ "rules": {
+  "accumulation": "rng(d) = (max − min) / min of the sector index over d−39..d; acc(d) = rng(d) <= the 25th percentile of rng over the previous 756 days (min 252) — each sector by its own yardstick",
+  "breakout": "index close > max(index d−40..d−1) AND acc on any of d−10..d−1; box = [min, max] of d−40..d−1",
+  "A_breakout": "enter at the next open; at most 3 sectors at once, slot = min(cash, equity / 3); exit at the next open after a close below the index EMA50 or below the box low; no replacement when slots are full",
+  "B_accumulate": "while acc(d): buy 1/4 slot (equity / 12) at the next open, at most every 5 trading days, up to 4 tranches; at the breakout top up to the full slot; exit all on a close below the box low at the first tranche, or (after the breakout) below EMA50, or 60 trading days after the first tranche without a breakout; at most 3 sectors",
+  "names": "the sector's 5 biggest liquid names by close × avg_vol_20d on the first entry day; units fixed for the position (later tranches buy the same names); delisted → last close",
+  "costs": "10 bp per side",
+  "cash": "earns 0"
+ },
+ "data": "lake daily bars (as SECTOR_ROTATION_V1); sector index = daily equal-weight return of the sector's liquid names (membership = month-end top-1000 by $vol, close >= $5; daily returns clipped ±50 %); SPY from Massive grouped daily; SPY TR = ETF SPY close + Massive dividends (e1_account_v1/data/spy_div.parquet)",
+ "change_vs_v3": "idle money earns SPY total return; cash↔SPY 5 bp each way; benchmark SPY TR (not +1.8 % flat)",
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-11-30"
+  ]
+ },
+ "tests": {
+  "H1": "A_big5",
+  "H2": "B_big5",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "each H: MINE CAGR − SPY TR CAGR < +1.0 %/yr → STOP",
+ "bar_numbers": {
+  "first_test": 1.0
+ },
+ "bar": "SUPPORTED = MINE and VERIFY excess CAGR > 0 & block-bootstrap (monthly excess, 6-month blocks) lower bound over MINE+VERIFY > 0 (α 0.025). WEAK = both > 0, bound ≤ 0. Else NULL.",
+ "descriptive": [
+  "HOLDOUT 2022-26",
+  "A_index variant",
+  "each sector trade vs SPY TR over the same days (mean, beat %, by sector)",
+  "years, crises, maxDD"
+ ],
+ "known_weakness": "Same rules and data as V3, whose cash-version numbers are known (no new rule fitted). Idle money is marked close→close on SPY TR while trades happen at the open (overnight SPY move attributed to idle money). Sector map coverage gap before 2021 (survivor tilt in the strategy's favour). Equal-weight stock baskets vs cap-weighted SPY. Expectation stated before the run: V3 trades averaged +0.1-0.6 % with 35-37 % winners, so beating SPY on those days is unlikely. Exit proceeds taken at the open still earn that day's full close→close SPY return and entries give up the overnight SPY move (small asymmetry in the strategy's favour on exits). spy_div lacks the 2006-12 payment (~0.06 % in MINE, both sides). Trade-vs-SPY leg is close(first−1)→close(exit−1) while the stock leg is open→open; in B the SPY leg starts at the first tranche (biases B's trade-beat % against B).",
+ "seed": 20261124,
+ "inputs_sha256": {
+  "sector_cycle_spy_v5/run.py": "e7c6f0b18eb1d3a7",
+  "sector_cycle_spy_v5/data/etf_closes.parquet": "694b959850ca715c",
+  "e1_account_v1/data/spy_div.parquet": "88cda83566d3144e"
+ },
+ "review": "independent review 2026-12-17: one blocker fixed — DRY now uses a pure synthetic random walk and noise SPY (the jitter version would have leaked real trends). Checked: SPY TR alignment (string index, ex-date dividends, ETF gaps = real closures), cash never negative, costs 10+5 bp, metrics/bound/verdict match spec, only descriptive V3 parts removed. Suggestions recorded as known weaknesses; missing-ETF-day count logged."
+}
