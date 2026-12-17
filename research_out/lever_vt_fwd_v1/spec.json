@@ -1,0 +1,14 @@
+{
+ "name": "LEVER_VT_FWD_V1",
+ "sealed": "2026-12-18",
+ "protocol": "forward",
+ "parent": "LEVER_VT_V1 (seal fc8ab136dab70d14): H1 cap 1.5 WEAK (+1.46 / +0.23 %/yr vs SPY TR, maxDD −37 vs −55 / −19 vs −34); target 20 % looked better post-hoc (6.65 / 19.58 / 12.42 CAGR) — tested here as H2, forward only",
+ "question": "From 2026-12-18 on, does managed SPY with leverage (cap 150 %) give at least SPY's return with a clearly smaller drawdown?",
+ "hypotheses": {"H1": "target 16 %, cap 1.5", "H2": "target 20 %, cap 1.5", "k": 2},
+ "rule": "w = min(1.5, target / rv20 ending t−2); cash at 13-week T-bill; leverage at T-bill + 1 %; 2 bp × |Δw|; price-only on both sides",
+ "reads": {"interim": "2027-12-20 (descriptive)", "final": "2028-12-18"},
+ "verdict": "CONFIRMED when CAGR ≥ SPY − 1.0 %/yr AND strategy maxDD ≥ SPY maxDD + 3 pp (if SPY maxDD ≤ −10 %); in a calm period (SPY maxDD > −10 %) CAGR ≥ SPY − 0.5 instead",
+ "data_at_read": "app DB SPY closes (read-only); Treasury daily bill rates refreshed with the user's OK",
+ "inputs_sha256": {"read.py": "6835ffe0a96ccd2a"},
+ "seed": 20261218
+}
