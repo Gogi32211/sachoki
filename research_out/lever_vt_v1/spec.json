@@ -1,0 +1,64 @@
+{
+ "name": "LEVER_VT_V1",
+ "sealed": "2026-12-18",
+ "protocol": "v3-account",
+ "question": "Goal = beat SPY total return. Does SPY held at w = min(cap, 16 % / 20-day realised vol) — levered above 100 % in calm markets at T-bill + 1 % borrowing cost, cash at T-bill — beat SPY TR after costs, with drawdown no worse than SPY by more than 5 pp?",
+ "origin": "user 2026-12-18 'ki, daluqe da gaushvi'. Prior: VOLTGT_SPY_V1 (cap 1, cash 0 %) 1/2 — drawdown −14 pp SUPPORTED, Sharpe +0.14 just short, CAGR below SPY (avg weight 0.9). Stock-picking routes all closed (CORE_SAT_V1 0/2, EGROW 0/2, SECTOR V1-V5).",
+ "data": {
+  "spy": "earn_e123_v1/data/spy_1d.parquet (open/close 2003-09..2026-10-28) + e1_account_v1 spy_div (ex-dates)",
+  "rf": "US Treasury daily bill rates (home.treasury.gov, downloaded 2026-12-18, user ✅), 13-week coupon-equivalent yield, forward-filled on SPY days; /Volumes/QUANT_RESEARCH/source_data/treasury/tbill_13w_daily.parquet"
+ },
+ "rule": {
+  "target": 0.16,
+  "vol": "std of SPY close→close total returns, 20 sessions ending t−2, ×√252",
+  "timing": "position set at the close of t−1 earns day t",
+  "borrow": "T-bill + 1 %/yr on w−1",
+  "cash": "T-bill on 1−w",
+  "cost": "2 bp × |Δw| vs drifted weight"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-10-28"
+  ]
+ },
+ "tests": {
+  "H1": "cap 1.5",
+  "H2": "cap 2.0",
+  "k": 2,
+  "alpha": 0.025,
+  "alpha_note": "0.025 = 0.05/k one-sided, applied to each H (project convention)"
+ },
+ "first_test": "each H: MINE excess CAGR vs SPY TR < +1.0 %/yr → STOP",
+ "bar": "SUPPORTED = excess CAGR ≥ +1.0 in MINE and VERIFY, maxDD not worse than SPY TR by > 5 pp in either, 2.5 % stationary block-bootstrap bound (6-month blocks) of mean monthly excess over MINE∪VERIFY > 0; WEAK = excess > 0 in both; else NULL",
+ "descriptive": [
+  "SPY TR",
+  "VOLTGT cap 1 with T-bill cash",
+  "constant leverage at the same average weight (timing vs leverage)",
+  "shifted-calendar placebo, 200 rotations",
+  "variants target 12 / 20 %, rv60",
+  "calendar years incl. 2008 / 2020 / 2022",
+  "HOLDOUT 2022-26"
+ ],
+ "known_weakness": [
+  "Target 16 % and rv20 were chosen in VOLTGT_SPY_V1 on 2004-21 (plateau 12-20 % shown there); the leverage cap is new.",
+  "Borrowing at T-bill + 1 % is an assumption (retail margin is often higher; futures/ETF financing lower).",
+  "Leveraged ETF / futures implementation details (tracking, daily reset) are not modelled; daily rebalancing at the close."
+ ],
+ "inputs_sha256": {
+  "lever_vt_v1/run.py": "5816156782a924fe",
+  "earn_e123_v1/data/spy_1d.parquet": "805c06ca8c4d8bd8",
+  "e1_account_v1/data/spy_div.parquet": "88cda83566d3144e",
+  "/Volumes/QUANT_RESEARCH/source_data/treasury/tbill_13w_daily.parquet": "b1ffbeb8a2cffa8d"
+ },
+ "seed": 20261218,
+ "review": "independent review 2026-12-18: nothing material; clarified alpha per H and the drawdown rule applies in MINE and VERIFY each"
+}
