@@ -917,5 +917,34 @@
   },
   "wealth": 0.00267,
   "minutes": 2.6
+ },
+ {
+  "at": "2026-12-17 22:11",
+  "study": "ar_033_no_news_reversal",
+  "name": "AR_033_NO_NEWS_REVERSAL",
+  "idea_id": "I055",
+  "question": "Does a fresh entry into the daily bottom decile of 5-day return predict next-60-bar Book excess differently when NO issuer filing (8-K/10-Q/10-K/6-K/20-F/40-F) appeared in the prior 7 days (reversal booster) versus WITH a filing (continuation veto)?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_NONEWS": "STOP",
+   "H2_NEWS": "STOP"
+  },
+  "mine": {
+   "H1_NONEWS": {
+    "delta": 0.181,
+    "p_block": 0.03699,
+    "years_sign": "6/9",
+    "n": 94330
+   },
+   "H2_NEWS": {
+    "delta": 0.145,
+    "p_block": 0.83983,
+    "years_sign": "5/9",
+    "n": 43674
+   }
+  },
+  "verify": null,
+  "wealth": 0.00267,
+  "minutes": 1.8
  }
 ]

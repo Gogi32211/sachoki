@@ -1,42 +1,20 @@
 {
- "at": "2026-12-16 22:12",
- "studies": 32,
+ "at": "2026-12-17 22:11",
+ "studies": 33,
  "verdicts": {
   "NULL": 9,
-  "STOP": 23
+  "STOP": 24
  },
  "queue": {
-  "done": 32,
+  "done": 33,
   "rejected_by_critic": 19,
   "merged": 1,
-  "queued": 2
+  "queued": 4
  },
  "alpha_wealth": 0.00267,
  "verify_tests": 10,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-12 22:13",
-   "study": "ar_028_industry_ipo_competition",
-   "name": "AR_028_INDUSTRY_IPO_COMPETITION",
-   "idea_id": "I048",
-   "question": "When an industry (SIC3) is hit by an abnormal IPO wave (≥ 2 new listings in 90 days and ≥ 2× its trailing 3-year rate), do its seasoned liquid incumbents under-perform the matched opportunity set over the Book 60-bar trade entered the session after the wave-confirming IPO filing?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_IPO_WAVE": "STOP"
-   },
-   "mine": {
-    "H1_IPO_WAVE": {
-     "delta": 0.423,
-     "p_block": 0.85943,
-     "years_sign": "2/9",
-     "n": 5478
-    }
-   },
-   "verify": null,
-   "wealth": 0.003338,
-   "minutes": 1.1
-  },
   {
    "at": "2026-12-13 22:13",
    "study": "ar_029_peer_restatement_contagion",
@@ -139,6 +117,35 @@
    },
    "wealth": 0.00267,
    "minutes": 2.6
+  },
+  {
+   "at": "2026-12-17 22:11",
+   "study": "ar_033_no_news_reversal",
+   "name": "AR_033_NO_NEWS_REVERSAL",
+   "idea_id": "I055",
+   "question": "Does a fresh entry into the daily bottom decile of 5-day return predict next-60-bar Book excess differently when NO issuer filing (8-K/10-Q/10-K/6-K/20-F/40-F) appeared in the prior 7 days (reversal booster) versus WITH a filing (continuation veto)?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_NONEWS": "STOP",
+    "H2_NEWS": "STOP"
+   },
+   "mine": {
+    "H1_NONEWS": {
+     "delta": 0.181,
+     "p_block": 0.03699,
+     "years_sign": "6/9",
+     "n": 94330
+    },
+    "H2_NEWS": {
+     "delta": 0.145,
+     "p_block": 0.83983,
+     "years_sign": "5/9",
+     "n": 43674
+    }
+   },
+   "verify": null,
+   "wealth": 0.00267,
+   "minutes": 1.8
   }
  ]
 }

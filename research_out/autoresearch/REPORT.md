@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-32 studies · {'NULL': 9, 'STOP': 23} · queue {'done': 32, 'rejected_by_critic': 19, 'merged': 1, 'queued': 2} · alpha wealth 0.00267 (start 0.025) · VERIFY tests 10
+33 studies · {'NULL': 9, 'STOP': 24} · queue {'done': 33, 'rejected_by_critic': 19, 'merged': 1, 'queued': 4} · alpha wealth 0.00267 (start 0.025) · VERIFY tests 10
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-17 22:11 | ar_033_no_news_reversal | Does a fresh entry into the daily bottom decile of 5-day return predict next-60-bar Book e | STOP | H1_NONEWS 0.181/0.03699; H2_NEWS 0.145/0.83983 |  |
 | 2026-12-16 22:12 | ar_032_new_blockholder_13g | Does the first initial Schedule 13G (new passive ≥ 5 % blockholder) on a company in 365 da | NULL | H1_13G 0.451/0.08098 | H1_13G 0.676/0.06239 (0.000668) |
 | 2026-12-15 22:12 | ar_031_last_hour_institutional_flow | Does the persistence of the LAST-30-MINUTE return over 21 sessions (closing-flow drift, t- | STOP | H1_LH_BOTTOM 0.239/0.9888; H2_LH_TOP -0.341/0.9992 |  |
 | 2026-12-14 22:13 | ar_030_bankruptcy_peer_contagion_103 | When a company files an 8-K Item 1.03 (bankruptcy or receivership), do its liquid same-3-d | STOP | H1_PEER_ALL -0.081/0.37293 |  |
@@ -97,3 +98,6 @@
 | I052 | done | 21-day cumulative LAST-HOUR return minus rest-of-session return (stock-level 'smart money' | 2 |
 | I053 | rejected_by_critic | Nearness to the 52-week high (George-Hwang) inside the day's 12-1 momentum quintile → boos | 3 |
 | I054 | done | First initial SC 13G on the subject CIK in 365 d (new passive ≥ 5 % institutional blockhol | 3 |
+| I055 | done | Large 5-day drop with NO 8-K/10-Q/10-K filing in the window → reversal booster; same drop  | 2 |
+| I056 | queued | Large year-over-year change in 10-K filing size (Lazy Prices proxy) → veto | 3 |
+| I057 | queued | Signed intraday jump variation (good minus bad realised semivariance from 1h bars, 21 d) → | 3 |

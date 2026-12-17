@@ -1002,5 +1002,57 @@
   "seal": "84f97c47b9163bd1",
   "updated": "2026-12-16 22:12",
   "verdict": "NULL"
+ },
+ {
+  "id": "I055",
+  "slug": "no_news_reversal",
+  "title": "Large 5-day drop with NO 8-K/10-Q/10-K filing in the window → reversal booster; same drop WITH a filing → continuation veto",
+  "mechanism": "Moves without public news are liquidity/noise shocks (forced sellers, fund outflows) that liquidity providers are paid to reverse; moves with hard news are under-reacted (Chan 2003, Tetlock). Forced sellers lose to patient liquidity providers; news-ignorers lose to drift traders. Persists through capital limits of liquidity providers and slow digestion of filings.",
+  "source": "Chan (2003) JFE 'Stock price reaction to news and no-news'; Tetlock (2010) RFS 'Does public financial news resolve asymmetric information?' (citations from memory)",
+  "data": [
+   "submissions.zip all 8-K/10-Q/10-K filingDates per CIK (2004+)",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 +1 (bottom-decile 5-d return, no filing d-7..d), H2 −1 (bottom-decile, ≥1 filing)",
+  "novelty": "grep no news / Chan → nothing. Critic: short-term reversal / washout family is heavily tested (washout, capit-bounce, AR_009 long-term reversal) — accept only because the conditioning is the news axis, not shape; check H1/H2 sizes ≥ 300 and that filing presence is not just a size proxy (count overlap with dv quintiles pre-seal).",
+  "priority": 2,
+  "status": "done",
+  "created": "2026-12-16",
+  "study": "ar_033_no_news_reversal",
+  "seal": "34212be5b3b84516",
+  "updated": "2026-12-17 22:11",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I056",
+  "slug": "lazy_prices_10k_size",
+  "title": "Large year-over-year change in 10-K filing size (Lazy Prices proxy) → veto",
+  "mechanism": "Firms change their 10-K text mainly when something goes wrong (new risk factors, litigation, restructuring); investors skim boiler-plate and miss the change, so holders of 'changers' lose to careful readers as the news resurfaces. Persists because reading long filings is costly (Cohen-Malloy-Nguyen 2020).",
+  "source": "Cohen, Malloy & Nguyen (2020) JF 'Lazy Prices'; Loughran & McDonald (2014) JF 10-K file size readability (citations from memory)",
+  "data": [
+   "submissions.zip 10-K 'size' + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (top-quintile |Δ log size| vs own prior 10-K)",
+  "novelty": "grep lazy prices / file size → nothing. Critic: 'size' is whole submission incl. exhibits and XBRL (2009-11 adoption = structural jump) → rank only within the same filing month and drop the XBRL first-adoption year per CIK, or reject; crude proxy of text similarity.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-16"
+ },
+ {
+  "id": "I057",
+  "slug": "signed_jump_variation",
+  "title": "Signed intraday jump variation (good minus bad realised semivariance from 1h bars, 21 d) → top decile veto",
+  "mechanism": "Upside intraday jumps attract lottery-seeking retail demand that overprices the stock; downside semivariance is a priced risk. Lottery buyers lose to arbitrageurs who short slowly due to short-sale costs (Bollerslev, Li, Patton & Quaedvlieg 2020).",
+  "source": "Bollerslev, Li, Patton & Quaedvlieg (2020) RFS 'Good volatility, bad volatility, and the cross section of stock returns' (citation from memory)",
+  "data": [
+   "hist_1h.duckdb (2004-21)",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (top-decile signed jump variation)",
+  "novelty": "grep semivariance/signed jump → nothing. Critic: likely knob of AR_002 MAX lottery (daily max return) — accept only if pre-seal overlap with MAX top decile < 30 %; overnight excluded (= AR_001).",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-16"
  }
 ]
