@@ -183,8 +183,8 @@ def health_rows(dmax: str) -> list:
     else:
         blk = "".join(pl[last_start:])
         when = pl[last_start][1:20]
-        if "down — skip" in blk:
-            add("Paper loop", "FAIL", f"{when}: backend was down — skipped")
+        if "down — skip" in blk or "probes — skip" in blk:   # 2026-12-17: paper_loop.sh now retries 10× ("not answering after N probes")
+            add("Paper loop", "FAIL", f"{when}: backend was down or not answering — skipped")
         elif "not mounted after" in blk:
             add("Paper loop", "FAIL", f"{when}: data volume (QUANT_RESEARCH SSD) not mounted — skipped")
         elif '"error"' in blk:

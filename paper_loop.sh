@@ -37,10 +37,19 @@ until mount | grep -q " on $VOL "; do
   sleep 60; vwait=$((vwait + 1))
 done
 [ $vwait -gt 0 ] && echo "[$(ts)] waited ${vwait} min for the data volume" >> "$LOG"
-# backend up?
-if ! curl -sf --max-time 5 "$BASE/regime" >/dev/null 2>&1; then
-  echo "[$(ts)] backend :$PORT down — skip" >> "$LOG"; exit 0
-fi
+# backend up? 2026-12-17 (routine): one 5 s probe skipped the whole day while the backend was UP but busy (a UI tab
+# polling /api/premarket in 200-ticker batches; apscheduler logged a 3-min-late job at 18:33). Probe up to 10× (30 s
+# timeout, 60 s apart, ≈ 15 min, never past 23:50 Tbilisi) before giving up; "down" now means it never answered.
+btry=0
+until curl -sf --max-time 30 "$BASE/regime" >/dev/null 2>&1; do
+  btry=$((btry + 1))
+  if [ $btry -ge 10 ] || [ "$(date +%H%M)" -ge 2350 ]; then
+    echo "[$(ts)] backend :$PORT not answering after ${btry} probes — skip" >> "$LOG"; exit 0
+  fi
+  [ $btry -eq 1 ] && echo "[$(ts)] backend :$PORT not answering (busy or down) — retrying every 60 s" >> "$LOG"
+  sleep 60
+done
+[ $btry -gt 0 ] && echo "[$(ts)] backend answered after ${btry} failed probe(s)" >> "$LOG"
 # 1) exits first (free slots) — up to 200s (frame may need warming)
 echo "[$(ts)] auto-close:" >> "$LOG"
 curl -s --max-time 260 "$BASE/auto-close?apply=true" >> "$LOG" 2>&1; echo "" >> "$LOG"

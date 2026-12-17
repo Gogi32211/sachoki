@@ -217,6 +217,13 @@ the user's explicit yes — put the question in the notes and skip to the next i
   (brain/daily_report.py, report-only): `full_equity` = account_state's `equity_mtm` (realized kept as `full_equity_realized`);
   new `eligible` = full_candidates.json `n` when its as_of equals the paper loop's. Verified: full_equity 9,388.5 = compare row,
   eligible 20, candidates 0. No other reader of full_equity in backend/ or frontend/.
+- [x] 2026-12-17 — **Paper loop skipped a whole day on a busy (not down) backend** (found by the routine). Evidence:
+  sachoki_paperloop.log 18:37:18 "backend :8080 down — skip", yet the backend (pid 15289) had run since 12-16 22:29; its log
+  shows a UI tab polling /api/premarket in 200-ticker batches and apscheduler "_insider_daily … missed by 0:03:02" at 18:33 —
+  the single 5 s /regime probe timed out. Fix (paper_loop.sh): up to 10 probes, 30 s timeout, 60 s apart (≈ 15 min, never past
+  23:50); daily_report.py / heartbeat.py also read the new "not answering after N probes — skip" line as a skip. Verified: dead
+  port → 10 probes then skip (exit 0); live :8080 → passes first probe; the routine re-ran the loop at 19:29 (auto-close kept 10,
+  auto-take 0 allocated — slots full; e1book + slotbook booked 12-16). The premarket flood itself is UI scope (notes).
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate

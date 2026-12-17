@@ -213,7 +213,7 @@ def _paper_loop(C: _Checks, today: dt.date):
     nxt = seg.find("paper_loop start", seg.find("\n") + 1)
     if nxt > 0:
         seg = seg[:seg.rfind("\n", 0, nxt) + 1]
-    if "backend" in seg and "down" in seg and "skip" in seg:
+    if "backend" in seg and "skip" in seg and ("down" in seg or "not answering after" in seg):   # 2026-12-17 retry wording
         C.add("paper_loop", "red", "paper loop skipped: backend was down at 18:35"); return
     if "not mounted after" in seg:
         C.add("paper_loop", "red", "paper loop skipped: data volume (QUANT_RESEARCH SSD) not mounted"); return
