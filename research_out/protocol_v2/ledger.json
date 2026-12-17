@@ -2769,6 +2769,21 @@
   }
  },
  {
+  "dir": "lever_vt_v1",
+  "name": "LEVER_VT_V1",
+  "sealed": "2026-12-18",
+  "seal": "fc8ab136dab70d14",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 1,
+  "source": "final",
+  "verdicts": {
+   "H1": "WEAK",
+   "H2": "NULL"
+  }
+ },
+ {
   "dir": "liq_grab_bos_v1",
   "name": "LIQ_GRAB_BOS_V1",
   "sealed": "2026-11-26",
