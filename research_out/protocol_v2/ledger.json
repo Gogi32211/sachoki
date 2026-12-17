@@ -502,6 +502,21 @@
   }
  },
  {
+  "dir": "ar_033_no_news_reversal",
+  "name": "AR_033_NO_NEWS_REVERSAL",
+  "sealed": "2026-12-17",
+  "seal": "34212be5b3b84516",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_NONEWS": "STOP",
+   "H2_NEWS": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -1164,6 +1179,21 @@
    "A1_RS": "NO_CLEAR_DIFFERENCE",
    "A2_MINECORE": "STOP",
    "A3_CORE_RS": "NO_CLEAR_DIFFERENCE"
+  }
+ },
+ {
+  "dir": "core_sat_v1",
+  "name": "CORE_SAT_V1",
+  "sealed": "2026-12-18",
+  "seal": "36d547307858a41c",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "final",
+  "verdicts": {
+   "H1": "STOP",
+   "H2": "STOP"
   }
  },
  {
