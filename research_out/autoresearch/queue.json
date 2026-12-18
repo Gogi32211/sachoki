@@ -1052,7 +1052,12 @@
   "side": "H1 −1 (top-decile signed jump variation)",
   "novelty": "grep semivariance/signed jump → nothing. Critic: likely knob of AR_002 MAX lottery (daily max return) — accept only if pre-seal overlap with MAX top decile < 30 %; overnight excluded (= AR_001).",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-16"
+  "status": "done",
+  "created": "2026-12-16",
+  "critic": "2026-12-18 ACCEPTED: grep semivariance/signed jump/realised skew/RSJ/good vol across research_out SPEC/py/LEDGER → nothing. Pre-seal overlap (counts only, no outcomes): raw RSJ deciles overlapped AR_001 TUG deciles 43 % / 40 % (RSJ ≈ sign of the intraday move) → redesigned pre-seal as a double sort (RSJ deciles within day quintiles of Σ21 intraday return); after it: ∩ AR_002 MAX_TOP 20.5 % / 7.4 %, ∩ TUG ≤ 16.4 %, ∩ AR_031 LH ≤ 14.7 % (10 % random) = weak association → not a knob of AR_001/002/031. Scale-free ratio → not a volatility sort. Daily formation, ~1 M events/arm.",
+  "study": "ar_034_signed_jump_variation",
+  "seal": "36c515ab47a57976",
+  "updated": "2026-12-18 23:07",
+  "verdict": "STOP"
  }
 ]

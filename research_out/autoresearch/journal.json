@@ -946,5 +946,34 @@
   "verify": null,
   "wealth": 0.00267,
   "minutes": 1.8
+ },
+ {
+  "at": "2026-12-18 23:07",
+  "study": "ar_034_signed_jump_variation",
+  "name": "AR_034_SIGNED_JUMP_VARIATION",
+  "idea_id": "I057",
+  "question": "Holding the 21-session intraday return fixed (day quintile of Σ21 intraday log return), does the relative signed jump variation RSJ = (good − bad realised semivariance)/(total) from 1h bins rank next-60-bar Book excess: top decile (variance from upside jumps = lottery) under-performs, bottom decile (variance from downside jumps) out-performs?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_RSJ_TOP": "STOP",
+   "H2_RSJ_BOTTOM": "STOP"
+  },
+  "mine": {
+   "H1_RSJ_TOP": {
+    "delta": -0.089,
+    "p_block": 0.19396,
+    "years_sign": "5/9",
+    "n": 446119
+   },
+   "H2_RSJ_BOTTOM": {
+    "delta": -0.195,
+    "p_block": 0.9836,
+    "years_sign": "3/9",
+    "n": 459179
+   }
+  },
+  "verify": null,
+  "wealth": 0.00267,
+  "minutes": 1.9
  }
 ]

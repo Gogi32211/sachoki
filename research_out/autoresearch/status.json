@@ -1,42 +1,20 @@
 {
- "at": "2026-12-17 22:11",
- "studies": 33,
+ "at": "2026-12-18 23:07",
+ "studies": 34,
  "verdicts": {
   "NULL": 9,
-  "STOP": 24
+  "STOP": 25
  },
  "queue": {
-  "done": 33,
+  "done": 34,
   "rejected_by_critic": 19,
   "merged": 1,
-  "queued": 4
+  "queued": 3
  },
  "alpha_wealth": 0.00267,
  "verify_tests": 10,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-13 22:13",
-   "study": "ar_029_peer_restatement_contagion",
-   "name": "AR_029_PEER_RESTATEMENT_CONTAGION",
-   "idea_id": "I039",
-   "question": "When a company announces a restatement (first 8-K Item 4.02 non-reliance in 365 days), do the OTHER liquid listed firms in its 3-digit SIC industry, bought at the open of the second session after the filing date, under-perform the matched opportunity set over the Book 60-bar trade?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_PEER_ALL": "STOP"
-   },
-   "mine": {
-    "H1_PEER_ALL": {
-     "delta": -0.295,
-     "p_block": 0.11858,
-     "years_sign": "5/9",
-     "n": 22792
-    }
-   },
-   "verify": null,
-   "wealth": 0.003338,
-   "minutes": 1.1
-  },
   {
    "at": "2026-12-14 22:13",
    "study": "ar_030_bankruptcy_peer_contagion_103",
@@ -146,6 +124,35 @@
    "verify": null,
    "wealth": 0.00267,
    "minutes": 1.8
+  },
+  {
+   "at": "2026-12-18 23:07",
+   "study": "ar_034_signed_jump_variation",
+   "name": "AR_034_SIGNED_JUMP_VARIATION",
+   "idea_id": "I057",
+   "question": "Holding the 21-session intraday return fixed (day quintile of Σ21 intraday log return), does the relative signed jump variation RSJ = (good − bad realised semivariance)/(total) from 1h bins rank next-60-bar Book excess: top decile (variance from upside jumps = lottery) under-performs, bottom decile (variance from downside jumps) out-performs?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_RSJ_TOP": "STOP",
+    "H2_RSJ_BOTTOM": "STOP"
+   },
+   "mine": {
+    "H1_RSJ_TOP": {
+     "delta": -0.089,
+     "p_block": 0.19396,
+     "years_sign": "5/9",
+     "n": 446119
+    },
+    "H2_RSJ_BOTTOM": {
+     "delta": -0.195,
+     "p_block": 0.9836,
+     "years_sign": "3/9",
+     "n": 459179
+    }
+   },
+   "verify": null,
+   "wealth": 0.00267,
+   "minutes": 1.9
   }
  ]
 }
