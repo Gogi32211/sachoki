@@ -139,8 +139,10 @@ def fetch_bars(
             except requests.RequestException as exc:
                 LAST_FETCH["retries"] += 1
                 if attempt == _ATTEMPTS - 1:
-                    LAST_FETCH["error"] = f"{type(exc).__name__}: {exc}"[:160]
-                    raise
+                    from secrets_env import scrub as _scrub
+                    LAST_FETCH["error"] = _scrub(f"{type(exc).__name__}: {exc}")[:160]
+                    # str(exc) holds the request URL with apiKey — never let it travel up
+                    raise type(exc)(_scrub(str(exc))) from None
                 time.sleep(min(2 ** attempt, 20))          # 1,2,4,8,16,20 — ride out timeouts
         else:
             # All 3 attempts hit 429 on this page. If we already collected earlier

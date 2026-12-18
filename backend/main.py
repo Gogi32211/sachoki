@@ -45,7 +45,7 @@ import concurrent.futures
 import threading
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, BackgroundTasks, Query, Body
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Query, Body, Request
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -352,13 +352,62 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="TZ Signal Dashboard", lifespan=lifespan)
 
+# ── Local-API guard (security review 2026-12-19) ────────────────────────────────
+# The API has no login. With CORS "*" any web page open in the browser could read
+# every response and call every endpoint (files, Brain writes, paid LLM calls, heavy
+# jobs). Now: CORS only for the Vite dev server; requests a browser marks as coming
+# from another site are refused; a foreign Origin is refused; and when running on
+# this Mac the Host must be localhost (blocks DNS rebinding). curl / scripts / the
+# Übersicht widget send no Origin and no Sec-Fetch-Site, so they are unaffected.
+_DEV_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
+_LOCAL_HOSTS = {"127.0.0.1", "localhost", "[::1]", "::1"} | {
+    h.strip() for h in os.environ.get("SACHOKI_ALLOWED_HOSTS", "").split(",") if h.strip()}
+_ENFORCE_HOST = not os.environ.get("RAILWAY_ENVIRONMENT")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=_DEV_ORIGINS,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def _local_api_guard(request: Request, call_next):
+    from fastapi.responses import JSONResponse
+    from urllib.parse import urlsplit
+    host_hdr = request.headers.get("host", "")
+    host = urlsplit("//" + host_hdr).hostname or ""
+    if _ENFORCE_HOST and host not in _LOCAL_HOSTS and f"[{host}]" not in _LOCAL_HOSTS:
+        return JSONResponse({"detail": "host not allowed"}, status_code=403)
+    if request.headers.get("sec-fetch-site", "") == "cross-site":
+        return JSONResponse({"detail": "cross-site request refused"}, status_code=403)
+    origin = request.headers.get("origin")
+    if origin and origin != "null":
+        o = urlsplit(origin)
+        same = o.netloc == host_hdr
+        if not same and origin not in _DEV_ORIGINS:
+            return JSONResponse({"detail": "origin not allowed"}, status_code=403)
+    elif origin == "null" and request.method not in ("GET", "HEAD", "OPTIONS"):
+        return JSONResponse({"detail": "origin not allowed"}, status_code=403)
+    resp = await call_next(request)
+    # Error text from requests carries the full URL incl. apiKey=…; many endpoints return
+    # str(exc). Scrub JSON bodies that contain a key-looking query param before they leave.
+    if "application/json" in resp.headers.get("content-type", ""):
+        body = b"".join([c async for c in resp.body_iterator])
+        if _KEY_MARK.search(body):
+            from secrets_env import scrub as _scrub
+            body = _scrub(body.decode("utf-8", "replace")).encode()
+        from starlette.responses import Response as _Resp
+        hdrs = {k: v for k, v in resp.headers.items() if k.lower() != "content-length"}
+        return _Resp(content=body, status_code=resp.status_code, headers=hdrs,
+                     media_type=resp.media_type, background=resp.background)
+    return resp
+
+
+import re as _re_guard
+_KEY_MARK = _re_guard.compile(rb"(?i)(api[_-]?key|api[_-]?token|token)=")
 
 app.include_router(portfolio_router)
 app.include_router(chart_obs_router)
@@ -10740,6 +10789,13 @@ _pivot_swing_state = {
     "files": [],
 }
 
+_PROJECT_ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+def _inside_project(p: str) -> bool:
+    rp = os.path.realpath(p)
+    return rp == _PROJECT_ROOT or rp.startswith(_PROJECT_ROOT + os.sep)
+
 
 @app.post("/api/pivot-swing/run")
 def api_pivot_swing_run(
@@ -10768,6 +10824,10 @@ def api_pivot_swing_run(
     if not output_dir:
         base = csv_dir or os.path.dirname(csv_file)
         output_dir = os.path.join(base, "pivot_analytics")
+    # Inputs and output must stay inside the project folder (no ~/.ssh, no /etc).
+    for _p in (csv_dir, csv_file, output_dir):
+        if _p and not _inside_project(_p):
+            raise HTTPException(status_code=400, detail="path outside the project folder")
     background_tasks.add_task(
         _run_pivot_swing_bg, csv_dir, csv_file, output_dir,
         pivot_left, pivot_right, min_swing_pct, min_swing_bars,
@@ -10788,9 +10848,16 @@ def api_pivot_swing_results():
 @app.get("/api/pivot-swing/download/{filename}")
 def api_pivot_swing_download(filename: str):
     from fastapi.responses import FileResponse
+    # Serve only a file the last run itself produced, from its own output dir. The old
+    # code joined the name onto output_dir (None → CWD = backend/), so any web page could
+    # read backend/.env or, after pointing output_dir somewhere, any file on the disk.
     out_dir = _pivot_swing_state.get("output_dir") or ""
-    path = os.path.join(out_dir, filename) if out_dir else filename
-    if not os.path.exists(path):
+    if (not out_dir or filename != os.path.basename(filename)
+            or filename not in (_pivot_swing_state.get("files") or [])):
+        raise HTTPException(status_code=404, detail="File not found")
+    root = os.path.realpath(out_dir)
+    path = os.path.realpath(os.path.join(root, filename))
+    if os.path.dirname(path) != root or not os.path.isfile(path):
         raise HTTPException(status_code=404, detail="File not found")
     return FileResponse(path, filename=filename)
 
