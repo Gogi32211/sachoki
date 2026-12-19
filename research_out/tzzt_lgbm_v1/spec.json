@@ -1,0 +1,77 @@
+{
+ "name": "TZZT_LGBM_V1",
+ "sealed": "2026-12-19",
+ "protocol": "v3 (raw % shown, matched-control excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-19: 'ai es kombinacia xom gvaqvs sadac 40 % kargia. exla movaxdinot danarcheni signalebit corelacia da miviRebt sauketeso variantebs' → told: REVERSAL_ANATOMY 0/3, BOTTOM_EVIDENCE LGBM +0.017 AUC, UP_COMBO 0/10, EDGE_BOOSTER 0/1 → offered one last bounded test → 'ki, gaakete TZZT-ze LightGBM testi'",
+ "question": "Inside the TZZT bars (liquid-500, 1D), can a LightGBM model over all our lake signals plus the four TZ codes, trained on 2004-12 only, pick the TZZT bars that beat other T bars on 2013-21? Side + (selector).",
+ "honesty": [
+  "Prior is NULL: REVERSAL_ANATOMY_V1 0/3 (all signals +0.007 AUC over geometry; the market's next 20 days decide ~15x more), BOTTOM_EVIDENCE_V1 LGBM over ~330 signals +0.017 AUC (FAIL), UP_COMBO_MINE 0/10 + 2BAR 0/10, EDGE_BOOSTER_V1 0/1, TZZT_RECLAIM_V1 0/2 and its post-hoc code tables (chance-level persistence).",
+  "The TZZT shape itself and its code tables were looked at on all periods today (post-hoc); only the model's ability to SELECT inside TZZT is tested here, and the model never sees 2013-26.",
+  "2022-26 descriptive only (the pattern was noticed on 2022-26 charts).",
+  "Pre-seal review: (B) TOP could be volatility beta inside the open top ATR quintile → descriptive ATR%-vs-cell check added; (C) Edge-family atoms excluded; pivot-run atoms (ANAT, TURN·58, TOP·58, ⟲ROW: 85 cols) kept but any WEAK or SUPPORTED needs their causality read; (D) causality read of the top-20 features is mandatory for WEAK as well as SUPPORTED."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D (price_basis traded) 2004-01-02..2026-12-18; entry next open + 15 bp; Book exit",
+  "events": "research_out/tzzt_lgbm_v1/data/events.parquet — 173,699 liquid-500 TZZT bars (reclaim or not) via tzzt_reclaim_v1/tzzt_frame.py; MINE 69,696",
+  "features": "features.py: code_X.npy (7 cols: TZ code ids t−3..t categorical, reclaim, band, ATR quintile) + sig_X.npz (2,995 binary columns = 2,376 20-year lake atoms @t and @t−3..t−1, MINE frequency 0.5-99.5 %, FURIE excluded); lake atoms built 2026-12-19T06:49; lake match 100 %",
+  "sha16": {
+   "events.parquet": "5f8591c9b12ef03e",
+   "code_X.npy": "1d8170eed26b0150",
+   "sig_X.npz": "95c66db2e8c08435",
+   "sig_cols.json": "a816da4315369a65"
+  }
+ },
+ "outcome": "x = R2 (Book exit raw %) − mean R2 of liquid-500 non-TZZT T bars in the same day × price band × ATR-quintile cell (TZZT_RECLAIM_V1 H1 unit); label y = x > 0",
+ "model": {
+  "library": "lightgbm LGBMClassifier, no tuning, no early stopping, seed 20261124, n_jobs 4",
+  "params": {
+   "n_estimators": 400,
+   "learning_rate": 0.05,
+   "num_leaves": 31,
+   "min_child_samples": 200,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "reg_lambda": 5.0,
+   "max_bin": 63,
+   "colsample_bytree": 0.3
+  },
+  "train": "MINE events with finite x whose 60-bar horizon ends ≤ 2012-12-31 (bk.in_window); categorical_feature = the four code-id columns",
+  "score": "predict_proba on every event",
+  "excluded_columns": "regex (EDGE|x_edge|uf_edge|sig_best|best_sig|uf_comp) — 91 columns of Edge-family atoms selected on 2021-26 results (pre-seal review C); dropped before training"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": [
+   "2022-01-03",
+   "2026-12-18"
+  ],
+  "purge": "bk.in_window"
+ },
+ "selection": "per day, among that day's TZZT events in the window with finite x: score percentile rank (pct=True); TOP = rank > 0.8, BOTTOM = rank ≤ 0.2; days with < 5 such events dropped",
+ "tests": {
+  "H1": "VERIFY TOP events: verdict_v3(raw = R2, mkt = x), side +1 — do the model's picks beat other T bars?",
+  "H2": "VERIFY TOP events: z = x − mean x of the same day's non-TOP TZZT events; verdict_v3(raw = R2, mkt = z), side +1 — does the model add over taking every TZZT?",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "H1 VERIFY TOP mean x < +0.19 → STOP: H1 NULL (STOPPED), H2 descriptive only, 0/2",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = verdict_v3 SUPPORTED on VERIFY (mean ≥ +0.19, block bound > 0 at alpha 0.025, ≥ 200 days, ≥ 100 tickers) AND years with the sign ≥ 6/9; any WEAK or SUPPORTED needs a causality read of the top-20 features (no pivot-stamped / centred atoms) before anything is built. WEAK = verdict_v3 WEAK. Else NULL.",
+ "descriptive": [
+  "VERIFY / HOLDOUT AUC of the score for y, and day-quintile ladder of x (Q1..Q5) with raw win %",
+  "the same ladder for two reduced models trained identically: CODE-only (7 columns) and SIG-only",
+  "HOLDOUT H1 / H2",
+  "top-25 features by gain",
+  "years and price bands for TOP on VERIFY",
+  "TOP mean ATR% / its cell-control mean ATR% (volatility-beta check) and TOP x re-matched on same-day ATR deciles"
+ ],
+ "consequence": "SUPPORTED → causality read, then offer a forward seal; nothing in the Brain / V4 changes without the user's ✅. Otherwise → ledger + memory; the 'filter TZZT with our signals' idea is closed.",
+ "seed": 20261124
+}
