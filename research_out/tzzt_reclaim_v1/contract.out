@@ -1,0 +1,25 @@
+[   86s] match {'2004': 1.0, '2005': 1.0, '2006': 1.0, '2007': 1.0, '2008': 1.0, '2009': 1.0, '2010': 1.0, '2011': 1.0, '2012': 1.0, '2013': 1.0, '2014': 1.0, '2015': 1.0, '2016': 1.0, '2017': 1.0, '2018': 1.0, '2019': 1.0, '2020': 1.0, '2021': 1.0, '2022': 1.0, '2023': 1.0, '2024': 1.0, '2025': 1.0, '2026': 0.8515}
+[   86s] L500 tz cov {'2004': 0.9958, '2005': 0.9967, '2006': 0.9969, '2007': 0.9969, '2008': 0.9974, '2009': 0.9974, '2010': 0.9972, '2011': 0.9972, '2012': 0.9972, '2013': 0.9966, '2014': 0.9968, '2015': 0.9984, '2016': 0.9986, '2017': 0.998, '2018': 0.9986, '2019': 0.9979, '2020': 0.9986, '2021': 0.9948, '2022': 0.9183, '2023': 0.9375, '2024': 0.9534, '2025': 0.9618, '2026': 0.9758}
+[  101s] MINE|arm {'n': 21834, 'days': 1916, 'tickers': 1362}
+[  101s] MINE|noreclaim {'n': 46003, 'days': 2058, 'tickers': 1480}
+[  101s] MINE|otherT {'n': 508805, 'days': 2186, 'tickers': 1765}
+[  101s] MINE|arm_full {'n': 93150, 'days': 2140, 'tickers': 4723}
+[  101s] MINE|otherT_full {'n': 2272893, 'days': 2211, 'tickers': 5085}
+[  101s] MINE|arm_rows_with_H1_cell 21704
+[  101s] MINE|arm_rows_with_H2_month 21833
+[  101s] VERIFY|arm {'n': 22867, 'days': 2034, 'tickers': 1330}
+[  101s] VERIFY|noreclaim {'n': 45984, 'days': 2151, 'tickers': 1494}
+[  101s] VERIFY|otherT {'n': 529154, 'days': 2237, 'tickers': 1796}
+[  101s] VERIFY|arm_full {'n': 110472, 'days': 2204, 'tickers': 5139}
+[  101s] VERIFY|otherT_full {'n': 2666385, 'days': 2255, 'tickers': 5625}
+[  101s] VERIFY|arm_rows_with_H1_cell 22760
+[  101s] VERIFY|arm_rows_with_H2_month 22867
+[  101s] HOLDOUT|arm {'n': 10943, 'days': 1041, 'tickers': 857}
+[  101s] HOLDOUT|noreclaim {'n': 22486, 'days': 1105, 'tickers': 912}
+[  101s] HOLDOUT|otherT {'n': 263549, 'days': 1186, 'tickers': 1064}
+[  101s] HOLDOUT|arm_full {'n': 48166, 'days': 1137, 'tickers': 3227}
+[  101s] HOLDOUT|otherT_full {'n': 1195312, 'days': 1187, 'tickers': 3720}
+[  101s] HOLDOUT|arm_rows_with_H1_cell 10881
+[  101s] HOLDOUT|arm_rows_with_H2_month 10943
+[  102s] candle {'T_green': 1.0, 'Z_red_excl_Z7': 1.0} span {3: 56793, 4: 4} reclaim share 0.327 codes {'T1G': 7799, 'T1': 6619, 'T4': 5057, 'T9': 1499, 'T3': 1231, 'T5': 662}
+[  102s] CONTRACT PASS

@@ -517,6 +517,21 @@
   }
  },
  {
+  "dir": "ar_034_signed_jump_variation",
+  "name": "AR_034_SIGNED_JUMP_VARIATION",
+  "sealed": "2026-12-18",
+  "seal": "36c515ab47a57976",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1_RSJ_TOP": "STOP",
+   "H2_RSJ_BOTTOM": "STOP"
+  }
+ },
+ {
   "dir": "arrow_abc_fwd_v1",
   "name": "ARROW_ABC_FWD_V1",
   "sealed": "2026-12-02",
@@ -5590,6 +5605,21 @@
   "weak": 0,
   "source": "none",
   "verdicts": {}
+ },
+ {
+  "dir": "tzzt_reclaim_v1",
+  "name": "TZZT_RECLAIM_V1",
+  "sealed": "2026-12-19",
+  "seal": "76fdae431e46b46d",
+  "k": 2,
+  "n_verdicts": 2,
+  "pass": 0,
+  "weak": 0,
+  "source": "walk",
+  "verdicts": {
+   "H1.POOLED": "NULL",
+   "H2.POOLED": "NULL"
+  }
  },
  {
   "dir": "udn_confirm_v1",
