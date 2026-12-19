@@ -4,6 +4,7 @@ import os
 import sys
 
 import numpy as np
+from scipy import stats as st
 
 sys.path.insert(0, os.path.dirname(__file__))
 import qcalc as q
@@ -86,6 +87,55 @@ check("beta 2x", q.perf_stats(2 * b, b)["beta"], 2.0, 1e-9)
 # Leverage: 10 % asset, w=1.5, rf 4 %, spread 1 % → 15 − 2.5 = 12.5 %
 check("lever 1.5x", q.lever(0.10, 1.5, 0.04, 0.01)["levered_return"], 0.125, 1e-12)
 check("recover 50 % dd", q.dd_math(0.5)["gain_to_recover"], 1.0, 1e-12)
+
+# ── simulation: analytic moments ──
+X = q.simulate("gbm", 1.0, 252, 40000, x0=100, mu=0.08, sigma=0.3)
+check("GBM E[S_T]=S0·e^{μT}", X[:, -1].mean(), 100 * math.exp(0.08), 0.6)
+check("GBM median=S0·e^{(μ−σ²/2)T}", np.median(X[:, -1]), 100 * math.exp(0.08 - 0.045), 0.6)
+X = q.simulate("ou", 2.0, 500, 40000, x0=1.0, kappa=1.5, theta=0.0, sigma=0.4)
+check("OU mean", X[:, -1].mean(), math.exp(-3.0), 0.005)
+check("OU var", X[:, -1].var(), 0.16 / 3 * (1 - math.exp(-6.0)), 0.002)
+X = q.simulate("cir", 3.0, 750, 40000, x0=0.02, kappa=0.8, theta=0.05, sigma=0.1)
+check("CIR mean", X[:, -1].mean(), 0.05 + (0.02 - 0.05) * math.exp(-2.4), 0.001)
+assert X.min() >= 0, "CIR went negative"
+X = q.simulate("merton", 1.0, 252, 40000, x0=100, mu=0.05, sigma=0.2, lam=1.0, mj=-0.1, sj=0.15)
+check("Merton compensated mean", X[:, -1].mean(), 100 * math.exp(0.05), 0.8)
+X = q.simulate("heston", 1.0, 252, 40000, x0=100, mu=0.05, v0=0.04, kappa=2.0, theta=0.04, xi=0.3, rho=-0.7)
+check("Heston E[S_T]", X[:, -1].mean(), 100 * math.exp(0.05), 0.6)
+lr = np.log(X[:, -1] / 100)
+assert ((lr - lr.mean()) ** 3).mean() < 0, "Heston ρ<0 should give negative skew"
+print("PASS  Heston ρ=−0.7 → negative skew")
+sm = q.sim_summary(q.simulate("gbm", 1.0, 252, 20000, x0=100, mu=0.0, sigma=0.3), barrier_down=80)
+# reflection principle, μ≈0 in log terms (ν = −σ²/2): P(min ≤ B) ≈ 2·N(ln(B/S0)/(σ√T)) roughly; check ballpark
+check("barrier touch ballpark", sm["p_touch_down"], 2 * st.norm.cdf(math.log(0.8) / 0.3), 0.06)
+
+# ── weights ──
+s1, s2, r12 = 0.2, 0.3, 0.2
+C = np.array([[s1 * s1, r12 * s1 * s2], [r12 * s1 * s2, s2 * s2]])
+w_mv = (s2 * s2 - r12 * s1 * s2) / (s1 * s1 + s2 * s2 - 2 * r12 * s1 * s2)
+check("min-var 2-asset analytic", q.weights("minvar", C)[0], w_mv, 1e-5)
+D = np.diag([0.1 ** 2, 0.2 ** 2, 0.4 ** 2])
+iv = np.array([1 / 0.1, 1 / 0.2, 1 / 0.4]); iv /= iv.sum()
+check("risk parity diag = inverse vol", q.weights("riskparity", D)[2], iv[2], 1e-8)
+C3 = np.array([[0.04, 0.006, 0.01], [0.006, 0.09, 0.012], [0.01, 0.012, 0.16]])
+rc = (lambda w: w * (C3 @ w))(q.weights("riskparity", C3))
+check("risk parity equal contributions", rc.max() - rc.min(), 0.0, 1e-9)
+mu3 = np.array([0.06, 0.09, 0.12])
+tang = np.linalg.solve(C3, mu3); tang /= tang.sum()
+check("max-Sharpe = tangency (long-only interior)", q.weights("maxsharpe", C3, mu3)[1], tang[1], 1e-4)
+check("Kelly f*=Σ⁻¹μ", q.weights("kelly", C3, mu3)[0], np.linalg.solve(C3, mu3)[0], 1e-10)
+
+# ── divers / hedge / stress (values from the posts) ──
+check("diversification σ=30 % ρ=.3 N=20", q.diversification(0.3, 0.3, 20)["portfolio_vol"], 0.3 * math.sqrt(0.335), 1e-12)
+check("hedge ρ=.9 σs=20 σh=18", q.hedge_ratio(0.9, 0.20, 0.18)["h"], 1.0, 1e-12)
+check("60/40 in 2008", q.stress({"SPY": 0.6, "TLT": 0.4}, scenario="2008_gfc_year")["portfolio_pnl"],
+      0.6 * -0.37 + 0.4 * 0.34, 1e-12)
+st_ = q.stress({"SPY": 0.5, "NNE": 0.5}, scenario="2008_gfc_year")
+assert st_["unmapped"] == ["NNE"], "unknown name must be reported, not zeroed"
+check("beta-mapped leg", q.stress({"NNE": 1.0}, scenario="2008_gfc_year", beta_map={"NNE": ("IWM", 2.0)})["portfolio_pnl"],
+      2.0 * -0.34, 1e-12)
+ww = q.worst_windows([0.01, -0.05, -0.05, 0.02, 0.0], window=2, k=1)
+check("worst 2-day window", ww[0]["return"], 0.95 * 0.95 - 1, 1e-12)
 
 print("\n" + ("ALL PASS" if not fails else f"FAILED: {fails}"))
 sys.exit(1 if fails else 0)

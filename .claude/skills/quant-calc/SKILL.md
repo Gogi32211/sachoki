@@ -1,6 +1,6 @@
 ---
 name: quant-calc
-description: Exact, local trading math — Black-Scholes price + greeks, implied volatility, multi-leg option payoff (breakevens, max P/L), put-call parity, position size from risk % / stop / ATR, Kelly, VaR / CVaR (historical, normal, Cornish-Fisher), performance stats of a return or equity series (CAGR, vol, Sharpe, Sortino, Calmar, max DD, ulcer, beta / alpha / IR vs a benchmark, PSR), leverage after financing, drawdown recovery. Use it whenever a number like these is needed — "რამდენი აქცია ვიყიდო", "ოფციონის ფასი / დელტა / IV", "Sharpe / maxDD / VaR გამოთვალე", "Kelly", "breakeven", "посчитай", "calculate" — instead of computing it in prose. No external service; nothing leaves the machine.
+description: Exact, local trading math — Black-Scholes price + greeks, implied volatility, multi-leg option payoff (breakevens, max P/L), put-call parity, position size from risk % / stop / ATR, Kelly, VaR / CVaR (historical, normal, Cornish-Fisher), performance stats of a return or equity series (CAGR, vol, Sharpe, Sortino, Calmar, max DD, ulcer, beta / alpha / IR vs a benchmark, PSR), leverage after financing, drawdown recovery, Monte-Carlo of GBM / Ornstein-Uhlenbeck / CIR / Merton jumps / Heston (barrier-touch odds, terminal quantiles), portfolio weights (equal, min-variance, max-Sharpe, risk parity, Kelly), stress tests (1987 / 2008 / 2020 / 2022 or custom, worst historical windows), hedge ratio and diversification. Use it whenever a number like these is needed — "რამდენი აქცია ვიყიდო", "ოფციონის ფასი / დელტა / IV", "Sharpe / maxDD / VaR გამოთვალე", "Kelly", "breakeven", "посчитай", "calculate" — instead of computing it in prose. No external service; nothing leaves the machine.
 ---
 
 # quant-calc — deterministic trading math
@@ -20,6 +20,14 @@ $PY $Q stats  --file strat.parquet --col ret [--kind equity] --bench spy.csv --b
 $PY $Q var    --file strat.csv --col ret --alpha 0.05 [--method cornish-fisher]
 $PY $Q lever  --asset-return 0.10 --weight 1.5 --rf 0.04 --spread 0.01
 $PY $Q dd     --drawdown 0.35 | --loss 0.02 --streak 10
+# simulation — odds of touching a level within N days at the stock's own vol (model, not forecast)
+$PY $Q sim    --process gbm --x0 8.04 --days 60 --from-file px.csv --col close --mu 0 --barrier-down 5.6 --barrier-up 10.4
+$PY $Q sim    --process ou --x0 1 --kappa 1.5 --theta 0 --sigma 0.4 --T 1        # also cir | merton | heston
+$PY $Q weights --file rets_wide.csv [--kind equity] --rf 0.04                     # all 5 methods + risk shares
+$PY $Q weights --method riskparity --cov '[[0.04,0.006],[0.006,0.09]]'
+$PY $Q stress --weights '{"SPY":0.6,"TLT":0.4}' [--scenario 2008_gfc_year] [--beta '{"NNE":["IWM",2.0]}']
+$PY $Q hedge  --rho 0.9 --sigma-s 0.20 --sigma-h 0.18 | --file-s a.csv --file-h spy.csv --kind equity
+$PY $Q divers --sigma 0.30 --rho 0.3 --n 20
 ```
 
 Library use inside a study: `sys.path.insert(0, ".claude/skills/quant-calc/scripts"); import qcalc as q` →
@@ -38,8 +46,14 @@ Library use inside a study: `sys.path.insert(0, ".claude/skills/quant-calc/scrip
   predicts returns goes through **sealed-study** (Book21, block bound) — never through `stats` alone.
 - Black-Scholes is European, constant vol, no early exercise; say so for American options near dividends.
 - Kelly from estimated inputs overstates; report half-Kelly next to it.
+- `sim` is a model distribution under the stated parameters (GBM = constant vol, no jumps); `--mu 0` is the
+  honest default — a drift fitted on past returns is not a forecast. Say which process and parameters were used.
+- `stress` scenario shocks are approximate asset-class total returns (SPY/QQQ/IWM/TLT/GLD/CASH); a name not in
+  the scenario must be mapped with `--beta` or it is listed as `unmapped` — never silently zero.
+- `weights` max-Sharpe / Kelly depend heavily on μ estimates; min-variance and risk parity need only Σ.
 - Never personalised advice: give the numbers and the assumptions, the decision is the user's.
 
 ## Verify after any change
 `backend/.venv/bin/python .claude/skills/quant-calc/scripts/test_qcalc.py` → must print `ALL PASS`
-(Hull textbook BS values, IV round trips, greeks vs finite differences, condor breakevens, sizing, VaR, beta, leverage).
+(Hull textbook BS values, IV round trips, greeks vs finite differences, condor breakevens, sizing, VaR, beta, leverage,
+analytic moments of GBM / OU / CIR / Merton / Heston, 2-asset min-variance, risk-parity equal contributions, tangency, stress P&L).
