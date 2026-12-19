@@ -8,7 +8,7 @@ usage: backend/.venv/bin/python research_out/tzzt_reclaim_v1/posthoc_4h.py TZZT 
 import sys, os
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); sys.path.insert(0, f"{ROOT}/backend")
 import numpy as np, pandas as pd
-TF = os.environ.get("TF", "4h"); LASTBIN = {"4h": 1, "1h": 6}[TF]
+TF = os.environ.get("TF", "4h"); LASTBIN = {"4h": 1, "1h": 6, "15m": 25}[TF]
 from analytics.engine import Store
 st = Store.get(); tid = np.asarray(st.tid).astype(np.int64); dstr = np.asarray([str(x)[:10] for x in st.days])
 E = pd.read_parquet(f"{ROOT}/research_out/tz_arrows_intra/data/events_{TF}.parquet", columns=["prev_row", "day", "bin", "code", "r20", "EX"])
