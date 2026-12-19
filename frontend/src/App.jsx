@@ -44,6 +44,7 @@ const TZIntelligencePanel   = lazy(() => import('./components/TZIntelligencePane
 const RareReversalPanel     = lazy(() => import('./components/RareReversalPanel'))
 const SequenceScanPanel     = lazy(() => import('./components/SequenceScanPanel'))
 const PortfolioPanel        = lazy(() => import('./components/PortfolioPanel'))
+const VtJournalPanel        = lazy(() => import('./components/VtJournalPanel'))
 const ChartObsPanel         = lazy(() => import('./components/ChartObsPanel'))
 const UltraPumpResearchPanel= lazy(() => import('./components/UltraPumpResearchPanel'))
 const StudioPanel           = lazy(() => import('./components/StudioPanel'))
@@ -143,6 +144,7 @@ const TAB_GROUPS = [
     tabs: [
       { id: 'watchlist', label: '⭐ Watchlist' },
       { id: 'portfolio', label: '💼 Portfolio' },
+      { id: 'vtjournal', label: '⚖️ VT · 📒 ჟურნალი' },
     ],
   },
   {
@@ -172,7 +174,7 @@ const TF_OPTIONS = ['1w', '1d', '4h', '1h', '30m', '15m']
 
 // Tabs that manage their own chart or don't need the global chart
 // superchart now embeds its own unified CodeCandleChart, so hide the global one there
-const NO_CHART_TABS = new Set(['blindreplay', 'turbo', 'dashboard', 'brain', 'analytics', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'sitscan', 'studies', 'triangles', 'bases', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
+const NO_CHART_TABS = new Set(['vtjournal', 'blindreplay', 'turbo', 'dashboard', 'brain', 'analytics', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'sitscan', 'studies', 'triangles', 'bases', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
 
 export default function App() {
   const [watchlist, setWatchlist] = useState(
@@ -412,6 +414,7 @@ export default function App() {
           {activeTab === 'sequences'      && <SequenceScanPanel />}
           {activeTab === 'howitworks'     && <HowItWorksPanel />}
           {activeTab === 'portfolio'      && <PortfolioPanel />}
+          {activeTab === 'vtjournal'      && <VtJournalPanel />}
           {activeTab === 'chartobs'       && <ChartObsPanel onSelectTicker={handleSelect} />}
           {activeTab === 'sigreplay'      && <UltraPumpResearchPanel />}
           {activeTab === 'pumplog'        && <PumpLogPanel />}

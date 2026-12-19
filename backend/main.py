@@ -476,6 +476,11 @@ try:
     app.include_router(ai_journal_router)
 except Exception as _aij_exc:  # never block app startup on the journal
     log.warning("ai_journal router not loaded: %s", _aij_exc)
+try:                                                    # ⚖️ VT panel + 📒 personal trade journal (user ✅ 2026-12-19)
+    from vt_journal_api import router as _vt_journal_router
+    app.include_router(_vt_journal_router)
+except Exception as _vtj_exc:  # noqa: BLE001
+    log.warning("vt/journal router not loaded: %s", _vtj_exc)
 
 # Analytic Studio · semantics transport. Read-only, and deliberately arithmetic-free: the views
 # it serves carry display_value as a STRING, so no component downstream ever receives an operand.
