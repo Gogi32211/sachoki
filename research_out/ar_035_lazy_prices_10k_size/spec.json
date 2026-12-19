@@ -1,0 +1,50 @@
+{
+ "name": "AR_035_LAZY_PRICES_10K_SIZE",
+ "sealed": "2026-12-19",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I056",
+ "question": "Does a large year-over-year change in the size of a company's complete 10-K submission (top quintile of |Δ ln size| vs its own previous 10-K) predict next-60-bar Book under-performance (veto), and a near-identical 10-K (bottom quintile) out-performance (booster)?",
+ "mechanism": "Firms change their annual report mainly when something changes for the worse (new risks, litigation, restructuring); investors skim boiler-plate and miss the change, so holders of 'changers' lose to careful readers as the news resurfaces, while 'non-changers' are quietly safe. Persists because reading long filings is costly and attention is limited.",
+ "source": "Cohen, Malloy & Nguyen (2020) JF 'Lazy Prices'; Loughran & McDonald (2014) JF 'Measuring readability in financial disclosures' (file size) (citations from memory)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (10-K form, filingDate, size, isXBRL, isInlineXBRL, primaryDocument)",
+  "data/cik_map.parquet (static copy of the delist_v1 ticker→CIK map, as AR_013/032/033)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Per CIK, original 10-K/10-K405 filings (no amendments, no 10-KSB) by filingDate; consecutive pair valid if gap 300-450 calendar days, both sizes ≥ 20 kB, same isXBRL and isInlineXBRL flags, same primary-document extension. dl = |ln(size_cur / size_prev)|. pct = rank of (dl, cik, fd) inside the trailing pool of valid pairs from all mapped CIKs with filingDate in [fd − 365, fd] (pool ≥ 500). Event d = first Book21-eligible bar (close ≥ 8, close·avg_vol_20d ≥ 3 M) of a mapped chain with filingDate < d ≤ filingDate + 7 calendar days. H1_CHANGER = pct ≥ 0.8; H2_SAME = pct < 0.2.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_CHANGER": {
+    "side": -1,
+    "definition": "top-quintile |Δ ln 10-K size| vs own previous 10-K → under-performance veto"
+   },
+   "H2_SAME": {
+    "side": 1,
+    "definition": "bottom-quintile |Δ ln 10-K size| (near-identical 10-K) → booster"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "22901ec6eb5e2ed55be95bed4bae38579c063fe0ea4e19fce961ed617d445805",
+ "events_sha256": "6f4904ae4166652748296c40450aeade29f376d9cac7cd30261300d7495c1d39",
+ "contract": "PASS 2026-12-19 22:09 causality {'cut': '2010-06-30', 'full_before_cut': 2954, 'until_before_cut': 2954, 'only_full': 0, 'only_until': 0}",
+ "critic": "2026-12-19 ACCEPTED with caveats: grep lazy/file size/filing size/10-K size across research_out SPEC/py/LEDGER → nothing (earn_stage0 only reads primaryDocument for releases). Not a filing-EVENT test (every liquid firm files a 10-K; the axis is the CONTENT change), so the 13-try 8-K family does not cover it. 'size' is the whole submission incl. exhibits/graphics = crude proxy of text similarity; structural jumps guarded pre-count (XBRL / iXBRL flags, .txt→.htm extension). Ranking via trailing 365-d pool, not filing-month (month pool would use later filings). Pre-seal counts only: MINE H1 ~2070 / H2 ~1770 events; year counts shift with pool-wide size waves (2011-12 H1-heavy, 2013-14 H2-heavy) — reported, not tuned. A null here does not close Lazy Prices itself (needs text similarity)."
+}
