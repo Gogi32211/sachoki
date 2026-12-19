@@ -120,33 +120,28 @@ def _vt_series(cap: float):
 
 
 def _simulate(s, r, w_next, cap: float, band: float, start: str):
-    """equity of the rule with a rebalance band vs SPY (price), both = 1 on `start`."""
-    idx = s.index[s.index >= start]
-    rf = _rf(s.index)
-    held = None
-    eq, spy, wts, trades = [1.0], [1.0], [], 0
-    dates = [idx[0]]
-    for i in range(1, len(idx)):
-        d_prev, d = idx[i - 1], idx[i]
-        tgt = w_next.get(d_prev)
-        if tgt is None or not np.isfinite(tgt):
-            tgt = 1.0
+    """equity of the rule with a rebalance band vs SPY (total return), both = 1 on `start` (numpy loop, ~ms)."""
+    m = s.index >= start
+    dates = list(s.index[m])
+    tg = w_next.reindex(s.index).shift(1).to_numpy()[m]      # weight decided on the previous close
+    rr = r.fillna(0.0).to_numpy()[m]
+    rf = _rf(s.index).to_numpy()[m]
+    n = len(dates)
+    eq, spy, wts = np.ones(n), np.ones(n), np.zeros(max(n - 1, 0))
+    held, trades = None, 0
+    for i in range(1, n):
+        t = tg[i] if np.isfinite(tg[i]) else 1.0
         if held is None:
-            held, trades = tgt, trades + 1
-            cost = COST * tgt
-        elif abs(tgt - held) > band:
-            cost = COST * abs(tgt - held)
-            held, trades = tgt, trades + 1
+            held, cost, trades = t, COST * t, 1
+        elif abs(t - held) > band:
+            cost, held, trades = COST * abs(t - held), t, trades + 1
         else:
             cost = 0.0
-        ri = float(r.get(d, 0.0) or 0.0)
-        f = float(rf.get(d, 0.0))
-        m = held * ri + (1 - held) * f if held <= 1 else held * ri - (held - 1) * (f + BORROW / 252)
-        eq.append(eq[-1] * (1 + m - cost))
-        spy.append(spy[-1] * (1 + ri))
-        wts.append(held)
-        dates.append(d)
-    return dates, eq, spy, wts, trades
+        mr = held * rr[i] + (1 - held) * rf[i] if held <= 1 else held * rr[i] - (held - 1) * (rf[i] + BORROW / 252)
+        eq[i] = eq[i - 1] * (1 + mr - cost)
+        spy[i] = spy[i - 1] * (1 + rr[i])
+        wts[i - 1] = held
+    return dates, eq.tolist(), spy.tolist(), wts.tolist(), trades
 
 
 def _stats(v: list[float], dates: list[str]) -> dict:
