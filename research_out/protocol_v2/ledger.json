@@ -5607,6 +5607,18 @@
   "verdicts": {}
  },
  {
+  "dir": "tzzt_lgbm_v1",
+  "name": "TZZT_LGBM_V1",
+  "sealed": "2026-12-19",
+  "seal": "7020b2b361559e40",
+  "k": 2,
+  "n_verdicts": 0,
+  "pass": 0,
+  "weak": 0,
+  "source": "none",
+  "verdicts": {}
+ },
+ {
   "dir": "tzzt_reclaim_v1",
   "name": "TZZT_RECLAIM_V1",
   "sealed": "2026-12-19",
