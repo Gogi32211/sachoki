@@ -1036,8 +1036,12 @@
   "side": "H1 −1 (top-quintile |Δ log size| vs own prior 10-K)",
   "novelty": "grep lazy prices / file size → nothing. Critic: 'size' is whole submission incl. exhibits and XBRL (2009-11 adoption = structural jump) → rank only within the same filing month and drop the XBRL first-adoption year per CIK, or reject; crude proxy of text similarity.",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-16"
+  "status": "done",
+  "created": "2026-12-16",
+  "study": "ar_035_lazy_prices_10k_size",
+  "seal": "6a0c20e7248905ec",
+  "updated": "2026-12-19 22:11",
+  "verdict": "STOP"
  },
  {
   "id": "I057",
@@ -1059,5 +1063,37 @@
   "seal": "36c515ab47a57976",
   "updated": "2026-12-18 23:07",
   "verdict": "STOP"
+ },
+ {
+  "id": "I058",
+  "slug": "friday_evening_8k",
+  "title": "Non-earnings 8-K accepted on a Friday (or pre-holiday) after 16:00 ET → under-performance (veto)",
+  "mechanism": "Managers time bad news to low-attention windows (Friday evening, holiday eves) so the market under-reacts; inattentive holders lose to readers as the news is absorbed over the following weeks. Persists because weekend attention is structurally low and timing is the manager's free choice.",
+  "source": "DellaVigna & Pollet (2009) JF 'Investor inattention and Friday earnings'; Niessner (2015) 'Strategic disclosure timing and insider trading'; Michaely-Rubin-Vedrashko (2016) (citations from memory)",
+  "data": [
+   "submissions.zip 8-K acceptanceDateTime + items (2.02 excluded) + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (8-K w/o 2.02 accepted Fri ≥ 16:00 or day before an exchange holiday ≥ 16:00, first per CIK in 63 sessions)",
+  "novelty": "grep acceptanceDateTime → only earn_stage0 (earnings releases). Critic: I035 Friday EARNINGS rejected (sub-cut of EARN_E123) — this is non-earnings 8-Ks, timing axis not item axis; check acceptanceDateTime coverage 2004-08 and that it is ET; filing-event family 13 tries 0 candidates; control = same-item 8-Ks at other times would be cleaner (consider H2).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-19"
+ },
+ {
+  "id": "I059",
+  "slug": "reverse_merger_shell_506",
+  "title": "Change in shell-company status (8-K Item 5.06, reverse merger) → under-performance (veto)",
+  "mechanism": "Reverse-merger firms bypass IPO due diligence; promoters and pre-merger shell holders sell into retail demand created by promotion, retail buyers lose. Persists through weak gatekeeping and short-sale constraints on these names.",
+  "source": "Lee, Li & Zhang (2015) RF 'Shell games: the long-term performance of Chinese reverse-merger firms'; Gleason-Rosenthal-Wiggins (2005) (citations from memory)",
+  "data": [
+   "submissions.zip 8-K item 5.06 (from 2005) + filingDate",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first liquid session ≥ 21 bars after the 5.06 filing, first in CIK history)",
+  "novelty": "grep shell/5.06/reverse merger → check. Critic: liquid (close ≥ 8, dv ≥ 3 M) count likely < 300 in MINE — count first; SIC 6770 SPAC de-SPAC 5.06 wave is 2020-21 (VERIFY only) → drop SPAC-origin CIKs or reject.",
+  "priority": 3,
+  "status": "queued",
+  "created": "2026-12-19"
  }
 ]

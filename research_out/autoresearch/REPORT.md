@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-34 studies · {'NULL': 9, 'STOP': 25} · queue {'done': 34, 'rejected_by_critic': 19, 'merged': 1, 'queued': 3} · alpha wealth 0.00267 (start 0.025) · VERIFY tests 10
+35 studies · {'NULL': 9, 'STOP': 26} · queue {'done': 35, 'rejected_by_critic': 19, 'merged': 1, 'queued': 4} · alpha wealth 0.00267 (start 0.025) · VERIFY tests 10
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-19 22:11 | ar_035_lazy_prices_10k_size | Does a large year-over-year change in the size of a company's complete 10-K submission (to | STOP | H1_CHANGER 0.763/0.9926; H2_SAME 0.325/0.27095 |  |
 | 2026-12-18 23:07 | ar_034_signed_jump_variation | Holding the 21-session intraday return fixed (day quintile of Σ21 intraday log return), do | STOP | H1_RSJ_TOP -0.089/0.19396; H2_RSJ_BOTTOM -0.195/0.9836 |  |
 | 2026-12-17 22:11 | ar_033_no_news_reversal | Does a fresh entry into the daily bottom decile of 5-day return predict next-60-bar Book e | STOP | H1_NONEWS 0.181/0.03699; H2_NEWS 0.145/0.83983 |  |
 | 2026-12-16 22:12 | ar_032_new_blockholder_13g | Does the first initial Schedule 13G (new passive ≥ 5 % blockholder) on a company in 365 da | NULL | H1_13G 0.451/0.08098 | H1_13G 0.676/0.06239 (0.000668) |
@@ -100,5 +101,7 @@
 | I053 | rejected_by_critic | Nearness to the 52-week high (George-Hwang) inside the day's 12-1 momentum quintile → boos | 3 |
 | I054 | done | First initial SC 13G on the subject CIK in 365 d (new passive ≥ 5 % institutional blockhol | 3 |
 | I055 | done | Large 5-day drop with NO 8-K/10-Q/10-K filing in the window → reversal booster; same drop  | 2 |
-| I056 | queued | Large year-over-year change in 10-K filing size (Lazy Prices proxy) → veto | 3 |
+| I056 | done | Large year-over-year change in 10-K filing size (Lazy Prices proxy) → veto | 3 |
 | I057 | done | Signed intraday jump variation (good minus bad realised semivariance from 1h bars, 21 d) → | 3 |
+| I058 | queued | Non-earnings 8-K accepted on a Friday (or pre-holiday) after 16:00 ET → under-performance  | 2 |
+| I059 | queued | Change in shell-company status (8-K Item 5.06, reverse merger) → under-performance (veto) | 3 |
