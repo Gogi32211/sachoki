@@ -4,7 +4,8 @@
     SPY weight for the next session = min(cap, 16 % / annualised 20-day realised vol of SPY through the last close).
     Cash earns the 13-week T-bill, the levered part pays T-bill + 1 %/yr, 2 bp per unit of turnover.
     Rebalance only when |target − held| > band (default 0.10 ≈ 24 trades / yr in the implementation check).
-    SPY here is price-only (the app DB has no dividends): the backtest line understates both SPY and the rule by ~1.5 %/yr.
+    SPY = total return (research SPY file 2003-10 + app DB after, ex-dividend cash added; a dividend after the file's
+    last ex date (2026-09-18) is missing until the file is refreshed).
 
 📒 Journal = the user's own real trades, stored locally in backend/data/trade_journal.json (git-ignored — never committed).
     Each trade is compared with SPY over the same dates (SPY close on the entry date → exit date, or the last close if open).
@@ -85,9 +86,34 @@ def _asof(s: pd.Series, d: str) -> tuple[str | None, float | None]:
 
 # ── ⚖️ VT ─────────────────────────────────────────────────────────────────────
 
-def _vt_series(cap: float):
+SPY_HIST = os.path.join(_HERE, "..", "research_out", "earn_e123_v1", "data", "spy_1d.parquet")   # 2003-09 → 2026-10
+SPY_DIV = os.path.join(_HERE, "..", "research_out", "e1_account_v1", "data", "spy_div.parquet")
+
+
+def _spy_long() -> tuple[pd.Series, pd.Series]:
+    """SPY closes 2003 → today (research file stitched to the app DB; identical on 1,322 overlap days) and the
+    total-return daily return (ex-dividend cash added on its ex date; dividends after the file's last date are missing)."""
     s = _closes("SPY")
-    r = s.pct_change()
+    try:
+        h = pd.read_parquet(SPY_HIST)
+        h = h.assign(d=h.d.astype(str).str[:10]).set_index("d").close.astype(float)
+        s = pd.concat([h[h.index < s.index[0]], s])
+    except Exception:
+        pass
+    div = pd.Series(0.0, index=s.index)
+    try:
+        dv = pd.read_parquet(SPY_DIV)
+        dv["d"] = pd.to_datetime(dv.ex_dividend_date).dt.strftime("%Y-%m-%d")
+        g = dv.groupby("d").cash_amount.sum()
+        div = g.reindex(s.index).fillna(0.0)
+    except Exception:
+        pass
+    r = (s + div) / s.shift(1) - 1
+    return s, r
+
+
+def _vt_series(cap: float):
+    s, r = _spy_long()
     vol = r.rolling(LOOK, min_periods=LOOK).std() * np.sqrt(252)
     w_next = (TARGET / vol).clip(upper=cap)          # decided on the close of t, held on t+1
     return s, r, vol, w_next
