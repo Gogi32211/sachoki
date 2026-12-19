@@ -72,6 +72,7 @@ x = rng.normal(0, 0.01, 400_000)
 check("VaR normal 5 %", q.var_cvar(x, 0.05, "normal")["VaR"], 0.016449, 1e-4)
 check("VaR hist 5 %", q.var_cvar(x, 0.05, "historical")["VaR"], 0.016449, 2e-4)
 check("CVaR normal 5 %", q.var_cvar(x, 0.05, "normal")["CVaR"], 0.020627, 1e-4)
+check("VaR alpha 0.95 read as 5 % tail", q.var_cvar(x, 0.95, "normal")["VaR"], 0.016449, 1e-4)
 
 # Stats: constant +0.1 %/day for 252 days → CAGR = 1.001^252 − 1, max_dd 0
 r = np.full(252, 0.001)

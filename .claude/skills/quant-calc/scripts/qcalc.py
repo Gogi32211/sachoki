@@ -200,7 +200,11 @@ def max_drawdown(rets):
 
 
 def var_cvar(rets, alpha=0.05, method="historical"):
-    """One-period VaR/CVaR as positive loss fractions."""
+    """One-period VaR/CVaR as positive loss fractions. alpha = tail probability (0.05);
+    a confidence level like 0.95 is converted to its tail (1 - alpha) with a note on stderr."""
+    if alpha > 0.5:
+        print(f"note: alpha {alpha} read as confidence level -> tail {1 - alpha:.4g}", file=sys.stderr)
+        alpha = 1 - alpha
     r = np.asarray(rets, float)
     r = r[np.isfinite(r)]
     mu, sd = r.mean(), r.std(ddof=1)
