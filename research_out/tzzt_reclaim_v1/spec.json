@@ -1,0 +1,46 @@
+{
+ "name": "TZZT_RECLAIM_V1",
+ "sealed": "2026-12-19",
+ "protocol": "v3 (raw % shown, market / matched-control excess decides at +0.19, eras reported not required)",
+ "user_decision": "user 2026-12-19: 'sul mxvdeba tvalSi es tanmimdevroba T-Z-Z-T da T0 close > T(-3) close ... bolomde miviyvanot' → 5-line plan (k=2) → 'ki, daluqe da gaushvi'",
+ "question": "Daily TZ codes T(t−3) · Z(t−2) · Z(t−1) · T(t) with close(t) > close(t−3) (the two-Z dip fully reclaimed above the pre-dip T close): does it give a better Book-exit return from the next open than other T bars (H1), and does the reclaim condition add over the same TZZT without reclaim (H2)? Side + (booster).",
+ "honesty": [
+  "Prior is NULL: ZZTT_PIVOT_V1 0/2 (plain ZZTT 0.00), ZZZ_FIRST_T_V1 0/3 (VERIFY −0.01), Z_GREEN_A_V1 0/2. The new element is the close-reclaim condition, never measured on its own.",
+  "The pattern was noticed by eye on 2022-26 Superchart charts → 2022-26 is in-sample for the idea: HOLDOUT descriptive only; 2004-21 decides.",
+  "Counted before sealing (no outcome): reclaim = 32.7 % of all TZZT in the liquid-500; arm MINE 21,834 / 1,916 days / 1,362 tickers, VERIFY 22,867 / 2,034 / 1,330."
+ ],
+ "data": {
+  "frame": "Book21 rename-stitched 1D frame (price_basis traded), 2004-01-02..2026-12-18; entry next open + 15 bp; Book exit (15 % stop, ATR×12 trail clip 15-60 %, 60 bars)",
+  "feat_sha16": "e3635c2cc4148243",
+  "features": "research_out/tzzt_reclaim_v1/data/feat.parquet (features.py): tz per (sym, d) from the zone_pcross daily store (store sha16 d68bdc529cf4d85b), 23,132,013 coded rows 2004-01-02..2026-12-18; joined by bk.rows_of('sym', sym, d)",
+  "contract": "CONTRACT.json PASS: 0 dup (sym, d); join 100 % 2004-25 (2026 85 %, HOLDOUT descriptive); liquid-500 TZ coverage ≥ 99.5 % 2004-21, 92-98 % 2022-26; T green 100 %, Z red (excl. Z7 doji) 100 %; t−3..t span 3 sessions in 56,793 / 56,797 arm rows; H1 cell found for 99.4-99.5 % of arm rows; H2 month found for ~100 %"
+ },
+ "universe": "liquid-500 at bar t: each day the top 500 Book21-eligible rows (bk.ok) by close × avg_vol_20d (point-in-time); chain age ≥ 120 bars; t−3..t four contiguous frame rows of one chain; finite R2",
+ "signal": {
+  "tzzt": "TZ code of t−3 starts with T, t−2 with Z, t−1 with Z, t with T",
+  "arm": "tzzt AND close(t) > close(t−3); event at the close of t, entry open t+1",
+  "otherT": "bar t TZ code T* and NOT arm (H1 control)",
+  "noreclaim": "tzzt AND close(t) ≤ close(t−3) (H2 control)"
+ },
+ "outcome": "R2 = Book-exit raw %",
+ "windows": {"MINE": ["2004-01-02", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-12-18"], "purge": "bk.in_window: event date ≥ lo and its 60-bar horizon ends ≤ hi"},
+ "decides": "POOLED = MINE ∪ VERIFY (each purged in its own window)",
+ "tests": {
+  "H1": "x = R2 − mean R2 of liquid-500 otherT rows in the same day × price band × ATR quintile cell (bk.band, bk.aq); cells without control dropped; verdict_v3 on x, side +1",
+  "H2": "x = H1's x of the arm row − mean H1-x of the noreclaim rows in the same calendar month (noreclaim x computed with the same day × band × ATR cell control); months without noreclaim dropped; verdict_v3 on x, side +1",
+  "k": 2,
+  "alpha": 0.025
+ },
+ "first_test": "H1 MINE mkt_mean (mean x) < +0.19 → STOP: H1 NULL (STOPPED), H2 not tested (descriptive only), 0/2",
+ "first_test_threshold": 0.19,
+ "bar": "SUPPORTED = verdict_v3 on POOLED is SUPPORTED (mean ≥ +0.19, block bound > 0 at alpha 0.025, ≥ 200 days, ≥ 100 tickers) AND MINE mean > 0 AND VERIFY mean > 0 AND years with the sign ≥ 12/18. WEAK = verdict_v3 WEAK on POOLED (mean ≥ +0.095 and day bound > 0). Else NULL.",
+ "descriptive": [
+  "HOLDOUT 2022-26 for H1 and H2",
+  "absolute lens: R2 − same-day liquid-500 mean for arm, noreclaim, otherT",
+  "full Book21 universe version of H1 (control otherT_full, same cell rule)",
+  "fixed horizons h5 / h10 / h20 raw and minus the same-day liquid-500 mean",
+  "price bands, years, T code of bar t (top 6), SPY above / below SMA200"
+ ],
+ "consequence": "SUPPORTED → offer a Superchart mark and a FORWARD seal; nothing in the Brain or V4 changes without the user's ✅. Otherwise → ledger and memory, no mark.",
+ "seed": 20261124
+}
