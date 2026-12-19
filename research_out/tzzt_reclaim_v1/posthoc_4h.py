@@ -3,22 +3,24 @@ point-in-time liquid-500 from research_out/tz_arrows_intra/data/events_4h.parque
 Outcome is 4H-native: r20 = close[i+20] / open[i+1] − 1 (20 4H bars ≈ 10 sessions); win = r20 > 0; x = EX − mean EX of other T bars
 in the same day × bin (EX = r20 − same day × bin universe mean). Pattern bars must be consecutive 4H bars of one chain.
 No close-reclaim split (the event table carries no price). Not a test.
-usage: backend/.venv/bin/python research_out/tzzt_reclaim_v1/posthoc_4h.py TZZT TZTZZT TZTZTZZT"""
+usage: backend/.venv/bin/python research_out/tzzt_reclaim_v1/posthoc_4h.py TZZT TZTZZT TZTZTZZT
+       TF=1h … (1H: 7 bins/day, events_1h.parquet, r20 = 20 1H bars ≈ 3 sessions)"""
 import sys, os
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); sys.path.insert(0, f"{ROOT}/backend")
 import numpy as np, pandas as pd
+TF = os.environ.get("TF", "4h"); LASTBIN = {"4h": 1, "1h": 6}[TF]
 from analytics.engine import Store
 st = Store.get(); tid = np.asarray(st.tid).astype(np.int64); dstr = np.asarray([str(x)[:10] for x in st.days])
-E = pd.read_parquet(f"{ROOT}/research_out/tz_arrows_intra/data/events_4h.parquet", columns=["prev_row", "day", "bin", "code", "r20", "EX"])
-E = E.sort_values(["prev_row", "bin"]).reset_index(drop=True)
+E = pd.read_parquet(f"{ROOT}/research_out/tz_arrows_intra/data/events_{TF}.parquet", columns=["prev_row", "day", "bin", "code", "r20", "EX"])
+E["code"] = E.code.astype("category"); E = E.sort_values(["prev_row", "bin"]).reset_index(drop=True)
 pr = E.prev_row.to_numpy(np.int64); b = E.bin.to_numpy(np.int64); ch = tid[pr]
 adj = np.zeros(len(E), bool)   # bar k directly follows bar k−1
-adj[1:] = (ch[1:] == ch[:-1]) & (((pr[1:] == pr[:-1]) & (b[1:] == b[:-1] + 1)) | ((pr[1:] == pr[:-1] + 1) & (b[1:] == 0) & (b[:-1] == 1)))
+adj[1:] = (ch[1:] == ch[:-1]) & (((pr[1:] == pr[:-1]) & (b[1:] == b[:-1] + 1)) | ((pr[1:] == pr[:-1] + 1) & (b[1:] == 0) & (b[:-1] == LASTBIN)))
 code = E.code.to_numpy().astype(str); isT = np.char.startswith(code, "T"); isZ = np.char.startswith(code, "Z")
 D = dstr[E.day.to_numpy()]; fin = np.isfinite(E.r20.to_numpy()) & np.isfinite(E.EX.to_numpy())
 key = E.day.to_numpy(np.int64) * 10 + b; r = E.r20.to_numpy(float); ex = E.EX.to_numpy(float)
 win = lambda d: np.where(d <= "2012-12-31", "04-12", np.where(d <= "2021-12-31", "13-21", "22-26"))
-print("4H bars", len(E), "adjacent to previous", round(adj.mean() * 100, 1), "%", min(D), "..", max(D))
+print(TF, "bars", len(E), "adjacent to previous", round(adj.mean() * 100, 1), "%", min(D), "..", max(D))
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 200)
 for pat in sys.argv[1:]:
     k = len(pat); m = isT & fin; run = np.ones(len(E), bool)
@@ -34,7 +36,7 @@ for pat in sys.argv[1:]:
     T = pd.DataFrame({"d": D[ev], "tk": ch[ev], "r": r[ev], "x": x, "seq": [" ".join(code[e - j] for j in range(k - 1, -1, -1)) for e in ev]})
     T["w"] = win(T.d.to_numpy()); T["up"] = T.r > 0; T["core"] = T.seq.str.split().str[-3:].str.join(" ")
     base = pd.DataFrame({"w": win(D[ctrl]), "up": r[ctrl] > 0}).groupby("w").up.mean()
-    print(f"\n######## 4H {pat}: {len(T)} events · base other 4H-T win % {(base * 100).round(1).to_dict()}")
+    print(f"\n######## {TF} {pat}: {len(T)} events · base other T win % {(base * 100).round(1).to_dict()}")
     print(T.groupby("w").agg(n=("r", "size"), days=("d", "nunique"), tickers=("tk", "nunique"), win=("up", "mean"), mean=("r", "mean"), med=("r", "median"), x=("x", "mean")).assign(win=lambda t: t.win * 100).round(2).to_string())
     for lvl, nmin in (("core", 100), ("seq", 40)):
         g = T.groupby([lvl, "w"]).agg(n=("up", "size"), win=("up", "mean"), x=("x", "mean")).unstack("w")
