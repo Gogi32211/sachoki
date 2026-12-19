@@ -43,8 +43,11 @@ lag = lambda k: TZ[ev - k]
 E = pd.DataFrame({"d": D[ev], "seq": [f"{a} {b} {c} {d}" for a, b, c, d in zip(lag(3), lag(2), lag(1), TZ[ev])],
                   "zz_t": [f"{b} {c} {d}" for b, c, d in zip(lag(2), lag(1), TZ[ev])], "x": x, "turn": tu,
                   "reclaim": M["arm"][ev]})
+SUB = sys.argv[1] if len(sys.argv) > 1 else "all"
+if SUB != "all":
+    E = E[E.reclaim == (SUB == "reclaim")].reset_index(drop=True)
 E["win"] = np.where(E.d <= "2012-12-31", "MINE", np.where(E.d <= "2021-12-31", "VERIFY", "HOLDOUT"))
-log("events", len(E), "base turn10 other T", round(base_turn * 100, 1), "TZZT turn10", round(np.nanmean(tu) * 100, 1))
+log("subset", sys.argv[1:] , "events", len(E), "base turn10 other T", round(base_turn * 100, 1), "TZZT turn10", round(np.nanmean(tu) * 100, 1))
 
 
 def table(col, nmin):
@@ -69,4 +72,5 @@ for col, nmin in (("zz_t", 150), ("seq", 100)):
     log(col, {k: v for k, v in OUT[col].items() if k != "table"})
     with pd.option_context("display.width", 250, "display.max_rows", 400):
         print(t.to_string(), flush=True)
-json.dump(OUT, open(f"{H}/POSTHOC_CODES.json", "w"), indent=1, default=str); log("done")
+OUT["subset"] = SUB
+json.dump(OUT, open(f"{H}/POSTHOC_CODES" + ("" if SUB == "all" else "_" + SUB) + ".json", "w"), indent=1, default=str); log("done")
