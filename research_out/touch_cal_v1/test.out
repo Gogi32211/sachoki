@@ -1,0 +1,45 @@
+[    10s] frame 32689523 rows 21269 series
+[    19s] features
+[    62s] 20 MINE up10 pred 31.8 real 31.78 ece 0.79 | C brier 0.18963 VB brier 0.19006
+[    63s] 20 MINE dn10 pred 29.25 real 30.57 ece 1.78 | C brier 0.18787 VB brier 0.18734
+[    63s] 20 MINE up20 pred 10.44 real 10.3 ece 0.35 | C brier 0.0817 VB brier 0.08213
+[    63s] 20 MINE dn20 pred 9.78 real 10.17 ece 1.35 | C brier 0.08384 VB brier 0.08358
+[    63s] 20 MINE up30 pred 4.22 real 4.05 ece 0.28 | C brier 0.03532 VB brier 0.03548
+[    63s] 20 MINE dn30 pred 3.82 real 3.86 ece 0.88 | C brier 0.03567 VB brier 0.03557
+[    64s] 20 MINE DIR {'up_rate': 52.42403, 'brier_base': 0.25047, 'brier_C': 0.25083, 'gain': -0.00036, 'skill': -0.00143, 'pUC_p5_p50_p95': [0.45329438493995455, 0.5383915811355073, 0.5935782108945528], 'share_48_52': 0.19732, 'gain_block': -0.00251}
+[    64s] 20 VERIFY up10 pred 28.54 real 28.49 ece 0.68 | C brier 0.17049 VB brier 0.17065
+[    65s] 20 VERIFY dn10 pred 27.27 real 27.06 ece 0.71 | C brier 0.16968 VB brier 0.17022
+[    65s] 20 VERIFY up20 pred 9.62 real 10.11 ece 0.93 | C brier 0.07718 VB brier 0.07744
+[    65s] 20 VERIFY dn20 pred 9.09 real 8.48 ece 0.8 | C brier 0.07035 VB brier 0.07063
+[    65s] 20 VERIFY up30 pred 4.24 real 4.6 ece 0.82 | C brier 0.03886 VB brier 0.03899
+[    65s] 20 VERIFY dn30 pred 3.64 real 3.21 ece 0.86 | C brier 0.03024 VB brier 0.03028
+[    66s] 20 VERIFY DIR {'up_rate': 53.07068, 'brier_base': 0.2493, 'brier_C': 0.24948, 'gain': -0.00017, 'skill': -0.0007, 'pUC_p5_p50_p95': [0.47372083065724685, 0.5379156342724297, 0.5657112666754722], 'share_48_52': 0.27374, 'gain_block': -0.00161}
+[    66s] 20 HOLDOUT up10 pred 34.94 real 35.12 ece 1.37 | C brier 0.19721 VB brier 0.19751
+[    66s] 20 HOLDOUT dn10 pred 33.62 real 35.83 ece 2.29 | C brier 0.19282 VB brier 0.19327
+[    66s] 20 HOLDOUT up20 pred 13.64 real 13.76 ece 1.66 | C brier 0.10379 VB brier 0.10405
+[    66s] 20 HOLDOUT dn20 pred 12.34 real 12.78 ece 1.5 | C brier 0.09241 VB brier 0.09284
+[    67s] 20 HOLDOUT up30 pred 6.64 real 6.65 ece 1.42 | C brier 0.05671 VB brier 0.0568
+[    67s] 20 HOLDOUT dn30 pred 5.28 real 4.85 ece 0.61 | C brier 0.04023 VB brier 0.04033
+[    67s] 20 HOLDOUT DIR {'up_rate': 48.8801, 'brier_base': 0.25123, 'brier_C': 0.24987, 'gain': 0.00136, 'skill': 0.00542, 'pUC_p5_p50_p95': [0.46456531789279026, 0.5241583321594591, 0.5511443250817375], 'share_48_52': 0.31941}
+[   102s] 30 MINE up10 pred 40.58 real 40.43 ece 0.77 | C brier 0.21299 VB brier 0.21329
+[   102s] 30 MINE dn10 pred 36.91 real 38.45 ece 2.28 | C brier 0.21178 VB brier 0.21107
+[   102s] 30 MINE up20 pred 15.64 real 15.39 ece 0.74 | C brier 0.11484 VB brier 0.11541
+[   102s] 30 MINE dn20 pred 14.55 real 15.05 ece 1.76 | C brier 0.11666 VB brier 0.11623
+[   103s] 30 MINE up30 pred 6.82 real 6.64 ece 0.32 | C brier 0.0559 VB brier 0.05619
+[   103s] 30 MINE dn30 pred 6.29 real 6.38 ece 1.4 | C brier 0.05661 VB brier 0.05642
+[   103s] 30 MINE DIR {'up_rate': 52.48104, 'brier_base': 0.25108, 'brier_C': 0.25223, 'gain': -0.00116, 'skill': -0.00461, 'pUC_p5_p50_p95': [0.4427906976744186, 0.539980828139978, 0.6146413550073889], 'share_48_52': 0.18792, 'gain_block': -0.0044}
+[   104s] 30 VERIFY up10 pred 36.79 real 36.78 ece 0.8 | C brier 0.19666 VB brier 0.19673
+[   104s] 30 VERIFY dn10 pred 34.5 real 34.21 ece 0.88 | C brier 0.19568 VB brier 0.19619
+[   104s] 30 VERIFY up20 pred 14.08 real 14.81 ece 1.1 | C brier 0.1054 VB brier 0.1057
+[   104s] 30 VERIFY dn20 pred 13.23 real 12.58 ece 0.98 | C brier 0.09816 VB brier 0.09871
+[   104s] 30 VERIFY up30 pred 6.56 real 7.21 ece 1.1 | C brier 0.05763 VB brier 0.05786
+[   105s] 30 VERIFY dn30 pred 5.76 real 5.28 ece 1.17 | C brier 0.04767 VB brier 0.04785
+[   105s] 30 VERIFY DIR {'up_rate': 53.53635, 'brier_base': 0.24909, 'brier_C': 0.24933, 'gain': -0.00023, 'skill': -0.00093, 'pUC_p5_p50_p95': [0.47336911643270024, 0.5404789430222956, 0.5742110545292347], 'share_48_52': 0.24184, 'gain_block': -0.00217}
+[   105s] 30 HOLDOUT up10 pred 43.31 real 43.24 ece 1.28 | C brier 0.21486 VB brier 0.21519
+[   106s] 30 HOLDOUT dn10 pred 41.21 real 43.95 ece 2.75 | C brier 0.21006 VB brier 0.21043
+[   106s] 30 HOLDOUT up20 pred 19.16 real 19.5 ece 1.85 | C brier 0.13614 VB brier 0.13652
+[   106s] 30 HOLDOUT dn20 pred 17.44 real 18.17 ece 1.91 | C brier 0.12157 VB brier 0.12224
+[   106s] 30 HOLDOUT up30 pred 9.86 real 10.1 ece 1.84 | C brier 0.0811 VB brier 0.08132
+[   106s] 30 HOLDOUT dn30 pred 8.09 real 7.79 ece 1.27 | C brier 0.06048 VB brier 0.0608
+[   106s] 30 HOLDOUT DIR {'up_rate': 48.94442, 'brier_base': 0.25145, 'brier_C': 0.24986, 'gain': 0.00159, 'skill': 0.00632, 'pUC_p5_p50_p95': [0.46245939675174014, 0.5291495810304867, 0.5560938473250744], 'share_48_52': 0.26506}
+[   106s] FINAL {"H1_TOUCH_CAL": {"verdict": "PARTIAL", "vb_fails": ["h20 up10 VB4 -2.15", "h20 dn20 VB4 +4.28", "h20 dn30 VB4 +4.38", "h30 up10 VB4 -2.83", "h30 dn10 VB4 +2.02", "h30 up20 VB4 -2.98", "h30 dn20 VB4 +4.50", "h30 up30 VB4 -2.02", "h30 dn30 VB4 +5.12"], "ece_ok": true, "years_ok": 15}, "H2_DIRECTION": {"verdict": "NULL", "MINE_gain": -0.00035849622840074084, "VERIFY_gain": -0.0001744845126315706, "VERIFY_block": -0.0016147302584057575, "VERIFY_skill": -0.0006998883209472506, "share_48_52_MINE": 0.1973192812464963}}
