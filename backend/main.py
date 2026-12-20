@@ -481,6 +481,11 @@ try:                                                    # ⚖️ VT panel + 📒
     app.include_router(_vt_journal_router)
 except Exception as _vtj_exc:  # noqa: BLE001
     log.warning("vt/journal router not loaded: %s", _vtj_exc)
+try:                                                    # 📐 price cone (CONE_CAL_V1 calibrated, user ✅ 2026-12-20)
+    from cone_api import router as _cone_router
+    app.include_router(_cone_router)
+except Exception as _cone_exc:  # noqa: BLE001
+    log.warning("cone router not loaded: %s", _cone_exc)
 
 # Analytic Studio · semantics transport. Read-only, and deliberately arithmetic-free: the views
 # it serves carry display_value as a STRING, so no component downstream ever receives an operand.

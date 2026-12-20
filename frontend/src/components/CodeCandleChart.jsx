@@ -301,6 +301,10 @@ export default function CodeCandleChart({
   const [gexInfo, setGexInfo] = useState(null)   // {available, regime, atm_iv, ...} for the badge
   const [gexExp, setGexExp] = useState('')       // '' = aggregate ≤45DTE · else a YYYY-MM-DD expiry
   const gexLinesRef = useRef([])
+  // 📐 price cone (CONE_CAL_V1 calibrated 2026-12-20): 50 % / 80 % ranges 5..30 sessions ahead
+  const [showCone, setShowCone] = useState(false)
+  const [coneInfo, setConeInfo] = useState(null)
+  const coneSeriesRef = useRef([])
 
   // Gann parallel grid overlay
   const [showGannGrid, setShowGannGrid] = useState(false)
@@ -1407,6 +1411,33 @@ export default function CodeCandleChart({
 
   // reset expiration selection when the ticker changes (expirations are per-symbol)
   useEffect(() => { setGexExp('') }, [ticker])
+
+  // 📐 Cone — calibrated range of the close 5..30 sessions ahead (backend cone_api.py). A RANGE, not a direction:
+  // 80 % band (q10–q90, dashed) and 50 % band (q25–q75, solid), median dotted. Validated at 20 and 30 sessions.
+  useEffect(() => {
+    const chart = chartRef.current
+    for (const s of coneSeriesRef.current) { try { chart?.removeSeries(s) } catch {} }
+    coneSeriesRef.current = []
+    if (!chart || !showCone || !ticker || tf !== '1d') { setConeInfo(null); return }
+    let dead = false
+    fetch(`/api/cone/${ticker}`).then(r => r.json()).then(d => {
+      if (dead) return
+      if (!d || !d.path) { setConeInfo({ error: d?.detail || 'no data' }); return }
+      setConeInfo(d)
+      const L = [
+        ['10', 'rgba(245,158,11,0.75)', 2, 1], ['90', 'rgba(245,158,11,0.75)', 2, 1],
+        ['25', 'rgba(251,191,36,0.95)', 0, 1], ['75', 'rgba(251,191,36,0.95)', 0, 1],
+        ['50', 'rgba(203,213,225,0.45)', 1, 1],
+      ]
+      for (const [q, color, style, width] of L) {
+        const s = chart.addLineSeries({ color, lineWidth: width, lineStyle: style, priceLineVisible: false,
+          lastValueVisible: q !== '50', crosshairMarkerVisible: false, title: q === '50' ? '' : `📐${q}` })
+        s.setData([{ time: d.as_of, value: d.close }, ...d.path.map(p => ({ time: p.date, value: p.q[q] }))])
+        coneSeriesRef.current.push(s)
+      }
+    }).catch(() => { if (!dead) setConeInfo({ error: 'fetch failed' }) })
+    return () => { dead = true }
+  }, [ticker, tf, showCone, limit])
 
   // Gann parallel grid — ascending (red) + descending (cyan) line series.
   // MUST use log scale — geometric % steps are straight lines only in log space.
@@ -2543,6 +2574,26 @@ export default function CodeCandleChart({
                   : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
               💠 GEX
             </button>
+            {/* 📐 Cone — calibrated 20/30-session price range (CONE_CAL_V1) */}
+            <button onClick={() => setShowCone(v => !v)}
+              title="📐 Cone — where the close is likely to be 5-30 sessions ahead. 80 % band = dashed, 50 % band = solid. Calibrated on 20 years (2013-21 and 2022-26: the 80 % band held 79.5-80 % of outcomes at 20 and 30 sessions). Too narrow in market crashes (2008: 73 %). A RANGE, not a direction. 1D only."
+              className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${
+                showCone
+                  ? 'bg-amber-900/40 text-amber-200 border-amber-500'
+                  : 'bg-md-surface text-md-on-surface-var border-white/10 hover:text-white'}`}>
+              📐 Cone
+            </button>
+            {showCone && coneInfo && (coneInfo.error
+              ? <span className="text-[10px] text-md-on-surface-var/70">{tf !== '1d' ? '1D only' : coneInfo.error}</span>
+              : coneInfo.summary && (
+                <span className="text-[10px] font-mono text-amber-200/90"
+                  title={`σ ${coneInfo.sigma_daily_pct}%/day · from 52w high ${coneInfo.state?.dd52_pct}% · ${coneInfo.state?.above_sma200 ? 'above' : 'below'} SMA200 · as of ${coneInfo.as_of} · 50 % band: 20d $${coneInfo.summary[20]?.p50?.[0]}–$${coneInfo.summary[20]?.p50?.[1]}, 30d $${coneInfo.summary[30]?.p50?.[0]}–$${coneInfo.summary[30]?.p50?.[1]}`}>
+                  {[20, 30].map(h => {
+                    const x = coneInfo.summary[h]; if (!x) return null
+                    const f = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)
+                    return <span key={h} className="mr-1.5">{h}d 80%: ${f(x.p80[0])}–${f(x.p80[1])} <span className="text-md-on-surface-var">({x.p80_pct[0]}/+{x.p80_pct[1]}%)</span></span>
+                  })}
+                </span>))}
             {showGex && gexInfo && (gexInfo.available
               ? <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${
                   gexInfo.regime === 'negative' ? 'bg-rose-900/40 text-rose-300 border-rose-600'
