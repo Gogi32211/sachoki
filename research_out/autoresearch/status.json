@@ -1,49 +1,20 @@
 {
- "at": "2026-12-19 22:11",
- "studies": 35,
+ "at": "2026-12-20 22:17",
+ "studies": 36,
  "verdicts": {
   "NULL": 9,
-  "STOP": 26
+  "STOP": 27
  },
  "queue": {
-  "done": 35,
+  "done": 36,
   "rejected_by_critic": 19,
   "merged": 1,
-  "queued": 4
+  "queued": 3
  },
  "alpha_wealth": 0.00267,
  "verify_tests": 10,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-15 22:12",
-   "study": "ar_031_last_hour_institutional_flow",
-   "name": "AR_031_LAST_HOUR_INSTITUTIONAL_FLOW",
-   "idea_id": "I052",
-   "question": "Does the persistence of the LAST-30-MINUTE return over 21 sessions (closing-flow drift, t-like Σ/√Σ²) rank next-60-bar Book excess: bottom decile (persistent closing selling) under-performs, top decile (persistent closing buying) out-performs?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_LH_BOTTOM": "STOP",
-    "H2_LH_TOP": "STOP"
-   },
-   "mine": {
-    "H1_LH_BOTTOM": {
-     "delta": 0.239,
-     "p_block": 0.9888,
-     "years_sign": "2/9",
-     "n": 463261
-    },
-    "H2_LH_TOP": {
-     "delta": -0.341,
-     "p_block": 0.9992,
-     "years_sign": "2/9",
-     "n": 461188
-    }
-   },
-   "verify": null,
-   "wealth": 0.003338,
-   "minutes": 1.8
-  },
   {
    "at": "2026-12-16 22:12",
    "study": "ar_032_new_blockholder_13g",
@@ -160,6 +131,28 @@
    "verify": null,
    "wealth": 0.00267,
    "minutes": 1.8
+  },
+  {
+   "at": "2026-12-20 22:17",
+   "study": "ar_036_friday_evening_8k",
+   "name": "AR_036_FRIDAY_EVENING_8K",
+   "idea_id": "I058",
+   "question": "Among liquid non-earnings 8-K event days, does an 8-K accepted after the close before a weekend or exchange holiday (Friday / pre-holiday evening) predict lower next-60-bar Book excess than the other non-earnings 8-K days?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_BREAK": "STOP"
+   },
+   "mine": {
+    "H1_BREAK": {
+     "delta": 0.014,
+     "p_block": 0.53649,
+     "years_sign": "4/9",
+     "n": 8535
+    }
+   },
+   "verify": null,
+   "wealth": 0.00267,
+   "minutes": 4.9
   }
  ]
 }

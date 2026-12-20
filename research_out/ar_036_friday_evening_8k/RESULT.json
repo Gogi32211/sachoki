@@ -1,0 +1,66 @@
+{
+ "name": "AR_036_FRIDAY_EVENING_8K",
+ "seal": "12f931a4304b527b",
+ "run_at": "2026-12-20 22:13",
+ "stages": {
+  "MINE_join": {
+   "universe_rows_on_frame": 306824,
+   "H1_BREAK": {
+    "events": 32668,
+    "on_frame": 32668,
+    "eligible": 8864
+   }
+  },
+  "MINE": {
+   "H1_BREAK": {
+    "n": 8535,
+    "n_base": 91291,
+    "arm_A2": -0.075,
+    "base_A2": -0.09,
+    "delta": 0.014,
+    "median_arm": -1.39,
+    "median_base": -1.648,
+    "p_block": 0.53649,
+    "p_day": 0.52474,
+    "years": {
+     "2004": -0.583,
+     "2005": 0.805,
+     "2006": -0.431,
+     "2007": 0.102,
+     "2008": -0.161,
+     "2009": 0.746,
+     "2010": 0.361,
+     "2011": -0.897,
+     "2012": 0.403
+    },
+    "years_sign": "4/9",
+    "years_pos": 4,
+    "max_year_share": 0.433,
+    "days": 451,
+    "tickers": 1251,
+    "delta_wo_top20": 0.418,
+    "delta_trim": 0.007,
+    "bands": {
+     "$8-21": [
+      1944,
+      0.082
+     ],
+     "$21-89": [
+      6092,
+      0.031
+     ],
+     ">=$89": [
+      499,
+      0.081
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_BREAK": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.00267
+}

@@ -1004,5 +1004,27 @@
   "verify": null,
   "wealth": 0.00267,
   "minutes": 1.8
+ },
+ {
+  "at": "2026-12-20 22:17",
+  "study": "ar_036_friday_evening_8k",
+  "name": "AR_036_FRIDAY_EVENING_8K",
+  "idea_id": "I058",
+  "question": "Among liquid non-earnings 8-K event days, does an 8-K accepted after the close before a weekend or exchange holiday (Friday / pre-holiday evening) predict lower next-60-bar Book excess than the other non-earnings 8-K days?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_BREAK": "STOP"
+  },
+  "mine": {
+   "H1_BREAK": {
+    "delta": 0.014,
+    "p_block": 0.53649,
+    "years_sign": "4/9",
+    "n": 8535
+   }
+  },
+  "verify": null,
+  "wealth": 0.00267,
+  "minutes": 4.9
  }
 ]

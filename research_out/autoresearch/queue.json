@@ -1077,8 +1077,12 @@
   "side": "H1 −1 (8-K w/o 2.02 accepted Fri ≥ 16:00 or day before an exchange holiday ≥ 16:00, first per CIK in 63 sessions)",
   "novelty": "grep acceptanceDateTime → only earn_stage0 (earnings releases). Critic: I035 Friday EARNINGS rejected (sub-cut of EARN_E123) — this is non-earnings 8-Ks, timing axis not item axis; check acceptanceDateTime coverage 2004-08 and that it is ET; filing-event family 13 tries 0 candidates; control = same-item 8-Ks at other times would be cleaner (consider H2).",
   "priority": 2,
-  "status": "queued",
-  "created": "2026-12-19"
+  "status": "done",
+  "created": "2026-12-19",
+  "study": "ar_036_friday_evening_8k",
+  "seal": "12f931a4304b527b",
+  "updated": "2026-12-20 22:17",
+  "verdict": "STOP"
  },
  {
   "id": "I059",
