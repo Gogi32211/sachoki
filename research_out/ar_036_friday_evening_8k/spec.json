@@ -1,0 +1,46 @@
+{
+ "name": "AR_036_FRIDAY_EVENING_8K",
+ "sealed": "2026-12-20",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I058",
+ "question": "Among liquid non-earnings 8-K event days, does an 8-K accepted after the close before a weekend or exchange holiday (Friday / pre-holiday evening) predict lower next-60-bar Book excess than the other non-earnings 8-K days?",
+ "mechanism": "Managers choose when to file; they time bad non-earnings news into the lowest-attention window (after the close before a weekend/holiday) so the first-session reaction is muted. Inattentive holders who do not read the weekend filing keep holding and lose to readers as the news is absorbed over the following weeks. Persists because weekend attention is structurally low and filing time is the manager's free, costless choice.",
+ "source": "DellaVigna & Pollet (2009) JF 'Investor inattention and Friday earnings announcements'; Niessner (2015) 'Strategic disclosure timing and insider trading'; Michaely, Rubin & Vedrashko (2016) (citations from memory)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (form 8-K, acceptanceDateTime, items, filingDate)",
+  "data/cik_map.parquet (static copy of delist_v1 ticker→CIK map, as AR_013/032/033)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (session calendar, close, avg_vol_20d)"
+ ],
+ "features": "Sub-universe = Book21-eligible (close ≥ 8, close·avg_vol_20d ≥ 3 M) event days of non-earnings 8-Ks: form '8-K' (no amendments), own CIK, items non-empty and without 2.02, no 2.02 8-K of the CIK accepted in the prior 5 calendar days (backward only); cut by acceptance date, not filingDate; acceptanceDateTime UTC→ET, exact-midnight stamps dropped. Event session d = the first session whose close (16:00 ET) is at or after the acceptance time (pre-open/intraday → that session; after close or non-session date → next session); entry next open. Sessions = dates with ≥ 500 stitched bars ≤ --until (d beyond --until dropped). H1_BREAK = some 8-K on (CIK, d) accepted before d's own calendar date (after the previous session p's close) with p → d gap ≥ 3 calendar days (Friday / pre-holiday evening or weekend); the event is the close of the first post-break session, so the trade measures the delayed drift, not the reaction gap.",
+ "universe": "non-earnings 8-K event days (__universe__ rows)",
+ "tests": {
+  "arms": {
+   "H1_BREAK": {
+    "side": -1,
+    "definition": "non-earnings 8-K accepted after the close before a weekend / exchange holiday (Friday or pre-holiday evening, or weekend) → under-performance veto vs other non-earnings 8-K days"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "6b4fad1c59c7bdeeaf4bbd733997b3a29c5c1e61cea699c2539a3f0a7fbf14e6",
+ "events_sha256": "1139d37742f35d1f0b8ad661de7049b665fd12de9e4792c7a044bd3d67cbb1af",
+ "contract": "PASS 2026-12-20 22:12 causality {'cut': '2010-06-30', 'full_before_cut': 84072, 'until_before_cut': 84072, 'only_full': 0, 'only_until': 0}",
+ "critic": "2026-12-20 ACCEPTED: grep acceptanceDateTime/friday/weekend → only earn_stage0 (earnings timing) and formation-day uses (AR_011/018). I035 Friday EARNINGS was rejected as a sub-cut of EARN_E123; this excludes 2.02 and earnings-cluster 8-Ks, timing axis not item axis. Filing-event family (13 tries, 0 candidates) known; the sub-universe makes Δ = break-window vs other-time 8-Ks of the same kind of firms (avoids the AR_035 'being a filer' confound). Pre-seal counts only: H1 ~8.6k MINE events (~10 % of universe ~102k MINE); bad-item sub-arm dropped at ~380 MINE events → k=1. Contract fixes (pre-outcome): earnings-cluster filter made backward-only; cut by acceptance date; d moved to the first close after acceptance (pre-open filings had been mapped to the prior close)."
+}
