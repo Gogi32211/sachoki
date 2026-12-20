@@ -1,0 +1,25 @@
+{"name": "TOUCH_CAL_V1", "sealed": "2026-12-21",
+ "protocol": "Protocol v3 calibration variant (no Book exit, no A2: the estimand is a forecast PROBABILITY); SPEC.md. Same frame, eligibility, sigma blend, VB and STATE as CONE_CAL_V1 (seal 497a0b6e888e235e)",
+ "question": "For any stock, are the probabilities (a) that price TOUCHES +X % / -X % within the next 20 / 30 sessions and (b) that the close t+h is above the close t, calibrated walk-forward, and is (b) informative beyond the unconditional base rate?",
+ "data": "bars_hist_2026_stitched.parquet (2003-09-10..2026-10-28), split-adjusted OHLC, rows sorted (ticker, d); traded close only for price bands",
+ "eligible": "identical to CONE_CAL_V1: close_traded >= $1, close*avg_vol_20d >= $1M, >= 130 prior bars, t+h inside the same series, no bad print in t..t+62 (HBook rule), not a Russell recon day, day index % 5 == 0",
+ "horizons": [20, 30],
+ "levels_X": [0.10, 0.20, 0.30],
+ "outcomes": {
+   "touch_up_X": "max(high[t+1..t+h]) >= close[t] * (1+X)",
+   "touch_dn_X": "min(low[t+1..t+h]) <= close[t] * (1-X)",
+   "up": "close[t+h] > close[t]"},
+ "methods": {
+   "T_VB (touch, the engine)": "zmax = ln(max high t+1..t+h / c_t) / (sigma_blend sqrt h), zmin = ln(min low / c_t) / (sigma_blend sqrt h); P(touch_up_X) = share of TRAINING rows of the same VB with zmax >= ln(1+X)/(sigma_blend sqrt h) of the forecast row; P(touch_dn_X) likewise with zmin <= ln(1-X)/(...). Training = rows whose t+h date < Jan 1 of the forecast year (walk-forward, expanding)",
+   "T_C (descriptive)": "same per VB x STATE cell, fallback to VB below 2000 training rows",
+   "U_C (direction, H2)": "P(up) = training share of up per VB x STATE cell (fallback VB below 2000 rows)",
+   "U_BASE": "P(up) = training share of up over all rows (unconditional, same walk-forward)"},
+ "windows": {"MINE": ["2005-01-03", "2012-12-31"], "VERIFY": ["2013-01-02", "2021-12-31"], "HOLDOUT": ["2022-01-03", "2026-10-28"], "purge": "t+h date inside the window; HOLDOUT descriptive"},
+ "first_test": "STOP for H2 only (direction never displayed) if >= 90 % of MINE h=20 rows have U_C predicted P(up) inside [0.48, 0.52]. H1 always runs.",
+ "tests": {
+   "H1_TOUCH_CAL": "T_VB: in VERIFY, for every h in {20,30}, X in {10,20,30} %, side in {up,dn} and every VB 0..4 with >= 500 rows: |mean predicted - realized touch rate| <= 2 pp; AND reliability ECE (10 equal-width probability bins, row-weighted) <= 2 pp pooled for every h/X/side; AND >= 14 of 17 years 2005-21 with |pred - real| <= 4 pp for X=20 % h=20 both sides. All = CALIBRATED; only the ECE part = PARTIAL; else FAIL. Not a p-value test.",
+   "H2_DIRECTION": "U_C beats U_BASE: Brier(U_BASE) - Brier(U_C) > 0 at h=20 in MINE and VERIFY, VERIFY block bound (day means, mean block 20) > 0 at alpha, AND VERIFY Brier skill score 1 - Brier(U_C)/Brier(U_BASE) >= 0.005. h=30 reported.",
+   "k": 2, "alpha": "0.05/2 one-sided (H2); H1 is a calibration rule"},
+ "bar": "H1 CALIBRATED -> the 📐 Cone badge gets touch odds (↑+X % / ↓-X %) from T_VB tables; PARTIAL -> shown only after user decision; FAIL -> nothing. P(up) is displayed only if H2 PASS (and not STOP).",
+ "descriptive": ["touch rates and predictions per window x h x X x side x VB", "T_C vs T_VB Brier", "per year", "price bands incl < $8", "sensitivity: drop windows with any 1-day |lr| > ln 2", "censored share (series ends before t+h)", "U_C P(up) distribution (p5/p50/p95) and Brier per window"],
+ "seed": 20261124}
