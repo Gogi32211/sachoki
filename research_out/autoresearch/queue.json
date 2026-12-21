@@ -870,8 +870,9 @@
   "side": "H1 −1 (first UPLOAD release in 365 d)",
   "novelty": "grep CORRESP/comment letter → nothing. Critic: filing-event family 11 tries 0 candidates; release is ≥ 20 business days after review completion (old news) → mechanism weak; check filingDate = public date in submissions.",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-10"
+  "status": "rejected_by_critic",
+  "created": "2026-12-10",
+  "critic": "2026-12-21 REJECTED pre-build: submissions.zip UPLOAD filingDate is the staff letter date (letters of one review spaced weeks apart = live review), not the public release date (≥ 20 business days after review completion, not in the data) → publication lag unknown = lookahead risk."
  },
  {
   "id": "I048",
@@ -944,8 +945,12 @@
   "side": "H1 −1 (first 3.03 in 365 d)",
   "novelty": "grep poison/rights plan/3.03 → nothing. Critic: 3.03 also covers reverse-split/charter amendments and 2020 COVID NOL pills (different motive); filing-event family 12 tries 0 candidates; liquid count ≥ 300 MINE?",
   "priority": 3,
-  "status": "queued",
-  "created": "2026-12-13"
+  "status": "done",
+  "created": "2026-12-13",
+  "study": "ar_038_poison_pill_303",
+  "seal": "71c23d1f64de7a76",
+  "updated": "2026-12-21 22:12",
+  "verdict": "STOP"
  },
  {
   "id": "I052",
@@ -1097,7 +1102,59 @@
   "side": "H1 −1 (first liquid session ≥ 21 bars after the 5.06 filing, first in CIK history)",
   "novelty": "grep shell/5.06/reverse merger → check. Critic: liquid (close ≥ 8, dv ≥ 3 M) count likely < 300 in MINE — count first; SIC 6770 SPAC de-SPAC 5.06 wave is 2020-21 (VERIFY only) → drop SPAC-origin CIKs or reject.",
   "priority": 3,
+  "status": "rejected_by_critic",
+  "created": "2026-12-19",
+  "critic": "2026-12-21 REJECTED pre-build (counts only, no outcomes): first 8-K 5.06 on mapped CIKs → liquid next-session events 2004-12 ≈ 10 (≪ 300); 2020-21 de-SPAC wave only."
+ },
+ {
+  "id": "I060",
+  "slug": "spinoff_forced_selling",
+  "title": "Spun-off company (Form 10-12B registrant) after its first liquid month → out-performance (booster)",
+  "mechanism": "Parent holders receive spinco shares they did not choose; index funds and mandate-constrained institutions (wrong size/sector/index) dump them in the first weeks, pushing the price below value; patient buyers earn the discount as the forced selling ends and analyst coverage arrives. Persists because the selling is non-informational and mandated.",
+  "source": "Cusatis, Miles & Woolridge (1993) JFE; McConnell & Ovtchinnikov (2004) JIAR; Greenblatt 'You can be a stock market genius' (citations from memory)",
+  "data": [
+   "submissions.zip form 10-12B / 10-12B/A filer CIK + filingDate",
+   "cik_map.parquet ticker→CIK",
+   "bars_hist_2026_stitched (chain start = listing)"
+  ],
+  "side": "H1 +1 (spinco's first Book21-eligible session ≥ 21 bars after its chain start, first 10-12B on the CIK, chain start within 180 d after the 10-12B)",
+  "novelty": "grep spin/10-12B/S-4 → only stitched_seam_audit (data audit). Critic to check: liquid MINE count may be < 300 (≈ 30-60 spinoffs/yr); 10-12B also used by non-spin registrations (exclude CIKs with a 424B IPO prospectus); event timing must use chain start, not the 10-12B date.",
+  "priority": 1,
   "status": "queued",
-  "created": "2026-12-19"
+  "created": "2026-12-21"
+ },
+ {
+  "id": "I061",
+  "slug": "stock_merger_s4_acquirer",
+  "title": "Acquirer registering shares for a stock-financed acquisition (first S-4 in 365 d) → under-performance (veto)",
+  "mechanism": "Over-valued managers pay with stock (Shleifer-Vishny 2003); the S-4 reveals stock as the currency. Holders who anchor on the deal story lose to target holders and arbitrageurs who short the acquirer; the over-valuation unwinds over months. Persists because merger-arb shorting pressure and over-valuation are slow to correct.",
+  "source": "Loughran & Vijh (1997) JF 'Do long-term shareholders benefit from corporate acquisitions?'; Shleifer & Vishny (2003) JFE; Savor & Lu (2009) JF (citations from memory)",
+  "data": [
+   "submissions.zip form S-4 (not S-4/A, not S-4MEF/S-4EF) filer CIK + filingDate",
+   "cik_map.parquet",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first S-4 on a seasoned (≥ 250 bars) liquid acquirer CIK in 365 d, event = first session after filing)",
+  "novelty": "AR_022 tested completed acquisitions (2.01, any payment) and AR_019 SEO prospectuses; this is the PAYMENT-METHOD mechanism at the registration stage — critic must judge whether it is a sub-cut of AR_022 (I lean different mechanism: stock currency = overvaluation signal). S-4 also covers debt exchange offers / holding-company reorgs (noise; exclude banks SIC 60-67? decide pre-count).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-21"
+ },
+ {
+  "id": "I062",
+  "slug": "delisting_notice_301",
+  "title": "Exchange deficiency / delisting notice (8-K Item 3.01, not co-filed with 2.01/5.01 merger paperwork) → under-performance (veto)",
+  "mechanism": "A listing-deficiency notice starts a clock that ends in delisting for many firms; index funds and mandate-constrained institutions must sell before delisting, and the notice also discloses distress (price < $1 cure, equity < minimum, late filings). Retail holders who ignore the terse notice lose to informed sellers. Persists via short-sale costs on distressed names.",
+  "source": "Macey, O'Hara & Pompilio (2008) JLE 'Down and out in the stock market: the law and economics of the delisting process'; Sanger & Peterson (1990) (citations from memory)",
+  "data": [
+   "submissions.zip 8-K items 3.01 + filingDate",
+   "cik_map.parquet",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (first non-merger 3.01 in 365 d, event = first liquid session after filing)",
+  "novelty": "grep 3.01/delisting notice → only AR_014 (NT late filing) mentions delisting as a consequence; 3.01 is the exchange's own notice — different event. Critic: pre-count with merger co-filings excluded (first-in-365 all-3.01 liquid MINE ≈ 340 before exclusion → may fall < 300); voluntary transfers between exchanges (NYSE→Nasdaq) also file 3.01 — exclude if separable.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-21"
  }
 ]

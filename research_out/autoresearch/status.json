@@ -1,13 +1,13 @@
 {
- "at": "2026-12-20 22:17",
- "studies": 36,
+ "at": "2026-12-21 22:12",
+ "studies": 37,
  "verdicts": {
   "NULL": 9,
-  "STOP": 27
+  "STOP": 28
  },
  "queue": {
-  "done": 36,
-  "rejected_by_critic": 19,
+  "done": 37,
+  "rejected_by_critic": 21,
   "merged": 1,
   "queued": 3
  },
@@ -15,36 +15,6 @@
  "verify_tests": 10,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-16 22:12",
-   "study": "ar_032_new_blockholder_13g",
-   "name": "AR_032_NEW_BLOCKHOLDER_13G",
-   "idea_id": "I054",
-   "question": "Does the first initial Schedule 13G (new passive ≥ 5 % blockholder) on a company in 365 days, filed OUTSIDE the Jan 15 – Feb 20 qualified-institution year-end wave, predict next-60-bar Book excess above the matched opportunity set (booster)?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_13G": "NULL"
-   },
-   "mine": {
-    "H1_13G": {
-     "delta": 0.451,
-     "p_block": 0.08098,
-     "years_sign": "6/9",
-     "n": 2441
-    }
-   },
-   "verify": {
-    "H1_13G": {
-     "delta": 0.676,
-     "p_block": 0.06239,
-     "alpha_j": 0.000668,
-     "years_sign": "6/9",
-     "n": 3031
-    }
-   },
-   "wealth": 0.00267,
-   "minutes": 2.6
-  },
   {
    "at": "2026-12-17 22:11",
    "study": "ar_033_no_news_reversal",
@@ -153,6 +123,35 @@
    "verify": null,
    "wealth": 0.00267,
    "minutes": 4.9
+  },
+  {
+   "at": "2026-12-21 22:12",
+   "study": "ar_038_poison_pill_303",
+   "name": "AR_038_POISON_PILL_303",
+   "idea_id": "I051",
+   "question": "After a company files an 8-K Item 3.03 (material modification to the rights of security holders; first in 365 d, merger-completion filings excluded), and in particular one with the item signature of a shareholder-rights-plan (poison pill) adoption (3.03 + 1.01, no debt/equity sale), does its stock, bought at the open after the first session following the filing, under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_ALL_303": "STOP",
+    "H2_PILL_LIKE": "STOP"
+   },
+   "mine": {
+    "H1_ALL_303": {
+     "delta": 0.062,
+     "p_block": 0.54929,
+     "years_sign": "4/9",
+     "n": 765
+    },
+    "H2_PILL_LIKE": {
+     "delta": 0.925,
+     "p_block": 0.83963,
+     "years_sign": "4/9",
+     "n": 345
+    }
+   },
+   "verify": null,
+   "wealth": 0.00267,
+   "minutes": 1.7
   }
  ]
 }
