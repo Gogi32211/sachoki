@@ -27,21 +27,21 @@ async function watchlistApiFetch(tickers) {
 const cx = (...args) => args.filter(Boolean).join(' ')
 
 const BUCKET_BORDER = {
-  BUY_READY:         'border-l-emerald-500',
+  BUY_READY:         'border-l-slate-400',
   WATCH_CLOSELY:     'border-l-amber-500',
   WAIT_CONFIRMATION: 'border-l-sky-500',
   TOO_LATE:          'border-l-orange-400',
   AVOID:             'border-l-rose-500',
 }
 const BUCKET_LABEL = {
-  BUY_READY:         'BUY READY',
+  BUY_READY:         'TOP SCORE',   // was 'BUY READY' — Ultra score does not rank (audit ρ −0.004); user ✅ 2026-12-22
   WATCH_CLOSELY:     'WATCH',
   WAIT_CONFIRMATION: 'WAIT',
   TOO_LATE:          'TOO LATE',
   AVOID:             'AVOID',
 }
 const BUCKET_CLASS = {
-  BUY_READY:         'bg-emerald-900/60 text-emerald-300 border-emerald-700/50',
+  BUY_READY:         'bg-slate-800/60 text-slate-200 border-slate-600/50',
   WATCH_CLOSELY:     'bg-amber-900/60   text-amber-300   border-amber-700/50',
   WAIT_CONFIRMATION: 'bg-sky-900/60     text-sky-300     border-sky-700/50',
   TOO_LATE:          'bg-orange-900/60  text-orange-300  border-orange-700/50',
@@ -813,8 +813,9 @@ function PrimarySetupCard({ setup, ctx, onOpenChart, onAddWL, onOpenNews }) {
         </div>
         <div className="flex flex-col items-end gap-1.5 shrink-0">
           <ActionChip bucket={setup.action_bucket} size="md" />
-          <span className="text-[10px] font-mono text-md-on-surface-var">
-            {setup.confidence}/10 confidence
+          <span className="text-[10px] font-mono text-md-on-surface-var/70"
+            title="Ranked by Ultra score only. The score did not predict returns in our audit (rank correlation −0.004), so it is not a buy signal or a probability.">
+            score {setup.ultra_score ?? '—'} · not a buy signal
           </span>
         </div>
       </div>

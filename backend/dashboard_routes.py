@@ -543,7 +543,7 @@ def _deterministic_setups(cards: list[dict]) -> list[dict]:
             "ticker":             c["ticker"],
             "category":           cat,
             "action_bucket":      bucket,
-            "confidence":         min(10, max(1, int(score / 10))),
+            "confidence":         None,   # removed 2026-12-22 (was score/10; Ultra score does not rank)
             "ultra_score":        round(score, 1),
             "band":               band,
             "why_selected":       reasons,
