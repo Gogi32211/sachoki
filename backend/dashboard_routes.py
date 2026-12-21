@@ -322,12 +322,12 @@ def dashboard_sector_heat():
     try:
         from sector_engine import get_sector_overview, SECTORS
         overview = get_sector_overview()
-        items = overview.get("sectors", []) if isinstance(overview, dict) else []
+        items = _sector_items(overview)
         for item in items:
             etf    = item.get("ticker", "")
             ret1d  = float(item.get("return_1d", 0) or 0)
             ret5d  = float(item.get("return_5d", 0) or 0)
-            rs     = float(item.get("rs_score", 0) or 0)
+            rs     = float((item.get("rs_ratio") or 100) - 100)
             hotness = ret1d * 0.5 + ret5d * 0.3 + rs * 0.2
             sectors.append({
                 "etf":       etf,
@@ -375,6 +375,15 @@ def dashboard_fresh_signals(limit: int = Query(30, ge=1, le=100)):
     return _store(f"fresh_signals_{limit}", payload)
 
 
+def _sector_items(overview) -> list:
+    """sector_engine.get_sector_overview() returns {"data": {"sectors": [...]}}; the dashboard used to read
+    overview["sectors"] and always got [] ("No sector data"). Fixed 2026-12-22 after the external review."""
+    if not isinstance(overview, dict):
+        return []
+    d = overview.get("data") if isinstance(overview.get("data"), dict) else overview
+    return [x for x in (d.get("sectors") or []) if x.get("return_1d") is not None]
+
+
 @router.get("/risk-alerts")
 def dashboard_risk_alerts():
     """Risk alerts from VIX spike, SPY trend, and extended movers."""
@@ -383,12 +392,14 @@ def dashboard_risk_alerts():
         return val
 
     alerts = []
+    checked = False
 
     # SPY via Massive snapshot
     try:
         from data_massive import get_snapshot
         spy = get_snapshot("SPY")
         if spy and spy.get("change_pct") is not None:
+            checked = True
             spy_chg = float(spy["change_pct"])
             if spy_chg < -3:
                 alerts.append({"type": "spy_selloff", "severity": "high",
@@ -401,8 +412,12 @@ def dashboard_risk_alerts():
 
     # VIX risk alert disabled 2026-05-30 (context-only; the ^VIX fetch looped/hung).
 
-    if not alerts:
-        alerts.append({"type": "ok", "severity": "low", "message": "No major risk signals detected"})
+    if not checked:                                   # a check that could not run is UNKNOWN, never OK (review 2026-12-22)
+        alerts.append({"type": "unknown", "severity": "medium",
+                       "message": "Risk status UNKNOWN — SPY snapshot unavailable; VIX check is disabled"})
+    elif not alerts:
+        alerts.append({"type": "ok", "severity": "low",
+                       "message": "SPY move within ±3 % today (only check run; VIX disabled)"})
 
     payload = {"alerts": alerts, "count": len(alerts)}
     return _store("risk_alerts", payload)
@@ -442,7 +457,7 @@ def dashboard_summary():
     try:
         from sector_engine import get_sector_overview
         overview  = get_sector_overview()
-        items     = overview.get("sectors", []) if isinstance(overview, dict) else []
+        items     = _sector_items(overview)
         leaders   = sorted(items, key=lambda s: float(s.get("return_1d", 0) or 0), reverse=True)
         summary["sector_leader"]  = leaders[0]["ticker"] if leaders else None
         summary["sector_laggard"] = leaders[-1]["ticker"] if leaders else None
@@ -736,7 +751,7 @@ def dashboard_ai_brief():
     try:
         from sector_engine import get_sector_overview, SECTORS
         overview = get_sector_overview()
-        items    = overview.get("sectors", []) if isinstance(overview, dict) else []
+        items    = _sector_items(overview)
         hot      = sorted(
             [s for s in items if float(s.get("return_1d", 0) or 0) > 0.5],
             key=lambda s: float(s.get("return_1d", 0) or 0), reverse=True
@@ -1514,13 +1529,13 @@ def dashboard_bootstrap(
     try:
         from sector_engine import get_sector_overview, SECTORS
         overview = get_sector_overview()
-        items = overview.get("sectors", []) if isinstance(overview, dict) else []
+        items = _sector_items(overview)
         sectors = []
         for item in items:
             etf   = item.get("ticker", "")
             ret1d = float(item.get("return_1d", 0) or 0)
             ret5d = float(item.get("return_5d", 0) or 0)
-            rs    = float(item.get("rs_score", 0) or 0)
+            rs    = float((item.get("rs_ratio") or 100) - 100)
             hotness = ret1d * 0.5 + ret5d * 0.3 + rs * 0.2
             sectors.append({
                 "etf":       etf,

@@ -1351,7 +1351,7 @@ const ALERT_CFG = {
 
 function RiskAlertsPanel({ alerts, loading }) {
   const list     = alerts?.alerts ?? []
-  const allClear = list.length === 0 || (list.length === 1 && list[0].type === 'ok')
+  const allClear = list.length === 1 && list[0].type === 'ok'   // empty / failed fetch ≠ all clear
 
   return (
     <Panel className="p-4">
@@ -1360,10 +1360,12 @@ function RiskAlertsPanel({ alerts, loading }) {
         <div className="flex flex-col gap-1.5">
           {[1, 2].map(i => <Skeleton key={i} h="h-8" />)}
         </div>
+      ) : !list.length ? (
+        <div className="text-xs text-amber-300/90">● Risk status UNKNOWN — alerts not loaded.</div>
       ) : allClear ? (
         <div className="flex items-center gap-2 text-xs text-md-positive">
           <span>✓</span>
-          <span>No critical risk alerts.</span>
+          <span title={list[0]?.message}>No critical risk alerts (SPY ±3 % check only).</span>
         </div>
       ) : (
         <div className="flex flex-col gap-1">
