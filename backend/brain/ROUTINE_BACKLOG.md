@@ -224,6 +224,13 @@ the user's explicit yes — put the question in the notes and skip to the next i
   23:50); daily_report.py / heartbeat.py also read the new "not answering after N probes — skip" line as a skip. Verified: dead
   port → 10 probes then skip (exit 0); live :8080 → passes first probe; the routine re-ran the loop at 19:29 (auto-close kept 10,
   auto-take 0 allocated — slots full; e1book + slotbook booked 12-16). The premarket flood itself is UI scope (notes).
+- [x] 2026-12-21 — **Critic pack showed a stale next-report date for one take and none for the rest** (found by the routine's
+  critic). Evidence: critic_pack.json CCSI "Next report ≈ 2026-11-04 … outside the 60-bar hold (to ≈ 2026-11-02). Last filed
+  2026-08-06" — the answer of catalyst_CCSI from the August position (valid_until 2026-11-08), picked by ticker with no date
+  check; the 7 other takes had next_report None (no request). Fix (brain/critic_pack.py, report-only): a catalyst answer is
+  used only while valid_until ≥ today; otherwise a fresh brain.answers.next_report() estimate on the SEC feed with the hold =
+  today + 87 calendar days. Verified on today's 8 takes: CCSI 2027-02-09, APOG 2027-01-06, others 2027-02-03..02-25, all inside
+  the hold. Today's critic verdicts were made on the old pack (none cited the report date); they stand.
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate

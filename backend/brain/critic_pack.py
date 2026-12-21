@@ -14,7 +14,7 @@ from brain.runlog import logged as _rl_logged
 
 import json
 import os
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
 REPORT = os.path.join(os.path.dirname(os.path.dirname(_DIR)), "reports", "brain_daily")
@@ -39,7 +39,29 @@ def build() -> dict:
     rules = [{"id": e["id"], "type": e["type"], "title": e.get("title"), "rule": (e.get("definition") or "")[:260]}
              for e in items if e.get("type") in ("law", "null", "discriminator") and e.get("status", "live") == "live"]
     drift = {r.get("setup"): r for r in _j(os.path.join(REPORT, "drift.json"), []) if isinstance(r, dict)}
-    reqs = {r.get("ticker"): r for r in _j(os.path.join(_DIR, "requests.json"), []) if r.get("kind") == "catalyst"}
+    today = date.today()
+    # only a catalyst answer still valid today — an old position's answer (e.g. CCSI's Aug-Nov hold) is stale
+    reqs = {r.get("ticker"): r for r in _j(os.path.join(_DIR, "requests.json"), [])
+            if r.get("kind") == "catalyst" and str(r.get("valid_until") or "") >= today.isoformat()}
+    try:
+        from brain import answers as _ans
+        feed, _ = _ans._feed()
+    except Exception:
+        _ans, feed = None, {}
+
+    def _next_report(tk):
+        """fresh estimate for a NEW take: hold = today .. today + 60 bars (≈ 87 calendar days)."""
+        if (reqs.get(tk) or {}).get("answer"):
+            return reqs[tk]["answer"]
+        if _ans is None or not feed.get(tk):
+            return None
+        nxt, how = _ans.next_report(feed.get(tk) or [], today)
+        if not nxt:
+            return None
+        end = today + timedelta(days=_ans.HOLD_CAL_DAYS)
+        inside = today <= nxt <= end
+        return (f"Next report ≈ {nxt.isoformat()} (estimate; {how}) — {'INSIDE' if inside else 'outside'} the "
+                f"60-bar hold if filled now (to ≈ {end.isoformat()}).")
     packs = []
     for d in decs:
         if d.get("action") != "take":
@@ -54,7 +76,7 @@ def build() -> dict:
             "strict_allocated": c.get("strict_allocated"), "gate_trace": c.get("gate_trace"),
             "headlines": [(f"{h.get('date')} · " if h.get("date") else "") + (h.get("headline") or "") for h in ((dos.get("news") or {}).get("headlines") or [])][:6],
             "insider_buys_180d": (dos.get("insider") or {}).get("buys_180d"),
-            "next_report": (reqs.get(tk) or {}).get("answer"),
+            "next_report": _next_report(tk),
             "report_age": {k: (dos.get("state") or {}).get(k) for k in ("days_since_report", "report_headline_d", "report_note")},
             "frame": {k: (dos.get("state") or {}).get(k) for k in ("frame_cov", "frame_note")},
         })
