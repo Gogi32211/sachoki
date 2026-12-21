@@ -2593,6 +2593,16 @@ export default function CodeCandleChart({
                     const f = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)
                     return <span key={h} className="mr-1.5">{h}d 80%: ${f(x.p80[0])}–${f(x.p80[1])} <span className="text-md-on-surface-var">({x.p80_pct[0]}/+{x.p80_pct[1]}%)</span></span>
                   })}
+                  {coneInfo.touch?.h?.['20'] && (() => {
+                    const T = coneInfo.touch.h
+                    const tip = ['20', '30'].map(h => T[h] && `${h}d touch: ` + ['10', '20', '30'].map(X => `↑+${X}% ${T[h][X].up}% · ↓−${X}% ${T[h][X].dn}%`).join(' | ')).filter(Boolean).join('\n')
+                      + `\nTOUCH_CAL_V1: calibrated ±1 pp for σ < 4 %/day${coneInfo.touch.warn ? '; THIS stock σ ≥ 4 %/day → may be off ±5 pp (era-dependent)' : ''}. Not a direction forecast.`
+                    return (
+                      <span className="ml-1 text-md-on-surface-var" title={tip}>
+                        20d touch ↑+20% <span className="text-emerald-300/90">{T['20']['20'].up}%</span> · ↓−20% <span className="text-rose-300/90">{T['20']['20'].dn}%</span>
+                        {coneInfo.touch.warn && <span className="ml-1 text-amber-300/90">⚠ ±5pp</span>}
+                      </span>)
+                  })()}
                 </span>))}
             {showGex && gexInfo && (gexInfo.available
               ? <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${

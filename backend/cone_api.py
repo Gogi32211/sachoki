@@ -72,7 +72,26 @@ def cone(ticker: str):
     summary = {h: {"p80": [by_h[h]["10"], by_h[h]["90"]], "p50": [by_h[h]["25"], by_h[h]["75"]], "median": by_h[h]["50"],
                    "p80_pct": [round((by_h[h]["10"] / last - 1) * 100, 1), round((by_h[h]["90"] / last - 1) * 100, 1)]}
                for h in (20, 30) if h in by_h}
+    touch = _touch(T, sig, vb)
     return {"ticker": ticker.upper(), "as_of": s.index[-1], "close": last, "sigma_daily_pct": round(sig * 100, 2),
             "vol_bucket": vb, "state": {"dd52_pct": round(dd * 100, 1), "above_sma200": bool(trend), "price_band": band},
             "method": methods, "validated_h": T["validated_h"], "path": path, "summary": summary,
-            "tables_built": T.get("built"), "seal": T.get("seal")}
+            "touch": touch, "tables_built": T.get("built"), "seal": T.get("seal")}
+
+
+def _touch(T: dict, sig: float, vb: int) -> dict | None:
+    """P(high touches +X % / low touches −X % within h sessions) — TOUCH_CAL_V1 (seal 725fb325367899b1) H1 PARTIAL:
+    ECE ≤ 1.2 pp, vol buckets 0-3 within ~1 pp; bucket 4 (σ ≥ 4 %/day) off by up to ±5 pp, sign varies by era → `warn`."""
+    tt = T.get("touch")
+    if not tt:
+        return None
+    grid = np.linspace(0, 1, tt["grid_n"])
+    out = {"warn": vb in tt["warn_vb"], "warn_pp": 5 if vb in tt["warn_vb"] else None, "seal": tt["seal"], "h": {}}
+    for h, byvb in tt["h"].items():
+        t = byvb[str(vb)]; s = sig * np.sqrt(int(h)); row = {}
+        for X in (10, 20, 30):
+            up = 1 - float(np.interp(np.log(1 + X / 100) / s, t["zmax"], grid))
+            dn = float(np.interp(np.log(1 - X / 100) / s, t["zmin"], grid))
+            row[str(X)] = {"up": round(up * 100, 1), "dn": round(dn * 100, 1)}
+        out["h"][h] = row
+    return out

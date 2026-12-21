@@ -79,5 +79,25 @@ for hz in [5, 10, 15, 20, 25, 30]:
             mk = m & (st == k)
             if mk.sum() >= 2000: t["C"][f"{v}_{k}"] = {"q": np.quantile(z[mk], QS).round(4).tolist(), "n": int(mk.sum())}
     tables["h"][str(hz)] = t; log("h", hz, len(el), "C cells", len(t["C"]))
+# --- touch tables (TOUCH_CAL_V1 seal 725fb325367899b1, method T_VB): quantile grid of sigma-normalised path max / min ---
+@njit(cache=False)
+def path_ext(el, hi, lo, hz):
+    mx = np.empty(len(el)); mn = np.empty(len(el))
+    for k in range(len(el)):
+        i = el[k]; a = -1e300; b = 1e300
+        for j in range(i + 1, i + hz + 1):
+            if hi[j] > a: a = hi[j]
+            if lo[j] < b: b = lo[j]
+        mx[k] = a; mn[k] = b
+    return mx, mn
+GRID = np.linspace(0, 1, 1001); tables["touch"] = {"grid_n": 1001, "seal": "725fb325367899b1", "validated_h": [20, 30],
+                                                   "warn_vb": [4], "h": {}}
+for hz in (20, 30):
+    el = np.flatnonzero(base & (ii + hz < ends_of)).astype(np.int64); mx, mn = path_ext(el, h, l, hz)
+    s_ = sig[el] * np.sqrt(hz); zmax = np.log(mx / c[el]) / s_; zmin = np.log(mn / c[el]) / s_; vb = VB[el]
+    tables["touch"]["h"][str(hz)] = {str(v): {"zmax": np.quantile(zmax[vb == v], GRID).round(4).tolist(),
+                                              "zmin": np.quantile(zmin[vb == v], GRID).round(4).tolist(), "n": int((vb == v).sum())}
+                                     for v in range(5)}
+    log("touch", hz, len(el))
 json.dump(tables, open(sys.argv[2], "w"))
 log("wrote", sys.argv[2])
