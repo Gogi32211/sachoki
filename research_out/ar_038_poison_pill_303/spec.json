@@ -1,0 +1,50 @@
+{
+ "name": "AR_038_POISON_PILL_303",
+ "sealed": "2026-12-21",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I051",
+ "question": "After a company files an 8-K Item 3.03 (material modification to the rights of security holders; first in 365 d, merger-completion filings excluded), and in particular one with the item signature of a shareholder-rights-plan (poison pill) adoption (3.03 + 1.01, no debt/equity sale), does its stock, bought at the open after the first session following the filing, under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "A poison pill (and most 3.03 rights modifications: reverse splits, senior preferred designations, charter changes) shifts value from outside holders to entrenched managers or senior claimants and kills the takeover option outsiders had priced; managers adopt it when they know the bid/activist threat and the firm's weakness. Outside holders, who read the governance change as boilerplate, lose to insiders' private benefits and informed sellers. Persists because governance effects are slow, diffuse and low-salience (Gompers-Ishii-Metrick).",
+ "source": "Malatesta & Walkling (1988) JFE; Ryngaert (1988) JFE 'The effect of poison pill securities on shareholder wealth'; Gompers, Ishii & Metrick (2003) QJE 'Corporate governance and equity prices' (citations from memory)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (8-K items, filingDate = public EDGAR date, current SIC)",
+  "data/cik_map.parquet = delist_v1 ref_tickers ticker→CIK (incl. delisted, static; same copy as AR_021..AR_030)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Trigger = filing date of an 8-K (not 8-K/A) with Item 3.03, the first 3.03 on the CIK in the prior 365 calendar days, SIC ≠ 6770, not co-filed with 2.01 or 5.01. Event d = the chain's first bar strictly after the filing date and ≤ filing date + 7 days, Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M); ≤ 1 event per chain per 21 sessions. H1_ALL_303 = all; H2_PILL_LIKE = trigger 8-K also has 1.01 and none of 1.02 / 2.03 / 3.02 (rights-agreement signature).",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_ALL_303": {
+    "side": -1,
+    "definition": "first-in-365 d 8-K Item 3.03 (no 2.01/5.01 co-filing), event = first liquid session after the filing date → veto"
+   },
+   "H2_PILL_LIKE": {
+    "side": -1,
+    "definition": "subset of H1 whose 8-K also carries Item 1.01 and none of 1.02/2.03/3.02 = shareholder-rights-plan adoption signature → veto"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "2af5e2327f3e8bedfd177e309f0193f6addc0e54bf044ec2cbd97e39c83521e8",
+ "events_sha256": "d23df21c6f222ef7532d0f5de916b0794d401f5206287f2fa7747c77043e93cf",
+ "contract": "PASS 2026-12-21 22:10 causality {'cut': '2010-06-30', 'full_before_cut': 900, 'until_before_cut': 900, 'only_full': 0, 'only_until': 0}",
+ "critic": "2026-12-21 ACCEPTED: grep poison/rights plan/3.03 across research_out SPEC/py → nothing sealed. Different from AR_013 activist 13D / AR_032 13G (blockholder entry) — this is management's defensive response; not a knob of any earlier arm. Pre-seal counts (features only, no outcome): H1 MINE 828 events / H2 MINE 367; VERIFY H1 ≈ 990 / H2 ≈ 336. Known caveats: 3.03 mixes pills with reverse splits / preferred designations / indentures (H1 heterogeneous, H2 = item-signature proxy, not text-verified); 2020 COVID NOL pills (VERIFY only); static SIC/CIK map. Filing-event family has many prior tries with 0 candidates — run accepted as the queue's top admissible idea. Same night I047 comment-letter release REJECTED (UPLOAD filingDate = staff letter date, public release date not in data → publication lag unknown) and I059 reverse-merger 5.06 REJECTED (≈10 liquid MINE events)."
+}
