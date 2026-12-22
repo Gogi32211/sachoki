@@ -1,0 +1,117 @@
+{
+ "artifact": "MASSIVE_1M_SETTLEMENT_M90_RESULT_V1",
+ "status": "FROZEN",
+ "recorded": "2026-12-22",
+ "governing": [
+  "MASSIVE_1M_SETTLEMENT_INCREMENTAL_STABILITY_V1 3db71977c83452fa",
+  "AMENDMENT_1 5922c691bf2f6757",
+  "AMENDMENT_2 1c92f0188345e266",
+  "AMENDMENT_3 d8431be2af6d62af"
+ ],
+ "ESTIMAND": "I_s(90) = R(V_s,90 -> V_s,120), frozen 3-vector on the frozen 476 cohort (raw 503 report-only)",
+ "authorized_by": "user 2026-12-22 ('ki, gaakete V90->V120 shedareba'); V120 capture authorized the same day ('ki, gaushvi V120 chamotvirtva'); no paid call made by this computation",
+ "code": "backend/massive_settlement_m90_eval.py",
+ "SESSIONS": {
+  "2026-08-24": {
+   "lower": "2026-08-24__V90__20261122T000532Z",
+   "upper": "2026-08-24__V120__20261222T052311Z",
+   "I_frozen_476": {
+    "minute_key_revision_rate": 0.0,
+    "common_bar_OHLCV_revision_rate": 0.0,
+    "p95_relative_close_revision": 0.0,
+    "support": {
+     "minute_keys_union": 194500,
+     "symmetric_difference": 0,
+     "added": 0,
+     "removed": 0,
+     "common": 194500,
+     "changed": 0,
+     "securities_changed": 0,
+     "rel_close_max": 0.0,
+     "rel_close_median": 0.0
+    }
+   },
+   "SESSION_RESULT": "EXACT ZERO (0,0,0) \u2014 passes the per-session rule"
+  },
+  "2026-08-20": {
+   "SESSION_RESULT": "NOT_TESTABLE \u2014 base V91 missed (AMENDMENT_3)"
+  },
+  "2026-08-21": {
+   "SESSION_RESULT": "NOT_TESTABLE \u2014 base V90 missed (AMENDMENT_3)"
+  }
+ },
+ "n_sessions": "1 of 3 registered",
+ "M90_VERDICT": "SESSION_PASS_1_OF_3 \u2014 the frozen PASS rule requires exact zero on ALL THREE sessions; two are NOT_TESTABLE (missed base vintages), so M=90 is NOT QUALIFIED by this rung. No extrapolation.",
+ "PERMITTED_CLAIM": "for session 2026-08-24, the 90-day vintage showed NO change in minute membership and NO OHLCV revision over the following 30 calendar days (frozen 476 cohort); the V90 and V120 payloads are byte-identical uncompressed (all 503)",
+ "FORBIDDEN_CLAIM": [
+  "M=90 qualifies",
+  "the vendor is frozen from 90 days onward",
+  "08-20 / 08-21 passed"
+ ],
+ "CONTRACT": {
+  "top_level_schema_same": true,
+  "adjusted_true": true,
+  "source_same": true,
+  "session_same": true,
+  "securities_set_same": true,
+  "massive_ticker_same": true,
+  "per_security_schema_same": true
+ },
+ "CONTRACT_OK": true,
+ "VINTAGE_INTEGRITY": {
+  "V90": {
+   "manifest_payload_digest": "0a00ceaf406e7293b7bdac137faf3f939d2e3edf6920dca383f56fcc4c8c60f7",
+   "sha256_uncompressed": "c2491db6632389f89c2f10b1988cd01810be146c60ba8859489ae8833d1e097b",
+   "rows": 205455,
+   "observed": 503,
+   "unobserved": 0,
+   "truncated": [],
+   "digest_match": true
+  },
+  "V120": {
+   "manifest_payload_digest": "d5729ac2799ec7302022eb87801f52bcf6248432beffee123044b2aed448fe3d",
+   "sha256_uncompressed": "c2491db6632389f89c2f10b1988cd01810be146c60ba8859489ae8833d1e097b",
+   "rows": 205455,
+   "observed": 503,
+   "unobserved": 0,
+   "truncated": [],
+   "digest_match": true
+  }
+ },
+ "COHORT_MAPPING": {
+  "lineage_securities": 503,
+  "distinct_keys": 503,
+  "in_cohort_tickers": 476,
+  "in_cohort_keys": 476,
+  "payload_tickers_not_in_lineage": [],
+  "cohort_file": "backend/massive_new_family_runtime/FORWARD_COHORT_476_security_key_v1.txt",
+  "cohort_digest": "2d1ec872dcf74df4"
+ },
+ "RAW_503_REPORT_ONLY": {
+  "I": {
+   "minute_key_revision_rate": 0.0,
+   "common_bar_OHLCV_revision_rate": 0.0,
+   "p95_relative_close_revision": 0.0,
+   "support": {
+    "minute_keys_union": 205455,
+    "symmetric_difference": 0,
+    "added": 0,
+    "removed": 0,
+    "common": 205455,
+    "changed": 0,
+    "securities_changed": 0,
+    "rel_close_max": 0.0,
+    "rel_close_median": 0.0
+   }
+  },
+  "byte_identical_uncompressed": true
+ },
+ "NEXT_RUNG_FACTS": {
+  "M=120": "2026-08-24: R(V120 -> V150), V150 due 2027-01-21 (paid, authorize on the day); 08-20 / 08-21 remain NOT_TESTABLE on every later rung (AMENDMENT_3)",
+  "note": "no rung can now qualify on all three registered sessions; whether to keep capturing 08-24 or register a new qualification branch is a user decision"
+ },
+ "FORWARD_EVIDENCE": "CLOSED",
+ "FORWARD_Y": "UNEXPOSED",
+ "Y_EXPOSED": 0,
+ "digest_of_body_without_this_field": "e1e935e7748ca7e3"
+}
