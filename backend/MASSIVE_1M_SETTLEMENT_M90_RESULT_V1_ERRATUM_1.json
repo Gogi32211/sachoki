@@ -1,0 +1,67 @@
+{
+ "artifact": "MASSIVE_1M_SETTLEMENT_M90_RESULT_V1_ERRATUM_1",
+ "status": "FROZEN",
+ "recorded": "2026-12-22",
+ "class": "CORRECTION RECORD \u2014 the frozen M90 result is NOT rewritten; this record supersedes only its NEXT_RUNG_FACTS.note",
+ "amends": {
+  "parent": "MASSIVE_1M_SETTLEMENT_M90_RESULT_V1",
+  "parent_digest": "e1e935e7748ca7e3",
+  "parent_not_rewritten": true
+ },
+ "WRONG_STATEMENT": "NEXT_RUNG_FACTS.note: 'no rung can now qualify on all three registered sessions'",
+ "CORRECTION": "AMENDMENT_3 makes NOT_TESTABLE only a rung whose BASE vintage was missed. Rungs whose two vintages are still in the future remain testable on all three sessions. M=150 = R(V150 -> V180) (08-20: V151 -> V181) can still qualify on 3/3.",
+ "RUNG_STATUS": {
+  "M=60": "1/3 tested (08-24 PASS); 08-20 / 08-21 NOT_TESTABLE (V91 / V90 missed 2026-11-19)",
+  "M=90": "1/3 tested (08-24 PASS); 08-20 / 08-21 NOT_TESTABLE (base V91 / V90 missed)",
+  "M=120": "08-20 / 08-21 NOT_TESTABLE \u2014 base V121 (08-20) and V120 (08-21), both due 2026-12-19, were NOT captured (see LATENESS); 08-24 R(V120 -> V150) testable 2027-01-21",
+  "M=150": "TESTABLE on all three: 08-20 R(V151 -> V181), 08-21 R(V150 -> V180), 08-24 R(V150 -> V180); all three available after 2027-02-20",
+  "M=180": "TESTABLE on all three if V180/V181 and V210/V211 are captured on time"
+ },
+ "LATENESS": {
+  "what": "2026-08-20 V121 and 2026-08-21 V120 were due 2026-12-19 (UTC) and were NOT captured; found 2026-12-22 by listing ~/MASSIVE_DATA/settlement_vintages (it holds no 08-20 / 08-21 vintage after V61 / V60). The assistant's reminder listed only 08-24 V120.",
+  "rule_applied": "AMENDMENT_3: no late capture, never substitute; the M=120 rung for 08-20 / 08-21 is NOT_TESTABLE (missed, not failed)"
+ },
+ "CALL_CALENDAR_REMAINING": [
+  {
+   "date_utc": "2027-01-18",
+   "session": "2026-08-20",
+   "vintage": "V151"
+  },
+  {
+   "date_utc": "2027-01-18",
+   "session": "2026-08-21",
+   "vintage": "V150"
+  },
+  {
+   "date_utc": "2027-01-21",
+   "session": "2026-08-24",
+   "vintage": "V150"
+  },
+  {
+   "date_utc": "2027-02-17",
+   "session": "2026-08-20",
+   "vintage": "V181"
+  },
+  {
+   "date_utc": "2027-02-17",
+   "session": "2026-08-21",
+   "vintage": "V180"
+  },
+  {
+   "date_utc": "2027-02-20",
+   "session": "2026-08-24",
+   "vintage": "V180"
+  }
+ ],
+ "decided_by": "user 2026-12-22 (pasted recommendation): continue the sealed study toward M=150 on all three sessions; no new branch now",
+ "UNCHANGED": [
+  "the exact-zero pass rule per session",
+  "the 30-day verification horizon",
+  "every paid call needs separate explicit authorization on the day",
+  "no late capture"
+ ],
+ "FORWARD_EVIDENCE": "CLOSED",
+ "FORWARD_Y": "UNEXPOSED",
+ "Y_EXPOSED": 0,
+ "digest_of_body_without_this_field": "62f0e330489a3cf6"
+}
