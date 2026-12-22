@@ -4,7 +4,7 @@ H = os.path.dirname(os.path.abspath(__file__)); RO = os.path.dirname(H)
 SEAL = hashlib.sha256(open(f"{H}/spec.json", "rb").read()).hexdigest()[:16]; assert SEAL == sys.argv[1], SEAL
 sys.path.insert(0, f"{RO}/rth_vol10_v1")
 import numpy as np
-from common import load, sub8_ok, outcome, run, excess, arms, stats, table_md, log
+from rv10_common import load, sub8_ok, outcome, run, excess, arms, stats, table_md, log
 bk = load()
 pool = sub8_ok(bk, guard=True); log("sub-8 pool", int(pool.sum()))
 band = np.where(bk.c_px >= 3, 2, np.where(bk.c_px >= 1, 1, 0))

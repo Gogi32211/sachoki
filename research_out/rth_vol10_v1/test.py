@@ -4,7 +4,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 SEAL = hashlib.sha256(open(f"{H}/spec.json", "rb").read()).hexdigest()[:16]; assert SEAL == sys.argv[1], SEAL
 sys.path.insert(0, H)
 import numpy as np
-from common import load, run, table_md, log
+from rv10_common import load, run, table_md, log
 bk = load()
 pool = bk.ok.copy()
 R = bk.R2                                                                     # Book21 R2 (15 bp) on bk.ok
