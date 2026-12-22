@@ -1,0 +1,30 @@
+{
+  "name": "RTH_VOL10_SUB8_V1",
+  "sealed": "2026-12-22",
+  "protocol": "v3-style, own measuring unit for the sub-$8 universe (Book21 exit mechanics, next-open entry, higher cost) + user's 5-line plan of 2026-12-22",
+  "question": "Same question as RTH_VOL10_V1 in the cheap universe Book21 excludes: as-traded close $0.50-$8, 20d dollar volume >= $1M. Does regular-session volume >= 10x the previous session's raise the next-open Book21-exit result?",
+  "data": {
+    "frame": "Book21 stitched 1D frame (bars, as-traded close c_px, ends_of, bad-print window, Russell recon), 2022-01-03 .. 2026-10-28",
+    "features": "research_out/rth_vol10_v1/data/svol.parquet (shared, features.py of RTH_VOL10_V1)",
+    "knowable": "as RTH_VOL10_V1"
+  },
+  "pool": "0.50 <= as-traded close < 8 AND close x avg_vol_20d >= 1e6 AND finite ATR% AND 61 bars ahead or ended series (Book2.1 rule) AND no Russell recon day AND no bad-print window AND a session row with finite rth_ratio",
+  "features": "as RTH_VOL10_V1 (rth_ratio, db_ratio, close_ratio)",
+  "arms": "as RTH_VOL10_V1 (RTH10, five bands, ALL10, AHDEP10, RTHCONF10, ORDINARY)",
+  "outcome": {
+    "R": "trail_v2 (same exit as Book21) with cost S = 0.50 % per side (decides); S = 0.15 % reported",
+    "A3_decides": "R minus the mean R of the same date x price band (<$1 / $1-3 / $3-8, as-traded) x ATR-% quintile x 20d dollar-volume quintile cell over the pool (quintiles cut on the pool)",
+    "descriptive": ["raw R mean / median / up %", "M = R minus same-day pool mean", "run without the bad-print guard"]
+  },
+  "windows": {"MINE": ["2022-01-03", "2024-12-31"], "VERIFY": ["2025-01-02", "2025-12-31"], "HOLDOUT": ["2026-01-02", "2026-10-28"],
+              "purge": "event date >= lo and its 60-bar horizon ends <= hi; POOLED = union"},
+  "tests": {
+    "H1": {"arm": "RTH10", "side": 1, "claim": "booster"},
+    "H2": {"arm": "AHDEP10", "side": -1, "claim": "veto"},
+    "k": 2, "alpha": 0.025
+  },
+  "first_test": "MINE (2022-24) A3 mean on the claimed side < +0.10 pp -> STOP for that hypothesis",
+  "bar": "identical to RTH_VOL10_V1 (pooled >= +0.19, block bound at 0.025, >= 200 days, >= 100 tickers, >= 80 events, VERIFY sign, HOLDOUT sign if >= 80, H1 plateau RTH_10_20 and RTH_20_50)",
+  "caveat": "1m-archive delisted coverage (C) is partial; survivor check by src B vs C reported. Cheap names: spreads exceed 0.5 % often; the 0.15 % run is an upper bound.",
+  "seed": 20261124
+}

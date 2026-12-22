@@ -1,0 +1,47 @@
+{
+  "name": "RTH_VOL10_V1",
+  "sealed": "2026-12-22",
+  "protocol": "v3 measuring unit (Book21 exit, next-open entry) + user's 5-line plan of 2026-12-22 (thresholds below are the user's)",
+  "question": "Does a bar whose REGULAR-SESSION volume is >= 10x the previous session's regular-session volume raise the Book21 result of a position entered at the next open (liquid universe, as-traded close >= $8)?",
+  "data": {
+    "frame": "Book21 stitched 1D frame, first 2022-01-03, last 2026-10-28, price_basis traded",
+    "features": "research_out/rth_vol10_v1/data/svol.parquet (features.py): 1m-archive session split B (listed) + C (delisted); joined on (sym, d) with rows_of('sym')",
+    "knowable": "RTH volume at 16:00 (13:00 half days), AH by 20:00 of day t; entry open t+1"
+  },
+  "pool": "bk.ok (Book21 liquid: as-traded close >= 8, 20d $vol >= 3M, finite ATR, 61 bars or ended series, no Russell recon, no bad-print window) AND a session row with finite rth_ratio on day t",
+  "features": {
+    "rth_ratio": "RTH volume t / RTH volume of the previous session (1m store)",
+    "db_ratio": "frame volume t / frame volume t-1 (same series) = the app's existing all-session V-ratio",
+    "close_ratio": "db_ratio x (1 - ah_pct) = the ratio known at the close (same as the app chip)"
+  },
+  "arms": {
+    "RTH10": "rth_ratio >= 10",
+    "bands": {"RTH_5_10": [5, 10], "RTH_10_20": [10, 20], "RTH_20_50": [20, 50], "RTH_50_100": [50, 100], "RTH_100_up": [100, null]},
+    "ALL10": "db_ratio >= 10 (existing all-session V x10)",
+    "AHDEP10": "db_ratio >= 10 AND close_ratio < 10 (crossed only after the close)",
+    "RTHCONF10": "db_ratio >= 10 AND close_ratio >= 10",
+    "ORDINARY": "rth_ratio < 2"
+  },
+  "outcome": {
+    "R": "Book21 trail_v2 return %, entry open t+1 + 15 bp, hard 15 %, trail clip(12 x ATR%, 15, 60), 60 bars",
+    "A3_decides": "R minus the mean R of the same date x price band ($8-21 / 21-89 / >=89, as-traded) x ATR-% quintile x 20d dollar-volume quintile cell, over the whole pool (quintiles cut on the pool)",
+    "descriptive": ["raw R mean / median / up %", "M = R minus same-day pool mean", "Book21 A2"]
+  },
+  "windows": {"MINE": ["2022-01-03", "2024-12-31"], "VERIFY": ["2025-01-02", "2025-12-31"], "HOLDOUT": ["2026-01-02", "2026-10-28"],
+              "purge": "bk.in_window: event date >= lo and its 60-bar horizon ends <= hi; POOLED = union of the three"},
+  "tests": {
+    "H1": {"arm": "RTH10", "side": 1, "claim": "booster"},
+    "H2": {"arm": "AHDEP10", "side": -1, "claim": "veto (AH-dependent V x10 under-performs its matched cell)"},
+    "k": 2, "alpha": 0.025
+  },
+  "first_test": "MINE (2022-24) A3 mean on the claimed side < +0.10 pp -> STOP for that hypothesis (numbers still reported)",
+  "bar": {
+    "SUPPORTED": "first test passed AND pooled A3 claimed-side mean >= +0.19 AND block bound (mean block 20 d) beyond 0 at alpha 0.025 AND >= 200 event days AND >= 100 tickers AND >= 80 events AND VERIFY (2025) mean on the claimed side AND HOLDOUT (2026) on the claimed side when it has >= 80 events (else reported) AND, for H1, bands RTH_10_20 and RTH_20_50 both on the claimed side in the pooled A3 (plateau)",
+    "WEAK": "pooled claimed-side mean >= +0.095 and day-cluster bound beyond 0",
+    "NULL": "otherwise",
+    "bands_rule": "a band with < 80 pooled events is 'not evaluated'"
+  },
+  "descriptive": ["per window x arm table (n, days, tickers, raw mean/median/up, A3, M, A2)", "years", "price bands", "src B vs C (delisted) A3 of the pool and arms", "join match rate per year", "contrast RTHCONF10 - AHDEP10", "ah_pct >= 0.9 subset of ALL10"],
+  "companion": "RTH_VOL10_SUB8_V1 (sub-$8 universe) is sealed separately and judged independently",
+  "seed": 20261124
+}
