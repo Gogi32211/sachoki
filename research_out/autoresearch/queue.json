@@ -1120,8 +1120,10 @@
   "side": "H1 +1 (spinco's first Book21-eligible session ≥ 21 bars after its chain start, first 10-12B on the CIK, chain start within 180 d after the 10-12B)",
   "novelty": "grep spin/10-12B/S-4 → only stitched_seam_audit (data audit). Critic to check: liquid MINE count may be < 300 (≈ 30-60 spinoffs/yr); 10-12B also used by non-spin registrations (exclude CIKs with a 424B IPO prospectus); event timing must use chain start, not the 10-12B date.",
   "priority": 1,
-  "status": "queued",
-  "created": "2026-12-21"
+  "status": "rejected_by_critic",
+  "created": "2026-12-21",
+  "updated": "2026-12-22",
+  "critic": "2026-12-22 REJECTED: features-only count = 50 liquid spin-offs 2004-12 (chain start ≤ 365 d after the 10-12B, ≥ 21 bars) << 300 → sure STOP."
  },
  {
   "id": "I061",
@@ -1138,7 +1140,8 @@
   "novelty": "AR_022 tested completed acquisitions (2.01, any payment) and AR_019 SEO prospectuses; this is the PAYMENT-METHOD mechanism at the registration stage — critic must judge whether it is a sub-cut of AR_022 (I lean different mechanism: stock currency = overvaluation signal). S-4 also covers debt exchange offers / holding-company reorgs (noise; exclude banks SIC 60-67? decide pre-count).",
   "priority": 2,
   "status": "queued",
-  "created": "2026-12-21"
+  "created": "2026-12-21",
+  "critic_precount": "2026-12-22 features-only count, first S-4 in 365 d, 2004-12, liquid, seasoned ≥ 250 bars: 480 non-financial / 418 days + 180 financial (SIC 60-67) / 166 days → testable; judge payment-method vs AR_022 before the build."
  },
  {
   "id": "I062",
@@ -1155,6 +1158,42 @@
   "novelty": "grep 3.01/delisting notice → only AR_014 (NT late filing) mentions delisting as a consequence; 3.01 is the exchange's own notice — different event. Critic: pre-count with merger co-filings excluded (first-in-365 all-3.01 liquid MINE ≈ 340 before exclusion → may fall < 300); voluntary transfers between exchanges (NYSE→Nasdaq) also file 3.01 — exclude if separable.",
   "priority": 2,
   "status": "queued",
-  "created": "2026-12-21"
+  "created": "2026-12-21",
+  "critic_precount": "2026-12-22 features-only count, 3.01 without 2.01/5.01, 2004-12, liquid: 325 events (281 non-financial); excluding exchange transfers would probably drop it < 300 → marginal."
+ },
+ {
+  "id": "I063",
+  "slug": "salience_theory",
+  "title": "Salience-theory value ST: past month return distorted toward the days that stood out from the market",
+  "mechanism": "Salient thinkers extrapolate a stock's past month but over-weight the days on which it stood out most from the market (Bordalo-Gennaioli-Shleifer). Buyers drawn by salient upsides overpay and lose to slower arbitrageurs/liquidity providers; holders scared by salient downsides sell too low to patient buyers. Persists because the distortion is a perception bias renewed every month, and is strongest where shorting and arbitrage are costly.",
+  "source": "Cosemans & Frehen (2021) JFE 140, 460-483 'Salience theory and stock prices: Empirical evidence' (existence, ST idea and results web-checked 2026-12-22: https://econpapers.repec.org/RePEc:eee:jfinec:v:140:y:2021:i:2:p:460-483); Bordalo, Gennaioli & Shleifer (2013) 'Salience and asset prices' (https://www.nber.org/papers/w18708.pdf). Exact formula and θ = 0.1, δ = 0.7 are from memory, NOT web-verified",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+  ],
+  "side": "H1 top decile −1 (veto), H2 bottom decile +1 (booster), within R21 × MAX21 cells",
+  "novelty": "grep salience/salient/prospect/coskew across research_out SPEC/py/LEDGER -> only the word 'low-salience' in filing studies; the salience-weighted return distortion was never tested",
+  "priority": 1,
+  "status": "done",
+  "created": "2026-12-22",
+  "critic": "2026-12-22 ACCEPTED after pre-seal redesign (event counts only, no outcomes). Raw ST deciles: top held 66 % of AR_002 MAX_TOP (45 % after an R21-only sort) = would have been a MAX re-run -> triple sort (ST deciles within R21 x MAX21 quintile cells). After it (share of the earlier arm's 2004-12 events in ST top / bottom decile, 10 % = random): MAX_TOP 17.6 / 8.8 %, TUG_TOP 12.5 / 12.4 %, TUG_BOTTOM 9.0 / 16.4 %, RSJ_TOP 13.9 / 5.5 %, RSJ_BOTTOM 5.6 / 21.9 %, LTR, LH <= 12.4 %, no-news / news losers <= 16.8 %. Risks: the paper horizon is 1 month and its effect is strongest in small illiquid stocks, here 60 bars and liquid >= $8 (bias to NULL); the conditional sort removes the part of ST shared with MAX.",
+  "study": "ar_039_salience_theory",
+  "seal": "7da9b55e1f4e8bbc",
+  "updated": "2026-12-22 22:12",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I064",
+  "slug": "prospect_theory_value",
+  "title": "Prospect-theory value TK of the stock's long-run monthly return distribution",
+  "mechanism": "Investors mentally represent a stock by the distribution of its past monthly returns and value it with loss aversion and probability weighting (narrow framing). Stocks whose history looks attractive (high TK: positive skew, few losses) are bid up by such buyers, who lose to arbitrageurs; unattractive histories are neglected and sold too low. Persists because the representation changes slowly and the trade is slow and needs shorting.",
+  "source": "Barberis, Mukherjee & Wang (2016) RFS 29, 3068-3107 'Prospect Theory and Stock Returns: An Empirical Test' (web-checked 2026-12-22: https://ideas.repec.org/a/oup/rfinst/v29y2016i11p3068-3107..html; US + a majority of 46 other markets)",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+  ],
+  "side": "H1 top decile −1 (veto), H2 bottom decile +1 (booster)",
+  "novelty": "grep prospect theory → only a citation in AR_012 (capital gains overhang = reference PRICE, not the return distribution). Critic: the paper uses 60 months but bars start 2003-09 → 60-month MINE only from late 2008; fix the window from data coverage pre-seal; check overlap with AR_009 LTR, AR_012, AR_002, AR_039 (condition on past return if > 25 %).",
+  "priority": 1,
+  "status": "queued",
+  "created": "2026-12-22"
  }
 ]

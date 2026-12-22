@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-37 studies · {'NULL': 9, 'STOP': 28} · queue {'done': 37, 'rejected_by_critic': 21, 'merged': 1, 'queued': 3} · alpha wealth 0.00267 (start 0.025) · VERIFY tests 10
+38 studies · {'NULL': 9, 'STOP': 29} · queue {'done': 38, 'rejected_by_critic': 22, 'merged': 1, 'queued': 3} · alpha wealth 0.00267 (start 0.025) · VERIFY tests 10
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-22 22:12 | ar_039_salience_theory | Holding the 21-day return and the maximum daily return (MAX) fixed, does the salience-theo | STOP | H1_ST_TOP -0.174/0.0102; H2_ST_BOTTOM -0.244/0.9986 |  |
 | 2026-12-21 22:12 | ar_038_poison_pill_303 | After a company files an 8-K Item 3.03 (material modification to the rights of security ho | STOP | H1_ALL_303 0.062/0.54929; H2_PILL_LIKE 0.925/0.83963 |  |
 | 2026-12-20 22:17 | ar_036_friday_evening_8k | Among liquid non-earnings 8-K event days, does an 8-K accepted after the close before a we | STOP | H1_BREAK 0.014/0.53649 |  |
 | 2026-12-19 22:11 | ar_035_lazy_prices_10k_size | Does a large year-over-year change in the size of a company's complete 10-K submission (to | STOP | H1_CHANGER 0.763/0.9926; H2_SAME 0.325/0.27095 |  |
@@ -107,6 +108,8 @@
 | I057 | done | Signed intraday jump variation (good minus bad realised semivariance from 1h bars, 21 d) → | 3 |
 | I058 | done | Non-earnings 8-K accepted on a Friday (or pre-holiday) after 16:00 ET → under-performance  | 2 |
 | I059 | rejected_by_critic | Change in shell-company status (8-K Item 5.06, reverse merger) → under-performance (veto) | 3 |
-| I060 | queued | Spun-off company (Form 10-12B registrant) after its first liquid month → out-performance ( | 1 |
+| I060 | rejected_by_critic | Spun-off company (Form 10-12B registrant) after its first liquid month → out-performance ( | 1 |
 | I061 | queued | Acquirer registering shares for a stock-financed acquisition (first S-4 in 365 d) → under- | 2 |
 | I062 | queued | Exchange deficiency / delisting notice (8-K Item 3.01, not co-filed with 2.01/5.01 merger  | 2 |
+| I063 | done | Salience-theory value ST: past month return distorted toward the days that stood out from  | 1 |
+| I064 | queued | Prospect-theory value TK of the stock's long-run monthly return distribution | 1 |

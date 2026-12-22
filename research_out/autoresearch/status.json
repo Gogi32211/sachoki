@@ -1,13 +1,13 @@
 {
- "at": "2026-12-21 22:12",
- "studies": 37,
+ "at": "2026-12-22 22:12",
+ "studies": 38,
  "verdicts": {
   "NULL": 9,
-  "STOP": 28
+  "STOP": 29
  },
  "queue": {
-  "done": 37,
-  "rejected_by_critic": 21,
+  "done": 38,
+  "rejected_by_critic": 22,
   "merged": 1,
   "queued": 3
  },
@@ -15,35 +15,6 @@
  "verify_tests": 10,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-17 22:11",
-   "study": "ar_033_no_news_reversal",
-   "name": "AR_033_NO_NEWS_REVERSAL",
-   "idea_id": "I055",
-   "question": "Does a fresh entry into the daily bottom decile of 5-day return predict next-60-bar Book excess differently when NO issuer filing (8-K/10-Q/10-K/6-K/20-F/40-F) appeared in the prior 7 days (reversal booster) versus WITH a filing (continuation veto)?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_NONEWS": "STOP",
-    "H2_NEWS": "STOP"
-   },
-   "mine": {
-    "H1_NONEWS": {
-     "delta": 0.181,
-     "p_block": 0.03699,
-     "years_sign": "6/9",
-     "n": 94330
-    },
-    "H2_NEWS": {
-     "delta": 0.145,
-     "p_block": 0.83983,
-     "years_sign": "5/9",
-     "n": 43674
-    }
-   },
-   "verify": null,
-   "wealth": 0.00267,
-   "minutes": 1.8
-  },
   {
    "at": "2026-12-18 23:07",
    "study": "ar_034_signed_jump_variation",
@@ -152,6 +123,35 @@
    "verify": null,
    "wealth": 0.00267,
    "minutes": 1.7
+  },
+  {
+   "at": "2026-12-22 22:12",
+   "study": "ar_039_salience_theory",
+   "name": "AR_039_SALIENCE_THEORY",
+   "idea_id": "I063",
+   "question": "Holding the 21-day return and the maximum daily return (MAX) fixed, does the salience-theory value ST — how much the past month's return is distorted by over-weighting the days that stood out most from the market — rank next-60-bar Book excess: top decile (salient upsides) under-performs, bottom decile (salient downsides) out-performs?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_ST_TOP": "STOP",
+    "H2_ST_BOTTOM": "STOP"
+   },
+   "mine": {
+    "H1_ST_TOP": {
+     "delta": -0.174,
+     "p_block": 0.0102,
+     "years_sign": "7/9",
+     "n": 455592
+    },
+    "H2_ST_BOTTOM": {
+     "delta": -0.244,
+     "p_block": 0.9986,
+     "years_sign": "2/9",
+     "n": 505934
+    }
+   },
+   "verify": null,
+   "wealth": 0.00267,
+   "minutes": 1.8
   }
  ]
 }
