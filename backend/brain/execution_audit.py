@@ -137,6 +137,14 @@ def snapshot() -> dict:
     return {"ledger_orders": len(orders), "new": new}
 
 
+def ledger_start() -> str:
+    """First day this ledger recorded an order from a pending file — the start of the complete order history (log-sourced
+    rows carry the log's own, possibly earlier, timestamp and are not counted)."""
+    days = [str(o["seen"])[:10] for o in _j(LEDGER, {}).get("orders", {}).values()
+            if o.get("seen") and str(o.get("src", "")).startswith("pending")]
+    return min(days) if days else "unknown"
+
+
 # ───────────────────────────── audit ─────────────────────────────
 def _trades(book: str) -> tuple[list, list]:
     P = BOOKS[book]
@@ -334,7 +342,7 @@ def run(write: bool = True) -> dict:
     doc = {"built": dt.datetime.now().isoformat(timespec="seconds"), "bars_max_date": Bk.max_date,
            "expectations_built": X._load().get("built"), "ledger": snap,
            "order_history_note": "pending.py deletes expired orders; history = this module's ledger (from first run "
-                                 + dt.date.today().isoformat() + ") + the paper-loop log. auto-take errored 2026-08-03..10-22 "
+                                 + ledger_start() + ") + the paper-loop log. auto-take errored 2026-08-03..10-22 "
                                    "(\"'list' object has no attribute 'get'\"), so no pullback order was resolved live before 10-23.",
            "fill_by_setup": fill_rows, "orders": orders, "trades": trades, "summary": summ}
     if write:

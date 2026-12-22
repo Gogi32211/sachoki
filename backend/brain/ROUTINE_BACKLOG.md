@@ -231,6 +231,11 @@ the user's explicit yes — put the question in the notes and skip to the next i
   used only while valid_until ≥ today; otherwise a fresh brain.answers.next_report() estimate on the SEC feed with the hold =
   today + 87 calendar days. Verified on today's 8 takes: CCSI 2027-02-09, APOG 2027-01-06, others 2027-02-03..02-25, all inside
   the hold. Today's critic verdicts were made on the old pack (none cited the report date); they stand.
+- [x] 2026-12-22 — **Execution audit said its order history starts today** (found by the routine). Evidence:
+  execution_audit.json `order_history_note` read "ledger (from first run 2026-12-22)": the code printed date.today(), while the
+  ledger's first pending-file order is from 2026-10-24, so every daily report claimed a one-day history. Fix
+  (brain/execution_audit.py, report-only text): new `ledger_start()` = earliest `seen` among orders recorded from a pending file.
+  Verified: full audit re-run → "(from first run 2026-10-24)"; fill / trade numbers use the same code as before.
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate

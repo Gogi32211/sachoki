@@ -82,6 +82,9 @@ the loop's clock time never changes a fill price — the order of the steps (loo
    `{"date": "<today>", "kind": "<health|fix|backlog|observation>", "text": "<one sentence, Georgian>"}`
    for everything you checked, fixed or found. Then re-run step 1 so the notes are in notes.json.
 5. **Publish** to the dashboard (it holds no numbers in its page; only its data files change):
+   (tool names since 2026-12-22, when ArtifactData / Artifact are absent: `mcp__claude-artifacts__upload_asset` for the files,
+   `db_list` + `db_write` for the datasets documents, `db_get` for the check, `delete_asset` for old blobs;
+   slug = the `slug` that `get_artifact` returns for the dashboard link.)
    - upload each of the 9 files in reports/brain_daily/ (summary, history, health, positions, decisions, closed,
      notes, compare, band .json — compare feeds the 📘 STRICT vs 📗 FULL block, band the 📏 "is this normal?" block:
      the 2004-21 band from brain/band.py with both books' paths; data/brain_band.json is static, rebuild only with
