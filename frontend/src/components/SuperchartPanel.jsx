@@ -1665,8 +1665,29 @@ const ROWS = [
   {
     key: 'vol',
     label: 'VOL',
-    getSigs: (b) => b.vol ?? [],
-    chipCls: () => 'bg-pink-900 text-pink-300 font-bold',
+    // 📊 AH suffix (2026-12-22, user ✅): 1D volume includes pre-market + after-hours, close is the 16:00 close. "AH" = the ratio
+    // known at 16:00 (pre-market + regular) was below the chip's threshold — after-hours made it. "AH90" = > 90 % of the day's
+    // volume after the close. backend/session_volume.py (1m, 2022 →); chip thresholds and colours of plain chips unchanged.
+    getSigs: (b) => (b.vol ?? []).map((s) => {
+      const sv = b.svol; const th = parseInt(s, 10)
+      if (!sv || !th) return s
+      const born = sv[8] != null && sv[8] < th
+      return born || (sv[3] ?? 0) > 0.9 ? `${s} AH${(sv[3] ?? 0) > 0.9 ? '90' : ''}` : s
+    }),
+    sigTitle: (s, b) => {
+      const sv = b?.svol
+      if (!sv) return ''
+      const [pm, rth, ah, ahp, , , rr, ahpx, rc] = sv
+      const f = (x) => (x >= 1e6 ? `${(x / 1e6).toFixed(2)}M` : x >= 1e3 ? `${(x / 1e3).toFixed(0)}K` : `${x}`)
+      const th = parseInt(s, 10)
+      return `მოცულობა სესიებად: პრემარკეტი ${f(pm)} · რეგულარული ${f(rth)} · დახურვის შემდეგ ${f(ah)} (${(ahp * 100).toFixed(1)}%)\n` +
+        `16:00-ზე ცნობილი შეფარდება: ${rc != null ? `${rc}×` : '—'}${rc != null && rc < th ? ` — ${th}× ზღვარი მხოლოდ დახურვის შემდეგ გადაიკვეთა` : ''}\n` +
+        `რეგულარული სესია წინა რეგულარულთან: ${rr != null ? `${rr}×` : '—'}` +
+        (ahpx != null ? `\nდახურვის შემდეგ ფასი: ${ahpx >= 0 ? '+' : ''}${(ahpx * 100).toFixed(1)}%` : '') +
+        `\nდღიური მოცულობა მოიცავს after-hours-ს, დახურვა — არა. შემდეგი დღის გახსნამდე ეს უკვე საჯაროა.`
+    },
+    chipCls: (s) => (s.endsWith('AH90') ? 'bg-purple-900 text-purple-200 font-bold'
+      : s.endsWith('AH') ? 'bg-orange-900 text-orange-200 font-bold' : 'bg-pink-900 text-pink-300 font-bold'),
   },
   {
     key: 'vabs',

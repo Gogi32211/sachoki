@@ -7874,6 +7874,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _qbox_attach(result, ticker)
         except Exception:
             log.debug("quiet box attach skipped", exc_info=True)
+        # 📊 session volume (2026-12-22, user ✅): PM / RTH / AH split of the bar's volume — VOL chip gets "AH" when the ratio known at
+        # 16:00 was below the chip's threshold (1D volume includes after-hours, close does not). backend/session_volume.py.
+        try:
+            from session_volume import attach_bars as _svol_attach
+            _svol_attach(result, ticker)
+        except Exception:
+            log.debug("session volume attach skipped", exc_info=True)
         # 🧩 STRUCT (2026-12-06, user "es axali signalebi momwons … tableshi erti xazi"): the Superchart 🧩 Struct marks — ▭ base exit,
         # △ triangle break, ╲ sloped pivot line, same direction within 3 bars (STRUCT v2, causal = TradingView '261206 Structure
         # Confluence') — backend/struct_signals.py, nightly store data/struct_signals.parquet (live when the store is older). Display only.

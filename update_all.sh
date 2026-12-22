@@ -460,6 +460,12 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
     echo "──── ⏱ 15m/1H/4H bar store from 1m  ($(date '+%T')) ────"
     ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && set -o pipefail && nice -n 15 .venv/bin/python intraday_bars_cache.py --workers 4 | tail -4 ) \
       || echo "  ⚠ 15m/1H/4H bar store update failed (research store stays one night behind)"
+    # ── 📊 session volume split (2026-12-22, user ✅): PM / RTH / AH volume per daily bar from the fresh 1m — the 1D volume includes
+    # after-hours while the close does not, so the Superchart VOL chip gets "AH" / "AH90" (backend/session_volume.py). Current +
+    # previous year files only (~3-4 min, 6 workers); research store on QUANT_RESEARCH + data/session_volume.parquet. Non-fatal.
+    echo "──── 📊 session volume split  ($(date '+%T')) ────"
+    ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && set -o pipefail && nice -n 15 .venv/bin/python session_volume.py build --workers 6 2>&1 | tail -1 ) \
+      || echo "  ⚠ session volume split failed (yesterday's stays)"
   else
     echo "  (archive top-up skipped — QUANT_RESEARCH volume not mounted)"
   fi
