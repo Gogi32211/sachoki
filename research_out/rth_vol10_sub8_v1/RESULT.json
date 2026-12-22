@@ -1,0 +1,923 @@
+{
+ "name": "RTH_VOL10_SUB8_V1",
+ "pool_n": 744128,
+ "tables": {
+  "MINE": {
+   "RTH10": {
+    "n": 2887,
+    "days": 685,
+    "tickers": 1118,
+    "raw_mean": -5.914,
+    "raw_median": -15.5,
+    "up": 14.3,
+    "A3": -0.035,
+    "A3_median": -2.696,
+    "M": -2.886
+   },
+   "RTH_5_10": {
+    "n": 3001,
+    "days": 678,
+    "tickers": 1260,
+    "raw_mean": -2.878,
+    "raw_median": -15.5,
+    "up": 20.0,
+    "A3": 1.007,
+    "A3_median": -3.156,
+    "M": -0.087
+   },
+   "RTH_10_20": {
+    "n": 1054,
+    "days": 532,
+    "tickers": 681,
+    "raw_mean": -3.683,
+    "raw_median": -15.5,
+    "up": 18.7,
+    "A3": 1.415,
+    "A3_median": -2.321,
+    "M": -0.577
+   },
+   "RTH_20_50": {
+    "n": 663,
+    "days": 421,
+    "tickers": 479,
+    "raw_mean": -6.915,
+    "raw_median": -15.5,
+    "up": 13.4,
+    "A3": -1.066,
+    "A3_median": -3.407,
+    "M": -3.826
+   },
+   "RTH_50_100": {
+    "n": 323,
+    "days": 261,
+    "tickers": 272,
+    "raw_mean": -5.209,
+    "raw_median": -15.5,
+    "up": 14.9,
+    "A3": 0.218,
+    "A3_median": -2.758,
+    "M": -2.343
+   },
+   "RTH_100_up": {
+    "n": 847,
+    "days": 502,
+    "tickers": 469,
+    "raw_mean": -8.174,
+    "raw_median": -15.5,
+    "up": 9.3,
+    "A3": -1.128,
+    "A3_median": -2.773,
+    "M": -5.228
+   },
+   "ALL10": {
+    "n": 2827,
+    "days": 682,
+    "tickers": 1125,
+    "raw_mean": -5.344,
+    "raw_median": -15.5,
+    "up": 15.1,
+    "A3": 0.237,
+    "A3_median": -2.923,
+    "M": -2.428
+   },
+   "AHDEP10": {
+    "n": 171,
+    "days": 98,
+    "tickers": 156,
+    "raw_mean": 1.674,
+    "raw_median": -15.5,
+    "up": 25.1,
+    "A3": 4.993,
+    "A3_median": -5.925,
+    "M": 4.189
+   },
+   "RTHCONF10": {
+    "n": 2656,
+    "days": 679,
+    "tickers": 1077,
+    "raw_mean": -5.795,
+    "raw_median": -15.5,
+    "up": 14.5,
+    "A3": -0.069,
+    "A3_median": -2.798,
+    "M": -2.854
+   },
+   "ORDINARY": {
+    "n": 367893,
+    "days": 735,
+    "tickers": 2061,
+    "raw_mean": -2.017,
+    "raw_median": -15.5,
+    "up": 25.9,
+    "A3": 0.522,
+    "A3_median": -3.961,
+    "M": 0.682
+   },
+   "ALL10_AH90": {
+    "n": 32,
+    "days": 32,
+    "tickers": 28,
+    "raw_mean": 7.597,
+    "raw_median": -15.5,
+    "up": 34.4,
+    "A3": 11.745,
+    "A3_median": 0.0,
+    "M": 9.217
+   },
+   "POOL": {
+    "n": 402696,
+    "days": 738,
+    "tickers": 2074,
+    "raw_mean": -2.06,
+    "raw_median": -15.5,
+    "up": 25.7,
+    "A3": 0.529,
+    "A3_median": -3.928,
+    "M": 0.641
+   }
+  },
+  "VERIFY": {
+   "RTH10": {
+    "n": 1642,
+    "days": 198,
+    "tickers": 862,
+    "raw_mean": -0.21,
+    "raw_median": -15.5,
+    "up": 14.1,
+    "A3": -3.586,
+    "A3_median": -6.454,
+    "M": -4.334
+   },
+   "RTH_5_10": {
+    "n": 1370,
+    "days": 198,
+    "tickers": 840,
+    "raw_mean": -0.52,
+    "raw_median": -15.5,
+    "up": 20.7,
+    "A3": -3.251,
+    "A3_median": -5.737,
+    "M": -4.514
+   },
+   "RTH_10_20": {
+    "n": 529,
+    "days": 180,
+    "tickers": 417,
+    "raw_mean": -2.784,
+    "raw_median": -15.5,
+    "up": 18.1,
+    "A3": -5.22,
+    "A3_median": -5.286,
+    "M": -6.771
+   },
+   "RTH_20_50": {
+    "n": 374,
+    "days": 163,
+    "tickers": 296,
+    "raw_mean": 0.488,
+    "raw_median": -15.5,
+    "up": 16.6,
+    "A3": -4.129,
+    "A3_median": -6.315,
+    "M": -4.062
+   },
+   "RTH_50_100": {
+    "n": 186,
+    "days": 123,
+    "tickers": 168,
+    "raw_mean": 28.713,
+    "raw_median": -15.5,
+    "up": 10.2,
+    "A3": 27.737,
+    "A3_median": -5.179,
+    "M": 27.191
+   },
+   "RTH_100_up": {
+    "n": 553,
+    "days": 188,
+    "tickers": 396,
+    "raw_mean": -7.948,
+    "raw_median": -15.5,
+    "up": 9.9,
+    "A3": -12.192,
+    "A3_median": -9.306,
+    "M": -12.791
+   },
+   "ALL10": {
+    "n": 1701,
+    "days": 197,
+    "tickers": 844,
+    "raw_mean": -0.459,
+    "raw_median": -15.5,
+    "up": 13.6,
+    "A3": -3.113,
+    "A3_median": -6.258,
+    "M": -4.54
+   },
+   "AHDEP10": {
+    "n": 146,
+    "days": 95,
+    "tickers": 127,
+    "raw_mean": -7.915,
+    "raw_median": -15.5,
+    "up": 8.9,
+    "A3": -7.283,
+    "A3_median": -6.001,
+    "M": -10.232
+   },
+   "RTHCONF10": {
+    "n": 1555,
+    "days": 196,
+    "tickers": 803,
+    "raw_mean": 0.241,
+    "raw_median": -15.5,
+    "up": 14.1,
+    "A3": -2.721,
+    "A3_median": -6.258,
+    "M": -4.006
+   },
+   "ORDINARY": {
+    "n": 128819,
+    "days": 244,
+    "tickers": 1864,
+    "raw_mean": 4.719,
+    "raw_median": -15.5,
+    "up": 32.0,
+    "A3": 0.037,
+    "A3_median": -4.646,
+    "M": 0.429
+   },
+   "ALL10_AH90": {
+    "n": 80,
+    "days": 60,
+    "tickers": 73,
+    "raw_mean": -9.692,
+    "raw_median": -15.5,
+    "up": 8.8,
+    "A3": -7.473,
+    "A3_median": -4.842,
+    "M": -11.296
+   },
+   "POOL": {
+    "n": 142924,
+    "days": 247,
+    "tickers": 1877,
+    "raw_mean": 4.604,
+    "raw_median": -15.5,
+    "up": 31.4,
+    "A3": -0.023,
+    "A3_median": -4.72,
+    "M": 0.32
+   }
+  },
+  "HOLDOUT": {
+   "RTH10": {
+    "n": 1422,
+    "days": 156,
+    "tickers": 756,
+    "raw_mean": -5.51,
+    "raw_median": -15.5,
+    "up": 13.2,
+    "A3": -0.079,
+    "A3_median": -4.385,
+    "M": -2.737
+   },
+   "RTH_5_10": {
+    "n": 1039,
+    "days": 153,
+    "tickers": 701,
+    "raw_mean": -4.933,
+    "raw_median": -15.5,
+    "up": 18.1,
+    "A3": -0.969,
+    "A3_median": -4.62,
+    "M": -2.336
+   },
+   "RTH_10_20": {
+    "n": 413,
+    "days": 136,
+    "tickers": 321,
+    "raw_mean": -5.572,
+    "raw_median": -15.5,
+    "up": 15.5,
+    "A3": -1.087,
+    "A3_median": -5.158,
+    "M": -2.88
+   },
+   "RTH_20_50": {
+    "n": 323,
+    "days": 132,
+    "tickers": 276,
+    "raw_mean": -7.824,
+    "raw_median": -15.5,
+    "up": 13.9,
+    "A3": -1.797,
+    "A3_median": -4.404,
+    "M": -4.679
+   },
+   "RTH_50_100": {
+    "n": 172,
+    "days": 102,
+    "tickers": 148,
+    "raw_mean": -8.015,
+    "raw_median": -15.5,
+    "up": 9.9,
+    "A3": -3.234,
+    "A3_median": -4.786,
+    "M": -4.861
+   },
+   "RTH_100_up": {
+    "n": 514,
+    "days": 146,
+    "tickers": 363,
+    "raw_mean": -3.168,
+    "raw_median": -15.5,
+    "up": 12.1,
+    "A3": 2.867,
+    "A3_median": -3.524,
+    "M": -0.691
+   },
+   "ALL10": {
+    "n": 1481,
+    "days": 159,
+    "tickers": 735,
+    "raw_mean": -6.98,
+    "raw_median": -15.5,
+    "up": 12.2,
+    "A3": -1.342,
+    "A3_median": -4.332,
+    "M": -4.083
+   },
+   "AHDEP10": {
+    "n": 217,
+    "days": 108,
+    "tickers": 166,
+    "raw_mean": -11.163,
+    "raw_median": -15.5,
+    "up": 7.4,
+    "A3": -6.069,
+    "A3_median": -6.24,
+    "M": -7.592
+   },
+   "RTHCONF10": {
+    "n": 1264,
+    "days": 155,
+    "tickers": 679,
+    "raw_mean": -6.262,
+    "raw_median": -15.5,
+    "up": 13.0,
+    "A3": -0.531,
+    "A3_median": -4.058,
+    "M": -3.48
+   },
+   "ORDINARY": {
+    "n": 103186,
+    "days": 191,
+    "tickers": 1735,
+    "raw_mean": -1.762,
+    "raw_median": -15.5,
+    "up": 25.2,
+    "A3": 0.428,
+    "A3_median": -6.077,
+    "M": 0.467
+   },
+   "ALL10_AH90": {
+    "n": 153,
+    "days": 90,
+    "tickers": 119,
+    "raw_mean": -12.498,
+    "raw_median": -15.5,
+    "up": 6.5,
+    "A3": -6.783,
+    "A3_median": -5.524,
+    "M": -8.764
+   },
+   "POOL": {
+    "n": 113965,
+    "days": 193,
+    "tickers": 1755,
+    "raw_mean": -1.836,
+    "raw_median": -15.5,
+    "up": 24.9,
+    "A3": 0.447,
+    "A3_median": -5.988,
+    "M": 0.422
+   }
+  },
+  "POOLED": {
+   "RTH10": {
+    "n": 5951,
+    "days": 1039,
+    "tickers": 1780,
+    "raw_mean": -4.243,
+    "raw_median": -15.5,
+    "up": 14.0,
+    "A3": -1.025,
+    "A3_median": -3.921,
+    "M": -3.25
+   },
+   "RTH_5_10": {
+    "n": 5410,
+    "days": 1029,
+    "tickers": 1898,
+    "raw_mean": -2.676,
+    "raw_median": -15.5,
+    "up": 19.8,
+    "A3": -0.451,
+    "A3_median": -3.957,
+    "M": -1.64
+   },
+   "RTH_10_20": {
+    "n": 1996,
+    "days": 848,
+    "tickers": 1149,
+    "raw_mean": -3.836,
+    "raw_median": -15.5,
+    "up": 17.9,
+    "A3": -0.861,
+    "A3_median": -3.708,
+    "M": -2.695
+   },
+   "RTH_20_50": {
+    "n": 1360,
+    "days": 716,
+    "tickers": 888,
+    "raw_mean": -5.095,
+    "raw_median": -15.5,
+    "up": 14.4,
+    "A3": -2.082,
+    "A3_median": -4.398,
+    "M": -4.094
+   },
+   "RTH_50_100": {
+    "n": 681,
+    "days": 486,
+    "tickers": 509,
+    "raw_mean": 3.347,
+    "raw_median": -15.5,
+    "up": 12.3,
+    "A3": 6.862,
+    "A3_median": -3.87,
+    "M": 5.088
+   },
+   "RTH_100_up": {
+    "n": 1914,
+    "days": 836,
+    "tickers": 884,
+    "raw_mean": -6.764,
+    "raw_median": -15.5,
+    "up": 10.2,
+    "A3": -3.252,
+    "A3_median": -4.055,
+    "M": -6.195
+   },
+   "ALL10": {
+    "n": 6009,
+    "days": 1038,
+    "tickers": 1761,
+    "raw_mean": -4.364,
+    "raw_median": -15.5,
+    "up": 14.0,
+    "A3": -1.1,
+    "A3_median": -4.061,
+    "M": -3.434
+   },
+   "AHDEP10": {
+    "n": 534,
+    "days": 301,
+    "tickers": 411,
+    "raw_mean": -6.164,
+    "raw_median": -15.5,
+    "up": 13.5,
+    "A3": -2.859,
+    "A3_median": -6.001,
+    "M": -4.541
+   },
+   "RTHCONF10": {
+    "n": 5475,
+    "days": 1030,
+    "tickers": 1690,
+    "raw_mean": -4.189,
+    "raw_median": -15.5,
+    "up": 14.0,
+    "A3": -0.929,
+    "A3_median": -3.908,
+    "M": -3.326
+   },
+   "ORDINARY": {
+    "n": 599898,
+    "days": 1170,
+    "tickers": 2838,
+    "raw_mean": -0.527,
+    "raw_median": -15.5,
+    "up": 27.1,
+    "A3": 0.402,
+    "A3_median": -4.461,
+    "M": 0.591
+   },
+   "ALL10_AH90": {
+    "n": 265,
+    "days": 182,
+    "tickers": 208,
+    "raw_mean": -9.225,
+    "raw_median": -15.5,
+    "up": 10.6,
+    "A3": -4.754,
+    "A3_median": -5.018,
+    "M": -7.357
+   },
+   "POOL": {
+    "n": 659585,
+    "days": 1178,
+    "tickers": 2857,
+    "raw_mean": -0.577,
+    "raw_median": -15.5,
+    "up": 26.8,
+    "A3": 0.395,
+    "A3_median": -4.442,
+    "M": 0.534
+   }
+  }
+ },
+ "tests": {
+  "H1": {
+   "arm": "RTH10",
+   "side": 1,
+   "first_test_MINE_A3": -0.035,
+   "STOP": true,
+   "conditions": {
+    "first_test": false,
+    "pooled_v3": false,
+    "n>=80": true,
+    "verify_sign": false,
+    "holdout_sign": false,
+    "plateau": false
+   },
+   "pooled": {
+    "n": 5951,
+    "days": 1039,
+    "tickers": 1780,
+    "raw_mean": -4.243,
+    "raw_median": -15.5,
+    "up": 14.0,
+    "mkt_mean": -1.025,
+    "block_bound": -3.291,
+    "day_bound": -2.938,
+    "years_sign": "2/5",
+    "max_year_share": 0.827
+   },
+   "years": {
+    "2022": {
+     "A3": 2.028,
+     "n": 972
+    },
+    "2023": {
+     "A3": 0.435,
+     "n": 949
+    },
+    "2024": {
+     "A3": -2.572,
+     "n": 966
+    },
+    "2025": {
+     "A3": -3.586,
+     "n": 1642
+    },
+    "2026": {
+     "A3": -0.079,
+     "n": 1422
+    }
+   },
+   "verdict": "STOP"
+  },
+  "H2": {
+   "arm": "AHDEP10",
+   "side": -1,
+   "first_test_MINE_A3": 4.993,
+   "STOP": true,
+   "conditions": {
+    "first_test": false,
+    "pooled_v3": false,
+    "n>=80": true,
+    "verify_sign": true,
+    "holdout_sign": true
+   },
+   "pooled": {
+    "n": 534,
+    "days": 301,
+    "tickers": 411,
+    "raw_mean": -6.164,
+    "raw_median": -15.5,
+    "up": 13.5,
+    "mkt_mean": -2.859,
+    "block_bound": 1.764,
+    "day_bound": -0.232,
+    "years_sign": "3/5",
+    "max_year_share": 0.499
+   },
+   "years": {
+    "2022": {
+     "A3": 0.567,
+     "n": 33
+    },
+    "2023": {
+     "A3": 11.517,
+     "n": 95
+    },
+    "2024": {
+     "A3": -6.023,
+     "n": 43
+    },
+    "2025": {
+     "A3": -7.283,
+     "n": 146
+    },
+    "2026": {
+     "A3": -6.069,
+     "n": 217
+    }
+   },
+   "verdict": "STOP"
+  }
+ },
+ "src": {
+  "B": {
+   "POOL": {
+    "n": 560110,
+    "days": 1123,
+    "tickers": 2473,
+    "raw_mean": -0.41,
+    "raw_median": -15.5,
+    "up": 26.8,
+    "A3": 0.368,
+    "A3_median": -4.56,
+    "M": 0.596
+   },
+   "RTH10": {
+    "n": 5215,
+    "days": 1014,
+    "tickers": 1556,
+    "raw_mean": -4.223,
+    "raw_median": -15.5,
+    "up": 13.6,
+    "A3": -1.074,
+    "A3_median": -4.004,
+    "M": -3.344
+   },
+   "AHDEP10": {
+    "n": 495,
+    "days": 278,
+    "tickers": 380,
+    "raw_mean": -6.407,
+    "raw_median": -15.5,
+    "up": 12.9,
+    "A3": -3.23,
+    "A3_median": -6.235,
+    "M": -4.709
+   }
+  },
+  "C": {
+   "POOL": {
+    "n": 99475,
+    "days": 1156,
+    "tickers": 411,
+    "raw_mean": -1.52,
+    "raw_median": -15.5,
+    "up": 26.7,
+    "A3": 0.55,
+    "A3_median": -3.768,
+    "M": 0.182
+   },
+   "RTH10": {
+    "n": 736,
+    "days": 519,
+    "tickers": 229,
+    "raw_mean": -4.39,
+    "raw_median": -15.5,
+    "up": 17.0,
+    "A3": -0.677,
+    "A3_median": -3.471,
+    "M": -2.58
+   },
+   "AHDEP10": {
+    "n": 39,
+    "days": 32,
+    "tickers": 31,
+    "raw_mean": -3.092,
+    "raw_median": -15.5,
+    "up": 20.5,
+    "A3": 1.853,
+    "A3_median": -4.588,
+    "M": -2.415
+   }
+  }
+ },
+ "price_bands": {
+  "0": {
+   "RTH10": {
+    "n": 771,
+    "days": 488,
+    "tickers": 495,
+    "raw_mean": -6.256,
+    "raw_median": -15.5,
+    "up": 11.2,
+    "A3": -1.163,
+    "A3_median": 0.0,
+    "M": -5.931
+   },
+   "AHDEP10": {
+    "n": 73,
+    "days": 67,
+    "tickers": 64,
+    "raw_mean": -9.426,
+    "raw_median": -15.5,
+    "up": 8.2,
+    "A3": -5.388,
+    "A3_median": -1.595,
+    "M": -7.787
+   },
+   "ALL10": {
+    "n": 761,
+    "days": 486,
+    "tickers": 482,
+    "raw_mean": -6.115,
+    "raw_median": -15.5,
+    "up": 11.0,
+    "A3": -1.426,
+    "A3_median": 0.0,
+    "M": -5.925
+   }
+  },
+  "1": {
+   "RTH10": {
+    "n": 2719,
+    "days": 904,
+    "tickers": 1100,
+    "raw_mean": -3.921,
+    "raw_median": -15.5,
+    "up": 12.0,
+    "A3": -1.26,
+    "A3_median": -4.507,
+    "M": -3.207
+   },
+   "AHDEP10": {
+    "n": 252,
+    "days": 168,
+    "tickers": 201,
+    "raw_mean": -6.768,
+    "raw_median": -15.5,
+    "up": 11.9,
+    "A3": -3.272,
+    "A3_median": -6.748,
+    "M": -5.158
+   },
+   "ALL10": {
+    "n": 2761,
+    "days": 889,
+    "tickers": 1074,
+    "raw_mean": -4.096,
+    "raw_median": -15.5,
+    "up": 11.9,
+    "A3": -1.246,
+    "A3_median": -4.611,
+    "M": -3.342
+   }
+  },
+  "2": {
+   "RTH10": {
+    "n": 2461,
+    "days": 926,
+    "tickers": 1239,
+    "raw_mean": -3.969,
+    "raw_median": -15.5,
+    "up": 17.1,
+    "A3": -0.723,
+    "A3_median": -4.668,
+    "M": -2.457
+   },
+   "AHDEP10": {
+    "n": 209,
+    "days": 141,
+    "tickers": 193,
+    "raw_mean": -4.298,
+    "raw_median": -15.5,
+    "up": 17.2,
+    "A3": -1.477,
+    "A3_median": -6.708,
+    "M": -2.664
+   },
+   "ALL10": {
+    "n": 2487,
+    "days": 919,
+    "tickers": 1249,
+    "raw_mean": -4.126,
+    "raw_median": -15.5,
+    "up": 17.2,
+    "A3": -0.839,
+    "A3_median": -4.788,
+    "M": -2.774
+   }
+  }
+ },
+ "join_rate_by_year": {
+  "2022": 0.715,
+  "2023": 0.802,
+  "2024": 0.839,
+  "2025": 0.873,
+  "2026": 0.906
+ },
+ "cost_15bp_POOLED": {
+  "RTH10": {
+   "n": 5951,
+   "days": 1039,
+   "tickers": 1780,
+   "raw_mean": -3.552,
+   "raw_median": -15.15,
+   "up": 14.6,
+   "A3": -0.978,
+   "A3_median": -4.09,
+   "M": -3.249
+  },
+  "AHDEP10": {
+   "n": 534,
+   "days": 301,
+   "tickers": 411,
+   "raw_mean": -5.722,
+   "raw_median": -15.15,
+   "up": 13.7,
+   "A3": -3.006,
+   "A3_median": -6.278,
+   "M": -4.793
+  },
+  "ALL10": {
+   "n": 6009,
+   "days": 1038,
+   "tickers": 1761,
+   "raw_mean": -3.705,
+   "raw_median": -15.15,
+   "up": 14.5,
+   "A3": -1.088,
+   "A3_median": -4.248,
+   "M": -3.467
+  },
+  "ORDINARY": {
+   "n": 599898,
+   "days": 1170,
+   "tickers": 2838,
+   "raw_mean": 0.178,
+   "raw_median": -15.15,
+   "up": 28.0,
+   "A3": 0.413,
+   "A3_median": -4.526,
+   "M": 0.604
+  }
+ },
+ "no_badprint_guard_POOLED": {
+  "RTH10": {
+   "n": 6399,
+   "days": 1043,
+   "tickers": 1808,
+   "raw_mean": -4.164,
+   "raw_median": -15.5,
+   "up": 13.6,
+   "A3": -0.811,
+   "A3_median": -3.921,
+   "M": -3.236
+  },
+  "AHDEP10": {
+   "n": 556,
+   "days": 308,
+   "tickers": 424,
+   "raw_mean": -6.257,
+   "raw_median": -15.5,
+   "up": 13.3,
+   "A3": -3.008,
+   "A3_median": -5.988,
+   "M": -4.641
+  },
+  "ALL10": {
+   "n": 6444,
+   "days": 1043,
+   "tickers": 1785,
+   "raw_mean": -4.232,
+   "raw_median": -15.5,
+   "up": 13.6,
+   "A3": -0.878,
+   "A3_median": -4.028,
+   "M": -3.374
+  },
+  "POOL": {
+   "n": 663305,
+   "days": 1178,
+   "tickers": 2859,
+   "raw_mean": -0.574,
+   "raw_median": -15.5,
+   "up": 26.7,
+   "A3": 0.384,
+   "A3_median": -4.454,
+   "M": 0.522
+  }
+ },
+ "pool_no_guard_n": 910426,
+ "seal": "e32e1d4c4d38e014"
+}
