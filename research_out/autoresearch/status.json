@@ -1,49 +1,20 @@
 {
- "at": "2026-12-22 22:12",
- "studies": 38,
+ "at": "2026-12-23 22:12",
+ "studies": 39,
  "verdicts": {
-  "NULL": 9,
+  "NULL": 10,
   "STOP": 29
  },
  "queue": {
-  "done": 38,
+  "done": 39,
   "rejected_by_critic": 22,
   "merged": 1,
-  "queued": 3
+  "queued": 2
  },
- "alpha_wealth": 0.00267,
- "verify_tests": 10,
+ "alpha_wealth": 0.002136,
+ "verify_tests": 11,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-18 23:07",
-   "study": "ar_034_signed_jump_variation",
-   "name": "AR_034_SIGNED_JUMP_VARIATION",
-   "idea_id": "I057",
-   "question": "Holding the 21-session intraday return fixed (day quintile of Σ21 intraday log return), does the relative signed jump variation RSJ = (good − bad realised semivariance)/(total) from 1h bins rank next-60-bar Book excess: top decile (variance from upside jumps = lottery) under-performs, bottom decile (variance from downside jumps) out-performs?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_RSJ_TOP": "STOP",
-    "H2_RSJ_BOTTOM": "STOP"
-   },
-   "mine": {
-    "H1_RSJ_TOP": {
-     "delta": -0.089,
-     "p_block": 0.19396,
-     "years_sign": "5/9",
-     "n": 446119
-    },
-    "H2_RSJ_BOTTOM": {
-     "delta": -0.195,
-     "p_block": 0.9836,
-     "years_sign": "3/9",
-     "n": 459179
-    }
-   },
-   "verify": null,
-   "wealth": 0.00267,
-   "minutes": 1.9
-  },
   {
    "at": "2026-12-19 22:11",
    "study": "ar_035_lazy_prices_10k_size",
@@ -152,6 +123,43 @@
    "verify": null,
    "wealth": 0.00267,
    "minutes": 1.8
+  },
+  {
+   "at": "2026-12-23 22:12",
+   "study": "ar_040_prospect_theory_value",
+   "name": "AR_040_PROSPECT_THEORY_VALUE",
+   "idea_id": "I064",
+   "question": "Holding the past 36-month return fixed, does the prospect-theory value TK of a stock's monthly return history rank next-60-bar Book excess: top decile (history looks attractive) under-performs, bottom decile (history looks unattractive) out-performs?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_TK_HIGH": "NULL",
+    "H2_TK_LOW": "STOP"
+   },
+   "mine": {
+    "H1_TK_HIGH": {
+     "delta": -0.299,
+     "p_block": 0.0154,
+     "years_sign": "6/7",
+     "n": 278264
+    },
+    "H2_TK_LOW": {
+     "delta": 0.013,
+     "p_block": 0.4791,
+     "years_sign": "3/7",
+     "n": 272977
+    }
+   },
+   "verify": {
+    "H1_TK_HIGH": {
+     "delta": 0.171,
+     "p_block": 0.88762,
+     "alpha_j": 0.000534,
+     "years_sign": "3/9",
+     "n": 471625
+    }
+   },
+   "wealth": 0.002136,
+   "minutes": 3.8
   }
  ]
 }

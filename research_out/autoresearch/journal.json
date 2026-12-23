@@ -1084,5 +1084,42 @@
   "verify": null,
   "wealth": 0.00267,
   "minutes": 1.8
+ },
+ {
+  "at": "2026-12-23 22:12",
+  "study": "ar_040_prospect_theory_value",
+  "name": "AR_040_PROSPECT_THEORY_VALUE",
+  "idea_id": "I064",
+  "question": "Holding the past 36-month return fixed, does the prospect-theory value TK of a stock's monthly return history rank next-60-bar Book excess: top decile (history looks attractive) under-performs, bottom decile (history looks unattractive) out-performs?",
+  "verdict": "NULL",
+  "tests": {
+   "H1_TK_HIGH": "NULL",
+   "H2_TK_LOW": "STOP"
+  },
+  "mine": {
+   "H1_TK_HIGH": {
+    "delta": -0.299,
+    "p_block": 0.0154,
+    "years_sign": "6/7",
+    "n": 278264
+   },
+   "H2_TK_LOW": {
+    "delta": 0.013,
+    "p_block": 0.4791,
+    "years_sign": "3/7",
+    "n": 272977
+   }
+  },
+  "verify": {
+   "H1_TK_HIGH": {
+    "delta": 0.171,
+    "p_block": 0.88762,
+    "alpha_j": 0.000534,
+    "years_sign": "3/9",
+    "n": 471625
+   }
+  },
+  "wealth": 0.002136,
+  "minutes": 3.8
  }
 ]

@@ -1193,7 +1193,11 @@
   "side": "H1 top decile −1 (veto), H2 bottom decile +1 (booster)",
   "novelty": "grep prospect theory → only a citation in AR_012 (capital gains overhang = reference PRICE, not the return distribution). Critic: the paper uses 60 months but bars start 2003-09 → 60-month MINE only from late 2008; fix the window from data coverage pre-seal; check overlap with AR_009 LTR, AR_012, AR_002, AR_039 (condition on past return if > 25 %).",
   "priority": 1,
-  "status": "queued",
-  "created": "2026-12-22"
+  "status": "done",
+  "created": "2026-12-22",
+  "study": "ar_040_prospect_theory_value",
+  "seal": "50a8f9d947c592e0",
+  "updated": "2026-12-23 22:12",
+  "verdict": "NULL"
  }
 ]

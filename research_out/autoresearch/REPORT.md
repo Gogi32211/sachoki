@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-38 studies · {'NULL': 9, 'STOP': 29} · queue {'done': 38, 'rejected_by_critic': 22, 'merged': 1, 'queued': 3} · alpha wealth 0.00267 (start 0.025) · VERIFY tests 10
+39 studies · {'NULL': 10, 'STOP': 29} · queue {'done': 39, 'rejected_by_critic': 22, 'merged': 1, 'queued': 2} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-23 22:12 | ar_040_prospect_theory_value | Holding the past 36-month return fixed, does the prospect-theory value TK of a stock's mon | NULL | H1_TK_HIGH -0.299/0.0154; H2_TK_LOW 0.013/0.4791 | H1_TK_HIGH 0.171/0.88762 (0.000534) |
 | 2026-12-22 22:12 | ar_039_salience_theory | Holding the 21-day return and the maximum daily return (MAX) fixed, does the salience-theo | STOP | H1_ST_TOP -0.174/0.0102; H2_ST_BOTTOM -0.244/0.9986 |  |
 | 2026-12-21 22:12 | ar_038_poison_pill_303 | After a company files an 8-K Item 3.03 (material modification to the rights of security ho | STOP | H1_ALL_303 0.062/0.54929; H2_PILL_LIKE 0.925/0.83963 |  |
 | 2026-12-20 22:17 | ar_036_friday_evening_8k | Among liquid non-earnings 8-K event days, does an 8-K accepted after the close before a we | STOP | H1_BREAK 0.014/0.53649 |  |
@@ -112,4 +113,4 @@
 | I061 | queued | Acquirer registering shares for a stock-financed acquisition (first S-4 in 365 d) → under- | 2 |
 | I062 | queued | Exchange deficiency / delisting notice (8-K Item 3.01, not co-filed with 2.01/5.01 merger  | 2 |
 | I063 | done | Salience-theory value ST: past month return distorted toward the days that stood out from  | 1 |
-| I064 | queued | Prospect-theory value TK of the stock's long-run monthly return distribution | 1 |
+| I064 | done | Prospect-theory value TK of the stock's long-run monthly return distribution | 1 |
