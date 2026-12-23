@@ -1,0 +1,15 @@
+[   20s] 2022 files 6524 rows 1167997
+[   42s] 2023 files 6452 rows 2353695
+[   64s] 2024 files 6323 rows 3585235
+[   86s] 2025 files 6170 rows 4872715
+[  112s] 2026 files 5956 rows 6193887
+/Users/sachoki/Desktop/sachoki-desktop/backend/.venv/lib/python3.11/site-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+[  121s] eligible rows 1359316 median/day 1057 | cand 24480 days 1224 syms 2828 delisted share 0.130 | rvol5 med 6.11
+ETF-like in universe: [] | by year {'2022': 4720, '2023': 4960, '2024': 4980, '2025': 4940, '2026': 4880}
+[  141s] bars 2022 1801913
+[  159s] bars 2023 1897865
+[  178s] bars 2024 1902603
+[  200s] bars 2025 1878795
+[  229s] bars 2026 1853166
+[  235s] etf 969856 done
