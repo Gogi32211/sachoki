@@ -1,0 +1,37 @@
+{
+ "name": "DAYTRADE_V1",
+ "sealed": "2026-12-23",
+ "protocol": "v3-intraday",
+ "question": "Does any of three same-day rules (entry on 5m/30m information, flat by the close) leave money after spread and slippage?",
+ "origin": "user 2026-12-23 'ki, daluqe da gaushvi' on the 5-point plan. PM_MAGNET_TARGET_V1 (premarket target) already 0/2 and not repeated. H1 and H3 follow published ideas (opening-range breakout in stocks in play; intraday noise-band momentum on SPY/QQQ), whose samples end around 2023-24, so 2025-26 is the clean window.",
+ "data": {
+  "bars": "Massive 1m split-adjusted archive intraday_1m/B (current names) + C (delisted), 2022-01..2026-12-22, RTH 09:30-15:59 ET; early-close days not traded",
+  "traded_price": "adjusted price x product(split_to/split_from) of splits executed after the day",
+  "universe_H1_H2": "symbols present in the stitched daily stock frame; >= 14 prior sessions; today's open >= $5 as traded; mean RTH volume of the prior 14 sessions >= 1,000,000 shares as traded; |ln(open/prior close)| <= ln 2.5 (basis seams); each day the 20 highest RVOL5",
+  "RVOL5": "09:30-09:34 volume / mean of the same over the prior 14 sessions, known at 09:35",
+  "ATR14": "mean true range of the prior 14 RTH sessions"
+ },
+ "rules": {
+  "H1": "long only; first 5m bar green (close > open). Signal = first 1m bar from 09:35 to 15:30 with high > 5m-range high; entry = next 1m bar open; stop = entry - 0.10 ATR14; exit = last RTH close",
+  "H2": "long only; every 5m close 09:30-10:29 >= session VWAP (>= 10 of 12 bars present). First 5m bar from 10:30 with low <= VWAP: signal only if that same bar closes above VWAP, bar end <= 15:30; entry = next 1m bar open; stop = touch-bar low - 0.10 ATR14; exit = last RTH close",
+  "H3": "SPY and QQQ, half each. At 10:00, 10:30 ... 15:30: sigma = mean over the prior 14 sessions of |price at that time / open - 1|; upper = max(open, prior close) x (1 + sigma), lower = min(open, prior close) x (1 - sigma). Long if price > max(upper, VWAP), short if price < min(lower, VWAP), else flat; executed at the next 1m open; flat at the close",
+  "stop_fill": "bar low <= stop, entry bar included: fill = min(stop, bar open); a bar holding both stop and gain counts as stop"
+ },
+ "costs_per_side": {"stock": 0.0005, "stock_stop": 0.001, "etf": 0.0001, "stress": "x2 reported, not deciding"},
+ "unit": "day mean of net trade returns in % (each trading day counts once); H3 = mean of SPY and QQQ day returns on days with a position",
+ "controls": {
+  "H1": "same day, all listed stocks with a green first 5m bar whether or not they broke out; entry minutes drawn from the arm's own entry minutes of that year; same stop distance and exit; 20 draws per stock-day",
+  "H2": "same day, all listed stocks that pass the first-hour condition; (entry minute, stop distance in ATR) drawn from the arm's trades of that year; 20 draws",
+  "H3": "the day's own position path (direction, minutes) applied to 200 random other days of the same window"
+ },
+ "windows": {"MINE": ["2022-01-03", "2024-12-31"], "VERIFY": ["2025-01-02", "2026-12-22"]},
+ "tests": {"H1": "opening-range breakout", "H2": "VWAP pullback", "H3": "SPY/QQQ noise band", "k": 3, "alpha": 0.016667},
+ "first_test": "each H: MINE net day mean <= 0 -> STOP (VERIFY then descriptive)",
+ "bar": {
+  "SUPPORTED": "MINE > 0 and VERIFY net day mean > 0 with block bound (mean block 5 days) > 0 at alpha, arm - control > 0 with bound > 0 in VERIFY, VERIFY still > 0 without its best 10 days, >= 200 VERIFY days",
+  "WEAK": "MINE > 0, VERIFY > 0 and above control, any other condition missed",
+  "NULL": "otherwise"
+ },
+ "descriptive": ["years", "median, win %, R", "gross / double cost", "long vs short (H3)", "account without leverage: H1/H2 1/20 of equity per trade, H3 half per ETF, vs SPY", "price bands"],
+ "seed": 20261223
+}
