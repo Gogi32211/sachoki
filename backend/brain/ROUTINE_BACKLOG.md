@@ -236,6 +236,12 @@ the user's explicit yes — put the question in the notes and skip to the next i
   ledger's first pending-file order is from 2026-10-24, so every daily report claimed a one-day history. Fix
   (brain/execution_audit.py, report-only text): new `ledger_start()` = earliest `seen` among orders recorded from a pending file.
   Verified: full audit re-run → "(from first run 2026-10-24)"; fill / trade numbers use the same code as before.
+- [x] 2026-12-23 — **Heartbeat / health said "all checks green" after a nightly with four failed stages** (found by the routine).
+  Evidence: sachoki_update.log 12-23 — analytics lake (OSError 5 while writing on the QUANT_RESEARCH SSD, then PermissionError 13),
+  T/Z arrows, T/Z 4H·1H arrows and quiet box all "⚠ … failed (yesterday's stays)", yet update_all.sh ends "STATUS: PASS" for
+  non-critical stages and both checks read only that word. Fix: new `heartbeat.nightly_failed_stages()`; PASS + failed stage(s) =
+  yellow / WARN with the stage names (heartbeat.py, daily_report.py). Verified on the log since 11-20: of the 20 PASS nights only 12-23
+  is flagged. The failure itself is outside the Brain (notes).
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate

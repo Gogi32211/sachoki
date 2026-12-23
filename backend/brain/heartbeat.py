@@ -98,8 +98,22 @@ def _update_running() -> bool:
 
 
 # ── morning ───────────────────────────────────────────────────────────────────────────────────────────────────
+def nightly_failed_stages(txt: str) -> list:
+    """The '⚠ … failed' lines of the last finished nightly. update_all.sh ends "STATUS: PASS" when only non-critical stages
+    failed (each keeps yesterday's store); on 2026-12-23 the lake + 3 stores failed on an SSD I/O error under a green check."""
+    done = txt.rfind("DONE — STATUS")
+    if done < 0:
+        return []
+    out = []
+    for m in re.finditer(r"^\s*⚠\ufe0f?\s+(.*\bfailed\b.*)$", txt[max(0, txt.rfind("START full daily update", 0, done)):done], re.M):
+        s = re.split(r"\s*[:(;]|\s+failed\b", m.group(1).strip())[0].strip()
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
 def _nightly(C: _Checks, today: dt.date):
-    txt = _tail(os.path.join(LOGS, "sachoki_update.log"))
+    txt = _tail(os.path.join(LOGS, "sachoki_update.log"), 6_000_000)   # a whole run: failed stages sit far above DONE
     m = list(re.finditer(r"(\d{4}-\d{2}-\d{2}) [\d:]+ \S+ DONE — STATUS: (\w+)", txt))
     if not m:
         C.add("nightly", "red", "no 'DONE — STATUS' line in sachoki_update.log"); return
@@ -111,7 +125,11 @@ def _nightly(C: _Checks, today: dt.date):
     elif d < today.isoformat():
         C.add("nightly", "red", f"nightly update did not finish today (last DONE {d}, {st})")
     elif st == "PASS":
-        C.add("nightly", "green", f"nightly PASS {d}")
+        bad = nightly_failed_stages(txt)
+        if bad:
+            C.add("nightly", "yellow", f"nightly PASS {d}, but {len(bad)} stage(s) failed and kept the previous store: " + ", ".join(bad[:6]))
+        else:
+            C.add("nightly", "green", f"nightly PASS {d}")
     else:
         # a same-day heal (~/Library/Logs/sachoki_heal_YYYYMMDD.log: dual writer re-run + the skipped stages) that ended with
         # the 1H/4H trust gate PASS repairs a DEGRADED night — say both, so the failure is not hidden (2026-11-05: Massive 502s)

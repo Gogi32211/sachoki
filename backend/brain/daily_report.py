@@ -170,6 +170,11 @@ def health_rows(dmax: str) -> list:
                 end = re.search(r"=== heal end \w+ \w+\s+\d+ ([\d:]+)", heal)
                 if end and "VERDICT: PASS" in heal and "gate FAILED again" not in heal:
                     st = "OK"; detail = f"healed {end.group(1)[:5]} (1H/4H gate PASS, skipped stages re-run) ← " + detail
+            else:
+                # 2026-12-23: PASS with failed non-critical stages (lake + 3 stores, SSD I/O error) is a warning, as in heartbeat.py
+                from brain.heartbeat import nightly_failed_stages
+                if nightly_failed_stages("\n".join(block)):
+                    st = "WARN"
             add("Nightly update", st, detail)
         else:
             add("Nightly update", "WARN", f"started {started[0] if started else '?'} — no DONE line yet" + (" · " + " | ".join(warns) if warns else ""))
