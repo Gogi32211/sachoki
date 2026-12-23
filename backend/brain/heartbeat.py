@@ -112,6 +112,14 @@ def nightly_failed_stages(txt: str) -> list:
     return out
 
 
+def lake_heal_end(day: str) -> str | None:
+    """End time of a same-day re-run of the failed lake / store stages (~/Library/Logs/sachoki_lakeheal_YYYYMMDD.log) whose
+    LAST run finished clean ('=== end fail=0 …'); None = no heal, still running, or a stage failed again."""
+    marks = re.findall(r"^=== (.*)$", _tail(os.path.join(LOGS, f"sachoki_lakeheal_{day.replace('-', '')}.log"), 6_000_000), re.M)
+    m = re.match(r"end fail=0 .*?(\d{2}:\d{2}):\d{2}", marks[-1]) if marks else None
+    return m.group(1) if m else None
+
+
 def _nightly(C: _Checks, today: dt.date):
     txt = _tail(os.path.join(LOGS, "sachoki_update.log"), 6_000_000)   # a whole run: failed stages sit far above DONE
     m = list(re.finditer(r"(\d{4}-\d{2}-\d{2}) [\d:]+ \S+ DONE — STATUS: (\w+)", txt))
@@ -126,7 +134,10 @@ def _nightly(C: _Checks, today: dt.date):
         C.add("nightly", "red", f"nightly update did not finish today (last DONE {d}, {st})")
     elif st == "PASS":
         bad = nightly_failed_stages(txt)
-        if bad:
+        healed = lake_heal_end(d) if bad else None
+        if healed:
+            C.add("nightly", "green", f"nightly PASS {d}; {len(bad)} failed stage(s) healed {healed}: " + ", ".join(bad[:6]))
+        elif bad:
             C.add("nightly", "yellow", f"nightly PASS {d}, but {len(bad)} stage(s) failed and kept the previous store: " + ", ".join(bad[:6]))
         else:
             C.add("nightly", "green", f"nightly PASS {d}")
