@@ -1,0 +1,8 @@
+── data contract · research_out/t9_break_v1/data/flags.parquet
+   rows 10,025,349 · cols 16 · key sym · date d
+   dates 2004-01-02 .. 2026-10-02
+   duplicate (sym,d) rows: 0
+   keys 9,612
+   rows/keys by year: 2004:307k/2198 2005:345k/2320 2006:396k/2598 2007:450k/2889 2008:405k/2383 2009:329k/1969 2010:364k/2185 2011:386k/2271 2012:364k/2178 2013:404k/2450 2014:457k/2696 2015:461k/2677 2016:442k/2548 2017:462k/2663 2018:489k/2775 2019:469k/2636 2020:488k/3040 2021:583k/3883 2022:517k/3004 2023:487k/2731 2024:513k/2866 2025:548k/3122 2026:346k/3056
+   keys ending > 30 d before data end: 99.9% · keys starting late: 85.3%
+   RESULT PASS
