@@ -1,0 +1,46 @@
+{
+ "name": "AR_041_STOCK_MERGER_S4_ACQUIRER",
+ "sealed": "2026-12-24",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I061",
+ "question": "After a listed company registers new shares for a stock-financed merger (form S-4 accompanied by Rule 425 merger communications), does the acquirer's stock, bought at the open after the event close, under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "Over-valued managers pay with stock (Shleifer-Vishny 2003); the S-4 confirms stock as the currency. Holders who anchor on the deal story lose to target holders who receive the shares and sell them, and to arbitrageurs who short the acquirer. Persists because over-valuation corrects slowly and shorting a slow drift ties up capital.",
+ "source": "Loughran & Vijh (1997) JF; Shleifer & Vishny (2003) JFE (both from memory). Savor & Lu (2009) JF 64, 1061-1097 (search-checked 2026-12-24: https://ideas.repec.org/a/bla/jfinan/v64y2009i3p1061-1097.html): earlier work finds negative long-run returns of stock acquirers, but completed stock bidders do BETTER than failed ones. The S-4 filing date as event is OUR choice, not taken from a paper.",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (forms S-4 and 425, filingDate, company sic)",
+  "data/cik_map.parquet = delist_v1 ref_tickers ticker→CIK (incl. delisted, static; same copy as AR_022)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "Form S-4 (originals only) with ≥ 1 form 425 on the same CIK in the 180 calendar days up to the S-4 date (separates share mergers from debt exchange offers); no other such S-4 on the CIK in the prior 180 days; SIC missing / 6770 excluded, financials kept. Event d = first stitched bar strictly after filingDate and ≤ filingDate + 7 days, ≥ 60 bars of history, close ≥ 8, close·avg_vol_20d ≥ 3 M.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_STOCK_ACQUIRER": {
+    "side": -1,
+    "definition": "S-4 with a Rule 425 filing in the prior 180 d, none in the prior 180 d, event the first session after the filing date → veto"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "9c2c5b84526a8819bb01b22c82d1feaba7c2bcabb9a438e043ea6ad86c9ed693",
+ "events_sha256": "99e8d08bfebcf3641899e8488efa84dd868b55e5243603aacac81dcbe8f2a2e2",
+ "contract": "PASS 2026-12-24 22:09 causality {'cut': '2010-06-30', 'full_before_cut': 288, 'until_before_cut': 288, 'only_full': 0, 'only_until': 0}",
+ "critic": "2026-12-24 ACCEPTED (event counts only, no outcomes seen). Not a cut of AR_022 (first 8-K 2.01, any payment, at completion): only 5 % of events have an AR_022 event in the prior 90 d, 22 % within ±90 d; AR_019 SEO 6 % within ±90 d. Known prior: AR_022 was a near-miss STOP (MINE Δ −0.39 p 0.13), so the family prior is not blind. Pre-seal design changes on counts: (1) 425 condition added because S-4 without 425 is mostly debt exchange offers; (2) first version (425 within 120 d, 365-d dedup, ≥ 250 bars) had 311 liquid events to 2012, too close to the 300 floor → 180 d, 180 d, ≥ 60 bars = 385 counted (380 from 2004). Risks: small n = low power; announcement reaction is already in the price at the S-4; 60-bar trade vs multi-year drift; CIK map static."
+}
