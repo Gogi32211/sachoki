@@ -1121,5 +1121,27 @@
   },
   "wealth": 0.002136,
   "minutes": 3.8
+ },
+ {
+  "at": "2026-12-24 22:11",
+  "study": "ar_041_stock_merger_s4_acquirer",
+  "name": "AR_041_STOCK_MERGER_S4_ACQUIRER",
+  "idea_id": "I061",
+  "question": "After a listed company registers new shares for a stock-financed merger (form S-4 accompanied by Rule 425 merger communications), does the acquirer's stock, bought at the open after the event close, under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_STOCK_ACQUIRER": "STOP"
+  },
+  "mine": {
+   "H1_STOCK_ACQUIRER": {
+    "delta": 1.212,
+    "p_block": 0.96841,
+    "years_sign": "2/9",
+    "n": 358
+   }
+  },
+  "verify": null,
+  "wealth": 0.002136,
+  "minutes": 1.7
  }
 ]

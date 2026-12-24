@@ -1,0 +1,65 @@
+{
+ "name": "AR_041_STOCK_MERGER_S4_ACQUIRER",
+ "seal": "e820e58af9994aaf",
+ "run_at": "2026-12-24 22:09",
+ "stages": {
+  "MINE_join": {
+   "H1_STOCK_ACQUIRER": {
+    "events": 1193,
+    "on_frame": 1193,
+    "eligible": 368
+   }
+  },
+  "MINE": {
+   "H1_STOCK_ACQUIRER": {
+    "n": 358,
+    "n_base": 4995657,
+    "arm_A2": 1.211,
+    "base_A2": -0.001,
+    "delta": 1.212,
+    "median_arm": -0.519,
+    "median_base": -1.796,
+    "p_block": 0.96841,
+    "p_day": 0.95002,
+    "years": {
+     "2004": 1.019,
+     "2005": 1.504,
+     "2006": 1.299,
+     "2007": -1.664,
+     "2008": -0.453,
+     "2009": 2.821,
+     "2010": 2.511,
+     "2011": 3.815,
+     "2012": 1.187
+    },
+    "years_sign": "2/9",
+    "years_pos": 2,
+    "max_year_share": 0.786,
+    "days": 317,
+    "tickers": 276,
+    "delta_wo_top20": 2.62,
+    "delta_trim": 1.024,
+    "bands": {
+     "$8-21": [
+      81,
+      5.19
+     ],
+     "$21-89": [
+      263,
+      0.068
+     ],
+     ">=$89": [
+      14,
+      null
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_STOCK_ACQUIRER": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.002136
+}

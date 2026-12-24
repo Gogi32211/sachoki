@@ -1139,9 +1139,14 @@
   "side": "H1 −1 (first S-4 on a seasoned (≥ 250 bars) liquid acquirer CIK in 365 d, event = first session after filing)",
   "novelty": "AR_022 tested completed acquisitions (2.01, any payment) and AR_019 SEO prospectuses; this is the PAYMENT-METHOD mechanism at the registration stage — critic must judge whether it is a sub-cut of AR_022 (I lean different mechanism: stock currency = overvaluation signal). S-4 also covers debt exchange offers / holding-company reorgs (noise; exclude banks SIC 60-67? decide pre-count).",
   "priority": 2,
-  "status": "queued",
+  "status": "done",
   "created": "2026-12-21",
-  "critic_precount": "2026-12-22 features-only count, first S-4 in 365 d, 2004-12, liquid, seasoned ≥ 250 bars: 480 non-financial / 418 days + 180 financial (SIC 60-67) / 166 days → testable; judge payment-method vs AR_022 before the build."
+  "critic_precount": "2026-12-22 features-only count, first S-4 in 365 d, 2004-12, liquid, seasoned ≥ 250 bars: 480 non-financial / 418 days + 180 financial (SIC 60-67) / 166 days → testable; judge payment-method vs AR_022 before the build.",
+  "critic": "2026-12-24 ACCEPTED (event counts only, no outcomes seen). Not a cut of AR_022 (first 8-K 2.01, any payment, at completion): only 5 % of events have an AR_022 event in the prior 90 d, 22 % within ±90 d; AR_019 SEO 6 % within ±90 d. Known prior: AR_022 was a near-miss STOP (MINE Δ −0.39 p 0.13), so the family prior is not blind. Pre-seal design changes on counts: (1) 425 condition added because S-4 without 425 is mostly debt exchange offers; (2) first version (425 within 120 d, 365-d dedup, ≥ 250 bars) had 311 liquid events to 2012, too close to the 300 floor → 180 d, 180 d, ≥ 60 bars = 385 counted (380 from 2004). Risks: small n = low power; announcement reaction is already in the price at the S-4; 60-bar trade vs multi-year drift; CIK map static.",
+  "study": "ar_041_stock_merger_s4_acquirer",
+  "seal": "e820e58af9994aaf",
+  "updated": "2026-12-24 22:11",
+  "verdict": "STOP"
  },
  {
   "id": "I062",
@@ -1199,5 +1204,38 @@
   "seal": "50a8f9d947c592e0",
   "updated": "2026-12-23 22:12",
   "verdict": "NULL"
+ },
+ {
+  "id": "I065",
+  "slug": "coskewness",
+  "title": "Systematic (co-)skewness: stocks that do worst when the market makes LARGE moves of either sign (negative coskewness) → premium; positive coskewness → under-performance",
+  "mechanism": "Investors who like positive skewness pay up for stocks that add positive skew to the market portfolio and shun stocks that add negative skew; holders of negative-coskewness stocks are paid by those crash-averse sellers. Persists because it is compensation for a real unwanted exposure, not an information error.",
+  "source": "Harvey & Siddique (2000) JF 55, 1263-1295 'Conditional Skewness in Asset Pricing Tests' (web-checked 2026-12-23: https://econpapers.repec.org/RePEc:bla:jfinan:v:55:y:2000:i:3:p:1263-1295 — premium 3.60 %/yr on average; the sign convention of the coskewness measure must be re-checked before the seal)",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+  ],
+  "side": "H1 lowest coskewness decile +1 (booster), H2 highest decile −1 (veto)",
+  "novelty": "grep coskew → no study. Critic: overlap with AR_005 beta and AR_008 downside beta is the main risk (downside beta is a relative of coskewness) — count overlap, sort within beta quintiles if > 25 %; reject if it stays a downside-beta variant.",
+  "priority": 1,
+  "status": "rejected_by_critic",
+  "created": "2026-12-23",
+  "critic": "2026-12-24 REJECTED pre-build (overlap counts only, no outcomes): on the same 252-day daily window (2004-11..2012, liquid) 58.2 % of AR_008 H1_DNBETA_TOP sits in the most-negative coskewness decile (83.9 % in the lowest two) and 59.4 % of H2_DNBETA_BOTTOM in the highest decile (84.5 % in the top two) → a downside-beta variant (AR_008 NULL), far above the 25 % card rule."
+ },
+ {
+  "id": "I066",
+  "slug": "ipo_long_run",
+  "title": "New-issues puzzle: companies about 6-36 months after their IPO → under-performance (veto)",
+  "mechanism": "Investors are over-optimistic about newly public growth firms and issuers sell into that optimism; IPO buyers lose to issuers and insiders as optimism fades over years. Persists because young names have few skeptics, small float and costly shorting.",
+  "source": "Ritter (1991) JF; Loughran & Ritter (1995) JF (searched 2026-12-23, seen only through later papers: https://www.nber.org/papers/w8805.pdf). Counter-evidence found: Ritter's 2011 survey says only the smallest IPOs lag matched seasoned stocks → prior leans to NULL in liquid ≥ $8 names",
+  "data": [
+   "submissions.zip first 424B1/424B4 prospectus before any 10-K/10-Q (AR_028 IPO definition)",
+   "cik_map.parquet",
+   "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+  ],
+  "side": "H1 −1",
+  "novelty": "AR_028 tested incumbents of IPO-hit industries (not the IPO firms); I036 lock-up expiry was rejected (a single-date supply shock). Critic: confirm the IPO definition reaches enough 2004-12 events; fix the 6-36 month window pre-seal.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-23"
  }
 ]

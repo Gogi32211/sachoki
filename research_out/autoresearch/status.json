@@ -1,13 +1,13 @@
 {
- "at": "2026-12-23 22:12",
- "studies": 39,
+ "at": "2026-12-24 22:11",
+ "studies": 40,
  "verdicts": {
   "NULL": 10,
-  "STOP": 29
+  "STOP": 30
  },
  "queue": {
-  "done": 39,
-  "rejected_by_critic": 22,
+  "done": 40,
+  "rejected_by_critic": 23,
   "merged": 1,
   "queued": 2
  },
@@ -15,35 +15,6 @@
  "verify_tests": 11,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-19 22:11",
-   "study": "ar_035_lazy_prices_10k_size",
-   "name": "AR_035_LAZY_PRICES_10K_SIZE",
-   "idea_id": "I056",
-   "question": "Does a large year-over-year change in the size of a company's complete 10-K submission (top quintile of |Δ ln size| vs its own previous 10-K) predict next-60-bar Book under-performance (veto), and a near-identical 10-K (bottom quintile) out-performance (booster)?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_CHANGER": "STOP",
-    "H2_SAME": "STOP"
-   },
-   "mine": {
-    "H1_CHANGER": {
-     "delta": 0.763,
-     "p_block": 0.9926,
-     "years_sign": "0/9",
-     "n": 2023
-    },
-    "H2_SAME": {
-     "delta": 0.325,
-     "p_block": 0.27095,
-     "years_sign": "5/9",
-     "n": 1694
-    }
-   },
-   "verify": null,
-   "wealth": 0.00267,
-   "minutes": 1.8
-  },
   {
    "at": "2026-12-20 22:17",
    "study": "ar_036_friday_evening_8k",
@@ -160,6 +131,28 @@
    },
    "wealth": 0.002136,
    "minutes": 3.8
+  },
+  {
+   "at": "2026-12-24 22:11",
+   "study": "ar_041_stock_merger_s4_acquirer",
+   "name": "AR_041_STOCK_MERGER_S4_ACQUIRER",
+   "idea_id": "I061",
+   "question": "After a listed company registers new shares for a stock-financed merger (form S-4 accompanied by Rule 425 merger communications), does the acquirer's stock, bought at the open after the event close, under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_STOCK_ACQUIRER": "STOP"
+   },
+   "mine": {
+    "H1_STOCK_ACQUIRER": {
+     "delta": 1.212,
+     "p_block": 0.96841,
+     "years_sign": "2/9",
+     "n": 358
+    }
+   },
+   "verify": null,
+   "wealth": 0.002136,
+   "minutes": 1.7
   }
  ]
 }
