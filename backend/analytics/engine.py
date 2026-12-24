@@ -45,7 +45,9 @@ class Store:
         self.rows = np.load(os.path.join(A, "rows.npy"), mmap_mode="r")
         self.indptr = np.load(os.path.join(A, "indptr.npy"))
         self.tid = np.load(os.path.join(A, "tid.npy"), mmap_mode="r")
-        self.day = np.load(os.path.join(A, "day.npy"), mmap_mode="r")
+        # in RAM (~63 MB), not mapped: a failed page read of a mapped file on the external SSD kills the whole process with SIGBUS
+        # (5 backend crashes 2026-12-20..24, all on an int16 scalar read); a plain read raises OSError instead
+        self.day = np.load(os.path.join(A, "day.npy")); self.day.flags.writeable = False
         self.days = np.array(json.load(open(os.path.join(A, "days.json"))))
         self.year = np.array([int(d[:4]) for d in self.days], np.int16)
         self.N = len(self.tid)
