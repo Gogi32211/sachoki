@@ -1,0 +1,17 @@
+[   8s] loaded 5637980 nan 0
+[  25s] seen distance
+sealed arm                                                     n  59766 H1 +0.55 [0.437, 0.662] | H2 +0.35 [0.24, 0.459]
+not seen in the PAST 20 bars (causal)                          n  51905 H1 +0.57 [0.449, 0.673] | H2 +0.36 [0.244, 0.462]
+not seen in the past 250 bars (causal)                         n  36832 H1 +0.57 [0.443, 0.703] | H2 +0.35 [0.225, 0.483]
+seen in the past 20 bars                                       n   7861 H1 +0.44 [0.169, 0.685] | H2 +0.32 [0.041, 0.588]
+enters the top 1500 within the next 20 bars: arm 10.2 %, uptrend control 9.4 %, universe 8.8 % | mean R universe enters +5.86, not -0.23
+both ways, SAME condition on the controls                      n  48547 H1 +0.63 [0.521, 0.732] | H2 +0.54 [0.435, 0.642]
+past only, same condition on the controls                      n  51905 H1 +0.57 [0.457, 0.68] | H2 +0.36 [0.257, 0.482]
+bought at the next CLOSE instead of the open                   n  59766 H1 +0.50 [0.388, 0.613] | H2 +0.31 [0.197, 0.415]
+50 busiest dip days removed (5305 events)                      n  54461 H1 +0.53 [0.419, 0.656] | H2 +0.35 [0.244, 0.464]
+each DAY counted once: H1 +0.26 H2 +0.27, days 4933
+volatility quintile 1                                          n  11249 H1 +0.18 [0.016, 0.343] | H2 +0.19 [0.061, 0.32]
+volatility quintile 2                                          n  12606 H1 +0.71 [0.549, 0.868] | H2 +0.30 [0.167, 0.445]
+volatility quintile 3                                          n  12260 H1 +0.56 [0.384, 0.76] | H2 +0.09 [-0.082, 0.271]
+volatility quintile 4                                          n  11760 H1 +0.92 [0.695, 1.139] | H2 +0.56 [0.34, 0.771]
+volatility quintile 5                                          n  11891 H1 +0.35 [0.005, 0.709] | H2 +0.61 [0.242, 0.956]
