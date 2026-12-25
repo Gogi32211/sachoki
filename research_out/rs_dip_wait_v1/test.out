@@ -1,0 +1,76 @@
+[   4s] loaded 32689523
+[  21s] H1 WEAK (eras: 2013-17) 0.147 bb -0.063 {'MINE': 0.178, 'VERIFY': 0.119, 'RECENT': 0.324}
+[  24s] H2 WEAK (eras: 2004-07, 2013-17) 0.208 bb -0.014 {'MINE': 0.091, 'VERIFY': 0.295, 'RECENT': -0.02}
+H1_WHICH_RS_STOCK | n | 52367
+H1_WHICH_RS_STOCK | days | 3865
+H1_WHICH_RS_STOCK | tickers | 4596
+H1_WHICH_RS_STOCK | raw_mean | 1.415
+H1_WHICH_RS_STOCK | raw_median | 1.441
+H1_WHICH_RS_STOCK | up | 57.6
+H1_WHICH_RS_STOCK | mkt_mean | 0.147
+H1_WHICH_RS_STOCK | mkt_median | 0.031
+H1_WHICH_RS_STOCK | a2_mean | null
+H1_WHICH_RS_STOCK | block_bound | -0.063
+H1_WHICH_RS_STOCK | day_bound | 0.023
+H1_WHICH_RS_STOCK | years_sign | "13/18"
+H1_WHICH_RS_STOCK | max_year_share | 0.17
+H1_WHICH_RS_STOCK | eras | [{"era": "2004-07", "n": 11995, "days": 836, "mkt": 0.151, "raw": 1.249, "raw_median": 1.151, "up": 56.3, "state": "flat"}, {"era": "2008-12", "n": 12351, "days": 1001, "mkt": 0.204, "raw": 1.253, "raw_median": 1.597, "up": 57.5, "state": "flat"}, {"era": "2013-17", "n": 15785, "days": 1137, "mkt": 0.152, "raw": 1.887, "raw_median": 1.65, "up": 59.7, "state": "works"}, {"era": "2018-21", "n": 12236, "days": 891, "mkt": 0.078, "raw": 1.131, "raw_median": 1.253, "up": 56.0, "state": "flat"}, {"era": "2022-26", "n": 0}]
+H1_WHICH_RS_STOCK | works_in | ["2013-17"]
+H1_WHICH_RS_STOCK | against_in | []
+H1_WHICH_RS_STOCK | flags | ["works only in some eras"]
+H1_WHICH_RS_STOCK | verdict | "WEAK (eras: 2013-17)"
+H1_WHICH_RS_STOCK | windows | {"MINE": {"n": 24346, "mean": 0.178, "median": 0.097, "CI95_day": [-0.007, 0.357]}, "VERIFY": {"n": 28021, "mean": 0.119, "median": -0.021, "CI95_day": [-0.045, 0.285]}, "RECENT": {"n": 16366, "mean": 0.324, "median": -0.235, "CI95_day": [0.059, 0.58]}}
+H1_WHICH_RS_STOCK | first_test | {"MINE_mean": 0.178, "STOP": false}
+H1_WHICH_RS_STOCK | yearly | {"2004": 0.47, "2005": -0.35, "2006": 0.4, "2007": 0.38, "2008": 0.35, "2009": 0.5, "2010": -0.15, "2011": 0.24, "2012": 0.32, "2013": -0.36, "2014": -0.21, "2015": 0.3, "2016": 0.71, "2017": 0.31, "2018": 0.41, "2019": 0.22, "2020": -0.74, "2021": 0.08, "2022": 0.31, "2023": 0.13, "2024": 0.5, "2025": 0.14, "2026": 0.56}
+H1_WHICH_RS_STOCK | block60_bound | -0.057
+H1_WHICH_RS_STOCK | final | "WEAK (eras: 2013-17)"
+H2_WAIT_vs_NOW | n | 29839
+H2_WAIT_vs_NOW | days | 4178
+H2_WAIT_vs_NOW | tickers | 4641
+H2_WAIT_vs_NOW | raw_mean | 1.646
+H2_WAIT_vs_NOW | raw_median | 2.422
+H2_WAIT_vs_NOW | up | 66.6
+H2_WAIT_vs_NOW | mkt_mean | 0.208
+H2_WAIT_vs_NOW | mkt_median | 0.972
+H2_WAIT_vs_NOW | a2_mean | null
+H2_WAIT_vs_NOW | block_bound | -0.014
+H2_WAIT_vs_NOW | day_bound | 0.051
+H2_WAIT_vs_NOW | years_sign | "13/18"
+H2_WAIT_vs_NOW | max_year_share | 0.179
+H2_WAIT_vs_NOW | eras | [{"era": "2004-07", "n": 5802, "days": 875, "mkt": 0.332, "raw": 1.846, "raw_median": 2.992, "up": 67.4, "state": "works"}, {"era": "2008-12", "n": 6853, "days": 1108, "mkt": -0.113, "raw": 0.405, "raw_median": 1.713, "up": 59.8, "state": "flat"}, {"era": "2013-17", "n": 9434, "days": 1244, "mkt": 0.29, "raw": 1.79, "raw_median": 2.454, "up": 72.2, "state": "works"}, {"era": "2018-21", "n": 7750, "days": 951, "mkt": 0.301, "raw": 2.417, "raw_median": 2.375, "up": 65.3, "state": "flat"}, {"era": "2022-26", "n": 0}]
+H2_WAIT_vs_NOW | works_in | ["2004-07", "2013-17"]
+H2_WAIT_vs_NOW | against_in | []
+H2_WAIT_vs_NOW | flags | ["works only in some eras"]
+H2_WAIT_vs_NOW | verdict | "WEAK (eras: 2004-07, 2013-17)"
+H2_WAIT_vs_NOW | windows | {"MINE": {"n": 12655, "mean": 0.091, "median": 0.76, "CI95_day": [-0.117, 0.317]}, "VERIFY": {"n": 17184, "mean": 0.295, "median": 1.099, "CI95_day": [0.086, 0.526]}, "RECENT": {"n": 9245, "mean": -0.02, "median": 1.672, "CI95_day": [-0.672, 0.464]}}
+H2_WAIT_vs_NOW | first_test | {"MINE_mean": 0.091, "STOP": false}
+H2_WAIT_vs_NOW | yearly | {"2004": 0.31, "2005": 0.21, "2006": 0.08, "2007": 0.68, "2008": -0.59, "2009": 0.16, "2010": -0.39, "2011": -0.13, "2012": 0.35, "2013": 0.8, "2014": -0.47, "2015": 0.83, "2016": 0.14, "2017": 0.29, "2018": -0.02, "2019": 0.32, "2020": 0.79, "2021": 0.05, "2022": -0.32, "2023": 0.26, "2024": 0.62, "2025": -0.39, "2026": -0.5}
+H2_WAIT_vs_NOW | block60_bound | -0.02
+H2_WAIT_vs_NOW | final | "WEAK (eras: 2004-07, 2013-17)"
+final | H1_WHICH_RS_STOCK | {"verdict": "WEAK (eras: 2013-17)"}
+final | H2_WAIT_vs_NOW | {"verdict": "WEAK (eras: 2004-07, 2013-17)"}
+descriptive | H1_raw_arm | {"n": 69106, "mean": 1.446, "median": 1.286, "win_%": 56.6}
+descriptive | H1_raw_control | {"n": 2963890, "mean": 0.72, "median": 0.657, "win_%": 54.3}
+descriptive | H1_vs_whole_market | {"n": 69106, "mean": 0.507, "median": 0.211, "CI95_day": [0.378, 0.64]}
+descriptive | RS_no_dip_vs_whole_market | {"n": 2963890, "mean": 0.205, "median": -0.021}
+descriptive | H1_minus_SPY | {"n": 69106, "mean": 0.159, "median": -0.148, "CI95_day": [-0.021, 0.339]}
+descriptive | H1_dn10 | {"arm": 11.562, "diff": {"n": 69089, "mean": -1.322, "median": -4.0, "CI95_day": [-1.608, -1.015]}}
+descriptive | H1_up10 | {"arm": 16.751, "diff": {"n": 69089, "mean": -0.094, "median": -6.944, "CI95_day": [-0.435, 0.282]}}
+descriptive | H1_winsor | {"n": 69089, "mean": 0.209, "median": 0.017, "CI95_day": [0.11, 0.304]}
+descriptive | H1_top20_tickers_removed | {"n": 68536, "mean": 0.091, "median": -0.039, "CI95_day": [-0.015, 0.194]}
+descriptive | H1_ATR_quintile | {"1": {"n": 11895, "mean": 0.196, "median": 0.19, "CI95_day": [0.07, 0.312]}, "2": {"n": 12924, "mean": 0.167, "median": 0.166, "CI95_day": [0.031, 0.312]}, "3": {"n": 13283, "mean": 0.187, "median": -0.041, "CI95_day": [0.013, 0.374]}, "4": {"n": 14025, "mean": 0.016, "median": -0.216, "CI95_day": [-0.191, 0.236]}, "5": {"n": 16962, "mean": 0.324, "median": -0.523, "CI95_day": [0.054, 0.613]}}
+descriptive | same_dip_without_RS21_vs_its_uptrend_peers | {"n": 48545, "mean": 0.212, "median": -0.025, "CI95_day": [0.113, 0.314]}
+descriptive | RS_dip_vs_nonRS_dip_same_cell | {"n": 53495, "mean": 0.336, "median": 0.172, "CI95_day": [0.151, 0.543]}
+descriptive | H2_bought_% | 23.0
+descriptive | H2_now_raw | {"n": 39697, "mean": 1.405, "median": 1.121, "CI95_day": [1.131, 1.7]}
+descriptive | H2_wait_raw | {"n": 39697, "mean": 1.557, "median": 2.286, "CI95_day": [1.305, 1.786]}
+descriptive | H2_now_minus_RS_basket | {"n": 39697, "mean": -0.218, "median": -0.67, "CI95_day": [-0.403, -0.018]}
+descriptive | H2_diff_when_dip_came | {"n": 9143, "mean": 3.556, "median": 2.644, "CI95_day": [3.415, 3.712]}
+descriptive | H2_diff_when_no_dip | {"n": 30554, "mean": -0.866, "median": -0.204, "CI95_day": [-1.107, -0.63]}
+descriptive | H2_placebo_waits_shuffled | {"n": 39697, "mean": 0.24, "median": 0.439, "CI95_day": [0.095, 0.386]}
+descriptive | H2_real_minus_placebo | {"n": 39697, "mean": -0.088, "median": 0.0, "CI95_day": [-0.232, 0.029]}
+descriptive | H2_money_in_SPY_while_waiting | {"n": 39697, "mean": 0.4, "median": 1.368, "CI95_day": [0.212, 0.586]}
+descriptive | H2_now_minus_SPY | {"n": 39697, "mean": -0.521, "median": -0.933, "CI95_day": [-0.732, -0.301]}
+descriptive | H2_wait_in_SPY_minus_SPY | {"n": 39697, "mean": -0.12, "median": 0.0, "CI95_day": [-0.193, -0.052]}
+descriptive | H2_loss_of_10%_or_more | {"now": 16.53, "wait": 7.23}
+[  27s] done
