@@ -1,6 +1,6 @@
 """Named chart setups on the Superchart EDGE row (2026-12-25, user: "ubralod minda chartze vxedavde am adgilebs da EDGE-s zolSi
 damimate, Sesabamisi saxelebit"): Oliver Kell's price cycle, the Qullamaggie breakout, Minervini's VCP,
-the tight flag after a heavy-volume run.
+the tight flag after a heavy-volume run, the sweep reversal and the 25 % line of the previous candle.
 
 DISPLAY ONLY — not validated Edge setups. Own field b["setup_marks"] (NOT b["edges"]), so Edge filters, the Brain, scores and the
 convergence row never see them. Every mark is stamped on the bar whose close completes it and never moves (tests/test_setup_marks.py).
@@ -17,7 +17,9 @@ VCP: causal zigzag (reversal >= 1.5 ATR and a floor per timeframe); the last thr
   rally, tops within 10 % of the first one, close above the last top and EMA50.
 FLAG ("Focus on one setup"): an up-move >= the VCP rally size in <= 15 bars with >= 2 bars of >= 3x volume (the heaviest one up), then 4-20 bars
   later a 5-bar pause <= 1.6 ATR wide on <= half the volume, holding EMA20 and 40 % of the move; close above the pause, volume >= 1.5x the pause.
-  A pause under 1.5 % wide (1D) is left out: that is a takeover target pinned to its deal price."""
+  A pause under 1.5 % wide (1D) is left out: that is a takeover target pinned to its deal price.
+SWEEP↑: the previous bar is red, this low goes under its low, the close is back inside its range, and the lower wick is >= half of this bar.
+25%✓: the low never went under the previous bar's high - 25 % of its range. Measured 2004-26: both say nothing about the next days."""
 import numpy as np
 import pandas as pd
 
@@ -143,6 +145,17 @@ def _flag(h, l, c, v, atr, move, put):
             put(i, "FLAG", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, მოცულობა პაუზის {v[i] / V5[i - 1]:.1f}×")
 
 
+def _sweep(o, h, l, c, put):
+    for i in range(1, len(c)):
+        ph, pl = h[i - 1], l[i - 1]
+        rng = h[i] - l[i]
+        if c[i - 1] < o[i - 1] and l[i] < pl < c[i] < ph and min(o[i], c[i]) - l[i] >= .5 * rng:
+            put(i, "SWEEP↑", f"წინა მინიმუმი {pl:.2f}, ჩავიდა {l[i]:.2f}-მდე, დაიხურა {c[i]:.2f}-ზე")
+        line = ph - .25 * (ph - pl)
+        if ph > pl and l[i] >= line:
+            put(i, "25%✓", f"ხაზი {line:.2f}, ამ ბარის მინიმუმი {l[i]:.2f}")
+
+
 def signals(o, h, l, c, v, tf="1d") -> dict:
     """{bar index: [(name, detail)]}"""
     o, h, l, c, v = (np.asarray(x, float) for x in (o, h, l, c, v))
@@ -158,6 +171,7 @@ def signals(o, h, l, c, v, tf="1d") -> dict:
         _qm(h, l, c, v, put)
     _vcp(h, l, c, atr, *_VCP[tf], put)
     _flag(h, l, c, v, atr, _VCP[tf][1], put)
+    _sweep(o, h, l, c, put)
     return out
 
 
