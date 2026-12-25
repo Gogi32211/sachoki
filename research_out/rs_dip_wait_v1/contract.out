@@ -1,0 +1,8 @@
+── data contract · research_out/rs_dip_wait_v1/data/flags.parquet
+   rows 10,222,946 · cols 12 · key sym · date d
+   dates 2004-01-02 .. 2026-10-28
+   duplicate (sym,d) rows: 0
+   keys 9,727
+   rows/keys by year: 2004:308k/2198 2005:347k/2321 2006:398k/2603 2007:453k/2901 2008:409k/2387 2009:330k/1972 2010:367k/2186 2011:388k/2273 2012:366k/2180 2013:406k/2450 2014:459k/2699 2015:463k/2680 2016:443k/2550 2017:464k/2665 2018:491k/2778 2019:471k/2642 2020:490k/3044 2021:586k/3893 2022:520k/3007 2023:489k/2733 2024:516k/2871 2025:551k/3139 2026:496k/3210
+   keys ending > 30 d before data end: 73.9% · keys starting late: 85.5%
+   RESULT PASS

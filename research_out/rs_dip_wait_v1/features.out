@@ -1,0 +1,18 @@
+[   55s] lake match in the universe % 100.0
+{
+ "rows": 10222946,
+ "universe": 10025349,
+ "H1_arm": 69106,
+ "H1_days": 4962,
+ "H1_control_coverage": 0.9998,
+ "H2_decisions": 39697,
+ "H2_days": 5392,
+ "H2_bought_after_dip_%": 23.0,
+ "H2_median_wait": 10.0,
+ "basket_min_median": [
+  28,
+  570.0
+ ],
+ "basket_days": 5621
+}
+[   76s] done
