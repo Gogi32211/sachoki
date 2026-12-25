@@ -827,6 +827,17 @@ def spike_zones_scan(lookback: int = 180, vol_x: float = 3.0, min_eps: int = 3, 
         return {"as_of": None, "rows": [], "error": str(e)}
 
 
+@app.get("/api/focus-setup")
+def focus_setup_scan():
+    """🚩 "Focus on one setup" — stocks standing on step 1-4 at the last close, with the entry line and stop (watchlist, display only)."""
+    from focus_setup import scan
+    try:
+        return scan()
+    except Exception as e:
+        log.warning("focus-setup scan failed: %s", e, exc_info=True)
+        return {"as_of": None, "rows": [], "error": str(e)}
+
+
 @app.get("/api/spike-zones/zones/{ticker}")
 def spike_zones_ticker(ticker: str, lookback: int = 180, vol_x: float = 3.0, min_eps: int = 3, min_span: int = 40,
                        tf: str = "1d"):

@@ -251,7 +251,38 @@ def test_attach_writes_its_own_field_only():
             zip(pd.bdate_range("2024-01-01", periods=len(c)), o, h, l, c, v)]
     before = set(bars[0])
     sm.attach_bars(bars, "1d")
-    assert set().union(*bars) - before == {"setup_marks", "setup_marks_info"}
+    assert set().union(*bars) - before - {"setup_lv"} == {"setup_marks", "setup_marks_info"}
     n = [dict(b) for b in bars[:5]]
     sm.attach_bars(n, "15m")
     assert n == bars[:5]
+
+
+def test_focus_levels_match_the_text_and_mirror():
+    f = _flag_frame()
+    lv = {}
+    full = sm.signals(*f, levels=lv)
+    assert full == sm.signals(*f)
+    flag = lv[96]["FLAG"]
+    assert flag["stop"] < flag["line"] < f[3][96] and flag["move"] > 25
+    assert f"პაუზა {flag['stop']:.2f}–{flag['line']:.2f}" in dict(full[96])["FLAG"]
+    got = {}
+    sm.focus(*f[1:], "1d", lambda i, name, info, x=None: got.setdefault(i, []).append((name, info)))
+    chain = {"VOL-IN", "RUN↑", "TIGHT", "FLAG", "VOL-IN↓", "RUN↓", "TIGHT↓", "FLAG↓"}
+    assert {i: set(x) for i, x in got.items()} == {i: y for i, x in full.items() if (y := {z for z in x if z[0] in chain})}
+
+
+def test_focus_list_state():
+    import focus_setup as fs
+    o, h, l, c, v = _flag_frame()
+    at = lambda k, **x: fs.state(*(np.r_[y[:k], x.get(n, [])] for n, y in (("h", h), ("l", l), ("c", c), ("v", v))))
+    assert (at(96)["step"], at(96)["side"]) == (3, 1)                         # the pause, one bar before the breakout
+    s4 = at(97)
+    assert (s4["step"], s4["how"], s4["ago"]) == (4, "volume", 0) and s4["line"] == at(96)["line"]
+    line, stop = at(96)["line"], at(96)["stop"]
+    quiet = at(96, h=[line + .1], l=[stop + .1], c=[line - .1], v=[1e6])      # touched the line without a volume close
+    assert quiet is None or quiet["step"] in (3, 4)
+    dead = at(97, h=[stop], l=[stop - 3], c=[stop - 2.9], v=[5e6])            # closed under the stop: no longer in the list as a breakout
+    assert dead is None or dead["step"] != 4
+    m = tuple(40 ** 2 / x for x in (l, h, c))
+    down = fs.state(*(x[:97] for x in m), v[:97])
+    assert (down["step"], down["side"]) == (4, -1) and down["stop"] > down["line"]

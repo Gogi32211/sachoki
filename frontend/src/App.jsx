@@ -53,6 +53,7 @@ const AiJournalPanel        = lazy(() => import('./components/AiJournalPanel'))
 const ComboLabPanel         = lazy(() => import('./components/ComboLabPanel'))
 const IndustryPulsePanel    = lazy(() => import('./components/IndustryPulsePanel'))
 const HVZonesPanel          = lazy(() => import('./components/HVZonesPanel'))
+const FocusSetupPanel       = lazy(() => import('./components/FocusSetupPanel'))
 const SpikeZonesPanel       = lazy(() => import('./components/SpikeZonesPanel'))
 const SituationScanPanel    = lazy(() => import('./components/SituationScanPanel'))
 const StudiesPanel          = lazy(() => import('./components/StudiesPanel'))
@@ -92,6 +93,7 @@ const TAB_GROUPS = [
       { id: 'superchart', label: '📋 Superchart' },
       { id: 'day1h',      label: '📊 1D←1H' },
       { id: 'setups',     label: '🎯 Setups' },
+      { id: 'focus',      label: '🚩 Focus Setup' },
       { id: 'atomic',     label: '⚛️ Atomic' },
       { id: 'atomicjournal', label: '⚛️📓 Atomic Jrnl' },
       { id: 'capitjournal', label: '💥📓 Capit Jrnl' },
@@ -174,7 +176,7 @@ const TF_OPTIONS = ['1w', '1d', '4h', '1h', '30m', '15m']
 
 // Tabs that manage their own chart or don't need the global chart
 // superchart now embeds its own unified CodeCandleChart, so hide the global one there
-const NO_CHART_TABS = new Set(['vtjournal', 'blindreplay', 'turbo', 'dashboard', 'brain', 'analytics', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'spikezones', 'sitscan', 'studies', 'triangles', 'bases', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
+const NO_CHART_TABS = new Set(['vtjournal', 'blindreplay', 'turbo', 'dashboard', 'brain', 'analytics', 'studio', 'superchart', 'day1h', 'qlib', 'aijournal', 'pulse', 'combolab', 'hvzones', 'focus', 'spikezones', 'sitscan', 'studies', 'triangles', 'bases', 'gannzones', 'zoneedge', 'setups', 'atomic', 'atomicjournal', 'capitjournal', 'capitatomjournal', 'pumplog', 'edge', 'semantics', 'research', 'companyintel'])
 
 export default function App() {
   const [watchlist, setWatchlist] = useState(
@@ -424,6 +426,7 @@ export default function App() {
           {activeTab === 'combolab'       && <ComboLabPanel />}
           {activeTab === 'pulse'          && <IndustryPulsePanel />}
           {activeTab === 'hvzones'        && <HVZonesPanel />}
+          {activeTab === 'focus'          && <FocusSetupPanel />}
           {activeTab === 'spikezones'     && <SpikeZonesPanel />}
           {activeTab === 'sitscan'        && <SituationScanPanel />}
           {activeTab === 'studies'        && <StudiesPanel />}

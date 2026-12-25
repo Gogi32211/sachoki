@@ -22,7 +22,7 @@ TIGHT (point 3 of the same picture, 2026-12-25, user "chartze vipovnot xolme"): 
   so it is on the chart BEFORE the breakout; FLAG = the close above a pause that TIGHT marked on the bar before.
 VOL-IN / RUN↑ (points 1 and 2, 2026-12-26, user "amocana aris am setapis awyoba"), so the picture is complete: VOL-IN -> RUN↑ -> TIGHT -> FLAG.
   VOL-IN: first bar in 20 with volume >= 3x the 50 bars before it, closed up, in the upper half of its range and above the 20 closes before;
-  HVE in the detail = the biggest volume of all loaded bars (>= 250). RUN↑: first bar on which the up-move of FLAG is complete (same size, <= 15 bars,
+  "biggest of the last K bars" in the detail from K = 250 up ("+" = of all loaded bars). RUN↑: first bar on which the up-move of FLAG is complete (same size, <= 15 bars,
   >= 2 heavy bars, the heaviest one up); re-arms after 10 bars without it. TIGHT and FLAG details carry the entry line, the stop (pause low) and the risk.
   Measured 2004-26 (pauses of $8+, $10M+ names, stop = pause low, out under EMA20): no version makes money on average, see the memory note.
 PB20-50 ("Different ways to trade pullbacks", point 1): EMA20 > EMA50, EMA50 rising, five closes in a row between the two averages, those five
@@ -161,6 +161,11 @@ def _risk(entry, stop, s):
     return f"ხაზი {e:.2f}, სტოპი {x:.2f}, რისკი {100 * abs(1 - x / e):.1f} %"
 
 
+def _lv(line, stop, top, bot, s):
+    """the same numbers as in the text, for the chart lines and the daily list (backend/focus_setup.py)"""
+    return dict(line=line, stop=stop, move=100 * (top / bot - 1)) if s > 0 else dict(line=1 / line, stop=1 / stop, move=-100 * (1 - bot / top))
+
+
 def _flag(h, l, c, v, atr, move, s, put):
     """TIGHT on every bar that ends a tight 5-bar pause after the up-move; FLAG on the bar that closes above a pause TIGHT marked the bar before"""
     n = len(c)
@@ -173,8 +178,8 @@ def _flag(h, l, c, v, atr, move, s, put):
             last = i
             lo, hi, top, bot = prev
             tail = f"მოცულობა პაუზის {v[i] / V5[i - 1]:.1f}×. " + _risk(c[i], lo, s).replace("ხაზი", "დახურვა")
-            put(i, "FLAG", f"ზრდა +{100 * (top / bot - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, {tail}") if s > 0 else \
-                put(i, "FLAG↓", f"ვარდნა −{100 * (1 - bot / top):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, {tail}")
+            put(i, "FLAG", f"ზრდა +{100 * (top / bot - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, {tail}", _lv(hi, lo, top, bot, s)) if s > 0 else \
+                put(i, "FLAG↓", f"ვარდნა −{100 * (1 - bot / top):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, {tail}", _lv(hi, lo, top, bot, s))
         prev = None
         hi, lo = H5[i], L5[i]
         p = i - 24 + int(np.argmax(h[i - 24:i + 1]))                          # top of the up-move
@@ -187,8 +192,8 @@ def _flag(h, l, c, v, atr, move, s, put):
                 prev = (lo, hi, h[p], l[q])
         run = run + 1 if prev else 0
         if prev:
-            put(i, "TIGHT", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, მე-{run} ბარი. გარღვევა: დახურვა {hi:.2f}-ს ზემოთ. {_risk(hi, lo, s)}") if s > 0 else \
-                put(i, "TIGHT↓", f"ვარდნა −{100 * (1 - l[q] / h[p]):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, მე-{run} ბარი. გარღვევა: დახურვა {1 / hi:.2f}-ს ქვემოთ. {_risk(hi, lo, s)}")
+            put(i, "TIGHT", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, მე-{run} ბარი. გარღვევა: დახურვა {hi:.2f}-ს ზემოთ. {_risk(hi, lo, s)}", _lv(hi, lo, h[p], l[q], s)) if s > 0 else \
+                put(i, "TIGHT↓", f"ვარდნა −{100 * (1 - l[q] / h[p]):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, მე-{run} ბარი. გარღვევა: დახურვა {1 / hi:.2f}-ს ქვემოთ. {_risk(hi, lo, s)}", _lv(hi, lo, h[p], l[q], s))
 
 
 def _run_state(h, l, c, v, av, move):
@@ -216,8 +221,10 @@ def _vol_run(h, l, c, v, move, s, put):
     for i in range(61, n):
         if av[i - 1] > 0 and v[i] >= 3 * av[i - 1] and c[i] > top[i - 1] and c[i] >= (h[i] + l[i]) / 2:
             if i - last > 20:
-                hve = " · HVE: ყველაზე დიდი მოცულობა ჩატვირთულ ისტორიაში" if i >= 250 and v[i] > v[:i].max() else ""
-                put(i, "VOL-IN" if s > 0 else "VOL-IN↓", f"ნაბიჯი 1/4: მოცულობა 50 ბარის საშუალოს {v[i] / av[i - 1]:.1f}×{hve}")
+                more = np.flatnonzero(v[:i] >= v[i])                            # bars since a bigger one; "+" = none in the loaded bars
+                k, top_all = (i - more[-1] - 1, "") if len(more) else (i, "+")
+                hv = f" · ყველაზე დიდი ბოლო {k}{top_all} ბარში" if k >= 250 else ""
+                put(i, "VOL-IN" if s > 0 else "VOL-IN↓", f"ნაბიჯი 1/4: მოცულობა 50 ბარის საშუალოს {v[i] / av[i - 1]:.1f}×{hv}", dict(volx=v[i] / av[i - 1], hv=int(k), hve=not len(more) and i >= 250))
             last = i
     last = -99
     for i in np.flatnonzero(_run_state(h, l, c, v, av, move) >= 0):
@@ -225,7 +232,7 @@ def _vol_run(h, l, c, v, move, s, put):
             q = i - 15 + int(np.argmin(l[i - 15:i + 1]))
             heavy = int((v[q:i + 1] >= 3 * av[q]).sum())
             put(i, "RUN↑" if s > 0 else "RUN↓", f"ნაბიჯი 2/4: {f'ზრდა +{100 * (h[i] / l[q] - 1):.0f}' if s > 0 else f'ვარდნა −{100 * (1 - l[q] / h[i]):.0f}'} % {i - q} ბარში, "
-                f"{heavy} დიდმოცულობიანი ბარი")
+                f"{heavy} დიდმოცულობიანი ბარი", dict(move=100 * (h[i] / l[q] - 1) if s > 0 else -100 * (1 - l[q] / h[i])))
         last = i
 
 
@@ -359,14 +366,26 @@ def _sweep(o, h, l, c, put):
             put(i, "25%✓↓", f"ხაზი {low_line:.2f}, ამ ბარის მაქსიმუმი {h[i]:.2f}")
 
 
-def signals(o, h, l, c, v, tf="1d", poc=None) -> dict:
-    """{bar index: [(name, detail)]}; poc = the daily POC prices (backend/day_poc.py), NaN where a day has none"""
+def focus(h, l, c, v, tf, put) -> None:
+    """the "Focus on one setup" chain only (VOL-IN, RUN, TIGHT, FLAG and mirrors); put(bar, name, detail, levels)"""
+    for s, H, L, C in ((1, h, l, c), (-1, 1 / l, 1 / h, 1 / c)):
+        _flag(H, L, C, v, _atr(H, L, C), _VCP[tf][1], s, put)
+        _vol_run(H, L, C, v, _VCP[tf][1], s, put)
+
+
+def signals(o, h, l, c, v, tf="1d", poc=None, levels=None) -> dict:
+    """{bar index: [(name, detail)]}; poc = the daily POC prices (backend/day_poc.py), NaN where a day has none;
+    levels = a dict to fill with {bar index: {name: numbers}} for the "Focus on one setup" chain"""
     o, h, l, c, v = (np.asarray(x, float) for x in (o, h, l, c, v))
     out = {}
     if len(c) < 61 or tf not in TFS or not (np.isfinite(np.r_[o, h, l, c]).all() and (l > 0).all()):
         return out
     v = np.nan_to_num(v)
-    put = lambda i, name, info: out.setdefault(i, []).append((name, info))
+
+    def put(i, name, info, lv=None):
+        out.setdefault(i, []).append((name, info))
+        if lv and levels is not None:
+            levels.setdefault(i, {})[name] = lv
     _kell(o, h, l, c, v, _atr(h, l, c), put)
     liquid = (c >= 8) & (pd.Series(c * v).rolling(20).mean().to_numpy() >= 1e7) if tf == "1d" else None
     for s, H, L, C in ((1, h, l, c), (-1, 1 / l, 1 / h, 1 / c)):                          # -1: the bearish mirror on 1 / price
@@ -392,6 +411,10 @@ def attach_bars(result: list, tf: str = "1d") -> None:
     if not result or tf not in TFS:
         return
     g = lambda k: [float(b[k]) if b.get(k) is not None else np.nan for b in result]
-    for i, lst in signals(g("open"), g("high"), g("low"), g("close"), g("volume"), tf, g("poc")).items():
+    lv = {}
+    for i, lst in signals(g("open"), g("high"), g("low"), g("close"), g("volume"), tf, g("poc"), lv).items():
         result[i]["setup_marks"] = [s for s, _ in lst]
         result[i]["setup_marks_info"] = {s: t for s, t in lst}
+        lines = {k: {"line": round(x["line"], 4), "stop": round(x["stop"], 4)} for k, x in lv.get(i, {}).items() if "line" in x}
+        if lines:                                                              # entry line and stop of TIGHT / FLAG, drawn on the chart
+            result[i]["setup_lv"] = lines
