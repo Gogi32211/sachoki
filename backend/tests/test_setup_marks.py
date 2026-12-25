@@ -30,7 +30,7 @@ def test_marks_do_not_read_the_future():
         if seed < 6:
             for t in range(61, len(f[0]), 3):
                 assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), (seed, t)
-    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓", "FIB61", "FIB61↓"} - HAND == ALL - NO_WICKS, ALL - seen
+    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓", "FIB61", "FIB61↓", "VOL-IN", "VOL-IN↓", "RUN↑", "RUN↓"} - HAND == ALL - NO_WICKS, ALL - seen
 
 
 def test_qm_and_vcp_bars_are_stable_when_truncated():
@@ -67,6 +67,20 @@ def test_tight_marks_the_pause_before_the_breakout():
         assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), t
     down = sm.signals(*_mirror(f))
     assert [t for t, x in down.items() if "TIGHT↓" in {s for s, _ in x}] == tight
+
+
+def test_the_whole_focus_setup_in_order():
+    f = _flag_frame()
+    for g, d in ((f, ""), (_mirror(f), "↓")):
+        full = sm.signals(*g)
+        at = lambda name: [t for t, x in full.items() if name in {s for s, _ in x}]
+        vol, run, tight, flag = at("VOL-IN" + d), at("RUN" + (d or "↑")), at("TIGHT" + d), at("FLAG" + d)
+        assert vol == [80] and len(run) == 1 and flag == [96]
+        assert vol[0] < run[0] <= 87 < tight[0] < flag[0]
+        for t in range(78, len(f[0])):
+            assert sm.signals(*(x[:t + 1] for x in g)).get(t) == full.get(t), t
+        info = dict(full[95])["TIGHT" + d]
+        assert "სტოპი" in info and "რისკი" in info and "სტოპი" in dict(full[96])["FLAG" + d]
 
 
 def _pull_frame():
