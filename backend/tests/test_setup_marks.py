@@ -4,7 +4,8 @@ import pandas as pd
 
 import setup_marks as sm
 
-ALL = {"BnB↑", "BnB↓", "W-Pop", "W-Drop", "X-Back↑", "X-Back↓", "Exh", "RevExt", "QM", "VCP", "SWEEP↑", "25%✓", "SWEEP↓", "25%✓↓", "QM↓", "VCP↓"}
+ALL = {"BnB↑", "BnB↓", "W-Pop", "W-Drop", "X-Back↑", "X-Back↓", "Exh", "RevExt", "QM", "VCP", "SWEEP↑", "25%✓", "SWEEP↓", "25%✓↓", "QM↓", "VCP↓",
+       "PB20-50", "PB-GO", "PB20-50↓", "PB-GO↓"}
 NO_WICKS = {"SWEEP↑", "SWEEP↓"}                                               # _frame has no long wicks: tested on their own
 
 
@@ -27,7 +28,7 @@ def test_marks_do_not_read_the_future():
         if seed < 6:
             for t in range(61, len(f[0]), 3):
                 assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), (seed, t)
-    assert seen - {"FLAG", "FLAG↓"} == ALL - NO_WICKS, ALL - seen
+    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓"} == ALL - NO_WICKS, ALL - seen
 
 
 def test_qm_and_vcp_bars_are_stable_when_truncated():
@@ -53,6 +54,41 @@ def test_flag_fires_on_the_breakout_bar_only():
     hit = [t for t, x in sm.signals(*f).items() if "FLAG" in {s for s, _ in x}]
     assert hit == [96]
     assert "FLAG" in {s for s, _ in sm.signals(*(x[:97] for x in f))[96]}
+
+
+def test_tight_marks_the_pause_before_the_breakout():
+    f = _flag_frame()
+    full = sm.signals(*f)
+    tight = [t for t, x in full.items() if "TIGHT" in {s for s, _ in x}]
+    assert tight and tight[-1] == 95 and tight == list(range(tight[0], 96))    # every pause bar up to the one before FLAG, not the breakout
+    for t in range(80, len(f[0])):
+        assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), t
+    down = sm.signals(*_mirror(f))
+    assert [t for t, x in down.items() if "TIGHT↓" in {s for s, _ in x}] == tight
+
+
+def _pull_frame():
+    """a steady rise, a slow slide between EMA20 and EMA50, then a close back above EMA20"""
+    up = 20 * 1.008 ** np.arange(110)
+    c = np.r_[up, up[-1] * np.r_[.985, .97, .955, .945, .94, .938, .937, .936, .936, .937], up[-1] * 1.0]
+    o = np.r_[c[0], c[:-1]]
+    return o, np.maximum(o, c) * 1.004, np.minimum(o, c) * .996, c, np.full(len(c), 3e6)
+
+
+def test_pullback_between_the_averages():
+    f = _pull_frame()
+    n = len(f[0])
+    c = pd.Series(f[3])
+    e20, e50 = (c.ewm(span=k, adjust=False).mean().to_numpy() for k in (20, 50))
+    full = sm.signals(*f)
+    at = lambda name, m: [t for t, x in m.items() if name in {s for s, _ in x}]
+    zone = at("PB20-50", full)
+    assert zone and zone[-1] == n - 2 and at("PB-GO", full) == [n - 1]
+    for t in zone:
+        assert all(e50[k] <= f[3][k] <= e20[k] for k in range(t - 4, t + 1))
+    assert f[3][-1] > e20[-1]
+    down = sm.signals(*_mirror(f))
+    assert at("PB20-50↓", down) == zone and at("PB-GO↓", down) == [n - 1]
 
 
 def test_flag_skips_a_price_pinned_to_a_deal():

@@ -18,6 +18,10 @@ VCP: causal zigzag (reversal >= 1.5 ATR and a floor per timeframe); the last thr
 FLAG ("Focus on one setup"): an up-move >= the VCP rally size in <= 15 bars with >= 2 bars of >= 3x volume (the heaviest one up), then 4-20 bars
   later a 5-bar pause <= 1.6 ATR wide on <= half the volume, holding EMA20 and 40 % of the move; close above the pause, volume >= 1.5x the pause.
   A pause under 1.5 % wide (1D) is left out: that is a takeover target pinned to its deal price.
+TIGHT (point 3 of the same picture, 2026-12-25, user "chartze vipovnot xolme"): the pause itself, on every bar that ends such a 5-bar pause,
+  so it is on the chart BEFORE the breakout; FLAG = the close above a pause that TIGHT marked on the bar before.
+PB20-50 ("Different ways to trade pullbacks", point 1): EMA20 > EMA50, EMA50 rising, five closes in a row between the two averages, those five
+  bars <= 2.5 ATR wide, after a high >= EMA20 + 2 ATR in the 26 bars before. PB-GO = the next close back above EMA20, higher than the last one.
 SWEEP↑: the previous bar is red, this low goes under its low, the close is back inside its range, and the lower wick is >= half of this bar.
 25%✓: the low never went under the previous bar's high - 25 % of its range. Measured 2004-26: both say nothing about the next days.
 QM↓ / VCP↓ / FLAG↓ / SWEEP↓ / 25%✓↓ (2026-12-25, user "amati shebrunebuli signalebic minda yvela"): the bearish mirrors. The same code reads the
@@ -138,27 +142,53 @@ def _vcp(h, l, c, atr, floor, rally, s, put):
 
 
 def _flag(h, l, c, v, atr, move, s, put):
+    """TIGHT on every bar that ends a tight 5-bar pause after the up-move; FLAG on the bar that closes above a pause TIGHT marked the bar before"""
     n = len(c)
     e1, e2 = _ema(c, 10), _ema(c, 20)
     H5, L5 = pd.Series(h).rolling(5).max().to_numpy(), pd.Series(l).rolling(5).min().to_numpy()
     V5, av = pd.Series(v).rolling(5).mean().to_numpy(), pd.Series(v).rolling(50).mean().to_numpy()
-    last = -99
-    for i in range(90, n):
-        if i - last <= _GAP or not (c[i] > H5[i - 1] and V5[i - 1] > 0 and v[i] >= 1.5 * V5[i - 1] and c[i] > e1[i] > e2[i]):
-            continue
-        hi, lo = H5[i - 1], L5[i - 1]
-        p = i - 25 + int(np.argmax(h[i - 25:i]))                              # top of the up-move
+    last, run, prev = -99, 0, None
+    for i in range(89, n):
+        if prev and i - last > _GAP and c[i] > prev[1] and v[i] >= 1.5 * V5[i - 1] and c[i] > e1[i] > e2[i]:
+            last = i
+            lo, hi, top, bot = prev
+            tail = f"მოცულობა პაუზის {v[i] / V5[i - 1]:.1f}×"
+            put(i, "FLAG", f"ზრდა +{100 * (top / bot - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, {tail}") if s > 0 else \
+                put(i, "FLAG↓", f"ვარდნა −{100 * (1 - bot / top):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, {tail}")
+        prev = None
+        hi, lo = H5[i], L5[i]
+        p = i - 24 + int(np.argmax(h[i - 24:i + 1]))                          # top of the up-move
         q = p - 15 + int(np.argmin(l[p - 15:p + 1]))                          # its low
         leg = v[q:p + 1]
-        if not (4 <= i - p <= 20 and h[p] / l[q] - 1 >= move and av[q] > 0 and (leg >= 3 * av[q]).sum() >= 2):
-            continue
-        k = q + int(np.argmax(leg))
-        if (c[k] >= c[k - 1] and .06 * move * lo <= hi - lo <= 1.6 * atr[i - 1] and V5[i - 1] <= .5 * leg.max() and lo >= .98 * e2[i - 1]
-                and (h[p] - l[p:i].min()) <= .6 * (h[p] - l[q])):
-            last = i
-            tail = f"მოცულობა პაუზის {v[i] / V5[i - 1]:.1f}×"
-            put(i, "FLAG", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, {tail}") if s > 0 else \
-                put(i, "FLAG↓", f"ვარდნა −{100 * (1 - l[q] / h[p]):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, {tail}")
+        if V5[i] > 0 and 3 <= i - p <= 19 and h[p] / l[q] - 1 >= move and av[q] > 0 and (leg >= 3 * av[q]).sum() >= 2:
+            k = q + int(np.argmax(leg))
+            if (c[k] >= c[k - 1] and .06 * move * lo <= hi - lo <= 1.6 * atr[i] and V5[i] <= .5 * leg.max() and lo >= .98 * e2[i]
+                    and (h[p] - l[p:i + 1].min()) <= .6 * (h[p] - l[q])):
+                prev = (lo, hi, h[p], l[q])
+        run = run + 1 if prev else 0
+        if prev:
+            put(i, "TIGHT", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, მე-{run} ბარი. გარღვევა: დახურვა {hi:.2f}-ს ზემოთ") if s > 0 else \
+                put(i, "TIGHT↓", f"ვარდნა −{100 * (1 - l[q] / h[p]):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, მე-{run} ბარი. გარღვევა: დახურვა {1 / hi:.2f}-ს ქვემოთ")
+
+
+def _pull(h, l, c, atr, s, put):
+    """PB20-50 on every bar that ends a quiet 5-bar stay between EMA20 and EMA50 in an uptrend; PB-GO on the first close back above EMA20"""
+    n = len(c)
+    e2, e5 = _ema(c, 20), _ema(c, 50)
+    H5, L5 = pd.Series(h).rolling(5).max().to_numpy(), pd.Series(l).rolling(5).min().to_numpy()
+    inside = (c <= e2) & (c >= e5)
+    run, prev = 0, False
+    name = "" if s > 0 else "↓"
+    px = (lambda x: x) if s > 0 else (lambda x: 1 / x)
+    for i in range(80, n):
+        if prev and c[i] > e2[i] and c[i] > c[i - 1]:
+            put(i, "PB-GO" + name, f"{run} ბარი EMA20-სა და EMA50-ს შორის, დახურვა ისევ EMA20-ის ({px(e2[i]):.2f}) {'ზემოთ' if s > 0 else 'ქვემოთ'}")
+        ok = bool(inside[i - 4:i + 1].all() and e2[i] > e5[i] > e5[i - 10] and H5[i] - L5[i] <= 2.5 * atr[i]
+                  and h[i - 30:i - 4].max() >= e2[i] + 2 * atr[i])
+        run = (run + 1 if prev else 5) if ok else 0
+        prev = ok
+        if ok:
+            put(i, "PB20-50" + name, f"მე-{run} ბარი EMA20-სა ({px(e2[i]):.2f}) და EMA50-ს ({px(e5[i]):.2f}) შორის")
 
 
 def _sweep(o, h, l, c, put):
@@ -192,6 +222,7 @@ def signals(o, h, l, c, v, tf="1d") -> dict:
             _qm(H, L, C, v, liquid, s, put)
         _vcp(H, L, C, atr, *_VCP[tf], s, put)
         _flag(H, L, C, v, atr, _VCP[tf][1], s, put)
+        _pull(H, L, C, atr, s, put)
     _sweep(o, h, l, c, put)
     return out
 
