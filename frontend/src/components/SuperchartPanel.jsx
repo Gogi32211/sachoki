@@ -402,6 +402,20 @@ const HIDDEN_L_SIGS = new Set(['CCI', 'CCI0R', 'BX↑', 'BX↓', 'BO↑', 'BO↓
 const HIDDEN_I_SIGS = new Set(['UM', 'BB↑', 'CONSO'])
 
 // U/DN row tooltips (ema_ub.py). Depth: short = EMA9+20, mid = EMA50, long = EMA89/200.
+// Named chart setups on the EDGE row (2026-12-25, user) — rules in backend/setup_marks.py. [side, Georgian description]; display only.
+const SETUP_MARKS = {
+  'BnB↑': [1, 'Base ’n Break (ოლივერ კელი): 10-ბარიანი ვიწრო ბაზის გარღვევა ზემოთ, EMA10 > EMA20, მოცულობა ≥ 1.5×'],
+  'W-Pop': [1, 'Wedge Pop (ოლივერ კელი): ვარდნის შემდეგ პირველი დაბრუნება EMA10-ის და EMA20-ის ზემოთ, მოცულობა ≥ 1.5×'],
+  'X-Back↑': [1, 'EMA Crossback (ოლივერ კელი): Wedge Pop-ის შემდეგ პირველი დაბრუნება EMA10/20-თან, რომელმაც გაუძლო'],
+  RevExt: [1, 'Reversal Extension (ოლივერ კელი): ფასი EMA10-დან 3 ATR-ით ან მეტით ქვემოთაა — გადაჭიმული ვარდნა'],
+  Exh: [-1, 'Exhaustion Extension (ოლივერ კელი): ფასი EMA10-დან 3 ATR-ით ან მეტით ზემოთაა — გადაჭიმული ზრდა, კელი აქ ყიდის'],
+  'W-Drop': [-1, 'Wedge Drop (ოლივერ კელი): ზრდის შემდეგ პირველი ჩავარდნა EMA10-ის და EMA20-ის ქვემოთ, მოცულობა ≥ 1.5×'],
+  'X-Back↓': [-1, 'EMA Crossback ქვემოთ (ოლივერ კელი): Wedge Drop-ის შემდეგ პირველი ასვლა EMA10/20-თან, რომელიც უკან დაბრუნდა'],
+  'BnB↓': [-1, 'Base ’n Break ქვემოთ (ოლივერ კელი): 10-ბარიანი ვიწრო ბაზის გარღვევა ქვემოთ, EMA10 < EMA20, მოცულობა ≥ 1.5×'],
+  QM: [1, 'Qullamaggie: ლიდერი (≥ +30 %), მჭიდრო პაუზა 10/20-დღიან საშუალოებთან და დახურვა პაუზის ზემოთ (მხოლოდ 1D)'],
+  VCP: [1, 'VCP (მინერვინი): სამი ზედიზედ შემცირებული ვარდნა და დახურვა ბოლო მწვერვალის ზემოთ'],
+  FLAG: [1, 'FLAG („Focus on one setup“): სწრაფი ზრდა დიდი მოცულობით, ძალიან ვიწრო პაუზა მცირე მოცულობით და დახურვა პაუზის ზემოთ'],
+}
 const _UB_DEPTH = ['EMA9+20', 'EMA50', 'EMA89/200']
 const _U_CTX = ['ტრენდი ქვემოთ (EMA50<EMA89)', 'ტრენდი ზემოთ, მთლიანი (EMA50>EMA89, EMA20>EMA50)',
                 'ტრენდი ზემოთ, უკუსვლაში (EMA50>EMA89, EMA20<EMA50)']
@@ -1435,7 +1449,8 @@ const ROWS = [
       const f = b.fly ?? []
       const fly = b.fly_fresh && f.length ? [`✦${f[0]}`, ...f.slice(1)] : f
       // BYY / SYY / NYY (2026-11-23, user): in-zone P89 follow-through ≤ 3 bars — backend/zone_p89_yy.py, own field b.zyy, display only
-      return [...fly, ...(b.edges ?? []), ...(b.zyy ?? [])]   // FLY leads whenever the bar has one
+      // Kell cycle / QM / VCP (2026-12-25, user): named chart setups — backend/setup_marks.py, own field b.setup_marks, display only
+      return [...fly, ...(b.edges ?? []), ...(b.zyy ?? []), ...(b.setup_marks ?? [])]   // FLY leads whenever the bar has one
     },
     // ↺ (WEEKLY_CTX_V1 C, 2026-10-24): this setup ALREADY fired on the previous week's WEEKLY bar → the daily fire is
     // late: −0.67 pp vs other fires (VERIFY 2024-26, every year); the Brain sizes it ×0.8 (gate_wk_repeat).
@@ -1443,6 +1458,8 @@ const ROWS = [
     // its own colour (user 2026-10-24): orange is used by no other EDGE chip, so a late fire stands out at a glance
     chipMarkCls: 'bg-orange-600 text-orange-50 font-semibold ring-1 ring-orange-300 border-dashed border-orange-200',
     sigTitle: (s, b) => {
+      if (SETUP_MARKS[s] && (b?.setup_marks ?? []).includes(s))
+        return `${s} — ${SETUP_MARKS[s][1]}\n${b?.setup_marks_info?.[s] ?? ''}\nმხოლოდ აღნიშვნაა გრაფიკზე. ჩანს იმ ბარზე, რომლის დახურვაზეც შესრულდა, და მერე აღარ იცვლება.`
       if (s === 'BYY')
         return `BYY — the in-zone P89 held and was taken out upward: close above the P89 bar's high within 3 bars, no low under its low. `
           + `${b?.zyy_info ?? ''}\nDisplay only, NOT a validated edge. 50 S&P names 2004-26 (survivor list, descriptive): 54 % of in-zone P89 get a BYY; `
@@ -1481,7 +1498,9 @@ const ROWS = [
         ? `EDGE🟢 premium combo: ${s} + same-bar 🟢REV (validated 2026-07-20 — QZC +2.69% med+ · D+L1 +3.46% TRAIN+ · RTB +2.04% 6/6yr · P55 +1.89%)`
         : `Edge-board setup fired on this bar: ${s} (edge_replay mask — identical to the backtest)`
     },
-    chipCls: (s, b) => s === 'BYY'
+    chipCls: (s, b) => SETUP_MARKS[s]
+      ? (SETUP_MARKS[s][0] > 0 ? 'bg-cyan-950 text-cyan-200' : 'bg-rose-950 text-rose-200')
+      : s === 'BYY'
       ? 'bg-sky-900 text-sky-200 ring-1 ring-sky-500/50'
       : s === 'NYY'
       ? 'bg-stone-800 text-amber-200 ring-1 ring-amber-400/40'
@@ -3721,7 +3740,7 @@ export default function SuperchartPanel({
       'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
-      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
+      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
       'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
@@ -4042,6 +4061,7 @@ export default function SuperchartPanel({
       b.fly_fresh ? 1 : 0,
       join(b.edges),
       join(b.zyy),
+      join(b.setup_marks),
       b.seq34 ? b.seq34.seq : '',
       b.seq34?.win ?? '',
       b.seq34?.dsr ?? '',

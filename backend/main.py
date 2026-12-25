@@ -8054,6 +8054,14 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _cv_attach(result, ticker)
         except Exception:
             log.warning("convergence attach skipped", exc_info=True)
+    # Kell cycle / QM / VCP / FLAG (2026-12-25, user "ubralod minda chartze vxedavde am adgilebs da EDGE-s zolSi damimate, Sesabamisi
+    # saxelebit") — backend/setup_marks.py, 1D / 1W / 4H / 1H. Own field b["setup_marks"] (NOT b["edges"]). Display only.
+    if result and _disp and not _last_only:
+        try:
+            from setup_marks import attach_bars as _sm_attach
+            _sm_attach(result, tf)
+        except Exception:
+            log.debug("setup marks attach skipped", exc_info=True)
     # ⛓ ▭ CHAIN on 1W (2026-12-07, user GIS 1W "gadadebuli zonebi" → ✅): overlapping ▭ boxes ↗/→/↘ as chips on the 🧩 STRUCT row
     # (1D runs inside struct_signals.attach_bars above). backend/struct_signals.py, nightly store + live fallback. Display only.
     if tf == "1w" and result:

@@ -1,0 +1,170 @@
+"""Named chart setups on the Superchart EDGE row (2026-12-25, user: "ubralod minda chartze vxedavde am adgilebs da EDGE-s zolSi
+damimate, Sesabamisi saxelebit"): Oliver Kell's price cycle, the Qullamaggie breakout, Minervini's VCP,
+the tight flag after a heavy-volume run.
+
+DISPLAY ONLY — not validated Edge setups. Own field b["setup_marks"] (NOT b["edges"]), so Edge filters, the Brain, scores and the
+convergence row never see them. Every mark is stamped on the bar whose close completes it and never moves (tests/test_setup_marks.py).
+
+Kell (EMA10 / EMA20; ATR14; volume = x the average of the 20 bars before):
+  BnB↑    Base 'n Break: EMA10 > EMA20 rising, the previous 10 bars span <= 3.5 ATR after a rise, close above their high, volume >= 1.5x
+  W-Pop   Wedge Pop: >= 10 of the last 15 closes under EMA20, first close back above both EMAs and the last 5 highs, volume >= 1.5x
+  X-Back↑ EMA Crossback: 3-15 bars after a W-Pop, no close under EMA20 since, the low touches EMA10 / EMA20, green close above both
+  Exh     Exhaustion Extension: first close >= EMA10 + 3 ATR (re-arms when a close is back within 1 ATR of EMA10)
+  BnB↓ / W-Drop / X-Back↓ / RevExt = the mirror images (Reversal Extension = first close <= EMA10 - 3 ATR)
+QM (1D only; the wide daily rules of research_out/qm_breakout_v1): leader (+30 % in 21, 63 or 126 bars), ADR >= 4 %, a tight pause on the
+  10 / 20-day averages, then a close above the pause's 5-bar high. The original buys inside the day; here it is the day's close.
+VCP: causal zigzag (reversal >= 1.5 ATR and a floor per timeframe); the last three pullbacks shrink (d1 > d2 > d3, d3 <= d1 / 2) after a prior
+  rally, tops within 10 % of the first one, close above the last top and EMA50.
+FLAG ("Focus on one setup"): an up-move >= the VCP rally size in <= 15 bars with >= 2 bars of >= 3x volume (the heaviest one up), then 4-20 bars
+  later a 5-bar pause <= 1.6 ATR wide on <= half the volume, holding EMA20 and 40 % of the move; close above the pause, volume >= 1.5x the pause.
+  A pause under 1.5 % wide (1D) is left out: that is a takeover target pinned to its deal price."""
+import numpy as np
+import pandas as pd
+
+TFS = ("1d", "1w", "4h", "1h")
+_VCP = {"1d": (.025, .25), "1w": (.04, .25), "4h": (.015, .18), "1h": (.01, .125)}      # zigzag floor, prior rally
+_GAP = 5                                                                                  # bars before the same BnB / QM may print again
+
+
+def _ema(c, n):
+    return pd.Series(c).ewm(span=n, adjust=False).mean().to_numpy()
+
+
+def _kell(o, h, l, c, v, atr, put):
+    n = len(c)
+    e1, e2 = _ema(c, 10), _ema(c, 20)
+    av = pd.Series(v).rolling(20, min_periods=20).mean().to_numpy()
+    last = {}
+    armed = {1: True, -1: True}
+    for i in range(60, n):
+        a = atr[i - 1]
+        if not a > 0:
+            continue
+        vr = v[i] / av[i - 1] if av[i - 1] > 0 else 0.0
+        for s in (1, -1):                                                     # s = -1 reads the mirrored price
+            ci, e1i, e2i = s * c[i], s * e1[i], s * e2[i]
+            top = h if s > 0 else -l                                          # the side a break has to clear
+            bot = l if s > 0 else -h
+            ext = (ci - e1i) / a
+            if ext >= 3 and armed[s]:
+                armed[s] = False
+                put(i, "Exh" if s > 0 else "RevExt", f"დახურვა EMA10-დან {ext:.1f} ATR-ით {'ზემოთ' if s > 0 else 'ქვემოთ'}")
+            elif ext <= 1:
+                armed[s] = True
+            if not (ci > e1i and ci > e2i):
+                continue
+            H, L = top[i - 10:i].max(), bot[i - 10:i].min()
+            if (e1i > e2i and e2i > s * e2[i - 5] and vr >= 1.5 and ci > H and H - L <= 3.5 * a and s * c[i - 10] > s * c[i - 30]):
+                if i - last.get(("b", s), -99) > _GAP:
+                    lo, hi = sorted((abs(H), abs(L)))
+                    put(i, "BnB↑" if s > 0 else "BnB↓", f"ბაზა 10 ბარი {lo:.2f}–{hi:.2f}, მოცულობა {vr:.1f}×")
+                    last[("b", s)] = i
+                continue
+            under = int((s * c[i - 15:i] < s * e2[i - 15:i]).sum())
+            first = s * c[i - 1] <= s * e2[i - 1] or s * c[i - 1] <= s * e1[i - 1]
+            if under >= 10 and first and ci > top[i - 5:i].max() and vr >= 1.5:
+                put(i, "W-Pop" if s > 0 else "W-Drop", f"წინა 15 დახურვიდან {under} EMA20-ის {'ქვემოთ' if s > 0 else 'ზემოთ'}, მოცულობა {vr:.1f}×")
+                last[("w", s)] = i
+                continue
+            w = last.get(("w", s))
+            if w is not None and 3 <= i - w <= 15 and (s * c[w:i + 1] >= s * e2[w:i + 1]).all() \
+                    and bot[i] <= max(e1i, e2i) and ci > s * o[i]:
+                put(i, "X-Back↑" if s > 0 else "X-Back↓", f"{'W-Pop' if s > 0 else 'W-Drop'}-იდან {i - w} ბარში შეეხო EMA10/20-ს")
+                last[("w", s)] = None
+
+
+def _qm(h, l, c, v, put):
+    n = len(c)
+    if n < 131:
+        return
+    C, H, L = pd.Series(c), pd.Series(h), pd.Series(l)
+    lead = pd.concat([C / C.shift(k) - 1 for k in (21, 63, 126)], axis=1).max(axis=1)
+    rng = H / L - 1
+    adr, adr5 = rng.rolling(20).mean(), rng.rolling(5).mean()
+    s10, s20, s50 = (C.rolling(k).mean() for k in (10, 20, 50))
+    h40, lo5, lvl = H.rolling(40).max(), L.rolling(5).min(), H.rolling(5).max().to_numpy()
+    since = H.rolling(40).apply(lambda x: 39 - int(np.argmax(x)), raw=True)
+    ok = ((c >= 8) & (C * pd.Series(v).rolling(20).mean() >= 1e7) & (lead >= .30) & (adr >= .04) & (since >= 5) & (C >= .75 * h40)
+          & (adr5 <= .75 * adr) & (lo5 > lo5.shift(5)) & ((C / s10 - 1).abs() <= adr) & (s20 >= s50) & (C >= .98 * s20)
+          & (s10 >= .99 * s20)).to_numpy()
+    last = -99
+    for i in range(131, n):
+        if ok[i - 1] and c[i] > lvl[i - 1] and i - last > _GAP:
+            last = i
+            put(i, "QM", f"ლიდერი +{100 * lead.iat[i - 1]:.0f} %, პაუზის ზედა ზღვარი {lvl[i - 1]:.2f}")
+
+
+def _vcp(h, l, c, atr, floor, rally, put):
+    n = len(c)
+    e50 = _ema(c, 50)
+    piv = []                                                                  # confirmed tops: [top, index, lowest low since]
+    up, hi, hii, lo, fired = True, h[0], 0, 0.0, True
+    for i in range(1, n):
+        th = max(floor, 1.5 * atr[i - 1] / c[i - 1]) if atr[i - 1] > 0 else floor
+        if up:
+            if h[i] > hi:
+                hi, hii = h[i], i
+            elif l[i] <= hi * (1 - th):
+                piv = piv[-2:] + [[hi, hii, l[i]]]
+                up, lo, fired = False, l[i], False
+        elif l[i] < lo:
+            lo = piv[-1][2] = l[i]
+        elif h[i] >= lo * (1 + th):
+            up, hi, hii = True, h[i], i
+        if fired or len(piv) < 3 or c[i] <= piv[-1][0]:
+            continue
+        fired = True
+        (H1, i1, L1), (H2, _, L2), (H3, _, L3) = piv
+        d1, d2, d3 = 1 - L1 / H1, 1 - L2 / H2, 1 - L3 / H3
+        if (i >= 60 and d1 > d2 > d3 and d3 <= .5 * d1 and H1 / l[max(0, i1 - 60):i1 + 1].min() - 1 >= rally
+                and H2 >= .9 * H1 and .9 * H1 <= H3 <= 1.1 * H1 and c[i] > e50[i]):
+            put(i, "VCP", f"ვარდნები {100 * d1:.0f} % → {100 * d2:.0f} % → {100 * d3:.0f} %, წინააღმდეგობა {H3:.2f}")
+
+
+def _flag(h, l, c, v, atr, move, put):
+    n = len(c)
+    e1, e2 = _ema(c, 10), _ema(c, 20)
+    H5, L5 = pd.Series(h).rolling(5).max().to_numpy(), pd.Series(l).rolling(5).min().to_numpy()
+    V5, av = pd.Series(v).rolling(5).mean().to_numpy(), pd.Series(v).rolling(50).mean().to_numpy()
+    last = -99
+    for i in range(90, n):
+        if i - last <= _GAP or not (c[i] > H5[i - 1] and V5[i - 1] > 0 and v[i] >= 1.5 * V5[i - 1] and c[i] > e1[i] > e2[i]):
+            continue
+        hi, lo = H5[i - 1], L5[i - 1]
+        p = i - 25 + int(np.argmax(h[i - 25:i]))                              # top of the up-move
+        q = p - 15 + int(np.argmin(l[p - 15:p + 1]))                          # its low
+        leg = v[q:p + 1]
+        if not (4 <= i - p <= 20 and h[p] / l[q] - 1 >= move and av[q] > 0 and (leg >= 3 * av[q]).sum() >= 2):
+            continue
+        k = q + int(np.argmax(leg))
+        if (c[k] >= c[k - 1] and .06 * move * lo <= hi - lo <= 1.6 * atr[i - 1] and V5[i - 1] <= .5 * leg.max() and lo >= .98 * e2[i - 1]
+                and (h[p] - l[p:i].min()) <= .6 * (h[p] - l[q])):
+            last = i
+            put(i, "FLAG", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, მოცულობა პაუზის {v[i] / V5[i - 1]:.1f}×")
+
+
+def signals(o, h, l, c, v, tf="1d") -> dict:
+    """{bar index: [(name, detail)]}"""
+    o, h, l, c, v = (np.asarray(x, float) for x in (o, h, l, c, v))
+    out = {}
+    if len(c) < 61 or tf not in TFS or not (np.isfinite(np.r_[o, h, l, c]).all() and (l > 0).all()):
+        return out
+    v = np.nan_to_num(v)
+    put = lambda i, name, info: out.setdefault(i, []).append((name, info))
+    pc = np.r_[c[0], c[:-1]]
+    atr = pd.Series(np.maximum.reduce([h - l, np.abs(h - pc), np.abs(l - pc)])).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
+    _kell(o, h, l, c, v, atr, put)
+    if tf == "1d":
+        _qm(h, l, c, v, put)
+    _vcp(h, l, c, atr, *_VCP[tf], put)
+    _flag(h, l, c, v, atr, _VCP[tf][1], put)
+    return out
+
+
+def attach_bars(result: list, tf: str = "1d") -> None:
+    if not result or tf not in TFS:
+        return
+    g = lambda k: [float(b[k]) if b.get(k) is not None else np.nan for b in result]
+    for i, lst in signals(g("open"), g("high"), g("low"), g("close"), g("volume"), tf).items():
+        result[i]["setup_marks"] = [s for s, _ in lst]
+        result[i]["setup_marks_info"] = {s: t for s, t in lst}
