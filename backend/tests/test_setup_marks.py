@@ -7,6 +7,7 @@ import setup_marks as sm
 ALL = {"BnB↑", "BnB↓", "W-Pop", "W-Drop", "X-Back↑", "X-Back↓", "Exh", "RevExt", "QM", "VCP", "SWEEP↑", "25%✓", "SWEEP↓", "25%✓↓", "QM↓", "VCP↓",
        "PB20-50", "PB-GO", "PB20-50↓", "PB-GO↓",
        "R→S", "S→R", "FIB61", "FIB61↓"}
+HAND = {k + d for k in ("VTURN", "VCONF", "VBASE") for d in "↑↓"}                                                   # rare on _frame: tested on their own
 NO_WICKS = {"SWEEP↑", "SWEEP↓", "R→S", "S→R", "FIB61", "FIB61↓"}                                               # _frame has no long wicks: tested on their own
 
 
@@ -29,7 +30,7 @@ def test_marks_do_not_read_the_future():
         if seed < 6:
             for t in range(61, len(f[0]), 3):
                 assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), (seed, t)
-    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓", "FIB61", "FIB61↓"} == ALL - NO_WICKS, ALL - seen
+    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓", "FIB61", "FIB61↓"} - HAND == ALL - NO_WICKS, ALL - seen
 
 
 def test_qm_and_vcp_bars_are_stable_when_truncated():
@@ -127,6 +128,49 @@ def test_engulfing_at_the_618_line():
     assert not _has(_bars(path, (22.58, 22.8, 22.55, 22.75)), "FIB61")        # does not engulf the red body
     shallow = np.r_[path[:74], np.linspace(25.7, 24.6, 4), 24.3, 24.6]
     assert not _has(_bars(shallow, (24.28, 24.8, 24.25, 24.7)), "FIB61")      # only ~30 % back
+
+
+def _base_frame():
+    """a fall, then a base 19-21: heavy red bars first, heavy green ones later, a break at the end"""
+    base = np.tile([19.4, 20.6, 19.6, 20.4, 19.5], 6)
+    c = np.r_[np.linspace(30, 28, 60), np.linspace(27, 20.5, 10), base, 19.7, 19.9, 20.1, 20.3, 20.5, 20.7, 20.8, 22.5]
+    o = np.r_[c[0], c[:-1]]
+    v = np.where(c < o, 2e6, 1e6)
+    v[88:] = np.where(c[88:] > o[88:], 4e6, 1e6)
+    return o, np.maximum(o, c) + .3, np.minimum(o, c) - .3, c, v
+
+
+def test_volume_hand_over_inside_a_base():
+    f = _base_frame()
+    n = len(f[0])
+    one = {k: _has(f, k) for k in ("VTURN↑", "VCONF↑", "VBASE↑")}
+    assert all(len(x) == 1 for x in one.values()), one
+    a, b, e = (one[k][0] for k in ("VTURN↑", "VCONF↑", "VBASE↑"))
+    assert a < b < e == n - 1
+    up = f[3] > f[0]
+    assert f[4][a - 9:a + 1][up[a - 9:a + 1]].sum() >= f[4][a - 9:a + 1][~up[a - 9:a + 1]].sum()
+    full = sm.signals(*f)
+    for t in range(61, n):
+        assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), t
+    assert [_has(_mirror(f), k + "↓") for k in ("VTURN", "VCONF", "VBASE")] == [[a], [b], [e]]
+    lost = [x.copy() for x in f]
+    lost[3][a + 1], lost[2][a + 1] = 18., 17.9                                # a close under the floor cancels the rest
+    assert _has(lost, "VTURN↑") == [a] and not _has(lost, "VCONF↑") and not _has(lost, "VBASE↑")
+
+
+def test_slow_poc_drift():
+    n = 100
+    f = [np.full(n, 20.), np.full(n, 20.5), np.full(n, 19.5), np.full(n, 20.), np.full(n, 1e6)]
+    poc = np.r_[np.full(80, 20.), np.linspace(20.02, 20.4, 20)]
+    at = lambda p, name, tf="1d": [t for t, x in sm.signals(*f, tf, p).items() if name in {s for s, _ in x}]
+    hit = at(poc, "POC↗")
+    assert len(hit) == 1 and hit[0] >= 80 and not at(poc, "POC↘")
+    assert at(40 - poc, "POC↘") == hit and not at(40 - poc, "POC↗")
+    assert not at(np.r_[poc[:80], np.linspace(20.5, 30, 20)], "POC↗")         # more than 2 ATR is not slow
+    assert not at(poc, "POC↗", "1w") and not at(np.full(n, np.nan), "POC↗")
+    full = sm.signals(*f, "1d", poc)
+    for t in range(61, n):
+        assert sm.signals(*(x[:t + 1] for x in f), "1d", poc[:t + 1]).get(t) == full.get(t), t
 
 
 def test_flag_skips_a_price_pinned_to_a_deal():

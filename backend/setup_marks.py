@@ -25,6 +25,13 @@ PB20-50 ("Different ways to trade pullbacks", point 1): EMA20 > EMA50, EMA50 ris
 SWEEP↑: the previous bar is red, this low goes under its low, the close is back inside its range, and the lower wick is >= half of this bar.
 25%✓: the low never went under the previous bar's high - 25 % of its range. Measured 2004-26: both say nothing about the next days.
 R→S (points 2 and 3 of "Different ways to trade pullbacks", 2026-12-25): an old pivot high, broken, retested from above with a green hammer.
+VTURN↑ / VCONF↑ / VBASE↑ (2026-12-25, user "romel dges moxda es gadasvla da shemdeg dadastureba", from AMD Feb-Apr 2026): who trades more inside a
+  base. The ratio = volume of the bars that closed up / volume of those that closed down. Base = 25 bars <= 4 ATR wide, >= 15 % (1D) under an older high.
+  VTURN↑ the 10-bar ratio crosses 1 in the lower half of the base while the 20-bar one is still under 1; VCONF↑ within 20 bars, no close under the floor:
+  the 20-bar ratio >= 1 and the close above EMA20, two bars in a row; VBASE↑ within 20 more bars: a close above the base. Each only after the one before.
+POC↗ / POC↘ (1D only, user "tu POC nelnela zemot iwevs"): the medians of four consecutive 5-day blocks of the daily POC all rise / fall, <= 2 ATR in total;
+  on the first day of such a run. The newest day's POC comes from 15m bars until the nightly brings 1m, so a mark on it can still change.
+  Measured 2004-26: none of the four predicts the next 20 days (59 % of VTURN↑ lose the floor before the top breaks).
 FIB61: a bullish engulfing at the low of a 50-66 % pullback of a leg >= 6 ATR. S→R / FIB61↓ = the same on negative prices (exact mirror).
 QM↓ / VCP↓ / FLAG↓ / SWEEP↓ / 25%✓↓ (2026-12-25, user "amati shebrunebuli signalebic minda yvela"): the bearish mirrors. The same code reads the
   reciprocal price 1/p, so a rise of 30 % becomes a fall of 23 % (1 - 1/1.3), a break above becomes a break below, supports become resistances;
@@ -243,6 +250,51 @@ def _fib(o, h, l, c, atr, s, put):
             put(i, "FIB61" + ("" if s > 0 else "↓"), f"ტალღა {s * l[q]:.2f} → {s * h[p]:.2f}, უკუსვლა {100 * back:.0f} %, 61.8 % = {s * (h[p] - .618 * leg):.2f}")
 
 
+def _hand(h, l, c, v, atr, deep, s, put):
+    """VTURN↑ -> VCONF↑ -> VBASE↑: volume passes from the falling to the rising bars inside a base, then the base breaks"""
+    n = len(c)
+    pc = np.r_[np.nan, c[:-1]]
+    roll = lambda x, k, f, **q: getattr(pd.Series(x).rolling(k, **q), f)().to_numpy()
+    ratio = lambda k: (roll(np.where(c > pc, v, 0.), k, "sum") + 1) / (roll(np.where(c < pc, v, 0.), k, "sum") + 1)
+    u10, u20, e20 = ratio(10), ratio(20), _ema(c, 20)
+    top, bot = roll(h, 25, "max"), roll(l, 25, "min")
+    old = np.r_[np.full(25, np.nan), roll(h, 80, "max", min_periods=1)[:-25]]              # the high before the base
+    turn = (top - bot <= 4 * atr) & (old >= (1 + deep) * top) & (u10 >= 1) & (np.r_[np.nan, u10[:-1]] < 1) & (u20 < 1) & (c - bot <= .5 * (top - bot))
+    d = "↑" if s > 0 else "↓"
+    who = "ზრდის ბარების მოცულობა / ვარდნის ბარების მოცულობა =" if s > 0 else "ვარდნის ბარების მოცულობა / ზრდის ბარების მოცულობა ="
+    span = lambda a, b: f"{a:.2f}–{b:.2f}" if s > 0 else f"{1 / b:.2f}–{1 / a:.2f}"
+    skip = -1
+    for i in np.flatnonzero(turn):
+        if i < 60 or i <= skip:
+            continue
+        skip = i + 20
+        put(i, "VTURN" + d, f"ბოლო 10 ბარი: {who} {u10[i]:.2f}, ბაზა {span(bot[i], top[i])}")
+        for k in range(i + 1, min(n, i + 21)):
+            if c[k] < bot[i]:
+                break
+            if min(u20[k], u20[k - 1]) >= 1 and c[k] > e20[k] and c[k - 1] > e20[k - 1]:
+                put(k, "VCONF" + d, f"ბოლო 20 ბარი: {who} {u20[k]:.2f}, VTURN{d}-იდან {k - i} ბარი, ბაზა {span(bot[k], top[k])}")
+                for m in range(k + 1, min(n, k + 21)):
+                    if c[m] < bot[i]:
+                        break
+                    if c[m] > top[k]:
+                        put(m, "VBASE" + d, f"დახურვა ბაზის ({span(bot[k], top[k])}) {'ზემოთ' if s > 0 else 'ქვემოთ'}, VCONF{d}-იდან {m - k} ბარი")
+                        break
+                skip = max(skip, k)
+                break
+
+
+def _poc_creep(poc, atr, put):
+    """POC↗ / POC↘: four consecutive 5-day POC medians all rise / fall, <= 2 ATR in total; the first day of the run"""
+    m = pd.Series(poc).rolling(5, min_periods=4).median().to_numpy()
+    b = [np.r_[np.full(k, np.nan), m[:len(m) - k]] for k in (15, 10, 5, 0)]                  # oldest block first
+    for s, name in ((1, "POC↗"), (-1, "POC↘")):
+        run = np.logical_and.reduce([s * (y - x) > 0 for x, y in zip(b, b[1:])])
+        for i in np.flatnonzero(run & ~np.r_[False, run[:-1]]):
+            if i >= 60 and abs(b[3][i] - b[0][i]) <= 2 * atr[i]:
+                put(i, name, "5-დღიანი შუა POC: " + " → ".join(f"{x[i]:.2f}" for x in b))
+
+
 def _sweep(o, h, l, c, put):
     for i in range(1, len(c)):
         ph, pl = h[i - 1], l[i - 1]
@@ -258,8 +310,8 @@ def _sweep(o, h, l, c, put):
             put(i, "25%✓↓", f"ხაზი {low_line:.2f}, ამ ბარის მაქსიმუმი {h[i]:.2f}")
 
 
-def signals(o, h, l, c, v, tf="1d") -> dict:
-    """{bar index: [(name, detail)]}"""
+def signals(o, h, l, c, v, tf="1d", poc=None) -> dict:
+    """{bar index: [(name, detail)]}; poc = the daily POC prices (backend/day_poc.py), NaN where a day has none"""
     o, h, l, c, v = (np.asarray(x, float) for x in (o, h, l, c, v))
     out = {}
     if len(c) < 61 or tf not in TFS or not (np.isfinite(np.r_[o, h, l, c]).all() and (l > 0).all()):
@@ -275,11 +327,14 @@ def signals(o, h, l, c, v, tf="1d") -> dict:
         _vcp(H, L, C, atr, *_VCP[tf], s, put)
         _flag(H, L, C, v, atr, _VCP[tf][1], s, put)
         _pull(H, L, C, atr, s, put)
+        _hand(H, L, C, v, atr, .6 * _VCP[tf][1], s, put)
     _sweep(o, h, l, c, put)
     atr = _atr(h, l, c)
     for s, x in ((1, (o, h, l, c)), (-1, (-o, -l, -h, -c))):                  # linear levels: the mirror is the negative price
         _retest(*x, atr, s, put)
         _fib(*x, atr, s, put)
+    if tf == "1d" and poc is not None:
+        _poc_creep(np.asarray(poc, float), atr, put)
     return out
 
 
@@ -287,6 +342,6 @@ def attach_bars(result: list, tf: str = "1d") -> None:
     if not result or tf not in TFS:
         return
     g = lambda k: [float(b[k]) if b.get(k) is not None else np.nan for b in result]
-    for i, lst in signals(g("open"), g("high"), g("low"), g("close"), g("volume"), tf).items():
+    for i, lst in signals(g("open"), g("high"), g("low"), g("close"), g("volume"), tf, g("poc")).items():
         result[i]["setup_marks"] = [s for s, _ in lst]
         result[i]["setup_marks_info"] = {s: t for s, t in lst}
