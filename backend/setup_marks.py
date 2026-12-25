@@ -19,7 +19,10 @@ FLAG ("Focus on one setup"): an up-move >= the VCP rally size in <= 15 bars with
   later a 5-bar pause <= 1.6 ATR wide on <= half the volume, holding EMA20 and 40 % of the move; close above the pause, volume >= 1.5x the pause.
   A pause under 1.5 % wide (1D) is left out: that is a takeover target pinned to its deal price.
 SWEEP↑: the previous bar is red, this low goes under its low, the close is back inside its range, and the lower wick is >= half of this bar.
-25%✓: the low never went under the previous bar's high - 25 % of its range. Measured 2004-26: both say nothing about the next days."""
+25%✓: the low never went under the previous bar's high - 25 % of its range. Measured 2004-26: both say nothing about the next days.
+QM↓ / VCP↓ / FLAG↓ / SWEEP↓ / 25%✓↓ (2026-12-25, user "amati shebrunebuli signalebic minda yvela"): the bearish mirrors. The same code reads the
+  reciprocal price 1/p, so a rise of 30 % becomes a fall of 23 % (1 - 1/1.3), a break above becomes a break below, supports become resistances;
+  the price and dollar-volume floors of QM stay on the real price. Not measured against returns."""
 import numpy as np
 import pandas as pd
 
@@ -30,6 +33,11 @@ _GAP = 5                                                                        
 
 def _ema(c, n):
     return pd.Series(c).ewm(span=n, adjust=False).mean().to_numpy()
+
+
+def _atr(h, l, c):
+    pc = np.r_[c[0], c[:-1]]
+    return pd.Series(np.maximum.reduce([h - l, np.abs(h - pc), np.abs(l - pc)])).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
 
 
 def _kell(o, h, l, c, v, atr, put):
@@ -75,7 +83,7 @@ def _kell(o, h, l, c, v, atr, put):
                 last[("w", s)] = None
 
 
-def _qm(h, l, c, v, put):
+def _qm(h, l, c, v, liquid, s, put):
     n = len(c)
     if n < 131:
         return
@@ -86,17 +94,19 @@ def _qm(h, l, c, v, put):
     s10, s20, s50 = (C.rolling(k).mean() for k in (10, 20, 50))
     h40, lo5, lvl = H.rolling(40).max(), L.rolling(5).min(), H.rolling(5).max().to_numpy()
     since = H.rolling(40).apply(lambda x: 39 - int(np.argmax(x)), raw=True)
-    ok = ((c >= 8) & (C * pd.Series(v).rolling(20).mean() >= 1e7) & (lead >= .30) & (adr >= .04) & (since >= 5) & (C >= .75 * h40)
+    ok = (liquid & (lead >= .30) & (adr >= .04) & (since >= 5) & (C >= .75 * h40)
           & (adr5 <= .75 * adr) & (lo5 > lo5.shift(5)) & ((C / s10 - 1).abs() <= adr) & (s20 >= s50) & (C >= .98 * s20)
           & (s10 >= .99 * s20)).to_numpy()
     last = -99
     for i in range(131, n):
         if ok[i - 1] and c[i] > lvl[i - 1] and i - last > _GAP:
             last = i
-            put(i, "QM", f"ლიდერი +{100 * lead.iat[i - 1]:.0f} %, პაუზის ზედა ზღვარი {lvl[i - 1]:.2f}")
+            up = lead.iat[i - 1]
+            put(i, "QM", f"ლიდერი +{100 * up:.0f} %, პაუზის ზედა ზღვარი {lvl[i - 1]:.2f}") if s > 0 else \
+                put(i, "QM↓", f"ვარდნა −{100 * (1 - 1 / (1 + up)):.0f} %, პაუზის ქვედა ზღვარი {1 / lvl[i - 1]:.2f}")
 
 
-def _vcp(h, l, c, atr, floor, rally, put):
+def _vcp(h, l, c, atr, floor, rally, s, put):
     n = len(c)
     e50 = _ema(c, 50)
     piv = []                                                                  # confirmed tops: [top, index, lowest low since]
@@ -120,10 +130,14 @@ def _vcp(h, l, c, atr, floor, rally, put):
         d1, d2, d3 = 1 - L1 / H1, 1 - L2 / H2, 1 - L3 / H3
         if (i >= 60 and d1 > d2 > d3 and d3 <= .5 * d1 and H1 / l[max(0, i1 - 60):i1 + 1].min() - 1 >= rally
                 and H2 >= .9 * H1 and .9 * H1 <= H3 <= 1.1 * H1 and c[i] > e50[i]):
-            put(i, "VCP", f"ვარდნები {100 * d1:.0f} % → {100 * d2:.0f} % → {100 * d3:.0f} %, წინააღმდეგობა {H3:.2f}")
+            if s > 0:
+                put(i, "VCP", f"ვარდნები {100 * d1:.0f} % → {100 * d2:.0f} % → {100 * d3:.0f} %, წინააღმდეგობა {H3:.2f}")
+            else:
+                u1, u2, u3 = (100 * d / (1 - d) for d in (d1, d2, d3))                    # rallies of the real price
+                put(i, "VCP↓", f"აწევები {u1:.0f} % → {u2:.0f} % → {u3:.0f} %, საყრდენი {1 / H3:.2f}")
 
 
-def _flag(h, l, c, v, atr, move, put):
+def _flag(h, l, c, v, atr, move, s, put):
     n = len(c)
     e1, e2 = _ema(c, 10), _ema(c, 20)
     H5, L5 = pd.Series(h).rolling(5).max().to_numpy(), pd.Series(l).rolling(5).min().to_numpy()
@@ -142,7 +156,9 @@ def _flag(h, l, c, v, atr, move, put):
         if (c[k] >= c[k - 1] and .06 * move * lo <= hi - lo <= 1.6 * atr[i - 1] and V5[i - 1] <= .5 * leg.max() and lo >= .98 * e2[i - 1]
                 and (h[p] - l[p:i].min()) <= .6 * (h[p] - l[q])):
             last = i
-            put(i, "FLAG", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, მოცულობა პაუზის {v[i] / V5[i - 1]:.1f}×")
+            tail = f"მოცულობა პაუზის {v[i] / V5[i - 1]:.1f}×"
+            put(i, "FLAG", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, {tail}") if s > 0 else \
+                put(i, "FLAG↓", f"ვარდნა −{100 * (1 - l[q] / h[p]):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, {tail}")
 
 
 def _sweep(o, h, l, c, put):
@@ -151,9 +167,13 @@ def _sweep(o, h, l, c, put):
         rng = h[i] - l[i]
         if c[i - 1] < o[i - 1] and l[i] < pl < c[i] < ph and min(o[i], c[i]) - l[i] >= .5 * rng:
             put(i, "SWEEP↑", f"წინა მინიმუმი {pl:.2f}, ჩავიდა {l[i]:.2f}-მდე, დაიხურა {c[i]:.2f}-ზე")
-        line = ph - .25 * (ph - pl)
+        if c[i - 1] > o[i - 1] and h[i] > ph > c[i] > pl and h[i] - max(o[i], c[i]) >= .5 * rng:
+            put(i, "SWEEP↓", f"წინა მაქსიმუმი {ph:.2f}, ავიდა {h[i]:.2f}-მდე, დაიხურა {c[i]:.2f}-ზე")
+        line, low_line = ph - .25 * (ph - pl), pl + .25 * (ph - pl)
         if ph > pl and l[i] >= line:
             put(i, "25%✓", f"ხაზი {line:.2f}, ამ ბარის მინიმუმი {l[i]:.2f}")
+        if ph > pl and h[i] <= low_line:
+            put(i, "25%✓↓", f"ხაზი {low_line:.2f}, ამ ბარის მაქსიმუმი {h[i]:.2f}")
 
 
 def signals(o, h, l, c, v, tf="1d") -> dict:
@@ -164,13 +184,14 @@ def signals(o, h, l, c, v, tf="1d") -> dict:
         return out
     v = np.nan_to_num(v)
     put = lambda i, name, info: out.setdefault(i, []).append((name, info))
-    pc = np.r_[c[0], c[:-1]]
-    atr = pd.Series(np.maximum.reduce([h - l, np.abs(h - pc), np.abs(l - pc)])).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
-    _kell(o, h, l, c, v, atr, put)
-    if tf == "1d":
-        _qm(h, l, c, v, put)
-    _vcp(h, l, c, atr, *_VCP[tf], put)
-    _flag(h, l, c, v, atr, _VCP[tf][1], put)
+    _kell(o, h, l, c, v, _atr(h, l, c), put)
+    liquid = (c >= 8) & (pd.Series(c * v).rolling(20).mean().to_numpy() >= 1e7) if tf == "1d" else None
+    for s, H, L, C in ((1, h, l, c), (-1, 1 / l, 1 / h, 1 / c)):                          # -1: the bearish mirror on 1 / price
+        atr = _atr(H, L, C)
+        if tf == "1d":
+            _qm(H, L, C, v, liquid, s, put)
+        _vcp(H, L, C, atr, *_VCP[tf], s, put)
+        _flag(H, L, C, v, atr, _VCP[tf][1], s, put)
     _sweep(o, h, l, c, put)
     return out
 
