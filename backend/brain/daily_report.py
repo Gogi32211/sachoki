@@ -296,6 +296,14 @@ def health_rows(dmax: str) -> list:
             ("; ".join(p_["msg"] for p_ in hb.get("problems", [])) or "all checks green"))
     else:
         add("Heartbeat", "WARN", "no heartbeat yet")
+    # 📗 a session the evening routine missed (2026-12-24: the app failed to start it) leaves no FULL decisions
+    try:
+        from brain.heartbeat import full_missed
+        miss = full_missed(dt.date.today())
+        add("FULL decisions", "WARN" if miss else "OK", f"no 📗 FULL decisions on {', '.join(miss)} (last 5 sessions) — the evening routine did not run or did not finish"
+            if miss else "logged on each of the last 5 sessions")
+    except Exception as e:
+        add("FULL decisions", "WARN", f"check failed: {e}"[:120])
     # 📈 drift detector (brain/drift.py, BRAIN_DRIFT_V2 723b0b928df4c88d; 🔵 watch is shown, never a WARN)
     dr = _j(os.path.join(OUT, "drift.json"), [])
     if isinstance(dr, list) and dr:

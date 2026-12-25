@@ -243,6 +243,13 @@ the user's explicit yes — put the question in the notes and skip to the next i
   yellow / WARN with the stage names (heartbeat.py, daily_report.py). Verified on the log since 11-20: of the 20 PASS nights only 12-23
   is flagged. Follow-up same evening: a clean same-day re-run (sachoki_lakeheal_YYYYMMDD.log, last mark "=== end fail=0") turns it
   green again as "healed HH:MM" — 12-23 was healed 17:40. The SSD error itself is outside the Brain (notes).
+- [x] 2026-12-25 — **A missed evening routine was invisible the next day, and a full book read as "no fills — check the pullback rule"**
+  (found by the routine). Evidence: the app failed to start the 12-24 19:28 run (list_task_runs: skipped, start_failed), so FULL has
+  no 12-24 decisions; only that evening's heartbeat was red, the 12-25 health.json had no line about it. The same heartbeat's yellow
+  "orders placed on 5 session(s) … none filled in 15 sessions" was false: STRICT has held 10/10 since 12-03 and the paper-loop log
+  shows 28 orders expired as "filled on … but all 10 slots are taken". Fix (report-only): `heartbeat.full_missed()` + a "FULL
+  decisions" row in health.json (WARN while a missed session is within the last 5); `_fills` is green when slot-blocked fills prove
+  the rule works. Verified: 12-24 → green with 28, same log without those lines → still yellow; full_missed 12-25 → 12-24 only.
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate

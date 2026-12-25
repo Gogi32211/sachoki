@@ -275,10 +275,25 @@ def _fills(C: _Checks, today: dt.date):
             placed_days.add(m.group(1))
     book = _jload(os.path.join(_DIR, "book.json"), {})
     opened = {p.get("opened") for p in (book.get("positions") or []) + (book.get("closed") or []) if isinstance(p, dict)}
-    if placed_days and not (opened & days):
+    # 2026-12-25: with 10/10 slots an order that reaches its price is expired as "filled on … but all 10 slots are taken"
+    # (pending.py) — the pullback rule works, there is just no room (12-24 evening: a false yellow after 15 full sessions)
+    no_slot = sum(len(re.findall(r'"why":\s*"filled on [^"]*slots are taken', m.group(2)))
+                  for m in re.finditer(r"\[(\d{4}-\d{2}-\d{2})[^\]]*\] auto-take:\n(.*)", txt) if m.group(1) in days)
+    if placed_days and not (opened & days) and no_slot:
+        C.add("fills", "green", f"no new position in 15 sessions because the slots are full: {no_slot} order(s) reached their price but had no slot")
+    elif placed_days and not (opened & days):
         C.add("fills", "yellow", f"orders placed on {len(placed_days)} session(s) 6-15 sessions ago, none filled in 15 sessions — check the pullback rule / pending")
     else:
         C.add("fills", "green", "fills consistent with orders")
+
+
+def full_missed(today: dt.date, n: int = 5) -> list:
+    """the last n finished sessions (before today) with no 📗 FULL decision logged, oldest first. A day on which the
+    evening routine never ran is visible only in that evening's heartbeat; the next run read "all green" (2026-12-25)."""
+    log = _jload(os.path.join(_DIR, "full_log.json"), [])
+    have = {e.get("date") for e in log if isinstance(e, dict)}
+    return sorted(d.isoformat() for d in sessions_back(today - dt.timedelta(days=1), n)
+                  if d.isoformat() >= FULL_START and d.isoformat() not in have)
 
 
 def _routine(C: _Checks, today: dt.date, now: dt.datetime):
