@@ -1,0 +1,9 @@
+── data contract · research_out/dip_floor20_v1/data/flags.parquet
+   rows 5,637,980 · cols 9 · key sym · date d
+   dates 2004-01-02 .. 2026-10-02
+   duplicate (sym,d) rows: 0
+   keys 10,599
+   rows/keys by year: 2004:161k/2192 2005:205k/2266 2006:258k/2501 2007:306k/2766 2008:206k/2110 2009:103k/1449 2010:158k/1773 2011:182k/1789 2012:159k/1635 2013:217k/2056 2014:276k/2371 2015:277k/2319 2016:247k/2118 2017:275k/2288 2018:293k/2437 2019:262k/2247 2020:271k/2606 2021:412k/3626 2022:308k/2743 2023:264k/2310 2024:279k/2266 2025:305k/2566 2026:203k/2421
+   keys ending > 30 d before data end: 99.9% · keys starting late: 89.7%
+   WARN  thin years (< 50 % of median rows): [2009] — partial first/last year or a feed gap
+   RESULT PASS with warnings
