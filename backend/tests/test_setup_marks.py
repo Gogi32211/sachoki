@@ -5,8 +5,9 @@ import pandas as pd
 import setup_marks as sm
 
 ALL = {"BnB↑", "BnB↓", "W-Pop", "W-Drop", "X-Back↑", "X-Back↓", "Exh", "RevExt", "QM", "VCP", "SWEEP↑", "25%✓", "SWEEP↓", "25%✓↓", "QM↓", "VCP↓",
-       "PB20-50", "PB-GO", "PB20-50↓", "PB-GO↓"}
-NO_WICKS = {"SWEEP↑", "SWEEP↓"}                                               # _frame has no long wicks: tested on their own
+       "PB20-50", "PB-GO", "PB20-50↓", "PB-GO↓",
+       "R→S", "S→R", "FIB61", "FIB61↓"}
+NO_WICKS = {"SWEEP↑", "SWEEP↓", "R→S", "S→R", "FIB61", "FIB61↓"}                                               # _frame has no long wicks: tested on their own
 
 
 def _frame(seed, n=420):
@@ -28,7 +29,7 @@ def test_marks_do_not_read_the_future():
         if seed < 6:
             for t in range(61, len(f[0]), 3):
                 assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), (seed, t)
-    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓"} == ALL - NO_WICKS, ALL - seen
+    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓", "FIB61", "FIB61↓"} == ALL - NO_WICKS, ALL - seen
 
 
 def test_qm_and_vcp_bars_are_stable_when_truncated():
@@ -91,6 +92,43 @@ def test_pullback_between_the_averages():
     assert at("PB20-50↓", down) == zone and at("PB-GO↓", down) == [n - 1]
 
 
+def _bars(c, last=None):
+    """bars through the closes c, 0.1 wicks; last = (o, h, l, c) replaces the final bar"""
+    c = np.asarray(c, float)
+    o = np.r_[c[0], c[:-1]]
+    h, l = np.maximum(o, c) + .1, np.minimum(o, c) - .1
+    if last:
+        o[-1], h[-1], l[-1], c[-1] = last
+    return o, h, l, c, np.full(len(c), 1e6)
+
+
+def _down(f):
+    return 100 - f[0], 100 - f[2], 100 - f[1], 100 - f[3], f[4]
+
+
+def _has(f, name):
+    return [t for t, x in sm.signals(*f).items() if name in {s for s, _ in x}]
+
+
+def test_old_resistance_holds_as_support():
+    path = np.r_[np.linspace(18, 20, 60), np.linspace(20.3, 22, 6), np.linspace(21.7, 20.2, 6), np.linspace(20.5, 24, 12), np.linspace(23.7, 22.5, 5), 22.4]
+    hammer = _bars(path, (22.35, 22.5, 21.9, 22.48))                          # the old high is 22.1
+    assert _has(hammer, "R→S") == [len(path) - 1]
+    assert _has(_down(hammer), "S→R") == [len(path) - 1]
+    assert not _has(_bars(path, (22.35, 22.9, 21.9, 22.48)), "R→S")           # long upper wick
+    assert not _has(_bars(path, (22.0, 22.1, 21.4, 22.05)), "R→S")            # closed under the level
+
+
+def test_engulfing_at_the_618_line():
+    path = np.r_[np.full(60, 20.) + np.tile([.05, -.05], 30), np.linspace(20.5, 26, 14), np.linspace(25.7, 22.9, 9), 22.6, 22.9]
+    good = _bars(path, (22.58, 23.1, 22.55, 23.0))
+    assert _has(good, "FIB61") == [len(path) - 1]
+    assert _has(_down(good), "FIB61↓") == [len(path) - 1]
+    assert not _has(_bars(path, (22.58, 22.8, 22.55, 22.75)), "FIB61")        # does not engulf the red body
+    shallow = np.r_[path[:74], np.linspace(25.7, 24.6, 4), 24.3, 24.6]
+    assert not _has(_bars(shallow, (24.28, 24.8, 24.25, 24.7)), "FIB61")      # only ~30 % back
+
+
 def test_flag_skips_a_price_pinned_to_a_deal():
     assert not any("FLAG" in {s for s, _ in x} for x in sm.signals(*_flag_frame(wick=.05)).values())
 
@@ -146,7 +184,7 @@ def test_sweep_and_quarter_line_do_not_read_the_future():
         seen |= {s for x in full.values() for s, _ in x}
         for t in range(61, 300, 2):
             assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), (seed, t)
-    assert {"SWEEP↑", "25%✓", "SWEEP↓", "25%✓↓"} <= seen
+    assert {"SWEEP↑", "25%✓", "SWEEP↓", "25%✓↓"} <= seen and seen & {"R→S", "S→R"}
 
 
 def test_attach_writes_its_own_field_only():

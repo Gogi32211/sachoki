@@ -24,6 +24,8 @@ PB20-50 ("Different ways to trade pullbacks", point 1): EMA20 > EMA50, EMA50 ris
   bars <= 2.5 ATR wide, after a high >= EMA20 + 2 ATR in the 26 bars before. PB-GO = the next close back above EMA20, higher than the last one.
 SWEEP↑: the previous bar is red, this low goes under its low, the close is back inside its range, and the lower wick is >= half of this bar.
 25%✓: the low never went under the previous bar's high - 25 % of its range. Measured 2004-26: both say nothing about the next days.
+R→S (points 2 and 3 of "Different ways to trade pullbacks", 2026-12-25): an old pivot high, broken, retested from above with a green hammer.
+FIB61: a bullish engulfing at the low of a 50-66 % pullback of a leg >= 6 ATR. S→R / FIB61↓ = the same on negative prices (exact mirror).
 QM↓ / VCP↓ / FLAG↓ / SWEEP↓ / 25%✓↓ (2026-12-25, user "amati shebrunebuli signalebic minda yvela"): the bearish mirrors. The same code reads the
   reciprocal price 1/p, so a rise of 30 % becomes a fall of 23 % (1 - 1/1.3), a break above becomes a break below, supports become resistances;
   the price and dollar-volume floors of QM stay on the real price. Not measured against returns."""
@@ -191,6 +193,56 @@ def _pull(h, l, c, atr, s, put):
             put(i, "PB20-50" + name, f"მე-{run} ბარი EMA20-სა ({px(e2[i]):.2f}) და EMA50-ს ({px(e5[i]):.2f}) შორის")
 
 
+def _retest(o, h, l, c, atr, s, put):
+    """R→S: a pivot high (highest of 5 bars each side) was closed above >= 10 bars later, price moved >= 1.5 ATR away, came back to it within
+    60 bars and left a green hammer that closed above the level. For the mirror the caller passes negative prices."""
+    n = len(c)
+    top = pd.Series(h).rolling(11).max().to_numpy()                          # at i: the max of i-10..i, so the pivot i-5 is known at i
+    lv = []                                                                   # [level, pivot bar, break bar or None, moved away]
+    for i in range(20, n):
+        if h[i - 5] == top[i]:
+            lv.append([h[i - 5], i - 5, None, False])
+        keep, hit = [], None
+        for x in lv:
+            y, j, k, away = x
+            if k is None:
+                if i - j > 120 or (c[i] > y and i - j < 10):
+                    continue
+                if c[i] > y:
+                    x[2] = i
+                keep.append(x)
+                continue
+            if c[i] < y - .25 * atr[i] or i - k > 60:
+                continue                                                      # lost again, or too old
+            if away and l[i] <= y + .25 * atr[i]:
+                r = h[i] - l[i]
+                if (r >= .5 * atr[i] and c[i] >= max(o[i], y) and min(o[i], c[i]) - l[i] >= .5 * r and h[i] - c[i] <= .25 * r):
+                    hit = x
+                    continue
+            x[3] = away or h[i] >= y + 1.5 * atr[i]
+            keep.append(x)
+        lv = keep
+        if hit and i >= 60:                                                   # same warm-up as every other mark
+            y, j, k, _ = hit
+            put(i, "R→S" if s > 0 else "S→R", f"დონე {s * y:.2f}: {'წინააღმდეგობა' if s > 0 else 'საყრდენი'} {i - j} ბარის წინ, გარღვევა {i - k} ბარის წინ")
+
+
+def _fib(o, h, l, c, atr, s, put):
+    """FIB61: a leg >= 6 ATR, its pullback low sits in the last two bars at 50-66 % of the leg, and those two bars are a bullish engulfing"""
+    for i in range(61, len(c)):
+        if not (c[i - 1] < o[i - 1] and c[i] > o[i] and o[i] <= c[i - 1] + .1 * atr[i] and c[i] >= o[i - 1]):
+            continue
+        p = i - 40 + int(np.argmax(h[i - 40:i + 1]))                          # top of the leg
+        a = max(p - 60, 0)
+        q = a + int(np.argmin(l[a:p + 1]))                                    # its start
+        leg = h[p] - l[q]
+        if i - p < 3 or p - q < 3 or leg < 6 * atr[p] or h[q:p + 1].max() > h[p] or p + int(np.argmin(l[p:i + 1])) < i - 1:
+            continue
+        back = (h[p] - min(l[i], l[i - 1])) / leg
+        if .5 <= back <= .66:
+            put(i, "FIB61" + ("" if s > 0 else "↓"), f"ტალღა {s * l[q]:.2f} → {s * h[p]:.2f}, უკუსვლა {100 * back:.0f} %, 61.8 % = {s * (h[p] - .618 * leg):.2f}")
+
+
 def _sweep(o, h, l, c, put):
     for i in range(1, len(c)):
         ph, pl = h[i - 1], l[i - 1]
@@ -224,6 +276,10 @@ def signals(o, h, l, c, v, tf="1d") -> dict:
         _flag(H, L, C, v, atr, _VCP[tf][1], s, put)
         _pull(H, L, C, atr, s, put)
     _sweep(o, h, l, c, put)
+    atr = _atr(h, l, c)
+    for s, x in ((1, (o, h, l, c)), (-1, (-o, -l, -h, -c))):                  # linear levels: the mirror is the negative price
+        _retest(*x, atr, s, put)
+        _fib(*x, atr, s, put)
     return out
 
 
