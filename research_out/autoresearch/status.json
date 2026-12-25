@@ -1,42 +1,20 @@
 {
- "at": "2026-12-24 22:11",
- "studies": 40,
+ "at": "2026-12-25 22:17",
+ "studies": 41,
  "verdicts": {
   "NULL": 10,
-  "STOP": 30
+  "STOP": 31
  },
  "queue": {
-  "done": 40,
+  "done": 41,
   "rejected_by_critic": 23,
   "merged": 1,
-  "queued": 2
+  "queued": 3
  },
  "alpha_wealth": 0.002136,
  "verify_tests": 11,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-20 22:17",
-   "study": "ar_036_friday_evening_8k",
-   "name": "AR_036_FRIDAY_EVENING_8K",
-   "idea_id": "I058",
-   "question": "Among liquid non-earnings 8-K event days, does an 8-K accepted after the close before a weekend or exchange holiday (Friday / pre-holiday evening) predict lower next-60-bar Book excess than the other non-earnings 8-K days?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_BREAK": "STOP"
-   },
-   "mine": {
-    "H1_BREAK": {
-     "delta": 0.014,
-     "p_block": 0.53649,
-     "years_sign": "4/9",
-     "n": 8535
-    }
-   },
-   "verify": null,
-   "wealth": 0.00267,
-   "minutes": 4.9
-  },
   {
    "at": "2026-12-21 22:12",
    "study": "ar_038_poison_pill_303",
@@ -153,6 +131,28 @@
    "verify": null,
    "wealth": 0.002136,
    "minutes": 1.7
+  },
+  {
+   "at": "2026-12-25 22:17",
+   "study": "ar_042_ipo_long_run",
+   "name": "AR_042_IPO_LONG_RUN",
+   "idea_id": "I066",
+   "question": "Do operating companies in months 7-36 after their IPO, bought at the next open on any eligible day, under-perform other CIK-mapped operating companies over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_IPO_YOUNG": "STOP"
+   },
+   "mine": {
+    "H1_IPO_YOUNG": {
+     "delta": -0.262,
+     "p_block": 0.16117,
+     "years_sign": "5/9",
+     "n": 132624
+    }
+   },
+   "verify": null,
+   "wealth": 0.002136,
+   "minutes": 1.9
   }
  ]
 }

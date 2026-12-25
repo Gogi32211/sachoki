@@ -1235,7 +1235,43 @@
   "side": "H1 −1",
   "novelty": "AR_028 tested incumbents of IPO-hit industries (not the IPO firms); I036 lock-up expiry was rejected (a single-date supply shock). Critic: confirm the IPO definition reaches enough 2004-12 events; fix the 6-36 month window pre-seal.",
   "priority": 2,
+  "status": "done",
+  "created": "2026-12-23",
+  "study": "ar_042_ipo_long_run",
+  "seal": "4ac7614b06cabb00",
+  "updated": "2026-12-25 22:17",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I067",
+  "slug": "redacted_contracts_ct_order",
+  "title": "First confidential-treatment order in 365 d (form CT ORDER: the company redacted a material contract) → under-performance (veto)",
+  "mechanism": "Managers can use redaction to delay bad news about a contract; holders who do not read the terse order lose to informed short sellers. Persists because the order says nothing about what was hidden.",
+  "source": "Bao, Kim & Su (2022) The Accounting Review 97(5) 29-57 (search summary only, 2026-12-24: https://clsbluesky.law.columbia.edu/2022/02/04/do-firms-redact-information-from-material-contracts-to-conceal-bad-news/). The poor performance is reported for redactors with HIGH residual short interest, not for all redactors. Counter-evidence: redacting IPO firms are more profitable afterwards (Boone et al.)",
+  "data": [
+   "submissions.zip form CT ORDER + filingDate",
+   "cik_map.parquet",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1",
+  "novelty": "grep CT ORDER / confidential treatment / redact → no study. Critic: si.parquet starts 2017-12, so the paper's short-interest condition cannot be tested in 2004-12; only the weaker unconditional version is possible. CT ORDER rows on mapped CIKs: 2008 466, 2009 713, 2010 817, 2011 818, 2012 900 → at most 5 MINE years, so the ≥ 5-years rule needs all 5. Heavy biotech tilt. Check that filingDate = public date.",
+  "priority": 3,
   "status": "queued",
-  "created": "2026-12-23"
+  "created": "2026-12-24"
+ },
+ {
+  "id": "I068",
+  "slug": "mood_beta",
+  "title": "Mood beta: stocks most sensitive to the market in high/low-mood calendar periods, bought ahead of an ascending-mood season → premium; ahead of a descending one → under-performance",
+  "mechanism": "Investor mood swings with the calendar; mood-sensitive stocks are over-bought in good-mood periods and over-sold in bad ones, so late optimistic buyers lose to those who bought before. Persists because the mood swings recur and few investors attribute them to mood.",
+  "source": "Hirshleifer, Jiang & Meng (2020) JFE 137, 272-295 (search-checked 2026-12-24: https://www.nber.org/papers/w24676); which months/weekdays are ascending must be read in the paper before the seal",
+  "data": [
+   "bars_hist_2026_stitched (close, avg_vol_20d)"
+  ],
+  "side": "H1 +1 (top mood-beta decile before an ascending season), H2 −1 (top decile before a descending season)",
+  "novelty": "grep mood → no study. Critic: relatives are AR_004 return seasonality (STOP) and AR_005 beta (STOP) → count overlap, sort within beta quintiles if > 25 %; a 60-bar trade spans about 3 months, longer than most mood periods; one season a year = few independent events.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-24"
  }
 ]

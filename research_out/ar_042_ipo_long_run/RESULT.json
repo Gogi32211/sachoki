@@ -1,0 +1,66 @@
+{
+ "name": "AR_042_IPO_LONG_RUN",
+ "seal": "4ac7614b06cabb00",
+ "run_at": "2026-12-25 22:15",
+ "stages": {
+  "MINE_join": {
+   "universe_rows_on_frame": 11184079,
+   "H1_IPO_YOUNG": {
+    "events": 591731,
+    "on_frame": 591731,
+    "eligible": 136711
+   }
+  },
+  "MINE": {
+   "H1_IPO_YOUNG": {
+    "n": 132624,
+    "n_base": 3462452,
+    "arm_A2": -0.28,
+    "base_A2": -0.018,
+    "delta": -0.262,
+    "median_arm": -3.104,
+    "median_base": -1.49,
+    "p_block": 0.16117,
+    "p_day": 0.0005,
+    "years": {
+     "2004": 1.451,
+     "2005": -0.246,
+     "2006": 0.374,
+     "2007": 0.139,
+     "2008": -1.467,
+     "2009": -0.422,
+     "2010": 0.283,
+     "2011": -2.121,
+     "2012": -1.102
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.396,
+    "days": 2245,
+    "tickers": 455,
+    "delta_wo_top20": 0.312,
+    "delta_trim": -0.42,
+    "bands": {
+     "$8-21": [
+      54320,
+      -0.531
+     ],
+     "$21-89": [
+      74576,
+      -0.127
+     ],
+     ">=$89": [
+      3728,
+      0.715
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_IPO_YOUNG": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.002136
+}

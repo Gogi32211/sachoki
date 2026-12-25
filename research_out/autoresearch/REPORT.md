@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-40 studies · {'NULL': 10, 'STOP': 30} · queue {'done': 40, 'rejected_by_critic': 23, 'merged': 1, 'queued': 2} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
+41 studies · {'NULL': 10, 'STOP': 31} · queue {'done': 41, 'rejected_by_critic': 23, 'merged': 1, 'queued': 3} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-25 22:17 | ar_042_ipo_long_run | Do operating companies in months 7-36 after their IPO, bought at the next open on any elig | STOP | H1_IPO_YOUNG -0.262/0.16117 |  |
 | 2026-12-24 22:11 | ar_041_stock_merger_s4_acquirer | After a listed company registers new shares for a stock-financed merger (form S-4 accompan | STOP | H1_STOCK_ACQUIRER 1.212/0.96841 |  |
 | 2026-12-23 22:12 | ar_040_prospect_theory_value | Holding the past 36-month return fixed, does the prospect-theory value TK of a stock's mon | NULL | H1_TK_HIGH -0.299/0.0154; H2_TK_LOW 0.013/0.4791 | H1_TK_HIGH 0.171/0.88762 (0.000534) |
 | 2026-12-22 22:12 | ar_039_salience_theory | Holding the 21-day return and the maximum daily return (MAX) fixed, does the salience-theo | STOP | H1_ST_TOP -0.174/0.0102; H2_ST_BOTTOM -0.244/0.9986 |  |
@@ -116,4 +117,6 @@
 | I063 | done | Salience-theory value ST: past month return distorted toward the days that stood out from  | 1 |
 | I064 | done | Prospect-theory value TK of the stock's long-run monthly return distribution | 1 |
 | I065 | rejected_by_critic | Systematic (co-)skewness: stocks that do worst when the market makes LARGE moves of either | 1 |
-| I066 | queued | New-issues puzzle: companies about 6-36 months after their IPO → under-performance (veto) | 2 |
+| I066 | done | New-issues puzzle: companies about 6-36 months after their IPO → under-performance (veto) | 2 |
+| I067 | queued | First confidential-treatment order in 365 d (form CT ORDER: the company redacted a materia | 3 |
+| I068 | queued | Mood beta: stocks most sensitive to the market in high/low-mood calendar periods, bought a | 2 |
