@@ -7881,6 +7881,13 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _svol_attach(result, ticker)
         except Exception:
             log.debug("session volume attach skipped", exc_info=True)
+        # POC (2026-12-25, user "ki, daamate POC-is zoli Superchartze"): the price where the regular session traded most and the side the
+        # bar closed on — backend/day_poc.py, 1m / 15m bars. Display only (NAKED_POC_V1 0/3 NULL: no magnet, no support).
+        try:
+            from day_poc import attach_bars as _poc_attach
+            _poc_attach(result, ticker)
+        except Exception:
+            log.debug("day poc attach skipped", exc_info=True)
         # 🧩 STRUCT (2026-12-06, user "es axali signalebi momwons … tableshi erti xazi"): the Superchart 🧩 Struct marks — ▭ base exit,
         # △ triangle break, ╲ sloped pivot line, same direction within 3 bars (STRUCT v2, causal = TradingView '261206 Structure
         # Confluence') — backend/struct_signals.py, nightly store data/struct_signals.parquet (live when the store is older). Display only.

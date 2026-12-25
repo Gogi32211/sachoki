@@ -1711,6 +1711,21 @@ const ROWS = [
       : s.endsWith('AH') ? 'bg-orange-900 text-orange-200 font-bold' : 'bg-pink-900 text-pink-300 font-bold'),
   },
   {
+    // POC (2026-12-25, user "ki, daamate POC-is zoli Superchartze", both sides wanted): the price where the regular session traded most,
+    // ▲ closed above it, ▼ closed below it, ◆ closed at it (within one of 50 bins). backend/day_poc.py, 1D only, display only
+    // (NAKED_POC_V1 0/3 NULL: an old POC is no magnet and no support).
+    key: 'poc',
+    label: 'POC',
+    getSigs: (b) => (b.poc == null ? [] : [`${b.poc_side > 0 ? '▲' : b.poc_side < 0 ? '▼' : '◆'}${b.poc >= 1000 ? b.poc.toFixed(0) : b.poc >= 100 ? b.poc.toFixed(1) : b.poc.toFixed(2)}`]),
+    sigTitle: (s, b) => `POC ${b?.poc} — ფასი, სადაც ამ დღის რეგულარულ სესიაზე ყველაზე დიდი მოცულობა ივაჭრა.\n`
+      + (b?.poc_side > 0 ? '▲ დახურვა POC-ის ზემოთ' : b?.poc_side < 0 ? '▼ დახურვა POC-ის ქვემოთ' : '◆ დახურვა POC-თან')
+      + ` (${b?.poc_dist > 0 ? '+' : ''}${b?.poc_dist} %)\n`
+      + `POC დღის დიაპაზონში: ${b?.poc_pos} % (0 = მინიმუმი, 100 = მაქსიმუმი)\n`
+      + (b?.poc_src === 1 ? 'დათვლილია 1-წუთიანი სანთლებიდან.' : 'დათვლილია 15-წუთიანი სანთლებიდან, უფრო მიახლოებითია. ახალი დღე 1-წუთიანი მონაცემების მოსვლის შემდეგ შეიძლება დაზუსტდეს.')
+      + '\nაღწერაა, სიგნალი არ არის: ძველი POC არც მაგნიტია და არც საყრდენი (NAKED_POC_V1 0/3).',
+    chipCls: (s) => (s[0] === '▲' ? 'bg-emerald-950 text-emerald-200' : s[0] === '▼' ? 'bg-rose-950 text-rose-200' : 'bg-slate-800 text-slate-200'),
+  },
+  {
     key: 'vabs',
     label: 'VABS',
     getSigs: (b) => b.vabs ?? [],
@@ -3742,7 +3757,7 @@ export default function SuperchartPanel({
       'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
-      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
+      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'POC', 'POC_SIDE', 'POC_DIST', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
       'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
@@ -4064,6 +4079,9 @@ export default function SuperchartPanel({
       join(b.edges),
       join(b.zyy),
       join(b.setup_marks),
+      b.poc ?? '',
+      b.poc_side ?? '',
+      b.poc_dist ?? '',
       b.seq34 ? b.seq34.seq : '',
       b.seq34?.win ?? '',
       b.seq34?.dsr ?? '',
