@@ -25,9 +25,9 @@ VCP: causal zigzag (reversal >= 1.5 ATR and a floor per timeframe); the last thr
     top (one shake-out in between is allowed), in the upper 55 % of the move, EMA10 > EMA20, close on EMA10, volume <= 70 % of the move's peak.
     Line = top of the bodies, stop = low of the pause; n = which pause of this advance (counted until EMA10 < EMA20 or a close under EMA50).
   FLAG: first close above the line on >= 1.3x the pause volume, up to 5 bars after the last TIGHT, no close under the stop in between. After that a new TIGHT needs a new VOL-IN.
-  Measured 2004-26 ($8+, $10M+, stop = pause low, out under EMA20, 0.3 % cost, raw %, not vs market): buying at the line +0.30 [-0.01, +0.61], win 31 %,
-    n 14,739 (6-8 bars +0.57, 3 bars -0.03); waiting for the volume close and the next open -0.44 [-0.83, -0.00].
-    The same pause without steps 1 and 2 before it: +0.27, so the order makes the list 5x shorter, not better.
+  Measured 2004-26 ($8+, $10M+, stop = pause low, out under EMA20, 0.3 % cost, raw %, not vs market), an order at the line from the first TIGHT bar on:
+    -0.43 [-0.66, -0.20], win 24 %, n 13,854; first close beyond the line, next open: -0.50. Mirror (short): -0.63 / -0.66.
+    An earlier +0.30 was wrong: it took only the LAST bar of each pause, which is not known in time (fills on days the pause went on: -0.78).
   The test test_the_picture_itself holds the picture's own candles.
 PB20-50 ("Different ways to trade pullbacks", point 1): EMA20 > EMA50, EMA50 rising, five closes in a row between the two averages, those five
   bars <= 2.5 ATR wide, after a high >= EMA20 + 2 ATR in the 26 bars before. PB-GO = the next close back above EMA20, higher than the last one.

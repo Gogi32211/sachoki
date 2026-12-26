@@ -8,7 +8,7 @@ every stock whose last bar stands on one of the four steps, with the entry line 
   Each step needs the ones before it in the same up-move (setup_marks._chain); one / two = the days of steps 1 and 2.
   4 broke    within the last 5 bars a close left the pause: "volume" = FLAG, "line" = without the volume; dropped once a close is behind the stop
 Side −1 is the bearish mirror. The rules are setup_marks.focus, the same code that marks the Superchart. Watchlist only: the average
-trade of this setup is about zero (memory note, zanger file); nothing here feeds the Brain or any score.
+trade of this setup loses a little (setup_marks docstring); nothing here feeds the Brain or any score.
 """
 from __future__ import annotations
 
