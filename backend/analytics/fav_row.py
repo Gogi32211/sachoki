@@ -7,8 +7,9 @@ Favourites (analytics/saved.py) with row = true (toggled in Analytics → 📁 S
   combination C… — its signal code (terms) fires on that bar (engine.rows_for, the same rows the console and miner use).
 Per bar: b["fav"] = ["S3", "C2", …]; b["fav_t"] = {id: label} on those bars only. Lake days only (the lake is built nightly, so
 today's bar appears after tonight's build)."""
-import json
+import hashlib, json, os, threading
 import numpy as np
+from . import paths
 from .saved import favourites, code
 from .words import mask, BYID
 
@@ -17,14 +18,71 @@ _FAM = {}         # (lake built, signals key) → {code: (family id, representat
 FAM_C = 0.6       # S_SIGNAL_TWINS_V1: two signals are one family when ≥ 60 % of the smaller one's fire bars are the other's
 
 
+_LOCK = threading.RLock()                                          # one computation at a time: 196 combinations take 140 s and ~3 GB, and every
+FILE = os.path.join(paths.LAKE, "fav_rows.npz")                    # chart opened meanwhile used to start its own copy (2026-12-26: 24 GB, app stuck)
+_DISK = {"sig": None, "rows": {}, "dirty": False}
+
+
+def _id(f):
+    return hashlib.sha1(json.dumps(f["terms"], sort_keys=True).encode()).hexdigest()
+
+
+def _disk(st):
+    """the saved rows of this very lake build ({} when the file belongs to another one)"""
+    sig = f"{st.built}|{os.path.getmtime(paths.OUTCOMES)}"
+    if _DISK["sig"] != sig:
+        rows = {}
+        try:
+            with np.load(FILE, allow_pickle=False) as z:
+                if str(z["sig"]) == sig:
+                    ends = np.cumsum(z["n"])
+                    rows = {str(k): z_ for k, z_ in zip(z["ids"], np.split(z["rows"], ends[:-1]))}
+        except Exception:                                           # no file yet, or an unreadable one: compute
+            rows = {}
+        _DISK.update(sig=sig, rows=rows, dirty=False)
+    return _DISK["rows"]
+
+
+def _save():
+    if not _DISK["dirty"]:
+        return
+    _DISK["dirty"] = False
+    R = _DISK["rows"]
+    try:
+        tmp = f"{FILE}.{os.getpid()}.tmp.npz"
+        np.savez(tmp, sig=_DISK["sig"], ids=np.array(list(R)), n=np.array([len(r) for r in R.values()], np.int64), rows=np.concatenate(list(R.values())))
+        os.replace(tmp, FILE)
+    except OSError:                                                 # the SSD is away: the rows stay in memory
+        pass
+
+
 def _rows(st, f):
     k = (st.built, json.dumps(f["terms"], sort_keys=True))
     if k not in _RC:
-        from .engine import rows_for
-        if len(_RC) > 1024:                                     # one entry per saved combination (70+ on 11-08 — 64 thrashed: 6.6 s per chart)
-            _RC.clear()
-        _RC[k] = np.asarray(rows_for(st, f["terms"]), np.int64)
+        with _LOCK:
+            if k in _RC:
+                return _RC[k]
+            if len(_RC) > 1024:                                     # one entry per saved combination (70+ on 11-08 — 64 thrashed: 6.6 s per chart)
+                _RC.clear()
+            D = _disk(st)
+            if _id(f) not in D:
+                from .engine import rows_for
+                D[_id(f)] = np.asarray(rows_for(st, f["terms"]), np.int64)
+                _DISK["dirty"] = True
+            _RC[k] = D[_id(f)]
+            return _RC[k]
     return _RC[k]
+
+
+def warm():
+    """all combinations of the row, saved on disk for this lake build (nightly, and on the first chart if the nightly did not)"""
+    from .engine import Store
+    st = Store.get()
+    with _LOCK:
+        for f in favourites():
+            if f.get("row") and f["kind"] != "situation" and f.get("terms"):
+                _rows(st, f)
+        _save()
 
 
 def families(st, favs):
@@ -93,11 +151,13 @@ def marks(ticker):
         return {}, {}
     from .bar_atoms import _index
     from .clouds import _structure_ok
-    st, C = _index()
+    with _LOCK:
+        st, C = _index()
     chains = C["by"].get((ticker or "").upper(), [])
     if not chains:
         return {}, {}
     sok, _ = _structure_ok(st)
+    warm()
     out, lab = {}, {}
     for f in favs:
         lab[code(f)] = _label(f)
@@ -141,3 +201,8 @@ def attach_bars(result, ticker):
             fm = {i: list(fam_of[i]) for i in ids if i in fam_of and fam_of[i][1] > 1}
             if fm:
                 b["fav_fam"] = fm; b["fav_famt"] = {v[0]: tips.get(v[0], v[0]) for v in fm.values()}
+
+
+if __name__ == "__main__":
+    import time
+    t = time.time(); warm(); print(f"fav rows: {len(_DISK['rows'])} combinations, {time.time() - t:.0f} s")

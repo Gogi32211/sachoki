@@ -838,6 +838,17 @@ def focus_setup_scan():
         return {"as_of": None, "rows": [], "error": str(e)}
 
 
+@app.get("/api/ema200-hold")
+def ema200_hold_scan():
+    """E200✓ / E200✗ — stocks whose return over (under) EMA200 was confirmed in the last 10 sessions and still holds (watchlist, display only)."""
+    from ema200_hold import scan
+    try:
+        return scan()
+    except Exception as e:
+        log.warning("ema200-hold scan failed: %s", e, exc_info=True)
+        return {"as_of": None, "rows": [], "error": str(e)}
+
+
 @app.get("/api/spike-zones/zones/{ticker}")
 def spike_zones_ticker(ticker: str, lookback: int = 180, vol_x: float = 3.0, min_eps: int = 3, min_span: int = 40,
                        tf: str = "1d"):
@@ -8080,6 +8091,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _sm_attach(result, tf)
         except Exception:
             log.debug("setup marks attach skipped", exc_info=True)
+        if tf == "1d":                                 # E200✓ / E200✗ (2026-12-26, user): the return over EMA200 that settles, marked on its day 10
+            try:
+                from ema200_hold import attach_bars as _e2_attach
+                _e2_attach(result, df)
+            except Exception:
+                log.debug("ema200 hold attach skipped", exc_info=True)
     # ⛓ ▭ CHAIN on 1W (2026-12-07, user GIS 1W "gadadebuli zonebi" → ✅): overlapping ▭ boxes ↗/→/↘ as chips on the 🧩 STRUCT row
     # (1D runs inside struct_signals.attach_bars above). backend/struct_signals.py, nightly store + live fallback. Display only.
     if tf == "1w" and result:

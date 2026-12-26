@@ -423,6 +423,11 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   echo "──── 🔬 Analytics lake (nightly)  ($(date '+%T')) ────"
   ( cd "$ROOT/backend" && nice -n 10 .venv/bin/python -m analytics.orchestrator run --nightly ) \
     || echo "  ⚠ analytics lake: a node or gate failed (see ~/…/analytics_lake/runs.jsonl); yesterday's lake stays"
+  # ⭐ row of the Superchart (2026-12-26): the fire rows of the saved combinations for the new lake build → analytics_lake/fav_rows.npz.
+  # ~2.5 min, ~3 GB here once, instead of on the first chart opened in the morning. Non-fatal (the first chart then computes them).
+  ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore -m analytics.fav_row ) || echo "  ⚠ ⭐ fav rows not precomputed"
+  # 📏 E200✓ list (2026-12-26): data/ema200_list.json, ~20 s. Non-fatal (the page computes it itself).
+  ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore ema200_hold.py ) || echo "  ⚠ E200 list not precomputed"
   # ── 📦 zone P34 / P89 / TZL daily research store (2026-11-22, user "ki, daamate gamis ganaxlebashi") ──
   # research_features/zone_pcross/{daily,zones}.parquet rebuilt from the fresh lake bars + both studio DBs (READ_ONLY): P34 / P89 crosses,
   # TZL codes, zones_v2 fields, all causal (research_out/zone_pcross_store/README.md). ~70 s, peak RSS ~7-8 GB — runs AFTER the lake,

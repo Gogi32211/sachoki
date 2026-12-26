@@ -11,34 +11,40 @@ _CACHE: dict = {}
 _TTL = 3600
 
 
-def spy_up_flags() -> dict:
-    """{YYYY-MM-DD: True (SPY > EMA200) / False}; {} when SPY is unavailable. 1 h cache (no process-lifetime cache)."""
-    if "f" in _CACHE and time.time() - _CACHE["ts"] < _TTL:
-        return _CACHE["f"]
+def spy_close() -> pd.Series:
+    """SPY closes by 'YYYY-MM-DD': the 20-year DB (<= 2021, when the research SSD is mounted) + the app DB, which wins on common days.
+    Empty when SPY is unavailable. 1 h cache."""
+    if "c" in _CACHE and time.time() - _CACHE["c"][0] < _TTL:
+        return _CACHE["c"][1]
     import duckdb
     from studio.paths import db_path
     parts = []
-    try:
-        con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
+    for path, w in ((_HIST, " and date <= '2021-12-31'"), (db_path("studio_analytics.duckdb"), "")):
+        if not os.path.exists(path):
+            continue
         try:
-            parts.append(con.execute("select cast(date as varchar)[:10] d, any_value(close) cl from bars where ticker = 'SPY' group by 1").fetchdf())
-        finally:
-            con.close()
-    except Exception:
-        pass
-    if os.path.exists(_HIST):
-        try:
-            con = duckdb.connect(_HIST, read_only=True)
+            con = duckdb.connect(path, read_only=True)
             try:
-                parts.append(con.execute("select cast(date as varchar)[:10] d, any_value(close) cl from bars where ticker = 'SPY' and date <= '2021-12-31' group by 1").fetchdf())
+                parts.append(con.execute(f"select cast(date as varchar)[:10] d, any_value(close) cl from bars where ticker = 'SPY'{w} group by 1").fetchdf())
             finally:
                 con.close()
         except Exception:
             pass
     parts = [p for p in parts if len(p)]
     if not parts:
+        return pd.Series(dtype=float)
+    S = pd.concat(parts).drop_duplicates("d", keep="last").sort_values("d").set_index("d").cl.astype(float)
+    _CACHE["c"] = (time.time(), S)
+    return S
+
+
+def spy_up_flags() -> dict:
+    """{YYYY-MM-DD: True (SPY > EMA200) / False}; {} when SPY is unavailable. 1 h cache (no process-lifetime cache)."""
+    if "f" in _CACHE and time.time() - _CACHE["ts"] < _TTL:
+        return _CACHE["f"]
+    S = spy_close()
+    if not len(S):
         return {}
-    S = pd.concat(parts[::-1]).drop_duplicates("d", keep="last").sort_values("d").set_index("d").cl.astype(float)
     up = S > S.ewm(span=200, adjust=False).mean()
     f = {d: bool(v) for d, v in up.items()}
     _CACHE.update(f=f, ts=time.time())
@@ -53,24 +59,9 @@ def vt_weights() -> dict:
     returns × sqrt(252)), known at the close of the date (held from the next session). Price closes, app DB + 20-year DB. 1 h cache."""
     if "f" in _VT and time.time() - _VT["ts"] < _TTL:
         return _VT["f"]
-    import duckdb
-    from studio.paths import db_path
-    parts = []
-    for path, w in ((db_path("studio_analytics.duckdb"), ""), (_HIST, " and date <= '2021-12-31'")):
-        if not os.path.exists(path):
-            continue
-        try:
-            con = duckdb.connect(path, read_only=True)
-            try:
-                parts.append(con.execute(f"select cast(date as varchar)[:10] d, any_value(close) cl from bars where ticker = 'SPY'{w} group by 1").fetchdf())
-            finally:
-                con.close()
-        except Exception:
-            pass
-    parts = [p for p in parts if len(p)]
-    if not parts:
+    S = spy_close()
+    if not len(S):
         return {}
-    S = pd.concat(parts[::-1]).drop_duplicates("d", keep="last").sort_values("d").set_index("d").cl.astype(float)
     sig = S.pct_change().rolling(20, min_periods=20).std() * (252 ** 0.5)
     wt = (0.16 / sig).clip(upper=1.0).dropna()
     f = {d: round(float(v), 3) for d, v in wt.items()}
