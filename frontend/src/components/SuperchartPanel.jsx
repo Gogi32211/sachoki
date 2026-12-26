@@ -415,19 +415,19 @@ const SETUP_MARKS = {
   QM: [1, 'Qullamaggie: ლიდერი (≥ +30 %), მჭიდრო პაუზა 10/20-დღიან საშუალოებთან და დახურვა პაუზის ზემოთ (მხოლოდ 1D)'],
   VCP: [1, 'VCP (მინერვინი): სამი ზედიზედ შემცირებული ვარდნა და დახურვა ბოლო მწვერვალის ზემოთ'],
   'VOL-IN': [1, 'VOL-IN — ნაბიჯი 1 („Focus on one setup“): პირველი ძლიერი ყიდვის მოცულობა 20 ბარში, მინიმუმ 3× საშუალო, დახურვა ბოლო 20 დახურვის ზემოთ. თუ ბოლო 250 ან მეტ ბარში უდიდესია, რიცხვიც წერია'],
-  'RUN↑': [1, 'RUN↑ — ნაბიჯი 2 („Focus on one setup“): სწრაფი დიდი ზრდა დიდი მოცულობით დასრულდა. შემდეგი ნაბიჯებია TIGHT (პაუზა) და FLAG (გარღვევა)'],
-  FLAG: [1, 'FLAG („Focus on one setup“): სწრაფი ზრდა დიდი მოცულობით, ძალიან ვიწრო პაუზა მცირე მოცულობით და დახურვა პაუზის ზემოთ'],
+  'RUN↑': [1, 'RUN↑ — ნაბიჯი 2 („Focus on one setup“): სწრაფი ზრდა დიდი მოცულობით (1D-ზე მინიმუმ 10 % და 3 ATR, მაქსიმუმ 15 ბარში). შემდეგია TIGHT (პაუზა) და FLAG (გარღვევა)'],
+  FLAG: [1, 'FLAG — ნაბიჯი 4 („Buy here“): პაუზის ხაზის ზემოთ პირველი დახურვა, მოცულობით მინიმუმ 1.3× პაუზის საშუალო'],
   'SWEEP↑': [1, 'SWEEP: წითელი სანთლის მინიმუმი გაარღვია, მის შიგნით დაბრუნდა და გრძელი ქვედა ჩრდილი დატოვა. მომდევნო დღეების მიმართულებას არ წინასწარმეტყველებს (2004–26)'],
   '25%✓': [1, '25 %-იანი ხაზი (წინა მაქსიმუმს მინუს წინა სანთლის სიმაღლის მეოთხედი): ამ სანთლის ფასი ხაზს ქვემოთ არ ჩასულა. დაჭერის სიგნალი არ არის (2004–26)'],
   // bearish mirrors (2026-12-25, user "amati shebrunebuli signalebic minda yvela … ertad")
   'QM↓': [-1, 'Qullamaggie შებრუნებული: ძლიერი ვარდნა (≥ −23 %), მჭიდრო პაუზა 10/20-დღიან საშუალოებთან და დახურვა პაუზის ქვემოთ (მხოლოდ 1D)'],
   'VCP↓': [-1, 'VCP შებრუნებული: ვარდნის შემდეგ სამი ზედიზედ შემცირებული აწევა და დახურვა ბოლო ძირის ქვემოთ'],
   'VOL-IN↓': [-1, 'VOL-IN შებრუნებული — ნაბიჯი 1: პირველი ძლიერი გაყიდვის მოცულობა 20 ბარში, დახურვა ბოლო 20 დახურვის ქვემოთ'],
-  'RUN↓': [-1, 'RUN შებრუნებული — ნაბიჯი 2: სწრაფი დიდი ვარდნა დიდი მოცულობით. შემდეგია TIGHT↓ და FLAG↓'],
-  'FLAG↓': [-1, 'FLAG შებრუნებული: სწრაფი ვარდნა დიდი მოცულობით, ძალიან ვიწრო პაუზა მცირე მოცულობით და დახურვა პაუზის ქვემოთ'],
+  'RUN↓': [-1, 'RUN შებრუნებული — ნაბიჯი 2: სწრაფი ვარდნა დიდი მოცულობით. შემდეგია TIGHT↓ და FLAG↓'],
+  'FLAG↓': [-1, 'FLAG შებრუნებული — ნაბიჯი 4: პაუზის ხაზის ქვემოთ პირველი დახურვა, მოცულობით მინიმუმ 1.3× პაუზის საშუალო'],
   // the pause itself and the pullback zone (2026-12-25, user "punqt 3 shi agwerili adgili minda rom chartze vipovnot xolme")
-  TIGHT: [1, 'TIGHT — ვიწრო პაუზა სწრაფი ზრდის შემდეგ, მცირე მოცულობით („Focus on one setup“, პუნქტი 3). დგას პაუზის ყოველ ბარზე, გარღვევამდე; გარღვევას FLAG აღნიშნავს'],
-  'TIGHT↓': [-1, 'TIGHT შებრუნებული — ვიწრო პაუზა სწრაფი ვარდნის შემდეგ, მცირე მოცულობით. ქვემოთ გარღვევას FLAG↓ აღნიშნავს'],
+  TIGHT: [1, 'TIGHT — ნაბიჯი 3: ვიწრო, მშვიდი პაუზა ზრდის შემდეგ, მწვერვალთან ახლოს (3–15 ბარი, სანთლის ტანებით გაზომილი). ხაზი = ტანების თავი, სტოპი = პაუზის მინიმუმი. „მე-1 პაუზა“ = პირველი ამ მოძრაობაში'],
+  'TIGHT↓': [-1, 'TIGHT შებრუნებული — ნაბიჯი 3: ვიწრო, მშვიდი პაუზა ვარდნის შემდეგ, ფსკერთან ახლოს. ხაზი = ტანების ქვედა კიდე, სტოპი = პაუზის მაქსიმუმი'],
   'PB20-50': [1, 'PB20-50 — უკუსვლა ზრდის ტრენდში: ბოლო 5 დახურვა EMA20-სა და EMA50-ს შორისაა, მშვიდი ბარებით („Different ways to trade pullbacks“, პუნქტი 1)'],
   'PB-GO': [1, 'PB-GO — უკუსვლის ზონიდან (PB20-50) პირველი დახურვა ისევ EMA20-ის ზემოთ'],
   'PB20-50↓': [-1, 'PB20-50 შებრუნებული — აწევა ვარდნის ტრენდში: ბოლო 5 დახურვა EMA20-სა და EMA50-ს შორისაა, მშვიდი ბარებით'],
@@ -3345,11 +3345,11 @@ export default function SuperchartPanel({
     for (const up of [true, false]) {
       const [vol, run, tight, flag] = up ? ['VOL-IN', 'RUN↑', 'TIGHT', 'FLAG'] : ['VOL-IN↓', 'RUN↓', 'TIGHT↓', 'FLAG↓']
       const color = up ? '#fde047' : '#fb7185'
-      let seg = []
+      let seg = [], idle = 0, stop = null
       const flush = () => {
         for (const [k, style] of [['line', 0], ['stop', 2]])
           if (seg.length >= 2) lines.push({ points: seg.map(p => ({ time: p.time, value: p[k] })), color, width: 2, style })
-        seg = []
+        seg = []; idle = 0
       }
       bars.forEach((b, i) => {
         const put = text => marks.push({ time: barKey(b.date), position: up ? 'belowBar' : 'aboveBar', shape: 'circle', color, text })
@@ -3362,9 +3362,10 @@ export default function SuperchartPanel({
           if (f && seg.length) seg.push({ time: b.date, line: f.line, stop: f.stop })
           flush()
         } else if (lv) {
-          if (!seg.length) { put('③'); for (let j = Math.max(0, i - 4); j < i; j++) seg.push({ time: bars[j].date, line: lv.line, stop: lv.stop }) }
-          seg.push({ time: b.date, line: lv.line, stop: lv.stop })
-        } else flush()
+          if (idle) flush()
+          if (!seg.length) { put('③'); for (let j = Math.max(0, i - (lv.w || 5) + 1); j < i; j++) seg.push({ time: bars[j].date, line: lv.line, stop: lv.stop }) }
+          seg.push({ time: b.date, line: lv.line, stop: lv.stop }); stop = lv.stop
+        } else if (seg.length && (++idle > 5 || (up ? b.close < stop : b.close > stop))) flush()      // the line stays valid 5 bars after the pause
       })
       flush()
     }

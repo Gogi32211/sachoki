@@ -15,16 +15,18 @@ QM (1D only; the wide daily rules of research_out/qm_breakout_v1): leader (+30 %
   10 / 20-day averages, then a close above the pause's 5-bar high. The original buys inside the day; here it is the day's close.
 VCP: causal zigzag (reversal >= 1.5 ATR and a floor per timeframe); the last three pullbacks shrink (d1 > d2 > d3, d3 <= d1 / 2) after a prior
   rally, tops within 10 % of the first one, close above the last top and EMA50.
-FLAG ("Focus on one setup"): an up-move >= the VCP rally size in <= 15 bars with >= 2 bars of >= 3x volume (the heaviest one up), then 4-20 bars
-  later a 5-bar pause <= 1.6 ATR wide on <= half the volume, holding EMA20 and 40 % of the move; close above the pause, volume >= 1.5x the pause.
-  A pause under 1.5 % wide (1D) is left out: that is a takeover target pinned to its deal price.
-TIGHT (point 3 of the same picture, 2026-12-25, user "chartze vipovnot xolme"): the pause itself, on every bar that ends such a 5-bar pause,
-  so it is on the chart BEFORE the breakout; FLAG = the close above a pause that TIGHT marked on the bar before.
-VOL-IN / RUN↑ (points 1 and 2, 2026-12-26, user "amocana aris am setapis awyoba"), so the picture is complete: VOL-IN -> RUN↑ -> TIGHT -> FLAG.
-  VOL-IN: first bar in 20 with volume >= 3x the 50 bars before it, closed up, in the upper half of its range and above the 20 closes before;
-  "biggest of the last K bars" in the detail from K = 250 up ("+" = of all loaded bars). RUN↑: first bar on which the up-move of FLAG is complete (same size, <= 15 bars,
-  >= 2 heavy bars, the heaviest one up); re-arms after 10 bars without it. TIGHT and FLAG details carry the entry line, the stop (pause low) and the risk.
-  Measured 2004-26 (pauses of $8+, $10M+ names, stop = pause low, out under EMA20): no version makes money on average, see the memory note.
+"Focus on one setup" = VOL-IN -> RUN↑ -> TIGHT -> FLAG (2026-12-25; TIGHT rewritten 2026-12-26, user "pauza giweria zalian dagvianebuli, egeti pauzebi
+  manamdc iyo bevri": the old rule wanted a +25 % move on two 3x bars first, so it skipped the early pauses and even the pause of the picture itself).
+  VOL-IN: first bar in 20 with volume >= 3x the 50 bars before it, closed in the upper half of its range and above the 20 closes before;
+    "biggest of the last K bars" in the detail from K = 250 up ("+" = of all loaded bars).
+  RUN↑: first bar on which an up-move is complete: >= 10 % (1D, 1W; 7 % 4H, 5 % 1H) and >= 3 ATR in <= 15 bars, a rising bar on >= 2x volume in it.
+  TIGHT: every bar that ends a pause of 3-15 bars after such a move: candle bodies within 0.55 ATR (3 bars) to 1.1 ATR (8+), at most 9 bars after the
+    top (one shake-out in between is allowed), in the upper 55 % of the move, EMA10 > EMA20, close on EMA10, volume <= 70 % of the move's peak.
+    Line = top of the bodies, stop = low of the pause; n = which pause of this advance (counted until EMA10 < EMA20 or a close under EMA50).
+  FLAG: first close above the line on >= 1.3x the pause volume, up to 5 bars after the last TIGHT, no close under the stop in between.
+  Measured 2004-26 ($8+, $10M+, stop = pause low, out under EMA20, 0.3 % cost, raw %): buying at the line +0.27 [-0.01, +0.54] (first pause +0.33,
+    pauses of 6+ bars +0.45), waiting for the volume close and the next open -0.40. The old late rule: -0.30.
+  The test test_the_picture_itself holds the picture's own candles.
 PB20-50 ("Different ways to trade pullbacks", point 1): EMA20 > EMA50, EMA50 rising, five closes in a row between the two averages, those five
   bars <= 2.5 ATR wide, after a high >= EMA20 + 2 ATR in the 26 bars before. PB-GO = the next close back above EMA20, higher than the last one.
 SWEEP↑: the previous bar is red, this low goes under its low, the close is back inside its range, and the lower wick is >= half of this bar.
@@ -161,58 +163,78 @@ def _risk(entry, stop, s):
     return f"ხაზი {e:.2f}, სტოპი {x:.2f}, რისკი {100 * abs(1 - x / e):.1f} %"
 
 
-def _lv(line, stop, top, bot, s):
+def _lv(line, stop, mv, s):
     """the same numbers as in the text, for the chart lines and the daily list (backend/focus_setup.py)"""
-    return dict(line=line, stop=stop, move=100 * (top / bot - 1)) if s > 0 else dict(line=1 / line, stop=1 / stop, move=-100 * (1 - bot / top))
+    return dict(line=line, stop=stop, move=100 * mv) if s > 0 else dict(line=1 / line, stop=1 / stop, move=-100 * mv / (1 + mv))
 
 
-def _flag(h, l, c, v, atr, move, s, put):
-    """TIGHT on every bar that ends a tight 5-bar pause after the up-move; FLAG on the bar that closes above a pause TIGHT marked the bar before"""
+def _leg(h, l, c, v, av, atr, p, move):
+    """the up-move that tops on bar p: (its low, size) when it is >= move and >= 3 ATR with a rising bar on >= 2x volume, else None"""
+    a = max(0, p - 15)
+    q = a + int(np.argmin(l[a:p + 1]))
+    if q >= p or not av[q] > 0 or h[p] / l[q] - 1 < move or h[p] - l[q] < 3 * atr[q]:
+        return None
+    x = np.arange(max(q, 1), p + 1)
+    return (q, h[p] / l[q] - 1) if ((v[x] >= 2 * av[q]) & (c[x] > c[x - 1])).any() else None
+
+
+def _flag(o, h, l, c, v, atr, move, s, put):
+    """TIGHT on every bar that ends a narrow, quiet pause (3-15 bars, measured on the candle bodies) near the top of an up-move; one sharp
+    shake-out between the top and the pause is allowed. Line = top of the bodies, stop = low of the pause, n = which pause of this advance.
+    FLAG = first close above that line on >= 1.3x the pause volume, up to 5 bars after the last TIGHT, while no bar closed under the stop."""
     n = len(c)
-    e1, e2 = _ema(c, 10), _ema(c, 20)
-    H5, L5 = pd.Series(h).rolling(5).max().to_numpy(), pd.Series(l).rolling(5).min().to_numpy()
-    V5, av = pd.Series(v).rolling(5).mean().to_numpy(), pd.Series(v).rolling(50).mean().to_numpy()
-    last, run, prev = -99, 0, None
-    for i in range(89, n):
-        if prev and i - last > _GAP and c[i] > prev[1] and v[i] >= 1.5 * V5[i - 1] and c[i] > e1[i] > e2[i]:
-            last = i
-            lo, hi, top, bot = prev
-            tail = f"მოცულობა პაუზის {v[i] / V5[i - 1]:.1f}×. " + _risk(c[i], lo, s).replace("ხაზი", "დახურვა")
-            put(i, "FLAG", f"ზრდა +{100 * (top / bot - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, {tail}", _lv(hi, lo, top, bot, s)) if s > 0 else \
-                put(i, "FLAG↓", f"ვარდნა −{100 * (1 - bot / top):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, {tail}", _lv(hi, lo, top, bot, s))
-        prev = None
-        hi, lo = H5[i], L5[i]
-        p = i - 24 + int(np.argmax(h[i - 24:i + 1]))                          # top of the up-move
-        q = p - 15 + int(np.argmin(l[p - 15:p + 1]))                          # its low
-        leg = v[q:p + 1]
-        if V5[i] > 0 and 3 <= i - p <= 19 and h[p] / l[q] - 1 >= move and av[q] > 0 and (leg >= 3 * av[q]).sum() >= 2:
-            k = q + int(np.argmax(leg))
-            if (c[k] >= c[k - 1] and .06 * move * lo <= hi - lo <= 1.6 * atr[i] and V5[i] <= .5 * leg.max() and lo >= .98 * e2[i]
-                    and (h[p] - l[p:i + 1].min()) <= .6 * (h[p] - l[q])):
-                prev = (lo, hi, h[p], l[q])
-        run = run + 1 if prev else 0
-        if prev:
-            put(i, "TIGHT", f"ზრდა +{100 * (h[p] / l[q] - 1):.0f} %, პაუზა {lo:.2f}–{hi:.2f}, მე-{run} ბარი. გარღვევა: დახურვა {hi:.2f}-ს ზემოთ. {_risk(hi, lo, s)}", _lv(hi, lo, h[p], l[q], s)) if s > 0 else \
-                put(i, "TIGHT↓", f"ვარდნა −{100 * (1 - l[q] / h[p]):.0f} %, პაუზა {1 / hi:.2f}–{1 / lo:.2f}, მე-{run} ბარი. გარღვევა: დახურვა {1 / hi:.2f}-ს ქვემოთ. {_risk(hi, lo, s)}", _lv(hi, lo, h[p], l[q], s))
-
-
-def _run_state(h, l, c, v, av, move):
-    """bar -> low index of the leg, where the up-move of FLAG ends on this bar's high; -1 elsewhere"""
-    n = len(c)
-    out = np.full(n, -1)
-    for i in np.flatnonzero(h / pd.Series(l).rolling(16).min().to_numpy() - 1 >= move):
-        if i < 65:
+    e1, e2, e5 = _ema(c, 10), _ema(c, 20), _ema(c, 50)
+    av = pd.Series(v).rolling(50).mean().to_numpy()
+    bt, bb = np.maximum(o, c), np.minimum(o, c)
+    adv = np.cumsum((e1 < e2) | (c < e5))                                     # changes when the advance ends: the pause count starts again
+    B3 = (pd.Series(bt).rolling(3).max() - pd.Series(bb).rolling(3).min()).to_numpy()
+    room = pd.Series(h).rolling(27).max().to_numpy() / pd.Series(l).rolling(42, min_periods=30).min().to_numpy() - 1
+    H3 = (pd.Series(h).rolling(3).max() / pd.Series(l).rolling(3).min() - 1).to_numpy()
+    maybe = (H3 >= .1 * move) & (c >= .99 * e1) & (e1 > e2) & (room >= move) & (B3 <= 1.1 * pd.Series(atr).rolling(4).max().to_numpy())
+    num, last, live = 0, -99, None                                            # live = (line, stop, pause volume, n, leg size, bar)
+    for i in range(70, n):
+        if live and c[i] < live[1]:
+            live = None
+        if live and i - live[5] <= 5 and c[i] > live[0] and v[i] >= 1.3 * live[2] > 0:
+            hi, lo, pv, k, mv, _ = live
+            put(i, "FLAG" if s > 0 else "FLAG↓", f"{_size(mv, s)}, მე-{k} პაუზა ამ მოძრაობაში. მოცულობა პაუზის {v[i] / pv:.1f}×. {_risk(hi, lo, s)}",
+                dict(_lv(hi, lo, mv, s), n=k))
+            live = None
             continue
-        q = i - 15 + int(np.argmin(l[i - 15:i + 1]))
-        leg = v[q:i + 1]
-        if av[q] > 0 and (leg >= 3 * av[q]).sum() >= 2:
-            k = q + int(np.argmax(leg))
-            if c[k] >= c[k - 1]:
-                out[i] = q
-    return out
+        if not maybe[i]:
+            continue
+        got = None
+        for m in range(3, 16):
+            j = i - m + 1
+            a, hi, blo, lo = atr[j - 1], bt[j:i + 1].max(), bb[j:i + 1].min(), l[j:i + 1].min()      # ATR as it was before the pause
+            if hi - blo > 1.1 * a:
+                break
+            wide = h[j:i + 1].max() - lo
+            if hi - blo > min(.55 + .12 * (m - 3), 1.1) * a or not .15 * move * lo <= wide <= 2.1 * a:      # < 1.5 % on 1D (or 3 bars < 1 %) = pinned to a deal price
+                continue
+            p0 = max(0, j - 9)
+            p = p0 + int(np.argmax(h[p0:j]))                                  # top of the move, at most 9 bars before the pause
+            leg = _leg(h, l, c, v, av, atr, p, move)
+            if not leg:
+                continue
+            q, mv = leg
+            pv = v[j:i + 1].mean()
+            if blo >= h[p] - .45 * (h[p] - l[q]) and lo >= .97 * e2[i] and pv <= .7 * v[q:p + 1].max():
+                got = hi, lo, pv, mv, m
+        if got:
+            hi, lo, pv, mv, m = got
+            if i - last > 3 or adv[i] != adv[last]:
+                num = num + 1 if last > 0 and adv[i] == adv[last] else 1
+            last, live = i, (hi, lo, pv, num, mv, i)
+            put(i, "TIGHT" if s > 0 else "TIGHT↓", f"{_size(mv, s)}, მე-{num} პაუზა ამ მოძრაობაში, {m} ბარი. გარღვევა: დახურვა ხაზის {'ზემოთ' if s > 0 else 'ქვემოთ'}. {_risk(hi, lo, s)}",
+                dict(_lv(hi, lo, mv, s), n=num, w=m))
 
 
-def _vol_run(h, l, c, v, move, s, put):
+def _size(mv, s):
+    return f"ზრდა +{100 * mv:.0f} %" if s > 0 else f"ვარდნა −{100 * mv / (1 + mv):.0f} %"
+
+
+def _vol_run(h, l, c, v, atr, move, s, put):
     """VOL-IN (first heavy buying bar) and RUN↑ (the up-move is complete): points 1 and 2 of "Focus on one setup" """
     n = len(c)
     av = pd.Series(v).rolling(50).mean().to_numpy()
@@ -227,13 +249,13 @@ def _vol_run(h, l, c, v, move, s, put):
                 put(i, "VOL-IN" if s > 0 else "VOL-IN↓", f"ნაბიჯი 1/4: მოცულობა 50 ბარის საშუალოს {v[i] / av[i - 1]:.1f}×{hv}", dict(volx=v[i] / av[i - 1], hv=int(k), hve=not len(more) and i >= 250))
             last = i
     last = -99
-    for i in np.flatnonzero(_run_state(h, l, c, v, av, move) >= 0):
-        if i - last > 10:
-            q = i - 15 + int(np.argmin(l[i - 15:i + 1]))
-            heavy = int((v[q:i + 1] >= 3 * av[q]).sum())
-            put(i, "RUN↑" if s > 0 else "RUN↓", f"ნაბიჯი 2/4: {f'ზრდა +{100 * (h[i] / l[q] - 1):.0f}' if s > 0 else f'ვარდნა −{100 * (1 - l[q] / h[i]):.0f}'} % {i - q} ბარში, "
-                f"{heavy} დიდმოცულობიანი ბარი", dict(move=100 * (h[i] / l[q] - 1) if s > 0 else -100 * (1 - l[q] / h[i])))
-        last = i
+    for i in np.flatnonzero(h / pd.Series(l).rolling(16).min().to_numpy() - 1 >= move):
+        leg = _leg(h, l, c, v, av, atr, i, move) if i >= 61 else None
+        if leg:
+            if i - last > 10:
+                put(i, "RUN↑" if s > 0 else "RUN↓", f"ნაბიჯი 2/4: {_size(leg[1], s)} {i - leg[0]} ბარში, დიდი მოცულობით",
+                    dict(move=100 * leg[1] if s > 0 else -100 * leg[1] / (1 + leg[1])))
+            last = i
 
 
 def _pull(h, l, c, atr, s, put):
@@ -366,11 +388,12 @@ def _sweep(o, h, l, c, put):
             put(i, "25%✓↓", f"ხაზი {low_line:.2f}, ამ ბარის მაქსიმუმი {h[i]:.2f}")
 
 
-def focus(h, l, c, v, tf, put) -> None:
+def focus(o, h, l, c, v, tf, put) -> None:
     """the "Focus on one setup" chain only (VOL-IN, RUN, TIGHT, FLAG and mirrors); put(bar, name, detail, levels)"""
-    for s, H, L, C in ((1, h, l, c), (-1, 1 / l, 1 / h, 1 / c)):
-        _flag(H, L, C, v, _atr(H, L, C), _VCP[tf][1], s, put)
-        _vol_run(H, L, C, v, _VCP[tf][1], s, put)
+    for s, O, H, L, C in ((1, o, h, l, c), (-1, 1 / o, 1 / l, 1 / h, 1 / c)):
+        atr = _atr(H, L, C)
+        _flag(O, H, L, C, v, atr, .4 * _VCP[tf][1], s, put)                   # size of the move: 10 % on 1D / 1W, 7 % on 4H, 5 % on 1H
+        _vol_run(H, L, C, v, atr, .4 * _VCP[tf][1], s, put)
 
 
 def signals(o, h, l, c, v, tf="1d", poc=None, levels=None) -> dict:
@@ -393,10 +416,9 @@ def signals(o, h, l, c, v, tf="1d", poc=None, levels=None) -> dict:
         if tf == "1d":
             _qm(H, L, C, v, liquid, s, put)
         _vcp(H, L, C, atr, *_VCP[tf], s, put)
-        _flag(H, L, C, v, atr, _VCP[tf][1], s, put)
-        _vol_run(H, L, C, v, _VCP[tf][1], s, put)
         _pull(H, L, C, atr, s, put)
         _hand(H, L, C, v, atr, .6 * _VCP[tf][1], s, put)
+    focus(o, h, l, c, v, tf, put)
     _sweep(o, h, l, c, put)
     atr = _atr(h, l, c)
     for s, x in ((1, (o, h, l, c)), (-1, (-o, -l, -h, -c))):                  # linear levels: the mirror is the negative price
@@ -415,6 +437,6 @@ def attach_bars(result: list, tf: str = "1d") -> None:
     for i, lst in signals(g("open"), g("high"), g("low"), g("close"), g("volume"), tf, g("poc"), lv).items():
         result[i]["setup_marks"] = [s for s, _ in lst]
         result[i]["setup_marks_info"] = {s: t for s, t in lst}
-        lines = {k: {"line": round(x["line"], 4), "stop": round(x["stop"], 4)} for k, x in lv.get(i, {}).items() if "line" in x}
+        lines = {k: {"line": round(x["line"], 4), "stop": round(x["stop"], 4), "n": x["n"], "w": x.get("w", 0)} for k, x in lv.get(i, {}).items() if "line" in x}
         if lines:                                                              # entry line and stop of TIGHT / FLAG, drawn on the chart
             result[i]["setup_lv"] = lines

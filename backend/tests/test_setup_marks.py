@@ -188,7 +188,11 @@ def test_slow_poc_drift():
 
 
 def test_flag_skips_a_price_pinned_to_a_deal():
-    assert not any("FLAG" in {s for s, _ in x} for x in sm.signals(*_flag_frame(wick=.05)).values())
+    o, h, l, c, v = _flag_frame()
+    c[88:96] = 28 + np.tile([.03, -.03], 4)                                    # 0.7 % wide after the jump
+    o[88:96] = 28
+    h[88:96], l[88:96] = 28.1, 27.9
+    assert not any({"FLAG", "TIGHT"} & {s for s, _ in x} for x in sm.signals(o, h, l, c, v).values())
 
 
 def _mirror(f, top=1600.):
@@ -264,25 +268,51 @@ def test_focus_levels_match_the_text_and_mirror():
     assert full == sm.signals(*f)
     flag = lv[96]["FLAG"]
     assert flag["stop"] < flag["line"] < f[3][96] and flag["move"] > 25
-    assert f"პაუზა {flag['stop']:.2f}–{flag['line']:.2f}" in dict(full[96])["FLAG"]
+    assert f"ხაზი {flag['line']:.2f}, სტოპი {flag['stop']:.2f}" in dict(full[96])["FLAG"]
     got = {}
-    sm.focus(*f[1:], "1d", lambda i, name, info, x=None: got.setdefault(i, []).append((name, info)))
+    sm.focus(*f, "1d", lambda i, name, info, x=None: got.setdefault(i, []).append((name, info)))
     chain = {"VOL-IN", "RUN↑", "TIGHT", "FLAG", "VOL-IN↓", "RUN↓", "TIGHT↓", "FLAG↓"}
     assert {i: set(x) for i, x in got.items()} == {i: y for i, x in full.items() if (y := {z for z in x if z[0] in chain})}
 
 
+# "FOCUS ON ONE SETUP" (the user's picture), candle by candle: pixel rows of open, high, low, close and the height of the volume bar
+_PIC = [(532,519,536,522),(516,512,521,518),(524,519,529,518),(518,515,529,526),(524,521,543,537),(536,528,541,539),(540,520,541,523),(524,511,527,513),(513,490,515,494),(494,491,500,498),(494,491,502,498),(498,490,501,494),(494,492,502,499),(500,496,503,500),(500,496,503,501),(501,498,505,502),(501,498,514,509),(511,498,512,502),(502,499,507,504),(504,496,507,505),(505,482,508,485),(485,467,488,475),(474,469,480,476),(476,474,486,481),(480,478,491,487),(488,485,494,489),(488,484,493,490),(489,485,494,491),(490,487,494,491),(490,487,497,495),(494,490,499,497),(497,494,503,499),(499,495,506,501),(500,494,508,502),(502,486,508,489),(489,485,493,491),(492,487,495,490),(491,475,495,481),(480,462,484,467),(467,457,470,464),(463,456,470,466),(464,455,469,466),(465,417,468,431),(430,401,435,414),(409,400,428,424),(425,386,430,393),(393,383,408,402),(396,386,410,404),(375,372,404,400),(400,396,478,450),(450,440,467,443),(437,403,440,410),(411,406,417,412),(411,407,427,422),(418,408,421,417),(415,402,418,413),(411,375,414,384),(380,297,384,300),(270,195,275,197),(155,135,203,172)]
+_PIC_VOL = [2,2,2,2,2,4,3,4,5,9,3,2,2,2,2,2,2,2,2,2,13,18,5,3,2,2,2,2,2,2,2,2,2,2,4,2,2,7,6,15,5,10,78,77,19,79,33,18,14,18,14,15,8,6,5,7,59,138,107,86]
+
+
+def _picture():
+    x = 1 + (405 - np.array(_PIC, float)) / 385                                # 1.00 = the dashed line, 1.65 = the last bar
+    base = .67 + .012 * np.sin(np.arange(140) / 7)
+    o, c = np.r_[np.r_[base[0], base[:-1]], x[:, 0]], np.r_[base, x[:, 3]]
+    h = np.maximum.reduce([np.r_[base * 1.008, x[:, 1]], o, c])
+    l = np.minimum.reduce([np.r_[base * .992, x[:, 2]], o, c])
+    return 50 * o, 50 * h, 50 * l, 50 * c, 1e6 * np.r_[np.full(140, 2.), np.array(_PIC_VOL, float)]
+
+
+def test_the_picture_itself():
+    f = _picture()
+    lv = {}
+    m = {i - 140: {s for s, _ in x} for i, x in sm.signals(*f, levels=lv).items() if i >= 140}
+    at = lambda name: [i for i in sorted(m) if name in m[i]]
+    assert 42 in at("VOL-IN") and any(i < 51 for i in at("RUN↑"))              # the first heavy bar and the move
+    assert at("TIGHT")[-2:] == [54, 55] and at("FLAG") == [56]                 # "very tight consolidation", "buy here"
+    assert abs(lv[195]["TIGHT"]["line"] / 50 - 1) < .03                        # on the dashed line
+    assert any(i < 42 for i in at("TIGHT"))                                    # the pauses before the big move are there too
+
+
 def test_focus_list_state():
     import focus_setup as fs
-    o, h, l, c, v = _flag_frame()
-    at = lambda k, **x: fs.state(*(np.r_[y[:k], x.get(n, [])] for n, y in (("h", h), ("l", l), ("c", c), ("v", v))))
-    assert (at(96)["step"], at(96)["side"]) == (3, 1)                         # the pause, one bar before the breakout
-    s4 = at(97)
-    assert (s4["step"], s4["how"], s4["ago"]) == (4, "volume", 0) and s4["line"] == at(96)["line"]
-    line, stop = at(96)["line"], at(96)["stop"]
-    quiet = at(96, h=[line + .1], l=[stop + .1], c=[line - .1], v=[1e6])      # touched the line without a volume close
-    assert quiet is None or quiet["step"] in (3, 4)
-    dead = at(97, h=[stop], l=[stop - 3], c=[stop - 2.9], v=[5e6])            # closed under the stop: no longer in the list as a breakout
-    assert dead is None or dead["step"] != 4
-    m = tuple(40 ** 2 / x for x in (l, h, c))
-    down = fs.state(*(x[:97] for x in m), v[:97])
+    f = _picture()
+    at = lambda k, *x: fs.state(*(np.r_[y[:140 + k], [z[n] for z in x]] for n, y in enumerate(f)))
+    s3 = at(56)
+    assert (s3["step"], s3["side"], s3["ago"]) == (3, 1, 0)                    # the pause, one bar before the breakout
+    s4 = at(57)
+    assert (s4["step"], s4["how"], s4["ago"], s4["line"]) == (4, "volume", 0, s3["line"])
+    li, st = s3["line"], s3["stop"]
+    calm = at(56, (li, li * 1.07, li * .99, li * 1.06, 1e6))                   # closed above the line without the volume
+    assert (calm["step"], calm["how"]) == (4, "line")
+    dead = at(56, (st, st, st * .9, st * .91, 9e6))                            # closed under the stop
+    assert dead is None or dead["step"] < 3
+    o, h, l, c, v = f
+    down = fs.state(*(2500 / x[:197] for x in (o, l, h, c)), v[:197])
     assert (down["step"], down["side"]) == (4, -1) and down["stop"] > down["line"]

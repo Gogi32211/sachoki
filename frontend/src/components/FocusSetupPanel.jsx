@@ -4,8 +4,8 @@ const SuperchartPanel = lazy(() => import('./SuperchartPanel'))
 // 🚩 Focus Setup — the daily list of the "Focus on one setup" chain (user 2026-12-26). Backend: backend/focus_setup.py, the same rules
 // that print ①②③④ on the Superchart. Watchlist, not a buy signal.
 const STEPS = {
-  4: ['④', 'გარღვევა', 'ფასი პაუზიდან გამოვიდა ბოლო 5 დღეში'],
-  3: ['③', 'ვიწრო პაუზა', 'ელოდება ხაზის გადაკვეთას'],
+  4: ['④', 'გარღვევა', 'დახურვა პაუზის ხაზის მიღმა ბოლო 5 დღეში'],
+  3: ['③', 'ვიწრო პაუზა', 'ელოდება დახურვას ხაზის მიღმა; მოძრაობის პირველი პაუზები თავშია'],
   2: ['②', 'დიდი მოძრაობა', 'ბოლო 15 დღეში, EMA20-ს ჯერ იცავს; პაუზა შეიძლება გაჩნდეს'],
   1: ['①', 'დიდი მოცულობა', 'პირველი ძლიერი დღე ბოლო 5 დღეში'],
 }
@@ -21,6 +21,7 @@ export default function FocusSetupPanel() {
   const [steps, setSteps] = useState({ 4: true, 3: true, 2: true, 1: false })
   const [minPrice, setMinPrice] = useState(8)
   const [minDv, setMinDv] = useState(10)
+  const [minMove, setMinMove] = useState(20)
   const [search, setSearch] = useState('')
   const [copied, setCopied] = useState(false)
 
@@ -33,7 +34,8 @@ export default function FocusSetupPanel() {
   }, [])
 
   const pool = useMemo(() => (data?.rows || []).filter(r => r.side === side && r.close >= minPrice && r.dollar_vol_m >= minDv
-    && (!search || r.ticker.includes(search.toUpperCase()))), [data, side, minPrice, minDv, search])
+    && (r.move == null || Math.abs(r.move) >= minMove)
+    && (!search || r.ticker.includes(search.toUpperCase()))), [data, side, minPrice, minDv, minMove, search])
   const rows = useMemo(() => pool.filter(r => steps[r.step]), [pool, steps])
   useEffect(() => { if (rows.length && !rows.some(r => r.ticker === selected)) setSelected(rows[0].ticker) }, [rows, selected])
   const cur = rows.find(r => r.ticker === selected)
@@ -41,8 +43,9 @@ export default function FocusSetupPanel() {
 
   const accent = side > 0 ? 'text-yellow-200' : 'text-rose-200'
   const days = n => n === 0 ? 'ბოლო დღეს' : `${n} დღის წინ`
-  const status = r => r.step === 4 ? `${r.how === 'volume' ? 'მოცულობით' : 'ხაზი გადაკვეთა, მოცულობის დადასტურება არ არის'} · ${days(r.ago)}`
-    : r.step === 3 ? `პაუზის მე-${r.bars} ბარი · ხაზამდე ${pct(r.to_line_pct)}` : days(r.ago)
+  const nth = r => r.n === 1 ? 'პირველი პაუზა' : `მე-${r.n} პაუზა`
+  const status = r => r.step === 4 ? `${nth(r)} · ${r.how === 'volume' ? 'გარღვევა მოცულობით' : 'გარღვევა მოცულობის გარეშე'} · ${days(r.ago)}`
+    : r.step === 3 ? `${nth(r)}, ${r.w} ბარი${r.ago ? `, დასრულდა ${days(r.ago)}` : ''} · ხაზამდე ${pct(r.to_line_pct)}` : days(r.ago)
 
   return (
     <div className="flex h-[calc(100vh-118px)] min-h-[500px] overflow-hidden">
@@ -53,7 +56,7 @@ export default function FocusSetupPanel() {
             <span className="text-xs text-md-on-surface-var">{data ? `${data.as_of}-ის დახურვა` : err ? '' : 'ითვლება…'}</span>
           </div>
           <div className="text-xs text-md-on-surface-var leading-snug">
-            სადამკვირვებლო სიაა, არა ყიდვის სიგნალი: 2004–2026 წლებში ხაზთან შესვლების 28 % დამთავრდა მოგებით, საშუალოდ −0.3 %.
+            სადამკვირვებლო სიაა, არა ყიდვის სიგნალი. 2004–2026: ხაზთან შესვლების 31 % დამთავრდა მოგებით, საშუალოდ +0.3 %; პირველი პაუზა +0.3 %, 6 ბარი და მეტი +0.5 %.
           </div>
           <div className="flex gap-3 text-sm">
             {[[1, 'ზრდა'], [-1, 'ვარდნა']].map(([k, t]) => (
@@ -74,6 +77,8 @@ export default function FocusSetupPanel() {
               {[1, 3, 8, 21, 89].map(v => <option key={v} value={v}>${v}</option>)}</select></label>
             <label>ბრუნვა დღეში ≥ <select className={sel} value={minDv} onChange={e => setMinDv(Number(e.target.value))}>
               {[1, 5, 10, 50].map(v => <option key={v} value={v}>${v}M</option>)}</select></label>
+            <label>მოძრაობა ≥ <select className={sel} value={minMove} onChange={e => setMinMove(Number(e.target.value))}>
+              {[10, 20, 30, 50].map(v => <option key={v} value={v}>{v}%</option>)}</select></label>
           </div>
           <div className="flex gap-2">
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="ტიკერი…" className={`flex-1 ${sel}`} />

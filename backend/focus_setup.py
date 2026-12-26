@@ -3,10 +3,9 @@ Daily list of the "Focus on one setup" chain (user 2026-12-26 "ki, daamate yovel
 every stock whose last bar stands on one of the four steps, with the entry line and the stop.
 
   1 VOL-IN   first heavy buying bar, within the last 5 bars
-  2 RUN      the big move on volume is complete (last 15 bars) and price still holds EMA20
-  3 TIGHT    the tight quiet pause stands on the last bar: line = top of the pause, stop = its low
-  4 broke    within the last 5 bars price left the pause: "volume" = FLAG (close through the line on volume),
-             "line" = the line was only touched / closed through without the volume; dropped once a close is behind the stop
+  2 RUN      the move on volume is complete (last 15 bars) and price still holds EMA20
+  3 TIGHT    a narrow quiet pause in the last 5 bars, its line (top of the bodies) not broken and its stop (low) not lost; n = which pause of the move
+  4 broke    within the last 5 bars a close left the pause: "volume" = FLAG, "line" = without the volume; dropped once a close is behind the stop
 Side −1 is the bearish mirror. The rules are setup_marks.focus, the same code that marks the Superchart. Watchlist only: the average
 trade of this setup is about zero (memory note, zanger file); nothing here feeds the Brain or any score.
 """
@@ -29,7 +28,7 @@ _TTL = 600
 _LOCK = threading.Lock()
 
 
-def _side(s, marks, h, l, c):
+def _side(s, marks, c):
     """the step this side stands on at the last bar, or None"""
     n = len(c)
     vol, run, tight, flag = _NAMES[s]
@@ -42,16 +41,11 @@ def _side(s, marks, h, l, c):
         x = marks[last[flag]][flag]
         if not behind(c[last[flag]:], x["stop"]).any():
             return out(4, last[flag], x, how="volume")
-    if age[tight] == 0:
-        i = n - 1
-        while tight in marks.get(i - 1, {}):
-            i -= 1
-        return out(3, i, marks[n - 1][tight], how=None, bars=n - i)
     if age[tight] <= BROKE:
         t, x = last[tight], marks[last[tight]][tight]
-        hit = np.flatnonzero((h[t + 1:] > x["line"]) if s > 0 else (l[t + 1:] < x["line"]))
-        if len(hit) and not behind(c[t + 1:], x["stop"]).any():
-            return out(4, t + 1 + hit[0], x, how="line")
+        if not behind(c[t + 1:], x["stop"]).any():
+            hit = np.flatnonzero((c[t + 1:] > x["line"]) if s > 0 else (c[t + 1:] < x["line"]))
+            return out(4, t + 1 + hit[0], x, how="line") if len(hit) else out(3, t, x, how=None)
     if age[run] <= RUN_BARS:
         e = sm._ema(c, 20)[-1]
         if (c[-1] >= e) if s > 0 else (c[-1] <= e):
@@ -61,14 +55,14 @@ def _side(s, marks, h, l, c):
     return None
 
 
-def state(h, l, c, v) -> dict | None:
+def state(o, h, l, c, v) -> dict | None:
     """where the last daily bar stands in the chain; the further step wins, on a tie the newer one"""
-    h, l, c, v = (np.asarray(x, float) for x in (h, l, c, v))
-    if len(c) < 90 or not (np.isfinite(np.r_[h, l, c]).all() and (l > 0).all()):
+    o, h, l, c, v = (np.asarray(x, float) for x in (o, h, l, c, v))
+    if len(c) < 90 or not (np.isfinite(np.r_[o, h, l, c]).all() and (l > 0).all()):
         return None
     marks: dict = {}
-    sm.focus(h, l, c, np.nan_to_num(v), "1d", lambda i, name, info, lv=None: marks.setdefault(int(i), {}).__setitem__(name, lv or {}))
-    got = [x for s in (1, -1) if (x := _side(s, marks, h, l, c))]
+    sm.focus(o, h, l, c, np.nan_to_num(v), "1d", lambda i, name, info, lv=None: marks.setdefault(int(i), {}).__setitem__(name, lv or {}))
+    got = [x for s in (1, -1) if (x := _side(s, marks, c))]
     return min(got, key=lambda x: (-x["step"], x["ago"])) if got else None
 
 
@@ -90,13 +84,13 @@ def _build() -> dict:
         df = con.execute(sql.format("AND ticker IN (SELECT unnest(?))"), [days[min(SCAN_BARS, len(days)) - 1], live]).df()
         hits = []
         for t, d, o, h, l, c, v in _groups(df):
-            if np.nanmean(c[-20:] * v[-20:]) >= MIN_DV and state(h, l, c, v):
+            if np.nanmean(c[-20:] * v[-20:]) >= MIN_DV and state(o, h, l, c, v):
                 hits.append(t)
         del df
         full = con.execute(sql.format("AND ticker IN (SELECT unnest(?))"), [days[-1], hits]).df() if hits else pd.DataFrame()
     rows = []
     for t, d, o, h, l, c, v in (_groups(full) if hits else ()):
-        x = state(h, l, c, v)
+        x = state(o, h, l, c, v)
         if not x:
             continue
         jump = o[-90:][1:] / c[-90:][:-1]
@@ -110,8 +104,15 @@ def _build() -> dict:
             if k in r:
                 r[k] = round(float(r[k]), 1)
         rows.append(r)
-    rows.sort(key=lambda r: (-r["step"], r["ago"], -r["dollar_vol_m"]))
+    rows.sort(key=lambda r: (-r["step"], r.get("n", 0), r["ago"], -r["dollar_vol_m"]))      # the first pause of a move leads
     return {"as_of": str(last)[:10], "count": len(rows), "scanned": len(live), "rows": rows, "secs": round(time.time() - t0, 1)}
+
+
+def _signature():
+    from ai_journal.db import get_analytics_conn
+    with get_analytics_conn() as con:
+        return con.execute("""SELECT date, count(*), round(sum(close), 2), sum(volume) FROM bars WHERE universe <> 'index'
+                              GROUP BY date HAVING count(*) >= 200 ORDER BY date DESC LIMIT 1""").fetchone()
 
 
 def _describe(rows) -> None:
@@ -131,6 +132,7 @@ def _describe(rows) -> None:
     for r in rows:
         r["name"], r["sector"] = meta.get(r["ticker"], ("", ""))
         nxt = answers.next_report(feed[r["ticker"]])[0] if feed.get(r["ticker"]) else None
+        r.pop("report", None)
         if nxt and 0 <= (nxt - date.today()).days <= 14:
             r["report"] = nxt.isoformat()
 
@@ -140,7 +142,8 @@ def scan() -> dict:
         hit = _CACHE.get("1d")
         if hit and time.time() - hit[0] < _TTL:
             return hit[1]
-        res = _build()
+        sig = _signature()
+        res = hit[1] if hit and hit[2] == sig else _build()                    # the bars change once a night; report dates move every day
         _describe(res["rows"])
-        _CACHE["1d"] = (time.time(), res)
+        _CACHE["1d"] = (time.time(), res, sig)
         return res
