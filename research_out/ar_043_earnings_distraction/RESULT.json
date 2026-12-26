@@ -1,0 +1,65 @@
+{
+ "name": "AR_043_EARNINGS_DISTRACTION",
+ "seal": "0fe8b1ff26094364",
+ "run_at": "2026-12-26 22:11",
+ "stages": {
+  "MINE_join": {
+   "universe_rows_on_frame": 27497,
+   "H1_CROWDED": {
+    "events": 9789,
+    "on_frame": 9789,
+    "eligible": 2826
+   }
+  },
+  "MINE": {
+   "H1_CROWDED": {
+    "n": 2688,
+    "n_base": 4420,
+    "arm_A2": 0.647,
+    "base_A2": 0.275,
+    "delta": 0.371,
+    "median_arm": -1.025,
+    "median_base": -0.951,
+    "p_block": 0.11878,
+    "p_day": 0.10595,
+    "years": {
+     "2005": -0.4,
+     "2006": 0.904,
+     "2007": 0.932,
+     "2008": -1.029,
+     "2009": 1.285,
+     "2010": 1.112,
+     "2011": -0.272,
+     "2012": 0.016
+    },
+    "years_sign": "5/8",
+    "years_pos": 5,
+    "max_year_share": 0.302,
+    "days": 161,
+    "tickers": 1081,
+    "delta_wo_top20": -0.106,
+    "delta_trim": 0.328,
+    "bands": {
+     "$8-21": [
+      615,
+      0.274
+     ],
+     "$21-89": [
+      1936,
+      0.354
+     ],
+     ">=$89": [
+      137,
+      1.024
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_CROWDED": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.002136
+}

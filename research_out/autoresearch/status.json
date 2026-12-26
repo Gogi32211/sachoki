@@ -1,49 +1,20 @@
 {
- "at": "2026-12-25 22:17",
- "studies": 41,
+ "at": "2026-12-26 22:12",
+ "studies": 42,
  "verdicts": {
   "NULL": 10,
-  "STOP": 31
+  "STOP": 32
  },
  "queue": {
-  "done": 41,
+  "done": 42,
   "rejected_by_critic": 23,
   "merged": 1,
-  "queued": 3
+  "queued": 4
  },
  "alpha_wealth": 0.002136,
  "verify_tests": 11,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-21 22:12",
-   "study": "ar_038_poison_pill_303",
-   "name": "AR_038_POISON_PILL_303",
-   "idea_id": "I051",
-   "question": "After a company files an 8-K Item 3.03 (material modification to the rights of security holders; first in 365 d, merger-completion filings excluded), and in particular one with the item signature of a shareholder-rights-plan (poison pill) adoption (3.03 + 1.01, no debt/equity sale), does its stock, bought at the open after the first session following the filing, under-perform the matched opportunity set over the Book 60-bar trade?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_ALL_303": "STOP",
-    "H2_PILL_LIKE": "STOP"
-   },
-   "mine": {
-    "H1_ALL_303": {
-     "delta": 0.062,
-     "p_block": 0.54929,
-     "years_sign": "4/9",
-     "n": 765
-    },
-    "H2_PILL_LIKE": {
-     "delta": 0.925,
-     "p_block": 0.83963,
-     "years_sign": "4/9",
-     "n": 345
-    }
-   },
-   "verify": null,
-   "wealth": 0.00267,
-   "minutes": 1.7
-  },
   {
    "at": "2026-12-22 22:12",
    "study": "ar_039_salience_theory",
@@ -153,6 +124,28 @@
    "verify": null,
    "wealth": 0.002136,
    "minutes": 1.9
+  },
+  {
+   "at": "2026-12-26 22:12",
+   "study": "ar_043_earnings_distraction",
+   "name": "AR_043_EARNINGS_DISTRACTION",
+   "idea_id": "I069",
+   "question": "Among equally strong positive earnings reactions, does the next-60-bar Book excess run higher when the report came out on a day crowded with other firms' reports than on a quieter day?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_CROWDED": "STOP"
+   },
+   "mine": {
+    "H1_CROWDED": {
+     "delta": 0.371,
+     "p_block": 0.11878,
+     "years_sign": "5/8",
+     "n": 2688
+    }
+   },
+   "verify": null,
+   "wealth": 0.002136,
+   "minutes": 1.6
   }
  ]
 }

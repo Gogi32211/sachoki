@@ -1272,6 +1272,43 @@
   "novelty": "grep mood → no study. Critic: relatives are AR_004 return seasonality (STOP) and AR_005 beta (STOP) → count overlap, sort within beta quintiles if > 25 %; a 60-bar trade spans about 3 months, longer than most mood periods; one season a year = few independent events.",
   "priority": 2,
   "status": "queued",
-  "created": "2026-12-24"
+  "created": "2026-12-24",
+  "critic": "2026-12-26 deferred, still queued: NBER w24676 answers 403 to automated fetch, so mood months / estimation window are unverified; do not seal from memory."
+ },
+ {
+  "id": "I069",
+  "slug": "earnings_distraction",
+  "title": "Good earnings reaction on a day crowded with other firms' reports → more drift than the same reaction on a quiet day (booster)",
+  "mechanism": "Attention is limited: when hundreds of firms report on one day, investors process each report less completely, so the first price move holds less of the news. Distracted holders sell good news too cheaply to attentive buyers and the rest arrives as drift. Persists because reporting seasons stay crowded and attention cannot be scaled.",
+  "source": "Hirshleifer, Lim & Teoh (2009) JF 64(5) 2289-2325 'Driven to Distraction' (abstract-level web check 2026-12-26, https://econpapers.repec.org/RePEc:bla:jfinan:v:64:y:2009:i:5:p:2289-2325: weaker immediate reaction, stronger drift, stronger after positive surprises)",
+  "data": [
+   "submissions.zip 8-K item 2.02 + filingDate, all registrants for the count",
+   "cik_map.parquet",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 +1 within the sub-universe of strong positive earnings reactions",
+  "novelty": "grep distract / same-day announcers → no study. EARN_E123 E1 tested the reaction itself; here all universe rows are strong reactions and only the crowding differs. I035 was the Friday calendar version (rejected).",
+  "priority": 1,
+  "status": "done",
+  "created": "2026-12-26",
+  "study": "ar_043_earnings_distraction",
+  "seal": "0fe8b1ff26094364",
+  "updated": "2026-12-26 22:12",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I070",
+  "slug": "continuing_overreaction",
+  "title": "Continuing overreaction: trend in return-signed volume over 12 months, inside the day's 12-1 momentum quintile",
+  "mechanism": "Biased self-attribution makes investors ever more confident as public news confirms their trades; rising signed volume shows it. Late buyers push the price on and earlier holders gain from them. Persists while the feedback lasts; shorting against it is risky.",
+  "source": "Byun, Lim & Yun (2016) JFQA 51(6) 2015-2046 (abstract-level web check 2026-12-26: high CO out-performs, weights favour recent months, normalised by average volume); exact weights still to be read",
+  "data": [
+   "bars_hist_2026_stitched (close, volume)"
+  ],
+  "side": "H1 +1 top CO decile, H2 -1 bottom CO decile",
+  "novelty": "grep continuing overreaction / signed volume → no study. Critic: relatives AR_010, AR_011, AR_012 and the RS gate; count overlap first, reject if > 25 % in one decile after the momentum sort.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-26"
  }
 ]

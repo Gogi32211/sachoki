@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-41 studies · {'NULL': 10, 'STOP': 31} · queue {'done': 41, 'rejected_by_critic': 23, 'merged': 1, 'queued': 3} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
+42 studies · {'NULL': 10, 'STOP': 32} · queue {'done': 42, 'rejected_by_critic': 23, 'merged': 1, 'queued': 4} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-26 22:12 | ar_043_earnings_distraction | Among equally strong positive earnings reactions, does the next-60-bar Book excess run hig | STOP | H1_CROWDED 0.371/0.11878 |  |
 | 2026-12-25 22:17 | ar_042_ipo_long_run | Do operating companies in months 7-36 after their IPO, bought at the next open on any elig | STOP | H1_IPO_YOUNG -0.262/0.16117 |  |
 | 2026-12-24 22:11 | ar_041_stock_merger_s4_acquirer | After a listed company registers new shares for a stock-financed merger (form S-4 accompan | STOP | H1_STOCK_ACQUIRER 1.212/0.96841 |  |
 | 2026-12-23 22:12 | ar_040_prospect_theory_value | Holding the past 36-month return fixed, does the prospect-theory value TK of a stock's mon | NULL | H1_TK_HIGH -0.299/0.0154; H2_TK_LOW 0.013/0.4791 | H1_TK_HIGH 0.171/0.88762 (0.000534) |
@@ -120,3 +121,5 @@
 | I066 | done | New-issues puzzle: companies about 6-36 months after their IPO → under-performance (veto) | 2 |
 | I067 | queued | First confidential-treatment order in 365 d (form CT ORDER: the company redacted a materia | 3 |
 | I068 | queued | Mood beta: stocks most sensitive to the market in high/low-mood calendar periods, bought a | 2 |
+| I069 | done | Good earnings reaction on a day crowded with other firms' reports → more drift than the sa | 1 |
+| I070 | queued | Continuing overreaction: trend in return-signed volume over 12 months, inside the day's 12 | 2 |

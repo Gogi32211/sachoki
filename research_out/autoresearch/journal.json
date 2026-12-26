@@ -1165,5 +1165,27 @@
   "verify": null,
   "wealth": 0.002136,
   "minutes": 1.9
+ },
+ {
+  "at": "2026-12-26 22:12",
+  "study": "ar_043_earnings_distraction",
+  "name": "AR_043_EARNINGS_DISTRACTION",
+  "idea_id": "I069",
+  "question": "Among equally strong positive earnings reactions, does the next-60-bar Book excess run higher when the report came out on a day crowded with other firms' reports than on a quieter day?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_CROWDED": "STOP"
+  },
+  "mine": {
+   "H1_CROWDED": {
+    "delta": 0.371,
+    "p_block": 0.11878,
+    "years_sign": "5/8",
+    "n": 2688
+   }
+  },
+  "verify": null,
+  "wealth": 0.002136,
+  "minutes": 1.6
  }
 ]
