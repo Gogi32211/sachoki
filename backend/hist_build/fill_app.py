@@ -19,7 +19,7 @@ for s in ("lbal", "lvx", "ovdmap", "vol7", "pv_multi", "shapectx", "vol_echo", "
 # the daily rows themselves (every column of the app's `bars`), the ▽△ store and the Edge codes, for the rows the chart computes from `bars`
 con.execute("attach '/Volumes/QUANT_RESEARCH/source_data/fill_1d/studio_analytics_fill.duckdb' as fb (read_only)")
 con.execute(f"attach '{D}/studio_analytics.duckdb' as app (read_only)")
-con.execute("""create table seam as with f as (select m.sym ticker, max(b.date) ld, arg_max(b.close, b.date) c from fb.main.bars b join m on b.ticker = m.chain and cast(b.date as varchar)[:10] = m.d group by 1),
+con.execute("""create table seam as with f as (select m.sym ticker, max(b.date) ld, arg_max(b.close, b.date) c from fb.main.bars b join m on b.ticker = m.chain and cast(b.date as varchar)[:10] = m.d where not exists (select 1 from app.main.bars x where x.ticker = m.sym and x.date = b.date and x.universe <> 'index') group by 1),
     a as (select ticker, min(date) fd, max(date) xd, arg_min(open, date) o from app.main.bars where universe <> 'index' and ticker in (select ticker from f) group by 1)
     select f.ticker, fd > ld + 7 or abs(o / nullif(c, 0) - 1) > .3 or fd < ld as bad from f join a using (ticker)""")
 print("stocks the app also holds, and those left out of `bars`:", con.execute("select count(*), sum(bad::int) from seam").fetchone(), flush=True)
