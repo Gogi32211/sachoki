@@ -8104,6 +8104,11 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 _e2_attach(result, df)
             except Exception:
                 log.debug("ema200 hold attach skipped", exc_info=True)
+        try:                                           # EMA° row (2026-12-26, user): slope of EMA20 / 50 / 200 in degrees + the bar it changes sign
+            from ema_angle import attach_bars as _ang_attach
+            _ang_attach(result, df)
+        except Exception:
+            log.debug("ema angle attach skipped", exc_info=True)
     # ⛓ ▭ CHAIN on 1W (2026-12-07, user GIS 1W "gadadebuli zonebi" → ✅): overlapping ▭ boxes ↗/→/↘ as chips on the 🧩 STRUCT row
     # (1D runs inside struct_signals.attach_bars above). backend/struct_signals.py, nightly store + live fallback. Display only.
     if tf == "1w" and result:

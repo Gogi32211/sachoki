@@ -1765,6 +1765,27 @@ const ROWS = [
     chipCls: (s) => (s[0] === '▲' ? 'bg-emerald-950 text-emerald-200' : s[0] === '▼' ? 'bg-rose-950 text-rose-200' : 'bg-slate-800 text-slate-200'),
   },
   {
+    // EMA° (2026-12-26, user "ki, daamate gradusebis xazi Superchartis cxrilshi"): slope of EMA20 / 50 / 200 in degrees (1 ATR per bar = 45°,
+    // over 10 bars) and the bar where the sign changes, ⤴ − → + and ⤵ + → −. backend/ema_angle.py, every timeframe, display only.
+    key: 'emaang',
+    label: 'EMA°',
+    getSigs: (b) => (b.ema_ang ?? []).map((a, i) => {
+      if (a == null) return null
+      const n = [20, 50, 200][i], t = b.ema_turn?.[n]?.[0]
+      return `${n}${t > 0 ? '⤴' : t < 0 ? '⤵' : ' '}${a > 0 ? '+' : a < 0 ? '−' : ''}${Math.abs(a).toFixed(1)}`             // no ° in the cell: 64 px, the row label carries it
+    }).filter(Boolean),
+    sigTitle: (s, b) => {
+      const n = parseInt(s, 10), t = b?.ema_turn?.[n]
+      return `EMA${n}-ის კუთხე: ${s.replace(/^\d+[⤴⤵ ]/, '')}°\n`
+        + (t ? `${t[0] > 0 ? '⤴ გადასვლა მინუსიდან პლუსში' : '⤵ გადასვლა პლუსიდან მინუსში'}, მანამდე ${t[1]} ბარი მეორე მხარეს იყო.\n` : '')
+        + 'ხაზის ცვლილება ბოლო 10 ბარში, გაყოფილი ATR-ზე: 45° = ბარზე 1 ATR.\n'
+        + (n === 200 ? 'აღწერაა, სიგნალი არ არის: EMA200-ის ზემოთ გადასვლების 63 % 60 დღეში უკან დაბრუნდა (2004-26), ყიდვა მსგავს აქციებს არ ჯობდა.'
+          : 'აღწერაა, სიგნალი არ არის.')
+    },
+    chipCls: (s) => '!px-0 !border-transparent whitespace-pre ' + (s.includes('⤴') ? 'bg-emerald-900 text-emerald-100 font-bold'
+      : s.includes('⤵') ? 'bg-rose-900 text-rose-100 font-bold' : s.includes('+') ? 'text-emerald-300' : s.includes('−') ? 'text-rose-300' : 'text-slate-200'),
+  },
+  {
     key: 'vabs',
     label: 'VABS',
     getSigs: (b) => b.vabs ?? [],
@@ -3837,7 +3858,7 @@ export default function SuperchartPanel({
       'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
-      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'POC', 'POC_SIDE', 'POC_DIST', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
+      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'POC', 'POC_SIDE', 'POC_DIST', 'EMA20_DEG', 'EMA50_DEG', 'EMA200_DEG', 'EMA_TURN', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
       'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
@@ -4162,6 +4183,10 @@ export default function SuperchartPanel({
       b.poc ?? '',
       b.poc_side ?? '',
       b.poc_dist ?? '',
+      b.ema_ang?.[0] ?? '',
+      b.ema_ang?.[1] ?? '',
+      b.ema_ang?.[2] ?? '',
+      Object.entries(b.ema_turn ?? {}).map(([n, t]) => `${n}${t[0] > 0 ? '⤴' : '⤵'}`).join(' '),
       b.seq34 ? b.seq34.seq : '',
       b.seq34?.win ?? '',
       b.seq34?.dsr ?? '',
