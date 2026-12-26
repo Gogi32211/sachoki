@@ -6,7 +6,7 @@ every stock whose last bar stands on one of the four steps, with the entry line 
   2 RUN      after step 1 the move is complete (last 15 bars) and price still holds EMA20
   3 TIGHT    a narrow quiet pause in the last 5 bars, its line (top of the bodies) not broken and its stop (low) not lost; n = which pause of the move
   Each step needs the ones before it in the same up-move (setup_marks._chain); one / two = the days of steps 1 and 2.
-  4 broke    within the last 5 bars a close left the pause: "volume" = FLAG, "line" = without the volume; dropped once a close is behind the stop
+  4 broke    within the last 5 bars a close left the pause: "volume" = on >= 1.3x the pause volume, "line" = weaker; dropped once a close is behind the stop
 Side −1 is the bearish mirror. The rules are setup_marks.focus, the same code that marks the Superchart. Watchlist only: the average
 trade of this setup loses a little (setup_marks docstring); nothing here feeds the Brain or any score.
 """
@@ -38,15 +38,14 @@ def _side(s, marks, c):
     behind = lambda x, stop: (x < stop) if s > 0 else (x > stop)
     hve = any(x.get(vol, {}).get("hve") for i, x in marks.items() if n - 1 - i <= 60)                   # biggest volume of all bars given
     out = lambda step, i, x, **k: dict(step=step, side=s, bar=int(i), ago=int(n - 1 - i), hve=hve, **x, **k)
-    if age[flag] <= BROKE:
+    if age[flag] <= BROKE and last[flag] > last[tight]:
         x = marks[last[flag]][flag]
         if not behind(c[last[flag]:], x["stop"]).any():
-            return out(4, last[flag], x, how="volume")
+            return out(4, last[flag], x, how="volume" if x["volx"] >= sm.STRONG else "line")
     if age[tight] <= BROKE:
         t, x = last[tight], marks[last[tight]][tight]
         if not behind(c[t + 1:], x["stop"]).any():
-            hit = np.flatnonzero((c[t + 1:] > x["line"]) if s > 0 else (c[t + 1:] < x["line"]))
-            return out(4, t + 1 + hit[0], x, how="line") if len(hit) else out(3, t, x, how=None)
+            return out(3, t, x, how=None)
     if age[run] <= RUN_BARS and last[run] > last[tight]:                    # its chain is still open: no pause used up, the volume day not given back
         e, a = sm._ema(c, 20)[-1], marks[last[run]][run]["one"]
         if not behind(c[-1], e) and not behind(c[a:], c[a - 1]).any():

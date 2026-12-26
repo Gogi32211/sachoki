@@ -416,7 +416,7 @@ const SETUP_MARKS = {
   VCP: [1, 'VCP (მინერვინი): სამი ზედიზედ შემცირებული ვარდნა და დახურვა ბოლო მწვერვალის ზემოთ'],
   'VOL-IN': [1, 'VOL-IN — ნაბიჯი 1 („Focus on one setup“): ძლიერი ყიდვის მოცულობა, მინიმუმ 3× საშუალო, დახურვა ბოლო 20 დახურვის ზემოთ. აქედან იწყება ჯაჭვი ① → ② → ③ → ④; ნაბიჯი წინას გარეშე არ ჩნდება'],
   'RUN↑': [1, 'RUN↑ — ნაბიჯი 2: ①-ის შემდეგ ფასი აგრძელებს, დახურვა ①-ის ზემოთაა და ზრდა მინიმუმ 10 % და 3 ATR გახდა (1D)'],
-  FLAG: [1, 'FLAG — ნაბიჯი 4 („Buy here“): პაუზის ხაზის ზემოთ პირველი დახურვა, მოცულობით მინიმუმ 1.3× პაუზის საშუალო'],
+  FLAG: [1, 'FLAG — ნაბიჯი 4 („Buy here“): პაუზის ხაზის ზემოთ პირველი დახურვა. სრული ④ = მოცულობა მინიმუმ 1.3× პაუზის საშუალო; ნაკლებზე სუსტი გარღვევაა (ჩარტზე ცარიელი წრე) და ჯაჭვი ღია რჩება'],
   'SWEEP↑': [1, 'SWEEP: წითელი სანთლის მინიმუმი გაარღვია, მის შიგნით დაბრუნდა და გრძელი ქვედა ჩრდილი დატოვა. მომდევნო დღეების მიმართულებას არ წინასწარმეტყველებს (2004–26)'],
   '25%✓': [1, '25 %-იანი ხაზი (წინა მაქსიმუმს მინუს წინა სანთლის სიმაღლის მეოთხედი): ამ სანთლის ფასი ხაზს ქვემოთ არ ჩასულა. დაჭერის სიგნალი არ არის (2004–26)'],
   // bearish mirrors (2026-12-25, user "amati shebrunebuli signalebic minda yvela … ertad")
@@ -424,7 +424,7 @@ const SETUP_MARKS = {
   'VCP↓': [-1, 'VCP შებრუნებული: ვარდნის შემდეგ სამი ზედიზედ შემცირებული აწევა და დახურვა ბოლო ძირის ქვემოთ'],
   'VOL-IN↓': [-1, 'VOL-IN შებრუნებული — ნაბიჯი 1: ძლიერი გაყიდვის მოცულობა, დახურვა ბოლო 20 დახურვის ქვემოთ. აქედან იწყება ჯაჭვი ① → ② → ③ → ④'],
   'RUN↓': [-1, 'RUN შებრუნებული — ნაბიჯი 2: ①-ის შემდეგ ფასი ეცემა, დახურვა ①-ის ქვემოთაა და ვარდნა უკვე დიდია'],
-  'FLAG↓': [-1, 'FLAG შებრუნებული — ნაბიჯი 4: პაუზის ხაზის ქვემოთ პირველი დახურვა, მოცულობით მინიმუმ 1.3× პაუზის საშუალო'],
+  'FLAG↓': [-1, 'FLAG შებრუნებული — ნაბიჯი 4: პაუზის ხაზის ქვემოთ პირველი დახურვა. სრული ④ = მოცულობა მინიმუმ 1.3× პაუზის საშუალო; ნაკლებზე სუსტი გარღვევაა (ჩარტზე ცარიელი წრე) და ჯაჭვი ღია რჩება'],
   // the pause itself and the pullback zone (2026-12-25, user "punqt 3 shi agwerili adgili minda rom chartze vipovnot xolme")
   TIGHT: [1, 'TIGHT — ნაბიჯი 3: ვიწრო, მშვიდი პაუზა მწვერვალთან ახლოს, მხოლოდ ①-ისა და ②-ის შემდეგ (3–15 ბარი, სანთლის ტანებით გაზომილი). ხაზი = ტანების თავი, სტოპი = პაუზის მინიმუმი'],
   'TIGHT↓': [-1, 'TIGHT შებრუნებული — ნაბიჯი 3: ვიწრო, მშვიდი პაუზა ფსკერთან ახლოს, მხოლოდ ①-ისა და ②-ის შემდეგ. ხაზი = ტანების ქვედა კიდე, სტოპი = პაუზის მაქსიმუმი'],
@@ -3363,31 +3363,31 @@ export default function SuperchartPanel({
   // each bar at the value known on that bar (the first ③ covers its own five pause bars)
   const [focusOn, setFocusOn] = useState(true)
   const focus = useMemo(() => {
-    const marks = [], lines = []
+    const marks = [], lines = []              // a hollow ④ = the line broke on weak volume; the chain stays open for a full one
     if (!focusOn) return { marks, lines }
     const has = (b, k) => (b?.setup_marks ?? []).includes(k)
     for (const up of [true, false]) {
       const [vol, run, tight, flag] = up ? ['VOL-IN', 'RUN↑', 'TIGHT', 'FLAG'] : ['VOL-IN↓', 'RUN↓', 'TIGHT↓', 'FLAG↓']
       const color = up ? '#fde047' : '#fb7185'
-      let seg = [], idle = 0, stop = null
+      let seg = [], idle = 0, stop = null, shown = null
       const flush = () => {
         for (const [k, style] of [['line', 0], ['stop', 2]])
           if (seg.length >= 2) lines.push({ points: seg.map(p => ({ time: p.time, value: p[k] })), color, width: 2, style })
         seg = []; idle = 0
       }
       bars.forEach((b, i) => {
-        const put = text => marks.push({ time: barKey(b.date), position: up ? 'belowBar' : 'aboveBar', shape: 'circle', color, text })
-        if (has(b, vol)) put('①')
-        if (has(b, run)) put('②')
+        const put = (n, hollow = false) => marks.push({ time: barKey(b.date), price: up ? b.low : b.high, below: up, n, color, hollow })
+        if (has(b, vol)) { put(1); shown = null }
+        if (has(b, run)) put(2)
         const lv = b.setup_lv?.[tight]
         if (has(b, flag)) {
-          put('④')
           const f = b.setup_lv?.[flag]
+          put(4, f?.volx < 1.3)
           if (f && seg.length) seg.push({ time: b.date, line: f.line, stop: f.stop })
           flush()
         } else if (lv) {
           if (idle) flush()
-          if (!seg.length) { put('③'); for (let j = Math.max(0, i - (lv.w || 5) + 1); j < i; j++) seg.push({ time: bars[j].date, line: lv.line, stop: lv.stop }) }
+          if (!seg.length) { if (lv.n !== shown) put(3); shown = lv.n; for (let j = Math.max(0, i - (lv.w || 5) + 1); j < i; j++) seg.push({ time: bars[j].date, line: lv.line, stop: lv.stop }) }
           seg.push({ time: b.date, line: lv.line, stop: lv.stop }); stop = lv.stop
         } else if (seg.length && (++idle > 5 || (up ? b.close < stop : b.close > stop))) flush()      // the line stays valid 5 bars after the pause
       })
@@ -3400,10 +3400,6 @@ export default function SuperchartPanel({
     const all = [...(furieOverlay || []), ...trOverlay, ...focus.lines]
     return all.length ? all : null
   }, [furieOverlay, trOverlay, focus])
-  const noteAll = useMemo(() => {
-    const all = [...(u64Marks || []), ...focus.marks]
-    return all.length ? all : null
-  }, [u64Marks, focus])
   const onChartBarClick = useCallback(k => {
     let i = bars.findIndex(b => barKey(b.date) === k)
     if (i < 0 && isIntraday && typeof k === 'number') {          // the two feeds may stamp a bar differently
@@ -4453,7 +4449,7 @@ export default function SuperchartPanel({
           className={`px-1.5 py-0.5 rounded border ${trFrame ? 'border-sky-700 text-sky-200' : 'border-slate-700 text-slate-500'}`}>🏛 TR ჩარჩო {trFrame ? 'ჩართ.' : 'გამორთ.'}</button>
         <button onClick={toggleFurie} title="〰 FURIE — ბარზე დაჭერისას მისი ფორმულის მრუდები გრაფიკზე (12 · 32 · 64 · 128 · 192 ბარი, წყვეტილი = შემდეგი 14 ბარი; 192 ნარინჯისფერი ≈ EMA34). გამორთვა ბრაუზერში დაიმახსოვრება."
           className={`px-1.5 py-0.5 rounded border ${furieOn ? 'border-violet-700 text-violet-200' : 'border-slate-700 text-slate-500'}`}>〰 FURIE მრუდები {furieOn ? 'ჩართ.' : 'გამორთ.'}</button>
-        <button onClick={() => setFocusOn(v => !v)} title="🚩 Focus setup — ① დიდი მოცულობა · ② სწრაფი დიდი ზრდა · ③ ვიწრო პაუზა · ④ გარღვევა მოცულობით. ყვითელი = ზრდა, ვარდისფერი = ვარდნა. ③-ზე მთლიანი ხაზი = შესვლა, წყვეტილი = სტოპი"
+        <button onClick={() => setFocusOn(v => !v)} title="🚩 Focus setup — ① დიდი მოცულობა · ② სწრაფი დიდი ზრდა · ③ ვიწრო პაუზა · ④ გარღვევა (სავსე წრე = მოცულობით, ცარიელი = სუსტი მოცულობით). ყვითელი = ზრდა, ვარდისფერი = ვარდნა. ③-ზე მთლიანი ხაზი = შესვლა, წყვეტილი = სტოპი"
           className={`px-1.5 py-0.5 rounded border ${focusOn ? 'border-yellow-700 text-yellow-200' : 'border-slate-700 text-slate-500'}`}>🚩 Focus ①②③④ {focusOn ? 'ჩართ.' : 'გამორთ.'}</button>
       </div>
       {(() => {
@@ -4465,7 +4461,8 @@ export default function SuperchartPanel({
             overlayLines={exL?.length ? [...(chartOverlay || []), ...exL] : chartOverlay}
             clouds={exC?.length ? [...(cloud.clouds || []), ...exC] : cloud.clouds}
             cloudMarks={exM?.length ? [...(cloud.marks || []), ...exM] : cloud.marks} cloudMin={cloud.min || 0}
-            noteMarks={exN?.length ? [...(noteAll || []), ...exN] : noteAll}
+            noteMarks={exN?.length ? [...(u64Marks || []), ...exN] : u64Marks}
+            stepMarks={focus.marks}
             tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} {...exRest} />
         )
       })()}

@@ -57,7 +57,7 @@ export default function FocusSetupPanel() {
             <span className="text-xs text-md-on-surface-var">{data ? `${data.as_of}-ის დახურვა` : err ? '' : 'ითვლება…'}</span>
           </div>
           <div className="text-xs text-md-on-surface-var leading-snug">
-            ნაბიჯები მკაცრად რიგით: ① → ② → ③ → ④. სადამკვირვებლო სიაა, არა ყიდვის სიგნალი. 2004–2026: ხაზთან შესვლების 24 % დამთავრდა მოგებით, საშუალოდ −0.4 %.
+            ნაბიჯები მკაცრად რიგით: ① → ② → ③ → ④. სადამკვირვებლო სიაა, არა ყიდვის სიგნალი. 2004–2026: ხაზთან შესვლების 27 % დამთავრდა მოგებით, საშუალოდ −0.35 %.
           </div>
           <div className="flex gap-3 text-sm">
             {[[1, 'ზრდა'], [-1, 'ვარდნა']].map(([k, t]) => (

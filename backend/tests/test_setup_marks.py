@@ -319,6 +319,20 @@ def test_focus_list_state():
     assert (down["step"], down["side"]) == (4, -1) and down["stop"] > down["line"]
 
 
+def test_weak_break_is_marked_once_and_leaves_the_chain_open():
+    """2026-12-27, user "4 sul arasdros": a close above the line without volume is a weak step 4; the full one may still follow"""
+    o, h, l, c, v = (np.r_[x, x[-1:]] for x in _flag_frame())
+    v[96], o[97], c[97], h[97], l[97], v[97] = 1.2e6, c[96], c[96] * 1.03, c[96] * 1.035, c[96] * .995, 4e6
+    lv = {}
+    full = sm.signals(o, h, l, c, v, levels=lv)
+    at = [i for i, x in lv.items() if "FLAG" in x]
+    assert at == [96, 97] and lv[96]["FLAG"]["volx"] < sm.STRONG <= lv[97]["FLAG"]["volx"]
+    assert "სუსტი" in dict(full[96])["FLAG"] and "სუსტი" not in dict(full[97])["FLAG"]
+    bars = [dict(date=str(i), open=o[i], high=h[i], low=l[i], close=c[i], volume=v[i]) for i in range(len(c))]
+    sm.attach_bars(bars)
+    assert bars[96]["setup_lv"]["FLAG"]["volx"] < sm.STRONG
+
+
 def test_focus_steps_never_come_alone():
     """every TIGHT has its own VOL-IN, then RUN, before it, in the same chain; every FLAG has a TIGHT"""
     seen = 0
@@ -332,7 +346,9 @@ def test_focus_steps_never_come_alone():
                     if k in x:
                         a, r = x[k]["one"], x[k]["two"]
                         assert a < r < i and has(a, "VOL-IN" + d) and has(r, "RUN" + (d or "↑"))
-                        assert not any(has(j, "FLAG" + d) for j in range(a + 1, i))      # the chain was not used up before
+                        full_break = lambda j: lv.get(j, {}).get("FLAG" + d, {}).get("volx", 0) >= sm.STRONG
+                        assert not any(full_break(j) for j in range(a + 1, i))           # the chain was not used up before
+                        assert not {"TIGHT" + d, "FLAG" + d} <= set(x)                   # a bar is the pause or its break, not both
                         assert k[0] == "T" or any(has(j, "TIGHT" + d) for j in range(r + 1, i))
                         seen += 1
     assert seen

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { StepBadges } from './stepBadges'
 import { useEwK, nextEwK, ewKLabel, ewKName } from '../lib/ewK'
 import { zoneColor as zColor } from '../utils/zoneColors'
 import { createChart } from 'lightweight-charts'
@@ -174,9 +175,11 @@ export default function CodeCandleChart({
   clouds = null,         // ☁️ [{start, end, color, edge, label}] — analytics situation zones, shaded behind the candles (1D)
   cloudMarks = null,     // ☁️ [{time, color, text}] — the situation's code fires (inside / outside a zone)
   noteMarks = null,      // [{time, position, shape, color, text}] — small parent-supplied notes (⚠ U64 late-entry warning)
+  stepMarks = null,      // [{time, price, below, n, color, hollow}] — numbered circles (🚩 Focus ①②③④), drawn by StepBadges
   cloudMin = 0,          // ☁️ 0 = every cloud full height; K ≥ 1 = one thin lane per situation on top + full-height shade where ≥ K overlap
 }) {
   const containerRef = useRef(null)
+  const badgesRef = useRef(null)                 // StepBadges of the current series
   const overlayRef   = useRef(null)
   const chartRef     = useRef(null)
   const seriesRef    = useRef(null)
@@ -1852,7 +1855,14 @@ export default function CodeCandleChart({
     // setMarkers needs chronological order, else lightweight-charts warns.
     markers.sort((a, b) => String(a.time).localeCompare(String(b.time)))
     try { series.setMarkers(markers) } catch {}
-  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, noteMarks, structMarks, showEW, ew, dataTick])
+    if (stepMarks?.length && badgesRef.current?.series !== series) {
+      badgesRef.current = new StepBadges(bodyZoom())
+      try { series.attachPrimitive(badgesRef.current) } catch { badgesRef.current = null }
+    }
+    const onSide = {}
+    for (const m of markers) { const k = `${m.time}|${m.position}`; onSide[k] = (onSide[k] || 0) + 1 }
+    badgesRef.current?.set((stepMarks || []).map(m => ({ ...m, skip: onSide[`${m.time}|${m.below ? 'belowBar' : 'aboveBar'}`] || 0 })))
+  }, [zoneMarkers, hvZones, insiderMarks, zoneEvents, capitAtomMarks, edgeMarks, seqMarks, scSuperMarks, pumpSetupMarks, tradeMarkers, tradeHistory, pt5Marks, cloudMarks, noteMarks, stepMarks, structMarks, showEW, ew, dataTick])
 
   // Journal trade price lines — horizontal entry (green) / exit (red) levels.
   useEffect(() => {
