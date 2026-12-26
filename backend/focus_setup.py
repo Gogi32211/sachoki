@@ -3,8 +3,9 @@ Daily list of the "Focus on one setup" chain (user 2026-12-26 "ki, daamate yovel
 every stock whose last bar stands on one of the four steps, with the entry line and the stop.
 
   1 VOL-IN   first heavy buying bar, within the last 5 bars
-  2 RUN      the move on volume is complete (last 15 bars) and price still holds EMA20
+  2 RUN      after step 1 the move is complete (last 15 bars) and price still holds EMA20
   3 TIGHT    a narrow quiet pause in the last 5 bars, its line (top of the bodies) not broken and its stop (low) not lost; n = which pause of the move
+  Each step needs the ones before it in the same up-move (setup_marks._chain); one / two = the days of steps 1 and 2.
   4 broke    within the last 5 bars a close left the pause: "volume" = FLAG, "line" = without the volume; dropped once a close is behind the stop
 Side −1 is the bearish mirror. The rules are setup_marks.focus, the same code that marks the Superchart. Watchlist only: the average
 trade of this setup is about zero (memory note, zanger file); nothing here feeds the Brain or any score.
@@ -46,11 +47,11 @@ def _side(s, marks, c):
         if not behind(c[t + 1:], x["stop"]).any():
             hit = np.flatnonzero((c[t + 1:] > x["line"]) if s > 0 else (c[t + 1:] < x["line"]))
             return out(4, t + 1 + hit[0], x, how="line") if len(hit) else out(3, t, x, how=None)
-    if age[run] <= RUN_BARS:
-        e = sm._ema(c, 20)[-1]
-        if (c[-1] >= e) if s > 0 else (c[-1] <= e):
+    if age[run] <= RUN_BARS and last[run] > last[tight]:                    # its chain is still open: no pause used up, the volume day not given back
+        e, a = sm._ema(c, 20)[-1], marks[last[run]][run]["one"]
+        if not behind(c[-1], e) and not behind(c[a:], c[a - 1]).any():
             return out(2, last[run], marks[last[run]][run], how=None)
-    if age[vol] <= VOL_BARS:
+    if age[vol] <= VOL_BARS and not behind(c[last[vol]:], c[last[vol] - 1]).any():
         return out(1, last[vol], {k: x for k, x in marks[last[vol]][vol].items() if k == "volx"}, how=None)
     return None
 
@@ -100,6 +101,9 @@ def _build() -> dict:
             r["risk_pct"] = round(100 * abs(1 - r["stop"] / r["line"]), 1)
             r["to_line_pct"] = round(100 * (r["line"] / c[-1] - 1), 1)
             r["line"], r["stop"] = round(r["line"], 4), round(r["stop"], 4)
+        for k in ("one", "two"):                                               # the days of steps 1 and 2 of this very chain
+            if k in r:
+                r[k] = str(d[r[k]])[:10]
         for k in ("move", "volx"):
             if k in r:
                 r[k] = round(float(r[k]), 1)

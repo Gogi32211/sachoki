@@ -75,7 +75,8 @@ def test_the_whole_focus_setup_in_order():
         full = sm.signals(*g)
         at = lambda name: [t for t, x in full.items() if name in {s for s, _ in x}]
         vol, run, tight, flag = at("VOL-IN" + d), at("RUN" + (d or "↑")), at("TIGHT" + d), at("FLAG" + d)
-        assert vol == [80] and len(run) == 1 and flag == [96]
+        vol, run = sorted(vol), sorted(run)
+        assert vol[0] == 80 and 80 < run[0] < min(tight) and flag == [96]
         assert vol[0] < run[0] <= 87 < tight[0] < flag[0]
         for t in range(78, len(f[0])):
             assert sm.signals(*(x[:t + 1] for x in g)).get(t) == full.get(t), t
@@ -316,3 +317,22 @@ def test_focus_list_state():
     o, h, l, c, v = f
     down = fs.state(*(2500 / x[:197] for x in (o, l, h, c)), v[:197])
     assert (down["step"], down["side"]) == (4, -1) and down["stop"] > down["line"]
+
+
+def test_focus_steps_never_come_alone():
+    """every TIGHT has its own VOL-IN, then RUN, before it, in the same chain; every FLAG has a TIGHT"""
+    seen = 0
+    for f in [_picture(), _flag_frame()] + [_frame(k, 900) for k in range(60)]:
+        for g, d in ((f, ""), (_mirror(f), "↓")):
+            lv = {}
+            full = sm.signals(*g, levels=lv)
+            has = lambda i, k: k in {s for s, _ in full.get(i, [])}
+            for i, x in lv.items():
+                for k in ("TIGHT" + d, "FLAG" + d):
+                    if k in x:
+                        a, r = x[k]["one"], x[k]["two"]
+                        assert a < r < i and has(a, "VOL-IN" + d) and has(r, "RUN" + (d or "↑"))
+                        assert not any(has(j, "FLAG" + d) for j in range(a + 1, i))      # the chain was not used up before
+                        assert k[0] == "T" or any(has(j, "TIGHT" + d) for j in range(r + 1, i))
+                        seen += 1
+    assert seen

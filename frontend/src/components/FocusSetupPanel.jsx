@@ -11,6 +11,7 @@ const STEPS = {
 }
 const sel = 'px-1.5 py-1 text-xs rounded bg-md-surface-high border border-white/15 text-md-on-surface'
 const pct = v => `${v > 0 ? '+' : ''}${v}%`
+const dm = d => `${d.slice(8, 10)}.${d.slice(5, 7)}`
 const px = v => Number(v).toFixed(v < 1 ? 4 : 2)
 
 export default function FocusSetupPanel() {
@@ -56,7 +57,7 @@ export default function FocusSetupPanel() {
             <span className="text-xs text-md-on-surface-var">{data ? `${data.as_of}-ის დახურვა` : err ? '' : 'ითვლება…'}</span>
           </div>
           <div className="text-xs text-md-on-surface-var leading-snug">
-            სადამკვირვებლო სიაა, არა ყიდვის სიგნალი. 2004–2026: ხაზთან შესვლების 31 % დამთავრდა მოგებით, საშუალოდ +0.3 %; პირველი პაუზა +0.3 %, 6 ბარი და მეტი +0.5 %.
+            ნაბიჯები მკაცრად რიგით: ① → ② → ③ → ④. სადამკვირვებლო სიაა, არა ყიდვის სიგნალი. 2004–2026: ხაზთან შესვლების 31 % დამთავრდა მოგებით, საშუალოდ +0.3 %.
           </div>
           <div className="flex gap-3 text-sm">
             {[[1, 'ზრდა'], [-1, 'ვარდნა']].map(([k, t]) => (
@@ -104,6 +105,7 @@ export default function FocusSetupPanel() {
                       <span className="ml-auto text-xs text-md-on-surface-var">${px(r.close)}</span>
                     </div>
                     {r.line != null && <div className="text-xs text-md-on-surface">ხაზი <b>{px(r.line)}</b> · სტოპი <b>{px(r.stop)}</b> · რისკი {r.risk_pct}%</div>}
+                    {r.one && <div className="text-xs text-md-on-surface">① {dm(r.one)} → ② {dm(r.two)}{r.step === 4 ? ` → ③ → ④ ${dm(r.date)}` : r.step === 3 ? ` → ③ ${dm(r.date)}` : ''}</div>}
                     <div className="text-xs text-md-on-surface-var">{status(r)}{r.report ? ` · ანგარიში ≈ ${r.report}` : ''}{r.seam ? ' · ⚠ შესაძლოა სპლიტი' : ''}</div>
                   </button>
                 ))}
