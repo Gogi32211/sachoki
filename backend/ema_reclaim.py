@@ -25,6 +25,7 @@ def attach_bars(result: list, ticker: str) -> None:
     from studio.db import UNIVERSE_PRIORITY_SQL as _UPS
     con = duckdb.connect(_DB, read_only=True)
     try:
+        from studio.fill_paths import bars_con; con = bars_con(con, ticker)
         df = con.execute(f"""SELECT CAST(date AS VARCHAR)[:10] d, low, close FROM bars WHERE ticker = ? AND universe <> 'index'
                             QUALIFY row_number() OVER (PARTITION BY date ORDER BY {_UPS}) = 1 ORDER BY date""", [ticker.upper()]).fetchdf()
     finally:

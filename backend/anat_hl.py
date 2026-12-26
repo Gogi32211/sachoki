@@ -78,6 +78,7 @@ def compute(ticker: str) -> dict:
     tk = ticker.upper().strip()
     con = duckdb.connect(db_path("studio_analytics.duckdb"), read_only=True)
     try:
+        from studio.fill_paths import bars_con, with_fill; con = bars_con(con, tk)
         B = con.execute(f"""SELECT CAST(date AS VARCHAR)[:10] d, low, close FROM bars WHERE ticker = ? AND universe <> 'index'
             QUALIFY row_number() OVER (PARTITION BY date ORDER BY {U}) = 1 ORDER BY date""", [tk]).fetchdf()
     finally:
@@ -85,7 +86,7 @@ def compute(ticker: str) -> dict:
     if B.empty:
         return {}
     path = os.path.join(DATA_DIR, "anatomy_signals.parquet")
-    A = pq.read_table(path, columns=["date", "v", "s", "rs"], filters=[("ticker", "==", tk)]).to_pandas() if os.path.exists(path) else pd.DataFrame(columns=["date", "v", "s", "rs"])
+    A = pd.concat([pq.read_table(p, columns=["date", "v", "s", "rs"], filters=[("ticker", "==", tk)]).to_pandas() for p in with_fill(path)]) if os.path.exists(path) else pd.DataFrame(columns=["date", "v", "s", "rs"])
     A["date"] = A["date"].astype(str).str[:10]
     A = A.drop_duplicates("date").set_index("date").reindex(B.d)
     v = A["v"].fillna("").astype(str).to_numpy()

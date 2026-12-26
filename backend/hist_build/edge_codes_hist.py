@@ -17,13 +17,16 @@ import warnings; warnings.filterwarnings("ignore")
 import edge_replay as er
 import ai_journal.db as ajdb
 from studio.paths import DATA_DIR
+from hist_build import era
 
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
-HDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"
-OUTD = os.path.join(DATA_DIR, "hist")
+HDB = era.HDB
+OUTD = era.DIR; os.makedirs(OUTD, exist_ok=True)
 CHUNKS = [("2003-09-10", "2008-12-31", "2004-01-02", "2008-12-31"), ("2008-01-02", "2012-12-31", "2009-01-01", "2012-12-31"),
           ("2012-01-03", "2016-12-30", "2013-01-01", "2016-12-31"), ("2016-01-04", "2021-12-31", "2017-01-03", "2021-12-31")]
-HI = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday"
+if era.FILL:                                         # ≥ 1 year of warm-up before the first written day
+    CHUNKS = [("2019-01-02", "2025-12-31", "2021-07-01", "2025-12-31")]
+HI = era.HI
 H1DB, M15DB = f"{HI}/hist_1h.duckdb", f"{HI}/hist_15m.duckdb"
 import studio.db as sdb, studio.paths as spaths
 _tf0, _db0 = sdb.tf_db_path, spaths.db_path
@@ -43,7 +46,9 @@ er._load_vix_ref = (lambda v: (lambda *a, **k: v))(_vr.iloc[0:0] if hasattr(_vr,
 ETF = ["SPY", "XLK", "XLV", "XLF", "XLI", "XLB", "XLY", "XLP", "XLE", "XLU"]; px = {e: {} for e in ETF}
 for p in sorted(glob.glob("/Volumes/QUANT_RESEARCH/source_data/massive/grouped_daily_1d/*.json.gz")):
     d = os.path.basename(p)[:10]
-    if d > "2022-01-31":
+    if era.FILL and d < "2018-06-01":
+        continue
+    if d > ("2026-01-31" if era.FILL else "2022-01-31"):
         break
     for r in json.load(gzip.open(p)):
         if r["T"] in px: px[r["T"]][d] = r["c"]

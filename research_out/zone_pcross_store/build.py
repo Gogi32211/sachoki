@@ -61,6 +61,10 @@ def main():
     con.execute("ATTACH '/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb' AS h (READ_ONLY)")
     con.execute(f"ATTACH '{ROOT}/data/studio_analytics.duckdb' AS p (READ_ONLY)")
     SEL = "ticker sym, CAST(date AS VARCHAR)[:10] d, coalesce(nullif(t_sig,''), nullif(z_sig,'')) tz, nullif(l_sig,'') lsig"
+    # 2026-12-26: 2022-25 days the app DB does not hold (~1,500 stocks), built once by backend/hist_build/fill_app.py; disjoint with p.bars by the filter
+    fp = f"{ROOT}/data/fill/app/tz_codes.parquet"
+    FILL = f""" UNION ALL SELECT f.ticker sym, f.d, f.tz, f.lsig FROM read_parquet('{fp}') f WHERE NOT EXISTS (SELECT 1 FROM p.bars b WHERE b.ticker = f.ticker
+                                AND CAST(b.date AS VARCHAR)[:10] = f.d AND b.universe <> 'index' AND b.date >= '2022-01-01')""" if os.path.exists(fp) else ""
     # 2026-12-14: hist-era studio rows carry the SERIES id ('MS~1', 1,152 of 8,608 series); the old join on the raw symbol alone dropped
     # the T/Z / L codes of every recycled-symbol series ≤ 2021 (MS, V, DAL, GM … — up to 14.6 % of liquid rows in 2020). A lake row now
     # takes the studio row of its series id first, of its raw symbol otherwise.
@@ -68,7 +72,7 @@ def main():
                         S AS (SELECT * FROM (SELECT {SEL} FROM h.bars WHERE universe <> 'index' AND date <= '2021-12-31'
                                 QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe, t_sig, z_sig, l_sig) = 1
                               UNION ALL SELECT {SEL} FROM p.bars WHERE universe <> 'index' AND date >= '2022-01-01'
-                                QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe, t_sig, z_sig, l_sig) = 1)),
+                                QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe, t_sig, z_sig, l_sig) = 1){FILL}),
                         J AS (SELECT min(L.i) i, S.sym, S.d FROM L JOIN S USING (sym, d) GROUP BY S.sym, S.d)
                         SELECT J.i, S.tz, S.lsig FROM J JOIN S USING (sym, d)""").fetch_arrow_table()
     # second, small pass (one big two-way join ran out of the 3 GB DuckDB limit): lake rows ≤ 2021 whose series id differs from the raw

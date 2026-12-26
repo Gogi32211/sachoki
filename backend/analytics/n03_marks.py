@@ -5,6 +5,8 @@ key file (the old COOCCUR_V3 matrices had no stable row order).
 Sources (the COOCCUR_V3 registry and code path, research_out/cooccur_v3/run.py — same mark definitions):
   prod  2021-07-02 → today : engine marks (app DB bars) + V4 catalogue keys + extra rows + Superchart table rows
   hist  2004-01-01 → 2021-07-01 : engine marks + the extra rows that live in the hist DB bars (U/DN, GOG, CTX)
+  fill  2021-07-02 → 2025-12-31 : the liquid symbols the app DB lacks (delisted / acquired / added later; backend/hist_build/fill_input.py),
+        the same rows as `hist` from the FILL DB and data/fill — only (symbol, day) pairs the prod era does not have
 Output: lake/marks/X_<era>_<year>.npz + keys_<era>_<year>.parquet (ticker, d) + registry.json (mark, family, coverage per year).
 Nightly: only the current year is rebuilt (~10 min). Read-only on both DBs."""
 import os, sys, json, glob, time, importlib.util as _u
@@ -19,6 +21,12 @@ HIST_END = "2021-07-01"
 # --hist). Used for the hist era when present; marks keep their names, so a mark now carries both eras.
 HIST_V4 = os.path.join(os.path.dirname(paths.RESEARCH), "data", "hist", "v4_signals_hist.parquet")
 HIST_TABLE = os.path.join(_V3D, "data_extra", "table_parts_hist", "*.parquet")
+
+
+# the FILL era (2026-12-26, user "ki, sheavse aklebuli nishnebi"); built once, 2026 is left alone (sealed forward reads collect there)
+FILL_D = "/Volumes/QUANT_RESEARCH/source_data/fill_1d"
+FILL = {"db": f"{FILL_D}/studio_analytics_fill.duckdb", "v4": os.path.join(os.path.dirname(paths.RESEARCH), "data", "fill", "v4_signals_hist.parquet"),
+        "table": os.path.join(_V3D, "data_extra", "table_parts_fill", "*.parquet"), "days": f"{FILL_D}/missing.parquet"}
 
 
 def _v3():
@@ -64,14 +72,27 @@ def _load_union(V2):
              f"left join (select k, d, c_px from '{tpath}' where d like '{y}-%') t on t.k = b.ticker and t.d = cast(b.date as varchar)[1:10] "
              f"where b.universe <> 'index' and year(b.date) = {y} and (b.close >= 8 or coalesce(t.c_px, 0) >= 8) "
              f"and b.close * b.avg_vol_20d >= 3e6 and b.atr_14 > 0")
+        if db == FILL["db"]:                                               # fill days were floored on the same union rule in fill_input.py
+            q = (f"select b.ticker, cast(b.date as varchar) d, b.close, b.atr_14 / b.close atrp, {cols} from {src} b where year(b.date) = {y} and b.atr_14 > 0")
         con = duckdb.connect(db, read_only=True); con.execute("SET memory_limit='5GB'; SET threads=6")
         df = con.execute(q).fetchdf(); con.close()
         return df
     return load
 
 
-def _hist_con():
-    c = duckdb.connect(); c.execute(f"ATTACH '{paths.HIST_DB}' AS p (READ_ONLY)"); return c
+def _hist_con(db=None):
+    c = duckdb.connect(); c.execute(f"ATTACH '{db or paths.HIST_DB}' AS p (READ_ONLY)"); return c
+
+
+def _fill_rows(df, y):
+    """FILL-DB bars (ticker = lake chain) → only the days the prod era lacks, with the raw symbol of that day in `sym`."""
+    m = pd.read_parquet(FILL["days"]); m = m[m.d.str[:4] == str(y)]
+    df = df.merge(m.rename(columns={"chain": "ticker"}), on=["ticker", "d"], how="inner")
+    have = os.path.join(paths.MARKS_DIR, f"keys_prod_{y}.parquet")             # a symbol whose history the app DB got meanwhile stays prod
+    if os.path.exists(have):
+        k = pd.read_parquet(have); k = pd.MultiIndex.from_arrays([k.ticker, k.d])
+        df = df[~pd.MultiIndex.from_arrays([df["sym"], df.d]).isin(k)]
+    return df
 
 
 def _matrix(df, M, parts):
@@ -82,10 +103,14 @@ def _matrix(df, M, parts):
 
 def _year(V3, era, y, sig, idx, idx2, M, log):
     V2 = V3.V2
-    db = V2.PROD if era == "prod" else V2.HIST
+    db = V2.PROD if era == "prod" else FILL["db"] if era == "fill" else V2.HIST
+    hist_v4, hist_table = (FILL["v4"], FILL["table"]) if era == "fill" else (HIST_V4, HIST_TABLE)
     df = V2.load(db, y, sig)
-    keep = (df.d >= V3.FIRST) if era == "prod" else ((df.d >= "2004-01-01") & (df.d < HIST_END))
-    df = df[keep].sort_values(["ticker", "d"]).reset_index(drop=True)
+    keep = (df.d >= V3.FIRST) if era in ("prod", "fill") else ((df.d >= "2004-01-01") & (df.d < HIST_END))
+    df = df[keep]
+    if era == "fill":
+        df = _fill_rows(df, y)
+    df = df.sort_values(["sym" if era == "fill" else "ticker", "d"]).reset_index(drop=True)
     if df.empty:
         return None
     X2 = V2.to_sparse(df, sig, idx2); X2 = sparse.csr_matrix((X2.data, X2.indices, X2.indptr), shape=(len(df), M))
@@ -93,22 +118,24 @@ def _year(V3, era, y, sig, idx, idx2, M, log):
     parts = [X2]
     cwd = os.getcwd(); os.chdir(_V3D)
     try:
-        dc = V3._con() if era == "prod" else _hist_con()
-        v4src = f"{V3.DATA}/v4_signals.parquet" if era == "prod" else HIST_V4
-        if era == "prod" or os.path.exists(HIST_V4):
+        dc = V3._con() if era == "prod" else _hist_con(FILL["db"] if era == "fill" else None)
+        v4src = f"{V3.DATA}/v4_signals.parquet" if era == "prod" else hist_v4
+        if era == "prod" or os.path.exists(hist_v4):
             V = dc.execute(f"select ticker, date, v4_keys from '{v4src}' where date >= '{y}-01-01' and date <= '{y}-12-31'").fetchdf()
             V["i"] = key.reindex(pd.MultiIndex.from_arrays([V.ticker, V.date])).to_numpy(); V = V.dropna(subset=["i"])
             t = V.set_index("i").v4_keys.str.split(" ").explode(); t = t[t.fillna("") != ""]
             k = ("v4:" + t).map(idx).dropna()
             parts.append(sparse.csr_matrix((np.ones(len(k), np.int32), (k.index.to_numpy().astype(np.int64), k.to_numpy().astype(np.int64))), shape=(len(df), M)))
-        if era == "hist":
+        if era != "prod":
             dc.execute(f"SET file_search_path='{V3.ROOT}'")
         for name, (path, sql) in V3.EXTRA.items():
-            if era == "hist":
+            if era != "prod":
                 # a row read from a *_prod.parquet file whose 20-year twin exists (⛰ vbz_hist, 🔄W turnw_hist — build_vbz_turnw.py)
                 # and TURN·58 / ⟲ROW / TOP·58 (turn_rowseq_hist.parquet is the 2021-05+ prod history; the 20-year shards are
                 # hist_build/run_turn_rowseq.py, same JS — 2021-H2 parity: turn_cand F1 1.00, rows agree 0.89-1.00)
                 hs = sql.replace("_prod.parquet", "_hist.parquet").replace("turn_rowseq_hist.parquet", "turn_rowseq_hist20_s*.parquet")
+                if era == "fill":
+                    hs = hs.replace("_hist.parquet", "_fill.parquet").replace("turn_rowseq_hist20_s", "turn_rowseq_fill_s")
                 f = hs.split("from '", 1)[-1].split("'", 1)[0] if hs != sql else ""
                 if f and glob.glob(os.path.join(V3.ROOT, f)):
                     sql = hs
@@ -121,7 +148,7 @@ def _year(V3, era, y, sig, idx, idx2, M, log):
             E["i"] = key.reindex(pd.MultiIndex.from_arrays([E.ticker, E.date.str[:10]])).to_numpy(); E = E.dropna(subset=["i"])
             kk = (name + ":" + E.token.astype(str)).map(idx); m = kk.notna()
             parts.append(sparse.csr_matrix((np.ones(int(m.sum()), np.int32), (E.i[m].to_numpy().astype(np.int64), kk[m].to_numpy().astype(np.int64))), shape=(len(df), M)))
-        tsrc = V3.TABLE if era == "prod" else HIST_TABLE
+        tsrc = V3.TABLE if era == "prod" else hist_table
         if glob.glob(tsrc):
             E = dc.execute(f"select ticker, date, \"row\", token from '{tsrc}' where date between '{y}-01-01' and '{y}-12-31'").fetchdf()
             E["i"] = key.reindex(pd.MultiIndex.from_arrays([E.ticker, E.date.str[:10]])).to_numpy(); E = E.dropna(subset=["i"])
@@ -138,7 +165,8 @@ def _year(V3, era, y, sig, idx, idx2, M, log):
         os.chdir(cwd)
     X = _matrix(df, M, parts)
     sparse.save_npz(os.path.join(paths.MARKS_DIR, f"X_{era}_{y}.npz"), X)
-    df[["ticker", "d"]].to_parquet(os.path.join(paths.MARKS_DIR, f"keys_{era}_{y}.parquet"), index=False)
+    K = df[["ticker", "d"]] if era != "fill" else df[["sym", "d"]].rename(columns={"sym": "ticker"})
+    K.to_parquet(os.path.join(paths.MARKS_DIR, f"keys_{era}_{y}.parquet"), index=False)
     return np.asarray(X.sum(0)).ravel().astype(np.int64), len(df)
 
 
@@ -162,7 +190,7 @@ def build(years=None, eras=("hist", "prod"), log=print):
     idx2 = {m: idx[m] for m in marks_now if not m.startswith(("v4:", "T|")) and m.split(":")[0] not in V3.EXTRA}
     plan = []
     for era in eras:
-        ys = range(2004, 2022) if era == "hist" else range(2021, pd.Timestamp.today().year + 1)
+        ys = range(2004, 2022) if era == "hist" else range(2021, 2026) if era == "fill" else range(2021, pd.Timestamp.today().year + 1)
         plan += [(era, y) for y in ys if years is None or y in years]
     for era, y in plan:
         r = _year(V3, era, y, sig, idx, idx2, M, log)
@@ -174,7 +202,7 @@ def build(years=None, eras=("hist", "prod"), log=print):
     # coverage per mark: which eras / years carry it at all (the analytics never pools a mark across an era it is missing from)
     cov = {}
     for j, m in enumerate(marks):
-        yrs = sorted(k for k, v in reg["counts"].items() if j < len(v["per_mark"]) and v["per_mark"][j] > 0)
+        yrs = sorted((k for k, v in reg["counts"].items() if j < len(v["per_mark"]) and v["per_mark"][j] > 0), key=lambda k: (k[-4:], k))   # by year, not by era name
         cov[m] = {"first": yrs[0] if yrs else None, "last": yrs[-1] if yrs else None, "n_years": len(yrs),
                   "hist": any(k.startswith("hist") for k in yrs)}
     reg["coverage"] = cov

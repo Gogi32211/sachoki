@@ -30,9 +30,11 @@ if [ "$s" = "${FAIL_SCRIPT:-}" ]; then exit "${FAIL_CODE:-2}"; fi
 exit 0
 PY
   chmod +x "$T/backend/.venv/bin/python"
+  # stub curl + own lock (2026-12-26): the script used to reach the LIVE backend (POST edge-refresh-intraday, minutes of work) and held the real nightly lock
+  mkdir -p "$T/stub"; printf '#!/bin/bash\necho "curl $*" >> "$T/curl_calls"\nexit 0\n' > "$T/stub/curl"; chmod +x "$T/stub/curl"
   : > "$T/calls"
 }
-run(){ ( export HOME="$T"; cd "$T" && BACKEND_PORT="${BACKEND_PORT:-8080}" bash ./update_all.sh ); echo $? > "$T/rc"; }
+run(){ ( export HOME="$T" PATH="$T/stub:$PATH" SACHOKI_UPDATE_LOCK="$T/update.lock"; cd "$T" && BACKEND_PORT="${BACKEND_PORT:-8080}" bash ./update_all.sh ); echo $? > "$T/rc"; }
 
 echo "── 1 · trust gate PASSES: everything runs, status PASS ──"
 setup; FAIL_SCRIPT="" run

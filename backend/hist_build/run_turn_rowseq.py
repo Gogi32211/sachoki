@@ -16,14 +16,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)); BK = os.path.dirname(HERE)
 sys.path.insert(0, BK); os.chdir(BK)
 import pandas as pd
 import studio.paths as P
+from hist_build import era
 PROD_DATA = P.DATA_DIR
-HIST_DIR = os.path.join(PROD_DATA, "hist")
-HDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"
-HI = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday"
+HIST_DIR = era.DIR
+HDB = era.HDB
+HI = era.HI
 INTRA = {"15m": f"{HI}/hist_15m.duckdb", "1h": f"{HI}/hist_1h.duckdb", "4h": f"{HI}/hist_4h.duckdb"}
-FROM = "2003-10-01"
+FROM = "2021-01-04" if era.FILL else "2003-10-01"
 k, n = int(sys.argv[1]), int(sys.argv[2])
-OUT = os.path.join(os.path.dirname(BK), "research_out", "cooccur_v3", "data_extra", f"turn_rowseq_hist20_s{k}.parquet")
+OUT = os.path.join(os.path.dirname(BK), "research_out", "cooccur_v3", "data_extra", f"turn_rowseq_{'fill' if era.FILL else 'hist20'}_s{k}.parquet")
 _db0 = P.db_path
 P.ANALYTICS_DB = HDB
 P.DATA_DIR = HIST_DIR

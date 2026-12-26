@@ -13,9 +13,13 @@ SEL = (f"ticker, CAST(date AS VARCHAR)[:10] d, open, high, low, close, rsi_14, c
        f"coalesce(l_sig,'') ll, coalesce(bar_gap_class,'') gap, coalesce(vol_bucket,'') vb, coalesce(wyc_phase,'') wp, "
        f"coalesce(setup_tokens,'') sut, coalesce(context_tokens,'') cxt, {rawsel}")
 con = duckdb.connect(); con.execute("SET memory_limit='6GB'"); con.execute("SET threads=6")
-con.execute("ATTACH '/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb' AS h (READ_ONLY)")
+FILL = "--fill" in sys.argv                      # 2026-12-26: the symbols the app DB lacks (backend/hist_build/fill_input.py), same score
+FD = "/Volumes/QUANT_RESEARCH/source_data/fill_1d"
+if FILL: OUT = f"{FD}/conf_fill.parquet"
+con.execute(f"ATTACH '{FD}/studio_analytics_fill.duckdb' AS h (READ_ONLY)" if FILL else "ATTACH '/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb' AS h (READ_ONLY)")
 con.execute("ATTACH '/Users/sachoki/Desktop/sachoki-desktop/data/studio_analytics.duckdb' AS p (READ_ONLY)")
 TK = [r[0] for r in con.execute("""SELECT DISTINCT ticker FROM (SELECT ticker FROM h.bars WHERE universe<>'index' UNION SELECT ticker FROM p.bars WHERE universe<>'index') ORDER BY 1""").fetchall()]
+if FILL: TK = [r[0] for r in con.execute("SELECT DISTINCT ticker FROM h.bars ORDER BY 1").fetchall()]
 log("tickers", len(TK), "cells", len(Q), "features", len(feats), "raw cols", len(raw))
 
 
@@ -40,10 +44,10 @@ parts = []; CH = 400
 for k in range(0, len(TK), CH):
     tl = TK[k:k + CH]; con.execute("CREATE OR REPLACE TEMP TABLE tl AS SELECT unnest(?) ticker", [tl])
     df = con.execute(f"""SELECT * FROM (
-        SELECT {SEL} FROM h.bars WHERE universe<>'index' AND date<='2021-12-31' AND ticker IN (SELECT ticker FROM tl)
+        SELECT {SEL} FROM h.bars WHERE universe<>'index' AND {'true' if FILL else "date<='2021-12-31'"} AND ticker IN (SELECT ticker FROM tl)
           QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe)=1
         UNION ALL
-        SELECT {SEL} FROM p.bars WHERE universe<>'index' AND date>='2022-01-01' AND ticker IN (SELECT ticker FROM tl)
+        SELECT {SEL} FROM p.bars WHERE universe<>'index' AND {'false' if FILL else "date>='2022-01-01'"} AND ticker IN (SELECT ticker FROM tl)
           QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe)=1) ORDER BY ticker, d""").fetchdf()
     if not len(df): continue
     df["conf"] = score(df).astype(np.float32)

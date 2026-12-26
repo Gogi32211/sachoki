@@ -276,6 +276,8 @@ def get_all_us_tickers(market: str = "stocks", limit: int = 10_000) -> list[str]
         time.sleep(0.15)
 
     log.info("Massive: fetched %d tickers (All US)", len(tickers))
+    if len(tickers) > limit:
+        log.error("Massive ticker list CUT at %d of %d — the list is alphabetical, the last letters are missing", limit, len(tickers))
     return tickers[:limit]
 
 
@@ -307,4 +309,6 @@ def get_exchange_tickers(exchange: str, limit: int = 5_000) -> list[str]:
         time.sleep(0.15)
 
     log.info("Massive: fetched %d tickers (exchange=%s)", len(tickers), exchange)
+    if len(tickers) > limit:
+        log.error("Massive ticker list CUT at %d of %d — the list is alphabetical, the last letters are missing", limit, len(tickers))
     return tickers[:limit]

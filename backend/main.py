@@ -7066,6 +7066,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
         elif tf == "1d":
             _ac = _dk.connect(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                            "data", "studio_analytics.duckdb"), read_only=True)
+            from studio.fill_paths import bars_con as _fbc; _ac = _fbc(_ac, ticker)
             _ldf = _ac.execute(
                 "SELECT strftime(CAST(date AS TIMESTAMP),'%Y-%m-%d') d, max(coalesce(l_sig,'')) l, "
                 "max(coalesce(z_sig,'')) zs, max(coalesce(t_sig,'')) ts, "
@@ -7149,7 +7150,8 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
     if tf == "1d" and os.environ.get("SACHOKI_BARS_ONLY") != "1":
         try:
             from edge_replay import ticker_edges
-            _emap = ticker_edges(ticker.upper())
+            from studio.fill_paths import edges as _fill_edges
+            _emap = {**_fill_edges(ticker), **ticker_edges(ticker.upper())}
             for _b in result:
                 _e = _emap.get(str(_b.get("date"))[:10])
                 if _e:
@@ -7461,6 +7463,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _rawsel = ", ".join(f'coalesce(CAST("{c2}" AS TINYINT),0) AS "{c2}"' for c2 in _raw)
             _ac = _dk.connect(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                            "data", "studio_analytics.duckdb"), read_only=True)
+            from studio.fill_paths import bars_con as _fbc; _ac = _fbc(_ac, ticker)
             _cdf = _ac.execute(f"""WITH r AS (SELECT ticker, date, open, close, rsi_14, cci_20,
                 coalesce(t_sig,'') tt, coalesce(z_sig,'') zz, coalesce(l_sig,'') ll,
                 coalesce(bar_gap_class,'') gap, coalesce(vol_bucket,'') vb,
@@ -7614,6 +7617,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             # daily buy_score per day (stored historically since 2026-07-18)
             _ac = _dk.connect(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                            "data", "studio_analytics.duckdb"), read_only=True)
+            from studio.fill_paths import bars_con as _fbc; _ac = _fbc(_ac, ticker)
             _bs_df = _ac.execute(
                 "SELECT strftime(CAST(date AS TIMESTAMP),'%Y-%m-%d') d, max(buy_score) b "
                 "FROM bars WHERE ticker = ? GROUP BY 1", [ticker.upper()]).fetchdf()
@@ -7763,6 +7767,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             import duckdb as _dk2
             _ac2 = _dk2.connect(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                              "data", "studio_analytics.duckdb"), read_only=True)
+            from studio.fill_paths import bars_con as _fbc; _ac2 = _fbc(_ac2, ticker)
             _fx = _ac2.execute("""WITH r AS (SELECT date, bar_gap_range, composite_full_suffix, full_suffix,
                     l34, l43, l22, be_dn, bf_sell, bo_dn, bx_dn, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
                     FROM bars WHERE ticker = ?)
@@ -7805,6 +7810,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             import pd_seq as _pds
             _cp = _dkp.connect(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                             "data", "studio_analytics.duckdb"), read_only=True)
+            from studio.fill_paths import bars_con as _fbc; _cp = _fbc(_cp, ticker)
             _pdf = _cp.execute("""WITH r AS (SELECT date, open, close, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
                 FROM bars WHERE ticker = ?) SELECT CAST(date AS VARCHAR) date, open, close FROM r WHERE rn = 1 ORDER BY 1""", [ticker.upper()]).fetchdf()
             _cp.close()
@@ -7838,6 +7844,7 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             from studio.paths import ANALYTICS_DB as _ADBW
             from studio.db import UNIVERSE_PRIORITY_SQL as _UPSW
             _cw = _dkw.connect(_ADBW, read_only=True)
+            from studio.fill_paths import bars_con as _fbc; _cw = _fbc(_cw, ticker)
             _wd = _cw.execute(f"""SELECT CAST(date AS VARCHAR)[:10] d, open, high, low, close, volume FROM bars
                     WHERE ticker = ? AND universe <> 'index'
                     QUALIFY row_number() OVER (PARTITION BY date ORDER BY {_UPSW}) = 1 ORDER BY date""", [ticker.upper()]).fetchnumpy()

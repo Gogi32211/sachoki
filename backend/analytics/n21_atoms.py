@@ -111,6 +111,9 @@ def _sparse(B, tid, log):
                    pd.read_parquet(os.path.join(paths.RESEARCH, "edge_hist_v2", "fires.parquet"))] + extra).drop_duplicates()
     H["d"] = H.d.astype(str).str[:10]
     P = pd.read_parquet(os.path.join(paths.ROOT, "data", "brain_edge_fires.parquet")); P["d"] = P.d.astype(str).str[:10]
+    fe = os.path.join(paths.ROOT, "data", "fill", "edge_fires_fill.parquet")          # 2021-10 … 2025-12, the symbols the app DB lacks (2026-12-26)
+    if os.path.exists(fe):
+        P = pd.concat([P[["ticker", "d", "codes"]], pd.read_parquet(fe)], ignore_index=True).drop_duplicates(["ticker", "d"])
     P = P.assign(code=P.codes.str.split(" ")).explode("code"); P = P[P.code.fillna("") != ""]
     edge = {}
     for nm, g in H.groupby("setup"):

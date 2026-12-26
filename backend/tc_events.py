@@ -1204,10 +1204,11 @@ def attach_bars(result: list, ticker: str) -> None:
     if not result:
         return
     last_bar = max(str(b.get("date"))[:10] for b in result)
+    from studio.fill_paths import has_fill
     m = None
     try:
         as_of, rows = _store_rows(ticker)
-        if as_of and rows is not None and as_of >= last_bar:
+        if as_of and rows is not None and as_of >= last_bar and not has_fill(ticker):   # filled days are not in the store → live
             m = {str(d)[:10]: [(a or "").split(), (b or "").split(), (cw or "").split(), (dw or "").split()] for d, a, b, cw, dw in rows}
     except Exception:
         m = None
@@ -1215,6 +1216,7 @@ def attach_bars(result: list, ticker: str) -> None:
         db = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "studio_analytics.duckdb")
         con = duckdb.connect(db, read_only=True)
         try:
+            from studio.fill_paths import bars_con; con = bars_con(con, ticker)
             df = con.execute("""WITH r AS (SELECT date, open, high, low, close, volume, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
                 FROM bars WHERE ticker = ?) SELECT date, open, high, low, close, volume FROM r WHERE rn = 1 ORDER BY date""", [ticker.upper()]).fetchdf()
         finally:

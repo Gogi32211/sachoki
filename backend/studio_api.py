@@ -1298,6 +1298,8 @@ def get_ticker_bars(
             raise
     else:
         conn = get_conn(read_only=True)
+        from studio.fill_paths import bars_con
+        conn = bars_con(conn, ticker)          # + the days the app DB does not hold
     try:
         rows = conn.execute(
             f"""SELECT ticker, date, open, high, low, close, volume,

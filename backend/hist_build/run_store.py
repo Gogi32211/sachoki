@@ -10,10 +10,11 @@ import os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); BK = os.path.dirname(HERE)
 sys.path.insert(0, BK); os.chdir(BK)
 import studio.paths as P
+from hist_build import era
 PROD_DATA = P.DATA_DIR
-HIST_DIR = os.path.join(PROD_DATA, "hist")
-HDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"
-HI = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday"
+HIST_DIR = era.DIR; os.makedirs(HIST_DIR, exist_ok=True)
+HDB = era.HDB
+HI = era.HI
 INTRA = {"15m": f"{HI}/hist_15m.duckdb", "1h": f"{HI}/hist_1h.duckdb", "4h": f"{HI}/hist_4h.duckdb"}
 _db0 = P.db_path
 P.ANALYTICS_DB = HDB
@@ -65,6 +66,10 @@ if name == "vol7":
     print(M.build_standalone())
 elif name in ("pv_multi", "shape_ctx", "vol_echo"):
     M = __import__(f"{name}_build")
+    M.build()
+elif name == "anatomy":                                # ▽△ (fill era only: data/hist/anatomy_signals.parquet came from HLRS_HIST_V1)
+    assert era.FILL
+    import anatomy_build as M
     M.build()
 elif name == "lbal":                                   # L-BAL + LVX + OVD map + VOL7 from 15m / 1h / 1d (heavy)
     import lbal_build as M

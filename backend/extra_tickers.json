@@ -141,6 +141,23 @@
   "IMOS",
   "IRS",
   "CRESY",
-  "CDLR"
- ]
+  "CDLR",
+  "ABVX",
+  "ANL",
+  "ARGX",
+  "ARM",
+  "ASML",
+  "ATAT",
+  "HSAI",
+  "IQMX",
+  "SMDS",
+  "PBR.A",
+  "BH.A",
+  "BRK.A",
+  "HEI.A",
+  "LEN.B",
+  "MOG.A",
+  "UHAL.B"
+ ],
+ "_note_2026_12_26": "+10 ADRs and +6 share classes with a dot (the plain-symbol filter of the all-US list drops them); same rule: active, close >= $8, close x volume >= $3M on 2026-12-24, not in the DB. BRK.B and BF.B are NOT here: the sp500 list already holds them as BRK-B / BF-B. User: 'ki' to adding every missing stock."
 }

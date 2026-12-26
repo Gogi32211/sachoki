@@ -95,6 +95,7 @@ def compute(ticker: str) -> dict:
         return hit[2]
     con = duckdb.connect(_D1, read_only=True)
     try:
+        from studio.fill_paths import bars_con; con = bars_con(con, tk)
         df = con.execute(f"""SELECT CAST(date AS VARCHAR)[:10] d, high, close, volume, atr_14, avg_vol_20d FROM bars
                             WHERE ticker = ? AND universe <> 'index'
                             QUALIFY row_number() OVER (PARTITION BY date ORDER BY {_UPS}) = 1 ORDER BY date""", [tk]).fetchdf()

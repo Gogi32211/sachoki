@@ -12,6 +12,7 @@ import re
 import time
 import logging
 
+from studio.fill_paths import with_fill
 from studio.paths import DATA_DIR
 
 log = logging.getLogger(__name__)
@@ -95,7 +96,7 @@ def by_ticker(ticker: str, limit: int = 400) -> list[dict]:
     if not _TICKER.match(t) or mtime() is None:
         return []
     rows = _query(f"SELECT {', '.join(COLS)} FROM read_parquet(?) WHERE ticker = ? ORDER BY date DESC LIMIT ?",
-                  [PARQ, t, int(max(1, min(limit, 5000)))])
+                  [with_fill(PARQ), t, int(max(1, min(limit, 5000)))])
     out = []
     for r in reversed(rows):
         d = _to_ui(r)

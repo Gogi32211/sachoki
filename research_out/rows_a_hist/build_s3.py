@@ -18,10 +18,11 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd, duckdb
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); BK = f"{ROOT}/backend"
 sys.path.insert(0, BK)
+from hist_build import era
 ERA = sys.argv[1]; assert ERA in ("hist", "prod")
-DB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb" if ERA == "hist" else f"{ROOT}/data/studio_analytics.duckdb"
-LO, HI = ("2004-01-02", "2021-12-31") if ERA == "hist" else ("2021-07-01", "2100-01-01")
-OUT = os.environ.get("ROWSA_OUT") or (f"{ROOT}/research_out/cooccur_v3/data_extra/" + ("table_parts_hist" if ERA == "hist" else "table_parts"))
+DB = era.HDB if ERA == "hist" else f"{ROOT}/data/studio_analytics.duckdb"
+LO, HI = (era.LO, era.HI_D) if ERA == "hist" else ("2021-07-01", "2100-01-01")
+OUT = os.environ.get("ROWSA_OUT") or (era.TABLE if ERA == "hist" else f"{ROOT}/research_out/cooccur_v3/data_extra/table_parts")
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
 ABS_COLS = ("sig_abs", "load", "sq", "sig_best", "sig_clm", "sig_sc")
 

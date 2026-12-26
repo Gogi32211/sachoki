@@ -419,7 +419,7 @@ def _get_universe_tickers_base(universe: str = "sp500", limit: int = 10_000) -> 
         from data_polygon import get_exchange_tickers
         return _cached_massive_tickers(
             "nasdaq",
-            lambda limit: get_exchange_tickers("XNAS", limit=min(limit, 5_000)),
+            lambda limit: get_exchange_tickers("XNAS", limit=limit),
             lambda: get_nasdaq_tickers(700),
             limit,
         )
@@ -428,7 +428,8 @@ def _get_universe_tickers_base(universe: str = "sp500", limit: int = 10_000) -> 
         from data_polygon import get_all_us_tickers
         return _cached_massive_tickers(
             "russell2k",
-            lambda limit: get_all_us_tickers(limit=min(limit, 5_000)),
+            # 2026-12-26: was capped at 5,000; the list comes in ALPHABETICAL order, so every NYSE name after "VVX" (W, WCN, XPO, YETI …) was cut off
+            lambda limit: get_all_us_tickers(limit=limit),
             lambda: get_russell2000_tickers(700),
             limit,
         )

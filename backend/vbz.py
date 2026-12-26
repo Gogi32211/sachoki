@@ -63,6 +63,7 @@ def attach_bars(result: list, ticker: str) -> None:
     db = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "studio_analytics.duckdb")
     con = duckdb.connect(db, read_only=True)
     try:
+        from studio.fill_paths import bars_con; con = bars_con(con, ticker)
         df = con.execute("""WITH r AS (SELECT date, open, high, low, close, volume, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) rn
             FROM bars WHERE ticker = ?) SELECT date, open, high, low, close, volume FROM r WHERE rn = 1 ORDER BY date""", [ticker.upper()]).fetchdf()
     finally:

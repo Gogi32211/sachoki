@@ -53,6 +53,8 @@ def _init(db_cols, num_cols):
     import logging
     logging.disable(logging.WARNING)
     import main  # noqa: F401  (heavy import once per worker)
+    import analytics.fav_row as _fav                   # ★ chart-only row: no bars column holds it, but its first call reads the whole lake
+    _fav.attach_bars = lambda *a, **k: None            # (~80 s and 7 GB per worker). Checked 2026-12-26: rows identical without it
     from studio.importer import _DB_BOOL_COLS
     _W.update(main=main, db_cols=db_cols, num_cols=num_cols, bool_cols=set(_DB_BOOL_COLS))
 
@@ -79,6 +81,9 @@ def _one(task):
             elif R[col].dtype == object:
                 R[col] = R[col].map(lambda x: None if x is None or (isinstance(x, float) and x != x) else str(x))
         R.to_parquet(out + ".tmp", index=False); os.replace(out + ".tmp", out)
+        if not _W.get("frozen"):                       # the first call fills main's caches (multi-million-key sets); without this
+            import gc                                  # every later garbage collection walks them again (~40 % of the time)
+            gc.collect(); gc.freeze(); _W["frozen"] = True
         return series, "ok", len(R), time.time() - t0
     except Exception as e:  # keep going; the log names the failures
         return series, f"ERR {type(e).__name__}: {str(e)[:120]}", 0, time.time() - t0
@@ -98,7 +103,17 @@ def compute(workers=5, limit=None):
     del B, G
     db_cols, num_cols = _schema()
     t0 = time.time(); st = {"ok": 0, "skip": 0, "err": 0}; rows = 0
-    with Pool(workers, initializer=_init, initargs=(db_cols, num_cols)) as pool, open(LOG, "a") as lg:
+    if os.environ.get("HDB_FORK") == "1":              # one warm process, forked: main's caches (~1.5 GB) exist once instead of once per worker
+        from multiprocessing import get_context
+        _init(db_cols, num_cols)
+        todo = [t for t in tasks if not os.path.exists(f"{STAGE}/{t[0]}.parquet")]
+        if todo:
+            r = _one(todo[-1]); print(f"warm-up {r[0]} {r[1]} {r[3]:.0f}s", flush=True)
+            assert r[1] == "ok" and _W.get("frozen"), r
+        pool_ = get_context("fork").Pool(workers)
+    else:
+        pool_ = Pool(workers, initializer=_init, initargs=(db_cols, num_cols))
+    with pool_ as pool, open(LOG, "a") as lg:
         for k, (series, s, nrow, sec) in enumerate(pool.imap_unordered(_one, tasks, chunksize=1)):
             key = "ok" if s == "ok" else "skip" if s == "skip" else "err"; st[key] += 1; rows += nrow
             lg.write(json.dumps({"series": series, "status": s, "rows": nrow, "sec": round(sec, 1)}) + "\n"); lg.flush()

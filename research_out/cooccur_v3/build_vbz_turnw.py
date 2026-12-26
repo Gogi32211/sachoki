@@ -12,7 +12,8 @@ import numpy as np, pandas as pd, duckdb
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); BK = f"{ROOT}/backend"
 sys.path.insert(0, BK)
 OUT = f"{H}/data_extra"; os.makedirs(OUT, exist_ok=True)
-DBS = {"prod": f"{ROOT}/data/studio_analytics.duckdb", "hist": "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"}
+DBS = {"prod": f"{ROOT}/data/studio_analytics.duckdb", "hist": "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb",
+       "fill": "/Volumes/QUANT_RESEARCH/source_data/fill_1d/studio_analytics_fill.duckdb"}
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
 _ST = {1: "A", -1: "B", 2: "I"}; _FL = {1: "↑", -1: "↓"}
 

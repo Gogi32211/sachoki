@@ -21,7 +21,7 @@ NODE_DIR=$(ls -d "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | sort -V | tail -
 cd "$ROOT"
 PORT="${BACKEND_PORT:-8080}"
 LOG="$HOME/Library/Logs/sachoki_update.log"
-LOCK="/tmp/sachoki_update.lock"
+LOCK="${SACHOKI_UPDATE_LOCK:-/tmp/sachoki_update.lock}"      # the env override is for tests/test_update_all_orchestration.sh only
 mkdir -p "$(dirname "$LOG")"
 # All output goes through a secret scrubber (2026-10-24): requests errors print the full Massive URL incl.
 # apiKey=…, and the nightly's python steps are separate processes, so redact at the stream (covers print()
@@ -428,6 +428,9 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore -m analytics.fav_row ) || echo "  ⚠ ⭐ fav rows not precomputed"
   # 📏 E200✓ list (2026-12-26): data/ema200_list.json, ~20 s. Non-fatal (the page computes it itself).
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore ema200_hold.py ) || echo "  ⚠ E200 list not precomputed"
+  # 2026-12-26 (user "ki, sheavse aklebuli nishnebi"): the Superchart rows of 2021-25 days the app DB does not hold; rewritten after the stores so a day the
+  # app has taken over since is not read twice. ~1 min, non-fatal (yesterday's files stay).
+  ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python hist_build/fill_app.py > /dev/null ) || echo "  ⚠ filled Superchart rows not refreshed"
   # ── 📦 zone P34 / P89 / TZL daily research store (2026-11-22, user "ki, daamate gamis ganaxlebashi") ──
   # research_features/zone_pcross/{daily,zones}.parquet rebuilt from the fresh lake bars + both studio DBs (READ_ONLY): P34 / P89 crosses,
   # TZL codes, zones_v2 fields, all causal (research_out/zone_pcross_store/README.md). ~70 s, peak RSS ~7-8 GB — runs AFTER the lake,
@@ -455,7 +458,7 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   # Non-fatal: a failure only leaves the archive one night behind (the next run catches up from the last stored day).
   if [ -d /Volumes/QUANT_RESEARCH/source_data/massive/intraday_1m ]; then
     echo "──── 🗄️ 1m + grouped-daily archive top-up  ($(date '+%T')) ────"
-    ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && nice -n 10 .venv/bin/python m1_daily_update.py --threads 16 ) \
+    ( cd "$ROOT/backend" && nice -n 10 .venv/bin/python m1_daily_update.py --threads 16 ) \
       || echo "  ⚠ archive top-up failed (1m / grouped daily stay one night behind)"
     # ── ⏱ 15m / 1H / 4H research bar store from the fresh 1m (2026-11-22, user "1 gaakete") ──
     # bars_from_1m/{15m,1h,4h}/<sym>.parquet (RTH bins + Wilder RSI14) so 2022+ intraday studies read bars in seconds instead
@@ -463,13 +466,13 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
     # changed (split re-fetch) or whose overlap day disagrees is rebuilt whole. Research store only — the app never reads it.
     # ~5-10 min, 4 workers, non-fatal (a failure leaves the store one night behind; the next run catches up).
     echo "──── ⏱ 15m/1H/4H bar store from 1m  ($(date '+%T')) ────"
-    ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && set -o pipefail && nice -n 15 .venv/bin/python intraday_bars_cache.py --workers 4 | tail -4 ) \
+    ( cd "$ROOT/backend" && set -o pipefail && nice -n 15 .venv/bin/python intraday_bars_cache.py --workers 4 | tail -4 ) \
       || echo "  ⚠ 15m/1H/4H bar store update failed (research store stays one night behind)"
     # ── 📊 session volume split (2026-12-22, user ✅): PM / RTH / AH volume per daily bar from the fresh 1m — the 1D volume includes
     # after-hours while the close does not, so the Superchart VOL chip gets "AH" / "AH90" (backend/session_volume.py). Current +
     # previous year files only (~3-4 min, 6 workers); research store on QUANT_RESEARCH + data/session_volume.parquet. Non-fatal.
     echo "──── 📊 session volume split  ($(date '+%T')) ────"
-    ( cd /Users/sachoki/Desktop/sachoki-desktop/backend && set -o pipefail && nice -n 15 .venv/bin/python session_volume.py build --workers 6 2>&1 | tail -1 ) \
+    ( cd "$ROOT/backend" && set -o pipefail && nice -n 15 .venv/bin/python session_volume.py build --workers 6 2>&1 | tail -1 ) \
       || echo "  ⚠ session volume split failed (yesterday's stays)"
   else
     echo "  (archive top-up skipped — QUANT_RESEARCH volume not mounted)"

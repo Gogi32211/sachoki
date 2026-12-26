@@ -20,11 +20,12 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd, duckdb
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); BK = f"{ROOT}/backend"
 sys.path.insert(0, BK); os.chdir(BK)
+from hist_build import era
 ERA = sys.argv[1]; assert ERA == "hist", "stage 7 writes the hist era only (prod = the app's stores)"
-HDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"
-IDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/hist_{tf}.duckdb"
-LO, HI = "2004-01-02", "2021-12-31"
-OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else f"{ROOT}/research_out/cooccur_v3/data_extra/table_parts_hist"
+HDB = era.HDB
+IDB = era.HI + "/hist_{tf}.duckdb"
+LO, HI = era.LO, era.HI_D
+OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else era.TABLE
 V15 = f"{ROOT}/research_out/v15_turn20_v1/data/v15_norms.parquet"
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
 # lib/vol15.js VOL_TH (copied from build_extra_rows.py, which copied the JS — the JS file is the source of truth)
@@ -198,6 +199,7 @@ def vol15_hist(tks=None):
         from '{V15}' where {w} and o is not null and m is not null and c is not null""").fetchdf()
     G["row"] = "🎨15m"; parts.append(G[["ticker", "date", "row", "token"]])
     df = pd.concat(parts, ignore_index=True); df["date"] = df.date.astype(str).str[:10]
+    if era.FILL: df = era.to_chain(df)                 # v15_norms is keyed by the raw symbol
     df.to_parquet(f"{OUT}/rowsB_s7_v15.parquet", index=False)
     log("v15 rows", df.row.value_counts().to_dict())
 

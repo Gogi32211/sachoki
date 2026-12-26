@@ -24,8 +24,10 @@ from multiprocessing import Pool
 import numpy as np
 import pandas as pd
 
-SRC = "/Volumes/QUANT_RESEARCH/source_data/massive/intraday_hist/15m"
-OUT = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday"
+from hist_build import era                       # HIST_ERA=fill → the symbols the app DB lacks (hist_build/fill_intraday.py)
+
+SRC = f"{era.R1D}/intraday_src/15m" if era.FILL else "/Volumes/QUANT_RESEARCH/source_data/massive/intraday_hist/15m"
+OUT = era.HI
 L_NAMES = ("FRI34", "FRI43", "FRI64", "BLUE", "CCI_READY", "CCI_0_RETEST_OK", "CCI_BLUE_TURN", "BE_UP", "BE_DN",
            "BO_UP", "BO_DN", "BX_UP", "BX_DN", "FUCHSIA_RL", "FUCHSIA_RH", "PRE_PUMP")
 

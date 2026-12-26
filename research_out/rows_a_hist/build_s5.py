@@ -19,10 +19,11 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd, duckdb
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); BK = f"{ROOT}/backend"
 sys.path.insert(0, BK); os.chdir(BK)
+from hist_build import era
 ERA = sys.argv[1]; assert ERA == "hist", "stage 5 writes the hist era only (prod = the app's stores)"
-HDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"
-LO, HI = "2004-01-02", "2021-12-31"
-OUT = os.environ.get("ROWSA_OUT") or f"{ROOT}/research_out/cooccur_v3/data_extra/table_parts_hist"
+HDB = era.HDB
+LO, HI = era.LO, era.HI_D
+OUT = os.environ.get("ROWSA_OUT") or era.TABLE
 TMP = f"{H}/data/acc_tmp"
 import studio.paths as _P                       # before acc_episode_build binds ANALYTICS_DB / DATA_DIR
 _P.ANALYTICS_DB = HDB; _P.DATA_DIR = f"{H}/data"

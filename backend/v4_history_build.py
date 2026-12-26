@@ -47,10 +47,11 @@ TR = os.path.join(HERE, "turn_rowseq")
 # Bars from studio_analytics_hist.duckdb, intraday REV sets from hist_{4h,1h,15m}.duckdb, display stores / ▽△ / scores from
 # data/hist/ when they exist there (built phase by phase); missing inputs are listed in the meta file, never faked.
 HIST = "--hist" in sys.argv
-HIST_DIR = os.path.join(DATA_DIR, "hist")
-MAIN_DB = ("/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb" if HIST
+from hist_build import era                                       # noqa: E402  (HIST_ERA=fill → data/fill)
+HIST_DIR = era.DIR
+MAIN_DB = (era.HDB if HIST
            else db_path("studio_analytics.duckdb"))
-INTRA = ({tf: f"/Volumes/QUANT_RESEARCH/source_data/hist_1d/intraday/hist_{tf}.duckdb" for tf in ("4h", "1h", "15m")} if HIST
+INTRA = ({tf: f"{era.HI}/hist_{tf}.duckdb" for tf in ("4h", "1h", "15m")} if HIST
          else {tf: db_path(f"studio_{tf}.duckdb") for tf in ("4h", "1h", "15m")})
 STORE_DIR = HIST_DIR if HIST else DATA_DIR
 OUT = os.path.join(HIST_DIR, "v4_signals_hist.parquet") if HIST else os.path.join(DATA_DIR, "v4_signals.parquet")

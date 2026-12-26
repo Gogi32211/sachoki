@@ -17,11 +17,12 @@ import os, sys, time, json
 import numpy as np, pandas as pd, duckdb
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); RO = f"{ROOT}/research_out"
 sys.path.insert(0, f"{ROOT}/backend")
+from hist_build import era
 ERA = sys.argv[1]; assert ERA in ("hist", "prod")
-HDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"; ADB = f"{ROOT}/data/studio_analytics.duckdb"
+HDB = era.HDB; ADB = f"{ROOT}/data/studio_analytics.duckdb"
 DB = HDB if ERA == "hist" else ADB
-LO, HI = ("2004-01-02", "2021-12-31") if ERA == "hist" else ("2021-07-01", "2100-01-01")
-OUT = os.environ.get("ROWSA_OUT") or (f"{RO}/cooccur_v3/data_extra/" + ("table_parts_hist" if ERA == "hist" else "table_parts"))
+LO, HI = (era.LO, era.HI_D) if ERA == "hist" else ("2021-07-01", "2100-01-01")
+OUT = os.environ.get("ROWSA_OUT") or (era.TABLE if ERA == "hist" else f"{RO}/cooccur_v3/data_extra/table_parts")
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
 from studio.db import UNIVERSE_PRIORITY_SQL as UPS
 S2E = {"Technology": "XLK", "Healthcare": "XLV", "Financials": "XLF", "Industrials": "XLI", "Materials": "XLB", "Consumer Discretionary": "XLY",
@@ -29,7 +30,7 @@ S2E = {"Technology": "XLK", "Healthcare": "XLV", "Financials": "XLF", "Industria
 rows = []
 # ── ETF closes, both DBs ──
 etf = []
-for db, w in ((HDB, "date <= '2021-12-31'"), (ADB, "date >= '2022-01-01'")):
+for db, w in ((era.INDEX_HDB, "date <= '2021-12-31'"), (ADB, "date >= '2022-01-01'")):
     c = duckdb.connect(db, read_only=True)
     etf.append(c.execute(f"select ticker, cast(date as varchar)[:10] d, any_value(close) c from bars where universe = 'index' and ticker in ('SPY',{','.join(repr(v) for v in S2E.values())}) and {w} group by 1, 2").fetchdf()); c.close()
 EP = pd.concat(etf).pivot(index="d", columns="ticker", values="c").sort_index()
@@ -63,7 +64,7 @@ if ERA == "hist":
     sys.path.insert(0, f"{RO}/protocol_v2")
     import logging; logging.disable(logging.WARNING)
     from book2 import Book2
-    bk = Book2(first="2004-01-02", last="2021-12-31", hist="/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026.parquet")
+    bk = Book2(first="2004-01-02", last=era.HI_D, hist="/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026.parquet")
     tk = bk.tk; D = bk.D; c = bk.c
     same_prev = np.r_[False, tk[1:] == tk[:-1]]
     spy = pd.read_parquet(f"{RO}/earn_e123_v1/data/spy_1d.parquet").set_index("d").close
@@ -74,7 +75,12 @@ if ERA == "hist":
     sym = bk.B.sym.to_numpy(); key = pd.Series(np.arange(bk.n), index=pd.MultiIndex.from_arrays([sym, D])); key = key[~key.index.duplicated()]
     r = key.reindex(pd.MultiIndex.from_arrays([E.ticker_asof_event.to_numpy(), E.reaction_session.astype(str).str[:10].to_numpy()])).to_numpy()
     r = r[np.isfinite(r)].astype(np.int64); r = np.unique(r); r = r[np.isfinite(AR[r])]
-    for i in r: rows.append((tk[i], D[i], "📈E1", "E1" if AR[i] >= 2.9523 else "ER"))
+    if era.FILL:                                       # keyed by symbol here; the E1 extra row (prod: data/e1_events.parquet) gets its own token too
+        E1 = era.to_chain(pd.DataFrame({"ticker": sym[r], "date": D[r].astype(str), "row": "📈E1", "token": np.where(AR[r] >= 2.9523, "E1", "ER")}))
+        E2 = E1.assign(row="E1", token=E1.token.map({"E1": "E1", "ER": "earn-react"}))
+        rows += list(pd.concat([E1, E2])[["ticker", "date", "row", "token"]].itertuples(index=False, name=None))
+    else:
+        for i in r: rows.append((tk[i], D[i], "📈E1", "E1" if AR[i] >= 2.9523 else "ER"))
     log("E1 hist events", len(r), "E1", int((AR[r] >= 2.9523).sum()))
 else:
     e = pd.read_parquet(f"{ROOT}/data/e1_events.parquet")

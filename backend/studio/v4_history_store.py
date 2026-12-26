@@ -10,6 +10,7 @@ import os
 import re
 import logging
 
+from studio.fill_paths import with_fill
 from studio.paths import DATA_DIR
 
 log = logging.getLogger(__name__)
@@ -51,7 +52,8 @@ def by_ticker(ticker: str, limit: int = 400) -> list[dict]:
     if not _TICKER.match(tk) or not available():
         return []
     import pyarrow.parquet as pq
-    df = pq.read_table(PARQ, filters=[("ticker", "==", tk)]).to_pandas()
+    import pandas as pd
+    df = pd.concat([pq.read_table(p, filters=[("ticker", "==", tk)]).to_pandas() for p in with_fill(PARQ)], ignore_index=True)
     if df.empty:
         return []
     df = df.sort_values("date").tail(max(1, int(limit)))

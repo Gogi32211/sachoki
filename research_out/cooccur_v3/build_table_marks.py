@@ -29,11 +29,12 @@ OUT = f"{H}/data_extra"; FIRST = "2021-07-01"
 # DB / data/hist before anything imports it (same patch as run_store). Rows without a 20-year source are skipped
 # (⚖️W, 💥15m, 🧩LS/LSG, V5, 523). Output: data_extra/table_parts_hist/.
 HIST = "--hist" in sys.argv
-HDB = "/Volumes/QUANT_RESEARCH/source_data/hist_1d/studio_analytics_hist.duckdb"
-DSRC = f"{ROOT}/data/hist" if HIST else f"{ROOT}/data"
+from hist_build import era                                  # HIST_ERA=fill → the symbols the app DB lacks, 2021-07 … 2025-12
+HDB = era.HDB
+DSRC = era.DIR if HIST else f"{ROOT}/data"
 APPDB = HDB if HIST else f"{ROOT}/data/studio_analytics.duckdb"
 if HIST:
-    FIRST = "2004-01-01"
+    FIRST = era.LO if era.FILL else "2004-01-01"
     import studio.paths as _P
     _db0 = _P.db_path
     _P.ANALYTICS_DB = HDB; _P.DATA_DIR = DSRC
@@ -46,7 +47,7 @@ STORES = [("UDN★", "lbal_signals", "lbal_store"), ("L-VX", "lvx_signals", "lvx
 # helper counters (lbal_n_*, *_n15 …) are not shown and are left out
 INT_SHOWN = {"vol7_mr", "vol7_sg", "vol7_trans", "lvx_tier", "lvx_lv15", "lvx_lv1h", "shape_grade", "ve_rel_n", "ve_qn", "ve_rn",
              "ovdmap_event_k", "shape_cl_fam"}
-PARTS = f"{OUT}/table_parts_hist" if HIST else f"{OUT}/table_parts"
+PARTS = era.TABLE if HIST else f"{OUT}/table_parts"
 SKIP_FIELDS = ("_text", "_top", "_bot", "_ratio", "_vr", "_pos20", "_rsi", "_rv_", "_handoff", "_reclaim", "_prior_move", "_bars")
 
 
@@ -101,9 +102,10 @@ def _hist_bench():
     global _HB
     if _HB is None:
         import json
-        c = duckdb.connect(HDB, read_only=True)
+        c = duckdb.connect(era.INDEX_HDB, read_only=True)
         Z = c.execute("SELECT ticker, CAST(date AS VARCHAR)[:10] d, any_value(close) c FROM bars WHERE universe = 'index' AND ticker IN "
                       "('SPY','XLC','XLY','XLP','XLE','XLF','XLV','XLI','XLB','XLRE','XLK','XLU') GROUP BY 1, 2").fetchdf(); c.close()
+        if era.FILL: Z = era.index_closes(Z)
         _HB = (Z.pivot(index="d", columns="ticker", values="c").sort_index(), json.load(open(f"{ROOT}/data/sector_map.json")))
     return _HB
 

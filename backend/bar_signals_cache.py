@@ -25,7 +25,7 @@ import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), "data")
-DIRS = [DATA, os.path.join(DATA, "hist"), "/Volumes/QUANT_RESEARCH/source_data/research_features/zone_pcross"]
+DIRS = [DATA, os.path.join(DATA, "hist"), os.path.join(DATA, "fill", "app"), "/Volumes/QUANT_RESEARCH/source_data/research_features/zone_pcross"]
 VOLATILE = re.compile(r"^(ticker_info_cache\.json|brain_.*\.json|.*\.(log|tmp|lock|wal)|\..*)$")
 MAX_ENTRIES = 40
 
