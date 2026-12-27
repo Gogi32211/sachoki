@@ -139,6 +139,9 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
   if [ "$WEEK_RC" = "0" ] || { [ "$WEEK_RC" != "3" ] && [ "$(date +%u)" = "6" ]; } || [ "${FORCE_1W:-0}" = "1" ]; then
     echo "──── [2/2] 1w update  ($(date '+%T')) ────"
     .venv/bin/python update_intraday_db.py --tf 1w --workers 8 || echo "  ⚠ 1w update failed"
+    # the refresh writes only the last 35 days: a stock that split keeps its older weeks on the old price, and a stock new in the 1D database has
+    # no weekly history at all. Both get their whole weekly history written again (2026-12-27; first run: 877 stocks, 2 min).
+    .venv/bin/python -W ignore build_weekly_db.py --mend --workers 8 || echo "  ⚠ 1w mend failed"
   else
     echo "  (1w skipped — the week is not over; 1w runs after its last session or with FORCE_1W=1)"
   fi
