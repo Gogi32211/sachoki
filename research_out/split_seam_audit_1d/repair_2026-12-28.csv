@@ -1,0 +1,4 @@
+ticker,date,factor,expect_gap,measured,first_date,universe
+CBSH,2026-12-01,1.05,0.998,1,,
+LARK,2026-12-02,1.05,1.0383,1,,
+VABK,2026-11-20,1.08,1.0085,1,,

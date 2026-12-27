@@ -46,7 +46,7 @@ def test_finds_a_flat_spin_off_step_but_not_one_odd_week(dbs):
     con.execute(upd.format(m=1.2, w="BETWEEN '2021-07-10' AND '2021-07-13'")); con.close()
     assert [t for t, _ in W.mend_list(wk, one)[0]] == ["SPLIT"]
     con = duckdb.connect(wk); con.execute(upd.format(m=1 / 1.2, w="BETWEEN '2021-07-10' AND '2021-07-13'"))
-    con.execute(upd.format(m=1.2, w="< '2021-07-20'")); con.close()
+    con.execute(upd.format(m=1.05, w="< '2021-07-20'")); con.close()
     assert [t for t, _ in W.mend_list(wk, one)[0]] == ["OK", "SPLIT"]
 
 

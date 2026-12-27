@@ -139,7 +139,7 @@ def _coerce(df: pd.DataFrame, con) -> pd.DataFrame:
 # the vendor window come from our own 1D bars (same open/close as the stored weeks in 99.9 % of 87,753 weeks).
 FIRST_WEEK = "2021-06-13"
 JUMP = 1.4
-STEP = 1.05                                                                    # smaller steps (spin-offs 1.1-1.4×, FDX 2026-06: 1.226) count when the
+STEP = 1.04                                                                    # smaller steps (stock dividend 1.05, spin-offs 1.1-1.4×) count when the
 FLAT = 1.01                                                                    # ratio is flat over the 4 weeks before the step and the 4 weeks from it on
 _WEEKS_1D = """SELECT ticker, (date_trunc('week', date) - INTERVAL 1 DAY)::DATE s, arg_min(open, date) o, max(high) h, min(low) l, arg_max(close, date) c,
     sum(volume) v, max(date) last_day FROM (SELECT *, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) r FROM {src} WHERE universe <> 'index'
