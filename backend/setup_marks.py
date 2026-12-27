@@ -59,6 +59,9 @@ import pandas as pd
 TFS = ("1d", "1w", "4h", "1h")
 _VCP = {"1d": (.025, .25), "1w": (.04, .25), "4h": (.015, .18), "1h": (.01, .125)}      # zigzag floor, prior rally
 STRONG = 1.3                                                                              # volume of a full FLAG, x the volume of its pause
+# how strict the pullback rules are, in ATR: STRICT = the EDGE-row marks (R→S, FIB61), LOOSE = P2 / P3 of the FOCUS·PB row (backend/step_row.py)
+STRICT = dict(brk=10, away=1.5, near=.25, wick=.5, up=.25, leg=6, lo=.5, hi=.66, lag=1, eng=.1)
+LOOSE = dict(brk=5, away=1.0, near=.35, wick=.45, up=.3, leg=5, lo=.47, hi=.70, lag=2, eng=.25)
 _GAP = 5                                                                                  # bars before the same BnB / QM may print again
 
 
@@ -301,7 +304,7 @@ def _pull(h, l, c, atr, s, put):
             put(i, "PB20-50" + name, f"მე-{run} ბარი EMA20-სა ({px(e2[i]):.2f}) და EMA50-ს ({px(e5[i]):.2f}) შორის")
 
 
-def _retest(o, h, l, c, atr, s, put):
+def _retest(o, h, l, c, atr, s, put, P=STRICT):
     """R→S: a pivot high (highest of 5 bars each side) was closed above >= 10 bars later, price moved >= 1.5 ATR away, came back to it within
     60 bars and left a green hammer that closed above the level. For the mirror the caller passes negative prices."""
     n = len(c)
@@ -314,7 +317,7 @@ def _retest(o, h, l, c, atr, s, put):
         for x in lv:
             y, j, k, away = x
             if k is None:
-                if i - j > 120 or (c[i] > y and i - j < 10):
+                if i - j > 120 or (c[i] > y and i - j < P["brk"]):
                     continue
                 if c[i] > y:
                     x[2] = i
@@ -322,12 +325,12 @@ def _retest(o, h, l, c, atr, s, put):
                 continue
             if c[i] < y - .25 * atr[i] or i - k > 60:
                 continue                                                      # lost again, or too old
-            if away and l[i] <= y + .25 * atr[i]:
+            if away and l[i] <= y + P["near"] * atr[i]:
                 r = h[i] - l[i]
-                if (r >= .5 * atr[i] and c[i] >= max(o[i], y) and min(o[i], c[i]) - l[i] >= .5 * r and h[i] - c[i] <= .25 * r):
+                if (r >= .5 * atr[i] and c[i] >= max(o[i], y) and min(o[i], c[i]) - l[i] >= P["wick"] * r and h[i] - c[i] <= P["up"] * r):
                     hit = x
                     continue
-            x[3] = away or h[i] >= y + 1.5 * atr[i]
+            x[3] = away or h[i] >= y + P["away"] * atr[i]
             keep.append(x)
         lv = keep
         if hit and i >= 60:                                                   # same warm-up as every other mark
@@ -335,19 +338,19 @@ def _retest(o, h, l, c, atr, s, put):
             put(i, "R→S" if s > 0 else "S→R", f"დონე {s * y:.2f}: {'წინააღმდეგობა' if s > 0 else 'საყრდენი'} {i - j} ბარის წინ, გარღვევა {i - k} ბარის წინ")
 
 
-def _fib(o, h, l, c, atr, s, put):
+def _fib(o, h, l, c, atr, s, put, P=STRICT):
     """FIB61: a leg >= 6 ATR, its pullback low sits in the last two bars at 50-66 % of the leg, and those two bars are a bullish engulfing"""
     for i in range(61, len(c)):
-        if not (c[i - 1] < o[i - 1] and c[i] > o[i] and o[i] <= c[i - 1] + .1 * atr[i] and c[i] >= o[i - 1]):
+        if not (c[i - 1] < o[i - 1] and c[i] > o[i] and o[i] <= c[i - 1] + P["eng"] * atr[i] and c[i] >= o[i - 1]):
             continue
         p = i - 40 + int(np.argmax(h[i - 40:i + 1]))                          # top of the leg
         a = max(p - 60, 0)
         q = a + int(np.argmin(l[a:p + 1]))                                    # its start
         leg = h[p] - l[q]
-        if i - p < 3 or p - q < 3 or leg < 6 * atr[p] or h[q:p + 1].max() > h[p] or p + int(np.argmin(l[p:i + 1])) < i - 1:
+        if i - p < 3 or p - q < 3 or leg < P["leg"] * atr[p] or h[q:p + 1].max() > h[p] or p + int(np.argmin(l[p:i + 1])) < i - P["lag"]:
             continue
-        back = (h[p] - min(l[i], l[i - 1])) / leg
-        if .5 <= back <= .66:
+        back = (h[p] - l[p:i + 1].min()) / leg
+        if P["lo"] <= back <= P["hi"]:
             put(i, "FIB61" + ("" if s > 0 else "↓"), f"ტალღა {s * l[q]:.2f} → {s * h[p]:.2f}, უკუსვლა {100 * back:.0f} %, 61.8 % = {s * (h[p] - .618 * leg):.2f}")
 
 

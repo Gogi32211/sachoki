@@ -457,6 +457,12 @@ const SETUP_MARKS = {
 // EDGE row, on the candles and on the 🚩 Focus page
 const FOCUS_STEP = { 'VOL-IN': ['①', 1], 'RUN↑': ['②', 1], TIGHT: ['③', 1], FLAG: ['④', 1], 'VOL-IN↓': ['①', -1], 'RUN↓': ['②', -1], 'TIGHT↓': ['③', -1], 'FLAG↓': ['④', -1],
   'VOL-FAIL↑': ['↺', 1], 'VOL-FAIL↓': ['↺', -1] }        // the volume bar of ① lost its level (2026-12-27, user "Semotrialebis dasawyisi"): an arrow in the circle
+// F·P row: what each mark is (backend/step_row.py)
+const STEP_ROW = {
+  1: 'Focus 1: დიდი მოცულობა', 2: 'Focus 2: სწრაფი, დიდი მოძრაობა', 3: 'Focus 3: ვიწრო პაუზა (პირველი ბარი)', 4: 'Focus 4: პაუზის გარღვევა',
+  '4?': 'Focus 4?: პაუზის გარღვევა სუსტი მოცულობით', '↺': 'Focus ↺: დიდი მოცულობის ბარმა თავისი დონე დაკარგა, შესაძლო შემობრუნების დასაწყისი',
+  P1: 'P1: უკუსვლა EMA20-სა და EMA50-ს შორის და დაბრუნება', P2: 'P2: გარღვეული დონე, უკან დაბრუნება და ჩაქუჩი', P3: 'P3: უკუსვლა ფიბონაჩის 50–61.8 %-ის ზონასთან და შთანთქმა',
+}
 const _UB_DEPTH = ['EMA9+20', 'EMA50', 'EMA89/200']
 const _U_CTX = ['ტრენდი ქვემოთ (EMA50<EMA89)', 'ტრენდი ზემოთ, მთლიანი (EMA50>EMA89, EMA20>EMA50)',
                 'ტრენდი ზემოთ, უკუსვლაში (EMA50>EMA89, EMA20<EMA50)']
@@ -1568,6 +1574,20 @@ const ROWS = [
       : s.endsWith('🔇')
       ? 'bg-teal-500 text-teal-950 font-bold ring-2 ring-teal-200'
       : 'bg-emerald-900 text-emerald-200 ring-1 ring-emerald-500/50 font-semibold',
+  },
+  {
+    // F·P (2026-12-27, user "es signalebi davamatot sachoki appshi ert xazshi"): the two TradingView scripts in one row, same colours as there.
+    // Focus 1 2 3 4 ↺ (yellow ↑ / pink ↓), Pullback P1 P2 P3 (teal ↑ / orange ↓). backend/step_row.py, 1D / 1W / 4H / 1H, display only.
+    key: 'steprow',
+    label: 'F·P',
+    getSigs: (b) => (b.step_row ?? []).map(([n, side]) => n + (side > 0 ? '↑' : '↓')),
+    sigTitle: (s, b) => {
+      const [n, , info] = (b?.step_row ?? []).find(([k, side]) => k + (side > 0 ? '↑' : '↓') === s) ?? []
+      return n ? `${STEP_ROW[n]}${s.endsWith('↓') ? ' — შებრუნებული, ვარდნის მხარე' : ''}\n${info}\nმხოლოდ ადგილის აღნიშვნაა, სიგნალი არ არის. ჩანს იმ ბარზე, რომლის დახურვაზეც შესრულდა.` : ''
+    },
+    chipCls: (s) => 'font-bold ' + (s[0] === 'P'
+      ? (s.endsWith('↑') ? 'bg-teal-950 text-teal-200' : 'bg-orange-950 text-orange-200')
+      : (s.endsWith('↑') ? 'bg-yellow-950 text-yellow-200' : 'bg-rose-950 text-rose-100')),
   },
   {
     // 🎚 ROW SCORES A / B / C (2026-11-29, user: "sami score unda gavaketot axali A, B, C da yvela signali shesabamisi qulebit sheva"):
@@ -3863,7 +3883,7 @@ export default function SuperchartPanel({
       'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
-      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'POC', 'POC_SIDE', 'POC_DIST', 'EMA20_DEG', 'EMA50_DEG', 'EMA200_DEG', 'EMA_TURN', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
+      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'FOCUS_PB', 'POC', 'POC_SIDE', 'POC_DIST', 'EMA20_DEG', 'EMA50_DEG', 'EMA200_DEG', 'EMA_TURN', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
       'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
@@ -4185,6 +4205,7 @@ export default function SuperchartPanel({
       join(b.edges),
       join(b.zyy),
       join(b.setup_marks),
+      (b.step_row ?? []).map(([n, side]) => n + (side > 0 ? '↑' : '↓')).join(' '),
       b.poc ?? '',
       b.poc_side ?? '',
       b.poc_dist ?? '',

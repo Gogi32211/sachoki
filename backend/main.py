@@ -8109,6 +8109,11 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
             _ang_attach(result, df)
         except Exception:
             log.debug("ema angle attach skipped", exc_info=True)
+        try:                                           # FOCUS·PB row (2026-12-27, user): Focus 1-2-3-4 and Pullback P1-P3, the two TradingView scripts, in one row
+            from step_row import attach_bars as _step_attach
+            _step_attach(result, df, tf)
+        except Exception:
+            log.debug("step row attach skipped", exc_info=True)
     # ⛓ ▭ CHAIN on 1W (2026-12-07, user GIS 1W "gadadebuli zonebi" → ✅): overlapping ▭ boxes ↗/→/↘ as chips on the 🧩 STRUCT row
     # (1D runs inside struct_signals.attach_bars above). backend/struct_signals.py, nightly store + live fallback. Display only.
     if tf == "1w" and result:
