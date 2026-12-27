@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import { StepBadges } from './stepBadges'
 import { useEwK, nextEwK, ewKLabel, ewKName } from '../lib/ewK'
 import { zoneColor as zColor } from '../utils/zoneColors'
-import { createChart } from 'lightweight-charts'
+import { createChartEx } from 'lightweight-charts'
+import { NyTimeScale, nyTick, crosshairTime } from '../utils/nyTime'
 import { api } from '../api'
 import { lbalPick } from '../lbalMode'
 import MarketTimeChart from './MarketTimeChart'
@@ -566,13 +567,14 @@ export default function CodeCandleChart({
   // init chart once
   useEffect(() => {
     if (!containerRef.current) return
-    const chart = createChart(containerRef.current, {
+    const chart = createChartEx(containerRef.current, new NyTimeScale(), {
       autoSize: true,
       layout: { background: { color: '#030712' }, textColor: '#9ca3af', fontSize: Math.round(12 * bodyZoom()) },
       grid: { vertLines: { visible: false }, horzLines: { visible: false } },
       crosshair: { mode: 1 },
       rightPriceScale: { borderColor: '#374151' },
-      timeScale: { borderColor: '#374151', timeVisible: intraday },
+      timeScale: { borderColor: '#374151', timeVisible: intraday, tickMarkFormatter: nyTick },
+      localization: { timeFormatter: crosshairTime },
       width: containerRef.current.clientWidth || 600,
       height,
       handleScroll: interactive,

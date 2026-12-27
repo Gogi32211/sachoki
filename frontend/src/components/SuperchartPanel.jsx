@@ -16,6 +16,7 @@ import { withTurnCount, TURN_LIFT } from '../lib/turnCount'
 import { withRowSeq, ROW_ORDER, ROW_SHORT, ROW_LIFT, ROW_LIFT_OLD, PAIR_LIFT, PAIR_LIFT_OLD } from '../lib/rowSeq'
 import { withTopPairs, TOP_SINGLES, TOP_PAIRS } from '../lib/topPairs'
 import { V4_WEIGHTS } from '../lib/v4Weights'
+import { nyLabel } from '../utils/nyTime'
 
 // 🧩 LS display switch (2026-10-23, user: hide LS everywhere, keep only 🧩LSG). Scoring + forward test continue.
 const SHOW_LS = false
@@ -2994,9 +2995,8 @@ function barsForTf(tf) {
 
 function fmtDate(d, isIntraday) {
   if (typeof d === 'number') {
+    if (isIntraday) return nyLabel(d)
     const dt = new Date(d * 1000)
-    if (isIntraday)
-      return `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`
     return `${dt.getMonth() + 1}/${dt.getDate()}`
   }
   return String(d).slice(5)
@@ -3198,6 +3198,7 @@ export default function SuperchartPanel({
   // the ticker it was picked on only — another ticker opens at the fast default again.
   const [depthPick, setDepthPick] = useState({ ticker: null, n: null })
   const [bars, setBars]           = useState([])
+  const [barsOf, setBarsOf]       = useState('')      // 'ticker|tf' the loaded bars belong to
   const [v2Map, setV2Map]         = useState({})   // date(YYYY-MM-DD) → {v2, band} from DB (daily only)
   // date → the bar's physics fields. Merged from the studio DB rather than recomputed in
   // /api/bar-signals: that endpoint derives its signals from OHLCV in-process, and a second
@@ -3442,11 +3443,17 @@ export default function SuperchartPanel({
     }))
     return { marks, lines }
   }, [bars, pullOn, barKey])
-  const stepMarks = useMemo(() => [...focus.marks, ...pull.marks].sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0)), [focus, pull])
+  // right after a ticker / timeframe switch the bars are still the previous chart's: their marks and lines would mix two time axes
+  const barsReady = barsOf === `${ticker}|${tf}`
+  const stepMarks = useMemo(() => {
+    if (!barsReady) return []
+    return [...focus.marks, ...pull.marks].sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0))
+  }, [focus, pull, barsReady])
   const chartOverlay = useMemo(() => {
+    if (!barsReady) return null
     const all = [...(furieOverlay || []), ...trOverlay, ...focus.lines, ...pull.lines]
     return all.length ? all : null
-  }, [furieOverlay, trOverlay, focus, pull])
+  }, [furieOverlay, trOverlay, focus, pull, barsReady])
   const onChartBarClick = useCallback(k => {
     let i = bars.findIndex(b => barKey(b.date) === k)
     if (i < 0 && isIntraday && typeof k === 'number') {          // the two feeds may stamp a bar differently
@@ -3573,7 +3580,7 @@ export default function SuperchartPanel({
     setError(null)
     g(api.barSignals(t, f, n))
       .then(data => {
-        setBars(withDrama(withTrAr(data)))
+        setBars(withDrama(withTrAr(data))); setBarsOf(`${t}|${f}`)
         setTimeout(() => {
           if (matrixRef.current)
             matrixRef.current.scrollLeft = matrixRef.current.scrollWidth
@@ -4576,7 +4583,7 @@ export default function SuperchartPanel({
                   {bars.map((b, i) => (
                     <th key={i} style={{ width: CELL_W, minWidth: CELL_W }}
                         onClick={() => toggleSel(barKey(b.date))}
-                        title="დააჭირე — ეს დღე მოინიშნება გრაფიკზე (ისევ დაჭერა ან Esc — მოხსნა) · Shift+დაჭერა მეორე დღეზე — დიაპაზონი (1D)"
+                        title={(isIntraday ? 'ნიუ-იორკის დრო. ' : '') + 'დააჭირე — ეს დღე მოინიშნება გრაფიკზე (ისევ დაჭერა ან Esc — მოხსნა) · Shift+დაჭერა მეორე დღეზე — დიაპაზონი (1D)'}
                         className="font-normal px-0 py-0 text-center border-r border-white/[0.05] cursor-pointer hover:bg-white/[0.06]">
                       <div className="flex flex-col items-center gap-px pb-0.5">
                         <span className={i === selIdx || (rangeHi > rangeLo && i >= rangeLo && i <= rangeHi) ? 'text-yellow-300 font-bold font-mono' : 'text-md-on-surface-var/70 font-mono'} style={{ fontSize: 13 }}>
