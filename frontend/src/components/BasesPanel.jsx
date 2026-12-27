@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 // 2026-11-10 (user "am ganyofilebebs minda rom supercharti qondet zustad"): the full Superchart replaces the tab's own chart;
 // the tab's overlays go in through chartExtra. Lazy — SuperchartPanel is the app's heaviest chunk.
 const SuperchartPanel = lazy(() => import('./SuperchartPanel'))
+import WeekBoxView from './WeekBoxView'
 const SC_FALLBACK = <div className="text-[11px] text-md-on-surface-var p-2">Superchart იტვირთება…</div>
 
 // 📦 Bases — long accumulation ranges (user, 2026-11-09, AMD 1D: "first a wider range, then it narrowed — or narrow all along
@@ -103,15 +104,16 @@ const save = (k, v) => { try { localStorage.setItem(k, v) } catch {} }
 const excTxt = (e) => `${e.dir === 'up' ? '↑' : '↓'} ${e.start} ${e.bars}b ${fmtPct(e.pct)}`
 
 export default function BasesPanel() {
-  const [tf, setTfRaw] = useState(() => { const v = load('bases.tf', '1d'); return TF[v] ? v : '1d' })
+  const [tf, setTfRaw] = useState(() => { const v = load('bases.tf', '1d'); return TF[v] || v === 'box7' ? v : '1d' })
   const setTf = (v) => { save('bases.tf', v); setTfRaw(v) }
-  return <BasesView key={tf} tf={tf} switcher={
+  const switcher = (
     <div className="flex gap-1">
-      {Object.entries(TF).map(([k, v]) => (
+      {[...Object.entries(TF), ['box7', { label: 'BOX7 · ვიწრო ზონა 1W' }]].map(([k, v]) => (
         <button key={k} onClick={() => setTf(k)}
           className={`px-2 py-0.5 text-[11px] rounded border ${tf === k ? 'bg-violet-700/50 border-violet-400 text-white' : 'bg-md-surface-high border-white/10 text-md-on-surface-var'}`}>{v.label}</button>
       ))}
-    </div>} />
+    </div>)
+  return tf === 'box7' ? <WeekBoxView switcher={switcher} /> : <BasesView key={tf} tf={tf} switcher={switcher} />
 }
 
 function boxLines(b, main) {

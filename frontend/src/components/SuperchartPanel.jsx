@@ -453,6 +453,10 @@ const SETUP_MARKS = {
   'E200✓': [1, 'E200✓ — ფასი EMA200-ის ზემოთ დამკვიდრდა: დაბრუნდა, 10 დღე ზედიზედ ზემოთ დაიხურა, ამ დღეებში გამოჩნდა GAP↑, RS და PREP და EMA200-ს მინიმუმ 2 ATR-ით მოშორდა. ნიშანი მე-10 დღეზე დგას. 2004–2026: შემდეგ 60 დღეს ზემოთ დარჩა 66 %, სხვა დაბრუნებებიდან 45 %. ყიდვის სიგნალი არ არის: 60 დღეში სხვებზე მეტი არ მოუტანია'],
   'E200✗': [-1, 'E200✓ შებრუნებული — ფასი EMA200-ის ქვემოთ დამკვიდრდა: 10 დღე ზედიზედ ქვემოთ დაიხურა, ამ დღეებში გამოჩნდა GAP↓, სუსტი RS და შებრუნებული PREP და EMA200-ს მინიმუმ 2 ATR-ით მოშორდა. 2004–2026: შემდეგ 60 დღეს ქვემოთ დარჩა 57 %, სხვებიდან 40 %. შორტი საშუალოდ წაგებიანი იყო'],
   '25%✓↓': [-1, '25 %-იანი ხაზი შებრუნებული (წინა მინიმუმს პლუს წინა სანთლის სიმაღლის მეოთხედი): ამ სანთლის ფასი ხაზს ზემოთ არ ასულა'],
+  // a narrow weekly zone and the close out of it (2026-12-27, user, from the RGTI picture) — backend/week_box.py, 1W only; not the 📦 BOX row
+  BOX7: [0, 'BOX7 — ფასი 7 კვირაა ვიწრო ზონაში დგას: დახურვები 0.95 ATR-ში, მთელი ზონა მაქსიმუმ 1.7 ATR. მიმართულებას არ აჩვენებს (მხოლოდ 1W)'],
+  'BOX↑': [1, 'BOX↑ — კვირის პირველი დახურვა BOX7 ზონის ზემოთ (მხოლოდ 1W). 2004–2026: 8 კვირაში საშუალოდ +0.2 %, ჩვეულებრივ კვირაში +0.9 %'],
+  'BOX↓': [-1, 'BOX↓ — კვირის პირველი დახურვა BOX7 ზონის ქვემოთ (მხოლოდ 1W). 2004–2026: 8 კვირაში საშუალოდ +0.8 %, ჩვეულებრივ კვირაში +0.9 %'],
 }
 // an on / off switch of the chart that is remembered between visits (on by default)
 function useStoredFlag(key) {
@@ -1551,7 +1555,7 @@ const ROWS = [
         : `Edge-board setup fired on this bar: ${s} (edge_replay mask — identical to the backtest)`
     },
     chipCls: (s, b) => SETUP_MARKS[s]
-      ? (SETUP_MARKS[s][0] > 0 ? 'bg-cyan-950 text-cyan-200' : 'bg-rose-950 text-rose-200')
+      ? (SETUP_MARKS[s][0] > 0 ? 'bg-cyan-950 text-cyan-200' : SETUP_MARKS[s][0] < 0 ? 'bg-rose-950 text-rose-200' : 'bg-amber-950 text-amber-200')
       : s === 'BYY'
       ? 'bg-sky-900 text-sky-200 ring-1 ring-sky-500/50'
       : s === 'NYY'
@@ -3389,6 +3393,7 @@ export default function SuperchartPanel({
   // each bar at the value known on that bar (the first ③ covers its own five pause bars)
   const [focusOn, setFocusOn] = useStoredFlag('superchart_focus')
   const [pullOn, setPullOn] = useStoredFlag('superchart_pullback')
+  const [box7On, setBox7On] = useStoredFlag('superchart_box7')
   const focus = useMemo(() => {
     const marks = [], lines = []              // a hollow ④ = the line broke on weak volume; the chain stays open for a full one
     if (!focusOn) return { marks, lines }
@@ -3443,6 +3448,26 @@ export default function SuperchartPanel({
     }))
     return { marks, lines }
   }, [bars, pullOn, barKey])
+  // BOX7 frame on 1W (2026-12-27, user): top and bottom of the narrow zone from its first week to the week that closes out of it; after the
+  // seventh week every point is the edge known at that week's close
+  const box7Lines = useMemo(() => {
+    const out = []
+    if (!box7On || tf !== '1w') return out
+    let from = -1
+    bars.forEach((b, i) => {
+      if (!b.box7) { from = -1; return }
+      if (from < 0) from = i
+      const done = b.box7[3] !== 0
+      if (!done && bars[i + 1]?.box7) return
+      const first = bars[from].box7, back = Math.max(0, from - first[2] + 1)
+      for (const k of [0, 1]) {
+        const pts = bars.slice(back, from).map(x => ({ time: x.date, value: first[k] })).concat(bars.slice(from, i + 1).map(x => ({ time: x.date, value: x.box7[k] })))
+        out.push({ points: pts, color: '#fbbf24', width: 2, style: 0 })
+      }
+      from = -1
+    })
+    return out
+  }, [bars, box7On, tf])
   // right after a ticker / timeframe switch the bars are still the previous chart's: their marks and lines would mix two time axes
   const barsReady = barsOf === `${ticker}|${tf}`
   const stepMarks = useMemo(() => {
@@ -3451,9 +3476,9 @@ export default function SuperchartPanel({
   }, [focus, pull, barsReady])
   const chartOverlay = useMemo(() => {
     if (!barsReady) return null
-    const all = [...(furieOverlay || []), ...trOverlay, ...focus.lines, ...pull.lines]
+    const all = [...(furieOverlay || []), ...trOverlay, ...focus.lines, ...pull.lines, ...box7Lines]
     return all.length ? all : null
-  }, [furieOverlay, trOverlay, focus, pull, barsReady])
+  }, [furieOverlay, trOverlay, focus, pull, box7Lines, barsReady])
   const onChartBarClick = useCallback(k => {
     let i = bars.findIndex(b => barKey(b.date) === k)
     if (i < 0 && isIntraday && typeof k === 'number') {          // the two feeds may stamp a bar differently
@@ -4508,6 +4533,8 @@ export default function SuperchartPanel({
           className={`px-1.5 py-0.5 rounded border ${focusOn ? 'border-yellow-700 text-yellow-200' : 'border-slate-700 text-slate-500'}`}>🚩 Focus ①②③④ {focusOn ? 'ჩართ.' : 'გამორთ.'}</button>
         <button onClick={() => setPullOn(v => !v)} title="Pullback — P1 უკუსვლა EMA20-სა და EMA50-ს შორის და დაბრუნება · P2 გარღვეული დონე, უკან დაბრუნება და ჩაქუჩი (უწყვეტი ხაზი = დონე) · P3 უკუსვლა ფიბონაჩის ზონასთან და შთანთქმა (წერტილოვანი ხაზები = 50 % და 61.8 %). ფირუზისფერი სანთლის ქვემოთ = ზრდა, ნარინჯისფერი ზემოთ = ვარდნა. ადგილის აღნიშვნაა, სიგნალი არ არის."
           className={`px-1.5 py-0.5 rounded border ${pullOn ? 'border-teal-700 text-teal-200' : 'border-slate-700 text-slate-500'}`}>Pullback P1 P2 P3 {pullOn ? 'ჩართ.' : 'გამორთ.'}</button>
+        {tf === '1w' && <button onClick={() => setBox7On(v => !v)} title="BOX7 — ვიწრო ზონის ჩარჩო: 7 ან მეტი კვირა ერთ ვიწრო ზონაში. ნიშნები BOX7, BOX↑ და BOX↓ EDGE ზოლშია. მხოლოდ ადგილის აღნიშვნაა, არა სიგნალი"
+          className={`px-1.5 py-0.5 rounded border ${box7On ? 'border-amber-700 text-amber-200' : 'border-slate-700 text-slate-500'}`}>BOX7 ჩარჩო {box7On ? 'ჩართ.' : 'გამორთ.'}</button>}
       </div>
       {(() => {
         const ex = chartExtra && ticker === initialTicker && tf === initialTf ? chartExtra : null

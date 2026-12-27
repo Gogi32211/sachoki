@@ -838,6 +838,17 @@ def focus_setup_scan():
         return {"as_of": None, "rows": [], "error": str(e)}
 
 
+@app.get("/api/week-box")
+def week_box_scan():
+    """BOX7 — stocks whose weekly closes stand in a narrow zone for 7+ weeks, and the zones left in the last 4 weeks (watchlist, display only)."""
+    from week_box import scan
+    try:
+        return scan()
+    except Exception as e:
+        log.warning("week-box scan failed: %s", e, exc_info=True)
+        return {"as_of": None, "rows": [], "error": str(e)}
+
+
 @app.get("/api/ema200-hold")
 def ema200_hold_scan():
     """E200✓ / E200✗ — stocks whose return over (under) EMA200 was confirmed in the last 10 sessions and still holds (watchlist, display only)."""
@@ -8108,6 +8119,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 _e2_attach(result, df)
             except Exception:
                 log.debug("ema200 hold attach skipped", exc_info=True)
+        if tf == "1w":                                 # BOX7 / BOX↑ / BOX↓ (2026-12-27, user): seven weeks in a narrow zone and the weekly close out of it
+            try:
+                from week_box import attach_bars as _wb_attach
+                _wb_attach(result, df)
+            except Exception:
+                log.debug("week box attach skipped", exc_info=True)
         try:                                           # EMA° row (2026-12-26, user): slope of EMA20 / 50 / 200 in degrees + the bar it changes sign
             from ema_angle import attach_bars as _ang_attach
             _ang_attach(result, df)

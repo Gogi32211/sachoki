@@ -133,11 +133,14 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
   fi
   # 1w still runs on its own path — the weekly bar only COMPLETES at the Fri US close, so a
   # mid-week refresh just re-fetches a still-forming bar. Sat-local run = Fri close = week done.
-  if [ "$(date +%u)" = "6" ] || [ "${FORCE_1W:-0}" = "1" ]; then
+  # 2026-12-27: a week can end before Friday (25 Dec 2026, 1 Jan 2027 = closed): there is no Sat-local run then and the week was never loaded.
+  # So ask the exchange calendar whether the newest closed session ended its week; if that check itself fails, the old Saturday rule decides.
+  .venv/bin/python -W ignore week_box.py --week-over 2>/dev/null; WEEK_RC=$?
+  if [ "$WEEK_RC" = "0" ] || { [ "$WEEK_RC" != "3" ] && [ "$(date +%u)" = "6" ]; } || [ "${FORCE_1W:-0}" = "1" ]; then
     echo "──── [2/2] 1w update  ($(date '+%T')) ────"
     .venv/bin/python update_intraday_db.py --tf 1w --workers 8 || echo "  ⚠ 1w update failed"
   else
-    echo "  (1w skipped — weekly bar completes Fri; 1w runs on the Sat-local run or with FORCE_1W=1)"
+    echo "  (1w skipped — the week is not over; 1w runs after its last session or with FORCE_1W=1)"
   fi
   # 15m base delta top-up (source layer for derive_intraday full rebuilds; PK dedups).
   # LOCK-GUARD (2026-07-04): skip if a full derive_intraday is running — it holds a READ lock
@@ -430,6 +433,8 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore -m analytics.fav_row ) || echo "  ⚠ ⭐ fav rows not precomputed"
   # 📏 E200✓ list (2026-12-26): data/ema200_list.json, ~20 s. Non-fatal (the page computes it itself).
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore ema200_hold.py ) || echo "  ⚠ E200 list not precomputed"
+  # BOX7 list (2026-12-27): data/week_box_list.json, narrow weekly zones, ~10 s. Non-fatal (the page computes it itself).
+  ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore week_box.py ) || echo "  ⚠ BOX7 list not precomputed"
   # 2026-12-26 (user "ki, sheavse aklebuli nishnebi"): the Superchart rows of 2021-25 days the app DB does not hold; rewritten after the stores so a day the
   # app has taken over since is not read twice. ~1 min, non-fatal (yesterday's files stay).
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python hist_build/fill_app.py > /dev/null ) || echo "  ⚠ filled Superchart rows not refreshed"
