@@ -938,6 +938,11 @@ def _ultra_from_db(req: UltraDBScanRequest):
             _fpl(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db step row attach skipped", exc_info=True)
+        try:                    # BOX7 (2026-12-28, user): narrow weekly zone and the weekly close out of it (week_box.py, nightly file)
+            from week_box import attach_latest as _wbl
+            _wbl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db week box attach skipped", exc_info=True)
         try:                    # 🧩 STRUCT marks of the scan date (struct_signals.py, nightly store)
             from struct_signals import attach_latest as _stl
             _stl(result.get("results") or [])
@@ -1033,6 +1038,11 @@ def ultra_preview(req: UltraDBScanRequest):
             _fpl(result.get("results") or [])
         except Exception:
             log.debug("ultra-preview step row attach skipped", exc_info=True)
+        try:                    # BOX7 (2026-12-28, user): narrow weekly zone and the weekly close out of it (week_box.py, nightly file)
+            from week_box import attach_latest as _wbl
+            _wbl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-preview week box attach skipped", exc_info=True)
         try:                    # 🧩 STRUCT marks of the scan date (struct_signals.py, nightly store)
             from struct_signals import attach_latest as _stl
             _stl(result.get("results") or [])

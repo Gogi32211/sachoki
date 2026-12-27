@@ -81,4 +81,33 @@ def test_a_running_week_gives_no_mark(monkeypatch):
         res = [dict(date=str(x)[:10]) for x in d]
         W.attach_bars(res, df)
         assert [res[60 + k].get("setup_marks") for k in (10, 11, 12)] == want
-    assert res[60 + 11]["box7"] == [13.61, 18.16, 7, 1] and res[60 + 10]["box7"][2:] == [7, 0]
+    assert res[60 + 11]["box7"] [:4] == [13.61, 18.16, 7, 1] and res[60 + 10]["box7"][2:4] == [7, 0]
+
+
+def test_daily_chart_carries_the_same_zone_on_the_last_session(monkeypatch):
+    h, l, c = _picture()
+    d = pd.date_range(end="2025-09-14", periods=len(c), freq="7D")
+    df = pd.DataFrame(dict(high=h, low=l, close=c), index=d)
+    monkeypatch.setattr(W, "finished", lambda *_: True)
+    wk = [dict(date=str(x)[:10]) for x in d]
+    W.attach_bars(wk, df)
+    days = [dict(date=str(x)[:10]) for x in pd.bdate_range("2025-05-01", "2025-09-19")]
+    W.attach_daily(days, df)
+    got = {b["date"]: b["box7"] for b in days if "box7" in b}
+    want = {W.last_session(b["date"]): b["box7"] for b in wk if "box7" in b and W.last_session(b["date"]) >= "2025-05-01"}
+    assert got.keys() == want.keys() and len(got) >= 2 and not any("setup_marks" in b for b in days)
+    for k, v in got.items():
+        assert v[:4] == want[k][:4] and pd.Timestamp(v[4]).dayofweek == 0 and pd.Timestamp(v[4]) - pd.Timestamp(want[k][4]) == pd.Timedelta(days=1)
+
+
+def test_ultra_rows(monkeypatch, tmp_path):
+    import json
+    f = tmp_path / "x.json"
+    f.write_text(json.dumps({"date": "2026-12-22", "done": False, "rows": {"A": [10, 12, 9, 0, 0, 11], "B": [10, 12, 8, 1, 2, 13]}}))
+    monkeypatch.setattr(W, "FILE_LATEST", str(f)); W.LATEST.clear()
+    row = lambda t, day="2026-12-22", p=None: W.attach_latest([dict(ticker=t, scan_date=day, last_price=p)])[0]
+    assert [row("A", p=p).get("box7") for p in (11, 12.5, 9.5, None)] == ["IN", "IN▲", "IN▼", "IN"]
+    x = row("B", "2026-12-23")
+    assert (x["box7"], x["box7_low"], x["box7_high"], x["box7_weeks"]) == ("BOX↑ 2", 10, 12, 8)
+    assert "box7" not in row("A", "2026-12-21") and "box7" not in row("A", "2026-12-24") and "box7" not in row("C")
+    W.LATEST.clear()

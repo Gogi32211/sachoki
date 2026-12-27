@@ -6,6 +6,7 @@ weekly zone. 1W only, finished weeks only. Rules, all known at the close of the 
   BOX↑ / BOX↓  the first weekly close above / below the frame. The next zone counts its seven weeks from that week on.
 Not the 📦 BOX row (backend/box_range.py: a 40-bar high base, 15-35 % wide) and not the long bases of ai_journal/bases.py (15+ weeks on 1W).
 
+2026-12-28 (user): own BOX7 row under F·P on 1W and 1D (on 1D at the last session of the week), CSV columns, Ultra filters (attach_latest).
 DISPLAY ONLY (b["setup_marks"], b["box7"], never b["edges"]): Edge filters, the Brain and scores do not see it.
 Measured 2004-26 on all stocks ($8+, $10M+ a day): 51,154 zones, 1.3 per stock and year, half of them broken within 3 weeks, 55 % upwards (32 % when the
 close stands at the bottom of the frame, 75 % at the top). Eight weeks after the next open: BOX↑ +0.18 %, BOX↓ +0.84 %, any week +0.90 %; BOX↑ minus any
@@ -28,6 +29,9 @@ LIST_WEEKS = 4                                                                # 
 _CACHE: dict = {}
 _TTL = 600
 _LOCK = threading.Lock()
+KEEP_WEEKS = 10                                                               # the Ultra filters look back up to N = 10 finished weeks
+LATEST: dict = {}
+FILE_LATEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "week_box_latest.json")
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "week_box_list.json")    # built in the nightly update
 
 
@@ -98,7 +102,7 @@ def text(z, k, name) -> str:
 
 
 def attach_bars(result: list, df: pd.DataFrame) -> None:
-    """marks on setup_marks and b["box7"] = [low, high, weeks, 0 inside / 1 / -1 broken]; df = ALL loaded weekly bars"""
+    """1W: marks on setup_marks and b["box7"] = [low, high, weeks, 0 inside / 1 / -1 broken, first week]; df = ALL loaded weekly bars"""
     if not result or not len(df):
         return
     if not finished(df.index[-1]):                                            # a running week can still close anywhere
@@ -113,26 +117,102 @@ def attach_bars(result: list, df: pd.DataFrame) -> None:
                 continue
             L, H = z["edges"][min(k - z["i"], len(z["edges"]) - 1)]
             out = k == z["j"]
-            b["box7"] = [round(L, 4), round(H, 4), k - z["s"] + (0 if out else 1), z["d"] if out else 0]
+            b["box7"] = [round(L, 4), round(H, 4), k - z["s"] + (0 if out else 1), z["d"] if out else 0, d[z["s"]]]
             name = SEEN if k == z["i"] else (UP if z["d"] > 0 else DN) if out else None
             if name:
                 b["setup_marks"] = (b.get("setup_marks") or []) + [name]
                 b["setup_marks_info"] = {**(b.get("setup_marks_info") or {}), name: text(z, k, name)}
 
 
-def _build() -> dict:
+def attach_daily(result: list, df: pd.DataFrame) -> None:
+    """1D: the same b["box7"] on the last session of each week; df = weekly bars, the ones the 1W chart loads, so both charts show the same zones"""
+    if not result or df is None or not len(df):
+        return
+    first = str(result[0].get("date"))[:10]
+    weeks = [{"date": str(x)[:10]} for x in df.index if str(x)[:10] >= str(pd.Timestamp(first) - pd.Timedelta(days=7))[:10]]
+    attach_bars(weeks, df)
+    at = {str(b.get("date"))[:10]: b for b in result}
+    for w in weeks:
+        b = at.get(last_session(w["date"])) if "box7" in w else None
+        if b is not None:
+            z = pd.Timestamp(w["box7"][4])
+            b["box7"] = w["box7"][:4] + [str(z + pd.Timedelta(days=1) if z.dayofweek == 6 else z)[:10]]      # the Monday of the first week
+
+
+def _weekly(min_price: float):
+    """(newest session, is its week complete, weekly bars of every stock that traded that day), from the 1D database"""
     from ai_journal.db import get_analytics_conn
-    from focus_setup import MIN_DV, MIN_PRICE
-    t0, rows = time.time(), []
     with get_analytics_conn() as con:
         last = con.execute("SELECT date FROM bars WHERE universe <> 'index' GROUP BY date HAVING count(*) >= 200 ORDER BY date DESC LIMIT 1").fetchone()[0]
         df = con.execute("""WITH d AS (SELECT ticker, date, open, high, low, close, volume FROM bars WHERE universe <> 'index'
                  AND ticker IN (SELECT DISTINCT ticker FROM bars WHERE universe <> 'index' AND date = ? AND close >= ?)
                  QUALIFY row_number() OVER (PARTITION BY ticker, date ORDER BY universe) = 1)
                SELECT ticker, date_trunc('week', date)::DATE w, max(date) ld, arg_min(open, date) o, max(high) h, min(low) l, arg_max(close, date) c,
-                      sum(close * volume) dv, count(*) n FROM d GROUP BY 1, 2 ORDER BY 1, 2""", [last, MIN_PRICE]).df()
+                      sum(close * volume) dv, count(*) n FROM d GROUP BY 1, 2 ORDER BY 1, 2""", [last, min_price]).df()
     day = str(last)[:10]
-    done = day >= last_session(day)                                           # is the newest week complete in the database?
+    return day, day >= last_session(day), df
+
+
+def build_latest() -> dict:
+    """data/week_box_latest.json for the Ultra filters: every live stock, no price or volume limit. rows[ticker] = [low, high, weeks, side, ago, last close]:
+    side 0 = the zone still holds, 1 / -1 = closed above / below it `ago` finished weeks before the newest finished one"""
+    t0, rows = time.time(), {}
+    day, done, df = _weekly(0)
+    tick = df.ticker.to_numpy()
+    cut = np.flatnonzero(np.r_[True, tick[1:] != tick[:-1], True])
+    H, L, C = (df[k].to_numpy(float) for k in "hlc")
+    for a, b in zip(cut[:-1], cut[1:]):
+        m = b if done else b - 1
+        got = zones(H[a:m], L[a:m], C[a:m])
+        if not got:
+            continue
+        z, n = got[-1], m - a
+        ago = 0 if z["j"] is None else n - 1 - z["j"]
+        if ago < KEEP_WEEKS:
+            lo, hi = z["edges"][-1]
+            rows[tick[a]] = [round(float(lo), 4), round(float(hi), 4), int((n if z["j"] is None else z["j"]) - z["s"]), z["d"], int(ago), round(float(C[b - 1]), 4)]
+    res = {"date": day, "done": bool(done), "scanned": len(cut) - 1, "rows": rows, "secs": round(time.time() - t0, 1)}
+    with open(FILE_LATEST + ".tmp", "w") as f:
+        json.dump(res, f)
+    os.replace(FILE_LATEST + ".tmp", FILE_LATEST)
+    return res
+
+
+def attach_latest(results: list) -> list:
+    """Ultra rows: box7 = "IN" (+ "▲" / "▼" when the price stands outside while the week is still running) or "BOX↑ 2" / "BOX↓ 0" (finished weeks ago), and
+    box7_low / box7_high / box7_weeks. Only rows of the file's own date or of the next session: an old zone is not today's."""
+    from step_row import _next_session
+    try:
+        m = os.path.getmtime(FILE_LATEST)
+        if LATEST.get("m") != m:
+            with open(FILE_LATEST) as f:
+                LATEST.update(json.load(f), m=m)
+    except (OSError, ValueError):
+        return results
+    day = LATEST["date"]
+    try:
+        after = _next_session(day)
+    except Exception:                                                         # beyond the calendar: only the exact date counts
+        after = None
+    for r in results:
+        x = LATEST["rows"].get((r.get("ticker") or "").upper())
+        sd = str(r.get("scan_date") or r.get("vol15_date") or "")[:10] or day
+        if not x or sd not in (day, after):
+            continue
+        lo, hi, weeks, side, ago, close = x
+        if side:
+            mark = f"{UP if side > 0 else DN} {ago}"
+        else:
+            p = r.get("last_price") or r.get("close") or close
+            mark = "IN" + ("▲" if p > hi else "▼" if p < lo else "")
+        r.update(box7=mark, box7_low=lo, box7_high=hi, box7_weeks=weeks)
+    return results
+
+
+def _build() -> dict:
+    from focus_setup import MIN_DV, MIN_PRICE
+    t0, rows = time.time(), []
+    day, done, df = _weekly(MIN_PRICE)
     scanned = 0
     for t, g in df.groupby("ticker", sort=False):
         dv = g.dv.to_numpy()[-5:].sum() / max(g.n.to_numpy()[-5:].sum(), 1)
@@ -198,3 +278,5 @@ if __name__ == "__main__":
         sys.exit(0 if week_over() else 3)                                   # 3, not 1: a crash of Python itself exits with 1
     r = scan()
     print(f"BOX7 list {r['as_of']}: {r['count']} stocks of {r['scanned']}, computed in {r['secs']} s")
+    x = build_latest()
+    print(f"BOX7 for the Ultra filters {x['date']}: {len(x['rows'])} of {x['scanned']} stocks, {x['secs']} s")

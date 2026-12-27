@@ -8125,6 +8125,12 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 _wb_attach(result, df)
             except Exception:
                 log.debug("week box attach skipped", exc_info=True)
+        if tf == "1d":                                 # the same zones on the daily chart, at the last session of each week (2026-12-28, user)
+            try:
+                from week_box import attach_daily as _wb_daily
+                _wb_daily(result, fetch_ohlcv(ticker, interval="1w", bars=150 + _BAR_SIGNALS_WARMUP))
+            except Exception:
+                log.debug("week box daily attach skipped", exc_info=True)
         try:                                           # EMA° row (2026-12-26, user): slope of EMA20 / 50 / 200 in degrees + the bar it changes sign
             from ema_angle import attach_bars as _ang_attach
             _ang_attach(result, df)
@@ -10129,6 +10135,11 @@ def api_ultra_scan_results(
                     _fpl(results)
                 except Exception:
                     log.debug("ultra step row attach skipped", exc_info=True)
+                try:                    # BOX7: narrow weekly zone and the weekly close out of it (week_box.py, nightly file)
+                    from week_box import attach_latest as _wbl
+                    _wbl(results)
+                except Exception:
+                    log.debug("ultra week box attach skipped", exc_info=True)
                 try:                    # 🧩 STRUCT marks of the scan date (data/struct_signals.parquet, nightly)
                     from struct_signals import attach_latest as _stl
                     _stl(results)
