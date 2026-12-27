@@ -422,6 +422,8 @@ const SETUP_MARKS = {
   // bearish mirrors (2026-12-25, user "amati shebrunebuli signalebic minda yvela … ertad")
   'QM↓': [-1, 'Qullamaggie შებრუნებული: ძლიერი ვარდნა (≥ −23 %), მჭიდრო პაუზა 10/20-დღიან საშუალოებთან და დახურვა პაუზის ქვემოთ (მხოლოდ 1D)'],
   'VCP↓': [-1, 'VCP შებრუნებული: ვარდნის შემდეგ სამი ზედიზედ შემცირებული აწევა და დახურვა ბოლო ძირის ქვემოთ'],
+  'VOL-FAIL↓': [-1, 'VOL-FAIL↓ — შემობრუნების დასაწყისი: ყვითელი ①-ის (ან ①②-ის) მერე დიდი ყიდვის ბარის დონე ვერ შეინარჩუნა, 15 ბარში მის მინიმუმს ქვემოთ დაიხურა. შორტის სიგნალი არ არის: მომდევნო 20 დღე საშუალოდ −0.75 %, წლების ნახევარში არ მუშაობდა (2004–26)'],
+  'VOL-FAIL↑': [1, 'VOL-FAIL↑ — შემობრუნების დასაწყისი: ვარდისფერი ①-ის (ან ①②-ის) მერე დიდი გაყიდვის ბარის დონე ვერ შეინარჩუნა, 15 ბარში მის მაქსიმუმს ზემოთ დაიხურა. ყიდვის სიგნალი არ არის: მომდევნო 20 დღე საშუალოდ −0.22 % (2004–26)'],
   'VOL-IN↓': [-1, 'VOL-IN შებრუნებული — ნაბიჯი 1: ძლიერი გაყიდვის მოცულობა, დახურვა ბოლო 20 დახურვის ქვემოთ. აქედან იწყება ჯაჭვი ① → ② → ③ → ④'],
   'RUN↓': [-1, 'RUN შებრუნებული — ნაბიჯი 2: ①-ის შემდეგ ფასი ეცემა, დახურვა ①-ის ქვემოთაა და ვარდნა უკვე დიდია'],
   'FLAG↓': [-1, 'FLAG შებრუნებული — ნაბიჯი 4: პაუზის ხაზის ქვემოთ პირველი დახურვა. სრული ④ = მოცულობა მინიმუმ 1.3× პაუზის საშუალო; ნაკლებზე სუსტი გარღვევაა (ჩარტზე ცარიელი წრე) და ჯაჭვი ღია რჩება'],
@@ -453,7 +455,8 @@ const SETUP_MARKS = {
 }
 // 🚩 "Focus on one setup" (2026-12-26, user "rame nishani chartze da superchartis tableshi"): the four steps carry the same number in the
 // EDGE row, on the candles and on the 🚩 Focus page
-const FOCUS_STEP = { 'VOL-IN': ['①', 1], 'RUN↑': ['②', 1], TIGHT: ['③', 1], FLAG: ['④', 1], 'VOL-IN↓': ['①', -1], 'RUN↓': ['②', -1], 'TIGHT↓': ['③', -1], 'FLAG↓': ['④', -1] }
+const FOCUS_STEP = { 'VOL-IN': ['①', 1], 'RUN↑': ['②', 1], TIGHT: ['③', 1], FLAG: ['④', 1], 'VOL-IN↓': ['①', -1], 'RUN↓': ['②', -1], 'TIGHT↓': ['③', -1], 'FLAG↓': ['④', -1],
+  'VOL-FAIL↑': ['↺', 1], 'VOL-FAIL↓': ['↺', -1] }        // the volume bar of ① lost its level (2026-12-27, user "Semotrialebis dasawyisi"): an arrow in the circle
 const _UB_DEPTH = ['EMA9+20', 'EMA50', 'EMA89/200']
 const _U_CTX = ['ტრენდი ქვემოთ (EMA50<EMA89)', 'ტრენდი ზემოთ, მთლიანი (EMA50>EMA89, EMA20>EMA50)',
                 'ტრენდი ზემოთ, უკუსვლაში (EMA50>EMA89, EMA20<EMA50)']
@@ -3379,6 +3382,12 @@ export default function SuperchartPanel({
         const put = (n, hollow = false) => marks.push({ time: barKey(b.date), price: up ? b.low : b.high, below: up, n, color, hollow })
         if (has(b, vol)) { put(1); shown = null }
         if (has(b, run)) put(2)
+        const fail = b.setup_lv?.[up ? 'VOL-FAIL↑' : 'VOL-FAIL↓']            // the other side's volume bar failed: arrow + its lost level
+        if (fail) {
+          put(up ? '↑' : '↓')
+          const from = bars[Math.max(0, i - fail.w)]
+          if (i > 0) lines.push({ points: [{ time: from.date, value: fail.level }, { time: b.date, value: fail.level }], color, width: 2, style: 1 })
+        }
         const lv = b.setup_lv?.[tight]
         if (has(b, flag)) {
           const f = b.setup_lv?.[flag]

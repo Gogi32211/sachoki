@@ -27,6 +27,11 @@ VCP: causal zigzag (reversal >= 1.5 ATR and a floor per timeframe); the last thr
     Line = top of the bodies, stop = low of the pause; n = which pause of this advance (counted until EMA10 < EMA20 or a close under EMA50).
   FLAG: first close above the line, up to 5 bars after the last TIGHT, no close under the stop in between. After that a new TIGHT needs a new VOL-IN.
     Under 1.3x the pause volume it is a weak break (volx in the levels; hollow ④ on the chart): marked once per pause, and the chain stays open for a full one.
+  VOL-FAIL↓ (2026-12-27, user "magali moculobis donis Senarchuneba ver moxerxda … Semotrialebis dasawyisi"): after step 1, or 1 and 2, and before any TIGHT,
+    a close under the low of the volume bar by >= 0.25 ATR, at most 15 bars after it. A later bar of the move with even more volume and a higher close takes the
+    place of the first one. Once per volume bar. VOL-FAIL↑ = the mirror: heavy selling whose bar was closed above. The arrow = where the price goes now.
+    Half of all stocks 2004-26 ($8+, $10M+, raw, 20 days after the mark's close): every third step 1 ends so. ↓ -0.75 % (n 6,401; any day +0.27), below the
+    average of its year in 14 of 24 years; ↑ -0.22 % (n 6,869): neither tells the direction. SHOCK_FAILURE_REPLICATION_V1 (a failed shock) was 0/3 before.
   Measured 2004-26 ($8+, $10M+, stop = pause low, out under EMA20, 0.3 % cost, raw %, not vs market), an order at the line from the first TIGHT bar on:
     -0.35 [-0.50, -0.20], win 27 %, n 16,877 (the rule before 2026-12-27 measured the same way: -0.35, win 25 %, n 14,010); full FLAG, next open: -0.64, win 32 %.
     Not measured again with this rule: the mirror (short), -0.63 / -0.66 before. Chains that reach TIGHT 59 % (was 49), a break of the line 36 % (was 17).
@@ -201,9 +206,18 @@ def _chain(o, h, l, c, v, atr, move, s, put):
     one, two, three, four = ("VOL-IN", "RUN↑", "TIGHT", "FLAG") if s > 0 else ("VOL-IN↓", "RUN↓", "TIGHT↓", "FLAG↓")
     a = r = live = None                                                       # bar of step 1, bar of step 2, (line, stop, pause volume, n, size, bar)
     num, last, soft = 0, -99, None
+    big = one1 = None                                                         # the volume bar whose level must hold, and the step 1 it belongs to
     for i in range(61, n):
         if a is not None and (c[i] < pc[a] or (live and (c[i] < live[1] or i - live[5] > 5)) or (r is None and i - a > 15) or (not live and i - a > 30)):
             a = r = live = None
+        if big is not None and i > big:
+            if i - big > 15:
+                big = None
+            elif c[i] < l[big] - .25 * atr[i]:
+                put(i, "VOL-FAIL↓" if s > 0 else "VOL-FAIL↑", _fail_text(l[big], i - big, v[big] / pav[big], s), dict(level=l[big] if s > 0 else 1 / l[big], w=i - big, one=one1, big=big))
+                big = None
+            elif v[i] >= v[big] and c[i] > c[big]:
+                big = i
         if live and c[i] > live[0] and (v[i] >= STRONG * live[2] or soft != live[3]):
             hi, lo, pv, k, mv, _ = live
             x = v[i] / max(pv, 1e-9)
@@ -215,6 +229,7 @@ def _chain(o, h, l, c, v, atr, move, s, put):
             a = r = live = None
         if a is None and heavy[i]:
             a, soft = i, None
+            big = one1 = i
             more = np.flatnonzero(v[:i] >= v[i])                              # bars since a bigger one; "+" = none in the loaded bars
             k, plus = (i - more[-1] - 1, "") if len(more) else (i, "+")
             hv = f" · ყველაზე დიდი ბოლო {k}{plus} ბარში" if k >= 250 else ""
@@ -252,8 +267,14 @@ def _chain(o, h, l, c, v, atr, move, s, put):
             if i - last > 5 or adv[i] != adv[last]:
                 num = num + 1 if last > 0 and adv[i] == adv[last] else 1
             last, live = i, (hi, lo, pv, num, mv, i)
+            big = None                                                        # the pause holds the level
             put(i, three, f"ნაბიჯი 3/4: {_size(mv, s)}, მე-{num} პაუზა ამ მოძრაობაში, {m} ბარი. გარღვევა: დახურვა ხაზის {'ზემოთ' if s > 0 else 'ქვემოთ'}. {_risk(hi, lo, s)}",
                 dict(_lv(hi, lo, mv, s), n=num, w=m, one=a, two=r))
+
+
+def _fail_text(level, bars, x, s):
+    who, side, lv = ("ყიდვის", "მინიმუმის", level) if s > 0 else ("გაყიდვის", "მაქსიმუმის", 1 / level)
+    return f"დიდი {who} ბარი ({x:.1f}× მოცულობა) {bars} ბარის წინ, დონე {lv:.2f}: დახურვა მისი {side} {'ქვემოთ' if s > 0 else 'ზემოთ'}"
 
 
 def _size(mv, s):
@@ -438,5 +459,6 @@ def attach_bars(result: list, tf: str = "1d") -> None:
         result[i]["setup_marks"] = [s for s, _ in lst]
         result[i]["setup_marks_info"] = {s: t for s, t in lst}
         lines = {k: {"line": round(x["line"], 4), "stop": round(x["stop"], 4), "n": x["n"], "w": x.get("w", 0), **({"volx": round(x["volx"], 2)} if "volx" in x else {})} for k, x in lv.get(i, {}).items() if "line" in x}
-        if lines:                                                              # entry line and stop of TIGHT / FLAG, drawn on the chart
+        lines.update({k: {"level": round(x["level"], 4), "w": x["w"]} for k, x in lv.get(i, {}).items() if "level" in x})
+        if lines:                                                              # entry line and stop of TIGHT / FLAG, drawn on the chart; the lost level of VOL-FAIL
             result[i]["setup_lv"] = lines

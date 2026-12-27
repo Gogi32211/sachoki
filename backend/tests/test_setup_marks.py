@@ -30,7 +30,7 @@ def test_marks_do_not_read_the_future():
         if seed < 6:
             for t in range(61, len(f[0]), 3):
                 assert sm.signals(*(x[:t + 1] for x in f)).get(t) == full.get(t), (seed, t)
-    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓", "FIB61", "FIB61↓", "VOL-IN", "VOL-IN↓", "RUN↑", "RUN↓"} - HAND == ALL - NO_WICKS, ALL - seen
+    assert seen - {"FLAG", "FLAG↓", "TIGHT", "TIGHT↓", "FIB61", "FIB61↓", "VOL-IN", "VOL-IN↓", "RUN↑", "RUN↓", "VOL-FAIL↓", "VOL-FAIL↑"} - HAND == ALL - NO_WICKS, ALL - seen
 
 
 def test_qm_and_vcp_bars_are_stable_when_truncated():
@@ -272,7 +272,7 @@ def test_focus_levels_match_the_text_and_mirror():
     assert f"ხაზი {flag['line']:.2f}, სტოპი {flag['stop']:.2f}" in dict(full[96])["FLAG"]
     got = {}
     sm.focus(*f, "1d", lambda i, name, info, x=None: got.setdefault(i, []).append((name, info)))
-    chain = {"VOL-IN", "RUN↑", "TIGHT", "FLAG", "VOL-IN↓", "RUN↓", "TIGHT↓", "FLAG↓"}
+    chain = {"VOL-IN", "RUN↑", "TIGHT", "FLAG", "VOL-IN↓", "RUN↓", "TIGHT↓", "FLAG↓", "VOL-FAIL↓", "VOL-FAIL↑"}
     assert {i: set(x) for i, x in got.items()} == {i: y for i, x in full.items() if (y := {z for z in x if z[0] in chain})}
 
 
@@ -352,3 +352,53 @@ def test_focus_steps_never_come_alone():
                         assert k[0] == "T" or any(has(j, "TIGHT" + d) for j in range(r + 1, i))
                         seen += 1
     assert seen
+
+
+def _fail_frame(after, x=4.):
+    """80 quiet bars, a heavy green bar (low 19.9, close 21), then the given closes"""
+    c = np.r_[np.full(80, 20.) + np.tile([.1, -.1], 40), 21., after]
+    o = np.r_[c[0], c[:-1]]
+    v = np.r_[np.full(80, 1e6), x * 1e6, np.full(len(after), 1.1e6)]
+    h, l = np.maximum(o, c) + .1, np.minimum(o, c) - .1
+    l[80] = 19.9
+    return o, h, l, c, v
+
+
+def test_volume_level_lost():
+    """2026-12-27, user "magali moculobis donis Senarchuneba ver moxerxda": BB 2026-03-20, one cent over the bar does not count, the real return does"""
+    at = lambda f, name: [i for i, x in sm.signals(*f).items() if name in {s for s, _ in x}]
+    f = _fail_frame([20.6, 19.85, 20.4, 19.4, 19.2, 19.0])                    # 19.85 = a few cents under the low
+    assert at(f, "VOL-IN") == [80] and at(f, "VOL-FAIL↓") == [84] and at(_mirror(f), "VOL-FAIL↑") == [84]
+    assert not at(f, "VOL-FAIL↑") and not at(_mirror(f), "VOL-FAIL↓")
+    assert at([x[:85] for x in f], "VOL-FAIL↓") == [84] and not at([x[:84] for x in f], "VOL-FAIL↓")
+    assert at(_fail_frame([20.6] * 14 + [19.]), "VOL-FAIL↓") == [95] and not at(_fail_frame([20.6] * 15 + [19.]), "VOL-FAIL↓")
+    assert not at(_fail_frame([20.6, 19.4], x=2.), "VOL-FAIL↓")               # no step 1, nothing to lose
+    o, h, l, c, v = _fail_frame([21.5, 23., 22., 21.4])
+    v[82] = 9e6                                                                # a bigger volume bar higher up takes over (low 21.4)
+    l[82] = 22.8
+    assert at((o, h, l, c, v), "VOL-FAIL↓") == [83]
+    bars = [dict(date=str(i), open=f[0][i], high=f[1][i], low=f[2][i], close=f[3][i], volume=f[4][i]) for i in range(len(f[0]))]
+    sm.attach_bars(bars)
+    assert bars[84]["setup_lv"]["VOL-FAIL↓"] == {"level": 19.9, "w": 4}
+
+
+def test_volume_level_held_by_a_pause_is_not_lost_later():
+    for f in [_picture(), _flag_frame()] + [_frame(k, 900) for k in range(60)]:
+        lv = {}
+        sm.signals(*f, levels=lv)
+        for i, x in lv.items():
+            for d in ("↓", "↑"):
+                if (y := x.get("VOL-FAIL" + d)):
+                    assert y["one"] <= y["big"] < i <= y["big"] + 15
+                    assert not any(("TIGHT" if d == "↓" else "TIGHT↓") in lv.get(j, {}) for j in range(y["one"], i))
+
+
+def test_focus_list_shows_the_lost_level():
+    import focus_setup as fs
+    f = [np.r_[np.full(20, x[0]), x] for x in _fail_frame([20.6, 19.4, 19.2])]
+    got = [x for x in fs.states(*f) if x["step"] == 5]
+    assert len(got) == 1 and (got[0]["side"], got[0]["ago"], got[0]["big"], got[0]["level"]) == (-1, 1, 100, 19.9)
+    back = [np.r_[x, [y]] for x, y in zip(f, (19.2, 21.6, 19.1, 21.5, 1e6))]   # closed over the volume bar again
+    assert not [x for x in fs.states(*back) if x["step"] == 5]
+    up = fs.states(*_mirror(f))
+    assert [(x["step"], x["side"]) for x in up if x["step"] == 5] == [(5, 1)]

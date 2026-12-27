@@ -4,6 +4,7 @@ const SuperchartPanel = lazy(() => import('./SuperchartPanel'))
 // 🚩 Focus Setup — the daily list of the "Focus on one setup" chain (user 2026-12-26). Backend: backend/focus_setup.py, the same rules
 // that print ①②③④ on the Superchart. Watchlist, not a buy signal.
 const STEPS = {
+  5: ['↑↓', 'შემობრუნება', '①-ის დიდი მოცულობის დონე ბოლო 5 დღეში დაიკარგა; მხარე = საით წავიდა ფასი'],
   4: ['④', 'გარღვევა', 'დახურვა პაუზის ხაზის მიღმა ბოლო 5 დღეში'],
   3: ['③', 'ვიწრო პაუზა', 'ელოდება დახურვას ხაზის მიღმა; მოძრაობის პირველი პაუზები თავშია'],
   2: ['②', 'დიდი მოძრაობა', 'ბოლო 15 დღეში, EMA20-ს ჯერ იცავს; პაუზა შეიძლება გაჩნდეს'],
@@ -19,7 +20,7 @@ export default function FocusSetupPanel() {
   const [err, setErr] = useState(null)
   const [selected, setSelected] = useState(null)
   const [side, setSide] = useState(1)                       // 1 up, -1 down
-  const [steps, setSteps] = useState({ 4: true, 3: true, 2: true, 1: false })
+  const [steps, setSteps] = useState({ 5: true, 4: true, 3: true, 2: true, 1: false })
   const [minPrice, setMinPrice] = useState(8)
   const [minDv, setMinDv] = useState(10)
   const [minMove, setMinMove] = useState(20)
@@ -66,7 +67,7 @@ export default function FocusSetupPanel() {
             ))}
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-md-on-surface">
-            {[4, 3, 2, 1].map(k => (
+            {[4, 3, 2, 1, 5].map(k => (
               <label key={k} className="flex items-center gap-1 cursor-pointer" title={STEPS[k][2]}>
                 <input type="checkbox" checked={steps[k]} onChange={() => setSteps(s => ({ ...s, [k]: !s[k] }))} />
                 {STEPS[k][0]} {STEPS[k][1]} {pool.filter(r => r.step === k).length}
@@ -89,7 +90,7 @@ export default function FocusSetupPanel() {
         </div>
         <div className="flex-1 overflow-y-auto">
           {err && <div className="p-3 text-rose-300 text-xs">სია ვერ ჩაიტვირთა: {err}</div>}
-          {[4, 3, 2, 1].filter(k => steps[k]).map(k => {
+          {[4, 3, 2, 1, 5].filter(k => steps[k]).map(k => {
             const g = rows.filter(r => r.step === k)
             return data && (
               <section key={k}>
@@ -97,15 +98,16 @@ export default function FocusSetupPanel() {
                   <span className="text-xs text-md-on-surface-var"> · {STEPS[k][2]}</span></h3>
                 {!g.length && <div className="px-3 pb-2 text-xs text-md-on-surface-var">არცერთი აქცია ამ ფილტრით</div>}
                 {g.map(r => (
-                  <button key={r.ticker} onClick={() => setSelected(r.ticker)}
+                  <button key={`${r.ticker}-${r.step}`} onClick={() => setSelected(r.ticker)}
                     className={`block w-full text-left px-3 py-1.5 border-b border-white/5 hover:bg-white/5 ${r.ticker === selected ? 'bg-white/10' : ''}`}>
                     <div className="flex items-baseline gap-2 text-sm">
                       <span className="font-bold text-md-on-surface">{r.ticker}</span>
-                      <span className="text-xs text-md-on-surface">{r.move != null ? pct(Math.round(r.move)) : `მოცულობა ${r.volx}×`}{r.hve ? ' · HVE' : ''}</span>
+                      <span className="text-xs text-md-on-surface">{r.step === 5 ? '' : r.move != null ? pct(Math.round(r.move)) : `მოცულობა ${r.volx}×`}{r.hve ? ' · HVE' : ''}</span>
                       <span className="ml-auto text-xs text-md-on-surface-var">${px(r.close)}</span>
                     </div>
                     {r.line != null && <div className="text-xs text-md-on-surface">ხაზი <b>{px(r.line)}</b> · სტოპი <b>{px(r.stop)}</b> · რისკი {r.risk_pct}%</div>}
-                    {r.one && <div className="text-xs text-md-on-surface">① {dm(r.one)} → ② {dm(r.two)}{r.step === 4 ? ` → ③ → ④ ${dm(r.date)}` : r.step === 3 ? ` → ③ ${dm(r.date)}` : ''}</div>}
+                    {r.step === 5 && <div className="text-xs text-md-on-surface">დაკარგული დონე <b>{px(r.level)}</b> · {side > 0 ? 'გაყიდვის' : 'ყიდვის'} ბარი {dm(r.big)}</div>}
+                    {r.step !== 5 && r.one && <div className="text-xs text-md-on-surface">① {dm(r.one)} → ② {dm(r.two)}{r.step === 4 ? ` → ③ → ④ ${dm(r.date)}` : r.step === 3 ? ` → ③ ${dm(r.date)}` : ''}</div>}
                     <div className="text-xs text-md-on-surface-var">{status(r)}{r.report ? ` · ანგარიში ≈ ${r.report}` : ''}{r.seam ? ' · ⚠ შესაძლოა სპლიტი' : ''}</div>
                   </button>
                 ))}
