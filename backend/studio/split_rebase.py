@@ -107,6 +107,53 @@ def seam_from_overlap(stored: dict, fetched: list):
     return f, (pts[k][0] if k < len(pts) else None)
 
 
+SMALL_LOG = math.log(1.02)
+SMALL_OVERLAP = 5
+HOLE_DAYS = 60
+
+
+def small_seam(stored: dict, fetched: list):
+    """(2026-12-28, user ✅) the steps under 20 % that seam_from_overlap leaves alone: stock dividends (CBSH 1.05, VABK 1.08), spin-offs (FDX 1.226 is
+    already over the line, APTV 1.155 is not). Same reading of the overlap, far tighter: the ratio must be ONE number on every old-basis day
+    (0.2 % + cent rounding), on at least SMALL_OVERLAP days, and five times larger than that tolerance; the newer days must agree with the
+    vendor to the same tolerance. Real moves, late prints and thin quotes differ from day to day and never pass. Returns (f, seam_date | None) or None."""
+    pts = []
+    for b in fetched or []:
+        d = str(b.get("date", ""))[:10]; sc = stored.get(d)
+        try:
+            fc = float(b.get("close"))
+        except (TypeError, ValueError):
+            continue
+        if sc and fc and sc > 0 and fc > 0:
+            pts.append((d, sc / fc, .002 + .0051 / min(sc, fc)))
+    pts.sort()
+    k = len(pts)
+    while k > 0 and abs(pts[k - 1][1] - 1) <= pts[k - 1][2]:
+        k -= 1
+    old = pts[:k]
+    if len(old) < SMALL_OVERLAP:
+        return None
+    f = sorted(q for _, q, _ in old)[k // 2]
+    lg = abs(math.log(f))
+    if not SMALL_LOG <= lg < MIN_LOG or lg < 5 * max(t for *_, t in old) or any(abs(q / f - 1) > t for _, q, t in old):
+        return None
+    x = f if f > 1 else 1 / f                                                 # 1.0499 → 1.05
+    if abs(x - round(x, 3)) < 4e-4:
+        x = round(x, 3)
+    return (x if f > 1 else 1 / x), (pts[k][0] if k < len(pts) else None)
+
+
+def small_scope(conn, ticker: str, universe: str, seam_date: str) -> dict:
+    """what a small rebase may touch: first_date = first bar after the last hole of > HOLE_DAYS (a reused symbol keeps its old company's prices),
+    universe = only this one when another universe of the ticker stores other closes on the last days before the seam (OPAD, TJGC)"""
+    d = [r[0] for r in conn.execute("SELECT DISTINCT CAST(date AS DATE) FROM bars WHERE ticker = ? AND date < CAST(? AS DATE) ORDER BY 1", [ticker, seam_date]).fetchall()]
+    first = next((str(b) for a, b in zip(d[-2::-1], d[:0:-1]) if (b - a).days > HOLE_DAYS), None)
+    since = str(d[-20] if len(d) >= 20 else d[0]) if d else "1900-01-01"
+    odd = conn.execute("""SELECT count(*) FROM (SELECT date FROM bars WHERE ticker = ? AND date >= CAST(? AS DATE) AND date < CAST(? AS DATE)
+                          GROUP BY date HAVING max(close) > min(close) * 1.005)""", [ticker, since, seam_date]).fetchone()[0]
+    return {"first_date": first, "universe": universe if odd else None}
+
+
 def snap_factor(f: float, tol: float = 0.03) -> float:
     """snap a measured factor to an exact split ratio n or 1/n (any integer n ≥ 2; 1:9, 1:13, 1:35 exist) when within tol;
     otherwise keep the measured value (3:2 = 1.5 and similar stay as measured)."""

@@ -358,12 +358,15 @@ def incremental_delta_refresh(
                 stored_tail: dict[str, dict] = {}
                 for tk_, d_, c_ in tail:
                     stored_tail.setdefault(tk_, {})[str(d_)[:10]] = float(c_) if c_ is not None else None
-                heal = []
+                heal, small_heal = [], set()
                 for tk_ in tickers:
                     if tk_ in _rebased_today:
                         continue
                     # 2026-11-30: rounding-tolerant + two-regime (catches a seam ALREADY in the store, e.g. SNDK 8:1 on 11-20)
                     res_ = _SR.seam_from_overlap(stored_tail.get(tk_, {}), _bar_cache.get(tk_, []))
+                    small_ = res_ is None                                      # 2026-12-28: steps under 20 %, a much tighter test
+                    if small_:
+                        res_ = _SR.small_seam(stored_tail.get(tk_, {}), _bar_cache.get(tk_, []))
                     if res_ is None:
                         continue
                     f_, seam_d = res_
@@ -372,7 +375,9 @@ def incremental_delta_refresh(
                         newer = sorted(str(b.get("date", ""))[:10] for b in _bar_cache.get(tk_, [])
                                        if str(b.get("date", ""))[:10] > last_d)
                         seam_d = newer[0] if newer else (_date.fromisoformat(last_d) + timedelta(days=1)).isoformat()
-                    heal.append((tk_, seam_d, _SR.snap_factor(f_), True))      # measured on the stored bars themselves
+                    if small_:
+                        small_heal.add(tk_)
+                    heal.append((tk_, seam_d, f_ if small_ else _SR.snap_factor(f_), True))      # measured on the stored bars themselves
                 # 2026-12-07: + reverse splits ON RECORD whose step is still stored — the overlap check misses two seams in
                 # one window (WHLR), a name that stopped updating (INM) and sub-penny tails (RCT, YFOR); 99 had piled up.
                 try:
@@ -399,8 +404,10 @@ def incremental_delta_refresh(
                     conn_h = get_conn(read_only=False)
                     try:
                         for tk_, seam_d, f_, meas_ in heal:
-                            out_ = _SR.rebase(conn_h, tk_, seam_d, f_, source=f"nightly_selfheal:{universe}", measured=meas_)
-                            _rebased_today.add(tk_)
+                            scope_ = _SR.small_scope(conn_h, tk_, universe, seam_d) if tk_ in small_heal and meas_ else {}
+                            out_ = _SR.rebase(conn_h, tk_, seam_d, f_, source=f"nightly_selfheal:{universe}", measured=meas_, **scope_)
+                            if not scope_.get("universe"):                     # one universe only: the others are still checked on their own bars
+                                _rebased_today.add(tk_)
                             overall.setdefault("split_rebased", []).append(out_)
                         conn_h.commit()
                     finally:
