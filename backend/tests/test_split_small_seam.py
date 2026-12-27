@@ -1,6 +1,7 @@
 """2026-12-28: price steps under 20 % (stock dividends, spin-offs) are healed by the nightly; real moves and other companies' bars are not touched."""
 from datetime import date, timedelta
 import duckdb
+from studio import split_rebase as SR
 from studio.split_rebase import rebase, seam_from_overlap, small_scope, small_seam
 
 D = [str(date(2026, 11, 2) + timedelta(days=i)) for i in range(12)]
@@ -44,3 +45,15 @@ def test_scope_old_company_and_a_universe_that_is_right():
     assert abs(c.execute("SELECT max(close) FROM bars").fetchone()[0] - max(P)) < 1e-9
     c = db([bar("nasdaq", d, p * 1.05) for d, p in zip(D, P)] + [bar("russell2k", d, p) for d, p in zip(D, P)])
     assert small_scope(c, "X", "nasdaq", "2026-11-14") == {"first_date": None, "universe": "nasdaq"}
+
+
+def test_the_record_decides_the_exact_ratio(tmp_path):
+    import pandas as pd
+    p = str(tmp_path / "r.parquet")
+    pd.DataFrame([("ZBAO", "2026-10-12", 50.0), ("ZBAO", "2026-12-22", 30.0), ("LABT", "2026-12-07", 17.5), ("CRWD", "2026-07-02", .25)],
+                 columns=["ticker", "d", "k"]).to_parquet(p)
+    r = lambda *a: SR.record_factor(*a, ref_path=p)
+    assert SR.snap_factor(1 / 48.3) == 1 / 48 and r("ZBAO", "2026-10-12", 1 / 48.3) == 1 / 50        # cents hid the true 50:1
+    assert r("LABT", "2026-12-04", 1 / 18.1) == 1 / 17.5 and r("CRWD", "2026-07-02", 4.03) == 4.0
+    assert r("ZBAO", "2026-11-10", 1 / 48.3) is None and r("ZBAO", "2026-12-22", 1 / 48.3) is None    # another day / another ratio
+    assert r("AAPL", "2026-10-12", 2.0) is None and SR.record_factor("ZBAO", "2026-10-12", .02, ref_path=str(tmp_path / "no")) is None

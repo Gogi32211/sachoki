@@ -164,6 +164,24 @@ def snap_factor(f: float, tol: float = 0.03) -> float:
     return f
 
 
+def record_factor(ticker: str, seam_date: str, f: float, ref_path: str | None = None, days: int = 5, tol: float = 0.08):
+    """(2026-12-28) the exact ratio of a measured split: 1 / k of the ONE split on record within `days` of the seam when it lies within `tol`
+    of the measured f, else None (the caller snaps to the nearest integer). The measurement comes from closes stored to the cent, so above
+    ~15:1 the nearest integer was often the wrong one: ZBAO 48 (50), LABT 18 (17.5), JDZG 21 (20), SLXN 25 (24) left 3-5 % steps behind."""
+    try:
+        R = _record_frame(ref_path or REF_PATH)
+        if R is None or R.empty:
+            return None
+        R = R[(R.ticker == str(ticker).upper()) & (R.k > 0)]
+        d0 = date.fromisoformat(str(seam_date)[:10])
+        ks = {float(k) for d, k in zip(R.d, R.k) if abs((date.fromisoformat(str(d)[:10]) - d0).days) <= days}
+    except Exception:
+        log.exception("record_factor: %s (non-fatal)", ticker)
+        return None
+    ks = [k for k in ks if abs(f * k - 1) <= tol]
+    return 1.0 / ks[0] if len(ks) == 1 else None
+
+
 def already_applied(conn, ticker: str, seam_date: str) -> bool:
     ensure_log(conn)
     return conn.execute("SELECT count(*) FROM split_rebase_log WHERE ticker = ? AND seam_date = CAST(? AS DATE)",

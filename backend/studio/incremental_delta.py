@@ -377,7 +377,7 @@ def incremental_delta_refresh(
                         seam_d = newer[0] if newer else (_date.fromisoformat(last_d) + timedelta(days=1)).isoformat()
                     if small_:
                         small_heal.add(tk_)
-                    heal.append((tk_, seam_d, f_ if small_ else _SR.snap_factor(f_), True))      # measured on the stored bars themselves
+                    heal.append((tk_, seam_d, f_ if small_ else _SR.record_factor(tk_, seam_d, f_) or _SR.snap_factor(f_), True))      # measured on the stored bars themselves
                 # 2026-12-07: + reverse splits ON RECORD whose step is still stored — the overlap check misses two seams in
                 # one window (WHLR), a name that stopped updating (INM) and sub-penny tails (RCT, YFOR); 99 had piled up.
                 try:
