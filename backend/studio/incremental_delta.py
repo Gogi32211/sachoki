@@ -372,7 +372,7 @@ def incremental_delta_refresh(
                         newer = sorted(str(b.get("date", ""))[:10] for b in _bar_cache.get(tk_, [])
                                        if str(b.get("date", ""))[:10] > last_d)
                         seam_d = newer[0] if newer else (_date.fromisoformat(last_d) + timedelta(days=1)).isoformat()
-                    heal.append((tk_, seam_d, _SR.snap_factor(f_)))
+                    heal.append((tk_, seam_d, _SR.snap_factor(f_), True))      # measured on the stored bars themselves
                 # 2026-12-07: + reverse splits ON RECORD whose step is still stored — the overlap check misses two seams in
                 # one window (WHLR), a name that stopped updating (INM) and sub-penny tails (RCT, YFOR); 99 had piled up.
                 try:
@@ -391,15 +391,15 @@ def incremental_delta_refresh(
                                         tk_, seam_d, f_, conf_, _g)
                             overall.setdefault("split_record_skipped", []).append((tk_, seam_d, f_, conf_))
                             continue
-                        heal.append((tk_, seam_d, f_))
+                        heal.append((tk_, seam_d, f_, False))
                 except Exception as e:
                     log.exception("split self-heal: record check failed for %s (non-fatal)", universe)
                     errors.append({"stage": "split_selfheal_record", "error": str(e)[:300]})
                 if heal:
                     conn_h = get_conn(read_only=False)
                     try:
-                        for tk_, seam_d, f_ in heal:
-                            out_ = _SR.rebase(conn_h, tk_, seam_d, f_, source=f"nightly_selfheal:{universe}")
+                        for tk_, seam_d, f_, meas_ in heal:
+                            out_ = _SR.rebase(conn_h, tk_, seam_d, f_, source=f"nightly_selfheal:{universe}", measured=meas_)
                             _rebased_today.add(tk_)
                             overall.setdefault("split_rebased", []).append(out_)
                         conn_h.commit()

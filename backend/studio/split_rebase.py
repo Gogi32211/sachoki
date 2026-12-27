@@ -123,42 +123,51 @@ def already_applied(conn, ticker: str, seam_date: str) -> bool:
                         [ticker, seam_date]).fetchone()[0] > 0
 
 
-def rebase(conn, ticker: str, seam_date: str, factor: float, source: str) -> dict:
+def rebase(conn, ticker: str, seam_date: str, factor: float, source: str, measured: bool = False,
+           first_date: str | None = None, universe: str | None = None) -> dict:
     """Divide prices / multiply volume of every row of `ticker` (all universes) dated BEFORE seam_date by `factor`
-    (f = old / new basis), clear the forward labels that cross the seam, log it. Idempotent per (ticker, seam_date)."""
+    (f = old / new basis), clear the forward labels that cross the seam, log it. Idempotent per (ticker, seam_date).
+
+    measured=True (2026-12-27): the caller has just measured the step on the stored rows against the vendor's series, so a seam
+    that is already in the log may be rebased AGAIN. Without it a wrong rebase could never be taken back: VRAX 12-14 (the vendor
+    showed a 1:4 split that night and withdrew it) and LAB 12-07 stayed 4x / 0.5x although every later fetch disagreed.
+    first_date: rows older than this are left alone (a reused symbol: PARA <= 2025-08 is Paramount, another company).
+    universe: only this universe's rows (OPAD, TJGC: the nasdaq rows were on the old basis, the russell2k rows were right)."""
     ensure_log(conn)
     seam_date = str(seam_date)[:10]
     if not (factor and factor > 0) or abs(math.log(factor)) < 1e-6:
         return {"ticker": ticker, "skipped": "factor 1"}
-    if already_applied(conn, ticker, seam_date):
+    if not measured and already_applied(conn, ticker, seam_date):
         return {"ticker": ticker, "skipped": "already applied"}
     f = float(factor)
     sets = ", ".join(f"{c} = {c} / {f!r}" for c in PRICE_COLS)
-    n = conn.execute(f"SELECT count(*) FROM bars WHERE ticker = ? AND date < CAST(? AS DATE)", [ticker, seam_date]).fetchone()[0]
-    conn.execute(f"UPDATE bars SET {sets}, volume = CAST(round(volume * {f!r}) AS BIGINT) "
-                 f"WHERE ticker = ? AND date < CAST(? AS DATE)", [ticker, seam_date])
-    lo = (date.fromisoformat(seam_date) - timedelta(days=LABEL_DAYS)).isoformat()
+    lo0 = str(first_date)[:10] if first_date else "1900-01-01"
+    where = "WHERE ticker = ? AND date < CAST(? AS DATE) AND date >= CAST(? AS DATE)" + (" AND universe = ?" if universe else "")
+    tail = [universe] if universe else []
+    args = [ticker, seam_date, lo0] + tail
+    n = conn.execute(f"SELECT count(*) FROM bars {where}", args).fetchone()[0]
+    conn.execute(f"UPDATE bars SET {sets}, volume = CAST(round(volume * {f!r}) AS BIGINT) {where}", args)
+    lo = max((date.fromisoformat(seam_date) - timedelta(days=LABEL_DAYS)).isoformat(), lo0)
     have = set(conn.execute("DESCRIBE bars").fetchdf()["column_name"])
     lab = [c for c in LABEL_COLS if c in have]
     nl = 0
     if lab:
-        nl = conn.execute("SELECT count(*) FROM bars WHERE ticker = ? AND date >= CAST(? AS DATE) AND date < CAST(? AS DATE)",
-                          [ticker, lo, seam_date]).fetchone()[0]
-        conn.execute(f"UPDATE bars SET {', '.join(c + ' = NULL' for c in lab)} "
-                     f"WHERE ticker = ? AND date >= CAST(? AS DATE) AND date < CAST(? AS DATE)", [ticker, lo, seam_date])
+        args = [ticker, seam_date, lo] + tail
+        nl = conn.execute(f"SELECT count(*) FROM bars {where}", args).fetchone()[0]
+        conn.execute(f"UPDATE bars SET {', '.join(c + ' = NULL' for c in lab)} {where}", args)
     conn.execute("INSERT INTO split_rebase_log VALUES (?, CAST(? AS DATE), ?, ?, ?, ?, ?)",
                  [ticker, seam_date, f, int(n), int(nl), source, datetime.now(timezone.utc).replace(tzinfo=None)])
     log.warning("split_rebase: %s seam %s factor %.6g → %d rows rebased, %d labels cleared (%s)", ticker, seam_date, f, n, nl, source)
     return {"ticker": ticker, "seam_date": seam_date, "factor": f, "rows": int(n), "labels_cleared": int(nl)}
 
 
-def stored_gap(conn, ticker: str, seam_date: str) -> float | None:
+def stored_gap(conn, ticker: str, seam_date: str, universe: str | None = None) -> float | None:
     """open on seam_date / close of the stored bar before it (one row per date) — the step a rebase must remove."""
-    r = conn.execute("""WITH d AS (SELECT CAST(date AS DATE) d, any_value(open) o, any_value(close) c FROM bars
-                                   WHERE ticker = ? GROUP BY 1)
+    r = conn.execute(f"""WITH d AS (SELECT CAST(date AS DATE) d, any_value(open) o, any_value(close) c FROM bars
+                                   WHERE ticker = ? {"AND universe = ?" if universe else ""} GROUP BY 1)
                         SELECT (SELECT o FROM d WHERE d = CAST(? AS DATE)),
                                (SELECT c FROM d WHERE d < CAST(? AS DATE) ORDER BY d DESC LIMIT 1)""",
-                     [ticker, seam_date, seam_date]).fetchone()
+                     [ticker] + ([universe] if universe else []) + [seam_date, seam_date]).fetchone()
     if not r or not r[0] or not r[1]:
         return None
     return float(r[0]) / float(r[1])
@@ -281,19 +290,24 @@ def repair_from_csv(conn, path: str, source: str = "split_seam_audit_1d") -> dic
     """One-time repair. CSV columns ticker, date (first bar on the new basis), factor (old / new basis) and expect_gap (the
     REAL open/prev-close move that day on one basis — from the research stitched frame; 1.0 when unknown). Seams are applied
     newest first; each is re-checked on the stored bars right before it is applied (stored gap × factor must be within 7 % of
-    expect_gap), so a seam fixed in the meantime — or a real gap mislabelled — is skipped, never rebased twice."""
+    expect_gap), so a seam fixed in the meantime — or a real gap mislabelled — is skipped, never rebased twice.
+    Optional columns (2026-12-27): measured = 1 → factor and expect_gap come from the vendor's own series, the seam may already
+    be in the log (taking back a wrong rebase); first_date = leave older rows alone (reused symbol);
+    universe = only that universe's rows."""
     import pandas as pd
     S = pd.read_csv(path).drop_duplicates(["ticker", "date"]).sort_values("date", ascending=False)
     done, skipped = [], []
     for r in S.itertuples():
         f = float(r.factor)
         eg = float(getattr(r, "expect_gap", 1.0) or 1.0)
-        g = stored_gap(conn, r.ticker, r.date)
+        txt = lambda k: v if isinstance(v := getattr(r, k, None), str) and v else None          # empty CSV cell = NaN
+        g = stored_gap(conn, r.ticker, r.date, txt("universe"))
         if g is None:
             skipped.append((r.ticker, r.date, "no bars")); continue
         if abs(g * f / eg - 1) > 0.07:
             skipped.append((r.ticker, r.date, f"step gone or factor off (stored gap {g:.4f}, f {f:.4g}, real {eg:.4f})")); continue
-        out = rebase(conn, r.ticker, r.date, f, source)
+        out = rebase(conn, r.ticker, r.date, f, source, measured=str(getattr(r, "measured", 0)) in ("1", "1.0", "True"),
+                     first_date=txt("first_date"), universe=txt("universe"))
         if out.get("skipped"):
             skipped.append((r.ticker, r.date, out["skipped"]))
         else:
