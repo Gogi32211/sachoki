@@ -822,6 +822,7 @@ export default function CodeCandleChart({
         const d = r.date ?? r.Datetime ?? r.Date
         if (!d) return null
         if (intra) {
+          if (typeof d === 'number') return d          // epoch seconds
           const ms = new Date(String(d).replace(' ', 'T')).getTime()
           return isNaN(ms) ? null : Math.floor(ms / 1000)
         }
@@ -1602,7 +1603,8 @@ export default function CodeCandleChart({
     for (const s of ovlSeriesRef.current) { try { chart.removeSeries(s) } catch {} }
     ovlSeriesRef.current = []
     if (!chart || !overlayLines?.length) return
-    const tk = (d) => isIntradayTf(tf) ? Math.floor(Date.parse(String(d).replace(' ', 'T').slice(0, 19) + 'Z') / 1000) : String(d).slice(0, 10)
+    // the Superchart's intraday bars already carry epoch seconds (parsing them as text gave NaN and an 'Invalid Date' axis, 2026-12-27)
+    const tk = (d) => typeof d === 'number' ? d : isIntradayTf(tf) ? Math.floor(Date.parse(String(d).replace(' ', 'T').slice(0, 19) + 'Z') / 1000) : String(d).slice(0, 10)
     for (const ln of overlayLines) {
       const pts = (ln.points || []).map(p => ({ time: tk(p.time), value: p.value }))
       if (pts.length < 2 || pts[0].time === pts[pts.length - 1].time) continue

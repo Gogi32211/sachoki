@@ -335,7 +335,7 @@ def _retest(o, h, l, c, atr, s, put, P=STRICT):
         lv = keep
         if hit and i >= 60:                                                   # same warm-up as every other mark
             y, j, k, _ = hit
-            put(i, "R→S" if s > 0 else "S→R", f"დონე {s * y:.2f}: {'წინააღმდეგობა' if s > 0 else 'საყრდენი'} {i - j} ბარის წინ, გარღვევა {i - k} ბარის წინ")
+            put(i, "R→S" if s > 0 else "S→R", f"დონე {s * y:.2f}: {'წინააღმდეგობა' if s > 0 else 'საყრდენი'} {i - j} ბარის წინ, გარღვევა {i - k} ბარის წინ", dict(at=[s * y], back=i - j))
 
 
 def _fib(o, h, l, c, atr, s, put, P=STRICT):
@@ -351,7 +351,8 @@ def _fib(o, h, l, c, atr, s, put, P=STRICT):
             continue
         back = (h[p] - l[p:i + 1].min()) / leg
         if P["lo"] <= back <= P["hi"]:
-            put(i, "FIB61" + ("" if s > 0 else "↓"), f"ტალღა {s * l[q]:.2f} → {s * h[p]:.2f}, უკუსვლა {100 * back:.0f} %, 61.8 % = {s * (h[p] - .618 * leg):.2f}")
+            put(i, "FIB61" + ("" if s > 0 else "↓"), f"ტალღა {s * l[q]:.2f} → {s * h[p]:.2f}, უკუსვლა {100 * back:.0f} %, 61.8 % = {s * (h[p] - .618 * leg):.2f}",
+                dict(at=[s * (h[p] - .5 * leg), s * (h[p] - .618 * leg)], back=i - p))
 
 
 def _hand(h, l, c, v, atr, deep, s, put):

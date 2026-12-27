@@ -77,6 +77,11 @@ const chainNow = (r, tf, test) => { const c = r.st_chain?.[tf]; return !!c && te
 // 〽️ EW (2026-12-11): r.ew = {"1d" | "1w": {d ↑/↓, w 1-5/A/B/C, nx HH/HL/LH/LL, ok decided, p %, guess, inv, since, age}}
 const ewIs = (r, tf, test) => { const e = r.ew?.[tf]; return !!e && test(e) }
 const ewChip = (e) => e ? `${e.d}${e.w}${e.hg ? '⌛' : ''}·${e.nx}${e.ok ? '✓' : e.guess ? '?' : ''}${!e.ok && e.p != null ? ` ${e.p}%` : ''}` : ''
+// F·P filters: a mark (any = all of them, P = P1-P3) on this side within the last n bars; r.fp = ["P1↑ 0", ...]
+const fpHit = (r, code, side, n) => (r.fp ?? []).some(x => {
+  const [k, age] = x.split(' ')
+  return k.endsWith(side) && (code === 'any' || (code === 'P' ? k[0] === 'P' : k.slice(0, -1) === code)) && Number(age) < (n || 1)
+})
 export const SIG_GROUPS = [
   // ── ★ COMPOSITE setups (backtested edge, 8M-bar fwd-return analysis) ──────
   //   Vol-Bull   = bias_up + volume spike (V×5/V×10)            → ~66-69% fwd_10d win
@@ -679,6 +684,31 @@ export const SIG_GROUPS = [
   // 2026-11-29 (user DAC/ADSK): bar 1 upper-wick rejection (wick ≥ 50 %, body ≤ 35 %, ≥ 0.5 ATR) → bar 2 green, body ≥ 60 % and ≥ 0.4 ATR,
   //    close > bar 1 high, on the scan date (backend/wick2.py attach_latest). UPWICK_RECLAIM_V1 (0.8/0.7 version) 0/2 → display only.
   { key: '_uwr', label: '⤒R — upper-wick rejection, then a green bar closing above it', cls: 'text-emerald-300', noV4: true, custom: r => !!r.uwr },
+  { divider: true, label: '🚩 F·P — Focus 1-2-3-4 და Pullback P1-P3 (1D · N = ბოლო რამდენ დღეში · მხოლოდ ადგილის აღნიშვნა)' },
+  // 2026-12-27 (user "ultra screeneris parametrebshic daamate es yvelaferi filtraciistvis"): the Superchart F·P row, r.fp = ["P1↑ 0", "3↓ 4"] (mark, age in
+  //    bars) from backend/step_row.py attach_latest, nightly. Display only: 20 days later ≈ any day (P1↑ +0.58 %, any +0.46), ↓ marks are no shorts.
+  { key: '_fp_any_up', label: 'ANY↑ — ნებისმიერი', cls: 'text-yellow-300 font-semibold', noV4: true, custom: (r, n) => fpHit(r, 'any', '↑', n) },
+  { key: '_fp_1_up', label: '1↑ — დიდი მოცულობა', cls: 'text-yellow-300', noV4: true, custom: (r, n) => fpHit(r, '1', '↑', n) },
+  { key: '_fp_2_up', label: '2↑ — სწრაფი, დიდი მოძრაობა', cls: 'text-yellow-300', noV4: true, custom: (r, n) => fpHit(r, '2', '↑', n) },
+  { key: '_fp_3_up', label: '3↑ — ვიწრო პაუზა დაიწყო', cls: 'text-yellow-300', noV4: true, custom: (r, n) => fpHit(r, '3', '↑', n) },
+  { key: '_fp_4_up', label: '4↑ — პაუზის გარღვევა მოცულობით', cls: 'text-yellow-300', noV4: true, custom: (r, n) => fpHit(r, '4', '↑', n) },
+  { key: '_fp_4w_up', label: '4?↑ — პაუზის გარღვევა სუსტი მოცულობით', cls: 'text-yellow-300', noV4: true, custom: (r, n) => fpHit(r, '4?', '↑', n) },
+  { key: '_fp_fail_up', label: '↺↑ — დიდი მოცულობის დონე დაიკარგა, შესაძლო შემობრუნება', cls: 'text-yellow-300', noV4: true, custom: (r, n) => fpHit(r, '↺', '↑', n) },
+  { key: '_fp_p_up', label: 'ANY P↑ — P1, P2 ან P3', cls: 'text-teal-300 font-semibold', noV4: true, custom: (r, n) => fpHit(r, 'P', '↑', n) },
+  { key: '_fp_p1_up', label: 'P1↑ — უკუსვლა EMA20–50-ს შორის და დაბრუნება', cls: 'text-teal-300', noV4: true, custom: (r, n) => fpHit(r, 'P1', '↑', n) },
+  { key: '_fp_p2_up', label: 'P2↑ — გარღვეული დონე, დაბრუნება და ჩაქუჩი', cls: 'text-teal-300', noV4: true, custom: (r, n) => fpHit(r, 'P2', '↑', n) },
+  { key: '_fp_p3_up', label: 'P3↑ — ფიბონაჩის 50–61.8 % და შთანთქმა', cls: 'text-teal-300', noV4: true, custom: (r, n) => fpHit(r, 'P3', '↑', n) },
+  { key: '_fp_any_dn', label: 'ANY↓ — ნებისმიერი', cls: 'text-rose-300 font-semibold', noV4: true, custom: (r, n) => fpHit(r, 'any', '↓', n) },
+  { key: '_fp_1_dn', label: '1↓ — დიდი მოცულობა', cls: 'text-rose-300', noV4: true, custom: (r, n) => fpHit(r, '1', '↓', n) },
+  { key: '_fp_2_dn', label: '2↓ — სწრაფი, დიდი მოძრაობა', cls: 'text-rose-300', noV4: true, custom: (r, n) => fpHit(r, '2', '↓', n) },
+  { key: '_fp_3_dn', label: '3↓ — ვიწრო პაუზა დაიწყო', cls: 'text-rose-300', noV4: true, custom: (r, n) => fpHit(r, '3', '↓', n) },
+  { key: '_fp_4_dn', label: '4↓ — პაუზის გარღვევა მოცულობით', cls: 'text-rose-300', noV4: true, custom: (r, n) => fpHit(r, '4', '↓', n) },
+  { key: '_fp_4w_dn', label: '4?↓ — პაუზის გარღვევა სუსტი მოცულობით', cls: 'text-rose-300', noV4: true, custom: (r, n) => fpHit(r, '4?', '↓', n) },
+  { key: '_fp_fail_dn', label: '↺↓ — დიდი მოცულობის დონე დაიკარგა, შესაძლო შემობრუნება', cls: 'text-rose-300', noV4: true, custom: (r, n) => fpHit(r, '↺', '↓', n) },
+  { key: '_fp_p_dn', label: 'ANY P↓ — P1, P2 ან P3', cls: 'text-orange-300 font-semibold', noV4: true, custom: (r, n) => fpHit(r, 'P', '↓', n) },
+  { key: '_fp_p1_dn', label: 'P1↓ — უკუსვლა EMA20–50-ს შორის და დაბრუნება', cls: 'text-orange-300', noV4: true, custom: (r, n) => fpHit(r, 'P1', '↓', n) },
+  { key: '_fp_p2_dn', label: 'P2↓ — გარღვეული დონე, დაბრუნება და ჩაქუჩი', cls: 'text-orange-300', noV4: true, custom: (r, n) => fpHit(r, 'P2', '↓', n) },
+  { key: '_fp_p3_dn', label: 'P3↓ — ფიბონაჩის 50–61.8 % და შთანთქმა', cls: 'text-orange-300', noV4: true, custom: (r, n) => fpHit(r, 'P3', '↓', n) },
   { divider: true, label: '🅡 RITA (latest bar · user Pine, display only)' },
   { key: '_rita_base', label: 'A · BASE — base range starts a cycle', cls: 'text-cyan-300', noV4: true, custom: r => (r.rita ?? []).includes('BASE') },
   { key: '_rita_comp', label: 'A · COMP — D EMA9/20/50 compressed in the base', cls: 'text-blue-300', noV4: true, custom: r => (r.rita ?? []).includes('COMP') },
@@ -1665,7 +1695,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','ew3','ewa','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','fp','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','ew3','ewa','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
   'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
@@ -2792,7 +2822,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
-      'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew', 'ew3', 'ewa',
+      'fp', 'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew', 'ew3', 'ewa',
       'uwr', 'uwr_w1', 'uwr_b2',
       'row_a', 'row_b', 'row_c', 'row_ad', 'row_bd', 'row_cd',
       'rc_date', 'rc_h1', 'rc_h4',

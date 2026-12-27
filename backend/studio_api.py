@@ -933,6 +933,11 @@ def _ultra_from_db(req: UltraDBScanRequest):
             _ritl(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db rita attach skipped", exc_info=True)
+        try:                    # F·P (2026-12-27, user): Focus 1-2-3-4 and Pullback P1-P3 of the last 10 days (step_row.py, nightly file)
+            from step_row import attach_latest as _fpl
+            _fpl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-from-db step row attach skipped", exc_info=True)
         try:                    # 🧩 STRUCT marks of the scan date (struct_signals.py, nightly store)
             from struct_signals import attach_latest as _stl
             _stl(result.get("results") or [])
@@ -1023,6 +1028,11 @@ def ultra_preview(req: UltraDBScanRequest):
             _ritl(result.get("results") or [])
         except Exception:
             log.debug("ultra-preview rita attach skipped", exc_info=True)
+        try:                    # F·P (2026-12-27, user): Focus 1-2-3-4 and Pullback P1-P3 of the last 10 days (step_row.py, nightly file)
+            from step_row import attach_latest as _fpl
+            _fpl(result.get("results") or [])
+        except Exception:
+            log.debug("ultra-preview step row attach skipped", exc_info=True)
         try:                    # 🧩 STRUCT marks of the scan date (struct_signals.py, nightly store)
             from struct_signals import attach_latest as _stl
             _stl(result.get("results") or [])

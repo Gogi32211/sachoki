@@ -453,14 +453,18 @@ const SETUP_MARKS = {
   'E200✗': [-1, 'E200✓ შებრუნებული — ფასი EMA200-ის ქვემოთ დამკვიდრდა: 10 დღე ზედიზედ ქვემოთ დაიხურა, ამ დღეებში გამოჩნდა GAP↓, სუსტი RS და შებრუნებული PREP და EMA200-ს მინიმუმ 2 ATR-ით მოშორდა. 2004–2026: შემდეგ 60 დღეს ქვემოთ დარჩა 57 %, სხვებიდან 40 %. შორტი საშუალოდ წაგებიანი იყო'],
   '25%✓↓': [-1, '25 %-იანი ხაზი შებრუნებული (წინა მინიმუმს პლუს წინა სანთლის სიმაღლის მეოთხედი): ამ სანთლის ფასი ხაზს ზემოთ არ ასულა'],
 }
-// 🚩 "Focus on one setup" (2026-12-26, user "rame nishani chartze da superchartis tableshi"): the four steps carry the same number in the
-// EDGE row, on the candles and on the 🚩 Focus page
-const FOCUS_STEP = { 'VOL-IN': ['①', 1], 'RUN↑': ['②', 1], TIGHT: ['③', 1], FLAG: ['④', 1], 'VOL-IN↓': ['①', -1], 'RUN↓': ['②', -1], 'TIGHT↓': ['③', -1], 'FLAG↓': ['④', -1],
-  'VOL-FAIL↑': ['↺', 1], 'VOL-FAIL↓': ['↺', -1] }        // the volume bar of ① lost its level (2026-12-27, user "Semotrialebis dasawyisi"): an arrow in the circle
-// F·P row: what each mark is (backend/step_row.py)
+// an on / off switch of the chart that is remembered between visits (on by default)
+function useStoredFlag(key) {
+  const [on, setOn] = useState(() => { try { return localStorage.getItem(key) !== '0' } catch { return true } })
+  useEffect(() => { try { localStorage.setItem(key, on ? '1' : '0') } catch { /* private mode */ } }, [key, on])
+  return [on, setOn]
+}
+
+// F·P row (backend/step_row.py): the four Focus steps carry the same number in the row, on the candles and on the 🚩 Focus page.
+// STEP_NAME = the up / down name of a Focus mark in SETUP_MARKS (its rule text); they stay off the EDGE row (2026-12-27, user: not twice)
+const STEP_NAME = { 1: ['VOL-IN', 'VOL-IN↓'], 2: ['RUN↑', 'RUN↓'], 3: ['TIGHT', 'TIGHT↓'], 4: ['FLAG', 'FLAG↓'], '4?': ['FLAG', 'FLAG↓'], '↺': ['VOL-FAIL↑', 'VOL-FAIL↓'] }
+const FOCUS_MARKS = new Set(Object.values(STEP_NAME).flat())
 const STEP_ROW = {
-  1: 'Focus 1: დიდი მოცულობა', 2: 'Focus 2: სწრაფი, დიდი მოძრაობა', 3: 'Focus 3: ვიწრო პაუზა (პირველი ბარი)', 4: 'Focus 4: პაუზის გარღვევა',
-  '4?': 'Focus 4?: პაუზის გარღვევა სუსტი მოცულობით', '↺': 'Focus ↺: დიდი მოცულობის ბარმა თავისი დონე დაკარგა, შესაძლო შემობრუნების დასაწყისი',
   P1: 'P1: უკუსვლა EMA20-სა და EMA50-ს შორის და დაბრუნება', P2: 'P2: გარღვეული დონე, უკან დაბრუნება და ჩაქუჩი', P3: 'P3: უკუსვლა ფიბონაჩის 50–61.8 %-ის ზონასთან და შთანთქმა',
 }
 const _UB_DEPTH = ['EMA9+20', 'EMA50', 'EMA89/200']
@@ -1497,7 +1501,7 @@ const ROWS = [
       const fly = b.fly_fresh && f.length ? [`✦${f[0]}`, ...f.slice(1)] : f
       // BYY / SYY / NYY (2026-11-23, user): in-zone P89 follow-through ≤ 3 bars — backend/zone_p89_yy.py, own field b.zyy, display only
       // Kell cycle / QM / VCP (2026-12-25, user): named chart setups — backend/setup_marks.py, own field b.setup_marks, display only
-      return [...fly, ...(b.edges ?? []), ...(b.zyy ?? []), ...(b.setup_marks ?? [])]   // FLY leads whenever the bar has one
+      return [...fly, ...(b.edges ?? []), ...(b.zyy ?? []), ...(b.setup_marks ?? []).filter(k => !FOCUS_MARKS.has(k))]   // FLY leads whenever the bar has one
     },
     // ↺ (WEEKLY_CTX_V1 C, 2026-10-24): this setup ALREADY fired on the previous week's WEEKLY bar → the daily fire is
     // late: −0.67 pp vs other fires (VERIFY 2024-26, every year); the Brain sizes it ×0.8 (gate_wk_repeat).
@@ -1545,10 +1549,7 @@ const ROWS = [
         ? `EDGE🟢 premium combo: ${s} + same-bar 🟢REV (validated 2026-07-20 — QZC +2.69% med+ · D+L1 +3.46% TRAIN+ · RTB +2.04% 6/6yr · P55 +1.89%)`
         : `Edge-board setup fired on this bar: ${s} (edge_replay mask — identical to the backtest)`
     },
-    chipLabel: (s) => FOCUS_STEP[s] ? `${FOCUS_STEP[s][0]}${s}` : s,
-    chipCls: (s, b) => FOCUS_STEP[s]
-      ? (FOCUS_STEP[s][1] > 0 ? 'bg-yellow-950 text-yellow-200 font-semibold' : 'bg-rose-950 text-rose-100 font-semibold')
-      : SETUP_MARKS[s]
+    chipCls: (s, b) => SETUP_MARKS[s]
       ? (SETUP_MARKS[s][0] > 0 ? 'bg-cyan-950 text-cyan-200' : 'bg-rose-950 text-rose-200')
       : s === 'BYY'
       ? 'bg-sky-900 text-sky-200 ring-1 ring-sky-500/50'
@@ -1583,7 +1584,8 @@ const ROWS = [
     getSigs: (b) => (b.step_row ?? []).map(([n, side]) => n + (side > 0 ? '↑' : '↓')),
     sigTitle: (s, b) => {
       const [n, , info] = (b?.step_row ?? []).find(([k, side]) => k + (side > 0 ? '↑' : '↓') === s) ?? []
-      return n ? `${STEP_ROW[n]}${s.endsWith('↓') ? ' — შებრუნებული, ვარდნის მხარე' : ''}\n${info}\nმხოლოდ ადგილის აღნიშვნაა, სიგნალი არ არის. ჩანს იმ ბარზე, რომლის დახურვაზეც შესრულდა.` : ''
+      const down = s.endsWith('↓')
+      return n ? `${STEP_NAME[n] ? SETUP_MARKS[STEP_NAME[n][down ? 1 : 0]][1] : STEP_ROW[n] + (down ? ' — შებრუნებული, ვარდნის მხარე' : '')}\n${info}\nმხოლოდ ადგილის აღნიშვნაა, სიგნალი არ არის. ჩანს იმ ბარზე, რომლის დახურვაზეც შესრულდა.` : ''
     },
     chipCls: (s) => 'font-bold ' + (s[0] === 'P'
       ? (s.endsWith('↑') ? 'bg-teal-950 text-teal-200' : 'bg-orange-950 text-orange-200')
@@ -3384,7 +3386,8 @@ export default function SuperchartPanel({
   }, [bars, trFrame])
   // 🚩 Focus setup on the candles: ①②③④ at the bars where the steps completed; during ③ the entry line (solid) and the stop (dashed),
   // each bar at the value known on that bar (the first ③ covers its own five pause bars)
-  const [focusOn, setFocusOn] = useState(true)
+  const [focusOn, setFocusOn] = useStoredFlag('superchart_focus')
+  const [pullOn, setPullOn] = useStoredFlag('superchart_pullback')
   const focus = useMemo(() => {
     const marks = [], lines = []              // a hollow ④ = the line broke on weak volume; the chain stays open for a full one
     if (!focusOn) return { marks, lines }
@@ -3425,10 +3428,25 @@ export default function SuperchartPanel({
     marks.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0))
     return { marks, lines }
   }, [bars, focusOn, barKey])
+  // Pullback P1 P2 P3 on the candles (2026-12-27, user): teal under the bar = up, orange above it = down; P2 with its old level (solid),
+  // P3 with the 50 and 61.8 % lines (dotted)
+  const pull = useMemo(() => {
+    const marks = [], lines = []
+    if (!pullOn) return { marks, lines }
+    bars.forEach((b, i) => (b.step_row ?? []).forEach(([n, side, , lv]) => {
+      if (n[0] !== 'P') return
+      const color = side > 0 ? '#2dd4bf' : '#fb923c'
+      marks.push({ time: barKey(b.date), price: side > 0 ? b.low : b.high, below: side > 0, n, color })
+      if (lv && i > 0) for (const y of lv.at)
+        lines.push({ points: [{ time: bars[Math.max(0, i - lv.back)].date, value: y }, { time: b.date, value: y }], color, width: 2, style: n === 'P2' ? 0 : 1 })
+    }))
+    return { marks, lines }
+  }, [bars, pullOn, barKey])
+  const stepMarks = useMemo(() => [...focus.marks, ...pull.marks].sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0)), [focus, pull])
   const chartOverlay = useMemo(() => {
-    const all = [...(furieOverlay || []), ...trOverlay, ...focus.lines]
+    const all = [...(furieOverlay || []), ...trOverlay, ...focus.lines, ...pull.lines]
     return all.length ? all : null
-  }, [furieOverlay, trOverlay, focus])
+  }, [furieOverlay, trOverlay, focus, pull])
   const onChartBarClick = useCallback(k => {
     let i = bars.findIndex(b => barKey(b.date) === k)
     if (i < 0 && isIntraday && typeof k === 'number') {          // the two feeds may stamp a bar differently
@@ -4481,6 +4499,8 @@ export default function SuperchartPanel({
           className={`px-1.5 py-0.5 rounded border ${furieOn ? 'border-violet-700 text-violet-200' : 'border-slate-700 text-slate-500'}`}>〰 FURIE მრუდები {furieOn ? 'ჩართ.' : 'გამორთ.'}</button>
         <button onClick={() => setFocusOn(v => !v)} title="🚩 Focus setup — ① დიდი მოცულობა · ② სწრაფი დიდი ზრდა · ③ ვიწრო პაუზა · ④ გარღვევა (სავსე წრე = მოცულობით, ცარიელი = სუსტი მოცულობით). ყვითელი = ზრდა, ვარდისფერი = ვარდნა. ③-ზე მთლიანი ხაზი = შესვლა, წყვეტილი = სტოპი"
           className={`px-1.5 py-0.5 rounded border ${focusOn ? 'border-yellow-700 text-yellow-200' : 'border-slate-700 text-slate-500'}`}>🚩 Focus ①②③④ {focusOn ? 'ჩართ.' : 'გამორთ.'}</button>
+        <button onClick={() => setPullOn(v => !v)} title="Pullback — P1 უკუსვლა EMA20-სა და EMA50-ს შორის და დაბრუნება · P2 გარღვეული დონე, უკან დაბრუნება და ჩაქუჩი (უწყვეტი ხაზი = დონე) · P3 უკუსვლა ფიბონაჩის ზონასთან და შთანთქმა (წერტილოვანი ხაზები = 50 % და 61.8 %). ფირუზისფერი სანთლის ქვემოთ = ზრდა, ნარინჯისფერი ზემოთ = ვარდნა. ადგილის აღნიშვნაა, სიგნალი არ არის."
+          className={`px-1.5 py-0.5 rounded border ${pullOn ? 'border-teal-700 text-teal-200' : 'border-slate-700 text-slate-500'}`}>Pullback P1 P2 P3 {pullOn ? 'ჩართ.' : 'გამორთ.'}</button>
       </div>
       {(() => {
         const ex = chartExtra && ticker === initialTicker && tf === initialTf ? chartExtra : null
@@ -4492,7 +4512,7 @@ export default function SuperchartPanel({
             clouds={exC?.length ? [...(cloud.clouds || []), ...exC] : cloud.clouds}
             cloudMarks={exM?.length ? [...(cloud.marks || []), ...exM] : cloud.marks} cloudMin={cloud.min || 0}
             noteMarks={exN?.length ? [...(u64Marks || []), ...exN] : u64Marks}
-            stepMarks={focus.marks}
+            stepMarks={stepMarks}
             tradeMarkers={initialTrade && initialTrade.ticker === ticker ? initialTrade : null} {...exRest} />
         )
       })()}

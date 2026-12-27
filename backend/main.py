@@ -2635,7 +2635,11 @@ def api_signals(ticker: str, tf: str = "1d", bars: int = 150):
         wlnbb = compute_wlnbb(df)
         scores = score_bars(sigs["sig_id"], wlnbb)
         out   = df.join(sigs).join(wlnbb).join(scores)
-        return _df_to_records(out)
+        rows  = _df_to_records(out)
+        if tf in ("4h", "1h", "30m", "15m"):          # epoch seconds, as in api_bar_signals: the day alone left ONE candle per day on the chart (2026-12-27)
+            for r, t in zip(rows, out.index):
+                r["date"] = int(t.timestamp())
+        return rows
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -10103,6 +10107,11 @@ def api_ultra_scan_results(
                     _ritl(results)
                 except Exception:
                     log.debug("ultra rita attach skipped", exc_info=True)
+                try:                    # F·P: Focus 1-2-3-4 and Pullback P1-P3 of the last 10 days (step_row.py, nightly file)
+                    from step_row import attach_latest as _fpl
+                    _fpl(results)
+                except Exception:
+                    log.debug("ultra step row attach skipped", exc_info=True)
                 try:                    # 🧩 STRUCT marks of the scan date (data/struct_signals.parquet, nightly)
                     from struct_signals import attach_latest as _stl
                     _stl(results)
