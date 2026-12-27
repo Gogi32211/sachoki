@@ -1187,5 +1187,34 @@
   "verify": null,
   "wealth": 0.002136,
   "minutes": 1.6
+ },
+ {
+  "at": "2026-12-27 22:11",
+  "study": "ar_044_continuing_overreaction",
+  "name": "AR_044_CONTINUING_OVERREACTION",
+  "idea_id": "I070",
+  "question": "Holding past 12-month return fixed, does the trend in return-signed dollar volume (continuing overreaction CO, 12 months, one-month gap) rank next-60-bar Book excess: top decile (rising buying conviction) out-performs, bottom decile (rising selling conviction) under-performs?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_CO_UP": "STOP",
+   "H2_CO_DOWN": "STOP"
+  },
+  "mine": {
+   "H1_CO_UP": {
+    "delta": -0.406,
+    "p_block": 0.9908,
+    "years_sign": "3/9",
+    "n": 411889
+   },
+   "H2_CO_DOWN": {
+    "delta": -0.091,
+    "p_block": 0.28234,
+    "years_sign": "5/9",
+    "n": 420723
+   }
+  },
+  "verify": null,
+  "wealth": 0.002136,
+  "minutes": 1.8
  }
 ]
