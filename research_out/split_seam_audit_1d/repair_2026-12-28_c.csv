@@ -1,0 +1,4 @@
+ticker,date,factor,expect_gap,measured,first_date,universe
+QNME,2026-12-18,1.0404,0.9787,1,,
+MEGL,2026-12-16,1.0201,0.9296,1,,
+AUUD,2026-11-23,1.0144402463640598,0.9689,1,,
