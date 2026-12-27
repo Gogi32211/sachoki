@@ -7,7 +7,10 @@ weekly zone. 1W only, finished weeks only. Rules, all known at the close of the 
 Not the 📦 BOX row (backend/box_range.py: a 40-bar high base, 15-35 % wide) and not the long bases of ai_journal/bases.py (15+ weeks on 1W).
 
 2026-12-28 (user): own BOX7 row under F·P on 1W and 1D (on 1D at the last session of the week), CSV columns, Ultra filters (attach_latest).
-DISPLAY ONLY (b["setup_marks"], b["box7"], never b["edges"]): Edge filters, the Brain and scores do not see it.
+2026-12-28 (user "BOX7-is magvari 1D taimfreimzec"): DBOX7, the same rule on seven DAILY bars, 1D only: b["dbox7"], own row, frame, CSV, Ultra filters.
+  Measured 2004-26 ($8+, $10M+ a day): 254,189 zones, 6.3 per stock and year, 4.6 % wide, broken after 3 days (median), 53 % upwards. Ten days after the
+  next open: DBOX↑ +0.11 %, DBOX↓ +0.38 %, any day +0.20 %; against any stock of the same day -0.03 / +0.03; +10 % within ten days 13 % (any day 16 %).
+DISPLAY ONLY (b["setup_marks"], b["box7"], b["dbox7"], never b["edges"]): Edge filters, the Brain and scores do not see it.
 Measured 2004-26 on all stocks ($8+, $10M+ a day): 51,154 zones, 1.3 per stock and year, half of them broken within 3 weeks, 55 % upwards (32 % when the
 close stands at the bottom of the frame, 75 % at the top). Eight weeks after the next open: BOX↑ +0.18 %, BOX↓ +0.84 %, any week +0.90 %; BOX↑ minus any
 stock of the same week -0.17, better in 13 of 23 years. RGTI (+77 %) and AMD (+90 %) are the tail: 5 % of BOX↑ rise 30 % within eight weeks. A watch list, not an entry."""
@@ -31,6 +34,7 @@ _TTL = 600
 _LOCK = threading.Lock()
 KEEP_WEEKS = 10                                                               # the Ultra filters look back up to N = 10 finished weeks
 LATEST: dict = {}
+DAY_BARS = 900                                                                # DBOX7 in the nightly file: as many daily bars as the 1D chart loads
 FILE_LATEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "week_box_latest.json")
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "week_box_list.json")    # built in the nightly update
 
@@ -139,6 +143,31 @@ def attach_daily(result: list, df: pd.DataFrame) -> None:
             b["box7"] = w["box7"][:4] + [str(z + pd.Timedelta(days=1) if z.dayofweek == 6 else z)[:10]]      # the Monday of the first week
 
 
+def day_over(day, now=None) -> bool:
+    """has the session of `day` closed?"""
+    now = now or pd.Timestamp.now(tz="UTC")
+    last_session(day)                                                         # loads the calendar
+    cal = _CACHE["cal"]
+    return not cal.is_session(str(day)[:10]) or now >= cal.session_close(str(day)[:10])
+
+
+def attach_day_box(result: list, df: pd.DataFrame) -> None:
+    """1D: b["dbox7"] = [low, high, days, 0 inside / 1 / -1 broken, first day], the BOX7 rule on daily bars; df = ALL loaded daily bars"""
+    if not result or df is None or not len(df):
+        return
+    if not day_over(df.index[-1]):                                            # a running day can still close anywhere
+        df = df.iloc[:-1]
+    d = [str(x)[:10] for x in df.index]
+    at = {str(b.get("date"))[:10]: b for b in result}
+    for z in zones(df["high"], df["low"], df["close"]):
+        for k in range(z["i"], (len(d) - 1 if z["j"] is None else z["j"]) + 1):
+            b = at.get(d[k])
+            if b is not None:
+                L, H = z["edges"][min(k - z["i"], len(z["edges"]) - 1)]
+                out = k == z["j"]
+                b["dbox7"] = [round(L, 4), round(H, 4), k - z["s"] + (0 if out else 1), z["d"] if out else 0, d[z["s"]]]
+
+
 def _weekly(min_price: float):
     """(newest session, is its week complete, weekly bars of every stock that traded that day), from the 1D database"""
     from ai_journal.db import get_analytics_conn
@@ -153,11 +182,34 @@ def _weekly(min_price: float):
     return day, day >= last_session(day), df
 
 
+def _daily(day: str) -> pd.DataFrame:
+    """the last DAY_BARS daily bars of every stock that traded on `day`"""
+    from ai_journal.db import get_analytics_conn
+    with get_analytics_conn() as con:
+        return con.execute("""
+            WITH u AS (SELECT ticker, min(universe) u FROM bars WHERE universe <> 'index' AND date = CAST(? AS DATE) AND close > 0 GROUP BY 1)
+            SELECT b.ticker, b.high AS h, b.low AS l, b.close AS c FROM bars b JOIN u ON u.ticker = b.ticker AND u.u = b.universe
+            WHERE b.close > 0 AND b.date >= CAST(? AS DATE) - INTERVAL 1400 DAY
+            QUALIFY row_number() OVER (PARTITION BY b.ticker ORDER BY b.date DESC) <= ? ORDER BY b.ticker, b.date""", [day, day, DAY_BARS]).df()
+
+
 def build_latest() -> dict:
     """data/week_box_latest.json for the Ultra filters: every live stock, no price or volume limit. rows[ticker] = [low, high, weeks, side, ago, last close]:
-    side 0 = the zone still holds, 1 / -1 = closed above / below it `ago` finished weeks before the newest finished one"""
-    t0, rows = time.time(), {}
+    side 0 = the zone still holds, 1 / -1 = closed above / below it `ago` finished weeks before the newest finished one; days = the same for DBOX7"""
+    t0 = time.time()
     day, done, df = _weekly(0)
+    rows, scanned = _newest(df, done)
+    days, _ = _newest(_daily(day), True)
+    res = {"date": day, "done": bool(done), "scanned": scanned, "rows": rows, "days": days, "secs": round(time.time() - t0, 1)}
+    with open(FILE_LATEST + ".tmp", "w") as f:
+        json.dump(res, f)
+    os.replace(FILE_LATEST + ".tmp", FILE_LATEST)
+    return res
+
+
+def _newest(df: pd.DataFrame, done: bool):
+    """({ticker: its newest zone, if it holds or broke within KEEP_WEEKS bars}, stocks scanned)"""
+    rows = {}
     tick = df.ticker.to_numpy()
     cut = np.flatnonzero(np.r_[True, tick[1:] != tick[:-1], True])
     H, L, C = (df[k].to_numpy(float) for k in "hlc")
@@ -171,16 +223,12 @@ def build_latest() -> dict:
         if ago < KEEP_WEEKS:
             lo, hi = z["edges"][-1]
             rows[tick[a]] = [round(float(lo), 4), round(float(hi), 4), int((n if z["j"] is None else z["j"]) - z["s"]), z["d"], int(ago), round(float(C[b - 1]), 4)]
-    res = {"date": day, "done": bool(done), "scanned": len(cut) - 1, "rows": rows, "secs": round(time.time() - t0, 1)}
-    with open(FILE_LATEST + ".tmp", "w") as f:
-        json.dump(res, f)
-    os.replace(FILE_LATEST + ".tmp", FILE_LATEST)
-    return res
+    return rows, len(cut) - 1
 
 
 def attach_latest(results: list) -> list:
     """Ultra rows: box7 = "IN" (+ "▲" / "▼" when the price stands outside while the week is still running) or "BOX↑ 2" / "BOX↓ 0" (finished weeks ago), and
-    box7_low / box7_high / box7_weeks. Only rows of the file's own date or of the next session: an old zone is not today's."""
+    box7_low / box7_high / box7_weeks; dbox7, dbox7_low / _high / _days = the same for the daily zone ("DBOX↑ 2" = two sessions ago). Only rows of the file's own date or of the next session: an old zone is not today's."""
     from step_row import _next_session
     try:
         m = os.path.getmtime(FILE_LATEST)
@@ -195,17 +243,20 @@ def attach_latest(results: list) -> list:
     except Exception:                                                         # beyond the calendar: only the exact date counts
         after = None
     for r in results:
-        x = LATEST["rows"].get((r.get("ticker") or "").upper())
+        t = (r.get("ticker") or "").upper()
         sd = str(r.get("scan_date") or r.get("vol15_date") or "")[:10] or day
-        if not x or sd not in (day, after):
+        if sd not in (day, after):
             continue
-        lo, hi, weeks, side, ago, close = x
-        if side:
-            mark = f"{UP if side > 0 else DN} {ago}"
-        else:
-            p = r.get("last_price") or r.get("close") or close
-            mark = "IN" + ("▲" if p > hi else "▼" if p < lo else "")
-        r.update(box7=mark, box7_low=lo, box7_high=hi, box7_weeks=weeks)
+        for key, name, unit, x in (("box7", "BOX", "weeks", LATEST["rows"].get(t)), ("dbox7", "DBOX", "days", LATEST.get("days", {}).get(t))):
+            if not x:
+                continue
+            lo, hi, bars, side, ago, close = x
+            if side:
+                mark = f"{name}{'↑' if side > 0 else '↓'} {ago}"
+            else:
+                p = r.get("last_price") or r.get("close") or close
+                mark = "IN" + ("▲" if p > hi else "▼" if p < lo else "")
+            r.update({key: mark, f"{key}_low": lo, f"{key}_high": hi, f"{key}_{unit}": bars})
     return results
 
 
@@ -279,4 +330,4 @@ if __name__ == "__main__":
     r = scan()
     print(f"BOX7 list {r['as_of']}: {r['count']} stocks of {r['scanned']}, computed in {r['secs']} s")
     x = build_latest()
-    print(f"BOX7 for the Ultra filters {x['date']}: {len(x['rows'])} of {x['scanned']} stocks, {x['secs']} s")
+    print(f"BOX7 / DBOX7 for the Ultra filters {x['date']}: {len(x['rows'])} / {len(x['days'])} of {x['scanned']} stocks, {x['secs']} s")

@@ -472,6 +472,13 @@ const FOCUS_MARKS = new Set(Object.values(STEP_NAME).flat())
 // BOX7 row (backend/week_box.py): b.box7 = [low, high, weeks, 0 inside / 1 above / -1 below, first day]; weeks 8, 9 ... are the bare number
 const BOX7_MARKS = new Set(['BOX7', 'BOX↑', 'BOX↓'])
 const box7Mark = (b) => !b.box7 ? '' : b.box7[3] > 0 ? 'BOX↑' : b.box7[3] < 0 ? 'BOX↓' : b.box7[2] === 7 ? 'BOX7' : String(b.box7[2])
+// DBOX7 row, 1D only: the same rule on seven daily bars; b.dbox7 = [low, high, days, 0 / 1 / -1, first day]
+const dbox7Mark = (b) => !b.dbox7 ? '' : b.dbox7[3] > 0 ? 'DBOX↑' : b.dbox7[3] < 0 ? 'DBOX↓' : b.dbox7[2] === 7 ? 'DBOX7' : String(b.dbox7[2])
+const DBOX7_RULE = {
+  DBOX7: 'DBOX7 — ფასი 7 დღეა ვიწრო ზონაში დგას: დახურვები 0.95 ATR-ში, მთელი ზონა მაქსიმუმ 1.7 ATR (დღიური ზონა). მიმართულებას არ აჩვენებს',
+  'DBOX↑': 'DBOX↑ — პირველი დღიური დახურვა DBOX7 ზონის ზემოთ. 2004–2026: 10 დღეში საშუალოდ +0.1 %, ჩვეულებრივ დღეს +0.2 %',
+  'DBOX↓': 'DBOX↓ — პირველი დღიური დახურვა DBOX7 ზონის ქვემოთ. 2004–2026: 10 დღეში საშუალოდ +0.4 %, ჩვეულებრივ დღეს +0.2 %',
+}
 const STEP_ROW = {
   P1: 'P1: უკუსვლა EMA20-სა და EMA50-ს შორის და დაბრუნება', P2: 'P2: გარღვეული დონე, უკან დაბრუნება და ჩაქუჩი', P3: 'P3: უკუსვლა ფიბონაჩის 50–61.8 %-ის ზონასთან და შთანთქმა',
 }
@@ -1611,6 +1618,19 @@ const ROWS = [
       return `${rule}\nზონა ${lo.toFixed(2)}–${hi.toFixed(2)} (${Math.round(100 * (hi / lo - 1))} % სიგანე), ${w} კვირა\nმხოლოდ ადგილის აღნიშვნაა, სიგნალი არ არის. ჩანს 1W-ზე და 1D-ზე (კვირის ბოლო დღეს).`
     },
     chipCls: (s) => 'font-bold ' + (s === 'BOX↑' ? 'bg-cyan-950 text-cyan-200' : s === 'BOX↓' ? 'bg-rose-950 text-rose-200' : 'bg-amber-950 text-amber-200'),
+  },
+  {
+    // DBOX7 (2026-12-28, user "BOX7-is magvari 1D taimfreimzec"): seven daily bars in a narrow zone and the close out of it, 1D only. Display only.
+    key: 'dbox7row',
+    label: 'DBOX7',
+    getSigs: (b) => b.dbox7 ? [dbox7Mark(b)] : [],
+    sigTitle: (s, b) => {
+      const [lo, hi, n] = b?.dbox7 ?? []
+      if (lo == null) return ''
+      const rule = DBOX7_RULE[s] ?? `ფასი ისევ DBOX7 ზონაშია, უკვე ${n} დღე`
+      return `${rule}\nზონა ${lo.toFixed(2)}–${hi.toFixed(2)} (${(100 * (hi / lo - 1)).toFixed(1)} % სიგანე), ${n} დღე\nმხოლოდ ადგილის აღნიშვნაა, სიგნალი არ არის.`
+    },
+    chipCls: (s) => 'font-bold ' + (s === 'DBOX↑' ? 'bg-cyan-950 text-cyan-200' : s === 'DBOX↓' ? 'bg-rose-950 text-rose-200' : 'bg-sky-950 text-sky-200'),
   },
   {
     // 🎚 ROW SCORES A / B / C (2026-11-29, user: "sami score unda gavaketot axali A, B, C da yvela signali shesabamisi qulebit sheva"):
@@ -3410,6 +3430,7 @@ export default function SuperchartPanel({
   const [focusOn, setFocusOn] = useStoredFlag('superchart_focus')
   const [pullOn, setPullOn] = useStoredFlag('superchart_pullback')
   const [box7On, setBox7On] = useStoredFlag('superchart_box7')
+  const [dbox7On, setDbox7On] = useStoredFlag('superchart_dbox7')
   const focus = useMemo(() => {
     const marks = [], lines = []              // a hollow ④ = the line broke on weak volume; the chain stays open for a full one
     if (!focusOn) return { marks, lines }
@@ -3464,32 +3485,35 @@ export default function SuperchartPanel({
     }))
     return { marks, lines }
   }, [bars, pullOn, barKey])
-  // BOX7 frame on 1W and 1D (2026-12-27, user): top and bottom of the narrow zone from its first week to the week that closes out of it; after the
+  // BOX7 (amber, 1W and 1D) and DBOX7 (light blue, 1D) frames (2026-12-27 / 28, user): top and bottom of the narrow zone from its first week to the week that closes out of it; after the
   // seventh week every point is the edge known at that week's close
   const box7Lines = useMemo(() => {
     const out = []
-    if (!box7On || (tf !== '1w' && tf !== '1d')) return out
     const day = (b) => String(b.date).slice(0, 10)
-    let zone = []                                              // the bars that carry this zone (1D: one per week)
-    const draw = () => {
-      if (!zone.length) return
-      const first = zone[0].box7, back = bars.findIndex(b => day(b) >= first[4])
-      for (const k of [0, 1]) {
-        const pts = zone.map(x => ({ time: x.date, value: x.box7[k] }))
-        if (back >= 0 && day(bars[back]) < day(zone[0])) pts.unshift({ time: bars[back].date, value: first[k] })
-        if (pts.length > 1) out.push({ points: pts, color: '#fbbf24', width: 2, style: 0 })
+    const frames = (key, color) => {
+      let zone = []                                              // the bars that carry this zone (1D: one per week)
+      const draw = () => {
+        if (!zone.length) return
+        const first = zone[0][key], back = bars.findIndex(b => day(b) >= first[4])
+        for (const k of [0, 1]) {
+          const pts = zone.map(x => ({ time: x.date, value: x[key][k] }))
+          if (back >= 0 && day(bars[back]) < day(zone[0])) pts.unshift({ time: bars[back].date, value: first[k] })
+          if (pts.length > 1) out.push({ points: pts, color, width: 2, style: 0 })
+        }
+        zone = []
       }
-      zone = []
+      bars.forEach(b => {
+        if (!b[key]) return
+        if (zone.length && zone[0][key][4] !== b[key][4]) draw()
+        zone.push(b)
+        if (b[key][3] !== 0) draw()
+      })
+      draw()
     }
-    bars.forEach(b => {
-      if (!b.box7) return
-      if (zone.length && zone[0].box7[4] !== b.box7[4]) draw()
-      zone.push(b)
-      if (b.box7[3] !== 0) draw()
-    })
-    draw()
+    if (box7On && (tf === '1w' || tf === '1d')) frames('box7', '#fbbf24')
+    if (dbox7On && tf === '1d') frames('dbox7', '#7dd3fc')
     return out
-  }, [bars, box7On, tf])
+  }, [bars, box7On, dbox7On, tf])
   // right after a ticker / timeframe switch the bars are still the previous chart's: their marks and lines would mix two time axes
   const barsReady = barsOf === `${ticker}|${tf}`
   const stepMarks = useMemo(() => {
@@ -3955,7 +3979,7 @@ export default function SuperchartPanel({
       'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
-      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'FOCUS_PB', 'BOX7', 'BOX7_WEEKS', 'BOX7_LOW', 'BOX7_HIGH', 'POC', 'POC_SIDE', 'POC_DIST', 'EMA20_DEG', 'EMA50_DEG', 'EMA200_DEG', 'EMA_TURN', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
+      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'FOCUS_PB', 'BOX7', 'BOX7_WEEKS', 'BOX7_LOW', 'BOX7_HIGH', 'DBOX7', 'DBOX7_DAYS', 'DBOX7_LOW', 'DBOX7_HIGH', 'POC', 'POC_SIDE', 'POC_DIST', 'EMA20_DEG', 'EMA50_DEG', 'EMA200_DEG', 'EMA_TURN', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
       'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
@@ -4282,6 +4306,10 @@ export default function SuperchartPanel({
       b.box7?.[2] ?? '',
       b.box7?.[0] ?? '',
       b.box7?.[1] ?? '',
+      !b.dbox7 ? '' : b.dbox7[3] || b.dbox7[2] === 7 ? dbox7Mark(b) : 'IN',
+      b.dbox7?.[2] ?? '',
+      b.dbox7?.[0] ?? '',
+      b.dbox7?.[1] ?? '',
       b.poc ?? '',
       b.poc_side ?? '',
       b.poc_dist ?? '',
@@ -4561,6 +4589,8 @@ export default function SuperchartPanel({
           className={`px-1.5 py-0.5 rounded border ${pullOn ? 'border-teal-700 text-teal-200' : 'border-slate-700 text-slate-500'}`}>Pullback P1 P2 P3 {pullOn ? 'ჩართ.' : 'გამორთ.'}</button>
         {(tf === '1w' || tf === '1d') && <button onClick={() => setBox7On(v => !v)} title="BOX7 — ვიწრო ზონის ჩარჩო: 7 ან მეტი კვირა ერთ ვიწრო ზონაში. ნიშნები BOX7, BOX↑ და BOX↓ ცხრილის BOX7 ხაზშია. მხოლოდ ადგილის აღნიშვნაა, არა სიგნალი"
           className={`px-1.5 py-0.5 rounded border ${box7On ? 'border-amber-700 text-amber-200' : 'border-slate-700 text-slate-500'}`}>BOX7 ჩარჩო {box7On ? 'ჩართ.' : 'გამორთ.'}</button>}
+        {tf === '1d' && <button onClick={() => setDbox7On(v => !v)} title="DBOX7 — დღიური ვიწრო ზონის ჩარჩო: 7 ან მეტი დღე ერთ ვიწრო ზონაში. ნიშნები DBOX7, DBOX↑ და DBOX↓ ცხრილის DBOX7 ხაზშია. მხოლოდ ადგილის აღნიშვნაა, არა სიგნალი"
+          className={`px-1.5 py-0.5 rounded border ${dbox7On ? 'border-sky-700 text-sky-200' : 'border-slate-700 text-slate-500'}`}>DBOX7 ჩარჩო {dbox7On ? 'ჩართ.' : 'გამორთ.'}</button>}
       </div>
       {(() => {
         const ex = chartExtra && ticker === initialTicker && tf === initialTf ? chartExtra : null

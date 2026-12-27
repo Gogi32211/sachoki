@@ -83,7 +83,7 @@ const fpHit = (r, code, side, n) => (r.fp ?? []).some(x => {
   return k.endsWith(side) && (code === 'any' || (code === 'P' ? k[0] === 'P' : k.slice(0, -1) === code)) && Number(age) < (n || 1)
 })
 // BOX7 filters: r.box7 = "IN" / "IN▲" / "IN▼" / "BOX↑ 2" (finished weeks ago); N counts weeks here
-const boxHit = (r, side, n) => { const [k, ago] = String(r.box7 ?? '').split(' '); return k === 'BOX' + side && Number(ago) < (n || 1) }
+const boxHit = (r, side, n, key = 'box7', name = 'BOX') => { const [k, ago] = String(r[key] ?? '').split(' '); return k === name + side && Number(ago) < (n || 1) }
 export const SIG_GROUPS = [
   // ── ★ COMPOSITE setups (backtested edge, 8M-bar fwd-return analysis) ──────
   //   Vol-Bull   = bias_up + volume spike (V×5/V×10)            → ~66-69% fwd_10d win
@@ -719,6 +719,13 @@ export const SIG_GROUPS = [
   { key: '_box7_now_dn', label: 'BOX7▼ — ფასი ზონის ქვემოთაა, კვირა ჯერ არ დახურულა', cls: 'text-rose-300', noV4: true, custom: r => r.box7 === 'IN▼' },
   { key: '_box7_up', label: 'BOX↑ — კვირა დაიხურა ზონის ზემოთ', cls: 'text-cyan-300 font-semibold', noV4: true, custom: (r, n) => boxHit(r, '↑', n) },
   { key: '_box7_dn', label: 'BOX↓ — კვირა დაიხურა ზონის ქვემოთ', cls: 'text-rose-300 font-semibold', noV4: true, custom: (r, n) => boxHit(r, '↓', n) },
+  { divider: true, label: '▭ DBOX7 — ვიწრო ზონა დღიურ ჩარტზე (N = ბოლო რამდენ დღეში · მხოლოდ ადგილის აღნიშვნა)' },
+  // 2026-12-28 (user "BOX7-is magvari 1D taimfreimzec"): the same rule on daily bars, week_box.py. Display only: 10 days after DBOX↑ +0.1 %, any day +0.2 %.
+  { key: '_dbox7_in', label: 'DBOX7 — ფასი ახლა ზონაშია, 7+ დღე', cls: 'text-sky-300 font-semibold', noV4: true, custom: r => r.dbox7 === 'IN' },
+  { key: '_dbox7_now_up', label: 'DBOX7▲ — ფასი ზონის ზემოთაა, დღე ჯერ არ დახურულა', cls: 'text-cyan-300', noV4: true, custom: r => r.dbox7 === 'IN▲' },
+  { key: '_dbox7_now_dn', label: 'DBOX7▼ — ფასი ზონის ქვემოთაა, დღე ჯერ არ დახურულა', cls: 'text-rose-300', noV4: true, custom: r => r.dbox7 === 'IN▼' },
+  { key: '_dbox7_up', label: 'DBOX↑ — დღე დაიხურა ზონის ზემოთ', cls: 'text-cyan-300 font-semibold', noV4: true, custom: (r, n) => boxHit(r, '↑', n, 'dbox7', 'DBOX') },
+  { key: '_dbox7_dn', label: 'DBOX↓ — დღე დაიხურა ზონის ქვემოთ', cls: 'text-rose-300 font-semibold', noV4: true, custom: (r, n) => boxHit(r, '↓', n, 'dbox7', 'DBOX') },
   { divider: true, label: '🅡 RITA (latest bar · user Pine, display only)' },
   { key: '_rita_base', label: 'A · BASE — base range starts a cycle', cls: 'text-cyan-300', noV4: true, custom: r => (r.rita ?? []).includes('BASE') },
   { key: '_rita_comp', label: 'A · COMP — D EMA9/20/50 compressed in the base', cls: 'text-blue-300', noV4: true, custom: r => (r.rita ?? []).includes('COMP') },
@@ -1705,7 +1712,7 @@ const KEEP_ALWAYS = new Set([
   'vol_bucket','data_source',
   'u_sig','dn_sig','u_n','dn_n','ub_early',
   'vol_open_x','vol_close_x','vol_mid_x','vol15_date','vol_close_rel','vol_open_qrel','vol_mid_qrel','turn_pct','turn_base','turn_x','turn_plus','turn_plus_x',
-  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','fp','box7','box7_low','box7_high','box7_weeks','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','ew3','ewa','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
+  'ev_n','ev_ax','ev_partial','pd_bull','pd_bear','pd_seq_date','fp','box7','box7_low','box7_high','box7_weeks','dbox7','dbox7_low','dbox7_high','dbox7_days','rita','rita_date','struct','struct_date','st_chain','spath','spath_t','ew','ew3','ewa','uwr','uwr_date','uwr_w1','uwr_b2','row_a','row_b','row_c','row_ad','row_bd','row_cd','row_date',
   'rc_date','rc_age','rc_h1','rc_h4','rc_wash','rc_wash4',
   'ema20','ema50','ema89','ema200',
   'sector',
@@ -2832,7 +2839,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
-      'fp', 'box7', 'box7_weeks', 'box7_low', 'box7_high', 'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew', 'ew3', 'ewa',
+      'fp', 'box7', 'box7_weeks', 'box7_low', 'box7_high', 'dbox7', 'dbox7_days', 'dbox7_low', 'dbox7_high', 'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew', 'ew3', 'ewa',
       'uwr', 'uwr_w1', 'uwr_b2',
       'row_a', 'row_b', 'row_c', 'row_ad', 'row_bd', 'row_cd',
       'rc_date', 'rc_h1', 'rc_h4',

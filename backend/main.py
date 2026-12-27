@@ -8131,6 +8131,11 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 _wb_daily(result, fetch_ohlcv(ticker, interval="1w", bars=150 + _BAR_SIGNALS_WARMUP))
             except Exception:
                 log.debug("week box daily attach skipped", exc_info=True)
+            try:                                       # DBOX7 / DBOX↑ / DBOX↓ (2026-12-28, user): the same rule on seven daily bars
+                from week_box import attach_day_box as _db_attach
+                _db_attach(result, df)
+            except Exception:
+                log.debug("day box attach skipped", exc_info=True)
         try:                                           # EMA° row (2026-12-26, user): slope of EMA20 / 50 / 200 in degrees + the bar it changes sign
             from ema_angle import attach_bars as _ang_attach
             _ang_attach(result, df)
