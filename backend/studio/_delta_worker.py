@@ -53,6 +53,12 @@ def _split_repair(csv_path: str, universes: list) -> dict:
     out = {"split_repair": rep, "enriched_pairs": enr, "tickers": tks}
     try:
         out["forward_backfill"] = backfill_forward_returns(lookback_days=400)
+        from studio.backfill_fwd import refill_split_labels
+        c = get_conn(read_only=False)
+        try:
+            out["labels_refilled"] = refill_split_labels(c)
+        finally:
+            c.close()
     except Exception as e:
         out["forward_backfill"] = {"error": str(e)[:300]}
     if tks:

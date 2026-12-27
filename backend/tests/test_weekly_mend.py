@@ -39,6 +39,17 @@ def test_finds_the_split_and_the_missing_stock(dbs):
     assert W.mend_list(wk, one) == ([("SPLIT", "nasdaq")], [("NEW", "nasdaq")])
 
 
+def test_finds_a_flat_spin_off_step_but_not_one_odd_week(dbs):
+    one, wk = dbs
+    con = duckdb.connect(wk)
+    upd = "UPDATE bars SET open = open * {m}, high = high * {m}, low = low * {m}, close = close * {m} WHERE ticker = 'OK' AND date {w}"
+    con.execute(upd.format(m=1.2, w="BETWEEN '2021-07-10' AND '2021-07-13'")); con.close()
+    assert [t for t, _ in W.mend_list(wk, one)[0]] == ["SPLIT"]
+    con = duckdb.connect(wk); con.execute(upd.format(m=1 / 1.2, w="BETWEEN '2021-07-10' AND '2021-07-13'"))
+    con.execute(upd.format(m=1.2, w="< '2021-07-20'")); con.close()
+    assert [t for t, _ in W.mend_list(wk, one)[0]] == ["OK", "SPLIT"]
+
+
 def test_older_weeks_and_the_price_guard(dbs):
     o = W.older_weeks("OK", "2021-06-13", dbs[0])
     assert len(o) == 12 and str(o.index[0])[:10] == "2021-06-13"

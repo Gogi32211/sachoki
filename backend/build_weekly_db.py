@@ -139,6 +139,8 @@ def _coerce(df: pd.DataFrame, con) -> pd.DataFrame:
 # the vendor window come from our own 1D bars (same open/close as the stored weeks in 99.9 % of 87,753 weeks).
 FIRST_WEEK = "2021-06-13"
 JUMP = 1.4
+STEP = 1.05                                                                    # smaller steps (spin-offs 1.1-1.4×, FDX 2026-06: 1.226) count when the
+FLAT = 1.01                                                                    # ratio is flat over the 4 weeks before the step and the 4 weeks from it on
 _WEEKS_1D = """SELECT ticker, (date_trunc('week', date) - INTERVAL 1 DAY)::DATE s, arg_min(open, date) o, max(high) h, min(low) l, arg_max(close, date) c,
     sum(volume) v, max(date) last_day FROM (SELECT *, row_number() OVER (PARTITION BY ticker, date ORDER BY universe) r FROM {src} WHERE universe <> 'index'
     AND close > 0 {where}) WHERE r = 1 GROUP BY 1, 2"""
@@ -178,8 +180,11 @@ def mend_list(db_path, one_db=None):
         con.execute(f"ATTACH '{one_db or ONE_DB}' AS a (READ_ONLY)")
         con.execute(f"CREATE TEMP TABLE d AS {_WEEKS_1D.format(src='a.bars', where='')}")
         jump = [r[0] for r in con.execute(f"""WITH j AS (SELECT x.ticker, x.date, x.close / d.c k FROM w.bars x JOIN d ON d.ticker = x.ticker AND d.s = {_SUNDAY}
-            WHERE x.close > 0), g AS (SELECT *, k / lag(k) OVER (PARTITION BY ticker ORDER BY date) q FROM j)
-            SELECT DISTINCT ticker FROM g WHERE q > ? OR q < ? ORDER BY 1""", [JUMP, 1 / JUMP]).fetchall()]
+            WHERE x.close > 0), g AS (SELECT *, k / lag(k) OVER w q, max(k) OVER b / min(k) OVER b sb, count(*) OVER b nb,
+            max(k) OVER a / min(k) OVER a sa, count(*) OVER a na, median(k) OVER b / median(k) OVER a m FROM j WINDOW w AS (PARTITION BY ticker ORDER BY date),
+            b AS (PARTITION BY ticker ORDER BY date ROWS BETWEEN 4 PRECEDING AND 1 PRECEDING), a AS (PARTITION BY ticker ORDER BY date ROWS BETWEEN CURRENT ROW AND 3 FOLLOWING))
+            SELECT DISTINCT ticker FROM g WHERE q > $j OR q < 1 / $j OR (nb = 4 AND na = 4 AND sb < $f AND sa < $f AND (m > $s OR m < 1 / $s)) ORDER BY 1""",
+            {"j": JUMP, "s": STEP, "f": FLAT}).fetchall()]
         new = [r[0] for r in con.execute("""SELECT ticker FROM d GROUP BY 1 HAVING max(last_day) > (SELECT max(last_day) FROM d) - 7
             AND ticker NOT IN (SELECT DISTINCT ticker FROM w.bars) ORDER BY 1""").fetchall()]
         con.execute("USE w")

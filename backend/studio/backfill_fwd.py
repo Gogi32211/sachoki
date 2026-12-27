@@ -26,6 +26,9 @@ log = logging.getLogger(__name__)
 _FWD_NS  = [1, 3, 5, 10, 20, 30, 60, 90]
 _MFE_NS  = [5, 10, 20, 30, 60]
 _MAE_NS  = [5, 10, 20, 30]
+_FLAGS = [("hit_5pct_5d", "mfe_5d  >= 5"), ("hit_10pct_5d", "mfe_5d  >= 10"), ("hit_20pct_5d", "mfe_5d  >= 20"),
+          ("hit_30pct_10d", "mfe_10d >= 30"), ("hit_50pct_20d", "mfe_20d >= 50"), ("hit_2x_60d", "mfe_60d >= 100"),
+          ("drop_10pct_5d", "mae_5d  <= -10"), ("drop_20pct_10d", "mae_10d <= -20"), ("drop_30pct_20d", "mae_20d <= -30")]
 
 
 def _select_exprs() -> str:
@@ -43,6 +46,34 @@ def _select_exprs() -> str:
             f"ROWS BETWEEN 1 FOLLOWING AND {n} FOLLOWING) / close - 1) * 100 AS mae_{n}d"
         )
     return ",\n               ".join(parts)
+
+
+def refill_split_labels(conn) -> dict:
+    """Forward labels a split rebase cleared more than the usual lookback ago (2026-12-27: NEXN seam 2025-02, JAGX 2026-03 stayed
+    NULL because the backfill after a repair reaches back 400 days). Only stocks in split_rebase_log, only their rows inside the
+    cleared window (LABEL_DAYS before the seam) with fwd_5d NULL. Returns {ticker: rows filled}."""
+    from studio.split_rebase import LABEL_DAYS, ensure_log
+    ensure_log(conn)
+    have = set(conn.execute("DESCRIBE bars").fetchdf()["column_name"])
+    cols = [c for c in [f"fwd_{n}d" for n in _FWD_NS] + [f"mfe_{n}d" for n in _MFE_NS] + [f"mae_{n}d" for n in _MAE_NS] if c in have]
+    todo = conn.execute(f"""SELECT DISTINCT b.id, b.ticker FROM bars b JOIN split_rebase_log l ON l.ticker = b.ticker
+                            AND CAST(b.date AS DATE) < l.seam_date AND CAST(b.date AS DATE) >= l.seam_date - {LABEL_DAYS} WHERE b.fwd_5d IS NULL""").fetchdf()
+    if todo.empty:
+        return {}
+    conn.register("todo_ids", todo)
+    try:
+        conn.execute(f"""UPDATE bars AS b SET {', '.join(f'{c} = c.{c}' for c in cols)}
+            FROM (SELECT {_select_exprs()} FROM bars WHERE ticker IN (SELECT ticker FROM todo_ids)
+                  WINDOW w AS (PARTITION BY universe, ticker ORDER BY date)) c
+            WHERE b.id = c.id AND b.id IN (SELECT id FROM todo_ids)""")
+        for col, cond in _FLAGS:
+            if col in have:
+                conn.execute(f"UPDATE bars SET {col} = ({cond}) WHERE id IN (SELECT id FROM todo_ids) AND {cond.split()[0]} IS NOT NULL")
+        r = conn.execute("SELECT ticker, count(*) FROM bars WHERE id IN (SELECT id FROM todo_ids) AND fwd_5d IS NOT NULL GROUP BY 1").fetchall()
+    finally:
+        conn.unregister("todo_ids")
+    conn.commit()
+    return dict(r)
 
 
 def backfill_forward_returns(lookback_days: int = 150) -> dict:
@@ -95,18 +126,7 @@ def backfill_forward_returns(lookback_days: int = 150) -> dict:
         conn.execute(sql)
 
         # derive hit_*/drop_* flags for the rows we just filled
-        flag_updates = [
-            ("hit_5pct_5d",   "mfe_5d  >= 5"),
-            ("hit_10pct_5d",  "mfe_5d  >= 10"),
-            ("hit_20pct_5d",  "mfe_5d  >= 20"),
-            ("hit_30pct_10d", "mfe_10d >= 30"),
-            ("hit_50pct_20d", "mfe_20d >= 50"),
-            ("hit_2x_60d",    "mfe_60d >= 100"),
-            ("drop_10pct_5d", "mae_5d  <= -10"),
-            ("drop_20pct_10d","mae_10d <= -20"),
-            ("drop_30pct_20d","mae_20d <= -30"),
-        ]
-        for col, cond in flag_updates:
+        for col, cond in _FLAGS:
             if col in available:
                 src = cond.split()[0]
                 conn.execute(
