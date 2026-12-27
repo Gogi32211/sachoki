@@ -134,9 +134,10 @@ def _row(t, d, c, v, x, jump) -> dict:
 
 
 def _signature():
+    """what the saved lists were built on: the last day, and how many split repairs the older prices have had (a repair changes only the past)"""
     from ai_journal.db import get_analytics_conn
     with get_analytics_conn() as con:
-        return con.execute("""SELECT date, count(*), round(sum(close), 2), sum(volume) FROM bars WHERE universe <> 'index'
+        return con.execute("""SELECT date, count(*), round(sum(close), 2), sum(volume), (SELECT count(*) FROM split_rebase_log) FROM bars WHERE universe <> 'index'
                               GROUP BY date HAVING count(*) >= 200 ORDER BY date DESC LIMIT 1""").fetchone()
 
 
