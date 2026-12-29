@@ -1,42 +1,20 @@
 {
- "at": "2026-12-29 17:45",
- "studies": 44,
+ "at": "2026-12-29 22:12",
+ "studies": 45,
  "verdicts": {
   "NULL": 10,
-  "STOP": 34
+  "STOP": 35
  },
  "queue": {
-  "done": 44,
+  "done": 45,
   "rejected_by_critic": 23,
   "merged": 1,
-  "queued": 4
+  "queued": 3
  },
  "alpha_wealth": 0.002136,
  "verify_tests": 11,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-24 22:11",
-   "study": "ar_041_stock_merger_s4_acquirer",
-   "name": "AR_041_STOCK_MERGER_S4_ACQUIRER",
-   "idea_id": "I061",
-   "question": "After a listed company registers new shares for a stock-financed merger (form S-4 accompanied by Rule 425 merger communications), does the acquirer's stock, bought at the open after the event close, under-perform the matched opportunity set over the Book 60-bar trade?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_STOCK_ACQUIRER": "STOP"
-   },
-   "mine": {
-    "H1_STOCK_ACQUIRER": {
-     "delta": 1.212,
-     "p_block": 0.96841,
-     "years_sign": "2/9",
-     "n": 358
-    }
-   },
-   "verify": null,
-   "wealth": 0.002136,
-   "minutes": 1.7
-  },
   {
    "at": "2026-12-25 22:17",
    "study": "ar_042_ipo_long_run",
@@ -131,6 +109,35 @@
    "verify": null,
    "wealth": 0.002136,
    "minutes": 1.1
+  },
+  {
+   "at": "2026-12-29 22:12",
+   "study": "ar_046_information_intensity_8k",
+   "name": "AR_046_INFORMATION_INTENSITY_8K",
+   "idea_id": "I072",
+   "question": "Among US companies that file 10-K/10-Q reports, do stocks with unusually many 8-K filings over the past 365 days (for their $-volume) under-perform, and stocks with unusually few out-perform, the other companies of the same sub-universe over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_MANY_8K": "STOP",
+    "H2_FEW_8K": "STOP"
+   },
+   "mine": {
+    "H1_MANY_8K": {
+     "delta": -0.058,
+     "p_block": 0.31974,
+     "years_sign": "6/9",
+     "n": 514957
+    },
+    "H2_FEW_8K": {
+     "delta": -0.006,
+     "p_block": 0.5233,
+     "years_sign": "4/9",
+     "n": 521310
+    }
+   },
+   "verify": null,
+   "wealth": 0.002136,
+   "minutes": 2.5
   }
  ]
 }

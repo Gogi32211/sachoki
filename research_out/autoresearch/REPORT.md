@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-44 studies · {'NULL': 10, 'STOP': 34} · queue {'done': 44, 'rejected_by_critic': 23, 'merged': 1, 'queued': 4} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
+45 studies · {'NULL': 10, 'STOP': 35} · queue {'done': 45, 'rejected_by_critic': 23, 'merged': 1, 'queued': 3} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-29 22:12 | ar_046_information_intensity_8k | Among US companies that file 10-K/10-Q reports, do stocks with unusually many 8-K filings  | STOP | H1_MANY_8K -0.058/0.31974; H2_FEW_8K -0.006/0.5233 |  |
 | 2026-12-29 17:45 | ar_045_new_debt_obligation_203 | After a non-financial company files its first 8-K in a year reporting a new direct financi | STOP | H1_NEW_DEBT 0.189/0.69166 |  |
 | 2026-12-27 22:11 | ar_044_continuing_overreaction | Holding past 12-month return fixed, does the trend in return-signed dollar volume (continu | STOP | H1_CO_UP -0.406/0.9908; H2_CO_DOWN -0.091/0.28234 |  |
 | 2026-12-26 22:12 | ar_043_earnings_distraction | Among equally strong positive earnings reactions, does the next-60-bar Book excess run hig | STOP | H1_CROWDED 0.371/0.11878 |  |
@@ -126,4 +127,4 @@
 | I069 | done | Good earnings reaction on a day crowded with other firms' reports → more drift than the sa | 1 |
 | I070 | done | Continuing overreaction: trend in return-signed volume over 12 months, inside the day's 12 | 2 |
 | I071 | done | New direct financial obligation (first 8-K Item 2.03 in 365 d, not an acquisition closing, | 1 |
-| I072 | queued | Information intensity: many 8-K filings over the past year → lower future return (veto), f | 1 |
+| I072 | done | Information intensity: many 8-K filings over the past year → lower future return (veto), f | 1 |

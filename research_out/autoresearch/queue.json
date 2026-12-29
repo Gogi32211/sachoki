@@ -1350,7 +1350,12 @@
   "side": "H1 −1 (high count), H2 +1 (low count)",
   "novelty": "grep information intensity / 8-K count / 8-K frequency → no study. Critic: strong size correlation (sort within $-volume quintiles?), 8-K regime change 2004-08-23 (same-day ranks only), unmapped CIK chains must be left out of the universe.",
   "priority": 1,
-  "status": "queued",
-  "created": "2026-12-29"
+  "status": "done",
+  "created": "2026-12-29",
+  "critic": "2026-12-29 ACCEPT, see AR_046 spec",
+  "study": "ar_046_information_intensity_8k",
+  "seal": "06df99d82ae8bd44",
+  "updated": "2026-12-29 22:12",
+  "verdict": "STOP"
  }
 ]
