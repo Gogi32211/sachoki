@@ -1,0 +1,50 @@
+{
+ "name": "AR_046_INFORMATION_INTENSITY_8K",
+ "sealed": "2026-12-29",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I072",
+ "question": "Among US companies that file 10-K/10-Q reports, do stocks with unusually many 8-K filings over the past 365 days (for their $-volume) under-perform, and stocks with unusually few out-perform, the other companies of the same sub-universe over the Book 60-bar trade?",
+ "mechanism": "Frequent disclosure lowers uncertainty about a firm, so investors accept a lower return; investors who insist on well-documented names pay for that comfort, and holders of rarely-disclosing firms are paid for the estimation risk. It persists because it is a risk premium, not an error that trading removes.",
+ "source": "Zhao (2017) Management Science 63(5) 1382-1404 'Does Information Intensity Matter for Stock Returns? Evidence from Form 8-K Filings' (ONLY the abstract was read, 2026-12-29: higher 8-K filing frequency → lower future returns and volatility, long-short 4.3 %/yr; https://ideas.repec.org/a/inm/ormnsc/v63y2017i5p1382-1404.html). The formation window, size adjustment and sort of the paper are unknown to us (publisher 403); ours are our own choice, so a failure does not refute the paper's exact version",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (form, filingDate, accessionNumber, sic)",
+  "data/cik_map.parquet (stitched chain id → CIK incl. delisted, static copy, same as AR_045)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "N = number of 8-K filings (not 8-K/A) of the CIK with d−365 ≤ filingDate < d. Within each day's $-volume quintile of the sub-universe the mid-rank of N is taken (all ties share one rank). H1 = mid-rank ≥ 0.80, H2 = mid-rank ≤ 0.20; state arms, every eligible day. Everything is dated strictly before or on d.",
+ "universe": "CIK-mapped chains, SIC known and not 6700-6799 except 6798, a 10-K/10-Q family report in the prior 200 days, first such report ≥ 365 days old, close ≥ 8, close·avg_vol_20d ≥ 3 M (__universe__ rows)",
+ "tests": {
+  "arms": {
+   "H1_MANY_8K": {
+    "side": -1,
+    "definition": "top 20 % (mid-rank) of the trailing-365-day 8-K count within the day's $-volume quintile → veto"
+   },
+   "H2_FEW_8K": {
+    "side": 1,
+    "definition": "bottom 20 % (mid-rank) of the same count → booster"
+   }
+  },
+  "k": 2,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "a54cd2bfb9200b2f416f286b772961d1c7faf3a8e0334a8e8768d19f6672fead",
+ "events_sha256": "cd22a790cd4da550cbf3d9236ccf601a3a55fe8d7b982fd1cf41542e8afa0018",
+ "contract": "PASS 2026-12-29 22:09 causality {'cut': '2010-06-30', 'full_before_cut': 2851692, 'until_before_cut': 2851692, 'only_full': 0, 'only_until': 0}",
+ "critic": "critic 2026-12-29 ACCEPT I072: grep information intensity / 8-K count / disclosure frequency → no study; earlier 8-K studies test single items as events, this is a standing state. Pre-seal counts only (no outcome): median N in MINE ≈ 23 (H1) / 7 (H2) / 12 (all). Share of earlier arms' events that fall in H1 (base 20 %): AR_025 terminations 38 %, AR_036 Friday 8-K 37 %, AR_041 36 %, AR_038 34 %, AR_023 33 %; all others < 31 % (mechanical: an 8-K event raises N). Risks: exact paper measure unread, window / sort are ours; persistent state = strongly overlapping trades, few independent bets; $-volume quintile is only a proxy for size; industry tilt not neutralised (REITs, banks, energy file more); 8-K rules changed 2004-08-23, so in 2004-05 N mixes regimes (same-day ranks only); SIC is today's code; cik_map covers part of the chains, hence the sub-universe."
+}
