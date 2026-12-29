@@ -1,0 +1,46 @@
+{
+ "name": "AR_045_NEW_DEBT_OBLIGATION_203",
+ "sealed": "2026-12-29",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I071",
+ "question": "After a non-financial company files its first 8-K in a year reporting a new direct financial obligation (Item 2.03: loan, credit facility, notes) without a deal closing, change of control or default the same day, does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+ "mechanism": "Firms borrow when managers' plans are more optimistic than the cash flows turn out to be; the market reads a new loan as lender approval and holds. Those holders lose to sellers who discount external financing as the operating performance disappoints. Persists because the drift is slow and the item is a boiler-plate disclosure.",
+ "source": "Billett, Flannery & Garfinkel (2006) JFQA 41(4) 733-751 'Are Bank Loans Special?' (abstract checked 2026-12-29: negative abnormal returns over 3 years after the loan, no different from SEOs / public debt; https://ideas.repec.org/a/cup/jfinqa/v41y2006i04p733-751_00.html)",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/sec/submissions.zip (8-K items, filingDate, sic)",
+  "data/cik_map.parquet (stitched chain id → CIK incl. delisted, static copy, same as AR_025)",
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+ ],
+ "features": "8-K (not 8-K/A) whose items contain 2.03, the first 2.03 on the CIK in the prior 365 calendar days, with no 2.01 / 2.04 / 5.01 on any 8-K of the CIK filed the same day; registrants without SIC or with SIC 6000-6999 excluded. Event d = first stitched-chain bar strictly after filingDate and ≤ filingDate + 7 days, Book21-eligible on d (close ≥ 8, close·avg_vol_20d ≥ 3 M).",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_NEW_DEBT": {
+    "side": -1,
+    "definition": "first 8-K Item 2.03 in 365 d, no same-day 2.01/2.04/5.01, non-financial; event the first session after the filing date → veto"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "5b9ac7acb8074c5ddbff7653a2be5249f468a89a074ccea099e47d3c09f3971c",
+ "events_sha256": "643094bf3cde7cc23d74cea6ab8eaeba8fd438d4777adffd3660ac37c1dd6111",
+ "contract": "PASS 2026-12-29 07:04 causality {'cut': '2010-06-30', 'full_before_cut': 1408, 'until_before_cut': 1408, 'only_full': 0, 'only_until': 0}",
+ "critic": "critic 2026-12-29 ACCEPT I071: grep 2.03 / debt offering / bank loan / financial obligation → 2.03 used only as an exclusion (AR_025, AR_038). Pre-seal counts only (no outcome): 2,226 liquid MINE events, every year 2004-12 ≥ 171; share with an earlier-study event within 90 d: AR_019 SEO 11 %, AR_022 acquirer 10 %, AR_023 PIPE 7 %, AR_025 2.5 %, AR_041 1.5 %, AR_036 (Friday-evening 8-K, any arm) 31 %. Risks: the paper measures 3 years, the Book trade is 60 bars (bias to NULL); loan size (larger = worse in the paper) is not in the metadata; 2.03 also covers bonds, leases and guarantees; 'first in 365 d' is left-censored in 2004-08..2005-08 because item numbering starts 2004-08-23; SIC is today's code; cik_map covers about 40 % of liquid chains, unmapped chains stay in the comparison set."
+}
