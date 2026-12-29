@@ -219,6 +219,9 @@ if [ "${NO_INTRADAY:-0}" != "1" ]; then
     nice -n 10 .venv/bin/python rita_build.py || echo "  ⚠ RITA store failed (Ultra RITA filters show the previous day)"
     # F·P marks for the Ultra filters (2026-12-27): Focus 1-2-3-4 and Pullback P1-P3 of the last 10 days → data/step_row_latest.json, ~30 s
     nice -n 10 .venv/bin/python -W ignore step_row.py || echo "  ⚠ F·P marks failed (the Ultra F·P filters stay empty)"
+    # BOX7 / DBOX7 (2026-12-27; here since 2026-12-29, it waited for the lake): data/week_box_list.json + week_box_latest.json for the Ultra filters,
+    # reads only the daily bars, ~5 s
+    nice -n 10 .venv/bin/python -W ignore week_box.py || echo "  ⚠ BOX7 marks failed (the Ultra BOX7 / DBOX7 filters show the previous day)"
     # 📈 E1 store (EARN_E123_V1, 2026-10-29): earnings reaction days from the research table + live SEC 8-K item 2.02
     # (EDGAR daily index → submissions, last 12 days) → data/e1_events.parquet for the Superchart E1 row. ~10 min (SEC rate).
     echo "──── 📈 E1 earnings store  ($(date '+%T')) ────"
@@ -436,8 +439,6 @@ if [ -d /Volumes/QUANT_RESEARCH/source_data ]; then
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore -m analytics.fav_row ) || echo "  ⚠ ⭐ fav rows not precomputed"
   # 📏 E200✓ list (2026-12-26): data/ema200_list.json, ~20 s. Non-fatal (the page computes it itself).
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore ema200_hold.py ) || echo "  ⚠ E200 list not precomputed"
-  # BOX7 list (2026-12-27): data/week_box_list.json, narrow weekly zones, ~10 s. Non-fatal (the page computes it itself).
-  ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python -W ignore week_box.py ) || echo "  ⚠ BOX7 list not precomputed"
   # 2026-12-26 (user "ki, sheavse aklebuli nishnebi"): the Superchart rows of 2021-25 days the app DB does not hold; rewritten after the stores so a day the
   # app has taken over since is not read twice. ~1 min, non-fatal (yesterday's files stay).
   ( cd "$ROOT/backend" && nice -n 15 .venv/bin/python hist_build/fill_app.py > /dev/null ) || echo "  ⚠ filled Superchart rows not refreshed"
