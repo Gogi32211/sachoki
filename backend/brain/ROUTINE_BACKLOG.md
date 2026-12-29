@@ -257,6 +257,15 @@ the user's explicit yes — put the question in the notes and skip to the next i
   00:00-05:59 belongs to the previous day (so it cannot stand in for the next evening's loop); a loop started < 60 min ago = yellow
   "still running", not red. Verified by replay: 12-29 00:56 → evening, red (routine) + yellow (FULL); 12-25 11:32 and 12-26 00:30
   stay morning / green; only the late loop in the log → 12-29 evening red. Live in the backend after its next restart.
+- [x] 2026-12-29 — **A late report was projected a whole quarter ahead** (found by the routine). Evidence: answer ledger, KDP
+  asked 11-01: "next report 2027-02-23", it reported 11-03 (err -112 d). next_report() dropped the year-ago date once it was > 3 d
+  past, filed or not. Fix (brain/answers.py, critic_pack.py; report-only): `sec_overdue` = that date passed 4-10 d before a feed
+  ≤ 3 d old and nothing filed → due any day. Replay 2025-26, every 4th ticker, weekly: overdue cases within 7 d 80 % / 73 % (feed
+  0 / 1 d old) vs 9 / 14 % before; with a feed ≥ 5 d old the rule is WORSE than the old one, so it is off there (off today: 10.6 d).
+  Also daily_report.py: feed age compared as a fraction like live.py (10.6 d = gate abstains, health had said OK). KDP replay → 11-02.
+- [ ] **Heartbeat reads a routine that is still working as "stalled"** (seen 2026-12-29 19:34: red 5 min after the 19:29 start).
+  Same rule as the paper loop: started < 60 min ago and no notes yet = yellow "still running". Done when the 19:34 replay is
+  yellow and the 11-05 stalled run (checked > 60 min after its start) is still red.
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate

@@ -81,13 +81,25 @@ def events(ds: list) -> list:
     return ev
 
 
-def next_report(ds: list, today: date | None = None):
+OVERDUE_FEED_AGE_D = 3      # "expected date passed, nothing filed" is only knowable from a fresh feed
+OVERDUE_GRACE_D = 10
+
+
+def next_report(ds: list, today: date | None = None, feed_age_d: float | None = None):
     """(date, resolver) of the next report. yoy364 = same quarter last year + 364 d (backtest 2025-26: median error
-    1 d, 89 % within 7 d); cadence91 = last + 91 d, the fallback (median 8 d, 49 %)."""
+    1 d, 89 % within 7 d); cadence91 = last + 91 d, the fallback (median 8 d, 49 %).
+    overdue: the year-ago date passed 4-10 d before a FRESH feed was built and nothing was filed → the report is due any
+    day, not a quarter later (KDP 2026-11-01: said 2027-02-23, reported 11-03). Replay of 2025-26: 73-80 % within 7 d with a
+    feed 0-1 d old (old rule 9-14 %); with a feed ≥ 5 d old it is worse than the old rule, hence OVERDUE_FEED_AGE_D."""
     today = today or date.today()
     ev = events(ds)
     if not ev:
         return None, "none"
+    if feed_age_d is not None and feed_age_d <= OVERDUE_FEED_AGE_D:
+        built = today - timedelta(days=int(feed_age_d))
+        due = [y + timedelta(days=364) for y in ev]
+        if any((c - ev[-1]).days > 30 and built - timedelta(days=OVERDUE_GRACE_D) <= c < built - timedelta(days=3) for c in due):
+            return today + timedelta(days=1), "sec_overdue"
     cands = sorted(y + timedelta(days=364) for y in ev if y + timedelta(days=364) >= today - timedelta(days=3))
     cands = [c for c in cands if (c - ev[-1]).days > 30]           # skip the year-ago twin of the latest report
     if cands:
@@ -201,14 +213,15 @@ def resolve_catalyst(tk: str, feed: dict, feed_age_d: float | None, today: date 
     # a report filed after the position opened = the event already happened inside the hold → confirmed fact
     if last >= opened:
         return {"value": f"Reported {last.isoformat()} — inside the hold (opened {opened.isoformat()}); the next one is "
-                         f"≈ {next_report(ds, today)[0]} (estimate).",
+                         f"≈ {next_report(ds, today, feed_age_d)[0]} (estimate).",
                 "confidence": "confirmed", "resolver": "sec_filed", "sources": src, "valid_until": valid,
                 "predicted": None}
-    nxt, how = next_report(ds, today)
+    nxt, how = next_report(ds, today, feed_age_d)
     inside = opened <= nxt <= end
     cues = _news_cues(tk)
     tag = "estimate, news-corroborated" if cues and (nxt - today).days <= 21 else "estimate"
-    acc = {"sec_yoy364": "median error 1 d, 89 % within 7 d", "sec_cadence91": "median error 8 d, 49 % within 7 d"}[how]
+    acc = {"sec_yoy364": "median error 1 d, 89 % within 7 d", "sec_cadence91": "median error 8 d, 49 % within 7 d",
+           "sec_overdue": "last year's date passed, nothing filed yet; 73-80 % within 7 d"}[how]
     return {"value": f"Next report ≈ {nxt.isoformat()} ({tag}; {how}: {acc}) — {'INSIDE' if inside else 'outside'} the "
                      f"60-bar hold (to ≈ {end.isoformat()}). Last filed {last.isoformat()}.",
             "confidence": "estimate", "resolver": how, "valid_until": valid,

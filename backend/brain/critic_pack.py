@@ -45,9 +45,9 @@ def build() -> dict:
             if r.get("kind") == "catalyst" and str(r.get("valid_until") or "") >= today.isoformat()}
     try:
         from brain import answers as _ans
-        feed, _ = _ans._feed()
+        feed, feed_age = _ans._feed()
     except Exception:
-        _ans, feed = None, {}
+        _ans, feed, feed_age = None, {}, None
 
     def _next_report(tk):
         """fresh estimate for a NEW take: hold = today .. today + 60 bars (≈ 87 calendar days)."""
@@ -55,7 +55,7 @@ def build() -> dict:
             return reqs[tk]["answer"]
         if _ans is None or not feed.get(tk):
             return None
-        nxt, how = _ans.next_report(feed.get(tk) or [], today)
+        nxt, how = _ans.next_report(feed.get(tk) or [], today, feed_age)
         if not nxt:
             return None
         end = today + timedelta(days=_ans.HOLD_CAL_DAYS)

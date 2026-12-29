@@ -265,9 +265,9 @@ def health_rows(dmax: str) -> list:
     try:
         from brain.live import FEED_MAX_AGE_D
         ef = os.path.join(DATA, "earnings_dates.json")
-        age = (dt.datetime.now() - dt.datetime.fromtimestamp(os.path.getmtime(ef))).days
+        age = (dt.datetime.now() - dt.datetime.fromtimestamp(os.path.getmtime(ef))).total_seconds() / 86400   # fraction, as live.py: 10.6 d = abstains
         if age > FEED_MAX_AGE_D:
-            stale.append(f"earnings_dates refreshed {age} d ago (📅 gate abstains)")
+            stale.append(f"earnings_dates refreshed {age:.0f} d ago (📅 gate abstains)")
     except OSError:
         stale.append("earnings_dates missing")
     # 2026-12-08: the stores were compared only with the DB's own last date, so a DB stuck on 12-04 after a failed
