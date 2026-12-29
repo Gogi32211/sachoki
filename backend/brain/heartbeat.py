@@ -232,10 +232,11 @@ def _zero_alloc_reason(today: dt.date) -> str | None:
 
 
 # ── evening ───────────────────────────────────────────────────────────────────────────────────────────────────
-def _paper_loop(C: _Checks, today: dt.date):
+def _paper_loop(C: _Checks, today: dt.date, now: dt.datetime | None = None):
     txt = _tail(os.path.join(LOGS, "sachoki_paperloop.log"))
-    key = f"[{today.isoformat()}"
-    starts = [m.start() for m in re.finditer(re.escape(key) + r"[^\]]*\] paper_loop start", txt)]
+    # a loop that woke late can start after midnight Tbilisi (NYSE closes 00:00 / 01:00): 12-28's loop ran 12-29 00:56
+    nxt_d = (today + dt.timedelta(days=1)).isoformat()
+    starts = [m.start() for m in re.finditer(r"\[(?:" + today.isoformat() + r" (?!0[0-5])|" + nxt_d + r" 0[0-5])[^\]]*\] paper_loop start", txt)]
     if not starts:
         C.add("paper_loop", "red", "paper loop did not run today (18:35)"); return
     seg = txt[starts[-1]:]
@@ -247,6 +248,9 @@ def _paper_loop(C: _Checks, today: dt.date):
     if "not mounted after" in seg:
         C.add("paper_loop", "red", "paper loop skipped: data volume (QUANT_RESEARCH SSD) not mounted"); return
     if "paper_loop done" not in seg:
+        t0 = dt.datetime.strptime(re.match(r"\[([\d-]+ [\d:]+)", seg).group(1), "%Y-%m-%d %H:%M:%S")
+        if dt.timedelta(0) <= (now or dt.datetime.now()) - t0 < dt.timedelta(minutes=60):   # started together on a late wake
+            C.add("paper_loop", "yellow", f"paper loop still running (started {t0:%H:%M})"); return
         C.add("paper_loop", "red", "paper loop started but never finished"); return
     errs = re.findall(r'\{"error":\s*"([^"]{0,120})', seg)
     if errs:
@@ -325,7 +329,12 @@ def run(mode: str = "auto", now: dt.datetime | None = None, write: bool = True) 
     now = now or dt.datetime.now()
     today = now.date()
     if mode == "auto":
-        mode = "evening" if now.hour >= 15 else "morning"
+        # ny_jobs runs the evening check until the NYSE close = up to 01:00 Tbilisi. 2026-12-29 00:56 (Mac asleep all evening)
+        # it fell into "morning" and read green, although the loop was 6 h late and the routine had not run
+        late = now.hour < 2 and is_session(today - dt.timedelta(days=1))
+        if late:
+            today -= dt.timedelta(days=1)
+        mode = "evening" if now.hour >= 15 or late else "morning"
     C = _Checks()
     if mode == "morning":
         if now.hour * 60 + now.minute < 11 * 60 + 30:
@@ -345,9 +354,9 @@ def run(mode: str = "auto", now: dt.datetime | None = None, write: bool = True) 
         if is_session(today - dt.timedelta(days=1)) and today.weekday() < 5:   # re-check a late / failed 11:30 nightly
             _nightly(C, today)
         if is_session(today):
-            _paper_loop(C, today)
+            _paper_loop(C, today, now)
             _fills(C, today)
-            _routine(C, now.date(), now)
+            _routine(C, today, now)
         else:
             C.add("schedule", "green", "not a US session — no paper loop expected")
     lv = [r["level"] for r in C.rows]

@@ -250,6 +250,13 @@ the user's explicit yes — put the question in the notes and skip to the next i
   shows 28 orders expired as "filled on … but all 10 slots are taken". Fix (report-only): `heartbeat.full_missed()` + a "FULL
   decisions" row in health.json (WARN while a missed session is within the last 5); `_fills` is green when slot-blocked fills prove
   the rule works. Verified: 12-24 → green with 28, same log without those lines → still yellow; full_missed 12-25 → 12-24 only.
+- [x] 2026-12-29 — **A heartbeat after midnight Tbilisi judged the wrong day and read green** (found by the routine). Evidence: the Mac
+  slept through 12-28; on wake at 00:56 (15:56 ET) ny_jobs started the paper loop and the evening heartbeat together. `mode=auto` took
+  hour 0 as "morning" and answered "no nightly expected — all green", with the 19:15 routine not run and no FULL decisions. Fix
+  (brain/heartbeat.py, report-only): an auto run before 02:00 after a session is that session's evening check; a loop started
+  00:00-05:59 belongs to the previous day (so it cannot stand in for the next evening's loop); a loop started < 60 min ago = yellow
+  "still running", not red. Verified by replay: 12-29 00:56 → evening, red (routine) + yellow (FULL); 12-25 11:32 and 12-26 00:30
+  stay morning / green; only the late loop in the log → 12-29 evening red. Live in the backend after its next restart.
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate
