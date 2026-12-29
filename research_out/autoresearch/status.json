@@ -1,57 +1,20 @@
 {
- "at": "2026-12-27 22:11",
- "studies": 43,
+ "at": "2026-12-29 17:45",
+ "studies": 44,
  "verdicts": {
   "NULL": 10,
-  "STOP": 33
+  "STOP": 34
  },
  "queue": {
-  "done": 43,
+  "done": 44,
   "rejected_by_critic": 23,
   "merged": 1,
-  "queued": 3
+  "queued": 4
  },
  "alpha_wealth": 0.002136,
  "verify_tests": 11,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-23 22:12",
-   "study": "ar_040_prospect_theory_value",
-   "name": "AR_040_PROSPECT_THEORY_VALUE",
-   "idea_id": "I064",
-   "question": "Holding the past 36-month return fixed, does the prospect-theory value TK of a stock's monthly return history rank next-60-bar Book excess: top decile (history looks attractive) under-performs, bottom decile (history looks unattractive) out-performs?",
-   "verdict": "NULL",
-   "tests": {
-    "H1_TK_HIGH": "NULL",
-    "H2_TK_LOW": "STOP"
-   },
-   "mine": {
-    "H1_TK_HIGH": {
-     "delta": -0.299,
-     "p_block": 0.0154,
-     "years_sign": "6/7",
-     "n": 278264
-    },
-    "H2_TK_LOW": {
-     "delta": 0.013,
-     "p_block": 0.4791,
-     "years_sign": "3/7",
-     "n": 272977
-    }
-   },
-   "verify": {
-    "H1_TK_HIGH": {
-     "delta": 0.171,
-     "p_block": 0.88762,
-     "alpha_j": 0.000534,
-     "years_sign": "3/9",
-     "n": 471625
-    }
-   },
-   "wealth": 0.002136,
-   "minutes": 3.8
-  },
   {
    "at": "2026-12-24 22:11",
    "study": "ar_041_stock_merger_s4_acquirer",
@@ -146,6 +109,28 @@
    "verify": null,
    "wealth": 0.002136,
    "minutes": 1.8
+  },
+  {
+   "at": "2026-12-29 17:45",
+   "study": "ar_045_new_debt_obligation_203",
+   "name": "AR_045_NEW_DEBT_OBLIGATION_203",
+   "idea_id": "I071",
+   "question": "After a non-financial company files its first 8-K in a year reporting a new direct financial obligation (Item 2.03: loan, credit facility, notes) without a deal closing, change of control or default the same day, does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+   "verdict": "STOP",
+   "tests": {
+    "H1_NEW_DEBT": "STOP"
+   },
+   "mine": {
+    "H1_NEW_DEBT": {
+     "delta": 0.189,
+     "p_block": 0.69166,
+     "years_sign": "4/9",
+     "n": 2079
+    }
+   },
+   "verify": null,
+   "wealth": 0.002136,
+   "minutes": 1.1
   }
  ]
 }

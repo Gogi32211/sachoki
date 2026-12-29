@@ -1,0 +1,65 @@
+{
+ "name": "AR_045_NEW_DEBT_OBLIGATION_203",
+ "seal": "3074df5433fdea97",
+ "run_at": "2026-12-29 17:44",
+ "stages": {
+  "MINE_join": {
+   "H1_NEW_DEBT": {
+    "events": 7542,
+    "on_frame": 7542,
+    "eligible": 2165
+   }
+  },
+  "MINE": {
+   "H1_NEW_DEBT": {
+    "n": 2079,
+    "n_base": 4993936,
+    "arm_A2": 0.188,
+    "base_A2": -0.001,
+    "delta": 0.189,
+    "median_arm": -1.429,
+    "median_base": -1.796,
+    "p_block": 0.69166,
+    "p_day": 0.74513,
+    "years": {
+     "2004": 0.158,
+     "2005": 1.023,
+     "2006": -0.889,
+     "2007": -0.424,
+     "2008": 2.285,
+     "2009": -0.276,
+     "2010": 0.576,
+     "2011": 0.357,
+     "2012": -1.415
+    },
+    "years_sign": "4/9",
+    "years_pos": 4,
+    "max_year_share": 0.471,
+    "days": 1233,
+    "tickers": 1072,
+    "delta_wo_top20": 0.662,
+    "delta_trim": 0.312,
+    "bands": {
+     "$8-21": [
+      529,
+      0.743
+     ],
+     "$21-89": [
+      1485,
+      -0.032
+     ],
+     ">=$89": [
+      65,
+      0.726
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_NEW_DEBT": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.002136
+}

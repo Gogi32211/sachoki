@@ -1314,5 +1314,43 @@
   "seal": "dfe94cba5ea67f0e",
   "updated": "2026-12-27 22:11",
   "verdict": "STOP"
+ },
+ {
+  "id": "I071",
+  "slug": "new_debt_obligation_203",
+  "title": "New direct financial obligation (first 8-K Item 2.03 in 365 d, not an acquisition closing, non-financial) → post-borrowing under-performance (veto)",
+  "mechanism": "Firms borrow when managers' plans are more optimistic than the cash flows turn out to be; the market reads a new loan as lender approval and holds. Those holders lose to sellers who discount external financing as the operating performance disappoints. Persists because the drift is slow and the item is a boiler-plate disclosure.",
+  "source": "Billett, Flannery & Garfinkel (2006) JFQA 41(4) 733-751 'Are Bank Loans Special?' (abstract checked 2026-12-29: negative abnormal returns over 3 years after the loan, no different from SEOs / public debt; https://ideas.repec.org/a/cup/jfinqa/v41y2006i04p733-751_00.html)",
+  "data": [
+   "submissions.zip 8-K item 2.03 + filingDate",
+   "cik_map.parquet",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1",
+  "novelty": "grep 2.03 / debt offering / bank loan / financial obligation → 2.03 appears only as an EXCLUSION in AR_025 and AR_038; no study of borrowing. Relatives: AR_019 SEO (equity), AR_022 acquirer (2.01 co-filings excluded here), I044 2.04 default (rejected, count).",
+  "priority": 1,
+  "status": "done",
+  "created": "2026-12-29",
+  "study": "ar_045_new_debt_obligation_203",
+  "seal": "3074df5433fdea97",
+  "updated": "2026-12-29 17:45",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I072",
+  "slug": "information_intensity_8k",
+  "title": "Information intensity: many 8-K filings over the past year → lower future return (veto), few → higher (booster)",
+  "mechanism": "Frequent disclosure lowers uncertainty and so the return investors require; holders of rarely-disclosing firms are paid for estimation risk by those who prefer well-documented names. Persists as a risk premium, not an error.",
+  "source": "Zhao (2017) Management Science 63(5) 1382-1404 (abstract checked 2026-12-29: higher 8-K frequency → lower future returns, long-short 4.3 %/yr; https://ideas.repec.org/a/inm/ormnsc/v63y2017i5p1382-1404.html); exact construction of the measure must be read before the seal",
+  "data": [
+   "submissions.zip 8-K filingDate",
+   "cik_map.parquet",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1 (high count), H2 +1 (low count)",
+  "novelty": "grep information intensity / 8-K count / 8-K frequency → no study. Critic: strong size correlation (sort within $-volume quintiles?), 8-K regime change 2004-08-23 (same-day ranks only), unmapped CIK chains must be left out of the universe.",
+  "priority": 1,
+  "status": "queued",
+  "created": "2026-12-29"
  }
 ]

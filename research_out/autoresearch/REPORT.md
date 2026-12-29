@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-43 studies · {'NULL': 10, 'STOP': 33} · queue {'done': 43, 'rejected_by_critic': 23, 'merged': 1, 'queued': 3} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
+44 studies · {'NULL': 10, 'STOP': 34} · queue {'done': 44, 'rejected_by_critic': 23, 'merged': 1, 'queued': 4} · alpha wealth 0.002136 (start 0.025) · VERIFY tests 11
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-29 17:45 | ar_045_new_debt_obligation_203 | After a non-financial company files its first 8-K in a year reporting a new direct financi | STOP | H1_NEW_DEBT 0.189/0.69166 |  |
 | 2026-12-27 22:11 | ar_044_continuing_overreaction | Holding past 12-month return fixed, does the trend in return-signed dollar volume (continu | STOP | H1_CO_UP -0.406/0.9908; H2_CO_DOWN -0.091/0.28234 |  |
 | 2026-12-26 22:12 | ar_043_earnings_distraction | Among equally strong positive earnings reactions, does the next-60-bar Book excess run hig | STOP | H1_CROWDED 0.371/0.11878 |  |
 | 2026-12-25 22:17 | ar_042_ipo_long_run | Do operating companies in months 7-36 after their IPO, bought at the next open on any elig | STOP | H1_IPO_YOUNG -0.262/0.16117 |  |
@@ -124,3 +125,5 @@
 | I068 | queued | Mood beta: stocks most sensitive to the market in high/low-mood calendar periods, bought a | 2 |
 | I069 | done | Good earnings reaction on a day crowded with other firms' reports → more drift than the sa | 1 |
 | I070 | done | Continuing overreaction: trend in return-signed volume over 12 months, inside the day's 12 | 2 |
+| I071 | done | New direct financial obligation (first 8-K Item 2.03 in 365 d, not an acquisition closing, | 1 |
+| I072 | queued | Information intensity: many 8-K filings over the past year → lower future return (veto), f | 1 |

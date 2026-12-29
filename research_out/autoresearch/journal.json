@@ -1216,5 +1216,27 @@
   "verify": null,
   "wealth": 0.002136,
   "minutes": 1.8
+ },
+ {
+  "at": "2026-12-29 17:45",
+  "study": "ar_045_new_debt_obligation_203",
+  "name": "AR_045_NEW_DEBT_OBLIGATION_203",
+  "idea_id": "I071",
+  "question": "After a non-financial company files its first 8-K in a year reporting a new direct financial obligation (Item 2.03: loan, credit facility, notes) without a deal closing, change of control or default the same day, does the stock — bought at the open of the second session after the filing date — under-perform the matched opportunity set over the Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_NEW_DEBT": "STOP"
+  },
+  "mine": {
+   "H1_NEW_DEBT": {
+    "delta": 0.189,
+    "p_block": 0.69166,
+    "years_sign": "4/9",
+    "n": 2079
+   }
+  },
+  "verify": null,
+  "wealth": 0.002136,
+  "minutes": 1.1
  }
 ]
