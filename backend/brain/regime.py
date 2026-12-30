@@ -7,7 +7,7 @@ failed), so bad regimes REDUCE long risk rather than flip to shorts.
 Inputs are the market-level facts our research already validated as regime drivers:
   · SPY trend (above/below EMA200)          — market direction
   · breadth (share of names participating)  — is the move broad
-  · season (Dec-Mar suppressor)             — validated gate (project_season_gate)
+  · season (Dec-Mar)                        — reported only, no effect on size since 2026-12-30 (see regime_verdict)
   · VIX-extreme (risk-off)                  — optional
 
 regime_verdict() is pure; current_regime() fetches live facts from the DB and calls it.
@@ -26,9 +26,13 @@ SURVIVORS = ("coil_floor", "gem1_capbounce", "d_l1_reversal", "z_absorb_turn", "
 
 def regime_verdict(*, month: int, spy_above_ema200: bool, breadth_pct: float,
                    vix_extreme: bool = False) -> dict:
-    """Pure permission verdict from market-level facts."""
+    """Pure permission verdict from market-level facts.
+
+    Dec-Mar no longer costs a point (user ✅ 2026-12-30). The season GATE became report-only on 2026-10-26 because the 20-year
+    data did not support it (EDGE_HIST_V1 2004-21: Dec-Mar +1.38 vs +1.08, worse in 8 of 18 years), but the same rule was left
+    here and cut every order from 1 December (×1.0 → ×0.75, ×0.5 → ×0.25). Every month now scores like the good months did."""
     reasons: list[str] = []
-    score = 0
+    score = 1
     if spy_above_ema200:
         score += 1
     else:
@@ -37,17 +41,13 @@ def regime_verdict(*, month: int, spy_above_ema200: bool, breadth_pct: float,
         score += 1
     else:
         reasons.append(f"weak breadth {breadth_pct:.0%}")
-    if month in (12, 1, 2, 3):
-        reasons.append("Dec-Mar season suppressor")
-    else:
-        score += 1
     if vix_extreme:
         score -= 1
         reasons.append("VIX extreme (risk-off)")
 
     if score >= 3:
         risk, setups = 1.0, SETUPS_ALL
-        reasons = reasons or ["clean uptrend + broad + in-season"]
+        reasons = reasons or ["clean uptrend + broad"]
     elif score == 2:
         risk, setups = 0.75, SETUPS_ALL
     elif score == 1:
@@ -64,6 +64,7 @@ def regime_verdict(*, month: int, spy_above_ema200: bool, breadth_pct: float,
         "setups": setups,
         "survivors": list(SURVIVORS) if setups == SETUPS_SURVIVORS else None,
         "reasons": reasons,
+        "season_note": ("Dec-Mar (report only): weak in 2021-26, not supported on 2004-2021" if month in (12, 1, 2, 3) else None),
     }
 
 

@@ -506,25 +506,23 @@ function useDerived(ov) {
     const asOf = ov?.today?.as_of
     const fullNew = asOf ? (ov?.positions_full || []).filter(p => p.opened === asOf).map(p => ({ ...p, book: 'FULL', setup: p.edge,
       value: p.shares && p.entry ? p.shares * p.entry : null })) : []
-    return { sysChecks, sysStatus, strict, full, d1, d1f, pos, fullNew, broken: (ov?.drift || []).filter(r => r.status_code === 'broken') }
+    return { sysChecks, sysStatus, strict, full, d1, d1f, pos, fullNew }
   }, [ov])
 }
 
-function NeedsYou({ ov, dv, onChanged, onAutoAnswer, answering }) {
+// only what the user can decide or answer: open proposals + open questions (user ✅ 2026-12-30). System warnings are not the user's
+// to act on: they stay in the ⚠️ badge at the top and in the 🩺 tab. A broken setup arrives here as a proposal (loopclose.py).
+const needsCount = ov => (ov?.proposals?.open || []).length + (ov?.open_questions > 0 ? 1 : 0)
+
+function NeedsYou({ ov, onChanged, onAutoAnswer, answering }) {
   const props = ov?.proposals?.open || []
-  const bad = dv.sysChecks.filter(h => h.status !== 'OK')
   const q = ov?.open_questions || 0
-  const n = props.length + bad.length + (q > 0 ? 1 : 0) + dv.broken.length
+  const n = needsCount(ov)
   if (!n) return null                                     // the 🏠 header chip says "nothing needed"
   return (
     <div className="rounded-lg border border-amber-600 bg-amber-950/30 px-4 py-3 space-y-2">
       <div className="text-sm font-semibold text-amber-200">🔔 შენგან საჭიროა — {n}</div>
       <Proposals ov={ov} onChanged={onChanged} bare />
-      {dv.broken.map(r => <div key={r.setup} className="text-[13px] text-red-200">🔴 {r.title} გაფუჭდა — {r.reason}</div>)}
-      {bad.map(h => (
-        <div key={h.check} className="text-[13px]"><span className={h.status === 'FAIL' ? 'text-red-300' : 'text-amber-300'}>{h.status === 'FAIL' ? '⛔' : '⚠️'} {h.check}</span>
-          <span className="text-slate-400"> — {h.detail}</span></div>
-      ))}
       {q > 0 && (
         <div className="text-[13px] text-amber-200">❓ {q} ღია კითხვა
           <button onClick={onAutoAnswer} disabled={answering} className="ml-2 bg-amber-800 hover:bg-amber-700 rounded px-2 py-0.5 text-[11px] text-amber-100">{answering ? '…' : 'უპასუხე ახლა'}</button></div>
@@ -608,7 +606,7 @@ function TodayHeader({ ov, dv }) {
   const sold = t.sold || []
   const wait = [...(t.placed || []), ...(t.waiting || [])]
   const no = [...(t.expired || []), ...(t.skipped || [])]
-  const needs = (ov?.proposals?.open || []).length + dv.sysChecks.filter(h => h.status !== 'OK').length + (ov?.open_questions > 0 ? 1 : 0) + dv.broken.length
+  const needs = needsCount(ov)
   const list = xs => xs.map(x => x.ticker).join(', ')
   const story = [
     bought.length ? `იყიდა ${list(bought)}.` : 'არაფერი უყიდია.',
@@ -991,7 +989,7 @@ export default function BrainOverview({ tab = 'home', ov, onOpenChart, onRebuild
   if (tab === 'home') return (
     <div className="space-y-4">
       <TodayHeader ov={ov} dv={dv} />
-      <NeedsYou ov={ov} dv={dv} onChanged={onChanged} onAutoAnswer={onAutoAnswer} answering={answering} />
+      <NeedsYou ov={ov} onChanged={onChanged} onAutoAnswer={onAutoAnswer} answering={answering} />
       <TodayCols ov={ov} dv={dv} onOpenChart={onOpenChart} />
       <FullStrip ov={ov} />
       <KpiRow ov={ov} dv={dv} />
