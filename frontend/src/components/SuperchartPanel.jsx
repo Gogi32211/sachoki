@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo, useReducer, Fragment } from 'react'
 import { vol15Row, VOL15_ZONE_NAME, volTfRow, VOL_TH, vol15Flags } from '../lib/vol15'
 import { api } from '../api'
+import { CatalystLine } from './Catalyst'
 import CodeCandleChart from './CodeCandleChart'
 import { useEwK, ewField, nextEwK, ewKLabel, ewKName } from '../lib/ewK'
 import TZ_ARROW_GEN from '../data/tz_arrow_info.json'
@@ -4577,6 +4578,7 @@ export default function SuperchartPanel({
       {/* 2000 bars by default (2026-07-29). Scoped to the Superchart on purpose — raising
           CodeCandleChart's own default would also hit every scanner thumbnail and the
           MiniChartPopup, which only need a few hundred bars. */}
+      <CatalystLine ticker={ticker} change={isIntraday || tf !== '1d' ? null : bars.length > 1 ? 100 * (bars[bars.length - 1].close / bars[bars.length - 2].close - 1) : null} />
       <SituationCloudBar ticker={ticker} intraday={isIntraday} onChange={setCloud} />
       <div className="flex items-center gap-2 text-[10px] text-slate-400 px-1 mb-0.5">
         <button onClick={() => setTrFrame(v => !v)} title="🏛 TR — Wyckoff-ის დიაპაზონის ჩარჩო გრაფიკზე: ცისფერი = ზრდის შემდეგ, ნარინჯისფერი = ვარდნის შემდეგ, ნაცრისფერი = გვერდითი; წერტილოვანი = შეხებებით ჭერი / ძირი"

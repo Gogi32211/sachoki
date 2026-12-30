@@ -6,6 +6,8 @@ import { idbGet, idbSet, getCacheBackend } from '../turboCache'
 import ScannerDataGrid from './ScannerDataGrid'
 import CodeCandleChart from './CodeCandleChart'
 import { gexSortVal, vrpSortVal, requestGexBulk, subscribeGex } from '../gexStore'
+import { buzzHit, buzzSort, buzzText, requestCatalyst, setMoves, subscribeCatalyst, whyHit, whySort, whyText } from '../catalystStore'
+import { SectorBuzz } from './Catalyst'
 import { anatSortVal, anatomyReady, getAnatomy, requestAnatomy, subscribeAnatomy } from '../anatomyStore'
 import { atrForecast } from '../atrForecast'
 import { vol15Row, vol15Flags } from '../lib/vol15'
@@ -711,6 +713,18 @@ export const SIG_GROUPS = [
   { key: '_fp_p1_dn', label: 'P1↓ — უკუსვლა EMA20–50-ს შორის და დაბრუნება', cls: 'text-orange-300', noV4: true, custom: (r, n) => fpHit(r, 'P1', '↓', n) },
   { key: '_fp_p2_dn', label: 'P2↓ — გარღვეული დონე, დაბრუნება და ჩაქუჩი', cls: 'text-orange-300', noV4: true, custom: (r, n) => fpHit(r, 'P2', '↓', n) },
   { key: '_fp_p3_dn', label: 'P3↓ — ფიბონაჩის 50–61.8 % და შთანთქმა', cls: 'text-orange-300', noV4: true, custom: (r, n) => fpHit(r, 'P3', '↓', n) },
+  { divider: true, label: 'მიზეზი — რატომ მოძრაობს (წინა დახურვის შემდეგ · შესაძლო მიზეზია, არა სიგნალი)' },
+  // 2026-12-30 (user "ki, daiwye ufaso nawilit"): backend/catalyst.py through ../catalystStore, live and not part of the scan row. Until the map arrives they let everything through.
+  { key: '_why_any', label: 'მიზეზი ჩანს', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => whyHit(r, 'any') },
+  { key: '_why_none', label: 'მიზეზი არ ჩანს, მოძრაობა 10 %-ზე მეტია', cls: 'text-amber-300 font-semibold', noV4: true, custom: r => whyHit(r, 'none') },
+  { key: '_why_sec', label: 'SEC-ის საბუთი', cls: 'text-sky-300', noV4: true, custom: r => whyHit(r, 'sec') },
+  { key: '_why_news', label: 'კომპანიის განცხადება ან სიახლე', cls: 'text-sky-300', noV4: true, custom: r => whyHit(r, 'news') },
+  { key: '_why_halt', label: 'ვაჭრობა შეჩერდა', cls: 'text-rose-300', noV4: true, custom: r => whyHit(r, 'halt') },
+  { divider: true, label: '💬 განხილვა — ხსენებები Reddit-ზე, ბოლო 24 საათი' },
+  { key: '_bz_10', label: '10+ ხსენება', cls: 'text-violet-300', noV4: true, custom: r => buzzHit(r, 'many') },
+  { key: '_bz_up', label: 'გაიზარდა 2-ჯერ და მეტად (5+ ხსენება)', cls: 'text-emerald-300 font-semibold', noV4: true, custom: r => buzzHit(r, 'up') },
+  { key: '_bz_new', label: 'ახალი: გუშინ არ ახსენებდნენ (3+ ხსენება)', cls: 'text-emerald-300', noV4: true, custom: r => buzzHit(r, 'new') },
+  { key: '_bz_dn', label: 'განახევრდა ან ნაკლებია (გუშინ 10+)', cls: 'text-rose-300', noV4: true, custom: r => buzzHit(r, 'down') },
   { divider: true, label: '▭ BOX7 — ვიწრო ზონა კვირის ჩარტზე (N = ბოლო რამდენ დასრულებულ კვირაში · მხოლოდ ადგილის აღნიშვნა)' },
   // 2026-12-28 (user "davamatot ... ultra screeneris parametrebshi"): backend/week_box.py attach_latest, nightly. Display only: 8 weeks after BOX↑ +0.2 %,
   //    any week +0.9 % (2004-26, 51,154 zones). "▲ / ▼" = outside the zone while the week is still running, not a weekly close yet.
@@ -1898,6 +1912,12 @@ export default function UltraScanPanel({ onSelectTicker }) {
   const [sortDir,    setSortDir]    = useState('desc')
   const [gexTick,    setGexTick]    = useState(0)   // bumps as 💠 GEX data streams in → re-sorts
   useEffect(() => subscribeGex(() => setGexTick(t => t + 1)), [])
+  const [catTick,    setCatTick]    = useState(0)   // bumps when the reasons / mentions map arrives or is refreshed (every 5 min)
+  useEffect(() => {
+    requestCatalyst()
+    const id = setInterval(requestCatalyst, 5 * 60 * 1000), off = subscribeCatalyst(() => setCatTick(t => t + 1))
+    return () => { clearInterval(id); off() }
+  }, [])
   const [anatTick,   setAnatTick]   = useState(0)   // bumps when ▽△ anatomy map loads → re-sorts
   useEffect(() => { requestAnatomy(); return subscribeAnatomy(() => setAnatTick(t => t + 1)) }, [])
 
@@ -2258,6 +2278,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
         const merged = {}
         results.forEach(r => Object.assign(merged, r.data || {}))
         setPmData(merged)
+        setMoves(merged)
         setPmSession(results.find(r => r?.session)?.session ?? null)
       })
       .catch(() => {})
@@ -2497,6 +2518,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
           : col === 'lsg' ? (getAnatomy(r.ticker)?.lsg_pct ?? -1)
           : col === 'gex' ? gexSortVal(r.ticker)
           : col === 'vrp' ? vrpSortVal(r.ticker)
+          : col === 'why' ? whySort(r)
+          : col === 'buzz' ? buzzSort(r)
           : col === 'seq' ? seqSortVal(r)
           : col === 'spath' ? (r.spath ? r.spath.p + (r.spath.st === 2 ? 0.5 : 0) : -1)
           : col === 'ew' ? (r.ew?.['1d'] ? (r.ew['1d'].d === '↑' ? 100 : 0) + (r.ew['1d'].ok ? 50 : (r.ew['1d'].p ?? 0) / 2) : -1)
@@ -2508,7 +2531,7 @@ export default function UltraScanPanel({ onSelectTicker }) {
       })
     }
     return filtered
-  }, [ewK, allResults, v4Store, mtfEmaMap, mtfEmaAgeMap, pmData, scoreBands, direction, selSigs, lookbackN, sortBy, sortDir, gexTick, anatTick, anatFilter, effectiveScoreCol, volMin, volMax, priceMin, priceMax, secFilter, sectorMap, rtbPhase, sweetSpotFilter, buyFilter, buildingFilter, watchFilter, adFreshFilter, adClusterFilter, wycPhaseFilter, swingTypeFilter, prebreakTier, pbLvbo, pbStopCause, pbWvfConfirm, pbPpRtv, pbFlyCdC, pbFollow, pbMacroPen, wycInTr, zoneTiers, zoneTierSets, gannFilter, gannSet, vbwFilter, atomicFilter, shortFilter, capFilter, momFilter, postCapitFilter, vol3t5Filter, vol3t9Filter, vol3t12Filter, seqSlots, seqActive])
+  }, [ewK, allResults, v4Store, mtfEmaMap, mtfEmaAgeMap, pmData, scoreBands, direction, selSigs, lookbackN, sortBy, sortDir, gexTick, anatTick, catTick, anatFilter, effectiveScoreCol, volMin, volMax, priceMin, priceMax, secFilter, sectorMap, rtbPhase, sweetSpotFilter, buyFilter, buildingFilter, watchFilter, adFreshFilter, adClusterFilter, wycPhaseFilter, swingTypeFilter, prebreakTier, pbLvbo, pbStopCause, pbWvfConfirm, pbPpRtv, pbFlyCdC, pbFollow, pbMacroPen, wycInTr, zoneTiers, zoneTierSets, gannFilter, gannSet, vbwFilter, atomicFilter, shortFilter, capFilter, momFilter, postCapitFilter, vol3t5Filter, vol3t9Filter, vol3t12Filter, seqSlots, seqActive])
 
   const toggleSort = (col) => {
     if (sortBy === col) setSortDir(d => d === 'desc' ? 'asc' : 'desc')
@@ -2837,6 +2860,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
       'rsi', 'cci', 'last_price', 'change_pct',
       // RT% (today's real-time regular-session move) + PM% — from Massive snapshot
       'rt_chg_pct', 'rt_price', 'pm_chg_pct',
+      // possible reason of the move + Reddit mentions (last 24 h, the 24 h before), at the time of the export
+      'why', 'mentions', 'mentions_prev',
       'avg_vol', 'vol_bucket', 'u_sig', 'dn_sig', 'u_n', 'dn_n', 'ub_early', 'vol_open_x', 'vol_close_x', 'vol_mid_x', 'vol15_date', 'vol_close_rel', 'vol_open_qrel', 'vol_mid_qrel', 'turn_pct', 'turn_base', 'turn_x', 'turn_plus', 'turn_plus_x',
       'ev_n', 'ev_ax', 'pd_bull', 'pd_bear',
       'fp', 'box7', 'box7_weeks', 'box7_low', 'box7_high', 'dbox7', 'dbox7_days', 'dbox7_low', 'dbox7_high', 'rita', 'struct', 'st_chain', 'spath', 'spath_t', 'ew', 'ew3', 'ewa',
@@ -3122,6 +3147,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
       flat.rt_chg_pct = _pm.rt_chg_pct ?? ''
       flat.rt_price   = _pm.rt_price ?? ''
       flat.pm_chg_pct = _pm.pm_chg_pct ?? ''
+      flat.why = whyText(r.ticker)
+      ;[flat.mentions, flat.mentions_prev] = buzzText(r.ticker)
 
       // ULTRA flags / enrichment slots
       flat.ultra_enriched           = !!r.ultra_enriched
@@ -4465,6 +4492,8 @@ export default function UltraScanPanel({ onSelectTicker }) {
             : error}
         </div>
       )}
+
+      <SectorBuzz />
 
       {/* ── Table (ScannerDataGrid) ── */}
       <ScannerDataGrid

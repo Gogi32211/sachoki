@@ -321,6 +321,16 @@ async def lifespan(app: FastAPI):
         scheduler.add_job(_zone_setup_daily, CronTrigger(hour=17, minute=30, day_of_week="mon-fri"),
                           id="zone_setup_daily", replace_existing=True, max_instances=1, coalesce=True)
 
+        # Halts, news and mention counts (catalyst.py): every 5 min, the module decides which source is due
+        def _catalyst_tick():
+            try:
+                from catalyst import tick
+                tick()
+            except Exception as _e:
+                log.warning("catalyst tick failed: %s", _e)
+
+        scheduler.add_job(_catalyst_tick, CronTrigger(minute="*/5"), id="catalyst", replace_existing=True, max_instances=1, coalesce=True)
+
         scheduler.start()
         log.info("Scheduler started (daily_scan @ 9:30,12:30,15:30 ET; "
                  "studio_daily_refresh @ 17:00 ET Mon-Fri; "
@@ -848,6 +858,27 @@ def focus_setup_scan():
     except Exception as e:
         log.warning("focus-setup scan failed: %s", e, exc_info=True)
         return {"as_of": None, "rows": [], "error": str(e)}
+
+
+@app.get("/api/catalyst/all")
+def catalyst_all():
+    """Why it may be moving (halts, SEC filings, company news) + how much it is discussed, every ticker (catalyst.py, display only)."""
+    from catalyst import everything
+    try:
+        return everything()
+    except Exception as e:
+        log.warning("catalyst failed: %s", e, exc_info=True)
+        return {"rows": {}, "sectors": {"total": [0, None], "rows": []}, "times": {}, "error": "unavailable"}
+
+
+@app.get("/api/catalyst/{ticker}")
+def catalyst_one(ticker: str):
+    from catalyst import one
+    try:
+        return one(ticker)
+    except Exception as e:
+        log.warning("catalyst %s failed: %s", ticker, e, exc_info=True)
+        return {"ticker": ticker.upper(), "error": "unavailable"}
 
 
 @app.get("/api/week-box")

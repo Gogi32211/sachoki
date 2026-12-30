@@ -7,6 +7,7 @@ import TickerCell from './TickerCell'
 import TableScrollContainer from './TableScrollContainer'
 import { requestGex, getGex, subscribeGex } from '../gexStore'
 import { getAnatomy } from '../anatomyStore'
+import { BuzzCell, WhyCell } from './Catalyst'
 import { atrForecast } from '../atrForecast'
 
 // ── ▽△ Bottom-Anatomy cell — latest-bar verdict from the shared universe map
@@ -625,7 +626,7 @@ export default function ScannerDataGrid({
   // Number of columns for colSpan calculation
   // ultra adds: ULTRA + UV3 + 🎲 + BUY + EDGE + PM + ⏱ + ⚖️ columns (+8 vs turbo); split adds Split column (+1)
   // 📐 divergence is added for BOTH variants (it sits after T/Z, which turbo also has)
-  const baseColCount = (variant === 'ultra' ? 31 + (SHOW_LS ? 1 : 0) : 16) - (SHOW_OLD_SCORES ? 0 : (variant === 'ultra' ? 4 : 3)) + 1 + 1 + 1 + 1 + 1 + (variant === 'ultra' ? 4 : 0)  // +1 🛤 PATH (2026-12-09) · +3 SFX·G/R·L5 (2026-11-01) · ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
+  const baseColCount = (variant === 'ultra' ? 33 + (SHOW_LS ? 1 : 0) : 16) - (SHOW_OLD_SCORES ? 0 : (variant === 'ultra' ? 4 : 3)) + 1 + 1 + 1 + 1 + 1 + (variant === 'ultra' ? 4 : 0)  // +1 🛤 PATH (2026-12-09) · +3 SFX·G/R·L5 (2026-11-01) · ultra 31 = +1 🧩LS (2026-10-23); +1 V4 (2026-09-23), +1 U/DN (2026-10-09), +1 🔄 TURN% (2026-10-11), +1 🔄+ TURN%+, +1 ⚖️ EVIDENCE (2026-10-13)
   const colCount = (universe === 'split' || universe === 'zone') ? baseColCount + 1 : baseColCount
 
   const [ewK, pickEwK] = useEwK()                 // 〽️ EW 2× / 3× ATR (shared choice)
@@ -762,6 +763,15 @@ export default function ScannerDataGrid({
                 </span>
               </SortTh>
             )}
+            {/* why it may be moving + mentions (ultra only, 2026-12-30) */}
+            {variant === 'ultra' && (<>
+              <SortTh col="why" cls="text-left min-w-[120px]">
+                <span title="მიზეზი — რა მოხდა წინა დახურვის შემდეგ: ვაჭრობის შეჩერება, SEC-ის საბუთი ან კომპანიის განცხადება. ეს შესაძლო მიზეზია და არა ყიდვის სიგნალი.">მიზეზი</span>
+              </SortTh>
+              <SortTh col="buzz" cls="text-right min-w-[84px]">
+                <span title="განხილვა — რამდენჯერ ახსენეს Reddit-ზე ბოლო 24 საათში და წინა 24 საათში. მხოლოდ რაოდენობაა და არა დადებითი ან უარყოფითი აზრი.">💬 განხილვა</span>
+              </SortTh>
+            </>)}
             {/* Split (only for split universe) */}
             {universe === 'split' && (
               <th className="px-2 py-1.5 font-medium text-amber-300 min-w-[64px]" title="Split ratio + phase">Split</th>
@@ -1388,6 +1398,11 @@ export default function ScannerDataGrid({
                     </td>
                   )
                 })()}
+
+                {variant === 'ultra' && (<>
+                  <WhyCell ticker={r.ticker} change={r.change_pct} />
+                  <BuzzCell ticker={r.ticker} />
+                </>)}
 
                 {/* Split */}
                 {universe === 'split' && (
