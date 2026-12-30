@@ -543,6 +543,29 @@ def _row_to_dict(row: pd.Series) -> dict:
     return out
 
 
+def _split_by_depth(conn, tickers: list, need_bars: int, where: str = "", per_universe: bool = False) -> tuple[str, list, list]:
+    """(since, deep, short) — lets a "last N bars per ticker" query read a recent date window instead of the full history.
+
+    MEMORY (2026-12-30): ranking the whole 9.9M-row table to keep the last 20-210 bars took the Ultra scan to 18 GB on a
+    16 GB machine. `deep` = tickers with at least `need_bars` sessions since `since` (the window alone gives the same last N
+    bars); `short` = the rest (new listings, thinly traded, halted) — the caller reads their full history, so the output is
+    identical. `where` = the caller's own row filter (it must count the same rows); `per_universe` counts each
+    (ticker, universe) pair and calls a ticker short when any of its pairs is short."""
+    tickers = sorted({str(t) for t in tickers if t})
+    if not tickers:
+        return "1900-01-01", [], []
+    mx = conn.execute("SELECT max(date) FROM bars").fetchone()[0]
+    since = str(pd.Timestamp(mx) - pd.Timedelta(days=int(need_bars * 1.6) + 30))[:10]
+    n_sql = "min(n)" if per_universe else "max(n)"
+    grp = "ticker, universe" if per_universe else "ticker"
+    rows = conn.execute(f"""SELECT ticker, {n_sql} FROM (SELECT {grp}, count(DISTINCT date) n FROM bars
+                            WHERE date >= ? {where} GROUP BY {grp}) GROUP BY ticker""", [since]).fetchall()
+    n = {str(t): int(c) for t, c in rows}
+    deep = [t for t in tickers if n.get(t, 0) >= need_bars]
+    short = [t for t in tickers if n.get(t, 0) < need_bars]
+    return since, deep, short
+
+
 _CONF_CACHE: list = [0.0, {}]
 
 
@@ -561,22 +584,28 @@ def _conf_map() -> dict:
         rawsel = ", ".join(f'coalesce(CAST("{c}" AS TINYINT),0) AS "{c}"' for c in raw)
         a = get_analytics_conn()
         try:
-            last = a.execute(f"""WITH r AS (SELECT ticker, date, open, close, rsi_14, cci_20,
+            # MEMORY (2026-12-30): find each ticker's last bar on two narrow columns, then read the wide row; the closes come
+            # from a recent window (_split_by_depth). Delisted tickers stay in: conf_score adds its cells in an order that
+            # depends on the whole list, and without them a few scores round 0.1 differently.
+            names = [r[0] for r in a.execute("SELECT DISTINCT ticker FROM bars").fetchall()]
+            last = a.execute(f"""WITH d AS (SELECT ticker, max(date) AS date FROM bars WHERE close >= 5
+                  AND ticker IN (SELECT unnest(?)) GROUP BY ticker)
+                SELECT ticker, date, open, close, rsi_14, cci_20,
                 coalesce(t_sig,'') tt, coalesce(z_sig,'') zz, coalesce(l_sig,'') ll,
                 coalesce(bar_gap_class,'') gap, coalesce(vol_bucket,'') vb,
                 coalesce(wyc_phase,'') wp,
-                coalesce(setup_tokens,'') sut, coalesce(context_tokens,'') cxt, {rawsel},
-                row_number() OVER (PARTITION BY ticker ORDER BY date DESC, universe) rn
-                FROM bars WHERE close >= 5)
-                SELECT * EXCLUDE rn FROM r WHERE rn = 1""").fetchdf()
-            hist = a.execute("""WITH r AS (SELECT ticker, date, max(close) AS cl
-                FROM bars WHERE close >= 5 GROUP BY 1, 2)
+                coalesce(setup_tokens,'') sut, coalesce(context_tokens,'') cxt, {rawsel}
+                FROM bars JOIN d USING (ticker, date) WHERE close >= 5
+                QUALIFY row_number() OVER (PARTITION BY ticker ORDER BY universe) = 1""", [names]).fetchdf()
+            since, deep, short = _split_by_depth(a, names, 210, where="AND close >= 5")
+            hist = pd.concat([a.execute("""WITH r AS (SELECT ticker, date, max(close) AS cl
+                FROM bars WHERE close >= 5 AND date >= ? AND ticker IN (SELECT unnest(?)) GROUP BY 1, 2)
                 SELECT ticker, cl FROM (SELECT *, row_number() OVER
                   (PARTITION BY ticker ORDER BY date DESC) rn FROM r)
-                WHERE rn <= 210 ORDER BY ticker, rn DESC""").fetchdf()
+                WHERE rn <= 210 ORDER BY ticker, rn DESC""", [d0, tk]).fetchdf()
+                for d0, tk in ((since, deep), ("1900-01-01", short)) if tk], ignore_index=True)
         finally:
             a.close()
-        import pandas as pd
         g = hist.groupby("ticker")["cl"]
         emas = pd.DataFrame({
             "e20": g.apply(lambda s: s.ewm(span=20, adjust=False).mean().iloc[-1]),
@@ -1286,10 +1315,10 @@ def _enrich_seq_patterns(results: list, lookback_n: int = 10) -> None:
             tickers = [r.get("ticker") for r in rows if r.get("ticker")]
             if not tickers:
                 continue
-            ph = ",".join("?" * len(tickers))
             uni_where = f"AND universe = '{uni}'" if uni != "__any__" else ""
             try:
-                df = conn.execute(f"""
+                since, deep, short = _split_by_depth(conn, tickers, z1g_lb + 4, where=uni_where)
+                df = _pd.concat([conn.execute(f"""
                     WITH deduped AS (
                       SELECT ticker, date,
                              sig_t4, sig_z, sig_t, sig_t1, sig_t6,
@@ -1297,7 +1326,7 @@ def _enrich_seq_patterns(results: list, lookback_n: int = 10) -> None:
                              sig_t1g, sig_t11, sig_t12, sig_z1g,
                              rsi_14, composite_full_suffix
                       FROM bars
-                      WHERE ticker IN ({ph}) {uni_where}
+                      WHERE ticker IN (SELECT unnest(?)) AND date >= ? {uni_where}
                       QUALIFY ROW_NUMBER() OVER (PARTITION BY ticker, date ORDER BY universe) = 1
                     ),
                     ranked AS (
@@ -1427,7 +1456,7 @@ def _enrich_seq_patterns(results: list, lookback_n: int = 10) -> None:
                     LEFT JOIN agg_t3 at3 USING (ticker)
                     LEFT JOIN agg_t9 at9 USING (ticker)
                     LEFT JOIN agg_z1g az USING (ticker)
-                """, tickers).fetchdf()
+                """, [tk, d0]).fetchdf() for d0, tk in ((since, deep), ("1900-01-01", short)) if tk], ignore_index=True)
             except Exception as exc:
                 log.warning("_enrich_seq_patterns query failed for %s: %s", uni, exc)
                 continue
@@ -1572,7 +1601,7 @@ def run_ultra_db_scan(
                 params = params + [str(pd.Timestamp(_mx) - pd.Timedelta(days=int(max_age_days) + 21))[:10]]
         latest = conn.execute(f"""
             WITH ranked AS (
-              SELECT *,
+              SELECT rowid AS rid,
                      ROW_NUMBER() OVER (
                        PARTITION BY ticker
                        ORDER BY date DESC,
@@ -1585,8 +1614,8 @@ def run_ultra_db_scan(
               FROM bars
               WHERE {where_sql}{date_sql}
             )
-            SELECT * FROM ranked WHERE rn = 1
-        """, params).fetchdf()
+            SELECT b.* FROM bars b JOIN (SELECT rid FROM ranked WHERE rn = 1) k ON b.rowid = k.rid
+        """, params).fetchdf()          # MEMORY (2026-12-30): rank row ids only, then read the 439 columns of the winners
 
         log.info("UltraDB scan: fetched %d latest bars for %s", len(latest), universes)
 
@@ -1658,13 +1687,19 @@ def run_ultra_db_scan(
                 return sig_col[4:]   # sig_buy → buy, sig_g1 → g1
             return sig_col           # l34, be_up, etc.
 
+        # MEMORY (2026-12-30): both "last age_lookback bars" queries below read a recent window; see _split_by_depth.
+        _uni_in = ",".join("'" + str(u).replace("'", "''") + "'" for u in universes)
+        _since, _deep, _short = _split_by_depth(conn, latest["ticker"].tolist(), int(age_lookback),
+                                                where=f"AND universe IN ({_uni_in})", per_universe=True)
+        _depth_parts = [(d0, tk) for d0, tk in ((_since, _deep), ("1900-01-01", _short)) if tk]
+
         sig_ages_by_id: dict = {}
         # Filter to columns that actually exist (defensive)
         avail_cols_df = conn.execute("DESCRIBE bars").fetchdf()
         avail_cols = set(avail_cols_df["column_name"].tolist())
         age_signals_existing = [c for c in age_signals if c in avail_cols]
 
-        if age_signals_existing:
+        if age_signals_existing and _depth_parts:
             # Single-pass SQL aggregation — for each signal compute MIN(rn) where
             # sig=1 within the last `age_lookback` bars per ticker. Avoids the
             # pandas groupby/iteration loop which took 18s on 3,000+ NASDAQ
@@ -1673,19 +1708,19 @@ def run_ultra_db_scan(
                 f"MIN(CASE WHEN {sig} = 1 THEN rn END) AS {sig}_age"
                 for sig in age_signals_existing
             )
-            age_df = conn.execute(f"""
+            age_df = pd.concat([conn.execute(f"""
                 WITH ranked AS (
                   SELECT ticker, universe,
                          {", ".join(age_signals_existing)},
                          ROW_NUMBER() OVER (PARTITION BY ticker, universe ORDER BY date DESC) AS rn
                   FROM bars
-                  WHERE universe IN ({placeholders})
+                  WHERE universe IN ({placeholders}) AND ticker IN (SELECT unnest(?)) AND date >= ?
                 )
                 SELECT ticker, universe, {min_rn_exprs}
                 FROM ranked
                 WHERE rn <= ?
                 GROUP BY ticker, universe
-            """, [*universes, age_lookback]).fetchdf()
+            """, [*universes, tk, d0, age_lookback]).fetchdf() for d0, tk in _depth_parts])
 
             # Build sig_ages_by_id from the aggregated DataFrame. rn=1 is the
             # current bar so subtract 1 to get bars-ago (age 0 = today).
@@ -1714,16 +1749,16 @@ def run_ultra_db_scan(
         swing_by_id: dict = {}
         if "swing_type_3" in avail_cols:
             try:
-                _sw = conn.execute(f"""
+                _sw = [x for d0, tk in _depth_parts for x in conn.execute(f"""
                     WITH ranked AS (
                       SELECT ticker, universe, swing_type_3,
                              ROW_NUMBER() OVER (PARTITION BY ticker, universe ORDER BY date DESC) AS rn
-                      FROM bars WHERE universe IN ({placeholders})
+                      FROM bars WHERE universe IN ({placeholders}) AND ticker IN (SELECT unnest(?)) AND date >= ?
                     )
                     SELECT ticker, universe, arg_min(swing_type_3, rn) st, MIN(rn) rn
                     FROM ranked WHERE rn <= ? AND coalesce(swing_type_3, '') <> ''
                     GROUP BY ticker, universe
-                """, [*universes, age_lookback]).fetchall()
+                """, [*universes, tk, d0, age_lookback]).fetchall()]
                 swing_by_id = {(t, u): (str(st), int(rn) - 1) for t, u, st, rn in _sw}
             except Exception:
                 swing_by_id = {}
