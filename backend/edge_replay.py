@@ -2474,9 +2474,16 @@ def refresh_ob_days():
     with open(p, "w") as f:
         _json.dump(out, f)
     _OB_DAYS.pop("s", None)                 # next frame build reads the fresh json
-    # 2. re-warm the hot frames (warmup keys + replay default) so their ob_retest reflects the new
-    #    dayset and the cache is never left empty — each replaces one entry under the lock.
-    for _key in ((60, 3_000_000), (60, 5_000_000), (72, 3_000_000)):
+    # 2. re-warm the CANONICAL frame only, so its ob_retest reflects the new dayset and the cache is never left empty.
+    #    2026-12-30: this also rebuilt (60, 5M) and (72, 3M). The LRU dropped the 5M one at once and the 72-month one,
+    #    which no view asks for, stayed resident all day; with the OB frame above still referenced the backend reached a
+    #    30 GB footprint on a 16 GB machine and answered nothing. Other windows are stale now: drop them, built on demand.
+    ndays = sum(len(v) for v in out.values())
+    del _df, grp, out
+    with _FRAME_LOCK:
+        for _k in [k for k in _CACHE if k != _CANON_KEY]:
+            _CACHE.pop(_k)
+    for _key in (_CANON_KEY,):
         try:
             with _FRAME_LOCK:
                 _d2, _as2 = _pull(*_key)
@@ -2487,7 +2494,7 @@ def refresh_ob_days():
                 _evict_frames()
         except Exception:
             pass
-    return sum(len(v) for v in out.values())
+    return ndays
 
 
 _FRAME_LOCK = threading.Lock()   # 2026-07-13: serialize builds — see below
