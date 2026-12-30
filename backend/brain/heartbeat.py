@@ -313,7 +313,11 @@ def _routine(C: _Checks, today: dt.date, now: dt.datetime):
     elif tn is None or tn.date() < today or tn.hour < 19 or not noted:
         # notes written before 19:00 come from the previous day's late run (11-04 run finished 11-05 06:43 with notes
         # dated 11-05, so the stalled 11-05 19:15 run read green)
-        C.add("routine", "red", f"daily routine started {t:%H:%M} (summary.json) but wrote no notes after 19:00 today — stalled before step 4")
+        # 45 min, not the loop's 60: the 20:30 heartbeat must still catch a run that started late (19:29) and stalled
+        if dt.timedelta(0) <= now - t < dt.timedelta(minutes=45):   # 2026-12-29 19:34: red 5 min after the start
+            C.add("routine", "yellow", f"daily routine still running (started {t:%H:%M})")
+        else:
+            C.add("routine", "red", f"daily routine started {t:%H:%M} (summary.json) but wrote no notes after 19:00 today — stalled before step 4")
     else:
         C.add("routine", "green", f"routine finished {tn:%H:%M} (notes written)")
     if today.isoformat() >= FULL_START:

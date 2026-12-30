@@ -263,9 +263,11 @@ the user's explicit yes — put the question in the notes and skip to the next i
   ≤ 3 d old and nothing filed → due any day. Replay 2025-26, every 4th ticker, weekly: overdue cases within 7 d 80 % / 73 % (feed
   0 / 1 d old) vs 9 / 14 % before; with a feed ≥ 5 d old the rule is WORSE than the old one, so it is off there (off today: 10.6 d).
   Also daily_report.py: feed age compared as a fraction like live.py (10.6 d = gate abstains, health had said OK). KDP replay → 11-02.
-- [ ] **Heartbeat reads a routine that is still working as "stalled"** (seen 2026-12-29 19:34: red 5 min after the 19:29 start).
-  Same rule as the paper loop: started < 60 min ago and no notes yet = yellow "still running". Done when the 19:34 replay is
-  yellow and the 11-05 stalled run (checked > 60 min after its start) is still red.
+- [x] 2026-12-30 — **Heartbeat read a routine that is still working as "stalled"** (seen 2026-12-29 19:34: red 5 min after the
+  19:29 start). Fix (brain/heartbeat.py, report-only): started < 45 min ago and no notes yet = yellow "still running". 45, not the
+  loop's 60: the only evening check is 20:30, and with 60 a run that starts after 19:30 and stalls would read yellow there.
+  Verified by replay: 12-29 19:34 → yellow; the 11-05 stall and a 19:29 start at 20:30 → red; not run → red; finished → green.
+  Live in the backend after its next restart (not restarted by the routine).
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate
