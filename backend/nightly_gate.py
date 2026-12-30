@@ -7,7 +7,7 @@ launchd (com.sachoki.nightlygate) runs this every 5 minutes and at load/wake. Ea
   deadline = the next session's open − 60 min          (08:30 ET) — after it the run is skipped and logged as MISSED, so a
              late wake never runs the nightly into the next trading day
   start update_all.sh (detached) when target <= now < deadline, the session has not been started yet, and update_all.sh is not
-  already running (its own lock also guards this).
+  already running (its own lock also guards this), and the data disk and the app are there (else it waits, see ready())
 The Mac's own time zone does not matter: everything is computed in America/New_York and stored as the NY session date.
 One-off later start: "hold" in the state file, see held().
 State: ~/Library/Logs/sachoki_nightly_gate.json · log: ~/Library/Logs/sachoki_nightly_gate.log
@@ -50,6 +50,19 @@ def held(st, key, target, deadline):
         return target
 
 
+def ready() -> bool:
+    """The data disk (data/ is a link to the external SSD) is there and the app answers. Without them update_all.sh gives up after
+    5 minutes, while the session would already be noted as started and the night lost (2026-12-31, the user took the SSD out)."""
+    import urllib.request
+    if not os.path.isfile(os.path.join(ROOT, "data", "studio_analytics.duckdb")):
+        return False
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:8080/api/studio/incremental-update/status", timeout=20) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
 def main(dry=False, now=None, state_path=None):
     import exchange_calendars as xc
     import pandas as pd
@@ -81,6 +94,11 @@ def main(dry=False, now=None, state_path=None):
     if running():
         log(f"session {key}: update_all.sh already running — not starting a second one"); st["last_session"] = key
         json.dump(st, open(STATE_, "w")); return
+    if not ready():
+        if st.get("waiting") != key:
+            log(f"WAIT session {key}: the data disk or the app is not there — trying again every 5 minutes until {deadline:%H:%M} ET")
+            st["waiting"] = key; json.dump(st, open(STATE_, "w"))
+        return
     msg = f"START session {key} (close {close:%H:%M} ET → target {target:%H:%M} ET, now {now:%H:%M} ET)"
     if dry:
         print("DRY", msg)
