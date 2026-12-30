@@ -32,7 +32,7 @@ const NW = 238
 // in / out ports by name; wires connect out → in
 const NODES = [
   { id: 'data', k: 'data', x: 30, y: 40, ic: '📥', t: 'Market data', ka: 'ფასები და სიგნალები', out: ['bars'],
-    when: 'ყოველ ღამე 03:00 (სამ-შაბ)', file: 'update_all.sh → data/*.duckdb',
+    when: 'ყოველ ღამე 02:30 (ნიუ-იორკის დახურვიდან 90 წუთში)', file: 'update_all.sh → data/*.duckdb',
     what: 'ყველა აქციის ფასი (1D, 1H, 4H, 15m) და ყველა ძრავის სიგნალი (T/Z, L, VSA…). ყოველ ღამე ახლდება. Brain-ის ყველა გადაწყვეტილება აქედან იწყება.',
     io: 'ვენდორის ბარები → DuckDB → Brain-ის ყველა მოდული' },
   { id: 'ctx', k: 'data', x: 30, y: 250, ic: '📰', t: 'Context feeds', ka: 'კონტექსტი: SEC, ახალი ამბები', out: ['context'],

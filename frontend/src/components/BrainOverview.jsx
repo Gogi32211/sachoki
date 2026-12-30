@@ -557,7 +557,7 @@ function KpiRow({ ov, dv }) {
       <Kpi label="📗 FULL (Claude)" value={fmt$(full.equity)} tone={full.equity >= 10000 ? 'text-emerald-300' : 'text-red-300'}
         sub={<>10-26-დან {pct(full.since_full_start_pct)} · ბოლო დღე {usd(d1f) || "—"}</>} />
       <Kpi label="ღია პოზიციები" value={`${strict.open_positions ?? '—'}/10`} sub={<>📗 FULL: {full.open_positions ?? '—'} · დახურული {(strict.closed_trades ?? 0) + (full.closed_trades ?? 0)}</>} />
-      <Kpi label="შემდეგი ნაბიჯი" value={nxt ? nxt.at : wk ? 'ხვალ' : 'ორშაბათი'} sub={nxt ? nxt.what : '03:00 მონაცემები → 18:35 გადაწყვეტილება'} />
+      <Kpi label="შემდეგი ნაბიჯი" value={nxt ? nxt.at : wk ? 'ხვალ' : 'ორშაბათი'} sub={nxt ? nxt.what : `${ov?.schedule?.[0]?.at || '02:30'} მონაცემები → ${ov?.schedule?.[3]?.at || '18:35'} გადაწყვეტილება`} />
     </div>
   )
 }

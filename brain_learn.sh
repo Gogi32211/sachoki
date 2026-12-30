@@ -4,7 +4,7 @@
 # writes; this shell never touches the TCC-protected project files itself (running python directly
 # here EPERM'd once when macOS re-evaluated Desktop-folder access). Fully isolated to brain/ files.
 #   calibrate (own closed trades) + revalidate (data) — DAILY
-#   miner (self-discovery, HEAVY) — SATURDAYS only; restart backend if it promoted combos.
+#   miner (self-discovery, HEAVY) — once a week, the morning after the week's last session; restart backend if it promoted combos.
 set -uo pipefail
 PORT="${BACKEND_PORT:-8080}"
 BASE="http://127.0.0.1:$PORT/api/brain"
@@ -29,9 +29,13 @@ curl -s --max-time 5400 "$BASE/revalidate?apply=true" >> "$LOG" 2>&1
 RC=$?; echo "" >> "$LOG"
 [ "$RC" -ne 0 ] && echo "[$(ts)] revalidate curl failed rc=$RC (28 = timeout)" >> "$LOG"
 
-# 3) self-discovery — Saturdays only (date +%u: 6 = Saturday). max-time outlasts the ~30-45min run.
+# 3) self-discovery — once a week, the morning after the week's last session. max-time outlasts the ~30-45min run.
+# 2026-12-30: this ran on Saturdays only, but with a closed Friday (25 Dec, 1 Jan) there is no Saturday run and the miner was
+# skipped for the week. Same rule as update_all.sh: ask the exchange calendar; if that check itself fails, the Saturday rule decides.
 PROMOTED=0
-if [ "$(date +%u)" = "6" ]; then
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+(cd "$ROOT/backend" && .venv/bin/python -W ignore week_box.py --week-over) >/dev/null 2>&1; WEEK_RC=$?
+if [ "$WEEK_RC" = "0" ] || { [ "$WEEK_RC" != "3" ] && [ "$(date +%u)" = "6" ]; }; then
   echo "[$(ts)] miner (weekly):" >> "$LOG"
   MINE="$(curl -s --max-time 3600 "$BASE/mine?apply=true" 2>&1)"
   echo "$MINE" >> "$LOG"; echo "" >> "$LOG"
@@ -39,7 +43,7 @@ if [ "$(date +%u)" = "6" ]; then
 try: print(len(json.load(sys.stdin).get("promoted",[])))
 except Exception: print(0)' 2>/dev/null || echo 0)"
 else
-  echo "[$(ts)] miner skipped (weekly on Sat)" >> "$LOG"
+  echo "[$(ts)] miner skipped (weekly — the week is not over)" >> "$LOG"
 fi
 
 # 4) if the miner promoted combos, restart backend so they build + fire live (11:00 = safe window)

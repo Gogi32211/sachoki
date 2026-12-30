@@ -41,7 +41,7 @@ function Timeline({ ov, tr }) {
   const J = { ok: 'OK', error: 'FAIL', blocked: 'FAIL', abandoned: 'WARN', running: 'RUN' }
   const run = j => { const r = runs[j]; return r ? { ok: J[r.state] || r.state, ran: (r.ended || r.started || '').replace('T', ' '), state: r.state } : { ok: undefined, ran: null, state: 'never ran' } }
   const steps = [
-    { at: '03:00', ic: '📥', t: 'Get the data', d: `bars up to ${(ov?.summary || [])[0]?.db_session || '—'}`, ok: hc['Nightly update']?.status, ran: (hc['Nightly update']?.detail || '').match(/\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/)?.[0] },
+    { at: ov?.schedule?.[0]?.at || '02:30', ic: '📥', t: 'Get the data', d: `bars up to ${(ov?.summary || [])[0]?.db_session || '—'}`, ok: hc['Nightly update']?.status, ran: (hc['Nightly update']?.detail || '').match(/\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/)?.[0] },
     { at: '11:00', ic: '🔁', t: 'Learn', d: 'check its own trades + the data', ...run('learn.calibrate') },
     { at: '18:35', ic: '📘', t: 'Decide by the rules', d: tr ? `${f.fired ?? 0} signals → ${f.ordered ?? 0} orders` : 'see the funnel', ...run('paper_loop.auto_take') },
     { at: '18:35', ic: '🛡', t: 'Manage open trades', d: `${strict.open_positions ?? '—'} open · stops + trailing`, ...run('paper_loop.auto_close') },

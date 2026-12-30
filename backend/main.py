@@ -4866,13 +4866,17 @@ def api_brain_overview():
         out["today"] = _brain_today(base, out)
     except Exception as e:
         out["today"] = {"error": str(e)[:200]}
+    # the jobs follow New York time (nightly_gate.py, ny_jobs.py); shown in this Mac's time, so US clock changes and travel are
+    # right by themselves (2026-12-30: the page still showed the October times). Only the routine has a fixed local time.
+    from zoneinfo import ZoneInfo as _ZI
+    _ny = lambda h, m: _dt.now(_ZI("America/New_York")).replace(hour=h, minute=m).astimezone().strftime("%H:%M")
     out["schedule"] = [
-        {"at": "03:00", "what": "nightly data update (bars, stores, signals)"},
-        {"at": "11:00", "what": "brain learn — calibrate + revalidate"},
-        {"at": "11:30", "what": "🫀 heartbeat (morning checks)"},
-        {"at": "17:30", "what": "📘 STRICT paper loop — close exits, fill dip orders, queue new orders, answer questions; 📙 SHADOW observes every candidate"},
-        {"at": "18:15", "what": "🧠 routine — 📗 FULL decisions, fixes, report, dashboard"},
-        {"at": "19:45", "what": "🫀 heartbeat (evening checks)"},
+        {"at": _ny(17, 30), "what": "nightly data update (bars, stores, signals)"},
+        {"at": _ny(2, 0), "what": "brain learn — calibrate + revalidate"},
+        {"at": _ny(2, 30), "what": "🫀 heartbeat (morning checks)"},
+        {"at": _ny(9, 35), "what": "📘 STRICT paper loop — close exits, fill dip orders, queue new orders, answer questions; 📙 SHADOW observes every candidate"},
+        {"at": "19:28", "what": "🧠 routine — 📗 FULL decisions, fixes, report, dashboard"},
+        {"at": _ny(11, 30), "what": "🫀 heartbeat (evening checks)"},
     ]
     return out
 
