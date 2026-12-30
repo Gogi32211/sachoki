@@ -11,6 +11,8 @@ Times were chosen = the old Tbilisi times converted at EST (Tbilisi − 9 h), so
   heartbeat_day  session 11:30 ET  (was 20:30 Tbilisi Mon-Fri)     heartbeat.sh
   brainlearn     after   02:00 ET  (was 11:00 Tbilisi Tue-Sat)     brain_learn.sh
   heartbeat_am   after   02:30 ET  (was 11:30 Tbilisi Tue-Sat)     heartbeat.sh
+One-off wait: "wait_nightly": {"brainlearn": "<session>"} in the state file holds that job, for that session only, until the nightly
+has ended (its normal cut-off stays).
 State ~/Library/Logs/sachoki_ny_jobs.json · log ~/Library/Logs/sachoki_ny_jobs.log · each job keeps its old stdout log.
 usage: backend/.venv/bin/python backend/ny_jobs.py [--dry]"""
 import datetime as dt, json, os, subprocess, sys
@@ -56,6 +58,17 @@ def due(cal, job, now):
     return str(s.date()), target, deadline
 
 
+def nightly_done(key):
+    """True once the nightly of session `key` was started by nightly_gate.py and update_all.sh is no longer running. The 10 minutes
+    cover the seconds between the gate's note and update_all.sh taking its lock."""
+    import time
+    import nightly_gate as g
+    try:
+        return json.load(open(g.STATE)).get("last_session") == key and time.time() - os.path.getmtime(g.STATE) > 600 and not g.running()
+    except Exception:
+        return False
+
+
 def main(dry=False, now=None, state_path=None):
     import exchange_calendars as xc
     cal = xc.get_calendar("XNYS"); sp = state_path or STATE
@@ -71,6 +84,8 @@ def main(dry=False, now=None, state_path=None):
             continue
         key, target, deadline = slot
         if st.get(job["name"]) == key or now < target:
+            continue
+        if now < deadline and st.get("wait_nightly", {}).get(job["name"]) == key and not nightly_done(key):
             continue
         if now >= deadline:
             mk = f"{job['name']}_missed"
