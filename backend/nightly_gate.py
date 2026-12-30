@@ -9,6 +9,7 @@ launchd (com.sachoki.nightlygate) runs this every 5 minutes and at load/wake. Ea
   start update_all.sh (detached) when target <= now < deadline, the session has not been started yet, and update_all.sh is not
   already running (its own lock also guards this).
 The Mac's own time zone does not matter: everything is computed in America/New_York and stored as the NY session date.
+One-off later start: "hold" in the state file, see held().
 State: ~/Library/Logs/sachoki_nightly_gate.json · log: ~/Library/Logs/sachoki_nightly_gate.log
 usage: backend/.venv/bin/python backend/nightly_gate.py [--dry]"""
 import datetime as dt, json, os, subprocess, sys
@@ -37,6 +38,18 @@ def running() -> bool:
         return False
 
 
+def held(st, key, target, deadline):
+    """One-off later start for ONE session, asked for by the user: state "hold": {"session": "2026-12-30", "until":
+    "2026-12-30T21:00:00-05:00"}. Any other session keeps the normal time by itself. A hold that is unreadable, earlier than the
+    normal start or not before the cut-off is ignored, so a mistake here can never lose a night."""
+    try:
+        h = st["hold"]
+        until = dt.datetime.fromisoformat(h["until"])
+        return until.astimezone(NY) if h["session"] == key and target < until < deadline else target
+    except Exception:
+        return target
+
+
 def main(dry=False, now=None, state_path=None):
     import exchange_calendars as xc
     import pandas as pd
@@ -55,6 +68,7 @@ def main(dry=False, now=None, state_path=None):
         st = json.load(open(STATE_))
     except Exception:
         pass
+    target = held(st, key, target, deadline)
     if st.get("last_session") == key:
         return
     if now < target:
