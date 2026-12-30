@@ -1267,5 +1267,35 @@
   "verify": null,
   "wealth": 0.002136,
   "minutes": 2.5
+ },
+ {
+  "at": "2026-12-30 22:23",
+  "study": "ar_047_left_tail_momentum",
+  "name": "AR_047_LEFT_TAIL_MOMENTUM",
+  "idea_id": "I074",
+  "question": "Among equally volatile stocks, does a stock with an unusually heavy left tail of daily returns over the past year (1st percentile, VaR1) under-perform over the next Book 60-bar trade?",
+  "verdict": "NULL",
+  "tests": {
+   "H1_LEFT_TAIL": "NULL"
+  },
+  "mine": {
+   "H1_LEFT_TAIL": {
+    "delta": -0.416,
+    "p_block": 0.0056,
+    "years_sign": "6/9",
+    "n": 433005
+   }
+  },
+  "verify": {
+   "H1_LEFT_TAIL": {
+    "delta": -0.446,
+    "p_block": 0.0058,
+    "alpha_j": 0.000427,
+    "years_sign": "7/9",
+    "n": 532910
+   }
+  },
+  "wealth": 0.001709,
+  "minutes": 3.0
  }
 ]

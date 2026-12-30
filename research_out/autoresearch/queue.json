@@ -1357,5 +1357,60 @@
   "seal": "06df99d82ae8bd44",
   "updated": "2026-12-29 22:12",
   "verdict": "STOP"
+ },
+ {
+  "id": "I073",
+  "slug": "post_listing_drift_8a12b",
+  "title": "Exchange move (form 8-A12B by a firm already reporting ≥ 1 year) → under-performance after the new listing (veto)",
+  "mechanism": "Managers apply for a new listing while results still look good, before performance declines; holders who read the move as a quality stamp lose to sellers who discount the timing. Persists because the later decline is slow and the listing itself is good news.",
+  "source": "Dharan & Ikenberry (1995) JF 50(5) 1547-1574 (abstract summary checked 2026-12-29: poor returns after moving to AMEX/NYSE, concentrated in smaller firms; https://scilit.com/publications/a32cb3ff5c1272d956dde7586df7b187)",
+  "data": [
+   "submissions.zip form 8-A12B + filingDate",
+   "cik_map.parquet",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1",
+  "novelty": "grep 8-A12B / post-listing / exchange switch → no study. Critic: 8-A12B is also filed for preferred stock, notes and rights plans (poison pills, AR_038) → must isolate common-stock moves (e.g. with a same-window 8-K 3.01 transfer notice; check overlap with I062) or it tests the wrong event; the effect is in small firms, our $8 / 3 M $/day floor removes many; paper horizon is long, ours 60 bars.",
+  "critic_precount": "2026-12-29 features-only: 1,810 filings 2004-12 on mapped operating CIKs with first periodic report ≥ 365 d earlier, BEFORE liquidity and before removing preferred / notes / rights.",
+  "priority": 1,
+  "status": "rejected_by_critic",
+  "created": "2026-12-29",
+  "critic": "2026-12-30 REJECTED pre-build, counts only: common-stock moves isolated by the SEC file number (previous periodic report under 000-, new 8-A12B under 001-) or by an 8-K 3.01. After the liquidity floor only about 77 (000-) + 40 (3.01 on 001-) events are left in 2004-12, before removing rights plans, so < 300; the rest of the 1,810 filings are notes, preferred and rights plans."
+ },
+ {
+  "id": "I074",
+  "slug": "left_tail_momentum",
+  "title": "Left-tail momentum: heaviest past-year left tail (VaR1, 250 d) among equally volatile stocks → under-performance (veto)",
+  "mechanism": "Investors treat a stock's big past losses as one-off and underestimate that large losses tend to repeat. Holders and dip-buyers of such stocks overpay and lose to those who sell to them, as further bad news arrives. Persists because the names are costly to short and are held by inattentive retail investors.",
+  "source": "Atilgan, Bali, Demirtas & Gunaydin (2020) JFE 135(3) 725-753 'Left-tail momentum: Underreaction to bad news, costly arbitrage and equity returns' (https://econpapers.repec.org/RePEc:eee:jfinec:v:135:y:2020:i:3:p:725-753; only summaries read). Measure definition read second-hand in Khasawneh, McMillan & Kambouroudis (2024) IRFA 95, 103333: VaR / ES on the past 250 daily returns; that paper finds the effect in the UK and reports correlation 0.90 between ES5% and idiosyncratic volatility",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (close, avg_vol_20d)"
+  ],
+  "side": "H1 −1",
+  "novelty": "critic 2026-12-30 ACCEPT I074: grep left tail / VaR / expected shortfall → no study. The paper's RAW decile was refused: on 202 weekly sample days 69 % of it lies in the top 250-d volatility decile (= I005 IVOL, rejected). Only the part beyond volatility is tested. Overlap of the arm with every earlier autoresearch arm in MINE ≤ 16 % (CGO_LOW 15.8, DNBETA_TOP 15.6, MAX_TOP 10.1; base about 10). Risks: this is OUR volatility-controlled version, so a failure does not refute the paper's raw sort; monthly hold in the paper, 60 bars here; persistent state = overlapping trades; 250-day window starts 2004-09, so 2004 is a part year; events end 2021-12-31.",
+  "priority": 1,
+  "status": "done",
+  "created": "2026-12-30",
+  "study": "ar_047_left_tail_momentum",
+  "seal": "cd46a83e7f93e1b3",
+  "updated": "2026-12-30 22:23",
+  "verdict": "NULL"
+ },
+ {
+  "id": "I075",
+  "slug": "shelf_registration_s3",
+  "title": "First S-3 / S-3ASR shelf registration in 3 years → under-performance (veto)",
+  "mechanism": "Managers open a shelf when they expect to sell stock at a good price; holders who treat the filing as routine lose to sellers who expect the issue. Persists because no issue has happened yet and the filing is boiler-plate.",
+  "source": "web search 2026-12-30: no peer-reviewed long-run study of shelf FILINGS found, only SEO under-performance (issue date) and practitioner evidence that biotech S-3 filings precede financings; needs a proper source before the build",
+  "data": [
+   "submissions.zip form S-3 / S-3ASR + filingDate",
+   "cik_map.parquet",
+   "bars_hist_2026_stitched"
+  ],
+  "side": "H1 −1",
+  "novelty": "grep S-3 / shelf registration → no study. Critic: relative of AR_019 underwritten SEO (STOP) and AR_045 new debt (STOP) → count overlap; S-3 also covers resale of holders' shares and pure debt shelves, not separable from metadata; pre-count events.",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-30"
  }
 ]

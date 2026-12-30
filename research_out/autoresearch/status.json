@@ -1,42 +1,20 @@
 {
- "at": "2026-12-29 22:12",
- "studies": 45,
+ "at": "2026-12-30 22:23",
+ "studies": 46,
  "verdicts": {
-  "NULL": 10,
+  "NULL": 11,
   "STOP": 35
  },
  "queue": {
-  "done": 45,
-  "rejected_by_critic": 23,
+  "done": 46,
+  "rejected_by_critic": 24,
   "merged": 1,
-  "queued": 3
+  "queued": 4
  },
- "alpha_wealth": 0.002136,
- "verify_tests": 11,
+ "alpha_wealth": 0.001709,
+ "verify_tests": 12,
  "candidates": [],
  "last": [
-  {
-   "at": "2026-12-25 22:17",
-   "study": "ar_042_ipo_long_run",
-   "name": "AR_042_IPO_LONG_RUN",
-   "idea_id": "I066",
-   "question": "Do operating companies in months 7-36 after their IPO, bought at the next open on any eligible day, under-perform other CIK-mapped operating companies over the Book 60-bar trade?",
-   "verdict": "STOP",
-   "tests": {
-    "H1_IPO_YOUNG": "STOP"
-   },
-   "mine": {
-    "H1_IPO_YOUNG": {
-     "delta": -0.262,
-     "p_block": 0.16117,
-     "years_sign": "5/9",
-     "n": 132624
-    }
-   },
-   "verify": null,
-   "wealth": 0.002136,
-   "minutes": 1.9
-  },
   {
    "at": "2026-12-26 22:12",
    "study": "ar_043_earnings_distraction",
@@ -138,6 +116,36 @@
    "verify": null,
    "wealth": 0.002136,
    "minutes": 2.5
+  },
+  {
+   "at": "2026-12-30 22:23",
+   "study": "ar_047_left_tail_momentum",
+   "name": "AR_047_LEFT_TAIL_MOMENTUM",
+   "idea_id": "I074",
+   "question": "Among equally volatile stocks, does a stock with an unusually heavy left tail of daily returns over the past year (1st percentile, VaR1) under-perform over the next Book 60-bar trade?",
+   "verdict": "NULL",
+   "tests": {
+    "H1_LEFT_TAIL": "NULL"
+   },
+   "mine": {
+    "H1_LEFT_TAIL": {
+     "delta": -0.416,
+     "p_block": 0.0056,
+     "years_sign": "6/9",
+     "n": 433005
+    }
+   },
+   "verify": {
+    "H1_LEFT_TAIL": {
+     "delta": -0.446,
+     "p_block": 0.0058,
+     "alpha_j": 0.000427,
+     "years_sign": "7/9",
+     "n": 532910
+    }
+   },
+   "wealth": 0.001709,
+   "minutes": 3.0
   }
  ]
 }
