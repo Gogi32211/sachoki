@@ -57,3 +57,17 @@ def test_edge_map_follows_the_frame(monkeypatch):
     assert E.latest_edges_map(build=True) == {"AAA": [("G3", 0)]} and not calls
     E._FRAME_SEQ[0] = 8
     assert E.latest_edges_map(build=True) == {} and calls
+
+
+def test_key_mark_prefilter_equals_the_regex():
+    import ast
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "main.py")).read()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "_has_key_mark")
+    pat = re.search(r'_KEY_MARK = _re_guard\.compile\(rb"(.+)"\)', src).group(1)
+    ns = {"_KEY_MARK": re.compile(pat.encode())}
+    exec(ast.unparse(fn), ns)
+    for s in (b"u?apiKey=abc", b"API-KEY=1", b"api_token=2", b"x ToKeN=", b"Api_Key=", b"monkey=1", b"apikey:1", b"", b"api key=",
+              b'{"a":"b=c"}', b"token", b"=token"):
+        assert ns["_has_key_mark"](s) == bool(ns["_KEY_MARK"].search(s)), s
+    assert ns["_has_key_mark"](b"https://x/y?apiKey=abc") and not ns["_has_key_mark"](b'{"ticker":"KEY"}')

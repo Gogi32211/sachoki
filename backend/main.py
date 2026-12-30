@@ -400,7 +400,7 @@ async def _local_api_guard(request: Request, call_next):
     # str(exc). Scrub JSON bodies that contain a key-looking query param before they leave.
     if "application/json" in resp.headers.get("content-type", ""):
         body = b"".join([c async for c in resp.body_iterator])
-        if _KEY_MARK.search(body):
+        if _has_key_mark(body):
             from secrets_env import scrub as _scrub
             body = _scrub(body.decode("utf-8", "replace")).encode()
         from starlette.responses import Response as _Resp
@@ -412,6 +412,14 @@ async def _local_api_guard(request: Request, call_next):
 
 import re as _re_guard
 _KEY_MARK = _re_guard.compile(rb"(?i)(api[_-]?key|api[_-]?token|token)=")
+
+
+def _has_key_mark(body: bytes) -> bool:
+    """_KEY_MARK.search(body), 10x faster on large bodies: every match contains "key=" or "token=", so the regex runs only when
+    one of them is there. On the 90 MB Ultra answer the regex alone froze the whole server for 1-2 s (2026-12-30)."""
+    low = body.lower()
+    return (b"key=" in low or b"token=" in low) and _KEY_MARK.search(body) is not None
+
 
 app.include_router(portfolio_router)
 app.include_router(chart_obs_router)
