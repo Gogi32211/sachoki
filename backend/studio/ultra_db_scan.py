@@ -572,9 +572,14 @@ _CONF_CACHE: list = [0.0, {}]
 def _conf_map() -> dict:
     """{ticker: (conf, top)} for the LATEST bar (2026-07-21, CONF column). EMAs come
     from a light close-history query; every other feature from the last bar itself.
-    TTL 15 min."""
-    import time
-    if _CONF_CACHE[1] and (time.time() - _CONF_CACHE[0]) < 900:
+    Kept until the 1D store changes (was 15 min)."""
+    import os
+    from studio.paths import ANALYTICS_DB
+    try:
+        key = os.path.getmtime(ANALYTICS_DB)
+    except OSError:
+        key = None
+    if _CONF_CACHE[1] and _CONF_CACHE[0] == key:
         return _CONF_CACHE[1]
     m = {}
     try:
@@ -618,7 +623,7 @@ def _conf_map() -> dict:
         for i, tk in enumerate(last["ticker"]):
             if sc[i] != 0 or ext[i] != 0:
                 m[str(tk)] = (round(float(sc[i]), 1), det[i], round(float(ext[i]), 1), extd[i])
-        _CONF_CACHE[0] = time.time()
+        _CONF_CACHE[0] = key
         _CONF_CACHE[1] = m
     except Exception:
         log.debug("conf map failed", exc_info=True)
@@ -785,6 +790,65 @@ def _enrich_seq3(results: list, universes) -> None:
             r["seqbars"] = seq[-SEQ_BARS:]
 
 
+_MTF_SETS: dict = {}      # {tf: ((path, mtime), rev set, bs60 set)}
+
+
+def _mtf_sets() -> tuple[dict, dict]:
+    """({tf: {(ticker, day)}} REV turns, the same for buy_score ≥ 60) over the last two weeks of the 4H / 1H / 15m stores.
+    All tickers at once and kept until the store file changes (2026-12-30: ~3 s of every scan for the same answer)."""
+    _rev_sets: dict = {}
+    _bs_sets: dict = {}
+    try:
+        import os
+        import duckdb as _dk
+        from studio.paths import db_path as _idbp
+        from prebreak_v2 import prebreak_v2_score_sql as _pv2sql
+        _BS_T = ("LEAST(GREATEST((1.5*LEAST(GREATEST(COALESCE({v2},0),0),27)"
+                 " + 12*(CASE WHEN upper(COALESCE(vol_bucket,''))='B' THEN 1 ELSE 0 END)"
+                 " + 0.9*GREATEST(0, 55-COALESCE(rsi_14,50)))*1.3, 0), 100)")
+        def _veto(v2col):
+            _b = _BS_T.format(v2=v2col)
+            return (f"CASE WHEN rsi_14>=60 THEN LEAST({_b},20) "
+                    f"WHEN rsi_14<28 THEN LEAST({_b},60) ELSE {_b} END")
+        for _tfdb, _v2c in (("4h", "prebreak_v2"), ("1h", "prebreak_v2"),
+                            ("15m", f"({_pv2sql()})")):
+            try:
+                _path = _idbp(f"studio_{_tfdb}.duckdb")
+                _key = (_path, os.path.getmtime(_path))
+                _hit = _MTF_SETS.get(_tfdb)
+                if _hit and _hit[0] == _key:
+                    _rev_sets[_tfdb], _bs_sets[_tfdb] = _hit[1], _hit[2]
+                    continue
+                _c = _dk.connect(_path, read_only=True)
+                _rd = _c.execute(f"""
+                    WITH r AS (SELECT ticker, date, close, rsi_14,
+                        MIN(rsi_14) OVER (PARTITION BY ticker ORDER BY date
+                            ROWS BETWEEN 5 PRECEDING AND 1 PRECEDING) m5,
+                        LAG(close)  OVER (PARTITION BY ticker ORDER BY date) cp,
+                        LAG(rsi_14) OVER (PARTITION BY ticker ORDER BY date) rp
+                      FROM bars WHERE close >= 5
+                        AND date >= (SELECT max(date) FROM bars) - INTERVAL 14 DAY)
+                    SELECT DISTINCT ticker, strftime(CAST(date AS TIMESTAMP),'%Y-%m-%d') d
+                    FROM r WHERE m5 < 38 AND rsi_14 BETWEEN 30 AND 55
+                      AND close > cp AND rsi_14 > rp
+                """).fetchdf()
+                _bd = _c.execute(f"""
+                    SELECT DISTINCT ticker, strftime(CAST(date AS TIMESTAMP),'%Y-%m-%d') d
+                    FROM bars WHERE close >= 5
+                      AND date >= (SELECT max(date) FROM bars) - INTERVAL 6 DAY
+                      AND ({_veto(_v2c)}) >= 60
+                """).fetchdf()
+                _c.close()
+                _rev_sets[_tfdb] = set(zip(_rd["ticker"], _rd["d"]))
+                _bs_sets[_tfdb] = set(zip(_bd["ticker"], _bd["d"]))
+                _MTF_SETS[_tfdb] = (_key, _rev_sets[_tfdb], _bs_sets[_tfdb])
+            except Exception:
+                _rev_sets[_tfdb] = set(); _bs_sets[_tfdb] = set()
+    except Exception:
+        pass
+    return _rev_sets, _bs_sets
+
+
 def _enrich_buy_flags(results: list) -> None:
     """🟢 REV / 🔵 BRK buy-flags on the latest bar (validated 2026-07-18, flagval.py; the
     actionable output of the two-zone study). Needs 5-bar RSI lag features not in the
@@ -853,48 +917,7 @@ def _enrich_buy_flags(results: list) -> None:
     #   rev:  the strict REV-turn printed (min5-RSI<38 · RSI 30-55 · up · rising)
     #   bs60: intraday buy_score>=60 (v2 backbone; 15m computes v2 on the fly — its column
     #         is empty there by design, see the nightly hook note in studio_api)
-    _rev_sets: dict = {}
-    _bs_sets: dict = {}
-    try:
-        import duckdb as _dk
-        from studio.paths import db_path as _idbp
-        from prebreak_v2 import prebreak_v2_score_sql as _pv2sql
-        _BS_T = ("LEAST(GREATEST((1.5*LEAST(GREATEST(COALESCE({v2},0),0),27)"
-                 " + 12*(CASE WHEN upper(COALESCE(vol_bucket,''))='B' THEN 1 ELSE 0 END)"
-                 " + 0.9*GREATEST(0, 55-COALESCE(rsi_14,50)))*1.3, 0), 100)")
-        def _veto(v2col):
-            _b = _BS_T.format(v2=v2col)
-            return (f"CASE WHEN rsi_14>=60 THEN LEAST({_b},20) "
-                    f"WHEN rsi_14<28 THEN LEAST({_b},60) ELSE {_b} END")
-        for _tfdb, _v2c in (("4h", "prebreak_v2"), ("1h", "prebreak_v2"),
-                            ("15m", f"({_pv2sql()})")):
-            try:
-                _c = _dk.connect(_idbp(f"studio_{_tfdb}.duckdb"), read_only=True)
-                _rd = _c.execute(f"""
-                    WITH r AS (SELECT ticker, date, close, rsi_14,
-                        MIN(rsi_14) OVER (PARTITION BY ticker ORDER BY date
-                            ROWS BETWEEN 5 PRECEDING AND 1 PRECEDING) m5,
-                        LAG(close)  OVER (PARTITION BY ticker ORDER BY date) cp,
-                        LAG(rsi_14) OVER (PARTITION BY ticker ORDER BY date) rp
-                      FROM bars WHERE ticker IN ({ph}) AND close >= 5
-                        AND date >= (SELECT max(date) FROM bars) - INTERVAL 14 DAY)
-                    SELECT DISTINCT ticker, strftime(CAST(date AS TIMESTAMP),'%Y-%m-%d') d
-                    FROM r WHERE m5 < 38 AND rsi_14 BETWEEN 30 AND 55
-                      AND close > cp AND rsi_14 > rp
-                """, tks).fetchdf()
-                _bd = _c.execute(f"""
-                    SELECT DISTINCT ticker, strftime(CAST(date AS TIMESTAMP),'%Y-%m-%d') d
-                    FROM bars WHERE ticker IN ({ph}) AND close >= 5
-                      AND date >= (SELECT max(date) FROM bars) - INTERVAL 6 DAY
-                      AND ({_veto(_v2c)}) >= 60
-                """, tks).fetchdf()
-                _c.close()
-                _rev_sets[_tfdb] = set(zip(_rd["ticker"], _rd["d"]))
-                _bs_sets[_tfdb] = set(zip(_bd["ticker"], _bd["d"]))
-            except Exception:
-                _rev_sets[_tfdb] = set(); _bs_sets[_tfdb] = set()
-    except Exception:
-        pass
+    _rev_sets, _bs_sets = _mtf_sets()
     _TFS = ("4h", "1h", "15m")
     for r in results:
         rev = brk = False
@@ -1614,7 +1637,7 @@ def run_ultra_db_scan(
               FROM bars
               WHERE {where_sql}{date_sql}
             )
-            SELECT b.* FROM bars b JOIN (SELECT rid FROM ranked WHERE rn = 1) k ON b.rowid = k.rid
+            SELECT * FROM bars WHERE rowid IN (SELECT rid FROM ranked WHERE rn = 1)
         """, params).fetchdf()          # MEMORY (2026-12-30): rank row ids only, then read the 439 columns of the winners
 
         log.info("UltraDB scan: fetched %d latest bars for %s", len(latest), universes)

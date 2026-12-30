@@ -175,6 +175,10 @@ async def lifespan(app: FastAPI):
                     log.info("edge frame warmed %s", _key)
                 except Exception as _e:
                     log.warning("edge frame warmup %s failed: %s", _key, _e)
+            try:
+                _ER.warm_scan_maps()        # 2026-12-30: the first Ultra scan after a restart took 113 s building these
+            except Exception as _e:
+                log.warning("scan map warmup failed: %s", _e)
             # ── GC freeze (2026-10-12): the warm frames (3M + 5M rows as per-ticker DataFrames), the 2.1M-entry
             # h1_quiet map and friends are ~1.3 GB of long-lived Python containers. Every full collection walked
             # all of them while holding the GIL, and during those walks every request stalled (/api/health took

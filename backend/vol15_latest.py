@@ -197,30 +197,35 @@ def attach(results: list) -> list:
     try:
         import numpy as np
         import turn_pct as tp
-        loc = latest_location_map()
+        loc = latest_location_map(); imap = latest_intraday_map(); hit = []
         for r in results:
             t = (r.get("ticker") or "").upper(); v = vm.get(t); lc = loc.get(t)
             if not v or not lc or r.get("vol15_date") != v["date"] or lc[0] != v["date"]:
                 continue
-            o, c, mx, cr, cp = (np.nan if x is None else float(x) for x in v["raw"])
-            st = tp.state_codes([o], [c], [mx], [cr], [cp])
-            pct, base, mult = tp.turn_pct(np.array([lc[1]]), st)
-            if pct[0] == pct[0]:
-                r["turn_pct"], r["turn_base"], r["turn_x"] = int(pct[0]), int(base[0]), float(mult[0])
-                # 🔄+ TURN%+ (TURN_BOOST_V1) — + bar anatomy, RSI/CCI and the 1H/4H state of the same session
-                try:
-                    bar = lc[2]; mt = latest_intraday_map().get((t, v["date"]), {})
-                    g = lambda k: mt.get(k)
-                    F = tp.plus_features([bar["o"]], [bar["h"]], [bar["l"]], [bar["c"]], [bar["pc"]], [bar["atr"]],
-                                         [bar["rsi"]], [bar["rsi2"] or ""], [bar["cci"]], [g("rsi_last_1h")],
-                                         [g("rsi_last_4h")], [g("rsi_min_1h")], [g("rev_1h")], [g("rev_4h")],
-                                         [g("green_last_1h")])
-                    p0, _ = tp.turn_p(np.array([lc[1]]), st)
-                    pp, px = tp.turn_plus(np.array([lc[1]]), p0, F)
-                    if pp[0] == pp[0]:
-                        r["turn_plus"], r["turn_plus_x"] = int(pp[0]), float(px[0])
-                except Exception:
-                    log.debug("turn_plus attach skipped", exc_info=True)
+            hit.append((r, v["raw"], lc[1], lc[2], imap.get((t, v["date"]), {})))
+        # SPEED (2026-12-30): one call over all rows — the model functions take one value per bar; calling them once per row
+        # built a one-row DataFrame 3,400 times (8 s of every Ultra scan). Same functions, same numbers.
+        if hit:
+            raw = np.array([[np.nan if x is None else float(x) for x in h[1]] for h in hit], float)
+            st = np.array([h[2] for h in hit]); state = tp.state_codes(*raw.T)
+            pct, base, mult = tp.turn_pct(st, state)
+            # 🔄+ TURN%+ (TURN_BOOST_V1) — + bar anatomy, RSI/CCI and the 1H/4H state of the same session
+            pp = px = None
+            try:
+                b = lambda k: [h[3][k] for h in hit]
+                g = lambda k: [h[4].get(k) for h in hit]
+                F = tp.plus_features(b("o"), b("h"), b("l"), b("c"), b("pc"), b("atr"), b("rsi"), [x or "" for x in b("rsi2")],
+                                     b("cci"), g("rsi_last_1h"), g("rsi_last_4h"), g("rsi_min_1h"), g("rev_1h"), g("rev_4h"),
+                                     g("green_last_1h"))
+                pp, px = tp.turn_plus(st, tp.turn_p(st, state)[0], F)
+            except Exception:
+                log.debug("turn_plus attach skipped", exc_info=True)
+            for i, h in enumerate(hit):
+                if pct[i] == pct[i]:
+                    r = h[0]
+                    r["turn_pct"], r["turn_base"], r["turn_x"] = int(pct[i]), int(base[i]), float(mult[i])
+                    if pp is not None and pp[i] == pp[i]:
+                        r["turn_plus"], r["turn_plus_x"] = int(pp[i]), float(px[i])
     except Exception:
         log.debug("turn_pct attach skipped", exc_info=True)
     return results

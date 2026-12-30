@@ -106,23 +106,24 @@ def rank_map(build: bool = False) -> dict:
         return {}
     if not build and (60, 3_000_000) not in E._CACHE:
         return _MAP[2] if (time.time() - _MAP[0]) < 3600 else {}
+    stamp = E.frame_stamp()              # read before the frame, see frame_stamp()
     try:
         grp, as_of = E._frame(60, 3_000_000)
     except Exception:
         log.warning("rank_map: frame unavailable", exc_info=True)
         return {}
-    if _MAP[2] and _MAP[1] == str(as_of) and (time.time() - _MAP[0]) < 3600:
+    if _MAP[2] and _MAP[1] == (str(as_of), stamp):       # kept until the frame is rebuilt (was: 1 hour)
         return _MAP[2]
     # SINGLE-FLIGHT (2026-10-12): without this every concurrent Superchart request rebuilt the 205k-row map in
     # parallel when the hour expired (7 rebuilds of 18-70 s in 2.4 h, each holding the GIL). The first caller
     # builds; the others wait on the lock and reuse its result.
     with _BUILD_LOCK:
-        if _MAP[2] and _MAP[1] == str(as_of) and (time.time() - _MAP[0]) < 3600:
+        if _MAP[2] and _MAP[1] == (str(as_of), stamp):
             return _MAP[2]
-        return _build_rank_map(model, grp, as_of)
+        return _build_rank_map(model, grp, as_of, stamp)
 
 
-def _build_rank_map(model, grp, as_of) -> dict:
+def _build_rank_map(model, grp, as_of, stamp) -> dict:
     import edge_replay as E
     t0 = time.time(); rows = []
     setups = [(name, col, _family(name)) for name, col in E.SETUPS]
@@ -155,7 +156,7 @@ def _build_rank_map(model, grp, as_of) -> dict:
     df = percentiles(pd.DataFrame(rows, columns=["ticker", "date", "edge", "fam"]))
     out = {(t, d): dict(rank_pct=int(p), rank_edge=round(float(e), 2), rank_fam=f, rank_n=int(nn))
            for t, d, e, f, p, nn in zip(df["ticker"], df["date"], df["edge"], df["fam"], df["rank_pct"], df["rank_n"])}
-    _MAP[0] = time.time(); _MAP[1] = str(as_of); _MAP[2] = out
+    _MAP[0] = time.time(); _MAP[1] = (str(as_of), stamp); _MAP[2] = out
     log.info("rank_map: %d fire-days over %d sessions (%.1fs)", len(out), LOOKBACK_SESSIONS, time.time() - t0)
     return out
 

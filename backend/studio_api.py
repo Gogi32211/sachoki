@@ -978,7 +978,7 @@ def _ultra_from_db(req: UltraDBScanRequest):
             _zyyl(result.get("results") or [])
         except Exception:
             log.debug("ultra-from-db zyy attach skipped", exc_info=True)
-        return _sanitize_for_json(result)
+        return _json_response(result)
     except Exception as exc:
         log.exception("ultra_from_db failed")
         raise HTTPException(500, detail=str(exc))
@@ -1068,10 +1068,20 @@ def ultra_preview(req: UltraDBScanRequest):
             _zyyl(result.get("results") or [])
         except Exception:
             log.debug("ultra-preview zyy attach skipped", exc_info=True)
-        return _sanitize_for_json(result)
+        return _json_response(result)
     except Exception as exc:
         log.exception("ultra_preview failed")
         raise HTTPException(500, detail=str(exc))
+
+
+def _json_response(result):
+    """The screener payload (~90 MB) written straight to JSON. Returning the dict made FastAPI copy it value by value first
+    (jsonable_encoder, ~4 s per scan). Anything json cannot write (a date) still goes through that encoder: same output."""
+    import json
+    from fastapi.encoders import jsonable_encoder
+    from fastapi.responses import Response
+    body = json.dumps(_sanitize_for_json(result), default=jsonable_encoder, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    return Response(content=body.encode("utf-8"), media_type="application/json")
 
 
 def _sanitize_for_json(obj):

@@ -377,11 +377,11 @@ _V3_AXES_TS: list = [0.0]
 
 
 def _v3_axes_map() -> dict:
-    import time
-    if _V3_AXES and (time.time() - _V3_AXES_TS[0]) < 3600:
+    import edge_replay as _ER
+    stamp = _ER.frame_stamp()                       # kept until the frame is rebuilt (was: 1 hour)
+    if _V3_AXES and _V3_AXES_TS[0] == stamp:
         return _V3_AXES
     try:
-        import edge_replay as _ER
         grp, _ = _ER._frame(60, 3_000_000)
         m = {}
         for tk, g in grp.items():
@@ -394,7 +394,7 @@ def _v3_axes_map() -> dict:
                      "iv_vspike": bool(r.get("iv_vspike", False)),
                      "no_vol_event": bool(r.get("iv_dry", False))}
         if m:
-            _V3_AXES.clear(); _V3_AXES.update(m); _V3_AXES_TS[0] = time.time()
+            _V3_AXES.clear(); _V3_AXES.update(m); _V3_AXES_TS[0] = stamp
     except Exception:
         log.debug("v3 axes map build skipped", exc_info=True)
     return _V3_AXES

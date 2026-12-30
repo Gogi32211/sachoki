@@ -7,6 +7,7 @@ over every ticker's LAST daily bar so the screener can show it per row without a
 ticker day1h call. DETECTOR, not a trade signal (1.37× lift / 76% recall / 33% precision).
 """
 from __future__ import annotations
+import os
 import time
 import duckdb
 import numpy as np
@@ -20,12 +21,17 @@ _CACHE: list = [0.0, {}]        # [built_ts, {ticker: {"v","s","rs"}}]
 
 
 def latest_anatomy_map(ttl: int = 3600) -> dict:
-    """{ticker: {'v':'rev'|'cont'|'', 's':int, 'rs':bool}} for each ticker's LAST bar. TTL 1h."""
-    if _CACHE[1] and (time.time() - _CACHE[0]) < ttl:
+    """{ticker: {'v':'rev'|'cont'|'', 's':int, 'rs':bool}} for each ticker's LAST bar. Kept until one of its three bar files
+    changes (2026-12-30; was `ttl` = 1 hour, ~7 s per expiry for the same answer); `ttl` applies only if a file is unreadable."""
+    try:
+        key = tuple(os.path.getmtime(tf_db_path(tf)) for tf in ("1d", "1h", "15m"))
+    except OSError:
+        key = int(time.time() // ttl)
+    if _CACHE[1] and _CACHE[0] == key:
         return _CACHE[1]
     try:
         out = _compute()
-        _CACHE[0] = time.time(); _CACHE[1] = out
+        _CACHE[0] = key; _CACHE[1] = out
         return out
     except Exception:
         import logging

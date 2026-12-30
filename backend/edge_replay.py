@@ -1925,10 +1925,10 @@ def latest_div_map(lookback: int = 5) -> dict:
 
     `buy` = E_rsidiv_rs fired (bull divergence + RS-intact + rsi<45) · `deep` = the rsi<40 tier ·
     `top` = the 🔻 suppressor (bear divergence + rsi>65 + RS BROKEN). Ages are in bars, 0 = today.
-    Cold frame → {} (never blocks a scan to build one). TTL 1h.
+    Cold frame → {} (never blocks a scan to build one). Kept until the frame is rebuilt.
     """
-    import time
-    if _DIV_MAP_CACHE[1] and (time.time() - _DIV_MAP_CACHE[0]) < 3600:
+    stamp = frame_stamp()
+    if _DIV_MAP_CACHE[1] and _DIV_MAP_CACHE[0] == stamp:
         return _DIV_MAP_CACHE[1]
     if (60, 3_000_000) not in _CACHE:
         return {}
@@ -1957,7 +1957,7 @@ def latest_div_map(lookback: int = 5) -> dict:
                         if ok.any():
                             ent["rsi_lo" if c == "dv_rsi_lo" else "rsi_hi"] = round(float(vals[ok][-1]), 1)
                 m[tk] = ent
-        _DIV_MAP_CACHE[0] = time.time(); _DIV_MAP_CACHE[1] = m
+        _DIV_MAP_CACHE[0] = stamp; _DIV_MAP_CACHE[1] = m
         return m
     except Exception:
         log.debug("latest_div_map failed", exc_info=True)
@@ -2003,9 +2003,9 @@ def latest_edges_map(lookback: int = 5, build: bool = False) -> dict:
     """{ticker: [(code, age_bars)]} — Edge fires within the last `lookback` bars,
     from the warm (60, 3M) frame. With build=False (screener path) a cold frame
     returns {} instead of blocking the scan for a multi-minute build; the startup
-    warmer fills it shortly after boot. TTL 1h."""
-    import time
-    if _EDGE_MAP_CACHE[1] and (time.time() - _EDGE_MAP_CACHE[0]) < 3600:
+    warmer fills it shortly after boot. Kept until the frame is rebuilt."""
+    stamp = frame_stamp()
+    if _EDGE_MAP_CACHE[1] and _EDGE_MAP_CACHE[0] == stamp:
         return _EDGE_MAP_CACHE[1]
     if not build and (60, 3_000_000) not in _CACHE:
         return {}
@@ -2040,7 +2040,7 @@ def latest_edges_map(lookback: int = 5, build: bool = False) -> dict:
                     by_age.setdefault(age, []).append(code)
                 fires = [(c, a) for a, cs in by_age.items() for c in _collapse_codes(cs)]
                 m[tk] = sorted(fires, key=lambda x: x[1])
-        _EDGE_MAP_CACHE[0] = time.time()
+        _EDGE_MAP_CACHE[0] = stamp
         _EDGE_MAP_CACHE[1] = m
         return m
     except Exception:
@@ -2405,6 +2405,24 @@ def mass_bottom_map() -> dict:
     return _MASS_CACHE[1]
 
 
+def warm_scan_maps() -> None:
+    """Fill the maps an Ultra scan reads (from the warm frame and the nightly stores), so the first scan after a restart or the
+    nightly does not pay for them. Never raises; each map keeps its own validity rule."""
+    import time as _time
+    t0 = _time.time()
+    from rank_v1 import rank_map
+    from ultra_orchestrator import _v3_axes_map
+    from bottom_anatomy import latest_anatomy_map
+    from vol15_latest import latest_intraday_map, latest_location_map, latest_vol15_map
+    for f in (latest_edges_map, latest_div_map, rank_map, _v3_axes_map, latest_anatomy_map, latest_vol15_map,
+              latest_location_map, latest_intraday_map):
+        try:
+            f()
+        except Exception:
+            log.warning("warm_scan_maps: %s failed (non-fatal)", f.__name__, exc_info=True)
+    log.info("warm_scan_maps: %.1fs", _time.time() - t0)
+
+
 def refresh_after_intraday() -> dict:
     """Nightly, AFTER the 1h / 15m / m15_dayrsi stage (2026-10-23 stale-data audit). The 1D step rebuilds the
     hot frames (refresh_ob_days) BEFORE the intraday DBs receive the new session, so every intraday-derived
@@ -2428,6 +2446,7 @@ def refresh_after_intraday() -> dict:
            "as_of": [v[1] for v in _CACHE.values()], "seconds": round(_time.time() - t0, 1),
            "h1_dr_days": len(_H1_DR or ()), "qzcap": [len(x) for x in (_QZCAP or ((), ()))]}
     log.info("refresh_after_intraday: %s", out)
+    warm_scan_maps()
     return out
 
 
@@ -2490,11 +2509,22 @@ def refresh_ob_days():
                 _d2 = _prep(_d2)
                 _CACHE[_key] = ({tk: g.reset_index(drop=True)
                                  for tk, g in _d2.groupby("ticker", sort=False)}, _as2)
+                _FRAME_SEQ[0] += 1
                 _CACHE.move_to_end(_key)
                 _evict_frames()
         except Exception:
             pass
     return ndays
+
+
+_FRAME_SEQ = [0]                 # +1 after every frame build
+
+
+def frame_stamp() -> int:
+    """Changes whenever a frame was (re)built. Maps derived only from the frame (Edge fires, divergence, v3 axes, rank) are
+    keyed on it (2026-12-30); they used to expire every hour and each expiry cost one Ultra scan ~20-40 s for the same result.
+    Read it BEFORE _frame(): a build in between then only means one extra rebuild, never a stale map."""
+    return _FRAME_SEQ[0]
 
 
 _FRAME_LOCK = threading.Lock()   # 2026-07-13: serialize builds — see below
@@ -2518,6 +2548,7 @@ def _frame(months: int, dv_floor: float):
         df = _prep(df)
         grp = {tk: g.reset_index(drop=True) for tk, g in df.groupby("ticker", sort=False)}
         _CACHE[key] = (grp, as_of)
+        _FRAME_SEQ[0] += 1
         _evict_frames()                      # LRU, but the canonical frame is pinned
         return _CACHE[key]
 
