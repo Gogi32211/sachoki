@@ -8,7 +8,8 @@ Not the 📦 BOX row (backend/box_range.py: a 40-bar high base, 15-35 % wide) an
 
 2026-12-28 (user): own BOX7 row under F·P on 1W and 1D (on 1D at the last session of the week), CSV columns, Ultra filters (attach_latest).
 2026-12-28 (user "BOX7-is magvari 1D taimfreimzec"): DBOX7, the same rule on seven DAILY bars, 1D only: b["dbox7"], own row, frame, CSV, Ultra filters.
-  Measured 2004-26 ($8+, $10M+ a day): 254,189 zones, 6.3 per stock and year, 4.6 % wide, broken after 3 days (median), 53 % upwards. Ten days after the
+2026-12-31 (user "daamate BOX7-is dgiuri gasvlis isari orive mxares"): b["box7_out"], 1D: the first DAILY close out of the weekly zone (attach_exits).
+  DBOX7 measured 2004-26 ($8+, $10M+ a day): 254,189 zones, 6.3 per stock and year, 4.6 % wide, broken after 3 days (median), 53 % upwards. Ten days after the
   next open: DBOX↑ +0.11 %, DBOX↓ +0.38 %, any day +0.20 %; against any stock of the same day -0.03 / +0.03; +10 % within ten days 13 % (any day 16 %).
 DISPLAY ONLY (b["setup_marks"], b["box7"], b["dbox7"], never b["edges"]): Edge filters, the Brain and scores do not see it.
 Measured 2004-26 on all stocks ($8+, $10M+ a day): 51,154 zones, 1.3 per stock and year, half of them broken within 3 weeks, 55 % upwards (32 % when the
@@ -141,6 +142,32 @@ def attach_daily(result: list, df: pd.DataFrame) -> None:
         if b is not None:
             z = pd.Timestamp(w["box7"][4])
             b["box7"] = w["box7"][:4] + [str(z + pd.Timedelta(days=1) if z.dayofweek == 6 else z)[:10]]      # the Monday of the first week
+
+
+def attach_exits(result: list, df: pd.DataFrame, wdf: pd.DataFrame) -> None:
+    """1D: b["box7_out"] = [1 above / -1 below, low, high]: a daily close out of the BOX7 zone while the close before was not, against the frame known
+    at the last finished week. BOX↑ / BOX↓ wait for the weekly close, this one does not; a zone can give several (the price came back in).
+    df = daily bars, wdf = the weekly bars of the 1W chart. 2004-26, $10M+ a day: 41,137 up / 30,645 down, 41 % / 34 % go one zone height further
+    before a close behind the zone's middle; 20 days later -0.4 / -0.3 % against comparable stocks. A place, not an entry."""
+    if not result or df is None or not len(df) or wdf is None or not len(wdf):
+        return
+    if not finished(wdf.index[-1]):
+        wdf = wdf.iloc[:-1]
+    if not day_over(df.index[-1]):                                            # a running day can still close anywhere
+        df = df.iloc[:-1]
+    if not len(wdf) or len(df) < 2:
+        return
+    d, c = np.array([str(x)[:10] for x in df.index]), df["close"].to_numpy(float)
+    at = {str(b.get("date"))[:10]: b for b in result}
+    for z in zones(wdf["high"], wdf["low"], wdf["close"]):
+        for k in range(z["i"], len(wdf) if z["j"] is None else z["j"]):
+            L, H = z["edges"][min(k - z["i"], len(z["edges"]) - 1)]
+            w = wdf.index[k]
+            a, e = np.searchsorted(d, [last_session(w), last_session(pd.Timestamp(str(w)[:10]) + pd.Timedelta(days=7))], side="right")
+            for t in range(max(a, 1), e):                                     # the sessions of the week after the one that set the frame
+                side = 1 if c[t] > H >= c[t - 1] else -1 if c[t] < L <= c[t - 1] else 0
+                if side and d[t] in at:
+                    at[d[t]]["box7_out"] = [side, round(L, 4), round(H, 4)]
 
 
 def day_over(day, now=None) -> bool:

@@ -8174,8 +8174,10 @@ def api_bar_signals(ticker: str, tf: str = "1d", bars: int = 150, universe: str 
                 log.debug("week box attach skipped", exc_info=True)
         if tf == "1d":                                 # the same zones on the daily chart, at the last session of each week (2026-12-28, user)
             try:
-                from week_box import attach_daily as _wb_daily
-                _wb_daily(result, fetch_ohlcv(ticker, interval="1w", bars=150 + _BAR_SIGNALS_WARMUP))
+                from week_box import attach_daily as _wb_daily, attach_exits as _wb_exits
+                _wdf = fetch_ohlcv(ticker, interval="1w", bars=150 + _BAR_SIGNALS_WARMUP)
+                _wb_daily(result, _wdf)
+                _wb_exits(result, df, _wdf)                 # B↑ / B↓ (2026-12-31, user): the first daily close out of the zone
             except Exception:
                 log.debug("week box daily attach skipped", exc_info=True)
             try:                                       # DBOX7 / DBOX↑ / DBOX↓ (2026-12-28, user): the same rule on seven daily bars

@@ -137,3 +137,27 @@ def test_a_day_is_over_at_the_close():
     t = lambda s: pd.Timestamp(s, tz="America/New_York").tz_convert("UTC")
     assert not W.day_over("2026-12-22", t("2026-12-22 15:59")) and W.day_over("2026-12-22", t("2026-12-22 16:00"))
     assert W.day_over("2026-12-24", t("2026-12-24 13:00"))                     # half day
+
+
+def test_daily_exit_uses_the_frame_of_the_last_finished_week(monkeypatch):
+    h, l, c = _picture()
+    w = pd.date_range(end="2025-09-14", periods=len(c), freq="7D")
+    k = 60 + 10                                                               # the BOX7 week, frame 13.61-18.16; the next one closes above it
+    days = pd.bdate_range("2025-05-01", str(pd.Timestamp(W.last_session(w[k + 1])))[:10])
+    first = next(i for i, x in enumerate(days) if str(x)[:10] > W.last_session(w[k]))
+    x = np.full(len(days), 15.0)
+    x[first - 3] = 30                                                         # before the zone is known: no mark
+    x[first:first + 5] = [18.16, 18.5, 19, 18, 13.5]                          # on the edge, out, still out, back in, out below
+    df = pd.DataFrame(dict(close=x), index=days)
+    key = lambda i: str(days[i])[:10]
+    for weeks, over, want in ((k + 2, True, {1: 1, 4: -1}), (k + 1, True, {1: 1, 4: -1}), (k + 2, False, {1: 1, 4: -1}), (k, True, {})):
+        monkeypatch.setattr(W, "finished", lambda *_: over)                   # broken zone / open zone / running week in the data / zone not known yet
+        monkeypatch.setattr(W, "day_over", lambda *_: True)
+        res = [dict(date=str(q)[:10]) for q in days]
+        W.attach_exits(res, df, pd.DataFrame(dict(high=h[:weeks], low=l[:weeks], close=c[:weeks]), index=w[:weeks]))
+        got = {b["date"]: b["box7_out"] for b in res if "box7_out" in b and b["date"] >= key(first)}
+        assert got == {key(first + i): [s, 13.61, 18.16] for i, s in want.items()}
+    monkeypatch.setattr(W, "finished", lambda *_: True); monkeypatch.setattr(W, "day_over", lambda *_: False)
+    res = [dict(date=str(q)[:10]) for q in days]
+    W.attach_exits(res, df, pd.DataFrame(dict(high=h[:k + 1], low=l[:k + 1], close=c[:k + 1]), index=w[:k + 1]))
+    assert "box7_out" not in res[first + 4] and "box7_out" in res[first + 1]   # the running day gives no mark
