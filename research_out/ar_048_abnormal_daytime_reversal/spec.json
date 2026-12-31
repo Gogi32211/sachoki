@@ -1,0 +1,44 @@
+{
+ "name": "AR_048_ABNORMAL_DAYTIME_REVERSAL",
+ "sealed": "2026-12-31",
+ "protocol": "v2.1-auto (research_out/autoresearch/harness.py)",
+ "author": "research-agent (autonomous)",
+ "idea_id": "I076",
+ "question": "Does a stock whose up-opens were sold down during the day unusually often in the last 21 sessions, compared with its own previous 252 sessions, out-perform over the next Book 60-bar trade?",
+ "mechanism": "Overnight buying is mostly attention / noise demand, so daytime arbitrageurs learn to sell into every up-open. When they do it unusually often they also sell on days when the overnight move carried real good news, i.e. they over-correct. These daytime sellers lose to holders and to those who buy from them, as the price later recovers. Persists because the arbitrageur cannot tell news from noise at the open and discounts the chance of news.",
+ "source": "Akbas, Boehmer, Jiang & Koch (2022) JFE 145(3) 850-875 'Overnight returns, daytime reversals, and future stock returns' (https://econpapers.repec.org/RePEc:eee:jfinec:v:145:y:2022:i:3:p:850-875; only abstract fragments read, 2026-12-31). Measure read second-hand in a Thai-market replication (https://so09.tci-thaijo.org/index.php/PMR/article/download/8411/5276/48870): negative reversal = overnight up, daytime down; monthly share of days, standardised by its trailing 12-month average. Search summaries: holds in US and Canada, not in China or the other G7 markets",
+ "data": [
+  "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet (open, close, avg_vol_20d)"
+ ],
+ "features": "Negative daytime reversal day = open > previous close and close < open. NR21 = share of such days in the last 21 sessions (d included); BASE = the same share over the 252 sessions before those 21; AB_NR = NR21 / BASE. 274 consecutive chain bars needed, BASE > 0, pairs with |ln move| > 0.5 not counted as reversals. Each day, AB_NR deciles among eligible chains (close ≥ 8, close·avg_vol_20d ≥ 3 M), ties by sym, ticker. H1 = top decile. State arm, every eligible day; everything dated ≤ d.",
+ "universe": "all",
+ "tests": {
+  "arms": {
+   "H1_AB_NR_HIGH": {
+    "side": 1,
+    "definition": "top decile of the day's abnormal negative-daytime-reversal frequency (21 d share ÷ own prior 252 d share) → booster"
+   }
+  },
+  "k": 1,
+  "alpha": "alpha-investing, see bar"
+ },
+ "windows": {
+  "MINE": [
+   "2004-01-02",
+   "2012-12-31"
+  ],
+  "VERIFY": [
+   "2013-01-02",
+   "2021-12-31"
+  ],
+  "HOLDOUT": "2022-26 vault — not computed by this study"
+ },
+ "first_test": "MINE screen: side·Δ ≥ 0.25 pp, block-bootstrap p ≤ 0.1, ≥ 5/9 years, ≥ 100 days, ≥ 50 tickers, ≥ 300 events; a failed screen = STOP for that arm",
+ "bar": "VERIFY: side·Δ ≥ 0.3 pp, block p ≤ alpha_j (global alpha-investing wealth), MINE sign = VERIFY sign, ≥ 6/9 years, max year share ≤ 0.35, ≥ 200 days, ≥ 100 tickers, Δ without the top-20 tickers and 1/99-trimmed Δ ≥ 0.15 → AUTO_CANDIDATE (forward seal next); else NULL",
+ "measure": "A2 = Book21 excess vs date × price band × ATR-quintile opportunity set (trail_v2, 60 bars, 15 bp); Δ = mean A2(arm) − mean A2(universe ∖ arm), day sums, stationary block bootstrap (mean block 20 d)",
+ "seed": 20261124,
+ "features_sha256": "e0740e7f7028b4d91e2c5423682a071624c730658d57d639c58d99c9102c5150",
+ "events_sha256": "265ff868b2df28812c5940ed951867369844277b31edaf239c72ccf4013e0400",
+ "contract": "PASS 2026-12-31 22:11 causality {'cut': '2010-06-30', 'full_before_cut': 313737, 'until_before_cut': 313737, 'only_full': 0, 'only_until': 0}",
+ "critic": "critic 2026-12-31 ACCEPT I076: grep daytime reversal / Akbas → no study. Relative of AR_001 (NULL near-miss, overnight-up / intraday-down = VETO), but the mechanism is different (over-correction by arbitrageurs, not distribution by the better informed), the measure counts days against the stock's OWN history, and the claimed sign is OPPOSITE. Pre-seal counts only, MINE: 25.6 % of the arm lies in AR_001 H1_TUG_TOP (base about 10), all other earlier arms ≤ 13.1 %. Risks: rolling 21 / 252-session windows and the ratio form are OURS (paper: calendar months; ratio vs difference and whether the current month enters the average were not readable), so a failure does not refute the paper; paper horizon is about one month, ours 60 bars; the arm's median 21-day return is −1.3 % vs +1.3 % for the rest, so part of any effect could be short-term reversal; open = previous close (counted as no reversal) on 5-6 % of days; first events 2004-10; events end 2021-12-31. Wealth 0.0017 → a VERIFY needs p ≤ ~0.0003."
+}
