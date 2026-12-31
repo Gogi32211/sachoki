@@ -3995,7 +3995,7 @@ export default function SuperchartPanel({
       'SWING_CONF',
       // ── All scores (2026-07-18 — every score visible historically in the export)
       'ultra_score','ultra_score_band','ultra_score_v3','ultra_score_v3_band',
-      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'FOCUS_PB', 'BOX7', 'BOX7_WEEKS', 'BOX7_LOW', 'BOX7_HIGH', 'DBOX7', 'DBOX7_DAYS', 'DBOX7_LOW', 'DBOX7_HIGH', 'POC', 'POC_SIDE', 'POC_DIST', 'EMA20_DEG', 'EMA50_DEG', 'EMA200_DEG', 'EMA_TURN', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
+      'prebreak_v2','prebreak_v3','rev_buy','brk_buy','mtf_echo','mtf_score_conf','turn_echo_n','h4_rev_today','h1_rev_today','fly_fresh','EDGES', 'ZYY', 'SETUP_MARKS', 'FOCUS_PB', 'BOX7', 'BOX7_WEEKS', 'BOX7_LOW', 'BOX7_HIGH', 'BOX7_OUT', 'BOX7_OUT_LOW', 'BOX7_OUT_HIGH', 'DBOX7', 'DBOX7_DAYS', 'DBOX7_LOW', 'DBOX7_HIGH', 'POC', 'POC_SIDE', 'POC_DIST', 'EMA20_DEG', 'EMA50_DEG', 'EMA200_DEG', 'EMA_TURN', 'SEQ34', 'SEQ34_WIN', 'SEQ34_DSR', 'SEQ34_COARSE', 'SEQ34_PS_MED', 'SEQ_CTX', 'SEQ_CTX_UP', 'SEQ_ENS', 'SEQ_ENS_UP', 'CONF', 'CONF_TOP', 'CONF_EXT', 'CONF_EXT_TOP',
       // ── chart↔CSV parity (2026-07-21): everything the Superchart renders
       'L_SIG','L34_GRADE','BAR_BODY_WICK','BAR_GAP_RANGE','BAR_LINE5','SUFFIX','BUY_SCORE','RSI','CCI','PROFILE_SCORE','PROFILE_CAT','EDGE_GOLD',
       'SEQ_CTX_LAYER','SEQ_CTX_KIND','SEQ_CTX_MEAN','SEQ_CTX_SIG','SEQ_ENS_DETAIL',
@@ -4322,6 +4322,9 @@ export default function SuperchartPanel({
       b.box7?.[2] ?? '',
       b.box7?.[0] ?? '',
       b.box7?.[1] ?? '',
+      box7Out(b),
+      b.box7_out?.[1] ?? '',
+      b.box7_out?.[2] ?? '',
       !b.dbox7 ? '' : b.dbox7[3] || b.dbox7[2] === 7 ? dbox7Mark(b) : 'IN',
       b.dbox7?.[2] ?? '',
       b.dbox7?.[0] ?? '',

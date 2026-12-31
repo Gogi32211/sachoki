@@ -104,13 +104,15 @@ def test_ultra_rows(monkeypatch, tmp_path):
     import json
     f = tmp_path / "x.json"
     f.write_text(json.dumps({"date": "2026-12-22", "done": False, "rows": {"A": [10, 12, 9, 0, 0, 11], "B": [10, 12, 8, 1, 2, 13]},
-                            "days": {"B": [11, 13, 7, -1, 0, 10.5], "D": [5, 6, 9, 0, 0, 5.5]}}))
+                            "days": {"B": [11, 13, 7, -1, 0, 10.5], "D": [5, 6, 9, 0, 0, 5.5]},
+                            "out": {"B": [[-1, 0], [1, 3]]}}))
     monkeypatch.setattr(W, "FILE_LATEST", str(f)); W.LATEST.clear()
     row = lambda t, day="2026-12-22", p=None: W.attach_latest([dict(ticker=t, scan_date=day, last_price=p)])[0]
     assert [row("A", p=p).get("box7") for p in (11, 12.5, 9.5, None)] == ["IN", "IN▲", "IN▼", "IN"]
     x = row("B", "2026-12-23")
     assert (x["box7"], x["box7_low"], x["box7_high"], x["box7_weeks"]) == ("BOX↑ 2", 10, 12, 8)
     assert (x["dbox7"], x["dbox7_low"], x["dbox7_high"], x["dbox7_days"]) == ("DBOX↓ 0", 11, 13, 7)
+    assert x["box7_out"] == ["B↓ 0", "B↑ 3"] and "box7_out" not in row("A") and "box7_out" not in row("B", "2026-12-24")
     assert row("D")["dbox7"] == "IN" and row("D", "2026-12-23", 6.2)["dbox7"] == "IN▲" and "box7" not in row("D") and "dbox7" not in row("A")
     assert "box7" not in row("A", "2026-12-21") and "box7" not in row("A", "2026-12-24") and "box7" not in row("C")
     W.LATEST.clear()
@@ -161,3 +163,21 @@ def test_daily_exit_uses_the_frame_of_the_last_finished_week(monkeypatch):
     res = [dict(date=str(q)[:10]) for q in days]
     W.attach_exits(res, df, pd.DataFrame(dict(high=h[:k + 1], low=l[:k + 1], close=c[:k + 1]), index=w[:k + 1]))
     assert "box7_out" not in res[first + 4] and "box7_out" in res[first + 1]   # the running day gives no mark
+
+
+def test_the_nightly_file_has_the_exits_of_the_chart():
+    h, l, c = _picture()
+    w = pd.date_range(end="2025-09-14", periods=len(c), freq="7D")
+    k = 60 + 10
+    days = pd.bdate_range("2025-05-01", W.last_session(w[k + 1]))
+    first = next(i for i, x in enumerate(days) if str(x)[:10] > W.last_session(w[k]))
+    x = np.full(len(days), 15.0)
+    x[first:first + 5] = [18.16, 18.5, 19, 18, 13.5]
+    wk = pd.DataFrame(dict(ticker="A", w=[(q + pd.Timedelta(days=1)).date() for q in w[:k + 1]], h=h[:k + 1], l=l[:k + 1], c=c[:k + 1]))
+    dy = pd.DataFrame(dict(ticker="A", date=days, c=x))
+    n = len(days) - 1
+    want = {"A": [[-1, n - first - 4], [1, n - first - 1]]}
+    import json
+    assert json.loads(json.dumps(W._newest_exits(wk, dy, True))) == want      # it is saved as json
+    more = pd.concat([wk, wk.iloc[-1:].assign(w=(w[k + 1] + pd.Timedelta(days=1)).date(), c=99.0)])
+    assert W._newest_exits(more, dy, False) == want                           # the running week is left out

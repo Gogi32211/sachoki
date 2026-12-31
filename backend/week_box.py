@@ -8,7 +8,8 @@ Not the 📦 BOX row (backend/box_range.py: a 40-bar high base, 15-35 % wide) an
 
 2026-12-28 (user): own BOX7 row under F·P on 1W and 1D (on 1D at the last session of the week), CSV columns, Ultra filters (attach_latest).
 2026-12-28 (user "BOX7-is magvari 1D taimfreimzec"): DBOX7, the same rule on seven DAILY bars, 1D only: b["dbox7"], own row, frame, CSV, Ultra filters.
-2026-12-31 (user "daamate BOX7-is dgiuri gasvlis isari orive mxares"): b["box7_out"], 1D: the first DAILY close out of the weekly zone (attach_exits).
+2026-12-31 (user "daamate BOX7-is dgiuri gasvlis isari orive mxares"): b["box7_out"], 1D: the first DAILY close out of the weekly zone (attach_exits);
+  the same day CSV columns and Ultra filters: rows carry box7_out = ["B↑ 0", "B↓ 3"], sessions ago, newest first.
   DBOX7 measured 2004-26 ($8+, $10M+ a day): 254,189 zones, 6.3 per stock and year, 4.6 % wide, broken after 3 days (median), 53 % upwards. Ten days after the
   next open: DBOX↑ +0.11 %, DBOX↓ +0.38 %, any day +0.20 %; against any stock of the same day -0.03 / +0.03; +10 % within ten days 13 % (any day 16 %).
 DISPLAY ONLY (b["setup_marks"], b["box7"], b["dbox7"], never b["edges"]): Edge filters, the Brain and scores do not see it.
@@ -17,6 +18,7 @@ close stands at the bottom of the frame, 75 % at the top). Eight weeks after the
 stock of the same week -0.17, better in 13 of 23 years. RGTI (+77 %) and AMD (+90 %) are the tail: 5 % of BOX↑ rise 30 % within eight weeks. A watch list, not an entry."""
 from __future__ import annotations
 
+import functools
 import json
 import os
 import threading
@@ -33,6 +35,7 @@ LIST_WEEKS = 4                                                                # 
 _CACHE: dict = {}
 _TTL = 600
 _LOCK = threading.Lock()
+KEEP_DAYS = 10                                                                # and up to N = 10 sessions for B↑ / B↓
 KEEP_WEEKS = 10                                                               # the Ultra filters look back up to N = 10 finished weeks
 LATEST: dict = {}
 DAY_BARS = 900                                                                # DBOX7 in the nightly file: as many daily bars as the 1D chart loads
@@ -71,6 +74,7 @@ def zones(h, l, c) -> list:
     return out
 
 
+@functools.lru_cache(maxsize=20000)
 def last_session(day) -> str:
     """the last trading day of the week `day` belongs to (weekly bars are stamped with the Sunday or the Monday)"""
     import exchange_calendars as xc
@@ -157,17 +161,28 @@ def attach_exits(result: list, df: pd.DataFrame, wdf: pd.DataFrame) -> None:
         df = df.iloc[:-1]
     if not len(wdf) or len(df) < 2:
         return
-    d, c = np.array([str(x)[:10] for x in df.index]), df["close"].to_numpy(float)
-    at = {str(b.get("date"))[:10]: b for b in result}
-    for z in zones(wdf["high"], wdf["low"], wdf["close"]):
-        for k in range(z["i"], len(wdf) if z["j"] is None else z["j"]):
+    d, at = [str(x)[:10] for x in df.index], {str(b.get("date"))[:10]: b for b in result}
+    for t, side, L, H in exits(d, df["close"].to_numpy(float), wdf.index, wdf["high"], wdf["low"], wdf["close"]):
+        if d[t] in at:
+            at[d[t]]["box7_out"] = [side, round(L, 4), round(H, 4)]
+
+
+def exits(d, c, weeks, wh, wl, wc, first: int = 1) -> list:
+    """[(index of the day, 1 / -1, low, high)] in the order of the days, from index `first` on; d = dates "YYYY-MM-DD" and c = closes of finished days,
+    weeks / wh / wl / wc = finished weeks"""
+    out, d = [], np.asarray(d)
+    for z in zones(wh, wl, wc):
+        for k in range(z["i"], len(weeks) if z["j"] is None else z["j"]):
+            nxt = last_session(str(pd.Timestamp(str(weeks[k])[:10]) + pd.Timedelta(days=7))[:10])
+            if nxt < d[first]:
+                continue
             L, H = z["edges"][min(k - z["i"], len(z["edges"]) - 1)]
-            w = wdf.index[k]
-            a, e = np.searchsorted(d, [last_session(w), last_session(pd.Timestamp(str(w)[:10]) + pd.Timedelta(days=7))], side="right")
-            for t in range(max(a, 1), e):                                     # the sessions of the week after the one that set the frame
+            a, e = np.searchsorted(d, [last_session(str(weeks[k])[:10]), nxt], side="right")
+            for t in range(max(a, first), e):                                 # the sessions of the week after the one that set the frame
                 side = 1 if c[t] > H >= c[t - 1] else -1 if c[t] < L <= c[t - 1] else 0
-                if side and d[t] in at:
-                    at[d[t]]["box7_out"] = [side, round(L, 4), round(H, 4)]
+                if side:
+                    out.append((int(t), side, float(L), float(H)))
+    return out
 
 
 def day_over(day, now=None) -> bool:
@@ -215,19 +230,21 @@ def _daily(day: str) -> pd.DataFrame:
     with get_analytics_conn() as con:
         return con.execute("""
             WITH u AS (SELECT ticker, min(universe) u FROM bars WHERE universe <> 'index' AND date = CAST(? AS DATE) AND close > 0 GROUP BY 1)
-            SELECT b.ticker, b.high AS h, b.low AS l, b.close AS c FROM bars b JOIN u ON u.ticker = b.ticker AND u.u = b.universe
+            SELECT b.ticker, b.date, b.high AS h, b.low AS l, b.close AS c FROM bars b JOIN u ON u.ticker = b.ticker AND u.u = b.universe
             WHERE b.close > 0 AND b.date >= CAST(? AS DATE) - INTERVAL 1400 DAY
             QUALIFY row_number() OVER (PARTITION BY b.ticker ORDER BY b.date DESC) <= ? ORDER BY b.ticker, b.date""", [day, day, DAY_BARS]).df()
 
 
 def build_latest() -> dict:
     """data/week_box_latest.json for the Ultra filters: every live stock, no price or volume limit. rows[ticker] = [low, high, weeks, side, ago, last close]:
-    side 0 = the zone still holds, 1 / -1 = closed above / below it `ago` finished weeks before the newest finished one; days = the same for DBOX7"""
+    side 0 = the zone still holds, 1 / -1 = closed above / below it `ago` finished weeks before the newest finished one; days = the same for DBOX7;
+    out[ticker] = [[1 / -1, sessions ago], ...] = B↑ / B↓ of the last KEEP_DAYS sessions, newest first"""
     t0 = time.time()
     day, done, df = _weekly(0)
     rows, scanned = _newest(df, done)
-    days, _ = _newest(_daily(day), True)
-    res = {"date": day, "done": bool(done), "scanned": scanned, "rows": rows, "days": days, "secs": round(time.time() - t0, 1)}
+    dd = _daily(day)
+    days, _ = _newest(dd, True)
+    res = {"date": day, "done": bool(done), "scanned": scanned, "rows": rows, "days": days, "out": _newest_exits(df, dd, done), "secs": round(time.time() - t0, 1)}
     with open(FILE_LATEST + ".tmp", "w") as f:
         json.dump(res, f)
     os.replace(FILE_LATEST + ".tmp", FILE_LATEST)
@@ -253,9 +270,30 @@ def _newest(df: pd.DataFrame, done: bool):
     return rows, len(cut) - 1
 
 
+def _cuts(df: pd.DataFrame) -> dict:
+    tick = df.ticker.to_numpy()
+    cut = np.flatnonzero(np.r_[True, tick[1:] != tick[:-1], True])
+    return {tick[a]: (int(a), int(b)) for a, b in zip(cut[:-1], cut[1:])}
+
+
+def _newest_exits(wdf: pd.DataFrame, ddf: pd.DataFrame, done: bool) -> dict:
+    out, wk, dy = {}, _cuts(wdf), _cuts(ddf)
+    W, H, L, C = wdf.w.astype(str).to_numpy(), *(wdf[k].to_numpy(float) for k in "hlc")
+    D, X = ddf.date.astype(str).str[:10].to_numpy(), ddf.c.to_numpy(float)
+    for t, (a, b) in wk.items():
+        m, (p, q) = b if done else b - 1, dy.get(t, (0, 0))
+        n = q - p
+        if m > a and n > 1:
+            got = exits(D[p:q], X[p:q], W[a:m], H[a:m], L[a:m], C[a:m], max(1, n - KEEP_DAYS))
+            if got:
+                out[t] = [[side, n - 1 - i] for i, side, _, _ in reversed(got)]
+    return out
+
+
 def attach_latest(results: list) -> list:
     """Ultra rows: box7 = "IN" (+ "▲" / "▼" when the price stands outside while the week is still running) or "BOX↑ 2" / "BOX↓ 0" (finished weeks ago), and
-    box7_low / box7_high / box7_weeks; dbox7, dbox7_low / _high / _days = the same for the daily zone ("DBOX↑ 2" = two sessions ago). Only rows of the file's own date or of the next session: an old zone is not today's."""
+    box7_low / box7_high / box7_weeks; dbox7, dbox7_low / _high / _days = the same for the daily zone ("DBOX↑ 2" = two sessions ago);
+    box7_out = ["B↑ 0", ...], the daily closes out of the weekly zone. Only rows of the file's own date or of the next session: an old zone is not today's."""
     from step_row import _next_session
     try:
         m = os.path.getmtime(FILE_LATEST)
@@ -284,6 +322,8 @@ def attach_latest(results: list) -> list:
                 p = r.get("last_price") or r.get("close") or close
                 mark = "IN" + ("▲" if p > hi else "▼" if p < lo else "")
             r.update({key: mark, f"{key}_low": lo, f"{key}_high": hi, f"{key}_{unit}": bars})
+        if LATEST.get("out", {}).get(t):
+            r["box7_out"] = [f"B{'↑' if side > 0 else '↓'} {ago}" for side, ago in LATEST["out"][t]]
     return results
 
 
@@ -357,4 +397,4 @@ if __name__ == "__main__":
     r = scan()
     print(f"BOX7 list {r['as_of']}: {r['count']} stocks of {r['scanned']}, computed in {r['secs']} s")
     x = build_latest()
-    print(f"BOX7 / DBOX7 for the Ultra filters {x['date']}: {len(x['rows'])} / {len(x['days'])} of {x['scanned']} stocks, {x['secs']} s")
+    print(f"BOX7 / DBOX7 for the Ultra filters {x['date']}: {len(x['rows'])} / {len(x['days'])} of {x['scanned']} stocks, B↑ / B↓ {len(x['out'])}, {x['secs']} s")
