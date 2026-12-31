@@ -1297,5 +1297,27 @@
   },
   "wealth": 0.001709,
   "minutes": 3.0
+ },
+ {
+  "at": "2026-12-31 22:12",
+  "study": "ar_048_abnormal_daytime_reversal",
+  "name": "AR_048_ABNORMAL_DAYTIME_REVERSAL",
+  "idea_id": "I076",
+  "question": "Does a stock whose up-opens were sold down during the day unusually often in the last 21 sessions, compared with its own previous 252 sessions, out-perform over the next Book 60-bar trade?",
+  "verdict": "STOP",
+  "tests": {
+   "H1_AB_NR_HIGH": "STOP"
+  },
+  "mine": {
+   "H1_AB_NR_HIGH": {
+    "delta": -0.021,
+    "p_block": 0.60588,
+    "years_sign": "5/9",
+    "n": 420949
+   }
+  },
+  "verify": null,
+  "wealth": 0.001709,
+  "minutes": 1.2
  }
 ]

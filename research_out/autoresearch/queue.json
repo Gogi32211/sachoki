@@ -1412,5 +1412,41 @@
   "priority": 2,
   "status": "queued",
   "created": "2026-12-30"
+ },
+ {
+  "id": "I076",
+  "slug": "abnormal_daytime_reversal",
+  "title": "Abnormally frequent negative daytime reversals (overnight up, day down) → out-performance (booster)",
+  "mechanism": "Overnight buying is mostly attention / noise demand, so daytime arbitrageurs learn to sell into every up-open. When they do it unusually often they also sell on days when the overnight move carried real good news, i.e. they over-correct. These daytime sellers lose to holders and to those who buy from them, as the price later recovers. Persists because the arbitrageur cannot tell news from noise at the open and discounts the chance of news.",
+  "source": "Akbas, Boehmer, Jiang & Koch (2022) JFE 145(3) 850-875 'Overnight returns, daytime reversals, and future stock returns' (https://econpapers.repec.org/RePEc:eee:jfinec:v:145:y:2022:i:3:p:850-875; only abstract fragments read, 2026-12-31). Measure read second-hand in a Thai-market replication (https://so09.tci-thaijo.org/index.php/PMR/article/download/8411/5276/48870): negative reversal = overnight up, daytime down; monthly share of days, standardised by its trailing 12-month average. Search summaries: holds in US and Canada, not in China or the other G7 markets",
+  "data": [
+   "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet"
+  ],
+  "side": "H1 +1",
+  "novelty": "see critic",
+  "priority": 1,
+  "critic": "critic 2026-12-31 ACCEPT I076: grep daytime reversal / Akbas → no study. Relative of AR_001 (NULL near-miss, overnight-up / intraday-down = VETO), but the mechanism is different (over-correction by arbitrageurs, not distribution by the better informed), the measure counts days against the stock's OWN history, and the claimed sign is OPPOSITE. Pre-seal counts only, MINE: 25.6 % of the arm lies in AR_001 H1_TUG_TOP (base about 10), all other earlier arms ≤ 13.1 %. Risks: rolling 21 / 252-session windows and the ratio form are OURS (paper: calendar months; ratio vs difference and whether the current month enters the average were not readable), so a failure does not refute the paper; paper horizon is about one month, ours 60 bars; the arm's median 21-day return is −1.3 % vs +1.3 % for the rest, so part of any effect could be short-term reversal; open = previous close (counted as no reversal) on 5-6 % of days; first events 2004-10; events end 2021-12-31. Wealth 0.0017 → a VERIFY needs p ≤ ~0.0003.",
+  "status": "done",
+  "created": "2026-12-31",
+  "study": "ar_048_abnormal_daytime_reversal",
+  "seal": "3c7019b630a54d6f",
+  "updated": "2026-12-31 22:12",
+  "verdict": "STOP"
+ },
+ {
+  "id": "I077",
+  "slug": "insider_silence",
+  "title": "Sudden insider silence: a routine same-month seller does not sell this year → out-performance; a routine buyer does not buy → under-performance",
+  "mechanism": "Insiders who hold strong private news avoid trading because of litigation risk, so a routine seller who suddenly stays silent may know good news and a silent routine buyer bad news. Holders who watch only filed trades miss the absent one and lose to those who notice. Persists because no filing ever announces a non-trade.",
+  "source": "Hong & Li (2019) JFQA 54(4) 1499-1538 'The Information Content of Sudden Insider Silence' (search summary only, 2026-12-31: https://econpapers.repec.org/RePEc:cup:jfinqa:v:54:y:2019:i:04:p:1499-1538_00); exact routine definition must be read before the seal",
+  "data": [
+   "sec/form345/*.zip (from 2006q1)",
+   "/Volumes/QUANT_RESEARCH/source_data/hist_1d/bars_hist_2026_stitched.parquet"
+  ],
+  "side": "H1 +1 (routine-sell silence), H2 −1 (routine-buy silence)",
+  "novelty": "INSIDER_HIST_V1 and INSIDER_OPP_V1 (both NULL) tested FILED trades; this is the ABSENCE of an expected trade. Critic: form345 starts 2006, a routine needs ≥ 2 prior years → MINE only about 2008-12, so ≥ 5 years with the right sign = all 5; silence is known only after the month ends plus the 2-business-day Form 4 lag; amended / late filings must be joined on filing date; pre-count H2 (few routine buys).",
+  "priority": 2,
+  "status": "queued",
+  "created": "2026-12-31"
  }
 ]

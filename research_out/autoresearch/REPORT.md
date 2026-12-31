@@ -1,9 +1,10 @@
 # 🤖 Autoresearch — journal
 
-46 studies · {'NULL': 11, 'STOP': 35} · queue {'done': 46, 'rejected_by_critic': 24, 'merged': 1, 'queued': 4} · alpha wealth 0.001709 (start 0.025) · VERIFY tests 12
+47 studies · {'NULL': 11, 'STOP': 36} · queue {'done': 47, 'rejected_by_critic': 24, 'merged': 1, 'queued': 5} · alpha wealth 0.001709 (start 0.025) · VERIFY tests 12
 
 | when | study | question | verdict | MINE Δ / p | VERIFY Δ / p (α_j) |
 |---|---|---|---|---|---|
+| 2026-12-31 22:12 | ar_048_abnormal_daytime_reversal | Does a stock whose up-opens were sold down during the day unusually often in the last 21 s | STOP | H1_AB_NR_HIGH -0.021/0.60588 |  |
 | 2026-12-30 22:23 | ar_047_left_tail_momentum | Among equally volatile stocks, does a stock with an unusually heavy left tail of daily ret | NULL | H1_LEFT_TAIL -0.416/0.0056 | H1_LEFT_TAIL -0.446/0.0058 (0.000427) |
 | 2026-12-29 22:12 | ar_046_information_intensity_8k | Among US companies that file 10-K/10-Q reports, do stocks with unusually many 8-K filings  | STOP | H1_MANY_8K -0.058/0.31974; H2_FEW_8K -0.006/0.5233 |  |
 | 2026-12-29 17:45 | ar_045_new_debt_obligation_203 | After a non-financial company files its first 8-K in a year reporting a new direct financi | STOP | H1_NEW_DEBT 0.189/0.69166 |  |
@@ -132,3 +133,5 @@
 | I073 | rejected_by_critic | Exchange move (form 8-A12B by a firm already reporting ≥ 1 year) → under-performance after | 1 |
 | I074 | done | Left-tail momentum: heaviest past-year left tail (VaR1, 250 d) among equally volatile stoc | 1 |
 | I075 | queued | First S-3 / S-3ASR shelf registration in 3 years → under-performance (veto) | 2 |
+| I076 | done | Abnormally frequent negative daytime reversals (overnight up, day down) → out-performance  | 1 |
+| I077 | queued | Sudden insider silence: a routine same-month seller does not sell this year → out-performa | 2 |

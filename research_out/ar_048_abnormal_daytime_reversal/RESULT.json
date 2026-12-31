@@ -1,0 +1,65 @@
+{
+ "name": "AR_048_ABNORMAL_DAYTIME_REVERSAL",
+ "seal": "3c7019b630a54d6f",
+ "run_at": "2026-12-31 22:11",
+ "stages": {
+  "MINE_join": {
+   "H1_AB_NR_HIGH": {
+    "events": 1011369,
+    "on_frame": 1011369,
+    "eligible": 432724
+   }
+  },
+  "MINE": {
+   "H1_AB_NR_HIGH": {
+    "n": 420949,
+    "n_base": 4575066,
+    "arm_A2": -0.02,
+    "base_A2": 0.001,
+    "delta": -0.021,
+    "median_arm": -1.721,
+    "median_base": -1.802,
+    "p_block": 0.60588,
+    "p_day": 0.75462,
+    "years": {
+     "2004": -0.093,
+     "2005": 0.008,
+     "2006": 0.127,
+     "2007": -0.491,
+     "2008": -0.098,
+     "2009": 0.32,
+     "2010": -0.225,
+     "2011": 0.306,
+     "2012": 0.028
+    },
+    "years_sign": "5/9",
+    "years_pos": 5,
+    "max_year_share": 0.406,
+    "days": 2041,
+    "tickers": 4489,
+    "delta_wo_top20": -0.165,
+    "delta_trim": 0.001,
+    "bands": {
+     "$8-21": [
+      120686,
+      0.012
+     ],
+     "$21-89": [
+      274678,
+      -0.018
+     ],
+     ">=$89": [
+      25585,
+      -0.213
+     ]
+    },
+    "screen": "STOP"
+   }
+  }
+ },
+ "tests": {
+  "H1_AB_NR_HIGH": "STOP"
+ },
+ "verdict": "STOP",
+ "alpha_wealth": 0.001709
+}
