@@ -2,7 +2,7 @@
 
 One dict per ticker, built only from the app's own surfaces (the backend on :8080 and the Brain's bar states):
   news      /api/dashboard/ticker-news/{T}   — classified events (EARNINGS, MERGER, OFFERING, DOWNGRADE, …) + headlines
-  insider   /api/journal/insider/marks/{T}   — open-market Form 4 BUYS (last 180 days, cached per ticker)
+  insider   /api/journal/insider/marks/{T}   — open-market Form 4 BUYS (last 180 days; cached per ticker, older ones cut here)
   intel     /api/company-intel/{T}           — SEC profile + supplier / customer graph (no quotes)
   sector    data/sector_map.json + the Brain's own state (RS vs sector, leader-in-laggard)
   state     brain.live._bar_states            — ⚖️ ev_n, ⚖️W prev week, ↺ weekly repeat, earnings distance, MTF echo
@@ -48,10 +48,26 @@ def _news(tk: str) -> dict:
             "latest_at": d.get("latest_news_at"), "headlines": items}
 
 
-def _insider(tk: str) -> dict:
+INSIDER_DAYS = 180
+
+
+def _insider(tk: str, today: _dt.date | None = None) -> dict:
     d = _get(f"/api/journal/insider/marks/{tk}?ensure=true&lookback_days=180", timeout=90)
-    marks = d.get("marks") or []
-    return {"buys_180d": len(marks), "recent": marks[-5:], **({"error": d["error"]} if d.get("error") else {})}
+    # lookback_days only bounds what the endpoint FETCHES; `marks` is everything it has cached (2026-12-31: CHD showed
+    # "3 buys in 180 days", all from August 2025), so the window is applied here. buys_180d counts days with a buy.
+    today = today or _dt.date.today()
+    recent, older = [], None
+    for m in d.get("marks") or []:
+        try:
+            age = (today - _dt.date.fromisoformat(str(m.get("date"))[:10])).days
+        except ValueError:
+            continue                             # an undated buy cannot be called recent
+        if 0 <= age <= INSIDER_DAYS:
+            recent.append({**m, "age_d": age})
+        elif age > INSIDER_DAYS:
+            older = max(older or "", str(m["date"])[:10])
+    return {"buys_180d": len(recent), "recent": recent[-5:], "last_older_buy": older,
+            **({"error": d["error"]} if d.get("error") else {})}
 
 
 def _intel(tk: str) -> dict:

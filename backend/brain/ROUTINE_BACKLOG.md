@@ -268,6 +268,11 @@ the user's explicit yes — put the question in the notes and skip to the next i
   loop's 60: the only evening check is 20:30, and with 60 a run that starts after 19:30 and stalls would read yellow there.
   Verified by replay: 12-29 19:34 → yellow; the 11-05 stall and a 19:29 start at 20:30 → red; not run → red; finished → green.
   Live in the backend after its next restart (not restarted by the routine).
+- [x] 2026-12-31 — **"Insider buys in 180 days" counted every buy the app has cached** (found by the routine). Evidence: CHD showed 3,
+  all from 2025-08; the endpoint's `lookback_days` bounds only what it fetches, not what it returns. Fix (brain/dossier.py, FULL
+  dossier + critic pack only, no gate uses it): the 180-day window is applied in `_insider`, each buy carries `age_d`, the newest
+  older one is `last_older_buy`. Verified on today's 20: CHD 3 → 0, VFC 3 → 2, the rest unchanged. Of the 28 past decisions flagged
+  `insider_buy`, 2 had no buy in the window (MU 11-02: last 2026-01-14; CAKE 12-15: last 2018-03-12), both takes; log left as is.
 - [ ] (ASK) **What should STRICT do with a gappy / stateless candidate?** Options: (a) treat all-abstain (no state) as ×0.5
   not ×1.0, (b) skip candidates with frame_cov < 0.5, (c) compute the Brain's own keys on the ungapped 1D series (needs no
   edge_replay change for EMAs/ret20/rs_age; the frame's rs_intact / lead_in_lag would still be gappy). Sizing / candidate
