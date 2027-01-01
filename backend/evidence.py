@@ -122,15 +122,16 @@ def attach_bars(result: list, ticker: str) -> None:
         b["ev_ax"] = "".join(code for (code, _), on in zip(AXES, win) if on)
     # ⚖️W (2026-10-24, user): the WEEKLY count — an axis counts if it was present on ANY day of the ISO week (the
     # per-day flags, not the 3-bar window), stamped on the week's last trading day like 📶 TC·W. The final week is
-    # left out unless it ended on a Friday (an unfinished week would repaint). Descriptive, never measured.
+    # left out until its last NYSE session (an unfinished week would repaint). Descriptive, never measured.
     import datetime as _dt
+    from nyse_periods import period_over
     wk = [_dt.date.fromisoformat(d).isocalendar()[:2] for d in dates]
     j = 0
     while j < n:
         k = j
         while k + 1 < n and wk[k + 1] == wk[j]:
             k += 1
-        if k + 1 < n or _dt.date.fromisoformat(dates[k]).weekday() == 4:
+        if k + 1 < n or period_over(dates[k]):
             u = per[j:k + 1].any(axis=0)
             result[k]["evw_n"] = int(u.sum())
             result[k]["evw_ax"] = "".join(code for (code, _), on in zip(AXES, u) if on)

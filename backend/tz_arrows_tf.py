@@ -21,21 +21,11 @@ RULES = json.load(open(os.path.join(HERE, "tz_arrows_tf_rules.json")))
 STORE = os.path.join(ROOT, "data", "tz_arrows_tf.parquet")
 
 
-def period_over(last, tf: str) -> bool:
-    """Is `last` (a session) the last session of its week / month? By the NYSE calendar: a week can end on a Thursday (Good Friday,
-    New Year's Day 2027) and a month before its last weekday (Memorial Day 2027-05-31)."""
-    import exchange_calendars as xc
-    last = pd.Timestamp(str(last)[:10])
-    nxt = xc.get_calendar("XNYS").date_to_session(last + pd.Timedelta(days=1), direction="next")
-    if tf == "1w":
-        return nxt - pd.Timedelta(days=nxt.weekday()) > last
-    return (nxt.year, nxt.month) != (last.year, last.month)
-
-
 def period_codes(st, paths, tf: str) -> pd.DataFrame:
     """Complete weekly / monthly bars per chain with their T/Z code, stamped on the period's last daily lake row."""
     import sys
     sys.path.insert(0, HERE)
+    from nyse_periods import period_over
     from signal_engine import compute_signals
     tid = np.asarray(st.tid).astype(np.int64); day = np.asarray(st.day).astype(np.int64)
     days = pd.to_datetime(pd.Index([str(x)[:10] for x in st.days]))

@@ -1147,14 +1147,15 @@ def labels(bull, bear, ex, ex2=None, ex3=None, qual=None):
 
 def weekly_bars(dates, o, h, l, c, v):
     """Daily → weekly (ISO week): o first, h max, l min, c last, v sum; stamped on the week's LAST trading date.
-    The final week is dropped unless it ended on a Friday (an unfinished week would repaint its events)."""
+    The final week is dropped unless it reached its last NYSE session (an unfinished week would repaint its events)."""
     import pandas as pd
+    from nyse_periods import period_over
     d = pd.to_datetime(pd.Series([str(x)[:10] for x in dates]))
     iso = d.dt.isocalendar(); key = (iso["year"].astype(int) * 100 + iso["week"].astype(int)).to_numpy()
-    df = pd.DataFrame({"k": key, "d": d.dt.strftime("%Y-%m-%d"), "wd": d.dt.weekday, "o": o, "h": h, "l": l, "c": c, "v": v})
+    df = pd.DataFrame({"k": key, "d": d.dt.strftime("%Y-%m-%d"), "o": o, "h": h, "l": l, "c": c, "v": v})
     g = df.groupby("k", sort=True)
-    w = pd.DataFrame({"d": g.d.last(), "wd": g.wd.last(), "o": g.o.first(), "h": g.h.max(), "l": g.l.min(), "c": g.c.last(), "v": g.v.sum()})
-    if len(w) and w.wd.iloc[-1] != 4:
+    w = pd.DataFrame({"d": g.d.last(), "o": g.o.first(), "h": g.h.max(), "l": g.l.min(), "c": g.c.last(), "v": g.v.sum()})
+    if len(w) and not period_over(w.d.iloc[-1]):
         w = w.iloc[:-1]
     return w.reset_index(drop=True)
 
