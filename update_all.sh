@@ -63,7 +63,7 @@ if [ "$up" != "1" ]; then echo "❌ backend :$PORT not responding — aborting";
 #
 #   PASS      everything required ran
 #   DEGRADED  the 1H/4H trust gate failed, its dependents were skipped, independents all ran
-#   FAILED    orchestration itself broke, or a time-critical independent capture failed
+#   FAILED    the 1D bars were not updated, so the whole night is stale (the options capture, the other cause, ended 2026-12-31)
 INTRADAY_TRUSTED=1        # until the dual writer's gate says otherwise
 DEGRADED=0
 FAILED=0
@@ -390,34 +390,11 @@ else
   SKIPPED="$SKIPPED v4hist"
 fi
 
-# ── 💠 GEX edge-context forward log (2026-07-22) ──────────────────────────────
-# Options have NO historical snapshot, so GEX-confluence can only be validated by
-# capturing the LIVE GEX context at each edge-fire day and joining forward returns
-# months later. Runs at nightly (post-close) = EOD gamma levels. Non-fatal, isolated.
-#   TIME-CRITICAL AND INDEPENDENT. There is no history API: a day missed here is gone forever, and
-#   that is not hypothetical — 2026-07-27 was lost to a hang, and 2026-09-22 to an aborted run.
-#   It must NEVER be gated on the 1H/4H writer (it reads neither), and its own failure is the one
-#   independent failure that makes the whole night FAILED rather than merely DEGRADED.
-echo "──── 💠 GEX edge-context log  ($(date '+%T')) ────"
-if ( cd "$ROOT/backend" && .venv/bin/python gex_edge_logger.py ); then
-  :
-else
-  echo "  ⛔ GEX log FAILED — today's options context cannot be recaptured (options plan off?)"
-  FAILED=1
-fi
-
-# ── 💠 daily options snapshot, every liquid ticker (2026-10-09) ─────────────────────
-# The edge log above only records tickers that fired an edge, so the Superchart ⚖️ VRP row was mostly
-# empty. This snapshots every name with a $20M+ 20-day dollar volume (~2,000, ~12 min) whatever fired.
-# Same no-history rule — a missed night is gone — but the edge log stays the primary, so a failure here
-# marks the night DEGRADED, not FAILED.
-echo "──── 💠 GEX daily snapshot, liquid names  ($(date '+%T')) ────"
-if ( cd "$ROOT/backend" && set -o pipefail && .venv/bin/python gex_daily_logger.py | tail -8 ); then
-  :
-else
-  echo "  ⚠ GEX daily snapshot failed (non-fatal; the edge log above is unaffected)"
-  DEGRADED=1
-fi
+# ── 💠 GEX steps REMOVED 2027-01-01 ─────────────────────────────────────────────────
+# gex_edge_logger.py and gex_daily_logger.py ran here until the session of 2026-12-31. The user cancelled the
+# Massive Options plan on 2026-12-31 and there is no source left (Cboe answers 403 since 2026-11-20), so they
+# would only have marked every night FAILED. The collected history is kept: data/gex_edge_log.parquet and
+# data/gex_daily_log.parquet (GEX_FWD_V1 reads the edge log on 2027-04-01). Both scripts are kept too.
 
 # ── [2/2] intraday + weekly DBs ────────────────────────────────────────────────
 # NOTE (2026-07-24): evaluated deriving 1h/4h from the 15m base (single source) instead of the
@@ -559,6 +536,6 @@ echo "════════════════ $(date '+%F %T %Z') DONE 
 if [ "$INTRADAY_TRUSTED" != "1" ]; then
   echo "   1H/4H trust gate FAILED; skipped:${SKIPPED:- (none)}"
   echo "   The 1H/4H canonical and everything derived from it are LAST NIGHT'S. Independent"
-  echo "   stages (15m chain, SHAPE_CTX, GEX) ran normally and are current."
+  echo "   stages (15m chain, SHAPE_CTX) ran normally and are current."
 fi
 exit $CODE
