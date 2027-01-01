@@ -631,11 +631,12 @@ def read(batch=None, limit=400):
 
 
 if __name__ == "__main__":
+    from analytics.weekly import due
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", default="full"); ap.add_argument("--shuffle", action="store_true"); ap.add_argument("--miners", default="ABC")
-    ap.add_argument("--weekly", action="store_true", help="nightly hook: run only on Saturdays")
+    ap.add_argument("--weekly", action="store_true", help="nightly hook: run only after the last NYSE session of a week")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    if a.weekly and time.localtime().tm_wday != 5:
-        print("discovery: weekly batch runs on Saturday — skipped"); sys.exit(0)
+    if a.weekly and not due():
+        print("discovery: weekly batch runs after the last session of a week — skipped"); sys.exit(0)
     run(a.budget, a.shuffle, a.miners, out=a.out); sys.exit(0)

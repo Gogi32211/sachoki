@@ -317,7 +317,8 @@ def explain(signal, ticker, d):
 
 
 if __name__ == "__main__":
+    from analytics.weekly import due
     a = sys.argv[1:]
-    if a and a[0] == "--weekly" and time.localtime().tm_wday != 5:
-        print("N4.4 why: weekly build runs on Saturday — skipped"); sys.exit(0)
+    if a and a[0] == "--weekly" and not due():
+        print("N4.4 why: weekly build runs after the last session of a week — skipped"); sys.exit(0)
     build([x for x in a if not x.startswith("--")] or None); sys.exit(0)

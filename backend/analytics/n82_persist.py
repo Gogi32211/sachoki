@@ -108,7 +108,8 @@ def read():
 
 
 if __name__ == "__main__":
+    from analytics.weekly import due
     a = sys.argv[1:]
-    if a and a[0] == "--weekly" and time.localtime().tm_wday != 5:
+    if a and a[0] == "--weekly" and not due():
         print("L8.2: weekly — skipped"); sys.exit(0)
     build(); sys.exit(0)
