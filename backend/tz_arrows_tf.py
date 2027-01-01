@@ -21,6 +21,17 @@ RULES = json.load(open(os.path.join(HERE, "tz_arrows_tf_rules.json")))
 STORE = os.path.join(ROOT, "data", "tz_arrows_tf.parquet")
 
 
+def period_over(last, tf: str) -> bool:
+    """Is `last` (a session) the last session of its week / month? By the NYSE calendar: a week can end on a Thursday (Good Friday,
+    New Year's Day 2027) and a month before its last weekday (Memorial Day 2027-05-31)."""
+    import exchange_calendars as xc
+    last = pd.Timestamp(str(last)[:10])
+    nxt = xc.get_calendar("XNYS").date_to_session(last + pd.Timedelta(days=1), direction="next")
+    if tf == "1w":
+        return nxt - pd.Timedelta(days=nxt.weekday()) > last
+    return (nxt.year, nxt.month) != (last.year, last.month)
+
+
 def period_codes(st, paths, tf: str) -> pd.DataFrame:
     """Complete weekly / monthly bars per chain with their T/Z code, stamped on the period's last daily lake row."""
     import sys
@@ -38,12 +49,12 @@ def period_codes(st, paths, tf: str) -> pd.DataFrame:
     s0 = np.flatnonzero(g); en = np.r_[s0[1:] - 1, len(tid) - 1]
     P = pd.DataFrame({"row": en, "tid": tid[en], "key": key[en], "open": B.open.to_numpy(float)[s0], "close": B.close.to_numpy(float)[en],
                       "high": np.maximum.reduceat(B.high.to_numpy(float), s0), "low": np.minimum.reduceat(B.low.to_numpy(float), s0)})
-    # the period that holds the lake's last day is complete only if that day ends it (Friday / last weekday of the month)
-    last = days[-1]
+    # the period that holds the lake's last day is complete only if that day is its last session
+    last = days[-1]; done = period_over(last, tf)
     if tf == "1w":
-        lk = int(np.datetime64((last - pd.Timedelta(days=last.weekday())).date(), "D").astype(np.int64)); done = last.weekday() == 4
+        lk = int(np.datetime64((last - pd.Timedelta(days=last.weekday())).date(), "D").astype(np.int64))
     else:
-        lk = int(last.year * 12 + last.month - 1); done = (last + pd.offsets.BDay(1)).month != last.month
+        lk = int(last.year * 12 + last.month - 1)
     P = P[(P.key < lk) | ((P.key == lk) & done)].reset_index(drop=True)
     S = compute_signals(P[["open", "high", "low", "close"]])
     first = np.r_[True, P.tid.to_numpy()[1:] != P.tid.to_numpy()[:-1]]
